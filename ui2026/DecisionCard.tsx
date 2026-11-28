@@ -120,35 +120,45 @@ const NOR = (st: string, ms: string) => (st === 'non_egp' ? 'النطاق بال
   : /peers/.test(ms) ? 'شركات مقارنة. أقل من شركتين في نفس القطاع عندهم P/B، فمفيش نطاق نحسبه.'
   : 'سبب النقص مش متسجل، فمفيش نطاق نحسبه.');
 
+// numbers with a percent sign stay left-to-right inside Arabic text
+const T = (t: any) => String(t == null ? '' : t).split(/(\d[\d.,]*%)/).map((x, i) => (i % 2 ? <bdi key={i} dir="ltr">{x}</bdi> : x));
 // the six individually studied stocks (file carries its own Arabic lines); the card only lays them out
 function Final6({ d, price, pdt, prev, style, head, foot }: { d: any; price: number | null; pdt: string; prev?: number; style: any; head: any; foot: any }) {
   const rg = d.range && typeof d.range.low === 'number' && typeof d.range.high === 'number' ? d.range : null;
-  const pb = d.pending_bonus_shares && d.pending_bonus_shares.tag === 'pending_bonus_shares' ? d.pending_bonus_shares : null;
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+  const bonus = d.pending_bonus_shares && d.pending_bonus_shares.tag === 'pending_bonus_shares' ? d.pending_bonus_shares : null;
+  const rightsRaw = d.pending_rights_issue && typeof d.pending_rights_issue === 'object' && (!d.pending_rights_issue.tag || d.pending_rights_issue.tag === 'pending_rights_issue') ? d.pending_rights_issue : null;
+  const rights = rightsRaw ? { ...rightsRaw, pre_bonus_line_ar: rightsRaw.pre_bonus_line_ar || rightsRaw.note_ar || '' } : null;
+  const corpRaw = d.pending_corporate_action && d.pending_corporate_action.type === 'combination_new_shares' ? d.pending_corporate_action : null;
+  const corp = corpRaw ? { ...corpRaw, pre_bonus_line_ar: corpRaw.pre_bonus_line_ar || corpRaw.line_ar || corpRaw.note_ar || '' } : null;
+  const pb = bonus || rights || corp;
+  const exHide = !!pb && typeof pb.ex_date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(pb.ex_date) && pb.hide_range_from_ex_date !== false && today >= pb.ex_date;
   const same = price != null && typeof d.price === 'number' && Math.abs(price - d.price) < 0.005;
   const dropPct = pb && price != null && typeof prev === 'number' && prev > 0 && price <= prev * 0.6 ? Math.round((1 - price / prev) * 100) : null;
-  const show = !!rg && dropPct == null;
+  const hid = dropPct != null || exHide;
+  const show = !!rg && !hid;
   const pos = show && price != null ? (price > rg.high ? 'فوق' : price < rg.low ? 'تحت' : 'جوه') : '';
   const lo = show ? Math.min(rg.low, price != null ? price : rg.low) * 0.94 : 0, hi = show ? Math.max(rg.high, price != null ? price : rg.high) * 1.04 : 1;
   const X = (v: number) => (hi > lo ? ((v - lo) / (hi - lo)) * 100 : 50);
   const tag = String(d.confidence_ar || '').split(':')[0] || 'ثقة منخفضة';
-  const head1 = dropPct != null ? 'السعر نزل حوالي ' + dropPct + '% في جلسة واحدة، فبنخفي النطاق القديم لحد ما نحدّث الأرقام.'
+  const head1 = exHide ? 'النطاق القديم اتشال من تاريخ استحقاق ' + (rights && pb === rights ? 'زيادة رأس المال' : corp && pb === corp ? 'تغيير عدد الأسهم' : 'الأسهم المجانية') + '، بنحدّث الأرقام.' : dropPct != null ? 'السعر نزل حوالي ' + dropPct + '% في جلسة واحدة، فبنخفي النطاق القديم لحد ما نحدّث الأرقام.'
     : same || price == null ? String(d.headline_ar || '')
     : !rg ? 'مفيش نطاق لسهم ' + String(d.name_ar || '') + '.'
     : null;
   const pd = d.pending_dividend && d.pending_dividend.tag === 'cash_dividend_in_price' ? d.pending_dividend : null;
-  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
-  const pdAlive = !!pd && String(pd.last_day_with_right || '') >= today;
+  const pdAlive = !!pd && (!pd.last_day_with_right || String(pd.last_day_with_right) >= today);
   const pdIdx = pd && Number.isInteger(pd.line_index_in_lines_ar) ? pd.line_index_in_lines_ar : -1;
   const pdLine = pdAlive && pdIdx >= 0 && Array.isArray(d.lines_ar) ? String(d.lines_ar[pdIdx] || '') || null : null;
+  const mlab = d.multiples && typeof d.multiples === 'object' ? d.multiples : null;
   const ofr0 = d.reference_only && d.reference_only.offer && d.reference_only.offer.line_ar ? d.reference_only.offer : null;
   const ofr = ofr0 && String(ofr0.show_until || ofr0.fra_deadline || '9999') >= today ? ofr0 : null;
   const isOfrLine = (t: string) => !!ofr0 && typeof ofr0.low === 'number' && typeof ofr0.high === 'number' && t.indexOf(String(ofr0.low)) >= 0 && t.indexOf(String(ofr0.high)) >= 0;
-  const lines: string[] = dropPct != null ? [] : (Array.isArray(d.lines_ar) ? d.lines_ar : []).map(String).filter((t: string, i: number) => !(pb && t === pb.pre_bonus_line_ar) && !(pd && i === pdIdx) && !isOfrLine(t));
+  const lines: string[] = hid ? [] : (Array.isArray(d.lines_ar) ? d.lines_ar : []).map(String).filter((t: string, i: number) => !(pb && t === pb.pre_bonus_line_ar) && !(rights && pb === rights && (t.indexOf('النطاق قبل زيادة رأس المال') === 0 || t.indexOf('زيادة رأس مال مؤكدة المواعيد') === 0)) && !(pd && i === pdIdx) && !isOfrLine(t));
   const rs = d.second_line && d.second_line.range ? d.second_line : null;
-  const pending = pb ? <div className="dc-v" data-tag="pending_bonus_shares">{pb.pre_bonus_line_ar}<span>أسهم مجانية معلنة وتاريخها لسه ماتأكدش.</span></div> : null;
+  const pending = pb ? <div className="dc-v" data-tag={rights && pb === rights ? 'pending_rights_issue' : corp && pb === corp ? 'pending_corporate_action' : 'pending_bonus_shares'}>{T(pb.pre_bonus_line_ar)}{rights && pb === rights || corp && pb === corp ? null : <span>أسهم مجانية معلنة وتاريخها لسه ماتأكدش.</span>}</div> : null;
   return <section className="dc" aria-label="ملخص القرار">{style}{head}
     <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg ? 'نطاق تقريبي' : 'بدون نطاق'}</span><span className="dc-pbt w">{tag}</span></div>
-    <p className="dc-ft" style={{ marginTop: 8 }}>{d.method_ar}</p>
+    <p className="dc-ft" style={{ marginTop: 8 }}>{T(d.method_ar)}</p>{show && mlab && mlab.show_high_label === true && mlab.low_label ? <p className="dc-ft">الحد الأدنى: {T(mlab.low_label)}</p> : null}{show && mlab && mlab.show_high_label === true && mlab.high_label ? <p className="dc-ft">الحد الأعلى: {T(mlab.high_label)}</p> : null}
     {price != null && pdt ? <div className="dc-px"><N v={price} /><small>جنيه، إقفال {dateAr(pdt)}</small></div> : null}
     {show ? <div className="dc-rg">نطاق تقريبي: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b> جنيه.</div> : null}
     {show && rg.low !== rg.high ? <><div className="dc-bar" role="img" aria-label="السعر مقابل النطاق">
@@ -156,15 +166,15 @@ function Final6({ d, price, pdt, prev, style, head, foot }: { d: any; price: num
       {price != null && <><div className="dc-pt" style={{ left: X(price) + '%' }} /><div className="dc-pl" style={{ left: Math.min(88, Math.max(12, X(price))) + '%' }}><bdi dir="ltr">{f2(price)}</bdi></div></>}
     </div>
     <div className="dc-ax"><span>{f2(lo)}</span><span>{f2(hi)}</span></div></> : null}
-    {head1 != null ? <div className="dc-v">{head1}</div> : <div className="dc-v">السعر {pos} النطاق التقريبي ({f2(rg.low)} إلى {f2(rg.high)}).<span>ده وصف للأرقام الحالية، مش حكم.</span></div>}
+    {head1 != null ? <div className="dc-v">{T(head1)}</div> : <div className="dc-v">السعر {pos} النطاق التقريبي ({f2(rg.low)} إلى {f2(rg.high)}).<span>ده وصف للأرقام الحالية، مش حكم.</span></div>}
     {!same && price != null && typeof d.price === 'number' ? <p className="dc-ft">الأرقام والسطور تحت محسوبة على سعر {f2(d.price)} يوم {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}.</p> : null}
     {show ? pending : null}
-    {pdLine ? <div className="dc-v" data-tag="cash_dividend_in_price">{pdLine}<span>السعر ده قبل التوزيع.</span></div> : null}
-    {ofr ? <div className="dc-v" data-tag="offer_band_reference">{ofr.line_ar}</div> : null}
-    {dropPct == null && rs ? <div className="dc-v">{rs.label_ar}: من <N v={rs.range.low} /> لـ <N v={rs.range.high} /> جنيه.</div> : null}
+    {pdLine ? <div className="dc-v" data-tag="cash_dividend_in_price">{T(pdLine)}<span>السعر ده قبل التوزيع.</span></div> : null}
+    {ofr ? <div className="dc-v" data-tag="offer_band_reference">{T(ofr.line_ar)}</div> : null}
+    {!hid && rs ? <div className="dc-v">{T(rs.label_ar)}: من <N v={rs.range.low} /> لـ <N v={rs.range.high} /> جنيه.</div> : null}
     <ol>
-      {lines.filter((t: string) => !(rs && t === rs.line_ar)).map((t: string, i: number) => <li key={'l' + i}>{t}</li>)}
-      <li>{d.confidence_ar}</li>
+      {lines.filter((t: string) => !(rs && t === rs.line_ar)).map((t: string, i: number) => <li key={'l' + i}>{T(t)}</li>)}
+      <li>{T(d.confidence_ar)}</li>
     </ol>
     {Array.isArray(d.peers) && d.peers.length > 0 && <details className="dc-det"><summary>الشركات المقارنة ({d.peers.length})</summary><ul>{d.peers.filter((p: any) => p && p.name && typeof p.pe === 'number').map((p: any, i: number) => <li key={i}>{p.name}: مكرر الربحية <N v={p.pe} /> مرة{(() => { const dd = p.date ? dateAr(String(p.date)).split(' ').slice(1).join(' ') : ''; return dd ? ' (' + dd + ')' : ''; })()}{p.used_in_range === false ? '، مستبعدة من النطاق' : ''}{p.weak_comparable === true ? '، مقارنة ضعيفة' : ''}</li>)}</ul></details>}
     <p className="dc-ft">أرقام الإقفال بتاريخ {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}.</p>
@@ -173,7 +183,8 @@ function Final6({ d, price, pdt, prev, style, head, foot }: { d: any; price: num
 }
 
 function PBCard({ code, close, date: dt, prev }: { code: string; close?: number; date?: string; prev?: number }) {
-  const [d, setD] = useState<any>(undefined);
+  const [d0, setD] = useState<any>(undefined);
+  const d = d0 && typeof d0.price === 'string' && d0.price.trim() !== '' && isFinite(Number(d0.price)) ? { ...d0, price: Number(d0.price) } : d0;
   const stx = useStatus(code);
   // status stocks: price is the last real close with its own date (none for stocks that never traded)
   const sp = stx && !['not_trading_yet', 'temporary_listing_sme'].includes(stx.status) && typeof stx.last_close === 'number' && stx.last_close > 0 && stx.last_traded ? stx : null;
