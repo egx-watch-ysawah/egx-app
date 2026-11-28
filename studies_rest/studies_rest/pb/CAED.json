@@ -1,81 +1,46 @@
 {
  "code": "CAED",
- "name_ar": null,
- "tier": 2,
- "confidence_ar": "ثقة منخفضة جدا: P/B بس، 7 شركات من قطاع أوسع مش نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 31 أغسطس 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
+ "name_ar": "القاهرة للخدمات التعليمية",
+ "tier": 3,
+ "status": "no_range",
  "as_of": "2026-11-26",
  "price": 99.2,
  "price_date": "2026-11-26",
- "own_bvps": 7.11,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 31 أغسطس 2026",
- "own_pb_at_price": 13.95,
- "peer_level": "sector",
- "peer_group_feed_label": "Consumer Services",
- "n_peers": 7,
- "peers": [
+ "basis": "none",
+ "review_status": "pending market review",
+ "range": null,
+ "width_pct": null,
+ "width_definition": "high/low - 1",
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": "الربح المطبوع معتمد على رد مخصص 9.3 مليون لمرة واحدة (62% من الربح قبل الضريبة)؛ من غيره ربح السهم حوالي 0.27 والسعر حوالي 370 مرة، وأغلب الأصول مستحق على الشركة الأم.",
+ "no_range_reason_en": "Printed FY (31 Aug 2026) EPS 0.87 relies on a 9.3m one-off provision reversal (62% of pretax); ex-item EPS about 0.27 (price about 370x). 82% of assets is a 157.6m receivable from parent CIRA; cash 10,307 EGP; wages +48%.",
+ "headline_ar": "مفيش نطاق لسهم القاهرة للخدمات التعليمية. آخر سعر 99.2.",
+ "method_ar": "الطريقة: مفيش. الربح المطبوع معتمد على رد مخصص 9.3 مليون لمرة واحدة (62% من الربح قبل الضريبة).",
+ "lines_ar": [
+  "السنة المالية المنتهية 31 أغسطس 2026 (مراجعة بيرووترهاوس، رأي غير متحفظ): ربح السهم المطبوع 0.87.",
+  "منه رد مخصص 9.3 مليون لمرة واحدة؛ من غيره الربح بعد ضريبة 22.5% تقديرية حوالي 3.2 مليون وربح السهم حوالي 0.27.",
+  "للمرجع بس: السعر حوالي 370 مرة ربح السهم من غير البند، مقابل 13.7 وسيط البورصة (الشركات غير المالية)، وحوالي 13.9 مرة القيمة الدفترية للسهم.",
+  "حوالي 82% من الأصول (157.6 مليون) مستحق على الشركة الأم سيرا، والنقدية 10,307 جنيه بس.",
+  "الإيراد زاد 17.7% بس الأجور زادت 48%، فمجمل الربح نزل لـ 24.7 مليون."
+ ],
+ "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+ "confidence_level": "none",
+ "sources": [
   {
-   "code": "ELWA",
-   "name_ar": null,
-   "pb": 0.653371633075909,
-   "price": 1.11
+   "label": "قوائم القاهرة للخدمات التعليمية السنة المنتهية 31 أغسطس 2026",
+   "url": "https://foudalens.com/disclosures/CAED.CA/",
+   "date": "2026-11"
   },
   {
-   "code": "MPRC",
-   "name_ar": "مدينة الانتاج الاعلامى",
-   "pb": 1.6874661851726378,
-   "price": 36.71
-  },
-  {
-   "code": "MHOT",
-   "name_ar": null,
-   "pb": 3.4971631564658403,
-   "price": 15.2
-  },
-  {
-   "code": "TALM",
-   "name_ar": "تعليم لخدمات الإدارة",
-   "pb": 6.498858220648452,
-   "price": 19.95
-  },
-  {
-   "code": "SDTI",
-   "name_ar": "شارم دريمز",
-   "pb": 8.731937414191682,
-   "price": 84.08
-  },
-  {
-   "code": "CIRA",
-   "name_ar": null,
-   "pb": 8.73365516950325,
-   "price": 37.25
-  },
-  {
-   "code": "MMAT",
-   "name_ar": null,
-   "pb": 9.647097625329815,
-   "price": 4.68
+   "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
+   "url": "https://startamarkets.com/api/v1/egx/stock/CAED",
+   "date": "2026-11-26"
   }
  ],
- "multiples": {
-  "low": 2.592,
-  "median": 6.499,
-  "high": 8.733,
-  "min": 0.653371633075909,
-  "max": 9.647097625329815
- },
- "range": {
-  "low": 18.431,
-  "base": 46.207,
-  "high": 62.09
- },
- "price_marker": "above_all",
- "review_flags": [
-  "peer P/B spread very wide (min 0.65, max 9.65, median 6.50)",
-  "feed drift: peer P/B changed vs 12:21 file: MHOT"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B4"
+ "open_caveats": [
+  "ex-item EPS 0.27 is our calculation",
+  "no pending bonus/split found in free news as of 2026-11-29"
+ ]
 }
