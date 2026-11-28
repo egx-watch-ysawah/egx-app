@@ -2,53 +2,210 @@
  "code": "EFIH",
  "name_ar": "اي فاينانس للاستثمارات المالية والرقمية",
  "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، 3 شركات بس، النطاق من أقل رقم لأعلى رقم بينهم، قيمة الدفاتر من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
+ "status": "range",
  "as_of": "2026-11-26",
  "price": 24.61,
  "price_date": "2026-11-26",
- "own_bvps": 2.75,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 8.95,
- "peer_level": "sector_small",
- "peer_group_feed_label": "Technology Services",
- "n_peers": 3,
+ "basis": "forward P/E on 2026E (one broker), payment-peer multiples; DCF as reference only",
+ "review_status": "PASS (EFIH v4)",
+ "range": {
+  "low": 16.3,
+  "base": 18.51,
+  "high": 20.72
+ },
+ "width_pct": 27.1,
+ "width_definition": "high/low - 1",
+ "price_marker": "above",
+ "above_range_flag": true,
+ "above_range_pct": 18.8,
+ "eps": {
+  "base": 0.921,
+  "y2027": 1.211,
+  "basis": "Ahly Pharos 2026E attributable profit 3.5bn x 0.951 / 3.6128bn shares; 2027E 4.6bn",
+  "factor_0_951": "printed 0.66 vs 2.405bn / 3.4667bn = 0.694 (employee share; inference, not read in filing)",
+  "shares_bn": 3.6128,
+  "forward_source": "ONE broker only (Ahly Pharos); Tamweely inclusion NOT confirmed (if excluded EPS about 4% higher, top about 21.55)"
+ },
+ "multiples": {
+  "low": 17.7,
+  "base": 20.1,
+  "high": 22.5,
+  "low_label": "Fawry trailing",
+  "high_label": "Adyen trailing"
+ },
+ "lower_multiple_line": {
+  "label": "EGX non-finance median 13.7x to Fawry 17.7x",
+  "multiples": {
+   "low": 13.7,
+   "base": 15.7,
+   "high": 17.7
+  },
+  "range": {
+   "low": 12.62,
+   "base": 14.46,
+   "high": 16.31
+  },
+  "note": "shown only to show the spread; EGX median is not a payments business. 1 cent rounding: 17.7 x 0.92129 = 16.31 vs 16.30 from EPS rounded to 0.921; both as accepted"
+ },
+ "forecast_sensitivity": {
+  "at_3_4bn_profit": {
+   "eps": 0.895,
+   "top": 20.14
+  },
+  "at_Tamweely_excluded_plus_4pct": {
+   "top": 21.55
+  },
+  "adyen_22_5x_on_2026E": 20.73,
+  "shift4_33_5x_on_2026E": 30.86,
+  "price_multiple_2026E": 26.7,
+  "price_multiple_2027E": 20.3
+ },
+ "dcf_reference_only": {
+  "line": "owner earnings = attributable profit, assumed fully distributable (my assumption, light capex); start 4.6bn in 2027 (broker); growth 25/20/15/10% for 2028 to 2031; terminal growth 12%",
+  "values": {
+   "discount_28pct": 8.86,
+   "discount_24pct": 11.9,
+   "discount_32pct_terminal_10pct": 6.7
+  },
+  "note": "pre-bonus; own scenarios on a third-party forecast; never in the range"
+ },
  "peers": [
   {
-   "code": "RAYA",
-   "name_ar": "راية",
-   "pb": 3.5952443104962146,
-   "price": 6.06
+   "name": "StoneCo",
+   "pe": 3.3,
+   "date": "2026-11-28",
+   "source": "MarketBeat"
   },
   {
-   "code": "FWRY",
-   "name_ar": "فوري لتكنولوجيا البنوك والمدفوعات الالكترونية",
-   "pb": 5.7771433369720375,
-   "price": 17.2
+   "name": "PagSeguro",
+   "pe": 5.5,
+   "date": "2026-11-28",
+   "source": "themarketsdaily"
   },
   {
-   "code": "VERT",
-   "name_ar": null,
-   "pb": 12.8526122517109,
-   "price": 3.85
+   "name": "Fawry",
+   "pe": 17.7,
+   "date": "2026-11-26",
+   "source": "own calc 17.20 / 0.973"
+  },
+  {
+   "name": "Adyen",
+   "pe": 22.5,
+   "date": "2026-11-20",
+   "source": "https://www.investing.com/news/transcripts/adyen-at-morgan-stanley-conference-growth-margins-and-new-bets-93CH-5041025"
+  },
+  {
+   "name": "Shift4",
+   "pe": 33.5,
+   "date": "2026-10-29",
+   "source": "https://everyticker.com/quote/FOUR/news/shift4-payments-reports-q3-2026-earnings-revenue-misses-estimates-eps-beats-analysts-guidance-tighte"
   }
  ],
- "multiples": {
-  "low": 3.595,
-  "median": 5.777,
-  "high": 12.853,
-  "min": 3.5952443104962146,
-  "max": 12.8526122517109
+ "peer_stats": {
+  "n": 5,
+  "median": 17.7,
+  "q1": 5.5,
+  "q3": 22.5,
+  "note": "range uses median to Q3 (17.7 to 22.5): a judgment that drops the two Brazilian lender-like names"
  },
- "range": {
-  "low": 9.887,
-  "base": 15.887,
-  "high": 35.345
+ "pending_bonus_shares": {
+  "tag": "pending_bonus_shares",
+  "status": "approved by board 2026-11-11, effective date NOT announced",
+  "bonus_ratio": "1.38 free shares per share",
+  "share_factor": 2.381,
+  "share_factor_with_3pct_employee_scheme": 2.453,
+  "reference_shares_bn": 3.6128,
+  "pre_bonus_range": {
+   "low": 16.3,
+   "base": 18.51,
+   "high": 20.72
+  },
+  "post_bonus_range": {
+   "low": 6.85,
+   "base": 7.77,
+   "high": 8.7
+  },
+  "post_bonus_price_equivalent": 10.34,
+  "post_bonus_range_with_scheme": {
+   "low": 6.65,
+   "base": 7.55,
+   "high": 8.45
+  },
+  "post_bonus_price_equivalent_with_scheme": 10.03,
+  "pre_bonus_line_ar": "النطاق قبل الأسهم المجانية (1.38 سهم لكل سهم)، وهيتغير لحوالي 6.85 إلى 8.70 لما البورصة تأكد التاريخ.",
+  "source": "https://www.fintechgate.net/257245"
  },
- "price_marker": "inside",
- "review_flags": [],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B2"
+ "headline_ar": "السعر 24.61 فوق النطاق التقريبي (16.30 إلى 20.72) بحوالي 19%.",
+ "method_ar": "الطريقة: مكرر الربحية من 17.7 لـ 22.5 مرة (من فوري لأديين) على ربح السهم المتوقع لسنة 2026 (0.921)، وده مبني على توقع جهة واحدة.",
+ "lines_ar": [
+  "السعر بيساوي حوالي 26.7 مرة ربح 2026 المتوقع، وحوالي 20.3 مرة ربح 2027 المتوقع.",
+  "لو استخدمنا مكررات أقل (وسيط البورصة 13.7 لحد فوري 17.7 مرة) النطاق بيبقى 12.62 إلى 16.31.",
+  "توقع الأرباح (3.5 مليار لسنة 2026 و4.6 مليار لسنة 2027) من جهة واحدة، وهي الأهلي فاروس، ومش مؤكد إنه شامل تمويلي.",
+  "الأسهم المجانية (1.38 سهم لكل سهم) تاريخها لسه ماتعلنش. النطاق ده قبلها، وبعدها هيبقى حوالي 6.85 إلى 8.70 والسعر المكافئ 10.34.",
+  "للمرجع بس: بطريقة خصم التدفقات المستقبلية الأرقام بين 6.70 و11.90 للسهم، وكلها تحت السعر."
+ ],
+ "confidence_ar": "ثقة ضعيفة: توقع واحد بس للأرباح، والسعر فوق النطاق، وعدد الأسهم والأرباح هيتغيروا بالأسهم المجانية وتمويلي، وربح السهم المطبوع مش مؤكد.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "9M 2026 profit (Arab Finance via ad-hoc-news)",
+   "url": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/efinance-aktie-neunmonatsgewinn-steigt-auf-2-593-mrd-egp/70555609",
+   "date": "2026-11-12"
+  },
+  {
+   "label": "EGX disclosure copy",
+   "url": "https://numbstr.com/disclosures/dc4f2c99-ba51-4da5-8700-e7b2c23c2b98",
+   "date": "2026-11-12"
+  },
+  {
+   "label": "FY2025 (Zawya)",
+   "url": "https://www.zawya.com/en/capital-markets/equities/egypt-e-finances-consolidated-profits-jump-354-yoy-in-2025-obh5lu01",
+   "date": "2026-03"
+  },
+  {
+   "label": "FY2025 (Mubasher)",
+   "url": "https://english.mubasher.info/news/4563708/e-finance-s-consolidated-profits-exceed-EGP-2-4bn-in-2025/",
+   "date": "2026-03-05"
+  },
+  {
+   "label": "Bonus shares (Fintechgate)",
+   "url": "https://www.fintechgate.net/257245",
+   "date": "2026-11-12"
+  },
+  {
+   "label": "Tamweely FRA approval (Zawya)",
+   "url": "https://www.zawya.com/en/economy/egypt-fra-allows-e-finance-to-move-forward-with-tamweely-acquisition-462445",
+   "date": "2026-08-20"
+  },
+  {
+   "label": "Tamweely (Forbes ME)",
+   "url": "https://forbesmiddleeast.com/money/banking-finance/efinance-to-acquire-tamweely-financial-services",
+   "date": "2026-08"
+  },
+  {
+   "label": "Broker forecast (Al Mal, Ahly Pharos) - never use its target wording on a card",
+   "url": "https://almalnews.com/2148141/",
+   "date": "2026-11-18",
+   "url_status": "partial: full URL not kept in my notes; find by outlet and date"
+  },
+  {
+   "label": "Broker 2026 profit 3.4 to 3.5bn (Al Mal)",
+   "url": "https://almalnews.com/2146826/",
+   "date": "2026-11-12",
+   "url_status": "partial: full URL not kept in my notes; find by outlet and date"
+  },
+  {
+   "label": "CEO: profit above 3bn, Tamweely not counted (CNN Business Arabic)",
+   "url": "https://cnnbusinessarabic.com/",
+   "date": "2026-11-16",
+   "url_status": "partial: full URL not kept in my notes; find by outlet and date"
+  }
+ ],
+ "open_caveats": [
+  "only forward source is one broker",
+  "Tamweely inclusion in 3.5bn unconfirmed",
+  "bonus effective date unknown",
+  "printed-EPS basis 2,593m vs 2,624m unconfirmed",
+  "0.951 EPS factor is an inference"
+ ]
 }

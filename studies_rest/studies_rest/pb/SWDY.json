@@ -2,62 +2,133 @@
  "code": "SWDY",
  "name_ar": "السويدي اليكتريك",
  "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، 4 شركات بس، النطاق من أقل رقم لأعلى رقم بينهم، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
+ "status": "range",
  "as_of": "2026-11-26",
  "price": 115.93,
  "price_date": "2026-11-26",
- "own_bvps": 35.14,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 3.3,
- "peer_level": "sector_small",
- "peer_group_feed_label": "Producer Manufacturing",
- "n_peers": 4,
+ "basis": "peer P/E, own EPS ex one-off",
+ "review_status": "PASS (SWDY v3)",
+ "range": {
+  "low": 101.1,
+  "base": 122.2,
+  "high": 143.3
+ },
+ "width_pct": 41.7,
+ "width_definition": "high/low - 1",
+ "price_marker": "inside",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "eps": {
+  "base": 7.96,
+  "reported_ttm": 8.21,
+  "basis": "EPS-basis profit (0.88 of attributable, derived), TTM to Sep 2026, base ex Dry Port gain about 0.25/share (rough, pre-tax)",
+  "shares_bn": 2.14,
+  "shares_status": "implied from feed, unconfirmed"
+ },
+ "multiples": {
+  "low": 12.7,
+  "base": 15.35,
+  "high": 18.0,
+  "low_label": "Riyadh Cables trailing (only Gulf cable peer)",
+  "high_label": "judgment: about 15 to 20% under the lowest developed/India peer; Egypt/EM discount not measured"
+ },
+ "reference_range_on_reported_eps": {
+  "low": 104.3,
+  "base": 126.0,
+  "high": 147.8
+ },
  "peers": [
   {
-   "code": "LCSW",
-   "name_ar": "ليسيكو",
-   "pb": 0.8365577674601034,
-   "price": 43.34
+   "name": "Riyadh Cables",
+   "pe": 12.68,
+   "date": "2026-09-15",
+   "source": "https://www.argaam.com/en/reports/company-dividend/61574"
   },
   {
-   "code": "CERA",
-   "name_ar": null,
-   "pb": 2.3306258076426065,
-   "price": 1.01
+   "name": "Finolex Cables",
+   "pe": 21.1,
+   "date": "2026-11-16",
+   "source": "univest.in (India)"
   },
   {
-   "code": "ATQA",
-   "name_ar": "عتاقة",
-   "pb": 4.628076674396333,
-   "price": 9.52
+   "name": "NKT",
+   "pe": 22.0,
+   "date": "2026-10-20",
+   "source": "koalagains (Denmark)"
   },
   {
-   "code": "AMII",
-   "name_ar": null,
-   "pb": 5.522109487924332,
-   "price": 7.87
+   "name": "Nexans",
+   "pe": 26.6,
+   "date": "2026-10-26",
+   "source": "Yahoo Finance (the 22 Sep page showed 33.5 trailing, 14.4 forward)"
+  },
+  {
+   "name": "KEI",
+   "pe": 34.4,
+   "date": "2026-11-25",
+   "source": "univest.in (India)"
+  },
+  {
+   "name": "Polycab",
+   "pe": 35.5,
+   "date": "2026-11-20",
+   "source": "univest.in (India)"
   }
  ],
- "multiples": {
-  "low": 0.837,
-  "median": 3.479,
-  "high": 5.522,
-  "min": 0.8365577674601034,
-  "max": 5.522109487924332
+ "peer_stats": {
+  "n": 6,
+  "median": 24.3,
+  "q1": 21.3,
+  "q3": 32.5,
+  "note": "median to Q3 is not used; range starts from Riyadh and a judged top"
  },
- "range": {
-  "low": 29.397,
-  "base": 122.264,
-  "high": 194.047
- },
- "price_marker": "inside",
- "review_flags": [
-  "peer P/B spread very wide (min 0.84, max 5.52, median 4.63)",
-  "feed drift: peer P/B changed vs 12:21 file: AMII"
+ "headline_ar": "السعر 115.93 جوه النطاق التقريبي (101.1 إلى 143.3).",
+ "method_ar": "الطريقة: مكرر الربحية (السعر على ربح السهم) من 12.7 لـ 18 مرة على ربح السهم 7.96، ومقارنة بشركات كابلات في السعودية وأوروبا والهند.",
+ "lines_ar": [
+  "ربح السهم 7.96 بعد استبعاد مكسب بيع جزء من الميناء الجاف (حوالي 0.25 للسهم، تقدير تقريبي ومش هيتكرر).",
+  "الأرباح اتأثرت بخسارة العملة وزيادة تكاليف التمويل، فنمو الربح (21%) أقل من نمو التشغيل (35%).",
+  "الحد الأعلى 18 مرة تقديرنا لخصم مخاطر مصر، مش رقم متقاس.",
+  "عدد الأسهم 2.14 مليار مستنتج من الأرباح وربح السهم، مش مؤكد من مستند."
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+ "confidence_ar": "ثقة ضعيفة: مكررات الشركات المقارنة من مواقع مالية عامة بتواريخ مختلفة (من سبتمبر لنوفمبر 2026)، والنطاق نفسه قرار تقديري، والربع الرابع لسه ماظهرش.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "9M 2026 results (Edge Consultancy)",
+   "url": "https://edgeconsultancykw.com/elsewedy-electric-nine-month-2026-net-profit-21-percent-revenue-32-percent/",
+   "date": "2026-11-12"
+  },
+  {
+   "label": "9M 2026 results (Shore Africa)",
+   "url": "https://shore.africa/2026/11/16/elsewedy-electric-led-by-egyptian-billionaire-brothers-posts-307-million-profit-in-9m-2026/",
+   "date": "2026-11-16"
+  },
+  {
+   "label": "EGX disclosure copy",
+   "url": "https://numbstr.com/disclosures/22900e0d-e1bb-4995-acd3-b5980e6b8ce2",
+   "date": "2026-11-12"
+  },
+  {
+   "label": "FY2025 attributable 17.33bn (Zawya)",
+   "url": "https://www.zawya.com/en/capital-markets/equities/egypt-elsewedy-electrics-consolidated-profits-drop-0.75-yoy-in-2025-356256",
+   "date": "2026-03"
+  },
+  {
+   "label": "FY2025 (Enterprise)",
+   "url": "https://enterpriseam.com/egypt/2026/03/16/madinet-masr-elsewedy-electric-juhayna-post-their-fy-2025-earnings/",
+   "date": "2026-03-16"
+  },
+  {
+   "label": "9M 2026 attributable 15.30bn (economyplusme)",
+   "url": "https://www.economyplusme.com/ar/news/34144",
+   "date": "2026-11"
+  }
+ ],
+ "open_caveats": [
+  "peer P/E from third-party pages on different dates",
+  "12x to 18x band is a judgment",
+  "shares 2.14bn implied, unconfirmed",
+  "9M 2025 attributable derived from the +20.69% growth",
+  "Q4 could carry more FX loss"
+ ]
 }

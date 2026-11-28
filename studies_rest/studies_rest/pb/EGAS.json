@@ -1,50 +1,89 @@
 {
  "code": "EGAS",
- "name_ar": null,
+ "name_ar": "غاز مصر",
  "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، شركتين بس، النطاق من أقل رقم لأعلى رقم بينهم، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
+ "status": "no_range",
  "as_of": "2026-11-26",
  "price": 48.08,
  "price_date": "2026-11-26",
- "own_bvps": 34.92,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 1.38,
- "peer_level": "sector_small",
- "peer_group_feed_label": "Utilities",
- "n_peers": 2,
- "peers": [
+ "basis": "none (no reliable range)",
+ "review_status": "PASS (EGAS v2, no-range card)",
+ "range": null,
+ "width_pct": null,
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": "أرباح الشركة جاية أساسًا من استثمارات مش من نشاط الغاز نفسه (النشاط خسران في النصف الأول)، والمراجع متحفظ على محاسبة الاستثمارات، فمفيش نطاق يعتمد عليه.",
+ "no_range_reason_en": "H1 2026 limited review: gross operating loss 78.2m; investment income 865.7m turned it into net profit 234.8m. 9M review qualified on 4.929bn of equity investments.",
+ "reference_only": {
+  "pe_ttm": 19.3,
+  "egx_non_finance_median_pe": 13.7,
+  "line_ar": "للمرجع بس: مكرر الربحية 19.3 مرة مقابل 13.7 وسيط البورصة (الشركات غير المالية)."
+ },
+ "dossier_only_not_on_card": {
+  "pe_on_ttm_eps_2_485_at_13_7x": 34.0,
+  "pb": 1.39,
+  "roe_pct": 7.2,
+  "tbill_364d_pct": 26.35,
+  "gas_peer_reference_band": "37.48 / 47.02 / 52.50 (4 peers, 3 Indian; weak; width 40%)",
+  "fy2025_profit_versions_m": [
+   312.3,
+   321.85
+  ],
+  "shares_m": 144.222
+ },
+ "headline_ar": "مفيش نطاق لسهم غاز مصر. آخر سعر 48.08.",
+ "method_ar": "الطريقة: مفيش. الأرباح مش جاية من النشاط التشغيلي فمكرر الربحية مش مقياس يعتمد عليه.",
+ "lines_ar": [
+  "أرباح الشركة جاية أساسًا من استثمارات مش من نشاط الغاز نفسه (النشاط خسران في النصف الأول)، والمراجع متحفظ على محاسبة الاستثمارات، فمفيش نطاق يعتمد عليه.",
+  "للمرجع بس: مكرر الربحية 19.3 مرة مقابل 13.7 وسيط البورصة (الشركات غير المالية).",
+  "المراجع متحفظ على محاسبة استثمارات بحوالي 4.93 مليار (مراجعة التسعة شهور).",
+  "عدد الأسهم 144.222 مليون: غير مؤكد على سجل البورصة."
+ ],
+ "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+ "confidence_level": "none",
+ "sources": [
   {
-   "code": "TAQA",
-   "name_ar": "طاقة عربية",
-   "pb": 4.130196016043517,
-   "price": 13.5
+   "label": "9M 2026 profit (EgyptOil&Gas)",
+   "url": "https://egyptoil-gas.com/news/egypt-gas-net-profit-climbs-20-5-in-9m-2026/",
+   "date": "2026-11-15"
   },
   {
-   "code": "EGTS",
-   "name_ar": "المصرية للمنتجعات السياحية",
-   "pb": 25.04808810162971,
-   "price": 11.85
+   "label": "9M 2026 profit (Zawya)",
+   "url": "https://www.zawya.com/en/capital-markets/egypt-gas-reports-20.5-yoy-net-profit-rise-in-9-months-2277531",
+   "date": "2026-11-16"
+  },
+  {
+   "label": "H1 auditor report (Youm7)",
+   "url": "https://www.youm7.com/story/2026/9/5/",
+   "date": "2026-09-05",
+   "url_status": "partial: full URL not kept in my notes; find by outlet and date"
+  },
+  {
+   "label": "9M qualified investments note (Youm7)",
+   "url": "https://www.youm7.com/story/2026/11/23/",
+   "date": "2026-11-23",
+   "url_status": "partial: full URL not kept in my notes; find by outlet and date"
+  },
+  {
+   "label": "FY2025 321.85m (Mubasher)",
+   "url": "https://english.mubasher.info/news/4564408/Egypt-Gas-announces-audited-financials-for-2025/",
+   "date": "2026-03-09"
+  },
+  {
+   "label": "FY2025 312.6m (Banker.news)",
+   "url": "https://www.banker.news/129479",
+   "date": "2026-03-10"
+  },
+  {
+   "label": "Dividend 0.50 (Foudalens)",
+   "url": "https://foudalens.com/en/news/286765",
+   "date": "2026-04-21"
   }
  ],
- "multiples": {
-  "low": 4.13,
-  "median": 14.589,
-  "high": 25.048,
-  "min": 4.130196016043517,
-  "max": 25.04808810162971
- },
- "range": {
-  "low": 144.226,
-  "base": null,
-  "high": 874.679
- },
- "price_marker": "below_all",
- "review_flags": [
-  "peer P/B spread very wide (min 4.13, max 25.05, median 25.05)"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B4"
+ "open_caveats": [
+  "FY2025 profit in two versions (312.3m vs 321.85m), unreconciled",
+  "bonus/split not confirmed on the register",
+  "9M investment-income split not found"
+ ]
 }
