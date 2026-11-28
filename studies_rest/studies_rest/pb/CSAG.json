@@ -17,9 +17,9 @@
   "total_m": 949.28,
   "last_day_with_right": "2026-12-01",
   "payment_date": "2026-12-06",
-  "show_until": "2026-12-06",
+  "show_until": "2026-12-01",
   "line_index_in_lines_ar": 1,
-  "expiry_rule": "drop this line and the pending_dividend key after show_until (payment date); line is lines_ar[1]",
+  "expiry_rule": "drop this line and the pending_dividend key after show_until (last day with the right, 2026-12-01 close); line is lines_ar[1]",
   "pct_of_price": 8.3,
   "source": "https://www.youlyou.com/93115"
  },

@@ -1,62 +1,64 @@
 {
- "method": "pb_peers",
- "rung": 4,
- "method_ar": "نطاق من P/B لـ4 شركات من قطاع التكنولوجيا (الصناعة فيها 3 بس)، من الأدنى للأعلى",
- "currency": "EGP",
+ "code": "HALN",
+ "name_ar": "إم إن تي حالا",
+ "status": "no_range",
+ "range": null,
+ "width_pct": null,
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
  "price": 20.9,
- "peer_level": "sector",
- "n_peers": 4,
- "range": {
-  "low": 19.25,
-  "base": 38.39,
-  "high": 68.83
+ "basis": "none (no reliable range)",
+ "review_status": "PASS (HALN, no-range card)",
+ "no_range_reason_ar": "مفيش نطاق لسهم حالا لسه. الشركة اتقيدت في 20 أكتوبر 2026 ومعندهاش غير نتايج ربع واحد كشركة مقيدة، وفيها مكسب لمرة واحدة 279 مليون، ومفيش شركات مقارنة بمكرر ربحية مناسب.",
+ "reference_only": {
+  "pe_9m_run_rate_ex_one_off": 17.1,
+  "eps_9m_run_rate_ex_one_off": 1.22,
+  "ipo_price": 24.5,
+  "line_ar": "للمرجع بس: مكرر الربحية حوالي 17 مرة على أرباح 9 شهور محوّلة لسنة بعد شطب مكسب لمرة واحدة (279 مليون). مش أرباح 12 شهر."
  },
- "multiples": {
-  "low": 3.6,
-  "median": 7.17,
-  "high": 12.85
+ "headline_ar": "مفيش نطاق لسهم حالا. آخر سعر 20.90.",
+ "method_ar": "الطريقة: مفيش. مفيش أرباح 12 شهر ولا شركات مقارنة مناسبة.",
+ "lines_ar": [
+  "للمرجع بس: مكرر الربحية حوالي 17 مرة على أرباح 9 شهور محوّلة لسنة بعد شطب مكسب لمرة واحدة (279 مليون). مش أرباح 12 شهر.",
+  "سعر الطرح كان 24.50 والسعر الحالي 20.90.",
+  "أرباح الربع الثالث 836.2 مليون فيها 279 مليون مكسب لمرة واحدة (إعفاء قرض داخلي لشركة تابعة برا مصر)."
+ ],
+ "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+ "confidence_level": "none",
+ "dossier_only_not_on_card": {
+  "shares_m": 1600,
+  "q3_2026_m": 836.2,
+  "one_off_m": 279,
+  "h1_m": 910.3,
+  "nine_m_2026_m": 1746,
+  "ex_one_off_9m_m": 1467,
+  "annualized_m": 1956,
+  "why_no_ttm": "9M 2025 comparison: unknown"
  },
- "peers": [
+ "sources": [
   {
-   "code": "RAYA",
-   "pb": 3.5952443104962146
+   "label": "Q3 and costs (Asharq)",
+   "url": "https://asharqbusiness.com/financial-reports/155342/",
+   "date": "2026-11-10"
   },
   {
-   "code": "FWRY",
-   "pb": 5.7771433369720375
+   "label": "Q3 one-off (Enterprise)",
+   "url": "https://enterpriseam.com/egypt/2026/11/10/mnt-halan-more-than-doubles-q-o-q-net-income-in-its-first-results-since-listing/",
+   "date": "2026-11-10"
   },
   {
-   "code": "EFIH",
-   "pb": 8.558928273329252
-  },
-  {
-   "code": "VERT",
-   "pb": 12.8526122517109
+   "label": "IPO price (Zawya)",
+   "url": "https://www.zawya.com/en/capital-markets/mnt-halan-sets-egx-ipo-price-at-egp-24.50share-1530104",
+   "date": "2026-10-06"
   }
  ],
- "price_marker": "inside",
- "confidence": "low",
- "confidence_ar": "ثقة ضعيفة جدا: إدراج جديد (أكتوبر 2026)، 4 شركات مشابهة بس، ومفيش ربحية",
- "review_flags": [
-  "IPO 21 Oct 2026 (offer price 24.50 per TradingView page and Arab Finance), about 5 weeks of trading; peers are fintech/software, not lenders like Halan itself",
-  "feed 52-week low shows 0.10, not usable, so no 52-week range given"
+ "open_caveats": [
+  "No 9M 2025 comparison",
+  "No usable consumer-finance P/E peers",
+  "Recheck after Q4 results"
  ],
- "code": "HALN",
- "name_ar": null,
- "app_batch": "B5",
- "as_of": "2026-11-26",
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "price_date": "2026-11-26",
- "own_bvps_date": "last quarter in feed, date not given",
- "basis": "P/B only",
- "status": "range",
  "tier": 3,
- "own_bvps": 5.3552,
- "own_pb_at_price": 3.9,
- "own_bvps_source": "feed book_value_per_share_fq (TradingView)",
- "single_source": {
-  "is_single_source": true,
-  "source": "TradingView only",
-  "as_of": "2026-11-26 close"
- }
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }

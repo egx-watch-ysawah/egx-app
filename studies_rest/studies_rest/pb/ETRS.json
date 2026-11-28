@@ -1,50 +1,72 @@
 {
  "code": "ETRS",
  "name_ar": "إيجيترانس",
- "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، شركتين بس، النطاق من أقل رقم لأعلى رقم بينهم، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "status": "no_range",
+ "range": null,
+ "width_pct": null,
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
  "price": 11.03,
- "price_date": "2026-11-26",
- "own_bvps": 5.36,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 2.06,
- "peer_level": "industry_small",
- "peer_group_feed_label": "Other Transportation",
- "n_peers": 2,
- "peers": [
+ "basis": "none (no reliable range)",
+ "review_status": "PASS as no-range (ETRS)",
+ "no_range_reason_ar": "مفيش نطاق لسهم إيجيترانس. مفيش غير شركتين للمقارنة (موانئ مش نقل بحري)، وأرباح آخر 12 شهر مش مقارنة متماثلة بسبب تبادل أسهم نوسكو.",
+ "reference_only": {
+  "pe_ttm": 12.5,
+  "eps_ttm": 0.884,
+  "line_ar": "للمرجع بس: مكرر الربحية 12.5 مرة على أرباح آخر 12 شهر (ربح السهم 0.884).",
+  "offer": {
+   "label_ar": "خطاب نوايا، مش عرض رسمي",
+   "low": 11.25,
+   "high": 12.25,
+   "fra_deadline": "2026-12-21",
+   "source": "https://www.zawya.com/en/economy/egypt-fra-extends-agls-egytrans-tender-offer-deadline-to-december-21-930365",
+   "source_date": "2026-09-17",
+   "show_until": "2026-12-21",
+   "line_ar": "شركة أفريكا جلوبال لوجيستيكس قدمت خطاب نوايا بسعر مبدئي من 11.25 لـ 12.25 للسهم، والسعر ممكن يتغير بعد الفحص النافي للجهالة. مهلة تقديم العرض الإلزامي لحد 21 ديسمبر 2026. لسه مفيش عرض رسمي في اللي لقيناه (الأهلي فاروس 18 نوفمبر بتقول لسه في انتظار العرض)، وآخر خبر في الصفقة 28 أكتوبر 2026 (إخطار جهاز حماية المنافسة بعزم الاستحواذ على 75% لـ 100%). السعر مش حدّ أقصى ولا مضمون."
+  }
+ },
+ "headline_ar": "مفيش نطاق لسهم إيجيترانس. آخر سعر 11.03.",
+ "method_ar": "الطريقة: مفيش. المقارنات قليلة وأرباح 12 شهر مش متماثلة.",
+ "lines_ar": [
+  "للمرجع بس: مكرر الربحية 12.5 مرة على أرباح آخر 12 شهر (ربح السهم 0.884).",
+  "شركة أفريكا جلوبال لوجيستيكس قدمت خطاب نوايا بسعر مبدئي من 11.25 لـ 12.25 للسهم، والسعر ممكن يتغير بعد الفحص النافي للجهالة. مهلة تقديم العرض الإلزامي لحد 21 ديسمبر 2026. لسه مفيش عرض رسمي في اللي لقيناه، وآخر خبر في الصفقة 28 أكتوبر 2026.",
+  "أرباح 9 شهور 180.45 مليون مقابل 111.29 مليون، لكن المقارنة مش متماثلة (تبادل أسهم نوسكو)."
+ ],
+ "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+ "confidence_level": "none",
+ "dossier_only_not_on_card": {
+  "candidate_range": "ALCN 13.9 and Pipavav 15.3 on EPS 0.884: 12.29 / 12.91 / 13.53 (rejected: 2 peers, other market)",
+  "feed_eps": 0.8086,
+  "feed_pe": 13.64,
+  "ttm_profit_m": 198.86,
+  "shares_m": 224.95,
+  "nine_m_2026_m": 180.45,
+  "nine_m_2025_m": 111.29
+ },
+ "sources": [
   {
-   "code": "CSAG",
-   "name_ar": "القناة للتوكيلات الملاحية",
-   "pb": 5.025522493754294,
-   "price": 38.18
+   "label": "LOI and FRA deadline (Zawya)",
+   "url": "https://www.zawya.com/en/economy/egypt-fra-extends-agls-egytrans-tender-offer-deadline-to-december-21-930365",
+   "date": "2026-09-17"
   },
   {
-   "code": "ALCN",
-   "name_ar": "الاسكندرية لتداول الحاويات",
-   "pb": 11.350808749719631,
-   "price": 30.87
+   "label": "Competition authority notice (Youm7)",
+   "url": "https://www.youm7.com/story/2026/10/28/%D8%A7%D8%B3%D8%AA%D8%AD%D9%88%D8%A7%D8%B0-%D8%A3%D9%81%D8%B1%D9%8A%D9%83%D8%A7-%D8%AC%D9%84%D9%88%D8%A8%D8%A7%D9%84-%D9%84%D9%88%D8%AC%D9%8A%D8%B3%D8%AA%D9%8A%D9%83%D8%B3-%D8%B9%D9%84%D9%89-75-%D9%88100-%D9%85%D9%86-%D8%A7%D9%8A%D8%AC%D9%8A%D8%AA%D8%B1%D8%A7%D9%86%D8%B3-%D9%86%D9%88%D8%B3%D9%83%D9%88/7596975",
+   "date": "2026-10-28"
+  },
+  {
+   "label": "Ahli Pharos view (Al Mal)",
+   "url": "https://almalnews.com/2148154/",
+   "date": "2026-11-18"
   }
  ],
- "multiples": {
-  "low": 5.026,
-  "median": 8.188,
-  "high": 11.351,
-  "min": 5.025522493754294,
-  "max": 11.350808749719631
- },
- "range": {
-  "low": 26.937,
-  "base": null,
-  "high": 60.84
- },
- "price_marker": "below_all",
- "review_flags": [
-  "feed drift: peer P/B changed vs 12:21 file: CSAG"
+ "open_caveats": [
+  "Shares 224.95m: dossier figure, not rechecked on the register",
+  "Two EPS versions differ by 9% (0.884 from filings, 0.8086 feed)",
+  "LOI is not an offer; may lapse"
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }
