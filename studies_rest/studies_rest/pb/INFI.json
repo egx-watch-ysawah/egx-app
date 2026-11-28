@@ -1,74 +1,109 @@
 {
  "code": "INFI",
- "name_ar": null,
- "tier": 2,
- "confidence_ar": "ثقة منخفضة جدا: P/B بس، 6 شركات من قطاع أوسع مش نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
+ "name_ar": "الإسماعيلية الوطنية للصناعات الغذائية (فوديكو)",
+ "tier": 3,
+ "status": "range",
  "as_of": "2026-11-26",
  "price": 144.72,
  "price_date": "2026-11-26",
- "own_bvps": 13.63,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 10.62,
- "peer_level": "sector",
- "peer_group_feed_label": "Consumer Non-Durables",
- "n_peers": 6,
+ "basis": "peer P/E (4 EGX food names), own TTM EPS from filings",
+ "review_status": "pending market review",
+ "range": {
+  "low": 27.8,
+  "base": 30.7,
+  "high": 32.2
+ },
+ "width_pct": 15.8,
+ "width_definition": "high/low - 1",
+ "price_marker": "above",
+ "above_range_flag": true,
+ "above_range_pct": 349.4,
+ "eps": {
+  "base": 2.66,
+  "basis": "TTM: FY2025 net 71.246m (Zawya 5 Feb 2026, unaudited) + 9M26 47.0m - 9M25 64.1m (restated on current shares per statements) = 54.1m on 20.3665m shares (0.4 bonus shares per share already distributed, last day with right 17 Feb 2026)",
+  "shares_bn": 0.0203665,
+  "shares_status": "20,366,500, statements; bonus already effective"
+ },
+ "multiples": {
+  "low": 10.47,
+  "base": 11.53,
+  "high": 12.13,
+  "low_label": "Q1 of 4 peers",
+  "base_label": "median (الوسيط)",
+  "high_label": "Q3 of 4 peers"
+ },
  "peers": [
   {
-   "code": "COSG",
-   "name_ar": "القاهرة للزيوت والصابون",
-   "pb": 1.9074461573500736,
-   "price": 1.34
+   "name": "عبور لاند",
+   "pe": 8.4,
+   "date": "2026-11-26",
+   "source": "P/E 26 نوفمبر 2026: OLFI وJUFO معاد بناؤهم على 12 شهر، وEAST وEFID من بيانات السوق"
   },
   {
-   "code": "EDFM",
-   "name_ar": null,
-   "pb": 3.5769779481933686,
-   "price": 354.4
+   "name": "ايسترن كومباني",
+   "pe": 11.16,
+   "date": "2026-11-26",
+   "source": "P/E 26 نوفمبر 2026: OLFI وJUFO معاد بناؤهم على 12 شهر، وEAST وEFID من بيانات السوق"
   },
   {
-   "code": "JUFO",
-   "name_ar": "جهينة",
-   "pb": 3.655187269447212,
-   "price": 21.72
+   "name": "إيديتا",
+   "pe": 12.82,
+   "date": "2026-11-26",
+   "source": "P/E 26 نوفمبر 2026: OLFI وJUFO معاد بناؤهم على 12 شهر، وEAST وEFID من بيانات السوق"
   },
   {
-   "code": "OLFI",
-   "name_ar": null,
-   "pb": 5.178015000676281,
-   "price": 20.29
-  },
-  {
-   "code": "EFID",
-   "name_ar": "ايديتا",
-   "pb": 6.41145272080381,
-   "price": 21.3
-  },
-  {
-   "code": "EAST",
-   "name_ar": "ايسترن كومباني",
-   "pb": 6.832822371442402,
-   "price": 33.03
+   "name": "جهينة",
+   "pe": 11.9,
+   "date": "2026-11-26",
+   "source": "P/E 26 نوفمبر 2026: OLFI وJUFO معاد بناؤهم على 12 شهر، وEAST وEFID من بيانات السوق"
   }
  ],
- "multiples": {
-  "low": 3.597,
-  "median": 4.417,
-  "high": 6.103,
-  "min": 1.9074461573500736,
-  "max": 6.832822371442402
+ "peer_stats": {
+  "n": 4,
+  "median": 11.53,
+  "q1": 10.47,
+  "q3": 12.13,
+  "note": "food names (Team C, 26 Nov 2026): OLFI 8.4 and JUFO 11.9 rebuilt TTM; EAST 11.16 and EFID 12.82 market-data feed"
  },
- "range": {
-  "low": 49.021,
-  "base": 60.198,
-  "high": 83.185
- },
- "price_marker": "above_all",
- "review_flags": [
-  "feed drift: peer P/B changed vs 12:21 file: EDFM"
+ "headline_ar": "السعر 144.72 فوق النطاق التقريبي (27.8 إلى 32.2) بحوالي 349%.",
+ "method_ar": "الطريقة: مكرر الربحية من حوالي 10.47 لـ حوالي 12.13 مرة (الوسيط حوالي 11.53) على ربح السهم 2.66، ومقارنة بـ 4 شركات.",
+ "lines_ar": [
+  "ربح السهم 2.66 محسوب على 12 شهر: أرباح 2025 (71.2 مليون) زائد 9 شهور 2026 (47.0) ناقص 9 شهور 2025 (64.1) يعني 54.1 مليون على 20.37 مليون سهم؛ الأسهم المجانية (0.4 سهم لكل سهم) اتوزعت فعلًا في فبراير 2026.",
+  "الشركات المشابهة (أغذية، سعر 26 نوفمبر 2026): عبور لاند حوالي 8.4 (ربح 12 شهر معاد بناؤه) وجهينة حوالي 11.9 (ربح 12 شهر معاد بناؤه) وايسترن كومباني حوالي 11.16 وإيديتا حوالي 12.82 (الاتنين مكرر من بيانات السوق، مش معاد بناؤه من القوائم).",
+  "السعر حوالي 54 مرة ربح السهم الـ12 شهر، يعني بعيد جدًا عن مكررات الشركات المشابهة؛ نطاق المكررات وحده مش بيفسر السعر.",
+  "الربح 9 شهور نزل 26.6% (47.0 مليون من 64.1) والمبيعات زادت 0.7% بس، وهامش مجمل الربح نزل لـ 23.9% من 34.9%.",
+  "مراقب الحسابات متحفظ في استنتاجه (مخزون وتكلفة مبيعات)، والقوائم مش مراجعة كاملة.",
+  "السعر حوالي 10.6 مرة القيمة الدفترية للسهم 13.6."
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B5"
+ "confidence_ar": "ثقة ضعيفة جدًا: ربح 2025 من خبر غير مراجع، والشركات المشابهة أكبر بكتير، والمراقب متحفظ، والسعر بعيد عن النطاق من غير سبب منشور.",
+ "confidence_level": "very_weak_to_weak",
+ "sources": [
+  {
+   "label": "قوائم فوديكو 9 شهور حتى 30 سبتمبر 2026",
+   "url": "https://foudalens.com/disclosures/INFI.CA/financial_statement/2026-11-02_296943_1.pdf",
+   "date": "2026-11-02"
+  },
+  {
+   "label": "أرباح 2025: 71.246 مليون (زاوية / آراب فاينانس)",
+   "url": "https://www.zawya.com/en/capital-markets/equities/egypt-foodicos-net-profits-fall-25.3-yoy-in-2025-363106",
+   "date": "2026-02-05"
+  },
+  {
+   "label": "نهاية حق الأسهم المجانية 17 فبراير 2026 (البورصة نيوز)",
+   "url": "https://www.alborsaanews.com/2026/02/17/1950098",
+   "date": "2026-02-17"
+  },
+  {
+   "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
+   "url": "https://startamarkets.com/api/v1/egx/stock/INFI",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "FY2025 net is a news figure (unaudited); 9M25 restated figure from the stock page",
+  "food peers: OLFI and JUFO rebuilt TTM, EAST and EFID market-data feed (Team C)",
+  "auditor conservative conclusion on inventory and cost of sales",
+  "price far above range with no published cause; stated plainly, not adjusted",
+  "bonus shares already effective (17 Feb 2026); no further pending bonus/split found as of 2026-11-29"
+ ]
 }
