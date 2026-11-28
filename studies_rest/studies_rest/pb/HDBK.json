@@ -1,72 +1,114 @@
 {
  "code": "HDBK",
- "name_ar": "بنك التعمير والاسكان",
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 6 شركات من نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
+ "name_ar": "بنك التعمير والإسكان",
+ "tier": 3,
+ "status": "range",
  "as_of": "2026-11-26",
  "price": 100.27,
  "price_date": "2026-11-26",
- "own_bvps": 43.19,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 2.32,
- "peer_level": "industry",
- "peer_group_feed_label": "Regional Banks",
- "n_peers": 6,
+ "basis": "peer P/E (6 EGX banks, feed P/E fallback labeled), own TTM EPS after staff/board share",
+ "review_status": "pending market review",
+ "range": {
+  "low": 66.0,
+  "base": 70.1,
+  "high": 92.8
+ },
+ "width_pct": 40.6,
+ "width_definition": "high/low - 1",
+ "price_marker": "above",
+ "above_range_flag": true,
+ "above_range_pct": 8.0,
+ "eps": {
+  "base": 15.74,
+  "basis": "TTM standalone: FY2025 net 17,200m (Ahram 15 Feb 2026) less 10.1% staff/board share (same ratio as 9M26) + 9M26 after staff/board 13,298.5m - 9M25 after staff/board (printed EPS 11.33 x 1,062.6m) = 16722m on 1,062.6m shares (2026 bonus shares already included); standalone statements, no consolidated found",
+  "shares_bn": 1.0626,
+  "shares_status": "1,062.6m, statements note 15"
+ },
+ "multiples": {
+  "low": 4.19,
+  "base": 4.46,
+  "high": 5.89,
+  "low_label": "Q1 of 6 EGX banks",
+  "base_label": "median (الوسيط)",
+  "high_label": "Q3 of 6 EGX banks"
+ },
  "peers": [
   {
-   "code": "FAIT",
-   "name_ar": null,
-   "pb": 0.6473452029648082,
-   "price": 47.48
+   "name": "البنك التجاري الدولي",
+   "pe": 6.29,
+   "date": "2026-11-26",
+   "source": "P/E من بيانات السوق بتاريخ 26 نوفمبر 2026، مش معاد بناؤه من القوائم (TradingView scanner)"
   },
   {
-   "code": "EXPA",
-   "name_ar": "البنك المصري لتنمية الصادرات",
-   "pb": 0.8996671926843085,
-   "price": 14.23
+   "name": "مصرف أبوظبي الإسلامي",
+   "pe": 4.2,
+   "date": "2026-11-26",
+   "source": "P/E من بيانات السوق بتاريخ 26 نوفمبر 2026، مش معاد بناؤه من القوائم (TradingView scanner)"
   },
   {
-   "code": "SAUD",
-   "name_ar": null,
-   "pb": 0.9792015257012289,
-   "price": 21.77
+   "name": "البنك المصري لتنمية الصادرات",
+   "pe": 3.91,
+   "date": "2026-11-26",
+   "source": "P/E من بيانات السوق بتاريخ 26 نوفمبر 2026، مش معاد بناؤه من القوائم (TradingView scanner)"
   },
   {
-   "code": "ADIB",
-   "name_ar": "مصرف أبو ظبي الإسلامي",
-   "pb": 1.4546287438183023,
-   "price": 45.98
+   "name": "كريدي أجريكول مصر",
+   "pe": 7.88,
+   "date": "2026-11-26",
+   "source": "P/E من بيانات السوق بتاريخ 26 نوفمبر 2026، مش معاد بناؤه من القوائم (TradingView scanner)"
   },
   {
-   "code": "COMI",
-   "name_ar": "البنك التجاري الدولي",
-   "pb": 1.6372901023737874,
-   "price": 124.25
+   "name": "بنك فيصل الإسلامي",
+   "pe": 4.19,
+   "date": "2026-11-26",
+   "source": "P/E من بيانات السوق بتاريخ 26 نوفمبر 2026، مش معاد بناؤه من القوائم (TradingView scanner)"
   },
   {
-   "code": "CANA",
-   "name_ar": null,
-   "pb": 2.086613229853205,
-   "price": 32.22
+   "name": "بنك البركة مصر",
+   "pe": 4.71,
+   "date": "2026-11-26",
+   "source": "P/E من بيانات السوق بتاريخ 26 نوفمبر 2026، مش معاد بناؤه من القوائم (TradingView scanner)"
   }
  ],
- "multiples": {
-  "low": 0.92,
-  "median": 1.217,
-  "high": 1.592,
-  "min": 0.6473452029648082,
-  "max": 2.086613229853205
+ "peer_stats": {
+  "n": 6,
+  "median": 4.46,
+  "q1": 4.19,
+  "q3": 5.89,
+  "note": "bank peer P/Es are feed values labeled fallback; EXPA 3.91, COMI 6.29, ADIB 4.20 are TTM feed values as of 26 Nov relayed by the reviewer from the CANA card; earlier 9M-annualized page values were COMI 5.6, ADIB 4.7, EXPA 9.3 (ex-items); CANA 7.88, FAIT 4.19, SAUD 4.71 are feed values from the same 26 Nov scanner snapshot (confirmed by Team A); CANA own card rebuilds TTM at 6.84x but its peer grid uses the feed figure"
  },
- "range": {
-  "low": 39.715,
-  "base": 52.559,
-  "high": 68.742
- },
- "price_marker": "above_all",
- "review_flags": [],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+ "headline_ar": "السعر 100.27 فوق النطاق التقريبي (66.0 إلى 92.8) بحوالي 8%.",
+ "method_ar": "الطريقة: مكرر الربحية من حوالي 4.2 لـ حوالي 5.9 مرة على ربح السهم 15.74 (12 شهر متتاليين بعد نصيب العاملين والمجلس)، ومقارنة بـ 6 بنوك في البورصة المصرية.",
+ "lines_ar": [
+  "ربح السهم 15.74 محسوب على 12 شهر: أرباح 2025 بعد نصيب العاملين والمجلس زائد 9 شهور 2026 ناقص 9 شهور 2025، على 1,062.6 مليون سهم (بعد الأسهم المجانية).",
+  "البنوك المشابهة (P/E من بيانات السوق بتاريخ 26 نوفمبر 2026، مش معاد بناؤها من القوائم): التصدير حوالي 3.9 وفيصل حوالي 4.2 وأبوظبي الإسلامي حوالي 4.2 والبركة حوالي 4.7 والتجاري الدولي حوالي 6.3 وكريدي أجريكول حوالي 7.9 مرة؛ الوسيط حوالي 4.5.",
+  "القوائم مستقلة للبنك مش مجمعة، والربع التالت لوحده 33.1% من ربح 9 شهور.",
+  "في ربح 9 شهور أرباح مشاريع الإسكان 596.2 مليون وإيراد توزيعات 318.4 مليون وخسائر الائتمان زادت لـ 1,066.2 مليون من 424.9.",
+  "حساب تاني بطريقة العائد على حقوق المساهمين (نموذج الباقي) في صفحة السهم بيطلع 125.58 جنيه، فوق النطاق وفوق السعر."
+ ],
+ "confidence_ar": "ثقة ضعيفة: مكررات البنوك من مصدر تاني مش من القوائم (ولو استخدمنا أرقام 9 شهور محوّلة لسنة كاملة النطاق بيبقى 74.0 إلى 115.0 والسعر جوه)، وربح 2025 من خبر مش من قراءة القوائم، والقوائم مستقلة.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "قوائم التعمير والإسكان 9 شهور حتى 30 سبتمبر 2026 (مستقلة)",
+   "url": "https://foudalens.com/disclosures/HDBK.CA/",
+   "date": "2026-11"
+  },
+  {
+   "label": "أرباح 2025: 17.2 مليار (بوابة الأهرام)",
+   "url": "https://gate.ahram.org.eg/News/5530929.aspx",
+   "date": "2026-02-15"
+  },
+  {
+   "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
+   "url": "https://startamarkets.com/api/v1/egx/stock/HDBK",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "FY2025 net 17.2bn is a news figure; staff share ratio assumed equal to 9M26 (10.1%)",
+  "bank peer P/Es are feed values, not rebuilt from filings",
+  "standalone statements only",
+  "no pending bonus/split found in free news as of 2026-11-29"
+ ]
 }
