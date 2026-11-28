@@ -1,81 +1,75 @@
 {
  "code": "MPRC",
- "name_ar": "مدينة الانتاج الاعلامى",
- "tier": 2,
- "confidence_ar": "ثقة منخفضة جدا: P/B بس، 7 شركات من قطاع أوسع مش نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
+ "name_ar": "مدينة الإنتاج الإعلامي",
+ "tier": 3,
+ "status": "range",
  "as_of": "2026-11-26",
  "price": 36.71,
  "price_date": "2026-11-26",
- "own_bvps": 21.7545,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 1.69,
- "peer_level": "sector",
- "peer_group_feed_label": "Consumer Services",
- "n_peers": 7,
- "peers": [
+ "basis": "market multiples (EGX non-finance fallback) x own run-rate EPS ex FX gain and staff share",
+ "review_status": "pending market review",
+ "range": {
+  "low": 32.0,
+  "base": 49.2,
+  "high": 71.9
+ },
+ "width_pct": 124.7,
+ "width_definition": "high/low - 1",
+ "price_marker": "inside",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "eps": {
+  "base": 3.5936,
+  "basis": "9M26 attributable 746.3m less estimated staff share 74.6m less FX gain 84.2m after 22.5% tax (65.2m) = 606.4m x 4/3 / 225m shares; TTM not built: FY2025 net profit not found in free sources (only gross profit 868m, Ahram 30 Mar 2026)",
+  "shares_bn": 0.225,
+  "shares_status": "225,000,000 weighted, statements notes 22 and 36"
+ },
+ "multiples": {
+  "low": 8.9,
+  "base": 13.7,
+  "high": 20.0,
+  "low_label": "EGX non-finance Q1 (fallback)",
+  "high_label": "EGX non-finance Q3 (fallback)"
+ },
+ "peers": [],
+ "peer_stats": {
+  "n": 0,
+  "note": "no usable listed peers on the EGX; EGX non-finance market multiples used as labeled fallback (Q1 8.9, median 13.7, Q3 20.0)"
+ },
+ "headline_ar": "السعر 36.71 جوه النطاق التقريبي (32.0 إلى 71.9).",
+ "method_ar": "الطريقة: مفيش شركات مشابهة مقيدة مناسبة، فاستخدمنا مكررات سوق البورصة للشركات غير المالية (من 8.9 لـ 20.0 مرة، وسيطها 13.7) على ربح السهم 3.5936.",
+ "lines_ar": [
+  "ربح السهم 3.59 محسوب من ربح 9 شهور 746.3 مليون بعد حصة العاملين التقديرية 74.6 مليون وبعد شيل مكسب فروق العملة 84.2 مليون، محوّل لسنة كاملة (مش 12 شهر متتاليين لأن ربح 2025 الكامل ما لقيناهوش).",
+  "مفيش شركات مقيدة مشابهة (مدن إنتاج إعلامي) في البورصة المصرية، فالنطاق بمكررات السوق للشركات غير المالية.",
+  "السعر حوالي 10.2 مرة ربح السهم وحوالي 1.69 مرة القيمة الدفترية للسهم 21.75.",
+  "الشركة من غير قروض بنكية والنقدية الموجودة حوالي 2,103.5 مليون (حوالي 9.3 جنيه للسهم)، والنقدية مش داخلة في الحساب.",
+  "فوايد دائنة 170.0 مليون وفروق عملة 84.2 مليون في الإيرادات التمويلية (33.7% من صافي الربح)؛ الفوايد لو نزلت بيتأثر الربح.",
+  "حساب تاني بطريقة العائد على حقوق المساهمين في صفحة السهم بيطلع 18.95 جنيه، تحت النطاق."
+ ],
+ "confidence_ar": "ثقة ضعيفة جدًا: النطاق بمكررات السوق كله مش شركات مشابهة، وربح السهم متحول من 9 شهور مش 12 شهر، وحصة العاملين تقدير.",
+ "confidence_level": "very_weak_to_weak",
+ "sources": [
   {
-   "code": "ELWA",
-   "name_ar": null,
-   "pb": 0.653371633075909,
-   "price": 1.11
+   "label": "قوائم مدينة الإنتاج الإعلامي المجمعة 9 شهور حتى 30 سبتمبر 2026",
+   "url": "https://foudalens.com/disclosures/MPRC.CA/",
+   "date": "2026-11"
   },
   {
-   "code": "MHOT",
-   "name_ar": null,
-   "pb": 3.4971631564658403,
-   "price": 15.2
+   "label": "مجمل أرباح 2025: 868 مليون (بوابة الأهرام)",
+   "url": "https://gate.ahram.org.eg/News/5587109.aspx",
+   "date": "2026-03-30"
   },
   {
-   "code": "TALM",
-   "name_ar": "تعليم لخدمات الإدارة",
-   "pb": 6.498858220648452,
-   "price": 19.95
-  },
-  {
-   "code": "SDTI",
-   "name_ar": "شارم دريمز",
-   "pb": 8.731937414191682,
-   "price": 84.08
-  },
-  {
-   "code": "CIRA",
-   "name_ar": null,
-   "pb": 8.73365516950325,
-   "price": 37.25
-  },
-  {
-   "code": "MMAT",
-   "name_ar": null,
-   "pb": 9.647097625329815,
-   "price": 4.68
-  },
-  {
-   "code": "CAED",
-   "name_ar": null,
-   "pb": 11.263243110063003,
-   "price": 99.2
+   "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
+   "url": "https://startamarkets.com/api/v1/egx/stock/MPRC",
+   "date": "2026-11-26"
   }
  ],
- "multiples": {
-  "low": 4.998,
-  "median": 8.732,
-  "high": 9.19,
-  "min": 0.653371633075909,
-  "max": 11.263243110063003
- },
- "range": {
-  "low": 108.729,
-  "base": 189.959,
-  "high": 199.932
- },
- "price_marker": "below_all",
- "review_flags": [
-  "peer P/B spread very wide (min 0.65, max 11.26, median 8.73)",
-  "feed drift: peer P/B changed vs 12:21 file: MHOT"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+ "open_caveats": [
+  "no TTM: FY2025 net profit not found; 9M annualized x4/3 used",
+  "staff share 74.6m is an estimate (10% per board proposal)",
+  "fallback multiples are market-wide, not peers",
+  "free float 21.84%",
+  "no pending bonus/split found in free news as of 2026-11-29"
+ ]
 }
