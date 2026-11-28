@@ -1,72 +1,46 @@
 {
  "code": "CRST",
- "name_ar": null,
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 6 شركات من نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
+ "name_ar": "كرستمارك للمقاولات والتطوير العقاري",
+ "tier": 3,
+ "status": "no_range",
  "as_of": "2026-11-26",
  "price": 1.39,
  "price_date": "2026-11-26",
- "own_bvps": 0.27,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 5.15,
- "peer_level": "industry",
- "peer_group_feed_label": "Engineering & Construction",
- "n_peers": 6,
- "peers": [
+ "basis": "none",
+ "review_status": "pending market review",
+ "range": null,
+ "width_pct": null,
+ "width_definition": "high/low - 1",
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": "ربح 9 شهور فيه 135 مليون إيراد في ربع واحد، ومراقب الحسابات متحفظ على مشروع بتكلفة حوالي 80 مليون، وحقوق الملكية صغيرة (300.6 مليون) قدام أرصدة أطراف ذات علاقة 2.18 مليار؛ مفيش ربح متكرر نبني عليه نطاق.",
+ "no_range_reason_en": "9M profit 61.9m (-40.3%), revenue 223.4m (-20.5%) with 135m in one quarter; auditor conservative conclusion on an 80m project / 169.76m North Coast extracts; equity 300.6m vs related-party balances 2.18bn and work in progress 3.10bn.",
+ "headline_ar": "مفيش نطاق لسهم كرستمارك للمقاولات والتطوير العقاري. آخر سعر 1.39.",
+ "method_ar": "الطريقة: مفيش. ربح 9 شهور فيه 135 مليون إيراد في ربع واحد، ومراقب الحسابات متحفظ على مشروع بتكلفة حوالي 80 مليون، وحقوق الملكية صغيرة (300.6 مليون) قدام أرصدة أطراف ذات علاقة 2.18 مليار.",
+ "lines_ar": [
+  "ربح 9 شهور 61.9 مليون جنيه نزل 40.3%، والإيرادات 223.4 مليون نزلت 20.5%، منها 135 مليون في ربع واحد.",
+  "ربح السهم المطبوع 0.055 على 1,122.5 مليون سهم؛ السعر 1.39 يعني حوالي 5.2 مرة القيمة الدفترية للسهم 0.268.",
+  "مراقب الحسابات متحفظ في استنتاجه، والقوائم مش مراجعة كاملة.",
+  "حقوق الملكية 300.6 مليون مقابل أعمال تحت التنفيذ 3.10 مليار وأرصدة أطراف ذات علاقة 2.18 مليار.",
+  "للمرجع بس: السعر حوالي 19 مرة ربح السهم المحوّل لسنة كاملة 0.0735، مقابل 13.7 وسيط البورصة (الشركات غير المالية)."
+ ],
+ "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+ "confidence_level": "none",
+ "sources": [
   {
-   "code": "GGCC",
-   "name_ar": null,
-   "pb": 1.202018088395992,
-   "price": 0.517
+   "label": "قوائم كرستمارك 9 شهور حتى 30 سبتمبر 2026",
+   "url": "https://foudalens.com/disclosures/CRST.CA/financial_statement/2026-11-12_297481_1.pdf",
+   "date": "2026-11-12"
   },
   {
-   "code": "ORAS",
-   "name_ar": "اوراسكوم كونستراكشون ليميتد",
-   "pb": 1.5240366690127418,
-   "price": 790
-  },
-  {
-   "code": "IEEC",
-   "name_ar": "المشروعات الصناعية والهندسية",
-   "pb": 2.5746192893401014,
-   "price": 0.634
-  },
-  {
-   "code": "AREH",
-   "name_ar": null,
-   "pb": 3.1670377222413846,
-   "price": 1.01
-  },
-  {
-   "code": "FNAR",
-   "name_ar": null,
-   "pb": 3.4997912468913945,
-   "price": 9.64
-  },
-  {
-   "code": "NCCW",
-   "name_ar": "النصر للأعمال المدنية",
-   "pb": 3.9740800811726995,
-   "price": 5.17
+   "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
+   "url": "https://startamarkets.com/api/v1/egx/stock/CRST",
+   "date": "2026-11-26"
   }
  ],
- "multiples": {
-  "low": 1.787,
-  "median": 2.871,
-  "high": 3.417,
-  "min": 1.202018088395992,
-  "max": 3.9740800811726995
- },
- "range": {
-  "low": 0.482,
-  "base": 0.775,
-  "high": 0.922
- },
- "price_marker": "above_all",
- "review_flags": [],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B4"
+ "open_caveats": [
+  "cash flow statement not read",
+  "no pending bonus/split found in free news as of 2026-11-29"
+ ]
 }
