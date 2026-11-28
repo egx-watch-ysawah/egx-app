@@ -1,72 +1,140 @@
 {
  "code": "SAUD",
- "name_ar": null,
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 6 شركات من نفس النشاط، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
+ "name_ar": "بنك البركة مصر",
+ "tier": 3,
+ "status": "range",
  "as_of": "2026-11-26",
  "price": 21.77,
  "price_date": "2026-11-26",
- "own_bvps": 22.2324,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 0.98,
- "peer_level": "industry",
- "peer_group_feed_label": "Regional Banks",
- "n_peers": 6,
+ "basis": "peer P/E (6 EGX banks, market-data P/E), own TTM EPS from consolidated results",
+ "review_status": "pending market review",
+ "range": {
+  "low": 23.1,
+  "base": 28.9,
+  "high": 34.9
+ },
+ "width_pct": 51.1,
+ "width_definition": "high/low - 1",
+ "price_marker": "below",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "eps": {
+  "base": 5.5,
+  "basis": "TTM consolidated attributable: FY2025 4,003m (Mubasher 11 Feb 2026) + 9M26 2,948m - 9M25 2,951m (Arab Finance 9 Nov 2026) = 4,000m on 727.14m shares (issued capital 5.09bn / par 7) before the pending Tawfik Leasing share issue",
+  "shares_bn": 0.72714,
+  "shares_status": "pre-issue 727.14m; post-issue 779.67m if the 52.53m new shares are listed"
+ },
+ "multiples": {
+  "low": 4.19,
+  "base": 5.25,
+  "high": 6.35,
+  "low_label": "Q1 of 6 peers",
+  "base_label": "median (الوسيط)",
+  "high_label": "Q3 of 6 peers"
+ },
  "peers": [
   {
-   "code": "FAIT",
-   "name_ar": null,
-   "pb": 0.6473452029648082,
-   "price": 47.48
+   "name": "البنك التجاري الدولي",
+   "pe": 6.29,
+   "date": "2026-11-26",
+   "source": "P/E من بيانات السوق بتاريخ 26 نوفمبر 2026، مش معاد بناؤه من القوائم (TradingView scanner)"
   },
   {
-   "code": "EXPA",
-   "name_ar": "البنك المصري لتنمية الصادرات",
-   "pb": 0.8996671926843085,
-   "price": 14.23
+   "name": "مصرف أبوظبي الإسلامي",
+   "pe": 4.2,
+   "date": "2026-11-26",
+   "source": "P/E من بيانات السوق بتاريخ 26 نوفمبر 2026، مش معاد بناؤه من القوائم (TradingView scanner)"
   },
   {
-   "code": "ADIB",
-   "name_ar": "مصرف أبو ظبي الإسلامي",
-   "pb": 1.4546287438183023,
-   "price": 45.98
+   "name": "البنك المصري لتنمية الصادرات",
+   "pe": 3.91,
+   "date": "2026-11-26",
+   "source": "P/E من بيانات السوق بتاريخ 26 نوفمبر 2026، مش معاد بناؤه من القوائم (TradingView scanner)"
   },
   {
-   "code": "COMI",
-   "name_ar": "البنك التجاري الدولي",
-   "pb": 1.6372901023737874,
-   "price": 124.25
+   "name": "كريدي أجريكول مصر",
+   "pe": 7.88,
+   "date": "2026-11-26",
+   "source": "P/E من بيانات السوق بتاريخ 26 نوفمبر 2026، مش معاد بناؤه من القوائم (TradingView scanner)"
   },
   {
-   "code": "CANA",
-   "name_ar": null,
-   "pb": 2.086613229853205,
-   "price": 32.22
+   "name": "بنك فيصل الإسلامي",
+   "pe": 4.19,
+   "date": "2026-11-26",
+   "source": "P/E من بيانات السوق بتاريخ 26 نوفمبر 2026، مش معاد بناؤه من القوائم (TradingView scanner)"
   },
   {
-   "code": "HDBK",
-   "name_ar": "بنك التعمير والاسكان",
-   "pb": 2.283549583907523,
-   "price": 100.27
+   "name": "بنك التعمير والإسكان",
+   "pe": 6.37,
+   "date": "2026-11-26",
+   "source": "P/E من بيانات السوق بتاريخ 26 نوفمبر 2026، مش معاد بناؤه من القوائم (TradingView scanner)"
   }
  ],
- "multiples": {
-  "low": 1.038,
-  "median": 1.546,
-  "high": 1.974,
-  "min": 0.6473452029648082,
-  "max": 2.283549583907523
+ "peer_stats": {
+  "n": 6,
+  "median": 5.25,
+  "q1": 4.19,
+  "q3": 6.35,
+  "note": "market-data P/E (TradingView scanner 26 Nov 2026), not rebuilt from filings"
  },
- "range": {
-  "low": 23.086,
-  "base": 34.37,
-  "high": 43.893
- },
- "price_marker": "below_all",
- "review_flags": [],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B5"
+ "headline_ar": "السعر 21.77 تحت النطاق التقريبي (23.1 إلى 34.9) بحوالي 6%.",
+ "method_ar": "الطريقة: مكرر الربحية من حوالي 4.19 لـ حوالي 6.35 مرة (الوسيط حوالي 5.25) على ربح السهم 5.50، ومقارنة بـ 6 شركات.",
+ "lines_ar": [
+  "ربح السهم 5.50 محسوب على 12 شهر: أرباح 2025 (4,003 مليون) زائد 9 شهور 2026 (2,948) ناقص 9 شهور 2025 (2,951) يعني 4,000 مليون على 727.1 مليون سهم قبل الإصدار الجديد.",
+  "البنوك المشابهة (P/E من بيانات السوق بتاريخ 26 نوفمبر 2026، مش معاد بناؤها من القوائم): التصدير حوالي 3.9 وفيصل حوالي 4.2 وأبوظبي الإسلامي حوالي 4.2 والتجاري الدولي حوالي 6.3 والتعمير والإسكان حوالي 6.4 (مكرر ربح 12 شهر محسوب من قوائمنا) وكريدي أجريكول حوالي 7.9 مرة.",
+  "إصدار 52.53 مليون سهم جديد لمساهمي التوفيق للتأجير التمويلي مقابل الاستحواذ عليها اتوافق عليه في 22 سبتمبر 2026؛ لسه مفيش تاريخ قيد مؤكد، فالنطاق على الأسهم الحالية. لو الأسهم الجديدة اتحسبت (779.67 مليون سهم) النطاق يبقى حوالي 21.5 إلى 32.6 والسعر جوه.",
+  "ربح 9 شهور 2026 تقريبًا ثابت (2,948 مليون مقابل 2,951).",
+  "اتوزع 1.10 جنيه للسهم (800 مليون) عن سنة 2025."
+ ],
+ "confidence_ar": "ثقة ضعيفة: مكررات البنوك من بيانات السوق مش من القوائم، وربح 2025 من خبر، وإصدار الأسهم الجديد لسه معلق.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "أرباح 2025: 4.003 مليار (معلومات مباشر)",
+   "url": "https://www.mubasher.info/news/4559206/",
+   "date": "2026-02-11"
+  },
+  {
+   "label": "أرباح 9 شهور 2026: 2.948 مليار مقابل 2.951 (آراب فاينانس)",
+   "url": "https://www.arabfinance.com/en/news/newdetails/al-baraka-bank-egypt-consolidated-profit-in-9-months-2026",
+   "date": "2026-11-09"
+  },
+  {
+   "label": "زيادة رأس المال لاستحواذ التوفيق للتأجير (كايرو24)",
+   "url": "https://www.cairo24.com/2498964",
+   "date": "2026-09-22"
+  },
+  {
+   "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
+   "url": "https://startamarkets.com/api/v1/egx/stock/SAUD",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "pending share issue of 52.53m shares for the Tawfik Leasing exchange offer: listing date not found; range kept on pre-issue shares, post-issue range 21.5/26.9/32.6",
+  "FY2025 and 9M figures are news figures, not line-read statements",
+  "bank peer P/Es are market-data values, not rebuilt from filings",
+  "Tawfik Leasing earnings are not in the TTM until the acquisition is reflected"
+ ],
+ "pending_share_issue": {
+  "tag": "pending_bonus_shares",
+  "status": "approved 22 Sep 2026 by listing committee; listing date not found as of 29 Nov 2026",
+  "ex_date": null,
+  "hide": false,
+  "reference_shares_bn": 0.72714,
+  "post_issue_shares_bn": 0.77967,
+  "share_factor": 1.0722,
+  "pre_issue_range": {
+   "low": 23.1,
+   "base": 28.9,
+   "high": 34.9
+  },
+  "post_issue_range": {
+   "low": 21.5,
+   "base": 26.9,
+   "high": 32.6
+  },
+  "pre_bonus_line_ar": "الرقم على الأسهم الحالية 727.1 مليون؛ بعد قيد 52.53 مليون سهم جديد النطاق بيتحرك لتحت بنسبة حوالي 6.7%.",
+  "source": "https://www.cairo24.com/2498964"
+ }
 }
