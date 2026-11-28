@@ -4,7 +4,7 @@ import { DATA } from '../data';
 import { FlowSignal } from './FlowSignal';
 import { Peers } from './Peers';
 // Six-stock page: flow signal + peer comparison. The old fair-value cards are cancelled for these stocks.
-export const FAIR6: string[] = ['BONY', 'COMI', 'EAST', 'ETEL', 'HRHO', 'MASR', 'ORHD', 'PHAR', 'SWDY', 'TMGH', 'UNIP'];
+export const FAIR6: string[] = ['ABUK', 'ADIB', 'BONY', 'COMI', 'EAST', 'EFID', 'EFIH', 'ELKA', 'ETEL', 'FWRY', 'HDBK', 'HRHO', 'ICFC', 'ISMA', 'ISPH', 'JUFO', 'LCSW', 'MASR', 'MCQE', 'MFPC', 'ORAS', 'ORHD', 'ORWE', 'PHAR', 'PHDC', 'RAYA', 'RMDA', 'SKPC', 'SWDY', 'TAQA', 'TMGH', 'UNIP'];
 const M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const arD = (iso: string) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? Number(m[3]) + ' ' + M[Number(m[2]) - 1] + ' ' + m[1] : ''; };
 const lj = (u: string) => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
