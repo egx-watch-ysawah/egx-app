@@ -1,68 +1,94 @@
 {
- "code": "ELEC",
- "name_ar": "الكابلات الكهربائية المصرية",
- "tier": 2,
- "confidence_ar": "ثقة منخفضة جدا: P/B بس، 5 شركات من قطاع أوسع مش نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 1.54,
- "price_date": "2026-11-26",
- "own_bvps": 1.08,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 1.43,
- "peer_level": "sector",
- "peer_group_feed_label": "Producer Manufacturing",
- "n_peers": 5,
- "peers": [
-  {
-   "code": "LCSW",
-   "name_ar": "ليسيكو",
-   "pb": 0.8365577674601034,
-   "price": 43.34
+  "code": "ELEC",
+  "name_ar": "الكابلات الكهربائية المصرية",
+  "tier": "3",
+  "status": "no_range",
+  "as_of": "2026-11-26",
+  "price": "1.54",
+  "price_date": "2026-11-26",
+  "basis": "no_range: loss-making TTM + distressed balance sheet + pending doubling rights issue (EGAS precedent)",
+  "review_status": "PENDING (v3)",
+  "headline_ar": "مفيش نطاق لسهم الكابلات الكهربائية. آخر سعر 1.54.",
+  "method_ar": "الطريقة: مفيش. الشركة خسرانة في آخر 12 شهر، والمديونية 6.68 مرة حقوق الملكية وتغطية الفوائد أقل من مرة، وفي زيادة رأس مال معلنة لو اتغطت بالكامل هتوصل عدد الأسهم لحوالي 6.56 مليار بسعر أقل بكتير من السعر الحالي.",
+  "no_range_reason_ar": "الكابلات الكهربائية خسرت 171 مليون جنيه (مجمع) في أول 9 شهور 2026، وآخر 12 شهر خسارة حوالي 197 مليون، فمفيش مكرر ربحية يتحسب. دراسة الجدوى بتاعة الشركة نفسها بتتوقع استمرار الخسائر لحد 2031 لو زيادة رأس المال ماتمتش، والمديونية 6.68 مرة حقوق الملكية. وفي زيادة رأس مال معلنة بـ 650 مليون جنيه بالقيمة الاسمية 0.2 جنيه للسهم (حوالي 3.25 مليار سهم جديد مقابل 3.31 مليار حاليين) هتغير أساس السعر كله. مضاعفات القيمة الدفترية للشركتين المشابهتين (السويدي 3.53 وليسيكو 0.84) متباعدة جدًا، فمفيش نطاق يعتمد عليه.",
+  "no_range_reason_en": "Loss-making TTM (~EGP -197m), debt/equity 6.68x with interest coverage below 1x and continued losses projected in the company's own feasibility study, plus a pending EGP 650m rights issue at par 0.2 (about 3.25bn new shares vs 3.31bn existing). Peer P/Bs (SWDY 3.53, LCSW 0.84) are too divergent. No dependable range.",
+  "lines_ar": [
+    "أول 9 شهور 2026: خسارة مجمعة 171 مليون جنيه مقابل ربح 526 مليون في الفترة المقابلة، والمبيعات نزلت 23% لـ 6.58 مليار (إفصاح 19 نوفمبر 2026).",
+    "أرباح 2025 كانت 501 مليون (نصيب المساهمين) بعد انخفاض 62%، وآخر 12 شهرًا خسارة حوالي 197 مليون.",
+    "دراسة جدوى زيادة رأس المال (نوفمبر 2026): الديون 6.68 مرة حقوق الملكية، وتغطية الفوائد أقل من مرة، ومن غير الزيادة الخسائر مستمرة في توقعات الشركة لحد 2031.",
+    "زيادة رأس المال معلنة: 650 مليون جنيه لقدامى المساهمين بالقيمة الاسمية 0.2 جنيه (الرقابة المالية وافقت على النشر في 20 أكتوبر 2026)؛ لو الاكتتاب اتغطى بالكامل هتصدر حوالي 3.25 مليار سهم جديد، والسعر النظري بعدها حسابيًا حوالي 0.88 جنيه.",
+    "للمقارنة: السويدي إليكتريك (قائد القطاع ورابح) بتتداول عند 3.53 مرة قيمتها الدفترية، وليسيكو (شركة تانية في القطاع) عند 0.84 مرة - المدى أوسع من إنه يتبني عليه نطاق."
+  ],
+  "reference_only": {
+    "pe_ttm": null,
+    "line_ar": "للمرجع بس: مفيش مكرر ربحية لأن آخر 12 شهر خسارة؛ على أرباح 2025 القديمة (501 مليون) كان المكرر هيبقى حوالي 10 مرات، بس توقعات الشركة نفسها بتقول إن الخسائر مستمرة من غير إعادة الهيكلة."
   },
-  {
-   "code": "CERA",
-   "name_ar": null,
-   "pb": 2.3306258076426065,
-   "price": 1.01
+  "dossier_only_not_on_card": "TTM attributable ~ FY25 501.389 - 9M25 526.51 + 9M26 (-171.461) = -196.6m (consolidated basis for the 9M figures). Shares 3,313.54m (capital EGP 663m, par 0.2). Standalone equity 1.47bn at 30 Sep 2026 (bvps ~0.44); price/standalone book ~3.5x. Feasibility study (youm7 1 Nov 2026): facilities 3.18bn standalone; post-increase equity path to 2.66bn by 2031; TERP arithmetic: (3,313.54 x 1.54 + 3,250 x 0.2)/6,563.54 = 0.877.",
+  "pending_rights_issue": {
+    "new_shares": 3250000000,
+    "issue_price": 0.2,
+    "ratio": "about 98% of current count",
+    "ex_date": null,
+    "hide_range_from_ex_date": false,
+    "note_ar": "زيادة رأس مال 650 مليون جنيه بالقيمة الاسمية 0.2 جنيه (حوالي 3.25 مليار سهم) لقدامى المساهمين؛ الرقابة المالية وافقت على نشر الإفصاح في 20 أكتوبر 2026 ولسه مفيش ميعاد اكتتاب معلن؛ مفيش نطاق أصلًا عشان يتخفي."
   },
-  {
-   "code": "SWDY",
-   "name_ar": "السويدي اليكتريك",
-   "pb": 3.5255856614221313,
-   "price": 115.93
+  "confidence_ar": "ثقة ضعيفة جدًا: شركة في إعادة هيكلة مديونية وعدد الأسهم ممكن يوصل لحوالي 6.56 مليار.",
+  "confidence_level": "very_weak_to_weak",
+  "peers": [
+    {
+      "name": "El Sewedy Electric (SWDY)",
+      "pe": 15.22,
+      "pb": 3.53,
+      "date": "2026-11-26",
+      "source": "TradingView scanner"
+    },
+    {
+      "name": "Lecico Egypt (LCSW)",
+      "pe": 43.29,
+      "pb": 0.84,
+      "date": "2026-11-26",
+      "source": "TradingView scanner"
+    }
+  ],
+  "peer_stats": {
+    "note": "only two listed comparables, divergent situations; no stats computed"
   },
-  {
-   "code": "ATQA",
-   "name_ar": "عتاقة",
-   "pb": 4.628076674396333,
-   "price": 9.52
-  },
-  {
-   "code": "AMII",
-   "name_ar": null,
-   "pb": 5.522109487924332,
-   "price": 7.87
-  }
- ],
- "multiples": {
-  "low": 2.331,
-  "median": 3.526,
-  "high": 4.628,
-  "min": 0.8365577674601034,
-  "max": 5.522109487924332
- },
- "range": {
-  "low": 2.517,
-  "base": 3.808,
-  "high": 4.998
- },
- "price_marker": "below_all",
- "review_flags": [
-  "feed drift: peer P/B changed vs 12:21 file: AMII"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+  "sources": [
+    {
+      "label": "Arab Finance: consolidated 9M 2026 loss 171.461m vs profit 527.462m",
+      "url": "https://www.arabfinance.com/ar/news/newdetails/الكابلات-الكهربائية-المصرية-تتحول-إلى-الخسارة-بنهاية-سبتمبر-2026",
+      "date": "2026-11-19"
+    },
+    {
+      "label": "Mubasher: 9M 2026 consolidated loss 171.76m, sales 6.58bn",
+      "url": "https://www.mubasher.info/news/21588198",
+      "date": "2026-11-19"
+    },
+    {
+      "label": "Arab Finance: FY2025 attributable profit 501.389m (-62.24%)",
+      "url": "https://www.arabfinance.com/en/news/newdetails/electro-cable-consolidated-profits-go-down-in-2025",
+      "date": "2026-03-18"
+    },
+    {
+      "label": "Afaq: standalone 9M 2026 loss 48.86m; equity 1.47bn; facilities 3.18bn",
+      "url": "https://afaq.news/48996/",
+      "date": "2026-11-19"
+    },
+    {
+      "label": "Youm7: capital increase feasibility study, debt/equity 6.68x, coverage below 1x, FRA approval 20 Oct 2026",
+      "url": "https://www.youm7.com/story/2026/11/1/7601720",
+      "date": "2026-11-01"
+    },
+    {
+      "label": "TradingView scanner (price, shares, peer multiples)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "TTM built on consolidated 9M figures vs attributable FY25 (basis gap small relative to the loss)",
+    "standalone equity used for book value; consolidated equity not read from the statements",
+    "rights issue size in shares assumes issuance at par 0.2 with no premium; subscription date not announced",
+    "TERP 0.88 is arithmetic on the assumption of full subscription at par"
+  ]
 }

@@ -1,72 +1,135 @@
 {
- "code": "ORAS",
- "name_ar": "اوراسكوم كونستراكشون ليميتد",
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 6 شركات من نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بالدولار بتاريخ 30 سبتمبر 2026 ومحوّلة للجنيه، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 790,
- "price_date": "2026-11-26",
- "own_bvps": 508.75,
- "own_bvps_source": "reviewed statements (USD, converted to EGP)",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 1.55,
- "peer_level": "industry",
- "peer_group_feed_label": "Engineering & Construction",
- "n_peers": 6,
- "peers": [
-  {
-   "code": "GGCC",
-   "name_ar": null,
-   "pb": 1.202018088395992,
-   "price": 0.517
+  "code": "ORAS",
+  "name_ar": "اوراسكوم كونستراكشون ليميتد",
+  "tier": 3,
+  "status": "range",
+  "as_of": "2026-11-26",
+  "price": 790.0,
+  "price_date": "2026-11-26",
+  "basis": "peer P/E, own EPS ex one-off (USD profits converted at ~54.7)",
+  "review_status": "PASS (v4)",
+  "range": {
+    "low": 1136.5,
+    "base": 1749.5,
+    "high": 2554.0
   },
-  {
-   "code": "IEEC",
-   "name_ar": "المشروعات الصناعية والهندسية",
-   "pb": 2.5746192893401014,
-   "price": 0.634
+  "width_pct": 124.7,
+  "width_definition": "high/low - 1",
+  "price_marker": "below",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_pct": 30.5,
+  "headline_ar": "السعر 790 أقل من النطاق التقريبي (1136.5 إلى 2554.0) بحوالي 30%.",
+  "method_ar": "الطريقة: مكرر الربحية (السعر على ربح السهم) من 8.9 لـ 20 مرة على ربح السهم 127.7، ومقارنة بشركات مقاولات عالمية.",
+  "lines_ar": [
+    "الشركة بتحسب أرباحها بالدولار: 218 مليون دولار صافي ربح المساهمين في 9 شهور 2026 (نمو 96%). التحويل للجنيه على حوالي 54.7 (أخبار أسعار الصرف، 26 نوفمبر 2026) مطبق على كل الـ12 شهر، وجزء من الأرباح اتحقق بأسعار أقل خلال السنة فالرقم تقريبي.",
+    "ربح السهم 127.7 بعد استبعاد المكسب الاستثنائي 29 مليون دولار في 2025: منه 22 مليون في أول 9 شهور 2025 (بره فترة الـ12 شهر أصلًا) و7 مليون في الربع الرابع 2025 (جوه الفترة واتشال منها) - حسب حاشية إفصاح نتائج الربع الثالث 2026. على الربح المعلن كاملًا يطلع 131.0.",
+    "الحد الأدنى 8.9 والوسط 13.7 مرة هما ربع ووسط مكررات البورصة للشركات غير المالية (رقم مرجعي معلن). الحد الأعلى 20 مرة تقديرنا: أقل بحوالي 30% من وسيط الشركات العالمية المشابهة (28.2 مرة) بسبب مخاطر مصر، ومش رقم متقاس.",
+    "الاندماج مع OCI متوقع إتمامه في ديسمبر 2026: 97.2 مليون سهم جديد هتتصدر (العدد هيوصل لحوالي 214 مليون)؛ كل الأرقام على عدد الأسهم الحالي 116.76 مليون قبل الإتمام، والنطاق هيتخفي من تاريخ الاستحقاق."
+  ],
+  "confidence_ar": "ثقة ضعيفة: سعر الصرف من صفحات أخبار مش من جدول البنك المركزي، وعدد الأسهم هيتغير مع إتمام الاندماج، والحد الأعلى قرار تقديري، ومكررات الشركات العالمية من موقع تجميع واحد بتاريخ واحد.",
+  "confidence_level": "weak",
+  "eps": {
+    "base": 127.7,
+    "reported_ttm": 131.0,
+    "basis": "attributable TTM to Sep 2026: reported = FY25 194.8 - 9M25 reported 133.3 + 9M26 218.0 = USD 279.5m (EPS 131.0); adjusted = FY25 adj 165.8 - 9M25 adj 111.3 + 9M26 218.0 = USD 272.5m (EPS 127.7). One-off split per company releases: USD 22.0m recognized in 9M 2025 (outside the TTM window), USD 7.0m in Q4 2025 (inside, removed). 9M25 adjusted 111.3 / reported 133.3 per the Q3-26 PR footnote. Converted at 54.7; on 116.761m shares",
+    "shares_bn": 0.11676,
+    "shares_status": "TradingView scanner 26 Nov 2026; OCI N.V. combination (company: on track to complete December 2026) will change share count materially"
   },
-  {
-   "code": "AREH",
-   "name_ar": null,
-   "pb": 3.1670377222413846,
-   "price": 1.01
+  "multiples": {
+    "low": 8.9,
+    "base": 13.7,
+    "high": 20.0,
+    "low_label": "EGX non-finance 25th pct 8.9 (labeled market reference)",
+    "base_label": "EGX non-finance median 13.7 (labeled market reference)",
+    "high_label": "judgment: about 30% under the global contractor peer median 28.2 for Egypt risk; USD revenues and record backlog argue against a bigger discount"
   },
-  {
-   "code": "FNAR",
-   "name_ar": null,
-   "pb": 3.4997912468913945,
-   "price": 9.64
+  "peers": [
+    {
+      "name": "KBR",
+      "pe": 9.93,
+      "date": "2026-11",
+      "source": "https://companiesmarketcap.com/kbr/pe-ratio/"
+    },
+    {
+      "name": "Vinci",
+      "pe": 12.19,
+      "date": "2026-11",
+      "source": "https://companiesmarketcap.com/vinci/pe-ratio/"
+    },
+    {
+      "name": "Bouygues",
+      "pe": 24.55,
+      "date": "2026-11",
+      "source": "https://companiesmarketcap.com/bouygues/pe-ratio/"
+    },
+    {
+      "name": "Larsen & Toubro",
+      "pe": 31.92,
+      "date": "2026-11",
+      "source": "https://companiesmarketcap.com/larsen-and-toubro/pe-ratio/"
+    },
+    {
+      "name": "Tutor Perini",
+      "pe": 34.5,
+      "date": "2026-11",
+      "source": "https://companiesmarketcap.com/tutor-perini/pe-ratio/"
+    },
+    {
+      "name": "AECOM",
+      "pe": 38.1,
+      "date": "2026-11",
+      "source": "https://companiesmarketcap.com/aecom/pe-ratio/"
+    }
+  ],
+  "peer_stats": {
+    "n": 6,
+    "median": 28.2,
+    "q1": 12.19,
+    "q3": 34.5,
+    "note": "global listed contractors, TTM P/E from companiesmarketcap, Nov 2026; EGX has no comparable contractor by scale, so the card anchors on the labeled EGX market references plus a judged discount to the global set"
   },
-  {
-   "code": "NCCW",
-   "name_ar": "النصر للأعمال المدنية",
-   "pb": 3.9740800811726995,
-   "price": 5.17
-  },
-  {
-   "code": "CRST",
-   "name_ar": null,
-   "pb": 5.5994199162101195,
-   "price": 1.39
+  "sources": [
+    {
+      "label": "Q3/9M 2026 press release (company)",
+      "url": "https://orascom.com/wp-content/uploads/Q3-2026-Results-Press-Release.pdf",
+      "date": "2026-11-19"
+    },
+    {
+      "label": "FY2025 press release (company)",
+      "url": "https://orascom.com/wp-content/uploads/FY-2025-Results-Press-Release.pdf",
+      "date": "2026-03"
+    },
+    {
+      "label": "USD/EGP 54.73 sell (Al Bousla)",
+      "url": "https://albousla.news/8438/usd-egp-banks-26-november-2026/",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "USD approaching 55 (Al Arabiya)",
+      "url": "https://www.alarabiya.net/aswaq/egypt-economy/2026/11/26/سعر-الدولار-في-مصر-يسجل-قفزة-جديدة-مستوى-55-جنيهاً-يقترب",
+      "date": "2026-11-26",
+      "url_status": "partial: arabic slug shortened"
+    },
+    {
+      "label": "Peer P/E pages (companiesmarketcap)",
+      "url": "https://companiesmarketcap.com/aecom/pe-ratio/",
+      "date": "2026-11"
+    }
+  ],
+  "open_caveats": [
+    "USD/EGP ~54.7 from news pages on 26 Nov 2026, not the CBE table (page blocked); the flat 54.7 is applied to the whole USD TTM though part was earned at lower rates, so the EGP EPS is approximate",
+    "one-off split verified from company releases: USD 22.0m in 9M 2025 (outside the TTM), USD 7.0m in Q4 2025 (inside, removed); adjusted TTM 272.5m = FY25 adj 165.8 - 9M25 adj 111.3 + 9M26 218.0, no double count; reported TTM 279.5m gives EPS 131.0",
+    "pending combination: 97,201,359 new shares (board approval 5 Nov 2026; Q3 PR of 19 Nov 2026), post-issuance count ~214m; range hides from the 8 Dec 2026 target crediting date",
+    "global peer P/Es from one aggregator site on one date",
+    "post-combination, this card's share basis is obsolete"
+  ],
+  "pending_corporate_action": {
+    "type": "combination_new_shares",
+    "new_shares": 97201359,
+    "current_shares": 116761000,
+    "ex_date": "2026-12-08",
+    "hide_range_from_ex_date": true,
+    "note_ar": "إتمام الاندماج مع OCI متوقع خلال ديسمبر 2026 (إفصاح الشركة 19 نوفمبر 2026): تخصيص 97,201,359 سهم جديد، وتاريخ مستهدف لقيد الأسهم في حسابات مساهمي OCI في حوالي 8 ديسمبر 2026؛ المواعيد تقديرية وقابلة للتغيير حسب الشركة."
   }
- ],
- "multiples": {
-  "low": 2.723,
-  "median": 3.333,
-  "high": 3.856,
-  "min": 1.202018088395992,
-  "max": 5.5994199162101195
- },
- "range": {
-  "low": 1385.186,
-  "base": 1695.875,
-  "high": 1961.49
- },
- "price_marker": "below_all",
- "review_flags": [],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B2"
 }

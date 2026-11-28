@@ -1,90 +1,139 @@
 {
- "code": "ASPI",
- "name_ar": "بايونيرز القابضة",
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 9 شركات من نفس النشاط، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 0.307,
- "price_date": "2026-11-26",
- "own_bvps": 0.3706,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 0.83,
- "peer_level": "industry",
- "peer_group_feed_label": "Investment Banks/Brokers",
- "n_peers": 9,
- "peers": [
-  {
-   "code": "BTFH",
-   "name_ar": "بلتون المالية",
-   "pb": 0.9772969856918315,
-   "price": 2.17
+  "code": "ASPI",
+  "name_ar": "أسباير كابيتال القابضة للاستثمارات المالية",
+  "tier": "3",
+  "status": "range",
+  "as_of": "2026-11-26",
+  "price": "0.307",
+  "price_date": "2026-11-26",
+  "basis": "peer P/E on own TTM attributable EPS",
+  "review_status": "PENDING (v4)",
+  "range": {
+    "low": 0.22,
+    "base": 0.33,
+    "high": 0.55
   },
-  {
-   "code": "HRHO",
-   "name_ar": "هيرميس",
-   "pb": 1.072478562354015,
-   "price": 26.98
+  "width_pct": 150.0,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "headline_ar": "السعر 0.307 جوه النطاق التقريبي (0.22 إلى 0.55).",
+  "method_ar": "الطريقة: مكرر الربحية (السعر على ربح السهم) من 7.6 لـ 18.7 مرة على ربح السهم 0.029 لآخر 12 شهر لحد يونيو 2026، ومقارنة بشركات استثمار مالي مدرجة.",
+  "lines_ar": [
+    "أرباح آخر 12 شهر لحد يونيو 2026 (نصيب مساهمي الشركة القابضة) حوالي 114 مليون جنيه: 2025 كلها 63.3 مليون ناقص النصف الأول من 2025 (23.6 مليون) زائد النصف الأول من 2026 (74.8 مليون، قفزة 216%)، حسب إفصاحات الشركة.",
+    "ربح السهم على الأساس ده 0.029 جنيه على 3.9 مليار سهم. القفزة في أرباح النصف الأول كبيرة ولسه محتاجة تثبت إنها مستمرة، ودي أحدث نتائج معلنة لحد 26 نوفمبر 2026.",
+    "زيادة رأس المال (سبتمبر 2026) رفعت عدد الأسهم من 2.0 لـ 3.9 مليار، وأرباح آخر 12 شهر اتحققت على العدد الأقدم، فربح السهم 0.029 أساس متحفظ (على 2.0 مليار يبقى حوالي 0.057).",
+    "الشركات المقارنة (أسعار 26 نوفمبر): فالمور القابضة حوالي 5 مرات، EFG القابضة حوالي 10.2 (محسوبة من إفصاحاتها)، جراند انفستمنت 12.1، السعودية المصرية للاستثمار والتمويل 25.3. اتشالت: بلتون (مكررها حوالي 34 على أرباح منخفضة بخسائر عملة، مش مقروء) والعربية لإدارة الأصول (أرباحها مدفوعة بقفزة إيرادات في ربع واحد).",
+    "المقارنين الأربعة: ربعهم الأدنى 7.6 ووسطهم 11.1 وربعهم الأعلى 18.7، فالنطاق 0.22 لـ 0.55 والسعر 0.307 جواه.",
+    "للمقارنة: القيمة الدفترية للسهم 0.37 جنيه والسعر 0.83 مرة منها، تحت أدنى مقارن (أقل مضاعف دفتري عند المقارنين 0.96)."
+  ],
+  "confidence_ar": "ثقة ضعيفة: قفزة أرباح النصف الأول (+216%) لسه محتاجة تثبت استمراريتها، والشركات المقارنة مش نسخة طبق الأصل من نشاطها.",
+  "confidence_level": "weak",
+  "eps": {
+    "base": 0.029,
+    "ttm_m": 114.46,
+    "basis": "TTM attributable to Jun 2026 = FY2025 63.318 - H1 2025 23.627 + H1 2026 74.772 = EGP 114.463m (all figures attributable to holding-company shareholders per Arab Finance); on 3,900m shares. TTM ends Jun 2026; peer multiples on 26 Nov 2026 prices.",
+    "shares_bn": 3.9,
+    "shares_status": "3,900m listed shares confirmed: TradingView scanner + Asharq Business ASPI page, both 26 Nov 2026. Count doubled by the completed Sep 2026 capital increase (issued capital 400m -> 780m EGP via 1.9bn new shares at par 0.2, EGX listing approval 7 Sep 2026, Mubasher/Youm7). No pending corporate action."
   },
-  {
-   "code": "PRMH",
-   "name_ar": null,
-   "pb": 1.3801248292009693,
-   "price": 2.01
+  "multiples": {
+    "low": 7.6,
+    "base": 11.13,
+    "high": 18.68,
+    "labels": {
+      "low": "ربع المقارنين الأدنى",
+      "base": "وسط المقارنين",
+      "high": "ربع المقارنين الأعلى"
+    }
   },
-  {
-   "code": "AFDI",
-   "name_ar": null,
-   "pb": 2.3071214223484238,
-   "price": 44.33
+  "peers": [
+    {
+      "name": "Valmore Holding (VLMRA)",
+      "pe": 4.97,
+      "pb": 0.96,
+      "date": "2026-11-26",
+      "source": "TradingView scanner 26 Nov 2026 (pe 4.97, ties to scanner eps 5.209); aligned with Team B's VLMRA card basis (own_pe 4.97 in the 92-stock reference CSV)"
+    },
+    {
+      "name": "EFG Holding (HRHO)",
+      "pe": 10.2,
+      "pb": 1.07,
+      "date": "2026-11-26",
+      "source": "P/E built from EFG releases (9M26 earnings release + FY25 net profit 4.1bn); pb from TradingView scanner"
+    },
+    {
+      "name": "Grand Investment Capital (GRCA)",
+      "pe": 12.06,
+      "pb": 4.35,
+      "date": "2026-11-26",
+      "source": "TradingView scanner"
+    },
+    {
+      "name": "Saudi Egyptian Investment & Finance (SEIG)",
+      "pe": 25.3,
+      "pb": 1.82,
+      "date": "2026-11-26",
+      "source": "TradingView scanner"
+    },
+    {
+      "name": "Beltone Holding (BTFH)",
+      "pe": 33.7,
+      "date": "2026-11-26",
+      "source": "TradingView scanner",
+      "excluded_from_stats": true,
+      "exclusion_reason": "earnings depressed by FX losses, multiple not readable"
+    },
+    {
+      "name": "Arab Co. for Asset Management (ACAMD)",
+      "pe": 13.01,
+      "date": "2026-11-26",
+      "source": "TradingView scanner",
+      "excluded_from_stats": true,
+      "exclusion_reason": "TTM profit comes from a single Q1 2026 transaction, base not recurring"
+    }
+  ],
+  "peer_stats": {
+    "q1": 7.6,
+    "median": 11.13,
+    "q3": 18.68,
+    "note": "4 readable peers, quartiles by median-of-halves. VLMR (Valmore second class) skipped: scanner pe contradicts its own eps field. CIEB (commercial bank, pe 4.5) out of scope."
   },
-  {
-   "code": "EASB",
-   "name_ar": "المصرية العربية (ثمار) للأوراق المالية",
-   "pb": 3.3523524689125996,
-   "price": 5.47
-  },
-  {
-   "code": "KWIN",
-   "name_ar": null,
-   "pb": 3.5862858853995045,
-   "price": 65.63
-  },
-  {
-   "code": "EBSC",
-   "name_ar": "اصول إى إس بى للوساطة في الاوراق المالية",
-   "pb": 3.7368075544109476,
-   "price": 1.48
-  },
-  {
-   "code": "GRCA",
-   "name_ar": null,
-   "pb": 4.346307726178817,
-   "price": 34.35
-  },
-  {
-   "code": "EOSB",
-   "name_ar": null,
-   "pb": 5.120101137800253,
-   "price": 1.62
-  }
- ],
- "multiples": {
-  "low": 1.38,
-  "median": 3.352,
-  "high": 3.737,
-  "min": 0.9772969856918315,
-  "max": 5.120101137800253
- },
- "range": {
-  "low": 0.511,
-  "base": 1.242,
-  "high": 1.385
- },
- "price_marker": "below_all",
- "review_flags": [],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+  "sources": [
+    {
+      "label": "Mubasher: FY2025 consolidated attributable profit 63.318m (-6.8%)",
+      "url": "https://www.mubasher.info/news/4631328/",
+      "date": "2026-06-24"
+    },
+    {
+      "label": "Al Borsaa: FY2025 profit 63.3m, revenue 819.25m",
+      "url": "https://www.alborsaanews.com/2026/06/24/1975710",
+      "date": "2026-06-24"
+    },
+    {
+      "label": "Arab Finance: H1 2026 attributable profit 74.772m vs 23.627m (+216.46%)",
+      "url": "https://www.arabfinance.com/en/news/newdetails/aspire-capital-consolidated-profits-in-h1-2026",
+      "date": "2026-08-30"
+    },
+    {
+      "label": "EFG Holding 9M26 earnings release (for the HRHO 10.2 peer P/E)",
+      "url": "https://efgholding.com/uploads/EFG_Holding_3_Q26_Earnings_Release_a81e8f40bf.pdf",
+      "date": "2026-11"
+    },
+    {
+      "label": "TradingView scanner: price 0.307, pb 0.828, bvps 0.371, shares 3,900m; peer multiples",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "Mubasher: EGX lists ASPI capital increase 400m -> 780m EGP (1.9bn new shares at par 0.2)",
+      "url": "https://www.mubasher.info/news/4669205/",
+      "date": "2026-09-07"
+    },
+    {
+      "label": "Asharq Business ASPI page: 3,900.00m listed shares, price 0.307",
+      "url": "https://asharqbusiness.com/stocks/security/ASPI:EC/aspire-capital-holding-for-financial-investments/",
+      "date": "2026-11-26"
+    }
+  ]
 }

@@ -1,176 +1,102 @@
 {
  "code": "PHDC",
- "name_ar": "بالم هيلز",
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 23 شركة من نفس النشاط، قيمة الدفاتر من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
+ "name_ar": "بالم هيلز للتعمير",
+ "tier": 3,
+ "status": "range",
  "as_of": "2026-11-26",
  "price": 11.34,
  "price_date": "2026-11-26",
- "own_bvps": 7.1,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 1.6,
- "peer_level": "industry",
- "peer_group_feed_label": "Real Estate Development",
- "n_peers": 23,
+ "basis": "peer P/E (4 EGX developers, TTM attributable EPS = FY2025 + 9M26 - 9M25, 26 Nov close; basis agreed with Team A), own TTM EPS from filings",
+ "review_status": "pending market review",
+ "range": {
+  "low": 8.6,
+  "base": 10.5,
+  "high": 12.3
+ },
+ "width_pct": 43.02,
+ "width_definition": "high/low - 1",
+ "price_marker": "inside",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "eps": {
+  "base": 1.505,
+  "basis": "TTM attributable: FY2025 reported net 4,420m (alborsaanews 18 Mar 2026; minority share negligible per 9M statements) + 9M 2026 attributable 3,374.1m - 9M 2025 attributable 3,542.1m = 4,252.0m, on 2,824.47m shares (2,859.91m issued minus 35.44m treasury); other income 1,546.7m (incl. 845.0m receivable discount unwinding) kept",
+  "shares_bn": 2.824,
+  "shares_status": "issued minus treasury, statements note 71"
+ },
+ "multiples": {
+  "low": 5.73,
+  "base": 6.99,
+  "high": 8.18,
+  "low_label": "Q1 of 4 EGX developers (TTM)",
+  "high_label": "Q3 of 4 EGX developers (TTM)"
+ },
  "peers": [
   {
-   "code": "ELKA",
-   "name_ar": "القاهرة للإسكان",
-   "pb": 0.4189898155546976,
-   "price": 1.4
+   "name": "مدينة مصر",
+   "pe": 4.84,
+   "date": "2026-11-26",
+   "source": "TTM attributable EPS from filings, computed on the basis agreed with Team A (askborsa filing summaries + statements)"
   },
   {
-   "code": "PRDC",
-   "name_ar": "بايونيرز بروبرتيز للتنمية العمرانية",
-   "pb": 0.8689259680708435,
-   "price": 6.17
+   "name": "إعمار مصر",
+   "pe": 6.03,
+   "date": "2026-11-26",
+   "source": "TTM attributable EPS from filings, computed on the basis agreed with Team A (askborsa filing summaries + statements)"
   },
   {
-   "code": "EMFD",
-   "name_ar": "إعمار مصر",
-   "pb": 0.9288705086267427,
-   "price": 12.25
+   "name": "طلعت مصطفى",
+   "pe": 7.94,
+   "date": "2026-11-26",
+   "source": "TTM attributable EPS from filings, computed on the basis agreed with Team A (askborsa filing summaries + statements)"
   },
   {
-   "code": "ATLC",
-   "name_ar": "التوفيق للتأجير التمويلي",
-   "pb": 1.5645480576016435,
-   "price": 5.24
-  },
-  {
-   "code": "AMER",
-   "name_ar": "عامر جروب",
-   "pb": 1.6041885595781682,
-   "price": 3.45
-  },
-  {
-   "code": "ELSH",
-   "name_ar": "الشمس للإسكان",
-   "pb": 1.7490301905886319,
-   "price": 10.37
-  },
-  {
-   "code": "OCDI",
-   "name_ar": "سوديك",
-   "pb": 1.8252282115315754,
-   "price": 23.6
-  },
-  {
-   "code": "EHDR",
-   "name_ar": "المصريين للإسكان",
-   "pb": 1.9316521872837702,
-   "price": 2.01
-  },
-  {
-   "code": "ARAB",
-   "name_ar": "بورتو جروب",
-   "pb": 2.0119760479041915,
-   "price": 0.252
-  },
-  {
-   "code": "ZMID",
-   "name_ar": "زهراء المعادي",
-   "pb": 2.3822710478199185,
-   "price": 6.28
-  },
-  {
-   "code": "OBRI",
-   "name_ar": "العبور للاستثمار العقارى",
-   "pb": 2.513971425705063,
-   "price": 21.3
-  },
-  {
-   "code": "COPR",
-   "name_ar": null,
-   "pb": 2.6074878464549527,
-   "price": 0.413
-  },
-  {
-   "code": "TANM",
-   "name_ar": null,
-   "pb": 2.7770573997233745,
-   "price": 5.14
-  },
-  {
-   "code": "DAPH",
-   "name_ar": "التعمير والاستشارات الهندسية",
-   "pb": 2.9403958911321135,
-   "price": 81.1
-  },
-  {
-   "code": "ROTO",
-   "name_ar": null,
-   "pb": 3.2741653835235827,
-   "price": 30.45
-  },
-  {
-   "code": "UNIT",
-   "name_ar": null,
-   "pb": 3.3501524956584094,
-   "price": 15.51
-  },
-  {
-   "code": "CCRS",
-   "name_ar": null,
-   "pb": 3.800438213794039,
-   "price": 1.96
-  },
-  {
-   "code": "NHPS",
-   "name_ar": null,
-   "pb": 3.908712379261705,
-   "price": 55.31
-  },
-  {
-   "code": "MAAL",
-   "name_ar": null,
-   "pb": 4.148931885011479,
-   "price": 6.18
-  },
-  {
-   "code": "UTOP",
-   "name_ar": null,
-   "pb": 4.833841862963838,
-   "price": 81.7
-  },
-  {
-   "code": "GPIM",
-   "name_ar": "المصريين للاستثمار",
-   "pb": 13.411785065328372,
-   "price": 1.55
-  },
-  {
-   "code": "MENA",
-   "name_ar": null,
-   "pb": 15.450025556433252,
-   "price": 6.65
-  },
-  {
-   "code": "EALR",
-   "name_ar": null,
-   "pb": 20.324786762634155,
-   "price": 285.66
+   "name": "سوديك",
+   "pe": 8.9,
+   "date": "2026-11-26",
+   "source": "TTM attributable EPS from filings, computed on the basis agreed with Team A (askborsa filing summaries + statements)"
   }
  ],
- "multiples": {
-  "low": 1.787,
-  "median": 2.607,
-  "high": 3.855,
-  "min": 0.4189898155546976,
-  "max": 20.324786762634155
+ "peer_stats": {
+  "n": 4,
+  "median": 6.99,
+  "q1": 5.73,
+  "q3": 8.18,
+  "note": "TTM basis agreed with Team A: FY2025 + 9M26 - 9M25 attributable, 26 Nov close. HELI and ORHD excluded: Team A could not verify their share counts from free sources; adding them later would widen, not change, the picture."
  },
- "range": {
-  "low": 12.689,
-  "base": 18.513,
-  "high": 27.367
- },
- "price_marker": "below_all",
- "review_flags": [
-  "peer P/B spread very wide (min 0.42, max 20.32, median 2.61)"
+ "headline_ar": "السعر 11.34 جوه النطاق التقريبي (8.6 إلى 12.3).",
+ "method_ar": "الطريقة: مكرر الربحية من حوالي 5.7 لـ حوالي 8.2 مرة على ربح السهم 1.51 (12 شهر متتاليين)، ومقارنة بـ 4 شركات تطوير عقاري في البورصة المصرية على نفس الأساس.",
+ "lines_ar": [
+  "ربح السهم 1.51 محسوب على 12 شهر متتاليين: أرباح سنة 2025 (4,420 مليون) زائد 9 شهور 2026 (3,374.1) ناقص 9 شهور 2025 (3,542.1) يعني 4,252 مليون على 2,824.5 مليون سهم بعد سهم الخزينة.",
+  "الشركات المشابهة على نفس أساس الـ12 شهر: مدينة مصر حوالي 4.8 وإعمار مصر حوالي 6.0 وطلعت مصطفى حوالي 7.9 وسوديك حوالي 8.9 مرة.",
+  "مصر الجديدة للإسكان وأوراسكوم للتنمية اتشالوا من المقارنة لأن عدد أسهمهم ما اتأكدش من مصدر مجاني؛ إضافتهم بعدين ممكن توسّع النطاق مش تغيّر الصورة.",
+  "الإيرادات الأخرى في 9 شهور 2026 كانت 1,546.7 مليون فيها 845.0 استهلاك خصم أوراق قبض (بيع بالتقسيط ومتكرر)، ولو اتشالت الإيرادات الأخرى كلها بعد الضريبة ربح السهم بينزل لحوالي 1.02 إلى 1.07 (قبل الضريبة حوالي 0.96).",
+  "السعر حوالي 1.6 مرة القيمة الدفترية للسهم 7.10.",
+  "حساب تاني بطريقة العائد على حقوق المساهمين في صفحة السهم بيطلع 9.95 جنيه، قريب من وسط النطاق."
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B2"
+ "confidence_ar": "ثقة ضعيفة: أرباح المطورين بتتسجل وقت تسليم الوحدات فسنة الـ12 شهر فيها توقيت تسليمات، وربح 2025 من ملخص إخباري مش من قراءة القوائم سطر سطر، والربع الرابع 2026 مش معروف.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "قوائم بالم هيلز 9 شهور حتى 30 سبتمبر 2026 (فحص محدود 15 نوفمبر)",
+   "url": "https://foudalens.com/disclosures/PHDC.CA/financial_statement/2026-11-16_298017_1.pdf",
+   "date": "2026-11-16"
+  },
+  {
+   "label": "أرباح سنة 2025: 4.42 مليار جنيه (+30%) (البورصة نيوز)",
+   "url": "https://www.alborsaanews.com/2026/03/18/1955907",
+   "date": "2026-03-18"
+  },
+  {
+   "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
+   "url": "https://startamarkets.com/api/v1/egx/stock/PHDC",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "TTM EPS mixes FY2025 reported net (news summary, not line-read statements) with statement-read 9M figures",
+  "HELI and ORHD dropped from peers pending share-count verification",
+  "developer revenue recognition on delivery makes any 12M window lumpy",
+  "no pending bonus/split found in free news as of 2026-11-28"
+ ]
 }

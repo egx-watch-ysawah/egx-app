@@ -1,117 +1,81 @@
 {
- "code": "SUGR",
- "name_ar": null,
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 13 شركة من نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 49.63,
- "price_date": "2026-11-26",
- "own_bvps": 19.0,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 2.61,
- "peer_level": "industry",
- "peer_group_feed_label": "Agricultural Commodities/Milling",
- "n_peers": 13,
- "peers": [
-  {
-   "code": "POUL",
-   "name_ar": "القاهرة للدواجن",
-   "pb": 1.5882132716960862,
-   "price": 6.83
+  "code": "SUGR",
+  "name_ar": "الدلتا للسكر",
+  "tier": 3,
+  "status": "no_range",
+  "as_of": "2026-11-26",
+  "price": 49.63,
+  "price_date": "2026-11-26",
+  "basis": "none (no reliable range)",
+  "review_status": "pending market review",
+  "range": null,
+  "width_pct": null,
+  "price_marker": null,
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": "الأرباح بتتأرجح بشدة: ربح 1.26 مليار في 2024، خسارة 526 مليون في 2025، ربح 185 مليون في 9 شهور 2026، وآخر 12 شهر خسارة حوالي 728 مليون، يعني مفيش مكرر يتحسب، ومفيش شركة سكر مقيدة نظيرة، فمفيش قاعدة لنطاق يعتمد عليه.",
+  "no_range_reason_en": "TTM earnings are negative; consecutive annual results swing sharply. A normalized cycle average has not been established.",
+  "reference_only": {
+    "pb": 2.61,
+    "bvps": 19.0,
+    "dy_pct": 7.05,
+    "line_ar": "للمرجع بس: السعر 2.61 مرة القيمة الدفترية للسهم (19.00)، وعائد التوزيعات المرحلي 7.05% (بيانات السوق)."
   },
-  {
-   "code": "IFAP",
-   "name_ar": null,
-   "pb": 1.8782838939224693,
-   "price": 15.89
+  "dossier_only_not_on_card": {
+    "ttm_profit_m": -728.1,
+    "ttm_calc": "سنة 2025 (-526.1) زائد 9 شهور 2026 (185.16) ناقص 9 شهور 2025 (387.17)",
+    "scanner_ttm_m": -698.8,
+    "fy2024_m": 1260.0,
+    "fy2025_m": -526.1,
+    "nm_2026_m": 185.16,
+    "nm_2025_m": 387.17,
+    "revenue_9m26_m": 10120.0,
+    "revenue_growth_pct": 51.0,
+    "shares_m": 142.198,
+    "mcap_m": 7057.3,
+    "note": "الشركة على سنة مالية ميلادية (قوائم 2025 اعتمدت في عمومية مارس 2026)",
+    "scanner_difference_m": 29.3
   },
-  {
-   "code": "CEFM",
-   "name_ar": null,
-   "pb": 3.210277165158947,
-   "price": 120.06
-  },
-  {
-   "code": "EPCO",
-   "name_ar": null,
-   "pb": 4.9535454095132225,
-   "price": 8.2
-  },
-  {
-   "code": "UEFM",
-   "name_ar": null,
-   "pb": 5.02916386769749,
-   "price": 476
-  },
-  {
-   "code": "MILS",
-   "name_ar": null,
-   "pb": 5.911320374907329,
-   "price": 132.44
-  },
-  {
-   "code": "ISMA",
-   "name_ar": "الاسماعيلية مصر للدواجن",
-   "pb": 7.998389183538827,
-   "price": 18.67
-  },
-  {
-   "code": "MPCO",
-   "name_ar": "المنصورة للدواجن",
-   "pb": 8.39355446833341,
-   "price": 1.87
-  },
-  {
-   "code": "SCFM",
-   "name_ar": null,
-   "pb": 11.461996899228208,
-   "price": 209
-  },
-  {
-   "code": "MOSC",
-   "name_ar": null,
-   "pb": 11.544806853316063,
-   "price": 283.41
-  },
-  {
-   "code": "ELNA",
-   "name_ar": null,
-   "pb": 13.380824684585098,
-   "price": 39.22
-  },
-  {
-   "code": "AIFI",
-   "name_ar": "اطلس لاستصلاح الاراضى",
-   "pb": 17.574692442882252,
-   "price": 2.5
-  },
-  {
-   "code": "SNFC",
-   "name_ar": null,
-   "pb": 39.09336660428363,
-   "price": 11.28
-  }
- ],
- "multiples": {
-  "low": 4.954,
-  "median": 7.998,
-  "high": 11.545,
-  "min": 1.5882132716960862,
-  "max": 39.09336660428363
- },
- "range": {
-  "low": 94.117,
-  "base": 151.969,
-  "high": 219.351
- },
- "price_marker": "below_all",
- "review_flags": [
-  "peer P/B spread very wide (min 1.59, max 39.09, median 8.00)",
-  "feed drift: peer P/B changed vs 12:21 file: CEFM,MILS,SCFM"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B5"
+  "headline_ar": "مفيش نطاق لسهم الدلتا للسكر. آخر سعر 49.63.",
+  "method_ar": "الطريقة: مفيش. آخر 12 شهر خسارة، والأرباح بتتأرجح بين ربح وخسارة كبيرين من سنة لسنة، فمفيش أساس يعتمد عليه.",
+  "lines_ar": [
+    "الأرباح بتتأرجح بشدة: ربح 1.26 مليار في 2024، خسارة 526 مليون في 2025، ربح 185 مليون في 9 شهور 2026، وآخر 12 شهر خسارة حوالي 728 مليون، يعني مفيش مكرر يتحسب، ومفيش شركة سكر مقيدة نظيرة، فمفيش قاعدة لنطاق يعتمد عليه.",
+    "للمرجع بس: السعر 2.61 مرة القيمة الدفترية للسهم (19.00)، وعائد التوزيعات المرحلي 7.05% (بيانات السوق).",
+    "إيرادات 9 شهور 2026 نمت 51% لـ 10.12 مليار بينما الربح نزل 52%، فالهامش بيتحرك عكس المبيعات أحيانا.",
+    "عدد الأسهم 142.2 مليون من بيانات السوق."
+  ],
+  "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+  "confidence_level": "none",
+  "sources": [
+    {
+      "label": "نتائج 9 شهور 2026: ربح 185.16 مليون (نزول 52%) وإيرادات 10.12 مليار (نمو 51%)",
+      "url": "https://youm7.com/story/2026/10/29/",
+      "date": "2026-10-29"
+    },
+    {
+      "label": "نتائج الفترة 01/01/2026 إلى 30/09/2026 (إفصاح)",
+      "url": "https://www.arabfinance.com/ar/news/newdetails/الدلتا-للسكر-تقلص-أرباحها-بنهاية-الربع-الثالث",
+      "date": "2026-11-11"
+    },
+    {
+      "label": "خسارة 2025 (526.1 مليون) مقابل ربح 1.26 مليار في 2024",
+      "url": "https://www.alborsaanews.com/2026/04/30/",
+      "date": "2026-04-30"
+    },
+    {
+      "label": "العمومية تعتمد قوائم 2025 (سنة مالية ميلادية)",
+      "url": "https://almalnews.com/",
+      "date": "2026-03-30"
+    },
+    {
+      "label": "السعر والقيمة الدفترية والعائد المرحلي (بيانات السوق)",
+      "url": "https://scanner.tradingview.com/egypt",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "أرقام 2024 و2025 من تغطيات صحفية مش من القوائم مباشرة",
+    "مفيش شركة سكر مقيدة نظيرة في البورصة المصرية",
+    "فرق 29.3 مليون بين خسارة آخر 12 شهر المحسوبة وخسارة بيانات السوق لم يتفسر، ومش فرق تقريب."
+  ]
 }

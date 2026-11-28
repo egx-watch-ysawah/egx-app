@@ -1,72 +1,138 @@
 {
- "code": "EXPA",
- "name_ar": "البنك المصري لتنمية الصادرات",
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 6 شركات من نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 14.23,
- "price_date": "2026-11-26",
- "own_bvps": 15.43,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 0.92,
- "peer_level": "industry",
- "peer_group_feed_label": "Regional Banks",
- "n_peers": 6,
- "peers": [
-  {
-   "code": "FAIT",
-   "name_ar": null,
-   "pb": 0.6473452029648082,
-   "price": 47.48
+  "code": "EXPA",
+  "name_ar": "البنك المصري لتنمية الصادرات",
+  "tier": 3,
+  "status": "range",
+  "as_of": "2026-11-26",
+  "price": 14.23,
+  "price_date": "2026-11-26",
+  "basis": "peer P/E (listed Egyptian banks), own TTM EPS",
+  "review_status": "PASS (v4)",
+  "range": {
+    "low": 15.3,
+    "base": 18.4,
+    "high": 23.0
   },
-  {
-   "code": "SAUD",
-   "name_ar": null,
-   "pb": 0.9792015257012289,
-   "price": 21.77
+  "width_pct": 50.3,
+  "width_definition": "high/low - 1",
+  "price_marker": "below",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_pct": 7.0,
+  "headline_ar": "السعر 14.23 أقل من النطاق التقريبي (15.3 إلى 23.0) بحوالي 7%.",
+  "method_ar": "الطريقة: مكرر الربحية (السعر على ربح السهم) من 4.2 لـ 6.3 مرة على ربح السهم 3.65، ومقارنة ببنوك مصرية مدرجة.",
+  "lines_ar": [
+    "أرباح 9 شهور 2026: 4.82 مليار (نمو 12%)، وأرباح 2025: 6.05 مليار. ربح السهم 3.65 لآخر 12 شهرًا على 1.8 مليار سهم.",
+    "عدد الأسهم 1.8 مليار بعد توزيع 440 مليون سهم مجاني في أكتوبر 2026 ورأس المال بقى 18 مليار؛ كل الأرقام على العدد الجديد.",
+    "البنوك المقارنة (أسعار 26 نوفمبر): فيصل الإسلامي 4.2 مرة، أبوظبي الإسلامي مصر 4.2، البركة 4.7، التعمير والإسكان 5.4، التجاري الدولي 6.3، قناة السويس 7.9.",
+    "للمقارنة: القيمة الدفترية للسهم 15.43 (حقوق ملكية 27.78 مليار في 30 سبتمبر 2026) والسعر أقل منها."
+  ],
+  "confidence_ar": "ثقة ضعيفة: أرباح 9 شهور 2026 و2025 من أخبار عن القوائم مش من القوائم نفسها، ومكررات البنوك المقارنة من ماسح تريدينج فيو بتاريخ 26 نوفمبر.",
+  "confidence_level": "weak",
+  "eps": {
+    "base": 3.65,
+    "basis": "TTM to Sep 2026 = FY25 6,050 - 9M25 4,304 (derived from +12%) + 9M26 4,820 = EGP 6,566m on 1,800m shares; ties with TradingView TTM EPS 3.6422 within 0.2%",
+    "shares_bn": 1.8,
+    "shares_status": "post-bonus: 440m bonus shares distributed October 2026, capital now EGP 18bn; TradingView count 1.8bn already reflects it"
   },
-  {
-   "code": "ADIB",
-   "name_ar": "مصرف أبو ظبي الإسلامي",
-   "pb": 1.4546287438183023,
-   "price": 45.98
+  "multiples": {
+    "low": 4.2,
+    "base": 5.03,
+    "high": 6.29,
+    "low_label": "Q1 of 6 listed Egyptian banks (median-of-halves)",
+    "base_label": "peer median",
+    "high_label": "Q3 of the same 6 banks"
   },
-  {
-   "code": "COMI",
-   "name_ar": "البنك التجاري الدولي",
-   "pb": 1.6372901023737874,
-   "price": 124.25
+  "peers": [
+    {
+      "name": "فيصل الإسلامي FAIT",
+      "pe": 4.19,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "name": "أبوظبي الإسلامي مصر ADIB",
+      "pe": 4.2,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "name": "البركة مصر SAUD",
+      "pe": 4.71,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "name": "التعمير والإسكان HDBK",
+      "pe": 5.35,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "name": "التجاري الدولي COMI",
+      "pe": 6.29,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "name": "قناة السويس CANA",
+      "pe": 7.88,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    }
+  ],
+  "peer_stats": {
+    "n": 6,
+    "median": 5.03,
+    "q1": 4.2,
+    "q3": 6.29,
+    "note": "all six listed-bank P/Es from TradingView scanner on the 26 Nov close; quartiles by median-of-halves"
   },
-  {
-   "code": "CANA",
-   "name_ar": null,
-   "pb": 2.086613229853205,
-   "price": 32.22
-  },
-  {
-   "code": "HDBK",
-   "name_ar": "بنك التعمير والاسكان",
-   "pb": 2.283549583907523,
-   "price": 100.27
-  }
- ],
- "multiples": {
-  "low": 1.098,
-  "median": 1.546,
-  "high": 1.974,
-  "min": 0.6473452029648082,
-  "max": 2.283549583907523
- },
- "range": {
-  "low": 16.943,
-  "base": 23.854,
-  "high": 30.463
- },
- "price_marker": "below_all",
- "review_flags": [],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+  "sources": [
+    {
+      "label": "9M 2026 profit 4.82bn +12% (Al Mal)",
+      "url": "https://almalnews.com/2146778/أرباح-البنك-المصري-لتنمية-الصادرات-ترتفع-12",
+      "date": "2026-11",
+      "url_status": "partial: arabic slug shortened"
+    },
+    {
+      "label": "9M 2026 (Mubasher)",
+      "url": "https://www.mubasher.info/news/4701342/أرباح-البنك-المصري-لتنمية-الصادرات-تتجاوز-4-8-مليار-جنيه-خلال-9-أشهر",
+      "date": "2026-11"
+    },
+    {
+      "label": "FY2025 profit 6.05bn +16% (Fintech Gate)",
+      "url": "https://www.fintechgate.net/205194",
+      "date": "2026"
+    },
+    {
+      "label": "Equity 27.779bn at 30 Sep 2026 (Al Masraf)",
+      "url": "https://www.almasraf.news/حقوق-ملكية-11-بنكًا-بالبورصة-تقفز-إلى-686-67-م",
+      "date": "2026-11-12",
+      "url_status": "partial: arabic slug shortened"
+    },
+    {
+      "label": "Bonus 440m shares, capital to 18bn (Al Mal)",
+      "url": "https://almalnews.com/2137189/البنك-المصري-لتنمية-الصادرات-يرفع-رأس-المال",
+      "date": "2026",
+      "url_status": "partial: arabic slug shortened"
+    },
+    {
+      "label": "Bonus detail (Business25)",
+      "url": "https://business25.com/4-4-مليار-جنيه-تعزز-رأسمال-البنك-المصري-لل",
+      "date": "2026",
+      "url_status": "partial: arabic slug shortened"
+    },
+    {
+      "label": "Peer P/E (TradingView scanner)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "9M25 profit (4,304) derived from the stated +12%, not read from a statement",
+    "FY25 6.05bn from a news piece; bank's own FY25 statements PDF found but not read line by line",
+    "P/B cross-check: peer median P/B 1.55 x BVPS 15.43 = 23.8, above the P/E base 18.4; P/E kept as the method (bank on earnings), P/B in this caveat only",
+    "minority share in the bank's consolidated profit not split; treated as negligible"
+  ]
 }

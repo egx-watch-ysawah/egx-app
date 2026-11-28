@@ -1,92 +1,58 @@
 {
  "code": "SIPC",
- "name_ar": "سبأ",
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 9 شركات من نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
+ "name_ar": "سبأ الدولية للأدوية والصناعات الكيماوية",
+ "tier": 3,
+ "status": "no_range",
  "as_of": "2026-11-26",
  "price": 4.71,
  "price_date": "2026-11-26",
- "own_bvps": 0.43,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 10.95,
- "peer_level": "industry",
- "peer_group_feed_label": "Pharmaceuticals: Major",
- "n_peers": 9,
- "peers": [
+ "basis": "none (no reliable range)",
+ "review_status": "pending market review",
+ "range": null,
+ "width_pct": null,
+ "width_definition": "high/low - 1",
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": "الربح المعلن 2.67 مليون في 9 شهور معتمد على عكس مخصص أطراف ذات علاقة 5.0 مليون (بند لمرة واحدة)؛ من غيره بعد الضريبة الشركة خسرانة حوالي 1.2 مليون، والإيرادات نزلت من 42.0 لـ 27.8 مليون، فمفيش ربح متكرر نبني عليه نطاق.",
+ "no_range_reason_en": "9M 2026 printed profit 2.668m depends on a one-off 5.0m related-party provision reversal (152% of pretax); ex-item loss about 1.2m. Revenue fell 42.0m to 27.8m. Q1 2026 was a 5.162m loss.",
+ "reference_only": {
+  "pe_on_printed_9m": 440,
+  "pe_basis": "9M 2026 printed profit annualized x4/3",
+  "egx_non_finance_median_pe": 13.7,
+  "pb": 11.0,
+  "line_ar": "للمرجع بس: مكرر الربحية على الربح المعلن حوالي 440 مرة مقابل 13.7 وسيط البورصة (الشركات غير المالية)، والسعر حوالي 11 مرة القيمة الدفترية للسهم 0.43."
+ },
+ "headline_ar": "مفيش نطاق لسهم سبأ الدولية. آخر سعر 4.71.",
+ "method_ar": "الطريقة: مفيش. الربح المعلن معتمد على بند لمرة واحدة، ومن غيره الشركة خسرانة.",
+ "lines_ar": [
+  "صافي الربح المعلن 2.67 مليون في 9 شهور، منه عكس مخصص أطراف ذات علاقة 5.0 مليون لمرة واحدة؛ من غيره (بعد ضريبة 22.5%) خسارة حوالي 1.2 مليون.",
+  "الإيرادات نزلت لـ 27.8 مليون من 42.0 مليون، والربع الأول كان خسارة 5.16 مليون.",
+  "للمرجع بس: مكرر الربحية على ربح 9 شهور 2026 المعلن محوّل لسنة كاملة حوالي 440 مرة مقابل 13.7 وسيط البورصة (الشركات غير المالية)، والسعر حوالي 11 مرة القيمة الدفترية للسهم 0.43.",
+  "القروض كلها من مساهمين (20.4 مليون، معظمها من غير فوايد) ومفيش قروض بنوك."
+ ],
+ "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+ "confidence_level": "none",
+ "sources": [
   {
-   "code": "MIPH",
-   "name_ar": null,
-   "pb": 1.360986142883997,
-   "price": 777
+   "label": "قوائم سبأ الدولية المنفصلة 30 سبتمبر 2026 (فحص محدود 29 أكتوبر)",
+   "url": "https://foudalens.com/disclosures/SIPC.CA/financial_statement/2026-11-01_296820_1.pdf",
+   "date": "2026-11-01"
   },
   {
-   "code": "ADCI",
-   "name_ar": null,
-   "pb": 3.6841368844541997,
-   "price": 239.08
+   "label": "مؤشرات 9 شهور: ربح 2.668 مليون مقابل 16.734 (آراب فاينانس)",
+   "url": "https://www.arabfinance.com/ar/news/newdetails/",
+   "date": "2026-10-29"
   },
   {
-   "code": "RMDA",
-   "name_ar": "راميدا",
-   "pb": 4.025777834919002,
-   "price": 5.01
-  },
-  {
-   "code": "OCPH",
-   "name_ar": null,
-   "pb": 5.135569758838449,
-   "price": 188.1
-  },
-  {
-   "code": "MCRO",
-   "name_ar": "ماكرو جروب للمستحضرات الطبية",
-   "pb": 5.413734227293549,
-   "price": 1.3
-  },
-  {
-   "code": "CPCI",
-   "name_ar": null,
-   "pb": 5.655230559359446,
-   "price": 539.96
-  },
-  {
-   "code": "AXPH",
-   "name_ar": null,
-   "pb": 6.0445620473204915,
-   "price": 1312.41
-  },
-  {
-   "code": "MPCI",
-   "name_ar": "ممفيس للادوية",
-   "pb": 8.756059085361896,
-   "price": 314.33
-  },
-  {
-   "code": "NIPH",
-   "name_ar": "النيل للادوية",
-   "pb": 12.086502573417839,
-   "price": 276
+   "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
+   "url": "https://startamarkets.com/api/v1/egx/stock/SIPC",
+   "date": "2026-11-26"
   }
  ],
- "multiples": {
-  "low": 4.026,
-  "median": 5.414,
-  "high": 6.045,
-  "min": 1.360986142883997,
-  "max": 12.086502573417839
- },
- "range": {
-  "low": 1.731,
-  "base": 2.328,
-  "high": 2.599
- },
- "price_marker": "above_all",
- "review_flags": [
-  "feed drift: peer P/B changed vs 12:21 file: CPCI,NIPH"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+ "open_caveats": [
+  "FY2025 EPS about 0.067 for 9M; full-year not read",
+  "free float 34.31% (statements note 12)",
+  "no pending bonus/split found in free news as of 2026-11-28"
+ ]
 }

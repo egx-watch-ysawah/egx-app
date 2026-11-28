@@ -1,26 +1,80 @@
 {
- "code": "ACAMD",
- "name_ar": null,
- "app_batch": "B4",
- "as_of": "2026-11-26",
- "price": 1.9,
- "price_date": "2026-11-26",
- "status": "range",
- "method": "price_history_52w",
- "rung": 6,
- "method_ar": "مدى سعر تاريخي بس، مش تقدير للسعر العادل",
- "currency": "EGP",
- "range": {
-  "low": 1.17,
-  "base": null,
-  "high": 2.6
- },
- "range_source": "TradingView scanner price_52_week_low/high, pulled 28 Nov 2026",
- "price_marker": "inside",
- "confidence": "low",
- "confidence_ar": "ثقة منخفضة: القيمة الدفترية للسهم صغيرة جدا (0.033 جنيه) فمضاعف P/B بيطلع 56.7 ومش مفيد للمقارنة. ده أدنى وأعلى سعر في آخر 52 أسبوع بس، مش تقدير للسعر العادل.",
- "review_flags": [
-  "own P/B 56.7 (book value per share 0.033 is real, confirmed by Mubasher BVPS 0.09 at Q4 2025 and stockanalysis ROE 192%), so a P/B peer range is not meaningful"
- ],
- "source": "TradingView scanner, pulled 2026-11-28 (26 Nov bar)"
+  "code": "ACAMD",
+  "name_ar": "العربية لإدارة وتطوير الأصول",
+  "tier": "3",
+  "status": "no_range",
+  "as_of": "2026-11-26",
+  "price": "1.9",
+  "price_date": "2026-11-26",
+  "basis": "no_range: TTM profit is one transaction; book near zero (EGAS precedent)",
+  "review_status": "PENDING (v2)",
+  "headline_ar": "مفيش نطاق لسهم العربية لإدارة الأصول. آخر سعر 1.90.",
+  "method_ar": "الطريقة: مفيش. ربح آخر 12 شهر مدفوع بقفزة إيرادات في ربع واحد (الربع الأول 2026)، ومن غيرها الشركة حوالين التعادل، والقيمة الدفترية شبه معدومة جنب السعر.",
+  "no_range_reason_ar": "العربية لإدارة وتطوير الأصول كانت خسرانة 1.45 مليون جنيه في 2025 و14.1 مليون في 2024، وبعدين في الربع الأول 2026 قفزت الإيرادات من 345 ألف جنيه (الربع المقابل من 2025) لـ 321.1 مليون وسجلت الشركة ربح 172.8 مليون، والربع التاني لوحده جاب حوالي 4.3 مليون بس. يعني ربح آخر 12 شهر (حوالي 173 مليون) مش مستوى متكرر، فمكرر الربحية (حوالي 13 مرة) مش مقروء. والقيمة الدفترية للسهم 0.03 جنيه بس حسب بيانات السوق، يعني السعر حوالي 57 مرة منها، فطريقة القيمة الدفترية كمان مش مقروءة. ونتائج الربع التالت 2026 متأخرة والشركة أعلنت أسباب التأخير للبورصة في 23 نوفمبر 2026.",
+  "no_range_reason_en": "Loss-making in 2024-2025, then a one-quarter revenue jump in Q1 2026 (EGP 0.345m -> 321.1m) produced a 172.8m profit; Q2 standalone was only ~4.3m. TTM ~173m is not a recurring level, so the ~13x P/E is unreadable; book per share 0.03 (market data) makes P/B (~57x) unreadable too. Q3 2026 results delayed (disclosed 23 Nov 2026).",
+  "lines_ar": [
+    "الشركة كانت خسرانة: 1.45 مليون جنيه خسارة في 2025 و14.1 مليون في 2024.",
+    "في الربع الأول 2026 قفزت الإيرادات من 345 ألف جنيه في الربع المقابل من 2025 لـ 321.1 مليون، وسجلت الشركة ربح 172.8 مليون، والربع التاني لوحده جاب حوالي 4.3 مليون بس، يعني الربح مش مستوى متكرر.",
+    "ربح آخر 12 شهر حوالي 173 مليون على حسابنا من الإفصاحات، والمكرر عليه حوالي 13 لـ 14.5 مرة، بس الرقم مش معبر عن نشاط متكرر.",
+    "القيمة الدفترية للسهم 0.03 جنيه بس حسب بيانات السوق (26 نوفمبر)، يعني السعر حوالي 57 مرة منها، فطريقة القيمة الدفترية مش مقروءة.",
+    "نتائج الربع التالت 2026 متأخرة، والشركة ردت على استفسار البورصة بأسباب التأخير في 23 نوفمبر 2026؛ وكانت باعت 20 مليون سهم خزينة وفسخت تعاقد أرض سمالوط في أغسطس 2026."
+  ],
+  "reference_only": {
+    "pe_ttm": 13.0,
+    "line_ar": "للمرجع بس: مكرر الربحية حوالي 13 مرة (TradingView، 26 نوفمبر) وحوالي 14.5 على حسابنا من الإفصاحات، بس الربح مدفوع بقفزة إيرادات في ربع واحد (الربع الأول 2026)، فالرقم مش معبر عن نشاط متكرر."
+  },
+  "dossier_only_not_on_card": "TTM build: FY2025 -1.453 - H1 2025 ~2.73 + H1 2026 177.125 = ~172.9m -> EPS 0.131 -> P/E 14.5 (TV prints eps 0.146 / pe 13.01). Equity per TV bvps 0.0335 x 1,324.08m shares = ~44m; AskBorsa FY25 page shows equity ~115m - either way book is tiny vs the 2.52bn market cap. Peers for reference only: SEIG pe 25.3 pb 1.82, BINV pb 1.92, GRCA pe 12.1 (scanner 26 Nov).",
+  "confidence_ar": "ثقة ضعيفة جدًا: الربح المعروض مدفوع بقفزة إيرادات في ربع واحد، والنتائج الفصلية الأخيرة متأخرة.",
+  "confidence_level": "very_weak_to_weak",
+  "peers": [
+    {
+      "name": "Saudi Egyptian Investment & Finance (SEIG)",
+      "pe": 25.3,
+      "pb": 1.82,
+      "date": "2026-11-26",
+      "source": "TradingView scanner"
+    },
+    {
+      "name": "Grand Investment Capital (GRCA)",
+      "pe": 12.06,
+      "pb": 4.35,
+      "date": "2026-11-26",
+      "source": "TradingView scanner"
+    }
+  ],
+  "peer_stats": {
+    "note": "reference only; ACAMD's own one-off earnings base makes any peer multiple unusable"
+  },
+  "sources": [
+    {
+      "label": "Al Borsaa: Q1 2026 profit 172.8m on revenue 321.1m (prior-year quarter revenue 0.345m)",
+      "url": "https://www.alborsaanews.com/2026/06/22/1975212",
+      "date": "2026-06-22"
+    },
+    {
+      "label": "Arab Finance: H1 2026 profit 177.125m (+6,380%)",
+      "url": "https://www.arabfinance.com/en/news/newdetails/arab-for-asset-management-profits-skyrocket-in-h1-2026",
+      "date": "2026-10-18"
+    },
+    {
+      "label": "Al Mal: FY2025 net loss 1.45m vs loss 14.09m in 2024",
+      "url": "https://almalnews.com/2112079/",
+      "date": "2026-05-05"
+    },
+    {
+      "label": "Alam Al Mal: company explains delayed Q3 2026 financials to EGX",
+      "url": "https://alamalmal.net/article/944001/",
+      "date": "2026-11-23"
+    },
+    {
+      "label": "Al Borsaa: board sells 20m treasury shares and cancels Samalout land contract",
+      "url": "https://www.alborsaanews.com/2026/08/23/1988028",
+      "date": "2026-08-23"
+    },
+    {
+      "label": "TradingView scanner: price 1.90, pe 13.01, pb 56.75, bvps 0.033, shares 1,324.08m",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ]
 }
