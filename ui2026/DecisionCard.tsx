@@ -120,7 +120,49 @@ const NOR = (st: string, ms: string) => (st === 'non_egp' ? 'النطاق بال
   : /peers/.test(ms) ? 'شركات مقارنة. أقل من شركتين في نفس القطاع عندهم P/B، فمفيش نطاق نحسبه.'
   : 'سبب النقص مش متسجل، فمفيش نطاق نحسبه.');
 
-function PBCard({ code, close, date: dt }: { code: string; close?: number; date?: string }) {
+// the six individually studied stocks (file carries its own Arabic lines); the card only lays them out
+function Final6({ d, price, pdt, prev, style, head, foot }: { d: any; price: number | null; pdt: string; prev?: number; style: any; head: any; foot: any }) {
+  const rg = d.range && typeof d.range.low === 'number' && typeof d.range.high === 'number' ? d.range : null;
+  const pb = d.pending_bonus_shares && d.pending_bonus_shares.tag === 'pending_bonus_shares' ? d.pending_bonus_shares : null;
+  const same = price != null && typeof d.price === 'number' && Math.abs(price - d.price) < 0.005;
+  const dropPct = pb && price != null && typeof prev === 'number' && prev > 0 && price <= prev * 0.6 ? Math.round((1 - price / prev) * 100) : null;
+  const show = !!rg && dropPct == null;
+  const pos = show && price != null ? (price > rg.high ? 'فوق' : price < rg.low ? 'تحت' : 'جوه') : '';
+  const lo = show ? Math.min(rg.low, price != null ? price : rg.low) * 0.94 : 0, hi = show ? Math.max(rg.high, price != null ? price : rg.high) * 1.04 : 1;
+  const X = (v: number) => (hi > lo ? ((v - lo) / (hi - lo)) * 100 : 50);
+  const tag = String(d.confidence_ar || '').split(':')[0] || 'ثقة منخفضة';
+  const head1 = dropPct != null ? 'السعر نزل حوالي ' + dropPct + '% في جلسة واحدة، فبنخفي النطاق القديم لحد ما نحدّث الأرقام.'
+    : same || price == null ? String(d.headline_ar || '')
+    : !rg ? 'مفيش نطاق لسهم ' + String(d.name_ar || '') + '.'
+    : null;
+  const lines: string[] = dropPct != null ? [] : (Array.isArray(d.lines_ar) ? d.lines_ar : []).map(String).filter((t: string) => !(pb && t === pb.pre_bonus_line_ar));
+  const rs = d.second_line && d.second_line.range ? d.second_line : null;
+  const pending = pb ? <div className="dc-v" data-tag="pending_bonus_shares">{pb.pre_bonus_line_ar}<span>أسهم مجانية معلنة وتاريخها لسه ماتأكدش.</span></div> : null;
+  return <section className="dc" aria-label="ملخص القرار">{style}{head}
+    <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg ? 'نطاق تقريبي' : 'بدون نطاق'}</span><span className="dc-pbt w">{tag}</span></div>
+    <p className="dc-ft" style={{ marginTop: 8 }}>{d.method_ar}</p>
+    {price != null && pdt ? <div className="dc-px"><N v={price} /><small>جنيه، إقفال {dateAr(pdt)}</small></div> : null}
+    {show ? <div className="dc-rg">نطاق تقريبي: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b> جنيه.</div> : null}
+    {show && rg.low !== rg.high ? <><div className="dc-bar" role="img" aria-label="السعر مقابل النطاق">
+      <div className="dc-ov" style={{ left: X(rg.low) + '%', width: Math.max(1, X(rg.high) - X(rg.low)) + '%' }} />
+      {price != null && <><div className="dc-pt" style={{ left: X(price) + '%' }} /><div className="dc-pl" style={{ left: Math.min(88, Math.max(12, X(price))) + '%' }}><bdi dir="ltr">{f2(price)}</bdi></div></>}
+    </div>
+    <div className="dc-ax"><span>{f2(lo)}</span><span>{f2(hi)}</span></div></> : null}
+    {head1 != null ? <div className="dc-v">{head1}</div> : <div className="dc-v">السعر {pos} النطاق التقريبي ({f2(rg.low)} إلى {f2(rg.high)}).<span>ده وصف للأرقام الحالية، مش حكم.</span></div>}
+    {!same && price != null && typeof d.price === 'number' ? <p className="dc-ft">الأرقام والسطور تحت محسوبة على سعر {f2(d.price)} يوم {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}.</p> : null}
+    {show ? pending : null}
+    {dropPct == null && rs ? <div className="dc-v">{rs.label_ar}: من <N v={rs.range.low} /> لـ <N v={rs.range.high} /> جنيه.</div> : null}
+    <ol>
+      {lines.filter((t: string) => !(rs && t === rs.line_ar)).map((t: string, i: number) => <li key={'l' + i}>{t}</li>)}
+      <li>{d.confidence_ar}</li>
+    </ol>
+    {Array.isArray(d.peers) && d.peers.length > 0 && <details className="dc-det"><summary>الشركات المقارنة ({d.peers.length})</summary><ul>{d.peers.filter((p: any) => p && p.name && typeof p.pe === 'number').map((p: any, i: number) => <li key={i}>{p.name}: مكرر الربحية <N v={p.pe} /> مرة{(() => { const dd = p.date ? dateAr(String(p.date)).split(' ').slice(1).join(' ') : ''; return dd ? ' (' + dd + ')' : ''; })()}{p.used_in_range === false ? '، مستبعدة من النطاق' : ''}</li>)}</ul></details>}
+    <p className="dc-ft">أرقام الإقفال بتاريخ {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}.</p>
+    {foot}
+  </section>;
+}
+
+function PBCard({ code, close, date: dt, prev }: { code: string; close?: number; date?: string; prev?: number }) {
   const [d, setD] = useState<any>(undefined);
   const stx = useStatus(code);
   // status stocks: price is the last real close with its own date (none for stocks that never traded)
@@ -132,6 +174,10 @@ function PBCard({ code, close, date: dt }: { code: string; close?: number; date?
   const stale = !!sp && ['halted', 'dormant', 'thin'].includes(stx.status) && ddiff(String(sp.last_traded), sess) > 14;
   const date = dt ? String(dt).slice(0, 10) : '';
   if (d === undefined) return null;
+  if (d && d.headline_ar && Array.isArray(d.lines_ar) && typeof d.price === 'number') {
+    const live = typeof close === 'number' && close > 0 && date;
+    return <Final6 d={d} price={live ? close! : d.price} pdt={live ? date : String(d.price_date || d.as_of || '')} prev={prev} style={style} head={<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>} foot={<p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>} />;
+  }
   const method = d && d.method ? String(d.method) : 'pb_peers';
   const hist = method === 'price_history_52w', usd = !!d && (d.currency === 'USD' || method === 'usd_pb_peers');
   const unit = usd ? 'دولار' : 'جنيه';
@@ -226,7 +272,7 @@ const B2 = ["EMFD", "ETEL", "ISPH", "MCQE", "MFPC", "PHDC", "RAYA", "EFIH", "GBC
 const B3 = ["UEGC", "ASCM", "LCSW", "CSAG", "OFH", "ARAB", "COSG", "POUL", "PRCL", "DSCW", "MPRC", "ETRS", "EHDR", "ELSH", "EXPA", "ISMQ", "MCRO", "MEPA", "ATQA", "MTIE", "OCDI", "ZMID", "EGTS", "ISMA", "ENGC", "TAQA", "AMER", "IEEC", "SVCE", "AMIA", "SCEM", "ICFC", "KABO", "MPCO", "SWDY", "ACTF", "AIH", "MPCI", "ASPI", "OBRI", "CNFN", "HDBK", "ATLC", "IDRE", "DAPH", "CIEB", "ZEOT", "SIPC", "MOED", "GPIM", "SDTI", "VALU", "NCCW", "NIPH", "AIFI", "ARCC", "ELEC", "ORWE", "OIH", "ELKA", "GDWA", "GOUR", "MBSC", "EGCH", "PRDC"];
 const B4 = ["AALR", "ACAMD", "ACAP", "ACFR", "ACGC", "ADCI", "ADPC", "ADRI", "AFDI", "AFMC", "AIDC", "AJWA", "ALUM", "ALXD", "AMES", "AMII", "AMPI", "ANCC", "APSW", "AREH", "AXPH", "BIDI", "BIGP", "BINV", "BIOC", "BQDC", "CAED", "CANA", "CCRS", "CEFM", "CERA", "CFGH", "CICH", "CID", "CIRA", "COPR", "CPCI", "CPME", "CRST", "DCCC", "DEIN", "DGTZ", "DOMT", "DTPP", "EALR", "EASB", "EBSC", "ECAP", "EDFM", "EEII", "EEP", "EFAC", "EFIC", "EGAS", "EGBE", "EGOTH", "EGREF", "EGS65101C015", "EGS65621C012", "EGS65861C014", "EGS72L31C011", "EGS73M81C012", "EGSA", "EGWA", "ELAB", "ELNA", "ELWA", "ENPI", "EOSB", "EPCO", "EPPK", "FAIT", "FAITA", "FCMD", "FERC", "FIRE", "FNAR", "FTNS", "GEOS", "GGCC", "GGRN", "GIHD", "GMCI", "GPPL", "GRCA", "GROV", "GSSC", "GTEX", "GTWL"];
 const B5 = ["HALN", "HBCO", "HDST", "IBCT", "ICID", "ICLE", "IFAP", "INEG", "INFI", "IRON", "KNGC", "KORA", "KRDI", "KWIN", "KZPC", "LUTS", "MAAL", "MBEG", "MEGM", "MENA", "MFSC", "MHOT", "MICH", "MILS", "MIPH", "MISR", "MITR", "MLIC", "MMAT", "MMHC", "MOIL", "MOIN", "MOSC", "NAHO", "NAPR", "NARE", "NBCC", "NDRL", "NEDA", "NFCI", "NHPS", "NINH", "NMIN", "OCAP", "OCPH", "ODIN", "OLFI", "PHGC", "PHTV", "PMSC", "POCO", "PRMH", "QNBE", "RACC", "RAKT", "RKAZ", "ROTO", "RREI", "RTVC", "RUBX", "SAIB", "SAUD", "SCFM", "SCTS", "SEIG", "SEIGA", "SIEG", "SINA", "SMFR", "SNFC", "SPHT", "SPIN", "SPMD", "SUGR", "TALM", "TANM", "TOUR", "TRTO", "TWSA", "TYCN", "UBEE", "UEFM", "UNIT", "UPMS", "UTOP", "VERT", "WCDF", "WKOL", "YAYT"];
-export const CARD_ON = new Set<string>([...TWO, ...B2, ...B3, ...B4, ...B5]);
-export function DecisionCard({ code, close, date }: { code: string; close?: number; date?: string }) {
-  return TWO.includes(code) ? <TwoCard code={code} close={close} date={date} /> : <PBCard code={code} close={close} date={date} />;
+export const CARD_ON = new Set<string>([...TWO, ...B2, ...B3, ...B4]);
+export function DecisionCard({ code, close, date, prev }: { code: string; close?: number; date?: string; prev?: number }) {
+  return TWO.includes(code) ? <TwoCard code={code} close={close} date={date} /> : <PBCard code={code} close={close} date={date} prev={prev} />;
 }
