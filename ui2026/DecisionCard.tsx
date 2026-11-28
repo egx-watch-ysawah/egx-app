@@ -135,7 +135,12 @@ function Final6({ d, price, pdt, prev, style, head, foot }: { d: any; price: num
     : same || price == null ? String(d.headline_ar || '')
     : !rg ? 'مفيش نطاق لسهم ' + String(d.name_ar || '') + '.'
     : null;
-  const lines: string[] = dropPct != null ? [] : (Array.isArray(d.lines_ar) ? d.lines_ar : []).map(String).filter((t: string) => !(pb && t === pb.pre_bonus_line_ar));
+  const pd = d.pending_dividend && d.pending_dividend.tag === 'cash_dividend_in_price' ? d.pending_dividend : null;
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+  const pdAlive = !!pd && String(pd.last_day_with_right || '') >= today;
+  const pdIdx = pd && Number.isInteger(pd.line_index_in_lines_ar) ? pd.line_index_in_lines_ar : -1;
+  const pdLine = pdAlive && pdIdx >= 0 && Array.isArray(d.lines_ar) ? String(d.lines_ar[pdIdx] || '') || null : null;
+  const lines: string[] = dropPct != null ? [] : (Array.isArray(d.lines_ar) ? d.lines_ar : []).map(String).filter((t: string, i: number) => !(pb && t === pb.pre_bonus_line_ar) && !(pd && i === pdIdx));
   const rs = d.second_line && d.second_line.range ? d.second_line : null;
   const pending = pb ? <div className="dc-v" data-tag="pending_bonus_shares">{pb.pre_bonus_line_ar}<span>أسهم مجانية معلنة وتاريخها لسه ماتأكدش.</span></div> : null;
   return <section className="dc" aria-label="ملخص القرار">{style}{head}
@@ -151,6 +156,7 @@ function Final6({ d, price, pdt, prev, style, head, foot }: { d: any; price: num
     {head1 != null ? <div className="dc-v">{head1}</div> : <div className="dc-v">السعر {pos} النطاق التقريبي ({f2(rg.low)} إلى {f2(rg.high)}).<span>ده وصف للأرقام الحالية، مش حكم.</span></div>}
     {!same && price != null && typeof d.price === 'number' ? <p className="dc-ft">الأرقام والسطور تحت محسوبة على سعر {f2(d.price)} يوم {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}.</p> : null}
     {show ? pending : null}
+    {pdLine ? <div className="dc-v" data-tag="cash_dividend_in_price">{pdLine}<span>السعر ده قبل التوزيع.</span></div> : null}
     {dropPct == null && rs ? <div className="dc-v">{rs.label_ar}: من <N v={rs.range.low} /> لـ <N v={rs.range.high} /> جنيه.</div> : null}
     <ol>
       {lines.filter((t: string) => !(rs && t === rs.line_ar)).map((t: string, i: number) => <li key={'l' + i}>{t}</li>)}
@@ -272,7 +278,7 @@ const B2 = ["EMFD", "ETEL", "ISPH", "MCQE", "MFPC", "PHDC", "RAYA", "EFIH", "GBC
 const B3 = ["UEGC", "ASCM", "LCSW", "CSAG", "OFH", "ARAB", "COSG", "POUL", "PRCL", "DSCW", "MPRC", "ETRS", "EHDR", "ELSH", "EXPA", "ISMQ", "MCRO", "MEPA", "ATQA", "MTIE", "OCDI", "ZMID", "EGTS", "ISMA", "ENGC", "TAQA", "AMER", "IEEC", "SVCE", "AMIA", "SCEM", "ICFC", "KABO", "MPCO", "SWDY", "ACTF", "AIH", "MPCI", "ASPI", "OBRI", "CNFN", "HDBK", "ATLC", "IDRE", "DAPH", "CIEB", "ZEOT", "SIPC", "MOED", "GPIM", "SDTI", "VALU", "NCCW", "NIPH", "AIFI", "ARCC", "ELEC", "ORWE", "OIH", "ELKA", "GDWA", "GOUR", "MBSC", "EGCH", "PRDC"];
 const B4 = ["AALR", "ACAMD", "ACAP", "ACFR", "ACGC", "ADCI", "ADPC", "ADRI", "AFDI", "AFMC", "AIDC", "AJWA", "ALUM", "ALXD", "AMES", "AMII", "AMPI", "ANCC", "APSW", "AREH", "AXPH", "BIDI", "BIGP", "BINV", "BIOC", "BQDC", "CAED", "CANA", "CCRS", "CEFM", "CERA", "CFGH", "CICH", "CID", "CIRA", "COPR", "CPCI", "CPME", "CRST", "DCCC", "DEIN", "DGTZ", "DOMT", "DTPP", "EALR", "EASB", "EBSC", "ECAP", "EDFM", "EEII", "EEP", "EFAC", "EFIC", "EGAS", "EGBE", "EGOTH", "EGREF", "EGS65101C015", "EGS65621C012", "EGS65861C014", "EGS72L31C011", "EGS73M81C012", "EGSA", "EGWA", "ELAB", "ELNA", "ELWA", "ENPI", "EOSB", "EPCO", "EPPK", "FAIT", "FAITA", "FCMD", "FERC", "FIRE", "FNAR", "FTNS", "GEOS", "GGCC", "GGRN", "GIHD", "GMCI", "GPPL", "GRCA", "GROV", "GSSC", "GTEX", "GTWL"];
 const B5 = ["HALN", "HBCO", "HDST", "IBCT", "ICID", "ICLE", "IFAP", "INEG", "INFI", "IRON", "KNGC", "KORA", "KRDI", "KWIN", "KZPC", "LUTS", "MAAL", "MBEG", "MEGM", "MENA", "MFSC", "MHOT", "MICH", "MILS", "MIPH", "MISR", "MITR", "MLIC", "MMAT", "MMHC", "MOIL", "MOIN", "MOSC", "NAHO", "NAPR", "NARE", "NBCC", "NDRL", "NEDA", "NFCI", "NHPS", "NINH", "NMIN", "OCAP", "OCPH", "ODIN", "OLFI", "PHGC", "PHTV", "PMSC", "POCO", "PRMH", "QNBE", "RACC", "RAKT", "RKAZ", "ROTO", "RREI", "RTVC", "RUBX", "SAIB", "SAUD", "SCFM", "SCTS", "SEIG", "SEIGA", "SIEG", "SINA", "SMFR", "SNFC", "SPHT", "SPIN", "SPMD", "SUGR", "TALM", "TANM", "TOUR", "TRTO", "TWSA", "TYCN", "UBEE", "UEFM", "UNIT", "UPMS", "UTOP", "VERT", "WCDF", "WKOL", "YAYT"];
-export const CARD_ON = new Set<string>([...TWO, ...B2, ...B3, ...B4, ...B5]);
+export const CARD_ON = new Set<string>([...TWO, ...B2, ...B3, ...B4]);
 export function DecisionCard({ code, close, date, prev }: { code: string; close?: number; date?: string; prev?: number }) {
   return TWO.includes(code) ? <TwoCard code={code} close={close} date={date} /> : <PBCard code={code} close={close} date={date} prev={prev} />;
 }
