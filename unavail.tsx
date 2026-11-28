@@ -2,20 +2,22 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from './shim';
 import { FAIR6 } from './ui2026/FairSix';
 import { useUni, UniSub } from './ui2026/Universe';
+import { CARD_ON } from './ui2026/DecisionCard';
 
 // "الدراسة غير متوافرة حاليا": stocks with no study yet. Data-only: a name, a code, a status and a short reason.
 // No numbers, no valuation, no opinion. Data: studies_rest/studies_rest/unavailable.json ([{code,name_ar,reason_ar,extra?}]).
 // ready_names.json maps the published study codes to names; pages/index.json says which studies are live.
 export type UnRow = { code: string; name_ar: string; reason_ar: string; extra?: boolean };
-type St = { map: Record<string, UnRow>; rows: UnRow[]; ready: string[]; names: Record<string, string> } | null;
+type St = { map: Record<string, UnRow>; rows: UnRow[]; ready: string[]; names: Record<string, string>; cards: string[] } | null;
 const bust = () => Math.floor(Date.now() / 300000);
 const getJ = (u: string): Promise<any> => fetch('studies_rest/studies_rest/' + u + '?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 let cache: Promise<St> | null = null;
-const load = (): Promise<St> => cache || (cache = Promise.all([getJ('unavailable.json'), getJ('pages/index.json'), getJ('ready_names.json')]).then(([u, ix, nm]) => {
+const load = (): Promise<St> => cache || (cache = Promise.all([getJ('unavailable.json'), getJ('pages/index.json'), getJ('ready_names.json'), getJ('card_codes.json')]).then(([u, ix, nm, cc]) => {
   const rows: UnRow[] = Array.isArray(u) ? u.filter((r: any) => r && r.code && r.reason_ar) : [];
   const map: Record<string, UnRow> = {}; rows.forEach(r => { map[String(r.code).toUpperCase()] = r; });
   const ready: string[] = ix && Array.isArray(ix.ready) ? ix.ready.map((c: any) => String(c).toUpperCase()) : [];
-  return { map, rows, ready, names: nm && typeof nm === 'object' ? nm : {} };
+  const cards: string[] = cc && Array.isArray(cc.codes) ? cc.codes.map((c: any) => String(c).toUpperCase()).filter((c: string) => CARD_ON.has(c)) : [];
+  return { map, rows, ready, names: nm && typeof nm === 'object' ? nm : {}, cards };
 }));
 export function useUN(): St {
   const [s, setS] = useState<St>(null);
@@ -38,14 +40,14 @@ export function AllStocks() {
     if (!st) return [];
     if (U && U.ok) {
       // Membership and count come from universe.json; the study files only add names and reasons.
-      const rs = new Set(st.ready.map(U.canon)); const m2: Record<string, UnRow> = {};
+      const rs = new Set([...st.ready, ...st.cards].map(U.canon)); const m2: Record<string, UnRow> = {};
       st.rows.forEach(r => { const c = U.canon(String(r.code).toUpperCase()); if (!m2[c] || String(r.code).toUpperCase() === c) m2[c] = r; });
       return [...U.s30, ...U.s70, ...U.sO].map(c => { const u = m2[c] || null; return { code: c, name: st.names[c] || (u && u.name_ar) || (/^EGS/i.test(c) ? '' : c), un: rs.has(c) ? null as UnRow | null : u }; }).sort((a, b) => a.name.localeCompare(b.name, 'ar'));
     }
-    const rs = new Set(st.ready);
+    const rs = new Set([...st.ready, ...st.cards]);
     const un = st.rows.filter(r => !rs.has(String(r.code).toUpperCase())).map(r => ({ code: String(r.code).toUpperCase(), name: r.name_ar || r.code, un: r }));
     const unc = new Set(un.map(x => x.code));
-    const rd = st.ready.filter(c => !unc.has(c)).map(c => ({ code: c, name: st.names[c] || c, un: null as UnRow | null }));
+    const rd = [...st.ready, ...st.cards.filter(c => !st.ready.includes(c))].filter(c => !unc.has(c)).map(c => ({ code: c, name: st.names[c] || c, un: null as UnRow | null }));
     return [...rd, ...un].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
   }, [st, U]);
   const nq = normQ(q);
