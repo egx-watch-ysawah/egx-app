@@ -1,62 +1,51 @@
 {
  "code": "AMII",
- "name_ar": null,
- "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، 4 شركات بس، النطاق من أقل رقم لأعلى رقم بينهم، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "name_ar": "العربية للصناعات المعدنية والاستثمارات الصناعية",
+ "status": "no_range",
  "price": 7.87,
- "price_date": "2026-11-26",
- "own_bvps": 1.4252,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 5.52,
- "peer_level": "sector_small",
- "peer_group_feed_label": "Producer Manufacturing",
- "n_peers": 4,
- "peers": [
+ "basis": "none (no reliable range)",
+ "review_status": "PASS (AMII, no-range card)",
+ "range": null,
+ "width_pct": null,
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": "مفيش نطاق لسهم العربية للصناعات المعدنية. الشركة خسرانة حاليا (خسارة 6.2 مليون في 9 شهور 2026)، فمفيش أرباح نبني عليها.",
+ "reference_only": {
+  "bvps": 1.43,
+  "pb": 5.5,
+  "line_ar": "للمرجع بس: القيمة الدفترية للسهم 1.43 والسعر 7.87 (حوالي 5.5 مرة)."
+ },
+ "headline_ar": "مفيش نطاق لسهم العربية للصناعات المعدنية. آخر سعر 7.87.",
+ "method_ar": "الطريقة: مفيش. الشركة خسرانة فمكرر الربحية مش مقياس.",
+ "lines_ar": [
+  "للمرجع بس: القيمة الدفترية للسهم 1.43 والسعر 7.87 (حوالي 5.5 مرة).",
+  "أرباح الربع الأول 2026 كانت 0.32 مليون بس، وخسارة النصف الأول 9.9 مليون."
+ ],
+ "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+ "confidence_level": "none",
+ "sources": [
   {
-   "code": "LCSW",
-   "name_ar": "ليسيكو",
-   "pb": 0.8365577674601034,
-   "price": 43.34
+   "label": "9M loss (Egyin)",
+   "url": "https://www.egyin.com/article/155498/",
+   "date": "2026-10-22"
   },
   {
-   "code": "CERA",
-   "name_ar": null,
-   "pb": 2.3306258076426065,
-   "price": 1.01
+   "label": "H1 loss (Numbstr)",
+   "url": "https://www.numbstr.com/disclosures/d85223e6-2623-4604-9225-c7498e275ad8",
+   "date": "2026-11-16"
   },
   {
-   "code": "SWDY",
-   "name_ar": "السويدي اليكتريك",
-   "pb": 3.5255856614221313,
-   "price": 115.93
-  },
-  {
-   "code": "ATQA",
-   "name_ar": "عتاقة",
-   "pb": 4.628076674396333,
-   "price": 9.52
+   "label": "Q1 (Cairo24)",
+   "url": "https://www.cairo24.com/2483417",
+   "date": "2026-08-26"
   }
  ],
- "multiples": {
-  "low": 0.837,
-  "median": 2.928,
-  "high": 4.628,
-  "min": 0.8365577674601034,
-  "max": 4.628076674396333
- },
- "range": {
-  "low": 1.192,
-  "base": 4.173,
-  "high": 6.596
- },
- "price_marker": "above_all",
- "review_flags": [
-  "feed drift: own P/B moved 5.04 (12:21 file) -> 5.52 (28 Nov pull)"
+ "open_caveats": [
+  "Feed TTM profit 11.9m is stale and contradicts filings",
+  "Shares 74.94m from feed"
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B4"
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }

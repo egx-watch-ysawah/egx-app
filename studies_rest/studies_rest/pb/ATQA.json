@@ -1,62 +1,88 @@
 {
  "code": "ATQA",
- "name_ar": "عتاقة",
- "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، 4 شركات بس، النطاق من أقل رقم لأعلى رقم بينهم، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "name_ar": "مصر الوطنية للصلب - عتاقة",
+ "status": "no_range",
  "price": 9.52,
- "price_date": "2026-11-26",
- "own_bvps": 2.12,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 4.49,
- "peer_level": "sector_small",
- "peer_group_feed_label": "Producer Manufacturing",
- "n_peers": 4,
- "peers": [
+ "basis": "none (no reliable range)",
+ "review_status": "PASS (ATQA v2, no-range card)",
+ "range": null,
+ "width_pct": null,
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": "مفيش نطاق لسهم عتاقة. جزء كبير من الربح جاي من إيرادات أخرى وعوائد استثمارات (219.6 مليون) تقريبا بنفس حجم الربح قبل الضرايب (210.35 مليون)، ومفيش مقارنة بشركة صلب مدرجة نعتمد عليها.",
+ "reference_only": {
+  "price_to_run_rate_profit": 49,
+  "price_to_ttm_profit": 176,
+  "line_ar": "السعر بيساوي حوالي 49 مرة الربح الحالي."
+ },
+ "headline_ar": "مفيش نطاق لسهم عتاقة. آخر سعر 9.52.",
+ "method_ar": "الطريقة: مفيش. الربح مش جاي بالكامل من الصلب فمكرر الربحية مش مقياس يعتمد عليه.",
+ "lines_ar": [
+  "السعر بيساوي حوالي 49 مرة الربح الحالي.",
+  "ربح 9 شهور 2026 زاد 24% والمبيعات نزلت 33%، وإيرادات أخرى وعوائد استثمارات (219.6 مليون) تقريبا بنفس حجم الربح قبل الضرايب (210.35 مليون).",
+  "فروق العملة كانت خسارة 37.45 مليون، يعني مش هي سبب الزيادة.",
+  "ربح المقارنة المستخدم 141.31 مليون (ميستيل، المال، مباشر). مصدرين تانيين كتبوا 79.89 مليون، والمصادر مختلفة.",
+  "القيمة الدفترية للسهم 2.06 والسعر 9.52 (حوالي 4.6 مرة). مصنع البيليت: موافقة فنية على 500 ألف طن والترخيص لسه ماكتملش، ومش محسوب."
+ ],
+ "dossier_only_not_on_card": {
+  "ops": {
+   "sales_9m_m": 3550,
+   "gross_profit_m": 289.44,
+   "operating_profit_m": 130.61,
+   "other_income_m": 122.87,
+   "interest_income_m": 38.26,
+   "investment_returns_m": 96.72,
+   "interest_expense_m": 125.08,
+   "fx_loss_m": 37.45,
+   "provisions_m": 20.7,
+   "pretax_m": 210.35,
+   "net_m": 175.65
+  },
+  "per_ton": "market value 11.42bn over 780,000 t rebar capacity is about 14,600 EGP per ton; no free peer benchmark",
+  "ttm_profit_m": 65.1,
+  "eps_ttm": 0.054,
+  "eps_run_rate": 0.195,
+  "fy2025_m": 30.75,
+  "fy2024_m": 577.75,
+  "comparison_profit_conflict": "141.31m (MESteel, Al Mal, Mubasher) vs 79.89m (Banker News, Masrawy)"
+ },
+ "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+ "confidence_level": "none",
+ "sources": [
   {
-   "code": "LCSW",
-   "name_ar": "ليسيكو",
-   "pb": 0.8365577674601034,
-   "price": 43.34
+   "label": "9M 2026 (MESteel)",
+   "url": "https://mesteel.com/news/ataqas-net-profit-rises-24pct-yoy-in-jan-sep-2026",
+   "date": "2026-11-16"
   },
   {
-   "code": "CERA",
-   "name_ar": null,
-   "pb": 2.3306258076426065,
-   "price": 1.01
+   "label": "9M income statement items (Banker News)",
+   "url": "https://www.banker.news/160835",
+   "date": "2026-11-15"
   },
   {
-   "code": "SWDY",
-   "name_ar": "السويدي اليكتريك",
-   "pb": 3.5255856614221313,
-   "price": 115.93
+   "label": "FY2025 (Mubasher)",
+   "url": "https://english.mubasher.info/news/4564357/",
+   "date": "2026-03-09"
   },
   {
-   "code": "AMII",
-   "name_ar": null,
-   "pb": 5.522109487924332,
-   "price": 7.87
+   "label": "9M (Al Mal)",
+   "url": "https://almalnews.com/2147429/",
+   "date": "2026-11-15"
+  },
+  {
+   "label": "Billet licence (Cairo24)",
+   "url": "https://www.cairo24.com/2533633",
+   "date": "2026-11-22"
   }
  ],
- "multiples": {
-  "low": 0.837,
-  "median": 2.928,
-  "high": 5.522,
-  "min": 0.8365577674601034,
-  "max": 5.522109487924332
- },
- "range": {
-  "low": 1.774,
-  "base": 6.208,
-  "high": 11.707
- },
- "price_marker": "inside",
- "review_flags": [
-  "feed drift: peer P/B changed vs 12:21 file: AMII"
+ "open_caveats": [
+  "No steel peer multiple",
+  "Split of other income and investment returns not in free sources",
+  "Comparison profit conflict between sources",
+  "Billet plan not valued; 1.5m t planned, 500,000 t technical approval"
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }
