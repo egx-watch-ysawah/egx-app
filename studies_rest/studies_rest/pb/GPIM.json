@@ -1,176 +1,90 @@
 {
- "code": "GPIM",
- "name_ar": "المصريين للاستثمار",
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 23 شركة من نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 1.55,
- "price_date": "2026-11-26",
- "own_bvps": 0.12,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 12.92,
- "peer_level": "industry",
- "peer_group_feed_label": "Real Estate Development",
- "n_peers": 23,
- "peers": [
-  {
-   "code": "ELKA",
-   "name_ar": "القاهرة للإسكان",
-   "pb": 0.4189898155546976,
-   "price": 1.4
+  "code": "GPIM",
+  "name_ar": "جي بي آي للنمو العمراني",
+  "tier": "3",
+  "status": "no_range",
+  "as_of": "2026-11-26",
+  "price": "1.55",
+  "price_date": "2026-11-26",
+  "basis": "no_range: market prices the land bank, not accounting earnings or book (EGAS precedent)",
+  "review_status": "PENDING (v2)",
+  "headline_ar": "مفيش نطاق لسهم جي بي آي للنمو العمراني. آخر سعر 1.55.",
+  "method_ar": "الطريقة: مفيش. مكرر الربحية حوالي 176 مرة والمضاعف الدفتري 13.4 مرة، والاتنين بعيد جدًا عن الشركات المقارنة.",
+  "no_range_reason_ar": "أرباح الشركة المحاسبية صغيرة جدًا جنب حجمها في السوق: آخر 12 شهر ربح حوالي 14.4 مليون جنيه بس على قيمة سوقية 2.5 مليار، يعني مكرر ربحية حوالي 176 مرة، وأرباح شركات العقارات بتتسجل عند التسليم فبتطلع متذبذبة جدًا. والقيمة الدفترية للسهم 0.12 جنيه والسعر 13.4 مرة منها مقابل 0.4 لـ 3.2 عند الشركات العقارية المشابهة (26 نوفمبر). ومفيش مصدر مجاني موثوق يقيم أصول الشركة العقارية، فمفيش طريقة تدينا نطاق يعتمد عليه.",
+  "no_range_reason_en": "TTM accounting profit ~14.4m on a 2.54bn market cap (P/E ~176x; real estate profits book on delivery and are lumpy). P/B 13.4x vs 0.4-3.2 for listed real estate peers (26 Nov 2026). No free reliable source values the company's real estate assets, so no method yields a dependable range.",
+  "lines_ar": [
+    "أرباح 2025 كلها 17.7 مليون جنيه (ربح السهم 0.0083، نمو 18%)، وأول 9 شهور 2026 جابت 3.4 مليون بس (انخفاض 49%)، حسب إفصاحات الشركة.",
+    "آخر 12 شهر ربحها حوالي 14.4 مليون (17.7 ناقص 6.7 زائد 3.4)، والقيمة السوقية 2.5 مليار، يعني مكرر ربحية حوالي 176 مرة.",
+    "القيمة الدفترية للسهم 0.12 جنيه والسعر 13.4 مرة منها، مقابل 0.4 لـ 3.2 عند الشركات العقارية المشابهة (26 نوفمبر).",
+    "ومفيش مصدر مجاني موثوق يقيم أصول الشركة العقارية، فمفيش نطاق يعتمد عليه."
+  ],
+  "reference_only": {
+    "pe_ttm": 176,
+    "line_ar": "للمرجع بس: مكرر الربحية حوالي 176 مرة على أرباح آخر 12 شهر (حوالي 14.4 مليون بس)، والسعر 13.4 مرة القيمة الدفترية للسهم مقابل 0.4 لـ 3.2 عند الشركات المشابهة."
   },
-  {
-   "code": "PRDC",
-   "name_ar": "بايونيرز بروبرتيز للتنمية العمرانية",
-   "pb": 0.8689259680708435,
-   "price": 6.17
+  "dossier_only_not_on_card": "TTM = FY25 17.701 - 9M25 6.673 + 9M26 3.384 = 14.412m -> EPS 0.0088 on 1,636.36m shares -> P/E 176. Real estate peer P/Bs (scanner 26 Nov): ELKA 0.42, AMER 1.60, PHDC 1.60, OCDI 1.83, HELI 2.41, AREH 3.17. Peer P/Es: OCDI 7.6, MASR 4.4, ARAB 27.4 (ARAB itself tiny-earnings land co). Former name: Al Masryeen for Investment & Urban Development.",
+  "confidence_ar": "ثقة ضعيفة جدًا: الطريقتين بعيد جدًا عن المقارنين ومفيش مصدر مجاني يقيم الأصول.",
+  "confidence_level": "very_weak_to_weak",
+  "peers": [
+    {
+      "name": "Orascom Development (OCDI)",
+      "pe": 7.58,
+      "pb": 1.83,
+      "date": "2026-11-26",
+      "source": "TradingView scanner"
+    },
+    {
+      "name": "Palm Hills (PHDC)",
+      "pe": null,
+      "pb": 1.6,
+      "date": "2026-11-26",
+      "source": "TradingView scanner"
+    },
+    {
+      "name": "Amer Group (AMER)",
+      "pe": null,
+      "pb": 1.6,
+      "date": "2026-11-26",
+      "source": "TradingView scanner"
+    },
+    {
+      "name": "El Kahera Housing (ELKA)",
+      "pe": null,
+      "pb": 0.42,
+      "date": "2026-11-26",
+      "source": "TradingView scanner"
+    },
+    {
+      "name": "Arab Real Estate (AREH)",
+      "pe": null,
+      "pb": 3.17,
+      "date": "2026-11-26",
+      "source": "TradingView scanner"
+    }
+  ],
+  "peer_stats": {
+    "note": "peer multiples shown to demonstrate why both methods are unreadable for GPIM; no stats computed"
   },
-  {
-   "code": "EMFD",
-   "name_ar": "إعمار مصر",
-   "pb": 0.9288705086267427,
-   "price": 12.25
-  },
-  {
-   "code": "ATLC",
-   "name_ar": "التوفيق للتأجير التمويلي",
-   "pb": 1.5645480576016435,
-   "price": 5.24
-  },
-  {
-   "code": "PHDC",
-   "name_ar": "بالم هيلز",
-   "pb": 1.598096939940304,
-   "price": 11.34
-  },
-  {
-   "code": "AMER",
-   "name_ar": "عامر جروب",
-   "pb": 1.6041885595781682,
-   "price": 3.45
-  },
-  {
-   "code": "ELSH",
-   "name_ar": "الشمس للإسكان",
-   "pb": 1.7490301905886319,
-   "price": 10.37
-  },
-  {
-   "code": "OCDI",
-   "name_ar": "سوديك",
-   "pb": 1.8252282115315754,
-   "price": 23.6
-  },
-  {
-   "code": "EHDR",
-   "name_ar": "المصريين للإسكان",
-   "pb": 1.9316521872837702,
-   "price": 2.01
-  },
-  {
-   "code": "ARAB",
-   "name_ar": "بورتو جروب",
-   "pb": 2.0119760479041915,
-   "price": 0.252
-  },
-  {
-   "code": "ZMID",
-   "name_ar": "زهراء المعادي",
-   "pb": 2.3822710478199185,
-   "price": 6.28
-  },
-  {
-   "code": "OBRI",
-   "name_ar": "العبور للاستثمار العقارى",
-   "pb": 2.513971425705063,
-   "price": 21.3
-  },
-  {
-   "code": "COPR",
-   "name_ar": null,
-   "pb": 2.6074878464549527,
-   "price": 0.413
-  },
-  {
-   "code": "TANM",
-   "name_ar": null,
-   "pb": 2.7770573997233745,
-   "price": 5.14
-  },
-  {
-   "code": "DAPH",
-   "name_ar": "التعمير والاستشارات الهندسية",
-   "pb": 2.9403958911321135,
-   "price": 81.1
-  },
-  {
-   "code": "ROTO",
-   "name_ar": null,
-   "pb": 3.2741653835235827,
-   "price": 30.45
-  },
-  {
-   "code": "UNIT",
-   "name_ar": null,
-   "pb": 3.3501524956584094,
-   "price": 15.51
-  },
-  {
-   "code": "CCRS",
-   "name_ar": null,
-   "pb": 3.800438213794039,
-   "price": 1.96
-  },
-  {
-   "code": "NHPS",
-   "name_ar": null,
-   "pb": 3.908712379261705,
-   "price": 55.31
-  },
-  {
-   "code": "MAAL",
-   "name_ar": null,
-   "pb": 4.148931885011479,
-   "price": 6.18
-  },
-  {
-   "code": "UTOP",
-   "name_ar": null,
-   "pb": 4.833841862963838,
-   "price": 81.7
-  },
-  {
-   "code": "MENA",
-   "name_ar": null,
-   "pb": 15.450025556433252,
-   "price": 6.65
-  },
-  {
-   "code": "EALR",
-   "name_ar": null,
-   "pb": 20.324786762634155,
-   "price": 285.66
-  }
- ],
- "multiples": {
-  "low": 1.677,
-  "median": 2.514,
-  "high": 3.575,
-  "min": 0.4189898155546976,
-  "max": 20.324786762634155
- },
- "range": {
-  "low": 0.201,
-  "base": 0.302,
-  "high": 0.429
- },
- "price_marker": "above_all",
- "review_flags": [
-  "peer P/B spread very wide (min 0.42, max 20.32, median 2.51)"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+  "sources": [
+    {
+      "label": "Al Mal: FY2025 profit 17.7m (+18%)",
+      "url": "https://almalnews.com/2100826/",
+      "date": "2026-02-26"
+    },
+    {
+      "label": "Zawya/Arab Finance: FY2025 profit 17.701m, EPS 0.0083",
+      "url": "https://www.zawya.com/en/capital-markets/equities/egypt-gpi-for-urban-growth-records-18.03-yoy-increase-in-2025-profits-357289",
+      "date": "2026-02-26"
+    },
+    {
+      "label": "Arab Finance: 9M 2026 profit 3.384m vs 6.673m (-49.28%)",
+      "url": "https://www.arabfinance.com/ar/news/newdetails/",
+      "date": "2026-10-28"
+    },
+    {
+      "label": "TradingView scanner: price 1.55, pb 13.41, bvps 0.116, shares 1,636.36m; real estate peer multiples",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ]
 }

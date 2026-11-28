@@ -1,75 +1,142 @@
 {
- "code": "ICFC",
- "name_ar": "الدولية للأسمدة",
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 6 شركات من نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 27.65,
- "price_date": "2026-11-26",
- "own_bvps": 11.97,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 2.31,
- "peer_level": "industry",
- "peer_group_feed_label": "Chemicals: Agricultural",
- "n_peers": 6,
- "peers": [
-  {
-   "code": "EGCH",
-   "name_ar": "كيما",
-   "pb": 0.46718671803410045,
-   "price": 10.11
+  "code": "ICFC",
+  "name_ar": "الدولية للأسمدة والكيماويات",
+  "tier": "3",
+  "status": "range",
+  "as_of": "2026-11-26",
+  "price": "27.65",
+  "price_date": "2026-11-26",
+  "basis": "peer P/E, own TTM EPS",
+  "review_status": "PENDING (v2)",
+  "range": {
+    "low": 17.3,
+    "base": 25.4,
+    "high": 38.0
   },
-  {
-   "code": "MFPC",
-   "name_ar": "موبكو",
-   "pb": 2.2329977463656885,
-   "price": 36.79
+  "width_pct": 119.6,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "headline_ar": "السعر 27.65 جوه النطاق التقريبي (17.3 إلى 38.0).",
+  "method_ar": "الطريقة: مكرر الربحية (السعر على ربح السهم) من 6.7 لـ 14.8 مرة على ربح السهم 2.57، ومقارنة بشركات أسمدة وبتروكيماويات مصرية مدرجة.",
+  "lines_ar": [
+    "أرباح 9 شهور 2026: 239 مليون جنيه (نمو 55.8%) وإيرادات 2.88 مليار؛ أرباح 2025 كلها 214 مليون (انخفاض 6.4%).",
+    "ربح السهم 2.57 لآخر 12 شهرًا (214 ناقص 154 زائد 239 مليون) على 116.78 مليون سهم بعد الأسهم المجانية (0.73 سهم لكل سهم في 2025).",
+    "الشركات المقارنة (أسعار 26 نوفمبر): موبكو 6.7 مرة، أبو قير 9.9 (على آخر سنة مالية ليها - سنتها بتنتهي في يونيو)، سيدبك 14.8. فيركيم اتشالت من الحساب: أرباحها نزلت 70% في 9 شهور 2026 فمكررها (حوالي 32) مش مقروء، وكيما خسرانة.",
+    "3 شركات مقارنة بس اللي مكررها مقروء، فالنطاق أوسع من العادي.",
+    "للمقارنة: القيمة الدفترية للسهم 11.02 (حقوق ملكية 1.29 مليار آخر 2025) والسعر 2.5 مرة منها، قريب من أدنى مدى الشركات المشابهة (2.2 لـ 4.9)."
+  ],
+  "confidence_ar": "ثقة ضعيفة: 3 شركات مقارنة بس، ومكرر أبو قير على سنة مالية مختلفة (تنتهي في يونيو)، وفيركيم وكيما اتشالوا لأسباب موثقة.",
+  "confidence_level": "weak",
+  "eps": {
+    "base": 2.57,
+    "ttm_m": 299.79,
+    "basis": "TTM to Sep 2026 = FY2025 214.1 - 9M25 153.54 + 9M26 239.23 = EGP 299.79m; on 116.775m shares (post 2025 free shares)",
+    "shares_bn": 0.11678,
+    "shares_status": "TradingView scanner + Asharq Business (116.78m listed), 26 Nov 2026; no pending action"
   },
-  {
-   "code": "NEDA",
-   "name_ar": null,
-   "pb": 2.6472606843659103,
-   "price": 2.43
+  "multiples": {
+    "low": 6.74,
+    "base": 9.9,
+    "high": 14.8,
+    "labels": {
+      "low": "ربع المقارنين = موبكو",
+      "base": "وسط المقارنين = أبو قير",
+      "high": "أعلى المقارنين = سيدبك"
+    }
   },
-  {
-   "code": "ABUK",
-   "name_ar": "ابوقير للاسمدة",
-   "pb": 2.874952664407077,
-   "price": 73.49
+  "peers": [
+    {
+      "name": "Misr Fertilizers MOPCO (MFPC)",
+      "pe": 6.74,
+      "date": "2026-11-26",
+      "source": "TradingView scanner"
+    },
+    {
+      "name": "Abu Qir Fertilizers (ABUK)",
+      "pe": 9.9,
+      "date": "2026-11-26",
+      "source": "FY2024/25 EPS 7.41 (company release) on 1,261.88m shares; price 73.49 TradingView; fiscal year ends June"
+    },
+    {
+      "name": "Sidi Kerir Petrochemicals (SKPC)",
+      "pe": 14.8,
+      "date": "2026-11-26",
+      "source": "TTM built: FY25 1,130m (Mubasher) - 9M25 1,503m + 9M26 1,496m (Al Mal) = 1,123m, EPS 0.99 on 1,134m shares; price 14.7 TradingView"
+    },
+    {
+      "name": "Ferchem Misr (FERC)",
+      "pe": 32.5,
+      "date": "2026-11-26",
+      "source": "TTM built: FY25 2,184m (Arab Finance/Zawya) - 9M25 2,009m + 9M26 601m (Al Mal) = 776m, EPS 1.94 on 400m shares; price 63.02 TradingView",
+      "excluded_from_stats": true,
+      "exclusion_reason": "9M 2026 profit down 70%, multiple not readable"
+    }
+  ],
+  "peer_stats": {
+    "q1": 6.74,
+    "median": 9.9,
+    "q3": 14.8,
+    "n": 3,
+    "note": "only 3 readable fertilizer peers; FERC and EGCH excluded with documented reasons"
   },
-  {
-   "code": "RKAZ",
-   "name_ar": null,
-   "pb": 4.0900865089908685,
-   "price": 3.91
-  },
-  {
-   "code": "EFIC",
-   "name_ar": null,
-   "pb": 4.911872016244707,
-   "price": 152.49
-  }
- ],
- "multiples": {
-  "low": 2.337,
-  "median": 2.761,
-  "high": 3.786,
-  "min": 0.46718671803410045,
-  "max": 4.911872016244707
- },
- "range": {
-  "low": 27.969,
-  "base": 33.05,
-  "high": 45.322
- },
- "price_marker": "below_all",
- "review_flags": [
-  "peer P/B spread very wide (min 0.47, max 4.91, median 2.87)",
-  "feed drift: peer P/B changed vs 12:21 file: NEDA"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+  "sources": [
+    {
+      "label": "Al Mal: ICFC 9M 2026 profit 239.23m +55.8%",
+      "url": "https://almalnews.com/2146954/",
+      "date": "2026-11-12"
+    },
+    {
+      "label": "Al Borsaa: ICFC 9M + Q1 2026 and FY2025 214.1m (-6.4%)",
+      "url": "https://alborsaanews.com/2026/11/12/2005951",
+      "date": "2026-11-12"
+    },
+    {
+      "label": "Egyin: 2025 free-share increase, capital to 233.5m on 116.7m shares",
+      "url": "https://www.egyin.com/article/32729",
+      "date": "2025-03-23"
+    },
+    {
+      "label": "Starta Markets statistics: ICFC book value 1.29bn, bvps 11.02",
+      "url": "https://startamarkets.com/ar/symbol/ICFC",
+      "date": "2026-11"
+    },
+    {
+      "label": "Egyin: ABUK FY2024/25 profit 9.35bn",
+      "url": "https://www.egyin.com/article/69482",
+      "date": "2025-08-27"
+    },
+    {
+      "label": "Mubasher: SKPC FY2025 profit 1.13bn",
+      "url": "https://www.mubasher.info/news/4554284/",
+      "date": "2026-02-01"
+    },
+    {
+      "label": "Al Mal: SKPC 9M 2026 profit 1.496bn",
+      "url": "https://almalnews.com/2142021/",
+      "date": "2026-10-19"
+    },
+    {
+      "label": "Al Mal: FERC 9M 2026 profit 601m (-70%)",
+      "url": "https://almalnews.com/2146763/",
+      "date": "2026-11-12"
+    },
+    {
+      "label": "Zawya/Arab Finance: FERC FY2025 profit 2.184bn",
+      "url": "https://www.zawya.com/en/capital-markets/equities/egypt-ferchem-masr-reports-4-238-yoy-leap-in-2025-profits-spsrkcr0",
+      "date": "2026-03-09"
+    },
+    {
+      "label": "TradingView scanner (prices, shares)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "ABUK multiple is on its fiscal year ended June 2025 (9.35bn), not a TTM - its fiscal year differs",
+    "ICFC 9M26 basis (consolidated vs standalone) not split in the news copy; treated as one basis",
+    "only 3 readable peers; range is wider than the 4-6 peer standard",
+    "book value is end-2025; no 9M26 equity read"
+  ]
 }

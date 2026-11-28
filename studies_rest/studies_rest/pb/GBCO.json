@@ -1,91 +1,102 @@
 {
- "code": "GBCO",
- "name_ar": "جي بي اوتو",
- "tier": 2,
- "confidence_ar": "ثقة منخفضة: P/B بس، 8 شركات من القطاع، شركة Future Care بتزود أعلى النطاق 70%، والسعر 21.47 أقل من أدنى النطاق (91.63) بحوالي 4 مرات.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 21.47,
- "price_date": "2026-11-26",
- "own_bvps": 31.95,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 0.67,
- "peer_level": "sector",
- "peer_group_feed_label": "Distribution Services",
- "n_peers": 8,
- "peers": [
-  {
-   "code": "SMFR",
-   "name_ar": null,
-   "pb": 0.9855789342187148,
-   "price": 214.99
+  "code": "GBCO",
+  "name_ar": "جي بي اوتو",
+  "tier": 3,
+  "status": "range",
+  "as_of": "2026-11-26",
+  "price": 21.47,
+  "price_date": "2026-11-26",
+  "basis": "own TTM EPS x labeled EGX non-finance market references",
+  "review_status": "PASS (v4)",
+  "range": {
+    "low": 20.8,
+    "base": 26.4,
+    "high": 32.1
   },
-  {
-   "code": "BIGP",
-   "name_ar": null,
-   "pb": 2.5764690950628255,
-   "price": 0.203
+  "width_pct": 54.3,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "headline_ar": "السعر 21.47 جوه النطاق التقريبي (20.8 إلى 32.1) وقريب من حده الأدنى.",
+  "method_ar": "الطريقة: مكرر الربحية (السعر على ربح السهم) من 8.9 لـ 13.7 مرة على ربح السهم 2.34، باستخدام مكررات البورصة غير المالية المرجعية.",
+  "lines_ar": [
+    "أرباح 9 شهور 2026: 2.09 مليار (انخفاض 13.9%)، وحسب إفصاح الشركة السبب تكاليف تمويل أعلى ومخصصات أكبر وضغط نشاط السيارات الإقليمي؛ الربع الثالث لوحده نما 9.9%.",
+    "ربح السهم 2.34 لآخر 12 شهرًا على 1.0855 مليار سهم.",
+    "الحد الأدنى 8.9 والأعلى 13.7 مرة: ربع ووسط مكررات البورصة للشركات غير المالية (رقم مرجعي معلن)، والوسط 11.3 تقديرنا في النص بينهم لأن الربح بينخفض فمفيش سبب لعلاوة.",
+    "شركات التوزيع المصرية (MTIE وSMFR وMBEG وBIGP) مفيش لها مكرر ربحية، ومضاعفات قيمتها الدفترية ما بتتقارنش بجي بي اوتو لأن جزء من نشاطها تمويل"
+  ],
+  "confidence_ar": "ثقة ضعيفة: النطاق مبني على المكررات المرجعية العامة للبورصة مش على مقارنين مباشرين، والوسط 11.3 قرار تقديري، والربح بينخفض وتكلفة التمويل عالية.",
+  "confidence_level": "weak",
+  "eps": {
+    "base": 2.34,
+    "basis": "TTM to Sep 2026 = FY25 2,880 - 9M25 2,423.3 (derived from -13.9%) + 9M26 2,086.5 = EGP 2,543.2m on 1,085.5m shares",
+    "shares_bn": 1.0855,
+    "shares_status": "TradingView scanner 26 Nov 2026; no pending bonus or split found"
   },
-  {
-   "code": "MTIE",
-   "name_ar": "إم تي أي",
-   "pb": 2.9651261746289115,
-   "price": 6.62
+  "multiples": {
+    "low": 8.9,
+    "base": 11.3,
+    "high": 13.7,
+    "low_label": "EGX non-finance 25th pct 8.9 (labeled market reference)",
+    "base_label": "judgment: midpoint of the two references; profit falling so no premium",
+    "high_label": "EGX non-finance median 13.7 (labeled market reference)"
   },
-  {
-   "code": "ISPH",
-   "name_ar": "ابن سينا فارما",
-   "pb": 3.2451050321618826,
-   "price": 10.1
+  "peers": [
+    {
+      "name": "MTIE",
+      "pe": null,
+      "pb": 2.97,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar); P/B listed for reference, not used"
+    },
+    {
+      "name": "SMFR",
+      "pe": null,
+      "pb": 0.99,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar); P/B listed for reference, not used"
+    },
+    {
+      "name": "MBEG",
+      "pe": null,
+      "pb": 5.13,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar); P/B listed for reference, not used"
+    },
+    {
+      "name": "BIGP",
+      "pe": null,
+      "pb": 2.58,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar); P/B listed for reference, not used"
+    }
+  ],
+  "peer_stats": {
+    "n": 4,
+    "median": null,
+    "note": "no usable EGX P/E peers for an auto-plus-NBF mix (scanner P/E empty for all four); P/Bs 0.99 to 5.13 listed but not used: GB Capital is a leveraged lender, so book multiples do not read across; range uses the labeled EGX non-finance references instead"
   },
-  {
-   "code": "IBCT",
-   "name_ar": null,
-   "pb": 3.5751226995994476,
-   "price": 10.3
-  },
-  {
-   "code": "MBEG",
-   "name_ar": null,
-   "pb": 5.129855969428551,
-   "price": 4.94
-  },
-  {
-   "code": "BIOC",
-   "name_ar": null,
-   "pb": 14.29255125677202,
-   "price": 373.3
-  },
-  {
-   "code": "EGS3I0S1C019",
-   "name_ar": null,
-   "pb": 15.754931239829041,
-   "price": 8.81
-  }
- ],
- "multiples": {
-  "low": 2.868,
-  "median": 3.41,
-  "high": 7.421,
-  "min": 0.9855789342187148,
-  "max": 15.754931239829041
- },
- "range": {
-  "low": 91.631,
-  "base": 108.953,
-  "high": 237.086
- },
- "price_marker": "below_all",
- "review_flags": [
-  "FCMD raises the top of the range by 70%; price 21.47 is about 4x under the low end 91.63",
-  "FCMD (Future Care, P/B 15.75, loss-making, recent listing) is a peer and raises the top of the range by 70% (237.09 vs 139.06 without it)",
-  "market reviewer: range inflated by FCMD among the peers; 26 Nov price is 2x to 4x below the range, do not read as fair value"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B2",
- "method": "pb_peers",
- "rung": 1,
- "method_ar": "نطاق من مضاعف القيمة الدفترية (P/B) للشركات المشابهة"
+  "sources": [
+    {
+      "label": "3Q/9M 2026 earnings release (company)",
+      "url": "https://ir.gb-corporation.com/media/earnings/releases/GB_Corp_ER_3Q26-_E_-_Final_0JRPUdZ.pdf",
+      "date": "2026-11-12"
+    },
+    {
+      "label": "4Q/FY 2025 earnings release (company)",
+      "url": "https://ir.gb-corporation.com/media/earnings/releases/GB_Corp_ER_4Q25-_E_-_Final.pdf",
+      "date": "2026"
+    },
+    {
+      "label": "Peer P/B (TradingView scanner)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "9M25 profit (2,423.3) derived from the stated -13.9%, not read from a statement",
+    "release headline 'net profit' treated as attributable after NCI (company convention; FY24 tie-out), NCI split not extracted from the tables",
+    "no direct P/E comparables; the range leans on the market-wide labeled references"
+  ]
 }

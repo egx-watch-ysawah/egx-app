@@ -1,74 +1,144 @@
 {
- "code": "JUFO",
- "name_ar": "جهينة",
- "tier": 2,
- "confidence_ar": "ثقة منخفضة جدا: P/B بس، 6 شركة من قطاع أوسع مش نفس النشاط، قيمة الدفاتر من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 21.72,
- "price_date": "2026-11-26",
- "own_bvps": 6.38,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 3.4,
- "peer_level": "sector",
- "peer_group_feed_label": "Consumer Non-Durables",
- "n_peers": 6,
- "peers": [
-  {
-   "code": "COSG",
-   "name_ar": "القاهرة للزيوت والصابون",
-   "pb": 1.9074461573500736,
-   "price": 1.34
+  "code": "JUFO",
+  "name_ar": "جهينة",
+  "tier": 3,
+  "status": "range",
+  "as_of": "2026-11-26",
+  "price": 21.72,
+  "price_date": "2026-11-26",
+  "basis": "peer P/E (Egyptian food/staples), own attributable TTM EPS",
+  "review_status": "PASS (v4)",
+  "range": {
+    "low": 13.3,
+    "base": 17.8,
+    "high": 21.8
   },
-  {
-   "code": "EDFM",
-   "name_ar": null,
-   "pb": 3.5769779481933686,
-   "price": 354.4
+  "width_pct": 63.9,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "headline_ar": "السعر 21.72 جوه النطاق التقريبي (13.3 إلى 21.8) وقريب من حده الأعلى.",
+  "method_ar": "الطريقة: مكرر الربحية (السعر على ربح السهم) من 7.3 لـ 12 مرة على ربح السهم 1.82، ومقارنة بشركات أغذية وسلع استهلاكية مصرية.",
+  "lines_ar": [
+    "أرباح 9 شهور 2026: 2.04 مليار نصيب مساهمي الشركة الأم (نمو 60%) والمبيعات نمت 25%. أرباح 2025 كلها 1.91 مليار (نصيب المساهمين). حقوق الأقلية في التسعة شهور صغيرة جدًا (أقل من مليون جنيه) فالأرقام كلها على أساس واحد.",
+    "ربح السهم 1.82 محسوب من أرباح آخر 12 شهرًا على أساس نصيب مساهمي الشركة الأم (2025 كاملة 1.91 مليار ناقص أول 9 شهور 2025 البالغة 1.27 مليار زائد أول 9 شهور 2026 البالغة 2.04 مليار) على 1.471 مليار سهم، وبيطابق نصيب السهم المعلن 1.38 للتسعة شهور.",
+    "الشركات المقارنة (أسعار 26 نوفمبر): القاهرة للدواجن 6.2 مرة، عبور لاند 8.4، إيسترن كومباني 11.2 (شركة تبغ مش أغذية، دخلت عشان عدد المقارنين يوصل 4)، إيديتا 12.8.",
+    "دومتي (مكررها 23.8) اتشالت من الحساب لأن أرباحها في 2025 نزلت 68% فمكررها مش مقروء؛ لو اتحسبت جوه المقارنة كان الحد الأعلى هيوصل لحوالي 33."
+  ],
+  "confidence_ar": "ثقة ضعيفة: مكررات القاهرة للدواجن وعبور لاند محسوبة من أرباح معلنة في الأخبار مش من قوائم مفصلة، ونصيب الأقلية في أرباح جهينة مفترض ثابت، والمقارنين 4 بس.",
+  "confidence_level": "weak",
+  "eps": {
+    "base": 1.82,
+    "basis": "attributable TTM to Sep 2026 = FY25 1,910.1 - 9M25 1,268.0 + 9M26 2,030 = EGP 2,672.1m on 1,470.95m shares",
+    "shares_bn": 1.471,
+    "shares_status": "TradingView scanner 26 Nov 2026; FY25 attributable 1,910.1m ties with the company's printed 4Q25 profit 639m (642 implied); no pending bonus or split found"
   },
-  {
-   "code": "OLFI",
-   "name_ar": null,
-   "pb": 5.178015000676281,
-   "price": 20.29
+  "multiples": {
+    "low": 7.3,
+    "base": 9.78,
+    "high": 11.99,
+    "low_label": "Q1 of 4 Egyptian food/staples peers (median-of-halves)",
+    "base_label": "peer median",
+    "high_label": "Q3 of the same 4 peers"
   },
-  {
-   "code": "EFID",
-   "name_ar": "ايديتا",
-   "pb": 6.41145272080381,
-   "price": 21.3
+  "peers": [
+    {
+      "name": "القاهرة للدواجن POUL",
+      "pe": 6.19,
+      "date": "2026-11-26",
+      "source": "computed: TTM = FY25 2,890 (Mubasher) - 9M25 2,347 + 9M26 1,430 (Al Mal); shares 1,789.35m; price 6.83"
+    },
+    {
+      "name": "عبور لاند OLFI",
+      "pe": 8.4,
+      "date": "2026-11-26",
+      "source": "computed: TTM = FY25 854.18 (Al Mezan) - 9M25 659.0 + 9M26 771.0 (Mubasher); shares 400m; price 20.29"
+    },
+    {
+      "name": "إيسترن كومباني EAST",
+      "pe": 11.16,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "name": "إيديتا EFID",
+      "pe": 12.82,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "name": "دومتي DOMT (مستبعدة من الحساب)",
+      "pe": 23.8,
+      "date": "2026-11-26",
+      "source": "computed: TTM = FY25 161.26 (Cairo24) - H1-25 14.67 + H1-26 145.4 (Masrawy); shares 282.609m; price 24.58; مستبعدة لأن أرباح 2025 منهارة 68% فالمكرر مش مقروء"
+    }
+  ],
+  "peer_stats": {
+    "n": 4,
+    "median": 9.78,
+    "q1": 7.3,
+    "q3": 11.99,
+    "note": "DOMT listed but excluded from stats: FY25 profit collapsed 68%, multiple not readable; quartiles by median-of-halves on POUL/OLFI/EAST/EFID"
   },
-  {
-   "code": "EAST",
-   "name_ar": "ايسترن كومباني",
-   "pb": 6.832822371442402,
-   "price": 33.03
-  },
-  {
-   "code": "INFI",
-   "name_ar": null,
-   "pb": 10.619702806824437,
-   "price": 144.72
-  }
- ],
- "multiples": {
-  "low": 3.977,
-  "median": 5.795,
-  "high": 6.727,
-  "min": 1.9074461573500736,
-  "max": 10.619702806824437
- },
- "range": {
-  "low": 25.375,
-  "base": 36.97,
-  "high": 42.921
- },
- "price_marker": "below_all",
- "review_flags": [
-  "feed drift: peer P/B changed vs 12:21 file: EDFM"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B2"
+  "sources": [
+    {
+      "label": "4Q/FY25 earnings release (company)",
+      "url": "https://www.juhayna.com/app/uploads/2026/03/4Q25-Earnings-Release-English-Final-version.pdf",
+      "date": "2026-03"
+    },
+    {
+      "label": "9M 2026 profit +60% (Arab Finance)",
+      "url": "https://www.arabfinance.com/en/news/newdetails/juhayna-consolidated-profit-up-in-9-months",
+      "date": "2026-11"
+    },
+    {
+      "label": "9M 2026 detail (Arabian Aisles)",
+      "url": "https://www.arabianaisles.com/p/juhayna-s-nine-month-profit-rises-60-to-egp-2-03b-as-sales-climb-25",
+      "date": "2026-11"
+    },
+    {
+      "label": "POUL FY2025 (Mubasher)",
+      "url": "https://www.mubasher.info/news/4562239/أرباح-القاهرة-للدواجن-ترتفع-19-4-إلى-2-89-مليار-جنيه-في-2025",
+      "date": "2026"
+    },
+    {
+      "label": "POUL 9M26 (Al Mal)",
+      "url": "https://almalnews.com/2146754/أرباح-القاهرة-للدواجن-تهبط-39-1-خلال",
+      "date": "2026-11",
+      "url_status": "partial: arabic slug shortened"
+    },
+    {
+      "label": "OLFI FY2025 (Al Mezan)",
+      "url": "https://www.almezan.news/249580",
+      "date": "2026"
+    },
+    {
+      "label": "OLFI 9M26 (Mubasher)",
+      "url": "https://www.mubasher.info/news/4698036/أرباح-عبور-لاند-ترتفع-17-إلى-771-مليون-جنيه-خلال-9-أشهر",
+      "date": "2026-11"
+    },
+    {
+      "label": "DOMT FY2025 (Cairo24)",
+      "url": "https://www.cairo24.com/2402948",
+      "date": "2026-04-09"
+    },
+    {
+      "label": "DOMT H1 2026 (Masrawy)",
+      "url": "https://www.masrawy.com/news/news_economy/details/2026/9/30/3055944",
+      "date": "2026-09-30",
+      "url_status": "partial: numeric slug kept, tail trimmed"
+    },
+    {
+      "label": "EAST/EFID P/E (TradingView scanner)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "9M26 attributable 2,030m: reported as consolidated profit +60%; Juhayna NCI share assumed the same as FY25 (15%), FY25 build ties to the printed 4Q25 profit",
+    "POUL and OLFI multiples are built from news-reported profits, not detailed statements",
+    "EAST (tobacco) is a staples peer, not food; kept for the 4-peer standard",
+    "DOMT stats exclusion is our judgment"
+  ]
 }

@@ -1,90 +1,143 @@
 {
- "code": "BTFH",
- "name_ar": "بلتون المالية",
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 9 شركة من نفس النشاط، قيمة الدفاتر من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 2.17,
- "price_date": "2026-11-26",
- "own_bvps": 2.2204,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 0.98,
- "peer_level": "industry",
- "peer_group_feed_label": "Investment Banks/Brokers",
- "n_peers": 9,
- "peers": [
-  {
-   "code": "ASPI",
-   "name_ar": "بايونيرز القابضة",
-   "pb": 0.8284534635831287,
-   "price": 0.307
+  "code": "BTFH",
+  "name_ar": "بلتون المالية",
+  "tier": 3,
+  "status": "no_range",
+  "as_of": "2026-11-26",
+  "price": 2.17,
+  "price_date": "2026-11-26",
+  "basis": "none (no reliable range)",
+  "review_status": "PASS (v4)",
+  "range": null,
+  "width_pct": null,
+  "width_definition": "high/low - 1",
+  "price_marker": null,
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": "أرباح 2025 انخفضت 21% متأثرة بخسائر عملة من مركز دولاري، ولسه مش معروف لو هتتكرر. أرباح التسعة شهور 2026 منخفضة 25%. وطريقة مكرر الربحية على الأرباح المنخفضة (حوالي 1.0 لـ 1.1 على مكرري الشركتين المشابهتين 10.2 و12.06) وطريقة القيمة الدفترية (2.4 لـ 9.7 على مضاعفات 6 شركات من 0.83 لـ 5.12) والفرق بينهم أكتر من 100%، فمفيش نطاق يعتمد عليه.",
+  "no_range_reason_en": "FY25 attributable EGP 1.3bn, down 21% on FX losses from a USD long position (company). 9M26 attributable 1.0bn; consolidated 1,178m vs 1,575m, down 25.2%. Earnings-based value (P/E ~11 on TTM EPS 0.094 gives ~1.0) and book-based value (peer median P/B 2.36 on BVPS 2.22 gives ~5.2) point in opposite directions, so no dependable range.",
+  "reference_only": {
+    "pe_ttm": 23.2,
+    "peer_pe_median": 11.13,
+    "line_ar": "للمرجع بس: مكرر الربحية حوالي 23 مرة على أرباح آخر 12 شهرًا المنخفضة، مقابل حوالي 11 مرة عند شركتين مشابهتين (EFG القابضة 10.2، جراند انفستمنت 12.1)."
   },
-  {
-   "code": "HRHO",
-   "name_ar": "هيرميس",
-   "pb": 1.072478562354015,
-   "price": 26.98
+  "dossier_only_not_on_card": {
+    "ttm_consolidated_profit_m": 1003.0,
+    "ttm_build": "FY25 1,400 consolidated (Mubasher) - 9M25 1,575 + 9M26 1,178 = 1,003m; attributable 9M26 = 1,000m (company release)",
+    "eps_ttm_consolidated": 0.0936,
+    "bvps": 2.22,
+    "equity_bn": 23.8,
+    "pb_at_price": 0.98,
+    "peer_pb_set": {
+      "ASPI": 0.83,
+      "HRHO": 1.07,
+      "PRMH": 1.38,
+      "EASB": 3.35,
+      "GRCA": 4.35,
+      "EOSB": 5.12
+    },
+    "peer_pb_median": 2.36,
+    "pb_based_reference": "BVPS 2.22 x peer Q1 1.07 / median 2.36 / Q3 4.35 = 2.38 / 5.24 / 9.66",
+    "pe_based_reference": "EPS 0.0936 x HRHO 10.2 / median 11.13 / GRCA 12.06 = 0.95 / 1.04 / 1.13; on FY25 attributable EPS 0.1213: 1.24 / 1.35 / 1.46",
+    "recurring_reference": "FY25 recurring pre-tax ex FX and one-offs EGP 2.5bn, +33% (company)",
+    "tbill_364d_pct": 26.351
   },
-  {
-   "code": "PRMH",
-   "name_ar": null,
-   "pb": 1.3801248292009693,
-   "price": 2.01
+  "headline_ar": "مفيش نطاق لسهم بلتون المالية. آخر سعر 2.17.",
+  "method_ar": "الطريقة: مفيش. أرباح 2025 فيها خسائر عملة، ولسه مش معروف لو هتتكرر، وطريقة مكرر الربحية وطريقة القيمة الدفترية الفرق بين نتايجهم أكتر من 100%.",
+  "lines_ar": [
+    "أرباح 2025 انخفضت 21% متأثرة بخسائر عملة من مركز دولاري، ولسه مش معروف لو هتتكرر. أرباح التسعة شهور 2026 منخفضة 25%. وطريقة مكرر الربحية على الأرباح المنخفضة (حوالي 1.0 لـ 1.1 على مكرري الشركتين المشابهتين 10.2 و12.06) وطريقة القيمة الدفترية (2.4 لـ 9.7 على مضاعفات 6 شركات من 0.83 لـ 5.12) والفرق بينهم أكتر من 100%، فمفيش نطاق يعتمد عليه.",
+    "للمرجع بس: مكرر الربحية حوالي 23 مرة على أرباح آخر 12 شهرًا المنخفضة، مقابل حوالي 11 مرة عند شركتين مشابهتين (EFG القابضة 10.2، جراند انفستمنت 12.1).",
+    "على القيمة الدفترية: الشركات المشابهة بتتداول من 0.83 لـ 5.12 مرة (6 شركات، 26 نوفمبر)؛ المدى ده أوسع من إنه يتبني عليه نطاق.",
+    "النشاط بينمو بس جزء كبير من النمو من ضم شركة: إيرادات التشغيل زادت 144% في التسعة شهور، وباوباب (الاستحواذ عليها اتم في فبراير 2026) لوحدها 56% من الإيرادات، حسب إفصاح الشركة؛ المحفظة التمويلية 108 مليار."
+  ],
+  "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+  "confidence_level": "none",
+  "peers": [
+    {
+      "name": "EFG القابضة HRHO",
+      "pe": 10.22,
+      "date": "2026-11-26",
+      "source": "computed: TTM = FY25 4,100 (Khaleej Times) - 9M25 2,809 (derived from -11%) + 9M26 2,500 (company release); shares 1,435.89m; price 26.98"
+    },
+    {
+      "name": "جراند انفستمنت GRCA",
+      "pe": 12.06,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "name": "ASPI",
+      "pe": null,
+      "pb": 0.83,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar); P/B"
+    },
+    {
+      "name": "PRMH",
+      "pe": null,
+      "pb": 1.38,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar); P/B"
+    },
+    {
+      "name": "EASB",
+      "pe": null,
+      "pb": 3.35,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar); P/B"
+    },
+    {
+      "name": "EOSB",
+      "pe": null,
+      "pb": 5.12,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar); P/B"
+    }
+  ],
+  "peer_stats": {
+    "n": 6,
+    "pb_median": 2.36,
+    "pb_q1": 1.07,
+    "pb_q3": 4.35,
+    "note": "only two usable P/E peers; P/B set of 6 spans 0.83 to 5.12, too wide to build on; BTFH ROE about 4% on depressed earnings vs far more profitable peers"
   },
-  {
-   "code": "AFDI",
-   "name_ar": null,
-   "pb": 2.3071214223484238,
-   "price": 44.33
-  },
-  {
-   "code": "EASB",
-   "name_ar": "المصرية العربية (ثمار) للأوراق المالية",
-   "pb": 3.3523524689125996,
-   "price": 5.47
-  },
-  {
-   "code": "KWIN",
-   "name_ar": null,
-   "pb": 3.5862858853995045,
-   "price": 65.63
-  },
-  {
-   "code": "EBSC",
-   "name_ar": "اصول إى إس بى للوساطة في الاوراق المالية",
-   "pb": 3.7368075544109476,
-   "price": 1.48
-  },
-  {
-   "code": "GRCA",
-   "name_ar": null,
-   "pb": 4.346307726178817,
-   "price": 34.35
-  },
-  {
-   "code": "EOSB",
-   "name_ar": null,
-   "pb": 5.120101137800253,
-   "price": 1.62
-  }
- ],
- "multiples": {
-  "low": 1.38,
-  "median": 3.352,
-  "high": 3.737,
-  "min": 0.8284534635831287,
-  "max": 5.120101137800253
- },
- "range": {
-  "low": 3.064,
-  "base": 7.444,
-  "high": 8.297
- },
- "price_marker": "below_all",
- "review_flags": [],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B2"
+  "sources": [
+    {
+      "label": "9M 2026 earnings release (company)",
+      "url": "https://www.beltoneholding.com/uploads/tqryr_ntayj_alaemal_en_alrbe_althalth_mn_eam_2026_d9145de970.pdf",
+      "date": "2026-11-15"
+    },
+    {
+      "label": "FY2025 earnings release (company)",
+      "url": "https://www.beltoneholding.com/uploads/Earnings_Release_FY_2025_English_effec3d52d.pdf",
+      "date": "2026"
+    },
+    {
+      "label": "9M26 consolidated 1.178bn -25.2% (Amwal Al Ghad)",
+      "url": "https://amwalalghad.com/2026/11/16/أرباح-بلتون-القابضة-تتراجع-25-2-إلى-1-18-مليا/",
+      "date": "2026-11-16",
+      "url_status": "partial: arabic slug shortened"
+    },
+    {
+      "label": "EFG 9M26 release (company)",
+      "url": "https://efgholding.com/uploads/EFG_Holding_3_Q26_Earnings_Release_a81e8f40bf.pdf",
+      "date": "2026-11"
+    },
+    {
+      "label": "EFG FY25 net profit 4.1bn (Khaleej Times)",
+      "url": "https://www.khaleejtimes.com/business/efg-holding-group-net-profit-reaches-egp-41-billion-for-2025",
+      "date": "2026"
+    },
+    {
+      "label": "Peer P/B (TradingView scanner)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "FY25 attributable 1.3bn (company release) vs 1.4bn consolidated (Mubasher): two bases, both shown",
+    "9M25 attributable not published in what we found; TTM built on the consolidated basis",
+    "bonus/split status not confirmed on the register",
+    "FX-loss recurrence is the open question; if it does not recur, earnings normalize well above the current TTM"
+  ]
 }
