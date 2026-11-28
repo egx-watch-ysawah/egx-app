@@ -1,50 +1,124 @@
 {
  "code": "ALCN",
- "name_ar": "الاسكندرية لتداول الحاويات",
+ "name_ar": "الاسكندرية لتداول الحاويات والبضائع",
  "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، 2 شركات بس، النطاق من أقل رقم لأعلى رقم بينهم، قيمة الدفاتر من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
+ "status": "range",
  "as_of": "2026-11-26",
  "price": 30.87,
  "price_date": "2026-11-26",
- "own_bvps": 3.37,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 9.16,
- "peer_level": "industry_small",
- "peer_group_feed_label": "Other Transportation",
- "n_peers": 2,
+ "basis": "peer P/E (port operators), printed EPS",
+ "review_status": "PASS (ALCN v2)",
+ "range": {
+  "low": 27.05,
+  "base": 34.51,
+  "high": 42.2
+ },
+ "width_pct": 56.0,
+ "width_definition": "high/low - 1",
+ "price_marker": "inside",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "eps": {
+  "low": 2.217,
+  "base": 2.255,
+  "high": 2.293,
+  "basis": "printed EPS (after employee share): TTM = 1.9872 - 1.49 + 1.72; run-rate 1.72 x 4/3",
+  "shares": 2979506800,
+  "shares_status": "confirmed: capital 1,489,753,400 / nominal 0.50; no pending bonus or split found",
+  "printed_vs_profit_per_share": "printed 1.72 is about 10% below 5,722.7m / 2.98bn = 1.92; employee-share reading is an inference, not confirmed"
+ },
+ "multiples": {
+  "low": 12.2,
+  "base": 15.3,
+  "high": 18.4,
+  "low_label": "Pipavav 15.3 minus 20% (judgment: Egypt and licence risk)",
+  "high_label": "Pipavav 15.3 plus 20% (judgment: net cash, no debt, higher margin)"
+ },
  "peers": [
   {
-   "code": "ETRS",
-   "name_ar": "إيجيترانس",
-   "pb": 2.0580815619775494,
-   "price": 11.03
+   "name": "Gujarat Pipavav (anchor)",
+   "pe": 15.3,
+   "date": "2026-11-04",
+   "source": "https://www.stockfin.ai/news/GPPL/2026-11-04/financial-results"
   },
   {
-   "code": "CSAG",
-   "name_ar": "القناة للتوكيلات الملاحية",
-   "pb": 5.025522493754294,
-   "price": 38.18
+   "name": "ICTSI",
+   "pe": 26.9,
+   "date": "2026-07-05",
+   "source": "https://malaya.com.ph/business/business-news/ictsi-properly-valued-by-market-says-pses-monzon/"
+  },
+  {
+   "name": "Adani Ports",
+   "pe": 31.9,
+   "date": "2026-11-27",
+   "source": "https://researchintel.adityabirlamoney.com/stocks-analysis/news-action/adani-ports-special-economic-zone-716033-0"
   }
  ],
- "multiples": {
-  "low": 2.058,
-  "median": 3.542,
-  "high": 5.026,
-  "min": 2.0580815619775494,
-  "max": 5.025522493754294
+ "peer_stats": {
+  "n": 3,
+  "median": 26.9,
+  "note": "ICTSI and Adani are global or large growth names; anchored on Pipavav. AD Ports excluded (takeover price). Only 3 peers: below the 4 to 6 standard, stated."
  },
- "range": {
-  "low": 6.936,
-  "base": null,
-  "high": 16.936
+ "reference_lines": {
+  "downside_if_EAS49_applied": {
+   "low": 25.7,
+   "base": 32.8,
+   "note": "profit about 5% lower (276m)"
+  },
+  "pe_ex_cash": 13.1,
+  "cash_per_share": 1.91,
+  "dividend_per_share": 0.9911,
+  "dividend_yield_pct": 3.2,
+  "upside_if_full_profit_to_shareholders": "31 to 47 (EPS 2.56), sensitivity only"
  },
- "price_marker": "above_all",
- "review_flags": [
-  "feed drift: peer P/B changed vs 12:21 file: CSAG"
+ "headline_ar": "السعر 30.87 جوه النطاق التقريبي (27.05 إلى 42.20).",
+ "method_ar": "الطريقة: مكرر الربحية من 12.2 لـ 18.4 مرة على ربح السهم المطبوع (من 2.217 لـ 2.293)، حوالين مكرر ميناء جوجارات بيباڤاڤ (15.3 مرة).",
+ "lines_ar": [
+  "زيادة ونقص 20% حوالين 15.3 مرة تقديرنا لمخاطر مصر والرخصة وللنقدية بدون ديون، مش رقم متقاس.",
+  "تقرير المراجع على التسعة شهور متحفظ لأن الشركة مطبقتش معيار الإيجار (معيار 49) على رخص الأرض والرصيف. لو اتطبق الربح ممكن ينزل حوالي 5%.",
+  "مفيش تقرير مراجعة على أرقام المقارنة لسنة 2025 بعد تغيير السنة المالية، فنسب النمو أقل تأكيدا.",
+  "النقدية حوالي 5.7 مليار (1.91 للسهم) وبدون ديون، والتوزيع 0.9911 للسهم (عائد 3.2%).",
+  "ربح السهم المطبوع أقل بحوالي 10% من الربح على عدد الأسهم. ده استنتاج منا مش مؤكد."
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B2"
+ "confidence_ar": "ثقة ضعيفة: حسابات متحفظ عليها، وأرقام المقارنة لسنة 2025 مش مراجعة، والشركة بموقع واحد، ومكررات المقارنة من مواقع مالية عامة بتواريخ مختلفة.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "Company page (shares, capital)",
+   "url": "https://alexcont.com/about-us/",
+   "date": "2026"
+  },
+  {
+   "label": "Q1 2026 earnings release",
+   "url": "https://alexcont.com/wp-content/uploads/2026/05/Earning-release-1-st.pdf",
+   "date": "2026-05"
+  },
+  {
+   "label": "9M 2026 results (Edge)",
+   "url": "https://edgeconsultancykw.com/egypt-alexcontainers-nine-month-2026/",
+   "date": "2026-11-16"
+  },
+  {
+   "label": "Dividend (MarketScreener)",
+   "url": "https://www.marketscreener.com/news/alexandria-container-cargo-handling-company-announces-annual-dividend-payable-on-may-14-2026-ce7f59d2d889f721",
+   "date": "2026-04-26"
+  },
+  {
+   "label": "Tariffs in USD (Enterprise)",
+   "url": "https://enterpriseam.com/egypt/2026/07/29/alexandrias-container-operator-is-raising-terminal-fees-just-as-egypts-ports-pick-up-rerouted-gulf-trade/",
+   "date": "2026-07-29"
+  },
+  {
+   "label": "2026 budget (Mubasher)",
+   "url": "https://english.mubasher.info/news/4614373/Alexandria-Container-s-net-profits-jump-to-EGP-1-9bn-in-Q1-26/",
+   "date": "2026-05-17"
+  }
+ ],
+ "open_caveats": [
+  "EPS gap vs profit per share is an inference",
+  "USD share of revenue unknown",
+  "qualified 9M conclusion",
+  "no review on 2025 comparatives",
+  "peer multiples from third-party pages"
+ ]
 }
