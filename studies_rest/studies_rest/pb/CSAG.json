@@ -1,51 +1,76 @@
 {
  "code": "CSAG",
  "name_ar": "القناة للتوكيلات الملاحية",
- "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، شركتين بس، النطاق من أقل رقم لأعلى رقم بينهم، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "status": "no_range",
  "price": 38.18,
- "price_date": "2026-11-26",
- "own_bvps": 7.5972,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 5.03,
- "peer_level": "industry_small",
- "peer_group_feed_label": "Other Transportation",
- "n_peers": 2,
- "peers": [
+ "basis": "none (no reliable range)",
+ "review_status": "PASS (CSAG, no-range card; dividend line added)",
+ "range": null,
+ "width_pct": null,
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "pending_dividend": {
+  "tag": "cash_dividend_in_price",
+  "coupon": 55,
+  "per_share": 3.1644,
+  "total_m": 949.28,
+  "last_day_with_right": "2026-12-01",
+  "payment_date": "2026-12-06",
+  "show_until": "2026-12-06",
+  "line_index_in_lines_ar": 1,
+  "expiry_rule": "drop this line and the pending_dividend key after show_until (payment date); line is lines_ar[1]",
+  "pct_of_price": 8.3,
+  "source": "https://www.youlyou.com/93115"
+ },
+ "no_range_reason_ar": "مفيش نطاق لسهم القناة للتوكيلات. أرباح السنة (1.1 مليار) أكبر بحوالي 6.6 مرة من إيرادات النشاط (168 مليون)، يعني أغلبها من خارج النشاط ومش مفصّلة، وأرباح آخر ربع (68 مليون) أقل بكتير.",
+ "reference_only": {
+  "pe_ttm": 9.8,
+  "pe_q1_run_rate": 41.8,
+  "line_ar": "للمرجع بس: مكرر الربحية 9.8 مرة على أرباح آخر 12 شهر، و41.8 مرة لو أرباح الربع الأول اتكررت."
+ },
+ "headline_ar": "مفيش نطاق لسهم القناة للتوكيلات. آخر سعر 38.18.",
+ "method_ar": "الطريقة: مفيش. الأرباح مش مفصّلة ومتذبذبة فمكرر الربحية مش مقياس يعتمد عليه.",
+ "lines_ar": [
+  "للمرجع بس: مكرر الربحية 9.8 مرة على أرباح آخر 12 شهر، و41.8 مرة لو أرباح الربع الأول اتكررت.",
+  "السعر الحالي شامل توزيع 3.1644 للسهم (حوالي 8.3%) لحد إغلاق 1 ديسمبر، وبعد 1 ديسمبر السعر بيتعدّل عادة بقيمة التوزيع. صرف التوزيع 6 ديسمبر.",
+  "الجهاز المركزي للمحاسبات خفّض ربح الربع الأول من 83.33 لـ 68.44 مليون (بند فروق عملة 14.89 مليون).",
+  "نقدية صافية حوالي 1.21 مليار (4.05 للسهم) وبدون ديون (آخر قوائم في سبتمبر 2026)."
+ ],
+ "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+ "confidence_level": "none",
+ "sources": [
   {
-   "code": "ETRS",
-   "name_ar": "إيجيترانس",
-   "pb": 2.0580815619775494,
-   "price": 11.03
+   "label": "FY2026 profit (Cairo24)",
+   "url": "https://www.cairo24.com/2483432",
+   "date": "2026-08-26"
   },
   {
-   "code": "ALCN",
-   "name_ar": "الاسكندرية لتداول الحاويات",
-   "pb": 11.350808749719631,
-   "price": 30.87
+   "label": "Q1 FY27 (Zawya)",
+   "url": "https://www.zawya.com/en/capital-markets/egypt-canal-shipping-agencies-profits-soar-502-yoy-in-q1-fy202627-1870095",
+   "date": "2026-11-02"
+  },
+  {
+   "label": "Q1 reviewed (Al Mal)",
+   "url": "https://almalnews.com/2147340/",
+   "date": "2026-11-15"
+  },
+  {
+   "label": "Dividend 55 (Youlyou)",
+   "url": "https://www.youlyou.com/93115",
+   "date": "2026-11-12"
+  },
+  {
+   "label": "CAO notes (Cairo24)",
+   "url": "https://www.cairo24.com/2529537",
+   "date": "2026-11-15"
   }
  ],
- "multiples": {
-  "low": 2.058,
-  "median": 6.704,
-  "high": 11.351,
-  "min": 2.0580815619775494,
-  "max": 11.350808749719631
- },
- "range": {
-  "low": 15.636,
-  "base": null,
-  "high": 86.234
- },
- "price_marker": "inside",
- "review_flags": [
-  "peer P/B spread very wide (min 2.06, max 11.35, median 11.35)",
-  "feed drift: own P/B moved 5.16 (12:21 file) -> 5.03 (28 Nov pull)"
+ "open_caveats": [
+  "Itemized income statement not readable (EGX attachments)",
+  "Run-rate P/E 41.8 is a reference, not a forecast"
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }

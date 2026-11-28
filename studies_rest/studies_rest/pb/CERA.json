@@ -1,63 +1,53 @@
 {
  "code": "CERA",
- "name_ar": null,
- "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، 4 شركات بس، النطاق من أقل رقم لأعلى رقم بينهم، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "name_ar": "سيراميكا ريماس",
+ "status": "no_range",
  "price": 1.01,
- "price_date": "2026-11-26",
- "own_bvps": 0.43,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 2.35,
- "peer_level": "sector_small",
- "peer_group_feed_label": "Producer Manufacturing",
- "n_peers": 4,
- "peers": [
+ "basis": "none (no reliable range)",
+ "review_status": "PASS (CERA, no-range card)",
+ "range": null,
+ "width_pct": null,
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": "مفيش نطاق لسهم سيراميكا ريماس. أرباح 9 شهور 2026 نزلت 81% والربع الثالث بقى خسارة، والدين حوالي 3.2 مرة حقوق الملكية.",
+ "reference_only": {
+  "price_levels": {
+   "low": 0.31,
+   "high": 0.48,
+   "basis": "FY2025 EPS 0.0349 times 8.9 and 13.7 (price levels, not EPS)"
+  },
+  "line_ar": "للمرجع بس: على أرباح 2025 الكاملة (ربح السهم 0.0349) مكرر 8.9 لـ 13.7 مرة بيدي سعر 0.31 إلى 0.48 للسهم، والسعر 1.01."
+ },
+ "headline_ar": "مفيش نطاق لسهم سيراميكا ريماس. آخر سعر 1.01.",
+ "method_ar": "الطريقة: مفيش. الربح بينزل بقوة ومفيش أساس مستقر.",
+ "lines_ar": [
+  "للمرجع بس: على أرباح 2025 الكاملة (ربح السهم 0.0349) مكرر 8.9 لـ 13.7 مرة بيدي سعر 0.31 إلى 0.48 للسهم، والسعر 1.01.",
+  "شركات القطاع كمان ضعيفة: العز للسيراميك خسر 65.7 مليون في 9 شهور."
+ ],
+ "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+ "confidence_level": "none",
+ "sources": [
   {
-   "code": "LCSW",
-   "name_ar": "ليسيكو",
-   "pb": 0.8365577674601034,
-   "price": 43.34
+   "label": "9M (Egyin)",
+   "url": "https://www.egyin.com/article/160871/",
+   "date": "2026-11-16"
   },
   {
-   "code": "SWDY",
-   "name_ar": "السويدي اليكتريك",
-   "pb": 3.5255856614221313,
-   "price": 115.93
+   "label": "H1 (FoudaLens)",
+   "url": "https://foudalens.com/en/news/293240",
+   "date": "2026-08-16"
   },
   {
-   "code": "ATQA",
-   "name_ar": "عتاقة",
-   "pb": 4.628076674396333,
-   "price": 9.52
-  },
-  {
-   "code": "AMII",
-   "name_ar": null,
-   "pb": 5.522109487924332,
-   "price": 7.87
+   "label": "El Ezz Ceramics (SF Egypt)",
+   "url": "https://www.sfegypt.com/58705",
+   "date": "2026-11-15"
   }
  ],
- "multiples": {
-  "low": 0.837,
-  "median": 4.077,
-  "high": 5.522,
-  "min": 0.8365577674601034,
-  "max": 5.522109487924332
- },
- "range": {
-  "low": 0.36,
-  "base": 1.753,
-  "high": 2.375
- },
- "price_marker": "inside",
- "review_flags": [
-  "peer P/B spread very wide (min 0.84, max 5.52, median 4.63)",
-  "feed drift: peer P/B changed vs 12:21 file: AMII"
+ "open_caveats": [
+  "9M 2025 profit derived from the -81% figure, approximate"
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B4"
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }
