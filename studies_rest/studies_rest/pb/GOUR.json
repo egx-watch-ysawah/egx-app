@@ -1,50 +1,98 @@
 {
  "code": "GOUR",
  "name_ar": "جورميه إيجيبت دوت كوم للأغذية",
- "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، شركتين بس، النطاق من أقل رقم لأعلى رقم بينهم، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "status": "range",
  "price": 13.42,
- "price_date": "2026-11-26",
- "own_bvps": 0.9762,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 13.75,
- "peer_level": "sector_small",
- "peer_group_feed_label": "Retail Trade",
- "n_peers": 2,
+ "basis": "peer P/E (4 peers), TTM EPS 0.666 on 400m shares",
+ "review_status": "PASS with fixes applied (GOUR v2)",
+ "range": {
+  "low": 8.66,
+  "base": 9.06,
+  "high": 9.46
+ },
+ "width_pct": 9.2,
+ "width_definition": "high/low - 1",
+ "price_marker": "above",
+ "above_range_flag": true,
+ "above_range_pct": 41.9,
+ "eps": {
+  "main": 0.666,
+  "basis": "TTM profit 266.28m (FY2025 189.74 - 9M 2025 134.60 + 9M 2026 211.13) over 400m shares; P/E 20.2",
+  "shares": 400000000,
+  "shares_status": "IPO Feb 2026: 190.5m shares = 47.6%, so 400m; no bonus or split found; dividend 0.2169 paid",
+  "attributable_status": "reported consolidated; whether it is after minority is not confirmed"
+ },
+ "multiples": {
+  "low": 13.0,
+  "base": 13.6,
+  "high": 14.2,
+  "labels": "median (13.0) to upper quartile (14.2) of 4 peers; median to Q3 is a judgment; no discount on either end"
+ },
  "peers": [
   {
-   "code": "MFSC",
-   "name_ar": null,
-   "pb": 9.176512605377974,
-   "price": 34.43
+   "name": "مصر للأسواق الحرة (مصر)",
+   "pe": 12.7,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
   },
   {
-   "code": "AFMC",
-   "name_ar": null,
-   "pb": 17.12569719314658,
-   "price": 130.71
+   "name": "إديتا (مصر): شركة أغذية",
+   "pe": 12.8,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
+  },
+  {
+   "name": "بيم (تركيا)",
+   "pe": 13.2,
+   "date": "2026-11-10",
+   "source": "https://www.yatirimx.com.tr/sirket-haberleri/bim-9-aylik-bilancosunu-acikladi-net-kri-79-artti/27921"
+  },
+  {
+   "name": "المراعي (السعودية): شركة ألبان، مقارنتها بالتجزئة ضعيفة",
+   "pe": 17.1,
+   "date": "2026-10-19",
+   "source": "https://www.ad-hoc-news.de/boerse/news/corporate-news/almarai-stock-price-to-earnings-ratio-17-14-puts-almarai-stock-above-savola-at-7-17/70364451"
   }
  ],
- "multiples": {
-  "low": 9.177,
-  "median": 13.151,
-  "high": 17.126,
-  "min": 9.176512605377974,
-  "max": 17.12569719314658
+ "peer_stats": {
+  "n": 4,
+  "median": 13.0,
+  "q3": 14.2,
+  "note": "4 peers = the minimum of the 4 to 6 standard."
  },
- "range": {
-  "low": 8.958,
-  "base": null,
-  "high": 16.718
- },
- "price_marker": "inside",
- "review_flags": [
-  "feed drift: peer P/B changed vs 12:21 file: AFMC"
+ "headline_ar": "السعر 13.42 فوق النطاق التقريبي (8.66 إلى 9.46) بحوالي 42%.",
+ "method_ar": "الطريقة: مكرر الربحية من 13.0 لـ 14.2 مرة (من الوسيط لحد الربع الأعلى لـ 4 شركات، وده حكم مش قاعدة) على ربح السهم 0.666 لآخر 12 شهر.",
+ "lines_ar": [
+  "المقارنة بـ 4 شركات أغذية وتجزئة (مصر وتركيا والسعودية)، بدون خصم. المراعي شركة ألبان ومقارنتها بالتجزئة ضعيفة.",
+  "الأرباح زادت 56.9% في 9 شهور والمبيعات 25.2%، والسعر بيساوي حوالي 20.2 مرة أرباح آخر 12 شهر.",
+  "الشركة اتقيدت في فبراير 2026 بسعر طرح 6.90. التوزيع 0.2169 اتدفع خلاص.",
+  "الأرباح المعلنة مجمعة، ولسه ماتأكدناش لو الرقم بعد حقوق الأقلية ولا قبلها."
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+ "confidence_ar": "ثقة ضعيفة: 4 شركات للمقارنة بس وواحدة منها مش قريبة من التجزئة، والنطاق ضيق وده حكم.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "9M 2026 (Zawya)",
+   "url": "https://www.zawya.com/en/capital-markets/gourmet-egypts-consolidated-profit-rises-56.86-yoy-in-9-months-2126637",
+   "date": "2026-11-09"
+  },
+  {
+   "label": "IPO and factory share (Enterprise)",
+   "url": "https://enterpriseam.com/egypt/2026/11/02/gourmets-dalia-sultan-on-making-the-food-it-used-to-import-and-what-comes-next/",
+   "date": "2026-11-02"
+  },
+  {
+   "label": "Dividend (Almezan)",
+   "url": "https://www.almezan.news/255308",
+   "date": "2026-06-25"
+  }
+ ],
+ "open_caveats": [
+  "Attributable profit not separated",
+  "Peers are not Egyptian grocers",
+  "Hapi 8 Nov also reports 9M (URL not kept)"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }

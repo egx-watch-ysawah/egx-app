@@ -1,57 +1,63 @@
 {
  "code": "GGRN",
- "name_ar": null,
- "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، 3 شركات بس، النطاق من أقل رقم لأعلى رقم بينهم، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "name_ar": "جو جرين للاستثمار الزراعي والتنمية",
+ "status": "no_range",
+ "range": null,
+ "width_pct": null,
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
  "price": 0.954,
- "price_date": "2026-11-26",
- "own_bvps": 0.27,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 3.53,
- "peer_level": "industry_small",
- "peer_group_feed_label": "Miscellaneous Commercial Services",
- "n_peers": 3,
- "peers": [
+ "basis": "none (no reliable range)",
+ "review_status": "PASS (GGRN, no-range card)",
+ "no_range_reason_ar": "مفيش نطاق لسهم جو جرين. الربح بيساوي حوالي 48% من الإيرادات (63 مليون من 132 مليون) ومصدره مش مفصّل في المصادر المجانية.",
+ "reference_only": {
+  "pe_ttm": 14.4,
+  "egx_non_finance_median_pe": 13.7,
+  "line_ar": "للمرجع بس: مكرر الربحية 14.4 مرة على أرباح آخر 12 شهر مقابل 13.7 وسيط البورصة (الشركات غير المالية)."
+ },
+ "headline_ar": "مفيش نطاق لسهم جو جرين. آخر سعر 0.954.",
+ "method_ar": "الطريقة: مفيش. مصدر الربح مش مفصّل فمكرر الربحية مش مقياس يعتمد عليه.",
+ "lines_ar": [
+  "للمرجع بس: مكرر الربحية 14.4 مرة على أرباح آخر 12 شهر مقابل 13.7 وسيط البورصة (الشركات غير المالية).",
+  "القيمة الدفترية للسهم 0.27 والسعر 0.954.",
+  "الشركة أصدرت بيان في 19 نوفمبر 2026 عن الإطار التنظيمي ومرفقه مش مقروء لنا، فمحتواه غير معروف."
+ ],
+ "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+ "confidence_level": "none",
+ "dossier_only_not_on_card": {
+  "shares_m": 1400,
+  "market_value_m": 1336,
+  "fy2025": {
+   "profit_m": 55.95,
+   "revenue_m": 101.7,
+   "gross_profit_m": 8.58
+  },
+  "nine_m_2026": {
+   "profit_m": 63.2,
+   "revenue_m": 132.2
+  },
+  "ttm_profit_m": 92.9,
+  "eps_ttm": 0.066
+ },
+ "sources": [
   {
-   "code": "MOED",
-   "name_ar": "المصرية لنظم التعليم الحديثة",
-   "pb": 0.11795658172083268,
-   "price": 0.46
+   "label": "9M 2026 (Egyin)",
+   "url": "https://www.egyin.com/article/160886/",
+   "date": "2026-11-16"
   },
   {
-   "code": "RACC",
-   "name_ar": null,
-   "pb": 1.0141803212611202,
-   "price": 7.8
-  },
-  {
-   "code": "SCTS",
-   "name_ar": null,
-   "pb": 10.383210085230251,
-   "price": 450.62
+   "label": "Shares 1.4bn (Egyin)",
+   "url": "https://www.egyin.com/article/136940/",
+   "date": "2026-07-29"
   }
  ],
- "multiples": {
-  "low": 0.118,
-  "median": 1.014,
-  "high": 10.383,
-  "min": 0.11795658172083268,
-  "max": 10.383210085230251
- },
- "range": {
-  "low": 0.032,
-  "base": 0.274,
-  "high": 2.803
- },
- "price_marker": "inside",
- "review_flags": [
-  "peer P/B spread very wide (min 0.12, max 10.38, median 1.01)",
-  "feed drift: peer P/B changed vs 12:21 file: MOED"
+ "open_caveats": [
+  "Income statement split not in sources read",
+  "19 Nov statement attachment not readable",
+  "No cause stated for the 48% profit to revenue ratio"
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B4"
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }

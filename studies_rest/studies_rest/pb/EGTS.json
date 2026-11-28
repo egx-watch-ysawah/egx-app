@@ -1,48 +1,50 @@
 {
  "code": "EGTS",
  "name_ar": "المصرية للمنتجعات السياحية",
- "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، شركتين بس، النطاق من أقل رقم لأعلى رقم بينهم، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "status": "no_range",
+ "range": null,
+ "width_pct": null,
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
  "price": 11.85,
- "price_date": "2026-11-26",
- "own_bvps": 0.4731,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 25.05,
- "peer_level": "sector_small",
- "peer_group_feed_label": "Utilities",
- "n_peers": 2,
- "peers": [
+ "basis": "none (no reliable range)",
+ "review_status": "PASS (EGTS, no-range card)",
+ "no_range_reason_ar": "مفيش نطاق لسهم المصرية للمنتجعات السياحية. الشركة خسرت 119 مليون في 2025، وآخر قوائم متاحة هي الربع الأول 2026، والقيمة السوقية (12.4 مليار) حوالي 22 مرة القيمة الدفترية (0.57 مليار).",
+ "headline_ar": "مفيش نطاق لسهم المصرية للمنتجعات السياحية. آخر سعر 11.85.",
+ "method_ar": "الطريقة: مفيش. مفيش أساس أرباح مستقر ومفيش قوائم حديثة.",
+ "lines_ar": [
+  "البورصة ألزمت الشركة بدفع 40 ألف جنيه يوم 25 نوفمبر 2026 لمخالفة قواعد القيد في موافاة البورصة بالقوائم المالية (المصدر مش بيحدد أنهي فترة).",
+  "آخر قوائم متاحة للربع الأول 2026: ربح 11.4 مليون على إيرادات 74.5 مليون.",
+  "صافي النقدية حوالي 1.13 مليار (الربع الأول 2026)."
+ ],
+ "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+ "confidence_level": "none",
+ "dossier_only_not_on_card": {
+  "shares_m": 1050,
+  "market_value_bn": 12.44,
+  "book_bn": 0.57,
+  "fy2025_loss_m": 119.0,
+  "net_cash_bn": 1.13,
+  "q1_2026_profit_m": 11.4
+ },
+ "sources": [
   {
-   "code": "EGAS",
-   "name_ar": null,
-   "pb": 1.3912942827585708,
-   "price": 48.08
+   "label": "Fine (Al Mal)",
+   "url": "https://almalnews.com/2149591/",
+   "date": "2026-11-25"
   },
   {
-   "code": "TAQA",
-   "name_ar": "طاقة عربية",
-   "pb": 4.130196016043517,
-   "price": 13.5
+   "label": "Q1 2026 (Egyin)",
+   "url": "https://www.egyin.com/article/141414/",
+   "date": "2026-08-18"
   }
  ],
- "multiples": {
-  "low": 1.391,
-  "median": 2.761,
-  "high": 4.13,
-  "min": 1.3912942827585708,
-  "max": 4.130196016043517
- },
- "range": {
-  "low": 0.658,
-  "base": null,
-  "high": 1.954
- },
- "price_marker": "above_all",
- "review_flags": [],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+ "open_caveats": [
+  "H1 and 9M 2026 statements not found in sources read",
+  "Which deadline was missed: not stated in source"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }
