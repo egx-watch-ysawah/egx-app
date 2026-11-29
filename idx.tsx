@@ -6,7 +6,7 @@ import { LcFlag } from "./ui2026/LcFlag";
 import { ListHead, ListRow, ListNote, ListSpark, useSpark, statusBadge, voteScore } from './ui2026/Lists';
 import React, { useEffect, useState } from 'react';
 import { LivePrice } from './ui2026/LivePrice';
-import { URL_INDEX, inSessionNow, marketOpenNow } from './feed';
+import { URL_INDEX, inSessionNow, marketOpenNow, SESSION_CLOSE, baseCloseDate } from './feed';
 import { useLiveStore, overlayRows as overlay } from './livestore';
 import { RefreshBar } from './refresh';
 import { useLivePrices, wildRow, ageMin } from './livepx';
@@ -145,13 +145,15 @@ function IdxCard({ x, title, aria }: { x: any; title: string; aria: string }) {
   const tm = fs && !isNaN(+fs) ? fs.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }) : '';
   const dd = fs && !isNaN(+fs) ? fs.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) : '';
   const at = tm ? (live ? tm : tm + ' ' + dd) : '';
+  const fm = fs && !isNaN(+fs) ? (() => { const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(fs).map(z => [z.type, z.value])); return +p.hour * 60 + +p.minute; })() : null;
+  const beforeClose = !x.closeOnly && !live && fm !== null && fm < SESSION_CLOSE + 15; // a stamp before 14:45 is not a close (same rule as Home)
   const sr = typeof x.source === 'string' ? ['TradingView', /delayed 15 min/i.test(x.source) ? 'متأخر 15 دقيقة' : '', /single source/i.test(x.source) ? 'مصدر واحد' : ''].filter(Boolean).join('، ') : '';
   return <section className="hb ixs" aria-label={aria}><div className="hb-top">
     <small>{title}</small>
     <b className="hb-total" dir="ltr">{x.close.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b>
     {tiny && Number.isFinite(x.chg_abs) ? <div className="hb-day" style={{ color: '#b4bac4' }}>{x.chg_abs < 0 ? 'ناقص ' : 'زائد '}<bdi dir="ltr">{Math.abs(x.chg_abs).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</bdi> نقطة · أقل من <bdi dir="ltr">0.01%</bdi></div>
       : <div className={'hb-day ' + (up ? 'hb-up' : 'hb-down')} dir="ltr">{Number.isFinite(x.chg_abs) ? <span>{sg(x.chg_abs, 1)}</span> : null}<span>{up ? '▲' : '▼'} {sg(c, 2)}%</span></div>}
-    <p className="ixs-s">{(up ? 'المؤشر طالع ' : 'المؤشر نازل ') + (live && !staleStamp ? 'النهارده' : live ? 'في آخر قيمة وصلتنا' : x.closeOnly ? 'في إقفال ' + dmyS(x.date) : 'في جلسة ' + dmyS(x.date))}</p>
+    <p className="ixs-s">{(up ? 'المؤشر طالع ' : 'المؤشر نازل ') + (live && !staleStamp ? 'النهارده' : live ? 'في آخر قيمة وصلتنا' : x.closeOnly ? 'في إقفال ' + dmyS(x.date) : beforeClose ? 'في آخر قيمة وصلتنا (' + dmyS(x.date) + ')' : 'في جلسة ' + dmyS(x.date))}</p>
     {x.closeOnly ? <p className="ixs-t">إقفال <bdi dir="ltr">{dmyS(x.date)}</bdi>. مش لحظي.</p>
       : <p className="ixs-t">{sr}{sr && at ? ' · ' : ''}{at ? <>آخر تحديث للمؤشر <bdi dir="ltr">{at}</bdi></> : null}{sr || at ? '. ' : ''}مش لحظي، والتاريخ <bdi dir="ltr">{dmyS(x.date)}</bdi>.</p>}
   </div></section>;
@@ -190,6 +192,10 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   if (err) return <div className="eg-pad"><h2 className="eg-h">{title}</h2><p className="eg-note">مقدرتش أحمل القايمة. جرب تفتح التطبيق تاني.</p></div>;
   if (!d) return <div className="eg-pad"><h2 className="eg-h">{title}</h2><p className="eg-note">بحمّل القايمة...</p></div>;
   const nq = normQ(q);
+  // One rule for the percent a row shows, used by the row and by the count lines so their numbers match: none for restricted or USD rows, rows over the trade limit, rows with no close date outside live, and a single-source zero (it cannot be told from no data).
+  // The list's close date: the date held by the most rows of this list (same rows as the list, VLMR left out); a tie goes to the latest. One outlier row cannot move it.
+  const LD = baseCloseDate(d.rows.filter((r: any) => r.code !== 'VLMR' && r.lists && r.lists.includes(which)).map((r: any) => r.date));
+  const showPct = (r: any): number | null => ((nty && nty[r.code]) || (cmap && cmap[r.code] === 'USD') || r.over || wildRow(lpf, r.code, r.chg) || (!r.live && !r.date) || (!r.live && r.single_source === true && r.chg === 0) || (!r.live && !!LD && r.date !== LD) || !Number.isFinite(r.chg)) ? null : r.chg;
   const rows = d.rows.filter((r: any) => !(r.code === 'VLMR') && (nq ? (normQ(r.code) + ' ' + normQ(r.name)).includes(nq) : (r.lists.includes(which)))).slice();
   // In session with live rows: live rows first in every sort; non-live and rejected rows last (they have no change today).
   const lk = (r: any) => (r.over || wildRow(lpf, r.code, r.chg) ? 0 : r.live === false ? 0 : 1);
@@ -200,22 +206,22 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
     <h2 className="eg-h">{title} <span className="ix-n">{nq ? '· نتايج البحث (' + rows.length + ')' : U && U.ok ? (which === 'egx30' ? '(' + U.n30 + ' سهم)' : '(' + U.n70 + ' من 70)') : ''}</span></h2>
     <UniSub u={U} />
     {which === 'egx30' ? <Ix30 sess={((d.rows || []).find((r: any) => r.date) || {}).date} /> : <Ix70 sess={((d.rows || []).find((r: any) => r.date) || {}).date} />}
-    <RefreshBar none={inSessionNow() && !nShown} at={nShown ? d.asof : undefined} src={nShown ? d.src : undefined} />
+    <RefreshBar none={inSessionNow() && !nShown} at={nShown ? d.asof : undefined} src={nShown ? d.src : undefined} closeDate={LD ? LD.slice(5).split('-').reverse().join('/') : undefined} />
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث عن سهم" autoComplete="off" /></label>
-    <ListNote line="الحالة وصف للسعر من المتوسطات، مش توصية." date={String(rows.reduce((m: string, r: any) => (r.date && r.date > m ? r.date : m), '') || '').slice(5).split('-').reverse().join('/')}>
+    <ListNote line="الحالة وصف للسعر من المتوسطات، مش توصية." date={LD ? LD.slice(5).split('-').reverse().join('/') : ''}>
       <p>الأسعار: {stampNote(d.asof, d.src === 'tv' ? 30 : 20)}. التغيّر يومي. الحالة وصف للسعر من متوسط 200 و50 جلسة، مش توصية.{which === 'egx70' ? ' ' + d.note70 : ''}</p>
       <p>الدايرة = عدد الفحوص الفنية الإيجابية من 5 (اتجاه طويل، متوسط، ماكد، RSI، حجم). الخط = إقفال آخر 30 جلسة.</p>
     </ListNote>
     <div className="eg-chips">{chip('val', 'الأعلى تداولًا')}{chip('up', 'الأكثر ارتفاعًا')}{chip('down', 'الأكثر هبوطًا')}</div>
     <p className="eg-note ix-lg"><b>الحجم:</b> عدد الأسهم اللي اتداولت. <b>القيمة:</b> فلوس التداول بالمليون جنيه.</p>
     <p className="chp-x">{xHome.value} {xList.score}</p>
-    {inSessionNow() && rows.length > 0 ? (() => { const wl = (r: any) => !!(r.over || wildRow(lpf, r.code, r.chg)); const n = rows.filter((r: any) => r.live && !wl(r)).length; const o = rows.filter(wl).length; const c = rows.length - n - o; const dt = String(rows.reduce((m: string, r: any) => (!r.live && r.date && r.date > m ? r.date : m), '') || '').slice(5).split('-').reverse().join('/'); return n === 0 ? <p className="eg-note" style={{ margin: '4px 0' }}>مفيش أسعار لحظية دلوقتي، والأسعار {d.nLive ? 'لآخر جلسة من غير نسبة' : 'والنسب لآخر جلسة'}{o > 0 ? '، و' + o + ' سهم مفيش سعر ليهم' : ''}.</p> : n < rows.length ? <p className="eg-note" style={{ margin: '4px 0' }}>{n} من {rows.length} سهم عليهم {marketOpenNow() ? 'سعر لحظي' : 'آخر لقطة سعر'}{c > 0 ? '، و' + c + ' سهم بسعر إقفال' + (dt ? ' ' + dt : '') + ' من غير نسبة' : ''}{o > 0 ? '، و' + o + ' سهم مفيش سعر ليهم' : ''}.</p> : null; })() : null}
+    {inSessionNow() && rows.length > 0 ? (() => { const wl = (r: any) => !!(r.over || wildRow(lpf, r.code, r.chg)); const n = rows.filter((r: any) => r.live && !wl(r)).length; const o = rows.filter(wl).length; const dtI = LD; const dt = dtI.slice(5).split('-').reverse().join('/'); const c = rows.filter((r: any) => !r.live && !wl(r) && !!dtI && r.date === dtI).length; const z = rows.length - n - o - c; return n === 0 ? <p className="eg-note" style={{ margin: '4px 0' }}>مفيش أسعار لحظية دلوقتي، والأسعار {d.nLive ? 'لآخر جلسة من غير نسبة' : 'والنسب لآخر جلسة'}{o > 0 ? '، و' + o + ' سهم مفيش سعر ليهم' : ''}.</p> : n < rows.length ? <p className="eg-note" style={{ margin: '4px 0' }}>{n} من {rows.length} سهم عليهم {marketOpenNow() ? 'سعر لحظي دلوقتي' : 'آخر لقطة سعر (السوق قفل)'}{c > 0 ? '، و' + c + ' سهم بسعر إقفال' + (dt ? ' ' + dt : '') + ' من غير نسبة' : ''}{z > 0 ? '، و' + z + ' سهم ' + (dt ? 'تاريخ إقفالهم مختلف عن ' + dt + ' أو ناقص' : 'من غير نسبة') : ''}{o > 0 ? '، و' + o + ' سهم مفيش سعر ليهم' : ''}.</p> : null; })() : null}{!inSessionNow() && rows.length > 0 && !nq ? (() => { const wl = (r: any) => !!(r.over || wildRow(lpf, r.code, r.chg)); const L = LD; const cd = L.slice(5).split('-').reverse().join('/'); const nL = rows.filter((r: any) => r.date === L && showPct(r) !== null).length; const nOld = rows.filter((r: any) => r.date && r.date !== L).length; const nR = rows.length - nL - nOld; return <p className="eg-note" style={{ margin: '4px 0' }}>{nL} من {rows.length} سهم عليهم تغيّر إقفال {cd}{nOld > 0 ? '، و' + nOld + ' سهم تاريخ إقفالهم مختلف عن ' + cd : ''}{nR > 0 ? '، و' + nR + ' سهم من غير نسبة' : ''}.</p>; })() : null}
     <ListHead mid="آخر 30 جلسة" />
     {nq && rows.length === 0 && <p className="eg-note">مفيش سهم بالاسم ده في EGX 30 أو EGX 70.</p>}
     {rows.map((r: any) => {
       const to = r.full ? '/' + r.code.toLowerCase() : '/s/' + r.code;
       const vl = <><span className="ls-c1"><bdi dir="ltr">{r.vol != null && !(nty && nty[r.code]) ? shortN(r.vol) : '-'}</bdi> <bdi>سهم</bdi></span><span className="ls-c2">{r.val != null && !(nty && nty[r.code]) && !(cmap && cmap[r.code] === 'USD') ? <><bdi dir="ltr">{Math.round(r.val / 1e6).toLocaleString('en-US')}</bdi> <bdi>مليون جنيه</bdi></> : null}</span></>;
-      return <ListRow key={r.code} to={to} off={!(r.ok || r.full) && !(UNL && UNL.cards.includes(String(r.code).toUpperCase()))} name={r.name} code={r.code} flag={<LcFlag code={r.code} small />} tag={nq ? (r.lists.includes('egx30') ? 'EGX 30' : r.lists.includes('egx70') ? 'EGX 70' : '') : undefined} badge={statusBadge(r)} score={voteScore(r)} spark={<ListSpark c={spk && spk[r.code] ? spk[r.code].c : undefined} />} price={nty && nty[r.code] || (r.over || wildRow(lpf, r.code, r.chg)) ? undefined : r.price != null ? unitPx(sv, r.code, fmt(r.price)) : undefined} chg={nty && nty[r.code] || cmap && cmap[r.code] === 'USD' || (r.over || wildRow(lpf, r.code, r.chg)) ? null : r.chg} na={nty && nty[r.code] ? 'مقيد مؤقتًا ولسه ماتداولش' : cmap && cmap[r.code] === 'USD' ? 'مش معروض بالجنيه' : (r.over || wildRow(lpf, r.code, r.chg)) ? 'حركة اليوم أكبر من حد التداول، فمش بنعرض السعر ولا النسبة' : undefined} volLine={vl} />;
+      return <ListRow key={r.code} to={to} off={!(r.ok || r.full) && !(UNL && UNL.cards.includes(String(r.code).toUpperCase()))} name={r.name} code={r.code} flag={<LcFlag code={r.code} small />} tag={nq ? (r.lists.includes('egx30') ? 'EGX 30' : r.lists.includes('egx70') ? 'EGX 70' : '') : undefined} badge={statusBadge(r)} score={voteScore(r)} spark={<ListSpark c={spk && spk[r.code] ? spk[r.code].c : undefined} />} price={nty && nty[r.code] || (r.over || wildRow(lpf, r.code, r.chg)) ? undefined : r.price != null ? unitPx(sv, r.code, fmt(r.price)) : undefined} chg={showPct(r)} na={nty && nty[r.code] ? 'مقيد مؤقتًا ولسه ماتداولش' : cmap && cmap[r.code] === 'USD' ? 'مش معروض بالجنيه' : (r.over || wildRow(lpf, r.code, r.chg)) ? 'حركة اليوم أكبر من حد التداول، فمش بنعرض السعر ولا النسبة' : undefined} volLine={vl} />;
     })}
     <p className="eg-note">آخر تحديث للقايمة: <L>{(() => { try { const t = new Date(d.asof); return t.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + t.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return String(d.asof).slice(0, 10); } })()}</L> · الأسهم اللي فيها تاريخ ناقص بتظهر بالسعر بس.</p>
   </div>;
