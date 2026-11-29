@@ -164,7 +164,7 @@ function Final6({ d, price, pdt, prev, style, head, foot }: { d: any; price: num
   const rs = d.second_line && d.second_line.range ? d.second_line : null;
   const pending = pb ? <div className="dc-v" data-tag={rights && pb === rights ? 'pending_rights_issue' : corp && pb === corp ? 'pending_corporate_action' : 'pending_bonus_shares'}>{T(pb.pre_bonus_line_ar)}{rights && pb === rights || corp && pb === corp ? null : <span>أسهم مجانية معلنة وتاريخها لسه ماتأكدش.</span>}</div> : null;
   return <section className="dc" aria-label="ملخص القرار">{style}{head}
-    <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg ? 'نطاق تقريبي' : 'بدون نطاق'}</span><span className="dc-pbt w">{tag}</span></div>
+    <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg ? 'نطاق تقريبي' : 'نقطة مسجلة بس'}</span><span className="dc-pbt w">{tag}</span></div>
     <p className="dc-ft" style={{ marginTop: 8 }}>{T(d.method_ar)}</p>{show && mlab && mlab.show_high_label === true && mlab.low_label ? <p className="dc-ft">الحد الأدنى: {T(mlab.low_label)}</p> : null}{show && mlab && mlab.show_high_label === true && mlab.high_label ? <p className="dc-ft">الحد الأعلى: {T(mlab.high_label)}</p> : null}
     {price != null && pdt ? <div className="dc-px"><N v={price} /><small>جنيه، إقفال {dateAr(pdt)}</small></div> : null}
     {show ? <div className="dc-rg">نطاق تقريبي: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b> جنيه.</div> : null}
@@ -225,7 +225,7 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
   const rg = d && d.range && typeof d.range.low === 'number' && typeof d.range.high === 'number' ? d.range : null;
   const neg = !!d && !!rg && !hist && (rg.low <= 0 || (typeof d.own_bvps === 'number' && d.own_bvps <= 0));
   if (!d || !rg || neg) {
-    const line = neg ? 'القيمة الدفترية للسهم بالسالب، فمفيش نطاق P/B ليه معنى.' : !d ? 'مفيش نطاق سعر تقديري للسهم ده.' : d.method === 'none' && d.confidence_ar ? String(d.confidence_ar) : 'مفيش نطاق: ' + (d.missing_ar ? String(d.missing_ar).replace(/[.،]$/, '') : NOR(String(d.status || ''), String(d.missing || ''))) + '.';
+    const line = neg ? 'القيمة الدفترية للسهم تحت الصفر، فمفيش نطاق P/B ليه معنى.' : !d ? 'مفيش نطاق سعر تقديري للسهم ده.' : d.method === 'none' && d.confidence_ar ? String(d.confidence_ar) : 'مفيش نطاق: ' + (d.missing_ar ? String(d.missing_ar).replace(/[.،]$/, '') : NOR(String(d.status || ''), String(d.missing || ''))) + '.';
     return <section className="dc" aria-label="ملخص القرار">{style}{head}{px}{placeholder ? <div className="dc-ft">مفيش تداول في بياناتنا.</div> : null}<div className="dc-v">{line}</div>{d && d.profile && d.profile.last_updated ? <p className="dc-ft">ملف الشركة على موقع arabfinance.com آخر تحديث له: <bdi dir="ltr">{String(d.profile.last_updated)}</bdi>.</p> : null}{foot}</section>;
   }
   const mm = d.multiples || {};
@@ -282,7 +282,7 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
       : stx && price == null ? <div className="dc-v">مفيش مقارنة للسعر بالنطاق.<span>{stx.status === 'not_trading_yet' ? 'السهم لسه ماتداولش، فمفيش سعر تداول نقارن بيه.' : stx.status === 'new_listing' ? 'السهم إدراج جديد ومفيش سعر مؤكد من مصدر بياناتنا.' : stx.status === 'temporary_listing_sme' ? 'السهم مقيد مؤقتا ومفيش تداول حديث نقارن بيه.' : 'مفيش سعر تداول حديث نقارن بيه.'}</span></div>
       : <div className="dc-v">مفيش مقارنة للسعر بالنطاق.<span>تاريخ إقفال الصفحة غير تاريخ بيانات النطاق.</span></div>}
     <ol>
-      {typeof d.own_bvps === 'number' && d.own_bvps <= 0 && <li>القيمة الدفترية للسهم بالسالب (<N v={d.own_bvps} /> جنيه للسهم، {bvSrc})، فمقارنة P/B ملهاش معنى.</li>}
+      {typeof d.own_bvps === 'number' && d.own_bvps <= 0 && <li>القيمة الدفترية للسهم تحت الصفر (<N v={d.own_bvps} /> جنيه للسهم، {bvSrc})، فمقارنة P/B ملهاش معنى.</li>}
       {!stale && d.own_pb_at_price != null && typeof d.own_bvps === 'number' && d.own_bvps > 0 && <li>السعر بيساوي <N v={d.own_pb_at_price} /> مرة القيمة الدفترية للسهم (<N v={d.own_bvps} /> جنيه للسهم، {bvSrc}{conv ? ' ' : '، '}{bvDate}).</li>}
       {typeof mm.low === 'number' && typeof mm.high === 'number' && <li>{d.n_peers} شركة {LEVEL[d.peer_level] || (usd ? 'مسعّرة بالدولار' : 'مشابهة')} بتتداول على P/B من <N v={mm.low} /> لـ <N v={mm.high} /> مرة{typeof mm.median === 'number' ? <>، والوسيط <N v={mm.median} /></> : null}. بنضرب ده في القيمة الدفترية للسهم.</li>}
       <li>{d.confidence_ar}</li>
