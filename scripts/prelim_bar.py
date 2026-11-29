@@ -14,7 +14,7 @@ Rules:
  - a bar is kept only if: update_mode is delayed_streaming_900 or streaming; the Cairo date of `time` and of `update_time` is today;
    0<l<=min(o,c)<=max(o,c)<=h; status is not not_trading_yet / no_trades_in_data / halted / dormant / feed_lag / temporary_listing_sme;
    the code is not in HOLD_OLD_CLOSE; |change|<=10.5 (as live_prices.py); not a par row; volume > 0 (else skipped, reason no_volume);
-   not identical to the last official bar; not one of the six portfolio stocks in data.json; no official bar for today exists yet.
+   not identical to the last official bar; no official bar for today exists yet. Every stock is treated the same, the six portfolio stocks too.
  - scan-level guard: if more than 90% of the rows that have official history equal the previous official candle (o,h,l,c), the whole scan is
    treated as stale: no bars are written, exit 1.
  - auction share is a WARNING, never a gate (a silent wait would leave no candle with no visible cause). Written to prelim_bars.json as auction_late / auction_total,
@@ -42,7 +42,7 @@ WARN_AUCTION_SHARE = 0.25         # WARNING only (nothing is blocked): logged wh
 NO_TRADE_STATUS = ('not_trading_yet', 'no_trades_in_data', 'halted', 'dormant', 'feed_lag', 'temporary_listing_sme')
 COLS = ['time', 'update_time', 'open', 'high', 'low', 'close', 'volume', 'change', 'update_mode']
 PB_DIR = 'studies_rest/studies_rest/pb'
-NOT_EXPECTED = ('portfolio_stock', 'old_close_hold', 'official_bar_exists')
+NOT_EXPECTED = ('old_close_hold', 'official_bar_exists')
 
 def fetch(codes):
     f = os.environ.get('PRELIM_SCAN_FILE')
@@ -79,9 +79,8 @@ def sessions_after(d0, d1, hol):
         d += timedelta(days=1)
     return n
 
-def judge(c, r, today, last, status, held6):
+def judge(c, r, today, last, status):
     """-> ('ok', [o,h,l,c,v]) or ('skip', reason)."""
-    if c in held6: return 'skip', 'portfolio_stock'
     if c in HOLD_OLD_CLOSE: return 'skip', 'old_close_hold'
     st = (status.get(c) or {}).get('status')
     if st in NO_TRADE_STATUS: return 'skip', 'status_' + st
@@ -148,7 +147,6 @@ def main():
     trading_day = n.weekday() not in (4, 5) and today not in hol
     if not trading_day or n.hour * 60 + n.minute < BUILD_AFTER:
         print('too early or not a trading day, no build'); return
-    port = set(((load_json('data.json', {}) or {}).get('stocks') or {}).keys())
     status = {x.get('code'): x for x in ((load_json('stock_status.json', {}) or {}).get('stocks') or []) if isinstance(x, dict)}
     codes = set()
     for p in glob.glob(PB_DIR + '/*.json'):
@@ -157,7 +155,7 @@ def main():
     codes = sorted(codes | set(bars))
     rows = fetch(codes)
     # scan-level stale guard: rows that have official history and equal the previous official candle
-    hist = [(c, rows[c]) for c in codes if c in bars and rows.get(c) and c not in port and all(num(x) for x in rows[c][2:6])]
+    hist = [(c, rows[c]) for c in codes if c in bars and rows.get(c) and all(num(x) for x in rows[c][2:6])]
     same = [c for c, r in hist if [r[2], r[3], r[4], r[5]] == [bars[c][-1][1], bars[c][-1][2], bars[c][-1][3], bars[c][-1][4]]]
     if len(hist) >= 20 and len(same) > STALE_SHARE * len(hist):
         log_run(health_path, {'built_at_cairo': n.isoformat(timespec='seconds'), 'date': today, 'outcome': 'stale_scan', 'same': len(same), 'with_history': len(hist)})
@@ -166,7 +164,7 @@ def main():
     for c in codes:
         if any(str(x[0]) == today for x in (bars.get(c) or [])):
             skipped[c] = 'official_bar_exists'; continue
-        res = judge(c, rows.get(c), today, bars[c][-1] if c in bars else None, status, port)
+        res = judge(c, rows.get(c), today, bars[c][-1] if c in bars else None, status)
         if res[0] == 'skip': skipped[c] = res[1]; continue
         o, h, l, cl, v, ut = res[1]
         new[c] = [today, o, h, l, cl, v, ut] if c in bars else [today, None, None, None, cl, v, ut]
