@@ -1,51 +1,111 @@
 {
  "code": "SCTS",
- "name_ar": null,
- "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، شركتين بس، النطاق من أقل رقم لأعلى رقم بينهم، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "name_ar": "قناة السويس لتوطين التكنولوجيا",
+ "status": "range",
  "price": 450.62,
- "price_date": "2026-11-26",
- "own_bvps": 43.3989,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 10.38,
- "peer_level": "industry_small",
- "peer_group_feed_label": "Miscellaneous Commercial Services",
- "n_peers": 2,
+ "basis": "peer P/E (4 peers), TTM EPS 24.46 on 90.9m shares",
+ "review_status": "DRAFT v2 after reviewer challenge",
+ "range": {
+  "low": 354.91,
+  "base": 428.78,
+  "high": 502.78
+ },
+ "width_pct": 41.7,
+ "width_definition": "high/low - 1",
+ "price_marker": "inside",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "eps": {
+  "main": 24.46,
+  "basis": "TTM = FY ended 31/08/2026 attributable profit 2,223.13m over 90.9m shares; P/E 18.42",
+  "shares": 90900000,
+  "shares_status": "capital 909.0m EGP, par 10, per 9M FS; no bonus or split found; proposed 6.30/share cash dividend pending AGM",
+  "attributable_status": "after minority per EGX disclosure summary"
+ },
+ "multiples": {
+  "low": 14.5,
+  "base": 17.5,
+  "high": 20.6,
+  "labels": "median (14.51) to Q3 (20.555) of 4 peers, standard percentile position 0.75 x (n-1); Q1 not used, range is median to Q3; median to Q3 is a judgment; no discount on either end"
+ },
  "peers": [
   {
-   "code": "MOED",
-   "name_ar": "المصرية لنظم التعليم الحديثة",
-   "pb": 0.11795658172083268,
-   "price": 0.46
+   "name": "راية كونتاكت سنتر (مصر): مراكز اتصال",
+   "pe": 5.95,
+   "date": "2026-11-26",
+   "source": "stockanalysis.com",
+   "basis": "TTM per site"
   },
   {
-   "code": "RACC",
-   "name_ar": null,
-   "pb": 1.0141803212611202,
-   "price": 7.8
+   "name": "راية القابضة (مصر): قابضة متنوعة",
+   "pe": 12.49,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)",
+   "basis": "not confirmed"
+  },
+  {
+   "name": "فوري (مصر): مدفوعات إلكترونية",
+   "pe": 16.53,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)",
+   "basis": "not confirmed"
+  },
+  {
+   "name": "إى فاينانس (مصر): مدفوعات حكومية",
+   "pe": 32.63,
+   "date": "2026-11-26",
+   "source": "stockanalysis.com",
+   "basis": "TTM per site"
   }
  ],
- "multiples": {
-  "low": 0.118,
-  "median": 0.566,
-  "high": 1.014,
-  "min": 0.11795658172083268,
-  "max": 1.0141803212611202
+ "peer_stats": {
+  "n": 4,
+  "median": 14.51,
+  "q3": 20.555,
+  "note": "مصادر مختلطة: stockanalysis.com (راية كونتاكت سنتر، إى فاينانس) وملخص TradingView (راية، فوري). راية كونتاكت سنتر وراية القابضة مقارنة أبعد. إى فاينانس بمكرر 32.6 مرة بيوسع الربع الأعلى."
  },
- "range": {
-  "low": 5.119,
-  "base": null,
-  "high": 44.014
- },
- "price_marker": "above_all",
- "review_flags": [
-  "peer P/B spread very wide (min 0.12, max 1.01, median 1.01)",
-  "feed drift: peer P/B changed vs 12:21 file: MOED"
+ "headline_ar": "السعر 450.62 جوه النطاق التقريبي (354.91 إلى 502.78).",
+ "method_ar": "الطريقة: مكرر الربحية من 14.5 لـ 20.6 مرة (من الوسيط لحد الربع الأعلى لـ 4 شركات، وده حكم مش قاعدة) على ربح السهم 24.46 لآخر 12 شهر.",
+ "lines_ar": [
+  "المقارنة بـ 4 شركات تكنولوجيا ومدفوعات مصرية. إى فاينانس بمكرر 32.6 مرة وده بيوسع النطاق، فالنطاق هنا استرشادي بس.",
+  "الأرباح العائدة للمساهمين في السنة المالية المنتهية أغسطس 2026 كانت 2,223 مليون (+23%)، والسعر بيساوي حوالي 18.4 مرة الأرباح.",
+  "مجلس الإدارة اقترح كوبون 6.30 جنيه للسهم عن السنة دي (5 نوفمبر 2026) ولسه مستني العمومية وتحديد يوم الحق.",
+  "جوه الأرباح بنود مرة واحدة في التسع شهور المنتهية 31 مايو 2026: 31.5 مليون أرباح رأسمالية و93.3 مليون فرق عملة. من غيرها ربح السهم حوالي 23.40 والنطاق 339.5 إلى 481.0.",
+  "الشركة قاعدة على كاش 4.2 مليار جنيه (31 مايو 2026)."
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B5"
+ "confidence_ar": "ثقة ضعيفة: شركات المقارنة متباعدة جدا (من 6 لـ 33 مرة) فالنطاق واسع بحوالي 42%.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "FY2025/26 results summary, audited, after minority (EGX via FoudaLens)",
+   "url": "https://foudalens.com/en/news/297087",
+   "date": "2026-11-05"
+  },
+  {
+   "label": "9M FS, share capital and EPS, Moore Egypt limited review (PDF)",
+   "url": "https://foudalens.com/disclosures/SCTS.CA/financial_statement/2026-07-12_340888_na77f2da81e.pdf",
+   "date": "2026-07-12"
+  },
+  {
+   "label": "Dividend proposal 6.30/share and FY figures (Al Borsa)",
+   "url": "https://alborsaanews.com/2026/11/05/2004196",
+   "date": "2026-11-05"
+  },
+  {
+   "label": "13/share coupon paid (Egyin)",
+   "url": "https://www.egyin.com/article/127110/",
+   "date": "2026-06-11"
+  }
+ ],
+ "open_caveats": [
+  "FY auditor name not separately verified (Moore Egypt did the 9M limited review)",
+  "Q4 (Jun-Aug 2026) one-off split not available",
+  "Pending 6.30/share dividend: AGM and right date not set",
+  "TradingView feed P/E basis not confirmed for RAYA and FWRY"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }
