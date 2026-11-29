@@ -1,21 +1,71 @@
 {
  "code": "GROV",
- "name_ar": null,
- "app_batch": "B4",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no book value and no positive P/E",
-  "feed 52-week low = high = last price: no trading range",
-  "no Arab Finance profile, no stockanalysis page, no Yahoo ticker found",
-  "status from stock_status.json scan_zero_volume_no_history (par_like_unconfirmed)"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
+ "name_ar": "جروفا ذات غرض الاستحواذ",
+ "status": "range",
  "price": 1,
- "method": "none",
- "confidence": "none",
- "confidence_ar": "ثقة منعدمة: مفيش تداول في بياناتنا ومفيش نطاق سعري. السعر الظاهر 1 جنيه رقم مدوّر مش سعر تداول. السبب: حجم التداول صفر، وقريب من شكل الأسهم المقيدة مؤقتا، بس ملقيناش تأكيد إنه كده. شركة استحواذ (SPAC) حسب ملاحظاتنا، من غير قرار مؤكد.",
- "rung": null,
- "range": null,
- "status_kind": "par_like_unconfirmed"
+ "basis": "pre-IPO SPAC; only the recorded quote 1.00 exists; offering not completed yet",
+ "review_status": "PASS (market reviewer 03:17)",
+ "range": {
+  "low": 1,
+  "base": 1,
+  "high": 1
+ },
+ "width_pct": 0.0,
+ "width_definition": "high/low - 1",
+ "price_marker": "inside",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "headline_ar": "السهم على 1.00: شركة استحواذ لسه قبل التداول، والرقم ده هو الوحيد المسجل. الطرح الخاص (90 مليون سهم بجنيه للسهم) لسه مفيش نتيجة معلنة ليه.",
+ "method_ar": "الطريقة: شركة ذات غرض الاستحواذ (SPAC) لسه قبل بدء التداول، مفيش قوائم تشغيلية ولا سجل صفقات. الرقم الوحيد المسجل في مورد البيانات هو 1.00، وهو نفسه سعر الطرح الخاص بالقيمة الاسمية، وبنعرضه زي ما هو من غير اختراع مدى.",
+ "lines_ar": [
+  "شركة ذات غرض الاستحواذ (SPAC) تابعة لمجموعة حسن علام، واسمها السابق حسن علام للاستثمار ورأس المال المخاطر (سجل الرقابة المالية).",
+  "في 29 أكتوبر 2026 اعتمدت الرقابة المالية مذكرة المعلومات لزيادة رأس المال المصدر من 10 مليون لـ 100 مليون جنيه: طرح خاص للمستثمرين المؤهلين والمؤسسات المالية بقيمة 90 مليون جنيه (90 مليون سهم بالقيمة الاسمية 1 جنيه) لتمويل الاستحواذ على شركات تطوير عقاري (مباشر واليوم السابع ويوليو، 29 أكتوبر 2026).",
+  "مفيش أي سجل تداول سابق: الرقم 1.00 هو الرقم الوحيد المسجل في مورد البيانات، وهو نفس قيمة السهم الاسمية في الطرح.",
+  "الناقص بالظبط: نتيجة الطرح الخاص ونسبة التغطية، وتاريخ أول جلسة تداول فعلية."
+ ],
+ "confidence_ar": "ثقة ضعيفة جدًا لضعيفة: مفيش نتيجة طرح ولا تداول، والسوق هيحدد السعر الحقيقي بعد بدء التداول.",
+ "confidence_level": "very_weak_to_weak",
+ "sources": [
+  {
+   "label": "ماسح TradingView (مصدر السعر)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
+  },
+  {
+   "label": "الرقابة المالية تعتمد نشرة طرح أسهم جروفا ذات غرض الاستحواذ (مباشر)",
+   "url": "https://www.mubasher.info/news/4693169/",
+   "date": "2026-10-29"
+  },
+  {
+   "label": "حسن علام يدخل البورصة بشركة جروفا: 90 مليون سهم للاستحواذ على شركات عقارية (اليوم السابع)",
+   "url": "https://www.youm7.com/story/2026/10/29/%D8%AD%D8%B3%D9%86-%D8%B9%D9%84%D8%A7%D9%85-%D9%8A%D8%AF%D8%AE%D9%84-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A8%D8%B4%D8%B1%D9%83%D8%A9-%D8%AC%D8%B1%D9%88%D9%81%D8%A7-90-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%B3%D9%87%D9%85-%D9%84%D9%84%D8%A7%D8%B3%D8%AA%D8%AD%D9%88%D8%A7%D8%B0/7598487",
+   "date": "2026-10-29"
+  },
+  {
+   "label": "جروفا تزيد رأس مالها لـ 100 مليون جنيه بطرح 90 مليون سهم (يوليو)",
+   "url": "https://www.youlyou.com/82757",
+   "date": "2026-10-29"
+  },
+  {
+   "label": "سجل الرقابة المالية: جروفا ذات غرض الاستحواذ (حسن علام للاستثمار ورأس المال المخاطر سابقًا)",
+   "url": "https://fra.gov.eg/en/company_records/company-record-959n/",
+   "date": "2026-11-29"
+  }
+ ],
+ "open_caveats": [
+  "نتيجة الطرح الخاص ونسبة التغطية غير معلنة لحد كتابة التقرير",
+  "مفيش سعر سوق حقيقي قبل أول جلسة تداول"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26",
+ "multiples": {
+  "low": null,
+  "base": null,
+  "high": null,
+  "labels": "no multiple and no band: recorded quote only, pre-IPO"
+ },
+ "below_range_pct": null
 }
