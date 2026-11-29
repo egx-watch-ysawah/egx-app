@@ -32,5 +32,6 @@ export function UniSub({ u }: { u: Uni | undefined }) {
   const nt = useNotTraded();
   if (!u || !u.ok) return null;
   const n = nt ? new Set(nt.map(u.canon).filter(c => u.s30.has(c) || u.s70.has(c) || u.sO.has(c))).size : 0;
-  return <p className="eg-note" style={{ margin: '4px 0 8px' }}>إجمالي الأسهم في التطبيق {nf(u.total)} = EGX 30 ({nf(u.n30)}) + EGX 70 ({nf(u.n70)}) + باقي الأسهم ({nf(u.nO)}).{n === 1 ? ' منهم سهم واحد لسه ماتداولش.' : n === 2 ? ' منهم سهمين لسه ماتداولوش.' : n > 2 ? <> منهم {nf(n)} سهم لسه ماتداولوش.</> : null}{u.asOf ? <> القايمة بتاريخ {arD(u.asOf)}.</> : null}</p>;
+  const asOfD = (() => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(u.asOf || ''); return m ? +m[3] + '/' + +m[2] + '/' + m[1] : ''; })();
+  return <p className="eg-note" style={{ margin: '4px 0 8px' }}>{n > 0 ? <>من الـ{nf(u.total)}، {n === 1 ? 'سهم واحد' : n === 2 ? 'سهمين' : <>{nf(n)} سهم</>} من غير أي تداول مسجل. </> : null}{asOfD ? <>آخر تحديث لقائمتنا: <bdi dir="ltr">{asOfD}</bdi>.</> : null}</p>;
 }
