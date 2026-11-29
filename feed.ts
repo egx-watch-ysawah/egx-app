@@ -3,7 +3,7 @@ import I70 from './index70.json';
 import PR from './prices.json';
 // Direct browser read of Starta Markets' public delayed feed (CORS open, allowed by its robots.txt).
 // Used so prices refresh while the app is open, without depending on a scheduled GitHub job.
-export type StartaRow = { price: number; prev: number; chg: number; vol: number; at: string; stale: boolean; src?: 'starta' | 'tv'; hi?: number; lo?: number };
+export type StartaRow = { price: number; prev: number; chg: number; vol: number; at: string; stale: boolean; src?: 'starta' | 'tv'; hi?: number; lo?: number; got?: number };
 export type StartaFeed = { at: string; rows: Record<string, StartaRow> } | null;
 const URL_STOCKS = 'https://startamarkets.com/api/v1/egx/stocks';
 export const URL_INDEX = 'https://startamarkets.com/api/v1/egx30/index';
@@ -44,6 +44,7 @@ async function fetchStarta(): Promise<Record<string, StartaRow> | null> {
       if (!x || !x.symbol || !(x.last_price > 0) || !(x.prev_close > 0) || !x.as_of) continue;
       rows[x.symbol] = { price: x.last_price, prev: x.prev_close, chg: Number.isFinite(x.change_percent) ? x.change_percent : 100 * (x.last_price / x.prev_close - 1), vol: Number.isFinite(x.volume) ? x.volume : 0, at: x.as_of, stale: !!x.is_stale, src: 'starta', hi: Number.isFinite(x.high) ? x.high : undefined, lo: Number.isFinite(x.low) ? x.low : undefined };
     }
+    try { const ats = j.map((x: any) => x && x.as_of).filter(Boolean).sort(); const log = { at_client: new Date().toISOString(), n: j.length, stale: j.filter((x: any) => x && x.is_stale).length, as_of_min: ats[0], as_of_max: ats[ats.length - 1], sample: j.slice(0, 5).map((x: any) => ({ s: x.symbol, as_of: x.as_of, is_stale: x.is_stale })) }; (window as any).__startaLog = log; console.info('[starta]', JSON.stringify(log)); } catch { /* logging only */ }
     return Object.keys(rows).length > 20 ? rows : null;
   } catch { return null; }
 }
@@ -60,7 +61,7 @@ async function fetchTv(codes: string[]): Promise<Record<string, StartaRow> | nul
     for (const x of j.data) {
       const code = String(x.s || '').replace('EGX:', ''); const d = x.d || [];
       if (!code || !(d[0] > 0) || !Number.isFinite(d[1]) || d[1] <= -100) continue;
-      rows[code] = { price: d[0], prev: d[0] / (1 + d[1] / 100), chg: d[1], vol: Number.isFinite(d[2]) ? d[2] : 0, at, stale: false, src: 'tv' };
+      rows[code] = { price: d[0], prev: d[0] / (1 + d[1] / 100), chg: d[1], vol: Number.isFinite(d[2]) ? d[2] : 0, at, stale: false, src: 'tv', got: Date.now() };
     }
     return Object.keys(rows).length ? rows : null;
   } catch { return null; }
