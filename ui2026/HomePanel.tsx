@@ -153,7 +153,7 @@ export function HomePanel() {
     <div className="hp-lg" dir="ltr" style={{ justifyContent: 'center', gap: 14, marginTop: 4, fontWeight: 400, color: '#b4bac4' }}><span><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: '#25b896', marginInlineEnd: 5 }} />طالع</span><span><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: '#4b5563', marginInlineEnd: 5 }} />ثابت</span><span><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: '#de575b', marginInlineEnd: 5 }} />نازل</span></div>
     <h3 className="hp-h">الأقوى{liveMode ? ' · ' + todL : date ? ' · ' + (dmy(date) || date) : ''}</h3>{!liveMode && date ? <p className="chp-x">الترتيب على تغيّر إقفال {dmy(date) || date}</p> : null}{top.map(r => <Row key={r.code} r={r} w={mx} />)}
     <p className="chp-x">{liveMode ? (snapMode ? 'ده أكبر تغيّر في لقطة ' + dmH(ixL.asof) + ' مقارنة بإقفال ' + baseD + '، بسعر متأخر 15 دقيقة. قارنه بحجم التداول قبل ما تدي له وزن.' : 'ده أكبر تغيّر النهارده بس، بسعر متأخر 15 دقيقة. قارنه بحجم التداول قبل ما تدي له وزن.') : xHome.movers}</p>
-    <h3 className="hp-h">الأضعف{liveMode ? ' · ' + todL : date ? ' · ' + (dmy(date) || date) : ''}</h3>{!liveMode && date ? <p className="chp-x">الترتيب على تغيّر إقفال {dmy(date) || date}</p> : null}{bot.map(r => <Row key={r.code} r={r} w={mx} />)}
+    <h3 className="hp-h">الأقل أداءً{liveMode ? ' · ' + todL : date ? ' · ' + (dmy(date) || date) : ''}</h3>{!liveMode && date ? <p className="chp-x">الترتيب على تغيّر إقفال {dmy(date) || date}</p> : null}{bot.map(r => <Row key={r.code} r={r} w={mx} />)}
     <h3 className="hp-h">الأعلى قيمة تداول (مليون جنيه){liveMode ? ' · ' + todL : date ? ' · ' + (dmy(date) || date) : ''}</h3>
     {lead.some(r => flag(r.code) === 'مصدر واحد') ? <p className="chp-x">"مصدر واحد" جنب سهم يعني سعر إقفاله جاي من مصدر واحد بس. باقي الأسهم مؤكدة من أكتر من مصدر.</p> : null}
     <p className="chp-x">{liveMode ? 'الترتيب على قيمة التداول في ' + todL + ' (لقطة مش إقفال رسمي)' : date ? 'الترتيب على قيمة التداول في إقفال ' + (dmy(date) || date) : ''}</p>
@@ -162,7 +162,7 @@ export function HomePanel() {
       <span className="hp-v" dir="ltr">{Math.round(r.val / 1e6).toLocaleString('en-US')}</span></Link>)}
     <p className="chp-x">{xHome.value}</p>
     <p className="hp-na">القطاعات: لسه مش موجود، مفيش تقسيم قطاعي رسمي من البورصة هنا. أسهم محددة بس عليها تصنيف مزود البيانات في صفحة تحليلها.</p>
-    <p className="hp-note">الأسهم المحسوبة: <bdi dir="ltr">{tot}</bdi> سهم من <bdi dir="ltr">EGX 30</bdi> و<bdi dir="ltr">EGX 70</bdi>{tot > rows.length ? <>. الأقوى والأضعف والأعلى تداول بيستبعدوا <bdi dir="ltr">{tot - rows.length}</bdi> أسهم بياناتها ناقصة أو مش مظبوطة.</> : '.'} {liveMode ? (snapMode ? 'أسعار لقطة ' + dmH(ixL.asof) + ' الساعة ' + hmH(ixL.asof) + '، والتغيّر من إقفال ' + baseD + '، من TradingView.' : 'أسعار النهارده متأخرة 15 دقيقة، من TradingView.') : 'الإقفال من Starta Markets.'} مش توصية.</p>
+    <p className="hp-note">الأسهم المحسوبة: <bdi dir="ltr">{tot}</bdi> سهم من <bdi dir="ltr">EGX 30</bdi> و<bdi dir="ltr">EGX 70</bdi>{tot > rows.length ? <>. الأقوى والأقل أداءً والأعلى تداول بيستبعدوا <bdi dir="ltr">{tot - rows.length}</bdi> أسهم بياناتها ناقصة أو مش مظبوطة.</> : '.'} {liveMode ? (snapMode ? 'أسعار لقطة ' + dmH(ixL.asof) + ' الساعة ' + hmH(ixL.asof) + '، والتغيّر من إقفال ' + baseD + '، من TradingView.' : 'أسعار النهارده متأخرة 15 دقيقة، من TradingView.') : 'الإقفال من Starta Markets.'} مش توصية.</p>
     </>}
     <UniSub u={U} />
   </section>;
