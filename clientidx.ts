@@ -12,6 +12,9 @@ const sh = (x: number[], k = 1) => x.map((_, i) => i - k >= 0 ? x[i - k] : NaN);
 const mean = (a: number[]) => a.reduce((p, c) => p + c, 0) / a.length;
 const med = (a: number[]) => { const s = a.slice().sort((p, q) => p - q); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
+// The one strength formula (vote weights plus 10 when a rule fires); withTv reuses it so the TradingView bar changes nothing else.
+const STRENGTH_W: Record<string, number> = { trend: 25, mid: 20, macd: 20, rsi: 15, vol: 10 };
+export const strengthOf = (votes: any, nFire: number) => Math.trunc(Object.keys(votes).reduce((a, k) => a + STRENGTH_W[k] * (votes as any)[k], 0) + (nFire ? 10 : 0));
 export type Built = { s: any } | { fail: string };
 export function buildStock(code: string, name: string, raw: any[], quote?: any, maxDate?: string): Built {
   const now = new Date(); const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(x => [x.type, x.value]));
@@ -49,8 +52,7 @@ export function buildStock(code: string, name: string, raw: any[], quote?: any, 
     'SMA50 cross above SMA200': s50[i1] > s200[i1] && at(s50, 1) <= at(s200, 1),
   };
   const fire = Object.keys(RULES).filter(k => RULES[k]);
-  const w: Record<string, number> = { trend: 25, mid: 20, macd: 20, rsi: 15, vol: 10 };
-  const strength = Math.trunc(Object.keys(votes).reduce((a, k) => a + w[k] * (votes as any)[k], 0) + (fire.length ? 10 : 0));
+  const strength = strengthOf(votes, fire.length);
   let mode: string, entry: number;
   if (P > ema20 * 1.005) { mode = 'pullback'; entry = ema20; } else { mode = 'breakout'; entry = res; }
   const stop = entry - 2.5 * atr, target = entry + 3 * atr, trail = Math.max(...C.slice(-20)) - 3 * atr;
