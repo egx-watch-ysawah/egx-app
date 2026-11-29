@@ -8,6 +8,7 @@ const hm = (iso: string) => { const d = new Date(iso); return isNaN(+d) ? '' : d
 const sg = (v: number, d: number) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toFixed(d);
 // Official close = last shipped bar, used only when its date is the newest bar date across the universe. Day change is computed from it, never from the feed's own prev.
 const lastDate = (() => { let m = ''; const st = (DATA as any).stocks || {}; for (const k of Object.keys(st)) { const b = st[k] && st[k].bars; const d = b && b.length ? String(b[b.length - 1][0]) : ''; if (d > m) m = d; } return m; })();
+export const lastCloseDate = lastDate; // newest shipped bar date = the last confirmed close
 export function official(k: string): number | null { const b = (DATA as any).stocks[k]?.bars; if (!b || !b.length) return null; const r = b[b.length - 1]; return String(r[0]) === lastDate && r[4] > 0 ? r[4] : null; }
 const cairoToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
 // Reference close for the day change. After the nightly bar update the last bar can already be today's close; then the reference is the bar before it. Only when the feed's Cairo date is later than the last bar does the last bar serve as the reference.
