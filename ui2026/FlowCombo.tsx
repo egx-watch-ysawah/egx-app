@@ -12,9 +12,9 @@ const NAMES: Record<string, string> = { A: 'قيمة التداول (أ)', B: '�
 const cache: Record<string, Promise<any>> = {};
 export const loadCombo = (k: string): Promise<any> => cache[k] || (cache[k] = hasFile('combo', k).then(h => (h ? fetch('flow_combo_' + k + '.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null) : null)).then((j: any) => { const ok = j && j.symbol === k && j.today && j.combos && j.history ? j : null; if (!ok) delete cache[k]; return ok; }));
 export const useCombo = (k: string) => { const [c, setC] = React.useState<any>(undefined); React.useEffect(() => { let on = true; loadCombo(k).then(x => on && setC(x)); return () => { on = false; }; }, [k]); return c; };
-const countLine = (n: number, hist: any) => n === 0 ? <>الحالة دي ما حصلتش قبل كده في تاريخ السهم المتاح ({arD(hist.from)} إلى {arD(hist.to)})، فمفيش نتيجة نعرضها.</> : n === 1 ? 'حصلت مرة واحدة بس في تاريخ السهم المتاح. دي حالة واحدة، مش كفاية نستنتج منها.' : n === 2 ? 'حصلت مرتين بس.' : n <= 10 ? <>حصلت {L(n)} مرات بس، عينة صغيرة جدًا.</> : n < 30 ? <>حصلت {L(n)} مرة، عينة صغيرة.</> : <>حصلت {L(n)} مرة.</>;
+const countLine = (n: number, hist: any) => n === 0 ? <>الحالة دي ما حصلتش قبل كده في تاريخ السهم المتاح ({arD(hist.from)} إلى {arD(hist.to)})، فمفيش نتيجة نعرضها.</> : n === 1 ? 'حصلت مرة واحدة بس في تاريخ السهم المتاح. دي حالة واحدة، مش كفاية نستنتج منها.' : n === 2 ? 'حصلت 2 مرات بس.' : n <= 10 ? <>حصلت {L(n)} مرات بس، عينة صغيرة جدًا.</> : n < 30 ? <>حصلت {L(n)} مرة، عينة صغيرة.</> : <>حصلت {L(n)} مرة.</>;
 const dayW = (n: number) => n === 1 ? 'يوم واحد' : n === 2 ? 'يومين' : <>{L(n)} {n <= 10 ? 'أيام' : 'يوم'}</>;
-const timeW = (n: number) => n === 1 ? 'مرة واحدة' : n === 2 ? 'مرتين' : <>{L(n)} {n <= 10 ? 'مرات' : 'مرة'}</>;
+const timeW = (n: number) => n === 1 ? 'مرة واحدة' : n === 2 ? '2 مرات' : <>{L(n)} {n <= 10 ? 'مرات' : 'مرة'}</>;
 // Waiting state: per single condition, exact sums over the file's combos that contain that letter (rawDays = days met, n = separate times). No file field is added or estimated.
 function CondCounts({ combos }: { combos: any }) {
   return <div className="fc-cc"><div className="fc-cch">كام مرة كان كل شرط متحقق في تاريخ السهم نفسه:</div>{['A', 'B', 'C'].map(x => {
@@ -25,9 +25,9 @@ function CondCounts({ combos }: { combos: any }) {
 }
 function Row({ h, x, base }: { h: number; x: any; base: any }) {
   if (!x || !nn(x.n) || x.n === 0 || !nn(x.up)) return <div className="fcb"><b>بعد {L(h)} {h <= 10 ? 'جلسات' : 'جلسة'}</b><div className="fc-na">لسه مش موجود: مفيش حالة مدتها خلصت.</div></div>;
-  const big = x.n >= 30; const u = x.n === 1 ? 'مرة' : x.n === 2 ? 'مرتين' : x.n <= 10 ? 'مرات' : 'مرة';
+  const big = x.n >= 30; const u = x.n === 1 ? 'مرة' : x.n === 2 ? 'مرات' : x.n <= 10 ? 'مرات' : 'مرة';
   return <div className="fcb"><b>بعد {L(h)} {h <= 10 ? 'جلسات' : 'جلسة'}</b>
-    <div className="fc-l">زاد {L(x.up)} من {x.n === 2 ? 'مرتين' : <>{L(x.n)} {u}</>}{nn(x.mean) ? <>، ومتوسط التغير <b className={x.mean >= 0 ? 'up' : 'dn'}>{L(pc(x.mean))}</b></> : null}{big && nn(x.win) ? <> ({L(x.win + '%')} زادوا)</> : null}</div>
+    <div className="fc-l">زاد {L(x.up)} من {x.n === 2 ? '2 مرات' : <>{L(x.n)} {u}</>}{nn(x.mean) ? <>، ومتوسط التغير <b className={x.mean >= 0 ? 'up' : 'dn'}>{L(pc(x.mean))}</b></> : null}{big && nn(x.win) ? <> ({L(x.win + '%')} زادوا)</> : null}</div>
     {x.n <= 40 ? <div className="fx-dots" dir="ltr" aria-hidden="true">{Array.from({ length: x.n }, (_, i) => <i key={i} className={i < x.up ? 'u hi' : ''} />)}</div> : <div className="fx-bar" dir="ltr"><i style={{ width: (100 * x.up / x.n) + '%', background: '#25b896' }} /></div>}
     {base && nn(base.win) ? <div className="fc-b">لو بصينا على كل أيام السهم: زاد {L(base.win + '%')} من الأيام{nn(base.mean) ? <>، ومتوسط التغير {L(pc(base.mean))}</> : null}</div> : null}</div>;
 }
@@ -60,13 +60,13 @@ function FlowComboBody({ k }: { k: string }) {
       {b.n > 0 ? <>
         {[5, 10, 20].map(h => <Row key={h} h={h} x={b['h' + h]} base={c.baseline && c.baseline['h' + h]} />)}
         {b.h20 && b.h20.n > 0 && nn(b.h20.worst) && nn(b.h20.best) ? <div className="fc-b">أسوأ مرة: <b className={b.h20.worst >= 0 ? 'up' : 'dn'}>{L(pc(b.h20.worst))}</b> وأحسن مرة: <b className={b.h20.best >= 0 ? 'up' : 'dn'}>{L(pc(b.h20.best))}</b> بعد {L(20)} جلسة.</div> : null}
-        {Array.isArray(b.open) && b.open.length > 0 ? <div className="fc-b">{b.open.length === 1 ? 'مرة واحدة' : b.open.length === 2 ? 'مرتين' : <>{L(b.open.length)} {b.open.length <= 10 ? 'مرات' : 'مرة'}</>} لسه ما خلصتش مدتها (مش داخلة في النتايج).</div> : null}</> : null}
+        {Array.isArray(b.open) && b.open.length > 0 ? <div className="fc-b">{b.open.length === 1 ? 'مرة واحدة' : b.open.length === 2 ? '2 مرات' : <>{L(b.open.length)} {b.open.length <= 10 ? 'مرات' : 'مرة'}</>} لسه ما خلصتش مدتها (مش داخلة في النتايج).</div> : null}</> : null}
       <details className="sm-tip sm-tipd"><summary>التفاصيل والحدود</summary>
         <div className="fc-d">{L(b.n)} حالة بعد ما شلنا المتكرر في أقل من 5 جلسات{nn(b.rawDays) ? <>، من أصل {L(b.rawDays)} يوم كانت فيهم نفس الحالة</> : null}.</div>
         {Array.isArray(b.events20) && b.events20.length > 0 ? <div className="fc-d"><div>آخر {L(b.events20.length)} حالات خلصت مدتها، التغير بعد {L(20)} جلسة:</div><div className="fc-ev">{b.events20.map((e: any, i: number) => nn(e.ret20) ? <span key={i} className="fc-e">{arD(e.date)}: <b className={e.ret20 >= 0 ? 'up' : 'dn'}>{L(pc(e.ret20))}</b></span> : null)}</div></div> : null}
         {Array.isArray(c.limitsAr) ? c.limitsAr.filter((x: any) => typeof x === 'string' && x).map((x: string, i: number) => <div key={i} className="fc-d">{x}.</div>) : null}
         {Array.isArray(b.excluded20) && b.excluded20.length > 0 ? <div className="fc-d">{b.excluded20.length === 1 ? 'حالة واحدة اتشالت' : b.excluded20.length === 2 ? 'حالتين اتشالوا' : <>{L(b.excluded20.length)} {b.excluded20.length <= 10 ? 'حالات اتشالوا' : 'حالة اتشالوا'}</>} من حساب النتايج.</div> : null}
-        <div className="fc-d">الشروط: أ = قيمة التداول أكتر من مرتين متوسط آخر 60 جلسة. ب = الإقفال في الثلث الأعلى من مدى اليوم. ج = أكتر من 60% من حجم آخر 10 جلسات في أيام صاعدة والسعر فوق متوسط 20 جلسة.</div>
+        <div className="fc-d">الشروط: أ = قيمة التداول أعلى من 200% من متوسط آخر 60 جلسة. ب = الإقفال في الثلث الأعلى من مدى اليوم. ج = أكتر من 60% من حجم آخر 10 جلسات في أيام صاعدة والسعر فوق متوسط 20 جلسة.</div>
         <div className="fc-d">الأسعار زي ما هي من المصدر، بدون تكاليف تداول ولا توزيعات. الحالات بتتجمع في موجات فمش مستقلة. الأسهم الحالية بس. وصف تاريخي مش وعد. الأرقام من تاريخ السهم ده لوحده.</div>
       </details></>}
     {hs.shortHistory === true ? <div className="fc-d">تاريخ السهم قصير ({L(hs.sessions)} جلسة)، فالأرقام دي من عينة صغيرة وممكن تتغير كتير مع الأيام.</div> : null}
