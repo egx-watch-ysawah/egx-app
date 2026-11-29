@@ -1,0 +1,235 @@
+{
+ "code": "TMGH",
+ "name_ar": "مجموعة طلعت مصطفى القابضة",
+ "status": "range",
+ "price": 79.24,
+ "basis": "P/B x interpolated peer quartiles (n=10, 11-name statements-matched developers panel; self excluded)",
+ "review_status": "PASS (market reviewer 08:01)",
+ "range": {
+  "low": 78.11,
+  "base": 84.08,
+  "high": 93.34
+ },
+ "width_pct": 19.5,
+ "width_definition": "high/low - 1",
+ "price_marker": "inside",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "below_range_pct": null,
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "headline_ar": "السعر 79.24 جوه النطاق التقريبي (78.11 لـ 93.34)، عند قاع النطاق.",
+ "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.6025 لـ 1.9150 مرة (الربع الأول لحد الربع التالت لـ لوحة 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم، والشركة نفسها خارج حسابها) على القيمة الدفترية للسهم 48.744.",
+ "lines_ar": [
+  "القيمة الدفترية للسهم 48.744 = حقوق مساهمي الأم 100,444.6 مليون (من غير حقوق الأقلية 75,548.4 مليون) على 2,060.65 مليون سهم، من قوائم 9 شهور 2026، حسب القوائم.",
+  "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.42، EMFD 0.88، PHDC 1.60، AMER 1.61، TMGH 1.63، ELSH 1.67، OCDI 1.78، ORHD 1.87، EHDR 1.93، OBRI 2.37، HELI 2.41، والشركة نفسها خارج حسابها.",
+  "في 8 شركات تانية في بيانات السوق من غير دفتر مؤرخ (ZMID وCOPR وTANM وUNIT وCCRS وNHPS وMAAL وUTOP)، مذكورين للسياق بس ومش داخلين في الحساب. PRDC وDAPH مستبعدين لتعارض أرقامهم، وROTO مستبعدة بالحكم، وGPIM وMENA وEALR مضاعفاتهم مشوهة، وATLC نشاطها تأجير تمويلي.",
+  "السعر 79.24 يعني 1.63 مرة الدفترية."
+ ],
+ "confidence_ar": "ثقة ضعيفة: 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم، والشركة خارج حساب نفسها، والمضاعفات منتشرة من 0.42 لـ 2.41 مرة.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "قوائم TMGH 9 شهور 30 سبتمبر 2026 - صفحة الدراسة",
+   "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pages/TMGH.json",
+   "date": "2026-09-30"
+  },
+  {
+   "label": "لوحة المطورين الموحدة (11 شركة، peer_canonical_1_developers)",
+   "url": null,
+   "date": "2026-11-29"
+  },
+  {
+   "label": "أسعار ومضاعفات (TradingView scan، 26 نوفمبر 2026)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "8 feed names without dated books are context only (applied:false)",
+  "PRDC/DAPH excluded (conflicting books), ROTO excluded by ruling, GPIM/MENA/EALR distorted, ATLC is leasing"
+ ],
+ "tier": 2,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26",
+ "eps": null,
+ "multiples": {
+  "low": 1.6025,
+  "base": 1.725,
+  "high": 1.915,
+  "min": 0.42,
+  "max": 2.41,
+  "labels": "interpolated quartiles of the 11-name statements-matched developers panel (self excluded where applicable)"
+ },
+ "peers": [
+  {
+   "code": "ELKA",
+   "name_ar": null,
+   "pb": 0.42,
+   "price": 1.4,
+   "date": "2026-11-26",
+   "source": "canonical developers panel (statements-matched)",
+   "applied": true
+  },
+  {
+   "code": "EMFD",
+   "name_ar": null,
+   "pb": 0.88,
+   "price": 12.25,
+   "date": "2026-11-26",
+   "source": "canonical developers panel (statements-matched)",
+   "applied": true
+  },
+  {
+   "code": "PHDC",
+   "name_ar": null,
+   "pb": 1.6,
+   "price": 11.34,
+   "date": "2026-11-26",
+   "source": "canonical developers panel (statements-matched)",
+   "applied": true
+  },
+  {
+   "code": "AMER",
+   "name_ar": null,
+   "pb": 1.61,
+   "price": 3.45,
+   "date": "2026-11-26",
+   "source": "canonical developers panel (statements-matched)",
+   "applied": true
+  },
+  {
+   "code": "ELSH",
+   "name_ar": null,
+   "pb": 1.67,
+   "price": 10.37,
+   "date": "2026-11-26",
+   "source": "canonical developers panel (statements-matched)",
+   "applied": true
+  },
+  {
+   "code": "OCDI",
+   "name_ar": null,
+   "pb": 1.78,
+   "price": 23.6,
+   "date": "2026-11-26",
+   "source": "canonical developers panel (statements-matched)",
+   "applied": true
+  },
+  {
+   "code": "ORHD",
+   "name_ar": "أوراسكوم للتنمية مصر",
+   "pb": 1.87,
+   "price": 10.45,
+   "date": "2026-11-26",
+   "source": "canonical developers panel (statements-matched)",
+   "applied": true
+  },
+  {
+   "code": "EHDR",
+   "name_ar": null,
+   "pb": 1.93,
+   "price": 2.01,
+   "date": "2026-11-26",
+   "source": "canonical developers panel (statements-matched)",
+   "applied": true
+  },
+  {
+   "code": "OBRI",
+   "name_ar": null,
+   "pb": 2.37,
+   "price": 21.3,
+   "date": "2026-11-26",
+   "source": "canonical developers panel (statements-matched)",
+   "applied": true
+  },
+  {
+   "code": "HELI",
+   "name_ar": null,
+   "pb": 2.41,
+   "price": 6.3,
+   "date": "2026-11-26",
+   "source": "canonical developers panel (statements-matched)",
+   "applied": true
+  },
+  {
+   "code": "ZMID",
+   "name_ar": null,
+   "pb": 2.38,
+   "price": 6.28,
+   "date": "2026-11-26",
+   "source": "feed, no dated book (context only)",
+   "applied": false
+  },
+  {
+   "code": "COPR",
+   "name_ar": null,
+   "pb": 2.61,
+   "price": 0.413,
+   "date": "2026-11-26",
+   "source": "feed, no dated book (context only)",
+   "applied": false
+  },
+  {
+   "code": "TANM",
+   "name_ar": null,
+   "pb": 2.78,
+   "price": 5.14,
+   "date": "2026-11-26",
+   "source": "feed, no dated book (context only)",
+   "applied": false
+  },
+  {
+   "code": "UNIT",
+   "name_ar": null,
+   "pb": 3.35,
+   "price": 15.51,
+   "date": "2026-11-26",
+   "source": "feed, no dated book (context only)",
+   "applied": false
+  },
+  {
+   "code": "CCRS",
+   "name_ar": null,
+   "pb": 3.8,
+   "price": 1.96,
+   "date": "2026-11-26",
+   "source": "feed, no dated book (context only)",
+   "applied": false
+  },
+  {
+   "code": "NHPS",
+   "name_ar": null,
+   "pb": 3.91,
+   "price": 55.31,
+   "date": "2026-11-26",
+   "source": "feed, no dated book (context only)",
+   "applied": false
+  },
+  {
+   "code": "MAAL",
+   "name_ar": null,
+   "pb": 4.15,
+   "price": 6.18,
+   "date": "2026-11-26",
+   "source": "feed, no dated book (context only)",
+   "applied": false
+  },
+  {
+   "code": "UTOP",
+   "name_ar": null,
+   "pb": 4.83,
+   "price": 81.7,
+   "date": "2026-11-26",
+   "source": "feed, no dated book (context only)",
+   "applied": false
+  }
+ ],
+ "peer_stats": {
+  "n": 10,
+  "q1": 1.6025,
+  "median": 1.725,
+  "q3": 1.915,
+  "quartile_method": "interpolated at p x (n-1)"
+ }
+}
