@@ -15,17 +15,17 @@ export function V7Card({ k, fair }: { k: string; fair?: boolean }) {
   const shared = scs.length > 1 && scs.every((n: any) => n.note_ar === scs[0].note_ar && n.note2_ar === scs[0].note2_ar);
   const big = (n: any, key: any) => n.text_ar
     ? (fair && String(key).startsWith('s') ? <div key={key} className="v7-n"><b>السيناريو</b><p className="eg-note">{n.text_ar}</p></div> : <p key={key} className="eg-note">{n.text_ar}</p>)
-    : <div key={key} className="v7-n">{n.case_type_ar && n.case_type_ar !== n.label_ar ? <small className="v7-ct">{n.case_type_ar}</small> : null}<b>{n.label_ar}</b>{n.range_label_ar ? <small className="v7-ct">{n.range_label_ar}</small> : null}<div className="v7-v">{n.value == null ? <bdi>غير متوفر: مفيش رقم منشور للبند ده</bdi> : <><bdi>{n.value}</bdi> {n.unit_ar}</>}</div>{n.as_of_ar ? <small>{n.as_of_ar}</small> : null}{n.status_ar ? <p className="eg-note">{n.status_ar}</p> : null}{n.source_ar ? <p className="eg-note">{n.source_ar}</p> : null}{n.tap_ar ? <p className="eg-note">{n.tap_ar}</p> : null}{!shared && n.note_ar ? <p className="eg-note">{n.note_ar}</p> : null}{!shared && n.note2_ar ? <p className="eg-note">{n.note2_ar}</p> : null}{n.assumptions_ar && n.assumptions_ar.length ? <details className="v7-as"><summary>الافتراضات</summary><ul>{n.assumptions_ar.map((a: string, j: number) => <li key={j}>{a}</li>)}</ul>{n.assumptions_more_ar && n.assumptions_more_ar.length ? <details className="v7-as"><summary>{n.more_label_ar || 'عرض المزيد'}</summary><ul>{n.assumptions_more_ar.map((a: string, j: number) => <li key={j}>{a}</li>)}</ul></details> : null}</details> : null}{fair && n.range_note_ar ? <p className="eg-note">{n.range_note_ar}</p> : null}</div>;
+    : <div key={key} className="v7-n">{n.case_type_ar && n.case_type_ar !== n.label_ar ? <small className="v7-ct">{n.case_type_ar}</small> : null}<b>{n.label_ar}</b>{n.range_label_ar ? <small className="v7-ct">{n.range_label_ar}</small> : null}<div className="v7-v">{n.value == null ? <bdi>لسه مش موجود: مفيش رقم منشور للبند ده</bdi> : <><bdi>{n.value}</bdi> {n.unit_ar}</>}</div>{n.as_of_ar ? <small>{n.as_of_ar}</small> : null}{n.status_ar ? <p className="eg-note">{n.status_ar}</p> : null}{n.source_ar ? <p className="eg-note">{n.source_ar}</p> : null}{n.tap_ar ? <p className="eg-note">{n.tap_ar}</p> : null}{!shared && n.note_ar ? <p className="eg-note">{n.note_ar}</p> : null}{!shared && n.note2_ar ? <p className="eg-note">{n.note2_ar}</p> : null}{n.assumptions_ar && n.assumptions_ar.length ? <details className="v7-as"><summary>الافتراضات</summary><ul>{n.assumptions_ar.map((a: string, j: number) => <li key={j}>{a}</li>)}</ul>{n.assumptions_more_ar && n.assumptions_more_ar.length ? <details className="v7-as"><summary>{n.more_label_ar || 'عرض المزيد'}</summary><ul>{n.assumptions_more_ar.map((a: string, j: number) => <li key={j}>{a}</li>)}</ul></details> : null}</details> : null}{fair && n.range_note_ar ? <p className="eg-note">{n.range_note_ar}</p> : null}</div>;
   const paras = (t: any, key: any) => typeof t === 'string' && t ? <div key={key}>{t.split('\n').filter((x: string) => x.trim()).map((x: string, j: number) => <p key={j} className="eg-note v7-s">{x}</p>)}</div> : null;
   const small = (n: any, key: any) => n.text_ar
     ? <React.Fragment key={key}><p className="eg-note">{n.text_ar}</p>{n.standalone_line ? <p className="eg-note v7-s"><b>{n.standalone_line.label_ar}:</b> <bdi>{n.standalone_line.value}</bdi> {n.standalone_line.unit_ar}{n.standalone_line.as_of_ar ? ' (' + n.standalone_line.as_of_ar + ')' : ''}</p> : null}{n.standalone_line && n.standalone_line.tap_ar ? <p className="eg-note">{n.standalone_line.tap_ar}</p> : null}{paras(n.auditor_note_ar, 'an')}</React.Fragment>
     : <React.Fragment key={key}><p className="eg-note v7-s"><b>{n.label_ar}:</b> <bdi>{n.value}</bdi> {n.unit_ar}{n.as_of_ar ? ' (' + n.as_of_ar + ')' : ''}</p>{n.caveat_line_ar ? <p className="eg-note v7-s"><b>تنبيه:</b> {n.caveat_line_ar}</p> : null}{n.tap_ar ? <p className="eg-note">{n.tap_ar}</p> : null}</React.Fragment>;
   const sc: any[] = d.scenarios || [];
   const v15Node = d.market_assumption ? <div className="eg-exb v7-in">
-      {d.period_ar && d.period_ar !== 'غير متوفر' ? <p className="eg-note">الفترة: {d.period_ar}</p> : null}
+      {d.period_ar && d.period_ar !== 'لسه مش موجود' ? <p className="eg-note">الفترة: {d.period_ar}</p> : null}
       {d.study_card_date_ar ? <p className="eg-note v7-s">{d.study_card_date_ar}</p> : null}
       {d.market_price ? <p className="eg-note v7-s"><b>{d.market_price.label_ar}:</b> <bdi>{d.market_price.value}</bdi> {d.market_price.unit_ar}{d.market_price.as_of_ar ? ' · ' + d.market_price.as_of_ar : ''}</p> : null}
-      {d.analyst ? big(d.analyst && d.analyst.value == null ? { ...d.analyst, label_ar: 'مستهدف الجهات الخارجية', tap_ar: 'غير متوفر: مفيش مستهدف منشور من جهات خارجية للسهم ده.', status_ar: 'غير متوفر' } : d.analyst, 'a') : null}
+      {d.analyst ? big(d.analyst && d.analyst.value == null ? { ...d.analyst, label_ar: 'مستهدف الجهات الخارجية', tap_ar: 'لسه مش موجود: مفيش مستهدف منشور من جهات خارجية للسهم ده.', status_ar: 'لسه مش موجود' } : d.analyst, 'a') : null}
       {sc[0] ? big(sc[0], 's0') : null}
       {d.scenarios_note_ar ? <p className="eg-note">{d.scenarios_note_ar}</p> : null}
       {(d.why_ar || []).map((t: string, i: number) => <p key={'w' + i} className="eg-note">{t}</p>)}
@@ -56,15 +56,15 @@ export function V7Card({ k, fair }: { k: string; fair?: boolean }) {
       {d.footer_note_ar ? <p className="eg-note v7-s">{d.footer_note_ar}</p> : null}
     </div> : null;
   const bodyNode = <div className="eg-exb v7-in">
-      {d.period_ar && d.period_ar !== 'غير متوفر' ? <p className="eg-note">الفترة: {d.period_ar}</p> : null}
-      {d.analyst ? big(d.analyst && d.analyst.value == null ? { ...d.analyst, label_ar: 'مستهدف الجهات الخارجية', tap_ar: 'غير متوفر: مفيش مستهدف منشور من جهات خارجية للسهم ده.', status_ar: 'غير متوفر' } : d.analyst, 'a') : null}
+      {d.period_ar && d.period_ar !== 'لسه مش موجود' ? <p className="eg-note">الفترة: {d.period_ar}</p> : null}
+      {d.analyst ? big(d.analyst && d.analyst.value == null ? { ...d.analyst, label_ar: 'مستهدف الجهات الخارجية', tap_ar: 'لسه مش موجود: مفيش مستهدف منشور من جهات خارجية للسهم ده.', status_ar: 'لسه مش موجود' } : d.analyst, 'a') : null}
       {(d.scenarios || []).map((n: any, i: number) => big(n, 's' + i))}
       {d.scenarios_note_ar ? <p className="eg-note">{d.scenarios_note_ar}</p> : null}
       {shared ? <div className="v7-sh">{scs[0].note_ar ? <p className="eg-note">{scs[0].note_ar}</p> : null}{scs[0].note2_ar ? <p className="eg-note">{scs[0].note2_ar}</p> : null}</div> : null}
       {d.book_value ? small(d.book_value, 'b') : null}
       {paras(d.auditor_note_ar, 'dn')}
       {(d.extra || []).map((n: any, i: number) => small(n, 'x' + i))}
-      {d.unavailable && d.unavailable.length && !(fair && (d.scenarios || []).some((n: any) => n.text_ar)) ? <div className="v7-u"><b>بنود غير متوفرة (السبب جنب كل بند)</b>{d.unavailable.map((u: any, i: number) => <p key={i} className="eg-note">{u.item_ar}: {u.reason_ar}</p>)}</div> : null}
+      {d.unavailable && d.unavailable.length && !(fair && (d.scenarios || []).some((n: any) => n.text_ar)) ? <div className="v7-u"><b>بنود لسه مش موجودة (السبب جنب كل بند)</b>{d.unavailable.map((u: any, i: number) => <p key={i} className="eg-note">{u.item_ar}: {u.reason_ar}</p>)}</div> : null}
       {d.risks_ar && d.risks_ar.length ? (fair ? <div className="v7-u"><b>نقاط محتاجة انتباه</b>{d.risks_ar.map((r: string, i: number) => <p key={i} className="eg-note">{r}</p>)}</div> : d.risks_ar.map((r: string, i: number) => <p key={i} className="eg-note">{r}</p>)) : null}
     </div>;
   if (fair) return <div className="v7-fair"><div className="v7-fh"><b>السعر العادل</b></div><PageFairHero d={d} /><details className="v7-fold"><summary>التفاصيل المكتوبة</summary>{v15Node || bodyNode}</details></div>;
