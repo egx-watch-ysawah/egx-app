@@ -38,7 +38,7 @@ export function FairHero({ k, s }: { k: string; s: any }) {
         <span className="fvh-t">مرجع تحقق (وسيط {num(v.methods) ? v.methods + ' طرق' : 'الطرق'}، نموذج مختلف) <bdi dir="ltr">{f2(v.fv!)}</bdi></span>{(v as any).ke_ar ? <span className="fvh-t g">{(v as any).ke_ar}</span> : null}
         {gap != null ? <span className="fvh-t g" dir="ltr">السعر {gap >= 0 ? '▲ +' : '▼ −'}{Math.abs(gap).toFixed(0)}% عن مرجع التحقق</span> : null}
         {wide ? <span className="fvh-t g">نطاق واسع</span> : null}
-              </> : <span className="fvh-t g">مرجع التحقق غير متوفر{v && v.why ? ': ' + v.why : ''}</span>}
+              </> : <span className="fvh-t g">مرجع التحقق لسه مش موجود{v && v.why ? ': ' + v.why : ''}</span>}
     </div>
     {pts.length >= 2 && (hasFv || ar) ? <div className="fvh-bar" dir="ltr">
       {hasFv ? <div className="fvh-fair" style={{ left: p(v.lo!) + '%', width: Math.max(1, p(v.hi!) - p(v.lo!)) + '%' }} /> : null}
@@ -116,7 +116,7 @@ export function PageFairHero({ d }: { d: any }) {
         </div>
         {big ? <p className="fvd-w">الفرق كبير: يعني السعر بيتوقع أكتر من افتراضات الحساب، أو افتراضاته متحفظة. اعتبره سؤال محتاج تدقيق مش إشارة.</p> : null}
         <p className="fvd-m">حساب بافتراضات مش توقع، ومش توصية. {d.market_price && d.market_price.as_of_ar ? d.market_price.as_of_ar : ''}</p>
-      </> : <p className="fvd-m">القيمة حسب افتراضات الصفحة: غير متوفر، مفيش حساب أساسي منشور للسهم ده.</p>}
+      </> : <p className="fvd-m">القيمة حسب افتراضات الصفحة: لسه مش موجود، مفيش حساب أساسي منشور للسهم ده.</p>}
     </div>
     <details className="fvd-d"><summary>تفاصيل</summary>
       <p className="fvh-n">متحفظ / متوسط / متفائل: ثلاث حالات للحساب بافتراضات أصعب وأسهل. بتوريك المدى، مش حاجة هتحصل.</p>
@@ -126,7 +126,7 @@ export function PageFairHero({ d }: { d: any }) {
       {b0 && vj && num(vj.fv) ? <span className="fvh-t g">مرجع تحقق (وسيط {vj.methods} طرق، نموذج مختلف) <bdi dir="ltr">{f2(vj.fv)}</bdi>{num(vj.lo) && num(vj.hi) ? <> · <bdi dir="ltr">{f2(vj.lo)}–{f2(vj.hi)}</bdi></> : null}</span> : null}
       {vj && vj.models_differ ? <span className="fvh-t g">نموذجان مختلفان</span> : null}
       {vj && num(vj.fv) && num(vj.lo) && num(vj.hi) && (vj.hi - vj.lo) / vj.fv > 2 ? <span className="fvh-t g">نطاق واسع</span> : null}
-      {vj && !num(vj.fv) ? <span className="fvh-t g">مرجع التحقق: غير متوفر{vj.why ? ' (' + vj.why + ')' : ''}</span> : null}
+      {vj && !num(vj.fv) ? <span className="fvh-t g">مرجع التحقق: لسه مش موجود{vj.why ? ' (' + vj.why + ')' : ''}</span> : null}
       {gap != null ? <span className="fvh-t g" dir="ltr">السعر {gap >= 0 ? '▲ +' : '▼ −'}{Math.abs(gap).toFixed(0)}% عن الأساسي</span> : null}
           </div>
     <div className="fvh-bar" dir="ltr">
@@ -153,12 +153,12 @@ export function PageFairHero({ d }: { d: any }) {
         <div className="fvs-t"><i className="fvs-b ref" style={{ width: Math.max(2, (v2 / xmax) * 100) + '%' }} /><i className="fvs-p" style={{ left: (price / xmax) * 100 + '%' }} /></div>
         <b className="fvs-v">{f2(v2)} <small>{g2 >= 0 ? '▲ +' : '▼ −'}{Math.abs(g2).toFixed(0)}%</small></b></div>; })}
       <p className="fvh-n" dir="rtl">الأساس: دخل متبقي بثلاث افتراضات لعائد حقوق الملكية النهائي (افتراض مش توقع). المصدر: StockAnalysis وصفحات Starta العامة عبر حاسبة خاصة، بتاريخ <bdi dir="ltr">{fs.as_of}</bdi>.</p>
-    </div> : <p className="fvh-n">سيناريوهات مرجع التحقق: غير متوفر، {FS[code] && FS[code].reason ? FS[code].reason : 'مفيش بيانات منظمة للسهم ده'}.</p>}
-    <p className="fvh-n">{anv ? 'مستهدف الجهات الخارجية: ' + f2(anv.value) + (anv.as_of_ar ? ' (' + anv.as_of_ar + ')' : '') : 'مستهدف الجهات الخارجية: غير متوفر، مفيش مستهدف منشور من جهة خارجية.'}</p>
+    </div> : <p className="fvh-n">سيناريوهات مرجع التحقق: لسه مش موجود، {FS[code] && FS[code].reason ? FS[code].reason : 'مفيش بيانات منظمة للسهم ده'}.</p>}
+    <p className="fvh-n">{anv ? 'مستهدف الجهات الخارجية: ' + f2(anv.value) + (anv.as_of_ar ? ' (' + anv.as_of_ar + ')' : '') : 'مستهدف الجهات الخارجية: لسه مش موجود، مفيش مستهدف منشور من جهة خارجية.'}</p>
     {fs ? <div className="fvh-as fva">
       {AS.map(([k, l, m]) => num(A[k]) ? <span key={k} className="fva-c"><i>{l}</i><b dir="ltr">{A[k]}%</b><small>{m}</small></span>
-        : <span key={k} className="fva-c na"><i>{l}</i><b>غير متوفر</b><small>{why}</small></span>)}
-    </div> : <p className="fvh-n">افتراضات مرجع التحقق (نمو الأرباح، العائد المطلوب، النمو الدائم، هامش الربح): غير متوفر، {why}.</p>}
+        : <span key={k} className="fva-c na"><i>{l}</i><b>لسه مش موجود</b><small>{why}</small></span>)}
+    </div> : <p className="fvh-n">افتراضات مرجع التحقق (نمو الأرباح، العائد المطلوب، النمو الدائم، هامش الربح): لسه مش موجود، {why}.</p>}
     {ms.length ? <p className="fvh-n">طرق مرجع التحقق (كل طريقة لوحدها، الخط الأبيض = السعر):</p> : null}
     {ms.length ? <div className="fvm" dir="ltr">{ms.map((m: any, i: number) => <div key={i} className="fvm-r"><span>{m.name_ar}{m.flt ? <em className="fvm-f">فلتر/حد</em> : null}{m.tip ? <small>{m.tip}</small> : null}</span><div className="fvm-t"><i style={{ width: Math.max(2, (m.value / mmax) * 100) + '%' }} /><u style={{ left: (price / mmax) * 100 + '%' }} /></div><b>{f2(m.value)}</b></div>)}</div> : null}
     <p className="fvh-n">حدود الحساب: افتراضات مش توقعات، ومصدر السعر واحد ومتأخر.</p>
