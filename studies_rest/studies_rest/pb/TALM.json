@@ -1,81 +1,72 @@
 {
- "code": "TALM",
- "name_ar": "تعليم لخدمات الإدارة",
- "tier": 2,
- "confidence_ar": "ثقة منخفضة جدا: P/B بس، 7 شركات من قطاع أوسع مش نفس النشاط، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 19.95,
- "price_date": "2026-11-26",
- "own_bvps": 3.0698,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 6.5,
- "peer_level": "sector",
- "peer_group_feed_label": "Consumer Services",
- "n_peers": 7,
- "peers": [
-  {
-   "code": "ELWA",
-   "name_ar": null,
-   "pb": 0.653371633075909,
-   "price": 1.11
+  "code": "TALM",
+  "name_ar": "تعليم لخدمات الإدارة",
+  "price": 19.95,
+  "status": "range",
+  "basis": "مكرر الربحية من 8.9 لـ 20 على ربح السهم 0.6748 جنيه",
+  "range": {
+    "low": 6.01,
+    "base": 9.24,
+    "high": 13.5
   },
-  {
-   "code": "MPRC",
-   "name_ar": "مدينة الانتاج الاعلامى",
-   "pb": 1.6874661851726378,
-   "price": 36.71
+  "width_pct": 124.6,
+  "width_definition": "high/low - 1",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 47.8,
+  "below_range_flag": false,
+  "below_range_pct": null,
+  "headline_ar": "السعر 19.95 فوق النطاق التقريبي (6.01 إلى 13.5) بحوالي 47.8%.",
+  "multiples": {
+    "low": 8.9,
+    "base": 13.7,
+    "high": 20.0,
+    "labels": "مكرر الربحية: 8.9 (الربع الأول) و13.7 (الوسيط، وهو الرقم الأوسط في النطاق) و20 (الربع الأعلى) مرة"
   },
-  {
-   "code": "MHOT",
-   "name_ar": null,
-   "pb": 3.4971631564658403,
-   "price": 15.2
+  "peers": [],
+  "peer_stats": {
+    "n": 0,
+    "mode": "default",
+    "quartiles": "interpolated (linear, position p x (n-1)); even-n median is the average of the two middle values",
+    "q1": null,
+    "median": null,
+    "q3": null
   },
-  {
-   "code": "SDTI",
-   "name_ar": "شارم دريمز",
-   "pb": 8.731937414191682,
-   "price": 84.08
+  "method_ar": "الطريقة: مفيش شركة قريبة منها بمكرر ينفع، فبنستخدم مضاعفات المرجع بتاعنا 8.9 (الربع الأول) و13.7 (الوسيط، وهو الرقم الأوسط في النطاق) و20 (الربع الأعلى) مرة على ربح السهم 0.6748 جنيه (سنة مالية كاملة (سبتمبر 2025 - أغسطس 2026)). مفيش شركة تعليم مقارنة بمكرر ربح.",
+  "confidence_ar": "ثقة ضعيفة جدا: مفيش شركة تعليم مقارنة بمكرر ربح، والشركة بتنمو بسرعة فالمقارنة العامة مش عادلة.",
+  "confidence_level": "very_weak_to_weak",
+  "eps": {
+    "main": 0.6748,
+    "basis": "ربح السنة المنتهية 31 أغسطس 2026: 559.7 مليون ناقص حصة العاملين والمجلس 64.41 = 495.3 مليون على 734.037 مليون سهم = 0.6748 جنيه",
+    "shares": 734037000,
+    "shares_status": "734.037 مليون سهم من المصدر المتأخر.",
+    "attributable_status": "الربح بعد حصة العاملين والمجلس، من القوائم المجمعة."
   },
-  {
-   "code": "CIRA",
-   "name_ar": null,
-   "pb": 8.73365516950325,
-   "price": 37.25
-  },
-  {
-   "code": "MMAT",
-   "name_ar": null,
-   "pb": 9.647097625329815,
-   "price": 4.68
-  },
-  {
-   "code": "CAED",
-   "name_ar": null,
-   "pb": 11.263243110063003,
-   "price": 99.2
-  }
- ],
- "multiples": {
-  "low": 2.592,
-  "median": 8.732,
-  "high": 9.19,
-  "min": 0.653371633075909,
-  "max": 11.263243110063003
- },
- "range": {
-  "low": 7.958,
-  "base": 26.805,
-  "high": 28.213
- },
- "price_marker": "inside",
- "review_flags": [
-  "peer P/B spread very wide (min 0.65, max 11.26, median 8.73)",
-  "feed drift: peer P/B changed vs 12:21 file: MHOT"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B5"
+  "lines_ar": [
+    "النشاط: تعليم خاص. مفيش شركة تعليم مقارنة بمكرر ربح، فالمقارنة بمجموعة التغطية.",
+    "السنة المالية المنتهية 31 أغسطس 2026: مبيعات 2,510 مليون جنيه (+36%) وربح 559.7 مليون جنيه قبل حصة العاملين والمجلس.",
+    "حصة العاملين والمجلس 64.41 مليون جنيه اتخصمت من الربح، ومفيش توزيعات نقدية على المساهمين.",
+    "بعد حصة العاملين والمجلس 64.41 مليون يبقى الربح 495.3 مليون وربح السهم 0.6748 جنيه، والسعر 19.95 يعني حوالي 29.6 مرة الأرباح.",
+    "في مصدر تاني رقم 432 مليون للربح؛ مش قادرين نلاقي إيه اللي نزل بيه من 495.3 لـ 432 (ممكن حقوق أقلية)، فبنستخدم 495.3 مليون لأنه متسق مع الحصة المعلنة."
+  ],
+  "sources": [
+    {
+      "label": "تقرير مجلس الإدارة والقوائم المجمعة 31 أغسطس 2026 (تعليم)",
+      "url": "https://foudalens.com/disclosures/TALM.CA/board_agm/2026-11-01_296838_2.pdf",
+      "date": "2026-11-01"
+    },
+    {
+      "label": "سعر الإقفال 26 نوفمبر 2026 (مصدر واحد متأخر)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "الشركة بتنمو بسرعة والمقارنة العامة مش عادلة، النطاق واسع",
+    "في مصدر تاني رقم ربح 432 مليون، مش موضح إيه اللي نزل بيه من 495.3، ومحتاج تأكيد"
+  ],
+  "tier": 3,
+  "review_status": "PASS (market reviewer 07:21)",
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26"
 }
