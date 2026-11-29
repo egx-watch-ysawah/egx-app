@@ -7,7 +7,7 @@ const nn = (v: any) => typeof v === 'number' && isFinite(v);
 const M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const arD = (iso: string) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? Number(m[3]) + ' ' + M[Number(m[2]) - 1] + ' ' + m[1] : String(iso || ''); };
 const L = (v: any) => <bdi dir="ltr">{v}</bdi>;
-const pc = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
+const pc = (v: number) => (v > 0 ? '+' : v < 0 ? 'ناقص ' : '') + Math.abs(v).toFixed(1) + '%';
 const NAMES: Record<string, string> = { A: 'قيمة التداول (أ)', B: 'الإقفال في الثلث الأعلى (ب)', C: 'الحجم الصاعد (ج)' };
 const cache: Record<string, Promise<any>> = {};
 export const loadCombo = (k: string): Promise<any> => cache[k] || (cache[k] = hasFile('combo', k).then(h => (h ? fetch('flow_combo_' + k + '.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null) : null)).then((j: any) => { const ok = j && j.symbol === k && j.today && j.combos && j.history ? j : null; if (!ok) delete cache[k]; return ok; }));
