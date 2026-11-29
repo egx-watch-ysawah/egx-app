@@ -91,7 +91,7 @@ function IndexSummary({ which }: { which: 'egx30' | 'egx70' }) {
   }, []);
   if (which !== 'egx30') return null;
   const x = j && j.indices && j.indices[which];
-  if (!x || !Number.isFinite(x.close) || !Number.isFinite(x.chg)) return <section className="hb ixs"><div className="hb-top"><small>{which === 'egx30' ? 'EGX 30' : 'EGX 70'}</small><p className="eg-note">مستوى المؤشر مش متاح دلوقتي.</p></div></section>;
+  if (!x || !Number.isFinite(x.close) || !Number.isFinite(x.chg)) return <section className="hb ixs"><div className="hb-top"><small>{which === 'egx30' ? 'EGX 30' : 'EGX 70'}</small><p className="eg-note">مستوى المؤشر مش جاهز دلوقتي.</p></div></section>;
   const up = x.chg >= 0, cls = up ? 'hb-up' : 'hb-down';
   // Market closed: the card shows the last session's close, so the wording must not say "today" or "delayed".
   const closed = !inSessionNow();
