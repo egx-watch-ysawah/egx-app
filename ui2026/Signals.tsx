@@ -10,7 +10,7 @@ import { xSig } from './Explain';
 const MIN_N = 20; // proposed minimum sample for a colored result (product agent to confirm)
 const NAMES = ['trend', 'mid', 'macd', 'rsi', 'vol'] as const;
 const LBL: Record<string, string> = { trend: 'فوق 200', mid: 'فوق 50', macd: 'ماكد', rsi: 'RSI', vol: 'حجم' };
-const sg = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
+const sg = (v: number) => (v > 0 ? '+' : v < 0 ? 'ناقص ' : '') + Math.abs(v).toFixed(1) + '%';
 const cls = (v: number) => (v > 0 ? 'up' : v < 0 ? 'dn' : 'gr');
 const to = (code: string) => (KEYS.includes(code) ? '/' + code.toLowerCase() : '/s/' + code);
 
