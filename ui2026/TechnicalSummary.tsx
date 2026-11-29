@@ -11,7 +11,7 @@ function AvgBar({ name, avg, price }: { name: string; avg: number | null; price:
   if (!ok(avg)) return <div className="ts-a"><span>{name}</span><em className="ls-b gr ts-na">لسه ما اتحسبش: التاريخ أقل من المدة</em></div>;
   const d = (price / avg - 1) * 100, c = d >= 0 ? UP : DN, pos = 50 + Math.max(-20, Math.min(20, d)) * 2.5;
   return <div className="ts-a"><span>{name}</span><bdi className="ts-n" dir="ltr">{f(avg)}</bdi>
-    <b className="ts-n" style={{ color: c }} dir="ltr">{d >= 0 ? '+' : '−'}{Math.abs(d).toFixed(1)}%</b>
+    <b className="ts-n" style={{ color: c }} dir="ltr">{d >= 0 ? '+' : 'ناقص '}{Math.abs(d).toFixed(1)}%</b>
     <div className="ts-bar" dir="ltr"><i /><u style={{ left: pos + '%', background: c }} /></div><small>{d >= 0 ? 'السعر فوق المتوسط' : 'السعر تحت المتوسط'}</small></div>;
 }
 export function TechnicalSummary({ s }: { s: any }) {
