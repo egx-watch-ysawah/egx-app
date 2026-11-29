@@ -58,7 +58,7 @@ export function ResultCard() {
   const none = d.events_today === 0;
     return <section style={card} aria-label="نتيجتنا">{head}
     <p style={{ fontSize: 13, color: '#b4bac4', lineHeight: 1.7, margin: '0 0 10px' }}>من {t(mat)} {sig(mat)} اتقيّمت، {t(hits)} طلعت صح، يعني تقريبًا <bdi dir="ltr">{pct}%</bdi>.{none ? ' مفيش إشارات اتسجّلت في آخر جلسة.' : ''}</p>
-    <div style={{ display: 'flex', gap: 8 }}><div style={box}><b style={{ ...big, color: '#25b896' }}>{t(hits)}</b><span style={sm}>{sig(hits)} صح</span></div><div style={box}><b style={{ ...big, color: '#de575b' }}>{t(mat - hits)}</b><span style={sm}>{sig(mat - hits)} غلط</span></div><div style={box}><b style={big}>{none ? '—' : t(d.events_today)}</b><span style={sm}>{none ? 'إشارات آخر جلسة' : sig(d.events_today) + ' آخر جلسة'}</span></div></div>
+    <div style={{ display: 'flex', gap: 8 }}><div style={box}><b style={{ ...big, color: '#25b896' }}>{t(hits)}</b><span style={sm}>{sig(hits)} صح</span></div><div style={box}><b style={{ ...big, color: '#de575b' }}>{t(mat - hits)}</b><span style={sm}>{sig(mat - hits)} غلط</span></div><div style={box}><b style={big}>{none ? '-' : t(d.events_today)}</b><span style={sm}>{none ? 'إشارات آخر جلسة' : sig(d.events_today) + ' آخر جلسة'}</span></div></div>
     <div style={{ height: 8, background: '#1e252f', borderRadius: 4, margin: '10px 0 4px', overflow: 'hidden' }}><i style={{ display: 'block', height: '100%', width: pct + '%', background: '#25b896' }} /></div>
     <div style={sm}>النسبة بتتغير مع كل إشارة جديدة.</div>
     {foot}</section>;
