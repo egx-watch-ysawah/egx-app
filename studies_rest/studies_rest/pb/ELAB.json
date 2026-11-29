@@ -1,30 +1,88 @@
 {
- "code": "ELAB",
- "name_ar": "المصرية لإنتاج الألكيل بنزين الخطي - إيلاب",
- "app_batch": "B4",
- "as_of": "2026-11-26",
- "review_flags": [
-  "USD line, no reliable USD peer group",
-  "feed 52-week low = high = last price: no trading range",
-  "Arab Finance profile: ISIN EGS3E1Z2C016, market NOPL, sector Energy & Support Services, profile last updated 28/06/2026. The profile does not say why there is no trading.",
-  "status from stock_status.json v17 (not_trading_yet): https://mondovisione.com/media-and-resources/news/egx-rings-the-bell-for-the-temporary-listing-of-4-state-owned-companieo-2026630/"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "USD",
- "price": 0.1,
- "method": "none",
- "confidence": "none",
- "confidence_ar": "ثقة منعدمة: مفيش تداول في بياناتنا ومفيش نطاق سعري. مقيد مؤقتا في البورصة ولسه ماتداولش، والسعر الظاهر 0.1 دولار هو القيمة الاسمية للسهم مش سعر تداول (آخر معلومة عندنا: 15 نوفمبر 2026).",
- "rung": null,
- "range": null,
- "profile": {
-  "isin": "EGS3E1Z2C016",
-  "market": "NOPL",
-  "sector": "Energy & Support Services",
-  "price_shown": null,
-  "last_updated": "28/06/2026",
-  "source": "arabfinance.com/en/home/companyprofile/elab (fetched 28 Nov 2026)"
- },
- "status_kind": "confirmed_temporary_listing",
- "status_source": "https://mondovisione.com/media-and-resources/news/egx-rings-the-bell-for-the-temporary-listing-of-4-state-owned-companieo-2026630/"
+  "code": "ELAB",
+  "name_ar": "المصرية لإنتاج الألكيل بنزين الخطي - إيلاب",
+  "status": "range",
+  "price": 0.1,
+  "basis": "نقطة مسجلة بس: مفيش قوائم منشورة وصلنا لها — السعر المعروض هو القيمة الاسمية 0.10 دولار (لسه مفيش تداول)",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 0.1,
+    "base": 0.1,
+    "high": 0.1,
+    "currency": "USD",
+    "peer_set": null,
+    "status": "flat_no_computable_range"
+  },
+  "width_pct": 0.0,
+  "width_definition": "high/low - 1",
+  "price_marker": "none",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "eps": null,
+  "multiples": null,
+  "peers": [
+    {
+      "code": "SKPC",
+      "multiple": 18.9,
+      "kind": "P/E"
+    },
+    {
+      "code": "ABUK",
+      "multiple": 11.23,
+      "kind": "P/E"
+    },
+    {
+      "code": "MFPC",
+      "multiple": 6.86,
+      "kind": "P/E"
+    }
+  ],
+  "peer_stats": {
+    "n": 3,
+    "min": null,
+    "q1": null,
+    "median": null,
+    "q3": null,
+    "max": null,
+    "iqr": null,
+    "quartile_method": "interpolated",
+    "note_ar": "مضاعفات شركات كيماويات وبترول مقارنة (6.86–18.9) معروضة للسياق فقط وما اتطبقتش لغياب أرباح ELAB وقيمتها الدفترية المعلنة"
+  },
+  "headline_ar": "ELAB: السعر المعروض 0.10 دولار؛ لا يوجد نطاق محسوب — الناقص: صافي ربح 2025 وحقوق الملكية من القوائم",
+  "method_ar": "السهم مدرج مؤقتًا ومفيش قوائم منشورة وصلنا لها تسمح بمضاعف. القاعدة: لا أرقام مصطنعة؛ بنعرض النقطة المسجلة بس، وتُحدد البيانات الناقصة بدلها. أوجه النقص: صافي ربح سنة 2025؛ حقوق الملكية في آخر قائمة.",
+  "lines_ar": [
+    "السهم مدرج مؤقتًا بالقيمة الاسمية (0.10 دولار) ومش متداول فعليًا؛ لسه ما اتداولش.",
+    "إخطار لجنة القيد (28 يونيه 2026): 2,100,250,000 سهم بقيمة اسمية 0.10 دولار = رأس مال 210,025,000 دولار.",
+    "لا أرباح معلنة: الجمعية العامة لسنة 2025 (مارس 2026) ركزت على إنتاج قياسي 141 ألف طن LAB بدون رقم ربح منشور.",
+    "الناقص: صافي ربح 2025 وحقوق الملكية من القوائم؛ القراءة تحتاج قائمة المركز المالي وقائمة الدخل."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدًا: بطاقة توثيق فقط بدون مضاعف محسوب بسبب نقص القوائم المنشورة",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "جمعية 2025 والإنتاج القياسي (الوطن)",
+      "url": "https://elwatannews.com/8241992",
+      "date": "2026-03-09"
+    },
+    {
+      "label": "القيد المؤقت (مباشر)",
+      "url": "https://www.mubasher.info/news/4633067/",
+      "date": "2026-06-28"
+    },
+    {
+      "label": "إخطار القيد المؤقت: الأسهم ورأس المال (البورصة)",
+      "url": "https://beta.egx.com.eg/en/news/290517",
+      "date": "2026-06-28"
+    }
+  ],
+  "open_caveats": [
+    "صافي ربح 2025 وحقوق الملكية مش منشورين في مصادرنا",
+    "مفيش قوائم مالية أولية منشورة — الأرقام الرأسمالية من إخطارات لجنة القيد"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "basis_ar": "بدون نتائج منشورة تكفي لحساب مضاعف: البطاقة تعرض نقطة واحدة هي القيمة الاسمية للسهم (لا تداول بعد)، نقطة مسجلة بس، حتى تُقرأ القوائم",
+  "sensitivity": null
 }
