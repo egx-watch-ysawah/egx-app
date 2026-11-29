@@ -463,7 +463,7 @@ function TrendVerdict({ s }: { s: any }) {
   const dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s.date || ''));
   const day = dm ? Number(dm[3]) + ' ' + MON[Number(dm[2]) - 1] : String(s.date || '');
   const side = (x: number) => P0 < x ? 'تحت' : 'فوق';
-  const line = 'السعر ' + f(P0) + ' ' + side(s50) + ' متوسط 50 جلسة (' + f(s50) + ')' + (s200 != null ? ' و' + side(s200) + ' متوسط 200 جلسة (' + f(s200) + ')' : '') + '. إقفال ' + day + '.';
+  const line = 'الإقفال ' + f(P0) + ' ' + side(s50) + ' متوسط 50 جلسة (' + f(s50) + ')' + (s200 != null ? ' و' + side(s200) + ' متوسط 200 جلسة (' + f(s200) + ')' : '') + '.';
   return <section className="tv tv-side tv-one" aria-label="الاتجاه القريب"><span className="tv-t">{line}</span><small className="tv-nt">وصف للي حصل لحد إقفال <bdi dir="ltr">{dmy(s.date) || s.date}</bdi>، مش توقع.</small></section>;
 }
 
