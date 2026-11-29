@@ -31,11 +31,11 @@ export function FlowSignal({ k }: { k: string }) {
   React.useEffect(() => { let on = true; loadSig().then(x => on && setSig(x)); return () => { on = false; }; }, []);
   if (st) return <><div className="sm-sec">إشارة تجميع (سعر وحجم)</div><BlockNone k={k} /></>;
   if (sig === undefined || hol === undefined) return null;
-  if (sig === null) return <><div className="sm-sec">إشارة تجميع (سعر وحجم)</div><div className="sm-card fx"><style>{FX_CSS}</style><div className="fx-na"><b>غير متوفر</b><span>ملف الإشارة اليومية مش متاح دلوقتي، فمعرضناش حاجة.</span></div></div><FlowCombo k={k} /></>;
+  if (sig === null) return <><div className="sm-sec">إشارة تجميع (سعر وحجم)</div><div className="sm-card fx"><style>{FX_CSS}</style><div className="fx-na"><b>لسه مش موجود</b><span>ملف الإشارة اليومية مش متاح دلوقتي، فمعرضناش حاجة.</span></div></div><FlowCombo k={k} /></>;
   const me = sig && sig.stocks[k]; const stale = !me || staleBySession(me.date, hol);
   const main = <><div className="sm-sec">إشارة تجميع (سعر وحجم)</div>
     <div className="sm-card fx"><style>{FX_CSS}</style>
-      {stale ? <div className="fx-na"><b>غير متوفر</b><span>{me ? 'الإشارة قديمة: آخر جلسة عندنا ' + arD(me.date) + ' وفيه جلسة أحدث' : 'الإشارة اليومية مش بتغطي السهم ده'}</span></div> : me && <>
+      {stale ? <div className="fx-na"><b>لسه مش موجود</b><span>{me ? 'الإشارة قديمة: آخر جلسة عندنا ' + arD(me.date) + ' وفيه جلسة أحدث' : 'الإشارة اليومية مش بتغطي السهم ده'}</span></div> : me && <>
         <div className={'fx-v ' + (me.fired ? 'y' : 'g')}><span className="fx-vi">{me.fired ? '▲' : '—'}</span><div><b>{me.fired ? 'فيه إشارة تجميع على السهم في آخر جلسة' : 'مفيش إشارة تجميع في آخر جلسة'}</b><small>جلسة {arD(me.date)}{me.deduped ? ' · جت بعد إشارة قريبة (أقل من 5 جلسات)، فمش بتتعد مرة تانية في الاختبار' : ''}</small><small style={{display:"block"}}>ده وصف للي حصل، مش توقع.</small></div></div>
         <div className="fx-bn"><b>تستفيد منها إزاي:</b> لو الإشارة ظهرت، افتح الشارت وراجع السهم بنفسك قبل أي قرار. مش توقع ولا توصية.</div></>}
       <FlowCombo k={k} />
