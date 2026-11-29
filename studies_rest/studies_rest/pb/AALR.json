@@ -1,24 +1,62 @@
 {
- "code": "AALR",
- "name_ar": null,
- "app_batch": "B4",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no book value and no positive P/E"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
- "price": 217.98,
- "method": "price_history_52w",
- "confidence": "low",
- "confidence_ar": "ثقة منخفضة: مفيش قيمة دفترية ولا ربحية موجبة من أي مصدر. ده أدنى وأعلى سعر في آخر 52 أسبوع بس، مش تقدير للسعر العادل.",
- "rung": 6,
- "method_ar": "مدى سعر تاريخي بس، مش تقدير للسعر العادل",
- "range": {
-  "low": 134,
-  "base": null,
-  "high": 375
- },
- "range_source": "TradingView scanner price_52_week_low/high, pulled 28 Nov 2026",
- "price_marker": "inside"
+  "code": "AALR",
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "status": "range",
+  "tier": 3,
+  "review_status": "PASS (market reviewer 03:17)",
+  "name_ar": "العامة لاستصلاح الأراضي والتنمية والتعمير",
+  "price": 217.98,
+  "currency": "EGP",
+  "basis": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 4.049 (سنة مالية كاملة منتهية 30 يونيو 2026: صافي ربح 26.347 مليون على حوالي 6.51 مليون سهم)",
+  "range": {
+    "low": 36.04,
+    "base": 55.47,
+    "high": 80.98
+  },
+  "width_pct": 124.7,
+  "width_definition": "high/low - 1",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 169.2,
+  "below_range_pct": null,
+  "eps": {
+    "main": 4.049,
+    "basis": "سنة مالية كاملة منتهية 30 يونيو 2026: صافي ربح 26.347 مليون على حوالي 6.51 مليون سهم",
+    "shares": 6510000,
+    "shares_status": "مشتقة من القيمة السوقية (1,419 مليون على 217.98)"
+  },
+  "multiples": {
+    "low": 8.9,
+    "base": 13.7,
+    "high": 20.0,
+    "labels": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة)"
+  },
+  "headline_ar": "السعر 217.98 فوق النطاق التقريبي (36.04 إلى 80.98) بحوالي 169.2%.",
+  "lines_ar": [
+    "الشركة تحولت لربح 26.35 مليون في السنة المالية المنتهية 30 يونيو 2026 مقابل خسارة 24.87 مليون في السنة اللي قبلها.",
+    "عدد الأسهم مشتق من القيمة السوقية لأننا ما لقيناش العدد من إفصاح مباشر."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: ربح صغير وعدد الأسهم مشتق، والسعر بعيد جدا عن حساب الأرباح.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "التحول للربحية (Arab Finance)",
+      "url": "https://www.arabfinance.com/ar/news/newdetails/%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9-%D9%84%D8%A7%D8%B3%D8%AA%D8%B5%D9%84%D8%A7%D8%AD-%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A-%D8%AA%D8%AA%D8%AD%D9%88%D9%84-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D8%B1%D8%A8%D8%AD%D9%8A%D8%A9-%D8%A8%D9%86%D9%87%D8%A7%D9%8A%D8%A9-%D8%B3%D8%A8%D8%AA%D9%85%D8%A8%D8%B1-2026",
+      "date": "2026-11-18"
+    },
+    {
+      "label": "السعر (مسح TradingView المجاني)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "عدد الأسهم مشتق من القيمة السوقية",
+    "الربحية رجعت حديثا بعد خسارة ومش مؤكد استمرارها"
+  ],
+  "peer_stats": {
+    "quartile_method": "interpolated",
+    "set": "coverage 8.9/13.7/20.0"
+  }
 }
