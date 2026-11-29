@@ -13,6 +13,7 @@ import { useLivePrices, wildRow, ageMin } from './livepx';
 import { getLc } from './ui2026/HomePanel';
 import { Link, useParams } from './shim';
 import { StockChart } from './Chart';
+import { usePrelim, IdxBlockedNote } from './prelim';
 import { rows as mkRows, resample, RANGES, TF_AR, TF } from './indic';
 import { NoteCard, SourcesBar } from './srcs';
 import { ScenarioBlock, TeamBlock, StudyMeta, Glossary, stampNote } from './scen';
@@ -226,6 +227,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
     <p className="eg-note ix-lg"><b>الحجم:</b> عدد الأسهم اللي اتداولت. <b>القيمة:</b> فلوس التداول بالمليون جنيه.</p>
     <p className="chp-x">{xHome.value} {xList.score}</p>
     {inSessionNow() && rows.length > 0 ? (() => { const wl = (r: any) => !!(r.over || wildRow(lpf, r.code, r.chg)); const n = rows.filter((r: any) => r.live && !wl(r)).length; const o = rows.filter(wl).length; const dtI = LD; const dt = dtI.slice(5).split('-').reverse().join('/'); const c = rows.filter((r: any) => !r.live && !wl(r) && !!dtI && r.date === dtI).length; const z = rows.length - n - o - c; return n === 0 ? <p className="eg-note" style={{ margin: '4px 0' }}>مفيش أسعار لحظية دلوقتي، والأسعار {d.nLive ? 'لآخر جلسة من غير نسبة' : 'والنسب لآخر جلسة'}{o > 0 ? '، و' + o + ' سهم مفيش سعر ليهم' : ''}.</p> : n < rows.length ? <p className="eg-note" style={{ margin: '4px 0' }}>{n} من {rows.length} سهم عليهم {marketOpenNow() ? 'سعر لحظي دلوقتي' : 'آخر لقطة سعر (السوق قفل)'}{c > 0 ? '، و' + c + ' سهم بسعر إقفال' + (dt ? ' ' + dt : '') + ' من غير نسبة' : ''}{z > 0 ? '، و' + z + ' سهم ' + (dt ? 'تاريخ إقفالهم مختلف عن ' + dt + ' أو ناقص' : 'من غير نسبة') : ''}{o > 0 ? '، و' + o + ' سهم مفيش سعر ليهم' : ''}.</p> : null; })() : null}{!inSessionNow() && rows.length > 0 && !nq ? (() => { const wl = (r: any) => !!(r.over || wildRow(lpf, r.code, r.chg)); const cd = dmC(LD); const nA = rows.filter((r: any) => r.live && showPct(r) !== null).length; const nB = rows.filter((r: any) => !r.live && showPct(r) !== null).length; const nO = rows.filter(wl).length; const nC1 = rows.filter((r: any) => !wl(r) && showPct(r) === null && r.date === LD).length; const nC2 = rows.length - nA - nB - nO - nC1; return <p className="eg-note" style={{ margin: '4px 0' }}>{nA > 0 ? nA + ' من ' + rows.length + ' سهم عليهم سعر لقطة ' + snapD + ' الساعة ' + hmC(d.asof) + ' وتغيّر من إقفال ' + cd : nB + ' من ' + rows.length + ' سهم عليهم سعر وتغيّر إقفال ' + cd}{nA > 0 && nC1 > 0 ? '، و' + nC1 + ' سهم بسعر إقفال ' + cd + ' من غير نسبة' : !nA && nC1 > 0 ? '، و' + nC1 + ' سهم بسعر من غير نسبة' : ''}{nC2 > 0 ? '، و' + nC2 + ' سهم بسعر من غير نسبة' : ''}{nO > 0 ? '، و' + nO + ' سهم مفيش سعر ليهم' : ''}.</p>; })() : null}
+    <IdxBlockedNote />
     <ListHead mid="آخر 30 جلسة" />
     {nq && rows.length === 0 && <p className="eg-note">مفيش سهم بالاسم ده في EGX 30 أو EGX 70.</p>}
     {rows.map((r: any) => {
@@ -317,6 +319,7 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const [t, setT] = useState({ sma: true, vol: false, rsi: false, macd: false, plan: false, bb: false });
   const trows = React.useMemo(() => s && !s.nohist ? mkRows(resample(s.bars, tf)) : [], [s, tf]);
   const row = ix && ix.rows.find((r: any) => r.code === code);
+  const prelim = usePrelim(code, s && Array.isArray(s.bars) && s.bars.length ? String(s.bars[s.bars.length - 1][0]) : null, stx ? stx.status : undefined, held || !s || !!s.nohist || tf !== 'D');
   const isOther = !!cl.s || (!!err1 && !row);
   useEffect(() => { (window as any).__egxOther = isOther; window.dispatchEvent(new Event('egx-nav')); return () => { (window as any).__egxOther = false; window.dispatchEvent(new Event('egx-nav')); }; }, [isOther]);
   const back = isOther ? '/others' : row && !row.lists.includes('egx30') ? '/egx70' : '/egx30';
@@ -329,10 +332,11 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const chartNode = code === 'VLMRA' ? null : <Det title="الشارت" open>
         <div className="eg-rowlab">مدة الشمعة</div><div className="eg-chips">{(['D', 'W', 'M'] as TF[]).map(x => <button type="button" key={x} className={'eg-chip' + (tf === x ? ' on' : '')} onClick={() => { setTf(x); setN(RANGES[x][1][1]); }}>{TF_AR[x]}</button>)}</div>
         <div className="eg-rowlab">الفترة المعروضة</div><div className="eg-chips">{RANGES[tf].filter(([, b]) => b <= trows.length).concat([['المتاح كله', trows.length]] as [string, number][]).map(([a, b]) => <button type="button" key={a} className={'eg-chip eg-sm' + (n === b ? ' on' : '')} onClick={() => setN(b)}>{a}</button>)}</div>
-        <StockChart key={code + tf} rows={trows} n={n} t={t} plan={s.plan && s.plan.entry > 0 && s.plan.tv >= 1 ? s.plan : { entry: 0, stop: 0, target: 0, trail: 0 }} closeDate={s.date} tfName={{D:'يومية',W:'أسبوعية',M:'شهرية'}[tf]} rangeLabel={(RANGES[tf].find(([,b])=>b===n)||['المتاح كله'])[0]} bar={<>{s.plan && s.plan.entry > 0 && s.plan.tv >= 1 ? tg('plan', 'مستويات السيناريو') : null}{tg('sma', 'متوسطات')}{tg('vol', 'حجم')}{tg('bb', 'بولينجر')}{tg('rsi', 'RSI')}{tg('macd', 'MACD')}</>} />
+        <StockChart key={code + tf} prelim={prelim} rows={trows} n={n} t={t} plan={s.plan && s.plan.entry > 0 && s.plan.tv >= 1 ? s.plan : { entry: 0, stop: 0, target: 0, trail: 0 }} closeDate={s.date} tfName={{D:'يومية',W:'أسبوعية',M:'شهرية'}[tf]} rangeLabel={(RANGES[tf].find(([,b])=>b===n)||['المتاح كله'])[0]} bar={<>{s.plan && s.plan.entry > 0 && s.plan.tv >= 1 ? tg('plan', 'مستويات السيناريو') : null}{tg('sma', 'متوسطات')}{tg('vol', 'حجم')}{tg('bb', 'بولينجر')}{tg('rsi', 'RSI')}{tg('macd', 'MACD')}</>} />
       </Det>;
   return <div className="eg-pad">
     <Link className="eg-back" to={back}>← {back === '/others' ? 'باقي الأسهم' : back === '/egx70' ? 'EGX 70' : 'EGX 30'}</Link>
+    {isOther ? null : <IdxBlockedNote />}
     <div className="eg-in">
       <h2 className="eg-h ix-top">{unr && unr.name_ar ? unr.name_ar : NEW(code) && pgT && pgT.title_ar_short ? pgT.title_ar_short : s.name} {/^EGS/.test(code) ? null : <span dir="ltr">({code})</span>}</h2><LivePrice k={code}/><TopWarn k={code}/><StatusBanner k={code} />{unr ? <UnNote r={unr} /> : null}
       <p className="eg-note">{stx ? null : <>إقفال <bdi>{((d:string)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?(+m[3])+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+m[2]-1]+' '+m[1]:String(d||'')})(s.date)}</bdi> {s.nohist ? null : <>· <L>{s.historyCount}</L> جلسة{code === 'MTIE' && PVN() ? ' (آخر 3 سنين)' : ''}</>}</>} <span style={{ whiteSpace: 'nowrap' }}>من <a href={s.source} target="_blank" rel="noreferrer"><bdi>{s.sourceName}</bdi></a> · تحليل آلي</span></p>
