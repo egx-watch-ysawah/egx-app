@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { baseCloseDate } from './feed';
 // Same engine as egx.py + mkindex.py (RSI, MACD, SMA50/200, ATR, votes, scenario levels), run in the browser on Starta daily history
 // for stocks that have no prebuilt idx/<CODE>.json. Nothing here is a new rule.
 const r = (x: number, n: number) => { const p = Math.pow(10, n); return Math.round((x + Number.EPSILON * Math.sign(x)) * p) / p; };
@@ -13,10 +14,10 @@ const mean = (a: number[]) => a.reduce((p, c) => p + c, 0) / a.length;
 const med = (a: number[]) => { const s = a.slice().sort((p, q) => p - q); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
 export type Built = { s: any } | { fail: string };
-export function buildStock(code: string, name: string, raw: any[], quote?: any): Built {
+export function buildStock(code: string, name: string, raw: any[], quote?: any, maxDate?: string): Built {
   const now = new Date(); const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now).map(x => [x.type, x.value]));
   const today = p.year + '-' + p.month + '-' + p.day; const done = +p.hour >= 15;
-  let rows = raw.filter(x => x && x.date && (x.date < today || (done && x.date === today)))
+  let rows = raw.filter(x => x && x.date && (x.date < today || (done && x.date === today)) && (!maxDate || x.date <= maxDate))
     .map(x => [x.date, +x.open, +x.high, +x.low, +x.close, +x.volume] as [string, number, number, number, number, number])
     .filter(([, o, h, l, c, v]) => l > 0 && l <= Math.min(o, c) && Math.max(o, c) <= h && v >= 0);
   rows.sort((a, b) => a[0] < b[0] ? -1 : 1);
@@ -77,7 +78,10 @@ export function useClientStock(code: string, enabled: boolean) {
         const row: StartaFull | null = Array.isArray(all) ? all.find((x: any) => x.symbol === (FEEDSYM[code] || code)) || null : null;
         if (!row) { on && setSt({ done: true, fail: 'السهم ده مش موجود في مصدر الأسعار الحي دلوقتي.', row: null }); return; }
         const raw = await fetch(HIST + (FEEDSYM[code] || code), { cache: 'no-store' }).then(x => { if (!x.ok) throw 0; return x.json(); });
-        const b = buildStock(code, row.name_ar || row.name_en, raw, row);
+        // The page shows the same base as every list: bars up to the lists' close date (idx/index.json), never a newer same-day bar from the history feed. The live price and its stamp are shown by the live block.
+        const ixj: any = await fetch('idx/index.json', { cache: 'no-store' }).then(x => (x.ok ? x.json() : null)).catch(() => null);
+        const maxD = ixj && Array.isArray(ixj.rows) ? baseCloseDate(ixj.rows.filter((q: any) => q && q.code !== 'VLMR').map((q: any) => q.date)) || undefined : undefined;
+        const b = buildStock(code, row.name_ar || row.name_en, raw, row, maxD);
         on && setSt('s' in b ? { done: true, s: b.s, row } : { done: true, fail: b.fail, row });
       } catch { on && setSt({ done: true, fail: 'مقدرتش أحمّل التاريخ من المصدر دلوقتي.', row: null }); }
     })();
