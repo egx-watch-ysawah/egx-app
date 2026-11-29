@@ -1,0 +1,54 @@
+import React from 'react';
+import { DATA } from '../data';
+import { useStarta, inSessionNow } from '../feed';
+import { useLivePrices, liveRow, HOLD_OLD_CLOSE, STALE_MIN, FILE_STALE_MIN, ageMin, isLiveCode } from '../livepx';
+const hm = (iso: string) => { const d = new Date(iso); return isNaN(+d) ? '' : d.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); };
+const sg = (v: number, d: number) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toFixed(d);
+// Official close = last shipped bar, used only when its date is the newest bar date across the universe. Day change is computed from it, never from the feed's own prev.
+const lastDate = (() => { let m = ''; const st = (DATA as any).stocks || {}; for (const k of Object.keys(st)) { const b = st[k] && st[k].bars; const d = b && b.length ? String(b[b.length - 1][0]) : ''; if (d > m) m = d; } return m; })();
+export function official(k: string): number | null { const b = (DATA as any).stocks[k]?.bars; if (!b || !b.length) return null; const r = b[b.length - 1]; return String(r[0]) === lastDate && r[4] > 0 ? r[4] : null; }
+const cairoToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+// Reference close for the day change. After the nightly bar update the last bar can already be today's close; then the reference is the bar before it. Only when the feed's Cairo date is later than the last bar does the last bar serve as the reference.
+export function refClose(k: string): number | null { const b = (DATA as any).stocks[k]?.bars; if (!b || b.length < 2) return null; const r = b[b.length - 1]; if (String(r[0]) !== lastDate) return null; const x = cairoToday() > lastDate ? r : b[b.length - 2]; return x[4] > 0 ? x[4] : null; }
+export const dataIsToday = () => lastDate === cairoToday();
+export const lastBarAr = () => (lastDate ? lastDate.slice(8, 10) + '/' + lastDate.slice(5, 7) : '');
+export function refDateAr(): string { const st = (DATA as any).stocks || {}; for (const k of Object.keys(st)) { const b = st[k] && st[k].bars; if (b && b.length > 1 && String(b[b.length - 1][0]) === lastDate) { const d = String(cairoToday() > lastDate ? lastDate : b[b.length - 2][0]); return d.slice(8, 10) + '/' + d.slice(5, 7); } } return ''; }
+// Sanity guard. bad = price is more than 12% from the reference (daily limit is 10%): reject the row. noPrev = the feed's own prev differs from the reference: price only, no change.
+const warned = new Set<string>();
+export function guard(k: string, price: number, feedPrev: number | undefined, ref: number | null): 'ok' | 'bad' | 'noPrev' | 'noRef' {
+  if (!ref) { if (!warned.has(k + 'noRef')) { warned.add(k + 'noRef'); console.warn('live row unverified, no reference close', k, price); } return 'noRef'; }
+  let r: 'ok' | 'bad' | 'noPrev' | 'noRef' = 'ok';
+  if (Math.abs(price / ref - 1) > 0.12) r = 'bad';
+  else if (typeof feedPrev === 'number' && feedPrev > 0 && Math.abs(feedPrev - ref) > Math.max(0.005 * ref, 0.0015)) r = 'noPrev';
+  if (r !== 'ok' && !warned.has(k + r)) { warned.add(k + r); console.warn('live row rejected', k, r, { price, feedPrev, ref }); }
+  return r;
+}
+export type LiveQ = { price: number; ch: number | null; ab: number | null; src: string; at: string; hold: boolean; stale: boolean; oc: number | null; over?: boolean; np?: boolean };
+// Shared by the stock page block and the portfolio cards. null outside the session or with no usable row.
+export function useLiveQ(k: string): LiveQ | null {
+  const f = useStarta(); const file = useLivePrices(); const oc = refClose(k); let fprev: number | undefined;
+  if (!inSessionNow()) return null;
+  let price = 0, at = '', src = '', got = 0;
+  const row = f && f.rows[k];
+  if (row && !row.stale && row.price > 0) { price = row.price; src = row.src === 'tv' ? 'TradingView' : 'Starta Markets'; at = row.src === 'tv' ? '' : row.at; got = row.got || 0; fprev = row.prev; }
+  else { const lv = liveRow(file, k, undefined); if (lv && !lv.stale) { price = lv.r.price; src = 'TradingView'; at = file!.fetched_at_utc; fprev = lv.r.prev; } }
+  if (!(price > 0)) return null;
+  const g = guard(k, price, fprev, oc); if (g === 'noRef') return null;
+  const hold = HOLD_OLD_CLOSE.includes(k); const stale = src === 'TradingView' && !at ? (!got || Date.now() - got > STALE_MIN * 60000) : ageMin(at) > (src === 'TradingView' ? FILE_STALE_MIN : STALE_MIN);
+  return { price, ch: !hold && oc && g === 'ok' ? 100 * (price / oc - 1) : null, ab: !hold && oc && g === 'ok' ? price - oc : null, src, at, hold, stale, oc, over: g === 'bad', np: g === 'noPrev' };
+}
+export const liveDate = refDateAr();
+export function LivePrice({ k }: { k: string }) { return isLiveCode(k) ? <LivePriceBlock k={k} /> : null; }
+function LivePriceBlock({ k }: { k: string }) {
+  const q = useLiveQ(k); if (!q) return null; const { price, ch, ab, src, at, hold, stale, over, np } = q;
+  if (stale) return <section className="lp" style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}><p className="chp-x" style={{ margin: 0, color: '#b4bac4' }}>اللقطة قديمة. السعر تحت هو آخر إقفال.</p></section>;
+  if (over) return <section className="lp" style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}><p className="chp-x" style={{ margin: 0, color: '#b4bac4' }}>السعر لسه مش متأكد منه. حركة السهم النهارده عن إقفال {liveDate} أكبر من حد التداول، فمش بنعرض نسبة التغير ومش بنحسبها في المحفظة.</p></section>;
+  const up = (ch || 0) >= 0;
+  return <section className="lp" aria-label="السعر متأخر 15 دقيقة" style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}>
+    <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }} dir="ltr">
+      <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
+      {ch !== null && ab !== null ? <><span style={{ color: up ? '#25b896' : '#de575b', fontWeight: 600 }}>{up ? '▲' : '▼'} {sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, 2)}</span></> : null}
+    </div>
+    <p className="chp-x" style={{ margin: '4px 0 0', color: '#b4bac4', fontSize: 12.5 }}>{src === 'TradingView' ? 'متأخر 15 دقيقة' : 'لقطة'}{at ? <> · آخر تحديث <bdi dir="ltr">{hm(at)}</bdi></> : null} · {src}{ch === null ? (np ? ' · مصدر اللقطة بيحسب إقفال أمس بشكل مختلف عننا، فمش بنعرض نسبة التغير' : hold ? ' · التغيير هيظهر بعد مراجعة إقفال السهم' : ' · مفيش إقفال رسمي نقارن بيه') : <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{liveDate}</span></>}</p>
+  </section>;
+}
