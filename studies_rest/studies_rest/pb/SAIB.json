@@ -3,8 +3,8 @@
   "name_ar": "بنك الشركة المصرفية العربية الدولية (saib)",
   "status": "range",
   "price": 2.53,
-  "basis": "P/B (bank). BVPS $11.92 = equity $394.5m (bank's own published 9M26 results summary, citymoney24 12 Nov 2026; USD is the statement figure - the release's EGP print of ~20.5bn converts at ~52) / 33.1025m shares (feed). Peers: canonical QA bank P/B table v3, all 8 banks (SAIB not in the table), interpolated quartiles. FX 54.8223 EGP/USD (open.er-api.com, 29 Nov).",
-  "review_status": "PASS (market reviewer 03:17)",
+  "basis": "P/B (bank). BVPS $11.92 = equity $394.5m (bank's own published 9M26 results summary, citymoney24 12 Nov 2026; USD is the statement figure - the release's EGP print of ~20.5bn converts at ~52) / 33.1025m shares (market data). Peers: bank P/B comparison table, all 8 banks (SAIB not in the table), interpolated quartiles. FX 54.8223 EGP/USD (open.er-api.com, 29 Nov).",
+  "review_status": "PASS (market reviewer 05:54)",
   "range": {
     "low": 10.9,
     "base": 14.6,
@@ -20,7 +20,7 @@
   "headline_ar": "السهم عند 2.53 دولار تحت أقل نطاق محسوب (10.90 دولار) بحوالي 76.8%.",
   "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.915 لـ 1.4975 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي لـ 8 بنوك من جدول المقارنة المعتمد، والأساس هو الوسيط 1.225) على القيمة الدفترية للسهم 11.92 دولار.",
   "lines_ar": [
-    "المقارنة بـ 8 بنوك من جدول المقارنة: فيصل الإسلامي 0.68، السعودي للاستثمار 0.92، تنمية الصادرات 0.90، كريدي أجريكول 1.18، قناة السويس 1.27، أبوظبي الإسلامي 1.45، التجاري الدولي 1.64، التعمير والإسكان 2.05. أرقام فيصل وتنمية الصادرات والتعمير والإسكان معلّمة غير مؤكدة، وقناة السويس مؤكدة على 1.27.",
+    "المقارنة بـ 8 بنوك من جدول البنوك المقارنة: فيصل الإسلامي 0.68، السعودي للاستثمار 0.92، تنمية الصادرات 0.90، كريدي أجريكول 1.18، قناة السويس 1.27، أبوظبي الإسلامي 1.45، التجاري الدولي 1.64، التعمير والإسكان 2.05. أرقام فيصل وتنمية الصادرات والتعمير والإسكان معلّمة غير مؤكدة، وقناة السويس مؤكدة على 1.27.",
     "أرباح 9 شهور 2026 نزلت 57.7% لـ 10.43 مليون دولار (القوائم بالدولار). ربح آخر 12 شهر حوالي 15.4 مليون دولار (رقم مورد البيانات بالجنيه محوّل على 54.82، مش من القوائم الدولارية مباشرة)، يعني السعر حوالي 5.5 مرة الربح.",
     "القيمة الدفترية للسهم 11.92 دولار (حقوق ملكية 394.5 مليون دولار في 30 سبتمبر 2026، من نتائج أعمال البنك المنشورة في 12 نوفمبر، على 33.1 مليون سهم). بالجنيه تعادل حوالي 21.6 مليار بسعر الصرف 54.8223 بتاريخ 29 نوفمبر، والسعر حوالي 0.21 من القيمة الدفترية.",
     "الشريحة دي بالدولار وتداولها شبه معدوم (متوسط حوالي 8 أسهم في اليوم)، فالسعر ممكن يكون بعيد عن أي صفقة حقيقية."
@@ -59,16 +59,16 @@
   "price_date": "2026-11-26",
   "eps": {
     "main": 0.46,
-    "basis": "TTM profit ~$15.4m: NOT from the USD statements; it is the feed EGP figure (842.1m) converted at 54.82. The USD-statement figure is 9M26 $10.43m (Arab Finance). P/E ~5.5 on the converted TTM.",
+    "basis": "TTM profit ~$15.4m: NOT from the USD statements; it is the market-data EGP figure (842.1m) converted at 54.82. The USD-statement figure is 9M26 $10.43m (Arab Finance). P/E ~5.5 on the converted TTM.",
     "shares": 33102500,
-    "shares_status": "from feed, not confirmed from prospectus",
+    "shares_status": "from market data, not confirmed from prospectus",
     "attributable_status": "USD bank statements; minority not separated in source"
   },
   "multiples": {
     "low": 0.915,
     "base": 1.225,
     "high": 1.4975,
-    "labels": "P/B x (canonical bank table, interpolated quartiles)"
+    "labels": "P/B x (bank comparison table, interpolated quartiles)"
   },
   "peers": [
     {
@@ -76,56 +76,56 @@
       "name": "بنك فيصل الإسلامي",
       "pb": 0.68,
       "date": "2026-11-29",
-      "source": "canonical QA bank P/B table v3 (unconfirmed, flagged)"
+      "source": "bank P/B comparison table (unconfirmed, flagged)"
     },
     {
       "code": "SAUD",
       "name": "البنك السعودي للاستثمار",
       "pb": 0.92,
       "date": "2026-11-29",
-      "source": "canonical QA bank P/B table v3"
+      "source": "bank P/B comparison table"
     },
     {
       "code": "EXPA",
       "name": "البنك المصري لتنمية الصادرات",
       "pb": 0.9,
       "date": "2026-11-29",
-      "source": "canonical QA bank P/B table v3 (unconfirmed, flagged)"
+      "source": "bank P/B comparison table (unconfirmed, flagged)"
     },
     {
       "code": "CIEB",
       "name": "كريدي أجريكول مصر",
       "pb": 1.18,
       "date": "2026-11-29",
-      "source": "canonical QA bank P/B table v3"
+      "source": "bank P/B comparison table"
     },
     {
       "code": "CANA",
       "name": "بنك قناة السويس",
       "pb": 1.27,
       "date": "2026-11-29",
-      "source": "canonical QA bank P/B table v3"
+      "source": "bank P/B comparison table"
     },
     {
       "code": "ADIB",
       "name": "مصرف أبوظبي الإسلامي مصر",
       "pb": 1.45,
       "date": "2026-11-29",
-      "source": "canonical QA bank P/B table v3"
+      "source": "bank P/B comparison table"
     },
     {
       "code": "COMI",
       "name": "البنك التجاري الدولي",
       "pb": 1.64,
       "date": "2026-11-29",
-      "source": "canonical QA bank P/B table v3"
+      "source": "bank P/B comparison table"
     },
     {
       "code": "HDBK",
       "name": "بنك التعمير والإسكان",
       "pb": 2.05,
       "date": "2026-11-29",
-      "source": "canonical QA bank P/B table v3 (unconfirmed, flagged)"
+      "source": "bank P/B comparison table (unconfirmed, flagged)"
     }
   ],
   "peer_stats": {
@@ -134,7 +134,7 @@
     "median": 1.225,
     "q3": 1.4975,
     "interpolation": "linear at position p*(n-1)",
-    "note": "canonical bank P/B table; CANA 1.27, EXPA 0.90, FAIT 0.68 from cards (EXPA/FAIT share counts unconfirmed/inferred); HDBK 2.05 aggregated unconfirmed; NBKE not in table"
+    "note": "bank P/B comparison table; CANA 1.27, EXPA 0.90, FAIT 0.68 from cards (EXPA/FAIT share counts unconfirmed/inferred); HDBK 2.05 aggregated unconfirmed; NBKE not in table"
   },
   "below_range_pct": -76.8
 }
