@@ -46,6 +46,7 @@ PENDING, WORKED, FAILED = 'pending', 'worked', 'failed'
 TV_CLOSE = os.environ.get('TV_CLOSE', '1') == '1'            # design switch, NOT an approval record: after 15:20 Cairo the TradingView scan bar counts as the close until Starta's bar arrives. Set TV_CLOSE=0 to turn off
 TV_VOLUME_RULES = os.environ.get('TV_VOLUME_RULES', '1') == '1'   # volspike and the combined rule use the TradingView volume, labelled not final (vol_basis) and re-checked when Starta's bar arrives. 0 = those wait for Starta
 TV_SRC = 'TradingView scan (delayed 15 min)'
+CAIRO_TZ = ZoneInfo('Africa/Cairo')
 
 def num(x): return isinstance(x, (int, float)) and not isinstance(x, bool)
 
@@ -132,7 +133,6 @@ def main():
     cnt = collections.Counter(str(b[0]) for v in bars.values() for b in v)      # codes with a bar on each date
     alld = sorted(cnt)
     tv_old = {e['id']: e for e in (ledger.get('entries') or []) if e.get('fire_type') == 'close_tv'}   # rebuilt from scratch every run; Starta's bar always wins
-    tv_seen = ledger.get('tv_seen') or {}
     entries = {e['id']: e for e in (ledger.get('entries') or []) if e.get('fire_type') != 'close_tv'}
     if not alld: raise SystemExit('no official session found')
     done_through = ledger.get('processed_through') or max([e['fired_at'] for e in entries.values()] + [ledger.get('launched_at') or alld[-1]])   # processed_through is its own field, not the date of the last fire
@@ -175,91 +175,128 @@ def main():
     for x in entries.values():
         v = bars.get(x['code']) or []
         resolve(x, [b for b in v if str(b[0]) > x['fired_at']])
-    # 2b) TradingView close layer (TV_CLOSE): the scan bar after 15:20 Cairo counts as the close for the NEWEST session only, until Starta's bar arrives.
-    #     Never written to idx/ and never advances processed_through. Fresh TV entries are rebuilt each run (tv_old is dropped above), so Starta's bar always wins.
-    #     If the scan bar is gone before Starta arrives (new scan date, rebuilt file), the last TV version (ledger.tv_seen + tv_old) is carried until Starta's bar
-    #     for that date arrives or 4 days pass (then it is dropped and logged in ledger.tv_expired, which is not the same as withdrawn after a comparison).
+    # 2b) TradingView close chain (TV_CLOSE). Every trading day's scan bar taken after 15:20 Cairo is stored in tv_close_hist.json (one entry per session date).
+    #     The chain = consecutive sessions right after Starta's last official bar (as_of) that have a stored TV bar. A missing session ends the chain (shown as a gap, never filled).
+    #     Chained bars count as closes for signals, analysis and the UI series, with no age limit. Never written to idx/ and never advances processed_through.
+    #     When Starta's bar for a stored date arrives, that date is compared (tv_reconcile), Starta wins and the stored TV rows for it are dropped.
     pre_tv = load_json('prelim_bars.json', {}) or {}
     pbuilt_tv = str(pre_tv.get('built_at_cairo') or '')
     cand_date = str(pre_tv.get('date') or '')
+    tvh = load_json('tv_close_hist.json', {}) or {}
+    days = {d: v for d, v in (tvh.get('days') or {}).items() if isinstance(v, dict) and isinstance(v.get('rows'), dict)}   # {date: {built, rows: {code: [o,h,l,c,v,ut]}}}
+    if not os.path.exists('tv_close_hist.json'):
+        # migration, first run only: seed from the single TV close the earlier version kept (tv_close_rows.json, else ledger.tv_seen), read before this run overwrites them
+        _old = load_json('tv_close_rows.json', {}) or {}
+        _sd, _sr = str(_old.get('date') or ''), _old.get('rows')
+        if not (_sd and isinstance(_sr, dict) and _sr):
+            _sd, _sr = str((ledger.get('tv_seen') or {}).get('date') or ''), (ledger.get('tv_seen') or {}).get('rows')
+        if _sd and isinstance(_sr, dict) and _sr:
+            _rows = {}
+            for c, r in _sr.items():
+                try:
+                    b = [_sd, r['open'], r['high'], r['low'], r['close'], r['volume']]
+                    if valid_bar(b) and b[5] > 0 and num(r.get('ut')): _rows[c] = [r['open'], r['high'], r['low'], r['close'], r['volume'], r['ut']]
+                except Exception: continue
+            if _rows:
+                days[_sd] = {'built': datetime.fromtimestamp(max(r[5] for r in _rows.values()), CAIRO_TZ).isoformat(timespec='seconds'), 'rows': _rows, 'seeded_from': 'tv_close_rows.json or ledger.tv_seen (earlier version)'}
+                print('tv_close_hist.json seeded from the earlier TV close of %s (%d codes)' % (_sd, len(_rows)))
     def next_session(d):                                   # the trading day after d: not Fri/Sat, not in egx_holidays.json
         hol = holidays(); x = datetime.fromisoformat(str(d)[:10])
         for _ in range(14):
             x += timedelta(days=1)
             if x.weekday() not in (4, 5) and x.strftime('%Y-%m-%d') not in hol: return x.strftime('%Y-%m-%d')
         return None
-    # the TV bar must be for the very next session after the last Starta session (no gap), built after 15:20 that day, and not older than 4 days
-    tv_fresh = bool(TV_CLOSE and pre_tv.get('preliminary') and not as_of_cap and cand_date == next_session(as_of) and pbuilt_tv[:10] == cand_date and pbuilt_tv[11:16] >= '15:20'
-                    and (datetime.fromisoformat(n.date().isoformat()) - datetime.fromisoformat(cand_date)).days <= 4)
-    tv_rows, tv_held, tv_date, tv_carried, tv_expired = {}, [], '', False, None
-    if tv_fresh:
-        c_rows, c_ent, c_held, c_skip = {}, [], [], collections.defaultdict(dict)
+    def is_session(d):
+        try: x = datetime.fromisoformat(d)
+        except Exception: return False
+        return x.weekday() not in (4, 5) and d not in holidays()
+    # (a) store today's post-15:20 scan bar for its own session date
+    if TV_CLOSE and pre_tv.get('preliminary') and not as_of_cap and cand_date > as_of and is_session(cand_date) and pbuilt_tv[:10] == cand_date and pbuilt_tv[11:16] >= '15:20':
+        new_rows = {}
         for c, lst in (pre_tv.get('bars') or {}).items():
-            v = bars.get(c)
-            if not lst or not v: continue
+            if not lst: continue
             b = lst[-1]
-            if str(b[0]) != cand_date or b[1] is None or len(b) < 7: continue
-            if str(v[-1][0]) != as_of:
-                c_skip[c] = 'last_official_bar_is_not_the_session_before'; continue
-            if not valid_bar(b) or not b[5] > 0:
-                c_skip[c] = 'invalid_bar'; continue
-            cand = v + [[b[0], b[1], b[2], b[3], b[4], b[5]]]
-            ev, why = events_at(cand, len(cand) - 1)
-            if why and why != 'short_history':
-                c_skip[c] = why; continue                    # invalid or a move over 12%: no TV close for this stock (not in rows, not compared later)
-            prevc = v[-1][4]
-            c_rows[c] = {'code': c, 'session_date': cand_date, 'stamp_utc': datetime.fromtimestamp(b[6], timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'open': b[1], 'high': b[2], 'low': b[3], 'close': b[4],
-                         'volume': b[5], 'prev_close': prevc, 'chg_pct': round((b[4] / prevc - 1) * 100, 2), 'ut': b[6], 'counted_as_close': True, 'source': TV_SRC,
-                         'status': 'pending_starta', 'volume_basis': 'tv_not_final'}
-            for k, e in ev.items():
-                if not TV_VOLUME_RULES:
-                    if k == 'volspike':
-                        c_held.append({'code': c, 'signal': 'volspike', 'tv_vol_ratio': e['vol_ratio']}); continue
-                    if k == 'breakout60' and e['locked_combo']:
-                        c_held.append({'code': c, 'signal': 'locked_combo', 'tv_vol_ratio': e['vol_ratio']})
-                    e = dict(e, vol_ratio=None, locked_combo=False)
-                x = make_entry(c, names[c], cand_date, k, e, 'official')
-                x.update(fire_type='close_tv', source=TV_SRC, confirmed_by_starta=False, vol_basis='tv_not_final' if (TV_VOLUME_RULES and (k == 'volspike' or e['locked_combo'])) else None,
-                         label_ar='إقفال TradingView')
-                c_ent.append(x)
-        need = max(20, -(-9 * cnt.get(as_of, 0) // 10))      # same 90% rule as the official sessions, against the codes that had a bar the session before
-        if len(c_rows) >= need:
-            tv_rows, tv_held, tv_date = c_rows, c_held, cand_date
-            for x in c_ent:
-                if x['id'] not in entries: entries[x['id']] = x
-        else:
-            skipped[cand_date]['_tv_incomplete'] = '%d of %d needed' % (len(c_rows), need)
-    if not tv_rows and TV_CLOSE and not as_of_cap and tv_seen.get('date') and str(tv_seen['date']) > as_of:
-        age = (datetime.fromisoformat(n.date().isoformat()) - datetime.fromisoformat(str(tv_seen['date']))).days
-        if age <= 4 and tv_seen.get('rows'):
-            tv_rows, tv_held, tv_date, tv_carried = tv_seen['rows'], tv_seen.get('held') or [], str(tv_seen['date']), True
-            for i, x in tv_old.items():
-                if x.get('fired_at') == tv_date: entries[i] = x
-        else:
-            tv_expired = {'date': str(tv_seen['date']), 'expired_at': n.isoformat(timespec='seconds'), 'ids': sorted(tv_old), 'note': 'no Starta bar within 4 days; dropped unconfirmed, not compared'}
-    # reconcile: Starta's bar for a date we had counted from TradingView has arrived
-    recon = None
-    if tv_seen.get('date') and str(tv_seen['date']) <= as_of:
-        rd = str(tv_seen['date']); diffs = []; cmp_n = 0
-        for c, tr in (tv_seen.get('rows') or {}).items():
+            if str(b[0]) != cand_date or b[1] is None or len(b) < 7 or not valid_bar(b) or not b[5] > 0: continue
+            new_rows[c] = [b[1], b[2], b[3], b[4], b[5], b[6]]
+        if new_rows and pbuilt_tv >= str((days.get(cand_date) or {}).get('built') or ''):
+            days[cand_date] = {'built': pbuilt_tv, 'rows': new_rows}
+    # (b) Starta's bar for a stored date has arrived (date <= as_of): compare, record, drop the TV rows of that date
+    recons = []
+    for rd in sorted(d for d in days if d <= as_of):
+        diffs = []; cmp_n = 0
+        for c, r in days[rd]['rows'].items():
             ob = next((b for b in (bars.get(c) or []) if str(b[0]) == rd), None)
             if not ob: continue
             cmp_n += 1
-            if abs(ob[4] - tr['close']) > 1e-9: diffs.append({'code': c, 'tv_close': tr['close'], 'starta_close': ob[4], 'diff_pct': round((ob[4] / tr['close'] - 1) * 100, 2)})
-        kept = sorted(i for i in tv_old if i in entries and entries[i].get('fire_type') != 'close_tv')
-        withdrawn = sorted(i for i in tv_old if i not in entries)
+            if abs(ob[4] - r[3]) > 1e-9: diffs.append({'code': c, 'tv_close': r[3], 'starta_close': ob[4], 'diff_pct': round((ob[4] / r[3] - 1) * 100, 2)})
+        ids = [i for i, e in tv_old.items() if e['fired_at'] == rd]
+        kept = sorted(i for i in ids if i in entries and entries[i].get('fire_type') != 'close_tv')
+        withdrawn = sorted(i for i in ids if i not in entries)
         new = sorted(i for i, e in entries.items() if e['fired_at'] == rd and e.get('fire_type') != 'close_tv' and i not in tv_old)
-        recon = {'date': rd, 'checked_at': n.isoformat(timespec='seconds'), 'compared': cmp_n, 'closes_differ': diffs, 'signals_kept': kept, 'signals_withdrawn': withdrawn, 'signals_new_from_starta': new}
-    tv_seen_out = {'date': tv_date, 'rows': tv_rows, 'held': tv_held} if tv_rows else {}
+        recons.append({'date': rd, 'checked_at': n.isoformat(timespec='seconds'), 'compared': cmp_n, 'closes_differ': diffs, 'signals_kept': kept, 'signals_withdrawn': withdrawn, 'signals_new_from_starta': new})
+        del days[rd]
+    recon = recons[-1] if recons else None
+    # (c) the chain: sessions after as_of, one by one, while a stored bar exists and the session is complete enough
+    chain, chain_rows, chain_held, ext, tv_gap = [], {}, {}, {}, None
+    chain_ent = []
+    if TV_CLOSE and not as_of_cap:
+        alive = {c for c, v in bars.items() if v and str(v[-1][0]) == as_of}       # codes whose last official bar is as_of: only these can chain
+        prev_n = cnt.get(as_of, 0); d = next_session(as_of)
+        while d and d in days:
+            rows_d = days[d]['rows']; c_rows, c_ent, c_held, c_ext, c_alive = {}, [], [], {}, set()
+            for c in sorted(alive):
+                r = rows_d.get(c)
+                if not r:
+                    skipped[d][c] = 'tv_no_bar'; continue
+                b = [d, r[0], r[1], r[2], r[3], r[4]]
+                if not valid_bar(b) or not b[5] > 0:
+                    skipped[d][c] = 'invalid_bar'; continue
+                cand = bars[c] + ext.get(c, []) + [b]
+                ev, why = events_at(cand, len(cand) - 1)
+                if why and why != 'short_history':
+                    skipped[d][c] = why; continue                  # invalid or a move over 12%: this code leaves the chain (no hole is bridged)
+                prevc = cand[-2][4]
+                c_rows[c] = {'code': c, 'session_date': d, 'stamp_utc': datetime.fromtimestamp(r[5], timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'open': r[0], 'high': r[1], 'low': r[2], 'close': r[3],
+                             'volume': r[4], 'prev_close': prevc, 'chg_pct': round((r[3] / prevc - 1) * 100, 2), 'ut': r[5], 'counted_as_close': True, 'source': TV_SRC,
+                             'status': 'pending_starta', 'volume_basis': 'tv_not_final'}
+                c_ext[c] = [b]; c_alive.add(c)
+                for k, e in ev.items():
+                    if not TV_VOLUME_RULES:
+                        if k == 'volspike':
+                            c_held.append({'code': c, 'signal': 'volspike', 'tv_vol_ratio': e['vol_ratio']}); continue
+                        if k == 'breakout60' and e['locked_combo']:
+                            c_held.append({'code': c, 'signal': 'locked_combo', 'tv_vol_ratio': e['vol_ratio']})
+                        e = dict(e, vol_ratio=None, locked_combo=False)
+                    x = make_entry(c, names[c], d, k, e, 'official')
+                    x.update(fire_type='close_tv', source=TV_SRC, confirmed_by_starta=False, vol_basis='tv_not_final' if (TV_VOLUME_RULES and (k == 'volspike' or e['locked_combo'])) else None,
+                             label_ar='إقفال TradingView')
+                    c_ent.append(x)
+            need = max(20, -(-9 * prev_n // 10))                   # same 90% rule as the official sessions, against the codes in the session before
+            if len(c_rows) < need:
+                skipped[d]['_tv_incomplete'] = '%d of %d needed' % (len(c_rows), need)
+                tv_gap = {'date': d, 'reason': 'tv_session_incomplete', 'rows': len(c_rows), 'needed': need}; break
+            for c, bl in c_ext.items(): ext.setdefault(c, []).extend(bl)
+            chain.append(d); chain_rows[d] = c_rows; chain_held[d] = c_held; chain_ent.extend(c_ent)
+            alive = c_alive; prev_n = len(c_rows); d = next_session(d)
+        if tv_gap is None:
+            later = sorted(x for x in days if x > (chain[-1] if chain else as_of))
+            if later and d: tv_gap = {'date': d, 'reason': 'no_tv_close_stored_for_session', 'stored_after_gap': later}   # a session without a stored bar: shown as a gap, never filled
+    for x in chain_ent:
+        if x['id'] not in entries: entries[x['id']] = x
+    tv_date = chain[-1] if chain else ''
+    tv_rows = chain_rows[tv_date] if chain else {}
+    for r in tv_rows.values(): r['chain_first'] = chain[0]
+    tv_held = chain_held[tv_date] if chain else []
+    tv_series = {c: [[b[0], b[1], b[2], b[3], b[4], b[5]] for b in bl] for c, bl in ext.items()}
     en = sorted(entries.values(), key=lambda x: (x['fired_at'], x['code'], x['signal']))
     cn = collections.Counter(x['status'] for x in en)
     built = n.isoformat(timespec='seconds')
     _old_counters = dict(ledger.get('counters') or {})
     ledger.update({'updated_at': built, 'entries': en, 'counters': {'discovered_stocks': len({x['code'] for x in en}), 'worked': cn[WORKED], 'failed': cn[FAILED], 'pending': cn[PENDING], 'close_tv_pending': sum(1 for x in en if x.get('fire_type') == 'close_tv')}})
     ledger['official_through'] = as_of; ledger['processed_through'] = as_of
-    ledger['tv_seen'] = tv_seen_out
-    if tv_expired: ledger['tv_expired'] = ((ledger.get('tv_expired') or []) + [tv_expired])[-10:]
-    if recon: ledger['tv_reconcile'] = ((ledger.get('tv_reconcile') or []) + [recon])[-10:]
+    ledger.pop('tv_seen', None); ledger.pop('tv_expired', None)
+    ledger['tv_chain'] = {'dates': chain, 'gap': tv_gap}
+    if recons: ledger['tv_reconcile'] = ((ledger.get('tv_reconcile') or []) + recons)[-20:]
     _r = ledger.setdefault('rules', {}); _c = _old_counters
     if not _r.get('outcome') or (_c.get('worked', 0) + _c.get('failed', 0)) == 0:
         _r['outcome'] = 'checked at each close for up to 20 sessions after the fire, on the CLOSE only: worked = a close at or above +5% from the fire close before a close at or below -5% (for rsi30: -5% before +5%); failed = the other side first, or no close at either level in 20 sessions; pending = window still open. Wording fixed on 2026-11-29 (close-based, unrounded fire close); no entry had been resolved before that date.'
@@ -301,7 +338,8 @@ def main():
             'label_ar': None if flow_fresh else ('إشارات السيولة موقوفة: آخر بيانات %s. بتتحدث لما بيانات البورصة الرسمية توصل.' % ar_date(flow_last)) if flow_last else 'إشارات السيولة موقوفة: آخر بيانات السيولة مش معروفة. بتتحدث لما بيانات البورصة الرسمية توصل.'}
     sdate = tv_date if tv_rows else as_of
     build = {'built_at_cairo': built, 'as_of_close': as_of, 'signals_date': sdate, 'basis': 'tv_close' if tv_rows else 'official', 'official_missing': miss, 'flow': flow}
-    if tv_rows: build['tv_close'] = {'date': tv_date, 'source': TV_SRC, 'cutoff_cairo': '15:20', 'rows': len(tv_rows), 'volume_rules': TV_VOLUME_RULES, 'held_for_starta': tv_held}
+    if tv_rows: build['tv_close'] = {'date': tv_date, 'chain': chain, 'gap': tv_gap, 'source': TV_SRC, 'cutoff_cairo': '15:20', 'rows': len(tv_rows), 'volume_rules': TV_VOLUME_RULES, 'held_for_starta': tv_held}
+    elif tv_gap: build['tv_close'] = {'date': None, 'chain': [], 'gap': tv_gap}
     if held: build['held_back'] = held
     if partial_info: build['partial_sessions'] = partial_info
     pbuild = dict(build, signals_date=pdate or sdate, basis='preliminary' if pdate else build['basis'], prelim_built_at_cairo=pbuilt if fresh and not tv_rows else None)
@@ -326,10 +364,11 @@ def main():
             if o.get(k): s[k] = o[k]
         sig.append(s)
     tab.update({'generated_at': built, 'as_of_close': as_of, 'signals': sig, 'build': build})
-    tvf = {'built_at_cairo': built, 'date': tv_date if tv_rows else None, 'cutoff_cairo': '15:20', 'source': TV_SRC, 'confirmed_by_starta': False, 'volume_basis': 'tv_not_final',
-           'note': 'Close from the TradingView scan after 15:20 Cairo, counted as the close until the Starta bar for the same date arrives. Starta wins: the row disappears and tv_reconcile says what differed.',
-           'rows': tv_rows, 'held_for_starta': tv_held, 'reconcile': (ledger.get('tv_reconcile') or [None])[-1]}
-    for name, obj in (('signals_live_ledger.json', ledger), ('signals_provisional.json', prov_out), ('signals_tab.json', tab), ('tv_close_rows.json', tvf)):
+    tvf = {'built_at_cairo': built, 'date': tv_date if tv_rows else None, 'chain': chain, 'chain_first': chain[0] if chain else None, 'gap': tv_gap, 'cutoff_cairo': '15:20', 'source': TV_SRC, 'confirmed_by_starta': False, 'volume_basis': 'tv_not_final',
+           'note': 'Closes from the TradingView scan after 15:20 Cairo, one per session, chained right after the last Starta bar. Starta wins per date: its bar replaces the TradingView row and tv_reconcile says what differed. rows = the latest chained session; series = every chained bar per code to append after the Starta bars.',
+           'rows': tv_rows, 'series': tv_series, 'held_for_starta': tv_held, 'reconcile': recon or (ledger.get('tv_reconcile') or [None])[-1]}
+    for name, obj in (('signals_live_ledger.json', ledger), ('signals_provisional.json', prov_out), ('signals_tab.json', tab), ('tv_close_rows.json', tvf),
+                      ('tv_close_hist.json', {'note': 'TradingView post-15:20 scan bar per session date, kept until Starta has the date (then compared and dropped). Rows: [open, high, low, close, volume, update_time_epoch].', 'days': days})):
         write_json(os.path.join(out_dir, name), obj)
     print('as_of_close %s; ledger %d entries (%d new through %s, %d duplicate ids skipped); provisional %d (%s); flow %s; skipped %s' % (
         as_of, len(en), sum(1 for x in en if x['fired_at'] > done_through), as_of, dup, len(prov), pdate, build['flow']['status'], {d: len(v) for d, v in skipped.items()}))
