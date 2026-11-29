@@ -1,0 +1,59 @@
+import React, { useEffect, useState } from 'react';
+import { arD } from './ui2026/StockStatus';
+
+// Preliminary (unofficial) daily bar from prelim_bars.json. Display only: it never enters rows()/resample(), indicators, flow or ledgers.
+export type PrelimBar = { date: string; o: number; h: number; l: number; c: number; v: number | null; pt?: boolean; ut?: number | null };
+type PF = { preliminary: boolean; date: string; built: string; bars: Record<string, any[]> };
+let cache: { at: number; p: Promise<PF | null> } | null = null;
+const load = (): Promise<PF | null> => {
+  if (cache && Date.now() - cache.at < 60000) return cache.p;
+  const p = fetch('prelim_bars.json', { cache: 'no-store' }).then(x => (x.ok ? x.json() : null)).then((j: any) => (j && j.preliminary === true && j.bars && typeof j.bars === 'object' && typeof j.built_at_cairo === 'string' ? { preliminary: true, date: String(j.date || ''), built: String(j.built_at_cairo), bars: j.bars } : null)).catch(() => null);
+  cache = { at: Date.now(), p }; return p;
+};
+const BLOCKED = ['not_trading_yet', 'no_trades_in_data', 'temporary_listing_sme', 'halted', 'new_listing', 'feed_lag', 'dormant'];
+export function pickPrelim(f: PF | null, code: string, lastOfficial: string | null, status: string | undefined, nowMs: number = Date.now()): PrelimBar | null {
+  if (!f || f.preliminary !== true) return null;
+  if (status && BLOCKED.includes(status)) return null;
+  const today = new Date(nowMs).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+  const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(f.built); if (!m || m[1] !== today || m[2] < '15:20') return null;
+  if (String(f.date) !== today) return null;
+  const a = f.bars[code]; if (!Array.isArray(a) || !a.length) return null;
+  const r = a[a.length - 1]; if (!Array.isArray(r) || r.length < 5) return null;
+  const date = String(r[0]); const pt = r[1] == null && r[2] == null && r[3] == null; const [o, h, l, c] = pt ? [Number(r[4]), Number(r[4]), Number(r[4]), Number(r[4])] : [r[1], r[2], r[3], r[4]].map(Number);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || ![o, h, l, c].every(x => Number.isFinite(x) && x > 0) || h < Math.max(o, c, l) - 1e-9 || l > Math.min(o, c, h) + 1e-9) return null;
+  if (date !== f.date || date !== today) return null;
+  if (lastOfficial && date <= lastOfficial) return null;
+  const v = r.length > 5 && r[5] != null && Number.isFinite(Number(r[5])) && Number(r[5]) >= 0 ? Number(r[5]) : null;
+  const ut = r.length > 6 && Number.isFinite(Number(r[6])) && Number(r[6]) > 1e9 ? Number(r[6]) : null; // r[6] is the update time (epoch seconds), never volume
+  return { date, o, h, l, c, v, pt, ut };
+}
+export function usePrelim(code: string, lastOfficial: string | null, status: string | undefined, off: boolean): PrelimBar | null {
+  const [f, setF] = useState<PF | null>(null); const [, tick] = useState(0);
+  useEffect(() => { if (off) return; let on = true; load().then(x => on && setF(x)); const t = setInterval(() => { tick(n => n + 1); load().then(x => on && setF(x)); }, 120000); return () => { on = false; clearInterval(t); }; }, [off]);
+  return off ? null : pickPrelim(f, code, lastOfficial, status);
+}
+export const PRELIM_TIP = 'شمعة أولية من TradingView، بتتبدل بإقفال البورصة الرسمي';
+const hm = (ut?: number | null) => (ut ? new Date(ut * 1000).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' }) : '');
+export function PrelimNote({ p, line }: { p: PrelimBar; line?: boolean }) {
+  if (p.pt || line) return <p className="eg-note" style={{ margin: '8px 0', lineHeight: 1.9 }} data-prelim="1"><span title={PRELIM_TIP} style={{ display: 'inline-block', border: '1px dashed #a5aab2', borderRadius: 8, padding: '0 8px', marginInlineEnd: 6, color: '#e6e9ee' }}>أولي</span>{p.pt ? 'نقطة أولية' : 'خط أولي'} بتاريخ {arD(p.date)} من TradingView: إقفال أولي <bdi dir="ltr">{p.c}</bdi> جنيه{hm(p.ut) ? '، آخر تحديث للمصدر ' + hm(p.ut) : ''}. بتتبدل بإقفال البورصة الرسمي. {p.v == null ? 'الحجم مش معروف دلوقتي.' : 'الحجم أولي، ممكن يتغير.'} السعر في أول الصفحة من آخر لقطة سعر، والرقم ده إقفال أولي لنفس اليوم.</p>;
+  return <p className="eg-note" style={{ margin: '8px 0', lineHeight: 1.9 }} data-prelim="1">
+    <span title={PRELIM_TIP} style={{ display: 'inline-block', border: '1px dashed #a5aab2', borderRadius: 8, padding: '0 8px', marginInlineEnd: 6, color: '#e6e9ee' }}>أولي</span>
+    شمعة أولية بتاريخ {arD(p.date)} من TradingView، بتتبدل بإقفال البورصة الرسمي. فتح <bdi dir="ltr">{p.o}</bdi>، أعلى <bdi dir="ltr">{p.h}</bdi>، أقل <bdi dir="ltr">{p.l}</bdi>، إقفال أولي <bdi dir="ltr">{p.c}</bdi> جنيه{hm(p.ut) ? '، آخر تحديث للمصدر ' + hm(p.ut) : ''}. {p.v == null ? 'الحجم مش معروف دلوقتي.' : 'الحجم أولي، ممكن يتغير.'} السعر في أول الصفحة من آخر لقطة سعر، والرقم ده إقفال أولي لنفس اليوم.
+  </p>;
+}
+export function PrelimPoint({ code, status }: { code: string; status: string | undefined }) {
+  const p = usePrelim(code, null, status, false);
+  if (!p || p.pt !== true) return null;
+  return <div className="eg-note" style={{ margin: '8px 0' }} data-prelim-point="1"><b>نقطة أولية بتاريخ {arD(p.date)}:</b> إقفال أولي <bdi dir="ltr">{p.c}</bdi> جنيه من TradingView. مفيش تاريخ رسمي كفاية للسهم ده نعرض له شارت، والرقم بيتبدل بإقفال البورصة الرسمي. {p.v == null ? 'الحجم مش معروف دلوقتي.' : 'الحجم أولي، ممكن يتغير.'}</div>;
+}
+
+// idx/source_status.json: when the index source is blocked, idx-based lists and stock pages say so and never read as fresh.
+let ssP: Promise<any> | null = null;
+const loadSS = () => ssP || (ssP = fetch('idx/source_status.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(x => (x.ok ? x.json() : null)).catch(() => null));
+export function IdxBlockedNote() {
+  const [j, setJ] = useState<any>(null);
+  useEffect(() => { let on = true; loadSS().then(x => on && setJ(x)); return () => { on = false; }; }, []);
+  if (!j || j.status !== 'blocked') return null;
+  const d = arD(String(j.last_ok || '').slice(0, 10));
+  return <p className="eg-note" role="status" data-idx-blocked="1" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee' }}>{d ? 'بيانات المؤشرات من آخر تحديث ناجح: ' + d + '، المصدر مش بيرد' : 'بيانات المؤشرات من آخر تحديث ناجح، المصدر مش بيرد'}</p>;
+}
