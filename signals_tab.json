@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-26T14:45:00+02:00",
+ "generated_at": "2026-11-29T21:43:45+02:00",
  "as_of_close": "2026-11-26",
  "counters": {
   "discovered": 27976,
@@ -18,9 +18,10 @@
    "direction": "up",
    "price": 26.98,
    "level": 26.79,
-   "time": "2026-11-26T14:30:00+02:00",
+   "close_time": "2026-11-26T14:30:00+02:00",
    "status": "confirmed",
-   "status_ar": "مؤكدة بإقفال 26 نوفمبر",
+   "status_ar": "مؤكدة بإقفال 26 نوفمبر 2026",
+   "vol_ratio": 5.89,
    "backtest": {
     "n": 10621,
     "worked_pct": 53.2,
@@ -30,20 +31,20 @@
     "worked_base20_pct": 46.3
    },
    "news_ar": "أعلنت نتائج أعمال 18 نوفمبر",
-   "news_url": "https://www.mubasher.info/news/21588028/",
-   "vol_ratio": 5.89
+   "news_url": "https://www.mubasher.info/news/21588028/"
   },
   {
    "code": "HRHO",
    "name_ar": "مجموعة إي إف جي القابضة",
    "signal": "volspike",
-   "signal_ar": "حجم التداول 589% من متوسط 20 جلسة في يوم صاعد",
+   "signal_ar": "حجم تداول 5.9 مرة المتوسط في يوم صاعد",
    "direction": "up",
    "price": 26.98,
    "level": null,
-   "time": "2026-11-26T14:30:00+02:00",
+   "close_time": "2026-11-26T14:30:00+02:00",
    "status": "confirmed",
-   "status_ar": "مؤكدة بإقفال 26 نوفمبر",
+   "status_ar": "مؤكدة بإقفال 26 نوفمبر 2026",
+   "vol_ratio": 5.89,
    "backtest": {
     "n": 10831,
     "worked_pct": 52.4,
@@ -53,8 +54,28 @@
     "worked_base20_pct": 46.3
    },
    "news_ar": "أعلنت نتائج أعمال 18 نوفمبر",
-   "news_url": "https://www.mubasher.info/news/21588028/",
-   "vol_ratio": 5.89
+   "news_url": "https://www.mubasher.info/news/21588028/"
+  },
+  {
+   "code": "LCSW",
+   "name_ar": "ليسيكو مصر",
+   "signal": "breakout60",
+   "signal_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "direction": "up",
+   "price": 43.34,
+   "level": 41.91,
+   "close_time": "2026-11-26T14:30:00+02:00",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 26 نوفمبر 2026",
+   "vol_ratio": 2.89,
+   "backtest": {
+    "n": 10621,
+    "worked_pct": 53.2,
+    "note_ar": "حصلت قبل كده في 10,621 حالة (أول مرة بس): قفل عند 5% فوق إقفال يوم الشرارة قبل ما يقفل عند 5% تحته، في 53.2% من الحالات خلال 20 جلسة",
+    "move5_pct": 53.6,
+    "base5_pct": 45.7,
+    "worked_base20_pct": 46.3
+   }
   }
  ],
  "rsi30_label_ar": "تشبع بيع (RSI تحت 30): في الاختبار (4,841 حالة) السهم قفل 5% فوق أو تحت إقفال يوم الإشارة في أي إقفال خلال 5 جلسات في 57% من الحالات، و55% منها نزول. مش إشارة شراء.",
@@ -73,5 +94,20 @@
   "down_share_pct": 54.8,
   "base5_pct": 45.7,
   "basis_ar": "نفس الاختبار والأساس: 96 سهم، إقفال بس، كل الأيام لنفس الأسهم، على نفس شروط المولّد: بنتخطى يوم الإشارة لو الشمعة مش صالحة أو الحجم صفر أو الحركة فوق 12% عن إقفال اليوم اللي قبله. تشبع بيع: RSI نزل تحت 30 بعد ما كان 30 أو فوق."
+ },
+ "build": {
+  "built_at_cairo": "2026-11-29T21:43:45+02:00",
+  "as_of_close": "2026-11-26",
+  "signals_date": "2026-11-26",
+  "basis": "official",
+  "official_missing": [
+   "2026-11-29"
+  ],
+  "flow": {
+   "status": "paused",
+   "last_data_date": "2026-11-26",
+   "source": "Starta (institutional flow rules)",
+   "label_ar": "إشارات السيولة موقوفة: آخر بيانات 26 نوفمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
+  }
  }
 }

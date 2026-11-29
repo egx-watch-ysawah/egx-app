@@ -1,0 +1,46 @@
+{
+ "preliminary": true,
+ "build": {
+  "built_at_cairo": "2026-11-29T21:43:45+02:00",
+  "as_of_close": "2026-11-26",
+  "signals_date": "2026-11-29",
+  "basis": "preliminary",
+  "official_missing": [
+   "2026-11-29"
+  ],
+  "flow": {
+   "status": "paused",
+   "last_data_date": "2026-11-26",
+   "source": "Starta (institutional flow rules)",
+   "label_ar": "إشارات السيولة موقوفة: آخر بيانات 26 نوفمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
+  },
+  "prelim_built_at_cairo": "2026-11-29T21:43:26+02:00"
+ },
+ "note_ar": "شرارات أولية من شمعة أولية مش إقفال رسمي، واختراق 60 جلسة وتشبع البيع بس لأن حجم التداول لسه أولي. مش بتتحسب في العداد. بتتأكد أو بتتلغي لما إقفال البورصة الرسمي يوصل.",
+ "entries": [
+  {
+   "id": "AIFI-2026-11-29-breakout60",
+   "code": "AIFI",
+   "name_ar": "اطلس لاستصلاح الاراضى",
+   "signal": "breakout60",
+   "signal_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "direction": "up",
+   "fired_at": "2026-11-29",
+   "fire_type": "preliminary_candle",
+   "price": 2.61,
+   "fire_close": 2.61,
+   "level": 2.57,
+   "vol_ratio": null,
+   "locked_combo": false,
+   "status": "preliminary",
+   "sessions_elapsed": 0,
+   "target_up": 2.74,
+   "target_down": 2.479,
+   "resolved_at": null,
+   "resolved_price": null,
+   "label_ar": "أولية من شمعة أولية، بتتأكد بإقفال البورصة الرسمي"
+  }
+ ],
+ "info": {},
+ "skipped": {}
+}
