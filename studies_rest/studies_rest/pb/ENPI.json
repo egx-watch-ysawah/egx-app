@@ -1,30 +1,78 @@
 {
- "code": "ENPI",
- "name_ar": "الهندسية للصناعات البترولية والكيماوية - إنبي",
- "app_batch": "B4",
- "as_of": "2026-11-26",
- "review_flags": [
-  "USD line, no reliable USD peer group",
-  "feed 52-week low = high = last price: no trading range",
-  "Arab Finance profile: ISIN EGS39022C016, market NOPL, sector Energy & Support Services, profile last updated 30/06/2026, price shown 0. The profile does not say why there is no trading.",
-  "status from stock_status.json v17 (not_trading_yet): https://mondovisione.com/media-and-resources/news/egx-rings-the-bell-for-the-temporary-listing-of-4-state-owned-companieo-2026630/"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "USD",
- "price": 0.125,
- "method": "none",
- "confidence": "none",
- "confidence_ar": "ثقة منعدمة: مفيش تداول في بياناتنا ومفيش نطاق سعري. مقيد مؤقتا في البورصة ولسه ماتداولش، والسعر الظاهر 0.125 دولار هو القيمة الاسمية للسهم مش سعر تداول (آخر معلومة عندنا: 15 نوفمبر 2026).",
- "rung": null,
- "range": null,
- "profile": {
-  "isin": "EGS39022C016",
-  "market": "NOPL",
-  "sector": "Energy & Support Services",
-  "price_shown": "0",
-  "last_updated": "30/06/2026",
-  "source": "arabfinance.com/en/home/companyprofile/enpi (fetched 28 Nov 2026)"
- },
- "status_kind": "confirmed_temporary_listing",
- "status_source": "https://mondovisione.com/media-and-resources/news/egx-rings-the-bell-for-the-temporary-listing-of-4-state-owned-companieo-2026630/"
+  "code": "ENPI",
+  "name_ar": "الهندسية للصناعات البترولية والكيماويات - إنبي",
+  "status": "range",
+  "price": 0.125,
+  "basis": "نقطة مسجلة بس: مفيش قوائم منشورة وصلنا لها — السعر المعروض هو القيمة الاسمية 0.125 دولار (لسه مفيش تداول)",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 0.125,
+    "base": 0.125,
+    "high": 0.125,
+    "currency": "USD",
+    "peer_set": null,
+    "status": "flat_no_computable_range"
+  },
+  "width_pct": 0.0,
+  "width_definition": "high/low - 1",
+  "price_marker": "none",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "eps": null,
+  "multiples": null,
+  "peers": [
+    {
+      "code": "POTN",
+      "multiple": 8.9,
+      "kind": "P/E"
+    },
+    {
+      "code": "EXPA",
+      "multiple": 0.93,
+      "kind": "P/B"
+    }
+  ],
+  "peer_stats": {
+    "n": 2,
+    "min": null,
+    "q1": null,
+    "median": null,
+    "q3": null,
+    "max": null,
+    "iqr": null,
+    "quartile_method": "interpolated",
+    "note_ar": "مقارنات خدمات بترولية معروضة للسياق فقط وما اتطبقتش لغياب رقم الربح المعلن"
+  },
+  "headline_ar": "ENPI: السعر المعروض 0.125 دولار؛ لا يوجد نطاق محسوب — الناقص: رقم صافي ربح 2025 وحقوق الملكية",
+  "method_ar": "السهم مدرج مؤقتًا ومفيش قوائم منشورة وصلنا لها تسمح بمضاعف. القاعدة: لا أرقام مصطنعة؛ بنعرض النقطة المسجلة بس، وتُحدد البيانات الناقصة بدلها. أوجه النقص: رقم صافي ربح 2025؛ حقوق الملكية.",
+  "lines_ar": [
+    "السهم مدرج مؤقتًا بالقيمة الاسمية (0.125 دولار) ومش متداول فعليًا.",
+    "إخطار لجنة القيد: 2,856,677,704 أسهم بقيمة اسمية 0.125 دولار = رأس مال 357,084,713 دولار.",
+    "الجمعية العامة في 17 مارس 2026 أقرت نتائج 2025؛ قيمة التعاقدات 2025 بلغت 1.34 مليار دولار (97% من خارج مصر) بدون رقم ربح منشور وصلنا له.",
+    "الناقص: رقم صافي ربح 2025 وحقوق الملكية من القوائم."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدًا: بطاقة توثيق فقط بدون مضاعف محسوب بسبب نقص القوائم المنشورة",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "عقود 2025 واعتماد النتائج (بترو نيوز)",
+      "url": "https://petro-news.com/156523",
+      "date": "2026-03-17"
+    },
+    {
+      "label": "إخطار القيد المؤقت: الأسهم ورأس المال (البورصة)",
+      "url": "https://beta.egx.com.eg/en/news/290518",
+      "date": "2026-06-28"
+    }
+  ],
+  "open_caveats": [
+    "رقم صافي الربح مش معلن في مصادرنا",
+    "مفيش قوائم مالية أولية منشورة — الأرقام الرأسمالية من إخطارات لجنة القيد"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "basis_ar": "بدون نتائج منشورة تكفي لحساب مضاعف: البطاقة تعرض نقطة واحدة هي القيمة الاسمية للسهم (لا تداول بعد)، نقطة مسجلة بس، حتى تُقرأ القوائم",
+  "sensitivity": null
 }
