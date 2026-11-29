@@ -1,3 +1,4 @@
+import { RangeLine } from './RangeCard';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { DATA } from '../data';
@@ -35,8 +36,8 @@ export function FairCard({ code }: { code: string }) {
   return <Link to="/fair" className="fs-link"><span><b>تحليل الأسهم دي</b><small>إشارة التجميع ومقارنة بالشركات اللي زيها، للأسهم دي في صفحة واحدة.</small></span><em aria-hidden="true">‹</em></Link>;
 }
 // Mounted inside the stock page's الفني tab (guide.tsx) for the six: flow signal + peer comparison, each with its own plain unavailable state.
-export function FairInline({ code }: { code: string }) {
-  return <div className="sm fs-in">{FAIR6.includes(code) ? null : <p className="eg-note">المقارنة هنا بالأرقام اللي عندنا بس: لو مفيش شركات شبيهة أو مفيش ربح أو قيمة دفترية منشورة، بنكتب السبب تحتها.</p>}<FlowSignal k={code} /><Peers code={code} /></div>;
+export function FairInline({ code, now, nowDate }: { code: string; now?: number; nowDate?: string }) {
+  return <div className="sm fs-in"><RangeLine code={code} now={now} nowDate={nowDate} />{FAIR6.includes(code) ? null : <p className="eg-note">المقارنة هنا بالأرقام اللي عندنا بس: لو مفيش شركات شبهه أو مفيش ربح أو قيمة دفترية منشورة، بنكتب السبب تحتها.</p>}<FlowSignal k={code} /><Peers code={code} /></div>;
 }
 export function FairSix() {
   const h = useHeads();
