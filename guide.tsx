@@ -524,7 +524,7 @@ export function StockGuide({ s, k, r, light, fin: finNode, fair: fairNode, chart
   return <><section className="gd" aria-label="ملخص السهم">
     <style>{CSS}</style>
     <div className="gd-tabs">{!s.nohist && tb('t', 'الفني')}{tb('f', 'المالي')}{tb('v', 'تجميع ومقارنة')}{!light && !nop && tb('d', 'الخلاصة')}</div>
-    {tab === 't' ? topCard : null}
+    {tab === 't' || (s.nohist && tab === 'f') ? topCard : null}
     {!nop && tab === 't' && <TrendVerdict s={s} />}{!light && !held && tab === 'd' && !(NEW(k) && pmS && pmS.dec_ar) && <DecSum s={s} k={k} />}
     {tab === 't' && !nop ? chart : null}
     <div className="gd-body">
