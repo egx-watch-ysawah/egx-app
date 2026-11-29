@@ -23,20 +23,23 @@ export function guard(k: string, price: number, feedPrev: number | undefined, re
   if (r !== 'ok' && !warned.has(k + r)) { warned.add(k + r); console.warn('live row rejected', k, r, { price, feedPrev, ref }); }
   return r;
 }
-export type LiveQ = { price: number; ch: number | null; ab: number | null; src: string; at: string; hold: boolean; stale: boolean; oc: number | null; over?: boolean; np?: boolean; lt?: boolean };
+export type LiveQ = { ts?: string; price: number; ch: number | null; ab: number | null; src: string; at: string; hold: boolean; stale: boolean; oc: number | null; over?: boolean; np?: boolean; lt?: boolean };
 // Shared by the stock page block and the portfolio cards. null outside the session or with no usable row.
-export function useLiveQ(k: string): LiveQ | null {
-  const f = useStarta(); const file = useLivePrices(); const oc = refClose(k); let fprev: number | undefined;
+export function useLiveQ(k: string): LiveQ | null { return quoteFor(useStarta(), useLivePrices(), k); }
+// The one price rule for every screen: a fresh Starta row that has a reference close, else the file row, else nothing. Pure: callers pass the two feeds.
+export function quoteFor(f: ReturnType<typeof useStarta>, file: ReturnType<typeof useLivePrices>, k: string): LiveQ | null {
+  const oc = refClose(k); let fprev: number | undefined;
   if (!inSessionNow()) return null;
+  if (file && file.held_back && file.held_back[k]) return null; // the writer holds this code back (over the limit, no trades, not trading): no block
   let price = 0, at = '', src = '', got = 0; let noRefRow = false; let lastTr = false;
   const row = f && f.rows[k];
-  if (row && !row.stale && row.price > 0) { price = row.price; src = row.src === 'tv' ? 'TradingView' : 'Starta Markets'; at = row.src === 'tv' ? '' : row.at; got = row.got || 0; fprev = row.prev; }
+  if (row && !row.stale && row.price > 0 && oc) { price = row.price; src = row.src === 'tv' ? 'TradingView' : 'Starta Markets'; at = row.src === 'tv' ? '' : row.at; got = row.got || 0; fprev = row.prev; }
   else { const lv = liveRow(file, k, undefined); if (lv && !lv.stale) { price = lv.r.price; src = 'TradingView'; at = file!.fetched_at_utc; fprev = lv.r.prev; noRefRow = lv.r.has_ref === false; lastTr = lv.r.last_trade === true || lv.r.volume === 0; } }
   if (!(price > 0)) return null;
-  if (noRefRow) { const rc = refClose(k); if (rc && Math.abs(price / rc - 1) > 0.12) return null; return { price, ch: null, ab: null, src, at, hold: false, stale: ageMin(at) > FILE_STALE_MIN, oc: null, lt: lastTr }; } // no official close at the writer: price only
+  if (noRefRow) { const rc = refClose(k); if (rc && Math.abs(price / rc - 1) > 0.12) return null; return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: null, ab: null, src, at, hold: false, stale: ageMin(at) > FILE_STALE_MIN, oc: null, lt: lastTr }; } // no official close at the writer: price only
   const g = guard(k, price, fprev, oc); if (g === 'noRef') return null;
   const hold = HOLD_OLD_CLOSE.includes(k); const stale = src === 'TradingView' && !at ? (!got || Date.now() - got > STALE_MIN * 60000) : ageMin(at) > (src === 'TradingView' ? FILE_STALE_MIN : STALE_MIN);
-  return { price, ch: !hold && oc && g === 'ok' ? 100 * (price / oc - 1) : null, ab: !hold && oc && g === 'ok' ? price - oc : null, src, at, hold, stale, oc, over: g === 'bad', np: g === 'noPrev', lt: lastTr };
+  return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: !hold && oc && g === 'ok' ? 100 * (price / oc - 1) : null, ab: !hold && oc && g === 'ok' ? price - oc : null, src, at, hold, stale, oc, over: g === 'bad', np: g === 'noPrev', lt: lastTr };
 }
 export const liveDate = refDateAr();
 export function LivePrice({ k }: { k: string }) { return isLiveCode(k) ? <LivePriceBlock k={k} /> : null; }
