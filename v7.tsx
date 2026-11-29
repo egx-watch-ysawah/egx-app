@@ -25,7 +25,7 @@ export function V7Card({ k, fair }: { k: string; fair?: boolean }) {
       {d.period_ar && d.period_ar !== 'لسه مش موجود' ? <p className="eg-note">الفترة: {d.period_ar}</p> : null}
       {d.study_card_date_ar ? <p className="eg-note v7-s">{d.study_card_date_ar}</p> : null}
       {d.market_price ? <p className="eg-note v7-s"><b>{d.market_price.label_ar}:</b> <bdi>{d.market_price.value}</bdi> {d.market_price.unit_ar}{d.market_price.as_of_ar ? ' · ' + d.market_price.as_of_ar : ''}</p> : null}
-      {d.analyst ? big(d.analyst && d.analyst.value == null ? { ...d.analyst, label_ar: 'مستهدف الجهات الخارجية', tap_ar: 'لسه مش موجود: مفيش مستهدف منشور من جهات خارجية للسهم ده.', status_ar: 'لسه مش موجود' } : d.analyst, 'a') : null}
+      {d.analyst ? big(d.analyst && d.analyst.value == null ? { ...d.analyst, label_ar: 'مستهدف جهات تانية', tap_ar: 'لسه مش موجود: مفيش مستهدف منشور من جهات تانية للسهم ده.', status_ar: 'لسه مش موجود' } : d.analyst, 'a') : null}
       {sc[0] ? big(sc[0], 's0') : null}
       {d.scenarios_note_ar ? <p className="eg-note">{d.scenarios_note_ar}</p> : null}
       {(d.why_ar || []).map((t: string, i: number) => <p key={'w' + i} className="eg-note">{t}</p>)}
@@ -57,7 +57,7 @@ export function V7Card({ k, fair }: { k: string; fair?: boolean }) {
     </div> : null;
   const bodyNode = <div className="eg-exb v7-in">
       {d.period_ar && d.period_ar !== 'لسه مش موجود' ? <p className="eg-note">الفترة: {d.period_ar}</p> : null}
-      {d.analyst ? big(d.analyst && d.analyst.value == null ? { ...d.analyst, label_ar: 'مستهدف الجهات الخارجية', tap_ar: 'لسه مش موجود: مفيش مستهدف منشور من جهات خارجية للسهم ده.', status_ar: 'لسه مش موجود' } : d.analyst, 'a') : null}
+      {d.analyst ? big(d.analyst && d.analyst.value == null ? { ...d.analyst, label_ar: 'مستهدف جهات تانية', tap_ar: 'لسه مش موجود: مفيش مستهدف منشور من جهات تانية للسهم ده.', status_ar: 'لسه مش موجود' } : d.analyst, 'a') : null}
       {(d.scenarios || []).map((n: any, i: number) => big(n, 's' + i))}
       {d.scenarios_note_ar ? <p className="eg-note">{d.scenarios_note_ar}</p> : null}
       {shared ? <div className="v7-sh">{scs[0].note_ar ? <p className="eg-note">{scs[0].note_ar}</p> : null}{scs[0].note2_ar ? <p className="eg-note">{scs[0].note2_ar}</p> : null}</div> : null}
