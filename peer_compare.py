@@ -7,7 +7,7 @@ Unchanged data keeps its old generated_utc; checked_utc says when it was last ch
 import json,sys,datetime,statistics as st,urllib.request
 from pathlib import Path
 OUT=Path(sys.argv[1] if len(sys.argv)>1 else 'peer_compare.json')
-COLS=['name','close','sector','industry','price_earnings_ttm','price_book_fq','time','earnings_per_share_basic_ttm','book_value_per_share_fq']
+COLS=['name','close','sector','industry','price_earnings_ttm','price_book_fq','time','earnings_per_share_basic_ttm','book_value_per_share_fq','volume','open','high','low']
 # stock -> (label, filter on feed row). Group definitions are fixed here, so a change is a visible code change.
 G={
  'ORHD':('Real Estate Development (wider group; feed label is Homebuilding)',lambda r:r['industry']=='Real Estate Development'),
@@ -557,6 +557,22 @@ def sess(r):
     t=r.get('time')
     return datetime.datetime.fromtimestamp(t,datetime.timezone.utc).date().isoformat() if isinstance(t,(int,float)) and t>0 else None
 def pos(v): return v if isinstance(v,(int,float)) and v>0 else None
+# Par-value placeholders: for a stock that has never traded the feed shows its nominal (par) value as open=high=low=close
+# with volume 0 (seen 29 Nov 2026: 24 stocks at exactly 10, 5 or 1). That number is not a price and must not reach a card.
+# Rule: volume 0, open=high=low=close, close in PAR, AND the repo's stock_status.json lists the stock as never traded
+# (not_trading_yet / no_trades_in_data / temporary_listing_sme). Halted stocks keep their real last price (not matched).
+PAR={1,5,10}
+NEVER_TRADED={'not_trading_yet','no_trades_in_data','temporary_listing_sme'}
+try:
+    # resolved from the script folder (repo root), never from the working directory
+    STATUS={r['code']:r.get('status') for r in json.loads((Path(__file__).resolve().parent/'stock_status.json').read_text())['stocks']}
+except Exception as e:
+    STATUS=None
+    print('WARNING: stock_status.json unreadable (%s); NO par placeholder is nulled this run'%e)
+def par_like(r):
+    return bool(r) and r.get('volume')==0 and isinstance(r.get('close'),(int,float)) and r['close'] in PAR and r.get('open')==r.get('high')==r.get('low')==r['close']
+def placeholder(c,r):
+    return par_like(r) and STATUS is not None and STATUS.get(c) in NEVER_TRADED
 def med(vals):
     return round(st.median(vals),2) if vals else None
 try:
@@ -574,6 +590,9 @@ except Exception as e:
     OUT.write_text(json.dumps(old,ensure_ascii=False,indent=1))
     print('FEED FAILED, old data kept and marked stale:',e);sys.exit(1)
 from collections import Counter
+unexplained=[c for c,r in rows.items() if par_like(r) and not placeholder(c,r)]
+if unexplained: print('WARNING: par-like feed rows not confirmed as never traded by stock_status.json (price kept):',', '.join(sorted(unexplained)))
+print('par placeholders nulled:',len([c for c,r in rows.items() if placeholder(c,r)]))
 sd=Counter(sess(r) for r in rows.values() if sess(r)).most_common(1)[0][0]  # latest daily-bar date shared by most stocks
 out={'price_session':sd,'generated_utc':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
  'source':'TradingView scanner egypt/scan (single source, not cross-checked, reuse terms unverified)',
@@ -582,11 +601,12 @@ GROUPS={**G, **{k:(v[0], None) for k, v in MANUAL.items()}}
 for c,(label,f) in GROUPS.items():
     me=rows.get(c)
     if c in MANUAL:
-        peers=[(k,r) for k,r in rows.items() if k in MANUAL[c][1] and k not in DUP and k not in USD]
+        peers=[(k,r) for k,r in rows.items() if k in MANUAL[c][1] and k not in DUP and k not in USD and not placeholder(k,r)]
     else:
-        peers=[(k,r) for k,r in rows.items() if k!=c and k not in DUP and k not in USD and f(r)]
+        peers=[(k,r) for k,r in rows.items() if k!=c and k not in DUP and k not in USD and f(r) and not placeholder(k,r)]
     rd=lambda v:round(v,2) if v else None
-    res={'group':label,'feed_industry':me['industry'] if me else None,'price_session':sess(me) if me else None,'price':me['close'] if me else None,'pb':rd(pos(me['price_book_fq'])) if me else None,'pe':rd(pos(me['price_earnings_ttm'])) if me else None}
+    ph=bool(me) and placeholder(c,me)
+    res={'group':label,'feed_industry':me['industry'] if me else None,'price_session':None if ph else (sess(me) if me else None),'price':None if ph else (me['close'] if me else None),'pb':rd(pos(me['price_book_fq'])) if me else None,'pe':rd(pos(me['price_earnings_ttm'])) if me else None}
     # Own-figure fallback when the feed's ratio fields are null: compute from feed components (same source, same session), then from the reviewed study's book value per share.
     if me and res['pb'] is None:
         bv=pos(me.get('book_value_per_share_fq'))
@@ -615,6 +635,7 @@ for c,(label,f) in GROUPS.items():
         res['comparable_'+key]=res['vs_'+key] is not None   # medians/ranges may be stored for context but are a comparison only when this is true
         res['range_'+key+'_show']=n>=3 and not wide          # hide ranges with under 3 values or extreme values
         res['reason_'+key]=None if res['comparable_'+key] else ('no_own_figure' if res[key] is None else 'no_peers')
+    if ph: res['price_note']='the feed shows the par value (%s), not a market price'%me['close']
     ql=lambda n:'none' if n<3 else 'weak' if n<5 else 'ok'
     res['quality_pb']=ql(res['n_pb']);res['quality_pe']=ql(res['n_pe'])
     # overall quality = the best metric that has an own figure (a valid comparison on one metric is not hidden by the other)
