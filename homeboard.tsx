@@ -1,7 +1,8 @@
 import { official } from './ui2026/LivePrice';
 import { HOLD_OLD_CLOSE } from './livepx';
 import { refClose, guard, refDateAr, lastBarAr, dataIsToday } from './ui2026/LivePrice';
-import { useLivePrices, liveRow, isLiveCode } from './livepx';
+import { isLiveCode } from './livepx';
+import { useLiveStore, quote, LiveQ } from './livestore';
 import { HistCurve, DivCalendar } from './extras';
 import { stampNote } from './scen';
 import { loadStarta, useStarta, sourceState, inSessionNow } from './feed';
@@ -127,24 +128,29 @@ function stamp(at?: string): string {
 
 const par = (d: string) => (d ? ' (' + d + ')' : '');
 export function HomeBoard({ holdings }: { holdings: any[] }) {
-  const live0 = useLive(); const lp = useLivePrices();
+  const store = useLiveStore();
   const [, tick] = useState(0);
   useEffect(() => { const id = setInterval(() => tick(x => x + 1), 30000); return () => clearInterval(id); }, []);
-  // live_prices.json fallback: only for holdings the Starta feed has no row for, only in session, only for codes the rollout gate allows.
-  // one source at a time: live_prices only when there is no Starta feed at all, so the stamp and source line never mix
-  const lpOf = (k: string) => { if (live0 || !lp || !inSessionNow() || !isLiveCode(k)) return null; const v = liveRow(lp, k, undefined); return v && !v.stale ? v.r : null; };
-  const usedLp = holdings.some(h => lpOf(h.symbol));
-  const live: Live = live0 || (usedLp ? { at: lp!.fetched_at_utc, stocks: {} } : null);
-  const fresh = freshState(live ? live.at : undefined, !live0 && usedLp);
+  // One price rule for the whole app (livestore.ts): fresh Starta that passes the reference check, else the file row, else the last close.
+  const qs: Record<string, LiveQ> = {};
+  for (const h of holdings) { if (!DATA.stocks[h.symbol] || !isLiveCode(h.symbol)) continue; const q = quote(store, h.symbol); if (q && !q.stale) qs[h.symbol] = q; }
+  // The board is live only when at least one holding has a live day change. A snapshot with no usable change is "no live prices", never "nothing moved".
+  const hasChg = (q: LiveQ) => !q.over && q.ch !== null && !q.np && !q.hold && !!q.oc;
+  if (!Object.values(qs).some(hasChg)) for (const k of Object.keys(qs)) if (!qs[k].over) delete qs[k];
+  const usable = Object.values(qs).filter(q => !q.over);
+  const live: Live = usable.length ? { at: usable.map(q => q.ts || '').filter(Boolean).sort()[0] || '', stocks: {} } : null;
+  const allStarta = usable.length > 0 && usable.every(q => q.src === 'Starta Markets');
+  const usedLp = usable.length > 0 && !allStarta;
+  const live0 = allStarta ? live : null;
+  const fresh = freshState(live ? live.at : undefined, !allStarta && usedLp);
   const rows = [...holdings].filter(h => DATA.stocks[h.symbol]).sort((a, b) => b.weight - a.weight).map(h => {
-    const base = DATA.stocks[h.symbol];
-    const lr = lpOf(h.symbol); const noRef = !!lr && lr.has_ref === false; const L = (live0 && live0.stocks[h.symbol]) || (lr ? { close: lr.price, prev: noRef ? 0 : lr.prev } : null);
-    const ref = refClose(h.symbol); const g = L ? (noRef ? (ref && Math.abs(L.close / ref - 1) > 0.12 ? 'bad' : 'ok') : guard(h.symbol, L.close, L.prev, ref)) : 'ok';
-    const s = L && (g === 'ok' || g === 'noPrev') ? { ...base, close: L.close } : base; // a rejected or unverified row never shows or enters the totals
-    const p = L ? (HOLD_OLD_CLOSE.includes(h.symbol) || noRef || g !== 'ok' ? null : ref) : live ? null : prevClose(base); // with any live row on the board, a holding without one is price-only: never mix the last session's own move into a live headline // live: day change only against the official shipped close; the five held codes and stocks with no bar show price only
+    const base = DATA.stocks[h.symbol]; const q = qs[h.symbol] || null;
+    const over = !!q && !!q.over;
+    const s = q && !over ? { ...base, close: q.price } : base; // a rejected or unverified row never shows or enters the totals
+    const p = q ? (!over && q.ch !== null && !q.np && !q.hold ? q.oc : null) : live ? null : prevClose(base); // with any live row on the board, a holding without one is price-only: never mix the last session's own move into a live headline
     const d = p ? s.close - p : null;
     const dp = p ? 100 * (s.close / p - 1) : null;
-    return { h, s, d, dp, over: g === 'bad', po: !!L && p === null && g === 'ok' };
+    return { h, s, d, dp, over, po: !!q && p === null && !over && !q.np };
   });
   const useQty = rows.length > 0 && rows.every(r => Number.isFinite(r.h.quantity) && r.h.quantity > 0 && r.d !== null);
   const wSum = rows.reduce((a, r) => a + (r.dp !== null ? r.h.weight : 0), 0);
@@ -190,8 +196,8 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
           <div className="hb-cash"><small>كاش</small><b dir="ltr">{CASH_EGP.toLocaleString('en-US', { maximumFractionDigits: 2 })}</b></div>
         )}
         {!useQty && <small className="hb-note">نسبة تقريبية بأوزان آخر لقطة للمحفظة{snapDate ? ' (' + snapDate + ')' : ''}. أضف الكميات في ملف المحفظة عشان تظهر القيمة بالجنيه.</small>}
-        <small className="hb-stamp"><i className="fd" role="img" aria-label={fresh} title={fresh} />{live ? 'آخر تحديث ' + stamp(live.at) + (nLive < holdings.length ? ' (' + rows.filter(r => r.dp !== null).map(r => r.h.symbol).join('، ') + ')' : '') : 'آخر تحديث ' + stamp() + ' · إقفال يومي، مش أسعار لحظية'}</small>
-        <RefreshBar at={live ? live.at : null} src={live0 ? 'starta' : usedLp ? 'tv' : null} />
+        <small className="hb-stamp"><i className="fd" role="img" aria-label={fresh} title={fresh} />{live ? 'آخر تحديث ' + stamp(live.at) + (nLive < holdings.length ? ' (' + rows.filter(r => r.dp !== null).map(r => r.h.symbol).join('، ') + ')' : '') : (inSessionNow() ? 'مفيش أسعار لحظية للأسهم دي دلوقتي. الأرقام إقفال' + par(lastBarAr()) : 'آخر تحديث ' + stamp() + ' · إقفال يومي، مش أسعار لحظية')}</small>
+        <RefreshBar none={!live && inSessionNow()} at={live ? live.at : null} src={live0 ? 'starta' : usedLp ? 'tv' : null} />
       </div>
       <div className="hb-tiles">
         <div><small>{lastSess ? 'صاعد آخر جلسة' : 'صاعد اليوم'}</small><b className={up > 0 ? 'hb-up' : ''} data-dir={up > 0 ? 'up' : undefined}>{up}</b></div>
