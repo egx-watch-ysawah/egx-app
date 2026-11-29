@@ -28,7 +28,7 @@ const CSS = '.un-row{align-items:start}.un-note{grid-column:1/-1;margin-top:4px}
 if (typeof document !== 'undefined' && !document.getElementById('un-css')) { const el = document.createElement('style'); el.id = 'un-css'; el.textContent = CSS; document.head.appendChild(el); }
 // Stocks in FAIR6 (flow + peers panels) say the study is in progress; everyone else keeps the old wording.
 export const unWip = (code: string) => FAIR6.includes(String(code || '').toUpperCase());
-export const unLabel = (code: string) => (unWip(code) ? 'جاري العمل عليها لحد ما المستندات تكتمل' : 'غير متوافر حاليا');
+export const unLabel = (code: string) => (unWip(code) ? 'جاري العمل عليها لحد ما المستندات تكتمل' : 'لسه مفيش دراسة');
 export const UnNote = ({ r }: { r: UnRow }) => <div className="un-note"><span className={'un-badge' + (unWip(r.code) ? ' un-wip' : '')}>{unLabel(r.code)}</span><p className="un-why" style={unWip(r.code) ? { fontSize: 12 } : undefined}>{r.reason_ar}</p></div>;
 const normQ = (s: string) => String(s || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
 
