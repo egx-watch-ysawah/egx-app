@@ -7,7 +7,7 @@ export const COLOR: Record<Dir, string> = { up: '#2ebd85', down: '#f6465d', flat
 
 export function Sparkline({ data, w = 64, h = 28, prevClose, dir }: { data: (number | null)[]; w?: number; h?: number; prevClose?: number | null; dir?: Dir }) {
   const v = (data || []).filter((x): x is number => typeof x === 'number' && isFinite(x));
-  if (v.length < 2) return <span className="sp-na" style={{ width: w }} aria-label="غير متوفر">غير متوفر</span>;
+  if (v.length < 2) return <span className="sp-na" style={{ width: w }} aria-label="لسه مش موجود">لسه مش موجود</span>;
   const d = dir ?? dirOf(v[0], v[v.length - 1]);
   const all = prevClose != null && isFinite(prevClose) ? [...v, prevClose] : v;
   const mn = Math.min(...all), mx = Math.max(...all), r = mx - mn || 1, p = 2;
