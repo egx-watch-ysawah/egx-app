@@ -1,24 +1,134 @@
 {
- "code": "ADRI",
- "name_ar": null,
- "app_batch": "B4",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no book value and no positive P/E"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
- "price": 12.83,
- "method": "price_history_52w",
- "confidence": "low",
- "confidence_ar": "ثقة منخفضة: مفيش قيمة دفترية ولا ربحية موجبة من أي مصدر. ده أدنى وأعلى سعر في آخر 52 أسبوع بس، مش تقدير للسعر العادل.",
- "rung": 6,
- "method_ar": "مدى سعر تاريخي بس، مش تقدير للسعر العادل",
- "range": {
-  "low": 3.81,
-  "base": null,
-  "high": 14.7
- },
- "range_source": "TradingView scanner price_52_week_low/high, pulled 28 Nov 2026",
- "price_marker": "inside"
+  "code": "ADRI",
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "status": "range",
+  "tier": 3,
+  "review_status": "PASS (market reviewer 03:17)",
+  "name_ar": "أراب للتنمية والاستثمار العقاري",
+  "price": 12.83,
+  "currency": "EGP",
+  "basis": "سعر على قيمة دفترية من الربع الأدنى والوسط والربع الأعلى لمكرر القيمة الدفترية لـ 8 شركات مقيدة خسيرة (2.86 / 3.79 / 6.58 مرة)، بيانات سوق 26 نوفمبر 2026 غير مؤكدة من القوائم، الوسط حكم مش قاعدة، في القيمة الدفترية للسهم 0.5436 (حقوق المساهمين 38.2 مليون في نهاية 2024 على 70.27 مليون سهم قبل التوزيع المجاني)",
+  "range": {
+    "low": 1.55,
+    "base": 2.06,
+    "high": 3.58
+  },
+  "width_pct": 131.0,
+  "width_definition": "high/low - 1",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 258.4,
+  "below_range_pct": null,
+  "headline_ar": "السعر 12.83 فوق النطاق التقريبي (1.55 إلى 3.58) بحوالي 258.4%.",
+  "method_ar": "الطريقة: سعر على قيمة دفترية. الشركة خسرانة فمكرر الربحية مش صالح، واستخدمنا مكرر القيمة الدفترية لمجموعة الشركات المقيدة الخسيرة (2.86 / 3.79 / 6.58 مرة) على القيمة الدفترية للسهم.",
+  "lines_ar": [
+    "خسائر 9 شهور 2026 حوالي 4.38 مليون، ومكرر الربحية مش صالح فالأساس قيمة دفترية.",
+    "بعد التوزيع المجاني (0.3 سهم لكل سهم، الحق حتى 8 ديسمبر 2026) النطاق ينقسم على 1.3: 1.19 / 1.59 / 2.75.",
+    "القيمة الدفترية من نهاية 2024 قبل خسائر 2025 و2026، والرقم الحالي اتأثر بالخسائر اللي بعدها."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: القيمة الدفترية قديمة وقبل خسائر لاحقة، والسعر أعلى من النطاق بكتير، ومجموعة المقارنة غير مؤكدة.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "الأسهم المجانية ونهاية الحق 8 ديسمبر (البورصة نيوز)",
+      "url": "https://alborsaanews.com/2026/11/24/2008610",
+      "date": "2026-11-24"
+    },
+    {
+      "label": "خسارة 9 شهور (AskBorsa من إفصاح الشركة)",
+      "url": "https://askborsa.com/en/company/ADRI/q3-2026",
+      "date": "2026-11-12"
+    },
+    {
+      "label": "خسارة الربع الثالث 2.5 مليون (PropNewsTime)",
+      "url": "https://propnewstime.com/latestnewsstories/NDAzMjE=/",
+      "date": "2026-11-12"
+    },
+    {
+      "label": "السعر ومدى 52 أسبوع (مسح TradingView المجاني)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "حقوق الملكية من نهاية 2024؛ توزيع مجاني 0.3 سهم لكل سهم معلق حتى 8 ديسمبر 2026"
+  ],
+  "range_source": "TradingView scanner price_52_week_low/high، اتسحوب 28 نوفمبر 2026 على جلسة 26 نوفمبر",
+  "pending_bonus_shares": {
+    "ratio": 0.3,
+    "ex_date": "2026-12-08",
+    "show_until": "2026-12-08",
+    "note": "توزيع سهم مجاني 0.3 لكل سهم: رأس المال من 35.135 لـ 45.675 مليون جنيه؛ النطاق قبل التوزيع وينقسم على 1.3 بعده"
+  },
+  "multiples": {
+    "low": 2.86,
+    "base": 3.79,
+    "high": 6.58,
+    "labels": "الربع الأدنى والوسط والربع الأعلى لمكرر القيمة الدفترية لـ 8 شركات مقيدة خسيرة (2.86 / 3.79 / 6.58 مرة)، بيانات سوق 26 نوفمبر 2026 غير مؤكدة من القوائم"
+  },
+  "bvps": {
+    "main": 0.5436,
+    "basis": "حقوق المساهمين 38.2 مليون في نهاية 2024 على 70.27 مليون سهم قبل التوزيع المجاني",
+    "shares_status": "70.27 مليون سهم قبل التوزيع المجاني"
+  },
+  "peers": [
+    {
+      "name": "القاهرة للزيوت والصابون",
+      "pb": 1.91,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "الدلتا للسكر",
+      "pb": 2.61,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "ديفيلوبمنت آند إنجينيرنج: رقمها الدفتري عليه خلاف مفتوح عند المراجعة",
+      "pb": 2.94,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "الفنار للمقاولات",
+      "pb": 3.5,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "ركاز المالية القابضة",
+      "pb": 4.09,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "أرابيا انفستمنتس هولدنج",
+      "pb": 5.97,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "المنصورة للدواجن",
+      "pb": 8.39,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "سبع الدولية للأدوية: مكررها عالي والمقارنة ضعيفة",
+      "pb": 11.01,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    }
+  ],
+  "peer_stats": {
+    "quartile_method": "interpolated",
+    "n": 8,
+    "q1": 2.86,
+    "median": 3.79,
+    "q3": 6.58,
+    "basis": "price/book",
+    "set": "listed loss-makers feed 26 Nov"
+  }
 }
