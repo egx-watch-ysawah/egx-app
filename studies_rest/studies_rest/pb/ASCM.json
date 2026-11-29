@@ -1,74 +1,73 @@
 {
- "code": "ASCM",
- "name_ar": "اسيك للتعدين",
- "tier": 2,
- "confidence_ar": "ثقة منخفضة جدا: P/B بس، 6 شركات من قطاع أوسع مش نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 44.01,
- "price_date": "2026-11-26",
- "own_bvps": 57.66,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 0.76,
- "peer_level": "sector",
- "peer_group_feed_label": "Non-Energy Minerals",
- "n_peers": 6,
- "peers": [
-  {
-   "code": "SVCE",
-   "name_ar": "جنوب الوادي للاسمنت",
-   "pb": 0.5394707440865706,
-   "price": 8.45
+  "code": "ASCM",
+  "name_ar": "أسيك للتعدين (أسكوم)",
+  "tier": 2,
+  "status": "range",
+  "as_of": "2026-11-26",
+  "price": 44.01,
+  "price_date": "2026-11-26",
+  "basis": "P/E (coverage set)",
+  "review_status": "PASS (market reviewer 07:20)",
+  "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; peers and feed BVPS as stated",
+  "range": {
+    "low": 60.77,
+    "base": 93.55,
+    "high": 136.56
   },
-  {
-   "code": "SCEM",
-   "name_ar": "اسمنت سيناء",
-   "pb": 3.3278770812590843,
-   "price": 96.53
+  "width_definition": "high/low - 1",
+  "width_pct": 124.7,
+  "price_marker": "below",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_pct": -27.6,
+  "multiples": {
+    "low": 8.9,
+    "median": 13.7,
+    "high": 20.0
   },
-  {
-   "code": "EGAL",
-   "name_ar": "مصر للالومنيوم",
-   "pb": 3.5599740614812996,
-   "price": 292.5
+  "peers": [],
+  "n_peers": 0,
+  "peer_stats": {
+    "n": 0,
+    "q1": 8.9,
+    "median": 13.7,
+    "q3": 20.0,
+    "interpolation": "linear at position p*(n-1)",
+    "note": "مفيش شركات في نفس النشاط في السوق؛ مجموعة التغطية 8.9 و 13.7 و 20.0 مرة، والأرباع محسوبة بنفس الاستكمال الخطي",
+    "group": "reference set P/E (no same-activity peers)"
   },
-  {
-   "code": "MBSC",
-   "name_ar": "مصر بنى سويف للأسمنت",
-   "pb": 3.6279428113082757,
-   "price": 330
-  },
-  {
-   "code": "MCQE",
-   "name_ar": "مصر للأسمنت - قنا",
-   "pb": 3.90918099852772,
-   "price": 173.49
-  },
-  {
-   "code": "ALUM",
-   "name_ar": null,
-   "pb": 6.2137884648869735,
-   "price": 18.2
+  "own_bvps": 57.66,
+  "own_bvps_date": "2026-09-30",
+  "own_bvps_source": "قوائم مجمعة 30 سبتمبر 2026: حقوق ملكية مساهمي الأم 2,808.3 مليون على 48.7 مليون سهم",
+  "own_pb_at_price": 0.76,
+  "peer_group_feed_label": "reference set P/E (no same-activity peers)",
+  "peer_level": "coverage set",
+  "headline_ar": "السهم عند 44.01 أقل من النطاق المحسوب (60.77 لـ 136.56) بحوالي 27.6%.",
+  "method_ar": "الطريقة: مكرر الربحية من مجموعة التغطية بتاعتنا (8.9 والوسيط 13.7 و20.0 مرة) على ربح السهم 6.83 جنيه، وربح السهم ده أرباح 9 شهور 2026 (249.4 مليون جنيه) على 48.7 مليون سهم = 5.12 جنيه، مضروبة في 4 على 3. النطاق بالجنيه من 60.77 لـ 136.56 والوسيط 93.55.",
+  "lines_ar": [
+    "ربح مساهمي الشركة الأم 9 شهور 2026: 249.4 مليون جنيه مقابل 381.8 مليون في نفس الفترة من 2025، والإيراد زاد 39.0% (قوائم مجمعة حتى 30 سبتمبر 2026، فحص محدود باستنتاج متحفظ وفيه شك جوهري في الاستمرارية).",
+    "ربح السهم المجمع المطبوع في ملاحظة 17: 5.12 جنيه، وربح السنة على أساس سنوي مبسط (في 4 على 3) 6.83 جنيه.",
+    "القيمة الدفترية للسهم 57.66 جنيه (حقوق ملكية 2,808.3 مليون على 48.7 مليون سهم)، والسعر عليها حوالي 0.76 مرة.",
+    "مفيش شركة مقيدة في السوق بتعمل نفس النشاط (خدمات تعدين ومحاجر)، والمجموعة اللي في بيانات السوق لنفس التصنيف شركات أسمنت، ومكرر دفترية الأسمنت مش بيتقارن بمقاول تعدين، فبنستخدم مجموعة التغطية بتاعتنا لمكرر الربحية: 8.9 و 13.7 و 20.0 مرة.",
+    "النطاق = ربح السهم 6.83 جنيه في مكرر المجموعة."
+  ],
+  "confidence_ar": "ثقة ضعيفة: الأرباح نازلة 35% عن نفس الفترة، والمراجع فيه شك جوهري في الاستمرارية، ومجموعة التغطية أوسع من نشاط الشركة.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "إفصاح الشركة، القوائم المجمعة 30 سبتمبر 2026",
+      "url": "https://foudalens.com/disclosures/ASCM.CA/financial_statement/2026-11-17_298121_2.pdf",
+      "date": "2026-11-17"
+    }
+  ],
+  "open_caveats": [
+    "المراجع أشار لشك جوهري في الاستمرارية",
+    "النطاق مبني على مكرر ربحية مجموعة تغطية مش على شركات في نفس النشاط"
+  ],
+  "eps": {
+    "main": 6.8282,
+    "period": "FY2026, 9M26 profit annualised x4/3",
+    "shares": 48700000,
+    "basis": "9M26 attributable profit 249.4m / 48.7m shares = 5.12, x4/3 = 6.83"
   }
- ],
- "multiples": {
-  "low": 3.386,
-  "median": 3.594,
-  "high": 3.839,
-  "min": 0.5394707440865706,
-  "max": 6.2137884648869735
- },
- "range": {
-  "low": 195.231,
-  "base": 207.228,
-  "high": 221.349
- },
- "price_marker": "below_all",
- "review_flags": [
-  "peer P/B spread very wide (min 0.54, max 6.21, median 3.63)"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
 }
