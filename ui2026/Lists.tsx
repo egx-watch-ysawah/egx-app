@@ -11,7 +11,7 @@ export function useSpark(): Spk | null {
   return d;
 }
 export function ListSpark({ c, w = 64, h = 28 }: { c?: number[]; w?: number; h?: number }) {
-  if (!c || c.length < 2) return <span className="ls-na" style={{ width: w, height: h }}>غير متوفر</span>;
+  if (!c || c.length < 2) return <span className="ls-na" style={{ width: w, height: h }}>مفيش رسم</span>;
   const mn = Math.min(...c), mx = Math.max(...c), r = mx - mn || 1, p = 2;
   const X = (i: number) => p + (i * (w - 2 * p)) / (c.length - 1), Y = (y: number) => h - p - ((y - mn) / r) * (h - 2 * p);
   const col = c[c.length - 1] > c[0] ? UP : c[c.length - 1] < c[0] ? DN : GR;
@@ -19,7 +19,7 @@ export function ListSpark({ c, w = 64, h = 28 }: { c?: number[]; w?: number; h?:
 }
 // Day range (low-high) with last price marker, for stocks that have no price history here.
 export function DayRange({ lo, hi, last, w = 64, h = 28 }: { lo?: number; hi?: number; last?: number; w?: number; h?: number }) {
-  if (!(typeof lo === 'number' && typeof hi === 'number' && typeof last === 'number' && hi > lo)) return <span className="ls-na" style={{ width: w, height: h }}>غير متوفر</span>;
+  if (!(typeof lo === 'number' && typeof hi === 'number' && typeof last === 'number' && hi > lo)) return <span className="ls-na" style={{ width: w, height: h }}>مفيش رسم</span>;
   const x = 4 + ((last - lo) / (hi - lo)) * (w - 8);
   return <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} dir="ltr" role="img" aria-label="مدى اليوم"><line x1={4} x2={w - 4} y1={h / 2} y2={h / 2} stroke="#1e252f" strokeWidth={4} strokeLinecap="round" /><circle cx={x} cy={h / 2} r={4} fill="#e8ecf2" /></svg>;
 }
@@ -43,7 +43,7 @@ export function ListRow({ to, off, name, code, tag, flag, badge, score, spark, p
       <div className="ls-m">{badge && <Badge {...badge} />}{score && <Score n={score[0]} of={score[1]} />}</div>
       {volLine && <div className="ls-v">{volLine}</div>}</div>
     <div className="ls-s">{spark}</div>
-    <div className="ls-p">{na ? <small>غير متوفر</small> : <><span dir="ltr">{price ?? '-'}</span>{chg != null && <small className={Math.abs(chg) < 0.005 ? 'f' : chg >= 0 ? 'u' : 'd'} dir="ltr">{Math.abs(chg) < 0.005 ? '–' : chg >= 0 ? '▲' : '▼'} {Math.abs(chg).toFixed(2)}%</small>}</>}</div>
+    <div className="ls-p">{na ? <small>مفيش سعر</small> : <><span dir="ltr">{price ?? '-'}</span>{chg != null && <small className={Math.abs(chg) < 0.005 ? 'f' : chg >= 0 ? 'u' : 'd'} dir="ltr">{Math.abs(chg) < 0.005 ? '–' : chg >= 0 ? '▲' : '▼'} {Math.abs(chg).toFixed(2)}%</small>}</>}</div>
     </div>{na && <div className="ls-nt">{na}</div>}
   </>;
   return to && !off ? <Link to={to} className="ls-r">{body}</Link> : <div className={'ls-r' + (off ? ' off' : '')}>{body}</div>;
