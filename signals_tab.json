@@ -1,0 +1,68 @@
+{
+ "generated_at": "2026-11-26T14:45:00+02:00",
+ "as_of_close": "2026-11-26",
+ "counters": {
+  "discovered": 27976,
+  "worked": 14624,
+  "failed": 13291,
+  "pending": 61,
+  "seed": "backtest-96-stocks-edge-triggered",
+  "counter_note_ar": "العداد من اختبار 96 سهم من 2002 (تعريف أول اختراق بس) + الإشارات الجديدة بتتحسب بعد الإقفال لأن النتيجة محتاجة من 5 لـ 20 جلسة"
+ },
+ "signals": [
+  {
+   "code": "HRHO",
+   "name_ar": "مجموعة إي إف جي القابضة",
+   "signal": "breakout60",
+   "signal_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "direction": "up",
+   "price": 26.98,
+   "level": 26.79,
+   "time": "2026-11-26T14:30:00+02:00",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 26 نوفمبر",
+   "backtest": {
+    "n": 11077,
+    "worked_pct": 53.4,
+    "note_ar": "حصلت 11,077 مرة قبل كده (أول اختراق بس): السهم تحرك 5% في صالحها في حوالي 53% من المرات خلال 20 جلسة",
+    "move5_pct": 54.9,
+    "base5_pct": 46.0,
+    "worked_base20_pct": 46.3
+   },
+   "news_ar": "نتائج أعمال قوية أعلنت 18 نوفمبر ودفعت السهم لقفزة (مباشر)",
+   "news_url": "https://www.mubasher.info/news/21588028/",
+   "vol_ratio": 5.89
+  },
+  {
+   "code": "HRHO",
+   "name_ar": "مجموعة إي إف جي القابضة",
+   "signal": "volspike",
+   "signal_ar": "حجم تداول 5.9 مرة المتوسط في يوم صاعد",
+   "direction": "up",
+   "price": 26.98,
+   "level": null,
+   "time": "2026-11-26T14:30:00+02:00",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 26 نوفمبر",
+   "backtest": {
+    "n": 11846,
+    "worked_pct": 52.4,
+    "note_ar": "حصلت 11,846 مرة قبل كده: السهم تحرك 5% في صالحها في حوالي 52% من المرات خلال 20 جلسة",
+    "move5_pct": 51.3,
+    "base5_pct": 46.0,
+    "worked_base20_pct": 46.3
+   },
+   "news_ar": "نتائج أعمال قوية أعلنت 18 نوفمبر ودفعت السهم لقفزة (مباشر)",
+   "news_url": "https://www.mubasher.info/news/21588028/",
+   "vol_ratio": 5.89
+  }
+ ],
+ "rsi30_label_ar": "تشبع بيع (RSI تحت 30) — سكينة واقعة: في الاختبار (5,053 مرة) السهم تحرك 5% بسرعة بعدها في 58% من المرات، بس 54% منها نزول مش صعود. مش إشارة شراء.",
+ "locked_rule": {
+  "n": 2046,
+  "move5_pct": 57.9,
+  "base5_pct": 46.0,
+  "worked20_pct": 56.3,
+  "worked_base20_pct": 46.3
+ }
+}
