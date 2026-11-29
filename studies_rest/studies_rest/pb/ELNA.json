@@ -1,117 +1,124 @@
 {
- "code": "ELNA",
- "name_ar": null,
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 13 شركة من نفس النشاط، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 39.22,
- "price_date": "2026-11-26",
- "own_bvps": 2.9311,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 13.38,
- "peer_level": "industry",
- "peer_group_feed_label": "Agricultural Commodities/Milling",
- "n_peers": 13,
- "peers": [
-  {
-   "code": "POUL",
-   "name_ar": "القاهرة للدواجن",
-   "pb": 1.5882132716960862,
-   "price": 6.83
+  "code": "ELNA",
+  "name_ar": "النصر لتصنيع الحاصلات الزراعية",
+  "status": "range",
+  "price": 39.22,
+  "basis": "نطاق مضاعف قيمة دفترية من 5 شركات أغذية مقيدة (جدول المراجعة الموحد؛ جهينة بس المقروءة من قوائمها والباقي غير مؤكد) على القيمة الدفترية للسهم 2.9313 (حقوق الملكية 23.054 مليون / 7.865 مليون سهم، 30 يونيو 2026) — الشركة بدون مبيعات وبتحقق خسائر",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 9.97,
+    "base": 15.18,
+    "high": 19.79
   },
-  {
-   "code": "IFAP",
-   "name_ar": null,
-   "pb": 1.8782838939224693,
-   "price": 15.89
+  "width_pct": 98.5,
+  "width_definition": "high/low - 1 from published endpoints",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 98.2,
+  "no_range_reason_ar": null,
+  "reference_only": null,
+  "eps": null,
+  "book": {
+    "bvps": 2.9313,
+    "basis": "Equity 23.054m at 30 Jun 2026 per the Q1 FY26/27 FS (accumulated losses 55.88m) / 7.865m shares (capital 78.654m, par 10, per the FS); BVPS = 2.9313 unrounded; P/B at 39.22 = 13.4. Feed market cap implies 8.28m shares - 5% discrepancy, card uses the capital-based count",
+    "shares": 7865000,
+    "shares_status": "7,865,400 from capital 78.654m par 10 per the FS; EGM-approved increase to 118m NOT executed (form 48 filed, March 2023 study) - pre-increase basis kept, pending",
+    "attributable_status": "no NCI shown in the read sources"
   },
-  {
-   "code": "SUGR",
-   "name_ar": null,
-   "pb": 2.612510889848687,
-   "price": 49.63
+  "multiples": {
+    "low": 3.4,
+    "base": 5.18,
+    "high": 6.75,
+    "labels": "low = q1 (3.40), base = median (5.18), high = q3 (6.75), interpolated, of 5 listed Egyptian food companies from the QA canonical table (26 Nov prices, parent equity); only JUFO read from statements, rest stockanalysis unconfirmed; DOMT excluded per QA; judgment, no discount"
   },
-  {
-   "code": "CEFM",
-   "name_ar": null,
-   "pb": 3.210277165158947,
-   "price": 120.06
+  "peers": [
+    {
+      "name": "القاهرة للدواجن (مصر): دواجن وأغذية",
+      "pb": 1.46,
+      "date": "2026-11-26",
+      "source": "QA canonical food table - stockanalysis Sept 2026, غير مؤكد"
+    },
+    {
+      "name": "جهينة للصناعات الغذائية (مصر): أغذية",
+      "pb": 3.4,
+      "date": "2026-11-26",
+      "source": "QA canonical food table - مقروء من قوائم 30 سبتمبر 2026"
+    },
+    {
+      "name": "عبور لاند للصناعات الغذائية (مصر): أغذية",
+      "pb": 5.18,
+      "date": "2026-11-26",
+      "source": "QA canonical food table - stockanalysis Sept 2026, غير مؤكد"
+    },
+    {
+      "name": "إيديتا للصناعات الغذائية (مصر): أغذية",
+      "pb": 6.75,
+      "date": "2026-11-26",
+      "source": "QA canonical food table - stockanalysis Sept 2026, غير مؤكد"
+    },
+    {
+      "name": "الإسماعيلية مصر للدواجن (مصر): دواجن",
+      "pb": 7.54,
+      "date": "2026-11-26",
+      "source": "QA canonical food table - stockanalysis Sept 2026, غير مؤكد"
+    }
+  ],
+  "peer_stats": {
+    "n": 5,
+    "q1": 3.4,
+    "median": 5.18,
+    "q3": 6.75,
+    "interpolated": true,
+    "note": "من جدول الأغذية الموحد للمراجعة (26 نوفمبر 2026): جهينة بس المقروءة من قوائمها، والباقي من stockanalysis غير مؤكد. دومتي مستبعدة لحد ما تتقرأ قوائم سبتمبر 2026. الأرباع بالاستيفاء الخطي. النطاق من مضاعفات المقارنة بس. النطاق محسوب على قيمة دفترية 2.9313 للسهم: 3.40 في 2.9313 = 9.97، و6.75 في 2.9313 = 19.79."
   },
-  {
-   "code": "EPCO",
-   "name_ar": null,
-   "pb": 4.9535454095132225,
-   "price": 8.2
-  },
-  {
-   "code": "UEFM",
-   "name_ar": null,
-   "pb": 5.02916386769749,
-   "price": 476
-  },
-  {
-   "code": "MILS",
-   "name_ar": null,
-   "pb": 5.911320374907329,
-   "price": 132.44
-  },
-  {
-   "code": "ISMA",
-   "name_ar": "الاسماعيلية مصر للدواجن",
-   "pb": 7.998389183538827,
-   "price": 18.67
-  },
-  {
-   "code": "MPCO",
-   "name_ar": "المنصورة للدواجن",
-   "pb": 8.39355446833341,
-   "price": 1.87
-  },
-  {
-   "code": "SCFM",
-   "name_ar": null,
-   "pb": 11.461996899228208,
-   "price": 209
-  },
-  {
-   "code": "MOSC",
-   "name_ar": null,
-   "pb": 11.544806853316063,
-   "price": 283.41
-  },
-  {
-   "code": "AIFI",
-   "name_ar": "اطلس لاستصلاح الاراضى",
-   "pb": 17.574692442882252,
-   "price": 2.5
-  },
-  {
-   "code": "SNFC",
-   "name_ar": null,
-   "pb": 39.09336660428363,
-   "price": 11.28
-  }
- ],
- "multiples": {
-  "low": 3.21,
-  "median": 5.911,
-  "high": 11.462,
-  "min": 1.5882132716960862,
-  "max": 39.09336660428363
- },
- "range": {
-  "low": 9.41,
-  "base": 17.327,
-  "high": 33.596
- },
- "price_marker": "above_all",
- "review_flags": [
-  "peer P/B spread very wide (min 1.59, max 39.09, median 5.91)",
-  "feed drift: peer P/B changed vs 12:21 file: CEFM,MILS,SCFM"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B4"
+  "headline_ar": "السعر 39.22 فوق الحد الأعلى للنطاق التقريبي (9.97 إلى 19.79) بحوالي 98%.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 3.40 لـ 6.75 مرة (الربع الأدنى والربع الأعلى بالاستيفاء لـ 5 شركات أغذية مقيدة من جدول المراجعة الموحد، الوسط 5.18، وده حكم مش قاعدة) على القيمة الدفترية للسهم 2.9313 (حقوق الملكية 23.1 مليون في 30 يونيو 2026) — الشركة بدون مبيعات وبتحقق خسائر فمفيش مكرر ربحية.",
+  "lines_ar": [
+    "المقارنة بـ 5 شركات أغذية من جدول المراجعة الموحد (26 نوفمبر 2026): القاهرة للدواجن 1.46 مرة، جهينة 3.40، عبور لاند 5.18، إيديتا 6.75، الإسماعيلية للدواجن 7.54 — جهينة بس المقروءة من قوائمها والباقي غير مؤكد، ودومتي مستبعدة لحد ما تتقرأ قوائمها.",
+    "الشركة بدون أي إيرادات مبيعات في الربع الأول من سنتها المالية (أبريل-يونيو 2026): خسارة 0.5 مليون مقابل 0.8 مليون، والسنة المالية المنتهية مارس 2026 خسارة 2.2 مليون.",
+    "حقوق الملكية 23.1 مليون في 30 يونيو 2026 والخسائر المرحلة 55.9 مليون، يعني مضاعف القيمة الدفترية للسعر 13.4 مقابل 1.5 لـ 7.5 لشركات المقارنة.",
+    "مراقب الحسابات تحفّظ: عجز في رأس المال المتداول والسيولة من مؤشرات عدم القدرة على الاستمرارية، ومصادقات بنكية ناقصة، وعدم التزام بمعايير محاسبية (التأجير 49 والضريبة المؤجلة 24 والخسائر الائتمانية 47).",
+    "نزاعان على أرض مصنعي سوهاج وبورسعيد قيد القضاء، والزيادة النقدية لرأس المال من 78.7 لـ 118 مليون موافق عليها من الجمعية لكن لسه ما اتنفذتش.",
+    "القيمة السوقية من مصدر السوق بتلمّح 8.28 مليون سهم مقابل 7.87 مليون من رأس المال — البطاقة بتستخدم رقم رأس المال."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: الشركة بدون مبيعات وبخسائر متكررة ومراقب الحسابات متحفظ مع مؤشر عدم استمرارية، ومعظم مضاعفات المقارنة من مصدر غير مؤكد، وفيه زيادة رأسمال معتمدة لسه ما اتنفذتش.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "Q1 FY26/27: loss 0.495m, equity 23.054m, capital 78.654m/7.865m shares, accumulated losses 55.88m (Egyin)",
+      "url": "https://www.egyin.com/article/147898/",
+      "date": "2026-09-17"
+    },
+    {
+      "label": "Qualified review, going-concern indicator, land disputes, pending capital increase (Cairo24)",
+      "url": "https://www.cairo24.com/2496088",
+      "date": "2026-09-17"
+    },
+    {
+      "label": "FY2025/26 loss 2.18m vs 2.34m (Al Mal)",
+      "url": "https://almalnews.com/2122153/",
+      "date": "2026-06-30"
+    },
+    {
+      "label": "QA canonical food P/E and P/B table (JUFO from 30 Sep 2026 statements; EFID, POUL, OLFI, ISMA stockanalysis unconfirmed; DOMT excluded)",
+      "url": "",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "Market data (TradingView scanner feed)",
+      "url": "https://www.tradingview.com/",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "الشركة بدون مبيعات ومراقب الحسابات متحفظ مع مؤشر عدم استمرارية",
+    "معظم مضاعفات المقارنة من مصدر غير مؤكد (stockanalysis) وجهينة بس المقروءة من قوائمها",
+    "زيادة رأس المال من 78.65 لـ 118 مليون معتمدة لكن لسه ما اتنفذتش",
+    "عدد الأسهم من مصدر السوق مختلف عن رأس المال بحوالي 5%",
+    "نزاعان على أرض مصنعي سوهاج وبورسعيد قيد القضاء"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "below_range_pct": null
 }
