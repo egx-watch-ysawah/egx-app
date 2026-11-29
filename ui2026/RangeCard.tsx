@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useStatus, arD } from './StockStatus';
 
 // Home "نتيجتنا" box for the range scorecard (pilot). Reads range_score_ledger.json only; nothing is invented.
 // Rule (spec section 3/6): under min_sample resolved outcomes it shows counts only, never a percentage or a verdict.
@@ -91,10 +92,17 @@ export function RangeCard() {
 
 // One line on a stock page: where the range was set, the price then, and the price now (last confirmed close).
 export function RangeLine({ code }: { code: string; now?: number; nowDate?: string }) {
-  const f = useLedger();
+  const f = useLedger(); const stx = useStatus(code);
   if (!f || !Array.isArray(f.entries)) return null;
   const es = f.entries.filter(e => e && e.code === code).sort((a, b) => (a.published_at < b.published_at ? 1 : -1));
   const e = es[0]; if (!e || e.status === 'excluded_event' || !e.range || !isN(e.price_at_publish)) return null;
+  // blocked status, or the last dated close is over 14 days before the range date: no comparison, no above/below verdict, no 20-session tracker line
+  const sd = stx ? String(stx.last_close_as_of || stx.last_traded || '') : '';
+  const gap = sd && e.price_date ? Math.round((Date.parse(String(e.price_date).slice(0, 10) + 'T00:00:00Z') - Date.parse(sd.slice(0, 10) + 'T00:00:00Z')) / 864e5) : 0;
+  if (stx && (['not_trading_yet', 'no_trades_in_data', 'temporary_listing_sme', 'halted'].includes(stx.status) || (['dormant', 'thin'].includes(stx.status) && !sd) || gap > 14)) {
+    if (!(typeof stx.last_close === 'number' && stx.last_close > 0 && sd)) return null;
+    return <div className="rl-line" style={{ background: '#111822', border: '1px solid #1e252f', borderRadius: 12, padding: '10px 12px', margin: '8px 0', fontSize: 13, lineHeight: 1.8, color: '#b4bac4' }}><p style={{ margin: 0 }}>السعر اللي عندنا <bdi dir="ltr">{fx(stx.last_close)}</bdi> من {arD(sd)}، فمش بنقارنه بالنطاق.</p></div>;
+  }
   const pz = e.marker_at_publish ? ' يعني ' + POS[e.marker_at_publish].replace('النطاق', 'النطاق') : '';
   return <div className="rl-line" style={{ background: '#111822', border: '1px solid #1e252f', borderRadius: 12, padding: '10px 12px', margin: '8px 0', fontSize: 13, lineHeight: 1.8, color: '#b4bac4' }}>
     <p style={{ margin: 0 }}>النطاق اتحط في {dmy(e.published_at)} على إقفال {dmy(e.price_date)} (من <bdi dir="ltr">{fx(e.range.q1)}</bdi> لـ <bdi dir="ltr">{fx(e.range.q3)}</bdi>). سعر إقفال النطاق (TradingView) <bdi dir="ltr">{fx(e.price_at_publish)}</bdi>،{pz ? pz + '. ' : ' '}{e.status === 'open' ? 'هنقيّمه بعد 20 جلسة.' : ''}</p>
