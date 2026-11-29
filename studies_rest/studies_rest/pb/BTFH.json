@@ -1,143 +1,111 @@
 {
-  "code": "BTFH",
-  "name_ar": "بلتون المالية",
-  "tier": 3,
-  "status": "no_range",
-  "as_of": "2026-11-26",
-  "price": 2.17,
-  "price_date": "2026-11-26",
-  "basis": "none (no reliable range)",
-  "review_status": "PASS (v4)",
-  "range": null,
-  "width_pct": null,
-  "width_definition": "high/low - 1",
-  "price_marker": null,
-  "above_range_flag": false,
-  "above_range_pct": null,
-  "no_range_reason_ar": "أرباح 2025 انخفضت 21% متأثرة بخسائر عملة من مركز دولاري، ولسه مش معروف لو هتتكرر. أرباح التسعة شهور 2026 منخفضة 25%. وطريقة مكرر الربحية على الأرباح المنخفضة (حوالي 1.0 لـ 1.1 على مكرري الشركتين المشابهتين 10.2 و12.06) وطريقة القيمة الدفترية (2.4 لـ 9.7 على مضاعفات 6 شركات من 0.83 لـ 5.12) والفرق بينهم أكتر من 100%، فمفيش نطاق يعتمد عليه.",
-  "no_range_reason_en": "FY25 attributable EGP 1.3bn, down 21% on FX losses from a USD long position (company). 9M26 attributable 1.0bn; consolidated 1,178m vs 1,575m, down 25.2%. Earnings-based value (P/E ~11 on TTM EPS 0.094 gives ~1.0) and book-based value (peer median P/B 2.36 on BVPS 2.22 gives ~5.2) point in opposite directions, so no dependable range.",
-  "reference_only": {
-    "pe_ttm": 23.2,
-    "peer_pe_median": 11.13,
-    "line_ar": "للمرجع بس: مكرر الربحية حوالي 23 مرة على أرباح آخر 12 شهرًا المنخفضة، مقابل حوالي 11 مرة عند شركتين مشابهتين (EFG القابضة 10.2، جراند انفستمنت 12.1)."
+ "code": "BTFH",
+ "name_ar": "بلتون القابضة",
+ "status": "range",
+ "price": 2.17,
+ "basis": "P/B من 5 شركات مالية على قيمة دفترية 2.25 جنيه للسهم (حقوق ملكية مساهمي الأم حوالي 24.1 مليار على 10,718 مليون سهم بعد زيادة 2026، 30 سبتمبر 2026)",
+ "review_status": "PASS (market reviewer 03:17)",
+ "range": {
+  "low": 2.32,
+  "base": 3.1,
+  "high": 5.31
+ },
+ "width_pct": 128.88,
+ "width_definition": "high/low - 1",
+ "price_marker": "below",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": null,
+ "eps": {
+  "main": 0.093,
+  "basis": "9 شهور (مش run-rate): ربح 9 شهور 2026 بعد الضريبة وحقوق الأقلية 1.0 مليار على 10,718 مليون سهم = 0.093 في 9 شهور. المحوّل لسنة 0.124 والسعر عليه 17.4 مرة. ربح السهم والقيمة الدفترية محسوبين على نفس عدد الأسهم بعد زيادة 2026",
+  "shares": 10718000000,
+  "shares_status": "10,718 مليون سهم بعد زيادة 2026 المدفوعة — نفس العدد مستخدم في ربح السهم والقيمة الدفترية",
+  "attributable_status": "1.0 مليار بعد خصم الضرائب وحقوق الأقلية (بيان نتائج الشركة 15 نوفمبر 2026)؛ مصدر تاني كتب 1.18 مليار (الأجمالي قبل الحقوق)"
+ },
+ "multiples": {
+  "low": 1.03,
+  "base": 1.38,
+  "high": 2.36,
+  "labels": "مكرر قيمة دفترية q1/وسيط/q3 لـ 5 شركات مالية (جدول الـ QA الموحد بجلسة 26 نوفمبر): ASPI 0.83، HRHO 1.03، PRMH 1.38، AFDI 2.36، EASB 3.51"
+ },
+ "peers": [
+  {
+   "name": "أسباير كابيتال (ASPI) — شركة صغيرة، مقارنة ضعيفة",
+   "pb": 0.83,
+   "date": "2026-11-26",
+   "source": "جدول QA الموحد (فيد 26 نوفمبر)"
   },
-  "dossier_only_not_on_card": {
-    "ttm_consolidated_profit_m": 1003.0,
-    "ttm_build": "FY25 1,400 consolidated (Mubasher) - 9M25 1,575 + 9M26 1,178 = 1,003m; attributable 9M26 = 1,000m (company release)",
-    "eps_ttm_consolidated": 0.0936,
-    "bvps": 2.22,
-    "equity_bn": 23.8,
-    "pb_at_price": 0.98,
-    "peer_pb_set": {
-      "ASPI": 0.83,
-      "HRHO": 1.07,
-      "PRMH": 1.38,
-      "EASB": 3.35,
-      "GRCA": 4.35,
-      "EOSB": 5.12
-    },
-    "peer_pb_median": 2.36,
-    "pb_based_reference": "BVPS 2.22 x peer Q1 1.07 / median 2.36 / Q3 4.35 = 2.38 / 5.24 / 9.66",
-    "pe_based_reference": "EPS 0.0936 x HRHO 10.2 / median 11.13 / GRCA 12.06 = 0.95 / 1.04 / 1.13; on FY25 attributable EPS 0.1213: 1.24 / 1.35 / 1.46",
-    "recurring_reference": "FY25 recurring pre-tax ex FX and one-offs EGP 2.5bn, +33% (company)",
-    "tbill_364d_pct": 26.351
+  {
+   "name": "إي إف جي القابضة (HRHO) — أقرب نموذج أعمال، رقم مؤكد من القوائم",
+   "pb": 1.03,
+   "date": "2026-11-26",
+   "source": "جدول QA الموحد (مؤكد من القوائم)"
   },
-  "headline_ar": "مفيش نطاق لسهم بلتون المالية. آخر سعر 2.17.",
-  "method_ar": "الطريقة: مفيش. أرباح 2025 فيها خسائر عملة، ولسه مش معروف لو هتتكرر، وطريقة مكرر الربحية وطريقة القيمة الدفترية الفرق بين نتايجهم أكتر من 100%.",
-  "lines_ar": [
-    "أرباح 2025 انخفضت 21% متأثرة بخسائر عملة من مركز دولاري، ولسه مش معروف لو هتتكرر. أرباح التسعة شهور 2026 منخفضة 25%. وطريقة مكرر الربحية على الأرباح المنخفضة (حوالي 1.0 لـ 1.1 على مكرري الشركتين المشابهتين 10.2 و12.06) وطريقة القيمة الدفترية (2.4 لـ 9.7 على مضاعفات 6 شركات من 0.83 لـ 5.12) والفرق بينهم أكتر من 100%، فمفيش نطاق يعتمد عليه.",
-    "للمرجع بس: مكرر الربحية حوالي 23 مرة على أرباح آخر 12 شهرًا المنخفضة، مقابل حوالي 11 مرة عند شركتين مشابهتين (EFG القابضة 10.2، جراند انفستمنت 12.1).",
-    "على القيمة الدفترية: الشركات المشابهة بتتداول من 0.83 لـ 5.12 مرة (6 شركات، 26 نوفمبر)؛ المدى ده أوسع من إنه يتبني عليه نطاق.",
-    "النشاط بينمو بس جزء كبير من النمو من ضم شركة: إيرادات التشغيل زادت 144% في التسعة شهور، وباوباب (الاستحواذ عليها اتم في فبراير 2026) لوحدها 56% من الإيرادات، حسب إفصاح الشركة؛ المحفظة التمويلية 108 مليار."
-  ],
-  "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
-  "confidence_level": "none",
-  "peers": [
-    {
-      "name": "EFG القابضة HRHO",
-      "pe": 10.22,
-      "date": "2026-11-26",
-      "source": "computed: TTM = FY25 4,100 (Khaleej Times) - 9M25 2,809 (derived from -11%) + 9M26 2,500 (company release); shares 1,435.89m; price 26.98"
-    },
-    {
-      "name": "جراند انفستمنت GRCA",
-      "pe": 12.06,
-      "date": "2026-11-26",
-      "source": "TradingView scanner egypt/scan (26 Nov bar)"
-    },
-    {
-      "name": "ASPI",
-      "pe": null,
-      "pb": 0.83,
-      "date": "2026-11-26",
-      "source": "TradingView scanner egypt/scan (26 Nov bar); P/B"
-    },
-    {
-      "name": "PRMH",
-      "pe": null,
-      "pb": 1.38,
-      "date": "2026-11-26",
-      "source": "TradingView scanner egypt/scan (26 Nov bar); P/B"
-    },
-    {
-      "name": "EASB",
-      "pe": null,
-      "pb": 3.35,
-      "date": "2026-11-26",
-      "source": "TradingView scanner egypt/scan (26 Nov bar); P/B"
-    },
-    {
-      "name": "EOSB",
-      "pe": null,
-      "pb": 5.12,
-      "date": "2026-11-26",
-      "source": "TradingView scanner egypt/scan (26 Nov bar); P/B"
-    }
-  ],
-  "peer_stats": {
-    "n": 6,
-    "pb_median": 2.36,
-    "pb_q1": 1.07,
-    "pb_q3": 4.35,
-    "note": "only two usable P/E peers; P/B set of 6 spans 0.83 to 5.12, too wide to build on; BTFH ROE about 4% on depressed earnings vs far more profitable peers"
+  {
+   "name": "برايم القابضة (PRMH)",
+   "pb": 1.38,
+   "date": "2026-11-26",
+   "source": "جدول QA الموحد (فيد 26 نوفمبر)"
   },
-  "sources": [
-    {
-      "label": "9M 2026 earnings release (company)",
-      "url": "https://www.beltoneholding.com/uploads/tqryr_ntayj_alaemal_en_alrbe_althalth_mn_eam_2026_d9145de970.pdf",
-      "date": "2026-11-15"
-    },
-    {
-      "label": "FY2025 earnings release (company)",
-      "url": "https://www.beltoneholding.com/uploads/Earnings_Release_FY_2025_English_effec3d52d.pdf",
-      "date": "2026"
-    },
-    {
-      "label": "9M26 consolidated 1.178bn -25.2% (Amwal Al Ghad)",
-      "url": "https://amwalalghad.com/2026/11/16/أرباح-بلتون-القابضة-تتراجع-25-2-إلى-1-18-مليا/",
-      "date": "2026-11-16",
-      "url_status": "partial: arabic slug shortened"
-    },
-    {
-      "label": "EFG 9M26 release (company)",
-      "url": "https://efgholding.com/uploads/EFG_Holding_3_Q26_Earnings_Release_a81e8f40bf.pdf",
-      "date": "2026-11"
-    },
-    {
-      "label": "EFG FY25 net profit 4.1bn (Khaleej Times)",
-      "url": "https://www.khaleejtimes.com/business/efg-holding-group-net-profit-reaches-egp-41-billion-for-2025",
-      "date": "2026"
-    },
-    {
-      "label": "Peer P/B (TradingView scanner)",
-      "url": "https://scanner.tradingview.com/egypt/scan",
-      "date": "2026-11-26"
-    }
-  ],
-  "open_caveats": [
-    "FY25 attributable 1.3bn (company release) vs 1.4bn consolidated (Mubasher): two bases, both shown",
-    "9M25 attributable not published in what we found; TTM built on the consolidated basis",
-    "bonus/split status not confirmed on the register",
-    "FX-loss recurrence is the open question; if it does not recur, earnings normalize well above the current TTM"
-  ]
+  {
+   "name": "الأهلي للتنمية والاستثمار (AFDI)",
+   "pb": 2.36,
+   "date": "2026-11-26",
+   "source": "جدول QA الموحد (فيد 26 نوفمبر)"
+  },
+  {
+   "name": "المصرية لأعمال السمسرة (EASB)",
+   "pb": 3.51,
+   "date": "2026-11-26",
+   "source": "جدول QA الموحد (فيد 26 نوفمبر)"
+  }
+ ],
+ "peer_stats": {
+  "n": 5,
+  "median": 1.38,
+  "q1": 1.03,
+  "q3": 2.36,
+  "note": "بلتون نفسها رقمها الموحد 0.96 مرة في الجدول — نفس رقم السعر على الدفترية هنا",
+  "quartile_method": "interpolated",
+  "quartile_note_ar": "الأرباع محسوبة بالاستيفاء الخطي عند الموضع p في (n ناقص 1) بين القيمتين المحيطتين، ووسيط العدد الزوجي = متوسط القيمتين في النص"
+ },
+ "headline_ar": "السعر 2.17 تحت النطاق التقريبي (2.32 إلى 5.31) بحوالي 6.47%.",
+ "method_ar": "الطريقة: مكرر قيمة دفترية من 1.03 لـ 2.36 مرة (من الربع الأقل للربع الأعلى لـ 5 شركات مالية، والوسيط 1.38) على القيمة الدفترية للسهم 2.25 جنيه.",
+ "lines_ar": [
+  "ربح 9 شهور 2026 بعد الضريبة وحقوق الأقلية 1.0 مليار (نزل 32% عن نفس الفترة السنة اللي فاتت)؛ ربح السهم 0.093 في 9 شهور، والمحوّل لسنة 0.124 والسعر عليه 17.4 مرة.",
+  "العائد على حقوق الملكية المحسوب حوالي 5% في السنة.",
+  "السعر يساوي حوالي 0.96 مرة القيمة الدفترية 2.25 جنيه، ومكررات الشركات المالية الخمس بين 0.83 و 3.51 مرة."
+ ],
+ "confidence_ar": "ثقة ضعيفة: 5 شركات للمقارنة من نفس الجلسة بس أحجامهم وأعمالهم مختلفة، والمضاعفات من فيد واحد.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "بيان نتائج أعمال 9 شهور 2026 (الشركة)",
+   "url": "https://www.beltoneholding.com/uploads/tqryr_ntayj_alaemal_en_alrbe_althalth_mn_eam_2026_d9145de970.pdf",
+   "date": "2026-11-15"
+  },
+  {
+   "label": "جدول الـ QA الموحد لمكررات شركات السمسرة والخدمات المالية",
+   "url": "https://egx-watch-ysawah.github.io/egx-app/",
+   "date": "2026-11-26"
+  },
+  {
+   "label": "حقوق الملكية والأصول (FirstBank)",
+   "url": "https://www.firstbankeg.com/47121",
+   "date": "2026-11-16"
+  },
+  {
+   "label": "القيمة الدفترية للسهم والأسهم (StockAnalysis)",
+   "url": "https://stockanalysis.com/quote/egx/BTFH/financials/balance-sheet/",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "الربح المعلن من الشركة 1.0 مليار بعد حقوق الأقلية؛ FirstBank كتب 1.18 مليار (الأجمالي قبل الحقوق) — استخدمنا رقم الشركة",
+  "مضاعفات الشركات المقارنة من فيد TradingView مش من قوائم"
+ ],
+ "tier": 1,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }
