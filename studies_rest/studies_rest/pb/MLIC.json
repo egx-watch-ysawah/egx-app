@@ -1,29 +1,61 @@
 {
  "code": "MLIC",
- "name_ar": null,
- "app_batch": "B5",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no book value and no positive P/E",
-  "feed 52-week low = high = last price: no trading range",
-  "Arab Finance profile: ISIN EGS632D1C010, market NOPL, sector Non-bank financial services, profile last updated 10/11/2026, price shown 0. The profile does not say why there is no trading.",
-  "status from stock_status.json scan_zero_volume_no_history (par_like_unconfirmed)"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
- "price": 1,
- "method": "none",
- "confidence": "none",
- "confidence_ar": "ثقة منعدمة: مفيش تداول في بياناتنا ومفيش نطاق سعري. السعر الظاهر 1 جنيه رقم مدوّر مش سعر تداول. السبب: حجم التداول صفر، وقريب من شكل الأسهم المقيدة مؤقتا، بس ملقيناش تأكيد إنه كده. اكتتاب 24 لـ 30 نوفمبر 2026 حسب FoudaLens.",
- "rung": null,
- "range": null,
- "profile": {
-  "isin": "EGS632D1C010",
-  "market": "NOPL",
-  "sector": "Non-bank financial services",
-  "price_shown": "0",
-  "last_updated": "10/11/2026",
-  "source": "arabfinance.com/en/home/companyprofile/mlic (fetched 28 Nov 2026)"
+ "name_ar": "مصر لتأمينات الحياة",
+ "status": "range",
+ "price": null,
+ "basis": "IPO own indicative price range 12.00-13.60; final price 12.80; trading starts 2026-12-03",
+ "review_status": "PASS (market reviewer 03:17)",
+ "range": {
+  "low": 12.0,
+  "base": 12.8,
+  "high": 13.6
  },
- "status_kind": "par_like_unconfirmed"
+ "width_pct": 13.3,
+ "width_definition": "high/low - 1",
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "headline_ar": "السهم لسه ما اتداولش. سعر الطرح النهائي 12.80 جنيه جوه النطاق الاسترشادي (12.00 إلى 13.60)، والتداول يبدأ الخميس 3 ديسمبر 2026.",
+ "method_ar": "الطريقة: النطاق الاسترشادي لنشرة الطرح نفسها (12.00 إلى 13.60)، والأساس هو السعر النهائي للطرح 12.80. مفيش تداول لسه نبني عليه ومفيش شركة تأمين حياة مقيدة تتقارن بيها.",
+ "lines_ar": [
+  "الطرح: 750 مليون سهم (15% من رأس المال) بيع ثانوي من شركة مصر القابضة للتأمين، يعني رأس المال 5 مليار سهم.",
+  "الطرح الخاص اتغطى 3.42 مرة، والاكتتاب العام للأفراد يقفل بنهاية جلسة الاثنين 30 نوفمبر 2026.",
+  "الرقم 1 جنيه الظاهر في مورد البيانات مش صفقة حقيقية، السهم لسه خارج التداول.",
+  "مفيش مضاعفات لشركات تأمين حياة مقيدة في مورد البيانات نبني عليها، فاعتمدنا نطاق الطرح نفسه كمرجع."
+ ],
+ "confidence_ar": "ثقة ضعيفة: السهم لسه من غير تداول، والنطاق هو نطاق البائع والمديرين مش نطاق سوق. أول جلسة تداول ممكن تطلع فوقه أو تحته بشكل كبير.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "النطاق الاسترشادي للطرح (زاوية، بيان الشركة)",
+   "url": "https://www.zawya.com/en/press-release/companies-news/misr-life-insurance-announces-indicative-price-range-for-its-initial-public-offering-on-the-egyptian-exchange-2480395",
+   "date": "2026-11-24"
+  },
+  {
+   "label": "السعر النهائي 12.80 (عرب فاينانس)",
+   "url": "https://www.arabfinance.com/en/news/newdetails/misr-life-insurance-sets-final-ipo-price",
+   "date": "2026-11-28"
+  },
+  {
+   "label": "تغطية الطرح وموعد بدء التداول (الشرق بلومبرغ عبر نبض)",
+   "url": "https://nabd.ws/h/181432194-f35dd8/?hf=0",
+   "date": "2026-11-27"
+  }
+ ],
+ "open_caveats": [
+  "لم تتم مراجعة قوائم الشركة المالية (شركة تأمين جديدة الإدراج)",
+  "النطاق الاسترشادي من البائع ومديري الطرح مش من السوق"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26",
+ "multiples": {
+  "low": null,
+  "base": null,
+  "high": null,
+  "labels": "no multiple: IPO indicative range used as reference"
+ },
+ "below_range_pct": null
 }
