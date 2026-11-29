@@ -1,0 +1,55 @@
+{
+ "code": "UNIP",
+ "name_ar": "يونيباك",
+ "status": "no_range",
+ "price": 0.292,
+ "basis": "none (recorded point only)",
+ "review_status": "PASS (market reviewer 08:01)",
+ "range": null,
+ "width_pct": null,
+ "width_definition": "high/low - 1",
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "below_range_pct": null,
+ "no_range_reason_ar": "مفيش نطاق لسهم يونيباك. نقطة مسجلة بس، مش تقييم: شركات الورق والتغليف في بيانات السوق قليلة ومضاعفاتها مكسورة (من 0.37 لـ 17 مرة، والاهرام للطباعة (EPPK) موقوفة، آخر تداول 9 سبتمبر 2026 والإيقاف من جلسة 10 سبتمبر)، فمفيش مجموعة مقارنة تصلح لنطاق. آخر سعر مسجل 0.292 بتاريخ 26 نوفمبر 2026.",
+ "reference_only": {
+  "bvps": 0.2156,
+  "pb": 1.35,
+  "line_ar": "للمرجع بس: القيمة الدفترية للسهم 0.2156 من القوائم المجمعة 30 سبتمبر 2026 (494.13 مليون على حوالي 2,291.4 مليون سهم) والسعر 0.292 (حوالي 1.4 مرة)."
+ },
+ "headline_ar": "مفيش نطاق لسهم يونيباك. آخر سعر مسجل 0.292.",
+ "method_ar": "الطريقة: مفيش. نقطة مسجلة بس، مش تقييم: مجموعة المقارنة مكسورة (مضاعفات من 0.37 لـ 17 مرة وعضو موقوف).",
+ "lines_ar": [
+  "للمرجع بس: القيمة الدفترية للسهم 0.2156 من القوائم المجمعة 30 سبتمبر 2026 والسعر 0.292 (حوالي 1.4 مرة).",
+  "صفحة الدراسة فيها حالة من الأرباح 0.145 للسهم، بس مفيش مجموعة مقارنة بمكرر ربحية سليم في بيانات السوق نبني عليها نطاق موحد."
+ ],
+ "confidence_ar": "ثقة صفر: مفيش نطاق.",
+ "confidence_level": "none",
+ "sources": [
+  {
+   "label": "قوائم UNIP 9 شهور 30 سبتمبر 2026 - صفحة الدراسة",
+   "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pages/UNIP.json",
+   "date": "2026-09-30"
+  },
+  {
+   "label": "أسعار ومضاعفات (TradingView scan، 26 نوفمبر 2026)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "packaging/paper peer set broken (0.37 to 17, EPPK halted)",
+  "earnings case 0.145 exists on study page without a peer P/E set"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26",
+ "eps": null,
+ "multiples": null,
+ "peers": [],
+ "peer_stats": {
+  "n": 0,
+  "quartile_method": "none (no range)"
+ }
+}
