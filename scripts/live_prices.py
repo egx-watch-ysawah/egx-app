@@ -134,9 +134,9 @@ def main():
         t = tvr.get(c)
         if h and isinstance(t, dict) and t.get('counted_as_close') and t.get('status') == 'pending_starta' and isinstance(t.get('close'), (int, float)) and t['close'] > 0 and tv_top and str(t.get('session_date')) == tv_top:
             # Starta's bar for the previous session has not landed: the TradingView close (tv_close_rows.json, written by signals_gen.py) is the reference,
-            # only when it is the very next session after our last bar AND the trading day right before today. Starta's own bar wins as soon as idx has it (then h[-1] is that date).
+            # only when the chain (tv_close_rows.json: chain_first..session_date, consecutive sessions) starts right after our last bar AND session_date is the trading day right before today. Starta's own bar wins as soon as idx has it (then h[-1] is that date).
             sd = str(t.get('session_date') or '')
-            if str(h[-1][0]) < sd < today and sessions_between(str(h[-1][0])[:10], sd, hol) == 1 and sessions_between(sd, today, hol) == 1:
+            if str(h[-1][0]) < sd < today and sessions_between(str(h[-1][0])[:10], str(t.get('chain_first') or sd), hol) == 1 and sessions_between(sd, today, hol) == 1:
                 ref = float(t['close']); ref_tv = sd
         if ref is None:
             # no bars for this code: price only (no day change, no arrow). Reference = idx/index.json close, else pb/CODE.json price, each with its own date.
