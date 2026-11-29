@@ -1,3 +1,4 @@
+import { getIndex } from '../sharedidx';
 import React, { useEffect, useState } from 'react';
 import { Link } from '../shim';
 import { DATA } from '../data';
@@ -24,7 +25,7 @@ function Dots({ votes }: { votes: any }) {
 export function Signals() {
   const [d0, setD] = useState<any>(null); const [err, setErr] = useState(false);
   const st = useLiveStore(); const d = React.useMemo(() => (d0 ? overlayRows(d0, st) : d0), [d0, st.feed, st.file]); // same price layer as the lists and the ticker: live in session, the closed-market snapshot after, else the shipped close
-  useEffect(() => { fetch('idx/index.json', { cache: 'no-store' }).then(r => r.json()).then(setD).catch(() => setErr(true)); }, []);
+  useEffect(() => { getIndex().then(j => { if (j) setD(j); else setErr(true); }); }, []);
   const fired: any[] = [];
   KEYS.forEach(k => { const s = (DATA as any).stocks[k]; if (s && s.ok) (s.fire || []).forEach((f: string) => fired.push({ k, s, f, bt: s.bt && s.bt[f] })); });
   const rows: any[] = d ? d.rows.filter((r: any) => r.votes) : [];
