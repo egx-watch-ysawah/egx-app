@@ -32,7 +32,7 @@ export function useNotTraded(): string[] | undefined { const m = useSS(); if (m 
 const tdays = (from: string, to: string) => { const a = Date.parse(from + 'T00:00:00Z'), b = Date.parse(to + 'T00:00:00Z'); if (!isFinite(a) || !isFinite(b) || b <= a) return 0; let n = 0; for (let t = a + 864e5; t <= b; t += 864e5) { const w = new Date(t).getUTCDay(); if (w !== 5 && w !== 6) n++; } return n; };
 const label = (s: any, session: string): string => {
   if (s.status === 'thin') return s.last_traded && session && tdays(s.last_traded, session) <= 5 ? 'مفيش تداول في آخر جلسة' : 'تداوله واقف';
-  return String(s.status_ar);
+  return s.status === 'temporary_listing_sme' ? String(s.status_ar) : String(s.status_ar).replace(/،? ?وشبه الأسهم المقيدة مؤقتا، بس ده مش مؤكد/, '');
 };
 // The gap line shows only when the flag is true AND the page (source) price really differs from the close in the banner.
 export function useSV(): { rows: Record<string, any>; cur: Record<string, string>; unconf: Record<string, boolean>; lab: (k: string) => string } | null | undefined { const m = useSS(); if (!m) return m; return { rows: m.rows, cur: m.cur, unconf: m.unconf, lab: (k: string) => (m.rows[k] ? label(m.rows[k], m.session) : '') }; }
