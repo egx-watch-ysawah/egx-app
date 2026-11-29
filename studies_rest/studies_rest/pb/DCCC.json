@@ -4,7 +4,7 @@
  "status": "no_range",
  "price": 10,
  "basis": "none (no reliable range)",
- "review_status": "PASS (market reviewer 07:59)",
+ "review_status": "قيد المراجعة",
  "range": null,
  "width_pct": null,
  "width_definition": "high/low - 1",
@@ -24,8 +24,8 @@
   "أرشيف الإفصاحات على foudalens للشركة موجود بس فاضي: مفيش ولا إفصاح منشور عليه، فمفيش قوائم مالية نقراها.",
   "السعر 10.00 جنيه المعروض هو رقم مسح الأسعار، مش صفقة؛ آخر إقفال موثق 9.35 جنيه في جلسة واحدة بحجم 98 سهم، والقيمة الاسمية مش مقروءة عندنا."
  ],
- "confidence_ar": "ثقة ضعيفة جدًا لضعيفة: مفيش نطاق محسوب، والسجل السعري مش متصل.",
- "confidence_level": "very_weak_to_weak",
+ "confidence_ar": "ثقة ضعيفة جدًا: مفيش نطاق محسوب، والسجل السعري مش متصل.",
+ "confidence_level": "very_weak",
  "sources": [
   {
    "label": "ملف الشركة والسعر (مباشر)",
