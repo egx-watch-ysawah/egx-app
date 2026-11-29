@@ -220,7 +220,7 @@ def main():
                     e = dict(e, vol_ratio=None, locked_combo=False)
                 x = make_entry(c, names[c], cand_date, k, e, 'official')
                 x.update(fire_type='close_tv', source=TV_SRC, confirmed_by_starta=False, vol_basis='tv_not_final' if (TV_VOLUME_RULES and (k == 'volspike' or e['locked_combo'])) else None,
-                         label_ar='إقفال TradingView، بيتأكد من Starta')
+                         label_ar='إقفال TradingView')
                 c_ent.append(x)
         need = max(20, -(-9 * cnt.get(as_of, 0) // 10))      # same 90% rule as the official sessions, against the codes that had a bar the session before
         if len(c_rows) >= need:
@@ -319,7 +319,7 @@ def main():
         if x['fired_at'] != sdate: continue
         o = newsk.get((x['code'], x['signal'], x['fired_at'])) or {}
         s = {'code': x['code'], 'name_ar': x['name_ar'], 'signal': x['signal'], 'signal_ar': x['signal_ar'], 'direction': x['direction'], 'price': x['price'], 'level': x['level'],
-             'close_time': cairo_time(x['fired_at']), 'status': 'tv_close' if x.get('fire_type') == 'close_tv' else 'confirmed', 'status_ar': ('إقفال TradingView، بيتأكد من Starta' if x.get('fire_type') == 'close_tv' else 'مؤكدة بإقفال ' + ar_date(x['fired_at'])), 'vol_ratio': x['vol_ratio']}
+             'close_time': cairo_time(x['fired_at']), 'status': 'tv_close' if x.get('fire_type') == 'close_tv' else 'confirmed', 'status_ar': ('إقفال TradingView' if x.get('fire_type') == 'close_tv' else 'مؤكدة بإقفال ' + ar_date(x['fired_at'])), 'vol_ratio': x['vol_ratio']}
         if x.get('fire_type') == 'close_tv': s.update(source=TV_SRC, confirmed_by_starta=False, vol_basis=x.get('vol_basis'))
         if x['signal'] in bt: s['backtest'] = bt[x['signal']]
         for k in ('news_ar', 'news_url'):
