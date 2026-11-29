@@ -1,0 +1,100 @@
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+
+// Home tab "إشارات": live ledger (signals_live_ledger.json) + past-evidence file (signals_tab.json). Nothing is computed here beyond layout.
+// Ledger: one entry per stock per signal event (first fire only). Counter = distinct stocks, worked, failed, pending: live only, starts at zero on launch.
+type E = { id?: string; code: string; name_ar?: string; signal: string; fired_at: string; fire_type?: string; price: number; level?: number | null; vol_ratio?: number; locked_combo?: boolean; status: string; sessions_elapsed?: number; target_up?: number; target_down?: number; resolved_at?: string | null; resolved_price?: number | null };
+type Ledger = { launched_at?: string; updated_at?: string; counters?: { discovered_stocks: number; worked: number; failed: number; pending: number }; entries?: E[] };
+type Bt = { n: number; worked_pct: number; move5_pct?: number; base5_pct?: number; worked_base20_pct?: number };
+type Lr = { n: number; move5_pct: number; base5_pct: number; worked20_pct: number; worked_base20_pct?: number };
+type Ev = { signals?: { code: string; signal: string; backtest?: Bt; news_ar?: string; news_url?: string }[]; locked_rule?: Lr; rsi30_label_ar?: string };
+const ok = (x: any): x is number => typeof x === 'number' && isFinite(x);
+const f0 = (n: number) => n.toLocaleString('en-US');
+const KIND: Record<string, { t: string; d: string; warn?: boolean }> = {
+  breakout60: { t: 'اختراق 60 جلسة', d: 'الإقفال عدّى أعلى إقفال في آخر 60 جلسة.' },
+  volspike: { t: 'حجم تداول كبير', d: '' },
+  rsi30: { t: 'تشبع بيع', d: 'ضغط بيع زايد عن اللزوم. مش إشارة شراء: السهم ممكن يكمل نزول.', warn: true },
+};
+const DEF = 'نجحت: السهم طلع 5% قبل ما ينزل 5% خلال 20 جلسة. فشلت: نزل 5% الأول، أو ما حصلش ولا واحد من الاتنين في 20 جلسة.';
+const day = (iso: string) => { try { return new Date(String(iso).slice(0, 10) + 'T12:00:00+02:00'); } catch { return new Date(NaN); } };
+const dm = (iso: string) => { const d = day(iso); return isNaN(+d) ? '' : d.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'numeric', year: 'numeric' }); };
+const dmy = (iso: string) => { const d = day(iso); return isNaN(+d) ? '' : d.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'numeric', year: 'numeric' }); };
+const news = (t: string) => { const x = String(t).replace(/اتعلنت/g, 'أعلنت'); const m = x.match(/\s*\(([^)]+)\)\s*$/); return m ? { txt: x.slice(0, m.index).trim(), src: m[1] } : { txt: x, src: '' }; };
+const Hit = ({ n, m5, b5, w20, b20, lead }: { n: number; m5?: number; b5?: number; w20: number; b20?: number; lead?: string }) => <div className="hs-hit">{lead ? <b>{lead} </b> : null}حصلت قبل كده في <b dir="ltr">{f0(n)}</b> حالة. {ok(m5) && ok(b5) ? <>السهم اتحرك 5% فوق أو تحت خلال 5 جلسات في <b dir="ltr">{m5.toFixed(1)}%</b> من الحالات، وأي سهم عادي النسبة عنده <b dir="ltr">{b5.toFixed(1)}%</b>، يعني الفرق <b dir="ltr">{(m5 - b5).toFixed(1)}</b> نقطة. </> : null}وخلال 20 جلسة: طلع 5% قبل ما ينزل 5% في <b dir="ltr">{w20.toFixed(1)}%</b> من الحالات{ok(b20) ? <>، وأي سهم عادي النسبة عنده <b dir="ltr">{b20.toFixed(1)}%</b>، يعني الفرق <b dir="ltr">{(w20 - b20).toFixed(1)}</b> نقطة</> : null}، ونزل أو ما اتحركش في حوالي <b dir="ltr">{Math.round(100 - w20)}%</b>. ده وصف للماضي مش وعد.</div>;
+const get = (u: string) => fetch(u + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+let PL: Promise<Ledger | null> | null = null, PE: Promise<Ev | null> | null = null;
+export const loadLedger = (): Promise<Ledger | null> => PL || (PL = get('signals_live_ledger.json'));
+export const loadEvidence = (): Promise<Ev | null> => PE || (PE = get('signals_tab.json'));
+export const useLedger = () => { const [f, setF] = useState<Ledger | null | undefined>(undefined); useEffect(() => { let on = true; loadLedger().then(x => on && setF(x)); return () => { on = false; }; }, []); return f; };
+const useEv = () => { const [f, setF] = useState<Ev | null>(null); useEffect(() => { let on = true; loadEvidence().then(x => on && setF(x)); return () => { on = false; }; }, []); return f; };
+
+const CSS = `.hs-tabs{display:flex;gap:8px;align-items:center;margin:4px 0 8px}.hs-tab{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #1e252f;background:#111822;color:#b4bac4;font:inherit;font-size:15px;display:inline-flex;align-items:center;gap:8px;cursor:pointer}.hs-tab[aria-selected=true]{background:#1e252f;color:#fff;border-color:#2b323c}.hs-bd{min-width:22px;height:22px;border-radius:11px;background:#25b896;color:#06201a;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.hs-st{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 12px;padding:8px 12px;border:1px solid #1e252f;background:#111822;border-radius:12px;font-size:13px;color:#b4bac4;line-height:1.7}.hs-st b{color:#fff;font-size:15px}.hs-st .w b{color:#25b896}.hs-st .f b{color:#de575b}
+.hs-ct{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 8px}.hs-c{background:#111822;border:1px solid #1e252f;border-radius:12px;padding:10px 8px;text-align:center}.hs-c b{display:block;font-size:22px;color:#fff}.hs-c small{display:block;font-size:12px;color:#b4bac4;margin-top:2px}.hs-c.w b{color:#25b896}.hs-c.f b{color:#de575b}.hs-c.p b{color:#a5aab2}
+.hs-bw{display:flex;align-items:center;gap:10px;margin:0 0 8px;color:#b4bac4;font-size:13px}.hs-bw span{white-space:nowrap}.hs-bar{flex:1;display:flex;height:8px;border-radius:4px;overflow:hidden;background:#1e252f}.hs-bar i{display:block;height:100%}
+.hs-note{font-size:13px;line-height:1.8;color:#a5aab2;margin:0 0 12px}.hs-card{background:#111822;border:1px solid #1e252f;border-radius:14px;padding:14px;margin:0 0 12px;color:#fff}.hs-nm{font-size:18px;font-weight:700;margin:0}.hs-nm small{color:#a5aab2;font-weight:400;font-size:13px;margin-inline-start:6px}.hs-px{margin:6px 0 4px;font-size:14px;color:#b4bac4}.hs-px b{font-size:22px;color:#fff;margin-inline-end:6px}.hs-sg{margin-top:12px;padding-top:12px;border-top:1px solid #1e252f}.hs-kind{display:inline-block;padding:3px 10px;border-radius:999px;font-size:14px;border:1px solid #25b896;color:#25b896}.hs-kind.w{border-color:#de575b;color:#de575b}.hs-d{font-size:14px;line-height:1.8;color:#b4bac4;margin:6px 0}.hs-s{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;margin-inline-start:8px;vertical-align:middle}.hs-s.c{border:1px solid #25b896;color:#25b896}.hs-s.f{border:1px solid #de575b;color:#de575b}.hs-tg{margin-top:10px;font-size:13px;line-height:1.8;color:#b4bac4}.hs-s.u{border:1px dashed #a5aab2;color:#a5aab2}.hs-hit{margin-top:8px;padding:10px 12px;border-radius:10px;background:#0b0f12;border:1px solid #1e252f;font-size:14px;line-height:1.8;color:#b4bac4}.hs-hit b{color:#fff}.hs-nw{margin-top:8px;font-size:13px;line-height:1.8;color:#b4bac4}.hs-nw a{color:#b4bac4;text-decoration:underline}.hs-go{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;border-radius:12px;border:1px solid #2b323c;color:#fff;text-decoration:none;font-size:15px}.hs-em{background:#111822;border:1px dashed #1e252f;border-radius:14px;padding:18px;text-align:center;color:#b4bac4;font-size:14px;line-height:1.8}.hs-ft{font-size:12px;color:#a5aab2;line-height:1.8;margin:12px 0 0}.hs-rsi{font-size:13px;line-height:1.8;color:#b4bac4;border:1px solid #1e252f;border-radius:12px;padding:10px 12px;margin:0 0 12px}`;
+
+// every box counts STOCKS (distinct codes), computed from the ledger entries; the file's own counters are only the fallback when there are no entries
+const cnt = (f: Ledger | null | undefined) => { const en = f && Array.isArray(f.entries) ? f.entries.filter(x => x && x.code) : []; if (en.length) { const u = (st: string) => new Set(en.filter(x => x.status === st).map(x => x.code)).size; return { discovered_stocks: new Set(en.map(x => x.code)).size, worked: u('worked'), failed: u('failed'), pending: u('pending') }; } const c = f && f.counters; return c && [c.discovered_stocks, c.worked, c.failed, c.pending].every(ok) ? c : null; };
+const rowsOf = (f: Ledger | null | undefined) => (f && Array.isArray(f.entries) ? f.entries.filter(s => s && s.code && KIND[s.signal] && ok(s.price) && s.fired_at) : []);
+
+function Strip({ f }: { f: Ledger | null | undefined }) {
+  const c = cnt(f); if (!c) return null;
+  return <div className="hs-st" role="group" aria-label="عدد الشرارات"><span>اكتشفنا <b dir="ltr">{f0(c.discovered_stocks)}</b></span><span className="w">نجحت <b dir="ltr">{f0(c.worked)}</b></span><span className="f">فشلت <b dir="ltr">{f0(c.failed)}</b></span><span>لسه بتتقاس <b dir="ltr">{f0(c.pending)}</b></span></div>;
+}
+
+const statusChip = (s: E) => s.status === 'worked' ? <span className="hs-s c">نجحت{ok(s.resolved_price) ? ' عند ' + s.resolved_price.toFixed(2) : ''}</span> : s.status === 'failed' ? <span className="hs-s f">فشلت{ok(s.resolved_price) ? ' عند ' + s.resolved_price.toFixed(2) : ''}</span> : <span className="hs-s u">لسه بتتقاس: جلسة {ok(s.sessions_elapsed) ? s.sessions_elapsed : 0} من 20</span>;
+
+function Card({ list, ev }: { list: E[]; ev: Ev | null }) {
+  const a = list[0]; const combo = !!ev && !!ev.locked_rule && list.some(x => x.locked_combo) && ['breakout60', 'volspike'].every(k => list.some(x => x.signal === k));
+  const bt = (k: string) => { const r = ev && ev.signals ? ev.signals.find(x => x.signal === k && x.backtest) : null; return r && r.backtest && ok(r.backtest.n) && ok(r.backtest.worked_pct) ? r.backtest : null; };
+  const nw = ev && ev.signals ? ev.signals.find(x => x.code === a.code && x.news_ar) : null;
+  const lr = ev && ev.locked_rule; const t0 = list.find(x => ok(x.target_up) && ok(x.target_down) && x.status === 'pending');
+  return <section className="hs-card" aria-label={'شرارات ' + (a.name_ar || a.code)}>
+    <p className="hs-nm">{a.name_ar || a.code}<small>{a.code}</small></p>
+    <div className="hs-px"><b dir="ltr">{a.price.toFixed(2)}</b>جنيه، إقفال {dmy(a.fired_at)}</div>
+    {list.map((s, i) => { const k = KIND[s.signal]; const b = bt(s.signal); return <div className="hs-sg" key={s.signal + i}>
+      <span className={'hs-kind' + (k.warn ? ' w' : '')}>{k.t}</span>{statusChip(s)}
+      <p className="hs-d">{s.signal === 'volspike' ? 'حجم التداول يوم الشرارة (' + dm(s.fired_at) + ')' + (ok(s.vol_ratio) ? ' كان ' + Math.round(s.vol_ratio * 100) + '% من متوسط آخر 20 جلسة' : ' عدّى المتوسط') + '، والشرط 300% أو أكتر، والسهم قفل طالع.' : k.d}{s.signal === 'breakout60' && ok(s.level) ? ' المستوى اللي اتعدّى: ' + s.level.toFixed(2) + '.' : ''}{s.signal === 'breakout60' && !s.locked_combo && ok(s.vol_ratio) ? ' حجم يوم الشرارة ' + Math.round(s.vol_ratio * 100) + '% من المتوسط، أقل من 300%، فدي اختراق لوحده مش القاعدة المجمعة.' : ''}</p>
+      {combo || s.signal === 'rsi30' ? null : b ? <Hit n={b.n} m5={b.move5_pct} b5={b.base5_pct} w20={b.worked_pct} b20={b.worked_base20_pct} /> : <div className="hs-hit">لسه مفيش تجربة كفاية على التاريخ للشرارة دي.</div>}
+    </div>; })}
+    {combo && lr ? <Hit n={lr.n} m5={lr.move5_pct} b5={lr.base5_pct} w20={lr.worked20_pct} b20={lr.worked_base20_pct} lead="الشرارتين مع بعض في نفس اليوم، والسهم بيتداول بمتوسط مليون جنيه في اليوم أو أكتر (القاعدة اللي اخترناها):" /> : null}
+    {t0 ? <div className="hs-tg">النتيجة بتتحدد كل إقفال لحد 20 جلسة: نجحت لو السهم لمس <b dir="ltr">{t0.target_up!.toFixed(2)}</b> قبل <b dir="ltr">{t0.target_down!.toFixed(2)}</b>، وفشلت لو العكس أو ما لمسش واحد منهم.</div> : null}
+    {nw && nw.news_ar ? (() => { const n = news(nw.news_ar); return <div className="hs-nw">الخبر: {n.txt}{n.src ? <> المصدر: {nw.news_url ? <a href={nw.news_url} target="_blank" rel="noopener noreferrer">{n.src}</a> : n.src}</> : null}</div>; })() : null}
+    <Link className="hs-go" to={'/s/' + a.code}>افتح صفحة السهم</Link>
+  </section>;
+}
+
+export function SignalList() {
+  const f = useLedger(); const ev = useEv();
+  if (f === undefined) return null;
+  const rows = rowsOf(f);
+  const by: Record<string, E[]> = {}; rows.forEach(s => { (by[s.code] = by[s.code] || []).push(s); });
+  const c = cnt(f); const tot = c ? Math.max(1, c.worked + c.failed + c.pending) : 1;
+  return <div>
+    {c ? <><div className="hs-ct"><div className="hs-c"><b dir="ltr">{f0(c.discovered_stocks)}</b><small>اكتشفنا</small></div><div className="hs-c p"><b dir="ltr">{f0(c.pending)}</b><small>لسه بتتقاس</small></div><div className="hs-c w"><b dir="ltr">{f0(c.worked)}</b><small>نجحت</small></div><div className="hs-c f"><b dir="ltr">{f0(c.failed)}</b><small>فشلت</small></div></div>
+      <div className="hs-bw"><div className="hs-bar" role="img" aria-label={"اتحسم " + (c.worked + c.failed) + " من " + c.discovered_stocks}><i style={{ width: (c.discovered_stocks ? ((c.worked / c.discovered_stocks) * 100) : 0) + '%', background: '#25b896' }} /><i style={{ width: (c.discovered_stocks ? ((c.failed / c.discovered_stocks) * 100) : 0) + '%', background: '#de575b' }} /></div><span>{f0(c.worked + c.failed)} من {f0(c.discovered_stocks)}</span></div>
+      <p className="hs-note">اكتشفنا: عدد الأسهم اللي ظهرت عليها شرارة وإحنا بنتابع السوق. العدد بيبدأ من صفر يوم الإطلاق{f && f.launched_at ? ' (' + dmy(f.launched_at) + ')' : ''} ومش من اختبار التاريخ. الشرارة بتظهر أثناء الجلسة، وبتتأكد عند الإقفال بس. العدّ بيبدأ من أول جلسة بعد إقفال الشرارة (اختراق أو حجم تداول)، وبنعد 20 جلسة من بعدها. لسه بتتقاس: أسهم من آخر 20 جلسة نتيجتها لسه ماتحسمتش. {DEF}</p></>
+      : <p className="hs-note">العدد لسه مش موجود: ملف الشرارات ماوصلش.</p>}
+    {rows.length ? <p className="hs-note" style={{ marginBottom: 8 }}>{rows.length === 1 ? 'شرارة واحدة' : rows.length === 2 ? 'شرارتين' : rows.length + ' شرارات'} على {Object.keys(by).length === 1 ? 'سهم واحد' : Object.keys(by).length === 2 ? 'سهمين' : Object.keys(by).length + ' أسهم'}، من آخر جلسة {dm(rows.map(r => r.fired_at).sort().slice(-1)[0])}</p> : null}
+    {Object.keys(by).length ? Object.keys(by).map(k => <Card key={k} list={by[k]} ev={ev} />) : <div className="hs-em">مفيش شرارة ظهرت لسه. أول ما تظهر هتلاقيها هنا فورًا.</div>}
+    {ev && ev.rsi30_label_ar ? <p className="hs-rsi"><b>شرح عام، مش على سهم معين.</b> تشبع بيع معناه ضغط بيع زايد عن اللزوم. {String(ev.rsi30_label_ar).replace(/^[^:]*:\s*/, '').replace(/\s*[—–]\s*/g, '، ').replace(/\(([\d,]+) مرة\)/, '($1 حالة)').replace(/من المرات/g, 'من الحالات').replace('بسرعة بعدها', 'خلال 5 جلسات بعدها').replace(/(في \d+(?:\.\d+)?% من الحالات)/, (m: string) => ev.locked_rule && ok(ev.locked_rule.base5_pct) ? m + '، وأي سهم عادي ' + ev.locked_rule.base5_pct.toFixed(1) + '%' : m)}</p> : null}
+    <p className="hs-ft">الشرارات بتظهر هنا وقت الجلسة، والتطبيق بيقرا الأسعار كل دقيقة وهو مفتوح. الشرارة اللي لسه مؤكدتش بتتأكد أو بتتشال عند الإقفال. نجحت وفشلت بتتحدث بعد الإقفال بس.</p>
+  </div>;
+}
+
+export function HomeTabs({ children }: { children: React.ReactNode }) {
+  const [t, setT] = useState<'m' | 's'>('m');
+  const f = useLedger(); const n = new Set(rowsOf(f).map(s => s.code)).size;
+  return <><style>{CSS}</style>
+    <div className="hs-tabs" role="tablist">
+      <button type="button" role="tab" className="hs-tab" aria-selected={t === 'm'} onClick={() => setT('m')}><span>السوق</span></button>
+      <button type="button" role="tab" className="hs-tab" aria-selected={t === 's'} onClick={() => setT('s')}><span>شرارات</span>{n > 0 ? <span className="hs-bd" aria-label={n + ' سهم عليه شرارة'}>{n}</span> : null}</button>
+    </div>
+    {t === 'm' ? <><Strip f={f} />{children}</> : <SignalList />}</>;
+}
+
+export const useSignalStocks = () => { const f = useLedger(); return new Set(rowsOf(f).map(s => s.code)).size; };
+export function SignalsPage() {
+  return <div className="eg-pad"><style>{CSS + ".hs-h1{font-size:18px;margin:56px 0 12px;color:#fff;clear:both}"}</style><h2 className="hs-h1">شرارة</h2><SignalList /></div>;
+}
