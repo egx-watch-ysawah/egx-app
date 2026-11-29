@@ -1,24 +1,35 @@
 {
  "code": "DGTZ",
  "name_ar": null,
- "app_batch": "B4",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no book value and no positive P/E"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
+ "status": "no_range",
  "price": 2.02,
- "method": "price_history_52w",
- "confidence": "low",
- "confidence_ar": "ثقة منخفضة: مفيش قيمة دفترية ولا ربحية موجبة من أي مصدر. ده أدنى وأعلى سعر في آخر 52 أسبوع بس، مش تقدير للسعر العادل.",
- "rung": 6,
- "method_ar": "مدى سعر تاريخي بس، مش تقدير للسعر العادل",
- "range": {
-  "low": 1.61,
-  "base": null,
-  "high": 8.04
- },
- "range_source": "TradingView scanner price_52_week_low/high, pulled 28 Nov 2026",
- "price_marker": "inside"
+ "basis": "none (recorded point only)",
+ "review_status": "PASS (market reviewer 07:31)",
+ "range": null,
+ "width_pct": null,
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": "مفيش نطاق لسهم DGTZ. نقطة مسجلة بس، مش تقييم: مفيش قيمة دفترية ولا ربحية موجبة من أي مصدر، فمفيش أساس لبناء نطاق. آخر سعر مسجل 2.02 بتاريخ 26 نوفمبر 2026. في آخر 52 أسبوع السعر اتحرك بين 1.61 و 8.04 جنيه، وده تاريخ السهم نفسه مش نطاق.",
+ "reference_only": null,
+ "headline_ar": "مفيش نطاق لسهم DGTZ. آخر سعر مسجل 2.02.",
+ "method_ar": "الطريقة: مفيش. نقطة مسجلة بس، مش تقييم.",
+ "lines_ar": [
+  "في آخر 52 أسبوع السعر اتحرك بين 1.61 و 8.04 جنيه، وده تاريخ السهم نفسه مش نطاق."
+ ],
+ "confidence_ar": "ثقة صفر: مفيش نطاق.",
+ "confidence_level": "none",
+ "sources": [
+  {
+   "label": "TradingView scan (26 Nov 2026 bar)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "migrated from price_history_52w card; facts kept"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }
