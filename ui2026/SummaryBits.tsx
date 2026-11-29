@@ -32,4 +32,4 @@ export function Gauge({ label, value, min, max, text, tick, tickLabel, tone, not
     <Tip t={tip} />
   </div>;
 }
-export const Unavail = ({ children }: { children: React.ReactNode }) => <div className="sm-un"><span>غير متوفر</span><p>{children}</p></div>;
+export const Unavail = ({ children }: { children: React.ReactNode }) => <div className="sm-un"><span>لسه مش موجود</span><p>{children}</p></div>;
