@@ -1,130 +1,130 @@
 {
- "code": "ACAP",
- "name_ar": "ايه كابيتال القابضة",
- "status": "range",
- "price": 6.84,
- "basis": "مكرر ربحية 8.73 لـ 13.76 مرة (الربع الأول والربع الأعلى لـ 8 شركات استثمار عقاري) على ربح السهم 0.8257 لآخر 12 شهر",
- "review_status": "PASS (market reviewer 03:17)",
- "range": {
-  "low": 7.21,
-  "base": 8.27,
-  "high": 11.36
- },
- "width_pct": 57.6,
- "width_definition": "high/low - 1",
- "price_marker": "below",
- "above_range_flag": false,
- "above_range_pct": null,
- "below_range_pct": -5.1,
- "eps": {
-  "main": 0.8257,
-  "basis": "ربح آخر 12 شهر = 718 مليون (سنة 2025) + 367.38 (9 شهور 2026) ناقص 481.58 (9 شهور 2025) = 603.8 مليون جنيه على 731.26 مليون سهم",
-  "shares": 731259770,
-  "shares_status": "731,259,770 سهم (القيمة السوقية على السعر في الفيد)؛ مفيش أسهم مجانية أو تجزئة معلقة",
-  "attributable_status": "صافي ربح مجمع من بيان الشركة؛ مش متأكد لو بعد حقوق الأقلية"
- },
- "multiples": {
-  "low": 8.7275,
-  "base": 10.01,
-  "high": 13.7625,
-  "labels": "الربع الأول 8.7275 مرة، الوسيط 10.01 مرة، الربع الأعلى 13.7625 مرة (8 شركات)، والأساس الوسيط"
- },
- "peers": [
-  {
-   "name": "Arab Developers Holding",
-   "pe": 27.39,
-   "date": "2026-11-26",
-   "source": "فيد (TradingView scan)"
+  "code": "ACAP",
+  "name_ar": "ايه كابيتال القابضة",
+  "status": "range",
+  "price": 6.84,
+  "basis": "مكرر ربحية 8.73 لـ 13.76 مرة (الربع الأول والربع الأعلى لـ 8 شركات استثمار عقاري) على ربح السهم 0.8257 لآخر 12 شهر",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 7.21,
+    "base": 8.27,
+    "high": 11.36
   },
-  {
-   "name": "Madinet Masr for Housing & Development",
-   "pe": 4.42,
-   "date": "2026-11-26",
-   "source": "فيد (TradingView scan)"
+  "width_pct": 57.6,
+  "width_definition": "high/low - 1",
+  "price_marker": "below",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_pct": -5.1,
+  "eps": {
+    "main": 0.8257,
+    "basis": "ربح آخر 12 شهر = 718 مليون (سنة 2025) + 367.38 (9 شهور 2026) ناقص 481.58 (9 شهور 2025) = 603.8 مليون جنيه على 731.26 مليون سهم",
+    "shares": 731259770,
+    "shares_status": "731,259,770 سهم (القيمة السوقية على السعر في بيانات السوق)؛ مفيش أسهم مجانية أو تجزئة معلقة",
+    "attributable_status": "صافي ربح مجمع من بيان الشركة؛ مش متأكد لو بعد حقوق الأقلية"
   },
-  {
-   "name": "El Obour Real Estate Investment",
-   "pe": 10.36,
-   "date": "2026-11-26",
-   "source": "فيد (TradingView scan)"
+  "multiples": {
+    "low": 8.7275,
+    "base": 10.01,
+    "high": 13.7625,
+    "labels": "الربع الأول 8.7275 مرة، الوسيط 10.01 مرة، الربع الأعلى 13.7625 مرة (8 شركات)، والأساس الوسيط"
   },
-  {
-   "name": "SODIC (Six of October Development & Investment)",
-   "pe": 7.58,
-   "date": "2026-11-26",
-   "source": "فيد (TradingView scan)"
+  "peers": [
+    {
+      "name": "Arab Developers Holding",
+      "pe": 27.39,
+      "date": "2026-11-26",
+      "source": "فيد (TradingView scan)"
+    },
+    {
+      "name": "Madinet Masr for Housing & Development",
+      "pe": 4.42,
+      "date": "2026-11-26",
+      "source": "فيد (TradingView scan)"
+    },
+    {
+      "name": "El Obour Real Estate Investment",
+      "pe": 10.36,
+      "date": "2026-11-26",
+      "source": "فيد (TradingView scan)"
+    },
+    {
+      "name": "SODIC (Six of October Development & Investment)",
+      "pe": 7.58,
+      "date": "2026-11-26",
+      "source": "فيد (TradingView scan)"
+    },
+    {
+      "name": "Pioneers Properties for Urban Development",
+      "pe": 9.66,
+      "date": "2026-11-26",
+      "source": "فيد (TradingView scan)"
+    },
+    {
+      "name": "Rowad Tourism (Al Rowad)",
+      "pe": 17.34,
+      "date": "2026-11-26",
+      "source": "فيد (TradingView scan)"
+    },
+    {
+      "name": "Utopia Real Estate Investment & Tourism",
+      "pe": 12.57,
+      "date": "2026-11-26",
+      "source": "فيد (TradingView scan)"
+    },
+    {
+      "name": "Zahraa Maadi Investment & Development",
+      "pe": 9.11,
+      "date": "2026-11-26",
+      "source": "فيد (TradingView scan)"
+    }
+  ],
+  "peer_stats": {
+    "n": 8,
+    "median": 10.01,
+    "q1": 8.7275,
+    "q3": 13.7625,
+    "note": "8 شركات استثمار عقاري، والشركة مستبعدة؛ روان توريست (17.34) نشاطها سياحة وحسبناها معاهم لأنها مطورة ومنتجعة، وأراب ديفيلوبرز (27.39) مطور عقاري كبير وفضلنا نحسبها بدل ما نشيلها"
   },
-  {
-   "name": "Pioneers Properties for Urban Development",
-   "pe": 9.66,
-   "date": "2026-11-26",
-   "source": "فيد (TradingView scan)"
-  },
-  {
-   "name": "Rowad Tourism (Al Rowad)",
-   "pe": 17.34,
-   "date": "2026-11-26",
-   "source": "فيد (TradingView scan)"
-  },
-  {
-   "name": "Utopia Real Estate Investment & Tourism",
-   "pe": 12.57,
-   "date": "2026-11-26",
-   "source": "فيد (TradingView scan)"
-  },
-  {
-   "name": "Zahraa Maadi Investment & Development",
-   "pe": 9.11,
-   "date": "2026-11-26",
-   "source": "فيد (TradingView scan)"
-  }
- ],
- "peer_stats": {
-  "n": 8,
-  "median": 10.01,
-  "q1": 8.7275,
-  "q3": 13.7625,
-  "note": "8 شركات استثمار عقاري، والشركة مستبعدة؛ روان توريست (17.34) نشاطها سياحة وحسبناها معاهم لأنها مطورة ومنتجعة، وأراب ديفيلوبرز (27.39) مطور عقاري كبير وفضلنا نحسبها بدل ما نشيلها"
- },
- "headline_ar": "السعر 6.84 تحت النطاق (7.21 لـ 11.36) بحوالي 5.1%.",
- "method_ar": "الطريقة: مكرر ربحية من 8.73 لـ 13.76 مرة (الربع الأول والربع الأعلى لـ 8 شركات استثمار عقاري، والأساس الوسيط 10.01 مرة) على ربح السهم 0.8257 لآخر 12 شهر.",
- "lines_ar": [
-  "الشركة بتكسب 0.8257 جنيه للسهم في آخر 12 شهر، والسعر بيساوي حوالي 8.28 مرة الأرباح.",
-  "الربح نزل 23.7% في 9 شهور 2026، والإيرادات زادت من 1.48 لـ 2.4 مليار جنيه.",
-  "وسيط مكرر الربحية لـ 8 شركات استثمار عقاري 10.01 مرة، والربع الأول 8.73 والربع الأعلى 13.76 مرة، والشركة أرخص من الربع الأول.",
-  "روان توريست نشاطها سياحة ومحسوبة معانا لأنها بتطور منتجعات، وأراب ديفيلوبرز مطور عقاري كبير ومحسوبة؛ شيلنا الاتنين النطاق يبقى أضيق.",
-  "البيان بيقول صافي ربح مجمع 367.38 مليون جنيه في 9 شهور 2026، ومش مفصول فيه نصيب حقوق الأقلية."
- ],
- "confidence_ar": "ثقة ضعيفة: الشركات اللي بنقارن بيها مطورين عقاريين والشركة قابضة، والربح مجمع ومش مفصول فيه حقوق الأقلية.",
- "confidence_level": "weak",
- "sources": [
-  {
-   "label": "نتائج 9 شهور 2026 (جريدة المال)",
-   "url": "https://almalnews.com/2147353/",
-   "date": "2026-11-15"
-  },
-  {
-   "label": "نتائج 9 شهور 2026 (AskBorsa)",
-   "url": "https://askborsa.com/company/ACAP/q3-2026",
-   "date": "2026-11-15"
-  },
-  {
-   "label": "نتائج السنة المالية 2025 (AskBorsa)",
-   "url": "https://askborsa.com/company/ACAP/fy-2025",
-   "date": "2026-03"
-  },
-  {
-   "label": "السعر والمكررات (TradingView scan)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
-  }
- ],
- "open_caveats": [
-  "الربح مجمع؛ حقوق الأقلية مش مفصولة في البيان",
-  "المقارنة بشركات تطوير عقاري مش قابضة",
-  "السعر من مصدر واحد (فيد)"
- ],
- "tier": 3,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+  "headline_ar": "السعر 6.84 تحت النطاق (7.21 لـ 11.36) بحوالي 5.1%.",
+  "method_ar": "الطريقة: مكرر ربحية من 8.73 لـ 13.76 مرة (الربع الأول والربع الأعلى لـ 8 شركات استثمار عقاري، والأساس الوسيط 10.01 مرة) على ربح السهم 0.8257 لآخر 12 شهر.",
+  "lines_ar": [
+    "الشركة بتكسب 0.8257 جنيه للسهم في آخر 12 شهر، والسعر بيساوي حوالي 8.28 مرة الأرباح.",
+    "الربح نزل 23.7% في 9 شهور 2026، والإيرادات زادت من 1.48 لـ 2.4 مليار جنيه.",
+    "وسيط مكرر الربحية لـ 8 شركات استثمار عقاري 10.01 مرة، والربع الأول 8.73 والربع الأعلى 13.76 مرة، والشركة أرخص من الربع الأول.",
+    "روان توريست نشاطها سياحة ومحسوبة معانا لأنها بتطور منتجعات، وأراب ديفيلوبرز مطور عقاري كبير ومحسوبة؛ شيلنا الاتنين النطاق يبقى أضيق.",
+    "البيان بيقول صافي ربح مجمع 367.38 مليون جنيه في 9 شهور 2026، ومش مفصول فيه نصيب حقوق الأقلية."
+  ],
+  "confidence_ar": "ثقة ضعيفة: الشركات اللي بنقارن بيها مطورين عقاريين والشركة قابضة، والربح مجمع ومش مفصول فيه حقوق الأقلية.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "نتائج 9 شهور 2026 (جريدة المال)",
+      "url": "https://almalnews.com/2147353/",
+      "date": "2026-11-15"
+    },
+    {
+      "label": "نتائج 9 شهور 2026 (AskBorsa)",
+      "url": "https://askborsa.com/company/ACAP/q3-2026",
+      "date": "2026-11-15"
+    },
+    {
+      "label": "نتائج السنة المالية 2025 (AskBorsa)",
+      "url": "https://askborsa.com/company/ACAP/fy-2025",
+      "date": "2026-03"
+    },
+    {
+      "label": "السعر والمكررات (TradingView scan)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "الربح مجمع؛ حقوق الأقلية مش مفصولة في البيان",
+    "المقارنة بشركات تطوير عقاري مش قابضة",
+    "السعر من مصدر واحد (فيد)"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26"
 }
