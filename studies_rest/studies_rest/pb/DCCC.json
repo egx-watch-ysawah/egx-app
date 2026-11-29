@@ -1,55 +1,58 @@
 {
   "code": "DCCC",
-  "name_ar": "دومينا للوساطة المالية",
-  "status": "range",
+  "name_ar": "دمياط لتداول الحاويات والبضائع",
+  "status": "no_range",
   "price": 10,
-  "basis": "placeholder quote 10 with zero volume; last real recorded trade 1.818 (Feb 2025), shown as a point",
-  "review_status": "PASS (market reviewer 03:17)",
-  "range": {
-    "low": 1.82,
-    "base": 1.82,
-    "high": 1.82
-  },
-  "width_pct": 0.0,
+  "basis": "none (no reliable range)",
+  "review_status": "PASS (market reviewer 05:54)",
+  "range": null,
+  "width_pct": null,
   "width_definition": "high/low - 1",
-  "price_marker": "above",
-  "above_range_flag": true,
-  "above_range_pct": 449.5,
-  "no_range_reason_ar": null,
+  "price_marker": null,
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": "مفيش نطاق لسهم دمياط لتداول الحاويات والبضائع. آخر إقفال موثق 9.35 جنيه في جلسة واحدة بحجم 98 سهم، والسجل مش متصل، والقوائم مش مقروءة عندنا، فمفيش أساس لنطاق.",
   "reference_only": null,
-  "headline_ar": "السعر المعروض 10 أعلى من آخر تداول حقيقي مسجل (1.82 حتى فبراير 2025) بحوالي 449%، ومفيش أي حاجة منشورة تثبته.",
-  "method_ar": "الطريقة: آخر سعر تداول حقيقي مسجل في المصادر اللي وصلنا لها هو 1.82 (ثابت عليه حتى فبراير 2025 حسب stockanalysis)، ومفيش قوائم منشورة ولا صفقات من ساعتها. السعر المعروض 10 مش مبني على أي صفقة موثقة، فمش داخل في أي حساب.",
+  "headline_ar": "مفيش نطاق لسهم دمياط لتداول الحاويات والبضائع. آخر إقفال موثق 9.35 جنيه في جلسة واحدة بحجم 98 سهم، والسعر المعروض 10 جنيه حوالي 7% فوقه.",
+  "method_ar": "الطريقة: مفيش. السجل السعري مش متصل: 9.35 جنيه في جلسة واحدة بحجم 98 سهم، وصفحة stockanalysis بتوقف عند 1.818 في فبراير 2025، وTradingView بيعرض لا صفقات. القوائم مش مقروءة عندنا، فمفيش أساس نبني عليه نطاق.",
   "lines_ar": [
-    "مفيش صفقات مسجلة على السهم في مصادر المتابعة (stockanalysis ومباشر)، والسعر 10 ظاهر من غير أي تداول.",
-    "آخر سعر مسجل 1.82 كان ثابت عليه لحد فبراير 2025 حسب صفحة السهم على stockanalysis، ومن ساعتها مفيش بيانات.",
-    "الناقص بالظبط: قوائم مالية، وضع الشركة التشغيلي، وأي صفقة حقيقية تبرر سعر 10."
+    "الشركة: دمياط لتداول الحاويات والبضائع، كود ISIN EGS42121C011، مقيدة في البورصة من 15 ديسمبر 2022، نشاط محطة حاويات في ميناء دمياط.",
+    "آخر إقفال موثق 9.35 جنيه، جلسة واحدة بحجم 98 سهم بس (قيمة تداول 916.30 جنيه) من إقفال سابق 8.91 (مباشر وFoudaLens).",
+    "صفحة stockanalysis بتوقف عند 1.818 في 20 فبراير 2025، وTradingView بيعرض لا صفقات، فالسجل بين الجلستين مش متصل.",
+    "السعر المعروض 10 جنيه حوالي 7% فوق آخر إقفال موثق (9.35).",
+    "القوائم مش مقروءة عندنا؛ الشركة مقيدة من 2022 وبتفصح، والصفحة اللي وصلناها على AskBorsa قديمة (سنة 2018)."
   ],
-  "confidence_ar": "ثقة ضعيفة جدًا لضعيفة: مفيش تداول ولا قوائم، والسعر المعروض غير موثق من أي مصدر.",
+  "confidence_ar": "ثقة ضعيفة جدًا لضعيفة: مفيش نطاق محسوب، والسجل السعري مش متصل.",
   "confidence_level": "very_weak_to_weak",
   "sources": [
     {
-      "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
-      "url": "https://scanner.tradingview.com/egypt/scan",
-      "date": "2026-11-26"
+      "label": "ملف الشركة والسعر (مباشر)",
+      "url": "https://www.mubasher.info/markets/EGX/stocks/DCCC/profile/",
+      "date": "2026-11-28"
     },
     {
-      "label": "صفحة السهم على stockanalysis (آخر سعر مسجل 1.818)",
-      "url": "https://stockanalysis.com/quote/egx/DCCC/",
+      "label": "السعر والتقييم (FoudaLens)",
+      "url": "https://foudalens.com/ar/stock/DCCC.CA",
       "date": "2026-11-28"
+    },
+    {
+      "label": "صفحة السهم وآخر سجل عندها (stockanalysis)",
+      "url": "https://stockanalysis.com/quote/egx/DCCC/company/",
+      "date": "2026-11-28"
+    },
+    {
+      "label": "ماسح TradingView (مصدر السعر)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
     }
   ],
   "open_caveats": [
-    "اسم الشركة العربي مترجم من وصف مورد البيانات مش من مصدر رسمي",
-    "وضع الشركة التشغيلي غير مؤكد"
+    "القوائم مش مقروءة عندنا (أقدم صفحة وصلناها على AskBorsa لسنة 2018)",
+    "السجل السعري مش متصل: جلسة 98 سهم على 9.35، وصفحة stockanalysis واقفة عند 1.818 (فبراير 2025)"
   ],
   "tier": 3,
   "as_of": "2026-11-26",
   "price_date": "2026-11-26",
-  "multiples": {
-    "low": null,
-    "base": null,
-    "high": null,
-    "labels": "no multiple: quote unbacked, last real trade 1.82 (Feb 2025)"
-  },
+  "multiples": null,
   "below_range_pct": null
 }
