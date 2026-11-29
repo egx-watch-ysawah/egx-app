@@ -5,10 +5,11 @@ import { FairInline, FAIR6 } from './ui2026/FairSix';
 import { FlowCombo } from './ui2026/FlowCombo';
 import { StatusBanner, UsdNote, useCur, useStatus, useNty, useSV, unitPx, arD } from './ui2026/StockStatus';
 const ComboOnly = ({ code }: { code: string }) => FAIR6.includes(code) ? null : <div className="sm fs-in"><FlowCombo k={code} /></div>;
-const NMO: Record<string, string> = {"EEP": "منصة مصر للتعليم", "NMIN": "النصر للتعدين", "OCAP": "أو جى كابيتال للاستثمارات ذات غرض الاستحواذ", "EGS370O1C013": "الشركة الوطنية للطباعة", "EGS65621C012": "النصر للإسكان والتعمير", "EGOTH": "المصرية العامة للسياحة والفنادق - إيجوث", "MITR": "مصر للسياحة", "NFCI": "النصر للأسمدة والصناعات الكيماوية", "CID": "تنمية الصناعات الكيماوية - سيد", "ALXD": "الإسكندرية للاستثمارات والتنمية العمرانية", "NBCC": "النصر للمباني والإنشاءات - ايجيكو", "TOUR": "التعمير السياحي", "MMHC": "المعمورة للتعمير والتنمية السياحية", "PMSC": "خدمات البترول البحرية", "ELAB": "المصرية لإنتاج الألكيل بنزين الخطي - إيلاب", "ENPI": "الهندسية للصناعات البترولية والكيماوية - إنبي"}; // official Arabic names where the feed has only English
+const NMO: Record<string, string> = {"ORHD": "أوراسكوم للتنمية مصر", "EEP": "منصة مصر للتعليم", "NMIN": "النصر للتعدين", "OCAP": "أو جى كابيتال للاستثمارات ذات غرض الاستحواذ", "EGS370O1C013": "الشركة الوطنية للطباعة", "EGS65621C012": "النصر للإسكان والتعمير", "EGOTH": "المصرية العامة للسياحة والفنادق - إيجوث", "MITR": "مصر للسياحة", "NFCI": "النصر للأسمدة والصناعات الكيماوية", "CID": "تنمية الصناعات الكيماوية - سيد", "ALXD": "الإسكندرية للاستثمارات والتنمية العمرانية", "NBCC": "النصر للمباني والإنشاءات - ايجيكو", "TOUR": "التعمير السياحي", "MMHC": "المعمورة للتعمير والتنمية السياحية", "PMSC": "خدمات البترول البحرية", "ELAB": "المصرية لإنتاج الألكيل بنزين الخطي - إيلاب", "ENPI": "الهندسية للصناعات البترولية والكيماوية - إنبي"}; // official Arabic names where the feed has only English
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from './shim';
 import { RefreshBar } from './refresh';
+import { LivePrice } from './ui2026/LivePrice';
 import { NEW } from './page';
 import { xList } from './ui2026/ExplainLists';
 import { ListHead, ListRow, ListNote, DayRange } from './ui2026/Lists';
@@ -156,7 +157,8 @@ export function OtherLight({ code, row, reason, unNode }: { code: string; row: a
   if (U && U.ok && !(U.s30.has(U.canon(code)) || U.s70.has(U.canon(code)) || U.sO.has(U.canon(code))) && !FAIR6.includes(code)) return <div className="eg-pad">{back}<p className="eg-note">السهم ده مش موجود في قايمة الأسهم عندنا.</p></div>;
   if (code === 'VLMR') return <div className="eg-pad">{back}<p className="eg-note">السهم ده مش معروض في التطبيق.</p></div>;
   if (!row) return <div className="eg-pad">{back}
-    {study || nty || NMO[code] || (UNn && UNn[code]) ? <h2 className="eg-h">{NMO[code] || (UNn && UNn[code]) || (study && study.record.name) || (nty && nty.name) || ''} <L>{code}</L></h2> : null}
+    <h2 className="eg-h">{NMO[code] || (UNn && UNn[code]) || (study && study.record.name) || (nty && nty.name) || ''} <L>{code}</L></h2>
+    <LivePrice k={code} />
     <StatusBanner k={code} />
     <UsdNote k={code} />
     {CARD_ON.has(code) ? <DecisionCard code={code} /> : null}
@@ -166,6 +168,7 @@ export function OtherLight({ code, row, reason, unNode }: { code: string; row: a
     {study ? <><StudyLight st={study} /><StudyLightFair st={study} /><TeamBlock code={code} /><NewsBlock code={code} /></> : null}</div>;
   if (nty && (nty.status === 'not_trading_yet' || nty.status === 'new_listing' || nty.status === 'temporary_listing_sme')) return <div className="eg-pad">{back}
     <h2 className="eg-h">{NMO[code] || row.name_ar || nty.name || row.name_en} <L>{code}</L></h2>
+    <LivePrice k={code} />
     <StatusBanner k={code} />
     <UsdNote k={code} />
     {CARD_ON.has(code) ? <DecisionCard code={code} /> : null}
@@ -174,6 +177,7 @@ export function OtherLight({ code, row, reason, unNode }: { code: string; row: a
   </div>;
   return <div className="eg-pad">{back}
     <h2 className="eg-h">{NMO[code] || row.name_ar || row.name_en} <L>{code}</L></h2>
+    <LivePrice k={code} />
     <StatusBanner k={code} />
     <Label />
     <div className="ot-px"><b dir="ltr">{fmt(row.last_price)}</b><small>{cur.short}</small><span className={row.change_percent >= 0 ? 'u' : 'd'} dir="ltr">{row.change_percent >= 0 ? '▲' : '▼'} {Math.abs(row.change_percent || 0).toFixed(2)}%</span></div>
