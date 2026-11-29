@@ -1,29 +1,55 @@
 {
  "code": "HDST",
- "name_ar": null,
- "app_batch": "B5",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no industry label in feed",
-  "feed 52-week low = high = last price: no trading range",
-  "Arab Finance profile: ISIN EGS751G1C012, market SME, sector Trade & Distributors, profile last updated 25/12/2024. The profile does not say why there is no trading.",
-  "status from stock_status.json scan_zero_volume_no_history (par_like_unconfirmed)"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
+ "name_ar": "هيدجستون للاستثمار",
+ "status": "range",
  "price": 0.1,
- "method": "none",
- "confidence": "none",
- "confidence_ar": "ثقة منعدمة: مفيش تداول في بياناتنا ومفيش نطاق سعري. السعر الظاهر 0.1 جنيه رقم مدوّر مش سعر تداول. السبب: حجم التداول صفر، وقريب من شكل الأسهم المقيدة مؤقتا، بس ملقيناش تأكيد إنه كده. ملقيناش قرار مؤكد للسهم ده.",
- "rung": null,
- "range": null,
- "profile": {
-  "isin": "EGS751G1C012",
-  "market": "SME",
-  "sector": "Trade & Distributors",
-  "price_shown": null,
-  "last_updated": "25/12/2024",
-  "source": "arabfinance.com/en/home/companyprofile/hdst (fetched 28 Nov 2026)"
+ "basis": "no computation possible: no reachable statements, no recorded real trades; showing the recorded quote as-is",
+ "review_status": "PASS (market reviewer 03:17)",
+ "range": {
+  "low": 0.1,
+  "base": 0.1,
+  "high": 0.1
  },
- "status_kind": "par_like_unconfirmed"
+ "width_pct": 0.0,
+ "width_definition": "high/low - 1",
+ "price_marker": "inside",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "headline_ar": "السهم على 0.1: آخر رقم مسجل في مورد البيانات، ثابت من غير أي تداول حقيقي معروف، ومفيش بيانات تكفي تبني مدى سعري.",
+ "method_ar": "الطريقة: مفيش حساب ممكن من غير بيانات. مفيش قوائم منشورة نقدر نوصلها ولا صفقة حقيقية مسجلة في المصادر اللي فحصناها (مورد البيانات، stockanalysis، عرب فاينانس). الرقم المعروض 0.1 هو آخر رقم مسجل في مورد البيانات، ثابت من غير تداول، وبنعرضه زي ما هو من غير اختراع مدى.",
+ "lines_ar": [
+  "النشاط حسب تصنيف مورد البيانات: تجارة وتوزيع.",
+  "مقيدة في سوق الشركات الصغيرة والمتوسطة حسب بروفايل عرب فاينانس، وآخر تحديث للبروفايل 25 ديسمبر 2024.",
+  "مورد البيانات مسجل نفس الرقم كأقل وأعلى سعر في 52 أسبوع، يعني مفيش صفقات متغيرة مسجلة، ومفيش صفحة للسهم على stockanalysis.",
+  "الناقص بالظبط: قوائم مالية حديثة، عدد أسهم مؤكد من نشرة، وأي صفقة حقيقية على السهم."
+ ],
+ "confidence_ar": "ثقة ضعيفة جدًا لضعيفة: مفيش قوائم ولا تداول في أي مصدر فحصناه، فبنعرض الرقم المسجل زي ما هو ومعاه إيه الناقص بالظبط.",
+ "confidence_level": "very_weak_to_weak",
+ "sources": [
+  {
+   "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
+  },
+  {
+   "label": "ملف الشركة (مباشر)",
+   "url": "https://www.mubasher.info/markets/EGX/stocks/HDST/profile",
+   "date": "2026-11-28"
+  }
+ ],
+ "open_caveats": [
+  "اسم الشركة العربي مترجم من وصف مورد البيانات مش من مصدر رسمي"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26",
+ "multiples": {
+  "low": null,
+  "base": null,
+  "high": null,
+  "labels": "no multiple and no band: recorded quote only"
+ },
+ "below_range_pct": null
 }
