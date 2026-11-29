@@ -1,4 +1,5 @@
 import React from 'react';
+import { dmy } from './RangeCard';
 import { verdict } from '../shared';
 import { LcFlag } from './LcFlag';
 import { loadAtrAll, atrOf, xTech, xRsi, xChg, xPos, xAtr, xVol, xRef } from './Explain';
@@ -46,7 +47,7 @@ export function StockChips({ s, code }: { s: any; code?: string }) {
               {val.lo != null && <div className="chp-rg" dir="ltr"><span>{val.lo}</span><span>المدى</span><span>{val.hi}</span></div>}
               {wide && <span className="chp-wd">مدى واسع: الرقم تقدير تقريبي، مش دقيق</span>}
               <p className="chp-s">ده وسيط {val.methods == null ? 'عدد لسه مش موجود من' : val.methods} طريقة حساب ({VAL_METHOD}) بتاريخ {VAL_ASOF}. السعر إقفال {val.price_date}. مش توصية.</p></details></div>; })())}
-      <p className="chp-s">لحد إقفال {s.date} · {s.sourceName || 'المصدر المجاني'} · وصف للي حصل، مش توصية.</p>
+      <p className="chp-s">لحد إقفال {dmy(s.date) || s.date} · {s.sourceName || 'المصدر المجاني'} · وصف للي حصل، مش توصية.</p>
     </section>
   );
 }
