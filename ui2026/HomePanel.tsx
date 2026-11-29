@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { URL_INDEX } from '../feed';
 import { xHome } from './Explain';
 import { MarketClock } from './MarketClock';
-import { ResultCard } from './ResultCard';
+import { RangeCard } from './RangeCard';
 import { useUni, UniSub } from './Universe';
 
 const INDICES_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/indices.json';
@@ -66,10 +66,10 @@ export function HomePanel() {
     <b dir="ltr"><span className="u">▲ {a.u}</span> <span className="d">▼ {a.d}</span></b></div>;
   return <section className="hp" aria-label="ملخص السوق">
     <MarketClock />
-    <ResultCard />
+    <RangeCard />
     {q && fin(q.close) && fin(q.chg) ? <div className="hp-ix"><small>EGX 30 · {ind.last_close ? 'آخر إقفال · ' + ind.last_close + (ind.lc_status && ind.lc_status !== 'confirmed' ? ' · ' + (FLAG[ind.lc_status] || 'غير مؤكد') : '') : ind.fetched_at_utc ? cairoDate(ind.fetched_at_utc) : ''}</small>
       <b dir="ltr">{q.close.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b>
-      <span className={q.chg >= 0 ? 'u' : 'd'} dir="ltr">{q.chg >= 0 ? '▲' : '▼'} {sg(q.chg)}%</span><p className="chp-x">{xHome.index}</p></div>
+      <span className={q.chg >= 0 ? 'u' : 'd'} dir="ltr">{q.chg >= 0 ? '▲' : '▼'} {Math.abs(q.chg).toFixed(2)}%</span><p className="chp-x">{xHome.index}</p></div>
       : <div className="hp-ix"><small>EGX 30</small><span className="hp-na">لسه مش موجود: مستوى المؤشر مش واصل دلوقتي</span></div>}
     <h3 className="hp-h">اتساع السوق {date ? '· ' + date : ''}</h3>
     <div className="hp-st big" dir="ltr"><i className="u" style={{ flex: up }} /><i className="f" style={{ flex: fl }} /><i className="d" style={{ flex: dn }} /></div>
