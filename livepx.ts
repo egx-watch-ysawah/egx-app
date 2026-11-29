@@ -5,16 +5,22 @@ export const LIVE_PRICES_URL = 'https://raw.githubusercontent.com/egx-watch-ysaw
 // Pilot: the live stock-page block shows only for these codes. Widen this one list to roll out to all stocks.
 export const LIVE_PRICE_CODES: string[] = ['ORHD'];
 // Rollout gate: false = pilot (ORHD only). true = every stock page and the portfolio fallback use live_prices.json. One flag for the release engineer.
-export const LIVE_PRICE_ALL = false;
+export const LIVE_PRICE_ALL = true;
 export const isLiveCode = (k: string) => LIVE_PRICE_ALL || LIVE_PRICE_CODES.includes(String(k).toUpperCase());
 export const STALE_MIN = 20; // a direct feed stamp older than this is stale
 export const FILE_STALE_MIN = 30; // file-based live sources (live_prices.json, signals files): the writer's stamp is the feed stamp, already up to 15 min old
 export const HOLD_OLD_CLOSE = ['ARCC', 'CIEB', 'ISPH', 'OBRI', 'TAQA']; // prev-close mismatch under investigation: stay on the last close until cleared
-export type LivePx = { price: number; chg: number; chg_abs: number; prev: number; volume: number };
+export type LivePx = { price: number; chg: number; chg_abs: number; prev: number; volume: number; has_ref?: boolean; last_trade?: boolean }; // has_ref === false: the writer has no official close for this code, so price only (no change, no arrow)
 export type LiveFile = { fetched_at_utc: string; source?: string; prices: Record<string, LivePx> } | null;
 let cur: LiveFile = null; let lastAt = 0; let busy = false; const subs = new Set<(f: LiveFile) => void>(); let timer: any = null;
+// Last-session close for stocks that are not in the bundled data: idx/index.json rows {code, close, date}. Used only as the day-change reference and the sanity check.
+export const IDXREF: Record<string, [number, string]> = {}; let refTried = 0;
+async function loadRef() {
+  if (Object.keys(IDXREF).length || Date.now() - refTried < 60000) return; refTried = Date.now();
+  try { const r = await fetch('idx/index.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const j = await r.json(); for (const x of (j && Array.isArray(j.rows) ? j.rows : [])) if (x && x.code && x.close > 0 && /^\d{4}-\d{2}-\d{2}$/.test(String(x.date || ''))) IDXREF[String(x.code)] = [x.close, String(x.date)]; } catch { /* no reference: those rows stay hidden */ }
+}
 async function load() {
-  if (busy || Date.now() - lastAt < 4000) return; busy = true; lastAt = Date.now();
+  if (busy || Date.now() - lastAt < 4000) return; busy = true; lastAt = Date.now(); await loadRef();
   try { const r = await fetch(LIVE_PRICES_URL + '?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && j.prices && typeof j.fetched_at_utc === 'string') { cur = j; subs.forEach(f => f(cur)); } } } catch { /* keep the last good file */ }
   busy = false;
 }
@@ -27,7 +33,8 @@ export const ageMin = (iso: string) => { const t = Date.parse(iso); return isNaN
 // A usable live row: in session, listed, not held back, numbers valid. lastClose is the shipped close; a prev that is far from it means the feed and our close disagree, so keep the old close.
 export function liveRow(f: LiveFile, k: string, lastClose?: number): { r: LivePx; stale: boolean } | null {
   if (!f || !inSessionNow() || HOLD_OLD_CLOSE.includes(k)) return null; const r = f.prices[k];
-  if (!r || !(r.price > 0) || !(r.prev > 0) || !Number.isFinite(r.chg) || !Number.isFinite(r.chg_abs)) return null;
-  if (lastClose && lastClose > 0 && Math.abs(r.prev / lastClose - 1) > 0.005) return null;
+  if (!r || !(r.price > 0)) return null;
+  if (r.has_ref !== false && (!(r.prev > 0) || !Number.isFinite(r.chg) || !Number.isFinite(r.chg_abs))) return null;
+  if (r.has_ref !== false && lastClose && lastClose > 0 && Math.abs(r.prev / lastClose - 1) > 0.005) return null;
   return { r, stale: ageMin(f.fetched_at_utc) > FILE_STALE_MIN };
 }
