@@ -1,3 +1,4 @@
+import { getIndex } from './sharedidx';
 import { useEffect, useState } from 'react';
 import { baseCloseDate } from './feed';
 // Same engine as egx.py + mkindex.py (RSI, MACD, SMA50/200, ATR, votes, scenario levels), run in the browser on Starta daily history
@@ -79,7 +80,7 @@ export function useClientStock(code: string, enabled: boolean) {
         if (!row) { on && setSt({ done: true, fail: 'السهم ده مش موجود في مصدر الأسعار الحي دلوقتي.', row: null }); return; }
         const raw = await fetch(HIST + (FEEDSYM[code] || code), { cache: 'no-store' }).then(x => { if (!x.ok) throw 0; return x.json(); });
         // The page shows the same base as every list: bars up to the lists' close date (idx/index.json), never a newer same-day bar from the history feed. The live price and its stamp are shown by the live block.
-        const ixj: any = await fetch('idx/index.json', { cache: 'no-store' }).then(x => (x.ok ? x.json() : null)).catch(() => null);
+        const ixj: any = await getIndex();
         const maxD = ixj && Array.isArray(ixj.rows) ? baseCloseDate(ixj.rows.filter((q: any) => q && q.code !== 'VLMR').map((q: any) => q.date)) || undefined : undefined;
         const b = buildStock(code, row.name_ar || row.name_en, raw, row, maxD);
         on && setSt('s' in b ? { done: true, s: b.s, row } : { done: true, fail: b.fail, row });
