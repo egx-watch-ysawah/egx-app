@@ -16,6 +16,7 @@ import { NewsBlock } from './news';
 import { FinVal6 } from './fv6';
 import { TopWarn } from './topwarn';
 import { StatusBanner } from './ui2026/StockStatus';
+import { LivePrice } from './ui2026/LivePrice';
 import { AllStocks } from './unavail';
 
 
@@ -54,7 +55,7 @@ export function Stock({ k }: { k: string }) {
     return <div className="eg-pad">
         <a className="eg-back" href="#/" onClick={e => { if (window.history.length > 1) { e.preventDefault(); window.history.back(); } }}>← محفظتي</a>
         <div className="eg-in">
-            <h2 className="eg-h">{s.name} <span dir="ltr">({k})</span></h2><MyPosition k={k}/><TopWarn k={k}/><StatusBanner k={k} />
+            <h2 className="eg-h">{s.name} <span dir="ltr">({k})</span></h2><LivePrice k={k}/><MyPosition k={k}/><TopWarn k={k}/><StatusBanner k={k} />
             {s.qualityChecked&&<p className="eg-note">إقفال <bdi>{((d:string)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?(+m[3])+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+m[2]-1]+' '+m[1]:String(d||'')})(s.date)}</bdi> · <L>{s.historyCount}</L> جلسة من <a href={s.source} target="_blank" rel="noreferrer"><bdi>{s.sourceName}</bdi></a></p>}
             <PartialHistory s={s}/>
             {s.ok&&<StockChips s={s} code={k}/>}{s.ok&&<StockGuide s={s} k={k} r={records[k]} chart={chartNode}/>}{s.partial&&s.bars?.length>1&&<Det title="الشارت المتاح" open><StockChart rows={mkRows(s.bars) as any} n={s.bars.length} t={{sma:true,vol:true,rsi:false,macd:false,plan:false,bb:false}} plan={{entry:0,stop:0,target:0,trail:0}}/></Det>}
