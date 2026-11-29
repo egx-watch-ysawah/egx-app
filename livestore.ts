@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useStarta, inSessionNow, baseCloseDate, isTradingDay, SESSION_CLOSE } from './feed';
 import { useLivePrices } from './livepx';
 import { quoteFor, LiveQ } from './ui2026/LivePrice';
+import { tvRef } from './tvclose';
 export type { LiveQ };
 export type LiveStore = { feed: ReturnType<typeof useStarta>; file: ReturnType<typeof useLivePrices> };
 export function useLiveStore(): LiveStore { const feed = useStarta(); const file = useLivePrices(); return { feed, file }; }
@@ -49,7 +50,7 @@ const overlayClosed = (d: any, st: LiveStore) => {
   let n = 0; const tss: string[] = []; let anyFile = false;
   const rows = d.rows.map((r: any) => {
     if (r.date !== LD || r.single_source === true || !(r.price > 0)) return r;
-    const q = closedSnap(st, r.code, r.price, LD); if (!q) return r;
+    const tb = tvRef(r.code, LD); const q = (tb ? closedSnap(st, r.code, tb.close, tb.date) : null) || closedSnap(st, r.code, r.price, LD); if (!q) return r; // a TradingView close newer than the shipped one is the base first
     if (q === 'over') return { ...r, over: true, live: false };
     n++; tss.push(q.ts); if (q.src !== 'Starta Markets') anyFile = true;
     return { ...r, price: q.price, chg: q.ch, live: true, snap: true, vol: q.vol, val: q.vol === null ? null : q.price * q.vol };
