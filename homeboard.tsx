@@ -223,7 +223,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
                 ? (() => { const ca = h.quantity * (s.close - h.averageCost); const cp = 100 * (s.close / h.averageCost - 1); return <span className={'hb-chip ' + cls(ca)}><small>تكلفة</small><b>{sgn(ca, 0)}</b><b>{ca >= 0 ? '▲' : '▼'} {Math.abs(cp).toFixed(2)}%</b></span>; })()
                 : null}
             </span>
-            <HoldingMini s={s} />
+            <HoldingMini s={s} code={h.symbol} base={snapMode ? 'لقطة ' + stamp(live ? live.at : '') : live || dataIsToday() ? 'سعر النهارده ' + stamp(live ? live.at : '') : 'إقفال آخر جلسة' + par(lastBarAr())} />
             <i className="hb-w" style={{ width: Math.min(100, h.weight) + '%' }} />
           </Link>
         ))}
