@@ -9,6 +9,13 @@ export type LiveStore = { feed: ReturnType<typeof useStarta>; file: ReturnType<t
 export function useLiveStore(): LiveStore { const feed = useStarta(); const file = useLivePrices(); return { feed, file }; }
 export const quote = (s: LiveStore, k: string): LiveQ | null => quoteFor(s.feed, s.file, k);
 export const liveOpen = () => inSessionNow();
+// One stamp for the whole app: the median stamp of every live quote the store holds (all stocks, both sources). Every screen shows this same time, so no screen looks fresher than another.
+export const storeStamp = (s: LiveStore): string | undefined => {
+  if (!s || !(s.feed || s.file)) return undefined;
+  const keys = new Set<string>([...Object.keys((s.feed && s.feed.rows) || {}), ...Object.keys((s.file && s.file.prices) || {})]);
+  const a: string[] = []; keys.forEach(k => { const q = quote(s, k); if (q && !q.stale && !q.over && q.ts) a.push(q.ts); });
+  a.sort(); return a.length ? a[Math.floor((a.length - 1) / 2)] : undefined; // median: one slow stock does not drag the stamp of the whole app, and each quote is already limited by its own staleness check
+};
 
 // Lists read the one shared price layer: a row is live only when the store has a verified price for it, so a list row and the stock page show the same number.
 // In session with at least one live row: a row with no live price keeps its shipped close but has no change (never a close-day change next to today's changes), and a rejected row has no price.
@@ -24,5 +31,5 @@ export const overlayRows = (d: any, st: LiveStore) => {
     return { ...r, chg: null, live: false, over: !!(q && q.over), vol: fv, val: null };
   });
   if (!n) return d;
-  return { ...d, rows, asof: tss.sort()[0] || (st.feed ? st.feed.at : st.file!.fetched_at_utc), src: anyFile ? 'tv' : 'starta', nLive: n }; // the stamp is the oldest among the live rows; the source is TradingView if any live row comes from the file
+  return { ...d, rows, asof: storeStamp(st) || tss.sort()[0] || (st.feed ? st.feed.at : st.file!.fetched_at_utc), src: anyFile ? 'tv' : 'starta', nLive: n }; // the stamp is the app-wide store stamp (storeStamp); the source is TradingView if any live row comes from the file
 };
