@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { useStarta, loadStarta, getFeed, sourceState, disagree } from './feed';
+import { useStarta, loadStarta, getFeed, sourceState, disagree, inSessionNow } from './feed';
 import { stampNote } from './scen';
 const hm = (iso?: string) => { try { return new Date(iso as string).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' }); } catch { return ''; } };
+const dmS = (iso?: string) => { try { return new Date(iso as string).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } };
 // Manual refresh: reloads the price feed on demand and says honestly what came back.
 export function RefreshBar({ at, src, none }: { at?: string | null; src?: 'starta' | 'tv' | null; none?: boolean } = {}) {
   const f0 = useStarta();
   const viaLp = src === 'tv' && !!at; // the board says which source its stamp comes from
-  const f = viaLp ? { at: at as string } : f0;
+  const f = at ? { at: at as string } : f0; // a board or list that passes its own stamp gets that stamp on both lines
   const [st, setSt] = useState<'idle' | 'load' | 'new' | 'same' | 'fail'>('idle');
   const [when, setWhen] = useState('');
   const go = async () => {
@@ -27,7 +28,7 @@ export function RefreshBar({ at, src, none }: { at?: string | null; src?: 'start
     : st === 'fail' ? 'مقدرتش أوصل للمصدر دلوقتي. لسه معروض آخر بيانات اتحمّلت.'
     : st === 'new' ? 'اتحدّث الساعة ' + when + '. آخر لقطة لأسعار الأسهم ' + snap + '.'
     : st === 'same' ? 'مفيش جديد من المصدر الساعة ' + when + '. آخر لقطة لأسعار الأسهم ' + snap + '.'
-    : f ? 'آخر لقطة لأسعار الأسهم ' + snap + ' · ' + stampNote(f.at, viaLp ? 30 : 20) : 'لسه ما اتحملتش لقطة أسعار.';
+    : f ? 'آخر لقطة لأسعار الأسهم ' + snap + (inSessionNow() ? ' · ' + stampNote(f.at, viaLp ? 30 : 20) : ' (' + dmS(f.at) + ')، السوق مقفول') : 'لسه ما اتحملتش لقطة أسعار.';
   const srcLine = none ? '' : viaLp ? 'لقطة الأسعار من TradingView (متأخر 15 دقيقة)، ومفيش مصدر تاني نقارن بيه' : sourceState.starta === 'ok' ? ('مصدر لقطة الأسعار: Starta Markets' + (sourceState.tv === 'ok' ? '، والاحتياطي TradingView للمقارنة' : '')) : sourceState.tv === 'ok' ? 'Starta Markets مش جاهز، لقطة الأسعار من TradingView (متأخر 15 دقيقة). السعر جاي من مصدر واحد، ومفيش مصدر تاني نقارن بيه.' : sourceState.starta === 'down' ? 'المصدرين مش جاهزين دلوقتي' : '';
   const dis = disagree.length ? ' المصدرين مختلفين في ' + disagree.length + ' سهم بأكتر من 1.5% (ممكن يكون فرق توقيت)، والمعروض الأحدث.' : '';
   return <div className="rf-bar">
