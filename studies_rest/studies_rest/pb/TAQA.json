@@ -1,51 +1,105 @@
 {
  "code": "TAQA",
  "name_ar": "طاقة عربية",
- "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، شركتين بس، النطاق من أقل رقم لأعلى رقم بينهم، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "status": "range",
  "price": 13.5,
- "price_date": "2026-11-26",
- "own_bvps": 1.5011,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 8.99,
- "peer_level": "sector_small",
- "peer_group_feed_label": "Utilities",
- "n_peers": 2,
+ "basis": "peer P/E (4 peers), TTM EPS 1.115 on 1,352.35m shares",
+ "review_status": "DRAFT v2 after reviewer challenge",
+ "range": {
+  "low": 16.08,
+  "base": 16.78,
+  "high": 17.48
+ },
+ "width_pct": 8.7,
+ "width_definition": "high/low - 1",
+ "price_marker": "below",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "eps": {
+  "main": 1.115,
+  "basis": "TTM attributable profit 1,508.22m (FY2025 1,053.04 - 9M 2025 700.02 + 9M 2026 1,155.20) over 1,352,353,800 shares; P/E 12.1",
+  "shares": 1352353800,
+  "shares_status": "issued 1,352,353,800 per AGM minutes 31 Mar 2026 and FS note 18; 18m treasury shares bought in 2025; feed implies ~1,348.35m, ~4m gap unresolved",
+  "attributable_status": "attributable to owners confirmed from FS"
+ },
+ "multiples": {
+  "low": 14.4,
+  "base": 15.0,
+  "high": 15.7,
+  "labels": "median (14.415) to Q3 (15.675) of 4 peers, standard percentile position 0.75 x (n-1); Q1 not used, range is median to Q3; median to Q3 is a judgment; no discount on either end"
+ },
  "peers": [
   {
-   "code": "EGAS",
-   "name_ar": null,
-   "pb": 1.3912942827585708,
-   "price": 48.08
+   "name": "وقود (قطر): توزيع وقود",
+   "pe": 12.03,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan, QSE)"
   },
   {
-   "code": "EGTS",
-   "name_ar": "المصرية للمنتجعات السياحية",
-   "pb": 25.04808810162971,
-   "price": 11.85
+   "name": "أدنوك للتوزيع (الإمارات)",
+   "pe": 13.61,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan, ADX)"
+  },
+  {
+   "name": "السويدي اليكتريك (مصر): بنية طاقة",
+   "pe": 15.22,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
+  },
+  {
+   "name": "أدنوك للغاز (الإمارات)",
+   "pe": 17.04,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan, ADX)"
   }
  ],
- "multiples": {
-  "low": 1.391,
-  "median": 13.22,
-  "high": 25.048,
-  "min": 1.3912942827585708,
-  "max": 25.04808810162971
+ "peer_stats": {
+  "n": 4,
+  "median": 14.415,
+  "q3": 15.675,
+  "note": "4 peers = the minimum; no pure Egyptian listed peer; السويدي مقارنة أبعد (بنية طاقة مش توزيع)"
  },
- "range": {
-  "low": 2.088,
-  "base": null,
-  "high": 37.6
- },
- "price_marker": "inside",
- "review_flags": [
-  "statement book value 1.50 differs from feed-implied 3.27 (ratio 0.46)",
-  "peer P/B spread very wide (min 1.39, max 25.05, median 25.05)"
+ "headline_ar": "السعر 13.50 تحت النطاق التقريبي (16.08 إلى 17.48) بحوالي 16%.",
+ "method_ar": "الطريقة: مكرر الربحية من 14.4 لـ 15.7 مرة (من الوسيط لحد الربع الأعلى لـ 4 شركات، وده حكم مش قاعدة) على ربح السهم 1.12 لآخر 12 شهر.",
+ "lines_ar": [
+  "المقارنة بـ 4 شركات توزيع وقود وغاز وطاقة (قطر والإمارات ومصر)، بدون خصم. شركات الخليج عملتها مربوطة بالدولار، فالمقارنة تقريبية.",
+  "الأرباح العائدة للمساهمين زادت 65% في 9 شهور 2026 لـ 1,155 مليون، والسعر بيساوي حوالي 12.1 مرة أرباح آخر 12 شهر.",
+  "مفيش توزيعات عن 2025: العمومية (31 مارس 2026) قررت ترحيل الأرباح. الشركة اشترت 18 مليون سهم خزينة في 2025.",
+  "إيرادات 9 شهور 24.4 مليار مقابل 18.4 مليار في نفس الفترة السنة اللي فاتت (من عمود المقارنة في قوائم 9 شهور 2026)."
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+ "confidence_ar": "ثقة ضعيفة: 4 شركات للمقارنة بس، 3 منها خليجية بعملات مختلفة، والنطاق ضيق وده حكم.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "FY2025 audited consolidated FS (PwC clean opinion 3 Mar 2026)",
+   "url": "https://static.mubasher.info/File.Mix_Announcement_File/A5F0FBC1-C542-4607-BC43-EA8F15CF61F8.pdf",
+   "date": "2026-03-03"
+  },
+  {
+   "label": "9M 2026 consolidated FS (limited review; comparative column gives 9M 2025 figures)",
+   "url": "https://foudalens.com/disclosures/TAQA.CA/financial_statement/2026-11-16_297995_1.pdf",
+   "date": "2026-11-16"
+  },
+  {
+   "label": "AGM minutes 31 Mar 2026 (share count, no dividend)",
+   "url": "https://foudalens.com/disclosures/TAQA.CA/board_agm/2026-04-01_285719_1.pdf",
+   "date": "2026-04-01"
+  },
+  {
+   "label": "H1 2026 results (Arab Finance via Zawya)",
+   "url": "https://www.zawya.com/en/capital-markets/equities/egypt-taqa-arabia-sees-65-yoy-higher-consolidated-profits-in-h1-2026-429227",
+   "date": "2026-08-13"
+  }
+ ],
+ "open_caveats": [
+  "Feed P/E for TAQA is null; range built from filings",
+  "Treasury share gap vs feed (~4m shares) unresolved",
+  "FS 9M EPS 0.847 vs 0.854 arithmetic on issued shares"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }
