@@ -1,13 +1,29 @@
-import json,sys,time,datetime,urllib.request,urllib.error
+import json,sys,os,time,datetime,urllib.request,urllib.error
 import numpy as np,pandas as pd
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from egx import ind,quality,RULES
+T0=time.monotonic()
+MAX_TOTAL_S=float(os.environ.get('MKINDEX_MAX_SECONDS','300'))   # whole run: after this nothing more is requested (the job step also has its own timeout-minutes)
+REQ_TIMEOUT_S=float(os.environ.get('MKINDEX_REQ_TIMEOUT','20'))  # one request (was 40 s for Starta, 30 s for TradingView)
+BREAKER_N=int(os.environ.get('MKINDEX_BREAKER','3'))             # this many symbols in a row that fail on the network: Starta counts as blocked for this run
+class SourceBlocked(Exception):pass
+def remaining():return MAX_TOTAL_S-(time.monotonic()-T0)
+def req_timeout():
+    r=remaining()
+    if r<=1:raise SourceBlocked('total time cap %ds reached'%MAX_TOTAL_S)
+    return min(REQ_TIMEOUT_S,r)
+def is_net_error(e):
+    # counts toward the breaker: our time cap, timeouts, connection errors, URLError (no answer), HTTP 429, 403 and 5xx. Not 404, 400 or other 4xx (one stock missing is not a blocked source).
+    if isinstance(e,SourceBlocked):return True
+    if isinstance(e,urllib.error.HTTPError):return e.code in (429,403) or e.code>=500
+    return isinstance(e,(urllib.error.URLError,TimeoutError,ConnectionError))
+STAGE=Path(os.environ.get('MKINDEX_STAGE','idx_stage'))   # per-stock files are written here and moved into idx/ only after a full run without a block
 TV='https://scanner.tradingview.com/egypt/scan'
 PORT=['MASR','BONY','HRHO','UNIP','PHAR','ORHD']
 def post(body):
     req=urllib.request.Request(TV,data=json.dumps(body).encode(),headers={'Content-Type':'application/json'})
-    return json.loads(urllib.request.urlopen(req,timeout=30).read())
+    return json.loads(urllib.request.urlopen(req,timeout=req_timeout()).read())
 def cols(lang,symset=None,tickers=None):
     b={'symbols':{'query':{'types':[]},'tickers':tickers or []},'columns':['name','description','close','change','volume'],'range':[0,400],'options':{'lang':lang}}
     if symset:b['symbols']={'symbolset':[symset]}
@@ -26,14 +42,15 @@ ar=cols('ar',tickers=tick);en=cols('en',tickers=tick)
 BACKOFF_S=(2,8,20)
 def fetch_json(url,opener=None,sleep=time.sleep):
     # Retry 429 and connection errors (HTTP 5xx too) with backoff, like scripts/fetch_flow_hist.py. Other errors raise at once.
-    opener=opener or (lambda u:urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=40).read())
+    opener=opener or (lambda u:urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=req_timeout()).read())
     last=None
     for attempt in range(1+len(BACKOFF_S)):
-        if attempt:sleep(BACKOFF_S[attempt-1])
+        if attempt:sleep(min(BACKOFF_S[attempt-1],max(0,remaining()-2)))
         try:return json.loads(opener(url))
         except urllib.error.HTTPError as e:
             last=e
             if e.code!=429 and e.code<500:raise
+        except SourceBlocked:raise
         except (urllib.error.URLError,TimeoutError,ConnectionError) as e:last=e
     raise last
 def hist(k):
@@ -104,6 +121,8 @@ def close_mismatch(P,tv_price):
     d=3 if tv_price<1 else 2
     return round(P,d)!=round(tv_price,d)
 Path('idx').mkdir(exist_ok=True)
+import shutil
+shutil.rmtree(STAGE,ignore_errors=True);STAGE.mkdir(parents=True)
 def write_atomic(path,text):
     # temp file in the same folder, then rename: a failed run never leaves a half-written file
     import os
@@ -141,24 +160,44 @@ def build(k,row,final=False):
       plan=plan,fire=fire,
       bars=[[str(i.date()),round(r.open,4),round(r.high,4),round(r.low,4),round(r.close,4),int(r.volume)] for i,r in df.tail(420).iterrows()],
       hi52=round(float(df.close.tail(250).max()),3),lo52=round(float(df.close.tail(250).min()),3),historyCount=len(df),historyWindowYears=3,fetchedAt=FETCHED_AT,source='https://startamarkets.com/symbol/'+k+'/history',sourceName='Starta Markets',qualityChecked=True,auto=True)
-    write_atomic(Path('idx/'+k+'.json'),json.dumps(s,ensure_ascii=False,separators=(',',':'),allow_nan=False))
+    write_atomic(STAGE/(k+'.json'),json.dumps(s,ensure_ascii=False,separators=(',',':'),allow_nan=False))
     row.update(ok=True,date=s['date'],votes=votes,close=s['close'],chg5=s['chg5'],atr_pct=round(atr/P*100,2))
     if row['price'] is None:row['price']=s['close']
 
-flagged=[]
+flagged=[];blocked=None;net_streak=0
 for k in allc:
     t=ar.get(k) or en.get(k)
     row=dict(code=k,name={'MASR':'مدينة مصر للإسكان والتعمير'}.get(k) or NAME_AR.get(k) or (ar.get(k) or ['',k])[1],price=(ar.get(k) or [0,0,None])[2],chg=(ar.get(k) or [0,0,0,None])[3],vol=(ar.get(k) or [0,0,0,0,None])[4],lists=[x for x,l in (('egx30',e30),('egx70',e70)) if k in l],full=k in PORT,ok=False)
     if row['price'] is not None and row['vol'] is not None:row['val']=row['price']*row['vol']
-    if k not in PORT:
+    if k not in PORT and blocked is None:
         try:
-            build(k,row)
+            build(k,row);net_streak=0
         except Exception as e:
             errors[k]=type(e).__name__+':'+str(e)[:60]
+            net_streak=net_streak+1 if is_net_error(e) else 0
+            if isinstance(e,SourceBlocked) or net_streak>=BREAKER_N:
+                blocked='%s after %s symbols (%s)'%('time cap' if isinstance(e,SourceBlocked) else '%d network failures in a row'%net_streak,len(summary)+1,errors[k]);print('STARTA BLOCKED:',blocked)
+    elif k not in PORT:errors[k]='SourceBlocked:skipped'
     row['historyWindowYears']=3
     if k in PORT and k in DJ:row['historyCount']=DJ[k]
     stamp_row(k,row,RS,PORT,DJL,errors)
     summary.append(row);time.sleep(0.15)
+def finish_blocked():
+    # Starta did not answer: idx/ is untouched (the fresh per-stock files only exist in the stage folder, which is deleted here), write only the status file.
+    shutil.rmtree(STAGE,ignore_errors=True)
+    # The app reads idx/source_status.json and shows the index part dated with last_ok.
+    prev=None
+    try:prev=json.loads(Path('idx/index.json').read_text()).get('asof')
+    except Exception:pass
+    prevst=None
+    try:prevst=json.loads(Path('idx/source_status.json').read_text())
+    except Exception:pass
+    last_ok=(prevst or {}).get('last_ok') if (prevst or {}).get('status')=='blocked' else prev
+    write_atomic(Path('idx/source_status.json'),json.dumps(dict(source='Starta Markets',status='blocked',checked_at=FETCHED_AT,last_ok=last_ok,reason=blocked,seconds=round(time.monotonic()-T0)),ensure_ascii=False))
+    print('index refresh skipped, source blocked; last good data:',last_ok);sys.exit(3)
+if blocked or (flagged and remaining()<45):
+    if not blocked:blocked='time cap before the close re-check'
+    finish_blocked()
 if flagged:
     # Starta may still be finalising these closes: ONE pause of 30 s, then re-fetch the flagged symbols together (at most 10).
     time.sleep(30)
@@ -168,6 +207,9 @@ if flagged:
             row.pop('single_source',None);errors.pop(k,None)   # the re-fetch worked: drop the flag and the error from the first pass
         except Exception as e:errors[k]=type(e).__name__+':'+str(e)[:60]
     for k,row in flagged[10:]:warnings[k]='closeMismatch (not re-fetched: more than 10 flagged); TradingView %s'%row['price']
+for _f in sorted(STAGE.glob('*.json')):os.replace(_f,Path('idx')/_f.name)   # full run without a block: all stock files move together, then the status and the index file
+shutil.rmtree(STAGE,ignore_errors=True)
+write_atomic(Path('idx/source_status.json'),json.dumps(dict(source='Starta Markets',status='ok',checked_at=FETCHED_AT,last_ok=RUN_NOW.isoformat(),seconds=round(time.monotonic()-T0)),ensure_ascii=False))
 write_atomic(Path('idx/index.json'),json.dumps(dict(asof=RUN_NOW.isoformat(),egx30=e30,egx70=e70,listsEffective='2026-09-01',listsNextReview='2027-03-01',listsVerified='2026-11-28',listsSource='بيان البورصة المصرية للمراجعة الدورية سبتمبر 2026 كما نشرته masrtimes.com/739069 وmubasher.info/news/4659538، ومقارنة مع TradingView. موقع البورصة نفسه مش بيفتح للقراءة الآلية، فالتحقق من البيان المنشور.',rows=summary,errors=errors,warnings=warnings,note70=json.loads(Path('index70.json').read_text())['source']),ensure_ascii=False,separators=(',',':'),allow_nan=False))
 real={c:e for c,e in errors.items() if not c.startswith('_')}
 print(len(summary),'rows',len(real),'errors',real)
