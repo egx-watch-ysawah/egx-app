@@ -1,88 +1,95 @@
 {
  "code": "ATQA",
  "name_ar": "مصر الوطنية للصلب - عتاقة",
- "status": "no_range",
+ "status": "range",
  "price": 9.52,
- "basis": "none (no reliable range)",
- "review_status": "PASS (ATQA v2, no-range card)",
- "range": null,
- "width_pct": null,
- "price_marker": null,
- "above_range_flag": false,
- "above_range_pct": null,
- "no_range_reason_ar": "مفيش نطاق لسهم عتاقة. جزء كبير من الربح جاي من إيرادات أخرى وعوائد استثمارات (219.6 مليون) تقريبا بنفس حجم الربح قبل الضرايب (210.35 مليون)، ومفيش مقارنة بشركة صلب مدرجة نعتمد عليها.",
- "reference_only": {
-  "price_to_run_rate_profit": 49,
-  "price_to_ttm_profit": 176,
-  "line_ar": "السعر بيساوي حوالي 49 مرة الربح الحالي."
+ "basis": "P/B (sector peers)",
+ "review_status": "PASS (market reviewer 07:56)",
+ "range": {
+  "low": 4.16,
+  "base": 6.22,
+  "high": 8.55
  },
- "headline_ar": "مفيش نطاق لسهم عتاقة. آخر سعر 9.52.",
- "method_ar": "الطريقة: مفيش. الربح مش جاي بالكامل من الصلب فمكرر الربحية مش مقياس يعتمد عليه.",
+ "width_pct": 105.5,
+ "price_marker": "above",
+ "above_range_flag": true,
+ "above_range_pct": 11.3,
+ "headline_ar": "السهم عند 9.52 فوق النطاق المحسوب (4.16 لـ 8.55) بحوالي 11.3%.",
+ "method_ar": "الطريقة: مكرر القيمة الدفترية لـ 4 شركات في قطاع الصناعات التحويلية في بيانات السوق من غير السهم، من 1.957 لـ 4.025 مرة والوسيط 2.928، على القيمة الدفترية للسهم 2.1236 جنيه (قوائم 30 سبتمبر 2026). النطاق بالجنيه من 4.16 لـ 8.55 والوسيط 6.22.",
  "lines_ar": [
-  "السعر بيساوي حوالي 49 مرة الربح الحالي.",
-  "ربح 9 شهور 2026 زاد 24% والمبيعات نزلت 33%، وإيرادات أخرى وعوائد استثمارات (219.6 مليون) تقريبا بنفس حجم الربح قبل الضرايب (210.35 مليون).",
-  "فروق العملة كانت خسارة 37.45 مليون، يعني مش هي سبب الزيادة.",
-  "ربح المقارنة المستخدم 141.31 مليون (ميستيل، المال، مباشر). مصدرين تانيين كتبوا 79.89 مليون، والمصادر مختلفة.",
-  "القيمة الدفترية للسهم 2.06 والسعر 9.52 (حوالي 4.6 مرة). مصنع البيليت: موافقة فنية على 500 ألف طن والترخيص لسه ماكتملش، ومش محسوب."
+  "ربح 9 شهور 2026: 175.6 مليون جنيه، فيه 122.0 مليون استرداد ضريبة أرباح رأسمالية على الأسهم بند مرة واحدة (ملاحظة 26)، والربح قبل البند ده 53.6 مليون جنيه (قوائم 30 سبتمبر 2026، فحص محدود).",
+  "حقوق الملكية 2,548.3 مليون جنيه على 1,200.0 مليون سهم (قيمة اسمية 0.50 جنيه) = 2.1236 جنيه للسهم، والسعر 9.52 عليها حوالي 4.48 مرة.",
+  "الشركة في تصنيف صناعة المعادن في بيانات السوق ومفيش فيه شركة تانية ليها مكرر قيمة دفترية، فالمقارنة على مستوى القطاع: 4 شركات من 0.837 لـ 5.522 مرة.",
+  "النطاق = 1.957 لـ 4.025 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي) على 2.1236 جنيه.",
+  "الربح فيه بند مرة واحدة، والتقييم على القيمة الدفترية عشان كده مش على الأرباح."
  ],
- "dossier_only_not_on_card": {
-  "ops": {
-   "sales_9m_m": 3550,
-   "gross_profit_m": 289.44,
-   "operating_profit_m": 130.61,
-   "other_income_m": 122.87,
-   "interest_income_m": 38.26,
-   "investment_returns_m": 96.72,
-   "interest_expense_m": 125.08,
-   "fx_loss_m": 37.45,
-   "provisions_m": 20.7,
-   "pretax_m": 210.35,
-   "net_m": 175.65
-  },
-  "per_ton": "market value 11.42bn over 780,000 t rebar capacity is about 14,600 EGP per ton; no free peer benchmark",
-  "ttm_profit_m": 65.1,
-  "eps_ttm": 0.054,
-  "eps_run_rate": 0.195,
-  "fy2025_m": 30.75,
-  "fy2024_m": 577.75,
-  "comparison_profit_conflict": "141.31m (MESteel, Al Mal, Mubasher) vs 79.89m (Banker News, Masrawy)"
- },
- "confidence_ar": "ثقة صفر على النطاق (مفيش نطاق).",
- "confidence_level": "none",
+ "confidence_ar": "ثقة ضعيفة: القوائم مقروءة والقيمة الدفترية منها، لكن المجموعة على مستوى القطاع فيها شركة كابلات وشركة سيراميك وشركة تجارة، مش صلب، والربح فيه بند مرة واحدة.",
+ "confidence_level": "weak",
  "sources": [
   {
-   "label": "9M 2026 (MESteel)",
-   "url": "https://mesteel.com/news/ataqas-net-profit-rises-24pct-yoy-in-jan-sep-2026",
-   "date": "2026-11-16"
-  },
-  {
-   "label": "9M income statement items (Banker News)",
-   "url": "https://www.banker.news/160835",
+   "label": "إفصاح الشركة، القوائم 30 سبتمبر 2026",
+   "url": "https://foudalens.com/disclosures/ATQA.CA/financial_statement/2026-11-15_297769_1.pdf",
    "date": "2026-11-15"
-  },
-  {
-   "label": "FY2025 (Mubasher)",
-   "url": "https://english.mubasher.info/news/4564357/",
-   "date": "2026-03-09"
-  },
-  {
-   "label": "9M (Al Mal)",
-   "url": "https://almalnews.com/2147429/",
-   "date": "2026-11-15"
-  },
-  {
-   "label": "Billet licence (Cairo24)",
-   "url": "https://www.cairo24.com/2533633",
-   "date": "2026-11-22"
   }
  ],
  "open_caveats": [
-  "No steel peer multiple",
-  "Split of other income and investment returns not in free sources",
-  "Comparison profit conflict between sources",
-  "Billet plan not valued; 1.5m t planned, 500,000 t technical approval"
+  "المجموعة على مستوى القطاع مش نفس النشاط",
+  "الربح فيه استرداد ضريبة 122.0 مليون بند مرة واحدة"
  ],
  "tier": 3,
  "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+ "price_date": "2026-11-26",
+ "width_definition": "high/low - 1",
+ "below_range_pct": null,
+ "multiples": {
+  "low": 1.957,
+  "median": 2.928,
+  "high": 4.025
+ },
+ "peers": [
+  {
+   "code": "LCSW",
+   "name": "ليسيكو مصر",
+   "pb": 0.837,
+   "date": "2026-11-26",
+   "source": "TradingView scanner egypt/scan (26 Nov bar)"
+  },
+  {
+   "code": "CERA",
+   "name": "العربية للخزف - سيراميكا ريماس",
+   "pb": 2.331,
+   "date": "2026-11-26",
+   "source": "TradingView scanner egypt/scan (26 Nov bar)"
+  },
+  {
+   "code": "SWDY",
+   "name": "السويدي إليكتريك",
+   "pb": 3.526,
+   "date": "2026-11-26",
+   "source": "TradingView scanner egypt/scan (26 Nov bar)"
+  },
+  {
+   "code": "AMII",
+   "name": "AMII",
+   "pb": 5.522,
+   "date": "2026-11-26",
+   "source": "TradingView scanner egypt/scan (26 Nov bar)"
+  }
+ ],
+ "n_peers": 4,
+ "peer_stats": {
+  "n": 4,
+  "q1": 1.957,
+  "median": 2.928,
+  "q3": 4.025,
+  "interpolation": "linear at position p*(n-1)",
+  "note": "4 شركات في قطاع الصناعات التحويلية في بيانات السوق من غير السهم؛ مكرراتهم من نفس المصدر",
+  "group": "Producer Manufacturing (sector)"
+ },
+ "own_bvps": 2.1236,
+ "own_bvps_date": "2026-09-30",
+ "own_bvps_source": "قوائم 30 سبتمبر 2026: حقوق ملكية 2,548.3 مليون على 1,200.0 مليون سهم",
+ "own_pb_at_price": 4.48,
+ "peer_group_feed_label": "Producer Manufacturing (sector)",
+ "peer_level": "sector"
 }
