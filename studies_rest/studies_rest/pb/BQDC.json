@@ -1,31 +1,119 @@
 {
- "code": "BQDC",
- "name_ar": null,
- "app_batch": "B4",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no book value and no positive P/E",
-  "new listing: first trade 2026-11-02 (bank announcement, Forbes Middle East), so the feed 52-week range covers about 3.5 weeks only"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
- "price": 5.33,
- "method": "price_history_52w",
- "confidence": "low",
- "confidence_ar": "ثقة منخفضة: مفيش قيمة دفترية ولا ربحية موجبة من أي مصدر. ده أدنى وأعلى سعر من أول تداول (2 نوفمبر 2026) لحد 26 نوفمبر بس، مش تقدير للسعر العادل.",
- "rung": 6,
- "method_ar": "مدى سعر تاريخي بس، مش تقدير للسعر العادل",
- "range": {
-  "low": 5.25,
-  "base": null,
-  "high": 5.91
- },
- "range_source": "TradingView scanner price_52_week_low/high, pulled 28 Nov 2026",
- "price_marker": "inside",
- "range_label": "since_first_trade",
- "single_source": {
-  "is_single_source": true,
-  "source": "TradingView only",
-  "as_of": "2026-11-26 close"
- }
+  "code": "BQDC",
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "status": "range",
+  "tier": 3,
+  "review_status": "PASS (market reviewer 03:17)",
+  "name_ar": "بنك القاهرة",
+  "price": 5.33,
+  "currency": "EGP",
+  "basis": "سعر على قيمة دفترية من جدول البنوك المعتمد من المراجعة (7 بنوك: الربع الأدنى 0.925 والوسط 1.18 والربع الأعلى 1.545 مرة)، الوسط حكم مش قاعدة، في القيمة الدفترية للسهم 4.61 (إجمالي حقوق الملكية 70.29 مليار في 30 سبتمبر 2026 على 15.25 مليار سهم (قيمة اسمية 2 جنيه)، من نشرة أرباح البنك الرسمية). بنكا التعمير والإسكان والكويت الوطني خارج المجموعة لحد ما المراجعة تحسم أرقامهم",
+  "range": {
+    "low": 4.26,
+    "base": 5.44,
+    "high": 7.12
+  },
+  "width_pct": 67.1,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_pct": null,
+  "bvps": {
+    "main": 4.61,
+    "basis": "إجمالي حقوق الملكية 70.29 مليار في 30 سبتمبر 2026 على 15.25 مليار سهم (قيمة اسمية 2 جنيه)، من نشرة أرباح البنك الرسمية؛ الرقم إجمالي حقوق الملكية زي ما هو منشور في النشرة ومش مذكور فيها إذا كان شامل حقوق أقلية",
+    "shares_status": "15.25 مليار سهم من نشرة البنك والشرق بلومبرغ"
+  },
+  "multiples": {
+    "low": 0.925,
+    "base": 1.18,
+    "high": 1.545,
+    "labels": "جدول البنوك المعتمد من المراجعة (7 بنوك)"
+  },
+  "peers": [
+    {
+      "name": "بنك فيصل الإسلامي (شهادة الجنيه): غير مؤكد",
+      "pb": 0.65,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "البنك السعودي المصري للاستثمار",
+      "pb": 0.92,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "بنك التصدير والاستيراد المصري: غير مؤكد",
+      "pb": 0.93,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "كريدي أجريكول مصر",
+      "pb": 1.18,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "أبوظبي الإسلامي - مصر",
+      "pb": 1.45,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "البنك التجاري الدولي",
+      "pb": 1.64,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "بنك قناة السويس: غير مؤكد",
+      "pb": 2.09,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    }
+  ],
+  "headline_ar": "السعر 5.33 جوه النطاق التقريبي (4.26 إلى 7.12، الوسط 5.44).",
+  "lines_ar": [
+    "صافي ربح 9 شهور 13.11 مليار جنيه (زيادة 5%، وبحوالي 19% لو اتشالت بنود 2025 غير المتكررة زي فايدة القرض المساندة).",
+    "البنك اتقيد في البورصة 2 نوفمبر 2026، فتاريخ التداول قصير (حوالي 3 أسابيع ونص).",
+    "العائد على متوسط حقوق الملكية 26.3% والكفاية الرأسمالية 22.15% حسب نشرة البنك.",
+    "السعر أعلى من القيمة الدفترية للسهم (4.61) بحوالي 16%."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: السهم اتقيد من حوالي 3 أسابيع بس، وأرقام 3 من بنوك المقارنة غير مؤكدة.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "نشرة أرباح 9 شهور 2026 الرسمية (بنك القاهرة)",
+      "url": "https://www.bdc.com.eg/bdcwebsite/dam/jcr:021fcf3c-47c0-443b-810d-050e7ac05fbe/BDC-Earnings%20Release-Sept-2026.pdf",
+      "date": "2026-11-11"
+    },
+    {
+      "label": "عدد الأسهم 15.25 مليار (الشرق بلومبرغ)",
+      "url": "https://asharqbusiness.com/stocks/security/BQDC:EC/",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "المقارنات والسعر (مسح TradingView المجاني)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "السهم متقيد من 2 نوفمبر 2026 فقط",
+    "سعر الإغلاق في ملف التطبيق 5.40 مقابل 5.33 في المسح، فرق جلسة أو مصدر، استخدمنا 5.33",
+    "غير مذكور في نشرة البنك إذا كان إجمالي حقوق الملكية شامل حقوق أقلية"
+  ],
+  "peer_stats": {
+    "quartile_method": "interpolated",
+    "n": 7,
+    "q1": 0.925,
+    "median": 1.18,
+    "q3": 1.545,
+    "basis": "price/book",
+    "set": "canonical banks QA"
+  },
+  "method_ar": "الطريقة: سعر على قيمة دفترية من جدول البنوك المعتمد (7 بنوك: 0.925 / 1.18 / 1.545 مرة) على القيمة الدفترية للسهم من نشرة البنك."
 }
