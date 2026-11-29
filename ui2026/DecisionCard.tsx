@@ -15,6 +15,16 @@ const f2 = (v: number) => (v < 0 ? 'ناقص ' : '') + Math.abs(v).toFixed(Math.
 const N = ({ v }: { v: number }) => (v < 0 ? <bdi>ناقص <bdi dir="ltr">{f2(Math.abs(v))}</bdi></bdi> : <bdi dir="ltr">{f2(v)}</bdi>);
 let cache: Promise<any> | null = null;
 const ld: Record<string, Promise<any>> = {};
+// pb files: a failed or slow fetch is retried (3 tries, 12 s each) and never cached as "no file"; only a real 404 means the stock has no card.
+const FAILED = 'fail';
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+const pload = (c: string): Promise<any> => ld['pb/' + c] || (ld['pb/' + c] = (async () => {
+  for (let i = 0; i < 3; i++) {
+    try { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 12000); const r = await fetch('studies_rest/studies_rest/pb/' + c + '.json', { cache: 'no-store', signal: ac.signal }); clearTimeout(t); if (r.ok) return await r.json(); if (r.status === 404) return null; } catch { /* retry */ }
+    await sleep(1200 * (i + 1));
+  }
+  delete ld['pb/' + c]; return FAILED;
+})());
 const load = (f: string) => ld[f] || (ld[f] = fetch('studies_rest/studies_rest/' + f, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
 
 const CSS = `
@@ -47,7 +57,6 @@ const PBCSS = `
 .dc-det{margin:10px 0 0}.dc-det summary{min-height:44px;display:flex;align-items:center;font-size:13px;color:#b4bac4;cursor:pointer}
 .dc-det ul{margin:0;padding-inline-start:20px;font-size:12.5px;line-height:1.9;color:#b4bac4}
 `;
-const pload = (c: string) => load('pb/' + c + '.json');
 const nameOf = (p: any) => (p && p.name_ar ? p.name_ar : <bdi dir="ltr">{p && p.code}</bdi>);
 const LEVEL: Record<string, string> = { industry: 'من نفس النشاط', sector: 'من قطاع أوسع مش نفس النشاط', industry_small: 'من نفس النشاط، وعددهم قليل', sector_small: 'من قطاع أوسع مش نفس النشاط، وعددهم قليل' };
 const NOR = (st: string, ms: string) => (st === 'non_egp' ? 'النطاق بالجنيه بس، والسهم ده بيتداول بالدولار.'
@@ -129,18 +138,19 @@ function Final6({ d, price, pdt, prev, style, head, foot }: { d: any; price: num
 }
 
 function PBCard({ code, close, date: dt, prev }: { code: string; close?: number; date?: string; prev?: number }) {
-  const [d0, setD] = useState<any>(undefined);
+  const [d0, setD] = useState<any>(undefined); const [rt, setRt] = useState(0);
   const d = d0 && typeof d0.price === 'string' && d0.price.trim() !== '' && isFinite(Number(d0.price)) ? { ...d0, price: Number(d0.price) } : d0;
   const stx = useStatus(code);
   // status stocks: price is the last real close with its own date (none for stocks that never traded)
   const sp = stx && !['not_trading_yet', 'temporary_listing_sme'].includes(stx.status) && typeof stx.last_close === 'number' && stx.last_close > 0 && stx.last_traded ? stx : null;
-  useEffect(() => { let on = true; pload(code).then(j => on && setD(j)); return () => { on = false; }; }, [code]);
-  const style = <style>{CSS + PBCSS}</style>;
+  useEffect(() => { let on = true; setD(undefined); pload(code).then(j => on && setD(j)); return () => { on = false; }; }, [code, rt]);
+  const style = <style>{CSS + PBCSS}</style>; const foot0 = <p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>;
   const sess = '2026-11-26';
   const ddiff = (a: string, b: string) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
   const stale = !!sp && ['halted', 'dormant', 'thin'].includes(stx.status) && ddiff(String(sp.last_traded), sess) > 14;
   const date = dt ? String(dt).slice(0, 10) : '';
-  if (d === undefined) return null;
+  if (d === undefined) return <section className="dc" aria-label="ملخص القرار">{style}{<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>}<p className="dc-ft">بيتحمّل النطاق...</p></section>;
+  if (d === FAILED) return <section className="dc" aria-label="ملخص القرار">{style}{<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>}<div className="dc-v">مقدرتش أحمّل النطاق دلوقتي. ده مش معناه إن مفيش نطاق للسهم.</div><button type="button" className="eg-chip" style={{ minHeight: 44, marginTop: 8 }} onClick={() => setRt(x => x + 1)}>جرب تاني</button>{foot0}</section>;
   if (d && d.headline_ar && Array.isArray(d.lines_ar) && (typeof d.price === 'number' || d.price === null)) {
     const live = typeof close === 'number' && close > 0 && date;
     return <Final6 d={d} price={live ? close! : d.price} pdt={live ? date : String(d.price_date || d.as_of || '')} prev={prev} style={style} head={<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>} foot={<p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>} />;
