@@ -45,7 +45,7 @@ export function HomePanel() {
   }, []);
   if (!ix) return <section className="hp"><p className="eg-note">بحمّل...</p></section>;
   const rows: any[] = ix.rows ? ix.rows.filter((r: any) => fin(r.chg) && (r.ok !== false || r.full === true)) : [];
-  if (!rows.length) return <section className="hp"><p className="hp-na">غير متوفر: مقدرتش أقرا بيانات الأسهم دلوقتي.</p></section>;
+  if (!rows.length) return <section className="hp"><p className="hp-na">لسه مش موجود: مقدرتش أقرا بيانات الأسهم دلوقتي.</p></section>;
   const date = (rows.find((r: any) => r.date) || {}).date as string | undefined;
   const up = rows.filter(r => r.chg > 0).length, dn = rows.filter(r => r.chg < 0).length, fl = rows.length - up - dn;
   const sorted = [...rows].sort((a, b) => b.chg - a.chg);
@@ -70,7 +70,7 @@ export function HomePanel() {
     {q && fin(q.close) && fin(q.chg) ? <div className="hp-ix"><small>EGX 30 · {ind.last_close ? 'آخر إقفال · ' + ind.last_close + (ind.lc_status && ind.lc_status !== 'confirmed' ? ' · ' + (FLAG[ind.lc_status] || 'غير مؤكد') : '') : ind.fetched_at_utc ? cairoDate(ind.fetched_at_utc) : ''}</small>
       <b dir="ltr">{q.close.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b>
       <span className={q.chg >= 0 ? 'u' : 'd'} dir="ltr">{q.chg >= 0 ? '▲' : '▼'} {sg(q.chg)}%</span><p className="chp-x">{xHome.index}</p></div>
-      : <div className="hp-ix"><small>EGX 30</small><span className="hp-na">غير متوفر: مستوى المؤشر مش واصل دلوقتي</span></div>}
+      : <div className="hp-ix"><small>EGX 30</small><span className="hp-na">لسه مش موجود: مستوى المؤشر مش واصل دلوقتي</span></div>}
     <h3 className="hp-h">اتساع السوق {date ? '· ' + date : ''}</h3>
     <div className="hp-st big" dir="ltr"><i className="u" style={{ flex: up }} /><i className="f" style={{ flex: fl }} /><i className="d" style={{ flex: dn }} /></div>
     <div className="hp-lg" dir="ltr"><span className="u">▲ {up} طالع</span><span className="f">{fl} ثابت</span><span className="d">▼ {dn} نازل</span></div>
@@ -84,7 +84,7 @@ export function HomePanel() {
       <div className="hp-b" dir="ltr"><i className="g" style={{ width: Math.max(3, (r.val / lm) * 100) + '%' }} /></div>
       <span className="hp-v" dir="ltr">{Math.round(r.val / 1e6).toLocaleString('en-US')}</span></Link>)}
     <p className="chp-x">{xHome.value}</p>
-    <p className="hp-na">القطاعات: غير متوفر، مفيش تقسيم قطاعي رسمي من البورصة هنا. أسهم محددة بس عليها تصنيف مزود البيانات في صفحة تحليلها.</p>
+    <p className="hp-na">القطاعات: لسه مش موجود، مفيش تقسيم قطاعي رسمي من البورصة هنا. أسهم محددة بس عليها تصنيف مزود البيانات في صفحة تحليلها.</p>
     <p className="hp-note">الأسهم المحسوبة: <bdi dir="ltr">{rows.length}</bdi> سهم من <bdi dir="ltr">EGX 30</bdi> و<bdi dir="ltr">EGX 70</bdi>{Array.isArray(ix.rows) && ix.rows.length > rows.length ? <>، لا يشمل <bdi dir="ltr">{ix.rows.length - rows.length}</bdi> أسهم بياناتها ناقصة أو مش مظبوطة.</> : '.'} أسعار متأخرة من Starta Markets. مش توصية.</p>
     <UniSub u={U} />
   </section>;
