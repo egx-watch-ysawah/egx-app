@@ -13,6 +13,19 @@ def req_timeout():
     r=remaining()
     if r<=1:raise SourceBlocked('total time cap %ds reached'%MAX_TOTAL_S)
     return min(REQ_TIMEOUT_S,r)
+def starta_gate(path='idx/source_status.json',hours=6):
+    # reason when source_status.json says blocked and checked_at is under `hours` old, else None. Local file only, no request.
+    try:
+        st=json.loads(Path(path).read_text())
+        if st.get('status')!='blocked':return None
+        age=(datetime.datetime.now(ZoneInfo('Africa/Cairo'))-datetime.datetime.fromisoformat(st['checked_at'])).total_seconds()/3600
+        if 0<=age<hours:return 'blocked at %s (%.1f h ago): %s'%(st['checked_at'],age,st.get('reason'))
+    except Exception:pass
+    return None
+_gate=starta_gate()
+if _gate:
+    # exit 3 = blocked (daily.yml keeps the committed idx). source_status.json is NOT rewritten, so checked_at keeps its real time and the 6 h window ends.
+    print('Starta skipped, no request made:',_gate);sys.exit(3)
 def is_net_error(e):
     # counts toward the breaker: our time cap, timeouts, connection errors, URLError (no answer), HTTP 429, 403 and 5xx. Not 404, 400 or other 4xx (one stock missing is not a blocked source).
     if isinstance(e,SourceBlocked):return True
@@ -49,7 +62,8 @@ def fetch_json(url,opener=None,sleep=time.sleep):
         try:return json.loads(opener(url))
         except urllib.error.HTTPError as e:
             last=e
-            if e.code!=429 and e.code<500:raise
+            if e.code in (429,403):raise   # blocked: no retry
+            if e.code<500:raise
         except SourceBlocked:raise
         except (urllib.error.URLError,TimeoutError,ConnectionError) as e:last=e
     raise last
@@ -175,8 +189,8 @@ for k in allc:
         except Exception as e:
             errors[k]=type(e).__name__+':'+str(e)[:60]
             net_streak=net_streak+1 if is_net_error(e) else 0
-            if isinstance(e,SourceBlocked) or net_streak>=BREAKER_N:
-                blocked='%s after %s symbols (%s)'%('time cap' if isinstance(e,SourceBlocked) else '%d network failures in a row'%net_streak,len(summary)+1,errors[k]);print('STARTA BLOCKED:',blocked)
+            if isinstance(e,SourceBlocked) or net_streak>=BREAKER_N or (isinstance(e,urllib.error.HTTPError) and e.code in (429,403)):
+                blocked='%s after %s symbols (%s)'%('time cap' if isinstance(e,SourceBlocked) else ('HTTP %s, no retry'%e.code if isinstance(e,urllib.error.HTTPError) and e.code in (429,403) else '%d network failures in a row'%net_streak),len(summary)+1,errors[k]);print('STARTA BLOCKED:',blocked)
     elif k not in PORT:errors[k]='SourceBlocked:skipped'
     row['historyWindowYears']=3
     if k in PORT and k in DJ:row['historyCount']=DJ[k]
