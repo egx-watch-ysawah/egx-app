@@ -10,6 +10,7 @@ Rules:
  - code list = pb/*.json file names plus every code with bars. HOLD_OLD_CLOSE codes, stocks with status not_trading_yet / no_trades_in_data / halted, and rows with |chg| over 10.5%, volume 0 and no-reference rows with no reference or too far from it (12% +3% per extra session, cap 25%) or a reference older than 5 sessions are not written (listed in held_back{}).
  - a code with bars gets price, chg, chg_abs, prev, has_ref:true. A code without bars gets price, volume, has_ref:false (price only, no day change).
  - every row also carries src ('tv'), ut (update time, epoch s) and date (its Cairo date) as display stamps; they never trigger a rewrite and change no other rule.
+ - reference close: the last bar in idx/CODE.json before today; when Starta's bar for the previous session is missing and tv_close_rows.json holds that session for the code, its close is the reference and the row carries ref_src 'tv' and ref_date.
  - incomplete run (fewer than 90% of codes priced, or the request fails): exit 1, the old file stays.
  - the file is rewritten only when a price changed or the old stamp is older than 12 minutes (the app calls a stamp over 20 minutes old stale).
 """
@@ -19,6 +20,8 @@ from live_common import *
 
 def fetch(codes):
     rows = {}
+    if os.environ.get('LIVE_SCAN_FILE'):      # tests only: {"rows": {CODE: [close, change, volume, update_mode, update_time]}}
+        return json.load(open(os.environ['LIVE_SCAN_FILE']))['rows']
     for i in range(0, len(codes), 100):
         chunk = codes[i:i + 100]
         body = json.dumps({'symbols': {'tickers': ['EGX:' + c for c in chunk]}, 'columns': ['close', 'change', 'volume', 'update_mode', 'update_time']}).encode()
@@ -100,6 +103,13 @@ def main():
     index_rows = {x.get('code'): x for x in ((load_json('idx/index.json', {}) or {}).get('rows') or []) if isinstance(x, dict)}
     status = {x.get('code'): x for x in ((load_json('stock_status.json', {}) or {}).get('stocks') or []) if isinstance(x, dict)}
     rows = fetch(codes)
+    tvr, tv_top = {}, None
+    if os.path.exists('tv_close_rows.json'):
+        try:
+            _t = json.load(open('tv_close_rows.json', encoding='utf-8'))
+            tvr, tv_top = (_t.get('rows') or {}), str(_t.get('date') or '')
+        except Exception as e:
+            print('WARNING: tv_close_rows.json is unreadable (%s); day change uses the Starta close only' % e, file=sys.stderr)
     prices, missing, rejected, mism, held = {}, [], [], [], {}
     for c in codes:
         d = rows.get(c)
@@ -120,6 +130,14 @@ def main():
             held[c] = 'no_volume_today'; continue
         h = history_before(bars[c], today) if c in bars else []
         ref = float(h[-1][4]) if h else None
+        ref_tv = None
+        t = tvr.get(c)
+        if h and isinstance(t, dict) and t.get('counted_as_close') and t.get('status') == 'pending_starta' and isinstance(t.get('close'), (int, float)) and t['close'] > 0 and tv_top and str(t.get('session_date')) == tv_top:
+            # Starta's bar for the previous session has not landed: the TradingView close (tv_close_rows.json, written by signals_gen.py) is the reference,
+            # only when it is the very next session after our last bar AND the trading day right before today. Starta's own bar wins as soon as idx has it (then h[-1] is that date).
+            sd = str(t.get('session_date') or '')
+            if str(h[-1][0]) < sd < today and sessions_between(str(h[-1][0])[:10], sd, hol) == 1 and sessions_between(sd, today, hol) == 1:
+                ref = float(t['close']); ref_tv = sd
         if ref is None:
             # no bars for this code: price only (no day change, no arrow). Reference = idx/index.json close, else pb/CODE.json price, each with its own date.
             # Allowed distance: 12% + 3% per extra session after the first since that date, capped at 25%; older than 5 sessions is held. Single source, so never a change.
@@ -144,6 +162,7 @@ def main():
         if g == 'noPrev':
             mism.append(c)
         prices[c] = {'price': round(price, 4), 'chg': round(chg, 4), 'chg_abs': round(price - prev, 4), 'prev': round(prev, 4), 'volume': int(vol), 'has_ref': True, **stamp}
+        if ref_tv: prices[c].update(ref_src='tv', ref_date=ref_tv)   # the day change is against a TradingView close that Starta has not confirmed yet
     need = len([c for c in codes if c not in held])
     if len(prices) < 0.9 * need:
         raise SystemExit('incomplete (%d of %d priced), keeping the old file' % (len(prices), need))
