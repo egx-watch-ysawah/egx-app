@@ -1,108 +1,108 @@
 {
-  "code": "SEIGA",
-  "name_ar": "السعودية المصرية للاستثمار والتمويل (الشريحة الدولارية)",
-  "status": "range",
-  "price": 0.95,
-  "basis": "P/B of 3 investment cos (min/median/max, n<4), BVPS 120.18 EGP = $2.19 at 54.82 (equity 600.9m EGP over 5m shares; market-data share-count field 2.5m is wrong, 5m documented)",
-  "review_status": "PASS (market reviewer 05:54)",
-  "range": {
-    "low": 1.51,
-    "base": 4.21,
-    "high": 6.41
+ "code": "SEIGA",
+ "name_ar": "السعودية المصرية للاستثمار والتمويل (الشريحة الدولارية)",
+ "status": "range",
+ "price": 0.95,
+ "basis": "P/B of 3 investment cos (min/median/max, n<4), BVPS 120.18 EGP = $2.19 at 54.82 (equity 600.9m EGP over 5m shares; market-data share-count field 2.5m is wrong, 5m documented)",
+ "review_status": "PASS (market reviewer 05:54)",
+ "range": {
+  "low": 1.51,
+  "base": 4.21,
+  "high": 6.41
+ },
+ "width_pct": 324.5,
+ "width_definition": "high/low - 1",
+ "price_marker": "below",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "headline_ar": "السعر 0.95 دولار عند قاع النطاق التقريبي (1.51 إلى 6.41)، والفرق 37% أصغر من عرض النطاق 324.5%.",
+ "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.69 لـ 2.92 مرة (أقل ووسط وأعلى مضاعف لـ 3 شركات استثمار قابضة) على القيمة الدفترية للسهم 120.18 جنيه (2.19 دولار بسعر صرف 54.82).",
+ "lines_ar": [
+  "المقارنة بـ 3 شركات استثمار: بي إنفستمنتس 1.92 مرة، نعيم العقارية 0.69 مرة، أودين 2.92 مرة. اتشالت أكامد لأن مضاعفها 56.75 مشوه، واتشالت شريحة الجنيه SEIG لأنها نفس الشركة مش شركة تانية.",
+  "أرباح 9 شهور 2026: 39 مليون جنيه بزيادة 8.35% (القوائم بالجنيه).",
+  "شريحة الجنيه SEIG قفلت على 218.54 يعني 1.82 مرة الدفاتر، والشريحة الدولارية دي على 0.43 مرة بس. الخطين بيسعّروا نفس الشركة بفرق ضخم والاتنين شبه معدومين في التداول.",
+  "عدد الأسهم 5 مليون: رأس المال المصدر 20 مليون دولار بقيمة اسمية 4 دولارات بعد تجزئة 2014 (موقع الشركة وجريدة المال). مورد البيانات عنده خانة عدد أسهم غلط (2.5 مليون) لكن قيمته الدفترية للسهم 120.18 متسقة مع 5 مليون سهم، وقيمته السوقية لشريحة الجنيه على stockanalysis بتأكد نفس العدد."
+ ],
+ "confidence_ar": "ثقة ضعيفة جدًا لضعيفة: القوائم موجودة بس الشركات المقارنة بعيدة عن نشاطها، وخطا التداول بيسعّروا الشركة بفرق ضخم، ومتوسط التداول صفر.",
+ "confidence_level": "very_weak_to_weak",
+ "sources": [
+  {
+   "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
   },
-  "width_pct": 324.5,
-  "width_definition": "high/low - 1",
-  "price_marker": "below",
-  "above_range_flag": false,
-  "above_range_pct": null,
-  "no_range_reason_ar": null,
-  "reference_only": null,
-  "headline_ar": "السعر 0.95 دولار تحت أول النطاق التقريبي (1.51 إلى 6.41) بحوالي 37%.",
-  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.69 لـ 2.92 مرة (أقل ووسط وأعلى مضاعف لـ 3 شركات استثمار قابضة) على القيمة الدفترية للسهم 120.18 جنيه (2.19 دولار بسعر صرف 54.82).",
-  "lines_ar": [
-    "المقارنة بـ 3 شركات استثمار: بي إنفستمنتس 1.92 مرة، نعيم العقارية 0.69 مرة، أودين 2.92 مرة. اتشالت أكامد لأن مضاعفها 56.75 مشوه، واتشالت شريحة الجنيه SEIG لأنها نفس الشركة مش شركة تانية.",
-    "أرباح 9 شهور 2026: 39 مليون جنيه بزيادة 8.35% (القوائم بالجنيه).",
-    "شريحة الجنيه SEIG قفلت على 218.54 يعني 1.82 مرة الدفاتر، والشريحة الدولارية دي على 0.43 مرة بس. الخطين بيسعّروا نفس الشركة بفرق ضخم والاتنين شبه معدومين في التداول.",
-    "عدد الأسهم 5 مليون: رأس المال المصدر 20 مليون دولار بقيمة اسمية 4 دولارات بعد تجزئة 2014 (موقع الشركة وجريدة المال). مورد البيانات عنده خانة عدد أسهم غلط (2.5 مليون) لكن قيمته الدفترية للسهم 120.18 متسقة مع 5 مليون سهم، وقيمته السوقية لشريحة الجنيه على stockanalysis بتأكد نفس العدد."
-  ],
-  "confidence_ar": "ثقة ضعيفة جدًا لضعيفة: القوائم موجودة بس الشركات المقارنة بعيدة عن نشاطها، وخطا التداول بيسعّروا الشركة بفرق ضخم، ومتوسط التداول صفر.",
-  "confidence_level": "very_weak_to_weak",
-  "sources": [
-    {
-      "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
-      "url": "https://scanner.tradingview.com/egypt/scan",
-      "date": "2026-11-26"
-    },
-    {
-      "label": "سعر صرف الدولار 54.82 جنيه (open.er-api.com)",
-      "url": "https://open.er-api.com/v6/latest/USD",
-      "date": "2026-11-29"
-    },
-    {
-      "label": "أرباح 9 شهور 2026 (الميزان)",
-      "url": "https://www.almezan.news/261084",
-      "date": "2026-10-28"
-    },
-    {
-      "label": "إفصاح نتائج 9 شهور 2026 (أرشيف الإفصاحات)",
-      "url": "https://numbstr.com/disclosures/583d56f7-63b8-4e8c-b142-613c30c2b79d",
-      "date": "2026-11-02"
-    },
-    {
-      "label": "رأس المال 20 مليون دولار وتجزئة 2014 لـ 5 مليون سهم (موقع الشركة)",
-      "url": "https://www.saudi-egy.com/",
-      "date": "2026-11-29"
-    },
-    {
-      "label": "تجزئة السهم من 10 لـ 4 دولار وتحول العدد لـ 5 مليون (جريدة المال)",
-      "url": "https://almalnews.com/196028/%D8%A7%D9%86%D8%AA%D9%87%D8%A7%D8%A1-%D8%A7%D9%84%D8%AD%D9%82-%D9%81%D9%89-%D8%AA%D8%AC%D8%B2%D8%A6%D8%A9-%D8%A3%D8%B3%D9%87%D9%85-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9/",
-      "date": "2014-12-07"
-    }
-  ],
-  "open_caveats": [
-    "شريحة الجنيه عند 1.82 مرة دفاتر والشريحة دي 0.43 مرة، مفيش تفسير منشور للفرق",
-    "خانة عدد الأسهم في مورد البيانات (2.5 مليون) غلط؛ العدد الصحيح 5 مليون من رأس المال المصدر",
-    "النطاق أقل/وسيط/أعلى لأن عدد المقارنة 3 بس"
-  ],
-  "tier": 3,
-  "as_of": "2026-11-26",
-  "price_date": "2026-11-26",
-  "multiples": {
-    "low": 0.687,
-    "base": 1.922,
-    "high": 2.922,
-    "labels": "min, median, max of 3 investment P/B (n<4, labelled)"
+  {
+   "label": "سعر صرف الدولار 54.82 جنيه (open.er-api.com)",
+   "url": "https://open.er-api.com/v6/latest/USD",
+   "date": "2026-11-29"
   },
-  "peers": [
-    {
-      "name": "بي إنفستمنتس",
-      "pe": null,
-      "pb": 1.922,
-      "date": "2026-11-26",
-      "source": "TradingView market data"
-    },
-    {
-      "name": "نعيم القابضة العقارية",
-      "pe": null,
-      "pb": 0.687,
-      "date": "2026-11-26",
-      "source": "TradingView market data"
-    },
-    {
-      "name": "أودين للاستثمارات",
-      "pe": null,
-      "pb": 2.922,
-      "date": "2026-11-26",
-      "source": "TradingView market data"
-    }
-  ],
-  "peer_stats": {
-    "n": 3,
-    "min": 0.687,
-    "median": 1.922,
-    "max": 2.922,
-    "note": "P/B; ACAMD 56.75 excluded as distorted; SEIG excluded (same company); percentile method linear interpolation at p*(n-1) - n=3 so min/median/max used and labelled",
-    "interpolation": "linear at position p*(n-1)"
+  {
+   "label": "أرباح 9 شهور 2026 (الميزان)",
+   "url": "https://www.almezan.news/261084",
+   "date": "2026-10-28"
   },
-  "below_range_pct": -37.1
+  {
+   "label": "إفصاح نتائج 9 شهور 2026 (أرشيف الإفصاحات)",
+   "url": "https://numbstr.com/disclosures/583d56f7-63b8-4e8c-b142-613c30c2b79d",
+   "date": "2026-11-02"
+  },
+  {
+   "label": "رأس المال 20 مليون دولار وتجزئة 2014 لـ 5 مليون سهم (موقع الشركة)",
+   "url": "https://www.saudi-egy.com/",
+   "date": "2026-11-29"
+  },
+  {
+   "label": "تجزئة السهم من 10 لـ 4 دولار وتحول العدد لـ 5 مليون (جريدة المال)",
+   "url": "https://almalnews.com/196028/%D8%A7%D9%86%D8%AA%D9%87%D8%A7%D8%A1-%D8%A7%D9%84%D8%AD%D9%82-%D9%81%D9%89-%D8%AA%D8%AC%D8%B2%D8%A6%D8%A9-%D8%A3%D8%B3%D9%87%D9%85-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9/",
+   "date": "2014-12-07"
+  }
+ ],
+ "open_caveats": [
+  "شريحة الجنيه عند 1.82 مرة دفاتر والشريحة دي 0.43 مرة، مفيش تفسير منشور للفرق",
+  "خانة عدد الأسهم في مورد البيانات (2.5 مليون) غلط؛ العدد الصحيح 5 مليون من رأس المال المصدر",
+  "النطاق أقل/وسيط/أعلى لأن عدد المقارنة 3 بس"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26",
+ "multiples": {
+  "low": 0.687,
+  "base": 1.922,
+  "high": 2.922,
+  "labels": "min, median, max of 3 investment P/B (n<4, labelled)"
+ },
+ "peers": [
+  {
+   "name": "بي إنفستمنتس",
+   "pe": null,
+   "pb": 1.922,
+   "date": "2026-11-26",
+   "source": "TradingView market data"
+  },
+  {
+   "name": "نعيم القابضة العقارية",
+   "pe": null,
+   "pb": 0.687,
+   "date": "2026-11-26",
+   "source": "TradingView market data"
+  },
+  {
+   "name": "أودين للاستثمارات",
+   "pe": null,
+   "pb": 2.922,
+   "date": "2026-11-26",
+   "source": "TradingView market data"
+  }
+ ],
+ "peer_stats": {
+  "n": 3,
+  "min": 0.687,
+  "median": 1.922,
+  "max": 2.922,
+  "note": "P/B; ACAMD 56.75 excluded as distorted; SEIG excluded (same company); percentile method linear interpolation at p*(n-1) - n=3 so min/median/max used and labelled",
+  "interpolation": "linear at position p*(n-1)"
+ },
+ "below_range_pct": -37.1
 }
