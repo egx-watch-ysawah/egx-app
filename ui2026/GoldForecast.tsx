@@ -179,7 +179,7 @@ export function GoldScenario() {
   if (s === undefined) return null;
   const stale = !s || dAge(s.goldThrough) > 10 || dAge(s.dollarThrough) > 10;
   return <section className="gd-card sc"><style>{SCN_CSS}</style><h3>الدولار والذهب في نفس الشهر</h3>
-    {stale ? <div className="sc-na"><b>غير متوفر</b><span>{s ? 'البيانات قديمة: الذهب لحد ' + arD(s.goldThrough) + '، الدولار لحد ' + arD(s.dollarThrough) : 'الحساب مش متاح دلوقتي (ملف الأرقام ما اتحملش)'}</span></div> : s && <>
+    {stale ? <div className="sc-na"><b>لسه مش موجود</b><span>{s ? 'البيانات قديمة: الذهب لحد ' + arD(s.goldThrough) + '، الدولار لحد ' + arD(s.dollarThrough) : 'الحساب مش متاح دلوقتي (ملف الأرقام ما اتحملش)'}</span></div> : s && <>
       <p className="gf-e">اللي حصل فعلًا في شهور (20 يوم تداول) الدولار اتحرك فيها، مش توقع. كل خانة شهر، والشريط من أقل 10% لأعلى 10%، والنقطة الوسيط.</p>
       <div className="sc-t2"><span className="sc-i"><i>الدولار آخر 20 يوم تداول</i><b dir="ltr">{(s.dollarMove20d > 0 ? '▲ +' : s.dollarMove20d < 0 ? '▼ −' : '') + Math.abs(s.dollarMove20d).toFixed(2)}%</b><em>لحد {arD(s.dollarThrough)}</em></span>
         <span className="sc-i"><i>الذهب الآن</i><b dir="ltr">{n0(g.p)}</b><em>{g.live ? 'لايف' : g.src}</em></span></div>
@@ -215,7 +215,7 @@ export function GoldRange() {
   if (r === undefined) return null;
   const stale = !r || dAge(r.goldThrough) > 10;
   return <section className="gd-card sc"><style>{SCN_CSS + RG_CSS}</style><h3>الذهب ممكن يزيد ويقل لحد كام</h3>
-    {stale ? <div className="sc-na"><b>غير متوفر</b><span>{r ? 'البيانات قديمة: الذهب لحد ' + arD(r.goldThrough) : 'الحساب مش متاح دلوقتي (ملف الأرقام ما اتحملش)'}</span></div> : r && (() => {
+    {stale ? <div className="sc-na"><b>لسه مش موجود</b><span>{r ? 'البيانات قديمة: الذهب لحد ' + arD(r.goldThrough) : 'الحساب مش متاح دلوقتي (ملف الأرقام ما اتحملش)'}</span></div> : r && (() => {
       const hi60 = g.p * Math.exp(ZR * r.sigmaDaily / 100 * Math.sqrt(60)), lo60 = g.p * Math.exp(-ZR * r.sigmaDaily / 100 * Math.sqrt(60));
       const pad = (hi60 - lo60) * 0.04; const lo0 = lo60 - pad, hi0 = hi60 + pad;
       return <>
