@@ -1,92 +1,121 @@
 {
- "code": "CPCI",
- "name_ar": null,
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 9 شركات من نفس النشاط، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 539.96,
- "price_date": "2026-11-26",
- "own_bvps": 95.4797,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 5.66,
- "peer_level": "industry",
- "peer_group_feed_label": "Pharmaceuticals: Major",
- "n_peers": 9,
- "peers": [
-  {
-   "code": "MIPH",
-   "name_ar": null,
-   "pb": 1.360986142883997,
-   "price": 777
+  "code": "CPCI",
+  "name_ar": "القاهرة للأدوية والصناعات الكيماوية",
+  "status": "range",
+  "price": 539.96,
+  "basis": "نطاق مكرر ربحية من 5 شركات أدوية مقيدة (مضاعفات من بيانات السوق) على ربح السهم 36.26 لآخر 12 شهر (12 شهر حتى سبتمبر 2026)",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 512.3,
+    "base": 558.3,
+    "high": 976.7
   },
-  {
-   "code": "ADCI",
-   "name_ar": null,
-   "pb": 3.6841368844541997,
-   "price": 239.08
+  "width_pct": 90.7,
+  "width_definition": "high/low - 1 from published endpoints",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "reference_only": [
+    {
+      "name": "مينافارم (مصر): أدوية",
+      "pe": 124.5,
+      "date": "2026-11-26",
+      "source": "مكرر من بيانات السوق — اتستبعد من الحساب لبعده عن باقي المجموعة"
+    }
+  ],
+  "eps": {
+    "ttm": 36.26,
+    "basis": "TTM net profit 541.44m (FY ended Jun 2026: 552.54m - Q1 FY25/26: 143.7m + Q1 FY26/27: 132.6m) / 14.934m shares (paid-in capital 149.34m, par 10, per press; feed market cap implies 14.813m, 0.8% gap unresolved)",
+    "shares": 14934000,
+    "shares_status": "14,934,000 from paid-in capital 149.34m par 10 per press (Egyin 21 Sep 2026); press EPS figures (37.0 FY, 8.9 Q1) agree; feed mc/price implies 14.813m",
+    "attributable_status": "attributable confirmed by EPS reconciliation (reported EPS 37.0 = 552.54/14.93 and 8.9 = 132.6/14.93); no NCI appears in the read sources"
   },
-  {
-   "code": "RMDA",
-   "name_ar": "راميدا",
-   "pb": 4.025777834919002,
-   "price": 5.01
+  "multiples": {
+    "low": 14.13,
+    "base": 15.4,
+    "high": 26.94,
+    "labels": "low = p25, base = median, high = q3 of 5 listed Egyptian drugmakers, market-data P/Es on 26 Nov 2026; judgment, no discount"
   },
-  {
-   "code": "OCPH",
-   "name_ar": null,
-   "pb": 5.135569758838449,
-   "price": 188.1
+  "peers": [
+    {
+      "name": "ممفيس للأدوية (مصر): أدوية",
+      "pe": 13.8,
+      "date": "2026-11-26",
+      "source": "market data (TradingView feed P/E)"
+    },
+    {
+      "name": "العربية للأدوية (مصر): أدوية",
+      "pe": 14.13,
+      "date": "2026-11-26",
+      "source": "market data (TradingView feed P/E)"
+    },
+    {
+      "name": "إيبيكو (مصر): أدوية",
+      "pe": 15.4,
+      "date": "2026-11-26",
+      "source": "market data (TradingView feed P/E)"
+    },
+    {
+      "name": "رامدا (مصر): أدوية",
+      "pe": 26.94,
+      "date": "2026-11-26",
+      "source": "market data (TradingView feed P/E)"
+    },
+    {
+      "name": "النيل للأدوية (مصر): أدوية",
+      "pe": 44.34,
+      "date": "2026-11-26",
+      "source": "market data (TradingView feed P/E)"
+    }
+  ],
+  "peer_stats": {
+    "n": 5,
+    "q1": 14.13,
+    "median": 15.4,
+    "q3": 26.94,
+    "interpolated": true,
+    "note": "المضاعفات من بيانات السوق في 26 نوفمبر 2026، مش محسوبة من قوائم الشركات. مينافارم (124.5) اتستبعد لبعده عن المجموعة."
   },
-  {
-   "code": "MCRO",
-   "name_ar": "ماكرو جروب للمستحضرات الطبية",
-   "pb": 5.413734227293549,
-   "price": 1.3
-  },
-  {
-   "code": "AXPH",
-   "name_ar": null,
-   "pb": 6.0445620473204915,
-   "price": 1312.41
-  },
-  {
-   "code": "MPCI",
-   "name_ar": "ممفيس للادوية",
-   "pb": 8.756059085361896,
-   "price": 314.33
-  },
-  {
-   "code": "SIPC",
-   "name_ar": "سبأ",
-   "pb": 11.008016453595719,
-   "price": 4.71
-  },
-  {
-   "code": "NIPH",
-   "name_ar": "النيل للادوية",
-   "pb": 12.086502573417839,
-   "price": 276
-  }
- ],
- "multiples": {
-  "low": 4.026,
-  "median": 5.414,
-  "high": 8.756,
-  "min": 1.360986142883997,
-  "max": 12.086502573417839
- },
- "range": {
-  "low": 384.38,
-  "base": 516.902,
-  "high": 836.026
- },
- "price_marker": "inside",
- "review_flags": [
-  "feed drift: own P/B moved 6.23 (12:21 file) -> 5.66 (28 Nov pull); peer P/B changed vs 12:21 file: NIPH"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B4"
+  "headline_ar": "السعر 539.96 جوه النطاق التقريبي (512.3 إلى 976.7)، أعلى من الحد الأدنى بحوالي 5%.",
+  "method_ar": "الطريقة: مكرر الربحية من 14.1 لـ 26.9 مرة (من الربع الأدنى للربع الأعلى لـ 5 شركات أدوية مقيدة، الوسط 15.4، المضاعفات من بيانات السوق في 26 نوفمبر 2026، وده حكم مش قاعدة) على ربح السهم 36.26 لآخر 12 شهر.",
+  "lines_ar": [
+    "أرباح آخر 12 شهر 541.4 مليون (السنة المالية المنتهية يونيو 2026: 552.5 مليون، ناقص 143.7 ربع أول سابق، زائد 132.6 ربع أول حالي)، ربح السهم 36.26 على 14.93 مليون سهم.",
+    "السنة المالية 2025/2026: ربح 552.5 مليون بنمو 24.5% على مبيعات 2.51 مليار بنمو 21%.",
+    "الربع الأول من السنة الحالية (يوليو-سبتمبر 2026): ربح 132.6 مليون بنزل 7.7% ومبيعات 566.1 مليون بنزل 13.1%.",
+    "المقارنة بـ 5 شركات أدوية مقيدة (مضاعفات من بيانات السوق في 26 نوفمبر 2026): ممفيس 13.8 مرة، العربية للأدوية 14.1، إيبيكو 15.4، رامدا 26.9، النيل للأدوية 44.3.",
+    "مينافارم (124.5 مرة) اتستبعد من الحساب لبعد مكررها عن باقي المجموعة.",
+    "عدد الأسهم من رأس المال المدفوع (149.34 مليون جنيه، القيمة الاسمية 10)، والقيمة السوقية بتلمّح 14.81 مليون سهم — فرق 0.8% غير مفسّر.",
+    "حساسية: بدون النيل للأدوية (4 شركات) النطاق يبقى 509.3 إلى 662.9 والسعر لسه جوه النطاق."
+  ],
+  "confidence_ar": "ثقة ضعيفة: مضاعفات المقارنة من بيانات السوق مش محسوبة من قوائم الشركات، وربح آخر ربع نزل 7.7%، والسنة المالية بتنتهي في يونيو يعني آخر سنة كاملة مضت عليها حوالي 5 شهور.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "FY 2025/26 results: profit 552.54m, sales 2.51bn, EPS 37.0, capital 149.34m (Egyin)",
+      "url": "https://www.egyin.com/article/148644/",
+      "date": "2026-09-21"
+    },
+    {
+      "label": "Q1 FY2026/27: profit 132.6m vs 143.7m, sales 566.1m, equity 1.426bn (Al Mal)",
+      "url": "https://almalnews.com/2145809/",
+      "date": "2026-11-08"
+    },
+    {
+      "label": "Peer P/Es and market data (TradingView scanner feed)",
+      "url": "https://www.tradingview.com/",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "مضاعفات المقارنة من بيانات السوق مش محسوبة من قوائم الشركات",
+    "مينافارم اتستبعد لبعد مكررها عن المجموعة",
+    "ربح الربع الأول من السنة المالية الحالية نزل 7.7%",
+    "فرق 0.8% بين عدد الأسهم من رأس المال ومن القيمة السوقية",
+    "حساسية بدون النيل للأدوية (4 شركات): النطاق 509.3 / 535.3 / 662.9 والسعر لسه جوه النطاق"
+  ],
+  "tier": 2,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "below_range_pct": null
 }
