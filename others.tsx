@@ -1,3 +1,4 @@
+import { getIndex } from './sharedidx';
 import { TeamBlock } from './scen';
 import { NewsBlock } from './news';
 import { useStudy, StudyLight, StudyLightFair } from './studyrest';
@@ -37,7 +38,7 @@ const load = (force = false): Promise<Data> => {
   cacheAt = Date.now();
   cache = Promise.all([
     fetch(URL_STOCKS + '?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw 0; return r.json(); }),
-    fetch('idx/index.json', { cache: 'no-store' }).then(r => r.json()).catch(() => null),
+    getIndex(),
   ]).then(([s, ix]) => {
     if (!Array.isArray(s)) throw 0;
     const mine = new Set<string>(PORT);
