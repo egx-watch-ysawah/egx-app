@@ -24,11 +24,11 @@ export function NewsBlock({ code }: { code: string }) {
   useEffect(() => { let on = true; load().then(x => on && setD(x)).catch(() => on && setD(null)); return () => { on = false; }; }, []);
   const now = Date.now();
   const items: Item[] = d && Array.isArray(d.items) ? d.items.filter((x: Item) => x.code === code && now - Date.parse(x.published_at) <= HOURS * 3600e3 && Date.parse(x.published_at) <= now + 3600e3).sort((a: Item, b: Item) => Date.parse(b.published_at) - Date.parse(a.published_at)) : [];
-  if (NEW(code)) return <details className="eg-ex"><summary>آخر الأخبار</summary><div className="eg-exb"><p className="eg-note">{pm && pm.news_as_of_ar ? <>{pm.news_as_of_ar}. {pm && pm.news_disclosure_ar}</> : d && d.as_of ? <>آخر تحديث لملف الأخبار: <bdi dir="ltr">{when(d.as_of)}</bdi>. مفيش فيه خبر للسهم ده في آخر 48 ساعة قبل التحديث ده (الفحص بالاسم، ممكن يفوت خبر). {pm && pm.news_disclosure_ar}</> : 'ملف الأخبار مش متاح دلوقتي.'}</p>{pm && pm.news_checks_ar ? pm.news_checks_ar.map((t: any, j: number) => <NC key={'nc' + j} t={t} src={pm.sources_ar} />) : null}</div></details>;
+  if (NEW(code)) return <details className="eg-ex"><summary>آخر الأخبار</summary><div className="eg-exb"><p className="eg-note">{pm && pm.news_as_of_ar ? <>{pm.news_as_of_ar}. {pm && pm.news_disclosure_ar}</> : d && d.as_of ? <>آخر تحديث لملف الأخبار: <bdi dir="ltr">{when(d.as_of)}</bdi>. مفيش فيه خبر للسهم ده في آخر 48 ساعة قبل التحديث ده (الفحص بالاسم، ممكن يفوت خبر). {pm && pm.news_disclosure_ar}</> : 'ملف الأخبار مش جاهز دلوقتي.'}</p>{pm && pm.news_checks_ar ? pm.news_checks_ar.map((t: any, j: number) => <NC key={'nc' + j} t={t} src={pm.sources_ar} />) : null}</div></details>;
   return <details className="eg-ex"><summary>آخر الأخبار</summary><div className="eg-exb">
     <p className="eg-use"><b>ده بيفيدك في إيه؟</b> تشوف اللي اتنشر عن الشركة في آخر 48 ساعة ومصدره، من غير تفسير.</p>
     {d === undefined ? <p className="eg-note">بحمّل الأخبار...</p>
-      : d === null ? <p className="eg-note">لسه مش موجود: ملف الأخبار مش متاح دلوقتي.</p>
+      : d === null ? <p className="eg-note">لسه مش موجود: ملف الأخبار مش جاهز دلوقتي.</p>
       : items.length === 0 ? <p className="eg-note">مفيش أخبار في آخر 48 ساعة.</p>
       : <ul className="nw-l">{items.map((x, i) => <li key={i}>
           <b>{x.url ? <a href={x.url} target="_blank" rel="noreferrer">{wd(x.title)}</a> : wd(x.title)}</b>
