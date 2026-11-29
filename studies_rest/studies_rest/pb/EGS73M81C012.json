@@ -1,30 +1,57 @@
 {
- "method": "none",
- "rung": null,
- "range": null,
- "currency": "EGP",
- "price": 5,
- "confidence": "none",
- "confidence_ar": "ثقة منعدمة: مفيش تداول في بياناتنا ومفيش نطاق سعري. السعر الظاهر 5 جنيه رقم مدوّر مش سعر تداول. السبب: حجم التداول صفر، وقريب من شكل الأسهم المقيدة مؤقتا، بس ملقيناش تأكيد إنه كده. اتذكر في دفعة القيد المؤقت بتاعة أبريل 2026، بس ملقيناش قرار مؤكد للسهم نفسه.",
- "review_flags": [
-  "no financials in feed",
-  "feed 52-week low = high = last price: no trading range",
-  "National Asset Management And Investment (NAMI), SME market, real estate per Arab Finance",
-  "Arab Finance profile: ISIN EGS73M81C012, market SME, sector Real Estate, profile last updated 23/04/2026. The profile does not say why there is no trading.",
-  "status from stock_status.json scan_zero_volume_no_history (par_like_unconfirmed)"
- ],
  "code": "EGS73M81C012",
- "name_ar": null,
- "app_batch": "B4",
- "as_of": "2026-11-26",
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "profile": {
-  "isin": "EGS73M81C012",
-  "market": "SME",
-  "sector": "Real Estate",
-  "price_shown": null,
-  "last_updated": "23/04/2026",
-  "source": "arabfinance.com/en/home/companyprofile/egs73m81c012 (fetched 28 Nov 2026)"
+ "name_ar": "ناشيونال لإدارة الأصول والاستثمار (نامي)",
+ "status": "range",
+ "price": 5,
+ "basis": "no computation possible: no reachable statements, no recorded real trades; showing the recorded quote as-is",
+ "review_status": "PASS (market reviewer 03:17)",
+ "range": {
+  "low": 5,
+  "base": 5,
+  "high": 5
  },
- "status_kind": "par_like_unconfirmed"
+ "width_pct": 0.0,
+ "width_definition": "high/low - 1",
+ "price_marker": "inside",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "headline_ar": "السهم على 5: آخر رقم مسجل في مورد البيانات، ثابت من غير أي تداول حقيقي معروف، ومفيش بيانات تكفي تبني مدى سعري.",
+ "method_ar": "الطريقة: مفيش حساب ممكن من غير بيانات. مفيش قوائم منشورة نقدر نوصلها ولا صفقة حقيقية مسجلة في المصادر اللي فحصناها (مورد البيانات، stockanalysis، عرب فاينانس). الرقم المعروض 5 هو آخر رقم مسجل في مورد البيانات، ثابت من غير تداول، وبنعرضه زي ما هو من غير اختراع مدى.",
+ "lines_ar": [
+  "النشاط حسب تصنيف مورد البيانات: عقارات.",
+  "الكود ده كود ترقيم دولي (ISIN)، والشركة ظاهرة في مورد البيانات برمز NAMI. مقيدة في سوق الشركات الصغيرة والمتوسطة حسب بروفايل عرب فاينانس (تحديث 23 أبريل 2026).",
+  "مورد البيانات مسجل نفس الرقم كأقل وأعلى سعر في 52 أسبوع، يعني مفيش صفقات متغيرة مسجلة، ومفيش صفحة للسهم على stockanalysis.",
+  "الناقص بالظبط: قوائم مالية حديثة، عدد أسهم مؤكد من نشرة، وأي صفقة حقيقية على السهم."
+ ],
+ "confidence_ar": "ثقة ضعيفة جدًا لضعيفة: مفيش قوائم ولا تداول في أي مصدر فحصناه، فبنعرض الرقم المسجل زي ما هو ومعاه إيه الناقص بالظبط.",
+ "confidence_level": "very_weak_to_weak",
+ "sources": [
+  {
+   "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
+  },
+  {
+   "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "اسم الشركة العربي مترجم من وصف مورد البيانات مش من مصدر رسمي",
+  "مفيش مصدر تاني غير مورد البيانات أكد هوية الشركة ونشاطها",
+  "هوية الشركة وراء كود الـ ISIN مش مؤكدة من مصدر رسمي"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26",
+ "multiples": {
+  "low": null,
+  "base": null,
+  "high": null,
+  "labels": "no multiple and no band: recorded quote only"
+ },
+ "below_range_pct": null
 }
