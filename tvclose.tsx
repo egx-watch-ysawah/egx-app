@@ -6,16 +6,16 @@ import { isTradingDay } from './feed';
 // When Starta's bar arrives the row disappears and reconcile = {date, closes_differ:[{code, tv_close, starta_close, diff_pct}]} says what differed.
 // The UI reads it only: it appends the bar for the indicators while the row exists and Starta lacks that date, and drops it when Starta has it.
 export const TV_CLOSE_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/tv_close_rows.json';
-export type TvRow = { code?: string; session_date: string; open: number; high: number; low: number; close: number; prev_close: number | null; chg_pct: number | null; volume: number | null; stamp_utc?: string; confirmed?: boolean; counted_as_close?: boolean; status?: string; volume_basis?: string };
+export type TvRow = { bars?: any[][]; nchain?: number; chain_first?: string; code?: string; session_date: string; open: number; high: number; low: number; close: number; prev_close: number | null; chg_pct: number | null; volume: number | null; stamp_utc?: string; confirmed?: boolean; counted_as_close?: boolean; status?: string; volume_basis?: string };
 export type TvDiff = { code: string; tv_close: number; starta_close: number; diff_pct?: number };
-export type TvFile = { date: string | null; built_at_cairo?: string; rows: Record<string, TvRow>; reconcile?: { date: string; checked_at?: string; closes_differ?: TvDiff[] } | null };
+export type TvFile = { date: string | null; built_at_cairo?: string; rows: Record<string, TvRow>; reconcile?: { date: string; checked_at?: string; closes_differ?: TvDiff[] } | null; chain?: string[]; chain_first?: string | null; gap?: { date: string; reason?: string } | null; series?: Record<string, any[][]> };
 let cur: TvFile | null = null; let lastAt = 0; let busy = false; let timer: any = null; const subs = new Set<(f: TvFile | null) => void>();
 const isYmd = (x: any) => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x);
 async function load() {
   if (busy || Date.now() - lastAt < 4000) return; busy = true; lastAt = Date.now();
   try {
     const r = await fetch(TV_CLOSE_URL + '?t=' + Date.now(), { cache: 'no-store' });
-    if (r.ok) { const j: any = await r.json(); if (j && typeof j === 'object' && j.rows && typeof j.rows === 'object') { cur = { date: isYmd(j.date) ? j.date : null, built_at_cairo: j.built_at_cairo, rows: j.rows, reconcile: j.reconcile && typeof j.reconcile === 'object' ? j.reconcile : null }; subs.forEach(f => f(cur)); } }
+    if (r.ok) { const j: any = await r.json(); if (j && typeof j === 'object' && j.rows && typeof j.rows === 'object') { cur = { date: isYmd(j.date) ? j.date : null, built_at_cairo: j.built_at_cairo, rows: j.rows, reconcile: j.reconcile && typeof j.reconcile === 'object' ? j.reconcile : null, chain: Array.isArray(j.chain) ? j.chain.filter(isYmd) : undefined, chain_first: isYmd(j.chain_first) ? j.chain_first : null, gap: j.gap && typeof j.gap === 'object' && isYmd(j.gap.date) ? { date: j.gap.date, reason: typeof j.gap.reason === 'string' ? j.gap.reason : undefined } : null, series: j.series && typeof j.series === 'object' ? j.series : undefined }; subs.forEach(f => f(cur)); } }
     else if (r.status === 404) { cur = { date: null, rows: {}, reconcile: null }; subs.forEach(f => f(cur)); } // no file means no rows
   } catch { /* keep the last good file */ }
   busy = false;
@@ -27,14 +27,39 @@ export function useTvFile(): TvFile | null {
 }
 const fin = (x: any): x is number => typeof x === 'number' && Number.isFinite(x);
 // A usable close row: confirmed by the writer's cutoff, same date as the file, newer than the last official bar, sane OHLC. Pure.
+const pickCache = new WeakMap<object, Map<string, TvRow | null>>(); // same inputs give the same object, so useMemo in the screens stays stable
 export function pickTv(f: TvFile | null, code: string, lastOfficial?: string | null): TvRow | null {
+  if (!f) return null; let m = pickCache.get(f); if (!m) { m = new Map(); pickCache.set(f, m); }
+  const k = code + '|' + (lastOfficial || '') + '|' + new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); if (m.has(k)) return m.get(k) as TvRow | null;
+  const r = pickTv0(f, code, lastOfficial); m.set(k, r); return r;
+}
+function pickTv0(f: TvFile | null, code: string, lastOfficial?: string | null): TvRow | null {
   if (!f || !f.rows) return null; const r = f.rows[code]; if (!r || typeof r !== 'object') return null;
   if (r.counted_as_close === false || (r.counted_as_close !== true && r.confirmed !== true) || !isYmd(r.session_date) || (f.date && r.session_date !== f.date)) return null;
   if (lastOfficial && /^\d{4}-\d{2}-\d{2}/.test(lastOfficial) && r.session_date <= String(lastOfficial).slice(0, 10)) return null; // Starta has this date: the row is dropped
-  if (lastOfficial && /^\d{4}-\d{2}-\d{2}/.test(lastOfficial)) { const a = new Date(String(lastOfficial).slice(0, 10) + 'T12:00:00Z'); const z = new Date(r.session_date + 'T12:00:00Z'); for (a.setUTCDate(a.getUTCDate() + 1); a < z; a.setUTCDate(a.getUTCDate() + 1)) if (isTradingDay(a.getUTCFullYear(), a.getUTCMonth() + 1, a.getUTCDate())) return null; } // only the first trading session after Starta's last bar, no gap
+  const ser = f.series && Array.isArray(f.series[code]) ? f.series[code] : null; // chained bars (data engineer): append all of them, in date order
+  if (lastOfficial && /^\d{4}-\d{2}-\d{2}/.test(lastOfficial)) { const a = new Date(String(lastOfficial).slice(0, 10) + 'T12:00:00Z'); const z = new Date((ser && isYmd(r.chain_first) ? r.chain_first : r.session_date) + 'T12:00:00Z'); for (a.setUTCDate(a.getUTCDate() + 1); a < z; a.setUTCDate(a.getUTCDate() + 1)) if (isTradingDay(a.getUTCFullYear(), a.getUTCMonth() + 1, a.getUTCDate())) return null; } // only the first trading session after Starta's last bar, no gap
   const { open: o, high: h, low: l, close: c } = r; if (![o, h, l, c].every(x => fin(x) && x > 0) || h < Math.max(o, c, l) - 1e-9 || l > Math.min(o, c, h) + 1e-9) return null;
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); if (r.session_date > today) return null;
-  return r;
+  if (!ser) return r;
+  const bars = chainBars(ser, lastOfficial, today); if (!bars.length) return null;
+  const lt = bars[bars.length - 1]; const pc = bars.length > 1 ? bars[bars.length - 2][4] : null; // a one-bar series that is not the row's own date has no known previous close here
+  if (lt[0] === r.session_date && bars.length > 0) return { ...r, bars, nchain: bars.length, chain_first: bars[0][0] };
+  return { ...r, session_date: lt[0], open: lt[1], high: lt[2], low: lt[3], close: lt[4], volume: lt[5], prev_close: fin(pc) ? pc : null, chg_pct: fin(pc) && pc > 0 ? Math.round((lt[4] / pc - 1) * 10000) / 100 : null, bars, nchain: bars.length, chain_first: bars[0][0] };
+}
+// Chained bars [date, o, h, l, c, v]: they start on the first trading session after Starta's last bar, follow one trading session at a time, and stop at the first hole or bad bar. Never filled.
+function chainBars(ser: any[][], lastOfficial: string | null | undefined, today: string): any[][] {
+  const out: any[][] = []; const ymd = (d: Date) => d.toISOString().slice(0, 10);
+  const nextTd = (from: string) => { const a = new Date(from.slice(0, 10) + 'T12:00:00Z'); do { a.setUTCDate(a.getUTCDate() + 1); } while (!isTradingDay(a.getUTCFullYear(), a.getUTCMonth() + 1, a.getUTCDate())); return ymd(a); };
+  let prev = lastOfficial && /^\d{4}-\d{2}-\d{2}/.test(lastOfficial) ? String(lastOfficial).slice(0, 10) : null; if (!prev) return out;
+  for (const b of ser) {
+    if (!Array.isArray(b) || b.length < 6) break; const d = b[0];
+    if (!isYmd(d)) break; if (out.length === 0 && d <= prev) continue; // bars Starta already has are skipped
+    if (d !== nextTd(prev) || d > today) break;
+    const [, o, h, l, c, v] = b; if (![o, h, l, c, v].every(x => fin(x) && x > 0) || h < Math.max(o, c, l) - 1e-9 || l > Math.min(o, c, h) + 1e-9) break;
+    out.push([d, o, h, l, c, v]); prev = d;
+  }
+  return out;
 }
 // The TV close as the day-change reference while Starta's bar for that date has not landed (next session). Null when no usable row.
 export function tvRef(code: string, lastOfficial?: string | null): { close: number; date: string } | null { const r = pickTv(cur, code, lastOfficial); return r ? { close: r.close, date: r.session_date } : null; }
@@ -54,7 +79,8 @@ export const pxTv = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
 export function withTv(s: any, tv: TvRow | null, code: string): any {
   if (!s || !tv || s.nohist || !Array.isArray(s.bars) || s.bars.length < 60 || !fin(tv.volume) || (tv.volume as number) <= 0) return s;
   const last = String(s.bars[s.bars.length - 1][0]); if (tv.session_date <= last) return s;
-  const raw = s.bars.map((b: any[]) => ({ date: b[0], open: b[1], high: b[2], low: b[3], close: b[4], volume: b[5] })).concat([{ date: tv.session_date, open: tv.open, high: tv.high, low: tv.low, close: tv.close, volume: tv.volume }]);
+  const add = Array.isArray(tv.bars) && tv.bars.length ? tv.bars.filter((x: any[]) => String(x[0]) > last) : [[tv.session_date, tv.open, tv.high, tv.low, tv.close, tv.volume]];
+  const raw = s.bars.map((b: any[]) => ({ date: b[0], open: b[1], high: b[2], low: b[3], close: b[4], volume: b[5] })).concat(add.map((x: any[]) => ({ date: x[0], open: x[1], high: x[2], low: x[3], close: x[4], volume: x[5] })));
   const b = buildStock(code, s.name, raw); if (!('s' in b) || b.s.nohist || !Array.isArray(b.s.bars) || b.s.bars.length < 2 || b.s.bars[b.s.bars.length - 1][0] !== tv.session_date) return s;
   // TradingView volume is not final: under 150% of the average it is "not measured", so it adds no vote and the strength drops that vote's 10 points. Signals are never recomputed, the original fire list stays.
   const nb: any = b.s; const vp = !(nb.volx >= 1.5);
@@ -66,13 +92,18 @@ export function useTvStock(s: any, code: string) {
   const f = useTvFile(); const last = s && Array.isArray(s.bars) && s.bars.length ? String(s.bars[s.bars.length - 1][0]) : null;
   const tv = !s || s.nohist ? null : pickTv(f, code, last);
   const s2 = React.useMemo(() => withTv(s, tv, code), [s, tv, code]);
-  return { s: s2, tv: s2 && s2.tv ? (tv as TvRow) : null, row: tv, diff: pickDiff(f, code, last) };
+  return { s: s2, tv: s2 && s2.tv ? (tv as TvRow) : null, row: tv, diff: pickDiff(f, code, last), gap: f && f.gap && last && f.gap.date > last ? f.gap : null };
 }
 // The one close line, same wording everywhere: "إقفال dd/mm: X · من TradingView".
 export function TvLine({ tv }: { tv: TvRow; compact?: boolean }) {
   return <small data-tv-close="1" dir="rtl" style={{ display: 'block', color: '#b4bac4', fontSize: 12, lineHeight: 1.6 }}>إقفال {dmAr(tv.session_date)}: <bdi dir="ltr">{pxTv(tv.close)}</bdi> · من TradingView</small>;
 }
+export const tvSess = (tv: TvRow | null | undefined) => tv && (tv.nchain || 0) > 1 ? 'آخر ' + tv.nchain + ' جلسات لحد ' + dmAr(tv.session_date) + ' من TradingView' : 'آخر جلسة ' + (tv ? dmAr(tv.session_date) : '') + ' من TradingView';
+export function TvGapNote({ g, tv }: { g: { date: string; reason?: string }; tv?: TvRow | null }) {
+  return <p className="eg-note" data-tv-gap="1" role="status" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee', lineHeight: 1.9 }}>جلسة {dmAr(g.date)} ناقصة من TradingView، فالأرقام واقفة عند {tv ? 'آخر يوم متسلسل ' + dmAr(tv.session_date) : 'آخر إقفال من ستارتا'}.</p>;
+}
 export function TvNote({ tv }: { tv: TvRow }) {
+  if ((tv.nchain || 0) > 1) return <p className="eg-note" data-tv-close-note="1" style={{ margin: '8px 0', lineHeight: 1.9 }}>شموع {dmAr(String(tv.chain_first))} لحد {dmAr(tv.session_date)} ({tv.nchain} جلسات) في الشارت من TradingView. آخر شمعة {dmAr(tv.session_date)}: فتح <bdi dir="ltr">{pxTv(tv.open)}</bdi>، أعلى <bdi dir="ltr">{pxTv(tv.high)}</bdi>، أقل <bdi dir="ltr">{pxTv(tv.low)}</bdi>، إقفال <bdi dir="ltr">{pxTv(tv.close)}</bdi> جنيه. المؤشرات محسوبة بالشموع دي. الحجم حجم TradingView، وممكن يختلف عن حجم ستارتا لما يوصل.</p>;
   return <p className="eg-note" data-tv-close-note="1" style={{ margin: '8px 0', lineHeight: 1.9 }}>شمعة {dmAr(tv.session_date)} في الشارت من TradingView. فتح <bdi dir="ltr">{pxTv(tv.open)}</bdi>، أعلى <bdi dir="ltr">{pxTv(tv.high)}</bdi>، أقل <bdi dir="ltr">{pxTv(tv.low)}</bdi>، إقفال <bdi dir="ltr">{pxTv(tv.close)}</bdi> جنيه. المؤشرات محسوبة بالشمعة دي. الحجم حجم TradingView، وممكن يختلف عن حجم ستارتا لما يوصل.</p>;
 }
 export function TvDiffNote({ d }: { d: { date: string; tv: number; starta: number } }) {
