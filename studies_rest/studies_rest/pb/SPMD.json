@@ -1,48 +1,66 @@
 {
  "code": "SPMD",
- "name_ar": null,
- "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، شركتين بس، النطاق من أقل رقم لأعلى رقم بينهم، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "name_ar": "سبيد ميديكال",
+ "status": "no_range",
  "price": 0.317,
- "price_date": "2026-11-26",
- "own_bvps": 0.0565,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 5.61,
- "peer_level": "sector_small",
- "peer_group_feed_label": "Health Services",
- "n_peers": 2,
- "peers": [
+ "basis": "none (no reliable range)",
+ "review_status": "DRAFT v2 after reviewer challenge",
+ "range": null,
+ "width_pct": null,
+ "width_definition": "high/low - 1",
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": "مفيش نطاق لسهم سبيد ميديكال. الشركة خسرانة (خسارة مجمعة 98.5 مليون في 2025 و50.4 مليون في أول 6 شهور 2026)، فمفيش أرباح نبني عليها.",
+ "reference_only": {
+  "bvps": 0.057,
+  "pb": 5.6,
+  "line_ar": "للمرجع بس: القيمة الدفترية للسهم حوالي 0.06 والسعر 0.317 (حوالي 5.6 مرة)، على أساس إجمالي حقوق الملكية حوالي 94 مليون في قوائم 31 مارس 2026 زي ما ذكر بيان الرقابة المالية، وده قبل خسائر النص الأول من 2026."
+ },
+ "headline_ar": "مفيش نطاق لسهم سبيد ميديكال. آخر سعر 0.317.",
+ "method_ar": "الطريقة: مفيش. الشركة خسرانة فمكرر الربحية مش مقياس.",
+ "lines_ar": [
+  "للمرجع بس: القيمة الدفترية للسهم حوالي 0.06 والسعر 0.317 (حوالي 5.6 مرة).",
+  "الرقابة المالية رفضت زيادة رأس المال بـ 600 مليون (16 سبتمبر 2026) وقالت إن الخسائر المرحلة حوالي 251 مليون والالتزامات المتداولة حوالي 195 مليون مقابل نقدية حوالي 16.6 مليون (قوائم 31 مارس 2026).",
+  "حوالي 72% من أصول الشركة مرتبطة بمستشفيات سبيد اللي مش بتمارس نشاط تشغيلي، حسب نفس البيان.",
+  "قوائم الربع الأول 2026 اتعملت من غير مراجعة مراقب الحسابات لحد 8 سبتمبر 2026.",
+  "المساهم الرئيسي (Atlantica Holdings، حوالي 32%) وافق على قرض دعم بمليون دولار (يونيو 2026)."
+ ],
+ "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+ "confidence_level": "none",
+ "sources": [
   {
-   "code": "NINH",
-   "name_ar": null,
-   "pb": 5.206324037927239,
-   "price": 14.71
+   "label": "FY2025 consolidated loss 98.5m (Al Borsa)",
+   "url": "https://www.alborsaanews.com/2026/05/19/1968733",
+   "date": "2026-05-19"
   },
   {
-   "code": "CLHO",
-   "name_ar": "مستشفى كليوباترا",
-   "pb": 5.517452775968428,
-   "price": 14.4
+   "label": "H1 2026 loss 50.4m (Al Borsa)",
+   "url": "https://alborsaanews.com/2026/11/17/2007030",
+   "date": "2026-11-17"
+  },
+  {
+   "label": "FRA statement rejecting the 600m capital increase (PDF)",
+   "url": "https://foudalens.com/disclosures/SPMD.CA/other/2026-09-16_294783_1.pdf",
+   "date": "2026-09-16"
+  },
+  {
+   "label": "Board letter: Q1 2026 FS unaudited (PDF)",
+   "url": "https://foudalens.com/disclosures/SPMD.CA/board_agm/2026-09-09_294505_1.pdf",
+   "date": "2026-09-09"
+  },
+  {
+   "label": "Governance report FY2025: auditor PKF Rashed & Badr (PDF)",
+   "url": "https://foudalens.com/disclosures/SPMD.CA/board_agm/2026-05-19_338581_1.pdf",
+   "date": "2026-05-19"
   }
  ],
- "multiples": {
-  "low": 5.206,
-  "median": 5.362,
-  "high": 5.517,
-  "min": 5.206324037927239,
-  "max": 5.517452775968428
- },
- "range": {
-  "low": 0.294,
-  "base": null,
-  "high": 0.312
- },
- "price_marker": "above_all",
- "review_flags": [],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B5"
+ "open_caveats": [
+  "H1 2026 attributable loss not separated from minority",
+  "FY2025 auditor opinion type not verified",
+  "Book reference is from 31/3/2026 FS per the FRA statement; H1 2026 losses postdate it"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }
