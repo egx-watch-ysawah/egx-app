@@ -53,7 +53,7 @@ function Row({ s, asOf, at }: { s: S; asOf?: string; at?: string }) {
       {NAMES.map(n => { const on = !!(s.votes && s.votes[n]); return <span key={n} style={{ minHeight: 32, display: 'inline-flex', alignItems: 'center', padding: '0 10px', borderRadius: 999, fontSize: 13, border: '1px solid ' + (on ? '#25b896' : '#4b5563'), color: on ? '#25b896' : '#b4bac4' }}>{on ? '✓ ' : ''}{LBL[n]}</span>; })}
     </div>
     <p style={sub}>القراءة دلوقتي: <bdi dir="ltr">{now}/5</bdi>. عند إقفال آخر جلسة: <bdi dir="ltr">{then}/5</bdi>.{fl.length ? ' اللي اتغيّر أثناء الجلسة: ' + fl.map(n => LBL[n]).join('، ') + '.' : ' ولا مؤشر اتغيّر أثناء الجلسة.'}</p>
-    {s.votes && s.votes.vol && ok(s.vol_ratio) ? <p style={sub}>حجم النهارده لحد دلوقتي <bdi dir="ltr">{Math.round(s.vol_ratio * 100)}%</bdi> من متوسط جلسة كاملة، فقراءته أثناء الجلسة أضعف من قراءته بعد الإقفال.</p> : null}
+    {s.votes && s.votes.vol && ok(s.vol_ratio) ? <p style={sub}>حجم النهارده لحد دلوقتي <bdi dir="ltr">{Math.round(s.vol_ratio * 100)}%</bdi> من متوسط جلسة كاملة، فقراءته أثناء الجلسة أقل دقة من قراءته بعد الإقفال.</p> : null}
     <Link to={KEYS.includes(s.code) ? '/' + s.code.toLowerCase() : '/s/' + s.code} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, color: '#25b896' }}>افتح صفحة السهم</Link>
   </div>;
 }
