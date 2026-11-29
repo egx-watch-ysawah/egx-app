@@ -1,4 +1,4 @@
-# Intraday jobs: live_prices.json -> signals_prelim.json -> signals_votes_intraday.json (separate steps inside one loop job, one commit per round only when a file changed).
+# Intraday jobs: live_prices.json -> signals_votes_intraday.json (the prelim_sparks step is switched off, see scripts/live_loop.py) (separate steps inside one loop job, one commit per round only when a file changed).
 # v2 (proposal, not installed). GitHub runs scheduled workflows best effort: the */15 crons in this repo ran about once an hour, and this workflow's
 # own */15 cron had not fired in its first hour. So the cron only STARTS one long job (scripts/live_loop.py); the job keeps a 10 minute cadence for the
 # whole Cairo session and ends itself after the close. Cron is UTC. Egypt is UTC+2 in winter and UTC+3 in summer: the starts at 06:45-11:45 UTC cover both.
