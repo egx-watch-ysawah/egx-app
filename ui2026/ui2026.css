@@ -140,3 +140,7 @@ html body em.hp-fl,html body .ls-t em.hp-fl,html body .ls-r em.hp-fl{display:inl
 
 /* stock pages without the .gd layout: the floating settings, theme and install buttons sit at top:128px, so push the back link below them */
 body:has(.set-btn) .eg-pad:not(:has(.gd))>.eg-back:first-child{margin-top:54px}
+
+.hp-ix2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hp-ix2 .hp-ix{padding:12px 8px;min-width:0}.hp-ix2 .hp-ix b{font-size:22px}.hp-ix2 .hp-ix small{text-align:center}.hp-ix2 .chp-x{text-align:center;margin:2px 0 0}
+
+.ixs .hb-top{grid-template-columns:minmax(0,1fr)}.ixs-t,.ixs-s{max-width:100%;overflow-wrap:anywhere;word-break:normal}
