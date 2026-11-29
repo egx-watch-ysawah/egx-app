@@ -4,12 +4,13 @@ import { Link } from './shim';
 import { useStarta, inSessionNow, baseCloseDate } from './feed';
 import { useLiveStore, quote, storeStamp, overlayRows } from './livestore';
 import { stampNote } from './scen';
+import { useTvFile, tvCov } from './tvclose';
 
 const SYMS = ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'];
 const fmt = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
 
 export function Ticker() {
-  const f0 = useStarta(); const st = useLiveStore();
+  const f0 = useStarta(); const st = useLiveStore(); const tvf = useTvFile();
   const [ix, setIx] = useState<any>(null);
   useEffect(() => { let on = true; if (!inSessionNow()) getIndex().then(x => on && x && setIx(x)); return () => { on = false; }; }, []);
   let closeLbl = ''; let snapBase = '';
@@ -29,7 +30,7 @@ export function Ticker() {
     const ok = SYMS.filter(k => byK[k] && byK[k].price > 0);
     const ov: any = ok.length && sd ? overlayRows({ rows: ir }, st) : null; const ovr: any = {}; if (ov && ov.snap) ov.rows.forEach((r: any) => { ovr[r.code] = r; });
     const okS = ov && ov.snap ? ok.filter(k => ovr[k] && ovr[k].live && Number.isFinite(ovr[k].chg)) : [];
-    if (okS.length) { items = okS.map(k => ({ k, close: ovr[k].price, d: ovr[k].chg })); f = { at: ov.asof, rows: {} } as any; snapBase = 'عن إقفال ' + sd.slice(5).split('-').reverse().join('/'); }
+    if (okS.length) { items = okS.map(k => ({ k, close: ovr[k].price, d: ovr[k].chg })); f = { at: ov.asof, rows: {} } as any; snapBase = 'عن إقفال ' + sd.slice(5).split('-').reverse().join('/'); const tvc = tvCov(tvf, okS.map(k => ovr[k])); if (tvc.n > 0 && tvc.n === tvc.total && tvc.date) { closeLbl = 'إقفال ' + tvc.date.slice(8, 10) + '/' + tvc.date.slice(5, 7) + ' من TradingView · ' + snapBase.replace('عن إقفال', 'التغيّر عن'); } } // every strip stock has a TradingView close row: the stock page wording, no snapshot stamp
     else if (ok.length && sd) { items = ok.map(k => ({ k, close: byK[k].price, d: byK[k].date === sd && Number.isFinite(byK[k].chg) ? byK[k].chg : null })); closeLbl = 'إقفال ' + sd.slice(5).split('-').reverse().join('/'); }
     else items = SYMS.filter(k => f0.rows[k] && f0.rows[k].price > 0).map(k => ({ k, close: f0.rows[k].price, d: null }));
   }
