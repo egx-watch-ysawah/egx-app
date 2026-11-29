@@ -1,30 +1,67 @@
 {
- "code": "NFCI",
- "name_ar": "النصر للأسمدة والصناعات الكيماوية",
- "app_batch": "B5",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no industry label in feed",
-  "feed 52-week low = high = last price: no trading range",
-  "Arab Finance profile: ISIN EGS5ACC1C014, market NOPL, sector Basic Resources, profile last updated 14/05/2026, price shown 0. The profile does not say why there is no trading.",
-  "status from stock_status.json v17 (not_trading_yet): https://www.thefreelibrary.com/ELNASR+Co+For+Fertilizers+And+Chemical+Industries+Secures+Temporary...-a0888397654"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
- "price": 10,
- "method": "none",
- "confidence": "none",
- "confidence_ar": "ثقة منعدمة: مفيش تداول في بياناتنا ومفيش نطاق سعري. مقيد مؤقتا في البورصة ولسه ماتداولش، والسعر الظاهر 10 جنيه هو القيمة الاسمية للسهم مش سعر تداول (آخر معلومة عندنا: 6 نوفمبر 2026).",
- "rung": null,
- "range": null,
- "profile": {
-  "isin": "EGS5ACC1C014",
-  "market": "NOPL",
-  "sector": "Basic Resources",
-  "price_shown": "0",
-  "last_updated": "14/05/2026",
-  "source": "arabfinance.com/en/home/companyprofile/nfci (fetched 28 Nov 2026)"
- },
- "status_kind": "confirmed_temporary_listing",
- "status_source": "https://www.thefreelibrary.com/ELNASR+Co+For+Fertilizers+And+Chemical+Industries+Secures+Temporary...-a0888397654"
+  "code": "NFCI",
+  "name_ar": "النصر للأسمدة والصناعات الكيماوية (سمادكو)",
+  "status": "range",
+  "price": 10,
+  "basis": "P/E من مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 6.27 (أحدث ربح منشور: سنة 2024/2025 = 395 مليون على 63 مليون سهم = 6.27. نتيجة 2025/2026 لسه ما اتنشرتش: الإيراد 1.343 مليار والشركة وقفت 7 شهور للصيانة الشاملة والربح نزل من غير رقم معلن)",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 55.8,
+    "base": 85.9,
+    "high": 125.4
+  },
+  "width_pct": 124.73,
+  "width_definition": "high/low - 1",
+  "price_marker": "none",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "eps": {
+    "main": 6.2698,
+    "basis": "أحدث ربح منشور: سنة 2024/2025 = 395 مليون على 63 مليون سهم = 6.27. نتيجة 2025/2026 لسه ما اتنشرتش: الإيراد 1.343 مليار والشركة وقفت 7 شهور للصيانة الشاملة والربح نزل من غير رقم معلن",
+    "shares": 63000000,
+    "shares_status": "رأس المال 630 مليون = 63 مليون سهم",
+    "attributable_status": "من بيانات الجمعيات العمومية المنشورة"
+  },
+  "multiples": {
+    "low": 8.9,
+    "base": 13.7,
+    "high": 20.0,
+    "labels": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) — السهم قيد مؤقت من غير تداول ومفيش شركات مقارنة مؤكدة"
+  },
+  "peers": [],
+  "peer_stats": {
+    "n": 0,
+    "note": "قيد مؤقت من غير تداول — مفيش مقارنة سوقية مباشرة",
+    "quartile_method": "interpolated",
+    "quartile_note_ar": "الأرباع محسوبة بالاستيفاء الخطي عند الموضع p في (n ناقص 1) بين القيمتين المحيطتين، ووسيط العدد الزوجي = متوسط القيمتين في النص"
+  },
+  "headline_ar": "NFCI: النطاق 55.8 إلى 125.4 جنيه على مضاعفات مجموعة التغطية مضروبة في ربح سهم 6.27 (سنة 2024/2025، آخر سنة منشورة كاملة)؛ لا يوجد سعر تداول لحد 26 نوفمبر — السعر المعروض 10 هو القيمة الاسمية وليس تداولًا",
+  "method_ar": "مضاعفات مجموعة التغطية (8.9 و13.7 و20.0) مضروبة في ربحية آخر سنة منشورة كاملة: 2024/2025 (395 مليون جنيه على  63 مليون سهم = 6.27 جنيه). مصادر الأرباح: بيانات يوليو 2025 ويوليو 2026. الاستخدام المقصود: سنة أقدم لأن ربح 2025/2026 لم يُنشر رقمه بعد توقف عمرة 7 أشهر؛ يُعاد البناء فور نشره.",
+  "lines_ar": [
+    "السهم مدرج مؤقتًا بالقيمة الاسمية (10 جنيهات) ومش متداول فعليًا؛ لسه ما اتداولش.",
+    "أساس النطاق: صافي ربح سنة 2024/2025 الفعلي 395 مليون جنيه (6.27 جنيه للسهم على 63 مليون سهم، قيمة اسمية 10 جنيهات) — آخر سنة منشورة كاملة.",
+    "سنة 2025/2026: إيرادات 1,343 مليون جنيه مع توقف الإنتاج 7 أشهر للعمرة الجسيمة، والربح المصدر ذكر إنه انخفض من غير رقم — لذلك الأساس هو السنة الأقدم."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدًا: قيد مؤقت من غير تداول، والسعر المعروض قيمة اسمية، والنتائج من بيانات جمعية عمومية مش قوائم مفصلة.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "إيراد 2025/2026 والعمرة (الراي العربي)",
+      "url": "https://alraialaraby.com/archives/92605",
+      "date": "2026-10-02"
+    },
+    {
+      "label": "ربح 2024/2025 (المال)",
+      "url": "https://almalnews.com/2105612",
+      "date": "2025-10-01"
+    }
+  ],
+  "open_caveats": [
+    "النطاق مبني على سنة 2024/2025 وليس أحدث سنة؛ رقم ربح 2025/2026 (المصدر ذكر انخفاضًا من غير رقم بعد توقف 7 أشهر) قد يغير الأساس كليًا عند نشره",
+    "سعر العرض هو القيمة الاسمية: لسه ما حصلش تداول فعلي"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26"
 }
