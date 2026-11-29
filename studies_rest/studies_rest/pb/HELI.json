@@ -1,96 +1,96 @@
 {
- "code": "HELI",
- "name_ar": "مصر الجديدة للإسكان والتعمير",
- "price": 6.3,
- "status": "range",
- "basis": "مكرر القيمة الدفترية من 1.7703 لـ 5.3974 على القيمة الدفترية 2.61 جنيه للسهم",
- "range": {
-  "low": 4.62,
-  "base": 7.77,
-  "high": 14.09
- },
- "width_pct": 205.0,
- "width_definition": "high/low - 1",
- "price_marker": "inside",
- "above_range_flag": false,
- "above_range_pct": null,
- "below_range_flag": false,
- "below_range_pct": null,
- "headline_ar": "السعر 6.3 جوه النطاق التقريبي (4.62 إلى 14.09).",
- "multiples": {
-  "low": 1.7703,
-  "base": 2.9765,
-  "high": 5.3974,
-  "labels": "مكرر القيمة الدفترية من 1.7703 (الربع الأول) لـ 5.3974 (الربع الأعلى) في 4 شركات، والوسيط 2.9765 هو الرقم الأوسط في النطاق"
- },
- "peers": [
-  {
-   "code": "IDRE",
-   "name": "Ismailia Development & Real Estate Co.",
-   "value": 9.34,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
+  "code": "HELI",
+  "name_ar": "مصر الجديدة للإسكان والتعمير",
+  "price": 6.3,
+  "status": "range",
+  "basis": "مكرر القيمة الدفترية من 1.7703 لـ 5.3974 على القيمة الدفترية 2.61 جنيه للسهم",
+  "range": {
+    "low": 4.62,
+    "base": 7.77,
+    "high": 14.09
   },
-  {
-   "code": "GIHD",
-   "name": "Gharbia Islamic Housing Development",
-   "value": 4.08,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
+  "width_pct": 205.0,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_flag": false,
+  "below_range_pct": null,
+  "headline_ar": "السعر 6.3 جوه النطاق التقريبي (4.62 إلى 14.09).",
+  "multiples": {
+    "low": 1.7703,
+    "base": 2.9765,
+    "high": 5.3974,
+    "labels": "مكرر القيمة الدفترية من 1.7703 (الربع الأول) لـ 5.3974 (الربع الأعلى) في 4 شركات، والوسيط 2.9765 هو الرقم الأوسط في النطاق"
   },
-  {
-   "code": "ORHD",
-   "name": "Orascom Development Egypt (S.A.E)",
-   "value": 1.87,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
+  "peers": [
+    {
+      "code": "IDRE",
+      "name": "Ismailia Development & Real Estate Co.",
+      "value": 9.34,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "GIHD",
+      "name": "Gharbia Islamic Housing Development",
+      "value": 4.08,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "ORHD",
+      "name": "Orascom Development Egypt (S.A.E)",
+      "value": 1.87,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "RREI",
+      "name": "Arab Real Estate Investment Co.",
+      "value": 1.47,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    }
+  ],
+  "peer_stats": {
+    "n": 4,
+    "mode": "q1_q3",
+    "quartiles": "interpolated (linear, position p x (n-1)); even-n median is the average of the two middle values",
+    "q1": 1.7703,
+    "median": 2.9765,
+    "q3": 5.3974
   },
-  {
-   "code": "RREI",
-   "name": "Arab Real Estate Investment Co.",
-   "value": 1.47,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  }
- ],
- "peer_stats": {
-  "n": 4,
-  "mode": "q1_q3",
-  "quartiles": "interpolated (linear, position p x (n-1)); even-n median is the average of the two middle values",
-  "q1": 1.7703,
-  "median": 2.9765,
-  "q3": 5.3974
- },
- "method_ar": "الطريقة: مكرر القيمة الدفترية من 1.7703 (الربع الأول) لـ 5.3974 (الربع الأعلى) في 4 شركات، والوسيط 2.9765 هو الرقم الأوسط في النطاق على القيمة الدفترية للسهم 2.61 جنيه. الشركة أصولها أراضي، فالمقارنة بالقيمة الدفترية.",
- "confidence_ar": "ثقة ضعيفة: 4 شركات مقارنة بس، وأراضي الشركة مسجلة بالتكلفة التاريخية فالمقارنة الدفترية مع مطورين تانيين ضعيفة.",
- "confidence_level": "weak",
- "bvps": 2.61,
- "lines_ar": [
-  "النشاط: أراضي وإسكان. المقارنة بالقيمة الدفترية لأن أصولها أراضي.",
-  "حقوق ملكية المساهمين 10,455.8 مليون جنيه على 4,005.3 مليون سهم = 2.61 جنيه للسهم (قوائم 30 سبتمبر 2026).",
-  "الربح 9 شهور 2026: 2,138.8 مليون جنيه مقابل 1,065.1 مليون، والمبيعات زادت من 1,274 مليون لـ 3,338 مليون.",
-  "السعر 6.3 يعني حوالي 2.41 مرة الدفترية، والمقارنة بـ 4 شركات وسيطها 2.9765 مرة (من 1.7703 لـ 5.3974)."
- ],
- "sources": [
-  {
-   "label": "قوائم 9 شهور 2026 (مصر الجديدة للإسكان)",
-   "url": "https://foudalens.com/disclosures/HELI.CA/financial_statement/2026-11-11_297394_3.pdf",
-   "date": "2026-11-11"
-  },
-  {
-   "label": "سعر الإقفال 26 نوفمبر 2026 (مصدر واحد متأخر)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
-  }
- ],
- "open_caveats": [
-  "مكرر أوراسكوم للتنمية (ORHD) في المقارنة 1.87 مرة حسب الجدول الموحد للمراجعين، والمصدر المتأخر كان بيقول 2.01، فبنستخدم الرقم الموحد في كل الكروت",
-  "أراضي الشركة مسجلة بالتكلفة التاريخية، فمقارنتها بالقيمة الدفترية مع شركات تطوير تانيين أصولها متسجلة بقيم أعلى مقارنة ضعيفة",
-  "أرباح بيع الأراضي بتتقلب من سنة لسنة",
-  "4 شركات مقارنة بس، وواحدة منهم مكررها الدفتري عالي جدا"
- ],
- "tier": 3,
- "review_status": "PASS (market reviewer 03:17)",
- "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+  "method_ar": "الطريقة: مكرر القيمة الدفترية من 1.7703 (الربع الأول) لـ 5.3974 (الربع الأعلى) في 4 شركات، والوسيط 2.9765 هو الرقم الأوسط في النطاق على القيمة الدفترية للسهم 2.61 جنيه. الشركة أصولها أراضي، فالمقارنة بالقيمة الدفترية.",
+  "confidence_ar": "ثقة ضعيفة: 4 شركات مقارنة بس، وأراضي الشركة مسجلة بالتكلفة التاريخية فالمقارنة الدفترية مع مطورين تانيين ضعيفة.",
+  "confidence_level": "weak",
+  "bvps": 2.61,
+  "lines_ar": [
+    "النشاط: أراضي وإسكان. المقارنة بالقيمة الدفترية لأن أصولها أراضي.",
+    "حقوق ملكية المساهمين 10,455.8 مليون جنيه على 4,005.3 مليون سهم = 2.61 جنيه للسهم (قوائم 30 سبتمبر 2026).",
+    "الربح 9 شهور 2026: 2,138.8 مليون جنيه مقابل 1,065.1 مليون، والمبيعات زادت من 1,274 مليون لـ 3,338 مليون.",
+    "السعر 6.3 يعني حوالي 2.41 مرة الدفترية، والمقارنة بـ 4 شركات وسيطها 2.9765 مرة (من 1.7703 لـ 5.3974)."
+  ],
+  "sources": [
+    {
+      "label": "قوائم 9 شهور 2026 (مصر الجديدة للإسكان)",
+      "url": "https://foudalens.com/disclosures/HELI.CA/financial_statement/2026-11-11_297394_3.pdf",
+      "date": "2026-11-11"
+    },
+    {
+      "label": "سعر الإقفال 26 نوفمبر 2026 (مصدر واحد متأخر)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "مكرر أوراسكوم للتنمية (ORHD) في المقارنة 1.87 مرة حسب جدول المقارنة للمراجعين، والمصدر المتأخر كان بيقول 2.01، فبنستخدم الرقم الموحد في كل الكروت",
+    "أراضي الشركة مسجلة بالتكلفة التاريخية، فمقارنتها بالقيمة الدفترية مع شركات تطوير تانيين أصولها متسجلة بقيم أعلى مقارنة ضعيفة",
+    "أرباح بيع الأراضي بتتقلب من سنة لسنة",
+    "4 شركات مقارنة بس، وواحدة منهم مكررها الدفتري عالي جدا"
+  ],
+  "tier": 3,
+  "review_status": "PASS (market reviewer 03:17)",
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26"
 }
