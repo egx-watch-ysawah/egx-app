@@ -1,25 +1,73 @@
 {
- "code": "MOIL",
- "name_ar": null,
- "app_batch": "B5",
- "as_of": "2026-11-26",
- "review_flags": [
-  "range is in USD, no currency conversion",
-  "USD line, no reliable USD peer group"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "USD",
- "price": 0.665,
- "method": "price_history_52w",
- "confidence": "low",
- "confidence_ar": "ثقة منخفضة: السهم متسعّر بالدولار ومفيش شركات مسعّرة بالدولار من نفس النشاط تتقارن بيها بشكل موثوق. ده أدنى وأعلى سعر في آخر 52 أسبوع بس، مش تقدير للسعر العادل.",
- "rung": 6,
- "method_ar": "مدى سعر تاريخي بس، مش تقدير للسعر العادل",
- "range": {
-  "low": 0.38,
-  "base": null,
-  "high": 0.719
- },
- "range_source": "TradingView scanner price_52_week_low/high, pulled 28 Nov 2026",
- "price_marker": "inside"
+  "code": "MOIL",
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "status": "range",
+  "tier": 3,
+  "review_status": "PASS (market reviewer 03:17)",
+  "name_ar": "الخدمات الملاحية والبترولية - ماريدايف",
+  "price": 0.665,
+  "currency": "USD",
+  "basis": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 0.2063 (TTM حتى 30 يونيو 2026: سنة 2025 (59.3 مليون دولار) ناقص النصف الأول 2025 (10.89) زائد النصف الأول 2026 (48.61) = 97.02 مليون دولار على 470.26 مليون سهم. قوائم مجمعة بالدولار)",
+  "range": {
+    "low": 1.84,
+    "base": 2.83,
+    "high": 4.13
+  },
+  "width_pct": 124.5,
+  "width_definition": "high/low - 1",
+  "price_marker": "below",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_pct": -63.9,
+  "eps": {
+    "main": 0.2063,
+    "basis": "TTM حتى 30 يونيو 2026: سنة 2025 (59.3 مليون دولار) ناقص النصف الأول 2025 (10.89) زائد النصف الأول 2026 (48.61) = 97.02 مليون دولار على 470.26 مليون سهم. قوائم مجمعة بالدولار",
+    "shares": 470260000,
+    "shares_status": "من صفحة الشركة في الشرق بلومبرغ"
+  },
+  "multiples": {
+    "low": 8.9,
+    "base": 13.7,
+    "high": 20.0,
+    "labels": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة)"
+  },
+  "headline_ar": "بالدولار الأمريكي: السعر 0.665 دولار أقل من النطاق التقريبي (1.84 إلى 4.13 دولار) بحوالي 63.9%.",
+  "lines_ar": [
+    "أرباح النصف الأول 2026 قفزت 346% لـ 48.61 مليون دولار، والإيرادات زادت 8% لـ 134.27 مليون دولار.",
+    "أرباح سنة 2025 كانت 59.3 مليون دولار بعد 21.9 مليون في 2024.",
+    "السهم متداول بالدولار، والنطاق محسوب بالدولار من أرباح بالدولار."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: القفزة في أرباح النصف الأول 2026 كبيرة ومش متأكدين من استمرارها.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "أرباح النصف الأول 2026 (Zawya/Arab Finance)",
+      "url": "https://www.zawya.com/en/capital-markets/egypt-maridives-consolidated-net-profit-jumps-346-yoy-in-h1-2026-1269092",
+      "date": "2026-09-28"
+    },
+    {
+      "label": "أرباح سنة 2025 (البورصة نيوز)",
+      "url": "https://www.alborsaanews.com/2026/06/01/1970778",
+      "date": "2026-06-01"
+    },
+    {
+      "label": "عدد الأسهم (الشرق بلومبرغ)",
+      "url": "https://asharqbusiness.com/stocks/security/MOIL:EC/maridive-oil-services/",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "السعر (مسح TradingView المجاني)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "الربح قفز 346% في نصف سنة ومش مؤكد استمرار المستوى"
+  ],
+  "peer_stats": {
+    "quartile_method": "interpolated",
+    "set": "coverage 8.9/13.7/20.0"
+  },
+  "method_ar": "الطريقة: مكرر ربحية من مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم آخر 12 شهر، بالدولار."
 }
