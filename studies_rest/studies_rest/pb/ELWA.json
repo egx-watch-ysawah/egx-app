@@ -1,81 +1,116 @@
 {
- "code": "ELWA",
- "name_ar": null,
- "tier": 2,
- "confidence_ar": "ثقة منخفضة جدا: P/B بس، 7 شركات من قطاع أوسع مش نفس النشاط، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 1.11,
- "price_date": "2026-11-26",
- "own_bvps": 1.6989,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 0.65,
- "peer_level": "sector",
- "peer_group_feed_label": "Consumer Services",
- "n_peers": 7,
- "peers": [
-  {
-   "code": "MPRC",
-   "name_ar": "مدينة الانتاج الاعلامى",
-   "pb": 1.6874661851726378,
-   "price": 36.71
+  "code": "ELWA",
+  "name_ar": "الوادى العالمية للاستثمار والتنمية",
+  "status": "range",
+  "price": 1.11,
+  "basis": "نطاق مضاعف قيمة دفترية من 4 شركات تطوير عقاري كبرى (جدول المراجعة المعتمد، حقوق ملكية المساهمين) على القيمة الدفترية للسهم 1.77 (ميزانية 2025) — آخر 12 شهر خسارة",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 2.87,
+    "base": 3.03,
+    "high": 3.19
   },
-  {
-   "code": "MHOT",
-   "name_ar": null,
-   "pb": 3.4971631564658403,
-   "price": 15.2
+  "width_pct": 11.1,
+  "width_definition": "high/low - 1 from published endpoints",
+  "price_marker": "below",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "reference_only": null,
+  "eps": null,
+  "book": {
+    "bvps": 1.773,
+    "basis": "FY2025 shareholders' equity 314m (aggregator reading of the annual balance sheet; may be standalone) / 177.1m shares derived from market cap; P/B at 1.11 = 0.63. 9M26 FS equity not read (scanned)",
+    "shares": 177100000,
+    "shares_status": "مشتقة من القيمة السوقية (196.56 مليون / 1.11)",
+    "attributable_status": "no NCI shown in the read sources; equity may be standalone (aggregator caveat)"
   },
-  {
-   "code": "TALM",
-   "name_ar": "تعليم لخدمات الإدارة",
-   "pb": 6.498858220648452,
-   "price": 19.95
+  "multiples": {
+    "low": 1.62,
+    "base": 1.71,
+    "high": 1.8,
+    "labels": "low = q1 (1.62), base = median (1.71), high = q3 (1.80), interpolated, of 4 large Egyptian developers from the QA canonical table (attributable equity, shares net of treasury, feed 26 Nov, Sept 2026 statements); judgment, no discount"
   },
-  {
-   "code": "SDTI",
-   "name_ar": "شارم دريمز",
-   "pb": 8.731937414191682,
-   "price": 84.08
+  "peers": [
+    {
+      "name": "بالم هيلز للتعمير (مصر): تطوير عقاري",
+      "pb": 1.6,
+      "date": "2026-11-26",
+      "source": "QA canonical developer table (attributable equity, shares net of treasury, feed 26 Nov, Sept 2026 statements)"
+    },
+    {
+      "name": "مجموعة طلعت مصطفى (مصر): تطوير عقاري",
+      "pb": 1.63,
+      "date": "2026-11-26",
+      "source": "computed: feed mc 163.29bn / attributable equity 100.44bn (company 9M26 consolidated FS)"
+    },
+    {
+      "name": "سوديك (مصر): تطوير عقاري",
+      "pb": 1.78,
+      "date": "2026-11-26",
+      "source": "QA canonical developer table"
+    },
+    {
+      "name": "أوراسكوم للتنمية مصر (مصر): منتجعات",
+      "pb": 1.87,
+      "date": "2026-11-26",
+      "source": "computed: feed mc 38.14bn / attributable equity 20.39bn (company 9M release)"
+    }
+  ],
+  "peer_stats": {
+    "n": 4,
+    "q1": 1.62,
+    "median": 1.705,
+    "q3": 1.8,
+    "interpolated": true,
+    "note": "جدول المراجعة المعتمد للمطورين (26 نوفمبر 2026، حقوق ملكية المساهمين وأسهم بعد استبعاد أسهم الخزينة). الأرباع بالاستيفاء الخطي. النطاق من مضاعفات شركات تطوير عاملة، والوادى شركة استثمارية بدون دخل تشغيلي."
   },
-  {
-   "code": "CIRA",
-   "name_ar": null,
-   "pb": 8.73365516950325,
-   "price": 37.25
-  },
-  {
-   "code": "MMAT",
-   "name_ar": null,
-   "pb": 9.647097625329815,
-   "price": 4.68
-  },
-  {
-   "code": "CAED",
-   "name_ar": null,
-   "pb": 11.263243110063003,
-   "price": 99.2
-  }
- ],
- "multiples": {
-  "low": 4.998,
-  "median": 8.732,
-  "high": 9.19,
-  "min": 1.6874661851726378,
-  "max": 11.263243110063003
- },
- "range": {
-  "low": 8.491,
-  "base": 14.835,
-  "high": 15.614
- },
- "price_marker": "below_all",
- "review_flags": [
-  "peer P/B spread very wide (min 1.69, max 11.26, median 8.73)",
-  "feed drift: peer P/B changed vs 12:21 file: MHOT"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B4"
+  "headline_ar": "السعر 1.11 تحت الحد الأدنى للنطاق التقريبي (2.87 إلى 3.19) بحوالي 61%.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.62 لـ 1.80 مرة (الربع الأدنى والربع الأعلى بالاستيفاء لـ 4 شركات تطوير عقاري كبرى، الوسط 1.71، وده حكم مش قاعدة) على القيمة الدفترية للسهم 1.77 (حقوق المساهمين 314 مليون في آخر 2025) — آخر 12 شهر خسارة فمفيش مكرر ربحية.",
+  "lines_ar": [
+    "المقارنة بـ 4 شركات تطوير عقاري كبرى (جدول المراجعة المعتمد: حقوق ملكية المساهمين وأسهم بعد استبعاد أسهم الخزينة، 26 نوفمبر 2026): بالم هيلز 1.60 مرة، طلعت مصطفى 1.63، سوديك 1.78، أوراسكوم للتنمية 1.87.",
+    "آخر 12 شهر خسارة حوالي 12 مليون: ربح 2025 (71.1 مليون) كان مدفوع بعوائد استثمارية من شركات شقيقة 74.8 مليون في أول 9 شهور 2025، و2026 لسه مفيهاش أي عوائد استثمارية — أول 9 شهور 2026 خسارة 4.8 مليون.",
+    "القيمة الدفترية للسهم 1.77 (حقوق مساهمين 314 مليون في آخر 2025 على 177 مليون سهم مشتقة من القيمة السوقية)، يعني مضاعف القيمة الدفترية للسعر 0.63 مقابل 1.6 لـ 1.9 لشركات المقارنة.",
+    "الأرباح قبل 2025: خسارة 11.0 مليون في 2021 وخسارة 1.9 في 2022 وربح 1.7 في 2023 وخسارة 13.9 في 2024.",
+    "التدفق النقدي التشغيلي في 2025 خارج منه 10.6 مليون."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: ربح 2025 كان من عوائد استثمارية لمرة واحدة مش من نشاط متكرر، وآخر 12 شهر خسارة، وحقوق الملكية من ميزانية 2025 (ممكن تكون مستقلة)، وعدد الأسهم مشتق من القيمة السوقية، والنطاق من مضاعفات شركات تطوير عاملة مش شركات استثمار.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "9M 2026: loss 4.81m vs profit 78.41m; zero sister-company investment income vs 74.8m (SFE / FoudaLens disclosure)",
+      "url": "https://www.sfegypt.com/57508",
+      "date": "2026-11-04"
+    },
+    {
+      "label": "FY2025: profit 71.06m vs loss 13.91m (Al Mezan)",
+      "url": "https://www.almezan.news/254284",
+      "date": "2026-06-08"
+    },
+    {
+      "label": "Annual balance sheet: equity 314m, assets 353m, operating CF -10.6m; 5-year history (AskBorsa)",
+      "url": "https://askborsa.com/company/ELWA",
+      "date": "2026-11-23"
+    },
+    {
+      "label": "Developer P/B set verified from company FS (see EGTS dossier v3)",
+      "url": "https://foudalens.com/disclosures/PHDC.CA/financial_statement/2026-11-16_298017_2.pdf",
+      "date": "2026-11-16"
+    },
+    {
+      "label": "Market data (TradingView scanner feed)",
+      "url": "https://www.tradingview.com/",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "ربح 2025 كان من عوائد استثمارية لمرة واحدة وآخر 12 شهر خسارة",
+    "حقوق الملكية من ميزانية 2025 (ممكن تكون مستقلة) وحقوق ملكية التسعة شهور لم تُقرأ",
+    "عدد الأسهم مشتق من القيمة السوقية",
+    "النطاق من مضاعفات شركات تطوير عاملة مش شركات استثمار"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "below_range_pct": -61.3
 }
