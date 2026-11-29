@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { PrelimBlock } from './PrelimSparks';
 
 // Home tab "إشارات": live ledger (signals_live_ledger.json) + past-evidence file (signals_tab.json). Nothing is computed here beyond layout.
 // Ledger: one entry per stock per signal event (first fire only). Counter = distinct stocks, worked, failed, pending: live only, starts at zero on launch.
@@ -72,6 +73,7 @@ export function SignalList() {
   const by: Record<string, E[]> = {}; rows.forEach(s => { (by[s.code] = by[s.code] || []).push(s); });
   const c = cnt(f); const tot = c ? Math.max(1, c.worked + c.failed + c.pending) : 1;
   return <div>
+    <PrelimBlock />
     {c ? <><div className="hs-ct"><div className="hs-c"><b dir="ltr">{f0(c.discovered_stocks)}</b><small>اكتشفنا</small></div><div className="hs-c p"><b dir="ltr">{f0(c.pending)}</b><small>لسه بتتقاس</small></div><div className="hs-c w"><b dir="ltr">{f0(c.worked)}</b><small>نجحت</small></div><div className="hs-c f"><b dir="ltr">{f0(c.failed)}</b><small>فشلت</small></div></div>
       <div className="hs-bw"><div className="hs-bar" role="img" aria-label={"اتحسم " + (c.worked + c.failed) + " من " + c.discovered_stocks}><i style={{ width: (c.discovered_stocks ? ((c.worked / c.discovered_stocks) * 100) : 0) + '%', background: '#25b896' }} /><i style={{ width: (c.discovered_stocks ? ((c.failed / c.discovered_stocks) * 100) : 0) + '%', background: '#de575b' }} /></div><span>{f0(c.worked + c.failed)} من {f0(c.discovered_stocks)}</span></div>
       <p className="hs-note">اكتشفنا: عدد الأسهم اللي ظهرت عليها شرارة وإحنا بنتابع السوق. العدد بيبدأ من صفر.{f && f.launched_at ? ' القياس من إقفال ' + dmy(f.launched_at) + '، ودي أول جلسة قسناها،' : ''} ومش من اختبار التاريخ. الشرارة بتظهر أثناء الجلسة، وبتتأكد عند الإقفال بس. العدّ بيبدأ من أول جلسة بعد إقفال الشرارة (اختراق أو حجم تداول)، وبنعد 20 جلسة من بعدها. لسه بتتقاس: أسهم من آخر 20 جلسة نتيجتها لسه ماتحسمتش. {DEF}</p></>
