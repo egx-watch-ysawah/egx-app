@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import I70 from './index70.json';
 import PR from './prices.json';
+import HOLS from './egx_holidays.json';
 // Direct browser read of Starta Markets' public delayed feed (CORS open, allowed by its robots.txt).
 // Used so prices refresh while the app is open, without depending on a scheduled GitHub job.
 export type StartaRow = { price: number; prev: number; chg: number; vol: number; at: string; stale: boolean; src?: 'starta' | 'tv'; hi?: number; lo?: number; got?: number };
@@ -12,11 +13,15 @@ const subs = new Set<(f: StartaFeed) => void>();
 let timer: any = null;
 let busy = false;
 
-export function inSessionNow(): boolean {
-  const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
-  const m = +p.hour * 60 + +p.minute;
-  return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'].includes(p.weekday) && m >= 600 && m <= 890;
-}
+// One session definition for the whole app (Cairo, Sunday to Thursday). The exchange session is 10:00 to 14:30 (continuous trading to 14:15, closing auction to 14:30).
+// Our prices are about 15 minutes late, so the last snapshot is still read until 14:50: inSessionNow() is that data window; marketOpenNow() is the exchange session for labels.
+export const SESSION_OPEN = 10 * 60, SESSION_CLOSE = 14 * 60 + 30, SNAPSHOT_END = 14 * 60 + 50;
+const HOL_SET = new Set<string>((HOLS as any).dates || []); // one holiday list: egx_holidays.json, also read by live_prices.py
+const pad = (n: number) => String(n).padStart(2, '0');
+export const isTradingDay = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d)).getUTCDay() <= 4 && !HOL_SET.has(y + '-' + pad(m) + '-' + pad(d));
+const cairoMin = () => { const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value])); return { day: isTradingDay(+p.year, +p.month, +p.day), m: +p.hour * 60 + +p.minute }; };
+export function inSessionNow(): boolean { const c = cairoMin(); return c.day && c.m >= SESSION_OPEN && c.m <= SNAPSHOT_END; }
+export function marketOpenNow(): boolean { const c = cairoMin(); return c.day && c.m >= SESSION_OPEN && c.m < SESSION_CLOSE; }
 
 // Wording helper: "today" only while the market is in session, otherwise the last session.
 export const tdA = () => (inSessionNow() ? 'النهارده' : 'آخر جلسة');
