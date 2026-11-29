@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useStarta, loadStarta, getFeed, sourceState, disagree, inSessionNow, marketOpenNow } from './feed';
+import { useStarta, loadStarta, getFeed, sourceState, fileAt, disagree, inSessionNow, marketOpenNow } from './feed';
 import { stampNote } from './scen';
 const hm = (iso?: string) => { try { return new Date(iso as string).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' }); } catch { return ''; } };
 const dmS = (iso?: string) => { try { return new Date(iso as string).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } };
@@ -30,8 +30,7 @@ export function RefreshBar({ at, src, none, closeDate, closeOnly, baseText, tvOn
     : st === 'same' ? 'مفيش جديد من المصدر الساعة ' + when + '. آخر لقطة لأسعار الأسهم ' + snap + '.'
     : closeOnly && !inSessionNow() && closeDate ? 'الأسعار والتغيّر لإقفال ' + closeDate + '، ومفيش لقطة أحدث للأسهم دي.'
     : f ? (!inSessionNow() && closeDate ? 'آخر لقطة سعر ' : 'آخر لقطة لأسعار الأسهم ') + snap + (inSessionNow() ? (marketOpenNow() ? '' : '، السوق قفل') + ' · ' + stampNote(f.at, viaLp ? 30 : 20) : ' (' + dmS(f.at) + ')' + (closeDate ? '، والتغيّر من إقفال ' + closeDate : baseText ? '، ' + baseText : '، السوق مقفول')) : 'لسه ما اتحملتش لقطة أسعار.';
-  const bothOk = sourceState.starta === 'ok' && sourceState.tv === 'ok'; // one statement about sources, built from what is actually reachable (never "no second source" next to a comparison)
-  const srcLine = none ? '' : tvOnly && viaLp ? 'لقطة الأسعار من TradingView (متأخر 15 دقيقة)' + (sourceState.starta === 'ok' ? '، وStarta Markets مش بيدي نسبة للأسهم دي' : '، وStarta Markets مردّش دلوقتي') : bothOk ? 'مصدر لقطة الأسعار: Starta Markets وTradingView (متأخر 15 دقيقة)' + (disagree.length ? '' : '، وبنقارن بينهم') : sourceState.starta === 'ok' ? 'مصدر لقطة الأسعار: Starta Markets' : sourceState.tv === 'ok' ? 'Starta Markets مش جاهز، لقطة الأسعار من TradingView (متأخر 15 دقيقة)، ومفيش مصدر تاني نقارن بيه' : sourceState.starta === 'down' ? 'المصدرين مش جاهزين دلوقتي' : viaLp ? 'لقطة الأسعار من TradingView (متأخر 15 دقيقة)' : '';
+  const srcLine = none ? '' : sourceState.tv === 'stale' ? 'آخر لقطة أسعار عندنا الساعة ' + hm(fileAt) + '، وفيه لقطة أحدث لسه ماوصلتش' : viaLp || sourceState.tv === 'ok' ? 'لقطة الأسعار من TradingView (متأخر 15 دقيقة)' : sourceState.tv === 'down' ? 'مصدر الأسعار مش جاهز دلوقتي' : '';
   const dis = disagree.length ? ' المصدرين مختلفين في ' + disagree.length + ' سهم بأكتر من 1.5% (ممكن يكون فرق توقيت)، والمعروض الأحدث.' : '';
   return <div className="rf-bar">
     <button type="button" className={'rf-btn' + (st === 'load' ? ' spin' : '')} onClick={go} disabled={st === 'load'} aria-label="تحديث الأسعار">
