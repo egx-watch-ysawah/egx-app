@@ -81,7 +81,7 @@ function Peers({ m }: { m: any }) {
   return <Fold t="الشركات المشابهة">
     <Tx t={m.peers_label_ar} />
     <table><thead><tr><th>الشركة</th><th>الرقم</th>{roe ? <th>العائد %</th> : null}<th>تاريخ السعر</th></tr></thead><tbody>
-      {ps.map((p: any, i: number) => <tr key={(p.code || '') + i}><td>{str(p.name_ar) || p.code}{p.verified === false ? <span className="um" title={str(p.unverified_reason_ar)}> ◌ غير متحقق</span> : null}</td><td dir="ltr">{p.value}</td>{roe ? <td dir="ltr">{num(p.roe_pct) ? p.roe_pct : '—'}</td> : null}<td>{str(p.price_as_of)}</td></tr>)}
+      {ps.map((p: any, i: number) => <tr key={(p.code || '') + i}><td>{str(p.name_ar) || p.code}{p.verified === false ? <span className="um" title={str(p.unverified_reason_ar)}> ◌ غير متحقق</span> : null}</td><td dir="ltr">{p.value}</td>{roe ? <td dir="ltr">{num(p.roe_pct) ? p.roe_pct : '-'}</td> : null}<td>{str(p.price_as_of)}</td></tr>)}
     </tbody></table>
     {ps.filter((p: any) => p.verified === false && str(p.unverified_reason_ar)).map((p: any, i: number) => <div className="na" key={'u' + i}>◌ {str(p.name_ar)}: {str(p.unverified_reason_ar)}</div>)}
     <Tx t={m.peers_note} />
@@ -105,7 +105,7 @@ function SensTable({ x }: { x: any }) {
   return <div className="sub"><b>{str(x.title_ar)} <span className="tg">افتراض</span></b>
     <Tx t={x.note_ar} />
     <table><thead><tr><th>العائد المطلوب ↓ / النمو →</th>{gs.map(g => <th key={g} dir="ltr">{g}%</th>)}</tr></thead><tbody>
-      {ks.map(k => <tr key={k}><th dir="ltr">{k}%</th>{gs.map(g => <td key={g} dir="ltr">{num(get(k, g)) ? get(k, g).toFixed(1) : '—'}</td>)}</tr>)}
+      {ks.map(k => <tr key={k}><th dir="ltr">{k}%</th>{gs.map(g => <td key={g} dir="ltr">{num(get(k, g)) ? get(k, g).toFixed(1) : '-'}</td>)}</tr>)}
     </tbody></table>
     {str(x.source) ? <div className="src"><A u={x.source} /></div> : null}</div>;
 }
