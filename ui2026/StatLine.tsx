@@ -6,7 +6,7 @@ export function StatLine({ name, sub, value, pct, spark, prevClose, line, asOf, 
   line?: string; asOf?: string; source?: string; onClick?: () => void;
 }) {
   const d = pct == null ? 'flat' : pct > 0 ? 'up' : pct < 0 ? 'down' : 'flat';
-  const na = <span className="sl-na">غير متوفر</span>;
+  const na = <span className="sl-na">لسه مش موجود</span>;
   return (
     <div className="sl" role={onClick ? 'button' : undefined} onClick={onClick}>
       <div className="sl-r1">
