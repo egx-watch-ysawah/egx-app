@@ -1,6 +1,7 @@
 // One shared live-price layer. Every screen reads prices through here, so one stock has one number on every screen.
 // Rule per stock (quoteFor): a fresh Starta row that passes the reference check, else the live_prices.json row, else nothing.
 // The two sources are fetched by one loop each (feed.ts, livepx.ts); both are shared singletons, so one fetch serves all screens.
+import { useEffect, useState } from 'react';
 import { useStarta, inSessionNow, baseCloseDate, isTradingDay, SESSION_CLOSE } from './feed';
 import { useLivePrices } from './livepx';
 import { quoteFor, LiveQ } from './ui2026/LivePrice';
@@ -8,6 +9,14 @@ export type { LiveQ };
 export type LiveStore = { feed: ReturnType<typeof useStarta>; file: ReturnType<typeof useLivePrices> };
 export function useLiveStore(): LiveStore { const feed = useStarta(); const file = useLivePrices(); return { feed, file }; }
 export const quote = (s: LiveStore, k: string): LiveQ | null => quoteFor(s.feed, s.file, k);
+// First read: wait until both price sources have answered (or 10.5 s since the app started), so the first state is the same as every later state and no early close-based read flashes before the snapshot.
+const T0 = Date.now(); const READY_MS = 10500;
+export function useStoreReady(): boolean {
+  const s = useLiveStore(); const [, tick] = useState(0);
+  const done = (!!s.file && !!s.feed) || Date.now() - T0 >= READY_MS;
+  useEffect(() => { if (done) return; const t = setTimeout(() => tick(x => x + 1), Math.max(50, READY_MS - (Date.now() - T0) + 50)); return () => clearTimeout(t); }, [done]);
+  return done;
+}
 export const liveOpen = () => inSessionNow();
 // One stamp for the whole app: the median stamp of every live quote the store holds (all stocks, both sources). Every screen shows this same time, so no screen looks fresher than another.
 export const storeStamp = (s: LiveStore): string | undefined => {
@@ -21,7 +30,7 @@ export const storeStamp = (s: LiveStore): string | undefined => {
 // In session with at least one live row: a row with no live price keeps its shipped close but has no change (never a close-day change next to today's changes), and a rejected row has no price.
 // Volume basis: the same source as the price shown (Starta row volume for a Starta price, the file volume for a file price); a non-live row takes the file volume or none. value = price x that volume, only for live rows.
 // Market closed: the last snapshot (dated after the list's shipped close) gives the price; the change is that price against the shipped close price of the same row. Used only when the snapshot's own previous close matches the shipped close (within 0.5%), so the base is checked, not assumed.
-const cairoYMD = (iso: string) => { const t = new Date(iso); if (isNaN(+t)) return null; const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(t).map(z => [z.type, z.value])); return { d: p.year + '-' + p.month + '-' + p.day, y: +p.year, mo: +p.month, da: +p.day, m: +p.hour * 60 + +p.minute }; };
+export const cairoYMD = (iso: string) => { const t = new Date(iso); if (isNaN(+t)) return null; const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(t).map(z => [z.type, z.value])); return { d: p.year + '-' + p.month + '-' + p.day, y: +p.year, mo: +p.month, da: +p.day, m: +p.hour * 60 + +p.minute }; };
 export type ClosedSnap = { price: number; ch: number; ts: string; src: string; vol: number | null };
 export const closedSnap = (s: LiveStore, code: string, base: number, baseDate: string): ClosedSnap | 'over' | null => {
   if (!s || !(base > 0) || !baseDate || inSessionNow()) return null;
