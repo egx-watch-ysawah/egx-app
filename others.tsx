@@ -10,6 +10,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from './shim';
 import { RefreshBar } from './refresh';
 import { useLivePrices, wildRow } from './livepx';
+import { useLiveStore, quote } from './livestore';
+import { inSessionNow, marketOpenNow } from './feed';
 import { LivePrice } from './ui2026/LivePrice';
 import { NEW } from './page';
 import { xList } from './ui2026/ExplainLists';
@@ -55,7 +57,7 @@ function useData() {
   }, []);
   return [d, err] as const;
 }
-const status = (r: Row) => r.is_stale ? 'آخر سعر قديم، ' + cairo(r.as_of) : !(r.volume > 0) ? 'مفيش تداول في آخر لقطة' : '';
+const status = (r: Row) => r.is_stale ? 'آخر سعر قديم، ' + cairo(r.as_of) : (r as any)._vn ? '' : !(r.volume > 0) ? 'مفيش تداول في آخر لقطة' : '';
 const Label = () => <p className="eg-note ot-lb"><b>بيانات آلية فقط، مش مراجَعة.</b> الأرقام من المصدر زي ما هي، من غير فحص قوائم ولا تحليل ولا رأي.</p>;
 
 let UNP: Promise<Record<string, string>> | null = null;
@@ -66,13 +68,13 @@ const useUnNames = (): Record<string, string> | undefined => {
   return m;
 };
 export function OthersList() {
-  const lpf = useLivePrices();
+  const lpf = useLivePrices(); const store = useLiveStore();
   const nty = useNty();
   const sv = useSV();
   const [d, err] = useData();
   const [q, setQ] = useState('');
   const U = useUni();
-  const cap = U && U.ok ? 400 : 120;
+  const cap = U && U.ok ? 400 : 120; const nq0 = !!normQ(q);
   const unr = useUnNames();
   const rows = useMemo(() => {
     if (!d) return [];
@@ -81,10 +83,15 @@ export function OthersList() {
     const feed: Record<string, Row> = {}; if (U && U.ok) for (const r of d.all) { const c = U.canon(r.symbol); if (!feed[c] || r.symbol === c) feed[c] = r; }
     const nameOf = (c: string) => NMO[c] || (unr && unr[c]) || '';
     const base: Row[] = U && U.ok ? [...U.sO].map(c => feed[c] ? { ...feed[c], symbol: c } : ({ symbol: c, name_ar: nameOf(c), name_en: (sv && sv.rows[c] && sv.rows[c].name) || (/^EGS/i.test(c) ? '' : c), last_price: 0, volume: 0 } as any as Row)) : d.all.filter(r => !d.mine.has(r.symbol) && r.last_price > 0 && r.symbol !== 'VLMR');
-    const f = nq ? base.filter(r => (normQ(r.symbol) + ' ' + normQ(r.name_ar) + ' ' + normQ(r.name_en)).includes(nq)) : base;
-    const wl = (r: Row) => wildRow(lpf, r.symbol, r.change_percent) ? 1 : 0;
+    // One price rule: in session a row shows the shared store's verified price and change; no verified price means no live number (never the raw feed value).
+    const ses = inSessionNow();
+    const based: Row[] = ses ? base.map(r => { const k = quote(store, r.symbol); if (!k || k.stale) return (r.last_price > 0 ? { ...r, _nq: true } : r) as any; if (k.over) return { ...r, _over: true } as any; // volume comes from the same source as the price shown; no matching volume means "-"
+      const fvv = store.file && store.file.prices[r.symbol] ? store.file.prices[r.symbol].volume : undefined; const vol = k.src === 'Starta Markets' ? (r.last_price > 0 && Number.isFinite(r.volume) ? r.volume : null) : (Number.isFinite(fvv as number) ? fvv : null); return { ...r, last_price: k.price, change_percent: k.ch, volume: vol, _vn: vol === null, _q: k } as any; }) : base;
+    const f = nq ? based.filter(r => (normQ(r.symbol) + ' ' + normQ(r.name_ar) + ' ' + normQ(r.name_en)).includes(nq)) : based;
+    const wl = (r: Row) => (r as any)._over || (r as any)._nq || wildRow(lpf, r.symbol, r.change_percent) ? 1 : 0;
     return f.slice().sort((a, b) => wl(a) - wl(b) || (b.last_price * (b.volume || 0)) - (a.last_price * (a.volume || 0)) || String(a.name_ar || a.name_en || a.symbol).localeCompare(String(b.name_ar || b.name_en || b.symbol), 'ar'));
-  }, [d, q, U, unr, sv, lpf]);
+  }, [d, q, U, unr, sv, lpf, store.feed, store.file]);
+  const lq = rows.map(r => (r as any)._q).filter((x: any) => x && !wildRow(lpf, '', x.ch)); const rbAt = lq.length ? lq.map((x: any) => x.ts || '').filter(Boolean).sort()[0] : undefined; const rbSrc = lq.length ? (lq.some((x: any) => x.src !== 'Starta Markets') ? 'tv' : 'starta') as 'tv' | 'starta' : undefined;
   if (err && !d) return <div className="eg-pad"><h2 className="eg-h">باقي الأسهم</h2><p className="eg-note">مقدرتش أوصل للمصدر دلوقتي. جرب تاني بعد شوية.</p></div>;
   if (!d) return <div className="eg-pad"><h2 className="eg-h">باقي الأسهم</h2><p className="eg-note">بحمّل القايمة...</p></div>;
   const at = d.all.reduce((m, r) => (!r.is_stale && r.as_of > m ? r.as_of : m), '');
@@ -92,7 +99,7 @@ export function OthersList() {
     <h2 className="eg-h">باقي الأسهم <span className="ix-n">{q ? '· نتايج البحث (' + rows.length + ')' : U && U.ok ? '(' + U.nO + ' سهم)' : ''}</span></h2>
     <UniSub u={U} />
     <Label />
-    <RefreshBar />
+    <RefreshBar none={inSessionNow() && !rbAt} at={rbAt} src={rbSrc} />
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث في باقي الأسهم" /></label>
     <ListNote line="آلي من المصدر، مش مراجَع، مش توصية. مرتبة بقيمة التداول." date={at ? cairo(at).slice(0, 5) : undefined}>
       <p>الأسهم دي مش في EGX 30 ولا EGX 70 ولا صفحات محفظتك. المصدر: Starta Markets{at ? '، آخر لقطة ' + cairo(at) : ''}. مرتبة بقيمة التداول.</p>
@@ -100,9 +107,10 @@ export function OthersList() {
     </ListNote>
     <p className="ls-lg"><b>الحجم:</b> عدد الأسهم اللي اتداولت.</p>
     <p className="chp-x">{xList.range}</p>
+    {inSessionNow() && !nq0 ? (() => { const n = rows.filter(r => (r as any)._q && !wildRow(lpf, r.symbol, (r as any)._q.ch)).length; const rest = rows.length - n; return n > 0 ? <p className="eg-note" style={{ margin: '4px 0' }}>{n} من {rows.length} سهم عليهم {marketOpenNow() ? 'سعر لحظي دلوقتي' : 'آخر لقطة سعر (السوق قفل)'}{rest > 0 ? '، و' + rest + ' سهم مفيش ليهم سعر لحظي (بعضهم من غير سعر خالص)' : ''}.</p> : <p className="eg-note" style={{ margin: '4px 0' }}>مفيش أسعار لحظية دلوقتي، فمش بنعرض سعر ولا نسبة للأسهم دي.</p>; })() : null}
     <ListHead mid="مدى اليوم" />
     {rows.length === 0 && <p className="eg-note">مفيش سهم بالاسم ده في الأسهم الباقية. جرب EGX 30 أو EGX 70.</p>}
-    {rows.slice(0, cap).map(r => { const sr = sv && sv.rows[r.symbol]; const nt = !!(nty && nty[r.symbol]); const lag = !nt && sr && sr.status === 'feed_lag'; const sx = !nt && !lag && sr && typeof sr.last_close === 'number'; const npx = !nt && !lag && !sx && !(r.last_price > 0); const nl = !!(sr && sr.status === 'new_listing'); const st = nt ? (nl ? 'إدراج جديد' : '') : npx ? '' : lag ? 'بيانات متأخرة' : sx ? (sr.status === 'temporary_listing_sme' ? 'مقيد مؤقتًا (SME)' : sv.lab(r.symbol)) : status(r); const wild = !nt && !sx && !npx && wildRow(lpf, r.symbol, r.change_percent); const hid = nt || sx || npx || wild; return <ListRow key={r.symbol} to={'/s/' + r.symbol} name={NMO[r.symbol] || r.name_ar || r.name_en} code={/^EGS/i.test(r.symbol) ? '' : r.symbol} badge={st ? { t: st, tone: 'gr' } : { t: 'بيانات آلية', tone: 'gr' }} spark={hid ? undefined : <DayRange lo={r.low} hi={r.high} last={r.last_price} />} price={nt || wild ? undefined : sx ? <>{unitPx(sv, r.symbol, sr.last_close)}</> : r.last_price != null ? unitPx(sv, r.symbol, fmt(r.last_price)) : fmt(r.last_price)} chg={hid ? null : r.change_percent || 0} na={nt ? (nl ? 'إدراج جديد، مفيش سعر عندنا' : 'مقيد مؤقتًا ولسه ماتداولش') : npx ? 'مفيش سعر عندنا دلوقتي' : wild ? 'حركة اليوم أكبر من حد التداول، فمش بنعرض السعر ولا النسبة' : undefined} volLine={hid ? (sx && sr.status === 'temporary_listing_sme' && sr.last_close_as_of ? <span style={{ fontSize: 11, color: '#a5aab2', whiteSpace: 'normal' }}>بيانات المصدر <bdi style={{ whiteSpace: 'nowrap' }}>{arD(sr.last_close_as_of)}</bdi></span> : undefined) : <span className="ls-c1"><bdi dir="ltr">{big(r.volume || 0)}</bdi> <bdi>سهم</bdi></span>} />; })}
+    {rows.slice(0, cap).map(r => { const sr = sv && sv.rows[r.symbol]; const nt = !!(nty && nty[r.symbol]); const lag = !nt && sr && sr.status === 'feed_lag'; const sx = !nt && !lag && sr && typeof sr.last_close === 'number'; const npx = !nt && !lag && !sx && !(r.last_price > 0); const nl = !!(sr && sr.status === 'new_listing'); const st = (r as any)._q && (r as any)._q.lt && !nt && !sx ? 'آخر سعر تداول (مش بالضرورة النهارده)' : nt ? (nl ? 'إدراج جديد' : '') : npx ? '' : lag ? 'بيانات متأخرة' : sx ? (sr.status === 'temporary_listing_sme' ? 'مقيد مؤقتًا (SME)' : sv.lab(r.symbol)) : status(r); const unv = !nt && !sx && !npx && !!(r as any)._nq; const wild = !nt && !sx && !npx && (!!(r as any)._over || wildRow(lpf, r.symbol, r.change_percent)); const hid = nt || sx || npx || wild || unv; const rq = (r as any)._q; return <ListRow key={r.symbol} to={'/s/' + r.symbol} name={NMO[r.symbol] || r.name_ar || r.name_en} code={/^EGS/i.test(r.symbol) ? '' : r.symbol} badge={st ? { t: st, tone: 'gr' } : { t: 'بيانات آلية', tone: 'gr' }} spark={hid || (rq && rq.src !== 'Starta Markets') ? undefined : <DayRange lo={r.low} hi={r.high} last={r.last_price} />} price={nt || wild || unv ? undefined : sx ? <>{unitPx(sv, r.symbol, sr.last_close)}</> : r.last_price != null ? unitPx(sv, r.symbol, fmt(r.last_price)) : fmt(r.last_price)} chg={hid ? null : rq ? r.change_percent : r.change_percent || 0} na={nt ? (nl ? 'إدراج جديد، مفيش سعر عندنا' : 'مقيد مؤقتًا ولسه ماتداولش') : npx ? 'مفيش سعر عندنا دلوقتي' : wild ? 'حركة اليوم أكبر من حد التداول، فمش بنعرض السعر ولا النسبة' : unv ? 'مفيش سعر متأكد منه دلوقتي' : undefined} volLine={hid ? (sx && sr.status === 'temporary_listing_sme' && sr.last_close_as_of ? <span style={{ fontSize: 11, color: '#a5aab2', whiteSpace: 'normal' }}>بيانات المصدر <bdi style={{ whiteSpace: 'nowrap' }}>{arD(sr.last_close_as_of)}</bdi></span> : undefined) : <span className="ls-c1"><bdi dir="ltr">{(r as any)._vn ? '-' : big(r.volume || 0)}</bdi> <bdi>سهم</bdi></span>} />; })}
     {rows.length > cap && <p className="eg-note">معروض أول {cap} سهم. اكتب في البحث عشان توصل لباقي الأسهم.</p>}
   </div>;
 }
