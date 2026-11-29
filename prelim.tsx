@@ -80,5 +80,5 @@ export function IdxBlockedNote({ tv }: { tv?: string }) {
   useEffect(() => { let on = true; loadSS().then(x => on && setJ(x)); return () => { on = false; }; }, []);
   if (!j || j.status !== 'blocked') return null;
   const d = arD(String(j.last_ok || '').slice(0, 10));
-  return <p className="eg-note" role="status" data-idx-blocked="1" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee' }}>{tv ? (d ? 'تاريخ الأسعار من ستارتا لحد ' + d + '، و' : '') + 'ستارتا لسه ما نزلش عنده ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + '. إقفال ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + ' من TradingView.' : d ? 'بيانات المؤشرات من آخر تحديث ناجح: ' + d + '، المصدر مش بيرد' : 'بيانات المؤشرات من آخر تحديث ناجح، المصدر مش بيرد'}</p>;
+  return <p className="eg-note" role="status" data-idx-blocked="1" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee' }}>{tv ? (d ? 'تاريخ الأسعار من ستارتا لحد ' + d + '، و' : '') + 'ستارتا لسه ما نزلش عنده ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + '. إقفال ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + ' من TradingView.' : d ? 'بيانات المؤشرات من آخر تحديث ناجح: ' + d + '، التحديث ما وصلش لسه' : 'بيانات المؤشرات من آخر تحديث ناجح، التحديث ما وصلش لسه'}</p>;
 }
