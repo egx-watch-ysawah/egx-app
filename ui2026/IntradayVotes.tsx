@@ -5,6 +5,7 @@ import { inSessionNow } from '../feed';
 import { useLiveStore, quote } from '../livestore';
 import { refClose, guard, lastBarIso as LBD } from './LivePrice';
 import { IDXREF } from '../livepx';
+import { useTvFile, hasTvRow } from '../tvclose';
 
 // Intraday technical reading for the الإشارات tab. Reads signals_votes_intraday.json (separate from the close batch idx/index.json). Nothing is computed here.
 // Pilot: one stock only. Change INTRADAY_CODES to roll out. The close-based lists below stay as they are and are never mixed with this block.
@@ -59,7 +60,7 @@ function Row({ s, asOf, at }: { s: S; asOf?: string; at?: string }) {
 }
 
 export function IntradayBlock() {
-  const f = useVotes();
+  const f = useVotes(); const tvf = useTvFile();
   if (f === undefined || f === null) return null;
   const sess = inSessionNow(); const at = f.generated_at ? Date.parse(f.generated_at) : NaN;
   const age = isFinite(at) ? (Date.now() - at) / 60000 : Infinity;
@@ -70,11 +71,12 @@ export function IntradayBlock() {
   const why = (s: S): '' | 'far' | 'src' | 'ref' | 'miss' => { const r = refClose(s.code); if (!ok(s.price) || !ok(s.prev_close) || !ok(s.chg_pct)) return 'miss'; if (!r) return 'ref'; const g = guard(s.code, s.price, s.prev_close, r); if (g === 'bad') return 'far'; if (g !== 'ok' || Math.abs(s.chg_pct - 100 * (s.price / r - 1)) > 0.02) return 'src'; return ''; };
   const rows = all.filter(s => !s.bars_stale && why(s) === '');
   const stl = all.some(s => s.bars_stale); const bad = Array.isArray(f.stocks) ? f.stocks.filter(s => s && INTRADAY_CODES.includes(s.code) && !s.no_live_price && !s.bars_stale && !rows.includes(s)) : []; const cause = bad.length ? (bad[0].price_anomaly ? 'far' : why(bad[0])) : '';
-  return <section style={bx} aria-label="قراءة فنية أثناء الجلسة">
-    <p style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>قراءة فنية أثناء الجلسة، مبدئية</p>
-    <p style={sub}>نفس المؤشرات الخمسة اللي تحت، محسوبة بسعر الجلسة بدل الإقفال. وبتتثبت بإقفال النهارده، ولسه ممكن تتغيّر. السعر متأخر {delay} دقيقة من مصدر واحد. دي مش توصية ومش بتغيّر القايمة اللي تحت.</p>
-    <p style={sub}>لقطة الملف {hm(f.generated_at) ? <bdi dir="ltr">{hm(f.generated_at)}</bdi> : 'غير معروف'} والسعر متأخر {delay} دقيقة{f.session_date ? <> · جلسة <bdi dir="ltr">{dm(f.session_date)}</bdi></> : null}{f.as_of_close ? <> · القراءة اللي تحت على إقفال <bdi dir="ltr">{dm(f.as_of_close)}</bdi></> : null}{sess ? ' · بنحدّث كل 5 دقايق' : ''}</p>
-    {!sess ? <p style={{ ...sub, color: '#fff' }}>الجلسة قفلت. القراءة المؤكدة بتظهر في القايمة اللي تحت بعد تحديث الإقفال.</p>
+  const tvDone = !sess && !!tvf && !!tvf.date && (Array.isArray(f.stocks) ? f.stocks : []).some(s => s && hasTvRow(tvf, s.code)); // closed market with a TradingView close: no in-session wording at all
+  return <section style={bx} aria-label={sess ? 'قراءة فنية أثناء الجلسة' : 'قراءة فنية بعد الإقفال'}>
+    <p style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>{sess ? 'قراءة فنية أثناء الجلسة، مبدئية' : 'قراءة فنية بعد الإقفال'}</p>
+    {sess ? <p style={sub}>نفس المؤشرات الخمسة اللي تحت، محسوبة بسعر الجلسة بدل الإقفال. وبتتثبت بإقفال النهارده، ولسه ممكن تتغيّر. السعر متأخر {delay} دقيقة من مصدر واحد. دي مش توصية ومش بتغيّر القايمة اللي تحت.</p> : null}
+    {tvDone && tvf ? <p style={sub}>الأسعار إقفال <bdi dir="ltr">{dm(tvf.date)}</bdi> من TradingView{f.as_of_close ? <> · القراءة اللي تحت على إقفال <bdi dir="ltr">{dm(f.as_of_close)}</bdi></> : null}</p> : <p style={sub}>لقطة الملف {hm(f.generated_at) ? <bdi dir="ltr">{hm(f.generated_at)}</bdi> : 'غير معروف'}{sess ? <> والسعر متأخر {delay} دقيقة</> : null}{f.session_date ? <> · جلسة <bdi dir="ltr">{dm(f.session_date)}</bdi></> : null}{f.as_of_close ? <> · القراءة اللي تحت على إقفال <bdi dir="ltr">{dm(f.as_of_close)}</bdi></> : null}{sess ? ' · بنحدّث كل 5 دقايق' : ''}</p>}
+    {!sess ? (tvDone ? null : <p style={{ ...sub, color: '#fff' }}>القراءة المؤكدة في القايمة اللي تحت.</p>)
       : stale ? <p style={{ ...sub, color: '#fff' }}>الملف قديم (آخر تحديث من أكتر من {STALE_MIN} دقيقة)، فمش بنعرض القراءة دلوقتي.</p>
       : !today ? <p style={sub}>الملف ده بتاريخ جلسة تانية، فمش بنعرض منه قراءة.</p>
       : stl ? <p style={{ ...sub, color: '#fff' }}>الشموع اليومية لسه ما اتحدّثتش، فمش بنعرض القراءة.</p>
