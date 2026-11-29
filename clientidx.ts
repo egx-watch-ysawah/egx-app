@@ -1,8 +1,6 @@
-import { getIndex } from './sharedidx';
-import { useEffect, useState } from 'react';
-import { baseCloseDate } from './feed';
-// Same engine as egx.py + mkindex.py (RSI, MACD, SMA50/200, ATR, votes, scenario levels), run in the browser on Starta daily history
-// for stocks that have no prebuilt idx/<CODE>.json. Nothing here is a new rule.
+import React from 'react';
+import { useLivePrices, FILE_STALE_MIN } from './livepx';
+// Same engine as egx.py + mkindex.py (RSI, MACD, SMA50/200, ATR, votes, scenario levels). With no history file it only builds the price-only stock.
 const r = (x: number, n: number) => { const p = Math.pow(10, n); return Math.round((x + Number.EPSILON * Math.sign(x)) * p) / p; };
 function ewm(x: number[], alpha: number): number[] {
   const o: number[] = new Array(x.length).fill(NaN); let prev = NaN;
@@ -66,27 +64,17 @@ export function buildStock(code: string, name: string, raw: any[], quote?: any, 
 }
 
 const FEEDSYM: Record<string, string> = { NAPR: 'EGS370O1C013', FERC: 'EGS385S1C012' };
-const STOCKS = 'https://startamarkets.com/api/v1/egx/stocks';
-const HIST = 'https://startamarkets.com/api/v1/egx/history/';
 export type StartaFull = { symbol: string; name_ar: string; name_en: string; sector_name: string; last_price: number; prev_close: number; change_percent: number; volume: number; market_cap: number | null; pe_ratio: number | null; pb_ratio: number | null; high: number; low: number; open_price: number; high_52w: number | null; low_52w: number | null; as_of: string; is_stale: boolean };
+// Stocks with no prebuilt idx/<CODE>.json: no history file means no computed analysis. The page gets the live row from live_prices.json (same shared store), shown as a price-only stock.
 export function useClientStock(code: string, enabled: boolean) {
-  const [st, setSt] = useState<{ s?: any; fail?: string; row?: StartaFull | null; done: boolean }>({ done: false });
-  useEffect(() => {
-    if (!enabled) return; let on = true; setSt({ done: false });
-    (async () => {
-      try {
-        const all = await fetch(STOCKS + '?t=' + Date.now(), { cache: 'no-store' }).then(x => x.json());
-        const row: StartaFull | null = Array.isArray(all) ? all.find((x: any) => x.symbol === (FEEDSYM[code] || code)) || null : null;
-        if (!row) { on && setSt({ done: true, fail: 'السهم ده مش موجود في مصدر الأسعار الحي دلوقتي.', row: null }); return; }
-        const raw = await fetch(HIST + (FEEDSYM[code] || code), { cache: 'no-store' }).then(x => { if (!x.ok) throw 0; return x.json(); });
-        // The page shows the same base as every list: bars up to the lists' close date (idx/index.json), never a newer same-day bar from the history feed. The live price and its stamp are shown by the live block.
-        const ixj: any = await getIndex();
-        const maxD = ixj && Array.isArray(ixj.rows) ? baseCloseDate(ixj.rows.filter((q: any) => q && q.code !== 'VLMR').map((q: any) => q.date)) || undefined : undefined;
-        const b = buildStock(code, row.name_ar || row.name_en, raw, row, maxD);
-        on && setSt('s' in b ? { done: true, s: b.s, row } : { done: true, fail: b.fail, row });
-      } catch { on && setSt({ done: true, fail: 'مقدرتش أحمّل التاريخ من المصدر دلوقتي.', row: null }); }
-    })();
-    return () => { on = false; };
-  }, [code, enabled]);
-  return st;
+  const file = useLivePrices();
+  return React.useMemo<{ s?: any; fail?: string; row?: StartaFull | null; done: boolean }>(() => {
+    if (!enabled) return { done: false };
+    if (!file) return { done: false };
+    const x: any = file.prices[code]; const hb = file.held_back && file.held_back[code];
+    if (!x || !(x.price > 0) || hb) return { done: true, fail: 'السهم ده مش موجود في لقطة الأسعار دلوقتي.', row: null };
+    const row: StartaFull = { symbol: code, name_ar: '', name_en: code, sector_name: '', last_price: x.price, prev_close: x.prev > 0 ? x.prev : 0, change_percent: x.has_ref === false || !(x.prev > 0) || !Number.isFinite(x.chg) ? (null as any) : x.chg, volume: Number.isFinite(x.volume) ? x.volume : 0, market_cap: null, pe_ratio: null, pb_ratio: null, high: 0, low: 0, open_price: 0, high_52w: null, low_52w: null, as_of: file.fetched_at_utc, is_stale: (Date.now() - Date.parse(file.fetched_at_utc)) / 60000 > FILE_STALE_MIN };
+    const b = buildStock(code, code, [], row, undefined);
+    return 's' in b ? { done: true, s: b.s, row } : { done: true, fail: b.fail, row };
+  }, [code, enabled, file]);
 }
