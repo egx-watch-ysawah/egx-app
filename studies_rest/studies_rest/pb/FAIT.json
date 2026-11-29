@@ -1,72 +1,126 @@
 {
- "code": "FAIT",
- "name_ar": null,
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 6 شركات من نفس النشاط، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 47.48,
- "price_date": "2026-11-26",
- "own_bvps": 73.3457,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 0.65,
- "peer_level": "industry",
- "peer_group_feed_label": "Regional Banks",
- "n_peers": 6,
- "peers": [
-  {
-   "code": "EXPA",
-   "name_ar": "البنك المصري لتنمية الصادرات",
-   "pb": 0.8996671926843085,
-   "price": 14.23
+  "code": "FAIT",
+  "name_ar": "بنك فيصل الإسلامي المصري",
+  "tier": 3,
+  "status": "range",
+  "as_of": "2026-11-26",
+  "price": 47.48,
+  "price_date": "2026-11-26",
+  "basis": "P/B (bank). BVPS 70.05 EGP = equity to bank shareholders 46,783.2m EGP (consolidated 6M stmt to 30/6/2026, no 9M yet) / ~668m shares (count NOT read, note 29 unopened; inferred from printed 6M EPS 6.649). Peers: canonical QA bank P/B table, 7 banks ex FAIT (HDBK/NBKE not in the table), interpolated quartiles.",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 73.55,
+    "base": 88.96,
+    "high": 108.23
   },
-  {
-   "code": "SAUD",
-   "name_ar": null,
-   "pb": 0.9792015257012289,
-   "price": 21.77
+  "width_definition": "high/low - 1",
+  "width_pct": 47.2,
+  "price_marker": "below",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_pct": -35.4,
+  "headline_ar": "السهم عند 47.48 تحت أقل نطاق محسوب (73.55) بحوالي 35.4%.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.05 لـ 1.545 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي لـ 7 بنوك من جدول المقارنة المعتمد، والأساس هو الوسيط 1.27) على القيمة الدفترية للسهم 70.05 جنيه.",
+  "lines_ar": [
+    "أحدث قوائم وصلنا لها: مجمعة 6 شهور حتى 30 يونيو 2026 (مفيش 9 شهور لحد دلوقتي). أرباح النصف الأول بعد الأقلية: 4,440.8 مليون جنيه، مقابل 1,489.1 مليون في نفس الفترة من 2025. الربع التاني لوحده 1,347 مليون.",
+    "جزء من القفزة أسبابه معلنة في القوائم: 2025 كان فيها مخصصات انخفاض قيمة 706 مليون مقابل 284.2 مليون في 2026، والربع التاني 2026 فيه رد مخصص 372.2 مليون. الرد ده بند مرة واحدة ومكتوب في قائمة الدخل قبل الضريبة وقبل الأقلية. الربح المعدل من غيره (حوالي 4,068.8 مليون، ربح سهم 6.09) هو الحد الأدنى التقريبي، لأنه بيشيل الـ 372.2 مليون كاملة من ربح بعد الأقلية والضريبة وهي في الأصل قبلهم، والرقم المعلن 6.649 معروض كحساسية.",
+    "القيمة الدفترية للسهم 70.05 جنيه (حقوق ملكية مساهمي البنك 46,783.2 مليون في 30 يونيو على حوالي 668 مليون سهم، والعدد مستنتج من ربح السهم المطبوع مش مقروء)، والسعر عليها حوالي 0.68 مرة.",
+    "الربح السنوي التقريبي (النصف الأول المعدّل في 2) حوالي 8.14 مليار، يعني ربح سهم سنوي تقريبي 12.2، والسعر حوالي 3.9 مرة. فيه أسهم خزينة بنحو 9.9 مليون جنيه.",
+    "المقارنة بـ 7 بنوك من جدول المقارنة المعتمد (من غير البنك نفسه): السعودي للاستثمار 0.92، تنمية الصادرات 0.90، كريدي أجريكول 1.18، قناة السويس 1.27، أبوظبي الإسلامي 1.45، التجاري الدولي 1.64، التعمير والإسكان 2.05. أرقام تنمية الصادرات والتعمير والإسكان معلّمة غير مؤكدة في الجدول."
+  ],
+  "confidence_ar": "ثقة ضعيفة: القوائم نصف سنوية فقط ورأي المراجعة المحدودة عليها متحفظ، وعدد الأسهم مستنتج مش مقروء، وفيه بند مرة واحدة قبل الضريبة مأخود بره الأساس بشكل تقريبي.",
+  "confidence_level": "weak",
+  "eps": {
+    "main": 6.09,
+    "period": "6M2026 adjusted (ex EGP 372.2m impairment reversal, which the income statement books PRE-TAX and pre-NCI, so the adjusted figure is approximate); as-reported 6.649 shown as sensitivity",
+    "shares": 667880000,
+    "shares_status": "unconfirmed: note 29 not opened; ~668m weighted inferred from printed EPS 6.649",
+    "attributable_status": "profit after NCI used (4,440.8m); NCI 492.5m equity side",
+    "basis": "6M26 after NCI 4,440.766m (stmt); adjusted base ex the pre-tax 372.193m reversal ~4,068.8m (approximate); annualised plainly x2 ~8.14bn"
   },
-  {
-   "code": "ADIB",
-   "name_ar": "مصرف أبو ظبي الإسلامي",
-   "pb": 1.4546287438183023,
-   "price": 45.98
+  "multiples": {
+    "low": 1.05,
+    "base": 1.27,
+    "high": 1.545,
+    "labels": "P/B x (canonical bank table v3, interpolated quartiles)"
   },
-  {
-   "code": "COMI",
-   "name_ar": "البنك التجاري الدولي",
-   "pb": 1.6372901023737874,
-   "price": 124.25
+  "peers": [
+    {
+      "code": "SAUD",
+      "name": "البنك السعودي للاستثمار",
+      "pb": 0.92,
+      "date": "2026-11-29",
+      "source": "canonical QA bank P/B table v3"
+    },
+    {
+      "code": "EXPA",
+      "name": "البنك المصري لتنمية الصادرات",
+      "pb": 0.9,
+      "date": "2026-11-29",
+      "source": "canonical QA bank P/B table v3 (unconfirmed, flagged)"
+    },
+    {
+      "code": "CIEB",
+      "name": "كريدي أجريكول مصر",
+      "pb": 1.18,
+      "date": "2026-11-29",
+      "source": "canonical QA bank P/B table v3"
+    },
+    {
+      "code": "CANA",
+      "name": "بنك قناة السويس",
+      "pb": 1.27,
+      "date": "2026-11-29",
+      "source": "canonical QA bank P/B table v3"
+    },
+    {
+      "code": "ADIB",
+      "name": "مصرف أبوظبي الإسلامي مصر",
+      "pb": 1.45,
+      "date": "2026-11-29",
+      "source": "canonical QA bank P/B table v3"
+    },
+    {
+      "code": "COMI",
+      "name": "البنك التجاري الدولي",
+      "pb": 1.64,
+      "date": "2026-11-29",
+      "source": "canonical QA bank P/B table v3"
+    },
+    {
+      "code": "HDBK",
+      "name": "بنك التعمير والإسكان",
+      "pb": 2.05,
+      "date": "2026-11-29",
+      "source": "canonical QA bank P/B table v3 (unconfirmed, flagged)"
+    }
+  ],
+  "peer_stats": {
+    "n": 7,
+    "q1": 1.05,
+    "median": 1.27,
+    "q3": 1.545,
+    "interpolation": "linear at position p*(n-1)",
+    "note": "canonical bank P/B table v3; CANA 1.27, EXPA 0.90, FAIT 0.68 from cards (EXPA/FAIT share counts unconfirmed/inferred); HDBK 2.05 aggregated unconfirmed; NBKE not in table"
   },
-  {
-   "code": "CANA",
-   "name_ar": null,
-   "pb": 2.086613229853205,
-   "price": 32.22
-  },
-  {
-   "code": "HDBK",
-   "name_ar": "بنك التعمير والاسكان",
-   "pb": 2.283549583907523,
-   "price": 100.27
-  }
- ],
- "multiples": {
-  "low": 1.098,
-  "median": 1.546,
-  "high": 1.974,
-  "min": 0.8996671926843085,
-  "max": 2.283549583907523
- },
- "range": {
-  "low": 80.538,
-  "base": 113.389,
-  "high": 144.805
- },
- "price_marker": "below_all",
- "review_flags": [],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B4"
+  "open_caveats": [
+    "رأي المراجعة المحدودة متحفظ (qualified): المراجعان ما اتقدملهمش قوائم مراجعة لبعض الشركات التابعة والشقيقة في 30 يونيو 2026 (ملاحظة 20/د)",
+    "أحدث قوائم هي نصف سنة فقط (30 يونيو 2026)، مفيش 9 شهور منشورة",
+    "عدد الأسهم مش مقروء (ملاحظة 29 ماتفتحش)؛ العدد المعتمد حوالي 668 مليون مستنتج من ربح السهم المطبوع",
+    "أرقام بنكين في جدول المقارنة معلّمة غير مؤكدة"
+  ],
+  "sources": [
+    {
+      "label": "ماسح TradingView (مصدر السعر)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "قوائم مجمعة 6 شهور حتى 30 يونيو 2026 (إفصاح البورصة)",
+      "url": "https://foudalens.com/disclosures/FAIT.CA/financial_statement/2026-08-26_293891_2.pdf",
+      "date": "2026-08-26"
+    }
+  ],
+  "no_range_reason_ar": null,
+  "reference_only": false
 }
