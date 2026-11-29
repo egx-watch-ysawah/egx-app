@@ -3,6 +3,7 @@ import { NewsBlock } from './news';
 import { useStudy, StudyLight, StudyLightFair } from './studyrest';
 import { FairInline, FAIR6 } from './ui2026/FairSix';
 import { FlowCombo } from './ui2026/FlowCombo';
+import { PrelimPoint } from './prelim';
 import { StatusBanner, UsdNote, useCur, useStatus, useNty, useSV, unitPx, arD } from './ui2026/StockStatus';
 const ComboOnly = ({ code }: { code: string }) => FAIR6.includes(code) ? null : <div className="sm fs-in"><FlowCombo k={code} /></div>;
 const NMO: Record<string, string> = {"ORHD": "أوراسكوم للتنمية مصر", "EEP": "منصة مصر للتعليم", "NMIN": "النصر للتعدين", "OCAP": "أو جى كابيتال للاستثمارات ذات غرض الاستحواذ", "EGS370O1C013": "الشركة الوطنية للطباعة", "EGS65621C012": "النصر للإسكان والتعمير", "EGOTH": "المصرية العامة للسياحة والفنادق - إيجوث", "MITR": "مصر للسياحة", "NFCI": "النصر للأسمدة والصناعات الكيماوية", "CID": "تنمية الصناعات الكيماوية - سيد", "ALXD": "الإسكندرية للاستثمارات والتنمية العمرانية", "NBCC": "النصر للمباني والإنشاءات - ايجيكو", "TOUR": "التعمير السياحي", "MMHC": "المعمورة للتعمير والتنمية السياحية", "PMSC": "خدمات البترول البحرية", "ELAB": "المصرية لإنتاج الألكيل بنزين الخطي - إيلاب", "ENPI": "الهندسية للصناعات البترولية والكيماوية - إنبي"}; // official Arabic names where the feed has only English
@@ -188,7 +189,8 @@ export function OtherLight({ code, row, reason, unNode }: { code: string; row: a
     <StatusBanner k={code} />
     <UsdNote k={code} />
     {CARD_ON.has(code) ? <DecisionCard code={code} /> : null}
-    {unNode ? unNode : <p className="eg-note">مش معروض: {study ? 'سعر السوق والقراءة الفنية. ' : ''}{reason || (nty && nty.status === 'temporary_listing_sme' ? 'مفيش بيانات تداول حديثة.' : nty && nty.status === 'not_trading_yet' ? 'لسه ماتداولش فمفيش سعر.' : nty && nty.status === 'new_listing' ? 'مفيش سعر مؤكد عندنا للإدراج الجديد.' : 'مفيش بيانات للسهم ده.')}{study ? ' الدراسة المالية تحت من القوائم، مش مراجَعة.' : ''}</p>}
+    {unNode ? null : <PrelimPoint code={code} status={nty ? nty.status : undefined} />}
+    {unNode ? unNode : <p className="eg-note">مش معروض: {study ? 'سعر السوق والقراءة الفنية. ' : ''}{(nty && nty.status === 'not_trading_yet' ? 'لسه ماتداولش فمفيش سعر.' : nty && nty.status === 'no_trades_in_data' ? 'مفيش تداول في بياناتنا.' : nty && nty.status === 'halted' ? 'السهم موقوف عن التداول، فمفيش شارت ولا مؤشرات.' : '') || reason || (nty && nty.status === 'temporary_listing_sme' ? 'مفيش بيانات تداول حديثة.' : nty && nty.status === 'not_trading_yet' ? 'لسه ماتداولش فمفيش سعر.' : nty && nty.status === 'new_listing' ? 'مفيش سعر مؤكد عندنا للإدراج الجديد.' : 'مفيش بيانات للسهم ده.')}{study ? ' الدراسة المالية تحت من القوائم، مش مراجَعة.' : ''}</p>}
     <FairInline code={code} />
     <ComboOnly code={code} />
     {study ? <><StudyLight st={study} /><StudyLightFair st={study} /><TeamBlock code={code} /><NewsBlock code={code} /></> : null}</div>;
