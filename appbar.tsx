@@ -2,19 +2,21 @@ import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation } from './shim';
 import I70 from './index70.json';
 import { goldOn } from './gold/gold';
+import { useSignalStocks } from './ui2026/HomeSignals';
 const C70: string[] = (I70 as any).codes || [];
 
 const SYMS = ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'];
 
 export function AppBar() {
   const loc = useLocation();
+  const nSig = useSignalStocks();
   const [, force] = useState(0);
   useEffect(() => { const h = () => force(x => x + 1); window.addEventListener('egx-nav', h); return () => window.removeEventListener('egx-nav', h); }, []);
   const oth = !!(window as any).__egxOther && loc.pathname.startsWith('/s/');
   const sc = loc.pathname.startsWith('/s/') ? loc.pathname.slice(3).toUpperCase() : (SYMS.some(s => loc.pathname.toLowerCase() === '/' + s.toLowerCase()) ? '' : '');
   const on70 = !oth && !!sc && C70.indexOf(sc) >= 0;
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
-  useEffect(() => { const q = loc.pathname.toLowerCase(); document.body.classList.toggle('pf', !(q === '/home' || q === '/signals' || q === '/more' || q === '/stocks' || q === '/egx30' || q === '/egx70' || q === '/others' || q === '/all' || q === '/gold' || q.startsWith('/s/') || q.startsWith('/o/') || SYMS.some(s => q === '/' + s.toLowerCase()))); }, [loc.pathname]);
+  useEffect(() => { const q = loc.pathname.toLowerCase(); document.body.classList.toggle('pf', !(q === '/home' || q === '/signals' || q === '/spark' || q === '/more' || q === '/stocks' || q === '/egx30' || q === '/egx70' || q === '/others' || q === '/all' || q === '/gold' || q.startsWith('/s/') || q.startsWith('/o/') || SYMS.some(s => q === '/' + s.toLowerCase()))); }, [loc.pathname]);
   const p = loc.pathname.toLowerCase();
   const stocksOn = p === '/egx30' || p === '/egx70' || p === '/others' || p === '/all' || p === '/gold' || p === '/stocks' || p.startsWith('/s/') || p.startsWith('/o/');
   const portOn = p === '/' || SYMS.some(s => p === '/' + s.toLowerCase());
@@ -31,6 +33,11 @@ export function AppBar() {
       <NavLink to="/signals" className={({ isActive }: any) => 'ab-i' + (isActive ? ' on' : '')}>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
         <span>الإشارات</span>
+      </NavLink>
+      <NavLink to="/spark" className={({ isActive }: any) => 'ab-i' + (isActive ? ' on' : '')}>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+        {nSig > 0 ? <b aria-label={nSig + ' سهم عليه إشارة'} style={{ position: 'absolute', top: 4, left: '50%', marginLeft: 6, minWidth: 16, height: 16, borderRadius: 8, background: '#25b896', color: '#06201a', fontSize: 11, lineHeight: '16px', textAlign: 'center', padding: '0 4px', fontWeight: 700 }}>{nSig}</b> : null}
+        <span>شرارة</span>
       </NavLink>
       <NavLink to="/" end className={() => 'ab-i' + (portOn ? ' on' : '')}>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/></svg>
