@@ -32,9 +32,9 @@ export function MyPosition({k}:{k:string}){
     const gap=h.averageCost>0&&Number.isFinite(px)?100*(px/h.averageCost-1):null;
     const cls=gap===null?'':gap>=0?'u':'d';
     const arrow=gap===null?'':gap>=0?'▲':'▼';
-    const gtxt=gap===null?'غير متاح':(gap>=0?'+':'')+gap.toFixed(1)+'%';
-    const avg=h.averageCost===null?'غير متاح':h.averageCost.toFixed(h.averageCost<1?4:2);
-    const qty=h.quantity!==null?h.quantity.toLocaleString('en-US'):'غير متاح';
+    const gtxt=gap===null?'لسه مش موجود':(gap>=0?'+':'')+gap.toFixed(1)+'%';
+    const avg=h.averageCost===null?'لسه مش موجود':h.averageCost.toFixed(h.averageCost<1?4:2);
+    const qty=h.quantity!==null?h.quantity.toLocaleString('en-US'):'لسه مش موجود';
     return <section className="mp mp-b" aria-label="مركزك"><div className="mp-big"><span>الإقفال مقارنة بمتوسط تكلفتك</span><b className={cls} dir="ltr">{arrow} {gtxt}</b></div><div className="mp-line"><span>متوسط التكلفة <bdi dir="ltr">{avg}</bdi></span><span>الكمية <bdi dir="ltr">{qty}</bdi> سهم</span><span>السعر <bdi dir="ltr">{fmt(px)}</bdi></span></div><small className="mp-foot">لقطة 24/11 15:18 · مش نصيحة</small></section>;
 }
 export function Stock({ k }: { k: string }) {
