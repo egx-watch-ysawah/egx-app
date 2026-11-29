@@ -17,7 +17,7 @@ export function useGoldSnap(): { snap: Snap | null; ready: boolean } {
 const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 export const arDate = (iso: string) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso); return m ? Number(m[3]) + ' ' + MONTHS[Number(m[2]) - 1] : iso; };
 const f2 = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const pc = (v: number) => (v > 0 ? '▲ +' : v < 0 ? '▼ −' : '') + Math.abs(v).toFixed(1) + '%';
+const pc = (v: number) => (v > 0 ? '▲ +' : v < 0 ? '▼ ناقص ' : '') + Math.abs(v).toFixed(1) + '%';
 const cl = (v: number) => (v > 0 ? 'up' : v < 0 ? 'dn' : 'gr');
 
 export function goldBase(snap: Snap | null, fallback: number, fallbackIso: string) {
