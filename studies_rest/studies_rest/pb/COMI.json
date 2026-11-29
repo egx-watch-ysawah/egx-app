@@ -1,0 +1,136 @@
+{
+ "code": "COMI",
+ "name_ar": "البنك التجاري الدولي",
+ "status": "range",
+ "price": 124.25,
+ "basis": "P/B x interpolated peer quartiles (n=7, established bank table)",
+ "review_status": "PASS (market reviewer 08:01)",
+ "range": {
+  "low": 69.06,
+  "base": 89.55,
+  "high": 103.21
+ },
+ "width_pct": 49.4,
+ "width_definition": "high/low - 1",
+ "price_marker": "above",
+ "above_range_flag": true,
+ "above_range_pct": 20.4,
+ "below_range_pct": null,
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "headline_ar": "السعر 124.25 فوق النطاق التقريبي (69.06 لـ 103.21) بحوالي 20.4%.",
+ "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.91 لـ 1.36 مرة (الربع الأول لحد الربع التالت لـ 7 بنوك من الجدول المعتمد) على القيمة الدفترية للسهم 75.888.",
+ "lines_ar": [
+  "القيمة الدفترية للسهم 75.888 = حقوق مساهمي الأم 258,407.7 مليون على 3,405.1 مليون سهم، من قوائم 9 شهور حتى 30 سبتمبر 2026، فحص محدود مشترك غير متحفظ.",
+  "7 بنوك من الجدول المعتمد: FAIT 0.68، EXPA 0.90، SAUD 0.92، CIEB 1.18، CANA 1.27، ADIB 1.45، HDBK 2.05.",
+  "السعر 124.25 يعني 1.64 مرة الدفترية وحوالي 6.3 مرة ربح آخر 12 شهر من بيانات السوق."
+ ],
+ "confidence_ar": "ثقة ضعيفة: 7 بنوك للمقارنة من الجدول المعتمد، وجزء من دفاترها بتاريخ 30 يونيو 2026.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "قوائم COMI 9 شهور 30 سبتمبر 2026 (فحص محدود غير متحفظ) - صفحة الدراسة",
+   "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pages/COMI.json",
+   "date": "2026-09-30"
+  },
+  {
+   "label": "جدول البنوك المعتمد (CANA 1.27 / EXPA 0.90 / FAIT 0.68)",
+   "url": null,
+   "date": "2026-11-29"
+  },
+  {
+   "label": "أسعار ومضاعفات (TradingView scan، 26 نوفمبر 2026)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "part of the bank books dated 30 Jun 2026",
+  "HDBK: 2.05 consolidated vs 2.32 separate; table uses 2.05",
+  "NBKE excluded: no current price"
+ ],
+ "tier": 2,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26",
+ "eps": null,
+ "multiples": {
+  "low": 0.91,
+  "base": 1.18,
+  "high": 1.3599999999999999,
+  "min": 0.68,
+  "max": 2.05,
+  "labels": "interpolated quartiles of 7 established-bank-table peers (COMI excluded)"
+ },
+ "peers": [
+  {
+   "code": "FAIT",
+   "name_ar": null,
+   "pb": 0.68,
+   "price": 47.48,
+   "date": "2026-11-26",
+   "source": "established bank table",
+   "applied": true
+  },
+  {
+   "code": "EXPA",
+   "name_ar": null,
+   "pb": 0.9,
+   "price": 14.23,
+   "date": "2026-11-26",
+   "source": "established bank table",
+   "applied": true
+  },
+  {
+   "code": "SAUD",
+   "name_ar": null,
+   "pb": 0.92,
+   "price": 21.77,
+   "date": "2026-11-26",
+   "source": "established bank table",
+   "applied": true
+  },
+  {
+   "code": "CIEB",
+   "name_ar": null,
+   "pb": 1.18,
+   "price": 22.8,
+   "date": "2026-11-26",
+   "source": "established bank table",
+   "applied": true
+  },
+  {
+   "code": "CANA",
+   "name_ar": null,
+   "pb": 1.27,
+   "price": 32.22,
+   "date": "2026-11-26",
+   "source": "established bank table",
+   "applied": true
+  },
+  {
+   "code": "ADIB",
+   "name_ar": null,
+   "pb": 1.45,
+   "price": 45.98,
+   "date": "2026-11-26",
+   "source": "established bank table",
+   "applied": true
+  },
+  {
+   "code": "HDBK",
+   "name_ar": null,
+   "pb": 2.05,
+   "price": 100.27,
+   "date": "2026-11-26",
+   "source": "established bank table",
+   "applied": true
+  }
+ ],
+ "peer_stats": {
+  "n": 7,
+  "q1": 0.91,
+  "median": 1.18,
+  "q3": 1.3599999999999999,
+  "quartile_method": "interpolated at p x (n-1)"
+ }
+}
