@@ -26,7 +26,7 @@ function Metric({ code, s, k, cw }: { code: string; s: any; k: 'pb' | 'pe'; cw: 
   if (s['comparable_' + k] === false) {
     if (rs === 'no_peers') return un(<>{own != null ? <>{ownLab} <bdi dir="ltr">{own.toFixed(2)}</bdi> ({ownWhat})، و</> : ''}{(n || 0) > 0 ? <>فيه {plNo(n || 0)} شبهه معاها {need}، فمفيش مقارنة.</> : <>مفيش شركة تانية شبهه في تصنيف المصدر معاها {need}، فمفيش مقارنة.</>}</>);
     if (rs === 'no_own_figure') return un(<>المصدر مطلعش {need} للسهم ده، فمفيش مقارنة.</>);
-    return un(<>المقارنة مش متاحة للسهم ده دلوقتي.</>);
+    return un(<>المقارنة لسه مش جاهزة للسهم ده دلوقتي.</>);
   }
   const showR = s['range_' + k + '_show'] !== false;
   if (own == null && (n == null || n < 3)) return un(<>المصدر مطلعش {isPb ? 'القيمة في الدفاتر' : 'الربح'} للسهم ده، {(n || 0) <= 0 ? 'وكمان مفيش ولا شركة شبهه معاها الرقم ده' : 'وكمان مفيش غير ' + plNo(n || 0) + ' شبهه بالرقم ده'}، فمفيش مقارنة.</>);
@@ -59,7 +59,7 @@ export function Peers({ code }: { code: string }) {
   if (j === undefined || hol === undefined || !cu.ready) return null;
   if (st || cu.nc) { const why = cu.nc && !st ? 'لأن عملة السهم مش مؤكدة عندنا.' : gapOn(st) ? 'لأن السعر مش مؤكد.' : st.status === 'no_trades_in_data' ? (st.status_block_ar ? String(st.status_block_ar) + '.' : 'لأن مفيش تداول في بياناتنا.') : st.status === 'thin' ? 'لأن ' + lb + '.' : st.status === 'feed_lag' ? 'لأن بيانات السهم متأخرة عندنا.' : st.status === 'not_trading_yet' ? 'لأن السهم لسه ماتداولش.' : st.status === 'new_listing' ? (st.status_block_ar ? String(st.status_block_ar) + '.' : 'لأن السهم إدراج جديد ومفيش عندنا سعر أو تاريخ مؤكد.') : st.status === 'temporary_listing_sme' ? 'لأن السهم مقيد مؤقتًا.' : 'لأن تداوله واقف.'; return <><div className="sm-sec">مقارنة بالشركات اللي زيه</div><div className="sm-card pr"><style>{CSS}</style><div className="na"><b>مفيش مقارنة للسهم ده</b><br />{why}</div></div></>; }
   const s = j && j.stocks && j.stocks[code];
-  if (!s) return <><div className="sm-sec">مقارنة بالشركات اللي زيه</div><div className="sm-card pr"><style>{CSS}</style><div className="na"><b>لسه مش موجود</b><br />ملف المقارنة مش متاح دلوقتي.</div></div></>;
+  if (!s) return <><div className="sm-sec">مقارنة بالشركات اللي زيه</div><div className="sm-card pr"><style>{CSS}</style><div className="na"><b>لسه مش موجود</b><br />ملف المقارنة مش جاهز دلوقتي.</div></div></>;
   const stale = j.status === 'stale' || (typeof j.up_to_date === 'boolean' ? !j.up_to_date : (j.expected_session && j.price_session ? j.price_session < j.expected_session : staleBySession(j.price_session || j.generated_utc, hol)));
   const none = s.pb == null && s.pe == null;
   const pb = Metric({ code, s, k: 'pb', cw: cu.word }), pe = Metric({ code, s, k: 'pe', cw: cu.word });
