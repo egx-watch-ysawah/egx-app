@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { arD, useSV } from './ui2026/StockStatus';
+import { useTvClose, TvLine } from './tvclose';
 
 // Preliminary (unofficial) daily bar from prelim_bars.json. Display only: it never enters rows()/resample(), indicators, flow or ledgers.
 export type PrelimBar = { date: string; o: number; h: number; l: number; c: number; v: number | null; pt?: boolean; ut?: number | null };
@@ -50,32 +51,34 @@ export function PrelimTag({ code, lastOfficial, lastClose }: { code: string; las
   const sv = useSV(); const sr = sv && sv.rows ? sv.rows[code] : null; const usd = !!(sv && sv.cur && sv.cur[code] === 'USD');
   const ok = typeof lastOfficial === 'string' && /^\d{4}-\d{2}-\d{2}/.test(lastOfficial);
   const p = usePrelim(code, ok ? String(lastOfficial).slice(0, 10) : null, sr ? sr.status : undefined, !ok || usd);
+  const tv = useTvClose(code, ok ? String(lastOfficial).slice(0, 10) : null, !ok || usd || !!(sr && BLOCKED.includes(sr.status)));
+  if (tv) return <TvLine tv={tv} />;
   if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.date)) return null;
   if (typeof lastClose === 'number' && isFinite(lastClose) && pxf(lastClose) === pxf(p.c)) return null;
   return <small data-prelim-row="1" dir="rtl" style={{ display: 'block', color: '#b4bac4', fontSize: 12, lineHeight: 1.6 }}><span title={PRELIM_TIP} style={{ display: 'inline-block', border: '1px dashed #a5aab2', borderRadius: 8, padding: '0 6px', marginInlineEnd: 6, color: '#e6e9ee' }}>أولية</span>إقفال أولي بتاريخ {p.date.slice(8, 10) + '/' + p.date.slice(5, 7)}: <bdi dir="ltr">{pxf(p.c)}</bdi></small>;
 }
-export const PRELIM_TIP = 'شمعة أولية من TradingView، بتتبدل بإقفال البورصة الرسمي';
+export const PRELIM_TIP = 'شمعة أولية من TradingView';
 const hm = (ut?: number | null) => (ut ? new Date(ut * 1000).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' }) : '');
 export function PrelimNote({ p, line }: { p: PrelimBar; line?: boolean }) {
   if (p.pt || line) return <p className="eg-note" style={{ margin: '8px 0', lineHeight: 1.9 }} data-prelim="1"><span title={PRELIM_TIP} style={{ display: 'inline-block', border: '1px dashed #a5aab2', borderRadius: 8, padding: '0 8px', marginInlineEnd: 6, color: '#e6e9ee' }}>أولي</span>{p.pt ? 'نقطة أولية' : 'خط أولي'} بتاريخ {arD(p.date)} من TradingView: إقفال أولي <bdi dir="ltr">{p.c}</bdi> جنيه{hm(p.ut) ? '، آخر تحديث للمصدر ' + hm(p.ut) : ''}. بتتبدل بإقفال البورصة الرسمي. {p.v == null ? 'الحجم مش معروف دلوقتي.' : 'الحجم أولي، ممكن يتغير.'} السعر في أول الصفحة من آخر لقطة سعر، والرقم ده إقفال أولي لنفس اليوم.</p>;
   return <p className="eg-note" style={{ margin: '8px 0', lineHeight: 1.9 }} data-prelim="1">
     <span title={PRELIM_TIP} style={{ display: 'inline-block', border: '1px dashed #a5aab2', borderRadius: 8, padding: '0 8px', marginInlineEnd: 6, color: '#e6e9ee' }}>أولي</span>
-    شمعة أولية بتاريخ {arD(p.date)} من TradingView، بتتبدل بإقفال البورصة الرسمي. فتح <bdi dir="ltr">{p.o}</bdi>، أعلى <bdi dir="ltr">{p.h}</bdi>، أقل <bdi dir="ltr">{p.l}</bdi>، إقفال أولي <bdi dir="ltr">{p.c}</bdi> جنيه{hm(p.ut) ? '، آخر تحديث للمصدر ' + hm(p.ut) : ''}. {p.v == null ? 'الحجم مش معروف دلوقتي.' : 'الحجم أولي، ممكن يتغير.'} السعر في أول الصفحة من آخر لقطة سعر، والرقم ده إقفال أولي لنفس اليوم.
+    شمعة أولية بتاريخ {arD(p.date)} من TradingView. فتح <bdi dir="ltr">{p.o}</bdi>، أعلى <bdi dir="ltr">{p.h}</bdi>، أقل <bdi dir="ltr">{p.l}</bdi>، إقفال أولي <bdi dir="ltr">{p.c}</bdi> جنيه{hm(p.ut) ? '، آخر تحديث للمصدر ' + hm(p.ut) : ''}. {p.v == null ? 'الحجم مش معروف دلوقتي.' : 'الحجم أولي، ممكن يتغير.'} السعر في أول الصفحة من آخر لقطة سعر، والرقم ده إقفال أولي لنفس اليوم.
   </p>;
 }
 export function PrelimPoint({ code, status }: { code: string; status: string | undefined }) {
   const p = usePrelim(code, null, status, false);
   if (!p || p.pt !== true) return null;
-  return <div className="eg-note" style={{ margin: '8px 0' }} data-prelim-point="1"><b>نقطة أولية بتاريخ {arD(p.date)}:</b> إقفال أولي <bdi dir="ltr">{p.c}</bdi> جنيه من TradingView. مفيش تاريخ رسمي كفاية للسهم ده نعرض له شارت، والرقم بيتبدل بإقفال البورصة الرسمي. {p.v == null ? 'الحجم مش معروف دلوقتي.' : 'الحجم أولي، ممكن يتغير.'}</div>;
+  return <div className="eg-note" style={{ margin: '8px 0' }} data-prelim-point="1"><b>نقطة أولية بتاريخ {arD(p.date)}:</b> إقفال أولي <bdi dir="ltr">{p.c}</bdi> جنيه من TradingView. مفيش تاريخ رسمي كفاية للسهم ده نعرض له شارت، وده رقم أولي. {p.v == null ? 'الحجم مش معروف دلوقتي.' : 'الحجم أولي، ممكن يتغير.'}</div>;
 }
 
 // idx/source_status.json: when the index source is blocked, idx-based lists and stock pages say so and never read as fresh.
 let ssP: Promise<any> | null = null;
 const loadSS = () => ssP || (ssP = fetch('idx/source_status.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(x => (x.ok ? x.json() : null)).catch(() => null));
-export function IdxBlockedNote() {
+export function IdxBlockedNote({ tv }: { tv?: string }) {
   const [j, setJ] = useState<any>(null);
   useEffect(() => { let on = true; loadSS().then(x => on && setJ(x)); return () => { on = false; }; }, []);
   if (!j || j.status !== 'blocked') return null;
   const d = arD(String(j.last_ok || '').slice(0, 10));
-  return <p className="eg-note" role="status" data-idx-blocked="1" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee' }}>{d ? 'بيانات المؤشرات من آخر تحديث ناجح: ' + d + '، المصدر مش بيرد' : 'بيانات المؤشرات من آخر تحديث ناجح، المصدر مش بيرد'}</p>;
+  return <p className="eg-note" role="status" data-idx-blocked="1" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee' }}>{tv ? (d ? 'تاريخ الأسعار من ستارتا لحد ' + d + '، و' : '') + 'ستارتا لسه ما نزلش عنده ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + '. إقفال ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + ' من TradingView.' : d ? 'بيانات المؤشرات من آخر تحديث ناجح: ' + d + '، المصدر مش بيرد' : 'بيانات المؤشرات من آخر تحديث ناجح، المصدر مش بيرد'}</p>;
 }
