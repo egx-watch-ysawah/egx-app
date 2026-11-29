@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from './shim';
 import { useStarta, inSessionNow, baseCloseDate } from './feed';
-import { useLiveStore, quote, storeStamp } from './livestore';
+import { useLiveStore, quote, storeStamp, overlayRows } from './livestore';
 import { stampNote } from './scen';
 
 const SYMS = ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'];
@@ -11,7 +11,7 @@ export function Ticker() {
   const f0 = useStarta(); const st = useLiveStore();
   const [ix, setIx] = useState<any>(null);
   useEffect(() => { let on = true; if (!inSessionNow()) fetch('idx/index.json').then(r => (r.ok ? r.json() : null)).catch(() => null).then(x => on && x && setIx(x)); return () => { on = false; }; }, []);
-  let closeLbl = '';
+  let closeLbl = ''; let snapBase = '';
   // In session the strip reads the shared price layer (same number as the stock page and the portfolio); a stock with no verified price is left out. Outside the session it shows the last Starta snapshot with its own date.
   let f = f0; let items: { k: string; close: number; d: number | null }[];
   if (inSessionNow()) {
@@ -26,7 +26,10 @@ export function Ticker() {
     const sd = baseCloseDate(ir.filter((r: any) => r.code !== 'VLMR').map((r: any) => r.date));
     const byK: any = {}; ir.forEach((r: any) => { byK[r.code] = r; });
     const ok = SYMS.filter(k => byK[k] && byK[k].price > 0);
-    if (ok.length && sd) { items = ok.map(k => ({ k, close: byK[k].price, d: byK[k].date === sd && Number.isFinite(byK[k].chg) ? byK[k].chg : null })); closeLbl = 'إقفال ' + sd.slice(5).split('-').reverse().join('/'); }
+    const ov: any = ok.length && sd ? overlayRows({ rows: ir }, st) : null; const ovr: any = {}; if (ov && ov.snap) ov.rows.forEach((r: any) => { ovr[r.code] = r; });
+    const okS = ov && ov.snap ? ok.filter(k => ovr[k] && ovr[k].live && Number.isFinite(ovr[k].chg)) : [];
+    if (okS.length) { items = okS.map(k => ({ k, close: ovr[k].price, d: ovr[k].chg })); f = { at: ov.asof, rows: {} } as any; snapBase = 'عن إقفال ' + sd.slice(5).split('-').reverse().join('/'); }
+    else if (ok.length && sd) { items = ok.map(k => ({ k, close: byK[k].price, d: byK[k].date === sd && Number.isFinite(byK[k].chg) ? byK[k].chg : null })); closeLbl = 'إقفال ' + sd.slice(5).split('-').reverse().join('/'); }
     else items = SYMS.filter(k => f0.rows[k] && f0.rows[k].price > 0).map(k => ({ k, close: f0.rows[k].price, d: null }));
   }
   if (!items.length || !f) return null;
@@ -40,9 +43,9 @@ export function Ticker() {
     </Link>
   ));
   return (
-    <div className="tk" role="region" aria-label={'شريط الأسهم، ' + (closeLbl || 'آخر لقطة ' + dm + ' ' + hm)} title={closeLbl ? closeLbl + '، مش لحظي' : 'آخر لقطة من المصدر ' + dm + ' ' + hm + '، ' + stampNote(f.at)}>
+    <div className="tk" role="region" aria-label={'شريط الأسهم، ' + (closeLbl || 'آخر لقطة ' + dm + ' ' + hm + (snapBase ? '، التغيّر ' + snapBase : ''))} title={closeLbl ? closeLbl + '، مش لحظي' : snapBase ? 'لقطة ' + dm + ' ' + hm + '، ' + 'التغيّر ' + snapBase + '، مش لحظي' : 'آخر لقطة من المصدر ' + dm + ' ' + hm + '، ' + stampNote(f.at)}>
       <div className="tk-vp"><div className="tk-track">{row('')}{row('-b')}</div></div>
-      <span className="tk-at" dir="ltr">{closeLbl || dm + ' ' + hm}</span>
+      <span className="tk-at" dir="ltr">{closeLbl || dm + ' ' + hm + (snapBase ? ' · ' + snapBase : '')}</span>
     </div>
   );
 }
