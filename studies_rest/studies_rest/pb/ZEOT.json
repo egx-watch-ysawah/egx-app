@@ -1,24 +1,68 @@
 {
- "code": "ZEOT",
- "name_ar": "الزيوت المستخلصة",
- "app_batch": "B3",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no book value and no positive P/E"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
- "price": 12.77,
- "method": "price_history_52w",
- "confidence": "low",
- "confidence_ar": "ثقة منخفضة: مفيش قيمة دفترية ولا ربحية موجبة من أي مصدر. ده أدنى وأعلى سعر في آخر 52 أسبوع بس، مش تقدير للسعر العادل.",
- "rung": 6,
- "method_ar": "مدى سعر تاريخي بس، مش تقدير للسعر العادل",
- "range": {
-  "low": 5.18,
-  "base": null,
-  "high": 14.99
- },
- "range_source": "TradingView scanner price_52_week_low/high, pulled 28 Nov 2026",
- "price_marker": "inside"
+  "code": "ZEOT",
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "status": "range",
+  "tier": 3,
+  "review_status": "PASS (market reviewer 03:17)",
+  "name_ar": "الزيوت المستخلصة ومنتجاتها",
+  "price": 12.77,
+  "currency": "EGP",
+  "basis": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 0.3048 (TTM حتى 30 سبتمبر 2026: السنة المالية 2025/2026 (65.059 مليون) ناقص الربع الأول منها (14.47) زائد الربع الأول 2026/2027 (10.36) = 60.95 مليون على 200 مليون سهم)",
+  "range": {
+    "low": 2.71,
+    "base": 4.18,
+    "high": 6.1
+  },
+  "width_pct": 125.1,
+  "width_definition": "high/low - 1",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 109.3,
+  "below_range_pct": null,
+  "eps": {
+    "main": 0.3048,
+    "basis": "TTM حتى 30 سبتمبر 2026: السنة المالية 2025/2026 (65.059 مليون) ناقص الربع الأول منها (14.47) زائد الربع الأول 2026/2027 (10.36) = 60.95 مليون على 200 مليون سهم",
+    "shares": 200000000,
+    "shares_status": "من بيانات السوق (مسح TradingView)، مطابقة للقيمة السوقية"
+  },
+  "multiples": {
+    "low": 8.9,
+    "base": 13.7,
+    "high": 20.0,
+    "labels": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة)"
+  },
+  "headline_ar": "السعر 12.77 فوق النطاق التقريبي (2.71 إلى 6.1) بحوالي 109.3%.",
+  "lines_ar": [
+    "ربح الربع الأول 2026/2027 تراجع 28.4% (10.36 مليون)، والشركة عزت ده لارتفاع تكاليف إنتاج الزيت التمويني المتسعر جبريا.",
+    "ربح السنة المالية 2025/2026 كان 65.06 مليون بعد 2.56 مليون بس في السنة اللي قبلها، يعني الربح بيتقلب بسرعة.",
+    "ربح السهم الأساسي المنشور للسنة المالية 2025/2026 هو 0.325 جنيه."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: الربح قفز من 2.56 مليون لـ 65.06 مليون في سنة واحدة والسعر حوالي 42 مرة ربح آخر 12 شهر.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "السنة المالية 2025/2026 (Zawya/Arab Finance)",
+      "url": "https://www.zawya.com/en/capital-markets/egypt-extracted-oils-fy202526-profits-jump-2437-yoy-2029252",
+      "date": "2026-11-06"
+    },
+    {
+      "label": "الربع الأول 2026/2027 (أموال الغد)",
+      "url": "https://amwalalghad.com/2026/11/10/%D8%A3%D8%B1%D8%A8%D8%A7%D8%AD-%D8%A7%D9%84%D8%B2%D9%8A%D9%88%D8%AA-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AE%D9%84%D8%B5%D8%A9-%D8%AA%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-28-4-%D8%AE%D9%84%D8%A7%D9%84-%D8%A7/",
+      "date": "2026-11-10"
+    },
+    {
+      "label": "السعر (مسح TradingView المجاني)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "الزيت التمويني متسعر جبريا والربح بيتحكم فيه قرار التسعير"
+  ],
+  "peer_stats": {
+    "quartile_method": "interpolated",
+    "set": "coverage 8.9/13.7/20.0"
+  },
+  "method_ar": "الطريقة: مكرر ربحية من مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم آخر 12 شهر."
 }
