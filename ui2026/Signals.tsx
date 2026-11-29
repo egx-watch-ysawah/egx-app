@@ -3,6 +3,7 @@ import { Link } from '../shim';
 import { DATA } from '../data';
 import { RULE_AR, KEYS } from '../shared';
 import { xSig } from './Explain';
+import { IntradayBlock } from './IntradayVotes';
 // Signals screen. Only data that exists:
 //  - fired signals + their own backtest sample (n, win %, avg %) for the 6 held stocks (data.json: fire, bt)
 //  - technical score = count of positive indicators out of 5 (votes) for EGX30/EGX70 rows in idx/index.json
@@ -10,7 +11,7 @@ import { xSig } from './Explain';
 const MIN_N = 20; // proposed minimum sample for a colored result (product agent to confirm)
 const NAMES = ['trend', 'mid', 'macd', 'rsi', 'vol'] as const;
 const LBL: Record<string, string> = { trend: 'فوق 200', mid: 'فوق 50', macd: 'ماكد', rsi: 'RSI', vol: 'حجم' };
-const sg = (v: number) => (v > 0 ? '+' : v < 0 ? 'ناقص ' : '') + Math.abs(v).toFixed(1) + '%';
+const sg = (v: number) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toFixed(1) + '%';
 const cls = (v: number) => (v > 0 ? 'up' : v < 0 ? 'dn' : 'gr');
 const to = (code: string) => (KEYS.includes(code) ? '/' + code.toLowerCase() : '/s/' + code);
 
@@ -40,7 +41,8 @@ export function Signals() {
   return (
     <div className="eg-pad sg">
       <h2 className="eg-h" style={{ marginTop: 56 }}>الإشارات</h2>
-      <p className="sg-note">وصف للي حصل لحد الإقفال، مش توصية. الأرقام من نفس بيانات صفحات الأسهم.</p>
+      <IntradayBlock />
+      <p className="sg-note">باقي الصفحة: وصف للي حصل لحد الإقفال، مش توصية. الأرقام من نفس بيانات صفحات الأسهم.</p>
       <h3 className="sg-h">إشارات اليوم</h3>
       {fired.length === 0 ? <div className="sg-na">مفيش إشارة اتفعلت النهاردة في أسهم محددة · {(DATA as any).stocks.HRHO?.date}</div> :
         fired.map(x => (
@@ -59,7 +61,7 @@ export function Signals() {
       <h3 className="sg-h">أقوى قراءة فنية (4 من 5 مؤشرات إيجابية أو أكتر)</h3>
       {err ? <div className="sg-na">مقدرتش أحمل القايمة</div> : !d ? <div className="sg-na">بحمّل...</div> : strong.length ? <><Head />{strong.map(r => <Row key={r.code} r={r} />)}</> : <div className="sg-na">مفيش</div>}
       <h3 className="sg-h">أضعف قراءة فنية (مؤشر واحد إيجابي أو أقل)</h3>
-      {d ? <><Head />{weak.map(r => <Row key={r.code} r={r} />)}</> : null}
+      {d ? (weak.length ? <><Head />{weak.map(r => <Row key={r.code} r={r} />)}</> : <div className="sg-na">مفيش</div>) : null}
       <p className="sg-note">النقط الخمسة: فوق متوسط 200 · فوق متوسط 50 · ماكد · RSI · الحجم. نقطة مضيئة = إيجابي. {missing ? missing + ' أسهم بدون بيانات كافية (مش معروضة).' : ''} {d ? 'القايمة بتاريخ ' + String(d.asof).slice(0, 10) + '، المصدر Starta Markets.' : ''}</p>
     </div>
   );
