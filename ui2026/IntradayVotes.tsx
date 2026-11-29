@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { Link } from '../shim';
 import { KEYS } from '../shared';
 import { inSessionNow } from '../feed';
-import { refClose, guard } from './LivePrice';
+import { useLiveStore, quote } from '../livestore';
+import { refClose, guard, lastBarIso as LBD } from './LivePrice';
+import { IDXREF } from '../livepx';
 
 // Intraday technical reading for the الإشارات tab. Reads signals_votes_intraday.json (separate from the close batch idx/index.json). Nothing is computed here.
 // Pilot: one stock only. Change INTRADAY_CODES to roll out. The close-based lists below stay as they are and are never mixed with this block.
@@ -34,15 +36,19 @@ function useVotes() {
   return f;
 }
 
-function Row({ s, asOf }: { s: S; asOf?: string }) {
+function Row({ s, asOf, at }: { s: S; asOf?: string; at?: string }) {
+  const st = useLiveStore(); const q = quote(st, s.code); const rp = (v: number) => +(v >= 1 ? v.toFixed(2) : v.toFixed(3));
+  // One price: the shared store's verified price and percent when it has them; the file's price (same snapshot, same base by contract) otherwise. The votes (state) always come from the file and are never recomputed here.
+  const useQ = !!q && !q.stale && !q.over && q.ch !== null; const px = useQ ? q!.price : s.price!; const pc = useQ ? (q!.ch as number) : ok(s.prev_close) ? 100 * (rp(s.price!) / rp(s.prev_close as number) - 1) : (s.chg_pct as number); const differs = useQ && Math.abs(rp(q!.price) - rp(s.price!)) > 0;
   const now = score(s.votes), then = score(s.votes_at_close);
   const fl = (s.flipped || []).filter(n => LBL[n]);
   return <div style={{ borderTop: '1px solid #1e252f', paddingTop: 10, marginTop: 10 }}>
     <p style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>{s.name_ar || s.code} <small dir="ltr" style={{ color: '#a5aab2', fontWeight: 400 }}>{s.code}</small></p>
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap', margin: '4px 0' }}>
-      <b dir="ltr" style={{ fontSize: 24 }}>{s.price!.toFixed(2)}</b>
-      {ok(s.chg_pct) ? <><span dir="ltr" style={{ color: s.chg_pct > 0 ? '#25b896' : s.chg_pct < 0 ? '#de575b' : '#b4bac4', fontWeight: 600 }}>{s.chg_pct > 0 ? '▲ +' : s.chg_pct < 0 ? '▼ -' : ''}{Math.abs(s.chg_pct).toFixed(2)}%</span><small style={{ color: '#b4bac4' }}>عن إقفال {dm(asOf)}</small></> : null}
+      <b dir="ltr" style={{ fontSize: 24 }}>{px >= 1 ? px.toFixed(2) : px.toFixed(3)}</b>
+      {ok(pc) ? <><span dir="ltr" style={{ color: pc > 0.005 ? '#25b896' : pc < -0.005 ? '#de575b' : '#b4bac4', fontWeight: 600 }}>{pc > 0.005 ? '▲ +' : pc < -0.005 ? '▼ -' : '– '}{Math.abs(pc).toFixed(2)}%</span><small style={{ color: '#b4bac4' }}>عن إقفال {dm(useQ ? ((IDXREF[s.code] && IDXREF[s.code][1]) || LBD() || asOf) : asOf)}</small></> : null}
     </div>
+    {differs ? <p style={sub}>الإشارة محسوبة على سعر <bdi dir="ltr">{s.price!.toFixed(2)}</bdi>{at ? <> الساعة <bdi dir="ltr">{at}</bdi></> : null}، والسعر المعروض فوق أحدث منه.</p> : null}
     <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '8px 0' }} dir="ltr">
       {NAMES.map(n => { const on = !!(s.votes && s.votes[n]); return <span key={n} style={{ minHeight: 32, display: 'inline-flex', alignItems: 'center', padding: '0 10px', borderRadius: 999, fontSize: 13, border: '1px solid ' + (on ? '#25b896' : '#4b5563'), color: on ? '#25b896' : '#b4bac4' }}>{on ? '✓ ' : ''}{LBL[n]}</span>; })}
     </div>
@@ -72,7 +78,7 @@ export function IntradayBlock() {
       : stale ? <p style={{ ...sub, color: '#fff' }}>الملف قديم (آخر تحديث من أكتر من {STALE_MIN} دقيقة)، فمش بنعرض القراءة دلوقتي.</p>
       : !today ? <p style={sub}>الملف ده بتاريخ جلسة تانية، فمش بنعرض منه قراءة.</p>
       : stl ? <p style={{ ...sub, color: '#fff' }}>الشموع اليومية لسه ما اتحدّثتش، فمش بنعرض القراءة.</p>
-      : rows.length ? rows.map(s => <Row key={s.code} s={s} asOf={f.as_of_close} />)
+      : rows.length ? rows.map(s => <Row key={s.code} s={s} asOf={f.as_of_close} at={hm(f.generated_at) || undefined} />)
         : <p style={{ ...sub, color: '#fff' }}>{cause === 'far' ? 'السعر بعيد عن الإقفال بأكتر من 12%، فمش بنعرض قراءته دلوقتي.' : cause === 'ref' ? 'مفيش إقفال رسمي نقارن بيه دلوقتي، فمش بنعرض القراءة.' : cause === 'src' ? 'نسبة الملف ما بتطابقش حسابنا من الإقفال، فمش بنعرض القراءة.' : 'مفيش قراءة أثناء الجلسة للسهم ده دلوقتي.'}</p>}
   </section>;
 }
