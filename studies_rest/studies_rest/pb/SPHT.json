@@ -1,95 +1,95 @@
 {
- "code": "SPHT",
- "name_ar": "الشمس بيراميدز للفنادق والمنشآت السياحية",
- "status": "range",
- "price": 1.42,
- "basis": "P/B of 3 hotel cos (min/median/max, n<4), BVPS 32.06 EGP = $0.58 at 54.82 (equity 2,697.3m EGP over 84.138m shares, feed Q2 2026)",
- "review_status": "PASS (market reviewer 03:17)",
- "range": {
-  "low": 0.38,
-  "base": 2.05,
-  "high": 5.11
- },
- "width_pct": 1244.7,
- "width_definition": "high/low - 1",
- "price_marker": "inside",
- "above_range_flag": false,
- "above_range_pct": null,
- "no_range_reason_ar": null,
- "reference_only": null,
- "headline_ar": "السعر 1.42 دولار جوه النطاق التقريبي الواسع (0.38 إلى 5.11 دولار).",
- "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.65 لـ 8.73 مرة (أقل ووسط وأعلى مضاعف لـ 3 شركات فنادق مقيدة) على القيمة الدفترية للسهم 32.06 جنيه (0.58 دولار بسعر صرف 54.82).",
- "lines_ar": [
-  "المقارنة بـ 3 شركات فنادق وسياحة: مصر للفنادق 3.5 مرة، شرم دريمز 8.7 مرة، الوادي للاستثمار 0.65 مرة. اتشالت مارسا مرسى علم لأن قيمتها الدفترية شبه صفر ومضاعفها مشوه.",
-  "الشركة رجعت للربح: 228 مليون جنيه في 6 شهور 2026 بعد خسارة في الفترة المقابلة (اتأكدنا من مصدرين: الخبر والإفصاح المنشور).",
-  "حقوق الملكية 2,697.3 مليون جنيه (حوالي 2.7 مليار) على 84.138 مليون سهم = 32.06 جنيه للسهم، والسعر بالجنيه (حوالي 77.8) حوالي 2.4 مرة الدفاتر.",
-  "الشريحة بالدولار وتداولها شبه معدوم (أقل من سهم في اليوم)."
- ],
- "confidence_ar": "ثقة ضعيفة: 3 شركات مقارنة بس والنطاق واسع جدًا، والتداول شبه معدوم.",
- "confidence_level": "weak",
- "sources": [
-  {
-   "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
+  "code": "SPHT",
+  "name_ar": "الشمس بيراميدز للفنادق والمنشآت السياحية",
+  "status": "range",
+  "price": 1.42,
+  "basis": "P/B of 3 hotel cos (min/median/max, n<4), BVPS 32.06 EGP = $0.58 at 54.82 (equity 2,697.3m EGP over 84.138m shares, market data Q2 2026)",
+  "review_status": "PASS (market reviewer 05:54)",
+  "range": {
+    "low": 0.38,
+    "base": 2.05,
+    "high": 5.11
   },
-  {
-   "label": "سعر صرف الدولار 54.82 جنيه (open.er-api.com)",
-   "url": "https://open.er-api.com/v6/latest/USD",
-   "date": "2026-11-29"
+  "width_pct": 1244.7,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "reference_only": null,
+  "headline_ar": "السعر 1.42 دولار جوه النطاق التقريبي الواسع (0.38 إلى 5.11 دولار).",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.65 لـ 8.73 مرة (أقل ووسط وأعلى مضاعف لـ 3 شركات فنادق مقيدة) على القيمة الدفترية للسهم 32.06 جنيه (0.58 دولار بسعر صرف 54.82).",
+  "lines_ar": [
+    "المقارنة بـ 3 شركات فنادق وسياحة: مصر للفنادق 3.5 مرة، شرم دريمز 8.7 مرة، الوادي للاستثمار 0.65 مرة. اتشالت مارسا مرسى علم لأن قيمتها الدفترية شبه صفر ومضاعفها مشوه.",
+    "الشركة رجعت للربح: 228 مليون جنيه في 6 شهور 2026 بعد خسارة في الفترة المقابلة (الخبر والإفصاح المنشور).",
+    "حقوق الملكية 2,697.3 مليون جنيه (حوالي 2.7 مليار) على 84.138 مليون سهم = 32.06 جنيه للسهم، والسعر بالجنيه (حوالي 77.8) حوالي 2.4 مرة الدفاتر.",
+    "الشريحة بالدولار وتداولها شبه معدوم (أقل من سهم في اليوم)."
+  ],
+  "confidence_ar": "ثقة ضعيفة: 3 شركات مقارنة بس والنطاق واسع جدًا، والتداول شبه معدوم.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "سعر صرف الدولار 54.82 جنيه (open.er-api.com)",
+      "url": "https://open.er-api.com/v6/latest/USD",
+      "date": "2026-11-29"
+    },
+    {
+      "label": "التحول للربحية 228 مليون في 6 شهور (الميزان)",
+      "url": "https://www.almezan.news/259281",
+      "date": "2026-09-14"
+    },
+    {
+      "label": "إفصاح نتائج النصف الأول 2026 (أرشيف الإفصاحات)",
+      "url": "https://foudalens.com/en/news/294629",
+      "date": "2026-09-14"
+    }
+  ],
+  "open_caveats": [
+    "مفيش ربح 12 شهر منشور بشكل نظيف فالطريقة دفترية مش ربحية",
+    "عدد الأسهم 84.138 مليون من مورد البيانات",
+    "النطاق أقل/وسيط/أعلى لأن عدد المقارنة 3 بس"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "multiples": {
+    "low": 0.653,
+    "base": 3.497,
+    "high": 8.732,
+    "labels": "min, median, max of 3 hotel P/B (n<4, labelled)"
   },
-  {
-   "label": "التحول للربحية 228 مليون في 6 شهور (الميزان)",
-   "url": "https://www.almezan.news/259281",
-   "date": "2026-09-14"
+  "peers": [
+    {
+      "name": "مصر للفنادق",
+      "pb": 3.497,
+      "date": "2026-11-26",
+      "source": "TradingView market data"
+    },
+    {
+      "name": "شرم دريمز",
+      "pb": 8.732,
+      "date": "2026-11-26",
+      "source": "TradingView market data"
+    },
+    {
+      "name": "الوادي للاستثمار الدولي",
+      "pb": 0.653,
+      "date": "2026-11-26",
+      "source": "TradingView market data"
+    }
+  ],
+  "peer_stats": {
+    "n": 3,
+    "min": 0.653,
+    "median": 3.497,
+    "max": 8.732,
+    "note": "P/B, excludes SPHT and MMAT (near-zero equity, distorted); percentile method linear interpolation at p*(n-1) - n=3 so min/median/max used and labelled",
+    "interpolation": "linear at position p*(n-1)"
   },
-  {
-   "label": "إفصاح نتائج النصف الأول 2026 (أرشيف الإفصاحات)",
-   "url": "https://foudalens.com/en/news/294629",
-   "date": "2026-09-14"
-  }
- ],
- "open_caveats": [
-  "مفيش ربح 12 شهر منشور بشكل نظيف فالطريقة دفترية مش ربحية",
-  "عدد الأسهم 84.138 مليون من مورد البيانات",
-  "النطاق أقل/وسيط/أعلى لأن عدد المقارنة 3 بس"
- ],
- "tier": 3,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26",
- "multiples": {
-  "low": 0.653,
-  "base": 3.497,
-  "high": 8.732,
-  "labels": "min, median, max of 3 hotel P/B (n<4, labelled)"
- },
- "peers": [
-  {
-   "name": "مصر للفنادق",
-   "pb": 3.497,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  },
-  {
-   "name": "شرم دريمز",
-   "pb": 8.732,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  },
-  {
-   "name": "الوادي للاستثمار الدولي",
-   "pb": 0.653,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  }
- ],
- "peer_stats": {
-  "n": 3,
-  "min": 0.653,
-  "median": 3.497,
-  "max": 8.732,
-  "note": "P/B, excludes SPHT and MMAT (near-zero equity, distorted); percentile method linear interpolation at p*(n-1) - n=3 so min/median/max used and labelled",
-  "interpolation": "linear at position p*(n-1)"
- },
- "below_range_pct": null
+  "below_range_pct": null
 }
