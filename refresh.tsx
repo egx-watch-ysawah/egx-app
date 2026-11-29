@@ -3,8 +3,10 @@ import { useStarta, loadStarta, getFeed, sourceState, disagree } from './feed';
 import { stampNote } from './scen';
 const hm = (iso?: string) => { try { return new Date(iso as string).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' }); } catch { return ''; } };
 // Manual refresh: reloads the price feed on demand and says honestly what came back.
-export function RefreshBar() {
-  const f = useStarta();
+export function RefreshBar({ at, src }: { at?: string | null; src?: 'starta' | 'tv' | null } = {}) {
+  const f0 = useStarta();
+  const viaLp = src === 'tv' && !!at; // the board says which source its stamp comes from
+  const f = viaLp ? { at: at as string } : f0;
   const [st, setSt] = useState<'idle' | 'load' | 'new' | 'same' | 'fail'>('idle');
   const [when, setWhen] = useState('');
   const go = async () => {
@@ -24,8 +26,8 @@ export function RefreshBar() {
     : st === 'fail' ? 'مقدرتش أوصل للمصدر دلوقتي. لسه معروض آخر بيانات اتحمّلت.'
     : st === 'new' ? 'اتحدّث الساعة ' + when + '. آخر لقطة لأسعار الأسهم ' + snap + '.'
     : st === 'same' ? 'مفيش جديد من المصدر الساعة ' + when + '. آخر لقطة لأسعار الأسهم ' + snap + '.'
-    : f ? 'آخر لقطة لأسعار الأسهم ' + snap + ' · ' + stampNote(f.at) : 'لسه ما اتحملتش لقطة أسعار.';
-  const srcLine = sourceState.starta === 'ok' ? ('مصدر لقطة الأسعار: Starta Markets' + (sourceState.tv === 'ok' ? '، والاحتياطي TradingView للمقارنة' : '')) : sourceState.tv === 'ok' ? 'Starta Markets مش جاهز، لقطة الأسعار من TradingView (متأخر حوالي 15 دقيقة)' : sourceState.starta === 'down' ? 'المصدرين مش جاهزين دلوقتي' : '';
+    : f ? 'آخر لقطة لأسعار الأسهم ' + snap + ' · ' + stampNote(f.at, viaLp ? 30 : 20) : 'لسه ما اتحملتش لقطة أسعار.';
+  const srcLine = viaLp ? 'لقطة الأسعار من TradingView (متأخر 15 دقيقة)، ومفيش مصدر تاني نقارن بيه' : sourceState.starta === 'ok' ? ('مصدر لقطة الأسعار: Starta Markets' + (sourceState.tv === 'ok' ? '، والاحتياطي TradingView للمقارنة' : '')) : sourceState.tv === 'ok' ? 'Starta Markets مش جاهز، لقطة الأسعار من TradingView (متأخر 15 دقيقة). السعر جاي من مصدر واحد، ومفيش مصدر تاني نقارن بيه.' : sourceState.starta === 'down' ? 'المصدرين مش جاهزين دلوقتي' : '';
   const dis = disagree.length ? ' المصدرين مختلفين في ' + disagree.length + ' سهم بأكتر من 1.5% (ممكن يكون فرق توقيت)، والمعروض الأحدث.' : '';
   return <div className="rf-bar">
     <button type="button" className={'rf-btn' + (st === 'load' ? ' spin' : '')} onClick={go} disabled={st === 'load'} aria-label="تحديث الأسعار">
