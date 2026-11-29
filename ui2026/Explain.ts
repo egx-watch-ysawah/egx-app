@@ -1,3 +1,4 @@
+import { getIndex } from '../sharedidx';
 // Fixed one-line "how to use this number" templates. Thresholds are the app's own, same for every stock.
 // They describe what a value means and what to compare it to. They are not advice to buy or sell.
 const n = (v: any): v is number => typeof v === 'number' && Number.isFinite(v);
@@ -32,7 +33,7 @@ let ATR_ALL: number[] | null = null;
 const ATR_BY: Record<string, number | null> = {};
 export const atrOf = (code: string): number | null => (code && typeof ATR_BY[code.toUpperCase()] === 'number' ? ATR_BY[code.toUpperCase()] : null);
 let ATR_P: Promise<number[]> | null = null;
-export const loadAtrAll = (): Promise<number[]> => ATR_ALL ? Promise.resolve(ATR_ALL) : (ATR_P = ATR_P || fetch('idx/index.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(j => {
+export const loadAtrAll = (): Promise<number[]> => ATR_ALL ? Promise.resolve(ATR_ALL) : (ATR_P = ATR_P || getIndex().then(j => {
   const rows: any[] = j && Array.isArray(j.rows) ? j.rows : [];
   rows.forEach(r => { if (r && r.code) ATR_BY[String(r.code).toUpperCase()] = typeof r.atr_pct === 'number' && isFinite(r.atr_pct) ? r.atr_pct : null; });
   ATR_ALL = rows.map(r => r && r.atr_pct).filter((x: any) => typeof x === 'number' && isFinite(x)).sort((a: number, b: number) => a - b);
