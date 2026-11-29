@@ -5,7 +5,7 @@ import { xHome } from './Explain';
 import { MarketClock } from './MarketClock';
 import { RangeCard, dmy } from './RangeCard';
 import { useUni, UniSub } from './Universe';
-import { useLiveStore, overlayRows } from '../livestore';
+import { useLiveStore, overlayRows, useStoreReady } from '../livestore';
 
 const INDICES_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/indices.json';
 const fin = (x: any): x is number => typeof x === 'number' && isFinite(x);
@@ -50,7 +50,7 @@ export function HomePanel() {
     return () => { on = false; };
   }, []);
   // One shared price layer: in session, every row the store has a verified price and change for is live (N of M); the rest are left out, never mixed in as close rows.
-  const st = useLiveStore();
+  const st = useLiveStore(); const ready = useStoreReady(); const hold = !ready;
   const ixL = React.useMemo(() => overlayRows(ix, st), [ix, st.feed, st.file]);
   if (!ix) return <section className="hp"><p className="eg-note">بحمّل...</p></section>;
   const liveMode = !!ixL && ixL.nLive > 0 && Array.isArray(ixL.rows) && ixL.rows.some((r: any) => r.live && fin(r.chg));
@@ -136,10 +136,11 @@ export function HomePanel() {
         <Half nm="EGX 30" x={q30} pre={e30Close ? 'إغلاق ' : ''} line={e30Close && dt && q30 && q30.fetched_at_utc && !isCloseStamp(q30.fetched_at_utc) ? 'ده آخر رقم وصل للمؤشر، قبل الإقفال، مش إقفال الجلسة. التفاصيل في تاب EGX 30.' : e30Close && dt ? <>آخر إغلاق لـ<bdi dir="ltr">EGX30</bdi> هو <bdi dir="ltr">{sh(dt)}</bdi>. الرقم اللحظي في تاب EGX 30.</> : 'بيلخص حركة أكبر 30 سهم.'} />
         <Half nm="EGX 70 EWI" x={e70x} pre={e70Live ? '' : 'إغلاق '} line="مؤشر متساوي الأوزان: كل سهم وزنه زي التاني." />
       </div>
-      {e30Close && q30 && q30.fetched_at_utc && !isCloseStamp(q30.fetched_at_utc) && !liveMode ? <p className="chp-x" style={{ textAlign: 'center' }}>الاتساع والأسهم تحت من آخر إقفال رسمي، والمؤشر قيمة أحدث منه.</p> : null}
-      {!waitIdx && !inSessionNow() && baseD && dt && (snapMode || sh(dt) !== baseD) ? <p className="chp-x" style={{ textAlign: 'center' }}>{snapMode ? <>المؤشر {e30Close && !beforeCloseT ? 'إقفال' : 'آخر قيمة'} <bdi dir="ltr">{sh(dt)}</bdi>، والأسهم تحت لقطة <bdi dir="ltr">{dmH(ixL.asof)}</bdi> الساعة <bdi dir="ltr">{hmH(ixL.asof)}</bdi> والتغيّر من إقفال <bdi dir="ltr">{baseD}</bdi>.</> : <>المؤشر {e30Close && !beforeCloseT ? 'إقفال' : 'آخر قيمة'} <bdi dir="ltr">{sh(dt)}</bdi>، والأسهم تحت على إقفال <bdi dir="ltr">{baseD}</bdi>.</>}</p> : null}
+      {!hold && e30Close && q30 && q30.fetched_at_utc && !isCloseStamp(q30.fetched_at_utc) && !liveMode ? <p className="chp-x" style={{ textAlign: 'center' }}>الاتساع والأسهم تحت من آخر إقفال رسمي، والمؤشر قيمة أحدث منه.</p> : null}
+      {!hold && !waitIdx && !inSessionNow() && baseD && dt && (snapMode || sh(dt) !== baseD) ? <p className="chp-x" style={{ textAlign: 'center' }}>{snapMode ? <>المؤشر {e30Close && !beforeCloseT ? 'إقفال' : 'آخر قيمة'} <bdi dir="ltr">{sh(dt)}</bdi>، والأسهم تحت لقطة <bdi dir="ltr">{dmH(ixL.asof)}</bdi> الساعة <bdi dir="ltr">{hmH(ixL.asof)}</bdi> والتغيّر من إقفال <bdi dir="ltr">{baseD}</bdi>.</> : <>المؤشر {e30Close && !beforeCloseT ? 'إقفال' : 'آخر قيمة'} <bdi dir="ltr">{sh(dt)}</bdi>، والأسهم تحت على إقفال <bdi dir="ltr">{baseD}</bdi>.</>}</p> : null}
       {e70x && dt && iso(dt) && e70Date > iso(dt) ? <p className="chp-x" style={{ textAlign: 'center' }}>{e70Live ? <>الشمال أرقام النهارده ومتأخرة 15 دقيقة ومقارنة بإغلاق <bdi dir="ltr">{sh(dt)}</bdi>، اليمين آخر جلسة مغلقة <bdi dir="ltr">{sh(dt)}</bdi>.</> : <>الشمال إغلاق <bdi dir="ltr">{e70Date.slice(8, 10) + '/' + e70Date.slice(5, 7)}</bdi>، اليمين إغلاق <bdi dir="ltr">{sh(dt)}</bdi>.</>}</p> : e70x && dt && iso(dt) && e70Date < iso(dt) && !e30Close ? <p className="chp-x" style={{ textAlign: 'center' }}>الشمال آخر إغلاق <bdi dir="ltr">{e70Date.slice(8, 10) + '/' + e70Date.slice(5, 7)}</bdi> لأن مؤشر EGX 70 مش واصل، واليمين رقم النهارده متأخر 15 دقيقة.</p> : null}</>;
     })()}
+    {hold ? <p className="eg-note">بيتحمّل الأسعار...</p> : <>
     <h3 className="hp-h">اتساع المؤشرين {liveMode ? '· ' + todL : date ? '· إغلاق ' + (dmy(date) || date) : ''}</h3>
     <div className="hp-st big" dir="ltr"><i className="u" style={{ flex: up }} /><i className="f" style={{ flex: fl }} /><i className="d" style={{ flex: dn }} /></div>
     <div className="hp-lg" dir="ltr"><span className="u">▲ {up} طالع</span><span className="f">{fl} ثابت</span><span className="d">▼ {dn} نازل</span></div>
@@ -158,6 +159,7 @@ export function HomePanel() {
     <p className="chp-x">{xHome.value}</p>
     <p className="hp-na">القطاعات: لسه مش موجود، مفيش تقسيم قطاعي رسمي من البورصة هنا. أسهم محددة بس عليها تصنيف مزود البيانات في صفحة تحليلها.</p>
     <p className="hp-note">الأسهم المحسوبة: <bdi dir="ltr">{tot}</bdi> سهم من <bdi dir="ltr">EGX 30</bdi> و<bdi dir="ltr">EGX 70</bdi>{tot > rows.length ? <>. الأقوى والأضعف والأعلى تداول بيستبعدوا <bdi dir="ltr">{tot - rows.length}</bdi> أسهم بياناتها ناقصة أو مش مظبوطة.</> : '.'} {liveMode ? (snapMode ? 'أسعار لقطة ' + dmH(ixL.asof) + ' الساعة ' + hmH(ixL.asof) + '، والتغيّر من إقفال ' + baseD + '، من Starta Markets أو TradingView حسب السهم.' : 'أسعار النهارده متأخرة 15 دقيقة، من Starta Markets أو TradingView حسب السهم.') : 'أسعار متأخرة من Starta Markets.'} مش توصية.</p>
+    </>}
     <UniSub u={U} />
   </section>;
 }
