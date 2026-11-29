@@ -1,30 +1,65 @@
 {
- "code": "NBCC",
- "name_ar": "النصر للمباني والإنشاءات (إيجيكو)",
- "app_batch": "B5",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no industry label in feed",
-  "feed 52-week low = high = last price: no trading range",
-  "Arab Finance profile: ISIN EGS220N1C016, market NOPL, sector Contracting & Construction Engineering, profile last updated 26/08/2026. The profile does not say why there is no trading.",
-  "status from stock_status.json v17 (not_trading_yet): https://beta.egx.com.eg/en/news/293976"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
- "price": 5,
- "method": "none",
- "confidence": "none",
- "confidence_ar": "ثقة منعدمة: مفيش تداول في بياناتنا ومفيش نطاق سعري. مقيد مؤقتا في البورصة ولسه ماتداولش، والسعر الظاهر 5 جنيه هو القيمة الاسمية للسهم مش سعر تداول (آخر معلومة عندنا: 26 أغسطس 2026).",
- "rung": null,
- "range": null,
- "profile": {
-  "isin": "EGS220N1C016",
-  "market": "NOPL",
-  "sector": "Contracting & Construction Engineering",
-  "price_shown": null,
-  "last_updated": "26/08/2026",
-  "source": "arabfinance.com/en/home/companyprofile/nbcc (fetched 28 Nov 2026)"
- },
- "status_kind": "confirmed_temporary_listing",
- "status_source": "https://beta.egx.com.eg/en/news/293976"
+  "code": "NBCC",
+  "name_ar": "النصر للمباني والإنشاءات (إيجيكو)",
+  "status": "range",
+  "price": 5,
+  "basis": "P/E من مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 4.64 (سنة مالية 2025/2026 المنتهية 30 يونيه 2026: صافي ربح 196 مليون على 42.2 مليون سهم = 4.64 (من بيان الجمعية العمومية))",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 41.34,
+    "base": 63.63,
+    "high": 92.89
+  },
+  "width_pct": 124.7,
+  "width_definition": "high/low - 1",
+  "price_marker": "none",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "eps": {
+    "main": 4.6445,
+    "basis": "سنة مالية 2025/2026 المنتهية 30 يونيه 2026: صافي ربح 196 مليون على 42.2 مليون سهم = 4.64 (من بيان الجمعية العمومية)",
+    "shares": 42200000,
+    "shares_status": "رأس المال 211 مليون = 42.2 مليون سهم بقيمة اسمية 5 جنيه",
+    "attributable_status": "من بيان الجمعية العمومية"
+  },
+  "multiples": {
+    "low": 8.9,
+    "base": 13.7,
+    "high": 20.0,
+    "labels": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) — السهم قيد مؤقت من غير تداول ومفيش شركات مقارنة مؤكدة"
+  },
+  "peers": [],
+  "peer_stats": {
+    "n": 0,
+    "note": "قيد مؤقت من غير تداول — مفيش مقارنة سوقية مباشرة",
+    "quartile_method": "interpolated",
+    "quartile_note_ar": "الأرباع محسوبة بالاستيفاء الخطي عند الموضع p في (n ناقص 1) بين القيمتين المحيطتين، ووسيط العدد الزوجي = متوسط القيمتين في النص"
+  },
+  "headline_ar": "NBCC: النطاق 41.34 إلى 92.89 جنيه على مضاعفات مجموعة التغطية مضروبة في ربح سهم 4.64 (سنة 2025/2026 المعلنة)؛ لا يوجد سعر تداول لحد 26 نوفمبر — السعر المعروض 5 هو القيمة الاسمية وليس تداولًا",
+  "method_ar": "الطريقة: مكرر ربحية من مجموعة التغطية (8.9 / 13.7 / 20.0 مرة) على ربح سهم 4.64 جنيه.",
+  "lines_ar": [
+    "مفيش سعر معروض في الفيد؛ السعر المستخدم 5 جنيه هو القيمة الاسمية (القيد المؤقت 26 أغسطس 2026 ومفيش تداول).",
+    "إيراد السنة 3.5 مليار وصافي الربح 196 مليون، والأعمال المتعاقد عليها 13.7 مليار (اليوم السابع، 26 نوفمبر 2026)."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدًا: قيد مؤقت من غير تداول، والسعر المعروض قيمة اسمية، والنتائج من بيانات جمعية عمومية مش قوائم مفصلة.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "نتائج 2025/2026 (اليوم السابع)",
+      "url": "https://www.youm7.com/story/2026/11/26/7633266",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "القيد المؤقت (مباشر)",
+      "url": "https://www.mubasher.info/news/4664403/",
+      "date": "2026-08-26"
+    }
+  ],
+  "open_caveats": [
+    "مفيش سعر مرجعي منشور في الفيد — استخدمنا القيمة الاسمية 5"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26"
 }
