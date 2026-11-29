@@ -4,7 +4,7 @@ import { stampNote } from './scen';
 const hm = (iso?: string) => { try { return new Date(iso as string).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' }); } catch { return ''; } };
 const dmS = (iso?: string) => { try { return new Date(iso as string).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } };
 // Manual refresh: reloads the price feed on demand and says honestly what came back.
-export function RefreshBar({ at, src, none, closeDate }: { at?: string | null; src?: 'starta' | 'tv' | null; none?: boolean; closeDate?: string } = {}) {
+export function RefreshBar({ at, src, none, closeDate, closeOnly, baseText }: { baseText?: string; at?: string | null; src?: 'starta' | 'tv' | null; none?: boolean; closeDate?: string; closeOnly?: boolean } = {}) {
   const f0 = useStarta();
   const viaLp = src === 'tv' && !!at; // the board says which source its stamp comes from
   const f = at ? { at: at as string } : f0; // a board or list that passes its own stamp gets that stamp on both lines
@@ -28,7 +28,8 @@ export function RefreshBar({ at, src, none, closeDate }: { at?: string | null; s
     : st === 'fail' ? 'مقدرتش أوصل للمصدر دلوقتي. لسه معروض آخر بيانات اتحمّلت.'
     : st === 'new' ? 'اتحدّث الساعة ' + when + '. آخر لقطة لأسعار الأسهم ' + snap + '.'
     : st === 'same' ? 'مفيش جديد من المصدر الساعة ' + when + '. آخر لقطة لأسعار الأسهم ' + snap + '.'
-    : f ? (!inSessionNow() && closeDate ? 'آخر لقطة سعر ' : 'آخر لقطة لأسعار الأسهم ') + snap + (inSessionNow() ? (marketOpenNow() ? '' : '، السوق قفل') + ' · ' + stampNote(f.at, viaLp ? 30 : 20) : ' (' + dmS(f.at) + ')' + (closeDate ? '، والتغيّر من إقفال ' + closeDate : '، السوق مقفول')) : 'لسه ما اتحملتش لقطة أسعار.';
+    : closeOnly && !inSessionNow() && closeDate ? 'الأسعار والتغيّر لإقفال ' + closeDate + '، ومفيش لقطة أحدث للأسهم دي.'
+    : f ? (!inSessionNow() && closeDate ? 'آخر لقطة سعر ' : 'آخر لقطة لأسعار الأسهم ') + snap + (inSessionNow() ? (marketOpenNow() ? '' : '، السوق قفل') + ' · ' + stampNote(f.at, viaLp ? 30 : 20) : ' (' + dmS(f.at) + ')' + (closeDate ? '، والتغيّر من إقفال ' + closeDate : baseText ? '، ' + baseText : '، السوق مقفول')) : 'لسه ما اتحملتش لقطة أسعار.';
   const bothOk = sourceState.starta === 'ok' && sourceState.tv === 'ok'; // one statement about sources, built from what is actually reachable (never "no second source" next to a comparison)
   const srcLine = none ? '' : bothOk ? 'مصدر لقطة الأسعار: Starta Markets وTradingView (متأخر 15 دقيقة)' + (disagree.length ? '' : '، وبنقارن بينهم') : sourceState.starta === 'ok' ? 'مصدر لقطة الأسعار: Starta Markets' : sourceState.tv === 'ok' ? 'Starta Markets مش جاهز، لقطة الأسعار من TradingView (متأخر 15 دقيقة)، ومفيش مصدر تاني نقارن بيه' : sourceState.starta === 'down' ? 'المصدرين مش جاهزين دلوقتي' : viaLp ? 'لقطة الأسعار من TradingView (متأخر 15 دقيقة)' : '';
   const dis = disagree.length ? ' المصدرين مختلفين في ' + disagree.length + ' سهم بأكتر من 1.5% (ممكن يكون فرق توقيت)، والمعروض الأحدث.' : '';
