@@ -8,6 +8,7 @@ import { DATA } from './data';import { V7Card } from './v7';
 import { StockGuide, OnTab } from './guide';
 import { StockChart, Spark, Ring } from './Chart';
 import { usePrelim } from './prelim';
+import { useTvClose, useTvStock, TvLine, TvNote, TvDiffNote, TvGapNote, tvSess, dmAr } from './tvclose';
 import { useStatus } from './ui2026/StockStatus';
 import { rows as mkRows, resample, RANGES, TF_AR, TF } from './indic';
 import { Ex, X } from './explain';
@@ -43,13 +44,15 @@ export function MyPosition({k}:{k:string}){
     return <section className="mp mp-b" aria-label="مركزك"><div className="mp-big"><span>{lv?(lv.snap?'لقطة السعر مقارنة بمتوسط تكلفتك':'السعر الحالي مقارنة بمتوسط تكلفتك'):'الإقفال مقارنة بمتوسط تكلفتك'}</span><b className={cls} dir="ltr">{arrow} {gtxt}</b></div><div className="mp-line"><span>متوسط التكلفة <bdi dir="ltr">{avg}</bdi></span><span>الكمية <bdi dir="ltr">{qty}</bdi> سهم</span><span>السعر <bdi dir="ltr">{fmt(px)}</bdi></span></div><small className="mp-foot">{lv&&lv.at?'سعر '+new Date(lv.at).toLocaleDateString('en-GB',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit'})+' '+new Date(lv.at).toLocaleTimeString('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false})+(lq&&lq.src==='TradingView'?' (متأخر 15 دقيقة)':''):'إقفال '+String((DATA as any).stocks[k]?.date||'')} · مش نصيحة</small></section>;
 }
 export function Stock({ k }: { k: string }) {
-    const s = DATA.stocks[k];
+    const tvs = useTvStock(DATA.stocks[k], k); const s = tvs.s; // same TradingView bar as every stock page
     const [tf, setTf] = useState<TF>('D');
     const [n, setN] = useState(130);
-    const trows = React.useMemo(() => s.ok ? mkRows(resample(s.bars, tf)) : [], [k, tf]);
+    const trows = React.useMemo(() => s.ok ? mkRows(resample(s.bars, tf)) : [], [k, tf, s]);
     const [t, setT] = useState({ sma: true, vol: false, rsi: false, macd: false, plan: false, bb: false });
     const tg = (key: keyof typeof t, name: string) => <button type="button" className={'eg-chip' + (t[key] ? ' on' : '')} aria-pressed={t[key]} onClick={() => setT({ ...t, [key]: !t[key] })}>{t[key] ? '✓ ' : ''}{name}</button>;
-    const stP = useStatus(k); const prelim = usePrelim(k, s && Array.isArray(s.bars) && s.bars.length ? String(s.bars[s.bars.length - 1][0]) : null, stP ? stP.status : undefined, !s || !s.ok || tf !== 'D'); // same shared preliminary store as every stock page
+    const stP = useStatus(k); const prelim0 = usePrelim(k, s && Array.isArray(s.bars) && s.bars.length ? String(s.bars[s.bars.length - 1][0]) : null, stP ? stP.status : undefined, !s || !s.ok || tf !== 'D'); // same shared preliminary store as every stock page
+    const tvr = tvs.tv;
+    const prelim = tvr ? null : prelim0;
     const v = verdict(s);
     if(invalidCandles(s))return <div className="eg-pad"><Link className="eg-back" to="/">← محفظتي</Link><h2 className="eg-h">{s.name} <L>{k}</L></h2><Price v={s.close}/><DataAge date={s.date}/><section className="holding-context" role="status"><h3>مراجعة جودة بيانات الشموع</h3><p>المصدر فيه جلسات فتحها أو إقفالها خارج الأعلى والأدنى. وقفنا الشموع وATR وADX ومستويات الدخول والوقف والاختبارات المعتمدة عليها لحد تصحيح المصدر. الرسم تحت للإقفال فقط، مش شموع مصححة بالتخمين. اختلاف المصدر لا يعني إن السهم نفسه فيه مشكلة.</p></section><Det title="الشارت" open><StockChart rows={mkRows(s.bars) as any} n={130} t={{sma:true,vol:false,rsi:false,macd:false,plan:false,bb:false}} plan={{entry:0,stop:0,target:0,trail:0}} closeOnly/><p className="eg-note">المتوسطات مبنية على الإقفال المتاح، مش تقييم للشركة ولا أمر تداول. بيانات الإقفال نفسها محتاجة مقارنة بتاريخ المصدر قبل الاعتماد.</p></Det><Det title="دراسة الشركة · الأداء المالي والتقييم">{k==='BONY'?<BonyFundamentals/>:<FinancialStudy symbol={k}/>}</Det></div>;
     const chartNode = <Det title="الشارت" open>
@@ -60,8 +63,9 @@ export function Stock({ k }: { k: string }) {
     return <div className="eg-pad">
         <a className="eg-back" href="#/" onClick={e => { if (window.history.length > 1) { e.preventDefault(); window.history.back(); } }}>← محفظتي</a>
         <div className="eg-in">
-            <h2 className="eg-h">{s.name} <span dir="ltr">({k})</span></h2><LivePrice k={k}/><MyPosition k={k}/><TopWarn k={k}/><StatusBanner k={k} />
-            {s.qualityChecked&&<p className="eg-note">إقفال <bdi>{((d:string)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?(+m[3])+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+m[2]-1]+' '+m[1]:String(d||'')})(s.date)}</bdi> · <L>{s.historyCount}</L> جلسة من <a href={s.source} target="_blank" rel="noreferrer"><bdi>{s.sourceName}</bdi></a></p>}
+            <h2 className="eg-h">{s.name} <span dir="ltr">({k})</span></h2><LivePrice k={k}/>{tvr ? <TvLine tv={tvr} /> : null}<MyPosition k={k}/><TopWarn k={k}/><StatusBanner k={k} />
+            {s.qualityChecked&&<p className="eg-note">إقفال <bdi>{((d:string)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?(+m[3])+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+m[2]-1]+' '+m[1]:String(d||'')})(s.date)}</bdi> · <L>{s.historyCount}</L> جلسة{tvr ? <> ({tvSess(s.tvRow)}، وقبلها لحد <bdi>{dmAr(String(s.officialDate))}</bdi> من Starta Markets)</> : null} {tvr ? <span data-tv-close="1">المصدر: TradingView و<a href={s.source} target="_blank" rel="noreferrer"><bdi>{s.sourceName}</bdi></a></span> : <>من <a href={s.source} target="_blank" rel="noreferrer"><bdi>{s.sourceName}</bdi></a></>}</p>}
+            {tvr ? <TvNote tv={tvr} /> : null}{tvs.gap ? <TvGapNote g={tvs.gap} tv={tvr} /> : null}{tvs.diff ? <TvDiffNote d={tvs.diff} /> : null}
             <PartialHistory s={s}/>
             {s.ok&&<StockChips s={s} code={k}/>}{s.ok&&<StockGuide s={s} k={k} r={records[k]} chart={chartNode}/>}{s.partial&&s.bars?.length>1&&<Det title="الشارت المتاح" open><StockChart rows={mkRows(s.bars) as any} n={s.bars.length} t={{sma:true,vol:true,rsi:false,macd:false,plan:false,bb:false}} plan={{entry:0,stop:0,target:0,trail:0}}/></Det>}
             <OnTab id="f"><Det title="دراسة الشركة · الأداء المالي والتقييم">{k==='BONY'?<BonyFundamentals/>:<FinancialStudy symbol={k}/>}</Det></OnTab>
@@ -87,7 +91,7 @@ export function Stock({ k }: { k: string }) {
                 
                 {s.fire.length > 0 && <div className="eg-fire">إشارة جديدة {tdW()}: {s.fire.map((f: string) => RULE_AR[f]).join(' + ')}{(s.fire.some((f: string) => /breakout/.test(f)) && s.volx) ? ' (الحجم الفعلي ' + Math.round(s.volx*100) + '% من المعتاد)' : ''}{!s.votes.trend ? '. السعر لسه تحت متوسط 200 جلسة.' : ''}</div>}
                 <Det title="ليه الحكم ده؟">
-                    <div className="eg-why">{why(s).map((w, i) => <div key={i} className="eg-w" style={{ animationDelay: i * 50 + 'ms' }}><span className={w.ok === null ? '' : w.ok ? 'ok' : 'no'}>{w.ok === null ? '•' : w.ok ? '✓' : '✗'}</span>{w.t}</div>)}<div className="eg-legend" style={{ fontSize: 12, opacity: .75, marginTop: 6, lineHeight: 1.8 }}>✓ الشرط متحقق · ✗ الشرط مش متحقق · • محايد: في النص، لا بيأكد ولا بيضعف (زي حجم قريب من المعتاد أو RSI بين 30 و70)</div></div>
+                    <div className="eg-why">{why(s).map((w, i) => <div key={i} className="eg-w" style={{ animationDelay: i * 50 + 'ms' }}><span className={w.ok === null ? '' : w.ok ? 'ok' : 'no'}>{w.ok === null ? '•' : w.ok ? '✓' : '✗'}</span>{w.t}</div>)}<div className="eg-legend" style={{ fontSize: 12, opacity: .75, marginTop: 6, lineHeight: 1.8 }}>✓ الشرط متحقق · ✗ الشرط مش متحقق · • محايد: في النص، لا بيأكد ولا بينفي (زي حجم قريب من المعتاد أو RSI بين 30 و70)</div></div>
                 <Ex>{X.why()}</Ex>
 
                 
