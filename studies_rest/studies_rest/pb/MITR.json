@@ -1,30 +1,66 @@
 {
- "code": "MITR",
- "name_ar": "مصر للسياحة",
- "app_batch": "B5",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no industry label in feed",
-  "feed 52-week low = high = last price: no trading range",
-  "Arab Finance profile: ISIN EGS79031C018, market NOPL, sector Travel & Leisure, profile last updated 14/05/2026, price shown 0. The profile does not say why there is no trading.",
-  "status from stock_status.json v17 (not_trading_yet): https://www.businesstodayegypt.com/Article/3/7482/EGX-approves-temporary-listing-of-4-new-state-owned-companies"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
- "price": 6,
- "method": "none",
- "confidence": "none",
- "confidence_ar": "ثقة منعدمة: مفيش تداول في بياناتنا ومفيش نطاق سعري. مقيد مؤقتا في البورصة ولسه ماتداولش، والسعر الظاهر 6 جنيه هو القيمة الاسمية للسهم مش سعر تداول (آخر معلومة عندنا: 6 نوفمبر 2026).",
- "rung": null,
- "range": null,
- "profile": {
-  "isin": "EGS79031C018",
-  "market": "NOPL",
-  "sector": "Travel & Leisure",
-  "price_shown": "0",
-  "last_updated": "14/05/2026",
-  "source": "arabfinance.com/en/home/companyprofile/mitr (fetched 28 Nov 2026)"
- },
- "status_kind": "confirmed_temporary_listing",
- "status_source": "https://www.businesstodayegypt.com/Article/3/7482/EGX-approves-temporary-listing-of-4-new-state-owned-companies"
+  "code": "MITR",
+  "name_ar": "مصر للسياحة",
+  "status": "range",
+  "price": 6,
+  "basis": "P/E من مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 20.34 (سنة مالية 2025/2026 المنتهية 30 يونيه 2026: صافي ربح 426.4 مليون على 20.96 مليون سهم = 20.34 (من بيان الجمعية العمومية))",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 181.06,
+    "base": 278.71,
+    "high": 406.87
+  },
+  "width_pct": 124.72,
+  "width_definition": "high/low - 1",
+  "price_marker": "none",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "eps": {
+    "main": 20.3435,
+    "basis": "سنة مالية 2025/2026 المنتهية 30 يونيه 2026: صافي ربح 426.4 مليون على 20.96 مليون سهم = 20.34 (من بيان الجمعية العمومية)",
+    "shares": 20960000,
+    "shares_status": "رأس المال 125.765 مليون = 20.96 مليون سهم بقيمة اسمية 6 جنيه",
+    "attributable_status": "من بيان الجمعية العمومية"
+  },
+  "multiples": {
+    "low": 8.9,
+    "base": 13.7,
+    "high": 20.0,
+    "labels": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) — السهم قيد مؤقت من غير تداول ومفيش شركات مقارنة مؤكدة"
+  },
+  "peers": [],
+  "peer_stats": {
+    "n": 0,
+    "note": "قيد مؤقت من غير تداول — مفيش مقارنة سوقية مباشرة",
+    "quartile_method": "interpolated",
+    "quartile_note_ar": "الأرباع محسوبة بالاستيفاء الخطي عند الموضع p في (n ناقص 1) بين القيمتين المحيطتين، ووسيط العدد الزوجي = متوسط القيمتين في النص"
+  },
+  "headline_ar": "MITR: النطاق 181.06 إلى 406.87 جنيه على مضاعفات مجموعة التغطية مضروبة في ربح سهم 20.34 (سنة 2025/2026 المعلنة من الجمعية العامة)؛ لا يوجد سعر تداول لحد 26 نوفمبر — السعر المعروض 6 هو القيمة الاسمية وليس تداولًا",
+  "method_ar": "الطريقة: مكرر ربحية من مجموعة التغطية (8.9 / 13.7 / 20.0 مرة) على ربح سهم 20.34 جنيه.",
+  "lines_ar": [
+    "السعر المعروض 6 جنيه هو القيمة الاسمية (سعر مرجعي للقيد المؤقت) — السهم مش متداول فعليًا لحد 26 نوفمبر 2026.",
+    "إيراد السنة 2.3 مليار (زيادة 19%) وصافي الربح 426.4 مليون (زيادة 192% — قفزة كبيرة؛ تفاصيل البنود لم تُقرأ من القوائم).",
+    "القيد المؤقت اتعمل 14 مايو 2026 ومفيش تداول."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدًا: قيد مؤقت من غير تداول، والسعر المعروض قيمة اسمية، والنتائج من بيانات جمعية عمومية مش قوائم مفصلة.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "نتائج 2025/2026 (البورصة نيوز)",
+      "url": "https://alborsaanews.com/2002761",
+      "date": "2026-10-29"
+    },
+    {
+      "label": "القيد المؤقت (البلد)",
+      "url": "https://elbalad.news/6971393",
+      "date": "2026-05-14"
+    }
+  ],
+  "open_caveats": [
+    "قفزة الربح 192% محتاجة تفصيل من القوائم الكاملة"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26"
 }
