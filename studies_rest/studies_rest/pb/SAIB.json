@@ -1,25 +1,140 @@
 {
- "code": "SAIB",
- "name_ar": null,
- "app_batch": "B5",
- "as_of": "2026-11-26",
- "review_flags": [
-  "range is in USD, no currency conversion",
-  "USD line, no reliable USD peer group"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "USD",
- "price": 2.53,
- "method": "price_history_52w",
- "confidence": "low",
- "confidence_ar": "ثقة منخفضة: السهم متسعّر بالدولار ومفيش شركات مسعّرة بالدولار من نفس النشاط تتقارن بيها بشكل موثوق. ده أدنى وأعلى سعر في آخر 52 أسبوع بس، مش تقدير للسعر العادل.",
- "rung": 6,
- "method_ar": "مدى سعر تاريخي بس، مش تقدير للسعر العادل",
- "range": {
-  "low": 2.11,
-  "base": null,
-  "high": 3.03
- },
- "range_source": "TradingView scanner price_52_week_low/high, pulled 28 Nov 2026",
- "price_marker": "inside"
+  "code": "SAIB",
+  "name_ar": "بنك الشركة المصرفية العربية الدولية (saib)",
+  "status": "range",
+  "price": 2.53,
+  "basis": "P/B (bank). BVPS $11.92 = equity $394.5m (bank's own published 9M26 results summary, citymoney24 12 Nov 2026; USD is the statement figure - the release's EGP print of ~20.5bn converts at ~52) / 33.1025m shares (feed). Peers: canonical QA bank P/B table v3, all 8 banks (SAIB not in the table), interpolated quartiles. FX 54.8223 EGP/USD (open.er-api.com, 29 Nov).",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 10.9,
+    "base": 14.6,
+    "high": 17.85
+  },
+  "width_pct": 63.8,
+  "width_definition": "high/low - 1",
+  "price_marker": "below",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "reference_only": false,
+  "headline_ar": "السهم عند 2.53 دولار تحت أقل نطاق محسوب (10.90 دولار) بحوالي 76.8%.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.915 لـ 1.4975 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي لـ 8 بنوك من جدول المقارنة المعتمد، والأساس هو الوسيط 1.225) على القيمة الدفترية للسهم 11.92 دولار.",
+  "lines_ar": [
+    "المقارنة بـ 8 بنوك من جدول المقارنة المعتمد v3: فيصل الإسلامي 0.68، السعودي للاستثمار 0.92، تنمية الصادرات 0.90، كريدي أجريكول 1.18، قناة السويس 1.27، أبوظبي الإسلامي 1.45، التجاري الدولي 1.64، التعمير والإسكان 2.05. أرقام فيصل وتنمية الصادرات والتعمير والإسكان معلّمة غير مؤكدة، وقناة السويس مؤكدة على 1.27.",
+    "أرباح 9 شهور 2026 نزلت 57.7% لـ 10.43 مليون دولار (القوائم بالدولار). ربح آخر 12 شهر حوالي 15.4 مليون دولار (رقم مورد البيانات بالجنيه محوّل على 54.82، مش من القوائم الدولارية مباشرة)، يعني السعر حوالي 5.5 مرة الربح.",
+    "القيمة الدفترية للسهم 11.92 دولار (حقوق ملكية 394.5 مليون دولار في 30 سبتمبر 2026، من نتائج أعمال البنك المنشورة في 12 نوفمبر، على 33.1 مليون سهم). بالجنيه تعادل حوالي 21.6 مليار بسعر الصرف 54.8223 بتاريخ 29 نوفمبر، والسعر حوالي 0.21 من القيمة الدفترية.",
+    "الشريحة دي بالدولار وتداولها شبه معدوم (متوسط حوالي 8 أسهم في اليوم)، فالسعر ممكن يكون بعيد عن أي صفقة حقيقية."
+  ],
+  "confidence_ar": "ثقة ضعيفة: البنك قوائمه منشورة، بس الشريحة الدولارية بالكاد بتتداول والمقارنة ببنوك بتتداول بالجنيه.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "أرباح 9 شهور 2026 (عرب فاينانس)",
+      "url": "https://www.arabfinance.com/en/news/newdetails/saib-bank-financial-results-in-9-months-2026",
+      "date": "2026-11-16"
+    },
+    {
+      "label": "إفصاح نتائج 9 شهور 2026 (أرشيف الإفصاحات)",
+      "url": "https://foudalens.com/en/news/297837",
+      "date": "2026-11-15"
+    },
+    {
+      "label": "نتائج أعمال saib عن 9 شهور 2026: حقوق الملكية 394.5 مليون دولار (الإصدار كتبها حوالي 20.5 مليار جنيه بسعر تحويله) (سيتي موني)",
+      "url": "https://citymoney24.com/news/18709",
+      "date": "2026-11-12"
+    }
+  ],
+  "open_caveats": [
+    "عدد الأسهم 33.1025 مليون من مورد البيانات مش متأكد منه من نشرة",
+    "الإصدار الصحفي للبنك كتب حقوق الملكية حوالي 20.5 مليار جنيه بسعر تحويل داخلي حوالي 52؛ الرقم المعتمد هو الدولاري 394.5 مليون لأن القوائم بالدولار",
+    "تداول الشريحة دي شبه معدوم (متوسط حوالي 8 أسهم في اليوم)، فالسعر ممكن يكون بعيد عن أي صفقة حقيقية"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "eps": {
+    "main": 0.46,
+    "basis": "TTM profit ~$15.4m: NOT from the USD statements; it is the feed EGP figure (842.1m) converted at 54.82. The USD-statement figure is 9M26 $10.43m (Arab Finance). P/E ~5.5 on the converted TTM.",
+    "shares": 33102500,
+    "shares_status": "from feed, not confirmed from prospectus",
+    "attributable_status": "USD bank statements; minority not separated in source"
+  },
+  "multiples": {
+    "low": 0.915,
+    "base": 1.225,
+    "high": 1.4975,
+    "labels": "P/B x (canonical bank table v3, interpolated quartiles)"
+  },
+  "peers": [
+    {
+      "code": "FAIT",
+      "name": "بنك فيصل الإسلامي",
+      "pb": 0.68,
+      "date": "2026-11-29",
+      "source": "canonical QA bank P/B table v3 (unconfirmed, flagged)"
+    },
+    {
+      "code": "SAUD",
+      "name": "البنك السعودي للاستثمار",
+      "pb": 0.92,
+      "date": "2026-11-29",
+      "source": "canonical QA bank P/B table v3"
+    },
+    {
+      "code": "EXPA",
+      "name": "البنك المصري لتنمية الصادرات",
+      "pb": 0.9,
+      "date": "2026-11-29",
+      "source": "canonical QA bank P/B table v3 (unconfirmed, flagged)"
+    },
+    {
+      "code": "CIEB",
+      "name": "كريدي أجريكول مصر",
+      "pb": 1.18,
+      "date": "2026-11-29",
+      "source": "canonical QA bank P/B table v3"
+    },
+    {
+      "code": "CANA",
+      "name": "بنك قناة السويس",
+      "pb": 1.27,
+      "date": "2026-11-29",
+      "source": "canonical QA bank P/B table v3"
+    },
+    {
+      "code": "ADIB",
+      "name": "مصرف أبوظبي الإسلامي مصر",
+      "pb": 1.45,
+      "date": "2026-11-29",
+      "source": "canonical QA bank P/B table v3"
+    },
+    {
+      "code": "COMI",
+      "name": "البنك التجاري الدولي",
+      "pb": 1.64,
+      "date": "2026-11-29",
+      "source": "canonical QA bank P/B table v3"
+    },
+    {
+      "code": "HDBK",
+      "name": "بنك التعمير والإسكان",
+      "pb": 2.05,
+      "date": "2026-11-29",
+      "source": "canonical QA bank P/B table v3 (unconfirmed, flagged)"
+    }
+  ],
+  "peer_stats": {
+    "n": 8,
+    "q1": 0.915,
+    "median": 1.225,
+    "q3": 1.4975,
+    "interpolation": "linear at position p*(n-1)",
+    "note": "canonical bank P/B table v3; CANA 1.27, EXPA 0.90, FAIT 0.68 from cards (EXPA/FAIT share counts unconfirmed/inferred); HDBK 2.05 aggregated unconfirmed; NBKE not in table"
+  },
+  "below_range_pct": -76.8
 }
