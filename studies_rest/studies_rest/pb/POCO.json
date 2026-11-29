@@ -1,22 +1,56 @@
 {
  "code": "POCO",
- "name_ar": null,
- "app_batch": "B5",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no book value and no positive P/E",
-  "feed 52-week low = high = last price: no trading range",
-  "no Arab Finance profile, no stockanalysis page, no Yahoo ticker found",
-  "stockanalysis.com: last close 20 Feb 2025, no volume (52w 0.82 to 5.00 then)",
-  "status from stock_status.json scan_zero_volume_no_history (listed_no_recent_trades)"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
+ "name_ar": "بورسعيد للحاويات والبضائع",
+ "status": "range",
  "price": 5,
- "method": "none",
- "confidence": "none",
- "confidence_ar": "ثقة منعدمة: مفيش تداول في بياناتنا ومفيش نطاق سعري. السعر الظاهر 5 جنيه رقم مدوّر مش سعر تداول. مدرج في البورصة حسب FoudaLens، بس مفيش حجم تداول في بيانات السوق، وآخر إقفال في stockanalysis كان يوم 20 فبراير 2025.",
- "rung": null,
- "range": null,
- "status_kind": "listed_no_recent_trades"
+ "basis": "own price history while it traded: 0.82-5.00 (52-week window as of Feb 2025), no trades since",
+ "review_status": "PASS (market reviewer 03:17)",
+ "range": {
+  "low": 0.82,
+  "base": 2.91,
+  "high": 5.0
+ },
+ "width_pct": 509.8,
+ "width_definition": "high/low - 1",
+ "price_marker": "inside",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "headline_ar": "آخر صفقة حقيقية معروفة على السهم كانت على 5.00 في 20 فبراير 2025، وقبلها بسنة كان نازل لحد 0.82. مفيش تداول من ساعتها.",
+ "method_ar": "الطريقة: مدى السعر الحقيقي لما كان السهم بيتداول (من 0.82 لـ 5.00 في آخر 52 أسبوع تداول، وده كان في فبراير 2025)، لأن مفيش قوائم منشورة نوصلها ولا صفقات من ساعتها. ده مدى تاريخي قديم مش تقييم حالي.",
+ "lines_ar": [
+  "شركة بورسعيد للحاويات والبضائع: شغل موانئ وتداول حاويات، اتأسست 1984، عدد الأسهم 200 مليون حسب stockanalysis.",
+  "آخر إغلاق حقيقي موثق 5.00 في 20 فبراير 2025 من غير حجم، ومدى 52 أسبوع وقتها كان من 0.82 لـ 5.00.",
+  "الرقم 5.00 الظاهر في مورد البيانات حاليًا هو نفس آخر سعر قديم، مش صفقة جديدة.",
+  "الناقص بالظبط: قوائم مالية حديثة، سبب توقف التداول، وأي صفقات بعد فبراير 2025."
+ ],
+ "confidence_ar": "ثقة ضعيفة جدًا لضعيفة: آخر سعر حقيقي عمره أكتر من 9 شهور ومفيش أي بيانات مالية حديثة. المدى التاريخي هو أقصى مرجع أمين موجود.",
+ "confidence_level": "very_weak_to_weak",
+ "sources": [
+  {
+   "label": "ملف الشركة وآخر تداول موثق (stockanalysis)",
+   "url": "https://stockanalysis.com/quote/egx/POCO/",
+   "date": "2026-11-29"
+  },
+  {
+   "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "سبب توقف التداول مش معروف من مصدر منشور",
+  "عدد الأسهم 200 مليون من stockanalysis مش من نشرة"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26",
+ "multiples": {
+  "low": null,
+  "base": null,
+  "high": null,
+  "labels": "no multiple: historical trade band (Feb 2025)"
+ },
+ "below_range_pct": null
 }
