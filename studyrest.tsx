@@ -32,7 +32,7 @@ export function StudyFin({ st }: { st: any }) {
       {r.risk ? <div className="gd-it no"><div className="gd-h"><span>المخاطر</span></div><p>{r.risk}</p></div> : null}
       {r.change ? <div className="gd-it mid"><div className="gd-h"><span>تابع إيه</span></div><p>{r.change}</p></div> : null}
       {r.method ? <div className="gd-it mid"><div className="gd-h"><span>طريقة القراءة</span></div><p>{r.method}</p></div> : null}
-      {r.missing ? <div className="gd-it no"><div className="gd-h"><span>غير متوفر</span></div><p>{r.missing}</p></div> : null}
+      {r.missing ? <div className="gd-it no"><div className="gd-h"><span>لسه مش موجود</span></div><p>{r.missing}</p></div> : null}
       {r.note ? <p className="gd-foot">{r.note}</p> : null}
       {st.caveats ? <p className="gd-foot">تنبيه: {st.caveats}</p> : null}
       {r.pages ? <p className="gd-foot">{r.pages}</p> : null}
@@ -58,7 +58,7 @@ export function StudyFair({ st }: { st: any }) {
       {Object.keys(fo).map(k => <p className="gd-foot" key={k}>{factLabel(k)}: <bdi dir="ltr">{typeof fo[k] === 'number' ? num(fo[k]) : String(fo[k])}</bdi></p>)}
     </details></div>;
   return <div className="st">
-    <p className="gd-sum">غير متوفر<small>{fv.reason || ''}{fv.label ? ' · ' + fv.label : ''}</small></p>
+    <p className="gd-sum">لسه مش موجود<small>{fv.reason || ''}{fv.label ? ' · ' + fv.label : ''}</small></p>
     {Object.keys(fo).length ? <details className="gd-det"><summary>أرقام الأساس (من غير نطاق)</summary>
       {Object.keys(fo).map(k => <div className="gd-it" key={k}><div className="gd-h"><span>{factLabel(k)}</span><b dir="ltr">{typeof fo[k] === 'number' ? num(fo[k]) : ''}</b></div>{typeof fo[k] === 'number' ? null : <p>{String(fo[k])}</p>}</div>)}
     </details> : null}
