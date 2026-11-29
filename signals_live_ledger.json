@@ -1,12 +1,13 @@
 {
  "version": 1,
  "launched_at": "2026-11-26",
- "updated_at": "2026-11-26T14:45:00+02:00",
+ "updated_at": "2026-11-29T21:43:45+02:00",
  "rules": {
   "entry": "one entry per stock per signal event, first fire only (edge): breakout60 = first close above the highest close of the prior 60 sessions after a close still below it; volspike = first day volume >= 3x the 20-day average on an up day after a non-spike day; rsi30 = RSI14 crossing below 30 (direction down, falling-knife label)",
   "locked_combo": "breakout60 + volspike same day + avg daily traded value >= 1m EGP over 20 sessions",
-  "outcome": "checked at each close for up to 20 sessions after fire: worked = +5% from fire close touched before -5% (for rsi30: -5% before +5%); failed = the other side first, or no 5% move in 20 sessions; pending = window still open",
-  "counters": "discovered = distinct STOCKS with at least one ledger entry since launch (not backtest); worked/failed = resolved entries; pending = entries still inside the 20-session window"
+  "outcome": "checked at each close for up to 20 sessions after the fire, on the CLOSE only: worked = a close at or above +5% from the fire close before a close at or below -5% (for rsi30: -5% before +5%); failed = the other side first, or no close at either level in 20 sessions; pending = window still open. Wording fixed on 2026-11-29 (close-based, unrounded fire close); no entry had been resolved before that date.",
+  "counters": "discovered = distinct STOCKS with at least one ledger entry since launch (not backtest); worked/failed = resolved entries; pending = entries still inside the 20-session window",
+  "guards": "بيتخطى السهم لليوم لو: الشمعة مش صالحة، أو حركة فوق 12% بتتخطى لليوم، أو أقل من 62 جلسة رسمية. الدفتر بيتقدم لجلسة بس لما 90% على الأقل من الأسهم اللي كان ليها شمعة في الجلسة اللي قبلها ليها شمعة فيها."
  },
  "counters": {
   "discovered_stocks": 2,
@@ -76,5 +77,7 @@
    "resolved_at": null,
    "resolved_price": null
   }
- ]
+ ],
+ "official_through": "2026-11-26",
+ "processed_through": "2026-11-26"
 }
