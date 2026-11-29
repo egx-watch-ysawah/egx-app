@@ -1,72 +1,113 @@
 {
- "code": "RUBX",
- "name_ar": null,
- "tier": 2,
- "confidence_ar": "ثقة منخفضة جدا: P/B بس، 6 شركات من قطاع أوسع مش نفس النشاط، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 12.16,
- "price_date": "2026-11-26",
- "own_bvps": 3.9162,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 3.11,
- "peer_level": "sector",
- "peer_group_feed_label": "Consumer Durables",
- "n_peers": 6,
- "peers": [
-  {
-   "code": "ORWE",
-   "name_ar": "النساجون الشرقيون",
-   "pb": 0.7965689121723032,
-   "price": 24
+  "code": "RUBX",
+  "name_ar": "روبكس العالمية لتصنيع البلاستيك والأكريلك",
+  "tier": 2,
+  "status": "range",
+  "as_of": "2026-11-26",
+  "price": 12.16,
+  "price_date": "2026-11-26",
+  "basis": "مكرر القيمة الدفترية من 0.3689 لـ 3.6604 على القيمة الدفترية 3.9162 جنيه للسهم",
+  "range": {
+    "low": 1.44,
+    "base": 3.83,
+    "high": 14.33
   },
-  {
-   "code": "RREI",
-   "name_ar": null,
-   "pb": 1.4711882718709952,
-   "price": 2.56
+  "width_pct": 895.1,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_flag": false,
+  "below_range_pct": null,
+  "headline_ar": "السعر 12.16 جوه النطاق التقريبي (1.44 إلى 14.33).",
+  "multiples": {
+    "low": 0.3689,
+    "base": 0.9781,
+    "high": 3.6604,
+    "labels": "مكرر القيمة الدفترية من 0.3689 (أقل رقم) لـ 3.6604 (أعلى رقم) في 3 شركات، والوسيط 0.9781 هو الرقم الأوسط في النطاق"
   },
-  {
-   "code": "ORHD",
-   "name_ar": "اوراسكوم للتنمية مصر",
-   "pb": 2.0072260136491367,
-   "price": 10.45
+  "peers": [
+    {
+      "code": "EPPK",
+      "name": "EPPK",
+      "value": 0.9781,
+      "pb": 0.9781,
+      "date": "2026-11-26",
+      "source": "TradingView market data"
+    },
+    {
+      "code": "MEGM",
+      "name": "MEGM",
+      "value": 0.3689,
+      "pb": 0.3689,
+      "date": "2026-11-26",
+      "source": "TradingView market data"
+    },
+    {
+      "code": "MEPA",
+      "name": "العبوات الطبية",
+      "value": 3.6604,
+      "pb": 3.6604,
+      "date": "2026-11-26",
+      "source": "TradingView market data"
+    }
+  ],
+  "peer_stats": {
+    "n": 3,
+    "mode": "min_max",
+    "quartiles": "interpolated (linear, position p x (n-1)); even-n median is the average of the two middle values",
+    "quartiles_ar": "أقل رقم ووسيط وأعلى رقم في 3 شركات، والوسيط هو الرقم الأوسط، والاستكمال مش مستخدم",
+    "q1": null,
+    "median": 0.9781,
+    "q3": null
   },
-  {
-   "code": "HELI",
-   "name_ar": "مصر الجديدة للإسكان",
-   "pb": 2.4133030457416695,
-   "price": 6.3
-  },
-  {
-   "code": "GIHD",
-   "name_ar": null,
-   "pb": 4.082965866405357,
-   "price": 46
-  },
-  {
-   "code": "IDRE",
-   "name_ar": "الاسماعيلية الجديدة للتطوير",
-   "pb": 9.340664654905604,
-   "price": 38.63
-  }
- ],
- "multiples": {
-  "low": 1.605,
-  "median": 2.21,
-  "high": 3.666,
-  "min": 0.7965689121723032,
-  "max": 9.340664654905604
- },
- "range": {
-  "low": 6.286,
-  "base": 8.656,
-  "high": 14.355
- },
- "price_marker": "inside",
- "review_flags": [],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B5"
+  "method_ar": "الطريقة: مكرر القيمة الدفترية من 0.3689 (أقل رقم) لـ 3.6604 (أعلى رقم) في 3 شركات تعبئة وتغليف، والوسيط 0.9781 هو الرقم الأوسط في النطاق، على القيمة الدفترية للسهم 3.9162 جنيه. الشركة خسرانة فمكرر الربح مش مقياس. استبعدنا شركة تعبئة رابعة مكررها 17.0074 مرة لأن حقوقها 3.3703 جنيه للسهم.",
+  "confidence_ar": "ثقة ضعيفة جدا: مفيش شركة بلاستيك في البورصة فالمقارنة بأقرب نشاط (تعبئة وتغليف)، والشركة خسرانة، والقيمة الدفترية من غير تاريخ، والمدى واسع جدا.",
+  "confidence_level": "very_weak_to_weak",
+  "bvps": 3.9162,
+  "own_bvps": 3.9162,
+  "own_bvps_source": "market data price_book_fq (implied)",
+  "own_bvps_date": "آخر ربع في بيانات السوق، تاريخه مش معروف",
+  "own_pb_at_price": 3.11,
+  "peer_level": "industry_small",
+  "peer_group_feed_label": "Containers/Packaging",
+  "n_peers": 3,
+  "lines_ar": [
+    "النشاط: تصنيع البلاستيك والأكريلك. مفيش شركة بلاستيك في البورصة، فالمقارنة بأقرب نشاط: 3 شركات تعبئة وتغليف.",
+    "9 شهور 2026: خسارة 10.78 مليون جنيه مقابل ربح 4.03 مليون، والربع التالت لوحده خسارة 3.95 مليون، والشركة رجعت السبب للمصروفات التمويلية وفروق الدولار.",
+    "القيمة الدفترية للسهم 3.9162 جنيه (آخر ربع في بيانات السوق، تاريخه مش معروف)، والسعر 12.16 يعني حوالي 3.11 مرة الدفترية.",
+    "المقارنة بـ 3 شركات تعبئة وتغليف: من 0.3689 مرة (أقل رقم) لـ 3.6604 مرة (أعلى رقم)، والوسيط 0.9781 مرة.",
+    "المدى واسع جدا (895.1%) لأن الأرقام من 0.37 لـ 3.66 مرة، والسعر جوه النطاق بس فوق الوسيط.",
+    "الرقم الأوسط في المقارنة (0.9781 مرة، وهو الرقم الأوسط في 3 شركات) على القيمة الدفترية 3.9162 جنيه بيدي 3.83 جنيه للسهم."
+  ],
+  "sources": [
+    {
+      "label": "نتائج 9 شهور 2026 (روبكس، اليوم السابع)",
+      "url": "https://www.youm7.com/story/2026/11/22/7628008",
+      "date": "2026-11-22"
+    },
+    {
+      "label": "إفصاح خسارة 9 شهور 2026 (روبكس، FoudaLens)",
+      "url": "https://foudalens.com/ar/news/347403",
+      "date": "2026-11-15"
+    },
+    {
+      "label": "حقوق الملكية 240.93 مليون (stockanalysis)",
+      "url": "https://stockanalysis.com/quote/egx/RUBX/statistics/",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "سعر الإقفال 26 نوفمبر 2026 (مصدر واحد)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "مفيش شركة بلاستيك في البورصة، فالمقارنة بأقرب نشاط (تعبئة وتغليف) مش نفس النشاط",
+    "الشركة خسرانة 10.78 مليون جنيه في 9 شهور 2026",
+    "القيمة الدفترية من آخر ربع في بيانات السوق من غير تاريخ معلن",
+    "المدى واسع جدا (895.1%)"
+  ],
+  "review_status": "PASS (market reviewer 07:21)",
+  "app_batch": "B5"
 }
