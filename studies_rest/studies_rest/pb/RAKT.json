@@ -1,24 +1,52 @@
 {
- "code": "RAKT",
- "name_ar": null,
- "app_batch": "B5",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no book value and no positive P/E"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
- "price": 22.47,
- "method": "price_history_52w",
- "confidence": "low",
- "confidence_ar": "ثقة منخفضة: مفيش قيمة دفترية ولا ربحية موجبة من أي مصدر. ده أدنى وأعلى سعر في آخر 52 أسبوع بس، مش تقدير للسعر العادل.",
- "rung": 6,
- "method_ar": "مدى سعر تاريخي بس، مش تقدير للسعر العادل",
- "range": {
-  "low": 19.2,
-  "base": null,
-  "high": 26.45
- },
- "range_source": "TradingView scanner price_52_week_low/high, pulled 28 Nov 2026",
- "price_marker": "inside"
+  "code": "RAKT",
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "status": "recorded_point",
+  "tier": 3,
+  "review_status": "PASS (market reviewer 03:17)",
+  "name_ar": "العامة لصناعة الورق - راكتا",
+  "price": 22.47,
+  "currency": "EGP",
+  "basis": "نقطة مسجلة بس: الشركة تحت التصفية من 21 مارس 2024. آخر إفصاح هو تقرير المصفي عن النصف الأول 2026 ولا يحتوي ميزانية ولا عدد أسهم، فمفيش مضاعفات ولا نطاق تقديري.",
+  "range": null,
+  "width_pct": null,
+  "width_definition": "high/low - 1",
+  "price_marker": null,
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_pct": null,
+  "headline_ar": "راكتا تحت التصفية من 21 مارس 2024 وخسرانة؛ الكارت نقطة مسجلة من غير نطاق تقديري.",
+  "method_ar": "الطريقة: نقطة مسجلة من غير مضاعفات: الشركة تحت التصفية من 21 مارس 2024 وخسرانة، فمفيش أساس ربحية ولا قيمة دفترية (حقوق الملكية وعدد الأسهم مش موجودين في إفصاح المصفي).",
+  "lines_ar": [
+    "إيرادات التصفية في النصف الأول 2026: 23.7 مليون (منها بيع أصول 13.6 مليون)، ومصروفات 79.1 مليون (منها فوائد 68.1 مليون)، وصافي خسارة 55.4 مليون (تقرير المصفي).",
+    "خسارة سنة 2025 كاملة: 185.9 مليون، والفوائد المتراكمة منذ بداية التصفية حوالي 370.5 مليون.",
+    "الأرض 186 فدان، فاضل منها حوالي 102.9 فدان.",
+    "إفصاح المصفي مفيهوش ميزانية ولا عدد أسهم: حقوق الملكية وعدد الأسهم ناقصين."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: شركة تحت التصفية، والأرقام من تقرير المصفي من غير ميزانية.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "تقرير المصفي عن النصف الأول 2026 (إفصاح 17 سبتمبر 2026)",
+      "url": "https://foudalens.com/disclosures/RAKT.CA/financial_statement/2026-09-17_294839_1.pdf",
+      "date": "2026-09-17"
+    },
+    {
+      "label": "السعر (مسح TradingView المجاني)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "حقوق الملكية غير معروفة (ناقصة من إفصاح المصفي)",
+    "عدد الأسهم غير معروف (ناقص من إفصاح المصفي)",
+    "السعر المعروض لسهم شركة تحت التصفية"
+  ],
+  "peer_stats": {
+    "quartile_method": "interpolated",
+    "basis": "none: liquidation recorded point"
+  },
+  "under_liquidation": true,
+  "liquidation_since": "2024-03-21"
 }
