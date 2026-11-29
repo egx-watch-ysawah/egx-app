@@ -1,72 +1,110 @@
 {
- "code": "AREH",
- "name_ar": null,
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 6 شركات من نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 1.01,
- "price_date": "2026-11-26",
- "own_bvps": 0.3,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 3.37,
- "peer_level": "industry",
- "peer_group_feed_label": "Engineering & Construction",
- "n_peers": 6,
- "peers": [
-  {
-   "code": "GGCC",
-   "name_ar": null,
-   "pb": 1.202018088395992,
-   "price": 0.517
+  "code": "AREH",
+  "name_ar": "المجموعة المصرية العقارية",
+  "tier": 1,
+  "status": "range",
+  "as_of": "2026-11-26",
+  "price": 1.01,
+  "price_date": "2026-11-26",
+  "basis": "P/B (peers)",
+  "review_status": "PASS (market reviewer 07:20)",
+  "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; peers and feed BVPS as stated",
+  "range": {
+    "low": 0.54,
+    "base": 0.92,
+    "high": 1.17
   },
-  {
-   "code": "ORAS",
-   "name_ar": "اوراسكوم كونستراكشون ليميتد",
-   "pb": 1.5240366690127418,
-   "price": 790
+  "width_definition": "high/low - 1",
+  "width_pct": 116.7,
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_pct": null,
+  "multiples": {
+    "low": 1.787,
+    "median": 3.037,
+    "high": 3.856
   },
-  {
-   "code": "IEEC",
-   "name_ar": "المشروعات الصناعية والهندسية",
-   "pb": 2.5746192893401014,
-   "price": 0.634
+  "peers": [
+    {
+      "code": "GGCC",
+      "name": "الجيزة العامة للمقاولات والاستثمار العقاري",
+      "pb": 1.202,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "ORAS",
+      "name": "أوراسكوم كونستراكشون",
+      "pb": 1.524,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "IEEC",
+      "name": "المشروعات الصناعية والهندسية",
+      "pb": 2.575,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "FNAR",
+      "name": "الفنار للمقاولات العمومية والإنشاءات والتجارة والاستيراد والتصدير",
+      "pb": 3.5,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "NCCW",
+      "name": "النصر للأعمال المدنية",
+      "pb": 3.974,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "CRST",
+      "name": "كرستمارك للمقاولات والتطوير العقاري",
+      "pb": 5.599,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    }
+  ],
+  "n_peers": 6,
+  "peer_stats": {
+    "n": 6,
+    "q1": 1.787,
+    "median": 3.037,
+    "q3": 3.856,
+    "interpolation": "linear at position p*(n-1)",
+    "note": "6 شركات مقاولات في تصنيف الإنشاءات في بيانات السوق من غير السهم؛ مكرراتها من نفس المصدر",
+    "group": "Engineering & Construction"
   },
-  {
-   "code": "FNAR",
-   "name_ar": null,
-   "pb": 3.4997912468913945,
-   "price": 9.64
-  },
-  {
-   "code": "NCCW",
-   "name_ar": "النصر للأعمال المدنية",
-   "pb": 3.9740800811726995,
-   "price": 5.17
-  },
-  {
-   "code": "CRST",
-   "name_ar": null,
-   "pb": 5.5994199162101195,
-   "price": 1.39
-  }
- ],
- "multiples": {
-  "low": 1.787,
-  "median": 3.037,
-  "high": 3.856,
-  "min": 1.202018088395992,
-  "max": 5.5994199162101195
- },
- "range": {
-  "low": 0.536,
-  "base": 0.911,
-  "high": 1.157
- },
- "price_marker": "inside",
- "review_flags": [],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B4"
+  "own_bvps": 0.3045,
+  "own_bvps_date": "2026-09-30",
+  "own_bvps_source": "قوائم مستقلة 30 سبتمبر 2026: حقوق ملكية 121.8 مليون على 400,000,000 سهم",
+  "own_pb_at_price": 3.32,
+  "peer_group_feed_label": "Engineering & Construction",
+  "peer_level": "industry group",
+  "headline_ar": "السهم عند 1.01 جوه النطاق المحسوب (0.54 لـ 1.17) وأعلى من الوسيط بحوالي 9.8%.",
+  "method_ar": "الطريقة: مكرر القيمة الدفترية لـ 6 شركات مقاولات في نفس مجموعة النشاط من غير السهم، من 1.787 لـ 3.856 مرة والوسيط 3.037، على القيمة الدفترية للسهم 0.3045 جنيه (قوائم 30 سبتمبر 2026). النطاق بالجنيه من 0.54 لـ 1.17 والوسيط 0.92.",
+  "lines_ar": [
+    "صافي الربح 9 شهور 2026: 2.98 مليون جنيه مقابل 1.70 مليون في نفس الفترة من 2025، والإيراد 11.2 مليون بزيادة 21% (قوائم مستقلة حتى 30 سبتمبر 2026، فحص محدود باستنتاج متحفظ). سنة 2025 كلها كانت خسارة 39.4 مليون.",
+    "القيمة الدفترية للسهم 0.3045 جنيه (حقوق ملكية 121.8 مليون على 400 مليون سهم)، والسعر عليها حوالي 3.32 مرة.",
+    "ربح السهم المطبوع 9 شهور 0.00744 جنيه، وربح السنة المحسوب عندنا حوالي 0.01 جنيه، يعني مكرر الربحية فوق 100 مرة وده مش رقم يتقارن بيه.",
+    "المقارنة بمجموعة المقاولات في بيانات السوق من غير السهم، 6 شركات: جيزة العامة للمقاولات 1.20، أوراسكوم للإنشاء 1.52، المشروعات الصناعية والهندسية 2.57، الفنار للمقاولات 3.50، النصر للأعمال المدنية 3.97، كريست مارك 5.60 مرة.",
+    "النطاق = 1.787 لـ 3.856 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي) على 0.3045 جنيه."
+  ],
+  "confidence_ar": "ثقة متوسطة: القوائم مقروءة، لكن أرباح الشركة صغيرة جدا والقيمة الدفترية هي اللي شايلة التقييم، والمجموعة فيها شركات بتتداول على أرقام دفترية عالية.",
+  "confidence_level": "medium",
+  "sources": [
+    {
+      "label": "إفصاح الشركة، القوائم المستقلة 30 سبتمبر 2026",
+      "url": "https://foudalens.com/disclosures/AREH.CA/financial_statement/2026-11-15_297630_2.pdf",
+      "date": "2026-11-15"
+    }
+  ],
+  "open_caveats": [
+    "مكرر دفترية الشركات في المجموعة من بيانات السوق مش من قوائمها",
+    "الأرباح صغيرة جدا فالتقييم واقف على القيمة الدفترية"
+  ]
 }
