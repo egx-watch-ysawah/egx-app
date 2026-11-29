@@ -32,6 +32,8 @@ PACE_S = 0.75          # delay between symbols
 BACKOFF_S = (2, 8, 20) # sleep before each retry; attempts = 1 + len(BACKOFF_S)
 RUN_RETRY_AFTER_S = 180
 RUN_RETRY_MIN_FAILS = 3  # whole-run retry only if more than this many symbols failed
+USE_TV_HISTORY = False  # TradingView chart history is off (no history requests). tv_rows() is never called while this is False
+USE_YAHOO = False       # Yahoo is not approved: off. yahoo_rows() is never called while this is False
 YAHOO_HOSTS = ('query1.finance.yahoo.com', 'query2.finance.yahoo.com')
 YAHOO = 'https://%s/v8/finance/chart/%s.CA?range=5y&interval=1d'
 MANUAL_REVIEW_MIN = 15    # a day with MORE than this many Yahoo/TradingView disagreeing symbols is flagged in the log
@@ -203,6 +205,21 @@ def tv_rows(sym, n_bars):
         raise ValueError('tv dates not unique/ascending')
     return rows
 
+def starta_gate(path, hours=6):
+    """Reason string when idx/source_status.json says Starta is blocked and checked_at is under `hours` old, else None.
+    A missing or unreadable file means no gate. Reads a local file only, makes no request."""
+    try:
+        st = json.load(open(path))
+        if st.get('status') != 'blocked':
+            return None
+        ts = datetime.fromisoformat(st['checked_at'])
+        age = (datetime.now(ZoneInfo('Africa/Cairo')) - ts).total_seconds() / 3600
+        if 0 <= age < hours:
+            return 'source_status.json: blocked at %s (%.1f h ago): %s' % (st['checked_at'], age, st.get('reason'))
+    except Exception:
+        pass
+    return None
+
 def tol(c):
     return max(0.0015, 0.001 * c)
 
@@ -214,6 +231,8 @@ def fallback(sym, cached):
     nothing after it is added, so no permanent gap) and the symbol stays failed. Jump checks: first new row > 11% from the
     last cached close fails the symbol (split/bonus mismatch); later rows > 12% from the previous close stop the walk.
     Today's row: only from 15:00 Cairo and only when both sources have it."""
+    if not USE_YAHOO and not USE_TV_HISTORY:
+        raise RuntimeError('fallback off: Yahoo not approved, TradingView history not allowed; cache stays at its last good session')
     info = {'added': [], 'dropped': [], 'stopped': False, 'failed': None}
     last = max(x['date'] for x in cached) if cached else ''
     now = datetime.now(ZoneInfo('Africa/Cairo'))
@@ -222,14 +241,16 @@ def fallback(sym, cached):
     n_tv = min(1300, max(60, int(gap_sessions * 1.2) + 15)) if cached else 1300
     y = t = None
     errs = []
-    try: y = {r['date']: r for r in yahoo_rows(sym)}
-    except Exception as e: errs.append('yahoo: %s' % e)
-    try:
+    if USE_YAHOO:
+        try: y = {r['date']: r for r in yahoo_rows(sym)}
+        except Exception as e: errs.append('yahoo: %s' % e)
+    if USE_TV_HISTORY:
+      try:
         t = {r['date']: r for r in tv_rows(sym, n_tv)}
         if cached and (not t or min(t) > last):
             errs.append('tv: %d bars do not reach back to cached last date %s' % (n_tv, last))
             t = None
-    except Exception as e: errs.append('tv: %s' % e)
+      except Exception as e: errs.append('tv: %s' % e)
     if y is None and t is None:
         raise RuntimeError('; '.join(errs))
     if not cached:
@@ -290,6 +311,7 @@ def fallback(sym, cached):
     return cached + new, info
 
 def fetch(sym):
+    # one request per symbol; 429 or 403 = blocked: no retry, no backoff, Starta is not called again in this run
     if S['down']:
         raise RuntimeError('starta skipped (fail-fast)')
     last = None
@@ -304,13 +326,14 @@ def fetch(sym):
             S['streak'] = 0
             S['ok'] += 1
             return raw
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 403):
+                S['down'] = True
+                print('Starta HTTP %d: blocked, no retry, Starta is skipped for the rest of this run' % e.code, flush=True)
+                raise
+            last = e
         except Exception as e:
             last = e
-    if isinstance(last, urllib.error.HTTPError) and last.code == 429 and S['ok'] == 0:
-        S['streak'] += 1
-        if S['streak'] >= FAILFAST_429:
-            S['down'] = True
-            print('Starta 429 on the first %d symbols: skipping Starta for the rest of this run' % S['streak'], flush=True)
     raise last
 
 def save(out_dir, H, meta):
@@ -373,8 +396,12 @@ except Exception:
 todo = [s for s in syms() if not (s in H and meta.get(s) == today)]
 print('%d symbols to fetch, %d skipped (fresh today)' % (len(todo), len(syms()) - len(todo)), flush=True)
 
+_gate = starta_gate(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'idx', 'source_status.json'))
+if _gate:
+    S['down'] = True
+    print('Starta skipped for this run, no request made: ' + _gate, flush=True)
 failed = pass_symbols(todo, H, meta, today, out_dir)
-if len(failed) > RUN_RETRY_MIN_FAILS:
+if len(failed) > RUN_RETRY_MIN_FAILS and not S['down']:
     print('%d symbols failed; cooling down %ds before one whole-run retry' % (len(failed), RUN_RETRY_AFTER_S), flush=True)
     time.sleep(RUN_RETRY_AFTER_S)
     failed = pass_symbols(failed, H, meta, today, out_dir)
