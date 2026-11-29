@@ -1,56 +1,140 @@
 {
  "code": "KORA",
- "name_ar": null,
- "tier": 3,
- "confidence_ar": "ثقة ضعيفة جدا: P/B بس، 3 شركات بس، النطاق من أقل رقم لأعلى رقم بينهم، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "name_ar": "قرة لمشروعات الطاقة والاستثمار",
+ "status": "no_range",
  "price": 1.88,
- "price_date": "2026-11-26",
- "own_bvps": 0.74,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 2.54,
- "peer_level": "sector_small",
- "peer_group_feed_label": "Utilities",
- "n_peers": 3,
+ "basis": "none (no reliable range)",
+ "review_status": "PASS v3 (KORA, no-range card)",
+ "range": null,
+ "width_pct": null,
+ "width_definition": "high/low - 1",
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": "مفيش نطاق لسهم قرة. شركات المقارنة قليلة ومتباعدة: المكررات من 5.9 لـ 35 مرة، فمفيش رقم موثوق نبني عليه نطاق.",
+ "reference_only": {
+  "eps_ttm": 0.1076,
+  "pe": 17.5,
+  "line_ar": "للمرجع بس: ربح السهم لآخر 12 شهر 0.108 بعد أسهم الزيادة، والسعر 1.88 يعادل حوالي 17.5 مرة."
+ },
+ "pending_action": {
+  "type": "capital_increase_rights_issue",
+  "ex_date": null,
+  "show_until": null,
+  "note_ar": "زيادة رأس المال اتغطت بالكامل 22 نوفمبر 2026 وقيد الأسهم الجديدة لسه معلنش؛ الحسابات على 4.275 مليار سهم بعد الزيادة"
+ },
+ "eps": {
+  "main": 0.1076,
+  "basis": "TTM = FY2025 (554m, company-stated via IPO communications, غير مؤكد إذا كان مجمعًا) minus 9M 2025 standalone (366.44m) plus 9M 2026 standalone (272.44m) = ~460m, over 4,275,000,000 post-increase shares; P/E 17.5. Basis-mix sensitivity: consolidated-basis TTM ~476m, EPS 0.111, P/E 16.9",
+  "shares": 4275000000,
+  "shares_status": "pre-increase 2,250m shares (capital 450m, par 0.20); rights issue of 2,025m shares at 0.205 fully subscribed 22 Nov 2026; new-share listing unconfirmed as of 28 Nov 2026; stock ex-rights since 14 Oct 2026",
+  "attributable_status": "standalone used; consolidated approx equal (H1 2026: 139.11m consolidated vs 139.01m standalone); FY2025 attributable split unconfirmed"
+ },
  "peers": [
   {
-   "code": "EGAS",
-   "name_ar": null,
-   "pb": 1.3912942827585708,
-   "price": 48.08
+   "name": "أوراسكوم كونستراكشن (مصر): مقاولات",
+   "pe": 5.9,
+   "date": "2026-11-26",
+   "source": "بيانات السوق (feed, TradingView scan)"
   },
   {
-   "code": "TAQA",
-   "name_ar": "طاقة عربية",
-   "pb": 4.130196016043517,
-   "price": 13.5
+   "name": "جيزة للمقاولات (مصر)",
+   "pe": 9.52,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
   },
   {
-   "code": "EGTS",
-   "name_ar": "المصرية للمنتجعات السياحية",
-   "pb": 25.04808810162971,
-   "price": 11.85
+   "name": "السويدي اليكتريك (مصر): بنية طاقة",
+   "pe": 15.22,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
+  },
+  {
+   "name": "الصعيد للمقاولات (مصر)",
+   "pe": 35,
+   "date": "2026-11-26",
+   "source": "our UEGC card (TTM depressed)"
   }
  ],
- "multiples": {
-  "low": 1.391,
-  "median": 4.13,
-  "high": 25.048,
-  "min": 1.3912942827585708,
-  "max": 25.04808810162971
+ "peer_stats": {
+  "n": 4,
+  "median": null,
+  "q3": null,
+  "note": "مكررات متباعدة من 5.9 لـ 35 مرة على 4 شركات (الصعيد أرباحها منخفضة في آخر 12 شهر، وجيزة مصدراها مختلفان) — مقارنة أبعد، فلا نطاق."
  },
- "range": {
-  "low": 1.03,
-  "base": 3.056,
-  "high": 18.536
- },
- "price_marker": "inside",
- "review_flags": [
-  "peer P/B spread very wide (min 1.39, max 25.05, median 4.13)"
+ "headline_ar": "مفيش نطاق لسهم قرة. آخر سعر 1.88.",
+ "method_ar": "الطريقة: مفيش. شركات المقارنة قليلة ومتباعدة فمكرراتها مش مقياس.",
+ "lines_ar": [
+  "للمرجع بس: ربح السهم لآخر 12 شهر 0.108 بعد أسهم الزيادة، والسعر 1.88 يعادل حوالي 17.5 مرة.",
+  "مكررات الشركات الشبيهة متباعدة جدًا: أوراسكوم 5.9 مرة، جيزة للمقاولات 9.5 مرة، السويدي 15.2 مرة، والصعيد للمقاولات حوالي 35 مرة على أرباح منخفضة في آخر 12 شهر.",
+  "زيادة رأس المال من 450 لـ 855 مليون (2.025 مليار سهم بـ 20.5 قرش للسهم) اتغطت بالكامل في 22 نوفمبر 2026، وقيد الأسهم الجديدة لسه معلنش لحد 28 نوفمبر. الحسابات على 4.275 مليار سهم بعد الزيادة.",
+  "الـ 415 مليون اللي اتجمعت في الاكتتاب مش داخلة في أرباح آخر 12 شهر، فربحية السهم بعد الزيادة اتخفضت حسابيًا.",
+  "أرباح آخر 12 شهر حوالي 460 مليون: 554 مليون في 2025 حسب بيانات الطرح، و272.4 مليون في أول 9 شهور 2026 (تراجع 26%). الربح المعدل للتسع شهور 320 مليون (بارتفاع 25.5%) بعد تحييد فروق العملة والمخصصات، حسب الشركة.",
+  "الأعمال المتعاقد عليها ولم تنفذ 16.8 مليار (سبتمبر 2026)، والعقود الجديدة 7.6 مليار في 9 شهور."
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B5"
+ "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
+ "confidence_level": "none",
+ "sources": [
+  {
+   "label": "9M 2026 standalone FS disclosure: 272,440,378 vs 366,439,087, limited review attached (numbstr)",
+   "url": "https://numbstr.com/disclosures/53eb51c8-f91e-428a-9209-980acdadd053",
+   "date": "2026-11-16"
+  },
+  {
+   "label": "9M 2026 standalone results (arabfinance)",
+   "url": "https://www.arabfinance.com/ar/news/newdetails/",
+   "date": "2026-11-16"
+  },
+  {
+   "label": "9M operating release: revenue 5.09bn, EBITDA 786m, adjusted net 320m (speednews)",
+   "url": "https://speednews.org/%d9%86%d8%aa%d8%a7%d8%a6%d8%ac-%d9%82%d8%b1%d8%a9-9-%d8%a3%d8%b4%d9%87%d8%b1-2026/",
+   "date": "2026-11-16"
+  },
+  {
+   "label": "H1 2026 consolidated 139.11m (almalnews)",
+   "url": "https://almalnews.com/2132726/",
+   "date": "2026-09-01"
+  },
+  {
+   "label": "H1 2026 standalone 139.01m (banker.news)",
+   "url": "https://www.banker.news/149154",
+   "date": "2026-08-19"
+  },
+  {
+   "label": "FY2025 profit 554m, revenue 7.9bn (alarabiya, company IPO statements)",
+   "url": "https://www.alarabiya.net/aswaq/financial-markets/2026/05/13/",
+   "date": "2026-05-13"
+  },
+  {
+   "label": "Rights issue registration, ex-rights date and timetable (almalnews)",
+   "url": "https://almalnews.com/2140591/",
+   "date": "2026-10-12"
+  },
+  {
+   "label": "Subscription fully covered, round 2 (alborsaa)",
+   "url": "https://alborsaanews.com/2026/11/22/2008040",
+   "date": "2026-11-22"
+  },
+  {
+   "label": "IPO execution 11% at 2.97, trading start (amwalalghad)",
+   "url": "https://amwalalghad.com/2026/06/11/",
+   "date": "2026-06-11"
+  },
+  {
+   "label": "Hassan Allam Holding not listed, eyeing subsidiary listings (Zawya)",
+   "url": "https://www.zawya.com/en/economy/north-africa/hassan-allam-holding-eyes-listings-for-select-subsidiaries-on-the-egyptian-exchange-gulf-bourses-400812",
+   "date": "2026-07-09"
+  }
+ ],
+ "open_caveats": [
+  "FY2025 profit 554m is company-stated (one outlet printed 540m); audited FS not read",
+  "Basis mix: FY2025 probably consolidated vs standalone stubs; consolidated TTM ~476m (+3.5%)",
+  "Auditor name not verified",
+  "Consolidated 9M 2026 not published as of 28 Nov 2026; standalone used",
+  "New-share listing unconfirmed; card on post-increase shares (fully subscribed, ex-rights)",
+  "ORAS shown as 5.9 (بيانات السوق); our ORAS card computes 6.2 (790 / 127.7) or 6.0 on 131.0 - no range depends on it"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }
