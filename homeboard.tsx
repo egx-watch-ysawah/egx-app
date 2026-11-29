@@ -145,6 +145,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
   const useQty = rows.length > 0 && rows.every(r => Number.isFinite(r.h.quantity) && r.h.quantity > 0 && r.d !== null);
   const wSum = rows.reduce((a, r) => a + (r.dp !== null ? r.h.weight : 0), 0);
   const lastSess = !live && !dataIsToday();
+  const nTvR = inSessionNow() ? 0 : rows.filter(r => r.s && r.s.tv).length; const tvIsoR = nTvR > 0 ? String(((rows.find(r => r.s && r.s.tv) as any).s as any).date || '').slice(0, 10) : ''; const tvAllR = nTvR > 0 && nTvR === rows.length; // held stocks already on their TradingView close say so in the board label
   const nLive = rows.filter(r => r.dp !== null).length;
   const totW = rows.reduce((a, r) => a + r.h.weight, 0);
   const wDay = wSum > 0 ? rows.reduce((a, r) => a + (r.dp !== null ? r.h.weight * r.dp : 0), 0) / wSum : null;
@@ -166,7 +167,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
   return (
     <section className="hb" data-fresh={fresh} aria-label="متابعة المحفظة">
       <div className="hb-top">
-        <small>{useQty ? 'إجمالي المحفظة (ج.م)' : (live && wSum > 0 && wSum < totW - 0.05 ? (inSessionNow() ? 'حركة الأسهم اللي عندها سعر دلوقتي' : 'حركة الأسهم اللي عندها سعر، على آخر لقطة سعر') : snapMode ? 'حركة المحفظة في لقطة ' + sDm(live ? live.at : '') : live || dataIsToday() ? 'حركة المحفظة اليوم' : 'حركة المحفظة في آخر جلسة' + par(lastBarAr()))}</small>
+        <small>{useQty ? 'إجمالي المحفظة (ج.م)' : (live && wSum > 0 && wSum < totW - 0.05 ? (inSessionNow() ? 'حركة الأسهم اللي عندها سعر دلوقتي' : 'حركة الأسهم اللي عندها سعر، على آخر لقطة سعر') : snapMode ? 'حركة المحفظة في لقطة ' + sDm(live ? live.at : '') : live || dataIsToday() ? 'حركة المحفظة اليوم' : 'حركة المحفظة في آخر جلسة' + par(lastBarAr()) + (nTvR > 0 ? '، و' + nTvR + (nTvR <= 10 ? ' أسهم' : ' سهم') + ' على إقفال ' + dmAr(String(((rows.find(r => r.s && r.s.tv) || { s: { date: '' } }).s as any).date)) + ' من TradingView' : ''))}</small>
         {useQty && total !== null && <b className="hb-total" dir="ltr">{money(shownTotal)}</b>}
         {dayPct !== null && (
           <div className={'hb-day ' + cls(dayPct)} dir="ltr">
@@ -186,8 +187,8 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
           <div className="hb-cash"><small>كاش</small><b dir="ltr">{CASH_EGP.toLocaleString('en-US', { maximumFractionDigits: 2 })}</b></div>
         )}
         {!useQty && <small className="hb-note">نسبة تقريبية بأوزان آخر لقطة للمحفظة{snapDate ? ' (' + snapDate + ')' : ''}. أضف الكميات في ملف المحفظة عشان تظهر القيمة بالجنيه.</small>}
-        <small className="hb-stamp"><i className="fd" role="img" aria-label={fresh} title={fresh} />{live ? (tsMixed ? (snapMode ? 'أقدم لقطة ' : 'أقدم سعر ') : 'آخر تحديث ') + stamp(live.at) + (nLive < holdings.length ? ' (' + rows.filter(r => r.dp !== null).map(r => r.h.symbol).join('، ') + ')' : '') : (inSessionNow() ? 'مفيش أسعار لحظية للأسهم دي دلوقتي. الأرقام إقفال' + par(lastBarAr()) : 'آخر تحديث ' + stamp() + ' · إقفال يومي، مش أسعار لحظية')}</small>
-        <RefreshBar none={!live && inSessionNow()} at={live ? live.at : null} src={live0 ? 'starta' : usedLp ? 'tv' : null} />
+        <small className="hb-stamp"><i className="fd" role="img" aria-label={fresh} title={fresh} />{tvAllR ? 'إقفال ' + dmAr(tvIsoR) + ' من TradingView' : live ? (tsMixed ? (snapMode ? 'أقدم لقطة ' : 'أقدم سعر ') : 'آخر تحديث ') + stamp(live.at) + (nLive < holdings.length ? ' (' + rows.filter(r => r.dp !== null).map(r => r.h.symbol).join('، ') + ')' : '') : (inSessionNow() ? 'مفيش أسعار لحظية للأسهم دي دلوقتي. الأرقام إقفال' + par(lastBarAr()) : (nTvR > 0 ? 'ملفات الإقفال لحد ' + lastBarAr() + '، وإقفال TradingView ' + dmAr(tvIsoR) + ' لـ' + nTvR + ' من ' + rows.length : 'آخر تحديث ' + stamp() + ' · إقفال يومي، مش أسعار لحظية'))}</small>
+        <RefreshBar tvClose={nTvR > 0 ? { n: nTvR, total: rows.length, date: tvIsoR } as any : undefined} none={!live && inSessionNow()} at={live ? live.at : null} src={live0 ? 'starta' : usedLp ? 'tv' : null} />
       </div>
       <div className="hb-tiles">
         <div><small>{lastSess ? 'صاعد آخر جلسة' : snapMode ? 'صاعد في اللقطة' : 'صاعد اليوم'}</small><b className={up > 0 ? 'hb-up' : ''} data-dir={up > 0 ? 'up' : undefined}>{up}</b></div>
@@ -196,7 +197,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
         {nLive >= 2 && <div><small>{worst && (worst.dp as number) < 0 ? 'الأكثر نزولًا' : worst && (worst.dp as number) > 0 ? 'الأقل صعودًا' : 'الأقل حركة'}</small><b dir="ltr">{worst ? worst.h.symbol : '-'}</b>{worst && <em className={worst.dp === 0 ? '' : cls(worst.dp)} dir="ltr">{sgn(worst.dp as number)}%</em>}</div>}
       </div>
       <div className="hb-mix" aria-hidden="true">{rows.map(r => <i key={r.h.symbol} className={cls(r.dp)} style={{ flexGrow: r.h.weight }} />)}</div>
-      <p className="hb-lbl">{snapMode ? <>القيمة والنسبة على سعر {tsMixed ? 'أقدم لقطة' : 'لقطة'} {stamp(live ? live.at : '')}{dly}، والنسبة = تغيّر اللقطة عن إقفال {snapBd}{par('')} · عرض الشريط = وزن السهم، لونه = حركة اللقطة</> : live || dataIsToday() ? <>النسبة = تغيّر اليوم عن إقفال آخر جلسة{par(refDateAr())} · عرض الشريط = وزن السهم، لونه = حركة اليوم</> : <>النسبة = تغيّر آخر جلسة{par(lastBarAr())} عن إقفال اللي قبلها · عرض الشريط = وزن السهم، لونه = حركة آخر جلسة</>}</p>
+      <p className="hb-lbl">{snapMode ? <>القيمة والنسبة على سعر {tsMixed ? 'أقدم لقطة' : 'لقطة'} {stamp(live ? live.at : '')}{dly}، والنسبة = تغيّر اللقطة عن إقفال {snapBd}{par('')} · عرض الشريط = وزن السهم، لونه = حركة اللقطة</> : live || dataIsToday() ? <>النسبة = تغيّر اليوم عن إقفال آخر جلسة{par(refDateAr())} · عرض الشريط = وزن السهم، لونه = حركة اليوم</> : <>{tvAllR ? <>النسبة = تغيّر إقفال {dmAr(tvIsoR)} من TradingView عن إقفال {lastBarAr()}</> : <>النسبة = تغيّر آخر جلسة{par(lastBarAr())} عن إقفال اللي قبلها{nTvR > 0 ? '، و' + nTvR + (nTvR <= 10 ? ' أسهم' : ' سهم') + ' على إقفال ' + dmAr(tvIsoR) + ' من TradingView عن إقفال اللي قبله' : ''}</>} · عرض الشريط = وزن السهم، لونه = حركة آخر جلسة</>}</p>
       {rows.some(r => r.over) ? <small className="hb-note" style={{ display: 'block', margin: '6px 0' }}>{rows.filter(r => r.over).map(r => r.h.symbol).join('، ')}: حركة السهم النهارده عن إقفال {refDateAr()} أكبر من حد التداول، فمش بنعرض نسبة التغير ومش بنحسبها في المحفظة.</small> : null}
       <div className="hb-list">
         {rows.map(({ h, s, d, dp, po }) => (
