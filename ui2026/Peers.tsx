@@ -1,6 +1,7 @@
 import React from 'react';
 import { useStatus, useCur, gapOn, useLabel } from './StockStatus';
 import { useStarta, inSessionNow } from '../feed';
+import { useLiveStore, quote } from '../livestore';
 import { feedWin } from './FlowLive';
 import { FlowSignal, staleBySession, useHolidays } from './FlowSignal';
 const co = (n: number) => (n >= 3 && n <= 10 ? 'شركات' : 'شركة');
@@ -53,7 +54,7 @@ function Metric({ code, s, k, cw }: { code: string; s: any; k: 'pb' | 'pe'; cw: 
 }
 export function Peers({ code }: { code: string }) {
   const st = useStatus(code); const cu = useCur(code); const lb = useLabel(code);
-  const hol = useHolidays(); const fd = useStarta();
+  const hol = useHolidays(); const fd = useStarta(); const lst = useLiveStore();
   const [j, setJ] = React.useState<any>(undefined);
   React.useEffect(() => { fetch('peer_compare.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(setJ); }, []);
   if (j === undefined || hol === undefined || !cu.ready) return null;
@@ -63,7 +64,7 @@ export function Peers({ code }: { code: string }) {
   const stale = j.status === 'stale' || (typeof j.up_to_date === 'boolean' ? !j.up_to_date : (j.expected_session && j.price_session ? j.price_session < j.expected_session : staleBySession(j.price_session || j.generated_utc, hol)));
   const none = s.pb == null && s.pe == null;
   const pb = Metric({ code, s, k: 'pb', cw: cu.word }), pe = Metric({ code, s, k: 'pe', cw: cu.word });
-  const LV: any = (() => { const r = fd && fd.rows[code]; if (!inSessionNow() || !r || r.src !== 'starta' || r.stale || !(s.price > 0) || !(r.price > 0) || !s.price_session || Math.abs(r.price / s.price - 1) > 0.25) return null; const t = feedWin(r.at, hol); if (!t || !(t.date > s.price_session)) return null; const ok = (m: 'pb' | 'pe') => s['comparable_' + m] !== false && !(m === 'pe' && s.pe_secondary) && s[m] != null && s.quality !== 'weak' && typeof s['n_' + m] === 'number' && s['n_' + m] >= 5 && s['median_' + m] != null && !!s['range_' + m]; const f = r.price / s.price; const parts = [ok('pb') ? <bdi key="b" dir="ltr">P/B {(s.pb * f).toFixed(2)}</bdi> : null, ok('pe') ? <bdi key="e" dir="ltr">P/E {(s.pe * f).toFixed(2)}</bdi> : null].filter(Boolean); if (!parts.length) return null; return { r, t, parts, el: <div className="l1" style={{ borderTop: '1px solid #1e252f', paddingTop: 8 }}><span style={{ background: "#1e252f", color: "#edeef0", borderRadius: 999, padding: "2px 10px", fontSize: 12, fontWeight: 600 }}>أولية</span> {parts.reduce((a: any[], x: any, i: number) => (i ? [...a, ' · ', x] : [x]), [])} بآخر سعر <bdi dir="ltr">{r.price.toFixed(2)}</bdi> {cu.word}، من Starta الساعة <bdi dir="ltr">{t.time}</bdi>.</div> }; })();
+  const LV: any = (() => { const r = fd && fd.rows[code]; const sq = quote(lst, code); if (!inSessionNow() || !r || r.src !== 'starta' || r.stale || !sq || sq.stale || sq.over || sq.src !== 'Starta Markets' || sq.price !== r.price || !(s.price > 0) || !(r.price > 0) || !s.price_session || Math.abs(r.price / s.price - 1) > 0.25) return null; const t = feedWin(r.at, hol); if (!t || !(t.date > s.price_session)) return null; const ok = (m: 'pb' | 'pe') => s['comparable_' + m] !== false && !(m === 'pe' && s.pe_secondary) && s[m] != null && s.quality !== 'weak' && typeof s['n_' + m] === 'number' && s['n_' + m] >= 5 && s['median_' + m] != null && !!s['range_' + m]; const f = r.price / s.price; const parts = [ok('pb') ? <bdi key="b" dir="ltr">P/B {(s.pb * f).toFixed(2)}</bdi> : null, ok('pe') ? <bdi key="e" dir="ltr">P/E {(s.pe * f).toFixed(2)}</bdi> : null].filter(Boolean); if (!parts.length) return null; return { r, t, parts, el: <div className="l1" style={{ borderTop: '1px solid #1e252f', paddingTop: 8 }}><span style={{ background: "#1e252f", color: "#edeef0", borderRadius: 999, padding: "2px 10px", fontSize: 12, fontWeight: 600 }}>أولية</span> {parts.reduce((a: any[], x: any, i: number) => (i ? [...a, ' · ', x] : [x]), [])} بآخر سعر <bdi dir="ltr">{r.price.toFixed(2)}</bdi> {cu.word}، من Starta الساعة <bdi dir="ltr">{t.time}</bdi>.</div> }; })();
   return <><div className="sm-sec">مقارنة بالشركات اللي زيه</div><div className="sm-card pr"><style>{CSS}</style>
     {stale && <span className="sb">أرقام قديمة: أسعار إقفال {iso2ar(j.price_session || j.generated_utc)}</span>}
     {none ? <div className="na"><b>مفيش مقارنة للسهم ده</b><br />المصدر مش بيدي له قيمة في الدفاتر ولا ربح. ما بنحطش أرقام من عندنا.</div> : pb.why && pe.why ? <div className="na"><b>مفيش مقارنة للسهم ده</b><br />{pb.why}<br />{pe.why}</div> : <>{pb.head}<hr />{pe.head}</>}
