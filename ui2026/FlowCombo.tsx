@@ -1,4 +1,5 @@
 import React from 'react';
+import { useProv } from './sigprov';
 import { staleBySession, useHolidays } from './FlowSignal';
 import { BlockNone, useStatus } from './StockStatus';
 import { hasFile } from './FileIndex';
@@ -36,7 +37,9 @@ export function FlowCombo({ k }: { k: string }) {
   const st = useStatus(k);
   const ref = React.useRef<HTMLDivElement>(null); const [on, setOn] = React.useState(typeof IntersectionObserver === 'undefined');
   React.useEffect(() => { if (on || !ref.current) return; const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setOn(true); io.disconnect(); } }, { rootMargin: '800px 0px' }); io.observe(ref.current); return () => io.disconnect(); }, [on]);
+  const pv = useProv();
   if (st) return <><div className="sm-sec" style={{ marginTop: 18 }}>لما نفس الحالة دي حصلت قبل كده في السهم ده، حصل إيه؟</div><BlockNone k={k} /></>;
+  if (pv && pv.flowPaused && pv.flowLabel) return <><div className="sm-sec" style={{ marginTop: 18 }}>لما نفس الحالة دي حصلت قبل كده في السهم ده، حصل إيه؟</div><p className="eg-note">{pv.flowLabel}</p></>;
   return on ? <FlowComboBody k={k} /> : <div ref={ref} style={{ minHeight: 1 }} aria-hidden="true" />;
 }
 function FlowComboBody({ k }: { k: string }) {
