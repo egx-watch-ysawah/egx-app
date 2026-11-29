@@ -1,13 +1,9 @@
 import { useEffect, useState } from 'react';
-import I70 from './index70.json';
-import PR from './prices.json';
 import HOLS from './egx_holidays.json';
-// Direct browser read of Starta Markets' public delayed feed (CORS open, allowed by its robots.txt).
-// Used so prices refresh while the app is open, without depending on a scheduled GitHub job.
+// The app's live rows come from our own shared file live_prices.json (TradingView, delayed 15 min). No direct call to any market site from the browser.
 export type StartaRow = { price: number; prev: number; chg: number; vol: number; at: string; stale: boolean; src?: 'starta' | 'tv'; hi?: number; lo?: number; got?: number };
 export type StartaFeed = { at: string; rows: Record<string, StartaRow> } | null;
-const URL_STOCKS = 'https://startamarkets.com/api/v1/egx/stocks';
-export const URL_INDEX = 'https://startamarkets.com/api/v1/egx30/index';
+import { LIVE_PRICES_URL, FILE_STALE_MIN } from './livepx';
 let feed: StartaFeed = null;
 const subs = new Set<(f: StartaFeed) => void>();
 let timer: any = null;
@@ -31,62 +27,28 @@ export const tdW = () => (inSessionNow() ? 'النهارده' : 'في آخر ج�
 export const tdP = () => (inSessionNow() ? 'سعر النهارده' : 'سعر آخر جلسة');
 
 let lastAt = 0;
-let lastTv = 0;
-let lastCodes: string[] = [];
-const URL_TV = 'https://scanner.tradingview.com/global/scan';
-const TV_DELAY_MS = 15 * 60 * 1000; // documented delay of the scanner feed; it gives no per-row timestamp
-const DISAGREE = 1.5; // percent
-export type SourceState = { starta: 'ok' | 'down' | 'off'; tv: 'ok' | 'down' | 'off' };
-export let sourceState: SourceState = { starta: 'off', tv: 'off' };
-export let disagree: string[] = [];
+export type SourceState = { starta: 'ok' | 'down' | 'off'; tv: 'ok' | 'stale' | 'down' | 'off' };
+export let sourceState: SourceState = { starta: 'off', tv: 'off' }; // starta stays 'off': the app no longer calls it
+export let fileAt = ''; // stamp of the last live_prices.json read
+export let disagree: string[] = []; // one source only, nothing to compare
 
-async function fetchStarta(): Promise<Record<string, StartaRow> | null> {
+// Rows from live_prices.json in the feed shape. src 'tv' rows are read by the shared store through the file itself, so this feed only serves the portfolio board and the refresh bar.
+async function fetchFile(): Promise<{ at: string; rows: Record<string, StartaRow> } | null> {
   try {
-    const r = await fetch(URL_STOCKS + '?t=' + Date.now(), { cache: 'no-store' });
+    const r = await fetch(LIVE_PRICES_URL + '?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) return null;
     const j = await r.json();
-    if (!Array.isArray(j)) return null;
+    if (!j || !j.prices || typeof j.fetched_at_utc !== 'string') return null;
+    const t0 = Date.parse(j.fetched_at_utc); if (!Number.isFinite(t0)) return null;
+    const stale = (Date.now() - t0) / 60000 > FILE_STALE_MIN;
     const rows: Record<string, StartaRow> = {};
-    for (const x of j) {
-      if (!x || !x.symbol || !(x.last_price > 0) || !(x.prev_close > 0) || !x.as_of) continue;
-      rows[x.symbol] = { price: x.last_price, prev: x.prev_close, chg: Number.isFinite(x.change_percent) ? x.change_percent : 100 * (x.last_price / x.prev_close - 1), vol: Number.isFinite(x.volume) ? x.volume : 0, at: x.as_of, stale: !!x.is_stale, src: 'starta', hi: Number.isFinite(x.high) ? x.high : undefined, lo: Number.isFinite(x.low) ? x.low : undefined };
+    for (const k of Object.keys(j.prices)) {
+      const x = j.prices[k]; if (!x || !(x.price > 0) || x.has_ref === false || !(x.prev > 0) || !Number.isFinite(x.chg)) continue;
+      if (j.held_back && j.held_back[k]) continue;
+      rows[k] = { price: x.price, prev: x.prev, chg: x.chg, vol: Number.isFinite(x.volume) ? x.volume : 0, at: j.fetched_at_utc, stale, src: 'tv', got: Date.now() };
     }
-    try { const ats = j.map((x: any) => x && x.as_of).filter(Boolean).sort(); const log = { at_client: new Date().toISOString(), n: j.length, stale: j.filter((x: any) => x && x.is_stale).length, as_of_min: ats[0], as_of_max: ats[ats.length - 1], sample: j.slice(0, 5).map((x: any) => ({ s: x.symbol, as_of: x.as_of, is_stale: x.is_stale })) }; (window as any).__startaLog = log; console.info('[starta]', JSON.stringify(log)); } catch { /* logging only */ }
-    return Object.keys(rows).length > 20 ? rows : null;
+    return Object.keys(rows).length > 20 ? { at: j.fetched_at_utc, rows } : null;
   } catch { return null; }
-}
-
-// Fallback source: TradingView scanner, the /global/scan endpoint only (the one its robots.txt allows).
-async function fetchTv(codes: string[]): Promise<Record<string, StartaRow> | null> {
-  try {
-    const r = await fetch(URL_TV, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ symbols: { tickers: codes.map(c => 'EGX:' + c) }, columns: ['close', 'change', 'volume', 'update_mode'] }) });
-    if (!r.ok) return null;
-    const j = await r.json();
-    if (!j || !Array.isArray(j.data)) return null;
-    const at = new Date(Date.now() - TV_DELAY_MS).toISOString();
-    const rows: Record<string, StartaRow> = {};
-    for (const x of j.data) {
-      const code = String(x.s || '').replace('EGX:', ''); const d = x.d || [];
-      if (!code || !(d[0] > 0) || !Number.isFinite(d[1]) || d[1] <= -100) continue;
-      rows[code] = { price: d[0], prev: d[0] / (1 + d[1] / 100), chg: d[1], vol: Number.isFinite(d[2]) ? d[2] : 0, at, stale: false, src: 'tv', got: Date.now() };
-    }
-    return Object.keys(rows).length ? rows : null;
-  } catch { return null; }
-}
-
-// Per stock: take the freshest valid row. A stale Starta row never wins. If both are valid and differ by more than 1.5%, keep the fresher one and flag it.
-function merge(s: Record<string, StartaRow> | null, tv: Record<string, StartaRow> | null) {
-  const rows: Record<string, StartaRow> = {}; const bad: string[] = [];
-  const codes = new Set([...Object.keys(s || {}), ...Object.keys(tv || {})]);
-  codes.forEach(c => {
-    const a = s && s[c], b = tv && tv[c];
-    const av = a && !a.stale ? a : null;
-    let pick: StartaRow | undefined;
-    if (av && b) { pick = av.at >= b.at ? av : b; if (Math.abs(100 * (av.price / b.price - 1)) > DISAGREE) bad.push(c); }
-    else pick = av || b || a || undefined;
-    if (pick) rows[c] = pick;
-  });
-  return { rows, bad };
 }
 
 export async function loadStarta(force = false): Promise<StartaFeed> {
@@ -94,25 +56,9 @@ export async function loadStarta(force = false): Promise<StartaFeed> {
   if (!force && Date.now() - lastAt < 4000) return feed;
   busy = true; lastAt = Date.now();
   try {
-    const s = await fetchStarta();
-    if (s) lastCodes = Object.keys(s);
-    const staleN = s ? Object.values(s).filter(x => x.stale).length : 0;
-    // The fallback is asked only when needed: Starta down, rows stale, or every 4 minutes for the cross-check.
-    let tv: Record<string, StartaRow> | null = null;
-    sourceState = { starta: s ? 'ok' : 'down', tv: 'off' };
-    if (!s || staleN > 0 || force || Date.now() - lastTv > 4 * 60 * 1000) {
-      lastTv = Date.now();
-      const codes = lastCodes.length ? lastCodes : Array.from(new Set([...(I70 as any).codes, ...Object.keys((PR as any).stocks || {})]));
-      tv = await fetchTv(codes);
-      sourceState.tv = tv ? 'ok' : 'down';
-    }
-    const m = merge(s, tv);
-    disagree = m.bad;
-    let at = '';
-    // Snapshot time comes from the Starta rows only. The TradingView fallback has no timestamp (now minus 15 min), so it must not set it.
-    if (s) for (const c of Object.keys(s)) { const x = s[c]; if (!x.stale && x.at > at) at = x.at; }
-    if (!at) for (const c of Object.keys(m.rows)) { const x = m.rows[c]; if (!x.stale && x.at > at) at = x.at; }
-    if (Object.keys(m.rows).length > 20 && at) { feed = { at, rows: m.rows }; subs.forEach(f => f(feed)); }
+    const f = await fetchFile();
+    sourceState = { starta: 'off', tv: !f ? 'down' : Object.values(f.rows).some(x => x.stale) ? 'stale' : 'ok' };
+    if (f) { feed = f; fileAt = f.at; subs.forEach(fn => fn(feed)); }
   } catch { /* keep the last good data */ }
   busy = false;
   return feed;
