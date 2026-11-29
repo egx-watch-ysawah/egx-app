@@ -1,30 +1,66 @@
 {
- "code": "OCAP",
- "name_ar": "أو جى كابيتال للاستثمارات ذات غرض الاستحواذ",
- "app_batch": "B5",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no industry label in feed",
-  "feed 52-week low = high = last price: no trading range",
-  "Arab Finance profile: ISIN EGS699Z1C014, market NOPL, sector Non-bank financial services, profile last updated 19/05/2026. The profile does not say why there is no trading.",
-  "status from stock_status.json v17 (not_trading_yet): https://foudalens.com/en/news/288532"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
- "price": 1,
- "method": "none",
- "confidence": "none",
- "confidence_ar": "ثقة منعدمة: مفيش تداول في بياناتنا ومفيش نطاق سعري. شركة استحواذ (SPAC) مقيدة مؤقتا، وقرار البورصة إنها متتداولش لحد ما الاستحواذ يتم (آخر معلومة عندنا: 22 نوفمبر 2026). السعر الظاهر 1 جنيه مش سعر تداول.",
- "rung": null,
- "range": null,
- "profile": {
-  "isin": "EGS699Z1C014",
-  "market": "NOPL",
-  "sector": "Non-bank financial services",
-  "price_shown": null,
-  "last_updated": "19/05/2026",
-  "source": "arabfinance.com/en/home/companyprofile/ocap (fetched 28 Nov 2026)"
- },
- "status_kind": "confirmed_temporary_listing",
- "status_source": "https://foudalens.com/en/news/288532"
+  "code": "OCAP",
+  "name_ar": "أو جى كابيتال للاستثمارات ذات غرض الاستحواذ",
+  "status": "range",
+  "price": 1.0,
+  "basis": "النقدية المحصلة: شركة استحواذ (SPAC) من غير عمليات، رأس المال المدفوع 100 مليون جنيه اتجمع في اكتتاب خاص 3 نوفمبر 2026 — النطاق حوالين النقدية للسهم (حوالي 1.0 جنيه)",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 1.0,
+    "base": 1.0,
+    "high": 1.0,
+    "currency": "EGP",
+    "peer_set": null,
+    "status": "flat_cash_point"
+  },
+  "width_pct": 0.0,
+  "width_definition": "high/low - 1",
+  "price_marker": "none",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "eps": {
+    "main": null,
+    "basis": "مفيش عمليات ولا ربح — شركة تأسست لتستحوذ على شركة تانية",
+    "shares": 100000000,
+    "shares_status": "100 مليون سهم بقيمة اسمية 1 جنيه (رأس المال المدفوع 100 مليون)",
+    "attributable_status": "مفيش قوائم — النقدية = رأس المال المدفوع"
+  },
+  "multiples": {
+    "low": 1.0,
+    "base": 1.0,
+    "high": 1.0,
+    "labels": "النقدية المحصلة للسهم = الحد الأقصى قبل المصروفات؛ مفيش مضاعف مطبق"
+  },
+  "peers": [],
+  "peer_stats": {
+    "n": 0,
+    "note": "SPAC من غير عمليات — مفيش شركات مقارنة",
+    "quartile_method": "interpolated",
+    "quartile_note_ar": "الأرباع محسوبة بالاستيفاء الخطي عند الموضع p في (n ناقص 1) بين القيمتين المحيطتين، ووسيط العدد الزوجي = متوسط القيمتين في النص"
+  },
+  "headline_ar": "OCAP: النقدية المحصلة حوالي 1.0 جنيه للسهم وهي الحد الأقصى قبل المصروفات؛ لا يوجد سعر تداول لحد 26 نوفمبر — السعر المعروض قيمة اسمية",
+  "method_ar": "شركة ذات غرض الاستحواذ بدون عمليات: القيمة المسجلة الوحيدة هي النقدية المحصلة من الاكتتاب الخاص (100 مليون جنيه على 100 مليون سهم = 1.0 جنيه للسهم)، وبتتعرض كنقطة واحدة وهي الحد الأقصى قبل المصروفات. لا نطاق: أي رقم أعلى من النقدية سيكون مصطنعًا.",
+  "lines_ar": [
+    "السعر المعروض 1.0 جنيه هو القيمة الاسمية (سعر مرجعي للقيد المؤقت) — السهم مش متداول فعليًا لحد 26 نوفمبر 2026.",
+    "شركة استحواذ (SPAC) تابعة لمجموعة العرجاني حسب إفصاح الاكتتاب على أشهر بيزنس: اتجمع 100 مليون جنيه في اكتتاب خاص يوم 3 نوفمبر 2026 (قبل حوالي 3 أسابيع).",
+    "مفيش عمليات ولا إيراد — فلوس الاكتتاب مخصصة للاستحواذ على شركة قائمة، والنقدية المحصلة (حوالي 1.0 جنيه للسهم) هي الحد الأقصى لأي قيمة قبل المصروفات.",
+    "الناقص: أي إفصاح عن صفقة استحواذ مستهدفة — لحد ما تتعلن القيمة = النقدية."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدًا: مفيش عمليات ولا قوائم — النطاق بيعكس النقدية المحصلة بس.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "الاكتتاب الخاص 100 مليون (أشهر بيزنس)",
+      "url": "https://asharqbusiness.com/companies/154041",
+      "date": "2026-11-03"
+    }
+  ],
+  "open_caveats": [
+    "مصاريف التأسيس هتنقص النقدية الفعلية شوية عن 1.0 للسهم",
+    "أي إعلان استحواذ هيغير الأساس كله"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26"
 }
