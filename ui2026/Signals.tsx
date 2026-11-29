@@ -4,6 +4,7 @@ import { DATA } from '../data';
 import { RULE_AR, KEYS } from '../shared';
 import { xSig } from './Explain';
 import { IntradayBlock } from './IntradayVotes';
+import { baseCloseDate } from '../feed';
 // Signals screen. Only data that exists:
 //  - fired signals + their own backtest sample (n, win %, avg %) for the 6 held stocks (data.json: fire, bt)
 //  - technical score = count of positive indicators out of 5 (votes) for EGX30/EGX70 rows in idx/index.json
@@ -29,12 +30,15 @@ export function Signals() {
   const strong = rows.filter(r => score(r) >= 4).sort((a, b) => score(b) - score(a));
   const weak = rows.filter(r => score(r) <= 1).sort((a, b) => score(a) - score(b));
   const missing = d ? d.rows.length - rows.length : 0;
+  const LD = d ? baseCloseDate(d.rows.filter((r: any) => r.code !== 'VLMR').map((r: any) => r.date)) : ''; // the confirmed readings are computed on the shipped close: price and change here are that close's, named below; a row on another date or single-source shows price only
+  const LDs = LD ? LD.slice(8, 10) + '/' + LD.slice(5, 7) : '';
+  const chgOf = (r: any) => (typeof r.chg === 'number' && LD && r.date === LD && r.single_source !== true ? r.chg : null);
   const Row = ({ r }: { r: any }) => (
     <Link to={to(r.code)} className="sg-r">
       <div className="sg-n"><b>{r.name}</b><small dir="ltr">{r.code}</small><Dots votes={r.votes} /></div>
       <div className="sg-k" dir="ltr">{score(r)}/5</div>
       <div className="sg-q" dir="ltr">{r.price}</div>
-      <div className={'sg-g ' + (typeof r.chg === 'number' ? cls(r.chg) : 'gr')} dir="ltr">{typeof r.chg === 'number' ? (r.chg > 0 ? '▲ ' : r.chg < 0 ? '▼ ' : '') + sg(r.chg) : '—'}</div>
+      <div className={'sg-g ' + (chgOf(r) !== null ? cls(chgOf(r) as number) : 'gr')} dir="ltr">{chgOf(r) !== null ? ((chgOf(r) as number) > 0 ? '▲ ' : (chgOf(r) as number) < 0 ? '▼ ' : '') + sg(chgOf(r) as number) : 'من غير نسبة'}</div>
       <p className="chp-x">{xSig(score(r))}</p>
     </Link>);
   const Head = () => <div className="sg-hd" aria-hidden="true"><span>السهم</span><span>النقاط</span><span>السعر</span><span>التغير</span></div>;
@@ -58,6 +62,7 @@ export function Signals() {
             <div className="sg-f">إقفال {x.s.date} · {x.s.sourceName}</div>
           </div>))}
       <p className="sg-note">باقي الأسهم (EGX 30 و70 غير الأسهم دي): الإشارات المفعّلة لسه مش موجودة هنا حاليًا، لأن بيانات الإشارة مش متضمنة في القايمة العامة.</p>
+      {LDs ? <p className="sg-note">السعر والتغيّر في القايمتين دول إقفال <bdi dir="ltr">{LDs}</bdi>، والقراءة محسوبة عليه. السهم اللي من غير نسبة بياناته ناقصة أو من مصدر واحد.</p> : null}
       <h3 className="sg-h">أقوى قراءة فنية (4 من 5 مؤشرات إيجابية أو أكتر)</h3>
       {err ? <div className="sg-na">مقدرتش أحمل القايمة</div> : !d ? <div className="sg-na">بحمّل...</div> : strong.length ? <><Head />{strong.map(r => <Row key={r.code} r={r} />)}</> : <div className="sg-na">مفيش</div>}
       <h3 className="sg-h">أضعف قراءة فنية (مؤشر واحد إيجابي أو أقل)</h3>
