@@ -9,6 +9,7 @@ Rules:
    that disagrees with our close is kept but listed in prev_mismatch[] (the UI then shows price only).
  - code list = pb/*.json file names plus every code with bars. HOLD_OLD_CLOSE codes, stocks with status not_trading_yet / no_trades_in_data / halted, and rows with |chg| over 10.5%, volume 0 and no-reference rows with no reference or too far from it (12% +3% per extra session, cap 25%) or a reference older than 5 sessions are not written (listed in held_back{}).
  - a code with bars gets price, chg, chg_abs, prev, has_ref:true. A code without bars gets price, volume, has_ref:false (price only, no day change).
+ - every row also carries src ('tv'), ut (update time, epoch s) and date (its Cairo date) as display stamps; they never trigger a rewrite and change no other rule.
  - incomplete run (fewer than 90% of codes priced, or the request fails): exit 1, the old file stays.
  - the file is rewritten only when a price changed or the old stamp is older than 12 minutes (the app calls a stamp over 20 minutes old stale).
 """
@@ -20,7 +21,7 @@ def fetch(codes):
     rows = {}
     for i in range(0, len(codes), 100):
         chunk = codes[i:i + 100]
-        body = json.dumps({'symbols': {'tickers': ['EGX:' + c for c in chunk]}, 'columns': ['close', 'change', 'volume', 'update_mode']}).encode()
+        body = json.dumps({'symbols': {'tickers': ['EGX:' + c for c in chunk]}, 'columns': ['close', 'change', 'volume', 'update_mode', 'update_time']}).encode()
         last = None
         for attempt in range(3):
             try:
@@ -110,6 +111,9 @@ def main():
         if not d or not isinstance(d[0], (int, float)) or d[0] <= 0 or not isinstance(d[1], (int, float)) or d[3] not in ('delayed_streaming_900', 'streaming'):
             missing.append(c); continue
         price, chg, vol = float(d[0]), float(d[1]), d[2] if isinstance(d[2], (int, float)) else 0
+        ut = d[4] if len(d) > 4 and isinstance(d[4], (int, float)) and d[4] > 1e9 else None
+        stamp = {'src': 'tv'}   # per-row stamps (display only): src = TradingView scan; ut = the row's update time (epoch s); date = its Cairo date
+        if ut: stamp.update(ut=int(ut), date=datetime.fromtimestamp(ut, timezone.utc).astimezone(now_cairo().tzinfo).strftime('%Y-%m-%d'))
         if abs(chg) > MAX_CHG:
             held[c] = 'chg_over_%s' % MAX_CHG; continue
         if vol <= 0:
@@ -129,7 +133,7 @@ def main():
             tol = min(0.25, 0.12 + 0.03 * max(0, ns - 1))
             if abs(price / refp - 1) > tol:
                 held[c] = 'far_from_study_close'; continue
-            prices[c] = {'price': round(price, 4), 'volume': int(vol), 'has_ref': False}
+            prices[c] = {'price': round(price, 4), 'volume': int(vol), 'has_ref': False, **stamp}
             if (status.get(c) or {}).get('status') == 'thin' or vol < 1000:
                 prices[c]['last_trade'] = True   # a price from a handful of shares is a last trade, not a market price
             continue
@@ -139,7 +143,7 @@ def main():
             rejected.append(c); continue
         if g == 'noPrev':
             mism.append(c)
-        prices[c] = {'price': round(price, 4), 'chg': round(chg, 4), 'chg_abs': round(price - prev, 4), 'prev': round(prev, 4), 'volume': int(vol), 'has_ref': True}
+        prices[c] = {'price': round(price, 4), 'chg': round(chg, 4), 'chg_abs': round(price - prev, 4), 'prev': round(prev, 4), 'volume': int(vol), 'has_ref': True, **stamp}
     need = len([c for c in codes if c not in held])
     if len(prices) < 0.9 * need:
         raise SystemExit('incomplete (%d of %d priced), keeping the old file' % (len(prices), need))
@@ -149,7 +153,8 @@ def main():
         age = (datetime.now(timezone.utc) - datetime.fromisoformat(old['fetched_at_utc'].replace('Z', '+00:00'))).total_seconds() / 60
     except Exception:
         pass
-    if old.get('prices') == prices and age < 12:
+    strip = lambda pp: {c: {k: v for k, v in r.items() if k not in ('ut', 'date', 'src')} for c, r in (pp or {}).items()}   # stamps alone never cause a rewrite
+    if strip(old.get('prices')) == strip(prices) and age < 12:
         print('unchanged'); return
     write_json(os.environ.get('LIVE_OUT', 'live_prices.json'), {
         'source': 'https://scanner.tradingview.com/global/scan', 'note': 'delayed 15 minutes, single source, not real-time. has_ref false = no official close in the repo: price only, no day change.',
