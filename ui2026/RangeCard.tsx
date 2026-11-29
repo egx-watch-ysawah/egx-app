@@ -1,0 +1,81 @@
+import React, { useEffect, useState } from 'react';
+
+// Home "نتيجتنا" box for the range scorecard (pilot). Reads range_score_ledger.json only; nothing is invented.
+// Rule (spec section 3/6): under min_sample resolved outcomes it shows counts only, never a percentage or a verdict.
+type En = { code: string; name_ar?: string; published_at: string; range: { q1: number; median: number; q3: number }; price_at_publish: number; price_date?: string; marker_at_publish: string | null; status: string; outcome20?: { sessions: number | null; direction_correct: boolean | null } };
+type Ledger = { started_at?: string; note?: string; counters?: { tracked: number; resolved20: number; min_sample: number }; entries?: En[]; baseline_direction_pct?: number; baseline_containment_pct?: number };
+let P: Promise<Ledger | null> | null = null;
+const load = (): Promise<Ledger | null> => P || (P = fetch('range_score_ledger.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
+const useLedger = () => { const [f, setF] = useState<Ledger | null | undefined>(undefined); useEffect(() => { let on = true; load().then(x => on && setF(x)); return () => { on = false; }; }, []); return f; };
+const isN = (v: any): v is number => typeof v === 'number' && isFinite(v);
+export const dmy = (iso?: string) => { const a = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); if (a) return +a[3] + '/' + +a[2] + '/' + a[1]; const b = /^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/.exec(iso || ''); return b ? +b[1] + '/' + +b[2] + '/' + b[3] : ''; };
+const fx = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const POS: Record<string, string> = { inside: 'جوه النطاق', above: 'فوق النطاق', below: 'تحت النطاق' };
+const card: React.CSSProperties = { background: '#111822', color: '#e6e9ee', border: '1px solid #1e252f', borderRadius: 14, padding: 14, margin: '12px 0' };
+const box: React.CSSProperties = { flex: 1, color: '#e6e9ee', background: '#0b0f12', border: '1px solid #1e252f', borderRadius: 10, padding: 10, textAlign: 'center' };
+const big: React.CSSProperties = { display: 'block', fontSize: 22, fontWeight: 700, color: '#e6e9ee' };
+const sm: React.CSSProperties = { fontSize: 12, color: '#a5aab2' };
+const note: React.CSSProperties = { fontSize: 12, color: '#a5aab2', lineHeight: 1.7, margin: '6px 0 0' };
+const T = (n: number) => <bdi dir="ltr">{n.toLocaleString('en-US')}</bdi>;
+
+export function RangeCard() {
+  const f = useLedger(); const [info, setInfo] = useState(false);
+  if (f === undefined) return null;
+  const allEn = f && Array.isArray(f.entries) ? f.entries.filter(e => e && e.code) : [];
+  const en = allEn.filter(e => e.status !== 'excluded_event');
+  const nExcl = allEn.length - en.length;
+  const head = <><div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}><h3 style={{ margin: 0, fontSize: 17, color: '#e6e9ee' }}>نتيجتنا</h3><button type="button" aria-expanded={info} onClick={() => setInfo(v => !v)} style={{ minHeight: 44, padding: '0 12px', borderRadius: 10, border: '1px solid #2b323c', background: 'transparent', color: '#25b896', font: 'inherit', fontSize: 13, cursor: 'pointer' }}>إيه هو النطاق؟</button></div>{info ? <p style={{ margin: '4px 0 8px', fontSize: 13, lineHeight: 1.8, color: '#e6e9ee', background: '#0b0f12', border: '1px solid #1e252f', borderRadius: 10, padding: '8px 10px' }}>النطاق: حد أدنى وحد أعلى لسعر السهم، بنحسبهم من مقارنة السهم بشركات شبهه، أو من أرقامه هو لو مفيش شركات شبهه. مش سعر مضمون ومش توصية.</p> : null}</>;
+  if (!f || !en.length) return <section style={card} aria-label="نتيجتنا">{head}<p style={{ ...note, fontSize: 13, margin: 0 }}>لسه مفيش نطاقات متسجلة للقياس.</p><p style={note}>مش توصية بشراء أو بيع.</p></section>;
+  const tracked = new Set(en.map(e => e.code)).size;
+  const isRes = (e: En) => e.status === 'resolved20' || e.status === 'resolved60' || !!(e.outcome20 && isN(e.outcome20.sessions));
+  const res = en.filter(isRes);
+  const min = f.counters && isN(f.counters.min_sample) && f.counters.min_sample > 0 ? f.counters.min_sample : 30;
+  const pos = (k: string) => en.filter(e => e.marker_at_publish === k).length;
+  const nopos = en.filter(e => !e.marker_at_publish).length;
+  // direction group: out of the range at publish; containment group: inside the range at publish (spec: each group needs its own 30)
+  const outR = res.filter(e => e.marker_at_publish === 'above' || e.marker_at_publish === 'below');
+  const inR = res.filter(e => e.marker_at_publish === 'inside');
+  const nOut = pos('above') + pos('below'), nIn = pos('inside');
+  const foot = <><p style={{ ...note, borderTop: '1px solid #1e252f', paddingTop: 8, marginTop: 10 }}>العدّ بيبدأ من {dmy(f.started_at)} ومفيش تاريخ قبله. الأسعار متجمدة على إقفال {dmy(en[0].price_date)}. كل سهم له سطر واحد لكل نطاق، والرقم المنشور هو اللي بيتقاس.</p><p style={note}>سعر النطاق من <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(en[0].price_date)}.</p><p style={note}>مش توصية بشراء أو بيع.</p></>;
+  const boxes = <div style={{ display: 'flex', gap: 8 }}><div style={box}><b style={big}>{T(tracked)}</b><span style={sm}>سهم نطاقه اتسجل</span></div><div style={box}><b style={big}>{T(res.length)}</b><span style={sm}>سهم عدّت عليه 20 جلسة واتحسم</span></div></div>;
+  const where = <div style={{ ...sm, margin: '10px 0 0', lineHeight: 1.8 }}>توزيع الـ{T(en.length)} وقت التسجيل: <b style={{ color: '#e6e9ee' }}>{T(pos('above'))}</b> فوق النطاق، <b style={{ color: '#e6e9ee' }}>{T(pos('inside'))}</b> جوّه، <b style={{ color: '#e6e9ee' }}>{T(pos('below'))}</b> تحت.</div>;
+  const exclNote = nExcl > 0 ? <div style={{ ...sm, margin: '4px 0 0', lineHeight: 1.8 }}>وفيه <bdi dir="ltr">{nExcl}</bdi> أسهم مش داخلة العدّ خالص لأنها لسه ماتداولتش، وسعرها الاسمي المكتوب على السهم مش سعر سوق.</div> : null;
+  const para: React.CSSProperties = { fontSize: 13, color: '#b4bac4', lineHeight: 1.7, margin: '8px 0 0' };
+  const track = (n: number) => <div style={{ height: 10, background: 'transparent', border: '1px solid #2b323c', borderRadius: 5, margin: '6px 0 4px', overflow: 'hidden' }}>{n > 0 ? <i style={{ display: 'block', height: '100%', width: Math.min(100, (n / min) * 100) + '%', background: '#a5aab2' }} /> : null}</div>;
+  // direction group
+  const dirOk = outR.length >= min; const hit = outR.filter(e => e.outcome20 && e.outcome20.direction_correct === true).length;
+  const dirKnown = outR.filter(e => e.outcome20 && typeof e.outcome20.direction_correct === 'boolean');
+  const dh = dirKnown.filter(e => e.outcome20!.direction_correct).length; const y = dirKnown.length ? Math.round((dh / dirKnown.length) * 1000) / 10 : null; const z = f.baseline_direction_pct;
+  // containment group
+  const inOk = inR.length >= min; const inKnown = inR.filter(e => e.outcome20 && typeof e.outcome20.in_band === 'boolean');
+  const ih = inKnown.filter(e => e.outcome20!.in_band).length; const iy = inKnown.length ? Math.round((ih / inKnown.length) * 1000) / 10 : null;
+  void hit;
+  const dirBlock = dirOk && y !== null
+    ? <p style={para}>من الـ{T(nOut)} اللي كانوا بره النطاق ({T(pos('above'))} فوق و{T(pos('below'))} تحت)، {T(dirKnown.length)} عدّت 20 جلسة، و{T(dh)} منهم (<bdi dir="ltr">{y}%</bdi>) اتجاههم كان صح: اللي كان فوق نزل واللي كان تحت طلع.{isN(z) ? <> لو الحركة صدفة، المتوقع حوالي <bdi dir="ltr">{Math.round(z)}%</bdi>. إحنا {y > z ? 'فوق' : y < z ? 'تحت' : 'على'} الـ<bdi dir="ltr">{Math.round(z)}%</bdi>{dirKnown.length < 100 ? <>، بس {T(dirKnown.length)} سهم عينة صغيرة، فمش دليل قاطع.</> : '.'}</> : <> معدل المقارنة لسه ماتحسبش.</>}</p>
+    : <div style={para}>اللي كان بره النطاق ({T(nOut)} سهم): اتحسم {T(outR.length)} من {T(min)}، لسه بدري على الحكم.{track(outR.length)}</div>;
+  const zc = f.baseline_containment_pct;
+  const inBlock = inOk && iy !== null
+    ? <p style={para}>من الـ{T(nIn)} اللي كانوا جواه النطاق، {T(inKnown.length)} عدّت 20 جلسة، و{T(ih)} منهم (<bdi dir="ltr">{iy}%</bdi>) سعرهم لسه جوّه النطاق.{isN(zc) ? <> نطاق بالعرض ده بيحتوي السعر حوالي <bdi dir="ltr">{Math.round(zc)}%</bdi> من الوقت من غير أي ذكاء (من تاريخ الأسهم لحد {dmy(en[0].price_date)})، فلازم نبقى عند الـ<bdi dir="ltr">{Math.round(zc)}%</bdi> أو أكتر عشان الرقم يبقى له معنى. {Math.abs(iy - zc) <= 5 ? <>إحنا قريبين من مستوى الصدفة{inKnown.length < 100 ? <>، والفرق مش معتبر في {T(inKnown.length)} سهم.</> : '.'}</> : <>إحنا {iy > zc ? 'فوق' : 'تحت'} الـ<bdi dir="ltr">{Math.round(zc)}%</bdi>{inKnown.length < 100 ? <>، بس {T(inKnown.length)} سهم عينة صغيرة، فمش دليل قاطع.</> : '.'}</>}</> : <> معدل المقارنة لسه ماتحسبش.</>}</p>
+    : <div style={para}>اللي كان جواه ({T(nIn)} سهم): اتحسم {T(inR.length)} من {T(min)}، لسه بدري على الحكم.{track(inR.length)}</div>;
+  const none = !outR.length && !inR.length;
+  return <section style={card} aria-label="نتيجتنا">{head}
+    <p style={{ fontSize: 13, color: '#b4bac4', lineHeight: 1.7, margin: '0 0 10px' }}>بنسجّل كل نطاق بننشره بسعر يوم النشر، ونشوف بعد 20 جلسة السعر راح فين.</p>
+    {boxes}{where}{exclNote}
+    {none ? <p style={para}>لسه في البداية: ولا سهم عدّت عليه 20 جلسة.</p> : null}
+    {dirBlock}{inBlock}
+    <p style={note}>الـ<bdi dir="ltr">{min}</bdi> دي الحد اللي بنحكم عنده في كل مجموعة، عشان الرقم يبقى له معنى.</p>
+    <span style={{ display: 'inline-block', background: '#1e252f', color: '#b4bac4', borderRadius: 8, padding: '4px 10px', fontSize: 13, marginTop: 8 }}>{dirOk || inOk ? 'نتيجة أولية' : 'لسه بدري نحكم'}</span>
+    {foot}</section>;
+}
+
+// One line on a stock page: where the range was set, the price then, and the price now (last confirmed close).
+export function RangeLine({ code }: { code: string; now?: number; nowDate?: string }) {
+  const f = useLedger();
+  if (!f || !Array.isArray(f.entries)) return null;
+  const es = f.entries.filter(e => e && e.code === code).sort((a, b) => (a.published_at < b.published_at ? 1 : -1));
+  const e = es[0]; if (!e || e.status === 'excluded_event' || !e.range || !isN(e.price_at_publish)) return null;
+  const pz = e.marker_at_publish ? ' يعني ' + POS[e.marker_at_publish].replace('النطاق', 'النطاق') : '';
+  return <div className="rl-line" style={{ background: '#111822', border: '1px solid #1e252f', borderRadius: 12, padding: '10px 12px', margin: '8px 0', fontSize: 13, lineHeight: 1.8, color: '#b4bac4' }}>
+    <p style={{ margin: 0 }}>النطاق اتحط في {dmy(e.published_at)} على إقفال {dmy(e.price_date)} (من <bdi dir="ltr">{fx(e.range.q1)}</bdi> لـ <bdi dir="ltr">{fx(e.range.q3)}</bdi>). سعر إقفال النطاق (TradingView) <bdi dir="ltr">{fx(e.price_at_publish)}</bdi>،{pz ? pz + '. ' : ' '}{e.status === 'open' ? 'هنقيّمه بعد 20 جلسة.' : ''}</p>
+    <p style={{ margin: '2px 0 0', fontSize: 12, color: '#a5aab2' }}>سعر النطاق من <a href={'https://www.tradingview.com/symbols/EGX-' + code + '/'} target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(e.price_date)}.</p></div>;
+}
