@@ -25,11 +25,25 @@ def completed_date(day,now=None):
     if now.tzinfo is None:raise ValueError('Timezone required')
     now=now.astimezone(ZoneInfo('Africa/Cairo'))
     return day<now.date().isoformat() or (day==now.date().isoformat() and now.time()>=datetime.time(15,0))
+BLOCKED=[False]
+def starta_gate(path='idx/source_status.json',hours=6):
+    # reason when source_status.json says blocked and checked_at is under `hours` old, else None. Local file only, no request.
+    try:
+        st=json.loads(Path(path).read_text())
+        if st.get('status')!='blocked':return None
+        age=(datetime.datetime.now(ZoneInfo('Africa/Cairo'))-datetime.datetime.fromisoformat(st['checked_at'])).total_seconds()/3600
+        if 0<=age<hours:return 'blocked at %s (%.1f h ago): %s'%(st['checked_at'],age,st.get('reason'))
+    except Exception:pass
+    return None
 def source_frame(k):
+    if BLOCKED[0]:raise RuntimeError('starta blocked, no request')
     # Endpoint observed in the public chart's own bundle, same source for all dates.
     url='https://startamarkets.com/api/v1/egx/history/'+k
     req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
-    raw=json.loads(urllib.request.urlopen(req,timeout=25).read())
+    try:raw=json.loads(urllib.request.urlopen(req,timeout=25).read())
+    except urllib.error.HTTPError as e:
+        if e.code in (429,403):BLOCKED[0]=True   # blocked: no retry, no more Starta requests in this run
+        raise
     if not isinstance(raw,list) or len(raw)<250:raise ValueError('Insufficient history')
     rows=[]
     for r in raw:
@@ -49,6 +63,9 @@ def source_frame(k):
     if (df.close.pct_change().abs()>.25).any():raise ValueError('Unexplained corporate-action jump')
     return df
 
+_g=starta_gate()
+if _g:
+    print('Starta skipped, no request made:',_g);raise SystemExit(1)   # daily.yml keeps the old data.json on a non-zero exit
 try:previous=json.loads(Path('data.json').read_text())
 except Exception:previous={'stocks':{}}
 out={'asof':datetime.datetime.now(ZoneInfo('Africa/Cairo')).date().isoformat(),'generated_at':datetime.datetime.now(ZoneInfo('Africa/Cairo')).isoformat(),'stocks':{},'refresh_errors':{}}
