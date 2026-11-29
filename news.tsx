@@ -28,7 +28,7 @@ export function NewsBlock({ code }: { code: string }) {
   return <details className="eg-ex"><summary>آخر الأخبار</summary><div className="eg-exb">
     <p className="eg-use"><b>ده بيفيدك في إيه؟</b> تشوف اللي اتنشر عن الشركة في آخر 48 ساعة ومصدره، من غير تفسير.</p>
     {d === undefined ? <p className="eg-note">بحمّل الأخبار...</p>
-      : d === null ? <p className="eg-note">غير متوفر: ملف الأخبار مش متاح دلوقتي.</p>
+      : d === null ? <p className="eg-note">لسه مش موجود: ملف الأخبار مش متاح دلوقتي.</p>
       : items.length === 0 ? <p className="eg-note">مفيش أخبار في آخر 48 ساعة.</p>
       : <ul className="nw-l">{items.map((x, i) => <li key={i}>
           <b>{x.url ? <a href={x.url} target="_blank" rel="noreferrer">{wd(x.title)}</a> : wd(x.title)}</b>
