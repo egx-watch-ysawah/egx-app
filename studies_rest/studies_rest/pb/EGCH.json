@@ -1,100 +1,102 @@
 {
-  "code": "EGCH",
-  "name_ar": "الصناعات الكيماوية المصرية - كيما",
-  "tier": "3",
-  "status": "no_range",
-  "as_of": "2026-11-26",
-  "price": "10.11",
-  "price_date": "2026-11-26",
-  "basis": "no_range: methods conflict (EGAS precedent)",
-  "review_status": "PENDING (v2)",
-  "headline_ar": "مفيش نطاق لسهم كيما. آخر سعر 10.11.",
-  "method_ar": "الطريقة: مفيش. الشركة خسرانة في آخر ربع معلن، وطريقة مكرر الربحية وطريقة القيمة الدفترية الفرق بين نتايجهم أكتر من 100%.",
-  "no_range_reason_ar": "كيما اتحولت لخسارة 493 مليون جنيه في أول 3 شهور من عامها المالي (يوليو لسبتمبر 2026) بعد زيادة الحد الأدنى لسعر الغاز 65% وخسائر فروق عملة 467 مليون، حسب الشركة، والتوزيعات محجوزة بشروط التمويل. طريقة مكرر الربحية على آخر 12 شهر (الربح 818 مليون، المكرر حوالي 24.5 مرة، والقيمة على مكررات البورصة المرجعية 3.7 لـ 8.2) وطريقة القيمة الدفترية على مضاعفات شركات الأسمدة المقارنة (بتدي حوالي 51 لـ 58) والفرق بينهم أكتر من 100% بمراحل، فمفيش نطاق يعتمد عليه.",
-  "no_range_reason_en": "KIMA swung to a EGP 493m loss in Jul-Sep 2026 (gas floor price +65%, FX losses EGP 467m, dividends withheld per loan covenant). P/E on the TTM (EGP 818m, ~24.5x -> value 3.7-8.2) vs P/B on fertilizer peers (~51-58) conflict far beyond 100%, so no dependable range.",
-  "lines_ar": [
-    "الشركة خسرت 493 مليون جنيه في أول 3 شهور من عامها المالي 2026/2027 (يوليو لسبتمبر 2026) مقابل ربح 483 مليون في الفترة المقابلة، والنتائج لسه تحت المراجعة، حسب إفصاح الشركة 29 أكتوبر 2026.",
-    "سبب التحول حسب الشركة: زيادة الحد الأدنى لسعر الغاز من 5.5 لـ 8.5 دولار للمليون وحدة حرارية (زيادة 65%)، وخسائر فروق عملة 467 مليون، ومصاريف تمويلية 296 مليون.",
-    "أرباح العام المالي المنتهي في يونيو 2026 كانت 1.79 مليار (معدلة بعد تصويبات الجهاز المركزي للمحاسبات)، والتوزيعات محجوزة التزامًا بشروط التمويل المشترك، فمفيش كوبون.",
-    "على آخر 12 شهرًا الربح حوالي 818 مليون والمكرر 24.5 مرة، مقابل موبكو (المصرية للأسمدة) 6.7 مرة، فموبكو بيتداول أرخص بكتير من كيما على الأرباح، وده المقارن الوحيد اللي مكرره مقروء."
-  ],
-  "reference_only": {
-    "pe_ttm": 24.5,
-    "peer_pe_median": 6.74,
-    "line_ar": "للمرجع بس: مكرر الربحية حوالي 24.5 مرة على أرباح آخر 12 شهرًا، مقابل موبكو 6.7 مرة. والسعر أقل من نص القيمة الدفترية للسهم (0.47 مرة، الدفترية 21.64) بس جزء من الدفترية جاي من إعادة تقييم أصول والشركة خسرانة حاليًا."
+ "code": "EGCH",
+ "name_ar": "كيما (الصناعات الكيماوية المصرية)",
+ "status": "range",
+ "price": 10.11,
+ "basis": "P/B من 3 شركات بتروكيماويات وأسمدة على قيمة دفترية 18.45 جنيه للسهم (حقوق ملكية 36,654.2 مليون على 1,986.6 مليون سهم، 30 سبتمبر 2026)",
+ "review_status": "PASS (market reviewer 03:17)",
+ "range": {
+  "low": 41.14,
+  "base": 45.2,
+  "high": 52.95
+ },
+ "width_pct": 28.71,
+ "width_definition": "high/low - 1",
+ "price_marker": "below",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "sensitivity": {
+  "label_ar": "حساسية: الدفترية بدون فائض إعادة تقييم الأراضي (36,654.2 ناقص 19,967.1 على 1,986.6 مليون سهم) = 8.40 للسهم، والسعر عليها 1.20 مرة؛ النطاق على ده 18.7 إلى 24.1",
+  "low": 18.7,
+  "base": 20.6,
+  "high": 24.1,
+  "price_position": "below"
+ },
+ "no_range_reason_ar": null,
+ "eps": {
+  "main": null,
+  "basis": "مفيش ربح يعتمد عليه: الربع الأول من السنة المالية (3 شهور حتى 30 سبتمبر 2026) خسارة 493.1 مليون منها خسارة فروق عملة 467.3 مليون. السنة المالية المنتهية يونيه 2026 ربح حوالي 1.8 مليار (من ستوك أناليسيس، مش من القوائم مباشرة)",
+  "shares": 1986600000,
+  "shares_status": "1,986.6 مليون سهم (قيمة اسمية 5 جنيه) من قوائم سبتمبر 2026",
+  "attributable_status": "قوائم الشركة نفسها (مفيش حقوق أقلية مؤثرة)"
+ },
+ "multiples": {
+  "low": 2.23,
+  "base": 2.45,
+  "high": 2.87,
+  "labels": "مكرر قيمة دفترية أقل/وسيط/أعلى لـ 3 شركات بجلسة 26 نوفمبر (n أقل من 4 فبنستخدم أقل ووسيط وأعلى قيمة): MFPC 2.23 (أسمدة)، SKPC 2.45 (بتروكيماويات)، ABUK 2.87 (أسمدة)"
+ },
+ "peers": [
+  {
+   "name": "موبكو (MFPC) — أسمدة",
+   "pb": 2.23,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
   },
-  "dossier_only_not_on_card": "P/B peer basis: MFPC 2.23, ABUK 2.87, SKPC 2.45, EFIC 4.91 (TradingView 26 Nov 2026); Q1 2.34 / median 2.66 / Q3 3.89 x bvps 21.64 = 50.6/57.6/84.2. P/E basis: EPS TTM 0.412 x 8.9/13.7/20 (EGX non-finance refs) = 3.7/5.6/8.2. Conflict >6x -> no_range. Shares 1,986.58m (capital EGP 9.93bn, par 5; increase completed Jul 2024, no pending action). TTM = FY25/26 adjusted 1,794 - Q1 FY25/26 482.71 + Q1 FY26/27 (-493.08) = 818.2m.",
-  "confidence_ar": "ثقة ضعيفة جدًا: النتائج الفصلية لسه تحت المراجعة، وسعر الغاز وأسعار الصرف بيحركوا النتايج بعنف.",
-  "confidence_level": "very_weak_to_weak",
-  "peers": [
-    {
-      "name": "Misr Fertilizers MOPCO (MFPC)",
-      "pe": 6.74,
-      "pb": 2.23,
-      "date": "2026-11-26",
-      "source": "TradingView scanner"
-    },
-    {
-      "name": "Abu Qir Fertilizers (ABUK)",
-      "pe": null,
-      "pb": 2.87,
-      "date": "2026-11-26",
-      "source": "TradingView scanner"
-    },
-    {
-      "name": "Sidi Kerir Petrochemicals (SKPC)",
-      "pe": null,
-      "pb": 2.45,
-      "date": "2026-11-26",
-      "source": "TradingView scanner"
-    },
-    {
-      "name": "Egyptian Financial & Industrial (EFIC)",
-      "pe": null,
-      "pb": 4.91,
-      "date": "2026-11-26",
-      "source": "TradingView scanner"
-    }
-  ],
-  "peer_stats": {
-    "note": "P/B peers for the conflicting book-value basis only; not used for a range"
+  {
+   "name": "سيدي كرير للبتروكيماويات (SKPC) — بتروكيماويات",
+   "pb": 2.45,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
   },
-  "sources": [
-    {
-      "label": "Egyin: Kima loss EGP 493.1m Jul-Sep 2026 with company-stated causes",
-      "url": "https://www.egyin.com/article/157100",
-      "date": "2026-10-29"
-    },
-    {
-      "label": "Capital News EG: Kima Q1 FY2026/27 loss 493.08m",
-      "url": "https://capitalnewseg.com/267627/",
-      "date": "2026-10-29"
-    },
-    {
-      "label": "Al Borsaa: loss + dividends withheld per joint financing terms",
-      "url": "https://www.alborsaanews.com/2026/10/29/2002785",
-      "date": "2026-10-29"
-    },
-    {
-      "label": "Al Eqaria: Kima adjusted FY2025/26 profit EGP 1.794bn after CAO corrections",
-      "url": "https://www.aleqaria.com.eg/post/details/349617",
-      "date": "2026-09-10"
-    },
-    {
-      "label": "Al Borsaa: EGP 4bn capital increase completed (capital to 9.93bn) and use of proceeds",
-      "url": "https://www.alborsaanews.com/2026/02/19/1950592",
-      "date": "2026-02-19"
-    },
-    {
-      "label": "TradingView scanner (price, P/B, bvps, shares, peer multiples)",
-      "url": "https://scanner.tradingview.com/egypt/scan",
-      "date": "2026-11-26"
-    }
-  ],
-  "open_caveats": [
-    "Q1 FY2026/27 results are still under review per the company",
-    "TTM built across a fiscal year ending June (FY25/26 adjusted profit 1,794m - Q1 FY25/26 482.71m + Q1 FY26/27 -493.08m = 818.2m)",
-    "book value per share 21.64 includes asset revaluations; its composition not verified line by line",
-    "gas price and FX move results violently; any range would be spurious precision"
-  ]
+  {
+   "name": "أبو قير للأسمدة (ABUK) — أسمدة",
+   "pb": 2.87,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
+  }
+ ],
+ "peer_stats": {
+  "n": 3,
+  "median": 2.45,
+  "q1": null,
+  "q3": null,
+  "note": "3 شركات بس (أقل من الحد)، فالنطاق من أقل لأعلى مضاعف. الشركات التلاتة كسبانة وكيما خسرانة الربع الأخير",
+  "quartile_method": "interpolated",
+  "quartile_note_ar": "الأرباع محسوبة بالاستيفاء الخطي عند الموضع p في (n ناقص 1) بين القيمتين المحيطتين، ووسيط العدد الزوجي = متوسط القيمتين في النص"
+ },
+ "headline_ar": "السعر 10.11 تحت النطاق التقريبي (41.14 إلى 52.95) بحوالي 75%.",
+ "method_ar": "الطريقة: مكرر قيمة دفترية من 2.23 لـ 2.87 مرة (أقل لأعلى مضاعف بين 3 شركات) على القيمة الدفترية للسهم 18.45 جنيه.",
+ "lines_ar": [
+  "خسارة الربع الأول من السنة المالية (3 شهور حتى 30 سبتمبر 2026) 493.1 مليون، منها خسارة فروق عملة 467.3 مليون. السنة المالية المنتهية يونيه 2026 ربحها حوالي 1.8 مليار.",
+  "القيمة الدفترية للسهم 18.45 جنيه؛ فائض إعادة تقييم أراضي 19,967.1 مليون جوه حقوق الملكية 36,654.2 مليون — بدونه الدفترية 8.40 للسهم والسعر عليها 1.20 مرة.",
+  "السعر يساوي 0.55 مرة الدفترية الكاملة، والشركات التلاتة المقارنة بين 2.23 و 2.87 مرة.",
+  "المراجع متحفظ على 12 نقطة في قوائم سبتمبر 2026."
+ ],
+ "confidence_ar": "ثقة ضعيفة جدًا: الشركة خسرانة في آخر ربع، وأكتر من نص حقوق الملكية إعادة تقييم أراضي، والمقارنة بـ 3 شركات كسبانة بس، والمراجع متحفظ.",
+ "confidence_level": "very_weak_to_weak",
+ "sources": [
+  {
+   "label": "قوائم 3 شهور حتى 30 سبتمبر 2026 (دراسة التطبيق EGCH-v1.1)",
+   "url": "https://egx-watch-ysawah.github.io/egx-app/",
+   "date": "2026-11-26"
+  },
+  {
+   "label": "مضاعفات الشركات المقارنة (فيد TradingView عبر التطبيق)",
+   "url": "https://egx-watch-ysawah.github.io/egx-app/",
+   "date": "2026-11-26"
+  },
+  {
+   "label": "ربح السنة المالية يونيه 2026 التقريبي (StockAnalysis)",
+   "url": "https://stockanalysis.com/quote/egx/EGCH/",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "رقم ربح سنة يونيه 2026 من ستوك أناليسيس مش من القوائم مباشرة",
+  "فائض إعادة التقييم ممكن يتحول لأرباح مرحلة عند البيع — ده غير مؤكد"
+ ],
+ "tier": 2,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }
