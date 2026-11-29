@@ -1,213 +1,79 @@
 {
  "code": "MEGM",
- "name_ar": null,
- "tier": 2,
- "confidence_ar": "ثقة منخفضة جدا: P/B بس، 29 شركة من قطاع أوسع مش نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "name_ar": "الشرق الأوسط لصناعة الزجاج",
+ "status": "range",
  "price": 12.54,
- "price_date": "2026-11-26",
- "own_bvps": 33.99,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 0.37,
- "peer_level": "sector",
- "peer_group_feed_label": "Process Industries",
- "n_peers": 29,
- "peers": [
+ "basis": "app reference P/E set 8.9/13.7/20.0 (base=median 13.7) on TTM EPS 13.53 EGP from filed statements",
+ "review_status": "PASS (market reviewer 03:17)",
+ "range": {
+  "low": 120.42,
+  "base": 185.36,
+  "high": 270.6
+ },
+ "width_pct": 124.7,
+ "width_definition": "high/low - 1",
+ "price_marker": "below",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "headline_ar": "السعر 12.54 تحت أول النطاق التقريبي (120.42 إلى 270.60) بحوالي 90%.",
+ "method_ar": "الطريقة: مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20 مرة، والأساس هو الوسيط 13.7) على ربح السهم 13.53 جنيه لآخر 12 شهر، لأن مفيش مضاعف ربحية منشور لشركة تعبئة وتغليف تانية في مورد البيانات.",
+ "lines_ar": [
+  "ربح آخر 12 شهر 847.2 مليون جنيه: سنة 2025 كلها 1,049.5 مليون، نشيل 9 شهور 2025 (864.4 مليون) ونضيف 9 شهور 2026 (662.1 مليون)، على 62.628 مليون سهم من القوائم.",
+  "ربح السهم المطبوع لـ 9 شهور 2026 هو 9.39 جنيه، أقل من صافي الربح على عدد الأسهم لأنه بيخصم حصة تقديرية للعاملين. لو اعتمدنا المطبوع النطاق ينزل بحوالي 11%.",
+  "9 شهور 2026 فيها خسارة ترجمة عملة 160.3 مليون مرتبطة بقرض دولاري، مقابل ربح ترجمة 125.9 مليون في الفترة المقابلة، فالربح متقلب بسبب البند ده.",
+  "القيمة الدفترية للسهم 33.99 والسعر حوالي 0.37 منها. مينا جلاس القابضة مالكة 93.01% والتداول الحر 0.65% بس، وآخر سعر ثابت من 12 نوفمبر 2026 بطباعة حجم صفر وقتها، يعني السعر مش سعر سوق حقيقي."
+ ],
+ "confidence_ar": "ثقة ضعيفة: القوائم بفحص محدود من غير تحفظ والحساب واضح، بس السعر شبه مجمد والتداول الحر أقل من 1%، فالفجوة بين السعر والنطاق طبيعية هنا ومش معناها إن السهم رخيص.",
+ "confidence_level": "weak",
+ "sources": [
   {
-   "code": "EGCH",
-   "name_ar": "كيما",
-   "pb": 0.46718671803410045,
-   "price": 10.11
+   "label": "قوائم 9 شهور 2026، إفصاح الشركة (أرشيف الإفصاحات)",
+   "url": "https://foudalens.com/disclosures/MEGM.CA/financial_statement/2026-11-03_297000_1.pdf",
+   "date": "2026-11-03"
   },
   {
-   "code": "EPPK",
-   "name_ar": null,
-   "pb": 0.9781252000256032,
-   "price": 9.78
+   "label": "قرارات مجلس الإدارة 3 نوفمبر 2026 (أرشيف الإفصاحات)",
+   "url": "https://numbstr.com/disclosures/8a71e25e-20ce-455c-9770-0e80f4d922aa",
+   "date": "2026-11-03"
   },
   {
-   "code": "UNIP",
-   "name_ar": "يونيباك",
-   "pb": 1.3530420277095592,
-   "price": 0.292
+   "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
   },
   {
-   "code": "POUL",
-   "name_ar": "القاهرة للدواجن",
-   "pb": 1.5882132716960862,
-   "price": 6.83
-  },
-  {
-   "code": "GTWL",
-   "name_ar": null,
-   "pb": 1.7932153696489332,
-   "price": 124
-  },
-  {
-   "code": "IFAP",
-   "name_ar": null,
-   "pb": 1.8782838939224693,
-   "price": 15.89
-  },
-  {
-   "code": "MFPC",
-   "name_ar": "موبكو",
-   "pb": 2.2329977463656885,
-   "price": 36.79
-  },
-  {
-   "code": "SKPC",
-   "name_ar": "سيدي كرير للبتروكيماويات",
-   "pb": 2.4541761898163372,
-   "price": 14.7
-  },
-  {
-   "code": "SUGR",
-   "name_ar": null,
-   "pb": 2.612510889848687,
-   "price": 49.63
-  },
-  {
-   "code": "NEDA",
-   "name_ar": null,
-   "pb": 2.6472606843659103,
-   "price": 2.43
-  },
-  {
-   "code": "ABUK",
-   "name_ar": "ابوقير للاسمدة",
-   "pb": 2.874952664407077,
-   "price": 73.49
-  },
-  {
-   "code": "CEFM",
-   "name_ar": null,
-   "pb": 3.210277165158947,
-   "price": 120.06
-  },
-  {
-   "code": "MEPA",
-   "name_ar": "العبوات الطبية",
-   "pb": 3.6603849123509393,
-   "price": 1.28
-  },
-  {
-   "code": "MICH",
-   "name_ar": null,
-   "pb": 3.66788005983321,
-   "price": 45.02
-  },
-  {
-   "code": "RKAZ",
-   "name_ar": null,
-   "pb": 4.0900865089908685,
-   "price": 3.91
-  },
-  {
-   "code": "EFIC",
-   "name_ar": null,
-   "pb": 4.911872016244707,
-   "price": 152.49
-  },
-  {
-   "code": "EPCO",
-   "name_ar": null,
-   "pb": 4.9535454095132225,
-   "price": 8.2
-  },
-  {
-   "code": "UEFM",
-   "name_ar": null,
-   "pb": 5.02916386769749,
-   "price": 476
-  },
-  {
-   "code": "MILS",
-   "name_ar": null,
-   "pb": 5.911320374907329,
-   "price": 132.44
-  },
-  {
-   "code": "SPIN",
-   "name_ar": null,
-   "pb": 6.260187167254668,
-   "price": 14.71
-  },
-  {
-   "code": "ISMA",
-   "name_ar": "الاسماعيلية مصر للدواجن",
-   "pb": 7.998389183538827,
-   "price": 18.67
-  },
-  {
-   "code": "MPCO",
-   "name_ar": "المنصورة للدواجن",
-   "pb": 8.39355446833341,
-   "price": 1.87
-  },
-  {
-   "code": "SCFM",
-   "name_ar": null,
-   "pb": 11.461996899228208,
-   "price": 209
-  },
-  {
-   "code": "MOSC",
-   "name_ar": null,
-   "pb": 11.544806853316063,
-   "price": 283.41
-  },
-  {
-   "code": "ELNA",
-   "name_ar": null,
-   "pb": 13.380824684585098,
-   "price": 39.22
-  },
-  {
-   "code": "DTPP",
-   "name_ar": null,
-   "pb": 17.00743852902866,
-   "price": 57.32
-  },
-  {
-   "code": "AIFI",
-   "name_ar": "اطلس لاستصلاح الاراضى",
-   "pb": 17.574692442882252,
-   "price": 2.5
-  },
-  {
-   "code": "APSW",
-   "name_ar": null,
-   "pb": 30.584781012967948,
-   "price": 7.5
-  },
-  {
-   "code": "SNFC",
-   "name_ar": null,
-   "pb": 39.09336660428363,
-   "price": 11.28
+   "label": "سعر السوق (ستارتا ماركتس، متأخر)",
+   "url": "https://startamarkets.com/api/v1/egx/stock/MEGM",
+   "date": "2026-11-12"
   }
  ],
- "multiples": {
-  "low": 2.454,
-  "median": 4.09,
-  "high": 8.394,
-  "min": 0.46718671803410045,
-  "max": 39.09336660428363
- },
- "range": {
-  "low": 83.417,
-  "base": 139.022,
-  "high": 285.297
- },
- "price_marker": "below_all",
- "review_flags": [
-  "peer P/B spread very wide (min 0.47, max 39.09, median 4.09)",
-  "feed drift: peer P/B changed vs 12:21 file: NEDA,CEFM,MILS,SCFM"
+ "open_caveats": [
+  "ربح السهم المطبوع يخصم حصة تقديرية للعاملين مبلغها مش منشور",
+  "مورد السعر بيحسب القيمة السوقية على 75.1 مليون سهم والقوائم تقول 62.628 مليون، اعتمدنا رقم القوائم",
+  "مجموعة التغطية بتاعتنا حكم مش قاعدة"
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B5"
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26",
+ "eps": {
+  "main": 13.53,
+  "basis": "TTM: FY2025 1,049.53m - 9M2025 864.4m + 9M2026 662.1m = 847.23m over 62,627,993 shares (standalone, no minority)",
+  "shares": 62627993,
+  "shares_status": "from filed 9M2026 statements; capital unchanged since 2024, no bonus or split found",
+  "attributable_status": "standalone statements, no minority interest"
+ },
+ "multiples": {
+  "low": 8.9,
+  "base": 13.7,
+  "high": 20.0,
+  "labels": "app reference set (no peer P/E in feed); base = median of set"
+ },
+ "below_range_pct": -89.6,
+ "peer_stats": {
+  "n": 0,
+  "note": "no listed peers at this scale in glass; app coverage set 8.9/13.7/20.0 used instead",
+  "interpolation": "linear at position p*(n-1) where quartiles apply"
+ }
 }
