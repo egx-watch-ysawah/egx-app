@@ -1,30 +1,67 @@
 {
- "code": "NMIN",
- "name_ar": "النصر للتعدين",
- "app_batch": "B5",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no industry label in feed",
-  "feed 52-week low = high = last price: no trading range",
-  "Arab Finance profile: ISIN EGS14041C015, market NOPL, sector Basic Resources, profile last updated 08/04/2026, price shown 0. The profile does not say why there is no trading.",
-  "status from stock_status.json v17 (not_trading_yet): https://english.mubasher.info/news/4593626/EGX-greenlights-provisional-listing-of-El-Nasr-Mining-at-EGP-600m-capital/"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
- "price": 10,
- "method": "none",
- "confidence": "none",
- "confidence_ar": "ثقة منعدمة: مفيش تداول في بياناتنا ومفيش نطاق سعري. مقيد مؤقتا في البورصة ولسه ماتداولش، والسعر الظاهر 10 جنيه هو القيمة الاسمية للسهم مش سعر تداول (آخر معلومة عندنا: 6 نوفمبر 2026).",
- "rung": null,
- "range": null,
- "profile": {
-  "isin": "EGS14041C015",
-  "market": "NOPL",
-  "sector": "Basic Resources",
-  "price_shown": "0",
-  "last_updated": "08/04/2026",
-  "source": "arabfinance.com/en/home/companyprofile/nmin (fetched 28 Nov 2026)"
- },
- "status_kind": "confirmed_temporary_listing",
- "status_source": "https://english.mubasher.info/news/4593626/EGX-greenlights-provisional-listing-of-El-Nasr-Mining-at-EGP-600m-capital/"
+  "code": "NMIN",
+  "name_ar": "النصر للتعدين",
+  "status": "range",
+  "price": 10,
+  "basis": "P/E من مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 80.17 (سنة مالية 2025/2026 المنتهية 30 يونيه 2026: صافي ربح 4.81 مليار على 60 مليون سهم = 80.17 (من بيان الجمعية العمومية))",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 713.48,
+    "base": 1098.28,
+    "high": 1603.33
+  },
+  "width_pct": 124.72,
+  "width_definition": "high/low - 1",
+  "price_marker": "none",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "eps": {
+    "main": 80.1667,
+    "basis": "سنة مالية 2025/2026 المنتهية 30 يونيه 2026: صافي ربح 4.81 مليار على 60 مليون سهم = 80.17 (من بيان الجمعية العمومية)",
+    "shares": 60000000,
+    "shares_status": "رأس المال 600 مليون = 60 مليون سهم بقيمة اسمية 10 جنيه",
+    "attributable_status": "من بيان الجمعية العمومية"
+  },
+  "multiples": {
+    "low": 8.9,
+    "base": 13.7,
+    "high": 20.0,
+    "labels": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) — السهم قيد مؤقت من غير تداول ومفيش شركات مقارنة مؤكدة"
+  },
+  "peers": [],
+  "peer_stats": {
+    "n": 0,
+    "note": "قيد مؤقت من غير تداول — مفيش مقارنة سوقية مباشرة",
+    "quartile_method": "interpolated",
+    "quartile_note_ar": "الأرباع محسوبة بالاستيفاء الخطي عند الموضع p في (n ناقص 1) بين القيمتين المحيطتين، ووسيط العدد الزوجي = متوسط القيمتين في النص"
+  },
+  "headline_ar": "NMIN: النطاق 713.48 إلى 1603.33 جنيه على مضاعفات مجموعة التغطية مضروبة في ربح سهم 80.17 (سنة 2025/2026 المعلنة)؛ لا يوجد سعر تداول لحد 26 نوفمبر — السعر المعروض 10 هو القيمة الاسمية وليس تداولًا",
+  "method_ar": "الطريقة: مكرر ربحية من مجموعة التغطية (8.9 / 13.7 / 20.0 مرة) على ربح سهم 80.17 جنيه.",
+  "lines_ar": [
+    "السعر المعروض 10 جنيه هو القيمة الاسمية (سعر مرجعي للقيد المؤقت) — السهم مش متداول فعليًا لحد 26 نوفمبر 2026.",
+    "إيراد السنة 8.207 مليار وصافي الربح 4.81 مليار (باور نيوز، 7 أكتوبر 2026). ملاحظة: مصدر تاني كتب 8.207 مليار كأنها الربح — ده رقم الإيراد، والربح 4.81 مليار.",
+    "حقوق الملكية 9.131 مليار، يعني القيمة الدفترية حوالي 152.2 جنيه للسهم.",
+    "القيد المؤقت اتعمل أبريل 2026 ومفيش تداول."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدًا: قيد مؤقت من غير تداول، والسعر المعروض قيمة اسمية، والنتائج من بيانات جمعية عمومية مش قوائم مفصلة.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "نتائج 2025/2026 (باور نيوز)",
+      "url": "https://powernews.cc/?p=290283",
+      "date": "2026-10-07"
+    },
+    {
+      "label": "القيد المؤقت (مباشر)",
+      "url": "https://www.mubasher.info/news/4592103/",
+      "date": "2026-04-01"
+    }
+  ],
+  "open_caveats": [
+    "هامش الربح 59% محتاج تفصيل من القوائم الكاملة"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26"
 }
