@@ -68,7 +68,7 @@ const cairoDay = () => T(new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Ca
 // Overview block: price now, US rate, next event, chart. No verdict, no strength rating.
 export function VerdictVisual() {
   const g = useGoldPx();
-  const dd = (d: string) => { const n = Math.round((T(d) - cairoDay()) / 864e5); return n >= 0 ? String(n) : '—'; };
+  const dd = (d: string) => { const n = Math.round((T(d) - cairoDay()) / 864e5); return n >= 0 ? String(n) : '-'; };
   return <section className="gd-card gf" id="gld-verdict"><h3>الذهب بالأرقام</h3>
     <div className="gf-t3 two">
       <span><i>سعر الأونصة دلوقتي</i><b className="gr" dir="ltr">{g.live ? g.p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : n0(g.p)}</b><em>دولار · {g.live ? 'gold-api لايف' : g.src}</em></span>
@@ -106,7 +106,7 @@ export function ForecastBoard() {
           <div className="gf-g"><b className={cl(gp)} dir="ltr">{a.hi ? pc((a.v / g.p - 1) * 100) + ' / ' + pc((a.hi / g.p - 1) * 100) : pc(gp)}</b><small>{adt(a.d)}</small></div>
           <p className="gf-e">{a.kind}{a.pub ? ' · ' + a.pub : ''} · {a.urls.map(([t, u], i) => <React.Fragment key={u}>{i ? ' · ' : ''}<a href={u} target="_blank" rel="noreferrer">{t}</a></React.Fragment>)}</p>{a.extra ? <p className="gf-e">{a.extra}</p> : null}
         </div>; })}
-        <div className="gf-tr wb"><span className="gf-n na">—</span>
+        <div className="gf-tr wb"><span className="gf-n na">-</span>
           <div className="gf-m"><b>البنك الدولي</b><span className="gf-wb" dir="ltr">{WB.map(w => <span key={w.y}><i>{w.y}</i><b>{n0(w.v)}</b></span>)}</span></div>
           <p className="gf-e">متوسط السنة كلها، مش سعر يوم (28 أكتوبر). مش على الرسم. <a href={WB_URL} target="_blank" rel="noreferrer">المصدر</a></p></div>
       </div>
