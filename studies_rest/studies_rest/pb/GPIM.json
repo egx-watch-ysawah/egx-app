@@ -1,90 +1,78 @@
 {
   "code": "GPIM",
   "name_ar": "جي بي آي للنمو العمراني",
-  "tier": "3",
-  "status": "no_range",
-  "as_of": "2026-11-26",
-  "price": "1.55",
-  "price_date": "2026-11-26",
-  "basis": "no_range: market prices the land bank, not accounting earnings or book (EGAS precedent)",
-  "review_status": "PENDING (v2)",
-  "headline_ar": "مفيش نطاق لسهم جي بي آي للنمو العمراني. آخر سعر 1.55.",
-  "method_ar": "الطريقة: مفيش. مكرر الربحية حوالي 176 مرة والمضاعف الدفتري 13.4 مرة، والاتنين بعيد جدًا عن الشركات المقارنة.",
-  "no_range_reason_ar": "أرباح الشركة المحاسبية صغيرة جدًا جنب حجمها في السوق: آخر 12 شهر ربح حوالي 14.4 مليون جنيه بس على قيمة سوقية 2.5 مليار، يعني مكرر ربحية حوالي 176 مرة، وأرباح شركات العقارات بتتسجل عند التسليم فبتطلع متذبذبة جدًا. والقيمة الدفترية للسهم 0.12 جنيه والسعر 13.4 مرة منها مقابل 0.4 لـ 3.2 عند الشركات العقارية المشابهة (26 نوفمبر). ومفيش مصدر مجاني موثوق يقيم أصول الشركة العقارية، فمفيش طريقة تدينا نطاق يعتمد عليه.",
-  "no_range_reason_en": "TTM accounting profit ~14.4m on a 2.54bn market cap (P/E ~176x; real estate profits book on delivery and are lumpy). P/B 13.4x vs 0.4-3.2 for listed real estate peers (26 Nov 2026). No free reliable source values the company's real estate assets, so no method yields a dependable range.",
-  "lines_ar": [
-    "أرباح 2025 كلها 17.7 مليون جنيه (ربح السهم 0.0083، نمو 18%)، وأول 9 شهور 2026 جابت 3.4 مليون بس (انخفاض 49%)، حسب إفصاحات الشركة.",
-    "آخر 12 شهر ربحها حوالي 14.4 مليون (17.7 ناقص 6.7 زائد 3.4)، والقيمة السوقية 2.5 مليار، يعني مكرر ربحية حوالي 176 مرة.",
-    "القيمة الدفترية للسهم 0.12 جنيه والسعر 13.4 مرة منها، مقابل 0.4 لـ 3.2 عند الشركات العقارية المشابهة (26 نوفمبر).",
-    "ومفيش مصدر مجاني موثوق يقيم أصول الشركة العقارية، فمفيش نطاق يعتمد عليه."
-  ],
-  "reference_only": {
-    "pe_ttm": 176,
-    "line_ar": "للمرجع بس: مكرر الربحية حوالي 176 مرة على أرباح آخر 12 شهر (حوالي 14.4 مليون بس)، والسعر 13.4 مرة القيمة الدفترية للسهم مقابل 0.4 لـ 3.2 عند الشركات المشابهة."
+  "status": "range",
+  "price": 1.55,
+  "basis": "P/B من 11 شركة تطوير عقاري على قيمة دفترية 0.1156 جنيه للسهم (حقوق ملكية 189.1 مليون على 1,636.4 مليون سهم، 30 سبتمبر 2026)",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 0.186,
+    "base": 0.193,
+    "high": 0.22
   },
-  "dossier_only_not_on_card": "TTM = FY25 17.701 - 9M25 6.673 + 9M26 3.384 = 14.412m -> EPS 0.0088 on 1,636.36m shares -> P/E 176. Real estate peer P/Bs (scanner 26 Nov): ELKA 0.42, AMER 1.60, PHDC 1.60, OCDI 1.83, HELI 2.41, AREH 3.17. Peer P/Es: OCDI 7.6, MASR 4.4, ARAB 27.4 (ARAB itself tiny-earnings land co). Former name: Al Masryeen for Investment & Urban Development.",
-  "confidence_ar": "ثقة ضعيفة جدًا: الطريقتين بعيد جدًا عن المقارنين ومفيش مصدر مجاني يقيم الأصول.",
-  "confidence_level": "very_weak_to_weak",
+  "width_pct": 18.28,
+  "width_definition": "high/low - 1",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 604.55,
+  "no_range_reason_ar": null,
+  "eps": {
+    "main": 0.002754,
+    "basis": "run-rate: ربح 9 شهور 2026 = 3.38 مليون محوّل لسنة = 4.51 مليون على 1,636.4 مليون سهم = 0.0028. ربح السهم المطبوع 0.0016 بعد خصوم تقديرية (حصة عاملين ومكافأة مجلس). فايدة الودائع 4.7 مليون أكبر من الربح قبل الضريبة كله",
+    "shares": 1636363630,
+    "shares_status": "1,636,363,630 سهم بقيمة اسمية 10 قروش (ملاحظة رقم 21 في القوائم)",
+    "attributable_status": "قوائم منفصلة، مفيش قوائم مجمعة"
+  },
+  "multiples": {
+    "low": 1.605,
+    "base": 1.67,
+    "high": 1.9,
+    "labels": "مكرر قيمة دفترية q1/وسيط/q3 لـ 11 شركة تطوير عقاري (جدول الـ QA الموحد بجلسة 26 نوفمبر): PHDC 1.60، OCDI 1.78، ORHD 1.87، OBRI 2.37، ELSH 1.67، EHDR 1.93، ELKA 0.42، EMFD 0.88، TMGH 1.63، HELI 2.41، AMER 1.61"
+  },
   "peers": [
     {
-      "name": "Orascom Development (OCDI)",
-      "pe": 7.58,
-      "pb": 1.83,
+      "name": "جدول QA الموحد للمطورين (11 شركة): الأقل ELKA 0.42، الوسيط ELSH 1.67، الأعلى HELI 2.41",
+      "pb": 1.67,
       "date": "2026-11-26",
-      "source": "TradingView scanner"
-    },
-    {
-      "name": "Palm Hills (PHDC)",
-      "pe": null,
-      "pb": 1.6,
-      "date": "2026-11-26",
-      "source": "TradingView scanner"
-    },
-    {
-      "name": "Amer Group (AMER)",
-      "pe": null,
-      "pb": 1.6,
-      "date": "2026-11-26",
-      "source": "TradingView scanner"
-    },
-    {
-      "name": "El Kahera Housing (ELKA)",
-      "pe": null,
-      "pb": 0.42,
-      "date": "2026-11-26",
-      "source": "TradingView scanner"
-    },
-    {
-      "name": "Arab Real Estate (AREH)",
-      "pe": null,
-      "pb": 3.17,
-      "date": "2026-11-26",
-      "source": "TradingView scanner"
+      "source": "جدول QA الموحد (فيد 26 نوفمبر، قوائم سبتمبر 2026)"
     }
   ],
   "peer_stats": {
-    "note": "peer multiples shown to demonstrate why both methods are unreadable for GPIM; no stats computed"
+    "n": 11,
+    "median": 1.67,
+    "q1": 1.605,
+    "q3": 1.9,
+    "note": "مجموعة كبيرة نسبيًا (11 شركة) ومضاعفاتها معقولة، بس جي بي آي أصغر بكتير منهم وربحها من فايدة الودائع",
+    "quartile_method": "interpolated",
+    "quartile_note_ar": "الأرباع محسوبة بالاستيفاء الخطي عند الموضع p في (n ناقص 1) بين القيمتين المحيطتين، ووسيط العدد الزوجي = متوسط القيمتين في النص"
   },
+  "headline_ar": "السعر 1.55 أعلى من النطاق التقريبي (0.186 إلى 0.22) بحوالي 605%.",
+  "method_ar": "الطريقة: مكرر قيمة دفترية من 1.605 لـ 1.90 مرة (من الربع الأقل للربع الأعلى لـ 11 شركة تطوير عقاري، والوسيط 1.67) على القيمة الدفترية للسهم 0.1156 جنيه.",
+  "lines_ar": [
+    "الشركة صغيرة: إيرادها الأساسي إيجار عقار استثماري (10.1 مليون في 9 شهور) ومبيعات وحدات قليلة (3.4 مليون، وصفر في الربع التالت).",
+    "ربح 9 شهور 2026 = 3.38 مليون (نزل 49% عن السنة اللي فاتت)، وفايدة الودائع 4.7 مليون أكبر من الربح قبل الضريبة كله.",
+    "السعر 1.55 يساوي حوالي 13.4 مرة القيمة الدفترية، والمطورين الكبار بيتداولوا حوالي 1.7 مرة.",
+    "المراجع (هشام لبيب وشركاه، فحص محدود 27 أكتوبر 2026) غير متحفظ، بس لفت انتباه لعقار استثماري بـ 101.9 مليون مشترى حديثًا."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدًا: ربح صغير وفايدة الودائع أكبر من الربح قبل الضريبة، والشركة أصغر بكتير من المطورين اللي اتقارنت بيهم.",
+  "confidence_level": "very_weak_to_weak",
   "sources": [
     {
-      "label": "Al Mal: FY2025 profit 17.7m (+18%)",
-      "url": "https://almalnews.com/2100826/",
-      "date": "2026-02-26"
+      "label": "قوائم 9 شهور 2026 (دراسة التطبيق GPIM من القوائم)",
+      "url": "https://egx-watch-ysawah.github.io/egx-app/",
+      "date": "2026-11-26"
     },
     {
-      "label": "Zawya/Arab Finance: FY2025 profit 17.701m, EPS 0.0083",
-      "url": "https://www.zawya.com/en/capital-markets/equities/egypt-gpi-for-urban-growth-records-18.03-yoy-increase-in-2025-profits-357289",
-      "date": "2026-02-26"
-    },
-    {
-      "label": "Arab Finance: 9M 2026 profit 3.384m vs 6.673m (-49.28%)",
-      "url": "https://www.arabfinance.com/ar/news/newdetails/",
-      "date": "2026-10-28"
-    },
-    {
-      "label": "TradingView scanner: price 1.55, pb 13.41, bvps 0.116, shares 1,636.36m; real estate peer multiples",
-      "url": "https://scanner.tradingview.com/egypt/scan",
+      "label": "جدول الـ QA الموحد لمكررات المطورين",
+      "url": "https://egx-watch-ysawah.github.io/egx-app/",
       "date": "2026-11-26"
     }
-  ]
+  ],
+  "open_caveats": [
+    "اسم الشركة في مصدر قديم مختلف (المصريين للاستثمار) — اعتمدنا اسم الدراسة: جي بي آي للنمو العمراني",
+    "القيمة السوقية للعقار الاستثماري مش معلنة"
+  ],
+  "tier": 2,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26"
 }
