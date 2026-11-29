@@ -2,16 +2,11 @@ import React, { useEffect, useState } from 'react';
 
 // EGX session: Sunday to Thursday, Cairo time: continuous trading 10:00 to 14:15, closing auction until 14:30 (EFG Hermes trading guide, exchange decision 681/2021, verified by the market-structure expert 2026-11-28).
 // Holidays: official national holidays 2026 from presidency.eg (read 2026-11-27). Dates after 2026 are NOT known here: no invented dates.
-const OPEN = 10 * 60, CLOSE = 14 * 60 + 15;
+import HOLS from '../egx_holidays.json';
+import { SESSION_OPEN as OPEN, SESSION_CLOSE as CLOSE, isTradingDay } from '../feed'; // one session constant and one holiday list, shared with the data window
 const H_YEAR = 2026;
-const HOL: Record<string, string> = {
-  '2026-01-07': 'عيد الميلاد المجيد', '2026-01-29': 'ثورة 25 يناير وعيد الشرطة',
-  '2026-03-19': 'عيد الفطر', '2026-03-20': 'عيد الفطر', '2026-03-21': 'عيد الفطر', '2026-03-22': 'عيد الفطر', '2026-03-23': 'عيد الفطر',
-  '2026-04-13': 'شم النسيم', '2026-04-25': 'عيد تحرير سيناء', '2026-05-07': 'عيد العمال', '2026-05-26': 'وقفة عرفات',
-  '2026-05-27': 'عيد الأضحى', '2026-05-28': 'عيد الأضحى', '2026-05-29': 'عيد الأضحى', '2026-05-30': 'عيد الأضحى', '2026-05-31': 'عيد الأضحى',
-  '2026-06-18': 'رأس السنة الهجرية', '2026-07-02': 'ثورة 30 يونيو', '2026-07-23': 'ثورة 23 يوليو',
-  '2026-08-27': 'المولد النبوي', '2026-10-06': 'عيد القوات المسلحة',
-};
+const HOL: Record<string, string> = ((HOLS as any).names || {}) as Record<string, string>; // names and dates come from egx_holidays.json only
+if (typeof console !== 'undefined' && !((HOLS as any).dates || []).length) console.warn('egx_holidays.json has no dates');
 const DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 
@@ -23,13 +18,15 @@ const cairo = (d: Date) => {
 const key = (y: number, m: number, d: number) => y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
 const dow = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d)).getUTCDay();
 const addDay = (y: number, m: number, d: number) => { const t = new Date(Date.UTC(y, m - 1, d + 1)); return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() }; };
-const trading = (y: number, m: number, d: number) => { const w = dow(y, m, d); return w <= 4 && !HOL[key(y, m, d)]; };
+const trading = isTradingDay;
 const fmtD = (y: number, m: number, d: number) => DAYS[dow(y, m, d)] + ' ' + d + ' ' + MONTHS[m - 1];
 const hm = (min: number) => { const h = Math.floor(min / 60), mm = min % 60; return (h > 12 ? h - 12 : h) + ':' + String(mm).padStart(2, '0') + (h >= 12 ? ' م' : ' ص'); };
 
 export function marketState(now: Date) {
   const c = cairo(now);
-  const hol = HOL[key(c.y, c.m, c.d)];
+  const k0 = key(c.y, c.m, c.d);
+  const isHol = !trading(c.y, c.m, c.d) && dow(c.y, c.m, c.d) <= 4;
+  const hol = isHol ? (HOL[k0] || 'إجازة رسمية') : undefined;
   const today = trading(c.y, c.m, c.d);
   let next = { y: c.y, m: c.m, d: c.d };
   let unknown = false;
@@ -39,7 +36,7 @@ export function marketState(now: Date) {
   let st: 'open' | 'pre' | 'closed' | 'holiday' | 'weekend';
   if (today && c.min >= OPEN && c.min < CLOSE) st = 'open';
   else if (today && c.min < OPEN) st = 'pre';
-  else if (hol && dow(c.y, c.m, c.d) <= 4) st = 'holiday';
+  else if (isHol) st = 'holiday';
   else if (today) st = 'closed';
   else st = 'weekend';
   return { st, c, hol, next, unknown };
