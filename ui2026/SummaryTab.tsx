@@ -82,7 +82,7 @@ export function SummaryTab({ s, k, p, legacy, cov }: { s: any; k: string; p: any
     {eps.length > 0 && <><div className="sm-sec">ربح السهم (جنيه)</div>
       <div className="sm-card">{eps.map((e, i) => <div key={i} className="sm-eps"><div className="sm-br"><u><i className={i === 0 ? 'up' : 'gr2'} style={{ width: Math.max(2, e.value / (epsMax || 1) * 100) + '%' }} /></u><bdi dir="ltr" className="sm-n">{epsFmt(e.value, epsD)}</bdi></div><small className="sm-u">{fixLbl(e.label)}</small></div>)}
         <small className="sm-u">الأعمدة أرقام القوائم أو حسابنا للمقارنة بس، مش توقع.</small><Tip t={T.eps} /></div></>}
-    {(hasCov || noCardLine) && <><div className="sm-sec">آراء الجهات الخارجية</div>
+    {(hasCov || noCardLine) && <><div className="sm-sec">آراء جهات تانية</div>
       <div className="sm-card sm-cov">{hasCov ? cov!.map((r, i) => { const short = r.txt.replace(/[.،]?\s*دي آراء الجهات دي مش رأي التطبيق ومش توصية\.?$/, ''); return <div key={i} className="sm-cv"><b>{r.src}</b><p><Hi t={short} /></p><small>{r.when} · مش توصية</small></div>; }) : <div className="sm-un"><span>لسه مش موجود</span><p><Hi t={noCardLine!.replace(/^آراء منشورة:?\s*/, '').replace(/^(?:غير متوفر|لسه مش موجود)[:،]?\s*/, '')} /></p></div>}
         {hasCov && <p className="sm-cvn"><Hi t={covLine ? newsLine(covLine, cov || []) : 'الأهداف دي من المصادر المكتوبة جنب كل سطر، مش من الأخبار والإفصاحات.'} /></p>}
         {hasCov && <small className="sm-u sm-nr">مش رأي التطبيق ومش توصية.</small>}</div></>}
@@ -94,6 +94,6 @@ export function SummaryTab({ s, k, p, legacy, cov }: { s: any; k: string; p: any
         <div className="sm-qc"><b>التذبذب</b><p>أقصى تذبذب تقدر تستحمله في السهم ده كام %؟ قارنه بالتذبذب اليومي فوق.</p></div>
         <div className="sm-qc"><b>القطاع</b><p>السهم ده بيخلي أغلب فلوسك في نفس القطاع؟ فكر في الأسهم اللي عندك من نفس القطاع.</p></div>
       </div><Tip t={T.q} /></details>
-    {legacy ? <details className="sm-full"><summary>الشرح بالنص الكامل<small>تفاصيل الأرقام والمصادر (آراء الجهات الخارجية ظاهرة فوق)</small></summary>{legacy}</details> : null}
+    {legacy ? <details className="sm-full"><summary>الشرح بالنص الكامل<small>تفاصيل الأرقام والمصادر (آراء جهات تانية ظاهرة فوق)</small></summary>{legacy}</details> : null}
   </div>;
 }
