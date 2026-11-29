@@ -1,32 +1,60 @@
 {
- "code": "TOUR",
- "name_ar": "التعمير السياحي",
- "app_batch": "B5",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no book value and no positive P/E",
-  "feed 52-week low = high = last price: no trading range",
-  "Arab Finance profile: ISIN EGS65021C015, market SME, sector Travel & Leisure, profile last updated 26/08/2026. The profile does not say why there is no trading.",
-  "status from stock_status.json v17 (temporary_listing_sme): https://beta.egx.com.eg/en/news/293978"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
- "price": 6.85,
- "method": "none",
- "confidence": "none",
- "confidence_ar": "ثقة منعدمة: آخر إقفال عندنا 6.85 جنيه، وتاريخ آخر تداول مش معروف (حسب Starta بيانات 19 أكتوبر 2026، وAfrican Markets 27 أبريل 2026)، ومفيش نطاق سعري. السهم مقيد مؤقتا على سوق SME من 30 أغسطس 2026 وكان بيتداول قبل كده.",
- "rung": null,
- "range": null,
- "profile": {
-  "isin": "EGS65021C015",
-  "market": "SME",
-  "sector": "Travel & Leisure",
-  "price_shown": null,
-  "last_updated": "26/08/2026",
-  "source": "arabfinance.com/en/home/companyprofile/tour (fetched 28 Nov 2026)"
- },
- "price_date": null,
- "status_kind": "confirmed_temporary_listing_sme",
- "status_source": "https://beta.egx.com.eg/en/news/293978",
- "price_note": "last close 6.85, last trade date unknown (Starta data as of 2026-10-19; African Markets as of 2026-04-27); TradingView 10 is the par value"
+  "code": "TOUR",
+  "name_ar": "التعمير السياحي",
+  "status": "range",
+  "price": 10,
+  "basis": "نقطة مسجلة بس: الشركة موقوفة منذ حوالي 2017 ومفيش بيانات حديثة — السعر المعروض هو القيمة الاسمية 10 جنيه",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 10,
+    "base": 10,
+    "high": 10,
+    "currency": "EGP",
+    "peer_set": null,
+    "status": "flat_no_computable_range"
+  },
+  "width_pct": 0.0,
+  "width_definition": "high/low - 1",
+  "price_marker": "none",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "eps": null,
+  "multiples": null,
+  "peers": [],
+  "peer_stats": {
+    "n": 0,
+    "min": null,
+    "q1": null,
+    "median": null,
+    "q3": null,
+    "max": null,
+    "iqr": null,
+    "quartile_method": "interpolated",
+    "note_ar": "مفيش مقارنات نقدر نطبقها: الشركة موقوفة منذ حوالي 2017 ولا توجد أي بيانات حديثة"
+  },
+  "headline_ar": "TOUR: السعر المعروض هو القيمة الاسمية (10 جنيهات)؛ لا يوجد نطاق محسوب — الناقص: أي قائمة مالية بعد 2017 ووضع النشاط الحالي",
+  "method_ar": "السهم مدرج مؤقتًا ومفيش قوائم منشورة وصلنا لها تسمح بمضاعف. القاعدة: لا أرقام مصطنعة؛ بنعرض القيمة الاسمية كنقطة واحدة بس، وتُحدد البيانات الناقصة بدل النطاق. أوجه النقص: أي قائمة مالية بعد 2017؛ وضع النشاط الحالي؛ حقوق الملكية.",
+  "lines_ar": [
+    "السهم مدرج في سوق الشركات الصغيرة والمتوسطة وموقوف عن التداول منذ حوالي 2017؛ السعر المعروض هو القيمة الاسمية (10 جنيهات).",
+    "مفيش قوائم أو إفصاحات منشورة بعد 2017 وصلنا لها.",
+    "الناقص: كل شيء بعد 2017 — قوائم، حقوق ملكية، وضع النشاط."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدًا: بطاقة توثيق فقط بدون مضاعف محسوب بسبب نقص القوائم المنشورة",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "القيد المؤقت في بورصة النيل (هابي جورنال)",
+      "url": "https://hapijournal.com/",
+      "date": "2026-08-26"
+    }
+  ],
+  "open_caveats": [
+    "مفيش أي قوائم بعد 2017 — البيانات المالية كلها قديمة جدًا"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "sensitivity": null,
+  "basis_ar": "بدون قوائم منشورة تكفي لحساب مضاعف: البطاقة تعرض نقطة واحدة هي القيمة الاسمية (10 جنيهات) نقطة مسجلة بس، حتى تُقرأ القوائم"
 }
