@@ -6,7 +6,7 @@ Why: GitHub's scheduled runs are best effort. On this repo a "*/15" cron has run
 Rules:
  - not a trading day (Fri/Sat or a holiday): exit at once.
  - more than 30 minutes before the open: exit (a later cron start will take over).
- - during the session: each round runs live_prices.py and intraday_votes.py (prelim_sparks.py is switched off: the provisional list now comes from signals_gen.py) (a failure of one does not stop the others),
+ - during the session: each round runs live_prices.py, egx30_level.py (egx30_level.json) and intraday_votes.py (prelim_sparks.py is switched off: the provisional list now comes from signals_gen.py) (a failure of one does not stop the others),
    then commits and pushes the two files only if they changed.
  - after the session: one more round, then exit.
  - hard stop at LOOP_MAX_SECONDS (default 5.5 hours) so the job ends before GitHub's 6 hour limit.
@@ -15,8 +15,8 @@ Env for tests: FAKE_NOW, LOOP_SLEEP, LOOP_MAX_ROUNDS, NO_GIT=1.
 import os, subprocess, sys, time
 from live_common import *
 
-FILES = ['live_prices.json', 'signals_votes_intraday.json']
-STEPS = ['scripts/live_prices.py', 'scripts/intraday_votes.py']
+FILES = ['live_prices.json', 'egx30_level.json', 'signals_votes_intraday.json']
+STEPS = ['scripts/live_prices.py', 'scripts/egx30_level.py', 'scripts/intraday_votes.py']
 
 def sh(cmd, **kw):
     return subprocess.run(cmd, shell=isinstance(cmd, str), **kw)
