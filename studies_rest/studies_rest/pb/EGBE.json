@@ -1,25 +1,134 @@
 {
- "code": "EGBE",
- "name_ar": null,
- "app_batch": "B4",
- "as_of": "2026-11-26",
- "review_flags": [
-  "range is in USD, no currency conversion",
-  "USD line, no reliable USD peer group"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "USD",
- "price": 0.494,
- "method": "price_history_52w",
- "confidence": "low",
- "confidence_ar": "ثقة منخفضة: السهم متسعّر بالدولار ومفيش شركات مسعّرة بالدولار من نفس النشاط تتقارن بيها بشكل موثوق. ده أدنى وأعلى سعر في آخر 52 أسبوع بس، مش تقدير للسعر العادل.",
- "rung": 6,
- "method_ar": "مدى سعر تاريخي بس، مش تقدير للسعر العادل",
- "range": {
-  "low": 0.25358577,
-  "base": null,
-  "high": 0.579
- },
- "range_source": "TradingView scanner price_52_week_low/high, pulled 28 Nov 2026",
- "price_marker": "inside"
+  "code": "EGBE",
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "status": "range",
+  "tier": 3,
+  "review_status": "PASS (market reviewer 03:17)",
+  "name_ar": "البنك المصري الخليجي (إي جي بنك)",
+  "price": 0.494,
+  "currency": "USD",
+  "basis": "سعر على قيمة دفترية من جدول البنوك المعتمد من المراجعة (7 بنوك: الربع الأدنى 0.925 والوسط 1.18 والربع الأعلى 1.545 مرة)، الوسط حكم مش قاعدة، في القيمة الدفترية للسهم 0.5517 دولار (حقوق المساهمين 15.76 مليار جنيه في 30 سبتمبر 2026 على 521 مليون سهم، محولة للدولار على 54.84). بنكا التعمير والإسكان والكويت الوطني خارج المجموعة لحد ما المراجعة تحسم أرقامهم",
+  "range": {
+    "low": 0.51,
+    "base": 0.65,
+    "high": 0.85
+  },
+  "width_pct": 66.7,
+  "width_definition": "high/low - 1",
+  "price_marker": "below",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_pct": -3.1,
+  "bvps": {
+    "main": 0.5517,
+    "basis": "حقوق المساهمين 15.76 مليار جنيه في 30 سبتمبر 2026 على 521 مليون سهم، محولة للدولار على 54.84",
+    "shares_status": null
+  },
+  "multiples": {
+    "low": 0.925,
+    "base": 1.18,
+    "high": 1.545,
+    "labels": "جدول البنوك المعتمد من المراجعة (7 بنوك)"
+  },
+  "peers": [
+    {
+      "name": "بنك فيصل الإسلامي (شهادة الجنيه): غير مؤكد",
+      "pb": 0.65,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "البنك السعودي المصري للاستثمار",
+      "pb": 0.92,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "بنك التصدير والاستيراد المصري: غير مؤكد",
+      "pb": 0.93,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "كريدي أجريكول مصر",
+      "pb": 1.18,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "أبوظبي الإسلامي - مصر",
+      "pb": 1.45,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "البنك التجاري الدولي",
+      "pb": 1.64,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "بنك قناة السويس: غير مؤكد",
+      "pb": 2.09,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    }
+  ],
+  "headline_ar": "السعر 0.494 دولار أقل من النطاق التقريبي (0.51 إلى 0.85) بحوالي 3.1%.",
+  "lines_ar": [
+    "صافي ربح 9 شهور 3.56 مليار جنيه (زيادة 9.6%، منسوب لمساهمي البنك).",
+    "إجمالي الأصول 167 مليار (زيادة 17%).",
+    "السهم متداول بالدولار. حولنا القيمة الدفترية للدولار على سعر البنك المركزي 26 نوفمبر 2026 (حوالي 54.84 جنيه).",
+    "السعر أقل من القيمة الدفترية للسهم بالدولار (حوالي 0.55) بحوالي 10%.",
+    "سعر الصرف 54.84 جنيه للدولار من البنك المركزي المصري (متوسط الشراء والبيع) في 26 نوفمبر 2026."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: أرقام 3 من بنوك المقارنة غير مؤكدة.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "أرباح وحقوق ملكية 9 شهور (AskBorsa من إفصاح البنك)",
+      "url": "https://askborsa.com/en/company/EGBE/q3-2026",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "نمو الأرباح 9.4% (Arab Finance)",
+      "url": "https://www.arabfinance.com/en/news/newdetails/eg-bank-financial-results-in-9-months-2026",
+      "date": "2026-11-16"
+    },
+    {
+      "label": "عدد الأسهم 521 مليون (الشرق بلومبرغ)",
+      "url": "https://asharqbusiness.com/stocks/security/EGBE:EC/egyptian-gulf-bank/",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "سعر الصرف (البنك المركزي)",
+      "url": "https://www.cbe.org.eg/ar/economic-research/statistics/cbe-exchange-rates",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "المقارنات والسعر (مسح TradingView المجاني)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "سعر صرف الدولار (البنك المركزي المصري)",
+      "url": "https://www.cbe.org.eg/ar/economic-research/statistics/exchange-rates",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "التحويل للدولار على 54.84 بيتحرك مع سعر الصرف",
+    "حقوق الملكية من مجمع بيانات مش مربوطة بالقوائم سطر سطر"
+  ],
+  "peer_stats": {
+    "quartile_method": "interpolated",
+    "n": 7,
+    "q1": 0.925,
+    "median": 1.18,
+    "q3": 1.545,
+    "basis": "price/book",
+    "set": "canonical banks QA"
+  },
+  "method_ar": "الطريقة: سعر على قيمة دفترية من جدول البنوك المعتمد (7 بنوك: 0.925 / 1.18 / 1.545 مرة) على القيمة الدفترية للسهم بالدولار."
 }
