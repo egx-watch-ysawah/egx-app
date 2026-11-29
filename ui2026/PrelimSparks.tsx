@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { inSessionNow } from '../feed';
+import { useLiveStore, quote } from '../livestore';
 
 // Preliminary intraday sparks. Reads signals_prelim.json (separate from the confirmed ledger). Nothing is computed here: the file carries the level, live price, state and times.
 // States in the file: "مبدئية", "رجعت تحت المستوى", "مؤكدة", "ملغية". The block never counts toward the confirmed counters above or below it.
@@ -30,13 +31,14 @@ export function usePrelim() {
 
 function Entry({ e, delay, at }: { e: P; delay: number; at: string }) {
   const hold = e.state === 'مبدئية';
+  const st = useLiveStore(); const q = quote(st, e.code); const useQ = !!q && !q.stale && !q.over; const qt = useQ && q!.ts ? hm(q!.ts) : ''; // the shared store's price and stamp; the file's own stamp is its last write, never a price time
   return <div style={{ borderTop: '1px solid #1e252f', paddingTop: 10, marginTop: 10 }}>
     <p style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>{e.name_ar || e.code} <small dir="ltr" style={{ color: '#a5aab2', fontWeight: 400 }}>{e.code}</small></p>
     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '6px 0' }}>
       <span style={{ border: '1px solid #b4bac4', borderRadius: 999, padding: '2px 10px', fontSize: 13, color: '#fff' }}>{hold ? 'مبدئية' : e.state}</span>
       <span style={{ fontSize: 14, color: '#b4bac4' }}>{e.rule_ar || e.rule}</span>
     </div>
-    {ok(e.live_price) ? <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}><b dir="ltr" style={{ fontSize: 24 }}>{e.live_price.toFixed(2)}</b><span style={{ color: '#b4bac4', fontSize: 13 }}>جنيه، لقطة الملف <bdi dir="ltr">{at}</bdi> والسعر متأخر {delay} دقيقة{e.print_time ? <>، أول ظهور في الملف <bdi dir="ltr">{hm(e.print_time)}</bdi></> : null} (الوقتين بتوقيت القاهرة)</span></div> : null}
+    {ok(e.live_price) ? <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}><b dir="ltr" style={{ fontSize: 24 }}>{(useQ ? q!.price : e.live_price) >= 1 ? (useQ ? q!.price : e.live_price).toFixed(2) : (useQ ? q!.price : e.live_price).toFixed(3)}</b><span style={{ color: '#b4bac4', fontSize: 13 }}>جنيه، {useQ && qt ? <>لقطة <bdi dir="ltr">{qt}</bdi></> : <>سعر الملف، ووقت كتابة الملف <bdi dir="ltr">{at}</bdi> مش وقت السعر</>} والسعر متأخر {delay} دقيقة{e.print_time ? <>، أول ظهور في الملف <bdi dir="ltr">{hm(e.print_time)}</bdi></> : null} (الوقتين بتوقيت القاهرة)</span></div> : null}
     <p style={sub}>
       {ok(e.level) ? <>المستوى: <bdi dir="ltr">{e.level.toFixed(2)}</bdi>{e.rule === 'breakout60' ? ' (أعلى إقفال في آخر 60 جلسة).' : '.'} </> : null}
       {ok(e.prev_close) ? <>إقفال آخر جلسة: <bdi dir="ltr">{e.prev_close.toFixed(2)}</bdi>. </> : null}
