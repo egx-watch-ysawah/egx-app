@@ -1,55 +1,46 @@
 {
- "code": "SINA",
- "name_ar": "سيناء للمنجنيز",
- "status": "range",
- "price": 15,
- "basis": "no computation possible: no reachable statements, no recorded real trades; showing the recorded quote as-is",
- "review_status": "PASS (market reviewer 03:17)",
- "range": {
-  "low": 15,
-  "base": 15,
-  "high": 15
- },
- "width_pct": 0.0,
- "width_definition": "high/low - 1",
- "price_marker": "inside",
- "above_range_flag": false,
- "above_range_pct": null,
- "no_range_reason_ar": null,
- "reference_only": null,
- "headline_ar": "السهم على 15: آخر رقم مسجل في مورد البيانات، ثابت من غير أي تداول حقيقي معروف، ومفيش بيانات تكفي تبني مدى سعري.",
- "method_ar": "الطريقة: مفيش حساب ممكن من غير بيانات. مفيش قوائم منشورة نقدر نوصلها ولا صفقة حقيقية مسجلة في المصادر اللي فحصناها (مورد البيانات، stockanalysis، عرب فاينانس). الرقم المعروض 15 هو آخر رقم مسجل في مورد البيانات، ثابت من غير تداول، وبنعرضه زي ما هو من غير اختراع مدى.",
- "lines_ar": [
-  "النشاط حسب تصنيف مورد البيانات: موارد أساسية (تعدين منجنيز).",
-  "اتقيدت قيد مؤقت في دفعة أبريل 2026، وبروفايل عرب فاينانس (تحديث 23 أبريل 2026) بيبين السعر صفر من غير سبب معلن.",
-  "مورد البيانات مسجل نفس الرقم كأقل وأعلى سعر في 52 أسبوع، يعني مفيش صفقات متغيرة مسجلة، ومفيش صفحة للسهم على stockanalysis.",
-  "الناقص بالظبط: قوائم مالية حديثة، عدد أسهم مؤكد من نشرة، وأي صفقة حقيقية على السهم."
- ],
- "confidence_ar": "ثقة ضعيفة جدًا لضعيفة: مفيش قوائم ولا تداول في أي مصدر فحصناه، فبنعرض الرقم المسجل زي ما هو ومعاه إيه الناقص بالظبط.",
- "confidence_level": "very_weak_to_weak",
- "sources": [
-  {
-   "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
-  },
-  {
-   "label": "أرشيف الإفصاحات للشركة",
-   "url": "https://foudalens.com/en/disclosures/SINA.CA",
-   "date": "2026-11-28"
-  }
- ],
- "open_caveats": [
-  "اسم الشركة العربي مترجم من وصف مورد البيانات مش من مصدر رسمي"
- ],
- "tier": 3,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26",
- "multiples": {
-  "low": null,
-  "base": null,
-  "high": null,
-  "labels": "no multiple and no band: recorded quote only"
- },
- "below_range_pct": null
+  "code": "SINA",
+  "name_ar": "سيناء للمنجنيز",
+  "status": "no_range",
+  "price": 15,
+  "basis": "none (no reliable range)",
+  "review_status": "PASS (market reviewer 05:54)",
+  "range": null,
+  "width_pct": null,
+  "width_definition": "high/low - 1",
+  "price_marker": null,
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": "مفيش نطاق لسهم سيناء للمنجنيز. القوائم مش مقروءة عندنا ومفيش صفقات مسجلة على السهم، والرقم 15 جنيه آخر نقطة مسجلة.",
+  "reference_only": null,
+  "headline_ar": "مفيش نطاق لسهم سيناء للمنجنيز. الرقم 15 جنيه نقطة مسجلة بس: مفيش صفقات مسجلة على السهم والقوائم مش مقروءة عندنا.",
+  "method_ar": "الطريقة: مفيش. القوائم مش مقروءة عندنا، فمفيش نطاق نبني عليه، ومفيش صفقات مسجلة على السهم. الرقم المعروض 15 جنيه هو آخر رقم مسجل.",
+  "lines_ar": [
+    "النشاط حسب تصنيف مورد البيانات: موارد أساسية (تعدين منجنيز).",
+    "اتقيدت قيد مؤقت في دفعة أبريل 2026، وبروفايل عرب فاينانس (تحديث 23 أبريل 2026) بيبين السعر صفر من غير سبب معلن.",
+    "نفس الرقم مسجل كأقل وأعلى سعر في 52 أسبوع، يعني مفيش صفقات متغيرة مسجلة.",
+    "القوائم مش مقروءة عندنا، ولا عدد أسهم مؤكد من نشرة، ولا صفقة مسجلة على السهم."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدًا لضعيفة: مفيش نطاق محسوب، والرقم المعروض آخر نقطة مسجلة.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "أرشيف الإفصاحات للشركة",
+      "url": "https://foudalens.com/en/disclosures/SINA.CA",
+      "date": "2026-11-28"
+    }
+  ],
+  "open_caveats": [
+    "اسم الشركة العربي مترجم من وصف مورد البيانات مش من مصدر رسمي"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "multiples": null,
+  "below_range_pct": null
 }
