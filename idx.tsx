@@ -319,7 +319,7 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const [t, setT] = useState({ sma: true, vol: false, rsi: false, macd: false, plan: false, bb: false });
   const trows = React.useMemo(() => s && !s.nohist ? mkRows(resample(s.bars, tf)) : [], [s, tf]);
   const row = ix && ix.rows.find((r: any) => r.code === code);
-  const prelim = usePrelim(code, s && Array.isArray(s.bars) && s.bars.length ? String(s.bars[s.bars.length - 1][0]) : null, stx ? stx.status : undefined, held || !s || !!s.nohist || tf !== 'D');
+  const prelim = usePrelim(code, s && Array.isArray(s.bars) && s.bars.length ? String(s.bars[s.bars.length - 1][0]) : null, stx ? stx.status : undefined, !s || !!s.nohist || tf !== 'D');
   const isOther = !!cl.s || (!!err1 && !row);
   useEffect(() => { (window as any).__egxOther = isOther; window.dispatchEvent(new Event('egx-nav')); return () => { (window as any).__egxOther = false; window.dispatchEvent(new Event('egx-nav')); }; }, [isOther]);
   const back = isOther ? '/others' : row && !row.lists.includes('egx30') ? '/egx70' : '/egx30';
