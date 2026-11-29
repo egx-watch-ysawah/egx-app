@@ -1,13 +1,13 @@
 {
  "code": "ALCN",
- "name_ar": "الاسكندرية لتداول الحاويات والبضائع",
+ "name_ar": "الإسكندرية لتداول الحاويات والبضائع",
  "tier": 3,
  "status": "range",
  "as_of": "2026-11-26",
  "price": 30.87,
  "price_date": "2026-11-26",
  "basis": "peer P/E (port operators), printed EPS",
- "review_status": "PASS (ALCN v2)",
+ "review_status": "قيد المراجعة",
  "range": {
   "low": 27.05,
   "base": 34.51,
@@ -24,7 +24,7 @@
   "high": 2.293,
   "basis": "printed EPS (after employee share): TTM = 1.9872 - 1.49 + 1.72; run-rate 1.72 x 4/3",
   "shares": 2979506800,
-  "shares_status": "confirmed: capital 1,489,753,400 / nominal 0.50; no pending bonus or split found",
+  "shares_status": "مؤكد: رأس المال 1,489,753,400 جنيه؛ ما لقيناش أسهم مجانية ولا تجزئة معلقة",
   "printed_vs_profit_per_share": "printed 1.72 is about 10% below 5,722.7m / 2.98bn = 1.92; employee-share reading is an inference, not confirmed"
  },
  "multiples": {
