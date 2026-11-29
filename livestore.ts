@@ -56,7 +56,7 @@ const overlayClosed = (d: any, st: LiveStore) => {
   });
   if (!n) return d;
   tss.sort();
-  return { ...d, rows, asof: tss[Math.floor((tss.length - 1) / 2)], src: anyFile ? 'tv' : 'starta', nLive: n, snap: true };
+  return { ...d, rows, asof: tss[0], tsMixed: new Set(tss.map(x => x.slice(0, 16))).size > 1, src: anyFile ? 'tv' : 'starta', nLive: n, snap: true }; // asof = the OLDEST snapshot time
 };
 export const overlayRows = (d: any, st: LiveStore) => {
   if (d && Array.isArray(d.rows) && st && (st.feed || st.file) && !inSessionNow()) return overlayClosed(d, st);
