@@ -59,7 +59,7 @@ export function MarketClock() {
     <span className="mc-d" aria-hidden="true" />
     <div><b>{line}</b>
       <small>بتوقيت القاهرة الآن {hm(s.c.min)} · تداول متواصل 10:00 ص–2:15 م، ومزاد إقفال لحد 2:30 م (الأحد للخميس).</small>
-      {s.unknown ? <small>إجازات بعد 2026: غير متوفر هنا، راجع موقع البورصة قبل ما تعتمد على الموعد.</small> : null}
+      {s.unknown ? <small>إجازات بعد 2026: لسه مش موجود هنا، راجع موقع البورصة قبل ما تعتمد على الموعد.</small> : null}
       <small>المواعيد: stock-market-hours.com، الإجازات الرسمية 2026: presidency.eg، قُرئت 27-11-2026. البورصة ممكن تغيّر أو تقفل أيام تانية بإعلان منها.</small></div>
   </div>;
 }
