@@ -1,61 +1,80 @@
 {
  "code": "GGRN",
  "name_ar": "جو جرين للاستثمار الزراعي والتنمية",
- "status": "no_range",
- "range": null,
- "width_pct": null,
- "price_marker": null,
+ "status": "range",
+ "price": 0.954,
+ "basis": "app EGX non-financial coverage reference (p25 8.9 / median 13.7 / q3 20.0, n=36) on TTM EPS 0.066",
+ "review_status": "FINAL - base visible in headline",
+ "range": {
+  "low": 0.59,
+  "base": 0.91,
+  "high": 1.33
+ },
+ "width_pct": 125.4,
+ "width_definition": "high/low - 1 from published endpoints",
+ "price_marker": "inside",
  "above_range_flag": false,
  "above_range_pct": null,
- "price": 0.954,
- "basis": "none (no reliable range)",
- "review_status": "PASS (GGRN, no-range card)",
- "no_range_reason_ar": "مفيش نطاق لسهم جو جرين. الربح بيساوي حوالي 48% من الإيرادات (63 مليون من 132 مليون) ومصدره مش مفصّل في المصادر المجانية.",
- "reference_only": {
-  "pe_ttm": 14.4,
-  "egx_non_finance_median_pe": 13.7,
-  "line_ar": "للمرجع بس: مكرر الربحية 14.4 مرة على أرباح آخر 12 شهر مقابل 13.7 وسيط البورصة (الشركات غير المالية)."
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "eps": {
+  "main": 0.066,
+  "basis": "TTM = FY2025 55.95m - 9M 2025 26.276m + 9M 2026 63.203m = 92.88m over 1,400m shares; P/E 14.4",
+  "shares": 1400000000,
+  "shares_status": "1.4bn shares (Egyin, Jul 2026); no bonus/split/rights found",
+  "attributable_status": "consolidated as reported; attributable split unconfirmed"
  },
- "headline_ar": "مفيش نطاق لسهم جو جرين. آخر سعر 0.954.",
- "method_ar": "الطريقة: مفيش. مصدر الربح مش مفصّل فمكرر الربحية مش مقياس يعتمد عليه.",
+ "multiples": {
+  "low": 8.9,
+  "base": 13.7,
+  "high": 20.0,
+  "labels": "p25 (8.9) to q3 (20.0) of the app's EGX non-financial coverage reference (n=36, 26 Nov 2026); base is the median 13.7, no midpoint; distribution band is a judgment; no discount on either end"
+ },
+ "peers": [],
+ "peer_stats": {
+  "n": 36,
+  "median": 13.7,
+  "q1": 8.9,
+  "note": "مفيش شركة زراعية مقيدة قريبة؛ النطاق من مجموعة التغطية بتاعتنا للشركات غير المالية (36 شركة، من الربع الأدنى 8.9 مرة للربع الأعلى 20، الوسط 13.7، 26 نوفمبر 2026)."
+ },
+ "headline_ar": "السعر 0.954 جوه النطاق التقريبي (0.59 إلى 1.33)، حوالي 5% فوق الوسط 0.91.",
+ "method_ar": "الطريقة: مكرر الربحية من 8.9 لـ 20 مرة (من الربع الأدنى للربع الأعلى لمجموعة التغطية بتاعتنا للشركات غير المالية، الوسط 13.7، 36 شركة في 26 نوفمبر 2026، وده حكم مش قاعدة) على ربح السهم 0.066 لآخر 12 شهر.",
  "lines_ar": [
-  "للمرجع بس: مكرر الربحية 14.4 مرة على أرباح آخر 12 شهر مقابل 13.7 وسيط البورصة (الشركات غير المالية).",
-  "القيمة الدفترية للسهم 0.27 والسعر 0.954.",
-  "الشركة أصدرت بيان في 19 نوفمبر 2026 عن الإطار التنظيمي ومرفقه مش مقروء لنا، فمحتواه غير معروف."
+  "النطاق من مجموعة التغطية بتاعتنا للشركات غير المالية في البورصة (من الربع الأدنى 8.9 مرة للربع الأعلى 20، الوسط 13.7، 36 شركة في 26 نوفمبر 2026)، مش من شركات شبيهة — مفيش شركة زراعية مقيدة قريبة.",
+  "أرباح آخر 12 شهر 92.9 مليون (2025: 55.9 مليون على إيرادات 101.57 مليون، وأول 9 شهور 2026: 63.2 مليون مقابل 26.3 مليون)، ربح السهم 0.066 على 1.4 مليار سهم.",
+  "مجمل الربح 8.6 مليون في 2025 مقابل صافي ربح 55.9 مليون، والمصدر مش مفصّل في اللي قريناه.",
+  "جودة الربح مش متأكدين منها: ربح التسعة شهور زاد حوالي 140% على إيرادات زادت حوالي 112%، والربح بيساوي حوالي 48% من الإيرادات.",
+  "الأرقام مجمعة زي ما اتنشرت، وحصة مساهمي الشركة الأم غير مؤكدة."
  ],
- "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
- "confidence_level": "none",
- "dossier_only_not_on_card": {
-  "shares_m": 1400,
-  "market_value_m": 1336,
-  "fy2025": {
-   "profit_m": 55.95,
-   "revenue_m": 101.7,
-   "gross_profit_m": 8.58
-  },
-  "nine_m_2026": {
-   "profit_m": 63.2,
-   "revenue_m": 132.2
-  },
-  "ttm_profit_m": 92.9,
-  "eps_ttm": 0.066
- },
+ "confidence_ar": "ثقة ضعيفة جدا: النطاق من توزيع مجموعة التغطية بتاعتنا مش من شركات شبيهة، وجودة الربح (48% من الإيرادات) غير مفصّلة المصدر في المصادر المتاحة، وحصة مساهمي الشركة الأم غير مؤكدة.",
+ "confidence_level": "very_weak_to_weak",
  "sources": [
   {
-   "label": "9M 2026 (Egyin)",
-   "url": "https://www.egyin.com/article/160886/",
+   "label": "9M 2026: 63.2m vs 26.28m, revenue 132.2m (Amwal Al Ghad)",
+   "url": "https://amwalalghad.com/2026/11/16/",
    "date": "2026-11-16"
+  },
+  {
+   "label": "FY2025: 55.95m, revenue 101.57m (Mubasher)",
+   "url": "https://www.mubasher.info/news/4601747/",
+   "date": "2026-04-27"
   },
   {
    "label": "Shares 1.4bn (Egyin)",
    "url": "https://www.egyin.com/article/136940/",
    "date": "2026-07-29"
+  },
+  {
+   "label": "9M 2026 (Egyin)",
+   "url": "https://www.egyin.com/article/160886/",
+   "date": "2026-11-16"
   }
  ],
  "open_caveats": [
-  "Income statement split not in sources read",
+  "Sensitivity only: full-universe feed quartiles (n=68, p25 6.19, median 11.96) give 0.41/0.60/0.79",
+  "Profit source not detailed: 48% of revenue while FY2025 gross profit was 8.58m",
   "19 Nov statement attachment not readable",
-  "No cause stated for the 48% profit to revenue ratio"
+  "Attributable split unconfirmed"
  ],
  "tier": 3,
  "as_of": "2026-11-26",
