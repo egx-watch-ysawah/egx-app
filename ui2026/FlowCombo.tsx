@@ -42,7 +42,7 @@ export function FlowCombo({ k }: { k: string }) {
 function FlowComboBody({ k }: { k: string }) {
   const c = useCombo(k); const hol = useHolidays();
   if (c === undefined || hol === undefined) return null;
-  if (!c) return <><div className="sm-sec" style={{ marginTop: 18 }}>لما نفس الحالة دي حصلت قبل كده في السهم ده، حصل إيه؟</div><div className="sm-card fc"><style>{CSS}</style><div className="fx-na"><b>لسه مش موجود</b><span>التاريخ ده لسه ما اتحسبش للسهم ده (أو الملف مش متاح دلوقتي)، فمفيش أرقام نعرضها.</span></div></div></>;
+  if (!c) return <><div className="sm-sec" style={{ marginTop: 18 }}>لما نفس الحالة دي حصلت قبل كده في السهم ده، حصل إيه؟</div><div className="sm-card fc"><style>{CSS}</style><div className="fx-na"><b>لسه مش موجود</b><span>التاريخ ده لسه ما اتحسبش للسهم ده (أو الملف مش جاهز دلوقتي)، فمفيش أرقام نعرضها.</span></div></div></>;
   const t = c.today; const s: string = typeof t.state === 'string' ? t.state : ''; const cnt = s.length;
   const stale = typeof t.date !== 'string' || staleBySession(t.date, hol);
   const hd = <div className="sm-sec" style={{ marginTop: 18 }}>لما نفس الحالة دي حصلت قبل كده في السهم ده، حصل إيه؟</div>;
