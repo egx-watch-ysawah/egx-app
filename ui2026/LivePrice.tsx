@@ -51,7 +51,7 @@ function LivePriceBlock({ k }: { k: string }) {
   return <section className="lp" aria-label="السعر متأخر 15 دقيقة" style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}>
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }} dir="ltr">
       <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
-      {ch !== null && ab !== null ? <><span style={{ color: up ? '#25b896' : '#de575b', fontWeight: 600 }}>{up ? '▲' : '▼'} {sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
+      {ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
     <p className="chp-x" style={{ margin: '4px 0 0', color: '#b4bac4', fontSize: 12.5 }}>{lt ? 'آخر سعر تداول (مش بالضرورة النهارده)' : src === 'TradingView' ? 'متأخر 15 دقيقة' : 'لقطة'}{lt ? null : at ? <> · آخر تحديث <bdi dir="ltr">{hm(at)}</bdi></> : null} · {src}{ch === null ? (np ? ' · إقفال آخر جلسة في لقطة المصدر مختلف عن إقفالنا، فمش بنعرض نسبة التغير' : hold ? ' · التغيير هيظهر بعد مراجعة إقفال السهم' : ' · مفيش إقفال سابق نحسب منه التغيير') : <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{liveDate}</span></>}</p>
   </section>;
