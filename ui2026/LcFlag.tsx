@@ -13,5 +13,5 @@ export function LcFlag({ code, small }: { code?: string; small?: boolean }) {
   const f = useLcStatus(code);
   if (!f) return null;
   return small ? <em className="hp-fl"> · {f.text}</em>
-    : <p className="lc-fl">{f.text}: إقفال {f.date}. {f.text === 'مصدر واحد' ? 'السعر جاي من مصدر واحد ومش متطابق مع مصدر تاني.' : 'السعر مش متطابق بين المصدرين، فاعتبره تقريبي.'}</p>;
+    : <p className="lc-fl">{f.text}: إقفال {/^\d{4}-\d{2}-\d{2}/.test(String(f.date)) ? String(f.date).slice(8, 10) + '/' + String(f.date).slice(5, 7) : f.date}. {f.text === 'مصدر واحد' ? 'السعر جاي من مصدر واحد، ومفيش مصدر تاني نقارن بيه.' : 'السعر مش متطابق بين المصدرين، فاعتبره تقريبي.'}</p>;
 }
