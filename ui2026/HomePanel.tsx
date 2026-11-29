@@ -8,7 +8,7 @@ import { useUni, UniSub } from './Universe';
 
 const INDICES_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/indices.json';
 const fin = (x: any): x is number => typeof x === 'number' && isFinite(x);
-const sg = (v: number, d = 2) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+const sg = (v: number, d = 2) => (v > 0 ? '+' : v < 0 ? 'ناقص ' : '') + Math.abs(v).toFixed(d);
 const cairoDate = (iso: string) => { try { return new Date(iso).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit', year: 'numeric' }); } catch { return ''; } };
 
 // Home market panel. Every number comes from idx/index.json (all rows share one session date) and indices.json.
