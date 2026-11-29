@@ -1,4 +1,5 @@
 import { FairHero } from './ui2026/FairVisual';
+import { studyPxText } from './ui2026/StudyPx';
 import React, { useEffect, useState } from 'react';
 import { SixScen, FV6CSS, Card, Srcs, noCodes, tidy, SIX } from './fv6';
 
@@ -148,7 +149,7 @@ export function WideFair({ k, fallback }: { k: string; fallback?: React.ReactNod
   return <div className="gd-fv wr fv6"><style>{FV6CSS}</style><style>{CSS}</style>
     <div className="q"><span>نطاق المقارنة (نموذج الدراسة)</span></div>
     <FairHero k={k} s={s} />
-    {str(s.price_note) ? <p className="hd">السعر المستخدم: {num(s.price) ? <L v={s.price} /> : null} ({s.price_note})</p> : null}
+    {str(s.price_note) ? <p className="hd">سعر الدراسة: {num(s.price) ? <L v={s.price} /> : null} ({studyPxText(s.price_note, s.price_label_ar)})</p> : null}
     {ov ? <>
       <div className="hd">{str(a.name_ar) || 'منطقة التقاطع'} {str(a.label) ? <span className="tg">{a.label}</span> : null}</div>
       <div className="big"><L v={a.conservative} /> إلى <L v={a.optimistic} /></div>
