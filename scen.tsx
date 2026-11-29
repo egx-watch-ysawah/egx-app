@@ -61,13 +61,13 @@ export function TeamBlock({ code }: { code: string }) {
   const t: any = (TEAM as any).stocks[code];
   const pgT = usePage(code);
   if (NEW(code) && pgT && pgT.team_missing_ar) return <Det title="الفريق وفترة المتابعة"><p className="eg-note">{pgT.team_missing_ar}</p></Det>;
-  if (!t) return <Det title="الفريق وفترة المتابعة"><p className="eg-note">غير متوفر: بيانات الفريق ومواعيد المتابعة للسهم ده لسه ما اتجمعتش ولا اتراجعت من مصادرها.</p></Det>;
+  if (!t) return <Det title="الفريق وفترة المتابعة"><p className="eg-note">لسه مش موجود: بيانات الفريق ومواعيد المتابعة للسهم ده لسه ما اتجمعتش ولا اتراجعت من مصادرها.</p></Det>;
   return <Det title="الفريق وفترة المتابعة">
     <Use>تعرف مين بيدير الشركة ومين ماسك نسبة كبيرة منها. التغيير المفاجئ في ده ممكن يكون سبب تدقق فيه.</Use>
     {t.team_ar?.length ? <><h4 className="eg-h4">الفريق</h4><ul>{t.team_ar.map((x: string, i: number) => <li key={i}>{x}</li>)}</ul></> : null}
     <Src list={t.team_sources} />
     {t.team_confidence_ar ? <p className="eg-note">درجة التأكد: {t.team_confidence_ar}</p> : null}
-    <h4 className="eg-h4">كبار المساهمين</h4>{Array.isArray(t.holders_ar) ? (t.holders_ar.length ? <ul>{t.holders_ar.map((x: string, i: number) => <li key={i}>{x}</li>)}</ul> : <p>غير متوفر: لسه ما اتجمعتش من إفصاح ملكية حديث.</p>) : <p>{t.holders_ar || 'غير متوفر: لسه ما اتجمعتش من إفصاح ملكية حديث.'}</p>}
+    <h4 className="eg-h4">كبار المساهمين</h4>{Array.isArray(t.holders_ar) ? (t.holders_ar.length ? <ul>{t.holders_ar.map((x: string, i: number) => <li key={i}>{x}</li>)}</ul> : <p>لسه مش موجود: لسه ما اتجمعتش من إفصاح ملكية حديث.</p>) : <p>{t.holders_ar || 'لسه مش موجود: لسه ما اتجمعتش من إفصاح ملكية حديث.'}</p>}
     {t.followup_ar ? <><h4 className="eg-h4">فترة المتابعة</h4><Use>تعرف آخر قوائم مالية نزلت إمتى وهل البيانات قديمة.</Use><p>{t.followup_ar}</p></> : null}
     <Src list={t.followup_sources} />
   </Det>;
