@@ -1,70 +1,83 @@
 {
   "code": "LUTS",
   "name_ar": "لوتس للتنمية والاستثمار الزراعي",
-  "tier": "3",
-  "status": "no_range",
-  "as_of": "2026-11-26",
-  "price": "0.667",
-  "price_date": "2026-11-26",
-  "basis": "no_range: tiny collapsing earnings + share count changed two days before the reference date (EGAS precedent)",
-  "review_status": "PENDING (v2)",
-  "headline_ar": "مفيش نطاق لسهم لوتس للتنمية الزراعية. آخر سعر 0.667.",
-  "method_ar": "الطريقة: مفيش. الربح صغير جدًا وبينزل بسرعة (آخر 12 شهر حوالي 2 مليون جنيه)، وعدد الأسهم اتغير قبل يومين من تاريخ السعر، ومفيش شركات مقارنة مقروءة.",
-  "no_range_reason_ar": "أرباح لوتس صغيرة جدًا وبتنزل بسرعة: 8.1 مليون جنيه في 2025 (انخفاض 72%) وأول 9 شهور 2026 جابت 6.4 مليون بس (انخفاض 50%)، والربع الأخير من 2025 كان خسارة حوالي 4.6 مليون، فربح آخر 12 شهر أقل من 2 مليون جنيه ومكرر الربحية عليه فوق 40 مرة ومش مقروء. وكمان عدد الأسهم اتغير من يومين: لجنة القيد في البورصة وافقت في 24 نوفمبر 2026 على قيد زيادة رأس المال من 133 لـ 228 مليون جنيه (95 مليون سهم جديد بسعر جنيه واحد)، فمش واضح السعر الحالي مبني على أنهي عدد. ومفيش شركات زراعية مقيدة قريبة منها مكررها مقروء.",
-  "no_range_reason_en": "Earnings are tiny and collapsing (FY25 8.13m, -71.7%; 9M26 6.36m, -50%; Q4-25 implied loss ~4.6m; TTM ~1.7m, P/E above 40x on either share count). A 71% capital increase (133m -> 228m shares) was approved for listing by the EGX committee on 24 Nov 2026, two days before the reference close, so the share-count basis of the price is unclear. No readable agricultural peers.",
-  "lines_ar": [
-    "أرباح 2025 كلها 8.1 مليون جنيه (انخفاض 72% عن حوالي 28.7 مليون في 2024)، وأول 9 شهور 2026 جابت 6.4 مليون بس (انخفاض 50%) وإيرادات 87.8 مليون (انخفاض حوالي 40%)، حسب إفصاحات الشركة.",
-    "الربع الأخير من 2025 كان خسارة حوالي 4.6 مليون (السنة كلها 8.1 أقل من أول 9 شهور البالغة 12.8)، فربح آخر 12 شهر أقل من 2 مليون جنيه.",
-    "مكرر الربحية على الأساس ده فوق 40 مرة سواء اتحسب على 133 أو 228 مليون سهم، والربح نفسه صغير ومتذبذب، فالمكرر مش مقروء.",
-    "عدد الأسهم اتغير من يومين: لجنة القيد في البورصة وافقت في 24 نوفمبر 2026 على قيد زيادة رأس المال من 133 لـ 228 مليون جنيه (95 مليون سهم جديد بسعر جنيه واحد، اتغطت 239 مرة)، وسعر الاكتتاب نفسه أعلى من سعر السوق الحالي، فمش واضح السعر مبني على أنهي عدد.",
-    "مفيش شركات زراعية مقيدة قريبة منها مكررها مقروء (أقرب اسم، الخير ريفر للتنمية الزراعية، مكرره فوق 50 مرة على ربح سهم ضئيل هو كمان)."
-  ],
-  "reference_only": {
-    "pe_ttm": null,
-    "line_ar": "للمرجع بس: مكرر الربحية على آخر 12 شهر فوق 40 مرة (الربح أقل من 2 مليون)، سواء اتحسب على العدد القديم أو الجديد من الأسهم."
+  "status": "range",
+  "price": 0.667,
+  "basis": "P/E من مجموعة التغطية (8.9/13.7/20.0) على ربح سهم سنوي محسوب 0.00642 (9 شهور في 4 على 3) — مفيش مقارنين حقيقيين (مش في الفيد)",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 0.057,
+    "base": 0.088,
+    "high": 0.128,
+    "peer_set": "مجموعة التغطية"
   },
-  "dossier_only_not_on_card": "TTM = FY25 8.419 - 9M25 12.77 + 9M26 6.36 = ~2.0m. FY25 has two news versions (8.419 Arab Finance / 8.13 Mubasher). Capital: par 1.0; issued 133m -> 228m EGP (+95m shares cash rights at par, covered 239.24x on 5 Oct 2026), authorized 500m -> 1bn; EGX listing committee approved the increase shares on 24 Nov 2026 (numbstr/egyin/cairo24). Price 0.667 (scanner 26 Nov) - share-count basis of that price not confirmed. mcap 88.7m on 133m shares (P/E ~44) or 152.0m on 228m (P/E ~76). KRDI pe 53.3 on eps 0.006 (scanner) - not readable.",
-  "confidence_ar": "ثقة ضعيفة جدًا: الربح ضئيل وبينهار، وعدد الأسهم نفسه لسه اتغير.",
-  "confidence_level": "very_weak_to_weak",
+  "width_pct": 124.6,
+  "width_definition": "high/low - 1",
+  "price_marker": "above_high",
+  "above_range_flag": true,
+  "above_range_pct": 421.1,
+  "no_range_reason_ar": null,
+  "eps": {
+    "main": 0.00642,
+    "basis": "run-rate (9 شهور في 4 على 3): ربح 9 شهور 2026 = 6.4 مليون في 4 على 3 = 8.53 مليون على 1,330 مليون سهم = 0.00642. مصروفات التمويل 20.3 مليون أكبر من الربح",
+    "shares": 1330000000,
+    "shares_status": "حوالي 1,330 مليون سهم (مشتقة من حقوق الملكية 151.2 مليون والقيمة الدفترية 0.114 — مش مقروءة من القوائم مباشرة، غير مؤكدة)",
+    "attributable_status": "ربح مستقل مطبوع"
+  },
+  "multiples": {
+    "low": 8.9,
+    "base": 13.7,
+    "high": 20.0,
+    "labels": "مكرر ربحية مجموعة التغطية (8.9/13.7/20.0) — مفيش مقارنين حقيقيين: لوتس مش موجودة في فيد المقارنات"
+  },
   "peers": [
     {
-      "name": "Al Khair River for Development Agriculture (KRDI)",
-      "pe": 53.3,
-      "pb": 2.13,
+      "name": "مجموعة التغطية (8.9/13.7/20.0)",
+      "pe": 13.7,
       "date": "2026-11-26",
-      "source": "TradingView scanner",
-      "excluded_from_stats": true,
-      "exclusion_reason": "own earnings base tiny (eps 0.006), multiple not readable"
+      "source": "مجموعة التغطية المعتمدة للقطاعات غير المالية بدون مقارنين جيدين"
     }
   ],
   "peer_stats": {
-    "note": "no readable listed agricultural peers; no stats computed"
+    "n": 3,
+    "min": 8.9,
+    "q1": null,
+    "median": 13.7,
+    "q3": null,
+    "max": 20.0,
+    "note": "مجموعة التغطية المعتمدة (8.9/13.7/20.0) — لوتس مش في الفيد ومفيش مقارنين حقيقيين لها",
+    "quartile_method": "min/median/max",
+    "quartile_note_ar": "مجموعة تغطية ثابتة؛ العرض بأدنى ووسيط وأعلى"
   },
+  "headline_ar": "LUTS: النطاق 0.057 إلى 0.128 جنيه على مكررات مجموعة التغطية مضروبة في ربح سهم سنوي محسوب 0.00642؛ السعر 0.667 فوق أعلى النطاق بحوالي 421.1%",
+  "method_ar": "مكررات مجموعة التغطية (8.9 و13.7 و20.0 مرة) مضروبة في ربح السهم السنوي المحسوب 0.00642 (ربح 9 شهور 2026 = 6.4 مليون في 4 على 3 على 1,330 مليون سهم). مفيش مقارنين حقيقيين: لوتس مش موجودة في فيد المقارنات. الربح أصغر من مصروفات التمويل (20.3 مليون)، لذلك الثقة ضعيفة جدًا.",
+  "lines_ar": [
+    "المبيعات نزلت 39.7% لـ 87.8 مليون في 9 شهور 2026، وهامش مجمل الربح اتحسن لـ 52.1%.",
+    "صافي الربح نزل 50.2% لـ 6.4 مليون؛ مصروفات التمويل 20.3 مليون أكبر منه.",
+    "الدين البنكي حوالي 89.8 مليون زائد التزامات تأجير أراضٍ 119.6 مليون، مقابل نقدية 1.1 مليون.",
+    "السعر يساوي حوالي 5.9 مرة القيمة الدفترية 0.114 جنيه.",
+    "المراجع (نصر أبو العباس وشركاه - موريسون جلوبال، فحص محدود 17 نوفمبر 2026) من غير تحفظ."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدًا: ربح صغير ومصروفات التمويل أكبر منه، ومفيش شركات مقارنة نظيفة.",
+  "confidence_level": "very_weak_to_weak",
   "sources": [
     {
-      "label": "Mubasher: 9M 2026 profit 6.36m (-50.2%), revenue 87.77m (-39.7%)",
-      "url": "https://www.mubasher.info/news/21588033/",
-      "date": "2026-11-18"
+      "label": "قوائم 9 شهور 2026 (دراسة التطبيق LUTS من القوائم)",
+      "url": "https://egx-watch-ysawah.github.io/egx-app/",
+      "date": "2026-11-26"
     },
     {
-      "label": "Mubasher: FY2025 profit 8.13m, -71.7% vs ~28.7m in 2024 (figure + percent adopted; Arab Finance prints 8.419m)",
-      "url": "https://www.mubasher.info/news/4589660/",
-      "date": "2026-04-05"
-    },
-    {
-      "label": "Egyin: EGX listing committee approves capital increase 133m -> 228m EGP (24 Nov 2026)",
-      "url": "https://www.egyin.com/article/162576/",
-      "date": "2026-11-24"
-    },
-    {
-      "label": "Arab Finance: rights issue covered 239.24x",
-      "url": "https://www.arabfinance.com/ar/news/newdetails/",
-      "date": "2026-10-05"
-    },
-    {
-      "label": "TradingView scanner: price 0.667 (all fundamental fields null)",
-      "url": "https://scanner.tradingview.com/egypt/scan",
+      "label": "سعر الإغلاق (بيانات التطبيق)",
+      "url": "https://egx-watch-ysawah.github.io/egx-app/",
       "date": "2026-11-26"
     }
-  ]
+  ],
+  "open_caveats": [
+    "التزامات تأجير الأراضي 119.6 مليون بند تمويلي مهم",
+    "حسب القوائم مفيش ضريبة حالية مطبوعة من غير تفسير",
+    "سطر القيمة الدفترية دائري: عدد الأسهم (1,330 مليون) مشتق من حقوق الملكية 151.2 مليون على القيمة الدفترية 0.114 نفسها، فمكرر 5.9 مبني على رقمين من نفس المصدر"
+  ],
+  "tier": 2,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26"
 }
