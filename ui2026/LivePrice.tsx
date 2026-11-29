@@ -27,6 +27,7 @@ export type LiveQ = { ts?: string; price: number; ch: number | null; ab: number 
 // Shared by the stock page block and the portfolio cards. null outside the session or with no usable row.
 export function useLiveQ(k: string): LiveQ | null { return quoteFor(useStarta(), useLivePrices(), k); }
 // The one price rule for every screen: a fresh Starta row that has a reference close, else the file row, else nothing. Pure: callers pass the two feeds.
+const rp = (v: number) => +(v >= 1 ? v.toFixed(2) : v.toFixed(3)); // percent from the prices as printed
 export function quoteFor(f: ReturnType<typeof useStarta>, file: ReturnType<typeof useLivePrices>, k: string): LiveQ | null {
   const oc = refClose(k); let fprev: number | undefined;
   if (!inSessionNow()) return null;
@@ -39,7 +40,7 @@ export function quoteFor(f: ReturnType<typeof useStarta>, file: ReturnType<typeo
   if (noRefRow) { const rc = refClose(k); if (rc && Math.abs(price / rc - 1) > 0.12) return null; return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: null, ab: null, src, at, hold: false, stale: ageMin(at) > FILE_STALE_MIN, oc: null, lt: lastTr }; } // no official close at the writer: price only
   const g = guard(k, price, fprev, oc); if (g === 'noRef') return null;
   const hold = HOLD_OLD_CLOSE.includes(k); const stale = src === 'TradingView' && !at ? (!got || Date.now() - got > STALE_MIN * 60000) : ageMin(at) > (src === 'TradingView' ? FILE_STALE_MIN : STALE_MIN);
-  return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: !hold && oc && g === 'ok' ? 100 * (price / oc - 1) : null, ab: !hold && oc && g === 'ok' ? price - oc : null, src, at, hold, stale, oc, over: g === 'bad', np: g === 'noPrev', lt: lastTr };
+  return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: !hold && oc && g === 'ok' ? 100 * (rp(price) / rp(oc) - 1) : null, ab: !hold && oc && g === 'ok' ? price - oc : null, src, at, hold, stale, oc, over: g === 'bad', np: g === 'noPrev', lt: lastTr };
 }
 export const liveDate = refDateAr();
 export function LivePrice({ k }: { k: string }) { return isLiveCode(k) ? <LivePriceBlock k={k} /> : null; }
