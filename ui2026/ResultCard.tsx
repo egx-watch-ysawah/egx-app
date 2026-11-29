@@ -34,7 +34,7 @@ export function ResultCard() {
   const head = <h3 style={{ margin: '0 0 4px', fontSize: 17, color: '#e6e9ee' }}>نتيجتنا</h3>;
   if (!ok || future || stale) {
     return <section style={card} aria-label="نتيجتنا">{head}
-      <p style={{ ...note, fontSize: 13, margin: 0 }}>{!ok || future ? 'غير متوفر: نتيجة الإشارات في الملف مش مظبوطة' : <>غير متوفر: آخر تحديث لنتيجة الإشارات قديم ({stamp}).</>}</p>
+      <p style={{ ...note, fontSize: 13, margin: 0 }}>{!ok || future ? 'لسه مش موجود: نتيجة الإشارات في الملف مش مظبوطة' : <>لسه مش موجود: آخر تحديث لنتيجة الإشارات قديم ({stamp}).</>}</p>
       {!ok || future ? null : <p style={note}>الأرقام اللي في الملف مش بنعرضها لأنها مش حديثة.</p>}
       <p style={note}>مش توصية بشراء أو بيع.</p></section>;
   }
