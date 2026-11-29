@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""live_loop.py: one long job that refreshes the three live files every LOOP_SLEEP seconds (default 600) for the whole Cairo session.
+
+Why: GitHub's scheduled runs are best effort. On this repo a "*/15" cron has run about once an hour (prices.yml, indices.yml), so a
+15 minute cadence cannot come from the cron itself. The cron only starts this job; the job keeps the cadence.
+Rules:
+ - not a trading day (Fri/Sat or a holiday): exit at once.
+ - more than 30 minutes before the open: exit (a later cron start will take over).
+ - during the session: each round runs live_prices.py, prelim_sparks.py, intraday_votes.py (a failure of one does not stop the others),
+   then commits and pushes the three files only if they changed.
+ - after the session: one more round (prelim_sparks settles the day), then exit.
+ - hard stop at LOOP_MAX_SECONDS (default 5.5 hours) so the job ends before GitHub's 6 hour limit.
+Env for tests: FAKE_NOW, LOOP_SLEEP, LOOP_MAX_ROUNDS, NO_GIT=1.
+"""
+import os, subprocess, sys, time
+from live_common import *
+
+FILES = ['live_prices.json', 'signals_prelim.json', 'signals_votes_intraday.json']
+STEPS = ['scripts/live_prices.py', 'scripts/prelim_sparks.py', 'scripts/intraday_votes.py']
+
+def sh(cmd, **kw):
+    return subprocess.run(cmd, shell=isinstance(cmd, str), **kw)
+
+def commit():
+    if os.environ.get('NO_GIT') == '1':
+        return
+    sh('git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com')
+    sh(['git', 'add'] + [f for f in FILES if os.path.exists(f)])
+    if sh('git diff --cached --quiet').returncode == 0:
+        return
+    sh('git commit -q -m "live update"')
+    for _ in range(3):
+        if sh('git pull --rebase --autostash -q && git push -q').returncode == 0:
+            return
+        time.sleep(5)
+    print('push failed 3 times, will retry next round')
+
+def main():
+    sleep_s = int(os.environ.get('LOOP_SLEEP', '600'))
+    max_s = int(os.environ.get('LOOP_MAX_SECONDS', '19800'))
+    max_rounds = int(os.environ.get('LOOP_MAX_ROUNDS', '1000000'))
+    hol = holidays(); t0 = time.time(); rounds = 0
+    while True:
+        n = now_cairo(); ph = phase(n, hol)
+        mins = n.hour * 60 + n.minute
+        trading_day = n.weekday() not in (4, 5) and n.strftime('%Y-%m-%d') not in hol
+        if not trading_day:
+            print('not a trading day'); return
+        if ph == 'off':
+            if mins < SESSION_OPEN - 30:
+                print('more than 30 minutes before the open, exiting'); return
+            if mins < SESSION_OPEN:
+                print('waiting for the open'); time.sleep(min(sleep_s, 60)); 
+                if time.time() - t0 > max_s: return
+                continue
+            print('session is over'); return
+        for s in STEPS:
+            r = sh([sys.executable, s]); print('%s exit %d' % (s, r.returncode)); sys.stdout.flush()
+        commit(); rounds += 1
+        if ph == 'after':
+            print('settled after the close, done'); return
+        if rounds >= max_rounds or time.time() - t0 + sleep_s > max_s:
+            print('stop: round or time limit'); return
+        time.sleep(sleep_s)
+
+if __name__ == '__main__':
+    main()
