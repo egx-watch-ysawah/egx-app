@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useStatus } from './StockStatus';
+import { useLiveQ } from './LivePrice';
+import { isLiveCode } from '../livepx';
 
 // Decision card for one stock, inside the الفني tab. Reads the same fair-value file the fair-value tab reads.
 const DAYS = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
@@ -59,6 +61,7 @@ const NOR = (st: string, ms: string) => (st === 'non_egp' ? 'النطاق بال
 const T = (t: any) => String(t == null ? '' : t).split(/(\d[\d.,]*%)/).map((x, i) => (i % 2 ? <bdi key={i} dir="ltr">{x}</bdi> : x));
 // the six individually studied stocks (file carries its own Arabic lines); the card only lays them out
 function Final6({ d, price, pdt, prev, style, head, foot }: { d: any; price: number | null; pdt: string; prev?: number; style: any; head: any; foot: any }) {
+  const lq = useLiveQ(isLiveCode(String(d.code || '')) ? String(d.code) : ''); const liveOn = !!lq && !lq.stale && !lq.over; // live block above: this card speaks of the close, so 'السعر' never carries two numbers
   const rg = d.range && typeof d.range.low === 'number' && typeof d.range.high === 'number' ? d.range : null;
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
   const bonus = d.pending_bonus_shares && d.pending_bonus_shares.tag === 'pending_bonus_shares' ? d.pending_bonus_shares : null;
@@ -108,15 +111,15 @@ function Final6({ d, price, pdt, prev, style, head, foot }: { d: any; price: num
       {pm != null && price != null && <><div className="dc-pt" style={{ left: X(pm) + '%' }} /><div className="dc-pl" style={{ left: Math.min(88, Math.max(12, X(pm))) + '%' }}><bdi dir="ltr">{f2(price)}</bdi></div></>}
     </div>
     <div className="dc-ax"><span>{f2(lo)}</span><span>{f2(hi)}</span></div></> : null}
-    {head1 != null ? <div className="dc-v">{T(head1)}</div> : <div className="dc-v">السعر {pos} النطاق التقريبي ({f2(rg.low)} إلى {f2(rg.high)}).<span>ده وصف للأرقام الحالية، مش حكم.</span></div>}
+    {head1 != null ? <div className="dc-v">{T(liveOn ? String(head1).replace(/^السعر /, 'الإقفال ') : head1)}</div> : <div className="dc-v">{liveOn ? 'الإقفال' : 'السعر'} {pos} النطاق التقريبي ({f2(rg.low)} إلى {f2(rg.high)}).<span>ده وصف للأرقام الحالية، مش حكم.</span></div>}
     {cardSays && edgeTxt ? <div className="dc-v" data-tag="band_edge">{T(edgeTxt)}</div> : null}
     {!same && price != null && typeof d.price === 'number' ? <p className="dc-ft">الأرقام والسطور تحت محسوبة على سعر {f2(d.price)} يوم {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}.</p> : null}
     {show ? pending : null}
-    {pdLine ? <div className="dc-v" data-tag="cash_dividend_in_price">{T(pdLine)}<span>السعر ده قبل التوزيع.</span></div> : null}
+    {pdLine ? <div className="dc-v" data-tag="cash_dividend_in_price">{T(pdLine)}<span>{liveOn ? 'الإقفال' : 'السعر'} ده قبل التوزيع.</span></div> : null}
     {ofr ? <div className="dc-v" data-tag="offer_band_reference">{T(ofr.line_ar)}</div> : null}
     {!hid && rs ? <div className="dc-v">{T(rs.label_ar)}: من <N v={rs.range.low} /> لـ <N v={rs.range.high} /> جنيه.</div> : null}
     <ol>
-      {lines.filter((t: string) => !(rs && t === rs.line_ar)).map((t: string, i: number) => <li key={'l' + i}>{T(t)}</li>)}
+      {lines.filter((t: string) => !(rs && t === rs.line_ar)).map((t: string, i: number) => <li key={'l' + i}>{T(liveOn ? t.replace(/^السعر /, 'الإقفال ') : t)}</li>)}
       <li>{T(d.confidence_ar)}</li>
     </ol>
     {Array.isArray(d.peers) && d.peers.length > 0 && <details className="dc-det"><summary>الشركات المقارنة ({d.peers.length})</summary><ul>{d.peers.filter((p: any) => p && p.name && typeof p.pe === 'number').map((p: any, i: number) => <li key={i}>{p.name}: مكرر الربحية <N v={p.pe} /> مرة{(() => { const dd = p.date ? dateAr(String(p.date)).split(' ').slice(1).join(' ') : ''; return dd ? ' (' + dd + ')' : ''; })()}{p.used_in_range === false ? '، مستبعدة من النطاق' : ''}{p.weak_comparable === true ? '، مقارنة ضعيفة' : ''}</li>)}</ul></details>}
