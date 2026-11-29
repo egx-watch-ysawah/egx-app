@@ -1,6 +1,10 @@
+import { official } from './ui2026/LivePrice';
+import { HOLD_OLD_CLOSE } from './livepx';
+import { refClose, guard, refDateAr, lastBarAr, dataIsToday } from './ui2026/LivePrice';
+import { useLivePrices, liveRow, isLiveCode } from './livepx';
 import { HistCurve, DivCalendar } from './extras';
 import { stampNote } from './scen';
-import { loadStarta, useStarta, sourceState } from './feed';
+import { loadStarta, useStarta, sourceState, inSessionNow } from './feed';
 import { RefreshBar } from './refresh';
 import { HoldingMini } from './ui2026/HoldingMini';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -65,12 +69,12 @@ function inSession(): boolean {
   const m = +p.hour * 60 + +p.minute;
   return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'].includes(p.weekday) && m >= 600 && m <= 875;
 }
-function freshState(at?: string): string {
+function freshState(at?: string, file?: boolean): string {
   if (!inSession()) return 'closed';
   const t = at ? Date.parse(at) : NaN;
   if (!Number.isFinite(t)) return 'stale';
   const age = (Date.now() - t) / 60000;
-  return age <= 20 ? 'fresh' : age <= 45 ? 'aging' : 'stale';
+  return age <= (file ? 30 : 20) ? 'fresh' : age <= (file ? 55 : 45) ? 'aging' : 'stale';
 }
 function useCount(v: number): number {
   const [d, setD] = useState(v);
@@ -121,22 +125,32 @@ function stamp(at?: string): string {
   return day + ' ' + t;
 }
 
+const par = (d: string) => (d ? ' (' + d + ')' : '');
 export function HomeBoard({ holdings }: { holdings: any[] }) {
-  const live = useLive();
+  const live0 = useLive(); const lp = useLivePrices();
   const [, tick] = useState(0);
   useEffect(() => { const id = setInterval(() => tick(x => x + 1), 30000); return () => clearInterval(id); }, []);
-  const fresh = freshState(live ? live.at : undefined);
+  // live_prices.json fallback: only for holdings the Starta feed has no row for, only in session, only for codes the rollout gate allows.
+  // one source at a time: live_prices only when there is no Starta feed at all, so the stamp and source line never mix
+  const lpOf = (k: string) => { if (live0 || !lp || !inSessionNow() || !isLiveCode(k)) return null; const v = liveRow(lp, k, undefined); return v && !v.stale ? v.r : null; };
+  const usedLp = holdings.some(h => lpOf(h.symbol));
+  const live: Live = live0 || (usedLp ? { at: lp!.fetched_at_utc, stocks: {} } : null);
+  const fresh = freshState(live ? live.at : undefined, !live0 && usedLp);
   const rows = [...holdings].sort((a, b) => b.weight - a.weight).map(h => {
     const base = DATA.stocks[h.symbol];
-    const L = live && live.stocks[h.symbol];
-    const s = L ? { ...base, close: L.close } : base;
-    const p = L ? L.prev : prevClose(base);
+    const lr = lpOf(h.symbol); const L = (live0 && live0.stocks[h.symbol]) || (lr ? { close: lr.price, prev: lr.prev } : null);
+    const ref = refClose(h.symbol); const g = L ? guard(h.symbol, L.close, L.prev, ref) : 'ok';
+    const s = L && (g === 'ok' || g === 'noPrev') ? { ...base, close: L.close } : base; // a rejected or unverified row never shows or enters the totals
+    const p = L ? (HOLD_OLD_CLOSE.includes(h.symbol) || g !== 'ok' ? null : ref) : live ? null : prevClose(base); // with any live row on the board, a holding without one is price-only: never mix the last session's own move into a live headline // live: day change only against the official shipped close; the five held codes and stocks with no bar show price only
     const d = p ? s.close - p : null;
     const dp = p ? 100 * (s.close / p - 1) : null;
-    return { h, s, d, dp };
+    return { h, s, d, dp, over: g === 'bad' };
   });
   const useQty = rows.length > 0 && rows.every(r => Number.isFinite(r.h.quantity) && r.h.quantity > 0 && r.d !== null);
   const wSum = rows.reduce((a, r) => a + (r.dp !== null ? r.h.weight : 0), 0);
+  const lastSess = !live && !dataIsToday();
+  const nLive = rows.filter(r => r.dp !== null).length;
+  const totW = rows.reduce((a, r) => a + r.h.weight, 0);
   const wDay = wSum > 0 ? rows.reduce((a, r) => a + (r.dp !== null ? r.h.weight * r.dp : 0), 0) / wSum : null;
   const total = useQty ? rows.reduce((a, r) => a + r.h.quantity * r.s.close, 0) : null;
   const dayAmt = useQty ? rows.reduce((a, r) => a + r.h.quantity * (r.d as number), 0) : null;
@@ -149,13 +163,14 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
   const shownTotal = useCount(grand !== null ? grand : 0);
   const up = rows.filter(r => r.dp !== null && r.dp > 0).length;
   const down = rows.filter(r => r.dp !== null && r.dp < 0).length;
-  const worst = rows.filter(r => r.dp !== null).sort((a, b) => (a.dp as number) - (b.dp as number))[0];
-  const best = rows.filter(r => r.dp !== null).sort((a, b) => (b.dp as number) - (a.dp as number))[0];
-  const cls = (v: number | null) => (v === null ? '' : v >= 0 ? 'hb-up' : 'hb-down');
+  const byDp = rows.filter(r => r.dp !== null).sort((a, b) => (b.dp as number) - (a.dp as number));
+  const best = byDp[0]; const worst = byDp.length > 1 ? byDp[byDp.length - 1] : undefined; // worst is always a different stock from best
+  const sd = (holdings[0] && (holdings[0].asof || holdings[0].as_of || holdings[0].date)) || ''; const snapDate = /^\d{4}-\d{2}-\d{2}/.test(String(sd)) ? String(sd).slice(8, 10) + '/' + String(sd).slice(5, 7) : '';
+  const cls = (v: number | null) => (v === null || v === 0 ? '' : v > 0 ? 'hb-up' : 'hb-down');
   return (
     <section className="hb" data-fresh={fresh} aria-label="متابعة المحفظة">
       <div className="hb-top">
-        <small>{useQty ? 'إجمالي المحفظة (ج.م)' : 'حركة المحفظة اليوم'}</small>
+        <small>{useQty ? 'إجمالي المحفظة (ج.م)' : (live && wSum > 0 && wSum < totW - 0.05 ? 'حركة الأسهم اللي عندها سعر دلوقتي' : live || dataIsToday() ? 'حركة المحفظة اليوم' : 'حركة المحفظة في آخر جلسة' + par(lastBarAr()))}</small>
         {useQty && total !== null && <b className="hb-total" dir="ltr">{money(shownTotal)}</b>}
         {dayPct !== null && (
           <div className={'hb-day ' + cls(dayPct)} dir="ltr">
@@ -163,6 +178,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
             <span>{dayPct >= 0 ? '▲' : '▼'} {sgn(dayPct)}%</span>
           </div>
         )}
+        {live && wSum > 0 && wSum < totW - 0.05 ? <small className="hb-note" style={{ display: 'block', margin: '6px 0' }}>النسبة دي على {Math.round(100 * wSum / totW)}% من وزن المحفظة ({rows.filter(r => r.dp !== null).map(r => r.h.symbol).join('، ')}) بس، والباقي بسعر الإقفال{refDateAr() ? ' ' + refDateAr() : ''} من غير نسبة يومية.</small> : null}
         {costAmt !== null && costPct !== null && (
           <div className={'hb-cost ' + cls(costAmt)} dir="ltr">
             <small>عن التكلفة</small>
@@ -173,21 +189,22 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
         {useQty && CASH_EGP > 0 && (
           <div className="hb-cash"><small>كاش</small><b dir="ltr">{CASH_EGP.toLocaleString('en-US', { maximumFractionDigits: 2 })}</b></div>
         )}
-        {!useQty && <small className="hb-note">نسبة تقريبية بأوزان لقطة 24 نوفمبر. أضف الكميات في الملف المشفر عشان تظهر القيمة بالجنيه.</small>}
-        <small className="hb-stamp"><i className="fd" role="img" aria-label={fresh} title={fresh} />{live ? 'آخر تحديث ' + stamp(live.at) + ' · ' + stampNote(live.at) : 'آخر تحديث ' + stamp() + ' · إقفال يومي، مش أسعار لحظية'}</small>
-        <RefreshBar />
+        {!useQty && <small className="hb-note">نسبة تقريبية بأوزان آخر لقطة للمحفظة{snapDate ? ' (' + snapDate + ')' : ''}. أضف الكميات في ملف المحفظة عشان تظهر القيمة بالجنيه.</small>}
+        <small className="hb-stamp"><i className="fd" role="img" aria-label={fresh} title={fresh} />{live ? 'آخر تحديث ' + stamp(live.at) + (nLive < holdings.length ? ' (' + rows.filter(r => r.dp !== null).map(r => r.h.symbol).join('، ') + ')' : '') : 'آخر تحديث ' + stamp() + ' · إقفال يومي، مش أسعار لحظية'}</small>
+        <RefreshBar at={live ? live.at : null} src={live0 ? 'starta' : usedLp ? 'tv' : null} />
       </div>
       <div className="hb-tiles">
-        <div><small>صاعد اليوم</small><b className="hb-up" data-dir="up">{up}</b></div>
-        <div><small>هابط اليوم</small><b className="hb-down" data-dir="down">{down}</b></div>
-        <div><small>الأقوى</small><b dir="ltr">{best ? best.h.symbol : '-'}</b>{best && <em className="hb-up" dir="ltr">{sgn(best.dp as number)}%</em>}</div>
-        <div><small>الأضعف</small><b dir="ltr">{worst ? worst.h.symbol : '-'}</b>{worst && <em className="hb-down" dir="ltr">{sgn(worst.dp as number)}%</em>}</div>
+        <div><small>{lastSess ? 'صاعد آخر جلسة' : 'صاعد اليوم'}</small><b className={up > 0 ? 'hb-up' : ''} data-dir={up > 0 ? 'up' : undefined}>{up}</b></div>
+        <div><small>{lastSess ? 'هابط آخر جلسة' : 'هابط اليوم'}</small><b className={down > 0 ? 'hb-down' : ''} data-dir={down > 0 ? 'down' : undefined}>{down}</b></div>
+        {nLive >= 2 && <div><small>الأقوى</small><b dir="ltr">{best ? best.h.symbol : '-'}</b>{best && <em className={best.dp === 0 ? '' : cls(best.dp)} dir="ltr">{sgn(best.dp as number)}%</em>}</div>}
+        {nLive >= 2 && <div><small>الأضعف</small><b dir="ltr">{worst ? worst.h.symbol : '-'}</b>{worst && <em className={worst.dp === 0 ? '' : cls(worst.dp)} dir="ltr">{sgn(worst.dp as number)}%</em>}</div>}
       </div>
       <div className="hb-mix" aria-hidden="true">{rows.map(r => <i key={r.h.symbol} className={cls(r.dp)} style={{ flexGrow: r.h.weight }} />)}</div>
-      <p className="hb-lbl">النسبة = تغيّر اليوم عن إقفال أمس · عرض الشريط = وزن السهم، لونه = حركة اليوم</p>
+      <p className="hb-lbl">{live || dataIsToday() ? <>النسبة = تغيّر اليوم عن إقفال آخر جلسة{par(refDateAr())} · عرض الشريط = وزن السهم، لونه = حركة اليوم</> : <>النسبة = تغيّر آخر جلسة{par(lastBarAr())} عن إقفال اللي قبلها · عرض الشريط = وزن السهم، لونه = حركة آخر جلسة</>}</p>
+      {rows.some(r => r.over) ? <small className="hb-note" style={{ display: 'block', margin: '6px 0' }}>{rows.filter(r => r.over).map(r => r.h.symbol).join('، ')}: حركة السهم النهارده عن إقفال {refDateAr()} أكبر من حد التداول، فمش بنعرض نسبة التغير ومش بنحسبها في المحفظة.</small> : null}
       <div className="hb-list">
         {rows.map(({ h, s, d, dp }) => (
-          <Link key={h.symbol} to={'/' + h.symbol.toLowerCase()} className="hb-row" data-dir={dp === null ? undefined : dp >= 0 ? 'up' : 'down'}>
+          <Link key={h.symbol} to={'/' + h.symbol.toLowerCase()} className="hb-row" data-dir={dp === null || dp === 0 ? undefined : dp > 0 ? 'up' : 'down'}>
             <i className={'hb-ico ' + cls(dp)} dir="ltr">{h.symbol.slice(0, 2)}</i>
             <span className="hb-name"><b dir="ltr">{h.symbol}</b><small>{s.name} · وزن {h.weight.toFixed(1)}%</small></span>
             <FlashVal v={s.close}>
@@ -195,8 +212,8 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
             </FlashVal>
             <span className="hb-two" dir="ltr">
               {dp !== null && d !== null
-                ? <span className={'hb-chip ' + cls(dp)}><small>يومي</small>{useQty && <b>{sgn(h.quantity * d, 0)}</b>}<b>{dp >= 0 ? '▲' : '▼'} {Math.abs(dp).toFixed(2)}%</b></span>
-                : <span className="hb-chip"><small>يومي</small><b>-</b></span>}
+                ? <span className={'hb-chip ' + cls(dp)}><small>{lastSess ? 'آخر جلسة' : 'يومي'}</small>{useQty && <b>{sgn(h.quantity * d, 0)}</b>}<b>{dp === 0 ? '' : dp > 0 ? '▲ ' : '▼ '}{Math.abs(dp).toFixed(2)}%</b></span>
+                : <span className="hb-chip"><small>{lastSess ? 'آخر جلسة' : 'يومي'}</small><b>-</b></span>}
               {Number.isFinite(h.averageCost) && h.averageCost > 0 && Number.isFinite(h.quantity) && h.quantity > 0
                 ? (() => { const ca = h.quantity * (s.close - h.averageCost); const cp = 100 * (s.close / h.averageCost - 1); return <span className={'hb-chip ' + cls(ca)}><small>تكلفة</small><b>{sgn(ca, 0)}</b><b>{ca >= 0 ? '▲' : '▼'} {Math.abs(cp).toFixed(2)}%</b></span>; })()
                 : null}
