@@ -35,7 +35,7 @@ export function GoldHeroCard({ peak, low, fallback, fallbackIso, days }: { peak:
   return <section className="gv" aria-label="ملخص سعر الذهب">
     <small className="gv-t">الذهب العالمي (دولار للأونصة) · مش مرتبط بالبورصة المصرية</small>
     <div className="gv-p" dir="ltr">{f2(b.price)}</div>
-    <small className="gv-s">{ready ? b.label : 'بقرا آخر سعر مخزن...'}{b.snap ? '' : ' (آخر رقم مخزن، لقطة اليوم لسه مش متاحة)'}</small>
+    <small className="gv-s">{ready ? b.label : 'بقرا آخر سعر مخزن...'}{b.snap ? '' : ' (آخر رقم مخزن، لقطة اليوم لسه مش جاهزة)'}</small>
     <div className="gv-3">
       <span><i>من القمة</i><b className={cl(fromPeak)} dir="ltr">{pc(fromPeak)}</b><em>القمة {f2(peak.close)} يوم {peak.label.replace(/\s\d{4}$/, '')}. لو النزول كبير، قارنه بنزولات قديمة قبل ما تحكم.</em></span>
       <span><i>من أدنى سعر قريب</i><b className={cl(fromLow)} dir="ltr">{pc(fromLow)}</b><em>أدنى إقفال {f2(low.close)} يوم {low.label.replace(/\s\d{4}$/, '')}. بيوريك لو السعر ارتد منه ولا لسه.</em></span>
@@ -130,7 +130,7 @@ export function LiveHero({ peak, low, days }: { peak: { close: number; label: st
     <small className="gv-s">{lp.live ? 'اتحدّث ' + stamp(lp.at) : 'مش لحظي: ' + lp.src}</small>
     <div className="gv-2">
       <span><i>تغيّر 24 ساعة</i>{chg == null ? <b className="gr">لسه مش موجود</b> : <b className={cl(chg)} dir="ltr">{pc(chg)}</b>}<em>{chg == null ? 'المصدر ما بعتش النسبة.' : 'من PAXG، مقارنة بامبارح'}</em></span>
-      <span><i>جرام عيار 24 بالجنيه</i>{g24 ? <b className="gr" dir="ltr">{Math.round(g24).toLocaleString('en-US')}</b> : <b className="gr">لسه مش موجود</b>}<em>{g24 ? 'محسوب، مش سعر محل' : 'سعر الدولار مش متاح دلوقتي.'}</em></span>
+      <span><i>جرام عيار 24 بالجنيه</i>{g24 ? <b className="gr" dir="ltr">{Math.round(g24).toLocaleString('en-US')}</b> : <b className="gr">لسه مش موجود</b>}<em>{g24 ? 'محسوب، مش سعر محل' : 'سعر الدولار مش جاهز دلوقتي.'}</em></span>
     </div>
     <div className="gv-3">
       <span><i>من القمة</i><b className={cl(fh)} dir="ltr">{pc(fh)}</b><em>قمة إقفال {f2(peak.close)} ({peak.label.replace(/\s\d{4}$/, '')})</em></span>
@@ -147,7 +147,7 @@ export function LiveHero({ peak, low, days }: { peak: { close: number; label: st
 export function GramCard() {
   const l = useLive(); const { snap } = useGoldSnap(); const lp = livePrice(l, snap);
   const rows: [string, number][] = [['عيار 24', 24], ['عيار 21', 21], ['عيار 18', 18]];
-  if (!lp || !l.fx) return <section className="gd-card" id="gld-gram"><h3>سعر الجرام بالجنيه</h3><p className="gd-note">{l.done ? 'لسه مش موجود: ' + (!l.fx ? 'سعر الدولار مش متاح دلوقتي' : 'سعر الذهب مش متاح دلوقتي') + '.' : 'بقرا الأسعار...'}</p></section>;
+  if (!lp || !l.fx) return <section className="gd-card" id="gld-gram"><h3>سعر الجرام بالجنيه</h3><p className="gd-note">{l.done ? 'لسه مش موجود: ' + (!l.fx ? 'سعر الدولار مش جاهز دلوقتي' : 'سعر الذهب مش جاهز دلوقتي') + '.' : 'بقرا الأسعار...'}</p></section>;
   const g24 = lp.p * l.fx.r / 31.1035; const n = (v: number) => Math.round(v).toLocaleString('en-US');
   return <section className="gd-card gm" id="gld-gram"><h3>سعر الجرام بالجنيه</h3>
     <div className="gm-g">{rows.map(([t, k]) => <span key={k}><i>{t}</i><b dir="ltr">{n(g24 * k / 24)}</b></span>)}<span><i>الجنيه الذهب (8 جرام عيار 21)</i><b dir="ltr">{n(g24 * 21 / 24 * 8)}</b></span></div>
