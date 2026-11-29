@@ -51,11 +51,11 @@ export function Signals() {
               <span><i>العينة</i><b>{x.bt.n}</b></span>
               <span><i>نجحت</i><b className="gr">{x.bt.win}%</b></span>
               <span><i>متوسط النتيجة</i><b className={x.bt.n >= MIN_N ? cls(x.bt.avg) : 'gr'}>{sg(x.bt.avg)}</b></span>
-            </div> : <div className="sg-na">نتايج التجارب السابقة غير متوفرة للإشارة دي</div>}
+            </div> : <div className="sg-na">نتايج التجارب السابقة لسه مش موجودة للإشارة دي</div>}
             {x.bt && x.bt.n < MIN_N ? <div className="sg-na">عينة صغيرة (أقل من {MIN_N} إشارة)، النتيجة مش للاعتماد</div> : null}
             <div className="sg-f">إقفال {x.s.date} · {x.s.sourceName}</div>
           </div>))}
-      <p className="sg-note">باقي الأسهم (EGX 30 و70 غير الأسهم دي): الإشارات المفعّلة غير متوفرة هنا حاليًا، لأن بيانات الإشارة مش متضمنة في القايمة العامة.</p>
+      <p className="sg-note">باقي الأسهم (EGX 30 و70 غير الأسهم دي): الإشارات المفعّلة لسه مش موجودة هنا حاليًا، لأن بيانات الإشارة مش متضمنة في القايمة العامة.</p>
       <h3 className="sg-h">أقوى قراءة فنية (4 من 5 مؤشرات إيجابية أو أكتر)</h3>
       {err ? <div className="sg-na">مقدرتش أحمل القايمة</div> : !d ? <div className="sg-na">بحمّل...</div> : strong.length ? <><Head />{strong.map(r => <Row key={r.code} r={r} />)}</> : <div className="sg-na">مفيش</div>}
       <h3 className="sg-h">أضعف قراءة فنية (مؤشر واحد إيجابي أو أقل)</h3>
