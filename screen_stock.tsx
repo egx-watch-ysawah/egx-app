@@ -1,3 +1,4 @@
+import { useLiveQ, useClosedQ } from './ui2026/LivePrice';
 import { StockChips } from './ui2026/Chips';
 import React, { useEffect, useState } from 'react';
 import { OthersList } from './others';
@@ -26,17 +27,18 @@ import { About, Info, Market } from './screen_info';
 import { BonyFundamentals, DataAge, HoldingComparison, HoldingContext, PartialHistory, Portfolio, PortfolioVisual, averagePosition, calendarAge, consumeSetupFragment, parsePortfolio, setupMessage } from './screen_portfolio';
 import { App } from './App';
 export function MyPosition({k}:{k:string}){
+    const q0=useLiveQ(k),qc=useClosedQ(k);const lq=inSessionNow()?q0:qc;const lv=lq&&!lq.stale&&!lq.over?lq:null;
     let h:any=null;
     try{const v=localStorage.getItem(PORTFOLIO_KEY);if(v)h=parsePortfolio(JSON.parse(v)).find((x:any)=>x.symbol===k);}catch{}
     if(!h)return null;
-    const px=(DATA as any).stocks[k]?.close;
+    const px=lv?lv.price:(DATA as any).stocks[k]?.close;
     const gap=h.averageCost>0&&Number.isFinite(px)?100*(px/h.averageCost-1):null;
     const cls=gap===null?'':gap>=0?'u':'d';
     const arrow=gap===null?'':gap>=0?'▲':'▼';
     const gtxt=gap===null?'لسه مش موجود':(gap>=0?'+':'')+gap.toFixed(1)+'%';
     const avg=h.averageCost===null?'لسه مش موجود':h.averageCost.toFixed(h.averageCost<1?4:2);
     const qty=h.quantity!==null?h.quantity.toLocaleString('en-US'):'لسه مش موجود';
-    return <section className="mp mp-b" aria-label="مركزك"><div className="mp-big"><span>الإقفال مقارنة بمتوسط تكلفتك</span><b className={cls} dir="ltr">{arrow} {gtxt}</b></div><div className="mp-line"><span>متوسط التكلفة <bdi dir="ltr">{avg}</bdi></span><span>الكمية <bdi dir="ltr">{qty}</bdi> سهم</span><span>السعر <bdi dir="ltr">{fmt(px)}</bdi></span></div><small className="mp-foot">لقطة 24/11 15:18 · مش نصيحة</small></section>;
+    return <section className="mp mp-b" aria-label="مركزك"><div className="mp-big"><span>{lv?(lv.snap?'لقطة السعر مقارنة بمتوسط تكلفتك':'السعر الحالي مقارنة بمتوسط تكلفتك'):'الإقفال مقارنة بمتوسط تكلفتك'}</span><b className={cls} dir="ltr">{arrow} {gtxt}</b></div><div className="mp-line"><span>متوسط التكلفة <bdi dir="ltr">{avg}</bdi></span><span>الكمية <bdi dir="ltr">{qty}</bdi> سهم</span><span>السعر <bdi dir="ltr">{fmt(px)}</bdi></span></div><small className="mp-foot">{lv&&lv.at?'سعر '+new Date(lv.at).toLocaleDateString('en-GB',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit'})+' '+new Date(lv.at).toLocaleTimeString('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false})+(lq&&lq.src==='TradingView'?' (متأخر 15 دقيقة)':''):'إقفال '+String((DATA as any).stocks[k]?.date||'')} · مش نصيحة</small></section>;
 }
 export function Stock({ k }: { k: string }) {
     const s = DATA.stocks[k];
