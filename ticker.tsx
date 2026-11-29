@@ -1,30 +1,48 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from './shim';
-import { useStarta } from './feed';
+import { useStarta, inSessionNow, baseCloseDate } from './feed';
+import { useLiveStore, quote, storeStamp } from './livestore';
 import { stampNote } from './scen';
 
 const SYMS = ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'];
 const fmt = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
 
 export function Ticker() {
-  const f = useStarta();
-  // Only the live Starta snapshot. Nothing is shown until it arrives, so no stale daily numbers can appear.
-  if (!f) return null;
-  const items = SYMS.filter(k => f.rows[k] && f.rows[k].price > 0 && f.rows[k].prev > 0).map(k => ({ k, close: f.rows[k].price, d: 100 * (f.rows[k].price / f.rows[k].prev - 1) }));
-  if (!items.length) return null;
+  const f0 = useStarta(); const st = useLiveStore();
+  const [ix, setIx] = useState<any>(null);
+  useEffect(() => { let on = true; if (!inSessionNow()) fetch('idx/index.json').then(r => (r.ok ? r.json() : null)).catch(() => null).then(x => on && x && setIx(x)); return () => { on = false; }; }, []);
+  let closeLbl = '';
+  // In session the strip reads the shared price layer (same number as the stock page and the portfolio); a stock with no verified price is left out. Outside the session it shows the last Starta snapshot with its own date.
+  let f = f0; let items: { k: string; close: number; d: number | null }[];
+  if (inSessionNow()) {
+    const qs = SYMS.map(k => ({ k, q: quote(st, k) })).filter(x => x.q && !x.q.stale && !x.q.over) as { k: string; q: any }[];
+    if (!qs.length) return null;
+    items = qs.map(x => ({ k: x.k, close: x.q.price, d: x.q.ch }));
+    f = { at: storeStamp(st) || qs.map(x => x.q.ts || '').filter(Boolean).sort()[0] || (f0 ? f0.at : ''), rows: {} } as any;
+  } else {
+    if (!f0) return null;
+    // Closed: the strip shows the last session's close and change from the shipped official close (same basis as the lists and Home breadth), with that session's date. Until that file loads, price only, no percent.
+    const ir: any[] = ix && Array.isArray(ix.rows) ? ix.rows : [];
+    const sd = baseCloseDate(ir.filter((r: any) => r.code !== 'VLMR').map((r: any) => r.date));
+    const byK: any = {}; ir.forEach((r: any) => { byK[r.code] = r; });
+    const ok = SYMS.filter(k => byK[k] && byK[k].price > 0);
+    if (ok.length && sd) { items = ok.map(k => ({ k, close: byK[k].price, d: byK[k].date === sd && Number.isFinite(byK[k].chg) ? byK[k].chg : null })); closeLbl = 'إقفال ' + sd.slice(5).split('-').reverse().join('/'); }
+    else items = SYMS.filter(k => f0.rows[k] && f0.rows[k].price > 0).map(k => ({ k, close: f0.rows[k].price, d: null }));
+  }
+  if (!items.length || !f) return null;
   const hm = (() => { try { return new Date(f.at).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } })();
   const dm = (() => { try { return new Date(f.at).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } })();
   const row = (suffix: string) => items.map(i => (
     <Link key={i.k + suffix} to={'/' + i.k.toLowerCase()} className="tk-i" tabIndex={suffix ? -1 : 0} aria-hidden={suffix ? true : undefined}>
       <b dir="ltr">{i.k}</b>
       <span dir="ltr">{fmt(i.close)}</span>
-      <em dir="ltr" className={Math.abs(i.d) < 0.005 ? 'f' : i.d >= 0 ? 'u' : 'd'}>{Math.abs(i.d) < 0.005 ? '–' : i.d >= 0 ? '▲' : '▼'} {(Math.abs(i.d) < 0.005 ? '' : i.d >= 0 ? '+' : '') + (Math.abs(i.d) < 0.005 ? '0.00' : i.d.toFixed(2))}%</em>
+      {i.d === null ? null : <em dir="ltr" className={Math.abs(i.d) < 0.005 ? 'f' : i.d >= 0 ? 'u' : 'd'}>{Math.abs(i.d) < 0.005 ? '–' : i.d >= 0 ? '▲' : '▼'} {(Math.abs(i.d) < 0.005 ? '' : i.d >= 0 ? '+' : '') + (Math.abs(i.d) < 0.005 ? '0.00' : i.d.toFixed(2))}%</em>}
     </Link>
   ));
   return (
-    <div className="tk" role="region" aria-label={'شريط الأسهم، آخر لقطة ' + dm + ' ' + hm} title={'آخر لقطة من المصدر ' + dm + ' ' + hm + '، ' + stampNote(f.at)}>
+    <div className="tk" role="region" aria-label={'شريط الأسهم، ' + (closeLbl || 'آخر لقطة ' + dm + ' ' + hm)} title={closeLbl ? closeLbl + '، مش لحظي' : 'آخر لقطة من المصدر ' + dm + ' ' + hm + '، ' + stampNote(f.at)}>
       <div className="tk-vp"><div className="tk-track">{row('')}{row('-b')}</div></div>
-      <span className="tk-at" dir="ltr">{dm} {hm}</span>
+      <span className="tk-at" dir="ltr">{closeLbl || dm + ' ' + hm}</span>
     </div>
   );
 }
