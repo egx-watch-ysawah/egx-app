@@ -136,15 +136,15 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
   const usedLp = holdings.some(h => lpOf(h.symbol));
   const live: Live = live0 || (usedLp ? { at: lp!.fetched_at_utc, stocks: {} } : null);
   const fresh = freshState(live ? live.at : undefined, !live0 && usedLp);
-  const rows = [...holdings].sort((a, b) => b.weight - a.weight).map(h => {
+  const rows = [...holdings].filter(h => DATA.stocks[h.symbol]).sort((a, b) => b.weight - a.weight).map(h => {
     const base = DATA.stocks[h.symbol];
-    const lr = lpOf(h.symbol); const L = (live0 && live0.stocks[h.symbol]) || (lr ? { close: lr.price, prev: lr.prev } : null);
-    const ref = refClose(h.symbol); const g = L ? guard(h.symbol, L.close, L.prev, ref) : 'ok';
+    const lr = lpOf(h.symbol); const noRef = !!lr && lr.has_ref === false; const L = (live0 && live0.stocks[h.symbol]) || (lr ? { close: lr.price, prev: noRef ? 0 : lr.prev } : null);
+    const ref = refClose(h.symbol); const g = L ? (noRef ? (ref && Math.abs(L.close / ref - 1) > 0.12 ? 'bad' : 'ok') : guard(h.symbol, L.close, L.prev, ref)) : 'ok';
     const s = L && (g === 'ok' || g === 'noPrev') ? { ...base, close: L.close } : base; // a rejected or unverified row never shows or enters the totals
-    const p = L ? (HOLD_OLD_CLOSE.includes(h.symbol) || g !== 'ok' ? null : ref) : live ? null : prevClose(base); // with any live row on the board, a holding without one is price-only: never mix the last session's own move into a live headline // live: day change only against the official shipped close; the five held codes and stocks with no bar show price only
+    const p = L ? (HOLD_OLD_CLOSE.includes(h.symbol) || noRef || g !== 'ok' ? null : ref) : live ? null : prevClose(base); // with any live row on the board, a holding without one is price-only: never mix the last session's own move into a live headline // live: day change only against the official shipped close; the five held codes and stocks with no bar show price only
     const d = p ? s.close - p : null;
     const dp = p ? 100 * (s.close / p - 1) : null;
-    return { h, s, d, dp, over: g === 'bad' };
+    return { h, s, d, dp, over: g === 'bad', po: !!L && p === null && g === 'ok' };
   });
   const useQty = rows.length > 0 && rows.every(r => Number.isFinite(r.h.quantity) && r.h.quantity > 0 && r.d !== null);
   const wSum = rows.reduce((a, r) => a + (r.dp !== null ? r.h.weight : 0), 0);
@@ -178,7 +178,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
             <span>{dayPct >= 0 ? '▲' : '▼'} {sgn(dayPct)}%</span>
           </div>
         )}
-        {live && wSum > 0 && wSum < totW - 0.05 ? <small className="hb-note" style={{ display: 'block', margin: '6px 0' }}>النسبة دي على {Math.round(100 * wSum / totW)}% من وزن المحفظة ({rows.filter(r => r.dp !== null).map(r => r.h.symbol).join('، ')}) بس، والباقي بسعر الإقفال{refDateAr() ? ' ' + refDateAr() : ''} من غير نسبة يومية.</small> : null}
+        {live && wSum > 0 && wSum < totW - 0.05 ? <small className="hb-note" style={{ display: 'block', margin: '6px 0' }}>النسبة دي على {Math.round(100 * wSum / totW)}% من وزن المحفظة ({rows.filter(r => r.dp !== null).map(r => r.h.symbol).join('، ')}) بس، والباقي من غير نسبة يومية.</small> : null}
         {costAmt !== null && costPct !== null && (
           <div className={'hb-cost ' + cls(costAmt)} dir="ltr">
             <small>عن التكلفة</small>
@@ -203,7 +203,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
       <p className="hb-lbl">{live || dataIsToday() ? <>النسبة = تغيّر اليوم عن إقفال آخر جلسة{par(refDateAr())} · عرض الشريط = وزن السهم، لونه = حركة اليوم</> : <>النسبة = تغيّر آخر جلسة{par(lastBarAr())} عن إقفال اللي قبلها · عرض الشريط = وزن السهم، لونه = حركة آخر جلسة</>}</p>
       {rows.some(r => r.over) ? <small className="hb-note" style={{ display: 'block', margin: '6px 0' }}>{rows.filter(r => r.over).map(r => r.h.symbol).join('، ')}: حركة السهم النهارده عن إقفال {refDateAr()} أكبر من حد التداول، فمش بنعرض نسبة التغير ومش بنحسبها في المحفظة.</small> : null}
       <div className="hb-list">
-        {rows.map(({ h, s, d, dp }) => (
+        {rows.map(({ h, s, d, dp, po }) => (
           <Link key={h.symbol} to={'/' + h.symbol.toLowerCase()} className="hb-row" data-dir={dp === null || dp === 0 ? undefined : dp > 0 ? 'up' : 'down'}>
             <i className={'hb-ico ' + cls(dp)} dir="ltr">{h.symbol.slice(0, 2)}</i>
             <span className="hb-name"><b dir="ltr">{h.symbol}</b><small>{s.name} · وزن {h.weight.toFixed(1)}%</small></span>
@@ -213,7 +213,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
             <span className="hb-two" dir="ltr">
               {dp !== null && d !== null
                 ? <span className={'hb-chip ' + cls(dp)}><small>{lastSess ? 'آخر جلسة' : 'يومي'}</small>{useQty && <b>{sgn(h.quantity * d, 0)}</b>}<b>{dp === 0 ? '' : dp > 0 ? '▲ ' : '▼ '}{Math.abs(dp).toFixed(2)}%</b></span>
-                : <span className="hb-chip"><small>{lastSess ? 'آخر جلسة' : 'يومي'}</small><b>-</b></span>}
+                : <span className="hb-chip"><small>{po ? 'مفيش نسبة' : lastSess ? 'آخر جلسة' : 'يومي'}</small>{po ? null : <b>-</b>}</span>}
               {Number.isFinite(h.averageCost) && h.averageCost > 0 && Number.isFinite(h.quantity) && h.quantity > 0
                 ? (() => { const ca = h.quantity * (s.close - h.averageCost); const cp = 100 * (s.close / h.averageCost - 1); return <span className={'hb-chip ' + cls(ca)}><small>تكلفة</small><b>{sgn(ca, 0)}</b><b>{ca >= 0 ? '▲' : '▼'} {Math.abs(cp).toFixed(2)}%</b></span>; })()
                 : null}
