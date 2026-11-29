@@ -61,6 +61,8 @@ function chainBars(ser: any[][], lastOfficial: string | null | undefined, today:
   }
   return out;
 }
+// True when the file carries a usable close row for the code (any chain depth); a presence test that needs no official bar date.
+export function hasTvRow(f: TvFile | null, code: string): boolean { const r: any = f && f.rows ? f.rows[code] : null; return !!r && typeof r === 'object' && r.counted_as_close !== false && (r.counted_as_close === true || r.confirmed === true) && isYmd(r.session_date) && (!f || !f.date || r.session_date === f.date); }
 // The TV close as the day-change reference while Starta's bar for that date has not landed (next session). Null when no usable row.
 export function tvRef(code: string, lastOfficial?: string | null): { close: number; date: string } | null { const r = pickTv(cur, code, lastOfficial); return r ? { close: r.close, date: r.session_date } : null; }
 export function useTvClose(code: string, lastOfficial?: string | null, off?: boolean): TvRow | null {
@@ -98,6 +100,13 @@ export function useTvStock(s: any, code: string) {
 export function TvLine({ tv }: { tv: TvRow; compact?: boolean }) {
   return <small data-tv-close="1" dir="rtl" style={{ display: 'block', color: '#b4bac4', fontSize: 12, lineHeight: 1.6 }}>إقفال {dmAr(tv.session_date)}: <bdi dir="ltr">{pxTv(tv.close)}</bdi> · من TradingView</small>;
 }
+// Coverage of a list: how many of its priced rows have a usable TradingView close row (same pickTv rule as the stock page). One name for one price.
+export function tvCov(f: TvFile | null, rows: any[]): { n: number; total: number; date: string } {
+  const live = (rows || []).filter(r => r && r.live !== false); let n = 0;
+  for (const r of live) { const c = r.code || r.symbol; if (c && pickTv(f, c, r.date || null)) n++; }
+  return { n, total: live.length, date: (f && f.date) || '' };
+}
+export const tvPhrase = (c: { n: number; total: number; date: string }, old: string) => !c.n || !c.date ? old : c.n === c.total ? 'إقفال ' + dmAr(c.date) + ' من TradingView' : 'إقفال ' + dmAr(c.date) + ' من TradingView لـ' + c.n + ' من ' + c.total + ' سهم، والباقي ' + old;
 export const tvSess = (tv: TvRow | null | undefined) => tv && (tv.nchain || 0) > 1 ? 'آخر ' + tv.nchain + ' جلسات لحد ' + dmAr(tv.session_date) + ' من TradingView' : 'آخر جلسة ' + (tv ? dmAr(tv.session_date) : '') + ' من TradingView';
 export function TvGapNote({ g, tv }: { g: { date: string; reason?: string }; tv?: TvRow | null }) {
   return <p className="eg-note" data-tv-gap="1" role="status" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee', lineHeight: 1.9 }}>جلسة {dmAr(g.date)} ناقصة من TradingView، فالأرقام واقفة عند {tv ? 'آخر يوم متسلسل ' + dmAr(tv.session_date) : 'آخر إقفال من ستارتا'}.</p>;
