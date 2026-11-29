@@ -1,117 +1,36 @@
 {
  "code": "IFAP",
- "name_ar": null,
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 13 شركة من نفس النشاط، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "name_ar": "الدولية للمحاصيل الزراعية",
+ "status": "no_range",
  "price": 15.89,
- "price_date": "2026-11-26",
- "own_bvps": 8.4598,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 1.88,
- "peer_level": "industry",
- "peer_group_feed_label": "Agricultural Commodities/Milling",
- "n_peers": 13,
- "peers": [
+ "basis": "none (recorded point only)",
+ "review_status": "PASS (market reviewer 07:31)",
+ "range": null,
+ "width_pct": null,
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": "مفيش نطاق لسهم الدولية للمحاصيل الزراعية. نقطة مسجلة بس، مش تقييم: الشركة تاجر محاصيل مجموعة في بيانات السوق مع المطاحن وده مش نفس النشاط، ومفيش شركات نفس النشاط للمقارنة، وقراءة مستقلة من قوائم الشركة مش كفاية لبناء نطاق. آخر سعر مسجل 15.89 بتاريخ 26 نوفمبر 2026. في آخر 52 أسبوع السعر اتحرك بين 15.12 و 23.5، وده تاريخ السهم نفسه مش نطاق.",
+ "reference_only": null,
+ "headline_ar": "مفيش نطاق لسهم الدولية للمحاصيل الزراعية. آخر سعر مسجل 15.89.",
+ "method_ar": "الطريقة: مفيش. نقطة مسجلة بس، مش تقييم.",
+ "lines_ar": [
+  "الشركة تاجر محاصيل وبيانات السوق مجموعها مع المطاحن، وده مش نفس النشاط.",
+  "في آخر 52 أسبوع السعر اتحرك بين 15.12 و 23.5، وده تاريخ السهم نفسه مش نطاق."
+ ],
+ "confidence_ar": "ثقة صفر: مفيش نطاق.",
+ "confidence_level": "none",
+ "sources": [
   {
-   "code": "POUL",
-   "name_ar": "القاهرة للدواجن",
-   "pb": 1.5882132716960862,
-   "price": 6.83
-  },
-  {
-   "code": "SUGR",
-   "name_ar": null,
-   "pb": 2.612510889848687,
-   "price": 49.63
-  },
-  {
-   "code": "CEFM",
-   "name_ar": null,
-   "pb": 3.210277165158947,
-   "price": 120.06
-  },
-  {
-   "code": "EPCO",
-   "name_ar": null,
-   "pb": 4.9535454095132225,
-   "price": 8.2
-  },
-  {
-   "code": "UEFM",
-   "name_ar": null,
-   "pb": 5.02916386769749,
-   "price": 476
-  },
-  {
-   "code": "MILS",
-   "name_ar": null,
-   "pb": 5.911320374907329,
-   "price": 132.44
-  },
-  {
-   "code": "ISMA",
-   "name_ar": "الاسماعيلية مصر للدواجن",
-   "pb": 7.998389183538827,
-   "price": 18.67
-  },
-  {
-   "code": "MPCO",
-   "name_ar": "المنصورة للدواجن",
-   "pb": 8.39355446833341,
-   "price": 1.87
-  },
-  {
-   "code": "SCFM",
-   "name_ar": null,
-   "pb": 11.461996899228208,
-   "price": 209
-  },
-  {
-   "code": "MOSC",
-   "name_ar": null,
-   "pb": 11.544806853316063,
-   "price": 283.41
-  },
-  {
-   "code": "ELNA",
-   "name_ar": null,
-   "pb": 13.380824684585098,
-   "price": 39.22
-  },
-  {
-   "code": "AIFI",
-   "name_ar": "اطلس لاستصلاح الاراضى",
-   "pb": 17.574692442882252,
-   "price": 2.5
-  },
-  {
-   "code": "SNFC",
-   "name_ar": null,
-   "pb": 39.09336660428363,
-   "price": 11.28
+   "label": "TradingView scan (26 Nov 2026 bar)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
   }
  ],
- "multiples": {
-  "low": 4.954,
-  "median": 7.998,
-  "high": 11.545,
-  "min": 1.5882132716960862,
-  "max": 39.09336660428363
- },
- "range": {
-  "low": 41.906,
-  "base": 67.665,
-  "high": 97.667
- },
- "price_marker": "below_all",
- "review_flags": [
-  "peer P/B spread very wide (min 1.59, max 39.09, median 8.00)",
-  "feed drift: peer P/B changed vs 12:21 file: CEFM,MILS,SCFM"
+ "open_caveats": [
+  "agri trader grouped with millers in the feed; not the same activity"
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B5"
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }
