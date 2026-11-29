@@ -1,86 +1,95 @@
 {
- "code": "MBEG",
- "name_ar": null,
- "tier": 2,
- "confidence_ar": "ثقة منخفضة جدا: P/B بس، 8 شركات من قطاع أوسع مش نفس النشاط، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
- "price": 4.94,
- "price_date": "2026-11-26",
- "own_bvps": 0.963,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 5.13,
- "peer_level": "sector",
- "peer_group_feed_label": "Distribution Services",
- "n_peers": 8,
- "peers": [
-  {
-   "code": "GBCO",
-   "name_ar": "جي بي اوتو",
-   "pb": 0.7787328670608329,
-   "price": 21.47
+  "code": "MBEG",
+  "name_ar": "إم بي للهندسة",
+  "status": "range",
+  "price": 4.94,
+  "basis": "نطاق من مجموعة التغطية بتاعتنا للشركات غير المالية (36 شركة) على ربح السهم المجمع العائد لمساهمي الأم 0.214 لآخر 12 شهر (حتى يونيو 2026)",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 1.9,
+    "base": 2.93,
+    "high": 4.28
   },
-  {
-   "code": "SMFR",
-   "name_ar": null,
-   "pb": 0.9855789342187148,
-   "price": 214.99
+  "width_pct": 125.3,
+  "width_definition": "high/low - 1 from published endpoints",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 15.4,
+  "no_range_reason_ar": null,
+  "reference_only": null,
+  "eps": {
+    "ttm": 0.214,
+    "basis": "TTM attributable 43.34m (FY2025 attributable 41.85m + H1-26 attributable 19.96m - H1-25 attributable 18.48m; 9M26 consolidated not published, 9M press figures are parent-standalone) / 202.544m shares; EPS convention deducts the 10% employees' profit share per the company announcement",
+    "shares": 202544222,
+    "shares_status": "capital 101,272,111 per H1 2026 announcement, par 0.5 implied -> 202,544,222 shares; feed mc/price agrees",
+    "attributable_status": "attributable to parent shareholders per the company H1-2026 announcement; NCI broken out (168.75m vs parent equity 195.05m)"
   },
-  {
-   "code": "BIGP",
-   "name_ar": null,
-   "pb": 2.5764690950628255,
-   "price": 0.203
+  "multiples": {
+    "low": 8.9,
+    "base": 13.7,
+    "high": 20.0,
+    "labels": "low = p25, base = median, high = q3 of the app non-financial coverage set (n=36, 26 Nov 2026); judgment, no discount"
   },
-  {
-   "code": "MTIE",
-   "name_ar": "إم تي أي",
-   "pb": 2.9651261746289115,
-   "price": 6.62
+  "peers": [
+    {
+      "name": "السويدي إليكتريك (مصر): صناعات كهربائية",
+      "pe": 15.2,
+      "date": "2026-11-26",
+      "source": "مكرر من بيانات السوق — مرجع قطاعي، مش مستخدم في الحساب",
+      "used_in_band": false
+    }
+  ],
+  "peer_stats": {
+    "n": 36,
+    "q1": 8.9,
+    "median": 13.7,
+    "q3": 20.0,
+    "interpolated": true,
+    "note": "مجموعة التغطية بتاعتنا للشركات غير المالية (الربع الأدنى 8.9، الوسط 13.7، الربع الأعلى 20، 36 شركة في 26 نوفمبر 2026)."
   },
-  {
-   "code": "ISPH",
-   "name_ar": "ابن سينا فارما",
-   "pb": 3.2451050321618826,
-   "price": 10.1
-  },
-  {
-   "code": "IBCT",
-   "name_ar": null,
-   "pb": 3.5751226995994476,
-   "price": 10.3
-  },
-  {
-   "code": "BIOC",
-   "name_ar": null,
-   "pb": 14.29255125677202,
-   "price": 373.3
-  },
-  {
-   "code": "EGS3I0S1C019",
-   "name_ar": null,
-   "pb": 15.754931239829041,
-   "price": 8.81
-  }
- ],
- "multiples": {
-  "low": 2.179,
-  "median": 3.105,
-  "high": 6.254,
-  "min": 0.7787328670608329,
-  "max": 15.754931239829041
- },
- "range": {
-  "low": 2.098,
-  "base": 2.99,
-  "high": 6.023
- },
- "price_marker": "inside",
- "review_flags": [
-  "FCMD (Future Care, P/B 15.75, loss-making, recent listing) is a peer and raises the top of the range by 83% (6.02 vs 3.28 without it)"
- ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B5"
+  "headline_ar": "السعر 4.94 فوق الحد الأعلى للنطاق التقريبي (1.90 إلى 4.28) بحوالي 15%.",
+  "method_ar": "الطريقة: مكرر الربحية من 8.9 لـ 20 مرة (من مجموعة التغطية بتاعتنا للشركات غير المالية، الوسط 13.7، 36 شركة في 26 نوفمبر 2026، وده حكم مش قاعدة) على ربح السهم 0.214 لآخر 12 شهر عائد لمساهمي الشركة الأم.",
+  "lines_ar": [
+    "النطاق من مجموعة التغطية بتاعتنا للشركات غير المالية (من الربع الأدنى 8.9 مرة للربع الأعلى 20، الوسط 13.7، 36 شركة) — مفيش مجموعة شركات شبيهة كافية، والسويدي إليكتريك (15.2 مرة من بيانات السوق) مرجع قطاعي بس.",
+    "أرباح آخر 12 شهر عائدة لمساهمي الأم 43.3 مليون (2025: 41.9 مليون، وأول 6 شهور 2026: 20.0 مليون مقابل 18.5)، ربح السهم 0.214 على 202.5 مليون سهم بعد خصم نصيب العاملين 10%.",
+    "أول 6 شهور 2026 مجمعة: إيرادات 427.4 مليون بنمو 57.9%، مجمل ربح 91.2 مليون، العائد للمساهمين 20.0 مليون بنمو 8%.",
+    "أرقام التسعة شهور المنشورة (4.65 مليون مقابل 2.69) بأساس مختلف — مستقلة للشركة الأم بس، والمجمعة للتسعة شهور لسه مش موجودة.",
+    "حقوق الحصص غير المسيطرة 168.8 مليون مقابل حقوق مساهمي الأم 195.0 مليون في يونيو 2026.",
+    "حساسية: لو اتطبق مكرر السويدي لوحده (15.2 مرة) السعر الاسترشادي حوالي 3.25، ومضاعف القيمة الدفترية للسعر 5.1."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: قوائم النص الأول تحت فحص محدود مش مراجعة كاملة، والتسعة شهور المجمعة لسه مش موجودة، وأرباح 2025 اتمركزت في الربع الأخير، والحصص غير المسيطرة قريبة من نص حقوق الملكية.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "H1 2026 consolidated results announcement: revenue 427.4m, attributable 19.96m, FY25 attributable 41.85m, equity attributable 195.05m, capital 101.27m (company PDF via FoudaLens)",
+      "url": "https://foudalens.com/disclosures/MBEG.CA/financial_statement/2026-08-30_294006_1.pdf",
+      "date": "2026-08-29"
+    },
+    {
+      "label": "FY2025 consolidated incl. minorities 33.91m, revenue 645.4m, standalone 42.58m (Alam Al Mal)",
+      "url": "https://alamalmal.net/article/924077/",
+      "date": "2026-02-26"
+    },
+    {
+      "label": "9M 2026 parent-standalone: profit 4.65m vs 2.69m (Mubasher)",
+      "url": "https://www.mubasher.info/news/21587237/",
+      "date": "2026-11-15"
+    },
+    {
+      "label": "Market data (TradingView scanner feed)",
+      "url": "https://www.tradingview.com/",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "قوائم التسعة شهور المجمعة لسه مش موجودة — آخر 12 شهر حتى يونيو 2026",
+    "قوائم النص الأول تحت فحص محدود مش مراجعة كاملة",
+    "أرباح 2025 اتمركزت في الربع الأخير",
+    "الحصص غير المسيطرة حوالي 46% من إجمالي حقوق الملكية",
+    "ربح السهم بعد خصم نصيب العاملين 10%"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "below_range_pct": null
 }
