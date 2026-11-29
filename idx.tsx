@@ -8,6 +8,7 @@ import React, { useEffect, useState } from 'react';
 import { LivePrice } from './ui2026/LivePrice';
 import { useStarta, URL_INDEX, inSessionNow } from './feed';
 import { RefreshBar } from './refresh';
+import { useLivePrices, wildRow, ageMin } from './livepx';
 import { getLc } from './ui2026/HomePanel';
 import { Link, useParams } from './shim';
 import { StockChart } from './Chart';
@@ -143,6 +144,7 @@ function IdxCard({ x, title, aria }: { x: any; title: string; aria: string }) {
   const sg = (v: number, d: number) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const todayIso = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
   const live = !x.closeOnly && inSessionNow() && String(x.date).slice(0, 10) === todayIso;
+  const staleStamp = live && typeof x.fetched_at_utc === 'string' && ageMin(x.fetched_at_utc) > 30;
   const fs = typeof x.fetched_at_utc === 'string' ? new Date(x.fetched_at_utc) : null;
   const tm = fs && !isNaN(+fs) ? fs.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }) : '';
   const dd = fs && !isNaN(+fs) ? fs.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) : '';
@@ -153,7 +155,7 @@ function IdxCard({ x, title, aria }: { x: any; title: string; aria: string }) {
     <b className="hb-total" dir="ltr">{x.close.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b>
     {tiny && Number.isFinite(x.chg_abs) ? <div className="hb-day" style={{ color: '#b4bac4' }}>{x.chg_abs < 0 ? 'ناقص ' : 'زائد '}<bdi dir="ltr">{Math.abs(x.chg_abs).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</bdi> نقطة · أقل من <bdi dir="ltr">0.01%</bdi></div>
       : <div className={'hb-day ' + (up ? 'hb-up' : 'hb-down')} dir="ltr">{Number.isFinite(x.chg_abs) ? <span>{sg(x.chg_abs, 1)}</span> : null}<span>{up ? '▲' : '▼'} {sg(c, 2)}%</span></div>}
-    <p className="ixs-s">{(up ? 'المؤشر طالع ' : 'المؤشر نازل ') + (live ? 'النهارده' : x.closeOnly ? 'في إقفال ' + dmyS(x.date) : 'في جلسة ' + dmyS(x.date))}</p>
+    <p className="ixs-s">{(up ? 'المؤشر طالع ' : 'المؤشر نازل ') + (live && !staleStamp ? 'النهارده' : live ? 'في آخر قيمة وصلتنا' : x.closeOnly ? 'في إقفال ' + dmyS(x.date) : 'في جلسة ' + dmyS(x.date))}</p>
     {x.closeOnly ? <p className="ixs-t">إقفال <bdi dir="ltr">{dmyS(x.date)}</bdi>. مش لحظي.</p>
       : <p className="ixs-t">{sr}{sr && at ? ' · ' : ''}{at ? <>آخر تحديث للمؤشر <bdi dir="ltr">{at}</bdi></> : null}{sr || at ? '. ' : ''}مش لحظي، والتاريخ <bdi dir="ltr">{dmyS(x.date)}</bdi>.</p>}
   </div></section>;
@@ -181,7 +183,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const nty = useNty();
   const sv = useSV();
   const [d0, err] = useJson('idx/index.json');
-  const sf = useStarta();
+  const sf = useStarta(); const lpf = useLivePrices();
   const U = useUni();
   const UNL = useUN();
   const d = React.useMemo(() => overlay(d0, sf), [d0, sf]);
@@ -193,7 +195,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   if (!d) return <div className="eg-pad"><h2 className="eg-h">{title}</h2><p className="eg-note">بحمّل القايمة...</p></div>;
   const nq = normQ(q);
   const rows = d.rows.filter((r: any) => !(r.code === 'VLMR') && (nq ? (normQ(r.code) + ' ' + normQ(r.name)).includes(nq) : (r.lists.includes(which)))).slice();
-  rows.sort((a: any, b: any) => sort === 'val' ? (b.val || 0) - (a.val || 0) : sort === 'up' ? (b.chg ?? -99) - (a.chg ?? -99) : (a.chg ?? 99) - (b.chg ?? 99));
+  rows.sort((a: any, b: any) => sort === 'val' ? (b.val || 0) - (a.val || 0) : sort === 'up' ? (wildRow(lpf, b.code, b.chg) ? -99 : b.chg ?? -99) - (wildRow(lpf, a.code, a.chg) ? -99 : a.chg ?? -99) : (wildRow(lpf, a.code, a.chg) ? 99 : a.chg ?? 99) - (wildRow(lpf, b.code, b.chg) ? 99 : b.chg ?? 99));
   const chip = (id: 'val' | 'up' | 'down', n: string) => <button type="button" className={'eg-chip' + (sort === id ? ' on' : '')} onClick={() => setSort(id)}>{n}</button>;
   return <div className="eg-pad ix">
     <h2 className="eg-h">{title} <span className="ix-n">{nq ? '· نتايج البحث (' + rows.length + ')' : U && U.ok ? (which === 'egx30' ? '(' + U.n30 + ' سهم)' : '(' + U.n70 + ' من 70)') : ''}</span></h2>
@@ -213,7 +215,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
     {rows.map((r: any) => {
       const to = r.full ? '/' + r.code.toLowerCase() : '/s/' + r.code;
       const vl = <><span className="ls-c1"><bdi dir="ltr">{r.vol != null && !(nty && nty[r.code]) ? shortN(r.vol) : '-'}</bdi> <bdi>سهم</bdi></span><span className="ls-c2">{r.val != null && !(nty && nty[r.code]) && !(cmap && cmap[r.code] === 'USD') ? <><bdi dir="ltr">{Math.round(r.val / 1e6).toLocaleString('en-US')}</bdi> <bdi>مليون جنيه</bdi></> : null}</span></>;
-      return <ListRow key={r.code} to={to} off={!(r.ok || r.full) && !(UNL && UNL.cards.includes(String(r.code).toUpperCase()))} name={r.name} code={r.code} flag={<LcFlag code={r.code} small />} tag={nq ? (r.lists.includes('egx30') ? 'EGX 30' : r.lists.includes('egx70') ? 'EGX 70' : '') : undefined} badge={statusBadge(r)} score={voteScore(r)} spark={<ListSpark c={spk && spk[r.code] ? spk[r.code].c : undefined} />} price={nty && nty[r.code] ? undefined : r.price != null ? unitPx(sv, r.code, fmt(r.price)) : undefined} chg={nty && nty[r.code] || cmap && cmap[r.code] === 'USD' ? null : r.chg} na={nty && nty[r.code] ? 'مقيد مؤقتًا ولسه ماتداولش' : cmap && cmap[r.code] === 'USD' ? 'مش معروض بالجنيه' : undefined} volLine={vl} />;
+      return <ListRow key={r.code} to={to} off={!(r.ok || r.full) && !(UNL && UNL.cards.includes(String(r.code).toUpperCase()))} name={r.name} code={r.code} flag={<LcFlag code={r.code} small />} tag={nq ? (r.lists.includes('egx30') ? 'EGX 30' : r.lists.includes('egx70') ? 'EGX 70' : '') : undefined} badge={statusBadge(r)} score={voteScore(r)} spark={<ListSpark c={spk && spk[r.code] ? spk[r.code].c : undefined} />} price={nty && nty[r.code] || wildRow(lpf, r.code, r.chg) ? undefined : r.price != null ? unitPx(sv, r.code, fmt(r.price)) : undefined} chg={nty && nty[r.code] || cmap && cmap[r.code] === 'USD' || wildRow(lpf, r.code, r.chg) ? null : r.chg} na={nty && nty[r.code] ? 'مقيد مؤقتًا ولسه ماتداولش' : cmap && cmap[r.code] === 'USD' ? 'مش معروض بالجنيه' : wildRow(lpf, r.code, r.chg) ? 'حركة اليوم أكبر من حد التداول، فمش بنعرض السعر ولا النسبة' : undefined} volLine={vl} />;
     })}
     <p className="eg-note">آخر تحديث للقايمة: <L>{(() => { try { const t = new Date(d.asof); return t.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + t.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return String(d.asof).slice(0, 10); } })()}</L> · الأسهم اللي فيها تاريخ ناقص بتظهر بالسعر بس.</p>
   </div>;
