@@ -8,6 +8,7 @@ import { stampNote } from './scen';
 import { loadStarta, useStarta, inSessionNow } from './feed';
 import { RefreshBar } from './refresh';
 import { HoldingMini } from './ui2026/HoldingMini';
+import { useTvFile, pickTv, withTv, dmAr } from './tvclose';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from './shim';
 import { DATA } from './data';
@@ -110,7 +111,8 @@ function stamp(at?: string): string {
 
 const par = (d: string) => (d ? ' (' + d + ')' : '');
 export function HomeBoard({ holdings }: { holdings: any[] }) {
-  const store = useLiveStore();
+  const store = useLiveStore(); const tvf = useTvFile();
+  const tvBases = useMemo(() => { const m: Record<string, any> = {}; for (const h of holdings) { const b0 = DATA.stocks[h.symbol]; if (!b0) continue; const l = Array.isArray(b0.bars) && b0.bars.length ? String(b0.bars[b0.bars.length - 1][0]) : null; m[h.symbol] = withTv(b0, !b0.nohist ? pickTv(tvf, h.symbol, l) : null, h.symbol); } return m; }, [holdings, tvf]); // one withTv per stock, not per render
   const [, tick] = useState(0);
   useEffect(() => { const id = setInterval(() => tick(x => x + 1), 30000); return () => clearInterval(id); }, []);
   // One price rule for the whole app (livestore.ts): fresh Starta that passes the reference check, else the file row, else the last close.
@@ -129,13 +131,16 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
   const live0 = allStarta ? live : null;
   const fresh = freshState(live ? live.at : undefined, !allStarta && usedLp);
   const rows = [...holdings].filter(h => DATA.stocks[h.symbol]).sort((a, b) => b.weight - a.weight).map(h => {
-    const base = DATA.stocks[h.symbol]; const q = qs[h.symbol] || null;
+    const base0 = DATA.stocks[h.symbol]; const q = qs[h.symbol] || null; const b0 = base0 && Array.isArray(base0.bars) && base0.bars.length ? String(base0.bars[base0.bars.length - 1][0]) : null;
+    const base = tvBases[h.symbol] || base0; // same TradingView bar as the stock page: one set of indicators
     const over = !!q && !!q.over;
-    const s = q && !over ? { ...base, close: q.price } : base; // a rejected or unverified row never shows or enters the totals
+    const s = q && !over ? { ...base, close: base && base.tv && !inSessionNow() ? base.close : q.price } : base; // after the close the TradingView close is the one price shown, so cost and day badges use it too // a rejected or unverified row never shows or enters the totals
     const p = q ? (!over && q.ch !== null && !q.np && !q.hold ? q.oc : null) : live ? null : prevClose(base); // with any live row on the board, a holding without one is price-only: never mix the last session's own move into a live headline
-    const d = p ? s.close - p : null;
-    const dp = p ? 100 * (s.close / p - 1) : null;
-    return { h, s, d, dp, over, po: !!q && p === null && !over && !q.np };
+    const tvp = base && base.tv && !inSessionNow() && base.tvRow ? (Number.isFinite(base.tvRow.prev_close) && base.tvRow.prev_close > 0 ? base.tvRow.prev_close : Number.isFinite(base.tvRow.chg_pct) ? base.close / (1 + base.tvRow.chg_pct / 100) : null) : null; // after close the TradingView row's own previous close is the day-change base
+    const pp = tvp || p;
+    const d = pp ? s.close - pp : null;
+    const dp = pp ? 100 * (s.close / pp - 1) : null;
+    return { h, s, d, dp, over, po: !!q && pp === null && !over && !q.np };
   });
   const useQty = rows.length > 0 && rows.every(r => Number.isFinite(r.h.quantity) && r.h.quantity > 0 && r.d !== null);
   const wSum = rows.reduce((a, r) => a + (r.dp !== null ? r.h.weight : 0), 0);
@@ -161,7 +166,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
   return (
     <section className="hb" data-fresh={fresh} aria-label="متابعة المحفظة">
       <div className="hb-top">
-        <small>{useQty ? 'إجمالي المحفظة (ج.م)' : (live && wSum > 0 && wSum < totW - 0.05 ? 'حركة الأسهم اللي عندها سعر دلوقتي' : snapMode ? 'حركة المحفظة في لقطة ' + sDm(live ? live.at : '') : live || dataIsToday() ? 'حركة المحفظة اليوم' : 'حركة المحفظة في آخر جلسة' + par(lastBarAr()))}</small>
+        <small>{useQty ? 'إجمالي المحفظة (ج.م)' : (live && wSum > 0 && wSum < totW - 0.05 ? (inSessionNow() ? 'حركة الأسهم اللي عندها سعر دلوقتي' : 'حركة الأسهم اللي عندها سعر، على آخر لقطة سعر') : snapMode ? 'حركة المحفظة في لقطة ' + sDm(live ? live.at : '') : live || dataIsToday() ? 'حركة المحفظة اليوم' : 'حركة المحفظة في آخر جلسة' + par(lastBarAr()))}</small>
         {useQty && total !== null && <b className="hb-total" dir="ltr">{money(shownTotal)}</b>}
         {dayPct !== null && (
           <div className={'hb-day ' + cls(dayPct)} dir="ltr">
@@ -188,7 +193,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
         <div><small>{lastSess ? 'صاعد آخر جلسة' : snapMode ? 'صاعد في اللقطة' : 'صاعد اليوم'}</small><b className={up > 0 ? 'hb-up' : ''} data-dir={up > 0 ? 'up' : undefined}>{up}</b></div>
         <div><small>{lastSess ? 'هابط آخر جلسة' : snapMode ? 'هابط في اللقطة' : 'هابط اليوم'}</small><b className={down > 0 ? 'hb-down' : ''} data-dir={down > 0 ? 'down' : undefined}>{down}</b></div>
         {nLive >= 2 && <div><small>الأقوى</small><b dir="ltr">{best ? best.h.symbol : '-'}</b>{best && <em className={best.dp === 0 ? '' : cls(best.dp)} dir="ltr">{sgn(best.dp as number)}%</em>}</div>}
-        {nLive >= 2 && <div><small>الأضعف</small><b dir="ltr">{worst ? worst.h.symbol : '-'}</b>{worst && <em className={worst.dp === 0 ? '' : cls(worst.dp)} dir="ltr">{sgn(worst.dp as number)}%</em>}</div>}
+        {nLive >= 2 && <div><small>{worst && (worst.dp as number) < 0 ? 'الأكثر نزولًا' : worst && (worst.dp as number) > 0 ? 'الأقل صعودًا' : 'الأقل حركة'}</small><b dir="ltr">{worst ? worst.h.symbol : '-'}</b>{worst && <em className={worst.dp === 0 ? '' : cls(worst.dp)} dir="ltr">{sgn(worst.dp as number)}%</em>}</div>}
       </div>
       <div className="hb-mix" aria-hidden="true">{rows.map(r => <i key={r.h.symbol} className={cls(r.dp)} style={{ flexGrow: r.h.weight }} />)}</div>
       <p className="hb-lbl">{snapMode ? <>القيمة والنسبة على سعر {tsMixed ? 'أقدم لقطة' : 'لقطة'} {stamp(live ? live.at : '')}{dly}، والنسبة = تغيّر اللقطة عن إقفال {snapBd}{par('')} · عرض الشريط = وزن السهم، لونه = حركة اللقطة</> : live || dataIsToday() ? <>النسبة = تغيّر اليوم عن إقفال آخر جلسة{par(refDateAr())} · عرض الشريط = وزن السهم، لونه = حركة اليوم</> : <>النسبة = تغيّر آخر جلسة{par(lastBarAr())} عن إقفال اللي قبلها · عرض الشريط = وزن السهم، لونه = حركة آخر جلسة</>}</p>
@@ -209,7 +214,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
                 ? (() => { const ca = h.quantity * (s.close - h.averageCost); const cp = 100 * (s.close / h.averageCost - 1); return <span className={'hb-chip ' + cls(ca)}><small>تكلفة</small><b>{sgn(ca, 0)}</b><b>{ca >= 0 ? '▲' : '▼'} {Math.abs(cp).toFixed(2)}%</b></span>; })()
                 : null}
             </span>
-            <HoldingMini s={s} code={h.symbol} base={snapMode ? 'لقطة ' + stamp(live ? live.at : '') : live || dataIsToday() ? 'سعر النهارده ' + stamp(live ? live.at : '') : 'إقفال آخر جلسة' + par(lastBarAr())} />
+            <HoldingMini s={s} code={h.symbol} base={s.tv && !inSessionNow() ? 'إقفال TradingView ' + dmAr(String(s.date)) : snapMode ? 'لقطة ' + stamp(live ? live.at : '') : live || dataIsToday() ? 'سعر النهارده ' + stamp(live ? live.at : '') : 'إقفال آخر جلسة' + par(lastBarAr())} />
             <i className="hb-w" style={{ width: Math.min(100, h.weight) + '%' }} />
           </Link>
         ))}
