@@ -1,24 +1,67 @@
 {
- "code": "GSSC",
- "name_ar": null,
- "app_batch": "B4",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no book value and no positive P/E"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
- "price": 225.25,
- "method": "price_history_52w",
- "confidence": "low",
- "confidence_ar": "ثقة منخفضة: مفيش قيمة دفترية ولا ربحية موجبة من أي مصدر. ده أدنى وأعلى سعر في آخر 52 أسبوع بس، مش تقدير للسعر العادل.",
- "rung": 6,
- "method_ar": "مدى سعر تاريخي بس، مش تقدير للسعر العادل",
- "range": {
-  "low": 205.05,
-  "base": null,
-  "high": 333.9
- },
- "range_source": "TradingView scanner price_52_week_low/high, pulled 28 Nov 2026",
- "price_marker": "inside"
+  "code": "GSSC",
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "status": "range",
+  "tier": 3,
+  "review_status": "PASS (market reviewer 03:17)",
+  "name_ar": "العامة للصوامع والتخزين",
+  "price": 225.25,
+  "currency": "EGP",
+  "basis": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 20.51 (سنة مالية كاملة منتهية 30 يونيو 2026: صافي ربح 359 مليون على حوالي 17.50 مليون سهم)",
+  "range": {
+    "low": 182.54,
+    "base": 280.99,
+    "high": 410.2
+  },
+  "width_pct": 124.7,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_pct": null,
+  "eps": {
+    "main": 20.51,
+    "basis": "سنة مالية كاملة منتهية 30 يونيو 2026: صافي ربح 359 مليون على حوالي 17.50 مليون سهم",
+    "shares": 17500000,
+    "shares_status": "مشتقة من القيمة السوقية (3,942 مليون على 225.25)"
+  },
+  "multiples": {
+    "low": 8.9,
+    "base": 13.7,
+    "high": 20.0,
+    "labels": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة)"
+  },
+  "headline_ar": "السعر 225.25 جوه النطاق التقريبي (182.54 إلى 410.2).",
+  "lines_ar": [
+    "ربح السنة المالية 2025/2026 زاد 35.3% عن السنة اللي قبلها (265 مليون).",
+    "حقوق المساهمين حوالي 895 مليون، يعني القيمة الدفترية للسهم حوالي 51 جنيه والسعر أعلى منها بحوالي 4.4 مرة.",
+    "عدد الأسهم مشتق من القيمة السوقية لأننا ما لقيناش العدد من إفصاح مباشر."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: عدد الأسهم مشتق من القيمة السوقية، والمقارنة على مجموعة التغطية العامة مش على قطاع بعينه.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "السنة المالية 2025/2026 (إفصاح الشركة عبر AskBorsa)",
+      "url": "https://askborsa.com/en/company/GSSC/fy-2026",
+      "date": "2026-10-27"
+    },
+    {
+      "label": "إعلان نتائج السنة المالية (FoudaLens)",
+      "url": "https://foudalens.com/ar/news/296579",
+      "date": "2026-10-27"
+    },
+    {
+      "label": "السعر (مسح TradingView المجاني)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "عدد الأسهم مشتق من القيمة السوقية",
+    "حقوق المساهمين بتاريخ 31 مارس 2026 مش 30 يونيو"
+  ],
+  "peer_stats": {
+    "quartile_method": "interpolated"
+  }
 }
