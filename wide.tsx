@@ -142,7 +142,7 @@ export function WideFair({ k, fallback }: { k: string; fallback?: React.ReactNod
   useEffect(() => { let on = true; (SIX.includes(k) ? loadSix : loadFair)().then(x => on && setD(x)); return () => { on = false; }; }, [k]);
   if (d === undefined) return <p className="gd-sum">بحمّل...</p>;
   const s = d && d.stocks && d.stocks[k];
-  if (!s) return <>{fallback || <p className="gd-sum">غير متوفر: مقدرتش أحمّل بيانات السعر العادل دلوقتي. جرب تاني بعد شوية.</p>}</>;
+  if (!s) return <>{fallback || <p className="gd-sum">لسه مش موجود: مقدرتش أحمّل بيانات السعر العادل دلوقتي. جرب تاني بعد شوية.</p>}</>;
   const a = s.aggregate || {}, ms = arr(s.methods), cf = s.confidence || {};
   const ov = a.overlap === true && num(a.conservative) && num(a.optimistic);
   return <div className="gd-fv wr fv6"><style>{FV6CSS}</style><style>{CSS}</style>
@@ -178,7 +178,7 @@ export function WideFair({ k, fallback }: { k: string; fallback?: React.ReactNod
       </div>)}
       <Tx t={s.peers_note} /><Tx t={s.circular_peers_note_ar} /><Tx t={s.share_basis_note} />
       <Srcs l={s.sources_detail_ar} />
-      {arr(s.unavailable).map((u: any, i: number) => <div className="na" key={'u' + i}><b>غير متاح · {str(u.method_name)}:</b> {str(u.reason)}</div>)}
+      {arr(s.unavailable).map((u: any, i: number) => <div className="na" key={'u' + i}><b>لسه مش موجود · {str(u.method_name)}:</b> {str(u.reason)}</div>)}
       {s.cross_check_news && str(s.cross_check_news.text_ar) ? <div className="na"><span className="tg">من الأخبار</span> {s.cross_check_news.text_ar} {str(s.cross_check_news.source) ? <A u={s.cross_check_news.source} /> : null}</div> : null}
       <Tx t={d.peer_dates_note_ar} cls="nt" /><Tx t={d.curriculum_note_ar} cls="nt" />
       {arr(s.provenance).length ? <div className="na"><b>المصادر:</b><ul>{arr(s.provenance).map((p: any, i: number) => <li key={i}>{typeof p === 'string' ? p : [str(p.item_ar) || str(p.text_ar) || str(p.title_ar) || str(p.url), p.kind === 'ours' ? '(من عندنا)' : p.kind === 'sourced' ? '(من مصدر)' : '', str(p.as_of)].filter(Boolean).join(' · ')}</li>)}</ul></div> : null}
@@ -211,7 +211,7 @@ export function WideFin({ k }: { k: string }) {
         <Peers m={m} /><Sens x={m.sensitivity} m={m} /><SensTable x={m.sensitivity_table} /><Cross x={m.cross_check_after_share} />
       </div>)}
       <Tx t={s.method_explainer} />
-      {arr(s.unavailable).map((u: any, i: number) => <div className="na" key={'u' + i}><b>غير متاح · {str(u.method_name)}:</b> {str(u.reason)}</div>)}
+      {arr(s.unavailable).map((u: any, i: number) => <div className="na" key={'u' + i}><b>لسه مش موجود · {str(u.method_name)}:</b> {str(u.reason)}</div>)}
       {s.cross_check_news && str(s.cross_check_news.text_ar) ? <div className="na"><span className="tg">من الأخبار</span> {s.cross_check_news.text_ar}</div> : null}
     </Fold>
     {gl.length ? <Fold t="معنى الكلمات">{gl.map(([a, b]: any) => <div className="na" key={a}><b>{a}:</b> {String(b)}</div>)}</Fold> : null}
