@@ -1,65 +1,134 @@
 {
- "code": "EGTS",
- "name_ar": "المصرية للمنتجعات السياحية",
- "status": "range",
- "price": 11.85,
- "basis": "peer P/B band (4 large Egyptian developers, attributable equity, widened to peer minimum) on BVPS 0.473 (Q1 2026 FS, latest filed)",
- "review_status": "PASS v3 (market reviewer 02:57)",
- "range": {"low": 0.77, "base": 0.81, "high": 0.86},
- "width_pct": 11.7,
- "width_definition": "high/low - 1 from published endpoints",
- "price_marker": "above",
- "above_range_flag": true,
- "above_range_pct": 1278,
- "no_range_reason_ar": null,
- "reference_only": null,
- "eps": null,
- "book": {
-  "bvps": 0.473,
-  "basis": "Equity attributable to parent shareholders 496.74m (Q1 2026 consolidated FS, 31 Mar 2026; NCI 75.29m, total 572.03m) over 1,050m shares (paid-in capital per the FS); P/B at 11.85 = 25.0. Cash balance 1,128.5m is not net cash (1,969m long-term dues to the Tourism Development Authority). H1/9M 2026 not filed; EGX fine 25 Nov 2026 for late FS",
-  "shares": 1050000000,
-  "shares_status": "1,050,000,000 paid-in capital per Q1 2026 FS; feed mc 12.44bn / 11.85 agrees; no bonus/split/rights found",
-  "attributable_status": "attributable to parent shareholders, per the consolidated FS"
- },
- "multiples": {"low": 1.62, "base": 1.72, "high": 1.82, "labels": "low = peer minimum (1.62), high = Q3 (1.82) of 4 large Egyptian developers computed as 26 Nov market cap / equity attributable to parent shareholders from the companies' own 9M26 statements; base = midpoint (1.72), stated rule; band widened to the peer minimum because data is very weak; judgment, no discount"},
- "peers": [
-  {"name": "بالم هيلز للتعمير (مصر): تطوير عقاري", "pb": 1.62, "date": "2026-11-26", "source": "computed: feed mc 32.43bn / attributable equity 20.04bn (company 9M26 FS)"},
-  {"name": "مجموعة طلعت مصطفى (مصر): تطوير عقاري", "pb": 1.63, "date": "2026-11-26", "source": "computed: feed mc 163.29bn / attributable equity 100.44bn (company 9M26 consolidated FS)"},
-  {"name": "سوديك (مصر): تطوير عقاري", "pb": 1.8, "date": "2026-11-26", "source": "computed: feed mc 30.43bn / attributable equity 16.95bn (company 9M26 consolidated FS)"},
-  {"name": "أوراسكوم للتنمية مصر (مصر): منتجعات", "pb": 1.87, "date": "2026-11-26", "source": "computed: feed mc 38.14bn / attributable equity 20.39bn (company 9M release)"}
- ],
- "peer_stats": {"n": 4, "median": 1.715, "q3": 1.82, "note": "كل المضاعفات محسوبة من القيمة السوقية على حقوق ملكية المساهمين من قوائم التسعة شهور 2026 للشركات نفسها. النطاق من مضاعفات المقارنة بس، مش من عدم التأكد في القيمة الدفترية نفسها."},
- "headline_ar": "السعر 11.85 فوق الحد الأعلى للنطاق التقريبي (0.77 إلى 0.86) بحوالي 1,280%.",
- "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.62 لـ 1.82 مرة (من أقل شركة مقارنة لحد الربع الأعلى لـ 4 شركات تطوير عقاري كبرى، الوسط 1.72 نقطة المنتصف، وده حكم مش قاعدة) على القيمة الدفترية للسهم 0.47 (حقوق ملكية المساهمين، قوائم الربع الأول 2026، أحدث قوائم نزلت).",
- "lines_ar": [
-  "المقارنة بـ 4 شركات تطوير عقاري كبرى محسوبة من القيمة السوقية على حقوق ملكية المساهمين في 26 نوفمبر 2026: بالم هيلز 1.62 مرة، طلعت مصطفى 1.63، سوديك 1.80، أوراسكوم للتنمية 1.87.",
-  "القيمة الدفترية للسهم 0.47 (حقوق ملكية المساهمين 497 مليون في 31 مارس 2026 على 1.05 مليار سهم)، يعني مضاعف القيمة الدفترية للسعر 25 مقابل 1.6 لـ 1.9 لشركات المقارنة.",
-  "الشركة خسرت 120 مليون في 2025 (مقابل ربح 351 مليون في 2024)، وآخر قوائم نزلت الربع الأول 2026: ربح 11.9 مليون (العائد للمساهمين 11.4 مليون) على إيرادات 74.5 مليون.",
-  "مراقب الحسابات تحفّظ في مراجعته: قضية إلغاء تخصيص أرض المرحلة الثالثة بسهل حشيش لسه متتحسمتش ومفيش مخصص متكوّن، ومش قادر يتحقق من تكاليف استكمال التنمية.",
-  "البورصة غرّمت الشركة 40 ألف جنيه في 25 نوفمبر 2026 لمخالفة مواعيد موافاة القوائم، وقوائم النص الأول والتسعة شهور 2026 لسه ما نزلتش، وقوائم 2025 المستقلة لسه ما اتعملتش والجمعية العامة معقدتش حتى 17 أغسطس 2026.",
-  "النقدية 1.13 مليار في 31 مارس 2026 رصيد نقدية مش صافي — عليها التزامات منها 1.97 مليار مستحقات لهيئة التنمية السياحية.",
-  "حساسية: لو ربح الربع الأول اتسنّى (11.4 مليون في 4 = 45.8 مليون) واتطبق مكرر سوديك لوحده (7.6 مرة)، السعر الاسترشادي حوالي 0.33."
- ],
- "confidence_ar": "ثقة ضعيفة جدا: القيمة الدفترية من مارس 2026 وقائمتان بعدها لسه ما نزلتش وفيه غرامة تأخير، ومراقب الحسابات متحفظ، ومضاعف القيمة الدفترية للسعر 25 مقابل 1.6 لـ 1.9 لشركات المقارنة من غير تفسير في المصادر المتاحة.",
- "confidence_level": "very_weak_to_weak",
- "sources": [
-  {"label": "Q1 2026 consolidated FS: equity attributable 496.74m, NCI 75.29m, capital 1.05bn, cash 1,128.5m, qualified review (FoudaLens PDF)", "url": "https://foudalens.com/disclosures/EGTS.CA/financial_statement/2026-08-18_293460_1.pdf", "date": "2026-08-18"},
-  {"label": "FY2025 loss 119.96m, revenue 714.58m (Al Mal)", "url": "https://almalnews.com/2116740/", "date": "2026-06-01"},
-  {"label": "Q1 2026: profit 11.90m, attributable 11.445m (Egyin)", "url": "https://www.egyin.com/article/141414/", "date": "2026-08-18"},
-  {"label": "EGX fine 40k for late FS (Al Mal)", "url": "https://almalnews.com/2149591/", "date": "2026-11-25"},
-  {"label": "TMGH 9M26 consolidated FS: equity attributable 100.44bn, NCI 75.55bn (FoudaLens PDF)", "url": "https://foudalens.com/disclosures/TMGH.CA/financial_statement/2026-11-15_297746_1.pdf", "date": "2026-11-15"},
-  {"label": "PHDC 9M26 FS: equity attributable 20.04bn, NCI 2.04bn (FoudaLens PDF)", "url": "https://foudalens.com/disclosures/PHDC.CA/financial_statement/2026-11-16_298017_2.pdf", "date": "2026-11-16"},
-  {"label": "SODIC 9M26 consolidated FS: parent equity 16.95bn closing (15,836.2m + 1,286.5m - 173.4m) (FoudaLens PDF)", "url": "https://foudalens.com/disclosures/OCDI.CA/financial_statement/2026-10-26_296520_3.pdf", "date": "2026-10-26"},
-  {"label": "ORHD 9M release: equity attributable 20.39bn (FoudaLens PDF)", "url": "https://foudalens.com/disclosures/ORHD.CA/financial_statement/2026-11-11_297371_1.pdf", "date": "2026-11-11"}
- ],
- "open_caveats": [
-  "Book is 31 Mar 2026; H1 and 9M 2026 not filed; which deadline the fine covers not stated",
-  "Auditor qualified conclusion (Sahl Hasheesh phase-3 land lawsuit unprovided; completion costs unverifiable); FY2025 separate FS not issued, GA not held as of 17 Aug 2026",
-  "Cash 1.13bn is a balance, not net cash",
-  "P/B gap (25 vs 1.6-1.9) unexplained in sources",
-  "Q1 annualization is arithmetic, not a forecast"
- ],
- "tier": 3,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+  "code": "EGTS",
+  "name_ar": "المصرية للمنتجعات السياحية",
+  "status": "range",
+  "price": 11.85,
+  "basis": "نطاق مضاعف قيمة دفترية من 4 شركات تطوير عقاري كبرى (جدول المراجعة المعتمد، حقوق ملكية المساهمين) على القيمة الدفترية للسهم 0.473 (قوائم الربع الأول 2026، أحدث قوائم نزلت)",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 0.77,
+    "base": 0.81,
+    "high": 0.85
+  },
+  "width_pct": 10.4,
+  "width_definition": "high/low - 1 from published endpoints",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 1294,
+  "no_range_reason_ar": null,
+  "reference_only": null,
+  "eps": null,
+  "book": {
+    "bvps": 0.473,
+    "basis": "Equity attributable to parent shareholders 496.74m (Q1 2026 consolidated FS, 31 Mar 2026; NCI 75.29m, total 572.03m) over 1,050m shares (paid-in capital per the FS); P/B at 11.85 = 25.0. Cash balance 1,128.5m is not net cash (1,969m long-term dues to the Tourism Development Authority). H1/9M 2026 not filed; EGX fine 25 Nov 2026 for late FS",
+    "shares": 1050000000,
+    "shares_status": "1,050,000,000 paid-in capital per Q1 2026 FS; feed mc 12.44bn / 11.85 agrees; no bonus/split/rights found",
+    "attributable_status": "attributable to parent shareholders, per the consolidated FS"
+  },
+  "multiples": {
+    "low": 1.62,
+    "base": 1.71,
+    "high": 1.8,
+    "labels": "low = q1 (1.62), base = median (1.71), high = q3 (1.80), interpolated, of 4 large Egyptian developers from the QA canonical table (attributable equity, shares net of treasury, feed 26 Nov, Sept 2026 statements); judgment, no discount"
+  },
+  "peers": [
+    {
+      "name": "بالم هيلز للتعمير (مصر): تطوير عقاري",
+      "pb": 1.6,
+      "date": "2026-11-26",
+      "source": "QA canonical developer table (attributable equity, shares net of treasury, feed 26 Nov, Sept 2026 statements)"
+    },
+    {
+      "name": "مجموعة طلعت مصطفى (مصر): تطوير عقاري",
+      "pb": 1.63,
+      "date": "2026-11-26",
+      "source": "QA canonical developer table (matches my FS computation)"
+    },
+    {
+      "name": "سوديك (مصر): تطوير عقاري",
+      "pb": 1.78,
+      "date": "2026-11-26",
+      "source": "QA canonical developer table (my FS computation gave 1.80, superseded)"
+    },
+    {
+      "name": "أوراسكوم للتنمية مصر (مصر): منتجعات",
+      "pb": 1.87,
+      "date": "2026-11-26",
+      "source": "QA canonical developer table (matches my computation)"
+    }
+  ],
+  "peer_stats": {
+    "n": 4,
+    "q1": 1.62,
+    "median": 1.705,
+    "q3": 1.8,
+    "interpolated": true,
+    "note": "جدول المراجعة المعتمد للمطورين (26 نوفمبر 2026). الأرباع بالاستيفاء الخطي. النطاق من مضاعفات المقارنة بس، مش من عدم التأكد في القيمة الدفترية نفسها."
+  },
+  "headline_ar": "السعر 11.85 فوق الحد الأعلى للنطاق التقريبي (0.77 إلى 0.85) بحوالي 1,294%.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.62 لـ 1.80 مرة (الربع الأدنى والربع الأعلى بالاستيفاء لـ 4 شركات تطوير عقاري كبرى، الوسط 1.71، وده حكم مش قاعدة) على القيمة الدفترية للسهم 0.47 (حقوق ملكية المساهمين، قوائم الربع الأول 2026، أحدث قوائم نزلت).",
+  "lines_ar": [
+    "المقارنة بـ 4 شركات تطوير عقاري كبرى (جدول المراجعة المعتمد: حقوق ملكية المساهمين وأسهم بعد استبعاد أسهم الخزينة، 26 نوفمبر 2026): بالم هيلز 1.60 مرة، طلعت مصطفى 1.63، سوديك 1.78، أوراسكوم للتنمية 1.87.",
+    "القيمة الدفترية للسهم 0.47 (حقوق ملكية المساهمين 497 مليون في 31 مارس 2026 على 1.05 مليار سهم)، يعني مضاعف القيمة الدفترية للسعر 25 مقابل 1.6 لـ 1.9 لشركات المقارنة.",
+    "الشركة خسرت 120 مليون في 2025 (مقابل ربح 351 مليون في 2024)، وآخر قوائم نزلت الربع الأول 2026: ربح 11.9 مليون (العائد للمساهمين 11.4 مليون) على إيرادات 74.5 مليون.",
+    "مراقب الحسابات تحفّظ في مراجعته: قضية إلغاء تخصيص أرض المرحلة الثالثة بسهل حشيش لسه متتحسمتش ومفيش مخصص متكوّن، ومش قادر يتحقق من تكاليف استكمال التنمية.",
+    "البورصة غرّمت الشركة 40 ألف جنيه في 25 نوفمبر 2026 لمخالفة مواعيد موافاة القوائم، وقوائم النص الأول والتسعة شهور 2026 لسه ما نزلتش، وقوائم 2025 المستقلة لسه ما اتعملتش والجمعية العامة معقدتش حتى 17 أغسطس 2026.",
+    "النقدية 1.13 مليار في 31 مارس 2026 رصيد نقدية مش صافي — عليها التزامات منها 1.97 مليار مستحقات لهيئة التنمية السياحية.",
+    "حساسية: لو ربح الربع الأول اتسنّى (11.4 مليون في 4 = 45.8 مليون) واتطبق مكرر سوديك لوحده (7.6 مرة)، السعر الاسترشادي حوالي 0.33."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: القيمة الدفترية من مارس 2026 وقائمتان بعدها لسه ما نزلتش وفيه غرامة تأخير، ومراقب الحسابات متحفظ، ومضاعف القيمة الدفترية للسعر 25 مقابل 1.6 لـ 1.9 لشركات المقارنة من غير تفسير في المصادر اللي وصلنا لها.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "Q1 2026 consolidated FS: equity attributable 496.74m, NCI 75.29m, capital 1.05bn, cash 1,128.5m, qualified review (FoudaLens PDF)",
+      "url": "https://foudalens.com/disclosures/EGTS.CA/financial_statement/2026-08-18_293460_1.pdf",
+      "date": "2026-08-18"
+    },
+    {
+      "label": "FY2025 loss 119.96m, revenue 714.58m (Al Mal)",
+      "url": "https://almalnews.com/2116740/",
+      "date": "2026-06-01"
+    },
+    {
+      "label": "Q1 2026: profit 11.90m, attributable 11.445m (Egyin)",
+      "url": "https://www.egyin.com/article/141414/",
+      "date": "2026-08-18"
+    },
+    {
+      "label": "EGX fine 40k for late FS (Al Mal)",
+      "url": "https://almalnews.com/2149591/",
+      "date": "2026-11-25"
+    },
+    {
+      "label": "TMGH 9M26 consolidated FS: equity attributable 100.44bn, NCI 75.55bn (FoudaLens PDF)",
+      "url": "https://foudalens.com/disclosures/TMGH.CA/financial_statement/2026-11-15_297746_1.pdf",
+      "date": "2026-11-15"
+    },
+    {
+      "label": "PHDC 9M26 FS: equity attributable 20.04bn, NCI 2.04bn (FoudaLens PDF)",
+      "url": "https://foudalens.com/disclosures/PHDC.CA/financial_statement/2026-11-16_298017_2.pdf",
+      "date": "2026-11-16"
+    },
+    {
+      "label": "SODIC 9M26 consolidated FS: parent equity 16.95bn closing (15,836.2m + 1,286.5m - 173.4m) (FoudaLens PDF)",
+      "url": "https://foudalens.com/disclosures/OCDI.CA/financial_statement/2026-10-26_296520_3.pdf",
+      "date": "2026-10-26"
+    },
+    {
+      "label": "ORHD 9M release: equity attributable 20.39bn (FoudaLens PDF)",
+      "url": "https://foudalens.com/disclosures/ORHD.CA/financial_statement/2026-11-11_297371_1.pdf",
+      "date": "2026-11-11"
+    }
+  ],
+  "open_caveats": [
+    "القيمة الدفترية من 31 مارس 2026 وقائمتان بعدها لسه ما نزلتش، وموعد الغرامة مش محدد",
+    "مراقب الحسابات متحفظ (قضية أرض المرحلة الثالثة بسهل حشيش بدون مخصص، وتكاليف استكمال غير قابلة للتحقق) وقوائم 2025 المستقلة لسه ما اتعملتش والجمعية معقدتش حتى 17 أغسطس 2026",
+    "النقدية 1.13 مليار رصيد مش صافي",
+    "فجوة مضاعف القيمة الدفترية (25 مقابل 1.6 لـ 1.9) بدون تفسير في المصادر",
+    "تحويل ربح الربع الأول لسنة حسابية مش توقع"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "below_range_pct": null
 }
