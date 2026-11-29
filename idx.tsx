@@ -7,6 +7,7 @@ import { ListHead, ListRow, ListNote, ListSpark, useSpark, statusBadge, voteScor
 import React, { useEffect, useState } from 'react';
 import { useStarta, URL_INDEX, inSessionNow } from './feed';
 import { RefreshBar } from './refresh';
+import { getLc } from './ui2026/HomePanel';
 import { Link, useParams } from './shim';
 import { StockChart } from './Chart';
 import { rows as mkRows, resample, RANGES, TF_AR, TF } from './indic';
@@ -82,7 +83,7 @@ function IndexSummary({ which }: { which: 'egx30' | 'egx70' }) {
     const go = () => fetch(URL_INDEX + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(q => {
       const k = q && q.quote;
       if (!k || !(k.value > 0) || !Number.isFinite(k.changePercent) || !k.timestamp) return Promise.reject();
-      save({ indices: { egx30: { name: 'EGX 30', close: k.value, chg: k.changePercent, chg_abs: k.change } }, fetched_at_utc: k.timestamp, live: true, loaded_at: new Date().toISOString(), delay_s: Number.isFinite(q.delaySeconds) ? q.delaySeconds : 900 });
+      save({ indices: { egx30: { name: 'EGX 30', close: k.value, chg: k.changePercent, chg_abs: k.change, fetched_at_utc: k.timestamp } }, fetched_at_utc: k.timestamp, live: true, loaded_at: new Date().toISOString(), delay_s: Number.isFinite(q.delaySeconds) ? q.delaySeconds : 900 });
     }).catch(() => fetch(INDICES_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(save).catch(() => {}));
     go();
     window.addEventListener('egx-refresh', go);
@@ -98,16 +99,18 @@ function IndexSummary({ which }: { which: 'egx30' | 'egx70' }) {
   const lastSess = (() => { const C = (d: Date) => Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).map(p => [p.type, p.value])) as any; const n = C(new Date()); const mins = +n.hour * 60 + +n.minute; for (let i = 0; i < 8; i++) { const p = C(new Date(Date.now() - i * 86400000)); if (['Sun', 'Mon', 'Tue', 'Wed', 'Thu'].includes(p.weekday) && (i > 0 ? true : mins >= 890)) return p.day + '/' + p.month; } return ''; })();
   const sg = (v: number, d: number) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const ft = (iso: string, timeOnly?: boolean) => { try { const dt = new Date(iso); const o: any = { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }; const tm = dt.toLocaleTimeString('en-GB', o); const dd = dt.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); const today = new Date().toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); return timeOnly || dd === today ? tm : tm + ' ' + dd; } catch { return ''; } };
+  // Stamp: the block's own fetched_at_utc first, then the old top-level field (removed from new indices.json). An unparsable stamp is hidden, never shown as "Invalid Date".
+  const fa: string = (x && x.fetched_at_utc) || j.fetched_at_utc || '';
   let at = '';
-  try { const dt = new Date(j.fetched_at_utc); const o: any = { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }; const t = dt.toLocaleTimeString('en-GB', o); const d = dt.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); at = t + ' ' + d; } catch { /* ignore */ }
+  try { const dt = new Date(fa); if (isNaN(+dt)) throw new Error('bad stamp'); const o: any = { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }; const t = dt.toLocaleTimeString('en-GB', o); const d = dt.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); at = t + ' ' + d; } catch { /* ignore */ }
   return <section className="hb ixs" aria-label={'مؤشر ' + x.name}>
     <div className="hb-top">
       <small>{which === 'egx30' ? 'مؤشر EGX 30' : 'مؤشر EGX 70 (متساوي الأوزان)'}</small>
       <b className="hb-total" dir="ltr">{x.close.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b>
       <div className={'hb-day ' + cls} dir="ltr"><span>{sg(x.chg_abs, 1)}</span><span>{up ? '▲' : '▼'} {sg(x.chg, 2)}%</span></div>
       <p className="ixs-s">{closed && lastSess ? (up ? 'المؤشر طالع في آخر جلسة ' : 'المؤشر نازل في آخر جلسة ') + '(' + lastSess + ')' : up ? 'المؤشر طالع النهارده' : 'المؤشر نازل النهارده'}</p>
-      {closed && lastSess ? <p className="ixs-t">إقفال آخر جلسة (<bdi dir="ltr">{lastSess}</bdi>)</p> : j.live ? <p className="ixs-t">اتحمّل الساعة <bdi dir="ltr">{ft(j.loaded_at)}</bdi> · المصدر بيعلن إن المؤشر متأخر حوالي {Math.round((j.delay_s || 900) / 60)} دقيقة، مش لحظي. الوقت المسجّل عنده للمؤشر ثابت <bdi dir="ltr">{ft(j.fetched_at_utc, true)}</bdi> طول اليوم، فمش بنعتمد عليه.</p>
-        : <p className="ixs-t">{at && <>آخر تحديث <bdi dir="ltr">{at}</bdi> · </>}{stampNote(j.fetched_at_utc)}</p>}
+      {closed && lastSess ? <p className="ixs-t">إقفال آخر جلسة (<bdi dir="ltr">{lastSess}</bdi>)</p> : j.live ? <><p className="ixs-t">آخر تحديث <bdi dir="ltr">{ft(j.loaded_at, true)}</bdi>. المصدر بيعلن إن الرقم متأخر حوالي {Math.round((j.delay_s || 900) / 60)} دقيقة، مش لحظي.</p><p className="ixs-t">Starta Markets، متأخر {Math.round((j.delay_s || 900) / 60)} دقيقة</p></>
+        : <p className="ixs-t">{at && <>آخر تحديث <bdi dir="ltr">{at}</bdi> · </>}{stampNote(fa)}</p>}
     </div>
   </section>;
 }
@@ -117,6 +120,61 @@ import { useUni, UniSub } from './ui2026/Universe';
 import { hasFile } from './ui2026/FileIndex';
 const normQ = (s: string) => String(s || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
 
+// Index cards fed by the feed blocks indices.egx30 / indices.egx70 {name, close, chg, chg_abs, date, source, fetched_at_utc} in indices.json (15 min cron, TradingView delayed, single source).
+// A block is used only if its own date is the latest session date or newer; otherwise the old path (EGX 30) or the bundled last close (EGX 70) is used.
+const dmyS = (iso: any) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? +m[3] + '/' + +m[2] + '/' + m[1] : ''; };
+const freshB = (v: any, sess?: string) => !!(v && Number.isFinite(v.close) && Number.isFinite(v.chg) && v.date && (!sess || String(v.date).slice(0, 10) >= String(sess).slice(0, 10)));
+function useStatic(): any {
+  const [j, setJ] = useState<any>(null);
+  useEffect(() => {
+    let dead = false;
+    const go = () => fetch(INDICES_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(x => { if (!dead && x) setJ(x); });
+    go(); window.addEventListener('egx-refresh', go);
+    const tm = setInterval(() => { if (document.visibilityState === 'visible' && inSessionNow()) go(); }, 60000);
+    return () => { dead = true; clearInterval(tm); window.removeEventListener('egx-refresh', go); };
+  }, []);
+  return j;
+}
+function IdxCard({ x, title, aria }: { x: any; title: string; aria: string }) {
+  // A move that rounds to 0.00% but has a real point change: derive the % from the points so the direction matches.
+  const c = x.chg === 0 && Number.isFinite(x.chg_abs) && x.chg_abs !== 0 ? (100 * x.chg_abs) / (x.close - x.chg_abs) : x.chg;
+  const tiny = c !== 0 && Math.abs(c) < 0.005, up = c >= 0;
+  const sg = (v: number, d: number) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const todayIso = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+  const live = !x.closeOnly && inSessionNow() && String(x.date).slice(0, 10) === todayIso;
+  const fs = typeof x.fetched_at_utc === 'string' ? new Date(x.fetched_at_utc) : null;
+  const tm = fs && !isNaN(+fs) ? fs.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }) : '';
+  const dd = fs && !isNaN(+fs) ? fs.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) : '';
+  const at = tm ? (live ? tm : tm + ' ' + dd) : '';
+  const sr = typeof x.source === 'string' ? ['TradingView', /delayed 15 min/i.test(x.source) ? 'متأخر 15 دقيقة' : '', /single source/i.test(x.source) ? 'مصدر واحد' : ''].filter(Boolean).join('، ') : '';
+  return <section className="hb ixs" aria-label={aria}><div className="hb-top">
+    <small>{title}</small>
+    <b className="hb-total" dir="ltr">{x.close.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b>
+    {tiny && Number.isFinite(x.chg_abs) ? <div className="hb-day" style={{ color: '#b4bac4' }}>{x.chg_abs < 0 ? 'ناقص ' : 'زائد '}<bdi dir="ltr">{Math.abs(x.chg_abs).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</bdi> نقطة · أقل من <bdi dir="ltr">0.01%</bdi></div>
+      : <div className={'hb-day ' + (up ? 'hb-up' : 'hb-down')} dir="ltr">{Number.isFinite(x.chg_abs) ? <span>{sg(x.chg_abs, 1)}</span> : null}<span>{up ? '▲' : '▼'} {sg(c, 2)}%</span></div>}
+    <p className="ixs-s">{(up ? 'المؤشر طالع ' : 'المؤشر نازل ') + (live ? 'النهارده' : x.closeOnly ? 'في إقفال ' + dmyS(x.date) : 'في جلسة ' + dmyS(x.date))}</p>
+    {x.closeOnly ? <p className="ixs-t">إقفال <bdi dir="ltr">{dmyS(x.date)}</bdi>. مش لحظي.</p>
+      : <p className="ixs-t">{sr}{sr && at ? ' · ' : ''}{at ? <>آخر تحديث للمؤشر <bdi dir="ltr">{at}</bdi></> : null}{sr || at ? '. ' : ''}مش لحظي، والتاريخ <bdi dir="ltr">{dmyS(x.date)}</bdi>.</p>}
+  </div></section>;
+}
+function Ix70({ sess }: { sess?: string }) {
+  const j = useStatic();
+  const [lc, setLc] = useState<any>(null);
+  useEffect(() => { let on = true; getLc().then(l => on && setLc(l)); return () => { on = false; }; }, []);
+  const fx = j && j.indices && j.indices.egx70;
+  // Order: the feed block, else the bundled last-close file (EWI close of the latest session, same number as Home), else "not arrived".
+  const li = lc && lc.indices && lc.indices.egx70ewi;
+  const fb = li && lc.session_date ? { close: li.close, chg: li.chg_pct, chg_abs: li.chg_abs, date: lc.session_date, closeOnly: true } : null;
+  const x = freshB(fx, sess) ? fx : freshB(fb, sess) ? fb : null;
+  if (!x) return <section className="hb ixs" aria-label="مؤشر EGX 70"><div className="hb-top"><small>مؤشر EGX 70 (متساوي الأوزان)</small><p className="eg-note" style={{ margin: 0 }}>لسه مش واصل{fx && fx.date && Number.isFinite(fx.close) ? <>: آخر رقم عندنا بتاريخ <bdi dir="ltr">{dmyS(fx.date)}</bdi></> : ''}</p></div></section>;
+  return <IdxCard x={x} title="مؤشر EGX 70 (متساوي الأوزان)" aria="مؤشر EGX 70" />;
+}
+function Ix30({ sess }: { sess?: string }) {
+  const j = useStatic();
+  const b = j && j.indices && j.indices.egx30;
+  return freshB(b, sess) ? <IdxCard x={b} title="مؤشر EGX 30" aria="مؤشر EGX 30" /> : <IndexSummary which="egx30" />;
+}
+
 export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const cmap = useCurMap();
   const nty = useNty();
@@ -124,6 +182,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const [d0, err] = useJson('idx/index.json');
   const sf = useStarta();
   const U = useUni();
+  const UNL = useUN();
   const d = React.useMemo(() => overlay(d0, sf), [d0, sf]);
   const [sort, setSort] = useState<'val' | 'up' | 'down'>('val');
   const [q, setQ] = useState('');
@@ -136,9 +195,9 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   rows.sort((a: any, b: any) => sort === 'val' ? (b.val || 0) - (a.val || 0) : sort === 'up' ? (b.chg ?? -99) - (a.chg ?? -99) : (a.chg ?? 99) - (b.chg ?? 99));
   const chip = (id: 'val' | 'up' | 'down', n: string) => <button type="button" className={'eg-chip' + (sort === id ? ' on' : '')} onClick={() => setSort(id)}>{n}</button>;
   return <div className="eg-pad ix">
-    <h2 className="eg-h">{title} <span className="ix-n">{nq ? '· نتايج البحث (' + rows.length + ')' : U && U.ok ? '(' + (which === 'egx30' ? U.n30 : U.n70) + ' سهم)' : ''}</span></h2>
+    <h2 className="eg-h">{title} <span className="ix-n">{nq ? '· نتايج البحث (' + rows.length + ')' : U && U.ok ? (which === 'egx30' ? '(' + U.n30 + ' سهم)' : '(' + U.n70 + ' من 70)') : ''}</span></h2>
     <UniSub u={U} />
-    <IndexSummary which={which} />
+    {which === 'egx30' ? <Ix30 sess={((d.rows || []).find((r: any) => r.date) || {}).date} /> : <Ix70 sess={((d.rows || []).find((r: any) => r.date) || {}).date} />}
     <RefreshBar />
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث عن سهم" autoComplete="off" /></label>
     <ListNote line="الحالة وصف للسعر من المتوسطات، مش توصية." date={String(rows.reduce((m: string, r: any) => (r.date && r.date > m ? r.date : m), '') || '').slice(5).split('-').reverse().join('/')}>
@@ -153,7 +212,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
     {rows.map((r: any) => {
       const to = r.full ? '/' + r.code.toLowerCase() : '/s/' + r.code;
       const vl = <><span className="ls-c1"><bdi dir="ltr">{r.vol != null && !(nty && nty[r.code]) ? shortN(r.vol) : '-'}</bdi> <bdi>سهم</bdi></span><span className="ls-c2">{r.val != null && !(nty && nty[r.code]) && !(cmap && cmap[r.code] === 'USD') ? <><bdi dir="ltr">{Math.round(r.val / 1e6).toLocaleString('en-US')}</bdi> <bdi>مليون جنيه</bdi></> : null}</span></>;
-      return <ListRow key={r.code} to={to} name={r.name} code={r.code} flag={<LcFlag code={r.code} small />} tag={nq ? (r.lists.includes('egx30') ? 'EGX 30' : r.lists.includes('egx70') ? 'EGX 70' : '') : undefined} badge={statusBadge(r)} score={voteScore(r)} spark={<ListSpark c={spk && spk[r.code] ? spk[r.code].c : undefined} />} price={nty && nty[r.code] ? undefined : r.price != null ? unitPx(sv, r.code, fmt(r.price)) : undefined} chg={nty && nty[r.code] || cmap && cmap[r.code] === 'USD' ? null : r.chg} na={nty && nty[r.code] ? 'مقيد مؤقتًا ولسه ماتداولش' : cmap && cmap[r.code] === 'USD' ? 'مش معروض بالجنيه' : undefined} volLine={vl} />;
+      return <ListRow key={r.code} to={to} off={!(r.ok || r.full) && !(UNL && UNL.cards.includes(String(r.code).toUpperCase()))} name={r.name} code={r.code} flag={<LcFlag code={r.code} small />} tag={nq ? (r.lists.includes('egx30') ? 'EGX 30' : r.lists.includes('egx70') ? 'EGX 70' : '') : undefined} badge={statusBadge(r)} score={voteScore(r)} spark={<ListSpark c={spk && spk[r.code] ? spk[r.code].c : undefined} />} price={nty && nty[r.code] ? undefined : r.price != null ? unitPx(sv, r.code, fmt(r.price)) : undefined} chg={nty && nty[r.code] || cmap && cmap[r.code] === 'USD' ? null : r.chg} na={nty && nty[r.code] ? 'مقيد مؤقتًا ولسه ماتداولش' : cmap && cmap[r.code] === 'USD' ? 'مش معروض بالجنيه' : undefined} volLine={vl} />;
     })}
     <p className="eg-note">آخر تحديث للقايمة: <L>{(() => { try { const t = new Date(d.asof); return t.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + t.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return String(d.asof).slice(0, 10); } })()}</L> · الأسهم اللي فيها تاريخ ناقص بتظهر بالسعر بس.</p>
   </div>;
@@ -256,7 +315,7 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   return <div className="eg-pad">
     <Link className="eg-back" to={back}>← {back === '/others' ? 'باقي الأسهم' : back === '/egx70' ? 'EGX 70' : 'EGX 30'}</Link>
     <div className="eg-in">
-      <h2 className="eg-h ix-top">{unr && unr.name_ar ? unr.name_ar : NEW(code) && pgT && pgT.title_ar_short ? pgT.title_ar_short : s.name} {/^EGS/.test(code) ? null : <span dir="ltr">({code})</span>}</h2><TopWarn k={code}/><StatusBanner k={code} />{unr && !hasCard ? <UnNote r={unr} /> : null}
+      <h2 className="eg-h ix-top">{unr && unr.name_ar ? unr.name_ar : NEW(code) && pgT && pgT.title_ar_short ? pgT.title_ar_short : s.name} {/^EGS/.test(code) ? null : <span dir="ltr">({code})</span>}</h2><TopWarn k={code}/><StatusBanner k={code} />{unr ? <UnNote r={unr} /> : null}
       <p className="eg-note">{stx ? null : <>إقفال <bdi>{((d:string)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?(+m[3])+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+m[2]-1]+' '+m[1]:String(d||'')})(s.date)}</bdi> {s.nohist ? null : <>· <L>{s.historyCount}</L> جلسة{code === 'MTIE' && PVN() ? ' (آخر 3 سنين)' : ''}</>}</>} <span style={{ whiteSpace: 'nowrap' }}>من <a href={s.source} target="_blank" rel="noreferrer"><bdi>{s.sourceName}</bdi></a> · تحليل آلي</span></p>
       {(() => { const rw = ix0 && Array.isArray(ix0.rows) ? ix0.rows.find((r: any) => r.code === code) : null; const iso = String((s && s.date) || (rw && rw.date) || '').slice(0, 10); const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return m && !stx && !s.nohist ? <p className="eg-note">التحليل على إقفال <bdi dir="ltr">{m[3] + '/' + m[2] + '/' + m[1]}</bdi></p> : null; })()}
       {s.nohist ? <p className="eg-note"><b>تنبيه:</b> مفيش تاريخ أسعار حديث عند المصدر، فالقراءة الفنية والشارت والسيناريوهات المبنية على السعر لسه مش موجودة. {stx ? '' : <>آخر سعر عند المصدر: <bdi>{s.close}</bdi> {cur.short}. </>}الدراسة المالية (المالي والسعر العادل والخلاصة) مبنية على القوائم.</p> : null}
