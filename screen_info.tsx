@@ -35,7 +35,7 @@ export function Market() {
             {rows.map(([a, b], i) => { const nv = num(b); return <div key={a} className="eg-flow"><div className="eg-fl"><span>{a}</span><b dir="ltr" className={nv < 0 ? 'd' : 'u'}>{b}</b></div><div className="eg-bar"><i className={nv < 0 ? 'd' : 'u'} style={{ width: (Math.abs(nv) / mx * 100) + '%', animationDelay: i * 120 + 'ms' }} /></div></div>; })}
             <Ex>{X.flow()}</Ex>
             <p className="eg-note">{num(f.foreign) < 0 ? 'الأجانب بيبيعوا صافي والمحليين بيشتروا، يعني السوق ماسكه محليين.' : 'الأجانب بيشتروا صافي، ده بيدعم السوق عادة.'}</p>
-            <p className="eg-note eg-warn">تحذير: حركة المؤسسات لكل سهم لوحده مش متاحة مجانًا، والحركة دي لقطة اليوم من غير تاريخ ومش مختبرة.</p>
+            <p className="eg-note eg-warn">تحذير: حركة المؤسسات لكل سهم لوحده مش موجودة مجانًا، والحركة دي لقطة اليوم من غير تاريخ ومش مختبرة.</p>
         </> : <p className="eg-note">صافي شراء المصريين والعرب والأجانب: لسه مش موجود. مفيش لقطة منشورة في ملف البيانات حاليًا (مصدرها لقطة يدوية مش متجددة تلقائيًا)، فمش بنعرض رقم من عندنا.</p>}
     </div>;
 }
