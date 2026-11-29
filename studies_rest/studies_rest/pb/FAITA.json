@@ -1,25 +1,125 @@
 {
- "code": "FAITA",
- "name_ar": null,
- "app_batch": "B4",
- "as_of": "2026-11-26",
- "review_flags": [
-  "range is in USD, no currency conversion",
-  "USD line, no reliable USD peer group"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "USD",
- "price": 1,
- "method": "price_history_52w",
- "confidence": "low",
- "confidence_ar": "ثقة منخفضة: السهم متسعّر بالدولار ومفيش شركات مسعّرة بالدولار من نفس النشاط تتقارن بيها بشكل موثوق. ده أدنى وأعلى سعر في آخر 52 أسبوع بس، مش تقدير للسعر العادل.",
- "rung": 6,
- "method_ar": "مدى سعر تاريخي بس، مش تقدير للسعر العادل",
- "range": {
-  "low": 0.95,
-  "base": null,
-  "high": 1.04
- },
- "range_source": "TradingView scanner price_52_week_low/high, pulled 28 Nov 2026",
- "price_marker": "inside"
+  "code": "FAITA",
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "status": "range",
+  "tier": 3,
+  "review_status": "PASS (market reviewer 03:17)",
+  "name_ar": "بنك فيصل الإسلامي المصري",
+  "price": 1.0,
+  "currency": "USD",
+  "basis": "سعر على قيمة دفترية من جدول البنوك المعتمد من المراجعة (6 بنوك بعد شيل سهم البنك نفسه: الربع الأدنى 0.9925 والوسط 1.315 والربع الأعلى 1.5925 مرة)، الوسط حكم مش قاعدة، في القيمة الدفترية للسهم 1.379 دولار (حقوق المساهمين 48.23 مليار جنيه في 30 سبتمبر 2026 على 637.8 مليون سهم، محولة للدولار على 54.84). بنكا التعمير والإسكان والكويت الوطني خارج المجموعة لحد ما المراجعة تحسم أرقامهم",
+  "range": {
+    "low": 1.37,
+    "base": 1.81,
+    "high": 2.2
+  },
+  "width_pct": 60.6,
+  "width_definition": "high/low - 1",
+  "price_marker": "below",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_pct": 27.0,
+  "bvps": {
+    "main": 1.379,
+    "basis": "حقوق المساهمين 48.23 مليار جنيه في 30 سبتمبر 2026 على 637.8 مليون سهم (رأس المال المدفوع 637.8 مليون دولار من موقع البنك)، محولة للدولار على 54.84",
+    "shares_status": "637.8 مليون سهم مشتقة من رأس المال المدفوع 637.8 مليون دولار على افتراض قيمة اسمية 1 دولار للسهم (من موقع البنك)"
+  },
+  "multiples": {
+    "low": 0.9925,
+    "base": 1.315,
+    "high": 1.5925,
+    "labels": "جدول البنوك المعتمد من المراجعة (6 بنوك بعد شيل البنك نفسه)"
+  },
+  "peers": [
+    {
+      "name": "البنك السعودي المصري للاستثمار",
+      "pb": 0.92,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "بنك التصدير والاستيراد المصري: غير مؤكد",
+      "pb": 0.93,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "كريدي أجريكول مصر",
+      "pb": 1.18,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "أبوظبي الإسلامي - مصر",
+      "pb": 1.45,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "البنك التجاري الدولي",
+      "pb": 1.64,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    },
+    {
+      "name": "بنك قناة السويس: غير مؤكد",
+      "pb": 2.09,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan) + جدول البنوك المعتمد من المراجعة"
+    }
+  ],
+  "headline_ar": "السعر 1.0 دولار أقل من النطاق التقريبي (1.37 إلى 2.2) بحوالي 27.0%.",
+  "lines_ar": [
+    "صافي ربح 9 شهور 7.497 مليار جنيه (زيادة 203% عن 2.470 مليار في نفس الفترة من 2025).",
+    "شيلنا السهم الثاني للبنك نفسه (المتداول بالجنيه) من مجموعة المقارنة عشان المقارنة ما تبقاش بذاتها.",
+    "السعر أقل من القيمة الدفترية للسهم بالدولار (حوالي 1.38) بحوالي 27%.",
+    "سعر الصرف 54.84 جنيه للدولار من البنك المركزي المصري (متوسط الشراء والبيع) في 26 نوفمبر 2026."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: عدد الأسهم مشتق من رأس المال المدفوع بافتراض القيمة الاسمية، وأرقام 3 من بنوك المقارنة غير مؤكدة.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "أرباح 9 شهور (جريدة المال)",
+      "url": "https://almalnews.com/2147337/",
+      "date": "2026-11-15"
+    },
+    {
+      "label": "حقوق المساهمين والأصول (AskBorsa من إفصاح البنك)",
+      "url": "https://askborsa.com/en/company/FAITA/q3-2026",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "رأس المال المدفوع 637.8 مليون دولار (موقع البنك)",
+      "url": "https://www.faisalbank.com.eg/ar/Investor-Relations",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "سعر الصرف (البنك المركزي)",
+      "url": "https://www.cbe.org.eg/ar/economic-research/statistics/cbe-exchange-rates",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "المقارنات والسعر (مسح TradingView المجاني)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "سعر صرف الدولار (البنك المركزي المصري)",
+      "url": "https://www.cbe.org.eg/ar/economic-research/statistics/exchange-rates",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "التحويل للدولار على 54.84 بيتحرك مع سعر الصرف"
+  ],
+  "peer_stats": {
+    "quartile_method": "interpolated",
+    "n": 6,
+    "q1": 0.9925,
+    "median": 1.315,
+    "q3": 1.5925,
+    "basis": "price/book",
+    "set": "canonical banks QA excl FAIT"
+  }
 }
