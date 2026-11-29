@@ -52,7 +52,7 @@ export function SourcedFair({ k }: { k: string }) {
   useEffect(() => { let on = true; load().then(x => on && setD(x)); return () => { on = false; }; }, []);
   if (d === undefined) return <p className="gd-sum">بحمّل...</p>;
   const s = d && d.stocks && d.stocks[k];
-  if (!s) return <p className="gd-sum">غير متوفر: مقدرتش أحمّل بيانات السعر العادل والمستهدف دلوقتي. جرب تاني بعد شوية.</p>;
+  if (!s) return <p className="gd-sum">لسه مش موجود: مقدرتش أحمّل بيانات السعر العادل والمستهدف دلوقتي. جرب تاني بعد شوية.</p>;
   const a = s.aggregate, ts: any[] = s.targets_experimental || [], an = s.analyst_reference || {};
   const vis = ts.filter(t => num(t.value)), vs: number[] = vis.map(t => t.value), hiddenN = ts.length - vis.length;
   const aOk = !!a && num(a.conservative) && num(a.optimistic);
@@ -61,8 +61,8 @@ export function SourcedFair({ k }: { k: string }) {
   return <div className="gd-fv fv6"><style>{FV6CSS}</style>
     <div className="q"><span>السعر العادل</span><span className="tg">تقديري · {day}</span></div>
     {s.price_label_ar ? <p className="ex" style={{ opacity: .85 }}>الأرقام دي محسوبة على سعر {s.price_label_ar}{num(s.price) ? <> (<bdi dir="ltr">{fx(s.price)}</bdi>)</> : null}، مش على سعر اليوم.</p> : null}
-    {aOk ? <div className="big"><bdi dir="ltr">{fx(a.conservative)}</bdi> إلى <bdi dir="ltr">{fx(a.optimistic)}</bdi></div> : <div className="big">{a && a.headline_ar ? 'مفيش رقم مجمّع' : 'غير متوفر'}</div>}
-    <p className="ex">{aOk ? <>سعر تقديري من طرق ليها مرجع مكتوب تحت، عشان تقارنه بالسعر في السوق. {num(a.base) ? <>الوسط <bdi dir="ltr">{fx(a.base)}</bdi>. </> : null}{a.label} ({a.n_methods} طريقة). </> : a && a.headline_ar ? <>{tidy(a.headline_ar)} {tidy(a.have_ar)} </> : <>غير متوفر: {(a && a.reason) || 'مفيش تجميع، لأن الطرق الموثوقة أقل من طريقتين.'} الطرق وحالة كل واحدة تحت. </>}السعر الحالي <bdi dir="ltr">{fx(s.price)}</bdi> ({s.price_note}).</p>
+    {aOk ? <div className="big"><bdi dir="ltr">{fx(a.conservative)}</bdi> إلى <bdi dir="ltr">{fx(a.optimistic)}</bdi></div> : <div className="big">{a && a.headline_ar ? 'مفيش رقم مجمّع' : 'لسه مش موجود'}</div>}
+    <p className="ex">{aOk ? <>سعر تقديري من طرق ليها مرجع مكتوب تحت، عشان تقارنه بالسعر في السوق. {num(a.base) ? <>الوسط <bdi dir="ltr">{fx(a.base)}</bdi>. </> : null}{a.label} ({a.n_methods} طريقة). </> : a && a.headline_ar ? <>{tidy(a.headline_ar)} {tidy(a.have_ar)} </> : <>لسه مش موجود: {(a && a.reason) || 'مفيش تجميع، لأن الطرق الموثوقة أقل من طريقتين.'} الطرق وحالة كل واحدة تحت. </>}السعر الحالي <bdi dir="ltr">{fx(s.price)}</bdi> ({s.price_note}).</p>
     {a && a.noncore_warning_ar ? <div className="ours">{a.noncore_warning_ar}</div> : null}
     <Fold t="الطرق والمصادر">
       {s.methods.map((m: any) => <div className="mm" key={m.method_key}>
@@ -84,8 +84,8 @@ export function SourcedFair({ k }: { k: string }) {
     </Fold>
     <hr />
     <div className="q"><span>{d.scenarios_heading_ar || 'السيناريوهات (تجريبي)'}</span><span className="tg">تجريبي · {day}</span></div>
-    {vis.length ? <div className="vv2">{vis.map((t: any) => <div key={t.key}><small>سيناريو {snum(t.key)}</small><b dir="ltr">{fx(t.value)}</b></div>)}</div> : <div className="big">غير متوفر</div>}
-    <p className="ex">{vs.length ? 'سيناريوهين بسيطين بنجرب بيهم سعر ممكن يوصله السهم، كل واحد بمدخلاته المكتوبة تحت. تجريبي ومش وعد.' : 'غير متوفر: السيناريوهين مخفيين لأنهم مش موثوقين.'}{hiddenN && vis.length === 0 && !s.scenarios_note_ar ? ' ' + String((ts.find((t: any) => t.status_reason) || {}).status_reason || '') : ''}</p>
+    {vis.length ? <div className="vv2">{vis.map((t: any) => <div key={t.key}><small>سيناريو {snum(t.key)}</small><b dir="ltr">{fx(t.value)}</b></div>)}</div> : <div className="big">لسه مش موجود</div>}
+    <p className="ex">{vs.length ? 'سيناريوهين بسيطين بنجرب بيهم سعر ممكن يوصله السهم، كل واحد بمدخلاته المكتوبة تحت. تجريبي ومش وعد.' : 'لسه مش موجود: السيناريوهين مخفيين لأنهم مش موثوقين.'}{hiddenN && vis.length === 0 && !s.scenarios_note_ar ? ' ' + String((ts.find((t: any) => t.status_reason) || {}).status_reason || '') : ''}</p>
     {((a && a.noncore_warning_ar) || (s.methods || []).map((m: any) => m.noncore_warning_ar).find(Boolean)) ? <div className="ours">{(a && a.noncore_warning_ar) || (s.methods || []).map((m: any) => m.noncore_warning_ar).find(Boolean)}</div> : null}
     {d.targets_rule_ar ? <p className="nt">{d.targets_rule_ar}</p> : null}
     {bt ? <p className="nt">{bt} <a href="https://github.com/egx-watch-ysawah/egx-app/tree/main/docs/backtest" target="_blank" rel="noreferrer">طريقة إعادة الحساب والملفات</a></p> : null}
@@ -106,7 +106,7 @@ export function SourcedFair({ k }: { k: string }) {
         {num(t.value) && t.backtest_line && t.backtest_line !== bt && !/مكتوبة مرة واحدة/.test(t.backtest_line) ? <div className="na">{t.backtest_line}</div> : null}</>}</div>)}
       {an.avg != null
         ? <div className="an"><b>{an.label}</b>: متوسط <bdi dir="ltr">{fx(an.avg)}</bdi> (من <bdi dir="ltr">{fx(an.low)}</bdi> إلى <bdi dir="ltr">{fx(an.high)}</bdi>) · {an.n} جهات<br /><small>{an.note}</small>{an.stale ? <><br /><small><b>قديم:</b> مرجع بس، ومش قيمتنا.</small></> : null}{s.analyst_stale_note && !String(an.note || '').includes(s.analyst_stale_note) ? <><br /><small>{s.analyst_stale_note}</small></> : null}<br /><small>{STALE_AN}</small><br /><A u={an.source} /></div>
-        : <div className="an"><b>مستهدف الجهات الخارجية، مش قيمتنا:</b> {an.status || 'غير متوفر'}. {an.reason}</div>}
+        : <div className="an"><b>مستهدف الجهات الخارجية، مش قيمتنا:</b> {an.status || 'لسه مش موجود'}. {an.reason}</div>}
     </Fold>
     {d.peer_dates_note_ar ? <p className="nt">{d.peer_dates_note_ar}</p> : null}
     {d.t2_removed_note_ar ? <p className="nt">{d.t2_removed_note_ar}</p> : null}
@@ -125,7 +125,7 @@ export function SixScen({ d, s }: { d: any; s: any }) {
   return <>
     <hr />
     <div className="q"><span>{d.scenarios_heading_ar || 'السيناريوهات (تجريبي)'}</span><span className="tg">تجريبي · {day}</span></div>
-    {vis.length ? <div className="vv2">{vis.map((t: any) => <div key={t.key}><small>سيناريو {snum(t.key)}</small><b dir="ltr">{fx(t.value)} <small>جنيه</small></b></div>)}</div> : <div className="big">غير متوفر</div>}
+    {vis.length ? <div className="vv2">{vis.map((t: any) => <div key={t.key}><small>سيناريو {snum(t.key)}</small><b dir="ltr">{fx(t.value)} <small>جنيه</small></b></div>)}</div> : <div className="big">لسه مش موجود</div>}
     {vs.length ? Array.from(new Set(ts.filter(t => num(t.value) && t.backtest_under_numbers_ar).map(t => String(t.backtest_under_numbers_ar)))).map((x, i) => <p className="nt" key={i}>{x}</p>) : null}
     <p className="ex">{vs.length ? (s.scenarios_intro_ar || d.scenarios_intro_ar || '') : ''}{hiddenN && vis.length === 0 && !s.scenarios_note_ar ? ' ' + String((ts.find((t: any) => t.status_reason) || {}).status_reason || '') : ''}</p>
     {s.scenarios_note_ar ? <p className="nt">{s.scenarios_note_ar}</p> : null}
@@ -148,7 +148,7 @@ export function SixScen({ d, s }: { d: any; s: any }) {
         {num(t.value) && t.backtest_line && t.backtest_line !== bt && !/مكتوبة مرة واحدة/.test(t.backtest_line) ? <div className="na">{t.backtest_line}</div> : null}</>}</div>)}
       {an.avg != null
         ? <div className="an"><b>{an.label}</b>: متوسط <bdi dir="ltr">{fx(an.avg)}</bdi> (من <bdi dir="ltr">{fx(an.low)}</bdi> إلى <bdi dir="ltr">{fx(an.high)}</bdi>) · {an.n} جهات<br /><small>{an.note}</small>{an.stale ? <><br /><small><b>قديم:</b> مرجع بس، ومش قيمتنا.</small></> : null}{s.analyst_stale_note && !String(an.note || '').includes(s.analyst_stale_note) ? <><br /><small>{s.analyst_stale_note}</small></> : null}<br /><small>{STALE_AN}</small><br /><A u={an.source} /></div>
-        : <div className="an"><b>مستهدف الجهات الخارجية، مش قيمتنا:</b> {an.status || 'غير متوفر'}. {an.reason}</div>}
+        : <div className="an"><b>مستهدف الجهات الخارجية، مش قيمتنا:</b> {an.status || 'لسه مش موجود'}. {an.reason}</div>}
     </Fold>
   </>;
 }
@@ -162,11 +162,11 @@ export function FinVal6({ k, bony }: { k: string; bony?: boolean }) {
   useEffect(() => { let on = true; loadF().then(x => on && setD(x)); return () => { on = false; }; }, []);
   if (d === undefined) return null;
   const s = d && d.stocks && d.stocks[k];
-  if (!s) return <div className={bony ? 'bf-value' : 'fin-value'}><span>السعر العادل</span><b>غير متوفر</b><small>مقدرتش أحمّل النص دلوقتي.</small></div>;
+  if (!s) return <div className={bony ? 'bf-value' : 'fin-value'}><span>السعر العادل</span><b>لسه مش موجود</b><small>مقدرتش أحمّل النص دلوقتي.</small></div>;
   const an = s.analyst_reference || {};
   const seenBt = new Set<string>(); const once = (x: any) => { const v = String(x || '').trim(); if (!v || /مكتوبة مرة واحدة/.test(v) || seenBt.has(v)) return null; seenBt.add(v); return <div className="na">{tidy(v)}</div>; };
   return <>
-    <div className={bony ? 'bf-value' : 'fin-value'}><span>{rename(s.block_title || s.title)}</span><b>{s.badge_ar ? s.badge_ar : s.aggregate_headline_ar ? (/^\s*(مفيش|غير)/.test(s.aggregate_headline_ar) ? 'مفيش رقم مجمّع' : 'تقديري') : (/مفيش نطاق/.test(String(s.summary || '')) ? 'غير متوفر' : 'تقديري')}</b><small>{s.aggregate_headline_ar ? <>{tidy(s.aggregate_headline_ar)} {tidy(s.aggregate_have_ar)}</> : <>{rename(s.summary)} {rename(s.small)}</>}</small>{s.profit_change_line ? <small>{s.profit_change_line}</small> : null}</div>
+    <div className={bony ? 'bf-value' : 'fin-value'}><span>{rename(s.block_title || s.title)}</span><b>{s.badge_ar ? s.badge_ar : s.aggregate_headline_ar ? (/^\s*(مفيش|غير)/.test(s.aggregate_headline_ar) ? 'مفيش رقم مجمّع' : 'تقديري') : (/مفيش نطاق/.test(String(s.summary || '')) ? 'لسه مش موجود' : 'تقديري')}</b><small>{s.aggregate_headline_ar ? <>{tidy(s.aggregate_headline_ar)} {tidy(s.aggregate_have_ar)}</> : <>{rename(s.summary)} {rename(s.small)}</>}</small>{s.profit_change_line ? <small>{s.profit_change_line}</small> : null}</div>
     <div className="fv6"><style>{FV6CSS}</style>
       {s.glossary_ar && Object.keys(s.glossary_ar).length ? <Fold t="معنى الكلمات">{Object.entries(s.glossary_ar).map(([a, b]: any) => <div className="na" key={a}><b>{a}:</b> {String(b)}</div>)}</Fold> : null}
       <Fold t="طرق السعر العادل ومصادرها">
@@ -215,7 +215,7 @@ export function FinVal6({ k, bony }: { k: string; bony?: boolean }) {
           {num(t.value) ? once(t.backtest_line) : null}</>}</div>)}
         {an.avg != null
           ? <div className="an"><b>{an.label}</b>: متوسط <bdi dir="ltr">{fx(an.avg)}</bdi> (من <bdi dir="ltr">{fx(an.low)}</bdi> إلى <bdi dir="ltr">{fx(an.high)}</bdi>) · {an.n} جهات<br /><small>{an.note}</small>{an.stale ? <><br /><small><b>قديم:</b> مرجع بس، ومش قيمتنا.</small></> : null}{s.analyst_stale_note && !String(an.note || '').includes(s.analyst_stale_note) ? <><br /><small>{s.analyst_stale_note}</small></> : null}<br /><small>{STALE_AN}</small><br /><A u={an.source} /></div>
-          : <div className="an"><b>مستهدف الجهات الخارجية، مش قيمتنا:</b> {an.status || 'غير متوفر'}. {an.reason}</div>}
+          : <div className="an"><b>مستهدف الجهات الخارجية، مش قيمتنا:</b> {an.status || 'لسه مش موجود'}. {an.reason}</div>}
         {once(s.backtest_line)}
         {once(s.backtest_note)}
         {s.sources_detail_ar ? <Srcs l={s.sources_detail_ar} /> : <div className="na">المصادر: {(s.sources || []).map((u: string, i: number) => <React.Fragment key={u}><br /><A u={u} /></React.Fragment>)}</div>}
