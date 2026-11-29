@@ -92,7 +92,7 @@ export function OthersList() {
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث في باقي الأسهم" /></label>
     <ListNote line="آلي من المصدر، مش مراجَع، مش توصية. مرتبة بقيمة التداول." date={at ? cairo(at).slice(0, 5) : undefined}>
       <p>الأسهم دي مش في EGX 30 ولا EGX 70 ولا صفحات محفظتك. المصدر: Starta Markets{at ? '، آخر لقطة ' + cairo(at) : ''}. مرتبة بقيمة التداول.</p>
-      <p>الشريط الصغير في الصف = مدى اليوم (أقل وأعلى سعر) ونقطة آخر سعر. مفيش تاريخ أسعار لباقي الأسهم هنا، فمفيش خط تاريخي. غير متوفر = المصدر مش بيدي الرقم.</p>
+      <p>الشريط الصغير في الصف = مدى اليوم (أقل وأعلى سعر) ونقطة آخر سعر. مفيش تاريخ أسعار لباقي الأسهم هنا، فمفيش خط تاريخي. لسه مش موجود = المصدر مش بيدي الرقم.</p>
     </ListNote>
     <p className="ls-lg"><b>الحجم:</b> عدد الأسهم اللي اتداولت.</p>
     <p className="chp-x">{xList.range}</p>
@@ -123,7 +123,7 @@ function HistChart({ code }: { code: string }) {
   </div>;
 }
 
-const NA = (why: string) => <span className="na">غير متوفر <small>({why})</small></span>;
+const NA = (why: string) => <span className="na">لسه مش موجود <small>({why})</small></span>;
 export function OtherFacts({ row: r, code }: { row: any; code?: string }) {
   const cur = useCur(String(code || (r && r.code) || ''));
   const own = !!(r && r.symbol && NEW(r.symbol));
