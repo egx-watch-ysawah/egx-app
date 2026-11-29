@@ -31,7 +31,7 @@ export function FlowSignal({ k }: { k: string }) {
   React.useEffect(() => { let on = true; loadSig().then(x => on && setSig(x)); return () => { on = false; }; }, []);
   if (st) return <><div className="sm-sec">إشارة تجميع (سعر وحجم)</div><BlockNone k={k} /></>;
   if (sig === undefined || hol === undefined) return null;
-  if (sig === null) return <><div className="sm-sec">إشارة تجميع (سعر وحجم)</div><div className="sm-card fx"><style>{FX_CSS}</style><div className="fx-na"><b>لسه مش موجود</b><span>ملف الإشارة اليومية مش متاح دلوقتي، فمعرضناش حاجة.</span></div></div><FlowCombo k={k} /></>;
+  if (sig === null) return <><div className="sm-sec">إشارة تجميع (سعر وحجم)</div><div className="sm-card fx"><style>{FX_CSS}</style><div className="fx-na"><b>لسه مش موجود</b><span>ملف الإشارة اليومية مش جاهز دلوقتي، فمعرضناش حاجة.</span></div></div><FlowCombo k={k} /></>;
   const me = sig && sig.stocks[k]; const stale = !me || staleBySession(me.date, hol);
   const main = <><div className="sm-sec">إشارة تجميع (سعر وحجم)</div>
     <div className="sm-card fx"><style>{FX_CSS}</style>
