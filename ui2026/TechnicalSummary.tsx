@@ -1,4 +1,5 @@
 import React from 'react';
+import { dmy } from './RangeCard';
 import { rows as mkRows } from '../indic';
 import './lists.css';
 import { xTechS } from './ExplainLists';
@@ -39,6 +40,6 @@ export function TechnicalSummary({ s }: { s: any }) {
     <div className="ts-l"><span><i style={{ background: DN }} />مقاومة (أعلى 20 جلسة) <bdi dir="ltr">{res != null ? f(res) : 'لسه ما اتحسبش'}</bdi></span><span><i style={{ background: UP }} />دعم (أقل 20 جلسة) <bdi dir="ltr">{sup != null ? f(sup) : 'لسه ما اتحسبش'}</bdi></span></div>
     <p className="chp-x">{xTechS.lv}</p>
     {s.bars.length < 200 && <p className="ts-f"><b>تنبيه:</b> التاريخ <bdi dir="ltr">{s.bars.length}</bdi> جلسة بس (أقل من 200)، فمتوسط 200 جلسة لسه ما اتحسبش لأن التاريخ أقل من 200 جلسة. باقي الأرقام أقل موثوقية.</p>}
-    <p className="ts-f">لحد إقفال {s.date} · آخر 60 جلسة · مستويات للمراقبة بس، وصف للي حصل، مش توصية.</p>
+    <p className="ts-f">لحد إقفال {dmy(s.date) || s.date} · آخر 60 جلسة · مستويات للمراقبة بس، وصف للي حصل، مش توصية.</p>
   </section>;
 }
