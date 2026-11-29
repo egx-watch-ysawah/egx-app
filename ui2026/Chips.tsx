@@ -7,7 +7,7 @@ import { FAIR6 } from './FairSix';
 // Chip row for stock pages. Uses only fields already in the stock JSON (close, date, chg5/20/60, rsi, votes, plan.atrpct, volx, hi52, lo52).
 // Every missing field is a grey "لسه مش موجود" chip, never a made-up number.
 const num = (v: any) => typeof v === 'number' && Number.isFinite(v);
-const sg = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
+const sg = (v: number) => (v > 0 ? '+' : v < 0 ? 'ناقص ' : '') + Math.abs(v).toFixed(1) + '%';
 const dir = (v: number) => (v > 0 ? 'up' : v < 0 ? 'dn' : 'gr');
 const NA = <b className="chp-v gr">لسه مش موجود</b>;
 export function StockChips({ s, code }: { s: any; code?: string }) {
@@ -26,7 +26,7 @@ export function StockChips({ s, code }: { s: any; code?: string }) {
   return (
     <section className="chp" aria-label="ملخص بالأرقام">
       <LcFlag code={code} />
-      <div className="chp-c"><small>القراءة الفنية</small>{v ? <b className={'chp-v ' + vcls}>{vcls === 'up' ? '+ ' : vcls === 'dn' ? '− ' : ''}{v.t}</b> : NA}<p className="chp-x">{v && v.c !== 'na' ? xTech(v.c) : ''}</p></div>
+      <div className="chp-c"><small>القراءة الفنية</small>{v ? <b className={'chp-v ' + vcls}>{vcls === 'up' ? '+ ' : vcls === 'dn' ? 'ناقص ' : ''}{v.t}</b> : NA}<p className="chp-x">{v && v.c !== 'na' ? xTech(v.c) : ''}</p></div>
       <div className="chp-c"><small>RSI 14</small>{num(s.rsi) ? <b className="chp-v gr" dir="ltr">{s.rsi.toFixed(0)}</b> : NA}<p className="chp-x">{xRsi(s.rsi)}</p></div>
       <div className="chp-c chp-w"><small>التغير</small>
         <div className="chp-3">{ch.map(([n, x]) => <span key={n}><i>{n}</i>{num(x) ? <b className={dir(x)} dir="ltr">{sg(x)}</b> : <b className="gr">لسه مش موجود</b>}</span>)}</div><p className="chp-x">{xChg(s.chg5, s.chg20, s.chg60)}</p></div>
