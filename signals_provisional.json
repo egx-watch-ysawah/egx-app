@@ -1,10 +1,10 @@
 {
  "preliminary": true,
  "build": {
-  "built_at_cairo": "2026-11-29T21:43:45+02:00",
+  "built_at_cairo": "2026-11-29T23:53:55+02:00",
   "as_of_close": "2026-11-26",
   "signals_date": "2026-11-29",
-  "basis": "preliminary",
+  "basis": "tv_close",
   "official_missing": [
    "2026-11-29"
   ],
@@ -14,33 +14,30 @@
    "source": "Starta (institutional flow rules)",
    "label_ar": "إشارات السيولة موقوفة: آخر بيانات 26 نوفمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
   },
-  "prelim_built_at_cairo": "2026-11-29T21:43:26+02:00"
+  "tv_close": {
+   "date": "2026-11-29",
+   "chain": [
+    "2026-11-29"
+   ],
+   "gap": null,
+   "source": "TradingView scan (delayed 15 min)",
+   "cutoff_cairo": "15:20",
+   "rows": 90,
+   "volume_rules": true,
+   "held_for_starta": []
+  },
+  "prelim_built_at_cairo": null
  },
  "note_ar": "شرارات أولية من شمعة أولية مش إقفال رسمي، واختراق 60 جلسة وتشبع البيع بس لأن حجم التداول لسه أولي. مش بتتحسب في العداد. بتتأكد أو بتتلغي لما إقفال البورصة الرسمي يوصل.",
- "entries": [
-  {
-   "id": "AIFI-2026-11-29-breakout60",
-   "code": "AIFI",
-   "name_ar": "أطلس للاستثمار والصناعات الغذائية",
-   "signal": "breakout60",
-   "signal_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "direction": "up",
-   "fired_at": "2026-11-29",
-   "fire_type": "preliminary_candle",
-   "price": 2.61,
-   "fire_close": 2.61,
-   "level": 2.57,
-   "vol_ratio": null,
-   "locked_combo": false,
-   "status": "preliminary",
-   "sessions_elapsed": 0,
-   "target_up": 2.74,
-   "target_down": 2.479,
-   "resolved_at": null,
-   "resolved_price": null,
-   "label_ar": "أولية من شمعة أولية، بتتأكد بإقفال البورصة الرسمي"
-  }
- ],
+ "entries": [],
  "info": {},
- "skipped": {}
+ "skipped": {
+  "2026-11-29": {
+   "ARCC": "tv_no_bar",
+   "CIEB": "tv_no_bar",
+   "ISPH": "tv_no_bar",
+   "OBRI": "tv_no_bar",
+   "TAQA": "tv_no_bar"
+  }
+ }
 }
