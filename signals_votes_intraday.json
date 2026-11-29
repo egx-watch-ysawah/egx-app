@@ -1,0 +1,40 @@
+{
+ "generated_at": "2026-11-29T12:11:41+02:00",
+ "session_date": "2026-11-29",
+ "as_of_close": "2026-11-26",
+ "feed": {
+  "source": "TradingView scanner, delayed",
+  "delay_minutes": 15
+ },
+ "stale": false,
+ "stale_threshold_minutes": 20,
+ "stocks": [
+  {
+   "code": "ORHD",
+   "name_ar": "أوراسكوم للتنمية مصر",
+   "prev_close": 10.45,
+   "votes_at_close": {
+    "trend": 0,
+    "mid": 0,
+    "macd": 1,
+    "rsi": 1,
+    "vol": 0
+   },
+   "price": 10.8,
+   "chg_pct": 3.35,
+   "votes": {
+    "trend": 1,
+    "mid": 0,
+    "macd": 1,
+    "rsi": 1,
+    "vol": 1
+   },
+   "flipped": [
+    "trend",
+    "vol"
+   ],
+   "vol_ratio": 1.23,
+   "vol_ratio_label_ar": "من متوسط جلسة كاملة"
+  }
+ ]
+}
