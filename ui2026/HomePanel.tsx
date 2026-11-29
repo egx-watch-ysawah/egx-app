@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { URL_INDEX, inSessionNow } from '../feed';
+import { URL_INDEX, inSessionNow, marketOpenNow, SESSION_CLOSE } from '../feed';
 import { xHome } from './Explain';
 import { MarketClock } from './MarketClock';
 import { RangeCard, dmy } from './RangeCard';
 import { useUni, UniSub } from './Universe';
+import { useLiveStore, overlayRows } from '../livestore';
 
 const INDICES_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/indices.json';
 const fin = (x: any): x is number => typeof x === 'number' && isFinite(x);
@@ -34,7 +35,7 @@ export function HomePanel() {
     fetch(URL_INDEX + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : Promise.reject())).then(q => {
       const k = q && q.quote;
       if (!k || !(k.value > 0) || !Number.isFinite(k.changePercent) || !k.timestamp) return Promise.reject();
-      save({ indices: { egx30: { name: 'EGX 30', close: k.value, chg: k.changePercent, chg_abs: k.change, fetched_at_utc: k.timestamp } }, fetched_at_utc: k.timestamp });
+      save({ indices: { egx30: { name: 'EGX 30', close: k.value, chg: k.changePercent, chg_abs: k.change, fetched_at_utc: k.timestamp, source: 'TradingView, delayed 15 min, single source' } }, fetched_at_utc: k.timestamp });
     }).catch(() => fetch(INDICES_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(x => {
       if (x && x.indices) return save(x);
       // Last resort: static last-close snapshot served with the app (same origin, no CORS).
@@ -46,12 +47,18 @@ export function HomePanel() {
     }));
     return () => { on = false; };
   }, []);
+  // One shared price layer: in session, every row the store has a verified price and change for is live (N of M); the rest are left out, never mixed in as close rows.
+  const st = useLiveStore();
+  const ixL = React.useMemo(() => overlayRows(ix, st), [ix, st.feed, st.file]);
   if (!ix) return <section className="hp"><p className="eg-note">بحمّل...</p></section>;
-  const rows: any[] = ix.rows ? ix.rows.filter((r: any) => fin(r.chg) && (r.ok !== false || r.full === true)) : [];
+  const liveMode = !!ixL && ixL.nLive > 0 && Array.isArray(ixL.rows) && ixL.rows.some((r: any) => r.live && fin(r.chg));
+  const memAll = (ix.rows || []).filter((r: any) => Array.isArray(r.lists) && (r.lists.includes('egx30') || r.lists.includes('egx70'))).length;
+  const srcRows: any[] = liveMode ? ixL.rows.filter((r: any) => r.live) : (ix.rows || []);
+  const rows: any[] = srcRows.filter((r: any) => fin(r.chg) && (r.ok !== false || r.full === true));
   if (!rows.length) return <section className="hp"><p className="hp-na">لسه مش موجود: مقدرتش أقرا بيانات الأسهم دلوقتي.</p></section>;
   const date = (rows.find((r: any) => r.date) || {}).date as string | undefined;
   // Breadth: every EGX30/EGX70 member with a day change counts (the ok flag is ignored here). Movers and leaders below keep the stricter rows.
-  const bset: any[] = (ix.rows || []).filter((r: any) => fin(r.chg) && Array.isArray(r.lists) && (r.lists.includes('egx30') || r.lists.includes('egx70')));
+  const bset: any[] = srcRows.filter((r: any) => fin(r.chg) && Array.isArray(r.lists) && (r.lists.includes('egx30') || r.lists.includes('egx70')));
   const up = bset.filter(r => r.chg > 0).length, dn = bset.filter(r => r.chg < 0).length, fl = bset.length - up - dn;
   const sorted = [...rows].sort((a, b) => b.chg - a.chg);
   const top = sorted.slice(0, 3), bot = sorted.slice(-3).reverse();
@@ -84,18 +91,25 @@ export function HomePanel() {
       // EGX 30: the feed block indices.egx30 {close, chg, chg_abs, date, source, fetched_at_utc} wins when its date is the latest session date or newer. Otherwise the old chain (live quote or the last close).
       const b30 = stat && stat.indices && stat.indices.egx30;
       const e30b = b30 && fin(b30.close) && fin(b30.chg) && b30.date && date && String(b30.date).slice(0, 10) >= String(date).slice(0, 10) ? b30 : null;
-      const q30 = e30b || q;
-      const dt = (e30b ? String(e30b.date).slice(8, 10) + '/' + String(e30b.date).slice(5, 7) + '/' + String(e30b.date).slice(0, 4) : '') || (q && q.fetched_at_utc ? cairoDate(q.fetched_at_utc) : '') || (ind && ind.fetched_at_utc ? cairoDate(ind.fetched_at_utc) : '') || (ind && ind.last_close ? dmy(String(ind.last_close)) : '');
+      const useB = !!e30b && !(q && q.fetched_at_utc && e30b.fetched_at_utc && +new Date(q.fetched_at_utc) > +new Date(e30b.fetched_at_utc)); // the newer of the published block and the live quote, so Home never shows an older EGX 30 time than the EGX 30 page
+      const q30 = useB ? e30b : q;
+      const dt = (useB ? String(e30b.date).slice(8, 10) + '/' + String(e30b.date).slice(5, 7) + '/' + String(e30b.date).slice(0, 4) : '') || (q && q.fetched_at_utc ? cairoDate(q.fetched_at_utc) : '') || (ind && ind.fetched_at_utc ? cairoDate(ind.fetched_at_utc) : '') || (ind && ind.last_close ? dmy(String(ind.last_close)) : '');
       const todayD = cairoDate(new Date().toISOString());
       const e30Close = !(dt && dt === todayD && inSessionNow());
       const tmS = (iso: any) => { const d = new Date(iso); return typeof iso === 'string' && !isNaN(+d) ? d.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }) : ''; }; // EGX 30 tile is a close unless its stamp is today's and the market is open
+      const cmOf = (iso: any) => { const d = new Date(iso); if (typeof iso !== 'string' || isNaN(+d)) return null; const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).map(z => [z.type, z.value])); return +p.hour * 60 + +p.minute; };
+      const isCloseStamp = (iso: any) => { const m = cmOf(iso); return m === null || m >= SESSION_CLOSE + 15; }; // "إغلاق" only for a value stamped at least 15 min after the session end (the stamp is read as fetch time, data delayed 15 min: 14:45) or one with no stamp (the shipped close file)
+      const isOld = (iso: any) => !!iso && inSessionNow() && !isNaN(+new Date(iso)) && (Date.now() - +new Date(iso) > 30 * 60000 || (!!ixL && !!ixL.asof && +new Date(ixL.asof) - +new Date(iso) > 30 * 60000)); // older than the file-source limit, or older than the app stamp by more than it
       const sh = (d: string) => d.slice(0, 5);
       const iso = (d: string) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; };
       const e70Date = e70x ? String(e70x.date).slice(0, 10) : '';
       const e70Live = !!e70x && inSessionNow() && iso(todayD) === e70Date;
       const srcAr = (sr: any) => { if (typeof sr !== 'string' || !sr) return ''; const a = ['TradingView']; if (/delayed 15 min/i.test(sr)) a.push('متأخر 15 دقيقة'); if (/single source/i.test(sr)) a.push('مصدر واحد'); return a.join('، '); };
       const pts = (v: any) => fin(v) && v !== 0 ? <small style={{ color: '#b4bac4', fontSize: 12 }}>{v < 0 ? 'ناقص ' : 'زائد '}<bdi dir="ltr">{Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</bdi> نقطة</small> : null;
-      const Half = ({ nm, x, line, pre }: { nm: string; x: any; line: React.ReactNode; pre?: string }) => {
+      const Half = ({ nm, x, line, pre: pre0 }: { nm: string; x: any; line: React.ReactNode; pre?: string }) => {
+        const beforeClose = pre0 === 'إغلاق ' && !!x && !!x.fetched_at_utc && !isCloseStamp(x.fetched_at_utc);
+        const oldV = pre0 === '' && !!x && isOld(x.fetched_at_utc);
+        const pre = beforeClose || oldV ? 'آخر قيمة ' : pre0; // same title whenever the value is not a close or is older than the limit
         if (!(x && fin(x.close) && fin(x.chg))) return <div className="hp-ix"><small>{nm}</small><span className="hp-na">لسه مش واصل</span><p className="chp-x">{line}</p></div>;
         // A move that rounds to 0.00% but has a real point change: derive the % from the points (points / previous close) so the arrow matches the subtext.
         const c = x.chg === 0 && fin(x.chg_abs) && x.chg_abs !== 0 ? (100 * x.chg_abs) / (x.close - x.chg_abs) : x.chg;
@@ -105,32 +119,33 @@ export function HomePanel() {
           {tiny ? <span style={{ color: '#b4bac4', fontSize: 13 }}><span style={{ display: 'block' }}>{c < 0 ? 'ناقص ' : 'زائد '}<bdi dir="ltr">{fin(x.chg_abs) ? Math.abs(x.chg_abs).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : ''}</bdi> نقطة</span><span style={{ display: 'block', whiteSpace: 'nowrap' }}>أقل من <bdi dir="ltr">0.01%</bdi></span></span>
             : Math.abs(c) < 0.005 ? <span className="f" dir="ltr" style={{ color: '#b4bac4' }}>0.00%</span>
             : <span className={c >= 0 ? 'u' : 'd'} dir="ltr">{c >= 0 ? '▲ +' : '▼ -'}{Math.abs(c).toFixed(2)}%</span>}
-          {tiny ? null : pts(x.chg_abs)}{pre === 'إغلاق ' ? <small style={{ color: '#b4bac4', fontSize: 11.5 }}>مش لحظي</small> : null}{srcAr(x.source) ? <small style={{ color: '#b4bac4', fontSize: 11.5 }}>{srcAr(x.source)}{tmS(x.fetched_at_utc) ? <> · آخر تحديث <bdi dir="ltr">{tmS(x.fetched_at_utc)}</bdi></> : null}</small> : null}<p className="chp-x">{line}</p></div>;
+          {tiny ? null : pts(x.chg_abs)}{pre !== '' ? <small style={{ color: '#b4bac4', fontSize: 11.5 }}>مش لحظي</small> : null}{srcAr(x.source) ? <small style={{ color: '#b4bac4', fontSize: 11.5 }}>{srcAr(x.source)}{tmS(x.fetched_at_utc) ? <> · {pre === 'آخر قيمة ' ? 'آخر قيمة' : 'آخر تحديث'} <bdi dir="ltr">{tmS(x.fetched_at_utc)}</bdi>{beforeClose ? ' (قبل الإقفال)' : ''}</> : null}</small> : null}<p className="chp-x">{line}</p></div>;
       };
       return <><div className="hp-ix2">
-        <Half nm="EGX 30" x={q30} pre={e30Close ? 'إغلاق ' : ''} line={e30Close && dt ? <>آخر إغلاق لـ<bdi dir="ltr">EGX30</bdi> هو <bdi dir="ltr">{sh(dt)}</bdi>. الرقم اللحظي في تاب EGX 30.</> : 'بيلخص حركة أكبر 30 سهم.'} />
+        <Half nm="EGX 30" x={q30} pre={e30Close ? 'إغلاق ' : ''} line={e30Close && dt && q30 && q30.fetched_at_utc && !isCloseStamp(q30.fetched_at_utc) ? 'ده آخر رقم وصل للمؤشر، قبل الإقفال، مش إقفال الجلسة. التفاصيل في تاب EGX 30.' : e30Close && dt ? <>آخر إغلاق لـ<bdi dir="ltr">EGX30</bdi> هو <bdi dir="ltr">{sh(dt)}</bdi>. الرقم اللحظي في تاب EGX 30.</> : 'بيلخص حركة أكبر 30 سهم.'} />
         <Half nm="EGX 70 EWI" x={e70x} pre={e70Live ? '' : 'إغلاق '} line="مؤشر متساوي الأوزان: كل سهم وزنه زي التاني." />
       </div>
+      {e30Close && q30 && q30.fetched_at_utc && !isCloseStamp(q30.fetched_at_utc) && !liveMode ? <p className="chp-x" style={{ textAlign: 'center' }}>الاتساع والأسهم تحت من آخر إقفال رسمي، والمؤشر قيمة أحدث منه.</p> : null}
       {e70x && dt && iso(dt) && e70Date > iso(dt) ? <p className="chp-x" style={{ textAlign: 'center' }}>{e70Live ? <>الشمال أرقام النهارده ومتأخرة 15 دقيقة ومقارنة بإغلاق <bdi dir="ltr">{sh(dt)}</bdi>، اليمين آخر جلسة مغلقة <bdi dir="ltr">{sh(dt)}</bdi>.</> : <>الشمال إغلاق <bdi dir="ltr">{e70Date.slice(8, 10) + '/' + e70Date.slice(5, 7)}</bdi>، اليمين إغلاق <bdi dir="ltr">{sh(dt)}</bdi>.</>}</p> : e70x && dt && iso(dt) && e70Date < iso(dt) && !e30Close ? <p className="chp-x" style={{ textAlign: 'center' }}>الشمال آخر إغلاق <bdi dir="ltr">{e70Date.slice(8, 10) + '/' + e70Date.slice(5, 7)}</bdi> لأن مؤشر EGX 70 مش واصل، واليمين رقم النهارده متأخر 15 دقيقة.</p> : null}</>;
     })()}
-    <h3 className="hp-h">اتساع المؤشرين {date ? '· إغلاق ' + (dmy(date) || date) : ''}</h3>
+    <h3 className="hp-h">اتساع المؤشرين {liveMode ? '· النهارده' : date ? '· إغلاق ' + (dmy(date) || date) : ''}</h3>
     <div className="hp-st big" dir="ltr"><i className="u" style={{ flex: up }} /><i className="f" style={{ flex: fl }} /><i className="d" style={{ flex: dn }} /></div>
     <div className="hp-lg" dir="ltr"><span className="u">▲ {up} طالع</span><span className="f">{fl} ثابت</span><span className="d">▼ {dn} نازل</span></div>
-    <p className="chp-x" style={{ textAlign: 'center' }}>{date ? <>الاتساع ده من إغلاق <bdi dir="ltr">{dmy(date) || date}</bdi>، مش من تداول النهارده. </> : null}من <bdi dir="ltr">{tot}</bdi> سهم (اللي عندنا في القائمتين).{miss > 0 ? (miss === 1 ? ' عضو واحد في EGX 70 لسه مش في قايمتنا.' : <> <bdi dir="ltr">{miss}</bdi> أعضاء لسه مش في قايمتنا.</>) : null}</p>
+    <p className="chp-x" style={{ textAlign: 'center' }}>{liveMode ? <>الاتساع ده من أسعار النهارده المتأخرة 15 دقيقة، لـ <bdi dir="ltr">{tot}</bdi> من <bdi dir="ltr">{memAll}</bdi> سهم. الباقي مش محسوب هنا لأن مفيش له سعر متأكد منه دلوقتي. آخر لقطة <bdi dir="ltr">{(() => { try { return new Date(ixL.asof).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } })()}</bdi>.{marketOpenNow() ? null : ' السوق قفل، ودي آخر لقطة قبل الإقفال.'}</> : date ? <>الاتساع ده من إغلاق <bdi dir="ltr">{dmy(date) || date}</bdi>، مش من تداول النهارده. </> : null}{liveMode ? null : <>من <bdi dir="ltr">{tot}</bdi> سهم (اللي عندنا في القائمتين).</>}{!liveMode && miss > 0 ? (miss === 1 ? ' عضو واحد في EGX 70 لسه مش في قايمتنا.' : <> <bdi dir="ltr">{miss}</bdi> أعضاء لسه مش في قايمتنا.</>) : null}</p>
     <p className="chp-x">{xHome.breadth}</p>
     {e30.length ? <Br t={'EGX 30 · ' + e30.length + ' من ' + n30} a={brd(e30)} /> : null}{e70.length ? <Br t={'EGX 70 · ' + e70.length + ' من ' + n70} a={brd(e70)} /> : null}
     <div className="hp-lg" dir="ltr" style={{ justifyContent: 'center', gap: 14, marginTop: 4, fontWeight: 400, color: '#b4bac4' }}><span><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: '#25b896', marginInlineEnd: 5 }} />طالع</span><span><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: '#4b5563', marginInlineEnd: 5 }} />ثابت</span><span><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: '#de575b', marginInlineEnd: 5 }} />نازل</span></div>
-    <h3 className="hp-h">الأقوى{date ? ' · ' + (dmy(date) || date) : ''}</h3>{top.map(r => <Row key={r.code} r={r} w={mx} />)}
-    <p className="chp-x">{xHome.movers}</p>
-    <h3 className="hp-h">الأضعف{date ? ' · ' + (dmy(date) || date) : ''}</h3>{bot.map(r => <Row key={r.code} r={r} w={mx} />)}
-    <h3 className="hp-h">الأعلى قيمة تداول (مليون جنيه){date ? ' · ' + (dmy(date) || date) : ''}</h3>
+    <h3 className="hp-h">الأقوى{liveMode ? ' · النهارده' : date ? ' · ' + (dmy(date) || date) : ''}</h3>{top.map(r => <Row key={r.code} r={r} w={mx} />)}
+    <p className="chp-x">{liveMode ? 'ده أكبر تغيّر النهارده بس، بسعر متأخر 15 دقيقة. قارنه بحجم التداول قبل ما تدي له وزن.' : xHome.movers}</p>
+    <h3 className="hp-h">الأضعف{liveMode ? ' · النهارده' : date ? ' · ' + (dmy(date) || date) : ''}</h3>{bot.map(r => <Row key={r.code} r={r} w={mx} />)}
+    <h3 className="hp-h">الأعلى قيمة تداول (مليون جنيه){liveMode ? ' · النهارده' : date ? ' · ' + (dmy(date) || date) : ''}</h3>
     {lead.some(r => flag(r.code) === 'مصدر واحد') ? <p className="chp-x">"مصدر واحد" جنب سهم يعني سعر إقفاله جاي من مصدر واحد بس. باقي الأسهم مؤكدة من أكتر من مصدر.</p> : null}
     {lead.map(r => <Link key={r.code} to={'/s/' + r.code} className="hp-r"><span className="hp-n"><b title={r.name}>{r.name}</b><small dir="ltr">{r.code}{flag(r.code) ? <em className="hp-fl"> · {flag(r.code)}</em> : null}</small></span>
       <div className="hp-b" dir="ltr"><i className="g" style={{ width: Math.max(3, (r.val / lm) * 100) + '%' }} /></div>
       <span className="hp-v" dir="ltr">{Math.round(r.val / 1e6).toLocaleString('en-US')}</span></Link>)}
     <p className="chp-x">{xHome.value}</p>
     <p className="hp-na">القطاعات: لسه مش موجود، مفيش تقسيم قطاعي رسمي من البورصة هنا. أسهم محددة بس عليها تصنيف مزود البيانات في صفحة تحليلها.</p>
-    <p className="hp-note">الأسهم المحسوبة: <bdi dir="ltr">{tot}</bdi> سهم من <bdi dir="ltr">EGX 30</bdi> و<bdi dir="ltr">EGX 70</bdi>{tot > rows.length ? <>. الأقوى والأضعف والأعلى تداول بيستبعدوا <bdi dir="ltr">{tot - rows.length}</bdi> أسهم بياناتها ناقصة أو مش مظبوطة.</> : '.'} أسعار متأخرة من Starta Markets. مش توصية.</p>
+    <p className="hp-note">الأسهم المحسوبة: <bdi dir="ltr">{tot}</bdi> سهم من <bdi dir="ltr">EGX 30</bdi> و<bdi dir="ltr">EGX 70</bdi>{tot > rows.length ? <>. الأقوى والأضعف والأعلى تداول بيستبعدوا <bdi dir="ltr">{tot - rows.length}</bdi> أسهم بياناتها ناقصة أو مش مظبوطة.</> : '.'} {liveMode ? 'أسعار النهارده متأخرة 15 دقيقة، من Starta Markets أو TradingView حسب السهم.' : 'أسعار متأخرة من Starta Markets.'} مش توصية.</p>
     <UniSub u={U} />
   </section>;
 }
