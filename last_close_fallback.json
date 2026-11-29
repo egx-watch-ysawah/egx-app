@@ -17,10 +17,17 @@
   },
   "egx70ewi": {
    "close": 16886.2,
-   "chg_pct": -0.0,
+   "chg_pct": 0.0,
+   "chg_pct_raw": -0.003,
    "chg_abs": -0.5,
-   "status": "single-source",
-   "cross_check": "only TradingView read by me; the 16,886.2 level matches egx.news and Foudalens pages read manually, not used as sources"
+   "date": "2026-11-26",
+   "status": "confirmed",
+   "cross_check": "TradingView EGX:EGX70EWI 26 Nov close 16886.2 minus 25 Nov close 16886.7 = -0.5 (-0.003%). Level 16886 matches three press reports of 26 Nov: Al Wafd, Masrawy, Pakistan Point (16886.22). Al Wafd and Pakistan Point describe the day as flat.",
+   "sources": [
+    "https://www.alwafd.news/6010633",
+    "https://www.masrawy.com/news/news_economy/details/2026/11/26/3084998/",
+    "https://www.pakistanpoint.com/ar/news/saudi-arabia/story-2299010.html"
+   ]
   }
  },
  "counts": {
