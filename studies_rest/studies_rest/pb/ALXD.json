@@ -1,30 +1,79 @@
 {
- "code": "ALXD",
- "name_ar": "الإسكندرية للاستثمارات والتنمية العمرانية",
- "app_batch": "B4",
- "as_of": "2026-11-26",
- "review_flags": [
-  "no industry label in feed",
-  "feed 52-week low = high = last price: no trading range",
-  "Arab Finance profile: ISIN EGS66DU1C015, market NOPL, sector Real Estate, profile last updated 26/08/2026. The profile does not say why there is no trading.",
-  "status from stock_status.json v17 (not_trading_yet): https://beta.egx.com.eg/en/news/293969"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "EGP",
- "price": 5,
- "method": "none",
- "confidence": "none",
- "confidence_ar": "ثقة منعدمة: مفيش تداول في بياناتنا ومفيش نطاق سعري. مقيد مؤقتا في البورصة ولسه ماتداولش، والسعر الظاهر 5 جنيه هو القيمة الاسمية للسهم مش سعر تداول (آخر معلومة عندنا: 26 أغسطس 2026).",
- "rung": null,
- "range": null,
- "profile": {
-  "isin": "EGS66DU1C015",
-  "market": "NOPL",
-  "sector": "Real Estate",
-  "price_shown": null,
-  "last_updated": "26/08/2026",
-  "source": "arabfinance.com/en/home/companyprofile/alxd (fetched 28 Nov 2026)"
- },
- "status_kind": "confirmed_temporary_listing",
- "status_source": "https://beta.egx.com.eg/en/news/293969"
+  "code": "ALXD",
+  "name_ar": "الإسكندرية للاستثمارات والتنمية العمرانية",
+  "status": "range",
+  "price": 5,
+  "basis": "نقطة مسجلة بس: مفيش قوائم منشورة وصلنا لها — السعر المعروض هو القيمة الاسمية 5 جنيه (لسه مفيش تداول)",
+  "review_status": "PASS (market reviewer 03:17)",
+  "range": {
+    "low": 5,
+    "base": 5,
+    "high": 5,
+    "currency": "EGP",
+    "peer_set": null,
+    "status": "flat_no_computable_range"
+  },
+  "width_pct": 0.0,
+  "width_definition": "high/low - 1",
+  "price_marker": "none",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "eps": null,
+  "multiples": null,
+  "peers": [
+    {
+      "code": "PHDC",
+      "multiple": 1.6,
+      "kind": "P/B"
+    },
+    {
+      "code": "TMGH",
+      "multiple": 1.63,
+      "kind": "P/B"
+    },
+    {
+      "code": "AMER",
+      "multiple": 1.61,
+      "kind": "P/B"
+    }
+  ],
+  "peer_stats": {
+    "n": 3,
+    "min": null,
+    "q1": null,
+    "median": null,
+    "q3": null,
+    "max": null,
+    "iqr": null,
+    "quartile_method": "interpolated",
+    "note_ar": "جدول المطورين الدفتري القياسي (1.60–2.41) معروض للسياق فقط وما اتطبقش: مفيش قيمة دفترية معلنة، والقيمة الاسمية لا تصلح بديلًا عنها"
+  },
+  "headline_ar": "ALXD: السعر المعروض هو القيمة الاسمية (5 جنيهات)؛ لا يوجد نطاق محسوب — الناقص: حقوق الملكية وصافي الربح من القوائم",
+  "method_ar": "السهم مدرج مؤقتًا ومفيش قوائم منشورة وصلنا لها تسمح بمضاعف. القاعدة: لا أرقام مصطنعة؛ بنعرض القيمة الاسمية كنقطة واحدة بس، وتُحدد البيانات الناقصة بدل النطاق. أوجه النقص: حقوق الملكية من آخر قائمة؛ صافي الربح.",
+  "lines_ar": [
+    "السهم مدرج مؤقتًا بالقيمة الاسمية (5 جنيهات) ومش متداول فعليًا؛ لا تداول قبل تنفيذ الطرح وموافقة الهيئة العامة للرقابة المالية (بيان البورصة).",
+    "إخطار القيد (26 أغسطس 2026): 293,076,920 سهم بقيمة اسمية 5 جنيهات = رأس مال 1,465,384,600 جنيه.",
+    "مفيش قوائم مالية منشورة وصلنا لها؛ القيمة الاسمية مش قيمة دفترية.",
+    "الناقص: حقوق الملكية وصافي الربح من القوائم."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدًا: بطاقة توثيق فقط بدون مضاعف محسوب بسبب نقص القوائم المنشورة",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "بيان القيد المؤقت وشروط التداول (البورصة)",
+      "url": "https://beta.egx.com.eg/en/news/293969",
+      "date": "2026-08-26"
+    }
+  ],
+  "open_caveats": [
+    "مفيش قوائم منشورة وصلنا لها",
+    "التداول مشروط بتنفيذ الطرح وموافقة الرقابة المالية",
+    "مفيش قوائم مالية أولية منشورة — الأرقام الرأسمالية من إخطارات لجنة القيد"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "sensitivity": null,
+  "basis_ar": "بدون قوائم منشورة تكفي لحساب مضاعف: البطاقة تعرض نقطة واحدة هي القيمة الاسمية (5 جنيهات) نقطة مسجلة بس، حتى تُقرأ القوائم"
 }
