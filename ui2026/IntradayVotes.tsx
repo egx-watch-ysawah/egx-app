@@ -72,7 +72,7 @@ export function IntradayBlock() {
   const stl = all.some(s => s.bars_stale); const bad = Array.isArray(f.stocks) ? f.stocks.filter(s => s && INTRADAY_CODES.includes(s.code) && !s.no_live_price && !s.bars_stale && !rows.includes(s)) : []; const cause = bad.length ? (bad[0].price_anomaly ? 'far' : why(bad[0])) : '';
   return <section style={bx} aria-label="قراءة فنية أثناء الجلسة">
     <p style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>قراءة فنية أثناء الجلسة، مبدئية</p>
-    <p style={sub}>نفس المؤشرات الخمسة اللي تحت، محسوبة بسعر الجلسة بدل الإقفال. بتتأكد بإقفال النهارده، ولسه ممكن تتغيّر. السعر متأخر {delay} دقيقة من مصدر واحد. دي مش توصية ومش بتغيّر القايمة اللي تحت.</p>
+    <p style={sub}>نفس المؤشرات الخمسة اللي تحت، محسوبة بسعر الجلسة بدل الإقفال. وبتتثبت بإقفال النهارده، ولسه ممكن تتغيّر. السعر متأخر {delay} دقيقة من مصدر واحد. دي مش توصية ومش بتغيّر القايمة اللي تحت.</p>
     <p style={sub}>لقطة الملف {hm(f.generated_at) ? <bdi dir="ltr">{hm(f.generated_at)}</bdi> : 'غير معروف'} والسعر متأخر {delay} دقيقة{f.session_date ? <> · جلسة <bdi dir="ltr">{dm(f.session_date)}</bdi></> : null}{f.as_of_close ? <> · القراءة اللي تحت على إقفال <bdi dir="ltr">{dm(f.as_of_close)}</bdi></> : null}{sess ? ' · بنحدّث كل 5 دقايق' : ''}</p>
     {!sess ? <p style={{ ...sub, color: '#fff' }}>الجلسة قفلت. القراءة المؤكدة بتظهر في القايمة اللي تحت بعد تحديث الإقفال.</p>
       : stale ? <p style={{ ...sub, color: '#fff' }}>الملف قديم (آخر تحديث من أكتر من {STALE_MIN} دقيقة)، فمش بنعرض القراءة دلوقتي.</p>
