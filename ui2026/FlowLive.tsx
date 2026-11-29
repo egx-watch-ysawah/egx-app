@@ -1,5 +1,6 @@
 import React from 'react';
 import { useStarta, inSessionNow } from '../feed';
+import { useLiveStore, quote } from '../livestore';
 import { useHolidays } from './FlowSignal';
 import { DATA } from '../data';
 // Provisional (intraday) read of the flow signal for the six. Inputs: shipped daily bars (idx/<CODE>.json) + the delayed live feed row
@@ -13,8 +14,10 @@ const med = (a: number[]) => { const s = [...a].sort((x, y) => x - y); const m =
 const N = (v: string | number) => <bdi dir="ltr">{v}</bdi>;
 export const LIVE_CSS = `.fl{margin:12px 0;padding:12px;border-radius:12px;background:#0b0f12;border:1px solid #1e252f;font-size:13px;line-height:1.8;color:#b4bac4}.fl b{color:#edeef0}.fl .fh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px;color:#edeef0;font-weight:700}.fl .tg{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:#1e252f;color:#edeef0}.fl .c{display:block;margin-top:4px}.fl .c.y{color:#25b896}.fl .c.n{color:#de575b}.fl .c.u{color:#a5aab2}.fl details{margin-top:8px}.fl summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#edeef0}.fl .bn{margin-top:6px;color:#b4bac4}.fl .bn b{color:#25b896}.fl small{display:block;color:#a5aab2;font-size:12px;line-height:1.7}`;
 export function FlowLive({ k }: { k: string }) {
-  const f = useStarta(); const hol = useHolidays(); const b = React.useMemo(() => barsOf(k), [k]);
+  const f = useStarta(); const st = useLiveStore(); const hol = useHolidays(); const b = React.useMemo(() => barsOf(k), [k]);
   const row = f && f.rows[k]; if (!inSessionNow() || !row || row.src !== 'starta' || row.stale || !b || b.length < 61) return null;
+  // One price: the block reads only when the shared store holds the same verified Starta price the stock page shows; if the store rejects or differs, the block is hidden, never a second number.
+  const sq = quote(st, k); if (!sq || sq.stale || sq.over || sq.src !== 'Starta Markets' || sq.price !== row.price) return null;
   if (hol === undefined) return null; const t = feedWin(row.at, hol); if (!t) return null;
   const last = b[b.length - 1][0]; if (!(t.date > last)) return null; if (!nn(row.price) || Math.abs(row.price / b[b.length - 1][4] - 1) > 0.25) return null; // sanity bound // only while the shipped bars do not yet hold this session
   if (!nn(row.price) || !nn(row.prev) || !(row.vol > 0)) return null;
@@ -33,9 +36,9 @@ export function FlowLive({ k }: { k: string }) {
     <div className="bn"><b>تستفيد منها إزاي:</b> دي نظرة بدري على الجلسة. استنى الحساب النهائي بعد الإقفال قبل ما تعتمد عليها. مش توقع ولا توصية.</div>
     <details className="sm-tip sm-tipd"><summary>التفاصيل والمصدر</summary>
     <div>آخر سعر وصل الساعة {N(t.time)} يوم {t.ar} (متأخر عن السوق). الجلسة دي لسه ما اتحسبتش في الاختبار اليومي، فالرقم أولي لحد ما الحساب النهائي يطلع.</div>
-    {ck(A, <>التداول لحد دلوقتي <b>{N(x < 0.5 ? '< 0.5' : x.toFixed(1))}</b> مرة بالنسبة للمعتاد (لازم أكتر من مرتين)</>, <>التداول لحد دلوقتي {x < 0.5 ? 'أقل من نص المعتاد' : <><b>{N(x.toFixed(1))}</b> مرة بالنسبة للمعتاد</>} (لازم أكتر من مرتين، والحجم ممكن لسه بيتجمع)</>)}
+    {ck(A, <>التداول لحد دلوقتي <b>{N(x < 0.5 ? '< 50%' : Math.round(x * 100) + '%')}</b> من المعتاد (لازم أكتر من 200% من المعتاد)</>, <>التداول لحد دلوقتي {x < 0.5 ? 'أقل من نص المعتاد' : <><b>{N(Math.round(x * 100) + '%')}</b> من المعتاد</>} (لازم أكتر من 200% من المعتاد، والحجم ممكن لسه بيتجمع)</>)}
     {ck(C, <>حجم آخر 10 جلسات: {N(share + '%')} في جلسات صعود، والسعر فوق متوسط 20 جلسة (وفيه حجم جزء من اليوم)</>, <>حجم آخر 10 جلسات: {N(share + '%')} في جلسات صعود (لازم أكتر من {N('60%')} والسعر فوق متوسط 20 جلسة، وفيه حجم جزء من اليوم)</>)}
-    {okHL ? ck(Bk, <>السعر في الثلث الأعلى من مدى الجلسة لحد دلوقتي (أقل سعر لأعلى سعر)</>, <>السعر مش في الثلث الأعلى من مدى الجلسة لحد دلوقتي (أقل سعر لأعلى سعر)</>) : <span className="c u" style={{ color: "#a5aab2" }}>— شرط الثلث الأعلى: لسه مش موجود. المصدر ما بعتش أعلى وأقل سعر للجلسة دي، أو هم متساويين أو السعر خارج مداهم.</span>}
+    {okHL ? ck(Bk, <>السعر في الثلث الأعلى من مدى الجلسة لحد دلوقتي (أقل سعر لأعلى سعر)</>, <>السعر مش في الثلث الأعلى من مدى الجلسة لحد دلوقتي (أقل سعر لأعلى سعر)</>) : <span className="c u" style={{ color: "#a5aab2" }}>شرط الثلث الأعلى: لسه مش موجود. المصدر ما بعتش أعلى وأقل سعر للجلسة دي، أو هم متساويين أو السعر خارج مداهم.</span>}
     <div style={{ marginTop: 6 }}>مش هنقول "فيه إشارة" قبل الحساب النهائي، لأن السعر والمدى لسه بيتغيروا. الحكم الرسمي بيطلع بعد ما الجلسة تخلص وتتحسب.</div>
       <small>الحجم بيتجمع أسرع في أول الجلسة من باقيها، فمقارنة حجم جزء من اليوم بيوم كامل مش متكافئة. ما بنتوقعش الحجم لآخر اليوم، والرقم هيتغير لحد الإقفال.</small>
       <small>القيمة المعتادة = وسيط (سعر الإقفال في الحجم) لآخر 60 جلسة كاملة من Starta Markets (أسعار يومية مجانية متأخرة). السعر والحجم والمدى لحد دلوقتي من نفس المصدر. مفيش اختبار تاريخي للقراءة الأولية دي. مش نصيحة.</small></details></div>;
