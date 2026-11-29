@@ -79,6 +79,7 @@ function BuildLine({ ev, f }: { ev: Ev | null; f: Ledger | null | undefined }) {
   if (!asOf && !live) return null;
   return <div className="hs-note" role="group" aria-label="تاريخ الإشارات" style={{ marginBottom: 8 }}>
     {asOf ? <div>إشارات مؤكدة بإقفال {dl(asOf)}{!live && tm(gen) ? ' · اتحدثت الساعة ' + tm(gen) : ''}</div> : null}
+    {!live && b && b.basis === 'tv_close' && String(b.signals_date || '') > String(b.as_of_close || '') ? <div>إشارات بإقفال {dl(String(b.signals_date))} من TradingView{tm(String(b.built_at_cairo || '')) ? ' · اتحدثت الساعة ' + tm(String(b.built_at_cairo)) : ''}</div> : null}
     {live ? <div>إشارات أولية من شمعة أولية {dl(String(b.signals_date || ''))}{tm(String(b.built_at_cairo || '')) ? ' · اتحدثت الساعة ' + tm(String(b.built_at_cairo)) : ''}</div> : null}
     {pv && pv.flowPaused && pv.flowLabel ? <div style={{ marginTop: 4 }}>{pv.flowLabel}</div> : null}
   </div>;
@@ -88,7 +89,7 @@ function ProvBlock({ ev }: { ev: Ev | null }) {
   const by: Record<string, E[]> = {}; pv.entries.filter(s => KIND[s.signal]).forEach((s: E) => { (by[s.code] = by[s.code] || []).push(s); });
   const ks = Object.keys(by); if (!ks.length) return null;
   return <section aria-label="شرارات أولية" data-prov="1" style={{ border: '1px dashed #3b4654', borderRadius: 14, padding: '10px 10px 2px', margin: '0 0 12px' }}>
-    <p className="hs-note" style={{ marginBottom: 8 }}><b style={{ color: '#fff' }}>أولية من شمعة أولية، بتتأكد بإقفال البورصة الرسمي</b>. مش داخلة في العداد.</p>
+    <p className="hs-note" style={{ marginBottom: 8 }}><b style={{ color: '#fff' }}>أولية من شمعة أولية، وبتتثبت بإقفال البورصة الرسمي</b>. مش داخلة في العداد.</p>
     {ks.map(k => <Card key={k} list={by[k]} ev={ev} prov />)}
   </section>;
 }
