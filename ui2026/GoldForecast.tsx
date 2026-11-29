@@ -21,7 +21,7 @@ export const WB = [{ y: 2026, v: 4600 }, { y: 2027, v: 4250 }, { y: 2028, v: 400
 const MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const adt = (iso: string) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso); return m ? Number(m[3]) + ' ' + MON[Number(m[2]) - 1] + ' ' + m[1] : iso; };
 const n0 = (v: number) => Math.round(v).toLocaleString('en-US');
-const pc = (v: number) => (v > 0 ? '▲ +' : v < 0 ? '▼ −' : '') + Math.abs(v).toFixed(0) + '%';
+const pc = (v: number) => (v > 0 ? '▲ +' : v < 0 ? '▼ ناقص ' : '') + Math.abs(v).toFixed(0) + '%';
 const cl = (v: number) => (v > 0 ? 'up' : v < 0 ? 'dn' : 'gr');
 const T = (iso: string) => Date.parse(iso + 'T00:00:00Z');
 const FALLBACK = { p: 3638, src: 'gold-api، ' + STAMP };
@@ -159,7 +159,7 @@ const loadScn = (): Promise<Scn | null> => SCN_P || (SCN_P = fetch('gold/scenari
   j && j.kind === 'same-window' && okSet(j.dollarUp) && okSet(j.dollarDown) && typeof j.dollarMove20d === 'number' && /^\d{4}-\d{2}-\d{2}$/.test(j.goldThrough) && /^\d{4}-\d{2}-\d{2}$/.test(j.dollarThrough) ? j as Scn : null));
 const dAge = (iso: string) => Math.floor((Date.now() - Date.parse(iso + 'T00:00:00Z')) / 864e5);
 const AXL = -10, AXH = 12;
-const sp = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '%';
+const sp = (v: number) => (v > 0 ? '+' : v < 0 ? 'ناقص ' : '') + Math.abs(v).toFixed(1) + '%';
 function ScnBlock({ title, s, px }: { title: string; s: ScnSet; px: number }) {
   const X = (v: number) => ((Math.max(AXL, Math.min(AXH, v)) - AXL) / (AXH - AXL) * 100) + '%';
   const k = Math.round(s.upOf10); const col = s.median > 0 ? '#25b896' : '#de575b';
@@ -181,7 +181,7 @@ export function GoldScenario() {
   return <section className="gd-card sc"><style>{SCN_CSS}</style><h3>الدولار والذهب في نفس الشهر</h3>
     {stale ? <div className="sc-na"><b>لسه مش موجود</b><span>{s ? 'البيانات قديمة: الذهب لحد ' + arD(s.goldThrough) + '، الدولار لحد ' + arD(s.dollarThrough) : 'الحساب مش جاهز دلوقتي (ملف الأرقام ما اتحملش)'}</span></div> : s && <>
       <p className="gf-e">اللي حصل فعلًا في شهور (20 يوم تداول) الدولار اتحرك فيها، مش توقع. كل خانة شهر، والشريط من أقل 10% لأعلى 10%، والنقطة الوسيط.</p>
-      <div className="sc-t2"><span className="sc-i"><i>الدولار آخر 20 يوم تداول</i><b dir="ltr">{(s.dollarMove20d > 0 ? '▲ +' : s.dollarMove20d < 0 ? '▼ −' : '') + Math.abs(s.dollarMove20d).toFixed(2)}%</b><em>لحد {arD(s.dollarThrough)}</em></span>
+      <div className="sc-t2"><span className="sc-i"><i>الدولار آخر 20 يوم تداول</i><b dir="ltr">{(s.dollarMove20d > 0 ? '▲ +' : s.dollarMove20d < 0 ? '▼ ناقص ' : '') + Math.abs(s.dollarMove20d).toFixed(2)}%</b><em>لحد {arD(s.dollarThrough)}</em></span>
         <span className="sc-i"><i>الذهب الآن</i><b dir="ltr">{n0(g.p)}</b><em>{g.live ? 'لايف' : g.src}</em></span></div>
       <ScnBlock title="الدولار طلع من 1% لـ 4%" s={s.dollarUp} px={g.p} />
       <ScnBlock title="الدولار نزل أكتر من 1%" s={s.dollarDown} px={g.p} />
@@ -206,7 +206,7 @@ function RangeBar({ label, H, r, px, lo0, hi0 }: { label: string; H: number; r: 
   const X = (v: number) => ((v - lo0) / (hi0 - lo0) * 100);
   return <div className="rg-b"><div className="rg-h"><b>{label}</b></div>
     <div className="rg-bar" dir="ltr"><div className="rg-f" style={{ left: X(lo) + '%', width: (X(hi) - X(lo)) + '%' }} /><div className="rg-p" style={{ left: X(px) + '%' }} /></div>
-    <div className="rg-n" dir="ltr"><span className="dn"><small>أقل سعر ممكن</small><b>{n0(lo)}</b><small>{'−' + Math.abs((lo / px - 1) * 100).toFixed(1) + '%'}</small></span><span className="rg-c"><b>{n0(px)}</b><small>السعر دلوقتي</small></span><span className="up"><small>أعلى سعر ممكن</small><b>{n0(hi)}</b><small>{'+' + ((hi / px - 1) * 100).toFixed(1) + '%'}</small></span></div></div>;
+    <div className="rg-n" dir="ltr"><span className="dn"><small>أقل سعر ممكن</small><b>{n0(lo)}</b><small>{'ناقص ' + Math.abs((lo / px - 1) * 100).toFixed(1) + '%'}</small></span><span className="rg-c"><b>{n0(px)}</b><small>السعر دلوقتي</small></span><span className="up"><small>أعلى سعر ممكن</small><b>{n0(hi)}</b><small>{'+' + ((hi / px - 1) * 100).toFixed(1) + '%'}</small></span></div></div>;
 }
 export function GoldRange() {
   const [r, setR] = React.useState<Rng | null | undefined>(undefined);
