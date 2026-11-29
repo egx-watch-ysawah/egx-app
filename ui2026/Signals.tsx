@@ -70,7 +70,7 @@ export function Signals() {
       {LDs && d && d.nLive ? <p className="sg-note">السعر والتغيّر في القايمتين دول على {d.snap ? (d.tsMixed ? 'أقدم لقطة' : 'لقطة') : 'سعر'} <bdi dir="ltr">{hm(d.asof)}</bdi>{d.src === 'tv' ? ' (متأخر 15 دقيقة)' : ''} ({nSnap} من {nShown} سهم)، والنسبة عن إقفال <bdi dir="ltr">{LDs}</bdi>. السهم اللي من غير لقطة سعره وتغيّره إقفال <bdi dir="ltr">{LDs}</bdi>. القراءة (النقاط) محسوبة على إقفال <bdi dir="ltr">{LDs}</bdi>. السهم اللي من غير نسبة بياناته ناقصة أو من مصدر واحد.</p> : LDs ? <p className="sg-note">السعر والتغيّر في القايمتين دول إقفال <bdi dir="ltr">{LDs}</bdi>، والقراءة محسوبة عليه. السهم اللي من غير نسبة بياناته ناقصة أو من مصدر واحد.</p> : null}
       <h3 className="sg-h">أقوى قراءة فنية (4 من 5 مؤشرات إيجابية أو أكتر)</h3>
       {err ? <div className="sg-na">مقدرتش أحمل القايمة</div> : !d ? <div className="sg-na">بحمّل...</div> : strong.length ? <><Head />{strong.map(r => <Row key={r.code} r={r} />)}</> : <div className="sg-na">مفيش</div>}
-      <h3 className="sg-h">أضعف قراءة فنية (مؤشر واحد إيجابي أو أقل)</h3>
+      <h3 className="sg-h">الأقل إيجابية في القراءة الفنية (مؤشر واحد إيجابي أو أقل)</h3>
       {d ? (weak.length ? <><Head />{weak.map(r => <Row key={r.code} r={r} />)}</> : <div className="sg-na">مفيش</div>) : null}
       <p className="sg-note">النقط الخمسة: فوق متوسط 200 · فوق متوسط 50 · ماكد · RSI · الحجم. نقطة مضيئة = إيجابي. {missing ? missing + ' أسهم بدون بيانات كافية (مش معروضة).' : ''} {d ? 'القايمة بتاريخ ' + String(d.asof).slice(0, 10) + '، المصدر Starta Markets.' : ''}</p>
     </div>
