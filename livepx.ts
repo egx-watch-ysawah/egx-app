@@ -11,7 +11,7 @@ export const STALE_MIN = 20; // a direct feed stamp older than this is stale
 export const FILE_STALE_MIN = 30; // file-based live sources (live_prices.json, signals files): the writer's stamp is the feed stamp, already up to 15 min old
 export const HOLD_OLD_CLOSE = ['ARCC', 'CIEB', 'ISPH', 'OBRI', 'TAQA']; // prev-close mismatch under investigation: stay on the last close until cleared
 export type LivePx = { price: number; chg: number; chg_abs: number; prev: number; volume: number; has_ref?: boolean; last_trade?: boolean }; // has_ref === false: the writer has no official close for this code, so price only (no change, no arrow)
-export type LiveFile = { fetched_at_utc: string; source?: string; prices: Record<string, LivePx> } | null;
+export type LiveFile = { fetched_at_utc: string; source?: string; prices: Record<string, LivePx>; held_back?: Record<string, string> } | null;
 let cur: LiveFile = null; let lastAt = 0; let busy = false; const subs = new Set<(f: LiveFile) => void>(); let timer: any = null;
 // Last-session close for stocks that are not in the bundled data: idx/index.json rows {code, close, date}. Used only as the day-change reference and the sanity check.
 export const IDXREF: Record<string, [number, string]> = {}; let refTried = 0;
@@ -29,10 +29,12 @@ export function useLivePrices(): LiveFile {
   useEffect(() => { subs.add(setF); load(); if (!timer) timer = setInterval(() => { if (document.visibilityState === 'visible' && inSessionNow()) load(); }, 60000); setF(cur); return () => { subs.delete(setF); }; }, []);
   return f;
 }
+// A list row whose day move is over the trading limit, or that the writer holds back for a move over 10.5%, shows no price and no change.
+export const wildRow = (f: LiveFile, code: string, chg: number | null | undefined) => Math.abs(chg || 0) > 10.5 || !!(f && f.held_back && f.held_back[code] === 'chg_over_10.5');
 export const ageMin = (iso: string) => { const t = Date.parse(iso); return isNaN(t) ? Infinity : (Date.now() - t) / 60000; };
 // A usable live row: in session, listed, not held back, numbers valid. lastClose is the shipped close; a prev that is far from it means the feed and our close disagree, so keep the old close.
 export function liveRow(f: LiveFile, k: string, lastClose?: number): { r: LivePx; stale: boolean } | null {
-  if (!f || !inSessionNow() || HOLD_OLD_CLOSE.includes(k)) return null; const r = f.prices[k];
+  if (!f || !inSessionNow() || HOLD_OLD_CLOSE.includes(k)) return null; if (f.held_back && f.held_back[k]) return null; const r = f.prices[k];
   if (!r || !(r.price > 0)) return null;
   if (r.has_ref !== false && (!(r.prev > 0) || !Number.isFinite(r.chg) || !Number.isFinite(r.chg_abs))) return null;
   if (r.has_ref !== false && lastClose && lastClose > 0 && Math.abs(r.prev / lastClose - 1) > 0.005) return null;
