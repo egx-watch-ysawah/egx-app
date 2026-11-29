@@ -136,7 +136,7 @@ if flagged:
         try:build(k,row,final=True)
         except Exception as e:errors[k]=type(e).__name__+':'+str(e)[:60]
     for k,row in flagged[10:]:warnings[k]='closeMismatch (not re-fetched: more than 10 flagged); TradingView %s'%row['price']
-write_atomic(Path('idx/index.json'),json.dumps(dict(asof=datetime.datetime.now(ZoneInfo('Africa/Cairo')).isoformat(),egx30=e30,egx70=e70,listsEffective='2026-09-01',listsNextReview='2027-03-01',listsVerified='2026-11-28',listsSource='بيان البورصة المصرية للمراجعة الدورية سبتمبر 2026 كما نشرته masrtimes.com/739069 وmubasher.info/news/4659538، ومقارنة مع TradingView. موقع البورصة نفسه مش متاح للقراءة الآلية، فالتحقق من البيان المنشور.',rows=summary,errors=errors,warnings=warnings,note70=json.loads(Path('index70.json').read_text())['source']),ensure_ascii=False,separators=(',',':'),allow_nan=False))
+write_atomic(Path('idx/index.json'),json.dumps(dict(asof=datetime.datetime.now(ZoneInfo('Africa/Cairo')).isoformat(),egx30=e30,egx70=e70,listsEffective='2026-09-01',listsNextReview='2027-03-01',listsVerified='2026-11-28',listsSource='بيان البورصة المصرية للمراجعة الدورية سبتمبر 2026 كما نشرته masrtimes.com/739069 وmubasher.info/news/4659538، ومقارنة مع TradingView. موقع البورصة نفسه مش بيفتح للقراءة الآلية، فالتحقق من البيان المنشور.',rows=summary,errors=errors,warnings=warnings,note70=json.loads(Path('index70.json').read_text())['source']),ensure_ascii=False,separators=(',',':'),allow_nan=False))
 real={c:e for c,e in errors.items() if not c.startswith('_')}
 print(len(summary),'rows',len(real),'errors',real)
 if '_egx30_count' in errors:print('NOTE egx30 count:',errors['_egx30_count'])
