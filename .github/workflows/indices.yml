@@ -21,6 +21,7 @@ jobs:
           Fail-soft: if one index fails its fetch or validation, its old block is kept; the job fails only when BOTH fail.
           Run from the repo root in the existing 'indices' workflow step. Usage: update_indices.py [OUT_PATH]"""
           import json,sys,urllib.request,datetime
+          from zoneinfo import ZoneInfo
           OUT=sys.argv[1] if len(sys.argv)>1 else 'indices.json'
           UA={'User-Agent':'Mozilla/5.0'}
           def num(x): return isinstance(x,(int,float)) and not isinstance(x,bool)
@@ -36,7 +37,14 @@ jobs:
               if not all(num(x) for x in (c,ch,ca,t)) or c<=0: raise ValueError('bad '+sym)
               date=datetime.datetime.fromtimestamp(t,datetime.timezone.utc).strftime('%Y-%m-%d')   # daily bar time = session date (08:00 UTC)
               return {'name':name,'close':round(c,2),'chg':clean(ch),'chg_abs':clean(ca),'date':date,'source':'TradingView '+sym+' (delayed 15 min, single source)'}
+          def starta_blocked():
+              try:
+                  st=json.load(open('idx/source_status.json'))
+                  age=(datetime.datetime.now(ZoneInfo('Africa/Cairo'))-datetime.datetime.fromisoformat(st['checked_at'])).total_seconds()/3600
+                  return st.get('status')=='blocked' and 0<=age<6
+              except (OSError,ValueError,KeyError): return False
           def egx30_starta():
+              if starta_blocked(): raise ValueError('Starta blocked (idx/source_status.json), no request')
               d=json.load(urllib.request.urlopen(urllib.request.Request('https://startamarkets.com/api/v1/egx30/index',headers=UA),timeout=30))
               q=d.get('quote') or {}
               if not d.get('available') or not all(num(q.get(x)) for x in ('value','change','changePercent')) or q['value']<=0: raise ValueError('bad EGX30 Starta')
