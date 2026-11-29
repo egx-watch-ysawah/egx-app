@@ -55,7 +55,7 @@ export function FairHero({ k, s }: { k: string; s: any }) {
       <div className="fvh-as"><span className="fvh-t g">افتراض: العائد المطلوب <bdi dir="ltr">{ks[0]}–{ks[ks.length - 1]}%</bdi></span><span className="fvh-t g">النمو <bdi dir="ltr">{gs[0]}–{gs[gs.length - 1]}%</bdi></span></div>
       <div className="fvh-hm" dir="ltr" style={{ gridTemplateColumns: 'auto repeat(' + gs.length + ',1fr)' }}>
         <small />{gs.map(g => <small key={g}>نمو {g}%</small>)}
-        {ks.map(ke => <React.Fragment key={ke}><small>عائد {ke}%</small>{gs.map(g => { const x = get(ke, g); const c = !num(x) || price == null ? '' : x >= price ? ' up' : ' dn'; return <b key={g} className={'c' + c}>{num(x) ? x.toFixed(1) : '—'}</b>; })}</React.Fragment>)}
+        {ks.map(ke => <React.Fragment key={ke}><small>عائد {ke}%</small>{gs.map(g => { const x = get(ke, g); const c = !num(x) || price == null ? '' : x >= price ? ' up' : ' dn'; return <b key={g} className={'c' + c}>{num(x) ? x.toFixed(1) : '-'}</b>; })}</React.Fragment>)}
       </div>
       <p className="fvh-n">أخضر: القيمة أعلى من السعر. أحمر: أقل. افتراضات مش توقع.</p>
     </> : null}
@@ -154,7 +154,7 @@ export function PageFairHero({ d }: { d: any }) {
         <b className="fvs-v">{f2(v2)} <small>{g2 >= 0 ? '▲ +' : '▼ ناقص '}{Math.abs(g2).toFixed(0)}%</small></b></div>; })}
       <p className="fvh-n" dir="rtl">الأساس: دخل متبقي بثلاث افتراضات لعائد حقوق الملكية النهائي (افتراض مش توقع). المصدر: StockAnalysis وصفحات Starta العامة عبر حاسبة خاصة، بتاريخ <bdi dir="ltr">{fs.as_of}</bdi>.</p>
     </div> : <p className="fvh-n">سيناريوهات مرجع التحقق: لسه مش موجود، {FS[code] && FS[code].reason ? FS[code].reason : 'مفيش بيانات منظمة للسهم ده'}.</p>}
-    <p className="fvh-n">{anv ? 'مستهدف جهات تانية: ' + f2(anv.value) + (anv.as_of_ar ? ' (' + anv.as_of_ar + ')' : '') : 'مستهدف جهات تانية: لسه مش موجود، مفيش مستهدف منشور من جهة خارجية.'}</p>
+    <p className="fvh-n">{anv ? 'مستهدف جهات تانية: ' + f2(anv.value) + (anv.as_of_ar ? ' (' + anv.as_of_ar + ')' : '') : 'مستهدف جهات تانية: لسه مش موجود، مفيش مستهدف منشور من جهة تانية.'}</p>
     {fs ? <div className="fvh-as fva">
       {AS.map(([k, l, m]) => num(A[k]) ? <span key={k} className="fva-c"><i>{l}</i><b dir="ltr">{A[k]}%</b><small>{m}</small></span>
         : <span key={k} className="fva-c na"><i>{l}</i><b>لسه مش موجود</b><small>{why}</small></span>)}
