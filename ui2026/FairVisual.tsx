@@ -36,7 +36,7 @@ export function FairHero({ k, s }: { k: string; s: any }) {
     <div className="fvh-b">
       {hasFv ? <>
         <span className="fvh-t">مرجع تحقق (وسيط {num(v.methods) ? v.methods + ' طرق' : 'الطرق'}، نموذج مختلف) <bdi dir="ltr">{f2(v.fv!)}</bdi></span>{(v as any).ke_ar ? <span className="fvh-t g">{(v as any).ke_ar}</span> : null}
-        {gap != null ? <span className="fvh-t g" dir="ltr">السعر {gap >= 0 ? '▲ +' : '▼ −'}{Math.abs(gap).toFixed(0)}% عن مرجع التحقق</span> : null}
+        {gap != null ? <span className="fvh-t g" dir="ltr">السعر {gap >= 0 ? '▲ +' : '▼ ناقص '}{Math.abs(gap).toFixed(0)}% عن مرجع التحقق</span> : null}
         {wide ? <span className="fvh-t g">نطاق واسع</span> : null}
               </> : <span className="fvh-t g">مرجع التحقق لسه مش موجود{v && v.why ? ': ' + v.why : ''}</span>}
     </div>
@@ -127,7 +127,7 @@ export function PageFairHero({ d }: { d: any }) {
       {vj && vj.models_differ ? <span className="fvh-t g">نموذجان مختلفان</span> : null}
       {vj && num(vj.fv) && num(vj.lo) && num(vj.hi) && (vj.hi - vj.lo) / vj.fv > 2 ? <span className="fvh-t g">نطاق واسع</span> : null}
       {vj && !num(vj.fv) ? <span className="fvh-t g">مرجع التحقق: لسه مش موجود{vj.why ? ' (' + vj.why + ')' : ''}</span> : null}
-      {gap != null ? <span className="fvh-t g" dir="ltr">السعر {gap >= 0 ? '▲ +' : '▼ −'}{Math.abs(gap).toFixed(0)}% عن الأساسي</span> : null}
+      {gap != null ? <span className="fvh-t g" dir="ltr">السعر {gap >= 0 ? '▲ +' : '▼ ناقص '}{Math.abs(gap).toFixed(0)}% عن الأساسي</span> : null}
           </div>
     <div className="fvh-bar" dir="ltr">
       {lo && hi ? <div className="fvh-fair" style={{ left: p(lo.value) + '%', width: Math.max(1, p(hi.value) - p(lo.value)) + '%' }} /> : null}
@@ -144,17 +144,17 @@ export function PageFairHero({ d }: { d: any }) {
     {rows3.length ? <div className="fvs" dir="ltr" aria-label="سيناريوهات مقابل السعر">
       {rows3.map(([l, n]) => { const g2 = (n.value / price - 1) * 100; return <div key={l} className="fvs-r"><span className="fvs-l">{l}</span>
         <div className="fvs-t"><i className={'fvs-b ' + (g2 >= 0 ? 'up' : 'dn')} style={{ width: Math.max(2, (n.value / smax) * 100) + '%' }} /><i className="fvs-p" style={{ left: (price / smax) * 100 + '%' }} /></div>
-        <b className={'fvs-v ' + (g2 >= 0 ? 'u' : 'd')}>{f2(n.value)} <small>{g2 >= 0 ? '▲ +' : '▼ −'}{Math.abs(g2).toFixed(0)}%</small></b></div>; })}
+        <b className={'fvs-v ' + (g2 >= 0 ? 'u' : 'd')}>{f2(n.value)} <small>{g2 >= 0 ? '▲ +' : '▼ ناقص '}{Math.abs(g2).toFixed(0)}%</small></b></div>; })}
       <p className="fvh-n" dir="rtl">الخط الأبيض = السعر الحالي {f2(price)}. الأخضر أعلى منه والأحمر أقل. افتراضات "لو" مش توقع.</p>
     </div> : null}
     {xs.length ? <div className="fvs fvs2" dir="ltr" aria-label="سيناريوهات مرجع التحقق">
       <p className="fvh-n" dir="rtl"><b>سيناريوهات مرجع التحقق</b> (نموذج مختلف عن الصفحة، مش القيمة العادلة)</p>
       {xs.map(([l, v2]) => { const g2 = (v2 / price - 1) * 100; return <div key={l} className="fvs-r"><span className="fvs-l">{l}</span>
         <div className="fvs-t"><i className="fvs-b ref" style={{ width: Math.max(2, (v2 / xmax) * 100) + '%' }} /><i className="fvs-p" style={{ left: (price / xmax) * 100 + '%' }} /></div>
-        <b className="fvs-v">{f2(v2)} <small>{g2 >= 0 ? '▲ +' : '▼ −'}{Math.abs(g2).toFixed(0)}%</small></b></div>; })}
+        <b className="fvs-v">{f2(v2)} <small>{g2 >= 0 ? '▲ +' : '▼ ناقص '}{Math.abs(g2).toFixed(0)}%</small></b></div>; })}
       <p className="fvh-n" dir="rtl">الأساس: دخل متبقي بثلاث افتراضات لعائد حقوق الملكية النهائي (افتراض مش توقع). المصدر: StockAnalysis وصفحات Starta العامة عبر حاسبة خاصة، بتاريخ <bdi dir="ltr">{fs.as_of}</bdi>.</p>
     </div> : <p className="fvh-n">سيناريوهات مرجع التحقق: لسه مش موجود، {FS[code] && FS[code].reason ? FS[code].reason : 'مفيش بيانات منظمة للسهم ده'}.</p>}
-    <p className="fvh-n">{anv ? 'مستهدف الجهات الخارجية: ' + f2(anv.value) + (anv.as_of_ar ? ' (' + anv.as_of_ar + ')' : '') : 'مستهدف الجهات الخارجية: لسه مش موجود، مفيش مستهدف منشور من جهة خارجية.'}</p>
+    <p className="fvh-n">{anv ? 'مستهدف جهات تانية: ' + f2(anv.value) + (anv.as_of_ar ? ' (' + anv.as_of_ar + ')' : '') : 'مستهدف جهات تانية: لسه مش موجود، مفيش مستهدف منشور من جهة خارجية.'}</p>
     {fs ? <div className="fvh-as fva">
       {AS.map(([k, l, m]) => num(A[k]) ? <span key={k} className="fva-c"><i>{l}</i><b dir="ltr">{A[k]}%</b><small>{m}</small></span>
         : <span key={k} className="fva-c na"><i>{l}</i><b>لسه مش موجود</b><small>{why}</small></span>)}
