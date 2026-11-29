@@ -22,10 +22,10 @@ export function RefreshBar() {
   const snap = f ? hm(f.at) : '';
   const msg = st === 'load' ? 'بيحدّث الأسعار...'
     : st === 'fail' ? 'مقدرتش أوصل للمصدر دلوقتي. لسه معروض آخر بيانات اتحمّلت.'
-    : st === 'new' ? 'اتحدّث الساعة ' + when + '. آخر لقطة من المصدر ' + snap + '.'
-    : st === 'same' ? 'مفيش جديد من المصدر الساعة ' + when + '. آخر لقطة ' + snap + '.'
-    : f ? 'آخر لقطة أسعار ' + snap + ' · ' + stampNote(f.at) : 'لسه ما اتحملتش لقطة أسعار.';
-  const srcLine = sourceState.starta === 'ok' ? (sourceState.tv === 'down' ? 'المصدر: Starta (المصدر الاحتياطي مش جاهز دلوقتي)' : 'المصدر: Starta' + (sourceState.tv === 'ok' ? '، والاحتياطي TradingView للمقارنة' : '')) : sourceState.tv === 'ok' ? 'Starta مش جاهز، الأسعار من المصدر الاحتياطي TradingView (متأخر حوالي 15 دقيقة)' : sourceState.starta === 'down' ? 'المصدرين مش جاهزين دلوقتي' : '';
+    : st === 'new' ? 'اتحدّث الساعة ' + when + '. آخر لقطة لأسعار الأسهم ' + snap + '.'
+    : st === 'same' ? 'مفيش جديد من المصدر الساعة ' + when + '. آخر لقطة لأسعار الأسهم ' + snap + '.'
+    : f ? 'آخر لقطة لأسعار الأسهم ' + snap + ' · ' + stampNote(f.at) : 'لسه ما اتحملتش لقطة أسعار.';
+  const srcLine = sourceState.starta === 'ok' ? ('مصدر لقطة الأسعار: Starta Markets' + (sourceState.tv === 'ok' ? '، والاحتياطي TradingView للمقارنة' : '')) : sourceState.tv === 'ok' ? 'Starta Markets مش جاهز، لقطة الأسعار من TradingView (متأخر حوالي 15 دقيقة)' : sourceState.starta === 'down' ? 'المصدرين مش جاهزين دلوقتي' : '';
   const dis = disagree.length ? ' المصدرين مختلفين في ' + disagree.length + ' سهم بأكتر من 1.5% (ممكن يكون فرق توقيت)، والمعروض الأحدث.' : '';
   return <div className="rf-bar">
     <button type="button" className={'rf-btn' + (st === 'load' ? ' spin' : '')} onClick={go} disabled={st === 'load'} aria-label="تحديث الأسعار">
