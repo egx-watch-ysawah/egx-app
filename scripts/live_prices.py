@@ -7,11 +7,12 @@ Rules:
  - one POST to the /global/scan endpoint for all codes; a row needs update_mode delayed_streaming_900 or streaming and price > 0.
  - sanity guard identical to the UI: a price more than 12% from the reference close is dropped (listed in rejected[]); a feed prev
    that disagrees with our close is kept but listed in prev_mismatch[] (the UI then shows price only).
- - the five HOLD_OLD_CLOSE codes are not written (the UI ignores them anyway).
+ - code list = pb/*.json file names plus every code with bars. HOLD_OLD_CLOSE codes, stocks with status not_trading_yet / no_trades_in_data / halted, and rows with |chg| over 10.5%, volume 0 and no-reference rows with no reference or too far from it (12% +3% per extra session, cap 25%) or a reference older than 5 sessions are not written (listed in held_back{}).
+ - a code with bars gets price, chg, chg_abs, prev, has_ref:true. A code without bars gets price, volume, has_ref:false (price only, no day change).
  - incomplete run (fewer than 90% of codes priced, or the request fails): exit 1, the old file stays.
  - the file is rewritten only when a price changed or the old stamp is older than 12 minutes (the app calls a stamp over 20 minutes old stale).
 """
-import json, sys, time, urllib.request
+import json, sys, time, os, re, glob, urllib.request
 from datetime import datetime, timezone
 from live_common import *
 
@@ -34,32 +35,112 @@ def fetch(codes):
             raise SystemExit('scanner failed: %s' % last)
     return rows
 
+PB_DIR = 'studies_rest/studies_rest/pb'
+NO_TRADE_STATUS = ('not_trading_yet', 'no_trades_in_data', 'halted', 'dormant', 'feed_lag', 'temporary_listing_sme')   # held back: no real trade, a scan price would be a par or stale price
+MAX_CHG = 10.5                                                          # daily limit is 10%; more than this from the feed's own change is held back
+
+def app_codes():
+    """Every app code: the pb/*.json file names (all stocks), plus any code that has bars."""
+    out = set()
+    for p in glob.glob(PB_DIR + '/*.json'):
+        c = os.path.basename(p)[:-5]
+        if re.fullmatch(r'[A-Z0-9]+', c):
+            out.add(c)
+    return out
+
+MAX_REF_SESSIONS = 5   # a reference close older than this many sessions is not used
+
+def study_ref(c, index_rows, today):
+    """(price, 'YYYY-MM-DD') reference for a code with no bars: the later-dated of the idx/index.json close and the pb/CODE.json price.
+    An idx row dated today is an intraday snapshot, not a last-session close, so it is skipped."""
+    ok = lambda p, dt: p > 0 and re.fullmatch(r'\d{4}-\d{2}-\d{2}', dt) and dt < today
+    cands = []
+    r = index_rows.get(c)
+    if r and r.get('ok') is not False:
+        try:
+            p = float(r.get('close') if r.get('close') is not None else r.get('price'))
+            dt = str(r.get('date') or '')[:10]
+            if ok(p, dt):
+                cands.append((dt, 1, p))
+        except Exception:
+            pass
+    d = load_json(PB_DIR + '/' + c + '.json', {}) or {}
+    dt = str(d.get('price_date') or d.get('as_of') or '')[:10]
+    try:
+        p = float(d.get('price'))
+        if ok(p, dt):
+            cands.append((dt, 0, p))
+    except Exception:
+        pass
+    if not cands:
+        return None
+    dt, _, p = max(cands)   # later date wins; on a tie the idx row wins
+    return p, dt
+
+def sessions_between(ref_date, today, hol):
+    """Trading sessions after ref_date up to and including today (Sun-Thu, not a holiday)."""
+    from datetime import date, timedelta
+    a, b = date.fromisoformat(ref_date), date.fromisoformat(today)
+    n, d = 0, a + timedelta(days=1)
+    while d <= b:
+        if d.weekday() not in (4, 5) and d.isoformat() not in hol:
+            n += 1
+        d += timedelta(days=1)
+    return n
+
 def main():
     n = now_cairo()
     if phase(n, holidays()) != 'session':
         print('outside the session, nothing to do'); return
     today = n.strftime('%Y-%m-%d')
     bars = bars_by_code()
-    codes = sorted(bars)
+    codes = sorted(app_codes() | set(bars))
+    hol = holidays()
+    index_rows = {x.get('code'): x for x in ((load_json('idx/index.json', {}) or {}).get('rows') or []) if isinstance(x, dict)}
+    status = {x.get('code'): x for x in ((load_json('stock_status.json', {}) or {}).get('stocks') or []) if isinstance(x, dict)}
     rows = fetch(codes)
-    prices, missing, rejected, mism = {}, [], [], []
+    prices, missing, rejected, mism, held = {}, [], [], [], {}
     for c in codes:
         d = rows.get(c)
         if c in HOLD_OLD_CLOSE:
-            continue
+            held[c] = 'old_close_hold'; continue
+        st = (status.get(c) or {}).get('status')
+        if st in NO_TRADE_STATUS:
+            held[c] = 'status_' + st; continue
         if not d or not isinstance(d[0], (int, float)) or d[0] <= 0 or not isinstance(d[1], (int, float)) or d[3] not in ('delayed_streaming_900', 'streaming'):
             missing.append(c); continue
         price, chg, vol = float(d[0]), float(d[1]), d[2] if isinstance(d[2], (int, float)) else 0
-        prev = price / (1 + chg / 100)
-        h = history_before(bars[c], today)
+        if abs(chg) > MAX_CHG:
+            held[c] = 'chg_over_%s' % MAX_CHG; continue
+        if vol <= 0:
+            held[c] = 'no_volume_today'; continue
+        h = history_before(bars[c], today) if c in bars else []
         ref = float(h[-1][4]) if h else None
+        if ref is None:
+            # no bars for this code: price only (no day change, no arrow). Reference = idx/index.json close, else pb/CODE.json price, each with its own date.
+            # Allowed distance: 12% + 3% per extra session after the first since that date, capped at 25%; older than 5 sessions is held. Single source, so never a change.
+            ref_ = study_ref(c, index_rows, today)
+            if not ref_:
+                held[c] = 'no_study_close'; continue
+            refp, refd = ref_
+            ns = sessions_between(refd, today, hol)
+            if ns > MAX_REF_SESSIONS:
+                held[c] = 'study_close_too_old'; continue
+            tol = min(0.25, 0.12 + 0.03 * max(0, ns - 1))
+            if abs(price / refp - 1) > tol:
+                held[c] = 'far_from_study_close'; continue
+            prices[c] = {'price': round(price, 4), 'volume': int(vol), 'has_ref': False}
+            if (status.get(c) or {}).get('status') == 'thin' or vol < 1000:
+                prices[c]['last_trade'] = True   # a price from a handful of shares is a last trade, not a market price
+            continue
+        prev = price / (1 + chg / 100)
         g = guard(price, prev, ref)
         if g == 'bad':
             rejected.append(c); continue
         if g == 'noPrev':
             mism.append(c)
-        prices[c] = {'price': round(price, 4), 'chg': round(chg, 4), 'chg_abs': round(price - prev, 4), 'prev': round(prev, 4), 'volume': int(vol)}
-    need = len([c for c in codes if c not in HOLD_OLD_CLOSE])
+        prices[c] = {'price': round(price, 4), 'chg': round(chg, 4), 'chg_abs': round(price - prev, 4), 'prev': round(prev, 4), 'volume': int(vol), 'has_ref': True}
+    need = len([c for c in codes if c not in held])
     if len(prices) < 0.9 * need:
         raise SystemExit('incomplete (%d of %d priced), keeping the old file' % (len(prices), need))
     old = load_json('live_prices.json', {}) or {}
@@ -70,11 +151,13 @@ def main():
         pass
     if old.get('prices') == prices and age < 12:
         print('unchanged'); return
-    write_json('live_prices.json', {
-        'source': 'https://scanner.tradingview.com/global/scan', 'note': 'delayed 15 minutes, single source, not real-time',
+    write_json(os.environ.get('LIVE_OUT', 'live_prices.json'), {
+        'source': 'https://scanner.tradingview.com/global/scan', 'note': 'delayed 15 minutes, single source, not real-time. has_ref false = no official close in the repo: price only, no day change.',
         'fetched_at_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'session_date': today,
-        'count': len(prices), 'missing': missing, 'rejected': rejected, 'prev_mismatch': mism, 'prices': prices})
-    print('updated: %d priced, %d missing, %d rejected, %d prev mismatch' % (len(prices), len(missing), len(rejected), len(mism)))
+        'count': len(prices), 'with_change': sum(1 for v in prices.values() if v['has_ref']), 'last_trade': sum(1 for v in prices.values() if v.get('last_trade')), 'price_only': sum(1 for v in prices.values() if not v['has_ref']),
+        'held_by_reason': dict(__import__('collections').Counter(held.values())), 'missing': missing, 'rejected': rejected, 'held_back': held, 'prev_mismatch': mism, 'prices': prices})
+    print('updated: %d priced (%d with change, %d price only), %d held back, %d missing, %d rejected, %d prev mismatch' % (
+        len(prices), sum(1 for v in prices.values() if v['has_ref']), sum(1 for v in prices.values() if not v['has_ref']), len(held), len(missing), len(rejected), len(mism)))
 
 if __name__ == '__main__':
     main()
