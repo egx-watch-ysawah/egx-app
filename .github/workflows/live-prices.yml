@@ -1,0 +1,40 @@
+# Intraday jobs: live_prices.json -> signals_prelim.json -> signals_votes_intraday.json (separate steps, one commit only when a file changed).
+# Proposal, not installed. Cron is UTC. Egypt is UTC+2 in winter and UTC+3 in summer, so the cron covers 07:00-12:45 UTC (Cairo 10:00-14:45 in
+# both seasons plus slack); the scripts check the Cairo clock, the holiday list and Fri/Sat themselves and exit 0 outside the session.
+# The two later crons are the post-close settle for signals_prelim.json (Cairo 15:05+).
+# Standard library only: no setup-python, no pip, no cache. A run takes about 20 seconds (billed as 1 minute).
+name: live-prices
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 7-12 * * 0-4"
+    - cron: "10 12,13 * * 0-4"
+permissions:
+  contents: write
+concurrency:
+  group: live-prices
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: live_prices.json (all app codes; an incomplete scan keeps the old file)
+        id: prices
+        run: python3 scripts/live_prices.py
+      - name: signals_prelim.json (preliminary sparks, separate from the confirmed ledger)
+        if: always() && steps.prices.conclusion != 'skipped'
+        continue-on-error: true
+        run: python3 scripts/prelim_sparks.py
+      - name: signals_votes_intraday.json (five votes on the live price)
+        if: always() && steps.prices.conclusion != 'skipped'
+        continue-on-error: true
+        run: python3 scripts/intraday_votes.py
+      - name: Commit if changed
+        if: always()
+        run: |
+          git config user.name "egx-bot"
+          git config user.email "egx-bot@users.noreply.github.com"
+          git add live_prices.json signals_prelim.json signals_votes_intraday.json
+          git diff --cached --quiet || (git commit -m "live update" && git pull --rebase --autostash -q && git push)
