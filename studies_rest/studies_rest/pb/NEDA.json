@@ -1,69 +1,103 @@
 {
  "code": "NEDA",
- "name_ar": null,
- "tier": 1,
- "confidence_ar": "ثقة منخفضة: P/B بس، 5 شركات من نفس النشاط، القيمة الدفترية للسهم من آخر ربع في بيانات السوق (تاريخه مش معروف)، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "name_ar": "شمال الصعيد للتنمية والإنتاج الزراعي (نيوداب)",
  "price": 2.43,
- "price_date": "2026-11-26",
- "own_bvps": 0.9179,
- "own_bvps_source": "feed price_book_fq (implied)",
- "own_bvps_date": "last quarter in feed, date not given",
- "own_pb_at_price": 2.65,
- "peer_level": "industry",
- "peer_group_feed_label": "Chemicals: Agricultural",
- "n_peers": 5,
+ "status": "range",
+ "basis": "مكرر القيمة الدفترية من 2.233 لـ 4.0901 على القيمة الدفترية 0.918 جنيه للسهم",
+ "range": {
+  "low": 2.05,
+  "base": 2.64,
+  "high": 3.75
+ },
+ "width_pct": 82.9,
+ "width_definition": "high/low - 1",
+ "price_marker": "inside",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "below_range_flag": false,
+ "below_range_pct": null,
+ "headline_ar": "السعر 2.43 جوه النطاق التقريبي (2.05 إلى 3.75).",
+ "multiples": {
+  "low": 2.233,
+  "base": 2.875,
+  "high": 4.0901,
+  "labels": "مكرر القيمة الدفترية من 2.233 (الربع الأول) لـ 4.0901 (الربع الأعلى) في 5 شركات، والوسيط 2.875 هو الرقم الأوسط في النطاق"
+ },
  "peers": [
   {
-   "code": "EGCH",
-   "name_ar": "كيما",
-   "pb": 0.46718671803410045,
-   "price": 10.11
-  },
-  {
-   "code": "MFPC",
-   "name_ar": "موبكو",
-   "pb": 2.2329977463656885,
-   "price": 36.79
-  },
-  {
-   "code": "ABUK",
-   "name_ar": "ابوقير للاسمدة",
-   "pb": 2.874952664407077,
-   "price": 73.49
+   "code": "EFIC",
+   "name": "Egyptian Financial & Industrial Co.",
+   "value": 4.91,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
   },
   {
    "code": "RKAZ",
-   "name_ar": null,
-   "pb": 4.0900865089908685,
-   "price": 3.91
+   "name": "REKAZ Financial Holding",
+   "value": 4.09,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
   },
   {
-   "code": "EFIC",
-   "name_ar": null,
-   "pb": 4.911872016244707,
-   "price": 152.49
+   "code": "ABUK",
+   "name": "Abou Kir Fertilizers & Chemical Industries Co.",
+   "value": 2.87,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
+  },
+  {
+   "code": "MFPC",
+   "name": "Misr Fertilizers Production Company MOPCO",
+   "value": 2.23,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
+  },
+  {
+   "code": "EGCH",
+   "name": "Egyptian Chemical Industries",
+   "value": 0.55,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
   }
  ],
- "multiples": {
-  "low": 2.233,
+ "peer_stats": {
+  "n": 5,
+  "mode": "q1_q3",
+  "quartiles": "interpolated (linear, position p x (n-1)); even-n median is the average of the two middle values",
+  "q1": 2.233,
   "median": 2.875,
-  "high": 4.09,
-  "min": 0.46718671803410045,
-  "max": 4.911872016244707
+  "q3": 4.0901
  },
- "range": {
-  "low": 2.05,
-  "base": 2.639,
-  "high": 3.754
- },
- "price_marker": "inside",
- "review_flags": [
-  "peer P/B spread very wide (min 0.47, max 4.91, median 2.87)",
-  "feed drift: own P/B moved 2.59 (12:21 file) -> 2.65 (28 Nov pull)"
+ "method_ar": "الطريقة: مكرر القيمة الدفترية من 2.233 (الربع الأول) لـ 4.0901 (الربع الأعلى) في 5 شركات، والوسيط 2.875 هو الرقم الأوسط في النطاق على القيمة الدفترية للسهم 0.918 جنيه. الشركة خسرانة، فالمقارنة بالقيمة الدفترية.",
+ "confidence_ar": "ثقة ضعيفة جدا: الشركة خسرانة، والشركات المقارنة في نشاط مختلف.",
+ "confidence_level": "very_weak_to_weak",
+ "bvps": 0.918,
+ "lines_ar": [
+  "النشاط: إنتاج زراعي. الشركة خسرانة، فمفيش مكرر ربح ينفع.",
+  "9 شهور 2026: خسارة 10.57 مليون جنيه مقابل خسارة 4.02 مليون، والخسارة بتزيد.",
+  "القيمة الدفترية للسهم 0.918 جنيه والسعر 2.43 يعني حوالي 2.65 مرة الدفترية.",
+  "المقارنة بـ 5 شركات: المصرية للكيماويات 0.55، موبكو 2.23، أبو قير للأسمدة 2.87، ركاز 4.09، المالية والصناعية (إفيك) 4.91 مرة. ركاز وإفيك شركتين استثمار قابضتين وليستا كيماويات، والمقارنة معاهم مش على نفس النشاط.",
+  "النطاق من 2.233 لـ 4.0901 مرة والوسيط 2.875 مرة."
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B5"
+ "sources": [
+  {
+   "label": "نتائج 9 شهور 2026 (نيوداب، AskBorsa)",
+   "url": "https://askborsa.com/company/NEDA/q3-2026",
+   "date": "2026-11-15"
+  },
+  {
+   "label": "سعر الإقفال 26 نوفمبر 2026 (مصدر واحد متأخر)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "الشركات المقارنة في نشاط مختلف، وركاز وإفيك شركتين استثمار قابضتين مش كيماويات، فالمقارنة معاهم مش على نفس النشاط",
+  "القيمة الدفترية 0.918 جنيه بتاريخ 30 سبتمبر 2026 من المصدر المتأخر مش من القوائم",
+  "الخسارة بتزيد سنة عن سنة"
+ ],
+ "tier": 3,
+ "review_status": "PASS (market reviewer 03:17)",
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }
