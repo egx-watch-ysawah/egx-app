@@ -47,8 +47,8 @@ export function quoteFor(f: ReturnType<typeof useStarta>, file: ReturnType<typeo
 }
 export const liveDate = refDateAr();
 // Market closed: the stock page shows the same snapshot price the lists show (closedSnap: dated after the shipped close, on a trading day, stamped at or after 14:30, previous close matching ours), with the shipped close date as its base.
-export function useClosedQ(k: string): LiveQ | null {
-  const f = useStarta(), file = useLivePrices();
+export function useClosedQ(k: string): LiveQ | null { return closedQuote(useStarta(), useLivePrices(), k); }
+export function closedQuote(f: ReturnType<typeof useStarta>, file: ReturnType<typeof useLivePrices>, k: string): LiveQ | null {
   if (inSessionNow()) return null;
   const x = IDXREF[k]; const base = x ? x[0] : refClose(k); const bd = x ? x[1] : lastDate;
   if (!(base > 0) || !bd) { // no shipped close to compare with: the file's snapshot price only (same price the Others list shows), no change
