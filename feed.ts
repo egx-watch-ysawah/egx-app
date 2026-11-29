@@ -15,6 +15,8 @@ let busy = false;
 
 // One session definition for the whole app (Cairo, Sunday to Thursday). The exchange session is 10:00 to 14:30 (continuous trading to 14:15, closing auction to 14:30).
 // Our prices are about 15 minutes late, so the last snapshot is still read until 14:50: inSessionNow() is that data window; marketOpenNow() is the exchange session for labels.
+// The close date of a set of rows: the date held by the most rows, a tie going to the latest. One outlier row cannot move it. Lists, the bar and the ticker all use this one definition.
+export const baseCloseDate = (dates: any[]): string => { const cnt: Record<string, number> = {}; dates.forEach(x => { if (typeof x === 'string' && x) cnt[x] = (cnt[x] || 0) + 1; }); let best = ''; Object.keys(cnt).forEach(k => { if (!best || cnt[k] > cnt[best] || (cnt[k] === cnt[best] && k > best)) best = k; }); return best; };
 export const SESSION_OPEN = 10 * 60, SESSION_CLOSE = 14 * 60 + 30, SNAPSHOT_END = 14 * 60 + 50;
 const HOL_SET = new Set<string>((HOLS as any).dates || []); // one holiday list: egx_holidays.json, also read by live_prices.py
 const pad = (n: number) => String(n).padStart(2, '0');
