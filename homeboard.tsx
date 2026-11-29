@@ -65,11 +65,7 @@ export function useLive(): Live {
   return derived || live;
 }
 
-function inSession(): boolean {
-  const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
-  const m = +p.hour * 60 + +p.minute;
-  return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'].includes(p.weekday) && m >= 600 && m <= 875;
-}
+const inSession = inSessionNow;
 function freshState(at?: string, file?: boolean): string {
   if (!inSession()) return 'closed';
   const t = at ? Date.parse(at) : NaN;
