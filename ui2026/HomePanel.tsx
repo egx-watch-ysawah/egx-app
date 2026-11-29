@@ -1,7 +1,9 @@
+import { getIndex } from '../sharedidx';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { URL_INDEX, inSessionNow, marketOpenNow, SESSION_CLOSE, baseCloseDate } from '../feed';
 import { xHome } from './Explain';
+import { PrelimTag } from '../prelim';
 import { MarketClock } from './MarketClock';
 import { RangeCard, dmy } from './RangeCard';
 import { useUni, UniSub } from './Universe';
@@ -31,7 +33,7 @@ export function HomePanel() {
   const [ind, setInd] = useState<any>(() => { try { return JSON.parse(localStorage.getItem('egx-indices-v1') || 'null'); } catch { return null; } });
   useEffect(() => {
     let on = true;
-    fetch('idx/index.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(x => on && setIx(x || { err: true }));
+    getIndex().then(x => on && setIx(x || { err: true }));
     const save = (x: any) => { if (!on || !x || !x.indices) return; setInd(x); try { localStorage.setItem('egx-indices-v1', JSON.stringify(x)); } catch { /* ignore */ } };
     // Same sources and order as the EGX 30 page: live quote first, then the published indices.json.
     fetch(URL_INDEX + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : Promise.reject())).then(q => {
@@ -79,7 +81,7 @@ export function HomePanel() {
   const n30 = 30, n70 = 70, tot = bset.length, miss = n30 + n70 - tot; // 30 and 70 are the index sizes by definition
   const brd = (a: any[]) => ({ u: a.filter(r => r.chg > 0).length, d: a.filter(r => r.chg < 0).length, n: a.length });
   const Row = ({ r, w }: { r: any; w: number }) => <Link to={'/s/' + r.code} className="hp-r">
-    <span className="hp-n"><b title={fixN(r.name)}>{fixN(r.name)}</b><small dir="ltr">{r.code}{flag(r.code) ? <em className="hp-fl"> · {flag(r.code)}</em> : null}</small></span>
+    <span className="hp-n"><b title={fixN(r.name)}>{fixN(r.name)}</b><small dir="ltr">{r.code}{flag(r.code) ? <em className="hp-fl"> · {flag(r.code)}</em> : null}</small><PrelimTag code={r.code} lastOfficial={r.date || null} lastClose={typeof r.close === 'number' ? r.close : null} /></span>
     <div className="hp-b" dir="ltr"><i className={r.chg > 0 ? 'u' : r.chg < 0 ? 'd' : 'g'} style={{ width: Math.max(3, (Math.abs(r.chg) / w) * 100) + '%' }} /></div>
     <span className={'hp-v ' + (r.chg > 0 ? 'u' : r.chg < 0 ? 'd' : 'f')} dir="ltr">{r.chg > 0 ? '▲' : r.chg < 0 ? '▼' : '–'} {Math.abs(r.chg).toFixed(2)}%</span>
   </Link>;
@@ -148,12 +150,13 @@ export function HomePanel() {
     <p className="chp-x">{xHome.breadth}</p>
     {e30.length ? <Br t={'EGX 30 · ' + e30.length + ' من ' + n30} a={brd(e30)} /> : null}{e70.length ? <Br t={'EGX 70 · ' + e70.length + ' من ' + n70} a={brd(e70)} /> : null}
     <div className="hp-lg" dir="ltr" style={{ justifyContent: 'center', gap: 14, marginTop: 4, fontWeight: 400, color: '#b4bac4' }}><span><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: '#25b896', marginInlineEnd: 5 }} />طالع</span><span><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: '#4b5563', marginInlineEnd: 5 }} />ثابت</span><span><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: '#de575b', marginInlineEnd: 5 }} />نازل</span></div>
-    <h3 className="hp-h">الأقوى{liveMode ? ' · ' + todL : date ? ' · ' + (dmy(date) || date) : ''}</h3>{top.map(r => <Row key={r.code} r={r} w={mx} />)}
+    <h3 className="hp-h">الأقوى{liveMode ? ' · ' + todL : date ? ' · ' + (dmy(date) || date) : ''}</h3>{!liveMode ? <p className="chp-x">الترتيب على آخر إقفال رسمي</p> : null}{top.map(r => <Row key={r.code} r={r} w={mx} />)}
     <p className="chp-x">{liveMode ? (snapMode ? 'ده أكبر تغيّر في لقطة ' + dmH(ixL.asof) + ' مقارنة بإقفال ' + baseD + '، بسعر متأخر 15 دقيقة. قارنه بحجم التداول قبل ما تدي له وزن.' : 'ده أكبر تغيّر النهارده بس، بسعر متأخر 15 دقيقة. قارنه بحجم التداول قبل ما تدي له وزن.') : xHome.movers}</p>
-    <h3 className="hp-h">الأضعف{liveMode ? ' · ' + todL : date ? ' · ' + (dmy(date) || date) : ''}</h3>{bot.map(r => <Row key={r.code} r={r} w={mx} />)}
+    <h3 className="hp-h">الأضعف{liveMode ? ' · ' + todL : date ? ' · ' + (dmy(date) || date) : ''}</h3>{!liveMode ? <p className="chp-x">الترتيب على آخر إقفال رسمي</p> : null}{bot.map(r => <Row key={r.code} r={r} w={mx} />)}
     <h3 className="hp-h">الأعلى قيمة تداول (مليون جنيه){liveMode ? ' · ' + todL : date ? ' · ' + (dmy(date) || date) : ''}</h3>
     {lead.some(r => flag(r.code) === 'مصدر واحد') ? <p className="chp-x">"مصدر واحد" جنب سهم يعني سعر إقفاله جاي من مصدر واحد بس. باقي الأسهم مؤكدة من أكتر من مصدر.</p> : null}
-    {lead.map(r => <Link key={r.code} to={'/s/' + r.code} className="hp-r"><span className="hp-n"><b title={r.name}>{r.name}</b><small dir="ltr">{r.code}{flag(r.code) ? <em className="hp-fl"> · {flag(r.code)}</em> : null}</small></span>
+    <p className="chp-x">الترتيب على آخر إقفال رسمي</p>
+    {lead.map(r => <Link key={r.code} to={'/s/' + r.code} className="hp-r"><span className="hp-n"><b title={r.name}>{r.name}</b><small dir="ltr">{r.code}{flag(r.code) ? <em className="hp-fl"> · {flag(r.code)}</em> : null}</small><PrelimTag code={r.code} lastOfficial={r.date || null} lastClose={typeof r.close === 'number' ? r.close : null} /></span>
       <div className="hp-b" dir="ltr"><i className="g" style={{ width: Math.max(3, (r.val / lm) * 100) + '%' }} /></div>
       <span className="hp-v" dir="ltr">{Math.round(r.val / 1e6).toLocaleString('en-US')}</span></Link>)}
     <p className="chp-x">{xHome.value}</p>
