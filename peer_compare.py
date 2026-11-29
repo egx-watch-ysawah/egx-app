@@ -474,6 +474,35 @@ NOTES={ # structural explanations only (design choices that do not depend on tod
  'SAUD':'Banks are compared on P/B first. P/E is secondary and must not be read alone.',
  'SCFM':'Group is the feed industry, the same group as ISMA and POUL, which mixes poultry, feed, sugar and milling companies, so the spread is wide.',
  'UEFM':'Group is the feed industry, the same group as ISMA and POUL, which mixes poultry, feed, sugar and milling companies, so the spread is wide.'}
+
+# --- Manual peer groups (added 29 Nov 2026, pod3 round 2) -----------------------------------------
+# Stocks whose feed industry has fewer than three peers with a P/B, or whose group the cards define themselves.
+# Each entry is (group label, peer codes in the feed). The set is the same one the stock's card uses, so the tab and
+# the card show one group. The stock itself is never in its own list.
+MANUAL={
+ 'AREH':('Engineering & Construction',['GGCC','ORAS','IEEC','FNAR','NCCW','CRST']),
+ 'CCRS':('Real Estate Development (11 developers)',['HELI','OBRI','EHDR','ORHD','OCDI','ELSH','TMGH','AMER','PHDC','EMFD','ELKA']),
+ 'AMIA':('Investment holdings (manual group)',['NARE','ASPI','VLMRA','BTFH','ODIN','AIH']),
+ 'CIEB':('Bank P/B table (manual group)',['FAIT','EXPA','SAUD','CANA','ADIB','COMI','HDBK']),
+}
+# Peer P/B used instead of the feed ratio so the tab matches the card: the bank table's published figures, each
+# developer's own 30 Sep 2026 book value (close / book value from studies_rest/studies_rest/pages), and VLMRA's
+# reviewed book value (the feed's 26.90 contradicts the filed statements, see STUDY_PEER).
+PEER_PB={
+ 'CIEB':{'FAIT':0.68,'EXPA':0.90,'SAUD':0.92,'CANA':1.27,'ADIB':1.45,'COMI':1.64,'HDBK':2.05},
+ 'CCRS':{'HELI':2.414,'OBRI':2.372,'EHDR':1.933,'ORHD':1.910,'OCDI':1.777,'ELSH':1.665,'TMGH':1.626,
+         'AMER':1.612,'PHDC':1.597,'EMFD':0.877,'ELKA':0.418},
+ 'AMIA':{'VLMRA':0.963},
+}
+NOTES.update({
+ 'AREH':'Manual group: the six listed contractors in the feed industry, the same set as the card.',
+ 'CCRS':'Manual group: the 11 listed developers used on the developer cards (ROTO tourism and DAPH engineering consultancy excluded). Peer P/B is the peer close on its own 30 Sep 2026 book value.',
+ 'AMIA':'Manual group: six listed investment holdings, because the feed industry (Finance/Rental/Leasing) has one other member.',
+ 'CIEB':'Manual group: the bank P/B table used on the bank cards (CIEB excluded).',
+ 'ASCM':'Group is the feed industry (Construction Materials, cement producers). The card values ASCM on the coverage P/E set instead, because cement P/B is not comparable to a mining contractor, so the P/B line here is context only.',
+ 'APSW':'Group is the feed industry (Textiles). Only two listed textile companies carry a P/B and the stock has no readable statements, so no comparison.',
+ 'DEIN':'Group is the feed industry (Property/Casualty Insurance). No other listed member carries a P/B, so no comparison.',
+})
 def make_note(c,res):
     parts=[NOTES[c]] if c in NOTES else []
     for key,lab in (('pb','P/B'),('pe','P/E')):
@@ -533,7 +562,7 @@ def med(vals):
 try:
     data=post({'symbols':{'query':{'types':[]},'tickers':[]},'columns':COLS,'range':[0,600]})['data']
     rows={x['d'][0]:dict(zip(COLS,x['d'])) for x in data}
-    missing=[c for c in G if c not in rows and c not in NOFEED]
+    missing=[c for c in list(G)+list(MANUAL) if c not in rows and c not in NOFEED]
     if len(rows)<200: raise AssertionError('feed returned only %d stocks'%len(rows))
     if missing: raise AssertionError('stocks missing from feed: '+', '.join(missing))
 except Exception as e:
@@ -549,8 +578,13 @@ sd=Counter(sess(r) for r in rows.values() if sess(r)).most_common(1)[0][0]  # la
 out={'price_session':sd,'generated_utc':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
  'source':'TradingView scanner egypt/scan (single source, not cross-checked, reuse terms unverified)',
  'expected_session':expected_session(),'up_to_date':sd==expected_session(),'note':'Peer groups are the feed\'s own labels, not EGX official sectors. Medians exclude the stock itself. Hint only, not fair value.','stocks':{}}
-for c,(label,f) in G.items():
-    me=rows.get(c);peers=[(k,r) for k,r in rows.items() if k!=c and k not in DUP and k not in USD and f(r)]
+GROUPS={**G, **{k:(v[0], None) for k, v in MANUAL.items()}}
+for c,(label,f) in GROUPS.items():
+    me=rows.get(c)
+    if c in MANUAL:
+        peers=[(k,r) for k,r in rows.items() if k in MANUAL[c][1] and k not in DUP and k not in USD]
+    else:
+        peers=[(k,r) for k,r in rows.items() if k!=c and k not in DUP and k not in USD and f(r)]
     rd=lambda v:round(v,2) if v else None
     res={'group':label,'feed_industry':me['industry'] if me else None,'price_session':sess(me) if me else None,'price':me['close'] if me else None,'pb':rd(pos(me['price_book_fq'])) if me else None,'pe':rd(pos(me['price_earnings_ttm'])) if me else None}
     # Own-figure fallback when the feed's ratio fields are null: compute from feed components (same source, same session), then from the reviewed study's book value per share.
@@ -566,6 +600,7 @@ for c,(label,f) in G.items():
     for key,fld in (('pb','price_book_fq'),('pe','price_earnings_ttm')):
         def pval(kr,key=key,fld=fld):
             k,r=kr;o=STUDY_PEER.get(k)
+            if key=='pb' and k in PEER_PB.get(c,{}): return PEER_PB[c][k]
             if o and r['close']:
                 base=o['bvps'] if key=='pb' else o['eps']
                 pv=r['close']/base
