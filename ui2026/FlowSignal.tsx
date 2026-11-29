@@ -6,15 +6,16 @@ import { BlockNone, useStatus } from './StockStatus';
 type Cond = { value: { x: number; ok: boolean }; close: { pos: number; ok: boolean }; flow: { share: number; aboveAvg: boolean | null; ok: boolean } };
 type Sig = { asof: string; stocks: Record<string, { date: string; fired: boolean; deduped?: boolean; conditions: Cond }> };
 const lj = (u: string) => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
-let SP: Promise<Sig | null> | null = null;
+let SP: Promise<Sig | null> | null = null; let SPat = 0; let SPgood: Sig | null = null;
 const nn = (v: any) => typeof v === 'number' && isFinite(v);
-const loadSig = () => SP || (SP = lj('flow_signal.json').then((j: any) => {
+// 60 s cache + refresh every 120 s in the panel; a failed or empty load is dropped so the next call retries.
+const loadSig = () => (SP && Date.now() - SPat < 60000 ? SP : (SPat = Date.now(), SP = lj('flow_signal.json').then((j: any) => {
   if (!j || typeof j.session !== 'string' || !j.stocks || typeof j.stocks !== 'object') return null;
   const o: Sig = { asof: j.session, stocks: {} };
   for (const k of Object.keys(j.stocks)) { const v = j.stocks[k]; if (!v || !nn(v.volXmed60) || !nn(v.upShare10) || typeof v.date !== 'string') continue;
     const share = Math.round(v.upShare10 * 100); const C = !!v.C_upVolShareAndGtSma20;
-    o.stocks[k] = { date: v.date, fired: !!v.rawFired, deduped: !!v.rawFired && !v.fired, conditions: { value: { x: v.volXmed60, ok: !!v.A_valueGt2xMed60 }, close: { pos: 0, ok: !!v.B_closeTopThird }, flow: { share, ok: C, aboveAvg: C ? true : share > 60 ? false : null } } } as any; }
-  return o; }));
+    o.stocks[k] = { date: v.date, fired: !!v.rawFired, deduped: !!v.rawFired && !v.fired, conditions: { value: { x: v.volXmed60, ok: !!v.A_valueGt2xMed60, na: v.A_valueGt2xMed60 == null }, close: { pos: 0, ok: !!v.B_closeTopThird }, flow: { share, ok: C, aboveAvg: C ? true : share > 60 ? false : null } } } as any; }
+  if (!Object.keys(o.stocks).length) { SP = null; return SPgood; } SPgood = o; return o; }).then((o: Sig | null) => { if (!o) SP = null; return o || SPgood; })));
 const M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const arD = (iso: string) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? Number(m[3]) + ' ' + M[Number(m[2]) - 1] + ' ' + m[1] : String(iso || ''); };
 // Data counts as current until the session AFTER its own date has closed (EGX trades Sun-Thu, closes about 14:30 Cairo).
@@ -28,7 +29,7 @@ function ComboGate({ k, one, children }: { k: string; one: React.ReactNode; chil
 export function FlowSignal({ k }: { k: string }) {
   const [sig, setSig] = React.useState<Sig | null | undefined>(undefined);
   const hol = useHolidays(); const st = useStatus(k);
-  React.useEffect(() => { let on = true; loadSig().then(x => on && setSig(x)); return () => { on = false; }; }, []);
+  React.useEffect(() => { let on = true; const go = () => loadSig().then(x => on && setSig(x)); go(); const t = setInterval(go, 120000); return () => { on = false; clearInterval(t); }; }, []);
   if (st) return <><div className="sm-sec">إشارة تجميع (سعر وحجم)</div><BlockNone k={k} /></>;
   if (sig === undefined || hol === undefined) return null;
   if (sig === null) return <><div className="sm-sec">إشارة تجميع (سعر وحجم)</div><div className="sm-card fx"><style>{FX_CSS}</style><div className="fx-na"><b>لسه مش موجود</b><span>ملف الإشارة اليومية مش جاهز دلوقتي، فمعرضناش حاجة.</span></div></div><FlowCombo k={k} /></>;
@@ -36,14 +37,14 @@ export function FlowSignal({ k }: { k: string }) {
   const main = <><div className="sm-sec">إشارة تجميع (سعر وحجم)</div>
     <div className="sm-card fx"><style>{FX_CSS}</style>
       {stale ? <div className="fx-na"><b>لسه مش موجود</b><span>{me ? 'الإشارة قديمة: آخر جلسة عندنا ' + arD(me.date) + ' وفيه جلسة أحدث' : 'الإشارة اليومية مش بتغطي السهم ده'}</span></div> : me && <>
-        <div className={'fx-v ' + (me.fired ? 'y' : 'g')}><span className="fx-vi">{me.fired ? '▲' : '-'}</span><div><b>{me.fired ? 'فيه إشارة تجميع على السهم في آخر جلسة' : 'مفيش إشارة تجميع في آخر جلسة'}</b><small>جلسة {arD(me.date)}{me.deduped ? ' · جت بعد إشارة قريبة (أقل من 5 جلسات)، فمش بتتعد مرة تانية في الاختبار' : ''}</small><small style={{display:"block"}}>ده وصف للي حصل، مش توقع.</small></div></div>
+        <div className={'fx-v ' + (me.fired && !!!(me.conditions && me.conditions.value && (me.conditions.value as any).na) ? 'y' : 'g')}><span className="fx-vi">{me.fired && !!!(me.conditions && me.conditions.value && (me.conditions.value as any).na) ? '▲' : '-'}</span><div><b>{!!(me.conditions && me.conditions.value && (me.conditions.value as any).na) ? 'الإشارة مش بتتحسب على السهم ده دلوقتي' : me.fired ? 'فيه إشارة تجميع على السهم في آخر جلسة' : 'مفيش إشارة تجميع في آخر جلسة'}</b><small>جلسة {arD(me.date)}{me.deduped ? ' · جت بعد إشارة قريبة (أقل من 5 جلسات)، فمش بتتعد مرة تانية في الاختبار' : ''}</small><small style={{display:"block"}}>ده وصف للي حصل، مش توقع.</small></div></div>
         <div className="fx-bn"><b>تستفيد منها إزاي:</b> لو الإشارة ظهرت، افتح الشارت وراجع السهم بنفسك قبل أي قرار. مش توقع ولا توصية.</div></>}
       <FlowCombo k={k} />
       <FlowLive k={k} />
       <details className="sm-tip sm-tipd"><summary>التفاصيل والاختبار التاريخي</summary>
       {!stale && me && <>
         <div className="fx-g" style={{margin:'0 0 8px',color:'#b4bac4',fontSize:13,lineHeight:1.7}}>إحنا مش شايفين مين بيشتري، دي بصمة سعر وحجم.</div>
-        <div className="fx-cs"><span className={'fx-c ' + (me.conditions.value.ok ? 'y' : 'n')}><span>{me.conditions.value.ok ? '✓' : '✗'}&nbsp;{me.conditions.value.x < 0.5 ? <>التداول أقل من نص المعتاد (<bdi dir="ltr">{Math.round(me.conditions.value.x * 100)}%</bdi> من المعتاد، ولازم أكتر من 200%)</> : <>التداول&nbsp;<bdi dir="ltr">{Math.round(me.conditions.value.x * 100)}%</bdi>&nbsp;من المعتاد{me.conditions.value.ok ? '' : ' (لازم أكتر من 200%)'}</>}</span></span>
+        <div className="fx-cs">{!!(me.conditions && me.conditions.value && (me.conditions.value as any).na) ? <span className="fx-c g">- قيمة التداول: مش بتتحسب</span> : <span className={'fx-c ' + (me.conditions.value.ok ? 'y' : 'n')}><span>{me.conditions.value.ok ? '✓' : '✗'}&nbsp;{me.conditions.value.x < 0.5 ? <>التداول أقل من نص المعتاد (<bdi dir="ltr">{Math.round(me.conditions.value.x * 100)}%</bdi> من المعتاد، ولازم أكتر من 200%)</> : <>التداول&nbsp;<bdi dir="ltr">{Math.round(me.conditions.value.x * 100)}%</bdi>&nbsp;من المعتاد{me.conditions.value.ok ? '' : ' (لازم أكتر من 200%)'}</>}</span></span>}
           <span className={'fx-c ' + (me.conditions.close.ok ? 'y' : 'n')}>{me.conditions.close.ok ? '✓' : '✗'} الإقفال في الثلث الأعلى من مدى الجلسة (أقل سعر لأعلى سعر)</span>
           <span className={'fx-c ' + (me.conditions.flow.ok ? 'y' : 'n')}><span>{me.conditions.flow.ok ? '✓' : '✗'}&nbsp;حجم آخر 10 جلسات: <bdi dir="ltr">{me.conditions.flow.share}%</bdi> في جلسات صعود (لازم أكتر من <bdi dir="ltr">60%</bdi>){me.conditions.flow.aboveAvg === null ? '' : <> والسعر {me.conditions.flow.aboveAvg ? 'فوق' : 'تحت'} متوسط آخر 20 جلسة (لازم فوقه)</>}</span></span>
           </div>
