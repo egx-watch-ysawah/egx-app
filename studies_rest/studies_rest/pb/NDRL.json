@@ -1,79 +1,78 @@
 {
- "code": "NDRL",
- "name_ar": "الحفر الوطنية",
- "status": "range",
- "price": 4.69,
- "basis": "app coverage set 8.9/13.7/20.0 (base=median 13.7) on TTM EPS $2.3406, USD statements",
- "review_status": "PASS (market reviewer 03:17)",
- "range": {
-  "low": 20.83,
-  "base": 32.07,
-  "high": 46.81
- },
- "width_pct": 124.7,
- "width_definition": "high/low - 1",
- "price_marker": "below",
- "above_range_flag": false,
- "above_range_pct": null,
- "no_range_reason_ar": null,
- "reference_only": null,
- "headline_ar": "السعر 4.69 دولار تحت أول النطاق التقريبي (20.83 إلى 46.81 دولار) بحوالي 77%.",
- "method_ar": "الطريقة: مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20 مرة، والأساس هو الوسيط 13.7) على ربح السهم 2.3406 دولار لآخر 12 شهر، لأن مفيش شركة مقيدة قريبة من نشاط حفر الآبار.",
- "lines_ar": [
-  "ربح آخر 12 شهر 11.7 مليون دولار: سنة 2025 كلها 9.951 مليون، نشيل 9 شهور 2025 (6.611 مليون) ونضيف 9 شهور 2026 (8.363 مليون، بزيادة 26.5%). القوائم بالدولار.",
-  "ربح السهم 2.3406 دولار على 5 مليون سهم، يعني السعر حوالي 2 مرة الربح السنوي.",
-  "القيمة الدفترية للسهم حوالي 12.6 دولار (حقوق ملكية 3.45 مليار جنيه على 5 مليون سهم)، والسعر حوالي 0.37 منها.",
-  "الشريحة بالدولار وتداولها شبه معدوم (متوسط سهم واحد في اليوم)."
- ],
- "confidence_ar": "ثقة ضعيفة: القوائم منشورة وبالدولار زي السعر، بس مفيش شركات مقارنة حقيقية فاستخدمنا مجموعة التطبيق العامة، والتداول شبه معدوم.",
- "confidence_level": "weak",
- "sources": [
-  {
-   "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
+  "code": "NDRL",
+  "name_ar": "الحفر الوطنية",
+  "status": "range",
+  "price": 4.69,
+  "basis": "app coverage set 8.9/13.7/20.0 (base=median 13.7) on TTM EPS $2.3406, USD statements",
+  "review_status": "PASS (market reviewer 05:54)",
+  "range": {
+    "low": 20.83,
+    "base": 32.07,
+    "high": 46.81
   },
-  {
-   "label": "أرباح 9 شهور 2026 (عرب فاينانس)",
-   "url": "https://www.arabfinance.com/en/news/newdetails/national-drilling-profits-rise-in-9-months-2026",
-   "date": "2026-11-15"
+  "width_pct": 124.7,
+  "width_definition": "high/low - 1",
+  "price_marker": "below",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "reference_only": null,
+  "headline_ar": "السعر 4.69 دولار تحت أول النطاق التقريبي (20.83 إلى 46.81 دولار) بحوالي 77%.",
+  "method_ar": "الطريقة: مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20 مرة، والأساس هو الوسيط 13.7) على ربح السهم 2.3406 دولار لآخر 12 شهر، لأن مفيش شركة مقيدة قريبة من نشاط حفر الآبار.",
+  "lines_ar": [
+    "ربح آخر 12 شهر 11.7 مليون دولار: سنة 2025 كلها 9.951 مليون، نشيل 9 شهور 2025 (6.611 مليون) ونضيف 9 شهور 2026 (8.363 مليون، بزيادة 26.5%). القوائم بالدولار.",
+    "ربح السهم 2.3406 دولار على 5 مليون سهم، يعني السعر 2.0 مرة الربح السنوي.",
+    "القيمة الدفترية للسهم حوالي 12.6 دولار (حقوق ملكية 3.45 مليار جنيه على 5 مليون سهم)، والسعر حوالي 0.37 منها.",
+    "الشريحة بالدولار وتداولها شبه معدوم (متوسط سهم واحد في اليوم)."
+  ],
+  "confidence_ar": "ثقة ضعيفة: القوائم منشورة وبالدولار زي السعر، بس مفيش شركات مقارنة حقيقية فاستخدمنا مجموعة التطبيق العامة، والتداول شبه معدوم.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "أرباح 9 شهور 2026 (عرب فاينانس)",
+      "url": "https://www.arabfinance.com/en/news/newdetails/national-drilling-profits-rise-in-9-months-2026",
+      "date": "2026-11-15"
+    },
+    {
+      "label": "نتائج سنة 2025 (مباشر)",
+      "url": "https://english.mubasher.info/news/4606453/National-Drilling-NDRL-CA-Reports-Year-Ended-31-12-2025-Results/news/",
+      "date": "2026-04-30"
+    },
+    {
+      "label": "ملف الشركة وأرقام 2025 (stockanalysis)",
+      "url": "https://stockanalysis.com/quote/egx/NDRL/",
+      "date": "2026-11-29"
+    }
+  ],
+  "open_caveats": [
+    "عدد الأسهم 5 مليون من مورد البيانات",
+    "ربح الربع في مورد البيانات (236 مليون جنيه) مش متطابق مع القوائم بالدولار، اعتمدنا القوائم"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "eps": {
+    "main": 2.3406,
+    "basis": "TTM USD: FY2025 9.951m - 9M2025 6.611m + 9M2026 8.363m = 11.703m over 5m shares",
+    "shares": 5000000,
+    "shares_status": "from market data",
+    "attributable_status": "USD statements; attributable not separated in source"
   },
-  {
-   "label": "نتائج سنة 2025 (مباشر)",
-   "url": "https://english.mubasher.info/news/4606453/National-Drilling-NDRL-CA-Reports-Year-Ended-31-12-2025-Results/news/",
-   "date": "2026-04-30"
+  "multiples": {
+    "low": 8.9,
+    "base": 13.7,
+    "high": 20.0,
+    "labels": "app reference set (no listed peers); base = median of set"
   },
-  {
-   "label": "ملف الشركة وأرقام 2025 (stockanalysis)",
-   "url": "https://stockanalysis.com/quote/egx/NDRL/",
-   "date": "2026-11-29"
+  "below_range_pct": -77.5,
+  "peer_stats": {
+    "n": 0,
+    "note": "no listed peers in contract drilling; app reference set 8.9/13.7/20.0 used instead",
+    "interpolation": "linear at position p*(n-1) where quartiles apply"
   }
- ],
- "open_caveats": [
-  "عدد الأسهم 5 مليون من مورد البيانات",
-  "ربح الربع في مورد البيانات (236 مليون جنيه) مش متطابق مع القوائم بالدولار، اعتمدنا القوائم",
-  "مجموعة التغطية بتاعتنا حكم مش قاعدة"
- ],
- "tier": 3,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26",
- "eps": {
-  "main": 2.3406,
-  "basis": "TTM USD: FY2025 9.951m - 9M2025 6.611m + 9M2026 8.363m = 11.703m over 5m shares",
-  "shares": 5000000,
-  "shares_status": "from feed",
-  "attributable_status": "USD statements; attributable not separated in source"
- },
- "multiples": {
-  "low": 8.9,
-  "base": 13.7,
-  "high": 20.0,
-  "labels": "app reference set (no listed peers); base = median of set"
- },
- "below_range_pct": -77.5,
- "peer_stats": {
-  "n": 0,
-  "note": "no listed peers in contract drilling; app reference set 8.9/13.7/20.0 used instead",
-  "interpolation": "linear at position p*(n-1) where quartiles apply"
- }
 }
