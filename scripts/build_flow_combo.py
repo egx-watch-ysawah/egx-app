@@ -100,14 +100,21 @@ if __name__=='__main__':
     hist,outdir,session=sys.argv[1:4]
     for p in (os.path.join(os.path.dirname(os.path.abspath(__file__)),'flow_listing_dates.json'),'flow_listing_dates.json'):
         if os.path.exists(p):LISTING.update({k:v for k,v in json.load(open(p)).items() if not k.startswith('_')});break
+    EXCLUDE={'VLMR'}  # USD share line removed from the app (same as build_flow_stats.py); it has no shared bars to append to
     H0=json.load(open(os.path.join(hist,'chunk_0.json')));H=dict(H0)
     for fn in sorted(os.listdir(hist)):
         if fn.startswith('chunk_') and fn!='chunk_0.json':H.update(json.load(open(os.path.join(hist,fn))))
+    ap=os.environ.get('FLOW_APPEND') or ('flow_hist_append.json' if os.path.exists('flow_hist_append.json') else None)
+    if ap and os.path.exists(ap):   # sessions appended from the shared official bars (scripts/flow_hist_append.py); only rows after the seed's last date
+        for sym,rows in json.load(open(ap)).items():
+            if sym in H:
+                last=max(r['date'] for r in H[sym]);H[sym]=list(H[sym])+[r for r in rows if r['date']>last]
     MG=market_gaps(H0);  # market-wide gaps ALWAYS from the chunk_0 union (the 96 stocks), never from extra stocks
     print('market-wide closures:',[(str(a),str(b)) for a,b in MG])
     tmp=os.path.abspath(outdir).rstrip('/')+'.combo_tmp';shutil.rmtree(tmp,ignore_errors=True);os.makedirs(tmp)
     idx={};bad=[]
     for sym,rows in sorted(H.items()):
+        if sym in EXCLUDE:continue
         try:
             o=compute(sym,rows,'full Starta history (flow_hist cache), as given by Starta',MG)
             if o['history']['to']!=session or False:raise ValueError('last bar %s, not %s'%(o['history']['to'],session))
