@@ -64,6 +64,31 @@ def mkplan(df,votes,P,atr,res,sup):
     plan=dict(trail=round(trail,4),tv=round(tv/1e6,1),ext=round(ext,1),sizepct=sizepct,mode=mode,entry=round(entry,4),stop=round(stop,4),target=round(target,4),atr=round(atr,4),atrpct=round(atr/P*100,1),
       entry_pct=round((entry/P-1)*100,1),stop_pct=round((stop/entry-1)*100,1),target_pct=round((target/entry-1)*100,1),res=round(res,4),sup=round(sup,4),ema20=round(ema20,4),strength=strength)
     return plan,fire
+def session_date(now):
+    # Session a TradingView price belongs to, or None when it is not a close: during the session (10:00 to 15:00 on a trading day) the price is intraday.
+    # After 15:00 on a trading day it is today's close; before 10:00 or on a day off it is the last trading day's close.
+    try:hol=set((json.loads((Path(__file__).resolve().parent/'egx_holidays.json').read_text()) or {}).get('dates',[]))
+    except Exception as _e:
+        hol=set();print('WARNING: egx_holidays.json unreadable (%s), session_date assumes no holidays'%type(_e).__name__)
+    def off(d):return d.weekday() in (4,5) or d.isoformat() in hol
+    d=now.date();t=now.time()
+    if not off(d) and datetime.time(10,0)<=t<datetime.time(15,0):return None
+    if off(d) or t<datetime.time(10,0):
+        d-=datetime.timedelta(1)
+        while off(d):d-=datetime.timedelta(1)
+    return d.isoformat()
+def stamp_row(k,row,RS,PORT,DJL,errors):
+    # One date source for the rows this function stamps: the run's session date RS (computed once before the loop, so a run cannot cross 15:00 mid-way).
+    # A row is stamped only when its price is that session's close.
+    if RS is None or row.get('price') is None:return
+    if k in PORT:
+        b=DJL.get(k)
+        # portfolio rows: the data.json bar must be the RS bar and agree with the TradingView price (within 0.5%); otherwise the row stays undated
+        if b and b[0]==RS and abs(b[1]/row['price']-1)<0.005:row['date']=b[0];row['close']=b[1]
+    elif not row.get('ok'):
+        e=errors.get(k,'')
+        # no usable history (short history or a jump): TradingView price only, flagged single-source, no confirmed close. Other errors (429, network) leave the row untouched.
+        if e.startswith('ValueError:short history') or e.startswith('ValueError:jump'):row['single_source']=True;row['date']=RS
 def close_check_applies(bar_date,now):
     # TradingView's price equals the final close only when the market is closed: same day after 15:00, or the next morning before 10:00.
     d=now.date().isoformat();t=now.time()
@@ -84,13 +109,17 @@ def write_atomic(path,text):
     import os
     t=Path(str(path)+'.tmp');t.write_text(text);os.replace(t,path)
 summary=[];errors={};warnings={};FETCHED_AT=datetime.datetime.now(ZoneInfo('Africa/Cairo')).isoformat(timespec='seconds')
+RUN_NOW=datetime.datetime.fromisoformat(FETCHED_AT);RS=session_date(RUN_NOW)   # one clock reading and one session date for the whole run
 # Portfolio rows: record how many sessions data.json holds inside the 3-year window the stock page uses.
 try:
     _dj=json.loads(Path('data.json').read_text())
     # data.json is built by mkdata.py with the same 3-year window the stock page shows, so its historyCount is the page's session count
     if str(_dj['asof'])[:10]<'2000':raise ValueError('bad asof')
     DJ={c:v['historyCount'] for c,v in _dj['stocks'].items() if v.get('historyCount')}
+    # last bar of each portfolio stock (date, close): the portfolio rows are not built from idx/CODE.json, so they get their date and close here
+    DJL={c:(str(v['bars'][-1][0])[:10],float(v['bars'][-1][4])) for c,v in _dj['stocks'].items() if isinstance(v.get('bars'),list) and v['bars']}
 except Exception as _e:
+    DJL={}
     DJ={};print('WARNING: data.json session counts unavailable, portfolio rows get no historyCount:',_e)
 # Sanity log (does not fail the job): after the twin drop EGX30 must have 30 codes.
 if len(e30)!=30:errors['_egx30_count']='expected 30 got %d'%len(e30)
@@ -128,15 +157,18 @@ for k in allc:
             errors[k]=type(e).__name__+':'+str(e)[:60]
     row['historyWindowYears']=3
     if k in PORT and k in DJ:row['historyCount']=DJ[k]
+    stamp_row(k,row,RS,PORT,DJL,errors)
     summary.append(row);time.sleep(0.15)
 if flagged:
     # Starta may still be finalising these closes: ONE pause of 30 s, then re-fetch the flagged symbols together (at most 10).
     time.sleep(30)
     for k,row in flagged[:10]:
-        try:build(k,row,final=True)
+        try:
+            build(k,row,final=True)
+            row.pop('single_source',None);errors.pop(k,None)   # the re-fetch worked: drop the flag and the error from the first pass
         except Exception as e:errors[k]=type(e).__name__+':'+str(e)[:60]
     for k,row in flagged[10:]:warnings[k]='closeMismatch (not re-fetched: more than 10 flagged); TradingView %s'%row['price']
-write_atomic(Path('idx/index.json'),json.dumps(dict(asof=datetime.datetime.now(ZoneInfo('Africa/Cairo')).isoformat(),egx30=e30,egx70=e70,listsEffective='2026-09-01',listsNextReview='2027-03-01',listsVerified='2026-11-28',listsSource='بيان البورصة المصرية للمراجعة الدورية سبتمبر 2026 كما نشرته masrtimes.com/739069 وmubasher.info/news/4659538، ومقارنة مع TradingView. موقع البورصة نفسه مش بيفتح للقراءة الآلية، فالتحقق من البيان المنشور.',rows=summary,errors=errors,warnings=warnings,note70=json.loads(Path('index70.json').read_text())['source']),ensure_ascii=False,separators=(',',':'),allow_nan=False))
+write_atomic(Path('idx/index.json'),json.dumps(dict(asof=RUN_NOW.isoformat(),egx30=e30,egx70=e70,listsEffective='2026-09-01',listsNextReview='2027-03-01',listsVerified='2026-11-28',listsSource='بيان البورصة المصرية للمراجعة الدورية سبتمبر 2026 كما نشرته masrtimes.com/739069 وmubasher.info/news/4659538، ومقارنة مع TradingView. موقع البورصة نفسه مش بيفتح للقراءة الآلية، فالتحقق من البيان المنشور.',rows=summary,errors=errors,warnings=warnings,note70=json.loads(Path('index70.json').read_text())['source']),ensure_ascii=False,separators=(',',':'),allow_nan=False))
 real={c:e for c,e in errors.items() if not c.startswith('_')}
 print(len(summary),'rows',len(real),'errors',real)
 if '_egx30_count' in errors:print('NOTE egx30 count:',errors['_egx30_count'])
