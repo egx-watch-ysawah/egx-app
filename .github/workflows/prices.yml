@@ -16,7 +16,16 @@ jobs:
       - name: Fetch delayed prices (free Starta Markets history API)
         run: |
           python3 - <<'PY'
-          import json, urllib.request, datetime
+          import json, sys, urllib.request, urllib.error, datetime
+          from zoneinfo import ZoneInfo
+          try:
+              st = json.load(open("idx/source_status.json"))
+              age = (datetime.datetime.now(ZoneInfo("Africa/Cairo")) - datetime.datetime.fromisoformat(st["checked_at"])).total_seconds() / 3600
+              if st.get("status") == "blocked" and 0 <= age < 6:
+                  print("Starta blocked (idx/source_status.json, %.1f h ago): no request, prices.json kept" % age)
+                  sys.exit(0)
+          except (OSError, ValueError, KeyError):
+              pass
           syms = ["MASR", "BONY", "HRHO", "UNIP", "PHAR", "ORHD"]
           out = {"source": "https://startamarkets.com/api/v1/egx/history/", "note": "delayed free data, not real-time", "stocks": {}}
           for s in syms:
@@ -28,6 +37,11 @@ jobs:
                   if not ok:
                       continue
                   out["stocks"][s] = {"date": a["date"], "open": a["open"], "high": a["high"], "low": a["low"], "close": a["close"], "volume": a["volume"], "prev_close": b["close"], "chg_pct": round((a["close"] / b["close"] - 1) * 100, 2)}
+              except urllib.error.HTTPError as e:
+                  print("skip", s, e)
+                  if e.code in (429, 403):
+                      print("Starta blocked, no retry, stopping")
+                      break
               except Exception as e:
                   print("skip", s, e)
           if len(out["stocks"]) < 6:
