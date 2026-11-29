@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { arD } from './ui2026/StockStatus';
+import { arD, useSV } from './ui2026/StockStatus';
 
 // Preliminary (unofficial) daily bar from prelim_bars.json. Display only: it never enters rows()/resample(), indicators, flow or ledgers.
 export type PrelimBar = { date: string; o: number; h: number; l: number; c: number; v: number | null; pt?: boolean; ut?: number | null };
@@ -27,10 +27,32 @@ export function pickPrelim(f: PF | null, code: string, lastOfficial: string | nu
   const ut = r.length > 6 && Number.isFinite(Number(r[6])) && Number(r[6]) > 1e9 ? Number(r[6]) : null; // r[6] is the update time (epoch seconds), never volume
   return { date, o, h, l, c, v, pt, ut };
 }
+// One shared store for every screen: one load, one refresh timer, one tick for all subscribers (stock page, portfolio row, list rows, home panel).
+// A failed refresh keeps the last good file; pickPrelim still re-checks today and the build time on every tick.
+const subs = new Set<(n: number) => void>(); let shared: PF | null = null; let ver = 0; let timer: any = null;
+const pull = () => load().then(x => { if (x) shared = x; ver++; subs.forEach(fn => fn(ver)); });
+function usePrelimStore(off: boolean): PF | null {
+  const [, setV] = useState(ver);
+  useEffect(() => {
+    if (off) return; subs.add(setV); setV(ver); pull();
+    if (!timer) timer = setInterval(() => { pull(); }, 120000);
+    return () => { subs.delete(setV); if (!subs.size && timer) { clearInterval(timer); timer = null; } };
+  }, [off]);
+  return off ? null : shared;
+}
 export function usePrelim(code: string, lastOfficial: string | null, status: string | undefined, off: boolean): PrelimBar | null {
-  const [f, setF] = useState<PF | null>(null); const [, tick] = useState(0);
-  useEffect(() => { if (off) return; let on = true; load().then(x => on && setF(x)); const t = setInterval(() => { tick(n => n + 1); load().then(x => on && setF(x)); }, 120000); return () => { on = false; clearInterval(t); }; }, [off]);
-  return off ? null : pickPrelim(f, code, lastOfficial, status);
+  return pickPrelim(usePrelimStore(off), code, lastOfficial, status);
+}
+const pxf = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
+// Compact line for list rows and the home panel: label, date, preliminary close. Same decimals as the row price. No volume, never the row price.
+// Needs the last official date (otherwise hidden), takes the status from the status file (blocked statuses hidden), hides USD-priced codes, and hides itself when it equals the official last close.
+export function PrelimTag({ code, lastOfficial, lastClose }: { code: string; lastOfficial?: string | null; lastClose?: number | null }) {
+  const sv = useSV(); const sr = sv && sv.rows ? sv.rows[code] : null; const usd = !!(sv && sv.cur && sv.cur[code] === 'USD');
+  const ok = typeof lastOfficial === 'string' && /^\d{4}-\d{2}-\d{2}/.test(lastOfficial);
+  const p = usePrelim(code, ok ? String(lastOfficial).slice(0, 10) : null, sr ? sr.status : undefined, !ok || usd);
+  if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.date)) return null;
+  if (typeof lastClose === 'number' && isFinite(lastClose) && pxf(lastClose) === pxf(p.c)) return null;
+  return <small data-prelim-row="1" dir="rtl" style={{ display: 'block', color: '#b4bac4', fontSize: 12, lineHeight: 1.6 }}><span title={PRELIM_TIP} style={{ display: 'inline-block', border: '1px dashed #a5aab2', borderRadius: 8, padding: '0 6px', marginInlineEnd: 6, color: '#e6e9ee' }}>أولية</span>إقفال أولي بتاريخ {p.date.slice(8, 10) + '/' + p.date.slice(5, 7)}: <bdi dir="ltr">{pxf(p.c)}</bdi></small>;
 }
 export const PRELIM_TIP = 'شمعة أولية من TradingView، بتتبدل بإقفال البورصة الرسمي';
 const hm = (ut?: number | null) => (ut ? new Date(ut * 1000).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' }) : '');
