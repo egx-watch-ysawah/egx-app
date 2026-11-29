@@ -1,0 +1,38 @@
+# Price-based signals (شرارة) from the shared price layer. The ONLY workflow that writes signals_live_ledger.json, signals_provisional.json and signals_tab.json.
+# Runs after prelim-bar (so the provisional list sees today's preliminary candle) and after the daily build's index refresh (so official bars confirm the fires).
+# Cron is UTC: 14:00 and 18:00 UTC are 16:00 and 20:00 Cairo in winter, 17:00 and 21:00 in summer; the script checks the Cairo date and 15:20 itself.
+# daily-build listens to this workflow (workflow_run) so the new files are deployed; this workflow does not listen to daily-build, so there is no loop.
+name: signals-gen
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [prelim-bar]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: "0 14,18 * * 0-4"
+permissions:
+  contents: write
+concurrency:
+  group: signals-gen
+  cancel-in-progress: false
+jobs:
+  signals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - name: Build the signals
+        run: python3 scripts/signals_gen.py
+      - name: Commit the signals files when they changed
+        run: |
+          git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
+          for f in signals_live_ledger.json signals_provisional.json signals_tab.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git diff --cached --quiet && exit 0
+          git commit -q -m "signals"
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
+          echo "push failed 3 times"; exit 1
