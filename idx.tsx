@@ -6,7 +6,8 @@ import { LcFlag } from "./ui2026/LcFlag";
 import { ListHead, ListRow, ListNote, ListSpark, useSpark, statusBadge, voteScore } from './ui2026/Lists';
 import React, { useEffect, useState } from 'react';
 import { LivePrice } from './ui2026/LivePrice';
-import { useStarta, URL_INDEX, inSessionNow } from './feed';
+import { URL_INDEX, inSessionNow, marketOpenNow } from './feed';
+import { useLiveStore, overlayRows as overlay } from './livestore';
 import { RefreshBar } from './refresh';
 import { useLivePrices, wildRow, ageMin } from './livepx';
 import { getLc } from './ui2026/HomePanel';
@@ -57,11 +58,6 @@ function useJson(p: string) {
   useEffect(() => { let on = true; getJson(p).then(x => { if (x && Array.isArray(x.rows)) x.rows.forEach((r: any) => { r.name = arName(r.code, r.name); }); else { const mm = /idx\/([A-Z0-9]+)\.json$/.exec(p); if (x && mm) x.name = arName(mm[1], x.name); } on && setD(x); }).catch(() => { delete cache[p]; on && setE(true); }); return () => { on = false; }; }, [p]);
   return [d, e] as const;
 }
-const overlay = (d: any, f: any) => {
-  if (!d || !Array.isArray(d.rows) || !f) return d;
-  const rows = d.rows.map((r: any) => { const s = f.rows[r.code]; return s && !s.stale ? { ...r, price: s.price, chg: s.chg, vol: s.vol, val: s.price * s.vol } : r; });
-  return { ...d, rows, asof: f.at };
-};
 const L = ({ children }: { children: React.ReactNode }) => <bdi dir="ltr">{children}</bdi>;
 const fmt = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
 const pc = (v: number) => (v > 0 ? '+' : '') + v.toFixed(2) + '%';
@@ -183,10 +179,10 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const nty = useNty();
   const sv = useSV();
   const [d0, err] = useJson('idx/index.json');
-  const sf = useStarta(); const lpf = useLivePrices();
+  const st = useLiveStore(); const lpf = useLivePrices();
   const U = useUni();
   const UNL = useUN();
-  const d = React.useMemo(() => overlay(d0, sf), [d0, sf]);
+  const d = React.useMemo(() => overlay(d0, st), [d0, st.feed, st.file]);
   const [sort, setSort] = useState<'val' | 'up' | 'down'>('val');
   const [q, setQ] = useState('');
   const spk = useSpark();
@@ -195,27 +191,31 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   if (!d) return <div className="eg-pad"><h2 className="eg-h">{title}</h2><p className="eg-note">بحمّل القايمة...</p></div>;
   const nq = normQ(q);
   const rows = d.rows.filter((r: any) => !(r.code === 'VLMR') && (nq ? (normQ(r.code) + ' ' + normQ(r.name)).includes(nq) : (r.lists.includes(which)))).slice();
-  rows.sort((a: any, b: any) => sort === 'val' ? (b.val || 0) - (a.val || 0) : sort === 'up' ? (wildRow(lpf, b.code, b.chg) ? -99 : b.chg ?? -99) - (wildRow(lpf, a.code, a.chg) ? -99 : a.chg ?? -99) : (wildRow(lpf, a.code, a.chg) ? 99 : a.chg ?? 99) - (wildRow(lpf, b.code, b.chg) ? 99 : b.chg ?? 99));
+  // In session with live rows: live rows first in every sort; non-live and rejected rows last (they have no change today).
+  const lk = (r: any) => (r.over || wildRow(lpf, r.code, r.chg) ? 0 : r.live === false ? 0 : 1);
+  rows.sort((a: any, b: any) => (d.nLive ? lk(b) - lk(a) : 0) || (sort === 'val' ? (b.val || 0) - (a.val || 0) : sort === 'up' ? ((b.over || wildRow(lpf, b.code, b.chg)) ? -99 : b.chg ?? -99) - ((a.over || wildRow(lpf, a.code, a.chg)) ? -99 : a.chg ?? -99) : ((a.over || wildRow(lpf, a.code, a.chg)) ? 99 : a.chg ?? 99) - ((b.over || wildRow(lpf, b.code, b.chg)) ? 99 : b.chg ?? 99)));
+  const nShown = rows.filter((r: any) => r.live && !(r.over || wildRow(lpf, r.code, r.chg))).length;
   const chip = (id: 'val' | 'up' | 'down', n: string) => <button type="button" className={'eg-chip' + (sort === id ? ' on' : '')} onClick={() => setSort(id)}>{n}</button>;
   return <div className="eg-pad ix">
     <h2 className="eg-h">{title} <span className="ix-n">{nq ? '· نتايج البحث (' + rows.length + ')' : U && U.ok ? (which === 'egx30' ? '(' + U.n30 + ' سهم)' : '(' + U.n70 + ' من 70)') : ''}</span></h2>
     <UniSub u={U} />
     {which === 'egx30' ? <Ix30 sess={((d.rows || []).find((r: any) => r.date) || {}).date} /> : <Ix70 sess={((d.rows || []).find((r: any) => r.date) || {}).date} />}
-    <RefreshBar />
+    <RefreshBar none={inSessionNow() && !nShown} at={nShown ? d.asof : undefined} src={nShown ? d.src : undefined} />
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث عن سهم" autoComplete="off" /></label>
     <ListNote line="الحالة وصف للسعر من المتوسطات، مش توصية." date={String(rows.reduce((m: string, r: any) => (r.date && r.date > m ? r.date : m), '') || '').slice(5).split('-').reverse().join('/')}>
-      <p>الأسعار: {stampNote(d.asof)}. التغيّر يومي. الحالة وصف للسعر من متوسط 200 و50 جلسة، مش توصية.{which === 'egx70' ? ' ' + d.note70 : ''}</p>
+      <p>الأسعار: {stampNote(d.asof, d.src === 'tv' ? 30 : 20)}. التغيّر يومي. الحالة وصف للسعر من متوسط 200 و50 جلسة، مش توصية.{which === 'egx70' ? ' ' + d.note70 : ''}</p>
       <p>الدايرة = عدد الفحوص الفنية الإيجابية من 5 (اتجاه طويل، متوسط، ماكد، RSI، حجم). الخط = إقفال آخر 30 جلسة.</p>
     </ListNote>
     <div className="eg-chips">{chip('val', 'الأعلى تداولًا')}{chip('up', 'الأكثر ارتفاعًا')}{chip('down', 'الأكثر هبوطًا')}</div>
     <p className="eg-note ix-lg"><b>الحجم:</b> عدد الأسهم اللي اتداولت. <b>القيمة:</b> فلوس التداول بالمليون جنيه.</p>
     <p className="chp-x">{xHome.value} {xList.score}</p>
+    {inSessionNow() && rows.length > 0 ? (() => { const wl = (r: any) => !!(r.over || wildRow(lpf, r.code, r.chg)); const n = rows.filter((r: any) => r.live && !wl(r)).length; const o = rows.filter(wl).length; const c = rows.length - n - o; const dt = String(rows.reduce((m: string, r: any) => (!r.live && r.date && r.date > m ? r.date : m), '') || '').slice(5).split('-').reverse().join('/'); return n === 0 ? <p className="eg-note" style={{ margin: '4px 0' }}>مفيش أسعار لحظية دلوقتي، والأسعار {d.nLive ? 'لآخر جلسة من غير نسبة' : 'والنسب لآخر جلسة'}{o > 0 ? '، و' + o + ' سهم مفيش سعر ليهم' : ''}.</p> : n < rows.length ? <p className="eg-note" style={{ margin: '4px 0' }}>{n} من {rows.length} سهم عليهم {marketOpenNow() ? 'سعر لحظي' : 'آخر لقطة سعر'}{c > 0 ? '، و' + c + ' سهم بسعر إقفال' + (dt ? ' ' + dt : '') + ' من غير نسبة' : ''}{o > 0 ? '، و' + o + ' سهم مفيش سعر ليهم' : ''}.</p> : null; })() : null}
     <ListHead mid="آخر 30 جلسة" />
     {nq && rows.length === 0 && <p className="eg-note">مفيش سهم بالاسم ده في EGX 30 أو EGX 70.</p>}
     {rows.map((r: any) => {
       const to = r.full ? '/' + r.code.toLowerCase() : '/s/' + r.code;
       const vl = <><span className="ls-c1"><bdi dir="ltr">{r.vol != null && !(nty && nty[r.code]) ? shortN(r.vol) : '-'}</bdi> <bdi>سهم</bdi></span><span className="ls-c2">{r.val != null && !(nty && nty[r.code]) && !(cmap && cmap[r.code] === 'USD') ? <><bdi dir="ltr">{Math.round(r.val / 1e6).toLocaleString('en-US')}</bdi> <bdi>مليون جنيه</bdi></> : null}</span></>;
-      return <ListRow key={r.code} to={to} off={!(r.ok || r.full) && !(UNL && UNL.cards.includes(String(r.code).toUpperCase()))} name={r.name} code={r.code} flag={<LcFlag code={r.code} small />} tag={nq ? (r.lists.includes('egx30') ? 'EGX 30' : r.lists.includes('egx70') ? 'EGX 70' : '') : undefined} badge={statusBadge(r)} score={voteScore(r)} spark={<ListSpark c={spk && spk[r.code] ? spk[r.code].c : undefined} />} price={nty && nty[r.code] || wildRow(lpf, r.code, r.chg) ? undefined : r.price != null ? unitPx(sv, r.code, fmt(r.price)) : undefined} chg={nty && nty[r.code] || cmap && cmap[r.code] === 'USD' || wildRow(lpf, r.code, r.chg) ? null : r.chg} na={nty && nty[r.code] ? 'مقيد مؤقتًا ولسه ماتداولش' : cmap && cmap[r.code] === 'USD' ? 'مش معروض بالجنيه' : wildRow(lpf, r.code, r.chg) ? 'حركة اليوم أكبر من حد التداول، فمش بنعرض السعر ولا النسبة' : undefined} volLine={vl} />;
+      return <ListRow key={r.code} to={to} off={!(r.ok || r.full) && !(UNL && UNL.cards.includes(String(r.code).toUpperCase()))} name={r.name} code={r.code} flag={<LcFlag code={r.code} small />} tag={nq ? (r.lists.includes('egx30') ? 'EGX 30' : r.lists.includes('egx70') ? 'EGX 70' : '') : undefined} badge={statusBadge(r)} score={voteScore(r)} spark={<ListSpark c={spk && spk[r.code] ? spk[r.code].c : undefined} />} price={nty && nty[r.code] || (r.over || wildRow(lpf, r.code, r.chg)) ? undefined : r.price != null ? unitPx(sv, r.code, fmt(r.price)) : undefined} chg={nty && nty[r.code] || cmap && cmap[r.code] === 'USD' || (r.over || wildRow(lpf, r.code, r.chg)) ? null : r.chg} na={nty && nty[r.code] ? 'مقيد مؤقتًا ولسه ماتداولش' : cmap && cmap[r.code] === 'USD' ? 'مش معروض بالجنيه' : (r.over || wildRow(lpf, r.code, r.chg)) ? 'حركة اليوم أكبر من حد التداول، فمش بنعرض السعر ولا النسبة' : undefined} volLine={vl} />;
     })}
     <p className="eg-note">آخر تحديث للقايمة: <L>{(() => { try { const t = new Date(d.asof); return t.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + t.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return String(d.asof).slice(0, 10); } })()}</L> · الأسهم اللي فيها تاريخ ناقص بتظهر بالسعر بس.</p>
   </div>;
@@ -283,8 +283,8 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const [fundR] = useJson('fundamentals_rest.json');
   const study = useStudy(code);
   const [ix0] = useJson('idx/index.json');
-  const sf = useStarta();
-  const ix = React.useMemo(() => overlay(ix0, sf), [ix0, sf]);
+  const st = useLiveStore();
+  const ix = React.useMemo(() => overlay(ix0, st), [ix0, st.feed, st.file]);
   const reviewed = isReviewed(code);
   const v7NR = isV7(code) && !reviewed && !NEW(code);
   const fairNew = useFairNew(code);
