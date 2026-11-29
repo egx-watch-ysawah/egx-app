@@ -1,74 +1,164 @@
 {
  "code": "COSG",
  "name_ar": "القاهرة للزيوت والصابون",
- "tier": 2,
- "confidence_ar": "ثقة منخفضة جدا: P/B بس، 6 شركات من قطاع أوسع مش نفس النشاط، القيمة الدفترية للسهم من قوائم مراجعة بتاريخ 30 سبتمبر 2026، سوق 26 نوفمبر.",
- "basis": "P/B only",
- "as_of": "2026-11-26",
+ "status": "range",
  "price": 1.34,
- "price_date": "2026-11-26",
- "own_bvps": 0.7,
- "own_bvps_source": "reviewed statements",
- "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
- "own_pb_at_price": 1.91,
- "peer_level": "sector",
- "peer_group_feed_label": "Consumer Non-Durables",
- "n_peers": 6,
- "peers": [
+ "basis": "P/B, BVPS 0.7026 (438.4m parent equity / 624.0m shares), reference set = 8 listed loss-makers (one 9-company universe, this stock excluded), q1 3.188 / median 3.795 / q3 6.576",
+ "review_status": "PASS (market reviewer 03:17)",
+ "range": {
+  "low": 2.24,
+  "base": 2.67,
+  "high": 4.62
+ },
+ "width_pct": 106.2,
+ "width_definition": "high/low - 1",
+ "price_marker": "below",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "below_range_pct": -40.2,
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "headline_ar": "السعر 1.34 تحت النطاق التقريبي (2.24 إلى 4.62) بحوالي 40.2%.",
+ "method_ar": "الطريقة: القيمة الدفترية للسهم 0.7026 جنيه مرة مضاعف من 3.188 لـ 6.576. المضاعف من مجموعة مرجعية برّه الشركة: كل الشركات الخسرانة المقيدة اللي مضاعف دفاترها سليم (9 شركات، واستبعدنا القاهرة للزيوت نفسها فبقوا 8)، والربع الأول 3.19 مرة والوسيط 3.8 مرة والربع الأعلى 6.58 مرة. مفيش خصم ولا مدى مختار بإيدينا.",
+ "lines_ar": [
+  "القاهرة للزيوت والصابون بتصنع زيوت الطعام والصابون وعلف الحيوان. خسرت 17.946 مليون جنيه في 9 شهور 2026، وكانت خسرانة 60.428 مليون في نفس الفترة من 2025.",
+  "المبيعات زادت 17.9% لـ694.7 مليون جنيه، وتكلفة التمويل نزلت من 52.3 لـ40.4 مليون.",
+  "حقوق الملكية 438.4 مليون جنيه على 624 مليون سهم، يعني 0.7026 جنيه للسهم. منها 337.6 مليون فائض إعادة تقييم: من غير الفائض القيمة الدفترية 0.16 جنيه.",
+  "الشركات اللي قارنّا بيها (القيمة الدفترية، 26 نوفمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.67، الدلتا للسكر (SUGR) 2.61، DAPH 3.38، الفنار للمقاولات العمومية والإنشاءات (FNAR) 3.5، ركاز القابضة المالية (RKAZ) 4.09، العربية للاستثمارات القابضة (AIH) 5.97، المنصورة للدواجن (MPCO) 8.39، سبأ الدولية للأدوية والصناعات الكيماوية (SIPC) 11.01.",
+  "النطاق 2.24 لـ 4.62، والسعر 1.34 يعني حوالي 1.91 مرة القيمة الدفترية، وتحت النطاق بفرق كبير.",
+  "عرض النطاق 106.2% من أوله لآخره."
+ ],
+ "confidence_ar": "ثقة ضعيفة جدا: الشركة خسرانة، والمجموعة المرجعية كلها شركات خسرانة في قطاعات مختلفة مش زيوت وصابون، والسعر تحت النطاق بفرق كبير.",
+ "confidence_level": "very_weak_to_weak",
+ "sources": [
   {
-   "code": "EDFM",
-   "name_ar": null,
-   "pb": 3.5769779481933686,
-   "price": 354.4
+   "label": "قوائم 30 سبتمبر 2026 (منفصلة، فحص محدود، 17 نوفمبر 2026)",
+   "url": "https://foudalens.com/disclosures/COSG.CA/financial_statement/2026-11-17_298096_1.pdf",
+   "date": "2026-11-17"
   },
   {
-   "code": "JUFO",
-   "name_ar": "جهينة",
-   "pb": 3.655187269447212,
-   "price": 21.72
+   "label": "الخسارة نقصت لـ 17.95 مليون في 9 شهور (ad-hoc-news، تأكيد تاني للإشارة)",
+   "url": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/cairo-oils-und-soap-stock-nine-month-loss-narrows-to-egp-17-95m/70544908",
+   "date": "2026-11-22"
   },
   {
-   "code": "OLFI",
-   "name_ar": null,
-   "pb": 5.178015000676281,
-   "price": 20.29
-  },
-  {
-   "code": "EFID",
-   "name_ar": "ايديتا",
-   "pb": 6.41145272080381,
-   "price": 21.3
-  },
-  {
-   "code": "EAST",
-   "name_ar": "ايسترن كومباني",
-   "pb": 6.832822371442402,
-   "price": 33.03
-  },
-  {
-   "code": "INFI",
-   "name_ar": null,
-   "pb": 10.619702806824437,
-   "price": 144.72
+   "label": "أسعار ومضاعفات شركات المقارنة (TradingView scan، 26 نوفمبر 2026)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
   }
  ],
- "multiples": {
-  "low": 4.036,
-  "median": 5.795,
-  "high": 6.727,
-  "min": 3.5769779481933686,
-  "max": 10.619702806824437
- },
- "range": {
-  "low": 2.825,
-  "base": 4.056,
-  "high": 4.709
- },
- "price_marker": "below_all",
- "review_flags": [
-  "feed drift: peer P/B changed vs 12:21 file: EDFM"
+ "open_caveats": [
+  "المجموعة المرجعية كلها شركات خسرانة مش زيوت وصابون",
+  "السعر تحت النطاق بفرق كبير",
+  "فائض إعادة التقييم 337.6 مليون بيكبر القيمة الدفترية"
  ],
- "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; book value as stated",
- "status": "range",
- "app_batch": "B3"
+ "tier": 2,
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26",
+ "eps": {
+  "main": null,
+  "basis": "مفيش ربح: خسارة 17.946 مليون في 9 شهور 2026",
+  "shares": 624000000,
+  "shares_status": "624 مليون سهم من القوائم (رأس مال 312 مليون بقيمة 0.5 جنيه)",
+  "attributable_status": "منفصلة، مفيش حقوق أقلية"
+ },
+ "multiples": {
+  "low": 3.188,
+  "base": 3.795,
+  "high": 6.576,
+  "median": 3.8,
+  "q3": 6.58,
+  "q1": 3.19,
+  "labels": "مجموعة مرجعية برّه الشركة: 8 شركات خسرانة في البورصة، والربع الأول 3.19 والوسيط 3.8 والربع الأعلى 6.58 مرة"
+ },
+ "peers": [
+  {
+   "code": "GDWA",
+   "name_ar": "جدوى للتنمية الصناعية",
+   "pe": null,
+   "pb": 0.667,
+   "value": 0.667,
+   "price": 0.505,
+   "date": "2026-11-26",
+   "source": "سعر 26 نوفمبر 2026، والقيمة الدفترية 0.7574 من قوائم 30 سبتمبر 2026"
+  },
+  {
+   "code": "SUGR",
+   "name_ar": "الدلتا للسكر",
+   "pe": null,
+   "pb": 2.613,
+   "value": 2.613,
+   "price": 49.63,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
+  },
+  {
+   "code": "DAPH",
+   "name_ar": null,
+   "pe": null,
+   "pb": 3.38,
+   "value": 3.38,
+   "price": 81.1,
+   "date": "2026-11-26",
+   "source": "سعر 26 نوفمبر 2026، والقيمة الدفترية 24.0 من قوائم 30 سبتمبر 2026 (جدول QA؛ فرق 24.0 مقابل 27.59 لسه مفتوح)"
+  },
+  {
+   "code": "FNAR",
+   "name_ar": "الفنار للمقاولات العمومية والإنشاءات",
+   "pe": null,
+   "pb": 3.5,
+   "value": 3.5,
+   "price": 9.64,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
+  },
+  {
+   "code": "RKAZ",
+   "name_ar": "ركاز القابضة المالية",
+   "pe": null,
+   "pb": 4.09,
+   "value": 4.09,
+   "price": 3.91,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
+  },
+  {
+   "code": "AIH",
+   "name_ar": "العربية للاستثمارات القابضة",
+   "pe": null,
+   "pb": 5.97,
+   "value": 5.97,
+   "price": 0.781,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
+  },
+  {
+   "code": "MPCO",
+   "name_ar": "المنصورة للدواجن",
+   "pe": null,
+   "pb": 8.394,
+   "value": 8.394,
+   "price": 1.87,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
+  },
+  {
+   "code": "SIPC",
+   "name_ar": "سبأ الدولية للأدوية والصناعات الكيماوية",
+   "pe": null,
+   "pb": 11.008,
+   "value": 11.008,
+   "price": 4.71,
+   "date": "2026-11-26",
+   "source": "feed (TradingView scan)"
+  }
+ ],
+ "peer_stats": {
+  "n": 8,
+  "median": 3.8,
+  "q3": 6.58,
+  "q1": 3.19,
+  "quartile_method": "interpolated (index = p*(n-1))",
+  "note": "المجموعة المرجعية واحدة لكل الكروت: 9 شركات خسرانة مقيدة مضاعف دفاترها سليم (من 0.667 لـ11.008 مرة، شيلنا اللي فوق 15 مرة)، وكل كارت بيستبعد شركته، فالقاهرة للزيوت عندها 8 شركات. مفيش 4 شركات خسرانة في قطاع الزيوت والصابون."
+ }
 }
