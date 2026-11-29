@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "launched_at": "2026-11-26",
+ "updated_at": "2026-11-26T14:45:00+02:00",
+ "rules": {
+  "entry": "one entry per stock per signal event, first fire only (edge): breakout60 = first close above the highest close of the prior 60 sessions after a close still below it; volspike = first day volume >= 3x the 20-day average on an up day after a non-spike day; rsi30 = RSI14 crossing below 30 (direction down, falling-knife label)",
+  "locked_combo": "breakout60 + volspike same day + avg daily traded value >= 1m EGP over 20 sessions",
+  "outcome": "checked at each close for up to 20 sessions after fire: worked = +5% from fire close touched before -5% (for rsi30: -5% before +5%); failed = the other side first, or no 5% move in 20 sessions; pending = window still open",
+  "counters": "discovered = distinct STOCKS with at least one ledger entry since launch (not backtest); worked/failed = resolved entries; pending = entries still inside the 20-session window"
+ },
+ "counters": {
+  "discovered_stocks": 2,
+  "worked": 0,
+  "failed": 0,
+  "pending": 3
+ },
+ "entries": [
+  {
+   "id": "HRHO-2026-11-26-breakout60",
+   "code": "HRHO",
+   "name_ar": "مجموعة إي إف جي القابضة",
+   "signal": "breakout60",
+   "signal_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "direction": "up",
+   "fired_at": "2026-11-26",
+   "fire_type": "close_confirmed",
+   "price": 26.98,
+   "level": 26.79,
+   "vol_ratio": 5.89,
+   "locked_combo": true,
+   "status": "pending",
+   "sessions_elapsed": 0,
+   "target_up": 28.33,
+   "target_down": 25.63,
+   "resolved_at": null,
+   "resolved_price": null
+  },
+  {
+   "id": "HRHO-2026-11-26-volspike",
+   "code": "HRHO",
+   "name_ar": "مجموعة إي إف جي القابضة",
+   "signal": "volspike",
+   "signal_ar": "حجم تداول 5.9 مرة المتوسط في يوم صاعد",
+   "direction": "up",
+   "fired_at": "2026-11-26",
+   "fire_type": "close_confirmed",
+   "price": 26.98,
+   "level": null,
+   "vol_ratio": 5.89,
+   "locked_combo": true,
+   "status": "pending",
+   "sessions_elapsed": 0,
+   "target_up": 28.33,
+   "target_down": 25.63,
+   "resolved_at": null,
+   "resolved_price": null
+  },
+  {
+   "id": "LCSW-2026-11-26-breakout60",
+   "code": "LCSW",
+   "name_ar": "ليسيكو مصر",
+   "signal": "breakout60",
+   "signal_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "direction": "up",
+   "fired_at": "2026-11-26",
+   "fire_type": "close_confirmed",
+   "price": 43.34,
+   "level": 41.91,
+   "vol_ratio": 2.89,
+   "locked_combo": false,
+   "locked_combo_note": "vol 2.89x < 3x, so it is a plain breakout, not the locked combo",
+   "status": "pending",
+   "sessions_elapsed": 0,
+   "target_up": 45.51,
+   "target_down": 41.17,
+   "resolved_at": null,
+   "resolved_price": null
+  }
+ ]
+}
