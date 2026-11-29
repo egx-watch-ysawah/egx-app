@@ -181,7 +181,7 @@ export function StockChart({rows,n,t,plan,closeOnly=false,tfName='يومية',ra
  },[rows,n,t.sma,t.vol,t.rsi,t.macd,t.plan,t.bb,kind,plan]);
  if(!rows.length)return <p role="status">مفيش شموع متاحة للفترة دي.</p>;
  if(failed&&closeOnly)return <p role="status">الرسم مش ظاهر مؤقتًا؛ أرقام الإقفال متاحة في المحفظة.</p>;
- if(failed)return <><p role="status">الرسم التفاعلي مش متاح هنا. عرض بديل بنفس البيانات.</p><LegacyStockChart rows={rows} n={n} t={t} plan={plan}/></>;
+ if(failed)return <><p role="status">الرسم التفاعلي مش بيظهر هنا. عرض بديل بنفس البيانات.</p><LegacyStockChart rows={rows} n={n} t={t} plan={plan}/></>;
  const r=picked??rows[rows.length-1];
  const lastD=closeDate||rows[rows.length-1][0];
  const title=(kind==='candle'?'شمعة '+tfName:'خط إقفال '+tfName.replace('ية','ي'))+(rangeLabel?'، '+(rangeLabel==='المتاح كله'?'كل المتاح':'آخر '+rangeLabel):'')+'، لحد إقفال '+arDate(lastD);
