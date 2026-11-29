@@ -1,26 +1,27 @@
 {
  "code": "KORA",
  "name_ar": "قرة لمشروعات الطاقة والاستثمار",
- "status": "no_range",
+ "status": "range",
  "price": 1.88,
- "basis": "none (no reliable range)",
- "review_status": "PASS v3 (KORA, no-range card)",
- "range": null,
- "width_pct": null,
+ "basis": "peer P/E (4 peers, wide spread), TTM EPS 0.108 on 4,275m post-increase shares",
+ "review_status": "PASS v5 (market reviewer 02:42)",
+ "range": {
+  "low": 1.33,
+  "base": 1.75,
+  "high": 2.17
+ },
+ "width_pct": 63.0,
  "width_definition": "high/low - 1",
- "price_marker": null,
+ "price_marker": "inside",
  "above_range_flag": false,
  "above_range_pct": null,
- "no_range_reason_ar": "مفيش نطاق لسهم قرة. شركات المقارنة قليلة ومتباعدة: المكررات من 5.9 لـ 35 مرة، فمفيش رقم موثوق نبني عليه نطاق.",
- "reference_only": {
-  "eps_ttm": 0.1076,
-  "pe": 17.5,
-  "line_ar": "للمرجع بس: ربح السهم لآخر 12 شهر 0.108 بعد أسهم الزيادة، والسعر 1.88 يعادل حوالي 17.5 مرة."
- },
- "pending_action": {
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "pending_rights_issue": {
   "type": "capital_increase_rights_issue",
   "ex_date": null,
   "show_until": null,
+  "hide_range_from_ex_date": false,
   "note_ar": "زيادة رأس المال اتغطت بالكامل 22 نوفمبر 2026 وقيد الأسهم الجديدة لسه معلنش؛ الحسابات على 4.275 مليار سهم بعد الزيادة"
  },
  "eps": {
@@ -41,7 +42,7 @@
    "name": "جيزة للمقاولات (مصر)",
    "pe": 9.52,
    "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
+   "source": "feed (TradingView scan); مصدر تاني: stockanalysis.com 7.51"
   },
   {
    "name": "السويدي اليكتريك (مصر): بنية طاقة",
@@ -58,22 +59,21 @@
  ],
  "peer_stats": {
   "n": 4,
-  "median": null,
-  "q3": null,
-  "note": "مكررات متباعدة من 5.9 لـ 35 مرة على 4 شركات (الصعيد أرباحها منخفضة في آخر 12 شهر، وجيزة مصدراها مختلفان) — مقارنة أبعد، فلا نطاق."
+  "median": 12.37,
+  "q3": 20.165,
+  "note": "مكررات متباعدة من 5.9 لـ 35 مرة على 4 شركات (الصعيد أرباحها منخفضة في آخر 12 شهر، وجيزة مصدراها مختلفان) — النطاق واسع واسترشادي."
  },
- "headline_ar": "مفيش نطاق لسهم قرة. آخر سعر 1.88.",
- "method_ar": "الطريقة: مفيش. شركات المقارنة قليلة ومتباعدة فمكرراتها مش مقياس.",
+ "headline_ar": "السعر 1.88 جوه النطاق التقريبي الواسع (1.33 إلى 2.17).",
+ "method_ar": "الطريقة: مكرر الربحية من 12.4 لـ 20.2 مرة (من الوسيط لحد الربع الأعلى لـ 4 شركات، وده حكم مش قاعدة) على ربح السهم 0.108 لآخر 12 شهر بعد أسهم الزيادة.",
  "lines_ar": [
-  "للمرجع بس: ربح السهم لآخر 12 شهر 0.108 بعد أسهم الزيادة، والسعر 1.88 يعادل حوالي 17.5 مرة.",
-  "مكررات الشركات الشبيهة متباعدة جدًا: أوراسكوم 5.9 مرة، جيزة للمقاولات 9.5 مرة، السويدي 15.2 مرة، والصعيد للمقاولات حوالي 35 مرة على أرباح منخفضة في آخر 12 شهر.",
+  "المقارنة بـ 4 شركات مقاولات وطاقة مصرية، ومكرراتهم متباعدة جدًا (أوراسكوم 5.9 مرة، جيزة للمقاولات 9.5 ومصدر تاني 7.5، السويدي 15.2، والصعيد للمقاولات حوالي 35 على أرباح منخفضة في آخر 12 شهر)، فالنطاق واسع واسترشادي.",
   "زيادة رأس المال من 450 لـ 855 مليون (2.025 مليار سهم بـ 20.5 قرش للسهم) اتغطت بالكامل في 22 نوفمبر 2026، وقيد الأسهم الجديدة لسه معلنش لحد 28 نوفمبر. الحسابات على 4.275 مليار سهم بعد الزيادة.",
   "الـ 415 مليون اللي اتجمعت في الاكتتاب مش داخلة في أرباح آخر 12 شهر، فربحية السهم بعد الزيادة اتخفضت حسابيًا.",
   "أرباح آخر 12 شهر حوالي 460 مليون: 554 مليون في 2025 حسب بيانات الطرح، و272.4 مليون في أول 9 شهور 2026 (تراجع 26%). الربح المعدل للتسع شهور 320 مليون (بارتفاع 25.5%) بعد تحييد فروق العملة والمخصصات، حسب الشركة.",
   "الأعمال المتعاقد عليها ولم تنفذ 16.8 مليار (سبتمبر 2026)، والعقود الجديدة 7.6 مليار في 9 شهور."
  ],
- "confidence_ar": "ثقة صفر على النطاق (بدون نطاق).",
- "confidence_level": "none",
+ "confidence_ar": "ثقة ضعيفة جدا: 4 شركات مقارنة مكرراتهم من 5.9 لـ 35 مرة، وأرباح 2025 من بيانات الطرح مش من القوائم المدققة مباشرة، وعرض النطاق 63%.",
+ "confidence_level": "weak",
  "sources": [
   {
    "label": "9M 2026 standalone FS disclosure: 272,440,378 vs 366,439,087, limited review attached (numbstr)",
@@ -128,7 +128,7 @@
  ],
  "open_caveats": [
   "FY2025 profit 554m is company-stated (one outlet printed 540m); audited FS not read",
-  "Basis mix: FY2025 probably consolidated vs standalone stubs; consolidated TTM ~476m (+3.5%)",
+  "Basis mix: FY2025 غير مؤكد إذا كان مجمعًا vs standalone stubs; consolidated TTM ~476m (+3.5%)",
   "Auditor name not verified",
   "Consolidated 9M 2026 not published as of 28 Nov 2026; standalone used",
   "New-share listing unconfirmed; card on post-increase shares (fully subscribed, ex-rights)",
@@ -136,5 +136,11 @@
  ],
  "tier": 3,
  "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+ "price_date": "2026-11-26",
+ "multiples": {
+  "low": 12.4,
+  "base": 16.3,
+  "high": 20.2,
+  "labels": "median (12.37) to Q3 (20.165) of 4 peers, standard percentile position 0.75 x (n-1); Q1 not used, range is median to Q3; median to Q3 is a judgment; no discount on either end; peer multiples span 5.9 to 35 so the range is deliberately wide"
+ }
 }
