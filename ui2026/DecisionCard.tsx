@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useStatus } from './StockStatus';
+import { useStatus, useCur } from './StockStatus';
 import { useLiveQ } from './LivePrice';
 import { isLiveCode } from '../livepx';
 
@@ -69,7 +69,8 @@ const NOR = (st: string, ms: string) => (st === 'non_egp' ? 'النطاق بال
 // numbers with a percent sign stay left-to-right inside Arabic text
 const T = (t: any) => String(t == null ? '' : t).split(/(\d[\d.,]*%)/).map((x, i) => (i % 2 ? <bdi key={i} dir="ltr">{x}</bdi> : x));
 // the six individually studied stocks (file carries its own Arabic lines); the card only lays them out
-function Final6({ d, price, pdt, prev, style, head, foot }: { d: any; price: number | null; pdt: string; prev?: number; style: any; head: any; foot: any }) {
+function Final6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, src }: { d: any; price: number | null; pdt: string; prev?: number; style: any; head: any; foot: any; stl?: string; stlTr?: boolean; nt?: boolean; src?: string }) {
+  const cw = useCur(String(d.code || '')).word || 'جنيه';
   const lq = useLiveQ(isLiveCode(String(d.code || '')) ? String(d.code) : ''); const liveOn = !!lq && !lq.stale && !lq.over; // live block above: this card speaks of the close, so 'السعر' never carries two numbers
   const rg = d.range && typeof d.range.low === 'number' && typeof d.range.high === 'number' ? d.range : null;
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
@@ -86,16 +87,17 @@ function Final6({ d, price, pdt, prev, style, head, foot }: { d: any; price: num
   const show = !!rg && !hid;
   const pos = show && price != null ? (price > rg.high ? 'فوق' : price < rg.low ? 'تحت' : 'جوه') : '';
   // band-edge / flat cards: the card's own headline and band_edge_ar speak; the page never computes its own above/below box for them
-  const edgeTxt = typeof d.band_edge_ar === 'string' ? d.band_edge_ar.trim() : '';
+  const edgeTxt = !stl && typeof d.band_edge_ar === 'string' ? d.band_edge_ar.trim() : '';
   const gapOut = show && price != null ? (price > rg.high ? price - rg.high : price < rg.low ? rg.low - price : 0) : 0;
   const nearIn = show && gapOut > 0 && d.price_marker === 'inside' && gapOut < 0.2 * (rg.high - rg.low);
   const flatBand = !!rg && rg.low === rg.high;
   const cardSays = show && !!String(d.headline_ar || '').trim() && (!!edgeTxt || nearIn || flatBand);
-  const pm = price != null && show ? (cardSays ? Math.min(rg.high, Math.max(rg.low, price)) : price) : price;
+  const pm = stl ? null : price != null && show ? (cardSays ? Math.min(rg.high, Math.max(rg.low, price)) : price) : price;
   const lo = show ? Math.min(rg.low, pm != null ? pm : rg.low) * 0.94 : 0, hi = show ? Math.max(rg.high, pm != null ? pm : rg.high) * 1.04 : 1;
   const X = (v: number) => (hi > lo ? ((v - lo) / (hi - lo)) * 100 : 50);
   const tag = String(d.confidence_ar || '').split(':')[0] || 'ثقة منخفضة';
   const head1 = exHide ? 'النطاق القديم اتشال من تاريخ استحقاق ' + (rights && pb === rights ? 'زيادة رأس المال' : corp && pb === corp ? 'تغيير عدد الأسهم' : 'الأسهم المجانية') + '، بنحدّث الأرقام.' : dropPct != null ? 'السعر نزل حوالي ' + dropPct + '% في جلسة واحدة، فبنخفي النطاق القديم لحد ما نحدّث الأرقام.'
+    : stl ? (stlTr ? 'آخر تداول كان يوم ' + dateAr(stl) : 'آخر إقفال عندنا كان ' + dateAr(stl).split(' ').slice(1).join(' ')) + ' فمش بنقارن.'
     : same || price == null || cardSays ? String(d.headline_ar || '')
     : !rg ? 'مفيش نطاق لسهم ' + String(d.name_ar || '') + '.'
     : null;
@@ -111,15 +113,15 @@ function Final6({ d, price, pdt, prev, style, head, foot }: { d: any; price: num
   const rs = d.second_line && d.second_line.range ? d.second_line : null;
   const pending = pb ? <div className="dc-v" data-tag={rights && pb === rights ? 'pending_rights_issue' : corp && pb === corp ? 'pending_corporate_action' : 'pending_bonus_shares'}>{T(pb.pre_bonus_line_ar)}{rights && pb === rights || corp && pb === corp ? null : <span>أسهم مجانية معلنة وتاريخها لسه ماتأكدش.</span>}</div> : null;
   return <section className="dc" aria-label="ملخص القرار">{style}{head}
-    <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg ? 'نطاق تقريبي' : 'نقطة مسجلة بس'}</span><span className="dc-pbt w">{tag}</span></div>
+    <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg ? 'نطاق تقريبي' : 'مفيش نطاق'}</span><span className="dc-pbt w">{tag}</span></div>
     <p className="dc-ft" style={{ marginTop: 8 }}>{T(d.method_ar)}</p>{show && mlab && mlab.show_high_label === true && mlab.low_label ? <p className="dc-ft">الحد الأدنى: {T(mlab.low_label)}</p> : null}{show && mlab && mlab.show_high_label === true && mlab.high_label ? <p className="dc-ft">الحد الأعلى: {T(mlab.high_label)}</p> : null}
-    {price != null && pdt ? <div className="dc-px"><N v={price} /><small>جنيه، إقفال {dateAr(pdt)}</small></div> : null}
-    {show ? <div className="dc-rg">نطاق تقريبي: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b> جنيه.</div> : null}
+    {price != null && pdt ? <div className="dc-px"><N v={price} /><small>{cw}{nt ? '، آخر إقفال عندنا ' + dateAr(pdt).split(' ').slice(1).join(' ') + (src ? ' حسب ' + src : '') + '، وتاريخ آخر تداول مش معروف' : '، إقفال ' + dateAr(pdt)}</small></div> : null}
+    {show ? <div className="dc-rg">نطاق تقريبي: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b> {cw}.</div> : null}
     {show && rg.low !== rg.high ? <><div className="dc-bar" role="img" aria-label="السعر مقابل النطاق">
       <div className="dc-ov" style={{ left: X(rg.low) + '%', width: Math.max(1, X(rg.high) - X(rg.low)) + '%' }} />
       {pm != null && price != null && <><div className="dc-pt" style={{ left: X(pm) + '%' }} /><div className="dc-pl" style={{ left: Math.min(88, Math.max(12, X(pm))) + '%' }}><bdi dir="ltr">{f2(price)}</bdi></div></>}
     </div>
-    <div className="dc-ax"><span>{f2(lo)}</span><span>{f2(hi)}</span></div></> : null}
+    <div className="dc-ax" style={{ position: 'relative', height: 20, display: 'block' }}>{X(rg.high) - X(rg.low) < 24 ? <span style={{ position: 'absolute', left: Math.min(90, Math.max(10, (X(rg.low) + X(rg.high)) / 2)) + '%', transform: 'translateX(-50%)' }}>{f2(rg.low)} إلى {f2(rg.high)}</span> : <><span style={{ position: 'absolute', left: Math.min(94, Math.max(6, X(rg.low))) + '%', transform: 'translateX(-50%)' }}>{f2(rg.low)}</span><span style={{ position: 'absolute', left: Math.min(94, Math.max(6, X(rg.high))) + '%', transform: 'translateX(-50%)' }}>{f2(rg.high)}</span></>}</div></> : null}
     {head1 != null ? <div className="dc-v">{T(liveOn ? String(head1).replace(/^السعر /, 'الإقفال ') : head1)}</div> : <div className="dc-v">{liveOn ? 'الإقفال' : 'السعر'} {pos} النطاق التقريبي ({f2(rg.low)} إلى {f2(rg.high)}).<span>ده وصف للأرقام الحالية، مش حكم.</span></div>}
     {cardSays && edgeTxt ? <div className="dc-v" data-tag="band_edge">{T(edgeTxt)}</div> : null}
     {!same && price != null && typeof d.price === 'number' ? <p className="dc-ft">الأرقام والسطور تحت محسوبة على سعر {f2(d.price)} يوم {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}.</p> : null}
@@ -128,11 +130,11 @@ function Final6({ d, price, pdt, prev, style, head, foot }: { d: any; price: num
     {ofr ? <div className="dc-v" data-tag="offer_band_reference">{T(ofr.line_ar)}</div> : null}
     {!hid && rs ? <div className="dc-v">{T(rs.label_ar)}: من <N v={rs.range.low} /> لـ <N v={rs.range.high} /> جنيه.</div> : null}
     <ol>
-      {lines.filter((t: string) => !(rs && t === rs.line_ar)).map((t: string, i: number) => <li key={'l' + i}>{T(liveOn ? t.replace(/^السعر /, 'الإقفال ') : t)}</li>)}
+      {lines.filter((t: string) => !(rs && t === rs.line_ar)).map((t: string, i: number) => <li key={'l' + i}>{T((liveOn ? t.replace(/^السعر /, 'الإقفال ') : t) + (stl && t.indexOf('مرة') >= 0 && d.price != null && new RegExp('(^|[^0-9.])' + String(d.price).replace(/\./g, '\\.') + '(?![0-9])').test(t) ? ' (سعر ' + dateAr(price != null && Math.abs(price - d.price) < 0.005 ? stl : String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ') + ')' : ''))}</li>)}
       <li>{T(d.confidence_ar)}</li>
     </ol>
     {Array.isArray(d.peers) && d.peers.length > 0 && <details className="dc-det"><summary>الشركات المقارنة ({d.peers.length})</summary><ul>{d.peers.filter((p: any) => p && p.name && typeof p.pe === 'number').map((p: any, i: number) => <li key={i}>{p.name}: مكرر الربحية <N v={p.pe} /> مرة{(() => { const dd = p.date ? dateAr(String(p.date)).split(' ').slice(1).join(' ') : ''; return dd ? ' (' + dd + ')' : ''; })()}{p.used_in_range === false ? '، مستبعدة من النطاق' : ''}{p.weak_comparable === true ? '، مقارنة ضعيفة' : ''}</li>)}</ul></details>}
-    {price != null ? <p className="dc-ft">أرقام الإقفال بتاريخ {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}.</p> : <p className="dc-ft">لسه مفيش سعر تداول للسهم ده، فمفيش علامة سعر على النطاق ولا نسبة.</p>}
+    {price != null && stl && !show ? null : price != null && stl ? <p className="dc-ft">النطاق محسوب على أرقام {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}، والسعر اللي فوق من {dateAr(stl).split(' ').slice(1).join(' ')}.</p> : price != null ? <p className="dc-ft">أرقام الإقفال بتاريخ {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}.</p> : <p className="dc-ft">لسه مفيش سعر تداول للسهم ده، فمفيش علامة سعر على النطاق ولا نسبة.</p>}
     {foot}
   </section>;
 }
@@ -142,18 +144,24 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
   const d = d0 && typeof d0.price === 'string' && d0.price.trim() !== '' && isFinite(Number(d0.price)) ? { ...d0, price: Number(d0.price) } : d0;
   const stx = useStatus(code);
   // status stocks: price is the last real close with its own date (none for stocks that never traded)
-  const sp = stx && !['not_trading_yet', 'temporary_listing_sme'].includes(stx.status) && typeof stx.last_close === 'number' && stx.last_close > 0 && stx.last_traded ? stx : null;
+  const sp = stx && stx.status !== 'not_trading_yet' && typeof stx.last_close === 'number' && stx.last_close > 0 && (stx.last_close_as_of || stx.last_traded) ? stx : null;
+  const spd = sp ? String(sp.last_close_as_of || sp.last_traded) : '';
   useEffect(() => { let on = true; setD(undefined); pload(code).then(j => on && setD(j)); return () => { on = false; }; }, [code, rt]);
   const style = <style>{CSS + PBCSS}</style>; const foot0 = <p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>;
   const sess = '2026-11-26';
   const ddiff = (a: string, b: string) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
-  const stale = !!sp && ['halted', 'dormant', 'thin'].includes(stx.status) && ddiff(String(sp.last_traded), sess) > 14;
+  const stale = !!sp && ['halted', 'dormant', 'thin'].includes(stx.status) && ddiff(spd, sess) > 14;
   const date = dt ? String(dt).slice(0, 10) : '';
   if (d === undefined) return <section className="dc" aria-label="ملخص القرار">{style}{<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>}<p className="dc-ft">بيتحمّل النطاق...</p></section>;
   if (d === FAILED) return <section className="dc" aria-label="ملخص القرار">{style}{<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>}<div className="dc-v">مقدرتش أحمّل النطاق دلوقتي. ده مش معناه إن مفيش نطاق للسهم.</div><button type="button" className="eg-chip" style={{ minHeight: 44, marginTop: 8 }} onClick={() => setRt(x => x + 1)}>جرب تاني</button>{foot0}</section>;
   if (d && d.headline_ar && Array.isArray(d.lines_ar) && (typeof d.price === 'number' || d.price === null)) {
     const live = typeof close === 'number' && close > 0 && date;
-    return <Final6 d={d} price={live ? close! : d.price} pdt={live ? date : String(d.price_date || d.as_of || '')} prev={prev} style={style} head={<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>} foot={<p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>} />;
+    // no confirmed trading (status file): never the par or feed price; only the dated last confirmed close when the status file has one
+    const blk0 = !!stx && ['not_trading_yet', 'no_trades_in_data', 'temporary_listing_sme', 'halted'].includes(stx.status);
+    const fst = sp && (blk0 || ['dormant', 'thin'].includes(stx.status)) && ddiff(spd, sess) > 14 ? spd : '';
+    const blk = blk0 || !!fst;
+    const bpx = blk ? (sp ? sp.last_close : null) : live ? close! : d.price; const bdt = blk ? (sp ? spd : '') : live ? date : String(d.price_date || d.as_of || '');
+    return <Final6 d={d} price={bpx} pdt={bdt} prev={blk ? undefined : prev} stl={fst} stlTr={!!(sp && sp.last_traded)} nt={!!(blk && sp && !sp.last_traded)} src={stx && typeof stx.status_ar === 'string' && stx.status_ar.indexOf('African Markets') >= 0 && sp && !sp.last_traded ? 'African Markets' : ''} style={style} head={<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>} foot={<p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>} />;
   }
   const method = d && d.method ? String(d.method) : 'pb_peers';
   const hist = method === 'price_history_52w', usd = !!d && (d.currency === 'USD' || method === 'usd_pb_peers');
@@ -163,7 +171,7 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
   const fpx = !stx && !usd && !(typeof close === 'number' && close > 0) && d && typeof d.price === 'number' && d.price > 0 ? d.price : null;
   const eff = date || (fpx != null ? String(d.price_date || d.as_of || '') : '');
   const price = sp ? sp.last_close : stx ? null : fpx != null ? fpx : usd ? (d && typeof d.price === 'number' ? d.price : null) : (typeof close === 'number' && close > 0 ? close : null);
-  const pdt = sp ? String(sp.last_traded) : usd ? String(d && d.as_of || '') : eff;
+  const pdt = sp ? spd : usd ? String(d && d.as_of || '') : eff;
   const head = <div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>;
   const foot = <p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>;
   const placeholder = (!stx || stx.status === 'no_trades_in_data') && !!d && d.method === 'none' && (Array.isArray(d.review_flags) ? d.review_flags : []).some((f: any) => /52-week low = high = last price/.test(String(f)));
@@ -178,7 +186,8 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
   }
   const mm = d.multiples || {};
   const tag = String(d.confidence_ar || '').split(':')[0] || 'ثقة منخفضة';
-  const weak = d.tier === 3 || /ضعيفة/.test(tag);
+  const lvl = String(d.confidence_level || ''), noConf = lvl === 'none';
+  const weak = d.tier === 3 || /ضعيفة/.test(tag) || lvl === 'very_weak' || noConf;
   const same = price != null && !!pdt && (!!sp || usd || (d.price_date || d.as_of) === eff || (hist && String(d.as_of) === eff));
   const flat = rg.low === rg.high;
   const W52 = sinceFirst || (stx && stx.status === 'new_listing') ? 'من أول تداول' : 'في آخر 52 أسبوع';
@@ -222,8 +231,8 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
     </div>
     <div className="dc-ax"><span>{f2(lo)}</span><span>{f2(hi)}</span></div></>}
     {hist ? <div className="dc-v">{same && !flat ? 'السعر ' + pos + (W52 === 'من أول تداول' ? ' مدى سعر من أول تداول.' : ' مدى آخر 52 أسبوع.') : (W52 === 'من أول تداول' ? 'ده مدى سعر من أول تداول.' : 'ده مدى سعر آخر 52 أسبوع.')}<span>ده مدى سعر حصل فعلا، مش تقدير للسعر العادل ولا حكم.</span></div>
-      : stale ? <div className="dc-v">آخر تداول كان يوم {dateAr(String(sp.last_traded))}، فمش بنقارن السعر القديم بالنطاق.<span>النطاق ده من أرقام 2026، والسعر مش من نفس الفترة.</span></div>
-      : weak ? <div className="dc-v">ثقة ضعيفة جدا، فمش بنعرض نطاق سعر.<span>الأرقام تحت للاطلاع بس، ومنقارنش بيها السعر ولا بنقول حكم.</span></div>
+      : stale ? <div className="dc-v">آخر تداول كان يوم {dateAr(spd)}، فمش بنقارن السعر القديم بالنطاق.<span>النطاق ده من أرقام 2026، والسعر مش من نفس الفترة.</span></div>
+      : weak ? <div className="dc-v">{noConf ? 'مفيش ثقة كفاية' : 'ثقة ضعيفة جدا'}، فمش بنعرض نطاق سعر.<span>الأرقام تحت للاطلاع بس، ومنقارنش بيها السعر ولا بنقول حكم.</span></div>
       : far ? <div className="dc-v">السعر بعيد جدا عن نطاق المقارنة، فمش بنعرض النطاق.<span>الأرقام تحت للاطلاع بس، ومفيش حكم.</span></div>
       : hiPb ? <div className="dc-v">السعر بيساوي <N v={d.own_pb_at_price} /> مرة القيمة الدفترية للسهم، ودي نسبة عالية جدا، فمش بنعرض نطاق.<span>الشركة ما وضحتش سبب النسبة دي، ومفيش حكم.</span></div>
       : same ? <div className="dc-v">السعر {pos} النطاق ده.<span>ده وصف للأرقام الحالية، مش حكم.</span></div>
