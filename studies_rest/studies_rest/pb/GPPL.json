@@ -1,25 +1,128 @@
 {
- "code": "GPPL",
- "name_ar": null,
- "app_batch": "B4",
- "as_of": "2026-11-26",
- "review_flags": [
-  "range is in USD, no currency conversion",
-  "USD line, no reliable USD peer group"
- ],
- "source": "TradingView scanner (free), pulled 28 Nov 2026, 26 Nov bar",
- "currency": "USD",
- "price": 1.4,
- "method": "price_history_52w",
- "confidence": "low",
- "confidence_ar": "ثقة منخفضة: السهم متسعّر بالدولار ومفيش شركات مسعّرة بالدولار من نفس النشاط تتقارن بيها بشكل موثوق. ده أدنى وأعلى سعر في آخر 52 أسبوع بس، مش تقدير للسعر العادل.",
- "rung": 6,
- "method_ar": "مدى سعر تاريخي بس، مش تقدير للسعر العادل",
- "range": {
-  "low": 1.33,
-  "base": null,
-  "high": 1.42
- },
- "range_source": "TradingView scanner price_52_week_low/high, pulled 28 Nov 2026",
- "price_marker": "inside"
+  "code": "GPPL",
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "status": "range",
+  "tier": 3,
+  "review_status": "PASS (market reviewer 03:17)",
+  "name_ar": "جولدن بيراميدز بلازا",
+  "price": 1.4,
+  "currency": "USD",
+  "basis": "الربع الأدنى والوسط والربع الأعلى لمكرر ربحية 8 شركات عقارية مصرية (8.7 / 10.1 / 13.8 مرة)، وده حكم مش قاعدة على ربح سهم 0.0833 (معدل سنوي: ربح 9 شهور 36.06 مليون دولار في 4 على 3 = 48.08 مليون دولار على 577.59 مليون سهم. قوائم مستقلة بالدولار حتى 30 سبتمبر 2026). المقارنون شركات تطوير عقاري وجولدن بيراميدز مش شركة تطوير فالمقارنة تقريبية، وربحنا معدل سنوي من 9 شهور بينما مكررات المقارنين على آخر 12 شهر",
+  "range": {
+    "low": 0.73,
+    "base": 0.84,
+    "high": 1.15
+  },
+  "width_pct": 57.5,
+  "width_definition": "high/low - 1",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 21.7,
+  "below_range_pct": null,
+  "eps": {
+    "main": 0.0833,
+    "basis": "معدل سنوي: ربح 9 شهور 36.06 مليون دولار في 4 على 3 = 48.08 مليون دولار على 577.59 مليون سهم. قوائم مستقلة بالدولار حتى 30 سبتمبر 2026",
+    "shares": 577590000,
+    "shares_status": "من صفحة الشركة في الشرق بلومبرغ"
+  },
+  "multiples": {
+    "low": 8.725,
+    "base": 10.05,
+    "high": 13.775,
+    "labels": "الربع الأدنى والوسط والربع الأعلى لمكرر ربحية 8 شركات عقارية مصرية (8.7 / 10.1 / 13.8 مرة)، وده حكم مش قاعدة"
+  },
+  "peers": [
+    {
+      "name": "سوديك (مصر)",
+      "pe": 7.6,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "مدينة مصر (مصر)",
+      "pe": 4.4,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "زهراء المعادي (مصر)",
+      "pe": 9.1,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "بايونيرز العقارية (مصر)",
+      "pe": 9.7,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "أراب للتطوير القابضة (مصر): مكرر مرتفع ومقارنته ضعيفة",
+      "pe": 27.4,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "العبور للاستثمار العقاري (مصر)",
+      "pe": 10.4,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "رواد السياحة (مصر)",
+      "pe": 17.3,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "يوتوبيا (مصر)",
+      "pe": 12.6,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    }
+  ],
+  "headline_ar": "بالدولار الأمريكي: السعر 1.4 فوق النطاق التقريبي (0.73 إلى 1.15) بحوالي 21.7%.",
+  "lines_ar": [
+    "الربح زاد 78.9% في 9 شهور لـ 36.06 مليون دولار (قوائم مستقلة).",
+    "حقوق المساهمين 721 مليون دولار، يعني القيمة الدفترية للسهم حوالي 1.25 دولار والسعر أعلى منها بحوالي 12%.",
+    "القوائم منفصلة مش مجمعة."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: القوائم مستقلة فقط، والمقارنة بشركات تطوير عقاري مش فنادق، والربح بالدولار بيتحرك مع سعر الصرف.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "أرباح 9 شهور (أموال الغد)",
+      "url": "https://amwalalghad.com/2026/11/15/%D8%A3%D8%B1%D8%A8%D8%A7%D8%AD-%D8%AC%D9%88%D9%84%D8%AF%D9%86-%D8%A8%D9%8A%D8%B1%D8%A7%D9%85%D9%8A%D8%AF%D8%B2-%D8%A8%D9%84%D8%A7%D8%B2%D8%A7-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D9%84%D8%A9-%D8%AA/",
+      "date": "2026-11-15"
+    },
+    {
+      "label": "حقوق المساهمين والأصول (AskBorsa من إفصاح الشركة)",
+      "url": "https://askborsa.com/en/company/GPPL/q3-2026",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "عدد الأسهم (الشرق بلومبرغ)",
+      "url": "https://asharqbusiness.com/stocks/security/GPPL:EC/",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "السعر (مسح TradingView المجاني)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "قوائم مستقلة فقط",
+    "شركات المقارنة مطورين عقاريين مش فنادق"
+  ],
+  "peer_stats": {
+    "quartile_method": "interpolated",
+    "n": 8,
+    "q1": 8.72,
+    "median": 10.05,
+    "q3": 13.78,
+    "basis": "price/earnings",
+    "set": "developers feed 26 Nov"
+  }
 }
