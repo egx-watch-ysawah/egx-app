@@ -43,7 +43,7 @@
     "low": 0.91,
     "base": 1.18,
     "high": 1.545,
-    "labels": "P/B x (canonical bank table v3, interpolated quartiles)"
+    "labels": "P/B x (canonical bank table, interpolated quartiles)"
   },
   "peers": [
     {
@@ -102,7 +102,7 @@
     "median": 1.18,
     "q3": 1.545,
     "interpolation": "linear at position p*(n-1)",
-    "note": "canonical bank P/B table v3; CANA 1.27, EXPA 0.90, FAIT 0.68 from cards (EXPA/FAIT share counts unconfirmed/inferred); HDBK 2.05 aggregated unconfirmed; NBKE not in table"
+    "note": "canonical bank P/B table; CANA 1.27, EXPA 0.90, FAIT 0.68 from cards (EXPA/FAIT share counts unconfirmed/inferred); HDBK 2.05 aggregated unconfirmed; NBKE not in table"
   },
   "open_caveats": [
     "عدد الأسهم المتوسط المرجح وراء ربح السهم المطبوع (حوالي 1.13 مليار) استنتاج مش متأكد منه",
