@@ -2,6 +2,7 @@ import React from 'react';
 import { Sparkline, dirOf } from './Sparkline';
 import { xHold } from './Explain';
 import { usePrelim } from '../prelim';
+import { useTvClose, pxTv } from '../tvclose';
 import { useStatus } from './StockStatus';
 
 const fin = (x: any): x is number => typeof x === 'number' && isFinite(x);
@@ -15,8 +16,10 @@ const dm = (d: string) => d.slice(8, 10) + '/' + d.slice(5, 7);
 function PrelimLine({ code, s, base }: { code: string; s: any; base?: string }) {
   const st = useStatus(code); const bars: any[] = Array.isArray(s && s.bars) ? s.bars : [];
   const p = usePrelim(code, bars.length ? String(bars[bars.length - 1][0]) : null, st ? st.status : undefined, !s || !!s.nohist);
+  const tv = useTvClose(code, s && s.officialDate ? String(s.officialDate) : bars.length ? String(bars[bars.length - 1][0]) : null, !s || !!s.nohist);
+  if (tv) return <span className="hm-x" dir="rtl" data-tv-close="1" style={{ display: 'block', margin: '4px 0' }}>إقفال {dm(tv.session_date)}: <bdi dir="ltr">{pxTv(tv.close)}</bdi> من TradingView.{base ? ' التغيير اليومي والتكلفة محسوبين على ' + base + '. وباقي الأرقام (تغيير 5 و20 جلسة وRSI ومتوسط 200 يوم) على إقفال TradingView ده.' : ''}</span>;
   if (!p || typeof p.date !== 'string' || !/^\d{4}-\d{2}-\d{2}/.test(p.date)) return null;
-  return <span className="hm-x" dir="rtl" data-prelim="1" style={{ display: 'block', margin: '4px 0' }}><span style={{ display: 'inline-block', border: '1px dashed #a5aab2', borderRadius: 8, padding: '0 8px', marginInlineEnd: 6, color: '#e6e9ee' }}>أولية</span>{p.pt ? 'نقطة أولية' : 'شمعة أولية'} بتاريخ {dm(p.date)}: إقفال أولي <bdi dir="ltr">{p.c}</bdi>، بيتبدل بإقفال البورصة الرسمي.{base ? ' التغير اليومي والتكلفة محسوبين على ' + base + '. وباقي الأرقام (تغير 5 و20 جلسة وRSI ومتوسط 200 يوم) على إقفالات البورصة الرسمية، مش على الإقفال الأولي.' : ''}</span>;
+  return <span className="hm-x" dir="rtl" data-prelim="1" style={{ display: 'block', margin: '4px 0' }}><span style={{ display: 'inline-block', border: '1px dashed #a5aab2', borderRadius: 8, padding: '0 8px', marginInlineEnd: 6, color: '#e6e9ee' }}>أولية</span>{p.pt ? 'نقطة أولية' : 'شمعة أولية'} بتاريخ {dm(p.date)}: إقفال أولي <bdi dir="ltr">{p.c}</bdi>. لسه ما وصلش إقفال {dm(p.date)} من TradingView.{base ? ' التغير اليومي والتكلفة محسوبين على ' + base + '. وباقي الأرقام (تغير 5 و20 جلسة وRSI ومتوسط 200 يوم) على إقفالات البورصة الرسمية، مش على الإقفال الأولي.' : ''}</span>;
 }
 export function HoldingMini({ s, code, base }: { s: any; code?: string; base?: string }) {
   const bars: any[] = Array.isArray(s && s.bars) ? s.bars : [];
