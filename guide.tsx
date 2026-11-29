@@ -1,5 +1,6 @@
 import { dmy } from './ui2026/RangeCard';
-import { tdP } from './feed';
+import { tdP, inSessionNow } from './feed';
+import { useLiveQ, useClosedQ } from './ui2026/LivePrice';
 import { SummaryTab } from './ui2026/SummaryTab';
 import { FinancialTab } from './ui2026/FinancialTab';
 import React, { useEffect, useState } from 'react';
@@ -471,9 +472,9 @@ function DecSum({ s, k }: { s: any; k: string }) {
   const d = pvDec(k);
   let rng = '';
   if (SIX.includes(k)) rng = '';
-  else if (k === 'BONY') rng = 'السعر ' + f(s.close) + ' مقابل قيمة دفترية 6.51 / 7.20 / 7.89 (تقديري).';
+  else if (k === 'BONY') rng = 'السعر (' + (s.pxl || 'إقفال ' + s.date) + ') ' + f(s.close) + ' مقابل قيمة دفترية 6.51 / 7.20 / 7.89 (تقديري).';
   else if (FV[k] && FV[k].nocmp) rng = 'نطاق الدراسة بالدولار، والسعر على الصفحة دي بالجنيه، فمفيش مقارنة.';
-  else { const m = FV[k]; if (m) { const e = (m.profit / m.shares) * (4 / 3); rng = 'السعر ' + f(s.close) + ' مقابل نطاق الدراسة (محافظ / متوسط / متفائل) ' + f(e * (m.mult || [6.67, 10, 17.36])[0]) + ' / ' + f(e * (m.mult || [6.67, 10, 17.36])[1]) + ' / ' + f(e * (m.mult || [6.67, 10, 17.36])[2]) + '.'; } }
+  else { const m = FV[k]; if (m) { const e = (m.profit / m.shares) * (4 / 3); rng = 'السعر (' + (s.pxl || 'إقفال ' + s.date) + ') ' + f(s.close) + ' مقابل نطاق الدراسة (محافظ / متوسط / متفائل) ' + f(e * (m.mult || [6.67, 10, 17.36])[0]) + ' / ' + f(e * (m.mult || [6.67, 10, 17.36])[1]) + ' / ' + f(e * (m.mult || [6.67, 10, 17.36])[2]) + '.'; } }
   return <section className="dec-sum" aria-label="ملخص القراءة">
     <div className="dec-row"><b>اللي بيحركه</b><span>{d.up[0]}{d.down[0] ? ' · ' + d.down[0] : ''}</span></div>
     <div className="dec-row"><b>اللي يغير القراءة</b><span>{d.flip}</span></div>
@@ -513,6 +514,10 @@ export function StockGuide({ s, k, r, light, fin: finNode, fair: fairNode, chart
   React.useEffect(() => { const g = s.nohist ? 'f' : 't'; setGuide(g, true); return () => setGuide(g, false); }, [k]);
   const [pmS, setPmS] = useState<any>(null);
   useEffect(() => { let on = true; if (NEW(k)) loadPilotM(k).then(x => on && setPmS(x)); return () => { on = false; }; }, [k]);
+  const q0 = useLiveQ(k), qc = useClosedQ(k); const lq = inSessionNow() ? q0 : qc; const lv = lq && !lq.stale && !lq.over && lq.at ? lq : null; // one price layer: live in session, the closed-market snapshot after, else the shipped close (named by date)
+  const stamp = (iso: string) => { const x = new Date(iso); return x.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + x.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); };
+  const dmx = /^\d{4}-(\d{2})-(\d{2})/.exec(String(s.date || ''));
+  const sx = lv ? { ...s, close: lv.price, pxl: (lv.snap ? 'لقطة ' : 'سعر ') + stamp(lv.at) } : { ...s, pxl: 'إقفال ' + (dmx ? dmx[2] + '/' + dmx[1] : String(s.date || '')) }; // display-only copy: indicators and votes stay on the shipped bars
   const tech = s.nohist ? [] : techItems(s);
   const fin = light ? [] : (NEW(k) && pageOf(k) && pageOf(k).fin_items_ar) ? pageOf(k).fin_items_ar : k === 'BONY' ? BONY_ITEMS : finItems(r, k);
   const items = tab === 'f' ? fin : tech;
@@ -526,7 +531,7 @@ export function StockGuide({ s, k, r, light, fin: finNode, fair: fairNode, chart
     <style>{CSS}</style>
     <div className="gd-tabs">{!s.nohist && tb('t', 'الفني')}{tb('f', 'المالي')}{tb('v', 'تجميع ومقارنة')}{!light && !nop && tb('d', 'الخلاصة')}</div>
     {tab === 't' || (s.nohist && tab === 'f') ? topCard : null}
-    {!nop && tab === 't' && <TrendVerdict s={s} />}{!light && !held && tab === 'd' && !(NEW(k) && pmS && pmS.dec_ar) && <DecSum s={s} k={k} />}
+    {!nop && tab === 't' && <TrendVerdict s={s} />}{!light && !held && tab === 'd' && !(NEW(k) && pmS && pmS.dec_ar) && <DecSum s={sx} k={k} />}
     {tab === 't' && !nop ? chart : null}
     <div className="gd-body">
       {tab === 'v' ? <FairInline code={k} now={s && typeof s.close === 'number' ? s.close : undefined} nowDate={s && typeof s.date === 'string' ? s.date : undefined} /> : HELD.includes(k) && tab !== 't' ? (unNote || <p className="gd-sum">{HELD_MSG}</p>) : nop && tab === 't' ? <p className="gd-sum">القراءة الفنية مش معروضة للسهم ده.<small>بيانات الشارت للسهم ده لسه ماتراجعتش، فمستويات السعر والمؤشرات مش معروضة. سعر الإقفال ونطاق البطاقة فوق من نفس السعر (إقفال 26 نوفمبر).</small></p> : fairNew && tab === 'v' ? null : light && tab === 'f' ? finNode : light && tab === 'v' ? fairNode : !light && tab === 'v' && WIDE.includes(k) && fairNode ? fairNode : tab === 'd' ? (NEW(k) && pmS && pmS.dec_ar ? <SummaryTab s={s} k={k} p={pmS} cov={((COV[k] && COV[k].rows) || []).map((r: string[]) => ({ src: r[0], txt: r[1] + (covOpinion(r) && r[1].indexOf('مش رأي التطبيق') < 0 ? '. دي آراء الجهات دي مش رأي التطبيق ومش توصية' : ''), when: (covOld(r[2]) ? 'قديمة (أكتر من 90 يوم): ' : '') + r[2] }))} legacy={<DecisionCard s={s} k={k} />} /> : <DecisionCard s={s} k={k} />) : tab === 'v' ? (SIX.includes(k) ? <WideFair k={k} fallback={<SourcedFair k={k} />} /> : fairCard(s, k, r)) : <>
