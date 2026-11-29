@@ -20,11 +20,11 @@ function CondCounts({ combos }: { combos: any }) {
   return <div className="fc-cc"><div className="fc-cch">كام مرة كان كل شرط متحقق في تاريخ السهم نفسه:</div>{['A', 'B', 'C'].map(x => {
     const ks = Object.keys(combos || {}).filter(q => q.includes(x)); const ok = ks.length > 0 && ks.every(q => nn(combos[q] && combos[q].rawDays) && nn(combos[q] && combos[q].n));
     const d = ok ? ks.reduce((a, q) => a + combos[q].rawDays, 0) : 0; const n = ok ? ks.reduce((a, q) => a + combos[q].n, 0) : 0;
-    return <div key={x} className="fc-ccr"><b>{NAMES[x]}</b>{ok ? <span>اتحقق {dayW(d)}، على {timeW(n)} منفصلة</span> : <span className="fc-na">غير متوفر: العدد مش موجود في ملف السهم.</span>}</div>;
+    return <div key={x} className="fc-ccr"><b>{NAMES[x]}</b>{ok ? <span>اتحقق {dayW(d)}، على {timeW(n)} منفصلة</span> : <span className="fc-na">لسه مش موجود: العدد مش موجود في ملف السهم.</span>}</div>;
   })}</div>;
 }
 function Row({ h, x, base }: { h: number; x: any; base: any }) {
-  if (!x || !nn(x.n) || x.n === 0 || !nn(x.up)) return <div className="fcb"><b>بعد {L(h)} {h <= 10 ? 'جلسات' : 'جلسة'}</b><div className="fc-na">غير متوفر: مفيش حالة مدتها خلصت.</div></div>;
+  if (!x || !nn(x.n) || x.n === 0 || !nn(x.up)) return <div className="fcb"><b>بعد {L(h)} {h <= 10 ? 'جلسات' : 'جلسة'}</b><div className="fc-na">لسه مش موجود: مفيش حالة مدتها خلصت.</div></div>;
   const big = x.n >= 30; const u = x.n === 1 ? 'مرة' : x.n === 2 ? 'مرتين' : x.n <= 10 ? 'مرات' : 'مرة';
   return <div className="fcb"><b>بعد {L(h)} {h <= 10 ? 'جلسات' : 'جلسة'}</b>
     <div className="fc-l">زاد {L(x.up)} من {x.n === 2 ? 'مرتين' : <>{L(x.n)} {u}</>}{nn(x.mean) ? <>، ومتوسط التغير <b className={x.mean >= 0 ? 'up' : 'dn'}>{L(pc(x.mean))}</b></> : null}{big && nn(x.win) ? <> ({L(x.win + '%')} زادوا)</> : null}</div>
@@ -42,12 +42,12 @@ export function FlowCombo({ k }: { k: string }) {
 function FlowComboBody({ k }: { k: string }) {
   const c = useCombo(k); const hol = useHolidays();
   if (c === undefined || hol === undefined) return null;
-  if (!c) return <><div className="sm-sec" style={{ marginTop: 18 }}>لما نفس الحالة دي حصلت قبل كده في السهم ده، حصل إيه؟</div><div className="sm-card fc"><style>{CSS}</style><div className="fx-na"><b>غير متوفر</b><span>التاريخ ده لسه ما اتحسبش للسهم ده (أو الملف مش متاح دلوقتي)، فمفيش أرقام نعرضها.</span></div></div></>;
+  if (!c) return <><div className="sm-sec" style={{ marginTop: 18 }}>لما نفس الحالة دي حصلت قبل كده في السهم ده، حصل إيه؟</div><div className="sm-card fc"><style>{CSS}</style><div className="fx-na"><b>لسه مش موجود</b><span>التاريخ ده لسه ما اتحسبش للسهم ده (أو الملف مش متاح دلوقتي)، فمفيش أرقام نعرضها.</span></div></div></>;
   const t = c.today; const s: string = typeof t.state === 'string' ? t.state : ''; const cnt = s.length;
   const stale = typeof t.date !== 'string' || staleBySession(t.date, hol);
   const hd = <div className="sm-sec" style={{ marginTop: 18 }}>لما نفس الحالة دي حصلت قبل كده في السهم ده، حصل إيه؟</div>;
-  if (stale) return <>{hd}<div className="sm-card fc"><style>{CSS}</style><div className="fx-na"><b>غير متوفر</b><span>حالة السهم قديمة: آخر جلسة عندنا {arD(t.date)} وفيه جلسة أحدث.</span></div></div></>;
-  if (t.valid === false) { const h0 = c.history || {}; return <>{hd}<div className="sm-card fc"><style>{CSS}</style><div className="fx-na"><b>غير متوفر</b><span>السهم ليه {L(h0.sessions)} جلسة بس في البيانات المتاحة ({arD(h0.firstDate || h0.from)} إلى {arD(h0.to)})، والحساب محتاج {L(60)} جلسة على الأقل قبل ما أي شرط يتقاس، فمفيش أرقام نعرضها.</span></div></div></>; }
+  if (stale) return <>{hd}<div className="sm-card fc"><style>{CSS}</style><div className="fx-na"><b>لسه مش موجود</b><span>حالة السهم قديمة: آخر جلسة عندنا {arD(t.date)} وفيه جلسة أحدث.</span></div></div></>;
+  if (t.valid === false) { const h0 = c.history || {}; return <>{hd}<div className="sm-card fc"><style>{CSS}</style><div className="fx-na"><b>لسه مش موجود</b><span>السهم ليه {L(h0.sessions)} جلسة بس في البيانات المتاحة ({arD(h0.firstDate || h0.from)} إلى {arD(h0.to)})، والحساب محتاج {L(60)} جلسة على الأقل قبل ما أي شرط يتقاس، فمفيش أرقام نعرضها.</span></div></div></>; }
   const b = c.combos[s]; const hs = c.history;
   return <>{hd}<div className="sm-card fc"><style>{CSS}</style>
     {c.test ? <div className="fc-test">اختبار فقط: حالة مفروضة ({s}) مش حالة السهم الحقيقية</div> : null}
