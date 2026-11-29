@@ -5,7 +5,7 @@ import { isLiveCode } from './livepx';
 import { useLiveStore, quote, LiveQ } from './livestore';
 import { HistCurve, DivCalendar } from './extras';
 import { stampNote } from './scen';
-import { loadStarta, useStarta, sourceState, inSessionNow } from './feed';
+import { loadStarta, useStarta, inSessionNow } from './feed';
 import { RefreshBar } from './refresh';
 import { HoldingMini } from './ui2026/HoldingMini';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -17,7 +17,6 @@ const fmt = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
 const sgn = (v: number, d = 2) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toFixed(d);
 const money = (v: number) => Math.round(v).toLocaleString('en-US');
 
-const PRICES_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/prices.json';
 type Live = { at: string; stocks: Record<string, { close: number; prev: number }> } | null;
 
 export function useLive(): Live {
@@ -29,7 +28,7 @@ export function useLive(): Live {
     const go = async () => {
       try {
         const sf = await loadStarta();
-        if (!sf && sourceState.starta !== 'down') return;
+        if (!sf) return;
         if (sf) {
           const so: Record<string, { close: number; prev: number }> = {};
           for (const k of Object.keys(sf.rows)) so[k] = { close: sf.rows[k].price, prev: sf.rows[k].prev };
@@ -39,19 +38,6 @@ export function useLive(): Live {
             try { localStorage.setItem('egx-feed-v1', JSON.stringify(nv)); } catch { /* ignore */ }
           }
           return;
-        }
-        const r = await fetch(PRICES_URL + '?t=' + Date.now(), { cache: 'no-store' });
-        if (!r.ok) throw 0;
-        const j = await r.json();
-        const out: Record<string, { close: number; prev: number }> = {};
-        for (const k of Object.keys(j.stocks || {})) {
-          const x = j.stocks[k];
-          if (x && Number.isFinite(x.close) && x.close > 0 && Number.isFinite(x.prev_close) && x.prev_close > 0) out[k] = { close: x.close, prev: x.prev_close };
-        }
-        if (!dead && Object.keys(out).length) {
-          const nv = { at: j.fetched_at_utc || '', stocks: out };
-          setLive(nv);
-          try { localStorage.setItem('egx-feed-v1', JSON.stringify(nv)); } catch { /* ignore */ }
         }
       } catch { /* keep the daily data */ }
     };
