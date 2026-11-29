@@ -47,19 +47,22 @@ export function marketState(now: Date) {
 
 export function MarketClock() {
   const [now, setNow] = useState(() => new Date());
+  const [more, setMore] = useState(false);
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 30000); return () => clearInterval(t); }, []);
   const s = marketState(now);
   const nxt = fmtD(s.next.y, s.next.m, s.next.d) + ' ' + hm(OPEN);
-  const line = s.st === 'open' ? 'السوق مفتوح الآن، بيقفل ' + hm(CLOSE)
+  const line = s.st === 'open' ? 'السوق مفتوح الآن، التداول لحد ' + hm(CLOSE)
     : s.st === 'pre' ? 'السوق لسه ما فتحش، بيفتح النهاردة ' + hm(OPEN)
     : s.st === 'holiday' ? 'السوق مقفول النهاردة (إجازة: ' + s.hol + ')، الجلسة الجاية ' + nxt
     : s.st === 'closed' ? 'السوق قفل النهاردة ' + hm(CLOSE) + '، الجلسة الجاية ' + nxt
     : 'السوق مقفول (الجمعة والسبت إجازة)، الجلسة الجاية ' + nxt;
   return <div className={'mc ' + (s.st === 'open' ? 'on' : '')} role="status">
     <span className="mc-d" aria-hidden="true" />
-    <div><b>{line}</b>
+    <div style={{ flex: 1, minWidth: 0 }}>
+      <button type="button" aria-expanded={more} onClick={() => setMore(v => !v)} style={{ width: '100%', minHeight: 44, display: 'flex', alignItems: 'center', gap: 8, background: 'transparent', border: 0, padding: 0, color: 'inherit', font: 'inherit', cursor: 'pointer', textAlign: 'start' }}><b style={{ flex: 1 }}>{line}</b><span aria-hidden="true" style={{ color: '#25b896', fontSize: 16 }}>{more ? '⌃' : '⌄'}</span></button>
+      {more ? <>
       <small>بتوقيت القاهرة الآن {hm(s.c.min)} · تداول متواصل 10:00 ص–2:15 م، ومزاد إقفال لحد 2:30 م (الأحد للخميس).</small>
       {s.unknown ? <small>إجازات بعد 2026: لسه مش موجود هنا، راجع موقع البورصة قبل ما تعتمد على الموعد.</small> : null}
-      <small>المواعيد: stock-market-hours.com، الإجازات الرسمية 2026: presidency.eg، قُرئت 27/11/2026. البورصة ممكن تغيّر أو تقفل أيام تانية، وهي اللي بتعلن عنها.</small></div>
+      <small>المواعيد: stock-market-hours.com، الإجازات الرسمية 2026: presidency.eg، قُرئت 27/11/2026. البورصة ممكن تغيّر أو تقفل أيام تانية، وهي اللي بتعلن عنها.</small></> : null}</div>
   </div>;
 }
