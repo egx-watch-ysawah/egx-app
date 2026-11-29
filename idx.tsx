@@ -95,6 +95,8 @@ function IndexSummary({ which }: { which: 'egx30' | 'egx70' }) {
   // Market closed: the card shows the last session's close, so the wording must not say "today" or "delayed".
   const closed = !inSessionNow();
   const lastSess = (() => { const C = (d: Date) => Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).map(p => [p.type, p.value])) as any; const n = C(new Date()); const mins = +n.hour * 60 + +n.minute; for (let i = 0; i < 8; i++) { const p = C(new Date(Date.now() - i * 86400000)); if (['Sun', 'Mon', 'Tue', 'Wed', 'Thu'].includes(p.weekday) && (i > 0 ? true : mins >= 890)) return p.day + '/' + p.month; } return ''; })();
+  const fm0 = (() => { const t = new Date((x && x.fetched_at_utc) || j.fetched_at_utc || ''); if (isNaN(+t)) return null; const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(t).map(z => [z.type, z.value])); return +p.hour * 60 + +p.minute; })();
+  const beforeClose0 = closed && fm0 !== null && fm0 < SESSION_CLOSE + 15; // same rule as Home and the index card: a stamp before 14:45 is not a close
   const sg = (v: number, d: number) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const ft = (iso: string, timeOnly?: boolean) => { try { const dt = new Date(iso); const o: any = { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }; const tm = dt.toLocaleTimeString('en-GB', o); const dd = dt.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); const today = new Date().toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); return timeOnly || dd === today ? tm : tm + ' ' + dd; } catch { return ''; } };
   // Stamp: the block's own fetched_at_utc first, then the old top-level field (removed from new indices.json). An unparsable stamp is hidden, never shown as "Invalid Date".
@@ -106,8 +108,8 @@ function IndexSummary({ which }: { which: 'egx30' | 'egx70' }) {
       <small>{which === 'egx30' ? 'مؤشر EGX 30' : 'مؤشر EGX 70 (متساوي الأوزان)'}</small>
       <b className="hb-total" dir="ltr">{x.close.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b>
       <div className={'hb-day ' + cls} dir="ltr"><span>{sg(x.chg_abs, 1)}</span><span>{up ? '▲' : '▼'} {sg(x.chg, 2)}%</span></div>
-      <p className="ixs-s">{closed && lastSess ? (up ? 'المؤشر طالع في آخر جلسة ' : 'المؤشر نازل في آخر جلسة ') + '(' + lastSess + ')' : up ? 'المؤشر طالع النهارده' : 'المؤشر نازل النهارده'}</p>
-      {closed && lastSess ? <p className="ixs-t">إقفال آخر جلسة (<bdi dir="ltr">{lastSess}</bdi>)</p> : j.live ? <><p className="ixs-t">آخر تحديث <bdi dir="ltr">{ft(j.loaded_at, true)}</bdi>. المصدر بيعلن إن الرقم متأخر حوالي {Math.round((j.delay_s || 900) / 60)} دقيقة، مش لحظي.</p><p className="ixs-t">Starta Markets، متأخر {Math.round((j.delay_s || 900) / 60)} دقيقة</p></>
+      <p className="ixs-s">{closed && lastSess ? (up ? 'المؤشر طالع ' : 'المؤشر نازل ') + (beforeClose0 ? 'في آخر قيمة وصلتنا ' : 'في آخر جلسة ') + '(' + lastSess + ')' : up ? 'المؤشر طالع النهارده' : 'المؤشر نازل النهارده'}</p>
+      {closed && lastSess ? <p className="ixs-t">{beforeClose0 ? 'آخر قيمة قبل الإقفال، مش إقفال الجلسة' : 'إقفال آخر جلسة'} (<bdi dir="ltr">{lastSess}</bdi>)</p> : j.live ? <><p className="ixs-t">آخر تحديث <bdi dir="ltr">{ft(j.loaded_at, true)}</bdi>. المصدر بيعلن إن الرقم متأخر حوالي {Math.round((j.delay_s || 900) / 60)} دقيقة، مش لحظي.</p><p className="ixs-t">Starta Markets، متأخر {Math.round((j.delay_s || 900) / 60)} دقيقة</p></>
         : <p className="ixs-t">{at && <>آخر تحديث <bdi dir="ltr">{at}</bdi> · </>}{stampNote(fa)}</p>}
     </div>
   </section>;
@@ -122,16 +124,19 @@ const normQ = (s: string) => String(s || '').toLowerCase().replace(/[\u064B-\u06
 // A block is used only if its own date is the latest session date or newer; otherwise the old path (EGX 30) or the bundled last close (EGX 70) is used.
 const dmyS = (iso: any) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? +m[3] + '/' + +m[2] + '/' + m[1] : ''; };
 const freshB = (v: any, sess?: string) => !!(v && Number.isFinite(v.close) && Number.isFinite(v.chg) && v.date && (!sess || String(v.date).slice(0, 10) >= String(sess).slice(0, 10)));
+// One rule for the tiles: they wait for the published file (up to 5 s) instead of showing an older cached or live value first, so the first read and later reads show the same number.
 function useStatic(): any {
   const [j, setJ] = useState<any>(null);
+  const [tried, setTried] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setTried(true), 5000); return () => clearTimeout(t); }, []);
   useEffect(() => {
     let dead = false;
-    const go = () => fetch(INDICES_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(x => { if (!dead && x) setJ(x); });
+    const go = () => fetch(INDICES_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(x => { if (!dead) { if (x) setJ(x); setTried(true); } });
     go(); window.addEventListener('egx-refresh', go);
     const tm = setInterval(() => { if (document.visibilityState === 'visible' && inSessionNow()) go(); }, 60000);
     return () => { dead = true; clearInterval(tm); window.removeEventListener('egx-refresh', go); };
   }, []);
-  return j;
+  return j || (tried ? undefined : null);
 }
 function IdxCard({ x, title, aria }: { x: any; title: string; aria: string }) {
   // A move that rounds to 0.00% but has a real point change: derive the % from the points so the direction matches.
@@ -162,6 +167,7 @@ function Ix70({ sess }: { sess?: string }) {
   const j = useStatic();
   const [lc, setLc] = useState<any>(null);
   useEffect(() => { let on = true; getLc().then(l => on && setLc(l)); return () => { on = false; }; }, []);
+  if (j === null) return <section className="hb ixs" aria-label="مؤشر EGX 70"><div className="hb-top"><small>مؤشر EGX 70 (متساوي الأوزان)</small><p className="eg-note" style={{ margin: 0 }}>بيتحمّل...</p></div></section>;
   const fx = j && j.indices && j.indices.egx70;
   // Order: the feed block, else the bundled last-close file (EWI close of the latest session, same number as Home), else "not arrived".
   const li = lc && lc.indices && lc.indices.egx70ewi;
@@ -172,6 +178,7 @@ function Ix70({ sess }: { sess?: string }) {
 }
 function Ix30({ sess }: { sess?: string }) {
   const j = useStatic();
+  if (j === null) return <section className="hb ixs" aria-label="مؤشر EGX 30"><div className="hb-top"><small>مؤشر EGX 30</small><p className="eg-note" style={{ margin: 0 }}>بيتحمّل...</p></div></section>;
   const b = j && j.indices && j.indices.egx30;
   return freshB(b, sess) ? <IdxCard x={b} title="مؤشر EGX 30" aria="مؤشر EGX 30" /> : <IndexSummary which="egx30" />;
 }
@@ -195,7 +202,10 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   // One rule for the percent a row shows, used by the row and by the count lines so their numbers match: none for restricted or USD rows, rows over the trade limit, rows with no close date outside live, and a single-source zero (it cannot be told from no data).
   // The list's close date: the date held by the most rows of this list (same rows as the list, VLMR left out); a tie goes to the latest. One outlier row cannot move it.
   const LD = baseCloseDate(d.rows.filter((r: any) => r.code !== 'VLMR' && r.lists && r.lists.includes(which)).map((r: any) => r.date));
-  const showPct = (r: any): number | null => ((nty && nty[r.code]) || (cmap && cmap[r.code] === 'USD') || r.over || wildRow(lpf, r.code, r.chg) || (!r.live && !r.date) || (!r.live && r.single_source === true && r.chg === 0) || (!r.live && !!LD && r.date !== LD) || !Number.isFinite(r.chg)) ? null : r.chg;
+  const dmC = (x: string) => (x ? x.slice(5).split('-').reverse().join('/') : '');
+  const hmC = (iso: string) => { try { return new Date(iso).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } };
+  const snapD = d.snap && d.asof ? (() => { try { return new Date(d.asof).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } })() : '';
+  const showPct = (r: any): number | null => ((nty && nty[r.code]) || (cmap && cmap[r.code] === 'USD') || r.over || wildRow(lpf, r.code, r.chg) || (!r.live && !r.date) || (!r.live && r.single_source === true) || (!r.live && !!LD && r.date !== LD) || (!r.live && !!d.snap) || !Number.isFinite(r.chg)) ? null : r.chg;
   const rows = d.rows.filter((r: any) => !(r.code === 'VLMR') && (nq ? (normQ(r.code) + ' ' + normQ(r.name)).includes(nq) : (r.lists.includes(which)))).slice();
   // In session with live rows: live rows first in every sort; non-live and rejected rows last (they have no change today).
   const lk = (r: any) => (r.over || wildRow(lpf, r.code, r.chg) ? 0 : r.live === false ? 0 : 1);
@@ -206,16 +216,16 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
     <h2 className="eg-h">{title} <span className="ix-n">{nq ? '· نتايج البحث (' + rows.length + ')' : U && U.ok ? (which === 'egx30' ? '(' + U.n30 + ' سهم)' : '(' + U.n70 + ' من 70)') : ''}</span></h2>
     <UniSub u={U} />
     {which === 'egx30' ? <Ix30 sess={((d.rows || []).find((r: any) => r.date) || {}).date} /> : <Ix70 sess={((d.rows || []).find((r: any) => r.date) || {}).date} />}
-    <RefreshBar none={inSessionNow() && !nShown} at={nShown ? d.asof : undefined} src={nShown ? d.src : undefined} closeDate={LD ? LD.slice(5).split('-').reverse().join('/') : undefined} />
+    <RefreshBar none={inSessionNow() && !nShown} at={nShown ? d.asof : undefined} src={nShown ? d.src : undefined} closeDate={LD ? LD.slice(5).split('-').reverse().join('/') : undefined} closeOnly={!inSessionNow() && !nShown} />
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث عن سهم" autoComplete="off" /></label>
-    <ListNote line="الحالة وصف للسعر من المتوسطات، مش توصية." date={LD ? LD.slice(5).split('-').reverse().join('/') : ''}>
-      <p>الأسعار: {stampNote(d.asof, d.src === 'tv' ? 30 : 20)}. التغيّر يومي. الحالة وصف للسعر من متوسط 200 و50 جلسة، مش توصية.{which === 'egx70' ? ' ' + d.note70 : ''}</p>
+    <ListNote line="الحالة وصف للسعر من المتوسطات، مش توصية." date={!inSessionNow() && d.snap && snapD ? snapD : LD ? LD.slice(5).split('-').reverse().join('/') : ''}>
+      <p>الأسعار: {!inSessionNow() && d.snap && snapD ? 'لقطة ' + snapD + ' الساعة ' + hmC(d.asof) + ' (مش إقفال، ومش لحظي)، والتغيّر من إقفال ' + dmC(LD) : stampNote(d.asof, d.src === 'tv' ? 30 : 20)}. التغيّر يومي. الحالة وصف للسعر من متوسط 200 و50 جلسة، مش توصية.{which === 'egx70' ? ' ' + d.note70 : ''}</p>
       <p>الدايرة = عدد الفحوص الفنية الإيجابية من 5 (اتجاه طويل، متوسط، ماكد، RSI، حجم). الخط = إقفال آخر 30 جلسة.</p>
     </ListNote>
     <div className="eg-chips">{chip('val', 'الأعلى تداولًا')}{chip('up', 'الأكثر ارتفاعًا')}{chip('down', 'الأكثر هبوطًا')}</div>
     <p className="eg-note ix-lg"><b>الحجم:</b> عدد الأسهم اللي اتداولت. <b>القيمة:</b> فلوس التداول بالمليون جنيه.</p>
     <p className="chp-x">{xHome.value} {xList.score}</p>
-    {inSessionNow() && rows.length > 0 ? (() => { const wl = (r: any) => !!(r.over || wildRow(lpf, r.code, r.chg)); const n = rows.filter((r: any) => r.live && !wl(r)).length; const o = rows.filter(wl).length; const dtI = LD; const dt = dtI.slice(5).split('-').reverse().join('/'); const c = rows.filter((r: any) => !r.live && !wl(r) && !!dtI && r.date === dtI).length; const z = rows.length - n - o - c; return n === 0 ? <p className="eg-note" style={{ margin: '4px 0' }}>مفيش أسعار لحظية دلوقتي، والأسعار {d.nLive ? 'لآخر جلسة من غير نسبة' : 'والنسب لآخر جلسة'}{o > 0 ? '، و' + o + ' سهم مفيش سعر ليهم' : ''}.</p> : n < rows.length ? <p className="eg-note" style={{ margin: '4px 0' }}>{n} من {rows.length} سهم عليهم {marketOpenNow() ? 'سعر لحظي دلوقتي' : 'آخر لقطة سعر (السوق قفل)'}{c > 0 ? '، و' + c + ' سهم بسعر إقفال' + (dt ? ' ' + dt : '') + ' من غير نسبة' : ''}{z > 0 ? '، و' + z + ' سهم ' + (dt ? 'تاريخ إقفالهم مختلف عن ' + dt + ' أو ناقص' : 'من غير نسبة') : ''}{o > 0 ? '، و' + o + ' سهم مفيش سعر ليهم' : ''}.</p> : null; })() : null}{!inSessionNow() && rows.length > 0 && !nq ? (() => { const wl = (r: any) => !!(r.over || wildRow(lpf, r.code, r.chg)); const L = LD; const cd = L.slice(5).split('-').reverse().join('/'); const nL = rows.filter((r: any) => r.date === L && showPct(r) !== null).length; const nOld = rows.filter((r: any) => r.date && r.date !== L).length; const nR = rows.length - nL - nOld; return <p className="eg-note" style={{ margin: '4px 0' }}>{nL} من {rows.length} سهم عليهم تغيّر إقفال {cd}{nOld > 0 ? '، و' + nOld + ' سهم تاريخ إقفالهم مختلف عن ' + cd : ''}{nR > 0 ? '، و' + nR + ' سهم من غير نسبة' : ''}.</p>; })() : null}
+    {inSessionNow() && rows.length > 0 ? (() => { const wl = (r: any) => !!(r.over || wildRow(lpf, r.code, r.chg)); const n = rows.filter((r: any) => r.live && !wl(r)).length; const o = rows.filter(wl).length; const dtI = LD; const dt = dtI.slice(5).split('-').reverse().join('/'); const c = rows.filter((r: any) => !r.live && !wl(r) && !!dtI && r.date === dtI).length; const z = rows.length - n - o - c; return n === 0 ? <p className="eg-note" style={{ margin: '4px 0' }}>مفيش أسعار لحظية دلوقتي، والأسعار {d.nLive ? 'لآخر جلسة من غير نسبة' : 'والنسب لآخر جلسة'}{o > 0 ? '، و' + o + ' سهم مفيش سعر ليهم' : ''}.</p> : n < rows.length ? <p className="eg-note" style={{ margin: '4px 0' }}>{n} من {rows.length} سهم عليهم {marketOpenNow() ? 'سعر لحظي دلوقتي' : 'آخر لقطة سعر (السوق قفل)'}{c > 0 ? '، و' + c + ' سهم بسعر إقفال' + (dt ? ' ' + dt : '') + ' من غير نسبة' : ''}{z > 0 ? '، و' + z + ' سهم ' + (dt ? 'تاريخ إقفالهم مختلف عن ' + dt + ' أو ناقص' : 'من غير نسبة') : ''}{o > 0 ? '، و' + o + ' سهم مفيش سعر ليهم' : ''}.</p> : null; })() : null}{!inSessionNow() && rows.length > 0 && !nq ? (() => { const wl = (r: any) => !!(r.over || wildRow(lpf, r.code, r.chg)); const cd = dmC(LD); const nA = rows.filter((r: any) => r.live && showPct(r) !== null).length; const nB = rows.filter((r: any) => !r.live && showPct(r) !== null).length; const nO = rows.filter(wl).length; const nC1 = rows.filter((r: any) => !wl(r) && showPct(r) === null && r.date === LD).length; const nC2 = rows.length - nA - nB - nO - nC1; return <p className="eg-note" style={{ margin: '4px 0' }}>{nA > 0 ? nA + ' من ' + rows.length + ' سهم عليهم سعر لقطة ' + snapD + ' الساعة ' + hmC(d.asof) + ' وتغيّر من إقفال ' + cd : nB + ' من ' + rows.length + ' سهم عليهم سعر وتغيّر إقفال ' + cd}{nA > 0 && nC1 > 0 ? '، و' + nC1 + ' سهم بسعر إقفال ' + cd + ' من غير نسبة' : !nA && nC1 > 0 ? '، و' + nC1 + ' سهم بسعر من غير نسبة' : ''}{nC2 > 0 ? '، و' + nC2 + ' سهم بسعر من غير نسبة' : ''}{nO > 0 ? '، و' + nO + ' سهم مفيش سعر ليهم' : ''}.</p>; })() : null}
     <ListHead mid="آخر 30 جلسة" />
     {nq && rows.length === 0 && <p className="eg-note">مفيش سهم بالاسم ده في EGX 30 أو EGX 70.</p>}
     {rows.map((r: any) => {
