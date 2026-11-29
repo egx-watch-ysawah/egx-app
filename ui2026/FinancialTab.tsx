@@ -30,19 +30,19 @@ export function FinancialTab({ p }: { p: any }) {
     const v = ft[x]; const ks = nums(v);
     if (typeof v !== 'object' || !ks.length) return null;
     if (ks.length >= 2) return <PairBars key={x} label={LBL[x] || x} a={v[ks[0]]} b={v[ks[1]]} la={PER[ks[0]] || ks[0]} lb={PER[ks[1]] || ks[1]} tip={tipFor(x, pct(v[ks[0]], v[ks[1]]), revG)} />;
-    return <div className="sm-pair" key={x}><div className="sm-ph"><b>{LBL[x] || x}</b><span className="sm-gv"><Num v={v[ks[0]]} /></span></div><small className="sm-u">{PER[ks[0]] || ks[0]} · الفترة المقابلة غير متوفرة في القوائم</small><Tip t={tipFor(x, null, null)} /></div>;
+    return <div className="sm-pair" key={x}><div className="sm-ph"><b>{LBL[x] || x}</b><span className="sm-gv"><Num v={v[ks[0]]} /></span></div><small className="sm-u">{PER[ks[0]] || ks[0]} · الفترة المقابلة لسه مش موجودة في القوائم</small><Tip t={tipFor(x, null, null)} /></div>;
   });
   const bankish = nums(ft.revenue).some(q => typeof ft.pretax?.[q] === 'number' && ft.revenue[q] && ft.pretax[q] / ft.revenue[q] > 0.6);
   const epsRows = present(EPS).filter(x => typeof ft[x] === 'number' || nums(ft[x]).length);
   return <div className="sm">
     <div className="sm-sec">الأرباح <small>({ft.unit_ar || ''})</small></div>
     <div className="sm-card">{pairBlock(INC)}</div>
-    {ft.revenue && bankish && <div className="sm-card sm-miss"><div className="sm-un"><span>غير متوفر</span><p>الهوامش مش معروضة: الربح قبل الضريبة أكتر من 60% من الإيراد، وفي الشركات دي الإيراد مش بالضرورة مبيعات، فالمقارنة بين الشركات مضللة.</p></div></div>}
+    {ft.revenue && bankish && <div className="sm-card sm-miss"><div className="sm-un"><span>لسه مش موجود</span><p>الهوامش مش معروضة: الربح قبل الضريبة أكتر من 60% من الإيراد، وفي الشركات دي الإيراد مش بالضرورة مبيعات، فالمقارنة بين الشركات مضللة.</p></div></div>}
     {ft.revenue && !bankish && <><div className="sm-sec">الهوامش</div>
       <div className="sm-card"><Margin label="مجمل الربح" ft={ft} key1="gross" /><Margin label="الربح قبل الضريبة" ft={ft} key1="pretax" /><Margin label="ربح مساهمي الأم" ft={ft} key1="parent_profit" /><Margin label="صافي الربح" ft={ft} key1="net_profit" /></div></>}
     {present(BAL).some(x => typeof ft[x] === 'object') && <><div className="sm-sec">الميزانية والنقدية</div><div className="sm-card">{pairBlock(BAL)}</div></>}
     {epsRows.length > 0 && <><div className="sm-sec">ربح السهم (جنيه)</div><div className="sm-card sm-chips">{epsRows.map(x => { const v = ft[x]; return typeof v === 'number' ? <div className="sm-chip" key={x}><small>{LBL[x] || x}</small><Num v={v} /></div> : nums(v).map(q => <div className="sm-chip" key={x + q}><small>{LBL[x] || x} · {PER[q] || q}</small><Num v={v[q]} /></div>); })}<Tip t={T.eps} /></div></>}
-    {strs.length > 0 && <div className="sm-card sm-miss">{strs.map(x => <div className="sm-un" key={x}><span>غير متوفر</span><p><b>{LBL[x] || x}: </b>{String(ft[x]).replace(/^غير متوفر[:،]?\s*/, '')}</p></div>)}<Tip t={T.miss} /></div>}
+    {strs.length > 0 && <div className="sm-card sm-miss">{strs.map(x => <div className="sm-un" key={x}><span>لسه مش موجود</span><p><b>{LBL[x] || x}: </b>{String(ft[x]).replace(/^غير متوفر[:،]?\s*/, '')}</p></div>)}<Tip t={T.miss} /></div>}
     {p.statements_line_date_ar ? <p className="sm-u2">{p.statements_line_date_ar}</p> : null}
     {p.cash_assets_line_ar ? <p className="sm-u2">• {p.cash_assets_line_ar}</p> : null}
     {p.financial_tab_bills_ar ? <p className="sm-u2">• {p.financial_tab_bills_ar}</p> : null}
