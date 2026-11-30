@@ -20,14 +20,14 @@ export function TechnicalSummary({ s }: { s: any }) {
   if (s.nohist || !Array.isArray(s.bars) || s.bars.length < 2) return <section className="ts" aria-label="القراءة الفنية بالأرقام"><em className="ls-b gr">مفيش حساب</em><p className="ts-f">السبب: مفيش تاريخ أسعار حديث عند المصدر، فمتوسطات 50 و200 والدعم والمقاومة مش متحسبة. مفيش رقم بديل.</p></section>;
   const r = mkRows(s.bars), last = r[r.length - 1], s50 = last[6], s200 = last[7], price = s.close as number;
   const v = s.votes || {};
-  const t = v.trend && v.mid ? ['فوق المتوسطين', 'up'] : !v.trend && !v.mid ? ['تحت المتوسطين', 'dn'] : ['اتجاه مختلط', 'gr'];
+  const t = s.no200 ? ['متوسط 200 مش محسوب', 'gr'] : v.trend && v.mid ? ['فوق المتوسطين', 'up'] : !v.trend && !v.mid ? ['تحت المتوسطين', 'dn'] : ['اتجاه مختلط', 'gr'];
   const c = s.bars.slice(-60).map((b: any) => b[4]) as number[];
   const sup = s.plan && ok(s.plan.sup) ? s.plan.sup : null, res = s.plan && ok(s.plan.res) ? s.plan.res : null;
   const lv = [...c, ...(sup ? [sup] : []), ...(res ? [res] : [])], mn = Math.min(...lv), mx = Math.max(...lv), rg = mx - mn || 1, W = 330, H = 110, p = 6;
   const X = (i: number) => p + (i * (W - 2 * p - 40)) / (c.length - 1), Y = (y: number) => H - p - ((y - mn) / rg) * (H - 2 * p);
   const line = (y: number | null, lab: string, col: string) => y == null ? null : <g key={lab}><line x1={p} x2={W - 40} y1={Y(y)} y2={Y(y)} stroke={col} strokeWidth={1} strokeDasharray="4 3" /><text x={W - 38} y={Y(y) + 3} fontSize={10} fill={col}>{f(y)}</text></g>;
   return <section className="ts" aria-label="القراءة الفنية بالأرقام">
-    <div className="ts-t"><em className={'ls-b ' + t[1]}>{t[0]}</em><small>اتجاه طويل: {v.trend ? 'إيجابي' : 'سلبي'} · متوسط: {v.mid ? 'إيجابي' : 'سلبي'}</small></div>
+    <div className="ts-t"><em className={'ls-b ' + t[1]}>{t[0]}</em><small>اتجاه طويل: {s.no200 ? 'مش محسوب' : v.trend ? 'إيجابي' : 'سلبي'} · متوسط: {v.mid ? 'إيجابي' : 'سلبي'}</small></div>
     <div className="ts-hd" aria-hidden="true"><span>المتوسط</span><span>قيمته</span><span>بُعد السعر</span></div>
     <AvgBar name="متوسط 50 جلسة" avg={s50} price={price} />
     <AvgBar name="متوسط 200 جلسة" avg={s200} price={price} />
