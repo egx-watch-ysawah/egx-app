@@ -38,6 +38,7 @@ export const ageMin = (iso: string) => { const t = Date.parse(iso); return isNaN
 export function liveRow(f: LiveFile, k: string, lastClose?: number): { r: LivePx; stale: boolean } | null {
   if (!f || !inSessionNow() || HOLD_OLD_CLOSE.includes(k)) return null; if (f.held_back && f.held_back[k]) return null; const r = f.prices[k];
   if (!r || !(r.price > 0)) return null;
+  if (typeof (r as any).date === 'string' && (r as any).date < new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })) return null; // a row dated before today is a past close, never a live price
   if (r.has_ref !== false && (!(r.prev > 0) || !Number.isFinite(r.chg) || !Number.isFinite(r.chg_abs))) return null;
   const tb = r.ref_src === 'tv' ? tvRef(k, null) : null; // prev is the TradingView close: compare it with that close, not the shipped Starta one
   if (r.has_ref !== false && lastClose && lastClose > 0 && !(tb && Math.abs(r.prev / tb.close - 1) <= 0.005) && Math.abs(r.prev / lastClose - 1) > 0.005) return null;
