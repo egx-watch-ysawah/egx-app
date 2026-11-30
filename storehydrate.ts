@@ -14,7 +14,7 @@ export function mergeStore(old: any, ns: any, f: any): any | null {
   if (old.date === ns.date && old.plan) ['adx', 'pdi_gt', 'bbpos'].forEach(k => { if (k in old.plan && !(k in ns.plan)) m.plan = { ...m.plan, [k]: old.plan[k] }; }); // indicator fields the client engine does not write
   const segs: any[] = f.segments || []; const tv = segs.filter(g => g.source === 'TradingView').pop();
   if (tv) { const dates = f.bars.map((b: any[]) => b[0]).filter((d: string) => d >= tv.from); const ob = old.tvBars || {}; m.tvBars = { ...ob, dates, source: ob.source || 'TradingView', volume_final: tv.volume_final === true, last_bar_from_tv: dates.length > 0 && dates[dates.length - 1] === f.as_of }; } else delete m.tvBars;
-  m.sourceName = ns.sourceName; m.storeFile = false; m.storeLastSrc = ns.storeLastSrc; m.fromStore = true; m.storeAsOf = f.as_of;
+  m.sourceName = ns.sourceName; m.storeFile = false; m.storeLastSrc = ns.storeLastSrc; m.fromStore = true; m.storeAsOf = f.as_of; m.storeFetched = f.fetched_at;
   return m;
 }
 let ran: Promise<void> | null = null;
