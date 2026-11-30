@@ -1,7 +1,7 @@
 {
  "preliminary": true,
  "build": {
-  "built_at_cairo": "2026-11-30T16:56:21+02:00",
+  "built_at_cairo": "2026-11-30T17:33:21+02:00",
   "as_of_close": "2026-11-26",
   "signals_date": "2026-11-30",
   "basis": "preliminary",
@@ -30,7 +30,7 @@
    "codes_previous_session": 6,
    "label_ar": "جلسة جزئية 6 من 6، مستنية باقي الأسهم"
   },
-  "prelim_built_at_cairo": "2026-11-30T15:50:10+02:00"
+  "prelim_built_at_cairo": "2026-11-30T17:33:04+02:00"
  },
  "note_ar": "شرارات أولية من شمعة أولية مش إقفال رسمي، واختراق 60 جلسة وتشبع البيع بس لأن حجم التداول لسه أولي. مش بتتحسب في العداد. بتتأكد أو بتتلغي لما إقفال البورصة الرسمي يوصل.",
  "entries": [
@@ -95,13 +95,7 @@
    "IEEC": "move_over_12_pct",
    "ISMA": "move_over_12_pct",
    "MOED": "move_over_12_pct",
-   "PRDC": "move_over_12_pct",
-   "BONY": "last_official_bar_is_not_the_session_before",
-   "HRHO": "last_official_bar_is_not_the_session_before",
-   "MASR": "last_official_bar_is_not_the_session_before",
-   "ORHD": "last_official_bar_is_not_the_session_before",
-   "PHAR": "last_official_bar_is_not_the_session_before",
-   "UNIP": "last_official_bar_is_not_the_session_before"
+   "PRDC": "move_over_12_pct"
   }
  }
 }
