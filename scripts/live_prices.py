@@ -157,6 +157,17 @@ def main():
             continue
         prev = price / (1 + chg / 100)
         g = guard(price, prev, ref)
+        refd = ref_tv or (str(h[-1][0])[:10] if h else None)
+        if g == 'noPrev' and ref is not None and h and refd and sessions_between(refd, today, hol) == 1:
+            # The feed's change is still the one of the session BEFORE our reference (its own previous close equals the close before the reference): the quote
+            # has not moved on since that session. Use our reference close (last session) as prev and recompute the change from it; a price that
+            # still equals the reference is not a trade of today, so its date stays the reference's date instead of today.
+            pb = float(h[-1][4]) if ref_tv else (float(h[-2][4]) if len(h) > 1 else None)
+            if pb and abs(prev - pb) <= max(0.005 * pb, 0.0015):
+                prev = ref; chg = (price / ref - 1) * 100
+                g = guard(price, prev, ref)
+                if abs(price - ref) < 1e-9 and stamp.get('date'):
+                    stamp['date'] = refd
         if g == 'bad':
             rejected.append(c); continue
         if g == 'noPrev':
