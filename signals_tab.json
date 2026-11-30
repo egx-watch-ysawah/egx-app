@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T15:17:34+02:00",
+ "generated_at": "2026-11-30T15:50:24+02:00",
  "as_of_close": "2026-11-26",
  "counters": {
   "discovered": 27976,
@@ -92,16 +92,18 @@
   "basis_ar": "نفس الاختبار والأساس: 96 سهم، إقفال بس، كل الأيام لنفس الأسهم، على نفس شروط المولّد: بنتخطى يوم الإشارة لو الشمعة مش صالحة أو الحجم صفر أو الحركة فوق 12% عن إقفال اليوم اللي قبله. تشبع بيع: RSI نزل تحت 30 بعد ما كان 30 أو فوق."
  },
  "build": {
-  "built_at_cairo": "2026-11-30T15:17:34+02:00",
+  "built_at_cairo": "2026-11-30T15:50:24+02:00",
   "as_of_close": "2026-11-26",
   "signals_date": "2026-11-26",
   "basis": "official",
-  "official_missing": [],
+  "official_missing": [
+   "2026-11-30"
+  ],
   "flow": {
-   "status": "fresh",
+   "status": "paused",
    "last_data_date": "2026-11-26",
    "source": "Starta (institutional flow rules)",
-   "label_ar": null
+   "label_ar": "إشارات السيولة موقوفة: آخر بيانات 26 نوفمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
   },
   "tv_close": {
    "date": null,
