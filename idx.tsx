@@ -6,7 +6,7 @@ import { LcFlag } from "./ui2026/LcFlag";
 import { ListHead, ListRow, ListNote, ListSpark, useSpark, statusBadge, voteScore } from './ui2026/Lists';
 import React, { useEffect, useState } from 'react';
 import { LivePrice, TvSrcNote } from './ui2026/LivePrice';
-import { fetchEgx30Q } from './egx30';
+import { fetchEgx30Q, fetchLevelQ } from './egx30';
 import { inSessionNow, marketOpenNow, SESSION_CLOSE, baseCloseDate } from './feed';
 import { useLiveStore, overlayRows as overlay } from './livestore';
 import { RefreshBar } from './refresh';
@@ -77,9 +77,12 @@ function status(r: any) {
 }
 
 const INDICES_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/indices.json';
-function IndexSummary({ which }: { which: 'egx30' | 'egx70' }) {
-  const [j, setJ] = useState<any>(() => { try { return JSON.parse(localStorage.getItem('egx-indices-v1') || 'null'); } catch { return null; } });
+// A caller-supplied level quote (lvl) drives the card: the card's own fetching and cache stay off, and the parent hook keeps it fresh.
+function IndexSummary({ which, lvl }: { which: 'egx30' | 'egx70'; lvl?: { ms: number; q: any; at: string } | null }) {
+  const [j0, setJ] = useState<any>(() => { try { return JSON.parse(localStorage.getItem('egx-indices-v1') || 'null'); } catch { return null; } });
+  const hasLv = !!(lvl && lvl.q && lvl.q.quote);
   useEffect(() => {
+    if (hasLv) return;
     let dead = false;
     const save = (x: any) => { if (dead || !x || !x.indices) return; setJ(x); try { localStorage.setItem('egx-indices-v1', JSON.stringify(x)); } catch { /* ignore */ } };
     const go = () => fetchEgx30Q().then(q => {
@@ -91,8 +94,9 @@ function IndexSummary({ which }: { which: 'egx30' | 'egx70' }) {
     window.addEventListener('egx-refresh', go);
     const tm = setInterval(() => { if (document.visibilityState === 'visible' && inSessionNow()) go(); }, 60000);
     return () => { dead = true; clearInterval(tm); window.removeEventListener('egx-refresh', go); };
-  }, []);
-  if (which !== 'egx30') return null;
+  }, [hasLv]);
+  if (which !== 'egx30' && !hasLv) return null;
+  const j = hasLv ? { indices: { [which]: { name: which === 'egx30' ? 'EGX 30' : 'EGX 70 EWI', close: lvl!.q.quote.value, chg: lvl!.q.quote.changePercent, fetched_at_utc: lvl!.q.quote.timestamp } }, fetched_at_utc: lvl!.q.quote.timestamp, live: true, loaded_at: new Date(lvl!.ms).toISOString(), delay_s: Number.isFinite(lvl!.q.delaySeconds) ? lvl!.q.delaySeconds : 900 } : j0;
   const x = j && j.indices && j.indices[which];
   if (!x || !Number.isFinite(x.close) || !Number.isFinite(x.chg)) return <section className="hb ixs"><div className="hb-top"><small>{which === 'egx30' ? 'EGX 30' : 'EGX 70'}</small><p className="eg-note">مستوى المؤشر مش جاهز دلوقتي.</p></div></section>;
   const up = x.chg >= 0, cls = up ? 'hb-up' : 'hb-down';
@@ -176,8 +180,26 @@ function IdxCard({ x, title, aria }: { x: any; title: string; aria: string }) {
       : <p className="ixs-t">{sr}{sr && at ? ' · ' : ''}{at ? <>آخر تحديث للمؤشر <bdi dir="ltr">{at}</bdi></> : null}{sr || at ? '. ' : ''}مش لحظي، والتاريخ <bdi dir="ltr">{dmyS(x.date)}</bdi>.</p>}
   </div></section>;
 }
+// The level file (the 10-minute loop) is fresher than the indices block (a */15 cron that lands about once an hour in practice) for most of the session. When the level read validates and its stamp is newer than the block's stamp, the card shows it; otherwise the block stands. After the close the level stamp ages past 20 minutes, the read is rejected, and the block's close shows.
+function useLevel(which: 'egx30' | 'egx70'): { ms: number; q: any; at: string } | null {
+  const [r, setR] = useState<{ ms: number; q: any; at: string } | null>(null);
+  useEffect(() => {
+    let dead = false;
+    const key = which === 'egx30' ? 'EGX30' : 'EGX70EWI';
+    const go = () => fetchLevelQ(key).then(q => {
+      const ms = q && q.quote && q.quote.timestamp ? Date.parse(q.quote.timestamp) : NaN;
+      if (!dead && Number.isFinite(ms)) setR({ ms, q, at: new Date().toISOString() });
+    }).catch(() => { if (!dead) setR(null); }); // a rejected or failed read drops any older accepted level: the block stands
+    go();
+    window.addEventListener('egx-refresh', go);
+    const tm = setInterval(() => { if (document.visibilityState === 'visible' && inSessionNow()) go(); }, 60000);
+    return () => { dead = true; clearInterval(tm); window.removeEventListener('egx-refresh', go); };
+  }, [which]);
+  return r;
+}
 function Ix70({ sess }: { sess?: string }) {
   const j = useStatic();
+  const lv = useLevel('egx70');
   const [lc, setLc] = useState<any>(null);
   useEffect(() => { let on = true; getLc().then(l => on && setLc(l)); return () => { on = false; }; }, []);
   if (j === null) return <section className="hb ixs" aria-label="مؤشر EGX 70"><div className="hb-top"><small>مؤشر EGX 70 (متساوي الأوزان)</small><p className="eg-note" style={{ margin: 0 }}>بيتحمّل...</p></div></section>;
@@ -186,14 +208,18 @@ function Ix70({ sess }: { sess?: string }) {
   const li = lc && lc.indices && lc.indices.egx70ewi;
   const fb = li && lc.session_date ? { close: li.close, chg: li.chg_pct, chg_abs: li.chg_abs, date: lc.session_date, closeOnly: true } : null;
   const x = freshB(fx, sess) ? fx : freshB(fb, sess) ? fb : null;
+  const bmx = fx && typeof fx.fetched_at_utc === 'string' ? Date.parse(fx.fetched_at_utc) : NaN; // the level file wins only over a date-fresh block, and only with a newer stamp
+  if (freshB(fx, sess) && lv && Number.isFinite(bmx) && lv.ms > bmx) return <IndexSummary which="egx70" lvl={lv} />;
   if (!x) return <section className="hb ixs" aria-label="مؤشر EGX 70"><div className="hb-top"><small>مؤشر EGX 70 (متساوي الأوزان)</small><p className="eg-note" style={{ margin: 0 }}>لسه مش واصل{fx && fx.date && Number.isFinite(fx.close) ? <>: آخر رقم عندنا بتاريخ <bdi dir="ltr">{dmyS(fx.date)}</bdi></> : ''}</p></div></section>;
   return <IdxCard x={x} title="مؤشر EGX 70 (متساوي الأوزان)" aria="مؤشر EGX 70" />;
 }
 function Ix30({ sess }: { sess?: string }) {
   const j = useStatic();
+  const lv = useLevel('egx30');
   if (j === null) return <section className="hb ixs" aria-label="مؤشر EGX 30"><div className="hb-top"><small>مؤشر EGX 30</small><p className="eg-note" style={{ margin: 0 }}>بيتحمّل...</p></div></section>;
   const b = j && j.indices && j.indices.egx30;
-  return freshB(b, sess) ? <IdxCard x={b} title="مؤشر EGX 30" aria="مؤشر EGX 30" /> : <IndexSummary which="egx30" />;
+  const bm = b && typeof b.fetched_at_utc === 'string' ? Date.parse(b.fetched_at_utc) : NaN; // the level file wins only with a newer stamp; otherwise the block stands
+  return freshB(b, sess) && !(lv && Number.isFinite(bm) && lv.ms > bm) ? <IdxCard x={b} title="مؤشر EGX 30" aria="مؤشر EGX 30" /> : <IndexSummary which="egx30" lvl={lv} />;
 }
 
 export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
