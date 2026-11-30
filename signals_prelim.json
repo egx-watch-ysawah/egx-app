@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T13:34:13+02:00",
+ "generated_at": "2026-11-30T13:44:16+02:00",
  "session_date": "2026-11-30",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,16 +21,11 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 21.3333,
    "prev_close": 21.0,
-   "live_price": 21.35,
+   "live_price": 21.36,
    "print_time": "2026-11-30T12:53:28+02:00",
-   "seen_at": "2026-11-30T13:33:58+02:00",
+   "seen_at": "2026-11-30T13:44:11+02:00",
    "state": "مبدئية"
   }
  ],
- "pending": {
-  "HRHO|breakout60": {
-   "ut": 1796038440,
-   "n": 1
-  }
- }
+ "pending": {}
 }
