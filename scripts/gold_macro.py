@@ -42,7 +42,7 @@ def yahoo_last(sym):
     if not price or not ts: raise SystemExit('no live quote in meta: ' + sym)
     age_h = (now - int(ts)) / 3600
     if age_h > 96: raise SystemExit('live quote stale: %s %dh' % (sym, age_h))
-    return float(price), datetime.datetime.utcfromtimestamp(int(ts)).date().isoformat(), str(m.get('shortName') or '')
+    return float(price), datetime.datetime.utcfromtimestamp(int(ts)).date().isoformat(), str(m.get('shortName') or ''), str(m.get('symbol') or '')
 
 def yahoo_ohlc(sym, days=60):
     now = int(time.time())
@@ -59,9 +59,11 @@ def yahoo_ohlc(sym, days=60):
 # 2027 has no December meeting listed; 16-17 Nov 2027 is a Monetary Policy Strategy Meeting, not a regular one.
 FOMC = ['2026-12-09', '2027-01-27', '2027-03-17', '2027-04-28', '2027-06-09', '2027-07-28', '2027-09-15', '2027-10-27']
 
-# CME 30-day fed funds futures month codes and Yahoo shortName month prefixes, Jan..Dec
+# CME 30-day fed funds futures month codes, Jan..Dec.
 MONTH_CODE = ['F', 'G', 'H', 'J', 'K', 'M', 'N', 'Q', 'U', 'V', 'X', 'Z']
-MONTH_ABBR = ['Ja', 'Fe', 'Mr', 'Ap', 'My', 'Jn', 'Jl', 'Au', 'Sp', 'Oc', 'No', 'De']
+# Yahoo shortName suffix: first 2 letters of the English month (verified live 30 Nov 2026: Fe, Ma, Ma, Ju, Ju, Au, Se, No, De).
+# Mar=May=Ma and Jun=Jul=Ju are ambiguous in the suffix, so meta.symbol equality is the exact check and this is secondary.
+MONTH_ABBR = ['Ja', 'Fe', 'Ma', 'Ap', 'Ma', 'Ju', 'Ju', 'Au', 'Se', 'Oc', 'No', 'De']
 
 def last_business_day(y, m):
     d = datetime.date(y, m, calendar.monthrange(y, m)[1])
@@ -89,7 +91,9 @@ def main():
             print('fedwatch skipped: contract for the %s meeting expired %s' % (meeting, expiry))
         else:
             sym = 'ZQ%s%02d.CBT' % (MONTH_CODE[md.month - 1], md.year % 100)
-            price, zd, short = yahoo_last(sym)
+            price, zd, short, msym = yahoo_last(sym)
+            if msym.upper() != sym.upper():
+                raise SystemExit('contract mismatch: asked %s, Yahoo served %s' % (sym, msym))
             if not short.endswith(MONTH_ABBR[md.month - 1]):
                 raise SystemExit('contract month mismatch: %s shortName "%s"' % (sym, short))
             if not (90 <= price <= 100): raise SystemExit('ZQ price insane: %s' % price)
@@ -102,6 +106,8 @@ def main():
                 r0 = dff['value']
                 before = md.day - 1
                 after = dim - before
+                # month-blend: rpost = (days-in-month x implied-month-rate - before-days x effRate) / after-days; odds = (rpost - effRate) / 25bp.
+                # e.g. 9 Dec 2026: (31 x 4.055 - 8 x 3.88) / 23 = 4.116 -> (4.116 - 3.88) / 0.25 = 94%.
                 rpost = (dim * implied - before * r0) / after
                 p = (rpost - r0) / 0.25 * 100
                 p = max(0.0, min(100.0, p))
