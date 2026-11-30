@@ -5,6 +5,7 @@ import { DATA } from '../data';
 import { RULE_AR, KEYS } from '../shared';
 import { xSig } from './Explain';
 import { IntradayBlock } from './IntradayVotes';
+import { PrelimBlock } from './PrelimSparks';
 import { baseCloseDate } from '../feed';
 import { useLiveStore, overlayRows } from '../livestore';
 import { useTvFile, tvCov, tvPhrase } from '../tvclose';
@@ -52,6 +53,7 @@ export function Signals() {
   return (
     <div className="eg-pad sg">
       <h2 className="eg-h" style={{ marginTop: 56 }}>الإشارات</h2>
+      <PrelimBlock />
       <IntradayBlock />
       <p className="sg-note">باقي الصفحة: وصف للي حصل لحد الإقفال، مش توصية. الأرقام من نفس بيانات صفحات الأسهم.</p>
       <h3 className="sg-h">إشارات اليوم</h3>
