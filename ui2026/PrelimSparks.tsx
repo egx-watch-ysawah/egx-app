@@ -89,3 +89,16 @@ export function PrelimBlock() {
         : <p style={{ ...sub, color: '#fff' }}>مفيش شرارة مبدئية دلوقتي.{start ? <> الفحص بيبدأ الساعة <bdi dir="ltr">{start}</bdi>.</> : null}</p>}
   </section>;
 }
+
+// #/spark pointer: one line to #/signals while preliminary sparks exist (same rule as PrelimBlock: today's file, not stale, in session, a priced allowed state). Nothing shows otherwise.
+const nTxt = (n: number) => n === 1 ? 'فيه شرارة مبدئية واحدة دلوقتي' : n === 2 ? 'فيه شرارتين مبدئيتين دلوقتي' : n <= 10 ? 'فيه ' + n + ' شرارات مبدئية دلوقتي' : 'فيه ' + n + ' شرارة مبدئية دلوقتي';
+export function PrelimLink() {
+  const f = usePrelim();
+  if (!f || !inSessionNow()) return null;
+  const at = f.generated_at ? Date.parse(f.generated_at) : NaN;
+  if (!(isFinite(at) && (Date.now() - at) / 60000 <= STALE_MIN) || f.session_date !== cairoYmd(new Date())) return null;
+  const allowed = ['مبدئية', 'رجعت تحت المستوى', 'رجع فوق 30', 'ملغية'];
+  const n = Array.isArray(f.entries) ? f.entries.filter(e => e && e.code && ok(e.live_price) && allowed.includes(e.state)).length : 0;
+  if (!n) return null;
+  return <p style={{ ...sub, color: '#fff', margin: '0 0 12px' }} data-prelim-link="1">{nTxt(n)}، مش مؤكدة لحد الإقفال. <Link to="/signals" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, color: '#25b896' }}>شوفها في صفحة إشارات ←</Link></p>;
+}
