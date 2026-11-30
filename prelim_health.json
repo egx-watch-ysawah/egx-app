@@ -23,5 +23,73 @@
    "outcome": "built"
   }
  ],
- "days": {}
+ "days": {
+  "2026-11-29": {
+   "codes": {
+    "BONY": [
+     4.13,
+     4.13,
+     0.0,
+     1205999,
+     1205999,
+     0.0,
+     1795955377
+    ],
+    "HRHO": [
+     26.82,
+     26.82,
+     0.0,
+     3284732,
+     3284732,
+     0.0,
+     1795955395
+    ],
+    "MASR": [
+     6.55,
+     6.55,
+     0.0,
+     3095757,
+     3095757,
+     0.0,
+     1795955306
+    ],
+    "ORHD": [
+     10.88,
+     10.88,
+     0.0,
+     25939551,
+     25939551,
+     0.0,
+     1795955376
+    ],
+    "PHAR": [
+     100.0,
+     100.0,
+     0.0,
+     130428,
+     130428,
+     0.0,
+     1795955348
+    ],
+    "UNIP": [
+     0.31,
+     0.31,
+     0.0,
+     20470278,
+     20470278,
+     0.0,
+     1795955364
+    ]
+   },
+   "compared": 6,
+   "share_above_0_5pct": 0.0,
+   "max_abs_diff_pct": 0.0,
+   "max_code": "BONY",
+   "volume_compared": 6,
+   "share_volume_diff_above_10pct": 0.0,
+   "max_abs_volume_diff_pct": 0.0,
+   "max_volume_code": "BONY"
+  }
+ },
+ "note": "prelim vs official close and volume, per day, when the official bar arrived. diff = prelim/official - 1 in percent. codes[c] = [prelim_close, official_close, close_diff, prelim_volume, official_volume, volume_diff, prelim_update_time_epoch]."
 }
