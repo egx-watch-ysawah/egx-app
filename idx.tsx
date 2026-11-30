@@ -129,13 +129,22 @@ const normQ = (s: string) => String(s || '').toLowerCase().replace(/[\u064B-\u06
 const dmyS = (iso: any) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); return m ? +m[3] + '/' + +m[2] + '/' + m[1] : ''; };
 const freshB = (v: any, sess?: string) => !!(v && Number.isFinite(v.close) && Number.isFinite(v.chg) && v.date && (!sess || String(v.date).slice(0, 10) >= String(sess).slice(0, 10)));
 // One rule for the tiles: they wait for the published file (up to 5 s) instead of showing an older cached or live value first, so the first read and later reads show the same number.
+// One in-flight fetch shared across mounts (same 20 s pattern as fetchEgx30Q): the early-return card and the post-list card share one request, so a remount never discards a nearly done fetch and starts over. A failed fetch is not held: the next caller retries.
+let sCache: { at: number; p: Promise<any> } | null = null;
+const fetchIndices = (): Promise<any> => {
+  if (sCache && Date.now() - sCache.at < 20000) return sCache.p;
+  const p = fetch(INDICES_URL + '?t=' + Math.floor(Date.now() / 20000), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  p.then(x => { if (x == null && sCache && sCache.p === p) sCache = null; });
+  sCache = { at: Date.now(), p };
+  return p;
+};
 function useStatic(): any {
   const [j, setJ] = useState<any>(null);
   const [tried, setTried] = useState(false);
   useEffect(() => { const t = setTimeout(() => setTried(true), 5000); return () => clearTimeout(t); }, []);
   useEffect(() => {
     let dead = false;
-    const go = () => fetch(INDICES_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(x => { if (!dead) { if (x) setJ(x); setTried(true); } });
+    const go = () => fetchIndices().then(x => { if (!dead) { if (x) setJ(x); setTried(true); } });
     go(); window.addEventListener('egx-refresh', go);
     const tm = setInterval(() => { if (document.visibilityState === 'visible' && inSessionNow()) go(); }, 60000);
     return () => { dead = true; clearInterval(tm); window.removeEventListener('egx-refresh', go); };
