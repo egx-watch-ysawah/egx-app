@@ -1,0 +1,28 @@
+name: gold-macro
+# Refreshes gold/macro.json (Fed rate, real yield, dollar index, Fed-meeting odds, key levels) from free keyless sources.
+# Daily after US data (22:50 UTC) plus a midday run for the futures-derived odds.
+# If any fetch or sanity check fails, the script exits non-zero and the existing file stays untouched (the page shows its dates).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "50 22 * * *"
+    - cron: "50 12 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: gold-macro
+jobs:
+  calc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 scripts/gold_macro.py
+      - name: Commit if changed
+        run: |
+          git config user.name "gold-macro"; git config user.email "actions@users.noreply.github.com"
+          git add gold/macro.json
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -m "gold macro $(date -u +%F)"; git pull --rebase --autostash -q && git push
