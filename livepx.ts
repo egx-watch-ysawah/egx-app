@@ -13,12 +13,15 @@ export const FILE_STALE_MIN = 30; // file-based live sources (live_prices.json, 
 export const HOLD_OLD_CLOSE = ['ARCC', 'CIEB', 'ISPH', 'OBRI', 'TAQA']; // prev-close mismatch under investigation: stay on the last close until cleared
 export type LivePx = { price: number; chg: number; chg_abs: number; prev: number; volume: number; has_ref?: boolean; last_trade?: boolean; ref_src?: string; ref_date?: string }; // has_ref === false: the writer has no official close for this code, so price only (no change, no arrow)
 export type LiveFile = { fetched_at_utc: string; source?: string; prices: Record<string, LivePx>; held_back?: Record<string, string> } | null;
+import { getIndex } from './sharedidx';
+import { loadStoreIndex, refFromStoreIndex } from './storeindex';
 let cur: LiveFile = null; let lastAt = 0; let busy = false; const subs = new Set<(f: LiveFile) => void>(); let timer: any = null;
 // Last-session close for stocks that are not in the bundled data: idx/index.json rows {code, close, date}. Used only as the day-change reference and the sanity check.
 export const IDXREF: Record<string, [number, string]> = {}; let refTried = 0;
 async function loadRef() {
   if (Object.keys(IDXREF).length || Date.now() - refTried < 60000) return; refTried = Date.now();
-  try { const r = await fetch('idx/index.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return; const j = await r.json(); for (const x of (j && Array.isArray(j.rows) ? j.rows : [])) if (x && x.code && x.close > 0 && /^\d{4}-\d{2}-\d{2}$/.test(String(x.date || ''))) IDXREF[String(x.code)] = [x.close, String(x.date)]; } catch { /* no reference: those rows stay hidden */ }
+  try { const j = await getIndex(); if (!j) return; for (const x of (j && Array.isArray(j.rows) ? j.rows : [])) if (x && x.code && x.close > 0 && /^\d{4}-\d{2}-\d{2}$/.test(String(x.date || ''))) IDXREF[String(x.code)] = [x.close, String(x.date)]; } catch { /* no reference: those rows stay hidden */ }
+  try { const si = await loadStoreIndex(); const r = refFromStoreIndex(si, new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })); Object.keys(r).forEach(k => { IDXREF[k] = r[k]; }); } catch { /* the idx reference stays */ }
 }
 async function load() {
   if (busy || Date.now() - lastAt < 4000) return; busy = true; lastAt = Date.now(); await loadRef();
