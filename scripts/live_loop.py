@@ -32,8 +32,12 @@ def commit():
     for _ in range(3):
         if sh('git pull --rebase --autostash -q && git push -q').returncode == 0:
             return
-        time.sleep(5)
-    print('push failed 3 times, will retry next round')
+        sh('git rebase --abort >/dev/null 2>&1')      # a failed pull can leave the checkout in the middle of a rebase, which would kill every later round
+        time.sleep(float(os.environ.get('LOOP_GIT_SLEEP', '5')))
+    # Three failures: drop the local commit and take origin as it is. The writers read their old state from the checkout files (live_prices.json, egx30_level.json,
+    # signals_prelim.json, signals_votes_intraday.json), so after the reset they start from the last PUSHED copy and the next round rebuilds the files.
+    sh('git rebase --abort >/dev/null 2>&1; git fetch origin -q && git reset --hard origin/main')
+    print('push failed 3 times, reset to origin/main, the next round rebuilds the files')
 
 def main():
     sleep_s = int(os.environ.get('LOOP_SLEEP', '600'))
