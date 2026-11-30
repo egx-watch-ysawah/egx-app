@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { LiveHero, GramCard, OwnChart, useLive, fromHigh, GOLD_SKIN, GOLD_SKIN2 } from '../ui2026/GoldVisual';
-import { VerdictVisual, ForecastBoard, GoldFacts, GOLD_SKIN3, GOLD_SKIN3B } from '../ui2026/GoldForecast';
+import { VerdictVisual, ForecastBoard, GoldFacts, SpecBoard, NewsBoard, GOLD_SKIN3, GOLD_SKIN3B } from '../ui2026/GoldForecast';
 // All gold code in this one file (flag, data, cards, styles). Isolated from the EGX code.
 
 // Keep numbers, signs and % in left-to-right order inside Arabic lines (wraps number tokens only; text unchanged).
@@ -83,7 +83,7 @@ function TVChart({ h = 420, cap }: { h?: number; cap?: string[] }) {
 // v2 preview (bigger chart + inner tabs). Open with #/gold?v2=1. Public tab is unchanged until V2_LIVE = true.
 export const V2_LIVE = true;
 function v2On(): boolean { if (V2_LIVE) return true; try { return /[?&]v2=1/.test(location.hash + location.search); } catch (e) { return false; } }
-const TABS: { id: string; label: string }[] = [{ id: 'ov', label: 'الذهب' }, { id: 'fc', label: 'التوقعات' }];
+const TABS: { id: string; label: string }[] = [{ id: 'ov', label: 'الذهب' }, { id: 'sp', label: 'المضارب' }, { id: 'fc', label: 'المستثمر' }, { id: 'nw', label: 'الأخبار' }];
 const Eff = ({ t }: any) => <P className="gld-eff">{Rng(t)}</P>;
 const URLRE = /(https?:\/\/[^\s)،]+)/;
 const Txt = ({ t }: { t: string }) => <>{String(t).split(URLRE).map((x: string, i: number) => i % 2 ? <a key={i} href={x} target="_blank" rel="noreferrer" dir="ltr">المصدر</a> : <React.Fragment key={i}>{Rng(x)}</React.Fragment>)}</>;
@@ -102,7 +102,7 @@ function GoldTabsV2({ overview }: { overview: any }) {
   const [t, setT] = React.useState(() => { const k = hq('tab'); return TABS.some(x => x.id === k) ? k : 'ov'; });
   return <>
     <div className="gld-tabs" role="tablist" ref={barRef}>{TABS.map(x => <button key={x.id} role="tab" aria-selected={t === x.id} className={t === x.id ? 'on' : ''} onClick={() => setT(x.id)}>{x.label}</button>)}</div>
-    {t === 'ov' ? overview : <ForecastBoard />}</>;
+    {t === 'ov' ? overview : t === 'sp' ? <SpecBoard /> : t === 'nw' ? <NewsBoard /> : <ForecastBoard />}</>;
 }
 
 export function GoldTab() {
