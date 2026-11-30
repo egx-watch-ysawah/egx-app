@@ -1,5 +1,5 @@
 import React from 'react';
-import { buildStock } from './clientidx';
+import { buildStock, strengthOf } from './clientidx';
 import { hasFile } from './ui2026/FileIndex';
 // Step 2 of the one-store plan: the stock page reads bars from store/CODE.json (written by scripts/store_build.py) and computes the indicators with the same
 // engine as before (buildStock). Display only. The in-session overlay (live_prices.json, prelim_bars.json, intraday votes) is NOT read here and is not changed:
@@ -31,6 +31,14 @@ export function storeToStock(code: string, name: string, f: any): any | null {
   const hc = typeof f.historyCount === 'number' && f.historyCount >= s.bars.length ? f.historyCount : s.bars.length; // the store keeps the last bars only: the true count when the file has it, else the bars length
   const strs = (x: any) => (Array.isArray(x) ? x.filter((y: any) => typeof y === 'string') : []);
   s = { ...s, name, source: undefined, sourceName: storeSource(f), historyCount: hc, qualityChecked: false, storeFile: true, storeStatus: f.status, storeAsOf: f.as_of, storeNotes: strs(f.notes), storeLimits: strs(f.limits), storeSegments: segs, storeTvFrom: tvLast ? tvLast.from : null, storeTvVolFinal: tvLast ? tvLast.volume_final !== false : null, storeTvOnly: tvOnly, storeLastSrc: lastSrc === 'TradingView' ? 'TradingView' : 'Starta Markets', storeZero: typeof f.zero_volume_dropped === 'number' ? f.zero_volume_dropped : 0, short: s.short || f.status === 'short', no200: !!s.no200 || strs(f.limits).includes('sma200_not_calculated') }; // zero_volume null = unknown: no line
+  if (strs(f.limits).includes('trend_vote_absent') && s.votes && f.status !== 'flagged') { // under 200 sessions: no SMA200, so no trend vote; strength is partial (same rule as the store limits and the reviewed tv_stocks numbers)
+    const v = { ...s.votes }; delete v.trend; s = { ...s, votes: v, strengthPartial: true, plan: s.plan ? { ...s.plan, strength: strengthOf(v, (s.fire || []).length) } : s.plan };
+  }
+  if (!tvOnly && tvLast && tvLast.volume_final === false && String(segs[segs.length - 1].source) === 'TradingView' && f.status !== 'flagged' && s.votes) { // the last stored bar is a TradingView bar whose volume is not final (the file's own segment says volume_final false). mkdata.py's rule, the reference engine: that volume is not measured unless it is at least 150% of the 20-bar average, so the volume vote is dropped on that bar. The close and volx stay as stored; only a mixed file ending on TradingView (the six) is affected, a TradingView-only file keeps its votes as the stored bars give them.
+    const bars = s.bars || []; const vv = bars.slice(-21, -1).map((x: any[]) => +x[5]); const av = vv.length ? vv.reduce((a: number, b: number) => a + b, 0) / vv.length : NaN; // the 20 bars before the last one: the engine's vavg excludes the current bar
+    const lastVol = bars.length ? +(bars[bars.length - 1] as any[])[5] : NaN;
+    if (!(av > 0 && lastVol / av >= 1.5)) { const v = { ...s.votes, vol: 0 }; s = { ...s, votes: v, storeTvVolNotMeasured: true, plan: s.plan ? { ...s.plan, strength: strengthOf(v, (s.fire || []).length) } : s.plan }; }
+  }
   if (tvOnly) s.tvfile = true; // the bars are TradingView bars already: withTv must not append another TradingView close
   if (f.status === 'flagged') {
     const jd: [string, number | null][] = Array.isArray(f.jumps) ? f.jumps.map((q: any) => (Array.isArray(q) ? [q[0], typeof q[1] === 'number' ? q[1] : null] : [q, null])).filter((q: any) => ymd(q[0])) : []; // the data engineer's jump list (a jump can sit before the first stored bar): never recomputed here
