@@ -1,35 +1,35 @@
 {
- "price_session": "2026-11-29",
- "generated_utc": "2026-11-29T18:24:15Z",
+ "price_session": "2026-11-30",
+ "generated_utc": "2026-11-30T14:41:08Z",
  "source": "TradingView scanner egypt/scan (single source, not cross-checked, reuse terms unverified)",
- "expected_session": "2026-11-29",
+ "expected_session": "2026-11-30",
  "up_to_date": true,
  "note": "Peer groups are the feed's own labels, not EGX official sectors. Medians exclude the stock itself. Hint only, not fair value.",
  "stocks": {
   "ORHD": {
    "group": "Real Estate Development (wider group; feed label is Homebuilding)",
    "feed_industry": "Homebuilding",
-   "price_session": "2026-11-29",
-   "price": 10.88,
-   "pb": 2.09,
-   "pe": 7.41,
+   "price_session": "2026-11-30",
+   "price": 10.85,
+   "pb": 2.08,
+   "pe": 7.39,
    "pe_src": "feed:earnings_per_share_basic_ttm",
    "n_pb": 24,
-   "median_pb": 2.76,
+   "median_pb": 2.91,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": "cheaper",
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -44,27 +44,27 @@
   "MASR": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 6.55,
-   "pb": 1.04,
-   "pe": 4.55,
+   "price_session": "2026-11-30",
+   "price": 6.74,
+   "pb": 1.07,
+   "pe": 4.69,
    "pb_src": "reviewed-study:book value per share (9M 2026 statements, as of 30 Sep 2026)",
    "n_pb": 24,
-   "median_pb": 2.76,
+   "median_pb": 2.91,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 8,
-   "median_pe": 12.18,
+   "median_pe": 12.26,
    "vs_pe": "cheaper",
    "range_pe": [
-    7.650571465262617,
-    207.9120412925122
+    7.878515474508797,
+    208.90900091918263
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -79,26 +79,26 @@
   "BONY": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 4.13,
+   "price_session": "2026-11-30",
+   "price": 4.18,
    "pb": null,
    "pe": null,
    "n_pb": 24,
-   "median_pb": 2.76,
+   "median_pb": 2.91,
    "vs_pb": null,
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": false,
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -113,15 +113,15 @@
   "HRHO": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-11-29",
-   "price": 26.82,
-   "pb": 1.07,
+   "price_session": "2026-11-30",
+   "price": 26.3,
+   "pb": 1.05,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 3.44,
+   "median_pb": 3.46,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.8608360093909383,
+    0.895917100682732,
     5.056890012642225
    ],
    "comparable_pb": true,
@@ -131,8 +131,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.19546443867163,
-    34.161490683229815
+    11.798778347258303,
+    34.62732919254658
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -147,26 +147,26 @@
   "PHAR": {
    "group": "Pharmaceuticals (Health Technology sector)",
    "feed_industry": "Pharmaceuticals: Other",
-   "price_session": "2026-11-29",
-   "price": 100,
-   "pb": 2.69,
-   "pe": 15.49,
+   "price_session": "2026-11-30",
+   "price": 103.9,
+   "pb": 2.8,
+   "pe": 16.09,
    "n_pb": 10,
    "median_pb": 5.56,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.3452218246266536,
-    12.217877601389773
+    1.3960004453244748,
+    12.262107194140324
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 6,
-   "median_pe": 21.07,
+   "median_pe": 21.26,
    "vs_pe": "cheaper",
    "range_pe": [
-    13.914738209783334,
-    123.10059626851317
+    14.162628530906511,
+    127.74732320318009
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -181,16 +181,16 @@
   "UNIP": {
    "group": "Containers/Packaging",
    "feed_industry": "Pulp & Paper",
-   "price_session": "2026-11-29",
-   "price": 0.31,
-   "pb": 1.44,
+   "price_session": "2026-11-30",
+   "price": 0.325,
+   "pb": 1.51,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 2.42,
+   "median_pb": 2.51,
    "vs_pb": "cheaper",
    "range_pb": [
     0.3689440873179442,
-    17.67206976254269
+    17.57118823602717
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -212,26 +212,26 @@
   "COMI": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-11-29",
-   "price": 125.12,
-   "pb": 1.65,
-   "pe": 6.34,
+   "price_session": "2026-11-30",
+   "price": 124,
+   "pb": 1.63,
+   "pe": 6.28,
    "n_pb": 7,
-   "median_pb": 1.0,
+   "median_pb": 1.03,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5773751859191839,
-    2.2605478378244817
+    0.6228653520825136,
+    2.389904192034063
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.34,
+   "median_pe": 4.43,
    "vs_pe": "dearer",
    "range_pe": [
-    2.564780128394448,
-    7.948818319714245
+    2.7668537142679495,
+    8.049126584136616
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -246,10 +246,10 @@
   "ETEL": {
    "group": "Major Telecommunications",
    "feed_industry": "Major Telecommunications",
-   "price_session": "2026-11-29",
-   "price": 137,
-   "pb": 2.83,
-   "pe": 7.8,
+   "price_session": "2026-11-30",
+   "price": 134,
+   "pb": 2.77,
+   "pe": 7.63,
    "n_pb": 0,
    "median_pb": null,
    "vs_pb": null,
@@ -274,28 +274,28 @@
   "TMGH": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 81,
-   "pb": 1.66,
-   "pe": 10.15,
+   "price_session": "2026-11-30",
+   "price": 86,
+   "pb": 1.76,
+   "pe": 10.78,
    "pb_src": "reviewed-study:book value per share (9M 2026 statements, as of 30 Sep 2026)",
    "pe_src": "feed:earnings_per_share_basic_ttm",
    "n_pb": 24,
-   "median_pb": 2.76,
+   "median_pb": 2.91,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": "cheaper",
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -310,10 +310,10 @@
   "SWDY": {
    "group": "Electrical Products",
    "feed_industry": "Electrical Products",
-   "price_session": "2026-11-29",
-   "price": 116.4,
-   "pb": 3.54,
-   "pe": 15.28,
+   "price_session": "2026-11-30",
+   "price": 117.39,
+   "pb": 3.57,
+   "pe": 15.41,
    "n_pb": 0,
    "median_pb": null,
    "vs_pb": null,
@@ -338,10 +338,10 @@
   "EAST": {
    "group": "Tobacco",
    "feed_industry": "Tobacco",
-   "price_session": "2026-11-29",
-   "price": 33.9,
-   "pb": 5.22,
-   "pe": 7.99,
+   "price_session": "2026-11-30",
+   "price": 34.12,
+   "pb": 5.26,
+   "pe": 8.04,
    "n_pb": 0,
    "median_pb": null,
    "vs_pb": null,
@@ -366,16 +366,16 @@
   "TAQA": {
    "group": "Electric Utilities",
    "feed_industry": "Electric Utilities",
-   "price_session": "2026-11-29",
-   "price": 13.47,
-   "pb": 4.12,
+   "price_session": "2026-11-30",
+   "price": 13.54,
+   "pb": 3.43,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    26.316345727028683,
-    26.316345727028683
+    27.66915386078759,
+    27.66915386078759
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -397,16 +397,16 @@
   "SKPC": {
    "group": "Chemicals: Specialty + Agricultural",
    "feed_industry": "Chemicals: Specialty",
-   "price_session": "2026-11-29",
-   "price": 15,
-   "pb": 2.5,
+   "price_session": "2026-11-30",
+   "price": 15.1,
+   "pb": 2.52,
    "pe": null,
    "n_pb": 7,
-   "median_pb": 2.87,
+   "median_pb": 2.82,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4759666860288066,
-    5.027509897668528
+    0.47319406455679414,
+    5.052956673803575
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -415,8 +415,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.741675981748548,
-    9.475441203411565
+    6.945080720529219,
+    9.294278095548272
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -431,16 +431,16 @@
   "ABUK": {
    "group": "Chemicals: Agricultural",
    "feed_industry": "Chemicals: Agricultural",
-   "price_session": "2026-11-29",
-   "price": 73.41,
-   "pb": 2.87,
+   "price_session": "2026-11-30",
+   "price": 72,
+   "pb": 2.82,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 2.64,
+   "median_pb": 2.6,
    "vs_pb": "dearer",
    "range_pb": [
-    0.4759666860288066,
-    5.027509897668528
+    0.47319406455679414,
+    5.052956673803575
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -449,8 +449,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.741675981748548,
-    6.741675981748548
+    6.945080720529219,
+    6.945080720529219
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -465,16 +465,16 @@
   "ORAS": {
    "group": "Engineering & Construction",
    "feed_industry": "Engineering & Construction",
-   "price_session": "2026-11-29",
-   "price": 780.02,
-   "pb": 1.5,
-   "pe": 5.81,
+   "price_session": "2026-11-30",
+   "price": 785,
+   "pb": 1.51,
+   "pe": 5.84,
    "n_pb": 7,
-   "median_pb": 3.57,
+   "median_pb": 3.58,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.2485178210225292,
-    5.398001933612633
+    1.2624677408104905,
+    5.2368675475346445
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -483,8 +483,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    9.88950276243094,
-    47.53521126760563
+    10,
+    50.4225352112676
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -499,26 +499,26 @@
   "PHDC": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 11.11,
+   "price_session": "2026-11-30",
+   "price": 11.17,
    "pb": 1.57,
    "pe": null,
    "n_pb": 23,
-   "median_pb": 2.78,
+   "median_pb": 2.91,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -533,26 +533,26 @@
   "ADIB": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-11-29",
-   "price": 46.41,
-   "pb": 1.47,
-   "pe": 4.24,
+   "price_session": "2026-11-30",
+   "price": 48.47,
+   "pb": 1.53,
+   "pe": 4.43,
    "n_pb": 7,
-   "median_pb": 1.0,
+   "median_pb": 1.03,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5773751859191839,
-    2.2605478378244817
+    0.6228653520825136,
+    2.389904192034063
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.8,
+   "median_pe": 4.93,
    "vs_pe": "cheaper",
    "range_pe": [
-    2.564780128394448,
-    7.948818319714245
+    2.7668537142679495,
+    8.049126584136616
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -567,16 +567,16 @@
   "FWRY": {
    "group": "Technology Services",
    "feed_industry": "Packaged Software",
-   "price_session": "2026-11-29",
-   "price": 17.25,
-   "pb": 5.79,
-   "pe": 16.58,
+   "price_session": "2026-11-30",
+   "price": 18,
+   "pb": 6.05,
+   "pe": 17.3,
    "n_pb": 3,
-   "median_pb": 8.56,
+   "median_pb": 8.63,
    "vs_pb": "cheaper",
    "range_pb": [
-    3.6783027599136195,
-    12.318477716574863
+    3.844419658748428,
+    12.151560674344852
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -585,8 +585,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.77823577906018,
-    60.294117647058826
+    13.355317394888706,
+    59.47712418300654
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -601,26 +601,26 @@
   "RMDA": {
    "group": "Pharmaceuticals: Major",
    "feed_industry": "Pharmaceuticals: Major",
-   "price_session": "2026-11-29",
-   "price": 5.08,
-   "pb": 4.08,
-   "pe": 27.31,
+   "price_session": "2026-11-30",
+   "price": 5.13,
+   "pb": 4.12,
+   "pe": 27.58,
    "n_pb": 9,
-   "median_pb": 5.63,
+   "median_pb": 5.67,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.3452218246266536,
-    12.217877601389773
+    1.3960004453244748,
+    12.262107194140324
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 5,
-   "median_pe": 14.83,
+   "median_pe": 14.94,
    "vs_pe": "dearer",
    "range_pe": [
-    13.914738209783334,
-    123.10059626851317
+    14.162628530906511,
+    127.74732320318009
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -635,16 +635,16 @@
   "RAYA": {
    "group": "Technology Services",
    "feed_industry": "Information Technology Services",
-   "price_session": "2026-11-29",
-   "price": 6.2,
-   "pb": 3.68,
-   "pe": 12.78,
+   "price_session": "2026-11-30",
+   "price": 6.48,
+   "pb": 3.84,
+   "pe": 13.36,
    "n_pb": 3,
-   "median_pb": 8.56,
+   "median_pb": 8.63,
    "vs_pb": "cheaper",
    "range_pb": [
-    5.793937358300445,
-    12.318477716574863
+    6.045847678226551,
+    12.151560674344852
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -653,8 +653,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    16.58175526290493,
-    60.294117647058826
+    17.302701143900798,
+    59.47712418300654
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -669,16 +669,16 @@
   "ORWE": {
    "group": "Home Furnishings",
    "feed_industry": "Home Furnishings",
-   "price_session": "2026-11-29",
-   "price": 24.31,
-   "pb": 0.81,
-   "pe": 5.3,
+   "price_session": "2026-11-30",
+   "price": 24.56,
+   "pb": 0.82,
+   "pe": 5.35,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    3.176508139163741,
-    3.176508139163741
+    3.2812001276731566,
+    3.2812001276731566
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -700,16 +700,16 @@
   "MFPC": {
    "group": "Chemicals: Agricultural",
    "feed_industry": "Chemicals: Agricultural",
-   "price_session": "2026-11-29",
-   "price": 36.79,
-   "pb": 2.23,
-   "pe": 6.74,
+   "price_session": "2026-11-30",
+   "price": 37.9,
+   "pb": 2.3,
+   "pe": 6.95,
    "n_pb": 5,
-   "median_pb": 2.87,
+   "median_pb": 2.82,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4759666860288066,
-    5.027509897668528
+    0.47319406455679414,
+    5.052956673803575
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -731,16 +731,16 @@
   "MCQE": {
    "group": "Construction Materials",
    "feed_industry": "Construction Materials",
-   "price_session": "2026-11-29",
-   "price": 177.61,
-   "pb": 4.0,
-   "pe": 6.68,
+   "price_session": "2026-11-30",
+   "price": 179.27,
+   "pb": 4.04,
+   "pe": 6.74,
    "n_pb": 4,
-   "median_pb": 2.14,
+   "median_pb": 2.19,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5554314169885401,
-    3.7610773187171946
+    0.5586235515689341,
+    3.880359680846573
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -749,8 +749,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    8.490040042576917,
-    8.490040042576917
+    8.347272205045027,
+    8.347272205045027
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -765,16 +765,16 @@
   "LCSW": {
    "group": "Producer Manufacturing",
    "feed_industry": "Building Products",
-   "price_session": "2026-11-29",
-   "price": 43.96,
-   "pb": 0.85,
-   "pe": 43.91,
+   "price_session": "2026-11-30",
+   "price": 41.66,
+   "pb": 0.8,
+   "pe": 41.61,
    "n_pb": 4,
-   "median_pb": 4.1,
+   "median_pb": 4.11,
    "vs_pb": "cheaper",
    "range_pb": [
-    2.422927819826472,
-    5.788742474634783
+    2.4460033228724387,
+    5.81680910481483
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -783,8 +783,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    15.279400375421694,
-    33.0188679245283
+    15.409354038408527,
+    33.333333333333336
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -799,16 +799,16 @@
   "JUFO": {
    "group": "Food: Meat/Fish/Dairy",
    "feed_industry": "Food: Meat/Fish/Dairy",
-   "price_session": "2026-11-29",
-   "price": 22.17,
-   "pb": 3.73,
-   "pe": 14.6,
+   "price_session": "2026-11-30",
+   "price": 22.35,
+   "pb": 3.76,
+   "pe": 14.72,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    5.2060870386296765,
-    5.2060870386296765
+    5.241815086933998,
+    5.241815086933998
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -830,16 +830,16 @@
   "ISPH": {
    "group": "Medical Distributors",
    "feed_industry": "Medical Distributors",
-   "price_session": "2026-11-29",
-   "price": 10.14,
-   "pb": 3.03,
-   "pe": 10.51,
+   "price_session": "2026-11-30",
+   "price": 10.17,
+   "pb": 3.04,
+   "pe": 10.54,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    14.663935524628137,
-    15.897995314651551
+    14.859582288416256,
+    16.3450705484719
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -861,16 +861,16 @@
   "ISMA": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-11-29",
-   "price": 20.38,
-   "pb": 8.73,
+   "price_session": "2026-11-30",
+   "price": 22.12,
+   "pb": 9.48,
    "pe": null,
    "n_pb": 13,
-   "median_pb": 6.02,
+   "median_pb": 6.2,
    "vs_pb": "dearer",
    "range_pb": [
-    1.6277442023239534,
-    39.05870936438622
+    1.6602990863704326,
+    38.85076592500173
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -892,17 +892,17 @@
   "ICFC": {
    "group": "Chemicals: Agricultural",
    "feed_industry": "Chemicals: Agricultural",
-   "price_session": "2026-11-29",
-   "price": 28.02,
-   "pb": 2.34,
+   "price_session": "2026-11-30",
+   "price": 28.67,
+   "pb": 2.4,
    "pe": null,
    "pb_src": "reviewed-study:book value per share (9M 2026 statements, as of 30 Sep 2026)",
    "n_pb": 6,
-   "median_pb": 2.75,
+   "median_pb": 2.71,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4759666860288066,
-    5.027509897668528
+    0.47319406455679414,
+    5.052956673803575
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -911,8 +911,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.741675981748548,
-    6.741675981748548
+    6.945080720529219,
+    6.945080720529219
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -927,26 +927,26 @@
   "HDBK": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-11-29",
-   "price": 99.26,
-   "pb": 2.26,
-   "pe": 5.3,
+   "price_session": "2026-11-30",
+   "price": 104.94,
+   "pb": 2.39,
+   "pe": 5.6,
    "n_pb": 7,
-   "median_pb": 1.0,
+   "median_pb": 1.03,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5773751859191839,
-    2.104098815578232
+    0.6228653520825136,
+    2.1306510013088285
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.34,
+   "median_pe": 4.43,
    "vs_pe": "dearer",
    "range_pe": [
-    2.564780128394448,
-    7.948818319714245
+    2.7668537142679495,
+    8.049126584136616
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -961,26 +961,26 @@
   "ELKA": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 1.5,
+   "price_session": "2026-11-30",
+   "price": 1.51,
    "pb": 0.45,
    "pe": null,
    "n_pb": 23,
-   "median_pb": 2.78,
+   "median_pb": 2.91,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.9294832073367207,
-    20.921737546567854
+    0.9554096660160781,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -995,26 +995,26 @@
   "EFIH": {
    "group": "Technology Services",
    "feed_industry": "Packaged Software",
-   "price_session": "2026-11-29",
-   "price": 24.6,
-   "pb": 8.56,
+   "price_session": "2026-11-30",
+   "price": 24.8,
+   "pb": 8.63,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 5.79,
+   "median_pb": 6.05,
    "vs_pb": "dearer",
    "range_pb": [
-    3.6783027599136195,
-    12.318477716574863
+    3.844419658748428,
+    12.151560674344852
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 16.58,
+   "median_pe": 17.3,
    "vs_pe": null,
    "range_pe": [
-    12.77823577906018,
-    60.294117647058826
+    13.355317394888706,
+    59.47712418300654
    ],
    "comparable_pe": false,
    "range_pe_show": true,
@@ -1029,16 +1029,16 @@
   "EFID": {
    "group": "Food: Specialty/Candy",
    "feed_industry": "Food: Specialty/Candy",
-   "price_session": "2026-11-29",
-   "price": 21,
-   "pb": 6.32,
-   "pe": 12.64,
+   "price_session": "2026-11-30",
+   "price": 21.5,
+   "pb": 6.47,
+   "pe": 12.94,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    3.6082664121871595,
-    10.59915611814346
+    3.5911082222550808,
+    10.021647404146028
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -1060,9 +1060,9 @@
   "DSCW": {
    "group": "Apparel/Footwear",
    "feed_industry": "Apparel/Footwear",
-   "price_session": "2026-11-29",
-   "price": 1.45,
-   "pb": 2.14,
+   "price_session": "2026-11-30",
+   "price": 1.48,
+   "pb": 2.18,
    "pe": null,
    "pb_src": "reviewed-study:book value per share (9M 2026 statements, as of 30 Sep 2026)",
    "n_pb": 0,
@@ -1089,17 +1089,17 @@
   "ARCC": {
    "group": "Construction Materials",
    "feed_industry": "Construction Materials",
-   "price_session": "2026-11-29",
-   "price": 67.3,
-   "pb": 4.46,
+   "price_session": "2026-11-30",
+   "price": 67.15,
+   "pb": 4.45,
    "pe": null,
    "pb_src": "reviewed-study:book value per share (9M 2026 statements, as of 30 Sep 2026)",
    "n_pb": 5,
-   "median_pb": 3.46,
+   "median_pb": 3.41,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5554314169885401,
-    4.002015315859753
+    0.5586235515689341,
+    4.039419434008095
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -1108,8 +1108,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.675085219051485,
-    8.490040042576917
+    6.73747270547469,
+    8.347272205045027
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1124,10 +1124,10 @@
   "AMOC": {
    "group": "Oil Refining/Marketing",
    "feed_industry": "Oil Refining/Marketing",
-   "price_session": "2026-11-29",
-   "price": 11.95,
-   "pb": 2.03,
-   "pe": 4.48,
+   "price_session": "2026-11-30",
+   "price": 12.01,
+   "pb": 2.04,
+   "pe": 4.5,
    "n_pb": 0,
    "median_pb": null,
    "vs_pb": null,
@@ -1152,30 +1152,30 @@
   "UEGC": {
    "group": "Engineering & Construction",
    "feed_industry": "Engineering & Construction",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 1.46,
    "pb": 0.8,
    "pe": null,
    "pb_src": "reviewed-study:book value per share (9M 2026 statements, as of 30 Sep 2026)",
    "n_pb": 8,
-   "median_pb": 3.16,
+   "median_pb": 3.24,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.2485178210225292,
-    5.398001933612633
+    1.2624677408104905,
+    5.2368675475346445
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 9.89,
+   "median_pe": 10,
    "vs_pe": null,
    "range_pe": [
-    5.806773139721878,
-    47.53521126760563
+    5.843846202253371,
+    50.4225352112676
    ],
    "comparable_pe": false,
-   "range_pe_show": true,
+   "range_pe_show": false,
    "reason_pe": "no_own_figure",
    "quality_pb": "ok",
    "quality_pe": "weak",
@@ -1187,16 +1187,16 @@
   "MEPA": {
    "group": "Containers/Packaging",
    "feed_industry": "Containers/Packaging",
-   "price_session": "2026-11-29",
-   "price": 1.35,
-   "pb": 3.86,
+   "price_session": "2026-11-30",
+   "price": 1.41,
+   "pb": 4.03,
    "pe": null,
    "n_pb": 3,
    "median_pb": 0.98,
    "vs_pb": "dearer",
    "range_pb": [
     0.3689440873179442,
-    17.67206976254269
+    17.57118823602717
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -1218,16 +1218,16 @@
   "ETRS": {
    "group": "Other Transportation",
    "feed_industry": "Other Transportation",
-   "price_session": "2026-11-29",
-   "price": 11.1,
-   "pb": 2.07,
-   "pe": 13.73,
+   "price_session": "2026-11-30",
+   "price": 11,
+   "pb": 2.05,
+   "pe": 13.6,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    4.997880803767694,
-    11.453763931122984
+    4.942597423794493,
+    11.70012097233815
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -1236,8 +1236,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    14.399297369759164,
-    14.399297369759164
+    14.70900938381177,
+    14.70900938381177
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1252,26 +1252,26 @@
   "AMER": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 3.7,
-   "pb": 1.72,
+   "price_session": "2026-11-30",
+   "price": 3.73,
+   "pb": 1.73,
    "pe": null,
    "n_pb": 23,
-   "median_pb": 2.78,
+   "median_pb": 2.91,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1286,26 +1286,26 @@
   "MCRO": {
    "group": "Pharmaceuticals: Major",
    "feed_industry": "Pharmaceuticals: Major",
-   "price_session": "2026-11-29",
-   "price": 1.32,
-   "pb": 5.5,
+   "price_session": "2026-11-30",
+   "price": 1.31,
+   "pb": 5.46,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 5.63,
+   "median_pb": 5.67,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.3452218246266536,
-    12.217877601389773
+    1.3960004453244748,
+    12.262107194140324
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 6,
-   "median_pe": 21.07,
+   "median_pe": 21.26,
    "vs_pe": null,
    "range_pe": [
-    13.914738209783334,
-    123.10059626851317
+    14.162628530906511,
+    127.74732320318009
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1320,17 +1320,17 @@
   "ENGC": {
    "group": "Building Products",
    "feed_industry": "Building Products",
-   "price_session": "2026-11-29",
-   "price": 37.2,
-   "pb": 1.62,
+   "price_session": "2026-11-30",
+   "price": 37.73,
+   "pb": 1.64,
    "pe": null,
    "pb_src": "reviewed-study:book value per share (9M 2026 statements, as of 30 Sep 2026)",
    "n_pb": 3,
-   "median_pb": 2.42,
+   "median_pb": 2.45,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.8485251374606861,
-    5.788742474634783
+    0.8041300552004591,
+    5.81680910481483
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -1339,8 +1339,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    33.0188679245283,
-    43.907311226528165
+    33.333333333333336,
+    41.6100679184978
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1355,9 +1355,9 @@
   "MPRC": {
    "group": "Movies/Entertainment",
    "feed_industry": "Movies/Entertainment",
-   "price_session": "2026-11-29",
-   "price": 39.48,
-   "pb": 1.81,
+   "price_session": "2026-11-30",
+   "price": 38.69,
+   "pb": 1.78,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -1383,26 +1383,26 @@
   "ATQA": {
    "group": "Producer Manufacturing",
    "feed_industry": "Metal Fabrication",
-   "price_session": "2026-11-29",
-   "price": 9.57,
-   "pb": 4.65,
+   "price_session": "2026-11-30",
+   "price": 9.58,
+   "pb": 4.66,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 2.98,
+   "median_pb": 3.01,
    "vs_pb": "dearer",
    "range_pb": [
-    0.8485251374606861,
-    5.788742474634783
+    0.8041300552004591,
+    5.81680910481483
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 33.02,
+   "median_pe": 33.33,
    "vs_pe": null,
    "range_pe": [
-    15.279400375421694,
-    43.907311226528165
+    15.409354038408527,
+    41.6100679184978
    ],
    "comparable_pe": false,
    "range_pe_show": true,
@@ -1417,16 +1417,16 @@
   "POUL": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-11-29",
-   "price": 7,
-   "pb": 1.63,
+   "price_session": "2026-11-30",
+   "price": 7.14,
+   "pb": 1.66,
    "pe": null,
    "n_pb": 13,
-   "median_pb": 8.71,
+   "median_pb": 8.66,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.8830121101437969,
-    39.05870936438622
+    1.8936505966417845,
+    38.85076592500173
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -1448,9 +1448,9 @@
   "MTIE": {
    "group": "Electronics Distributors",
    "feed_industry": "Electronics Distributors",
-   "price_session": "2026-11-29",
-   "price": 6.78,
-   "pb": 3.04,
+   "price_session": "2026-11-30",
+   "price": 6.82,
+   "pb": 3.05,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -1476,16 +1476,16 @@
   "MBSC": {
    "group": "Construction Materials",
    "feed_industry": "Construction Materials",
-   "price_session": "2026-11-29",
-   "price": 342.11,
-   "pb": 3.76,
+   "price_session": "2026-11-30",
+   "price": 352.96,
+   "pb": 3.88,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 2.14,
+   "median_pb": 2.19,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5554314169885401,
-    4.002015315859753
+    0.5586235515689341,
+    4.039419434008095
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -1494,8 +1494,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.675085219051485,
-    8.490040042576917
+    6.73747270547469,
+    8.347272205045027
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1510,16 +1510,16 @@
   "SCEM": {
    "group": "Construction Materials",
    "feed_industry": "Construction Materials",
-   "price_session": "2026-11-29",
-   "price": 100.5,
-   "pb": 3.46,
-   "pe": 8.49,
+   "price_session": "2026-11-30",
+   "price": 98.81,
+   "pb": 3.41,
+   "pe": 8.35,
    "n_pb": 4,
-   "median_pb": 2.29,
+   "median_pb": 2.43,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5554314169885401,
-    4.002015315859753
+    0.5586235515689341,
+    4.039419434008095
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -1528,8 +1528,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.675085219051485,
-    6.675085219051485
+    6.73747270547469,
+    6.73747270547469
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1544,26 +1544,26 @@
   "EXPA": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-11-29",
-   "price": 14.29,
-   "pb": 0.9,
-   "pe": 3.92,
+   "price_session": "2026-11-30",
+   "price": 13.99,
+   "pb": 0.88,
+   "pe": 3.84,
    "n_pb": 7,
-   "median_pb": 1.47,
+   "median_pb": 1.53,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.5773751859191839,
-    2.2605478378244817
+    0.6228653520825136,
+    2.389904192034063
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.8,
+   "median_pe": 4.93,
    "vs_pe": "cheaper",
    "range_pe": [
-    2.564780128394448,
-    7.948818319714245
+    2.7668537142679495,
+    8.049126584136616
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -1578,26 +1578,26 @@
   "OCDI": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 23.83,
-   "pb": 1.84,
-   "pe": 7.65,
+   "price_session": "2026-11-30",
+   "price": 24.54,
+   "pb": 1.9,
+   "pe": 7.88,
    "n_pb": 23,
-   "median_pb": 2.78,
+   "median_pb": 2.91,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 8,
-   "median_pe": 12.18,
+   "median_pe": 12.26,
    "vs_pe": "cheaper",
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -1612,16 +1612,16 @@
   "EGAL": {
    "group": "Aluminum + Steel",
    "feed_industry": "Aluminum",
-   "price_session": "2026-11-29",
-   "price": 299.5,
-   "pb": 3.65,
-   "pe": 7.98,
+   "price_session": "2026-11-30",
+   "price": 301.69,
+   "pb": 3.67,
+   "pe": 8.03,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    6.370840261252249,
-    6.370840261252249
+    6.606417955800162,
+    6.606417955800162
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -1643,16 +1643,16 @@
   "CLHO": {
    "group": "Hospital/Nursing Management",
    "feed_industry": "Hospital/Nursing Management",
-   "price_session": "2026-11-29",
-   "price": 14.7,
-   "pb": 5.63,
-   "pe": 43.39,
+   "price_session": "2026-11-30",
+   "price": 14.75,
+   "pb": 5.65,
+   "pe": 43.54,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    5.3054246994241545,
-    5.3054246994241545
+    5.457615001008703,
+    5.457615001008703
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -1661,8 +1661,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    25.35092169795366,
-    25.35092169795366
+    26.078132927447992,
+    26.078132927447992
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1677,16 +1677,16 @@
   "CCAP": {
    "group": "Investment Managers",
    "feed_industry": "Investment Managers",
-   "price_session": "2026-11-29",
-   "price": 5.57,
+   "price_session": "2026-11-30",
+   "price": 5.81,
    "pb": null,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 1.92,
+   "median_pb": 1.96,
    "vs_pb": null,
    "range_pb": [
-    0.695233709785175,
-    57.646356033452804
+    0.709074503394987,
+    58.2437275985663
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -1695,8 +1695,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    13.219178082191782,
-    25.196195143375594
+    13.356164383561644,
+    25.46087077125784
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1711,16 +1711,16 @@
   "AIFI": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-11-29",
-   "price": 2.61,
-   "pb": 18.35,
+   "price_session": "2026-11-30",
+   "price": 2.57,
+   "pb": 18.07,
    "pe": null,
    "n_pb": 13,
-   "median_pb": 6.02,
+   "median_pb": 6.2,
    "vs_pb": "dearer",
    "range_pb": [
-    1.6277442023239534,
-    39.05870936438622
+    1.6602990863704326,
+    38.85076592500173
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -1742,16 +1742,16 @@
   "ALCN": {
    "group": "Other Transportation",
    "feed_industry": "Other Transportation",
-   "price_session": "2026-11-29",
-   "price": 31.15,
-   "pb": 11.45,
-   "pe": 14.4,
+   "price_session": "2026-11-30",
+   "price": 31.82,
+   "pb": 11.7,
+   "pe": 14.71,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    2.071142823023645,
-    4.997880803767694
+    2.0524838786720805,
+    4.942597423794493
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -1760,8 +1760,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    13.727430126143952,
-    13.727430126143952
+    13.60375958446698,
+    13.60375958446698
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1776,16 +1776,16 @@
   "ASCM": {
    "group": "Construction Materials",
    "feed_industry": "Construction Materials",
-   "price_session": "2026-11-29",
-   "price": 46.19,
-   "pb": 0.82,
+   "price_session": "2026-11-30",
+   "price": 55,
+   "pb": 0.98,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 3.61,
+   "median_pb": 3.64,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.5554314169885401,
-    4.002015315859753
+    0.5586235515689341,
+    4.039419434008095
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -1794,8 +1794,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.675085219051485,
-    8.490040042576917
+    6.73747270547469,
+    8.347272205045027
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1810,26 +1810,26 @@
   "DAPH": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 85.45,
-   "pb": 3.1,
+   "price_session": "2026-11-30",
+   "price": 92.46,
+   "pb": 3.35,
    "pe": null,
    "n_pb": 23,
-   "median_pb": 2.73,
+   "median_pb": 2.9,
    "vs_pb": "dearer",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1844,16 +1844,16 @@
   "EGCH": {
    "group": "Chemicals: Agricultural",
    "feed_industry": "Chemicals: Agricultural",
-   "price_session": "2026-11-29",
-   "price": 10.3,
-   "pb": 0.48,
+   "price_session": "2026-11-30",
+   "price": 10.24,
+   "pb": 0.47,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 2.87,
+   "median_pb": 2.82,
    "vs_pb": "cheaper",
    "range_pb": [
-    2.2329977463656885,
-    5.027509897668528
+    2.3003700621706873,
+    5.052956673803575
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -1862,8 +1862,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.741675981748548,
-    6.741675981748548
+    6.945080720529219,
+    6.945080720529219
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1878,26 +1878,26 @@
   "EHDR": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 2.11,
-   "pb": 2.03,
+   "price_session": "2026-11-30",
+   "price": 2.18,
+   "pb": 2.1,
    "pe": null,
    "n_pb": 23,
-   "median_pb": 2.78,
+   "median_pb": 2.91,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1912,26 +1912,26 @@
   "ELSH": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 10.65,
-   "pb": 1.8,
+   "price_session": "2026-11-30",
+   "price": 11.22,
+   "pb": 1.89,
    "pe": null,
    "n_pb": 23,
-   "median_pb": 2.78,
+   "median_pb": 2.91,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1946,26 +1946,26 @@
   "EMFD": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 12.5,
-   "pb": 0.95,
+   "price_session": "2026-11-30",
+   "price": 12.6,
+   "pb": 0.96,
    "pe": null,
    "n_pb": 23,
-   "median_pb": 2.78,
+   "median_pb": 2.91,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1980,16 +1980,16 @@
   "GBCO": {
    "group": "Wholesale Distributors",
    "feed_industry": "Wholesale Distributors",
-   "price_session": "2026-11-29",
-   "price": 21.89,
+   "price_session": "2026-11-30",
+   "price": 21.92,
    "pb": 0.71,
-   "pe": 9.7,
+   "pe": 9.71,
    "n_pb": 4,
-   "median_pb": 3.07,
+   "median_pb": 3.08,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.9823699233161002,
-    5.285620826799863
+    0.9866333235152881,
+    5.337542445923633
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -1998,8 +1998,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    232.80542986425337,
-    232.80542986425337
+    228.5067873303167,
+    228.5067873303167
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2014,26 +2014,26 @@
   "GPIM": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 1.6,
    "pb": 13.84,
    "pe": null,
    "n_pb": 23,
-   "median_pb": 2.73,
+   "median_pb": 2.9,
    "vs_pb": "dearer",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2048,16 +2048,16 @@
   "HELI": {
    "group": "Homebuilding",
    "feed_industry": "Homebuilding",
-   "price_session": "2026-11-29",
-   "price": 6.57,
-   "pb": 2.52,
+   "price_session": "2026-11-30",
+   "price": 6.73,
+   "pb": 2.58,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 3.15,
+   "median_pb": 3.35,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.5803780264239207,
-    9.75413958526772
+    1.603365343171905,
+    10.59317935623646
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -2079,16 +2079,16 @@
   "IDRE": {
    "group": "Homebuilding",
    "feed_industry": "Homebuilding",
-   "price_session": "2026-11-29",
-   "price": 40.34,
-   "pb": 9.75,
+   "price_session": "2026-11-30",
+   "price": 43.81,
+   "pb": 10.59,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 2.3,
+   "median_pb": 2.33,
    "vs_pb": "dearer",
    "range_pb": [
-    1.5803780264239207,
-    4.206342443672823
+    1.603365343171905,
+    4.606650618835609
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -2110,16 +2110,16 @@
   "IEEC": {
    "group": "Engineering & Construction",
    "feed_industry": "Engineering & Construction",
-   "price_session": "2026-11-29",
-   "price": 0.675,
-   "pb": 2.74,
-   "pe": 47.54,
+   "price_session": "2026-11-30",
+   "price": 0.716,
+   "pb": 2.91,
+   "pe": 50.42,
    "n_pb": 7,
-   "median_pb": 3.57,
+   "median_pb": 3.58,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.2485178210225292,
-    5.398001933612633
+    1.2624677408104905,
+    5.2368675475346445
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -2128,8 +2128,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    5.806773139721878,
-    9.88950276243094
+    5.843846202253371,
+    10
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2144,16 +2144,16 @@
   "MPCO": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-11-29",
-   "price": 1.94,
-   "pb": 8.71,
+   "price_session": "2026-11-30",
+   "price": 1.93,
+   "pb": 8.66,
    "pe": null,
    "n_pb": 13,
-   "median_pb": 6.02,
+   "median_pb": 6.2,
    "vs_pb": "dearer",
    "range_pb": [
-    1.6277442023239534,
-    39.05870936438622
+    1.6602990863704326,
+    38.85076592500173
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -2175,29 +2175,29 @@
   "NCCW": {
    "group": "Engineering & Construction",
    "feed_industry": "Engineering & Construction",
-   "price_session": "2026-11-29",
-   "price": 5.34,
-   "pb": 4.1,
+   "price_session": "2026-11-30",
+   "price": 5.37,
+   "pb": 4.13,
    "pe": null,
    "n_pb": 7,
-   "median_pb": 2.74,
+   "median_pb": 2.91,
    "vs_pb": "dearer",
    "range_pb": [
-    1.2485178210225292,
-    5.398001933612633
+    1.2624677408104905,
+    5.2368675475346445
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 9.89,
+   "median_pe": 10,
    "vs_pe": null,
    "range_pe": [
-    5.806773139721878,
-    47.53521126760563
+    5.843846202253371,
+    50.4225352112676
    ],
    "comparable_pe": false,
-   "range_pe_show": true,
+   "range_pe_show": false,
    "reason_pe": "no_own_figure",
    "quality_pb": "ok",
    "quality_pe": "weak",
@@ -2209,26 +2209,26 @@
   "OBRI": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 23.54,
-   "pb": 2.78,
-   "pe": 11.45,
+   "price_session": "2026-11-30",
+   "price": 24.68,
+   "pb": 2.91,
+   "pe": 12.01,
    "n_pb": 23,
-   "median_pb": 2.73,
+   "median_pb": 2.9,
    "vs_pb": "dearer",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 8,
-   "median_pe": 11.63,
-   "vs_pe": "cheaper",
+   "median_pe": 11.69,
+   "vs_pe": "dearer",
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -2243,26 +2243,26 @@
   "PRDC": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 6.6,
-   "pb": 0.93,
-   "pe": 10.34,
+   "price_session": "2026-11-30",
+   "price": 6.94,
+   "pb": 0.98,
+   "pe": 10.87,
    "n_pb": 23,
-   "median_pb": 2.78,
+   "median_pb": 2.91,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 8,
-   "median_pe": 12.18,
+   "median_pe": 12.26,
    "vs_pe": "cheaper",
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -2277,16 +2277,16 @@
   "SDTI": {
    "group": "Hotels/Resorts/Cruise lines",
    "feed_industry": "Hotels/Resorts/Cruise lines",
-   "price_session": "2026-11-29",
-   "price": 86,
-   "pb": 8.93,
+   "price_session": "2026-11-30",
+   "price": 84,
+   "pb": 8.72,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 3.5,
+   "median_pb": 3.55,
    "vs_pb": "dearer",
    "range_pb": [
-    0.6415991712186854,
-    9.791391820580476
+    0.6710303258617442,
+    9.976912928759894
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -2295,8 +2295,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    11.870615744349182,
-    11.870615744349182
+    12.034294621979736,
+    12.034294621979736
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2311,26 +2311,26 @@
   "SIPC": {
    "group": "Pharmaceuticals: Major",
    "feed_industry": "Pharmaceuticals: Major",
-   "price_session": "2026-11-29",
-   "price": 4.81,
-   "pb": 11.24,
+   "price_session": "2026-11-30",
+   "price": 4.8,
+   "pb": 11.22,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 5.5,
+   "median_pb": 5.46,
    "vs_pb": "dearer",
    "range_pb": [
-    1.3452218246266536,
-    12.217877601389773
+    1.3960004453244748,
+    12.262107194140324
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 6,
-   "median_pe": 21.07,
+   "median_pe": 21.26,
    "vs_pe": null,
    "range_pe": [
-    13.914738209783334,
-    123.10059626851317
+    14.162628530906511,
+    127.74732320318009
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2345,26 +2345,26 @@
   "ZMID": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 6.51,
-   "pb": 2.47,
-   "pe": 9.45,
+   "price_session": "2026-11-30",
+   "price": 6.65,
+   "pb": 2.52,
+   "pe": 9.65,
    "n_pb": 23,
-   "median_pb": 2.78,
+   "median_pb": 2.91,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 8,
-   "median_pe": 12.18,
+   "median_pe": 12.26,
    "vs_pe": "cheaper",
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -2379,16 +2379,16 @@
   "AIH": {
    "group": "Financial Conglomerates",
    "feed_industry": "Financial Conglomerates",
-   "price_session": "2026-11-29",
-   "price": 0.804,
-   "pb": 6.15,
+   "price_session": "2026-11-30",
+   "price": 0.809,
+   "pb": 6.18,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 2.19,
+   "median_pb": 2.27,
    "vs_pb": "dearer",
    "range_pb": [
-    1.1850501367365542,
-    12.019973762114416
+    1.1709206927985414,
+    12.274110350227692
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -2397,8 +2397,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.5,
-    54.91803278688525
+    6.4225,
+    56.88524590163934
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2413,16 +2413,16 @@
   "AMIA": {
    "group": "Investment holdings (manual group)",
    "feed_industry": "Finance/Rental/Leasing",
-   "price_session": "2026-11-29",
-   "price": 15.52,
-   "pb": 4.56,
-   "pe": 18.94,
+   "price_session": "2026-11-30",
+   "price": 16.02,
+   "pb": 4.71,
+   "pe": 19.55,
    "n_pb": 6,
    "median_pb": 0.98,
    "vs_pb": "dearer",
    "range_pb": [
-    0.695233709785175,
-    6.145849258523162
+    0.709074503394987,
+    6.184069714110993
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -2431,8 +2431,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.5,
-    34.161490683229815
+    6.4225,
+    34.62732919254658
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2447,15 +2447,15 @@
   "ASPI": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-11-29",
-   "price": 0.319,
-   "pb": 0.86,
+   "price_session": "2026-11-30",
+   "price": 0.332,
+   "pb": 0.9,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 3.44,
+   "median_pb": 3.46,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.9908080039272026,
+    1.0043190221625735,
     5.056890012642225
    ],
    "comparable_pb": true,
@@ -2465,8 +2465,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.19546443867163,
-    34.161490683229815
+    11.798778347258303,
+    34.62732919254658
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2481,26 +2481,26 @@
   "ATLC": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 5.4,
    "pb": 1.61,
    "pe": null,
    "n_pb": 23,
-   "median_pb": 2.78,
+   "median_pb": 2.91,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2515,15 +2515,15 @@
   "BTFH": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-11-29",
-   "price": 2.2,
-   "pb": 0.99,
-   "pe": 34.16,
+   "price_session": "2026-11-30",
+   "price": 2.23,
+   "pb": 1.0,
+   "pe": 34.63,
    "n_pb": 9,
-   "median_pb": 3.44,
+   "median_pb": 3.46,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.8608360093909383,
+    0.895917100682732,
     5.056890012642225
    ],
    "comparable_pb": true,
@@ -2533,8 +2533,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.19546443867163,
-    12.19546443867163
+    11.798778347258303,
+    11.798778347258303
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2549,10 +2549,10 @@
   "CIEB": {
    "group": "Bank P/B table (manual group)",
    "feed_industry": "Major Banks",
-   "price_session": "2026-11-29",
-   "price": 22.97,
-   "pb": 1.19,
-   "pe": 4.49,
+   "price_session": "2026-11-30",
+   "price": 23.28,
+   "pb": 1.21,
+   "pe": 4.55,
    "n_pb": 7,
    "median_pb": 1.27,
    "vs_pb": "cheaper",
@@ -2564,11 +2564,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.8,
+   "median_pe": 4.93,
    "vs_pe": "cheaper",
    "range_pe": [
-    3.9234528581626487,
-    7.948818319714245
+    3.841085058481138,
+    8.049126584136616
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -2583,9 +2583,9 @@
   "CNFN": {
    "group": "Finance/Rental/Leasing",
    "feed_industry": "Finance/Rental/Leasing",
-   "price_session": "2026-11-29",
-   "price": 3.89,
-   "pb": 1.06,
+   "price_session": "2026-11-30",
+   "price": 3.99,
+   "pb": 1.08,
    "pe": null,
    "pb_src": "reviewed-study:book value per share (9M 2026 statements, as of 30 Sep 2026)",
    "n_pb": 2,
@@ -2593,7 +2593,7 @@
    "vs_pb": null,
    "range_pb": [
     0.5960816707533814,
-    4.560480731087375
+    4.707403435052818
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -2602,8 +2602,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    18.936066373840898,
-    18.936066373840898
+    19.546120058565155,
+    19.546120058565155
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2618,16 +2618,16 @@
   "CSAG": {
    "group": "Other Transportation",
    "feed_industry": "Other Transportation",
-   "price_session": "2026-11-29",
-   "price": 37.97,
-   "pb": 5.0,
+   "price_session": "2026-11-30",
+   "price": 37.55,
+   "pb": 4.94,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    2.071142823023645,
-    11.453763931122984
+    2.0524838786720805,
+    11.70012097233815
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -2636,8 +2636,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    13.727430126143952,
-    14.399297369759164
+    13.60375958446698,
+    14.70900938381177
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2652,16 +2652,16 @@
   "EGTS": {
    "group": "Electric Utilities",
    "feed_industry": "Electric Utilities",
-   "price_session": "2026-11-29",
-   "price": 12.45,
-   "pb": 26.32,
+   "price_session": "2026-11-30",
+   "price": 13.09,
+   "pb": 27.67,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    4.121017802674531,
-    4.121017802674531
+    3.430966371968447,
+    3.430966371968447
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -2683,8 +2683,8 @@
   "ISMQ": {
    "group": "Steel",
    "feed_industry": "Steel",
-   "price_session": "2026-11-29",
-   "price": 6.56,
+   "price_session": "2026-11-30",
+   "price": 7,
    "pb": null,
    "pe": null,
    "n_pb": 0,
@@ -2711,8 +2711,8 @@
   "KABO": {
    "group": "Apparel/Footwear",
    "feed_industry": "Apparel/Footwear",
-   "price_session": "2026-11-29",
-   "price": 7.48,
+   "price_session": "2026-11-30",
+   "price": 7.45,
    "pb": null,
    "pe": null,
    "n_pb": 0,
@@ -2739,16 +2739,16 @@
   "MOED": {
    "group": "Miscellaneous Commercial Services",
    "feed_industry": "Miscellaneous Commercial Services",
-   "price_session": "2026-11-29",
-   "price": 0.488,
+   "price_session": "2026-11-30",
+   "price": 0.524,
    "pb": 0.13,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    1.0791918803163203,
-    10.415468959934707
+    1.0700902620485921,
+    10.622386599110438
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -2770,26 +2770,26 @@
   "MPCI": {
    "group": "Pharmaceuticals: Major",
    "feed_industry": "Pharmaceuticals: Major",
-   "price_session": "2026-11-29",
-   "price": 317,
-   "pb": 8.83,
-   "pe": 13.91,
+   "price_session": "2026-11-30",
+   "price": 329.9,
+   "pb": 9.19,
+   "pe": 14.48,
    "n_pb": 9,
-   "median_pb": 5.5,
+   "median_pb": 5.46,
    "vs_pb": "dearer",
    "range_pb": [
-    1.3452218246266536,
-    12.217877601389773
+    1.3960004453244748,
+    12.262107194140324
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 5,
-   "median_pe": 27.31,
+   "median_pe": 27.58,
    "vs_pe": "cheaper",
    "range_pe": [
-    14.064531379269589,
-    123.10059626851317
+    14.162628530906511,
+    127.74732320318009
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -2804,16 +2804,16 @@
   "OFH": {
    "group": "Financial Conglomerates",
    "feed_industry": "Financial Conglomerates",
-   "price_session": "2026-11-29",
-   "price": 0.718,
+   "price_session": "2026-11-30",
+   "price": 0.735,
    "pb": null,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 4.17,
+   "median_pb": 4.23,
    "vs_pb": null,
    "range_pb": [
-    1.1850501367365542,
-    12.019973762114416
+    1.1709206927985414,
+    12.274110350227692
    ],
    "comparable_pb": false,
    "range_pb_show": true,
@@ -2822,8 +2822,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.5,
-    54.91803278688525
+    6.4225,
+    56.88524590163934
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2838,9 +2838,9 @@
   "OIH": {
    "group": "Wireless Telecommunications",
    "feed_industry": "Wireless Telecommunications",
-   "price_session": "2026-11-29",
-   "price": 1.6,
-   "pb": 7.11,
+   "price_session": "2026-11-30",
+   "price": 1.58,
+   "pb": 7.02,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -2866,16 +2866,16 @@
   "PRCL": {
    "group": "Specialty Stores",
    "feed_industry": "Specialty Stores",
-   "price_session": "2026-11-29",
-   "price": 18.38,
+   "price_session": "2026-11-30",
+   "price": 19.58,
    "pb": null,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    9.189838937944598,
-    9.189838937944598
+    9.515001452570251,
+    9.515001452570251
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -2884,8 +2884,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.758084807222675,
-    12.758084807222675
+    13.209501961074523,
+    13.209501961074523
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2900,16 +2900,16 @@
   "SVCE": {
    "group": "Construction Materials",
    "feed_industry": "Construction Materials",
-   "price_session": "2026-11-29",
-   "price": 8.7,
+   "price_session": "2026-11-30",
+   "price": 8.75,
    "pb": 0.56,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 3.61,
+   "median_pb": 3.64,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.8244674964533082,
-    4.002015315859753
+    0.9817214181626316,
+    4.039419434008095
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -2918,8 +2918,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.675085219051485,
-    8.490040042576917
+    6.73747270547469,
+    8.347272205045027
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2934,8 +2934,8 @@
   "VALU": {
    "group": "Finance/Rental/Leasing",
    "feed_industry": "Finance/Rental/Leasing",
-   "price_session": "2026-11-29",
-   "price": 9.28,
+   "price_session": "2026-11-30",
+   "price": 9.39,
    "pb": null,
    "pe": null,
    "n_pb": 2,
@@ -2943,7 +2943,7 @@
    "vs_pb": null,
    "range_pb": [
     0.5960816707533814,
-    4.560480731087375
+    4.707403435052818
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -2952,8 +2952,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    18.936066373840898,
-    18.936066373840898
+    19.546120058565155,
+    19.546120058565155
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2968,16 +2968,16 @@
   "ZEOT": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-11-29",
-   "price": 12.9,
+   "price_session": "2026-11-30",
+   "price": 13.08,
    "pb": null,
    "pe": null,
    "n_pb": 14,
-   "median_pb": 7.36,
+   "median_pb": 7.43,
    "vs_pb": null,
    "range_pb": [
-    1.6277442023239534,
-    39.05870936438622
+    1.6602990863704326,
+    38.85076592500173
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -2999,16 +2999,16 @@
   "ACAMD": {
    "group": "Investment Managers",
    "feed_industry": "Investment Managers",
-   "price_session": "2026-11-29",
-   "price": 1.93,
-   "pb": 57.65,
-   "pe": 13.22,
+   "price_session": "2026-11-30",
+   "price": 1.95,
+   "pb": 58.24,
+   "pe": 13.36,
    "n_pb": 4,
-   "median_pb": 1.87,
+   "median_pb": 1.89,
    "vs_pb": "dearer",
    "range_pb": [
-    0.695233709785175,
-    2.993968671806072
+    0.709074503394987,
+    3.1241412227541625
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -3017,8 +3017,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    25.196195143375594,
-    25.196195143375594
+    25.46087077125784,
+    25.46087077125784
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3033,16 +3033,16 @@
   "BIGP": {
    "group": "Wholesale Distributors",
    "feed_industry": "Wholesale Distributors",
-   "price_session": "2026-11-29",
-   "price": 0.202,
-   "pb": 2.56,
+   "price_session": "2026-11-30",
+   "price": 0.209,
+   "pb": 2.65,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 2.28,
+   "median_pb": 2.25,
    "vs_pb": "dearer",
    "range_pb": [
-    0.7102710581254166,
-    5.285620826799863
+    0.7112444766609928,
+    5.337542445923633
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -3051,8 +3051,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    9.698715108551173,
-    232.80542986425337
+    9.71200708905627,
+    228.5067873303167
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3067,16 +3067,16 @@
   "BINV": {
    "group": "Investment Managers",
    "feed_industry": "Investment Managers",
-   "price_session": "2026-11-29",
-   "price": 52.19,
-   "pb": 1.92,
+   "price_session": "2026-11-30",
+   "price": 53.11,
+   "pb": 1.96,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 2.4,
+   "median_pb": 2.48,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.695233709785175,
-    57.646356033452804
+    0.709074503394987,
+    58.2437275985663
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -3085,8 +3085,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    13.219178082191782,
-    25.196195143375594
+    13.356164383561644,
+    25.46087077125784
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3101,16 +3101,16 @@
   "ELWA": {
    "group": "Hotels/Resorts/Cruise lines",
    "feed_industry": "Hotels/Resorts/Cruise lines",
-   "price_session": "2026-11-29",
-   "price": 1.09,
-   "pb": 0.64,
+   "price_session": "2026-11-30",
+   "price": 1.14,
+   "pb": 0.67,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 8.93,
+   "median_pb": 8.72,
    "vs_pb": "cheaper",
    "range_pb": [
-    3.504065452169392,
-    9.791391820580476
+    3.5523815220942483,
+    9.976912928759894
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -3119,8 +3119,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    11.870615744349182,
-    11.870615744349182
+    12.034294621979736,
+    12.034294621979736
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3135,16 +3135,16 @@
   "EPPK": {
    "group": "Containers/Packaging",
    "feed_industry": "Containers/Packaging",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 9.78,
    "pb": 0.98,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 3.86,
+   "median_pb": 4.03,
    "vs_pb": "cheaper",
    "range_pb": [
     0.3689440873179442,
-    17.67206976254269
+    17.57118823602717
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -3166,16 +3166,16 @@
   "MBEG": {
    "group": "Wholesale Distributors",
    "feed_industry": "Wholesale Distributors",
-   "price_session": "2026-11-29",
-   "price": 5.09,
-   "pb": 5.29,
+   "price_session": "2026-11-30",
+   "price": 5.14,
+   "pb": 5.34,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 1.77,
+   "median_pb": 1.82,
    "vs_pb": "dearer",
    "range_pb": [
-    0.7102710581254166,
-    3.5716517066872147
+    0.7112444766609928,
+    3.505702841354798
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -3184,8 +3184,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    9.698715108551173,
-    232.80542986425337
+    9.71200708905627,
+    228.5067873303167
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3200,16 +3200,16 @@
   "MHOT": {
    "group": "Hotels/Resorts/Cruise lines",
    "feed_industry": "Hotels/Resorts/Cruise lines",
-   "price_session": "2026-11-29",
-   "price": 15.23,
-   "pb": 3.5,
-   "pe": 11.87,
+   "price_session": "2026-11-30",
+   "price": 15.44,
+   "pb": 3.55,
+   "pe": 12.03,
    "n_pb": 3,
-   "median_pb": 8.93,
+   "median_pb": 8.72,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.6415991712186854,
-    9.791391820580476
+    0.6710303258617442,
+    9.976912928759894
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -3231,16 +3231,16 @@
   "MMAT": {
    "group": "Hotels/Resorts/Cruise lines",
    "feed_industry": "Hotels/Resorts/Cruise lines",
-   "price_session": "2026-11-29",
-   "price": 4.75,
-   "pb": 9.79,
+   "price_session": "2026-11-30",
+   "price": 4.84,
+   "pb": 9.98,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 3.5,
+   "median_pb": 3.55,
    "vs_pb": "dearer",
    "range_pb": [
-    0.6415991712186854,
-    8.931334652955336
+    0.6710303258617442,
+    8.723629195909863
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -3249,8 +3249,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    11.870615744349182,
-    11.870615744349182
+    12.034294621979736,
+    12.034294621979736
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3265,16 +3265,16 @@
   "ODIN": {
    "group": "Investment Managers",
    "feed_industry": "Investment Managers",
-   "price_session": "2026-11-29",
-   "price": 2.07,
-   "pb": 2.99,
+   "price_session": "2026-11-30",
+   "price": 2.16,
+   "pb": 3.12,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 1.87,
+   "median_pb": 1.89,
    "vs_pb": "dearer",
    "range_pb": [
-    0.695233709785175,
-    57.646356033452804
+    0.709074503394987,
+    58.2437275985663
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -3283,8 +3283,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    13.219178082191782,
-    25.196195143375594
+    13.356164383561644,
+    25.46087077125784
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3299,16 +3299,16 @@
   "SCTS": {
    "group": "Miscellaneous Commercial Services",
    "feed_industry": "Miscellaneous Commercial Services",
-   "price_session": "2026-11-29",
-   "price": 452.02,
-   "pb": 10.42,
+   "price_session": "2026-11-30",
+   "price": 461,
+   "pb": 10.62,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    0.12513654756470943,
-    1.0791918803163203
+    0.13436793222112245,
+    1.0700902620485921
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -3330,16 +3330,16 @@
   "SEIG": {
    "group": "Investment Managers",
    "feed_industry": "Investment Managers",
-   "price_session": "2026-11-29",
-   "price": 218,
-   "pb": 1.81,
-   "pe": 25.2,
+   "price_session": "2026-11-30",
+   "price": 220.29,
+   "pb": 1.83,
+   "pe": 25.46,
    "n_pb": 4,
-   "median_pb": 2.46,
+   "median_pb": 2.54,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.695233709785175,
-    57.646356033452804
+    0.709074503394987,
+    58.2437275985663
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -3348,8 +3348,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    13.219178082191782,
-    13.219178082191782
+    13.356164383561644,
+    13.356164383561644
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3364,16 +3364,16 @@
   "SPHT": {
    "group": "Hotels/Resorts/Cruise lines",
    "feed_industry": "Hotels/Resorts/Cruise lines",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 1.42,
    "pb": 2.22,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 6.22,
+   "median_pb": 6.14,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.6415991712186854,
-    9.791391820580476
+    0.6710303258617442,
+    9.976912928759894
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -3382,8 +3382,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    11.870615744349182,
-    11.870615744349182
+    12.034294621979736,
+    12.034294621979736
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3398,16 +3398,16 @@
   "TRTO": {
    "group": "Miscellaneous Commercial Services",
    "feed_industry": "Miscellaneous Commercial Services",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 0.059,
    "pb": 2.82,
    "pe": 31.05,
    "n_pb": 3,
-   "median_pb": 1.08,
+   "median_pb": 1.07,
    "vs_pb": "dearer",
    "range_pb": [
-    0.12513654756470943,
-    10.415468959934707
+    0.13436793222112245,
+    10.622386599110438
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -3429,9 +3429,9 @@
   "AFMC": {
    "group": "Food Retail",
    "feed_industry": "Food Retail",
-   "price_session": "2026-11-29",
-   "price": 135.01,
-   "pb": 17.69,
+   "price_session": "2026-11-30",
+   "price": 140.37,
+   "pb": 18.39,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -3457,26 +3457,26 @@
   "AMII": {
    "group": "Producer Manufacturing",
    "feed_industry": "Building Products",
-   "price_session": "2026-11-29",
-   "price": 8.25,
-   "pb": 5.79,
+   "price_session": "2026-11-30",
+   "price": 8.29,
+   "pb": 5.82,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 2.98,
+   "median_pb": 3.01,
    "vs_pb": "dearer",
    "range_pb": [
-    0.8485251374606861,
-    4.65238379978707
+    0.8041300552004591,
+    4.657245224865217
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 33.02,
+   "median_pe": 33.33,
    "vs_pe": null,
    "range_pe": [
-    15.279400375421694,
-    43.907311226528165
+    15.409354038408527,
+    41.6100679184978
    ],
    "comparable_pe": false,
    "range_pe_show": true,
@@ -3491,16 +3491,16 @@
   "APSW": {
    "group": "Textiles",
    "feed_industry": "Textiles",
-   "price_session": "2026-11-29",
-   "price": 7.43,
-   "pb": 30.3,
+   "price_session": "2026-11-30",
+   "price": 7.5,
+   "pb": 30.58,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    1.749831126834846,
-    6.63894764168408
+    1.7475173005514282,
+    6.681504998361541
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -3522,16 +3522,16 @@
   "BIOC": {
    "group": "Medical Distributors",
    "feed_industry": "Medical Distributors",
-   "price_session": "2026-11-29",
-   "price": 383,
-   "pb": 14.66,
+   "price_session": "2026-11-30",
+   "price": 388.11,
+   "pb": 14.86,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    3.0268837425895083,
-    15.897995314651551
+    3.0358390199344476,
+    16.3450705484719
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -3540,8 +3540,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.506683245259559,
-    10.506683245259559
+    10.537768106931924,
+    10.537768106931924
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3556,7 +3556,7 @@
   "DEIN": {
    "group": "Property/Casualty Insurance",
    "feed_industry": "Property/Casualty Insurance",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 10.35,
    "pb": 0.46,
    "pe": 1.8,
@@ -3584,16 +3584,16 @@
   "EDFM": {
    "group": "Food: Specialty/Candy",
    "feed_industry": "Food: Specialty/Candy",
-   "price_session": "2026-11-29",
-   "price": 357.5,
-   "pb": 3.61,
+   "price_session": "2026-11-30",
+   "price": 355.8,
+   "pb": 3.59,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    6.321150569806573,
-    10.59915611814346
+    6.471654154801968,
+    10.021647404146028
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -3602,8 +3602,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.637660227477884,
-    12.637660227477884
+    12.938556899560691,
+    12.938556899560691
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3618,9 +3618,9 @@
   "EGREF": {
    "group": "Investment Trusts/Mutual Funds",
    "feed_industry": "Investment Trusts/Mutual Funds",
-   "price_session": "2026-11-29",
-   "price": 21.97,
-   "pb": 1.13,
+   "price_session": "2026-11-30",
+   "price": 22.41,
+   "pb": 1.15,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -3646,16 +3646,16 @@
   "GTWL": {
    "group": "Textiles",
    "feed_industry": "Textiles",
-   "price_session": "2026-11-29",
-   "price": 121,
+   "price_session": "2026-11-30",
+   "price": 120.84,
    "pb": 1.75,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    6.63894764168408,
-    30.299323056846912
+    6.681504998361541,
+    30.584781012967948
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -3677,7 +3677,7 @@
   "ICLE": {
    "group": "Finance/Rental/Leasing",
    "feed_industry": "Finance/Rental/Leasing",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 15.76,
    "pb": 0.6,
    "pe": null,
@@ -3685,8 +3685,8 @@
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    4.560480731087375,
-    4.560480731087375
+    4.707403435052818,
+    4.707403435052818
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -3695,8 +3695,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    18.936066373840898,
-    18.936066373840898
+    19.546120058565155,
+    19.546120058565155
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3711,10 +3711,10 @@
   "MOIL": {
    "group": "Oilfield Services/Equipment",
    "feed_industry": "Oilfield Services/Equipment",
-   "price_session": "2026-11-29",
-   "price": 0.679,
+   "price_session": "2026-11-30",
+   "price": 0.677,
    "pb": 1.18,
-   "pe": 5.35,
+   "pe": 5.33,
    "n_pb": 0,
    "median_pb": null,
    "vs_pb": null,
@@ -3739,9 +3739,9 @@
   "MOIN": {
    "group": "Multi-Line Insurance",
    "feed_industry": "Multi-Line Insurance",
-   "price_session": "2026-11-29",
-   "price": 30.8,
-   "pb": 3.74,
+   "price_session": "2026-11-30",
+   "price": 31.99,
+   "pb": 3.88,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -3767,7 +3767,7 @@
   "NDRL": {
    "group": "Contract Drilling",
    "feed_industry": "Contract Drilling",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 4.69,
    "pb": 0.36,
    "pe": null,
@@ -3795,16 +3795,16 @@
   "RUBX": {
    "group": "Home Furnishings",
    "feed_industry": "Home Furnishings",
-   "price_session": "2026-11-29",
-   "price": 12.44,
-   "pb": 3.18,
+   "price_session": "2026-11-30",
+   "price": 12.85,
+   "pb": 3.28,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    0.806857927287862,
-    0.806857927287862
+    0.8151555201229902,
+    0.8151555201229902
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -3813,8 +3813,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    5.296411686529118,
-    5.296411686529118
+    5.350879104119915,
+    5.350879104119915
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3829,16 +3829,16 @@
   "SPIN": {
    "group": "Textiles",
    "feed_industry": "Textiles",
-   "price_session": "2026-11-29",
-   "price": 15.6,
-   "pb": 6.64,
+   "price_session": "2026-11-30",
+   "price": 15.7,
+   "pb": 6.68,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    1.749831126834846,
-    30.299323056846912
+    1.7475173005514282,
+    30.584781012967948
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -3860,9 +3860,9 @@
   "SPMD": {
    "group": "Medical/Nursing Services",
    "feed_industry": "Medical/Nursing Services",
-   "price_session": "2026-11-29",
-   "price": 0.323,
-   "pb": 5.71,
+   "price_session": "2026-11-30",
+   "price": 0.329,
+   "pb": 5.82,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -3888,16 +3888,16 @@
   "TALM": {
    "group": "Other Consumer Services",
    "feed_industry": "Other Consumer Services",
-   "price_session": "2026-11-29",
-   "price": 20.1,
-   "pb": 6.55,
-   "pe": 24.05,
+   "price_session": "2026-11-30",
+   "price": 20.23,
+   "pb": 6.59,
+   "pe": 24.21,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    8.827439386088518,
-    11.365429791505106
+    8.963426500137158,
+    14.656180760968587
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -3919,16 +3919,16 @@
   "VERT": {
    "group": "Technology Services",
    "feed_industry": "Packaged Software",
-   "price_session": "2026-11-29",
-   "price": 3.69,
-   "pb": 12.32,
-   "pe": 60.29,
+   "price_session": "2026-11-30",
+   "price": 3.64,
+   "pb": 12.15,
+   "pe": 59.48,
    "n_pb": 3,
-   "median_pb": 5.79,
+   "median_pb": 6.05,
    "vs_pb": "dearer",
    "range_pb": [
-    3.6783027599136195,
-    8.55545044794391
+    3.844419658748428,
+    8.62500695565077
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -3937,8 +3937,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.77823577906018,
-    16.58175526290493
+    13.355317394888706,
+    17.302701143900798
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3953,26 +3953,26 @@
   "AALR": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 224.98,
+   "price_session": "2026-11-30",
+   "price": 228,
    "pb": null,
    "pe": null,
    "n_pb": 24,
-   "median_pb": 2.76,
+   "median_pb": 2.91,
    "vs_pb": null,
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": false,
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3987,26 +3987,26 @@
   "ACAP": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 7.06,
+   "price_session": "2026-11-30",
+   "price": 6.88,
    "pb": null,
    "pe": null,
    "n_pb": 24,
-   "median_pb": 2.76,
+   "median_pb": 2.91,
    "vs_pb": null,
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": false,
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4026,11 +4026,11 @@
    "pb": null,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 3.46,
+   "median_pb": 3.41,
    "vs_pb": null,
    "range_pb": [
-    0.5554314169885401,
-    4.002015315859753
+    0.5586235515689341,
+    4.039419434008095
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -4039,8 +4039,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.675085219051485,
-    8.490040042576917
+    6.73747270547469,
+    8.347272205045027
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4056,15 +4056,15 @@
   "ACTF": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-11-29",
-   "price": 2.17,
+   "price_session": "2026-11-30",
+   "price": 2.18,
    "pb": null,
    "pe": null,
    "n_pb": 10,
-   "median_pb": 2.87,
+   "median_pb": 3.03,
    "vs_pb": null,
    "range_pb": [
-    0.8608360093909383,
+    0.895917100682732,
     5.056890012642225
    ],
    "comparable_pb": false,
@@ -4074,8 +4074,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.19546443867163,
-    34.161490683229815
+    11.798778347258303,
+    34.62732919254658
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4090,16 +4090,16 @@
   "ADPC": {
    "group": "Food: Meat/Fish/Dairy",
    "feed_industry": "Food: Meat/Fish/Dairy",
-   "price_session": "2026-11-29",
-   "price": 2.98,
+   "price_session": "2026-11-30",
+   "price": 2.95,
    "pb": null,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    3.730916287460621,
-    5.2060870386296765
+    3.7612078946659846,
+    5.241815086933998
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -4108,8 +4108,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    14.604743083003953,
-    14.604743083003953
+    14.723320158102768,
+    14.723320158102768
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4124,26 +4124,26 @@
   "ADRI": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 13.49,
+   "price_session": "2026-11-30",
+   "price": 13.87,
    "pb": null,
    "pe": null,
    "n_pb": 24,
-   "median_pb": 2.76,
+   "median_pb": 2.91,
    "vs_pb": null,
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": false,
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4158,26 +4158,26 @@
   "AIDC": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-11-29",
-   "price": 0.5,
+   "price_session": "2026-11-30",
+   "price": 0.547,
    "pb": null,
    "pe": null,
    "n_pb": 8,
-   "median_pb": 1.23,
+   "median_pb": 1.28,
    "vs_pb": null,
    "range_pb": [
-    0.5773751859191839,
-    2.2605478378244817
+    0.6228653520825136,
+    2.389904192034063
    ],
    "comparable_pb": false,
    "range_pb_show": true,
    "reason_pb": "no_own_figure",
    "n_pe": 8,
-   "median_pe": 4.57,
+   "median_pe": 4.68,
    "vs_pe": null,
    "range_pe": [
-    2.564780128394448,
-    7.948818319714245
+    2.7668537142679495,
+    8.049126584136616
    ],
    "comparable_pe": false,
    "range_pe_show": true,
@@ -4192,16 +4192,16 @@
   "AJWA": {
    "group": "Food: Specialty/Candy",
    "feed_industry": "Food: Specialty/Candy",
-   "price_session": "2026-11-29",
-   "price": 300,
+   "price_session": "2026-11-30",
+   "price": 312,
    "pb": null,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 6.32,
+   "median_pb": 6.47,
    "vs_pb": null,
    "range_pb": [
-    3.6082664121871595,
-    10.59915611814346
+    3.5911082222550808,
+    10.021647404146028
    ],
    "comparable_pb": false,
    "range_pb_show": true,
@@ -4210,8 +4210,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.637660227477884,
-    12.637660227477884
+    12.938556899560691,
+    12.938556899560691
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4255,16 +4255,16 @@
   "AMES": {
    "group": "Hospital/Nursing Management",
    "feed_industry": "Hospital/Nursing Management",
-   "price_session": "2026-11-29",
-   "price": 38.97,
+   "price_session": "2026-11-30",
+   "price": 40.5,
    "pb": null,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    5.3054246994241545,
-    5.632399708801103
+    5.457615001008703,
+    5.651557530939883
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -4273,8 +4273,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    25.35092169795366,
-    43.388429752066116
+    26.078132927447992,
+    43.536009445100355
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4289,16 +4289,16 @@
   "AMPI": {
    "group": "Packaged Software",
    "feed_industry": "Packaged Software",
-   "price_session": "2026-11-29",
-   "price": 2.35,
+   "price_session": "2026-11-30",
+   "price": 2.32,
    "pb": null,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 8.56,
+   "median_pb": 8.63,
    "vs_pb": null,
    "range_pb": [
-    5.793937358300445,
-    12.318477716574863
+    6.045847678226551,
+    12.151560674344852
    ],
    "comparable_pb": false,
    "range_pb_show": true,
@@ -4307,8 +4307,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    16.58175526290493,
-    60.294117647058826
+    17.302701143900798,
+    59.47712418300654
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4328,11 +4328,11 @@
    "pb": null,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 3.46,
+   "median_pb": 3.41,
    "vs_pb": null,
    "range_pb": [
-    0.5554314169885401,
-    4.002015315859753
+    0.5586235515689341,
+    4.039419434008095
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -4341,8 +4341,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.675085219051485,
-    8.490040042576917
+    6.73747270547469,
+    8.347272205045027
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4358,16 +4358,16 @@
   "BIDI": {
    "group": "Containers/Packaging",
    "feed_industry": "Containers/Packaging",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 2.12,
    "pb": null,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 2.42,
+   "median_pb": 2.51,
    "vs_pb": null,
    "range_pb": [
     0.3689440873179442,
-    17.67206976254269
+    17.57118823602717
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -4389,16 +4389,16 @@
   "BQDC": {
    "group": "Major Banks",
    "feed_industry": "Major Banks",
-   "price_session": "2026-11-29",
-   "price": 5.34,
+   "price_session": "2026-11-30",
+   "price": 5.38,
    "pb": null,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    1.1914091979694694,
-    1.1914091979694694
+    1.2074882946769374,
+    1.2074882946769374
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -4407,8 +4407,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    4.492997418042407,
-    4.492997418042407
+    4.553634300915421,
+    4.553634300915421
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4423,8 +4423,8 @@
   "CFGH": {
    "group": "Apparel/Footwear Retail",
    "feed_industry": "Apparel/Footwear Retail",
-   "price_session": "2026-11-29",
-   "price": 0.107,
+   "price_session": "2026-11-30",
+   "price": 0.106,
    "pb": null,
    "pe": null,
    "n_pb": 0,
@@ -4451,8 +4451,8 @@
   "CICH": {
    "group": "Finance/Rental/Leasing",
    "feed_industry": "Finance/Rental/Leasing",
-   "price_session": "2026-11-29",
-   "price": 10.19,
+   "price_session": "2026-11-30",
+   "price": 10.23,
    "pb": null,
    "pe": null,
    "n_pb": 2,
@@ -4460,7 +4460,7 @@
    "vs_pb": null,
    "range_pb": [
     0.5960816707533814,
-    4.560480731087375
+    4.707403435052818
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -4469,8 +4469,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    18.936066373840898,
-    18.936066373840898
+    19.546120058565155,
+    19.546120058565155
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4514,16 +4514,16 @@
   "CPME": {
    "group": "Financial Conglomerates",
    "feed_industry": "Financial Conglomerates",
-   "price_session": "2026-11-29",
-   "price": 33.53,
+   "price_session": "2026-11-30",
+   "price": 35.5,
    "pb": null,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 4.17,
+   "median_pb": 4.23,
    "vs_pb": null,
    "range_pb": [
-    1.1850501367365542,
-    12.019973762114416
+    1.1709206927985414,
+    12.274110350227692
    ],
    "comparable_pb": false,
    "range_pb_show": true,
@@ -4532,8 +4532,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.5,
-    54.91803278688525
+    6.4225,
+    56.88524590163934
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4577,16 +4577,16 @@
   "DGTZ": {
    "group": "Information Technology Services",
    "feed_industry": "Information Technology Services",
-   "price_session": "2026-11-29",
-   "price": 2.12,
+   "price_session": "2026-11-30",
+   "price": 2.09,
    "pb": null,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    3.6783027599136195,
-    3.6783027599136195
+    3.844419658748428,
+    3.844419658748428
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -4595,8 +4595,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.77823577906018,
-    12.77823577906018
+    13.355317394888706,
+    13.355317394888706
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4611,16 +4611,16 @@
   "DOMT": {
    "group": "Food: Meat/Fish/Dairy",
    "feed_industry": "Food: Meat/Fish/Dairy",
-   "price_session": "2026-11-29",
-   "price": 24.6,
+   "price_session": "2026-11-30",
+   "price": 24.64,
    "pb": null,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    3.730916287460621,
-    5.2060870386296765
+    3.7612078946659846,
+    5.241815086933998
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -4629,8 +4629,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    14.604743083003953,
-    14.604743083003953
+    14.723320158102768,
+    14.723320158102768
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4645,16 +4645,16 @@
   "ECAP": {
    "group": "Building Products",
    "feed_industry": "Building Products",
-   "price_session": "2026-11-29",
-   "price": 28.59,
+   "price_session": "2026-11-30",
+   "price": 28.58,
    "pb": null,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 2.42,
+   "median_pb": 2.45,
    "vs_pb": null,
    "range_pb": [
-    0.8485251374606861,
-    5.788742474634783
+    0.8041300552004591,
+    5.81680910481483
    ],
    "comparable_pb": false,
    "range_pb_show": true,
@@ -4663,8 +4663,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    33.0188679245283,
-    43.907311226528165
+    33.333333333333336,
+    41.6100679184978
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4737,7 +4737,7 @@
   "EGOTH": {
    "group": "Unclassified in the feed",
    "feed_industry": null,
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 100,
    "pb": null,
    "pe": null,
@@ -4770,24 +4770,24 @@
    "pb": null,
    "pe": null,
    "n_pb": 8,
-   "median_pb": 3.16,
+   "median_pb": 3.24,
    "vs_pb": null,
    "range_pb": [
-    1.2485178210225292,
-    5.398001933612633
+    1.2624677408104905,
+    5.2368675475346445
    ],
    "comparable_pb": false,
    "range_pb_show": true,
    "reason_pb": "no_own_figure",
    "n_pe": 3,
-   "median_pe": 9.89,
+   "median_pe": 10,
    "vs_pe": null,
    "range_pe": [
-    5.806773139721878,
-    47.53521126760563
+    5.843846202253371,
+    50.4225352112676
    ],
    "comparable_pe": false,
-   "range_pe_show": true,
+   "range_pe_show": false,
    "reason_pe": "no_own_figure",
    "price_note": "the feed shows the par value (5), not a market price",
    "quality_pb": "ok",
@@ -4834,24 +4834,24 @@
    "pb": null,
    "pe": null,
    "n_pb": 8,
-   "median_pb": 3.16,
+   "median_pb": 3.24,
    "vs_pb": null,
    "range_pb": [
-    1.2485178210225292,
-    5.398001933612633
+    1.2624677408104905,
+    5.2368675475346445
    ],
    "comparable_pb": false,
    "range_pb_show": true,
    "reason_pb": "no_own_figure",
    "n_pe": 3,
-   "median_pe": 9.89,
+   "median_pe": 10,
    "vs_pe": null,
    "range_pe": [
-    5.806773139721878,
-    47.53521126760563
+    5.843846202253371,
+    50.4225352112676
    ],
    "comparable_pe": false,
-   "range_pe_show": true,
+   "range_pe_show": false,
    "reason_pe": "no_own_figure",
    "price_note": "the feed shows the par value (5), not a market price",
    "quality_pb": "ok",
@@ -4864,7 +4864,7 @@
   "EGS72L31C011": {
    "group": "Alternative Power Generation",
    "feed_industry": "Alternative Power Generation",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 0.1,
    "pb": null,
    "pe": null,
@@ -4892,7 +4892,7 @@
   "EGSA": {
    "group": "Broadcasting",
    "feed_industry": "Broadcasting",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 9,
    "pb": null,
    "pe": null,
@@ -4925,11 +4925,11 @@
    "pb": null,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 5.0,
+   "median_pb": 4.94,
    "vs_pb": null,
    "range_pb": [
-    2.071142823023645,
-    11.453763931122984
+    2.0524838786720805,
+    11.70012097233815
    ],
    "comparable_pb": false,
    "range_pb_show": true,
@@ -4938,8 +4938,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    13.727430126143952,
-    14.399297369759164
+    13.60375958446698,
+    14.70900938381177
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4955,7 +4955,7 @@
   "ELAB": {
    "group": "Unclassified in the feed",
    "feed_industry": null,
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 0.1,
    "pb": null,
    "pe": null,
@@ -4983,7 +4983,7 @@
   "ENPI": {
    "group": "Unclassified in the feed",
    "feed_industry": null,
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 0.125,
    "pb": null,
    "pe": null,
@@ -5011,26 +5011,26 @@
   "FIRE": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 4.74,
+   "price_session": "2026-11-30",
+   "price": 4.54,
    "pb": null,
    "pe": null,
    "n_pb": 24,
-   "median_pb": 2.76,
+   "median_pb": 2.91,
    "vs_pb": null,
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": false,
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5045,8 +5045,8 @@
   "FTNS": {
    "group": "Internet Software/Services",
    "feed_industry": "Internet Software/Services",
-   "price_session": "2026-11-29",
-   "price": 0.917,
+   "price_session": "2026-11-30",
+   "price": 0.918,
    "pb": null,
    "pe": null,
    "n_pb": 0,
@@ -5078,24 +5078,24 @@
    "pb": null,
    "pe": null,
    "n_pb": 8,
-   "median_pb": 3.16,
+   "median_pb": 3.24,
    "vs_pb": null,
    "range_pb": [
-    1.2485178210225292,
-    5.398001933612633
+    1.2624677408104905,
+    5.2368675475346445
    ],
    "comparable_pb": false,
    "range_pb_show": true,
    "reason_pb": "no_own_figure",
    "n_pe": 3,
-   "median_pe": 9.89,
+   "median_pe": 10,
    "vs_pe": null,
    "range_pe": [
-    5.806773139721878,
-    47.53521126760563
+    5.843846202253371,
+    50.4225352112676
    ],
    "comparable_pe": false,
-   "range_pe_show": true,
+   "range_pe_show": false,
    "reason_pe": "no_own_figure",
    "price_note": "the feed shows the par value (1), not a market price",
    "quality_pb": "ok",
@@ -5108,16 +5108,16 @@
   "GMCI": {
    "group": "Wholesale Distributors",
    "feed_industry": "Wholesale Distributors",
-   "price_session": "2026-11-29",
-   "price": 1.61,
+   "price_session": "2026-11-30",
+   "price": 1.59,
    "pb": null,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 2.56,
+   "median_pb": 2.65,
    "vs_pb": null,
    "range_pb": [
-    0.7102710581254166,
-    5.285620826799863
+    0.7112444766609928,
+    5.337542445923633
    ],
    "comparable_pb": false,
    "range_pb_show": true,
@@ -5126,8 +5126,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    9.698715108551173,
-    232.80542986425337
+    9.71200708905627,
+    228.5067873303167
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5142,26 +5142,26 @@
   "GPPL": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 1.4,
    "pb": null,
    "pe": null,
    "n_pb": 24,
-   "median_pb": 2.76,
+   "median_pb": 2.91,
    "vs_pb": null,
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": false,
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
    "n_pe": 9,
-   "median_pe": 11.45,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5181,11 +5181,11 @@
    "pb": null,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 1.92,
+   "median_pb": 1.96,
    "vs_pb": null,
    "range_pb": [
-    0.695233709785175,
-    57.646356033452804
+    0.709074503394987,
+    58.2437275985663
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -5194,8 +5194,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    13.219178082191782,
-    25.196195143375594
+    13.356164383561644,
+    25.46087077125784
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5211,16 +5211,16 @@
   "GSSC": {
    "group": "Food Retail",
    "feed_industry": "Food Retail",
-   "price_session": "2026-11-29",
-   "price": 226.99,
+   "price_session": "2026-11-30",
+   "price": 227.66,
    "pb": null,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    17.689085594420618,
-    17.689085594420618
+    18.391355787636638,
+    18.391355787636638
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -5242,16 +5242,16 @@
   "GTEX": {
    "group": "Financial Conglomerates",
    "feed_industry": "Financial Conglomerates",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 0.041,
    "pb": null,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 4.17,
+   "median_pb": 4.23,
    "vs_pb": null,
    "range_pb": [
-    1.1850501367365542,
-    12.019973762114416
+    1.1709206927985414,
+    12.274110350227692
    ],
    "comparable_pb": false,
    "range_pb_show": true,
@@ -5260,8 +5260,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.5,
-    54.91803278688525
+    6.4225,
+    56.88524590163934
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5276,7 +5276,7 @@
   "HDST": {
    "group": "Unclassified in the feed",
    "feed_industry": null,
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 0.1,
    "pb": null,
    "pe": null,
@@ -5304,8 +5304,8 @@
   "IRON": {
    "group": "Steel",
    "feed_industry": "Steel",
-   "price_session": "2026-11-29",
-   "price": 24.08,
+   "price_session": "2026-11-30",
+   "price": 24.51,
    "pb": null,
    "pe": null,
    "n_pb": 0,
@@ -5340,8 +5340,8 @@
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    0.806857927287862,
-    3.176508139163741
+    0.8151555201229902,
+    3.2812001276731566
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -5350,8 +5350,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    5.296411686529118,
-    5.296411686529118
+    5.350879104119915,
+    5.350879104119915
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5367,16 +5367,16 @@
   "MISR": {
    "group": "Construction Materials",
    "feed_industry": "Construction Materials",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 5.51,
    "pb": null,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 3.46,
+   "median_pb": 3.41,
    "vs_pb": null,
    "range_pb": [
-    0.5554314169885401,
-    4.002015315859753
+    0.5586235515689341,
+    4.039419434008095
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -5385,8 +5385,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.675085219051485,
-    8.490040042576917
+    6.73747270547469,
+    8.347272205045027
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5401,7 +5401,7 @@
   "MITR": {
    "group": "Unclassified in the feed",
    "feed_industry": null,
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 6,
    "pb": null,
    "pe": null,
@@ -5487,15 +5487,15 @@
   "NAHO": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-11-29",
-   "price": 0.124,
+   "price_session": "2026-11-30",
+   "price": 0.122,
    "pb": null,
    "pe": null,
    "n_pb": 10,
-   "median_pb": 2.87,
+   "median_pb": 3.03,
    "vs_pb": null,
    "range_pb": [
-    0.8608360093909383,
+    0.895917100682732,
     5.056890012642225
    ],
    "comparable_pb": false,
@@ -5505,8 +5505,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.19546443867163,
-    34.161490683229815
+    11.798778347258303,
+    34.62732919254658
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5608,16 +5608,16 @@
   "PHGC": {
    "group": "Medical/Nursing Services",
    "feed_industry": "Medical/Nursing Services",
-   "price_session": "2026-11-29",
-   "price": 0.077,
+   "price_session": "2026-11-30",
+   "price": 0.079,
    "pb": null,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    5.71378029364939,
-    5.71378029364939
+    5.819918627277552,
+    5.819918627277552
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -5673,11 +5673,11 @@
    "pb": null,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 5.0,
+   "median_pb": 4.94,
    "vs_pb": null,
    "range_pb": [
-    2.071142823023645,
-    11.453763931122984
+    2.0524838786720805,
+    11.70012097233815
    ],
    "comparable_pb": false,
    "range_pb_show": true,
@@ -5686,8 +5686,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    13.727430126143952,
-    14.399297369759164
+    13.60375958446698,
+    14.70900938381177
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5703,26 +5703,26 @@
   "QNBE": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-11-29",
-   "price": 55.7,
+   "price_session": "2026-11-30",
+   "price": 56.58,
    "pb": null,
    "pe": null,
    "n_pb": 8,
-   "median_pb": 1.23,
+   "median_pb": 1.28,
    "vs_pb": null,
    "range_pb": [
-    0.5773751859191839,
-    2.2605478378244817
+    0.6228653520825136,
+    2.389904192034063
    ],
    "comparable_pb": false,
    "range_pb_show": true,
    "reason_pb": "no_own_figure",
    "n_pe": 8,
-   "median_pe": 4.57,
+   "median_pe": 4.68,
    "vs_pe": null,
    "range_pe": [
-    2.564780128394448,
-    7.948818319714245
+    2.7668537142679495,
+    8.049126584136616
    ],
    "comparable_pe": false,
    "range_pe_show": true,
@@ -5737,16 +5737,16 @@
   "RAKT": {
    "group": "Pulp & Paper",
    "feed_industry": "Pulp & Paper",
-   "price_session": "2026-11-29",
-   "price": 21.87,
+   "price_session": "2026-11-30",
+   "price": 22.47,
    "pb": null,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    1.4364487280478198,
-    1.4364487280478198
+    1.505954311663037,
+    1.505954311663037
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -5768,29 +5768,29 @@
   "RTVC": {
    "group": "Engineering & Construction",
    "feed_industry": "Engineering & Construction",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 3.11,
    "pb": null,
    "pe": null,
    "n_pb": 8,
-   "median_pb": 3.16,
+   "median_pb": 3.24,
    "vs_pb": null,
    "range_pb": [
-    1.2485178210225292,
-    5.398001933612633
+    1.2624677408104905,
+    5.2368675475346445
    ],
    "comparable_pb": false,
    "range_pb_show": true,
    "reason_pb": "no_own_figure",
    "n_pe": 3,
-   "median_pe": 9.89,
+   "median_pe": 10,
    "vs_pe": null,
    "range_pe": [
-    5.806773139721878,
-    47.53521126760563
+    5.843846202253371,
+    50.4225352112676
    ],
    "comparable_pe": false,
-   "range_pe_show": true,
+   "range_pe_show": false,
    "reason_pe": "no_own_figure",
    "quality_pb": "ok",
    "quality_pe": "weak",
@@ -5807,11 +5807,11 @@
    "pb": null,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 3.46,
+   "median_pb": 3.41,
    "vs_pb": null,
    "range_pb": [
-    0.5554314169885401,
-    4.002015315859753
+    0.5586235515689341,
+    4.039419434008095
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -5820,8 +5820,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.675085219051485,
-    8.490040042576917
+    6.73747270547469,
+    8.347272205045027
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5837,7 +5837,7 @@
   "SINA": {
    "group": "Steel",
    "feed_industry": "Steel",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 15,
    "pb": null,
    "pe": null,
@@ -5870,11 +5870,11 @@
    "pb": null,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 8.83,
+   "median_pb": 8.96,
    "vs_pb": null,
    "range_pb": [
-    6.547721816292426,
-    11.365429791505106
+    6.590070265850536,
+    14.656180760968587
    ],
    "comparable_pb": false,
    "range_pb_show": true,
@@ -5883,8 +5883,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    24.054571565342272,
-    24.054571565342272
+    24.210148396361895,
+    24.210148396361895
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5900,8 +5900,8 @@
   "TWSA": {
    "group": "Finance/Rental/Leasing",
    "feed_industry": "Finance/Rental/Leasing",
-   "price_session": "2026-11-29",
-   "price": 6.08,
+   "price_session": "2026-11-30",
+   "price": 6.38,
    "pb": null,
    "pe": null,
    "n_pb": 2,
@@ -5909,7 +5909,7 @@
    "vs_pb": null,
    "range_pb": [
     0.5960816707533814,
-    4.560480731087375
+    4.707403435052818
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -5918,8 +5918,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    18.936066373840898,
-    18.936066373840898
+    19.546120058565155,
+    19.546120058565155
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5934,15 +5934,15 @@
   "TYCN": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-11-29",
-   "price": 12.62,
+   "price_session": "2026-11-30",
+   "price": 12.82,
    "pb": null,
    "pe": null,
    "n_pb": 10,
-   "median_pb": 2.87,
+   "median_pb": 3.03,
    "vs_pb": null,
    "range_pb": [
-    0.8608360093909383,
+    0.895917100682732,
     5.056890012642225
    ],
    "comparable_pb": false,
@@ -5952,8 +5952,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.19546443867163,
-    34.161490683229815
+    11.798778347258303,
+    34.62732919254658
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5968,16 +5968,16 @@
   "UBEE": {
    "group": "Major Banks",
    "feed_industry": "Major Banks",
-   "price_session": "2026-11-29",
-   "price": 16.03,
+   "price_session": "2026-11-30",
+   "price": 15.81,
    "pb": null,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    1.1914091979694694,
-    1.1914091979694694
+    1.2074882946769374,
+    1.2074882946769374
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -5986,8 +5986,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    4.492997418042407,
-    4.492997418042407
+    4.553634300915421,
+    4.553634300915421
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -6002,16 +6002,16 @@
   "UPMS": {
    "group": "Medical/Nursing Services",
    "feed_industry": "Medical/Nursing Services",
-   "price_session": "2026-11-29",
-   "price": 9.11,
+   "price_session": "2026-11-30",
+   "price": 9.37,
    "pb": null,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    5.71378029364939,
-    5.71378029364939
+    5.819918627277552,
+    5.819918627277552
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -6033,16 +6033,16 @@
   "WCDF": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-11-29",
-   "price": 508.9,
+   "price_session": "2026-11-30",
+   "price": 505.1,
    "pb": null,
    "pe": null,
    "n_pb": 14,
-   "median_pb": 7.36,
+   "median_pb": 7.43,
    "vs_pb": null,
    "range_pb": [
-    1.6277442023239534,
-    39.05870936438622
+    1.6602990863704326,
+    38.85076592500173
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -6064,29 +6064,29 @@
   "WKOL": {
    "group": "Engineering & Construction",
    "feed_industry": "Engineering & Construction",
-   "price_session": "2026-11-29",
-   "price": 164.51,
-   "pb": 2.03,
+   "price_session": "2026-11-30",
+   "price": 167.5,
+   "pb": 2.07,
    "pe": null,
    "n_pb": 7,
-   "median_pb": 3.57,
+   "median_pb": 3.58,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.2485178210225292,
-    5.398001933612633
+    1.2624677408104905,
+    5.2368675475346445
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 9.89,
+   "median_pe": 10,
    "vs_pe": null,
    "range_pe": [
-    5.806773139721878,
-    47.53521126760563
+    5.843846202253371,
+    50.4225352112676
    ],
    "comparable_pe": false,
-   "range_pe_show": true,
+   "range_pe_show": false,
    "reason_pe": "no_own_figure",
    "quality_pb": "ok",
    "quality_pe": "weak",
@@ -6106,8 +6106,8 @@
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    4.65238379978707,
-    4.65238379978707
+    4.657245224865217,
+    4.657245224865217
    ],
    "comparable_pb": false,
    "range_pb_show": false,
@@ -6354,15 +6354,15 @@
   "AFDI": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-11-29",
-   "price": 44.34,
-   "pb": 2.31,
+   "price_session": "2026-11-30",
+   "price": 50,
+   "pb": 2.6,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 3.44,
+   "median_pb": 3.46,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.8608360093909383,
+    0.895917100682732,
     5.056890012642225
    ],
    "comparable_pb": true,
@@ -6372,8 +6372,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.19546443867163,
-    34.161490683229815
+    11.798778347258303,
+    34.62732919254658
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -6388,26 +6388,26 @@
   "ARAB": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 0.271,
-   "pb": 2.16,
-   "pe": 29.46,
+   "price_session": "2026-11-30",
+   "price": 0.289,
+   "pb": 2.31,
+   "pe": 31.41,
    "n_pb": 23,
-   "median_pb": 2.78,
+   "median_pb": 2.91,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 8,
-   "median_pe": 10.9,
+   "median_pe": 11.44,
    "vs_pe": "dearer",
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -6422,26 +6422,26 @@
   "CANA": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-11-29",
-   "price": 32.49,
-   "pb": 2.1,
-   "pe": 7.95,
+   "price_session": "2026-11-30",
+   "price": 32.9,
+   "pb": 2.13,
+   "pe": 8.05,
    "n_pb": 7,
-   "median_pb": 1.0,
+   "median_pb": 1.03,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5773751859191839,
-    2.2605478378244817
+    0.6228653520825136,
+    2.389904192034063
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.34,
+   "median_pe": 4.43,
    "vs_pe": "dearer",
    "range_pe": [
-    2.564780128394448,
-    6.336954594950493
+    2.7668537142679495,
+    6.280229937450936
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -6456,16 +6456,16 @@
   "CEFM": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-11-29",
-   "price": 124.8,
-   "pb": 3.34,
+   "price_session": "2026-11-30",
+   "price": 126,
+   "pb": 3.37,
    "pe": null,
    "n_pb": 13,
-   "median_pb": 8.71,
+   "median_pb": 8.66,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.6277442023239534,
-    39.05870936438622
+    1.6602990863704326,
+    38.85076592500173
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -6487,26 +6487,26 @@
   "CPCI": {
    "group": "Pharmaceuticals: Major",
    "feed_industry": "Pharmaceuticals: Major",
-   "price_session": "2026-11-29",
-   "price": 537.69,
-   "pb": 5.63,
-   "pe": 14.83,
+   "price_session": "2026-11-30",
+   "price": 541.49,
+   "pb": 5.67,
+   "pe": 14.94,
    "n_pb": 9,
-   "median_pb": 5.5,
+   "median_pb": 5.46,
    "vs_pb": "dearer",
    "range_pb": [
-    1.3452218246266536,
-    12.217877601389773
+    1.3960004453244748,
+    12.262107194140324
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 5,
-   "median_pe": 27.31,
+   "median_pe": 27.58,
    "vs_pe": "cheaper",
    "range_pe": [
-    13.914738209783334,
-    123.10059626851317
+    14.162628530906511,
+    127.74732320318009
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -6521,15 +6521,15 @@
   "EASB": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-11-29",
-   "price": 5.61,
-   "pb": 3.44,
+   "price_session": "2026-11-30",
+   "price": 5.65,
+   "pb": 3.46,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 2.31,
+   "median_pb": 2.6,
    "vs_pb": "dearer",
    "range_pb": [
-    0.8608360093909383,
+    0.895917100682732,
     5.056890012642225
    ],
    "comparable_pb": true,
@@ -6539,8 +6539,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.19546443867163,
-    34.161490683229815
+    11.798778347258303,
+    34.62732919254658
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -6555,15 +6555,15 @@
   "EBSC": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-11-29",
-   "price": 1.5,
-   "pb": 3.79,
+   "price_session": "2026-11-30",
+   "price": 1.53,
+   "pb": 3.86,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 2.31,
+   "median_pb": 2.6,
    "vs_pb": "dearer",
    "range_pb": [
-    0.8608360093909383,
+    0.895917100682732,
     5.056890012642225
    ],
    "comparable_pb": true,
@@ -6573,8 +6573,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.19546443867163,
-    34.161490683229815
+    11.798778347258303,
+    34.62732919254658
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -6589,26 +6589,26 @@
   "EGBE": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-11-29",
-   "price": 0.498,
-   "pb": 0.86,
-   "pe": 3.33,
+   "price_session": "2026-11-30",
+   "price": 0.489,
+   "pb": 0.84,
+   "pe": 3.27,
    "n_pb": 8,
-   "median_pb": 1.23,
+   "median_pb": 1.28,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.5773751859191839,
-    2.2605478378244817
+    0.6228653520825136,
+    2.389904192034063
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 8,
-   "median_pe": 4.57,
+   "median_pe": 4.68,
    "vs_pe": "cheaper",
    "range_pe": [
-    2.564780128394448,
-    7.948818319714245
+    2.7668537142679495,
+    8.049126584136616
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -6623,16 +6623,16 @@
   "ELNA": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 39.22,
    "pb": 13.38,
    "pe": null,
    "n_pb": 13,
-   "median_pb": 6.02,
+   "median_pb": 6.2,
    "vs_pb": "dearer",
    "range_pb": [
-    1.6277442023239534,
-    39.05870936438622
+    1.6602990863704326,
+    38.85076592500173
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -6654,16 +6654,16 @@
   "EOSB": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 1.6,
    "pb": 5.06,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 2.31,
+   "median_pb": 2.6,
    "vs_pb": "dearer",
    "range_pb": [
-    0.8608360093909383,
-    4.39565445145421
+    0.895917100682732,
+    4.25267547822038
    ],
    "comparable_pb": true,
    "range_pb_show": true,
@@ -6672,8 +6672,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.19546443867163,
-    34.161490683229815
+    11.798778347258303,
+    34.62732919254658
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -6688,26 +6688,26 @@
   "FAIT": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-11-29",
-   "price": 49.18,
+   "price_session": "2026-11-30",
+   "price": 49.44,
    "pb": 0.67,
-   "pe": 4.34,
+   "pe": 4.36,
    "n_pb": 7,
-   "median_pb": 1.47,
+   "median_pb": 1.53,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.5773751859191839,
-    2.2605478378244817
+    0.6228653520825136,
+    2.389904192034063
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.8,
+   "median_pe": 4.93,
    "vs_pe": "cheaper",
    "range_pe": [
-    2.564780128394448,
-    7.948818319714245
+    2.7668537142679495,
+    8.049126584136616
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -6722,15 +6722,15 @@
   "GRCA": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-11-29",
-   "price": 34.74,
-   "pb": 4.4,
-   "pe": 12.2,
+   "price_session": "2026-11-30",
+   "price": 33.61,
+   "pb": 4.25,
+   "pe": 11.8,
    "n_pb": 9,
-   "median_pb": 2.31,
+   "median_pb": 2.6,
    "vs_pb": "dearer",
    "range_pb": [
-    0.8608360093909383,
+    0.895917100682732,
     5.056890012642225
    ],
    "comparable_pb": true,
@@ -6740,8 +6740,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    34.161490683229815,
-    34.161490683229815
+    34.62732919254658,
+    34.62732919254658
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -6756,16 +6756,16 @@
   "IFAP": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-11-29",
-   "price": 15.93,
-   "pb": 1.88,
+   "price_session": "2026-11-30",
+   "price": 16.02,
+   "pb": 1.89,
    "pe": null,
    "n_pb": 13,
-   "median_pb": 8.71,
+   "median_pb": 8.66,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.6277442023239534,
-    39.05870936438622
+    1.6602990863704326,
+    38.85076592500173
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -6787,15 +6787,15 @@
   "KWIN": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-11-29",
-   "price": 68,
-   "pb": 3.72,
+   "price_session": "2026-11-30",
+   "price": 69.17,
+   "pb": 3.78,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 2.31,
+   "median_pb": 2.6,
    "vs_pb": "dearer",
    "range_pb": [
-    0.8608360093909383,
+    0.895917100682732,
     5.056890012642225
    ],
    "comparable_pb": true,
@@ -6805,8 +6805,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.19546443867163,
-    34.161490683229815
+    11.798778347258303,
+    34.62732919254658
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -6821,16 +6821,16 @@
   "MILS": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-11-29",
-   "price": 134.87,
-   "pb": 6.02,
+   "price_session": "2026-11-30",
+   "price": 138.99,
+   "pb": 6.2,
    "pe": null,
    "n_pb": 13,
-   "median_pb": 8.71,
+   "median_pb": 8.66,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.6277442023239534,
-    39.05870936438622
+    1.6602990863704326,
+    38.85076592500173
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -6852,26 +6852,26 @@
   "MIPH": {
    "group": "Pharmaceuticals: Major",
    "feed_industry": "Pharmaceuticals: Major",
-   "price_session": "2026-11-29",
-   "price": 768,
-   "pb": 1.35,
-   "pe": 123.1,
+   "price_session": "2026-11-30",
+   "price": 796.99,
+   "pb": 1.4,
+   "pe": 127.75,
    "n_pb": 9,
-   "median_pb": 5.63,
+   "median_pb": 5.67,
    "vs_pb": "cheaper",
    "range_pb": [
-    3.667494472561902,
-    12.217877601389773
+    3.693074476025989,
+    12.262107194140324
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 5,
-   "median_pe": 14.83,
+   "median_pe": 14.94,
    "vs_pe": "dearer",
    "range_pe": [
-    13.914738209783334,
-    44.81711724736157
+    14.162628530906511,
+    44.9793584244936
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -6886,16 +6886,16 @@
   "MOSC": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-11-29",
-   "price": 285,
-   "pb": 11.61,
+   "price_session": "2026-11-30",
+   "price": 283.4,
+   "pb": 11.54,
    "pe": null,
    "n_pb": 13,
-   "median_pb": 6.02,
+   "median_pb": 6.2,
    "vs_pb": "dearer",
    "range_pb": [
-    1.6277442023239534,
-    39.05870936438622
+    1.6602990863704326,
+    38.85076592500173
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -6917,16 +6917,16 @@
   "NEDA": {
    "group": "Chemicals: Agricultural",
    "feed_industry": "Chemicals: Agricultural",
-   "price_session": "2026-11-29",
-   "price": 2.42,
-   "pb": 2.64,
+   "price_session": "2026-11-30",
+   "price": 2.39,
+   "pb": 2.6,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 2.87,
+   "median_pb": 2.82,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4759666860288066,
-    5.027509897668528
+    0.47319406455679414,
+    5.052956673803575
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -6935,8 +6935,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.741675981748548,
-    6.741675981748548
+    6.945080720529219,
+    6.945080720529219
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -6951,26 +6951,26 @@
   "NIPH": {
    "group": "Pharmaceuticals: Major",
    "feed_industry": "Pharmaceuticals: Major",
-   "price_session": "2026-11-29",
-   "price": 279,
-   "pb": 12.22,
-   "pe": 44.82,
+   "price_session": "2026-11-30",
+   "price": 280.01,
+   "pb": 12.26,
+   "pe": 44.98,
    "n_pb": 9,
-   "median_pb": 5.5,
+   "median_pb": 5.46,
    "vs_pb": "dearer",
    "range_pb": [
-    1.3452218246266536,
-    11.241732301867389
+    1.3960004453244748,
+    11.218360717040223
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 5,
-   "median_pe": 14.83,
+   "median_pe": 14.94,
    "vs_pe": "dearer",
    "range_pe": [
-    13.914738209783334,
-    123.10059626851317
+    14.162628530906511,
+    127.74732320318009
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -6985,15 +6985,15 @@
   "PRMH": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-11-29",
-   "price": 2.07,
-   "pb": 1.42,
+   "price_session": "2026-11-30",
+   "price": 2.05,
+   "pb": 1.41,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 3.44,
+   "median_pb": 3.46,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.8608360093909383,
+    0.895917100682732,
     5.056890012642225
    ],
    "comparable_pb": true,
@@ -7003,8 +7003,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.19546443867163,
-    34.161490683229815
+    11.798778347258303,
+    34.62732919254658
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -7019,16 +7019,16 @@
   "RKAZ": {
    "group": "Chemicals: Agricultural",
    "feed_industry": "Chemicals: Agricultural",
-   "price_session": "2026-11-29",
-   "price": 3.73,
-   "pb": 3.9,
+   "price_session": "2026-11-30",
+   "price": 3.99,
+   "pb": 4.17,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 2.64,
+   "median_pb": 2.6,
    "vs_pb": "dearer",
    "range_pb": [
-    0.4759666860288066,
-    5.027509897668528
+    0.47319406455679414,
+    5.052956673803575
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -7037,8 +7037,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.741675981748548,
-    6.741675981748548
+    6.945080720529219,
+    6.945080720529219
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -7053,26 +7053,26 @@
   "ROTO": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 31.97,
-   "pb": 3.44,
-   "pe": 18.2,
+   "price_session": "2026-11-30",
+   "price": 33.31,
+   "pb": 3.58,
+   "pe": 18.96,
    "n_pb": 23,
-   "median_pb": 2.73,
+   "median_pb": 2.9,
    "vs_pb": "dearer",
    "range_pb": [
-    0.4489176595228903,
-    20.921737546567854
+    0.4519104439197096,
+    21.02205943039938
    ],
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 8,
-   "median_pe": 10.9,
+   "median_pe": 11.44,
    "vs_pe": "dearer",
    "range_pe": [
-    4.554937413073714,
-    207.9120412925122
+    4.687065368567455,
+    208.90900091918263
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -7087,26 +7087,26 @@
   "SAIB": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-11-29",
+   "price_session": "2026-11-30",
    "price": 2.53,
    "pb": 0.21,
    "pe": 5.28,
    "n_pb": 8,
-   "median_pb": 1.23,
+   "median_pb": 1.28,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.5773751859191839,
-    2.2605478378244817
+    0.6228653520825136,
+    2.389904192034063
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 8,
-   "median_pe": 4.57,
+   "median_pe": 4.68,
    "vs_pe": "dearer",
    "range_pe": [
-    2.564780128394448,
-    7.948818319714245
+    2.7668537142679495,
+    8.049126584136616
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -7121,26 +7121,26 @@
   "SAUD": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-11-29",
-   "price": 22.17,
-   "pb": 1.0,
-   "pe": 4.8,
+   "price_session": "2026-11-30",
+   "price": 22.8,
+   "pb": 1.03,
+   "pe": 4.93,
    "n_pb": 7,
-   "median_pb": 1.47,
+   "median_pb": 1.53,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.5773751859191839,
-    2.2605478378244817
+    0.6228653520825136,
+    2.389904192034063
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.34,
+   "median_pe": 4.43,
    "vs_pe": "dearer",
    "range_pe": [
-    2.564780128394448,
-    7.948818319714245
+    2.7668537142679495,
+    8.049126584136616
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -7155,16 +7155,16 @@
   "SCFM": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-11-29",
-   "price": 213.11,
-   "pb": 11.69,
+   "price_session": "2026-11-30",
+   "price": 220,
+   "pb": 12.07,
    "pe": null,
    "n_pb": 13,
-   "median_pb": 6.02,
+   "median_pb": 6.2,
    "vs_pb": "dearer",
    "range_pb": [
-    1.6277442023239534,
-    39.05870936438622
+    1.6602990863704326,
+    38.85076592500173
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -7186,16 +7186,16 @@
   "UEFM": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-11-29",
-   "price": 481.98,
-   "pb": 5.09,
+   "price_session": "2026-11-30",
+   "price": 477.8,
+   "pb": 5.05,
    "pe": null,
    "n_pb": 13,
-   "median_pb": 8.71,
+   "median_pb": 8.66,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.6277442023239534,
-    39.05870936438622
+    1.6602990863704326,
+    38.85076592500173
    ],
    "comparable_pb": true,
    "range_pb_show": false,
@@ -7217,29 +7217,29 @@
   "AREH": {
    "group": "Engineering & Construction",
    "feed_industry": "Engineering & Construction",
-   "price_session": "2026-11-29",
-   "price": 1.21,
-   "pb": 3.79,
+   "price_session": "2026-11-30",
+   "price": 1.18,
+   "pb": 3.7,
    "pe": null,
    "n_pb": 6,
-   "median_pb": 3.16,
+   "median_pb": 3.24,
    "vs_pb": "dearer",
    "range_pb": [
-    1.2485178210225292,
-    5.398001933612633
+    1.2624677408104905,
+    5.2368675475346445
    ],
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 9.89,
+   "median_pe": 10,
    "vs_pe": null,
    "range_pe": [
-    5.806773139721878,
-    47.53521126760563
+    5.843846202253371,
+    50.4225352112676
    ],
    "comparable_pe": false,
-   "range_pe_show": true,
+   "range_pe_show": false,
    "reason_pe": "no_own_figure",
    "quality_pb": "ok",
    "quality_pe": "weak",
@@ -7251,9 +7251,9 @@
   "CCRS": {
    "group": "Real Estate Development (11 developers)",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-11-29",
-   "price": 1.99,
-   "pb": 3.86,
+   "price_session": "2026-11-30",
+   "price": 2.05,
+   "pb": 3.97,
    "pe": null,
    "n_pb": 11,
    "median_pb": 1.67,
@@ -7269,8 +7269,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    7.650571465262617,
-    11.453315817642194
+    7.878515474508797,
+    12.007979370408213
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -7283,5 +7283,5 @@
    "note": "Manual group: the 11 listed developers used on the developer cards (ROTO tourism and DAPH engineering consultancy excluded). Peer P/B is the peer close on its own 30 Sep 2026 book value. The feed has no own P/E for this stock."
   }
  },
- "checked_utc": "2026-11-29T18:24:16Z"
+ "checked_utc": "2026-11-30T14:41:08Z"
 }
