@@ -54,9 +54,9 @@ const CSS = `
 function techItems(s: any): Item[] {
   const v = s.votes || {}, p = s.plan || {}, o: Item[] = [];
   o.push({
-    label: 'الاتجاه الطويل (متوسط 200 جلسة)', value: v.trend ? 'فوقه' : 'تحته', tone: v.trend ? 'ok' : 'no',
+    label: 'الاتجاه الطويل (متوسط 200 جلسة)', value: s.no200 ? 'مش محسوب' : v.trend ? 'فوقه' : 'تحته', tone: s.no200 ? 'mid' : v.trend ? 'ok' : 'no',
     mean: PVN() ? 'خد سعر إقفال السهم في آخر 200 يوم تداول (حوالي 9.5 شهر) واعمل منهم متوسط. ده بيقولك "السعر المعتاد للسهم" في الفترة دي. لو ' + tdP().replace('سعر النهارده', 'السعر النهارده') + ' فوقه، يبقى السهم أعلى من معتاده في الفترة دي.' : 'خد سعر إقفال السهم في آخر 200 يوم تداول (حوالي 9 شهور) واعمل منهم متوسط. ده بيقولك "السعر المعتاد للسهم" في الفترة دي. لو ' + tdP().replace('سعر النهارده', 'السعر النهارده') + ' فوقه، يبقى السهم أعلى من معتاده، ومعظم اللي اشتروا في الفترة دي تقريبًا رابحين.',
-    effect: (() => { const cl = (s.bars || []).map((b: any) => b[4]); const m200 = cl.length >= 200 ? cl.slice(-200).reduce((x: number, y: number) => x + y, 0) / 200 : null; const above = m200 != null ? cl[cl.length - 1] > m200 : !!v.trend; return PVN() ? (above ? 'السعر أعلى من متوسط آخر 200 جلسة (حوالي 9.5 شهر). لو نزل تحته، الصورة بتبقى أقل قوة. ده وصف للي حصل مش توقع.' : 'السعر أقل من متوسط آخر 200 جلسة (حوالي 9.5 شهر). لو قفل فوقه، الصورة بتتحسن. ده وصف للي حصل مش توقع.') : (above ? 'السعر أعلى من متوسط آخر 200 يوم (حوالي 10 شهور). لو نزل تحته، الصورة بتبقى أقل قوة. ده وصف للي حصل مش توقع.' : 'السعر أقل من متوسط آخر 200 يوم (حوالي 10 شهور). لو قفل فوقه، الصورة بتتحسن. ده وصف للي حصل مش توقع.'); })(),
+    effect: s.no200 ? 'التاريخ أقل من 200 جلسة، فالمتوسط ده مش محسوب ومفيش قراءة له.' : (() => { const cl = (s.bars || []).map((b: any) => b[4]); const m200 = cl.length >= 200 ? cl.slice(-200).reduce((x: number, y: number) => x + y, 0) / 200 : null; const above = m200 != null ? cl[cl.length - 1] > m200 : !!v.trend; return PVN() ? (above ? 'السعر أعلى من متوسط آخر 200 جلسة (حوالي 9.5 شهر). لو نزل تحته، الصورة بتبقى أقل قوة. ده وصف للي حصل مش توقع.' : 'السعر أقل من متوسط آخر 200 جلسة (حوالي 9.5 شهر). لو قفل فوقه، الصورة بتتحسن. ده وصف للي حصل مش توقع.') : (above ? 'السعر أعلى من متوسط آخر 200 يوم (حوالي 10 شهور). لو نزل تحته، الصورة بتبقى أقل قوة. ده وصف للي حصل مش توقع.' : 'السعر أقل من متوسط آخر 200 يوم (حوالي 10 شهور). لو قفل فوقه، الصورة بتتحسن. ده وصف للي حصل مش توقع.'); })(),
   });
   o.push({
     label: 'الاتجاه المتوسط (متوسط 50 جلسة)', value: v.mid ? 'فوقه' : 'تحته', tone: v.mid ? 'ok' : 'no',
@@ -518,7 +518,7 @@ export function StockGuide({ s, k, r, light, fin: finNode, fair: fairNode, chart
   const stamp = (iso: string) => { const x = new Date(iso); return x.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + x.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); };
   const dmx = /^\d{4}-(\d{2})-(\d{2})/.exec(String(s.date || ''));
   const sx = lv ? { ...s, close: lv.price, pxl: (lv.snap ? 'لقطة ' : 'سعر ') + stamp(lv.at) } : { ...s, pxl: 'إقفال ' + (dmx ? dmx[2] + '/' + dmx[1] : String(s.date || '')) }; // display-only copy: indicators and votes stay on the shipped bars
-  const tech = s.nohist ? [] : techItems(s);
+  const tech = s.nohist || s.noind ? [] : techItems(s);
   const fin = light ? [] : (NEW(k) && pageOf(k) && pageOf(k).fin_items_ar) ? pageOf(k).fin_items_ar : k === 'BONY' ? BONY_ITEMS : finItems(r, k);
   const items = tab === 'f' ? fin : tech;
   const lead = tab === 't'
