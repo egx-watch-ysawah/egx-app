@@ -26,6 +26,15 @@ def completed_date(day,now=None):
     now=now.astimezone(ZoneInfo('Africa/Cairo'))
     return day<now.date().isoformat() or (day==now.date().isoformat() and now.time()>=datetime.time(15,0))
 BLOCKED=[False]
+import sys;sys.path.insert(0,'scripts')
+import tv_gap6  # TradingView daily bars after Starta's last bar, the 6 portfolio codes only (approved 30/11)
+def tv_frame(k):
+    ps=json.loads(Path('data.json').read_text())['stocks'][k]
+    rows=tv_gap6.tv_frame_rows(k,ps['bars'],(ps.get('tvBars') or {}).get('dates',[]))
+    df=pd.DataFrame(rows,columns=['date','open','high','low','close','volume'])
+    df.index=pd.to_datetime(df.pop('date'));df=df.sort_index()
+    if df.index.duplicated().any():raise ValueError('Duplicate history')
+    return df
 def starta_gate(path='idx/source_status.json',hours=6):
     # reason when source_status.json says blocked and checked_at is under `hours` old, else None. Local file only, no request.
     try:
@@ -36,13 +45,13 @@ def starta_gate(path='idx/source_status.json',hours=6):
     except Exception:pass
     return None
 def source_frame(k):
-    if BLOCKED[0]:raise RuntimeError('starta blocked, no request')
+    if BLOCKED[0]:return tv_frame(k)   # Starta blocked: no Starta request, TradingView fills the days after its last bar
     # Endpoint observed in the public chart's own bundle, same source for all dates.
     url='https://startamarkets.com/api/v1/egx/history/'+k
     req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
     try:raw=json.loads(urllib.request.urlopen(req,timeout=25).read())
     except urllib.error.HTTPError as e:
-        if e.code in (429,403):BLOCKED[0]=True   # blocked: no retry, no more Starta requests in this run
+        if e.code in (429,403):BLOCKED[0]=True;return tv_frame(k)   # blocked: no retry, no more Starta requests in this run
         raise
     if not isinstance(raw,list) or len(raw)<250:raise ValueError('Insufficient history')
     rows=[]
@@ -65,7 +74,7 @@ def source_frame(k):
 
 _g=starta_gate()
 if _g:
-    print('Starta skipped, no request made:',_g);raise SystemExit(1)   # daily.yml keeps the old data.json on a non-zero exit
+    print('Starta skipped, no request made:',_g);BLOCKED[0]=True
 try:previous=json.loads(Path('data.json').read_text())
 except Exception:previous={'stocks':{}}
 out={'asof':datetime.datetime.now(ZoneInfo('Africa/Cairo')).date().isoformat(),'generated_at':datetime.datetime.now(ZoneInfo('Africa/Cairo')).isoformat(),'stocks':{},'refresh_errors':{}}
@@ -74,7 +83,10 @@ for k,s in SYM.items():
         raw=source_frame(k);df,q=quality(raw)
         if len(df)<250:
             out['stocks'][k]=dict(name=NAMES[k],ok=False,close=float(df.close.iloc[-1]) if len(df) else None);continue
-        df=ind(df.copy());v=votes(df);df['score']=v.sum(axis=1)
+        df=ind(df.copy());v=votes(df)
+        _ti=tv_gap6.INFO.get(k);_vp=False
+        if _ti and df.index[-1].date().isoformat() in _ti['tv_dates'] and (not _ti['vol_ok'] or not(df.volume.iloc[-1]/df.vavg.iloc[-1]>=1.5)):v.loc[v.index[-1],'vol']=0;_vp=True   # TradingView volume under 150% of average is not measured: no volume vote on that bar
+        df['score']=v.sum(axis=1)
         last=df.iloc[-1];lv=v.iloc[-1]
         # score buckets forward 10d
         fwd=df.close.shift(-H)/df.close.shift(-1)*0+df.close.shift(-H)/df.open.shift(-1)-1-COST
@@ -116,6 +128,10 @@ for k,s in SYM.items():
         if previous.get('stocks',{}).get(k,{}).get('date','')>out['stocks'][k]['date']:raise ValueError('Date regressed')
         out['stocks'][k]['source']=SOURCES[k]
         out['stocks'][k]['sourceName']='Starta Markets'
+        _ti=tv_gap6.INFO.get(k)
+        if _ti and _ti['tv_dates']:
+            out['stocks'][k]['sourceName']='Starta Markets + TradingView'
+            out['stocks'][k]['tvBars']=dict(dates=_ti['tv_dates'],source='TradingView EGX:'+k+' 1D',fetched_at=_ti['fetched_at'],overlap_checked=_ti['overlap'],volume_final=False,last_bar_from_tv=df.index[-1].date().isoformat() in _ti['tv_dates'],volume_vote_not_measured=_vp,vol_ratio_median=_ti['vol_ratio_median'],vol_ratio_range=[_ti['vol_ratio_min'],_ti['vol_ratio_max']],vol_ratio_ok=_ti['vol_ok'])
         out['stocks'][k]['historyCount']=len(df)
         out['stocks'][k]['sourceApi']='https://startamarkets.com/api/v1/egx/history/'+k
         out['stocks'][k]['qualityChecked']=True
@@ -124,6 +140,10 @@ for k,s in SYM.items():
         if not (old.get('qualityChecked') or old.get('windowOnly')):raise
         out['stocks'][k]=old;out['refresh_errors'][k]=type(error).__name__
 out['flows']=None
+_tvu=[k for k,x in out['stocks'].items() if k in tv_gap6.PORTFOLIO and (x.get('tvBars') or {}).get('dates')]
+if _tvu:   # asof = last bar date all 6 share, not the generation day, when TradingView bars are in: the UI must read stocks[k].date for the last bar
+    out['asof']=min(str(x.get('date') or out['asof']) for k,x in out['stocks'].items() if k in tv_gap6.PORTFOLIO and x.get('ok'))
+    out['asof_basis']='last_bar_min';out['source_note']=dict(reason='starta_blocked',tv_scope='6 portfolio stocks only, from TradingView after the last Starta bar',not_in_scope='all other stocks keep their own files')
 if previous.get('patch_note'):out['patch_note']=previous['patch_note']  # carry the manual patch note forward; a refresh must not silently drop it
 payload=json.dumps(out,ensure_ascii=False,separators=(',',':'),allow_nan=False)
 Path('data.next.json').write_text(payload);Path('data.next.json').replace('data.json')
