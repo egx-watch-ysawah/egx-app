@@ -74,7 +74,7 @@ export function useClientStock(code: string, enabled: boolean) {
     if (!enabled) return { done: false };
     if (!file) return { done: false };
     const x: any = file.prices[code]; const hb = file.held_back && file.held_back[code];
-    if (!x || !(x.price > 0) || hb) return { done: true, fail: 'السهم ده مش موجود في لقطة الأسعار دلوقتي.', row: null };
+    if (!x || !(x.price > 0) || hb) return { done: true, fail: 'السهم ده مش في بيانات الأسعار دلوقتي.', row: null };
     const row: StartaFull = { symbol: code, name_ar: '', name_en: code, sector_name: '', last_price: x.price, prev_close: x.prev > 0 ? x.prev : 0, change_percent: x.has_ref === false || !(x.prev > 0) || !Number.isFinite(x.chg) ? (null as any) : x.chg, volume: Number.isFinite(x.volume) ? x.volume : 0, market_cap: null, pe_ratio: null, pb_ratio: null, high: 0, low: 0, open_price: 0, high_52w: null, low_52w: null, as_of: file.fetched_at_utc, is_stale: (Date.now() - Date.parse(file.fetched_at_utc)) / 60000 > FILE_STALE_MIN };
     const b = buildStock(code, code, [], row, undefined);
     return 's' in b ? { done: true, s: b.s, row } : { done: true, fail: b.fail, row };
