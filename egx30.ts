@@ -3,16 +3,19 @@
 // The file has no point change, so `change` is left out (the cards show the percent only). A stamp older than 20 minutes is not live and is rejected.
 export const EGX30_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/egx30_level.json';
 export const EGX30_STALE_MIN = 20;
-let c: { at: number; p: Promise<any> } | null = null;
-export const fetchEgx30Q = (): Promise<any> => {
-  if (c && Date.now() - c.at < 20000) return c.p;
-  const p = fetch(EGX30_URL + '?t=' + Math.floor(Date.now() / 20000), { cache: 'no-store' }).then(r => (r.ok ? r.json() : Promise.reject())).then((j: any) => {
-    const k = j && j.indices && j.indices.EGX30;
-    if (!k || !(k.level > 0) || !Number.isFinite(k.chg)) return Promise.reject();
-    const ut = Number(k.ut); const ms = Number.isFinite(ut) && ut > 1e9 ? (ut > 1e12 ? ut : ut * 1000) : Date.parse(String(j.fetched_at_utc || ''));
-    if (!Number.isFinite(ms) || (Date.now() - ms) / 60000 > EGX30_STALE_MIN) return Promise.reject();
-    return { quote: { value: k.level, changePercent: k.chg, timestamp: new Date(ms).toISOString() }, delaySeconds: 900 };
-  });
-  c = { at: Date.now(), p }; p.catch(() => { if (c && c.p === p) c = null; });
+// One 20 s file read shared by every index key (same pattern as the old single-key cache), so the EGX 30 card, the EGX 70 card and any fallback never fetch the file twice in a window.
+let fileC: { at: number; p: Promise<any> } | null = null;
+const fetchLevelFile = (): Promise<any> => {
+  if (fileC && Date.now() - fileC.at < 20000) return fileC.p;
+  const p = fetch(EGX30_URL + '?t=' + Math.floor(Date.now() / 20000), { cache: 'no-store' }).then(r => (r.ok ? r.json() : Promise.reject()));
+  fileC = { at: Date.now(), p }; p.catch(() => { if (fileC && fileC.p === p) fileC = null; });
   return p;
 };
+export const fetchLevelQ = (key: 'EGX30' | 'EGX70EWI'): Promise<any> => fetchLevelFile().then((j: any) => {
+  const k = j && j.indices && j.indices[key];
+  if (!k || !(k.level > 0) || !Number.isFinite(k.chg)) return Promise.reject();
+  const ut = Number(k.ut); const ms = Number.isFinite(ut) && ut > 1e9 ? (ut > 1e12 ? ut : ut * 1000) : Date.parse(String(j.fetched_at_utc || ''));
+  if (!Number.isFinite(ms) || (Date.now() - ms) / 60000 > EGX30_STALE_MIN) return Promise.reject();
+  return { quote: { value: k.level, changePercent: k.chg, timestamp: new Date(ms).toISOString() }, delaySeconds: 900 };
+});
+export const fetchEgx30Q = (): Promise<any> => fetchLevelQ('EGX30');
