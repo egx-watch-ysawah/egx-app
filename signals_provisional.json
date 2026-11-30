@@ -1,30 +1,32 @@
 {
  "preliminary": true,
  "build": {
-  "built_at_cairo": "2026-11-29T23:53:55+02:00",
+  "built_at_cairo": "2026-11-30T15:17:34+02:00",
   "as_of_close": "2026-11-26",
-  "signals_date": "2026-11-29",
-  "basis": "tv_close",
-  "official_missing": [
-   "2026-11-29"
-  ],
+  "signals_date": "2026-11-26",
+  "basis": "official",
+  "official_missing": [],
   "flow": {
-   "status": "paused",
+   "status": "fresh",
    "last_data_date": "2026-11-26",
    "source": "Starta (institutional flow rules)",
-   "label_ar": "إشارات السيولة موقوفة: آخر بيانات 26 نوفمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
+   "label_ar": null
   },
   "tv_close": {
+   "date": null,
+   "chain": [],
+   "gap": {
+    "date": "2026-11-29",
+    "reason": "tv_session_incomplete",
+    "rows": 84,
+    "needed": 86
+   }
+  },
+  "held_back": {
    "date": "2026-11-29",
-   "chain": [
-    "2026-11-29"
-   ],
-   "gap": null,
-   "source": "TradingView scan (delayed 15 min)",
-   "cutoff_cairo": "15:20",
-   "rows": 90,
-   "volume_rules": true,
-   "held_for_starta": []
+   "codes_with_bar": 6,
+   "codes_previous_session": 95,
+   "label_ar": "جلسة جزئية 6 من 95، مستنية باقي الأسهم"
   },
   "prelim_built_at_cairo": null
  },
@@ -37,7 +39,8 @@
    "CIEB": "tv_no_bar",
    "ISPH": "tv_no_bar",
    "OBRI": "tv_no_bar",
-   "TAQA": "tv_no_bar"
+   "TAQA": "tv_no_bar",
+   "_tv_incomplete": "84 of 86 needed"
   }
  }
 }
