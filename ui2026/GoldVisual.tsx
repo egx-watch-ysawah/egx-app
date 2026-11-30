@@ -129,7 +129,7 @@ export function LiveHero({ peak, low, days }: { peak: { close: number; label: st
     <div className="gv-p" dir="ltr">{f2(lp.p)}</div>
     <small className="gv-s">{lp.live ? 'اتحدّث ' + stamp(lp.at) : 'مش لحظي: ' + lp.src}</small>
     <div className="gv-2">
-      <span><i>تغيّر 24 ساعة</i>{chg == null ? <b className="gr">لسه مش موجود</b> : <b className={cl(chg)} dir="ltr">{pc(chg)}</b>}<em>{chg == null ? 'المصدر ما بعتش النسبة.' : 'من PAXG، مقارنة بامبارح'}</em></span>
+      <span><i>تغيّر 24 ساعة</i>{chg == null ? <b className="gr">لسه مش موجود</b> : Math.abs(chg) < 0.05 ? <b className="gr">تقريبا ثابت</b> : <b className={cl(chg)} dir="ltr">{pc(chg)}</b>}<em>{chg == null ? 'المصدر ما بعتش النسبة.' : 'من PAXG، مقارنة بامبارح'}</em></span>
       <span><i>جرام عيار 24 بالجنيه</i>{g24 ? <b className="gr" dir="ltr">{Math.round(g24).toLocaleString('en-US')}</b> : <b className="gr">لسه مش موجود</b>}<em>{g24 ? 'محسوب، مش سعر محل' : 'سعر الدولار مش جاهز دلوقتي.'}</em></span>
     </div>
     <div className="gv-3">
