@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T12:54:02+02:00",
+ "generated_at": "2026-11-30T13:04:05+02:00",
  "session_date": "2026-11-30",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -13,11 +13,19 @@
  ],
  "start_cairo": "10:30",
  "checked": 90,
- "entries": [],
- "pending": {
-  "EFID|breakout60": {
-   "ut": 1796036008,
-   "n": 1
+ "entries": [
+  {
+   "code": "EFID",
+   "name_ar": "ايديتا",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 21.3333,
+   "prev_close": 21.0,
+   "live_price": 21.41,
+   "print_time": "2026-11-30T12:53:28+02:00",
+   "seen_at": "2026-11-30T13:03:50+02:00",
+   "state": "مبدئية"
   }
- }
+ ],
+ "pending": {}
 }
