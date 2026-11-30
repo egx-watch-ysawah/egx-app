@@ -21,12 +21,13 @@ export function StockChips({ s, code }: { s: any; code?: string }) {
   const vcls = !v ? 'gr' : v.c === 'go' ? 'up' : v.c === 'wait' ? 'dn' : 'gr';
   const lo = s.lo52, hi = s.hi52, c = s.close;
   const pos = num(lo) && num(hi) && num(c) && hi > lo ? Math.max(0, Math.min(100, ((c - lo) / (hi - lo)) * 100)) : null;
+  const tvV = !!s.tv || !!(s.tvBars && s.tvBars.last_bar_from_tv); // last bar's volume comes from TradingView (not final)
   const ch: [string, any][] = [['5 جلسات', s.chg5], ['20 جلسة', s.chg20], ['60 جلسة', s.chg60]];
   const planAtr = s.plan && num(s.plan.atrpct) ? s.plan.atrpct : null;
   const atr = (atrAll && atrAll.length >= 30 && code ? atrOf(code) : null) ?? planAtr;
   return (
     <section className="chp" aria-label="ملخص بالأرقام">
-      <LcFlag code={code} />
+      <LcFlag code={code} closeDate={s.date} />
       <div className="chp-c"><small>القراءة الفنية</small>{v ? <b className={'chp-v ' + vcls}>{vcls === 'up' ? '+ ' : vcls === 'dn' ? 'ناقص ' : ''}{v.t}</b> : NA}<p className="chp-x">{v && v.c !== 'na' ? xTech(v.c) : ''}</p></div>
       <div className="chp-c"><small>RSI 14</small>{num(s.rsi) ? <b className="chp-v gr" dir="ltr">{s.rsi.toFixed(0)}</b> : NA}<p className="chp-x">{xRsi(s.rsi)}</p></div>
       <div className="chp-c chp-w"><small>التغير</small>
@@ -34,7 +35,7 @@ export function StockChips({ s, code }: { s: any; code?: string }) {
       <div className="chp-c chp-w"><small>مكان السعر في مدى سنة (إقفال)</small>
         {pos === null ? NA : <><div className="chp-bar" dir="ltr"><u style={{ left: pos + '%' }} /></div><div className="chp-rg" dir="ltr"><span>{lo}</span><span>{c}</span><span>{hi}</span></div><p className="chp-x">{xPos(pos)}</p></>}</div>
       <div className="chp-c"><small>تذبذب يومي (متوسط 14 جلسة)</small>{atr === null ? NA : <b className="chp-v gr" dir="ltr">{atr}%</b>}<p className="chp-x">{xAtr(atr, atrAll)}</p></div>
-      <div className="chp-c"><small>{s.tv ? 'حجم TradingView آخر جلسة من المعتاد' : 'حجم آخر جلسة من المعتاد'}</small>{num(s.volx) ? <b className="chp-v gr" dir="ltr">{Math.round(s.volx * 100)}%</b> : NA}<p className="chp-x">{s.tv && s.volx < 1.5 ? `حجم TradingView لسه مش نهائي (${Math.round(s.volx * 100)}%)، فمش بنحكم عليه لحد ما حجم ستارتا يوصل.` : xVol(s.volx)}</p></div>
+      <div className="chp-c"><small>{tvV ? 'حجم TradingView آخر جلسة من المعتاد' : 'حجم آخر جلسة من المعتاد'}</small>{num(s.volx) ? <b className="chp-v gr" dir="ltr">{Math.round(s.volx * 100)}%</b> : NA}<p className="chp-x">{tvV && s.volx < 1.5 ? `حجم TradingView لسه مش نهائي (${Math.round(s.volx * 100)}%)، فمش بنحكم عليه لحد ما حجم ستارتا يوصل.` : xVol(s.volx)}</p></div>
       {val && (val.fv == null || val.price == null
         ? <div className="chp-c chp-w"><small>رقم للمقارنة من حساب تاني</small><b className="chp-v gr">لسه مش موجود</b><p className="chp-s">{val.why} · بتاريخ {VAL_ASOF}</p></div>
         : (() => { const price = val.price as number; const gap = (price / val.fv - 1) * 100; const wide = val.lo != null && val.hi != null && (val.hi - val.lo) / val.fv > 2; 
