@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useProv } from './sigprov';
+import { PrelimLink } from './PrelimSparks';
 
 // Home tab "إشارات": live ledger (signals_live_ledger.json) + past-evidence file (signals_tab.json). Nothing is computed here beyond layout.
 // Ledger: one entry per stock per signal event (first fire only). Counter = distinct stocks, worked, failed, pending: live only, starts at zero on launch.
@@ -103,6 +104,7 @@ export function SignalList() {
   const hbT = hbl.map((e: any) => { const o = e && typeof e === 'object' ? e : { date: e }; const d = dmy(String(o.date || o.session || o.session_date || '')); const n = [o.codes_with_bar, o.held, o.n, o.count].find(ok); const m = [o.codes_previous_session, o.of, o.total, o.m].find(ok); return (d ? 'جلسة ' + d : 'جلسة') + ' محتجزة لحد ما بياناتها تكمل' + (ok(n) && ok(m) ? ' (وصلنا ' + n + (n >= 3 && n <= 10 ? ' أسهم' : ' سهم') + ' من ' + m + ')' : ''); });
   const c = cnt(f); const tot = c ? Math.max(1, c.worked + c.failed + c.pending) : 1;
   return <div>
+    <PrelimLink />
     <BuildLine ev={ev} f={f} />
     <ProvBlock ev={ev} />
     {c ? <><div className="hs-ct"><div className="hs-c"><b dir="ltr">{f0(c.discovered_stocks)}</b><small>أسهم اكتشفناها</small></div><div className="hs-c p"><b dir="ltr">{f0(c.pending)}</b><small>أسهم لسه بتتقاس{tvp(f) > 0 ? ' (منهم ' + f0(tvp(f)) + ' إقفالهم من TradingView)' : ''}</small></div><div className="hs-c w"><b dir="ltr">{f0(c.worked)}</b><small>أسهم نجحت</small></div><div className="hs-c f"><b dir="ltr">{f0(c.failed)}</b><small>أسهم فشلت</small></div></div>
@@ -111,9 +113,9 @@ export function SignalList() {
       : <p className="hs-note">العدد لسه مش موجود: ملف الشرارات ماوصلش.</p>}
     {hbT.length ? <div className="hs-note" data-held="1" style={{ marginBottom: 8 }}>{hbT.map((t, i) => <div key={i}>{t}</div>)}</div> : null}
     {rows.length ? <p className="hs-note" style={{ marginBottom: 8 }}>{Object.keys(by).length === 1 ? 'سهم واحد' : Object.keys(by).length === 2 ? 'سهمين' : Object.keys(by).length + ' أسهم'} {Object.keys(by).length === 1 ? 'عليه' : 'عليهم'} {rows.length === 1 ? 'شرارة واحدة' : rows.length === 2 ? 'شرارتين' : rows.length + ' شرارات'}، أحدث شرارة بتاريخ {dm(rows.map(r => r.fired_at).sort().slice(-1)[0])}</p> : null}
-    {Object.keys(by).length ? Object.keys(by).map(k => <Card key={k} list={by[k]} ev={ev} />) : <div className="hs-em">مفيش شرارة ظهرت لسه. أول ما تظهر هتلاقيها هنا فورًا.</div>}
+    {Object.keys(by).length ? Object.keys(by).map(k => <Card key={k} list={by[k]} ev={ev} />) : <div className="hs-em">مفيش شرارة في القايمة دي لسه. الشرارات المبدئية قبل الإقفال بتظهر في صفحة إشارات.</div>}
     {ev && ev.rsi30_label_ar ? <p className="hs-rsi"><b>شرح عام، مش على سهم معين.</b> تشبع بيع معناه ضغط بيع زايد عن اللزوم. {String(ev.rsi30_label_ar).replace(/^[^:]*:\s*/, '').replace(/\s*[\u2014\u2013]\s*/g, '، ').replace(/من المرات/g, 'من الحالات').replace(/(في \d+(?:\.\d+)?% من الحالات)/, (m: string, _p: string, _o: number, all: string) => !/أي سهم عادي/.test(all) && (ev as any).rsi30_stats && ok((ev as any).rsi30_stats.base5_pct) ? m + '، وأي سهم عادي ' + (ev as any).rsi30_stats.base5_pct.toFixed(1) + '%' : m)}</p> : null}
-    <p className="hs-ft">الأولية بتظهر قبل الإقفال بس. بعد 15:20 الإقفال بييجي من TradingView، والشرارة اللي عليها "إقفال TradingView" مبنية عليه. لو إقفال ستارتا الرسمي اختلف بعدين، بنقولك في صفحة السهم. نجحت وفشلت بتتحدث بعد الإقفال بس.</p>
+    <p className="hs-ft">الشرارات المبدئية (قبل الإقفال) مش في الصفحة دي، هي في صفحة إشارات. بعد 15:20 الإقفال بييجي من TradingView، والشرارة اللي عليها "إقفال TradingView" مبنية عليه. لو إقفال ستارتا الرسمي اختلف بعدين، بنقولك في صفحة السهم. نجحت وفشلت بتتحدث بعد الإقفال بس.</p>
   </div>;
 }
 
