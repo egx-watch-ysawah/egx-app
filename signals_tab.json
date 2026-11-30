@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T23:53:55+02:00",
+ "generated_at": "2026-11-30T15:17:34+02:00",
  "as_of_close": "2026-11-26",
  "counters": {
   "discovered": 27976,
@@ -11,20 +11,17 @@
  },
  "signals": [
   {
-   "code": "AIFI",
-   "name_ar": "أطلس للاستثمار والصناعات الغذائية",
+   "code": "HRHO",
+   "name_ar": "مجموعة إي إف جي القابضة",
    "signal": "breakout60",
    "signal_ar": "اختراق أعلى إقفال في 60 جلسة",
    "direction": "up",
-   "price": 2.61,
-   "level": 2.57,
-   "close_time": "2026-11-29T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
-   "vol_ratio": 2.91,
-   "source": "TradingView scan (delayed 15 min)",
-   "confirmed_by_starta": false,
-   "vol_basis": null,
+   "price": 26.98,
+   "level": 26.79,
+   "close_time": "2026-11-26T14:30:00+02:00",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 26 نوفمبر 2026",
+   "vol_ratio": 5.89,
    "backtest": {
     "n": 10621,
     "worked_pct": 53.2,
@@ -35,20 +32,17 @@
    }
   },
   {
-   "code": "ELKA",
-   "name_ar": "القاهرة للإسكان",
+   "code": "HRHO",
+   "name_ar": "مجموعة إي إف جي القابضة",
    "signal": "volspike",
-   "signal_ar": "حجم التداول 388% من متوسط 20 جلسة في يوم صاعد",
+   "signal_ar": "حجم تداول 5.9 مرة المتوسط في يوم صاعد",
    "direction": "up",
-   "price": 1.5,
+   "price": 26.98,
    "level": null,
-   "close_time": "2026-11-29T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
-   "vol_ratio": 3.88,
-   "source": "TradingView scan (delayed 15 min)",
-   "confirmed_by_starta": false,
-   "vol_basis": "tv_not_final",
+   "close_time": "2026-11-26T14:30:00+02:00",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 26 نوفمبر 2026",
+   "vol_ratio": 5.89,
    "backtest": {
     "n": 10831,
     "worked_pct": 52.4,
@@ -59,25 +53,22 @@
    }
   },
   {
-   "code": "MPRC",
-   "name_ar": "مدينة الانتاج الاعلامى",
-   "signal": "volspike",
-   "signal_ar": "حجم التداول 306% من متوسط 20 جلسة في يوم صاعد",
+   "code": "LCSW",
+   "name_ar": "ليسيكو مصر",
+   "signal": "breakout60",
+   "signal_ar": "اختراق أعلى إقفال في 60 جلسة",
    "direction": "up",
-   "price": 39.48,
-   "level": null,
-   "close_time": "2026-11-29T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
-   "vol_ratio": 3.06,
-   "source": "TradingView scan (delayed 15 min)",
-   "confirmed_by_starta": false,
-   "vol_basis": "tv_not_final",
+   "price": 43.34,
+   "level": 41.91,
+   "close_time": "2026-11-26T14:30:00+02:00",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 26 نوفمبر 2026",
+   "vol_ratio": 2.89,
    "backtest": {
-    "n": 10831,
-    "worked_pct": 52.4,
-    "note_ar": "حصلت قبل كده في 10,831 حالة (أول يوم بس): قفل عند 5% فوق إقفال يوم الشرارة قبل ما يقفل عند 5% تحته، في 52.4% من الحالات خلال 20 جلسة",
-    "move5_pct": 50.1,
+    "n": 10621,
+    "worked_pct": 53.2,
+    "note_ar": "حصلت قبل كده في 10,621 حالة (أول مرة بس): قفل عند 5% فوق إقفال يوم الشرارة قبل ما يقفل عند 5% تحته، في 53.2% من الحالات خلال 20 جلسة",
+    "move5_pct": 53.6,
     "base5_pct": 45.7,
     "worked_base20_pct": 46.3
    }
@@ -101,30 +92,32 @@
   "basis_ar": "نفس الاختبار والأساس: 96 سهم، إقفال بس، كل الأيام لنفس الأسهم، على نفس شروط المولّد: بنتخطى يوم الإشارة لو الشمعة مش صالحة أو الحجم صفر أو الحركة فوق 12% عن إقفال اليوم اللي قبله. تشبع بيع: RSI نزل تحت 30 بعد ما كان 30 أو فوق."
  },
  "build": {
-  "built_at_cairo": "2026-11-29T23:53:55+02:00",
+  "built_at_cairo": "2026-11-30T15:17:34+02:00",
   "as_of_close": "2026-11-26",
-  "signals_date": "2026-11-29",
-  "basis": "tv_close",
-  "official_missing": [
-   "2026-11-29"
-  ],
+  "signals_date": "2026-11-26",
+  "basis": "official",
+  "official_missing": [],
   "flow": {
-   "status": "paused",
+   "status": "fresh",
    "last_data_date": "2026-11-26",
    "source": "Starta (institutional flow rules)",
-   "label_ar": "إشارات السيولة موقوفة: آخر بيانات 26 نوفمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
+   "label_ar": null
   },
   "tv_close": {
+   "date": null,
+   "chain": [],
+   "gap": {
+    "date": "2026-11-29",
+    "reason": "tv_session_incomplete",
+    "rows": 84,
+    "needed": 86
+   }
+  },
+  "held_back": {
    "date": "2026-11-29",
-   "chain": [
-    "2026-11-29"
-   ],
-   "gap": null,
-   "source": "TradingView scan (delayed 15 min)",
-   "cutoff_cairo": "15:20",
-   "rows": 90,
-   "volume_rules": true,
-   "held_for_starta": []
+   "codes_with_bar": 6,
+   "codes_previous_session": 95,
+   "label_ar": "جلسة جزئية 6 من 95، مستنية باقي الأسهم"
   }
  }
 }
