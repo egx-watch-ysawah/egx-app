@@ -3,12 +3,18 @@
 - Fed target rate: FRED DFEDTARL / DFEDTARU (fredgraph CSV, no key)
 - Real 10y yield: FRED DFII10
 - Dollar index (broad): FRED DTWEXBGS
-- Fed-meeting hike odds: derived from CME 30-day fed funds futures front contract (Yahoo ZQ=F)
-  + FRED DFF effective rate, CME FedWatch-style month-blend formula. Clamped 0..100.
+- Fed-meeting hike odds: derived from the CME 30-day fed funds futures contract OF THE MEETING MONTH
+  (Yahoo explicit symbol, e.g. ZQZ26.CBT for December 2026; the front contract ZQ=F rolls early and was
+  observed pointing at the NEXT month, so it must not be used) + FRED DFF effective rate,
+  CME FedWatch-style month-blend formula. Clamped 0..100. Sanity: implied month rate must sit within
+  [fed lower -0.25, fed upper +0.5], and the contract shortName month must match, else no odds are written.
 - Short-term key levels: 20d high/low + week high/low from COMEX GC=F daily (Yahoo), same as scenario.
 Fail-safe: any fetch/sanity failure exits non-zero WITHOUT touching the existing file.
 WGC central-bank buying and bank targets stay hand-maintained in the page (per approved plan)."""
-import csv, datetime, io, json, math, sys, time, urllib.request
+import calendar, csv, datetime, io, json, math, sys, time, urllib.request
+from zoneinfo import ZoneInfo
+
+CAIRO = ZoneInfo('Africa/Cairo')
 
 def get(url, ua='Mozilla/5.0', tries=3):
     err = None
@@ -36,7 +42,7 @@ def yahoo_last(sym):
     if not price or not ts: raise SystemExit('no live quote in meta: ' + sym)
     age_h = (now - int(ts)) / 3600
     if age_h > 96: raise SystemExit('live quote stale: %s %dh' % (sym, age_h))
-    return float(price), datetime.datetime.utcfromtimestamp(int(ts)).date().isoformat()
+    return float(price), datetime.datetime.utcfromtimestamp(int(ts)).date().isoformat(), str(m.get('shortName') or '')
 
 def yahoo_ohlc(sym, days=60):
     now = int(time.time())
@@ -48,9 +54,19 @@ def yahoo_ohlc(sym, days=60):
     if len(out) < 10: raise SystemExit('too few ohlc rows: ' + sym)
     return out
 
-# FOMC meeting dates (second day of each meeting), hand-maintained once a year from federalreserve.gov.
-# Review each December for the next year's calendar.
-FOMC = ['2026-12-09', '2027-01-28', '2027-03-18', '2027-04-29', '2027-06-17', '2027-07-29', '2027-09-16', '2027-10-28', '2027-12-09']
+# FOMC meeting dates (second day of each meeting), hand-maintained once a year from the official calendar
+# https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm (verified 30 Nov 2026).
+# 2027 has no December meeting listed; 16-17 Nov 2027 is a Monetary Policy Strategy Meeting, not a regular one.
+FOMC = ['2026-12-09', '2027-01-27', '2027-03-17', '2027-04-28', '2027-06-09', '2027-07-28', '2027-09-15', '2027-10-27']
+
+# CME 30-day fed funds futures month codes and Yahoo shortName month prefixes, Jan..Dec
+MONTH_CODE = ['F', 'G', 'H', 'J', 'K', 'M', 'N', 'Q', 'U', 'V', 'X', 'Z']
+MONTH_ABBR = ['Ja', 'Fe', 'Mr', 'Ap', 'My', 'Jn', 'Jl', 'Au', 'Sp', 'Oc', 'No', 'De']
+
+def last_business_day(y, m):
+    d = datetime.date(y, m, calendar.monthrange(y, m)[1])
+    while d.weekday() >= 5: d -= datetime.timedelta(days=1)
+    return d
 
 def main():
     today = datetime.date.today()
@@ -62,30 +78,37 @@ def main():
     if not (0 <= ry['value'] < 10): raise SystemExit('real yield insane')
     if not (80 <= dxy['value'] <= 200): raise SystemExit('dollar index insane')
 
-    # FedWatch-style derivation for the next meeting
+    # FedWatch-style derivation for the next meeting: explicit meeting-month contract.
     meeting = next((m for m in FOMC if m >= today.isoformat()), None)
     fw = None
     if meeting:
         md = datetime.date.fromisoformat(meeting)
-        days_out = (md - today).days
-        price, zd = yahoo_last('ZQ=F')
-        if not (90 <= price <= 100): raise SystemExit('ZQ price insane: %s' % price)
-        # front contract = current calendar month (the meeting month while meeting is this month)
-        dim = 31  # days in meeting month; recompute properly below
-        import calendar
-        dim = calendar.monthrange(md.year, md.month)[1]
-        if days_out <= dim + 10:  # meeting inside the front-contract month
+        expiry = last_business_day(md.year, md.month)  # 30-day fed funds futures expire on the last business day of the contract month
+        if md >= expiry: raise SystemExit('FOMC list error: meeting %s not before its contract expiry %s' % (meeting, expiry))
+        if today >= expiry:
+            print('fedwatch skipped: contract for the %s meeting expired %s' % (meeting, expiry))
+        else:
+            sym = 'ZQ%s%02d.CBT' % (MONTH_CODE[md.month - 1], md.year % 100)
+            price, zd, short = yahoo_last(sym)
+            if not short.endswith(MONTH_ABBR[md.month - 1]):
+                raise SystemExit('contract month mismatch: %s shortName "%s"' % (sym, short))
+            if not (90 <= price <= 100): raise SystemExit('ZQ price insane: %s' % price)
             implied = 100 - price
-            r0 = dff['value']
-            before = md.day - 1
-            after = dim - before
-            rpost = (dim * implied - before * r0) / after
-            p = (rpost - r0) / 0.25 * 100
-            p = max(0.0, min(100.0, p))
-            fw = {'meeting': meeting, 'hikeProb': round(p), 'impliedMonthRate': round(implied, 3),
-                  'effRate': r0, 'effThrough': dff['through'], 'contract': 'ZQ=F', 'contractPrice': price,
-                  'contractThrough': zd, 'derived': True,
-                  'method': 'month-blend: %dd before / %dd after the meeting, 25bp step' % (before, after)}
+            lo_b, hi_b = fed_l['value'] - 0.25, fed_u['value'] + 0.5
+            if not (lo_b <= implied <= hi_b):
+                print('fedwatch skipped: implied month rate %.3f outside sanity bound %.2f..%.2f' % (implied, lo_b, hi_b))
+            else:
+                dim = calendar.monthrange(md.year, md.month)[1]
+                r0 = dff['value']
+                before = md.day - 1
+                after = dim - before
+                rpost = (dim * implied - before * r0) / after
+                p = (rpost - r0) / 0.25 * 100
+                p = max(0.0, min(100.0, p))
+                fw = {'meeting': meeting, 'hikeProb': round(p), 'impliedMonthRate': round(implied, 3),
+                      'effRate': r0, 'effThrough': dff['through'], 'contract': sym, 'contractPrice': price,
+                      'contractThrough': zd, 'derived': True,
+                      'method': 'month-blend: %dd before / %dd after the meeting, 25bp step' % (before, after)}
 
     # Key short-term levels from COMEX gold daily
     o = yahoo_ohlc('GC=F')
@@ -96,9 +119,9 @@ def main():
     hi20, lo20 = hlo(20); hi5, lo5 = hlo(5)
     if not (500 <= lo5 <= hi5 <= hi20 <= 10000 and 500 <= lo20 <= hi20): raise SystemExit('levels insane')
 
-    cairo_now = datetime.datetime.utcnow() + datetime.timedelta(hours=2)
+    cairo_now = datetime.datetime.now(CAIRO)
     doc = {
-        'kind': 'gold-macro', 'builtAt': cairo_now.strftime('%Y-%m-%d %H:%M'),
+        'kind': 'gold-macro', 'builtAt': cairo_now.strftime('%Y-%m-%d %H:%M'), 'builtAtTs': int(cairo_now.timestamp() * 1000),
         'fedRate': {'lower': fed_l['value'], 'upper': fed_u['value'], 'through': fed_u['through']},
         'realYield': {'value': ry['value'], 'through': ry['through']},
         'dollarIndex': {'value': round(dxy['value'], 2), 'through': dxy['through']},
@@ -108,14 +131,19 @@ def main():
             'fedRate': 'https://fred.stlouisfed.org/series/DFEDTARU',
             'realYield': 'https://fred.stlouisfed.org/series/DFII10',
             'dollarIndex': 'https://fred.stlouisfed.org/series/DTWEXBGS',
-            'fedWatch': 'CME 30-day fed funds futures (Yahoo ZQ=F) + FRED DFF',
+            'fedWatch': 'CME 30-day fed funds futures, meeting-month contract (Yahoo) + FRED DFF',
             'levels': 'COMEX GC=F daily (Yahoo Finance)'}
     }
+    # Write only when content changed, so the bot does not commit on every run (builtAt/builtAtTs always change).
+    try: old = json.load(open('gold/macro.json'))
+    except Exception: old = None
+    if old is not None and {k: v for k, v in old.items() if k not in ('builtAt', 'builtAtTs')} == {k: v for k, v in doc.items() if k not in ('builtAt', 'builtAtTs')}:
+        print('macro: no change'); return
     with open('gold/macro.json', 'w') as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
     print('macro ok: fed %s-%s (%s), ry %s (%s), dxy %s (%s), fw %s' % (
         fed_l['value'], fed_u['value'], fed_u['through'], ry['value'], ry['through'], doc['dollarIndex']['value'], dxy['through'],
-        'none' if not fw else '%s%% hike %s' % (fw['hikeProb'], fw['meeting'])))
+        'none' if not fw else '%s%% hike %s via %s' % (fw['hikeProb'], fw['meeting'], fw['contract'])))
 
 if __name__ == '__main__':
     main()
