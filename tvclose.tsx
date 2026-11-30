@@ -111,6 +111,11 @@ export const tvSess = (tv: TvRow | null | undefined) => tv && (tv.nchain || 0) >
 export function TvGapNote({ g, tv }: { g: { date: string; reason?: string }; tv?: TvRow | null }) {
   return <p className="eg-note" data-tv-gap="1" role="status" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee', lineHeight: 1.9 }}>جلسة {dmAr(g.date)} ناقصة من TradingView، فالأرقام واقفة عند {tv ? 'آخر يوم متسلسل ' + dmAr(tv.session_date) : 'آخر إقفال من ستارتا'}.</p>;
 }
+// One short line next to the close line, only for stocks whose chart carries the TradingView bar. Dated by the stock's own last bar.
+export function TvVolLine({ tv }: { tv: TvRow | null | undefined }) {
+  if (!tv || !isYmd(tv.session_date)) return null;
+  return <small className="eg-note" data-tv-vol="1" dir="rtl" style={{ display: 'block', margin: '4px 0' }}>آخر جلسة {dmAr(tv.session_date)} من TradingView، الحجم مش نهائي</small>;
+}
 export function TvNote({ tv }: { tv: TvRow }) {
   if ((tv.nchain || 0) > 1) return <p className="eg-note" data-tv-close-note="1" style={{ margin: '8px 0', lineHeight: 1.9 }}>شموع {dmAr(String(tv.chain_first))} لحد {dmAr(tv.session_date)} ({tv.nchain} جلسات) في الشارت من TradingView. آخر شمعة {dmAr(tv.session_date)}: فتح <bdi dir="ltr">{pxTv(tv.open)}</bdi>، أعلى <bdi dir="ltr">{pxTv(tv.high)}</bdi>، أقل <bdi dir="ltr">{pxTv(tv.low)}</bdi>، إقفال <bdi dir="ltr">{pxTv(tv.close)}</bdi> جنيه. المؤشرات محسوبة بالشموع دي. الحجم حجم TradingView، وممكن يختلف عن حجم ستارتا لما يوصل.</p>;
   return <p className="eg-note" data-tv-close-note="1" style={{ margin: '8px 0', lineHeight: 1.9 }}>شمعة {dmAr(tv.session_date)} في الشارت من TradingView. فتح <bdi dir="ltr">{pxTv(tv.open)}</bdi>، أعلى <bdi dir="ltr">{pxTv(tv.high)}</bdi>، أقل <bdi dir="ltr">{pxTv(tv.low)}</bdi>، إقفال <bdi dir="ltr">{pxTv(tv.close)}</bdi> جنيه. المؤشرات محسوبة بالشمعة دي. الحجم حجم TradingView، وممكن يختلف عن حجم ستارتا لما يوصل.</p>;
