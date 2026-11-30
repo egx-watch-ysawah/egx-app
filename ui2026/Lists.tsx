@@ -3,11 +3,12 @@ import React, { useEffect, useState } from 'react';
 import { Link } from '../shim';
 // Stock-list rows for EGX30 / EGX70 / rest: status badge + score circle + 64x28 sparkline. Numbers come from idx/index.json, idx/spark.json and the Starta row only.
 const UP = '#25b896', DN = '#de575b', GR = '#8b95a5';
+import { overlaySpark, loadStoreIndex } from '../storeindex';
 export type Spk = Record<string, { d: string; c: number[] }>;
 let sp: Promise<Spk> | null = null;
 export function useSpark(): Spk | null {
   const [d, setD] = useState<Spk | null>(null);
-  useEffect(() => { let on = true; (sp = sp || fetch('idx/spark.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : {})).catch(() => ({}))).then(x => on && setD(x)); return () => { on = false; }; }, []);
+  useEffect(() => { let on = true; (sp = sp || Promise.all([fetch('idx/spark.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : {})).catch(() => ({})), loadStoreIndex()]).then(([o, si]) => overlaySpark(o, si))).then(x => on && setD(x)); return () => { on = false; }; }, []);
   return d;
 }
 export function ListSpark({ c, w = 64, h = 28 }: { c?: number[]; w?: number; h?: number }) {
