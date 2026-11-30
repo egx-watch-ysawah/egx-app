@@ -9,7 +9,7 @@ import { MarketClock } from './MarketClock';
 import { RangeCard, dmy } from './RangeCard';
 import { useUni, UniSub } from './Universe';
 import { useLiveStore, overlayRows, useStoreReady } from '../livestore';
-import { useTvFile, tvCov, tvPhrase } from '../tvclose';
+import { useTvFile, tvCov, tvPhrase, tvAllFinalWord } from '../tvclose';
 
 const INDICES_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/indices.json';
 const fin = (x: any): x is number => typeof x === 'number' && isFinite(x);
@@ -63,11 +63,11 @@ export function HomePanel() {
   const hmH = (iso: any) => { try { return new Date(iso).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } };
   const dmH = (iso: any) => { try { return new Date(iso).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } };
   const baseD = (() => { const d = baseCloseDate((ix.rows || []).filter((r: any) => r.code !== 'VLMR').map((r: any) => r.date)); return d ? d.slice(8, 10) + '/' + d.slice(5, 7) : ''; })();
-  const tvc = tvCov(tvf, snapMode ? ixL.rows.filter((r: any) => r.live && fin(r.chg)) : []); const tvP = (old: string) => tvPhrase(tvc, old); const tvAllH = snapMode && tvc.n > 0 && tvc.n === tvc.total; // after the close, rows with a TradingView close row say "إقفال" like their stock page
+  const tvc = tvCov(tvf, snapMode ? ixL.rows.filter((r: any) => r.live && fin(r.chg)) : []); const tvP = (old: string) => snapMode && tvAllFinalWord(ixL.rows, ixL.asof) ? tvAllFinalWord(ixL.rows, ixL.asof) : tvPhrase(tvc, old); const tvAllH = snapMode && tvc.n > 0 && tvc.n === tvc.total; // after the close, rows with a TradingView close row say "إقفال" like their stock page
   const todL = snapMode ? tvP('لقطة ' + dmH(ixL.asof)) : 'النهارده';
   // No live layer: the 6 portfolio rows (full) can carry a newer close date than the other rows (data.json bar after Starta's last). A row whose date is not the majority date is left out of breadth, movers and leaders, so two different days are never mixed.
   const majD = baseCloseDate((ix.rows || []).filter((r: any) => r.code !== 'VLMR').map((r: any) => r.date));
-  const srcRows: any[] = liveMode ? ixL.rows.filter((r: any) => r.live) : (ix.rows || []).filter((r: any) => !(r.full === true && r.date && majD && String(r.date).slice(0, 10) !== String(majD).slice(0, 10)));
+  const srcRows: any[] = liveMode ? ixL.rows.filter((r: any) => r.live) : (ix.rows || []).filter((r: any) => !((r.full === true || r.late === true) && r.date && majD && String(r.date).slice(0, 10) !== String(majD).slice(0, 10)));
   const rows: any[] = srcRows.filter((r: any) => fin(r.chg) && (r.ok !== false || r.full === true));
   if (!rows.length) return <section className="hp"><p className="hp-na">لسه مش موجود: مقدرتش أقرا بيانات الأسهم دلوقتي.</p></section>;
   const date = (rows.find((r: any) => r.date) || {}).date as string | undefined;
