@@ -85,7 +85,7 @@ export function ForecastChart({ px }: { px: number }) {
   </svg>;
 }
 
-const Key = () => <><p className="gf-key lv"><span><b>• • •</b> 5,405 قمة إقفال (29 يناير) من GoldPrice.com، من إقفال لإقفال</span><span><b>• • •</b> 4,000 كان دعم، اتكسر 23 أكتوبر</span><span><b>• • •</b> 3,500 قاع 20 نوفمبر: إقفال 3,538، أقل سعر في اليوم 3,503</span><span><b>- - -</b> السعر دلوقتي</span></p><p className="gf-key"><span><b className="up">أخضر</b> أعلى من السعر · <b className="dn">أحمر</b> أقل</span></p></>;
+const Key = () => <><p className="gf-key lv"><span><b>• • •</b> 5,405 قمة إقفال (29 يناير) من GoldPrice.com (سعر فوري)، من إقفال لإقفال</span><span><b>• • •</b> 4,000 كان دعم، اتكسر 23 أكتوبر</span><span><b>• • •</b> 3,500 قاع 20 نوفمبر (سعر فوري): إقفال 3,538، أقل سعر في اليوم 3,503</span><span><b>- - -</b> السعر دلوقتي</span></p><p className="gf-key"><span><b className="up">أخضر</b> أعلى من السعر · <b className="dn">أحمر</b> أقل</span></p></>;
 const cairoDay = () => T(new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date()));
 
 // Overview block: price now, US rate, next event, chart. No verdict, no strength rating.
@@ -283,7 +283,7 @@ export function GoldFacts() {
         <span><i>العائد الحقيقي</i><b dir="ltr">{m ? m.realYield.value.toFixed(2) + '%' : '2.79%'}</b><em>{m ? arD(m.realYield.through) : '24 نوفمبر'}</em></span>
         <span><i>مؤشر الدولار الواسع (مش DXY)</i><b dir="ltr">{m ? m.dollarIndex.value.toFixed(2) : '123.60'}</b><em>{m ? arD(m.dollarIndex.through) : '20 نوفمبر'}</em></span>
       </div>
-      <p className="gf-e gf-lk"><span>الفايدة: رفع 16 سبتمبر</span>{F('https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm', 'الفيدرالي')}<span>العائد الحقيقي</span>{F('https://fred.stlouisfed.org/series/DFII10', 'FRED DFII10')}<span>الدولار</span>{F('https://fred.stlouisfed.org/series/DTWEXBGS', 'FRED DTWEXBGS')}</p>
+      <p className="gf-e gf-lk"><span>الفايدة: آخر رفع 16 سبتمبر</span>{F('https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm', 'الفيدرالي')}<span>العائد الحقيقي</span>{F('https://fred.stlouisfed.org/series/DFII10', 'FRED DFII10')}<span>الدولار</span>{F('https://fred.stlouisfed.org/series/DTWEXBGS', 'FRED DTWEXBGS')}</p>
     </section>
     <GoldScenario />
     <section className="gd-card"><h3>شراء البنوك المركزية</h3>
@@ -326,7 +326,7 @@ export function SpecBoard() {
           <span className="sc-i"><i>آخر أسبوع</i><b dir="ltr">{n0(m.levels.lo5)} – {n0(m.levels.hi5)}</b><em>أقل – أعلى سعر</em></span>
           <span className="sc-i"><i>آخر 4 أسابيع</i><b dir="ltr">{n0(m.levels.lo20)} – {n0(m.levels.hi20)}</b><em>أقل – أعلى سعر</em></span>
         </div>
-        <p className="gf-e">من عقود كوميكس اليومية لحد {arD(m.levels.through)}. دي مناطق السعر ارتد منها أو وقف عندها الفترة اللي فاتت، مش توقع إنه هيرتد منها تاني.</p></>}
+        <p className="gf-e">من عقود كوميكس الآجلة (مش السعر الفوري، والآجلة بتتداول أعلى من الفوري) لحد {arD(m.levels.through)}. دي مناطق السعر ارتد منها أو وقف عندها الفترة اللي فاتت، مش توقع إنه هيرتد منها تاني.</p></>}
     </section>
     <GoldFooter />
   </div>;
@@ -352,7 +352,7 @@ export function NewsBoard() {
         </div>)}
       </>}
     </section>
-    <GoldFooter />
+    <p className="gf-ex gf-foot">العناوين رأي ناشريها مش رأي التطبيق.<br />مش نصيحة، والقرار قرارك.</p>
   </div>;
 }
 const NEWS_CSS = `.gn-i a{display:block;font-size:13.5px;line-height:1.6;color:#edeef0;text-decoration:none;padding:2px 0;min-height:44px}.gn-i a:active{color:#e8c14a}.gn-i small{display:block;font-size:11.5px;color:#8c9bb3;margin-top:2px}`;
