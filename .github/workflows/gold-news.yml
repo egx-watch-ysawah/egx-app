@@ -1,0 +1,26 @@
+name: gold-news
+# Refreshes gold/news.json (gold headlines from Google News RSS, Arabic + English) hourly.
+# If the fetch or sanity check fails, the script exits non-zero and the existing file stays untouched (the page says when it last updated).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 * * * *"
+permissions:
+  contents: write
+concurrency:
+  group: gold-news
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 scripts/gold_news.py
+      - name: Commit if changed
+        run: |
+          git config user.name "gold-news"; git config user.email "actions@users.noreply.github.com"
+          git add gold/news.json
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -m "gold news $(date -u +'%F %H:%M')"; git pull --rebase --autostash -q && git push
