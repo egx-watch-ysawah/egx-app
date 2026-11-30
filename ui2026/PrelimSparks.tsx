@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import { inSessionNow } from '../feed';
 import { useLiveStore, quote } from '../livestore';
 
-// Preliminary intraday sparks. Reads signals_prelim.json (separate from the confirmed ledger). Nothing is computed here: the file carries the level, live price, state and times.
-// States in the file: "مبدئية", "رجعت تحت المستوى", "مؤكدة", "ملغية". The block never counts toward the confirmed counters above or below it.
-type P = { code: string; name_ar?: string; rule: string; rule_ar?: string; level?: number; live_price?: number; prev_close?: number; vol_ratio?: number; print_time?: string; state: string; note_ar?: string };
-type F = { generated_at?: string; session_date?: string; feed?: { source?: string; delay_minutes?: number }; state_label_ar?: string; entries?: P[] };
+// Preliminary intraday sparks. Reads signals_prelim.json (separate from the confirmed ledger). Nothing is computed here except one display check: for breakout60 the badge follows the price on screen against the file's level, the same holding rule the writer applies each run.
+// v13b: print_time is when the file first saw the delayed price, seen_at the latest run's scanner snapshot. Neither is a trade time, so no time here is labeled a price time or trade time; the price text only says it is 15 minutes late.
+// States in the file: "مبدئية", "رجعت تحت المستوى" (breakout60), "رجع فوق 30" (rsi30). The writer never sets "مؤكدة" or "ملغية": after the close the official provisional list takes over. The block never counts toward the confirmed counters above or below it.
+type P = { code: string; name_ar?: string; rule: string; rule_ar?: string; level?: number; live_price?: number; prev_close?: number; vol_ratio?: number; rsi?: number; print_time?: string; seen_at?: string; state: string; note_ar?: string };
+type F = { generated_at?: string; session_date?: string; feed?: { source?: string; delay_minutes?: number }; state_label_ar?: string; start_cairo?: string; entries?: P[] };
 const ok = (x: any): x is number => typeof x === 'number' && isFinite(x);
 const hm = (iso?: string) => { const d = iso ? new Date(iso) : null; return d && !isNaN(+d) ? d.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }) : ''; };
 const cairoYmd = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
@@ -29,24 +30,35 @@ export function usePrelim() {
   return f;
 }
 
-function Entry({ e, delay, at }: { e: P; delay: number; at: string }) {
-  const hold = e.state === 'مبدئية';
-  const st = useLiveStore(); const q = quote(st, e.code); const useQ = !!q && !q.stale && !q.over; const qt = useQ && q!.ts ? hm(q!.ts) : ''; // the shared store's price and stamp; the file's own stamp is its last write, never a price time
+function Entry({ e }: { e: P }) {
+  const st = useLiveStore(); const q = quote(st, e.code); const useQ = !!q && !q.stale && !q.over; const qt = useQ && q!.ts ? hm(q!.ts) : ''; // the shared store's price and stamp: the scanner snapshot time, never a trade time
+  const px = useQ ? q!.price : e.live_price; const seen = hm(e.seen_at); const first = hm(e.print_time);
+  const rsi = e.rule === 'rsi30';
+  const shown = e.rule === 'breakout60' && ok(e.level) && ok(px) ? (px > (e.level as number) ? 'مبدئية' : 'رجعت تحت المستوى') : e.state; // breakout60 holding checked against the price on screen, so the badge never contradicts it; rsi30 needs the close history, so its state stays the file's last check
   return <div style={{ borderTop: '1px solid #1e252f', paddingTop: 10, marginTop: 10 }}>
     <p style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>{e.name_ar || e.code} <small dir="ltr" style={{ color: '#a5aab2', fontWeight: 400 }}>{e.code}</small></p>
     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '6px 0' }}>
-      <span style={{ border: '1px solid #b4bac4', borderRadius: 999, padding: '2px 10px', fontSize: 13, color: '#fff' }}>{hold ? 'مبدئية' : e.state}</span>
+      <span style={{ border: '1px solid #b4bac4', borderRadius: 999, padding: '2px 10px', fontSize: 13, color: '#fff' }}>{shown}</span>
       <span style={{ fontSize: 14, color: '#b4bac4' }}>{e.rule_ar || e.rule}</span>
     </div>
-    {ok(e.live_price) ? <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}><b dir="ltr" style={{ fontSize: 24 }}>{(useQ ? q!.price : e.live_price) >= 1 ? (useQ ? q!.price : e.live_price).toFixed(2) : (useQ ? q!.price : e.live_price).toFixed(3)}</b><span style={{ color: '#b4bac4', fontSize: 13 }}>جنيه، {useQ && qt ? <>لقطة <bdi dir="ltr">{qt}</bdi></> : <>سعر الملف، ووقت كتابة الملف <bdi dir="ltr">{at}</bdi> مش وقت السعر</>} والسعر متأخر {delay} دقيقة{e.print_time ? <>، أول ظهور في الملف <bdi dir="ltr">{hm(e.print_time)}</bdi></> : null} (الوقتين بتوقيت القاهرة)</span></div> : null}
+    {ok(px) ? <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}><b dir="ltr" style={{ fontSize: 24 }}>{px >= 1 ? px.toFixed(2) : px.toFixed(3)}</b><span style={{ color: '#b4bac4', fontSize: 13 }}>جنيه، {useQ && qt ? <>لقطة <bdi dir="ltr">{qt}</bdi></> : seen ? <>من الملف، آخر قراءة <bdi dir="ltr">{seen}</bdi></> : <>من الملف</>}، والسعر متأخر 15 دقيقة</span></div> : null}
     <p style={sub}>
+      {shown === 'رجعت تحت المستوى' ? 'السعر رجع تحت المستوى. ' : shown === 'رجع فوق 30' ? 'RSI رجع 30 أو أعلى. ' : null}
+      {first ? <>أول لقطة شافت الشرط الساعة <bdi dir="ltr">{first}</bdi>. </> : null}
       {ok(e.level) ? <>المستوى: <bdi dir="ltr">{e.level.toFixed(2)}</bdi>{e.rule === 'breakout60' ? ' (أعلى إقفال في آخر 60 جلسة).' : '.'} </> : null}
+      {rsi && ok(e.rsi) ? <>RSI عند آخر فحص: <bdi dir="ltr">{e.rsi.toFixed(1)}</bdi>، وكان 30 أو أعلى في إقفال آخر جلسة. </> : null}
       {ok(e.prev_close) ? <>إقفال آخر جلسة: <bdi dir="ltr">{e.prev_close.toFixed(2)}</bdi>. </> : null}
       {ok(e.vol_ratio) ? <>حجم النهارده لحد دلوقتي: <bdi dir="ltr">{Math.round(e.vol_ratio * 100)}%</bdi> من متوسط آخر 20 جلسة{e.vol_ratio < 1 ? ' (أقل من المتوسط).' : '.'}</> : null}
     </p>
     {e.note_ar ? <p style={sub}>{String(e.note_ar).replace(/\s*[—–]\s*/g, '، ')}</p> : null}
     <Link to={'/s/' + e.code} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, color: '#25b896', marginTop: 4 }}>افتح صفحة السهم</Link>
   </div>;
+}
+
+// After the close the writer settles nothing: this short list only says which sparks showed up today, with no price or state.
+function Seen({ e }: { e: P }) {
+  const first = hm(e.print_time);
+  return <p style={{ ...sub, color: '#fff', margin: '8px 0 0' }}><b>{e.name_ar || e.code}</b> <small dir="ltr" style={{ color: '#a5aab2' }}>{e.code}</small> · {e.rule_ar || e.rule}{first ? <> · أول لقطة شافتها الساعة <bdi dir="ltr">{first}</bdi></> : null}</p>;
 }
 
 export function PrelimBlock() {
@@ -56,18 +68,24 @@ export function PrelimBlock() {
   const age = isFinite(at) ? (Date.now() - at) / 60000 : Infinity;
   const today = f.session_date === cairoYmd(new Date());
   const stale = age > STALE_MIN && sess;
-  const allowed = ['مبدئية', 'رجعت تحت المستوى', 'ملغية'];
+  const allowed = ['مبدئية', 'رجعت تحت المستوى', 'رجع فوق 30', 'ملغية'];
   const es0 = Array.isArray(f.entries) ? f.entries.filter(e => e && e.code && ok(e.live_price) && allowed.includes(e.state)) : [];
-  const es = sess ? es0 : es0.filter(e => e.state === 'ملغية'); const hidden = !sess && es0.length > es.length;
-  const delay = f.feed && ok(f.feed.delay_minutes) ? f.feed.delay_minutes : 15;
+  if (!sess && !(today && es0.length)) return null; // outside the session the block shows only today's sparks, else nothing
+  if (!sess) return <section style={bx} aria-label="شرارة مبدئية">
+    <p style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>شرارات مبدئية ظهرت النهارده، لسه مش مؤكدة</p>
+    <p style={sub}>السوق قفل. التأكيد أو الإلغاء بييجي من القايمة الرسمية بعد الإقفال (حوالي 3:20 م). الأسعار كانت متأخرة من 15 لـ25 دقيقة، من مصدر واحد، ومش بنعرض سعر ولا حالة بعد الإقفال.</p>
+    {es0.map(e => <Seen key={e.code + e.rule} e={e} />)}
+    <p style={sub}>آخر تحديث للملف: {hm(f.generated_at) ? <bdi dir="ltr">{hm(f.generated_at)}</bdi> : 'مش معروف'} · جلسة <bdi dir="ltr">{dmy(f.session_date)}</bdi></p>
+  </section>;
+  const es = es0;
+  const start = typeof f.start_cairo === 'string' ? f.start_cairo : '';
   return <section style={bx} aria-label="شرارة مبدئية">
     <p style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>شرارة مبدئية، مش مؤكدة لحد الإقفال</p>
-    <p style={sub}>السهم عدّى المستوى أثناء الجلسة، بس التأكيد بيتم عند الإقفال. لو قفل تحت المستوى بتتلغي. الأسعار متأخرة {delay} دقيقة من مصدر واحد. دي مش شرارة مؤكدة ومش داخلة في العدّاد.</p>
-    <p style={sub}>آخر تحديث للملف: {hm(f.generated_at) ? <bdi dir="ltr">{hm(f.generated_at)}</bdi> : 'غير معروف'}{f.session_date ? <> · جلسة <bdi dir="ltr">{dmy(f.session_date)}</bdi></> : null}{sess ? ' · بنحدّث كل 3 دقايق' : ''}</p>
+    <p style={sub}>السهم دخل الشرط أثناء الجلسة: اختراق أعلى إقفال في 60 جلسة، أو RSI نزل تحت 30. الأسعار متأخرة من 15 لـ25 دقيقة (15 دقيقة من المصدر، وبعدها لحد ما الملف يتحدّث)، من مصدر واحد. التأكيد بيتم عند الإقفال، ودي مش شرارة مؤكدة ومش داخلة في العدّاد.</p>
+    <p style={sub}>آخر تحديث للملف: {hm(f.generated_at) ? <bdi dir="ltr">{hm(f.generated_at)}</bdi> : 'مش معروف'}{f.session_date ? <> · جلسة <bdi dir="ltr">{dmy(f.session_date)}</bdi></> : null} · الملف بيتحدّث كل 10 دقايق تقريبًا</p>
     {stale ? <p style={{ ...sub, color: '#fff' }}>الملف قديم (آخر تحديث من أكتر من {STALE_MIN} دقيقة)، فمش بنعرض شرارات مبدئية دلوقتي.</p>
       : !today ? <p style={sub}>الملف ده بتاريخ جلسة تانية، فمش بنعرض منه شرارات.</p>
-      : es.length ? <>{!sess ? <p style={{ ...sub, color: '#fff', fontWeight: 700 }}>شرارات اتلغت عند الإقفال</p> : null}{es.map(e => <Entry key={e.code + e.rule} e={e} delay={delay} at={hm(f.generated_at)} />)}</>
-        : hidden ? null : <p style={{ ...sub, color: '#fff' }}>مفيش شرارة مبدئية دلوقتي.</p>}
-    {!stale && today && hidden ? <p style={{ ...sub, color: '#fff' }}>الملف لسه ما اتحدّثش بعد الإقفال، فمفيش تأكيد للشرارة دي.</p> : null}
+      : es.length ? es.map(e => <Entry key={e.code + e.rule} e={e} />)
+        : <p style={{ ...sub, color: '#fff' }}>مفيش شرارة مبدئية دلوقتي.{start ? <> الفحص بيبدأ الساعة <bdi dir="ltr">{start}</bdi>.</> : null}</p>}
   </section>;
 }
