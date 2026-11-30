@@ -53,7 +53,7 @@ const overlayClosed = (d: any, st: LiveStore) => {
     const tb = tvRef(r.code, LD); const q = (tb ? closedSnap(st, r.code, tb.close, tb.date) : null) || closedSnap(st, r.code, r.price, LD); if (!q) return r; // a TradingView close newer than the shipped one is the base first
     if (q === 'over') return { ...r, over: true, live: false };
     n++; tss.push(q.ts); if (q.src !== 'Starta Markets') anyFile = true;
-    return { ...r, price: q.price, chg: q.ch, live: true, snap: true, vol: q.vol, val: q.vol === null ? null : q.price * q.vol };
+    return { ...r, price: q.price, chg: q.ch, live: true, snap: true, ssrc: q.src, sts: q.ts, vol: q.vol, val: q.vol === null ? null : q.price * q.vol };
   });
   if (!n) return d;
   tss.sort();
