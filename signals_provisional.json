@@ -1,16 +1,18 @@
 {
  "preliminary": true,
  "build": {
-  "built_at_cairo": "2026-11-30T15:17:34+02:00",
+  "built_at_cairo": "2026-11-30T15:50:24+02:00",
   "as_of_close": "2026-11-26",
-  "signals_date": "2026-11-26",
-  "basis": "official",
-  "official_missing": [],
+  "signals_date": "2026-11-30",
+  "basis": "preliminary",
+  "official_missing": [
+   "2026-11-30"
+  ],
   "flow": {
-   "status": "fresh",
+   "status": "paused",
    "last_data_date": "2026-11-26",
    "source": "Starta (institutional flow rules)",
-   "label_ar": null
+   "label_ar": "إشارات السيولة موقوفة: آخر بيانات 26 نوفمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
   },
   "tv_close": {
    "date": null,
@@ -28,10 +30,55 @@
    "codes_previous_session": 95,
    "label_ar": "جلسة جزئية 6 من 95، مستنية باقي الأسهم"
   },
-  "prelim_built_at_cairo": null
+  "prelim_built_at_cairo": "2026-11-30T15:50:10+02:00"
  },
  "note_ar": "شرارات أولية من شمعة أولية مش إقفال رسمي، واختراق 60 جلسة وتشبع البيع بس لأن حجم التداول لسه أولي. مش بتتحسب في العداد. بتتأكد أو بتتلغي لما إقفال البورصة الرسمي يوصل.",
- "entries": [],
+ "entries": [
+  {
+   "id": "EFID-2026-11-30-breakout60",
+   "code": "EFID",
+   "name_ar": "ايديتا",
+   "signal": "breakout60",
+   "signal_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "direction": "up",
+   "fired_at": "2026-11-30",
+   "fire_type": "preliminary_candle",
+   "price": 21.5,
+   "fire_close": 21.5,
+   "level": 21.333,
+   "vol_ratio": null,
+   "locked_combo": false,
+   "status": "preliminary",
+   "sessions_elapsed": 0,
+   "target_up": 22.575,
+   "target_down": 20.425,
+   "resolved_at": null,
+   "resolved_price": null,
+   "label_ar": "أولية من شمعة أولية، بتتأكد بإقفال البورصة الرسمي"
+  },
+  {
+   "id": "ICFC-2026-11-30-breakout60",
+   "code": "ICFC",
+   "name_ar": "الدولية للأسمدة",
+   "signal": "breakout60",
+   "signal_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "direction": "up",
+   "fired_at": "2026-11-30",
+   "fire_type": "preliminary_candle",
+   "price": 28.67,
+   "fire_close": 28.67,
+   "level": 28.54,
+   "vol_ratio": null,
+   "locked_combo": false,
+   "status": "preliminary",
+   "sessions_elapsed": 0,
+   "target_up": 30.104,
+   "target_down": 27.236,
+   "resolved_at": null,
+   "resolved_price": null,
+   "label_ar": "أولية من شمعة أولية، بتتأكد بإقفال البورصة الرسمي"
+  }
+ ],
  "info": {},
  "skipped": {
   "2026-11-29": {
@@ -41,6 +88,20 @@
    "OBRI": "tv_no_bar",
    "TAQA": "tv_no_bar",
    "_tv_incomplete": "84 of 86 needed"
+  },
+  "2026-11-30": {
+   "DAPH": "move_over_12_pct",
+   "IDRE": "move_over_12_pct",
+   "IEEC": "move_over_12_pct",
+   "ISMA": "move_over_12_pct",
+   "MOED": "move_over_12_pct",
+   "PRDC": "move_over_12_pct",
+   "BONY": "last_official_bar_is_not_the_session_before",
+   "HRHO": "last_official_bar_is_not_the_session_before",
+   "MASR": "last_official_bar_is_not_the_session_before",
+   "ORHD": "last_official_bar_is_not_the_session_before",
+   "PHAR": "last_official_bar_is_not_the_session_before",
+   "UNIP": "last_official_bar_is_not_the_session_before"
   }
  }
 }
