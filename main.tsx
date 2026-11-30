@@ -28,4 +28,6 @@ import { Motion } from './motion';
 import { initTheme } from './theme';
 initTheme();
 
-createRoot(document.getElementById('root')!).render(<FileRouter><App /><Ticker /><AppBar /><SettingsGear /><Motion /></FileRouter>);
+import { hydrateSix } from './storehydrate';
+const go = () => createRoot(document.getElementById('root')!).render(<FileRouter><App /><Ticker /><AppBar /><SettingsGear /><Motion /></FileRouter>);
+Promise.race([hydrateSix(), new Promise(r => setTimeout(() => { (window as any).__egxHydrateOff = true; r(0); }, 2500))]).then(go, go); // the six read the store first; data.json when the store is slow or missing
