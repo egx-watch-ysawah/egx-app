@@ -200,8 +200,8 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const [q, setQ] = useState('');
   const spk = useSpark(); const tvfL = useTvFile();
   const title = which === 'egx30' ? 'EGX 30' : 'EGX 70';
-  if (err) return <div className="eg-pad"><h2 className="eg-h">{title}</h2><p className="eg-note">مقدرتش أحمل القايمة. جرب تفتح التطبيق تاني.</p></div>;
-  if (!d) return <div className="eg-pad"><h2 className="eg-h">{title}</h2><p className="eg-note">بحمّل القايمة...</p></div>;
+  if (err) return <div className="eg-pad"><h2 className="eg-h">{title}</h2>{which === 'egx30' ? <Ix30 /> : null}<p className="eg-note">مقدرتش أحمل القايمة. جرب تفتح التطبيق تاني.</p></div>;
+  if (!d) return <div className="eg-pad"><h2 className="eg-h">{title}</h2>{which === 'egx30' ? <Ix30 /> : null}<p className="eg-note">بحمّل القايمة...</p></div>;
   const nq = normQ(q); const tvcL = tvCov(tvfL, (d.rows || []).filter((r: any) => r.lists && r.lists.includes(which) && r.live && !r.over && r.code !== 'VLMR')); // after the close, rows with a TradingView close row use the stock page wording
   // One rule for the percent a row shows, used by the row and by the count lines so their numbers match: none for restricted or USD rows, rows over the trade limit, rows with no close date outside live, and a single-source zero (it cannot be told from no data).
   // The list's close date: the date held by the most rows of this list (same rows as the list, VLMR left out); a tie goes to the latest. One outlier row cannot move it.
