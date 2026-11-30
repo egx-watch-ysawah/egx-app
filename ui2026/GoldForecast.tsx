@@ -27,11 +27,15 @@ const T = (iso: string) => Date.parse(iso + 'T00:00:00Z');
 const FALLBACK = { p: 3638, src: 'gold-api، ' + STAMP };
 
 // ---- gold/macro.json (scheduled Action: Fed rate, real yield, dollar index, meeting odds, key levels) ----
-type Macro = { builtAt: string; fedRate: { lower: number; upper: number; through: string }; realYield: { value: number; through: string }; dollarIndex: { value: number; through: string };
-  fedWatch: null | { meeting: string; hikeProb: number; contractThrough: string; derived: boolean };
+type Macro = { builtAt: string; builtAtTs?: number; fedRate: { lower: number; upper: number; through: string }; realYield: { value: number; through: string }; dollarIndex: { value: number; through: string };
+  fedWatch: null | { meeting: string; hikeProb: number; contract?: string; contractThrough: string; derived: boolean };
   levels: { hi20: number; lo20: number; hi5: number; lo5: number; through: string } };
+// Read from raw.githubusercontent (like live_prices.json): bot commits with GITHUB_TOKEN do not trigger the publish workflow,
+// so same-origin dist copies would go stale; raw serves the latest commit immediately.
+const MACRO_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/gold/macro.json';
+const NEWS_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/gold/news.json';
 let MAC_P: Promise<Macro | null> | null = null;
-const loadMacro = (): Promise<Macro | null> => MAC_P || (MAC_P = fetch('gold/macro.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then((j: any) =>
+const loadMacro = (): Promise<Macro | null> => MAC_P || (MAC_P = fetch(MACRO_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then((j: any) =>
   j && j.kind === 'gold-macro'
   && j.fedRate && j.fedRate.lower > 0 && j.fedRate.upper >= j.fedRate.lower && j.fedRate.upper < 15 && /^\d{4}-\d{2}-\d{2}$/.test(j.fedRate.through)
   && j.realYield && j.realYield.value >= 0 && j.realYield.value < 10 && /^\d{4}-\d{2}-\d{2}$/.test(j.realYield.through)
@@ -89,19 +93,28 @@ export function VerdictVisual() {
   const g = useGoldPx();
   const m = useMacro();
   const dd = (d: string) => { const n = Math.round((T(d) - cairoDay()) / 864e5); return n >= 0 ? String(n) : '-' };
-  const fw = m && m.fedWatch ? m.fedWatch : null;
-  const fwP = fw ? fw.hikeProb : 98;
+  const cairoToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+  const fw0 = m && m.fedWatch ? m.fedWatch : null;
+  const fw = fw0 && fw0.meeting >= cairoToday ? fw0 : null; // freshness gate: never show odds for a past meeting
+  const meetD = fw ? fw.meeting : (!m ? '2026-12-09' : null); // fixed date only while the macro file has not loaded
+  const wdLine = (d: string) => new Intl.DateTimeFormat('ar-EG', { weekday: 'long', timeZone: 'Africa/Cairo' }).format(new Date(d + 'T12:00:00Z')) + ' ' + arD(d);
   return <section className="gd-card gf" id="gld-verdict"><h3>الذهب بالأرقام</h3>
     <div className="gf-t3 two">
       <span><i>سعر الأونصة دلوقتي</i><b className="gr" dir="ltr">{g.live ? g.p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : n0(g.p)}</b><em>دولار · {g.live ? 'gold-api لايف' : g.src}</em></span>
       <span><i>الفايدة الأمريكية</i><b className="gr" dir="ltr">{m ? m.fedRate.lower.toFixed(2) + '–' + m.fedRate.upper.toFixed(2) + '%' : '3.75–4.00%'}</b><em>{m ? arD(m.fedRate.through) : STAMP}</em></span>
     </div>
     <div className="gf-evs">
-      <div className="gf-e3"><span className="gf-dd"><b dir="ltr">{dd(fw ? fw.meeting : '2026-12-09')}</b><small>يوم</small></span>
-        <div><b>قرار الفيدرالي · الأربعاء 9 ديسمبر</b>
-          <div className="gf-rf"><b dir="ltr" className="gr">{'~' + fwP + '%'}</b><small>السوق شايف رفع ({fw ? 'محسوبة من عقود الفايدة، ' + arD(fw.contractThrough) : 'CME، 27 نوفمبر'})</small></div>
-          <div className="gf-bt gf-p" dir="ltr"><div className="gf-bf" style={{ width: fwP + '%' }} /></div>
-          <p className="gf-e">الفايدة العالية بتضغط على الذهب.</p></div></div>
+      <div className="gf-e3">{meetD && <span className="gf-dd"><b dir="ltr">{dd(meetD)}</b><small>يوم</small></span>}
+        <div><b>{'قرار الفيدرالي' + (meetD ? ' · ' + wdLine(meetD) : '')}</b>
+          {!m ? <>
+            <div className="gf-rf"><b dir="ltr" className="gr">~98%</b><small>احتمال الرفع (CME، 27 نوفمبر)</small></div>
+            <div className="gf-bt gf-p" dir="ltr"><div className="gf-bf" style={{ width: '98%' }} /></div></>
+          : fw ? <>
+            <div className="gf-rf"><b dir="ltr" className="gr">{'~' + fw.hikeProb + '%'}</b><small>احتمال الرفع: {fw.hikeProb >= 50 ? 'السوق شايف رفع' : 'السوق شايف تثبيت'} (محسوبة من عقود الفايدة {fw.contract || ''}، {arD(fw.contractThrough)})</small></div>
+            <div className="gf-bt gf-p" dir="ltr"><div className="gf-bf" style={{ width: fw.hikeProb + '%' }} /></div>
+            {fw.hikeProb >= 50 ? <p className="gf-e">الفايدة العالية بتضغط على الذهب.</p> : null}</>
+          : <div className="gf-rf"><small>مفيش نسبة دلوقتي</small></div>}
+        </div></div>
       <div className="gf-e3 s"><span className="gf-dd"><b dir="ltr">{dd('2026-12-04')}</b><small>يوم</small></span><div><b>تقرير الوظائف الأمريكي</b><small>الجمعة 4 ديسمبر · 15:30 القاهرة</small></div></div>
       <div className="gf-e3 s"><span className="gf-dd"><b dir="ltr">{dd('2026-12-10')}</b><small>يوم</small></span><div><b>التضخم الأمريكي (CPI)</b><small>الخميس 10 ديسمبر · 15:30 القاهرة</small></div></div>
     </div>
@@ -268,7 +281,7 @@ export function GoldFacts() {
       <div className="gf-t3">
         <span className="gf-w"><i>الفايدة الأمريكية</i><b dir="ltr">{m ? m.fedRate.lower.toFixed(2) + '–' + m.fedRate.upper.toFixed(2) + '%' : '3.75–4.00%'}</b><em>{m ? arD(m.fedRate.through) : STAMP}</em></span>
         <span><i>العائد الحقيقي</i><b dir="ltr">{m ? m.realYield.value.toFixed(2) + '%' : '2.79%'}</b><em>{m ? arD(m.realYield.through) : '24 نوفمبر'}</em></span>
-        <span><i>مؤشر الدولار</i><b dir="ltr">{m ? m.dollarIndex.value.toFixed(2) : '123.60'}</b><em>{m ? arD(m.dollarIndex.through) : '20 نوفمبر'}</em></span>
+        <span><i>مؤشر الدولار الواسع (مش DXY)</i><b dir="ltr">{m ? m.dollarIndex.value.toFixed(2) : '123.60'}</b><em>{m ? arD(m.dollarIndex.through) : '20 نوفمبر'}</em></span>
       </div>
       <p className="gf-e gf-lk"><span>الفايدة: رفع 16 سبتمبر</span>{F('https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm', 'الفيدرالي')}<span>العائد الحقيقي</span>{F('https://fred.stlouisfed.org/series/DFII10', 'FRED DFII10')}<span>الدولار</span>{F('https://fred.stlouisfed.org/series/DTWEXBGS', 'FRED DTWEXBGS')}</p>
     </section>
@@ -307,7 +320,7 @@ export function SpecBoard() {
           <RangeBar label="أسبوع (5 أيام تداول)" H={5} r={r} px={g.p} lo0={lo5r - pad} hi0={hi5r + pad} />
           <p className="gf-e">نفس طريقة حساب مدى الشهر، على أسبوع. المدى القصير بيتأثر بالأخبار لحظة بلحظة: تابع تاب الأخبار، والأحداث في تاب الذهب.</p></>; })()}
     </section>
-    <section className="gd-card sc"><style>{SCN_CSS}</style><h3>مستويات وقف عندها السعر</h3>
+    <section className="gd-card sc"><style>{SCN_CSS}</style><h3>أعلى وأقل سعر قبل كده</h3>
       {m === undefined ? null : !m ? <div className="sc-na"><b>لسه مش موجود</b><span>ملف الأرقام ما اتحملش</span></div> : <>
         <div className="sc-t2">
           <span className="sc-i"><i>آخر أسبوع</i><b dir="ltr">{n0(m.levels.lo5)} – {n0(m.levels.hi5)}</b><em>أقل – أعلى سعر</em></span>
@@ -320,12 +333,12 @@ export function SpecBoard() {
 }
 
 // ---- الأخبار: gold/news.json (hourly Action, Google News RSS). Headlines as published, each with source and Cairo time. ----
-type News = { builtAt: string; items: { t: string; u: string; s: string; at: string; lang: string }[] };
+type News = { builtAt: string; builtAtTs?: number; items: { t: string; u: string; s: string; at: string; lang: string }[] };
 let NEWS_P: Promise<News | null> | null = null;
-const loadNews = (): Promise<News | null> => NEWS_P || (NEWS_P = fetch('gold/news.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then((j: any) =>
+const loadNews = (): Promise<News | null> => NEWS_P || (NEWS_P = fetch(NEWS_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then((j: any) =>
   j && j.kind === 'gold-news' && Array.isArray(j.items) && j.items.length >= 5 && j.items.every((x: any) => x && typeof x.t === 'string' && x.t.length > 3 && /^https:\/\//.test(x.u) && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(x.at))
   ? j as News : null));
-const newsAge = (b: string) => (Date.now() - Date.parse(b.replace(' ', 'T') + ':00+02:00')) / 36e5;
+const newsAge = (nw: News) => (Date.now() - (typeof nw.builtAtTs === 'number' ? nw.builtAtTs : Date.parse(nw.builtAt.replace(' ', 'T') + ':00+02:00'))) / 36e5;
 export function NewsBoard() {
   const [nw, setNw] = React.useState<News | null | undefined>(undefined);
   React.useEffect(() => { let on = true; loadNews().then(x => on && setNw(x)); return () => { on = false; }; }, []);
@@ -333,8 +346,8 @@ export function NewsBoard() {
   return <div className="gf">
     <section className="gd-card sc"><style>{SCN_CSS + NEWS_CSS}</style><h3>أخبار الذهب</h3>
       {!nw ? <div className="sc-na"><b>الأخبار مش متاحة دلوقتي</b><span>ملف الأخبار ما اتحملش</span></div> : <>
-        {newsAge(nw.builtAt) > 26 ? <div className="gld-stale">الأخبار متأخرة: آخر تحديث {nw.builtAt} بتوقيت القاهرة</div> : null}
-        <p className="gf-e">عناوين زي ما نُشرت، من جوجل نيوز (عربي وإنجليزي)، بتتجدد كل ساعة · آخر تحديث <bdi dir="ltr">{nw.builtAt}</bdi>. عنوان مش معناه إنه مؤكد، والقرار قرارك.</p>
+        {newsAge(nw) > 26 ? <div className="gld-stale">الأخبار متأخرة: آخر تحديث {nw.builtAt} بتوقيت القاهرة</div> : null}
+        <p className="gf-e">عناوين زي ما نُشرت، من جوجل نيوز (عربي وإنجليزي)، بتتجدد كل ساعة · آخر تحديث <bdi dir="ltr">{nw.builtAt}</bdi>. العناوين رأي ناشريها مش رأي التطبيق، وعنوان مش معناه إنه مؤكد، والقرار قرارك.</p>
         {nw.items.map((x, i) => <div className="gld-item gn-i" key={i}>
           <a href={x.u} target="_blank" rel="noreferrer" dir={x.lang === 'ar' ? 'rtl' : 'ltr'}>{x.t}</a>
           <small>{x.s ? x.s + ' · ' : ''}{arD(x.at.slice(0, 10))}، <bdi dir="ltr">{x.at.slice(11)}</bdi> القاهرة</small>
