@@ -26,6 +26,25 @@ const cl = (v: number) => (v > 0 ? 'up' : v < 0 ? 'dn' : 'gr');
 const T = (iso: string) => Date.parse(iso + 'T00:00:00Z');
 const FALLBACK = { p: 3638, src: 'gold-api، ' + STAMP };
 
+// ---- gold/macro.json (scheduled Action: Fed rate, real yield, dollar index, meeting odds, key levels) ----
+type Macro = { builtAt: string; fedRate: { lower: number; upper: number; through: string }; realYield: { value: number; through: string }; dollarIndex: { value: number; through: string };
+  fedWatch: null | { meeting: string; hikeProb: number; contractThrough: string; derived: boolean };
+  levels: { hi20: number; lo20: number; hi5: number; lo5: number; through: string } };
+let MAC_P: Promise<Macro | null> | null = null;
+const loadMacro = (): Promise<Macro | null> => MAC_P || (MAC_P = fetch('gold/macro.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then((j: any) =>
+  j && j.kind === 'gold-macro'
+  && j.fedRate && j.fedRate.lower > 0 && j.fedRate.upper >= j.fedRate.lower && j.fedRate.upper < 15 && /^\d{4}-\d{2}-\d{2}$/.test(j.fedRate.through)
+  && j.realYield && j.realYield.value >= 0 && j.realYield.value < 10 && /^\d{4}-\d{2}-\d{2}$/.test(j.realYield.through)
+  && j.dollarIndex && j.dollarIndex.value > 50 && j.dollarIndex.value < 250 && /^\d{4}-\d{2}-\d{2}$/.test(j.dollarIndex.through)
+  && j.levels && j.levels.lo5 > 0 && j.levels.lo5 <= j.levels.hi5 && j.levels.hi5 <= j.levels.hi20 && j.levels.lo20 <= j.levels.lo5 && j.levels.hi20 < 20000
+  && (j.fedWatch === null || (j.fedWatch && j.fedWatch.hikeProb >= 0 && j.fedWatch.hikeProb <= 100 && /^\d{4}-\d{2}-\d{2}$/.test(j.fedWatch.meeting)))
+  ? j as Macro : null));
+export function useMacro(): Macro | null | undefined {
+  const [m, setM] = React.useState<Macro | null | undefined>(undefined);
+  React.useEffect(() => { let on = true; loadMacro().then(x => on && setM(x)); return () => { on = false; }; }, []);
+  return m;
+}
+
 export function useGoldPx(): { p: number; src: string; live: boolean } {
   const l = useLive(); const { snap } = useGoldSnap();
   const lp = livePrice(l, snap);
@@ -68,17 +87,20 @@ const cairoDay = () => T(new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Ca
 // Overview block: price now, US rate, next event, chart. No verdict, no strength rating.
 export function VerdictVisual() {
   const g = useGoldPx();
-  const dd = (d: string) => { const n = Math.round((T(d) - cairoDay()) / 864e5); return n >= 0 ? String(n) : '-'; };
+  const m = useMacro();
+  const dd = (d: string) => { const n = Math.round((T(d) - cairoDay()) / 864e5); return n >= 0 ? String(n) : '-' };
+  const fw = m && m.fedWatch ? m.fedWatch : null;
+  const fwP = fw ? fw.hikeProb : 98;
   return <section className="gd-card gf" id="gld-verdict"><h3>الذهب بالأرقام</h3>
     <div className="gf-t3 two">
       <span><i>سعر الأونصة دلوقتي</i><b className="gr" dir="ltr">{g.live ? g.p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : n0(g.p)}</b><em>دولار · {g.live ? 'gold-api لايف' : g.src}</em></span>
-      <span><i>الفايدة الأمريكية</i><b className="gr" dir="ltr">3.75–4.00%</b><em>{STAMP}</em></span>
+      <span><i>الفايدة الأمريكية</i><b className="gr" dir="ltr">{m ? m.fedRate.lower.toFixed(2) + '–' + m.fedRate.upper.toFixed(2) + '%' : '3.75–4.00%'}</b><em>{m ? arD(m.fedRate.through) : STAMP}</em></span>
     </div>
     <div className="gf-evs">
-      <div className="gf-e3"><span className="gf-dd"><b dir="ltr">{dd('2026-12-09')}</b><small>يوم</small></span>
+      <div className="gf-e3"><span className="gf-dd"><b dir="ltr">{dd(fw ? fw.meeting : '2026-12-09')}</b><small>يوم</small></span>
         <div><b>قرار الفيدرالي · الأربعاء 9 ديسمبر</b>
-          <div className="gf-rf"><b dir="ltr" className="gr">~98%</b><small>السوق شايف رفع (CME، 27 نوفمبر)</small></div>
-          <div className="gf-bt gf-p" dir="ltr"><div className="gf-bf" style={{ width: '98%' }} /></div>
+          <div className="gf-rf"><b dir="ltr" className="gr">{'~' + fwP + '%'}</b><small>السوق شايف رفع ({fw ? 'محسوبة من عقود الفايدة، ' + arD(fw.contractThrough) : 'CME، 27 نوفمبر'})</small></div>
+          <div className="gf-bt gf-p" dir="ltr"><div className="gf-bf" style={{ width: fwP + '%' }} /></div>
           <p className="gf-e">الفايدة العالية بتضغط على الذهب.</p></div></div>
       <div className="gf-e3 s"><span className="gf-dd"><b dir="ltr">{dd('2026-12-04')}</b><small>يوم</small></span><div><b>تقرير الوظائف الأمريكي</b><small>الجمعة 4 ديسمبر · 15:30 القاهرة</small></div></div>
       <div className="gf-e3 s"><span className="gf-dd"><b dir="ltr">{dd('2026-12-10')}</b><small>يوم</small></span><div><b>التضخم الأمريكي (CPI)</b><small>الخميس 10 ديسمبر · 15:30 القاهرة</small></div></div>
@@ -240,12 +262,13 @@ const RG_CSS = `.rg-det{margin-top:12px;background:#0b0f12;border-radius:12px}.r
 .rg-n{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:6px}.rg-n span{display:flex;flex-direction:column;gap:1px}.rg-n span:first-child{align-items:flex-start}.rg-n span:last-child{align-items:flex-end}.rg-c{align-items:center}.rg-n b{font-size:20px}.rg-n small{font-size:12px;color:#b4bac4}.rg-n .dn b{color:#de575b}.rg-n .up b{color:#25b896}.rg-n .rg-c b{color:#edeef0}`;
 
 export function GoldFacts() {
+  const m = useMacro();
   return <div className="gf">
     <section className="gd-card"><h3>الفايدة والدولار</h3>
       <div className="gf-t3">
-        <span className="gf-w"><i>الفايدة الأمريكية</i><b dir="ltr">3.75–4.00%</b><em>{STAMP}</em></span>
-        <span><i>العائد الحقيقي</i><b dir="ltr">2.79%</b><em>24 نوفمبر</em></span>
-        <span><i>مؤشر الدولار</i><b dir="ltr">123.60</b><em>20 نوفمبر</em></span>
+        <span className="gf-w"><i>الفايدة الأمريكية</i><b dir="ltr">{m ? m.fedRate.lower.toFixed(2) + '–' + m.fedRate.upper.toFixed(2) + '%' : '3.75–4.00%'}</b><em>{m ? arD(m.fedRate.through) : STAMP}</em></span>
+        <span><i>العائد الحقيقي</i><b dir="ltr">{m ? m.realYield.value.toFixed(2) + '%' : '2.79%'}</b><em>{m ? arD(m.realYield.through) : '24 نوفمبر'}</em></span>
+        <span><i>مؤشر الدولار</i><b dir="ltr">{m ? m.dollarIndex.value.toFixed(2) : '123.60'}</b><em>{m ? arD(m.dollarIndex.through) : '20 نوفمبر'}</em></span>
       </div>
       <p className="gf-e gf-lk"><span>الفايدة: رفع 16 سبتمبر</span>{F('https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm', 'الفيدرالي')}<span>العائد الحقيقي</span>{F('https://fred.stlouisfed.org/series/DFII10', 'FRED DFII10')}<span>الدولار</span>{F('https://fred.stlouisfed.org/series/DTWEXBGS', 'FRED DTWEXBGS')}</p>
     </section>
@@ -266,3 +289,59 @@ export function GoldFacts() {
     <GoldFooter />
   </div>;
 }
+
+// ---- المضارب: short-horizon board. Range + levels only; no direction call, so it can never contradict the macro panel. ----
+export function SpecBoard() {
+  const g = useGoldPx();
+  const m = useMacro();
+  const [r, setR] = React.useState<Rng | null | undefined>(undefined);
+  React.useEffect(() => { let on = true; loadRng().then(x => on && setR(x)); return () => { on = false; }; }, []);
+  return <div className="gf">
+    <section className="gd-card sc"><style>{SCN_CSS + RG_CSS}</style><h3>مدى الأسبوع</h3>
+      {r === undefined ? null : (!r || dAge(r.goldThrough) > 10) ? <div className="sc-na"><b>لسه مش موجود</b><span>{r ? 'البيانات قديمة: الذهب لحد ' + arD(r.goldThrough) : 'الحساب مش جاهز دلوقتي (ملف الأرقام ما اتحملش)'}</span></div> : (() => {
+        const sg5 = r.sigmaDaily / 100 * Math.sqrt(5);
+        const hi5r = g.p * Math.exp(ZR * sg5), lo5r = g.p * Math.exp(-ZR * sg5);
+        const pad = (hi5r - lo5r) * 0.06;
+        return <>
+          <p className="gf-e">ده مش توقع إنه يطلع ولا ينزل، ومش نصيحة. للمدى الأطول شوف تاب المستثمر.</p>
+          <RangeBar label="أسبوع (5 أيام تداول)" H={5} r={r} px={g.p} lo0={lo5r - pad} hi0={hi5r + pad} />
+          <p className="gf-e">نفس طريقة حساب مدى الشهر، على أسبوع. المدى القصير بيتأثر بالأخبار لحظة بلحظة: تابع تاب الأخبار، والأحداث في تاب الذهب.</p></>; })()}
+    </section>
+    <section className="gd-card sc"><style>{SCN_CSS}</style><h3>مستويات وقف عندها السعر</h3>
+      {m === undefined ? null : !m ? <div className="sc-na"><b>لسه مش موجود</b><span>ملف الأرقام ما اتحملش</span></div> : <>
+        <div className="sc-t2">
+          <span className="sc-i"><i>آخر أسبوع</i><b dir="ltr">{n0(m.levels.lo5)} – {n0(m.levels.hi5)}</b><em>أقل – أعلى سعر</em></span>
+          <span className="sc-i"><i>آخر 4 أسابيع</i><b dir="ltr">{n0(m.levels.lo20)} – {n0(m.levels.hi20)}</b><em>أقل – أعلى سعر</em></span>
+        </div>
+        <p className="gf-e">من عقود كوميكس اليومية لحد {arD(m.levels.through)}. دي مناطق السعر ارتد منها أو وقف عندها الفترة اللي فاتت، مش توقع إنه هيرتد منها تاني.</p></>}
+    </section>
+    <GoldFooter />
+  </div>;
+}
+
+// ---- الأخبار: gold/news.json (hourly Action, Google News RSS). Headlines as published, each with source and Cairo time. ----
+type News = { builtAt: string; items: { t: string; u: string; s: string; at: string; lang: string }[] };
+let NEWS_P: Promise<News | null> | null = null;
+const loadNews = (): Promise<News | null> => NEWS_P || (NEWS_P = fetch('gold/news.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then((j: any) =>
+  j && j.kind === 'gold-news' && Array.isArray(j.items) && j.items.length >= 5 && j.items.every((x: any) => x && typeof x.t === 'string' && x.t.length > 3 && /^https:\/\//.test(x.u) && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(x.at))
+  ? j as News : null));
+const newsAge = (b: string) => (Date.now() - Date.parse(b.replace(' ', 'T') + ':00+02:00')) / 36e5;
+export function NewsBoard() {
+  const [nw, setNw] = React.useState<News | null | undefined>(undefined);
+  React.useEffect(() => { let on = true; loadNews().then(x => on && setNw(x)); return () => { on = false; }; }, []);
+  if (nw === undefined) return null;
+  return <div className="gf">
+    <section className="gd-card sc"><style>{SCN_CSS + NEWS_CSS}</style><h3>أخبار الذهب</h3>
+      {!nw ? <div className="sc-na"><b>الأخبار مش متاحة دلوقتي</b><span>ملف الأخبار ما اتحملش</span></div> : <>
+        {newsAge(nw.builtAt) > 26 ? <div className="gld-stale">الأخبار متأخرة: آخر تحديث {nw.builtAt} بتوقيت القاهرة</div> : null}
+        <p className="gf-e">عناوين زي ما نُشرت، من جوجل نيوز (عربي وإنجليزي)، بتتجدد كل ساعة · آخر تحديث <bdi dir="ltr">{nw.builtAt}</bdi>. عنوان مش معناه إنه مؤكد، والقرار قرارك.</p>
+        {nw.items.map((x, i) => <div className="gld-item gn-i" key={i}>
+          <a href={x.u} target="_blank" rel="noreferrer" dir={x.lang === 'ar' ? 'rtl' : 'ltr'}>{x.t}</a>
+          <small>{x.s ? x.s + ' · ' : ''}{arD(x.at.slice(0, 10))}، <bdi dir="ltr">{x.at.slice(11)}</bdi> القاهرة</small>
+        </div>)}
+      </>}
+    </section>
+    <GoldFooter />
+  </div>;
+}
+const NEWS_CSS = `.gn-i a{display:block;font-size:13.5px;line-height:1.6;color:#edeef0;text-decoration:none;padding:2px 0;min-height:44px}.gn-i a:active{color:#e8c14a}.gn-i small{display:block;font-size:11.5px;color:#8c9bb3;margin-top:2px}`;
