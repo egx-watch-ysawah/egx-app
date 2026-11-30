@@ -37,21 +37,26 @@ def main():
     for k in NAMES:
         d = rows.get(k)
         if not d: continue
-        # The scanner's update_time of EGX30 can stay frozen while the level moves (seen 30/11: level 50968.9 -> 51213.1, update_time fixed at 10:08:09); last_bar_update_time moves with it. Use it, else update_time.
-        ut = next((x for x in ((d[8] if len(d) > 8 else None), d[7] if len(d) > 7 else None) if num(x) and x >= 1e9), None)
-        if not num(d[0]) or d[0] <= 0 or d[6] not in ('delayed_streaming_900', 'streaming') or ut is None: continue
+        # Neither scanner stamp is a read time for EGX30 (30/11: update_time frozen at 10:08:09 while the level moved; last_bar_update_time ran 22 min behind at 10:50 after being current at 10:38).
+        # So ut is OUR read time (the run's clock), taken only when a value moved; the scanner stamps are only a validity check (a valid epoch must be present).
+        stamp = next((x for x in ((d[8] if len(d) > 8 else None), d[7] if len(d) > 7 else None) if num(x) and x >= 1e9), None)
+        if not num(d[0]) or d[0] <= 0 or d[6] not in ('delayed_streaming_900', 'streaming') or stamp is None: continue
+        read = int(n.timestamp())
         out[k] = {'level': round(float(d[0]), 2), 'chg': round(float(d[1]), 4) if num(d[1]) else None, 'open': d[2], 'high': d[3], 'low': d[4],
-                  'ut': int(ut), 'mode': d[6], 'src': 'tv',
-                  'date': datetime.fromtimestamp(ut, timezone.utc).astimezone(n.tzinfo).strftime('%Y-%m-%d')}
+                  'ut': read, 'mode': d[6], 'src': 'tv',
+                  'date': datetime.fromtimestamp(read, timezone.utc).astimezone(n.tzinfo).strftime('%Y-%m-%d')}
     if 'EGX30' not in out: raise SystemExit('no EGX30 row, keeping the old file')
     p = os.environ.get('EGX30_OUT', 'egx30_level.json'); old = load_json(p, {}) or {}
     prev = ((old.get('indices') or {}).get('EGX30') or {}).get('level')
-    # Frozen-index guard: the scanner stamp can equal the time of the call even when nothing moved. When level, chg, open, high and low are exactly the stored ones,
-    # keep the stored ut and date (it ages, so the app marks the index stale); a new stamp is taken only when a value moves.
+    # Per index: when level, chg, open, high and low are exactly the stored ones, keep the stored ut and date (it ages, so the app marks the index stale);
+    # when a value moved, ut is this run's read time. ut never goes back: it is at least the stored one.
     for k, v in out.items():
         o = (old.get('indices') or {}).get(k) or {}
-        if o and num(o.get('ut')) and all(o.get(f) == v.get(f) for f in ('level', 'chg', 'open', 'high', 'low')):
-            v['ut'], v['date'] = o['ut'], o.get('date', v['date'])
+        if o and num(o.get('ut')):
+            if all(o.get(f) == v.get(f) for f in ('level', 'chg', 'open', 'high', 'low')):
+                v['ut'], v['date'] = o['ut'], o.get('date', v['date'])
+            elif v['ut'] < o['ut']:
+                v['ut'] = o['ut']
     hol = holidays(); today = n.strftime('%Y-%m-%d'); sd = str(old.get('session_date') or '')
     near = False
     if sd and sd <= today:
