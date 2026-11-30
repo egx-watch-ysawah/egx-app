@@ -67,6 +67,7 @@ export function Signals() {
               <span><i>نجحت</i><b className="gr">{x.bt.win}%</b></span>
               <span><i>متوسط النتيجة</i><b className={x.bt.n >= MIN_N ? cls(x.bt.avg) : 'gr'}>{sg(x.bt.avg)}</b></span>
             </div> : <div className="sg-na">نتايج التجارب السابقة لسه مش موجودة للإشارة دي</div>}
+            {x.bt && x.s.legacy ? <div className="sg-na" data-legacy-signal="1">إحصاء الإشارة القديمة: محسوب بالمحرك القديم على <bdi dir="ltr">{x.s.legacy.n}</bdi> جلسة{x.s.legacy.n !== x.s.legacy.pageBars ? <>، مش على آخر <bdi dir="ltr">{x.s.legacy.pageBars}</bdi> شمعة اللي بتتحسب عليها قراءة الصفحة</> : null}.</div> : null}
             {x.bt && x.bt.n < MIN_N ? <div className="sg-na">عينة صغيرة (أقل من {MIN_N} إشارة)، النتيجة مش للاعتماد</div> : null}
             <div className="sg-f">إقفال {x.s.date} · {x.s.sourceName}</div>
           </div>))}
