@@ -338,7 +338,6 @@ let NEWS_P: Promise<News | null> | null = null;
 const loadNews = (): Promise<News | null> => NEWS_P || (NEWS_P = fetch(NEWS_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then((j: any) =>
   j && j.kind === 'gold-news' && Array.isArray(j.items) && j.items.length >= 5 && j.items.every((x: any) => x && typeof x.t === 'string' && x.t.length > 3 && /^https:\/\//.test(x.u) && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(x.at))
   ? j as News : null));
-const newsAge = (nw: News) => (Date.now() - (typeof nw.builtAtTs === 'number' ? nw.builtAtTs : Date.parse(nw.builtAt.replace(' ', 'T') + ':00+02:00'))) / 36e5;
 export function NewsBoard() {
   const [nw, setNw] = React.useState<News | null | undefined>(undefined);
   React.useEffect(() => { let on = true; loadNews().then(x => on && setNw(x)); return () => { on = false; }; }, []);
@@ -346,8 +345,7 @@ export function NewsBoard() {
   return <div className="gf">
     <section className="gd-card sc"><style>{SCN_CSS + NEWS_CSS}</style><h3>أخبار الذهب</h3>
       {!nw ? <div className="sc-na"><b>الأخبار مش متاحة دلوقتي</b><span>ملف الأخبار ما اتحملش</span></div> : <>
-        {newsAge(nw) > 26 ? <div className="gld-stale">الأخبار متأخرة: آخر تحديث {nw.builtAt} بتوقيت القاهرة</div> : null}
-        <p className="gf-e">عناوين زي ما نُشرت، من جوجل نيوز (عربي وإنجليزي)، بتتجدد كل ساعة · آخر تحديث <bdi dir="ltr">{nw.builtAt}</bdi>. العناوين رأي ناشريها مش رأي التطبيق، وعنوان مش معناه إنه مؤكد، والقرار قرارك.</p>
+        <p className="gf-e">عناوين زي ما نُشرت، من جوجل نيوز (عربي وإنجليزي)، بنراجعها كل ساعة · آخر تغيير في العناوين <bdi dir="ltr">{nw.builtAt}</bdi>. العناوين رأي ناشريها مش رأي التطبيق، وعنوان مش معناه إنه مؤكد، والقرار قرارك.</p>
         {nw.items.map((x, i) => <div className="gld-item gn-i" key={i}>
           <a href={x.u} target="_blank" rel="noreferrer" dir={x.lang === 'ar' ? 'rtl' : 'ltr'}>{x.t}</a>
           <small>{x.s ? x.s + ' · ' : ''}{arD(x.at.slice(0, 10))}، <bdi dir="ltr">{x.at.slice(11)}</bdi> القاهرة</small>
