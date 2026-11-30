@@ -35,6 +35,7 @@ export const L = ({ children }: { children: React.ReactNode }) => <bdi dir="ltr"
 
 export function verdict(s: any) {
     if (!s.ok) return { t: s.partial?'تاريخ جزئي':'بيانات ناقصة', c: 'na', col: '#8b97ad' };
+    if (s.no200) return { t: 'متوسط 200 مش محسوب', c: 'na', col: '#8b97ad' };
     if (s.votes.trend && s.votes.mid) return { t: 'فوق المتوسطين', c: 'go', col: '#99b9df' };
     if (!s.votes.trend && !s.votes.mid) return { t: 'تحت المتوسطين', c: 'wait', col: '#99b9df' };
     return { t: 'بين المتوسطين', c: 'watch', col: '#99b9df' };
