@@ -8,7 +8,7 @@ import { stampNote } from './scen';
 import { loadStarta, useStarta, inSessionNow } from './feed';
 import { RefreshBar } from './refresh';
 import { HoldingMini } from './ui2026/HoldingMini';
-import { useTvFile, pickTv, withTv, dmAr } from './tvclose';
+import { useTvFile, pickTv, withTv, dmAr, tvFinalWord } from './tvclose';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from './shim';
 import { DATA } from './data';
@@ -127,7 +127,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
   const live: Live = usable.length ? { at: usable.map(q => q.ts || '').filter(Boolean).sort()[0] || '', stocks: {} } : null;
   const allStarta = usable.length > 0 && usable.every(q => q.src === 'Starta Markets');
   const usedLp = usable.length > 0 && !allStarta;
-  const snapMode = !inSessionNow() && usable.some(q => q.snap); const sDm = (iso?: string) => { const d = iso ? new Date(iso) : null; return d && !isNaN(+d) ? d.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) : ''; }; const snapBd = (() => { const b = usable.find(q => q.bd)?.bd; return b ? b.slice(8, 10) + '/' + b.slice(5, 7) : ''; })();
+  const snapMode = !inSessionNow() && usable.some(q => q.snap); const snapFinal = snapMode && usable.filter(q => q.snap).every(q => q.src === 'TradingView' && !!tvFinalWord(q.at)); const sDm = (iso?: string) => { const d = iso ? new Date(iso) : null; return d && !isNaN(+d) ? d.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) : ''; }; const snapBd = (() => { const b = usable.find(q => q.bd)?.bd; return b ? b.slice(8, 10) + '/' + b.slice(5, 7) : ''; })();
   const live0 = allStarta ? live : null;
   const fresh = freshState(live ? live.at : undefined, !allStarta && usedLp);
   const rows = [...holdings].filter(h => DATA.stocks[h.symbol]).sort((a, b) => b.weight - a.weight).map(h => {
@@ -197,7 +197,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
         {nLive >= 2 && <div><small>{worst && (worst.dp as number) < 0 ? 'الأكثر نزولًا' : worst && (worst.dp as number) > 0 ? 'الأقل صعودًا' : 'الأقل حركة'}</small><b dir="ltr">{worst ? worst.h.symbol : '-'}</b>{worst && <em className={worst.dp === 0 ? '' : cls(worst.dp)} dir="ltr">{sgn(worst.dp as number)}%</em>}</div>}
       </div>
       <div className="hb-mix" aria-hidden="true">{rows.map(r => <i key={r.h.symbol} className={cls(r.dp)} style={{ flexGrow: r.h.weight }} />)}</div>
-      <p className="hb-lbl">{snapMode ? <>القيمة والنسبة على سعر {tsMixed ? 'أقدم لقطة' : 'لقطة'} {stamp(live ? live.at : '')}{dly}، والنسبة = تغيّر اللقطة عن إقفال {snapBd}{par('')} · عرض الشريط = وزن السهم، لونه = حركة اللقطة</> : live || dataIsToday() ? <>النسبة = تغيّر اليوم عن إقفال آخر جلسة{par(refDateAr())} · عرض الشريط = وزن السهم، لونه = حركة اليوم</> : <>{tvAllR ? <>النسبة = تغيّر إقفال {dmAr(tvIsoR)} من TradingView عن إقفال {lastBarAr()}</> : <>النسبة = تغيّر آخر جلسة{par(lastBarAr())} عن إقفال اللي قبلها{nTvR > 0 ? '، و' + nTvR + (nTvR <= 10 ? ' أسهم' : ' سهم') + ' على إقفال ' + dmAr(tvIsoR) + ' من TradingView عن إقفال اللي قبله' : ''}</>} · عرض الشريط = وزن السهم، لونه = حركة آخر جلسة</>}</p>
+      <p className="hb-lbl">{snapMode ? <>القيمة والنسبة على سعر {snapFinal ? tvFinalWord(live ? live.at : '') : <>{tsMixed ? 'أقدم لقطة' : 'لقطة'} {stamp(live ? live.at : '')}{dly}</>}، والنسبة = تغيّر {snapFinal ? 'الإقفال' : 'اللقطة'} عن إقفال {snapBd}{par('')} · عرض الشريط = وزن السهم، لونه = حركة اللقطة</> : live || dataIsToday() ? <>النسبة = تغيّر اليوم عن إقفال آخر جلسة{par(refDateAr())} · عرض الشريط = وزن السهم، لونه = حركة اليوم</> : <>{tvAllR ? <>النسبة = تغيّر إقفال {dmAr(tvIsoR)} من TradingView عن إقفال {lastBarAr()}</> : <>النسبة = تغيّر آخر جلسة{par(lastBarAr())} عن إقفال اللي قبلها{nTvR > 0 ? '، و' + nTvR + (nTvR <= 10 ? ' أسهم' : ' سهم') + ' على إقفال ' + dmAr(tvIsoR) + ' من TradingView عن إقفال اللي قبله' : ''}</>} · عرض الشريط = وزن السهم، لونه = حركة آخر جلسة</>}</p>
       {rows.some(r => r.over) ? <small className="hb-note" style={{ display: 'block', margin: '6px 0' }}>{rows.filter(r => r.over).map(r => r.h.symbol).join('، ')}: حركة السهم النهارده عن إقفال {refDateAr()} أكبر من حد التداول، فمش بنعرض نسبة التغير ومش بنحسبها في المحفظة.</small> : null}
       <div className="hb-list">
         {rows.map(({ h, s, d, dp, po }) => (
@@ -215,7 +215,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
                 ? (() => { const ca = h.quantity * (s.close - h.averageCost); const cp = 100 * (s.close / h.averageCost - 1); return <span className={'hb-chip ' + cls(ca)}><small>تكلفة</small><b>{sgn(ca, 0)}</b><b>{ca >= 0 ? '▲' : '▼'} {Math.abs(cp).toFixed(2)}%</b></span>; })()
                 : null}
             </span>
-            <HoldingMini s={s} code={h.symbol} base={s.tv && !inSessionNow() ? 'إقفال TradingView ' + dmAr(String(s.date)) : snapMode ? 'لقطة ' + stamp(live ? live.at : '') : live || dataIsToday() ? 'سعر النهارده ' + stamp(live ? live.at : '') : 'إقفال آخر جلسة' + par(lastBarAr())} />
+            <HoldingMini s={s} code={h.symbol} base={s.tv && !inSessionNow() ? 'إقفال TradingView ' + dmAr(String(s.date)) : snapMode ? (snapFinal ? tvFinalWord(live ? live.at : '') : 'لقطة ' + stamp(live ? live.at : '')) : live || dataIsToday() ? 'سعر النهارده ' + stamp(live ? live.at : '') : 'إقفال آخر جلسة' + par(lastBarAr())} />
             <i className="hb-w" style={{ width: Math.min(100, h.weight) + '%' }} />
           </Link>
         ))}
