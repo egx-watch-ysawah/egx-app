@@ -79,7 +79,7 @@ export const dmAr = (ymd: string) => String(ymd).slice(8, 10) + '/' + String(ymd
 export const pxTv = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
 // Stock s (from idx/CODE.json) plus the TradingView bar, run through the same engine as the file build. Signals (fire) stay as the file has them: the UI never recomputes signals.
 export function withTv(s: any, tv: TvRow | null, code: string): any {
-  if (!s || !tv || s.nohist || !Array.isArray(s.bars) || s.bars.length < 60 || !fin(tv.volume) || (tv.volume as number) <= 0) return s;
+  if (!s || !tv || s.nohist || s.tvfile || !Array.isArray(s.bars) || s.bars.length < 60 || !fin(tv.volume) || (tv.volume as number) <= 0) return s;
   const last = String(s.bars[s.bars.length - 1][0]); if (tv.session_date <= last) return s;
   const add = Array.isArray(tv.bars) && tv.bars.length ? tv.bars.filter((x: any[]) => String(x[0]) > last) : [[tv.session_date, tv.open, tv.high, tv.low, tv.close, tv.volume]];
   const raw = s.bars.map((b: any[]) => ({ date: b[0], open: b[1], high: b[2], low: b[3], close: b[4], volume: b[5] })).concat(add.map((x: any[]) => ({ date: x[0], open: x[1], high: x[2], low: x[3], close: x[4], volume: x[5] })));
