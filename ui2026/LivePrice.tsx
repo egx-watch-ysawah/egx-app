@@ -66,11 +66,11 @@ export function closedQuote(f: ReturnType<typeof useStarta>, file: ReturnType<ty
   return { tvb: !!tb, snap: true, bd, ts: cs.ts, price: cs.price, ch: cs.ch, ab: +(cs.price - rp(base)).toFixed(3), src: cs.src, at: cs.ts, hold: false, stale: false, oc: base };
 }
 // After the close the TradingView close row (tv_close_rows.json) is the price and change. base = the last official Starta close the change is measured from.
-export function LivePrice({ k, tv, base, prev }: { k: string; tv?: TvRow | null; base?: { date: string; close: number }; prev?: { date: string; close: number } | null }) { return !isLiveCode(k) ? null : tv && !inSessionNow() ? <TvPriceBlock tv={tv} base={base} /> : <LivePriceBlock k={k} official={tv ? undefined : base} prev={prev} />; }
+export function LivePrice({ k, tv, base, prev, bsrc }: { bsrc?: string; k: string; tv?: TvRow | null; base?: { date: string; close: number }; prev?: { date: string; close: number } | null }) { return !isLiveCode(k) ? null : tv && !inSessionNow() ? <TvPriceBlock tv={tv} base={base} /> : <LivePriceBlock k={k} official={tv ? undefined : base} prev={prev} bsrc={bsrc} />; }
 // The source line under the stock header names TradingView only when this page really shows a TradingView price.
 export function TvSrcNote({ k }: { k: string }) { const q0 = useLiveQ(k); const qc = useClosedQ(k); const q = inSessionNow() ? q0 : qc; const tvf = useTvFile(); const post = !inSessionNow() && hasTvRow(tvf, k); return q ? <span>{post ? '· السعر والشمعة من TradingView' : '· السعر والشمعة الأولية من TradingView (متأخر 15 دقيقة)'}</span> : null; }
 // No live row and no TradingView close for this stock: show the last official close with its date and say plainly why there is no newer price.
-function OfficialBlock({ k, base, prev }: { k: string; base: { date: string; close: number }; prev?: { date: string; close: number } | null }) {
+function OfficialBlock({ k, base, prev, bsrc }: { bsrc?: string; k: string; base: { date: string; close: number }; prev?: { date: string; close: number } | null }) {
   const tvf = useTvFile(); const d = (x: string) => x.slice(8, 10) + '/' + x.slice(5, 7); const price = base.close; if (!(price > 0)) return null;
   const ok = !!prev && prev.close > 0; const ch = ok ? 100 * (rp(price) / rp(prev!.close) - 1) : null; const ab = ok ? +(rp(price) - rp(prev!.close)).toFixed(3) : null; const up = (ch || 0) >= 0;
   const newer = tvf && tvf.date && tvf.date > base.date ? tvf.date : null;
@@ -79,7 +79,7 @@ function OfficialBlock({ k, base, prev }: { k: string; base: { date: string; clo
       <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
       {ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
-    <p className="chp-x" style={{ margin: '4px 0 0', color: '#b4bac4', fontSize: 12.5 }}>إقفال {d(base.date)} · من Starta Markets{ch !== null && prev ? <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{d(prev.date)}</span></> : null}. {newer ? 'مفيش إقفال ' + d(newer) + ' من TradingView للسهم ده.' : inSessionNow() ? 'مفيش سعر لحظي للسهم ده دلوقتي.' : ''}</p>
+    <p className="chp-x" style={{ margin: '4px 0 0', color: '#b4bac4', fontSize: 12.5 }}>إقفال {d(base.date)} · من {bsrc || 'Starta Markets'}{ch !== null && prev ? <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{d(prev.date)}</span></> : null}. {newer ? 'مفيش إقفال ' + d(newer) + ' من TradingView للسهم ده.' : inSessionNow() ? 'مفيش سعر لحظي للسهم ده دلوقتي.' : ''}</p>
   </section>;
 }
 function TvPriceBlock({ tv, base }: { tv: TvRow; base?: { date: string; close: number } }) {
@@ -93,8 +93,8 @@ function TvPriceBlock({ tv, base }: { tv: TvRow; base?: { date: string; close: n
     <p className="chp-x" style={{ margin: '4px 0 0', color: '#b4bac4', fontSize: 12.5 }}>إقفال {d(tv.session_date)} · من TradingView{ch !== null && base ? <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{d(base.date)}</span></> : ' · مفيش إقفال سابق نحسب منه التغيير'}</p>
   </section>;
 }
-function LivePriceBlock({ k, official, prev }: { k: string; official?: { date: string; close: number }; prev?: { date: string; close: number } | null }) {
-  const q0 = useLiveQ(k); const qc = useClosedQ(k); const q = inSessionNow() ? q0 : qc; if (!q) return official ? <OfficialBlock k={k} base={official} prev={prev} /> : null; const { price, ch, ab, src, at, hold, stale, over, np, lt } = q;
+function LivePriceBlock({ k, official, prev, bsrc }: { bsrc?: string; k: string; official?: { date: string; close: number }; prev?: { date: string; close: number } | null }) {
+  const q0 = useLiveQ(k); const qc = useClosedQ(k); const q = inSessionNow() ? q0 : qc; if (!q) return official ? <OfficialBlock k={k} base={official} prev={prev} bsrc={bsrc} /> : null; const { price, ch, ab, src, at, hold, stale, over, np, lt } = q;
   if (stale) return <section className="lp" style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}><p className="chp-x" style={{ margin: 0, color: '#b4bac4' }}>اللقطة قديمة. السعر تحت هو آخر إقفال.</p></section>;
   if (over) return <section className="lp" style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}><p className="chp-x" style={{ margin: 0, color: '#b4bac4' }}>السعر لسه مش متأكد منه. حركة السهم النهارده عن إقفال {liveDate} أكبر من حد التداول، فمش بنعرض نسبة التغير ومش بنحسبها في المحفظة.</p></section>;
   const up = (ch || 0) >= 0;
