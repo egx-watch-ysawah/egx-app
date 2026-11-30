@@ -19,6 +19,7 @@ import { rows as mkRows, resample, RANGES, TF_AR, TF } from './indic';
 import { NoteCard, SourcesBar } from './srcs';
 import { ScenarioBlock, TeamBlock, StudyMeta, Glossary, stampNote } from './scen';
 import { useClientStock } from './clientidx';
+import { DATA } from './data';
 import { useTvFile, tvCov, tvPhrase, useTvStock, TvLine, TvVolLine, TvNote, TvDiffNote, TvGapNote, tvSess, dmAr } from './tvclose';
 import { OtherFacts, OtherLight } from './others';
 import { NewsBlock } from './news';
@@ -297,9 +298,11 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const code0 = codeP || prm.code || '';
   const code = U0 && U0.ok && /^EGS/i.test(code0) ? U0.canon(code0) : code0; // an alias ISIN opens the canonical stock
   const [s1, err1] = useJson('idx/' + code + '.json');
-  const cl = useClientStock(code, !!err1);
-  const tvs = useTvStock(s1 || cl.s, code); const s = tvs.s; const tvr = tvs.tv; const tvRow = tvs.row; // TradingView close bar appended while Starta lacks that date
-  const err = !!err1 && cl.done && !cl.s;
+  // The 6 portfolio stocks have no idx/CODE.json: their bars live in data.json (Starta, plus TradingView days after Starta's last bar). Use them instead of the bar-less client stub.
+  const sD: any = ((DATA as any).stocks || {})[code]; const dOk = !!(err1 && ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'].includes(code) && sD && sD.ok && Array.isArray(sD.bars) && sD.bars.length >= 60);
+  const cl = useClientStock(code, !!err1 && !dOk);
+  const tvs = useTvStock(s1 || (dOk ? sD : null) || cl.s, code); const s = tvs.s; const tvr = tvs.tv; const tvRow = tvs.row; // TradingView close bar appended while Starta lacks that date
+  const err = !!err1 && !dOk && cl.done && !cl.s;
   const [fund] = useJson('fundamentals.json');
   const [fundR] = useJson('fundamentals_rest.json');
   const study = useStudy(code);
@@ -324,7 +327,7 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const row = ix && ix.rows.find((r: any) => r.code === code);
   const prelim0 = usePrelim(code, s && s.officialDate ? String(s.officialDate) : s && Array.isArray(s.bars) && s.bars.length ? String(s.bars[s.bars.length - 1][0]) : null, stx ? stx.status : undefined, !s || !!s.nohist || tf !== 'D');
   const prelim = tvRow ? null : prelim0; // a TradingView close row replaces the preliminary candle
-  const isOther = !!cl.s || (!!err1 && !row);
+  const isOther = !!cl.s || (!!err1 && !dOk && !row);
   useEffect(() => { (window as any).__egxOther = isOther; window.dispatchEvent(new Event('egx-nav')); return () => { (window as any).__egxOther = false; window.dispatchEvent(new Event('egx-nav')); }; }, [isOther]);
   const back = isOther ? '/others' : row && !row.lists.includes('egx30') ? '/egx70' : '/egx30';
   const tg = (key: keyof typeof t, name: string) => <button type="button" className={'eg-chip' + (t[key] ? ' on' : '')} aria-pressed={t[key]} onClick={() => setT({ ...t, [key]: !t[key] })}>{t[key] ? '✓ ' : ''}{name}</button>;
@@ -337,11 +340,11 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
         <div className="eg-rowlab">مدة الشمعة</div><div className="eg-chips">{(['D', 'W', 'M'] as TF[]).map(x => <button type="button" key={x} className={'eg-chip' + (tf === x ? ' on' : '')} onClick={() => { setTf(x); setN(RANGES[x][1][1]); }}>{TF_AR[x]}</button>)}</div>
         <div className="eg-rowlab">الفترة المعروضة</div><div className="eg-chips">{RANGES[tf].filter(([, b]) => b <= trows.length).concat([['المتاح كله', trows.length]] as [string, number][]).map(([a, b]) => <button type="button" key={a} className={'eg-chip eg-sm' + (n === b ? ' on' : '')} onClick={() => setN(b)}>{a}</button>)}</div>
         <StockChart key={code + tf} prelim={prelim} rows={trows} n={n} t={t} plan={s.plan && s.plan.entry > 0 && s.plan.tv >= 1 ? s.plan : { entry: 0, stop: 0, target: 0, trail: 0 }} closeDate={s.date} tfName={{D:'يومية',W:'أسبوعية',M:'شهرية'}[tf]} rangeLabel={(RANGES[tf].find(([,b])=>b===n)||['المتاح كله'])[0]} bar={<>{s.plan && s.plan.entry > 0 && s.plan.tv >= 1 ? tg('plan', 'مستويات السيناريو') : null}{tg('sma', 'متوسطات')}{tg('vol', 'حجم')}{tg('bb', 'بولينجر')}{tg('rsi', 'RSI')}{tg('macd', 'MACD')}</>} />
-        {tvr ? <TvVolLine tv={tvr} /> : null}{tvr ? <TvNote tv={tvr} /> : null}{tvs.gap ? <TvGapNote g={tvs.gap} tv={tvr} /> : null}
+        {!tvr && dOk && sD.tvBars && Array.isArray(sD.tvBars.dates) && sD.tvBars.dates.length ? <p className="eg-note" data-tv-bars="1">{sD.tvBars.dates.length === 1 ? 'جلسة من' : 'جلسات من'} TradingView بعد آخر جلسة من Starta Markets: {sD.tvBars.dates.map((x: string) => dmAr(x)).join('، ')}. حجم التداول مش نهائي.</p> : null}{tvr ? <TvVolLine tv={tvr} /> : null}{tvr ? <TvNote tv={tvr} /> : null}{tvs.gap ? <TvGapNote g={tvs.gap} tv={tvr} /> : null}
       </Det>;
   return <div className="eg-pad">
     <Link className="eg-back" to={back}>← {back === '/others' ? 'باقي الأسهم' : back === '/egx70' ? 'EGX 70' : 'EGX 30'}</Link>
-    {isOther ? null : <IdxBlockedNote tv={tvr ? tvr.session_date : undefined} />}
+    {isOther || dOk ? null : <IdxBlockedNote tv={tvr ? tvr.session_date : undefined} />}
     <div className="eg-in">
       <h2 className="eg-h ix-top">{unr && unr.name_ar ? unr.name_ar : NEW(code) && pgT && pgT.title_ar_short ? pgT.title_ar_short : s.name} {/^EGS/.test(code) ? null : <span dir="ltr">({code})</span>}</h2><LivePrice k={code} tv={tvRow} base={s && !s.nohist && Array.isArray(s.bars) ? (s.officialDate ? { date: String(s.officialDate), close: s.officialClose } : { date: String(s.bars[s.bars.length - 1][0]), close: s.close }) : undefined} prev={s && !s.nohist && !tvr && Array.isArray(s.bars) && s.bars.length > 1 ? { date: String(s.bars[s.bars.length - 2][0]), close: s.bars[s.bars.length - 2][4] } : null}/>{tvRow && !tvr ? <TvLine tv={tvRow} /> : null}{tvs.diff ? <TvDiffNote d={tvs.diff} /> : null}<TopWarn k={code}/><StatusBanner k={code} />{unr ? <UnNote r={unr} /> : null}
       <p className="eg-note">{stx || s.nohist ? null : <>إقفال <bdi>{((d:string)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?(+m[3])+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+m[2]-1]+' '+m[1]:String(d||'')})(s.date)}</bdi> <>· <L>{s.historyCount}</L> جلسة{tvr ? <> ({tvSess(s.tvRow)}، وقبلها لحد <bdi>{dmAr(String(s.officialDate))}</bdi> من Starta Markets)</> : null}{code === 'MTIE' && PVN() ? ' (آخر 3 سنين)' : ''}</></>} {s.nohist ? <span>مفيش تاريخ أسعار للسهم ده عندنا</span> : tvr ? <span data-tv-close="1">المصدر: TradingView و<a href={s.source} target="_blank" rel="noreferrer"><bdi>{s.sourceName}</bdi></a> · تحليل آلي</span> : <span style={{ whiteSpace: 'nowrap' }}>الإقفال والتاريخ من <a href={s.source} target="_blank" rel="noreferrer"><bdi>{s.sourceName}</bdi></a> · تحليل آلي</span>} {tvr ? null : <TvSrcNote k={code} />}</p>
