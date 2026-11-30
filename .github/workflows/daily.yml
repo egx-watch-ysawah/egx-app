@@ -54,8 +54,14 @@ jobs:
           if [ "$rc" = 3 ]; then
             # blocked: idx must equal the committed copy except source_status.json
             cp idx/source_status.json /tmp/source_status.json
+            cp idx/index.json /tmp/index_patched.json
             git checkout -- idx; git clean -fdq idx
             cp /tmp/source_status.json idx/source_status.json
+            # exception: the 6 portfolio rows patched by mkindex.py (marked portfolio_patch), kept only when the guard accepts the file
+            if python3 -c "import json,sys;sys.exit(0 if json.load(open('/tmp/index_patched.json')).get('portfolio_patch') else 1)" 2>/dev/null; then
+              cp idx/index.json /tmp/index_committed.json; cp /tmp/index_patched.json idx/index.json
+              python3 scripts/guard_refresh.py idx/index.json || cp /tmp/index_committed.json idx/index.json
+            fi
             echo '::warning::Starta blocked, index data not refreshed (idx/source_status.json says so)'
           elif [ "$rc" != 0 ]; then
             echo "::warning::mkindex failed ($rc), keeping committed idx"; exit 1
