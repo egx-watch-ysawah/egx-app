@@ -14,7 +14,7 @@ from datetime import datetime, timezone, date, timedelta
 from live_common import *
 
 NAMES = ['EGX30', 'EGX70EWI', 'EGX100EWI']
-COLS = ['close', 'change', 'open', 'high', 'low', 'volume', 'update_mode', 'update_time']
+COLS = ['close', 'change', 'open', 'high', 'low', 'volume', 'update_mode', 'update_time', 'last_bar_update_time']
 
 def fetch():
     body = json.dumps({'symbols': {'tickers': ['EGX:' + x for x in NAMES]}, 'columns': COLS}).encode()
@@ -36,13 +36,22 @@ def main():
     rows = fetch(); out = {}
     for k in NAMES:
         d = rows.get(k)
-        if not d or not num(d[0]) or d[0] <= 0 or d[6] not in ('delayed_streaming_900', 'streaming') or not num(d[7]) or d[7] < 1e9: continue
+        if not d: continue
+        # The scanner's update_time of EGX30 can stay frozen while the level moves (seen 30/11: level 50968.9 -> 51213.1, update_time fixed at 10:08:09); last_bar_update_time moves with it. Use it, else update_time.
+        ut = next((x for x in ((d[8] if len(d) > 8 else None), d[7] if len(d) > 7 else None) if num(x) and x >= 1e9), None)
+        if not num(d[0]) or d[0] <= 0 or d[6] not in ('delayed_streaming_900', 'streaming') or ut is None: continue
         out[k] = {'level': round(float(d[0]), 2), 'chg': round(float(d[1]), 4) if num(d[1]) else None, 'open': d[2], 'high': d[3], 'low': d[4],
-                  'ut': int(d[7]), 'mode': d[6], 'src': 'tv',
-                  'date': datetime.fromtimestamp(d[7], timezone.utc).astimezone(n.tzinfo).strftime('%Y-%m-%d')}
+                  'ut': int(ut), 'mode': d[6], 'src': 'tv',
+                  'date': datetime.fromtimestamp(ut, timezone.utc).astimezone(n.tzinfo).strftime('%Y-%m-%d')}
     if 'EGX30' not in out: raise SystemExit('no EGX30 row, keeping the old file')
     p = os.environ.get('EGX30_OUT', 'egx30_level.json'); old = load_json(p, {}) or {}
     prev = ((old.get('indices') or {}).get('EGX30') or {}).get('level')
+    # Frozen-index guard: the scanner stamp can equal the time of the call even when nothing moved. When level, chg, open, high and low are exactly the stored ones,
+    # keep the stored ut and date (it ages, so the app marks the index stale); a new stamp is taken only when a value moves.
+    for k, v in out.items():
+        o = (old.get('indices') or {}).get(k) or {}
+        if o and num(o.get('ut')) and all(o.get(f) == v.get(f) for f in ('level', 'chg', 'open', 'high', 'low')):
+            v['ut'], v['date'] = o['ut'], o.get('date', v['date'])
     hol = holidays(); today = n.strftime('%Y-%m-%d'); sd = str(old.get('session_date') or '')
     near = False
     if sd and sd <= today:
