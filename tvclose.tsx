@@ -123,3 +123,9 @@ export function TvNote({ tv }: { tv: TvRow }) {
 export function TvDiffNote({ d }: { d: { date: string; tv: number; starta: number } }) {
   return <p className="eg-note" data-tv-diff="1" role="status" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee', lineHeight: 1.9 }}>إقفال {dmAr(d.date)} الرسمي من ستارتا <bdi dir="ltr">{pxTv(d.starta)}</bdi>، وكان على TradingView <bdi dir="ltr">{pxTv(d.tv)}</bdi>. الأرقام تحت على إقفال ستارتا.</p>;
 }
+
+// Youssef: TradingView price is final; cutoff 15:00 per Youssef 20:11. A stamp at or after 15:00 Cairo on a trading day reads "إقفال dd/mm" with the source named. "لقطة" stays for anything stamped earlier.
+export const tvFinalDm = (iso: any): string => { const t = typeof iso === 'string' ? new Date(iso) : null; if (!t || isNaN(+t)) return ''; const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', year: 'numeric', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(t).map(x => [x.type, x.value])); if (!isTradingDay(+p.year, +p.month, +p.day)) return ''; const m = (+p.hour % 24) * 60 + +p.minute; return m >= 15 * 60 ? p.day + '/' + p.month : ''; }; // isTradingDay: weekend and the holiday list (feed.ts)
+export const tvFinalWord = (iso: any): string => { const d = tvFinalDm(iso); return d ? 'إقفال ' + d + ' · من TradingView' : ''; };
+// Whole-line wording only when EVERY snapshot row is TradingView with a final stamp; a mixed list keeps the per-coverage wording.
+export const tvAllFinalWord = (rows: any[], asof: any): string => { const s = (rows || []).filter((r: any) => r && r.snap); return s.length > 0 && s.every((r: any) => r.ssrc === 'TradingView' && !!tvFinalDm(r.sts)) ? tvFinalWord(asof) : ''; };
