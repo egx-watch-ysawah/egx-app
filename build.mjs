@@ -1,21 +1,26 @@
 import { build } from 'esbuild';
 import fs from 'fs';
-import { gunzipSync } from 'node:zlib';
-import snapshot from './snapshot.mjs';
-if (!fs.existsSync('data.json')) fs.writeFileSync('data.json', gunzipSync(Buffer.from(snapshot, 'base64')));
-const freshData=JSON.parse(fs.readFileSync('data.json','utf8'));const fallbackData=JSON.parse(gunzipSync(Buffer.from(snapshot,'base64')).toString());if(!freshData.stocks.BONY?.partial&&!freshData.stocks.BONY?.ok){freshData.stocks.BONY=fallbackData.stocks.BONY;fs.writeFileSync('data.json',JSON.stringify(freshData));}
+await import('./gen_names.mjs');
+if(!fs.existsSync('fairvalue/market_multiple_cards.json'))throw new Error('Required fairvalue/market_multiple_cards.json is missing');
+if (!fs.existsSync('data.json')) throw new Error('Required current data.json is missing; refusing stale snapshot fallback');
+const freshData=JSON.parse(fs.readFileSync('data.json','utf8'));
+if(!freshData || !freshData.stocks || !Object.keys(freshData.stocks).length) throw new Error('Required current stock data is invalid');
+if(!freshData.stocks.BONY?.partial&&!freshData.stocks.BONY?.ok) throw new Error('Required current BONY data is invalid; refusing stale snapshot fallback');
 fs.mkdirSync('dist', { recursive: true });
 fs.writeFileSync('data.ts', 'export const DATA: any = ' + fs.readFileSync('data.json', 'utf8') + ';\n');
 await build({ entryPoints: ['main.tsx'], bundle: true, minify: true, outfile: 'dist/app.js', loader: { '.css': 'css' }, define: { 'process.env.NODE_ENV': '"production"' }, target: 'es2019' });
 const stamp = Date.now().toString(36);
 for (const f of ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']) fs.copyFileSync(f, 'dist/' + f);
-if(fs.existsSync('idx'))fs.cpSync('idx','dist/idx',{recursive:true}); if(fs.existsSync('store'))fs.cpSync('store','dist/store',{recursive:true}); if(fs.existsSync('fundamentals.json'))fs.copyFileSync('fundamentals.json','dist/fundamentals.json'); if(fs.existsSync('news.json'))fs.copyFileSync('news.json','dist/news.json'); if(fs.existsSync('fundamentals_rest.json'))fs.copyFileSync('fundamentals_rest.json','dist/fundamentals_rest.json'); if(fs.existsSync('studies_rest'))fs.cpSync('studies_rest','dist/studies_rest',{recursive:true});
+if(fs.existsSync('idx'))fs.cpSync('idx','dist/idx',{recursive:true}); if(fs.existsSync('store'))fs.cpSync('store','dist/store',{recursive:true}); for(const f of ['ui_inputs.json','card_templates.json','market_multiple_cards.json'])if(fs.existsSync('fairvalue/'+f)){fs.mkdirSync('dist/fairvalue',{recursive:true});fs.copyFileSync('fairvalue/'+f,'dist/fairvalue/'+f);} if(fs.existsSync('fundamentals.json'))fs.copyFileSync('fundamentals.json','dist/fundamentals.json'); if(fs.existsSync('news.json'))fs.copyFileSync('news.json','dist/news.json'); if(fs.existsSync('fundamentals_rest.json'))fs.copyFileSync('fundamentals_rest.json','dist/fundamentals_rest.json'); if(fs.existsSync('studies_rest'))fs.cpSync('studies_rest','dist/studies_rest',{recursive:true});
 
 // card_codes.json: codes whose pb file is in the card format (headline_ar + lines_ar + numeric price). Derived at build time so the /all list label follows the page card.
 try { const pbd = 'studies_rest/studies_rest/pb'; const cc = []; if (fs.existsSync(pbd)) for (const f of fs.readdirSync(pbd)) { if (!f.endsWith('.json')) continue; try { const j = JSON.parse(fs.readFileSync(pbd + '/' + f, 'utf8')); const pr = j && j.price; if (j && j.headline_ar && Array.isArray(j.lines_ar) && (pr === null || (typeof pr === 'number' && isFinite(pr)) || (typeof pr === 'string' && pr.trim() !== '' && isFinite(Number(pr))))) cc.push(f.slice(0, -5).toUpperCase()); } catch (e) {} } fs.mkdirSync('dist/studies_rest/studies_rest', { recursive: true }); fs.writeFileSync('dist/studies_rest/studies_rest/card_codes.json', JSON.stringify({ codes: cc.sort() })); } catch (e) {}
 for (const f of ['last_close.json', 'last_close_fallback.json']) if (fs.existsSync(f)) fs.copyFileSync(f, 'dist/' + f);
 fs.writeFileSync('dist/index.html',fs.readFileSync('dist/index.html','utf8').replace('src="app.js"','src="app.js?v='+stamp+'"').replace('href="app.css"','href="app.css?v='+stamp+'"'));
 fs.writeFileSync('dist/sw.js', fs.readFileSync('sw.js', 'utf8').replace('__V__', stamp));
+if(!fs.existsSync('dist/fairvalue/market_multiple_cards.json'))throw new Error('Build artifact missing: dist/fairvalue/market_multiple_cards.json');
+// card_templates.json and ui_inputs.json are data-engineer releases read at runtime only for non-guarded codes (a missing file already degrades to the old page, which is how the live site runs today). Not fatal here; warn so the release notes it.
+for(const f of ['fairvalue/card_templates.json','fairvalue/ui_inputs.json'])if(!fs.existsSync('dist/'+f))console.warn('WARNING: dist/'+f+' missing: non-guarded stocks use the old page path');
 console.log('built', stamp);
 
 for (const f of ['stock_status.json', 'stock_currency.json', 'flow_signal.json', 'flow_stats.json', 'peer_compare.json', 'universe.json', 'result_card.json', 'signals_live_ledger.json', 'signals_tab.json', 'tv_close_rows.json', 'prelim_bars.json', 'signals_provisional.json', 'range_score_ledger.json', 'egx_holidays.json', ...fs.readdirSync('.').filter(f => /^flow_combo_[A-Z0-9]+\.json$/.test(f))]) if (fs.existsSync(f)) fs.copyFileSync(f, 'dist/' + f);

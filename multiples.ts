@@ -1,0 +1,232 @@
+import {guarded,safeLegacy} from './valuationGuard';
+// One multiple per company: market multiple = store close / base (EPS or BVPS) from fairvalue/inputs.json, computed at draw time. The page text keeps its own wording; only the price, the date tag and the numbers that depend on the price are rewritten.
+import { loadStoreIndex } from './storeindex';
+const fin = (v: any) => typeof v === 'number' && Number.isFinite(v);
+let cache: Promise<any | null> | null = null;
+export const loadInputs = (): Promise<any | null> => cache || (cache = fetch('fairvalue/ui_inputs.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(j => (j && j.schema === 1 && j.rows && typeof j.rows === 'object' ? j : null)).catch(() => null).then(j => { if (!j) cache = null; return j; }));
+export type Mult = { method: 'pe' | 'pb'; value: number; base: number; baseDate: string; close: number; closeDate: string; src: string };
+// Pure: the multiple of one code from its ui_inputs row and its store/index.json row. null when either is missing or unusable (no guess, nothing shown).
+export function multipleOf(row: any, sr: any): Mult | null {
+  if (!row || !sr || !['pe', 'pb'].includes(row.method)) return null;
+  const base = row.method === 'pe' ? row.eps_base : row.bvps_base; if (!fin(base) || !(base > 0)) return null;
+  if (!['normal', 'short'].includes(sr.status) || !fin(sr.close) || !(sr.close > 0) || typeof sr.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(sr.date)) return null;
+  const src = sr.source === 'TradingView' ? 'TradingView' : typeof sr.source === 'string' ? sr.source : '';
+  return { method: row.method, value: sr.close / base, base, baseDate: String(row.base_date || ''), close: sr.close, closeDate: sr.date, src };
+}
+const dm = (iso: string) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
+const f2 = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
+// Rewrites the price-dependent sentences of one study page. Each rule fires only when the sentence's own printed base equals the stored base to 2 decimals, so a different base is never relabelled.
+export function rewriteText(s: string, m: Mult, bvps: number | null): string {
+  const tag = ' (إقفال ' + dm(m.closeDate) + (m.src ? ' من ' + m.src : '') + ')';
+  let o = s;
+  if (m.method === 'pe') {
+    o = o.replace(/السعر (\d+(?:\.\d+)?) مقابل ربح سنة محسوب (\d+(?:\.\d+)?) \(النسبة (\d+(?:\.\d+)?)\)/g, (a, p, e) => Math.abs(+e - m.base) <= 0.005 ? 'السعر ' + f2(m.close) + tag + ' مقابل ربح سنة محسوب ' + e + ' (النسبة ' + m.value.toFixed(1) + ')' : a);
+    o = o.replace(/\((\d+(?:\.\d+)?) جنيه للسهم\) بيمثل حوالي (\d+(?:\.\d+)?)% من السعر/g, (a, e) => Math.abs(+e - m.base) <= 0.005 ? '(' + e + ' جنيه للسهم) بيمثل حوالي ' + (100 * m.base / m.close).toFixed(1) + '% من السعر' : a);
+  }
+  if (bvps && bvps > 0) o = o.replace(/السعر (\d+(?:\.\d+)?) مقابل قيمة دفترية (\d+(?:\.\d+)?) \(النسبة (\d+(?:\.\d+)?)\)/g, (a, p, b) => Math.abs(+b - bvps) <= 0.005 ? 'السعر ' + f2(m.close) + tag + ' مقابل قيمة دفترية ' + b + ' (النسبة ' + (m.close / bvps).toFixed(1) + ')' : a);
+  // Sentences that compare the price with the page's own scenario numbers: each percent is recomputed only when the printed percent matches the printed price (so a different relation is never touched).
+  o = o.replace(/السعر (\d+(?:\.\d+)?) أعلى من الحالة الأساسية \((\d+(?:\.\d+)?)\) بحوالي (\d+)%، وأعلى من (.{1,80}?) \((\d+(?:\.\d+)?)، للمقارنة بس\) بحوالي (\d+)%، وأعلى من القيمة الدفترية \((\d+(?:\.\d+)?)\) بحوالي (\d+)%/g, (a, P, A, pa, lab, B, pb, C, pc) => { const pr = (x: number) => Math.round(100 * (+P / x - 1)); if (pr(+A) !== +pa || pr(+B) !== +pb || pr(+C) !== +pc) return a; const n = (x: number) => String(Math.round(100 * (m.close / x - 1))); return 'السعر ' + f2(m.close) + tag + ' أعلى من الحالة الأساسية (' + A + ') بحوالي ' + n(+A) + '%، وأعلى من ' + lab + ' (' + B + '، للمقارنة بس) بحوالي ' + n(+B) + '%، وأعلى من القيمة الدفترية (' + C + ') بحوالي ' + n(+C) + '%'; });
+  o = o.replace(/القيمة السوقية للشركة عند السعر ده حوالي (\d+(?:\.\d+)?) مليون جنيه \((\d+(?:\.\d+)?) على ([\d,]+) سهم المطبوعين\)/g, (a, cap, P, sh) => { const n = +sh.replace(/,/g, ''); return Math.abs(+P * n / 1e6 - +cap) <= 0.06 ? 'القيمة السوقية للشركة عند السعر ده حوالي ' + (m.close * n / 1e6).toFixed(1) + ' مليون جنيه (' + f2(m.close) + ' على ' + sh + ' سهم المطبوعين)' : a; });
+  return o;
+}
+const walk = (o: any, m: Mult, bv: number | null): any => typeof o === 'string' ? rewriteText(o, m, bv) : Array.isArray(o) ? o.map(x => walk(x, m, bv)) : o && typeof o === 'object' ? Object.fromEntries(Object.keys(o).map(k => [k, walk(o[k], m, bv)])) : o;
+// Applies to a loaded study page (a copy). The price shown on the page becomes the store close, with its date and source named.
+export function applyMultiple(page: any, m: Mult | null): any {
+  if (!page || !m) return page;
+  const bv = page.book_value && fin(page.book_value.value) ? page.book_value.value : null;
+  let p = walk(page, m, bv);
+  const lab = 'إقفال ' + dm(m.closeDate) + (m.src ? ' من ' + m.src : '');
+  ['market_price', 'market_assumption'].forEach(k => { if (p[k] && fin(p[k].value)) p[k] = { ...p[k], value: m.close, as_of_ar: lab }; });
+  p = { ...p, liveMultiple: { method: m.method, value: +m.value.toFixed(2), base: m.base, base_date: m.baseDate, close: m.close, close_date: m.closeDate, src: m.src } };
+  return p;
+}
+// Pilot allowlist: only these codes are redrawn until the string slots are templated for every code (one price per page, no string surgery on the rest).
+export const MULT_PILOT = ['UTOP'];
+const piloted = (code: string) => MULT_PILOT.indexOf(code) >= 0 && !(window as any).__egxMultOff;
+export async function applyMultipleFor(code: string, page: any): Promise<any> {
+  try { if (!piloted(code)) return page; const [inp, si] = await Promise.all([loadInputs(), loadStoreIndex()]); const m = multipleOf(inp && inp.rows && inp.rows[code], si && si.rows && si.rows[code]); return applyMultiple(page, m); } catch { return page; }
+}
+
+// P/B card (studies_rest/pb/<CODE>.json): the card is frozen at its own price. Here its price, its position against the range and the numbers printed next to the price are redone at the store close.
+// Safe by construction: a sentence is touched only if it holds the old price, and a multiple or percent is replaced only if it equals the value the old price gives. If the price moves across a range edge (the card's sentence would be a different sentence) nothing is changed and the caller keeps the card's own disclosure line.
+const pdl = (x: number) => String(+x.toFixed(2));
+function repricePb0(d: any, m: Mult | null, bvps: number | null): { card: any; status: 'ok' | 'none' | 'edge' | 'unreconciled'; left: string[]; hold?: boolean } {
+  if (!d || !m || !fin(d.price) || !(d.price > 0)) return { card: d, status: 'none', left: [] };
+  const oP = d.price, nP = m.close;
+  const rg = d.range && fin(d.range.low) && fin(d.range.high) ? d.range : null;
+  const mk = rg ? (nP > rg.high ? 'above' : nP < rg.low ? 'below' : 'inside') : null;
+  if (rg && mk !== d.price_marker) return { card: d, status: 'edge', left: [] };
+  const pct = (v: number) => +v.toFixed(1);
+  const oPct = [d.above_range_pct, d.below_range_pct].filter(fin) as number[];
+  const nPct = rg ? (mk === 'above' ? pct(100 * (nP / rg.high - 1)) : mk === 'below' ? pct(100 * (nP / rg.low - 1)) : null) : null;
+  const priceRe = new RegExp('(?<![\\d.])(' + [oP.toFixed(2), pdl(oP)].filter((v, i, a) => a.indexOf(v) === i).map(v => v.replace('.', '\\.')).join('|') + ')(?![\\d])', 'g');
+  const unrec: string[] = [];
+  const dd = (x: string) => x.split('.')[1] ? x.split('.')[1].length : 0;
+  const fixS = (s: string): string => {
+    const parts = s.split(/(?<=[.،])\s+/);
+    return parts.map(p => {
+      if (!priceRe.test(p)) { priceRe.lastIndex = 0; return p; } priceRe.lastIndex = 0;
+      const bv = (/القيمة الدفترية (\d+(?:\.\d+)?)/.exec(p) || [])[1]; const bvN = bv ? +bv : bvps;
+      const mults: [number, number][] = []; if (m.method === 'pe') mults.push([oP / m.base, nP / m.base]); if (bvN && bvN > 0) mults.push([oP / bvN, nP / bvN]);
+      const toks = [...p.matchAll(/(\d+(?:\.\d+)?) مرة/g)].map(x => x[1]), pts = [...p.matchAll(/(\d+(?:\.\d+)?)%/g)].map(x => x[1]);
+      // every multiple and percent in the sentence must be exactly the old price's own value at the printed decimals, else the whole sentence stays as it is
+      const okM = toks.every(n => mults.some(([o]) => o.toFixed(dd(n)) === n));
+      const okP = pts.every(n => oPct.some(o => Math.abs(o).toFixed(dd(n)) === n) && nPct !== null);
+      if (!okM || !okP) { unrec.push(p.slice(0, 90)); return p; }
+      let q = p.replace(priceRe, f2(nP));
+      q = q.replace(/(\d+(?:\.\d+)?) مرة/g, (_a, n) => { const hit = mults.find(([o]) => o.toFixed(dd(n)) === n)!; return hit[1].toFixed(dd(n)) + ' مرة'; });
+      q = q.replace(/(\d+(?:\.\d+)?)%/g, (_a, n) => String(Math.abs(nPct as number)) + '%');
+      return q;
+    }).join(' ');
+  };
+  const card: any = { ...d, price: nP, price_date: m.closeDate, headline_ar: typeof d.headline_ar === 'string' ? fixS(d.headline_ar) : d.headline_ar, lines_ar: Array.isArray(d.lines_ar) ? d.lines_ar.map((x: any) => typeof x === 'string' ? fixS(x) : x) : d.lines_ar };
+  if (rg) { card.above_range_pct = mk === 'above' ? nPct : d.above_range_pct && mk !== 'above' ? null : d.above_range_pct; if ('below_range_pct' in d) card.below_range_pct = mk === 'below' ? nPct : null; card.above_range_flag = mk === 'above'; }
+  const mp = d.multiples && fin(d.multiples.low) && fin(d.multiples.high) ? d.multiples : null;
+  const pbase = mp && fin(mp.base) ? mp.base : mp && fin(mp.median) ? mp.median : null;
+  const qm = String((d.peer_stats && d.peer_stats.quartile_method) || (d.multiples && d.multiples.quartile_method) || ''); const qkind = /^min\/median\/max/.test(qm) ? 'mm' : /^(interpolated|strict interpolation)/.test(qm) ? 'q' : '';
+  const mv = nP / m.base; const psn = d.peer_stats && fin(d.peer_stats.n) ? d.peer_stats.n : 0; const covSet = !!(d.peer_stats && d.peer_stats.set) || /مجموعة التغطية/.test(String((d.multiples && d.multiples.labels) || '') + String(qm)) || /coverage|none/.test(qm);
+  const hold = !!qkind && psn >= 3 && !covSet && !!rg && mk === 'above' && nPct !== null && nPct > 100 && !!mp && !!pbase && pbase > 0 && !!d.multiples.labels;
+  if (hold) {
+    // hold proposal: when the price is more than 100% over the range, the headline is market multiple against peer multiples, and the range is the second line
+    const what = m.method === 'pe' ? 'الربح المحوّل لسنة' : 'القيمة الدفترية';
+    const r1 = (x: number) => (+x.toFixed(2)).toString();
+    const q1 = fin(mp.q1) ? mp.q1 : mp.low, q3 = fin(mp.q3) ? mp.q3 : mp.high, md = fin(mp.median) ? mp.median : pbase;
+    const peers = qkind === 'q' ? ': الربع الأول ' + r1(q1) + ' والوسيط ' + r1(md) + ' والربع الأعلى ' + r1(q3) + ' مرة' : ' من ' + r1(mp.low) + ' لـ ' + r1(mp.high) + ' مرة والوسيط ' + r1(md) + ' مرة';
+    card.headline_ar = 'السعر ' + f2(nP) + ' (إقفال ' + m.closeDate.slice(8, 10) + '/' + m.closeDate.slice(5, 7) + ' من ' + (m.src || 'TradingView') + ') يعني ' + mv.toFixed(1) + ' مرة ' + what + '، والشركات المقارنة' + peers + '. السعر حوالي ' + (mv / pbase).toFixed(2) + ' مرة الوسيط.';
+    card.hold_headline = 'market_vs_peers';
+  }
+  // a sentence that cannot be reconciled keeps the whole card as it is: old price, old sentences and the card's own 'calculated at' line stay together
+  if (unrec.length) return { card: d, status: 'unreconciled', left: unrec, hold: false };
+  return { card, status: 'ok', left: [], hold };
+}
+export async function applyMultiplePb(code: string, d: any): Promise<any> {
+ if(guarded(code)&&code!=='UTOP')return safeLegacy({...d,code});
+  try { if (!d || typeof d !== 'object' || !piloted(code)) return d; const [inp, si] = await Promise.all([loadInputs(), loadStoreIndex()]); const row = inp && inp.rows && inp.rows[code]; const m = multipleOf(row, si && si.rows && si.rows[code]); if (!m) return d; const bv = row && fin(row.bvps_base) ? row.bvps_base : null; return repricePb(d, m, bv).card; } catch { return d; }
+}
+
+// Review proposal: a card more than 100% over its high (unrounded close/high) that cannot carry the market-vs-peers headline (n<3, coverage set, hand band, no labels) is never left on the range headline: hold:true and status 'hold_no_headline' keep it off the publish list. 100% or less may keep the range headline.
+export function repricePb(d: any, m: Mult | null, bvps: number | null): { card: any; status: 'ok' | 'none' | 'edge' | 'unreconciled' | 'hold_no_headline'; left: string[]; hold?: boolean } {
+  if(guarded(d?.code)&&d.code!=='UTOP')return {card:safeLegacy(d),status:'ok',left:[]};
+  const r = repricePb0(d, m, bvps);
+  const rg = d && d.range && fin(d.range.low) && fin(d.range.high) ? d.range : null;
+  const px = m && fin(m.close) ? m.close : d && fin(d.price) ? d.price : null;
+  if (rg && px !== null && rg.high > 0 && px / rg.high - 1 > 1 && !(r.hold && r.status === 'ok')) return { ...r, card: { ...r.card, hold_no_headline: true }, status: 'hold_no_headline', hold: true };
+  return r;
+}
+
+// Market-vs-peers headline (review proposal). null when the card cannot carry it: unknown or coverage-set peers, n < 3, no multiple row, or not above the high.
+function holdHeadline(d: any, m: Mult | null, nP: number, mk: string | null, nPct: number | null): string | null {
+  const rg = d && d.range && fin(d.range.low) && fin(d.range.high) ? d.range : null;
+  const mp = d && d.multiples && fin(d.multiples.low) && fin(d.multiples.high) ? d.multiples : null;
+  const pbase = mp && fin(mp.base) ? mp.base : mp && fin(mp.median) ? mp.median : null;
+  const qm = String((d.peer_stats && d.peer_stats.quartile_method) || (d.multiples && d.multiples.quartile_method) || '');
+  const qkind = /^min\/median\/max/.test(qm) ? 'mm' : /^(interpolated|strict interpolation)/.test(qm) ? 'q' : '';
+  const psn = d.peer_stats && fin(d.peer_stats.n) ? d.peer_stats.n : 0;
+  const covSet = !!(d.peer_stats && d.peer_stats.set) || /مجموعة التغطية/.test(String((d.multiples && d.multiples.labels) || '') + qm) || /coverage|none/.test(qm);
+  if (!m || !qkind || psn < 3 || covSet || !rg || mk !== 'above' || nPct === null || !(nPct > 100) || !mp || !pbase || !(pbase > 0) || !d.multiples.labels) return null;
+  const mv = nP / m.base, what = m.method === 'pe' ? 'الربح المحوّل لسنة' : 'القيمة الدفترية';
+  const r1 = (x: number) => (+x.toFixed(2)).toString();
+  const q1 = fin(mp.q1) ? mp.q1 : mp.low, q3 = fin(mp.q3) ? mp.q3 : mp.high, md = fin(mp.median) ? mp.median : pbase;
+  const peers = qkind === 'q' ? ': الربع الأول ' + r1(q1) + ' والوسيط ' + r1(md) + ' والربع الأعلى ' + r1(q3) + ' مرة' : ' من ' + r1(mp.low) + ' لـ ' + r1(mp.high) + ' مرة والوسيط ' + r1(md) + ' مرة';
+  return 'السعر ' + f2(nP) + ' (إقفال ' + m.closeDate.slice(8, 10) + '/' + m.closeDate.slice(5, 7) + ' من ' + (m.src || 'TradingView') + ') يعني ' + mv.toFixed(1) + ' مرة ' + what + '، والشركات المقارنة' + peers + '. السعر حوالي ' + (mv / pbase).toFixed(2) + ' مرة الوسيط.';
+}
+
+// ---- draw-time filler for the data engineer's card templates (fairvalue/card_templates.json, schema 1) ----
+// Slots {price:D}, {pe:D}, {pb:D}, {above_pct:D}, {below_pct:D}, optional "c" for thousands commas. price is always printed with at least 2 decimals, from the store close.
+// "Edge" is defined once here (EDGE_PCT, review proposal): the live price is within EDGE_PCT percent of the range limit it sits just outside. The engineer's own text for edge was gap < range width; that is NOT used (HRHO would read "at the floor" 27% below it).
+export const EDGE_PCT = 5;
+const SLOT = /\{(\w+):(\d)(c?)(?::([\w.]+))?\}/g;
+const IFB = /\{\{if:([^}]*)\}\}([\s\S]*?)\{\{\/if\}\}/g;
+let _tpl: Promise<any> | null = null;
+export function loadTemplates(): Promise<any> {
+  if (!_tpl) _tpl = (async () => { try { const r = await fetch('fairvalue/card_templates.json', { cache: 'no-store' }); if (!r.ok) return null; const j = await r.json(); return j && (j.schema === 1 || j.schema === 2) && j.rows ? j : null; } catch { return null; } })();
+  return _tpl;
+}
+// Schema 2 grammar: {price|pe|pb|above_pct|below_pct:D[c]}, {x_vs:D:REF} = close/REF, {pct_vs:D:REF} = |close/REF - 1| x 100, {mcap:D:SHARES_M} = close x shares in millions.
+// REF = low|base|high (card range), eps|bvps (bases) or a number. Conditions {{if:C1,C2}}text{{/if}}: marker=above|below|inside, gt:REF, lt:REF, edge=high|low (abs(close/limit - 1) x 100 <= edge_pct), near:NUM (abs(close/NUM - 1) x 100 <= near_pct), near=high|low|base (abs(close/ref - 1) x 100 <= near_pct and that ref is the nearest of low, base, high). Unknown tokens fail closed (bad_template).
+export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: number = 10, uncovered: boolean = false, edgePct: number = EDGE_PCT): { card: any; status: 'ok' | 'none' | 'hold_no_headline' | 'bad_template'; hold?: boolean; hidden?: number } {
+  if(guarded(d?.code)&&d.code!=='UTOP')return {card:safeLegacy(d),status:'ok'};
+  if (!d || !trow || !trow.templated || !trow.fields || !sr) return { card: d, status: 'none' };
+  if (!['normal', 'short'].includes(sr.status) || !fin(sr.close) || !(sr.close > 0) || typeof sr.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(sr.date)) return { card: d, status: 'none' };
+  const nP = sr.close, rg = d.range && fin(d.range.low) && fin(d.range.high) ? d.range : null;
+  const mk = rg ? (nP > rg.high ? 'above' : nP < rg.low ? 'below' : 'inside') : null;
+  const b = trow.bases || {};
+  const v: Record<string, number | null> = { price: nP, pe: fin(b.eps_base) && b.eps_base > 0 ? nP / b.eps_base : null, pb: fin(b.bvps_base) && b.bvps_base > 0 ? nP / b.bvps_base : null, above_pct: rg && nP > rg.high ? 100 * (nP / rg.high - 1) : null, below_pct: rg && nP < rg.low ? 100 * (1 - nP / rg.low) : null };
+  const ref = (r: string): number => {
+    const x = r === 'low' ? rg && rg.low : r === 'high' ? rg && rg.high : r === 'base' ? rg && d.range.base : r === 'eps' ? b.eps_base : r === 'bvps' ? b.bvps_base : /^\d+(\.\d+)?$/.test(r) ? +r : null;
+    if (typeof x !== 'number' || !fin(x) || !(x > 0)) throw new Error('ref ' + r); return x;
+  };
+  const num = (x: number | null | undefined, k: string, dec: number, c: string) => { if (x === null || x === undefined || !fin(x)) throw new Error('slot ' + k); return x.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: !!c }); };
+  const slot = (k: string, dec: string, c: string, r?: string): string => {
+    if (k === 'price') return num(nP, k, Math.max(+dec, nP >= 1 ? 2 : 3), c);
+    if (k === 'x_vs') return num(nP / ref(r || ''), k, +dec, c);
+    if (k === 'pct_vs') return num(100 * Math.abs(nP / ref(r || '') - 1), k, +dec, c);
+    if (k === 'mcap') return num(nP * ref(r || ''), k, +dec, c);
+    if (k in v) return num(v[k], k, +dec, c);
+    throw new Error('slot ' + k);
+  };
+  const cond = (c: string): boolean => c.split(',').every(tok => {
+    tok = tok.trim(); let m: RegExpExecArray | null;
+    if ((m = /^marker=(above|below|inside)$/.exec(tok))) return mk === m[1];
+    if ((m = /^gt:([\w.]+)$/.exec(tok))) return nP > ref(m[1]);
+    if ((m = /^lt:([\w.]+)$/.exec(tok))) return nP < ref(m[1]);
+    if ((m = /^edge=(high|low)$/.exec(tok))) { if (!rg) return false; return 100 * Math.abs(nP / (m[1] === 'high' ? rg.high : rg.low) - 1) <= edgePct; }
+    if ((m = /^near:(\d+(?:\.\d+)?)$/.exec(tok))) return 100 * Math.abs(nP / +m[1] - 1) <= nearPct; // near a number written in the sentence, no tie guard
+    if ((m = /^near=(high|low|base)$/.exec(tok))) {
+      if (!rg) return false; const r = ref(m[1]); if (100 * Math.abs(nP / r - 1) > nearPct) return false;
+      // tie guard: near a limit only when that limit is the nearest of low, base and high (same for base)
+      const dist = Math.abs(nP - r), others = [rg.low, rg.high, ...(fin(d.range.base) ? [d.range.base] : [])].filter(x => x !== r); return others.every(o => dist < Math.abs(nP - o)); }
+    throw new Error('cond ' + tok);
+  });
+  // schema 1 or a code the engineer lists as uncovered: static direction sentences are hidden when the marker moved since the template
+  const legacy = !('conditioned_sentences' in trow) || uncovered;
+  const mismatch = legacy && !!rg && !!trow.marker_at_template && trow.marker_at_template !== mk;
+  const generic = rg ? 'السعر ' + slot('price', '2', '') + ' ' + (mk === 'above' ? 'فوق' : mk === 'below' ? 'تحت' : 'جوه') + ' النطاق التقريبي (' + f2(rg.low) + ' إلى ' + f2(rg.high) + ').' : '';
+  const dirRe = /\{(above_pct|below_pct):\d\}/;
+  let hidden = 0;
+  const one = (s: string): string => {
+    let x = s.replace(IFB, (_m, c, body) => { const ok = cond(c); if (!ok) hidden++; return ok ? body : ''; });
+    if (mismatch) { const parts = x.split(/(?<=\.)\s+/); const keep = parts.filter(p => !dirRe.test(p)); hidden += parts.length - keep.length; x = keep.join(' '); }
+    x = x.replace(SLOT, (_m, k, dec, c, r) => slot(k, dec, c, r)).replace(/\s{2,}/g, ' ').trim();
+    // a clause that starts with the conjunction "و" and became the first sentence of its line: the "و" goes
+    if (/^\s*\{\{if:/.test(s) && /^و[\u0621-\u064A]/.test(x)) x = x.slice(1);
+    return x;
+  };
+  const F = trow.fields; const card: any = { ...d, price: nP, price_date: sr.date };
+  try {
+    for (const k of ['headline_ar', 'method_ar', 'confidence_ar', 'no_range_reason_ar']) if (typeof F[k] === 'string') card[k] = one(F[k]);
+    if (Array.isArray(F.lines_ar)) {
+      const keepIdx: number[] = []; const out: string[] = [];
+      F.lines_ar.forEach((x: any, i: number) => { if (typeof x !== 'string') { out.push(x); keepIdx.push(i); return; } let y = one(x); if (y && i > 0 && !keepIdx.includes(i - 1) && /^و[\u0621-\u064A]/.test(y)) y = y.slice(1); if (y) { out.push(y); keepIdx.push(i); } });
+      card.lines_ar = out;
+      const pd = d.pending_dividend; if (pd && Number.isInteger(pd.line_index_in_lines_ar)) { const im = trow.index_map && Array.isArray(trow.index_map.lines_ar) ? trow.index_map.lines_ar[pd.line_index_in_lines_ar] : pd.line_index_in_lines_ar; const ni = Number.isInteger(im) ? keepIdx.indexOf(im) : -1; card.pending_dividend = { ...pd, line_index_in_lines_ar: ni }; }
+    }
+  } catch { return { card: d, status: 'bad_template' }; }
+  if ([card.headline_ar, card.method_ar, card.confidence_ar, ...(card.lines_ar || [])].some((s: any) => typeof s === 'string' && /\{\{|\{\w+:\d/.test(s))) return { card: d, status: 'bad_template' };
+  if (rg && typeof F.headline_ar === 'string' && !String(card.headline_ar || '').trim()) card.headline_ar = generic;
+  else if (mismatch && typeof card.headline_ar === 'string' && hidden && !card.headline_ar.includes(generic) && !/\d/.test(card.headline_ar.replace(/\([^)]*\)/g, ''))) card.headline_ar = generic;
+  const nPct = mk === 'above' ? +(100 * (nP / rg!.high - 1)).toFixed(1) : mk === 'below' ? +(100 * (1 - nP / rg!.low)).toFixed(1) : null;
+  if (rg) { card.price_marker = mk; card.above_range_flag = mk === 'above'; card.above_range_pct = mk === 'above' ? nPct : null; if ('below_range_pct' in d) card.below_range_pct = mk === 'below' ? nPct : null; }
+  const m = multipleOf(irow, sr);
+  const hh = holdHeadline(card, m, nP, mk, mk === 'above' && rg ? 100 * (nP / rg.high - 1) : null);
+  if (hh) { card.headline_ar = hh; card.hold_headline = 'market_vs_peers'; return { card, status: 'ok', hold: true, hidden }; }
+  if (rg && nP / rg.high - 1 > 1) { card.hold_no_headline = true; return { card, status: 'hold_no_headline', hold: true, hidden }; }
+  return { card, status: 'ok', hold: false, hidden };
+}
+export async function applyTemplatePb(code: string, d: any): Promise<any> {
+ if(guarded(code)&&code!=='UTOP'){const si=await loadStoreIndex().catch(()=>null);const f=si&&si.rows&&si.rows[code]&&si.rows[code].status==='flagged';return {...safeLegacy({...d,code}),...(f?{hold_flagged:true}:{})};}
+  try {
+    if (!d || typeof d !== 'object') return d;
+    const si0 = await loadStoreIndex(); const sr0 = si0 && si0.rows && si0.rows[code]; if (sr0 && sr0.status === 'flagged') return flaggedCard(d, sr0);
+    if (!piloted(code)) return d;
+    const [tp, inp, si] = await Promise.all([loadTemplates(), loadInputs(), loadStoreIndex()]);
+    const r = fillTemplatePb(d, tp && tp.rows && tp.rows[code], si && si.rows && si.rows[code], inp && inp.rows && inp.rows[code], tp && fin(tp.near_pct) ? tp.near_pct : 10, !!(tp && Array.isArray(tp.uncovered_codes) && tp.uncovered_codes.indexOf(code) >= 0), tp && fin(tp.edge_pct) ? tp.edge_pct : EDGE_PCT);
+    return r.card;
+  } catch { return d; }
+}
+
+// Flagged stock (store status): the close itself is under review, so the decision card is withheld until it is confirmed. Applies to every code, not only the pilot.
+export function flaggedCard(d: any, sr: any): any {
+  if (!d || typeof d !== 'object' || !sr || sr.status !== 'flagged' || !d.range || !fin(d.range.low) || !fin(d.range.high)) return d;
+  return { ...d, hold_flagged: true };
+}
