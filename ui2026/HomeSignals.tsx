@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useProv } from './sigprov';
+import { heldEqualLine } from '../sigwords';
 import { PrelimLink } from './PrelimSparks';
 
 // Home tab "إشارات": live ledger (signals_live_ledger.json) + past-evidence file (signals_tab.json). Nothing is computed here beyond layout.
@@ -101,7 +102,7 @@ export function SignalList() {
   const rows = rowsOf(f);
   const by: Record<string, E[]> = {}; rows.forEach(s => { (by[s.code] = by[s.code] || []).push(s); });
   const hbv: any = f && (f as any).held_back; const hbl: any[] = Array.isArray(hbv) ? hbv : hbv && typeof hbv === 'object' && hbv.date ? [hbv] : hbv && typeof hbv === 'object' ? Object.keys(hbv).map(k => (hbv[k] && typeof hbv[k] === 'object' ? { date: k, ...hbv[k] } : { date: k, n: hbv[k] })) : typeof hbv === 'number' ? [{ n: hbv }] : [];
-  const hbT = hbl.map((e: any) => { const o = e && typeof e === 'object' ? e : { date: e }; const d = dmy(String(o.date || o.session || o.session_date || '')); const n = [o.codes_with_bar, o.held, o.n, o.count].find(ok); const m = [o.codes_previous_session, o.of, o.total, o.m].find(ok); return (d ? 'جلسة ' + d : 'جلسة') + ' محتجزة لحد ما بياناتها تكمل' + (ok(n) && ok(m) ? ' (وصلنا ' + n + (n >= 3 && n <= 10 ? ' أسهم' : ' سهم') + ' من ' + m + ')' : ''); });
+  const hbT = hbl.map((e: any) => { const o = e && typeof e === 'object' ? e : { date: e }; const d = dmy(String(o.date || o.session || o.session_date || '')); const n = [o.codes_with_bar, o.held, o.n, o.count].find(ok); const m = [o.codes_previous_session, o.of, o.total, o.m].find(ok); if (ok(n) && ok(m) && n === m) return heldEqualLine(String(o.date || o.session || o.session_date || '').slice(0, 10)); return (d ? 'جلسة ' + d : 'جلسة') + ' محتجزة لحد ما بياناتها تكمل' + (ok(n) && ok(m) ? ' (وصلنا ' + n + (n >= 3 && n <= 10 ? ' أسهم' : ' سهم') + ' من ' + m + ')' : ''); });
   const c = cnt(f); const tot = c ? Math.max(1, c.worked + c.failed + c.pending) : 1;
   return <div>
     <PrelimLink />
