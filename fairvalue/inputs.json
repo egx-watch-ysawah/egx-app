@@ -6172,76 +6172,76 @@
   },
   "GDWA": {
    "code": "GDWA",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-01",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 2,
    "stored_range": {
-    "low": 2.41,
-    "base": 2.87,
-    "high": 4.98
+    "low": 2.53,
+    "base": 3.13,
+    "high": 5.14
    },
-   "stored_width_pct": 106.6,
+   "stored_width_pct": 103.2,
    "method": "pb",
    "base": 0.7575,
    "base_date": "2026-11-26",
    "base_source": "text:basis",
    "base_snippet": "P/B, BVPS 0.7575 (4,054.5m parent equity / 5,352.8m shares), ",
    "mult": {
-    "low": 3.188,
-    "base": 3.795,
-    "high": 6.576
+    "low": 3.3405,
+    "base": 4.128,
+    "high": 6.7865
    },
-   "mult_source": "مجموعة مرجعية برّه الشركة: 8 شركات خسرانة في البورصة، والربع الأول 3.19 والوسيط 3.8 والربع الأعلى 6.58 مرة",
-   "mult_date": "2026-11-26",
+   "mult_source": "مجموعة مرجعية برّه الشركة: 8 شركات خسرانة في البورصة، والربع الأول 3.34 والوسيط 4.13 والربع الأعلى 6.79 مرة",
+   "mult_date": "2026-12-01",
    "peers": [
     {
      "code": "COSG",
-     "multiple": 1.907,
-     "date": "2026-11-26",
+     "multiple": 1.964,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "SUGR",
-     "multiple": 2.613,
-     "date": "2026-11-26",
+     "multiple": 2.646,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "DAPH",
-     "multiple": 3.38,
-     "date": "2026-11-26",
+     "multiple": 3.81,
+     "date": "2026-12-01",
      "source": "سعر 26 نوفمبر 2026، والقيمة الدفترية 24.0 من قوائم 30 سبتمبر 2026 (جدول الشركات المقارنة؛ فرق 24.0 مقابل 27.59 لسه مفتوح)"
     },
     {
      "code": "FNAR",
-     "multiple": 3.5,
-     "date": "2026-11-26",
+     "multiple": 3.572,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "RKAZ",
-     "multiple": 4.09,
-     "date": "2026-11-26",
+     "multiple": 4.446,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "AIH",
-     "multiple": 5.97,
-     "date": "2026-11-26",
+     "multiple": 6.146,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "MPCO",
-     "multiple": 8.394,
-     "date": "2026-11-26",
+     "multiple": 8.708,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "SIPC",
-     "multiple": 11.008,
-     "date": "2026-11-26",
+     "multiple": 11.265,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     }
    ],
@@ -9722,25 +9722,25 @@
      "code": "MASR",
      "multiple": 4.659,
      "date": "2026-12-01",
-     "source": "مكرر ربحية من مسح 26 نوفمبر 2026 (الـ feed، مش مؤكد بقوائم الشركات)"
+     "source": "مكرر ربحية من إقفال 1 ديسمبر 2026 (الـ feed، مش مؤكد بقوائم الشركات)"
     },
     {
      "code": "OCDI",
      "multiple": 8.187,
      "date": "2026-12-01",
-     "source": "مكرر ربحية من مسح 26 نوفمبر 2026 (الـ feed، مش مؤكد بقوائم الشركات)"
+     "source": "مكرر ربحية من إقفال 1 ديسمبر 2026 (الـ feed، مش مؤكد بقوائم الشركات)"
     },
     {
      "code": "ZMID",
      "multiple": 9.81,
      "date": "2026-12-01",
-     "source": "مكرر ربحية من مسح 26 نوفمبر 2026 (الـ feed، مش مؤكد بقوائم الشركات)"
+     "source": "مكرر ربحية من إقفال 1 ديسمبر 2026 (الـ feed، مش مؤكد بقوائم الشركات)"
     },
     {
      "code": "PRDC",
      "multiple": 10.634,
      "date": "2026-12-01",
-     "source": "مكرر ربحية من مسح 26 نوفمبر 2026 (الـ feed، مش مؤكد بقوائم الشركات)"
+     "source": "مكرر ربحية من إقفال 1 ديسمبر 2026 (الـ feed، مش مؤكد بقوائم الشركات)"
     },
     {
      "code": "OBRI",
