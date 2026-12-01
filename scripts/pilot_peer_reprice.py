@@ -287,6 +287,18 @@ def mapper(P):
             bv, yv = float(m.group(1)), float(m.group(2)); dy = len(m.group(2).split('.')[1]) if '.' in m.group(2) else 0
             if abs(bv * _bm[1] - yv) > max(0.6 * 10 ** -dy, 0.002 * yv): raise No('"%s جنيه" does not reproduce from %s x the old median %s' % (m.group(2), m.group(1), _bm[1]))
             nv = hup(bv * _bn[1], dy); edits.append((m.start(2), m.end(2), nv)); pspans.append((m.start(2), m.end(2))); rep.append((field, m.group(2), nv, 'median x base'))
+        # a peer written by a short Arabic name before its multiple ("موبكو 2.23، ..."): the name must sit inside exactly one peer's full name, and the printed number must be that peer's OLD multiple at the printed decimals; it becomes the peer's new multiple.
+        _pfull = {x['code']: str(x.get('name') or '') for x in P['app']}
+        for m in list(re.finditer(r'(?:^|[،:؛(]|\s)([\u0621-\u064a][\u0621-\u064a \-]{2,40}?)\s+(\d+\.\d+)(?![\d.])(?!\s*(?:مليون|مليار|ألف|جنيه))', src)):
+            if inpeer_chk(m.start(2), pspans): continue
+            nm_ = m.group(1).strip(); nm_ = nm_.split('،')[-1].strip(); t_ = m.group(2); dt_ = len(t_.split('.')[1])
+            if len(nm_) < 4: continue
+            own_ = [c_ for c_, fn_ in _pfull.items() if c_ in oldp and nm_ in fn_]
+            if len(own_) != 1: continue
+            c_ = own_[0]
+            if round(oldp[c_][0], dt_) != float(t_): continue
+            nvv = oldp[c_][1]; nv = '%.*f' % (dt_, nvv)
+            edits.append((m.start(2), m.end(2), nv)); pspans.append((m.start(2), m.end(2))); rep.append((field, t_, nv, 'peer by name ' + c_))
         def inpeer(st): return any(a <= st < b for a, b in pspans)
         for m in NUMR.finditer(src):
             if inpeer(m.start()): continue
@@ -363,6 +375,9 @@ def apply_text(P, conv, tR, tpl_on=True):
 
 def resort(P, text_before, text_after):
     return True
+
+
+def inpeer_chk(st, spans): return any(a <= st < b for a, b in spans)
 
 
 def run(root, dry=False, survey=False):
