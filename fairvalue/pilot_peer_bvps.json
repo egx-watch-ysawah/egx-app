@@ -1847,6 +1847,124 @@
     "source": "store close 1.62 on 2026-11-26 / printed multiple 4.77 (error up to +-0.10%)",
     "base_date": "2026-11-26"
    }
+  },
+  "GIHD": {
+   "MASR": {
+    "eps": 1.4379528985507244,
+    "source": "store close 6.35 on 2026-11-26 / printed multiple 4.416 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "OCDI": {
+    "eps": 3.1146891909726806,
+    "source": "store close 23.6 on 2026-11-26 / printed multiple 7.577 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "ZMID": {
+    "eps": 0.6891254252167234,
+    "source": "store close 6.28 on 2026-11-26 / printed multiple 9.113 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "PRDC": {
+    "eps": 0.6385180585739418,
+    "source": "store close 6.17 on 2026-11-26 / printed multiple 9.663 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "OBRI": {
+    "eps": 2.055389366013703,
+    "source": "store close 21.3 on 2026-11-26 / printed multiple 10.363 (error up to +-0.00%)",
+    "base_date": "2026-11-26"
+   },
+   "UTOP": {
+    "eps": 3.857391555555555,
+    "source": "inputs.json UTOP base (derived:8,679,131 x 4/3 / 3,000,000 = 3.857392)",
+    "base_date": "2026-11-26"
+   }
+  },
+  "MAAL": {
+   "MASR": {
+    "eps": 1.4379528985507244,
+    "source": "store close 6.35 on 2026-11-26 / printed multiple 4.416 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "OCDI": {
+    "eps": 3.1146891909726806,
+    "source": "store close 23.6 on 2026-11-26 / printed multiple 7.577 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "ZMID": {
+    "eps": 0.6891254252167234,
+    "source": "store close 6.28 on 2026-11-26 / printed multiple 9.113 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "PRDC": {
+    "eps": 0.6385180585739418,
+    "source": "store close 6.17 on 2026-11-26 / printed multiple 9.663 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "OBRI": {
+    "eps": 2.055389366013703,
+    "source": "store close 21.3 on 2026-11-26 / printed multiple 10.363 (error up to +-0.00%)",
+    "base_date": "2026-11-26"
+   },
+   "UTOP": {
+    "eps": 3.857391555555555,
+    "source": "inputs.json UTOP base (derived:8,679,131 x 4/3 / 3,000,000 = 3.857392)",
+    "base_date": "2026-11-26"
+   }
+  },
+  "MMAT": {
+   "ELWA": {
+    "bvps": 1.7076923076923078,
+    "source": "store close 1.11 on 2026-11-26 / printed multiple 0.65 (error up to +-0.77%)",
+    "base_date": "2026-11-26"
+   },
+   "PHTV": {
+    "bvps": 120.43795620437955,
+    "source": "store close 330.0 on 2026-11-26 / printed multiple 2.74 (error up to +-0.18%)",
+    "base_date": "2026-11-26"
+   },
+   "MHOT": {
+    "bvps": 4.346,
+    "source": "inputs.json MHOT base (text:basis)",
+    "base_date": "2026-11-26"
+   },
+   "SDTI": {
+    "bvps": 9.631156930126002,
+    "source": "store close 84.08 on 2026-11-26 / printed multiple 8.73 (error up to +-0.06%)",
+    "base_date": "2026-11-26"
+   }
+  },
+  "NHPS": {
+   "MASR": {
+    "eps": 1.4379528985507244,
+    "source": "store close 6.35 on 2026-11-26 / printed multiple 4.416 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "OCDI": {
+    "eps": 3.1146891909726806,
+    "source": "store close 23.6 on 2026-11-26 / printed multiple 7.577 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "ZMID": {
+    "eps": 0.6891254252167234,
+    "source": "store close 6.28 on 2026-11-26 / printed multiple 9.113 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "PRDC": {
+    "eps": 0.6385180585739418,
+    "source": "store close 6.17 on 2026-11-26 / printed multiple 9.663 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "OBRI": {
+    "eps": 2.055389366013703,
+    "source": "store close 21.3 on 2026-11-26 / printed multiple 10.363 (error up to +-0.00%)",
+    "base_date": "2026-11-26"
+   },
+   "UTOP": {
+    "eps": 3.857391555555555,
+    "source": "inputs.json UTOP base (derived:8,679,131 x 4/3 / 3,000,000 = 3.857392)",
+    "base_date": "2026-11-26"
+   }
   }
  }
 }
