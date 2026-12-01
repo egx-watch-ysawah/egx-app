@@ -88,7 +88,7 @@ G={
  'SDTI':('Hotels/Resorts/Cruise lines',lambda r:r['industry']=='Hotels/Resorts/Cruise lines'),
  'SIPC':('Pharmaceuticals: Major',lambda r:r['industry']=='Pharmaceuticals: Major'),
  'ZMID':('Real Estate Development',lambda r:r['industry']=='Real Estate Development'),
- # D1 batch added 28 Nov: unavailable-study stocks that have flow data (19 of the 20; VLMR left out, removed from the app 28 Nov after the user picked VLMRA, the EGP line). Group choices are by feed label only; reasons are in NOTES below.
+ # D1 batch added 28 Nov: unavailable-study stocks that have flow data (19 of the 20; VLMR left out, removed from the app 28 Nov, because VLMRA is the EGP line the app carries). Group choices are by feed label only; reasons are in NOTES below.
  'AIH':('Financial Conglomerates',lambda r:r['industry']=='Financial Conglomerates'),
  'AMIA':('Finance/Rental/Leasing',lambda r:r['industry']=='Finance/Rental/Leasing'),
  'ASPI':('Investment Banks/Brokers',lambda r:r['industry']=='Investment Banks/Brokers'),
@@ -176,7 +176,7 @@ G={
  'FCMD':('Not in the feed',lambda r:False),
  'HALN':('Not in the feed',lambda r:False),
  'SIDC':('Not in the feed',lambda r:False),
- # D2 batch added 28 Nov: unavailable-study stocks with a full comparison (own figure and enough peers). FAIT included per the user's line pick; FAITA (the USD line of the same bank) stays out and remains a peer-excluded duplicate. Group choices are by feed label only; reasons are in NOTES below.
+ # D2 batch added 28 Nov: unavailable-study stocks with a full comparison (own figure and enough peers). FAIT is the line the app carries; FAITA (the USD line of the same bank) stays out and remains a peer-excluded duplicate. Group choices are by feed label only; reasons are in NOTES below.
  'AFDI':('Investment Banks/Brokers',lambda r:r['industry']=='Investment Banks/Brokers'),
  'ARAB':('Real Estate Development',lambda r:r['industry']=='Real Estate Development'),
  'CANA':('Regional Banks',lambda r:r['industry']=='Regional Banks'),
@@ -235,7 +235,6 @@ NOTES={ # structural explanations only (design choices that do not depend on tod
  'ARCC':'Group is the feed industry (Construction Materials, cement and related), the same group as MCQE, and is not widened.',
  'AMOC':'Group is the feed industry (Oil Refining/Marketing). It is the only stock in that industry in the feed; the other energy names are drilling, oilfield services and gas distribution, different businesses, so the group is not widened.',
  'UEGC':'Group is the feed industry, the same group as ORAS, and is not widened to a broader sector.',
- 'MEPA':'Manual group: the card\'s reference pair (MEGM and UNIP), not the feed\'s Containers/Packaging group, which mixes general packaging with paper and is dominated by DTPP at 17 times book. The pair\'s multiples are the card\'s own (scan session 2026-11-26), so the tab and the card agree; the tab does not follow their daily ratio while the card stays frozen there.',
  'ETRS':'Group is the feed industry (Other Transportation, transport and logistics). It is not widened: the rest of the Transportation sector is marine shipping, a different business.',
  'AMER':'Group is the feed industry, the same group used for ORHD, MASR, BONY, TMGH, PHDC and ELKA. P/B is read against asset-heavy peers.',
  'MCRO':'Group is the feed industry, the same group as RMDA, and is not widened to the whole Health Technology sector.',
@@ -397,11 +396,13 @@ MANUAL={
  'CCRS':('Real Estate Development (11 developers)',['HELI','OBRI','EHDR','ORHD','OCDI','ELSH','TMGH','AMER','PHDC','EMFD','ELKA']),
  'AMIA':('Investment holdings (manual group)',['NARE','ASPI','VLMRA','BTFH','ODIN','AIH']),
  'CIEB':('Bank P/B table (manual group)',['FAIT','EXPA','SAUD','CANA','ADIB','COMI','HDBK']),
- # RUBX and MEPA (1 Dec 2026): each card values the stock against a reference pair, not the feed's own group, so the tab
- # shows the same pair the card uses, at the card's own multiples. RUBX: MEGM and MEPA (the feed's Home Furnishings group
- # holds one other name, ORWE). MEPA: MEGM and UNIP (DTPP is above 15x and EPPK is suspended; both are out of the card).
- 'RUBX':('Packaging (card reference pair)',['MEGM','MEPA']),
- 'MEPA':('Packaging (card reference pair)',['MEGM','UNIP']),
+ # Packaging (1 Dec 2026): one group of four cards, UNIP, MEPA, DTPP and RUBX, so every one of them reads the same names
+ # at the same multiples. The set is MEGM, MEPA, UNIP and DTPP and each card excludes itself. RUBX's own book value per
+ # share is undated, so RUBX is never a peer inside another card. EPPK is out of every set: suspended 10 Sep 2026.
+ 'UNIP':('Packaging (4-name group)',['MEGM','MEPA','DTPP']),
+ 'MEPA':('Packaging (4-name group)',['MEGM','UNIP','DTPP']),
+ 'DTPP':('Packaging (4-name group)',['MEGM','UNIP','MEPA']),
+ 'RUBX':('Packaging (4-name group)',['MEGM','MEPA','DTPP']),
 }
 # Peer P/B used instead of the feed ratio so the tab matches the card: the bank table's published figures, each
 # developer's own 30 Sep 2026 book value (close / book value from studies_rest/studies_rest/pages), and VLMRA's
@@ -436,6 +437,34 @@ REVIEWED_BVPS={'CNFN':3.68}  # CNFN has no studies_rest page; BVPS from its revi
 # filed statements, so the study figures win. Ratios are computed at the peer's own session close, same as the own-figure fallback.
 # REMINDER: these BVPS/EPS are hard-coded until the 12M2026 statements land and the study is updated; keep scripts/fundamentals.py
 # STUDY_DERIVED in sync.
+PACKING={'UNIP','MEPA','DTPP','RUBX'}
+# Packaging (1 Dec 2026): the peer multiples and the card's own multiple are read from the cards themselves, so the tab cannot
+# drift from them. PACK_PB is what the cards print for each peer; PACK_OWN is the card's own price over its own book value per
+# share. DTPP's book value per share 13.48 is the figure its packaging line prints (its own card is a P/E card and carries no
+# book value field).
+def _pack_from_cards():
+    pb, own, bv_fallback = {}, {}, {'DTPP': 13.48}
+    _RR = json.load(open('fairvalue/ranges.json', encoding='utf8'))['rows']
+    for _c in sorted(PACKING):
+        _p = Path('studies_rest/studies_rest/pb/%s.json' % _c)
+        if not _p.exists(): continue
+        _d = json.load(open(_p, encoding='utf8'))
+        for _pr in _d.get('peers') or []:
+            if _pr.get('code') and _pr.get('pb') and _pr.get('applied', True) is not False:
+                pb[_pr['code']] = round(float(_pr['pb']), 4)
+        _r = (_RR.get(_c) or {})
+        _bv = _r.get('base') if _r.get('method') == 'pb' else (_d.get('bvps') or _d.get('own_bvps') or bv_fallback.get(_c))
+        _px = _r.get('price') if _r.get('price') is not None else _d.get('price')
+        if _bv and _px: own[_c] = round(float(_px) / float(_bv), 2)
+    return pb, own
+PACK_PB, PACK_OWN = _pack_from_cards()
+def _pack_norange():
+    out = set()
+    for _c in sorted(PACKING):
+        _p = Path('studies_rest/studies_rest/pb/%s.json' % _c)
+        if _p.exists() and json.load(open(_p, encoding='utf8')).get('status') == 'no_range': out.add(_c)
+    return out
+PACK_NORANGE = _pack_norange()  # a packaging card with no range: the tab shows no comparison for it, so the two agree
 STUDY_PEER={'VLMRA':{'bvps':21.94,'eps':4.00}}
 def reviewed_bvps(c):
     # Book value per share from the stock's reviewed study page (9M 2026 statements, as of 30 Sep 2026). Only positive values count.
@@ -449,13 +478,12 @@ def reviewed_bvps(c):
         return REVIEWED_BVPS.get(c)
 BANK_INDUSTRIES={'Regional Banks','Major Banks'}
 # Second share line of the same company (identical market cap in the feed). Excluded as a peer so one company is not counted twice.
-# VLMR is Valmore's USD line, removed from the app 28 Nov (user picked VLMRA, the EGP line), so Valmore is counted once, as VLMRA. FAITA is FAIT's USD line.
+# VLMR is Valmore's USD line, removed from the app 28 Nov (VLMRA is the EGP line the app carries), so Valmore is counted once, as VLMRA. FAITA is FAIT's USD line.
 DUP={'VLMR','FAITA'}
-# Not a peer anywhere: EPPK is out of every peer set, MEPA's included (reviewer ruling on the 1 Dec D3 round).
+# Not a peer anywhere: EPPK is out of every peer set, MEPA's included (EPPK is suspended).
 # Removed from the app 1 Dec 2026 (no trading, or removed earlier that day); they stay in the feed, so they must never be admitted as a peer.
 NO_PEER={'EPPK','ACFR','BIDI','DEIN','EGOTH','GPPL','GTEX','ICLE','MISR','MITR','MMHC','NBCC','NDRL','NFCI','NMIN','POCO','RTVC','SAIB','SEIGA','SIEG','SPHT'}
-# USD-priced lines (price in USD, not EGP). Approved by the user 28 Nov 13:52 (WhatsApp, USD handling: kept out of EGP totals and peer medians),
-# so they are excluded as peers everywhere. Their own entries stay; only their peer membership is removed.
+# USD-priced lines (price in USD, not EGP). Kept out of EGP totals and peer medians, so they are excluded as peers everywhere. Their own entries stay; only their peer membership is removed.
 USD={'MOIL','NAHO','GTEX','EGBE','ELAB','ENPI','TRTO','EGSA','CFGH','PMSC','SAIB','SPHT','NDRL','GPPL'}
 # Stocks the feed does not carry at all (no price, no industry, no figures). They get an empty entry, not a job failure.
 NOFEED={'AIHC','EEPM','EGS220N1C016','EGS73M81C012','FCMD','HALN','SIDC'}
@@ -495,7 +523,7 @@ def par_like(r):
     return bool(r) and r.get('volume')==0 and isinstance(r.get('close'),(int,float)) and r['close'] in PAR and r.get('open')==r.get('high')==r.get('low')==r['close']
 def placeholder(c,r):
     return par_like(r) and STATUS is not None and STATUS.get(c) in NEVER_TRADED
-MIN_N={'RUBX':2,'MEPA':2}  # the cards' reference pairs are two names each: median and range are shown at n=2
+MIN_N={}  # no per-stock override: every group now runs at n>=3
 MED_DP={'RUBX':4}  # RUBX's card prints its two multiples and the median at 4 decimals; every other code keeps 2
 def med(vals):
     return round(st.median(vals),2) if vals else None
@@ -534,7 +562,7 @@ for c,(label,f) in GROUPS.items():
         peers=[(k,r) for k,r in rows.items() if k!=c and k not in DUP and k not in USD and k not in NO_PEER and f(r) and not placeholder(k,r)]
     rd=lambda v:round(v,2) if v else None
     ph=bool(me) and placeholder(c,me)
-    res={'group':label,'feed_industry':me['industry'] if me else None,'price_session':None if ph else (sess(me) if me else None),'price':None if ph else (me['close'] if me else None),'pb':rd(pos(me['price_book_fq'])) if me else None,'pe':rd(pos(me['price_earnings_ttm'])) if me else None}
+    res={'group':label,'feed_industry':me['industry'] if me else None,'price_session':None if ph else (sess(me) if me else None),'price':None if ph else (me['close'] if me else None),'pb':(PACK_OWN[c] if c in PACK_OWN else (rd(pos(me['price_book_fq'])) if me else None)),'pe':rd(pos(me['price_earnings_ttm'])) if me else None}
     # Own-figure fallback when the feed's ratio fields are null: compute from feed components (same source, same session), then from the reviewed study's book value per share.
     if me and res['pb'] is None:
         bv=pos(me.get('book_value_per_share_fq'))
@@ -548,6 +576,7 @@ for c,(label,f) in GROUPS.items():
     for key,fld in (('pb','price_book_fq'),('pe','price_earnings_ttm')):
         def pval(kr,key=key,fld=fld):
             k,r=kr;o=STUDY_PEER.get(k)
+            if key=='pb' and c in PACKING and k in PACK_PB: return PACK_PB[k]
             if key=='pb' and k in PEER_PB.get(c,{}): return PEER_PB[c][k]
             if o and r['close']:
                 base=o['bvps'] if key=='pb' else o['eps']
@@ -560,12 +589,20 @@ for c,(label,f) in GROUPS.items():
         if res[key] is not None and n>=minn: res['vs_'+key]='cheaper' if res[key]<res['median_'+key] else 'dearer' if res[key]>res['median_'+key] else 'same'
         else: res['vs_'+key]=None
         res['range_'+key]=[v[0],v[-1]] if n else None
+        if key=='pb':
+            # the tab shows the smallest and largest peer multiple, not the card's quartile band: say so, so the two are not read as the same thing
+            res['range_pb_kind']='min_max'
+            res['range_pb_label_ar']='أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)'
         wide=n>=3 and (v[-1]>5*med(v) or v[0]<0.2*med(v))
         res['comparable_'+key]=res['vs_'+key] is not None   # medians/ranges may be stored for context but are a comparison only when this is true
         res['range_'+key+'_show']=n>=minn and not wide       # hide ranges under the code's minimum count or with extreme values
         res['reason_'+key]=None if res['comparable_'+key] else ('no_own_figure' if res[key] is None else 'no_peers')
     if ph: res['price_note']='the feed shows the par value (%s), not a market price'%me['close']
     ql=lambda n,minn=MIN_N.get(c,3):'none' if n<minn else 'weak' if n<5 else 'ok'
+    if c in PACK_NORANGE:
+        res['pb']=None; res['comparable_pb']=False; res['vs_pb']=None; res['median_pb']=None; res['range_pb']=None; res['range_pb_show']=False
+        res['reason_pb']='card_has_no_range'
+        res['no_range_note_ar']='الكارت بتاع الشركة دي مفيش فيه نطاق، فالتاب مش بيعرض مقارنة ليها'
     res['quality_pb']=ql(res['n_pb']);res['quality_pe']=ql(res['n_pe'])
     # overall quality = the best metric that has an own figure (a valid comparison on one metric is not hidden by the other)
     n=max([res[k] for k in('n_pb','n_pe') if res['pb' if k=='n_pb' else 'pe'] is not None] or [0])
@@ -574,6 +611,15 @@ for c,(label,f) in GROUPS.items():
     res['pe_secondary']=(me['industry'] if me else None) in BANK_INDUSTRIES   # banks: P/B first, vs_pe must not be read alone
     res['note']=make_note(c,res)
     out['stocks'][c]=res
+# the card prints its own price and date; the row above is the live scan session, so state both
+for _c in ('UNIP', 'MEPA', 'DTPP', 'RUBX'):
+    _row = out.get('stocks', {}).get(_c)
+    _p = Path('studies_rest/studies_rest/pb/%s.json' % _c)
+    if _row is not None and _p.exists():
+        _d = json.loads(_p.read_text(encoding='utf8'))
+        _row['card_price_note'] = ('card price %s on %s; this row is the live scan session %s'
+                                   % (_d.get('price'), _d.get('price_date'), _row.get('price_session')))
+
 try: old=json.loads(OUT.read_text())
 except Exception: old=None
 core=lambda d:{k:v for k,v in d.items() if k not in('generated_utc','status','stale_checked_utc','stale_reason','checked_utc','expected_session','up_to_date')}
