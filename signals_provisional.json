@@ -1,15 +1,15 @@
 {
  "preliminary": true,
  "build": {
-  "built_at_cairo": "2026-12-01T10:38:09+02:00",
+  "built_at_cairo": "2026-12-01T13:55:31+02:00",
   "as_of_close": "2026-11-26",
   "signals_date": "2026-11-30",
   "basis": "tv_close",
   "official_missing": [],
   "flow": {
    "status": "fresh",
-   "last_data_date": "2026-11-26",
-   "source": "Starta (institutional flow rules)",
+   "last_data_date": "2026-11-30",
+   "source": "Starta history + stored TradingView closes (volume not final), institutional flow rules",
    "label_ar": null
   },
   "tv_close": {
@@ -62,7 +62,14 @@
    "date": "2026-11-30",
    "codes_with_bar": 6,
    "codes_previous_session": 6,
-   "label_ar": "جلسة جزئية 6 من 6، مستنية باقي الأسهم"
+   "label_ar": "الإقفال الرسمي لـ30 نوفمبر 2026 وصل لـ 6 أسهم بس. باقي الأسهم (81) بتتحسب على إقفال TradingView لحد ما الإقفال الرسمي يوصل",
+   "official_codes_with_bar": 6,
+   "tradingview_codes_with_bar": 81,
+   "tradingview_chain": [
+    "2026-11-29",
+    "2026-11-30"
+   ],
+   "waits_for": "the official bar of 2026-11-30 for the other stocks"
   },
   "prelim_built_at_cairo": null
  },
