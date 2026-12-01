@@ -105,7 +105,7 @@ t('U7 egx30_level carries the times note and scanner_update_time (14:30 Cairo)',
 import subprocess, os
 _nm = os.path.exists('node_modules') or os.path.exists('/tmp/w/node_modules')
 if _nm:
-    _r = subprocess.run(['node', '-e', "const e=require('esbuild');for(const f of ['ui2026/HomeSignals.tsx','appbar.tsx','refresh.tsx'])e.transformSync(require('fs').readFileSync(f,'utf8'),{loader:'tsx'})"], capture_output=True, text=True, env=dict(os.environ, NODE_PATH='/tmp/w/node_modules'))
+    _r = subprocess.run(['node', '-e', "const e=require('esbuild');for(const f of ['ui2026/HomeSignals.tsx','appbar.tsx','refresh.tsx','homeboard.tsx'])e.transformSync(require('fs').readFileSync(f,'utf8'),{loader:'tsx'})"], capture_output=True, text=True, env=dict(os.environ, NODE_PATH='/tmp/w/node_modules'))
     t('U8 HomeSignals.tsx and appbar.tsx compile (esbuild transform)', _r.returncode == 0, _r.stderr[:300])
     _src = open('ui2026/HomeSignals.tsx', encoding='utf8').read()
     t('U8b badge count (useSignalStocks) skips flagged fires', 'useSignalStocks = () => { const f = useLedger(); return new Set(rowsOf(f).filter(s => s.price_unconfirmed !== true)' in _src)
@@ -114,7 +114,11 @@ else:
 
 # U9 closed-market source line and spark count sentence (source checks; no browser render)
 _rf = open('refresh.tsx', encoding='utf8').read(); _hs = open('ui2026/HomeSignals.tsx', encoding='utf8').read()
-t('U9 refresh srcLine: no "newer snapshot to come" line when the market is closed and a close date or TradingView close is known', "sourceState.tv === 'stale' ? (!inSessionNow() && (tvc || closeDate) ? ''" in _rf)
+t('U9 refresh srcLine: no "newer snapshot to come" line when the market is closed and a close date or TradingView close is known', "sourceState.tv === 'stale' ? (!inSessionNow() && (tvc || closeDate || !afterCloseCairo(fileAt)) ? ''" in _rf)
 t('U9b spark count sentence uses the unflagged rows (same rule as the counters)', "Object.keys(byc).length" in _hs and "crows.length" in _hs and "rows.filter(r => r.price_unconfirmed !== true)" in _hs)
+
+# U10 portfolio page: closed-market base sentence names both dates; stale line silent unless the file is after the close
+_hb = open('homeboard.tsx', encoding='utf8').read()
+t('U10 portfolio sentence says change of today date compared with the base close date', "!inSessionNow() && dataIsToday() && lastBarAr() && refDateAr()) ? <>النسبة = تغيّر {lastBarAr()} مقارنة بإقفال {refDateAr()}" in _hb)
 
 print('FAILED %d' % bad if bad else 'ALL PASS'); sys.exit(1 if bad else 0)
