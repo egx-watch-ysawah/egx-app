@@ -96,9 +96,9 @@ export function useTvStock(s: any, code: string) {
   const s2 = React.useMemo(() => withTv(s, tv, code), [s, tv, code]);
   return { s: s2, tv: s2 && s2.tv ? (tv as TvRow) : null, row: tv, diff: pickDiff(f, code, last), gap: f && f.gap && last && f.gap.date > last ? f.gap : null };
 }
-// The one close line, same wording everywhere: "إقفال dd/mm: X · من TradingView".
+// The one close line, same wording everywhere: "آخر إقفال dd/mm: X من TradingView، متأخر وحجمه مش نهائي".
 export function TvLine({ tv }: { tv: TvRow; compact?: boolean }) {
-  return <small data-tv-close="1" dir="rtl" style={{ display: 'block', color: '#b4bac4', fontSize: 12, lineHeight: 1.6 }}>إقفال {dmAr(tv.session_date)}: <bdi dir="ltr">{pxTv(tv.close)}</bdi> · من TradingView</small>;
+  return <small data-tv-close="1" dir="rtl" style={{ display: 'block', color: '#b4bac4', fontSize: 12, lineHeight: 1.6 }}>آخر إقفال {dmAr(tv.session_date)}: <bdi dir="ltr">{pxTv(tv.close)}</bdi> من TradingView، متأخر وحجمه مش نهائي</small>;
 }
 // Coverage of a list: how many of its priced rows have a usable TradingView close row (same pickTv rule as the stock page). One name for one price.
 export function tvCov(f: TvFile | null, rows: any[]): { n: number; total: number; date: string } {
