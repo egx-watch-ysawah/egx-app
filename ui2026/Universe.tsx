@@ -25,6 +25,8 @@ export const buildUni = (j: any): Uni => {
   return { ok, total: sum, n30: s30.size, n70: s70.size, nO: sO.size, asOf: typeof j.as_of === 'string' ? j.as_of : '', s30, s70, sO, canon, hidden };
 };
 export const getUni = (): Promise<Uni> => P || (P = fetch('universe.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(buildUni));
+// A code is listed only when universe.json has it (after alias and removal rules). Used by the stock route: anything else shows the one not-found page.
+export const notListed = (u: Uni | undefined, code: string): boolean => !!u && (isRemoved(code) || !(u.s30.has(u.canon(code)) || u.s70.has(u.canon(code)) || u.sO.has(u.canon(code))));
 // undefined while loading, null when missing or malformed, otherwise the checked universe (u.ok false = counts do not add up, show no number).
 export function useUni(): Uni | undefined {
   const [u, setU] = useState<Uni | undefined>(undefined);
