@@ -96,7 +96,7 @@ function TvPriceBlock({ tv, base }: { tv: TvRow; base?: { date: string; close: n
       <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
       {ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
-    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>إقفال {d(tv.session_date)} · من TradingView{ch !== null && base ? <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{d(base.date)}</span></> : ' · مفيش إقفال سابق نحسب منه التغيير'}</p>
+    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>آخر إقفال {d(tv.session_date)} من TradingView، متأخر وحجمه مش نهائي{ch !== null && base ? <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{d(base.date)}</span></> : ' · مفيش إقفال سابق نحسب منه التغيير'}</p>
   </section>;
 }
 function LivePriceBlock({ k, official, prev, bsrc }: { bsrc?: string; k: string; official?: { date: string; close: number }; prev?: { date: string; close: number } | null }) {
