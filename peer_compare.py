@@ -6,6 +6,9 @@ If the feed fails or returns too few rows, the old data is kept, marked status=s
 Unchanged data keeps its old generated_utc; checked_utc says when it was last checked."""
 import json,sys,datetime,statistics as st,urllib.request
 from pathlib import Path
+SCAN_FILE=None
+if '--scan-file' in sys.argv:
+    i=sys.argv.index('--scan-file'); SCAN_FILE=Path(sys.argv[i+1]); del sys.argv[i:i+2]
 OUT=Path(sys.argv[1] if len(sys.argv)>1 else 'peer_compare.json')
 COLS=['name','close','sector','industry','price_earnings_ttm','price_book_fq','time','earnings_per_share_basic_ttm','book_value_per_share_fq','volume','open','high','low']
 # stock -> (label, filter on feed row). Group definitions are fixed here, so a change is a visible code change.
@@ -49,7 +52,6 @@ G={
  'ARCC':('Construction Materials',lambda r:r['industry']=='Construction Materials'),
  'AMOC':('Oil Refining/Marketing',lambda r:r['industry']=='Oil Refining/Marketing'),
  'UEGC':('Engineering & Construction',lambda r:r['industry']=='Engineering & Construction'),
- 'MEPA':('Containers/Packaging',lambda r:r['industry']=='Containers/Packaging'),
  'ETRS':('Other Transportation',lambda r:r['industry']=='Other Transportation'),
  'AMER':('Real Estate Development',lambda r:r['industry']=='Real Estate Development'),
  'MCRO':('Pharmaceuticals: Major',lambda r:r['industry']=='Pharmaceuticals: Major'),
@@ -132,7 +134,6 @@ G={
  'MOIL':('Oilfield Services/Equipment',lambda r:r['industry']=='Oilfield Services/Equipment'),
  'MOIN':('Multi-Line Insurance',lambda r:r['industry']=='Multi-Line Insurance'),
  'NDRL':('Contract Drilling',lambda r:r['industry']=='Contract Drilling'),
- 'RUBX':('Home Furnishings',lambda r:r['industry']=='Home Furnishings'),
  'SPIN':('Textiles',lambda r:r['industry']=='Textiles'),
  'SPMD':('Medical/Nursing Services',lambda r:r['industry']=='Medical/Nursing Services'),
  'TALM':('Other Consumer Services',lambda r:r['industry']=='Other Consumer Services'),
@@ -253,7 +254,7 @@ NOTES={ # structural explanations only (design choices that do not depend on tod
  'ARCC':'Group is the feed industry (Construction Materials, cement and related), the same group as MCQE, and is not widened.',
  'AMOC':'Group is the feed industry (Oil Refining/Marketing). It is the only stock in that industry in the feed; the other energy names are drilling, oilfield services and gas distribution, different businesses, so the group is not widened.',
  'UEGC':'Group is the feed industry, the same group as ORAS, and is not widened to a broader sector.',
- 'MEPA':'Group is the feed industry, the same group as UNIP. It is not widened to the wider Process Industries sector, which mixes chemicals, paper and other unlike businesses.',
+ 'MEPA':'Manual group: the card\'s reference pair (MEGM and UNIP), not the feed\'s Containers/Packaging group, which mixes general packaging with paper and is dominated by DTPP at 17 times book. The pair\'s multiples are the card\'s own (scan session 2026-11-26), so the tab and the card agree; the tab does not follow their daily ratio while the card stays frozen there.',
  'ETRS':'Group is the feed industry (Other Transportation, transport and logistics). It is not widened: the rest of the Transportation sector is marine shipping, a different business.',
  'AMER':'Group is the feed industry, the same group used for ORHD, MASR, BONY, TMGH, PHDC and ELKA. P/B is read against asset-heavy peers.',
  'MCRO':'Group is the feed industry, the same group as RMDA, and is not widened to the whole Health Technology sector.',
@@ -336,7 +337,7 @@ NOTES={ # structural explanations only (design choices that do not depend on tod
  'MOIL':'Group is the feed industry (Oilfield Services/Equipment). It is not widened: the other energy names are refining, drilling and gas distribution, different businesses.',
  'MOIN':'Group is the feed industry (Multi-Line Insurance). It is not combined with the other insurance labels (property/casualty, life): even together the insurance group is too small for a comparison.',
  'NDRL':'Group is the feed industry (Contract Drilling). It is not widened to oilfield services or refining, different businesses.',
- 'RUBX':'Group is the feed industry (Home Furnishings), the same group as ORWE. It is not widened: the wider Consumer Durables sector is mostly real-estate developers, a different business.',
+ 'RUBX':'Manual group: the card\'s reference pair (MEGM and MEPA), not the feed\'s Home Furnishings group, which holds one other name (ORWE). The pair\'s multiples are the card\'s own (scan session 2026-11-26), so the tab and the card agree; the tab does not follow their daily ratio while the card stays frozen there.',
  'SPIN':'Group is the feed industry (Textiles). It is not widened to the wider Process Industries sector, which mixes chemicals, paper and metals, different businesses.',
  'SPMD':'Group is the feed industry (Medical/Nursing Services). It is not widened to hospital operators or the wider Health Services sector, a different business mix.',
  'TALM':'Group is the feed industry (Other Consumer Services). It is not widened to the wider Consumer Services sector, which mixes hotels, movies and other services.',
@@ -434,11 +435,18 @@ MANUAL={
  'CCRS':('Real Estate Development (11 developers)',['HELI','OBRI','EHDR','ORHD','OCDI','ELSH','TMGH','AMER','PHDC','EMFD','ELKA']),
  'AMIA':('Investment holdings (manual group)',['NARE','ASPI','VLMRA','BTFH','ODIN','AIH']),
  'CIEB':('Bank P/B table (manual group)',['FAIT','EXPA','SAUD','CANA','ADIB','COMI','HDBK']),
+ # RUBX and MEPA (1 Dec 2026): each card values the stock against a reference pair, not the feed's own group, so the tab
+ # shows the same pair the card uses, at the card's own multiples. RUBX: MEGM and MEPA (the feed's Home Furnishings group
+ # holds one other name, ORWE). MEPA: MEGM and UNIP (DTPP is above 15x and EPPK is suspended; both are out of the card).
+ 'RUBX':('Packaging (card reference pair)',['MEGM','MEPA']),
+ 'MEPA':('Packaging (card reference pair)',['MEGM','UNIP']),
 }
 # Peer P/B used instead of the feed ratio so the tab matches the card: the bank table's published figures, each
 # developer's own 30 Sep 2026 book value (close / book value from studies_rest/studies_rest/pages), and VLMRA's
 # reviewed book value (the feed's 26.90 contradicts the filed statements, see STUDY_PEER).
 PEER_PB={
+ 'RUBX':{'MEGM':0.3689,'MEPA':3.6604},  # the card's two multiples as the card prints them, 4 decimals (scan session 2026-11-26): the card is frozen there, so the tab matches it, not today's ratio
+ 'MEPA':{'MEGM':0.37,'UNIP':1.35},  # the card's two multiples, as the card prints them (median 0.86, band 0.3689 / 0.86 / 1.35)
  'CIEB':{'FAIT':0.68,'EXPA':0.90,'SAUD':0.92,'CANA':1.27,'ADIB':1.45,'COMI':1.64,'HDBK':2.05},
  'CCRS':{'HELI':2.414,'OBRI':2.372,'EHDR':1.933,'ORHD':1.910,'OCDI':1.777,'ELSH':1.665,'TMGH':1.626,
          'AMER':1.612,'PHDC':1.597,'EMFD':0.877,'ELKA':0.418},
@@ -482,6 +490,8 @@ BANK_INDUSTRIES={'Regional Banks','Major Banks'}
 # Second share line of the same company (identical market cap in the feed). Excluded as a peer so one company is not counted twice.
 # VLMR is Valmore's USD line, removed from the app 28 Nov (user picked VLMRA, the EGP line), so Valmore is counted once, as VLMRA. FAITA is FAIT's USD line.
 DUP={'VLMR','FAITA'}
+# Not a peer anywhere: EPPK is out of every peer set, MEPA's included (reviewer ruling on the 1 Dec D3 round).
+NO_PEER={'EPPK'}
 # USD-priced lines (price in USD, not EGP). Approved by the user 28 Nov 13:52 (WhatsApp, USD handling: kept out of EGP totals and peer medians),
 # so they are excluded as peers everywhere. Their own entries stay; only their peer membership is removed.
 USD={'MOIL','NAHO','GTEX','EGBE','ELAB','ENPI','TRTO','EGSA','CFGH','SAIB','SPHT','NDRL','GPPL','PMSC'}
@@ -523,11 +533,17 @@ def par_like(r):
     return bool(r) and r.get('volume')==0 and isinstance(r.get('close'),(int,float)) and r['close'] in PAR and r.get('open')==r.get('high')==r.get('low')==r['close']
 def placeholder(c,r):
     return par_like(r) and STATUS is not None and STATUS.get(c) in NEVER_TRADED
+MIN_N={'RUBX':2,'MEPA':2}  # the cards' reference pairs are two names each: median and range are shown at n=2
+MED_DP={'RUBX':4}  # RUBX's card prints its two multiples and the median at 4 decimals; every other code keeps 2
 def med(vals):
     return round(st.median(vals),2) if vals else None
 try:
-    data=post({'symbols':{'query':{'types':[]},'tickers':[]},'columns':COLS,'range':[0,600]})['data']
-    rows={x['d'][0]:dict(zip(COLS,x['d'])) for x in data}
+    if SCAN_FILE:
+        # Offline rebuild from a saved scan payload ({code: {column: value}}). Same rows the live scan returns, no network call.
+        rows={c:dict(r) for c,r in json.loads(SCAN_FILE.read_text()).items()}
+    else:
+        data=post({'symbols':{'query':{'types':[]},'tickers':[]},'columns':COLS,'range':[0,600]})['data']
+        rows={x['d'][0]:dict(zip(COLS,x['d'])) for x in data}
     missing=[c for c in list(G)+list(MANUAL) if c not in rows and c not in NOFEED]
     if len(rows)<200: raise AssertionError('feed returned only %d stocks'%len(rows))
     if missing: raise AssertionError('stocks missing from feed: '+', '.join(missing))
@@ -551,9 +567,9 @@ GROUPS={**G, **{k:(v[0], None) for k, v in MANUAL.items()}}
 for c,(label,f) in GROUPS.items():
     me=rows.get(c)
     if c in MANUAL:
-        peers=[(k,r) for k,r in rows.items() if k in MANUAL[c][1] and k not in DUP and k not in USD and not placeholder(k,r)]
+        peers=[(k,r) for k,r in rows.items() if k in MANUAL[c][1] and k not in DUP and k not in USD and k not in NO_PEER and not placeholder(k,r)]
     else:
-        peers=[(k,r) for k,r in rows.items() if k!=c and k not in DUP and k not in USD and f(r) and not placeholder(k,r)]
+        peers=[(k,r) for k,r in rows.items() if k!=c and k not in DUP and k not in USD and k not in NO_PEER and f(r) and not placeholder(k,r)]
     rd=lambda v:round(v,2) if v else None
     ph=bool(me) and placeholder(c,me)
     res={'group':label,'feed_industry':me['industry'] if me else None,'price_session':None if ph else (sess(me) if me else None),'price':None if ph else (me['close'] if me else None),'pb':rd(pos(me['price_book_fq'])) if me else None,'pe':rd(pos(me['price_earnings_ttm'])) if me else None}
@@ -577,16 +593,17 @@ for c,(label,f) in GROUPS.items():
                 return pv if pv>0 else None
             return pos(r[fld])
         v=sorted(x for x in (pval(kr) for kr in peers) if x is not None)
-        n=len(v);res['n_'+key]=n;res['median_'+key]=med(v) if n>=3 else None
-        if res[key] is not None and n>=3: res['vs_'+key]='cheaper' if res[key]<res['median_'+key] else 'dearer' if res[key]>res['median_'+key] else 'same'
+        minn=MIN_N.get(c,3)
+        n=len(v);res['n_'+key]=n;res['median_'+key]=(round(st.median(v),MED_DP.get(c,2)) if n>=minn else None)
+        if res[key] is not None and n>=minn: res['vs_'+key]='cheaper' if res[key]<res['median_'+key] else 'dearer' if res[key]>res['median_'+key] else 'same'
         else: res['vs_'+key]=None
         res['range_'+key]=[v[0],v[-1]] if n else None
         wide=n>=3 and (v[-1]>5*med(v) or v[0]<0.2*med(v))
         res['comparable_'+key]=res['vs_'+key] is not None   # medians/ranges may be stored for context but are a comparison only when this is true
-        res['range_'+key+'_show']=n>=3 and not wide          # hide ranges with under 3 values or extreme values
+        res['range_'+key+'_show']=n>=minn and not wide       # hide ranges under the code's minimum count or with extreme values
         res['reason_'+key]=None if res['comparable_'+key] else ('no_own_figure' if res[key] is None else 'no_peers')
     if ph: res['price_note']='the feed shows the par value (%s), not a market price'%me['close']
-    ql=lambda n:'none' if n<3 else 'weak' if n<5 else 'ok'
+    ql=lambda n,minn=MIN_N.get(c,3):'none' if n<minn else 'weak' if n<5 else 'ok'
     res['quality_pb']=ql(res['n_pb']);res['quality_pe']=ql(res['n_pe'])
     # overall quality = the best metric that has an own figure (a valid comparison on one metric is not hidden by the other)
     n=max([res[k] for k in('n_pb','n_pe') if res['pb' if k=='n_pb' else 'pe'] is not None] or [0])
