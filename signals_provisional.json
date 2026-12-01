@@ -1,86 +1,142 @@
 {
  "preliminary": true,
  "build": {
-  "built_at_cairo": "2026-12-01T16:37:06+02:00",
-  "as_of_close": "2026-11-26",
-  "signals_date": "2026-12-01",
-  "basis": "tv_close",
-  "official_missing": [],
+  "built_at_cairo": "2026-12-01T18:02:36+02:00",
+  "as_of_close": "2026-11-29",
+  "signals_date": "2026-11-29",
+  "basis": "official",
+  "official_missing": [
+   "2026-12-01"
+  ],
   "flow": {
-   "status": "fresh",
+   "status": "paused",
    "last_data_date": "2026-11-30",
    "source": "Starta history + stored TradingView closes (volume not final), institutional flow rules",
-   "label_ar": null
+   "label_ar": "إشارات السيولة موقوفة: آخر بيانات 30 نوفمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
   },
   "tv_close": {
-   "date": "2026-12-01",
-   "chain": [
-    "2026-11-29",
-    "2026-11-30",
-    "2026-12-01"
-   ],
-   "gap": null,
-   "source": "TradingView scan (delayed 15 min)",
-   "cutoff_cairo": "15:20",
-   "rows": 80,
-   "volume_rules": true,
-   "held_for_starta": [
-    {
-     "code": "AMIA",
-     "reason": "close_unconfirmed"
-    },
-    {
-     "code": "ARCC",
-     "reason": "old_close_hold"
-    },
-    {
-     "code": "ASCM",
-     "reason": "close_unconfirmed"
-    },
-    {
-     "code": "CIEB",
-     "reason": "old_close_hold"
-    },
-    {
-     "code": "ISPH",
-     "reason": "old_close_hold"
-    },
-    {
-     "code": "OBRI",
-     "reason": "old_close_hold"
-    },
-    {
-     "code": "SWDY",
-     "reason": "close_unconfirmed"
-    },
-    {
-     "code": "TAQA",
-     "reason": "old_close_hold"
-    }
-   ]
+   "date": null,
+   "chain": [],
+   "gap": {
+    "date": "2026-11-30",
+    "reason": "tv_session_incomplete",
+    "rows": 0,
+    "needed": 20
+   }
   },
   "held_back": {
-   "date": "2026-11-30",
+   "date": "2026-12-01",
    "codes_with_bar": 6,
    "codes_previous_session": 6,
-   "label_ar": "الإقفال الرسمي لـ30 نوفمبر 2026 وصل لـ 6 أسهم بس. باقي الأسهم (80) بتتحسب على إقفال TradingView لحد ما الإقفال الرسمي يوصل",
-   "official_codes_with_bar": 6,
-   "tradingview_codes_with_bar": 80,
-   "tradingview_chain": [
-    "2026-11-29",
-    "2026-11-30",
-    "2026-12-01"
-   ],
-   "waits_for": "the official bar of 2026-11-30 for the other stocks"
+   "label_ar": "جلسة جزئية 6 من 6، مستنية باقي الأسهم"
   },
-  "prelim_built_at_cairo": null
+  "partial_sessions": [
+   {
+    "date": "2026-11-29",
+    "codes_with_bar": 6,
+    "codes_previous_session": 95,
+    "label_ar": "جلسة جزئية 6 من 95"
+   }
+  ],
+  "prelim_built_at_cairo": "2026-12-01T16:36:50+02:00"
  },
  "note_ar": "شرارات أولية من شمعة أولية مش إقفال رسمي، واختراق 60 جلسة وتشبع البيع بس لأن حجم التداول لسه أولي. مش بتتحسب في العداد. بتتأكد أو بتتلغي لما إقفال البورصة الرسمي يوصل.",
  "entries": [],
  "info": {},
  "skipped": {
+  "2026-11-30": {
+   "_tv_incomplete": "0 of 20 needed"
+  },
   "2026-12-01": {
-   "SDTI": "tv_no_bar"
+   "ABUK": "last_official_bar_is_not_the_session_before",
+   "ADIB": "last_official_bar_is_not_the_session_before",
+   "AIFI": "last_official_bar_is_not_the_session_before",
+   "AIH": "last_official_bar_is_not_the_session_before",
+   "ALCN": "last_official_bar_is_not_the_session_before",
+   "AMER": "last_official_bar_is_not_the_session_before",
+   "AMIA": "last_official_bar_is_not_the_session_before",
+   "AMOC": "last_official_bar_is_not_the_session_before",
+   "ASCM": "last_official_bar_is_not_the_session_before",
+   "ASPI": "last_official_bar_is_not_the_session_before",
+   "ATLC": "last_official_bar_is_not_the_session_before",
+   "ATQA": "last_official_bar_is_not_the_session_before",
+   "BTFH": "last_official_bar_is_not_the_session_before",
+   "CCAP": "last_official_bar_is_not_the_session_before",
+   "CLHO": "last_official_bar_is_not_the_session_before",
+   "CNFN": "last_official_bar_is_not_the_session_before",
+   "COMI": "last_official_bar_is_not_the_session_before",
+   "COSG": "last_official_bar_is_not_the_session_before",
+   "CSAG": "last_official_bar_is_not_the_session_before",
+   "DAPH": "last_official_bar_is_not_the_session_before",
+   "DSCW": "last_official_bar_is_not_the_session_before",
+   "EAST": "last_official_bar_is_not_the_session_before",
+   "EFID": "last_official_bar_is_not_the_session_before",
+   "EFIH": "last_official_bar_is_not_the_session_before",
+   "EGAL": "last_official_bar_is_not_the_session_before",
+   "EGCH": "last_official_bar_is_not_the_session_before",
+   "EGTS": "last_official_bar_is_not_the_session_before",
+   "EHDR": "last_official_bar_is_not_the_session_before",
+   "ELEC": "last_official_bar_is_not_the_session_before",
+   "ELKA": "last_official_bar_is_not_the_session_before",
+   "ELSH": "last_official_bar_is_not_the_session_before",
+   "EMFD": "last_official_bar_is_not_the_session_before",
+   "ENGC": "last_official_bar_is_not_the_session_before",
+   "ETEL": "last_official_bar_is_not_the_session_before",
+   "ETRS": "last_official_bar_is_not_the_session_before",
+   "EXPA": "last_official_bar_is_not_the_session_before",
+   "FWRY": "last_official_bar_is_not_the_session_before",
+   "GBCO": "last_official_bar_is_not_the_session_before",
+   "GDWA": "last_official_bar_is_not_the_session_before",
+   "GPIM": "last_official_bar_is_not_the_session_before",
+   "HDBK": "last_official_bar_is_not_the_session_before",
+   "HELI": "last_official_bar_is_not_the_session_before",
+   "ICFC": "last_official_bar_is_not_the_session_before",
+   "IDRE": "last_official_bar_is_not_the_session_before",
+   "IEEC": "last_official_bar_is_not_the_session_before",
+   "ISMA": "last_official_bar_is_not_the_session_before",
+   "ISMQ": "last_official_bar_is_not_the_session_before",
+   "JUFO": "last_official_bar_is_not_the_session_before",
+   "KABO": "last_official_bar_is_not_the_session_before",
+   "LCSW": "last_official_bar_is_not_the_session_before",
+   "MBSC": "last_official_bar_is_not_the_session_before",
+   "MCQE": "last_official_bar_is_not_the_session_before",
+   "MCRO": "last_official_bar_is_not_the_session_before",
+   "MEPA": "last_official_bar_is_not_the_session_before",
+   "MFPC": "last_official_bar_is_not_the_session_before",
+   "MOED": "last_official_bar_is_not_the_session_before",
+   "MPCI": "last_official_bar_is_not_the_session_before",
+   "MPCO": "last_official_bar_is_not_the_session_before",
+   "MPRC": "last_official_bar_is_not_the_session_before",
+   "MTIE": "last_official_bar_is_not_the_session_before",
+   "NCCW": "last_official_bar_is_not_the_session_before",
+   "OCDI": "last_official_bar_is_not_the_session_before",
+   "OFH": "last_official_bar_is_not_the_session_before",
+   "OIH": "last_official_bar_is_not_the_session_before",
+   "ORAS": "last_official_bar_is_not_the_session_before",
+   "ORWE": "last_official_bar_is_not_the_session_before",
+   "PHDC": "last_official_bar_is_not_the_session_before",
+   "POUL": "last_official_bar_is_not_the_session_before",
+   "PRCL": "last_official_bar_is_not_the_session_before",
+   "PRDC": "last_official_bar_is_not_the_session_before",
+   "RAYA": "last_official_bar_is_not_the_session_before",
+   "RMDA": "last_official_bar_is_not_the_session_before",
+   "SCEM": "last_official_bar_is_not_the_session_before",
+   "SIPC": "last_official_bar_is_not_the_session_before",
+   "SKPC": "last_official_bar_is_not_the_session_before",
+   "SVCE": "last_official_bar_is_not_the_session_before",
+   "SWDY": "last_official_bar_is_not_the_session_before",
+   "TMGH": "last_official_bar_is_not_the_session_before",
+   "UEGC": "last_official_bar_is_not_the_session_before",
+   "VALU": "last_official_bar_is_not_the_session_before",
+   "VLMRA": "last_official_bar_is_not_the_session_before",
+   "ZEOT": "last_official_bar_is_not_the_session_before",
+   "ZMID": "last_official_bar_is_not_the_session_before",
+   "BONY": "last_official_bar_is_not_the_session_before",
+   "HRHO": "last_official_bar_is_not_the_session_before",
+   "MASR": "last_official_bar_is_not_the_session_before",
+   "ORHD": "last_official_bar_is_not_the_session_before",
+   "PHAR": "last_official_bar_is_not_the_session_before",
+   "UNIP": "last_official_bar_is_not_the_session_before"
   }
  }
 }
