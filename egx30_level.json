@@ -1,38 +1,38 @@
 {
  "source": "https://scanner.tradingview.com/global/scan",
  "note": "delayed 15 minutes, single source, level only (no history)",
- "fetched_at_utc": "2026-12-01T11:53:44Z",
+ "fetched_at_utc": "2026-12-01T12:03:47Z",
  "session_date": "2026-12-01",
  "indices": {
   "EGX30": {
-   "level": 51468.6,
-   "chg": 0.6193,
+   "level": 51501.7,
+   "chg": 0.684,
    "open": 51151.4,
    "high": 51696.7,
    "low": 51092.5,
-   "ut": 1796126024,
+   "ut": 1796126627,
    "mode": "delayed_streaming_900",
    "src": "tv",
    "date": "2026-12-01"
   },
   "EGX70EWI": {
-   "level": 17764.9,
-   "chg": 0.2607,
+   "level": 17760.7,
+   "chg": 0.237,
    "open": 17730.9,
    "high": 17817.6,
    "low": 17709.4,
-   "ut": 1796126024,
+   "ut": 1796126627,
    "mode": "delayed_streaming_900",
    "src": "tv",
    "date": "2026-12-01"
   },
   "EGX100EWI": {
-   "level": 23684.7,
-   "chg": 0.3844,
+   "level": 23680.6,
+   "chg": 0.367,
    "open": 23610.9,
    "high": 23750.5,
    "low": 23584.9,
-   "ut": 1796126024,
+   "ut": 1796126627,
    "mode": "delayed_streaming_900",
    "src": "tv",
    "date": "2026-12-01"
