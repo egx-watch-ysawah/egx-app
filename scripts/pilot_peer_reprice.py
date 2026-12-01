@@ -147,6 +147,12 @@ def plan(root, code, ctx):
     return dict(old_dates=_od, mixed=len(_nd) > 1, as_of=max(_nd), pb=pb, pbp=pbp, key=key, app=app, newp=newp, newfac=newfac, rule=rule, mk=mk, nb=nb, nr=nr, base=base, ms=ms, mu=mu, price=price, rR=rR, iR=iR)
 
 
+def shortest(v, lo):
+    """v with the fewest decimals (at least lo, at most 4) that still show it exactly to 4 places: 1.7 -> 1.70, 2.035 -> 2.035."""
+    d = next((d for d in range(lo, 5) if abs(round(v, d) - v) < 5e-5), 4)
+    return '%.*f' % (d, v)
+
+
 def mapper(P):
     """old -> new text swaps. Returns (function, report). Raises No when a number cannot be matched with certainty."""
     pb, mu, mk = P['pb'], P['mu'], P['mk']; key = P['key']
@@ -202,6 +208,7 @@ def mapper(P):
                     if a_old in out:
                         if P['mixed']: raise No('a peer date (%s) is written in the text and the peers now carry different dates' % a_old)
                         out = out.replace(a_old, fmt_(P['as_of'])); rep.append((field, a_old, fmt_(P['as_of']), 'date'))
+        out = re.sub(r'(quartile convention.*?\(q3 )\d+\.\d+(\))', lambda m: m.group(1) + shortest(P['nb'][mk['high']], 2) + m.group(2), out)   # the caveat names the upper quartile: always the current one
         for i, mm in enumerate(mask):
             h = re.match(r'\{\{if:([^}]*)\}\}', mm)
             if h:
