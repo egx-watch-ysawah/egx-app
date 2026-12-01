@@ -1,4 +1,5 @@
 import {guarded,CHART_BLOCKED,nameOf,unReason,useHidePE,periodAr} from './valuationGuard';
+import { isRemoved } from './removedCodes';
 import { StockChips } from './ui2026/Chips';
 import { TechnicalSummary } from './ui2026/TechnicalSummary';
 import { xList } from './ui2026/ExplainLists';
@@ -322,6 +323,7 @@ function AutoFair({ f, close, code }: { f: any; close: number; code?: string }) 
 export function IdxStock() {
   const { code: kc = '' } = useParams();
   const okp = usePageGate(kc);
+  if (isRemoved(kc)) return <div className="eg-pad" style={{ paddingTop: 54 }} data-not-found="1"><h2 className="eg-h">الصفحة دي مش موجودة</h2><p className="eg-note">اللينك ده قديم أو الصفحة اتشالت.</p><Link className="eg-back" to="/home">← الرئيسية</Link></div>;
   if (!okp) return <p className="eg-note">بحمّل...</p>;
   return <IdxStockInner key={kc} />;
 }

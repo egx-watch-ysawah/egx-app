@@ -6,7 +6,7 @@ import { FlowCombo } from './ui2026/FlowCombo';
 import { PrelimPoint } from './prelim';
 import { StatusBanner, UsdNote, useCur, useStatus, useNty, useSV, unitPx, arD } from './ui2026/StockStatus';
 const ComboOnly = ({ code }: { code: string }) => FAIR6.includes(code) ? null : <div className="sm fs-in"><FlowCombo k={code} /></div>;
-const NMO: Record<string, string> = {"ORHD": "أوراسكوم للتنمية مصر", "EEP": "منصة مصر للتعليم", "NMIN": "النصر للتعدين", "OCAP": "أو جى كابيتال للاستثمارات ذات غرض الاستحواذ", "EGS370O1C013": "الشركة الوطنية للطباعة", "EGS65621C012": "النصر للإسكان والتعمير", "EGOTH": "المصرية العامة للسياحة والفنادق - إيجوث", "MITR": "مصر للسياحة", "NFCI": "النصر للأسمدة والصناعات الكيماوية", "CID": "تنمية الصناعات الكيماوية - سيد", "ALXD": "الإسكندرية للاستثمارات والتنمية العمرانية", "NBCC": "النصر للمباني والإنشاءات - ايجيكو", "TOUR": "التعمير السياحي", "MMHC": "المعمورة للتعمير والتنمية السياحية", "PMSC": "خدمات البترول البحرية", "ELAB": "المصرية لإنتاج الألكيل بنزين الخطي - إيلاب", "ENPI": "الهندسية للصناعات البترولية والكيماوية - إنبي"}; // official Arabic names where the feed has only English
+const NMO: Record<string, string> = {"ORHD": "أوراسكوم للتنمية مصر", "NMIN": "النصر للتعدين", "EGS370O1C013": "الشركة الوطنية للطباعة", "EGOTH": "المصرية العامة للسياحة والفنادق - إيجوث", "MITR": "مصر للسياحة", "NFCI": "النصر للأسمدة والصناعات الكيماوية", "NBCC": "النصر للمباني والإنشاءات - ايجيكو", "MMHC": "المعمورة للتعمير والتنمية السياحية"}; // official Arabic names where the feed has only English
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from './shim';
 import { RefreshBar } from './refresh';

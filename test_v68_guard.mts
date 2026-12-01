@@ -110,4 +110,20 @@ const mult=rows.filter((r:any)=>/[0-9\u0660-\u0669][0-9.,\u066b\u066c]*\s*مرة
 t('served DTO: no sentence outside UTOP contains a number followed by مرة ('+mult.join(',')+')',mult.length===0);
 const all=rows.filter((r:any)=>/[0-9\u0660-\u0669][0-9.,\u066b\u066c]*\s*مرة/.test(String(r.sentence_ar||'')));
 t('served DTO: the only record with a multiple pattern is UTOP',all.length===1&&all[0].code==='UTOP');}
+// Removal of 25 non-trading codes (Youssef, 1 Dec 2026): 277 to 252.
+{const R:any=await import('./removedCodes.ts');const fs4=await import('fs');
+const LIST='ALXD ANCC CID DCCC EEP EFAC EGS65101C015 EGS65621C012 EGS65861C014 EGS72L31C011 EGS73M81C012 EGWA ELAB ENPI GEOS HDST KNGC PMSC SINA TOUR YAYT EPPK GROV OCAP MLIC'.split(' ');
+t('removal: removed set is exactly the 25 codes of the list',R.REMOVED_CODES.size===25&&LIST.length===25&&LIST.every((c:string)=>R.REMOVED_CODES.has(c)));
+t('removal: isRemoved true for every listed code, any case, plus the old aliases SIDC and EEPM',LIST.every((c:string)=>R.isRemoved(c)&&R.isRemoved(c.toLowerCase()))&&R.isRemoved('SIDC')&&R.isRemoved('EEPM'));
+const uni=JSON.parse(fs4.readFileSync('universe.json','utf8'));const allU=[...uni.egx30,...uni.egx70,...uni.others].map((x:string)=>String(x).toUpperCase());
+const keep=allU.filter((c:string)=>!R.isRemoved(c));
+t('removal: universe minus removed is 252 codes ('+keep.length+')',keep.length===252);
+t('removal: no live code is caught (all 252 pass isRemoved=false; ORHD UTOP NBCC HRHO NAPR)',keep.every((c:string)=>!R.isRemoved(c))&&['ORHD','UTOP','NBCC','HRHO','NAPR','MCKX'].every(c=>!R.isRemoved(c)));
+const dc=fs4.readFileSync('ui2026/DecisionCard.tsx','utf8'),fsx=fs4.readFileSync('ui2026/FairSix.tsx','utf8'),ot=fs4.readFileSync('others.tsx','utf8');
+const has=(src:string,c:string)=>new RegExp('(?<![A-Za-z0-9])'+c+'(?![A-Za-z0-9])').test(src);
+t('removal: DecisionCard.tsx lists contain none of the 25 ('+LIST.filter((c:string)=>has(dc,c)).join(',')+')',LIST.every((c:string)=>!has(dc,c)));
+t('removal: FairSix.tsx lists contain none of the 25 ('+LIST.filter((c:string)=>has(fsx,c)).join(',')+')',LIST.every((c:string)=>!has(fsx,c)));
+t('removal: others.tsx NMO has none of the 25 and keeps 8 live names (ORHD NMIN NBCC ...)',LIST.every((c:string)=>!has(ot,c))&&(()=>{const m=/const NMO: Record<string, string> = (\{.*\});/.exec(ot);return !!m&&Object.keys(JSON.parse(m[1])).length===8&&'ORHD' in JSON.parse(m[1])})());
+const ixs=fs4.readFileSync('idx.tsx','utf8');
+t('removal: IdxStock shows the reviewer not-found wording for a removed code before loading anything',/if \(isRemoved\(kc\)\) return <div[^>]*data-not-found="1">.*الصفحة دي مش موجودة.*اللينك ده قديم أو الصفحة اتشالت./.test(ixs)&&ixs.indexOf('isRemoved(kc)')<ixs.indexOf('return <IdxStockInner key={kc} />'));}
 console.log(`${n-bad} PASS / ${bad} FAIL`);process.exit(bad?1:0);
