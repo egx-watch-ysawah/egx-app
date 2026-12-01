@@ -58,7 +58,7 @@ export const liveDate = refDateAr();
 // Market closed: the stock page shows the same snapshot price the lists show (closedSnap: dated after the shipped close, on a trading day, stamped at or after 14:30, previous close matching ours), with the shipped close date as its base.
 export function useClosedQ(k: string): LiveQ | null { return closedQuote(useStarta(), useLivePrices(), k); }
 // The store already holds today's TradingView bar, fetched at or after the 15:00 cutoff (Youssef 20:11): that bar is final and an older live tick must not replace it.
-export const storeFinalToday = (st: any): boolean => { if (!st || !st.storeFetched || !st.tvBars || st.tvBars.last_bar_from_tv !== true || !Array.isArray(st.bars) || !st.bars.length) return false; const lb = String(st.bars[st.bars.length - 1][0]); const d = tvFinalDm(st.storeFetched); return !!d && lb.slice(8, 10) + '/' + lb.slice(5, 7) === d; };
+export const storeFinalToday = (st: any): boolean => { if (!st || !st.storeFetched || !Array.isArray(st.bars) || !st.bars.length) return false; if (!(st.tvBars && st.tvBars.last_bar_from_tv === true) && !(st.storeLastSrc === 'TradingView' && st.storeTvVolFinal === true)) return false; const lb = String(st.bars[st.bars.length - 1][0]); const d = tvFinalDm(st.storeFetched); return !!d && lb.slice(8, 10) + '/' + lb.slice(5, 7) === d; };
 export function closedQuote(f: ReturnType<typeof useStarta>, file: ReturnType<typeof useLivePrices>, k: string): LiveQ | null {
   if (inSessionNow()) return null;
   { const st = (DATA as any).stocks[k]; const td = file ? cairoYMD(file.fetched_at_utc) : null; if (storeFinalToday(st) && (!td || td.d <= String(st.bars[st.bars.length - 1][0]))) return null; } // only a tick dated after the store bar may still show as a newer snapshot
