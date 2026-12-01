@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T12:53:27+02:00",
+ "generated_at": "2026-12-01T13:03:29+02:00",
  "session_date": "2026-12-01",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -23,9 +23,14 @@
    "prev_close": 2.57,
    "live_price": 2.6,
    "print_time": "2026-12-01T11:01:47+02:00",
-   "seen_at": "2026-12-01T12:52:07+02:00",
+   "seen_at": "2026-12-01T13:02:49+02:00",
    "state": "مبدئية"
   }
  ],
- "pending": {}
+ "pending": {
+  "HRHO|breakout60": {
+   "ut": 1796122998,
+   "n": 1
+  }
+ }
 }
