@@ -3093,27 +3093,27 @@
    "confidence_level": "medium",
    "tier": 2,
    "stored_range": {
-    "low": 17.54,
-    "base": 25.26,
-    "high": 30.75
+    "low": 17.35,
+    "base": 25.06,
+    "high": 30.56
    },
-   "stored_width_pct": 75.3,
+   "stored_width_pct": 76.1,
    "method": "pb",
    "base": 19.2797,
    "base_date": "2026-09-30",
    "base_source": "field:own_bvps",
    "base_snippet": null,
    "mult": {
-    "low": 0.91,
-    "base": 1.31,
-    "high": 1.595
+    "low": 0.9,
+    "base": 1.3,
+    "high": 1.585
    },
    "mult_source": "P/B (bank table)",
    "mult_date": "2026-12-01",
    "peers": [
     {
      "code": "FAIT",
-     "multiple": 0.7,
+     "multiple": 0.68,
      "date": "2026-12-01",
      "source": "جدول مقارنة البنوك (نفس الجدول المستخدم في كروت البنوك)"
     },
@@ -3125,31 +3125,31 @@
     },
     {
      "code": "SAUD",
-     "multiple": 0.94,
+     "multiple": 0.92,
      "date": "2026-12-01",
      "source": "جدول مقارنة البنوك (نفس الجدول المستخدم في كروت البنوك)"
     },
     {
      "code": "CANA",
-     "multiple": 1.31,
+     "multiple": 1.3,
      "date": "2026-12-01",
      "source": "جدول مقارنة البنوك (نفس الجدول المستخدم في كروت البنوك)"
     },
     {
      "code": "ADIB",
-     "multiple": 1.53,
+     "multiple": 1.52,
      "date": "2026-12-01",
      "source": "جدول مقارنة البنوك (نفس الجدول المستخدم في كروت البنوك)"
     },
     {
      "code": "COMI",
-     "multiple": 1.66,
+     "multiple": 1.65,
      "date": "2026-12-01",
      "source": "جدول مقارنة البنوك (نفس الجدول المستخدم في كروت البنوك)"
     },
     {
      "code": "HDBK",
-     "multiple": 2.09,
+     "multiple": 2.12,
      "date": "2026-12-01",
      "source": "جدول مقارنة البنوك (نفس الجدول المستخدم في كروت البنوك)"
     }
