@@ -8,7 +8,7 @@ import { xHome } from './ui2026/Explain';
 import { LcFlag } from "./ui2026/LcFlag";
 import { ListHead, ListRow, ListNote, ListSpark, useSpark, statusBadge, voteScore } from './ui2026/Lists';
 import React, { useEffect, useState } from 'react';
-import { LivePrice, TvSrcNote, storeFinalToday } from './ui2026/LivePrice';
+import { LivePrice, TvSrcNote, storeFinalToday, registerStorePage } from './ui2026/LivePrice';
 import { fetchEgx30Q, fetchLevelQ } from './egx30';
 import { inSessionNow, marketOpenNow, SESSION_CLOSE, baseCloseDate } from './feed';
 import { useLiveStore, overlayRows as overlay } from './livestore';
@@ -392,6 +392,7 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
         {s.storeFile ? <StoreNote s={s} /> : null}
         {!tvr && dOk && sD.tvBars && Array.isArray(sD.tvBars.dates) && sD.tvBars.dates.length ? <p className="eg-note" data-tv-bars="1">{sD.tvBars.dates.length === 1 ? 'جلسة من' : 'جلسات من'} TradingView بعد آخر إقفال يومي عندنا: {sD.tvBars.dates.map((x: string) => dmAr(x)).join('، ')}. حجم التداول مش نهائي.</p> : null}{tvr ? <TvVolLine tv={tvr} /> : null}{tvr ? <TvNote tv={tvr} /> : null}{tvs.gap ? <TvGapNote g={tvs.gap} tv={tvr} /> : null}
       </Det>;
+  registerStorePage(code, s);
   return <div className="eg-pad">
     <Link className="eg-back" to={back}>← {back === '/others' ? 'باقي الأسهم' : back === '/egx70' ? 'EGX 70' : 'EGX 30'}</Link>
     {isOther || dOk || s.storeTvOnly || storeFinalToday(s) ? null : <IdxBlockedNote tv={tvr ? tvr.session_date : (s && s.storeLastSrc === 'TradingView' && /^\d{4}-\d{2}-\d{2}$/.test(String(s.storeAsOf || '')) ? String(s.storeAsOf) : undefined)} />}
