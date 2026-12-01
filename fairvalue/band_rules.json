@@ -1,0 +1,7162 @@
+{
+ "assert_A2_peer_count": {
+  "mismatches": []
+ },
+ "assert_A3_constant_drift": {
+  "active": false,
+  "checked": 0,
+  "drifted": [],
+  "reason": "no committed baseline: fairvalue/band_baseline.json is absent",
+  "would_check": 86
+ },
+ "assert_band_has_caption": {
+  "rows_without_caption": []
+ },
+ "assert_method_question_move": {
+  "rows_without_number": []
+ },
+ "baseline": "reviewed commit only (--write-baseline)",
+ "caption_counts": {
+  "by_kind": {
+   "computed_rule": 36,
+   "coverage": 42,
+   "estimate": 48,
+   "none": 21,
+   "older_multiples": 85
+  },
+  "computed_rule": 36,
+  "coverage": 42,
+  "estimate": 48,
+  "none": 21,
+  "older_multiples": 85,
+  "total_rows": 232,
+  "with_caption": 211
+ },
+ "captions": {
+  "constant": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+  "coverage_band": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+  "peers_median_to_q3": "النطاق من وسط المقارنين لأعلى ربع، والوسط بينهم.",
+  "peers_min_to_median": "النطاق من أقل مقارن لوسط المقارنين، والوسط بينهم.",
+  "peers_mmm": "النطاق أدنى ووسط وأعلى مضاعفات المقارنين.",
+  "peers_named_subset_mmm": "النطاق أدنى ووسط وأعلى 3 شركات من جدول المقارنة.",
+  "peers_quartiles": "النطاق من أرباع مضاعفات المقارنين.",
+  "peers_quartiles_discount": "أرباع المقارنين بعد خصم 15% من الطرفين.",
+  "scan_band": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة."
+ },
+ "contract": "one band_rule per card; recompute from the stored inputs; no served number is changed here",
+ "counts": {
+  "adopt_scan_band": 85,
+  "constant": 44,
+  "coverage_band": 42,
+  "match": 32,
+  "method_question": 3,
+  "no_band": 21,
+  "no_input": 1,
+  "pending_visible_change": 3,
+  "rounding_fix": 1
+ },
+ "no_band_rows": [
+  "AIH",
+  "APSW",
+  "CERA",
+  "CSAG",
+  "DGTZ",
+  "DSCW",
+  "EGREF",
+  "EGTS",
+  "EPCO",
+  "FIRE",
+  "IFAP",
+  "IRON",
+  "OIH",
+  "PRCL",
+  "RAKT",
+  "RAYA",
+  "SPIN",
+  "TRTO",
+  "TWSA",
+  "TYCN",
+  "UNIP"
+ ],
+ "null_base_rows": [
+  "ABUK",
+  "AIFI",
+  "AMIA",
+  "AREH",
+  "ASCM",
+  "ATQA",
+  "BIGP",
+  "CCRS",
+  "CIEB",
+  "CRST",
+  "EFIC",
+  "SIPC"
+ ],
+ "rows": {
+  "AALR": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "ABUK": {
+   "base_move_pct": null,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "high": 2.04,
+    "low": 3.0
+   },
+   "inputs": {
+    "n_used": 5,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 3.0,
+   "max_move_edge": "low",
+   "max_move_pct": 3.0,
+   "n_scan_peers": 5,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.6035,
+    "high": 4.1736,
+    "low": 2.3
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 5,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": null,
+    "high": 4.09,
+    "low": 2.233
+   }
+  },
+  "ACAMD": {
+   "base_move_pct": 1.98,
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "edge_moves_pct": {
+    "base": 1.98,
+    "high": 42.87,
+    "low": 18.31
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 42.87,
+   "max_move_edge": "high",
+   "max_move_pct": 42.87,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.833,
+    "high": 3.1003,
+    "low": 1.8182
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "method_question",
+   "store_input": false,
+   "stored": {
+    "base": 1.87,
+    "high": 2.17,
+    "low": 1.5368
+   }
+  },
+  "ACAP": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 8,
+    "peers": [
+     [
+      "Arab Developers Holding",
+      27.39
+     ],
+     [
+      "Madinet Masr for Housing & Development",
+      4.42
+     ],
+     [
+      "El Obour Real Estate Investment",
+      10.36
+     ],
+     [
+      "SODIC (Six of October Development & Investment)",
+      7.58
+     ],
+     [
+      "Pioneers Properties for Urban Development",
+      9.66
+     ],
+     [
+      "Rowad Tourism (Al Rowad)",
+      17.34
+     ],
+     [
+      "Utopia Real Estate Investment & Tourism",
+      21.1801
+     ],
+     [
+      "Zahraa Maadi Investment & Development",
+      9.11
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 0,
+   "n_study_peers": 8,
+   "params": {},
+   "recomputed": {
+    "base": 10.01,
+    "high": 18.300025,
+    "low": 8.7275
+   },
+   "rule": "peers_quartiles",
+   "scan_date": null,
+   "status": "match",
+   "stored": {
+    "base": 10.01,
+    "high": 18.3,
+    "low": 8.7275
+   }
+  },
+  "ACGC": {
+   "base_move_pct": 2.17,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 2.17,
+    "high": 3.52,
+    "low": 0.0
+   },
+   "inputs": {
+    "n_used": 9,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 3.52,
+   "max_move_edge": "high",
+   "max_move_pct": 3.52,
+   "n_scan_peers": 9,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.576,
+    "high": 6.18,
+    "low": 2.613
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 9,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 3.5,
+    "high": 5.97,
+    "low": 2.613
+   }
+  },
+  "ACTF": {
+   "base_move_pct": 7.42,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 7.42,
+    "high": 3.94,
+    "low": 2.35
+   },
+   "inputs": {
+    "n_used": 10,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 7.42,
+   "max_move_edge": "base",
+   "max_move_pct": 7.42,
+   "n_scan_peers": 10,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.82515,
+    "high": 3.8016,
+    "low": 1.091225
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 10,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.63,
+    "high": 3.6575,
+    "low": 1.1175
+   }
+  },
+  "ADCI": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 5,
+    "peers": [
+     [
+      null,
+      18.5
+     ],
+     [
+      null,
+      29.9
+     ],
+     [
+      null,
+      16.0
+     ],
+     [
+      null,
+      14.9
+     ],
+     [
+      null,
+      12.5
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 5,
+   "n_study_peers": 5,
+   "params": {},
+   "recomputed": {
+    "base": 16.0,
+    "high": 18.5,
+    "low": 14.9
+   },
+   "rule": "peers_quartiles",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 16.0,
+    "high": 18.5,
+    "low": 14.9
+   }
+  },
+  "ADIB": {
+   "base_move_pct": 4.86,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 4.86,
+    "high": 16.66,
+    "low": 1.04
+   },
+   "inputs": {
+    "n_used": 6,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 16.66,
+   "max_move_edge": "high",
+   "max_move_pct": 16.66,
+   "n_scan_peers": 6,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.1063,
+    "high": 1.27095,
+    "low": 0.932125
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 6,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.055,
+    "high": 1.525,
+    "low": 0.9225
+   }
+  },
+  "ADPC": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 3.79,
+    "high": 6.58,
+    "low": 2.86
+   }
+  },
+  "ADRI": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 3.79,
+    "high": 6.58,
+    "low": 2.86
+   }
+  },
+  "AFDI": {
+   "base_move_pct": 3.4,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 3.4,
+    "high": 3.48,
+    "low": 2.39
+   },
+   "inputs": {
+    "n_used": 9,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 3.48,
+   "max_move_edge": "high",
+   "max_move_pct": 3.48,
+   "n_scan_peers": 9,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.0503,
+    "high": 3.8079,
+    "low": 1.0054
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 9,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.95,
+    "high": 3.68,
+    "low": 1.03
+   }
+  },
+  "AFMC": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "AIDC": {
+   "base_move_pct": 7.42,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 7.42,
+    "high": 3.94,
+    "low": 2.35
+   },
+   "inputs": {
+    "n_used": 10,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 7.42,
+   "max_move_edge": "base",
+   "max_move_pct": 7.42,
+   "n_scan_peers": 10,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.82515,
+    "high": 3.8016,
+    "low": 1.091225
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 10,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.63,
+    "high": 3.6575,
+    "low": 1.1175
+   }
+  },
+  "AIFI": {
+   "base_move_pct": null,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "high": 0.0,
+    "low": 3.91
+   },
+   "inputs": {
+    "n_used": 12,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 3.91,
+   "max_move_edge": "low",
+   "max_move_pct": 3.91,
+   "n_scan_peers": 12,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 5.625,
+    "high": 9.181,
+    "low": 3.18075
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 12,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": null,
+    "high": 9.181,
+    "low": 3.061
+   }
+  },
+  "AIH": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "AJWA": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 3.79,
+    "high": 6.58,
+    "low": 2.86
+   }
+  },
+  "ALCN": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 3,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 15.3,
+    "high": 18.4,
+    "low": 12.2
+   }
+  },
+  "ALUM": {
+   "base_move_pct": 2.17,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 2.17,
+    "high": 3.52,
+    "low": 0.0
+   },
+   "inputs": {
+    "n_used": 9,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 3.52,
+   "max_move_edge": "high",
+   "max_move_pct": 3.52,
+   "n_scan_peers": 9,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.576,
+    "high": 6.18,
+    "low": 2.613
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 9,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 3.5,
+    "high": 5.97,
+    "low": 2.613
+   }
+  },
+  "AMER": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 5,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 7.6,
+    "high": 8.9,
+    "low": 6.3
+   }
+  },
+  "AMES": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 2,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 33.7,
+    "high": 42.5,
+    "low": 24.9
+   }
+  },
+  "AMIA": {
+   "base_move_pct": null,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "high": 5.35,
+    "low": 6.24
+   },
+   "inputs": {
+    "n_used": 6,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 6.24,
+   "max_move_edge": "low",
+   "max_move_pct": 6.24,
+   "n_scan_peers": 6,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 0.9637,
+    "high": 2.566325,
+    "low": 0.91575
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 6,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": null,
+    "high": 2.436,
+    "low": 0.862
+   }
+  },
+  "AMII": {
+   "base_move_pct": 0.0,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.01
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-26",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 0.01,
+   "max_move_edge": "low",
+   "max_move_pct": 0.01,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.5948,
+    "high": 2.3306,
+    "low": 0.8366
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-26",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 3,
+    "session": "2026-11-26"
+   },
+   "stored": {
+    "base": 1.5947712418300655,
+    "high": 2.3306258076426065,
+    "low": 0.8365577674601034
+   }
+  },
+  "AMOC": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "AMPI": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 3.79,
+    "high": 6.58,
+    "low": 2.86
+   }
+  },
+  "APSW": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "ARAB": {
+   "base_move_pct": 0.17,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.17,
+    "high": 0.08,
+    "low": 0.97
+   },
+   "inputs": {
+    "n_used": 13,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 0.97,
+   "max_move_edge": "low",
+   "max_move_pct": 0.97,
+   "n_scan_peers": 13,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.777,
+    "high": 2.3719,
+    "low": 1.6256
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 13,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.78,
+    "high": 2.37,
+    "low": 1.61
+   }
+  },
+  "ARCC": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 3,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 6.0,
+    "high": 7.0,
+    "low": 4.4
+   }
+  },
+  "AREH": {
+   "base_move_pct": null,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "high": 0.48,
+    "low": 1.15
+   },
+   "inputs": {
+    "n_used": 6,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 1.15,
+   "max_move_edge": "low",
+   "max_move_pct": 1.15,
+   "n_scan_peers": 6,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.056,
+    "high": 3.87465,
+    "low": 1.7665
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 6,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": null,
+    "high": 3.856,
+    "low": 1.787
+   }
+  },
+  "ASCM": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": null,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "ASPI": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 3,
+   "n_study_peers": 6,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 11.13,
+    "high": 18.68,
+    "low": 7.6
+   }
+  },
+  "ATLC": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "ATQA": {
+   "base_move_pct": null,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "high": 2.66,
+    "low": 0.02
+   },
+   "inputs": {
+    "n_used": 4,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 2.66,
+   "max_move_edge": "high",
+   "max_move_pct": 2.66,
+   "n_scan_peers": 4,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.9505,
+    "high": 4.131875,
+    "low": 1.9574
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 4,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": null,
+    "high": 4.025,
+    "low": 1.957
+   }
+  },
+  "AXPH": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 5,
+    "peers": [
+     [
+      null,
+      18.5
+     ],
+     [
+      null,
+      29.9
+     ],
+     [
+      null,
+      16.0
+     ],
+     [
+      null,
+      15.0
+     ],
+     [
+      null,
+      14.9
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 5,
+   "n_study_peers": 5,
+   "params": {},
+   "recomputed": {
+    "base": 16.0,
+    "high": 18.5,
+    "low": 15.0
+   },
+   "rule": "peers_quartiles",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 16.0,
+    "high": 18.5,
+    "low": 15.0
+   }
+  },
+  "BIGP": {
+   "base_move_pct": null,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "high": 1.32,
+    "low": 1.77
+   },
+   "inputs": {
+    "n_used": 4,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 1.77,
+   "max_move_edge": "low",
+   "max_move_pct": 1.77,
+   "n_scan_peers": 4,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.2808,
+    "high": 4.01625,
+    "low": 0.91745
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 4,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": null,
+    "high": 3.964,
+    "low": 0.934
+   }
+  },
+  "BINV": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 2,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 1.2529,
+    "high": 1.8185,
+    "low": 0.6872
+   }
+  },
+  "BIOC": {
+   "caption_ar": "النطاق أدنى ووسط وأعلى مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 3,
+    "peers": [
+     [
+      "أكتوبر فارما",
+      16.2
+     ],
+     [
+      "إيبيكو",
+      15.9
+     ],
+     [
+      "راميدا",
+      20.6
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 0,
+   "n_study_peers": 3,
+   "params": {
+    "dp": 2
+   },
+   "pending": "n=3 keeps the contract: min/median/max 15.9 / 16.2 / 20.6, stored 16.05 / 16.2 / 18.4",
+   "recomputed": {
+    "base": 16.2,
+    "high": 20.6,
+    "low": 15.9
+   },
+   "rule": "peers_mmm",
+   "scan_date": null,
+   "status": "pending_visible_change",
+   "stored": {
+    "base": 16.2,
+    "high": 18.4,
+    "low": 16.05
+   }
+  },
+  "BONY": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "panel: the 11 codes behind the band",
+   "n_scan_peers": 11,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 1.67,
+    "high": 1.9,
+    "low": 1.605
+   }
+  },
+  "BQDC": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 1.18,
+    "high": 1.545,
+    "low": 0.925
+   }
+  },
+  "BTFH": {
+   "base_move_pct": 2.27,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 2.27,
+    "high": 10.17,
+    "low": 2.39
+   },
+   "inputs": {
+    "n_used": 5,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 10.17,
+   "max_move_edge": "high",
+   "max_move_pct": 10.17,
+   "n_scan_peers": 5,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.3487,
+    "high": 2.6,
+    "low": 1.0054
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 5,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.38,
+    "high": 2.36,
+    "low": 1.03
+   }
+  },
+  "CAED": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 1,
+   "n_study_peers": 1,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": "2026-11-30",
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "CANA": {
+   "base_move_pct": 0.22,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.22,
+    "high": 0.05,
+    "low": 6.02
+   },
+   "inputs": {
+    "n_used": 7,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 6.02,
+   "max_move_edge": "low",
+   "max_move_pct": 6.02,
+   "n_scan_peers": 7,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.1826,
+    "high": 1.5457,
+    "low": 0.96475
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 7,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.18,
+    "high": 1.545,
+    "low": 0.91
+   }
+  },
+  "CCAP": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "CCRS": {
+   "base_move_pct": null,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "high": 0.78,
+    "low": 0.45
+   },
+   "inputs": {
+    "n_used": 11,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 0.78,
+   "max_move_edge": "high",
+   "max_move_pct": 0.78,
+   "n_scan_peers": 11,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.73,
+    "high": 1.937,
+    "low": 1.5978
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 11,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": null,
+    "high": 1.922,
+    "low": 1.605
+   }
+  },
+  "CEFM": {
+   "base_move_pct": 1.84,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 1.84,
+    "high": 1.22,
+    "low": 4.18
+   },
+   "inputs": {
+    "n_used": 4,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 4.18,
+   "max_move_edge": "low",
+   "max_move_pct": 4.18,
+   "n_scan_peers": 4,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 13.3817,
+    "high": 17.2724,
+    "low": 11.447125
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 4,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 13.14,
+    "high": 17.065,
+    "low": 10.9875
+   }
+  },
+  "CERA": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "CFGH": {
+   "base_move_pct": 11.91,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 11.91,
+    "high": 9.25,
+    "low": 3.71
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 11.91,
+   "max_move_edge": "base",
+   "max_move_pct": 11.91,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.367,
+    "high": 3.2775,
+    "low": 1.2759
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 3,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.115,
+    "high": 3.0,
+    "low": 1.325
+   }
+  },
+  "CICH": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 5,
+    "peers": [
+     [
+      "FWRY",
+      16.53
+     ],
+     [
+      "CNFN",
+      18.06
+     ],
+     [
+      "VALU",
+      20.45
+     ],
+     [
+      "BTFH",
+      17.4
+     ],
+     [
+      "HALN",
+      22.6
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 4,
+   "n_study_peers": 5,
+   "params": {},
+   "recomputed": {
+    "base": 18.06,
+    "high": 20.45,
+    "low": 17.4
+   },
+   "rule": "peers_quartiles",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 18.06,
+    "high": 20.45,
+    "low": 17.4
+   }
+  },
+  "CIEB": {
+   "base_move_pct": null,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "high": 0.05,
+    "low": 6.02
+   },
+   "inputs": {
+    "n_used": 7,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 6.02,
+   "max_move_edge": "low",
+   "max_move_pct": 6.02,
+   "n_scan_peers": 7,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.3004,
+    "high": 1.5457,
+    "low": 0.96475
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 7,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": null,
+    "high": 1.545,
+    "low": 0.91
+   }
+  },
+  "CIRA": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 1,
+   "n_study_peers": 1,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": "2026-11-30",
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "CLHO": {
+   "caption_ar": "النطاق من أقل مقارن لوسط المقارنين، والوسط بينهم.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 3,
+    "peers": [
+     [
+      "Mouwasat (Saudi)",
+      14.4
+     ],
+     [
+      "Nozha International Hospital (Egypt, EGX)",
+      24.9
+     ],
+     [
+      "Dr Sulaiman Al Habib (Saudi)",
+      31.6
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 0,
+   "n_study_peers": 3,
+   "params": {
+    "dp": 2
+   },
+   "recomputed": {
+    "base": 19.65,
+    "high": 24.9,
+    "low": 14.4
+   },
+   "rule": "peers_min_to_median",
+   "scan_date": null,
+   "status": "match",
+   "stored": {
+    "base": 19.65,
+    "high": 24.9,
+    "low": 14.4
+   }
+  },
+  "CNFN": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 4,
+    "peers": [
+     [
+      "FWRY",
+      16.53
+     ],
+     [
+      "VALU",
+      20.45
+     ],
+     [
+      "BTFH",
+      33.7
+     ],
+     [
+      "HALN",
+      22.6
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 3,
+   "n_study_peers": 4,
+   "params": {},
+   "recomputed": {
+    "base": 21.525,
+    "high": 25.375,
+    "low": 19.47
+   },
+   "rule": "peers_quartiles",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 21.525,
+    "high": 25.375,
+    "low": 19.47
+   }
+  },
+  "COMI": {
+   "base_move_pct": 0.22,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.22,
+    "high": 1.27,
+    "low": 6.02
+   },
+   "inputs": {
+    "n_used": 7,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 6.02,
+   "max_move_edge": "low",
+   "max_move_pct": 6.02,
+   "n_scan_peers": 7,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.1826,
+    "high": 1.37725,
+    "low": 0.96475
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 7,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.18,
+    "high": 1.3599999999999999,
+    "low": 0.91
+   }
+  },
+  "COPR": {
+   "base_move_pct": 3.44,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 3.44,
+    "high": 1.29,
+    "low": 3.48
+   },
+   "inputs": {
+    "n_used": 6,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 3.48,
+   "max_move_edge": "low",
+   "max_move_pct": 3.48,
+   "n_scan_peers": 6,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.8308,
+    "high": 1.9397,
+    "low": 1.681475
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 6,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.77,
+    "high": 1.915,
+    "low": 1.625
+   }
+  },
+  "COSG": {
+   "base_move_pct": 2.1,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 2.1,
+    "high": 2.39,
+    "low": 0.01
+   },
+   "inputs": {
+    "n_used": 8,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 2.39,
+   "max_move_edge": "high",
+   "max_move_pct": 2.39,
+   "n_scan_peers": 8,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.8748,
+    "high": 6.7333,
+    "low": 3.18765
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 8,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 3.795,
+    "high": 6.576,
+    "low": 3.188
+   }
+  },
+  "CPCI": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 5,
+    "peers": [
+     [
+      "ممفيس للأدوية (مصر): أدوية",
+      13.8
+     ],
+     [
+      "العربية للأدوية (مصر): أدوية",
+      14.13
+     ],
+     [
+      "إيبيكو (مصر): أدوية",
+      15.4
+     ],
+     [
+      "رامدا (مصر): أدوية",
+      26.94
+     ],
+     [
+      "النيل للأدوية (مصر): أدوية",
+      44.34
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 0,
+   "n_study_peers": 5,
+   "params": {},
+   "recomputed": {
+    "base": 15.4,
+    "high": 26.94,
+    "low": 14.13
+   },
+   "rule": "peers_quartiles",
+   "scan_date": null,
+   "status": "match",
+   "stored": {
+    "base": 15.4,
+    "high": 26.94,
+    "low": 14.13
+   }
+  },
+  "CPME": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 1.23,
+    "high": 1.42,
+    "low": 1.04
+   }
+  },
+  "CRST": {
+   "base_move_pct": null,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "high": 2.17,
+    "low": 0.92
+   },
+   "inputs": {
+    "n_used": 5,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 2.17,
+   "max_move_edge": "high",
+   "max_move_pct": 2.17,
+   "n_scan_peers": 5,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.536,
+    "high": 3.576,
+    "low": 1.51
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 5,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": null,
+    "high": 3.5,
+    "low": 1.524
+   }
+  },
+  "CSAG": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "DAPH": {
+   "base_move_pct": 2.89,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 2.89,
+    "high": 2.62,
+    "low": 0.7
+   },
+   "inputs": {
+    "n_used": 12,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 2.89,
+   "max_move_edge": "base",
+   "max_move_pct": 2.89,
+   "n_scan_peers": 12,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.69765,
+    "high": 1.9343,
+    "low": 1.4175
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 12,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.65,
+    "high": 1.885,
+    "low": 1.4275
+   }
+  },
+  "DGTZ": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "DOMT": {
+   "caption_ar": "النطاق أدنى ووسط وأعلى 3 شركات من جدول المقارنة.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 3,
+    "subset_codes": [
+     "OLFI",
+     "JUFO",
+     "EFID"
+    ],
+    "values": [
+     9.86,
+     11.95,
+     13.18
+    ]
+   },
+   "n_scan_peers": 1,
+   "n_study_peers": 4,
+   "params": {
+    "dp": 2,
+    "subset_codes": [
+     "OLFI",
+     "JUFO",
+     "EFID"
+    ]
+   },
+   "recomputed": {
+    "base": 11.95,
+    "high": 13.18,
+    "low": 9.86
+   },
+   "rule": "peers_named_subset_mmm",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 11.95,
+    "high": 13.18,
+    "low": 9.86
+   }
+  },
+  "DSCW": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "DTPP": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "EALR": {
+   "base_move_pct": 2.17,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 2.17,
+    "high": 3.52,
+    "low": 0.0
+   },
+   "inputs": {
+    "n_used": 9,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 3.52,
+   "max_move_edge": "high",
+   "max_move_pct": 3.52,
+   "n_scan_peers": 9,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.576,
+    "high": 6.18,
+    "low": 2.613
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 9,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 3.5,
+    "high": 5.97,
+    "low": 2.613
+   }
+  },
+  "EASB": {
+   "base_move_pct": 12.55,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 12.55,
+    "high": 3.48,
+    "low": 2.39
+   },
+   "inputs": {
+    "n_used": 9,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 12.55,
+   "max_move_edge": "base",
+   "max_move_pct": 12.55,
+   "n_scan_peers": 9,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.6,
+    "high": 3.8079,
+    "low": 1.0054
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 9,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.31,
+    "high": 3.68,
+    "low": 1.03
+   }
+  },
+  "EAST": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "EBSC": {
+   "base_move_pct": 12.55,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 12.55,
+    "high": 5.37,
+    "low": 2.39
+   },
+   "inputs": {
+    "n_used": 9,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 12.55,
+   "max_move_edge": "base",
+   "max_move_pct": 12.55,
+   "n_scan_peers": 9,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.6,
+    "high": 3.7827,
+    "low": 1.0054
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 9,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.31,
+    "high": 3.59,
+    "low": 1.03
+   }
+  },
+  "ECAP": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 3.79,
+    "high": 6.58,
+    "low": 2.86
+   }
+  },
+  "EDFM": {
+   "base_move_pct": 1.92,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 1.92,
+    "high": 1.22,
+    "low": 5.01
+   },
+   "inputs": {
+    "n_used": 4,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 5.01,
+   "max_move_edge": "low",
+   "max_move_pct": 5.01,
+   "n_scan_peers": 4,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 14.32525,
+    "high": 17.2724,
+    "low": 13.433925
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 4,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 14.055,
+    "high": 17.065,
+    "low": 12.7925
+   }
+  },
+  "EEII": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 3.79,
+    "high": 6.58,
+    "low": 2.86
+   }
+  },
+  "EFIC": {
+   "base_move_pct": null,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "high": 0.0,
+    "low": 3.0
+   },
+   "inputs": {
+    "n_used": 5,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 3.0,
+   "max_move_edge": "low",
+   "max_move_pct": 3.0,
+   "n_scan_peers": 5,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.6035,
+    "high": 3.46,
+    "low": 2.3
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 5,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": null,
+    "high": 3.46,
+    "low": 2.233
+   }
+  },
+  "EFID": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "EFIH": {
+   "caption_ar": "النطاق من وسط المقارنين لأعلى ربع، والوسط بينهم.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 5,
+    "peers": [
+     [
+      "StoneCo",
+      3.3
+     ],
+     [
+      "PagSeguro",
+      5.5
+     ],
+     [
+      "Fawry",
+      17.7
+     ],
+     [
+      "Adyen",
+      22.5
+     ],
+     [
+      "Shift4",
+      33.5
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 0,
+   "n_study_peers": 5,
+   "params": {
+    "dp": 1
+   },
+   "recomputed": {
+    "base": 20.1,
+    "high": 22.5,
+    "low": 17.7
+   },
+   "rule": "peers_median_to_q3",
+   "scan_date": null,
+   "status": "match",
+   "stored": {
+    "base": 20.1,
+    "high": 22.5,
+    "low": 17.7
+   }
+  },
+  "EGAL": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "EGAS": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "EGBE": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 1.18,
+    "high": 1.545,
+    "low": 0.925
+   }
+  },
+  "EGCH": {
+   "base_move_pct": 2.86,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 2.86,
+    "high": 20.56,
+    "low": 3.14
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 20.56,
+   "max_move_edge": "high",
+   "max_move_pct": 20.56,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.52,
+    "high": 3.46,
+    "low": 2.3
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 3,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.45,
+    "high": 2.87,
+    "low": 2.23
+   }
+  },
+  "EGREF": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "EGSA": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "EGTS": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "EHDR": {
+   "base_move_pct": 1.36,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 1.36,
+    "high": 0.52,
+    "low": 0.11
+   },
+   "inputs": {
+    "n_used": 12,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 1.36,
+   "max_move_edge": "base",
+   "max_move_pct": 1.36,
+   "n_scan_peers": 12,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.7535,
+    "high": 2.382375,
+    "low": 1.6117
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 12,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.73,
+    "high": 2.37,
+    "low": 1.61
+   }
+  },
+  "ELEC": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 1,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 2.26,
+    "high": 3.53,
+    "low": 1.0
+   }
+  },
+  "ELKA": {
+   "base_move_pct": 1.33,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 1.33,
+    "high": 0.52,
+    "low": 2.18
+   },
+   "inputs": {
+    "n_used": 12,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 2.18,
+   "max_move_edge": "low",
+   "max_move_pct": 2.18,
+   "n_scan_peers": 12,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.8543,
+    "high": 2.382375,
+    "low": 1.655375
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 12,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.83,
+    "high": 2.37,
+    "low": 1.62
+   }
+  },
+  "ELNA": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 5.18,
+    "high": 6.75,
+    "low": 3.4
+   }
+  },
+  "ELSH": {
+   "base_move_pct": 1.33,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 1.33,
+    "high": 0.52,
+    "low": 0.11
+   },
+   "inputs": {
+    "n_used": 12,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 1.33,
+   "max_move_edge": "base",
+   "max_move_pct": 1.33,
+   "n_scan_peers": 12,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.8543,
+    "high": 2.382375,
+    "low": 1.6117
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 12,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.83,
+    "high": 2.37,
+    "low": 1.61
+   }
+  },
+  "ELWA": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 1.71,
+    "high": 1.8,
+    "low": 1.62
+   }
+  },
+  "EMFD": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 5,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 7.5,
+    "high": 9.0,
+    "low": 6.0
+   }
+  },
+  "ENGC": {
+   "base_move_pct": 0.0,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.0,
+    "high": 5.35,
+    "low": 0.01
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 5.35,
+   "max_move_edge": "high",
+   "max_move_pct": 5.35,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.3306,
+    "high": 5.8175,
+    "low": 0.8366
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 3,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.3306258076426065,
+    "high": 5.522109487924332,
+    "low": 0.8365577674601034
+   }
+  },
+  "EOSB": {
+   "base_move_pct": 12.55,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 12.55,
+    "high": 5.37,
+    "low": 2.39
+   },
+   "inputs": {
+    "n_used": 9,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 12.55,
+   "max_move_edge": "base",
+   "max_move_pct": 12.55,
+   "n_scan_peers": 9,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.6,
+    "high": 3.7827,
+    "low": 1.0054
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 9,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.31,
+    "high": 3.59,
+    "low": 1.03
+   }
+  },
+  "EPCO": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "ETEL": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "ETRS": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 2,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 15.0,
+    "high": 15.67,
+    "low": 14.27
+   }
+  },
+  "EXPA": {
+   "base_move_pct": 2.39,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 2.39,
+    "high": 0.05,
+    "low": 5.36
+   },
+   "inputs": {
+    "n_used": 7,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 5.36,
+   "max_move_edge": "low",
+   "max_move_pct": 5.36,
+   "n_scan_peers": 7,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.3004,
+    "high": 1.5457,
+    "low": 1.1063
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 7,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.27,
+    "high": 1.545,
+    "low": 1.05
+   }
+  },
+  "FAIT": {
+   "base_move_pct": 2.39,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 2.39,
+    "high": 0.05,
+    "low": 5.36
+   },
+   "inputs": {
+    "n_used": 7,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 5.36,
+   "max_move_edge": "low",
+   "max_move_pct": 5.36,
+   "n_scan_peers": 7,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.3004,
+    "high": 1.5457,
+    "low": 1.1063
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 7,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.27,
+    "high": 1.545,
+    "low": 1.05
+   }
+  },
+  "FAITA": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 1.315,
+    "high": 1.5925,
+    "low": 0.9925
+   }
+  },
+  "FCMD": {
+   "base_move_pct": 3.84,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 3.84,
+    "high": 3.97,
+    "low": 0.83
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 3.97,
+   "max_move_edge": "high",
+   "max_move_pct": 3.97,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 5.823,
+    "high": 14.86,
+    "low": 3.04
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 3,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 5.6076,
+    "high": 14.2926,
+    "low": 3.0149
+   }
+  },
+  "FERC": {
+   "base_move_pct": 0.72,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.72,
+    "high": 1.59,
+    "low": 1.68
+   },
+   "inputs": {
+    "n_used": 6,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 1.68,
+   "max_move_edge": "low",
+   "max_move_pct": 1.68,
+   "n_scan_peers": 6,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.03175,
+    "high": 3.9952,
+    "low": 2.375875
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 6,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 3.053630342182955,
+    "high": 3.9325648817431516,
+    "low": 2.336563480865744
+   }
+  },
+  "FIRE": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "FNAR": {
+   "base_move_pct": 1.11,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 1.11,
+    "high": 2.39,
+    "low": 0.02
+   },
+   "inputs": {
+    "n_used": 8,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 2.39,
+   "max_move_edge": "high",
+   "max_move_pct": 2.39,
+   "n_scan_peers": 8,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.7764,
+    "high": 6.7333,
+    "low": 2.43655
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 8,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 3.735,
+    "high": 6.576,
+    "low": 2.437
+   }
+  },
+  "FTNS": {
+   "base_move_pct": 11.91,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 11.91,
+    "high": 9.25,
+    "low": 3.71
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 11.91,
+   "max_move_edge": "base",
+   "max_move_pct": 11.91,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.367,
+    "high": 3.2775,
+    "low": 1.2759
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 3,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.115,
+    "high": 3.0,
+    "low": 1.325
+   }
+  },
+  "FWRY": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "own_history: the 9 quarter-end multiples",
+   "n_scan_peers": 0,
+   "n_study_peers": 4,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 18.9,
+    "high": 21.8,
+    "low": 17.2
+   }
+  },
+  "GBCO": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fixed_reference: the three market references and the read date",
+   "n_scan_peers": 2,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 11.3,
+    "high": 13.7,
+    "low": 8.9
+   }
+  },
+  "GDWA": {
+   "base_move_pct": 2.1,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 2.1,
+    "high": 2.39,
+    "low": 0.01
+   },
+   "inputs": {
+    "n_used": 8,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 2.39,
+   "max_move_edge": "high",
+   "max_move_pct": 2.39,
+   "n_scan_peers": 8,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.8748,
+    "high": 6.7333,
+    "low": 3.18765
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 8,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 3.795,
+    "high": 6.576,
+    "low": 3.188
+   }
+  },
+  "GGCC": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "GGRN": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "GIHD": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 6,
+    "peers": [
+     [
+      null,
+      4.416
+     ],
+     [
+      null,
+      7.577
+     ],
+     [
+      null,
+      9.113
+     ],
+     [
+      null,
+      9.663
+     ],
+     [
+      null,
+      10.363
+     ],
+     [
+      null,
+      21.1801
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 6,
+   "n_study_peers": 6,
+   "params": {},
+   "recomputed": {
+    "base": 9.388,
+    "high": 10.188,
+    "low": 7.961
+   },
+   "rule": "peers_quartiles",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 9.388,
+    "high": 10.188,
+    "low": 7.961
+   }
+  },
+  "GMCI": {
+   "base_move_pct": 11.91,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 11.91,
+    "high": 9.25,
+    "low": 3.71
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 11.91,
+   "max_move_edge": "base",
+   "max_move_pct": 11.91,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.367,
+    "high": 3.2775,
+    "low": 1.2759
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 3,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.115,
+    "high": 3.0,
+    "low": 1.325
+   }
+  },
+  "GOUR": {
+   "caption_ar": "النطاق من وسط المقارنين لأعلى ربع، والوسط بينهم.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 4,
+    "peers": [
+     [
+      "مصر للأسواق الحرة (مصر)",
+      12.7
+     ],
+     [
+      "إديتا (مصر): شركة أغذية",
+      12.8
+     ],
+     [
+      "بيم (تركيا)",
+      13.2
+     ],
+     [
+      "المراعي (السعودية): شركة ألبان، مقارنتها بالتجزئة ضعيفة",
+      17.1
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 0,
+   "n_study_peers": 4,
+   "params": {
+    "dp": 1
+   },
+   "recomputed": {
+    "base": 13.6,
+    "high": 14.2,
+    "low": 13.0
+   },
+   "rule": "peers_median_to_q3",
+   "scan_date": null,
+   "status": "match",
+   "stored": {
+    "base": 13.6,
+    "high": 14.2,
+    "low": 13.0
+   }
+  },
+  "GPIM": {
+   "base_move_pct": 3.59,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 3.59,
+    "high": 1.95,
+    "low": 0.45
+   },
+   "inputs": {
+    "n_used": 11,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 3.59,
+   "max_move_edge": "base",
+   "max_move_pct": 3.59,
+   "n_scan_peers": 11,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.73,
+    "high": 1.937,
+    "low": 1.5978
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 11,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.67,
+    "high": 1.9,
+    "low": 1.605
+   }
+  },
+  "GRCA": {
+   "base_move_pct": 10.17,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 10.17,
+    "high": 6.55,
+    "low": 2.39
+   },
+   "inputs": {
+    "n_used": 9,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 10.17,
+   "max_move_edge": "base",
+   "max_move_pct": 10.17,
+   "n_scan_peers": 9,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.6,
+    "high": 3.7827,
+    "low": 1.0054
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 9,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.36,
+    "high": 3.55,
+    "low": 1.03
+   }
+  },
+  "GSSC": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "GTWL": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20,
+    "low": 8.9
+   }
+  },
+  "HALN": {
+   "caption_ar": "النطاق من وسط المقارنين لأعلى ربع، والوسط بينهم.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 4,
+    "peers": [
+     [
+      "فوري (مصر): مدفوعات",
+      16.53
+     ],
+     [
+      "كونتكت المالية القابضة (مصر): تمويل غير مصرفي",
+      18.06
+     ],
+     [
+      "فاليو (مصر): تمويل استهلاكي",
+      20.45
+     ],
+     [
+      "بلتون المالية القابضة (مصر): خدمات مالية",
+      33.7
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 4,
+   "n_study_peers": 4,
+   "params": {
+    "dp": 2
+   },
+   "recomputed": {
+    "base": 21.51,
+    "high": 23.76,
+    "low": 19.26
+   },
+   "rule": "peers_median_to_q3",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 21.51,
+    "high": 23.76,
+    "low": 19.26
+   }
+  },
+  "HBCO": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "HDBK": {
+   "base_move_pct": 0.22,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.22,
+    "high": 1.27,
+    "low": 6.02
+   },
+   "inputs": {
+    "n_used": 7,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 6.02,
+   "max_move_edge": "low",
+   "max_move_pct": 6.02,
+   "n_scan_peers": 7,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.1826,
+    "high": 1.37725,
+    "low": 0.96475
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 7,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.18,
+    "high": 1.36,
+    "low": 0.91
+   }
+  },
+  "HELI": {
+   "base_move_pct": 34.74,
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "edge_moves_pct": {
+    "base": 34.74,
+    "high": 73.12,
+    "low": 15.27
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 73.12,
+   "max_move_edge": "high",
+   "max_move_pct": 73.12,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.9424,
+    "high": 9.3442,
+    "low": 1.5
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "method_question",
+   "store_input": false,
+   "stored": {
+    "base": 2.9765,
+    "high": 5.3974,
+    "low": 1.7703
+   }
+  },
+  "HRHO": {
+   "base_move_pct": 13.1,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 13.1,
+    "high": 1.82,
+    "low": 2.27
+   },
+   "inputs": {
+    "n_used": 9,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 13.1,
+   "max_move_edge": "base",
+   "max_move_pct": 13.1,
+   "n_scan_peers": 9,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.0503,
+    "high": 3.8079,
+    "low": 1.3487
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 9,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 3.51,
+    "high": 3.74,
+    "low": 1.38
+   }
+  },
+  "IBCT": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "ICFC": {
+   "caption_ar": "النطاق أدنى ووسط وأعلى 3 شركات من جدول المقارنة.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 3,
+    "subset_codes": [
+     "MFPC",
+     "ABUK",
+     "SKPC"
+    ],
+    "values": [
+     6.74,
+     9.9,
+     14.8
+    ]
+   },
+   "n_scan_peers": 2,
+   "n_study_peers": 4,
+   "params": {
+    "dp": 2,
+    "subset_codes": [
+     "MFPC",
+     "ABUK",
+     "SKPC"
+    ]
+   },
+   "recomputed": {
+    "base": 9.9,
+    "high": 14.8,
+    "low": 6.74
+   },
+   "rule": "peers_named_subset_mmm",
+   "scan_date": "2026-11-26",
+   "status": "match",
+   "stored": {
+    "base": 9.9,
+    "high": 14.8,
+    "low": 6.74
+   }
+  },
+  "ICID": {
+   "base_move_pct": 2.17,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 2.17,
+    "high": 3.52,
+    "low": 0.0
+   },
+   "inputs": {
+    "n_used": 9,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 3.52,
+   "max_move_edge": "high",
+   "max_move_pct": 3.52,
+   "n_scan_peers": 9,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.576,
+    "high": 6.18,
+    "low": 2.613
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 9,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 3.5,
+    "high": 5.97,
+    "low": 2.613
+   }
+  },
+  "IDRE": {
+   "base_move_pct": 0.17,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.17,
+    "high": 0.08,
+    "low": 0.97
+   },
+   "inputs": {
+    "n_used": 13,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 0.97,
+   "max_move_edge": "low",
+   "max_move_pct": 0.97,
+   "n_scan_peers": 13,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.777,
+    "high": 2.3719,
+    "low": 1.6256
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 13,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.78,
+    "high": 2.37,
+    "low": 1.61
+   }
+  },
+  "IEEC": {
+   "base_move_pct": 1.24,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 1.24,
+    "high": 1.58,
+    "low": 0.73
+   },
+   "inputs": {
+    "n_used": 4,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 1.58,
+   "max_move_edge": "high",
+   "max_move_pct": 1.58,
+   "n_scan_peers": 4,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.543,
+    "high": 3.67555,
+    "low": 1.433
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 4,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.511913957952068,
+    "high": 3.618363455461721,
+    "low": 1.4435320238585543
+   }
+  },
+  "IFAP": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "INEG": {
+   "base_move_pct": 2.17,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 2.17,
+    "high": 3.52,
+    "low": 0.0
+   },
+   "inputs": {
+    "n_used": 9,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 3.52,
+   "max_move_edge": "high",
+   "max_move_pct": 3.52,
+   "n_scan_peers": 9,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.576,
+    "high": 6.18,
+    "low": 2.613
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 9,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 3.5,
+    "high": 5.97,
+    "low": 2.613
+   }
+  },
+  "INFI": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 4,
+    "peers": [
+     [
+      "عبور لاند",
+      8.4
+     ],
+     [
+      "ايسترن كومباني",
+      11.16
+     ],
+     [
+      "إيديتا",
+      12.82
+     ],
+     [
+      "جهينة",
+      11.9
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 4,
+   "n_study_peers": 4,
+   "params": {},
+   "recomputed": {
+    "base": 11.53,
+    "high": 12.13,
+    "low": 10.47
+   },
+   "rule": "peers_quartiles",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 11.53,
+    "high": 12.13,
+    "low": 10.47
+   }
+  },
+  "IRON": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "ISMA": {
+   "base_move_pct": 0.0,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.0,
+    "high": 0.04,
+    "low": 4.4
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 4.4,
+   "max_move_edge": "low",
+   "max_move_pct": 4.4,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 4.95,
+    "high": 8.3932,
+    "low": 1.66
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 3,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 4.95,
+    "high": 8.39,
+    "low": 1.59
+   }
+  },
+  "ISMQ": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "ISPH": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 6,
+    "peers": [
+     [
+      null,
+      18.5
+     ],
+     [
+      null,
+      29.9
+     ],
+     [
+      null,
+      16.0
+     ],
+     [
+      null,
+      14.9
+     ],
+     [
+      null,
+      12.5
+     ],
+     [
+      null,
+      15.0
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 6,
+   "n_study_peers": 6,
+   "params": {},
+   "recomputed": {
+    "base": 15.5,
+    "high": 17.875,
+    "low": 14.925
+   },
+   "rule": "peers_quartiles",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 15.5,
+    "high": 17.875,
+    "low": 14.925
+   }
+  },
+  "JUFO": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 4,
+    "peers": [
+     [
+      "القاهرة للدواجن POUL",
+      6.19
+     ],
+     [
+      "عبور لاند OLFI",
+      8.4
+     ],
+     [
+      "إيسترن كومباني EAST",
+      11.16
+     ],
+     [
+      "إيديتا EFID",
+      12.82
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 4,
+   "n_study_peers": 4,
+   "params": {
+    "dp": 2
+   },
+   "pending": "with DOMT excluded: 7.85 / 9.78 / 11.58, stored 7.3 / 9.78 / 11.99",
+   "recomputed": {
+    "base": 9.78,
+    "high": 11.58,
+    "low": 7.85
+   },
+   "rule": "peers_quartiles",
+   "scan_date": "2026-11-30",
+   "status": "pending_visible_change",
+   "stored": {
+    "base": 9.78,
+    "high": 11.99,
+    "low": 7.3
+   }
+  },
+  "KABO": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "KORA": {
+   "caption_ar": "النطاق من وسط المقارنين لأعلى ربع، والوسط بينهم.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 4,
+    "peers": [
+     [
+      "أوراسكوم كونستراكشن (مصر): مقاولات",
+      5.9
+     ],
+     [
+      "جيزة للمقاولات (مصر)",
+      9.52
+     ],
+     [
+      "السويدي اليكتريك (مصر): بنية طاقة",
+      15.22
+     ],
+     [
+      "الصعيد للمقاولات (مصر)",
+      35.0
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 0,
+   "n_study_peers": 4,
+   "params": {
+    "dp": 1
+   },
+   "recomputed": {
+    "base": 16.3,
+    "high": 20.2,
+    "low": 12.4
+   },
+   "rule": "peers_median_to_q3",
+   "scan_date": null,
+   "status": "match",
+   "stored": {
+    "base": 16.3,
+    "high": 20.2,
+    "low": 12.4
+   }
+  },
+  "KRDI": {
+   "base_move_pct": 2.17,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 2.17,
+    "high": 3.52,
+    "low": 0.0
+   },
+   "inputs": {
+    "n_used": 9,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 3.52,
+   "max_move_edge": "high",
+   "max_move_pct": 3.52,
+   "n_scan_peers": 9,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.576,
+    "high": 6.18,
+    "low": 2.613
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 9,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 3.5,
+    "high": 5.97,
+    "low": 2.613
+   }
+  },
+  "KWIN": {
+   "base_move_pct": 12.55,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 12.55,
+    "high": 3.48,
+    "low": 2.39
+   },
+   "inputs": {
+    "n_used": 9,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 12.55,
+   "max_move_edge": "base",
+   "max_move_pct": 12.55,
+   "n_scan_peers": 9,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.6,
+    "high": 3.8079,
+    "low": 1.0054
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 9,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.31,
+    "high": 3.68,
+    "low": 1.03
+   }
+  },
+  "KZPC": {
+   "base_move_pct": 0.81,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.81,
+    "high": 0.08,
+    "low": 2.42
+   },
+   "inputs": {
+    "n_used": 6,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 2.42,
+   "max_move_edge": "low",
+   "max_move_pct": 2.42,
+   "n_scan_peers": 6,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.46,
+    "high": 3.225,
+    "low": 2.325
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 6,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.48,
+    "high": 3.2225,
+    "low": 2.27
+   }
+  },
+  "LCSW": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 2,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 3.925,
+    "high": 5.52,
+    "low": 2.33
+   }
+  },
+  "LUTS": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 1,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "MAAL": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 6,
+    "peers": [
+     [
+      null,
+      4.416
+     ],
+     [
+      null,
+      7.577
+     ],
+     [
+      null,
+      9.113
+     ],
+     [
+      null,
+      9.663
+     ],
+     [
+      null,
+      10.363
+     ],
+     [
+      null,
+      21.1801
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 6,
+   "n_study_peers": 6,
+   "params": {},
+   "recomputed": {
+    "base": 9.388,
+    "high": 10.188,
+    "low": 7.961
+   },
+   "rule": "peers_quartiles",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 9.388,
+    "high": 10.188,
+    "low": 7.961
+   }
+  },
+  "MASR": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "panel: the 11 codes behind the band",
+   "n_scan_peers": 11,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 1.67,
+    "high": 1.9,
+    "low": 1.605
+   }
+  },
+  "MBEG": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "MBSC": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 2,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 7.1,
+    "high": 7.8,
+    "low": 6.4
+   }
+  },
+  "MCQE": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 4,
+    "peers": [
+     [
+      "العربية للأسمنت",
+      6.04
+     ],
+     [
+      "مصر بني سويف للأسمنت",
+      4.35
+     ],
+     [
+      "أسمنت سيناء",
+      7.03
+     ],
+     [
+      "أسمنت السعودية",
+      9.61
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 0,
+   "n_study_peers": 4,
+   "params": {},
+   "recomputed": {
+    "base": 6.535,
+    "high": 7.675,
+    "low": 5.6175
+   },
+   "rule": "peers_quartiles",
+   "scan_date": null,
+   "status": "rounding_fix",
+   "stored": {
+    "base": 6.54,
+    "high": 7.67,
+    "low": 5.62
+   }
+  },
+  "MCRO": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 5,
+    "peers": [
+     [
+      null,
+      12.5
+     ],
+     [
+      null,
+      14.9
+     ],
+     [
+      null,
+      15.0
+     ],
+     [
+      null,
+      16.0
+     ],
+     [
+      null,
+      29.9
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 5,
+   "n_study_peers": 5,
+   "params": {},
+   "recomputed": {
+    "base": 15.0,
+    "high": 16.0,
+    "low": 14.9
+   },
+   "rule": "peers_quartiles",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 15.0,
+    "high": 16.0,
+    "low": 14.9
+   }
+  },
+  "MEGM": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "MENA": {
+   "base_move_pct": 3.44,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 3.44,
+    "high": 1.29,
+    "low": 3.48
+   },
+   "inputs": {
+    "n_used": 6,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 3.48,
+   "max_move_edge": "low",
+   "max_move_pct": 3.48,
+   "n_scan_peers": 6,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.8308,
+    "high": 1.9397,
+    "low": 1.681475
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 6,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.77,
+    "high": 1.915,
+    "low": 1.625
+   }
+  },
+  "MEPA": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 2,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 0.86,
+    "high": 1.35,
+    "low": 0.37
+   }
+  },
+  "MFPC": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 4,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 7.75,
+    "high": 9.5,
+    "low": 6.0
+   }
+  },
+  "MFSC": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "MHOT": {
+   "base_move_pct": 0.17,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.17,
+    "high": 0.84,
+    "low": 0.19
+   },
+   "inputs": {
+    "n_used": 4,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 0.84,
+   "max_move_edge": "high",
+   "max_move_pct": 0.84,
+   "n_scan_peers": 4,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 5.73,
+    "high": 9.03485,
+    "low": 2.21575
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 4,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 5.74,
+    "high": 8.96,
+    "low": 2.22
+   }
+  },
+  "MICH": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "MILS": {
+   "base_move_pct": 5.08,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 5.08,
+    "high": 3.39,
+    "low": 4.18
+   },
+   "inputs": {
+    "n_used": 4,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 5.08,
+   "max_move_edge": "base",
+   "max_move_pct": 5.08,
+   "n_scan_peers": 4,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 12.96215,
+    "high": 14.115475,
+    "low": 11.447125
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 4,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 12.335,
+    "high": 13.6525,
+    "low": 10.9875
+   }
+  },
+  "MIPH": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 6,
+    "peers": [
+     [
+      "Macro Group Pharmaceutical S.A.E.",
+      18.5
+     ],
+     [
+      "Tenth of Ramadan Pharmaceutical Industries & Diagnostic-Rameda",
+      29.9
+     ],
+     [
+      "Kahira Pharmaceuticals & Chemical Industries Co.",
+      16.0
+     ],
+     [
+      "Arab Pharmaceuticals",
+      15.0
+     ],
+     [
+      "Memphis Pharmaceutical & Chemical Industries",
+      14.9
+     ],
+     [
+      "Alexandria Company for Pharmaceuticals and Chemical Industries",
+      12.5
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 6,
+   "n_study_peers": 6,
+   "params": {},
+   "recomputed": {
+    "base": 15.5,
+    "high": 17.875,
+    "low": 14.925
+   },
+   "rule": "peers_quartiles",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 15.5,
+    "high": 17.875,
+    "low": 14.925
+   }
+  },
+  "MMAT": {
+   "base_move_pct": 0.84,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.84,
+    "high": 0.72,
+    "low": 0.19
+   },
+   "inputs": {
+    "n_used": 4,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 0.84,
+   "max_move_edge": "base",
+   "max_move_pct": 0.84,
+   "n_scan_peers": 4,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.14635,
+    "high": 4.844525,
+    "low": 2.21575
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 4,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 3.12,
+    "high": 4.81,
+    "low": 2.22
+   }
+  },
+  "MOED": {
+   "caption_ar": "النطاق من وسط المقارنين لأعلى ربع، والوسط بينهم.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 3,
+    "peers": [
+     [
+      "عتاد التعليمية (السعودية): مدارس، عملة مربوطة بالدولار",
+      11.48
+     ],
+     [
+      "القاهرة للاستثمار - سيرا (مصر): تعليم",
+      19.33
+     ],
+     [
+      "تعليم لإدارة المدارس (مصر)",
+      26.25
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 0,
+   "n_study_peers": 3,
+   "params": {
+    "dp": 1
+   },
+   "recomputed": {
+    "base": 21.1,
+    "high": 22.8,
+    "low": 19.3
+   },
+   "rule": "peers_median_to_q3",
+   "scan_date": null,
+   "status": "match",
+   "stored": {
+    "base": 21.1,
+    "high": 22.8,
+    "low": 19.3
+   }
+  },
+  "MOIL": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "MOIN": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "MOSC": {
+   "base_move_pct": 0.0,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.0,
+    "high": 0.0,
+    "low": 0.53
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 0.53,
+   "max_move_edge": "low",
+   "max_move_pct": 0.53,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.61,
+    "high": 13.3797,
+    "low": 1.89
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 3,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.61,
+    "high": 13.38,
+    "low": 1.88
+   }
+  },
+  "MPCI": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 5,
+   "n_study_peers": 5,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 15.0,
+    "high": 17.0,
+    "low": 13.0
+   }
+  },
+  "MPCO": {
+   "base_move_pct": 0.0,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.0,
+    "high": 0.04,
+    "low": 4.4
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 4.4,
+   "max_move_edge": "low",
+   "max_move_pct": 4.4,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 4.95,
+    "high": 7.5873,
+    "low": 1.66
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 3,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 4.95,
+    "high": 7.59,
+    "low": 1.59
+   }
+  },
+  "MPRC": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "MTIE": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "NAHO": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 1,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 1.42,
+    "high": 3.57,
+    "low": 1.04
+   }
+  },
+  "NAPR": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "NARE": {
+   "base_move_pct": 3.44,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 3.44,
+    "high": 1.29,
+    "low": 3.48
+   },
+   "inputs": {
+    "n_used": 6,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 3.48,
+   "max_move_edge": "low",
+   "max_move_pct": 3.48,
+   "n_scan_peers": 6,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.8308,
+    "high": 1.9397,
+    "low": 1.681475
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 6,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.77,
+    "high": 1.915,
+    "low": 1.625
+   }
+  },
+  "NCCW": {
+   "base_move_pct": 0.92,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.92,
+    "high": 2.18,
+    "low": 0.0
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 2.18,
+   "max_move_edge": "high",
+   "max_move_pct": 2.18,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.51,
+    "high": 3.576,
+    "low": 1.202
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 3,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.524,
+    "high": 3.4998,
+    "low": 1.202
+   }
+  },
+  "NEDA": {
+   "base_move_pct": 20.35,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 20.35,
+    "high": 2.04,
+    "low": 3.0
+   },
+   "inputs": {
+    "n_used": 5,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 20.35,
+   "max_move_edge": "base",
+   "max_move_pct": 20.35,
+   "n_scan_peers": 5,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.46,
+    "high": 4.1736,
+    "low": 2.3
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 5,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.875,
+    "high": 4.0901,
+    "low": 2.233
+   }
+  },
+  "NHPS": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 6,
+    "peers": [
+     [
+      null,
+      4.416
+     ],
+     [
+      null,
+      7.577
+     ],
+     [
+      null,
+      9.113
+     ],
+     [
+      null,
+      9.663
+     ],
+     [
+      null,
+      10.363
+     ],
+     [
+      null,
+      21.1801
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 6,
+   "n_study_peers": 6,
+   "params": {},
+   "recomputed": {
+    "base": 9.388,
+    "high": 10.188,
+    "low": 7.961
+   },
+   "rule": "peers_quartiles",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 9.388,
+    "high": 10.188,
+    "low": 7.961
+   }
+  },
+  "NINH": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 2,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 5.5625,
+    "high": 5.608,
+    "low": 5.517
+   }
+  },
+  "NIPH": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 6,
+   "n_study_peers": 6,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 16.0,
+    "high": 20.0,
+    "low": 13.0
+   }
+  },
+  "OBRI": {
+   "base_move_pct": 1.36,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 1.36,
+    "high": 0.99,
+    "low": 0.11
+   },
+   "inputs": {
+    "n_used": 12,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 1.36,
+   "max_move_edge": "base",
+   "max_move_pct": 1.36,
+   "n_scan_peers": 12,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.7535,
+    "high": 2.06025,
+    "low": 1.6117
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 12,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.73,
+    "high": 2.04,
+    "low": 1.61
+   }
+  },
+  "OCDI": {
+   "base_move_pct": 2.89,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 2.89,
+    "high": 1.29,
+    "low": 1.16
+   },
+   "inputs": {
+    "n_used": 10,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 2.89,
+   "max_move_edge": "base",
+   "max_move_pct": 2.89,
+   "n_scan_peers": 10,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.69765,
+    "high": 1.9397,
+    "low": 1.5839
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 10,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.65,
+    "high": 1.915,
+    "low": 1.6025
+   }
+  },
+  "OCPH": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 6,
+    "peers": [
+     [
+      null,
+      18.5
+     ],
+     [
+      null,
+      29.9
+     ],
+     [
+      null,
+      16.0
+     ],
+     [
+      null,
+      15.0
+     ],
+     [
+      null,
+      14.9
+     ],
+     [
+      null,
+      12.5
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 6,
+   "n_study_peers": 6,
+   "params": {},
+   "recomputed": {
+    "base": 15.5,
+    "high": 17.875,
+    "low": 14.925
+   },
+   "rule": "peers_quartiles",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 15.5,
+    "high": 17.875,
+    "low": 14.925
+   }
+  },
+  "ODIN": {
+   "base_move_pct": 3.74,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 3.74,
+    "high": 2.95,
+    "low": 2.35
+   },
+   "inputs": {
+    "n_used": 10,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 3.74,
+   "max_move_edge": "base",
+   "max_move_pct": 3.74,
+   "n_scan_peers": 10,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.82515,
+    "high": 3.8016,
+    "low": 1.091225
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 10,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.935,
+    "high": 3.6925,
+    "low": 1.1175
+   }
+  },
+  "OFH": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 2,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 2.8058,
+    "high": 3.57,
+    "low": 1.42
+   }
+  },
+  "OIH": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "OLFI": {
+   "caption_ar": "النطاق أدنى ووسط وأعلى مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 3,
+    "peers": [
+     [
+      null,
+      7.25
+     ],
+     [
+      null,
+      11.95
+     ],
+     [
+      null,
+      13.53
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 3,
+   "n_study_peers": 3,
+   "params": {},
+   "recomputed": {
+    "base": 11.95,
+    "high": 13.53,
+    "low": 7.25
+   },
+   "rule": "peers_mmm",
+   "scan_date": "2026-11-26",
+   "status": "match",
+   "stored": {
+    "base": 11.95,
+    "high": 13.53,
+    "low": 7.25
+   }
+  },
+  "ORAS": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 6,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "ORHD": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "panel: the 11 codes behind the band, self excluded",
+   "n_scan_peers": 10,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 1.65,
+    "high": 1.8925,
+    "low": 1.6025
+   }
+  },
+  "ORWE": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "PHAR": {
+   "base_move_pct": 5.68,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 5.68,
+    "high": 6.15,
+    "low": 2.77
+   },
+   "inputs": {
+    "n_used": 10,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 6.15,
+   "max_move_edge": "high",
+   "max_move_pct": 6.15,
+   "n_scan_peers": 10,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 5.565,
+    "high": 8.5925,
+    "low": 4.355
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 10,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 5.9,
+    "high": 8.095,
+    "low": 4.2375
+   }
+  },
+  "PHDC": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 4,
+    "peers": [
+     [
+      "مدينة مصر",
+      4.84
+     ],
+     [
+      "إعمار مصر",
+      6.03
+     ],
+     [
+      "طلعت مصطفى",
+      7.94
+     ],
+     [
+      "سوديك",
+      8.9
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 0,
+   "n_study_peers": 4,
+   "params": {},
+   "recomputed": {
+    "base": 6.985,
+    "high": 8.18,
+    "low": 5.7325
+   },
+   "rule": "peers_quartiles",
+   "scan_date": null,
+   "status": "match",
+   "stored": {
+    "base": 6.99,
+    "high": 8.18,
+    "low": 5.73
+   }
+  },
+  "PHGC": {
+   "base_move_pct": 11.91,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 11.91,
+    "high": 9.25,
+    "low": 3.71
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 11.91,
+   "max_move_edge": "base",
+   "max_move_pct": 11.91,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 2.367,
+    "high": 3.2775,
+    "low": 1.2759
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 3,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 2.115,
+    "high": 3.0,
+    "low": 1.325
+   }
+  },
+  "PHTV": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "POUL": {
+   "caption_ar": "النطاق أدنى ووسط وأعلى مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 3,
+    "peers": [
+     [
+      "أوبور لاند للصناعات الغذائية (OLFI)",
+      9.86
+     ],
+     [
+      "جهينة للصناعات الغذائية (JUFO)، من القوائم",
+      11.95
+     ],
+     [
+      "إيديتا للصناعات الغذائية (EFID)",
+      13.18
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 3,
+   "n_study_peers": 3,
+   "params": {},
+   "recomputed": {
+    "base": 11.95,
+    "high": 13.18,
+    "low": 9.86
+   },
+   "rule": "peers_mmm",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 11.95,
+    "high": 13.18,
+    "low": 9.86
+   }
+  },
+  "PRCL": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "PRDC": {
+   "base_move_pct": 1.65,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 1.65,
+    "high": 0.48,
+    "low": 0.26
+   },
+   "inputs": {
+    "n_used": 12,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 1.65,
+   "max_move_edge": "base",
+   "max_move_pct": 1.65,
+   "n_scan_peers": 12,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.7535,
+    "high": 2.049775,
+    "low": 1.6117
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 12,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.725,
+    "high": 2.04,
+    "low": 1.6075
+   }
+  },
+  "PRMH": {
+   "base_move_pct": 13.1,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 13.1,
+    "high": 1.82,
+    "low": 2.39
+   },
+   "inputs": {
+    "n_used": 9,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 13.1,
+   "max_move_edge": "base",
+   "max_move_pct": 13.1,
+   "n_scan_peers": 9,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.0503,
+    "high": 3.8079,
+    "low": 1.0054
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 9,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 3.51,
+    "high": 3.74,
+    "low": 1.03
+   }
+  },
+  "QNBE": {
+   "base_move_pct": 0.22,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.22,
+    "high": 10.86,
+    "low": 4.3
+   },
+   "inputs": {
+    "n_used": 7,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 10.86,
+   "max_move_edge": "high",
+   "max_move_pct": 10.86,
+   "n_scan_peers": 7,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.1826,
+    "high": 1.37725,
+    "low": 0.96475
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 7,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.18,
+    "high": 1.545,
+    "low": 0.925
+   }
+  },
+  "RACC": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "RAKT": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "RAYA": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 4,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "RKAZ": {
+   "base_move_pct": 1.26,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 1.26,
+    "high": 2.65,
+    "low": 1.91
+   },
+   "inputs": {
+    "n_used": 4,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 2.65,
+   "max_move_edge": "high",
+   "max_move_pct": 2.65,
+   "n_scan_peers": 4,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.8256,
+    "high": 2.149825,
+    "low": 1.540925
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 4,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.8028,
+    "high": 2.0943,
+    "low": 1.5121
+   }
+  },
+  "RMDA": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 5,
+   "n_study_peers": 5,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 19.0,
+    "high": 22.0,
+    "low": 16.0
+   }
+  },
+  "ROTO": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "RREI": {
+   "base_move_pct": 3.59,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 3.59,
+    "high": 1.95,
+    "low": 0.45
+   },
+   "inputs": {
+    "n_used": 11,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 3.59,
+   "max_move_edge": "base",
+   "max_move_pct": 3.59,
+   "n_scan_peers": 11,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.73,
+    "high": 1.937,
+    "low": 1.5978
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 11,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.67,
+    "high": 1.9,
+    "low": 1.605
+   }
+  },
+  "RUBX": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 2,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-26",
+   "status": "constant",
+   "stored": {
+    "base": 2.01465,
+    "high": 3.6604,
+    "low": 0.3689
+   }
+  },
+  "SAUD": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 6,
+    "peers": [
+     [
+      "البنك التجاري الدولي",
+      6.29
+     ],
+     [
+      "مصرف أبوظبي الإسلامي",
+      4.2
+     ],
+     [
+      "البنك المصري لتنمية الصادرات",
+      3.91
+     ],
+     [
+      "كريدي أجريكول مصر",
+      7.88
+     ],
+     [
+      "بنك فيصل الإسلامي",
+      4.19
+     ],
+     [
+      "بنك التعمير والإسكان",
+      6.37
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 0,
+   "n_study_peers": 6,
+   "params": {},
+   "recomputed": {
+    "base": 5.245,
+    "high": 6.35,
+    "low": 4.1925
+   },
+   "rule": "peers_quartiles",
+   "scan_date": null,
+   "status": "match",
+   "stored": {
+    "base": 5.25,
+    "high": 6.35,
+    "low": 4.19
+   }
+  },
+  "SCEM": {
+   "base_move_pct": 6.95,
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "edge_moves_pct": {
+    "base": 6.95,
+    "high": 3.35,
+    "low": 103.41
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 103.41,
+   "max_move_edge": "low",
+   "max_move_pct": 103.41,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.88,
+    "high": 4.04,
+    "low": 1.0974
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "method_question",
+   "store_input": false,
+   "stored": {
+    "base": 3.6279,
+    "high": 3.9092,
+    "low": 0.5395
+   }
+  },
+  "SCFM": {
+   "base_move_pct": 1.92,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 1.92,
+    "high": 1.22,
+    "low": 4.07
+   },
+   "inputs": {
+    "n_used": 4,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 4.07,
+   "max_move_edge": "low",
+   "max_move_pct": 4.07,
+   "n_scan_peers": 4,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 14.32525,
+    "high": 17.2724,
+    "low": 12.86245
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 4,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 14.055,
+    "high": 17.065,
+    "low": 12.36
+   }
+  },
+  "SCTS": {
+   "caption_ar": "النطاق من وسط المقارنين لأعلى ربع، والوسط بينهم.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 4,
+    "peers": [
+     [
+      "راية كونتاكت سنتر (مصر): مراكز اتصال",
+      5.95
+     ],
+     [
+      "راية القابضة (مصر): قابضة متنوعة",
+      12.49
+     ],
+     [
+      "فوري (مصر): مدفوعات إلكترونية",
+      16.53
+     ],
+     [
+      "إى فاينانس (مصر): مدفوعات حكومية",
+      32.63
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 0,
+   "n_study_peers": 4,
+   "params": {
+    "dp": 1
+   },
+   "recomputed": {
+    "base": 17.5,
+    "high": 20.6,
+    "low": 14.5
+   },
+   "rule": "peers_median_to_q3",
+   "scan_date": null,
+   "status": "match",
+   "stored": {
+    "base": 17.5,
+    "high": 20.6,
+    "low": 14.5
+   }
+  },
+  "SDTI": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "SEIG": {
+   "base_move_pct": 5.42,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 5.42,
+    "high": 6.11,
+    "low": 3.19
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 6.11,
+   "max_move_edge": "high",
+   "max_move_pct": 6.11,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.8182,
+    "high": 3.1003,
+    "low": 0.7091
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 3,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.9224,
+    "high": 2.9217,
+    "low": 0.6872
+   }
+  },
+  "SIPC": {
+   "base_move_pct": null,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "high": 2.02,
+    "low": 0.0
+   },
+   "inputs": {
+    "n_used": 9,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 2.02,
+   "max_move_edge": "high",
+   "max_move_pct": 2.02,
+   "n_scan_peers": 9,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 5.46,
+    "high": 6.8,
+    "low": 4.14
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 9,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": null,
+    "high": 6.94,
+    "low": 4.14
+   }
+  },
+  "SKPC": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 1,
+   "n_study_peers": 4,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 9.0,
+    "high": 11.0,
+    "low": 7.0
+   }
+  },
+  "SMFR": {
+   "base_move_pct": 0.71,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.71,
+    "high": 1.59,
+    "low": 1.69
+   },
+   "inputs": {
+    "n_used": 6,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 1.69,
+   "max_move_edge": "low",
+   "max_move_pct": 1.69,
+   "n_scan_peers": 6,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.03175,
+    "high": 3.9952,
+    "low": 2.375875
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 6,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 3.0535,
+    "high": 3.9325,
+    "low": 2.3365
+   }
+  },
+  "SNFC": {
+   "base_move_pct": 2.13,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 2.13,
+    "high": 12.25,
+    "low": 6.68
+   },
+   "inputs": {
+    "n_used": 4,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "high",
+   "max_edge_move_pct": 12.25,
+   "max_move_edge": "high",
+   "max_move_pct": 12.25,
+   "n_scan_peers": 4,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 4.32,
+    "high": 5.3375,
+    "low": 3.535
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 4,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 4.23,
+    "high": 4.755,
+    "low": 3.788
+   }
+  },
+  "SPIN": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "SPMD": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "note": "no stored multiples",
+   "params": {
+    "dp": 1
+   },
+   "rule": "peers_median_to_q3",
+   "scan_date": null,
+   "status": "no_input",
+   "stored": {
+    "base": 7.2,
+    "high": 8.8,
+    "low": 5.5
+   }
+  },
+  "SUGR": {
+   "caption_ar": "النطاق أدنى ووسط وأعلى مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 3,
+    "peers": [
+     [
+      "أوبور لاند (OLFI)",
+      9.86
+     ],
+     [
+      "جهينة (JUFO)، من القوائم",
+      11.95
+     ],
+     [
+      "إيديتا (EFID)",
+      13.18
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 3,
+   "n_study_peers": 3,
+   "params": {},
+   "recomputed": {
+    "base": 11.95,
+    "high": 13.18,
+    "low": 9.86
+   },
+   "rule": "peers_mmm",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 11.95,
+    "high": 13.18,
+    "low": 9.86
+   }
+  },
+  "SVCE": {
+   "base_move_pct": 0.77,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 0.77,
+    "high": 13.12,
+    "low": 19.32
+   },
+   "inputs": {
+    "n_used": 3,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_mmm",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 19.32,
+   "max_move_edge": "low",
+   "max_move_pct": 19.32,
+   "n_scan_peers": 3,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 3.88,
+    "high": 4.04,
+    "low": 2.8559
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 3,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 3.91,
+    "high": 4.65,
+    "low": 3.54
+   }
+  },
+  "SWDY": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 6,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 15.35,
+    "high": 18.0,
+    "low": 12.7
+   }
+  },
+  "TALM": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "TANM": {
+   "base_move_pct": 3.44,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 3.44,
+    "high": 1.29,
+    "low": 3.48
+   },
+   "inputs": {
+    "n_used": 6,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "low",
+   "max_edge_move_pct": 3.48,
+   "max_move_edge": "low",
+   "max_move_pct": 3.48,
+   "n_scan_peers": 6,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.8308,
+    "high": 1.9397,
+    "low": 1.681475
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 6,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.77,
+    "high": 1.915,
+    "low": 1.625
+   }
+  },
+  "TAQA": {
+   "caption_ar": "النطاق من وسط المقارنين لأعلى ربع، والوسط بينهم.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 4,
+    "peers": [
+     [
+      "وقود (قطر): توزيع وقود",
+      12.03
+     ],
+     [
+      "أدنوك للتوزيع (الإمارات)",
+      13.61
+     ],
+     [
+      "السويدي اليكتريك (مصر): بنية طاقة",
+      15.22
+     ],
+     [
+      "أدنوك للغاز (الإمارات)",
+      17.04
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 0,
+   "n_study_peers": 4,
+   "params": {
+    "dp": 1
+   },
+   "recomputed": {
+    "base": 15.0,
+    "high": 15.7,
+    "low": 14.4
+   },
+   "rule": "peers_median_to_q3",
+   "scan_date": null,
+   "status": "match",
+   "stored": {
+    "base": 15.0,
+    "high": 15.7,
+    "low": 14.4
+   }
+  },
+  "TMGH": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "panel: the 11 codes behind the band, self excluded",
+   "n_scan_peers": 10,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "constant",
+   "stored": {
+    "base": 1.725,
+    "high": 1.915,
+    "low": 1.6025
+   }
+  },
+  "TRTO": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "TWSA": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "TYCN": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "UBEE": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 1.18,
+    "high": 1.545,
+    "low": 0.925
+   }
+  },
+  "UEFM": {
+   "base_move_pct": 5.08,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 5.08,
+    "high": 4.95,
+    "low": 4.18
+   },
+   "inputs": {
+    "n_used": 4,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 5.08,
+   "max_move_edge": "base",
+   "max_move_pct": 5.08,
+   "n_scan_peers": 4,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 12.96215,
+    "high": 16.643075,
+    "low": 11.447125
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 4,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 12.335,
+    "high": 15.8575,
+    "low": 10.9875
+   }
+  },
+  "UEGC": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "one usable multiple: below the floor of 3",
+   "n_scan_peers": 1,
+   "n_study_peers": 1,
+   "params": {},
+   "rule": "constant",
+   "scan_date": "2026-11-26",
+   "status": "constant",
+   "stored": {
+    "base": 8.9,
+    "high": 13.7,
+    "low": 5.88
+   }
+  },
+  "UNIP": {
+   "caption_ar": null,
+   "intended_rule": "peers_quartiles",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "rule": "no_band",
+   "scan_date": null,
+   "status": "no_band",
+   "stored": {
+    "base": null,
+    "high": null,
+    "low": null
+   }
+  },
+  "UNIT": {
+   "base_move_pct": 3.59,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 3.59,
+    "high": 1.95,
+    "low": 0.45
+   },
+   "inputs": {
+    "n_used": 11,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 3.59,
+   "max_move_edge": "base",
+   "max_move_pct": 3.59,
+   "n_scan_peers": 11,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.73,
+    "high": 1.937,
+    "low": 1.5978
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 11,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.67,
+    "high": 1.9,
+    "low": 1.605
+   }
+  },
+  "UPMS": {
+   "caption_ar": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
+   "caption_key": "estimate",
+   "intended_rule": "peers_quartiles",
+   "missing_input": "fewer than 3 usable multiples, study and scan",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "constant",
+   "scan_date": null,
+   "status": "constant",
+   "stored": {
+    "base": 3.79,
+    "high": 6.58,
+    "low": 2.86
+   }
+  },
+  "UTOP": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 5,
+    "peers": [
+     [
+      null,
+      4.416
+     ],
+     [
+      null,
+      7.577
+     ],
+     [
+      null,
+      9.113
+     ],
+     [
+      null,
+      9.663
+     ],
+     [
+      null,
+      10.363
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 5,
+   "n_study_peers": 5,
+   "params": {},
+   "recomputed": {
+    "base": 9.113,
+    "high": 9.663,
+    "low": 7.577
+   },
+   "rule": "peers_quartiles",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 9.113,
+    "high": 9.663,
+    "low": 7.577
+   }
+  },
+  "VALU": {
+   "caption_ar": "النطاق من أرباع مضاعفات المقارنين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 4,
+    "peers": [
+     [
+      "FWRY",
+      16.53
+     ],
+     [
+      "CNFN",
+      18.06
+     ],
+     [
+      "BTFH",
+      17.4
+     ],
+     [
+      "HALN",
+      22.6
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 3,
+   "n_study_peers": 4,
+   "params": {},
+   "recomputed": {
+    "base": 17.73,
+    "high": 19.195,
+    "low": 17.1825
+   },
+   "rule": "peers_quartiles",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 17.73,
+    "high": 19.195,
+    "low": 17.1825
+   }
+  },
+  "VERT": {
+   "caption_ar": "النطاق من وسط المقارنين لأعلى ربع، والوسط بينهم.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 5,
+    "peers": [
+     [
+      "أموك (مصر): زيوت وتكرير",
+      4.5
+     ],
+     [
+      "مصر بني سويف للأسمنت - قنا (مصر): أسمنت",
+      6.52
+     ],
+     [
+      "مصر للألومنيوم (مصر): ألومنيوم",
+      7.79
+     ],
+     [
+      "ذو الفقار للشرق الأوسط (مصر): صناعة",
+      9.11
+     ],
+     [
+      "مصر للكيماويات MICH (مصر): كيماويات",
+      9.16
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 1,
+   "n_study_peers": 5,
+   "params": {
+    "dp": 1
+   },
+   "recomputed": {
+    "base": 8.5,
+    "high": 9.1,
+    "low": 7.8
+   },
+   "rule": "peers_median_to_q3",
+   "scan_date": "2026-11-30",
+   "status": "match",
+   "stored": {
+    "base": 8.5,
+    "high": 9.1,
+    "low": 7.8
+   }
+  },
+  "VLMRA": {
+   "caption_ar": "أرباع المقارنين بعد خصم 15% من الطرفين.",
+   "caption_key": "computed_rule",
+   "inputs": {
+    "n_used": 5,
+    "peers": [
+     [
+      "موبكو",
+      7.03
+     ],
+     [
+      "أبوقير",
+      7.86
+     ],
+     [
+      "الدولية للأسمدة والكيماويات",
+      10.2
+     ],
+     [
+      "سيدي كرير للبتروكيماويات",
+      10.5
+     ],
+     [
+      "أدكو",
+      14.07
+     ]
+    ],
+    "source": "study.peers"
+   },
+   "n_scan_peers": 0,
+   "n_study_peers": 5,
+   "params": {
+    "discount": 0.15,
+    "dp": 2
+   },
+   "pending": "high 8.92 -> 8.93 (decimal half-up)",
+   "recomputed": {
+    "base": 8.67,
+    "high": 8.93,
+    "low": 6.68
+   },
+   "rule": "peers_quartiles_discount",
+   "scan_date": null,
+   "status": "pending_visible_change",
+   "stored": {
+    "base": 8.67,
+    "high": 8.92,
+    "low": 6.68
+   }
+  },
+  "WCDF": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "WKOL": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "ZEOT": {
+   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
+   "caption_key": "coverage",
+   "n_scan_peers": 0,
+   "n_study_peers": 0,
+   "params": {},
+   "rule": "coverage_band",
+   "scan_date": null,
+   "status": "coverage_band",
+   "stored": {
+    "base": 13.7,
+    "high": 20.0,
+    "low": 8.9
+   }
+  },
+  "ZMID": {
+   "base_move_pct": 3.59,
+   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
+   "caption_key": "older_multiples",
+   "edge_moves_pct": {
+    "base": 3.59,
+    "high": 1.95,
+    "low": 0.45
+   },
+   "inputs": {
+    "n_used": 11,
+    "session": "2026-11-30",
+    "source": "scan.peers"
+   },
+   "intended_rule": "peers_quartiles",
+   "max_edge_move_edge": "base",
+   "max_edge_move_pct": 3.59,
+   "max_move_edge": "base",
+   "max_move_pct": 3.59,
+   "n_scan_peers": 11,
+   "n_study_peers": 0,
+   "params": {
+    "scan_fallback": true
+   },
+   "recomputed": {
+    "base": 1.73,
+    "high": 1.937,
+    "low": 1.5978
+   },
+   "rule": "constant",
+   "scan_date": "2026-11-30",
+   "status": "adopt_scan_band",
+   "store_input": {
+    "file": "fairvalue/band_inputs.json",
+    "n_used": 11,
+    "session": "2026-11-30"
+   },
+   "stored": {
+    "base": 1.67,
+    "high": 1.9,
+    "low": 1.605
+   }
+  }
+ },
+ "schema": 2,
+ "store_input_target": {
+  "file": "fairvalue/band_inputs.json",
+  "note": "peer inputs go to a pipeline file; the served studies_rest/pb/*.json are not written here, so D1 stays as written"
+ }
+}
