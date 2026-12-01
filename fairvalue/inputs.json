@@ -6851,52 +6851,52 @@
   },
   "HELI": {
    "code": "HELI",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-01",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 3,
    "stored_range": {
-    "low": 4.62,
-    "base": 7.77,
-    "high": 14.09
+    "low": 4.95,
+    "base": 8.5,
+    "high": 15.48
    },
-   "stored_width_pct": 205.0,
+   "stored_width_pct": 212.7,
    "method": "pb",
    "base": 2.61,
    "base_date": "2026-11-26",
    "base_source": "field:bvps",
    "base_snippet": null,
    "mult": {
-    "low": 1.7703,
-    "base": 2.9765,
-    "high": 5.3974
+    "low": 1.895,
+    "base": 3.255,
+    "high": 5.93
    },
-   "mult_source": "مكرر القيمة الدفترية من 1.7703 (الربع الأول) لـ 5.3974 (الربع الأعلى) في 4 شركات، والوسيط 2.9765 هو الرقم الأوسط في النطاق",
-   "mult_date": "2026-11-26",
+   "mult_source": "مكرر القيمة الدفترية من 1.895 (الربع الأول) لـ 5.93 (الربع الأعلى) في 4 شركات، والوسيط 3.255 هو الرقم الأوسط في النطاق",
+   "mult_date": "2026-12-01",
    "peers": [
     {
      "code": "IDRE",
-     "multiple": null,
-     "date": "2026-11-26",
+     "multiple": 10.19,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "GIHD",
-     "multiple": null,
-     "date": "2026-11-26",
+     "multiple": 4.51,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "ORHD",
-     "multiple": null,
-     "date": "2026-11-26",
+     "multiple": 2.0,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "RREI",
-     "multiple": null,
-     "date": "2026-11-26",
+     "multiple": 1.58,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     }
    ],
@@ -11966,64 +11966,64 @@
   },
   "SMFR": {
    "code": "SMFR",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-01",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
-    "low": 509.68,
-    "base": 666.09,
-    "high": 857.84
+    "low": 524.15,
+    "base": 649.51,
+    "high": 908.4
    },
-   "stored_width_pct": 68.3,
+   "stored_width_pct": 73.3,
    "method": "pb",
    "base": 218.14,
    "base_date": "بتاريخ 30 سبتمبر 2026",
    "base_source": "field:bvps",
    "base_snippet": null,
    "mult": {
-    "low": 2.3365,
-    "base": 3.0535,
-    "high": 3.9325
+    "low": 2.4028,
+    "base": 2.9775,
+    "high": 4.1643
    },
-   "mult_source": "مكرر القيمة الدفترية من 2.3365 (الربع الأول) لـ 3.9325 (الربع الأعلى) بالاستكمال في 6 شركات، والوسيط 3.0535 هو الرقم الأوسط في النطاق",
-   "mult_date": "2026-11-26",
+   "mult_source": "مكرر القيمة الدفترية من 2.4028 (الربع الأول) لـ 4.1643 (الربع الأعلى) بالاستكمال في 6 شركات، والوسيط 2.9775 هو الرقم الأوسط في النطاق",
+   "mult_date": "2026-12-01",
    "peers": [
     {
      "code": "ABUK",
-     "multiple": 3.46,
-     "date": "2026-11-26",
+     "multiple": 3.319,
+     "date": "2026-12-01",
      "source": "TradingView market data"
     },
     {
      "code": "EFIC",
-     "multiple": 4.9119,
-     "date": "2026-11-26",
+     "multiple": 5.073,
+     "date": "2026-12-01",
      "source": "TradingView market data"
     },
     {
      "code": "EGCH",
-     "multiple": 0.4672,
-     "date": "2026-11-26",
+     "multiple": 0.469,
+     "date": "2026-12-01",
      "source": "TradingView market data"
     },
     {
      "code": "MFPC",
-     "multiple": 2.233,
-     "date": "2026-11-26",
+     "multiple": 2.325,
+     "date": "2026-12-01",
      "source": "TradingView market data"
     },
     {
      "code": "NEDA",
-     "multiple": 2.6473,
-     "date": "2026-11-26",
+     "multiple": 2.636,
+     "date": "2026-12-01",
      "source": "TradingView market data"
     },
     {
      "code": "RKAZ",
-     "multiple": 4.0901,
-     "date": "2026-11-26",
+     "multiple": 4.446,
+     "date": "2026-12-01",
      "source": "TradingView market data"
     }
    ],
