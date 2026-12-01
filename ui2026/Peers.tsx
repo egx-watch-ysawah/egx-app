@@ -1,3 +1,5 @@
+import {guarded} from '../valuationGuard';
+import {ClosedValuation} from './ClosedValuation';
 import React from 'react';
 import { useStatus, useCur, gapOn, useLabel } from './StockStatus';
 import { useStarta, inSessionNow } from '../feed';
@@ -57,7 +59,7 @@ function Metric({ code, s, k, cw, tvD }: { code: string; s: any; k: 'pb' | 'pe';
     <p>{code === 'COMI' && !isPb ? '' : (EX[code] || '')}{s.feed_industry && (s.group === s.feed_industry || (GR.findIndex(x => String(s.group).startsWith(x[0])) >= 0 && GR.findIndex(x => String(s.group).startsWith(x[0])) === GR.findIndex(x => String(s.feed_industry).startsWith(x[0])))) ? 'المجموعة حسب تصنيف مزود البيانات' : 'المجموعة مش تصنيف البورصة الرسمي'}: {grAr(s.group)} ({n} {co(n)}){small ? '، وده عدد صغير فالمقارنة تقريبية' : ''}.</p></div>;
   return { head, det };
 }
-export function Peers({ code }: { code: string }) {
+function LegacyPeers({ code }: { code: string }) {
   const st = useStatus(code); const cu = useCur(code); const lb = useLabel(code);
   const hol = useHolidays(); const fd = useStarta(); const lst = useLiveStore(); const tvf = useTvFile();
   const [j, setJ] = React.useState<any>(undefined);
@@ -82,3 +84,5 @@ export function Peers({ code }: { code: string }) {
       {LV && <p className="pd">سطر السعر الحي بالأعلى: الوسط والشركات التانية لسه على {baseLab(s.price_session, iso2ar(s.price_session), tvD)}، فالمقارنة تقريبية (السطر ده بيظهر وقت الجلسة بس).</p>}<p className="pd">المصدر: TradingView scanner (غير رسمي، مصدر واحد) · {j.price_session ? 'أسعار ' + baseLab(j.price_session, iso2ar(j.price_session)) : 'تاريخ جلسة الأسعار مش مذكور في الملف (الملف اتقرا ' + iso2ar(j.generated_utc) + ')'} · أرقام الوقت الحالي بس، مفيش اختبار على السنين اللي فاتت · مش نصيحة.</p></details>
   </div></>;
 }
+
+export function Peers(props:any){return guarded(props.code)?null:<LegacyPeers {...props}/>;}
