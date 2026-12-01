@@ -46,6 +46,21 @@ PENDING, WORKED, FAILED = 'pending', 'worked', 'failed'
 TV_CLOSE = os.environ.get('TV_CLOSE', '1') == '1'            # design switch, NOT an approval record: after 15:20 Cairo the TradingView scan bar counts as the close until Starta's bar arrives. Set TV_CLOSE=0 to turn off
 TV_VOLUME_RULES = os.environ.get('TV_VOLUME_RULES', '1') == '1'   # volspike and the combined rule use the TradingView volume, labelled not final (vol_basis) and re-checked when Starta's bar arrives. 0 = those wait for Starta
 TV_SRC = 'TradingView scan (delayed 15 min)'
+FINAL_MIN = 15 * 60 + 30   # a TradingView bar taken at or after 15:30 Cairo is the final close, its volume final (the standing final-close rule, scripts/final_close_rule.py)
+def tv_row_final(ut):
+    try:
+        z = datetime.fromtimestamp(ut, ZoneInfo('Africa/Cairo')); return z.hour * 60 + z.minute >= FINAL_MIN
+    except Exception: return False
+_SEG = {}
+def bar_provenance(code, date, k, locked):
+    """Where the bar of a confirmed fire comes from: the store segment that covers the date (Starta or TradingView, with its volume_final), else Starta (idx)."""
+    if code not in _SEG:
+        f = load_json('store/%s.json' % code, {}) or {}; _SEG[code] = f.get('segments') or []
+    seg = next((g for g in _SEG[code] if str(g.get('from') or '') <= date <= str(g.get('to') or '')), None)
+    vols = k == 'volspike' or bool(locked)
+    if seg and seg.get('source') == 'TradingView':
+        return {'source': 'TradingView', 'confirmed_by_starta': False, 'vol_basis': (('tv_final' if seg.get('volume_final') is True else 'tv_not_final') if vols else None)}
+    return {'source': 'Starta Markets', 'confirmed_by_starta': True, 'vol_basis': 'starta' if vols else None}
 CAIRO_TZ = ZoneInfo('Africa/Cairo')
 
 def num(x): return isinstance(x, (int, float)) and not isinstance(x, bool)
@@ -264,7 +279,7 @@ def main():
                 prevc = cand[-2][4]
                 c_rows[c] = {'code': c, 'session_date': d, 'stamp_utc': datetime.fromtimestamp(r[5], timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'open': r[0], 'high': r[1], 'low': r[2], 'close': r[3],
                              'volume': r[4], 'prev_close': prevc, 'chg_pct': round((r[3] / prevc - 1) * 100, 2), 'ut': r[5], 'counted_as_close': True, 'source': TV_SRC,
-                             'status': 'pending_starta', 'volume_basis': 'tv_not_final'}
+                             'status': 'pending_starta', 'volume_basis': 'tv_final' if tv_row_final(r[5]) else 'tv_not_final'}
                 c_ext[c] = [b]; c_alive.add(c)
                 for k, e in ev.items():
                     if not TV_VOLUME_RULES:
@@ -274,7 +289,7 @@ def main():
                             c_held.append({'code': c, 'signal': 'locked_combo', 'tv_vol_ratio': e['vol_ratio']})
                         e = dict(e, vol_ratio=None, locked_combo=False)
                     x = make_entry(c, names[c], d, k, e, 'official')
-                    x.update(fire_type='close_tv', source=TV_SRC, confirmed_by_starta=False, vol_basis='tv_not_final' if (TV_VOLUME_RULES and (k == 'volspike' or e['locked_combo'])) else None,
+                    x.update(fire_type='close_tv', source=TV_SRC, confirmed_by_starta=False, vol_basis=('tv_final' if tv_row_final(r[5]) else 'tv_not_final') if (TV_VOLUME_RULES and (k == 'volspike' or e['locked_combo'])) else None,
                              label_ar='إقفال TradingView')
                     c_ent.append(x)
             base_n = prev_n if chain else len(alive) - len(held_codes)   # first step: the codes this run expects a row for today = alive minus the deliberately held
@@ -295,11 +310,20 @@ def main():
     for r in tv_rows.values(): r['chain_first'] = chain[0]
     tv_held = (chain_held[tv_date] if chain else []) + held_codes
     tv_series = {c: [[b[0], b[1], b[2], b[3], b[4], b[5]] for b in bl] for c, bl in ext.items()}
+    _rr = ((load_json(os.environ.get('SIG_RANGES', 'fairvalue/ranges.json'), {}) or {}).get('rows') or {})
+    for x in entries.values():   # a fire on a close the app marks قيد التأكيد (ranges.json price_unconfirmed on that close's date) is not counted and not called confirmed; when the flag clears it counts again
+        r_ = _rr.get(x['code']) or {}
+        if x.get('fire_type') != 'preliminary_candle' and str(r_.get('price_date')) == x['fired_at']:
+            if r_.get('price_unconfirmed') is True: x['price_unconfirmed'] = True
+            else: x.pop('price_unconfirmed', None)
+    for x in entries.values():   # every confirmed fire says where its bar comes from (same fields on old and new entries)
+        if x.get('fire_type') == 'close_confirmed' and 'source' not in x: x.update(bar_provenance(x['code'], x['fired_at'], x['signal'], x.get('locked_combo')))
     en = sorted(entries.values(), key=lambda x: (x['fired_at'], x['code'], x['signal']))
-    cn = collections.Counter(x['status'] for x in en)
+    cen = [x for x in en if not x.get('price_unconfirmed')]   # the counters leave out the fires on unconfirmed prices
+    cn = collections.Counter(x['status'] for x in cen)
     built = n.isoformat(timespec='seconds')
     _old_counters = dict(ledger.get('counters') or {})
-    ledger.update({'updated_at': built, 'entries': en, 'counters': {'discovered_stocks': len({x['code'] for x in en}), 'worked': cn[WORKED], 'failed': cn[FAILED], 'pending': cn[PENDING], 'close_tv_pending': sum(1 for x in en if x.get('fire_type') == 'close_tv')}})
+    ledger.update({'updated_at': built, 'entries': en, 'counters': {'discovered_stocks': len({x['code'] for x in cen}), 'worked': cn[WORKED], 'failed': cn[FAILED], 'pending': cn[PENDING], 'close_tv_pending': sum(1 for x in en if x.get('fire_type') == 'close_tv')}})
     ledger['official_through'] = as_of; ledger['processed_through'] = as_of
     ledger.pop('tv_seen', None); ledger.pop('tv_expired', None)
     ledger['tv_chain'] = {'dates': chain, 'gap': tv_gap}
@@ -345,7 +369,8 @@ def main():
     fl = load_json('flow_signal.json', {}) or {}
     flow_last = str(fl.get('session') or fl.get('asof') or '') or None
     flow_fresh = bool(flow_last and flow_last >= (miss[-1] if miss else as_of))   # flow data must reach the newest session we show, the preliminary one included
-    flow = {'status': 'fresh' if flow_fresh else 'paused', 'last_data_date': flow_last, 'source': ('Starta history + stored TradingView closes (volume not final), institutional flow rules' if 'TradingView' in str((load_json('flow_signal.json', {}) or {}).get('source')) else 'Starta (institutional flow rules)'),
+    _nf = sum(1 for v in ((load_json('flow_signal.json', {}) or {}).get('stocks') or {}).values() if isinstance(v, dict) and v.get('volumeFinal') is False)   # codes whose TradingView volume is still not final
+    flow = {'status': 'fresh' if flow_fresh else 'paused', 'last_data_date': flow_last, 'source': (('Starta history + stored TradingView closes (volume %s), institutional flow rules' % (('final' if not _nf else 'not final for %d codes' % _nf))) if 'TradingView' in str((load_json('flow_signal.json', {}) or {}).get('source')) else 'Starta (institutional flow rules)'),
             'label_ar': None if flow_fresh else ('إشارات السيولة موقوفة: آخر بيانات %s. بتتحدث لما بيانات البورصة الرسمية توصل.' % ar_date(flow_last)) if flow_last else 'إشارات السيولة موقوفة: آخر بيانات السيولة مش معروفة. بتتحدث لما بيانات البورصة الرسمية توصل.'}
     sdate = tv_date if tv_rows else as_of
     build = {'built_at_cairo': built, 'as_of_close': as_of, 'signals_date': sdate, 'basis': 'tv_close' if tv_rows else 'official', 'official_missing': miss, 'flow': flow}
@@ -368,14 +393,18 @@ def main():
         if x['fired_at'] != sdate: continue
         o = newsk.get((x['code'], x['signal'], x['fired_at'])) or {}
         s = {'code': x['code'], 'name_ar': x['name_ar'], 'signal': x['signal'], 'signal_ar': x['signal_ar'], 'direction': x['direction'], 'price': x['price'], 'level': x['level'],
-             'close_time': cairo_time(x['fired_at']), 'status': 'tv_close' if x.get('fire_type') == 'close_tv' else 'confirmed', 'status_ar': ('إقفال TradingView' if x.get('fire_type') == 'close_tv' else 'مؤكدة بإقفال ' + ar_date(x['fired_at'])), 'vol_ratio': x['vol_ratio']}
+             'close_time': cairo_time(x['fired_at']), 'status': 'tv_close' if x.get('fire_type') == 'close_tv' else 'price_unconfirmed' if x.get('price_unconfirmed') else 'confirmed', 'status_ar': ('إقفال TradingView' if x.get('fire_type') == 'close_tv' else 'إقفال ' + ar_date(x['fired_at']) + ' (قيد التأكيد)' if x.get('price_unconfirmed') else 'مؤكدة بإقفال ' + ar_date(x['fired_at'])), 'vol_ratio': x['vol_ratio']}
         if x.get('fire_type') == 'close_tv': s.update(source=TV_SRC, confirmed_by_starta=False, vol_basis=x.get('vol_basis'))
+        elif 'source' in x: s.update(source=x['source'], confirmed_by_starta=x['confirmed_by_starta'], vol_basis=x.get('vol_basis'))
+        if x.get('price_unconfirmed'): s['price_unconfirmed'] = True
         if x['signal'] in bt: s['backtest'] = bt[x['signal']]
+        elif x.get('locked_combo') and isinstance(tab.get('locked_rule'), dict): s['backtest'] = dict({k: tab['locked_rule'].get(k) for k in ('n', 'move5_pct', 'base5_pct', 'worked20_pct', 'worked_base20_pct')}, of='locked_rule')   # the stored test of the combined rule
+        elif x['signal'] == 'rsi30' and isinstance(tab.get('rsi30_stats'), dict): s['backtest'] = dict({k: tab['rsi30_stats'].get(k) for k in ('n', 'move5_pct', 'down_share_pct', 'base5_pct')}, of='rsi30_stats')
         for k in ('news_ar', 'news_url'):
             if o.get(k): s[k] = o[k]
         sig.append(s)
     tab.update({'generated_at': built, 'as_of_close': as_of, 'signals': sig, 'build': build})
-    tvf = {'built_at_cairo': built, 'date': tv_date if tv_rows else None, 'chain': chain, 'chain_first': chain[0] if chain else None, 'gap': tv_gap, 'cutoff_cairo': '15:20', 'source': TV_SRC, 'confirmed_by_starta': False, 'volume_basis': 'tv_not_final',
+    tvf = {'built_at_cairo': built, 'date': tv_date if tv_rows else None, 'chain': chain, 'chain_first': chain[0] if chain else None, 'gap': tv_gap, 'cutoff_cairo': '15:20', 'source': TV_SRC, 'confirmed_by_starta': False, 'volume_basis': (None if not tv_rows else 'tv_final' if all(v.get('volume_basis') == 'tv_final' for v in tv_rows.values()) else 'tv_not_final'),
            'note': 'Closes from the TradingView scan after 15:20 Cairo, one per session, chained right after the last Starta bar. Starta wins per date: its bar replaces the TradingView row and tv_reconcile says what differed. rows = the latest chained session; series = every chained bar per code to append after the Starta bars.',
            'rows': tv_rows, 'series': tv_series, 'held_for_starta': tv_held, 'reconcile': recon or (ledger.get('tv_reconcile') or [None])[-1]}
     for name, obj in (('signals_live_ledger.json', ledger), ('signals_provisional.json', prov_out), ('signals_tab.json', tab), ('tv_close_rows.json', tvf),

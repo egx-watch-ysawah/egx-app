@@ -47,6 +47,19 @@ def main(root, date):
         u = J('studies_rest/studies_rest/pb/UTOP.json'); f = J('store/UTOP.json'); bar = [b for b in f['bars'] if b[0] == u['price_date']]
         if not bar or abs(bar[0][4] - u['price']) > 1e-9: bad.append('UTOP pb price %s is not the store close on %s' % (u.get('price'), u.get('price_date')))
     except FileNotFoundError: pass
+    sg = J('signals_tab.json'); lg = J('signals_live_ledger.json')   # 7. the spark (شرارة) tab and ledger are built on the same session, with no partial or held-back session left over
+    if (sg.get('build') or {}).get('as_of_close') != date: bad.append('signals_tab as_of_close %s != %s' % ((sg.get('build') or {}).get('as_of_close'), date))
+    if lg.get('processed_through') != date or lg.get('official_through') != date: bad.append('signals ledger processed_through %s / official_through %s != %s' % (lg.get('processed_through'), lg.get('official_through'), date))
+    if lg.get('held_back') or lg.get('partial_sessions'): bad.append('signals ledger still has a held-back or partial session')
+    for fn, key, val in (('signals_prelim.json', 'settled', True), ('signals_votes_intraday.json', 'as_of_close', date)):   # no intraday reading left after the close
+        o = J(fn)
+        if o.get('session_date') == date and o.get(key) != val: bad.append('%s is still the intraday file (%s is %s)' % (fn, key, o.get(key)))
+    if J('signals_prelim.json').get('entries'): bad.append('signals_prelim.json still lists preliminary sparks after the close')
+    if J('signals_tab.json').get('build', {}).get('flow', {}).get('source', '').find('volume not final') >= 0 and not any(((J('flow_signal.json').get('stocks') or {}).get(c) or {}).get('volumeFinal') is False for c in (J('flow_signal.json').get('stocks') or {})): bad.append('signals_tab says flow volume is not final but flow_signal marks it final')
+    try:   # 8. the index level was read after 15:30 Cairo on DATE (a warning only: one failed read of the index must not stop the whole close build)
+        e = J('egx30_level.json'); from final_close_rule import is_final as _f
+        if e.get('session_date') != date or not _f(e.get('fetched_at_utc'), date): print('WARN egx30_level.json was not read after 15:30 on %s (session %s, fetched %s): the home page keeps showing a pre-close index' % (date, e.get('session_date'), e.get('fetched_at_utc')))
+    except FileNotFoundError: print('WARN egx30_level.json missing')
     counts = {'date': date, 'official_starta': starta, 'tradingview_final': nofin, 'tradingview_not_final': nonfin, 'held': len(held), 'excluded_other': len([c for c in exc if c not in held]), 'no_bars': len([r for r in man if r['status'] == 'none']), 'total': len(man)}
     print(json.dumps(counts, ensure_ascii=False)); print('excluded:', json.dumps(exc, ensure_ascii=False)[:1500])
     if bad: print('FAIL', len(bad), bad[:12]); sys.exit(1)
