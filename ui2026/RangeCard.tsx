@@ -3,6 +3,7 @@ import {isRemoved} from '../removedCodes';
 import {ClosedValuation} from './ClosedValuation';
 import React, { useEffect, useState } from 'react';
 import { useStatus, arD } from './StockStatus';
+import { loadSlim, slimOf } from '../rangesSlim';
 
 // Home "نتيجتنا" box for the range scorecard (pilot). Reads range_score_ledger.json only; nothing is invented.
 // Rule (spec section 3/6): under min_sample resolved outcomes it shows counts only, never a percentage or a verdict.
@@ -98,6 +99,8 @@ export function RangeCard() {
 // One line on a stock page: where the range was set, the price then, and the price now (last confirmed close).
 function LegacyRangeLine({ code }: { code: string; now?: number; nowDate?: string }) {
   const f = useLedger(); const stx = useStatus(code);
+  const [slim, setSlim] = useState<any>(null); useEffect(() => { let on = true; loadSlim().then(x => on && setSlim(x)); return () => { on = false; }; }, []);
+  const conf = slimOf(slim, code); const confTxt = conf && typeof conf.confidence_ar === 'string' ? conf.confidence_ar.trim() : '';
   if (!f || !Array.isArray(f.entries)) return null;
   const es = f.entries.filter(e => e && e.code === code).sort((a, b) => (a.published_at < b.published_at ? 1 : -1));
   const e = es[0]; if (!e || e.status === 'excluded_event' || !e.range || !isN(e.price_at_publish)) return null;
@@ -111,6 +114,7 @@ function LegacyRangeLine({ code }: { code: string; now?: number; nowDate?: strin
   const pz = e.marker_at_publish ? ' يعني ' + POS[e.marker_at_publish].replace('النطاق', 'النطاق') : '';
   return <div className="rl-line" style={{ background: '#111822', border: '1px solid #1e252f', borderRadius: 12, padding: '10px 12px', margin: '8px 0', fontSize: 13, lineHeight: 1.8, color: '#b4bac4' }}>
     <p style={{ margin: 0 }}>النطاق اتحط في {dmy(e.published_at)} على إقفال {dmy(e.price_date)} (من <bdi dir="ltr">{fx(e.range.q1)}</bdi> لـ <bdi dir="ltr">{fx(e.range.q3)}</bdi>). سعر إقفال النطاق (TradingView) <bdi dir="ltr">{fx(e.price_at_publish)}</bdi>،{pz ? pz + '. ' : ' '}{e.status === 'open' ? 'هنقيّمه بعد 20 جلسة.' : ''}</p>
+    {confTxt ? <p data-range-conf="1" style={{ margin: '4px 0 0' }}>{confTxt}</p> : null}
     <p style={{ margin: '2px 0 0', fontSize: 12, color: '#a5aab2' }}>سعر النطاق من <a href={'https://www.tradingview.com/symbols/EGX-' + code + '/'} target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(e.price_date)}.</p></div>;
 }
 
