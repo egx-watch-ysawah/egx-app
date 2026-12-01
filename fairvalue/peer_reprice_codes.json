@@ -20,6 +20,7 @@
   "EOSB",
   "FNAR",
   "GMCI",
+  "GRCA",
   "HELI",
   "IDRE",
   "ISPH",
@@ -29,6 +30,7 @@
   "NCCW",
   "OCPH",
   "ODIN",
+  "PHAR",
   "PHGC",
   "PRDC",
   "RREI",
@@ -41,7 +43,7 @@
   "UNIT",
   "ZMID"
  ],
- "batch": 5,
+ "batch": 6,
  "guard_exempt": [
   "ACTF",
   "AIDC",
