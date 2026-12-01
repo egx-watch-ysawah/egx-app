@@ -121,22 +121,23 @@ t('U9b spark count sentence uses the unflagged rows (same rule as the counters)'
 _hb = open('homeboard.tsx', encoding='utf8').read()
 t('U10 portfolio sentence says change of today date compared with the base close date', "!inSessionNow() && dataIsToday() && lastBarAr() && refDateAr()) ? <>النسبة = تغيّر {lastBarAr()} مقارنة بإقفال {refDateAr()}" in _hb)
 
-# P: pilot peer-multiple reprice (MASR only)
+# P: peer-multiple reprice (stocks in fairvalue/peer_reprice_codes.json; MASR is the worked example)
+_CODES = json.load(open('fairvalue/peer_reprice_codes.json'))['codes']
 import shutil, hashlib
 def _sha(p): return hashlib.sha1(open(p, 'rb').read()).hexdigest()
 def _pilot_tree(mod=None):
     r = tempfile.mkdtemp()
     shutil.copytree('fairvalue', r + '/fairvalue'); shutil.copytree('scripts', r + '/scripts', ignore=shutil.ignore_patterns('__pycache__'))
-    shutil.copytree('studies_rest/studies_rest/pb', r + '/studies_rest/studies_rest/pb'); os.makedirs(r + '/store'); shutil.copy('store/index.json', r + '/store/index.json')
+    shutil.copytree('studies_rest/studies_rest/pb', r + '/studies_rest/studies_rest/pb'); shutil.copytree('store', r + '/store')
     if mod: mod(r)
     return r
 def _pilot(r): return json.loads(subprocess.run([sys.executable, 'scripts/pilot_peer_reprice.py', r], capture_output=True, text=True, check=True, cwd=r).stdout)
 def _tree_hash(r): return {os.path.relpath(os.path.join(a, f), r): _sha(os.path.join(a, f)) for a, _, fs in os.walk(r) for f in fs if '__pycache__' not in a and not a.endswith('scripts')}
-r1 = _pilot_tree(); h0 = _tree_hash(r1); r0 = json.load(open(r1 + '/fairvalue/ranges.json'))['rows']; o1 = _pilot(r1); h1 = _tree_hash(r1)
+r1 = _pilot_tree(); h0 = _tree_hash(r1); r0 = json.load(open(r1 + '/fairvalue/ranges.json'))['rows']; o1 = json.loads(subprocess.run([sys.executable, 'scripts/pilot_peer_reprice.py', r1, '--dry'], capture_output=True, text=True, check=True, cwd=r1).stdout); _pilot(r1); h1 = _tree_hash(r1)
 changed = sorted(k for k in h1 if h0.get(k) != h1[k])
-t('PP1 pilot touches only the MASR files, the shared fairvalue tables and the frozen book-value file', set(changed) <= {'fairvalue/inputs.json', 'fairvalue/ranges.json', 'fairvalue/card_templates.json', 'fairvalue/pilot_peer_bvps.json', 'studies_rest/studies_rest/pb/MASR.json'}, changed)
+t('PP1 reprice touches only the shared fairvalue tables, the frozen factor file and the pb cards of the enabled codes', set(changed) <= {'fairvalue/inputs.json', 'fairvalue/ranges.json', 'fairvalue/card_templates.json', 'fairvalue/pilot_peer_bvps.json'} | {'studies_rest/studies_rest/pb/%s.json' % c for c in _CODES}, changed)
 A = o1['MASR']['after']; rr = json.load(open(r1 + '/fairvalue/ranges.json'))['rows']
-t('PP2 only the MASR row of ranges.json changed', all(rr[k] == r0[k] for k in r0 if k != 'MASR') and rr['MASR'] != r0['MASR'])
+t('PP2 only enabled rows of ranges.json can change', all(rr[k] == r0[k] for k in r0 if k not in _CODES))
 ix = json.load(open('store/index.json'))['rows']; bvf = json.load(open(r1 + '/fairvalue/pilot_peer_bvps.json'))['rows']['MASR']
 def _q(v, p): v = sorted(v); i = p * (len(v) - 1); lo = int(i); return v[lo] + (v[min(lo + 1, len(v) - 1)] - v[lo]) * (i - lo)
 ms = [round(ix[c]['close'] / bvf[c]['bvps'] + 1e-12, 2) if ix[c]['date'] == '2026-12-01' else json.load(open('studies_rest/studies_rest/pb/MASR.json')) and [p['pb'] for p in json.load(open('studies_rest/studies_rest/pb/MASR.json'))['peers'] if p['code'] == c][0] for c in bvf]
@@ -152,8 +153,8 @@ def _unc(r):
     j = json.load(open(r + '/fairvalue/ranges.json')); j['rows']['TMGH']['price_unconfirmed'] = True; json.dump(j, open(r + '/fairvalue/ranges.json', 'w'), separators=(',', ':'))
 r3 = _pilot_tree(_unc); _pt = [p for p in json.load(open(r3 + '/studies_rest/studies_rest/pb/MASR.json'))['peers'] if p['code'] == 'TMGH'][0]; o3 = _pilot(r3); t('PP8 a peer whose close is still قيد التأكيد keeps its last multiple and date', o3['MASR']['after']['peers']['TMGH'] == [_pt['pb'], _pt['date']], o3['MASR']['after']['peers'].get('TMGH'))
 def _hi(r):
-    j = json.load(open(r + '/fairvalue/ranges.json')); j['rows']['MASR']['price'] = 11.0; json.dump(j, open(r + '/fairvalue/ranges.json', 'w'), separators=(',', ':'))
-r4 = _pilot_tree(_hi); _h = _tree_hash(r4); o4 = _pilot(r4); t('PP9 a price that would no longer be below the band: pilot skips and writes nothing', 'skipped' in o4['MASR'] and _tree_hash(r4) == _h)
+    j = json.load(open(r + '/fairvalue/ranges.json')); j['rows']['MASR']['price'] = 10.5; json.dump(j, open(r + '/fairvalue/ranges.json', 'w'), separators=(',', ':')); k = json.load(open(r + '/store/index.json')); k['rows']['TMGH']['close'] = 0.01; json.dump(k, open(r + '/store/index.json', 'w'), separators=(',', ':'))
+r4 = _pilot_tree(_hi); _h = _tree_hash(r4); o4 = _pilot(r4); _h2 = _tree_hash(r4); t('PP9 a card whose marker would change is skipped and its card file is not written', 'skipped' in o4['MASR'] and _h2['studies_rest/studies_rest/pb/MASR.json'] == _h['studies_rest/studies_rest/pb/MASR.json'] and json.load(open(r4 + '/fairvalue/ranges.json'))['rows']['MASR']['mult'] == json.load(open(r1 + '/fairvalue/ranges.json'))['rows']['MASR']['mult'])
 # full step 5 order on the tree: pilot, ranges, pb cards, restore lines
 def _step5(r):
     sc = lambda *a: subprocess.run([sys.executable] + list(a), capture_output=True, text=True, check=True, cwd=r)
@@ -166,6 +167,21 @@ t('PP12 the next day (templates re-render) keeps the new band: headline/method/c
 _wf = open('.github/workflows/close-build.yml', encoding='utf8').read()
 t('PP13 workflow runs the pilot before the pb snapshot and ranges_reprice', 0 < _wf.index('pilot_peer_reprice.py') < _wf.index('cp -r studies_rest/studies_rest/pb /tmp/pb_main') < _wf.index('ranges_reprice.py'))
 import re as _re
-t('PP14 pilot list is exactly one code', _re.search(r"PILOT = \['MASR'\]", open('scripts/pilot_peer_reprice.py', encoding='utf8').read()) is not None)
+t('PP14 the enabled list is the codes file; the checker reads it; MASR and 16 others are in it', 'MASR' in _CODES and len(_CODES) == len(set(_CODES)) >= 17 and "peer_reprice_codes.json" in open('scripts/close_build_check.py', encoding='utf8').read() and 'import PILOT' not in open('scripts/close_build_check.py', encoding='utf8').read())
+# a code that is not enabled is never touched, even when a peer moves
+def _off(r):
+    j = json.load(open(r + '/fairvalue/peer_reprice_codes.json')); j['codes'] = [c for c in j['codes'] if c != 'BONY']; json.dump(j, open(r + '/fairvalue/peer_reprice_codes.json', 'w'))
+    j = json.load(open(r + '/store/index.json')); j['rows']['TMGH']['close'] = 100.0; json.dump(j, open(r + '/store/index.json', 'w'), separators=(',', ':'))
+r5 = _pilot_tree(_off); _b0 = _sha(r5 + '/studies_rest/studies_rest/pb/BONY.json'); _pilot(r5)
+t('PP15 a code that is not in the codes file is not touched', _sha(r5 + '/studies_rest/studies_rest/pb/BONY.json') == _b0)
+# every enabled card: marker unchanged, range = base x printed band, no old date left beside a new one
+_all = json.load(open(r1 + '/fairvalue/ranges.json'))['rows']
+t('PP16 every enabled row: range = base x band (2 dp) and a marker', all(_all[c].get('marker') in ('below', 'inside', 'above') and abs(_all[c]['range']['low'] - round(_all[c]['base'] * _all[c]['mult']['low'], 2)) < 0.011 and abs(_all[c]['range']['high'] - round(_all[c]['base'] * _all[c]['mult']['high'], 2)) < 0.011 for c in _CODES), [c for c in _CODES if abs(_all[c]['range']['low'] - round(_all[c]['base'] * _all[c]['mult']['low'], 2)) >= 0.011])
 
+# QA round 1 fixes
+_ax = json.load(open('studies_rest/studies_rest/pb/AXPH.json')); _lo = '%.2f' % _ax['range']['low']
+t('PP20 AXPH: the range limit is printed with the same digits in headline and lines', _lo in _ax['headline_ar'] and _lo in _ax['lines_ar'][5], (_ax['headline_ar'], _ax['lines_ar'][5][:40]))
+_co = json.load(open('studies_rest/studies_rest/pb/COSG.json')); _cr = json.load(open('fairvalue/ranges.json'))['rows']['COSG']
+t('PP21 COSG: the price-to-book figure in the card is price / book value (not a stale literal)', ('يعني حوالي %.2f على القيمة الدفترية' % (_co['price'] / 0.7026)) in ' '.join(_co['lines_ar']), [l for l in _co['lines_ar'] if 'على القيمة الدفترية' in l])
+t('PP22 CEFM and UEFM (sensitivity sentences not recomputed yet) are not enabled', 'CEFM' not in _CODES and 'UEFM' not in _CODES)
 print('FAILED %d' % bad if bad else 'ALL PASS'); sys.exit(1 if bad else 0)
