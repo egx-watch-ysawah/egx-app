@@ -1,6 +1,6 @@
 {
  "price_session": "2026-12-01",
- "generated_utc": "2026-12-01T14:16:33Z",
+ "generated_utc": "2026-12-01T15:35:45Z",
  "source": "TradingView scanner egypt/scan (single source, not cross-checked, reuse terms unverified)",
  "expected_session": "2026-12-01",
  "up_to_date": true,
@@ -2073,7 +2073,7 @@
    "pb": 0.72,
    "pe": 9.88,
    "n_pb": 4,
-   "median_pb": 3.09,
+   "median_pb": 3.07,
    "vs_pb": "cheaper",
    "range_pb": [
     0.9956643970555032,
@@ -2088,8 +2088,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    229.63800904977376,
-    229.63800904977376
+    226.2443438914027,
+    226.2443438914027
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3190,7 +3190,7 @@
    "pb": 2.67,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 2.26,
+   "median_pb": 2.23,
    "vs_pb": "dearer",
    "range_pb": [
     0.7235744447782909,
@@ -3206,7 +3206,7 @@
    "vs_pe": null,
    "range_pe": [
     9.880372175454143,
-    229.63800904977376
+    226.2443438914027
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3302,7 +3302,7 @@
    "vs_pb": "dearer",
    "range_pb": [
     0.7235744447782909,
-    3.5230578059159607
+    3.4709929122324734
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3314,7 +3314,7 @@
    "vs_pe": null,
    "range_pe": [
     9.880372175454143,
-    229.63800904977376
+    226.2443438914027
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4392,7 +4392,7 @@
    "group": "Financial Conglomerates",
    "feed_industry": "Financial Conglomerates",
    "price_session": "2026-12-01",
-   "price": 35.98,
+   "price": 35.89,
    "pb": null,
    "pe": null,
    "n_pb": 4,
@@ -4428,7 +4428,7 @@
    "group": "Information Technology Services",
    "feed_industry": "Information Technology Services",
    "price_session": "2026-12-01",
-   "price": 2,
+   "price": 2.05,
    "pb": null,
    "pe": null,
    "n_pb": 1,
@@ -4566,7 +4566,7 @@
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
    "price_session": "2026-12-01",
-   "price": 4.32,
+   "price": 4.33,
    "pb": null,
    "pe": null,
    "n_pb": 24,
@@ -4652,7 +4652,7 @@
    "vs_pe": null,
    "range_pe": [
     9.880372175454143,
-    229.63800904977376
+    226.2443438914027
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -6307,5 +6307,5 @@
    "card_price_note": "card price 12.16 on 2026-11-26; this row is the live scan session 2026-12-01"
   }
  },
- "checked_utc": "2026-12-01T14:16:33Z"
+ "checked_utc": "2026-12-01T15:35:45Z"
 }
