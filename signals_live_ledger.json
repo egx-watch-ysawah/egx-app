@@ -1,7 +1,7 @@
 {
  "version": 1,
  "launched_at": "2026-11-26",
- "updated_at": "2026-12-01T13:55:31+02:00",
+ "updated_at": "2026-12-01T16:37:06+02:00",
  "rules": {
   "entry": "one entry per stock per signal event, first fire only (edge): breakout60 = first close above the highest close of the prior 60 sessions after a close still below it; volspike = first day volume >= 3x the 20-day average on an up day after a non-spike day; rsi30 = RSI14 crossing below 30 (direction down, falling-knife label)",
   "locked_combo": "breakout60 + volspike same day + avg daily traded value >= 1m EGP over 20 sessions",
@@ -10,11 +10,11 @@
   "guards": "بيتخطى السهم لليوم لو: الشمعة مش صالحة، أو حركة فوق 12% بتتخطى لليوم، أو أقل من 62 جلسة رسمية. الدفتر بيتقدم لجلسة بس لما 90% على الأقل من الأسهم اللي كان ليها شمعة في الجلسة اللي قبلها ليها شمعة فيها."
  },
  "counters": {
-  "discovered_stocks": 14,
+  "discovered_stocks": 18,
   "worked": 0,
   "failed": 0,
-  "pending": 16,
-  "close_tv_pending": 13
+  "pending": 20,
+  "close_tv_pending": 17
  },
  "entries": [
   {
@@ -404,6 +404,106 @@
    "confirmed_by_starta": false,
    "vol_basis": "tv_not_final",
    "label_ar": "إقفال TradingView"
+  },
+  {
+   "id": "CSAG-2026-12-01-volspike",
+   "code": "CSAG",
+   "name_ar": "القناة للتوكيلات الملاحية",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 305% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "fired_at": "2026-12-01",
+   "fire_type": "close_tv",
+   "price": 38.74,
+   "fire_close": 38.74,
+   "level": null,
+   "vol_ratio": 3.05,
+   "locked_combo": false,
+   "status": "pending",
+   "sessions_elapsed": 0,
+   "target_up": 40.677,
+   "target_down": 36.803,
+   "resolved_at": null,
+   "resolved_price": null,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final",
+   "label_ar": "إقفال TradingView"
+  },
+  {
+   "id": "KABO-2026-12-01-volspike",
+   "code": "KABO",
+   "name_ar": "كابو",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 387% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "fired_at": "2026-12-01",
+   "fire_type": "close_tv",
+   "price": 8.21,
+   "fire_close": 8.21,
+   "level": null,
+   "vol_ratio": 3.87,
+   "locked_combo": false,
+   "status": "pending",
+   "sessions_elapsed": 0,
+   "target_up": 8.621,
+   "target_down": 7.8,
+   "resolved_at": null,
+   "resolved_price": null,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final",
+   "label_ar": "إقفال TradingView"
+  },
+  {
+   "id": "POUL-2026-12-01-rsi30",
+   "code": "POUL",
+   "name_ar": "القاهرة للدواجن",
+   "signal": "rsi30",
+   "signal_ar": "تشبع بيع (RSI تحت 30)",
+   "direction": "down",
+   "fired_at": "2026-12-01",
+   "fire_type": "close_tv",
+   "price": 7.07,
+   "fire_close": 7.07,
+   "level": null,
+   "vol_ratio": 0.38,
+   "locked_combo": false,
+   "status": "pending",
+   "sessions_elapsed": 0,
+   "target_up": 7.424,
+   "target_down": 6.716,
+   "resolved_at": null,
+   "resolved_price": null,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": null,
+   "label_ar": "إقفال TradingView"
+  },
+  {
+   "id": "RAYA-2026-12-01-volspike",
+   "code": "RAYA",
+   "name_ar": "راية",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 301% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "fired_at": "2026-12-01",
+   "fire_type": "close_tv",
+   "price": 6.72,
+   "fire_close": 6.72,
+   "level": null,
+   "vol_ratio": 3.01,
+   "locked_combo": false,
+   "status": "pending",
+   "sessions_elapsed": 0,
+   "target_up": 7.056,
+   "target_down": 6.384,
+   "resolved_at": null,
+   "resolved_price": null,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final",
+   "label_ar": "إقفال TradingView"
   }
  ],
  "official_through": "2026-11-26",
@@ -411,7 +511,8 @@
  "tv_chain": {
   "dates": [
    "2026-11-29",
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-01"
   ],
   "gap": null
  },
@@ -419,12 +520,13 @@
   "date": "2026-11-30",
   "codes_with_bar": 6,
   "codes_previous_session": 6,
-  "label_ar": "الإقفال الرسمي لـ30 نوفمبر 2026 وصل لـ 6 أسهم بس. باقي الأسهم (81) بتتحسب على إقفال TradingView لحد ما الإقفال الرسمي يوصل",
+  "label_ar": "الإقفال الرسمي لـ30 نوفمبر 2026 وصل لـ 6 أسهم بس. باقي الأسهم (80) بتتحسب على إقفال TradingView لحد ما الإقفال الرسمي يوصل",
   "official_codes_with_bar": 6,
-  "tradingview_codes_with_bar": 81,
+  "tradingview_codes_with_bar": 80,
   "tradingview_chain": [
    "2026-11-29",
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-01"
   ],
   "waits_for": "the official bar of 2026-11-30 for the other stocks"
  }

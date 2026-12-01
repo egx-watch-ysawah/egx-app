@@ -1,9 +1,9 @@
 {
  "preliminary": true,
  "build": {
-  "built_at_cairo": "2026-12-01T13:55:31+02:00",
+  "built_at_cairo": "2026-12-01T16:37:06+02:00",
   "as_of_close": "2026-11-26",
-  "signals_date": "2026-11-30",
+  "signals_date": "2026-12-01",
   "basis": "tv_close",
   "official_missing": [],
   "flow": {
@@ -13,15 +13,16 @@
    "label_ar": null
   },
   "tv_close": {
-   "date": "2026-11-30",
+   "date": "2026-12-01",
    "chain": [
     "2026-11-29",
-    "2026-11-30"
+    "2026-11-30",
+    "2026-12-01"
    ],
    "gap": null,
    "source": "TradingView scan (delayed 15 min)",
    "cutoff_cairo": "15:20",
-   "rows": 81,
+   "rows": 80,
    "volume_rules": true,
    "held_for_starta": [
     {
@@ -62,12 +63,13 @@
    "date": "2026-11-30",
    "codes_with_bar": 6,
    "codes_previous_session": 6,
-   "label_ar": "الإقفال الرسمي لـ30 نوفمبر 2026 وصل لـ 6 أسهم بس. باقي الأسهم (81) بتتحسب على إقفال TradingView لحد ما الإقفال الرسمي يوصل",
+   "label_ar": "الإقفال الرسمي لـ30 نوفمبر 2026 وصل لـ 6 أسهم بس. باقي الأسهم (80) بتتحسب على إقفال TradingView لحد ما الإقفال الرسمي يوصل",
    "official_codes_with_bar": 6,
-   "tradingview_codes_with_bar": 81,
+   "tradingview_codes_with_bar": 80,
    "tradingview_chain": [
     "2026-11-29",
-    "2026-11-30"
+    "2026-11-30",
+    "2026-12-01"
    ],
    "waits_for": "the official bar of 2026-11-30 for the other stocks"
   },
@@ -76,5 +78,9 @@
  "note_ar": "شرارات أولية من شمعة أولية مش إقفال رسمي، واختراق 60 جلسة وتشبع البيع بس لأن حجم التداول لسه أولي. مش بتتحسب في العداد. بتتأكد أو بتتلغي لما إقفال البورصة الرسمي يوصل.",
  "entries": [],
  "info": {},
- "skipped": {}
+ "skipped": {
+  "2026-12-01": {
+   "SDTI": "tv_no_bar"
+  }
+ }
 }
