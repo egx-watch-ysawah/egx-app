@@ -1,4 +1,5 @@
 import { useLiveQ, useClosedQ } from './ui2026/LivePrice';
+import { srcAr } from './srcname';
 import { StockChips } from './ui2026/Chips';
 import React, { useEffect, useState } from 'react';
 import { OthersList } from './others';
@@ -64,7 +65,7 @@ export function Stock({ k }: { k: string }) {
         <a className="eg-back" href="#/" onClick={e => { if (window.history.length > 1) { e.preventDefault(); window.history.back(); } }}>← محفظتي</a>
         <div className="eg-in">
             <h2 className="eg-h">{s.name} <span dir="ltr">({k})</span></h2><LivePrice k={k}/>{tvr ? <TvLine tv={tvr} /> : null}<MyPosition k={k}/><TopWarn k={k}/><StatusBanner k={k} />
-            {s.qualityChecked&&<p className="eg-note">إقفال <bdi>{((d:string)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?(+m[3])+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+m[2]-1]+' '+m[1]:String(d||'')})(s.date)}</bdi> · <L>{s.historyCount}</L> جلسة{tvr ? <> ({tvSess(s.tvRow)}، وقبلها لحد <bdi>{dmAr(String(s.officialDate))}</bdi> من Starta Markets)</> : null} {tvr ? <span data-tv-close="1">المصدر: TradingView و<a href={s.source} target="_blank" rel="noreferrer"><bdi>{s.sourceName}</bdi></a></span> : <>من <a href={s.source} target="_blank" rel="noreferrer"><bdi>{s.sourceName}</bdi></a></>}</p>}
+            {s.qualityChecked&&<p className="eg-note">إقفال <bdi>{((d:string)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?(+m[3])+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+m[2]-1]+' '+m[1]:String(d||'')})(s.date)}</bdi> · <L>{s.historyCount}</L> جلسة{tvr ? <> ({tvSess(s.tvRow)}، وقبلها لحد <bdi>{dmAr(String(s.officialDate))}</bdi> من الإقفال اليومي)</> : null} {tvr ? <span data-tv-close="1">المصدر: TradingView و<a href={s.source} target="_blank" rel="noreferrer"><bdi>{srcAr(s.sourceName)}</bdi></a></span> : <>من <a href={s.source} target="_blank" rel="noreferrer"><bdi>{srcAr(s.sourceName)}</bdi></a></>}</p>}
             {tvr ? <TvVolLine tv={tvr} /> : null}{tvr ? <TvNote tv={tvr} /> : null}{tvs.gap ? <TvGapNote g={tvs.gap} tv={tvr} /> : null}{tvs.diff ? <TvDiffNote d={tvs.diff} /> : null}
             <PartialHistory s={s}/>
             {s.ok&&<StockChips s={s} code={k}/>}{s.ok&&<StockGuide s={s} k={k} r={records[k]} chart={chartNode}/>}{s.partial&&s.bars?.length>1&&<Det title="الشارت المتاح" open><StockChart rows={mkRows(s.bars) as any} n={s.bars.length} t={{sma:true,vol:true,rsi:false,macd:false,plan:false,bb:false}} plan={{entry:0,stop:0,target:0,trail:0}}/></Det>}
