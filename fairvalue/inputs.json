@@ -81,58 +81,58 @@
   },
   "ABUK": {
    "code": "ABUK",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-01",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "medium",
    "tier": 1,
    "stored_range": {
-    "low": 47.43,
-    "base": 56.23,
-    "high": 86.87
+    "low": 49.38,
+    "base": 55.99,
+    "high": 94.43
    },
-   "stored_width_pct": 83.2,
+   "stored_width_pct": 91.2,
    "method": "pb",
    "base": 21.24,
    "base_date": "2026-09-30",
    "base_source": "field:own_bvps",
    "base_snippet": null,
    "mult": {
-    "low": 2.233,
-    "base": 2.647,
-    "high": 4.09
+    "low": 2.325,
+    "base": 2.636,
+    "high": 4.446
    },
    "mult_source": "P/B (peers)",
-   "mult_date": "2026-11-26",
+   "mult_date": "2026-12-01",
    "peers": [
     {
      "code": "EGCH",
-     "multiple": 0.467,
-     "date": "2026-11-26",
+     "multiple": 0.468,
+     "date": "2026-12-01",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "MFPC",
-     "multiple": 2.233,
-     "date": "2026-11-26",
+     "multiple": 2.325,
+     "date": "2026-12-01",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "NEDA",
-     "multiple": 2.647,
-     "date": "2026-11-26",
+     "multiple": 2.636,
+     "date": "2026-12-01",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "RKAZ",
-     "multiple": 4.09,
-     "date": "2026-11-26",
+     "multiple": 4.446,
+     "date": "2026-12-01",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "EFIC",
-     "multiple": 4.912,
-     "date": "2026-11-26",
+     "multiple": 5.073,
+     "date": "2026-12-01",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     }
    ],
@@ -6906,46 +6906,46 @@
   },
   "HRHO": {
    "code": "HRHO",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-01",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
-    "low": 36.1,
-    "base": 91.81,
-    "high": 97.83
+    "low": 37.67,
+    "base": 95.22,
+    "high": 105.16
    },
-   "stored_width_pct": 171.0,
+   "stored_width_pct": 179.2,
    "method": "pb",
    "base": 26.16,
    "base_date": "2026-11-26",
    "base_source": "text:lines_ar[0]",
    "base_snippet": "القيمة الدفترية للسهم 26.16 = حقوق مساهمي الأم 37,558.6 مليون (من غير حق",
    "mult": {
-    "low": 1.38,
-    "base": 3.51,
-    "high": 3.74
+    "low": 1.44,
+    "base": 3.64,
+    "high": 4.02
    },
    "mult_source": "interpolated quartiles of 9 canonical brokers-table peers (HRHO excluded)",
-   "mult_date": "2026-11-26",
+   "mult_date": "2026-12-01",
    "peers": [
     {
      "code": "ASPI",
-     "multiple": 0.83,
-     "date": "2026-11-26",
+     "multiple": 0.89,
+     "date": "2026-12-01",
      "source": "canonical brokers table"
     },
     {
      "code": "BTFH",
-     "multiple": 0.96,
-     "date": "2026-11-26",
+     "multiple": 0.98,
+     "date": "2026-12-01",
      "source": "canonical brokers table"
     },
     {
      "code": "PRMH",
-     "multiple": 1.38,
-     "date": "2026-11-26",
+     "multiple": 1.44,
+     "date": "2026-12-01",
      "source": "canonical brokers table"
     },
     {
@@ -6956,32 +6956,32 @@
     },
     {
      "code": "EASB",
-     "multiple": 3.51,
-     "date": "2026-11-26",
+     "multiple": 3.64,
+     "date": "2026-12-01",
      "source": "canonical brokers table"
     },
     {
      "code": "KWIN",
-     "multiple": 3.55,
-     "date": "2026-11-26",
+     "multiple": 3.77,
+     "date": "2026-12-01",
      "source": "canonical brokers table"
     },
     {
      "code": "EBSC",
-     "multiple": 3.74,
-     "date": "2026-11-26",
+     "multiple": 4.02,
+     "date": "2026-12-01",
      "source": "canonical brokers table"
     },
     {
      "code": "GRCA",
-     "multiple": 4.35,
-     "date": "2026-11-26",
+     "multiple": 4.28,
+     "date": "2026-12-01",
      "source": "canonical brokers table"
     },
     {
      "code": "EOSB",
-     "multiple": 4.77,
-     "date": "2026-11-26",
+     "multiple": 4.92,
+     "date": "2026-12-01",
      "source": "canonical brokers table"
     }
    ],
