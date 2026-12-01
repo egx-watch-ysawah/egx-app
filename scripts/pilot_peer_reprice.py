@@ -12,6 +12,7 @@ Enabled cards: fairvalue/peer_reprice_codes.json {"codes": [...]}.   Usage: pyth
 import json, os, re, sys
 
 CODES_FILE = 'fairvalue/peer_reprice_codes.json'
+GUARD_EXEMPT = set()
 BVPS_FILE = 'fairvalue/pilot_peer_bvps.json'
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 CUE = re.compile(r'\bq[13]\b|median|quartile|interpolat|\bmin\b|\bmax\b|مرة|مرات|لـ|إلى|الى|من |النطاق|الطرف|الربع|الوسيط|الوسط|الأدنى|الأعلى|الحد|المقارنة|مضاعف|مكرر|%|الأقل|الأكبر|الواطي|أقل|أعلى|عرض')
@@ -147,6 +148,20 @@ def plan(root, code, ctx):
     return dict(old_dates=_od, mixed=len(_nd) > 1, as_of=max(_nd), pb=pb, pbp=pbp, key=key, app=app, newp=newp, newfac=newfac, rule=rule, mk=mk, nb=nb, nr=nr, base=base, ms=ms, mu=mu, price=price, rR=rR, iR=iR)
 
 
+def hup(v, d):
+    """v rounded half up to d decimals (13.325 -> 13.33), as text."""
+    from decimal import Decimal, ROUND_HALF_UP
+    return str(Decimal(repr(round(v, 8))).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP))
+
+
+def bandfmt(v, dt):
+    """A band multiple (quartile, median, minimum, maximum) as text: at least 2 decimals, at least the decimals it was printed with when it needs them,
+    half-up, and no padding zeros past the 2nd decimal (1.7 -> 1.70, 2.035 stays 2.035 when it was printed with 3 or more, 2.035 -> 2.04 when printed with 1 or 2)."""
+    d = max(dt, 2); t = hup(v, d)
+    while '.' in t and len(t.split('.')[1]) > 2 and t.endswith('0'): t = t[:-1]
+    return t
+
+
 def shortest(v, lo):
     """v with the fewest decimals (at least lo, at most 4) that still show it exactly to 4 places: 1.7 -> 1.70, 2.035 -> 2.035."""
     d = next((d for d in range(lo, 5) if abs(round(v, d) - v) < 5e-5), 4)
@@ -171,34 +186,98 @@ def mapper(P):
     oldp = {x['code']: (mv(x, key), dict((n[0], n) for n in P['newp'])[x['code']][1]) for x in P['app']}
     rep = []
     def band_new(tokv, dpt):
-        hits = {(k, round(n, max(dpt, CDP) if k.startswith('range_') and round(o, CDP) == round(o, dpt) else dpt)) for k, o, n in ents if round(o, dpt) == tokv}   # a range limit written with a stripped trailing zero (1574.4 for 1574.40) is rewritten at the card's own precision
+        hits = {(k, round(n, max(dpt, CDP) if k.startswith('range_') and round(o, CDP) == round(o, dpt) else dpt), n) for k, o, n in ents if round(o, dpt) == tokv or abs(o - tokv) <= 0.5 * 10 ** -dpt + 1e-9}   # (a value half-way between two printed numbers, 2.935, may be printed either way) a range limit written with a stripped trailing zero (1574.4 for 1574.40) is rewritten at the card's own precision
         news = {h[1] for h in hits}
         if len(news) > 1: raise No('ambiguous number %s matches several tracked values with different new values' % tokv)
-        return (list(news)[0], [h[0] for h in hits]) if news else (None, [])
+        return (list(news)[0], [h[0] for h in hits], sorted(h[2] for h in hits)[0]) if news else (None, [], None)
+    def _nuniq(src_):   # how many different peers have their old multiple written in this text (each number matching exactly one peer)
+        return len({c_ for t_ in NUMR.findall(src_) if len([1 for c2, (o2, n2) in oldp.items() if round(o2, len(t_.split('.')[1])) == float(t_)]) == 1 for c_, (o_, n_) in oldp.items() if round(o_, len(t_.split('.')[1])) == float(t_)})
     def conv(s, field):
         mask = []
         def hide(m): mask.append(m.group(0)); return '\x00%d\x00' % (len(mask) - 1)
         src = re.sub(r'\{\{/?if[^}]*\}\}|\{\w+:\d[^}]*\}', hide, s)
         edits = []; pspans = []
+        # leave-one-out sentence: "لو شيلنا X من المقارنة ... النطاق يبقى A لـ B": the range from the peers without X (same rule, same base).
+        # Checked against the OLD peer multiples first: if the printed A and B do not reproduce, the card is skipped, never guessed.
+        for m in list(re.finditer(r'لو شيلنا ([A-Z][A-Z0-9]{2,5}) من المقارنة[^.]*?النطاق يبقى (\d+(?:\.\d+)?) لـ (\d+(?:\.\d+)?)', src)):
+            xc = m.group(1)
+            if xc not in oldp: raise No('leave-one-out peer %s is not a peer of this card' % xc)
+            rest_old = [v[0] for c_, v in oldp.items() if c_ != xc]; rest_new = [v[1] for c_, v in oldp.items() if c_ != xc]
+            if len(rest_old) < 2: raise No('leave-one-out sentence leaves fewer than 2 peers')
+            toks = [(m.group(g), i, g) for g, i in ((2, 0), (3, 2))]
+            def _ok(rn):
+                o_ = rules(rest_old)[rn]
+                return all(abs(P['base'] * o_[i] - float(t)) <= max(0.5 * 10 ** -(len(t.split('.')[1]) if '.' in t else 0) + 1e-9, 0.002 * float(t)) for t, i, g in toks)
+            good = [rn for rn in (P['rule'], 'quartile', 'minmedmax') if _ok(rn)]   # the sentence may use min-max when few peers are left
+            if not good: raise No('leave-one-out range %s does not reproduce from the old peer multiples' % m.group(2))
+            def _new(rn): return [rnd(P['base'] * rules(rest_new)[rn][i], len(t.split('.')[1]) if '.' in t else 0) for t, i, g in toks]
+            if len({tuple(_new(rn)) for rn in good}) > 1: raise No('leave-one-out sentence fits two rules with different new values')
+            for (tok, i, g), nvv in zip(toks, _new(good[0])):
+                d_ = len(tok.split('.')[1]) if '.' in tok else 0
+                nv = '%.*f' % (d_, nvv); edits.append((m.start(g), m.end(g), nv)); pspans.append((m.start(g), m.end(g))); rep.append((field, tok, nv, 'leave-one-out ' + xc))
+
         for m in re.finditer(r'(?<![A-Za-z])([A-Z][A-Z0-9]{2,5})\)?\s*:?\s*(\d+\.\d+)(?![\d])', src):
             c, v = m.group(1), m.group(2); dv = len(v.split('.')[1])
             pspans.append((m.start(), m.end()))
             if c in oldp and round(oldp[c][0], dv) == float(v):
                 _nvv = oldp[c][1]; _d = next((d for d in range(max(dv, 2), 4) if round(_nvv, d) == round(_nvv, 3)), 3)
                 nv = '%.*f' % (_d, _nvv); edits.append((m.start(2), m.end(2), nv)); rep.append((field, v, nv, 'peer ' + c))
+        # alternative-base sentence: "... <base B> ... النطاق يبقى L لـ H" (or "L / M / H"): the limits are B x the band multiples.
+        # B is the one earlier number in the sentence that reproduces every printed limit from the OLD band multiples (within the printed rounding).
+        # No such B -> the sentence is left to the other rules; two different B fit -> skip the card.
+        _bm = [mu[mk[w]] for w in ('low', 'base', 'high')]; _bn = [P['nb'][mk[w]] for w in ('low', 'base', 'high')]
+        for m in list(re.finditer(r'(?:النطاق يبقى|النطاق على ده|والنطاق|النطاق)\s+(\d+(?:\.\d+)?)(?:\s*/\s*(\d+(?:\.\d+)?)\s*/\s*|\s+(?:إلى|لـ)\s+)(\d+(?:\.\d+)?)', src)):
+            if any(a_ <= m.start(1) < b_ for a_, b_ in pspans): continue
+            toks = [(m.group(g), g) for g in (1, 2, 3) if m.group(g)]
+            idx_ = (0, 1, 2) if len(toks) == 3 else (0, 2)
+            if any(abs(float(t) - orr[w]) < 1e-9 for (t, g), w in zip(toks, [('low', 'base', 'high')[i] for i in idx_])): continue   # the card's own range: the other rules own it
+            cands = {}
+            for bm_ in re.finditer(r'(?<![\d.])(\d+(?:\.\d+)?)(?![\d.])', src[max(0, m.start() - 260):m.start()]):
+                bv = float(bm_.group(1))
+                if bv <= 0: continue
+                if all(abs(bv * _bm[i] - float(t)) <= max(0.5 * 10 ** -(len(t.split('.')[1]) if '.' in t else 0) + 1e-9, 0.002 * float(t)) for (t, g), i in zip(toks, idx_)): cands[bv] = 1
+            if not cands: continue
+            if len(cands) > 1: raise No('alternative-base sentence: several earlier numbers fit as the base (%s)' % sorted(cands))
+            bv = list(cands)[0]
+            for (t, g), i in zip(toks, idx_):
+                d_ = len(t.split('.')[1]) if '.' in t else 0; nv = '%.*f' % (d_, rnd(bv * _bn[i], d_))
+                edits.append((m.start(g), m.end(g), nv)); pspans.append((m.start(g), m.end(g))); rep.append((field, t, nv, 'alt-base %s' % bv))
+        # "... = B للسهم، والسعر عليها X مرة": X is price / B, so it follows the price. It must already be within 0.03 of price / B (else skip the card).
+        for m in list(re.finditer(r'= (\d+(?:\.\d+)?) للسهم، والسعر عليها (\d+\.\d+) مرة', src)):
+            bv = float(m.group(1)); xv = float(m.group(2))
+            if bv <= 0 or abs(P['price'] / bv - xv) > 0.03: raise No('price multiple %s does not match price / %s' % (m.group(2), m.group(1)))
+            nv = '%.2f' % (P['price'] / bv)
+            edits.append((m.start(2), m.end(2), nv)); pspans.append((m.start(2), m.end(2))); rep.append((field, m.group(2), nv, 'price / alt base'))
+        # "الرقم الأوسط ... على القيمة الدفترية B جنيه بيدي Y جنيه": Y is B x the median multiple. Checked against the old median first, else the card is skipped.
+        for m in list(re.finditer(r'على (?:القيمة الدفترية|ربح السهم) (\d+(?:\.\d+)?) جنيه بيدي (\d+(?:\.\d+)?) جنيه', src)):
+            bv, yv = float(m.group(1)), float(m.group(2)); dy = len(m.group(2).split('.')[1]) if '.' in m.group(2) else 0
+            if abs(bv * _bm[1] - yv) > max(0.6 * 10 ** -dy, 0.002 * yv): raise No('"%s جنيه" does not reproduce from %s x the old median %s' % (m.group(2), m.group(1), _bm[1]))
+            nv = hup(bv * _bn[1], dy); edits.append((m.start(2), m.end(2), nv)); pspans.append((m.start(2), m.end(2))); rep.append((field, m.group(2), nv, 'median x base'))
         def inpeer(st): return any(a <= st < b for a, b in pspans)
         for m in NUMR.finditer(src):
             if inpeer(m.start()): continue
             tok = m.group(0); v = float(tok); dt = len(tok.split('.')[1])
             pre = src[max(0, m.start() - 12):m.start()]; ctxw = src[max(0, m.start() - 25):m.end() + 25]
             if re.match(r'\s*(مليون|مليار|ألف|جنيه|دولار)', src[m.end():m.end() + 8]): continue   # an amount, not a multiple
-            hit, kinds = band_new(v, dt)
+            hit, kinds, exact = band_new(v, dt)
+            if hit is not None and dt >= 2 and pb.get('code') not in GUARD_EXEMPT:   # the same printed number is a band value and a peer's value: they must move to the same new number, else the card is skipped
+                _pn = {round(n_, dt) for o_, n_ in oldp.values() if round(o_, dt) == v}
+                if _pn and round(hit, dt) not in _pn: raise No('number %s is both a band value and a peer multiple with different new values' % tok)
             if hit is None:
-                if dt >= 2 and any(round(o, dt) == v for o, _ in oldp.values()) and re.search(r'[\u0600-\u06ff]', ctxw) and CUE.search(ctxw): raise No('peer multiple %s in the text without its code' % tok)
+                if dt >= 2 and any(round(o, dt) == v for o, _ in oldp.values()) and re.search(r'[\u0600-\u06ff]', ctxw) and (CUE.search(ctxw) or _nuniq(src) >= 2):
+                    # a peer multiple written without its code: it is that peer's only if exactly one peer has that old value AND the text reads as a list of peer
+                    # multiples (the number is followed by مرة, or at least two numbers in the text each match a different peer). Anything else: skip the card.
+                    own = [c_ for c_, (o_, n_) in oldp.items() if round(o_, dt) == v]
+                    if len(own) != 1 and not CUE.search(ctxw): continue   # no cue and no single owner: not a peer-multiple context we can tell
+                    def _uniq(t_): return len([c_ for c_, (o_, n_) in oldp.items() if round(o_, len(t_.split('.')[1])) == float(t_)]) == 1
+                    listy = re.match(r'\s*مرة', src[m.end():m.end() + 6]) or len({c_ for t_ in NUMR.findall(src) if _uniq(t_) for c_, (o_, n_) in oldp.items() if round(o_, len(t_.split('.')[1])) == float(t_)}) >= 2
+                    if len(own) != 1 or not listy or re.search(r'(السعر|سعر|بسعر|الإقفال|إقفال|للسهم|جنيه للسهم|بيساوي|يساوي|يعني)\s*$', pre): raise No('peer multiple %s in the text without its code' % tok)
+                    nvv = oldp[own[0]][1]; d_ = dt if round(nvv, dt) == nvv else max(dt, min(dec(nvv), 4)); nv = '%.*f' % (d_, nvv)
+                    edits.append((m.start(), m.end(), nv)); rep.append((field, tok, nv, 'peer value ' + own[0]))
                 continue
             if re.search(r'(السعر|سعر|بسعر|الإقفال|إقفال|للسهم|جنيه للسهم|بيساوي|يساوي|يعني)\s*$', pre): continue   # a price or a price-multiple, not a band value
             if not CUE.search(ctxw): raise No('number %s equals a band value but its context is not a band context' % tok)
-            nv = '%.*f' % (1 if 'width' in kinds else (max(dt, CDP) if any(k.startswith('range_') for k in kinds) and round(hit, dt) != hit else dt), hit); edits.append((m.start(), m.end(), nv)); rep.append((field, tok, nv, '/'.join(kinds)))
+            nv = ('%.1f' % hit) if 'width' in kinds else (hup(exact, max(dt, CDP) if any(k.startswith('range_') for k in kinds) and round(hit, dt) != hit else dt) if any(k.startswith('range_') for k in kinds) else bandfmt(exact, dt)); edits.append((m.start(), m.end(), nv)); rep.append((field, tok, nv, '/'.join(kinds)))
         out = src
         for a_, b_, nv in sorted(edits, reverse=True): out = out[:a_] + nv + out[b_:]
         if edits and P['old_dates']:
@@ -231,6 +310,7 @@ def apply_text(P, conv, tR, tpl_on=True):
         if isinstance(o, dict): return {k: (v if k in SKIPK else walk(v, path + '.' + k)) for k, v in o.items()}
         return o
     for k in list(pb.keys()):
+        if k == 'basis' and isinstance(pb[k], str) and re.search(r'[\u0600-\u06ff]', pb[k]): pb[k] = walk(pb[k], k); continue
         if k in SKIPK or k in ('range', 'price', 'price_marker', 'width_pct'): continue
         if k == 'sources': continue
         pb[k] = walk(pb[k], k)
@@ -258,6 +338,7 @@ def run(root, dry=False, survey=False):
     bvp_path = P(BVPS_FILE)
     bv = json.load(open(bvp_path, encoding='utf-8')) if os.path.exists(bvp_path) else {'schema': 1, 'contract': 'Frozen factor of each peer (book value per share for P/B cards, earnings per share for P/E cards). Never changes with the price.', 'rows': {}}
     codes = json.load(open(P(CODES_FILE), encoding='utf-8'))['codes'] if os.path.exists(P(CODES_FILE)) else ['MASR']
+    GUARD_EXEMPT.clear(); GUARD_EXEMPT.update(json.load(open(P(CODES_FILE), encoding='utf-8')).get('guard_exempt', []) if os.path.exists(P(CODES_FILE)) else [])   # cards enabled before the collision guard existed (their text was reviewed)
     if survey:
         import glob
         codes = [os.path.basename(f)[:-5] for f in sorted(glob.glob(P('studies_rest/studies_rest/pb/*.json')))]
@@ -278,6 +359,7 @@ def run(root, dry=False, survey=False):
             as_of = max(dates); old_asof = pb.get('as_of'); oldp_dates = {p.get('date') for p in Pl['app']}
             # text first (uses old values), then structure
             apply_text(Pl, conv, tR)
+            if isinstance(iR.get('mult_source'), str) and re.search(r'[\u0600-\u06ff]', iR['mult_source']): iR['mult_source'] = conv(iR['mult_source'], 'inputs.mult_source')   # the same text the card shows
             byc = {x[0]: x for x in newp}
             for k in mk.values(): pb['multiples'][k] = nb[k]
             pb['multiples']['min'] = min(Pl['ms']) if 'min' in pb['multiples'] else pb['multiples'].get('min')
