@@ -1,0 +1,11 @@
+import fs from 'fs';
+let f = 0; const t = (n: string, c: boolean) => { console.log((c ? 'PASS ' : 'FAIL ') + n); if (!c) f++; };
+const idx = fs.readFileSync('idx.tsx', 'utf8'), cv = fs.readFileSync('ui2026/ClosedValuation.tsx', 'utf8');
+t('D1 banner date falls back to the store TradingView segment date, only when the last stored bar is TradingView', idx.includes("<IdxBlockedNote tv={tvr ? tvr.session_date : (s && s.storeLastSrc === 'TradingView' && /^\\d{4}-\\d{2}-\\d{2}$/.test(String(s.storeAsOf || '')) ? String(s.storeAsOf) : undefined)} />"));
+const re = /^(السعر [\d.,]+ جنيه) في \d{1,2} \S+ \d{4}/;
+const x = 'السعر 228.0 جنيه في 30 نوفمبر 2026. مفيش مضاعف سوقي: ربحية';
+t('D2 comparison sentence prefix is rewritten to the label', x.replace(re, '$1، إقفال مبدئي 30 نوفمبر') === 'السعر 228.0 جنيه، إقفال مبدئي 30 نوفمبر. مفيش مضاعف سوقي: ربحية');
+t('D3 a sentence without that prefix is untouched', 'مفيش مضاعف سوقي'.replace(re, 'X') === 'مفيش مضاعف سوقي');
+t('D4 the closed card sentence is rewritten only for a provisional row', cv.includes("const pv=provisionalView(slimOf(sl,code))") && cv.includes(":pv&&typeof d.sentence==='string'?d.sentence.replace(/^(السعر [\\d.,]+ جنيه) في \\d{1,2} \\S+ \\d{4}/,'$1، '+pv.label):d.sentence;return <section"));
+t('D5 closed card price line shows the label for a provisional row, not when flagged', cv.includes("<small>{pv&&!fl?'، '+pv.label:<>، إقفال <bdi dir=\"ltr\">{dm}</bdi>{fl?' (قيد التأكيد)':''}</>}</small>"));
+console.log(f ? 'FAILED ' + f : 'ALL PASS'); process.exit(f ? 1 : 0);
