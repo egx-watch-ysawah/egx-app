@@ -341,23 +341,6 @@
     }
    }
   },
-  "MEPA": {
-   "code": "MEPA",
-   "state": "market_multiple",
-   "sentence_ar": "",
-   "display": {
-    "close": 1.28,
-    "close_date": "2026-11-26",
-    "price_date": "2026-11-26",
-    "peer_statistics": {
-     "members": [
-      "MEGM",
-      "UNIP"
-     ],
-     "has_values": true
-    }
-   }
-  },
   "MMAT": {
    "code": "MMAT",
    "state": "market_multiple",
