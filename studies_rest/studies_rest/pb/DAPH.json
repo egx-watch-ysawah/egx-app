@@ -1,153 +1,153 @@
 {
- "code": "DAPH",
- "name_ar": "التعمير والاستشارات الهندسية (تعمير)",
- "price": 81.1,
- "status": "range",
- "basis": "مكرر القيمة الدفترية من 1.4275 لـ 1.885 على القيمة الدفترية 24 جنيه للسهم",
- "range": {
-  "low": 34.26,
-  "base": 39.6,
-  "high": 45.24
- },
- "width_pct": 32.0,
- "width_definition": "high/low - 1",
- "price_marker": "above",
- "above_range_flag": true,
- "above_range_pct": 79.3,
- "below_range_flag": false,
- "below_range_pct": null,
- "headline_ar": "السعر 81.1 فوق النطاق التقريبي (34.26 إلى 45.24) بحوالي 79.3%.",
- "multiples": {
-  "low": 1.4275,
-  "base": 1.65,
-  "high": 1.885,
-  "labels": "مكرر القيمة الدفترية من 1.4275 (الربع الأول) لـ 1.885 (الربع الأعلى) في 12 شركة، والوسيط 1.65 هو الرقم الأوسط في النطاق"
- },
- "peers": [
-  {
-   "code": "HELI",
-   "name": "Heliopolis Housing",
-   "value": 2.41,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
+  "code": "DAPH",
+  "name_ar": "التعمير والاستشارات الهندسية (تعمير)",
+  "price": 92.46,
+  "status": "range",
+  "basis": "مكرر القيمة الدفترية من 1.4275 لـ 1.885 على القيمة الدفترية 24 جنيه للسهم",
+  "range": {
+    "low": 34.26,
+    "base": 39.6,
+    "high": 45.24
   },
-  {
-   "code": "OBRI",
-   "name": "El Obour Real Estate Investment",
-   "value": 2.37,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
+  "width_pct": 32.0,
+  "width_definition": "high/low - 1",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 104.4,
+  "below_range_flag": false,
+  "below_range_pct": null,
+  "headline_ar": "السعر 92.5 فوق النطاق التقريبي (34.26 إلى 45.24) بحوالي 104.4%.",
+  "multiples": {
+    "low": 1.4275,
+    "base": 1.65,
+    "high": 1.885,
+    "labels": "مكرر القيمة الدفترية من 1.4275 (الربع الأول) لـ 1.885 (الربع الأعلى) في 12 شركة، والوسيط 1.65 هو الرقم الأوسط في النطاق"
   },
-  {
-   "code": "EHDR",
-   "name": "Egyptians Housing Development & Reconstruction",
-   "value": 1.93,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
+  "peers": [
+    {
+      "code": "HELI",
+      "name": "Heliopolis Housing",
+      "value": 2.41,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "OBRI",
+      "name": "El Obour Real Estate Investment",
+      "value": 2.37,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "EHDR",
+      "name": "Egyptians Housing Development & Reconstruction",
+      "value": 1.93,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "ORHD",
+      "name": "Orascom Development Egypt (S.A.E)",
+      "value": 1.87,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "OCDI",
+      "name": "Six of October Development & Investment (SODIC)",
+      "value": 1.78,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "ELSH",
+      "name": "El-Shams Housing & Development SA",
+      "value": 1.67,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "TMGH",
+      "name": "مجموعة طلعت مصطفى القابضة",
+      "value": 1.63,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "AMER",
+      "name": "Amer Group Holding",
+      "value": 1.61,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "PHDC",
+      "name": "Palm Hills Development Co.",
+      "value": 1.6,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "PRDC",
+      "name": "Pioneers Properties for Urban Development",
+      "value": 0.91,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "EMFD",
+      "name": "Emaar Misr for Development SAE",
+      "value": 0.88,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "ELKA",
+      "name": "El Kahera Housing",
+      "value": 0.42,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    }
+  ],
+  "peer_stats": {
+    "n": 12,
+    "mode": "q1_q3",
+    "quartiles": "interpolated (linear, position p x (n-1)); even-n median is the average of the two middle values",
+    "q1": 1.4275,
+    "median": 1.65,
+    "q3": 1.885
   },
-  {
-   "code": "ORHD",
-   "name": "Orascom Development Egypt (S.A.E)",
-   "value": 1.87,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  },
-  {
-   "code": "OCDI",
-   "name": "Six of October Development & Investment (SODIC)",
-   "value": 1.78,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  },
-  {
-   "code": "ELSH",
-   "name": "El-Shams Housing & Development SA",
-   "value": 1.67,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  },
-  {
-   "code": "TMGH",
-   "name": "مجموعة طلعت مصطفى القابضة",
-   "value": 1.63,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  },
-  {
-   "code": "AMER",
-   "name": "Amer Group Holding",
-   "value": 1.61,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  },
-  {
-   "code": "PHDC",
-   "name": "Palm Hills Development Co.",
-   "value": 1.6,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  },
-  {
-   "code": "PRDC",
-   "name": "Pioneers Properties for Urban Development",
-   "value": 0.91,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  },
-  {
-   "code": "EMFD",
-   "name": "Emaar Misr for Development SAE",
-   "value": 0.88,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  },
-  {
-   "code": "ELKA",
-   "name": "El Kahera Housing",
-   "value": 0.42,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  }
- ],
- "peer_stats": {
-  "n": 12,
-  "mode": "q1_q3",
-  "quartiles": "interpolated (linear, position p x (n-1)); even-n median is the average of the two middle values",
-  "q1": 1.4275,
-  "median": 1.65,
-  "q3": 1.885
- },
- "method_ar": "الطريقة: مكرر القيمة الدفترية من 1.4275 (الربع الأول) لـ 1.885 (الربع الأعلى) في 12 شركة، والوسيط 1.65 هو الرقم الأوسط في النطاق على القيمة الدفترية للسهم 24 جنيه. الشركة أصولها عقارية ودفترية، فالمقارنة بالقيمة الدفترية.",
- "confidence_ar": "ثقة ضعيفة: المقارنة بـ 12 شركة تطوير عقاري والنشاط استشارات هندسية مش تطوير، والعائد على الدفاتر 10.3% في 9 شهور (13.7% لو اتسنى على سنة).",
- "confidence_level": "weak",
- "bvps": 24.0,
- "lines_ar": [
-  "النشاط: استشارات هندسية ومشاريع. المقارنة بالقيمة الدفترية لأن أصولها عقارية.",
-  "حقوق الملكية 563.7 مليون جنيه على 23.52 مليون سهم = 24.0 جنيه للسهم (قوائم 30 سبتمبر 2026).",
-  "الربح 9 شهور 2026: 69.4 مليون جنيه، منها ربح بيع أرض؛ بعد حصة العاملين والمجلس يبقى 58.0 مليون.",
-  "السعر 81.1 يعني حوالي 3.38 مرة الدفترية على دفترية 24.0 جنيه، والمقارنة بـ 12 شركة تطوير عقاري (نفس مجموعة كروت المطورين): من 1.4275 مرة (الربع الأول) لـ 1.885 مرة (الربع الأعلى)، والوسيط 1.65 مرة.",
-  "حالة القيمة الدفترية 27.59 جنيه (المصدر المتأخر): السعر يبقى حوالي 2.94 مرة الدفترية، والنطاق 39.18 لـ 52.01 جنيه، والسعر فوقه برضه، فالنتيجة مش معلّقة على القيمة الدفترية.",
-  "طريقة تانية للمقارنة: الربح المتكرر 9 شهور 58.0 مليون بعد حصة العاملين والمجلس وبدون ربح بيع الأرض، يعني ربح سنة 77.3 مليون وربح سهم 3.29 جنيه؛ على مجموعة التغطية 8.9 لـ 20.0 النطاق يبقى 29.28 لـ 65.80 جنيه والسعر فوقه برضه."
- ],
- "sources": [
-  {
-   "label": "قوائم 9 شهور 2026 (تعمير)",
-   "url": "https://foudalens.com/disclosures/DAPH.CA/financial_statement/2026-11-16_298031_1.pdf",
-   "date": "2026-11-16"
-  },
-  {
-   "label": "سعر الإقفال 26 نوفمبر 2026 (مصدر واحد متأخر)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
-  }
- ],
- "open_caveats": [
-  "ربح 9 شهور فيه ربح بيع أرض لمرة واحدة، الربح المتكرر أقل",
-  "القيمة الدفترية فيها تعارض مفتوح: 24.0 جنيه من قوائم المحتوى (يعني 3.38 مرة الدفترية) و27.59 جنيه من المصدر المتأخر (يعني 2.94 مرة)، فرق 15% ومحتاج قراءة قوائم 30 سبتمبر؛ بنستخدم 24.0",
-  "الشركة صغيرة وقليلة التداول"
- ],
- "tier": 3,
- "review_status": "PASS (market reviewer 03:17)",
- "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+  "method_ar": "الطريقة: مكرر القيمة الدفترية من 1.4275 (الربع الأول) لـ 1.885 (الربع الأعلى) في 12 شركة، والوسيط 1.65 هو الرقم الأوسط في النطاق على القيمة الدفترية للسهم 24 جنيه. الشركة أصولها عقارية ودفترية، فالمقارنة بالقيمة الدفترية.",
+  "confidence_ar": "ثقة ضعيفة: المقارنة بـ 12 شركة تطوير عقاري والنشاط استشارات هندسية مش تطوير، والعائد على الدفاتر 10.3% في 9 شهور (13.7% لو اتسنى على سنة).",
+  "confidence_level": "weak",
+  "bvps": 24.0,
+  "lines_ar": [
+    "النشاط: استشارات هندسية ومشاريع. المقارنة بالقيمة الدفترية لأن أصولها عقارية.",
+    "حقوق الملكية 563.7 مليون جنيه على 23.52 مليون سهم = 24.0 جنيه للسهم (قوائم 30 سبتمبر 2026).",
+    "الربح 9 شهور 2026: 69.4 مليون جنيه، منها ربح بيع أرض؛ بعد حصة العاملين والمجلس يبقى 58.0 مليون.",
+    "السعر 92.5 يعني حوالي 3.85 مرة الدفترية على دفترية 24.0 جنيه، والمقارنة بـ 12 شركة تطوير عقاري (نفس مجموعة كروت المطورين): من 1.4275 مرة (الربع الأول) لـ 1.885 مرة (الربع الأعلى)، والوسيط 1.65 مرة.",
+    "حالة القيمة الدفترية 27.59 جنيه (المصدر المتأخر): السعر يبقى حوالي 3.35 مرة الدفترية، والنطاق 39.18 لـ 52.01 جنيه، والسعر فوقه برضه، فالنتيجة مش معلّقة على القيمة الدفترية.",
+    "طريقة تانية للمقارنة: الربح المتكرر 9 شهور 58.0 مليون بعد حصة العاملين والمجلس وبدون ربح بيع الأرض، يعني ربح سنة 77.3 مليون وربح سهم 3.29 جنيه؛ على مجموعة التغطية 8.9 لـ 20.0 النطاق يبقى 29.28 لـ 65.80 جنيه والسعر فوقه برضه."
+  ],
+  "sources": [
+    {
+      "label": "قوائم 9 شهور 2026 (تعمير)",
+      "url": "https://foudalens.com/disclosures/DAPH.CA/financial_statement/2026-11-16_298031_1.pdf",
+      "date": "2026-11-16"
+    },
+    {
+      "label": "سعر الإقفال 26 نوفمبر 2026 (مصدر واحد متأخر)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "ربح 9 شهور فيه ربح بيع أرض لمرة واحدة، الربح المتكرر أقل",
+    "القيمة الدفترية فيها تعارض مفتوح: 24.0 جنيه من قوائم المحتوى (يعني 3.38 مرة الدفترية) و27.59 جنيه من المصدر المتأخر (يعني 2.94 مرة)، فرق 15% ومحتاج قراءة قوائم 30 سبتمبر؛ بنستخدم 24.0",
+    "الشركة صغيرة وقليلة التداول"
+  ],
+  "tier": 3,
+  "review_status": "PASS (market reviewer 03:17)",
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-30"
 }

@@ -2,7 +2,7 @@
   "code": "COMI",
   "name_ar": "البنك التجاري الدولي",
   "status": "range",
-  "price": 124.25,
+  "price": 124,
   "basis": "P/B x interpolated peer quartiles (n=7, established bank table)",
   "review_status": "PASS (market reviewer 08:01)",
   "range": {
@@ -14,16 +14,16 @@
   "width_definition": "high/low - 1",
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 20.4,
+  "above_range_pct": 20.1,
   "below_range_pct": null,
   "no_range_reason_ar": null,
   "reference_only": null,
-  "headline_ar": "السعر 124.25 فوق النطاق التقريبي (69.06 لـ 103.21) بحوالي 20.4%.",
+  "headline_ar": "السعر 124.00 فوق النطاق التقريبي (69.06 لـ 103.21) بحوالي 20.1%.",
   "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.91 لـ 1.36 مرة (الربع الأول لحد الربع التالت لـ 7 بنوك من الجدول المستخدم) على القيمة الدفترية للسهم 75.888.",
   "lines_ar": [
     "القيمة الدفترية للسهم 75.888 = حقوق مساهمي الأم 258,407.7 مليون على 3,405.1 مليون سهم، من قوائم 9 شهور حتى 30 سبتمبر 2026، فحص محدود مشترك غير متحفظ.",
     "7 بنوك من الجدول المستخدم: FAIT 0.68، EXPA 0.90، SAUD 0.92، CIEB 1.18، CANA 1.27، ADIB 1.45، HDBK 2.05.",
-    "السعر 124.25 يعني 1.64 مرة الدفترية وحوالي 6.3 مرة ربح آخر 12 شهر من بيانات السوق."
+    "السعر 124.00 يعني 1.63 مرة الدفترية."
   ],
   "confidence_ar": "ثقة ضعيفة: 7 بنوك للمقارنة من الجدول المستخدم، وجزء من دفاترها بتاريخ 30 يونيو 2026.",
   "confidence_level": "weak",
@@ -51,7 +51,7 @@
   ],
   "tier": 2,
   "as_of": "2026-11-26",
-  "price_date": "2026-11-26",
+  "price_date": "2026-11-30",
   "eps": null,
   "multiples": {
     "low": 0.91,

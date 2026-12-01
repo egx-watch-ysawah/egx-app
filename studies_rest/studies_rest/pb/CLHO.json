@@ -1,118 +1,119 @@
 {
- "code": "CLHO",
- "name_ar": "مستشفى كليوباترا",
- "status": "range",
- "price": 14.4,
- "basis": "peer P/E (3 hospital peers), reported EPS TTM to Jun 2026",
- "review_status": "PASS with fixes applied (CLHO v2)",
- "range": {
-  "low": 4.9,
-  "base": 6.68,
-  "high": 8.47
- },
- "width_pct": 72.9,
- "width_definition": "high/low - 1",
- "price_marker": "above",
- "above_range_flag": true,
- "above_range_pct": 70.0,
- "eps": {
-  "main": 0.34,
-  "basis": "reported EPS: FY2025 0.46 minus H1 2025 0.31 plus H1 2026 0.19 (company EPS lines). Matches feed EPS 0.3389",
-  "shares": 1467810000,
-  "shares_status": "capital 733.906m / 0.50; 18.36m employee-scheme shares listed 20 Oct 2026; no other bonus or split found",
-  "sensitivity_before_employee_share": {
-   "eps": 0.438,
-   "basis": "parent profit TTM 823.88 - 450.99 + 270.72 = 643.6m over 1,467.81m shares (my derivation)",
-   "range": {
-    "low": 6.31,
-    "base": 8.62,
-    "high": 10.92
-   },
-   "above_range_pct": 31.9
-  }
- },
- "multiples": {
-  "low": 14.4,
-  "base": 19.65,
-  "high": 24.9,
-  "labels": "lowest peer to median of 3 peers (judgment, no discount on either end, no Egypt adjustment)"
- },
- "peers": [
-  {
-   "name": "Mouwasat (Saudi)",
-   "pe": 14.4,
-   "date": "2026-11-02",
-   "source": "https://wrqti.com/en/insights/4002"
+  "code": "CLHO",
+  "name_ar": "مستشفى كليوباترا",
+  "status": "range",
+  "price": 14.75,
+  "basis": "peer P/E (3 hospital peers), reported EPS TTM to Jun 2026",
+  "review_status": "PASS with fixes applied (CLHO v2)",
+  "range": {
+    "low": 4.9,
+    "base": 6.68,
+    "high": 8.47
   },
-  {
-   "name": "Nozha International Hospital (Egypt, EGX)",
-   "pe": 24.9,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
+  "width_pct": 72.9,
+  "width_definition": "high/low - 1",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 74.1,
+  "eps": {
+    "main": 0.34,
+    "basis": "reported EPS: FY2025 0.46 minus H1 2025 0.31 plus H1 2026 0.19 (company EPS lines). Matches feed EPS 0.3389",
+    "shares": 1467810000,
+    "shares_status": "capital 733.906m / 0.50; 18.36m employee-scheme shares listed 20 Oct 2026; no other bonus or split found",
+    "sensitivity_before_employee_share": {
+      "eps": 0.438,
+      "basis": "parent profit TTM 823.88 - 450.99 + 270.72 = 643.6m over 1,467.81m shares (my derivation)",
+      "range": {
+        "low": 6.31,
+        "base": 8.62,
+        "high": 10.92
+      },
+      "above_range_pct": 31.9
+    }
   },
-  {
-   "name": "Dr Sulaiman Al Habib (Saudi)",
-   "sets_range": false,
-   "note": "above the median; does not set the range",
-   "pe": 31.6,
-   "date": "2026-10-20",
-   "source": "https://www.ad-hoc-news.de/boerse/news/corporate-news/dr-sulaiman-al-habib-medical-services-stock-at-sar-218-30-31-59-times-earnings/70374883"
-  }
- ],
- "peer_stats": {
-  "n": 3,
-  "median": 24.9,
-  "note": "Below the 4 to 6 standard. Selective set, third-party pages, no Egypt discount. Dallah excluded (one-off), Aster DM excluded (merger)."
- },
- "headline_ar": "السعر 14.40 فوق النطاق التقريبي (4.90 إلى 8.47) بحوالي 70%.",
- "method_ar": "الطريقة: مكرر الربحية من 14.4 لـ 24.9 مرة على ربح السهم المعلن 0.34 لآخر 12 شهر لحد يونيو 2026. النطاق من الأقل للوسيط وده اجتهاد مش قاعدة.",
- "lines_ar": [
-  "المقارنة بـ 3 مستشفيات بس (اتنين في السعودية وواحد في مصر)، مختارة، وبدون خصم لمخاطر مصر. سليمان الحبيب (31.6) مش بيحدد النطاق، والوسيط هو النزهة (24.9).",
-  "الإيرادات زادت 27.4% في النصف الأول لكن الربح نزل 34.4%: تكلفة الإيراد والمصروفات التمويلية زادت، وربح التشغيل نزل 11.7%.",
-  "حسابنا واقف عند يونيو 2026 لأن نتايج الربع الثالث متأخرة.",
-  "حساسية: على ربح السهم قبل حصة العاملين (0.438) النطاق 6.31 إلى 10.92 والسعر لسه فوقه بحوالي 32%."
- ],
- "confidence_ar": "ثقة ضعيفة جدا: 3 شركات بس للمقارنة، ونتايج الربع الثالث متأخرة، وسبب نزول الربح مش كله مفصّل.",
- "confidence_level": "very_weak_to_weak",
- "sources": [
-  {
-   "label": "H1 2026 results (Youlyou)",
-   "url": "https://www.youlyou.com/48433",
-   "date": "2026-09-06"
+  "multiples": {
+    "low": 14.4,
+    "base": 19.65,
+    "high": 24.9,
+    "labels": "lowest peer to median of 3 peers (judgment, no discount on either end, no Egypt adjustment)"
   },
-  {
-   "label": "FY2025 (Zawya)",
-   "url": "https://www.zawya.com/en/capital-markets/equities/egypt-cleopatra-hospital-companys-consolidated-profits-up-13.9-yoy-in-2025-354094",
-   "date": "2026-03-18"
+  "peers": [
+    {
+      "name": "Mouwasat (Saudi)",
+      "pe": 14.4,
+      "date": "2026-11-02",
+      "source": "https://wrqti.com/en/insights/4002"
+    },
+    {
+      "name": "Nozha International Hospital (Egypt, EGX)",
+      "pe": 24.9,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "Dr Sulaiman Al Habib (Saudi)",
+      "sets_range": false,
+      "note": "above the median; does not set the range",
+      "pe": 31.6,
+      "date": "2026-10-20",
+      "source": "https://www.ad-hoc-news.de/boerse/news/corporate-news/dr-sulaiman-al-habib-medical-services-stock-at-sar-218-30-31-59-times-earnings/70374883"
+    }
+  ],
+  "peer_stats": {
+    "n": 3,
+    "median": 24.9,
+    "note": "Below the 4 to 6 standard. Selective set, third-party pages, no Egypt discount. Dallah excluded (one-off), Aster DM excluded (merger)."
   },
-  {
-   "label": "FY2025 EPS (Mubasher)",
-   "url": "https://english.mubasher.info/news/4579844/",
-   "date": "2026-03-18"
-  },
-  {
-   "label": "Capital increase (Al Mal)",
-   "url": "https://almalnews.com/2142384/",
-   "date": "2026-10-20"
-  },
-  {
-   "label": "Q3 delay (ad-hoc-news)",
-   "url": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/cleopatra-hospitals-aktie-finanzberichte-fuer-q3-2026-verspaetet/70551892",
-   "date": "2026-11-25"
-  },
-  {
-   "label": "Nozha 9M (Al Mal)",
-   "url": "https://almalnews.com/2146241/",
-   "date": "2026-11-10"
-  }
- ],
- "open_caveats": [
-  "Q3 2026 statements late, reason not in free sources",
-  "Reported-EPS gap to profit per share (about 23%) not explained; employee share is an inference only",
-  "3 peers; third-party P/E pages",
-  "Cause of margin drop beyond cost of revenue and finance expenses is unknown"
- ],
- "tier": 3,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+  "headline_ar": "السعر 14.75 فوق النطاق التقريبي (4.90 إلى 8.47) بحوالي 74%.",
+  "method_ar": "الطريقة: مكرر الربحية من 14.4 لـ 24.9 مرة على ربح السهم المعلن 0.34 لآخر 12 شهر لحد يونيو 2026. النطاق من الأقل للوسيط وده اجتهاد مش قاعدة.",
+  "lines_ar": [
+    "المقارنة بـ 3 مستشفيات بس (اتنين في السعودية وواحد في مصر)، مختارة، وبدون خصم لمخاطر مصر. سليمان الحبيب (31.6) مش بيحدد النطاق، والوسيط هو النزهة (24.9).",
+    "الإيرادات زادت 27.4% في النصف الأول لكن الربح نزل 34.4%: تكلفة الإيراد والمصروفات التمويلية زادت، وربح التشغيل نزل 11.7%.",
+    "حسابنا واقف عند يونيو 2026 لأن نتايج الربع الثالث متأخرة.",
+    "حساسية: على ربح السهم قبل حصة العاملين (0.438) النطاق 6.31 إلى 10.92 والسعر لسه فوقه بحوالي 35%."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: 3 شركات بس للمقارنة، ونتايج الربع الثالث متأخرة، وسبب نزول الربح مش كله مفصّل.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "H1 2026 results (Youlyou)",
+      "url": "https://www.youlyou.com/48433",
+      "date": "2026-09-06"
+    },
+    {
+      "label": "FY2025 (Zawya)",
+      "url": "https://www.zawya.com/en/capital-markets/equities/egypt-cleopatra-hospital-companys-consolidated-profits-up-13.9-yoy-in-2025-354094",
+      "date": "2026-03-18"
+    },
+    {
+      "label": "FY2025 EPS (Mubasher)",
+      "url": "https://english.mubasher.info/news/4579844/",
+      "date": "2026-03-18"
+    },
+    {
+      "label": "Capital increase (Al Mal)",
+      "url": "https://almalnews.com/2142384/",
+      "date": "2026-10-20"
+    },
+    {
+      "label": "Q3 delay (ad-hoc-news)",
+      "url": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/cleopatra-hospitals-aktie-finanzberichte-fuer-q3-2026-verspaetet/70551892",
+      "date": "2026-11-25"
+    },
+    {
+      "label": "Nozha 9M (Al Mal)",
+      "url": "https://almalnews.com/2146241/",
+      "date": "2026-11-10"
+    }
+  ],
+  "open_caveats": [
+    "Q3 2026 statements late, reason not in free sources",
+    "Reported-EPS gap to profit per share (about 23%) not explained; employee share is an inference only",
+    "3 peers; third-party P/E pages",
+    "Cause of margin drop beyond cost of revenue and finance expenses is unknown"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-30",
+  "below_range_pct": null
 }

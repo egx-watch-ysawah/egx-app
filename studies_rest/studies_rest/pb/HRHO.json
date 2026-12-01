@@ -1,153 +1,153 @@
 {
- "code": "HRHO",
- "name_ar": "إي إف جي هيرميس",
- "status": "range",
- "price": 26.98,
- "basis": "P/B x interpolated peer quartiles (n=9, canonical brokers table)",
- "review_status": "PASS (market reviewer 08:01)",
- "range": {
-  "low": 36.1,
-  "base": 91.81,
-  "high": 97.83
- },
- "width_pct": 171.0,
- "width_definition": "high/low - 1",
- "price_marker": "below",
- "above_range_flag": false,
- "above_range_pct": null,
- "below_range_pct": -25.3,
- "no_range_reason_ar": null,
- "reference_only": null,
- "headline_ar": "السعر 26.98 عند قاع النطاق التقريبي (36.10 لـ 97.83)، أقل من الطرف الأدنى بحوالي 25.3%.",
- "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.38 لـ 3.74 مرة (الربع الأول لحد الربع التالت لـ 9 شركات سمسرة واستثمار من جدول المقارنة) على القيمة الدفترية للسهم 26.16.",
- "lines_ar": [
-  "القيمة الدفترية للسهم 26.16 = حقوق مساهمي الأم 37,558.6 مليون (من غير حقوق الأقلية 10,490.9 مليون) على 1,435.89 مليون سهم، من قوائم 9 شهور حتى 30 سبتمبر 2026.",
-  "9 شركات من جدول السمسرة المقارن: ASPI 0.83، BTFH 0.96، PRMH 1.38، AFDI 2.36، EASB 3.51، KWIN 3.55، EBSC 3.74، GRCA 4.35، EOSB 4.77. مصادر الجدول مختلطة وجزء منها من بيانات السوق من غير تأكيد.",
-  "السعر 26.98 يعني 1.03 مرة الدفترية، من الطرف الأقل في المجموعة (ASPI 0.83 وBTFH 0.96 أقل منه)."
- ],
- "confidence_ar": "ثقة ضعيفة: مضاعفات الجدول منتشرة من 0.83 لـ 4.77 مرة ومصادره مختلطة، والسهم قريب من قاع مجموعته.",
- "confidence_level": "weak",
- "sources": [
-  {
-   "label": "قوائم HRHO 9 شهور 30 سبتمبر 2026 - صفحة الدراسة",
-   "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pages/HRHO.json",
-   "date": "2026-09-30"
+  "code": "HRHO",
+  "name_ar": "إي إف جي هيرميس",
+  "status": "range",
+  "price": 26.3,
+  "basis": "P/B x interpolated peer quartiles (n=9, canonical brokers table)",
+  "review_status": "PASS (market reviewer 08:01)",
+  "range": {
+    "low": 36.1,
+    "base": 91.81,
+    "high": 97.83
   },
-  {
-   "label": "جدول السمسرة المقارن (peer_canonical_3_brokers)",
-   "url": null,
-   "date": "2026-11-26"
+  "width_pct": 171.0,
+  "width_definition": "high/low - 1",
+  "price_marker": "below",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_pct": -27.1,
+  "no_range_reason_ar": null,
+  "reference_only": null,
+  "headline_ar": "السعر 26.30 أقل من الطرف الأدنى (36.10) بحوالي 27.1%، والفرق أصغر من عرض النطاق 171.0% فمش اتجاه.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.38 لـ 3.74 مرة (الربع الأول لحد الربع التالت لـ 9 شركات سمسرة واستثمار من جدول المقارنة) على القيمة الدفترية للسهم 26.16.",
+  "lines_ar": [
+    "القيمة الدفترية للسهم 26.16 = حقوق مساهمي الأم 37,558.6 مليون (من غير حقوق الأقلية 10,490.9 مليون) على 1,435.89 مليون سهم، من قوائم 9 شهور حتى 30 سبتمبر 2026.",
+    "9 شركات من جدول السمسرة المقارن: ASPI 0.83، BTFH 0.96، PRMH 1.38، AFDI 2.36، EASB 3.51، KWIN 3.55، EBSC 3.74، GRCA 4.35، EOSB 4.77. مصادر الجدول مختلطة وجزء منها من بيانات السوق من غير تأكيد.",
+    "السعر 26.30 يعني 1.01 مرة الدفترية، من الطرف الأقل في المجموعة (ASPI 0.83 وBTFH 0.96 أقل منه)."
+  ],
+  "confidence_ar": "ثقة ضعيفة: مضاعفات الجدول منتشرة من 0.83 لـ 4.77 مرة ومصادره مختلطة.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "قوائم HRHO 9 شهور 30 سبتمبر 2026 - صفحة الدراسة",
+      "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pages/HRHO.json",
+      "date": "2026-09-30"
+    },
+    {
+      "label": "جدول السمسرة المقارن (peer_canonical_3_brokers)",
+      "url": null,
+      "date": "2026-11-26"
+    },
+    {
+      "label": "أسعار ومضاعفات (TradingView scan، 26 نوفمبر 2026)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "brokers table sources mixed, partly feed unconfirmed",
+    "HRHO P/B 1.03 near the low end of its set (ASPI 0.83 and BTFH 0.96 lower)"
+  ],
+  "tier": 2,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-30",
+  "eps": null,
+  "multiples": {
+    "low": 1.38,
+    "base": 3.51,
+    "high": 3.74,
+    "min": 0.83,
+    "max": 4.77,
+    "labels": "interpolated quartiles of 9 canonical brokers-table peers (HRHO excluded)"
   },
-  {
-   "label": "أسعار ومضاعفات (TradingView scan، 26 نوفمبر 2026)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
+  "peers": [
+    {
+      "code": "ASPI",
+      "name_ar": "بايونيرز القابضة",
+      "pb": 0.83,
+      "price": 0.307,
+      "date": "2026-11-26",
+      "source": "canonical brokers table",
+      "applied": true
+    },
+    {
+      "code": "BTFH",
+      "name_ar": "بلتون المالية",
+      "pb": 0.96,
+      "price": 2.17,
+      "date": "2026-11-26",
+      "source": "canonical brokers table",
+      "applied": true
+    },
+    {
+      "code": "PRMH",
+      "name_ar": null,
+      "pb": 1.38,
+      "price": 2.01,
+      "date": "2026-11-26",
+      "source": "canonical brokers table",
+      "applied": true
+    },
+    {
+      "code": "AFDI",
+      "name_ar": null,
+      "pb": 2.36,
+      "price": 44.33,
+      "date": "2026-11-26",
+      "source": "canonical brokers table",
+      "applied": true
+    },
+    {
+      "code": "EASB",
+      "name_ar": "المصرية العربية (ثمار) للأوراق المالية",
+      "pb": 3.51,
+      "price": 5.47,
+      "date": "2026-11-26",
+      "source": "canonical brokers table",
+      "applied": true
+    },
+    {
+      "code": "KWIN",
+      "name_ar": null,
+      "pb": 3.55,
+      "price": 65.63,
+      "date": "2026-11-26",
+      "source": "canonical brokers table",
+      "applied": true
+    },
+    {
+      "code": "EBSC",
+      "name_ar": "اصول إى إس بى للوساطة في الاوراق المالية",
+      "pb": 3.74,
+      "price": 1.48,
+      "date": "2026-11-26",
+      "source": "canonical brokers table",
+      "applied": true
+    },
+    {
+      "code": "GRCA",
+      "name_ar": "جراند انفستمنت القابضة",
+      "pb": 4.35,
+      "price": 34.35,
+      "date": "2026-11-26",
+      "source": "canonical brokers table",
+      "applied": true
+    },
+    {
+      "code": "EOSB",
+      "name_ar": null,
+      "pb": 4.77,
+      "price": 1.62,
+      "date": "2026-11-26",
+      "source": "canonical brokers table",
+      "applied": true
+    }
+  ],
+  "peer_stats": {
+    "n": 9,
+    "q1": 1.38,
+    "median": 3.51,
+    "q3": 3.74,
+    "quartile_method": "interpolated at p x (n-1)"
   }
- ],
- "open_caveats": [
-  "brokers table sources mixed, partly feed unconfirmed",
-  "HRHO P/B 1.03 near the low end of its set (ASPI 0.83 and BTFH 0.96 lower)"
- ],
- "tier": 2,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26",
- "eps": null,
- "multiples": {
-  "low": 1.38,
-  "base": 3.51,
-  "high": 3.74,
-  "min": 0.83,
-  "max": 4.77,
-  "labels": "interpolated quartiles of 9 canonical brokers-table peers (HRHO excluded)"
- },
- "peers": [
-  {
-   "code": "ASPI",
-   "name_ar": "بايونيرز القابضة",
-   "pb": 0.83,
-   "price": 0.307,
-   "date": "2026-11-26",
-   "source": "canonical brokers table",
-   "applied": true
-  },
-  {
-   "code": "BTFH",
-   "name_ar": "بلتون المالية",
-   "pb": 0.96,
-   "price": 2.17,
-   "date": "2026-11-26",
-   "source": "canonical brokers table",
-   "applied": true
-  },
-  {
-   "code": "PRMH",
-   "name_ar": null,
-   "pb": 1.38,
-   "price": 2.01,
-   "date": "2026-11-26",
-   "source": "canonical brokers table",
-   "applied": true
-  },
-  {
-   "code": "AFDI",
-   "name_ar": null,
-   "pb": 2.36,
-   "price": 44.33,
-   "date": "2026-11-26",
-   "source": "canonical brokers table",
-   "applied": true
-  },
-  {
-   "code": "EASB",
-   "name_ar": "المصرية العربية (ثمار) للأوراق المالية",
-   "pb": 3.51,
-   "price": 5.47,
-   "date": "2026-11-26",
-   "source": "canonical brokers table",
-   "applied": true
-  },
-  {
-   "code": "KWIN",
-   "name_ar": null,
-   "pb": 3.55,
-   "price": 65.63,
-   "date": "2026-11-26",
-   "source": "canonical brokers table",
-   "applied": true
-  },
-  {
-   "code": "EBSC",
-   "name_ar": "اصول إى إس بى للوساطة في الاوراق المالية",
-   "pb": 3.74,
-   "price": 1.48,
-   "date": "2026-11-26",
-   "source": "canonical brokers table",
-   "applied": true
-  },
-  {
-   "code": "GRCA",
-   "name_ar": "جراند انفستمنت القابضة",
-   "pb": 4.35,
-   "price": 34.35,
-   "date": "2026-11-26",
-   "source": "canonical brokers table",
-   "applied": true
-  },
-  {
-   "code": "EOSB",
-   "name_ar": null,
-   "pb": 4.77,
-   "price": 1.62,
-   "date": "2026-11-26",
-   "source": "canonical brokers table",
-   "applied": true
-  }
- ],
- "peer_stats": {
-  "n": 9,
-  "q1": 1.38,
-  "median": 3.51,
-  "q3": 3.74,
-  "quartile_method": "interpolated at p x (n-1)"
- }
 }

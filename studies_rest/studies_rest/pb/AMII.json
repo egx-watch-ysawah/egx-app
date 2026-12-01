@@ -1,98 +1,98 @@
 {
- "code": "AMII",
- "name_ar": "العربية للصناعات المعدنية والاستثمارات الصناعية",
- "status": "range",
- "price": 7.87,
- "basis": "P/B x peer min/median/max (n=3, building products; loss-making with positive equity)",
- "review_status": "PASS (market reviewer 08:01)",
- "range": {
-  "low": 1.192,
-  "base": 2.273,
-  "high": 3.322
- },
- "width_pct": 178.7,
- "width_definition": "high/low - 1",
- "price_marker": "above",
- "above_range_flag": true,
- "above_range_pct": 136.9,
- "below_range_pct": null,
- "no_range_reason_ar": null,
- "reference_only": null,
- "headline_ar": "السعر 7.87 فوق النطاق التقريبي (1.192 لـ 3.322) بحوالي 137%.",
- "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.84 لـ 2.33 مرة (أقل ووسط وأعلى رقم لـ 3 شركات منتجات بناء) على القيمة الدفترية للسهم 1.425 من قوائم النصف الأول 2026. الشركة خسرانة فمكرر الربحية مش مقياس.",
- "lines_ar": [
-  "القيمة الدفترية للسهم 1.425 = حقوق الملكية 106,807,241 على 74,942,787 سهم، من قوائم النصف الأول بتاريخ 30 يونيو 2026 (فحص محدود UHY بتاريخ 14 نوفمبر 2026). الدفتر بتاريخ 30 يونيو: خسارة النصف 9.9 مليون وخسارة 9 شهور 6.2 مليون، يعني الدفتر الحالي أعلى شوية.",
-  "3 شركات منتجات بناء: ليسيكو 0.8366 وسيراميكا 2.3306 من بيانات السوق، وايكون 1.5948 من كارتها (36.6 على 22.95). أرقام بيانات السوق، مش حسابنا، معادة رقم ايكون.",
-  "الشركة خسرانة (خسارة 6.2 مليون في 9 شهور 2026)، فالمقياس قيمة دفترية مش ربحية.",
-  "السعر 7.87 يعني 5.5 مرة الدفترية."
- ],
- "confidence_ar": "ثقة ضعيفة: 3 شركات بس للمقارنة والدفتر بتاريخ 30 يونيو مش 30 سبتمبر، والسعر فوق أعلى رقم فيهم.",
- "confidence_level": "weak",
- "sources": [
-  {
-   "label": "قوائم AMII نصف أول 2026، فحص محدود (إفصاح 15 نوفمبر 2026)",
-   "url": "https://foudalens.com/disclosures/AMII.CA/financial_statement/2026-11-15_347318_ne19088c431.pdf",
-   "date": "2026-11-15"
+  "code": "AMII",
+  "name_ar": "العربية للصناعات المعدنية والاستثمارات الصناعية",
+  "status": "range",
+  "price": 8.29,
+  "basis": "P/B x peer min/median/max (n=3, building products; loss-making with positive equity)",
+  "review_status": "PASS (market reviewer 08:01)",
+  "range": {
+    "low": 1.192,
+    "base": 2.273,
+    "high": 3.322
   },
-  {
-   "label": "خسارة 9 شهور 6.2 مليون (Egyin)",
-   "url": "https://www.egyin.com/article/155498/",
-   "date": "2026-10-22"
+  "width_pct": 178.7,
+  "width_definition": "high/low - 1",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 149.5,
+  "below_range_pct": null,
+  "no_range_reason_ar": null,
+  "reference_only": null,
+  "headline_ar": "السعر 8.29 فوق النطاق التقريبي (1.192 لـ 3.322) بحوالي 150%.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.84 لـ 2.33 مرة (أقل ووسط وأعلى رقم لـ 3 شركات منتجات بناء) على القيمة الدفترية للسهم 1.425 من قوائم النصف الأول 2026. الشركة خسرانة فمكرر الربحية مش مقياس.",
+  "lines_ar": [
+    "القيمة الدفترية للسهم 1.425 = حقوق الملكية 106,807,241 على 74,942,787 سهم، من قوائم النصف الأول بتاريخ 30 يونيو 2026 (فحص محدود UHY بتاريخ 14 نوفمبر 2026). الدفتر بتاريخ 30 يونيو: خسارة النصف 9.9 مليون وخسارة 9 شهور 6.2 مليون، يعني الدفتر الحالي أعلى شوية.",
+    "3 شركات منتجات بناء: ليسيكو 0.8366 وسيراميكا 2.3306 من بيانات السوق، وايكون 1.5948 من كارتها (36.6 على 22.95). أرقام بيانات السوق، مش حسابنا، معادة رقم ايكون.",
+    "الشركة خسرانة (خسارة 6.2 مليون في 9 شهور 2026)، فالمقياس قيمة دفترية مش ربحية.",
+    "السعر 8.29 يعني 5.8 مرة الدفترية."
+  ],
+  "confidence_ar": "ثقة ضعيفة: 3 شركات بس للمقارنة والدفتر بتاريخ 30 يونيو مش 30 سبتمبر، والسعر فوق أعلى رقم فيهم.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "قوائم AMII نصف أول 2026، فحص محدود (إفصاح 15 نوفمبر 2026)",
+      "url": "https://foudalens.com/disclosures/AMII.CA/financial_statement/2026-11-15_347318_ne19088c431.pdf",
+      "date": "2026-11-15"
+    },
+    {
+      "label": "خسارة 9 شهور 6.2 مليون (Egyin)",
+      "url": "https://www.egyin.com/article/155498/",
+      "date": "2026-10-22"
+    },
+    {
+      "label": "أسعار ومضاعفات (TradingView scan، 26 نوفمبر 2026)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "book dated 30 Jun 2026 (9M statements not read; 9M loss 6.2m vs H1 9.9m means Q3 profitable)",
+    "n=3: min/median/max instead of quartiles",
+    "loss-making; P/B basis per wave ruling"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-30",
+  "eps": null,
+  "multiples": {
+    "low": 0.8365577674601034,
+    "base": 1.5947712418300655,
+    "high": 2.3306258076426065,
+    "min": 0.8365577674601034,
+    "max": 2.3306258076426065,
+    "labels": "min/median/max (n=3, no quartiles)"
   },
-  {
-   "label": "أسعار ومضاعفات (TradingView scan، 26 نوفمبر 2026)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
+  "peers": [
+    {
+      "code": "LCSW",
+      "name_ar": "ليسيكو",
+      "pb": 0.8365577674601034,
+      "price": 43.34,
+      "date": "2026-11-26",
+      "source": "بيانات السوق (TradingView)"
+    },
+    {
+      "code": "ENGC",
+      "name_ar": "ايكون",
+      "pb": 1.5947712418300655,
+      "price": 36.6,
+      "date": "2026-11-26",
+      "source": "from ENGC card (36.6 / 22.95 statements 30 Sep 2026)"
+    },
+    {
+      "code": "CERA",
+      "name_ar": null,
+      "pb": 2.3306258076426065,
+      "price": 1.01,
+      "date": "2026-11-26",
+      "source": "بيانات السوق (TradingView)"
+    }
+  ],
+  "peer_stats": {
+    "n": 3,
+    "q1": null,
+    "median": 1.5947712418300655,
+    "q3": null,
+    "quartile_method": "min/median/max (n=3)"
   }
- ],
- "open_caveats": [
-  "book dated 30 Jun 2026 (9M statements not read; 9M loss 6.2m vs H1 9.9m means Q3 profitable)",
-  "n=3: min/median/max instead of quartiles",
-  "loss-making; P/B basis per wave ruling"
- ],
- "tier": 3,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26",
- "eps": null,
- "multiples": {
-  "low": 0.8365577674601034,
-  "base": 1.5947712418300655,
-  "high": 2.3306258076426065,
-  "min": 0.8365577674601034,
-  "max": 2.3306258076426065,
-  "labels": "min/median/max (n=3, no quartiles)"
- },
- "peers": [
-  {
-   "code": "LCSW",
-   "name_ar": "ليسيكو",
-   "pb": 0.8365577674601034,
-   "price": 43.34,
-   "date": "2026-11-26",
-   "source": "بيانات السوق (TradingView)"
-  },
-  {
-   "code": "ENGC",
-   "name_ar": "ايكون",
-   "pb": 1.5947712418300655,
-   "price": 36.6,
-   "date": "2026-11-26",
-   "source": "from ENGC card (36.6 / 22.95 statements 30 Sep 2026)"
-  },
-  {
-   "code": "CERA",
-   "name_ar": null,
-   "pb": 2.3306258076426065,
-   "price": 1.01,
-   "date": "2026-11-26",
-   "source": "بيانات السوق (TradingView)"
-  }
- ],
- "peer_stats": {
-  "n": 3,
-  "q1": null,
-  "median": 1.5947712418300655,
-  "q3": null,
-  "quartile_method": "min/median/max (n=3)"
- }
 }

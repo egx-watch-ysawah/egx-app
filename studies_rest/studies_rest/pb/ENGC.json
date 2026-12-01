@@ -1,88 +1,89 @@
 {
- "code": "ENGC",
- "name_ar": "ايكون",
- "status": "range",
- "price": 36.6,
- "basis": "P/B x peer min/median/max (n=3, labelled; feed)",
- "review_status": "PASS (market reviewer 07:31)",
- "range": {
-  "low": 19.199,
-  "base": 53.488,
-  "high": 126.732
- },
- "width_pct": 560.1,
- "width_definition": "high/low - 1",
- "price_marker": "inside",
- "above_range_flag": false,
- "above_range_pct": null,
- "multiples": {
-  "low": 0.8365577674601034,
-  "base": 2.3306258076426065,
-  "high": 5.522109487924332,
-  "min": 0.8365577674601034,
-  "max": 5.522109487924332,
-  "labels": "min/median/max (n=3, no quartiles)"
- },
- "peers": [
-  {
-   "code": "LCSW",
-   "name_ar": "ليسيكو",
-   "pb": 0.8365577674601034,
-   "price": 43.34,
-   "date": "2026-11-26",
-   "source": "بيانات السوق (TradingView)"
+  "code": "ENGC",
+  "name_ar": "ايكون",
+  "status": "range",
+  "price": 37.73,
+  "basis": "P/B x peer min/median/max (n=3, labelled; feed)",
+  "review_status": "PASS (market reviewer 07:31)",
+  "range": {
+    "low": 19.199,
+    "base": 53.488,
+    "high": 126.732
   },
-  {
-   "code": "CERA",
-   "name_ar": null,
-   "pb": 2.3306258076426065,
-   "price": 1.01,
-   "date": "2026-11-26",
-   "source": "بيانات السوق (TradingView)"
+  "width_pct": 560.1,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "multiples": {
+    "low": 0.8365577674601034,
+    "base": 2.3306258076426065,
+    "high": 5.522109487924332,
+    "min": 0.8365577674601034,
+    "max": 5.522109487924332,
+    "labels": "min/median/max (n=3, no quartiles)"
   },
-  {
-   "code": "AMII",
-   "name_ar": null,
-   "pb": 5.522109487924332,
-   "price": 7.87,
-   "date": "2026-11-26",
-   "source": "بيانات السوق (TradingView)"
-  }
- ],
- "peer_stats": {
-  "n": 3,
-  "q1": null,
-  "median": 2.3306258076426065,
-  "q3": null,
-  "note": "n=3: min/median/max instead of quartiles"
- },
- "headline_ar": "السعر 36.6 جوه النطاق التقريبي (19.199 لـ 126.732).",
- "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.84 لـ 5.52 مرة (أقل ووسط وأعلى رقم لـ 3 شركات منتجات بناء من بيانات السوق) على القيمة الدفترية للسهم 22.95 من قوائم مراجعة 30 سبتمبر 2026.",
- "lines_ar": [
-  "3 شركات منتجات بناء بس في بيانات السوق: ليسيكو 0.8366، سيراميكا 2.3306، AMII 5.5221، فبنعرض أقل ووسط وأعلى رقم من غير أرباع. أرقام بيانات السوق، مش حسابنا.",
-  "ايكون بتعمل ألواح صاج ومبانٍ سابقة التجهيز وسقالات.",
-  "السعر 36.6 بيساوي حوالي 1.6 مرة قيمته الدفترية 22.95."
- ],
- "confidence_ar": "ثقة ضعيفة: 3 شركات بس للمقارنة والمضاعفات منتشرة من 0.84 لـ 5.52 مرة، فالنطاق واسع جدا.",
- "confidence_level": "weak",
- "sources": [
-  {
-   "label": "قوائم ENGC 30 سبتمبر 2026 (مراجعة)",
-   "url": null,
-   "date": "2026-09-30"
+  "peers": [
+    {
+      "code": "LCSW",
+      "name_ar": "ليسيكو",
+      "pb": 0.8365577674601034,
+      "price": 43.34,
+      "date": "2026-11-26",
+      "source": "بيانات السوق (TradingView)"
+    },
+    {
+      "code": "CERA",
+      "name_ar": null,
+      "pb": 2.3306258076426065,
+      "price": 1.01,
+      "date": "2026-11-26",
+      "source": "بيانات السوق (TradingView)"
+    },
+    {
+      "code": "AMII",
+      "name_ar": null,
+      "pb": 5.522109487924332,
+      "price": 7.87,
+      "date": "2026-11-26",
+      "source": "بيانات السوق (TradingView)"
+    }
+  ],
+  "peer_stats": {
+    "n": 3,
+    "q1": null,
+    "median": 2.3306258076426065,
+    "q3": null,
+    "note": "n=3: min/median/max instead of quartiles"
   },
-  {
-   "label": "TradingView scan (26 Nov 2026 bar)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
-  }
- ],
- "open_caveats": [
-  "n=3: min/median/max instead of quartiles",
-  "spread wide (0.84 to 5.52)",
-  "ICON makes steel panels/prefab/scaffolding; peer set is the feed building-products group"
- ],
- "tier": 2,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+  "headline_ar": "السعر 37.7 جوه النطاق التقريبي (19.199 لـ 126.732).",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.84 لـ 5.52 مرة (أقل ووسط وأعلى رقم لـ 3 شركات منتجات بناء من بيانات السوق) على القيمة الدفترية للسهم 22.95 من قوائم مراجعة 30 سبتمبر 2026.",
+  "lines_ar": [
+    "3 شركات منتجات بناء بس في بيانات السوق: ليسيكو 0.8366، سيراميكا 2.3306، AMII 5.5221، فبنعرض أقل ووسط وأعلى رقم من غير أرباع. أرقام بيانات السوق، مش حسابنا.",
+    "ايكون بتعمل ألواح صاج ومبانٍ سابقة التجهيز وسقالات.",
+    "السعر 37.7 بيساوي حوالي 1.6 مرة قيمته الدفترية 22.95."
+  ],
+  "confidence_ar": "ثقة ضعيفة: 3 شركات بس للمقارنة والمضاعفات منتشرة من 0.84 لـ 5.52 مرة، فالنطاق واسع جدا.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "قوائم ENGC 30 سبتمبر 2026 (مراجعة)",
+      "url": null,
+      "date": "2026-09-30"
+    },
+    {
+      "label": "TradingView scan (26 Nov 2026 bar)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "n=3: min/median/max instead of quartiles",
+    "spread wide (0.84 to 5.52)",
+    "ICON makes steel panels/prefab/scaffolding; peer set is the feed building-products group"
+  ],
+  "tier": 2,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-30",
+  "below_range_pct": null
 }

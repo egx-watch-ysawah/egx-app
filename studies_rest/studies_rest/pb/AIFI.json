@@ -1,152 +1,152 @@
 {
- "code": "AIFI",
- "name_ar": "أطلس للاستثمار والصناعات الغذائية",
- "tier": 3,
- "status": "range",
- "as_of": "2026-11-26",
- "price": 2.5,
- "price_date": "2026-11-26",
- "basis": "P/B (peers)",
- "review_status": "PASS (market reviewer 07:56)",
- "range": {
-  "low": 0.24,
-  "base": 0.44,
-  "high": 0.73
- },
- "width_pct": 204.2,
- "price_marker": "above",
- "above_range_flag": true,
- "above_range_pct": 242.5,
- "headline_ar": "السهم عند 2.50 فوق النطاق المحسوب (0.24 لـ 0.73) بحوالي 242.5%.",
- "method_ar": "الطريقة: مكرر القيمة الدفترية لـ 12 شركة في نفس مجموعة النشاط من غير السهم، من 3.06 لـ 9.18 مرة والوسيط 5.47، على القيمة الدفترية للسهم 0.0797 جنيه (قوائم 30 يونيو 2026). النطاق بالجنيه من 0.24 لـ 0.73 والوسيط 0.44.",
- "lines_ar": [
-  "آخر قوائم منشورة عندنا 6 شهور حتى 30 يونيو 2026: صافي ربح 0.243 مليون جنيه على إيراد 5.79 مليون، وربح السهم 0.0002 جنيه (قوائم مستقلة، فحص محدود).",
-  "حقوق ملكية مساهمي الشركة الأم 91.8 مليون جنيه على 1,151.3 مليون سهم = 0.0797 جنيه للسهم، والسعر 2.50 عليها حوالي 31.4 مرة.",
-  "العائد على الدفاتر 0.3% في 6 شهور، فالربح مش شايل التقييم والدفترية هي اللي شايلاه.",
-  "المقارنة بـ 12 شركة في تصنيف المنتجات الزراعية والطحن من غير السهم، مكرراتهم من 1.59 لـ 39.09 مرة والوسيط 5.47، والأسماء في جدول المقارنة جوه الكارت.",
-  "النطاق = 3.06 لـ 9.18 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي) على 0.0797 جنيه.",
-  "ملاحظة: القيمة الدفترية في بيانات السوق 0.1422 جنيه، واحنا ماشيين على قوائم 30 يونيو 2026 اللي فيها 0.0797 جنيه."
- ],
- "confidence_ar": "ثقة ضعيفة: القوائم مقروءة والقيمة الدفترية منها، لكن آخر قوائم منشورة 30 يونيو 2026 مش 30 سبتمبر، والأرباح صغيرة جدا، ومجموعة المقارنة فيها شركة واحدة مكررها 39.09.",
- "confidence_level": "weak",
- "sources": [
-  {
-   "label": "إفصاح الشركة، القوائم المستقلة 30 يونيو 2026",
-   "url": "https://foudalens.com/disclosures/AIFI.CA/financial_statement/2026-09-20_344385_n9b4dbe6836.pdf",
-   "date": "2026-09-20"
-  }
- ],
- "open_caveats": [
-  "آخر قوائم منشورة 30 يونيو 2026 مش 30 سبتمبر",
-  "الأرباح صغيرة جدا والتقييم واقف على الدفترية"
- ],
- "width_definition": "high/low - 1",
- "below_range_pct": null,
- "multiples": {
-  "low": 3.061,
-  "median": 5.47,
-  "high": 9.181
- },
- "peers": [
-  {
-   "code": "POUL",
-   "name": "القاهرة للدواجن",
-   "pb": 1.588,
-   "date": "2026-11-26",
-   "source": "TradingView scanner egypt/scan (26 Nov bar)"
+  "code": "AIFI",
+  "name_ar": "أطلس للاستثمار والصناعات الغذائية",
+  "tier": 3,
+  "status": "range",
+  "as_of": "2026-11-26",
+  "price": 2.57,
+  "price_date": "2026-11-30",
+  "basis": "P/B (peers)",
+  "review_status": "PASS (market reviewer 07:56)",
+  "range": {
+    "low": 0.24,
+    "base": 0.44,
+    "high": 0.73
   },
-  {
-   "code": "IFAP",
-   "name": "IFAP",
-   "pb": 1.878,
-   "date": "2026-11-26",
-   "source": "TradingView scanner egypt/scan (26 Nov bar)"
+  "width_pct": 204.2,
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 252.1,
+  "headline_ar": "السهم عند 2.57 فوق النطاق المحسوب (0.24 لـ 0.73) بحوالي 252.1%.",
+  "method_ar": "الطريقة: مكرر القيمة الدفترية لـ 12 شركة في نفس مجموعة النشاط من غير السهم، من 3.06 لـ 9.18 مرة والوسيط 5.47، على القيمة الدفترية للسهم 0.0797 جنيه (قوائم 30 يونيو 2026). النطاق بالجنيه من 0.24 لـ 0.73 والوسيط 0.44.",
+  "lines_ar": [
+    "آخر قوائم منشورة عندنا 6 شهور حتى 30 يونيو 2026: صافي ربح 0.243 مليون جنيه على إيراد 5.79 مليون، وربح السهم 0.0002 جنيه (قوائم مستقلة، فحص محدود).",
+    "حقوق ملكية مساهمي الشركة الأم 91.8 مليون جنيه على 1,151.3 مليون سهم = 0.0797 جنيه للسهم، والسعر 2.57 عليها حوالي 32.2 مرة.",
+    "العائد على الدفاتر 0.3% في 6 شهور، فالربح مش شايل التقييم والدفترية هي اللي شايلاه.",
+    "المقارنة بـ 12 شركة في تصنيف المنتجات الزراعية والطحن من غير السهم، مكرراتهم من 1.59 لـ 39.09 مرة والوسيط 5.47، والأسماء في جدول المقارنة جوه الكارت.",
+    "النطاق = 3.06 لـ 9.18 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي) على 0.0797 جنيه.",
+    "ملاحظة: القيمة الدفترية في بيانات السوق 0.1422 جنيه، واحنا ماشيين على قوائم 30 يونيو 2026 اللي فيها 0.0797 جنيه."
+  ],
+  "confidence_ar": "ثقة ضعيفة: القوائم مقروءة والقيمة الدفترية منها، لكن آخر قوائم منشورة 30 يونيو 2026 مش 30 سبتمبر، والأرباح صغيرة جدا، ومجموعة المقارنة فيها شركة واحدة مكررها 39.09.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "إفصاح الشركة، القوائم المستقلة 30 يونيو 2026",
+      "url": "https://foudalens.com/disclosures/AIFI.CA/financial_statement/2026-09-20_344385_n9b4dbe6836.pdf",
+      "date": "2026-09-20"
+    }
+  ],
+  "open_caveats": [
+    "آخر قوائم منشورة 30 يونيو 2026 مش 30 سبتمبر",
+    "الأرباح صغيرة جدا والتقييم واقف على الدفترية"
+  ],
+  "width_definition": "high/low - 1",
+  "below_range_pct": null,
+  "multiples": {
+    "low": 3.061,
+    "median": 5.47,
+    "high": 9.181
   },
-  {
-   "code": "SUGR",
-   "name": "الدلتا للسكر",
-   "pb": 2.613,
-   "date": "2026-11-26",
-   "source": "TradingView scanner egypt/scan (26 Nov bar)"
+  "peers": [
+    {
+      "code": "POUL",
+      "name": "القاهرة للدواجن",
+      "pb": 1.588,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "IFAP",
+      "name": "IFAP",
+      "pb": 1.878,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "SUGR",
+      "name": "الدلتا للسكر",
+      "pb": 2.613,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "UEFM",
+      "name": "UEFM",
+      "pb": 5.029,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "MPCO",
+      "name": "المنصورة للدواجن",
+      "pb": 8.394,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "SNFC",
+      "name": "الشرقية الوطنية للأمن الغذائي",
+      "pb": 39.093,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "CEFM",
+      "name": "CEFM",
+      "pb": 3.21,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "MOSC",
+      "name": "MOSC",
+      "pb": 11.545,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "ISMA",
+      "name": "الإسماعيلية مصر للدواجن",
+      "pb": 7.998,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "MILS",
+      "name": "MILS",
+      "pb": 5.911,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "EPCO",
+      "name": "المصرية للدواجن (إجيبكو)",
+      "pb": 4.954,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    },
+    {
+      "code": "ELNA",
+      "name": "ELNA",
+      "pb": 13.381,
+      "date": "2026-11-26",
+      "source": "TradingView scanner egypt/scan (26 Nov bar)"
+    }
+  ],
+  "n_peers": 12,
+  "peer_stats": {
+    "n": 12,
+    "q1": 3.061,
+    "median": 5.47,
+    "q3": 9.181,
+    "interpolation": "linear at position p*(n-1)",
+    "note": "12 شركة في تصنيف المنتجات الزراعية والطحن في بيانات السوق من غير السهم (المصرية لمنتجات الذرة مستبعدة لأن مكررها معلّم غير موثوق)؛ مكرراتهم من نفس المصدر",
+    "group": "Agricultural Commodities/Milling"
   },
-  {
-   "code": "UEFM",
-   "name": "UEFM",
-   "pb": 5.029,
-   "date": "2026-11-26",
-   "source": "TradingView scanner egypt/scan (26 Nov bar)"
-  },
-  {
-   "code": "MPCO",
-   "name": "المنصورة للدواجن",
-   "pb": 8.394,
-   "date": "2026-11-26",
-   "source": "TradingView scanner egypt/scan (26 Nov bar)"
-  },
-  {
-   "code": "SNFC",
-   "name": "الشرقية الوطنية للأمن الغذائي",
-   "pb": 39.093,
-   "date": "2026-11-26",
-   "source": "TradingView scanner egypt/scan (26 Nov bar)"
-  },
-  {
-   "code": "CEFM",
-   "name": "CEFM",
-   "pb": 3.21,
-   "date": "2026-11-26",
-   "source": "TradingView scanner egypt/scan (26 Nov bar)"
-  },
-  {
-   "code": "MOSC",
-   "name": "MOSC",
-   "pb": 11.545,
-   "date": "2026-11-26",
-   "source": "TradingView scanner egypt/scan (26 Nov bar)"
-  },
-  {
-   "code": "ISMA",
-   "name": "الإسماعيلية مصر للدواجن",
-   "pb": 7.998,
-   "date": "2026-11-26",
-   "source": "TradingView scanner egypt/scan (26 Nov bar)"
-  },
-  {
-   "code": "MILS",
-   "name": "MILS",
-   "pb": 5.911,
-   "date": "2026-11-26",
-   "source": "TradingView scanner egypt/scan (26 Nov bar)"
-  },
-  {
-   "code": "EPCO",
-   "name": "المصرية للدواجن (إجيبكو)",
-   "pb": 4.954,
-   "date": "2026-11-26",
-   "source": "TradingView scanner egypt/scan (26 Nov bar)"
-  },
-  {
-   "code": "ELNA",
-   "name": "ELNA",
-   "pb": 13.381,
-   "date": "2026-11-26",
-   "source": "TradingView scanner egypt/scan (26 Nov bar)"
-  }
- ],
- "n_peers": 12,
- "peer_stats": {
-  "n": 12,
-  "q1": 3.061,
-  "median": 5.47,
-  "q3": 9.181,
-  "interpolation": "linear at position p*(n-1)",
-  "note": "12 شركة في تصنيف المنتجات الزراعية والطحن في بيانات السوق من غير السهم (المصرية لمنتجات الذرة مستبعدة لأن مكررها معلّم غير موثوق)؛ مكرراتهم من نفس المصدر",
-  "group": "Agricultural Commodities/Milling"
- },
- "own_bvps": 0.0797,
- "own_bvps_date": "2026-06-30",
- "own_bvps_source": "قوائم 30 يونيو 2026: حقوق ملكية مساهمي الشركة الأم 91.8 مليون على 1,151.3 مليون سهم",
- "own_pb_at_price": 31.37,
- "peer_group_feed_label": "Agricultural Commodities/Milling",
- "peer_level": "industry group"
+  "own_bvps": 0.0797,
+  "own_bvps_date": "2026-06-30",
+  "own_bvps_source": "قوائم 30 يونيو 2026: حقوق ملكية مساهمي الشركة الأم 91.8 مليون على 1,151.3 مليون سهم",
+  "own_pb_at_price": 31.37,
+  "peer_group_feed_label": "Agricultural Commodities/Milling",
+  "peer_level": "industry group"
 }
