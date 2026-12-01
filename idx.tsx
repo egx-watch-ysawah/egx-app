@@ -129,7 +129,7 @@ function IndexSummary({ which, lvl }: { which: 'egx30' | 'egx70'; lvl?: { ms: nu
 }
 
 import { useUN, UnNote, unLabel } from './unavail';
-import { useUni, UniSub } from './ui2026/Universe';
+import { useUni, UniSub, notListed } from './ui2026/Universe';
 import { hasFile } from './ui2026/FileIndex';
 const normQ = (s: string) => String(s || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
 
@@ -325,8 +325,10 @@ function AutoFair({ f, close, code }: { f: any; close: number; code?: string }) 
 export function IdxStock() {
   const { code: kc = '' } = useParams();
   const okp = usePageGate(kc);
+  const UL = useUni();
   if (isRemoved(kc)) return <div className="eg-pad" style={{ paddingTop: 54 }} data-not-found="1"><h2 className="eg-h">الصفحة دي مش موجودة</h2><p className="eg-note">اللينك ده قديم أو الصفحة اتشالت.</p><Link className="eg-back" to="/home">← الرئيسية</Link></div>;
-  if (!okp) return <p className="eg-note">بحمّل...</p>;
+  if (notListed(UL, kc)) return <div className="eg-pad" style={{ paddingTop: 54 }} data-not-found="1"><h2 className="eg-h">الصفحة دي مش موجودة</h2><p className="eg-note">اللينك ده قديم أو الصفحة اتشالت.</p><Link className="eg-back" to="/home">← الرئيسية</Link></div>;
+  if (!okp || UL === undefined) return <p className="eg-note">بحمّل...</p>;
   return <IdxStockInner key={kc} />;
 }
 
