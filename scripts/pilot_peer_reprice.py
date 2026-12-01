@@ -12,6 +12,7 @@ Enabled cards: fairvalue/peer_reprice_codes.json {"codes": [...]}.   Usage: pyth
 import json, os, re, sys
 
 CODES_FILE = 'fairvalue/peer_reprice_codes.json'
+SBASE = {}
 GUARD_EXEMPT = set()
 BVPS_FILE = 'fairvalue/pilot_peer_bvps.json'
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
@@ -145,7 +146,7 @@ def plan(root, code, ctx):
     if price is None: raise No('no price')
     if mark(price, pb['range']['low'], pb['range']['high']) != mark(price, nr['low'], nr['high']): raise No('SKIP marker would change (%s -> %s) with the new band' % (mark(price, pb['range']['low'], pb['range']['high']), mark(price, nr['low'], nr['high'])))
     _nd = {x[2] for x in newp}; _od = {p.get('date') for p in app if p.get('date')}
-    return dict(old_dates=_od, mixed=len(_nd) > 1, as_of=max(_nd), pb=pb, pbp=pbp, key=key, app=app, newp=newp, newfac=newfac, rule=rule, mk=mk, nb=nb, nr=nr, base=base, ms=ms, mu=mu, price=price, rR=rR, iR=iR)
+    return dict(old_dates=_od, mixed=len(_nd) > 1, as_of=max(_nd), pb=pb, pbp=pbp, key=key, app=app, newp=newp, newfac=newfac, rule=rule, code=code, mk=mk, nb=nb, nr=nr, base=base, ms=ms, mu=mu, price=price, rR=rR, iR=iR)
 
 
 def hup(v, d):
@@ -205,10 +206,14 @@ def mapper(P):
             rest_old = [v[0] for c_, v in oldp.items() if c_ != xc]; rest_new = [v[1] for c_, v in oldp.items() if c_ != xc]
             if len(rest_old) < 2: raise No('leave-one-out sentence leaves fewer than 2 peers')
             toks = [(m.group(g), i, g) for g, i in ((2, 0), (3, 2))]
-            def _ok(rn):
+            _sbs = [P['base']] + ([SBASE[P['code']]] if P.get('code') in SBASE else [])
+            def _ok(rn, sb=None):
                 o_ = rules(rest_old)[rn]
-                return all(abs(P['base'] * o_[i] - float(t)) <= max(0.5 * 10 ** -(len(t.split('.')[1]) if '.' in t else 0) + 1e-9, 0.002 * float(t)) for t, i, g in toks)
-            good = [rn for rn in (P['rule'], 'quartile', 'minmedmax') if _ok(rn)]   # the sentence may use min-max when few peers are left
+                return all(abs((sb or P['base']) * o_[i] - float(t)) <= max(0.5 * 10 ** -(len(t.split('.')[1]) if '.' in t else 0) + 1e-9, 0.002 * float(t)) for t, i, g in toks)
+            good = []
+            for _sb in _sbs:
+                good = [rn for rn in (P['rule'], 'quartile', 'minmedmax') if _ok(rn, _sb)]
+                if good: break   # the sentence may use min-max when few peers are left
             if not good: raise No('leave-one-out range %s does not reproduce from the old peer multiples' % m.group(2))
             def _new(rn): return [rnd(P['base'] * rules(rest_new)[rn][i], len(t.split('.')[1]) if '.' in t else 0) for t, i, g in toks]
             if len({tuple(_new(rn)) for rn in good}) > 1: raise No('leave-one-out sentence fits two rules with different new values')
@@ -338,6 +343,7 @@ def run(root, dry=False, survey=False):
     bvp_path = P(BVPS_FILE)
     bv = json.load(open(bvp_path, encoding='utf-8')) if os.path.exists(bvp_path) else {'schema': 1, 'contract': 'Frozen factor of each peer (book value per share for P/B cards, earnings per share for P/E cards). Never changes with the price.', 'rows': {}}
     codes = json.load(open(P(CODES_FILE), encoding='utf-8'))['codes'] if os.path.exists(P(CODES_FILE)) else ['MASR']
+    SBASE.clear(); SBASE.update(json.load(open(P(CODES_FILE), encoding='utf-8')).get('sentence_base_old', {}) if os.path.exists(P(CODES_FILE)) else {})   # codes whose sensitivity sentences were printed on an older EPS than the card base (one-time correction)
     GUARD_EXEMPT.clear(); GUARD_EXEMPT.update(json.load(open(P(CODES_FILE), encoding='utf-8')).get('guard_exempt', []) if os.path.exists(P(CODES_FILE)) else [])   # cards enabled before the collision guard existed (their text was reviewed)
     if survey:
         import glob
