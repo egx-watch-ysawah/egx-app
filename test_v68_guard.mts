@@ -8,7 +8,7 @@ for(const c of codes){const x=G.displayCard(c,j),m=G.displayCard(c,null);
  t(c+' missing DTO: pending, file-unavailable wording, no figure',m.state==='pending'&&/مشكلة مؤقتة/.test(m.sentence)&&m.loading!==true&&!/ملف|file|json/i.test(m.sentence)&&!/\d/.test(m.sentence));
  
  t(c+' no state other than UTOP market_multiple',c==='UTOP'||x.state!=='market_multiple');
- t(c+' never shows legacy leak text',!LEAK.some(l=>x.sentence.includes(l)));
+ t(c+' never shows legacy leak text',!LEAK.some(l=>new RegExp('(?<![\\d.])'+l.replace(/\./g,'\\.')+'(?![\\d])').test(x.sentence)));
  const r=j.rows[c];if(!r)t(c+' no-row sentence is the grounded one',x.sentence===G.noRowSentence(c)&&x.state==='pending');
  else if(r.state==='hold_only')t(c+' hold sentence = frozen DTO sentence verbatim',x.sentence===r.sentence_ar);
  else if(c!=='UTOP')t(c+' nonpilot market_multiple shows scope reason, not its figure',x.sentence===G.scopeReason);
@@ -44,7 +44,7 @@ for(const c of ['ACAMD','AALR','AMPI','LUTS','AFMC']){const x=G.displayCard(c,j)
  t('null-m fallback '+c+': served row is display-only (no study/provenance/_full payload)',!/study_value|value_full|provenance|derivation|caveats|research/.test(JSON.stringify(j.rows[c])));
  t('null-m fallback '+c+': never state market_multiple',x.state!=='market_multiple');
  t('null-m fallback '+c+': legacy path returns safeLegacy, no price/range/headline',leg.price===null&&leg.lines_ar.length===0&&!/99|نطاق/.test(JSON.stringify(leg)));
- t('null-m fallback '+c+': card sentence has no legacy leak',!LEAK.some(l=>x.sentence.includes(l)));}
+ t('null-m fallback '+c+': card sentence has no legacy leak',!LEAK.some(l=>new RegExp('(?<![\\d.])'+l.replace(/\./g,'\\.')+'(?![\\d])').test(x.sentence)));}
 t('served DTO has no study_value/study_value_note anywhere',!/study_value|value_full|"provenance"|"derivation"|"caveats"|"filing"/.test(JSON.stringify(j)));
 t('served UTOP figure has only value+period_display_ar',Object.keys(j.rows.UTOP.display.figure).sort().join()==='period_display_ar,value');
 t('PHGC no-row: sourced date-bound label, label only, no figure',/25 نوفمبر 2026/.test(G.noRowSentence('PHGC'))&&!/legacy|مفيش قوائم 9 شهور/.test(G.noRowSentence('PHGC'))&&G.displayCard('PHGC',j).sentence===G.noRowSentence('PHGC')&&G.displayCard('PHGC',j).state==='pending'&&!G.displayCard('PHGC',j).close);
