@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T13:23:35+02:00",
+ "generated_at": "2026-12-01T13:33:38+02:00",
  "session_date": "2026-12-01",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 86,
+ "checked": 87,
  "entries": [
   {
    "code": "AIFI",
@@ -21,15 +21,27 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 2.57,
    "prev_close": 2.57,
-   "live_price": 2.6,
+   "live_price": 2.61,
    "print_time": "2026-12-01T11:01:47+02:00",
-   "seen_at": "2026-12-01T13:22:37+02:00",
+   "seen_at": "2026-12-01T13:33:31+02:00",
+   "state": "مبدئية"
+  },
+  {
+   "code": "HRHO",
+   "name_ar": "هيرميس",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 26.98,
+   "prev_close": 26.3,
+   "live_price": 27.0,
+   "print_time": "2026-12-01T13:23:13+02:00",
+   "seen_at": "2026-12-01T13:32:34+02:00",
    "state": "مبدئية"
   }
  ],
  "pending": {
-  "HRHO|breakout60": {
-   "ut": 1796124193,
+  "SDTI|breakout60": {
+   "ut": 1796124798,
    "n": 1
   }
  }
