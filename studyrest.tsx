@@ -42,7 +42,7 @@ export function StudyFin({ st }: { st: any }) {
   </div>;
 }
 
-const FACT_AR: Record<string, string> = { bvps: 'القيمة الدفترية للسهم', bvps_calc: 'طريقة حسابها', pb_at_feed_price: 'السعر على القيمة الدفترية (بسعر Starta Markets)', pe_annualised_at_feed_price: 'مضاعف الربحية المبسط (بسعر Starta Markets)', price_feed: 'السعر في Starta Markets', price_note: 'ملاحظة السعر', shares: 'عدد الأسهم', par: 'القيمة الاسمية' };
+const FACT_AR: Record<string, string> = { bvps: 'القيمة الدفترية للسهم', bvps_calc: 'طريقة حسابها', pb_at_feed_price: 'السعر على القيمة الدفترية (بسعر السوق)', pe_annualised_at_feed_price: 'مضاعف الربحية المبسط (بسعر السوق)', price_feed: 'السعر في السوق', price_note: 'ملاحظة السعر', shares: 'عدد الأسهم', par: 'القيمة الاسمية' };
 const factLabel = (k: string) => FACT_AR[k] || (/^eps_/.test(k) ? 'ربح السهم (' + k.replace(/^eps_/, '').replace(/_/g, ' ') + ')' : k.replace(/_/g, ' '));
 export function StudyFair({ st }: { st: any }) {
   const fv = st.fair_value || {}; const fo: Record<string, any> = Object.fromEntries(Object.entries(fv.facts_only || {}).filter(([k]) => k !== 'price_note')); /* the data file's price note is never printed raw */ const rg = Array.isArray(fv.range) && fv.range.length === 3 ? fv.range : null;
