@@ -51,6 +51,9 @@ def main():
         if p:
             plo, phi = r['base'] * p['mult']['low'], r['base'] * p['mult']['high']; mk2, gap2 = F.marker(price, plo, phi)
             p['marker'] = mk2; p['gap_pct'] = None if gap2 is None else F.rnd(gap2, 2)
+    for code, r in R['rows'].items():   # rows the loop above skipped (no range, withheld): the provisional flag follows the same store rule; the unconfirmed flag is set again by unconfirmed_flags.py
+        r.pop('price_unconfirmed', None)
+        if 'price_provisional' in r and code in P: r['price_provisional'] = last_tv(code)
     c = R['counts']
     c['price_provisional'] = sum(1 for r in R['rows'].values() if r.get('price_provisional')); c['direction_withheld'] = sum(1 for r in R['rows'].values() if r.get('direction_withheld'))
     for k in ('marker_above', 'marker_inside', 'marker_below', 'no_price'): c[k] = 0
