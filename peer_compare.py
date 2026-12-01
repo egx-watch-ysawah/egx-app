@@ -119,21 +119,17 @@ G={
  'ODIN':('Investment Managers',lambda r:r['industry']=='Investment Managers'),
  'SCTS':('Miscellaneous Commercial Services',lambda r:r['industry']=='Miscellaneous Commercial Services'),
  'SEIG':('Investment Managers',lambda r:r['industry']=='Investment Managers'),
- 'SPHT':('Hotels/Resorts/Cruise lines',lambda r:r['industry']=='Hotels/Resorts/Cruise lines'),
  'TRTO':('Miscellaneous Commercial Services',lambda r:r['industry']=='Miscellaneous Commercial Services'),
  # D4 batch added 28 Nov: unavailable-study stocks whose own feed industry has too few peers with figures. AMII and VERT use wider like-business groups (same approach as LCSW and FWRY); the rest get no comparison.
  'AFMC':('Food Retail',lambda r:r['industry']=='Food Retail'),
  'AMII':('Producer Manufacturing',lambda r:r['sector']=='Producer Manufacturing'),
  'APSW':('Textiles',lambda r:r['industry']=='Textiles'),
  'BIOC':('Medical Distributors',lambda r:r['industry']=='Medical Distributors'),
- 'DEIN':('Property/Casualty Insurance',lambda r:r['industry']=='Property/Casualty Insurance'),
  'EDFM':('Food: Specialty/Candy',lambda r:r['industry']=='Food: Specialty/Candy'),
  'EGREF':('Investment Trusts/Mutual Funds',lambda r:r['industry']=='Investment Trusts/Mutual Funds'),
  'GTWL':('Textiles',lambda r:r['industry']=='Textiles'),
- 'ICLE':('Finance/Rental/Leasing',lambda r:r['industry']=='Finance/Rental/Leasing'),
  'MOIL':('Oilfield Services/Equipment',lambda r:r['industry']=='Oilfield Services/Equipment'),
  'MOIN':('Multi-Line Insurance',lambda r:r['industry']=='Multi-Line Insurance'),
- 'NDRL':('Contract Drilling',lambda r:r['industry']=='Contract Drilling'),
  'SPIN':('Textiles',lambda r:r['industry']=='Textiles'),
  'SPMD':('Medical/Nursing Services',lambda r:r['industry']=='Medical/Nursing Services'),
  'TALM':('Other Consumer Services',lambda r:r['industry']=='Other Consumer Services'),
@@ -141,7 +137,6 @@ G={
  # D5 batch added 28 Nov: unavailable-study stocks with no own P/B or P/E in the feed (no comparison; group shown for context).
  'AALR':('Real Estate Development',lambda r:r['industry']=='Real Estate Development'),
  'ACAP':('Real Estate Development',lambda r:r['industry']=='Real Estate Development'),
- 'ACFR':('Construction Materials',lambda r:r['industry']=='Construction Materials'),
  'ACTF':('Investment Banks/Brokers',lambda r:r['industry']=='Investment Banks/Brokers'),
  'ADPC':('Food: Meat/Fish/Dairy',lambda r:r['industry']=='Food: Meat/Fish/Dairy'),
  'ADRI':('Real Estate Development',lambda r:r['industry']=='Real Estate Development'),
@@ -149,7 +144,6 @@ G={
  'AJWA':('Food: Specialty/Candy',lambda r:r['industry']=='Food: Specialty/Candy'),
  'AMES':('Hospital/Nursing Management',lambda r:r['industry']=='Hospital/Nursing Management'),
  'AMPI':('Packaged Software',lambda r:r['industry']=='Packaged Software'),
- 'BIDI':('Containers/Packaging',lambda r:r['industry']=='Containers/Packaging'),
  'BQDC':('Major Banks',lambda r:r['industry']=='Major Banks'),
  'CFGH':('Apparel/Footwear Retail',lambda r:r['industry']=='Apparel/Footwear Retail'),
  'CICH':('Finance/Rental/Leasing',lambda r:r['industry']=='Finance/Rental/Leasing'),
@@ -158,28 +152,17 @@ G={
  'DOMT':('Food: Meat/Fish/Dairy',lambda r:r['industry']=='Food: Meat/Fish/Dairy'),
  'ECAP':('Building Products',lambda r:r['industry']=='Building Products'),
  # D6 batch added 28 Nov: unavailable-study stocks with no own P/B or P/E in the feed (no comparison; group shown for context).
- 'EGOTH':('Unclassified in the feed',lambda r:False),
  'EGSA':('Broadcasting',lambda r:r['industry']=='Broadcasting'),
  'FIRE':('Real Estate Development',lambda r:r['industry']=='Real Estate Development'),
  'FTNS':('Internet Software/Services',lambda r:r['industry']=='Internet Software/Services'),
  'GMCI':('Wholesale Distributors',lambda r:r['industry']=='Wholesale Distributors'),
- 'GPPL':('Real Estate Development',lambda r:r['industry']=='Real Estate Development'),
  'GSSC':('Food Retail',lambda r:r['industry']=='Food Retail'),
- 'GTEX':('Financial Conglomerates',lambda r:r['industry']=='Financial Conglomerates'),
  'IRON':('Steel',lambda r:r['industry']=='Steel'),
- 'MISR':('Construction Materials',lambda r:r['industry']=='Construction Materials'),
- 'MITR':('Unclassified in the feed',lambda r:False),
  # D7 batch added 28 Nov: unavailable-study stocks with no own P/B or P/E in the feed (no comparison; group shown for context).
- 'MMHC':('Unclassified in the feed',lambda r:False),
  'NAHO':('Investment Banks/Brokers',lambda r:r['industry']=='Investment Banks/Brokers'),
- 'NFCI':('Unclassified in the feed',lambda r:False),
- 'NMIN':('Unclassified in the feed',lambda r:False),
  'PHGC':('Medical/Nursing Services',lambda r:r['industry']=='Medical/Nursing Services'),
- 'POCO':('Other Transportation',lambda r:r['industry']=='Other Transportation'),
  'QNBE':('Regional Banks',lambda r:r['industry']=='Regional Banks'),
  'RAKT':('Pulp & Paper',lambda r:r['industry']=='Pulp & Paper'),
- 'RTVC':('Engineering & Construction',lambda r:r['industry']=='Engineering & Construction'),
- 'SIEG':('Construction Materials',lambda r:r['industry']=='Construction Materials'),
  'TWSA':('Finance/Rental/Leasing',lambda r:r['industry']=='Finance/Rental/Leasing'),
  'TYCN':('Investment Banks/Brokers',lambda r:r['industry']=='Investment Banks/Brokers'),
  'UBEE':('Major Banks',lambda r:r['industry']=='Major Banks'),
@@ -192,7 +175,6 @@ G={
  'EGS220N1C016':('Not in the feed',lambda r:False),
  'FCMD':('Not in the feed',lambda r:False),
  'HALN':('Not in the feed',lambda r:False),
- 'SEIGA':('Not in the feed',lambda r:False),
  'SIDC':('Not in the feed',lambda r:False),
  # D2 batch added 28 Nov: unavailable-study stocks with a full comparison (own figure and enough peers). FAIT included per the user's line pick; FAITA (the USD line of the same bank) stays out and remains a peer-excluded duplicate. Group choices are by feed label only; reasons are in NOTES below.
  'AFDI':('Investment Banks/Brokers',lambda r:r['industry']=='Investment Banks/Brokers'),
@@ -217,7 +199,6 @@ G={
  'PRMH':('Investment Banks/Brokers',lambda r:r['industry']=='Investment Banks/Brokers'),
  'RKAZ':('Chemicals: Agricultural',lambda r:r['industry']=='Chemicals: Agricultural'),
  'ROTO':('Real Estate Development',lambda r:r['industry']=='Real Estate Development'),
- 'SAIB':('Regional Banks',lambda r:r['industry']=='Regional Banks'),
  'SAUD':('Regional Banks',lambda r:r['industry']=='Regional Banks'),
  'SCFM':('Agricultural Commodities/Milling',lambda r:r['industry']=='Agricultural Commodities/Milling'),
  'UEFM':('Agricultural Commodities/Milling',lambda r:r['industry']=='Agricultural Commodities/Milling'),
@@ -322,21 +303,17 @@ NOTES={ # structural explanations only (design choices that do not depend on tod
  'ODIN':'Group is the feed industry (Investment Managers, asset and investment management), the same group as CCAP. It is not mixed with investment banks and brokers, a different business.',
  'SCTS':'Group is the feed industry (Miscellaneous Commercial Services), the same group as MOED. The businesses inside the label differ, so the comparison is approximate.',
  'SEIG':'Group is the feed industry (Investment Managers, asset and investment management), the same group as CCAP. It is not mixed with investment banks and brokers, a different business.',
- 'SPHT':'Group is the feed industry (Hotels/Resorts/Cruise lines, hotels and resorts), the same group as SDTI. It is not widened to the wider Consumer Services sector, which mixes movies and other services.',
  'TRTO':'Group is the feed industry (Miscellaneous Commercial Services), the same group as MOED. The businesses inside the label differ, so the comparison is approximate.',
  # D4. Structural explanations only; no fixed numbers that depend on the data of the day.
  'AFMC':'Group is the feed industry (Food Retail, grocery and food stores). It is not widened to the wider Retail Trade sector, which mixes apparel and specialty retail, different businesses.',
  'AMII':'Uses the wider Producer Manufacturing sector because the feed industry (Building Products) has too few peers with figures. Same approach as LCSW; the sector is all industrial manufacturers and the comparison is flagged weak.',
  'APSW':'Group is the feed industry (Textiles). It is not widened to the wider Process Industries sector, which mixes chemicals, paper and metals, different businesses.',
  'BIOC':'Group is the feed industry (Medical Distributors), the same group as ISPH. It is not widened to wholesale distributors or pharma makers, which have a different business model.',
- 'DEIN':'Group is the feed industry (Property/Casualty Insurance). It is not combined with the other insurance labels (life, multi-line): even together the insurance group is too small for a comparison.',
  'EDFM':'Group is the feed industry (Food: Specialty/Candy), the same group as EFID. It is not widened to the wider Consumer Non-Durables sector, which mixes unlike businesses.',
  'EGREF':'Group is the feed industry (Investment Trusts/Mutual Funds). A fund is not mixed with investment managers or brokers, a different business.',
  'GTWL':'Group is the feed industry (Textiles). It is not widened to the wider Process Industries sector, which mixes chemicals, paper and metals, different businesses.',
- 'ICLE':'Group is the feed industry (Finance/Rental/Leasing, leasing and finance companies), the same group as AMIA, CNFN and VALU. It is not widened to the wider Finance sector.',
  'MOIL':'Group is the feed industry (Oilfield Services/Equipment). It is not widened: the other energy names are refining, drilling and gas distribution, different businesses.',
  'MOIN':'Group is the feed industry (Multi-Line Insurance). It is not combined with the other insurance labels (property/casualty, life): even together the insurance group is too small for a comparison.',
- 'NDRL':'Group is the feed industry (Contract Drilling). It is not widened to oilfield services or refining, different businesses.',
  'RUBX':'Manual group: the card\'s reference pair (MEGM and MEPA), not the feed\'s Home Furnishings group, which holds one other name (ORWE). The pair\'s multiples are the card\'s own (scan session 2026-11-26), so the tab and the card agree; the tab does not follow their daily ratio while the card stays frozen there.',
  'SPIN':'Group is the feed industry (Textiles). It is not widened to the wider Process Industries sector, which mixes chemicals, paper and metals, different businesses.',
  'SPMD':'Group is the feed industry (Medical/Nursing Services). It is not widened to hospital operators or the wider Health Services sector, a different business mix.',
@@ -345,7 +322,6 @@ NOTES={ # structural explanations only (design choices that do not depend on tod
  # D5. Structural explanations only; no fixed numbers that depend on the data of the day.
  'AALR':'Group is the feed industry, the same group used for the other real-estate developers. P/B is read against asset-heavy peers.',
  'ACAP':'Group is the feed industry, the same group used for the other real-estate developers. P/B is read against asset-heavy peers.',
- 'ACFR':'Group is the feed industry, the same group as MCQE, and is not widened.',
  'ACTF':'Group is the feed industry (Investment Banks/Brokers) and is not widened to a broader sector.',
  'ADPC':'Group is the feed industry (Food: Meat/Fish/Dairy). It is not widened: the wider Consumer Non-Durables sector mixes tobacco, personal care and sweets, which are different businesses.',
  'ADRI':'Group is the feed industry, the same group used for the other real-estate developers. P/B is read against asset-heavy peers.',
@@ -353,7 +329,6 @@ NOTES={ # structural explanations only (design choices that do not depend on tod
  'AJWA':'Group is the feed industry (Food: Specialty/Candy), the same group as EFID. It is not widened to the wider Consumer Non-Durables sector, which mixes unlike businesses.',
  'AMES':'Group is the feed industry (Hospital/Nursing Management, hospital operators), the same group as CLHO. It is not widened to the wider Health Services sector.',
  'AMPI':'Group is the feed industry (Packaged Software) and is not widened to the wider Technology Services sector.',
- 'BIDI':'Group is the feed industry, the same group as UNIP and MEPA. It is not widened to the wider Process Industries sector, which mixes chemicals, paper and other unlike businesses.',
  'BQDC':'Banks are compared on P/B first. P/E is secondary and must not be read alone.',
  'CFGH':'Group is the feed industry (Apparel/Footwear Retail). It is not widened to the wider Retail Trade sector, which mixes food and specialty retail, different businesses.',
  'CICH':'Group is the feed industry (Finance/Rental/Leasing, leasing and finance companies), the same group as AMIA, CNFN and VALU. It is not widened to the wider Finance sector.',
@@ -362,28 +337,17 @@ NOTES={ # structural explanations only (design choices that do not depend on tod
  'DOMT':'Group is the feed industry (Food: Meat/Fish/Dairy). It is not widened: the wider Consumer Non-Durables sector mixes tobacco, personal care and sweets, which are different businesses.',
  'ECAP':'Group is the feed industry (Building Products), the same group as ENGC. It is not widened to a broader sector.',
  # D6. Structural explanations only; no fixed numbers that depend on the data of the day.
- 'EGOTH':'The feed carries no industry label for this stock, so no peer group is defined.',
  'EGSA':'Group is the feed industry (Broadcasting). It is not widened to the wider Consumer Services sector, which mixes hotels and other services.',
  'FIRE':'Group is the feed industry, the same group used for the other real-estate developers. P/B is read against asset-heavy peers.',
  'FTNS':'Group is the feed industry (Internet Software/Services) and is not widened to the wider Technology Services sector.',
  'GMCI':'Group is the feed industry (Wholesale Distributors, wholesale traders), the same group as GBCO. It is not widened to the whole Distribution Services sector, which mixes food and electronics distribution.',
- 'GPPL':'Group is the feed industry, the same group used for the other real-estate developers. P/B is read against asset-heavy peers.',
  'GSSC':'Group is the feed industry (Food Retail, grocery and food stores). It is not widened to the wider Retail Trade sector, which mixes apparel and specialty retail, different businesses.',
- 'GTEX':'Group is the feed industry (Financial Conglomerates, holding companies with mixed portfolios), the same group as AIH and OFH. The holdings differ from company to company, so the spread is wide.',
  'IRON':'Group is the feed industry (Steel, steel producers), the same group as ISMQ. It is not widened.',
- 'MISR':'Group is the feed industry, the same group as MCQE, and is not widened.',
- 'MITR':'The feed carries no industry label for this stock, so no peer group is defined.',
  # D7. Structural explanations only; no fixed numbers that depend on the data of the day.
- 'MMHC':'The feed carries no industry label for this stock, so no peer group is defined.',
  'NAHO':'Group is the feed industry (Investment Banks/Brokers) and is not widened to a broader sector.',
- 'NFCI':'The feed carries no industry label for this stock, so no peer group is defined.',
- 'NMIN':'The feed carries no industry label for this stock, so no peer group is defined.',
  'PHGC':'Group is the feed industry (Medical/Nursing Services). It is not widened to hospital operators or the wider Health Services sector, a different business mix.',
- 'POCO':'Group is the feed industry (Other Transportation, transport and logistics), the same group as ETRS. It is not widened: the rest of the Transportation sector is marine shipping, a different business.',
  'QNBE':'Banks are compared on P/B first. P/E is secondary and must not be read alone.',
  'RAKT':'Group is the feed industry (Pulp & Paper) and is not mixed with packaging companies, a different business.',
- 'RTVC':'Group is the feed industry, the same group as ORAS, and is not widened to a broader sector.',
- 'SIEG':'Group is the feed industry, the same group as MCQE, and is not widened.',
  'TWSA':'Group is the feed industry (Finance/Rental/Leasing, leasing and finance companies), the same group as AMIA, CNFN and VALU. It is not widened to the wider Finance sector.',
  'TYCN':'Group is the feed industry (Investment Banks/Brokers) and is not widened to a broader sector.',
  'UBEE':'Banks are compared on P/B first. P/E is secondary and must not be read alone.',
@@ -396,7 +360,6 @@ NOTES={ # structural explanations only (design choices that do not depend on tod
  'EGS220N1C016':'The feed does not carry this stock, so there are no figures and no comparison.',
  'FCMD':'The feed does not carry this stock, so there are no figures and no comparison.',
  'HALN':'The feed does not carry this stock, so there are no figures and no comparison.',
- 'SEIGA':'The feed does not carry this stock, so there are no figures and no comparison.',
  'SIDC':'The feed does not carry this stock, so there are no figures and no comparison.',
  # D2. Structural explanations only; no fixed numbers that depend on the data of the day.
  'AFDI':'Group is the feed industry (Investment Banks/Brokers), the same group as ASPI and BTFH, and is not widened to a broader sector.',
@@ -421,7 +384,6 @@ NOTES={ # structural explanations only (design choices that do not depend on tod
  'PRMH':'Group is the feed industry (Investment Banks/Brokers), the same group as ASPI and BTFH, and is not widened to a broader sector.',
  'RKAZ':'Group is the feed industry (agricultural chemicals and fertilizers), the same group as ABUK, MFPC, ICFC and EGCH.',
  'ROTO':'Group is the feed industry, the same group used for the other real-estate developers. P/B is read against asset-heavy peers.',
- 'SAIB':'Banks are compared on P/B first. P/E is secondary and must not be read alone.',
  'SAUD':'Banks are compared on P/B first. P/E is secondary and must not be read alone.',
  'SCFM':'Group is the feed industry, the same group as ISMA and POUL, which mixes poultry, feed, sugar and milling companies, so the spread is wide.',
  'UEFM':'Group is the feed industry, the same group as ISMA and POUL, which mixes poultry, feed, sugar and milling companies, so the spread is wide.'}
@@ -459,7 +421,6 @@ NOTES.update({
  'CIEB':'Manual group: the bank P/B table used on the bank cards (CIEB excluded).',
  'ASCM':'Group is the feed industry (Construction Materials, cement producers). The card values ASCM on the coverage P/E set instead, because cement P/B is not comparable to a mining contractor, so the P/B line here is context only.',
  'APSW':'Group is the feed industry (Textiles). Only two listed textile companies carry a P/B and the stock has no readable statements, so no comparison.',
- 'DEIN':'Group is the feed industry (Property/Casualty Insurance). No other listed member carries a P/B, so no comparison.',
 })
 def make_note(c,res):
     parts=[NOTES[c]] if c in NOTES else []
@@ -491,12 +452,13 @@ BANK_INDUSTRIES={'Regional Banks','Major Banks'}
 # VLMR is Valmore's USD line, removed from the app 28 Nov (user picked VLMRA, the EGP line), so Valmore is counted once, as VLMRA. FAITA is FAIT's USD line.
 DUP={'VLMR','FAITA'}
 # Not a peer anywhere: EPPK is out of every peer set, MEPA's included (reviewer ruling on the 1 Dec D3 round).
-NO_PEER={'EPPK'}
+# Removed from the app 1 Dec 2026 (no trading, or removed earlier that day); they stay in the feed, so they must never be admitted as a peer.
+NO_PEER={'EPPK','ACFR','BIDI','DEIN','EGOTH','GPPL','GTEX','ICLE','MISR','MITR','MMHC','NBCC','NDRL','NFCI','NMIN','POCO','RTVC','SAIB','SEIGA','SIEG','SPHT'}
 # USD-priced lines (price in USD, not EGP). Approved by the user 28 Nov 13:52 (WhatsApp, USD handling: kept out of EGP totals and peer medians),
 # so they are excluded as peers everywhere. Their own entries stay; only their peer membership is removed.
-USD={'MOIL','NAHO','GTEX','EGBE','ELAB','ENPI','TRTO','EGSA','CFGH','SAIB','SPHT','NDRL','GPPL','PMSC'}
+USD={'MOIL','NAHO','GTEX','EGBE','ELAB','ENPI','TRTO','EGSA','CFGH','PMSC','SAIB','SPHT','NDRL','GPPL'}
 # Stocks the feed does not carry at all (no price, no industry, no figures). They get an empty entry, not a job failure.
-NOFEED={'AIHC','EEPM','EGS220N1C016','EGS73M81C012','FCMD','HALN','SEIGA','SIDC'}
+NOFEED={'AIHC','EEPM','EGS220N1C016','EGS73M81C012','FCMD','HALN','SIDC'}
 def post(b):
     req=urllib.request.Request('https://scanner.tradingview.com/egypt/scan',data=json.dumps(b).encode(),headers={'Content-Type':'application/json'})
     return json.loads(urllib.request.urlopen(req,timeout=40).read())

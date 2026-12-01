@@ -3,7 +3,7 @@
  "started_at": "2026-11-29",
  "note": "pilot seed: every published range as of 29 Nov 2026, prices frozen at last close 2026-11-26 (EGX30 50,311.8). Ledger starts from today per Youssef 09:13.",
  "counters": {
-  "tracked": 224,
+  "tracked": 213,
   "resolved20": 0,
   "resolved60": 0,
   "excluded_events": 5,
@@ -1288,7 +1288,10 @@
     "vs_egx30_pct": null
    },
    "event_flag": null,
-   "event_note_ar": null
+   "event_note_ar": null,
+   "removed": true,
+   "removed_at": "2026-12-01",
+   "removed_reason": "removed from the app 1 Dec 2026: no trading (user ruling)"
   },
   {
    "id": "BIGP@2026-11-29-v1",
@@ -2928,7 +2931,10 @@
     "vs_egx30_pct": null
    },
    "event_flag": "no_traded_price",
-   "event_note_ar": "مقيد قيد مؤقت ولسه ما اتداولش ولا مرة — السعر المعروض قيمة اسمية مش سعر سوق، فمش هيتحسب في نتيجتنا لحد أول تداول حقيقي"
+   "event_note_ar": "مقيد قيد مؤقت ولسه ما اتداولش ولا مرة. السعر المعروض قيمة اسمية مش سعر سوق، فمش هيتحسب في نتيجتنا لحد أول تداول حقيقي",
+   "removed": true,
+   "removed_at": "2026-12-01",
+   "removed_reason": "removed from the app 1 Dec 2026: no trading (user ruling)"
   },
   {
    "id": "EGSA@2026-11-29-v1",
@@ -4088,7 +4094,10 @@
     "vs_egx30_pct": null
    },
    "event_flag": null,
-   "event_note_ar": null
+   "event_note_ar": null,
+   "removed": true,
+   "removed_at": "2026-12-01",
+   "removed_reason": "USD line, no trading (user ruling 1 Dec 2026)"
   },
   {
    "id": "GRCA@2026-11-29-v1",
@@ -5808,7 +5817,10 @@
     "vs_egx30_pct": null
    },
    "event_flag": "no_traded_price",
-   "event_note_ar": "مقيد قيد مؤقت ولسه ما اتداولش ولا مرة — السعر المعروض قيمة اسمية مش سعر سوق، فمش هيتحسب في نتيجتنا لحد أول تداول حقيقي"
+   "event_note_ar": "مقيد قيد مؤقت ولسه ما اتداولش ولا مرة. السعر المعروض قيمة اسمية مش سعر سوق، فمش هيتحسب في نتيجتنا لحد أول تداول حقيقي",
+   "removed": true,
+   "removed_at": "2026-12-01",
+   "removed_reason": "removed from the app 1 Dec 2026: no trading (user ruling)"
   },
   {
    "id": "MMAT@2026-11-29-v1",
@@ -5888,7 +5900,10 @@
     "vs_egx30_pct": null
    },
    "event_flag": "no_traded_price",
-   "event_note_ar": "مقيد قيد مؤقت ولسه ما اتداولش ولا مرة — السعر المعروض قيمة اسمية مش سعر سوق، فمش هيتحسب في نتيجتنا لحد أول تداول حقيقي"
+   "event_note_ar": "مقيد قيد مؤقت ولسه ما اتداولش ولا مرة. السعر المعروض قيمة اسمية مش سعر سوق، فمش هيتحسب في نتيجتنا لحد أول تداول حقيقي",
+   "removed": true,
+   "removed_at": "2026-12-01",
+   "removed_reason": "removed from the app 1 Dec 2026: no trading (user ruling)"
   },
   {
    "id": "MOED@2026-11-29-v1",
@@ -6408,7 +6423,10 @@
     "vs_egx30_pct": null
    },
    "event_flag": null,
-   "event_note_ar": null
+   "event_note_ar": null,
+   "removed": true,
+   "removed_at": "2026-12-01",
+   "removed_reason": "USD line, no trading (user ruling 1 Dec 2026)"
   },
   {
    "id": "NEDA@2026-11-29-v1",
@@ -6488,7 +6506,10 @@
     "vs_egx30_pct": null
    },
    "event_flag": "no_traded_price",
-   "event_note_ar": "مقيد قيد مؤقت ولسه ما اتداولش ولا مرة — السعر المعروض قيمة اسمية مش سعر سوق، فمش هيتحسب في نتيجتنا لحد أول تداول حقيقي"
+   "event_note_ar": "مقيد قيد مؤقت ولسه ما اتداولش ولا مرة. السعر المعروض قيمة اسمية مش سعر سوق، فمش هيتحسب في نتيجتنا لحد أول تداول حقيقي",
+   "removed": true,
+   "removed_at": "2026-12-01",
+   "removed_reason": "removed from the app 1 Dec 2026: no trading (user ruling)"
   },
   {
    "id": "NHPS@2026-11-29-v1",
@@ -6648,7 +6669,10 @@
     "vs_egx30_pct": null
    },
    "event_flag": "no_traded_price",
-   "event_note_ar": "مقيد قيد مؤقت ولسه ما اتداولش ولا مرة — السعر المعروض قيمة اسمية مش سعر سوق، فمش هيتحسب في نتيجتنا لحد أول تداول حقيقي"
+   "event_note_ar": "مقيد قيد مؤقت ولسه ما اتداولش ولا مرة. السعر المعروض قيمة اسمية مش سعر سوق، فمش هيتحسب في نتيجتنا لحد أول تداول حقيقي",
+   "removed": true,
+   "removed_at": "2026-12-01",
+   "removed_reason": "removed from the app 1 Dec 2026: no trading (user ruling)"
   },
   {
    "id": "OBRI@2026-11-29-v1",
@@ -7648,7 +7672,10 @@
     "vs_egx30_pct": null
    },
    "event_flag": null,
-   "event_note_ar": null
+   "event_note_ar": null,
+   "removed": true,
+   "removed_at": "2026-12-01",
+   "removed_reason": "USD line, no trading (user ruling 1 Dec 2026)"
   },
   {
    "id": "SAUD@2026-11-29-v1",
@@ -7928,7 +7955,10 @@
     "vs_egx30_pct": null
    },
    "event_flag": null,
-   "event_note_ar": null
+   "event_note_ar": null,
+   "removed": true,
+   "removed_at": "2026-12-01",
+   "removed_reason": "USD line, no trading (user ruling 1 Dec 2026)"
   },
   {
    "id": "SIPC@2026-11-29-v1",
@@ -8128,7 +8158,10 @@
     "vs_egx30_pct": null
    },
    "event_flag": null,
-   "event_note_ar": null
+   "event_note_ar": null,
+   "removed": true,
+   "removed_at": "2026-12-01",
+   "removed_reason": "USD line, no trading (user ruling 1 Dec 2026)"
   },
   {
    "id": "SPMD@2026-11-29-v1",
@@ -8979,5 +9012,7 @@
  "baseline_direction_pct_below": 52.8,
  "baseline_containment_pct": 94.8,
  "baseline_containment_never_left_pct": 91.6,
- "baseline_containment_definition": "96-stock Starta history (2002-2026): for days where the close was inside a frozen band of median(60 closes)/1.5 to median*1.5 (matching our typical 125% band width), the close 20 sessions later was still inside 94.8% of the time, and price never left the band during the 20 sessions 91.6% of the time (n=326,331). Meaning: a band this wide contains price almost by default, so our containment rate means something only if it is at or above about 95% while being among the narrower bands."
+ "baseline_containment_definition": "96-stock Starta history (2002-2026): for days where the close was inside a frozen band of median(60 closes)/1.5 to median*1.5 (matching our typical 125% band width), the close 20 sessions later was still inside 94.8% of the time, and price never left the band during the 20 sessions 91.6% of the time (n=326,331). Meaning: a band this wide contains price almost by default, so our containment rate means something only if it is at or above about 95% while being among the narrower bands.",
+ "baseline_scope_note": "Baselines are computed over the 96-stock Starta history (2002-2026) and include codes since retired from the tracked universe: containment 94.8% (never left the band 91.6%) on n=326,331, direction 50.3% (48.6% above, 52.8% below) on n=132,483. Neither is shown until 30 outcomes resolve.",
+ "baseline_scope_note_ar": "خط الأساس محسوب على تاريخ 96 سهم من ستارتا (2002 إلى 2026)، وفيه أسهم اتشالت من المتابعة. الاحتواء 94.8% (والسعر ما خرجش من النطاق في 91.6%) على 326,331 حالة، والاتجاه 50.3% (48.6% فوق، 52.8% تحت) على 132,483 حالة. مش بيتعرض قبل ما 30 نتيجة تتحل."
 }
