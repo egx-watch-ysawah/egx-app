@@ -101,7 +101,7 @@
     "median": 1.18,
     "q3": 1.41,
     "interpolation": "linear at position p*(n-1)",
-    "note": "canonical bank P/B table; CANA 1.30, EXPA 0.88, FAIT 0.68 from cards (EXPA/FAIT share counts unconfirmed/inferred); HDBK 2.05 aggregated unconfirmed; NBKE not in table"
+    "note": "canonical bank P/B table (feed basis); EXPA/FAIT share counts unconfirmed/inferred; HDBK aggregated unconfirmed; NBKE not in table"
   },
   "open_caveats": [
     "عدد الأسهم غير مؤكد بعد زيادات 2026 من الأرباح المحتجزة؛ النطاق مبني على عدد قوائم 2025",
