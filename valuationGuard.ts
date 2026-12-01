@@ -33,3 +33,10 @@ export function displayCard(code:string,j:any,hdr?:string):ClosedCard{
 }
 let P:Promise<any>|null=null;const load=()=>P||(P=fetch('fairvalue/market_multiple_cards.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null));
 export function useClosedCard(code:string,hdr?:string){const [j,setJ]=useState<any>(undefined);useEffect(()=>{let on=true;load().then(x=>on&&setJ(x));return()=>{on=false}},[code]);return displayCard(code,j,hdr);}
+
+// Trailing automatic P/E and P/B must not sit beside a hold card. Driven by the DTO's own row state (hold_only), no code list. While the DTO is loading or failed, guarded codes hide it (safe side). market_multiple codes and unguarded codes are never touched.
+export const hidePE=(code:string,j:any)=>{if(j===undefined)return guarded(code);if(!j||j.schema!==3)return guarded(code);return j.rows?.[String(code||'').toUpperCase()]?.state==='hold_only';};
+export const useHidePE=(code:string)=>{const [j,setJ]=useState<any>(undefined);useEffect(()=>{let on=true;load().then(x=>on&&setJ(x));return()=>{on=false}},[code]);return hidePE(code,j);};
+// Data period labels like 2027-Q1 are fiscal-year names. Only codes whose 30 June year-end is verified (stockanalysis.com fiscal-year pages and filed year-end statements, checked 1 Dec 2026) are rewritten to the Jul-Sep wording; every other code keeps the raw label.
+export const JUNE_YE=new Set(['NIPH','MOED','CSAG','PRCL']);
+export const periodAr=(p:any,code?:string)=>{const m=/^(\d{4})-Q1$/.exec(String(p||''));if(!m||!JUNE_YE.has(String(code||'').toUpperCase()))return p;const y=+m[1];return y>=2027?'الربع الأول من السنة المالية '+(y-1)+'/'+y+' (يوليو–سبتمبر '+(y-1)+')':p;};
