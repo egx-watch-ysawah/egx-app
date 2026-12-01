@@ -75,10 +75,10 @@ export function PrelimPoint({ code, status }: { code: string; status: string | u
 // idx/source_status.json: when the index source is blocked, idx-based lists and stock pages say so and never read as fresh.
 let ssP: Promise<any> | null = null;
 const loadSS = () => ssP || (ssP = fetch('idx/source_status.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(x => (x.ok ? x.json() : null)).catch(() => null));
-export function IdxBlockedNote({ tv }: { tv?: string }) {
+export function IdxBlockedNote({ tv, live }: { tv?: string; live?: boolean }) {
   const [j, setJ] = useState<any>(null);
   useEffect(() => { let on = true; loadSS().then(x => on && setJ(x)); return () => { on = false; }; }, []);
-  if (!j || j.status !== 'blocked') return null;
+  if (!j || j.status !== 'blocked' || live) return null;
   const d = arD(String(j.last_ok || '').slice(0, 10));
-  return <p className="eg-note" role="status" data-idx-blocked="1" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee' }}>{tv ? (d ? 'تاريخ الأسعار من ستارتا لحد ' + d + '، و' : '') + 'ستارتا لسه ما نزلش عنده ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + '. إقفال ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + ' من TradingView.' : d ? 'أسهم القايمة من ستارتا: آخر تحديث ناجح ' + d + '، والتحديث ما وصلش لسه' : 'أسهم القايمة من ستارتا: التحديث ما وصلش لسه'}</p>;
+  return <p className="eg-note" role="status" data-idx-blocked="1" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee' }}>{tv ? (d ? 'التاريخ الرسمي عندنا لحد ' + d + '، و' : '') + 'لسه ما نزلش عندنا ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + '. إقفال ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + ' من TradingView.' : d ? 'أسعار إقفال القايمة لحد ' + d + '، والتحديث لسه ما وصلش' : 'تحديث أسعار القايمة لسه ما وصلش'}</p>;
 }
