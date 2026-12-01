@@ -35,7 +35,8 @@ export let disagree: string[] = []; // one source only, nothing to compare
 // Rows from live_prices.json in the feed shape. src 'tv' rows are read by the shared store through the file itself, so this feed only serves the portfolio board and the refresh bar.
 async function fetchFile(): Promise<{ at: string; rows: Record<string, StartaRow> } | null> {
   try {
-    const r = await fetch(LIVE_PRICES_URL + '?t=' + Date.now(), { cache: 'no-store' });
+    const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 8000); // a request that never answers (phone resumed from background, weak network) must not keep busy=true forever
+    let r: Response; try { r = await fetch(LIVE_PRICES_URL + '?t=' + Date.now(), { cache: 'no-store', signal: ac.signal }); } finally { clearTimeout(to); }
     if (!r.ok) return null;
     const j = await r.json();
     if (!j || !j.prices || typeof j.fetched_at_utc !== 'string') return null;
