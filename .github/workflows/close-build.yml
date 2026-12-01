@@ -1,5 +1,5 @@
 # After-close build. One job turns the TradingView close of the session (taken after 15:30 Cairo, so FINAL by the standing rule) into the whole app's data:
-# store/CODE.json + index -> flow signal + combo -> signals -> ranges -> pb cards -> slim -> multiples, then the checks, then ONE commit and the deploy (daily-build listens to this workflow).
+# store/CODE.json + index -> flow signal + combo -> signals (store bars included, ledger processed through the session) -> index level -> ranges -> pb cards -> slim -> multiples, then the checks, then ONE commit and the deploy (daily-build listens to this workflow).
 # Cairo is UTC+2 in winter and UTC+3 in summer, so each time has two UTC crons and scripts/close_build_gate.py keeps the right one: first run 16:40 Cairo, retry 18:00 Cairo.
 # Inert until the repository variable TV_FETCH_ENABLED is 'true' (the job fetches ~120 public TradingView chart series once a day; the owner switches it on).
 # Stops on the first failure and commits nothing (yesterday's files stay live). A TradingView block, 429, captcha or timeout opens ONE issue labelled close-build-blocked and
@@ -68,9 +68,13 @@ jobs:
           python3 scripts/check_flow_session.py /tmp/flow_signal_new.json egx_holidays.json
           cp /tmp/flow_signal_new.json flow_signal.json
           python3 scripts/build_flow_combo.py flow_hist . "$S"
-      - name: 4. Price signals (شرارة)
+      - name: 4a. Settle the intraday files (no preliminary sparks or in-session votes after the close)
         if: steps.gate.outputs.run == 'true'
-        run: python3 scripts/signals_gen.py
+        run: python3 scripts/intraday_settle.py "${{ steps.gate.outputs.session }}"
+      - name: 4b. Index level after the close (one TradingView scan read; a failure only warns, the check below says so)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: INDEX_CLOSE_PASS=1 python3 scripts/egx30_level.py
       - name: 5. Ranges, pb cards, slim, multiples
         if: steps.gate.outputs.run == 'true'
         run: |
@@ -84,6 +88,9 @@ jobs:
           python3 scripts/slim_regen.py "$PWD"
           python3 scripts/market_multiple_card.py --root . --out /tmp/mmc_full.json
           python3 scripts/mmc_refresh.py . /tmp/mmc_full.json scripts/v19_strip_dto.py
+      - name: 5b. Price signals (شرارة), after the unconfirmed flags it reads (ranges.json price_unconfirmed)
+        if: steps.gate.outputs.run == 'true'
+        run: python3 scripts/signals_gen.py
       - name: 6. Checks (counts, final-close rule, flags, tests)
         if: steps.gate.outputs.run == 'true'
         run: |
@@ -101,7 +108,7 @@ jobs:
         run: |
           S="${{ steps.gate.outputs.session }}"
           git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
-          git add store fairvalue studies_rest flow_signal.json 'flow_combo_*.json' data.json signals_live_ledger.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json 2>/dev/null || true
+          git add store fairvalue studies_rest flow_signal.json 'flow_combo_*.json' data.json egx30_level.json signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json 2>/dev/null || true
           git diff --cached --quiet && { echo "nothing changed"; exit 0; }
           git commit -q -m "data: close build $S"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
