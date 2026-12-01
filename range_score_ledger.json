@@ -3,7 +3,7 @@
  "started_at": "2026-11-29",
  "note": "pilot seed: every published range as of 29 Nov 2026, prices frozen at last close 2026-11-26 (EGX30 50,311.8). Ledger starts from today per Youssef 09:13.",
  "counters": {
-  "tracked": 213,
+  "tracked": 220,
   "resolved20": 0,
   "resolved60": 0,
   "excluded_events": 5,
@@ -2073,7 +2073,7 @@
    "gap_pct_at_publish": -40.2,
    "egx30_at_publish": 50311.8,
    "egx30_date": "2026-11-26 close",
-   "status": "open",
+   "status": "superseded",
    "outcome20": {
     "sessions": null,
     "price": null,
@@ -2091,7 +2091,9 @@
     "vs_egx30_pct": null
    },
    "event_flag": null,
-   "event_note_ar": null
+   "event_note_ar": null,
+   "superseded_at": "2026-12-01",
+   "superseded_reason": "SUGR excluded on the same standard as MOSC (no dated book value), seven loss-makers kept"
   },
   {
    "id": "CPCI@2026-11-29-v1",
@@ -2313,7 +2315,7 @@
    "gap_pct_at_publish": -11.0,
    "egx30_at_publish": 50311.8,
    "egx30_date": "2026-11-26 close",
-   "status": "open",
+   "status": "superseded",
    "outcome20": {
     "sessions": null,
     "price": null,
@@ -2331,7 +2333,9 @@
     "vs_egx30_pct": null
    },
    "event_flag": null,
-   "event_note_ar": null
+   "event_note_ar": null,
+   "superseded_at": "2026-12-01",
+   "superseded_reason": "low point rounded to 64.43 to match the pipeline (8.9 x 7.2388 = 64.425)"
   },
   {
    "id": "EALR@2026-11-29-v1",
@@ -5519,7 +5523,7 @@
    "gap_pct_at_publish": 171.2,
    "egx30_at_publish": 50311.8,
    "egx30_date": "2026-11-26 close",
-   "status": "open",
+   "status": "superseded",
    "outcome20": {
     "sessions": null,
     "price": null,
@@ -5537,7 +5541,9 @@
     "vs_egx30_pct": null
    },
    "event_flag": null,
-   "event_note_ar": null
+   "event_note_ar": null,
+   "superseded_at": "2026-12-01",
+   "superseded_reason": "changed 1 Dec 2026: three packaging peers at the card multiples (MEGM 0.3689 26 Nov, UNIP 1.5074, DTPP 4.3932), EPPK out"
   },
   {
    "id": "MFPC@2026-11-29-v1",
@@ -6045,7 +6051,7 @@
    "gap_pct_at_publish": 342.3,
    "egx30_at_publish": 50311.8,
    "egx30_date": "2026-11-26 close",
-   "status": "open",
+   "status": "superseded",
    "outcome20": {
     "sessions": null,
     "price": null,
@@ -6063,7 +6069,9 @@
     "vs_egx30_pct": null
    },
    "event_flag": null,
-   "event_note_ar": null
+   "event_note_ar": null,
+   "superseded_at": "2026-12-01",
+   "superseded_reason": "changed 1 Dec 2026: no comparison company with a dated book value from its study, so no band"
   },
   {
    "id": "MPCI@2026-11-29-v1",
@@ -7614,7 +7622,7 @@
    "gap_pct_at_publish": 217.5,
    "egx30_at_publish": 50311.8,
    "egx30_date": "2026-11-26 close",
-   "status": "open",
+   "status": "superseded",
    "outcome20": {
     "sessions": null,
     "price": null,
@@ -7632,7 +7640,9 @@
     "vs_egx30_pct": null
    },
    "event_flag": null,
-   "event_note_ar": null
+   "event_note_ar": null,
+   "superseded_at": "2026-12-01",
+   "superseded_reason": "its own book value per share is a market-data figure with no date; no band until a filing figure exists"
   },
   {
    "id": "SAIB@2026-11-29-v1",
@@ -9002,6 +9012,143 @@
    },
    "event_flag": null,
    "event_note_ar": null
+  },
+  {
+   "id": "MEPA@2026-12-01-v2",
+   "code": "MEPA",
+   "name_ar": "العبوات الطبية",
+   "published_at": "2026-12-01",
+   "range": {
+    "q1": 0.3281,
+    "median": 0.5271,
+    "q3": 1.0317
+   },
+   "width_pct": 214.4,
+   "method": "peers",
+   "n_peers": 3,
+   "tier": 2,
+   "price_at_publish": 1.41,
+   "price_date": "2026-11-30",
+   "marker_at_publish": "above",
+   "gap_pct_at_publish": 36.7,
+   "egx30_at_publish": 50311.8,
+   "egx30_date": "2026-11-26 close (latest EGX30 close recorded in the ledger; no 30 November EGX30 close in the tree)",
+   "status": "open",
+   "supersedes": "MEPA@2026-11-29-v1",
+   "reason": "changed 1 Dec 2026: three packaging peers at the card multiples (MEGM 0.3689 26 Nov, UNIP 1.5074, DTPP 4.3932), EPPK out",
+   "price_note": "TradingView 30 November 2026 print, pending confirmation against the final close; the store close is 1.28 on 26 November 2026"
+  },
+  {
+   "id": "MOSC@2026-12-01-v2",
+   "code": "MOSC",
+   "name_ar": "مصر للزيوت والصابون",
+   "published_at": "2026-12-01",
+   "range": null,
+   "width_pct": null,
+   "method": "none",
+   "n_peers": 0,
+   "tier": 2,
+   "price_at_publish": 283.41,
+   "price_date": "2026-11-26",
+   "marker_at_publish": null,
+   "gap_pct_at_publish": null,
+   "egx30_at_publish": 50311.8,
+   "egx30_date": "2026-11-26 close (latest EGX30 close recorded in the ledger; no 30 November EGX30 close in the tree)",
+   "status": "open",
+   "supersedes": "MOSC@2026-11-29-v1",
+   "reason": "changed 1 Dec 2026: no comparison company with a dated book value from its study, so no band"
+  },
+  {
+   "id": "RUBX@2026-12-01-v2",
+   "code": "RUBX",
+   "name_ar": "روبكس العالمية لتصنيع البلاستيك والأكريلك",
+   "published_at": "2026-12-01",
+   "range": null,
+   "width_pct": null,
+   "method": "none",
+   "n_peers": 0,
+   "tier": 2,
+   "price_at_publish": 12.16,
+   "price_date": "2026-11-26",
+   "marker_at_publish": null,
+   "gap_pct_at_publish": null,
+   "egx30_at_publish": 50311.8,
+   "egx30_date": "2026-11-26 close (latest EGX30 close recorded in the ledger; no 30 November EGX30 close in the tree)",
+   "status": "open",
+   "supersedes": "RUBX@2026-11-29-v1",
+   "reason": "its own book value per share is a market-data figure with no date; no band until a filing figure exists"
+  },
+  {
+   "id": "UNIP@2026-12-01-v2",
+   "code": "UNIP",
+   "name_ar": "يونيباك",
+   "published_at": "2026-12-01",
+   "range": {
+    "q1": 0.4744,
+    "median": 0.8693,
+    "q3": 0.9082
+   },
+   "width_pct": 91.4,
+   "method": "peers",
+   "n_peers": 3,
+   "tier": 2,
+   "price_at_publish": 0.325,
+   "price_date": "2026-11-30",
+   "marker_at_publish": "below",
+   "gap_pct_at_publish": -31.5,
+   "egx30_at_publish": 50311.8,
+   "egx30_date": "2026-11-26 close (latest EGX30 close recorded in the ledger; no 30 November EGX30 close in the tree)",
+   "status": "open",
+   "supersedes": "UNIP@2026-11-29-v1",
+   "reason": "rebuilt without EPPK on three packaging peers"
+  },
+  {
+   "id": "COSG@2026-12-01-v2",
+   "code": "COSG",
+   "name_ar": "القاهرة للزيوت والصابون",
+   "published_at": "2026-12-01",
+   "range": {
+    "q1": 2.42,
+    "median": 2.87,
+    "q3": 5.05
+   },
+   "width_pct": 108.7,
+   "method": "peers",
+   "n_peers": 7,
+   "tier": 2,
+   "price_at_publish": 1.34,
+   "price_date": "2026-11-26",
+   "marker_at_publish": "below",
+   "gap_pct_at_publish": -44.56,
+   "egx30_at_publish": 50311.8,
+   "egx30_date": "2026-11-26 close (latest EGX30 close recorded in the ledger; no 30 November EGX30 close in the tree)",
+   "status": "open",
+   "supersedes": "COSG@2026-11-29-v1",
+   "reason": "SUGR excluded on the same standard as MOSC (no dated book value), seven loss-makers kept"
+  },
+  {
+   "id": "DTPP@2026-12-01-v2",
+   "code": "DTPP",
+   "name_ar": "دلتا للطباعة والتغليف",
+   "published_at": "2026-12-01",
+   "range": {
+    "q1": 64.43,
+    "median": 99.17,
+    "q3": 144.78
+   },
+   "width_pct": 124.7,
+   "method": "pe",
+   "n_peers": null,
+   "tier": 2,
+   "price_at_publish": 59.22,
+   "price_date": "2026-11-30",
+   "marker_at_publish": "below",
+   "gap_pct_at_publish": -8.08,
+   "egx30_at_publish": 50311.8,
+   "egx30_date": "2026-11-26 close (latest EGX30 close recorded in the ledger; no 30 November EGX30 close in the tree)",
+   "status": "open",
+   "supersedes": "DTPP@2026-11-29-v1",
+   "reason": "low point rounded to 64.43 to match the pipeline (8.9 x 7.2388 = 64.425)"
   }
  ],
  "price_source": "TradingView scanner (scanner.tradingview.com/egypt/scan) close as stored on each pb card, price_date 2026-11-26; NOT the Starta close and not the official EGX close",
