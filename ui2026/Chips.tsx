@@ -1,4 +1,5 @@
 import React from 'react';
+import { srcAr } from '../srcname';
 import { dmy } from './RangeCard';
 import { verdict } from '../shared';
 import { LcFlag } from './LcFlag';
@@ -35,7 +36,7 @@ export function StockChips({ s, code }: { s: any; code?: string }) {
       <div className="chp-c chp-w"><small>مكان السعر في مدى سنة (إقفال)</small>
         {pos === null ? NA : <><div className="chp-bar" dir="ltr"><u style={{ left: pos + '%' }} /></div><div className="chp-rg" dir="ltr"><span>{lo}</span><span>{c}</span><span>{hi}</span></div><p className="chp-x">{xPos(pos)}</p></>}</div>
       <div className="chp-c"><small>تذبذب يومي (متوسط 14 جلسة)</small>{atr === null ? NA : <b className="chp-v gr" dir="ltr">{atr}%</b>}<p className="chp-x">{xAtr(atr, atrAll)}</p></div>
-      <div className="chp-c"><small>{tvV ? 'حجم TradingView آخر جلسة من المعتاد' : 'حجم آخر جلسة من المعتاد'}</small>{num(s.volx) ? <b className="chp-v gr" dir="ltr">{Math.round(s.volx * 100)}%</b> : NA}<p className="chp-x">{tvV && s.volx < 1.5 ? `حجم TradingView لسه مش نهائي (${Math.round(s.volx * 100)}%)، فمش بنحكم عليه لحد ما حجم ستارتا يوصل.` : xVol(s.volx)}</p></div>
+      <div className="chp-c"><small>{tvV ? 'حجم TradingView آخر جلسة من المعتاد' : 'حجم آخر جلسة من المعتاد'}</small>{num(s.volx) ? <b className="chp-v gr" dir="ltr">{Math.round(s.volx * 100)}%</b> : NA}<p className="chp-x">{tvV && s.volx < 1.5 ? `حجم TradingView لسه مش نهائي (${Math.round(s.volx * 100)}%)، فمش بنحكم عليه لحد ما الحجم النهائي يوصل.` : xVol(s.volx)}</p></div>
       {val && (val.fv == null || val.price == null
         ? <div className="chp-c chp-w"><small>رقم للمقارنة من حساب تاني</small><b className="chp-v gr">لسه مش موجود</b><p className="chp-s">{val.why} · بتاريخ {VAL_ASOF}</p></div>
         : (() => { const price = val.price as number; const gap = (price / val.fv - 1) * 100; const wide = val.lo != null && val.hi != null && (val.hi - val.lo) / val.fv > 2; 
@@ -48,7 +49,7 @@ export function StockChips({ s, code }: { s: any; code?: string }) {
               {val.lo != null && <div className="chp-rg" dir="ltr"><span>{val.lo}</span><span>المدى</span><span>{val.hi}</span></div>}
               {wide && <span className="chp-wd">مدى واسع: الرقم تقدير تقريبي، مش دقيق</span>}
               <p className="chp-s">ده وسيط {val.methods == null ? 'عدد لسه مش موجود من' : val.methods} طريقة حساب ({VAL_METHOD}) بتاريخ {VAL_ASOF}. السعر إقفال {val.price_date}. مش توصية.</p></details></div>; })())}
-      <p className="chp-s">لحد إقفال {dmy(s.date) || s.date} · {s.tv ? 'TradingView' : s.sourceName || 'المصدر المجاني'} · وصف للي حصل، مش توصية.</p>
+      <p className="chp-s">لحد إقفال {dmy(s.date) || s.date} · {s.tv ? 'TradingView' : srcAr(s.sourceName) || 'المصدر المجاني'} · وصف للي حصل، مش توصية.</p>
     </section>
   );
 }
