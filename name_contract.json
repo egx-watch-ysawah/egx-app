@@ -1,0 +1,59 @@
+{
+ "source": "v18q name_fixes (documentation of source-checked names; applied only for these codes)",
+ "names": {
+  "AMPI": {
+   "name_ar": "نوفيدا للاستثمار والتكنولوجيا",
+   "status": "mubasher_profile_and_news ; Mubasher news of 20 Aug 2025 reports the exchange approving the rename from \"المؤشر للبرمجيات\" to this name, and the profile page carries it. The EGX committee decisions on Mubasher spell it with a ha",
+   "sources": [
+    "https://www.mubasher.info/markets/egx/stocks/AMPI/profile/",
+    "https://www.mubasher.info/news/4488786/%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%AA%D9%82%D8%B1-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D8%A7%D8%B3%D9%85-%D8%A7%D9%84%D9%85%D8%A4%D8%B4%D8%B1-%D9%84%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D9%8A%D8%A7%D8%AA-%D8%A5%D9%84%D9%89-%D9%86%D9%88%D9%81%D9%8A%D8%AF%D8%A7-%D9%84%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-%D9%88%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-/"
+   ]
+  },
+  "IDRE": {
+   "name_ar": "الإسماعيلية الجديدة للتطوير والتنمية العمرانية",
+   "status": "study_name_index_tag_removed ; study name with the EGX70 index tag removed from the name.",
+   "sources": []
+  },
+  "OBRI": {
+   "name_ar": "العبور للاستثمار العقاري",
+   "status": "study_name_index_tag_removed ; study name with the EGX70 index tag removed from the name.",
+   "sources": []
+  },
+  "EASB": {
+   "name_ar": "المصرية العربية (ثمار) للأوراق المالية",
+   "status": "english_name_match_only ; names_ar.json and unavailable.json agree on this Arabic name; TradingView, Reuters and stockanalysis English names (Egyptian Arabian Company (Themar) for Securities Brokerage) match it; the study name",
+   "sources": []
+  },
+  "DGTZ": {
+   "name_ar": "ديجيتايز للاستثمار والتقنية",
+   "status": "mubasher_arabic_profile ; Mubasher Arabic profile title; matches the legacy-list spelling; a data provider page, not a company filing.",
+   "sources": [
+    "https://www.mubasher.info/markets/EGX/stocks/DGTZ/"
+   ]
+  },
+  "TYCN": {
+   "name_ar": "تايكون إنفستمنتس هولدنج",
+   "status": "mubasher_arabic_profile ; Mubasher Arabic profile title (hamza in إنفستمنتس follows the title); a data provider page, not a company filing.",
+   "sources": [
+    "https://www.mubasher.info/markets/EGX/stocks/TYCN/"
+   ]
+  },
+  "ZMID": {
+   "name_ar": "زهراء المعادي للاستثمار والتعمير",
+   "status": "study_name_unchanged ; study name, unchanged, listed so every surface uses one string.",
+   "sources": []
+  },
+  "ARAB": {
+   "name_ar": "المطورون العرب القابضة",
+   "status": "Mubasher profile https://www.mubasher.info/markets/EGX/stocks/ARAB/ ; names_ar/index/manifest agree; study index tag dropped (reviewer verified 3:40)"
+  },
+  "ZEOT": {
+   "name_ar": "الزيوت المستخلصة ومنتجاتها",
+   "status": "Mubasher profile https://www.mubasher.info/markets/EGX/stocks/ZEOT/ (reviewer verified 3:40)"
+  },
+  "SDTI": {
+   "name_ar": "شارم دريمز للاستثمار السياحى",
+   "status": "Mubasher profile https://www.mubasher.info/markets/EGX/stocks/SDTI/ source spelling (final alif-maqsura), legal suffix ش م م omitted (reviewer 3:40)"
+  }
+ }
+}

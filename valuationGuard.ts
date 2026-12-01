@@ -1,0 +1,35 @@
+import {useEffect,useState} from 'react';
+// Closed local pilot contract. Routing is independent of optional fairvalue fetches.
+export const GUARDED_CODES=new Set('AALR ACAMD ADRI AFMC AIFI AMER AMES AMII AMPI BIOC CAED CPME DGTZ DOMT EALR GPIM ICID IDRE INFI LUTS MENA MEPA MMAT MOED MOIN NHPS NIPH SDTI SNFC SUGR TYCN UTOP VERT ZEOT ARAB CRST DTPP EASB EOSB GRCA GSSC HBCO INEG KWIN MAAL NARE OCPH PHGC SCFM'.split(' '));
+export const CHART_BLOCKED=new Set('ARAB CRST GRCA HBCO INEG KWIN MOIN NIPH'.split(' '));
+export const guarded=(c:any)=>GUARDED_CODES.has(String(c||'').toUpperCase());
+import {NAMES,NAME_UNRESOLVED,STATUS_LABELS,STATUS_SHORT} from './canonicalNames';
+// Single name resolver. 1) checked table (agreed sources or explicit verified normalization). 2) page header name ONLY if the code is not unresolved and the text has no former-name/index-tag/Latin text. 3) the ticker, honestly. DTO name_ar is never used as a name.
+const BAD_TXT=/سابق|\(\s*EGX\s*\d+\s*\)|[A-Za-z]{3}/;
+export function resolveName(code:string,hdr?:string):string{if(NAMES[code])return NAMES[code];const h=typeof hdr==='string'?hdr.trim():'';if(h&&h!==code&&!NAME_UNRESOLVED.has(code)&&!BAD_TXT.test(h))return h;return code;}
+export const NOROW_REASON:Record<string,string>={"ARAB": "مفيش قوائم 9 شهور منشورة", "EASB": "قطاع مالي أو بنوك", "EOSB": "قطاع مالي أو بنوك", "GRCA": "قطاع مالي أو بنوك", "GSSC": "لسه مش موجود لأن قوائم 30/9/2026 ما اتقدمتش لأن تقرير مراقب الحسابات ما اتقدمش (خطاب 18/11/2026).", "KWIN": "قطاع مالي أو بنوك", "PHGC": "مفيش قوائم 9 شهور منشورة", "SCFM": "مفيش قوائم 9 شهور منشورة"}; // studies_rest/unavailable.json reason_ar, verbatim
+export const noRowSentence=(c:string)=>STATUS_LABELS[c]?STATUS_LABELS[c]:NOROW_REASON[c]?'مفيش تقييم معروض للسهم ده: '+NOROW_REASON[c]:'مفيش تقييم معروض للسهم ده دلوقتي.';
+export const unShort=(c:string):{short:string;full:string}|null=>guarded(c)&&STATUS_LABELS[c]&&STATUS_SHORT[c]?{short:STATUS_SHORT[c],full:STATUS_LABELS[c]}:null;
+export const unReason=(c:string,raw:string)=>guarded(c)&&STATUS_LABELS[c]?(STATUS_SHORT[c]||STATUS_LABELS[c]):raw;
+export const scopeReason='عرض التقييم مقتصر على يوتوبيا في التجربة الحالية، مش حكم على الشركة.';
+export function safeLegacy(d:any){return {code:d?.code,name_ar:resolveName(d?.code),price:null,price_date:'',headline_ar:scopeReason,lines_ar:[],method_ar:'',confidence_ar:'',hold_valuation:true,range:null};}
+const n=(v:any)=>typeof v==='number'&&Number.isFinite(v)&&v>0;const str=(v:any)=>typeof v==='string'?v:'';
+export const nameOf=(c:string,h?:string)=>resolveName(c,h);
+export type ClosedCard={code:string;state:'hold_only'|'market_multiple'|'pending';name:string;close:number|null;date:string;sentence:string;period:string;summaryOnly:boolean;members?:string[];unnamed?:number;loading?:boolean};
+export const countAr=(n:number)=>n===1?'شركة':n===2?'شركتين':n>=3&&n<=10?n+' شركات':n+' شركة';
+export function displayCard(code:string,j:any,hdr?:string):ClosedCard{
+ if(j===undefined)return {code,state:'pending',name:resolveName(code,hdr),close:null,date:'',sentence:'بنحمّل التقييم دلوقتي.',period:'',summaryOnly:false,loading:true};
+ const pending:ClosedCard={code,state:'pending',name:resolveName(code,hdr),close:null,date:'',sentence:'بنواجه مشكلة مؤقتة في عرض التقييم دلوقتي. جرّب تاني بعد شوية.',period:'',summaryOnly:false};
+ if(!j||j.schema!==3)return pending;const r=j.rows?.[code],d=r?.display;
+ if(!r)return {...pending,sentence:noRowSentence(code)};
+ if(!d||d.display===false||!['hold_only','market_multiple'].includes(r.state)||typeof r.sentence_ar!=='string')return pending;
+ const o={...pending,members:Array.isArray(d.peer_statistics?.members)&&d.peer_statistics?.display!==false?d.peer_statistics.members.filter((x:any)=>typeof x==='string').map((x:string)=>resolveName(x)===x?'':resolveName(x)).filter(Boolean):[],unnamed:Array.isArray(d.peer_statistics?.members)&&d.peer_statistics?.display!==false?d.peer_statistics.members.filter((x:any)=>typeof x==='string'&&resolveName(x)===x).length:0,name:resolveName(code,hdr),close:n(d.close)?d.close:null,date:str(d.price_date),state:r.state as ClosedCard['state']};
+ if(r.state==='hold_only')return{...o,sentence:r.sentence_ar};
+ if(code!=='UTOP')return {...o,state:'pending',sentence:scopeReason}; // no valuation allowlist expansion
+ const f=d.figure;if(!f||f.display===false||!n(f.value)||!n(d.market_multiple))return {...o,state:'pending'};
+ if(!n(d.close)||Math.abs(d.close/f.value-d.market_multiple)>0.015)return {...o,state:'pending'};
+ const period=str(f.period_display_ar)||str(j.lexicon?.period_unrecorded_ar);if(!period)return {...o,state:'pending'};
+ return{...o,sentence:r.sentence_ar,period,summaryOnly:d.peer_statistics?.has_values===false};
+}
+let P:Promise<any>|null=null;const load=()=>P||(P=fetch('fairvalue/market_multiple_cards.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null));
+export function useClosedCard(code:string,hdr?:string){const [j,setJ]=useState<any>(undefined);useEffect(()=>{let on=true;load().then(x=>on&&setJ(x));return()=>{on=false}},[code]);return displayCard(code,j,hdr);}

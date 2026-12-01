@@ -1,0 +1,208 @@
+{
+ "as_of": "2026-12-01",
+ "contract": "narrow implementation mapping for the UI: names for 7 codes and one sourced status with no DTO row; read-only, deterministic, no values",
+ "dto_codes": [
+  "AALR",
+  "ACAMD",
+  "ADRI",
+  "AFMC",
+  "AIFI",
+  "AMER",
+  "AMES",
+  "AMII",
+  "AMPI",
+  "BIOC",
+  "CAED",
+  "CPME",
+  "DGTZ",
+  "DOMT",
+  "EALR",
+  "GPIM",
+  "ICID",
+  "IDRE",
+  "INFI",
+  "LUTS",
+  "MENA",
+  "MEPA",
+  "MMAT",
+  "MOED",
+  "MOIN",
+  "NHPS",
+  "NIPH",
+  "SDTI",
+  "SNFC",
+  "SUGR",
+  "TYCN",
+  "UTOP",
+  "VERT",
+  "ZEOT"
+ ],
+ "name_gates": {
+  "rejected_suffix_patterns": [
+   "EGX70",
+   "EGX30",
+   "EGX100",
+   "سابقا",
+   "سابقاً",
+   "المعاشر باي",
+   "المؤشر للبرمجة"
+  ],
+  "rule": "a name from any source that contains a rejected pattern is dropped, not trimmed; the next source is tried; an identity with no clean name resolves to null, never an invented one",
+  "scope": "covers only the seven names in name_map; it says nothing about other codes, whose unresolved identities stay as the UI resolver has them",
+  "unresolved_identities_among_the_seven_mapped_names": []
+ },
+ "name_map": {
+  "AMPI": {
+   "dto_name_ar": "نوفيدا للاستثمار والتكنولوجيا",
+   "dto_row": true,
+   "name_ar": "نوفيدا للاستثمار والتكنولوجيا",
+   "note": "Mubasher news of 20 Aug 2025 reports the exchange approving the rename from \"المؤشر للبرمجيات\" to this name, and the profile page carries it. The EGX committee decisions on Mubasher spell it with a hamza (للإستثمار); the Mubasher headline and profile use the form kept here. The old legacy name \"المؤشر للبرمجة\" in unavailable.json is the pre-rename name and must not be shown.",
+   "replaces_legacy_name": "المؤشر للبرمجة",
+   "sources": [
+    "https://www.mubasher.info/markets/egx/stocks/AMPI/profile/",
+    "https://www.mubasher.info/news/4488786/%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%AA%D9%82%D8%B1-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D8%A7%D8%B3%D9%85-%D8%A7%D9%84%D9%85%D8%A4%D8%B4%D8%B1-%D9%84%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D9%8A%D8%A7%D8%AA-%D8%A5%D9%84%D9%89-%D9%86%D9%88%D9%81%D9%8A%D8%AF%D8%A7-%D9%84%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1-%D9%88%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-/"
+   ],
+   "verification": "mubasher_profile_and_news"
+  },
+  "DGTZ": {
+   "dto_name_ar": "ديجيتايز للاستثمار والتقنية",
+   "dto_row": true,
+   "name_ar": "ديجيتايز للاستثمار والتقنية",
+   "note": "Mubasher Arabic profile title; matches the legacy-list spelling; a data provider page, not a company filing.",
+   "sources": [
+    "https://www.mubasher.info/markets/EGX/stocks/DGTZ/"
+   ],
+   "verification": "mubasher_arabic_profile"
+  },
+  "EASB": {
+   "dto_name_ar": null,
+   "dto_row": false,
+   "name_ar": "المصرية العربية (ثمار) للأوراق المالية",
+   "note": "names_ar.json and unavailable.json agree on this Arabic name; TradingView, Reuters and stockanalysis English names (Egyptian Arabian Company (Themar) for Securities Brokerage) match it; the study name is a different company; the Arabic spelling is not checked against a registry.",
+   "sources": [],
+   "verification": "english_name_match_only"
+  },
+  "IDRE": {
+   "dto_name_ar": "الإسماعيلية الجديدة للتطوير والتنمية العمرانية",
+   "dto_row": true,
+   "name_ar": "الإسماعيلية الجديدة للتطوير والتنمية العمرانية",
+   "note": "study name with the EGX70 index tag removed from the name.",
+   "sources": [],
+   "verification": "study_name_index_tag_removed"
+  },
+  "OBRI": {
+   "dto_name_ar": null,
+   "dto_row": false,
+   "name_ar": "العبور للاستثمار العقاري",
+   "note": "study name with the EGX70 index tag removed from the name.",
+   "sources": [],
+   "verification": "study_name_index_tag_removed"
+  },
+  "TYCN": {
+   "dto_name_ar": "تايكون إنفستمنتس هولدنج",
+   "dto_row": true,
+   "name_ar": "تايكون إنفستمنتس هولدنج",
+   "note": "Mubasher Arabic profile title (hamza in إنفستمنتس follows the title); a data provider page, not a company filing.",
+   "sources": [
+    "https://www.mubasher.info/markets/EGX/stocks/TYCN/"
+   ],
+   "verification": "mubasher_arabic_profile"
+  },
+  "ZMID": {
+   "dto_name_ar": null,
+   "dto_row": false,
+   "name_ar": "زهراء المعادي للاستثمار والتعمير",
+   "note": "study name, unchanged, listed so every surface uses one string.",
+   "sources": [],
+   "verification": "study_name_unchanged"
+  }
+ },
+ "ownership": {
+  "display_authority": "none added: only UTOP shows a multiple or figure; hold_only is interim",
+  "dto_authoritative": "a code with a row in market_multiple_cards.json uses its DTO state, reason and period text; this file never overrides it",
+  "name_resolution": "name_map[code].name_ar, then DTO row name_ar, then study name_ar, then unavailable.json; only the listed codes are mapped",
+  "projection_only": "a sourced status with no DTO row is a label only, no figure and no multiple"
+ },
+ "schema": 1,
+ "status_projection": {
+  "PHGC": {
+   "amount_egp": 40000,
+   "dates": {
+    "committee_session": "2026-11-24",
+    "exchange_disclosure_published": "2026-11-25"
+   },
+   "display": "label_only",
+   "dto_row": false,
+   "extra_period": "the disclosure copy and the Al Mal report both state an additional 15 days from the expiry of the period granted to the company, for the standalone 30 Sep 2026 statements (article 64); no calendar deadline is computed because the notice date is not stated in these sources",
+   "figures": null,
+   "label_ar": "إفصاح البورصة المصرية يوم 25 نوفمبر 2026: قررت لجنة القيد في جلستها يوم 24 نوفمبر 2026 توقيع التزام مالي 40 ألف جنيه على الشركة، لعدم التزامها بمواعيد إعداد وموافاة البورصة بالقوائم المالية بحسب المادتين 46 و47 من قواعد القيد، وهي القوائم ربع السنوية المستقلة والمجمعة لفترات 30 سبتمبر 2025 و31 مارس 2026 و30 يونيو 2026، والقوائم المستقلة لفترة 30 سبتمبر 2026، والقوائم المستقلة والمجمعة للسنة المالية المنتهية 31 ديسمبر 2025. ومنحتها اللجنة مهلة إضافية 15 يوم من تاريخ انتهاء المهلة الممنوحة لها لموافاة البورصة بالقوائم المستقلة لفترة 30 سبتمبر 2026.",
+   "not_stated": "as of the 25 Nov 2026 disclosure: the label states what the committee decided about the timing of submission under articles 46 and 47; it does not say the statements were never filed, which statements the company filed before, or whether any were filed after 25 Nov 2026",
+   "periods_named_in_committee_decision_as_late_or_not_provided": {
+    "annual_standalone_and_consolidated": [
+     "2025-12-31"
+    ],
+    "quarterly_standalone_and_consolidated": [
+     "2025-09-30",
+     "2026-03-31",
+     "2026-06-30"
+    ],
+    "quarterly_standalone_only": [
+     "2026-09-30"
+    ]
+   },
+   "sources": [
+    {
+     "url": "https://numbstr.com/disclosures/c794b819-44db-4ce5-97b2-aba749a234f3",
+     "what": "a copy of the exchange disclosure \"قرار لجنة القيد\" dated 25 Nov 2026, hosted on Numbstr; not the exchange site original"
+    },
+    {
+     "url": "https://almalnews.com/2149579/",
+     "what": "Al Mal report of 25 Nov 2026 quoting the same disclosure"
+    }
+   ],
+   "state": "sourced_status_no_dto_row",
+   "verification": "exchange disclosure text read 1 Dec 2026; Arabic wording proposed, needs a native review"
+  },
+  "SCFM": {
+   "display": "label_only",
+   "dto_row": false,
+   "figures": null,
+   "fiscal_year_end": "06-30",
+   "label_ar": "آخر قوائم لقيناها في أرشيف فودالينز المفحوص يوم 1 ديسمبر 2026: 3 شهور من 1 يوليو لـ30 سبتمبر 2026، وهي الربع الأول لسنة مالية بتنتهي 30 يونيو، ونشرت يوم 15 نوفمبر 2026. والسنة المالية اللي قبلها لحد 30 يونيو 2026 نشرت يوم 30 أغسطس 2026.",
+   "label_short_ar": "آخر قوائم لقيناها في الأرشيف: 3 شهور لحد 30 سبتمبر 2026.",
+   "latest_found_in_checked_archive": {
+    "archive": "foudalens.com disclosure pages",
+    "from": "2026-07-01",
+    "months": 3,
+    "published": "2026-11-15",
+    "read_on": "2026-12-01",
+    "scope": "the latest statements found in that archive on that date; not a claim about the latest published anywhere",
+    "to": "2026-09-30"
+   },
+   "not_stated": "no figure from these statements is shown; this label states periods and publication dates only, and makes no claim about audit status or quality",
+   "prior_fiscal_year_found_in_checked_archive": {
+    "from": "2025-07-01",
+    "published": "2026-08-30",
+    "to": "2026-06-30"
+   },
+   "retracted_legacy_reason": {
+    "display": false,
+    "source": "studies_rest/studies_rest/unavailable.json",
+    "text": "مفيش قوائم 9 شهور منشورة",
+    "why": "provenance only, never shown: the fiscal year ends 30 June, so the period after the FY2025/26 year is a three-month quarter to 30 Sep 2026, found in the checked archive; a nine-month statement does not exist for this fiscal year yet"
+   },
+   "sources": [
+    {
+     "url": "https://foudalens.com/en/news/297780",
+     "what": "FoudaLens page of the 15 Nov 2026 disclosure: period 1 Jul 2026 to 30 Sep 2026; an archive page, not the exchange site original"
+    },
+    {
+     "url": "https://foudalens.com/en/news/294046",
+     "what": "FoudaLens page of the 30 Aug 2026 disclosure: period 1 Jul 2025 to 30 Jun 2026; an archive page, not the exchange site original"
+    }
+   ],
+   "state": "sourced_status_no_dto_row",
+   "verification": "both disclosure summary pages read 1 Dec 2026; Arabic wording proposed, needs a native review"
+  }
+ }
+}
