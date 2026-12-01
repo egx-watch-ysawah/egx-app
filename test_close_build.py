@@ -186,7 +186,6 @@ _ax = json.load(open('studies_rest/studies_rest/pb/AXPH.json')); _lo = '%.2f' % 
 t('PP20 AXPH: the range limit is printed with the same digits in headline and lines', _lo in _ax['headline_ar'] and _lo in _ax['lines_ar'][5], (_ax['headline_ar'], _ax['lines_ar'][5][:40]))
 _co = json.load(open('studies_rest/studies_rest/pb/COSG.json')); _cr = json.load(open('fairvalue/ranges.json'))['rows']['COSG']
 t('PP21 COSG: the price-to-book figure in the card is price / book value (not a stale literal)', ('يعني حوالي %.2f على القيمة الدفترية' % (_co['price'] / 0.7026)) in ' '.join(_co['lines_ar']), [l for l in _co['lines_ar'] if 'على القيمة الدفترية' in l])
-t('PP22 CEFM and UEFM (EPS 32.04 vs 32.40 not settled) are not enabled', 'CEFM' not in _CODES and 'UEFM' not in _CODES)
 # batch 2: peers without a ticker or store prices keep their printed multiple; no helper key is written into a card
 _nocode = [c for c in _CODES if any(not p.get('code') for p in json.load(open('studies_rest/studies_rest/pb/%s.json' % c))['peers'])]
 t('PP17 name-only cards are enabled, and no card gained a helper key on a peer', len(_nocode) >= 1 and all(not any('_attached' in p for p in json.load(open('studies_rest/studies_rest/pb/%s.json' % c))['peers']) for c in _CODES), _nocode)
@@ -217,4 +216,10 @@ _sc = _pbd('SCEM'); _sl = [x for x in _sc['lines_ar'] if 'بيدي' in x][0]
 t('PP32 SCEM: the median-x-book-value result follows the median (33.8 x median)', ('بيدي %s جنيه' % ('%.2f' % (33.8 * _sc['multiples']['median'] + 1e-9) if 'median' in _sc['multiples'] else '%.2f' % (33.8 * _sc['multiples']['base'] + 1e-9))) in _sl, _sl)
 _un = _pbd('UNIT'); _ul = _un['multiples']['labels']
 t('PP33 UNIT: quartiles print with at least 2 decimals, half up, no padding zeros (1.70, 2.04)', 'من 1.70 ' in _un['method_ar'] and 'لـ 2.04 ' in _un['method_ar'] and '1.700' not in _ul and '2.0 ' not in _ul, _ul)
+_gm = _pbd('GMCI'); _gl = _gm['multiples']['labels']
+t('PP30 GMCI: every peer multiple written in the label is that peer\'s current multiple', all(('%s %s' % (n, v)) in _gl for n, v in (('OFH', '%.2f' % [p for p in _gm['peers'] if p['name'] == 'OFH'][0]['pb']), ('كردي', '%.2f' % [p for p in _gm['peers'] if p['name'] == 'KRDI'][0]['pb']), ('كاتليست', '%.2f' % [p for p in _gm['peers'] if p['name'] == 'CPME'][0]['pb']))), _gl)
+_od = _pbd('ODIN'); _om = _od['multiples']
+t('PP31 ODIN: the median written in the label and in the lines is the card median (2.935 was printed as both 2.93 and 2.94)', ('الوسيط %.2f مرة' % _om['base']) in _om['labels'] and any(('الوسيط %.2f مرة' % _om['base']) in x for x in _od['lines_ar']), (_om['base'], _om['labels']))
+_ue = _pbd('UEFM'); _ul = ' '.join(_ue['lines_ar'])
+t('PP22 UEFM: both sensitivity sentences are on the card EPS 32.4047 (8.9 x and 20 x; leave-out MILS = min-max of the other 3 x EPS)', 'النطاق يبقى 288.40 لـ 648.09' in _ul and '285.13' not in _ul and '640.74' not in _ul and ('النطاق يبقى %.1f لـ %.1f' % (round(9.69 * 32.4047 + 1e-9, 1), round(13.49 * 32.4047 + 1e-9, 1))) in _ul, _ul)
 print('FAILED %d' % bad if bad else 'ALL PASS'); sys.exit(1 if bad else 0)
