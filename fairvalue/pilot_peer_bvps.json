@@ -733,6 +733,211 @@
     "source": "inputs.json OBRI base (field:bvps.main)",
     "base_date": "2026-11-26"
    }
+  },
+  "ACTF": {
+   "ASPI": {
+    "bvps": 0.3698795180722892,
+    "source": "store close 0.307 on 2026-11-26 / printed multiple 0.83 (error up to +-0.60%)",
+    "base_date": "2026-11-26"
+   },
+   "BTFH": {
+    "bvps": 2.25,
+    "source": "inputs.json BTFH base (text:basis)",
+    "base_date": "2026-11-26"
+   },
+   "HRHO": {
+    "bvps": 26.16,
+    "source": "inputs.json HRHO base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   },
+   "PRMH": {
+    "bvps": 1.4565217391304348,
+    "source": "store close 2.01 on 2026-11-26 / printed multiple 1.38 (error up to +-0.36%)",
+    "base_date": "2026-11-26"
+   },
+   "EASB": {
+    "bvps": 1.8523,
+    "source": "inputs.json EASB base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "KWIN": {
+    "bvps": 18.2857,
+    "source": "inputs.json KWIN base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "EBSC": {
+    "bvps": 0.4018,
+    "source": "inputs.json EBSC base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "EOSB": {
+    "bvps": 0.411,
+    "source": "inputs.json EOSB base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "GRCA": {
+    "bvps": 7.9,
+    "source": "inputs.json GRCA base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   }
+  },
+  "EASB": {
+   "ASPI": {
+    "bvps": 0.3698795180722892,
+    "source": "store close 0.307 on 2026-11-26 / printed multiple 0.83 (error up to +-0.60%)",
+    "base_date": "2026-11-26"
+   },
+   "BTFH": {
+    "bvps": 2.25,
+    "source": "inputs.json BTFH base (text:basis)",
+    "base_date": "2026-11-26"
+   },
+   "HRHO": {
+    "bvps": 26.16,
+    "source": "inputs.json HRHO base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   },
+   "PRMH": {
+    "bvps": 1.4565217391304348,
+    "source": "store close 2.01 on 2026-11-26 / printed multiple 1.38 (error up to +-0.36%)",
+    "base_date": "2026-11-26"
+   },
+   "KWIN": {
+    "bvps": 18.2857,
+    "source": "inputs.json KWIN base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "EBSC": {
+    "bvps": 0.4018,
+    "source": "inputs.json EBSC base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "EOSB": {
+    "bvps": 0.411,
+    "source": "inputs.json EOSB base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "GRCA": {
+    "bvps": 7.9,
+    "source": "inputs.json GRCA base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   }
+  },
+  "EBSC": {
+   "ASPI": {
+    "bvps": 0.3698795180722892,
+    "source": "store close 0.307 on 2026-11-26 / printed multiple 0.83 (error up to +-0.60%)",
+    "base_date": "2026-11-26"
+   },
+   "BTFH": {
+    "bvps": 2.25,
+    "source": "inputs.json BTFH base (text:basis)",
+    "base_date": "2026-11-26"
+   },
+   "HRHO": {
+    "bvps": 26.16,
+    "source": "inputs.json HRHO base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   },
+   "PRMH": {
+    "bvps": 1.4565217391304348,
+    "source": "store close 2.01 on 2026-11-26 / printed multiple 1.38 (error up to +-0.36%)",
+    "base_date": "2026-11-26"
+   },
+   "EASB": {
+    "bvps": 1.8523,
+    "source": "inputs.json EASB base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "KWIN": {
+    "bvps": 18.2857,
+    "source": "inputs.json KWIN base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "EOSB": {
+    "bvps": 0.411,
+    "source": "inputs.json EOSB base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "GRCA": {
+    "bvps": 7.9,
+    "source": "inputs.json GRCA base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   }
+  },
+  "EOSB": {
+   "ASPI": {
+    "bvps": 0.3698795180722892,
+    "source": "store close 0.307 on 2026-11-26 / printed multiple 0.83 (error up to +-0.60%)",
+    "base_date": "2026-11-26"
+   },
+   "BTFH": {
+    "bvps": 2.25,
+    "source": "inputs.json BTFH base (text:basis)",
+    "base_date": "2026-11-26"
+   },
+   "HRHO": {
+    "bvps": 26.16,
+    "source": "inputs.json HRHO base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   },
+   "PRMH": {
+    "bvps": 1.4565217391304348,
+    "source": "store close 2.01 on 2026-11-26 / printed multiple 1.38 (error up to +-0.36%)",
+    "base_date": "2026-11-26"
+   },
+   "EASB": {
+    "bvps": 1.8523,
+    "source": "inputs.json EASB base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "KWIN": {
+    "bvps": 18.2857,
+    "source": "inputs.json KWIN base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "EBSC": {
+    "bvps": 0.4018,
+    "source": "inputs.json EBSC base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "GRCA": {
+    "bvps": 7.9,
+    "source": "inputs.json GRCA base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   }
+  },
+  "OCPH": {
+   "MCRO": {
+    "eps": 0.07027027027027027,
+    "source": "store close 1.3 on 2026-11-26 / printed multiple 18.5 (error up to +-0.03%)",
+    "base_date": "2026-11-26"
+   },
+   "RMDA": {
+    "eps": 0.16755852842809366,
+    "source": "store close 5.01 on 2026-11-26 / printed multiple 29.9 (error up to +-0.02%)",
+    "base_date": "2026-11-26"
+   },
+   "CPCI": {
+    "eps": 33.7475,
+    "source": "store close 539.96 on 2026-11-26 / printed multiple 16.0 (error up to +-0.03%)",
+    "base_date": "2026-11-26"
+   },
+   "ADCI": {
+    "eps": 15.938666666666668,
+    "source": "store close 239.08 on 2026-11-26 / printed multiple 15.0 (error up to +-0.03%)",
+    "base_date": "2026-11-26"
+   },
+   "MPCI": {
+    "eps": 21.095973154362415,
+    "source": "store close 314.33 on 2026-11-26 / printed multiple 14.9 (error up to +-0.03%)",
+    "base_date": "2026-11-26"
+   },
+   "AXPH": {
+    "eps": 104.96,
+    "source": "inputs.json AXPH base (field:eps.main)",
+    "base_date": "2026-11-26"
+   }
   }
  }
 }
