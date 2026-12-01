@@ -1,0 +1,71 @@
+{
+ "schema": 1,
+ "contract": "Frozen book value per share of each pilot peer. Never changes with the price. Source: the peer's own stored book value (inputs.json, method pb) when it reproduces the printed P/B, else printed price / printed P/B (error up to half a unit of the printed 2-decimal multiple).",
+ "rows": {
+  "MASR": {
+   "ELKA": {
+    "bvps": 3.3529,
+    "source": "inputs.json ELKA base (field:bvps.main)",
+    "base_date": "2026-11-26",
+    "check_pb": 0.42
+   },
+   "EMFD": {
+    "bvps": 13.920454545454545,
+    "source": "printed price 12.25 / printed P/B 0.88 on 2026-11-26 (rounded P/B: up to +-0.6% error)",
+    "base_date": "2026-11-26"
+   },
+   "PHDC": {
+    "bvps": 7.0874999999999995,
+    "source": "printed price 11.34 / printed P/B 1.6 on 2026-11-26 (rounded P/B: up to +-0.3% error)",
+    "base_date": "2026-11-26"
+   },
+   "AMER": {
+    "bvps": 2.142857142857143,
+    "source": "printed price 3.45 / printed P/B 1.61 on 2026-11-26 (rounded P/B: up to +-0.3% error)",
+    "base_date": "2026-11-26"
+   },
+   "TMGH": {
+    "bvps": 48.744,
+    "source": "inputs.json TMGH base (text:lines_ar[0])",
+    "base_date": "2026-11-26",
+    "check_pb": 1.63
+   },
+   "ELSH": {
+    "bvps": 6.2272,
+    "source": "inputs.json ELSH base (field:bvps.main)",
+    "base_date": "2026-11-26",
+    "check_pb": 1.67
+   },
+   "OCDI": {
+    "bvps": 13.281,
+    "source": "inputs.json OCDI base (field:bvps)",
+    "base_date": "2026-11-26",
+    "check_pb": 1.78
+   },
+   "ORHD": {
+    "bvps": 5.586,
+    "source": "inputs.json ORHD base (text:lines_ar[0])",
+    "base_date": "2026-11-26",
+    "check_pb": 1.87
+   },
+   "EHDR": {
+    "bvps": 1.0406,
+    "source": "inputs.json EHDR base (field:bvps.main)",
+    "base_date": "2026-11-26",
+    "check_pb": 1.93
+   },
+   "OBRI": {
+    "bvps": 8.98,
+    "source": "inputs.json OBRI base (field:bvps.main)",
+    "base_date": "2026-11-26",
+    "check_pb": 2.37
+   },
+   "HELI": {
+    "bvps": 2.61,
+    "source": "inputs.json HELI base (field:bvps)",
+    "base_date": "2026-11-26",
+    "check_pb": 2.41
+   }
+  }
+ }
+}

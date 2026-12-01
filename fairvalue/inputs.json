@@ -8222,82 +8222,82 @@
   },
   "MASR": {
    "code": "MASR",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-01",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
-    "low": 10.1,
-    "base": 10.51,
-    "high": 11.95
+    "low": 10.7,
+    "base": 11.7,
+    "high": 12.8
    },
-   "stored_width_pct": 18.3,
+   "stored_width_pct": 19.6,
    "method": "pb",
    "base": 6.29,
    "base_date": "2026-11-26",
    "base_source": "text:lines_ar[0]",
    "base_snippet": "القيمة الدفترية للسهم 6.29 = (حقوق الملكية 13,368.5 مليون ناقص 176.9 مل",
    "mult": {
-    "low": 1.605,
-    "base": 1.67,
-    "high": 1.9
+    "low": 1.7,
+    "base": 1.86,
+    "high": 2.035
    },
    "mult_source": "interpolated quartiles of the 11-name statements-matched developers panel (self excluded where applicable)",
-   "mult_date": "2026-11-26",
+   "mult_date": "2026-12-01",
    "peers": [
     {
      "code": "ELKA",
-     "multiple": 0.42,
-     "date": "2026-11-26",
+     "multiple": 0.44,
+     "date": "2026-12-01",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "EMFD",
-     "multiple": 0.88,
-     "date": "2026-11-26",
+     "multiple": 0.93,
+     "date": "2026-12-01",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "PHDC",
-     "multiple": 1.6,
-     "date": "2026-11-26",
+     "multiple": 1.62,
+     "date": "2026-12-01",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "AMER",
-     "multiple": 1.61,
-     "date": "2026-11-26",
+     "multiple": 1.86,
+     "date": "2026-12-01",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "TMGH",
-     "multiple": 1.63,
-     "date": "2026-11-26",
+     "multiple": 1.78,
+     "date": "2026-12-01",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "ELSH",
-     "multiple": 1.67,
-     "date": "2026-11-26",
+     "multiple": 1.8,
+     "date": "2026-12-01",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "OCDI",
-     "multiple": 1.78,
-     "date": "2026-11-26",
+     "multiple": 1.92,
+     "date": "2026-12-01",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "ORHD",
-     "multiple": 1.87,
-     "date": "2026-11-26",
+     "multiple": 2.0,
+     "date": "2026-12-01",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "EHDR",
-     "multiple": 1.93,
-     "date": "2026-11-26",
+     "multiple": 2.07,
+     "date": "2026-12-01",
      "source": "canonical developers panel (statements-matched)"
     },
     {
@@ -8308,8 +8308,8 @@
     },
     {
      "code": "HELI",
-     "multiple": 2.41,
-     "date": "2026-11-26",
+     "multiple": 2.54,
+     "date": "2026-12-01",
      "source": "canonical developers panel (statements-matched)"
     },
     {
