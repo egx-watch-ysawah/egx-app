@@ -163,7 +163,10 @@ _step5(r1); pbm = json.load(open(r1 + '/studies_rest/studies_rest/pb/MASR.json')
 L = pbm['lines_ar'][1]
 t('PP10 card after step 5: headline range = card range, price 6.70 kept, as_of 2026-12-01', ('(%.2f لـ %.2f)' % (pbm['range']['low'], pbm['range']['high'])) in pbm['headline_ar'] and pbm['price'] == 6.7 and pbm['as_of'] == '2026-12-01' and pbm['price_marker'] == 'below', pbm['headline_ar'])
 t('PP11 panel line lists the new multiples, ends with a full stop, 11 names', L.endswith('.') and L.count('،') == 10 and ('ELKA %.2f' % A['peers']['ELKA'][0]) in L, L)
-t('PP12 the next day (templates re-render) keeps the new band: headline/method/confidence carry the new numbers', '%.4f لـ %.4f' % (A['mult']['low'], A['mult']['high']) in pbm['method_ar'] and ('%.2f لـ %.2f' % (min(m for m, d in A['peers'].values()), max(m for m, d in A['peers'].values()))) in pbm['confidence_ar'])
+def _bf(x):
+    s = ('%.4f' % x).rstrip('0'); d = s.split('.')[1] if '.' in s else ''
+    return s + '0' * (2 - len(d)) if len(d) < 2 else s
+t('PP12 the next day (templates re-render) keeps the new band: headline/method/confidence carry the new numbers', ('%s لـ %s' % (_bf(A['mult']['low']), _bf(A['mult']['high']))) in pbm['method_ar'] and ('%.2f لـ %.2f' % (min(m for m, d in A['peers'].values()), max(m for m, d in A['peers'].values()))) in pbm['confidence_ar'])
 _wf = open('.github/workflows/close-build.yml', encoding='utf8').read()
 t('PP13 workflow runs the pilot before the pb snapshot and ranges_reprice', 0 < _wf.index('pilot_peer_reprice.py') < _wf.index('cp -r studies_rest/studies_rest/pb /tmp/pb_main') < _wf.index('ranges_reprice.py'))
 import re as _re
@@ -183,7 +186,7 @@ _ax = json.load(open('studies_rest/studies_rest/pb/AXPH.json')); _lo = '%.2f' % 
 t('PP20 AXPH: the range limit is printed with the same digits in headline and lines', _lo in _ax['headline_ar'] and _lo in _ax['lines_ar'][5], (_ax['headline_ar'], _ax['lines_ar'][5][:40]))
 _co = json.load(open('studies_rest/studies_rest/pb/COSG.json')); _cr = json.load(open('fairvalue/ranges.json'))['rows']['COSG']
 t('PP21 COSG: the price-to-book figure in the card is price / book value (not a stale literal)', ('يعني حوالي %.2f على القيمة الدفترية' % (_co['price'] / 0.7026)) in ' '.join(_co['lines_ar']), [l for l in _co['lines_ar'] if 'على القيمة الدفترية' in l])
-t('PP22 CEFM and UEFM (sensitivity sentences not recomputed yet) are not enabled', 'CEFM' not in _CODES and 'UEFM' not in _CODES)
+t('PP22 CEFM and UEFM (EPS 32.04 vs 32.40 not settled) are not enabled', 'CEFM' not in _CODES and 'UEFM' not in _CODES)
 # batch 2: peers without a ticker or store prices keep their printed multiple; no helper key is written into a card
 _nocode = [c for c in _CODES if any(not p.get('code') for p in json.load(open('studies_rest/studies_rest/pb/%s.json' % c))['peers'])]
 t('PP17 name-only cards are enabled, and no card gained a helper key on a peer', len(_nocode) >= 1 and all(not any('_attached' in p for p in json.load(open('studies_rest/studies_rest/pb/%s.json' % c))['peers']) for c in _CODES), _nocode)
@@ -195,9 +198,23 @@ r6 = _pilot_tree(_frz); _pilot(r6)
 _ac = json.load(open(r6 + '/studies_rest/studies_rest/pb/ACTF.json')); _ac0 = json.load(open('studies_rest/studies_rest/pb/ACTF.json'))
 _nn = [p for p in _ac['peers'] if not p.get('code')]; _nn0 = [p for p in _ac0['peers'] if not p.get('code')]
 t('PP19 a peer with no ticker keeps its printed multiple and date', [(p['name'], p.get('pb'), p.get('date')) for p in _nn] == [(p['name'], p.get('pb'), p.get('date')) for p in _nn0])
-t('PP23 AIDC, EEII, EGCH (sensitivity numbers not recomputed yet) are not enabled', not ({'AIDC', 'EEII', 'EGCH'} & set(_CODES)))
+t('PP23 EEII (4 of 8 peers repriced) is not enabled', 'EEII' not in _CODES)
 _mq = json.load(open('studies_rest/studies_rest/pb/MASR.json'))['open_caveats']; _mr = json.load(open('fairvalue/ranges.json'))['rows']
 t('PP24 every caveat that names the upper quartile shows the card band high', all(re.search(r'\(q3 ([\d.]+)\)', x) is None or float(re.search(r'\(q3 ([\d.]+)\)', x).group(1)) == json.load(open('studies_rest/studies_rest/pb/%s.json' % c))['multiples'].get('q3', json.load(open('studies_rest/studies_rest/pb/%s.json' % c))['multiples'].get('high')) for c in ('MASR', 'BONY') for x in json.load(open('studies_rest/studies_rest/pb/%s.json' % c))['open_caveats']))
 _me = json.load(open('studies_rest/studies_rest/pb/MEPA.json')); _mt = [x for x in _me['lines_ar'] if 'يعني' in x and 'على القيمة الدفترية' in x][0]
 t('PP25 MEPA price-to-book line equals price / book value per share', ('يعني %.2f على القيمة الدفترية' % (_me['price'] / 0.3497)) in _mt, _mt[:80])
+_pbd = lambda c: json.load(open('studies_rest/studies_rest/pb/%s.json' % c))
+if 'CEFM' in _CODES:
+    _cf = _pbd('CEFM'); _lo = [p for p in _cf['peers'] if p['code'] != 'MILS']; _lv = sorted(p['value'] for p in _lo); _cb = _cf['eps']['main']
+    _cl = [x for x in _cf['lines_ar'] if 'لو شيلنا MILS' in x][0]; _cn = re.findall(r'النطاق يبقى (\d+\.?\d*) لـ (\d+\.?\d*)', _cl)[0]
+    t('PP26 CEFM leave-one-out range = EPS x lowest and highest of the other peers (new prices)', abs(_cb * _lv[0] - float(_cn[0])) <= 0.06 and abs(_cb * _lv[-1] - float(_cn[1])) <= 0.06, (_cn, _cb, _lv))
+_ai = _pbd('AIDC'); _am = _ai['multiples']; _al = [x for x in _ai['lines_ar'] if 'قيمة دفترية 2.81' in x][0]; _an = [float(v) for v in re.findall(r'النطاق (\d+\.\d+) / (\d+\.\d+) / (\d+\.\d+)', _al)[0]]
+t('PP27 AIDC alternative-base sentence = 2.81 x the band multiples', all(abs(2.81 * _am[k] - v) <= 0.006 for k, v in zip(('low', 'base', 'high'), _an)), (_an, _am))
+_eg = _pbd('EGCH'); _el = _eg['sensitivity']['label_ar']; _ex = float(re.search(r'والسعر عليها ([\d.]+) مرة', _el).group(1)); _er = [float(v) for v in re.search(r'النطاق على ده ([\d.]+) إلى ([\d.]+)', _el).groups()]
+t('PP28 EGCH sensitivity: price multiple = price / 8.40 and range = 8.40 x the band multiples', abs(_eg['price'] / 8.40 - _ex) < 0.006 and abs(8.40 * _eg['multiples']['low'] - _er[0]) <= 0.06 and abs(8.40 * _eg['multiples']['high'] - _er[1]) <= 0.06, (_ex, _er))
+t('PP29 EASB card name is the store name (it carried KWIN\'s name)', _pbd('EASB')['name_ar'] == json.load(open('store/EASB.json'))['name'] and _pbd('EASB')['name_ar'] != _pbd('KWIN')['name_ar'])
+_sc = _pbd('SCEM'); _sl = [x for x in _sc['lines_ar'] if 'بيدي' in x][0]
+t('PP32 SCEM: the median-x-book-value result follows the median (33.8 x median)', ('بيدي %s جنيه' % ('%.2f' % (33.8 * _sc['multiples']['median'] + 1e-9) if 'median' in _sc['multiples'] else '%.2f' % (33.8 * _sc['multiples']['base'] + 1e-9))) in _sl, _sl)
+_un = _pbd('UNIT'); _ul = _un['multiples']['labels']
+t('PP33 UNIT: quartiles print with at least 2 decimals, half up, no padding zeros (1.70, 2.04)', 'من 1.70 ' in _un['method_ar'] and 'لـ 2.04 ' in _un['method_ar'] and '1.700' not in _ul and '2.0 ' not in _ul, _ul)
 print('FAILED %d' % bad if bad else 'ALL PASS'); sys.exit(1 if bad else 0)
