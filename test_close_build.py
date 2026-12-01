@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline tests for the after-close scripts: final-close rule, gate, flow session guard, close-build checks, merge. Run: python3 test_close_build.py"""
-import datetime, json, os, subprocess, sys, tempfile
+import datetime, json, os, re, subprocess, sys, tempfile
 sys.path.insert(0, 'scripts')
 from zoneinfo import ZoneInfo
 import final_close_rule as F, close_build_gate as G
@@ -196,4 +196,8 @@ _ac = json.load(open(r6 + '/studies_rest/studies_rest/pb/ACTF.json')); _ac0 = js
 _nn = [p for p in _ac['peers'] if not p.get('code')]; _nn0 = [p for p in _ac0['peers'] if not p.get('code')]
 t('PP19 a peer with no ticker keeps its printed multiple and date', [(p['name'], p.get('pb'), p.get('date')) for p in _nn] == [(p['name'], p.get('pb'), p.get('date')) for p in _nn0])
 t('PP23 AIDC, EEII, EGCH (sensitivity numbers not recomputed yet) are not enabled', not ({'AIDC', 'EEII', 'EGCH'} & set(_CODES)))
+_mq = json.load(open('studies_rest/studies_rest/pb/MASR.json'))['open_caveats']; _mr = json.load(open('fairvalue/ranges.json'))['rows']
+t('PP24 every caveat that names the upper quartile shows the card band high', all(re.search(r'\(q3 ([\d.]+)\)', x) is None or float(re.search(r'\(q3 ([\d.]+)\)', x).group(1)) == json.load(open('studies_rest/studies_rest/pb/%s.json' % c))['multiples'].get('q3', json.load(open('studies_rest/studies_rest/pb/%s.json' % c))['multiples'].get('high')) for c in ('MASR', 'BONY') for x in json.load(open('studies_rest/studies_rest/pb/%s.json' % c))['open_caveats']))
+_me = json.load(open('studies_rest/studies_rest/pb/MEPA.json')); _mt = [x for x in _me['lines_ar'] if 'يعني' in x and 'على القيمة الدفترية' in x][0]
+t('PP25 MEPA price-to-book line equals price / book value per share', ('يعني %.2f على القيمة الدفترية' % (_me['price'] / 0.3497)) in _mt, _mt[:80])
 print('FAILED %d' % bad if bad else 'ALL PASS'); sys.exit(1 if bad else 0)
