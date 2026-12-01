@@ -152,7 +152,7 @@ export function PageFairHero({ d }: { d: any }) {
       {xs.map(([l, v2]) => { const g2 = (v2 / price - 1) * 100; return <div key={l} className="fvs-r"><span className="fvs-l">{l}</span>
         <div className="fvs-t"><i className="fvs-b ref" style={{ width: Math.max(2, (v2 / xmax) * 100) + '%' }} /><i className="fvs-p" style={{ left: (price / xmax) * 100 + '%' }} /></div>
         <b className="fvs-v">{f2(v2)} <small>{g2 >= 0 ? '▲ +' : '▼ ناقص '}{Math.abs(g2).toFixed(0)}%</small></b></div>; })}
-      <p className="fvh-n" dir="rtl">الأساس: دخل متبقي بثلاث افتراضات لعائد حقوق الملكية النهائي (افتراض مش توقع). المصدر: StockAnalysis وصفحات Starta العامة عبر حاسبة خاصة، بتاريخ <bdi dir="ltr">{fs.as_of}</bdi>.</p>
+      <p className="fvh-n" dir="rtl">الأساس: دخل متبقي بثلاث افتراضات لعائد حقوق الملكية النهائي (افتراض مش توقع). المصدر: StockAnalysis وصفحات عامة تانية عبر حاسبة خاصة، بتاريخ <bdi dir="ltr">{fs.as_of}</bdi>.</p>
     </div> : <p className="fvh-n">سيناريوهات مرجع التحقق: لسه مش موجود، {FS[code] && FS[code].reason ? FS[code].reason : 'مفيش بيانات منظمة للسهم ده'}.</p>}
     <p className="fvh-n">{anv ? 'مستهدف جهات تانية: ' + f2(anv.value) + (anv.as_of_ar ? ' (' + anv.as_of_ar + ')' : '') : 'مستهدف جهات تانية: لسه مش موجود، مفيش مستهدف منشور من جهة تانية.'}</p>
     {fs ? <div className="fvh-as fva">
