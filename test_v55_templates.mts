@@ -71,15 +71,15 @@ t('T9 x_vs, pct_vs, mcap, gt and near: synthetic', (() => { const r: any = M.fil
   t('T13 pending_dividend line index still points at the same line after the index_map and empties', bad13.length === 0, bad13); }
 
 // T14 F18 (reviewer case, real files): HRHO's conditioned "at the low" headline. Edge band is 5%.
-// Last true price 34.30 (gap 4.99%, prints 5.0%); first vanishing price 34.29; study price 26.98 (25.3% below).
+// Last true price 35.79 (gap 4.99%, prints 5.0%); first vanishing price 35.78; study price 26.98 (28.4% below).
 {
   const dH = JSON.parse(fs.readFileSync(dir + 'HRHO.json', 'utf8'));
   const at = (close: number) => M.fillTemplatePb(dH, tp.rows.HRHO, { close, date: '2026-11-30', status: 'normal', source: 'TradingView' }, inp.rows.HRHO, tp.near_pct, false, tp.edge_pct).card;
   const txt = (c: any) => [c.headline_ar, c.method_ar, c.confidence_ar, ...(c.lines_ar || [])].filter((x: any) => typeof x === 'string').join(' | ');
-  const a = at(34.30);
-  t('T14a F18: HRHO at 34.30 shows the conditioned headline with 34.30 and 5.0%', a.headline_ar === 'السعر 34.30 عند قاع النطاق التقريبي (36.10 لـ 97.83)، أقل من الطرف الأدنى بحوالي 5.0%.', a.headline_ar);
-  const b = at(34.29), e = at(26.98);
-  t('T14b F18: HRHO at 34.29 and 26.98 shows the generic headline, no "at the low" claim anywhere', b.headline_ar === 'السعر 34.29 أقل من الطرف الأدنى (36.10) بحوالي 5.0%، والفرق أصغر من عرض النطاق 171.0% فمش اتجاه.' && e.headline_ar === 'السعر 26.98 أقل من الطرف الأدنى (36.10) بحوالي 25.3%، والفرق أصغر من عرض النطاق 171.0% فمش اتجاه.' && !/عند قاع/.test(txt(b)) && !/عند قاع/.test(txt(e)), [b.headline_ar, e.headline_ar]);
+  const a = at(35.79);
+  t('T14a F18: HRHO at 35.79 shows the conditioned headline with 35.79 and 5.0%', a.headline_ar === 'السعر 35.79 عند قاع النطاق التقريبي (37.67 لـ 105.16)، أقل من الطرف الأدنى بحوالي 5.0%.', a.headline_ar);
+  const b = at(35.78), e = at(26.98);
+  t('T14b F18: HRHO at 35.78 and 26.98 shows the generic headline, no "at the low" claim anywhere', b.headline_ar === 'السعر 35.78 أقل من الطرف الأدنى (37.67) بحوالي 5.0%، والفرق أصغر من عرض النطاق 179.2% فمش اتجاه.' && e.headline_ar === 'السعر 26.98 أقل من الطرف الأدنى (37.67) بحوالي 28.4%، والفرق أصغر من عرض النطاق 179.2% فمش اتجاه.' && !/عند قاع/.test(txt(b)) && !/عند قاع/.test(txt(e)), [b.headline_ar, e.headline_ar]);
   t('T14c F18: at 26.98 the other slots still fill (1.03 times book)', (e.lines_ar || []).some((x: string) => typeof x === 'string' && x.includes('السعر 26.98 يعني 1.03 مرة الدفترية')), e.lines_ar && e.lines_ar[2]);
   t('T14d F18: confidence clause uses the 10% near band: present at 34.30, gone at 26.98 (25.3% away)', String(a.confidence_ar).includes('والسهم قريب من الطرف الأدنى للنطاق.') && !String(e.confidence_ar).includes('والسهم قريب من الطرف الأدنى للنطاق.'), [a.confidence_ar, e.confidence_ar]);
 }{ const nr = (close: number, c: string) => (M.fillTemplatePb({ range: { low: 10, base: 15, high: 20 }, price: 1 }, { templated: true, conditioned_sentences: 1, marker_at_template: 'inside', bases: {}, fields: { headline_ar: 'x{{if:' + c + '}}Y{{/if}}' } }, { status: 'normal', close, date: '2026-11-30' }, null, 10, false, 5).card as any).headline_ar;

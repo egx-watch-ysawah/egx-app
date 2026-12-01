@@ -15,7 +15,7 @@ for (const c of codes) { const f = 'studies_rest/studies_rest/pb/' + c + '.json'
 t('V2 slim equals the pb/CODE.json cards in this tree for all ' + nPb + ' codes (' + KEYS.length + ' fields each)', nPb === 232 && diff.length === 0, diff.slice(0, 8));
 const a = await S.loadSlim(); const b = await S.loadSlim();
 t('V3 one fetch serves every card (second call cached)', calls === 1 && a === b && !!a, calls);
-t('V4 ABUK range and confidence come from the file', S.slimOf(a, 'ABUK')!.range!.low === 47.43 && S.slimOf(a, 'abuk')!.confidence_level === 'medium' && /^ثقة متوسطة/.test(S.slimOf(a, 'ABUK')!.confidence_ar!));
+t('V4 ABUK range and confidence come from the file', S.slimOf(a, 'ABUK')!.range!.low === 49.38 && S.slimOf(a, 'abuk')!.confidence_level === 'medium' && /^ثقة متوسطة/.test(S.slimOf(a, 'ABUK')!.confidence_ar!));
 { const u = S.slimOf(a, 'UNIP')!; const p = JSON.parse(fs.readFileSync('studies_rest/studies_rest/pb/UNIP.json', 'utf8'));
   t('V5 UNIP in slim is the same as its pb card, and has the batch A range 0.4744 / 0.8693 / 0.9082', JSON.stringify(u.range) === JSON.stringify(p.range) && !!u.range && u.range.low === 0.4744 && u.range.base === 0.8693 && u.range.high === 0.9082 && u.confidence_ar === p.confidence_ar, [u.range, p.range]); }
 const src = (f: string) => fs.readFileSync(f, 'utf8');
