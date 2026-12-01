@@ -6,7 +6,7 @@ SCEM: caveat on SVCE book 7.70 (964.5m shares after the capital increase, listin
 import json, re, sys
 from decimal import Decimal, ROUND_HALF_UP
 root = sys.argv[1]
-NAMES = {'ASPI': 'بايونيرز القابضة', 'GRCA': 'جراند إنڤيستمنت', 'EOSB': 'العروبة للسمسرة'}
+NAMES = {'ASPI': 'أسباير كابيتال', 'GRCA': 'جراند انفستمنت', 'EOSB': 'العروبة للسمسرة'}
 def rw(p, fn):
     raw = open(p, encoding='utf-8').read(); d = json.loads(raw); fn(d)
     open(p, 'w', encoding='utf-8').write(json.dumps(d, indent=(2 if 'pb/' in p else 1), ensure_ascii='\\u' in raw) + ('\n' if raw.endswith('\n') else ''))
@@ -18,7 +18,7 @@ def odin_lines(L, pk, lo, hi, med):
         if x.startswith('النشاط استثمارات مالية') and 'وأرخصهم' in x:
             L[i] = re.sub(r'وأرخصهم .* مرة\.$', 'وأرخصهم %s %s مرة وأغلاهم %s %s مرة.' % (NAMES[lo[0]], f2(lo[1]), NAMES[hi[0]], f2(hi[1])), x)
         if x.startswith('الوسيط ') and 'واقع في نص المجموعة' in x or x.startswith('الوسيط ') and 'بين مجموعتين' in x:
-            L[i] = 'الوسيط %s مرة بين مجموعتين: %d شركات من %s لـ%s مرة و%d من %s لـ%s مرة، فالنطاق واسع.' % (f2(med), h, f2(a[0]), f2(a[-1]), h, f2(b[0]), f2(b[-1]))
+            L[i] = 'الوسيط %s مرة بين مجموعتين: %d شركات من %s لـ %s مرة و%d من %s لـ %s مرة، فالنطاق واسع.' % (f2(med), h, f2(a[0]), f2(a[-1]), h, f2(b[0]), f2(b[-1]))
 def f_pb(d):
     pr = d['peers']; pk = sorted(p['pb'] for p in pr); assert len(pk) == 10
     lo = min(pr, key=lambda p: p['pb']); hi = max(pr, key=lambda p: p['pb'])
