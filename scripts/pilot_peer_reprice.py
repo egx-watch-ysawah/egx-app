@@ -249,6 +249,17 @@ def mapper(P):
             if abs(npr / bv_ - _npd[xc][1]) > 0.6 * 10 ** -len(m.group(2).split('.')[1]) + 0.002 * _npd[xc][1]: raise No('worked example of %s: the new price %s over %s does not give the new multiple %s' % (xc, npr, m.group(4), _npd[xc][1]))
             _dp = len(m.group(3).split('.')[1]) if '.' in m.group(3) else 0
             nv = '%.*f' % (_dp, npr); edits.append((m.start(3), m.end(3), nv)); pspans.append((m.start(3), m.end(3))); rep.append((field, m.group(3), nv, 'peer price ' + xc))
+        # peer close written as "(CODE) M (إقفال D P على ربح السهم E محوّل لسنة)": P is the peer's close, E its earnings per share; P follows the peer's new close (E stays). Checked against the old multiple first.
+        for m in list(re.finditer(r'\(([A-Z][A-Z0-9]{2,5})\)\s*(\d+\.\d+)\s*\(إقفال \d+ [\u0621-\u064a]+ (\d+(?:\.\d+)?) على ربح السهم (\d+(?:\.\d+)?)', src)):
+            xc = m.group(1)
+            if xc not in oldp: continue
+            pv, ev = float(m.group(3)), float(m.group(4))
+            if abs(pv / ev - oldp[xc][0]) > 0.5 * 10 ** -len(m.group(2).split('.')[1]) + 0.002 * oldp[xc][0]: raise No('peer close (%s على %s) of %s does not reproduce the old multiple %s' % (m.group(3), m.group(4), xc, m.group(2)))
+            npr = _npd[xc][3]
+            if not isinstance(npr, (int, float)): continue
+            if abs(npr / ev - _npd[xc][1]) > 0.6 * 10 ** -len(m.group(2).split('.')[1]) + 0.002 * _npd[xc][1]: raise No('peer close of %s: the new price %s over %s does not give the new multiple %s' % (xc, npr, m.group(4), _npd[xc][1]))
+            _dp = len(m.group(3).split('.')[1]) if '.' in m.group(3) else 0
+            nv = '%.*f' % (_dp, npr); edits.append((m.start(3), m.end(3), nv)); pspans.append((m.start(3), m.end(3))); rep.append((field, m.group(3), nv, 'peer close ' + xc))
 
         for m in re.finditer(r'(?<![A-Za-z])([A-Z][A-Z0-9]{2,5})\)?\s*:?\s*(\d+\.\d+)(?![\d])', src):
             c, v = m.group(1), m.group(2); dv = len(v.split('.')[1])
@@ -331,7 +342,19 @@ def mapper(P):
                 for fmt_ in (lambda d: '%d %s %d' % (int(d[8:]), MONTHS[int(d[5:7]) - 1], int(d[:4])), lambda d: '%d %s' % (int(d[8:]), MONTHS[int(d[5:7]) - 1])):
                     a_old = fmt_(od)
                     if a_old in out:
-                        if P['mixed']: raise No('a peer date (%s) is written in the text and the peers now carry different dates' % a_old)
+                        if P['mixed']:
+                            # approved wording (option B): the header date becomes the new date, and each peer still on an older date gets "(سعر D)" after its multiple. Needs every such peer written as "(CODE) number".
+                            _str = {x[0]: x[2] for x in P['newp'] if x[2] != P['as_of']}
+                            _full = lambda d_: '%d %s %d' % (int(d_[8:]), MONTHS[int(d_[5:7]) - 1], int(d_[:4]))
+                            for c_, d_ in _str.items():
+                                if not re.search(r'\(' + re.escape(str(c_)) + r'\)\s*\d+(?:\.\d+)?', out): raise No('a peer date (%s) is written in the text and the peers now carry different dates' % a_old)
+                            def _rep(mm_):
+                                return mm_.group(0) if out[max(0, mm_.start() - 5):mm_.start()] == '(سعر ' else fmt_(P['as_of'])
+                            out = re.sub(re.escape(a_old), _rep, out) if od not in _str.values() or True else out
+                            for c_, d_ in _str.items():
+                                if not re.search(r'\(' + re.escape(str(c_)) + r'\)\s*\d+(?:\.\d+)?\s*\(سعر ', out):
+                                    out = re.sub(r'(\(' + re.escape(str(c_)) + r'\)\s*\d+(?:\.\d+)?)', lambda mm_: mm_.group(1) + ' (سعر ' + _full(d_) + ')', out, count=1)
+                            rep.append((field, a_old, fmt_(P['as_of']), 'date (mixed, annotated)')); continue
                         out = out.replace(a_old, fmt_(P['as_of'])); rep.append((field, a_old, fmt_(P['as_of']), 'date'))
         out = re.sub(r'(quartile convention.*?\(q3 )\d+\.\d+(\))', lambda m: m.group(1) + shortest(P['nb'][mk['high']], 2) + m.group(2), out)   # the caveat names the upper quartile: always the current one
         for i, mm in enumerate(mask):
@@ -341,6 +364,8 @@ def mapper(P):
                     t = x.group(2); v = float(t)
                     for w in ('low', 'base', 'high'):
                         if abs(orr[w] - v) < 1e-9: return x.group(1) + lit(nr[w])
+                    # a threshold that is the high edge of a coverage-sensitivity range (base x a multiple printed in the same text, not from the repriced peers) does not move
+                    if any(abs(P['base'] * float(m_) - v) <= 0.006 + 0.0005 * v for m_ in re.findall(r'(?<![\d.])(\d+\.\d)(?![\d.])', src)): return x.group(0)
                     raise No('condition threshold %s is not a range edge' % t)
                 mm = '{{if:' + re.sub(r'((?:gt|lt|ge|le):)(\d+(?:\.\d+)?)', th, h.group(1)) + '}}'
             out = out.replace('\x00%d\x00' % i, mm)
