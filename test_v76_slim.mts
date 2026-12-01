@@ -10,16 +10,14 @@ const raw = JSON.parse(slimText); const codes = Object.keys(raw.rows);
 const uni = JSON.parse(fs.readFileSync('universe.json', 'utf8')); const all = new Set([...uni.egx30, ...uni.egx70, ...uni.others]);
 t('V1 slim has 232 rows, one per listed code', codes.length === 232 && [...all].every((c: any) => raw.rows[c]), [codes.length, [...all].filter((c: any) => !raw.rows[c]).slice(0, 5)]);
 const KEYS = ['status', 'range', 'confidence_ar', 'confidence_level', 'tier', 'width_pct', 'price', 'price_marker'];
-let nPb = 0; const stale = new Set<string>();
-for (const c of codes) { const f = 'studies_rest/studies_rest/pb/' + c + '.json'; if (!fs.existsSync(f)) continue; nPb++; const p = JSON.parse(fs.readFileSync(f, 'utf8')); const r = raw.rows[c]; if (KEYS.some(k => JSON.stringify(p[k] ?? null) !== JSON.stringify(r[k] ?? null))) stale.add(c); }
-// the local pb copies of a few codes are older than the published ones: those are compared with the published pb file instead
-const liveBad: string[] = [];
-for (const c of stale) { try { const p = await (await realFetch('https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pb/' + c + '.json')).json(); if (KEYS.some(k => JSON.stringify(p[k] ?? null) !== JSON.stringify(raw.rows[c][k] ?? null))) liveBad.push(c); } catch { liveBad.push(c + '(no network)'); } }
-t('V2 slim equals pb/CODE.json for all ' + nPb + ' codes (' + stale.size + ' checked against the published pb: ' + [...stale].join(' ') + ')', liveBad.length === 0, liveBad);
+let nPb = 0; const diff: string[] = [];
+for (const c of codes) { const f = 'studies_rest/studies_rest/pb/' + c + '.json'; if (!fs.existsSync(f)) continue; nPb++; const p = JSON.parse(fs.readFileSync(f, 'utf8')); const r = raw.rows[c]; for (const k of KEYS) if (JSON.stringify(p[k] ?? null) !== JSON.stringify(r[k] ?? null)) diff.push(c + '.' + k); }
+t('V2 slim equals the pb/CODE.json cards in this tree for all ' + nPb + ' codes (' + KEYS.length + ' fields each)', nPb === 232 && diff.length === 0, diff.slice(0, 8));
 const a = await S.loadSlim(); const b = await S.loadSlim();
 t('V3 one fetch serves every card (second call cached)', calls === 1 && a === b && !!a, calls);
 t('V4 ABUK range and confidence come from the file', S.slimOf(a, 'ABUK')!.range!.low === 47.43 && S.slimOf(a, 'abuk')!.confidence_level === 'medium' && /^ثقة متوسطة/.test(S.slimOf(a, 'ABUK')!.confidence_ar!));
-t('V5 UNIP has no range and says so', S.slimOf(a, 'UNIP')!.range == null && S.slimOf(a, 'UNIP')!.confidence_level === 'none');
+{ const u = S.slimOf(a, 'UNIP')!; const p = JSON.parse(fs.readFileSync('studies_rest/studies_rest/pb/UNIP.json', 'utf8'));
+  t('V5 UNIP in slim is the same as its pb card, and has the batch A range 0.4744 / 0.8693 / 0.9082', JSON.stringify(u.range) === JSON.stringify(p.range) && !!u.range && u.range.low === 0.4744 && u.range.base === 0.8693 && u.range.high === 0.9082 && u.confidence_ar === p.confidence_ar, [u.range, p.range]); }
 const src = (f: string) => fs.readFileSync(f, 'utf8');
 const dc = src('ui2026/DecisionCard.tsx'), rc = src('ui2026/RangeCard.tsx');
 const pbFetch = dc.slice(dc.indexOf("const ploadRaw"), dc.indexOf("const pload ="));
