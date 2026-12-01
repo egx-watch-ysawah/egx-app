@@ -84,6 +84,8 @@ jobs:
         run: FLOW_HIST_DIR=flow_hist python3 scripts/flow_signal.py flow_signal.json
       - name: Freshness gate (session == last expected trading day)
         run: python3 scripts/check_flow_session.py flow_signal.json egx_holidays.json
+      - name: Never overwrite a newer session (the close-build job may already have committed a TradingView-based session)
+        run: python3 scripts/flow_session_guard.py flow_signal.json
       - name: Flow stats backtest
         run: python3 scripts/build_flow_stats.py flow_hist flow_stats.json "$(python3 -c "import json; print(json.load(open('flow_signal.json'))['session'])")"
       - name: Guard refreshed signal
