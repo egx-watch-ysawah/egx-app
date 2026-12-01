@@ -1,6 +1,6 @@
 {
  "price_session": "2026-12-01",
- "generated_utc": "2026-12-01T15:35:45Z",
+ "generated_utc": "2026-12-01T16:52:40Z",
  "source": "TradingView scanner egypt/scan (single source, not cross-checked, reuse terms unverified)",
  "expected_session": "2026-12-01",
  "up_to_date": true,
@@ -193,7 +193,7 @@
    "feed_industry": "Pulp & Paper",
    "price_session": "2026-12-01",
    "price": 0.335,
-   "pb": 1.51,
+   "pb": 1.55,
    "pe": null,
    "n_pb": 3,
    "median_pb": 4.03,
@@ -220,7 +220,7 @@
    "quality_reason": null,
    "pe_secondary": false,
    "note": "The feed has no own P/E for this stock.",
-   "card_price_note": "card price 0.325 on 2026-11-30; this row is the live scan session 2026-12-01"
+   "card_price_note": "card price 0.335 on 2026-12-01; this row is the live scan session 2026-12-01"
   },
   "COMI": {
    "group": "Regional Banks",
@@ -6211,7 +6211,7 @@
    "feed_industry": "Containers/Packaging",
    "price_session": "2026-12-01",
    "price": 1.33,
-   "pb": 4.03,
+   "pb": 3.8,
    "pe": null,
    "n_pb": 3,
    "median_pb": 1.51,
@@ -6238,14 +6238,14 @@
    "quality_reason": null,
    "pe_secondary": false,
    "note": "The feed has no own P/E for this stock.",
-   "card_price_note": "card price 1.41 on 2026-11-30; this row is the live scan session 2026-12-01"
+   "card_price_note": "card price 1.33 on 2026-12-01; this row is the live scan session 2026-12-01"
   },
   "DTPP": {
    "group": "Packaging (4-name group)",
    "feed_industry": "Containers/Packaging",
    "price_session": "2026-12-01",
    "price": 59.41,
-   "pb": 4.39,
+   "pb": 4.41,
    "pe": null,
    "n_pb": 3,
    "median_pb": 1.51,
@@ -6272,7 +6272,7 @@
    "quality_reason": null,
    "pe_secondary": false,
    "note": "The feed has no own P/E for this stock.",
-   "card_price_note": "card price 59.22 on 2026-11-30; this row is the live scan session 2026-12-01"
+   "card_price_note": "card price 59.41 on 2026-12-01; this row is the live scan session 2026-12-01"
   },
   "RUBX": {
    "group": "Packaging (4-name group)",
@@ -6304,8 +6304,8 @@
    "quality_reason": "no_own_figure",
    "pe_secondary": false,
    "note": "Manual group: the card's reference pair (MEGM and MEPA), not the feed's Home Furnishings group, which holds one other name (ORWE). The pair's multiples are the card's own (scan session 2026-11-26), so the tab and the card agree; the tab does not follow their daily ratio while the card stays frozen there. The feed has no own P/E for this stock.",
-   "card_price_note": "card price 12.16 on 2026-11-26; this row is the live scan session 2026-12-01"
+   "card_price_note": "card price 13.66 on 2026-12-01; this row is the live scan session 2026-12-01"
   }
  },
- "checked_utc": "2026-12-01T15:35:45Z"
+ "checked_utc": "2026-12-01T16:52:40Z"
 }
