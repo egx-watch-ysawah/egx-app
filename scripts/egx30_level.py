@@ -30,7 +30,8 @@ def fetch():
 
 def main():
     n = now_cairo()
-    if phase(n, holidays()) != 'session':
+    ph = phase(n, holidays())
+    if ph != 'session' and not (ph == 'after' and os.environ.get('INDEX_CLOSE_PASS') == '1'):   # close-build sets INDEX_CLOSE_PASS=1: one read after 15:30 on a trading day, so the index shows the close
         print('outside the session, nothing to do'); return
     num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
     rows = fetch(); out = {}
@@ -43,7 +44,7 @@ def main():
         if not num(d[0]) or d[0] <= 0 or d[6] not in ('delayed_streaming_900', 'streaming') or stamp is None: continue
         read = int(n.timestamp())
         out[k] = {'level': round(float(d[0]), 2), 'chg': round(float(d[1]), 4) if num(d[1]) else None, 'open': d[2], 'high': d[3], 'low': d[4],
-                  'ut': read, 'mode': d[6], 'src': 'tv',
+                  'ut': read, 'scanner_update_time': int(d[7]) if len(d) > 7 and num(d[7]) and d[7] >= 1e9 else None, 'mode': d[6], 'src': 'tv',
                   'date': datetime.fromtimestamp(read, timezone.utc).astimezone(n.tzinfo).strftime('%Y-%m-%d')}
     if 'EGX30' not in out: raise SystemExit('no EGX30 row, keeping the old file')
     p = os.environ.get('EGX30_OUT', 'egx30_level.json'); old = load_json(p, {}) or {}
@@ -70,8 +71,8 @@ def main():
     try: age = (datetime.now(timezone.utc) - datetime.fromisoformat(old['fetched_at_utc'].replace('Z', '+00:00'))).total_seconds() / 60
     except Exception: pass
     lv = lambda o: {k: v.get('level') for k, v in (o or {}).items()}
-    if lv(old.get('indices')) == lv(out) and age < 12: print('unchanged'); return
-    write_json(p, {'source': 'https://scanner.tradingview.com/global/scan', 'note': 'delayed 15 minutes, single source, level only (no history)',
+    if lv(old.get('indices')) == lv(out) and age < 12 and 'times_note' in old: print('unchanged'); return
+    write_json(p, {'source': 'https://scanner.tradingview.com/global/scan', 'note': 'delayed 15 minutes, single source, level only (no history)', 'times_note': 'fetched_at_utc = the last read of the scanner; ut = our read time of the last level change (kept while the level does not move); scanner_update_time = the market tick the scanner reports, 14:30 Cairo for the close',
                    'fetched_at_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'session_date': n.strftime('%Y-%m-%d'), 'indices': out})
     print('updated: ' + ', '.join('%s %s' % (k, v['level']) for k, v in out.items()))
 

@@ -34,7 +34,7 @@ def holidays():
     return set((load_json('egx_holidays.json', {}) or {}).get('dates', []))
 
 def bars_by_code():
-    """{CODE: [[date, o, h, l, c, v], ...]} from the shipped files: idx/CODE.json and data.json (the six portfolio stocks)."""
+    """{CODE: [[date, o, h, l, c, v], ...]} from the shipped files: idx/CODE.json, store/CODE.json and data.json (the six portfolio stocks)."""
     out = {}
     for p in glob.glob('idx/*.json'):
         c = os.path.basename(p)[:-5]
@@ -43,6 +43,15 @@ def bars_by_code():
         b = (load_json(p, {}) or {}).get('bars')
         if isinstance(b, list) and b:
             out[c] = b
+    for p in glob.glob('store/*.json'):   # the store holds the same history plus the TradingView closes after Starta's last day: merged by date, the store wins on a shared date
+        c = os.path.basename(p)[:-5]
+        if not re.fullmatch(r'[A-Z0-9]+', c):
+            continue
+        b = (load_json(p, {}) or {}).get('bars')
+        if isinstance(b, list) and b:
+            m = {str(x[0]): x for x in out.get(c, [])}
+            m.update({str(x[0]): x for x in b})
+            out[c] = [m[d] for d in sorted(m)]
     for c, s in ((load_json('data.json', {}) or {}).get('stocks') or {}).items():
         if isinstance(s, dict) and isinstance(s.get('bars'), list) and s['bars']:
             out.setdefault(c, s['bars'])
