@@ -163,6 +163,7 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
       const sp = num(nP, k, Math.max(+dec, nP >= 1 ? 2 : 3), c);
       return sp.endsWith('.00') ? sp.slice(0, -3) : sp;
     }
+    if (k === 'price_date') { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(sr.date)); if (!m) throw new Error('slot ' + k); return Number(m[3]) + ' ' + ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'][Number(m[2]) - 1] + ' ' + m[1]; }
     if (k === 'x_vs') return num(nP / ref(r || ''), k, +dec, c);
     if (k === 'pct_vs') return num(100 * Math.abs(nP / ref(r || '') - 1), k, +dec, c);
     if (k === 'mcap') return num(nP * ref(r || ''), k, +dec, c);
