@@ -60,6 +60,12 @@ def main(root, date):
         e = J('egx30_level.json'); from final_close_rule import is_final as _f
         if e.get('session_date') != date or not _f(e.get('fetched_at_utc'), date): print('WARN egx30_level.json was not read after 15:30 on %s (session %s, fetched %s): the home page keeps showing a pre-close index' % (date, e.get('session_date'), e.get('fetched_at_utc')))
     except FileNotFoundError: print('WARN egx30_level.json missing')
+    try:   # 9. pilot stock: its peer multiples must be dated on the session (a warning only: the pilot skips itself when its band rule is not met)
+        from pilot_peer_reprice import PILOT as _P
+        _r = J('fairvalue/ranges.json')['rows']
+        for _c in _P:
+            if (_r.get(_c) or {}).get('mult_date') != date: print('WARN pilot %s: peer multiples are dated %s, not %s (the pilot step was skipped or failed)' % (_c, (_r.get(_c) or {}).get('mult_date'), date))
+    except Exception as _e: print('WARN pilot check could not run: %s' % _e)
     counts = {'date': date, 'official_starta': starta, 'tradingview_final': nofin, 'tradingview_not_final': nonfin, 'held': len(held), 'excluded_other': len([c for c in exc if c not in held]), 'no_bars': len([r for r in man if r['status'] == 'none']), 'total': len(man)}
     print(json.dumps(counts, ensure_ascii=False)); print('excluded:', json.dumps(exc, ensure_ascii=False)[:1500])
     if bad: print('FAIL', len(bad), bad[:12]); sys.exit(1)
