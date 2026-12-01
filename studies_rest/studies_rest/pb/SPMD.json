@@ -1,108 +1,109 @@
 {
- "code": "SPMD",
- "name_ar": "سبيد ميديكال",
- "status": "range",
- "price": 0.317,
- "basis": "peer P/B (3 hospital peers), BVPS 0.057 per FRA statement (FS 31/3/2026)",
- "review_status": "PASS v4 (market reviewer 02:44)",
- "range": {
-  "low": 0.31,
-  "base": 0.4,
-  "high": 0.5
- },
- "width_pct": 59.3,
- "width_definition": "high/low - 1",
- "price_marker": "inside",
- "above_range_flag": false,
- "above_range_pct": null,
- "no_range_reason_ar": null,
- "reference_only": null,
- "eps": null,
- "book": {
-  "bvps": 0.0565,
-  "basis": "Total equity ~94m per FRA statement (FS ended 31/3/2026), accumulated losses ~251m, over 1,663,716,715 shares (unrounded BVPS 0.0565); P/B at 0.317 = 5.6, at the peer median 5.52. Only Q2 2026 postdates the reference: H1 loss 50.4m less Q1 14.18m = 36.2m; eroded equity ~57.8m, BVPS 0.0347, range ~0.19/0.25/0.31 (38% lower; price 0.317 just above its high)",
-  "shares": 1663716715,
-  "shares_status": "capital 332,743,343 EGP, par 0.20; 600m cash increase rejected by FRA 16 Sep 2026; no pending action",
-  "attributable_status": "total equity per FRA wording, not split attributable/minority"
- },
- "multiples": {
-  "low": 5.5,
-  "base": 7.2,
-  "high": 8.8,
-  "labels": "median (5.52) to Q3 (8.79) of 3 hospital peers, P/B on latest BVPS from stockanalysis balance sheets (feed P/B null); standard percentile position 0.75 x (n-1); Q1 not used, range is median to Q3; median to Q3 is a judgment; no discount on either end"
- },
- "peers": [
-  {
-   "name": "مستشفى النزهة الدولي (مصر): مستشفيات",
-   "pb": 5.2,
-   "date": "2026-11-26",
-   "source": "computed: close 14.71 / BVPS 2.83 (stockanalysis balance sheet)"
+  "code": "SPMD",
+  "name_ar": "سبيد ميديكال",
+  "status": "range",
+  "price": 0.329,
+  "basis": "peer P/B (3 hospital peers), BVPS 0.057 per FRA statement (FS 31/3/2026)",
+  "review_status": "PASS v4 (market reviewer 02:44)",
+  "range": {
+    "low": 0.31,
+    "base": 0.4,
+    "high": 0.5
   },
-  {
-   "name": "مستشفيات كليوباترا (مصر)",
-   "pb": 5.52,
-   "date": "2026-11-26",
-   "source": "computed: close 14.40 / BVPS 2.61 (stockanalysis balance sheet)"
+  "width_pct": 59.3,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "reference_only": null,
+  "eps": null,
+  "book": {
+    "bvps": 0.0565,
+    "basis": "Total equity ~94m per FRA statement (FS ended 31/3/2026), accumulated losses ~251m, over 1,663,716,715 shares (unrounded BVPS 0.0565); P/B at 0.317 = 5.6, at the peer median 5.52. Only Q2 2026 postdates the reference: H1 loss 50.4m less Q1 14.18m = 36.2m; eroded equity ~57.8m, BVPS 0.0347, range ~0.19/0.25/0.31 (38% lower; price 0.317 just above its high)",
+    "shares": 1663716715,
+    "shares_status": "capital 332,743,343 EGP, par 0.20; 600m cash increase rejected by FRA 16 Sep 2026; no pending action",
+    "attributable_status": "total equity per FRA wording, not split attributable/minority"
   },
-  {
-   "name": "المركز الطبي الجديد بالإسكندرية (مصر)",
-   "pb": 12.07,
-   "date": "2026-11-26",
-   "source": "computed: close 36.92 / BVPS 3.06 (stockanalysis balance sheet)"
-  }
- ],
- "peer_stats": {
-  "n": 3,
-  "median": 5.52,
-  "q3": 8.79,
-  "note": "n=3 تحت الحد الأدنى المعتاد (4-6). الشركات الدوائية مستبعدة لاختلاف النشاط (تصنيع وتوزيع مش تشغيل مستشفيات)."
- },
- "headline_ar": "السعر 0.317 جوه النطاق التقريبي (0.31 إلى 0.50)، لكن النطاق مبني على دفاتر مارس 2026 قبل خسائر لاحقة.",
- "method_ar": "الطريقة: مضاعف القيمة الدفترية من 5.5 لـ 8.8 مرة (من الوسيط لحد الربع الأعلى لـ 3 مستشفيات مقيدة، وده اجتهاد مش قاعدة) على القيمة الدفترية للسهم 0.057 (بيان الرقابة المالية، قوائم 31 مارس 2026).",
- "lines_ar": [
-  "المقارنة بـ 3 مستشفيات مقيدة (النزهة 5.2 مرة، كليوباترا 5.5، المركز الطبي الجديد 12.1). السعر الحالي بيساوي تقريبًا وسيط مكرراتهم (5.6 مقابل 5.5 مرة)، وأعلى مكرر (12.1) هو اللي بيحدد سقف النطاق لوحده.",
-  "الشركة خسرانة: خسارة مجمعة 98.5 مليون في 2025 و50.4 مليون في أول 6 شهور 2026، فالمقارنة على القيمة الدفترية مش على الأرباح.",
-  "المرجع الدفتري من قوائم 31 مارس 2026 (حقوق ملكية حوالي 94 مليون حسب بيان الرقابة المالية). لو اتخصمت خسارة الربع الثاني (36.2 مليون) النطاق ينزل حوالي 38% لـ 0.19 إلى 0.31، والسعر يبقى فوقه.",
-  "حوالي 72% من أصول الشركة مرتبطة بمستشفيات سبيد اللي مش بتمارس نشاط تشغيلي، بينما شركات المقارنة شغالة وربحانة.",
-  "الرقابة المالية رفضت زيادة رأس المال بـ 600 مليون (16 سبتمبر 2026) وذكرت إن الخسائر المرحلة حوالي 251 مليون والالتزامات المتداولة حوالي 195 مليون مقابل نقدية حوالي 16.6 مليون."
- ],
- "confidence_ar": "ثقة ضعيفة جدا: 3 مستشفيات مقارنة بس، والمرجع الدفتري من مارس 2026 قبل خسائر لاحقة، و72% من الأصول غير مشغّلة، والشركة خسرانة.",
- "confidence_level": "very_weak_to_weak",
- "sources": [
-  {
-   "label": "FY2025 consolidated loss 98.5m (Al Borsa)",
-   "url": "https://www.alborsaanews.com/2026/05/19/1968733",
-   "date": "2026-05-19"
+  "multiples": {
+    "low": 5.5,
+    "base": 7.2,
+    "high": 8.8,
+    "labels": "median (5.52) to Q3 (8.79) of 3 hospital peers, P/B on latest BVPS from stockanalysis balance sheets (feed P/B null); standard percentile position 0.75 x (n-1); Q1 not used, range is median to Q3; median to Q3 is a judgment; no discount on either end"
   },
-  {
-   "label": "H1 2026 loss 50.4m (Al Borsa)",
-   "url": "https://alborsaanews.com/2026/11/17/2007030",
-   "date": "2026-11-17"
+  "peers": [
+    {
+      "name": "مستشفى النزهة الدولي (مصر): مستشفيات",
+      "pb": 5.2,
+      "date": "2026-11-26",
+      "source": "computed: close 14.71 / BVPS 2.83 (stockanalysis balance sheet)"
+    },
+    {
+      "name": "مستشفيات كليوباترا (مصر)",
+      "pb": 5.52,
+      "date": "2026-11-26",
+      "source": "computed: close 14.40 / BVPS 2.61 (stockanalysis balance sheet)"
+    },
+    {
+      "name": "المركز الطبي الجديد بالإسكندرية (مصر)",
+      "pb": 12.07,
+      "date": "2026-11-26",
+      "source": "computed: close 36.92 / BVPS 3.06 (stockanalysis balance sheet)"
+    }
+  ],
+  "peer_stats": {
+    "n": 3,
+    "median": 5.52,
+    "q3": 8.79,
+    "note": "n=3 تحت الحد الأدنى المعتاد (4-6). الشركات الدوائية مستبعدة لاختلاف النشاط (تصنيع وتوزيع مش تشغيل مستشفيات)."
   },
-  {
-   "label": "FRA statement rejecting the 600m capital increase (PDF)",
-   "url": "https://foudalens.com/disclosures/SPMD.CA/other/2026-09-16_294783_1.pdf",
-   "date": "2026-09-16"
-  },
-  {
-   "label": "Board letter: Q1 2026 FS unaudited (PDF)",
-   "url": "https://foudalens.com/disclosures/SPMD.CA/board_agm/2026-09-09_294505_1.pdf",
-   "date": "2026-09-09"
-  },
-  {
-   "label": "Peer BVPS from balance sheets (stockanalysis)",
-   "url": "https://stockanalysis.com/quote/egx/CLHO/financials/balance-sheet/",
-   "date": "2026-11-26"
-  }
- ],
- "open_caveats": [
-  "H1 2026 attributable loss not separated from minority",
-  "FY2025 auditor opinion type not verified",
-  "Book reference is 31/3/2026 FS per the FRA statement; Q2 2026 loss (36.2m) postdates it (eroded range ~0.19/0.25/0.31, ~38% lower; price 0.317 just above its high)",
-  "Peer P/B computed from stockanalysis balance sheets; feed P/B null",
-  "H1 2026 balance-sheet equity not found in press; H1 FS PDF not located on free mirrors (FoudaLens ID probe failed), so 31 Mar stays the main basis per reviewer fallback"
- ],
- "tier": 3,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+  "headline_ar": "السعر 0.329 جوه النطاق التقريبي (0.31 إلى 0.50)، لكن النطاق مبني على دفاتر مارس 2026 قبل خسائر لاحقة.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 5.5 لـ 8.8 مرة (من الوسيط لحد الربع الأعلى لـ 3 مستشفيات مقيدة، وده اجتهاد مش قاعدة) على القيمة الدفترية للسهم 0.057 (بيان الرقابة المالية، قوائم 31 مارس 2026).",
+  "lines_ar": [
+    "المقارنة بـ 3 مستشفيات مقيدة (النزهة 5.2 مرة، كليوباترا 5.5، المركز الطبي الجديد 12.1). السعر الحالي بيساوي تقريبًا وسيط مكرراتهم (5.6 مقابل 5.5 مرة)، وأعلى مكرر (12.1) هو اللي بيحدد سقف النطاق لوحده.",
+    "الشركة خسرانة: خسارة مجمعة 98.5 مليون في 2025 و50.4 مليون في أول 6 شهور 2026، فالمقارنة على القيمة الدفترية مش على الأرباح.",
+    "المرجع الدفتري من قوائم 31 مارس 2026 (حقوق ملكية حوالي 94 مليون حسب بيان الرقابة المالية). لو اتخصمت خسارة الربع الثاني (36.2 مليون) النطاق ينزل حوالي 38% لـ 0.19 إلى 0.31، والسعر يبقى فوقه.",
+    "حوالي 72% من أصول الشركة مرتبطة بمستشفيات سبيد اللي مش بتمارس نشاط تشغيلي، بينما شركات المقارنة شغالة وربحانة.",
+    "الرقابة المالية رفضت زيادة رأس المال بـ 600 مليون (16 سبتمبر 2026) وذكرت إن الخسائر المرحلة حوالي 251 مليون والالتزامات المتداولة حوالي 195 مليون مقابل نقدية حوالي 16.6 مليون."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: 3 مستشفيات مقارنة بس، والمرجع الدفتري من مارس 2026 قبل خسائر لاحقة، و72% من الأصول غير مشغّلة، والشركة خسرانة.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "FY2025 consolidated loss 98.5m (Al Borsa)",
+      "url": "https://www.alborsaanews.com/2026/05/19/1968733",
+      "date": "2026-05-19"
+    },
+    {
+      "label": "H1 2026 loss 50.4m (Al Borsa)",
+      "url": "https://alborsaanews.com/2026/11/17/2007030",
+      "date": "2026-11-17"
+    },
+    {
+      "label": "FRA statement rejecting the 600m capital increase (PDF)",
+      "url": "https://foudalens.com/disclosures/SPMD.CA/other/2026-09-16_294783_1.pdf",
+      "date": "2026-09-16"
+    },
+    {
+      "label": "Board letter: Q1 2026 FS unaudited (PDF)",
+      "url": "https://foudalens.com/disclosures/SPMD.CA/board_agm/2026-09-09_294505_1.pdf",
+      "date": "2026-09-09"
+    },
+    {
+      "label": "Peer BVPS from balance sheets (stockanalysis)",
+      "url": "https://stockanalysis.com/quote/egx/CLHO/financials/balance-sheet/",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "H1 2026 attributable loss not separated from minority",
+    "FY2025 auditor opinion type not verified",
+    "Book reference is 31/3/2026 FS per the FRA statement; Q2 2026 loss (36.2m) postdates it (eroded range ~0.19/0.25/0.31, ~38% lower; price 0.317 just above its high)",
+    "Peer P/B computed from stockanalysis balance sheets; feed P/B null",
+    "H1 2026 balance-sheet equity not found in press; H1 FS PDF not located on free mirrors (FoudaLens ID probe failed), so 31 Mar stays the main basis per reviewer fallback"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-30",
+  "below_range_pct": null
 }

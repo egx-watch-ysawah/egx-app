@@ -4,8 +4,8 @@
   "tier": 3,
   "status": "range",
   "as_of": "2026-11-26",
-  "price": 314.33,
-  "price_date": "2026-11-26",
+  "price": 329.9,
+  "price_date": "2026-11-30",
   "basis": "peer P/E on TTM EPS from filings (July-June fiscal year)",
   "review_status": "pending market review",
   "range": {
@@ -71,7 +71,7 @@
     "q3": 16.2,
     "note": "النيل للأدوية (62 مرة) اتستبعد كقيمة شاذة"
   },
-  "headline_ar": "السعر 314.33 جوه النطاق التقريبي (277.2 إلى 362.5)، قريب من الوسط.",
+  "headline_ar": "السعر 329.90 جوه النطاق التقريبي (277.2 إلى 362.5)، قريب من الوسط.",
   "method_ar": "الطريقة: مكرر الربحية من 13 إلى 17 مرة على ربح السهم 21.32 المحسوب من إفصاحات الشركة لآخر 12 شهر، ومقارنة مع 5 شركات أدوية مصرية.",
   "lines_ar": [
     "بعد الزيادة النطاق هيبقى حوالي 96.8 إلى 124.6.",
@@ -134,5 +134,6 @@
     "source": "https://www.banker.news/162683",
     "ex_date": null,
     "hide_range_from_ex_date": true
-  }
+  },
+  "below_range_pct": null
 }
