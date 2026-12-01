@@ -1,3 +1,4 @@
+import { srcAr } from '../srcname';
 import { getIndex } from '../sharedidx';
 import React, { useEffect, useState } from 'react';
 import { Link } from '../shim';
@@ -69,7 +70,7 @@ export function Signals() {
             </div> : <div className="sg-na">نتايج التجارب السابقة لسه مش موجودة للإشارة دي</div>}
             {x.bt && x.s.legacy ? <div className="sg-na" data-legacy-signal="1">إحصاء الإشارة القديمة: محسوب بالمحرك القديم على <bdi dir="ltr">{x.s.legacy.n}</bdi> جلسة{x.s.legacy.n !== x.s.legacy.pageBars ? <>، مش على آخر <bdi dir="ltr">{x.s.legacy.pageBars}</bdi> شمعة اللي بتتحسب عليها قراءة الصفحة</> : null}.</div> : null}
             {x.bt && x.bt.n < MIN_N ? <div className="sg-na">عينة صغيرة (أقل من {MIN_N} إشارة)، النتيجة مش للاعتماد</div> : null}
-            <div className="sg-f">إقفال {x.s.date} · {x.s.sourceName}</div>
+            <div className="sg-f">إقفال {x.s.date} · {srcAr(x.s.sourceName)}</div>
           </div>))}
       <p className="sg-note">باقي الأسهم (EGX 30 و70 غير الأسهم دي): الإشارات المفعّلة لسه مش موجودة هنا حاليًا، لأن بيانات الإشارة مش متضمنة في القايمة العامة.</p>
       {LDs && d && d.nLive ? <p className="sg-note">السعر والتغيّر في القايمتين دول على {d.snap && tvcS.n > 0 ? tvPhrase(tvcS, 'لقطة ' + hm(d.asof)) : <>{d.snap ? (d.tsMixed ? 'أقدم لقطة' : 'لقطة') : 'سعر'} <bdi dir="ltr">{hm(d.asof)}</bdi>{d.src === 'tv' ? ' (متأخر 15 دقيقة)' : ''}</>} ({nSnap} من {nShown} سهم)، والنسبة عن إقفال <bdi dir="ltr">{LDs}</bdi>. السهم اللي من غير {tvcS.n > 0 ? 'إقفال TradingView' : 'لقطة'} سعره وتغيّره إقفال <bdi dir="ltr">{LDs}</bdi>. القراءة (النقاط) محسوبة على إقفال <bdi dir="ltr">{LDs}</bdi>. السهم اللي من غير نسبة بياناته ناقصة أو من مصدر واحد.</p> : LDs ? <p className="sg-note">السعر والتغيّر في القايمتين دول إقفال <bdi dir="ltr">{LDs}</bdi>، والقراءة محسوبة عليه. السهم اللي من غير نسبة بياناته ناقصة أو من مصدر واحد.</p> : null}
@@ -77,7 +78,7 @@ export function Signals() {
       {err ? <div className="sg-na">مقدرتش أحمل القايمة</div> : !d ? <div className="sg-na">بحمّل...</div> : strong.length ? <><Head />{strong.map(r => <Row key={r.code} r={r} />)}</> : <div className="sg-na">مفيش</div>}
       <h3 className="sg-h">الأقل إيجابية في القراءة الفنية (مؤشر واحد إيجابي أو أقل)</h3>
       {d ? (weak.length ? <><Head />{weak.map(r => <Row key={r.code} r={r} />)}</> : <div className="sg-na">مفيش</div>) : null}
-      <p className="sg-note">النقط الخمسة: فوق متوسط 200 · فوق متوسط 50 · ماكد · RSI · الحجم. نقطة مضيئة = إيجابي. {missing ? missing + ' أسهم بدون بيانات كافية (مش معروضة).' : ''} {d ? 'القايمة بتاريخ ' + String(d.asof).slice(0, 10) + '، المصدر Starta Markets.' : ''}</p>
+      <p className="sg-note">النقط الخمسة: فوق متوسط 200 · فوق متوسط 50 · ماكد · RSI · الحجم. نقطة مضيئة = إيجابي. {missing ? missing + ' أسهم بدون بيانات كافية (مش معروضة).' : ''} {d ? 'القايمة بتاريخ ' + String(d.asof).slice(0, 10) + '، من الإقفال اليومي.' : ''}</p>
     </div>
   );
 }
