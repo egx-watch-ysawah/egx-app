@@ -1,0 +1,61 @@
+"""Re-price pb/CODE.json from fairvalue/ranges.json (price, date, marker, flags) and re-render templated text at that price."""
+import json, glob, os, sys, importlib.util
+root = os.path.abspath(sys.argv[1]); sys.path.insert(0, f'{root}/scripts')
+import card_templates as ct
+R = json.load(open(f'{root}/fairvalue/ranges.json'))['rows']
+inp = json.load(open(f'{root}/fairvalue/inputs.json'))['rows']
+T = json.load(open(f'{root}/fairvalue/card_templates.json'))['rows']
+HOLD_ONLY_FIX = ('AALR', 'AMPI', 'AFMC', 'LUTS')
+log = {'changed': [], 'marker_mismatch_vs_pb_range': [], 'text_changed': [], 'no_row': [], 'skipped_roundtrip': []}
+for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
+    d = json.load(open(f)); code = d['code']; r = R.get(code)
+    if not r or r.get('price') is None: log['no_row'].append(code); continue
+    t = T.get(code) or {}
+    d2 = dict(d); d2['range'] = ct.aligned_range(root, inp, code, d)
+    p = r['price']; c = ct.ctx_of(d2, inp.get(code), p)
+    old = (d['price'], d['price_marker'], d['price_date'])
+    mk = r['marker'] or (ct.marker(c) if d['range'] else None)   # AFMC: ranges.json has no range, pb card keeps its study range
+    if d['range'] and ct.marker(c) != mk: log['marker_mismatch_vs_pb_range'].append([code, ct.marker(c), mk])
+    v = ct.values(c)
+    d['price'] = p; d['price_date'] = r['price_date']; d['price_marker'] = mk
+    d['above_range_flag'] = mk == 'above'
+    d['above_range_pct'] = round(v['above_pct'], 1) if mk == 'above' and 'above_pct' in v else None
+    d['below_range_pct'] = -round(v['below_pct'], 1) if mk == 'below' and 'below_pct' in v else None
+    if mk != 'below' and d.get('below_range_flag'): d['below_range_flag'] = None
+    if mk == 'below' and 'below_range_flag' in d and d['below_range_flag'] is not None: d['below_range_flag'] = True
+    if t.get('fields') and t.get('templated'):
+        c_old = ct.ctx_of(d2, inp.get(code))
+        for k, tv in t['fields'].items():
+            if k not in d: continue
+            if isinstance(d[k], list):
+                kept = (t.get('index_map') or {}).get(k)
+                if kept is None or len(kept) != len(tv): continue
+                m = dict(zip(kept, tv)); out = []
+                for i, orig in enumerate(d[k]):
+                    s_ = m.get(i)
+                    if s_ is None: out.append(orig); continue
+                    if ct.render_field(s_, c_old, k) != orig: log['skipped_roundtrip'].append([code, k, i])  # reworded template: pb shows what the app shows
+                    n = ct.render_field(s_, c, k)
+                    if n: out.append(n)
+                if out != d[k]: log['text_changed'].append([code, k]); d[k] = out
+            elif isinstance(tv, str):
+                if ct.render_field(tv, c_old, k) != d[k]: log['skipped_roundtrip'].append([code, k])
+                n = ct.render_field(tv, c, k)
+                if n != d[k]: log['text_changed'].append([code, k]); d[k] = n
+    if code in HOLD_ONLY_FIX:   # hold_only cards carry no template: headline numbers recomputed by formula, price-multiple clauses removed
+        import re
+        h = d['headline_ar']; po = re.search(r'السعر ([\d.]+)', h).group(1); dec = len(po.split('.')[1]) if '.' in po else 0
+        h = re.sub(r'السعر [\d.]+', 'السعر ' + format(p, '.%df' % dec).rstrip('0').rstrip('.') if dec == 0 else 'السعر ' + format(p, '.%df' % dec), h, count=1)
+        h = re.sub(r'بحوالي [\d.]+%', 'بحوالي %.1f%%' % v['above_pct'], h, count=1)
+        if h != d['headline_ar']: log['text_changed'].append([code, 'headline_ar']); d['headline_ar'] = h
+        new = []
+        for x in d.get('lines_ar', []):
+            y = re.sub(r'،\s*والسعر بيساوي حوالي [\d.]+ مرة (الأرباح|القيمة الدفترية)(، وده رقم مرتفع جدا لمطحن)?', '', x)
+            if re.match(r'^السعر يساوي حوالي [\d.]+ مرة القيمة الدفترية', y): y = ''
+            if y != x: log['text_changed'].append([code, 'lines_ar'])
+            if y: new.append(y)
+        d['lines_ar'] = new
+    if old != (d['price'], d['price_marker'], d['price_date']) or [x for x in log['text_changed'] if x[0] == code]:
+        log['changed'].append(code)
+    open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+print({k: len(v) for k, v in log.items()}); json.dump(log, open('/tmp/pb_reprice_log.json', 'w'), ensure_ascii=False, indent=1)

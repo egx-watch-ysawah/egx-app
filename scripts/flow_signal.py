@@ -130,12 +130,17 @@ for sym in SYMS:
             'lastFire': str(df.index[kept[-1]].date()) if kept else None,
             'sessionsSinceLastFire': int(n - 1 - kept[-1]) if kept else None,
             'date': str(df.index[-1].date())}
+        if os.environ.get('FLOW_TV_FROM') and str(df.index[-1].date()) >= os.environ['FLOW_TV_FROM']:
+            doc['stocks'][sym]['lastBarSource'] = 'TradingView'; doc['stocks'][sym]['volumeFinal'] = False   # last bar(s) are stored TradingView closes, volume not final
         sess = doc['stocks'][sym]['date']
         doc['session'] = max(doc['session'], sess) if doc['session'] else sess
     except Exception as e:
         doc['errors'][sym] = str(e)
     if not hist_dir:
         time.sleep(0.3)  # be gentle with the free endpoint
+
+if os.environ.get('FLOW_TV_FROM'):
+    doc['source'] += ' + stored TradingView closes from ' + os.environ['FLOW_TV_FROM'] + ' (volume not final)'
 
 def clean(o):
     if isinstance(o, dict): return {k: clean(v) for k, v in o.items()}

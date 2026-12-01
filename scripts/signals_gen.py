@@ -309,6 +309,10 @@ def main():
         _r['outcome'] = 'checked at each close for up to 20 sessions after the fire, on the CLOSE only: worked = a close at or above +5% from the fire close before a close at or below -5% (for rsi30: -5% before +5%); failed = the other side first, or no close at either level in 20 sessions; pending = window still open. Wording fixed on 2026-11-29 (close-based, unrounded fire close); no entry had been resolved before that date.'
     else: print('rules.outcome kept: some entries were already resolved under the old text')
     ledger.setdefault('rules', {})['guards'] = 'بيتخطى السهم لليوم لو: الشمعة مش صالحة، أو حركة فوق 12% بتتخطى لليوم، أو أقل من 62 جلسة رسمية. الدفتر بيتقدم لجلسة بس لما 90% على الأقل من الأسهم اللي كان ليها شمعة في الجلسة اللي قبلها ليها شمعة فيها.'
+    if held and chain and tv_rows:
+        # the count in `held` is the official (Starta) bars of that session: only the portfolio stocks have one. The chained TradingView bars cover the others, say so.
+        held = dict(held, official_codes_with_bar=held['codes_with_bar'], tradingview_codes_with_bar=len(tv_rows), tradingview_chain=list(chain), waits_for='the official bar of %s for the other stocks' % held['date'],
+                    label_ar='الإقفال الرسمي لـ%s وصل لـ %d أسهم بس. باقي الأسهم (%d) بتتحسب على إقفال TradingView لحد ما الإقفال الرسمي يوصل' % (ar_date(held['date']), held['codes_with_bar'], len(tv_rows)))
     if held: ledger['held_back'] = held
     else: ledger.pop('held_back', None)
     if partial_info: ledger['partial_sessions'] = (ledger.get('partial_sessions') or []) + [x for x in partial_info if x['date'] not in {y['date'] for y in (ledger.get('partial_sessions') or [])}]
@@ -341,7 +345,7 @@ def main():
     fl = load_json('flow_signal.json', {}) or {}
     flow_last = str(fl.get('session') or fl.get('asof') or '') or None
     flow_fresh = bool(flow_last and flow_last >= (miss[-1] if miss else as_of))   # flow data must reach the newest session we show, the preliminary one included
-    flow = {'status': 'fresh' if flow_fresh else 'paused', 'last_data_date': flow_last, 'source': 'Starta (institutional flow rules)',
+    flow = {'status': 'fresh' if flow_fresh else 'paused', 'last_data_date': flow_last, 'source': ('Starta history + stored TradingView closes (volume not final), institutional flow rules' if 'TradingView' in str((load_json('flow_signal.json', {}) or {}).get('source')) else 'Starta (institutional flow rules)'),
             'label_ar': None if flow_fresh else ('إشارات السيولة موقوفة: آخر بيانات %s. بتتحدث لما بيانات البورصة الرسمية توصل.' % ar_date(flow_last)) if flow_last else 'إشارات السيولة موقوفة: آخر بيانات السيولة مش معروفة. بتتحدث لما بيانات البورصة الرسمية توصل.'}
     sdate = tv_date if tv_rows else as_of
     build = {'built_at_cairo': built, 'as_of_close': as_of, 'signals_date': sdate, 'basis': 'tv_close' if tv_rows else 'official', 'official_missing': miss, 'flow': flow}
