@@ -1,4 +1,5 @@
 import { srcAr } from '../srcname';
+import { noFireLine } from '../sigwords';
 import { getIndex } from '../sharedidx';
 import React, { useEffect, useState } from 'react';
 import { Link } from '../shim';
@@ -57,8 +58,8 @@ export function Signals() {
       <PrelimBlock />
       <IntradayBlock />
       <p className="sg-note">باقي الصفحة: وصف للي حصل لحد الإقفال، مش توصية. الأرقام من نفس بيانات صفحات الأسهم.</p>
-      <h3 className="sg-h">إشارات اليوم</h3>
-      {fired.length === 0 ? <div className="sg-na">مفيش إشارة اتفعلت النهاردة في أسهم محددة · {(DATA as any).stocks.HRHO?.date}</div> :
+      <h3 className="sg-h">إشارات آخر إقفال</h3>
+      {fired.length === 0 ? <div className="sg-na">{noFireLine(String((DATA as any).stocks.HRHO?.date || ''))}</div> :
         fired.map(x => (
           <div key={x.k + x.f} className="sg-c">
             <Link to={to(x.k)} className="sg-n"><b>{x.s.name}</b><small dir="ltr">{x.k}</small></Link>
