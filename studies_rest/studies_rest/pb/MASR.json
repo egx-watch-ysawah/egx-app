@@ -6,27 +6,27 @@
   "basis": "P/B x interpolated peer quartiles (n=11, 11-name statements-matched developers panel)",
   "review_status": "PASS (market reviewer 08:01)",
   "range": {
-    "low": 10.1,
-    "base": 10.51,
-    "high": 11.95
+    "low": 10.7,
+    "base": 11.7,
+    "high": 12.8
   },
-  "width_pct": 18.3,
+  "width_pct": 19.6,
   "width_definition": "high/low - 1",
   "price_marker": "below",
   "above_range_flag": false,
   "above_range_pct": null,
-  "below_range_pct": -33.7,
+  "below_range_pct": -37.4,
   "no_range_reason_ar": null,
   "reference_only": null,
-  "headline_ar": "السعر 6.70 تحت النطاق التقريبي (10.10 لـ 11.95) بحوالي 33.7%.",
-  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.6050 لـ 1.9000 مرة (الربع الأول لحد الربع التالت لـ لوحة 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم) على القيمة الدفترية للسهم 6.2916.",
+  "headline_ar": "السعر 6.70 تحت النطاق التقريبي (10.70 لـ 12.80) بحوالي 37.4%.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.7000 لـ 2.0350 مرة (الربع الأول لحد الربع التالت لـ لوحة 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم) على القيمة الدفترية للسهم 6.2916.",
   "lines_ar": [
     "القيمة الدفترية للسهم 6.29 = (حقوق الملكية 13,368.5 مليون ناقص 176.9 مليون حقوق أقلية) على 2,096.7 مليون سهم، من قوائم 9 شهور 2026.",
-    "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.42، EMFD 0.88، PHDC 1.60، AMER 1.61، TMGH 1.63، ELSH 1.67، OCDI 1.78، ORHD 1.87، EHDR 1.93، OBRI 2.37، HELI 2.41.",
+    "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.44، EMFD 0.93، PHDC 1.62، TMGH 1.78، ELSH 1.80، AMER 1.86، OCDI 1.92، ORHD 2.00، EHDR 2.07، OBRI 2.37، HELI 2.54.",
     "في 8 شركات تانية في بيانات السوق من غير دفتر مؤرخ (ZMID وCOPR وTANM وUNIT وCCRS وNHPS وMAAL وUTOP)، مذكورين للسياق بس ومش داخلين في الحساب. PRDC وDAPH مستبعدين لتعارض أرقامهم، وROTO مستبعدة بالحكم، وGPIM وMENA وEALR مضاعفاتهم مشوهة، وATLC نشاطها تأجير تمويلي.",
     "السعر 6.70 يعني 1.07 مرة الدفترية."
   ],
-  "confidence_ar": "ثقة ضعيفة: 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم، والمضاعفات منتشرة من 0.42 لـ 2.41 مرة.",
+  "confidence_ar": "ثقة ضعيفة: 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم، والمضاعفات منتشرة من 0.44 لـ 2.54 مرة.",
   "confidence_level": "weak",
   "sources": [
     {
@@ -40,9 +40,9 @@
       "date": "2026-11-29"
     },
     {
-      "label": "أسعار ومضاعفات (TradingView scan، 26 نوفمبر 2026)",
+      "label": "أسعار ومضاعفات (TradingView scan، 1 ديسمبر 2026)",
       "url": "https://scanner.tradingview.com/egypt/scan",
-      "date": "2026-11-26"
+      "date": "2026-12-01"
     }
   ],
   "open_caveats": [
@@ -51,96 +51,96 @@
     "quartile convention: strict interpolation at p x (n-1) for n=11 (q3 1.90), same convention as all other cards"
   ],
   "tier": 2,
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-01",
   "price_date": "2026-12-01",
   "eps": null,
   "multiples": {
-    "low": 1.605,
-    "base": 1.67,
-    "high": 1.9,
-    "min": 0.42,
-    "max": 2.41,
+    "low": 1.7,
+    "base": 1.86,
+    "high": 2.035,
+    "min": 0.44,
+    "max": 2.54,
     "labels": "interpolated quartiles of the 11-name statements-matched developers panel (self excluded where applicable)"
   },
   "peers": [
     {
       "code": "ELKA",
       "name_ar": null,
-      "pb": 0.42,
-      "price": 1.4,
-      "date": "2026-11-26",
+      "pb": 0.44,
+      "price": 1.48,
+      "date": "2026-12-01",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "EMFD",
       "name_ar": null,
-      "pb": 0.88,
-      "price": 12.25,
-      "date": "2026-11-26",
+      "pb": 0.93,
+      "price": 13,
+      "date": "2026-12-01",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "PHDC",
       "name_ar": null,
-      "pb": 1.6,
-      "price": 11.34,
-      "date": "2026-11-26",
+      "pb": 1.62,
+      "price": 11.47,
+      "date": "2026-12-01",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "AMER",
       "name_ar": null,
-      "pb": 1.61,
-      "price": 3.45,
-      "date": "2026-11-26",
+      "pb": 1.86,
+      "price": 3.99,
+      "date": "2026-12-01",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "TMGH",
       "name_ar": "مجموعة طلعت مصطفى القابضة",
-      "pb": 1.63,
-      "price": 79.24,
-      "date": "2026-11-26",
+      "pb": 1.78,
+      "price": 87,
+      "date": "2026-12-01",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "ELSH",
       "name_ar": null,
-      "pb": 1.67,
-      "price": 10.37,
-      "date": "2026-11-26",
+      "pb": 1.8,
+      "price": 11.2,
+      "date": "2026-12-01",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "OCDI",
       "name_ar": null,
-      "pb": 1.78,
-      "price": 23.6,
-      "date": "2026-11-26",
+      "pb": 1.92,
+      "price": 25.5,
+      "date": "2026-12-01",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "ORHD",
       "name_ar": "أوراسكوم للتنمية مصر",
-      "pb": 1.87,
-      "price": 10.45,
-      "date": "2026-11-26",
+      "pb": 2.0,
+      "price": 11.18,
+      "date": "2026-12-01",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "EHDR",
       "name_ar": null,
-      "pb": 1.93,
-      "price": 2.01,
-      "date": "2026-11-26",
+      "pb": 2.07,
+      "price": 2.15,
+      "date": "2026-12-01",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
@@ -156,9 +156,9 @@
     {
       "code": "HELI",
       "name_ar": null,
-      "pb": 2.41,
-      "price": 6.3,
-      "date": "2026-11-26",
+      "pb": 2.54,
+      "price": 6.64,
+      "date": "2026-12-01",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
@@ -237,9 +237,9 @@
   ],
   "peer_stats": {
     "n": 11,
-    "q1": 1.605,
-    "median": 1.67,
-    "q3": 1.9,
-    "quartile_method": "strict interpolation at p x (n-1), n=11: q1 1.605, median 1.67, q3 1.90"
+    "q1": 1.7,
+    "median": 1.86,
+    "q3": 2.035,
+    "quartile_method": "strict interpolation at p x (n-1), n=11: q1 1.7, median 1.86, q3 2.035"
   }
 }
