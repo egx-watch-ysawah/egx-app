@@ -1,3 +1,5 @@
+import {guarded} from '../valuationGuard';
+import {ClosedValuation} from './ClosedValuation';
 import React, { useEffect, useState } from 'react';
 import { useStatus, arD } from './StockStatus';
 
@@ -91,7 +93,7 @@ export function RangeCard() {
 }
 
 // One line on a stock page: where the range was set, the price then, and the price now (last confirmed close).
-export function RangeLine({ code }: { code: string; now?: number; nowDate?: string }) {
+function LegacyRangeLine({ code }: { code: string; now?: number; nowDate?: string }) {
   const f = useLedger(); const stx = useStatus(code);
   if (!f || !Array.isArray(f.entries)) return null;
   const es = f.entries.filter(e => e && e.code === code).sort((a, b) => (a.published_at < b.published_at ? 1 : -1));
@@ -108,3 +110,5 @@ export function RangeLine({ code }: { code: string; now?: number; nowDate?: stri
     <p style={{ margin: 0 }}>النطاق اتحط في {dmy(e.published_at)} على إقفال {dmy(e.price_date)} (من <bdi dir="ltr">{fx(e.range.q1)}</bdi> لـ <bdi dir="ltr">{fx(e.range.q3)}</bdi>). سعر إقفال النطاق (TradingView) <bdi dir="ltr">{fx(e.price_at_publish)}</bdi>،{pz ? pz + '. ' : ' '}{e.status === 'open' ? 'هنقيّمه بعد 20 جلسة.' : ''}</p>
     <p style={{ margin: '2px 0 0', fontSize: 12, color: '#a5aab2' }}>سعر النطاق من <a href={'https://www.tradingview.com/symbols/EGX-' + code + '/'} target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(e.price_date)}.</p></div>;
 }
+
+export function RangeLine(props:any){return guarded(props.code)?null:<LegacyRangeLine {...props}/>;}
