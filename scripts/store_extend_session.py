@@ -4,8 +4,10 @@ segment is TradingView. OFFLINE except it reads two files already in the repo/wo
 TradingView-only codes, an extra fetch file (--fetch FILE: {"rows": {CODE: [{date,open,high,low,close,volume}...]}}).
 Per code, no bar is added (and the code is listed with the reason) when: it is on the hold list, no row for DATE, the bar is invalid, the close moves
 more than 12 percent against the previous close, or the overlapping stored dates (last 3) disagree with the fetch by more than 0.5 percent.
-Bars: [date, o, h, l, c, v], volume not final. Refreshes store/manifest.json and writes store/session_extend_report.json."""
-import argparse, json, os
+Bars: [date, o, h, l, c, v]; the segment is final (volume_final true) when the fetch time is after 15:30 Cairo of DATE (final_close_rule.py), else not final. Refreshes store/manifest.json and writes store/session_extend_report.json."""
+import argparse, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from final_close_rule import is_final
 HELD = {'ARCC': 'old_close_hold', 'CIEB': 'old_close_hold', 'ISPH': 'old_close_hold', 'OBRI': 'old_close_hold', 'TAQA': 'old_close_hold', 'ASCM': 'close_unconfirmed', 'SWDY': 'close_unconfirmed', 'AMIA': 'close_unconfirmed'}
 TV = 'TradingView'; KEEP = 420; MAXMOVE = 0.12; OVL = 0.005
 dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
@@ -37,7 +39,7 @@ def main(root, date, fetch):
         mv = b[4] / last[4] - 1
         if abs(mv) > MAXMOVE: excl[c] = 'move %+.1f%% vs previous close %s (not reconciled)' % (mv * 100, last[4]); continue
         bars = (f['bars'] + [b])[-KEEP:]
-        seg = f['segments'][-1]; seg['to'] = date; seg['as_of'] = date; seg['bars'] = seg['bars'] + 1; seg['via'] = seg['via'] + ' + ' + src[c]; seg['fetched_at'] = built; seg['volume_final'] = False
+        seg = f['segments'][-1]; seg['to'] = date; seg['as_of'] = date; seg['bars'] = seg['bars'] + 1; seg['via'] = seg['via'] + ' + ' + src[c]; seg['fetched_at'] = built; seg['volume_final'] = is_final(built, date)   # TradingView close taken after 15:30 Cairo is final (standing rule)
         if len(f['segments']) == 1: seg['from'] = bars[0][0]; seg['bars'] = len(bars)
         else: f['segments'][0]['from'] = bars[0][0]; f['segments'][0]['bars'] = len([x for x in bars if x[0] <= f['segments'][0]['to']]); seg['bars'] = len([x for x in bars if x[0] > f['segments'][0]['to']])
         f.update(bars=bars, as_of=date, fetched_at=built, bars_count=len(bars))

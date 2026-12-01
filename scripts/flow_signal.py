@@ -88,6 +88,13 @@ def kept_signals(df):
             kept.append(i); last = i
     return kept
 
+def _tv_final(sym):
+    # the store's last TradingView segment decides (volume_final true after the 15:30 Cairo rule); unreadable or missing = not final
+    try:
+        sg = json.load(open('store/%s.json' % sym, encoding='utf8')).get('segments') or []
+        return bool(sg) and sg[-1].get('source') == 'TradingView' and sg[-1].get('volume_final') is True
+    except Exception: return False
+
 cached = {}
 hist_dir = os.environ.get('FLOW_HIST_DIR')
 if hist_dir:
@@ -131,7 +138,7 @@ for sym in SYMS:
             'sessionsSinceLastFire': int(n - 1 - kept[-1]) if kept else None,
             'date': str(df.index[-1].date())}
         if os.environ.get('FLOW_TV_FROM') and str(df.index[-1].date()) >= os.environ['FLOW_TV_FROM']:
-            doc['stocks'][sym]['lastBarSource'] = 'TradingView'; doc['stocks'][sym]['volumeFinal'] = False   # last bar(s) are stored TradingView closes, volume not final
+            doc['stocks'][sym]['lastBarSource'] = 'TradingView'; doc['stocks'][sym]['volumeFinal'] = _tv_final(sym)   # last bar(s) are stored TradingView closes; final when the store segment says so (fetched after 15:30 Cairo)
         sess = doc['stocks'][sym]['date']
         doc['session'] = max(doc['session'], sess) if doc['session'] else sess
     except Exception as e:
@@ -140,7 +147,7 @@ for sym in SYMS:
         time.sleep(0.3)  # be gentle with the free endpoint
 
 if os.environ.get('FLOW_TV_FROM'):
-    doc['source'] += ' + stored TradingView closes from ' + os.environ['FLOW_TV_FROM'] + ' (volume not final)'
+    doc['source'] += ' + stored TradingView closes from ' + os.environ['FLOW_TV_FROM'] + ' (volume final when fetched after the 15:30 Cairo close)'
 
 def clean(o):
     if isinstance(o, dict): return {k: clean(v) for k, v in o.items()}

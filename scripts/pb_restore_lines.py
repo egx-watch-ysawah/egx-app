@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""pb_restore_lines.py: after pb_reprice.py, put back lines_ar sentences that the template re-render dropped from the 9 cards whose pb text had been reworded
+"""pb_restore_lines.py: after pb_reprice.py, put back lines_ar sentences that the template re-render dropped from the 10 cards (the nine plus VLMRA) whose pb text had been reworded
 after the template was made (ACGC ALUM AMER EDFM ISMA MPCO SCFM UEGC UNIP). A line comes back only if it does not mention the price ("السعر"); sentences with a price figure stay out.
 Usage: python3 scripts/pb_restore_lines.py <main_pb_dir> <new_pb_dir>   (order and position of the restored lines follow the main file)"""
 import json, sys, os
 src, dst = sys.argv[1], sys.argv[2]; out = []
-NINE = ('ACGC', 'ALUM', 'AMER', 'EDFM', 'ISMA', 'MPCO', 'SCFM', 'UEGC', 'UNIP')
+NINE = ('ACGC', 'ALUM', 'AMER', 'EDFM', 'ISMA', 'MPCO', 'SCFM', 'UEGC', 'UNIP', 'VLMRA')
 for f in sorted(os.listdir(dst)):
     if not f.endswith('.json'): continue
     if f[:-5] not in NINE: continue

@@ -5,9 +5,11 @@ labelled source segment in store/CODE.json, then refresh store/manifest.json. OF
 For each store file whose last segment is Starta Markets: take the consecutive sessions after its last bar that have a stored TradingView row.
 A code is left unchanged (and listed with the reason) if: it is on the deliberate hold list, the next session has no row, a bar is invalid,
 the close moves more than 12 percent against the previous close (a bonus issue or a split would show up here), or a later session has no row after a gap.
-Bars are copied unchanged from tv_close_hist.json: [date, open, high, low, close, volume]. The TradingView volume is not final.
+Bars are copied unchanged from tv_close_hist.json: [date, open, high, low, close, volume]. The segment is final (volume_final true) when it was fetched after 15:30 Cairo of its last session (final_close_rule.py), else not final.
 Writes store/tv_extend_report.json with the extended and the excluded codes."""
-import argparse, json, os
+import argparse, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from final_close_rule import is_final
 HELD = {'ARCC': 'old_close_hold', 'CIEB': 'old_close_hold', 'ISPH': 'old_close_hold', 'OBRI': 'old_close_hold', 'TAQA': 'old_close_hold', 'ASCM': 'close_unconfirmed', 'SWDY': 'close_unconfirmed', 'AMIA': 'close_unconfirmed'}
 STARTA, TV = 'Starta Markets', 'TradingView'
 TV_NOTES = ['dividends_not_adjusted', 'splits_unverified']
@@ -43,7 +45,7 @@ def main(root):
         bars = (f['bars'] + add)[-KEEP:]
         built = max(days[b[0]]['built'] for b in add)
         notes = list(TV_NOTES)
-        f['segments'].append({'source': TV, 'from': add[0][0], 'to': add[-1][0], 'bars': len(add), 'as_of': add[-1][0], 'via': 'tv_close_hist.json', 'fetched_at': built, 'volume_final': False, 'notes': notes})
+        f['segments'].append({'source': TV, 'from': add[0][0], 'to': add[-1][0], 'bars': len(add), 'as_of': add[-1][0], 'via': 'tv_close_hist.json', 'fetched_at': built, 'volume_final': is_final(built, add[-1][0]), 'notes': notes})
         f['segments'][0]['bars'] = len([b for b in bars if b[0] <= last[0]]); f['segments'][0]['from'] = bars[0][0]
         f.update(bars=bars, as_of=add[-1][0], fetched_at=built, source=STARTA + ' + ' + TV, notes=notes, bars_count=len(bars))
         open(os.path.join(root, 'store/%s.json' % c), 'w', encoding='utf8').write(dump(f))
