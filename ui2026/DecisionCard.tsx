@@ -1,4 +1,7 @@
+import {guarded} from '../valuationGuard';
+import {ClosedValuation} from './ClosedValuation';
 import React, { useEffect, useState } from 'react';
+import { applyTemplatePb } from '../multiples';
 import { useStatus, useCur } from './StockStatus';
 import { useLiveQ } from './LivePrice';
 import { isLiveCode } from '../livepx';
@@ -18,13 +21,15 @@ const ld: Record<string, Promise<any>> = {};
 // pb files: a failed or slow fetch is retried (3 tries, 12 s each) and never cached as "no file"; only a real 404 means the stock has no card.
 const FAILED = 'fail';
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
-const pload = (c: string): Promise<any> => ld['pb/' + c] || (ld['pb/' + c] = (async () => {
+const ploadRaw = (c: string): Promise<any> => ld['pb/' + c] || (ld['pb/' + c] = (async () => {
   for (let i = 0; i < 3; i++) {
     try { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 12000); const r = await fetch('studies_rest/studies_rest/pb/' + c + '.json', { cache: 'no-store', signal: ac.signal }); clearTimeout(t); if (r.ok) return await r.json(); if (r.status === 404) return null; } catch { /* retry */ }
     await sleep(1200 * (i + 1));
   }
   delete ld['pb/' + c]; return FAILED;
 })());
+// the study file is cached, the store-driven part (flagged withholding, template redraw) is applied on every read so a row that returns to normal clears it
+const pload = (c: string): Promise<any> => ploadRaw(c).then(j => (j && j !== FAILED && typeof j === 'object' ? applyTemplatePb(c, j) : j));
 const load = (f: string) => ld[f] || (ld[f] = fetch('studies_rest/studies_rest/' + f, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
 
 const CSS = `
@@ -69,7 +74,7 @@ const NOR = (st: string, ms: string) => (st === 'non_egp' ? 'النطاق بال
 // numbers with a percent sign stay left-to-right inside Arabic text
 const T = (t: any) => String(t == null ? '' : t).split(/(\d[\d.,]*%)/).map((x, i) => (i % 2 ? <bdi key={i} dir="ltr">{x}</bdi> : x));
 // the six individually studied stocks (file carries its own Arabic lines); the card only lays them out
-function Final6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, src }: { d: any; price: number | null; pdt: string; prev?: number; style: any; head: any; foot: any; stl?: string; stlTr?: boolean; nt?: boolean; src?: string }) {
+function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, src }: { d: any; price: number | null; pdt: string; prev?: number; style: any; head: any; foot: any; stl?: string; stlTr?: boolean; nt?: boolean; src?: string }) {
   const cw = useCur(String(d.code || '')).word || 'جنيه';
   const lq = useLiveQ(isLiveCode(String(d.code || '')) ? String(d.code) : ''); const liveOn = !!lq && !lq.stale && !lq.over; // live block above: this card speaks of the close, so 'السعر' never carries two numbers
   const rg = d.range && typeof d.range.low === 'number' && typeof d.range.high === 'number' ? d.range : null;
@@ -83,7 +88,9 @@ function Final6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, src }:
   const exHide = !!pb && typeof pb.ex_date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(pb.ex_date) && pb.hide_range_from_ex_date !== false && today >= pb.ex_date;
   const same = price != null && typeof d.price === 'number' && Math.abs(price - d.price) < 0.005;
   const dropPct = pb && price != null && typeof prev === 'number' && prev > 0 && price <= prev * 0.6 ? Math.round((1 - price / prev) * 100) : null;
-  const hid = dropPct != null || exHide;
+  const holdFl = d.hold_flagged === true; // store marks the close as under review (flagged): the card is withheld until the close is confirmed
+  const holdNo = d.hold_no_headline === true || holdFl; // more than 100% over the range and no market-vs-peers headline possible: no range text, no bar
+  const hid = dropPct != null || exHide || holdNo;
   const show = !!rg && !hid;
   const pos = show && price != null ? (price > rg.high ? 'فوق' : price < rg.low ? 'تحت' : 'جوه') : '';
   // band-edge / flat cards: the card's own headline and band_edge_ar speak; the page never computes its own above/below box for them
@@ -96,7 +103,7 @@ function Final6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, src }:
   const lo = show ? Math.min(rg.low, pm != null ? pm : rg.low) * 0.94 : 0, hi = show ? Math.max(rg.high, pm != null ? pm : rg.high) * 1.04 : 1;
   const X = (v: number) => (hi > lo ? ((v - lo) / (hi - lo)) * 100 : 50);
   const tag = String(d.confidence_ar || '').split(':')[0] || 'ثقة منخفضة';
-  const head1 = exHide ? 'النطاق القديم اتشال من تاريخ استحقاق ' + (rights && pb === rights ? 'زيادة رأس المال' : corp && pb === corp ? 'تغيير عدد الأسهم' : 'الأسهم المجانية') + '، بنحدّث الأرقام.' : dropPct != null ? 'السعر نزل حوالي ' + dropPct + '% في جلسة واحدة، فبنخفي النطاق القديم لحد ما نحدّث الأرقام.'
+  const head1 = holdFl ? 'إقفال سهم ' + String(d.name_ar || d.code || '') + ' محتاج تأكيد قبل ما نعرض نطاقه، فالنطاق مش معروض دلوقتي.' : holdNo ? 'السعر بعيد عن النطاق المحسوب بأكتر من 100%، فالنطاق مش بنعرضه لسهم ' + String(d.name_ar || d.code || '') + '، ومفيش مقارنة بالشركات المشابهة نقدر نعرضها.' : exHide ? 'النطاق القديم اتشال من تاريخ استحقاق ' + (rights && pb === rights ? 'زيادة رأس المال' : corp && pb === corp ? 'تغيير عدد الأسهم' : 'الأسهم المجانية') + '، بنحدّث الأرقام.' : dropPct != null ? 'السعر نزل حوالي ' + dropPct + '% في جلسة واحدة، فبنخفي النطاق القديم لحد ما نحدّث الأرقام.'
     : stl ? (stlTr ? 'آخر تداول كان يوم ' + dateAr(stl) : 'آخر إقفال عندنا كان ' + dateAr(stl).split(' ').slice(1).join(' ')) + ' فمش بنقارن.'
     : same || price == null || cardSays ? String(d.headline_ar || '')
     : !rg ? 'مفيش نطاق لسهم ' + String(d.name_ar || '') + '.'
@@ -113,9 +120,9 @@ function Final6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, src }:
   const rs = d.second_line && d.second_line.range ? d.second_line : null;
   const pending = pb ? <div className="dc-v" data-tag={rights && pb === rights ? 'pending_rights_issue' : corp && pb === corp ? 'pending_corporate_action' : 'pending_bonus_shares'}>{T(pb.pre_bonus_line_ar)}{rights && pb === rights || corp && pb === corp ? null : <span>أسهم مجانية معلنة وتاريخها لسه ماتأكدش.</span>}</div> : null;
   return <section className="dc" aria-label="ملخص القرار">{style}{head}
-    <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg ? 'نطاق تقريبي' : 'مفيش نطاق'}</span><span className="dc-pbt w">{tag}</span></div>
-    <p className="dc-ft" style={{ marginTop: 8 }}>{T(d.method_ar)}</p>{show && mlab && mlab.show_high_label === true && mlab.low_label ? <p className="dc-ft">الحد الأدنى: {T(mlab.low_label)}</p> : null}{show && mlab && mlab.show_high_label === true && mlab.high_label ? <p className="dc-ft">الحد الأعلى: {T(mlab.high_label)}</p> : null}
-    {price != null && pdt ? <div className="dc-px"><N v={price} /><small>{cw}{nt ? '، آخر إقفال عندنا ' + dateAr(pdt).split(' ').slice(1).join(' ') + (src ? ' حسب ' + src : '') + '، وتاريخ آخر تداول مش معروف' : '، إقفال ' + dateAr(pdt)}</small></div> : null}
+    <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg && !holdNo ? 'نطاق تقريبي' : 'مفيش نطاق'}</span><span className="dc-pbt w">{tag}</span></div>
+    {holdNo ? null : <p className="dc-ft" style={{ marginTop: 8 }}>{T(d.method_ar)}</p>}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.low_label ? <p className="dc-ft">الحد الأدنى: {T(mlab.low_label)}</p> : null}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.high_label ? <p className="dc-ft">الحد الأعلى: {T(mlab.high_label)}</p> : null}
+    {price != null && pdt ? <div className="dc-px"><N v={price} /><small>{cw}{nt ? '، آخر إقفال عندنا ' + dateAr(pdt).split(' ').slice(1).join(' ') + (src ? ' حسب ' + src : '') + '، وتاريخ آخر تداول مش معروف' : '، إقفال ' + dateAr(pdt)}{holdFl ? ' (قيد التأكيد)' : ''}</small></div> : null}
     {show ? <div className="dc-rg">نطاق تقريبي: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b> {cw}.</div> : null}
     {show && rg.low !== rg.high ? <><div className="dc-bar" role="img" aria-label="السعر مقابل النطاق">
       <div className="dc-ov" style={{ left: X(rg.low) + '%', width: Math.max(1, X(rg.high) - X(rg.low)) + '%' }} />
@@ -124,17 +131,17 @@ function Final6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, src }:
     <div className="dc-ax" style={{ position: 'relative', height: 20, display: 'block' }}>{X(rg.high) - X(rg.low) < 24 ? <span style={{ position: 'absolute', left: Math.min(90, Math.max(10, (X(rg.low) + X(rg.high)) / 2)) + '%', transform: 'translateX(-50%)' }}>{f2(rg.low)} إلى {f2(rg.high)}</span> : <><span style={{ position: 'absolute', left: Math.min(94, Math.max(6, X(rg.low))) + '%', transform: 'translateX(-50%)' }}>{f2(rg.low)}</span><span style={{ position: 'absolute', left: Math.min(94, Math.max(6, X(rg.high))) + '%', transform: 'translateX(-50%)' }}>{f2(rg.high)}</span></>}</div></> : null}
     {head1 != null ? <div className="dc-v">{T(liveOn ? String(head1).replace(/^السعر /, 'الإقفال ') : head1)}</div> : <div className="dc-v">{liveOn ? 'الإقفال' : 'السعر'} {pos} النطاق التقريبي ({f2(rg.low)} إلى {f2(rg.high)}).<span>ده وصف للأرقام الحالية، مش حكم.</span></div>}
     {cardSays && edgeTxt ? <div className="dc-v" data-tag="band_edge">{T(edgeTxt)}</div> : null}
-    {!same && price != null && typeof d.price === 'number' ? <p className="dc-ft">الأرقام والسطور تحت محسوبة على سعر {f2(d.price)} يوم {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}{pdt ? <>، والسعر المعروض فوق <bdi dir="ltr">{f2(price)}</bdi> بتاريخ {dateAr(pdt).split(' ').slice(1).join(' ')}</> : null}.</p> : null}
+    {!holdNo && !same && price != null && typeof d.price === 'number' ? <p className="dc-ft">الأرقام والسطور تحت محسوبة على سعر {f2(d.price)} يوم {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}{pdt ? <>، والسعر المعروض فوق <bdi dir="ltr">{f2(price)}</bdi> بتاريخ {dateAr(pdt).split(' ').slice(1).join(' ')}</> : null}.</p> : null}
     {show ? pending : null}
     {pdLine ? <div className="dc-v" data-tag="cash_dividend_in_price">{T(pdLine)}<span>{liveOn ? 'الإقفال' : 'السعر'} ده قبل التوزيع.</span></div> : null}
     {ofr ? <div className="dc-v" data-tag="offer_band_reference">{T(ofr.line_ar)}</div> : null}
     {!hid && rs ? <div className="dc-v">{T(rs.label_ar)}: من <N v={rs.range.low} /> لـ <N v={rs.range.high} /> جنيه.</div> : null}
-    <ol>
+    {holdNo ? null : <ol>
       {lines.filter((t: string) => !(rs && t === rs.line_ar)).map((t: string, i: number) => <li key={'l' + i}>{T((liveOn ? t.replace(/^السعر /, 'الإقفال ') : t) + (stl && t.indexOf('مرة') >= 0 && d.price != null && new RegExp('(^|[^0-9.])' + String(d.price).replace(/\./g, '\\.') + '(?![0-9])').test(t) ? ' (سعر ' + dateAr(price != null && Math.abs(price - d.price) < 0.005 ? stl : String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ') + ')' : ''))}</li>)}
       <li>{T(d.confidence_ar)}</li>
-    </ol>
-    {Array.isArray(d.peers) && d.peers.length > 0 && <details className="dc-det"><summary>الشركات المقارنة ({d.peers.length})</summary><ul>{d.peers.filter((p: any) => p && p.name && typeof p.pe === 'number').map((p: any, i: number) => <li key={i}>{p.name}: مكرر الربحية <N v={p.pe} /> مرة{(() => { const dd = p.date ? dateAr(String(p.date)).split(' ').slice(1).join(' ') : ''; return dd ? ' (' + dd + ')' : ''; })()}{p.used_in_range === false ? '، مستبعدة من النطاق' : ''}{p.weak_comparable === true ? '، مقارنة ضعيفة' : ''}</li>)}</ul></details>}
-    {price != null && stl && !show ? null : price != null && stl ? <p className="dc-ft">النطاق محسوب على أرقام {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}، والسعر اللي فوق من {dateAr(stl).split(' ').slice(1).join(' ')}.</p> : price != null ? <p className="dc-ft">أرقام الإقفال بتاريخ {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}.</p> : <p className="dc-ft">لسه مفيش سعر تداول للسهم ده، فمفيش علامة سعر على النطاق ولا نسبة.</p>}
+    </ol>}
+    {!holdNo && Array.isArray(d.peers) && d.peers.length > 0 && <details className="dc-det"><summary>الشركات المقارنة ({d.peers.length})</summary><ul>{d.peers.filter((p: any) => p && p.name && typeof p.pe === 'number').map((p: any, i: number) => <li key={i}>{p.name}: مكرر الربحية <N v={p.pe} /> مرة{(() => { const dd = p.date ? dateAr(String(p.date)).split(' ').slice(1).join(' ') : ''; return dd ? ' (' + dd + ')' : ''; })()}{p.used_in_range === false ? '، مستبعدة من النطاق' : ''}{p.weak_comparable === true ? '، مقارنة ضعيفة' : ''}</li>)}</ul></details>}
+    {holdNo || (price != null && stl && !show) ? null : price != null && stl ? <p className="dc-ft">النطاق محسوب على أرقام {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}، والسعر اللي فوق من {dateAr(stl).split(' ').slice(1).join(' ')}.</p> : price != null ? <p className="dc-ft">أرقام الإقفال بتاريخ {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}.</p> : <p className="dc-ft">لسه مفيش سعر تداول للسهم ده، فمفيش علامة سعر على النطاق ولا نسبة.</p>}
     {foot}
   </section>;
 }
@@ -260,5 +267,7 @@ const B4 = ["AALR", "ACAMD", "ACAP", "ACFR", "ACGC", "ADCI", "ADPC", "ADRI", "AF
 const B5 = ["COMI", "MASR", "BONY", "HRHO", "UNIP", "PHAR", "ORHD", "HALN", "HBCO", "HDST", "IBCT", "ICID", "ICLE", "IFAP", "INEG", "INFI", "IRON", "KNGC", "KORA", "KRDI", "KWIN", "KZPC", "LUTS", "MAAL", "MBEG", "MEGM", "MENA", "MFSC", "MHOT", "MICH", "MILS", "MIPH", "MISR", "MITR", "MLIC", "MMAT", "MMHC", "MOIL", "MOIN", "MOSC", "NAHO", "NAPR", "NARE", "NBCC", "NDRL", "NEDA", "NFCI", "NHPS", "NINH", "NMIN", "OCAP", "OCPH", "ODIN", "OLFI", "PHGC", "PHTV", "PMSC", "POCO", "PRMH", "QNBE", "RACC", "RAKT", "RKAZ", "ROTO", "RREI", "RTVC", "RUBX", "SAIB", "SAUD", "SCFM", "SCTS", "SEIG", "SEIGA", "SIEG", "SINA", "SMFR", "SNFC", "SPHT", "SPIN", "SPMD", "SUGR", "TALM", "TANM", "TOUR", "TRTO", "TWSA", "TYCN", "UBEE", "UEFM", "UNIT", "UPMS", "UTOP", "VERT", "WCDF", "WKOL", "YAYT"];
 export const CARD_ON = new Set<string>([...B2, ...B3, ...B4, ...B5]);
 export function DecisionCard({ code, close, date, prev }: { code: string; close?: number; date?: string; prev?: number }) {
-  return <PBCard code={code} close={close} date={date} prev={prev} />;
+  return guarded(code)?<ClosedValuation code={code}/>:<PBCard code={code} close={close} date={date} prev={prev} />;
 }
+
+export function Final6(props:any){return guarded(props.d?.code)?<ClosedValuation code={props.d.code}/>:<LegacyFinal6 {...props}/>;}
