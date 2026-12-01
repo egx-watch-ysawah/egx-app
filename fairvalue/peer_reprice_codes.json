@@ -1,11 +1,15 @@
 {
  "codes": [
+  "ACGC",
   "ACTF",
   "AIDC",
   "AMII",
   "ARAB",
+  "ATQA",
   "AXPH",
+  "BIGP",
   "BONY",
+  "CEFM",
   "COSG",
   "EASB",
   "EBSC",
@@ -14,6 +18,8 @@
   "ELKA",
   "ELSH",
   "EOSB",
+  "FNAR",
+  "GMCI",
   "IDRE",
   "ISPH",
   "LCSW",
@@ -21,16 +27,19 @@
   "MENA",
   "NCCW",
   "OCPH",
+  "ODIN",
+  "PHGC",
   "PRDC",
   "RREI",
   "SCEM",
   "SEIG",
   "SNFC",
   "TANM",
+  "UEFM",
   "UNIT",
   "ZMID"
  ],
- "batch": 3,
+ "batch": 4,
  "guard_exempt": [
   "ACTF",
   "AIDC",
@@ -61,5 +70,8 @@
   "TANM",
   "UNIT",
   "ZMID"
- ]
+ ],
+ "sentence_base_old": {
+  "UEFM": 32.0367
+ }
 }
