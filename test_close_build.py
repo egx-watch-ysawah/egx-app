@@ -184,4 +184,16 @@ t('PP20 AXPH: the range limit is printed with the same digits in headline and li
 _co = json.load(open('studies_rest/studies_rest/pb/COSG.json')); _cr = json.load(open('fairvalue/ranges.json'))['rows']['COSG']
 t('PP21 COSG: the price-to-book figure in the card is price / book value (not a stale literal)', ('يعني حوالي %.2f على القيمة الدفترية' % (_co['price'] / 0.7026)) in ' '.join(_co['lines_ar']), [l for l in _co['lines_ar'] if 'على القيمة الدفترية' in l])
 t('PP22 CEFM and UEFM (sensitivity sentences not recomputed yet) are not enabled', 'CEFM' not in _CODES and 'UEFM' not in _CODES)
+# batch 2: peers without a ticker or store prices keep their printed multiple; no helper key is written into a card
+_nocode = [c for c in _CODES if any(not p.get('code') for p in json.load(open('studies_rest/studies_rest/pb/%s.json' % c))['peers'])]
+t('PP17 name-only cards are enabled, and no card gained a helper key on a peer', len(_nocode) >= 1 and all(not any('_attached' in p for p in json.load(open('studies_rest/studies_rest/pb/%s.json' % c))['peers']) for c in _CODES), _nocode)
+_nm = json.load(open('fairvalue/peer_name_map.json'))['names']
+t('PP18 name map: every mapped code has a store file and a basis', all(os.path.exists('store/%s.json' % v['code']) and v.get('basis') for v in _nm.values()), [k for k, v in _nm.items() if not os.path.exists('store/%s.json' % v['code'])][:5])
+def _frz(r):
+    j = json.load(open(r + '/store/index.json')); j['rows']['TMGH']['close'] = 100.0; json.dump(j, open(r + '/store/index.json', 'w'), separators=(',', ':'))
+r6 = _pilot_tree(_frz); _pilot(r6)
+_ac = json.load(open(r6 + '/studies_rest/studies_rest/pb/ACTF.json')); _ac0 = json.load(open('studies_rest/studies_rest/pb/ACTF.json'))
+_nn = [p for p in _ac['peers'] if not p.get('code')]; _nn0 = [p for p in _ac0['peers'] if not p.get('code')]
+t('PP19 a peer with no ticker keeps its printed multiple and date', [(p['name'], p.get('pb'), p.get('date')) for p in _nn] == [(p['name'], p.get('pb'), p.get('date')) for p in _nn0])
+t('PP23 AIDC, EEII, EGCH (sensitivity numbers not recomputed yet) are not enabled', not ({'AIDC', 'EEII', 'EGCH'} & set(_CODES)))
 print('FAILED %d' % bad if bad else 'ALL PASS'); sys.exit(1 if bad else 0)
