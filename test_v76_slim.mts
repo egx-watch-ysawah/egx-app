@@ -21,8 +21,8 @@ t('V4 ABUK range and confidence come from the file', S.slimOf(a, 'ABUK')!.range!
 const src = (f: string) => fs.readFileSync(f, 'utf8');
 const dc = src('ui2026/DecisionCard.tsx'), rc = src('ui2026/RangeCard.tsx');
 const pbFetch = dc.slice(dc.indexOf("const ploadRaw"), dc.indexOf("const pload ="));
-t('V6 pb fetch: 4 s abort, no no-store, quick retry', /ac\.abort\(\), 4000\)/.test(pbFetch) && !pbFetch.includes('12000') && !pbFetch.includes('no-store') && pbFetch.includes('sleep(300 * (i + 1))'), pbFetch.slice(0, 80));
-t('V7 slim fetch uses default caching with a 4 s abort', S.SLIM_ABORT_MS === 4000 && !src('rangesSlim.ts').includes('no-store'));
+t('V6 pb fetch: 8 s abort, no no-store, quick retry', /ac\.abort\(\), 8000\)/.test(pbFetch) && !pbFetch.includes('12000') && !pbFetch.includes('no-store') && pbFetch.includes('sleep(300 * (i + 1))'), pbFetch.slice(0, 80));
+t('V7 slim fetch uses default caching with a 8 s abort', S.SLIM_ABORT_MS === 8000 && !src('rangesSlim.ts').includes('no-store'));
 t('V8 the comparison-tab range line shows the file confidence text', rc.includes('{confTxt ? <p data-range-conf="1"') && rc.includes('slimOf(slim, code)') && rc.includes('conf.confidence_ar'));
 // failure is not cached: 3 failed tries give null, the next call fetches again and gets the file (fresh module copy)
 { const F: any = await import('./rangesSlim.ts?fail'); mode = 'throwall'; calls = 0; const r1 = await F.loadSlim(); const c1 = calls; mode = 'ok'; const r2 = await F.loadSlim();

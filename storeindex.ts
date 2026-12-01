@@ -14,8 +14,13 @@ export function overlayStoreIndex(old: any, si: any): any {
   });
   return n ? { ...old, rows, storeIndexAsOf: si.as_of_max, storeRows: n } : old;
 }
-export async function loadStoreIndex(): Promise<any | null> {
-  if (!STORE_FIRST) return null;
+let siP: Promise<any | null> | null = null; // callers that overlap in time share one fetch; nothing is kept after it settles (live data stays no-store)
+export function loadStoreIndex(): Promise<any | null> {
+  if (!STORE_FIRST) return Promise.resolve(null);
+  if (siP) return siP;
+  const p = loadStoreIndex0(); siP = p; const clr = () => { if (siP === p) siP = null; }; p.then(clr, clr); return p;
+}
+async function loadStoreIndex0(): Promise<any | null> {
   try { const r = await fetch('store/index.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }); if (!r.ok) return null; const j = await r.json(); return j && (j.schema === 1 || j.schema === 2 || j.schema === 3) && j.rows && typeof j.rows === 'object' ? j : null; } catch (e) { return null; }
 }
 

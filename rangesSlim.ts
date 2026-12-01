@@ -3,7 +3,7 @@
 export type SlimRow = { code: string; status?: string; range?: { low: number; base: number; high: number } | null; confidence_ar?: string; confidence_level?: string; tier?: number; as_of?: string; price_date?: string; price?: number | null };
 let P: Promise<Record<string, SlimRow> | null> | null = null;
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
-export const SLIM_ABORT_MS = 4000;
+export const SLIM_ABORT_MS = 8000;
 export const loadSlim = (): Promise<Record<string, SlimRow> | null> => P || (P = (async () => {
   for (let i = 0; i < 3; i++) {
     try {
