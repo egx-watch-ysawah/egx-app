@@ -79,7 +79,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: |
           S="${{ steps.gate.outputs.session }}"
-          python3 scripts/pilot_peer_reprice.py "$PWD" > /tmp/pilot_peer.json   # PILOT, one stock (MASR): peer multiples from the new close, before ranges and cards are re-rendered
+          python3 scripts/pilot_peer_reprice.py "$PWD" > /tmp/pilot_peer.json   # peer multiples from the new close for every enabled stock (fairvalue/peer_reprice_codes.json), before ranges and cards are re-rendered
           rm -rf /tmp/pb_main && cp -r studies_rest/studies_rest/pb /tmp/pb_main
           python3 scripts/ranges_reprice.py --root .
           python3 scripts/pb_reprice.py "$PWD"
