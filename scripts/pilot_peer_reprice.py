@@ -99,6 +99,9 @@ def plan(root, code, ctx):
     rule = None
     for nm, tri in rules(vals).items():
         if all(abs(tri[i] - mu[k]) <= 0.51 * 10 ** -max(2, dec(mu[k])) for i, k in enumerate((mk['low'], mk['base'], mk['high']))): rule = nm; break
+    if not rule and app and all(p.get('code') and not str(p['code']).startswith('~') for p in app):   # a 3-4 decimal band built from unrounded peer multiples: peers are printed at 2 decimals, so each may be off by 0.005
+        for nm, tri in rules(vals).items():
+            if all(abs(tri[i] - mu[k]) <= 0.0051 for i, k in enumerate((mk['low'], mk['base'], mk['high']))): rule = nm; break
     if not rule: raise No('printed band does not reproduce from the applied peers (quartile or lowest/median/highest)')
     _d = 2 if max(dec(mu[k]) for k in mk.values()) <= 2 else 4; old_dec = {k: _d for k in mk.values()}
     base = None; dp = rR.get('dp', 2)
@@ -108,6 +111,8 @@ def plan(root, code, ctx):
     for m in re.finditer(r'للسهم (\d+\.\d+)', pb.get('method_ar') or ''): cands.append(float(m.group(1)))
     for cb in [c for c in cands if c]:
         if all(abs(rnd(cb * mu[mk[w]], 2 if dp < 3 else dp) - pb['range'][w]) < 0.0051 for w in ('low', 'high')): base = cb; break
+    if base is None and isinstance(iR, dict) and isinstance(iR.get('base'), (int, float)) and iR['base'] > 0 and iR.get('method') == key:   # range was built from unrounded peer multiples: accept the inputs base when every range edge is within 0.15% of base x printed band
+        if all(abs(iR['base'] * mu[mk[w]] - pb['range'][w]) <= max(0.0051, 0.0015 * pb['range'][w]) for w in ('low', 'base', 'high')): base = iR['base']
     if base is None: raise No('card range is not base x printed band')
     pdp = max(2, max(dec(v) for v in vals)); pdp = min(pdp, 3)
     facs = bv['rows'].setdefault(code, {}); newfac = {}; frozen = set()
@@ -220,6 +225,30 @@ def mapper(P):
             for (tok, i, g), nvv in zip(toks, _new(good[0])):
                 d_ = len(tok.split('.')[1]) if '.' in tok else 0
                 nv = '%.*f' % (d_, nvv); edits.append((m.start(g), m.end(g), nv)); pspans.append((m.start(g), m.end(g))); rep.append((field, tok, nv, 'leave-one-out ' + xc))
+
+        # "السعر تحت|فوق النطاق بحوالي X%" and "عند Y مرة الدفترية" written in caveat text: both are derived from the card price, so they follow the new range and base (computed, not matched to an old value).
+        _px = P['price']
+        if isinstance(_px, (int, float)):
+            for m in list(re.finditer(r'السعر (تحت|فوق) النطاق بحوالي (\d+(?:\.\d+)?)%', src)):
+                _e = nr['low'] if m.group(1) == 'تحت' else nr['high']
+                _v = (1 - _px / _e) * 100 if m.group(1) == 'تحت' else (_px / _e - 1) * 100
+                if _v <= 0: raise No('"%s النطاق" is written but the price is not on that side of the new range' % m.group(1))
+                _nv = hup(_v, 1); edits.append((m.start(2), m.end(2), _nv)); pspans.append((m.start(2), m.end(2))); rep.append((field, m.group(2), _nv, 'price vs range edge'))
+            if key == 'pb':
+                for m in list(re.finditer(r'عند (\d+(?:\.\d+)?) مرة الدفترية', src)):
+                    _nv = hup(_px / P['base'], 2); edits.append((m.start(1), m.end(1), _nv)); pspans.append((m.start(1), m.end(1))); rep.append((field, m.group(1), _nv, 'price / base'))
+        # peer worked example "(CODE) M مرة ... (P على B)": P is the peer's close and B its book value / EPS; P follows the new close of that peer (B stays).
+        _npd = {n_[0]: n_ for n_ in P['newp']}
+        for m in list(re.finditer(r'\(([A-Z][A-Z0-9]{2,5})\)\s*(\d+\.\d+) مرة[^()]*\((\d+(?:\.\d+)?) على (\d+(?:\.\d+)?)\)', src)):
+            xc = m.group(1)
+            if xc not in oldp: continue
+            pv, bv_ = float(m.group(3)), float(m.group(4))
+            if abs(pv / bv_ - oldp[xc][0]) > 0.5 * 10 ** -len(m.group(2).split('.')[1]) + 0.002 * oldp[xc][0]: raise No('worked example (%s على %s) of %s does not reproduce the old multiple %s' % (m.group(3), m.group(4), xc, m.group(2)))
+            npr = _npd[xc][3]
+            if not isinstance(npr, (int, float)): continue
+            if abs(npr / bv_ - _npd[xc][1]) > 0.6 * 10 ** -len(m.group(2).split('.')[1]) + 0.002 * _npd[xc][1]: raise No('worked example of %s: the new price %s over %s does not give the new multiple %s' % (xc, npr, m.group(4), _npd[xc][1]))
+            _dp = len(m.group(3).split('.')[1]) if '.' in m.group(3) else 0
+            nv = '%.*f' % (_dp, npr); edits.append((m.start(3), m.end(3), nv)); pspans.append((m.start(3), m.end(3))); rep.append((field, m.group(3), nv, 'peer price ' + xc))
 
         for m in re.finditer(r'(?<![A-Za-z])([A-Z][A-Z0-9]{2,5})\)?\s*:?\s*(\d+\.\d+)(?![\d])', src):
             c, v = m.group(1), m.group(2); dv = len(v.split('.')[1])
