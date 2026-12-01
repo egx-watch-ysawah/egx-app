@@ -5,37 +5,37 @@
   "status": "range",
   "basis": "مكرر القيمة الدفترية من 1.6075 لـ 2.04 على القيمة الدفترية 6.78 جنيه للسهم",
   "range": {
-    "low": 10.9,
-    "base": 11.7,
-    "high": 13.83
+    "low": 11.8,
+    "base": 12.82,
+    "high": 14.54
   },
-  "width_pct": 26.9,
+  "width_pct": 23.2,
   "width_definition": "high/low - 1",
   "price_marker": "below",
   "above_range_flag": false,
   "above_range_pct": null,
   "below_range_flag": true,
-  "below_range_pct": -37.7,
-  "headline_ar": "السعر 6.79 تحت النطاق التقريبي (10.9 إلى 13.83) بحوالي 37.7%.",
+  "below_range_pct": -42.5,
+  "headline_ar": "السعر 6.79 تحت النطاق التقريبي (11.8 إلى 14.54) بحوالي 42.5%.",
   "multiples": {
-    "low": 1.6075,
-    "base": 1.725,
-    "high": 2.04,
-    "labels": "مكرر القيمة الدفترية من 1.6075 (الربع الأول) لـ 2.04 (الربع الأعلى) في 12 شركة، والوسيط 1.725 هو الرقم الأوسط في النطاق"
+    "low": 1.74,
+    "base": 1.89,
+    "high": 2.145,
+    "labels": "مكرر القيمة الدفترية من 1.7400 (الربع الأول) لـ 2.15 (الربع الأعلى) في 12 شركة، والوسيط 1.890 هو الرقم الأوسط في النطاق"
   },
   "peers": [
     {
       "code": "DAPH",
       "name": "Development & Engineering Consultants",
-      "value": 3.38,
-      "date": "2026-11-26",
+      "value": 3.81,
+      "date": "2026-12-01",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "HELI",
       "name": "Heliopolis Housing",
-      "value": 2.41,
-      "date": "2026-11-26",
+      "value": 2.54,
+      "date": "2026-12-01",
       "source": "feed (TradingView scan)"
     },
     {
@@ -48,64 +48,64 @@
     {
       "code": "EHDR",
       "name": "Egyptians Housing Development & Reconstruction",
-      "value": 1.93,
-      "date": "2026-11-26",
+      "value": 2.07,
+      "date": "2026-12-01",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "ORHD",
       "name": "Orascom Development Egypt (S.A.E)",
-      "value": 1.87,
-      "date": "2026-11-26",
+      "value": 2.0,
+      "date": "2026-12-01",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "OCDI",
       "name": "Six of October Development & Investment (SODIC)",
-      "value": 1.78,
-      "date": "2026-11-26",
+      "value": 1.92,
+      "date": "2026-12-01",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "ELSH",
       "name": "El-Shams Housing & Development SA",
-      "value": 1.67,
-      "date": "2026-11-26",
+      "value": 1.8,
+      "date": "2026-12-01",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "TMGH",
       "name": "مجموعة طلعت مصطفى القابضة",
-      "value": 1.63,
-      "date": "2026-11-26",
+      "value": 1.78,
+      "date": "2026-12-01",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "AMER",
       "name": "Amer Group Holding",
-      "value": 1.61,
-      "date": "2026-11-26",
+      "value": 1.86,
+      "date": "2026-12-01",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "PHDC",
       "name": "Palm Hills Development Co.",
-      "value": 1.6,
-      "date": "2026-11-26",
+      "value": 1.62,
+      "date": "2026-12-01",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "EMFD",
       "name": "Emaar Misr for Development SAE",
-      "value": 0.88,
-      "date": "2026-11-26",
+      "value": 0.93,
+      "date": "2026-12-01",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "ELKA",
       "name": "El Kahera Housing",
-      "value": 0.42,
-      "date": "2026-11-26",
+      "value": 0.44,
+      "date": "2026-12-01",
       "source": "feed (TradingView scan)"
     }
   ],
@@ -113,11 +113,11 @@
     "n": 12,
     "mode": "q1_q3",
     "quartiles": "interpolated (linear, position p x (n-1)); even-n median is the average of the two middle values",
-    "q1": 1.6075,
-    "median": 1.725,
-    "q3": 2.04
+    "q1": 1.74,
+    "median": 1.89,
+    "q3": 2.145
   },
-  "method_ar": "الطريقة: مكرر القيمة الدفترية من 1.6075 (الربع الأول) لـ 2.04 (الربع الأعلى) في 12 شركة، والوسيط 1.725 هو الرقم الأوسط في النطاق على القيمة الدفترية للسهم 6.78 جنيه. الشركات العقارية بتتقارن بالقيمة الدفترية لأن أصولها أراضي ومخزون.",
+  "method_ar": "الطريقة: مكرر القيمة الدفترية من 1.7400 (الربع الأول) لـ 2.15 (الربع الأعلى) في 12 شركة، والوسيط 1.890 هو الرقم الأوسط في النطاق على القيمة الدفترية للسهم 6.78 جنيه. الشركات العقارية بتتقارن بالقيمة الدفترية لأن أصولها أراضي ومخزون.",
   "confidence_ar": "ثقة ضعيفة: المقارنة بـ 12 شركة تطوير عقاري، والشركة عائدها على الدفاتر 7.9% في 9 شهور (10.5% لو اتسنى على سنة) أقل من العائد اللي السوق بيطلبه.",
   "confidence_level": "weak",
   "bvps": 6.7805,
@@ -126,7 +126,7 @@
     "حقوق الملكية 6,901 مليون جنيه على 1,017.7 مليون سهم = 6.78 جنيه للسهم (قوائم 30 سبتمبر 2026، حسابنا).",
     "الربح 9 شهور 2026: 544 مليون مقابل 301 مليون، وربح السهم 544 على 1,017.7 = 0.535 جنيه.",
     "العائد على الدفاتر 7.9% في 9 شهور (10.5% لو اتسنى على سنة).",
-    "السعر 6.79 يعني حوالي 1.00 مرة الدفترية (حقيقة، مش تقدير)، والمقارنة بـ 12 شركة تطوير عقاري (نفس مجموعة كروت المطورين): من 1.6075 مرة (الربع الأول) لـ 2.04 مرة (الربع الأعلى)، والوسيط 1.725 مرة.",
+    "السعر 6.79 يعني حوالي 1.00 مرة الدفترية (حقيقة، مش تقدير)، والمقارنة بـ 12 شركة تطوير عقاري (نفس مجموعة كروت المطورين): من 1.7400 مرة (الربع الأول) لـ 2.15 مرة (الربع الأعلى)، والوسيط 1.890 مرة.",
     "المجموعة دي هي الـ 13 مطور اللي عندهم قوائم 30 سبتمبر 2026 من غير الشركة نفسها؛ شيلنا منها أتليك للتأجير التمويلي لأنها شركة تأجير مش مطور، وسوديك وOCDI نفس الشركة فبنعدها مرة واحدة، والشركات اللي عندها أرقام من بيانات السوق بس مش داخلة."
   ],
   "sources": [
@@ -136,9 +136,9 @@
       "date": "2026-11-25"
     },
     {
-      "label": "سعر الإقفال 26 نوفمبر 2026 (مصدر واحد متأخر)",
+      "label": "سعر الإقفال 1 ديسمبر 2026 (مصدر واحد متأخر)",
       "url": "https://scanner.tradingview.com/egypt/scan",
-      "date": "2026-11-26"
+      "date": "2026-12-01"
     }
   ],
   "open_caveats": [
@@ -148,6 +148,6 @@
   ],
   "tier": 3,
   "review_status": "PASS (market reviewer 03:17)",
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-01",
   "price_date": "2026-12-01"
 }
