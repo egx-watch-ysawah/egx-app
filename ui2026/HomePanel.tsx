@@ -166,7 +166,7 @@ export function HomePanel() {
       <span className="hp-v" dir="ltr">{Math.round(r.val / 1e6).toLocaleString('en-US')}</span></Link>)}
     <p className="chp-x">{xHome.value}</p>
     <p className="hp-na">القطاعات: لسه مش موجود، مفيش تقسيم قطاعي رسمي من البورصة هنا. أسهم محددة بس عليها تصنيف مزود البيانات في صفحة تحليلها.</p>
-    <p className="hp-note">الأسهم المحسوبة: <bdi dir="ltr">{tot}</bdi> سهم من <bdi dir="ltr">EGX 30</bdi> و<bdi dir="ltr">EGX 70</bdi>{tot > rows.length ? <>. الأقوى والأقل أداءً والأعلى تداول بيستبعدوا <bdi dir="ltr">{tot - rows.length}</bdi> أسهم بياناتها ناقصة أو مش مظبوطة.</> : '.'} {liveMode ? (snapMode ? 'أسعار ' + tvP('لقطة ' + dmH(ixL.asof) + ' الساعة ' + hmH(ixL.asof)) + '، والتغيّر من إقفال ' + baseD + (tvAllH ? '.' : '، من TradingView.') : 'أسعار النهارده متأخرة 15 دقيقة، من TradingView.') : 'الإقفال من Starta Markets.'} مش توصية.</p>
+    <p className="hp-note">الأسهم المحسوبة: <bdi dir="ltr">{tot}</bdi> سهم من <bdi dir="ltr">EGX 30</bdi> و<bdi dir="ltr">EGX 70</bdi>{tot > rows.length ? <>. الأقوى والأقل أداءً والأعلى تداول بيستبعدوا <bdi dir="ltr">{tot - rows.length}</bdi> أسهم بياناتها ناقصة أو مش مظبوطة.</> : '.'} {liveMode ? (snapMode ? 'أسعار ' + tvP('لقطة ' + dmH(ixL.asof) + ' الساعة ' + hmH(ixL.asof)) + '، والتغيّر من إقفال ' + baseD + (tvAllH ? '.' : '، من TradingView.') : 'أسعار النهارده متأخرة 15 دقيقة، من TradingView.') : 'الإقفال اليومي.'} مش توصية.</p>
     </>}
     <UniSub u={U} />
   </section>;
