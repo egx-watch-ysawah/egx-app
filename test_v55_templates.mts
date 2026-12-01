@@ -23,9 +23,30 @@ console.log(JSON.stringify(cnt));
 t('T1 no template left unfilled and no bad template', prob.length === 0, prob);
 t('T2 old price not left in any rendered text', stale.length === 0, stale);
 t('T5 every hold_no_headline card object carries hold_no_headline=true', Object.values(detail).filter((r: any) => r.status === 'hold_no_headline').every((r: any) => r.card.hold_no_headline === true));
-(globalThis as any).window = {}; { const ga = await M.applyTemplatePb('HRHO', { price: 1 }); t('T6 allowlist: a code outside UTOP is returned untouched', ga && ga.price === 1); }
+// v69 gate: templates apply to every code with a templated row (rollout after the HRHO pilot). Node has no HTTP, so fetch reads the repo files.
+const FILES: Record<string, string> = { 'fairvalue/card_templates.json': 'fairvalue/card_templates.json', 'fairvalue/ui_inputs.json': 'fairvalue/ui_inputs.json', 'store/index.json': process.env.STORE_INDEX || 'store/index.json' };
+(globalThis as any).fetch = async (u: any) => { const k = String(u).split('?')[0]; const f = FILES[k]; if (!f) return { ok: false, status: 404, json: async () => null }; const txt = fs.readFileSync(f, 'utf8'); return { ok: true, status: 200, json: async () => JSON.parse(txt) }; };
+(globalThis as any).window = {};
+{
+  const hr = JSON.parse(fs.readFileSync(dir + 'HRHO.json', 'utf8')); const g1 = await M.applyTemplatePb('HRHO', hr);
+  const txt1 = [g1.headline_ar, g1.method_ar, g1.confidence_ar, ...(g1.lines_ar || [])].filter((x: any) => typeof x === 'string').join(' | ');
+  t('T6a gate: a templated code renders through applyTemplatePb at the store close', g1.price === si.rows.HRHO.close && !/\{\w+:\d/.test(txt1) && txt1.length > 0, { price: g1.price, close: si.rows.HRHO.close });
+  const G = (await import('./valuationGuard.ts')).guarded;
+  const flat = codes.find((c: string) => !(tp.rows[c] && tp.rows[c].templated) && !G(c) && si.rows[c] && fs.existsSync(dir + c + '.json'));
+  const dFlat = flat ? JSON.parse(fs.readFileSync(dir + flat + '.json', 'utf8')) : { price: 1 };
+  const g2 = flat ? await M.applyTemplatePb(flat, dFlat) : { price: 1 };
+  t('T6b gate: a code without a templated row is returned untouched', !flat || (g2.price === dFlat.price && g2.headline_ar === dFlat.headline_ar), flat);
+  const flg = Object.keys(si.rows).find((c: string) => si.rows[c] && si.rows[c].status === 'flagged' && fs.existsSync(dir + c + '.json'));
+  const dF = flg ? JSON.parse(fs.readFileSync(dir + flg + '.json', 'utf8')) : null;
+  const g3 = flg ? await M.applyTemplatePb(flg, dF) : null;
+  t('T6c gate: a flagged store row still withholds the card', !flg || g3.hold_flagged === true, flg);
+  (globalThis as any).window.__egxMultOff = true; const g4 = await M.applyTemplatePb('HRHO', hr); (globalThis as any).window.__egxMultOff = false;
+  t('T6d gate: the off switch returns the card untouched', g4.price === hr.price && g4.headline_ar === hr.headline_ar);
+  const g5 = await M.applyTemplatePb('ZZZZ', { price: 7, headline_ar: 'x' });
+  t('T6e gate: an unknown code with no store row and no template is untouched', g5.price === 7 && g5.headline_ar === 'x');
+}
 const eg = (c: string) => String(detail[c].card.headline_ar);
-t('T7 edge: HRHO 27% below the floor and CIRA 9.6% over the cap no longer read "عند"; plain تحت/فوق line printed', ['HRHO', 'CIRA', 'ALUM'].every(c => !eg(c).includes('عند ') && /(تحت|فوق) النطاق/.test(eg(c))), ['HRHO', 'CIRA', 'ALUM'].map(eg));
+t('T7 edge: HRHO 27% below the floor and CIRA 9.6% over the cap no longer read "عند"; plain تحت/فوق line printed', ['HRHO', 'CIRA', 'ALUM'].every(c => !eg(c).includes('عند ') && /(تحت|فوق|أقل من الطرف|أعلى من الطرف)/.test(eg(c))), ['HRHO', 'CIRA', 'ALUM'].map(eg));
 t('T8 edge sentence stays when within 5%: synthetic card at 0.5% over the cap', (() => { const r: any = M.fillTemplatePb({ range: { low: 15.13, base: 20, high: 34 }, price: 1 }, { templated: true, conditioned_sentences: 1, marker_at_template: 'above', bases: {}, fields: { headline_ar: '{{if:marker=above,edge=high}}السعر {price:2} عند سقف النطاق.{{/if}} {{if:marker=above}}السعر {price:2} فوق النطاق بحوالي {above_pct:1}%.{{/if}}' } }, { status: 'normal', close: 34.17, date: '2026-11-30' }, null, 10); return r.card.headline_ar === 'السعر 34.17 عند سقف النطاق. السعر 34.17 فوق النطاق بحوالي 0.5%.'; })());
 t('T9 x_vs, pct_vs, mcap, gt and near: synthetic', (() => { const r: any = M.fillTemplatePb({ range: { low: 10, base: 15, high: 20 }, price: 1 }, { templated: true, conditioned_sentences: 4, marker_at_template: 'inside', bases: { eps_base: 2 }, fields: { headline_ar: 'a {x_vs:1:16.67} b {pct_vs:1:base} c {mcap:0:50} d {{if:gt:low}}G{{/if}}{{if:lt:low}}L{{/if}}{{if:near=base}}N{{/if}}{{if:near=high}}H{{/if}}' } }, { status: 'normal', close: 15.5, date: '2026-11-30' }, null, 10); return r.card.headline_ar === 'a 0.9 b 3.3 c 775 d GN'; })());
 { // every code, price moved to each position: nothing empty, nothing broken
@@ -48,13 +69,86 @@ t('T9 x_vs, pct_vs, mcap, gt and near: synthetic', (() => { const r: any = M.fil
   t('T12 hold_no_headline is never set below or inside the range (all codes, price at 0.3 x low and at mid-range)', below === 0 && flagged === 0, [below, flagged]); }
 { const bad13: string[] = []; for (const c of ['CSAG', 'MCQE']) { const d = JSON.parse(fs.readFileSync(dir + c + '.json', 'utf8')); const r: any = detail[c]; const i0 = d.pending_dividend.line_index_in_lines_ar; const i1 = r.card.pending_dividend && r.card.pending_dividend.line_index_in_lines_ar; const a = String(d.lines_ar[i0]).replace(/\d+(\.\d+)?/g, '#').slice(0, 25), b = String((r.card.lines_ar || [])[i1] || '').replace(/\d+(\.\d+)?/g, '#').slice(0, 25); if (r.status === 'none' || !Number.isInteger(i0)) continue; if (a !== b) bad13.push(c + ' ' + i0 + '->' + i1 + ' [' + a + '] vs [' + b + ']'); }
   t('T13 pending_dividend line index still points at the same line after the index_map and empties', bad13.length === 0, bad13); }
-{ const nr = (close: number, c: string) => (M.fillTemplatePb({ range: { low: 10, base: 15, high: 20 }, price: 1 }, { templated: true, conditioned_sentences: 1, marker_at_template: 'inside', bases: {}, fields: { headline_ar: 'x{{if:' + c + '}}Y{{/if}}' } }, { status: 'normal', close, date: '2026-11-30' }, null, 10, false, 5).card as any).headline_ar;
+
+// T14 F18 (reviewer case, real files): HRHO's conditioned "at the low" headline. Edge band is 5%.
+// Last true price 34.30 (gap 4.99%, prints 5.0%); first vanishing price 34.29; study price 26.98 (25.3% below).
+{
+  const dH = JSON.parse(fs.readFileSync(dir + 'HRHO.json', 'utf8'));
+  const at = (close: number) => M.fillTemplatePb(dH, tp.rows.HRHO, { close, date: '2026-11-30', status: 'normal', source: 'TradingView' }, inp.rows.HRHO, tp.near_pct, false, tp.edge_pct).card;
+  const txt = (c: any) => [c.headline_ar, c.method_ar, c.confidence_ar, ...(c.lines_ar || [])].filter((x: any) => typeof x === 'string').join(' | ');
+  const a = at(34.30);
+  t('T14a F18: HRHO at 34.30 shows the conditioned headline with 34.30 and 5.0%', a.headline_ar === 'السعر 34.30 عند قاع النطاق التقريبي (36.10 لـ 97.83)، أقل من الطرف الأدنى بحوالي 5.0%.', a.headline_ar);
+  const b = at(34.29), e = at(26.98);
+  t('T14b F18: HRHO at 34.29 and 26.98 shows the generic headline, no "at the low" claim anywhere', b.headline_ar === 'السعر 34.29 أقل من الطرف الأدنى (36.10) بحوالي 5.0%، والفرق أصغر من عرض النطاق 171.0% فمش اتجاه.' && e.headline_ar === 'السعر 26.98 أقل من الطرف الأدنى (36.10) بحوالي 25.3%، والفرق أصغر من عرض النطاق 171.0% فمش اتجاه.' && !/عند قاع/.test(txt(b)) && !/عند قاع/.test(txt(e)), [b.headline_ar, e.headline_ar]);
+  t('T14c F18: at 26.98 the other slots still fill (1.03 times book)', (e.lines_ar || []).some((x: string) => typeof x === 'string' && x.includes('السعر 26.98 يعني 1.03 مرة الدفترية')), e.lines_ar && e.lines_ar[2]);
+  t('T14d F18: confidence clause uses the 10% near band: present at 34.30, gone at 26.98 (25.3% away)', String(a.confidence_ar).includes('والسهم قريب من الطرف الأدنى للنطاق.') && !String(e.confidence_ar).includes('والسهم قريب من الطرف الأدنى للنطاق.'), [a.confidence_ar, e.confidence_ar]);
+}{ const nr = (close: number, c: string) => (M.fillTemplatePb({ range: { low: 10, base: 15, high: 20 }, price: 1 }, { templated: true, conditioned_sentences: 1, marker_at_template: 'inside', bases: {}, fields: { headline_ar: 'x{{if:' + c + '}}Y{{/if}}' } }, { status: 'normal', close, date: '2026-11-30' }, null, 10, false, 5).card as any).headline_ar;
   t('T9b near is price-relative (near_pct 10): range 10 to 20, 19.2 is near=high, 17.9 is not (10.5% away); tie guard: 15.4 near=base only', nr(19.2, 'near=high') === 'xY' && nr(18.5, 'near=high') === 'xY' && nr(17.9, 'near=high') === 'x' && nr(15.4, 'near=base') === 'xY' && nr(15.4, 'near=high') === 'x' && nr(10.8, 'near=low') === 'xY' && nr(10.8, 'near=base') === 'x', [nr(19.2, 'near=high'), nr(17.9, 'near=high'), nr(15.4, 'near=base'), nr(10.8, 'near=low')]);
   t('T9d near:NUM (v15): near:24.244 is true at close 25 (3.1%) and false at 28 (15.5%); no tie guard (24.244 near low 15 or high 34 either way)', nr(25, 'near:24.244') === 'xY' && nr(28, 'near:24.244') === 'x' && nr(19.2, 'near:20') === 'xY' && nr(17.9, 'near:20') === 'x', [nr(25, 'near:24.244'), nr(28, 'near:24.244')]);
   t('T9c edge is abs(close/limit - 1) <= 5% both sides of the limit: 34.9 vs 34 is edge=high (2.6%), 36 is not (5.9%)', (() => { const e = (c: number) => (M.fillTemplatePb({ range: { low: 15, base: 25, high: 34 }, price: 1 }, { templated: true, conditioned_sentences: 1, marker_at_template: 'above', bases: {}, fields: { headline_ar: 'x{{if:edge=high}}E{{/if}}' } }, { status: 'normal', close: c, date: '2026-11-30' }, null, 10, false, 5).card as any).headline_ar; return e(34.9) === 'xE' && e(33.5) === 'xE' && e(36) === 'x'; })()); }
-const u = detail['UTOP']; t('T3 UTOP: hold headline with 21.1 and 2.31, price 81.25, range line 117.9%', u.status === 'ok' && u.hold && u.card.headline_ar.includes('81.25') && u.card.headline_ar.includes('21.1 مرة') && u.card.headline_ar.includes('2.31') && u.card.lines_ar[5].includes('117.9%'), u.card.headline_ar);
+const u = detail['UTOP']; t('T3 UTOP: hold headline with 21.1 and 2.31, price 81.25, range line 118.0%', u.status === 'ok' && u.hold && u.card.headline_ar.includes('81.25') && u.card.headline_ar.includes('21.1 مرة') && u.card.headline_ar.includes('2.31') && u.card.lines_ar[5].includes('118.0%'), u.card.headline_ar);
 const lt = Object.values(detail).filter((r: any) => r.status === 'ok' && !r.hold && r.card.price_marker === 'above' && r.card.above_range_pct > 100); t('T4 nothing above 100% without a headline gate stays "ok"', lt.length === 0, lt.length);
 for (const c of (process.env.SHOW || 'UTOP,HRHO,MASR,CIRA,ALUM,CCRS,EFIC,GIHD,INFI,KZPC').split(',')) { const r: any = detail[c]; if (r) console.log(c, 'close', si.rows[c] && si.rows[c].close, 'old', JSON.parse(fs.readFileSync(dir + c + '.json', 'utf8')).price, r.status, r.hold ? 'HOLD' : '', 'hidden', r.hidden || 0, '|', String(r.card.headline_ar).slice(0, 150)); }
 if (process.env.COMPARE_OUT) { const lines = Object.keys(detail).sort().map(c => { const r: any = detail[c]; const o = JSON.parse(fs.readFileSync(dir + c + '.json', 'utf8')); return [c, 'close', si.rows[c] ? si.rows[c].close : '-', 'old', o.price, r.status + (r.hold ? '+hold' : ''), 'hidden', r.hidden || 0, '|', String(r.card.headline_ar).slice(0, 140)].join(' '); }); fs.writeFileSync(process.env.COMPARE_OUT, lines.join('\n') + '\n'); }
 if (process.env.EDGE_COUNT) { let n = 0; for (const c of codes) { const r: any = detail[c]; if (r.hidden) n++; } console.log('cards with hidden sentences', n); }
+
+// T15 band_edge_ar: the second price line on the card (ALUM CIRA MICH PHTV) must fill from the same slots as the headline.
+{ const d0 = JSON.parse(fs.readFileSync(dir + 'CIRA.json', 'utf8')); const sr = { status: 'normal', close: 38.37, date: '2026-11-30' };
+  const row: any = JSON.parse(JSON.stringify(tp.rows.CIRA)); row.fields.band_edge_ar = 'السعر {price:2} خارج الطرف الأعلى بنسبة {above_pct:1}%، والفرق أصغر من عرض النطاق.';
+  const a: any = M.fillTemplatePb(d0, row, sr, inp.rows.CIRA, tp.near_pct, false, tp.edge_pct);
+  t('T15a band_edge_ar fills with the store close and the gap (38.37, 12.9%)', a.status === 'ok' && String(a.card.band_edge_ar).includes('38.37') && String(a.card.band_edge_ar).includes('12.9%') && !/\{\w+:\d/.test(String(a.card.band_edge_ar)), a.card.band_edge_ar);
+  t('T15b the old band-edge price 37.25 is gone from the card text', ![a.card.headline_ar, a.card.band_edge_ar, ...(a.card.lines_ar || [])].join(' ').includes('37.25'));
+  const row2: any = JSON.parse(JSON.stringify(row)); row2.fields.band_edge_ar = '{{if:marker=below}}السعر {price:2} خارج الطرف الأدنى.{{/if}}';
+  const b: any = M.fillTemplatePb(d0, row2, sr, inp.rows.CIRA, tp.near_pct, false, tp.edge_pct);
+  t('T15c a hidden band_edge_ar comes back empty, not a stray sentence or braces', b.status === 'ok' && b.card.band_edge_ar === '', JSON.stringify(b.card.band_edge_ar));
+  const rowNB: any = JSON.parse(JSON.stringify(tp.rows.CIRA)); delete rowNB.fields.band_edge_ar;
+  const c: any = M.fillTemplatePb(d0, rowNB, sr, inp.rows.CIRA, tp.near_pct, false, tp.edge_pct);
+  t('T15d a row without band_edge_ar leaves the card line untouched (37.25 stays as written today)', c.status === 'ok' && c.card.band_edge_ar === d0.band_edge_ar, c.card.band_edge_ar);
+  const row3: any = JSON.parse(JSON.stringify(row)); row3.fields.band_edge_ar = 'عرض النطاق {width_pct:1}%.';
+  const e: any = M.fillTemplatePb(d0, row3, sr, inp.rows.CIRA, tp.near_pct, false, tp.edge_pct);
+  t('T15e an unknown slot in band_edge_ar is a bad template: the card is untouched, no braces leak', e.status === 'bad_template' && e.card === d0); }
+
+// T16 price slots (reviewer ruling): never fewer than 2 decimals, and a whole number keeps the served form (330, not 330.00).
+{ const fill = (close: number, dec: string, lo: number, hi: number) => M.fillTemplatePb({ code: 'ZZZZ', range: { low: lo, base: (lo + hi) / 2, high: hi }, price: 1, headline_ar: '' },
+    { templated: true, conditioned_sentences: 1, marker_at_template: 'inside', bases: {}, fields: { headline_ar: 'السعر {price:' + dec + '}.' } },
+    { status: 'normal', close, date: '2026-11-30' }, {}, 10, false, 5).card.headline_ar;
+  t('T16a a 0-decimal price slot still prints 3.39, not 3', fill(3.39, '0', 2, 6) === 'السعر 3.39.');
+  t('T16b a whole-number close keeps the served form: 330, not 330.00', fill(330, '2', 100, 1000) === 'السعر 330.');
+  t('T16c two decimals are kept when they carry a value (34.30) and sub-1 prices keep three (0.543)', fill(34.3, '1', 20, 60) === 'السعر 34.30.' && fill(0.543, '2', 0.3, 1.2) === 'السعر 0.543.');
+  t('T16d grouping is opt-in per slot: {price:2} prints 1234, {price:2c} prints 1,234, and the strip keeps both clean', fill(1234, '2', 500, 3000) === 'السعر 1234.' && (M.fillTemplatePb({ code: 'ZZZZ', range: { low: 500, base: 1500, high: 3000 }, price: 1 }, { templated: true, conditioned_sentences: 1, marker_at_template: 'inside', bases: {}, fields: { headline_ar: 'السعر {price:2c}.' } }, { status: 'normal', close: 1234, date: '2026-11-30' }, {}, 10, false, 5).card.headline_ar) === 'السعر 1,234.'); }
+
+// T17 near= takes an explicit threshold (ruling): gt:high,near=high,20 shows at 1.15x the high and hides at 1.25x; mirrored on the low side.
+{ const d0 = JSON.parse(fs.readFileSync(dir + 'CIRA.json', 'utf8')); const hi = d0.range.high, lo = d0.range.low;
+  const show = (cond: string, close: number) => { const row: any = JSON.parse(JSON.stringify(tp.rows.CIRA)); row.fields.band_edge_ar = '{{if:' + cond + '}}LINE{{/if}}';
+    const r: any = M.fillTemplatePb(d0, row, { status: 'normal', close, date: '2026-11-30' }, inp.rows.CIRA, tp.near_pct, false, tp.edge_pct); return r.card.band_edge_ar === 'LINE'; };
+  const p119 = +(hi * 1.19).toFixed(2), p121 = +(hi * 1.21).toFixed(2), m81 = +(lo * 0.81).toFixed(2), m79 = +(lo * 0.79).toFixed(2);
+  t('T17a high side: gt:high,near=high,20 shows at 1.19x the high (' + p119 + ', 19%) and hides at 1.21x (' + p121 + ', 21%)', show('gt:high,near=high,20', p119) === true && show('gt:high,near=high,20', p121) === false);
+  t('T17b low side: lt:low,near=low,20 shows at 0.81x the low (' + m81 + ', 19%) and hides at 0.79x (' + m79 + ', 21%)', show('lt:low,near=low,20', m81) === true && show('lt:low,near=low,20', m79) === false);
+  t('T17c without the explicit threshold near= keeps the global 10%: 1.19x the high is outside it', show('gt:high,near=high', p119) === false && show('gt:high,near=high', +(hi * 1.05).toFixed(2)) === true);
+  // the gate and the printed percentage share one denominator: the edge. 18.20 against a high of 17.49 prints 4.1% and the gate reads the same 4.1%
+  { const dd = JSON.parse(fs.readFileSync(dir + 'CIRA.json', 'utf8')); dd.range = { low: 10, base: 14, high: 17.49 };
+    const row: any = JSON.parse(JSON.stringify(tp.rows.CIRA)); row.fields.band_edge_ar = '{{if:gt:high,near=high,20}}{price:2}|{above_pct:1}{{/if}}';
+    const f = (close: number) => { const r: any = M.fillTemplatePb(dd, row, { status: 'normal', close, date: '2026-11-30' }, inp.rows.CIRA, tp.near_pct, false, tp.edge_pct); return r.card.band_edge_ar; };
+    t('T17e edge denominator: 18.20 vs a 17.49 high prints 4.1% and the gate agrees; 21.20 (21.2%) hides', f(18.20) === '18.20|4.1' && f(21.20) === ''); }
+  t('T17d the shipped CIRA price 38.23 (12.4% past the high) shows under the 20 gate, and near:20 still means within 10% of the price 20', show('gt:high,near=high,20', 38.23) === true && show('gt:high,near:20', 38.23) === false && show('gt:high,near:19', 19) === false); }
+
+{ // T18 far= / noedge= (data engineer definition: beyond the limit AND more than edge_pct away from it, against the limit itself)
+  const mk = (cond: string, close: number) => { const r: any = M.fillTemplatePb({ range: { low: 10, base: 15, high: 20 }, price: 1 }, { templated: true, conditioned_sentences: 1, marker_at_template: 'inside', bases: {}, fields: { headline_ar: '{{if:' + cond + '}}Y{{/if}}' } }, { status: 'normal', close, date: '2026-11-30' }, null, 10); return r.status === 'bad_template' ? 'BAD' : r.card.headline_ar; };
+  const mk2 = (cond: string, close: number, w?: number) => { const dd0: any = { range: { low: 10, base: 15, high: 20 }, price: 1 }; if (w !== undefined) dd0.width_pct = w; const r: any = M.fillTemplatePb(dd0, { templated: true, conditioned_sentences: 1, marker_at_template: 'inside', bases: {}, fields: { headline_ar: '{{if:' + cond + '}}Y{{/if}}' } }, { status: 'normal', close, date: '2026-11-30' }, null, 10); return r.status === 'bad_template' ? 'BAD' : r.card.headline_ar === 'Y' ? 'Y' : '-'; };
+  // synthetic band 10..20: width 100 (high/low - 1); edge <= 5, mid 5 < gap <= width, far gap > width
+  t('T18a high side bands: 20.99 edge only, 21.01 mid only, 39.99 mid, 40.01 far only, 19 none', (() => { const f = (x: number) => ['edge=high', 'mid=high', 'far=high'].map(c => mk2(c, x)).join(''); return f(20.99) === 'Y--' && f(21.01) === '-Y-' && f(39.99) === '-Y-' && f(40.01) === '--Y' && f(19) === '---'; })(), [20.99, 21.01, 39.99, 40.01, 19].map(x => ['edge=high', 'mid=high', 'far=high'].map(c => mk2(c, x)).join('')));
+  t('T18a2 boundary: gap exactly equal to the width is far, not mid (band 10..20 width 100, close 40 is gap 100)', mk2('far=high', 40) === 'Y' && mk2('mid=high', 40) === '-' && mk2('far=high', 39.99) === '-' && mk2('mid=high', 39.99) === 'Y' && mk2('far=high', 31, 55) === 'Y' && mk2('mid=high', 31, 55) === '-');
+  t('T18b low side: 9.51 edge only, 9.49 mid only, 0.5 mid (gap 95%), far=low never fires below 100%, 11 none', (() => { const f = (x: number) => ['edge=low', 'mid=low', 'far=low'].map(c => mk2(c, x)).join(''); return f(9.51) === 'Y--' && f(9.49) === '-Y-' && f(0.5) === '-Y-' && f(0.01) === '-Y-' && f(11) === '---'; })());
+  t('T18c noedge mirror: inside and within 5% print, past by more than 5% hides', mk2('noedge=high', 15) === 'Y' && mk2('noedge=high', 20.9) === 'Y' && mk2('noedge=high', 21.01) === '-' && mk2('noedge=low', 15) === 'Y' && mk2('noedge=low', 9.6) === 'Y' && mk2('noedge=low', 9.49) === '-');
+  t('T18d the card own width_pct decides: width 50 puts 31 (55%) in far and 29 (45%) in mid; unknown tokens are still bad_template', mk2('far=high', 31, 50) === 'Y' && mk2('mid=high', 31, 50) === '-' && mk2('mid=high', 29, 50) === 'Y' && mk2('far=mid', 25) === 'BAD' && mk2('mid=x', 25) === 'BAD' && mk2('noedge=x', 25) === 'BAD');
+  const dd: any = JSON.parse(fs.readFileSync(dir + 'CIRA.json', 'utf8'));
+  const cr = (close: number) => (M.fillTemplatePb(JSON.parse(JSON.stringify(dd)), tp.rows.CIRA, { status: 'normal', close, date: '2026-11-30' }, inp.rows.CIRA, tp.near_pct, false, tp.edge_pct) as any);
+  t('T18e CIRA mid row: 38.23 (12.4%) prints the mid sentence with the width, and no other band sentence', cr(38.23).status === 'ok' && cr(38.23).card.headline_ar === 'السعر 38.23 أعلى من الطرف الأعلى (34.00) بحوالي 12.4%، والفرق أصغر من عرض النطاق 124.7% فمش اتجاه.', cr(38.23).card.headline_ar);
+  t('T18e2 CIRA far row: 77 (126%) prints the plain sentence with no width claim; 76.3 (124.4%) is still mid', cr(77).card.headline_ar === 'السعر 77 أعلى من الطرف الأعلى (34.00) بحوالي 126.5%.' && /فمش اتجاه/.test(cr(76.3).card.headline_ar), [cr(77).card.headline_ar, cr(76.3).card.headline_ar]);
+  t('T18f CIRA 34.9 (2.6% past) prints the edge sentence, not the mid or far one', /عند سقف/.test(cr(34.9).card.headline_ar) && !/أعلى من الطرف الأعلى/.test(cr(34.9).card.headline_ar), cr(34.9).card.headline_ar);
+  const all = ['ACGC', 'CIRA', 'DTPP', 'GGCC', 'HRHO', 'KRDI', 'MPCO', 'ISMA'];
+  const bad8 = all.filter(c => { const d: any = JSON.parse(fs.readFileSync(dir + c + '.json', 'utf8')); return (M.fillTemplatePb(d, tp.rows[c], si.rows[c], inp.rows[c], tp.near_pct, (tp.uncovered_codes || []).includes(c), tp.edge_pct) as any).status === 'bad_template'; });
+  t('T18g the eight rows that use far=/noedge= (ACGC CIRA DTPP GGCC HRHO KRDI MPCO ISMA) are none bad_template', bad8.length === 0, bad8);
+}
+
 process.exit(bad ? 1 : 0);

@@ -143,7 +143,7 @@ export function loadTemplates(): Promise<any> {
   return _tpl;
 }
 // Schema 2 grammar: {price|pe|pb|above_pct|below_pct:D[c]}, {x_vs:D:REF} = close/REF, {pct_vs:D:REF} = |close/REF - 1| x 100, {mcap:D:SHARES_M} = close x shares in millions.
-// REF = low|base|high (card range), eps|bvps (bases) or a number. Conditions {{if:C1,C2}}text{{/if}}: marker=above|below|inside, gt:REF, lt:REF, edge=high|low (abs(close/limit - 1) x 100 <= edge_pct), near:NUM (abs(close/NUM - 1) x 100 <= near_pct), near=high|low|base (abs(close/ref - 1) x 100 <= near_pct and that ref is the nearest of low, base, high). Unknown tokens fail closed (bad_template).
+// REF = low|base|high (card range), eps|bvps (bases) or a number. Conditions {{if:C1,C2}}text{{/if}}: marker=above|below|inside, gt:REF, lt:REF, edge=high|low (abs(close/limit - 1) x 100 <= edge_pct), mid=high|low (edge_pct < gap < card width_pct), far=high|low (gap >= width_pct), noedge=high|low (not past the limit by more than edge_pct), near:NUM (abs(close/NUM - 1) x 100 <= near_pct), near=high|low|base (abs(close/ref - 1) x 100 <= near_pct and that ref is the nearest of low, base, high). Unknown tokens fail closed (bad_template).
 export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: number = 10, uncovered: boolean = false, edgePct: number = EDGE_PCT): { card: any; status: 'ok' | 'none' | 'hold_no_headline' | 'bad_template'; hold?: boolean; hidden?: number } {
   if(guarded(d?.code)&&d.code!=='UTOP')return {card:safeLegacy(d),status:'ok'};
   if (!d || !trow || !trow.templated || !trow.fields || !sr) return { card: d, status: 'none' };
@@ -158,26 +158,53 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
   };
   const num = (x: number | null | undefined, k: string, dec: number, c: string) => { if (x === null || x === undefined || !fin(x)) throw new Error('slot ' + k); return x.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: !!c }); };
   const slot = (k: string, dec: string, c: string, r?: string): string => {
-    if (k === 'price') return num(nP, k, Math.max(+dec, nP >= 1 ? 2 : 3), c);
+    if (k === 'price') {
+      // reviewer ruling: price slots never print fewer than 2 decimals, and a whole number keeps the served form (330, not 330.00)
+      const sp = num(nP, k, Math.max(+dec, nP >= 1 ? 2 : 3), c);
+      return sp.endsWith('.00') ? sp.slice(0, -3) : sp;
+    }
     if (k === 'x_vs') return num(nP / ref(r || ''), k, +dec, c);
     if (k === 'pct_vs') return num(100 * Math.abs(nP / ref(r || '') - 1), k, +dec, c);
     if (k === 'mcap') return num(nP * ref(r || ''), k, +dec, c);
     if (k in v) return num(v[k], k, +dec, c);
     throw new Error('slot ' + k);
   };
-  const cond = (c: string): boolean => c.split(',').every(tok => {
-    tok = tok.trim(); let m: RegExpExecArray | null;
-    if ((m = /^marker=(above|below|inside)$/.exec(tok))) return mk === m[1];
-    if ((m = /^gt:([\w.]+)$/.exec(tok))) return nP > ref(m[1]);
-    if ((m = /^lt:([\w.]+)$/.exec(tok))) return nP < ref(m[1]);
-    if ((m = /^edge=(high|low)$/.exec(tok))) { if (!rg) return false; return 100 * Math.abs(nP / (m[1] === 'high' ? rg.high : rg.low) - 1) <= edgePct; }
-    if ((m = /^near:(\d+(?:\.\d+)?)$/.exec(tok))) return 100 * Math.abs(nP / +m[1] - 1) <= nearPct; // near a number written in the sentence, no tie guard
-    if ((m = /^near=(high|low|base)$/.exec(tok))) {
-      if (!rg) return false; const r = ref(m[1]); if (100 * Math.abs(nP / r - 1) > nearPct) return false;
-      // tie guard: near a limit only when that limit is the nearest of low, base and high (same for base)
-      const dist = Math.abs(nP - r), others = [rg.low, rg.high, ...(fin(d.range.base) ? [d.range.base] : [])].filter(x => x !== r); return others.every(o => dist < Math.abs(nP - o)); }
-    throw new Error('cond ' + tok);
-  });
+  const cond = (c: string): boolean => {
+    const toks = c.split(',').map(t => t.trim());
+    for (let i = 0; i < toks.length; i++) {
+      const tok = toks[i]; let m: RegExpExecArray | null;
+      if ((m = /^marker=(above|below|inside)$/.exec(tok))) { if (mk !== m[1]) return false; continue; }
+      if ((m = /^gt:([\w.]+)$/.exec(tok))) { if (!(nP > ref(m[1]))) return false; continue; }
+      if ((m = /^lt:([\w.]+)$/.exec(tok))) { if (!(nP < ref(m[1]))) return false; continue; }
+      if ((m = /^edge=(high|low)$/.exec(tok))) { if (!rg || !(100 * Math.abs(nP / (m[1] === 'high' ? rg.high : rg.low) - 1) <= edgePct)) return false; continue; }
+      // far=high|low: the complement of edge. The price is more than EDGE_PCT percent away from that limit (edge-denominated), so the plain above/below sentence prints exactly when the "at the cap/floor" sentence does not. Definition inferred from the data file (every far= sentence is the plain sentence paired with an edge= sentence); awaiting the data engineer's confirmation.
+      // Three bands past a limit, gap = abs(close/limit - 1) x 100 (data engineer v4, 1 Dec 2026): edge gap <= edge_pct (5); mid edge_pct < gap < width_pct; far gap >= width_pct (strict, so "smaller than the band width" is always true on a mid line). width_pct is the card's own (d.width_pct, else high/low - 1). The three never fire together and each needs the close beyond that limit.
+      // noedge=high|low is "not far in the old 5% sense": the close is on the other side of the limit, or beyond it but within edge_pct.
+      // far=low cannot fire on today's rows (below the low the gap is under 100 and every width is over 124); it is kept so the grammar is complete.
+      if ((m = /^(far|mid|noedge)=(high|low)$/.exec(tok))) {
+        if (!rg) return false;
+        const hi = m[2] === 'high'; const lim = hi ? rg.high : rg.low;
+        const gap = hi ? (nP > lim ? 100 * (nP / lim - 1) : -1) : (nP < lim ? 100 * (1 - nP / lim) : -1);
+        const w = fin(d.width_pct) && d.width_pct > 0 ? d.width_pct : 100 * (rg.high / rg.low - 1);
+        const hit = m[1] === 'far' ? gap >= w : m[1] === 'mid' ? gap > edgePct && gap < w : !(gap > edgePct);
+        if (!hit) return false; continue;
+      }
+      if ((m = /^near:(\d+(?:\.\d+)?)$/.exec(tok))) { if (!(100 * Math.abs(nP / +m[1] - 1) <= nearPct)) return false; continue; }
+      if ((m = /^near=(high|low|base)$/.exec(tok))) {
+        // near= takes an optional explicit threshold as the next token: near=high,20 means within 20% of the high (otherwise the global near_pct).
+        // The percentage is edge-denominated, the same denominator as the sentence's own {above_pct}/{below_pct}, so gate and sentence cannot disagree.
+        // 20 is safe only while the guarded field sits on bands wider than 20% in price terms: the narrowest of the four (CIRA) is 124.7%, so every line
+        // that prints is a true sentence. On a band narrower than 20% the threshold has to come down to that width (TAQA is 8.7% wide).
+        const thr = /^\d+(?:\.\d+)?$/.test(toks[i + 1] || '') ? +toks[++i] : nearPct;
+        if (!rg) return false; const r = ref(m[1]); if (100 * Math.abs(nP / r - 1) > thr) return false;
+        // tie guard: near a limit only when that limit is the nearest of low, base and high (same for base)
+        const dist = Math.abs(nP - r), others = [rg.low, rg.high, ...(fin(d.range.base) ? [d.range.base] : [])].filter(x => x !== r);
+        if (!others.every(o => dist < Math.abs(nP - o))) return false; continue;
+      }
+      throw new Error('cond ' + tok);
+    }
+    return true;
+  };
   // schema 1 or a code the engineer lists as uncovered: static direction sentences are hidden when the marker moved since the template
   const legacy = !('conditioned_sentences' in trow) || uncovered;
   const mismatch = legacy && !!rg && !!trow.marker_at_template && trow.marker_at_template !== mk;
@@ -194,7 +221,7 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
   };
   const F = trow.fields; const card: any = { ...d, price: nP, price_date: sr.date };
   try {
-    for (const k of ['headline_ar', 'method_ar', 'confidence_ar', 'no_range_reason_ar']) if (typeof F[k] === 'string') card[k] = one(F[k]);
+    for (const k of ['headline_ar', 'method_ar', 'confidence_ar', 'no_range_reason_ar', 'band_edge_ar']) if (typeof F[k] === 'string') card[k] = one(F[k]);
     if (Array.isArray(F.lines_ar)) {
       const keepIdx: number[] = []; const out: string[] = [];
       F.lines_ar.forEach((x: any, i: number) => { if (typeof x !== 'string') { out.push(x); keepIdx.push(i); return; } let y = one(x); if (y && i > 0 && !keepIdx.includes(i - 1) && /^و[\u0621-\u064A]/.test(y)) y = y.slice(1); if (y) { out.push(y); keepIdx.push(i); } });
@@ -202,7 +229,7 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
       const pd = d.pending_dividend; if (pd && Number.isInteger(pd.line_index_in_lines_ar)) { const im = trow.index_map && Array.isArray(trow.index_map.lines_ar) ? trow.index_map.lines_ar[pd.line_index_in_lines_ar] : pd.line_index_in_lines_ar; const ni = Number.isInteger(im) ? keepIdx.indexOf(im) : -1; card.pending_dividend = { ...pd, line_index_in_lines_ar: ni }; }
     }
   } catch { return { card: d, status: 'bad_template' }; }
-  if ([card.headline_ar, card.method_ar, card.confidence_ar, ...(card.lines_ar || [])].some((s: any) => typeof s === 'string' && /\{\{|\{\w+:\d/.test(s))) return { card: d, status: 'bad_template' };
+  if ([card.headline_ar, card.method_ar, card.confidence_ar, card.band_edge_ar, ...(card.lines_ar || [])].some((s: any) => typeof s === 'string' && /\{\{|\{\w+:\d/.test(s))) return { card: d, status: 'bad_template' };
   if (rg && typeof F.headline_ar === 'string' && !String(card.headline_ar || '').trim()) card.headline_ar = generic;
   else if (mismatch && typeof card.headline_ar === 'string' && hidden && !card.headline_ar.includes(generic) && !/\d/.test(card.headline_ar.replace(/\([^)]*\)/g, ''))) card.headline_ar = generic;
   const nPct = mk === 'above' ? +(100 * (nP / rg!.high - 1)).toFixed(1) : mk === 'below' ? +(100 * (1 - nP / rg!.low)).toFixed(1) : null;
@@ -218,7 +245,9 @@ export async function applyTemplatePb(code: string, d: any): Promise<any> {
   try {
     if (!d || typeof d !== 'object') return d;
     const si0 = await loadStoreIndex(); const sr0 = si0 && si0.rows && si0.rows[code]; if (sr0 && sr0.status === 'flagged') return flaggedCard(d, sr0);
-    if (!piloted(code)) return d;
+    // v69: templates apply to every code that has a templated row, not only the pilot. A code without one,
+    // or a build where the template file is missing, keeps today's card (fillTemplatePb returns status 'none').
+    if ((window as any).__egxMultOff) return d;
     const [tp, inp, si] = await Promise.all([loadTemplates(), loadInputs(), loadStoreIndex()]);
     const r = fillTemplatePb(d, tp && tp.rows && tp.rows[code], si && si.rows && si.rows[code], inp && inp.rows && inp.rows[code], tp && fin(tp.near_pct) ? tp.near_pct : 10, !!(tp && Array.isArray(tp.uncovered_codes) && tp.uncovered_codes.indexOf(code) >= 0), tp && fin(tp.edge_pct) ? tp.edge_pct : EDGE_PCT);
     return r.card;

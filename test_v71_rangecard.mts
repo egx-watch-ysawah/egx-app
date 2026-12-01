@@ -1,0 +1,20 @@
+// RangeCard counts: removed codes never count in the "نتيجتنا" box. Run from repo root: tsx test_v71_rangecard.mts
+import fs from 'fs';
+(globalThis as any).window = {};
+const { countedEntries } = await import('./ui2026/RangeCard.tsx');
+const { isRemoved } = await import('./removedCodes.ts');
+let bad = 0; const t = (n: string, c: boolean, x: any = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n, c ? '' : x); if (!c) bad++; };
+const L = JSON.parse(fs.readFileSync('range_score_ledger.json', 'utf8'));
+const raw = L.entries as any[];
+const got = countedEntries(L) as any[];
+const five = ['GPPL', 'NDRL', 'SAIB', 'SEIGA', 'SPHT'];
+t('R1 ledger is the real file', raw.length > 100, raw.length);
+t('R2 the five removed codes are in the ledger and out of the count', five.every(c => raw.some(e => e.code === c)) && five.every(c => !got.some((e: any) => e.code === c)), [raw.length, got.length]);
+t('R3 count drops by exactly the removed rows', got.length === raw.filter(e => !isRemoved(e.code)).length, [raw.length, got.length]);
+t('R4 no removed or alias code survives', got.every((e: any) => !isRemoved(e.code)));
+t('R5 a live code still counts', got.some((e: any) => e.code === 'AALR'));
+t('R6 alias spellings are dropped too', countedEntries({ entries: [{ code: 'SIDC' }, { code: 'EEPM' }, { code: 'AALR' }] }).length === 1);
+t('R7 junk rows are dropped, empty ledger is safe', countedEntries({ entries: [{}, { code: '' }, null, { code: 'CIRA' }] }).length === 1 && countedEntries(null).length === 0 && countedEntries({}).length === 0);
+t('R8 mutation: removing the filter would change the number', raw.length !== got.length, [raw.length, got.length]);
+console.log(bad === 0 ? 'ALL PASS' : bad + ' FAILED');
+process.exit(bad === 0 ? 0 : 1);
