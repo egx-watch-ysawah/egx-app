@@ -1,36 +1,36 @@
 {
- "code": "IFAP",
- "name_ar": "الدولية للمحاصيل الزراعية",
- "status": "no_range",
- "price": 15.89,
- "basis": "none (recorded point only)",
- "review_status": "PASS (market reviewer 07:31)",
- "range": null,
- "width_pct": null,
- "price_marker": null,
- "above_range_flag": false,
- "above_range_pct": null,
- "no_range_reason_ar": "مفيش نطاق لسهم الدولية للمحاصيل الزراعية. نقطة مسجلة بس، مش تقييم: الشركة تاجر محاصيل مجموعة في بيانات السوق مع المطاحن وده مش نفس النشاط، ومفيش شركات نفس النشاط للمقارنة، وقراءة مستقلة من قوائم الشركة مش كفاية لبناء نطاق. آخر سعر مسجل 15.89 بتاريخ 26 نوفمبر 2026. في آخر 52 أسبوع السعر اتحرك بين 15.12 و 23.5، وده تاريخ السهم نفسه مش نطاق.",
- "reference_only": null,
- "headline_ar": "مفيش نطاق لسهم الدولية للمحاصيل الزراعية. آخر سعر مسجل 15.89.",
- "method_ar": "الطريقة: مفيش. نقطة مسجلة بس، مش تقييم.",
- "lines_ar": [
-  "الشركة تاجر محاصيل وبيانات السوق مجموعها مع المطاحن، وده مش نفس النشاط.",
-  "في آخر 52 أسبوع السعر اتحرك بين 15.12 و 23.5، وده تاريخ السهم نفسه مش نطاق."
- ],
- "confidence_ar": "ثقة صفر: مفيش نطاق.",
- "confidence_level": "none",
- "sources": [
-  {
-   "label": "TradingView scan (26 Nov 2026 bar)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
-  }
- ],
- "open_caveats": [
-  "agri trader grouped with millers in the feed; not the same activity"
- ],
- "tier": 3,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+  "code": "IFAP",
+  "name_ar": "الدولية للمحاصيل الزراعية",
+  "status": "no_range",
+  "price": 16.02,
+  "basis": "none (recorded point only)",
+  "review_status": "PASS (market reviewer 07:31)",
+  "range": null,
+  "width_pct": null,
+  "price_marker": null,
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": "مفيش نطاق لسهم الدولية للمحاصيل الزراعية. نقطة مسجلة بس، مش تقييم: الشركة تاجر محاصيل مجموعة في بيانات السوق مع المطاحن وده مش نفس النشاط، ومفيش شركات نفس النشاط للمقارنة، وقراءة مستقلة من قوائم الشركة مش كفاية لبناء نطاق. آخر سعر مسجل 16.02 بتاريخ 1 ديسمبر 2026. في آخر 52 أسبوع السعر اتحرك بين 15.12 و 23.5، وده تاريخ السهم نفسه مش نطاق.",
+  "reference_only": null,
+  "headline_ar": "مفيش نطاق لسهم الدولية للمحاصيل الزراعية. آخر سعر مسجل 16.02.",
+  "method_ar": "الطريقة: مفيش. نقطة مسجلة بس، مش تقييم.",
+  "lines_ar": [
+    "الشركة تاجر محاصيل وبيانات السوق مجموعها مع المطاحن، وده مش نفس النشاط.",
+    "في آخر 52 أسبوع السعر اتحرك بين 15.12 و 23.5، وده تاريخ السهم نفسه مش نطاق."
+  ],
+  "confidence_ar": "ثقة صفر: مفيش نطاق.",
+  "confidence_level": "none",
+  "sources": [
+    {
+      "label": "TradingView scan (26 Nov 2026 bar)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "agri trader grouped with millers in the feed; not the same activity"
+  ],
+  "tier": 3,
+  "as_of": "2026-12-01",
+  "price_date": "2026-12-01"
 }

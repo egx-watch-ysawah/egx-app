@@ -1,36 +1,36 @@
 {
- "code": "EPCO",
- "name_ar": "مصر للدواجن",
- "status": "no_range",
- "price": 8.2,
- "basis": "none (recorded point only)",
- "review_status": "PASS (market reviewer 07:31)",
- "range": null,
- "width_pct": null,
- "price_marker": null,
- "above_range_flag": false,
- "above_range_pct": null,
- "no_range_reason_ar": "مفيش نطاق لسهم مصر للدواجن. نقطة مسجلة بس، مش تقييم: مفيش شركات دواجن مقيدة بنفس النشاط تتقارن بيها، وقراءة مستقلة من قوائم الشركة مش كفاية لبناء نطاق. آخر سعر مسجل 8.2 بتاريخ 26 نوفمبر 2026. في آخر 52 أسبوع السعر اتحرك بين 6.02 و 13.65، وده تاريخ السهم نفسه مش نطاق.",
- "reference_only": null,
- "headline_ar": "مفيش نطاق لسهم مصر للدواجن. آخر سعر مسجل 8.2.",
- "method_ar": "الطريقة: مفيش. نقطة مسجلة بس، مش تقييم.",
- "lines_ar": [
-  "في آخر 52 أسبوع السعر اتحرك بين 6.02 و 13.65، وده تاريخ السهم نفسه مش نطاق."
- ],
- "confidence_ar": "ثقة صفر: مفيش نطاق.",
- "confidence_level": "none",
- "sources": [
-  {
-   "label": "TradingView scan (26 Nov 2026 bar)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
-  }
- ],
- "open_caveats": [
-  "no listed same-activity poultry peers",
-  "standalone read of own statements insufficient for a range"
- ],
- "tier": 3,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+  "code": "EPCO",
+  "name_ar": "مصر للدواجن",
+  "status": "no_range",
+  "price": 8.5,
+  "basis": "none (recorded point only)",
+  "review_status": "PASS (market reviewer 07:31)",
+  "range": null,
+  "width_pct": null,
+  "price_marker": null,
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": "مفيش نطاق لسهم مصر للدواجن. نقطة مسجلة بس، مش تقييم: مفيش شركات دواجن مقيدة بنفس النشاط تتقارن بيها، وقراءة مستقلة من قوائم الشركة مش كفاية لبناء نطاق. آخر سعر مسجل 8.5 بتاريخ 1 ديسمبر 2026. في آخر 52 أسبوع السعر اتحرك بين 6.02 و 13.65، وده تاريخ السهم نفسه مش نطاق.",
+  "reference_only": null,
+  "headline_ar": "مفيش نطاق لسهم مصر للدواجن. آخر سعر مسجل 8.5.",
+  "method_ar": "الطريقة: مفيش. نقطة مسجلة بس، مش تقييم.",
+  "lines_ar": [
+    "في آخر 52 أسبوع السعر اتحرك بين 6.02 و 13.65، وده تاريخ السهم نفسه مش نطاق."
+  ],
+  "confidence_ar": "ثقة صفر: مفيش نطاق.",
+  "confidence_level": "none",
+  "sources": [
+    {
+      "label": "TradingView scan (26 Nov 2026 bar)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "no listed same-activity poultry peers",
+    "standalone read of own statements insufficient for a range"
+  ],
+  "tier": 3,
+  "as_of": "2026-12-01",
+  "price_date": "2026-12-01"
 }
