@@ -1,147 +1,148 @@
 {
- "code": "GRCA",
- "name_ar": "جراند انفستمنت القابضة للاستثمارات المالية",
- "status": "range",
- "price": 34.35,
- "basis": "P/B x interpolated peer quartiles (n=9, canonical brokers table) on feed-implied group BVPS",
- "review_status": "PASS (market reviewer 07:31)",
- "range": {
-  "low": 8.14,
-  "base": 18.65,
-  "high": 28.06
- },
- "width_pct": 244.7,
- "width_definition": "high/low - 1",
- "price_marker": "above",
- "above_range_flag": true,
- "above_range_pct": 22.4,
- "multiples": {
-  "low": 1.03,
-  "base": 2.36,
-  "high": 3.55,
-  "min": 0.83,
-  "max": 4.77,
-  "labels": "interpolated quartiles of 9 brokers-table peers (GRCA excluded from its own set)"
- },
- "peers": [
-  {
-   "code": "ASPI",
-   "name_ar": "بايونيرز القابضة",
-   "pb": 0.83,
-   "price": 0.307,
-   "date": "2026-11-26",
-   "source": "جدول مقارنة شركات السمسرة"
+  "code": "GRCA",
+  "name_ar": "جراند انفستمنت القابضة للاستثمارات المالية",
+  "status": "range",
+  "price": 33.61,
+  "basis": "P/B x interpolated peer quartiles (n=9, canonical brokers table) on feed-implied group BVPS",
+  "review_status": "PASS (market reviewer 07:31)",
+  "range": {
+    "low": 8.14,
+    "base": 18.65,
+    "high": 28.06
   },
-  {
-   "code": "BTFH",
-   "name_ar": "بلتون المالية",
-   "pb": 0.96,
-   "price": 2.17,
-   "date": "2026-11-26",
-   "source": "جدول مقارنة شركات السمسرة"
+  "width_pct": 244.7,
+  "width_definition": "high/low - 1",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 19.8,
+  "multiples": {
+    "low": 1.03,
+    "base": 2.36,
+    "high": 3.55,
+    "min": 0.83,
+    "max": 4.77,
+    "labels": "interpolated quartiles of 9 brokers-table peers (GRCA excluded from its own set)"
   },
-  {
-   "code": "HRHO",
-   "name_ar": "هيرميس",
-   "pb": 1.03,
-   "price": 26.98,
-   "date": "2026-11-26",
-   "source": "جدول مقارنة شركات السمسرة"
+  "peers": [
+    {
+      "code": "ASPI",
+      "name_ar": "بايونيرز القابضة",
+      "pb": 0.83,
+      "price": 0.307,
+      "date": "2026-11-26",
+      "source": "جدول مقارنة شركات السمسرة"
+    },
+    {
+      "code": "BTFH",
+      "name_ar": "بلتون المالية",
+      "pb": 0.96,
+      "price": 2.17,
+      "date": "2026-11-26",
+      "source": "جدول مقارنة شركات السمسرة"
+    },
+    {
+      "code": "HRHO",
+      "name_ar": "هيرميس",
+      "pb": 1.03,
+      "price": 26.98,
+      "date": "2026-11-26",
+      "source": "جدول مقارنة شركات السمسرة"
+    },
+    {
+      "code": "PRMH",
+      "name_ar": null,
+      "pb": 1.38,
+      "price": 2.01,
+      "date": "2026-11-26",
+      "source": "جدول مقارنة شركات السمسرة"
+    },
+    {
+      "code": "AFDI",
+      "name_ar": null,
+      "pb": 2.36,
+      "price": 44.33,
+      "date": "2026-11-26",
+      "source": "جدول مقارنة شركات السمسرة"
+    },
+    {
+      "code": "EASB",
+      "name_ar": "المصرية العربية (ثمار) للأوراق المالية",
+      "pb": 3.51,
+      "price": 5.47,
+      "date": "2026-11-26",
+      "source": "جدول مقارنة شركات السمسرة"
+    },
+    {
+      "code": "KWIN",
+      "name_ar": null,
+      "pb": 3.55,
+      "price": 65.63,
+      "date": "2026-11-26",
+      "source": "جدول مقارنة شركات السمسرة"
+    },
+    {
+      "code": "EBSC",
+      "name_ar": "اصول إى إس بى للوساطة في الاوراق المالية",
+      "pb": 3.74,
+      "price": 1.48,
+      "date": "2026-11-26",
+      "source": "جدول مقارنة شركات السمسرة"
+    },
+    {
+      "code": "EOSB",
+      "name_ar": null,
+      "pb": 4.77,
+      "price": 1.62,
+      "date": "2026-11-26",
+      "source": "جدول مقارنة شركات السمسرة"
+    }
+  ],
+  "peer_stats": {
+    "n": 9,
+    "q1": 1.03,
+    "median": 2.36,
+    "q3": 3.55,
+    "note": "brokers table; GRCA carried in it at 4.35 (feed 4.346 agrees)"
   },
-  {
-   "code": "PRMH",
-   "name_ar": null,
-   "pb": 1.38,
-   "price": 2.01,
-   "date": "2026-11-26",
-   "source": "جدول مقارنة شركات السمسرة"
-  },
-  {
-   "code": "AFDI",
-   "name_ar": null,
-   "pb": 2.36,
-   "price": 44.33,
-   "date": "2026-11-26",
-   "source": "جدول مقارنة شركات السمسرة"
-  },
-  {
-   "code": "EASB",
-   "name_ar": "المصرية العربية (ثمار) للأوراق المالية",
-   "pb": 3.51,
-   "price": 5.47,
-   "date": "2026-11-26",
-   "source": "جدول مقارنة شركات السمسرة"
-  },
-  {
-   "code": "KWIN",
-   "name_ar": null,
-   "pb": 3.55,
-   "price": 65.63,
-   "date": "2026-11-26",
-   "source": "جدول مقارنة شركات السمسرة"
-  },
-  {
-   "code": "EBSC",
-   "name_ar": "اصول إى إس بى للوساطة في الاوراق المالية",
-   "pb": 3.74,
-   "price": 1.48,
-   "date": "2026-11-26",
-   "source": "جدول مقارنة شركات السمسرة"
-  },
-  {
-   "code": "EOSB",
-   "name_ar": null,
-   "pb": 4.77,
-   "price": 1.62,
-   "date": "2026-11-26",
-   "source": "جدول مقارنة شركات السمسرة"
-  }
- ],
- "peer_stats": {
-  "n": 9,
-  "q1": 1.03,
-  "median": 2.36,
-  "q3": 3.55,
-  "note": "brokers table; GRCA carried in it at 4.35 (feed 4.346 agrees)"
- },
- "headline_ar": "السعر 34.35 فوق النطاق التقريبي (8.14 لـ 28.06) بحوالي 22%.",
- "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.03 لـ 3.55 مرة (الربع الأول لحد الربع التالت لـ 9 شركات سمسرة من جدول المقارنة) على القيمة الدفترية للسهم 7.90 من بيانات السوق.",
- "lines_ar": [
-  "القيمة الدفترية للسهم 7.90 من بيانات السوق (السعر 34.35 على مضاعف 4.346)، سوق 26 نوفمبر 2026. أرقام بيانات السوق، مش حسابنا.",
-  "رقم بيانات السوق بيتدعم بالقوائم المجمعة المدققة: حقوق ملكية مالكي الأم 80.5 مليون في 31 مارس 2026، ورأس المال اترفع من 39 لـ 52 مليون بعدها (10.4 مليون سهم دلوقتي)، حسب القوائم.",
-  "القوائم المستقلة في 30 سبتمبر 2026 بتدي 63.7 مليون (حوالي 6.12 للسهم)، بس الشركات التسعة في الجدول على قوائم مجمعة، والجدول حامل جراند عند 4.35.",
-  "السعر 34.35 بيساوي حوالي 4.35 مرة قيمته الدفترية."
- ],
- "confidence_ar": "ثقة ضعيفة: القيمة الدفترية من بيانات السوق مش مأخوذة سطر بسطر من قوائم 30 سبتمبر، وجدول السمسرة التسع شركات مصادره مختلطة.",
- "confidence_level": "weak",
- "sources": [
-  {
-   "label": "GRCA consolidated FY2025/26 audited statements (foudalens 339366)",
-   "url": "https://foudalens.com/disclosures/GRCA.CA/financial_statement/2026-06-07_339366_339366-1.pdf",
-   "date": "2026-06-07"
-  },
-  {
-   "label": "GRCA standalone 30 Sep 2026, limited review (foudalens 297932)",
-   "url": "https://foudalens.com/disclosures/GRCA.CA/financial_statement/2026-11-16_297932_1.pdf",
-   "date": "2026-11-16"
-  },
-  {
-   "label": "TradingView scan (26 Nov 2026 bar)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
-  },
-  {
-   "label": "canonical brokers table (peer_canonical_3_brokers)",
-   "url": null,
-   "date": "2026-11-26"
-  }
- ],
- "open_caveats": [
-  "BVPS 7.90 is feed-implied; audited group book 80.5m at 31 Mar 2026 predates the 39m to 52m capital increase",
-  "standalone equity 63.69m at 30 Sep 2026 differs from group book; peers are on group books",
-  "brokers table sources mixed"
- ],
- "tier": 1,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+  "headline_ar": "السعر 33.61 فوق النطاق التقريبي (8.14 لـ 28.06) بحوالي 20%.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.03 لـ 3.55 مرة (الربع الأول لحد الربع التالت لـ 9 شركات سمسرة من جدول المقارنة) على القيمة الدفترية للسهم 7.90 من بيانات السوق.",
+  "lines_ar": [
+    "القيمة الدفترية للسهم 7.90 من بيانات السوق (السعر 33.61 على مضاعف 4.346)، سوق 26 نوفمبر 2026. أرقام بيانات السوق، مش حسابنا.",
+    "رقم بيانات السوق بيتدعم بالقوائم المجمعة المدققة: حقوق ملكية مالكي الأم 80.5 مليون في 31 مارس 2026، ورأس المال اترفع من 39 لـ 52 مليون بعدها (10.4 مليون سهم دلوقتي)، حسب القوائم.",
+    "القوائم المستقلة في 30 سبتمبر 2026 بتدي 63.7 مليون (حوالي 6.12 للسهم)، بس الشركات التسعة في الجدول على قوائم مجمعة، والجدول حامل جراند عند 4.35.",
+    "السعر 33.61 بيساوي حوالي 4.25 مرة قيمته الدفترية."
+  ],
+  "confidence_ar": "ثقة ضعيفة: القيمة الدفترية من بيانات السوق مش مأخوذة سطر بسطر من قوائم 30 سبتمبر، وجدول السمسرة التسع شركات مصادره مختلطة.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "GRCA consolidated FY2025/26 audited statements (foudalens 339366)",
+      "url": "https://foudalens.com/disclosures/GRCA.CA/financial_statement/2026-06-07_339366_339366-1.pdf",
+      "date": "2026-06-07"
+    },
+    {
+      "label": "GRCA standalone 30 Sep 2026, limited review (foudalens 297932)",
+      "url": "https://foudalens.com/disclosures/GRCA.CA/financial_statement/2026-11-16_297932_1.pdf",
+      "date": "2026-11-16"
+    },
+    {
+      "label": "TradingView scan (26 Nov 2026 bar)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "canonical brokers table (peer_canonical_3_brokers)",
+      "url": null,
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "BVPS 7.90 is feed-implied; audited group book 80.5m at 31 Mar 2026 predates the 39m to 52m capital increase",
+    "standalone equity 63.69m at 30 Sep 2026 differs from group book; peers are on group books",
+    "brokers table sources mixed"
+  ],
+  "tier": 1,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-30",
+  "below_range_pct": null
 }

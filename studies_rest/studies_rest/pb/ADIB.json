@@ -1,110 +1,110 @@
 {
- "code": "ADIB",
- "name_ar": "مصرف أبو ظبي الإسلامي",
- "price": 45.98,
- "status": "range",
- "basis": "مكرر القيمة الدفترية من 0.9225 لـ 1.525 على القيمة الدفترية 31.62 جنيه للسهم",
- "range": {
-  "low": 29.17,
-  "base": 33.36,
-  "high": 48.22
- },
- "width_pct": 65.3,
- "width_definition": "high/low - 1",
- "price_marker": "inside",
- "above_range_flag": false,
- "above_range_pct": null,
- "below_range_flag": false,
- "below_range_pct": null,
- "headline_ar": "السعر 45.98 جوه النطاق التقريبي (29.17 إلى 48.22).",
- "multiples": {
-  "low": 0.9225,
-  "base": 1.055,
-  "high": 1.525,
-  "labels": "مكرر القيمة الدفترية من 0.9225 (الربع الأول) لـ 1.525 (الربع الأعلى) في 6 شركات، والوسيط 1.055 هو الرقم الأوسط في النطاق"
- },
- "peers": [
-  {
-   "code": "CANA",
-   "name": "Suez Canal Bank SAE",
-   "value": 2.09,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
+  "code": "ADIB",
+  "name_ar": "مصرف أبو ظبي الإسلامي",
+  "price": 48.47,
+  "status": "range",
+  "basis": "مكرر القيمة الدفترية من 0.9225 لـ 1.525 على القيمة الدفترية 31.62 جنيه للسهم",
+  "range": {
+    "low": 29.17,
+    "base": 33.36,
+    "high": 48.22
   },
-  {
-   "code": "COMI",
-   "name": "Commercial International Bank - Egypt (CIB) S.A.E.",
-   "value": 1.64,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
+  "width_pct": 65.3,
+  "width_definition": "high/low - 1",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 0.5,
+  "below_range_flag": false,
+  "below_range_pct": null,
+  "headline_ar": "",
+  "multiples": {
+    "low": 0.9225,
+    "base": 1.055,
+    "high": 1.525,
+    "labels": "مكرر القيمة الدفترية من 0.9225 (الربع الأول) لـ 1.525 (الربع الأعلى) في 6 شركات، والوسيط 1.055 هو الرقم الأوسط في النطاق"
   },
-  {
-   "code": "CIEB",
-   "name": "Credit Agricole Egypt",
-   "value": 1.18,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
+  "peers": [
+    {
+      "code": "CANA",
+      "name": "Suez Canal Bank SAE",
+      "value": 2.09,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "COMI",
+      "name": "Commercial International Bank - Egypt (CIB) S.A.E.",
+      "value": 1.64,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "CIEB",
+      "name": "Credit Agricole Egypt",
+      "value": 1.18,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "EXPA",
+      "name": "Export Development Bank of Egypt",
+      "value": 0.93,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "SAUD",
+      "name": "Al Baraka Bank Egypt",
+      "value": 0.92,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "code": "FAIT",
+      "name": "Faisal Islamic Bank of Egypt",
+      "value": 0.65,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    }
+  ],
+  "peer_stats": {
+    "n": 6,
+    "mode": "q1_q3",
+    "quartiles": "interpolated (linear, position p x (n-1)); even-n median is the average of the two middle values",
+    "q1": 0.9225,
+    "median": 1.055,
+    "q3": 1.525
   },
-  {
-   "code": "EXPA",
-   "name": "Export Development Bank of Egypt",
-   "value": 0.93,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  },
-  {
-   "code": "SAUD",
-   "name": "Al Baraka Bank Egypt",
-   "value": 0.92,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  },
-  {
-   "code": "FAIT",
-   "name": "Faisal Islamic Bank of Egypt",
-   "value": 0.65,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  }
- ],
- "peer_stats": {
-  "n": 6,
-  "mode": "q1_q3",
-  "quartiles": "interpolated (linear, position p x (n-1)); even-n median is the average of the two middle values",
-  "q1": 0.9225,
-  "median": 1.055,
-  "q3": 1.525
- },
- "method_ar": "الطريقة: مكرر القيمة الدفترية من 0.9225 (الربع الأول) لـ 1.525 (الربع الأعلى) في 6 شركات، والوسيط 1.055 هو الرقم الأوسط في النطاق على القيمة الدفترية للسهم 31.62 جنيه. البنوك بتتقارن بالقيمة الدفترية قبل مكرر الربحية لأن الأرباح بتتأثر بالمخصصات.",
- "confidence_ar": "ثقة ضعيفة: المقارنة بالقيمة الدفترية بس، وعرض النطاق حوالي 65%، وعدد الأسهم من المصدر المتأخر مش مؤكد.",
- "confidence_level": "weak",
- "bvps": 31.62,
- "lines_ar": [
-  "النشاط: بنك إسلامي. بنقارنه بالقيمة الدفترية مش بالأرباح لأن مخصصات البنوك بتتحرك من سنة لسنة.",
-  "الربح 9 شهور 2026: 11,570.8 مليون جنيه مقابل 9,432.8 مليون، وربح السهم المنشور 7.28 جنيه.",
-  "حقوق ملكية المساهمين 47,429.2 مليون من قوائم 30 سبتمبر 2026 على 1,500 مليون سهم من المصدر المتأخر = 31.62 جنيه للسهم، وده حساب مش رقم منشور ومحتاج تأكيد عدد الأسهم.",
-  "المقارنة بـ 6 بنوك مصرية عندها مكرر دفترية؛ الوسيط 1.055 والربع الأعلى 1.525 مرة (الأرقام مش مقربة).",
-  "المجموعة بقت 6 بنوك بعد ما شيلنا بنك الإسكان والتعمير (HDBK) وبنك الكويت الوطني مصر (NBKE) لأن مكررهم الدفتري لسه متعارض بين المصادر؛ وأرقام بنك القاهرة (CANA) وبنك التنمية الصادرات (EXPA) وبنك فيصل (FAIT) لسه مش مؤكدة من قوائم البنوك نفسها."
- ],
- "sources": [
-  {
-   "label": "قوائم 9 شهور 2026 (مصرف أبو ظبي الإسلامي)",
-   "url": "https://foudalens.com/disclosures/ADIB.CA/financial_statement/2026-11-03_296969_2.pdf",
-   "date": "2026-11-03"
-  },
-  {
-   "label": "سعر الإقفال 26 نوفمبر 2026 (مصدر واحد متأخر)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
-  }
- ],
- "open_caveats": [
-  "عدد الأسهم من المصدر المتأخر (TradingView)، محتاج تأكيد نهائي من الإفصاح قبل النشر",
-  "القيمة الدفترية للسهم محسوبة: حقوق الملكية من القوائم مقسومة على عدد أسهم المصدر المتأخر، مش رقم منشور",
-  "نسبة كفاية رأس المال ومحفظة التمويل مش داخلة في الحساب"
- ],
- "tier": 3,
- "review_status": "PASS (market reviewer 03:17)",
- "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+  "method_ar": "الطريقة: مكرر القيمة الدفترية من 0.9225 (الربع الأول) لـ 1.525 (الربع الأعلى) في 6 شركات، والوسيط 1.055 هو الرقم الأوسط في النطاق على القيمة الدفترية للسهم 31.62 جنيه. البنوك بتتقارن بالقيمة الدفترية قبل مكرر الربحية لأن الأرباح بتتأثر بالمخصصات.",
+  "confidence_ar": "ثقة ضعيفة: المقارنة بالقيمة الدفترية بس، وعرض النطاق حوالي 65%، وعدد الأسهم من المصدر المتأخر مش مؤكد.",
+  "confidence_level": "weak",
+  "bvps": 31.62,
+  "lines_ar": [
+    "النشاط: بنك إسلامي. بنقارنه بالقيمة الدفترية مش بالأرباح لأن مخصصات البنوك بتتحرك من سنة لسنة.",
+    "الربح 9 شهور 2026: 11,570.8 مليون جنيه مقابل 9,432.8 مليون، وربح السهم المنشور 7.28 جنيه.",
+    "حقوق ملكية المساهمين 47,429.2 مليون من قوائم 30 سبتمبر 2026 على 1,500 مليون سهم من المصدر المتأخر = 31.62 جنيه للسهم، وده حساب مش رقم منشور ومحتاج تأكيد عدد الأسهم.",
+    "المقارنة بـ 6 بنوك مصرية عندها مكرر دفترية؛ الوسيط 1.055 والربع الأعلى 1.525 مرة (الأرقام مش مقربة).",
+    "المجموعة بقت 6 بنوك بعد ما شيلنا بنك الإسكان والتعمير (HDBK) وبنك الكويت الوطني مصر (NBKE) لأن مكررهم الدفتري لسه متعارض بين المصادر؛ وأرقام بنك القاهرة (CANA) وبنك التنمية الصادرات (EXPA) وبنك فيصل (FAIT) لسه مش مؤكدة من قوائم البنوك نفسها."
+  ],
+  "sources": [
+    {
+      "label": "قوائم 9 شهور 2026 (مصرف أبو ظبي الإسلامي)",
+      "url": "https://foudalens.com/disclosures/ADIB.CA/financial_statement/2026-11-03_296969_2.pdf",
+      "date": "2026-11-03"
+    },
+    {
+      "label": "سعر الإقفال 26 نوفمبر 2026 (مصدر واحد متأخر)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "عدد الأسهم من المصدر المتأخر (TradingView)، محتاج تأكيد نهائي من الإفصاح قبل النشر",
+    "القيمة الدفترية للسهم محسوبة: حقوق الملكية من القوائم مقسومة على عدد أسهم المصدر المتأخر، مش رقم منشور",
+    "نسبة كفاية رأس المال ومحفظة التمويل مش داخلة في الحساب"
+  ],
+  "tier": 3,
+  "review_status": "PASS (market reviewer 03:17)",
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-30"
 }

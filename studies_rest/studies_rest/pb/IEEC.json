@@ -1,107 +1,108 @@
 {
- "code": "IEEC",
- "name_ar": "المشروعات الصناعية والهندسية",
- "status": "range",
- "price": 0.634,
- "basis": "P/B x interpolated peer quartiles (n=4, feed; AREH excluded as real estate, CRST excluded: related-party creditors and negative operating cash flow)",
- "review_status": "PASS (market reviewer 08:01)",
- "range": {
-  "low": 0.361,
-  "base": 0.628,
-  "high": 0.905
- },
- "width_pct": 150.7,
- "width_definition": "high/low - 1",
- "price_marker": "inside",
- "above_range_flag": false,
- "above_range_pct": null,
- "multiples": {
-  "low": 1.4435320238585543,
-  "base": 2.511913957952068,
-  "high": 3.618363455461721,
-  "min": 1.202018088395992,
-  "max": 3.9740800811726995,
-  "labels": "interpolated quartiles (p x (n-1)) of 4 feed contractor peers; AREH excluded (real estate per its own board report), CRST excluded (related-party creditors 2,175.3m, operating cash flow -92.5m)"
- },
- "peers": [
-  {
-   "code": "GGCC",
-   "name_ar": "الجيزة العامة للمقاولات والاستثمار العقاري",
-   "pb": 1.202018088395992,
-   "price": 0.517,
-   "date": "2026-11-26",
-   "source": "بيانات السوق (TradingView)"
+  "code": "IEEC",
+  "name_ar": "المشروعات الصناعية والهندسية",
+  "status": "range",
+  "price": 0.716,
+  "basis": "P/B x interpolated peer quartiles (n=4, feed; AREH excluded as real estate, CRST excluded: related-party creditors and negative operating cash flow)",
+  "review_status": "PASS (market reviewer 08:01)",
+  "range": {
+    "low": 0.361,
+    "base": 0.628,
+    "high": 0.905
   },
-  {
-   "code": "ORAS",
-   "name_ar": "اوراسكوم كونستراكشون ليميتد",
-   "pb": 1.5240366690127418,
-   "price": 790,
-   "date": "2026-11-26",
-   "source": "بيانات السوق (TradingView)"
+  "width_pct": 150.7,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "multiples": {
+    "low": 1.4435320238585543,
+    "base": 2.511913957952068,
+    "high": 3.618363455461721,
+    "min": 1.202018088395992,
+    "max": 3.9740800811726995,
+    "labels": "interpolated quartiles (p x (n-1)) of 4 feed contractor peers; AREH excluded (real estate per its own board report), CRST excluded (related-party creditors 2,175.3m, operating cash flow -92.5m)"
   },
-  {
-   "code": "FNAR",
-   "name_ar": null,
-   "pb": 3.4997912468913945,
-   "price": 9.64,
-   "date": "2026-11-26",
-   "source": "بيانات السوق (TradingView)"
+  "peers": [
+    {
+      "code": "GGCC",
+      "name_ar": "الجيزة العامة للمقاولات والاستثمار العقاري",
+      "pb": 1.202018088395992,
+      "price": 0.517,
+      "date": "2026-11-26",
+      "source": "بيانات السوق (TradingView)"
+    },
+    {
+      "code": "ORAS",
+      "name_ar": "اوراسكوم كونستراكشون ليميتد",
+      "pb": 1.5240366690127418,
+      "price": 790,
+      "date": "2026-11-26",
+      "source": "بيانات السوق (TradingView)"
+    },
+    {
+      "code": "FNAR",
+      "name_ar": null,
+      "pb": 3.4997912468913945,
+      "price": 9.64,
+      "date": "2026-11-26",
+      "source": "بيانات السوق (TradingView)"
+    },
+    {
+      "code": "NCCW",
+      "name_ar": "النصر للأعمال المدنية",
+      "pb": 3.9740800811726995,
+      "price": 5.17,
+      "date": "2026-11-26",
+      "source": "بيانات السوق (TradingView)"
+    }
+  ],
+  "peer_stats": {
+    "n": 4,
+    "q1": 1.4435,
+    "median": 2.5119,
+    "q3": 3.6184,
+    "note": "one contractor set per reviewer ruling 2026-11-29, same multiples as the NCCW card; AREH excluded (real estate per its own board report), CRST excluded (related-party creditors 2,175.3m, operating cash flow -92.5m)"
   },
-  {
-   "code": "NCCW",
-   "name_ar": "النصر للأعمال المدنية",
-   "pb": 3.9740800811726995,
-   "price": 5.17,
-   "date": "2026-11-26",
-   "source": "بيانات السوق (TradingView)"
-  }
- ],
- "peer_stats": {
-  "n": 4,
-  "q1": 1.4435,
-  "median": 2.5119,
-  "q3": 3.6184,
-  "note": "one contractor set per reviewer ruling 2026-11-29, same multiples as the NCCW card; AREH excluded (real estate per its own board report), CRST excluded (related-party creditors 2,175.3m, operating cash flow -92.5m)"
- },
- "headline_ar": "السعر 0.634 جوه النطاق التقريبي (0.361 لـ 0.905).",
- "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.44 لـ 3.62 مرة (الربع الأول لحد الربع التالت لـ 4 شركات مقاولات من بيانات السوق) على القيمة الدفترية للسهم 0.25 من قوائم مراجعة 30 سبتمبر 2026.",
- "lines_ar": [
-  "4 شركات مقاولات من بيانات السوق (أرقام بيانات السوق، مش حسابنا)، سوق 26 نوفمبر: GGCC 1.2020، ORAS 1.5240، FNAR 3.4998، NCCW 3.9741.",
-  "AREH اتشالت من المقارنة لأنها شركة عقارية حسب تقرير مجلس إدارتها، وCRST اتشالت لأن عليها دائنين لأطراف ذات علاقة 2,175.3 مليون وتدفقها التشغيلي ناقص 92.5 مليون، فدفترها مش مقارنة نضيفة. CRST بتتداول عادي (آخر سعر 26 نوفمبر 1.39).",
-  "رقم GGCC في بيانات السوق بيتأكد من قوائمها المجمعة: القيمة الاسمية 20 قرش للسهم وعدد الأسهم 2,164,070,000 بعد زيادة رأس المال في فبراير 2026، وحقوق ملكية مالكي الأم 950.3 مليون في 30 سبتمبر 2026، يعني 0.439 للسهم والسعر 0.517 يدي حوالي 1.18 مرة، قريب من رقم بيانات السوق، حسب القوائم.",
-  "ORAS بتصدر قوائمها بالدولار.",
-  "السعر 0.634 بيساوي 2.54 مرة قيمته الدفترية 0.25، ووسيط الشركات الأربعة 2.51 مرة، يعني السهم عند الوسيط تقريبا.",
-  "القيمة الدفترية 0.25 لـ IEEC من قوائمها المستقلة (قوائم الشركة لوحدها، من غير عمود حقوق أقلية) في 30 سبتمبر 2026، حسب القوائم. CRST قوائمها مستقلة كمان، فاختلاف الأساس مش سبب استبعادها. دفتر GGCC وORAS وFNAR وNCCW مجمع، فالمقارنة فيها اختلاف أساس."
- ],
- "confidence_ar": "ثقة ضعيفة: 4 شركات مقاولات من بيانات السوق بس، وواحدة منهم (ORAS) بتقارير بالدولار. دفتر IEEC مستقل ودفتر الشركات التانية الأربعة مجمع، فالمقارنة فيها اختلاف أساس.",
- "confidence_level": "weak",
- "sources": [
-  {
-   "label": "قوائم IEEC 30 سبتمبر 2026 (مراجعة)",
-   "url": null,
-   "date": "2026-09-30"
-  },
-  {
-   "label": "TradingView scan (26 Nov 2026 bar)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
-  },
-  {
-   "label": "GGCC consolidated 9M 2026, capital note 14 (foudalens 298540)",
-   "url": null,
-   "date": "2026-11-25"
-  }
- ],
- "open_caveats": [
-  "AREH excluded: real-estate company per its own board report (foudalens 297631)",
-  "CRST excluded: related-party creditors 2,175.3m and operating cash flow -92.5m (both IEEC and CRST statements are standalone, so basis is not the reason); it trades normally (last 26 Nov, 1.39)",
-  "ORAS reports in USD",
-  "GGCC feed book corroborated by filings: nominal 0.20, 2,164,070,000 shares, BVPS 0.439, implied P/B 1.18 vs feed 1.2020",
-  "IEEC own BVPS 0.25 is from standalone statements (single-entity cover, no minority column, 30 Sep 2026)",
-  "basis mismatch: IEEC book standalone vs GGCC/ORAS/FNAR/NCCW group books"
- ],
- "tier": 1,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+  "headline_ar": "السعر 0.716 جوه النطاق التقريبي (0.361 لـ 0.905).",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.44 لـ 3.62 مرة (الربع الأول لحد الربع التالت لـ 4 شركات مقاولات من بيانات السوق) على القيمة الدفترية للسهم 0.25 من قوائم مراجعة 30 سبتمبر 2026.",
+  "lines_ar": [
+    "4 شركات مقاولات من بيانات السوق (أرقام بيانات السوق، مش حسابنا)، سوق 26 نوفمبر: GGCC 1.2020، ORAS 1.5240، FNAR 3.4998، NCCW 3.9741.",
+    "AREH اتشالت من المقارنة لأنها شركة عقارية حسب تقرير مجلس إدارتها، وCRST اتشالت لأن عليها دائنين لأطراف ذات علاقة 2,175.3 مليون وتدفقها التشغيلي ناقص 92.5 مليون، فدفترها مش مقارنة نضيفة. CRST بتتداول عادي (آخر سعر 26 نوفمبر 1.39).",
+    "رقم GGCC في بيانات السوق بيتأكد من قوائمها المجمعة: القيمة الاسمية 20 قرش للسهم وعدد الأسهم 2,164,070,000 بعد زيادة رأس المال في فبراير 2026، وحقوق ملكية مالكي الأم 950.3 مليون في 30 سبتمبر 2026، يعني 0.439 للسهم والسعر 0.517 يدي حوالي 1.18 مرة، قريب من رقم بيانات السوق، حسب القوائم.",
+    "ORAS بتصدر قوائمها بالدولار.",
+    "السعر 0.716 بيساوي 2.86 مرة قيمته الدفترية 0.25، ووسيط الشركات الأربعة 2.51 مرة، يعني السهم عند الوسيط تقريبا.",
+    "القيمة الدفترية 0.25 لـ IEEC من قوائمها المستقلة (قوائم الشركة لوحدها، من غير عمود حقوق أقلية) في 30 سبتمبر 2026، حسب القوائم. CRST قوائمها مستقلة كمان، فاختلاف الأساس مش سبب استبعادها. دفتر GGCC وORAS وFNAR وNCCW مجمع، فالمقارنة فيها اختلاف أساس."
+  ],
+  "confidence_ar": "ثقة ضعيفة: 4 شركات مقاولات من بيانات السوق بس، وواحدة منهم (ORAS) بتقارير بالدولار. دفتر IEEC مستقل ودفتر الشركات التانية الأربعة مجمع، فالمقارنة فيها اختلاف أساس.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "قوائم IEEC 30 سبتمبر 2026 (مراجعة)",
+      "url": null,
+      "date": "2026-09-30"
+    },
+    {
+      "label": "TradingView scan (26 Nov 2026 bar)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "GGCC consolidated 9M 2026, capital note 14 (foudalens 298540)",
+      "url": null,
+      "date": "2026-11-25"
+    }
+  ],
+  "open_caveats": [
+    "AREH excluded: real-estate company per its own board report (foudalens 297631)",
+    "CRST excluded: related-party creditors 2,175.3m and operating cash flow -92.5m (both IEEC and CRST statements are standalone, so basis is not the reason); it trades normally (last 26 Nov, 1.39)",
+    "ORAS reports in USD",
+    "GGCC feed book corroborated by filings: nominal 0.20, 2,164,070,000 shares, BVPS 0.439, implied P/B 1.18 vs feed 1.2020",
+    "IEEC own BVPS 0.25 is from standalone statements (single-entity cover, no minority column, 30 Sep 2026)",
+    "basis mismatch: IEEC book standalone vs GGCC/ORAS/FNAR/NCCW group books"
+  ],
+  "tier": 1,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-30",
+  "below_range_pct": null
 }
