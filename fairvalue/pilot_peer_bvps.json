@@ -1306,8 +1306,8 @@
     "base_date": "2026-11-26"
    },
    "UEFM": {
-    "eps": 32.03230148048452,
-    "source": "store close 476.0 on 2026-11-26 / printed multiple 14.86 (error up to +-0.03%)",
+    "eps": 32.4047,
+    "source": "inputs.json UEFM base (field:eps.main)",
     "base_date": "2026-11-26"
    },
    "SCFM": {
