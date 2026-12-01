@@ -238,13 +238,19 @@ def main():
     recon = recons[-1] if recons else None
     # (c) the chain: sessions after as_of, one by one, while a stored bar exists and the session is complete enough
     chain, chain_rows, chain_held, ext, tv_gap = [], {}, {}, {}, None
-    chain_ent = []
+    chain_ent = []; held_codes = []
     if TV_CLOSE and not as_of_cap:
         alive = {c for c, v in bars.items() if v and str(v[-1][0]) == as_of}       # codes whose last official bar is as_of: only these can chain
+        # Deliberately held out of the chain (reviewer ruling 2026-12-01): no row, no bar and no reference is taken from the scan for them.
+        # old_close_hold = live_common.HOLD_OLD_CLOSE (prev-close mismatch under investigation, no 29 Nov bar either);
+        # close_unconfirmed = SWDY and AMIA (post-cutoff scan print differs from the earlier 14:25 bar, same volume; reviewer ruling 2026-12-01) and ASCM, whose 30 Nov scan value is +25% on 26 Nov and only a 29 Nov bar chained, so its whole 29+30 chain is withheld.
+        HELD_TV = {c: ('old_close_hold' if c in HOLD_OLD_CLOSE else 'close_unconfirmed') for c in list(HOLD_OLD_CLOSE) + ['ASCM', 'SWDY', 'AMIA']}
+        held_codes = [{'code': c, 'reason': HELD_TV[c]} for c in sorted(HELD_TV) if c in alive]
         prev_n = cnt.get(as_of, 0); d = next_session(as_of)
         while d and d in days:
             rows_d = days[d]['rows']; c_rows, c_ent, c_held, c_ext, c_alive = {}, [], [], {}, set()
             for c in sorted(alive):
+                if c in HELD_TV: continue                                  # deliberately held: never counted, never given a row or a bar
                 r = rows_d.get(c)
                 if not r:
                     skipped[d][c] = 'tv_no_bar'; continue
@@ -271,7 +277,8 @@ def main():
                     x.update(fire_type='close_tv', source=TV_SRC, confirmed_by_starta=False, vol_basis='tv_not_final' if (TV_VOLUME_RULES and (k == 'volspike' or e['locked_combo'])) else None,
                              label_ar='إقفال TradingView')
                     c_ent.append(x)
-            need = max(20, -(-9 * prev_n // 10))                   # same 90% rule as the official sessions, against the codes in the session before
+            base_n = prev_n if chain else len(alive) - len(held_codes)   # first step: the codes this run expects a row for today = alive minus the deliberately held
+            need = max(20, -(-9 * base_n // 10))                   # same 90% rule as the official sessions, against the codes in the session before
             if len(c_rows) < need:
                 skipped[d]['_tv_incomplete'] = '%d of %d needed' % (len(c_rows), need)
                 tv_gap = {'date': d, 'reason': 'tv_session_incomplete', 'rows': len(c_rows), 'needed': need}; break
@@ -286,7 +293,7 @@ def main():
     tv_date = chain[-1] if chain else ''
     tv_rows = chain_rows[tv_date] if chain else {}
     for r in tv_rows.values(): r['chain_first'] = chain[0]
-    tv_held = chain_held[tv_date] if chain else []
+    tv_held = (chain_held[tv_date] if chain else []) + held_codes
     tv_series = {c: [[b[0], b[1], b[2], b[3], b[4], b[5]] for b in bl] for c, bl in ext.items()}
     en = sorted(entries.values(), key=lambda x: (x['fired_at'], x['code'], x['signal']))
     cn = collections.Counter(x['status'] for x in en)
