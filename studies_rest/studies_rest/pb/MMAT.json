@@ -3,7 +3,7 @@
   "name_ar": "مرسى مرسى علم للتنمية السياحية",
   "status": "range",
   "price": 4.83,
-  "basis": "P/B, BVPS 0.485 (equity 24,256,019 at 30 Sep 2026 / 50m shares), loss-making so no P/E, 4 listed hotels and tourism names (ELWA 0.65, PHTV 2.74, MHOT 3.50, SDTI 8.73), MMAT excluded, interpolated q1 2.22 / median 3.12 / q3 4.81",
+  "basis": "P/B, BVPS 0.485 (equity 24,256,019 at 30 Sep 2026 / 50m shares), loss-making so no P/E, 4 listed hotels and tourism names (ELWA 0.67, PHTV 2.80, MHOT 3.74, SDTI 8.72), MMAT excluded, interpolated q1 2.27 / median 3.27 / q3 4.99",
   "review_status": "PENDING (v3)",
   "range": {
     "low": 1.1,
@@ -37,7 +37,7 @@
       "date": "2026-11-16"
     },
     {
-      "label": "أسعار ومضاعفات الشركات المقارنة (مسح TradingView، 28 نوفمبر 2026، شمعة 26 نوفمبر)",
+      "label": "أسعار ومضاعفات الشركات المقارنة (مسح TradingView، إقفال 1 ديسمبر 2026، وSDTI 30 نوفمبر 2026)",
       "url": "https://scanner.tradingview.com/egypt/scan",
       "date": "2026-12-01"
     }
@@ -70,7 +70,7 @@
       "value": 0.67,
       "price": null,
       "date": "2026-12-01",
-      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
+      "source": "إقفال 1 ديسمبر 2026، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
     },
     {
       "code": "PHTV",
@@ -80,7 +80,7 @@
       "value": 2.8,
       "price": null,
       "date": "2026-12-01",
-      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
+      "source": "إقفال 1 ديسمبر 2026، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
     },
     {
       "code": "MHOT",
@@ -90,7 +90,7 @@
       "value": 3.74,
       "price": null,
       "date": "2026-12-01",
-      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
+      "source": "إقفال 1 ديسمبر 2026، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
     },
     {
       "code": "SDTI",
@@ -100,7 +100,7 @@
       "value": 8.72,
       "price": null,
       "date": "2026-11-30",
-      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
+      "source": "إقفال 30 نوفمبر 2026، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
     }
   ],
   "peer_stats": {
