@@ -4,8 +4,8 @@
   "tier": 3,
   "status": "range",
   "as_of": "2026-11-26",
-  "price": 13.99,
-  "price_date": "2026-11-30",
+  "price": 13.9,
+  "price_date": "2026-12-01",
   "basis": "P/B (bank). BVPS 15.82 EGP = parent equity 28,470.5m EGP (consolidated 9M stmt) / 1,800m shares (count NOT read in statement; 1.8bn inferred: capital 13.6bn issued + 4.4bn paid under increase account at inferred par 10, matches feed). Peers: canonical QA bank P/B table, 7 banks ex EXPA (HDBK/NBKE not in the table), interpolated quartiles.",
   "review_status": "PASS (market reviewer 03:17)",
   "range": {
@@ -18,8 +18,8 @@
   "price_marker": "below",
   "above_range_flag": false,
   "above_range_pct": null,
-  "below_range_pct": -15.8,
-  "headline_ar": "السهم عند 13.99 تحت أقل نطاق محسوب (16.61) بحوالي 15.8%.",
+  "below_range_pct": -16.3,
+  "headline_ar": "السهم عند 13.90 تحت أقل نطاق محسوب (16.61) بحوالي 16.3%.",
   "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.05 لـ 1.545 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي لـ 7 بنوك من جدول المقارنة المستخدم، والأساس هو الوسيط 1.27) على القيمة الدفترية للسهم 15.82 جنيه.",
   "lines_ar": [
     "أرباح 9 شهور 2026 (نصيب مساهمي البنك): 4,827.8 مليون جنيه، بنمو حوالي 12% عن 4,313.4 مليون إجمالي نفس الفترة من 2025 (قوائم مجمعة حتى 30 سبتمبر 2026). الربع التالت لوحده 934.5 مليون، أقل بحوالي 44% من 1,666.1 مليون في الربع التالت من 2025.",

@@ -2,7 +2,7 @@
   "code": "MASR",
   "name_ar": "مدينة مصر للإسكان والتعمير",
   "status": "range",
-  "price": 6.74,
+  "price": 6.7,
   "basis": "P/B x interpolated peer quartiles (n=11, 11-name statements-matched developers panel)",
   "review_status": "PASS (market reviewer 08:01)",
   "range": {
@@ -15,16 +15,16 @@
   "price_marker": "below",
   "above_range_flag": false,
   "above_range_pct": null,
-  "below_range_pct": -33.3,
+  "below_range_pct": -33.7,
   "no_range_reason_ar": null,
   "reference_only": null,
-  "headline_ar": "السعر 6.74 تحت النطاق التقريبي (10.10 لـ 11.95) بحوالي 33.3%.",
+  "headline_ar": "السعر 6.70 تحت النطاق التقريبي (10.10 لـ 11.95) بحوالي 33.7%.",
   "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.6050 لـ 1.9000 مرة (الربع الأول لحد الربع التالت لـ لوحة 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم) على القيمة الدفترية للسهم 6.2916.",
   "lines_ar": [
     "القيمة الدفترية للسهم 6.29 = (حقوق الملكية 13,368.5 مليون ناقص 176.9 مليون حقوق أقلية) على 2,096.7 مليون سهم، من قوائم 9 شهور 2026.",
     "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.42، EMFD 0.88، PHDC 1.60، AMER 1.61، TMGH 1.63، ELSH 1.67، OCDI 1.78، ORHD 1.87، EHDR 1.93، OBRI 2.37، HELI 2.41.",
     "في 8 شركات تانية في بيانات السوق من غير دفتر مؤرخ (ZMID وCOPR وTANM وUNIT وCCRS وNHPS وMAAL وUTOP)، مذكورين للسياق بس ومش داخلين في الحساب. PRDC وDAPH مستبعدين لتعارض أرقامهم، وROTO مستبعدة بالحكم، وGPIM وMENA وEALR مضاعفاتهم مشوهة، وATLC نشاطها تأجير تمويلي.",
-    "السعر 6.74 يعني 1.07 مرة الدفترية."
+    "السعر 6.70 يعني 1.07 مرة الدفترية."
   ],
   "confidence_ar": "ثقة ضعيفة: 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم، والمضاعفات منتشرة من 0.42 لـ 2.41 مرة.",
   "confidence_level": "weak",
@@ -52,7 +52,7 @@
   ],
   "tier": 2,
   "as_of": "2026-11-26",
-  "price_date": "2026-11-30",
+  "price_date": "2026-12-01",
   "eps": null,
   "multiples": {
     "low": 1.605,
