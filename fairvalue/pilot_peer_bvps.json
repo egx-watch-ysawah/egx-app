@@ -938,6 +938,275 @@
     "source": "inputs.json AXPH base (field:eps.main)",
     "base_date": "2026-11-26"
    }
+  },
+  "AIDC": {
+   "ASPI": {
+    "bvps": 0.3698795180722892,
+    "source": "store close 0.307 on 2026-11-26 / printed multiple 0.83 (error up to +-0.60%)",
+    "base_date": "2026-11-26"
+   },
+   "BTFH": {
+    "bvps": 2.25,
+    "source": "inputs.json BTFH base (text:basis)",
+    "base_date": "2026-11-26"
+   },
+   "HRHO": {
+    "bvps": 26.16,
+    "source": "inputs.json HRHO base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   },
+   "PRMH": {
+    "bvps": 1.4565217391304348,
+    "source": "store close 2.01 on 2026-11-26 / printed multiple 1.38 (error up to +-0.36%)",
+    "base_date": "2026-11-26"
+   },
+   "EASB": {
+    "bvps": 1.8523,
+    "source": "inputs.json EASB base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "KWIN": {
+    "bvps": 18.2857,
+    "source": "inputs.json KWIN base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "EBSC": {
+    "bvps": 0.4018,
+    "source": "inputs.json EBSC base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "EOSB": {
+    "bvps": 0.411,
+    "source": "inputs.json EOSB base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "GRCA": {
+    "bvps": 7.9,
+    "source": "inputs.json GRCA base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   }
+  },
+  "EGCH": {
+   "MFPC": {
+    "bvps": 16.49775784753363,
+    "source": "store close 36.79 on 2026-11-26 / printed multiple 2.23 (error up to +-0.22%)",
+    "base_date": "2026-11-26"
+   },
+   "SKPC": {
+    "bvps": 5.999999999999999,
+    "source": "store close 14.7 on 2026-11-26 / printed multiple 2.45 (error up to +-0.20%)",
+    "base_date": "2026-11-26"
+   },
+   "ABUK": {
+    "bvps": 25.60627177700348,
+    "source": "store close 73.49 on 2026-11-26 / printed multiple 2.87 (error up to +-0.17%)",
+    "base_date": "2026-11-26"
+   }
+  },
+  "RREI": {
+   "PHDC": {
+    "bvps": 7.0874999999999995,
+    "source": "store close 11.34 on 2026-11-26 / printed multiple 1.6 (error up to +-0.31%)",
+    "base_date": "2026-11-26"
+   },
+   "ORHD": {
+    "bvps": 5.586,
+    "source": "inputs.json ORHD base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   },
+   "OBRI": {
+    "bvps": 8.98,
+    "source": "inputs.json OBRI base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "ELSH": {
+    "bvps": 6.2272,
+    "source": "inputs.json ELSH base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "EHDR": {
+    "bvps": 1.0406,
+    "source": "inputs.json EHDR base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "ELKA": {
+    "bvps": 3.3529,
+    "source": "inputs.json ELKA base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "EMFD": {
+    "bvps": 13.920454545454545,
+    "source": "store close 12.25 on 2026-11-26 / printed multiple 0.88 (error up to +-0.57%)",
+    "base_date": "2026-11-26"
+   },
+   "TMGH": {
+    "bvps": 48.744,
+    "source": "inputs.json TMGH base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   },
+   "HELI": {
+    "bvps": 2.61,
+    "source": "inputs.json HELI base (field:bvps)",
+    "base_date": "2026-11-26"
+   },
+   "AMER": {
+    "bvps": 2.142857142857143,
+    "source": "store close 3.45 on 2026-11-26 / printed multiple 1.61 (error up to +-0.31%)",
+    "base_date": "2026-11-26"
+   },
+   "OCDI": {
+    "bvps": 13.281,
+    "source": "inputs.json OCDI base (field:bvps)",
+    "base_date": "2026-11-26"
+   }
+  },
+  "SCEM": {
+   "MCQE": {
+    "bvps": 44.37992428118285,
+    "source": "store close 173.49 on 2026-11-26 / printed multiple 3.9092 (error up to +-0.00%)",
+    "base_date": "2026-11-26"
+   },
+   "MBSC": {
+    "bvps": 90.96171338791036,
+    "source": "store close 330.0 on 2026-11-26 / printed multiple 3.6279 (error up to +-0.00%)",
+    "base_date": "2026-11-26"
+   },
+   "SVCE": {
+    "bvps": 15.662650602409638,
+    "source": "store close 8.45 on 2026-11-26 / printed multiple 0.5395 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   }
+  },
+  "SEIG": {
+   "NARE": {
+    "bvps": 18.7851,
+    "source": "inputs.json NARE base (text:basis)",
+    "base_date": "2026-11-26"
+   },
+   "BINV": {
+    "bvps": 27.153558052434455,
+    "source": "store close 52.2 on 2026-11-26 / printed multiple 1.9224 (error up to +-0.00%)",
+    "base_date": "2026-11-26"
+   },
+   "ODIN": {
+    "bvps": 0.691378307149947,
+    "source": "store close 2.02 on 2026-11-26 / printed multiple 2.9217 (error up to +-0.00%)",
+    "base_date": "2026-11-26"
+   }
+  },
+  "UNIT": {
+   "HELI": {
+    "bvps": 2.61,
+    "source": "inputs.json HELI base (field:bvps)",
+    "base_date": "2026-11-26"
+   },
+   "OBRI": {
+    "bvps": 8.98,
+    "source": "inputs.json OBRI base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "EHDR": {
+    "bvps": 1.0406,
+    "source": "inputs.json EHDR base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "ORHD": {
+    "bvps": 5.586,
+    "source": "inputs.json ORHD base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   },
+   "OCDI": {
+    "bvps": 13.281,
+    "source": "inputs.json OCDI base (field:bvps)",
+    "base_date": "2026-11-26"
+   },
+   "ELSH": {
+    "bvps": 6.2272,
+    "source": "inputs.json ELSH base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "TMGH": {
+    "bvps": 48.744,
+    "source": "inputs.json TMGH base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   },
+   "AMER": {
+    "bvps": 2.142857142857143,
+    "source": "store close 3.45 on 2026-11-26 / printed multiple 1.61 (error up to +-0.31%)",
+    "base_date": "2026-11-26"
+   },
+   "PHDC": {
+    "bvps": 7.0874999999999995,
+    "source": "store close 11.34 on 2026-11-26 / printed multiple 1.6 (error up to +-0.31%)",
+    "base_date": "2026-11-26"
+   },
+   "EMFD": {
+    "bvps": 13.920454545454545,
+    "source": "store close 12.25 on 2026-11-26 / printed multiple 0.88 (error up to +-0.57%)",
+    "base_date": "2026-11-26"
+   },
+   "ELKA": {
+    "bvps": 3.3529,
+    "source": "inputs.json ELKA base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   }
+  },
+  "ZMID": {
+   "HELI": {
+    "bvps": 2.61,
+    "source": "inputs.json HELI base (field:bvps)",
+    "base_date": "2026-11-26"
+   },
+   "OBRI": {
+    "bvps": 8.98,
+    "source": "inputs.json OBRI base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "EHDR": {
+    "bvps": 1.0406,
+    "source": "inputs.json EHDR base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "ORHD": {
+    "bvps": 5.586,
+    "source": "inputs.json ORHD base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   },
+   "OCDI": {
+    "bvps": 13.281,
+    "source": "inputs.json OCDI base (field:bvps)",
+    "base_date": "2026-11-26"
+   },
+   "ELSH": {
+    "bvps": 6.2272,
+    "source": "inputs.json ELSH base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   },
+   "TMGH": {
+    "bvps": 48.744,
+    "source": "inputs.json TMGH base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   },
+   "AMER": {
+    "bvps": 2.142857142857143,
+    "source": "store close 3.45 on 2026-11-26 / printed multiple 1.61 (error up to +-0.31%)",
+    "base_date": "2026-11-26"
+   },
+   "PHDC": {
+    "bvps": 7.0874999999999995,
+    "source": "store close 11.34 on 2026-11-26 / printed multiple 1.6 (error up to +-0.31%)",
+    "base_date": "2026-11-26"
+   },
+   "EMFD": {
+    "bvps": 13.920454545454545,
+    "source": "store close 12.25 on 2026-11-26 / printed multiple 0.88 (error up to +-0.57%)",
+    "base_date": "2026-11-26"
+   },
+   "ELKA": {
+    "bvps": 3.3529,
+    "source": "inputs.json ELKA base (field:bvps.main)",
+    "base_date": "2026-11-26"
+   }
   }
  }
 }
