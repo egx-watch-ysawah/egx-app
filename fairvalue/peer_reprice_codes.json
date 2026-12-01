@@ -20,6 +20,7 @@
   "EOSB",
   "FNAR",
   "GMCI",
+  "HELI",
   "IDRE",
   "ISPH",
   "LCSW",
@@ -33,13 +34,14 @@
   "RREI",
   "SCEM",
   "SEIG",
+  "SMFR",
   "SNFC",
   "TANM",
   "UEFM",
   "UNIT",
   "ZMID"
  ],
- "batch": 4,
+ "batch": 5,
  "guard_exempt": [
   "ACTF",
   "AIDC",
