@@ -4,6 +4,8 @@ import React, { useEffect, useState } from 'react';
 import { applyTemplatePb } from '../multiples';
 import { useStatus, useCur } from './StockStatus';
 import { useLiveQ } from './LivePrice';
+import { loadSlim, slimOf } from '../rangesSlim';
+import { provisionalView, DIRECTION_WITHHELD_LINE } from '../rangewords';
 import { isLiveCode } from '../livepx';
 
 // Decision card for one stock, inside the الفني tab. Reads the same fair-value file the fair-value tab reads.
@@ -76,6 +78,8 @@ const T = (t: any) => String(t == null ? '' : t).split(/(\d[\d.,]*%)/).map((x, i
 // the six individually studied stocks (file carries its own Arabic lines); the card only lays them out
 function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, src }: { d: any; price: number | null; pdt: string; prev?: number; style: any; head: any; foot: any; stl?: string; stlTr?: boolean; nt?: boolean; src?: string }) {
   const cw = useCur(String(d.code || '')).word || 'جنيه';
+  const [slimR, setSlimR] = useState<any>(null); useEffect(() => { let on = true; Promise.resolve(loadSlim()).then((x: any) => on && setSlimR(x)).catch(() => {}); return () => { on = false; }; }, []);
+  const prov = provisionalView(slimOf(slimR, String(d.code || ''))); // data flags price_provisional / direction_withheld, null on old data
   const lq = useLiveQ(isLiveCode(String(d.code || '')) ? String(d.code) : ''); const liveOn = !!lq && !lq.stale && !lq.over; // live block above: this card speaks of the close, so 'السعر' never carries two numbers
   const rg = d.range && typeof d.range.low === 'number' && typeof d.range.high === 'number' ? d.range : null;
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
@@ -122,14 +126,14 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   return <section className="dc" aria-label="ملخص القرار">{style}{head}
     <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg && !holdNo ? 'نطاق تقريبي' : 'مفيش نطاق'}</span><span className="dc-pbt w">{tag}</span></div>
     {holdNo ? null : <p className="dc-ft" style={{ marginTop: 8 }}>{T(d.method_ar)}</p>}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.low_label ? <p className="dc-ft">الحد الأدنى: {T(mlab.low_label)}</p> : null}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.high_label ? <p className="dc-ft">الحد الأعلى: {T(mlab.high_label)}</p> : null}
-    {price != null && pdt ? <div className="dc-px"><N v={price} /><small>{cw}{nt ? '، آخر إقفال عندنا ' + dateAr(pdt).split(' ').slice(1).join(' ') + (src ? ' حسب ' + src : '') + '، وتاريخ آخر تداول مش معروف' : '، إقفال ' + dateAr(pdt)}{holdFl ? ' (قيد التأكيد)' : ''}</small></div> : null}
+    {price != null && pdt ? <div className="dc-px"><N v={price} /><small>{cw}{nt ? '، آخر إقفال عندنا ' + dateAr(pdt).split(' ').slice(1).join(' ') + (src ? ' حسب ' + src : '') + '، وتاريخ آخر تداول مش معروف' : '، ' + (prov && !holdFl ? prov.label : 'إقفال ' + dateAr(pdt))}{holdFl ? ' (قيد التأكيد)' : ''}</small></div> : null}
     {show ? <div className="dc-rg">نطاق تقريبي: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b> {cw}.</div> : null}
     {show && rg.low !== rg.high ? <><div className="dc-bar" role="img" aria-label="السعر مقابل النطاق">
       <div className="dc-ov" style={{ left: X(rg.low) + '%', width: Math.max(1, X(rg.high) - X(rg.low)) + '%' }} />
       {pm != null && price != null && <><div className="dc-pt" style={{ left: X(pm) + '%' }} /><div className="dc-pl" style={{ left: Math.min(88, Math.max(12, X(pm))) + '%' }}><bdi dir="ltr">{f2(price)}</bdi></div></>}
     </div>
     <div className="dc-ax" style={{ position: 'relative', height: 20, display: 'block' }}>{X(rg.high) - X(rg.low) < 24 ? <span style={{ position: 'absolute', left: Math.min(90, Math.max(10, (X(rg.low) + X(rg.high)) / 2)) + '%', transform: 'translateX(-50%)' }}>{f2(rg.low)} إلى {f2(rg.high)}</span> : <><span style={{ position: 'absolute', left: Math.min(94, Math.max(6, X(rg.low))) + '%', transform: 'translateX(-50%)' }}>{f2(rg.low)}</span><span style={{ position: 'absolute', left: Math.min(94, Math.max(6, X(rg.high))) + '%', transform: 'translateX(-50%)' }}>{f2(rg.high)}</span></>}</div></> : null}
-    {head1 != null ? <div className="dc-v">{T(liveOn ? String(head1).replace(/^السعر /, 'الإقفال ') : head1)}</div> : <div className="dc-v">{liveOn ? 'الإقفال' : 'السعر'} {pos} النطاق التقريبي ({f2(rg.low)} إلى {f2(rg.high)}).<span>ده وصف للأرقام الحالية، مش حكم.</span></div>}
+    {prov && prov.withheld && show && !stl ? <div className="dc-v">{DIRECTION_WITHHELD_LINE}</div> : head1 != null ? <div className="dc-v">{T(liveOn ? String(head1).replace(/^السعر /, 'الإقفال ') : head1)}</div> : <div className="dc-v">{liveOn ? 'الإقفال' : 'السعر'} {pos} النطاق التقريبي ({f2(rg.low)} إلى {f2(rg.high)}).<span>ده وصف للأرقام الحالية، مش حكم.</span></div>}
     {cardSays && edgeTxt ? <div className="dc-v" data-tag="band_edge">{T(edgeTxt)}</div> : null}
     {!holdNo && !same && price != null && typeof d.price === 'number' ? <p className="dc-ft">الأرقام والسطور تحت محسوبة على سعر {f2(d.price)} يوم {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}{pdt ? <>، والسعر المعروض فوق <bdi dir="ltr">{f2(price)}</bdi> بتاريخ {dateAr(pdt).split(' ').slice(1).join(' ')}</> : null}.</p> : null}
     {show ? pending : null}
