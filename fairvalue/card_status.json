@@ -1,0 +1,1403 @@
+{
+ "schema": 2,
+ "as_of": "2026-11-30",
+ "contract": "One row per store-flagged code, dimensions kept apart. price_check: independent_match = a second PROVIDER publishes the same session close to the cent, same_provider_match = the store fetch and the scanner agree but both are TradingView (one chain, not corroboration), single = one provider only, retracted = a withdrawn claim. bar_wrong is separate: a known-wrong bar inside the active window blocks the chart and the indicators whether or not the close is settled. card_release: may the decision card be shown. chart_release: may the chart and indicators be shown; a known-bad bar blocks it. valuation_hold: may a valuation be shown, separate from the price. status release = card released and valuation clear. second_source records the nearest published close from another source with its own session, never a same-session match it is not.",
+ "label_ar": "غير مؤكد بقوائم الشركة",
+ "counts": {
+  "flagged": 20,
+  "release": 0,
+  "withhold": 20,
+  "card_pending": 20,
+  "chart_blocked": 8,
+  "valuation_hold": 5
+ },
+ "release": [],
+ "withhold": [
+  "ARAB",
+  "CRST",
+  "DGTZ",
+  "DTPP",
+  "EALR",
+  "EASB",
+  "EOSB",
+  "GRCA",
+  "GSSC",
+  "HBCO",
+  "INEG",
+  "KWIN",
+  "MAAL",
+  "MOIN",
+  "NARE",
+  "NIPH",
+  "OCPH",
+  "PHGC",
+  "SCFM",
+  "TYCN"
+ ],
+ "range_hold": {
+  "count": 31,
+  "breakdown": {
+   "above_high_over_100": 29,
+   "withheld_range": 1,
+   "stripped_base": 1
+  },
+  "note": "above_high_over_100 = a current price more than twice the computed high; withheld_range = a computed range held out of display with its legacy numbers in a research file; stripped_base = a range removed because the base is unsupported. These are range holds only; price and chart gates are counted separately.",
+  "rows": {
+   "CAED": {
+    "code": "CAED",
+    "price": 104.25,
+    "price_date": "2026-11-30",
+    "high": 5.5,
+    "ratio": 18.95,
+    "base": 0.275,
+    "base_source": "field:eps.main",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (18.9x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "SUGR": {
+    "code": "SUGR",
+    "price": 50.05,
+    "price_date": "2026-11-30",
+    "high": 2.99,
+    "ratio": 16.74,
+    "base": 0.2269,
+    "base_source": "field:eps.main",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (16.7x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "SNFC": {
+    "code": "SNFC",
+    "price": 11.21,
+    "price_date": "2026-11-30",
+    "high": 1.37,
+    "ratio": 8.18,
+    "base": 0.2885,
+    "base_source": "text:basis",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (8.2x the high)",
+    "base_uncertain": true,
+    "five_filings": false
+   },
+   "MENA": {
+    "code": "MENA",
+    "price": 6.68,
+    "price_date": "2026-11-30",
+    "high": 0.824,
+    "ratio": 8.11,
+    "base": 0.4303,
+    "base_source": "text:basis",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (8.1x the high)",
+    "base_uncertain": true,
+    "five_filings": false
+   },
+   "GPIM": {
+    "code": "GPIM",
+    "price": 1.55,
+    "price_date": "2026-11-26",
+    "high": 0.2196,
+    "ratio": 7.06,
+    "base": 0.1156,
+    "base_source": "text:basis",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (7.1x the high)",
+    "base_uncertain": true,
+    "five_filings": false
+   },
+   "VERT": {
+    "code": "VERT",
+    "price": 3.64,
+    "price_date": "2026-11-30",
+    "high": 0.5569,
+    "ratio": 6.54,
+    "base": 0.0612,
+    "base_source": "field:eps.main",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (6.5x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "BIOC": {
+    "code": "BIOC",
+    "price": 388.11,
+    "price_date": "2026-11-30",
+    "high": 67.9,
+    "ratio": 5.72,
+    "base": 3.69,
+    "base_source": "field:eps.base",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (5.7x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "LUTS": {
+    "code": "LUTS",
+    "price": 0.648,
+    "price_date": "2026-11-30",
+    "high": 0.1284,
+    "ratio": 5.05,
+    "base": 0.00642,
+    "base_source": "field:eps.main",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (5.0x the high)",
+    "base_uncertain": false,
+    "five_filings": true
+   },
+   "AMES": {
+    "code": "AMES",
+    "price": 40.5,
+    "price_date": "2026-11-30",
+    "high": 8.74,
+    "ratio": 4.63,
+    "base": 0.2056,
+    "base_source": "field:eps.main",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (4.6x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "INFI": {
+    "code": "INFI",
+    "price": 136.57,
+    "price_date": "2026-11-30",
+    "high": 32.27,
+    "ratio": 4.23,
+    "base": 2.66,
+    "base_source": "field:eps.base",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (4.2x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "IDRE": {
+    "code": "IDRE",
+    "price": 38.63,
+    "price_date": "2026-11-26",
+    "high": 9.8,
+    "ratio": 3.94,
+    "base": 4.1341,
+    "base_source": "field:bvps.main",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (3.9x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "ADRI": {
+    "code": "ADRI",
+    "price": 13.87,
+    "price_date": "2026-11-30",
+    "high": 3.58,
+    "ratio": 3.87,
+    "base": 0.5436,
+    "base_source": "field:bvps.main",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (3.9x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "NHPS": {
+    "code": "NHPS",
+    "price": 59.42,
+    "price_date": "2026-11-30",
+    "high": 15.71,
+    "ratio": 3.78,
+    "base": 1.5417,
+    "base_source": "field:eps.main",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (3.8x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "EALR": {
+    "code": "EALR",
+    "price": 295.46,
+    "price_date": "2026-11-30",
+    "high": 83.9,
+    "ratio": 3.52,
+    "base": 14.0538,
+    "base_source": "text:basis",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (3.5x the high)",
+    "base_uncertain": true,
+    "five_filings": false
+   },
+   "AIFI": {
+    "code": "AIFI",
+    "price": 2.5,
+    "price_date": "2026-11-26",
+    "high": 0.7317,
+    "ratio": 3.42,
+    "base": 0.0797,
+    "base_source": "field:own_bvps",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (3.4x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "AMPI": {
+    "code": "AMPI",
+    "price": 2.32,
+    "price_date": "2026-11-30",
+    "high": 0.6889,
+    "ratio": 3.37,
+    "base": 0.1047,
+    "base_source": "field:bvps.main",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (3.4x the high)",
+    "base_uncertain": false,
+    "five_filings": true
+   },
+   "SDTI": {
+    "code": "SDTI",
+    "price": 84.08,
+    "price_date": "2026-11-26",
+    "high": 25.9,
+    "ratio": 3.25,
+    "base": 1.295,
+    "base_source": "field:eps.main",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (3.2x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "NIPH": {
+    "code": "NIPH",
+    "price": 280.01,
+    "price_date": "2026-11-30",
+    "high": 89.6,
+    "ratio": 3.13,
+    "base": 4.48,
+    "base_source": "field:eps.base",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (3.1x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "AALR": {
+    "code": "AALR",
+    "price": 228,
+    "price_date": "2026-11-30",
+    "high": 80.98,
+    "ratio": 2.82,
+    "base": 4.049,
+    "base_source": "field:eps.main",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (2.8x the high)",
+    "base_uncertain": false,
+    "five_filings": true
+   },
+   "MOED": {
+    "code": "MOED",
+    "price": 0.46,
+    "price_date": "2026-11-26",
+    "high": 0.1664,
+    "ratio": 2.76,
+    "base": 0.0073,
+    "base_source": "field:eps.main",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (2.8x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "MEPA": {
+    "code": "MEPA",
+    "price": 1.28,
+    "price_date": "2026-11-26",
+    "high": 0.4721,
+    "ratio": 2.71,
+    "base": 0.3497,
+    "base_source": "text:foudalens.com/disclosures/MEPA.CA/financial_statement/2026-11-16_297874_1.pdf (9M to 30 September 2026): equity 229.0m / 655m shares = 0.3497",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (2.7x the high)",
+    "base_uncertain": true,
+    "five_filings": false
+   },
+   "AMII": {
+    "code": "AMII",
+    "price": 8.29,
+    "price_date": "2026-11-30",
+    "high": 3.32,
+    "ratio": 2.5,
+    "base": 1.425,
+    "base_source": "text:lines_ar[0]",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (2.5x the high)",
+    "base_uncertain": true,
+    "five_filings": false
+   },
+   "ICID": {
+    "code": "ICID",
+    "price": 17.87,
+    "price_date": "2026-11-30",
+    "high": 7.33,
+    "ratio": 2.44,
+    "base": 1.228,
+    "base_source": "text:basis",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (2.4x the high)",
+    "base_uncertain": true,
+    "five_filings": false
+   },
+   "CPME": {
+    "code": "CPME",
+    "price": 35.5,
+    "price_date": "2026-11-30",
+    "high": 15.38,
+    "ratio": 2.31,
+    "base": 10.8313,
+    "base_source": "text:basis",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (2.3x the high)",
+    "base_uncertain": true,
+    "five_filings": false
+   },
+   "UTOP": {
+    "code": "UTOP",
+    "price": 81.25,
+    "price_date": "2026-11-30",
+    "high": 37.27,
+    "ratio": 2.18,
+    "base": 3.857391555555555,
+    "base_source": "derived:8,679,131 x 4/3 / 3,000,000 = 3.857392",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (2.2x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "AMER": {
+    "code": "AMER",
+    "price": 3.45,
+    "price_date": "2026-11-26",
+    "high": 1.62,
+    "ratio": 2.13,
+    "base": 0.182,
+    "base_source": "field:eps.base",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (2.1x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "ZEOT": {
+    "code": "ZEOT",
+    "price": 12.77,
+    "price_date": "2026-11-26",
+    "high": 6.1,
+    "ratio": 2.09,
+    "base": 0.3048,
+    "base_source": "field:eps.main",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (2.1x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "MMAT": {
+    "code": "MMAT",
+    "price": 4.84,
+    "price_date": "2026-11-30",
+    "high": 2.33,
+    "ratio": 2.08,
+    "base": 0.485,
+    "base_source": "text:basis",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (2.1x the high)",
+    "base_uncertain": true,
+    "five_filings": false
+   },
+   "DOMT": {
+    "code": "DOMT",
+    "price": 24.64,
+    "price_date": "2026-11-30",
+    "high": 12.2,
+    "ratio": 2.02,
+    "base": 0.926,
+    "base_source": "field:eps.main",
+    "route": "market_multiples",
+    "reason": "price more than 100% above the computed high (2.0x the high)",
+    "base_uncertain": false,
+    "five_filings": false
+   },
+   "AFMC": {
+    "code": "AFMC",
+    "price": null,
+    "price_date": "2026-11-30",
+    "high": null,
+    "ratio": null,
+    "base": null,
+    "base_source": "withheld: the range is built on the legacy base, which is retracted from display; the labelled-figure route carries the multiple",
+    "withheld_range": true,
+    "route": "market_multiples",
+    "reason": "the range is withheld from display: the range is built on the legacy base, which is retracted from display; the labelled-figure route carries the multiple",
+    "base_uncertain": true,
+    "five_filings": true
+   },
+   "ACAMD": {
+    "code": "ACAMD",
+    "price": null,
+    "price_date": null,
+    "high": null,
+    "ratio": null,
+    "base": null,
+    "base_source": "retracted: no sourced same-date equity and share pair",
+    "retracted_base_withheld": true,
+    "retraction": "both pairs are withdrawn: the cited disclosure has no equity and no share count, so neither BVPS can be built from it",
+    "route": "market_multiples",
+    "reason": "the legacy base is unsupported and retracted, so the range was stripped: route to the market-multiple record",
+    "base_uncertain": true,
+    "five_filings": true,
+    "stripped": true
+   }
+  }
+ },
+ "rows": {
+  "ARAB": {
+   "status": "withhold",
+   "reason": "one session prints 0.1449 between 0.2141 and 0.2085, a single misadjusted bar; the close and every other bar are consistent",
+   "close": 0.289,
+   "close_date": "2026-11-30",
+   "price_check": "same_provider_match",
+   "price_reason": "the store close matches the peer_compare scan of the same session, but both are one provider chain (TradingView store fetch and TradingView scanner), so this is not independent corroboration",
+   "close_check": "same_provider_scan",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": true,
+   "bar_wrong_reason": "the 2025-03-11 session prints 0.1449 between 0.2141 and 0.2085, inside the active window, with no dated session record to settle it",
+   "chart_evidence": {
+    "verdict": "blocked",
+    "why": "the 2025-03-11 bar is known wrong and no dated session record settles it",
+    "evidence": [],
+    "in_window_jumps": [
+     "2025-03-11",
+     "2025-03-12"
+    ]
+   },
+   "price_evidence": null,
+   "second_source": {
+    "source": "stockanalysis.com/quote/egx/ARAB/history/",
+    "value": 0.252,
+    "session": "2026-11-26",
+    "store_close_same_session": 0.252,
+    "delta": 0.0,
+    "matches_to_the_cent": true,
+    "covers_latest_session": false
+   },
+   "card_release": "pending",
+   "chart_release": "blocked",
+   "valuation_hold": "clear",
+   "valuation_reason": null,
+   "route_hold": false,
+   "denominator": null,
+   "cause": "bad_bar",
+   "jump_date": "2025-03-11",
+   "jumps": [
+    "2025-03-11",
+    "2025-03-12"
+   ],
+   "in_window": true,
+   "retracted_claim": null,
+   "sources": [
+    "store/ARAB.json bars",
+    "almezan.news/241850 (rights issue, entitlement 16 Mar 2025)"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  },
+  "CRST": {
+   "status": "withhold",
+   "reason": "round trip -41% then +36% with no free session record to say whether it was a real move or a capital-reduction adjustment",
+   "close": 1.3,
+   "close_date": "2026-11-30",
+   "price_check": "single",
+   "price_reason": "only the store fetch covers the latest session; the independent attempt returned no data (no attempt)",
+   "close_check": "one_provider",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": true,
+   "bar_wrong_reason": "the 2025-09-22 session falls 41% and the next rises 36%, the round-trip signature of a misadjusted bar, inside the active window with no dated session record to settle it; the cause is unresolved, so the chart is blocked rather than labelled",
+   "chart_evidence": {
+    "verdict": "blocked",
+    "why": "the 2025-09-22 round trip is unresolved and its signature matches a misadjusted bar",
+    "evidence": [],
+    "in_window_jumps": [
+     "2025-09-22",
+     "2025-09-23"
+    ]
+   },
+   "price_evidence": null,
+   "second_source": null,
+   "card_release": "pending",
+   "chart_release": "blocked",
+   "valuation_hold": "clear",
+   "valuation_reason": null,
+   "route_hold": false,
+   "denominator": null,
+   "cause": "unknown",
+   "jump_date": "2025-09-22",
+   "jumps": [
+    "2025-09-22",
+    "2025-09-23"
+   ],
+   "in_window": true,
+   "retracted_claim": null,
+   "sources": [
+    "store/CRST.json bars",
+    "almezan.news/241842 (capital reduction and name change, Mar 2025)"
+   ],
+   "settles": "the EGX session record for 22 Sep 2025"
+  },
+  "DGTZ": {
+   "status": "withhold",
+   "reason": "a 5x single session in 2024, outside the window, so no current number depends on it; the cause is unresolved",
+   "close": 2.09,
+   "close_date": "2026-11-30",
+   "price_check": "same_provider_match",
+   "price_reason": "the store close matches the peer_compare scan of the same session, but both are one provider chain (TradingView store fetch and TradingView scanner), so this is not independent corroboration",
+   "close_check": "same_provider_scan",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "released",
+    "why": "no jump inside the active window",
+    "evidence": [],
+    "in_window_jumps": []
+   },
+   "price_evidence": null,
+   "second_source": null,
+   "card_release": "pending",
+   "chart_release": "released",
+   "valuation_hold": "hold",
+   "valuation_reason": "no computed range: no base",
+   "route_hold": true,
+   "denominator": null,
+   "cause": "historical",
+   "jump_date": "2024-02-29",
+   "jumps": [
+    "2024-02-29"
+   ],
+   "in_window": false,
+   "retracted_claim": null,
+   "sources": [
+    "store/DGTZ.json jumps_detail"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  },
+  "DTPP": {
+   "status": "withhold",
+   "reason": "the only jump is outside the 420-session window; the 3-for-1 bonus of 22 Oct 2026 is already in the share count (22,400,000) and in the adjusted series",
+   "close": 59.22,
+   "close_date": "2026-11-30",
+   "price_check": "single",
+   "price_reason": "only one provider covers the latest session; the independent check covers 2026-11-29 only (stockanalysis.com/quote/egx/DTPP/ at 59.56, store 59.56 there)",
+   "close_check": "one_provider",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "released",
+    "why": "no jump inside the active window",
+    "evidence": [],
+    "in_window_jumps": []
+   },
+   "price_evidence": null,
+   "second_source": {
+    "source": "stockanalysis.com/quote/egx/DTPP/",
+    "value": 59.56,
+    "session": "2026-11-29",
+    "store_close_same_session": 59.56,
+    "delta": 0.0,
+    "matches_to_the_cent": true,
+    "covers_latest_session": false
+   },
+   "card_release": "pending",
+   "chart_release": "released",
+   "valuation_hold": "clear",
+   "valuation_reason": null,
+   "route_hold": false,
+   "denominator": null,
+   "cause": "historical",
+   "jump_date": "2024-11-25",
+   "jumps": [
+    "2024-11-25"
+   ],
+   "in_window": false,
+   "retracted_claim": null,
+   "sources": [
+    "store/DTPP.json",
+    "foudalens.com/ar/news/63592 (capital 28m to 112m EGP, 22,400,000 shares, reference 1:4)"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  },
+  "EALR": {
+   "status": "withhold",
+   "reason": "both jumps predate the window; the stock trades a few thousand shares a day so the moves are real but irrelevant to the current bar",
+   "close": 295.46,
+   "close_date": "2026-11-30",
+   "price_check": "single",
+   "price_reason": "only one provider covers the latest session; the independent check covers 2026-11-26 only (stockanalysis.com/quote/egx/EALR/ at 285.66, store 285.66 there)",
+   "close_check": "one_provider",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "released",
+    "why": "no jump inside the active window",
+    "evidence": [],
+    "in_window_jumps": []
+   },
+   "price_evidence": null,
+   "second_source": {
+    "source": "stockanalysis.com/quote/egx/EALR/",
+    "value": 285.66,
+    "session": "2026-11-26",
+    "store_close_same_session": 285.66,
+    "delta": 0.0,
+    "matches_to_the_cent": true,
+    "covers_latest_session": false
+   },
+   "card_release": "pending",
+   "chart_release": "released",
+   "valuation_hold": "hold",
+   "valuation_reason": "price more than 100% above the computed high (3.5x the high)",
+   "route_hold": false,
+   "denominator": null,
+   "cause": "historical",
+   "jump_date": "2024-07-16",
+   "jumps": [
+    "2023-10-22",
+    "2024-07-16"
+   ],
+   "in_window": false,
+   "retracted_claim": null,
+   "sources": [
+    "store/EALR.json bars"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  },
+  "EASB": {
+   "status": "withhold",
+   "reason": "the three 2023 jumps are the same numbers three times (4.102108 to 5.127635), duplicate rows in the raw history, all outside the window",
+   "close": 5.65,
+   "close_date": "2026-11-30",
+   "price_check": "same_provider_match",
+   "price_reason": "the store close matches the peer_compare scan of the same session, but both are one provider chain (TradingView store fetch and TradingView scanner), so this is not independent corroboration",
+   "close_check": "same_provider_scan",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "released",
+    "why": "no jump inside the active window",
+    "evidence": [],
+    "in_window_jumps": []
+   },
+   "price_evidence": null,
+   "second_source": {
+    "source": "stockanalysis.com/quote/egx/EASB/history/",
+    "value": 5.6,
+    "session": "2026-11-23",
+    "store_close_same_session": 5.6,
+    "delta": 0.0,
+    "matches_to_the_cent": true,
+    "covers_latest_session": false
+   },
+   "card_release": "pending",
+   "chart_release": "released",
+   "valuation_hold": "clear",
+   "valuation_reason": null,
+   "route_hold": false,
+   "denominator": null,
+   "cause": "bad_raw_rows",
+   "jump_date": "2023-11-02",
+   "jumps": [
+    "2023-10-26",
+    "2023-10-31",
+    "2023-11-02"
+   ],
+   "in_window": false,
+   "retracted_claim": null,
+   "sources": [
+    "store/EASB.json jumps_detail"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  },
+  "EOSB": {
+   "status": "withhold",
+   "reason": "the only jump is from 2022, outside the window",
+   "close": 1.6,
+   "close_date": "2026-11-30",
+   "price_check": "same_provider_match",
+   "price_reason": "the store close matches the peer_compare scan of the same session, but both are one provider chain (TradingView store fetch and TradingView scanner), so this is not independent corroboration",
+   "close_check": "same_provider_scan",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "released",
+    "why": "no jump inside the active window",
+    "evidence": [],
+    "in_window_jumps": []
+   },
+   "price_evidence": null,
+   "second_source": {
+    "source": "stockanalysis.com/quote/egx/EOSB/history/",
+    "value": 1.61,
+    "session": "2026-11-16",
+    "store_close_same_session": 1.65,
+    "delta": -0.04,
+    "matches_to_the_cent": false,
+    "covers_latest_session": false
+   },
+   "card_release": "pending",
+   "chart_release": "released",
+   "valuation_hold": "clear",
+   "valuation_reason": null,
+   "route_hold": false,
+   "denominator": null,
+   "cause": "historical",
+   "jump_date": "2022-03-03",
+   "jumps": [
+    "2022-03-03"
+   ],
+   "in_window": false,
+   "retracted_claim": null,
+   "sources": [
+    "store/EOSB.json bars"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  },
+  "GRCA": {
+   "status": "withhold",
+   "reason": "+27% on volume 5,700 to 445,692, a real move; the 0.3333 bonus of 9 Sep 2026 is already in the 10.4m share count",
+   "close": 33.61,
+   "close_date": "2026-11-30",
+   "price_check": "same_provider_match",
+   "price_reason": "the store close matches the peer_compare scan of the same session, but both are one provider chain (TradingView store fetch and TradingView scanner), so this is not independent corroboration",
+   "close_check": "same_provider_scan",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "blocked_unverified",
+    "why": "the 2025-08-18 move carries a real-move label and no dated session record; the label is not evidence",
+    "evidence": [],
+    "in_window_jumps": [
+     "2025-08-18"
+    ]
+   },
+   "price_evidence": null,
+   "second_source": {
+    "source": "stockanalysis.com/quote/egx/GRCA/history/",
+    "value": 34.35,
+    "session": "2026-11-26",
+    "store_close_same_session": 34.35,
+    "delta": 0.0,
+    "matches_to_the_cent": true,
+    "covers_latest_session": false
+   },
+   "card_release": "pending",
+   "chart_release": "blocked",
+   "valuation_hold": "clear",
+   "valuation_reason": null,
+   "route_hold": false,
+   "denominator": null,
+   "cause": "real_move",
+   "jump_date": "2025-08-18",
+   "jumps": [
+    "2025-08-18"
+   ],
+   "in_window": true,
+   "retracted_claim": null,
+   "sources": [
+    "store/GRCA.json bars",
+    "egksco-online.com bonus calendar (9 Sep 2026)",
+    "studies_rest/pb/GRCA.json lines_ar (capital 39m to 52m, 10.4m shares)"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  },
+  "GSSC": {
+   "status": "withhold",
+   "reason": "the only jump is outside the window",
+   "close": 227.66,
+   "close_date": "2026-11-30",
+   "price_check": "same_provider_match",
+   "price_reason": "the store close matches the peer_compare scan of the same session, but both are one provider chain (TradingView store fetch and TradingView scanner), so this is not independent corroboration",
+   "close_check": "same_provider_scan",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "released",
+    "why": "no jump inside the active window",
+    "evidence": [],
+    "in_window_jumps": []
+   },
+   "price_evidence": null,
+   "second_source": {
+    "source": "stockanalysis.com/quote/egx/GSSC/history/",
+    "value": 225.25,
+    "session": "2026-11-26",
+    "store_close_same_session": 225.25,
+    "delta": 0.0,
+    "matches_to_the_cent": true,
+    "covers_latest_session": false
+   },
+   "card_release": "pending",
+   "chart_release": "released",
+   "valuation_hold": "clear",
+   "valuation_reason": null,
+   "route_hold": false,
+   "denominator": null,
+   "cause": "historical",
+   "jump_date": "2024-11-03",
+   "jumps": [
+    "2024-11-03"
+   ],
+   "in_window": false,
+   "retracted_claim": null,
+   "sources": [
+    "store/GSSC.json bars"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  },
+  "HBCO": {
+   "status": "withhold",
+   "reason": "a market-wide slump day (EGX lost 47bn EGP) plus an FRA statement the next morning postponing the company capital increase; the 0.8 bonus of 15 Jul 2026 is already in the 72m share count",
+   "close": 10.92,
+   "close_date": "2026-11-30",
+   "price_check": "single",
+   "price_reason": "only the store fetch covers the latest session; the independent attempt returned no data (stockanalysis.com/quote/egx/HBCO/ (page returned no data))",
+   "close_check": "one_provider",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "blocked_unverified",
+    "why": "the 2026-09-21 move carries a real-move label and no dated session record for that bar",
+    "evidence": [],
+    "in_window_jumps": [
+     "2026-09-21",
+     "2026-09-22",
+     "2026-09-27"
+    ]
+   },
+   "price_evidence": null,
+   "second_source": null,
+   "card_release": "pending",
+   "chart_release": "blocked",
+   "valuation_hold": "clear",
+   "valuation_reason": null,
+   "route_hold": false,
+   "denominator": "BVPS 2.2798 = equity 164.15m / 72,000,000 shares (statement note 12, 30 Jun 2026); capital 72.0m at par 1 and the printed EPS 0.57 on 41.26m profit both imply the same 72m post-bonus count, so the denominator matches the bonus basis",
+   "cause": "real_move",
+   "jump_date": "2026-09-21",
+   "jumps": [
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-27"
+   ],
+   "in_window": true,
+   "retracted_claim": null,
+   "sources": [
+    "store/HBCO.json bars",
+    "egyin.com/article/148621",
+    "foudalens.com/ar/news/294964",
+    "egyptke.com/271651"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  },
+  "INEG": {
+   "status": "withhold",
+   "reason": "9M 2026 results were published 15 Nov 2026 and a board-minutes correction went out 16 Nov; the move and the rebound are real",
+   "close": 0.363,
+   "close_date": "2026-11-30",
+   "price_check": "single",
+   "price_reason": "only the store fetch covers the latest session; the independent attempt returned no data (stockanalysis.com/quote/egx/INEG/ (page returned no data))",
+   "close_check": "one_provider",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": true,
+   "bar_wrong_reason": "the 2025-11-16 session prints 0.2253 between 0.3832 and 0.3480 and reverses on the next open, inside the active window, with no dated session record for the bar itself",
+   "chart_evidence": {
+    "verdict": "blocked",
+    "why": "the 2026-11-16 bar opens at 0.2412 after a 0.3832 close, closes 0.2253 and is back at 0.3581 the next open: out of line with both neighbours and reversing on the open. The dated disclosures coincide with the date but do not explain a 41% cut, and the cited minutes correction has no readable content, so the bar stays unverified",
+    "evidence": [
+     {
+      "date": "2026-11-15",
+      "what": "9M 2026 results published 15:21 (profit 2,095,887 against a 78,925 loss a year earlier): good news, so it cannot explain a 41% fall",
+      "source": "foudalens.com/ar/news/347395"
+     },
+     {
+      "date": "2026-11-16",
+      "what": "a minutes correction is cited with no readable content",
+      "source": "numbstr.com disclosure reference only, content unverified"
+     }
+    ],
+    "in_window_jumps": [
+     "2026-11-16",
+     "2026-11-17"
+    ]
+   },
+   "price_evidence": null,
+   "second_source": null,
+   "card_release": "pending",
+   "chart_release": "blocked",
+   "valuation_hold": "clear",
+   "valuation_reason": null,
+   "route_hold": false,
+   "denominator": null,
+   "cause": "real_move",
+   "jump_date": "2026-11-16",
+   "jumps": [
+    "2024-11-27",
+    "2026-11-16",
+    "2026-11-17"
+   ],
+   "in_window": true,
+   "retracted_claim": null,
+   "sources": [
+    "store/INEG.json bars",
+    "foudalens.com/ar/news/347395",
+    "numbstr.com disclosure 16 Nov 2026"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  },
+  "KWIN": {
+   "status": "withhold",
+   "reason": "+32% on 56,543 shares against 3,964 the session before, no corporate action found",
+   "close": 69.17,
+   "close_date": "2026-11-30",
+   "price_check": "same_provider_match",
+   "price_reason": "the store close matches the peer_compare scan of the same session, but both are one provider chain (TradingView store fetch and TradingView scanner), so this is not independent corroboration",
+   "close_check": "same_provider_scan",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "blocked_unverified",
+    "why": "the 2025-04-15 move has no dated session record; a volume comparison is not evidence",
+    "evidence": [],
+    "in_window_jumps": [
+     "2025-04-15"
+    ]
+   },
+   "price_evidence": null,
+   "second_source": {
+    "source": "stockanalysis.com/quote/egx/KWIN/history/",
+    "value": 65.63,
+    "session": "2026-11-26",
+    "store_close_same_session": 65.63,
+    "delta": 0.0,
+    "matches_to_the_cent": true,
+    "covers_latest_session": false
+   },
+   "card_release": "pending",
+   "chart_release": "blocked",
+   "valuation_hold": "clear",
+   "valuation_reason": null,
+   "route_hold": false,
+   "denominator": null,
+   "cause": "real_move",
+   "jump_date": "2025-04-15",
+   "jumps": [
+    "2023-12-05",
+    "2024-03-03",
+    "2024-07-03",
+    "2025-04-15"
+   ],
+   "in_window": true,
+   "retracted_claim": null,
+   "sources": [
+    "store/KWIN.json bars"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  },
+  "MAAL": {
+   "status": "withhold",
+   "reason": "the only jump is outside the window",
+   "close": 6.39,
+   "close_date": "2026-11-30",
+   "price_check": "single",
+   "price_reason": "only one provider covers the latest session; the independent check covers 2026-11-26 only (stockanalysis.com/quote/egx/MAAL/ at 6.18, store 6.18 there)",
+   "close_check": "one_provider",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "released",
+    "why": "no jump inside the active window",
+    "evidence": [],
+    "in_window_jumps": []
+   },
+   "price_evidence": null,
+   "second_source": {
+    "source": "stockanalysis.com/quote/egx/MAAL/",
+    "value": 6.18,
+    "session": "2026-11-26",
+    "store_close_same_session": 6.18,
+    "delta": 0.0,
+    "matches_to_the_cent": true,
+    "covers_latest_session": false
+   },
+   "card_release": "pending",
+   "chart_release": "released",
+   "valuation_hold": "clear",
+   "valuation_reason": null,
+   "route_hold": false,
+   "denominator": null,
+   "cause": "historical",
+   "jump_date": "2024-01-08",
+   "jumps": [
+    "2024-01-08"
+   ],
+   "in_window": false,
+   "retracted_claim": null,
+   "sources": [
+    "store/MAAL.json bars"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  },
+  "MOIN": {
+   "status": "withhold",
+   "reason": "two free-share distributions (May 2025 and entitlement 11 Jan 2026) leave the series on mixed bases, so the study base has to be checked against the post-bonus share count first",
+   "close": 31.99,
+   "close_date": "2026-11-30",
+   "price_check": "same_provider_match",
+   "price_reason": "the store close matches the peer_compare scan of the same session, but both are one provider chain (TradingView store fetch and TradingView scanner), so this is not independent corroboration",
+   "close_check": "same_provider_scan",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "blocked_unverified",
+    "why": "two free-share distributions leave the series on mixed bases and no dated session record fixes the bars",
+    "evidence": [],
+    "in_window_jumps": [
+     "2025-04-29",
+     "2025-04-30",
+     "2026-01-08"
+    ]
+   },
+   "price_evidence": null,
+   "second_source": null,
+   "card_release": "pending",
+   "chart_release": "blocked",
+   "valuation_hold": "hold",
+   "valuation_reason": "post-bonus share count not yet checked against the study EPS base (two free-share distributions, May 2025 and entitlement 11 Jan 2026)",
+   "route_hold": true,
+   "denominator": null,
+   "cause": "corporate_action",
+   "jump_date": "2026-01-08",
+   "jumps": [
+    "2023-10-09",
+    "2024-05-09",
+    "2025-04-29",
+    "2025-04-30",
+    "2026-01-08"
+   ],
+   "in_window": true,
+   "retracted_claim": null,
+   "sources": [
+    "store/MOIN.json bars",
+    "egyin.com/article/97583",
+    "mubasher.info/news/4442307"
+   ],
+   "settles": "the post-bonus share count against the study EPS base"
+  },
+  "NARE": {
+   "status": "withhold",
+   "reason": "two separate things, neither of them verified: the 2026-11-30 close rests on a single source, and the 2024-06-27 session is a 4x move (1.014 to 4.074) with no free record to say whether it was a capital reduction or a bad row",
+   "close": 13.32,
+   "close_date": "2026-11-30",
+   "price_check": "single",
+   "price_reason": "only the store fetch covers the latest session; the independent attempt returned no data (no attempt)",
+   "close_check": "one_provider",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "released",
+    "why": "no jump inside the active window",
+    "evidence": [],
+    "in_window_jumps": []
+   },
+   "price_evidence": null,
+   "second_source": null,
+   "card_release": "pending",
+   "chart_release": "released",
+   "valuation_hold": "clear",
+   "valuation_reason": null,
+   "route_hold": false,
+   "denominator": null,
+   "cause": "unknown",
+   "jump_date": "2024-06-27",
+   "jumps": [
+    "2024-06-27"
+   ],
+   "in_window": false,
+   "retracted_claim": null,
+   "sources": [
+    "store/NARE.json jumps_detail"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close, and the EGX record for 27 Jun 2024"
+  },
+  "NIPH": {
+   "status": "withhold",
+   "reason": "the 6 Aug 2025 bar prints 26.04 between 40.60 and 39.92 (-35.9% then +53.3%), so the series is inconsistent inside the active window; the correct value is unknown. The close and percentage cited earlier came from an undated quote widget on a news page, not from that session, and are retracted: they are not used to repair the bar. The neighbouring bars alone cannot supply the right value or prove the adjustment scale, and the current close verification is retracted with them",
+   "close": 280.01,
+   "close_date": "2026-11-30",
+   "price_check": "single",
+   "price_reason": "only one provider covers the latest session; the independent check covers 2026-11-26 only (stockanalysis.com/quote/egx/NIPH/history/ at 276.0, store 276.0 there)",
+   "close_check": "one_provider",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": true,
+   "bar_wrong_reason": "the 2025-08-06 session prints 26.0378 between 40.596 and 39.9236, inside the active window; the dated rights record puts the ex-rights session on 12 August 2025, not there",
+   "chart_evidence": {
+    "verdict": "blocked",
+    "why": "the 2025-08-06 bar is known wrong and the dated rights record rules out an ex-rights cause there",
+    "evidence": [],
+    "in_window_jumps": [
+     "2025-08-06",
+     "2025-08-07"
+    ]
+   },
+   "price_evidence": {
+    "as_of": "2026-11-30",
+    "bars_changed": false,
+    "record": [
+     {
+      "date": "2025-08-06",
+      "fact": "the listing committee approved 20,000,000 separate rights, capital 300,000,000 to 500,000,000 EGP, new shares at par 10 with no issue costs, rights tradable apart from the share under code EGS92401C016",
+      "source": "almezan.news/245372 (6 August 2025), almalnews.com/2069286 (6 August 2025)"
+     },
+     {
+      "date": "2025-08-11",
+      "fact": "last session with the right attached; the share trades ex-rights from 12 August 2025, rights trade 12 August to 9 September 2025, subscription closes 14 September 2025",
+      "source": "alborsaanews.com/2025/08/11/1907433 (11 August 2025), almalnews.com/2069286"
+     },
+     {
+      "date": "2025-08-12",
+      "fact": "the store moves 40.576 to 46.100 (+13.6%) where a 2-for-3 rights at par 10 against a 40.576 cum price implies a mechanical fall to about 28.35 (computed from the dated terms: (3 x 40.576 + 2 x 10) / 5); no ex-rights step appears anywhere in the series",
+      "source": "store/NIPH.json bars"
+     },
+     {
+      "date": "2025-08-06",
+      "fact": "the bar prints 26.0378 between 40.596 and 39.9236; the dated corporate-action record puts the rights decision on that date and the ex-rights session on 12 August, so a rights adjustment does not explain a fall there",
+      "source": "store/NIPH.json bars"
+     },
+     {
+      "date": "2026-11-26",
+      "fact": "a second provider matches the 26 November 2026 session to the cent (stockanalysis 276.00, store 276.00). That page does not publish 30 November 2026, so the latest session still has one provider and no claim is made for it",
+      "source": "stockanalysis.com/quote/egx/NIPH/history/ (last row 26 November 2026), store/NIPH.json"
+     }
+    ],
+    "conclusion": "the 26 November 2026 session is confirmed by a second provider; the 30 November session and the series basis are not. The 2025-08-06 value stays unknown: the dated record rules out the ex-rights session as the cause and the neighbours cannot supply the number",
+    "unknown": [
+     "the 2025-08-06 close",
+     "the adjustment basis of the series around August 2025"
+    ],
+    "settles": "a dated session record for 6 August 2025, or a re-fetch that states its adjustment basis; the chart stays blocked until then"
+   },
+   "second_source": {
+    "source": "stockanalysis.com/quote/egx/NIPH/history/",
+    "value": 276.0,
+    "session": "2026-11-26",
+    "store_close_same_session": 276.0,
+    "delta": 0.0,
+    "matches_to_the_cent": true,
+    "covers_latest_session": false
+   },
+   "card_release": "pending",
+   "chart_release": "blocked",
+   "valuation_hold": "hold",
+   "valuation_reason": "price more than 100% above the computed high (3.1x the high)",
+   "route_hold": false,
+   "denominator": null,
+   "cause": "bad_bar",
+   "jump_date": "2025-08-06",
+   "jumps": [
+    "2025-08-06",
+    "2025-08-07"
+   ],
+   "in_window": true,
+   "retracted_claim": "the earlier figures came from an undated quote widget on mubasher.info/news/4477184, not from that session",
+   "sources": [
+    "store/NIPH.json bars",
+    "almezan.news/245372 (rights listing that day)"
+   ],
+   "settles": "dated session and adjustment evidence for 6 Aug 2025 from the feed or the EGX record; until then the chart and indicators stay withheld"
+  },
+  "OCPH": {
+   "status": "withhold",
+   "reason": "the only jump is outside the window; the 1-for-1 bonus of 5 Aug 2026 is already in the 24m share count",
+   "close": 191.86,
+   "close_date": "2026-11-30",
+   "price_check": "single",
+   "price_reason": "only one provider covers the latest session; the independent check covers 2026-11-29 only (stockanalysis.com/quote/egx/OCPH/ at 190.03, store 190.03 there)",
+   "close_check": "one_provider",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "released",
+    "why": "no jump inside the active window",
+    "evidence": [],
+    "in_window_jumps": []
+   },
+   "price_evidence": null,
+   "second_source": {
+    "source": "stockanalysis.com/quote/egx/OCPH/",
+    "value": 190.03,
+    "session": "2026-11-29",
+    "store_close_same_session": 190.03,
+    "delta": 0.0,
+    "matches_to_the_cent": true,
+    "covers_latest_session": false
+   },
+   "card_release": "pending",
+   "chart_release": "released",
+   "valuation_hold": "clear",
+   "valuation_reason": null,
+   "route_hold": false,
+   "denominator": "24,000,000 shares = capital 240,000,000 / par 10, the post-bonus basis",
+   "cause": "historical",
+   "jump_date": "2024-09-18",
+   "jumps": [
+    "2024-09-18"
+   ],
+   "in_window": false,
+   "retracted_claim": null,
+   "sources": [
+    "store/OCPH.json bars",
+    "mubasher.info/news/4652781 (5 Aug 2026: capital 120m to 240m EGP, 12,000,000 new shares at par 10, one free share per original, reference price from the 6 Aug session)"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  },
+  "PHGC": {
+   "status": "withhold",
+   "reason": "the only jump is outside the window",
+   "close": 0.079,
+   "close_date": "2026-11-30",
+   "price_check": "same_provider_match",
+   "price_reason": "the store close matches the peer_compare scan of the same session, but both are one provider chain (TradingView store fetch and TradingView scanner), so this is not independent corroboration",
+   "close_check": "same_provider_scan",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "released",
+    "why": "no jump inside the active window",
+    "evidence": [],
+    "in_window_jumps": []
+   },
+   "price_evidence": null,
+   "second_source": {
+    "source": "stockanalysis.com/quote/egx/PHGC/history/",
+    "value": 0.076,
+    "session": "2026-11-29",
+    "store_close_same_session": 0.077,
+    "delta": -0.001,
+    "matches_to_the_cent": false,
+    "covers_latest_session": false
+   },
+   "card_release": "pending",
+   "chart_release": "released",
+   "valuation_hold": "clear",
+   "valuation_reason": null,
+   "route_hold": false,
+   "denominator": null,
+   "cause": "historical",
+   "jump_date": "2024-05-30",
+   "jumps": [
+    "2024-05-30"
+   ],
+   "in_window": false,
+   "retracted_claim": null,
+   "sources": [
+    "store/PHGC.json bars"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  },
+  "SCFM": {
+   "status": "withhold",
+   "reason": "the only jump is outside the window",
+   "close": 220.0,
+   "close_date": "2026-11-30",
+   "price_check": "same_provider_match",
+   "price_reason": "the store close matches the peer_compare scan of the same session, but both are one provider chain (TradingView store fetch and TradingView scanner), so this is not independent corroboration",
+   "close_check": "same_provider_scan",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "released",
+    "why": "no jump inside the active window",
+    "evidence": [],
+    "in_window_jumps": []
+   },
+   "price_evidence": null,
+   "second_source": {
+    "source": "stockanalysis.com/quote/egx/SCFM/history/",
+    "value": 213.11,
+    "session": "2026-11-29",
+    "store_close_same_session": 213.11,
+    "delta": 0.0,
+    "matches_to_the_cent": true,
+    "covers_latest_session": false
+   },
+   "card_release": "pending",
+   "chart_release": "released",
+   "valuation_hold": "clear",
+   "valuation_reason": null,
+   "route_hold": false,
+   "denominator": null,
+   "cause": "historical",
+   "jump_date": "2024-07-14",
+   "jumps": [
+    "2024-07-14"
+   ],
+   "in_window": false,
+   "retracted_claim": null,
+   "sources": [
+    "store/SCFM.json bars"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  },
+  "TYCN": {
+   "status": "withhold",
+   "reason": "the only jump is outside the window",
+   "close": 12.82,
+   "close_date": "2026-11-30",
+   "price_check": "same_provider_match",
+   "price_reason": "the store close matches the peer_compare scan of the same session, but both are one provider chain (TradingView store fetch and TradingView scanner), so this is not independent corroboration",
+   "close_check": "same_provider_scan",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "bar_wrong": false,
+   "bar_wrong_reason": null,
+   "chart_evidence": {
+    "verdict": "released",
+    "why": "no jump inside the active window",
+    "evidence": [],
+    "in_window_jumps": []
+   },
+   "price_evidence": null,
+   "second_source": null,
+   "card_release": "pending",
+   "chart_release": "released",
+   "valuation_hold": "hold",
+   "valuation_reason": "no computed range: no base",
+   "route_hold": true,
+   "denominator": null,
+   "cause": "historical",
+   "jump_date": "2023-12-17",
+   "jumps": [
+    "2023-12-17"
+   ],
+   "in_window": false,
+   "retracted_claim": null,
+   "sources": [
+    "store/TYCN.json bars"
+   ],
+   "settles": "a second source for the 30 Nov 2026 close"
+  }
+ }
+}
