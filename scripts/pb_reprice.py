@@ -9,10 +9,11 @@ HOLD_ONLY_FIX = ('AALR', 'AMPI', 'AFMC', 'LUTS')
 log = {'changed': [], 'marker_mismatch_vs_pb_range': [], 'text_changed': [], 'no_row': [], 'skipped_roundtrip': []}
 for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
     d = json.load(open(f)); code = d['code']; r = R.get(code)
+    if r and r.get('withheld'): log['no_row'].append(code); continue   # withheld rows (AFMC) keep their own no-range card
     if not r or r.get('price') is None: log['no_row'].append(code); continue
     t = T.get(code) or {}
     d2 = dict(d); d2['range'] = ct.aligned_range(root, inp, code, d)
-    p = r['price']; c = ct.ctx_of(d2, inp.get(code), p)
+    p = r['price']; c = ct.ctx_of(d2, inp.get(code), p, r['price_date'])
     old = (d['price'], d['price_marker'], d['price_date'])
     mk = r['marker'] or (ct.marker(c) if d['range'] else None)   # AFMC: ranges.json has no range, pb card keeps its study range
     if d['range'] and ct.marker(c) != mk: log['marker_mismatch_vs_pb_range'].append([code, ct.marker(c), mk])
