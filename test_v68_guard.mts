@@ -83,4 +83,31 @@ t('strip: a symbol with another date is dropped, never shown under the wrong lab
 t('strip: no usable dates -> no strip',TK.closedStrip([{code:'MASR',price:1}],SY)===null);
 const tsrc=fs.readFileSync('ticker.tsx','utf8');
 t('strip: aria-label, title and visible text all come from the same closeLbl',/aria-label=\{'شريط الأسهم، ' \+ \(closeLbl/.test(tsrc)&&/title=\{closeLbl \? closeLbl/.test(tsrc)&&/\{closeLbl \|\| dm/.test(tsrc));}
+// v68h hotfix: no trailing automatic P/E beside a hold card; fiscal-year period label.
+{const G:any=await import('./valuationGuard.ts');const fs3=await import('fs');
+const rows:any=j.rows;const holdCodes=Object.keys(rows).filter(c=>rows[c].state==='hold_only');
+t('hotfix: DTO has hold_only codes incl. ACAMD and NIPH',holdCodes.includes('ACAMD')&&holdCodes.includes('NIPH')&&holdCodes.length>=2);
+t('hotfix: P/E hidden for EVERY hold_only code (guard state, no list)',holdCodes.every(c=>G.hidePE(c,j)===true));
+t('hotfix: P/E shown for UTOP (market_multiple, allowed)',G.hidePE('UTOP',j)===false);
+const mm=Object.keys(rows).filter(c=>rows[c].state==='market_multiple'&&c!=='UTOP');
+t('hotfix: market_multiple guarded codes are NOT hidden (MOED etc., '+mm.length+' codes)',mm.length>0&&mm.every(c=>G.hidePE(c,j)===false));
+t('hotfix: unguarded codes are never touched (HRHO COMI TMGH ABUK)',['HRHO','COMI','TMGH','ABUK'].every(c=>!G.guarded(c)&&G.hidePE(c,j)===false));
+t('hotfix: loading state hides only for guarded codes',G.hidePE('ACAMD',undefined)===true&&G.hidePE('HRHO',undefined)===false&&G.hidePE('ACAMD',null)===true&&G.hidePE('HRHO',null)===false);
+const ix=fs3.readFileSync('idx.tsx','utf8');
+t('hotfix: idx AutoFin gets the code, filters the pe card and the pe sentence by noPE',/useHidePE\(code \|\| ''\)/.test(ix)&&/k => !\(noPE && \(k === 'pe' \|\| k === 'pb'\)\)/.test(ix)&&/dv\.pb != null && !noPE/.test(ix)&&(ix.match(/code=\{code\} \/>/g)||[]).length>=4&&/dv\.pe != null && !noPE/.test(ix)&&(ix.match(/<AutoFin f=\{f\} code=\{code\} \/>/g)||[]).length===2);
+const W='الربع الأول من السنة المالية 2026/2027 (يوليو–سبتمبر 2026)';
+t('hotfix: 2027-Q1 reads the reviewer wording for verified June-year-end codes',['NIPH','MOED','CSAG','PRCL','niph'].every(c=>G.periodAr('2027-Q1',c)===W));
+t('hotfix: unverified or missing code keeps the raw label',G.periodAr('2027-Q1','HRHO')==='2027-Q1'&&G.periodAr('2027-Q1')==='2027-Q1'&&G.periodAr('2027-Q1','')==='2027-Q1');
+t('hotfix: other period labels pass through unchanged',['2026-Q1','2026-Q2','2026-Q3','2026-Q4','','x'].every(p=>['NIPH','HRHO'].every(c=>G.periodAr(p,c)===p)));
+t('hotfix: idx routes all three period labels through periodAr, no raw f.period left',(ix.match(/periodAr\(f\.period, code\)/g)||[]).length===3&&!/\{f\.period\}/.test(ix));
+const fd=JSON.parse(fs3.readFileSync('dist/fundamentals.json','utf8')).stocks;const fy=Object.keys(fd).filter(c=>fd[c].period==='2027-Q1').sort();
+t('hotfix: every code showing 2027-Q1 is in the verified June-year-end set (found: '+fy.join(',')+')',fy.length>=1&&fy.every(c=>G.JUNE_YE.has(c)));}
+// Served DTO: no multiple may sit in a publicly readable sentence the guard never renders.
+{const rows:any[]=Array.isArray(j.rows)?j.rows:Object.values(j.rows);
+const leak=rows.filter((r:any)=>r.code!=='UTOP'&&r.state==='market_multiple'&&String(r.sentence_ar||'').trim()!=='').map((r:any)=>r.code);
+t('served DTO: no non-UTOP market_multiple record carries a sentence_ar ('+leak.join(',')+')',leak.length===0);
+const mult=rows.filter((r:any)=>/[0-9\u0660-\u0669][0-9.,\u066b\u066c]*\s*مرة/.test(String(r.sentence_ar||''))&&r.code!=='UTOP').map((r:any)=>r.code);
+t('served DTO: no sentence outside UTOP contains a number followed by مرة ('+mult.join(',')+')',mult.length===0);
+const all=rows.filter((r:any)=>/[0-9\u0660-\u0669][0-9.,\u066b\u066c]*\s*مرة/.test(String(r.sentence_ar||'')));
+t('served DTO: the only record with a multiple pattern is UTOP',all.length===1&&all[0].code==='UTOP');}
 console.log(`${n-bad} PASS / ${bad} FAIL`);process.exit(bad?1:0);
