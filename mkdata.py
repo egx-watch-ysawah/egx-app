@@ -27,6 +27,7 @@ def completed_date(day,now=None):
     return day<now.date().isoformat() or (day==now.date().isoformat() and now.time()>=datetime.time(15,0))
 BLOCKED=[False]
 import sys;sys.path.insert(0,'scripts')
+import final_close_rule  # TradingView close taken after 15:30 Cairo is final (standing rule)
 import tv_gap6  # TradingView daily bars after Starta's last bar, the 6 portfolio codes only (approved 30/11)
 def tv_frame(k):
     ps=json.loads(Path('data.json').read_text())['stocks'][k]
@@ -131,7 +132,7 @@ for k,s in SYM.items():
         _ti=tv_gap6.INFO.get(k)
         if _ti and _ti['tv_dates']:
             out['stocks'][k]['sourceName']='Starta Markets + TradingView'
-            out['stocks'][k]['tvBars']=dict(dates=_ti['tv_dates'],source='TradingView EGX:'+k+' 1D',fetched_at=_ti['fetched_at'],overlap_checked=_ti['overlap'],volume_final=False,last_bar_from_tv=df.index[-1].date().isoformat() in _ti['tv_dates'],volume_vote_not_measured=_vp,vol_ratio_median=_ti['vol_ratio_median'],vol_ratio_range=[_ti['vol_ratio_min'],_ti['vol_ratio_max']],vol_ratio_ok=_ti['vol_ok'])
+            out['stocks'][k]['tvBars']=dict(dates=_ti['tv_dates'],source='TradingView EGX:'+k+' 1D',fetched_at=_ti['fetched_at'],overlap_checked=_ti['overlap'],volume_final=final_close_rule.is_final(_ti['fetched_at'],_ti['tv_dates'][-1]),last_bar_from_tv=df.index[-1].date().isoformat() in _ti['tv_dates'],volume_vote_not_measured=_vp,vol_ratio_median=_ti['vol_ratio_median'],vol_ratio_range=[_ti['vol_ratio_min'],_ti['vol_ratio_max']],vol_ratio_ok=_ti['vol_ok'])
         out['stocks'][k]['historyCount']=len(df)
         out['stocks'][k]['sourceApi']='https://startamarkets.com/api/v1/egx/history/'+k
         out['stocks'][k]['qualityChecked']=True
