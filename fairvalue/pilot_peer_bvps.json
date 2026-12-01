@@ -1370,8 +1370,8 @@
     "base_date": "2026-11-26"
    },
    "KRDI": {
-    "bvps": 0.11565836298932385,
-    "source": "store close 0.325 on 2026-11-26 / printed multiple 2.81 (error up to +-0.18%)",
+    "bvps": 0.1466,
+    "source": "inputs.json KRDI base (text:basis)",
     "base_date": "2026-11-26"
    },
    "CPME": {
@@ -1412,8 +1412,8 @@
     "base_date": "2026-11-26"
    },
    "EOSB": {
-    "bvps": 0.339622641509434,
-    "source": "store close 1.62 on 2026-11-26 / printed multiple 4.77 (error up to +-0.10%)",
+    "bvps": 0.411,
+    "source": "inputs.json EOSB base (field:bvps.main)",
     "base_date": "2026-11-26"
    },
    "EASB": {
@@ -1434,8 +1434,8 @@
     "base_date": "2026-11-26"
    },
    "KRDI": {
-    "bvps": 0.11565836298932385,
-    "source": "store close 0.325 on 2026-11-26 / printed multiple 2.81 (error up to +-0.18%)",
+    "bvps": 0.1466,
+    "source": "inputs.json KRDI base (text:basis)",
     "base_date": "2026-11-26"
    },
    "CPME": {
@@ -1495,13 +1495,13 @@
     "base_date": "2026-09-30"
    },
    "EFIC": {
-    "bvps": 31.045013131374827,
-    "source": "store close 152.49 on 2026-11-26 / printed multiple 4.9119 (error up to +-0.00%)",
-    "base_date": "2026-11-26"
+    "bvps": 23.987,
+    "source": "inputs.json EFIC base (field:own_bvps)",
+    "base_date": "2026-09-30"
    },
    "EGCH": {
-    "bvps": 21.639554794520546,
-    "source": "store close 10.11 on 2026-11-26 / printed multiple 0.4672 (error up to +-0.01%)",
+    "bvps": 18.45,
+    "source": "inputs.json EGCH base (text:basis)",
     "base_date": "2026-11-26"
    },
    "MFPC": {
@@ -1557,8 +1557,8 @@
     "base_date": "2026-11-26"
    },
    "EOSB": {
-    "bvps": 0.339622641509434,
-    "source": "store close 1.62 on 2026-11-26 / printed multiple 4.77 (error up to +-0.10%)",
+    "bvps": 0.411,
+    "source": "inputs.json EOSB base (field:bvps.main)",
     "base_date": "2026-11-26"
    }
   },
