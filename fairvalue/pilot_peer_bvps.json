@@ -1072,8 +1072,8 @@
     "base_date": "2026-11-26"
    },
    "SVCE": {
-    "bvps": 15.662650602409638,
-    "source": "store close 8.45 on 2026-11-26 / printed multiple 0.5395 (error up to +-0.01%)",
+    "bvps": 7.7,
+    "source": "inputs.json SVCE base (text:basis)",
     "base_date": "2026-11-26"
    }
   },
@@ -1417,8 +1417,8 @@
     "base_date": "2026-11-26"
    },
    "EASB": {
-    "bvps": 1.5584045584045585,
-    "source": "store close 5.47 on 2026-11-26 / printed multiple 3.51 (error up to +-0.14%)",
+    "bvps": 1.8523,
+    "source": "inputs.json EASB base (field:bvps.main)",
     "base_date": "2026-11-26"
    },
    "KWIN": {
@@ -1542,8 +1542,8 @@
     "base_date": "2026-11-26"
    },
    "EASB": {
-    "bvps": 1.5584045584045585,
-    "source": "store close 5.47 on 2026-11-26 / printed multiple 3.51 (error up to +-0.14%)",
+    "bvps": 1.8523,
+    "source": "inputs.json EASB base (field:bvps.main)",
     "base_date": "2026-11-26"
    },
    "KWIN": {
