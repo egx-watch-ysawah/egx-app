@@ -6,26 +6,26 @@
   "basis": "P/B x interpolated peer quartiles (n=10, dated pharma table); book without the associate deduction, same basis as peers",
   "review_status": "PASS (market reviewer 08:01)",
   "range": {
-    "low": 157.44,
-    "base": 219.21,
-    "high": 300.76
+    "low": 157.7,
+    "base": 222.53,
+    "high": 308.9
   },
-  "width_pct": 91.0,
+  "width_pct": 95.9,
   "width_definition": "high/low - 1",
   "price_marker": "below",
   "above_range_flag": false,
   "above_range_pct": null,
-  "below_range_pct": -33.9,
+  "below_range_pct": -34.1,
   "no_range_reason_ar": null,
   "reference_only": null,
-  "headline_ar": "السعر 104.0 تحت النطاق التقريبي (157.44 لـ 300.76) بحوالي 33.9%.",
-  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 4.24 لـ 8.10 مرة (الربع الأول لحد الربع التالت لـ 10 شركات أدوية من جدول المقارنة) على القيمة الدفترية للسهم 37.15 من غير خصم استثمار الشركة الزميلة، نفس أساس الشركات المقارنة.",
+  "headline_ar": "السعر 104.0 تحت النطاق التقريبي (157.70 لـ 308.90) بحوالي 34.1%.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 4.25 لـ 8.32 مرة (الربع الأول لحد الربع التالت لـ 10 شركات أدوية من جدول المقارنة) على القيمة الدفترية للسهم 37.15 من غير خصم استثمار الشركة الزميلة، نفس أساس الشركات المقارنة.",
   "lines_ar": [
     "القيمة الدفترية للسهم 37.15 = حقوق الأم 6,270.1 مليون على 168.76 مليون سهم من غير خصم استثمار شركة المهن الطبية للأدوية (374.9 مليون)، عشان يبقى نفس أساس شركات الجدول، حسب القوائم 30 سبتمبر 2026.",
-    "10 شركات أدوية من جدول المقارنة: MIPH 1.44، RMDA 4.03، ADCI 4.14، MCRO 4.53، AXPH 5.00، OCPH 6.80، CPCI 6.94، MPCI 8.48، SIPC 11.01، NIPH 12.89. أغلبها من بيانات السوق من غير تأكيد ودفاتر MIPH وNIPH وMPCI بتاريخ 30 يونيو وCPCI 31 مارس وOCPH 30 سبتمبر 2025.",
+    "10 شركات أدوية من جدول المقارنة: MIPH 1.44، RMDA 4.16، ADCI 4.14، MCRO 4.50، AXPH 5.03، OCPH 6.95، CPCI 6.95، MPCI 8.77، SIPC 11.26، NIPH 12.94. أغلبها من بيانات السوق من غير تأكيد ودفاتر MIPH وNIPH وMPCI بتاريخ 30 يونيو وCPCI 31 مارس وOCPH 30 سبتمبر 2025.",
     "السعر 104.0 يعني 2.80 مرة الدفترية."
   ],
-  "confidence_ar": "ثقة ضعيفة: نص شركات الجدول دفاترها قديمة (يونيو ومارس وواحدة سبتمبر 2025) والكل من بيانات السوق من غير تأكيد، والمضاعفات منتشرة من 1.44 لـ 12.89 مرة.",
+  "confidence_ar": "ثقة ضعيفة: نص شركات الجدول دفاترها قديمة (يونيو ومارس وواحدة سبتمبر 2025) والكل من بيانات السوق من غير تأكيد، والمضاعفات منتشرة من 1.44 لـ 12.94 مرة.",
   "confidence_level": "weak",
   "sources": [
     {
@@ -39,9 +39,9 @@
       "date": "2026-11-29"
     },
     {
-      "label": "أسعار ومضاعفات (TradingView scan، 26 نوفمبر 2026)",
+      "label": "أسعار ومضاعفات (TradingView scan، 1 ديسمبر 2026)",
       "url": "https://scanner.tradingview.com/egypt/scan",
-      "date": "2026-11-26"
+      "date": "2026-12-01"
     }
   ],
   "open_caveats": [
@@ -51,15 +51,15 @@
     "this table is now the single pharma table (pod3 rebases SIPC to it)"
   ],
   "tier": 2,
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-01",
   "price_date": "2026-12-01",
   "eps": null,
   "multiples": {
-    "low": 4.2375,
-    "base": 5.9,
-    "high": 8.095,
+    "low": 4.245,
+    "base": 5.99,
+    "high": 8.315,
     "min": 1.44,
-    "max": 12.89,
+    "max": 12.94,
     "labels": "interpolated quartiles of 10 pharma-table peers (PHAR excluded)"
   },
   "peers": [
@@ -67,17 +67,17 @@
       "code": "MIPH",
       "name_ar": null,
       "pb": 1.44,
-      "price": 777,
-      "date": "2026-11-26",
+      "price": 776.01,
+      "date": "2026-12-01",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "RMDA",
       "name_ar": null,
-      "pb": 4.03,
-      "price": 5.01,
-      "date": "2026-11-26",
+      "pb": 4.16,
+      "price": 5.17,
+      "date": "2026-12-01",
       "source": "canonical pharma table",
       "applied": true
     },
@@ -85,80 +85,80 @@
       "code": "ADCI",
       "name_ar": null,
       "pb": 4.14,
-      "price": 239.08,
-      "date": "2026-11-26",
+      "price": 239,
+      "date": "2026-12-01",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "MCRO",
       "name_ar": null,
-      "pb": 4.53,
-      "price": 1.3,
-      "date": "2026-11-26",
+      "pb": 4.5,
+      "price": 1.29,
+      "date": "2026-12-01",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "AXPH",
       "name_ar": null,
-      "pb": 5.0,
-      "price": 1312.41,
-      "date": "2026-11-26",
+      "pb": 5.03,
+      "price": 1319.99,
+      "date": "2026-12-01",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "OCPH",
       "name_ar": null,
-      "pb": 6.8,
-      "price": 188.1,
-      "date": "2026-11-26",
+      "pb": 6.95,
+      "price": 192.2,
+      "date": "2026-12-01",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "CPCI",
       "name_ar": null,
-      "pb": 6.94,
-      "price": 539.96,
-      "date": "2026-11-26",
+      "pb": 6.95,
+      "price": 541,
+      "date": "2026-12-01",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "MPCI",
       "name_ar": null,
-      "pb": 8.48,
-      "price": 314.33,
-      "date": "2026-11-26",
+      "pb": 8.77,
+      "price": 325.1,
+      "date": "2026-12-01",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "SIPC",
       "name_ar": null,
-      "pb": 11.01,
-      "price": 4.71,
-      "date": "2026-11-26",
+      "pb": 11.26,
+      "price": 4.82,
+      "date": "2026-12-01",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "NIPH",
       "name_ar": null,
-      "pb": 12.89,
-      "price": 276,
-      "date": "2026-11-26",
+      "pb": 12.94,
+      "price": 277.11,
+      "date": "2026-12-01",
       "source": "canonical pharma table",
       "applied": true
     }
   ],
   "peer_stats": {
     "n": 10,
-    "q1": 4.2375,
-    "median": 5.9,
-    "q3": 8.095,
+    "q1": 4.245,
+    "median": 5.99,
+    "q3": 8.315,
     "quartile_method": "interpolated at p x (n-1)"
   }
 }
