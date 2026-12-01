@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNotTraded, arD } from './StockStatus';
+import { isRemoved } from '../removedCodes';
 
 // One source of truth for who is listed and how many: universe.json. The live feed only adds prices, never membership.
 export type Uni = { ok: boolean; total: number; n30: number; n70: number; nO: number; asOf: string; s30: Set<string>; s70: Set<string>; sO: Set<string>; canon: (c: string) => string; hidden: Set<string> } | null;
@@ -12,11 +13,15 @@ export const buildUni = (j: any): Uni => {
   const hidden = new Set<string>((strs(j.hidden) || []).map(canon));
   const a = strs(j.egx30), b = strs(j.egx70), o = strs(j.others);
   if (!a || !b || !o) return null;
-  const s30 = new Set(a.map(canon)), s70 = new Set(b.map(canon)), sO = new Set(o.map(canon));
+  // a removed code never renders as a row, even when universe.json still lists it: rows and the count come from the filtered lists
+  const f30 = a.map(canon).filter(c => !isRemoved(c)), f70 = b.map(canon).filter(c => !isRemoved(c)), fO = o.map(canon).filter(c => !isRemoved(c));
+  const dropped = (a.length - f30.length) + (b.length - f70.length) + (o.length - fO.length);
+  const s30 = new Set(f30), s70 = new Set(f70), sO = new Set(fO);
   const all = new Set<string>([...s30, ...s70, ...sO]);
   const sum = s30.size + s70.size + sO.size;
-  const clean = s30.size === a.length && s70.size === b.length && sO.size === o.length && all.size === sum && ![...all].some(c => hidden.has(c));
-  const ok = clean && Number.isInteger(j.total) && j.total === sum;
+  const clean = s30.size === f30.length && s70.size === f70.length && sO.size === fO.length && all.size === sum && ![...all].some(c => hidden.has(c));
+  // the file's total may still count codes this app has removed; that exact difference is accepted, any other mismatch shows no number
+  const ok = clean && Number.isInteger(j.total) && (j.total === sum || j.total === sum + dropped);
   return { ok, total: sum, n30: s30.size, n70: s70.size, nO: sO.size, asOf: typeof j.as_of === 'string' ? j.as_of : '', s30, s70, sO, canon, hidden };
 };
 export const getUni = (): Promise<Uni> => P || (P = fetch('universe.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(buildUni));

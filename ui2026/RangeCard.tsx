@@ -1,4 +1,5 @@
 import {guarded} from '../valuationGuard';
+import {isRemoved} from '../removedCodes';
 import {ClosedValuation} from './ClosedValuation';
 import React, { useEffect, useState } from 'react';
 import { useStatus, arD } from './StockStatus';
@@ -11,6 +12,8 @@ let P: Promise<Ledger | null> | null = null;
 const load = (): Promise<Ledger | null> => P || (P = fetch('range_score_ledger.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
 const useLedger = () => { const [f, setF] = useState<Ledger | null | undefined>(undefined); useEffect(() => { let on = true; load().then(x => on && setF(x)); return () => { on = false; }; }, []); return f; };
 const isN = (v: any): v is number => typeof v === 'number' && isFinite(v);
+// Removed codes (removedCodes.ts) never count in the box: the code is gone from the app, so its ledger rows would otherwise keep an invisible stock in the totals. Same list the universe builders filter with.
+export const countedEntries = (L: any) => (L && Array.isArray(L.entries) ? L.entries : []).filter((e: any) => e && e.code && !isRemoved(e.code));
 export const dmy = (iso?: string) => { const a = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); if (a) return +a[3] + '/' + +a[2] + '/' + a[1]; const b = /^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/.exec(iso || ''); return b ? +b[1] + '/' + +b[2] + '/' + b[3] : ''; };
 const fx = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const POS: Record<string, string> = { inside: 'جوه النطاق', above: 'فوق النطاق', below: 'تحت النطاق' };
@@ -24,7 +27,7 @@ const T = (n: number) => <bdi dir="ltr">{n.toLocaleString('en-US')}</bdi>;
 export function RangeCard() {
   const f = useLedger(); const [info, setInfo] = useState(false); const [open, setOpen] = useState(false);
   if (f === undefined) return null;
-  const allEn = f && Array.isArray(f.entries) ? f.entries.filter(e => e && e.code) : [];
+  const allEn = countedEntries(f);
   const en = allEn.filter(e => e.status !== 'excluded_event');
   const nExcl = allEn.length - en.length;
   const head = <><div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}><h3 style={{ margin: 0, fontSize: 17, color: '#e6e9ee' }}>نتيجتنا</h3><button type="button" aria-expanded={info} onClick={() => setInfo(v => !v)} style={{ minHeight: 44, padding: '0 12px', borderRadius: 10, border: '1px solid #2b323c', background: 'transparent', color: '#25b896', font: 'inherit', fontSize: 13, cursor: 'pointer' }}>إيه هو النطاق؟</button></div>{info ? <p style={{ margin: '4px 0 8px', fontSize: 13, lineHeight: 1.8, color: '#e6e9ee', background: '#0b0f12', border: '1px solid #1e252f', borderRadius: 10, padding: '8px 10px' }}>النطاق: حد أدنى وحد أعلى لسعر السهم، بنحسبهم من مقارنة السهم بشركات شبهه، أو من أرقامه هو لو مفيش شركات شبهه. مش سعر هيحصل أكيد ومش توصية.</p> : null}</>;
@@ -111,4 +114,4 @@ function LegacyRangeLine({ code }: { code: string; now?: number; nowDate?: strin
     <p style={{ margin: '2px 0 0', fontSize: 12, color: '#a5aab2' }}>سعر النطاق من <a href={'https://www.tradingview.com/symbols/EGX-' + code + '/'} target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(e.price_date)}.</p></div>;
 }
 
-export function RangeLine(props:any){return guarded(props.code)?null:<LegacyRangeLine {...props}/>;}
+export function RangeLine(props:any){return guarded(props.code)||isRemoved(props.code)?null:<LegacyRangeLine {...props}/>;}
