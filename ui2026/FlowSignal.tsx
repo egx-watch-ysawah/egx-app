@@ -4,7 +4,7 @@ import { FlowCombo, useCombo } from './FlowCombo';
 import { BlockNone, useStatus } from './StockStatus';
 // HRHO-only panel: "إشارة تجميع". pound verdicts. Numbers come from flow_signal.json (daily) and flow_stats.json (history test, dated).
 type Cond = { value: { x: number; ok: boolean }; close: { pos: number; ok: boolean }; flow: { share: number; aboveAvg: boolean | null; ok: boolean } };
-type Sig = { asof: string; stocks: Record<string, { date: string; fired: boolean; deduped?: boolean; conditions: Cond }> };
+type Sig = { asof: string; stocks: Record<string, { date: string; fired: boolean; prov?: boolean; deduped?: boolean; conditions: Cond }> };
 const lj = (u: string) => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 let SP: Promise<Sig | null> | null = null; let SPat = 0; let SPgood: Sig | null = null;
 const nn = (v: any) => typeof v === 'number' && isFinite(v);
@@ -14,7 +14,7 @@ const loadSig = () => (SP && Date.now() - SPat < 60000 ? SP : (SPat = Date.now()
   const o: Sig = { asof: j.session, stocks: {} };
   for (const k of Object.keys(j.stocks)) { const v = j.stocks[k]; if (!v || !nn(v.volXmed60) || !nn(v.upShare10) || typeof v.date !== 'string') continue;
     const share = Math.round(v.upShare10 * 100); const C = !!v.C_upVolShareAndGtSma20;
-    o.stocks[k] = { date: v.date, fired: !!v.rawFired, deduped: !!v.rawFired && !v.fired, conditions: { value: { x: v.volXmed60, ok: !!v.A_valueGt2xMed60, na: v.A_valueGt2xMed60 == null }, close: { pos: 0, ok: !!v.B_closeTopThird }, flow: { share, ok: C, aboveAvg: C ? true : share > 60 ? false : null } } } as any; }
+    o.stocks[k] = { date: v.date, prov: v.volumeFinal === false, fired: !!v.rawFired, deduped: !!v.rawFired && !v.fired, conditions: { value: { x: v.volXmed60, ok: !!v.A_valueGt2xMed60, na: v.A_valueGt2xMed60 == null }, close: { pos: 0, ok: !!v.B_closeTopThird }, flow: { share, ok: C, aboveAvg: C ? true : share > 60 ? false : null } } } as any; }
   if (!Object.keys(o.stocks).length) { SP = null; return SPgood; } SPgood = o; return o; }).then((o: Sig | null) => { if (!o) SP = null; return o || SPgood; })));
 const M = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const arD = (iso: string) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? Number(m[3]) + ' ' + M[Number(m[2]) - 1] + ' ' + m[1] : String(iso || ''); };
@@ -38,6 +38,7 @@ export function FlowSignal({ k }: { k: string }) {
     <div className="sm-card fx"><style>{FX_CSS}</style>
       {stale ? <div className="fx-na"><b>لسه مش موجود</b><span>{me ? 'الإشارة قديمة: آخر جلسة عندنا ' + arD(me.date) + ' وفيه جلسة أحدث' : 'الإشارة اليومية مش بتغطي السهم ده'}</span></div> : me && <>
         <div className={'fx-v ' + (me.fired && !!!(me.conditions && me.conditions.value && (me.conditions.value as any).na) ? 'y' : 'g')}><span className="fx-vi">{me.fired && !!!(me.conditions && me.conditions.value && (me.conditions.value as any).na) ? '▲' : '-'}</span><div><b>{!!(me.conditions && me.conditions.value && (me.conditions.value as any).na) ? 'الإشارة مش بتتحسب على السهم ده دلوقتي' : me.fired ? 'فيه إشارة تجميع على السهم في آخر جلسة' : 'مفيش إشارة تجميع في آخر جلسة'}</b><small>جلسة {arD(me.date)}{me.deduped ? ' · جت بعد إشارة قريبة (أقل من 5 جلسات)، فمش بتتعد مرة تانية في الاختبار' : ''}</small><small style={{display:"block"}}>ده وصف للي حصل، مش توقع.</small></div></div>
+        {me.fired && me.prov ? <div className="fx-bn" data-flow-prov="1">الحجم لسه أولي</div> : null}
         <div className="fx-bn"><b>تستفيد منها إزاي:</b> لو الإشارة ظهرت، افتح الشارت وراجع السهم بنفسك قبل أي قرار. مش توقع ولا توصية.</div></>}
       <FlowCombo k={k} />
       <FlowLive k={k} />
