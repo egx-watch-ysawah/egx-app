@@ -1613,6 +1613,171 @@
     "source": "store close 276.0 on 2026-11-26 / printed multiple 12.89 (error up to +-0.04%)",
     "base_date": "2026-11-26"
    }
+  },
+  "CANA": {
+   "FAIT": {
+    "bvps": 72.3235294117647,
+    "source": "store close 49.18 on 2026-11-29 / printed multiple 0.68 (error up to +-0.74%)",
+    "base_date": "2026-11-29"
+   },
+   "SAUD": {
+    "bvps": 24.097826086956523,
+    "source": "store close 22.17 on 2026-11-29 / printed multiple 0.92 (error up to +-0.54%)",
+    "base_date": "2026-11-29"
+   },
+   "EXPA": {
+    "bvps": 15.82,
+    "source": "inputs.json EXPA base (text:basis)",
+    "base_date": "2026-11-26"
+   },
+   "ADIB": {
+    "bvps": 32.00689655172414,
+    "source": "store close 46.41 on 2026-11-29 / printed multiple 1.45 (error up to +-0.34%)",
+    "base_date": "2026-11-29"
+   },
+   "COMI": {
+    "bvps": 76.29268292682927,
+    "source": "store close 125.12 on 2026-11-29 / printed multiple 1.64 (error up to +-0.30%)",
+    "base_date": "2026-11-29"
+   },
+   "HDBK": {
+    "bvps": 48.41951219512196,
+    "source": "store close 99.26 on 2026-11-29 / printed multiple 2.05 (error up to +-0.24%)",
+    "base_date": "2026-11-29"
+   }
+  },
+  "CIEB": {
+   "FAIT": {
+    "bvps": 70.05,
+    "source": "inputs.json FAIT base (text:basis)",
+    "base_date": "2026-11-26"
+   },
+   "EXPA": {
+    "bvps": 15.82,
+    "source": "inputs.json EXPA base (text:basis)",
+    "base_date": "2026-11-26"
+   },
+   "SAUD": {
+    "bvps": 23.663043478260867,
+    "source": "store close 21.77 on 2026-11-26 / printed multiple 0.92 (error up to +-0.54%)",
+    "base_date": "2026-11-26"
+   },
+   "CANA": {
+    "bvps": 25.3,
+    "source": "inputs.json CANA base (text:basis)",
+    "base_date": "2026-11-26"
+   },
+   "ADIB": {
+    "bvps": 31.62,
+    "source": "inputs.json ADIB base (field:bvps)",
+    "base_date": "2026-11-26"
+   },
+   "COMI": {
+    "bvps": 75.888,
+    "source": "inputs.json COMI base (text:lines_ar[0])",
+    "base_date": "2026-11-26"
+   },
+   "HDBK": {
+    "bvps": 48.98,
+    "source": "inputs.json HDBK base (text:basis)",
+    "base_date": "2026-11-26"
+   }
+  },
+  "EXPA": {
+   "FAIT": {
+    "bvps": 72.3235294117647,
+    "source": "store close 49.18 on 2026-11-29 / printed multiple 0.68 (error up to +-0.74%)",
+    "base_date": "2026-11-29"
+   },
+   "SAUD": {
+    "bvps": 24.097826086956523,
+    "source": "store close 22.17 on 2026-11-29 / printed multiple 0.92 (error up to +-0.54%)",
+    "base_date": "2026-11-29"
+   },
+   "CANA": {
+    "bvps": 25.582677165354333,
+    "source": "store close 32.49 on 2026-11-29 / printed multiple 1.27 (error up to +-0.39%)",
+    "base_date": "2026-11-29"
+   },
+   "ADIB": {
+    "bvps": 32.00689655172414,
+    "source": "store close 46.41 on 2026-11-29 / printed multiple 1.45 (error up to +-0.34%)",
+    "base_date": "2026-11-29"
+   },
+   "COMI": {
+    "bvps": 76.29268292682927,
+    "source": "store close 125.12 on 2026-11-29 / printed multiple 1.64 (error up to +-0.30%)",
+    "base_date": "2026-11-29"
+   },
+   "HDBK": {
+    "bvps": 48.41951219512196,
+    "source": "store close 99.26 on 2026-11-29 / printed multiple 2.05 (error up to +-0.24%)",
+    "base_date": "2026-11-29"
+   }
+  },
+  "FAIT": {
+   "SAUD": {
+    "bvps": 24.097826086956523,
+    "source": "store close 22.17 on 2026-11-29 / printed multiple 0.92 (error up to +-0.54%)",
+    "base_date": "2026-11-29"
+   },
+   "EXPA": {
+    "bvps": 15.82,
+    "source": "inputs.json EXPA base (text:basis)",
+    "base_date": "2026-11-26"
+   },
+   "CANA": {
+    "bvps": 25.582677165354333,
+    "source": "store close 32.49 on 2026-11-29 / printed multiple 1.27 (error up to +-0.39%)",
+    "base_date": "2026-11-29"
+   },
+   "ADIB": {
+    "bvps": 32.00689655172414,
+    "source": "store close 46.41 on 2026-11-29 / printed multiple 1.45 (error up to +-0.34%)",
+    "base_date": "2026-11-29"
+   },
+   "COMI": {
+    "bvps": 76.29268292682927,
+    "source": "store close 125.12 on 2026-11-29 / printed multiple 1.64 (error up to +-0.30%)",
+    "base_date": "2026-11-29"
+   },
+   "HDBK": {
+    "bvps": 48.41951219512196,
+    "source": "store close 99.26 on 2026-11-29 / printed multiple 2.05 (error up to +-0.24%)",
+    "base_date": "2026-11-29"
+   }
+  },
+  "HDBK": {
+   "FAIT": {
+    "bvps": 72.3235294117647,
+    "source": "store close 49.18 on 2026-11-29 / printed multiple 0.68 (error up to +-0.74%)",
+    "base_date": "2026-11-29"
+   },
+   "SAUD": {
+    "bvps": 24.097826086956523,
+    "source": "store close 22.17 on 2026-11-29 / printed multiple 0.92 (error up to +-0.54%)",
+    "base_date": "2026-11-29"
+   },
+   "EXPA": {
+    "bvps": 15.82,
+    "source": "inputs.json EXPA base (text:basis)",
+    "base_date": "2026-11-26"
+   },
+   "CANA": {
+    "bvps": 25.582677165354333,
+    "source": "store close 32.49 on 2026-11-29 / printed multiple 1.27 (error up to +-0.39%)",
+    "base_date": "2026-11-29"
+   },
+   "ADIB": {
+    "bvps": 32.00689655172414,
+    "source": "store close 46.41 on 2026-11-29 / printed multiple 1.45 (error up to +-0.34%)",
+    "base_date": "2026-11-29"
+   },
+   "COMI": {
+    "bvps": 76.29268292682927,
+    "source": "store close 125.12 on 2026-11-29 / printed multiple 1.64 (error up to +-0.30%)",
+    "base_date": "2026-11-29"
+   }
   }
  }
 }
