@@ -79,7 +79,7 @@ export function Signals() {
       {err ? <div className="sg-na">مقدرتش أحمل القايمة</div> : !d ? <div className="sg-na">بحمّل...</div> : strong.length ? <><Head />{strong.map(r => <Row key={r.code} r={r} />)}</> : <div className="sg-na">مفيش</div>}
       <h3 className="sg-h">الأقل إيجابية في القراءة الفنية (مؤشر واحد إيجابي أو أقل)</h3>
       {d ? (weak.length ? <><Head />{weak.map(r => <Row key={r.code} r={r} />)}</> : <div className="sg-na">مفيش</div>) : null}
-      <p className="sg-note">النقط الخمسة: فوق متوسط 200 · فوق متوسط 50 · ماكد · RSI · الحجم. نقطة مضيئة = إيجابي. {missing ? missing + ' أسهم بدون بيانات كافية (مش معروضة).' : ''} {d ? 'القايمة بتاريخ ' + String(d.asof).slice(0, 10) + '، من الإقفال اليومي.' : ''}</p>
+      <p className="sg-note">النقط الخمسة: فوق متوسط 200 · فوق متوسط 50 · ماكد · RSI · الحجم. نقطة مضيئة = إيجابي. {missing ? missing + ' أسهم بدون بيانات كافية (مش معروضة).' : ''} {d ? 'القايمة بتاريخ ' + String(LD || d.asof).slice(0, 10) + '، من الإقفال اليومي.' : ''}</p>
     </div>
   );
 }
