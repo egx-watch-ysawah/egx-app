@@ -2,7 +2,7 @@
   "code": "BONY",
   "name_ar": "بنيان",
   "status": "range",
-  "price": 4.18,
+  "price": 4.2,
   "basis": "P/B x interpolated peer quartiles (n=11, 11-name statements-matched developers panel)",
   "review_status": "PASS (market reviewer 08:01)",
   "range": {
@@ -15,10 +15,10 @@
   "price_marker": "below",
   "above_range_flag": false,
   "above_range_pct": null,
-  "below_range_pct": -63.8,
+  "below_range_pct": -63.7,
   "no_range_reason_ar": null,
   "reference_only": null,
-  "headline_ar": "السعر 4.2 تحت النطاق التقريبي (11.56 لـ 13.68) بحوالي 63.8%.",
+  "headline_ar": "السعر 4.2 تحت النطاق التقريبي (11.56 لـ 13.68) بحوالي 63.7%.",
   "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.6050 لـ 1.9000 مرة (الربع الأول لحد الربع التالت لـ لوحة 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم) على القيمة الدفترية للسهم 7.2.",
   "lines_ar": [
     "القيمة الدفترية للسهم 7.2 من قوائم الشركة نفسها (مفيش شركات تابعة في القوائم؛ الشركة الأم Sky Realty Holding بنسبة 78.71%) حتى 30 سبتمبر 2026. دفتر الشركات التانية في اللوحة مجمع، فالمقارنة فيها اختلاف أساس.",
@@ -52,7 +52,7 @@
   ],
   "tier": 2,
   "as_of": "2026-11-26",
-  "price_date": "2026-11-30",
+  "price_date": "2026-12-01",
   "eps": null,
   "multiples": {
     "low": 1.605,
