@@ -1,3 +1,4 @@
+import { unReason, unShort } from './valuationGuard';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from './shim';
 import { FAIR6 } from './ui2026/FairSix';
@@ -29,7 +30,7 @@ if (typeof document !== 'undefined' && !document.getElementById('un-css')) { con
 // Stocks in FAIR6 (flow + peers panels) say the study is in progress; everyone else keeps the old wording.
 export const unWip = (code: string) => FAIR6.includes(String(code || '').toUpperCase());
 export const unLabel = (code: string) => (unWip(code) ? 'جاري العمل عليها لحد ما المستندات تكتمل' : 'لسه مفيش دراسة');
-export const UnNote = ({ r }: { r: UnRow }) => <div className="un-note"><span className={'un-badge' + (unWip(r.code) ? ' un-wip' : '')}>{unLabel(r.code)}</span><p className="un-why" style={unWip(r.code) ? { fontSize: 12 } : undefined}>{r.reason_ar}</p></div>;
+export const UnNote = ({ r }: { r: UnRow }) => <div className="un-note"><span className={'un-badge' + (unWip(r.code) ? ' un-wip' : '')}>{unLabel(r.code)}</span><p className="un-why" style={unWip(r.code) ? { fontSize: 12 } : undefined}>{unShort(r.code)?.short ?? unReason(r.code,r.reason_ar)}</p>{unShort(r.code) ? <details className="un-more" style={{ fontSize: 12, marginTop: 6 }}><summary>التفاصيل</summary><p className="un-why" style={{ fontSize: 12 }}>{unShort(r.code)!.full}</p></details> : null}</div>;
 const normQ = (s: string) => String(s || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
 
 export function AllStocks() {
