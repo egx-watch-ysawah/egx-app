@@ -25,7 +25,7 @@ async function loadRef() {
 }
 async function load() {
   if (busy || Date.now() - lastAt < 4000) return; busy = true; lastAt = Date.now(); await loadRef();
-  try { const r = await fetch(LIVE_PRICES_URL + '?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) { const j = await r.json(); if (j && j.prices && typeof j.fetched_at_utc === 'string') { cur = j; subs.forEach(f => f(cur)); } } } catch { /* keep the last good file */ }
+  try { const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 8000); let r: Response; try { r = await fetch(LIVE_PRICES_URL + '?t=' + Date.now(), { cache: 'no-store', signal: ac.signal }); } finally { clearTimeout(to); } if (r.ok) { const j = await r.json(); if (j && j.prices && typeof j.fetched_at_utc === 'string') { cur = j; subs.forEach(f => f(cur)); } } } catch { /* keep the last good file */ }
   busy = false;
 }
 export function useLivePrices(): LiveFile {
