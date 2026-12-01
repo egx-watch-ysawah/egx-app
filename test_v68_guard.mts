@@ -1,7 +1,7 @@
 import fs from'fs';(globalThis as any).window={};(globalThis as any).localStorage={getItem:()=>null};(globalThis as any).fetch=async()=>({ok:false,json:async()=>null});
 const G=await import('./valuationGuard');const M=await import('./multiples');const React=(await import('react')).default;const{renderToStaticMarkup}=await import('react-dom/server');const{ClosedValuation,ClosedComparison}=await import('./ui2026/ClosedValuation');
 const j=JSON.parse(fs.readFileSync('fairvalue/market_multiple_cards.json','utf8'));let bad=0,n=0;const t=(m:string,c:boolean)=>{n++;console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};
-const codes=[...G.GUARDED_CODES];t('49 guarded codes',codes.length===49);
+const codes=[...G.GUARDED_CODES];t('48 guarded codes',codes.length===48);
 t('8 chart blocks exactly',[...G.CHART_BLOCKED].sort().join()==='ARAB,CRST,GRCA,HBCO,INEG,KWIN,MOIN,NIPH');
 const LEAK=['2.4803','1.5368','0.030','0.00642','8.9','13.7','نطاق تقريبي','مدخلات التقييم محتاجة تأكيد'];
 for(const c of codes){const x=G.displayCard(c,j),m=G.displayCard(c,null);
