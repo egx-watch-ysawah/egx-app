@@ -1,33 +1,16 @@
 {
- "built_at_cairo": "2026-12-01T18:02:36+02:00",
+ "built_at_cairo": "2026-12-01T19:42:10+02:00",
  "date": null,
  "chain": [],
  "chain_first": null,
- "gap": {
-  "date": "2026-11-30",
-  "reason": "tv_session_incomplete",
-  "rows": 0,
-  "needed": 20
- },
+ "gap": null,
  "cutoff_cairo": "15:20",
  "source": "TradingView scan (delayed 15 min)",
  "confirmed_by_starta": false,
- "volume_basis": "tv_not_final",
+ "volume_basis": null,
  "note": "Closes from the TradingView scan after 15:20 Cairo, one per session, chained right after the last Starta bar. Starta wins per date: its bar replaces the TradingView row and tv_reconcile says what differed. rows = the latest chained session; series = every chained bar per code to append after the Starta bars.",
  "rows": {},
  "series": {},
  "held_for_starta": [],
- "reconcile": {
-  "date": "2026-11-29",
-  "checked_at": "2026-12-01T18:02:36+02:00",
-  "compared": 0,
-  "closes_differ": [],
-  "signals_kept": [],
-  "signals_withdrawn": [
-   "AIFI-2026-11-29-breakout60",
-   "ELKA-2026-11-29-volspike",
-   "MPRC-2026-11-29-volspike"
-  ],
-  "signals_new_from_starta": []
- }
+ "reconcile": null
 }
