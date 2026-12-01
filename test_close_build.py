@@ -121,4 +121,51 @@ t('U9b spark count sentence uses the unflagged rows (same rule as the counters)'
 _hb = open('homeboard.tsx', encoding='utf8').read()
 t('U10 portfolio sentence says change of today date compared with the base close date', "!inSessionNow() && dataIsToday() && lastBarAr() && refDateAr()) ? <>النسبة = تغيّر {lastBarAr()} مقارنة بإقفال {refDateAr()}" in _hb)
 
+# P: pilot peer-multiple reprice (MASR only)
+import shutil, hashlib
+def _sha(p): return hashlib.sha1(open(p, 'rb').read()).hexdigest()
+def _pilot_tree(mod=None):
+    r = tempfile.mkdtemp()
+    shutil.copytree('fairvalue', r + '/fairvalue'); shutil.copytree('scripts', r + '/scripts', ignore=shutil.ignore_patterns('__pycache__'))
+    shutil.copytree('studies_rest/studies_rest/pb', r + '/studies_rest/studies_rest/pb'); os.makedirs(r + '/store'); shutil.copy('store/index.json', r + '/store/index.json')
+    if mod: mod(r)
+    return r
+def _pilot(r): return json.loads(subprocess.run([sys.executable, 'scripts/pilot_peer_reprice.py', r], capture_output=True, text=True, check=True, cwd=r).stdout)
+def _tree_hash(r): return {os.path.relpath(os.path.join(a, f), r): _sha(os.path.join(a, f)) for a, _, fs in os.walk(r) for f in fs if '__pycache__' not in a and not a.endswith('scripts')}
+r1 = _pilot_tree(); h0 = _tree_hash(r1); r0 = json.load(open(r1 + '/fairvalue/ranges.json'))['rows']; o1 = _pilot(r1); h1 = _tree_hash(r1)
+changed = sorted(k for k in h1 if h0.get(k) != h1[k])
+t('PP1 pilot touches only the MASR files, the shared fairvalue tables and the frozen book-value file', set(changed) <= {'fairvalue/inputs.json', 'fairvalue/ranges.json', 'fairvalue/card_templates.json', 'fairvalue/pilot_peer_bvps.json', 'studies_rest/studies_rest/pb/MASR.json'}, changed)
+A = o1['MASR']['after']; rr = json.load(open(r1 + '/fairvalue/ranges.json'))['rows']
+t('PP2 only the MASR row of ranges.json changed', all(rr[k] == r0[k] for k in r0 if k != 'MASR') and rr['MASR'] != r0['MASR'])
+ix = json.load(open('store/index.json'))['rows']; bvf = json.load(open(r1 + '/fairvalue/pilot_peer_bvps.json'))['rows']['MASR']
+def _q(v, p): v = sorted(v); i = p * (len(v) - 1); lo = int(i); return v[lo] + (v[min(lo + 1, len(v) - 1)] - v[lo]) * (i - lo)
+ms = [round(ix[c]['close'] / bvf[c]['bvps'] + 1e-12, 2) if ix[c]['date'] == '2026-12-01' else json.load(open('studies_rest/studies_rest/pb/MASR.json')) and [p['pb'] for p in json.load(open('studies_rest/studies_rest/pb/MASR.json'))['peers'] if p['code'] == c][0] for c in bvf]
+t('PP3 band = interpolated quartiles of close / frozen book value (independent recompute)', abs(_q(ms, .25) - A['mult']['low']) < 1e-4 and abs(_q(ms, .5) - A['mult']['base']) < 1e-4 and abs(_q(ms, .75) - A['mult']['high']) < 1e-4, (ms, A['mult']))
+t('PP4 range = base x band multiple, base unchanged (6.29, 26 Nov filing)', rr['MASR']['base'] == 6.29 and rr['MASR']['base_date'] == '2026-11-26' and rr['MASR']['range']['low'] == round(6.29 * A['mult']['low'], 2) and rr['MASR']['range']['high'] == round(6.29 * A['mult']['high'], 2), rr['MASR'])
+t('PP5 multiple date is the real one: 2026-12-01 on 10 peers, OBRI stays 2026-11-26', rr['MASR']['mult_date'] == '2026-12-01' and rr['MASR']['mult_dates'] == {'2026-11-26': 1, '2026-12-01': 10} and A['peers']['OBRI'][1] == '2026-11-26', rr['MASR'].get('mult_dates'))
+_s1 = _tree_hash(r1); o2 = _pilot(r1)
+t('PP6 second run changes nothing (idempotent)', _tree_hash(r1) == _s1)
+def _bump(r):
+    j = json.load(open(r + '/store/index.json')); j['rows']['TMGH']['close'] = 100.0; json.dump(j, open(r + '/store/index.json', 'w'))
+r2 = _pilot_tree(_bump); _pilot(r2); t('PP7 the frozen book value does not follow the price (a new close moves only that peer multiple)', json.load(open(r2 + '/fairvalue/pilot_peer_bvps.json'))['rows']['MASR']['TMGH']['bvps'] == bvf['TMGH']['bvps'] and json.load(open(r2 + '/fairvalue/inputs.json'))['rows']['MASR']['mult'] != json.load(open(r1 + '/fairvalue/inputs.json'))['rows']['MASR']['mult'])
+def _unc(r):
+    j = json.load(open(r + '/fairvalue/ranges.json')); j['rows']['TMGH']['price_unconfirmed'] = True; json.dump(j, open(r + '/fairvalue/ranges.json', 'w'), separators=(',', ':'))
+r3 = _pilot_tree(_unc); _pt = [p for p in json.load(open(r3 + '/studies_rest/studies_rest/pb/MASR.json'))['peers'] if p['code'] == 'TMGH'][0]; o3 = _pilot(r3); t('PP8 a peer whose close is still قيد التأكيد keeps its last multiple and date', o3['MASR']['after']['peers']['TMGH'] == [_pt['pb'], _pt['date']], o3['MASR']['after']['peers'].get('TMGH'))
+def _hi(r):
+    j = json.load(open(r + '/fairvalue/ranges.json')); j['rows']['MASR']['price'] = 11.0; json.dump(j, open(r + '/fairvalue/ranges.json', 'w'), separators=(',', ':'))
+r4 = _pilot_tree(_hi); _h = _tree_hash(r4); o4 = _pilot(r4); t('PP9 a price that would no longer be below the band: pilot skips and writes nothing', 'skipped' in o4['MASR'] and _tree_hash(r4) == _h)
+# full step 5 order on the tree: pilot, ranges, pb cards, restore lines
+def _step5(r):
+    sc = lambda *a: subprocess.run([sys.executable] + list(a), capture_output=True, text=True, check=True, cwd=r)
+    sc('scripts/ranges_reprice.py', '--root', r); sc('scripts/pb_reprice.py', r)
+_step5(r1); pbm = json.load(open(r1 + '/studies_rest/studies_rest/pb/MASR.json'))
+L = pbm['lines_ar'][1]
+t('PP10 card after step 5: headline range = card range, price 6.70 kept, as_of 2026-12-01', ('(%.2f لـ %.2f)' % (pbm['range']['low'], pbm['range']['high'])) in pbm['headline_ar'] and pbm['price'] == 6.7 and pbm['as_of'] == '2026-12-01' and pbm['price_marker'] == 'below', pbm['headline_ar'])
+t('PP11 panel line lists the new multiples, ends with a full stop, 11 names', L.endswith('.') and L.count('،') == 10 and ('ELKA %.2f' % A['peers']['ELKA'][0]) in L, L)
+t('PP12 the next day (templates re-render) keeps the new band: headline/method/confidence carry the new numbers', '%.4f لـ %.4f' % (A['mult']['low'], A['mult']['high']) in pbm['method_ar'] and ('%.2f لـ %.2f' % (min(m for m, d in A['peers'].values()), max(m for m, d in A['peers'].values()))) in pbm['confidence_ar'])
+_wf = open('.github/workflows/close-build.yml', encoding='utf8').read()
+t('PP13 workflow runs the pilot before the pb snapshot and ranges_reprice', 0 < _wf.index('pilot_peer_reprice.py') < _wf.index('cp -r studies_rest/studies_rest/pb /tmp/pb_main') < _wf.index('ranges_reprice.py'))
+import re as _re
+t('PP14 pilot list is exactly one code', _re.search(r"PILOT = \['MASR'\]", open('scripts/pilot_peer_reprice.py', encoding='utf8').read()) is not None)
+
 print('FAILED %d' % bad if bad else 'ALL PASS'); sys.exit(1 if bad else 0)
