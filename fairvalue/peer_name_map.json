@@ -1,0 +1,417 @@
+{
+ "contract": "name (as printed in a study card peer list) -> ticker. basis: code printed in the name and/or value check: store close on the multiple date / inputs.json base within 1.2% of the printed multiple. Used only by pilot_peer_reprice to match peers; never written into cards.",
+ "names": {
+  "الشركة السعودية المصرية للاستثمار (SEIG)": {
+   "code": "SEIG",
+   "basis": "code-in-name+value"
+  },
+  "بنك الاستثمار العربي - بينف (BINV)": {
+   "code": "BINV",
+   "basis": "code-in-name"
+  },
+  "أودن للاستثمارات المالية (ODIN)": {
+   "code": "ODIN",
+   "basis": "code-in-name+value"
+  },
+  "أسباير كابيتال (ASPI): قيمة يونيو 2026 من بيانات السوق، غير مؤكدة": {
+   "code": "ASPI",
+   "basis": "code-in-name"
+  },
+  "بلتون القابضة (BTFH): بيانات سوق سبتمبر 2026، غير مؤكدة": {
+   "code": "BTFH",
+   "basis": "code-in-name+value"
+  },
+  "إي إف جي القابضة (HRHO)": {
+   "code": "HRHO",
+   "basis": "code-in-name+value"
+  },
+  "برايم القابضة (PRMH): قيمة يونيو 2026 من بيانات السوق، غير مؤكدة": {
+   "code": "PRMH",
+   "basis": "code-in-name"
+  },
+  "EASB": {
+   "code": "EASB",
+   "basis": "code-in-name"
+  },
+  "KWIN": {
+   "code": "KWIN",
+   "basis": "code-in-name+value"
+  },
+  "EBSC": {
+   "code": "EBSC",
+   "basis": "code-in-name"
+  },
+  "EOSB": {
+   "code": "EOSB",
+   "basis": "code-in-name"
+  },
+  "GRCA: قيمة يونيو 2026 من بيانات السوق، غير مؤكدة": {
+   "code": "GRCA",
+   "basis": "code-in-name+value"
+  },
+  "Valmore Holding (VLMRA)": {
+   "code": "VLMRA",
+   "basis": "code-in-name"
+  },
+  "EFG Holding (HRHO)": {
+   "code": "HRHO",
+   "basis": "code-in-name"
+  },
+  "Grand Investment Capital (GRCA)": {
+   "code": "GRCA",
+   "basis": "code-in-name+value"
+  },
+  "Saudi Egyptian Investment & Finance (SEIG)": {
+   "code": "SEIG",
+   "basis": "code-in-name+value"
+  },
+  "Beltone Holding (BTFH)": {
+   "code": "BTFH",
+   "basis": "code-in-name"
+  },
+  "Arab Co. for Asset Management (ACAMD)": {
+   "code": "ACAMD",
+   "basis": "code-in-name"
+  },
+  "راميدا": {
+   "code": "RMDA",
+   "basis": "name+value"
+  },
+  "أسباير كابيتال (ASPI)، شركة صغيرة، مقارنة ضعيفة": {
+   "code": "ASPI",
+   "basis": "code-in-name"
+  },
+  "إي إف جي القابضة (HRHO)، أقرب نموذج أعمال، رقم مؤكد من القوائم": {
+   "code": "HRHO",
+   "basis": "code-in-name+value"
+  },
+  "برايم القابضة (PRMH)": {
+   "code": "PRMH",
+   "basis": "code-in-name"
+  },
+  "المصرية لأعمال السمسرة (EASB)": {
+   "code": "EASB",
+   "basis": "code-in-name"
+  },
+  "تعليم لخدمات الإدارة (TALM)": {
+   "code": "TALM",
+   "basis": "code-in-name"
+  },
+  "OFH": {
+   "code": "OFH",
+   "basis": "code-in-name"
+  },
+  "KRDI": {
+   "code": "KRDI",
+   "basis": "code-in-name"
+  },
+  "CPME": {
+   "code": "CPME",
+   "basis": "code-in-name"
+  },
+  "FWRY": {
+   "code": "FWRY",
+   "basis": "code-in-name"
+  },
+  "CNFN": {
+   "code": "CNFN",
+   "basis": "code-in-name+value"
+  },
+  "VALU": {
+   "code": "VALU",
+   "basis": "code-in-name+value"
+  },
+  "BTFH": {
+   "code": "BTFH",
+   "basis": "code-in-name+value"
+  },
+  "أولمبيك جروب (OLFI): غير مؤكد (stockanalysis)": {
+   "code": "OLFI",
+   "basis": "code-in-name"
+  },
+  "موبكو (MFPC)، أسمدة": {
+   "code": "MFPC",
+   "basis": "code-in-name"
+  },
+  "سيدي كرير للبتروكيماويات (SKPC)، بتروكيماويات": {
+   "code": "SKPC",
+   "basis": "code-in-name"
+  },
+  "أبو قير للأسمدة (ABUK)، أسمدة": {
+   "code": "ABUK",
+   "basis": "code-in-name"
+  },
+  "السويدي إليكتريك (SWDY)، كسبانة، فمضاعفها استُخدم سقف مرجع مش حالة عادية": {
+   "code": "SWDY",
+   "basis": "code-in-name"
+  },
+  "MTIE": {
+   "code": "MTIE",
+   "basis": "code-in-name"
+  },
+  "SMFR": {
+   "code": "SMFR",
+   "basis": "code-in-name+value"
+  },
+  "MBEG": {
+   "code": "MBEG",
+   "basis": "code-in-name"
+  },
+  "BIGP": {
+   "code": "BIGP",
+   "basis": "code-in-name+value"
+  },
+  "جدول الشركات المقارنة للمطورين (11 شركة): الأقل ELKA 0.42، الوسيط ELSH 1.67، الأعلى HELI 2.41": {
+   "code": "ELKA",
+   "basis": "code-in-name"
+  },
+  "Arab Polvara Spinning & Weaving (APSW)": {
+   "code": "APSW",
+   "basis": "code-in-name"
+  },
+  "كونتكت المالية القابضة (مصر): تمويل غير مصرفي": {
+   "code": "CNFN",
+   "basis": "name+value"
+  },
+  "Misr Fertilizers MOPCO (MFPC)": {
+   "code": "MFPC",
+   "basis": "code-in-name+value"
+  },
+  "Abu Qir Fertilizers (ABUK)": {
+   "code": "ABUK",
+   "basis": "code-in-name"
+  },
+  "Sidi Kerir Petrochemicals (SKPC)": {
+   "code": "SKPC",
+   "basis": "code-in-name"
+  },
+  "القاهرة للدواجن POUL": {
+   "code": "POUL",
+   "basis": "code-in-name"
+  },
+  "عبور لاند OLFI": {
+   "code": "OLFI",
+   "basis": "code-in-name"
+  },
+  "إيسترن كومباني EAST": {
+   "code": "EAST",
+   "basis": "code-in-name"
+  },
+  "إيديتا EFID": {
+   "code": "EFID",
+   "basis": "code-in-name"
+  },
+  "دومتي DOMT (مستبعدة من الحساب)": {
+   "code": "DOMT",
+   "basis": "code-in-name"
+  },
+  "الكاهرة للأدوية CPCI": {
+   "code": "CPCI",
+   "basis": "code-in-name+value"
+  },
+  "العربية للأدوية ADCI": {
+   "code": "ADCI",
+   "basis": "code-in-name"
+  },
+  "الإسكندرية للأدوية AXPH": {
+   "code": "AXPH",
+   "basis": "code-in-name"
+  },
+  "أكتوبر فارما OCPH": {
+   "code": "OCPH",
+   "basis": "code-in-name"
+  },
+  "راميدا RMDA (ربح متكرر)": {
+   "code": "RMDA",
+   "basis": "code-in-name+value"
+  },
+  "CLHO": {
+   "code": "CLHO",
+   "basis": "code-in-name"
+  },
+  "SPMD": {
+   "code": "SPMD",
+   "basis": "code-in-name+value"
+  },
+  "ممفيس MPCI": {
+   "code": "MPCI",
+   "basis": "code-in-name+value"
+  },
+  "PHDC": {
+   "code": "PHDC",
+   "basis": "code-in-name"
+  },
+  "ORHD": {
+   "code": "ORHD",
+   "basis": "code-in-name+value"
+  },
+  "OBRI": {
+   "code": "OBRI",
+   "basis": "code-in-name+value"
+  },
+  "ELSH": {
+   "code": "ELSH",
+   "basis": "code-in-name+value"
+  },
+  "EHDR": {
+   "code": "EHDR",
+   "basis": "code-in-name+value"
+  },
+  "ELKA": {
+   "code": "ELKA",
+   "basis": "code-in-name+value"
+  },
+  "EMFD": {
+   "code": "EMFD",
+   "basis": "code-in-name"
+  },
+  "TMGH": {
+   "code": "TMGH",
+   "basis": "code-in-name+value"
+  },
+  "HELI": {
+   "code": "HELI",
+   "basis": "code-in-name+value"
+  },
+  "AMER": {
+   "code": "AMER",
+   "basis": "code-in-name"
+  },
+  "HRHO": {
+   "code": "HRHO",
+   "basis": "code-in-name+value"
+  },
+  "PRMH": {
+   "code": "PRMH",
+   "basis": "code-in-name"
+  },
+  "GRCA": {
+   "code": "GRCA",
+   "basis": "code-in-name+value"
+  },
+  "ASPI": {
+   "code": "ASPI",
+   "basis": "code-in-name"
+  },
+  "أوبور لاند للصناعات الغذائية (OLFI)": {
+   "code": "OLFI",
+   "basis": "code-in-name"
+  },
+  "جهينة للصناعات الغذائية (JUFO)، من القوائم": {
+   "code": "JUFO",
+   "basis": "code-in-name+value"
+  },
+  "إيديتا للصناعات الغذائية (EFID)": {
+   "code": "EFID",
+   "basis": "code-in-name+value"
+  },
+  "COMI": {
+   "code": "COMI",
+   "basis": "code-in-name+value"
+  },
+  "ADIB": {
+   "code": "ADIB",
+   "basis": "code-in-name+value"
+  },
+  "CIEB": {
+   "code": "CIEB",
+   "basis": "code-in-name+value"
+  },
+  "SAUD": {
+   "code": "SAUD",
+   "basis": "code-in-name"
+  },
+  "CANA": {
+   "code": "CANA",
+   "basis": "code-in-name"
+  },
+  "EXPA": {
+   "code": "EXPA",
+   "basis": "code-in-name"
+  },
+  "FAIT": {
+   "code": "FAIT",
+   "basis": "code-in-name"
+  },
+  "OCDI": {
+   "code": "OCDI",
+   "basis": "code-in-name+value"
+  },
+  "مصر للصناعات الكيماوية MICH (مصر)": {
+   "code": "MICH",
+   "basis": "code-in-name"
+  },
+  "أوبور لاند (OLFI)": {
+   "code": "OLFI",
+   "basis": "code-in-name"
+  },
+  "جهينة (JUFO)، من القوائم": {
+   "code": "JUFO",
+   "basis": "code-in-name+value"
+  },
+  "إيديتا (EFID)": {
+   "code": "EFID",
+   "basis": "code-in-name+value"
+  },
+  "سيناء للأسمنت (SCEM)": {
+   "code": "SCEM",
+   "basis": "code-in-name"
+  },
+  "مصر بني سويف للأسمنت (MBSC)": {
+   "code": "MBSC",
+   "basis": "code-in-name"
+  },
+  "أسمنت القناة (MCQE)": {
+   "code": "MCQE",
+   "basis": "code-in-name"
+  },
+  "Orascom Construction (ORAS)": {
+   "code": "ORAS",
+   "basis": "code-in-name"
+  },
+  "مصر للكيماويات MICH (مصر): كيماويات": {
+   "code": "MICH",
+   "basis": "code-in-name"
+  },
+  "القاهرة للزيوت والصابون": {
+   "code": "COSG",
+   "basis": "name alias + value check on store close / inputs base (1.2%)"
+  },
+  "الفنار للمقاولات": {
+   "code": "FNAR",
+   "basis": "name alias + value check on store close / inputs base (1.2%)"
+  },
+  "ركاز المالية القابضة": {
+   "code": "RKAZ",
+   "basis": "name alias + value check on store close / inputs base (1.2%)"
+  },
+  "المنصورة للدواجن": {
+   "code": "MPCO",
+   "basis": "name alias + value check on store close / inputs base (1.2%)"
+  },
+  "أبوظبي الإسلامي - مصر": {
+   "code": "ADIB",
+   "basis": "name alias + value check on store close / inputs base (1.2%)"
+  },
+  "البنك التجاري الدولي": {
+   "code": "COMI",
+   "basis": "name alias + value check on store close / inputs base (1.2%)"
+  },
+  "مصر للأسمنت قنا": {
+   "code": "MCQE",
+   "basis": "name alias + value check on store close / inputs base (1.2%)"
+  },
+  "Utopia Real Estate Investment & Tourism": {
+   "code": "UTOP",
+   "basis": "name alias + value check on store close / inputs base (1.2%)"
+  },
+  "بالم هيلز": {
+   "code": "PHDC",
+   "basis": "name alias + value check on store close / inputs base (1.2%)"
+  },
+  "مستشفى كليوباترا (مصر): مكرر مرتفع ومقارنته ضعيفة": {
+   "code": "CLHO",
+   "basis": "name alias + value check on store close / inputs base (1.2%)"
+  }
+ }
+}
