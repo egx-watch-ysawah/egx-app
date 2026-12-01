@@ -1,4 +1,4 @@
-import {guarded,CHART_BLOCKED,nameOf,unReason} from './valuationGuard';
+import {guarded,CHART_BLOCKED,nameOf,unReason,useHidePE,periodAr} from './valuationGuard';
 import { StockChips } from './ui2026/Chips';
 import { TechnicalSummary } from './ui2026/TechnicalSummary';
 import { xList } from './ui2026/ExplainLists';
@@ -281,7 +281,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   </div>;
 }
 
-function Card({ k, f }: { k: string; f: any }) {
+function Card({ k, f, code }: { k: string; f: any; code?: string }) {
   const t = CARD_TEXT[k]; if (!t) return null;
   const fl = f.fields || {}, dv = f.derived || {};
   const raw = k in fl ? fl[k] : k === 'pe' ? dv.pe : k === 'pb' ? dv.pb : k === 'roe_ttm_pct' ? dv.roe_ttm_pct : null;
@@ -289,31 +289,32 @@ function Card({ k, f }: { k: string; f: any }) {
   const val = k === 'earnings_per_share_basic_ttm' ? raw.toFixed(2) + ' ج' : k === 'net_margin_ttm' || k === 'roe_ttm_pct' ? raw.toFixed(1) + '%' : k === 'pe' || k === 'pb' ? raw.toFixed(2) + ' مرة' : big(raw) + ' ج';
   return <div className="gd-it mid"><div className="gd-h"><span>{t.title}</span><b dir="ltr">{val}</b></div>
     <p><em>يعني إيه: </em>{t.what}</p><p><em>تأثيره على السهم: </em>{t.effect}</p>
-    <p className="ix-lbl">{AUTO_LABEL} · {f.period}</p></div>;
+    <p className="ix-lbl">{AUTO_LABEL} · {periodAr(f.period, code)}</p></div>;
 }
-function AutoFin({ f }: { f: any }) {
+function AutoFin({ f, code }: { f: any; code?: string }) {
+  const noPE = useHidePE(code || '');
   if (!f) return <div className="gd-sum">{NO_DATA}<small>{AUTO_LABEL}</small></div>;
   const tpl: Tpl = f.template; const fl = f.fields || {}, dv = f.derived || {};
-  const cards = (CARDS[tpl] || CARDS.standard).map(k => <Card key={k} k={k} f={f} />).filter(Boolean);
+  const cards = (CARDS[tpl] || CARDS.standard).filter(k => !(noPE && (k === 'pe' || k === 'pb'))).map(k => <Card key={k} k={k} f={f} code={code} />).filter(Boolean);
   const bits: string[] = [];
   const ni = fl.net_income_ttm ?? fl.net_income_fy;
   if (ni != null) bits.push((fl.net_income_ttm != null ? 'ربح آخر 12 شهر ' : 'ربح آخر سنة مالية ') + big(ni) + ' ج.م');
-  if (tpl === 'standard' || tpl === 'bank') { if (dv.pe != null) bits.push('السهم بيتداول بمضاعف ربحية ' + dv.pe.toFixed(1) + ' مرة'); }
-  else if (dv.pb != null) bits.push('السهم بيتداول بـ ' + dv.pb.toFixed(2) + ' مرة القيمة الدفترية');
+  if (tpl === 'standard' || tpl === 'bank') { if (dv.pe != null && !noPE) bits.push('السهم بيتداول بمضاعف ربحية ' + dv.pe.toFixed(1) + ' مرة'); }
+  else if (dv.pb != null && !noPE) bits.push('السهم بيتداول بـ ' + dv.pb.toFixed(2) + ' مرة القيمة الدفترية');
   return <>
-    <p className="gd-sum">{bits.length ? bits.join('، ') + '.' : NO_DATA}<small>{AUTO_LABEL} · {f.period} · {TPL_NAME[tpl]}</small></p>
+    <p className="gd-sum">{bits.length ? bits.join('، ') + '.' : NO_DATA}<small>{AUTO_LABEL} · {periodAr(f.period, code)} · {TPL_NAME[tpl]}</small></p>
     <p className="gd-foot">{AUTO_NOTE}</p>
     <details className="gd-det"><summary>التفاصيل</summary>{cards.length ? cards : <p className="gd-foot">{NO_DATA}</p>}<p className="gd-foot">{TPL_NOTE[tpl]}</p></details>
   </>;
 }
-function AutoFair({ f, close }: { f: any; close: number }) {
+function AutoFair({ f, close, code }: { f: any; close: number; code?: string }) {
   const fv = f && f.fair_value;
   if (!fv || !fv.low_base_high) return <p className="gd-sum">{NO_DATA}<small>{fv && fv.reason ? fv.reason + ' · ' : ''}{AUTO_LABEL}</small></p>;
   const [lo, mid, hi] = fv.low_base_high;
   const pos = close < lo ? 'تحت أقل رقم في' : close > hi ? 'فوق أعلى رقم في' : 'جوه';
   const fmx = (x: number) => (x >= 1 ? x.toFixed(2) : x.toFixed(3));
   return <div className="gd-fv"><h4>مدى تقديري بمضاعفات عامة · {AUTO_LABEL}</h4>
-    <p className="gd-sum">السعر الحالي {pos} المدى التقديري (الحذر {fmx(lo)}، المتفائل {fmx(hi)}).<small>{AUTO_DISCLAIMER} · مضاعفات افتراضية عامة مش مبنية على دراسة السهم · {f.period}</small></p>
+    <p className="gd-sum">السعر الحالي {pos} المدى التقديري (الحذر {fmx(lo)}، المتفائل {fmx(hi)}).<small>{AUTO_DISCLAIMER} · مضاعفات افتراضية عامة مش مبنية على دراسة السهم · {periodAr(f.period, code)}</small></p>
     <div className="gd-rng"><div><small>حذر</small><b dir="ltr">{fmx(lo)}</b></div><div><small>أساسي</small><b dir="ltr">{fmx(mid)}</b></div><div><small>متفائل</small><b dir="ltr">{fmx(hi)}</b></div></div>
     <details className="gd-det"><summary>التفاصيل</summary><p className="gd-foot">{FV_METHOD(fv.basis, fv.multiples)}</p><p className="gd-foot">{TPL_NOTE[f.template as Tpl]}</p></details></div>;
 }
@@ -395,7 +396,7 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
       {s.nohist ? <p className="eg-note"><b>تنبيه:</b> مفيش تاريخ أسعار حديث عند المصدر، فالقراءة الفنية والشارت والسيناريوهات المبنية على السعر لسه مش موجودة. {stx ? '' : <>آخر سعر عند المصدر: <bdi>{s.close}</bdi> {cur.short}. </>}الدراسة المالية (المالي والسعر العادل والخلاصة) مبنية على القوائم.</p> : null}
       {CHART_BLOCKED.has(code)?null:<StoreFlagBanner s={s} />}
       {code === 'VLMRA' || s.noind ? null : <StockChips s={s} code={code} />}
-      <StockGuide hdrName={(guarded(code)?nameOf(code,(unr && unr.name_ar ? unr.name_ar : NEW(code) && pgT && pgT.title_ar_short ? pgT.title_ar_short : s.name)):(unr && unr.name_ar ? unr.name_ar : NEW(code) && pgT && pgT.title_ar_short ? pgT.title_ar_short : s.name))} topCard={CARD_ON.has(code) ? <><DecisionCard code={code} close={s.close} date={s.date} prev={(() => { const b = s && s.bars; if (!Array.isArray(b) || b.length < 2) return undefined; const a = b[b.length - 2][4], z = b[b.length - 1][4]; return Number.isFinite(a) && a > 0 && Number.isFinite(z) && Math.abs(z - s.close) < 1e-9 ? a : undefined; })()} />{s.tv ? <p className="eg-note" data-tv-close="1">سعر الإقفال في الكارت ده من TradingView، إقفال {dmAr(String(s.date))}.</p> : null}</> : null} s={s} k={code} r={reviewed ? reviewedRec(code) : null} light={!reviewed && !NEW(code)} fin={unNode ? unNode : v7NR ? <div className="gd-sum">{NO_DATA}</div> : WIDE.includes(code) ? <>{(code === 'COMI' || code === 'TMGH') && CARD_ON.has(code) ? null : <WideFin k={code} />}{reviewed || finNew ? null : study ? <StudyFin st={study} /> : <AutoFin f={f} />}</> : finNew ? null : study ? <StudyFin st={study} /> : <AutoFin f={f} />} fair={unNode ? unNode : v7NR ? <div className="gd-sum">{NO_DATA}</div> : WIDE.includes(code) ? <WideFair k={code} fallback={study ? <StudyFair st={study} /> : <AutoFair f={f} close={s.close} />} /> : study ? <StudyFair st={study} /> : <AutoFair f={f} close={s.close} />} chart={chartNode} fairNew={fairNew} unNote={unNode} />
+      <StockGuide hdrName={(guarded(code)?nameOf(code,(unr && unr.name_ar ? unr.name_ar : NEW(code) && pgT && pgT.title_ar_short ? pgT.title_ar_short : s.name)):(unr && unr.name_ar ? unr.name_ar : NEW(code) && pgT && pgT.title_ar_short ? pgT.title_ar_short : s.name))} topCard={CARD_ON.has(code) ? <><DecisionCard code={code} close={s.close} date={s.date} prev={(() => { const b = s && s.bars; if (!Array.isArray(b) || b.length < 2) return undefined; const a = b[b.length - 2][4], z = b[b.length - 1][4]; return Number.isFinite(a) && a > 0 && Number.isFinite(z) && Math.abs(z - s.close) < 1e-9 ? a : undefined; })()} />{s.tv ? <p className="eg-note" data-tv-close="1">سعر الإقفال في الكارت ده من TradingView، إقفال {dmAr(String(s.date))}.</p> : null}</> : null} s={s} k={code} r={reviewed ? reviewedRec(code) : null} light={!reviewed && !NEW(code)} fin={unNode ? unNode : v7NR ? <div className="gd-sum">{NO_DATA}</div> : WIDE.includes(code) ? <>{(code === 'COMI' || code === 'TMGH') && CARD_ON.has(code) ? null : <WideFin k={code} />}{reviewed || finNew ? null : study ? <StudyFin st={study} /> : <AutoFin f={f} code={code} />}</> : finNew ? null : study ? <StudyFin st={study} /> : <AutoFin f={f} code={code} />} fair={unNode ? unNode : v7NR ? <div className="gd-sum">{NO_DATA}</div> : WIDE.includes(code) ? <WideFair k={code} fallback={study ? <StudyFair st={study} /> : <AutoFair f={f} close={s.close} code={code} />} /> : study ? <StudyFair st={study} /> : <AutoFair f={f} close={s.close} code={code} />} chart={chartNode} fairNew={fairNew} unNote={unNode} />
       {fairNew || held ? null : <OnTab id="f"><V7Card k={code} /></OnTab>}
       {held ? null : <OnTab id="f">{cl.s && cl.row ? <OtherFacts row={cl.row} code={code} /> : null}</OnTab>}
       {held ? null : <OnTab id="f">{reviewed ? null : <NoteCard code={code} />}</OnTab>}
