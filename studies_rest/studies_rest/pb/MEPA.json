@@ -1,124 +1,124 @@
 {
- "code": "MEPA",
- "name_ar": "العبوات الطبية",
- "status": "range",
- "price": 1.41,
- "basis": "P/B n=3 quartile midpoints (MEGM 0.3689 on 26 Nov, UNIP, DTPP on 30 Nov) x BVPS 0.3497; EPPK excluded: suspended",
- "review_status": "PILOT, not reviewed, not published",
- "range": {
-  "low": 0.3281,
-  "base": 0.5271,
-  "high": 1.0317
- },
- "width_pct": 214.4,
- "width_definition": "high/low - 1",
- "price_marker": "above",
- "above_range_flag": true,
- "above_range_pct": 36.7,
- "below_range_pct": null,
- "no_range_reason_ar": null,
- "reference_only": null,
- "headline_ar": "السعر 1.41 فوق الطرف الأعلى للنطاق (0.3281 لـ 1.0317) بحوالي 36.7%.",
- "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.938 لـ 2.950 (ربع أول وربع تالت لـ 3 شركات تغليف بنقط المنتصف) على القيمة الدفترية للسهم 0.3497.",
- "lines_ar": [
-  "القيمة الدفترية للسهم 0.3497 = حقوق الملكية 229.0 مليون على 655 مليون سهم، من قوائم 30 سبتمبر 2026.",
-  "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 30 نوفمبر 2026 إلا لو متكتب غير كده): DTPP 4.393، MEPA 4.032، UNIP 1.507، MEGM 0.369 (سعر 26 نوفمبر، مفيش تداول من وقتها). EPPK 0.98 مستبعدة: موقوفة من 10 سبتمبر، آخر تداول 9 سبتمبر.",
-  "السعر 1.41 (30 نوفمبر 2026) يعني 4.03 على القيمة الدفترية، والسهم ما تداولش تحت 3.46 على القيمة الدفترية الحالية في آخر 250 جلسة (أقل إقفال 1.21).",
-  "سعر MEPA اللي فوق هو طبعة TradingView ليوم 30 نوفمبر 2026، ولسه محتاج تأكيد من الإقفال النهائي. لو الإقفال النهائي طلع مختلف، المضاعف 4.032 ونطاق UNIP يتغيروا معاه."
- ],
- "confidence_ar": "ثقة ضعيفة جدًا: 3 شركات بس، واحدة منهم مش بتتداول دلوقتي، والنطاق عريض والسعر فوقه.",
- "confidence_level": "very_weak",
- "sources": [
-  {
-   "label": "قوائم 9 شهور لحد 30 سبتمبر 2026 (فحص محدود 15 نوفمبر 2026، استنتاج غير متحفظ)",
-   "url": "https://foudalens.com/disclosures/MEPA.CA/financial_statement/2026-11-16_297874_1.pdf",
-   "date": "2026-11-16"
+  "code": "MEPA",
+  "name_ar": "العبوات الطبية",
+  "status": "range",
+  "price": 1.41,
+  "basis": "P/B n=3 quartile midpoints (MEGM 0.3689 on 26 Nov, UNIP, DTPP on 30 Nov) x BVPS 0.3497; EPPK excluded: suspended",
+  "review_status": "PILOT, not reviewed, not published",
+  "range": {
+    "low": 0.3281,
+    "base": 0.5271,
+    "high": 1.0317
   },
-  {
-   "label": "أسعار ومضاعفات الشركات المقارنة (مسح TradingView، 28 نوفمبر 2026، شمعة 26 نوفمبر)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
-  }
- ],
- "open_caveats": [
-  "one of three peers not trading now (MEGM)",
-  "pilot, unreviewed Arabic"
- ],
- "tier": 2,
- "as_of": "2026-11-30",
- "price_date": "2026-11-30",
- "eps": {
-  "main": 0.0158,
-  "basis": "9 شهور 2026: ربح السهم المطبوع 0.014؛ السنة الكاملة بعد شيل المكاسب اللي مش بتتكرر 0.0158 جنيه",
-  "shares": 655000000,
-  "shares_status": "655 مليون سهم (رأس مال 131 مليون، قيمة اسمية 20 قرش)",
-  "attributable_status": "قوائم الشركة"
- },
- "multiples": {
-  "low": 0.9382,
-  "base": 1.5074,
-  "high": 2.9503,
-  "labels": "ربع أول ووسيط وربع تالت لـ 3 شركات تغليف (نقط المنتصف)"
- },
- "peers": [
-  {
-   "code": "MEGM",
-   "pb": 0.3689,
-   "date": "2026-11-26",
-   "source": "ملف RUBX، مسح السوق، مش مؤكد بقوائم الشركة",
-   "status": "no_trade_since_26_nov",
-   "applied": true
+  "width_pct": 214.4,
+  "width_definition": "high/low - 1",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 36.7,
+  "below_range_pct": null,
+  "no_range_reason_ar": null,
+  "reference_only": null,
+  "headline_ar": "السعر 1.41 فوق الطرف الأعلى للنطاق (0.3281 لـ 1.0317) بحوالي 36.7%.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.938 لـ 2.950 (ربع أول وربع تالت لـ 3 شركات تغليف بنقط المنتصف) على القيمة الدفترية للسهم 0.3497.",
+  "lines_ar": [
+    "القيمة الدفترية للسهم 0.3497 = حقوق الملكية 229.0 مليون على 655 مليون سهم، من قوائم 30 سبتمبر 2026.",
+    "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 30 نوفمبر 2026 إلا لو متكتب غير كده): DTPP 4.393، MEPA 4.032، UNIP 1.507، MEGM 0.369 (سعر 26 نوفمبر، مفيش تداول من وقتها). EPPK 0.98 مستبعدة: موقوفة من 10 سبتمبر، آخر تداول 9 سبتمبر.",
+    "السعر 1.41 (30 نوفمبر 2026) يعني 4.03 على القيمة الدفترية، والسهم ما تداولش تحت 3.46 على القيمة الدفترية الحالية في آخر 250 جلسة (أقل إقفال 1.21).",
+    "سعر MEPA اللي فوق هو طبعة TradingView ليوم 30 نوفمبر 2026، ولسه محتاج تأكيد من الإقفال النهائي. لو الإقفال النهائي طلع مختلف، المضاعف 4.032 ونطاق UNIP يتغيروا معاه."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدًا: 3 شركات بس، واحدة منهم مش بتتداول دلوقتي، والنطاق عريض والسعر فوقه.",
+  "confidence_level": "very_weak",
+  "sources": [
+    {
+      "label": "قوائم 9 شهور لحد 30 سبتمبر 2026 (فحص محدود 15 نوفمبر 2026، استنتاج غير متحفظ)",
+      "url": "https://foudalens.com/disclosures/MEPA.CA/financial_statement/2026-11-16_297874_1.pdf",
+      "date": "2026-11-16"
+    },
+    {
+      "label": "أسعار ومضاعفات الشركات المقارنة (مسح TradingView، 28 نوفمبر 2026، شمعة 26 نوفمبر)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "one of three peers not trading now (MEGM)",
+    "pilot, unreviewed Arabic"
+  ],
+  "tier": 2,
+  "as_of": "2026-11-30",
+  "price_date": "2026-11-30",
+  "eps": {
+    "main": 0.0158,
+    "basis": "9 شهور 2026: ربح السهم المطبوع 0.014؛ السنة الكاملة بعد شيل المكاسب اللي مش بتتكرر 0.0158 جنيه",
+    "shares": 655000000,
+    "shares_status": "655 مليون سهم (رأس مال 131 مليون، قيمة اسمية 20 قرش)",
+    "attributable_status": "قوائم الشركة"
   },
-  {
-   "code": "UNIP",
-   "pb": 1.5074,
-   "price": 0.325,
-   "bvps": 0.2156,
-   "date": "2026-11-30",
-   "source": "سعر TradingView scan وقيمة دفترية من دراسة UNIP",
-   "status": "trading",
-   "applied": true
+  "multiples": {
+    "low": 0.9382,
+    "base": 1.5074,
+    "high": 2.9503,
+    "labels": "ربع أول ووسيط وربع تالت لـ 3 شركات تغليف (نقط المنتصف)"
   },
-  {
-   "code": "DTPP",
-   "pb": 4.3932,
-   "price": 59.22,
-   "bvps": 13.48,
-   "date": "2026-11-30",
-   "source": "سعر TradingView scan وقيمة دفترية من دراسة DTPP",
-   "status": "trading",
-   "applied": true
+  "peers": [
+    {
+      "code": "MEGM",
+      "pb": 0.3689,
+      "date": "2026-11-26",
+      "source": "ملف RUBX، مسح السوق، مش مؤكد بقوائم الشركة",
+      "status": "no_trade_since_26_nov",
+      "applied": true
+    },
+    {
+      "code": "UNIP",
+      "pb": 1.5074,
+      "price": 0.325,
+      "bvps": 0.2156,
+      "date": "2026-11-30",
+      "source": "سعر TradingView scan وقيمة دفترية من دراسة UNIP",
+      "status": "trading",
+      "applied": true
+    },
+    {
+      "code": "DTPP",
+      "pb": 4.3932,
+      "price": 59.22,
+      "bvps": 13.48,
+      "date": "2026-11-30",
+      "source": "سعر TradingView scan وقيمة دفترية من دراسة DTPP",
+      "status": "trading",
+      "applied": true
+    },
+    {
+      "code": "EPPK",
+      "pb": 0.98,
+      "date": "2026-09-09",
+      "source": "آخر تداول قبل الإيقاف",
+      "status": "suspended",
+      "applied": false
+    }
+  ],
+  "peer_stats": {
+    "n": 3,
+    "q1": 0.9382,
+    "median": 1.5074,
+    "q3": 2.9503,
+    "quartile_method": "n=3: q1 and q3 are midpoints of adjacent values"
   },
-  {
-   "code": "EPPK",
-   "pb": 0.98,
-   "date": "2026-09-09",
-   "source": "آخر تداول قبل الإيقاف",
-   "status": "suspended",
-   "applied": false
-  }
- ],
- "peer_stats": {
-  "n": 3,
-  "q1": 0.9382,
-  "median": 1.5074,
-  "q3": 2.9503,
-  "quartile_method": "n=3: q1 and q3 are midpoints of adjacent values"
- },
- "peers_excluded": [
-  {
-   "code": "EPPK",
-   "name_ar": "الأهرام للطباعة والتغليف",
-   "pe": null,
-   "pb": 0.98,
-   "value": 0.98,
-   "price": null,
-   "date": "2026-11-26",
-   "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة",
-   "excluded_from_stats": true,
-   "exclusion_reason": "suspended: last trade 9 September 2026, suspension from the 10 September session",
-   "exclusion_reason_ar": "موقوفة: آخر تداول عليها 9 سبتمبر 2026 والإيقاف من جلسة 10 سبتمبر"
-  }
- ],
- "n_peers": 3
+  "peers_excluded": [
+    {
+      "code": "EPPK",
+      "name_ar": "الأهرام للطباعة والتغليف",
+      "pe": null,
+      "pb": 0.98,
+      "value": 0.98,
+      "price": null,
+      "date": "2026-11-26",
+      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة",
+      "excluded_from_stats": true,
+      "exclusion_reason": "suspended: last trade 9 September 2026, suspension from the 10 September session",
+      "exclusion_reason_ar": "موقوفة: آخر تداول عليها 9 سبتمبر 2026 والإيقاف من جلسة 10 سبتمبر"
+    }
+  ],
+  "n_peers": 3
 }

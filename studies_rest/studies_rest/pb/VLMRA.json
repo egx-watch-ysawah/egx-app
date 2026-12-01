@@ -1,122 +1,123 @@
 {
- "code": "VLMRA",
- "name_ar": "فالمور القابضة للاستثمار",
- "tier": 3,
- "status": "range",
- "as_of": "2026-11-26",
- "price": 25.9,
- "price_date": "2026-11-26",
- "basis": "peer P/E (5 EGX fertilizer/chemical/energy names = its main activities) x own USD EPS ex one-off, 15% holding discount on both ends",
- "review_status": "pending market review",
- "range": {
-  "low": 24.0,
-  "base": 31.2,
-  "high": 32.1
- },
- "width_pct": 33.75,
- "width_definition": "high/low - 1",
- "price_marker": "inside",
- "above_range_flag": false,
- "above_range_pct": null,
- "eps": {
-  "base": 3.59,
-  "base_usd": 0.0691,
-  "basis": "9M attributable USD 88.37m - staff/board 21.43m + FX/FV adj 1.07m - impairment reversal 6.98m (after 22.5% tax and 80.7% attributable share, estimated; statements do not name the line) = 61.03m, x 4/3 / 1,177.1m shares, converted at 51.9854 (CBE mid 30 Sep 2026)",
-  "shares_bn": 1.177,
-  "shares_status": "issued 1,183.2m minus 6.1m treasury, statements notes 14 and 16"
- },
- "multiples": {
-  "low": 6.68,
-  "base": 8.67,
-  "high": 8.92,
-  "low_label": "Q1 of 5 activity peers after 15% holding discount",
-  "high_label": "Q3 of 5 activity peers after 15% holding discount",
-  "raw_low": 7.86,
-  "raw_base": 10.2,
-  "raw_high": 10.5
- },
- "peers": [
-  {
-   "name": "موبكو",
-   "pe": 7.03,
-   "date": "2026-11-26",
-   "source": "https://foudalens.com/disclosures/MFPC.CA/"
+  "code": "VLMRA",
+  "name_ar": "فالمور القابضة للاستثمار",
+  "tier": 3,
+  "status": "range",
+  "as_of": "2026-11-26",
+  "price": 25.69,
+  "price_date": "2026-11-30",
+  "basis": "peer P/E (5 EGX fertilizer/chemical/energy names = its main activities) x own USD EPS ex one-off, 15% holding discount on both ends",
+  "review_status": "pending market review",
+  "range": {
+    "low": 24.0,
+    "base": 31.2,
+    "high": 32.1
   },
-  {
-   "name": "أبوقير",
-   "pe": 7.86,
-   "date": "2026-11-26",
-   "source": "https://foudalens.com/disclosures/ABUK.CA/"
+  "width_pct": 33.75,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "eps": {
+    "base": 3.59,
+    "base_usd": 0.0691,
+    "basis": "9M attributable USD 88.37m - staff/board 21.43m + FX/FV adj 1.07m - impairment reversal 6.98m (after 22.5% tax and 80.7% attributable share, estimated; statements do not name the line) = 61.03m, x 4/3 / 1,177.1m shares, converted at 51.9854 (CBE mid 30 Sep 2026)",
+    "shares_bn": 1.177,
+    "shares_status": "issued 1,183.2m minus 6.1m treasury, statements notes 14 and 16"
   },
-  {
-   "name": "الدولية للأسمدة والكيماويات",
-   "pe": 10.2,
-   "date": "2026-11-26",
-   "source": "https://foudalens.com/disclosures/ICFC.CA/"
+  "multiples": {
+    "low": 6.68,
+    "base": 8.67,
+    "high": 8.92,
+    "low_label": "Q1 of 5 activity peers after 15% holding discount",
+    "high_label": "Q3 of 5 activity peers after 15% holding discount",
+    "raw_low": 7.86,
+    "raw_base": 10.2,
+    "raw_high": 10.5
   },
-  {
-   "name": "سيدي كرير للبتروكيماويات",
-   "pe": 10.5,
-   "date": "2026-11-26",
-   "source": "https://foudalens.com/disclosures/SKPC.CA/"
+  "peers": [
+    {
+      "name": "موبكو",
+      "pe": 7.03,
+      "date": "2026-11-26",
+      "source": "https://foudalens.com/disclosures/MFPC.CA/"
+    },
+    {
+      "name": "أبوقير",
+      "pe": 7.86,
+      "date": "2026-11-26",
+      "source": "https://foudalens.com/disclosures/ABUK.CA/"
+    },
+    {
+      "name": "الدولية للأسمدة والكيماويات",
+      "pe": 10.2,
+      "date": "2026-11-26",
+      "source": "https://foudalens.com/disclosures/ICFC.CA/"
+    },
+    {
+      "name": "سيدي كرير للبتروكيماويات",
+      "pe": 10.5,
+      "date": "2026-11-26",
+      "source": "https://foudalens.com/disclosures/SKPC.CA/"
+    },
+    {
+      "name": "أدكو",
+      "pe": 14.07,
+      "date": "2026-11-26",
+      "source": "https://foudalens.com/disclosures/ADCI.CA/"
+    }
+  ],
+  "peer_stats": {
+    "n": 5,
+    "median": 10.2,
+    "q1": 7.86,
+    "q3": 10.5,
+    "note": "activities: 63.0% fertilizers/chemicals, 30.5% energy of 9M sales; ADCI is the energy-service stand-in"
   },
-  {
-   "name": "أدكو",
-   "pe": 14.07,
-   "date": "2026-11-26",
-   "source": "https://foudalens.com/disclosures/ADCI.CA/"
-  }
- ],
- "peer_stats": {
-  "n": 5,
-  "median": 10.2,
-  "q1": 7.86,
-  "q3": 10.5,
-  "note": "activities: 63.0% fertilizers/chemicals, 30.5% energy of 9M sales; ADCI is the energy-service stand-in"
- },
- "headline_ar": "السعر 25.90 جوه النطاق التقريبي (24.0 إلى 32.1)، وقريب من الأدنى.",
- "method_ar": "الطريقة: مكرر الربحية من 6.7 لـ 8.9 مرة (بعد خصم 15% على الطرفين لأنها شركة قابضة) على ربح السهم 3.59، ومقارنة بـ 5 شركات أسمدة وكيماويات وطاقة (أنشطتها الأساسية).",
- "lines_ar": [
-  "ربح السهم 3.59 محسوب من ربح 9 شهور بالدولار بعد خصم حصة العاملين والمجلس 21.43 مليون دولار وبعد شيل عكس هبوط استثمارات 11.15 مليون (مش متكرر)، محوّل بسعر 51.9854 (30 سبتمبر 2026).",
-  "الخصم 15% على الطرفين حكم واحد بيغطي تلاتة مخاطر مع بعض (مش مجموعة فوق بعضها): هيكل قابضة فيه أقليات كبيرة، وقرار مرتقب بزيادة سعر الغاز لمصنع الإسكندرية للأسمدة (إفصاح 22 نوفمبر 2026، الحجم لسه مجهول)، وحوالي 29% من الربح قبل الضريبة فوايد ودائع بتنزل مع نزول الفايدة.",
-  "من غير الخصم السعر تحت النطاق: النطاق من غير الخصم 28.2 إلى 37.7 والسعر أقل بحوالي 8.2% من أدناه.",
-  "لو اتشال دخل الفوايد (43.8 مليون دولار في 9 شهور) ربح السهم بينزل لحوالي 2.39 والنطاق من غير خصم 18.8 إلى 25.1، والسعر فوقه.",
-  "التحويل من الدولار بسعر 51.9854 (30 سبتمبر 2026) لأنه سعر يوم القوائم اللي اتقرت منها الأرباح؛ لو استخدمنا سعر 26 نوفمبر 54.8403 النطاق كله يتحرك أعلى بحوالي 5.5%.",
-  "الشركات المشابهة: موبكو 7.0 وأبوقير 7.9 والدولية للأسمدة 10.2 وسيدي كرير 10.5 وأدكو 14.1 مرة."
- ],
- "confidence_ar": "ثقة ضعيفة: الخصم 15% تقدير منا مش رقم متقاس، وأثر سعر الغاز على الإسكندرية للأسمدة مجهول الحجم، والأرباح بالدولار والتحويل بسعر واحد، والشركات المشابهة أنشطة فرعية مش شركات قابضة.",
- "confidence_level": "weak",
- "sources": [
-  {
-   "label": "قوائم فالمور المجمعة 9 شهور بالدولار حتى 30 سبتمبر 2026 (مراجعة محدودة إرنست ويونغ 12 نوفمبر)",
-   "url": "https://foudalens.com/disclosures/VLMRA.CA/financial_statement/2026-11-15_297783_1.pdf",
-   "date": "2026-11-15"
-  },
-  {
-   "label": "إفصاح الشركة عن تغيير سعر الغاز للإسكندرية للأسمدة",
-   "url": "https://foudalens.com/disclosures/VLMRA.CA/other/2026-11-22_298328_1.pdf",
-   "date": "2026-11-22"
-  },
-  {
-   "label": "سعر الدولار 51.9854 بتاريخ 30 سبتمبر 2026 (سلسلة البنك المركزي)",
-   "url": "https://www.fexant.com/currency-pair/CBE/USD-EGP",
-   "date": "2026-09-30"
-  },
-  {
-   "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
-   "url": "https://startamarkets.com/api/v1/egx/stock/VLMRA",
-   "date": "2026-11-26"
-  },
-  {
-   "label": "تغيير الاسم لـ ڤالمور القابضة (بيان الشركة)",
-   "url": "https://www.valmore.com/ar/news/valmore-fy25-results",
-   "date": "2026-03-02"
-  }
- ],
- "open_caveats": [
-  "15% holding discount is our judgment; without it the range is 28.2 / 36.7 / 37.7 and the price is below it",
-  "impairment reversal 11.15m USD: statements do not name the booking line; removal is estimated at 22.5% tax and 80.7% attributable",
-  "gas price decision for Alexandria Fertilizers (75.33% sub) not yet received by the company; size unknown",
-  "EPS without deposit/financial-asset interest (43.8m USD) would be about 2.39 EGP (stress in dossier)"
- ]
+  "headline_ar": "السعر 25.69 جوه النطاق التقريبي (24.0 إلى 32.1)، وقريب من الأدنى.",
+  "method_ar": "الطريقة: مكرر الربحية من 6.7 لـ 8.9 مرة (بعد خصم 15% على الطرفين لأنها شركة قابضة) على ربح السهم 3.59، ومقارنة بـ 5 شركات أسمدة وكيماويات وطاقة (أنشطتها الأساسية).",
+  "lines_ar": [
+    "ربح السهم 3.59 محسوب من ربح 9 شهور بالدولار بعد خصم حصة العاملين والمجلس 21.43 مليون دولار وبعد شيل عكس هبوط استثمارات 11.15 مليون (مش متكرر)، محوّل بسعر 51.9854 (30 سبتمبر 2026).",
+    "الخصم 15% على الطرفين حكم واحد بيغطي تلاتة مخاطر مع بعض (مش مجموعة فوق بعضها): هيكل قابضة فيه أقليات كبيرة، وقرار مرتقب بزيادة سعر الغاز لمصنع الإسكندرية للأسمدة (إفصاح 22 نوفمبر 2026، الحجم لسه مجهول)، وحوالي 29% من الربح قبل الضريبة فوايد ودائع بتنزل مع نزول الفايدة.",
+    "من غير الخصم السعر تحت النطاق: النطاق من غير الخصم 28.2 إلى 37.7 والسعر أقل بحوالي 8.9% من أدناه.",
+    "لو اتشال دخل الفوايد (43.8 مليون دولار في 9 شهور) ربح السهم بينزل لحوالي 2.39 والنطاق من غير خصم 18.8 إلى 25.1، والسعر فوقه.",
+    "التحويل من الدولار بسعر 51.9854 (30 سبتمبر 2026) لأنه سعر يوم القوائم اللي اتقرت منها الأرباح؛ لو استخدمنا سعر 26 نوفمبر 54.8403 النطاق كله يتحرك أعلى بحوالي 5.5%.",
+    "الشركات المشابهة: موبكو 7.0 وأبوقير 7.9 والدولية للأسمدة 10.2 وسيدي كرير 10.5 وأدكو 14.1 مرة."
+  ],
+  "confidence_ar": "ثقة ضعيفة: الخصم 15% تقدير منا مش رقم متقاس، وأثر سعر الغاز على الإسكندرية للأسمدة مجهول الحجم، والأرباح بالدولار والتحويل بسعر واحد، والشركات المشابهة أنشطة فرعية مش شركات قابضة.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "قوائم فالمور المجمعة 9 شهور بالدولار حتى 30 سبتمبر 2026 (مراجعة محدودة إرنست ويونغ 12 نوفمبر)",
+      "url": "https://foudalens.com/disclosures/VLMRA.CA/financial_statement/2026-11-15_297783_1.pdf",
+      "date": "2026-11-15"
+    },
+    {
+      "label": "إفصاح الشركة عن تغيير سعر الغاز للإسكندرية للأسمدة",
+      "url": "https://foudalens.com/disclosures/VLMRA.CA/other/2026-11-22_298328_1.pdf",
+      "date": "2026-11-22"
+    },
+    {
+      "label": "سعر الدولار 51.9854 بتاريخ 30 سبتمبر 2026 (سلسلة البنك المركزي)",
+      "url": "https://www.fexant.com/currency-pair/CBE/USD-EGP",
+      "date": "2026-09-30"
+    },
+    {
+      "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
+      "url": "https://startamarkets.com/api/v1/egx/stock/VLMRA",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "تغيير الاسم لـ ڤالمور القابضة (بيان الشركة)",
+      "url": "https://www.valmore.com/ar/news/valmore-fy25-results",
+      "date": "2026-03-02"
+    }
+  ],
+  "open_caveats": [
+    "15% holding discount is our judgment; without it the range is 28.2 / 36.7 / 37.7 and the price is below it",
+    "impairment reversal 11.15m USD: statements do not name the booking line; removal is estimated at 22.5% tax and 80.7% attributable",
+    "gas price decision for Alexandria Fertilizers (75.33% sub) not yet received by the company; size unknown",
+    "EPS without deposit/financial-asset interest (43.8m USD) would be about 2.39 EGP (stress in dossier)"
+  ],
+  "below_range_pct": null
 }

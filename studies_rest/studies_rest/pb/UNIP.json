@@ -1,103 +1,102 @@
 {
- "code": "UNIP",
- "name_ar": "يونيباك",
- "status": "range",
- "price": 0.325,
- "basis": "P/B n=3 quartile midpoints (MEGM, MEPA, DTPP) x BVPS 0.2156; EPPK excluded: suspended",
- "review_status": "PILOT, not reviewed, not published",
- "range": {
-  "low": 0.4744,
-  "base": 0.8693,
-  "high": 0.9082
- },
- "width_pct": 91.4,
- "width_definition": "high/low - 1",
- "price_marker": "below",
- "above_range_flag": false,
- "above_range_pct": null,
- "below_range_pct": -31.5,
- "no_range_reason_ar": null,
- "reference_only": null,
- "headline_ar": "السعر 0.325 تحت الطرف الأدنى للنطاق (0.4744 لـ 0.9082) بحوالي 31.5%.",
- "method_ar": "الطريقة: مضاعف القيمة الدفترية من 2.200 لـ 4.213 (ربع أول وربع تالت لـ 3 شركات تغليف بنقط المنتصف) على القيمة الدفترية للسهم 0.2156.",
- "lines_ar": [
-  "القيمة الدفترية للسهم 0.2156 = 494.13 مليون على حوالي 2,291.4 مليون سهم، من القوائم المجمعة 30 سبتمبر 2026.",
-  "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 30 نوفمبر 2026 إلا لو متكتب غير كده): DTPP 4.393، MEPA 4.032، UNIP 1.507، MEGM 0.369 (سعر 26 نوفمبر، مفيش تداول من وقتها). EPPK 0.98 مستبعدة: موقوفة من 10 سبتمبر، آخر تداول 9 سبتمبر.",
-  "السعر 0.325 (30 نوفمبر 2026) يعني 1.51 على القيمة الدفترية، وسعر السهم في آخر 250 جلسة كان بين 1.12 و1.96 على القيمة الدفترية، يعني ما تداولش جوه نطاق الشركات المقارنة.",
-  "المضاعف اللي داخل بيه MEPA في مجموعة التغليف هو 4.032، وهو طبعة TradingView ليوم 30 نوفمبر 2026، ولسه محتاج تأكيد من الإقفال النهائي؛ تأكيده ممكن يحرك نطاق UNIP."
- ],
- "confidence_ar": "ثقة ضعيفة: 3 شركات بس، واحدة منهم مش بتتداول دلوقتي، والنطاق عريض والسعر تحته.",
- "confidence_level": "weak",
- "sources": [
-  {
-   "label": "قوائم UNIP 9 شهور 30 سبتمبر 2026 - صفحة الدراسة",
-   "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pages/UNIP.json",
-   "date": "2026-09-30"
+  "code": "UNIP",
+  "name_ar": "يونيباك",
+  "status": "range",
+  "price": 0.325,
+  "basis": "P/B n=3 quartile midpoints (MEGM, MEPA, DTPP) x BVPS 0.2156; EPPK excluded: suspended",
+  "review_status": "PILOT, not reviewed, not published",
+  "range": {
+    "low": 0.4744,
+    "base": 0.8693,
+    "high": 0.9082
   },
-  {
-   "label": "أسعار ومضاعفات (TradingView scan، 26 نوفمبر 2026)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
-  }
- ],
- "open_caveats": [
-  "one of three peers not trading now (MEGM, 26 Nov)",
-  "pilot, unreviewed Arabic"
- ],
- "tier": 2,
- "as_of": "2026-11-30",
- "price_date": "2026-11-30",
- "eps": null,
- "multiples": {
-  "low": 2.2005,
-  "base": 4.032,
-  "high": 4.2126,
-  "labels": "ربع أول ووسيط وربع تالت لـ 3 شركات تغليف (نقط المنتصف)"
- },
- "peers": [
-  {
-   "code": "MEGM",
-   "pb": 0.3689,
-   "date": "2026-11-26",
-   "source": "ملف RUBX، مسح السوق، مش مؤكد بقوائم الشركة",
-   "status": "no_trade_since_26_nov",
-   "applied": true
+  "width_pct": 91.4,
+  "width_definition": "high/low - 1",
+  "price_marker": "below",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_pct": -31.5,
+  "no_range_reason_ar": null,
+  "reference_only": null,
+  "headline_ar": "السعر 0.325 تحت الطرف الأدنى للنطاق (0.4744 لـ 0.9082) بحوالي 31.5%.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 2.200 لـ 4.213 (ربع أول وربع تالت لـ 3 شركات تغليف بنقط المنتصف) على القيمة الدفترية للسهم 0.2156.",
+  "lines_ar": [
+    "القيمة الدفترية للسهم 0.2156 = 494.13 مليون على حوالي 2,291.4 مليون سهم، من القوائم المجمعة 30 سبتمبر 2026.",
+    "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 30 نوفمبر 2026 إلا لو متكتب غير كده): DTPP 4.393، MEPA 4.032، UNIP 1.507، MEGM 0.369 (سعر 26 نوفمبر، مفيش تداول من وقتها). EPPK 0.98 مستبعدة: موقوفة من 10 سبتمبر، آخر تداول 9 سبتمبر.",
+    "المضاعف اللي داخل بيه MEPA في مجموعة التغليف هو 4.032، وهو طبعة TradingView ليوم 30 نوفمبر 2026، ولسه محتاج تأكيد من الإقفال النهائي؛ تأكيده ممكن يحرك نطاق UNIP."
+  ],
+  "confidence_ar": "ثقة ضعيفة: 3 شركات بس، واحدة منهم مش بتتداول دلوقتي، والنطاق عريض والسعر تحته.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "قوائم UNIP 9 شهور 30 سبتمبر 2026 - صفحة الدراسة",
+      "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pages/UNIP.json",
+      "date": "2026-09-30"
+    },
+    {
+      "label": "أسعار ومضاعفات (TradingView scan، 26 نوفمبر 2026)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "one of three peers not trading now (MEGM, 26 Nov)",
+    "pilot, unreviewed Arabic"
+  ],
+  "tier": 2,
+  "as_of": "2026-11-30",
+  "price_date": "2026-11-30",
+  "eps": null,
+  "multiples": {
+    "low": 2.2005,
+    "base": 4.032,
+    "high": 4.2126,
+    "labels": "ربع أول ووسيط وربع تالت لـ 3 شركات تغليف (نقط المنتصف)"
   },
-  {
-   "code": "MEPA",
-   "pb": 4.032,
-   "price": 1.41,
-   "bvps": 0.3497,
-   "date": "2026-11-30",
-   "source": "سعر TradingView scan وقيمة دفترية من دراسة MEPA",
-   "status": "trading",
-   "applied": true
+  "peers": [
+    {
+      "code": "MEGM",
+      "pb": 0.3689,
+      "date": "2026-11-26",
+      "source": "ملف RUBX، مسح السوق، مش مؤكد بقوائم الشركة",
+      "status": "no_trade_since_26_nov",
+      "applied": true
+    },
+    {
+      "code": "MEPA",
+      "pb": 4.032,
+      "price": 1.41,
+      "bvps": 0.3497,
+      "date": "2026-11-30",
+      "source": "سعر TradingView scan وقيمة دفترية من دراسة MEPA",
+      "status": "trading",
+      "applied": true
+    },
+    {
+      "code": "DTPP",
+      "pb": 4.3932,
+      "price": 59.22,
+      "bvps": 13.48,
+      "date": "2026-11-30",
+      "source": "سعر TradingView scan وقيمة دفترية من دراسة DTPP",
+      "status": "trading",
+      "applied": true
+    },
+    {
+      "code": "EPPK",
+      "pb": 0.98,
+      "date": "2026-09-09",
+      "source": "آخر تداول قبل الإيقاف",
+      "status": "suspended",
+      "applied": false
+    }
+  ],
+  "peer_stats": {
+    "n": 3,
+    "q1": 2.2005,
+    "median": 4.032,
+    "q3": 4.2126,
+    "quartile_method": "n=3: q1 and q3 are midpoints of adjacent values"
   },
-  {
-   "code": "DTPP",
-   "pb": 4.3932,
-   "price": 59.22,
-   "bvps": 13.48,
-   "date": "2026-11-30",
-   "source": "سعر TradingView scan وقيمة دفترية من دراسة DTPP",
-   "status": "trading",
-   "applied": true
-  },
-  {
-   "code": "EPPK",
-   "pb": 0.98,
-   "date": "2026-09-09",
-   "source": "آخر تداول قبل الإيقاف",
-   "status": "suspended",
-   "applied": false
-  }
- ],
- "peer_stats": {
-  "n": 3,
-  "q1": 2.2005,
-  "median": 4.032,
-  "q3": 4.2126,
-  "quartile_method": "n=3: q1 and q3 are midpoints of adjacent values"
- },
- "n_peers": 3
+  "n_peers": 3
 }

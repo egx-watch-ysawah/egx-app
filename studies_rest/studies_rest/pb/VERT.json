@@ -1,119 +1,120 @@
 {
- "code": "VERT",
- "name_ar": "فرتيكا للصناعة والتجارة",
- "status": "range",
- "price": 3.85,
- "basis": "peer P/E (5 peers), TTM EPS 0.0612 on 25.69m shares (pre-bonus)",
- "review_status": "DRAFT v2 after reviewer challenge",
- "range": {
-  "low": 0.48,
-  "base": 0.52,
-  "high": 0.56
- },
- "width_pct": 16.9,
- "width_definition": "high/low - 1",
- "price_marker": "above",
- "above_range_flag": true,
- "above_range_pct": 590.0,
- "no_range_reason_ar": null,
- "reference_only": null,
- "eps": {
-  "main": 0.0612,
-  "basis": "TTM = FY2025 (~1.47m) minus H1 2025 (512k) plus H1 2026 (613k), over 25.69m shares; P/E 62.9 matches the feed",
-  "shares": 25690000,
-  "shares_status": "capital 5.138m EGP, par 0.20; pending 30% bonus (1.5 free shares per 5, board 8 Apr 2026) not yet executed, range kept pre-bonus until effective date confirmed",
-  "attributable_status": "FY figure from press summaries; attributable split unconfirmed"
- },
- "multiples": {
-  "low": 7.8,
-  "base": 8.5,
-  "high": 9.1,
-  "labels": "median (7.79) to Q3 (9.11) of 5 peers, standard percentile position 0.75 x (n-1); Q1 not used, range is median to Q3; median to Q3 is a judgment; no discount on either end"
- },
- "peers": [
-  {
-   "name": "أموك (مصر): زيوت وتكرير",
-   "pe": 4.5,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
+  "code": "VERT",
+  "name_ar": "فرتيكا للصناعة والتجارة",
+  "status": "range",
+  "price": 3.64,
+  "basis": "peer P/E (5 peers), TTM EPS 0.0612 on 25.69m shares (pre-bonus)",
+  "review_status": "DRAFT v2 after reviewer challenge",
+  "range": {
+    "low": 0.48,
+    "base": 0.52,
+    "high": 0.56
   },
-  {
-   "name": "مصر بني سويف للأسمنت - قنا (مصر): أسمنت",
-   "pe": 6.52,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
+  "width_pct": 16.9,
+  "width_definition": "high/low - 1",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 550.0,
+  "no_range_reason_ar": null,
+  "reference_only": null,
+  "eps": {
+    "main": 0.0612,
+    "basis": "TTM = FY2025 (~1.47m) minus H1 2025 (512k) plus H1 2026 (613k), over 25.69m shares; P/E 62.9 matches the feed",
+    "shares": 25690000,
+    "shares_status": "capital 5.138m EGP, par 0.20; pending 30% bonus (1.5 free shares per 5, board 8 Apr 2026) not yet executed, range kept pre-bonus until effective date confirmed",
+    "attributable_status": "FY figure from press summaries; attributable split unconfirmed"
   },
-  {
-   "name": "مصر للألومنيوم (مصر): ألومنيوم",
-   "pe": 7.79,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
+  "multiples": {
+    "low": 7.8,
+    "base": 8.5,
+    "high": 9.1,
+    "labels": "median (7.79) to Q3 (9.11) of 5 peers, standard percentile position 0.75 x (n-1); Q1 not used, range is median to Q3; median to Q3 is a judgment; no discount on either end"
   },
-  {
-   "name": "ذو الفقار للشرق الأوسط (مصر): صناعة",
-   "pe": 9.11,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
+  "peers": [
+    {
+      "name": "أموك (مصر): زيوت وتكرير",
+      "pe": 4.5,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "مصر بني سويف للأسمنت - قنا (مصر): أسمنت",
+      "pe": 6.52,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "مصر للألومنيوم (مصر): ألومنيوم",
+      "pe": 7.79,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "ذو الفقار للشرق الأوسط (مصر): صناعة",
+      "pe": 9.11,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    },
+    {
+      "name": "مصر للكيماويات MICH (مصر): كيماويات",
+      "pe": 9.16,
+      "date": "2026-11-26",
+      "source": "feed (TradingView scan)"
+    }
+  ],
+  "peer_stats": {
+    "n": 5,
+    "median": 7.79,
+    "q3": 9.11,
+    "note": "كلهم مقارنة أبعد لأن مفيش أقران مباشرين في نيلكس"
   },
-  {
-   "name": "مصر للكيماويات MICH (مصر): كيماويات",
-   "pe": 9.16,
-   "date": "2026-11-26",
-   "source": "feed (TradingView scan)"
-  }
- ],
- "peer_stats": {
-  "n": 5,
-  "median": 7.79,
-  "q3": 9.11,
-  "note": "كلهم مقارنة أبعد لأن مفيش أقران مباشرين في نيلكس"
- },
- "headline_ar": "السعر 3.85 أعلى من النطاق التقريبي (0.48 إلى 0.56) بحوالي 590%.",
- "method_ar": "الطريقة: مكرر الربحية من 7.8 لـ 9.1 مرة (من الوسيط لحد الربع الأعلى لـ 5 شركات، وده اجتهاد مش قاعدة) على ربح السهم 0.061 لآخر 12 شهر.",
- "lines_ar": [
-  "فرتيكا سهم في سوق الشركات الصغيرة (نيلكس)، ومفيش أقران مباشرين، فالنطاق استرشادي جدا.",
-  "السعر طلع أكتر من 700% في أسابيع في 2026 من غير خبر تشغيلي معلن، والشركة قالت مفيش أحداث جوهرية غير معلنة (يونيو 2026).",
-  "مجلس الإدارة وافق على توزيع أسهم مجانية بنسبة 30% (1.5 سهم لكل 5 أسهم) في أبريل 2026 ولسه التنفيذ مش مؤكد. لو اتنفذت، ربح السهم هينزل لحوالي 0.047 والنطاق لـ 0.37 إلى 0.43.",
-  "ربح 2025 حوالي 1.5 مليون جنيه حسب ملخصات صحفية للإفصاح.",
-  "مراقب حسابات 2025 استقال، والرقابة المالية وقفت ترخيصه 3 شهور من 15 أكتوبر 2026.",
-  "نتائج الربع التالت 2026 لسه منزلتش لحد 28 نوفمبر 2026."
- ],
- "confidence_ar": "ثقة ضعيفة جدا: السعر بعيد جدا عن النطاق، ومفيش سبب منشور، وفيه توزيع مجاني معلق وتغيير مراقب حسابات ونتائج متأخرة.",
- "confidence_level": "very_weak_to_weak",
- "sources": [
-  {
-   "label": "FY2025 results summary (Mubasher)",
-   "url": "https://www.mubasher.info/news/4563474/",
-   "date": "2026-04"
-  },
-  {
-   "label": "H1 2026 results (FoudaLens/EGX)",
-   "url": "https://foudalens.com/ar/news/293109",
-   "date": "2026-11-17"
-  },
-  {
-   "label": "Bonus shares board decision (Mubasher)",
-   "url": "https://www.mubasher.info/news/4591742/",
-   "date": "2026-04-08"
-  },
-  {
-   "label": "Board letter: auditor change (PDF, scanned)",
-   "url": "https://foudalens.com/disclosures/VERT.CA/board_agm/2026-11-08_297153_1.pdf",
-   "date": "2026-11-08"
-  },
-  {
-   "label": "764% move with no disclosed reason (Youm7)",
-   "url": "https://www.youm7.com/story/2026/6/26/7462056",
-   "date": "2026-06-26"
-  }
- ],
- "open_caveats": [
-  "FY2025 profit from press summaries, exact audited figure not read",
-  "30% bonus pending, execution date unconfirmed",
-  "Q3 2026 results not published as of 28 Nov 2026",
-  "New auditor name not confirmed"
- ],
- "tier": 3,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+  "headline_ar": "السعر 3.64 أعلى من النطاق التقريبي (0.48 إلى 0.56) بحوالي 550%.",
+  "method_ar": "الطريقة: مكرر الربحية من 7.8 لـ 9.1 مرة (من الوسيط لحد الربع الأعلى لـ 5 شركات، وده اجتهاد مش قاعدة) على ربح السهم 0.061 لآخر 12 شهر.",
+  "lines_ar": [
+    "فرتيكا سهم في سوق الشركات الصغيرة (نيلكس)، ومفيش أقران مباشرين، فالنطاق استرشادي جدا.",
+    "السعر طلع أكتر من 700% في أسابيع في 2026 من غير خبر تشغيلي معلن، والشركة قالت مفيش أحداث جوهرية غير معلنة (يونيو 2026).",
+    "مجلس الإدارة وافق على توزيع أسهم مجانية بنسبة 30% (1.5 سهم لكل 5 أسهم) في أبريل 2026 ولسه التنفيذ مش مؤكد. لو اتنفذت، ربح السهم هينزل لحوالي 0.047 والنطاق لـ 0.37 إلى 0.43.",
+    "ربح 2025 حوالي 1.5 مليون جنيه حسب ملخصات صحفية للإفصاح.",
+    "مراقب حسابات 2025 استقال، والرقابة المالية وقفت ترخيصه 3 شهور من 15 أكتوبر 2026.",
+    "نتائج الربع التالت 2026 لسه منزلتش لحد 28 نوفمبر 2026."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: السعر بعيد جدا عن النطاق، ومفيش سبب منشور، وفيه توزيع مجاني معلق وتغيير مراقب حسابات ونتائج متأخرة.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "FY2025 results summary (Mubasher)",
+      "url": "https://www.mubasher.info/news/4563474/",
+      "date": "2026-04"
+    },
+    {
+      "label": "H1 2026 results (FoudaLens/EGX)",
+      "url": "https://foudalens.com/ar/news/293109",
+      "date": "2026-11-17"
+    },
+    {
+      "label": "Bonus shares board decision (Mubasher)",
+      "url": "https://www.mubasher.info/news/4591742/",
+      "date": "2026-04-08"
+    },
+    {
+      "label": "Board letter: auditor change (PDF, scanned)",
+      "url": "https://foudalens.com/disclosures/VERT.CA/board_agm/2026-11-08_297153_1.pdf",
+      "date": "2026-11-08"
+    },
+    {
+      "label": "764% move with no disclosed reason (Youm7)",
+      "url": "https://www.youm7.com/story/2026/6/26/7462056",
+      "date": "2026-06-26"
+    }
+  ],
+  "open_caveats": [
+    "FY2025 profit from press summaries, exact audited figure not read",
+    "30% bonus pending, execution date unconfirmed",
+    "Q3 2026 results not published as of 28 Nov 2026",
+    "New auditor name not confirmed"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-30",
+  "below_range_pct": null
 }
