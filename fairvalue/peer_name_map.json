@@ -412,6 +412,22 @@
   "مستشفى كليوباترا (مصر): مكرر مرتفع ومقارنته ضعيفة": {
    "code": "CLHO",
    "basis": "name alias + value check on store close / inputs base (1.2%)"
+  },
+  "الدلتا للسكر": {
+   "code": "SUGR",
+   "basis": "name = store name; printed multiple on 26 Nov reproduces the GDWA table factor within 0.2%"
+  },
+  "أرابيا انفستمنتس هولدنج": {
+   "code": "AIH",
+   "basis": "name = store name (العربية للاستثمارات); printed multiple on 26 Nov reproduces the GDWA table factor within 0.2%"
+  },
+  "سبع الدولية للأدوية: مكررها عالي والمقارنة ضعيفة": {
+   "code": "SIPC",
+   "basis": "name = store name; printed multiple on 26 Nov reproduces the GDWA table factor within 0.2%"
+  },
+  "ديفيلوبمنت آند إنجينيرنج: رقمها الدفتري عليه خلاف مفتوح عند المراجعة": {
+   "code": "DAPH",
+   "basis": "name = store name (التعمير والاستشارات الهندسية); printed multiple 2.94 gives book 27.585 on the 26 Nov close = the feed figure of the GDWA table (statements 24.0 is the open dispute)"
   }
  }
 }

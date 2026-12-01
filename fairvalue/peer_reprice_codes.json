@@ -3,6 +3,8 @@
   "ABUK",
   "ACGC",
   "ACTF",
+  "ADPC",
+  "ADRI",
   "AIDC",
   "AMII",
   "ARAB",
@@ -16,6 +18,7 @@
   "COSG",
   "EASB",
   "EBSC",
+  "EEII",
   "EGCH",
   "EHDR",
   "ELKA",
@@ -53,9 +56,10 @@
   "TANM",
   "UEFM",
   "UNIT",
+  "UPMS",
   "ZMID"
  ],
- "batch": 10,
+ "batch": 11,
  "guard_exempt": [
   "ACTF",
   "AIDC",

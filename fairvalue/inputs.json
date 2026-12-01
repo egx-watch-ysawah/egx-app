@@ -624,76 +624,84 @@
   },
   "ADPC": {
    "code": "ADPC",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-01",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 3,
    "stored_range": {
-    "low": 1.92,
-    "base": 2.55,
-    "high": 4.43
+    "low": 2.12,
+    "base": 2.7,
+    "high": 4.57
    },
-   "stored_width_pct": 130.7,
+   "stored_width_pct": 115.6,
    "method": "pb",
    "base": 0.6729,
    "base_date": "2026-11-26",
    "base_source": "field:bvps.main",
    "base_snippet": null,
    "mult": {
-    "low": 2.86,
-    "base": 3.79,
-    "high": 6.58
+    "low": 3.15,
+    "base": 4.01,
+    "high": 6.79
    },
-   "mult_source": "الربع الأدنى والوسط والربع الأعلى لمكرر القيمة الدفترية لـ 8 شركات مقيدة خسيرة (2.86 / 3.79 / 6.58 مرة)، بيانات سوق 26 نوفمبر 2026 غير مؤكدة من القوائم",
-   "mult_date": "2026-11-26",
+   "mult_source": "الربع الأدنى والوسط والربع الأعلى لمكرر القيمة الدفترية لـ 8 شركات مقيدة خسيرة (3.15 / 4.01 / 6.79 مرة)، بيانات سوق 1 ديسمبر 2026 غير مؤكدة من القوائم",
+   "mult_date": "2026-12-01",
    "peers": [
     {
-     "code": null,
-     "multiple": 1.91,
-     "date": "2026-11-26",
+     "code": "COSG",
+     "name": null,
+     "multiple": 1.96,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 2.61,
-     "date": "2026-11-26",
+     "code": "SUGR",
+     "name": null,
+     "multiple": 2.64,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 2.94,
-     "date": "2026-11-26",
+     "code": "DAPH",
+     "name": null,
+     "multiple": 3.32,
+     "date": "2026-12-01",
+     "source": "feed (TradingView scan); book value on the feed basis (dispute open)"
+    },
+    {
+     "code": "FNAR",
+     "name": null,
+     "multiple": 3.57,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 3.5,
-     "date": "2026-11-26",
+     "code": "RKAZ",
+     "name": null,
+     "multiple": 4.45,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 4.09,
-     "date": "2026-11-26",
+     "code": "AIH",
+     "name": null,
+     "multiple": 6.15,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 5.97,
-     "date": "2026-11-26",
+     "code": "MPCO",
+     "name": null,
+     "multiple": 8.71,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 8.39,
-     "date": "2026-11-26",
-     "source": "feed (TradingView scan)"
-    },
-    {
-     "code": null,
-     "multiple": 11.01,
-     "date": "2026-11-26",
+     "code": "SIPC",
+     "name": null,
+     "multiple": 11.26,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     }
    ],
@@ -703,76 +711,84 @@
   },
   "ADRI": {
    "code": "ADRI",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-01",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 3,
    "stored_range": {
-    "low": 1.55,
-    "base": 2.06,
-    "high": 3.58
+    "low": 1.71,
+    "base": 2.18,
+    "high": 3.69
    },
-   "stored_width_pct": 131.0,
+   "stored_width_pct": 115.8,
    "method": "pb",
    "base": 0.5436,
    "base_date": "2026-11-26",
    "base_source": "field:bvps.main",
    "base_snippet": null,
    "mult": {
-    "low": 2.86,
-    "base": 3.79,
-    "high": 6.58
+    "low": 3.15,
+    "base": 4.01,
+    "high": 6.79
    },
-   "mult_source": "الربع الأدنى والوسط والربع الأعلى لمكرر القيمة الدفترية لـ 8 شركات مقيدة خسيرة (2.86 / 3.79 / 6.58 مرة)، بيانات سوق 26 نوفمبر 2026 غير مؤكدة من القوائم",
-   "mult_date": "2026-11-26",
+   "mult_source": "الربع الأدنى والوسط والربع الأعلى لمكرر القيمة الدفترية لـ 8 شركات مقيدة خسيرة (3.15 / 4.01 / 6.79 مرة)، بيانات سوق 1 ديسمبر 2026 غير مؤكدة من القوائم",
+   "mult_date": "2026-12-01",
    "peers": [
     {
-     "code": null,
-     "multiple": 1.91,
-     "date": "2026-11-26",
+     "code": "COSG",
+     "name": null,
+     "multiple": 1.96,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 2.61,
-     "date": "2026-11-26",
+     "code": "SUGR",
+     "name": null,
+     "multiple": 2.64,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 2.94,
-     "date": "2026-11-26",
+     "code": "DAPH",
+     "name": null,
+     "multiple": 3.32,
+     "date": "2026-12-01",
+     "source": "feed (TradingView scan); book value on the feed basis (dispute open)"
+    },
+    {
+     "code": "FNAR",
+     "name": null,
+     "multiple": 3.57,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 3.5,
-     "date": "2026-11-26",
+     "code": "RKAZ",
+     "name": null,
+     "multiple": 4.45,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 4.09,
-     "date": "2026-11-26",
+     "code": "AIH",
+     "name": null,
+     "multiple": 6.15,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 5.97,
-     "date": "2026-11-26",
+     "code": "MPCO",
+     "name": null,
+     "multiple": 8.71,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 8.39,
-     "date": "2026-11-26",
-     "source": "feed (TradingView scan)"
-    },
-    {
-     "code": null,
-     "multiple": 11.01,
-     "date": "2026-11-26",
+     "code": "SIPC",
+     "name": null,
+     "multiple": 11.26,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     }
    ],
@@ -4354,76 +4370,84 @@
   },
   "EEII": {
    "code": "EEII",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-01",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 3,
    "stored_range": {
-    "low": 2.66,
-    "base": 3.52,
-    "high": 6.12
+    "low": 2.93,
+    "base": 3.73,
+    "high": 6.31
    },
-   "stored_width_pct": 130.1,
+   "stored_width_pct": 115.4,
    "method": "pb",
    "base": 0.93,
    "base_date": "2026-11-26",
    "base_source": "field:bvps.main",
    "base_snippet": null,
    "mult": {
-    "low": 2.86,
-    "base": 3.79,
-    "high": 6.58
+    "low": 3.15,
+    "base": 4.01,
+    "high": 6.79
    },
    "mult_source": "الربع الأدنى والوسط والربع الأعلى لمكرر القيمة الدفترية لـ 8 شركات مقيدة خسيرة (بيانات سوق غير مؤكدة)",
-   "mult_date": "2026-11-26",
+   "mult_date": "2026-12-01",
    "peers": [
     {
-     "code": null,
-     "multiple": 1.91,
-     "date": "2026-11-26",
+     "code": "COSG",
+     "name": null,
+     "multiple": 1.96,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 2.61,
-     "date": "2026-11-26",
+     "code": "SUGR",
+     "name": null,
+     "multiple": 2.64,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 2.94,
-     "date": "2026-11-26",
+     "code": "DAPH",
+     "name": null,
+     "multiple": 3.32,
+     "date": "2026-12-01",
+     "source": "feed (TradingView scan); book value on the feed basis (dispute open)"
+    },
+    {
+     "code": "FNAR",
+     "name": null,
+     "multiple": 3.57,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 3.5,
-     "date": "2026-11-26",
+     "code": "RKAZ",
+     "name": null,
+     "multiple": 4.45,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 4.09,
-     "date": "2026-11-26",
+     "code": "AIH",
+     "name": null,
+     "multiple": 6.15,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 5.97,
-     "date": "2026-11-26",
+     "code": "MPCO",
+     "name": null,
+     "multiple": 8.71,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 8.39,
-     "date": "2026-11-26",
-     "source": "feed (TradingView scan)"
-    },
-    {
-     "code": null,
-     "multiple": 11.01,
-     "date": "2026-11-26",
+     "code": "SIPC",
+     "name": null,
+     "multiple": 11.26,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     }
    ],
@@ -12958,76 +12982,84 @@
   },
   "UPMS": {
    "code": "UPMS",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-01",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 3,
    "stored_range": {
-    "low": 14.15,
-    "base": 18.75,
-    "high": 32.55
+    "low": 15.58,
+    "base": 19.84,
+    "high": 33.59
    },
-   "stored_width_pct": 130.0,
+   "stored_width_pct": 115.6,
    "method": "pb",
    "base": 4.947,
    "base_date": "2026-11-26",
    "base_source": "field:bvps.main",
    "base_snippet": null,
    "mult": {
-    "low": 2.86,
-    "base": 3.79,
-    "high": 6.58
+    "low": 3.15,
+    "base": 4.01,
+    "high": 6.79
    },
-   "mult_source": "الربع الأدنى والوسط والربع الأعلى لمكرر القيمة الدفترية لـ 8 شركات مقيدة خسيرة (2.86 / 3.79 / 6.58 مرة)، بيانات سوق 26 نوفمبر 2026 غير مؤكدة من القوائم",
-   "mult_date": "2026-11-26",
+   "mult_source": "الربع الأدنى والوسط والربع الأعلى لمكرر القيمة الدفترية لـ 8 شركات مقيدة خسيرة (3.15 / 4.01 / 6.79 مرة)، بيانات سوق 1 ديسمبر 2026 غير مؤكدة من القوائم",
+   "mult_date": "2026-12-01",
    "peers": [
     {
-     "code": null,
-     "multiple": 1.91,
-     "date": "2026-11-26",
+     "code": "COSG",
+     "name": null,
+     "multiple": 1.96,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 2.61,
-     "date": "2026-11-26",
+     "code": "SUGR",
+     "name": null,
+     "multiple": 2.64,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 2.94,
-     "date": "2026-11-26",
+     "code": "DAPH",
+     "name": null,
+     "multiple": 3.32,
+     "date": "2026-12-01",
+     "source": "feed (TradingView scan); book value on the feed basis (dispute open)"
+    },
+    {
+     "code": "FNAR",
+     "name": null,
+     "multiple": 3.57,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 3.5,
-     "date": "2026-11-26",
+     "code": "RKAZ",
+     "name": null,
+     "multiple": 4.45,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 4.09,
-     "date": "2026-11-26",
+     "code": "AIH",
+     "name": null,
+     "multiple": 6.15,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 5.97,
-     "date": "2026-11-26",
+     "code": "MPCO",
+     "name": null,
+     "multiple": 8.71,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     },
     {
-     "code": null,
-     "multiple": 8.39,
-     "date": "2026-11-26",
-     "source": "feed (TradingView scan)"
-    },
-    {
-     "code": null,
-     "multiple": 11.01,
-     "date": "2026-11-26",
+     "code": "SIPC",
+     "name": null,
+     "multiple": 11.26,
+     "date": "2026-12-01",
      "source": "feed (TradingView scan)"
     }
    ],
