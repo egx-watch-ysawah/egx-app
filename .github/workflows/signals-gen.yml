@@ -6,7 +6,7 @@ name: signals-gen
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: [prelim-bar]
+    workflows: [prelim-bar, flow-signal, close-build]   # flow-signal and close-build: the signals read flow_signal.json and the store, so they run after those and cannot lag a session
     types: [completed]
     branches: [main]
   schedule:
