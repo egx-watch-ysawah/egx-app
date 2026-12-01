@@ -1,3 +1,5 @@
+import {guarded,CHART_BLOCKED} from './valuationGuard';
+import {ClosedValuation,ClosedComparison} from './ui2026/ClosedValuation';
 import { dmy } from './ui2026/RangeCard';
 import { tdP, inSessionNow } from './feed';
 import { useLiveQ, useClosedQ } from './ui2026/LivePrice';
@@ -29,7 +31,8 @@ type Item = { label: string; value: string; mean: string; effect: string; tone?:
 const CSS = `
 .gd{margin:14px 0 16px;border:1px solid #1e252f;border-radius:14px;background:#0f171d;overflow:visible}
 .gd-tabs{display:flex;gap:6px;padding:8px;background:#111822;border-bottom:1px solid #1e252f}
-.gd-tab{flex:1;border:1px solid #1e252f;background:#0b0f12;color:#8a919c;border-radius:10px;padding:10px 4px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.gd-tab{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.5;border:1px solid #1e252f;background:#0b0f12;color:#8a919c;border-radius:10px;padding:10px 4px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+@media(max-width:360px){.gd-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gd-tab.on{background:#42464d;color:#fff;border-color:#6a717c}
 .gd-body{padding:12px}
 .gd-lead{margin:0 0 10px;color:#d4d7db;font-size:14px;line-height:1.8}
@@ -507,7 +510,7 @@ export function OnTab({ id, children }: { id: string; children: React.ReactNode 
   return !guideOn || guideTab === id ? <>{children}</> : null;
 }
 
-export function StockGuide({ s, k, r, light, fin: finNode, fair: fairNode, chart, fairNew, unNote, topCard }: { topCard?: React.ReactNode; unNote?: React.ReactNode; fairNew?: boolean; s: any; k: string; r: any; light?: boolean; fin?: React.ReactNode; fair?: React.ReactNode; chart?: React.ReactNode }) {
+export function StockGuide({ hdrName, s, k, r, light, fin: finNode, fair: fairNode, chart, fairNew, unNote, topCard }: { hdrName?: string; topCard?: React.ReactNode; unNote?: React.ReactNode; fairNew?: boolean; s: any; k: string; r: any; light?: boolean; fin?: React.ReactNode; fair?: React.ReactNode; chart?: React.ReactNode }) {
   const [tabRaw, setTab0] = useState<'t' | 'f' | 'v' | 'd'>(s.nohist ? 'f' : 't');
   const tab: 't' | 'f' | 'v' | 'd' = tabRaw;
   const setTab = (t: 't' | 'f' | 'v' | 'd') => { setTab0(t); setGuide(t, true); };
@@ -530,11 +533,11 @@ export function StockGuide({ s, k, r, light, fin: finNode, fair: fairNode, chart
   return <><section className="gd" aria-label="ملخص السهم">
     <style>{CSS}</style>
     <div className="gd-tabs">{!s.nohist && tb('t', 'الفني')}{tb('f', 'المالي')}{tb('v', 'تجميع ومقارنة')}{!light && !nop && tb('d', 'الخلاصة')}</div>
-    {tab === 't' || (s.nohist && tab === 'f') ? topCard : null}
-    {!nop && tab === 't' && <TrendVerdict s={s} />}{!light && !held && tab === 'd' && !(NEW(k) && pmS && pmS.dec_ar) && <DecSum s={sx} k={k} />}
-    {tab === 't' && !nop ? chart : null}
+    {tab === 't' || (s.nohist && tab === 'f') ? (guarded(k)?<ClosedValuation code={k} price={s.close} date={s.date} name={hdrName||s.name}/>:topCard) : null}
+    {!nop && !s.noind && !CHART_BLOCKED.has(k) && tab === 't' && <TrendVerdict s={s} />}{!light && !held && !s.noind && tab === 'd' && !(NEW(k) && pmS && pmS.dec_ar) && <DecSum s={sx} k={k} />}
+    {tab === 't' && !nop ? (CHART_BLOCKED.has(k)?<p className="gd-sum">الشارت والمؤشرات مش معروضة لحد تأكيد بيانات الجلسات.</p>:chart) : null}
     <div className="gd-body">
-      {tab === 'v' ? <FairInline code={k} now={s && typeof s.close === 'number' ? s.close : undefined} nowDate={s && typeof s.date === 'string' ? s.date : undefined} /> : HELD.includes(k) && tab !== 't' ? (unNote || <p className="gd-sum">{HELD_MSG}</p>) : nop && tab === 't' ? <p className="gd-sum">القراءة الفنية مش معروضة للسهم ده.<small>بيانات الشارت للسهم ده لسه ماتراجعتش، فمستويات السعر والمؤشرات مش معروضة. سعر الإقفال ونطاق البطاقة فوق من نفس السعر (إقفال 26 نوفمبر).</small></p> : fairNew && tab === 'v' ? null : light && tab === 'f' ? finNode : light && tab === 'v' ? fairNode : !light && tab === 'v' && WIDE.includes(k) && fairNode ? fairNode : tab === 'd' ? (NEW(k) && pmS && pmS.dec_ar ? <SummaryTab s={s} k={k} p={pmS} cov={((COV[k] && COV[k].rows) || []).map((r: string[]) => ({ src: r[0], txt: r[1] + (covOpinion(r) && r[1].indexOf('مش رأي التطبيق') < 0 ? '. دي آراء الجهات دي مش رأي التطبيق ومش توصية' : ''), when: (covOld(r[2]) ? 'قديمة (أكتر من 90 يوم): ' : '') + r[2] }))} legacy={<DecisionCard s={s} k={k} />} /> : <DecisionCard s={s} k={k} />) : tab === 'v' ? (SIX.includes(k) ? <WideFair k={k} fallback={<SourcedFair k={k} />} /> : fairCard(s, k, r)) : <>
+      {guarded(k) && tab === 'v' ? <ClosedComparison code={k} name={hdrName||s.name}/> : guarded(k) && tab === 'd' ? <ClosedValuation code={k} price={s.close} date={s.date} name={hdrName||s.name}/> : s.noind && (tab === 't' || tab === 'd') ? null : tab === 'v' ? <FairInline code={k} now={s && typeof s.close === 'number' ? s.close : undefined} nowDate={s && typeof s.date === 'string' ? s.date : undefined} /> : HELD.includes(k) && tab !== 't' ? (unNote || <p className="gd-sum">{HELD_MSG}</p>) : nop && tab === 't' ? <p className="gd-sum">القراءة الفنية مش معروضة للسهم ده.<small>بيانات الشارت للسهم ده لسه ماتراجعتش، فمستويات السعر والمؤشرات مش معروضة. سعر الإقفال وتاريخه فوق هما اللي معروضين للسهم ده.</small></p> : fairNew && tab === 'v' ? null : light && tab === 'f' ? finNode : light && tab === 'v' ? fairNode : !light && tab === 'v' && WIDE.includes(k) && fairNode ? fairNode : tab === 'd' ? (NEW(k) && pmS && pmS.dec_ar ? <SummaryTab s={s} k={k} p={pmS} cov={((COV[k] && COV[k].rows) || []).map((r: string[]) => ({ src: r[0], txt: r[1] + (covOpinion(r) && r[1].indexOf('مش رأي التطبيق') < 0 ? '. دي آراء الجهات دي مش رأي التطبيق ومش توصية' : ''), when: (covOld(r[2]) ? 'قديمة (أكتر من 90 يوم): ' : '') + r[2] }))} legacy={<DecisionCard s={s} k={k} />} /> : <DecisionCard s={s} k={k} />) : tab === 'v' ? (SIX.includes(k) ? <WideFair k={k} fallback={<SourcedFair k={k} />} /> : fairCard(s, k, r)) : <>
         {tab === 'f' ? <p className="gd-sum">{tab === 'f' ? (NEW(k) && pmS && pmS.fin_summary_ar ? pmS.fin_summary_ar : finSummary(k, r)) : techSummary(s)}<small>{tab === 'f' ? (NEW(k) && pmS && pmS.statements_line_date_ar ? pmS.statements_line_date_ar : 'من القوائم المالية الأصلية، 9 شهور لحد 30 سبتمبر 2026.') : 'وصف للي حصل لحد إقفال ' + s.date + '، مش توقع.'}</small></p> : <details className="gd-det"><summary>وصف السعر بالكلام</summary><p className="gd-sum">{tab === 'f' ? (NEW(k) && pmS && pmS.fin_summary_ar ? pmS.fin_summary_ar : finSummary(k, r)) : techSummary(s)}<small>{tab === 'f' ? (NEW(k) && pmS && pmS.statements_line_date_ar ? pmS.statements_line_date_ar : 'من القوائم المالية الأصلية، 9 شهور لحد 30 سبتمبر 2026.') : 'وصف للي حصل لحد إقفال ' + s.date + '، مش توقع.'}</small></p></details>}
         <Det>{items.map((it, i) => <div key={i} className={'gd-it ' + (it.tone || '')}>
           <div className={'gd-h' + (PVN() ? ' gd-h2' : '')}><span>{it.label}</span>{PVN() && String(it.value).indexOf(' · ') > 0 ? <Val1 v={String(it.value).split(' · ')[0]} /> : <Val v={it.value} />}</div>{PVN() && String(it.value).indexOf(' · ') > 0 ? <p className="gd-sub">{String(it.value).split(' · ').slice(1).join(' · ')}</p> : null}

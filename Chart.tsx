@@ -147,7 +147,10 @@ function LegacyStockChart({ rows, n: n0, t, plan }: { rows: Row[]; n: number; t:
 
 const AR_M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function arDate(v:any,withDay=true){let y:number,m:number,d:number;if(typeof v==='string'){const p=v.split('-');y=+p[0];m=+p[1];d=+p[2];}else if(v&&typeof v==='object'){y=v.year;m=v.month;d=v.day;}else return '';return (withDay?d+' ':'')+AR_M[m-1]+' '+y;}
-export function StockChart({rows,n,t,plan,closeOnly=false,tfName='يومية',rangeLabel,bar,closeDate,prelim}:{prelim?:{date:string;o:number;h:number;l:number;c:number;v:number|null;pt?:boolean}|null;closeDate?:string;rows:Row[];n:number;t:Toggles;plan:Plan;closeOnly?:boolean;tfName?:string;rangeLabel?:string;bar?:React.ReactNode}) {
+const NO_INDICATOR_PLAN: Plan = Object.freeze({entry:0,stop:0,target:0,trail:0});
+export function chartPolicy(t:Toggles, plan:Plan, noIndicators:boolean) { return noIndicators ? {t:{sma:false,vol:t.vol,rsi:false,macd:false,plan:false,bb:false},plan:NO_INDICATOR_PLAN} : {t,plan}; }
+export function StockChart({rows,n,t:rawT,plan:rawPlan,noIndicators=false,closeOnly=false,tfName='يومية',rangeLabel,bar,closeDate,prelim}:{noIndicators?:boolean;prelim?:{date:string;o:number;h:number;l:number;c:number;v:number|null;pt?:boolean}|null;closeDate?:string;rows:Row[];n:number;t:Toggles;plan:Plan;closeOnly?:boolean;tfName?:string;rangeLabel?:string;bar?:React.ReactNode}) {
+ const { t, plan } = chartPolicy(rawT, rawPlan, noIndicators);
  const host=React.useRef<HTMLDivElement>(null), api=React.useRef<any>(null);
  const [kind,setKind]=React.useState<'candle'|'line'>(closeOnly?'line':'candle');
  const [picked,setPicked]=React.useState<Row|null>(null);
@@ -180,7 +183,7 @@ export function StockChart({rows,n,t,plan,closeOnly=false,tfName='يومية',ra
    chart.subscribeCrosshairMove((e:any)=>{if(e.time){const r=rows.find(r=>r[0]===e.time);if(r)setPicked(r);}});
   }catch(e){console.error('Chart unavailable',e);setFailed(true);}
   return()=>{api.current=null;chart?.remove();};
- },[rows,n,t.sma,t.vol,t.rsi,t.macd,t.plan,t.bb,kind,plan,prelim]);
+ },[rows,n,t.sma,t.vol,t.rsi,t.macd,t.plan,t.bb,kind,plan.entry,plan.stop,plan.target,plan.trail,prelim?.date,prelim?.o,prelim?.h,prelim?.l,prelim?.c,prelim?.v,prelim?.pt]);
  if(!rows.length)return <p role="status">مفيش شموع متاحة للفترة دي.</p>;
  if(failed&&closeOnly)return <p role="status">الرسم مش ظاهر مؤقتًا؛ أرقام الإقفال متاحة في المحفظة.</p>;
  if(failed)return <><p role="status">الرسم التفاعلي مش بيظهر هنا. عرض بديل بنفس البيانات.</p><LegacyStockChart rows={rows} n={n} t={t} plan={plan}/></>;

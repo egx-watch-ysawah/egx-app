@@ -9,6 +9,15 @@ import { useTvFile, tvCov } from './tvclose';
 const SYMS = ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'];
 const fmt = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
 
+// The strip's closed label comes from the dates of the strip's OWN symbols (never the modal date of the whole index), so the label, title, aria-label and prices agree with the rows shown.
+export function closedStrip(ir: any[], syms: string[]): { items: { k: string; close: number; d: number | null }[]; label: string; date: string } | null {
+  const byK: any = {}; (ir || []).forEach((r: any) => { byK[r.code] = r; });
+  const ok = syms.filter(k => byK[k] && byK[k].price > 0 && typeof byK[k].date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(byK[k].date));
+  const date = baseCloseDate(ok.map(k => byK[k].date)); if (!date) return null;
+  const same = ok.filter(k => byK[k].date === date);
+  return { items: same.map(k => ({ k, close: byK[k].price, d: Number.isFinite(byK[k].chg) ? byK[k].chg : null })), label: 'إقفال ' + date.slice(8, 10) + '/' + date.slice(5, 7), date };
+}
+
 export function Ticker() {
   const f0 = useStarta(); const st = useLiveStore(); const tvf = useTvFile();
   const [ix, setIx] = useState<any>(null);
@@ -31,7 +40,7 @@ export function Ticker() {
     const ov: any = ok.length && sd ? overlayRows({ rows: ir }, st) : null; const ovr: any = {}; if (ov && ov.snap) ov.rows.forEach((r: any) => { ovr[r.code] = r; });
     const okS = ov && ov.snap ? ok.filter(k => ovr[k] && ovr[k].live && Number.isFinite(ovr[k].chg)) : [];
     if (okS.length) { items = okS.map(k => ({ k, close: ovr[k].price, d: ovr[k].chg })); f = { at: ov.asof, rows: {} } as any; snapBase = 'عن إقفال ' + sd.slice(5).split('-').reverse().join('/'); const tvc = tvCov(tvf, okS.map(k => ovr[k])); if (tvc.n > 0 && tvc.n === tvc.total && tvc.date) { closeLbl = 'إقفال ' + tvc.date.slice(8, 10) + '/' + tvc.date.slice(5, 7) + ' من TradingView · ' + snapBase.replace('عن إقفال', 'التغيّر عن'); } } // every strip stock has a TradingView close row: the stock page wording, no snapshot stamp
-    else if (ok.length && sd) { items = ok.map(k => ({ k, close: byK[k].price, d: byK[k].date === sd && Number.isFinite(byK[k].chg) ? byK[k].chg : null })); closeLbl = 'إقفال ' + sd.slice(5).split('-').reverse().join('/'); }
+    else if (ok.length && sd) { const cs = closedStrip(ir, SYMS); if (cs) { items = cs.items; closeLbl = cs.label; } else items = []; }
     else items = SYMS.filter(k => f0.rows[k] && f0.rows[k].price > 0).map(k => ({ k, close: f0.rows[k].price, d: null }));
   }
   if (!items.length || !f) return null;
