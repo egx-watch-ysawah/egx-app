@@ -681,6 +681,35 @@ def run(root, dry=False, survey=False):
                                 if isinstance(_l, str) and _pat.search(_l):
                                     _v[_i] = _pat.sub(lambda _m: _m.group(1) + ' ' + _nt + '%', _l); rep.append((_f, _ot, _nt, 'stored pct follows the moved range'))
                     pb['above_range_pct'] = _pctn; rep.append(('above_range_pct', _ot, _nt, 'stored pct follows the moved range'))
+            # below side + prose pct vs the moved references (QA 2 Dec, second review)
+            if any(s[1] != s[2] for s in rep) and isinstance(Pl.get('price'), (int, float)):
+                if rR['marker'] == 'below' and isinstance(pb.get('below_range_pct'), (int, float)):
+                    _pctn = float(hup((Pl['price'] / rR['range']['low'] - 1) * 100, 1))
+                    if abs(_pctn - pb['below_range_pct']) > 1e-9:
+                        rep.append(('below_range_pct', str(pb['below_range_pct']), str(_pctn), 'stored pct follows the moved range')); pb['below_range_pct'] = _pctn
+                _pairs = []
+                _ob = (before.get('range') or {})
+                for _w in ('low', 'high'):
+                    if isinstance(_ob.get(_w), (int, float)) and isinstance(rR['range'].get(_w), (int, float)) and abs(rR['range'][_w] - _ob[_w]) > 1e-12:
+                        _pairs.append((_ob[_w], rR['range'][_w]))
+                for _s in rep:
+                    if isinstance(_s[1], str) and isinstance(_s[2], str) and re.fullmatch(r'\d+\.\d+', _s[1]) and re.fullmatch(r'\d+\.\d+', _s[2]):
+                        _pairs.append((float(_s[1]), float(_s[2])))
+                _seen = set()
+                for _oe, _ne in _pairs:
+                    if _oe <= 0 or _ne <= 0 or (_oe, _ne) in _seen: continue
+                    _seen.add((_oe, _ne))
+                    _ot = str(float(hup(abs(Pl['price'] / _oe - 1) * 100, 1)))
+                    _nt = str(float(hup(abs(Pl['price'] / _ne - 1) * 100, 1)))
+                    if _ot == _nt: continue
+                    _pat = re.compile('(\u0628\u062d\u0648\u0627\u0644\u064a|\u0628\u0646\u0633\u0628\u0629) ' + re.escape(_ot) + '%')
+                    for _f, _v in list(pb.items()):
+                        if isinstance(_v, str) and _pat.search(_v):
+                            pb[_f] = _pat.sub(lambda _m: _m.group(1) + ' ' + _nt + '%', _v); rep.append((_f, _ot, _nt, 'prose pct follows the moved reference'))
+                        elif isinstance(_v, list):
+                            for _i, _l in enumerate(_v):
+                                if isinstance(_l, str) and _pat.search(_l):
+                                    _v[_i] = _pat.sub(lambda _m: _m.group(1) + ' ' + _nt + '%', _l); rep.append((_f, _ot, _nt, 'prose pct follows the moved reference'))
             iR['mult'] = dict(rR['mult']); iR['mult_date'] = as_of; iR['as_of'] = as_of
             iR['stored_range'] = dict(pb['range']); iR['stored_width_pct'] = pb.get('width_pct', iR.get('stored_width_pct'))
             for p in iR.get('peers') or []:
