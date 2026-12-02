@@ -75,11 +75,18 @@ export function PrelimPoint({ code, status }: { code: string; status: string | u
 // idx/source_status.json: when the index source is blocked, idx-based lists and stock pages say so and never read as fresh.
 let ssP: Promise<any> | null = null;
 const loadSS = () => ssP || (ssP = fetch('idx/source_status.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(x => (x.ok ? x.json() : null)).catch(() => null));
-export function IdxBlockedNote({ tv, live, cur, stale }: { tv?: string; live?: boolean; cur?: string; stale?: number }) {
+// list banner tail: the count of stocks still on an older close, with singular and dual forms
+export function staleTail(n: number): string {
+  if (n === 1) return 'ما عدا سهم واحد لسه واقف عند إقفال أقدم، والتحديث لسه ما وصلش له.';
+  if (n === 2) return 'ما عدا سهمين لسه واقفين عند إقفالات أقدم، والتحديث لسه ما وصلش لهم.';
+  return 'ما عدا ' + n + ' أسهم لسه واقفة عند إقفالات أقدم، والتحديث لسه ما وصلش ليها.';
+}
+export function IdxBlockedNote({ tv, live, cur, stale, own }: { tv?: string; live?: boolean; cur?: string; stale?: number; own?: string }) {
   const [j, setJ] = useState<any>(null);
   useEffect(() => { let on = true; loadSS().then(x => on && setJ(x)); return () => { on = false; }; }, []);
   if (!j || j.status !== 'blocked' || live) return null;
-  const d = arD(String(j.last_ok || '').slice(0, 10));
   const rawD = String(j.last_ok || '').slice(0, 10);
-  return <p className="eg-note" role="status" data-idx-blocked="1" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee' }}>{tv ? (d ? 'التاريخ الرسمي عندنا لحد ' + d + '، و' : '') + 'لسه ما نزلش عندنا ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + '. إقفال ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + ' من TradingView.' : d ? (cur && stale && cur > rawD ? 'أسعار القايمة لحد إقفال ' + arD(cur) + '، ما عدا ' + stale + ' أسهم لسه واقفة عند إقفالات أقدم، والتحديث لسه ما وصلش ليها.' : 'أسعار إقفال القايمة لحد ' + d + '، والتحديث لسه ما وصلش') : 'تحديث أسعار القايمة لسه ما وصلش'}</p>;
+  const ownD = /^\d{4}-\d{2}-\d{2}$/.test(String(own || '').slice(0, 10)) ? String(own).slice(0, 10) : '';
+  const d = arD(tv && ownD && ownD > rawD ? ownD : rawD); // a stock page names the stock's own date, never an older chain date
+  return <p className="eg-note" role="status" data-idx-blocked="1" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee' }}>{tv ? (d ? 'التاريخ الرسمي عندنا لحد ' + d + '، و' : '') + 'لسه ما نزلش عندنا ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + '. إقفال ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + ' من TradingView.' : d ? (cur && stale && cur > rawD ? 'أسعار القايمة لحد إقفال ' + arD(cur) + '، ' + staleTail(stale) : ownD ? 'سعر إقفال السهم ده لسه واقف عند ' + arD(ownD) + '، والتحديث لسه ما وصلش له.' : 'أسعار إقفال القايمة لحد ' + d + '، والتحديث لسه ما وصلش') : 'تحديث أسعار القايمة لسه ما وصلش'}</p>;
 }
