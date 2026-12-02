@@ -1,18 +1,23 @@
 {
- "generated_at": "2026-12-01T19:42:11+02:00",
- "session_date": "2026-12-01",
+ "generated_at": "2026-12-02T10:34:04+02:00",
+ "session_date": "2026-12-02",
  "feed": {
   "source": "TradingView scanner, delayed",
   "delay_minutes": 15
  },
- "state_label_ar": null,
- "settled": true,
+ "state_label_ar": "شرارة مبدئية، مش مؤكدة لحد الإقفال",
+ "settled": false,
  "rules": [
   "breakout60",
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 86,
+ "checked": 202,
  "entries": [],
- "pending": {}
+ "pending": {
+  "AIFI|breakout60": {
+   "ut": 1796200339,
+   "n": 1
+  }
+ }
 }
