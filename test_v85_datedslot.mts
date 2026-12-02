@@ -7,14 +7,14 @@ const tp = JSON.parse(fs.readFileSync('fairvalue/card_templates.json', 'utf8')),
 const dir = 'studies_rest/studies_rest/pb/'; const CODES = ['CCAP', 'CRST', 'DTPP', 'FIRE', 'GRCA', 'GTWL', 'MEPA', 'PRCL', 'UNIP'];
 const raw = JSON.stringify(CODES.map(c => tp.rows[c].fields));
 t('S1 no price-session date is hardcoded in the nine templates (the old phrases are gone)', !/لجلسة 26 نوفمبر 2026|بتاريخ 26 نوفمبر 2026، وحجم|\(30 نوفمبر 2026\)|من جلسة 26 نوفمبر 2026|سوق 26 نوفمبر 2026|مرة منها \(26 نوفمبر\)|على إغلاق 26 نوفمبر 2026/.test(raw));
-t('S2 the slot is documented and used', !!tp.slots.price_date && raw.split('{price_date:0}').length - 1 === 12, raw.split('{price_date:0}').length - 1);
+t('S2 the slot is documented and used', !!tp.slots.price_date && raw.split('{price_date:0}').length - 1 === 14, raw.split('{price_date:0}').length - 1);
 const out: Record<string, string> = {};
 for (const c of CODES) { const d = JSON.parse(fs.readFileSync(dir + c + '.json', 'utf8')); const sr = si.rows[c]; const r: any = M.fillTemplatePb(d, tp.rows[c], sr, inp.rows[c], tp.near_pct, (tp.uncovered_codes || []).includes(c), tp.edge_pct); out[c] = r.status === 'none' ? '' : JSON.stringify(r.card); }
 const REQ = ['CCAP', 'FIRE', 'GTWL', 'MEPA', 'PRCL'];   // rendered pages whose line is visible at today's marker; CRST GRCA DTPP are store-flagged (scope text, no price line), UNIP's line is hidden by its marker condition
 t('S3 rendered pages (' + REQ.join(' ') + ') show 1 ديسمبر 2026, no unrendered slot, no 26 نوفمبر 2026 beside the price', REQ.every(c => si.rows[c].date === '2026-12-01' && out[c].includes('1 ديسمبر 2026') && !out[c].includes('{price_date')), REQ.filter(c => !out[c].includes('1 ديسمبر 2026')));
 t('S3b no rendered card of the nine carries an unrendered slot', CODES.every(c => !out[c].includes('{price_date')));
-t('S4 FIRE page: price 4.33 with 1 ديسمبر 2026, no 26 نوفمبر', out.FIRE.includes('السعر 4.33 جنيه نقطة مسجلة من جلسة 1 ديسمبر 2026') && !out.FIRE.includes('26 نوفمبر 2026'), out.FIRE.slice(0, 200));
+t('S4 FIRE page: price 4.33 with 1 ديسمبر 2026, no 26 نوفمبر', out.FIRE.includes('السعر المسجل 4.33 في 1 ديسمبر 2026') && !out.FIRE.includes('26 نوفمبر 2026'), out.FIRE.slice(0, 200));
 // the same card at a store row dated 26 Nov prints 26 نوفمبر 2026 (the slot follows the date, it is not a new constant)
 const d = JSON.parse(fs.readFileSync(dir + 'FIRE.json', 'utf8')); const r2: any = M.fillTemplatePb(d, tp.rows.FIRE, { ...si.rows.FIRE, date: '2026-11-26' }, inp.rows.FIRE, tp.near_pct, false, tp.edge_pct);
-t('S5 slot follows the store date: a 26 Nov row prints 26 نوفمبر 2026', JSON.stringify(r2.card).includes('من جلسة 26 نوفمبر 2026'));
+t('S5 slot follows the store date: a 26 Nov row prints 26 نوفمبر 2026', JSON.stringify(r2.card).includes('26 نوفمبر 2026'));
 console.log(f ? 'FAILED ' + f : 'ALL PASS'); process.exit(f ? 1 : 0);
