@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T11:44:23+02:00",
+ "generated_at": "2026-12-02T11:54:26+02:00",
  "session_date": "2026-12-02",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -23,8 +23,21 @@
    "prev_close": 2.6,
    "live_price": 2.61,
    "print_time": "2026-12-02T10:32:19+02:00",
-   "seen_at": "2026-12-02T11:44:02+02:00",
+   "seen_at": "2026-12-02T11:54:03+02:00",
    "state": "رجعت تحت المستوى"
+  },
+  {
+   "code": "ELWA",
+   "name_ar": "ELWA",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 1.14,
+   "live_price": 1.11,
+   "print_time": "2026-12-02T11:26:56+02:00",
+   "seen_at": "2026-12-02T11:52:09+02:00",
+   "state": "مبدئية",
+   "rsi": 29.5
   },
   {
    "code": "FAIT",
@@ -33,16 +46,11 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 49.44,
    "prev_close": 49.1,
-   "live_price": 49.41,
+   "live_price": 49.7,
    "print_time": "2026-12-02T10:40:04+02:00",
-   "seen_at": "2026-12-02T11:41:20+02:00",
-   "state": "رجعت تحت المستوى"
+   "seen_at": "2026-12-02T11:50:36+02:00",
+   "state": "مبدئية"
   }
  ],
- "pending": {
-  "ELWA|rsi30": {
-   "ut": 1796203616,
-   "n": 1
-  }
- }
+ "pending": {}
 }
