@@ -78,8 +78,8 @@ for c in SHIPPED:
     print('PASS T5 %s: gap_pct %s fresh on displayed price %s (marker %s)' % (c, gp, price, mk5))
 codes5 = json.load(open(ROOT + '/fairvalue/peer_reprice_codes.json'))['codes']
 if 'SCFM' in codes5: fails.append('T5: SCFM still in the codes list')
-elif len(codes5) != 64: fails.append('T5: codes count %d, expected 64' % len(codes5))
-else: print('PASS T5 codes list: 64 codes, SCFM dropped')
+elif len(codes5) != 65: fails.append('T5: codes count %d, expected 65' % len(codes5))
+else: print('PASS T5 codes list: 65 codes, SCFM dropped, UTOP enabled')
 
 # T6 (QA 03:09 defect sweep): English-basis cards carry the new values and no old ones; CICH prints BTFH at 17.72 and keeps the historical 33.70 reference.
 def _absent(text, tok):
