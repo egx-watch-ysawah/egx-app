@@ -8674,40 +8674,40 @@
   },
   "MEPA": {
    "code": "MEPA",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-01",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 2,
    "stored_range": {
-    "low": 0.129,
-    "base": 0.301,
-    "high": 0.472
+    "low": 0.3362,
+    "base": 0.5434,
+    "high": 1.0423
    },
-   "stored_width_pct": 265.9,
+   "stored_width_pct": 210.0,
    "method": "pb",
    "base": 0.3497,
    "base_date": "2026-09-30",
    "base_source": "text:foudalens.com/disclosures/MEPA.CA/financial_statement/2026-11-16_297874_1.pdf (9M to 30 September 2026): equity 229.0m / 655m shares = 0.3497",
    "base_snippet": "P/B, BVPS 0.3497 (equity 229.0m at 30 Sep 2026 / 655m shares)",
    "mult": {
-    "low": 0.37,
-    "base": 0.86,
-    "high": 1.35
+    "low": 0.9614,
+    "base": 1.5538,
+    "high": 2.9806
    },
-   "mult_source": "الأقل 0.37 والوسط 0.86 والأعلى 1.35 مرة من شركتين تغليف (MEGM وUNIP)؛ EPPK مستبعدة لأن التداول عليها موقوف من 9 سبتمبر 2026",
-   "mult_date": "2026-11-26",
+   "mult_source": "الربع الأول 0.96 والوسيط 1.55 والربع الأعلى 2.98 مرة من 3 شركات تغليف (MEGM (سعر 26 نوفمبر 2026) وUNIP وDTPP)؛ EPPK مستبعدة لأن التداول عليها موقوف من 10 سبتمبر 2026 وآخر تداول 9 سبتمبر 2026",
+   "mult_date": "2026-12-01",
    "peers": [
     {
      "code": "MEGM",
-     "multiple": 0.37,
+     "multiple": 0.3689,
      "date": "2026-11-26",
      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
     },
     {
      "code": "UNIP",
-     "multiple": 1.35,
-     "date": "2026-11-26",
+     "multiple": 1.5538,
+     "date": "2026-12-01",
      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
     }
    ],
@@ -12857,21 +12857,29 @@
   },
   "UNIP": {
    "code": "UNIP",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-01",
    "price_date": "2026-11-26",
    "status": "no_range",
    "confidence_level": "none",
    "tier": 3,
-   "stored_range": null,
-   "stored_width_pct": null,
+   "stored_range": {
+    "low": 0.4498,
+    "base": 0.82,
+    "high": 0.8851
+   },
+   "stored_width_pct": 96.8,
    "method": null,
    "base": null,
    "base_date": null,
    "base_source": null,
    "base_snippet": null,
-   "mult": null,
+   "mult": {
+    "low": 2.0861,
+    "base": 3.8033,
+    "high": 4.1053
+   },
    "mult_source": null,
-   "mult_date": null,
+   "mult_date": "2026-12-01",
    "peers": null,
    "panel_group": null
   },
