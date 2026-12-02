@@ -1,76 +1,77 @@
 {
-  "code": "MPRC",
-  "name_ar": "مدينة الإنتاج الإعلامي",
-  "tier": 3,
-  "status": "range",
-  "as_of": "2026-11-26",
-  "price": 38.88,
-  "price_date": "2026-12-01",
-  "basis": "market multiples (EGX non-finance fallback) x own run-rate EPS ex FX gain and staff share",
-  "review_status": "pending market review",
-  "range": {
-    "low": 32.0,
-    "base": 49.2,
-    "high": 71.9
+ "code": "MPRC",
+ "name_ar": "مدينة الإنتاج الإعلامي",
+ "tier": 3,
+ "status": "range",
+ "as_of": "2026-11-26",
+ "price": 38.88,
+ "price_date": "2026-12-01",
+ "basis": "market multiples (EGX non-finance fallback) x own run-rate EPS ex FX gain and staff share",
+ "review_status": "pending market review",
+ "range": {
+  "low": 32.0,
+  "base": 49.2,
+  "high": 71.9
+ },
+ "width_pct": 124.7,
+ "width_definition": "high/low - 1",
+ "price_marker": "inside",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "eps": {
+  "base": 3.5936,
+  "basis": "9M26 attributable 746.3m less estimated staff share 74.6m less FX gain 84.2m after 22.5% tax (65.2m) = 606.4m x 4/3 / 225m shares; TTM not built: FY2025 net profit not found in free sources (only gross profit 868m, Ahram 30 Mar 2026)",
+  "shares_bn": 0.225,
+  "shares_status": "225,000,000 weighted, statements notes 22 and 36"
+ },
+ "multiples": {
+  "low": 8.9,
+  "base": 13.7,
+  "high": 20.0,
+  "low_label": "EGX non-finance Q1 (fallback)",
+  "high_label": "EGX non-finance Q3 (fallback)"
+ },
+ "peers": [],
+ "peer_stats": {
+  "n": 0,
+  "note": "no usable listed peers on the EGX; EGX non-finance market multiples used as labeled fallback (Q1 8.9, median 13.7, Q3 20.0)"
+ },
+ "headline_ar": "السعر 38.88 جوه النطاق التقريبي (32.0 إلى 71.9)، وربح السهم المستخدم محوّل من 9 شهور لسنة كاملة (مش 12 شهر متتاليين).",
+ "method_ar": "الطريقة: مفيش شركات مشابهة مقيدة مناسبة، فاستخدمنا مكررات سوق البورصة للشركات غير المالية (من 8.9 لـ 20.0، وسيطها 13.7) على ربح السهم 3.5936 المحوّل من 9 شهور لسنة كاملة.",
+ "lines_ar": [
+  "ربح السهم 3.59 محسوب من ربح 9 شهور 746.3 مليون بعد حصة العاملين التقديرية 74.6 مليون وبعد شيل مكسب فروق العملة 84.2 مليون، محوّل لسنة كاملة (مش 12 شهر متتاليين لأن ربح 2025 الكامل ما لقيناهوش).",
+  "مفيش شركات مقيدة مشابهة (مدن إنتاج إعلامي) في البورصة المصرية، فالنطاق بمكررات السوق للشركات غير المالية.",
+  "السعر يعني مكرر ربحية حوالي 10.8 على ربح السهم، ومكرر قيمة دفترية حوالي 1.79 (القيمة الدفترية للسهم 21.75).",
+  "الشركة من غير قروض بنكية والنقدية الموجودة حوالي 2,103.5 مليون (حوالي 9.3 جنيه للسهم)، والنقدية مش داخلة في الحساب.",
+  "فوايد دائنة 170.0 مليون وفروق عملة 84.2 مليون في الإيرادات التمويلية (33.7% من صافي الربح)؛ الفوايد لو نزلت بيتأثر الربح.",
+  "حساب تاني بطريقة العائد على حقوق المساهمين في صفحة السهم بيطلع 18.95 جنيه، تحت النطاق.",
+  "تواريخ الأسعار: المكررات المرجعية المستخدمة بتاريخ 24-27 نوفمبر 2026، وسعر السهم في الكارت إغلاق 1 ديسمبر 2026."
+ ],
+ "confidence_ar": "ثقة ضعيفة جدًا: النطاق بمكررات السوق كله مش شركات مشابهة، وربح السهم متحول من 9 شهور مش 12 شهر، وحصة العاملين تقدير.",
+ "confidence_level": "very_weak_to_weak",
+ "sources": [
+  {
+   "label": "قوائم مدينة الإنتاج الإعلامي المجمعة 9 شهور حتى 30 سبتمبر 2026",
+   "url": "https://foudalens.com/disclosures/MPRC.CA/",
+   "date": "2026-11"
   },
-  "width_pct": 124.7,
-  "width_definition": "high/low - 1",
-  "price_marker": "inside",
-  "above_range_flag": false,
-  "above_range_pct": null,
-  "eps": {
-    "base": 3.5936,
-    "basis": "9M26 attributable 746.3m less estimated staff share 74.6m less FX gain 84.2m after 22.5% tax (65.2m) = 606.4m x 4/3 / 225m shares; TTM not built: FY2025 net profit not found in free sources (only gross profit 868m, Ahram 30 Mar 2026)",
-    "shares_bn": 0.225,
-    "shares_status": "225,000,000 weighted, statements notes 22 and 36"
+  {
+   "label": "مجمل أرباح 2025: 868 مليون (بوابة الأهرام)",
+   "url": "https://gate.ahram.org.eg/News/5587109.aspx",
+   "date": "2026-03-30"
   },
-  "multiples": {
-    "low": 8.9,
-    "base": 13.7,
-    "high": 20.0,
-    "low_label": "EGX non-finance Q1 (fallback)",
-    "high_label": "EGX non-finance Q3 (fallback)"
-  },
-  "peers": [],
-  "peer_stats": {
-    "n": 0,
-    "note": "no usable listed peers on the EGX; EGX non-finance market multiples used as labeled fallback (Q1 8.9, median 13.7, Q3 20.0)"
-  },
-  "headline_ar": "السعر 38.88 جوه النطاق التقريبي (32.0 إلى 71.9).",
-  "method_ar": "الطريقة: مفيش شركات مشابهة مقيدة مناسبة، فاستخدمنا مكررات سوق البورصة للشركات غير المالية (من 8.9 لـ 20.0 مرة، وسيطها 13.7) على ربح السهم 3.5936.",
-  "lines_ar": [
-    "ربح السهم 3.59 محسوب من ربح 9 شهور 746.3 مليون بعد حصة العاملين التقديرية 74.6 مليون وبعد شيل مكسب فروق العملة 84.2 مليون، محوّل لسنة كاملة (مش 12 شهر متتاليين لأن ربح 2025 الكامل ما لقيناهوش).",
-    "مفيش شركات مقيدة مشابهة (مدن إنتاج إعلامي) في البورصة المصرية، فالنطاق بمكررات السوق للشركات غير المالية.",
-    "السعر حوالي 10.8 مرة ربح السهم وحوالي 1.79 مرة القيمة الدفترية للسهم 21.75.",
-    "الشركة من غير قروض بنكية والنقدية الموجودة حوالي 2,103.5 مليون (حوالي 9.3 جنيه للسهم)، والنقدية مش داخلة في الحساب.",
-    "فوايد دائنة 170.0 مليون وفروق عملة 84.2 مليون في الإيرادات التمويلية (33.7% من صافي الربح)؛ الفوايد لو نزلت بيتأثر الربح.",
-    "حساب تاني بطريقة العائد على حقوق المساهمين في صفحة السهم بيطلع 18.95 جنيه، تحت النطاق."
-  ],
-  "confidence_ar": "ثقة ضعيفة جدًا: النطاق بمكررات السوق كله مش شركات مشابهة، وربح السهم متحول من 9 شهور مش 12 شهر، وحصة العاملين تقدير.",
-  "confidence_level": "very_weak_to_weak",
-  "sources": [
-    {
-      "label": "قوائم مدينة الإنتاج الإعلامي المجمعة 9 شهور حتى 30 سبتمبر 2026",
-      "url": "https://foudalens.com/disclosures/MPRC.CA/",
-      "date": "2026-11"
-    },
-    {
-      "label": "مجمل أرباح 2025: 868 مليون (بوابة الأهرام)",
-      "url": "https://gate.ahram.org.eg/News/5587109.aspx",
-      "date": "2026-03-30"
-    },
-    {
-      "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
-      "url": "https://startamarkets.com/api/v1/egx/stock/MPRC",
-      "date": "2026-11-26"
-    }
-  ],
-  "open_caveats": [
-    "no TTM: FY2025 net profit not found; 9M annualized x4/3 used",
-    "staff share 74.6m is an estimate (10% per board proposal)",
-    "fallback multiples are market-wide, not peers",
-    "free float 21.84%",
-    "no pending bonus/split found in free news as of 2026-11-29"
-  ],
-  "below_range_pct": null
+  {
+   "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
+   "url": "https://startamarkets.com/api/v1/egx/stock/MPRC",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "no TTM: FY2025 net profit not found; 9M annualized x4/3 used",
+  "staff share 74.6m is an estimate (10% per board proposal)",
+  "fallback multiples are market-wide, not peers",
+  "free float 21.84%",
+  "no pending bonus/split found in free news as of 2026-11-29"
+ ],
+ "below_range_pct": null
 }
