@@ -200,6 +200,8 @@ t('PP19 a peer with no ticker keeps its printed multiple and date', [(p['name'],
 t('PP23 EEII (8 of 8 peers repriced via the name map) is enabled', 'EEII' in _CODES)
 _pa = json.load(open('studies_rest/studies_rest/pb/ASCM.json'))
 t('PP32 ASCM: the displayed caveat line and the decision record do not diverge (lines_ar[5] == open_caveats[2])', len(_pa['lines_ar']) > 5 and len(_pa['open_caveats']) > 2 and _pa['lines_ar'][5] == _pa['open_caveats'][2])
+_ta = json.load(open('fairvalue/card_templates.json'))['rows']['ASCM']['fields']['lines_ar']
+t('PP32 ASCM: the render source carries the caveat line too (template lines_ar[5] == pb lines_ar[5] == open_caveats[2])', len(_ta) > 5 and _ta[5] == _pa['lines_ar'][5] == _pa['open_caveats'][2])
 _mq = json.load(open('studies_rest/studies_rest/pb/MASR.json'))['open_caveats']; _mr = json.load(open('fairvalue/ranges.json'))['rows']
 t('PP24 every caveat that names the upper quartile shows the card band high', all(re.search(r'\(q3 ([\d.]+)\)', x) is None or float(re.search(r'\(q3 ([\d.]+)\)', x).group(1)) == json.load(open('studies_rest/studies_rest/pb/%s.json' % c))['multiples'].get('q3', json.load(open('studies_rest/studies_rest/pb/%s.json' % c))['multiples'].get('high')) for c in ('MASR', 'BONY') for x in json.load(open('studies_rest/studies_rest/pb/%s.json' % c))['open_caveats']))
 _me = json.load(open('studies_rest/studies_rest/pb/MEPA.json')); _mt = [x for x in _me['lines_ar'] if 'يعني' in x and 'على القيمة الدفترية' in x][0]
