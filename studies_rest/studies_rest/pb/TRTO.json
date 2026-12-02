@@ -1,82 +1,37 @@
 {
  "code": "TRTO",
- "name_ar": "عبر المحيطات للسياحة",
- "status": "range",
- "price": null,
- "basis": "P/E app set 8.9/13.7/20.0 on TTM EPS 0.0898 EGP; no بيانات الأسعار price row",
- "review_status": "DRAFT (engineer, pod10)",
- "range": {
-  "low": 0.8,
-  "base": 1.23,
-  "high": 1.8
- },
- "width_pct": 125.0,
- "width_definition": "high/low - 1",
+ "name_ar": null,
+ "status": "no_range",
+ "price": 0.059,
+ "basis": "none (recorded point only)",
+ "review_status": "PASS (market reviewer 07:31)",
+ "range": null,
+ "width_pct": null,
  "price_marker": null,
  "above_range_flag": false,
  "above_range_pct": null,
- "below_range_pct": null,
- "eps": {
-  "main": 0.0898,
-  "basis": "ربح آخر 12 شهر منسوب للأم حوالي 8.98 مليون جنيه (stockanalysis، لحد سبتمبر 2026) على 100 مليون سهم؛ العملة جنيه",
-  "shares": 100000000,
-  "shares_status": "100 مليون سهم (stockanalysis)",
-  "attributable_status": "منسوب للأم 8.98 من 10.76 إجمالي، والباقي حقوق أقلية"
- },
- "multiples": {
-  "low": 8.9,
-  "base": 13.7,
-  "high": 20.0,
-  "labels": "مجموعة التغطية بتاعتنا (8.9 و13.7 و20.0): الربع الأدنى والوسيط والربع الأعلى"
- },
- "peers": [],
- "peer_stats": {
-  "n": 0,
-  "q1": 8.9,
-  "median": 13.7,
-  "q3": 20.0,
-  "note": "مفيش شركة مماثلة في الفيد (المجموعة MOED وSCTS مش قابلة للمقارنة)؛ استخدمنا مجموعة التغطية بتاعتنا"
- },
- "headline_ar": "مفيش سعر مؤكد بالجنيه للمقارنة. النطاق التقريبي 0.8 إلى 1.8 جنيه. السهم بيتسعر بالدولار في الفيد ومفيش صف سعر بالجنيه في بيانات الأسعار.",
- "method_ar": "الطريقة: مكرر الربحية من 8.9 لـ 20.0 (مجموعة التغطية بتاعتنا، الوسيط 13.7) على ربح السهم 0.0898 جنيه. النطاق بالجنيه ومفيش سعر بالجنيه مؤكد نقارنه بيه. النطاق واسع بقصد.",
+ "no_range_reason_ar": "مفيش نطاق لسهم TRTO. نقطة مسجلة بس، مش تقييم: السهم متسعّر بالدولار ومفيش شركات من نفس النشاط متسعرة بالدولار تتقارن بيها بشكل موثوق. آخر سعر مسجل 0.059 دولار بتاريخ 26 نوفمبر 2026. في آخر 52 أسبوع السعر اتحرك بين 0.03 و 0.086 دولار، وده تاريخ السهم نفسه مش نطاق.",
+ "reference_only": null,
+ "headline_ar": "مفيش نطاق لسهم TRTO. آخر سعر مسجل 0.059 دولار.",
+ "method_ar": "الطريقة: مفيش. نقطة مسجلة بس، مش تقييم.",
  "lines_ar": [
-  "مفيش صف سعر للسهم ده في بيانات الأسعار. السهم متسعر بالدولار: آخر سعر مسجل 0.059 دولار (26 نوفمبر 2026)، وجرايد البورصة بتذكره ضمن الأسهم المقومة بالدولار (0.069 دولار يوم 13 أكتوبر 2026، جريدة المال). القوائم بالجنيه. ما فيش سعر إغلاق رسمي بالجنيه من البورصة، لأن السهم بيتداول بالدولار.",
-  "ربح آخر 12 شهر المنسوب للأم 8.98 مليون جنيه (11.29 مليون في 2025)، وحقوق ملكية الأم 104.84 مليون في 30 يونيو 2026 = 1.05 للسهم. المصدر: stockanalysis (ثانوي).",
-  "النطاق بالجنيه والسعر بالدولار، فمفيش مقارنة بينهم على الكارت ومفيش علامة داخل أو خارج النطاق."
+  "في آخر 52 أسبوع السعر اتحرك بين 0.03 و 0.086 دولار، وده تاريخ السهم نفسه مش نطاق."
  ],
- "confidence_ar": "ثقة ضعيفة جدا: مفيش سعر بالجنيه مؤكد، ومفيش شركة مماثلة. النطاق واسع بقصد.",
- "confidence_level": "very_weak_to_weak",
+ "confidence_ar": "ثقة صفر: مفيش نطاق.",
+ "confidence_level": "none",
  "sources": [
   {
-   "label": "أسعار الأسهم المقومة بالدولار (جريدة المال)",
-   "url": "https://almalnews.com/2140949/",
-   "date": "2026-10-13"
-  },
-  {
-   "label": "قوائم الدخل (stockanalysis)",
-   "url": "https://stockanalysis.com/quote/egx/TRTO/financials/income-statement/",
-   "date": "2026-12-02"
-  },
-  {
-   "label": "عملة السعر والقوائم (FoudaLens 297362 كما في سجل العملة)",
-   "url": "https://foudalens.com/ar/news/297362",
-   "date": "2026-11-28"
-  },
-  {
-   "label": "أسعار ومضاعفات المقارنة (TradingView scan)",
+   "label": "TradingView scan (26 Nov 2026 bar)",
    "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-12-01"
+   "date": "2026-11-26"
   }
  ],
  "open_caveats": [
-  "مفيش صف سعر في بيانات الأسعار",
-  "السعر بالدولار والنطاق بالجنيه (مفيش مقارنة)",
-  "الأرقام من مصدر ثانوي"
+  "USD line, no currency conversion",
+  "no reliable USD peer group",
+  "migrated from price_history_52w card; facts kept"
  ],
  "tier": 3,
- "as_of": "2026-12-01",
- "price_date": null,
- "price_usd_line": 0.059,
- "price_usd_date": "2026-11-26",
- "price_status": "no_store_price_row"
+ "as_of": "2026-11-26",
+ "price_date": "2026-11-26"
 }
