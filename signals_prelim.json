@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T10:34:04+02:00",
+ "generated_at": "2026-12-02T10:44:08+02:00",
  "session_date": "2026-12-02",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,11 +12,24 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 202,
- "entries": [],
+ "checked": 205,
+ "entries": [
+  {
+   "code": "AIFI",
+   "name_ar": "أطلس للاستثمار والصناعات الغذائية",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 2.61,
+   "prev_close": 2.6,
+   "live_price": 2.63,
+   "print_time": "2026-12-02T10:32:19+02:00",
+   "seen_at": "2026-12-02T10:44:04+02:00",
+   "state": "مبدئية"
+  }
+ ],
  "pending": {
-  "AIFI|breakout60": {
-   "ut": 1796200339,
+  "FAIT|breakout60": {
+   "ut": 1796200804,
    "n": 1
   }
  }
