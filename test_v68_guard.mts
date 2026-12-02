@@ -77,9 +77,13 @@ t('guide.tsx has no hard-coded stale close date',!/إقفال 26 نوفمبر/.t
 {const TK=await import('./ticker');const idxj=JSON.parse(fs.readFileSync('idx/index.json','utf8'));const ir=Array.isArray(idxj)?idxj:idxj.rows;const SY=['MASR','BONY','HRHO','UNIP','PHAR','ORHD'];
 const cs=TK.closedStrip(ir,SY)!;const iso=(l:string)=>l;
 t('strip: label date equals the date of every strip row (not the modal date of the whole index)',!!cs&&cs.items.length>0&&cs.items.every((i:any)=>ir.find((r:any)=>r.code===i.k).date===cs.date)&&cs.label==='إقفال '+cs.date.slice(8,10)+'/'+cs.date.slice(5,7));
-t('strip: real data, whole index mostly 26-Nov but strip symbols 30-Nov -> strip label is 30/11 (agrees with page header close)',cs.label==='إقفال 30/11'&&ir.filter((r:any)=>r.date==='2026-11-26').length>ir.filter((r:any)=>r.date==='2026-11-30').length);
-const mix=ir.map((r:any)=>r.code==='BONY'?{...r,date:'2026-11-26'}:r);const cm=TK.closedStrip(mix,SY)!;
-t('strip: a symbol with another date is dropped, never shown under the wrong label',cm.label==='إقفال 30/11'&&!cm.items.some((i:any)=>i.k==='BONY'));
+const syD=SY.map(k=>{const r=ir.find((r:any)=>r.code===k);return r&&r.date;});const syC=syD.every(d=>d&&d===syD[0])?syD[0]:null;
+const ns=ir.filter((r:any)=>SY.indexOf(r.code)<0);const ncnt=(d:string)=>ns.filter((r:any)=>r.date===d).length;
+const modal=ns.reduce((a:any,b:any)=>ncnt(b.date)>ncnt(a.date)?b:a,ns[0]);
+t('strip: real data, strip symbols share one session date != the modal index date -> strip label follows the strip symbols (agrees with page header close)',!!syC&&cs.label==='إقفال '+syC.slice(8,10)+'/'+syC.slice(5,7)&&!!modal&&modal.date!==syC&&ncnt(modal.date)>ir.filter((r:any)=>r.date===syC).length);
+const offD=syC==='2026-11-26'?'2026-11-25':'2026-11-26';
+const mix=ir.map((r:any)=>r.code==='BONY'?{...r,date:offD}:r);const cm=TK.closedStrip(mix,SY)!;
+t('strip: a symbol with another date is dropped, never shown under the wrong label',!!syC&&cm.label==='إقفال '+syC.slice(8,10)+'/'+syC.slice(5,7)&&!cm.items.some((i:any)=>i.k==='BONY'));
 t('strip: no usable dates -> no strip',TK.closedStrip([{code:'MASR',price:1}],SY)===null);
 const tsrc=fs.readFileSync('ticker.tsx','utf8');
 t('strip: aria-label, title and visible text all come from the same closeLbl',/aria-label=\{'شريط الأسهم، ' \+ \(closeLbl/.test(tsrc)&&/title=\{closeLbl \? closeLbl/.test(tsrc)&&/\{closeLbl \|\| dm/.test(tsrc));}
