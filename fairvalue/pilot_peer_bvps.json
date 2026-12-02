@@ -2850,6 +2850,32 @@
     "source": "store close 21.3 on 2026-11-26 / printed multiple 10.363 (error up to +-0.00%)",
     "base_date": "2026-11-26"
    }
+  },
+  "MEPA": {
+   "DTPP": {
+    "bvps": 13.479923518164435,
+    "source": "printed price 59.22 / printed P/B 4.3932",
+    "base_date": "2026-11-26",
+    "check_pb": 4.4073
+   },
+   "UNIP": {
+    "bvps": 0.2156030250762903,
+    "source": "store close 0.325 on 2026-11-30 / printed multiple 1.5074 (error up to +-0.00%)",
+    "base_date": "2026-11-30"
+   }
+  },
+  "UNIP": {
+   "DTPP": {
+    "bvps": 13.479923518164435,
+    "source": "printed price 59.22 / printed P/B 4.3932",
+    "base_date": "2026-11-26",
+    "check_pb": 4.4073
+   },
+   "MEPA": {
+    "bvps": 0.3497,
+    "source": "inputs.json MEPA base (text:foudalens.com/disclosures/MEPA.CA/financial_statement/2026-11-16_297874_1.pdf (9M to 30 September 2026): equity 229.0m / 655m shares = 0.3497)",
+    "base_date": "2026-09-30"
+   }
   }
  }
 }
