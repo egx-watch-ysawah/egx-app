@@ -157,7 +157,7 @@ def date_ar(iso):
 def price_decimals(x, d):
     x = float(x)
     s = repr(round(x, 4)); real = len(s.split('.')[1]) if '.' in s else 0
-    return max(2, min(real, 4))
+    return 2 if x >= 1 else max(2, min(real, 4))
 def render(t, c):
     v = values(c)
     def tag(m): return m.group(2) if conds_true(m.group(1), c) else ''
@@ -225,7 +225,7 @@ def templ_sentence(sent, c, vals, prev=''):
         out.append(sent[last:m.start()]); out.append(txt); last = m.end()
     for m in lits:
         lit = m.group(0); d = dp(lit); a = sent[m.end():]; ok = ok_ctx(sent, m)
-        fol_mult = re.match(r'\s*(مرة|x)', a); fol_pct = re.match(r'\s*%', a)
+        fol_mult = re.match(r'\s*(مرة|x)', a) or re.search(r'مكرر (?:دفترية|ربحية)\s+(حوالي\s+)?$', sent[max(0, m.start() - 20):m.start()]); fol_pct = re.match(r'\s*%', a)
         k = None
         if ok:
             order = ['pe', 'pb'] if fol_mult else ['above_pct', 'below_pct'] if fol_pct else ['price']
@@ -246,7 +246,7 @@ def templ_sentence(sent, c, vals, prev=''):
         for m in NUM.finditer(text):
             lit = m.group(0); d = dp(lit); a = text[m.end():]
             if '{' in text[max(0, m.start() - 1):m.start()] or text[m.end():m.end() + 1] == ':' : continue
-            isp = re.match(r'\s*%', a); ism = re.match(r'\s*(مرة|x)', a)
+            isp = re.match(r'\s*%', a); ism = re.match(r'\s*(مرة|x)', a) or re.search(r'مكرر (?:دفترية|ربحية)\s+(حوالي\s+)?$', text[max(0, m.start() - 20):m.start()])
             if re.match(r'\s*مليار\s+جنيه', a):
                 for sh in re.finditer(r'(\d[\d,]*(?:\.\d+)?)\s*مليون\s+سهم', text):
                     rv = float(sh.group(1).replace(',', '')) / 1000

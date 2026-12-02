@@ -9,7 +9,7 @@ NEAR = float(re.search(r'^NEAR_PCT\s*=\s*([\d.]+)', open(os.path.join(root, 'scr
 FROZEN = set('ADRI AMII IDRE MENA MMAT NHPS SNFC ARAB EASB EOSB GRCA MAAL OCPH PHGC'.split())
 def fmt(x):
     s = repr(round(float(x), 4)); real = len(s.split('.')[1]) if '.' in s else 0
-    return ('%.' + str(max(2, min(real, 4))) + 'f') % float(x)
+    return ('%.' + str(2 if float(x) >= 1 else max(2, min(real, 4))) + 'f') % float(x)
 n = fails = 0
 for p in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json'))):
     c = os.path.basename(p)[:-5]
@@ -17,7 +17,7 @@ for p in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.jso
     d = json.load(open(p, encoding='utf8')); h = d.get('headline_ar') or ''; m = re.match(r'السعر (\d+(?:\.\d+)?)', h); pr = d.get('price'); rg = d.get('range') or {}
     if not (m and isinstance(pr, (int, float))): continue
     n += 1; bad = []
-    if float(m.group(1)) != float(pr): bad.append('price %s != card %s' % (m.group(1), pr))
+    if abs(float(m.group(1)) - float(fmt(pr))) > 1e-9: bad.append('price %s != card %s' % (m.group(1), pr))
     elif m.group(1) != fmt(pr): bad.append('price prints %s, stored form %s' % (m.group(1), fmt(pr)))
     if isinstance(rg.get('low'), (int, float)) and isinstance(rg.get('high'), (int, float)):
         lo, hi, b = rg['low'], rg['high'], rg.get('base'); mk = 'below' if pr < lo else 'above' if pr > hi else 'inside'; rest = h[m.end():]
