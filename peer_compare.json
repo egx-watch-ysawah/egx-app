@@ -1,6 +1,6 @@
 {
  "price_session": "2026-12-02",
- "generated_utc": "2026-12-02T15:38:06Z",
+ "generated_utc": "2026-12-02T16:58:52Z",
  "source": "TradingView scanner egypt/scan (single source, not cross-checked, reuse terms unverified)",
  "expected_session": "2026-12-02",
  "up_to_date": true,
@@ -26,8 +26,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 9,
-   "median_pe": 12.8,
+   "n_pe": 10,
+   "median_pe": 12.01,
    "vs_pe": "cheaper",
    "range_pe": [
     4.6592489568845625,
@@ -63,8 +63,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 8,
-   "median_pe": 14.32,
+   "n_pe": 9,
+   "median_pe": 12.8,
    "vs_pe": "cheaper",
    "range_pe": [
     8.340824451008091,
@@ -99,8 +99,8 @@
    "comparable_pb": false,
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
-   "n_pe": 9,
-   "median_pe": 12.8,
+   "n_pe": 10,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
     4.6592489568845625,
@@ -309,8 +309,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 9,
-   "median_pe": 12.8,
+   "n_pe": 10,
+   "median_pe": 12.01,
    "vs_pe": "cheaper",
    "range_pe": [
     4.6592489568845625,
@@ -533,7 +533,7 @@
    "price_session": "2026-12-02",
    "price": 11.36,
    "pb": 1.6,
-   "pe": null,
+   "pe": 8.36,
    "n_pb": 23,
    "median_pb": 2.85,
    "vs_pb": "cheaper",
@@ -548,20 +548,20 @@
    "reason_pb": null,
    "n_pe": 9,
    "median_pe": 12.8,
-   "vs_pe": null,
+   "vs_pe": "cheaper",
    "range_pe": [
     4.6592489568845625,
     207.93325319946263
    ],
-   "comparable_pe": false,
+   "comparable_pe": true,
    "range_pe_show": false,
-   "reason_pe": "no_own_figure",
+   "reason_pe": null,
    "quality_pb": "ok",
    "quality_pe": "ok",
    "quality": "ok",
    "quality_reason": null,
    "pe_secondary": false,
-   "note": "Group is the feed industry and is not widened to a broader sector. The feed has no own P/E for this stock."
+   "note": "Group is the feed industry and is not widened to a broader sector."
   },
   "ADIB": {
    "group": "Regional Banks",
@@ -1036,8 +1036,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 9,
-   "median_pe": 12.8,
+   "n_pe": 10,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
     4.6592489568845625,
@@ -1312,8 +1312,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 9,
-   "median_pe": 12.8,
+   "n_pe": 10,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
     4.6592489568845625,
@@ -1658,8 +1658,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 8,
-   "median_pe": 14.32,
+   "n_pe": 9,
+   "median_pe": 12.8,
    "vs_pe": "cheaper",
    "range_pe": [
     4.6592489568845625,
@@ -1904,8 +1904,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 9,
-   "median_pe": 12.8,
+   "n_pe": 10,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
     4.6592489568845625,
@@ -1976,8 +1976,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 9,
-   "median_pe": 12.8,
+   "n_pe": 10,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
     4.6592489568845625,
@@ -2012,8 +2012,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 9,
-   "median_pe": 12.8,
+   "n_pe": 10,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
     4.6592489568845625,
@@ -2048,8 +2048,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 9,
-   "median_pe": 12.8,
+   "n_pe": 10,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
     4.6592489568845625,
@@ -2120,8 +2120,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 9,
-   "median_pe": 12.8,
+   "n_pe": 10,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
     4.6592489568845625,
@@ -2327,8 +2327,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 8,
-   "median_pe": 14.32,
+   "n_pe": 9,
+   "median_pe": 12.8,
    "vs_pe": "cheaper",
    "range_pe": [
     4.6592489568845625,
@@ -2363,8 +2363,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 8,
-   "median_pe": 14.32,
+   "n_pe": 9,
+   "median_pe": 12.8,
    "vs_pe": "cheaper",
    "range_pe": [
     4.6592489568845625,
@@ -2471,9 +2471,9 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 8,
-   "median_pe": 13.53,
-   "vs_pe": "cheaper",
+   "n_pe": 9,
+   "median_pe": 11.23,
+   "vs_pe": "dearer",
    "range_pe": [
     4.6592489568845625,
     207.93325319946263
@@ -2615,8 +2615,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 9,
-   "median_pe": 12.8,
+   "n_pe": 10,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
     4.6592489568845625,
@@ -3981,8 +3981,8 @@
    "comparable_pb": false,
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
-   "n_pe": 9,
-   "median_pe": 12.8,
+   "n_pe": 10,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
     4.6592489568845625,
@@ -4017,8 +4017,8 @@
    "comparable_pb": false,
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
-   "n_pe": 9,
-   "median_pe": 12.8,
+   "n_pe": 10,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
     4.6592489568845625,
@@ -4125,8 +4125,8 @@
    "comparable_pb": false,
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
-   "n_pe": 9,
-   "median_pe": 12.8,
+   "n_pe": 10,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
     4.6592489568845625,
@@ -4581,8 +4581,8 @@
    "comparable_pb": false,
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
-   "n_pe": 9,
-   "median_pe": 12.8,
+   "n_pe": 10,
+   "median_pe": 12.01,
    "vs_pe": null,
    "range_pe": [
     4.6592489568845625,
@@ -5310,8 +5310,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 8,
-   "median_pe": 12.01,
+   "n_pe": 9,
+   "median_pe": 11.23,
    "vs_pe": "dearer",
    "range_pe": [
     4.6592489568845625,
@@ -6015,8 +6015,8 @@
    "comparable_pb": true,
    "range_pb_show": false,
    "reason_pb": null,
-   "n_pe": 8,
-   "median_pe": 12.01,
+   "n_pe": 9,
+   "median_pe": 11.23,
    "vs_pe": "dearer",
    "range_pe": [
     4.6592489568845625,
@@ -6189,18 +6189,18 @@
    "comparable_pb": true,
    "range_pb_show": true,
    "reason_pb": null,
-   "n_pe": 2,
-   "median_pe": null,
+   "n_pe": 3,
+   "median_pe": 8.36,
    "vs_pe": null,
    "range_pe": [
     8.340824451008091,
     11.229504208631344
    ],
    "comparable_pe": false,
-   "range_pe_show": false,
+   "range_pe_show": true,
    "reason_pe": "no_own_figure",
    "quality_pb": "ok",
-   "quality_pe": "none",
+   "quality_pe": "weak",
    "quality": "ok",
    "quality_reason": null,
    "pe_secondary": false,
@@ -6309,5 +6309,5 @@
    "card_price_note": "card price 13.66 on 2026-12-01; this row is the live scan session 2026-12-02"
   }
  },
- "checked_utc": "2026-12-02T15:38:06Z"
+ "checked_utc": "2026-12-02T16:58:52Z"
 }
