@@ -17,6 +17,13 @@ const isN = (v: any): v is number => typeof v === 'number' && isFinite(v);
 export const countedEntries = (L: any) => (L && Array.isArray(L.entries) ? L.entries : []).filter((e: any) => e && e.code && !isRemoved(e.code));
 export const dmy = (iso?: string) => { const a = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); if (a) return +a[3] + '/' + +a[2] + '/' + a[1]; const b = /^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/.exec(iso || ''); return b ? +b[1] + '/' + +b[2] + '/' + b[3] : ''; };
 const fx = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// sub-1 values print at 3 decimals, 1 or more at 2 (reviewer ruling relayed 2 Dec 2026)
+const fxr = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: n >= 1 ? 2 : 3, maximumFractionDigits: n >= 1 ? 2 : 3 });
+const fx3 = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const dlong = (iso?: string) => { const a = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return a ? +a[3] + ' ' + MON[+a[2] - 1] + ' ' + a[1] : ''; };
+// Facts the ledger does not carry as fields, taken from the ledger commit (1 Dec 2026 13:08 EET, before the 14:30 close). Only this entry.
+const PLACED_BEFORE_CLOSE: Record<string, string> = { 'MEPA@2026-12-01-v2': '2026-12-01' };
 const POS: Record<string, string> = { inside: 'جوه النطاق', above: 'فوق النطاق', below: 'تحت النطاق' };
 const card: React.CSSProperties = { background: '#111822', color: '#e6e9ee', border: '1px solid #1e252f', borderRadius: 14, padding: 14, margin: '12px 0' };
 const box: React.CSSProperties = { flex: 1, color: '#e6e9ee', background: '#0b0f12', border: '1px solid #1e252f', borderRadius: 10, padding: 10, textAlign: 'center' };
@@ -113,7 +120,9 @@ function LegacyRangeLine({ code }: { code: string; now?: number; nowDate?: strin
   }
   const pz = e.marker_at_publish ? ' يعني ' + POS[e.marker_at_publish].replace('النطاق', 'النطاق') : '';
   return <div className="rl-line" style={{ background: '#111822', border: '1px solid #1e252f', borderRadius: 12, padding: '10px 12px', margin: '8px 0', fontSize: 13, lineHeight: 1.8, color: '#b4bac4' }}>
-    <p style={{ margin: 0 }}>النطاق اتحط في {dmy(e.published_at)} على إقفال {dmy(e.price_date)} (من <bdi dir="ltr">{fx(e.range.q1)}</bdi> لـ <bdi dir="ltr">{fx(e.range.q3)}</bdi>). سعر إقفال النطاق (TradingView) <bdi dir="ltr">{fx(e.price_at_publish)}</bdi>،{pz ? pz + '. ' : ' '}{e.status === 'open' ? 'هنقيّمه بعد 20 جلسة.' : ''}</p>
+    {PLACED_BEFORE_CLOSE[e.id] && e.status === 'open'
+      ? <p style={{ margin: 0 }}>النطاق اتحط في {dlong(e.published_at)} قبل إقفال الجلسة (من <bdi dir="ltr">{fx3(e.range.q1)}</bdi> لـ <bdi dir="ltr">{fx3(e.range.q3)}</bdi>)، وكان مبني على إقفال {dlong(e.price_date)} وهو <bdi dir="ltr">{fxr(e.price_at_publish)}</bdi>. بنقيّمه بعد 20 جلسة بداية من جلسة {dlong(PLACED_BEFORE_CLOSE[e.id])}.</p>
+      : <p style={{ margin: 0 }}>النطاق اتحط في {dmy(e.published_at)} على إقفال {dmy(e.price_date)} (من <bdi dir="ltr">{fxr(e.range.q1)}</bdi> لـ <bdi dir="ltr">{fxr(e.range.q3)}</bdi>). سعر إقفال النطاق (TradingView) <bdi dir="ltr">{fxr(e.price_at_publish)}</bdi>،{pz ? pz + '. ' : ' '}{e.status === 'open' ? 'هنقيّمه بعد 20 جلسة.' : ''}</p>}
     {confTxt ? <p data-range-conf="1" style={{ margin: '4px 0 0' }}>{confTxt}</p> : null}
     <p style={{ margin: '2px 0 0', fontSize: 12, color: '#a5aab2' }}>سعر النطاق من <a href={'https://www.tradingview.com/symbols/EGX-' + code + '/'} target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(e.price_date)}.</p></div>;
 }
