@@ -1,533 +1,548 @@
 {
- "session": "2026-12-01",
- "generated_at": "2026-12-01T17:51:24+02:00",
+ "session": "2026-12-02",
+ "generated_at": "2026-12-02T15:48:46+02:00",
  "stocks": {
   "ABUK": {
    "state": "A",
    "n": 274,
-   "sessions": 4882,
+   "sessions": 4883,
    "first": "2005-10-10"
   },
   "ADIB": {
-   "state": "BC",
-   "n": 117,
-   "sessions": 5028,
+   "state": "C",
+   "n": 280,
+   "sessions": 5029,
    "first": "2005-11-08"
   },
   "AIFI": {
-   "state": "ABC",
+   "state": "AC",
    "n": 14,
-   "sessions": 362,
+   "sessions": 363,
    "first": "2025-06-10"
   },
   "AIH": {
    "state": "",
    "n": null,
-   "sessions": 357,
+   "sessions": 358,
    "first": "2025-06-10"
   },
   "ALCN": {
-   "state": "",
-   "n": null,
-   "sessions": 4981,
+   "state": "B",
+   "n": 255,
+   "sessions": 4982,
    "first": "2003-08-21"
   },
   "AMER": {
    "state": "AB",
    "n": 65,
-   "sessions": 3836,
+   "sessions": 3837,
    "first": "2010-11-30"
+  },
+  "AMIA": {
+   "state": "A",
+   "n": 142,
+   "sessions": 4040,
+   "first": "2008-08-27"
   },
   "AMOC": {
    "state": "",
    "n": null,
-   "sessions": 5030,
+   "sessions": 5031,
    "first": "2006-02-08"
   },
   "ASPI": {
-   "state": "",
-   "n": null,
-   "sessions": 4434,
+   "state": "B",
+   "n": 174,
+   "sessions": 4435,
    "first": "2008-06-25"
   },
   "ATLC": {
-   "state": "C",
-   "n": 88,
-   "sessions": 2077,
+   "state": "",
+   "n": null,
+   "sessions": 2078,
    "first": "2017-12-28"
   },
   "ATQA": {
-   "state": "B",
-   "n": 169,
-   "sessions": 2710,
+   "state": "",
+   "n": null,
+   "sessions": 2711,
    "first": "2014-10-26"
   },
   "BONY": {
    "state": "",
    "n": null,
-   "sessions": 334,
+   "sessions": 335,
    "first": "2025-07-23"
   },
   "BTFH": {
    "state": "",
    "n": null,
-   "sessions": 3517,
+   "sessions": 3518,
    "first": "2011-01-06"
   },
   "CCAP": {
    "state": "",
    "n": null,
-   "sessions": 4095,
+   "sessions": 4096,
    "first": "2009-12-07"
   },
   "CLHO": {
-   "state": "C",
-   "n": 131,
-   "sessions": 2434,
+   "state": "",
+   "n": null,
+   "sessions": 2435,
    "first": "2016-11-15"
   },
   "CNFN": {
-   "state": "BC",
-   "n": 54,
-   "sessions": 1702,
+   "state": "",
+   "n": null,
+   "sessions": 1703,
    "first": "2018-10-15"
   },
   "COMI": {
-   "state": "B",
-   "n": 287,
-   "sessions": 5030,
+   "state": "",
+   "n": null,
+   "sessions": 5031,
    "first": "2006-02-07"
   },
   "COSG": {
    "state": "C",
    "n": 238,
-   "sessions": 4630,
+   "sessions": 4631,
    "first": "2004-04-01"
   },
   "CSAG": {
-   "state": "ABC",
-   "n": 123,
-   "sessions": 5027,
+   "state": "A",
+   "n": 127,
+   "sessions": 5028,
    "first": "2005-12-04"
   },
   "DAPH": {
    "state": "C",
    "n": 247,
-   "sessions": 4895,
+   "sessions": 4896,
    "first": "2005-02-17"
   },
   "DSCW": {
    "state": "",
    "n": null,
-   "sessions": 2121,
+   "sessions": 2122,
    "first": "2015-02-08"
   },
   "EAST": {
-   "state": "AC",
-   "n": 149,
-   "sessions": 4937,
+   "state": "A",
+   "n": 344,
+   "sessions": 4938,
    "first": "2004-11-23"
   },
   "EFID": {
-   "state": "BC",
-   "n": 87,
-   "sessions": 2621,
+   "state": "AC",
+   "n": 88,
+   "sessions": 2622,
    "first": "2015-04-02"
   },
   "EFIH": {
    "state": "",
    "n": null,
-   "sessions": 1241,
+   "sessions": 1242,
    "first": "2021-10-20"
   },
   "EGAL": {
    "state": "",
    "n": null,
-   "sessions": 4894,
+   "sessions": 4895,
    "first": "2005-07-28"
   },
   "EGCH": {
-   "state": "",
-   "n": null,
-   "sessions": 5033,
+   "state": "B",
+   "n": 224,
+   "sessions": 5034,
    "first": "2004-12-15"
   },
   "EGTS": {
-   "state": "B",
-   "n": 271,
-   "sessions": 5035,
+   "state": "",
+   "n": null,
+   "sessions": 5036,
    "first": "2006-01-23"
   },
   "EHDR": {
    "state": "",
    "n": null,
-   "sessions": 4831,
+   "sessions": 4832,
    "first": "2004-06-20"
   },
   "ELEC": {
    "state": "",
    "n": null,
-   "sessions": 4561,
+   "sessions": 4562,
    "first": "2007-12-31"
   },
   "ELKA": {
-   "state": "",
-   "n": null,
-   "sessions": 4725,
+   "state": "B",
+   "n": 263,
+   "sessions": 4726,
    "first": "2006-02-01"
   },
   "ELSH": {
    "state": "",
    "n": null,
-   "sessions": 5031,
+   "sessions": 5032,
    "first": "2006-02-02"
   },
   "EMFD": {
-   "state": "AB",
-   "n": 53,
-   "sessions": 2773,
+   "state": "",
+   "n": null,
+   "sessions": 2774,
    "first": "2015-07-05"
   },
   "ENGC": {
    "state": "",
    "n": null,
-   "sessions": 5004,
+   "sessions": 5005,
    "first": "2005-11-23"
   },
   "ETEL": {
-   "state": "",
-   "n": null,
-   "sessions": 5031,
+   "state": "B",
+   "n": 264,
+   "sessions": 5032,
    "first": "2006-02-08"
   },
   "ETRS": {
    "state": "",
    "n": null,
-   "sessions": 4802,
+   "sessions": 4803,
    "first": "2002-05-19"
   },
   "EXPA": {
    "state": "",
    "n": null,
-   "sessions": 5005,
+   "sessions": 5006,
    "first": "2006-01-08"
   },
   "FWRY": {
-   "state": "BC",
-   "n": 65,
-   "sessions": 1776,
+   "state": "C",
+   "n": 101,
+   "sessions": 1777,
    "first": "2019-08-14"
   },
   "GBCO": {
-   "state": "A",
-   "n": 243,
-   "sessions": 4548,
+   "state": "",
+   "n": null,
+   "sessions": 4549,
    "first": "2007-07-12"
   },
   "GDWA": {
-   "state": "",
-   "n": null,
-   "sessions": 1249,
+   "state": "B",
+   "n": 91,
+   "sessions": 1250,
    "first": "2021-10-11"
   },
   "GPIM": {
-   "state": "B",
-   "n": 19,
-   "sessions": 312,
+   "state": "BC",
+   "n": 15,
+   "sessions": 313,
    "first": "2025-08-25"
   },
   "HDBK": {
    "state": "",
    "n": null,
-   "sessions": 4982,
+   "sessions": 4983,
    "first": "2006-01-22"
   },
   "HELI": {
    "state": "",
    "n": null,
-   "sessions": 5030,
+   "sessions": 5031,
    "first": "2005-12-18"
   },
   "HRHO": {
-   "state": "AC",
-   "n": 166,
-   "sessions": 5031,
+   "state": "C",
+   "n": 320,
+   "sessions": 5032,
    "first": "2006-02-06"
   },
   "ICFC": {
-   "state": "C",
+   "state": "ABC",
    "n": 13,
-   "sessions": 362,
+   "sessions": 363,
    "first": "2025-06-10"
   },
   "IDRE": {
-   "state": "C",
-   "n": 164,
-   "sessions": 3436,
+   "state": "",
+   "n": null,
+   "sessions": 3437,
    "first": "2011-08-08"
   },
   "IEEC": {
-   "state": "",
-   "n": null,
-   "sessions": 362,
+   "state": "ABC",
+   "n": 15,
+   "sessions": 363,
    "first": "2025-06-10"
   },
   "ISMA": {
-   "state": "C",
-   "n": 220,
-   "sessions": 4463,
+   "state": "",
+   "n": null,
+   "sessions": 4464,
    "first": "2005-08-14"
   },
   "ISMQ": {
-   "state": "B",
-   "n": 73,
-   "sessions": 1228,
+   "state": "",
+   "n": null,
+   "sessions": 1229,
    "first": "2021-11-10"
   },
   "JUFO": {
    "state": "",
    "n": null,
-   "sessions": 3956,
+   "sessions": 3957,
    "first": "2010-06-09"
   },
   "KABO": {
-   "state": "AB",
-   "n": 66,
-   "sessions": 5041,
+   "state": "A",
+   "n": 185,
+   "sessions": 5042,
    "first": "2006-01-04"
   },
   "LCSW": {
    "state": "",
    "n": null,
-   "sessions": 4204,
+   "sessions": 4205,
    "first": "2007-12-31"
   },
   "MASR": {
    "state": "",
    "n": null,
-   "sessions": 5030,
+   "sessions": 5031,
    "first": "2006-01-29"
   },
   "MBSC": {
    "state": "",
    "n": null,
-   "sessions": 4718,
+   "sessions": 4719,
    "first": "2005-09-26"
   },
   "MCQE": {
    "state": "",
    "n": null,
-   "sessions": 4970,
+   "sessions": 4971,
    "first": "2005-10-17"
   },
   "MCRO": {
    "state": "",
    "n": null,
-   "sessions": 660,
+   "sessions": 661,
    "first": "2024-03-07"
   },
   "MEPA": {
    "state": "",
    "n": null,
-   "sessions": 3615,
+   "sessions": 3616,
    "first": "2011-11-29"
   },
   "MFPC": {
-   "state": "AB",
-   "n": 48,
-   "sessions": 2476,
+   "state": "AC",
+   "n": 101,
+   "sessions": 2477,
    "first": "2016-09-07"
   },
   "MOED": {
-   "state": "C",
-   "n": 54,
-   "sessions": 1557,
+   "state": "BC",
+   "n": 25,
+   "sessions": 1558,
    "first": "2020-06-07"
   },
   "MPCI": {
    "state": "",
    "n": null,
-   "sessions": 4409,
+   "sessions": 4410,
    "first": "2002-06-12"
   },
   "MPCO": {
    "state": "",
    "n": null,
-   "sessions": 4790,
+   "sessions": 4791,
    "first": "2003-07-24"
   },
   "MPRC": {
-   "state": "C",
-   "n": 264,
-   "sessions": 5025,
+   "state": "",
+   "n": null,
+   "sessions": 5026,
    "first": "2006-01-25"
   },
   "MTIE": {
    "state": "",
    "n": null,
-   "sessions": 2257,
+   "sessions": 2258,
    "first": "2017-04-11"
   },
   "NCCW": {
    "state": "",
    "n": null,
-   "sessions": 4852,
+   "sessions": 4853,
    "first": "2003-06-23"
   },
   "OCDI": {
-   "state": "AC",
-   "n": 193,
-   "sessions": 5033,
+   "state": "ABC",
+   "n": 129,
+   "sessions": 5034,
    "first": "2006-02-01"
   },
   "OFH": {
-   "state": "BC",
-   "n": 38,
-   "sessions": 1404,
+   "state": "C",
+   "n": 70,
+   "sessions": 1405,
    "first": "2021-02-17"
   },
   "OIH": {
    "state": "",
    "n": null,
-   "sessions": 3598,
+   "sessions": 3599,
    "first": "2012-01-22"
   },
   "ORAS": {
    "state": "",
    "n": null,
-   "sessions": 2534,
+   "sessions": 2535,
    "first": "2016-06-13"
   },
   "ORHD": {
-   "state": "C",
-   "n": 183,
-   "sessions": 3324,
+   "state": "BC",
+   "n": 86,
+   "sessions": 3325,
    "first": "2007-12-31"
   },
   "ORWE": {
    "state": "",
    "n": null,
-   "sessions": 5028,
+   "sessions": 5029,
    "first": "2006-01-08"
   },
   "PHAR": {
    "state": "",
    "n": null,
-   "sessions": 4633,
+   "sessions": 4634,
    "first": "2005-06-16"
   },
   "PHDC": {
-   "state": "B",
-   "n": 220,
-   "sessions": 4476,
+   "state": "",
+   "n": null,
+   "sessions": 4477,
    "first": "2008-05-15"
   },
   "POUL": {
    "state": "",
    "n": null,
-   "sessions": 4976,
+   "sessions": 4977,
    "first": "2005-02-07"
   },
   "PRCL": {
-   "state": "B",
-   "n": 213,
-   "sessions": 5034,
+   "state": "",
+   "n": null,
+   "sessions": 5035,
    "first": "2003-06-02"
   },
   "PRDC": {
    "state": "",
    "n": null,
-   "sessions": 1249,
+   "sessions": 1250,
    "first": "2021-10-11"
   },
   "RAYA": {
-   "state": "ABC",
-   "n": 124,
-   "sessions": 4967,
+   "state": "C",
+   "n": 232,
+   "sessions": 4968,
    "first": "2006-02-02"
   },
   "RMDA": {
    "state": "",
    "n": null,
-   "sessions": 1692,
+   "sessions": 1693,
    "first": "2019-12-11"
   },
   "SCEM": {
    "state": "",
    "n": null,
-   "sessions": 4931,
+   "sessions": 4932,
    "first": "2005-12-25"
+  },
+  "SDTI": {
+   "state": "AC",
+   "n": 202,
+   "sessions": 4903,
+   "first": "2004-09-09"
   },
   "SIPC": {
    "state": "",
    "n": null,
-   "sessions": 2715,
+   "sessions": 2716,
    "first": "2014-10-28"
   },
   "SKPC": {
-   "state": "",
-   "n": null,
-   "sessions": 5031,
+   "state": "AC",
+   "n": 183,
+   "sessions": 5032,
    "first": "2006-02-07"
   },
   "SVCE": {
-   "state": "B",
-   "n": 192,
-   "sessions": 5036,
+   "state": "",
+   "n": null,
+   "sessions": 5037,
    "first": "2006-02-05"
   },
+  "SWDY": {
+   "state": "C",
+   "n": 306,
+   "sessions": 4929,
+   "first": "2006-05-31"
+  },
   "TMGH": {
-   "state": "AC",
-   "n": 151,
-   "sessions": 4596,
+   "state": "C",
+   "n": 292,
+   "sessions": 4597,
    "first": "2007-11-28"
   },
   "UEGC": {
    "state": "",
    "n": null,
-   "sessions": 5029,
+   "sessions": 5030,
    "first": "2005-08-03"
   },
   "UNIP": {
-   "state": "BC",
-   "n": 95,
-   "sessions": 4558,
+   "state": "",
+   "n": null,
+   "sessions": 4559,
    "first": "2002-11-19"
   },
   "VALU": {
-   "state": "A",
-   "n": 17,
-   "sessions": 348,
+   "state": "",
+   "n": null,
+   "sessions": 349,
    "first": "2025-07-01"
   },
   "VLMRA": {
-   "state": "C",
+   "state": "AC",
    "n": 14,
-   "sessions": 348,
+   "sessions": 349,
    "first": "2025-07-01"
   },
   "ZEOT": {
-   "state": "C",
-   "n": 203,
-   "sessions": 5029,
+   "state": "A",
+   "n": 189,
+   "sessions": 5030,
    "first": "2006-02-02"
   },
   "ZMID": {
-   "state": "B",
-   "n": 275,
-   "sessions": 4236,
+   "state": "C",
+   "n": 174,
+   "sessions": 4237,
    "first": "2006-01-19"
   }
  },
  "skipped": [
-  "AMIA",
   "ARCC",
   "ASCM",
   "CIEB",
   "ISPH",
   "OBRI",
-  "SDTI",
-  "SWDY",
   "TAQA"
  ]
 }
