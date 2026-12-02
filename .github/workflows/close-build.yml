@@ -89,6 +89,7 @@ jobs:
           python3 scripts/headline_price_sync.py "$PWD"   # headline "السعر X" = pb price (2 decimals from stored, real tick decimals below 1); cards whose template is not rendered by pb_reprice kept the old close price
           python3 scripts/unconfirmed_flags.py "$PWD" "$S"
           python3 scripts/slim_regen.py "$PWD"
+          python3 scripts/csag_close_step.py "$PWD" "$S"   # CSAG is a hold-type row: moves its price, headline and slim row to the session close (warns and leaves it when the price leaves the lowest 15 percent of the band)
           python3 scripts/market_multiple_card.py --root . --out /tmp/mmc_full.json
           python3 scripts/mmc_refresh.py . /tmp/mmc_full.json scripts/v19_strip_dto.py
       - name: 5b. Price signals (شرارة), after the unconfirmed flags it reads (ranges.json price_unconfirmed)
