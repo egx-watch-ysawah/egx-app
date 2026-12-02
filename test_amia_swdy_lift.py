@@ -6,8 +6,9 @@ print), the TradingView segment, the index rows, and the tv_extend_report settle
 import json, os, sys
 root = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
 J = lambda p: json.load(open(os.path.join(root, p), encoding='utf8'))
-bad = []
+bad = []; n_checks = [0]
 def chk(name, cond):
+    n_checks[0] += 1
     if not cond: bad.append(name)
 EXPECT = {'AMIA': {'2026-11-29': 15.52, '2026-11-30': 15.93, '2026-12-01': 16.03, 'close': 16.03, 'chg': 0.63},
           'SWDY': {'2026-11-29': 116.4, '2026-11-30': 117.01, '2026-12-01': 120.0, 'close': 120, 'chg': 2.56}}
@@ -31,8 +32,17 @@ for c, e in EXPECT.items():
     chk('%s index status normal' % c, r.get('status') == 'normal' and not r.get('price_provisional'))
     chk(c + ' manifest', man[c]['as_of'] == '2026-12-01' and len(man[c]['segments']) == 2)
     chk(c + ' report settled', c in rep['extended'] and c not in rep['excluded'] and rep['settlements'][c]['close_2026-11-30_written'] == e['2026-11-30'])
+rng = J('fairvalue/ranges.json')['rows']; slm = J('fairvalue/ranges_slim.json')['rows']
+EXP2 = {'AMIA': (16.03, 'above', 93.37), 'SWDY': (120, 'inside', None)}
+for c, (pr, mk, gp) in EXP2.items():
+    r = rng[c]
+    chk('%s ranges repriced on displayed edges' % c, r['price'] == pr and r['price_date'] == '2026-12-01' and r['marker'] == mk and r['gap_pct'] == gp)
+    chk('%s slim repriced' % c, slm[c]['price'] == pr and slm[c]['price_date'] == '2026-12-01' and slm[c]['price_marker'] == mk)
+    pbc = J('studies_rest/studies_rest/pb/%s.json' % c)
+    want_px = {'AMIA': '16.03', 'SWDY': '120.00'}[c]
+    chk('%s pb card at the new price' % c, pbc['price'] == pr and pbc['price_date'] == '2026-12-01' and want_px in pbc['headline_ar'])
 chk('report counts', rep['extended_count'] == len(rep['extended']) and rep['excluded_count'] == len(rep['excluded']))
 chk('still held: ARCC CIEB ISPH OBRI TAQA ASCM', all(rep['excluded'].get(c) for c in ('ARCC', 'CIEB', 'ISPH', 'OBRI', 'TAQA', 'ASCM')))
 chk('ASCM index press stamp intact', idx['ASCM']['close'] == 55.0 and idx['ASCM']['date'] == '2026-11-30')
-print('FAIL ' + '; '.join(bad) if bad else 'ALL PASS (%d checks)' % (len(EXPECT) * 12 + 3))
+print('FAIL ' + '; '.join(bad) if bad else 'ALL PASS (%d checks)' % n_checks[0])
 sys.exit(1 if bad else 0)
