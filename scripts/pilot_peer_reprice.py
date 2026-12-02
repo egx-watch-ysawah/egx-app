@@ -665,6 +665,22 @@ def run(root, dry=False, survey=False):
             rR['marker'] = mark(Pl['price'], rR['range']['low'], rR['range']['high'])
             if rR['marker'] == 'below': rR['gap_pct'] = round((Pl['price'] / rR['range']['low'] - 1) * 100, 2)
             elif rR['marker'] == 'above': rR['gap_pct'] = round((Pl['price'] / rR['range']['high'] - 1) * 100, 2)
+            # stored-percentage consistency (QA 2 Dec): the stored pct follows the moved range, so the raw JSON never lags it
+            if rR['marker'] in ('above', 'below') and isinstance(pb.get('above_range_pct'), (int, float)) and any(s[1] != s[2] for s in rep):
+                _edge = rR['range']['high'] if rR['marker'] == 'above' else rR['range']['low']
+                _pctn = float(hup((Pl['price'] / _edge - 1) * 100, 1))
+                _pcto = pb['above_range_pct']
+                if abs(_pctn - _pcto) > 1e-9:
+                    _ot, _nt = str(_pcto), str(_pctn)
+                    _pat = re.compile('(\u0628\u062d\u0648\u0627\u0644\u064a|\u0628\u0646\u0633\u0628\u0629) ' + re.escape(_ot) + '%')
+                    for _f, _v in list(pb.items()):
+                        if isinstance(_v, str) and _pat.search(_v):
+                            pb[_f] = _pat.sub(lambda _m: _m.group(1) + ' ' + _nt + '%', _v); rep.append((_f, _ot, _nt, 'stored pct follows the moved range'))
+                        elif isinstance(_v, list):
+                            for _i, _l in enumerate(_v):
+                                if isinstance(_l, str) and _pat.search(_l):
+                                    _v[_i] = _pat.sub(lambda _m: _m.group(1) + ' ' + _nt + '%', _l); rep.append((_f, _ot, _nt, 'stored pct follows the moved range'))
+                    pb['above_range_pct'] = _pctn; rep.append(('above_range_pct', _ot, _nt, 'stored pct follows the moved range'))
             iR['mult'] = dict(rR['mult']); iR['mult_date'] = as_of; iR['as_of'] = as_of
             iR['stored_range'] = dict(pb['range']); iR['stored_width_pct'] = pb.get('width_pct', iR.get('stored_width_pct'))
             for p in iR.get('peers') or []:
