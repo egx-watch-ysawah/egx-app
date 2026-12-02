@@ -108,14 +108,14 @@ if (process.env.EDGE_COUNT) { let n = 0; for (const c of codes) { const r: any =
   const e: any = M.fillTemplatePb(d0, row3, sr, inp.rows.CIRA, tp.near_pct, false, tp.edge_pct);
   t('T15e an unknown slot in band_edge_ar is a bad template: the card is untouched, no braces leak', e.status === 'bad_template' && e.card === d0); }
 
-// T16 price slots (reviewer ruling): never fewer than 2 decimals, and a whole number keeps the served form (330, not 330.00).
+// T16 price slots (reviewer ruling): never fewer than 2 decimals, and a whole-number close prints with 2 decimals too (330.00, same as the top card; the older 330 form was dropped 2 Dec 2026 on the live check of ICFC).
 { const fill = (close: number, dec: string, lo: number, hi: number) => M.fillTemplatePb({ code: 'ZZZZ', range: { low: lo, base: (lo + hi) / 2, high: hi }, price: 1, headline_ar: '' },
     { templated: true, conditioned_sentences: 1, marker_at_template: 'inside', bases: {}, fields: { headline_ar: 'السعر {price:' + dec + '}.' } },
     { status: 'normal', close, date: '2026-11-30' }, {}, 10, false, 5).card.headline_ar;
   t('T16a a 0-decimal price slot still prints 3.39, not 3', fill(3.39, '0', 2, 6) === 'السعر 3.39.');
-  t('T16b a whole-number close keeps the served form: 330, not 330.00', fill(330, '2', 100, 1000) === 'السعر 330.');
+  t('T16b a whole-number close prints 330.00', fill(330, '2', 100, 1000) === 'السعر 330.00.');
   t('T16c two decimals are kept when they carry a value (34.30) and sub-1 prices keep three (0.543)', fill(34.3, '1', 20, 60) === 'السعر 34.30.' && fill(0.543, '2', 0.3, 1.2) === 'السعر 0.543.');
-  t('T16d grouping is opt-in per slot: {price:2} prints 1234, {price:2c} prints 1,234, and the strip keeps both clean', fill(1234, '2', 500, 3000) === 'السعر 1234.' && (M.fillTemplatePb({ code: 'ZZZZ', range: { low: 500, base: 1500, high: 3000 }, price: 1 }, { templated: true, conditioned_sentences: 1, marker_at_template: 'inside', bases: {}, fields: { headline_ar: 'السعر {price:2c}.' } }, { status: 'normal', close: 1234, date: '2026-11-30' }, {}, 10, false, 5).card.headline_ar) === 'السعر 1,234.'); }
+  t('T16d grouping is opt-in per slot: {price:2} prints 1234.00, {price:2c} prints 1,234.00', fill(1234, '2', 500, 3000) === 'السعر 1234.00.' && (M.fillTemplatePb({ code: 'ZZZZ', range: { low: 500, base: 1500, high: 3000 }, price: 1 }, { templated: true, conditioned_sentences: 1, marker_at_template: 'inside', bases: {}, fields: { headline_ar: 'السعر {price:2c}.' } }, { status: 'normal', close: 1234, date: '2026-11-30' }, {}, 10, false, 5).card.headline_ar) === 'السعر 1,234.00.'); }
 
 // T17 near= takes an explicit threshold (ruling): gt:high,near=high,20 shows at 1.15x the high and hides at 1.25x; mirrored on the low side.
 { const d0 = JSON.parse(fs.readFileSync(dir + 'CIRA.json', 'utf8')); const hi = d0.range.high, lo = d0.range.low;
@@ -144,7 +144,7 @@ if (process.env.EDGE_COUNT) { let n = 0; for (const c of codes) { const r: any =
   const dd: any = JSON.parse(fs.readFileSync(dir + 'CIRA.json', 'utf8'));
   const cr = (close: number) => (M.fillTemplatePb(JSON.parse(JSON.stringify(dd)), tp.rows.CIRA, { status: 'normal', close, date: '2026-11-30' }, inp.rows.CIRA, tp.near_pct, false, tp.edge_pct) as any);
   t('T18e CIRA mid row: 38.23 (12.4%) prints the mid sentence with the width, and no other band sentence', cr(38.23).status === 'ok' && cr(38.23).card.headline_ar === 'السعر 38.23 أعلى من الطرف الأعلى (34.00) بحوالي 12.4%، والفرق أصغر من عرض النطاق 124.7% فمش اتجاه.', cr(38.23).card.headline_ar);
-  t('T18e2 CIRA far row: 77 (126%) prints the plain sentence with no width claim; 76.3 (124.4%) is still mid', cr(77).card.headline_ar === 'السعر 77 أعلى من الطرف الأعلى (34.00) بحوالي 126.5%.' && /فمش اتجاه/.test(cr(76.3).card.headline_ar), [cr(77).card.headline_ar, cr(76.3).card.headline_ar]);
+  t('T18e2 CIRA far row: 77 (126%) prints the plain sentence with no width claim; 76.3 (124.4%) is still mid', cr(77).card.headline_ar === 'السعر 77.00 أعلى من الطرف الأعلى (34.00) بحوالي 126.5%.' && /فمش اتجاه/.test(cr(76.3).card.headline_ar), [cr(77).card.headline_ar, cr(76.3).card.headline_ar]);
   t('T18f CIRA 34.9 (2.6% past) prints the edge sentence, not the mid or far one', /عند سقف/.test(cr(34.9).card.headline_ar) && !/أعلى من الطرف الأعلى/.test(cr(34.9).card.headline_ar), cr(34.9).card.headline_ar);
   const all = ['ACGC', 'CIRA', 'DTPP', 'GGCC', 'HRHO', 'KRDI', 'MPCO', 'ISMA'];
   const bad8 = all.filter(c => { const d: any = JSON.parse(fs.readFileSync(dir + c + '.json', 'utf8')); return (M.fillTemplatePb(d, tp.rows[c], si.rows[c], inp.rows[c], tp.near_pct, (tp.uncovered_codes || []).includes(c), tp.edge_pct) as any).status === 'bad_template'; });
