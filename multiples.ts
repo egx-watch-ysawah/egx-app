@@ -159,9 +159,9 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
   const num = (x: number | null | undefined, k: string, dec: number, c: string) => { if (x === null || x === undefined || !fin(x)) throw new Error('slot ' + k); return x.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: !!c }); };
   const slot = (k: string, dec: string, c: string, r?: string): string => {
     if (k === 'price') {
-      // reviewer ruling: price slots never print fewer than 2 decimals, and a whole number keeps the served form (330, not 330.00)
+      // price slots never print fewer than 2 decimals (3 below 1)
       const sp = num(nP, k, Math.max(+dec, nP >= 1 ? 2 : 3), c);
-      return sp.endsWith('.00') ? sp.slice(0, -3) : sp;
+      return sp;   // 2 decimals for 1 or more, 3 below 1: a whole-number close prints 27.00, same as the top card
     }
     if (k === 'price_date') { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(sr.date)); if (!m) throw new Error('slot ' + k); return Number(m[3]) + ' ' + ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'][Number(m[2]) - 1] + ' ' + m[1]; }
     if (k === 'x_vs') return num(nP / ref(r || ''), k, +dec, c);
