@@ -9,7 +9,7 @@ name: live-prices
 on:
   workflow_dispatch:
   schedule:
-    - cron: "45 6-11 * * 0-4"
+    - cron: "15,45 6-11 * * 0-4"
 permissions:
   contents: write
 concurrency:
