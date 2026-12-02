@@ -10,6 +10,8 @@ const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? proces
 const ROOT = path.resolve(arg('--root', '.')); const OUT = path.resolve(arg('--out', path.join(ROOT, 'store', 'index.json')));
 const J = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const man = J('store/manifest.json');
+const csRows = J('fairvalue/card_status.json').rows || {}; // valuation_clear is derived here, never hand-written: card_status stays the source of truth
+const csReleased = c => { const r = csRows[c]; return !!(r && (r.card_release === 'released' || r.status === 'release')); };
 const maxAsOf = man.rows.filter(r => r.status !== 'none').map(r => r.as_of).sort().pop();
 const next = new Date(maxAsOf + 'T00:00:00Z'); next.setUTCDate(next.getUTCDate() + 1); const FIX = new Date(next.toISOString().slice(0, 10) + 'T10:00:00Z').getTime(); // 12:00 Cairo
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sidx-'));
@@ -33,6 +35,7 @@ for (const r of man.rows) {
   if (f.status !== 'flagged') {
     row.indicators = { chg5: s.chg5, chg20: s.chg20, chg60: s.chg60, rsi: s.rsi, votes: s.votes, strength: s.plan.strength, strength_partial: !!s.strengthPartial, fire: s.fire, volx: s.volx, hi52: s.hi52, lo52: s.lo52, atr_pct: s.plan.atrpct, vol_not_measured: !!s.storeTvVolNotMeasured };
   } else row.jumps = f.jumps;
+  if (csReleased(r.code)) row.valuation_clear = true; // a released code's valuation gates open even while its series stays flagged (chart/indicators unchanged)
   if (SIX.includes(r.code)) { const d = data.stocks[r.code]; const bb = d.historyCount, sb = n; // the sessions data.json's signal was computed on, and what the store keeps
     const gap = bb !== sb; // say the session-count gap only when there is one (BONY: 333 in data.json, 333 in the store)
     row.six_signal = { score: d.score, base: d.base, bt: d.bt, buckets: d.buckets, date: d.date, label: 'إشارة قديمة', label_en: 'old signal',
