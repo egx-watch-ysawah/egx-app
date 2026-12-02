@@ -428,6 +428,42 @@
   "ديفيلوبمنت آند إنجينيرنج: رقمها الدفتري عليه خلاف مفتوح عند المراجعة": {
    "code": "DAPH",
    "basis": "name = store name (التعمير والاستشارات الهندسية); printed multiple 2.94 gives book 27.585 on the 26 Nov close = the feed figure of the GDWA table (statements 24.0 is the open dispute)"
+  },
+  "سيناء للأسمنت": {
+   "code": "SCEM",
+   "basis": "same printed name as the code-in-name key 'سيناء للأسمنت (SCEM)' minus the code; store name 'اسمنت سيناء'"
+  },
+  "مصر بني سويف للأسمنت": {
+   "code": "MBSC",
+   "basis": "same printed name as the code-in-name key 'مصر بني سويف للأسمنت (MBSC)' minus the code; store name identical"
+  },
+  "أكتوبر فارما": {
+   "code": "OCPH",
+   "basis": "same printed name as the code-in-name key 'أكتوبر فارما OCPH' minus the code; store name identical; peer role only (OCPH guarded)"
+  },
+  "إيبيكو": {
+   "code": "PHAR",
+   "basis": "exact store-name match (store name 'إيبيكو'); PHAR is not in canonicalNames (NAME_UNRESOLVED) - no external-source confirmation"
+  },
+  "القاهرة للاستثمار - سيرا (مصر): تعليم": {
+   "code": "CIRA",
+   "basis": "store name 'سيرا للتعليم (القاهرة للاستثمار والتنمية العقارية)' - same company"
+  },
+  "تعليم لإدارة المدارس (مصر)": {
+   "code": "TALM",
+   "basis": "store name 'تعليم لخدمات الإدارة' - same company, shorter print"
+  },
+  "مستشفى النزهة الدولي (مصر): مستشفيات": {
+   "code": "NINH",
+   "basis": "store name identical; the printed 5.2 on SPMD reproduces from the 26 Nov 2026 close"
+  },
+  "مستشفيات كليوباترا (مصر)": {
+   "code": "CLHO",
+   "basis": "store name 'مستشفى كليوباترا' (plural print); the printed 5.52 on SPMD reproduces from the 26 Nov 2026 close"
+  },
+  "المركز الطبي الجديد بالإسكندرية (مصر)": {
+   "code": "AMES",
+   "basis": "store name 'الإسكندرية للخدمات الطبية - المركز الطبي الجديد'; the printed 12.07 on SPMD reproduces from the 26 Nov 2026 close"
   }
  }
 }
