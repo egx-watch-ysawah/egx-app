@@ -2,20 +2,20 @@
   "code": "DGTZ",
   "name_ar": null,
   "status": "no_range",
-  "price": 2.05,
+  "price": 2.0,
   "basis": "none (recorded point only)",
-  "review_status": "PASS (market reviewer 07:31)",
+  "review_status": "PASS (market reviewer 14:03)",
   "range": null,
   "width_pct": null,
   "price_marker": null,
   "above_range_flag": false,
   "above_range_pct": null,
-  "no_range_reason_ar": "مفيش نطاق لسهم DGTZ. نقطة مسجلة بس، مش تقييم: مفيش قيمة دفترية ولا ربحية موجبة من أي مصدر، فمفيش أساس لبناء نطاق. آخر سعر مسجل 2.05 بتاريخ 1 ديسمبر 2026. في آخر 52 أسبوع السعر اتحرك بين 1.61 و 8.04 جنيه، وده تاريخ السهم نفسه مش نطاق.",
+  "no_range_reason_ar": "مفيش نطاق لسهم DGTZ. نقطة مسجلة بس، مش تقييم: مفيش قيمة دفترية ولا ربحية موجبة من أي مصدر، فمفيش أساس لبناء نطاق. آخر سعر مسجل 2.00 بتاريخ 1 ديسمبر 2026. في آخر 52 أسبوع السعر اتحرك بين 1.61 و 6.45 جنيه (أدنى وأعلى سعر في الجلسات)، وده تاريخ السهم نفسه مش نطاق.",
   "reference_only": null,
-  "headline_ar": "مفيش نطاق لسهم DGTZ. آخر سعر مسجل 2.05.",
+  "headline_ar": "مفيش نطاق لسهم DGTZ. آخر سعر مسجل 2.00.",
   "method_ar": "الطريقة: مفيش. نقطة مسجلة بس، مش تقييم.",
   "lines_ar": [
-    "في آخر 52 أسبوع السعر اتحرك بين 1.61 و 8.04 جنيه، وده تاريخ السهم نفسه مش نطاق."
+    "في آخر 52 أسبوع السعر اتحرك بين 1.61 و 6.45 جنيه (أدنى وأعلى سعر في الجلسات)، وده تاريخ السهم نفسه مش نطاق."
   ],
   "confidence_ar": "ثقة صفر: مفيش نطاق.",
   "confidence_level": "none",
@@ -24,6 +24,11 @@
       "label": "TradingView scan (26 Nov 2026 bar)",
       "url": "https://scanner.tradingview.com/egypt/scan",
       "date": "2026-11-26"
+    },
+    {
+      "label": "stockanalysis.com 1 Dec 2026 close",
+      "url": "https://stockanalysis.com/quote/egx/DGTZ/history/",
+      "date": "2026-12-01"
     }
   ],
   "open_caveats": [
