@@ -151,7 +151,7 @@ def plan(root, code, ctx):
     if price is None: raise No('no price')
     if mark(price, pb['range']['low'], pb['range']['high']) != mark(price, nr['low'], nr['high']): raise No('SKIP marker would change (%s -> %s) with the new band' % (mark(price, pb['range']['low'], pb['range']['high']), mark(price, nr['low'], nr['high'])))
     _nd = {x[2] for x in newp}; _od = {p.get('date') for p in app if p.get('date')}
-    return dict(old_dates=_od, mixed=len(_nd) > 1, as_of=max(_nd), pb=pb, pbp=pbp, key=key, app=app, newp=newp, newfac=newfac, rule=rule, code=code, mk=mk, nb=nb, nr=nr, base=base, ms=ms, mu=mu, price=price, rR=rR, iR=iR)
+    return dict(names={x['code']: x.get('name') for x in app}, labelled=set(), old_dates=_od, mixed=len(_nd) > 1, as_of=max(_nd), pb=pb, pbp=pbp, key=key, app=app, newp=newp, newfac=newfac, rule=rule, code=code, mk=mk, nb=nb, nr=nr, base=base, ms=ms, mu=mu, price=price, rR=rR, iR=iR, tri_old=rules(vals)[rule], tri_new=list(tri))
 
 
 def hup(v, d):
@@ -285,8 +285,8 @@ def mapper(P):
             if len(cands) > 1: raise No('alternative-base sentence: several earlier numbers fit as the base (%s)' % sorted(cands))
             bv = list(cands)[0]
             for (t, g), i in zip(toks, idx_):
-                d_ = len(t.split('.')[1]) if '.' in t else 0; nv = '%.*f' % (d_, rnd(bv * _bn[i], d_))
-                edits.append((m.start(g), m.end(g), nv)); pspans.append((m.start(g), m.end(g))); rep.append((field, t, nv, 'alt-base %s' % bv))
+                d_ = len(t.split('.')[1]) if '.' in t else 0; nv = hup(float(t) * _bn[i] / _bm[i], d_)   # QA ruling 1: full-precision (per-limit ratio), never the rounded printed base
+                edits.append((m.start(g), m.end(g), nv)); pspans.append((m.start(g), m.end(g))); rep.append((field, t, nv, 'alt-base %s (ratio)' % bv))
         # "... = B للسهم، والسعر عليها X مرة": X is price / B, so it follows the price. It must already be within 0.03 of price / B (else skip the card).
         for m in list(re.finditer(r'= (\d+(?:\.\d+)?) للسهم، والسعر عليها (\d+\.\d+) مرة', src)):
             bv = float(m.group(1)); xv = float(m.group(2))
@@ -307,9 +307,25 @@ def mapper(P):
             own_ = [c_ for c_, fn_ in _pfull.items() if c_ in oldp and nm_ in fn_]
             if len(own_) != 1: continue
             c_ = own_[0]
-            if round(oldp[c_][0], dt_) != float(t_): continue
+            if abs(oldp[c_][0] - float(t_)) > 0.5 * 10 ** -dt_ + 1e-9: continue
             nvv = oldp[c_][1]; nv = '%.*f' % (dt_, nvv)
             edits.append((m.start(2), m.end(2), nv)); pspans.append((m.start(2), m.end(2))); rep.append((field, t_, nv, 'peer by name ' + c_))
+        # exact computed band edges printed with more decimals than the JSON band (e.g. CCRS "من 1.6045 لـ 1.9215"): move to the exact new edges at the same printed precision (QA ruling 5). Only when the edge actually moved.
+        _to, _tn = P.get('tri_old'), P.get('tri_new')
+        if _to and _tn:
+            for m in list(re.finditer(r'(?<![\d.,])(\d+\.\d+)(?![\d])', src)):
+                if inpeer_chk(m.start(1), pspans): continue
+                tok = m.group(1); v = float(tok); dt_ = len(tok.split('.')[1])
+                for i, w in enumerate(('low', 'base', 'high')):
+                    if dt_ <= dec(mu[mk[w]]): continue
+                    if abs(mu[mk[w]] - v) <= 0.5 * 10 ** -dt_ + 1e-9: continue   # the stored band value printed with a trailing zero: the general pass owns it
+                    if abs(_to[i] - _tn[i]) < 1e-12: continue
+                    if abs(_to[i] - v) <= 0.5 * 10 ** -dt_ + 1e-9:
+                        if any(round(o_, dt_) == v for o_, n_ in oldp.values()): raise No('number %s is both an exact band edge and a peer multiple' % tok)
+                        nv = bandfmt(_tn[i], dt_)
+                        if nv != tok:
+                            edits.append((m.start(1), m.end(1), nv)); pspans.append((m.start(1), m.end(1))); rep.append((field, tok, nv, 'exact band edge ' + w + ' at printed precision'))
+                        break
         def inpeer(st): return any(a <= st < b for a, b in pspans)
         for m in NUMR.finditer(src):
             if inpeer(m.start()): continue
@@ -319,7 +335,28 @@ def mapper(P):
             hit, kinds, exact = band_new(v, dt)
             if hit is not None and dt >= 2 and pb.get('code') not in GUARD_EXEMPT:   # the same printed number is a band value and a peer's value: they must move to the same new number, else the card is skipped
                 _pn = {round(n_, dt) for o_, n_ in oldp.values() if round(o_, dt) == v}
-                if _pn and round(hit, dt) not in _pn: raise No('number %s is both a band value and a peer multiple with different new values' % tok)
+                if _pn and round(hit, dt) not in _pn:
+                    _near = src[max(0, m.start() - 60):m.end() + 60]
+                    _named = [c_ for c_, (o_, n_) in oldp.items() if round(o_, dt) == v and (re.search(r'(?<![A-Za-z0-9])' + re.escape(str(c_)) + r'(?![A-Za-z0-9])', _near) or any(len(part.strip()) >= 4 and part.strip() in _near for part in str(_pfull.get(c_) or '').split('،')))]
+                    if len(_named) == 1:
+                        nvv = oldp[_named[0]][1]; nv = bandfmt(nvv, dt)
+                        if nv != tok:
+                            edits.append((m.start(), m.end(), nv)); pspans.append((m.start(), m.end())); rep.append((field, tok, nv, 'dual-meaning resolved to peer ' + str(_named[0]) + ' (peer code/name printed nearby)'))
+                        continue
+                    if not _named and CUE.search(ctxw):
+                        rep.append((field, tok, 'band', 'dual-meaning resolved to band: no peer of that value named nearby'))
+                    else:
+                        raise No('number %s is both a band value and a peer multiple with different new values' % tok)
+            if hit is not None and dt < 2 and pb.get('code') not in GUARD_EXEMPT:
+                _pn = {round(n_, dt) for o_, n_ in oldp.values() if abs(o_ - v) <= 0.5 * 10 ** -dt + 1e-9}
+                if _pn and round(hit, dt) not in _pn:
+                    _near = src[max(0, m.start() - 120):m.end() + 120]
+                    _named = [c_ for c_, (o_, n_) in oldp.items() if abs(o_ - v) <= 0.5 * 10 ** -dt + 1e-9 and (re.search(r'(?<![A-Za-z0-9])' + re.escape(str(c_)) + r'(?![A-Za-z0-9])', _near) or any(len(part.strip()) >= 4 and part.strip() in _near for part in str(_pfull.get(c_) or '').split('\u060c')))]
+                    if len(_named) == 1:
+                        nvv = oldp[_named[0]][1]; nv = bandfmt(nvv, dt)
+                        if nv != tok:
+                            edits.append((m.start(), m.end(), nv)); pspans.append((m.start(), m.end())); rep.append((field, tok, nv, 'low-precision peer print resolved to peer ' + str(_named[0]) + ' (peer code/name printed nearby), not the band edge'))
+                        continue
             if hit is None:
                 if dt >= 2 and any(round(o, dt) == v for o, _ in oldp.values()) and re.search(r'[\u0600-\u06ff]', ctxw) and (CUE.search(ctxw) or _nuniq(src) >= 2):
                     # a peer multiple written without its code: it is that peer's only if exactly one peer has that old value AND the text reads as a list of peer
@@ -333,7 +370,19 @@ def mapper(P):
                     edits.append((m.start(), m.end(), nv)); rep.append((field, tok, nv, 'peer value ' + own[0]))
                 continue
             if re.search(r'(السعر|سعر|بسعر|الإقفال|إقفال|للسهم|جنيه للسهم|بيساوي|يساوي|يعني)\s*$', pre): continue   # a price or a price-multiple, not a band value
-            if not CUE.search(ctxw): raise No('number %s equals a band value but its context is not a band context' % tok)
+            if not CUE.search(ctxw):
+                _pc = re.search(r'\(([A-Z][A-Z0-9]{2,5})\)\s*$', pre)
+                _own = bool(_pc and _pc.group(1) in oldp)   # "(CODE) number": a peer print, owned by the peer pass (MCRO: CPCI's print equals the new band high)
+                if not _own:
+                    for c_ in oldp:
+                        for _part in str(_pfull.get(c_) or '').split('\u060c'):
+                            _part = _part.strip()
+                            if len(_part) >= 4 and pre.rstrip().endswith(_part): _own = True
+                if not _own:
+                    _byn = [c_ for c_, (o_, n_) in oldp.items() if round(o_, dt) == v or round(n_, dt) == v]
+                    if len(_byn) == 1 and re.search(r'\u0628\u064a\u0646\s+\d+(?:\.\d+)?\s+\u0648\s*$', pre): _own = True   # a "between X and Y" bound that is exactly one peer's multiple (MCRO)
+                if not _own: raise No('number %s equals a band value but its context is not a band context' % tok)
+                # owned: fall through to the band edit; the dual-meaning check above already proved band-new == peer-new
             nv = ('%.1f' % hit) if 'width' in kinds else (hup(exact, max(dt, CDP) if any(k.startswith('range_') for k in kinds) and round(hit, dt) != hit else dt) if any(k.startswith('range_') for k in kinds) else bandfmt(exact, dt)); edits.append((m.start(), m.end(), nv)); rep.append((field, tok, nv, '/'.join(kinds)))
         out = src
         for a_, b_, nv in sorted(edits, reverse=True): out = out[:a_] + nv + out[b_:]
@@ -343,41 +392,174 @@ def mapper(P):
                     a_old = fmt_(od)
                     if a_old in out:
                         if P['mixed']:
-                            # approved wording (option B): the header date becomes the new date, and each peer still on an older date gets "(سعر D)" after its multiple. Needs every such peer written as "(CODE) number".
+                            # approved wording (option B): the header date becomes the new date, and each peer still on an older date gets "(سعر D)" after its multiple, written "(CODE) number" or "name number" (QA ruling 2).
                             _str = {x[0]: x[2] for x in P['newp'] if x[2] != P['as_of']}
-                            _full = lambda d_: '%d %s %d' % (int(d_[8:]), MONTHS[int(d_[5:7]) - 1], int(d_[:4]))
+                            _byp = {x[0]: x[1] for x in P['newp']}
                             for c_, d_ in _str.items():
-                                if not re.search(r'\(' + re.escape(str(c_)) + r'\)\s*\d+(?:\.\d+)?', out):
-                                    if re.search(r'(?<![A-Za-z0-9])' + re.escape(str(c_)) + r'\s+\d+(?:\.\d+)?\s*\(سعر ', out): continue   # marker sweep (2 Dec): the peer already carries its "(سعر D)" label in bare-code form
-                                    raise No('a peer date (%s) is written in the text and the peers now carry different dates' % a_old)
+                                out, _fd, _al = _peer_label(out, c_, d_, P['names'], _byp.get(c_))
+                                if not _fd: raise No('a peer date (%s) is written in the text and the peers now carry different dates' % a_old)
+                                P['labelled'].add(c_)
                             def _rep(mm_):
                                 return mm_.group(0) if out[max(0, mm_.start() - 5):mm_.start()] == '(سعر ' else fmt_(P['as_of'])
                             _before = out
                             out = re.sub(re.escape(a_old), _rep, out) if od not in _str.values() or True else out
-                            for c_, d_ in _str.items():
-                                if not re.search(r'\(' + re.escape(str(c_)) + r'\)\s*\d+(?:\.\d+)?\s*\(سعر ', out):
-                                    out = re.sub(r'(\(' + re.escape(str(c_)) + r'\)\s*\d+(?:\.\d+)?)', lambda mm_: mm_.group(1) + ' (سعر ' + _full(d_) + ')', out, count=1)
                             if out != _before: rep.append((field, a_old, fmt_(P['as_of']), 'date (mixed, annotated)'))
                             continue
                         out = out.replace(a_old, fmt_(P['as_of'])); rep.append((field, a_old, fmt_(P['as_of']), 'date'))
+        if edits and any(r_[1] != r_[2] for r_ in rep) and P['mixed']:   # real edits only (card level): an idempotent re-run of a shipped card must not gain markers
+            # option B when the old date is not written in this field (QA ruling 2): a peer still on an older date under the new heading still carries "(سعر D)" after its printed multiple.
+            for c_, d_ in {x[0]: x[2] for x in P['newp'] if x[2] != P['as_of']}.items():
+                if c_ in P['labelled']: continue
+                out, _fd, _al = _peer_label(out, c_, d_, P['names'], {x[0]: x[1] for x in P['newp']}.get(c_))
+                if _fd:
+                    P['labelled'].add(c_)
+                    if not _al: rep.append((field, str(c_), '(سعر %d %s %d)' % (int(d_[8:]), MONTHS[int(d_[5:7]) - 1], int(d_[:4])), 'date (mixed, peer marker)'))
         out = re.sub(r'(quartile convention.*?\(q3 )\d+\.\d+(\))', lambda m: m.group(1) + shortest(P['nb'][mk['high']], 2) + m.group(2), out)   # the caveat names the upper quartile: always the current one
+        def thnum(t, field):
+            # QA ruling: threshold moves print half-up on the exact value (Decimal hup), never float formatting
+            nonlocal out
+            v = float(t); _dp = len(t.split('.')[1]) if '.' in t else 0
+            for w in ('low', 'base', 'high'):
+                if abs(orr[w] - v) < 1e-9: return lit(nr[w])
+            _om = {w: P['pb']['multiples'].get(mk[w]) for w in ('low', 'base', 'high')}
+            _nums = [float(q) for q in re.findall(r'(?<![\d.])(\d+\.\d+)(?![\d.])', src)]
+            _anums = [(float(q.group(1)), len(q.group(1).split('.')[1])) for q in re.finditer(r'(?<![\d.])(\d+\.\d+)(?![\d.])', P.get('_alltext') or src)]
+            # a threshold equal to an old band multiple moves with the band
+            for w in ('low', 'base', 'high'):
+                if _om[w] is not None and abs(_om[w] - v) < 1e-9:
+                    rep.append((field, t, hup(P['nb'][mk[w]], _dp), 'threshold = band ' + w))
+                    return hup(P['nb'][mk[w]], _dp)
+            # a threshold that is alt-base x an old band edge moves with the band (QA ruling 1: full-precision base = threshold / old edge, i.e. the ratio; never the rounded printed base). Anchor: the alt range legs or a matching printed base appear in the card. A printed leg owned by a peer aborts the move (QA ruling 2); owned legs move together.
+            for w in ('low', 'base', 'high'):
+                if not _om[w]: continue
+                alt = v / _om[w]
+                _legs = {w2: alt * _om[w2] for w2 in ('low', 'base', 'high') if w2 != w and _om[w2]}
+                _range_printed = bool(_legs) and all(any(abs(num - lv) <= 0.5 * 10 ** -nd + 1e-9 for num, nd in _anums) for lv in _legs.values())   # tight: half a printed unit of a number actually printed
+                _base_printed = any(abs(num - alt) <= 0.5 * 10 ** -nd + 1e-9 for num, nd in _anums)
+                if not (_range_printed or _base_printed): continue
+                _leghits = []
+                _abort = False
+                for w2, lv in _legs.items():
+                    for mm_ in re.finditer(r'(?<![\d.,])(\d+\.\d+)(?![\d])', src):
+                        tv = float(mm_.group(1)); dt2 = len(mm_.group(1).split('.')[1])
+                        if abs(tv - lv) > 0.5 * 10 ** -dt2 + 1e-9: continue
+                        if any(a <= mm_.start(1) < b for a, b in pspans): continue   # owned by an earlier rule
+                        if any(round(o_, dt2) == tv for o_, n_ in oldp.values()): _abort = True   # the leg prints as a peer's multiple: not ours (QA ruling 2)
+                        elif not any(h[0] == mm_.group(1) for h in _leghits): _leghits.append((mm_.group(1), w2, dt2))
+                if _abort:
+                    rep.append((field, t, t, 'alt-base move aborted: a printed leg is a peer multiple'))
+                    return t
+                for tok2, w2, dt2 in _leghits:
+                    nv2 = hup(alt * P['nb'][mk[w2]], dt2)
+                    if tok2 == nv2: continue
+                    _pat = r'(?<![\d.,])' + re.escape(tok2) + r'(?![\d])'
+                    if len(re.findall(_pat, out)) != 1: raise No('alt-base leg %s is not unique in its field' % tok2)
+                    out = re.sub(_pat, lambda _: nv2, out, count=1)
+                    rep.append((field, tok2, nv2, 'alt-base leg ' + w2 + ' (moves with threshold ' + t + ')'))
+                rep.append((field, t, hup(alt * P['nb'][mk[w]], _dp), 'threshold = alt-base x band ' + w))
+                return hup(alt * P['nb'][mk[w]], _dp)
+            # a threshold that is the high edge of a coverage-sensitivity range (base x a multiple printed in the same text, not from the repriced peers) does not move
+            if any(abs(P['base'] * float(m_) - v) <= 0.006 + 0.0005 * v for m_ in re.findall(r'(?<![\d.])(\d+\.\d)(?![\d.])', src)): return t
+            # a threshold tied to a non-reprinted reference set (coverage group or an independently described panel) does not move
+            if 'تغطية' in src and any(abs(b_ * m_ - v) <= 0.006 + 0.0005 * v for b_ in _nums for m_ in (8.9, 13.7, 20.0)): return t
+            if any(abs(b_ - v) < 0.005 + 0.0005 * v for b_ in _nums for m_ in (8.9, 13.7, 20.0) if abs(m_ - v) < 1e-9) or ('تغطية' in src and any(abs(m_ - v) < 1e-9 for m_ in (8.9, 13.7, 20.0))): return t
+            _mr = re.search(r'النطاق يبقى (\d+(?:\.\d+)?) لـ (\d+(?:\.\d+)?)', src)
+            if _mr and abs(float(_mr.group(2)) - v) < 0.005 + 0.0005 * v: return t
+            raise No('condition threshold %s is not a range edge' % t)
         for i, mm in enumerate(mask):
             h = re.match(r'\{\{if:([^}]*)\}\}', mm)
             if h:
-                def th(x):
-                    t = x.group(2); v = float(t)
-                    for w in ('low', 'base', 'high'):
-                        if abs(orr[w] - v) < 1e-9: return x.group(1) + lit(nr[w])
-                    # a threshold that is the high edge of a coverage-sensitivity range (base x a multiple printed in the same text, not from the repriced peers) does not move
-                    if any(abs(P['base'] * float(m_) - v) <= 0.006 + 0.0005 * v for m_ in re.findall(r'(?<![\d.])(\d+\.\d)(?![\d.])', src)): return x.group(0)
-                    raise No('condition threshold %s is not a range edge' % t)
-                mm = '{{if:' + re.sub(r'((?:gt|lt|ge|le):)(\d+(?:\.\d+)?)', th, h.group(1)) + '}}'
+                mm = '{{if:' + re.sub(r'((?:gt|lt|ge|le):)(\d+(?:\.\d+)?)', lambda x: x.group(1) + thnum(x.group(2), field), h.group(1)) + '}}'
+            else:
+                pv = re.match(r'\{(\w+):(\d+):(\d+(?:\.\d+)?)\}$', mm)
+                if pv:
+                    try: mm = '{%s:%s:%s}' % (pv.group(1), pv.group(2), thnum(pv.group(3), field))
+                    except No: pass   # not a threshold placeholder: restore unchanged (current behaviour)
             out = out.replace('\x00%d\x00' % i, mm)
         return out
     return conv, rep
 
 
-def apply_text(P, conv, tR, tpl_on=True):
+def _peer_label(out, code_, date_, names, mult):
+    # option B marker (QA ruling 2): a peer still on an older date gets "(سعر D)" right after its printed multiple, written "(CODE) number" or "name number". The number must match the peer's multiple within half a printed unit. Returns (out, found, already_labelled).
+    _full = '%d %s %d' % (int(date_[8:]), MONTHS[int(date_[5:7]) - 1], int(date_[:4]))
+    _pats = [r'(\(' + re.escape(str(code_)) + r'\)\s*\d+(?:\.\d+)?)']
+    _nm = str(names.get(code_) or '')
+    if len(_nm) >= 4: _pats.append(r'(' + re.escape(_nm) + r'\s+\d+(?:\.\d+)?)')
+    _pats.append(r'(?<![A-Za-z0-9])(' + re.escape(str(code_)) + r'\s+\d+(?:\.\d+)?)(?!\d|\.\d)')   # bare-code list like OBRI 2.37 (NARE); same marker wording
+    def _numok(m_):
+        _n = re.search(r'\d+(?:\.\d+)?', m_.group(1))
+        if not _n or not isinstance(mult, (int, float)): return False
+        _t = _n.group(0); _dp = len(_t.split('.')[1]) if '.' in _t else 0
+        return abs(float(_t) - mult) <= 0.5 * 10 ** -_dp + 1e-9
+    for _p in _pats:
+        if any(_numok(m_) for m_ in re.finditer(_p + r'\s*\(سعر ', out)): return out, True, True
+    for _p in _pats:
+        _ms = [m_ for m_ in re.finditer(_p, out) if _numok(m_)]
+        if _ms: return re.sub(_p, lambda mm_: mm_.group(1) + ' (سعر ' + _full + ')' if _numok(mm_) else mm_.group(1), out, count=1), True, False
+    return out, False, False
+
+
+def conv_basis_en(P, text, rep):
+    # English provenance string ("P/E, TTM EPS ..., q1 a / median b / q3 c; ... band x/y/z, price p% above"): update the numbers that have a known role - quartiles next to their labels, peer multiples next to their codes, the run-rate band (EPS x quartile), and the price-vs-band pct. A number with no known role stays; a role whose value did not move is not rewritten.
+    mk, mu, nb = P['mk'], P['mu'], P['nb']
+    _byp = {x[0]: x[1] for x in P['newp']}
+    oldp = {p['code']: (mv(p, P['key']), _byp.get(p['code'])) for p in P['app']}
+    edits = []
+    claimed = []
+    def _dp(t_): return len(t_.split('.')[1]) if '.' in t_ else 0
+    mb = re.search(r'\bband (\d+\.\d+)/(\d+\.\d+)/(\d+\.\d+)', text)
+    me = None
+    if mb:
+        for _cand in re.finditer(r'\bEPS (\d+\.\d+)\b', text):
+            _e = float(_cand.group(1))
+            if all(abs(float(mb.group(i + 1)) - _e * mu[mk[w]]) <= 0.5 * 10 ** -len(mb.group(i + 1).split('.')[1]) + 1e-9 for i, w in enumerate(('low', 'base', 'high'))):
+                me = _cand; break
+    if me and mb:
+        e = float(me.group(1)); ok = True; vals = []
+        for i, w in enumerate(('low', 'base', 'high')):
+            t_ = mb.group(i + 1); d_ = _dp(t_)
+            if abs(nb[mk[w]] - mu[mk[w]]) < 1e-12: ok = False; break
+            if abs(float(t_) - e * mu[mk[w]]) > 0.5 * 10 ** -d_ + 1e-9: ok = False; break
+            vals.append((mb.start(i + 1), mb.end(i + 1), t_, hup(e * nb[mk[w]], d_)))
+        if ok:
+            for a_, b_, t_, nv in vals:
+                if nv != t_:
+                    edits.append((a_, b_, nv)); claimed.append((a_, b_)); rep.append(('basis', t_, nv, 'basis run-rate band edge (printed EPS x new quartile)'))
+            mpct = re.search(r'\bprice (\d+\.\d+)% (above|below)\b', text)
+            if mpct:
+                edge = e * nb[mk['high' if mpct.group(2) == 'above' else 'low']]
+                nv = hup(abs(P['price'] / edge - 1) * 100, 1)
+                if nv != mpct.group(1):
+                    edits.append((mpct.start(1), mpct.end(1), nv)); claimed.append((mpct.start(1), mpct.end(1))); rep.append(('basis', mpct.group(1), nv, 'basis price-vs-band pct recomputed on the new edge'))
+    for m in list(re.finditer(r'(?<![\d.,])(\d+\.\d+)(?![\d])', text)):
+        if any(a <= m.start(1) < b for a, b in claimed): continue
+        t_ = m.group(1); v_ = float(t_); d_ = _dp(t_)
+        pre = text[max(0, m.start() - 30):m.start()]
+        qm = re.search(r'(?i)(q1|median|q3|min|max)\s*$', pre)
+        if qm:
+            w = {'q1': 'low', 'min': 'low', 'median': 'base', 'q3': 'high', 'max': 'high'}[qm.group(1).lower()]
+            if abs(nb[mk[w]] - mu[mk[w]]) < 1e-12: continue
+            if abs(v_ - mu[mk[w]]) > 0.5 * 10 ** -d_ + 1e-9: continue
+            nv = json.dumps(nb[mk[w]])
+            if nv != t_:
+                edits.append((m.start(1), m.end(1), nv)); rep.append(('basis', t_, nv, 'basis quartile ' + w + ' (JSON print form)'))
+            continue
+        pm = re.search(r'\(?\s*([A-Z][A-Z0-9]{2,4})\s*$', pre)
+        if pm and pm.group(1) in oldp:
+            c_ = pm.group(1); o_, n_ = oldp[c_]
+            if n_ is None or abs(n_ - o_) < 1e-12: continue
+            if abs(o_ - v_) > 0.5 * 10 ** -d_ + 1e-9: continue
+            nv = bandfmt(n_, d_)
+            if nv != t_:
+                edits.append((m.start(1), m.end(1), nv)); rep.append(('basis', t_, nv, 'basis peer ' + c_ + ' multiple'))
+            continue
+    for a_, b_, nv in sorted(edits, key=lambda x: -x[0]):
+        text = text[:a_] + nv + text[b_:]
+    return text
+
+
+def apply_text(P, conv, tR, tpl_on=True, rep=None):
     pb = P['pb']
     def walk(o, path):
         if isinstance(o, str): return conv(o, path)
@@ -385,7 +567,9 @@ def apply_text(P, conv, tR, tpl_on=True):
         if isinstance(o, dict): return {k: (v if k in SKIPK else walk(v, path + '.' + k)) for k, v in o.items()}
         return o
     for k in list(pb.keys()):
-        if k == 'basis' and isinstance(pb[k], str) and re.search(r'[\u0600-\u06ff]', pb[k]): pb[k] = walk(pb[k], k); continue
+        if k == 'basis' and isinstance(pb[k], str):
+            if re.search(r'[\u0600-\u06ff]', pb[k]): pb[k] = walk(pb[k], k); continue
+            pb[k] = conv_basis_en(P, pb[k], rep); continue
         if k in SKIPK or k in ('range', 'price', 'price_marker', 'width_pct'): continue
         if k == 'sources': continue
         pb[k] = walk(pb[k], k)
@@ -426,18 +610,30 @@ def run(root, dry=False, survey=False):
     ctx = {'inp': inp_top['rows'], 'rng': rng, 'idx': idx, 'bv': bv, 'names': _names}
     out = {}; updated = False; bv_before = json.dumps(bv, sort_keys=True)
     for code in codes:
+        tR_orig = None
         try:
             bvc = json.loads(json.dumps(bv['rows'].get(code) or {}))
             Pl = plan(root, code, ctx)
             tR = tpl['rows'].get(code)
+            tR_orig = json.loads(json.dumps(tR, ensure_ascii=False)) if tR is not None else None
+            Pl['_alltext'] = json.dumps(tR or {}, ensure_ascii=False) + json.dumps({k: (Pl['pb'] or {}).get(k) for k in ('headline_ar', 'method_ar', 'lines_ar', 'confidence_ar')}, ensure_ascii=False)  # card-level number pool: the alt range may print in another field (MILS)
             conv, rep = mapper(Pl)
             pb = Pl['pb']; rR, iR, newp, nr, nb, mk = Pl['rR'], Pl['iR'], Pl['newp'], Pl['nr'], Pl['nb'], Pl['mk']
+            rR_orig = json.loads(json.dumps(rR, ensure_ascii=False)); iR_orig = json.loads(json.dumps(iR, ensure_ascii=False))
             before = {'mult': dict((w, pb['multiples'][mk[w]]) for w in ('low', 'base', 'high')), 'range': dict(pb['range']), 'as_of': pb.get('as_of'), 'marker': pb.get('price_marker'), 'peers': {p['code']: [mv(p, Pl['key']), p.get('date')] for p in Pl['app']}}
             dates = {}
             for x in newp: dates[x[2]] = dates.get(x[2], 0) + 1
             as_of = max(dates); old_asof = pb.get('as_of'); oldp_dates = {p.get('date') for p in Pl['app']}
             # text first (uses old values), then structure
-            apply_text(Pl, conv, tR)
+            apply_text(Pl, conv, tR, rep=rep)
+            if Pl['mixed'] and any(s[1] != s[2] for s in rep):   # only a card being repriced now must label its older-date peers; an idempotent re-run keeps the shipped (already reviewed) text
+                _pool = json.dumps(tR or {}, ensure_ascii=False) + json.dumps({k: (Pl['pb'] or {}).get(k) for k in ('headline_ar', 'method_ar', 'lines_ar', 'confidence_ar')}, ensure_ascii=False)
+                _miss = []
+                for x in newp:
+                    if x[2] == as_of or x[0] in Pl['labelled']: continue
+                    _id = str(x[0]).lstrip('~'); _nm = str((Pl['names'] or {}).get(x[0]) or '')
+                    if re.search(r'(?<![A-Za-z0-9~])' + re.escape(_id) + r'(?![A-Za-z0-9])', _pool) or (len(_nm) >= 4 and _nm in _pool): _miss.append(_id)
+                if _miss: raise No('mixed dates but no (سعر D) marker fits peer(s) %s' % ','.join(_miss))
             if isinstance(iR.get('mult_source'), str) and re.search(r'[\u0600-\u06ff]', iR['mult_source']): iR['mult_source'] = conv(iR['mult_source'], 'inputs.mult_source')   # the same text the card shows
             byc = {x[0]: x for x in newp}
             for k in mk.values(): pb['multiples'][k] = nb[k]
@@ -475,6 +671,8 @@ def run(root, dry=False, survey=False):
                 if p.get('code') in byc: p['multiple'] = byc[p['code']][1]; p['date'] = byc[p['code']][2]
             for c, f in Pl['newfac'].items(): bv['rows'].setdefault(code, {})[c] = f
             out[code] = {'before': before, 'after': {'mult': dict(rR['mult']), 'mult_date': as_of, 'mult_dates': rR['mult_dates'], 'range': dict(pb['range']), 'marker': rR['marker'], 'price': Pl['price'], 'rule': Pl['rule'], 'peers': {x[0]: [x[1], x[2]] for x in newp}, 'text_swaps': len(rep)}, 'swaps': rep}
+            if not any(s[1] != s[2] for s in rep) and {'mult': dict((w, pb['multiples'][mk[w]]) for w in ('low', 'base', 'high')), 'range': dict(pb['range']), 'as_of': pb.get('as_of'), 'marker': pb.get('price_marker'), 'peers': {p['code']: [mv(p, Pl['key']), p.get('date')] for p in Pl['app']}} == before:
+                rng['rows'][code] = rR_orig; inp_top['rows'][code] = iR_orig   # card-level row rule: a ranges/inputs row rewrites only when its card actually changed, so gap_pct never refreshes on an unchanged card and never lags a changed one
             if not dry and not survey:
                 for _p in pb.get('peers') or []:
                     if _p.pop('_attached', None): _p.pop('code', None)
@@ -482,6 +680,7 @@ def run(root, dry=False, survey=False):
             elif survey:
                 pass
         except No as e:
+            if tR_orig is not None: tpl['rows'][code] = tR_orig   # a skipped card must not leak half-converted template fields into the shared tpl dump
             bv['rows'][code] = bvc if bvc else bv['rows'].get(code, {}) ; 
             if not bv['rows'][code]: bv['rows'].pop(code, None)
             out[code] = {'skipped': str(e)}
