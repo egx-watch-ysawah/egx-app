@@ -78,8 +78,9 @@ for c in SHIPPED:
     print('PASS T5 %s: gap_pct %s fresh on displayed price %s (marker %s)' % (c, gp, price, mk5))
 codes5 = json.load(open(ROOT + '/fairvalue/peer_reprice_codes.json'))['codes']
 if 'SCFM' in codes5: fails.append('T5: SCFM still in the codes list')
-elif len(codes5) != 65: fails.append('T5: codes count %d, expected 65' % len(codes5))
-else: print('PASS T5 codes list: 65 codes, SCFM dropped, UTOP enabled')
+elif len(codes5) != 67: fails.append('T5: codes count %d, expected 67' % len(codes5))
+elif 'MEPA' not in codes5 or 'UNIP' not in codes5: fails.append('T5: MEPA/UNIP missing from the codes list')
+else: print('PASS T5 codes list: 67 codes, SCFM dropped, UTOP enabled, MEPA/UNIP added')
 
 # T6 (QA 03:09 defect sweep): English-basis cards carry the new values and no old ones; CICH prints BTFH at 17.72 and keeps the historical 33.70 reference.
 def _absent(text, tok):
@@ -106,6 +107,48 @@ s6 = json.dumps(tpl.get('CICH') or {}, ensure_ascii=False)
 if '\u0645\u0643\u0631\u0631 17.72' not in s6: fails.append('T6 CICH tpl: row does not print BTFH at 17.72')
 if '33.70 \u0627\u0644\u0642\u062f\u064a\u0645' not in s6: fails.append('T6 CICH tpl: row lost the historical 33.70 reference')
 if not any(f.startswith('T6 CICH') for f in fails): print('PASS T6 CICH: BTFH prints 17.72 (pb + tpl), 33.70 historical reference kept')
+
+# T7 (QA ruling, 2 Dec - MEPA/UNIP enablement package)
+MEPA_MS = "الربع الأول 0.96 والوسيط 1.55 والربع الأعلى 2.98 مرة من 3 شركات تغليف (MEGM (سعر 26 نوفمبر 2026) وUNIP وDTPP)؛ EPPK مستبعدة لأن التداول عليها موقوف من 10 سبتمبر 2026 وآخر تداول 9 سبتمبر 2026"
+ij7 = json.load(open(ROOT + '/fairvalue/inputs.json'))['rows']['MEPA']
+if ij7['mult_source'] != MEPA_MS: fails.append('T7 inputs: MEPA mult_source != QA literal')
+if ij7.get('mult_date') != '2026-12-01': fails.append('T7 inputs: MEPA mult_date %r != 2026-12-01' % ij7.get('mult_date'))
+# its numbers equal the repriced MEPA card multiples
+rg7 = json.load(open(ROOT + '/fairvalue/ranges.json'))['rows']
+mm = rg7['MEPA']['mult']
+for tok, val in (('0.96', mm['low']), ('1.55', mm['base']), ('2.98', mm['high'])):
+    if abs(float(tok) - round(val, 2)) > 0.005: fails.append('T7 inputs: mult_source %s != repriced MEPA mult %s' % (tok, val))
+if not any(f.startswith('T7 inputs') for f in fails): print('PASS T7 inputs: MEPA mult_source literal, mult_date 2026-12-01, numbers match repriced multiples')
+UNIP_L2 = "المضاعف اللي داخل بيه MEPA في مجموعة التغليف هو 3.803، وهو طبعة TradingView ليوم 1 ديسمبر 2026."
+pbU7 = json.load(open(ROOT + '/studies_rest/studies_rest/pb/UNIP.json'))
+if UNIP_L2 not in pbU7['lines_ar']: fails.append('T7 UNIP: pb lines_ar lacks the exact L2')
+s7 = json.dumps((json.load(open(ROOT + '/fairvalue/card_templates.json')).get('rows') or {}).get('UNIP') or {}, ensure_ascii=False)
+if UNIP_L2 not in s7: fails.append('T7 UNIP tpl: template lacks the exact L2')
+if not any(f.startswith('T7 UNIP') for f in fails): print('PASS T7 UNIP: exact L2 in pb + template (3.803, 1 Dec)')
+pbM7 = json.load(open(ROOT + '/studies_rest/studies_rest/pb/MEPA.json'))
+if 'UNIP, DTPP on 1 Dec' not in (pbM7.get('basis') or ''): fails.append('T7 MEPA: English basis not at 1 Dec')
+if 'MEGM 0.3689 on 26 Nov' not in (pbM7.get('basis') or ''): fails.append('T7 MEPA: basis lost MEGM 0.3689 on 26 Nov')
+for c, exp, em in (('MEPA', (0.3362, 0.5434, 1.0423), (0.9614, 1.5538, 2.9806)), ('UNIP', (0.4498, 0.82, 0.8851), (2.0861, 3.8033, 4.1053))):
+    # mult base 3.8033 = Decimal half-up of 3.80325994; QA confirmed 2 Dec (withdrew its own 3.8032 truncation slip)
+    r = rg7[c]
+    if any(abs(r['range'][w] - e) > 0.00005 for w, e in zip(('low','base','high'), exp)): fails.append('T7 %s: range %s != %s' % (c, r['range'], exp))
+    if any(abs(r['mult'][w] - e) > 0.00005 for w, e in zip(('low','base','high'), em)): fails.append('T7 %s: mult %s != QA 4dp %s' % (c, r['mult'], em))
+# defect 2: each card's own multiple prints updated in pb AND template
+ct7 = json.load(open(ROOT + '/fairvalue/card_templates.json'))['rows']
+if 'UNIP 1.554' not in json.load(open(ROOT + '/studies_rest/studies_rest/pb/UNIP.json'))['lines_ar'][1]: fails.append('T7 UNIP: own multiple 1.554 missing in pb L1')
+if 'UNIP 1.554' not in json.dumps(ct7['UNIP'], ensure_ascii=False): fails.append('T7 UNIP: own multiple 1.554 missing in tpl')
+if 'MEPA 3.803' not in json.load(open(ROOT + '/studies_rest/studies_rest/pb/MEPA.json'))['lines_ar'][1]: fails.append('T7 MEPA: own multiple 3.803 missing in pb L1')
+if 'MEPA 3.803' not in json.dumps(ct7['MEPA'], ensure_ascii=False): fails.append('T7 MEPA: own multiple 3.803 missing in tpl')
+for c in ('MEPA', 'UNIP'):
+    l1 = json.load(open(ROOT + '/studies_rest/studies_rest/pb/%s.json' % c))['lines_ar'][1]
+    if 'MEGM 0.369 (سعر 26 نوفمبر' not in l1: fails.append('T7 %s: MEGM 26-Nov marker missing' % c)
+    if 'DTPP 4.407' not in l1: fails.append('T7 %s: DTPP 4.407 (1 Dec) missing' % c)
+    if 'سعر 1 ديسمبر 2026 إلا لو متكتب غير كده' not in l1: fails.append('T7 %s: header not at 1 Dec' % c)
+rubx7 = json.load(open(ROOT + '/studies_rest/studies_rest/pb/RUBX.json'))
+sr = json.dumps(rubx7, ensure_ascii=False)
+if '4.032 (سعر 30 نوفمبر 2026)' not in sr or '4.393 (سعر 30 نوفمبر 2026)' not in sr: fails.append('T7 RUBX: 30-Nov MEPA/DTPP markers disturbed')
+if not any(f.startswith('T7 MEPA') or f.startswith('T7 RUBX') for f in fails): print('PASS T7 MEPA/RUBX: basis 1-Dec, MEGM markers kept, DTPP 4.407, headers 1 Dec, RUBX untouched')
+
 for f in fails: print('FAIL', f)
 print('RESULT:', 'ALL PASS' if not fails else '%d FAIL' % len(fails))
 sys.exit(1 if fails else 0)
