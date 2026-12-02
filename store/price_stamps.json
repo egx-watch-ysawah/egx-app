@@ -1,0 +1,14 @@
+{
+ "schema": 1,
+ "contract": "store/price_stamps.json: press-confirmed close stamps. Source of truth for confirmed prices that have no stored bar yet; store_index.mjs derives the index row from this file on every regeneration (never a silent revert), and scripts/price_stamp_sync.py applies the same derivation to an existing index. A stamp becomes inert once the store holds the session with the same close; a store bar for the stamp date with a DIFFERENT close is a hard error, never a silent override.",
+ "rows": {
+  "ASCM": {
+   "close": 55.0,
+   "date": "2026-11-30",
+   "prev_close": 46.19,
+   "prev_date": "2026-11-29",
+   "note": "press_confirmed_close_2026-11-30",
+   "basis": "alamalmal.net 30-Nov close 55.00 to the cent, TradingView 1-Dec open 55.00 corroborating; egyptgazette 29-Nov close 46.19; reviewer ruling 2026-12-02"
+  }
+ }
+}
