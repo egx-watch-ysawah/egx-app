@@ -17,7 +17,7 @@ const a = await S.loadSlim(); const b = await S.loadSlim();
 t('V3 one fetch serves every card (second call cached)', calls === 1 && a === b && !!a, calls);
 t('V4 ABUK range and confidence come from the file', S.slimOf(a, 'ABUK')!.range!.low === 49.38 && S.slimOf(a, 'abuk')!.confidence_level === 'medium' && /^ثقة متوسطة/.test(S.slimOf(a, 'ABUK')!.confidence_ar!));
 { const u = S.slimOf(a, 'UNIP')!; const p = JSON.parse(fs.readFileSync('studies_rest/studies_rest/pb/UNIP.json', 'utf8'));
-  t('V5 UNIP in slim is the same as its pb card, and has the batch A range 0.4744 / 0.8693 / 0.9082', JSON.stringify(u.range) === JSON.stringify(p.range) && !!u.range && u.range.low === 0.4744 && u.range.base === 0.8693 && u.range.high === 0.9082 && u.confidence_ar === p.confidence_ar, [u.range, p.range]); }
+  t('V5 UNIP in slim is the same as its pb card, and has the 1-Dec range 0.4498 / 0.82 / 0.8851', JSON.stringify(u.range) === JSON.stringify(p.range) && !!u.range && u.range.low === 0.4498 && u.range.base === 0.82 && u.range.high === 0.8851 && u.confidence_ar === p.confidence_ar, [u.range, p.range]); }
 const src = (f: string) => fs.readFileSync(f, 'utf8');
 const dc = src('ui2026/DecisionCard.tsx'), rc = src('ui2026/RangeCard.tsx');
 const pbFetch = dc.slice(dc.indexOf("const ploadRaw"), dc.indexOf("const pload ="));
