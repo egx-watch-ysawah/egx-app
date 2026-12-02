@@ -154,6 +154,10 @@ def render_field(t, c, field):
 MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 def date_ar(iso):
     y, m, d = str(iso).split('-')[:3]; return '%d %s %s' % (int(d), MONTHS_AR[int(m) - 1], y)
+def price_decimals(x, d):
+    x = float(x)
+    s = repr(round(x, 4)); real = len(s.split('.')[1]) if '.' in s else 0
+    return max(2, min(real, 4))
 def render(t, c):
     v = values(c)
     def tag(m): return m.group(2) if conds_true(m.group(1), c) else ''
@@ -165,6 +169,7 @@ def render(t, c):
             r = c.get(ref) if ref in c else float(ref)
             x = abs((c['price'] / r - 1) * 100) if k == 'pct_vs' else c['price'] * r if k == 'mcap' else c['price'] / r
         else: x = v[k]
+        if k == 'price': d = price_decimals(x, d)   # owner rule 2 Dec 2026: price shows as stored: 2 decimals from 1 up, real tick decimals (2 to 4) below 1
         return format(x, (',.' if cm else '.') + str(d) + 'f')
     return re.sub(r'\s{2,}', ' ', SLOT.sub(slot, t)).strip()
 # Nine cards had a headline only inside the near-edge band, so the headline went empty everywhere else (reviewer verdict 1 Dec).
