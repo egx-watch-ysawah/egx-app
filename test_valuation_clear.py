@@ -61,6 +61,24 @@ for p in ('storestock.ts', 'storehydrate.ts', 'scripts/store_index.mjs'):
     else:
         check('%s has no valuation_clear reader (series gate untouched)' % p, 'valuation_clear' not in body)
 
+# 6. Option A render path: DATA presence behind the gate (the last failure was a gate opening onto empty content)
+cv2 = src('ui2026/ClosedValuation.tsx')
+check('ClosedValuation has the valuation_clear render branch', 'if(vc&&pb)' in cv2)
+check('vc branch fires only on flagged + valuation_clear', "rw.status==='flagged'&&rw.valuation_clear===true" in cv2)
+for c in ('HBCO', 'INEG'):
+    pb = J('studies_rest/studies_rest/pb/%s.json' % c)
+    rg = pb.get('range') or {}
+    check('%s pb exists with non-empty headline_ar' % c, isinstance(pb.get('headline_ar'), str) and bool(pb['headline_ar'].strip()))
+    check('%s pb numeric low<base<high' % c, all(isinstance(rg.get(k), (int, float)) for k in ('low', 'base', 'high')) and rg['low'] < rg['base'] < rg['high'])
+    check('%s pb price_date present' % c, bool(pb.get('price_date')))
+    check('%s pb review_status PASS' % c, str(pb.get('review_status') or '').startswith('PASS'))
+sl = J('fairvalue/ranges_slim.json')['rows']
+check('HBCO slim price_unconfirmed true (marker shows)', sl['HBCO'].get('price_unconfirmed') is True)
+check('HBCO slim direction_withheld true (direction line shows)', sl['HBCO'].get('direction_withheld') is True)
+check('INEG slim clean (no marker)', sl['INEG'].get('price_unconfirmed') is not True and sl['INEG'].get('direction_withheld') is not True)
+check('slim HBCO price_date == pb HBCO price_date (marker gate passes)', sl['HBCO'].get('price_date') == J('studies_rest/studies_rest/pb/HBCO.json').get('price_date'))
+check('slim INEG price_date == pb INEG price_date', sl['INEG'].get('price_date') == J('studies_rest/studies_rest/pb/INEG.json').get('price_date'))
+
 print('---')
 print('FAILURES: %d' % len(fails))
 sys.exit(1 if fails else 0)
