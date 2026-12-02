@@ -8,7 +8,7 @@ Bars: [date, o, h, l, c, v]; the segment is final (volume_final true) when the f
 import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from final_close_rule import is_final
-HELD = {'ARCC': 'old_close_hold', 'CIEB': 'old_close_hold', 'ISPH': 'old_close_hold', 'OBRI': 'old_close_hold', 'TAQA': 'old_close_hold', 'ASCM': 'close_unconfirmed', 'SWDY': 'close_unconfirmed', 'AMIA': 'close_unconfirmed'}
+HELD = {'ARCC': 'old_close_hold', 'CIEB': 'old_close_hold', 'ISPH': 'old_close_hold', 'OBRI': 'old_close_hold', 'TAQA': 'old_close_hold', 'ASCM': 'close_unconfirmed'}
 TV = 'TradingView'; KEEP = 420; MAXMOVE = 0.12; OVL = 0.005
 dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
 def ok(b):
