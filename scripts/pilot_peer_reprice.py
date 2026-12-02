@@ -47,6 +47,10 @@ def quart(v, p):
 
 
 def rnd(x, d): return round(x + 1e-12, d)
+def rhu(v, d):
+    """half-up rounding to d decimals as a float (QA ruling, 2 Dec: stored peer multiples, band and range are half-up)."""
+    from decimal import Decimal, ROUND_HALF_UP
+    return float(Decimal(repr(round(v, 8))).quantize(Decimal(1).scaleb(-d), rounding=ROUND_HALF_UP))
 
 
 def lit(x):
@@ -114,7 +118,7 @@ def plan(root, code, ctx):
     if base is None and isinstance(iR, dict) and isinstance(iR.get('base'), (int, float)) and iR['base'] > 0 and iR.get('method') == key:   # range was built from unrounded peer multiples: accept the inputs base when every range edge is within 0.15% of base x printed band
         if all(abs(iR['base'] * mu[mk[w]] - pb['range'][w]) <= max(0.0051, 0.0015 * pb['range'][w]) for w in ('low', 'base', 'high')): base = iR['base']
     if base is None: raise No('card range is not base x printed band')
-    pdp = max(2, max(dec(v) for v in vals)); pdp = min(pdp, 3)
+    pdp = min(max(2, max(dec(mv(p, key)) for p in app)), 4)   # QA ruling (2 Dec): peers stored at the card's own old precision (4dp for the packaging group), never reduced to the 3dp print precision; the band is computed from these stored values and the prints keep their own precision
     facs = bv['rows'].setdefault(code, {}); newfac = {}; frozen = set()
     for p in app:
         c = p['code']; d0 = p.get('date'); bars = bars_of(root, c); row = idx.get(c)
@@ -139,19 +143,22 @@ def plan(root, code, ctx):
         if c in frozen: newp.append((c, mv(p, key), p.get('date'), p.get('price'))); continue
         f = (facs.get(c) or newfac.get(c)); fv = f.get('bvps') or f.get('eps') or f.get('factor'); row = idx.get(c) or {}
         close, d = row.get('close'), row.get('date')
-        if isinstance(close, (int, float)) and d and c not in unc and d >= (p.get('date') or ''): newp.append((c, rnd(close / fv, pdp), d, close))
+        if isinstance(close, (int, float)) and d and c not in unc and d >= (p.get('date') or ''): newp.append((c, rhu(close / fv, pdp), d, close))
         else: newp.append((c, mv(p, key), p.get('date'), p.get('price')))
     ms = [x[1] for x in newp]; tri = rules(ms)[rule]
-    nb = {mk['low']: rnd(tri[0], old_dec[mk['low']]), mk['base']: rnd(tri[1], old_dec[mk['base']]), mk['high']: rnd(tri[2], old_dec[mk['high']])}
+    nb = {mk['low']: rhu(tri[0], old_dec[mk['low']]), mk['base']: rhu(tri[1], old_dec[mk['base']]), mk['high']: rhu(tri[2], old_dec[mk['high']])}
     if rule == 'minmedmax': pass
     cdp = max(dec(pb['range'][w]) for w in ('low', 'base', 'high'))   # the card prints its range with the decimals it already has
     cdp = max(cdp, 2)
-    nr = {w: rnd(base * nb[mk[w]], cdp) for w in ('low', 'base', 'high')}
+    nr = {w: rhu(base * nb[mk[w]], cdp) for w in ('low', 'base', 'high')}
     price = rR.get('price')
     if price is None: raise No('no price')
     if mark(price, pb['range']['low'], pb['range']['high']) != mark(price, nr['low'], nr['high']): raise No('SKIP marker would change (%s -> %s) with the new band' % (mark(price, pb['range']['low'], pb['range']['high']), mark(price, nr['low'], nr['high'])))
     _nd = {x[2] for x in newp}; _od = {p.get('date') for p in app if p.get('date')}
-    return dict(names={x['code']: x.get('name') for x in app}, labelled=set(), old_dates=_od, mixed=len(_nd) > 1, as_of=max(_nd), pb=pb, pbp=pbp, key=key, app=app, newp=newp, newfac=newfac, rule=rule, code=code, mk=mk, nb=nb, nr=nr, base=base, ms=ms, mu=mu, price=price, rR=rR, iR=iR, tri_old=rules(vals)[rule], tri_new=list(tri))
+    _ogd = max(_od) if _od else None; _obars = bars_of(root, code) if _ogd else {}
+    _own_old = (_obars[_ogd] / base) if (_ogd and _ogd in _obars and isinstance(base, (int, float)) and base > 0) else None   # the card's own multiple printed in the peer list (QA defect 2, 2 Dec)
+    _own_new = (price / base) if isinstance(base, (int, float)) and base > 0 else None
+    return dict(names={x['code']: x.get('name') for x in app}, labelled=set(), old_dates=_od, mixed=len(_nd) > 1, as_of=max(_nd), own_old=_own_old, own_new=_own_new, pb=pb, pbp=pbp, key=key, app=app, newp=newp, newfac=newfac, rule=rule, code=code, mk=mk, nb=nb, nr=nr, base=base, ms=ms, mu=mu, price=price, rR=rR, iR=iR, tri_old=rules(vals)[rule], tri_new=list(tri))
 
 
 def hup(v, d):
@@ -267,6 +274,10 @@ def mapper(P):
             if c in oldp and round(oldp[c][0], dv) == float(v):
                 _nvv = oldp[c][1]; _d = next((d for d in range(max(dv, 2), 4) if round(_nvv, d) == round(_nvv, 3)), 3)
                 nv = '%.*f' % (_d, _nvv); edits.append((m.start(2), m.end(2), nv)); rep.append((field, v, nv, 'peer ' + c))
+            elif c == P['code'] and P.get('own_old') is not None and P.get('own_new') is not None and round(P['own_old'], dv) == float(v):
+                # QA defect 2 (2 Dec): the card's OWN multiple printed in the peer list ("UNIP 1.507") follows its new price/base, code-adjacent only - the own value never enters the general peer map, so unmatched own-multiple mentions elsewhere stay untouched.
+                _nvv = P['own_new']; _d = next((d for d in range(max(dv, 2), 4) if round(_nvv, d) == round(_nvv, 3)), 3)
+                nv = '%.*f' % (_d, _nvv); edits.append((m.start(2), m.end(2), nv)); rep.append((field, v, nv, 'peer ' + c + ' (own)'))
         # alternative-base sentence: "... <base B> ... النطاق يبقى L لـ H" (or "L / M / H"): the limits are B x the band multiples.
         # B is the one earlier number in the sentence that reproduces every printed limit from the OLD band multiples (within the printed rounding).
         # No such B -> the sentence is left to the other rules; two different B fit -> skip the card.
@@ -381,7 +392,22 @@ def mapper(P):
                 if not _own:
                     _byn = [c_ for c_, (o_, n_) in oldp.items() if round(o_, dt) == v or round(n_, dt) == v]
                     if len(_byn) == 1 and re.search(r'\u0628\u064a\u0646\s+\d+(?:\.\d+)?\s+\u0648\s*$', pre): _own = True   # a "between X and Y" bound that is exactly one peer's multiple (MCRO)
-                if not _own: raise No('number %s equals a band value but its context is not a band context' % tok)
+                if not _own:
+                    _eqpeers = [c_ for c_, (o_, n_) in oldp.items() if round(o_, dt) == v and hit is not None and round(n_, dt) == round(hit, dt)]
+                    _nearwin = src[max(0, m.start() - 60):m.end() + 60]
+                    _codenamed = [c_ for c_ in _eqpeers if re.search(r'(?<![A-Za-z0-9])' + re.escape(str(c_)) + r'(?![A-Za-z0-9])', _nearwin)]
+                    if len(_codenamed) == 1:
+                        # UNIP case (QA ruling, 2 Dec): the new value is simultaneously the band's new base
+                        # (MEPA is the median peer of UNIP's 3-company quartile-midpoint band, so UNIP's new
+                        # band base 3.803 IS MEPA's new multiple) and MEPA's printed peer multiple. With
+                        # band-new == peer-new, a sentence naming exactly one peer of the old value by code
+                        # within 60 chars is a peer print, not a band context: resolve to the peer's new value.
+                        _pcode = _codenamed[0]; _pnewv = bandfmt(oldp[_pcode][1], dt)
+                        if _pnewv != tok:
+                            edits.append((m.start(), m.end(), _pnewv)); pspans.append((m.start(), m.end()))
+                            rep.append((field, tok, _pnewv, 'dual-meaning equal-new-values resolved to peer ' + str(_pcode) + ' (peer code printed nearby)'))
+                        continue
+                    raise No('number %s equals a band value but its context is not a band context' % tok)
                 # owned: fall through to the band edit; the dual-meaning check above already proved band-new == peer-new
             nv = ('%.1f' % hit) if 'width' in kinds else (hup(exact, max(dt, CDP) if any(k.startswith('range_') for k in kinds) and round(hit, dt) != hit else dt) if any(k.startswith('range_') for k in kinds) else bandfmt(exact, dt)); edits.append((m.start(), m.end(), nv)); rep.append((field, tok, nv, '/'.join(kinds)))
         out = src
@@ -396,8 +422,21 @@ def mapper(P):
                             _str = {x[0]: x[2] for x in P['newp'] if x[2] != P['as_of']}
                             _byp = {x[0]: x[1] for x in P['newp']}
                             for c_, d_ in _str.items():
+                                # UNIP case (QA ruling, 2 Dec): a peer already carrying its marker card-level (P['labelled']),
+                                # or whose multiple is not printed in this field at all, needs no marker here - the date being
+                                # moved belongs to a peer that moved (e.g. MEPA's print date in lines_ar[2]; MEGM's own marker
+                                # lives in lines_ar[1]). The card-level pass below still labels any peer this misses.
+                                # UNIP case (QA ruling, 2 Dec): a peer already carrying its marker card-level (P['labelled']),
+                                # or whose multiple is not printed in this field at all, needs no marker here - the date being
+                                # moved in this field belongs to a peer that moved (e.g. MEPA's print date in lines_ar[2];
+                                # MEGM's own marker lives in lines_ar[1]). The card-level pass below still labels what applies.
+                                if c_ in P['labelled']: continue
                                 out, _fd, _al = _peer_label(out, c_, d_, P['names'], _byp.get(c_))
-                                if not _fd: raise No('a peer date (%s) is written in the text and the peers now carry different dates' % a_old)
+                                if not _fd:
+                                    _mult = _byp.get(c_)
+                                    _infield = isinstance(_mult, (int, float)) and any(abs(float(_t_.group(0)) - _mult) <= 0.5 * 10 ** -(len(_t_.group(0).split('.')[1]) if '.' in _t_.group(0) else 0) + 1e-9 for _t_ in re.finditer(r'\d+(?:\.\d+)?', out))
+                                    if not _infield: continue
+                                    raise No('a peer date (%s) is written in the text and the peers now carry different dates' % a_old)
                                 P['labelled'].add(c_)
                             def _rep(mm_):
                                 return mm_.group(0) if out[max(0, mm_.start() - 5):mm_.start()] == '(سعر ' else fmt_(P['as_of'])
