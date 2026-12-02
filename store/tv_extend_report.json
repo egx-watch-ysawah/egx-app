@@ -28,6 +28,11 @@
    "2026-11-29",
    "2026-11-30"
   ],
+  "AMIA": [
+   "2026-11-29",
+   "2026-11-30",
+   "2026-12-01"
+  ],
   "AMOC": [
    "2026-11-29",
    "2026-11-30"
@@ -304,6 +309,11 @@
    "2026-11-29",
    "2026-11-30"
   ],
+  "SWDY": [
+   "2026-11-29",
+   "2026-11-30",
+   "2026-12-01"
+  ],
   "TMGH": [
    "2026-11-29",
    "2026-11-30"
@@ -329,16 +339,30 @@
    "2026-11-30"
   ]
  },
- "extended_count": 81,
+ "extended_count": 83,
  "excluded": {
-  "AMIA": "close_unconfirmed",
   "ARCC": "old_close_hold",
   "ASCM": "close_unconfirmed",
   "CIEB": "old_close_hold",
   "ISPH": "old_close_hold",
   "OBRI": "old_close_hold",
-  "SWDY": "close_unconfirmed",
   "TAQA": "old_close_hold"
  },
- "excluded_count": 8
+ "excluded_count": 6,
+ "settlements": {
+  "AMIA": {
+   "was": "close_unconfirmed",
+   "close_2026-11-30_written": 15.93,
+   "tv_prelim_close_2026-11-30": 16.02,
+   "corroboration": "investing.com 30-Nov close equals TradingView 1-Dec open",
+   "ruling": "reviewer 2026-12-02"
+  },
+  "SWDY": {
+   "was": "close_unconfirmed",
+   "close_2026-11-30_written": 117.01,
+   "tv_prelim_close_2026-11-30": 117.39,
+   "corroboration": "investing.com 30-Nov close equals TradingView 1-Dec open",
+   "ruling": "reviewer 2026-12-02"
+  }
+ }
 }
