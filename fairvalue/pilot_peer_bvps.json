@@ -2823,6 +2823,33 @@
     "source": "store close 2.17 on 2026-11-26 / printed multiple 33.7 (error up to +-0.01%)",
     "base_date": "2026-11-26"
    }
+  },
+  "UTOP": {
+   "MASR": {
+    "eps": 1.4379528985507244,
+    "source": "store close 6.35 on 2026-11-26 / printed multiple 4.416 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "OCDI": {
+    "eps": 3.1146891909726806,
+    "source": "store close 23.6 on 2026-11-26 / printed multiple 7.577 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "ZMID": {
+    "eps": 0.6891254252167234,
+    "source": "store close 6.28 on 2026-11-26 / printed multiple 9.113 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "PRDC": {
+    "eps": 0.6385180585739418,
+    "source": "store close 6.17 on 2026-11-26 / printed multiple 9.663 (error up to +-0.01%)",
+    "base_date": "2026-11-26"
+   },
+   "OBRI": {
+    "eps": 2.055389366013703,
+    "source": "store close 21.3 on 2026-11-26 / printed multiple 10.363 (error up to +-0.00%)",
+    "base_date": "2026-11-26"
+   }
   }
  }
 }
