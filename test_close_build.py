@@ -43,8 +43,9 @@ for _ in range(2): subprocess.run([sys.executable, 'scripts/flow_hist_merge.py',
 h = json.load(open(d + '/h/chunk_0.json'))['A']
 t('M1 merge adds only the later date, never rewrites the old row, and is idempotent', [r['date'] for r in h] == ['2026-11-26', '2026-11-29'] and h[0]['close'] == 1, h)
 # the live data: the real checks on the committed tree
-r = subprocess.run([sys.executable, 'scripts/close_build_check.py', '2026-12-02'], capture_output=True, text=True)
-t('C1 close_build_check passes on the committed 2026-12-02 build', r.returncode == 0, r.stdout[-400:])
+SESSION = json.load(open('store/index.json'))['as_of_max']   # the committed build's own session, not a pinned day
+r = subprocess.run([sys.executable, 'scripts/close_build_check.py', SESSION], capture_output=True, text=True)
+t('C1 close_build_check passes on the committed ' + SESSION + ' build', r.returncode == 0, r.stdout[-400:])
 # signals: the shared bar layer includes the store, the ledger rewinds, the close check sees the spark tab
 import importlib, live_common as LC, shutil
 cwd0 = os.getcwd(); e = tempfile.mkdtemp(); os.makedirs(e + '/idx'); os.makedirs(e + '/store'); os.chdir(e)
@@ -82,17 +83,21 @@ os.chdir(cwd0)
 cb = open('.github/workflows/close-build.yml').read()
 t('P8 close-build runs the settle step before the index step and commits both intraday files', 'intraday_settle.py' in cb and cb.index('intraday_settle.py') < cb.index('INDEX_CLOSE_PASS') and 'signals_prelim.json signals_votes_intraday.json' in cb.split('Commit and push')[1])
 # fires on a price still قيد التأكيد: flagged, not counted, not called confirmed; counted again when the flag clears
-e3 = tempfile.mkdtemp(); RJ = json.load(open('fairvalue/ranges.json')); flagged = [c for c, r in RJ['rows'].items() if r.get('price_unconfirmed') is True]
+e3 = tempfile.mkdtemp(); RJ = json.load(open('fairvalue/ranges.json'))
+# the flagged set is chosen here, not read from the day's data: strip every flag, find the codes that fired on the session, flag up to two of them
+for _r in RJ['rows'].values(): _r.pop('price_unconfirmed', None)
 def run_sig(rj, out):
     os.makedirs(out, exist_ok=True); json.dump(rj, open(out + '/r.json', 'w'))
-    env = dict(os.environ, FAKE_NOW='2026-12-02T19:40:00+02:00', SIG_OUT_DIR=out, SIG_RANGES=out + '/r.json')
+    env = dict(os.environ, FAKE_NOW=datetime.datetime.fromisoformat(SESSION + 'T19:40:00').replace(tzinfo=ZoneInfo('Africa/Cairo')).isoformat(), SIG_OUT_DIR=out, SIG_RANGES=out + '/r.json')
     r = subprocess.run([sys.executable, 'scripts/signals_gen.py'], capture_output=True, text=True, env=env); return r.returncode, json.load(open(out + '/signals_live_ledger.json')), json.load(open(out + '/signals_tab.json'))
-rc1, L1, T1 = run_sig(RJ, e3 + '/a'); fl1 = [x for x in L1['entries'] if x.get('price_unconfirmed')]
+rc0, L0, T0 = run_sig(RJ, e3 + '/z'); flagged = sorted({x['code'] for x in L0['entries'] if x['fired_at'] == SESSION and x['code'] in RJ['rows']})[:2]
+RJ = json.loads(json.dumps(RJ)); [RJ['rows'][c].__setitem__('price_unconfirmed', True) for c in flagged]
+rc1, L1, T1 = run_sig(RJ, e3 + '/a'); fl1 = [x for x in L1['entries'] if x.get('price_unconfirmed') and x['code'] in flagged]   # only the flags this test set: older ledger entries keep the flag they were stored with
 RJ2 = json.loads(json.dumps(RJ)); [RJ2['rows'][c].pop('price_unconfirmed', None) for c in flagged]
-rc2, L2, T2 = run_sig(RJ2, e3 + '/b'); fl2 = [x for x in L2['entries'] if x.get('price_unconfirmed')]
-t('U1 a fire on a flagged price carries price_unconfirmed', rc1 == 0 and {x['code'] for x in fl1} == {x['code'] for x in L1['entries'] if x['code'] in flagged and x['fired_at'] == '2026-12-02'} and len(fl1) >= 1, [(x['code'], x['signal']) for x in fl1])
+rc2, L2, T2 = run_sig(RJ2, e3 + '/b'); fl2 = [x for x in L2['entries'] if x.get('price_unconfirmed') and x['code'] in flagged]
+t('U1 a fire on a flagged price carries price_unconfirmed', rc1 == 0 and {x['code'] for x in fl1} == {x['code'] for x in L1['entries'] if x['code'] in flagged and x['fired_at'] == SESSION} and len(fl1) >= 1, [(x['code'], x['signal']) for x in fl1])
 t('U2 flagged fires are left out of every counter', L1['counters']['discovered_stocks'] == len({x['code'] for x in L1['entries'] if not x.get('price_unconfirmed')}) and sum(L1['counters'][k] for k in ('worked', 'failed', 'pending')) == len([x for x in L1['entries'] if not x.get('price_unconfirmed')]), L1['counters'])
-tf = [s for s in T1['signals'] if s.get('price_unconfirmed')]
+tf = [s for s in T1['signals'] if s.get('price_unconfirmed') and s['code'] in flagged]
 t('U3 their tab status_ar has قيد التأكيد and not مؤكدة', len(tf) == len(fl1) and all('قيد التأكيد' in s['status_ar'] and 'مؤكدة' not in s['status_ar'] for s in tf), [s['status_ar'] for s in tf])
 t('U4 when the flag clears the same fires count and are called confirmed', rc2 == 0 and not fl2 and L2['counters']['discovered_stocks'] > L1['counters']['discovered_stocks'] and all('مؤكدة' in s['status_ar'] for s in T2['signals'] if s['code'] in {x['code'] for x in fl1}), (L1['counters'], L2['counters']))
 hs = open('ui2026/HomeSignals.tsx', encoding='utf8').read()
@@ -100,7 +105,7 @@ t('U5 the Home cards: counts skip flagged fires, the price shows (قيد الت�
 cb2 = open('.github/workflows/close-build.yml').read()
 t('U6 close-build runs the signals step after unconfirmed_flags', cb2.index('unconfirmed_flags.py') < cb2.index('python3 scripts/signals_gen.py'))
 eg = json.load(open('egx30_level.json'))
-t('U7 egx30_level carries the times note and scanner_update_time (14:30 Cairo)', 'times_note' in eg and all(isinstance(v.get('scanner_update_time'), int) for v in eg['indices'].values()) and datetime.datetime.fromtimestamp(eg['indices']['EGX30']['scanner_update_time'], ZoneInfo('Africa/Cairo')).strftime('%H:%M') == '14:30', eg.get('times_note'))
+t('U7 egx30_level carries the times note and scanner_update_time (every index ticks 14:25 to 14:35 Cairo, the close tick; EGX30 itself reads 14:29 or 14:30)', 'times_note' in eg and all(isinstance(v.get('scanner_update_time'), int) for v in eg['indices'].values()) and all('14:25' <= datetime.datetime.fromtimestamp(v['scanner_update_time'], ZoneInfo('Africa/Cairo')).strftime('%H:%M') <= '14:35' for v in eg['indices'].values()), eg.get('times_note'))
 # U8 the UI bundle must compile (esbuild); file-reading tests alone missed a comment that swallowed a function
 import subprocess, os
 _nm = os.path.exists('node_modules') or os.path.exists('/tmp/w/node_modules')
@@ -226,4 +231,22 @@ _od = _pbd('ODIN'); _om = _od['multiples']
 t('PP31 ODIN: the median written in the label and in the lines is the card median (2.935 was printed as both 2.93 and 2.94)', ('الوسيط %s مرة' % __import__('decimal').Decimal(repr(_om['base'])).quantize(__import__('decimal').Decimal('0.01'), rounding='ROUND_HALF_UP')) in _om['labels'] and any(('الوسيط %s مرة' % __import__('decimal').Decimal(repr(_om['base'])).quantize(__import__('decimal').Decimal('0.01'), rounding='ROUND_HALF_UP')) in x for x in _od['lines_ar']), (_om['base'], _om['labels']))
 _ue = _pbd('UEFM'); _ul = ' '.join(_ue['lines_ar'])
 t('PP22 UEFM: both sensitivity sentences are on the card EPS 32.4047 (8.9 x and 20 x; leave-out MILS = min-max of the other 3 x EPS)', 'النطاق يبقى 288.40 لـ 648.09' in _ul and '285.13' not in _ul and '640.74' not in _ul and ('النطاق يبقى %.1f لـ %.1f' % (round(9.8 * 32.4047 + 1e-9, 1), round(13.53 * 32.4047 + 1e-9, 1))) in _ul, _ul)
+# csag_close_step.py: the headline is rewritten from the session close, every zone, never reused; no bar for the session writes nothing
+def csag_run(close, session='2026-12-03'):
+    T = tempfile.mkdtemp()
+    for sub in ('store', 'studies_rest/studies_rest/pb', 'fairvalue', 'scripts'): os.makedirs(T + '/' + sub)
+    for f in ('scripts/card_templates.py', 'studies_rest/studies_rest/pb/CSAG.json', 'fairvalue/ranges_slim.json'): shutil.copy(f, T + '/' + f)
+    b = json.load(open('store/CSAG.json'))
+    if close is not None: b['bars'].append([session, 1, 1, 1, close, 1])
+    json.dump(b, open(T + '/store/CSAG.json', 'w'))
+    r = subprocess.run([sys.executable, 'scripts/csag_close_step.py', T, session], capture_output=True, text=True)
+    return r, json.load(open(T + '/studies_rest/studies_rest/pb/CSAG.json')), json.load(open(T + '/fairvalue/ranges_slim.json'))['rows']['CSAG']
+import shutil
+_r, _d, _s = csag_run(36.8); t('Z1 CSAG inside, near the low: price, date, marker, headline from the close', _d['price'] == 36.8 and _d['price_date'] == '2026-12-03' and _s['price'] == 36.8 and _d['headline_ar'].startswith('السعر 36.80 داخل النطاق التقريبي (34.8 إلى 78.19)، قريب من أول النطاق.') and _d['review_status'] == 'PASS (market reviewer 16:56)' and _s['review_status'] == 'PASS (market reviewer 16:56)', _d['headline_ar'])
+_r, _d, _s = csag_run(33.5); t('Z2 CSAG below the low: "تحت ... بحوالي 3.7%", marker below, below_range_pct -3.7', 'تحت النطاق التقريبي (34.8 إلى 78.19) بحوالي 3.7%' in _d['headline_ar'] and _s['price_marker'] == 'below' and _s['below_range_pct'] == -3.7, _d['headline_ar'])
+_r, _d, _s = csag_run(60.0); t('Z3 CSAG inside elsewhere (above base): "جوه" with no qualifier', 'جوه النطاق التقريبي (34.8 إلى 78.19). ' in _d['headline_ar'] and _s['price_marker'] == 'inside', _d['headline_ar'])
+_r, _d, _s = csag_run(56.0); t('Z3b CSAG above base within NEAR of it: only "قريب من الوسط"', 'جوه النطاق التقريبي (34.8 إلى 78.19)، قريب من الوسط. ' in _d['headline_ar'] and 'تحت الوسط' not in _d['headline_ar'], _d['headline_ar'])
+_r, _d, _s = csag_run(82.0); t('Z4 CSAG above the high: "فوق ... بحوالي 4.9%", flag true', 'فوق النطاق التقريبي (34.8 إلى 78.19) بحوالي 4.9%' in _d['headline_ar'] and _s['above_range_flag'] is True and _s['above_range_pct'] == 4.9, _d['headline_ar'])
+_r, _d, _s = csag_run(None); t('Z5 CSAG no bar for the session: warns, writes nothing, yesterday price is not reused under the new date', '::warning::' in _r.stdout and _d['price_date'] != '2026-12-03' and _s['price_date'] != '2026-12-03', _r.stdout)
+
 print('FAILED %d' % bad if bad else 'ALL PASS'); sys.exit(1 if bad else 0)

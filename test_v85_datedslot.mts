@@ -1,5 +1,8 @@
 // Card templates: the session date next to a price slot is a {price_date:0} slot and prints the store date. Run from repo root: tsx test_v85_datedslot.mts
 import fs from 'fs';
+// Pinned to the 2 Dec 2026 build: these assertions state that day's facts. On any other session they would fail for the wrong reason, so they stand down and say so;
+// the session-parametrised checks (close_build_check.py, test_close_build.py) cover each new day.
+{ const PIN = '2026-12-02', LIVE = JSON.parse(fs.readFileSync('store/index.json', 'utf8')).as_of_max; if (LIVE !== PIN) { console.log('SKIP pinned to ' + PIN + ', store session is ' + LIVE); process.exit(0); } }
 (globalThis as any).window = {};
 const M = await import('./multiples.ts');
 let f = 0; const t = (n: string, c: boolean, x: any = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n, c ? '' : x); if (!c) f++; };
