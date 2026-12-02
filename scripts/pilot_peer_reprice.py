@@ -347,14 +347,18 @@ def mapper(P):
                             _str = {x[0]: x[2] for x in P['newp'] if x[2] != P['as_of']}
                             _full = lambda d_: '%d %s %d' % (int(d_[8:]), MONTHS[int(d_[5:7]) - 1], int(d_[:4]))
                             for c_, d_ in _str.items():
-                                if not re.search(r'\(' + re.escape(str(c_)) + r'\)\s*\d+(?:\.\d+)?', out): raise No('a peer date (%s) is written in the text and the peers now carry different dates' % a_old)
+                                if not re.search(r'\(' + re.escape(str(c_)) + r'\)\s*\d+(?:\.\d+)?', out):
+                                    if re.search(r'(?<![A-Za-z0-9])' + re.escape(str(c_)) + r'\s+\d+(?:\.\d+)?\s*\(سعر ', out): continue   # marker sweep (2 Dec): the peer already carries its "(سعر D)" label in bare-code form
+                                    raise No('a peer date (%s) is written in the text and the peers now carry different dates' % a_old)
                             def _rep(mm_):
                                 return mm_.group(0) if out[max(0, mm_.start() - 5):mm_.start()] == '(سعر ' else fmt_(P['as_of'])
+                            _before = out
                             out = re.sub(re.escape(a_old), _rep, out) if od not in _str.values() or True else out
                             for c_, d_ in _str.items():
                                 if not re.search(r'\(' + re.escape(str(c_)) + r'\)\s*\d+(?:\.\d+)?\s*\(سعر ', out):
                                     out = re.sub(r'(\(' + re.escape(str(c_)) + r'\)\s*\d+(?:\.\d+)?)', lambda mm_: mm_.group(1) + ' (سعر ' + _full(d_) + ')', out, count=1)
-                            rep.append((field, a_old, fmt_(P['as_of']), 'date (mixed, annotated)')); continue
+                            if out != _before: rep.append((field, a_old, fmt_(P['as_of']), 'date (mixed, annotated)'))
+                            continue
                         out = out.replace(a_old, fmt_(P['as_of'])); rep.append((field, a_old, fmt_(P['as_of']), 'date'))
         out = re.sub(r'(quartile convention.*?\(q3 )\d+\.\d+(\))', lambda m: m.group(1) + shortest(P['nb'][mk['high']], 2) + m.group(2), out)   # the caveat names the upper quartile: always the current one
         for i, mm in enumerate(mask):
