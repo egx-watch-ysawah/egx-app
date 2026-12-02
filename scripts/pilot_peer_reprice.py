@@ -693,8 +693,9 @@ def run(root, dry=False, survey=False):
                     p['date'] = byc[p['code']][2]
                     if isinstance(p.get('price'), (int, float)) and byc[p['code']][3] is not None: p['price'] = byc[p['code']][3]
                     if isinstance(p.get('value'), (int, float)): p['value'] = byc[p['code']][1]
+            own_moved = pb.get('price_date') == as_of   # date guard (2 Dec): the sources date follows the card's OWN price session - a pinned-price card whose peers moved keeps its older date+label
             for sc in pb.get('sources') or []:
-                if sc.get('date') in oldp_dates | {old_asof} and sc.get('date') != as_of:
+                if own_moved and sc.get('date') in oldp_dates | {old_asof} and sc.get('date') != as_of:
                     od = sc['date']; ar_old = '%d %s %d' % (int(od[8:]), MONTHS[int(od[5:7]) - 1], int(od[:4])); ar_new = '%d %s %d' % (int(as_of[8:]), MONTHS[int(as_of[5:7]) - 1], int(as_of[:4]))
                     if 'ومضاعفات' in (sc.get('label') or '') or ar_old in (sc.get('label') or ''):
                         sc['label'] = (sc.get('label') or '').replace(ar_old, ar_new); sc['date'] = as_of
