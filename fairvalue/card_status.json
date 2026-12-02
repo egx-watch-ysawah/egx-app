@@ -4,10 +4,10 @@
  "contract": "One row per store-flagged code, dimensions kept apart. price_check: independent_match = a second PROVIDER publishes the same session close to the cent, same_provider_match = the store fetch and the scanner agree but both are TradingView (one chain, not corroboration), single = one provider only, retracted = a withdrawn claim. bar_wrong is separate: a known-wrong bar inside the active window blocks the chart and the indicators whether or not the close is settled. card_release: may the decision card be shown. chart_release: may the chart and indicators be shown; a known-bad bar blocks it. valuation_hold: may a valuation be shown, separate from the price. status release = card released and valuation clear. second_source records the nearest published close from another source with its own session, never a same-session match it is not.",
  "label_ar": "غير مؤكد بقوائم الشركة",
  "counts": {
-  "flagged": 17,
-  "release": 3,
-  "withhold": 17,
-  "card_pending": 17,
+  "flagged": 16,
+  "release": 4,
+  "withhold": 16,
+  "card_pending": 16,
   "chart_blocked": 8,
   "valuation_hold": 5
  },
@@ -546,14 +546,14 @@
    "settles": "the EGX session record for 22 Sep 2025"
   },
   "DGTZ": {
-   "status": "withhold",
+   "status": "release",
    "reason": "a 5x single session in 2024, outside the window, so no current number depends on it; the cause is unresolved",
-   "close": 2.09,
-   "close_date": "2026-11-30",
-   "price_check": "same_provider_match",
-   "price_reason": "the store close matches the peer_compare scan of the same session, but both are one provider chain (TradingView store fetch and TradingView scanner), so this is not independent corroboration",
-   "close_check": "same_provider_scan",
-   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "close": 2.0,
+   "close_date": "2026-12-01",
+   "price_check": "independent_match",
+   "price_reason": "stockanalysis.com (second provider) publishes the 30 Nov 2026 close 2.09, matching the store to the cent, and the 1 Dec 2026 close 2.00 (same open/high/low/volume as the TradingView bar); TradingView's preliminary 1 Dec close 2.05 is contradicted by that print and by TradingView's own 2 Dec open 2.00, so the independent 2.00 is adopted under the owner-approved override rule (2 Dec 07:35) and the store close is rebased from 2.05 to 2.00",
+   "close_check": "two_provider",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis.com is the confirming second provider",
    "bar_wrong": false,
    "bar_wrong_reason": null,
    "chart_evidence": {
@@ -563,8 +563,16 @@
     "in_window_jumps": []
    },
    "price_evidence": null,
-   "second_source": null,
-   "card_release": "pending",
+   "second_source": {
+    "source": "stockanalysis.com/quote/egx/DGTZ/history/",
+    "value": 2.0,
+    "session": "2026-12-01",
+    "store_close_same_session": 2.0,
+    "delta": 0.0,
+    "matches_to_the_cent": true,
+    "covers_latest_session": true
+   },
+   "card_release": "released",
    "chart_release": "released",
    "valuation_hold": "hold",
    "valuation_reason": "no computed range: no base",
@@ -580,7 +588,7 @@
    "sources": [
     "store/DGTZ.json jumps_detail"
    ],
-   "settles": "a second source for the 30 Nov 2026 close"
+   "settles": null
   },
   "DTPP": {
    "status": "withhold",
