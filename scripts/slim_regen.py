@@ -9,6 +9,7 @@ for code, s in S['rows'].items():
     d = json.load(open(f'{root}/studies_rest/studies_rest/pb/{code}.json', encoding='utf-8')); before = json.dumps(s, ensure_ascii=False, sort_keys=True)
     for k in ('price_provisional', 'direction_withheld', 'price_unconfirmed'):
         if k in R[code]: s[k] = R[code][k]
+        elif k in ('price_unconfirmed', 'direction_withheld'): s.pop(k, None)   # a flag that lapsed on the ranges.json row must lapse in slim too (2 Dec 2026: KABO, SCTS stayed True)
     for k in list(s):
         if k in ('price_provisional', 'direction_withheld', 'price_unconfirmed'): continue
         elif k in d and (k != 'as_of' or (d.get('status') in ('no_range', 'recorded_point') and d.get('as_of') == d.get('price_date'))): s[k] = d[k]
