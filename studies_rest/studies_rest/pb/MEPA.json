@@ -3,26 +3,26 @@
   "name_ar": "العبوات الطبية",
   "status": "range",
   "price": 1.33,
-  "basis": "P/B n=3 quartile midpoints (MEGM 0.3689 on 26 Nov, UNIP, DTPP on 30 Nov) x BVPS 0.3497; EPPK excluded: suspended",
+  "basis": "P/B n=3 quartile midpoints (MEGM 0.3689 on 26 Nov, UNIP, DTPP on 1 Dec) x BVPS 0.3497; EPPK excluded: suspended",
   "review_status": "PILOT, not reviewed, not published",
   "range": {
-    "low": 0.3281,
-    "base": 0.5271,
-    "high": 1.0317
+    "low": 0.3362,
+    "base": 0.5434,
+    "high": 1.0423
   },
-  "width_pct": 214.4,
+  "width_pct": 210.0,
   "width_definition": "high/low - 1",
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 28.9,
+  "above_range_pct": 27.6,
   "below_range_pct": null,
   "no_range_reason_ar": null,
   "reference_only": null,
-  "headline_ar": "السعر 1.33 فوق الطرف الأعلى للنطاق (0.3281 لـ 1.0317) بحوالي 28.9%.",
-  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.938 لـ 2.950 (ربع أول وربع تالت لـ 3 شركات تغليف بنقط المنتصف) على القيمة الدفترية للسهم 0.3497.",
+  "headline_ar": "السعر 1.33 فوق الطرف الأعلى للنطاق (0.3362 لـ 1.0423) بحوالي 27.6%.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.961 لـ 2.981 (ربع أول وربع تالت لـ 3 شركات تغليف بنقط المنتصف) على القيمة الدفترية للسهم 0.3497.",
   "lines_ar": [
     "القيمة الدفترية للسهم 0.3497 = حقوق الملكية 229.0 مليون على 655 مليون سهم، من قوائم 30 سبتمبر 2026.",
-    "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 30 نوفمبر 2026 إلا لو متكتب غير كده): DTPP 4.393، MEPA 4.032، UNIP 1.507، MEGM 0.369 (سعر 26 نوفمبر، مفيش تداول من وقتها). EPPK 0.98 مستبعدة: موقوفة من 10 سبتمبر، آخر تداول 9 سبتمبر.",
+    "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 1 ديسمبر 2026 إلا لو متكتب غير كده): DTPP 4.407، MEPA 3.803، UNIP 1.554، MEGM 0.369 (سعر 26 نوفمبر، مفيش تداول من وقتها). EPPK 0.98 مستبعدة: موقوفة من 10 سبتمبر، آخر تداول 9 سبتمبر.",
     "السعر 1.33 (1 ديسمبر 2026) يعني 3.80 على القيمة الدفترية، والسهم ما تداولش تحت 3.46 على القيمة الدفترية الحالية في آخر 250 جلسة (أقل إقفال 1.21).",
     "سعر MEPA اللي فوق هو طبعة TradingView ليوم 1 ديسمبر 2026."
   ],
@@ -35,9 +35,9 @@
       "date": "2026-11-16"
     },
     {
-      "label": "أسعار ومضاعفات الشركات المقارنة (مسح TradingView، 28 نوفمبر 2026، شمعة 26 نوفمبر)",
+      "label": "أسعار ومضاعفات (TradingView scan، 1 ديسمبر 2026)",
       "url": "https://scanner.tradingview.com/egypt/scan",
-      "date": "2026-11-26"
+      "date": "2026-12-01"
     }
   ],
   "open_caveats": [
@@ -45,7 +45,7 @@
     "pilot, unreviewed Arabic"
   ],
   "tier": 2,
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-01",
   "price_date": "2026-12-01",
   "eps": {
     "main": 0.0158,
@@ -55,9 +55,9 @@
     "attributable_status": "قوائم الشركة"
   },
   "multiples": {
-    "low": 0.9382,
-    "base": 1.5074,
-    "high": 2.9503,
+    "low": 0.9614,
+    "base": 1.5538,
+    "high": 2.9806,
     "labels": "ربع أول ووسيط وربع تالت لـ 3 شركات تغليف (نقط المنتصف)"
   },
   "peers": [
@@ -71,20 +71,20 @@
     },
     {
       "code": "UNIP",
-      "pb": 1.5074,
-      "price": 0.325,
+      "pb": 1.5538,
+      "price": 0.335,
       "bvps": 0.2156,
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "source": "سعر TradingView scan وقيمة دفترية من دراسة UNIP",
       "status": "trading",
       "applied": true
     },
     {
       "code": "DTPP",
-      "pb": 4.3932,
-      "price": 59.22,
+      "pb": 4.4073,
+      "price": 59.41,
       "bvps": 13.48,
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "source": "سعر TradingView scan وقيمة دفترية من دراسة DTPP",
       "status": "trading",
       "applied": true
@@ -100,9 +100,9 @@
   ],
   "peer_stats": {
     "n": 3,
-    "q1": 0.9382,
-    "median": 1.5074,
-    "q3": 2.9503,
+    "q1": 0.9614,
+    "median": 1.5538,
+    "q3": 2.9806,
     "quartile_method": "n=3: q1 and q3 are midpoints of adjacent values"
   },
   "peers_excluded": [
