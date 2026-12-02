@@ -1,52 +1,60 @@
 {
-  "code": "RAKT",
-  "as_of": "2026-12-01",
-  "price_date": "2026-12-01",
-  "status": "recorded_point",
-  "tier": 3,
-  "review_status": "PASS (market reviewer 03:17)",
-  "name_ar": "العامة لصناعة الورق - راكتا",
+ "code": "RAKT",
+ "name_ar": "العامة لصناعة الورق - راكتا",
+ "tier": 3,
+ "status": "recorded_point",
+ "as_of": "2026-12-01",
+ "price": 22.47,
+ "price_date": "2026-12-01",
+ "statement_date": "2026-06-30",
+ "basis": "recorded point only: company under liquidation since 21 Feb 2024, so no going-concern earnings or book basis; value depends on auction proceeds versus holding-company debt",
+ "review_status": "reviewed-by-market-reviewer",
+ "range": {
+  "low": null,
+  "base": null,
+  "high": null
+ },
+ "width_pct": null,
+ "width_definition": "high/low - 1",
+ "price_marker": "no_band",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "below_range_pct": null,
+ "recorded_point": {
   "price": 22.47,
-  "currency": "EGP",
-  "basis": "نقطة مسجلة بس: الشركة تحت التصفية من 21 مارس 2024. آخر إفصاح هو تقرير المصفي عن النصف الأول 2026 ولا يحتوي ميزانية ولا عدد أسهم، فمفيش مضاعفات ولا نطاق تقديري.",
-  "range": null,
-  "width_pct": null,
-  "width_definition": "high/low - 1",
-  "price_marker": null,
-  "above_range_flag": false,
-  "above_range_pct": null,
-  "below_range_pct": null,
-  "headline_ar": "راكتا تحت التصفية من 21 مارس 2024 وخسرانة؛ الكارت نقطة مسجلة من غير نطاق تقديري.",
-  "method_ar": "الطريقة: نقطة مسجلة من غير مضاعفات: الشركة تحت التصفية من 21 مارس 2024 وخسرانة، فمفيش أساس ربحية ولا قيمة دفترية (حقوق الملكية وعدد الأسهم مش موجودين في إفصاح المصفي).",
-  "lines_ar": [
-    "إيرادات التصفية في النصف الأول 2026: 23.7 مليون (منها بيع أصول 13.6 مليون)، ومصروفات 79.1 مليون (منها فوائد 68.1 مليون)، وصافي خسارة 55.4 مليون (تقرير المصفي).",
-    "خسارة سنة 2025 كاملة: 185.9 مليون، والفوائد المتراكمة منذ بداية التصفية حوالي 370.5 مليون.",
-    "الأرض 186 فدان، فاضل منها حوالي 102.9 فدان.",
-    "إفصاح المصفي مفيهوش ميزانية ولا عدد أسهم: حقوق الملكية وعدد الأسهم ناقصين."
-  ],
-  "confidence_ar": "ثقة ضعيفة جدا: شركة تحت التصفية، والأرقام من تقرير المصفي من غير ميزانية.",
-  "confidence_level": "very_weak_to_weak",
-  "sources": [
-    {
-      "label": "تقرير المصفي عن النصف الأول 2026 (إفصاح 17 سبتمبر 2026)",
-      "url": "https://foudalens.com/disclosures/RAKT.CA/financial_statement/2026-09-17_294839_1.pdf",
-      "date": "2026-09-17"
-    },
-    {
-      "label": "السعر (مسح TradingView المجاني)",
-      "url": "https://scanner.tradingview.com/egypt/scan",
-      "date": "2026-11-26"
-    }
-  ],
-  "open_caveats": [
-    "حقوق الملكية غير معروفة (ناقصة من إفصاح المصفي)",
-    "عدد الأسهم غير معروف (ناقص من إفصاح المصفي)",
-    "السعر المعروض لسهم شركة تحت التصفية"
-  ],
-  "peer_stats": {
-    "quartile_method": "interpolated",
-    "basis": "none: liquidation recorded point"
+  "date": "2026-12-01",
+  "note_ar": "السعر 22.47 في 1 ديسمبر 2026، من غير نطاق."
+ },
+ "headline_ar": "الشركة تحت التصفية منذ 21 فبراير 2024: مفيش أرباح ولا قيمة دفترية ذات معنى، والقيمة هتتحدد من حصيلة المزادات مقابل ديون القابضة. السعر المسجل 22.47 في 1 ديسمبر 2026.",
+ "method_ar": "نقطة مسجلة بس من غير نطاق: شركة تحت التصفية بلا نشاط تشغيلي، فمفيش مضاعف أرباح ولا دفترية يتبنى.",
+ "lines_ar": [
+  "تقرير المصفي عن النصف الأول 2026 (اترفق في إفصاح 17 سبتمبر 2026): خسارة تصفية 55.4 مليون جنيه في 6 شهور مقابل 86.8 مليون في نفس الفترة 2025، يعني انخفاض 31.4 مليون.",
+  "الخسارة سببها الأساسي فوائد قروض الشركة القابضة: 68.1 مليون في النصف ده، وإجمالي عبء الفوائد من بداية التصفية حوالي 270.5 مليون جنيه.",
+  "قبل البنود التمويلية الشركة حققت 11.5 مليون ربح من إيرادات بيع أصول ومخلفات، واتعمل مزادين (أبريل ويوليو 2026) ومزادات تانية جاية لخطوط الإنتاج والمعدات.",
+  "الأصل الرئيسي أرض المصنع 186 فدان (ومساحة فعلية حوالي 103 فدان) اتعملها تثمين استشاري بـ 3 مكاتب معتمدة من البنك المركزي.",
+  "السعر 22.47 (1 ديسمبر 2026) على قيمة سوقية حوالي 674 مليون جنيه (حوالي 30 مليون سهم)، مش على تشغيل.",
+  "عشان يتبنى نطاق قيمة تصفية محتاج 3 حاجات: قائمة المركز المالي في 30 يونيو 2026 اللي اعتمدتها الجمعية (مش منشورة مع التقرير)، ونتيجة تثمين الأرض من المكاتب الثلاثة، ورصيد ديون الشركة القابضة المستحقة.",
+  "تنبيه مهم: عبء الفوائد المتراكم من بداية التصفية حوالي 270.5 مليون جنيه وبيكبر كل فترة؛ لو حصيلة بيع الأصول مجابتش الديون، القيمة المتبقية للمساهمين ممكن تكون صفر، فالقيمة السوقية 674 مليون مش مضمونة بأصول صافية معلنة."
+ ],
+ "confidence_ar": "ثقة ضعيفة جدا: شركة تحت التصفية منذ فبراير 2024 بلا نشاط تشغيلي، ومفيش قائمة مركز مالي منشورة مع تقرير المصفي، فمفيش مضاعف يتبنى؛ السعر نقطة مسجلة على قصة التصفية.",
+ "confidence_level": "very_weak",
+ "sources": [
+  {
+   "label": "تقرير المصفي عن النصف الأول 2026 (إفصاح البورصة)",
+   "url": "https://foudalens.com/disclosures/RAKT.CA/financial_statement/2026-09-17_294839_1.pdf",
+   "date": "2026-09-17"
   },
-  "under_liquidation": true,
-  "liquidation_since": "2024-03-21"
+  {
+   "label": "سعر الإقفال 1 ديسمبر 2026 (store/index.json من الشجرة الحية عن طريق release)",
+   "date": "2026-12-01"
+  }
+ ],
+ "open_caveats": [
+  "company in liquidation since 21 Feb 2024; no going-concern basis",
+  "liquidator's H1-2026 report read: loss 55.4m (vs 86.8m), interest on holding-company loans 68.1m in H1, about 270.5m since liquidation start",
+  "no balance sheet published with the report; land valuation (3 CBE-approved valuers) and further auction results pending",
+  "price from one delayed source dated 26 Nov 2026",
+  "residual value to shareholders could be zero: about 270.5m accumulated interest since liquidation start (and growing) vs 674m market cap, with no published liquidator balance sheet",
+  "price is the 1 Dec 2026 close from the live store/index.json, relayed by release"
+ ]
 }
