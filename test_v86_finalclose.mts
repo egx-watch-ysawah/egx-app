@@ -1,4 +1,7 @@
 import fs from 'fs';
+// Pinned to the 2 Dec 2026 build: these assertions state that day's facts. On any other session they would fail for the wrong reason, so they stand down and say so;
+// the session-parametrised checks (close_build_check.py, test_close_build.py) cover each new day.
+{ const PIN = '2026-12-02', LIVE = JSON.parse(fs.readFileSync('store/index.json', 'utf8')).as_of_max; if (LIVE !== PIN) { console.log('SKIP pinned to ' + PIN + ', store session is ' + LIVE); process.exit(0); } }
 let bad = 0; const t = (n: string, ok: boolean, x?: any) => { console.log((ok ? 'PASS ' : 'FAIL ') + n, ok ? '' : JSON.stringify(x)); if (!ok) bad++; };
 const J = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const S = J('fairvalue/ranges_slim.json').rows, R = J('fairvalue/ranges.json'), flow = J('flow_signal.json').stocks, idx = J('store/index.json').rows;

@@ -1,5 +1,8 @@
 // Closed-valuation card: the card's own price date must equal the slim price_date before the provisional label replaces its date, and every served card is on the store close. Run from repo root: tsx test_v84_closedmatch.mts
 import fs from 'fs';
+// Pinned to the 2 Dec 2026 build: these assertions state that day's facts. On any other session they would fail for the wrong reason, so they stand down and say so;
+// the session-parametrised checks (close_build_check.py, test_close_build.py) cover each new day.
+{ const PIN = '2026-12-02', LIVE = JSON.parse(fs.readFileSync('store/index.json', 'utf8')).as_of_max; if (LIVE !== PIN) { console.log('SKIP pinned to ' + PIN + ', store session is ' + LIVE); process.exit(0); } }
 let f = 0; const t = (n: string, c: boolean, x: any = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n, c ? '' : x); if (!c) f++; };
 const src = fs.readFileSync('ui2026/ClosedValuation.tsx', 'utf8');
 const M = JSON.parse(fs.readFileSync('fairvalue/market_multiple_cards.json', 'utf8')).rows; const S = JSON.parse(fs.readFileSync('fairvalue/ranges_slim.json', 'utf8')).rows; const I = JSON.parse(fs.readFileSync('store/index.json', 'utf8')).rows;

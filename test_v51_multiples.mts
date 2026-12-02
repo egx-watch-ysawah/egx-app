@@ -1,5 +1,8 @@
 // Draw-time multiples: store close / base from ui_inputs. Real UTOP page, real store index and real ui_inputs. Run from the repo root: tsx test_v51_multiples.mts
 import fs from 'fs';
+// Pinned to the 2 Dec 2026 build: these assertions state that day's facts. On any other session they would fail for the wrong reason, so they stand down and say so;
+// the session-parametrised checks (close_build_check.py, test_close_build.py) cover each new day.
+{ const PIN = '2026-12-02', LIVE = JSON.parse(fs.readFileSync('store/index.json', 'utf8')).as_of_max; if (LIVE !== PIN) { console.log('SKIP pinned to ' + PIN + ', store session is ' + LIVE); process.exit(0); } }
 (globalThis as any).window = {}; (globalThis as any).fetch = async (u: string) => { const p = String(u).split('?')[0]; return fs.existsSync(p) ? { ok: true, json: async () => JSON.parse(fs.readFileSync(p, 'utf8')) } : { ok: false }; };
 const M = await import('./multiples.ts');
 let bad = 0; const t = (n: string, c: boolean, x: any = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n, c ? '' : x); if (!c) bad++; };
