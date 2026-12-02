@@ -13061,52 +13061,52 @@
   },
   "UTOP": {
    "code": "UTOP",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-01",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
-    "low": 29.23,
-    "base": 35.15,
-    "high": 37.27
+    "low": 31.58,
+    "base": 37.84,
+    "high": 39.97
    },
-   "stored_width_pct": 27.5,
+   "stored_width_pct": 26.6,
    "method": "pe",
    "base": 3.857391555555555,
    "base_date": "2026-11-26",
    "base_source": "derived:8,679,131 x 4/3 / 3,000,000 = 3.857392",
    "base_snippet": "foudalens.com/disclosures/UTOP.CA/financial_statement/2026-11-15_297714_1.pdf (9M 2026 limited-review statements): 9M net profit 8,679,131 and weighted-average shares 3,000,000 (note 20), read by QA from page pixels",
    "mult": {
-    "low": 7.577,
-    "base": 9.113,
-    "high": 9.663
+    "low": 8.187,
+    "base": 9.81,
+    "high": 10.363
    },
-   "mult_source": "الربع الأول 7.58 والوسيط 9.11 والربع الأعلى 9.66 مرة من 5 شركات تطوير عقاري",
-   "mult_date": "2026-11-26",
+   "mult_source": "الربع الأول 8.19 والوسيط 9.81 والربع الأعلى 10.36 مرة من 5 شركات تطوير عقاري",
+   "mult_date": "2026-12-01",
    "peers": [
     {
      "code": "MASR",
-     "multiple": 4.416,
-     "date": "2026-11-26",
+     "multiple": 4.659,
+     "date": "2026-12-01",
      "source": "مكرر ربحية من مسح 26 نوفمبر 2026 (الـ feed، مش مؤكد بقوائم الشركة)"
     },
     {
      "code": "OCDI",
-     "multiple": 7.577,
-     "date": "2026-11-26",
+     "multiple": 8.187,
+     "date": "2026-12-01",
      "source": "مكرر ربحية من مسح 26 نوفمبر 2026 (الـ feed، مش مؤكد بقوائم الشركة)"
     },
     {
      "code": "ZMID",
-     "multiple": 9.113,
-     "date": "2026-11-26",
+     "multiple": 9.81,
+     "date": "2026-12-01",
      "source": "مكرر ربحية من مسح 26 نوفمبر 2026 (الـ feed، مش مؤكد بقوائم الشركة)"
     },
     {
      "code": "PRDC",
-     "multiple": 9.663,
-     "date": "2026-11-26",
+     "multiple": 10.634,
+     "date": "2026-12-01",
      "source": "مكرر ربحية من مسح 26 نوفمبر 2026 (الـ feed، مش مؤكد بقوائم الشركة)"
     },
     {
