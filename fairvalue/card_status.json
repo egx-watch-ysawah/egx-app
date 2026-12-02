@@ -4,10 +4,10 @@
  "contract": "One row per store-flagged code, dimensions kept apart. price_check: independent_match = a second PROVIDER publishes the same session close to the cent, same_provider_match = the store fetch and the scanner agree but both are TradingView (one chain, not corroboration), single = one provider only, retracted = a withdrawn claim. bar_wrong is separate: a known-wrong bar inside the active window blocks the chart and the indicators whether or not the close is settled. card_release: may the decision card be shown. chart_release: may the chart and indicators be shown; a known-bad bar blocks it. valuation_hold: may a valuation be shown, separate from the price. status release = card released and valuation clear. second_source records the nearest published close from another source with its own session, never a same-session match it is not.",
  "label_ar": "غير مؤكد بقوائم الشركة",
  "counts": {
-  "flagged": 20,
-  "release": 0,
-  "withhold": 20,
-  "card_pending": 20,
+  "flagged": 18,
+  "release": 2,
+  "withhold": 18,
+  "card_pending": 18,
   "chart_blocked": 8,
   "valuation_hold": 5
  },
@@ -861,14 +861,14 @@
    "settles": "a second source for the 30 Nov 2026 close"
   },
   "HBCO": {
-   "status": "withhold",
+   "status": "release",
    "reason": "a market-wide slump day (EGX lost 47bn EGP) plus an FRA statement the next morning postponing the company capital increase; the 0.8 bonus of 15 Jul 2026 is already in the 72m share count",
    "close": 10.92,
    "close_date": "2026-11-30",
-   "price_check": "single",
-   "price_reason": "only the store fetch covers the latest session; the independent attempt returned no data (stockanalysis.com/quote/egx/HBCO/ (page returned no data))",
-   "close_check": "one_provider",
-   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "price_check": "independent_match",
+   "price_reason": "investing.com (second provider) publishes the 30 Nov 2026 close 10.92, matching the store to the cent; the same page shows the 1 Dec 2026 close 9.83 (-9.98%), also matching the store",
+   "close_check": "two_provider",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; investing.com is the confirming second provider (stockanalysis.com does not cover the code)",
    "bar_wrong": false,
    "bar_wrong_reason": null,
    "chart_evidence": {
@@ -882,8 +882,16 @@
     ]
    },
    "price_evidence": null,
-   "second_source": null,
-   "card_release": "pending",
+   "second_source": {
+    "source": "investing.com/equities/heibco-for-commercial-investments-historical-data",
+    "value": 10.92,
+    "session": "2026-11-30",
+    "store_close_same_session": 10.92,
+    "delta": 0.0,
+    "matches_to_the_cent": true,
+    "covers_latest_session": false
+   },
+   "card_release": "released",
    "chart_release": "blocked",
    "valuation_hold": "clear",
    "valuation_reason": null,
@@ -904,17 +912,17 @@
     "foudalens.com/ar/news/294964",
     "egyptke.com/271651"
    ],
-   "settles": "a second source for the 30 Nov 2026 close"
+   "settles": null
   },
   "INEG": {
-   "status": "withhold",
+   "status": "release",
    "reason": "9M 2026 results were published 15 Nov 2026 and a board-minutes correction went out 16 Nov; the move and the rebound are real",
    "close": 0.363,
    "close_date": "2026-11-30",
-   "price_check": "single",
-   "price_reason": "only the store fetch covers the latest session; the independent attempt returned no data (stockanalysis.com/quote/egx/INEG/ (page returned no data))",
-   "close_check": "one_provider",
-   "provider_chain": "TradingView (store fetch and scanner) is one chain; stockanalysis is a second provider",
+   "price_check": "independent_match",
+   "price_reason": "investing.com (second provider) publishes the 30 Nov 2026 close 0.363, matching the store to the cent",
+   "close_check": "two_provider",
+   "provider_chain": "TradingView (store fetch and scanner) is one chain; investing.com is the confirming second provider (stockanalysis.com does not cover the code)",
    "bar_wrong": true,
    "bar_wrong_reason": "the 2025-11-16 session prints 0.2253 between 0.3832 and 0.3480 and reverses on the next open, inside the active window, with no dated session record for the bar itself",
    "chart_evidence": {
@@ -938,8 +946,16 @@
     ]
    },
    "price_evidence": null,
-   "second_source": null,
-   "card_release": "pending",
+   "second_source": {
+    "source": "investing.com/equities/integrated-engineering-historical-data",
+    "value": 0.363,
+    "session": "2026-11-30",
+    "store_close_same_session": 0.363,
+    "delta": 0.0,
+    "matches_to_the_cent": true,
+    "covers_latest_session": false
+   },
+   "card_release": "released",
    "chart_release": "blocked",
    "valuation_hold": "clear",
    "valuation_reason": null,
@@ -959,7 +975,7 @@
     "foudalens.com/ar/news/347395",
     "numbstr.com disclosure 16 Nov 2026"
    ],
-   "settles": "a second source for the 30 Nov 2026 close"
+   "settles": null
   },
   "KWIN": {
    "status": "withhold",
