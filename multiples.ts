@@ -242,10 +242,10 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
   return { card, status: 'ok', hold: false, hidden };
 }
 export async function applyTemplatePb(code: string, d: any): Promise<any> {
- if(guarded(code)&&code!=='UTOP'){const si=await loadStoreIndex().catch(()=>null);const f=si&&si.rows&&si.rows[code]&&si.rows[code].status==='flagged';return {...safeLegacy({...d,code}),...(f?{hold_flagged:true}:{})};}
+ if(guarded(code)&&code!=='UTOP'){const si=await loadStoreIndex().catch(()=>null);const rw0=si&&si.rows&&si.rows[code];const f=rw0&&rw0.status==='flagged'&&rw0.valuation_clear!==true;return {...safeLegacy({...d,code}),...(f?{hold_flagged:true}:{})};}
   try {
     if (!d || typeof d !== 'object') return d;
-    const si0 = await loadStoreIndex(); const sr0 = si0 && si0.rows && si0.rows[code]; if (sr0 && sr0.status === 'flagged') return flaggedCard(d, sr0);
+    const si0 = await loadStoreIndex(); const sr0 = si0 && si0.rows && si0.rows[code]; if (sr0 && sr0.status === 'flagged' && sr0.valuation_clear !== true) return flaggedCard(d, sr0);
     // v69: templates apply to every code that has a templated row, not only the pilot. A code without one,
     // or a build where the template file is missing, keeps today's card (fillTemplatePb returns status 'none').
     if ((window as any).__egxMultOff) return d;
