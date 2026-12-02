@@ -1,124 +1,125 @@
 {
-  "code": "MOED",
-  "name_ar": "المصرية لنظم التعليم الحديثة",
-  "status": "range",
-  "price": 0.513,
-  "basis": "peer P/E (3 peers), TTM EPS 0.0073 on 1,005m shares (pre-swap)",
-  "review_status": "DRAFT v2 after reviewer challenge",
-  "range": {
-    "low": 0.141,
-    "base": 0.153,
-    "high": 0.166
+ "code": "MOED",
+ "name_ar": "المصرية لنظم التعليم الحديثة",
+ "status": "range",
+ "price": 0.513,
+ "basis": "peer P/E (3 peers), TTM EPS 0.0073 on 1,005m shares (pre-swap)",
+ "review_status": "DRAFT v2 after reviewer challenge",
+ "range": {
+  "low": 0.112,
+  "base": 0.141,
+  "high": 0.166
+ },
+ "width_pct": 48.2,
+ "width_definition": "high/low - 1",
+ "price_marker": "above",
+ "above_range_flag": true,
+ "above_range_pct": 209.0,
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "eps": {
+  "main": 0.0073,
+  "basis": "TTM = FY2025/26 (3.490m) minus Q1 FY25/26 (1.592m) plus Q1 FY26/27 (5.411m), over 1,005,000,000 shares; P/E 63.3; الطباعة الصحفية 0.031 مش متسقة مع عدد الأسهم، ومحسوبة 0.0073",
+  "shares": 1005000000,
+  "shares_status": "capital 100.5m EGP, par 0.10, per FY board report 17 Sep 2026; pending swap increase to 1.559bn capital (14.587bn new shares for 90% of Arafa D&I), booked as payments under increase at 30 Sep 2026, registration unconfirmed as of 28 Nov 2026",
+  "attributable_status": "standalone figures (subsidiary carried as investment); consolidated would differ"
+ },
+ "multiples": {
+  "low": 15.405,
+  "base": 19.33,
+  "high": 22.79,
+  "labels": "Q1 (15.405) / median (19.33) / Q3 (22.79) of 3 peers, percentile position p x (n-1); n=3 thin-peer exception (below the usual 4-6): full Q1-Q3 spread used because weak data gets a wide range; no discount on either end"
+ },
+ "peers": [
+  {
+   "name": "عتاد التعليمية (السعودية): مدارس، عملة مربوطة بالدولار",
+   "pe": 11.48,
+   "date": "2026-11-26",
+   "source": "stockanalysis.com"
   },
-  "width_pct": 17.9,
-  "width_definition": "high/low - 1",
-  "price_marker": "above",
-  "above_range_flag": true,
-  "above_range_pct": 209.0,
-  "no_range_reason_ar": null,
-  "reference_only": null,
-  "eps": {
-    "main": 0.0073,
-    "basis": "TTM = FY2025/26 (3.490m) minus Q1 FY25/26 (1.592m) plus Q1 FY26/27 (5.411m), over 1,005,000,000 shares; P/E 63.3; الطباعة الصحفية 0.031 مش متسقة مع عدد الأسهم، ومحسوبة 0.0073",
-    "shares": 1005000000,
-    "shares_status": "capital 100.5m EGP, par 0.10, per FY board report 17 Sep 2026; pending swap increase to 1.559bn capital (14.587bn new shares for 90% of Arafa D&I), booked as payments under increase at 30 Sep 2026, registration unconfirmed as of 28 Nov 2026",
-    "attributable_status": "standalone figures (subsidiary carried as investment); consolidated would differ"
+  {
+   "name": "القاهرة للاستثمار - سيرا (مصر): تعليم",
+   "pe": 19.33,
+   "date": "2026-11-26",
+   "source": "stockanalysis.com"
   },
-  "multiples": {
-    "low": 19.3,
-    "base": 21.1,
-    "high": 22.8,
-    "labels": "median (19.33) to Q3 (22.79) of 3 peers, standard percentile position 0.75 x (n-1); Q1 not used, range is median to Q3; median to Q3 is a judgment; no discount on either end"
+  {
+   "name": "تعليم لإدارة المدارس (مصر)",
+   "pe": 26.25,
+   "date": "2026-11-26",
+   "source": "stockanalysis.com"
+  }
+ ],
+ "peer_stats": {
+  "n": 3,
+  "q1": 15.405,
+  "median": 19.33,
+  "q3": 22.79,
+  "note": "n=3 تحت الحد الأدنى المعتاد (4-6): استثناء قلة المقارنين، والنطاق من الربع الأول للربع الأعلى. القاهرة للخدمات التعليمية اتشالت لأن مكررها مشوه ببند غير متكرر وهي تابعة لسيرا. TALM feed cross-check 23.88; السهم السعودي بعملة مربوطة بالدولار."
+ },
+ "headline_ar": "السعر 0.513 أعلى من النطاق التقريبي (0.112 إلى 0.166) بحوالي 209%.",
+ "method_ar": "الطريقة: مكرر الربحية من 15.4 لـ 22.8 (الربع الأول والوسيط والربع الأعلى لـ 3 شركات بس: استثناء قلة مقارنين، والنطاق الكامل من الربع الأول للربع الأعلى مستخدم لأن البيانات الضعيفة تاخد نطاق أوسع) على ربح السهم 0.007 لآخر 12 شهر.",
+ "lines_ar": [
+  "المقارنة بـ 3 شركات تعليم بس (اتنين في مصر وواحدة في السعودية بعملة مربوطة بالدولار)، فالنطاق استرشادي (استثناء قلة المقارنين).",
+  "الأرباح دي من نشاط التعليم بس. الشركة بتستحوذ على 90% من العرفة للتنمية والاستثمار مقابل حوالي 14.6 مليار سهم جديد (4.23 سهم لكل سهم عرفة)، والزيادة لسه متقيدتش لحد 28 نوفمبر 2026.",
+  "بعد قيد الزيادة عدد الأسهم هيبقى حوالي 15.6 مليار بدل 1.005 مليار، وقوائم المجموعة هتتغير بالكامل، فالنطاق ده على الوضع الحالي بس ومش ساري بعد القيد.",
+  "أرباح السنة المالية المنتهية يونيو 2026 كانت 3.49 مليون (-29%)، والشركة ذكرت إن الانخفاض بسبب تكاليف التعليم الإلكتروني وقبول الطلاب الجدد واستشارات زيادة رأس المال (من غير أرقام).",
+  "أرباح الربع الأول (يوليو إلى سبتمبر 2026) 5.41 مليون (+240%). مفيش توزيعات."
+ ],
+ "confidence_ar": "ثقة ضعيفة: أرباح صغيرة ومتذبذبة، و3 شركات مقارنة بس، وفيه صفقة مبادلة هتغير حجم الشركة بالكامل.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "FY2025/26 results (egyin)",
+   "url": "https://www.egyin.com/article/147826/",
+   "date": "2026-09-17"
   },
-  "peers": [
-    {
-      "name": "عتاد التعليمية (السعودية): مدارس، عملة مربوطة بالدولار",
-      "pe": 11.48,
-      "date": "2026-11-26",
-      "source": "stockanalysis.com"
-    },
-    {
-      "name": "القاهرة للاستثمار - سيرا (مصر): تعليم",
-      "pe": 19.33,
-      "date": "2026-11-26",
-      "source": "stockanalysis.com"
-    },
-    {
-      "name": "تعليم لإدارة المدارس (مصر)",
-      "pe": 26.25,
-      "date": "2026-11-26",
-      "source": "stockanalysis.com"
-    }
-  ],
-  "peer_stats": {
-    "n": 3,
-    "median": 19.33,
-    "q3": 22.79,
-    "note": "n=3 تحت الحد الأدنى المعتاد (4-6). القاهرة للخدمات التعليمية اتشالت لأن مكررها مشوه ببند مرة واحدة وهي تابعة لسيرا. TALM feed cross-check 23.88; السهم السعودي بعملة مربوطة بالدولار."
+  {
+   "label": "FY2025/26 unaudited indicators (almalnews)",
+   "url": "https://almalnews.com/2135183/",
+   "date": "2026-09-13"
   },
-  "headline_ar": "السعر 0.51 أعلى من النطاق التقريبي (0.14 إلى 0.17) بحوالي 209%.",
-  "method_ar": "الطريقة: مكرر الربحية من 19.3 لـ 22.8 مرة (من الوسيط لحد الربع الأعلى لـ 3 شركات، وده اجتهاد مش قاعدة) على ربح السهم 0.007 لآخر 12 شهر.",
-  "lines_ar": [
-    "المقارنة بـ 3 شركات تعليم بس (اتنين في مصر وواحدة في السعودية بعملة مربوطة بالدولار)، فالنطاق استرشادي.",
-    "الأرباح دي من نشاط التعليم بس. الشركة بتستحوذ على 90% من العرفة للتنمية والاستثمار مقابل حوالي 14.6 مليار سهم جديد (4.23 سهم لكل سهم عرفة)، والزيادة لسه متقيدتش لحد 28 نوفمبر 2026.",
-    "بعد قيد الزيادة عدد الأسهم هيبقى حوالي 15.6 مليار بدل 1.005 مليار، وقوائم المجموعة هتتغير بالكامل، فالنطاق ده على الوضع الحالي بس ومش ساري بعد القيد.",
-    "أرباح السنة المالية المنتهية يونيو 2026 كانت 3.49 مليون (-29%)، والشركة ذكرت إن الانخفاض بسبب تكاليف التعليم الإلكتروني وقبول الطلاب الجدد واستشارات زيادة رأس المال (من غير أرقام).",
-    "أرباح الربع الأول (يوليو إلى سبتمبر 2026) 5.41 مليون (+240%). مفيش توزيعات."
-  ],
-  "confidence_ar": "ثقة ضعيفة: أرباح صغيرة ومتذبذبة، و3 شركات مقارنة بس، وفيه صفقة مبادلة هتغير حجم الشركة بالكامل.",
-  "confidence_level": "weak",
-  "sources": [
-    {
-      "label": "FY2025/26 results (egyin)",
-      "url": "https://www.egyin.com/article/147826/",
-      "date": "2026-09-17"
-    },
-    {
-      "label": "FY2025/26 unaudited indicators (almalnews)",
-      "url": "https://almalnews.com/2135183/",
-      "date": "2026-09-13"
-    },
-    {
-      "label": "Q1 FY2026/27 results (Zawya)",
-      "url": "https://www.zawya.com/en/capital-markets/egyptian-modern-education-systems-net-profits-surge-239.79-in-q1-fy202627-2462668",
-      "date": "2026-11-23"
-    },
-    {
-      "label": "Q1 balance sheet detail incl. swap payments (afaq)",
-      "url": "https://afaq.news/56728/",
-      "date": "2026-11-25"
-    },
-    {
-      "label": "Swap terms: FV, ratio, 14.587bn shares (almalnews)",
-      "url": "https://almalnews.com/2075926/",
-      "date": "2025-09-18"
-    },
-    {
-      "label": "FRA approval of the swap disclosure (alborsaa)",
-      "url": "https://www.alborsaanews.com/2025/12/17/1936615",
-      "date": "2025-12-17"
-    },
-    {
-      "label": "FY board report: par, capital, auditor, no dividends (PDF)",
-      "url": "https://foudalens.com/disclosures/MOED.CA/financial_statement/2026-09-17_294819_2.pdf",
-      "date": "2026-09-17"
-    }
-  ],
-  "open_caveats": [
-    "FY2025/26 auditor opinion not read; FY figures from press summaries of the FS",
-    "Press FY EPS print 0.031 inconsistent with share count; computed 0.0073",
-    "Swap increase registration unconfirmed as of 28 Nov 2026",
-    "Q1 figures standalone; consolidated post-swap would differ"
-  ],
-  "tier": 3,
-  "as_of": "2026-11-26",
-  "price_date": "2026-12-01",
-  "pending_corporate_action": {
-    "type": "combination_new_shares",
-    "ex_date": null,
-    "show_until": null,
-    "hide_range_from_ex_date": true,
-    "note_ar": "بعد قيد الزيادة عدد الأسهم هيبقى حوالي 15.6 مليار بدل 1.005 مليار، وقوائم المجموعة هتتغير بالكامل، فالنطاق ده على الوضع الحالي بس ومش ساري بعد القيد."
+  {
+   "label": "Q1 FY2026/27 results (Zawya)",
+   "url": "https://www.zawya.com/en/capital-markets/egyptian-modern-education-systems-net-profits-surge-239.79-in-q1-fy202627-2462668",
+   "date": "2026-11-23"
   },
-  "below_range_pct": null
+  {
+   "label": "Q1 balance sheet detail incl. swap payments (afaq)",
+   "url": "https://afaq.news/56728/",
+   "date": "2026-11-25"
+  },
+  {
+   "label": "Swap terms: FV, ratio, 14.587bn shares (almalnews)",
+   "url": "https://almalnews.com/2075926/",
+   "date": "2025-09-18"
+  },
+  {
+   "label": "FRA approval of the swap disclosure (alborsaa)",
+   "url": "https://www.alborsaanews.com/2025/12/17/1936615",
+   "date": "2025-12-17"
+  },
+  {
+   "label": "FY board report: par, capital, auditor, no dividends (PDF)",
+   "url": "https://foudalens.com/disclosures/MOED.CA/financial_statement/2026-09-17_294819_2.pdf",
+   "date": "2026-09-17"
+  }
+ ],
+ "open_caveats": [
+  "FY2025/26 auditor opinion not read; FY figures from press summaries of the FS",
+  "Press FY EPS print 0.031 inconsistent with share count; computed 0.0073",
+  "Swap increase registration unconfirmed as of 28 Nov 2026",
+  "Q1 figures standalone; consolidated post-swap would differ"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-12-01",
+ "pending_corporate_action": {
+  "type": "combination_new_shares",
+  "ex_date": null,
+  "show_until": null,
+  "hide_range_from_ex_date": true,
+  "note_ar": "بعد قيد الزيادة عدد الأسهم هيبقى حوالي 15.6 مليار بدل 1.005 مليار، وقوائم المجموعة هتتغير بالكامل، فالنطاق ده على الوضع الحالي بس ومش ساري بعد القيد."
+ },
+ "below_range_pct": null
 }
