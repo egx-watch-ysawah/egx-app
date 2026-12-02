@@ -6,25 +6,25 @@ const { storeFinalToday, closedQuote } = await import('./ui2026/LivePrice.tsx');
 let bad = 0; const t = (n: string, c: boolean, x: any = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n, c ? '' : x); if (!c) bad++; };
 for (const k of SIX) { const f = JSON.parse(fs.readFileSync('store/' + k + '.json', 'utf8')); const old = DATA.stocks[k]; const m = mergeStore(old, storeToStock(k, old.name, f), f); if (m) DATA.stocks[k] = m; t('M1 ' + k + ' merged and carries storeFetched', !!m && m.storeFetched === f.fetched_at, m && m.storeFetched); }
 const last = (k: string) => DATA.stocks[k].bars[DATA.stocks[k].bars.length - 1][0];
-t('M2 UNIP: store bar is today (1/12), fetched 16:36, TV bar: final today', last('UNIP') === '2026-12-01' && storeFinalToday(DATA.stocks.UNIP), [last('UNIP'), DATA.stocks.UNIP.storeFetched, DATA.stocks.UNIP.tvBars && DATA.stocks.UNIP.tvBars.last_bar_from_tv]);
+t('M2 UNIP: store bar is today (2/12), fetched 15:43, TV bar: final today', last('UNIP') === '2026-12-02' && storeFinalToday(DATA.stocks.UNIP), [last('UNIP'), DATA.stocks.UNIP.storeFetched, DATA.stocks.UNIP.tvBars && DATA.stocks.UNIP.tvBars.last_bar_from_tv]);
 t('M3 all six are final today', SIX.every(k => storeFinalToday(DATA.stocks[k])), SIX.map(k => k + ':' + storeFinalToday(DATA.stocks[k])));
 const U = DATA.stocks.UNIP;
-t('M4 fetched before 15:00 is not final', !storeFinalToday({ ...U, storeFetched: '2026-12-01T14:44:00+02:00' }));
-t('M5 store bar older than the fetch day is not final', !storeFinalToday({ ...U, storeFetched: '2026-12-02T16:42:00+02:00' }));
+t('M4 fetched before 15:00 is not final', !storeFinalToday({ ...U, storeFetched: '2026-12-02T14:44:00+02:00' }));
+t('M5 store bar older than the fetch day is not final', !storeFinalToday({ ...U, storeFetched: '2026-12-03T16:42:00+02:00' }));
 t('M6 last bar not from TradingView is not final', !storeFinalToday({ ...U, tvBars: { ...U.tvBars, last_bar_from_tv: false } }));
 t('M7 no store fields: not final (stocks without a store file are unchanged)', !storeFinalToday({ bars: U.bars }) && !storeFinalToday(null));
 const { IDXREF } = await import('./livepx.ts'); const { refFromStoreIndex } = await import('./storeindex.ts');
-const R = refFromStoreIndex(JSON.parse(fs.readFileSync('store/index.json', 'utf8')), '2026-12-01'); Object.keys(R).forEach(k => { IDXREF[k] = R[k]; }); // the live app's state after v50f: base = prev_close of 30/11
-t('M0 setup: UNIP base is the 30/11 prev_close from the store index', !!IDXREF.UNIP && IDXREF.UNIP[1] === '2026-11-30', IDXREF.UNIP);
+const R = refFromStoreIndex(JSON.parse(fs.readFileSync('store/index.json', 'utf8')), '2026-12-02'); Object.keys(R).forEach(k => { IDXREF[k] = R[k]; }); // the live app's state after v50f: base = prev_close of 1/12
+t('M0 setup: UNIP base is the 1/12 prev_close from the store index', !!IDXREF.UNIP && IDXREF.UNIP[1] === '2026-12-01', IDXREF.UNIP);
 const RealDate = Date; const at = (iso: string) => { const F = new RealDate(iso).getTime(); (globalThis as any).Date = class extends RealDate { constructor(...a: any[]) { if (a.length) super(...(a as [any])); else super(F); } static now() { return F; } }; };
 const mk = (iso: string): any => ({ fetched_at_utc: iso, prices: { UNIP: { price: 0.329, prev: IDXREF.UNIP[0], volume: 1 } } });
-at('2026-12-01T16:00:00Z'); // 18:00 Cairo Tuesday 1/12, market closed (mocked clock, so this always runs)
-t('M8 closedQuote(UNIP) is null with the 14:44 tick 0.329 of the same day (store close wins)', inSessionNow() === false && closedQuote({ rows: {} } as any, mk('2026-12-01T12:44:34Z'), 'UNIP') === null);
-at('2026-12-01T09:00:00Z'); t('M8b same state in the open session (11:00 Cairo): null, nothing to show as closed', inSessionNow() === true && closedQuote({ rows: {} } as any, mk('2026-12-01T08:44:34Z'), 'UNIP') === null);
-// A tick dated after the store bar must still show: base for 1/12 is the store close of 30/11 (IDXREF as v50f builds it on 1/12)
-const R2 = refFromStoreIndex(JSON.parse(fs.readFileSync('store/index.json', 'utf8')), '2026-12-02'); IDXREF.UNIP = R2.UNIP;
+at('2026-12-02T16:00:00Z'); // 18:00 Cairo Wednesday 2/12, market closed (mocked clock, so this always runs)
+t('M8 closedQuote(UNIP) is null with the 14:44 tick 0.329 of the same day (store close wins)', inSessionNow() === false && closedQuote({ rows: {} } as any, mk('2026-12-02T12:44:34Z'), 'UNIP') === null);
+at('2026-12-02T09:00:00Z'); t('M8b same state in the open session (11:00 Cairo): null, nothing to show as closed', inSessionNow() === true && closedQuote({ rows: {} } as any, mk('2026-12-02T08:44:34Z'), 'UNIP') === null);
+// A tick dated after the store bar must still show: base for 2/12 is the store close of 1/12 (IDXREF as v50f builds it on 2/12)
+const R2 = refFromStoreIndex(JSON.parse(fs.readFileSync('store/index.json', 'utf8')), '2026-12-03'); IDXREF.UNIP = R2.UNIP;
 const close = JSON.parse(fs.readFileSync('store/UNIP.json', 'utf8')).bars.slice(-1)[0][4];
-at('2026-12-02T16:00:00Z'); const q: any = closedQuote({ rows: {} } as any, { fetched_at_utc: '2026-12-02T12:44:34Z', prices: { UNIP: { price: 0.329, prev: close, volume: 1 } } } as any, 'UNIP');
-t('M10 tick dated 2/12 after a final store bar of 1/12 is NOT hidden (snapshot, base 1/12)', !!q && q.snap === true && q.price === 0.329 && q.bd === '2026-12-01', q);
+at('2026-12-03T16:00:00Z'); const q: any = closedQuote({ rows: {} } as any, { fetched_at_utc: '2026-12-03T12:44:34Z', prices: { UNIP: { price: 0.329, prev: close, volume: 1 } } } as any, 'UNIP');
+t('M10 tick dated 3/12 after a final store bar of 2/12 is NOT hidden (snapshot, base 2/12)', !!q && q.snap === true && q.price === 0.329 && q.bd === '2026-12-02', q);
 (globalThis as any).Date = RealDate;
 process.exit(bad ? 1 : 0);
