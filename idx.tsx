@@ -33,7 +33,7 @@ import { WIDE, WideFair, WideFin } from './wide';
 import { V7Card, isV7, useFairNew } from './v7';
 import { FAIR6 } from './ui2026/FairSix';
 import { FlowCombo } from './ui2026/FlowCombo';
-import { NEW, PVN, usePage, usePageGate } from './page';
+import { NEW, PVN, routeCode, usePage, usePageGate } from './page';
 import { TopWarn } from './topwarn';
 import { StatusBanner, useCur, useCurMap, useNty, useStatus, useSV, unitPx } from './ui2026/StockStatus';
 import { DecisionCard, CARD_ON } from './ui2026/DecisionCard';
@@ -323,7 +323,8 @@ function AutoFair({ f, close, code }: { f: any; close: number; code?: string }) 
 }
 
 export function IdxStock() {
-  const { code: kc = '' } = useParams();
+  const { code: kc0 = '' } = useParams();
+  const kc = routeCode(kc0); // #/s/comi opens the same page as #/s/COMI
   const okp = usePageGate(kc);
   const UL = useUni();
   if (isRemoved(kc)) return <div className="eg-pad" style={{ paddingTop: 54 }} data-not-found="1"><h2 className="eg-h">الصفحة دي مش موجودة</h2><p className="eg-note">اللينك ده قديم أو الصفحة اتشالت.</p><Link className="eg-back" to="/home">← الرئيسية</Link></div>;
@@ -340,7 +341,7 @@ export function PageSwitch({ k, old }: { k: string; old: React.ReactElement }) {
 function IdxStockInner({ code: codeP }: { code?: string }) {
   const prm = useParams();
   const U0 = useUni();
-  const code0 = codeP || prm.code || '';
+  const code0 = routeCode(codeP || prm.code || ''); // the route code is case-insensitive
   const code = U0 && U0.ok && /^EGS/i.test(code0) ? U0.canon(code0) : code0; // an alias ISIN opens the canonical stock
   const [s1, err1] = useJson('idx/' + code + '.json');
   const [ixN] = useJson('idx/index.json');
