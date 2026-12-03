@@ -1,5 +1,5 @@
 {
- "built_at_cairo": "2026-12-03T21:19:55+02:00",
+ "built_at_cairo": "2026-12-03T21:44:31+02:00",
  "date": null,
  "chain": [],
  "chain_first": null,
@@ -11,12 +11,7 @@
  "note": "Closes from the TradingView scan after 15:20 Cairo, one per session, chained right after the last Starta bar. Starta wins per date: its bar replaces the TradingView row and tv_reconcile says what differed. rows = the latest chained session; series = every chained bar per code to append after the Starta bars.",
  "rows": {},
  "series": {},
- "held_for_starta": [
-  {
-   "code": "ASCM",
-   "reason": "close_unconfirmed"
-  }
- ],
+ "held_for_starta": [],
  "reconcile": {
   "date": "2026-12-03",
   "checked_at": "2026-12-03T19:14:10+02:00",
