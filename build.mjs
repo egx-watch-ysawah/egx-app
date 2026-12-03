@@ -8,6 +8,8 @@ if(!freshData || !freshData.stocks || !Object.keys(freshData.stocks).length) thr
 if(!freshData.stocks.BONY?.partial&&!freshData.stocks.BONY?.ok) throw new Error('Required current BONY data is invalid; refusing stale snapshot fallback');
 fs.mkdirSync('dist', { recursive: true });
 fs.writeFileSync('data.ts', 'export const DATA: any = ' + fs.readFileSync('data.json', 'utf8') + ';\n');
+// Chunks are content-hashed, so a previous build's chunk files must not survive: dist/c is rebuilt every time.
+fs.rmSync('dist/c', { recursive: true, force: true });
 // One entry, code split: the first load carries the shell and the screens, the heavy parts (the stock page's guide body) load as their own chunk.
 await build({ entryPoints: ['main.tsx'], bundle: true, splitting: true, format: 'esm', outdir: 'dist', entryNames: 'app', chunkNames: 'c/[hash]', minify: true, loader: { '.css': 'css' }, define: { 'process.env.NODE_ENV': '"production"' }, target: 'es2019', logLevel: 'warning' });
 const stamp = Date.now().toString(36);

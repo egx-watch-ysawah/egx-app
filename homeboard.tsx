@@ -4,7 +4,7 @@ import { refClose, guard, refDateAr, lastBarAr, dataIsToday, closedQuote } from 
 import { isLiveCode } from './livepx';
 import { useLiveStore, quote, LiveQ } from './livestore';
 import { HistCurve, DivCalendar } from './extras';
-import { stampNote } from './scen';
+import { stampNote } from './scen_core';
 import { loadStarta, useStarta, inSessionNow } from './feed';
 import { RefreshBar } from './refresh';
 import { HoldingMini } from './ui2026/HoldingMini';

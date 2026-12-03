@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from './shim';
 import { useStarta, inSessionNow, baseCloseDate } from './feed';
 import { useLiveStore, quote, storeStamp, overlayRows } from './livestore';
-import { stampNote } from './scen';
+import { stampNote } from './scen_core';
 import { useTvFile, tvCov } from './tvclose';
 
 const SYMS = ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'];
