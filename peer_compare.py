@@ -119,7 +119,6 @@ G={
  'ODIN':('Investment Managers',lambda r:r['industry']=='Investment Managers'),
  'SCTS':('Miscellaneous Commercial Services',lambda r:r['industry']=='Miscellaneous Commercial Services'),
  'SEIG':('Investment Managers',lambda r:r['industry']=='Investment Managers'),
- 'TRTO':('Miscellaneous Commercial Services',lambda r:r['industry']=='Miscellaneous Commercial Services'),
  # D4 batch added 28 Nov: unavailable-study stocks whose own feed industry has too few peers with figures. AMII and VERT use wider like-business groups (same approach as LCSW and FWRY); the rest get no comparison.
  'AFMC':('Food Retail',lambda r:r['industry']=='Food Retail'),
  'AMII':('Producer Manufacturing',lambda r:r['sector']=='Producer Manufacturing'),
@@ -173,7 +172,6 @@ G={
  'AIHC':('Not in the feed',lambda r:False),
  'EEPM':('Not in the feed',lambda r:False),
  'EGS220N1C016':('Not in the feed',lambda r:False),
- 'FCMD':('Not in the feed',lambda r:False),
  'HALN':('Not in the feed',lambda r:False),
  'SIDC':('Not in the feed',lambda r:False),
  # D2 batch added 28 Nov: unavailable-study stocks with a full comparison (own figure and enough peers). FAIT is the line the app carries; FAITA (the USD line of the same bank) stays out and remains a peer-excluded duplicate. Group choices are by feed label only; reasons are in NOTES below.
@@ -302,7 +300,6 @@ NOTES={ # structural explanations only (design choices that do not depend on tod
  'ODIN':'Group is the feed industry (Investment Managers, asset and investment management), the same group as CCAP. It is not mixed with investment banks and brokers, a different business.',
  'SCTS':'Group is the feed industry (Miscellaneous Commercial Services), the same group as MOED. The businesses inside the label differ, so the comparison is approximate.',
  'SEIG':'Group is the feed industry (Investment Managers, asset and investment management), the same group as CCAP. It is not mixed with investment banks and brokers, a different business.',
- 'TRTO':'Group is the feed industry (Miscellaneous Commercial Services), the same group as MOED. The businesses inside the label differ, so the comparison is approximate.',
  # D4. Structural explanations only; no fixed numbers that depend on the data of the day.
  'AFMC':'Group is the feed industry (Food Retail, grocery and food stores). It is not widened to the wider Retail Trade sector, which mixes apparel and specialty retail, different businesses.',
  'AMII':'Uses the wider Producer Manufacturing sector because the feed industry (Building Products) has too few peers with figures. Same approach as LCSW; the sector is all industrial manufacturers and the comparison is flagged weak.',
@@ -357,7 +354,6 @@ NOTES={ # structural explanations only (design choices that do not depend on tod
  'AIHC':'The feed does not carry this stock, so there are no figures and no comparison.',
  'EEPM':'The feed does not carry this stock, so there are no figures and no comparison.',
  'EGS220N1C016':'The feed does not carry this stock, so there are no figures and no comparison.',
- 'FCMD':'The feed does not carry this stock, so there are no figures and no comparison.',
  'HALN':'The feed does not carry this stock, so there are no figures and no comparison.',
  'SIDC':'The feed does not carry this stock, so there are no figures and no comparison.',
  # D2. Structural explanations only; no fixed numbers that depend on the data of the day.
@@ -484,9 +480,9 @@ DUP={'VLMR','FAITA'}
 # Removed from the app 1 Dec 2026 (no trading, or removed earlier that day); they stay in the feed, so they must never be admitted as a peer.
 NO_PEER={'EPPK','ACFR','BIDI','DEIN','EGOTH','GPPL','GTEX','ICLE','MISR','MITR','MMHC','NBCC','NDRL','NFCI','NMIN','POCO','RTVC','SAIB','SEIGA','SIEG','SPHT'}
 # USD-priced lines (price in USD, not EGP). Kept out of EGP totals and peer medians, so they are excluded as peers everywhere. Their own entries stay; only their peer membership is removed.
-USD={'MOIL','NAHO','GTEX','EGBE','ELAB','ENPI','TRTO','EGSA','CFGH','PMSC','SAIB','SPHT','NDRL','GPPL'}
+USD={'MOIL','NAHO','GTEX','EGBE','ELAB','ENPI','EGSA','CFGH','PMSC','SAIB','SPHT','NDRL','GPPL'}
 # Stocks the feed does not carry at all (no price, no industry, no figures). They get an empty entry, not a job failure.
-NOFEED={'AIHC','EEPM','EGS220N1C016','EGS73M81C012','FCMD','HALN','SIDC'}
+NOFEED={'AIHC','EEPM','EGS220N1C016','EGS73M81C012','HALN','SIDC'}
 def post(b):
     req=urllib.request.Request('https://scanner.tradingview.com/egypt/scan',data=json.dumps(b).encode(),headers={'Content-Type':'application/json'})
     return json.loads(urllib.request.urlopen(req,timeout=40).read())
