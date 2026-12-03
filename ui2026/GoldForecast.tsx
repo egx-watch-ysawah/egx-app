@@ -106,10 +106,7 @@ export function VerdictVisual() {
     <div className="gf-evs">
       <div className="gf-e3">{meetD && <span className="gf-dd"><b dir="ltr">{dd(meetD)}</b><small>يوم</small></span>}
         <div><b>{'قرار الفيدرالي' + (meetD ? ' · ' + wdLine(meetD) : '')}</b>
-          {!m ? <>
-            <div className="gf-rf"><b dir="ltr" className="gr">~98%</b><small>احتمال الرفع (CME، 27 نوفمبر)</small></div>
-            <div className="gf-bt gf-p" dir="ltr"><div className="gf-bf" style={{ width: '98%' }} /></div></>
-          : fw ? <>
+          {fw ? <>
             <div className="gf-rf"><b dir="ltr" className="gr">{'~' + fw.hikeProb + '%'}</b><small>احتمال الرفع: {fw.hikeProb >= 50 ? 'السوق شايف رفع' : 'السوق شايف تثبيت'} (محسوبة من عقود الفايدة {fw.contract || ''}، {arD(fw.contractThrough)})</small></div>
             <div className="gf-bt gf-p" dir="ltr"><div className="gf-bf" style={{ width: fw.hikeProb + '%' }} /></div>
             {fw.hikeProb >= 50 ? <p className="gf-e">الفايدة العالية بتضغط على الذهب.</p> : null}</>
