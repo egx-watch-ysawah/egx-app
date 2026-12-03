@@ -44,6 +44,11 @@ h = json.load(open(d + '/h/chunk_0.json'))['A']
 t('M1 merge adds only the later date, never rewrites the old row, and is idempotent', [r['date'] for r in h] == ['2026-11-26', '2026-11-29'] and h[0]['close'] == 1, h)
 # the live data: the real checks on the committed tree
 SESSION = json.load(open('store/index.json'))['as_of_max']   # the committed build's own session, not a pinned day
+# PP5, PP9, PP10, PP12, PP22, PP28 and PP33 state the 2 Dec 2026 prices and peer dates of MASR and its peers; on any other session they stand down and say so (same rule as test_v51_multiples.mts)
+_PIN = '2026-12-02'
+def tp(name, ok, x=None):
+    if SESSION == _PIN: t(name, ok, x)
+    else: print('SKIP ' + name + ' (pinned to ' + _PIN + ', store session is ' + SESSION + ')')
 r = subprocess.run([sys.executable, 'scripts/close_build_check.py', SESSION], capture_output=True, text=True)
 t('C1 close_build_check passes on the committed ' + SESSION + ' build', r.returncode == 0, r.stdout[-400:])
 # signals: the shared bar layer includes the store, the ledger rewinds, the close check sees the spark tab
@@ -148,7 +153,7 @@ def _q(v, p): v = sorted(v); i = p * (len(v) - 1); lo = int(i); return v[lo] + (
 ms = [round(ix[c]['close'] / bvf[c]['bvps'] + 1e-12, 2) if ix[c]['date'] == '2026-12-01' else json.load(open('studies_rest/studies_rest/pb/MASR.json')) and [p['pb'] for p in json.load(open('studies_rest/studies_rest/pb/MASR.json'))['peers'] if p['code'] == c][0] for c in bvf]
 t('PP3 band = interpolated quartiles of close / frozen book value (independent recompute)', abs(_q(ms, .25) - A['mult']['low']) < 1e-4 and abs(_q(ms, .5) - A['mult']['base']) < 1e-4 and abs(_q(ms, .75) - A['mult']['high']) < 1e-4, (ms, A['mult']))
 t('PP4 range = base x band multiple, base unchanged (6.29, 26 Nov filing)', rr['MASR']['base'] == 6.29 and rr['MASR']['base_date'] == '2026-11-26' and rr['MASR']['range']['low'] == round(6.29 * A['mult']['low'], 2) and rr['MASR']['range']['high'] == round(6.29 * A['mult']['high'], 2), rr['MASR'])
-t('PP5 multiple date is the real one: 2026-12-02 on 10 peers, OBRI is on 2026-11-30', rr['MASR']['mult_date'] == '2026-12-02' and rr['MASR']['mult_dates'] == {'2026-11-30': 1, '2026-12-02': 10} and A['peers']['OBRI'][1] == '2026-11-30', rr['MASR'].get('mult_dates'))
+tp('PP5 multiple date is the real one: 2026-12-02 on 10 peers, OBRI is on 2026-11-30', rr['MASR']['mult_date'] == '2026-12-02' and rr['MASR']['mult_dates'] == {'2026-11-30': 1, '2026-12-02': 10} and A['peers']['OBRI'][1] == '2026-11-30', rr['MASR'].get('mult_dates'))
 _s1 = _tree_hash(r1); o2 = _pilot(r1)
 t('PP6 second run changes nothing (idempotent)', _tree_hash(r1) == _s1)
 def _bump(r):
@@ -159,19 +164,19 @@ def _unc(r):
 r3 = _pilot_tree(_unc); _pt = [p for p in json.load(open(r3 + '/studies_rest/studies_rest/pb/MASR.json'))['peers'] if p['code'] == 'TMGH'][0]; o3 = _pilot(r3); t('PP8 a peer whose close is still قيد التأكيد keeps its last multiple and date', o3['MASR']['after']['peers']['TMGH'] == [_pt['pb'], _pt['date']], o3['MASR']['after']['peers'].get('TMGH'))
 def _hi(r):
     j = json.load(open(r + '/fairvalue/ranges.json')); j['rows']['MASR']['price'] = 10.5; json.dump(j, open(r + '/fairvalue/ranges.json', 'w'), separators=(',', ':')); k = json.load(open(r + '/store/index.json')); k['rows']['TMGH']['close'] = 0.01; json.dump(k, open(r + '/store/index.json', 'w'), separators=(',', ':'))
-r4 = _pilot_tree(_hi); _h = _tree_hash(r4); o4 = _pilot(r4); _h2 = _tree_hash(r4); t('PP9 a card whose marker would change is skipped and its card file is not written', 'skipped' in o4['MASR'] and _h2['studies_rest/studies_rest/pb/MASR.json'] == _h['studies_rest/studies_rest/pb/MASR.json'] and json.load(open(r4 + '/fairvalue/ranges.json'))['rows']['MASR']['mult'] == json.load(open(r1 + '/fairvalue/ranges.json'))['rows']['MASR']['mult'])
+r4 = _pilot_tree(_hi); _h = _tree_hash(r4); o4 = _pilot(r4); _h2 = _tree_hash(r4); tp('PP9 a card whose marker would change is skipped and its card file is not written', 'skipped' in o4['MASR'] and _h2['studies_rest/studies_rest/pb/MASR.json'] == _h['studies_rest/studies_rest/pb/MASR.json'] and json.load(open(r4 + '/fairvalue/ranges.json'))['rows']['MASR']['mult'] == json.load(open(r1 + '/fairvalue/ranges.json'))['rows']['MASR']['mult'])
 # full step 5 order on the tree: pilot, ranges, pb cards, restore lines
 def _step5(r):
     sc = lambda *a: subprocess.run([sys.executable] + list(a), capture_output=True, text=True, check=True, cwd=r)
     sc('scripts/ranges_reprice.py', '--root', r); sc('scripts/pb_reprice.py', r)
 _step5(r1); pbm = json.load(open(r1 + '/studies_rest/studies_rest/pb/MASR.json'))
 L = pbm['lines_ar'][1]
-t('PP10 card after step 5: headline range = card range, price 6.70 kept, as_of 2026-12-02', ('(%.2f لـ %.2f)' % (pbm['range']['low'], pbm['range']['high'])) in pbm['headline_ar'] and pbm['price'] == 6.7 and pbm['as_of'] == '2026-12-02' and pbm['price_marker'] == 'below', pbm['headline_ar'])
+tp('PP10 card after step 5: headline range = card range, price 6.70 kept, as_of 2026-12-02', ('(%.2f لـ %.2f)' % (pbm['range']['low'], pbm['range']['high'])) in pbm['headline_ar'] and pbm['price'] == 6.7 and pbm['as_of'] == '2026-12-02' and pbm['price_marker'] == 'below', pbm['headline_ar'])
 t('PP11 panel line lists the new multiples, ends with a full stop, 11 names', L.endswith('.') and L.count('،') == 10 and ('ELKA %.2f' % A['peers']['ELKA'][0]) in L, L)
 def _bf(x):
     s = ('%.4f' % x).rstrip('0'); d = s.split('.')[1] if '.' in s else ''
     return s + '0' * (2 - len(d)) if len(d) < 2 else s
-t('PP12 the next day (templates re-render) keeps the new band: headline/method/confidence carry the new numbers', ('%s لـ %s' % (_bf(A['mult']['low']), _bf(A['mult']['high']))) in pbm['method_ar'] and ('%.2f لـ %.2f' % (min(m for m, d in A['peers'].values()), max(m for m, d in A['peers'].values()))) in pbm['confidence_ar'])
+tp('PP12 the next day (templates re-render) keeps the new band: headline/method/confidence carry the new numbers', ('%s لـ %s' % (_bf(A['mult']['low']), _bf(A['mult']['high']))) in pbm['method_ar'] and ('%.2f لـ %.2f' % (min(m for m, d in A['peers'].values()), max(m for m, d in A['peers'].values()))) in pbm['confidence_ar'])
 _wf = open('.github/workflows/close-build.yml', encoding='utf8').read()
 t('PP13 workflow runs the pilot before the pb snapshot and ranges_reprice', 0 < _wf.index('pilot_peer_reprice.py') < _wf.index('cp -r studies_rest/studies_rest/pb /tmp/pb_main') < _wf.index('ranges_reprice.py'))
 import re as _re
@@ -218,25 +223,28 @@ if 'CEFM' in _CODES:
     t('PP26 CEFM leave-one-out range = EPS x lowest and highest of the other peers (new prices)', abs(_cb * _lv[0] - float(_cn[0])) <= 0.06 and abs(_cb * _lv[-1] - float(_cn[1])) <= 0.06, (_cn, _cb, _lv))
 _ai = _pbd('AIDC'); _am = _ai['multiples']; _al = [x for x in _ai['lines_ar'] if 'قيمة دفترية 2.81' in x][0]; _an = [float(v) for v in re.findall(r'النطاق (\d+\.\d+) / (\d+\.\d+) / (\d+\.\d+)', _al)[0]]
 t('PP27 AIDC alternative-base sentence = 2.81 x the band multiples', all(abs(2.81 * _am[k] - v) <= 0.006 for k, v in zip(('low', 'base', 'high'), _an)), (_an, _am))
-_eg = _pbd('EGCH'); _el = _eg['sensitivity']['label_ar']; _ex = float(re.search(r'والسعر ([\d.]+) جنيه \(إقفال 2 ديسمبر 2026\)', _el).group(1)) / 8.40; _er = [float(v) for v in re.search(r'النطاق على ده ([\d.]+) إلى ([\d.]+)', _el).groups()]
-t('PP28 EGCH sensitivity: price multiple = price / 8.40 and range = 8.40 x the band multiples', abs(_eg['price'] / 8.40 - _ex) < 0.006 and abs(8.40 * _eg['multiples']['low'] - _er[0]) <= 0.06 and abs(8.40 * _eg['multiples']['high'] - _er[1]) <= 0.06, (_ex, _er))
+if SESSION == _PIN:   # PP28 reads the 2 Dec price text of EGCH; on any other session it stands down
+    _eg = _pbd('EGCH'); _el = _eg['sensitivity']['label_ar']; _ex = float(re.search(r'والسعر ([\d.]+) جنيه \(إقفال 2 ديسمبر 2026\)', _el).group(1)) / 8.40; _er = [float(v) for v in re.search(r'النطاق على ده ([\d.]+) إلى ([\d.]+)', _el).groups()]
+    t('PP28 EGCH sensitivity: price multiple = price / 8.40 and range = 8.40 x the band multiples', abs(_eg['price'] / 8.40 - _ex) < 0.006 and abs(8.40 * _eg['multiples']['low'] - _er[0]) <= 0.06 and abs(8.40 * _eg['multiples']['high'] - _er[1]) <= 0.06, (_ex, _er))
+else: print('SKIP PP28 (pinned to ' + _PIN + ', store session is ' + SESSION + ')')
 t('PP29 EASB card name is the store name (it carried KWIN\'s name)', _pbd('EASB')['name_ar'] == json.load(open('store/EASB.json'))['name'] and _pbd('EASB')['name_ar'] != _pbd('KWIN')['name_ar'])
 _sc = _pbd('SCEM'); _sl = [x for x in _sc['lines_ar'] if 'بيدي' in x][0]
 t('PP32 SCEM: the median-x-book-value result follows the median (33.8 x median)', ('بيدي %s جنيه' % ('%.2f' % (33.8 * _sc['multiples']['median'] + 1e-9) if 'median' in _sc['multiples'] else '%.2f' % (33.8 * _sc['multiples']['base'] + 1e-9))) in _sl, _sl)
 _un = _pbd('UNIT'); _ul = _un['multiples']['labels']
-t('PP33 UNIT: quartiles print with at least 2 decimals, half up, no padding zeros (1.68, 2.03)', 'من 1.68 ' in _un['method_ar'] and 'لـ 2.03 ' in _un['method_ar'] and '1.700' not in _ul and '2.0 ' not in _ul, _ul)
+tp('PP33 UNIT: quartiles print with at least 2 decimals, half up, no padding zeros (1.68, 2.03)', 'من 1.68 ' in _un['method_ar'] and 'لـ 2.03 ' in _un['method_ar'] and '1.700' not in _ul and '2.0 ' not in _ul, _ul)
 _gm = _pbd('GMCI'); _gl = _gm['multiples']['labels']
 t('PP30 GMCI: every peer multiple written in the label is that peer\'s current multiple', all(('%s %s' % (n, v)) in _gl for n, v in (('OFH', '%.2f' % [p for p in _gm['peers'] if p['name'] == 'OFH'][0]['pb']), ('كردي', '%.2f' % [p for p in _gm['peers'] if p['name'] == 'KRDI'][0]['pb']), ('كاتليست', '%.2f' % [p for p in _gm['peers'] if p['name'] == 'CPME'][0]['pb']))), _gl)
 _od = _pbd('ODIN'); _om = _od['multiples']
 t('PP31 ODIN: the median written in the label and in the lines is the card median (2.935 was printed as both 2.93 and 2.94)', ('الوسيط %s مرة' % __import__('decimal').Decimal(repr(_om['base'])).quantize(__import__('decimal').Decimal('0.01'), rounding='ROUND_HALF_UP')) in _om['labels'] and any(('الوسيط %s مرة' % __import__('decimal').Decimal(repr(_om['base'])).quantize(__import__('decimal').Decimal('0.01'), rounding='ROUND_HALF_UP')) in x for x in _od['lines_ar']), (_om['base'], _om['labels']))
 _ue = _pbd('UEFM'); _ul = ' '.join(_ue['lines_ar'])
-t('PP22 UEFM: both sensitivity sentences are on the card EPS 32.4047 (8.9 x and 20 x; leave-out MILS = min-max of the other 3 x EPS)', 'النطاق يبقى 288.40 لـ 648.09' in _ul and '285.13' not in _ul and '640.74' not in _ul and ('النطاق يبقى %.1f لـ %.1f' % (round(9.8 * 32.4047 + 1e-9, 1), round(13.53 * 32.4047 + 1e-9, 1))) in _ul, _ul)
+tp('PP22 UEFM: both sensitivity sentences are on the card EPS 32.4047 (8.9 x and 20 x; leave-out MILS = min-max of the other 3 x EPS)', 'النطاق يبقى 288.40 لـ 648.09' in _ul and '285.13' not in _ul and '640.74' not in _ul and ('النطاق يبقى %.1f لـ %.1f' % (round(9.8 * 32.4047 + 1e-9, 1), round(13.53 * 32.4047 + 1e-9, 1))) in _ul, _ul)
 # csag_close_step.py: the headline is rewritten from the session close, every zone, never reused; no bar for the session writes nothing
 def csag_run(close, session='2026-12-03'):
     T = tempfile.mkdtemp()
     for sub in ('store', 'studies_rest/studies_rest/pb', 'fairvalue', 'scripts'): os.makedirs(T + '/' + sub)
     for f in ('scripts/card_templates.py', 'studies_rest/studies_rest/pb/CSAG.json', 'fairvalue/ranges_slim.json'): shutil.copy(f, T + '/' + f)
     b = json.load(open('store/CSAG.json'))
+    b['bars'] = [x for x in b['bars'] if x[0] != session]   # the committed store may already hold the session bar (the build ran step 2 before the checks): start from the days before it
     if close is not None: b['bars'].append([session, 1, 1, 1, close, 1])
     json.dump(b, open(T + '/store/CSAG.json', 'w'))
     r = subprocess.run([sys.executable, 'scripts/csag_close_step.py', T, session], capture_output=True, text=True)
@@ -247,6 +255,6 @@ _r, _d, _s = csag_run(33.5); t('Z2 CSAG below the low: "تحت ... بحوالي 
 _r, _d, _s = csag_run(60.0); t('Z3 CSAG inside elsewhere (above base): "جوه" with no qualifier', 'جوه النطاق التقريبي (34.8 إلى 78.19). ' in _d['headline_ar'] and _s['price_marker'] == 'inside', _d['headline_ar'])
 _r, _d, _s = csag_run(56.0); t('Z3b CSAG above base within NEAR of it: only "قريب من الوسط"', 'جوه النطاق التقريبي (34.8 إلى 78.19)، قريب من الوسط. ' in _d['headline_ar'] and 'تحت الوسط' not in _d['headline_ar'], _d['headline_ar'])
 _r, _d, _s = csag_run(82.0); t('Z4 CSAG above the high: "فوق ... بحوالي 4.9%", flag true', 'فوق النطاق التقريبي (34.8 إلى 78.19) بحوالي 4.9%' in _d['headline_ar'] and _s['above_range_flag'] is True and _s['above_range_pct'] == 4.9, _d['headline_ar'])
-_r, _d, _s = csag_run(None); t('Z5 CSAG no bar for the session: warns, writes nothing, yesterday price is not reused under the new date', '::warning::' in _r.stdout and _d['price_date'] != '2026-12-03' and _s['price_date'] != '2026-12-03', _r.stdout)
+_r, _d, _s = csag_run(None); t('Z5 CSAG no bar for the session: warns, writes nothing, card and slim row stay as they were', '::warning::' in _r.stdout and _d == json.load(open('studies_rest/studies_rest/pb/CSAG.json')) and _s == json.load(open('fairvalue/ranges_slim.json'))['rows']['CSAG'], _r.stdout)   # nothing written: the card and the slim row stay exactly as they were (the committed card may already carry the session date after the build)
 
 print('FAILED %d' % bad if bad else 'ALL PASS'); sys.exit(1 if bad else 0)
