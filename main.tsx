@@ -29,5 +29,10 @@ import { initTheme } from './theme';
 initTheme();
 
 import { hydrateSix } from './storehydrate';
+import { loadStoreFileX } from './storestock';
+import { hashCode } from './page';
+// The route's own store file starts here, at boot, in parallel with the app shell: the page then finds it in flight
+// (or done) instead of asking for it after two other hops.
+try { const c0 = hashCode(); if (c0) loadStoreFileX(c0); } catch (e) { /* the page asks for it itself if this throws */ }
 const go = () => { const b = document.getElementById('boot'); if (b) b.remove(); createRoot(document.getElementById('root')!).render(<FileRouter><App /><Ticker /><AppBar /><SettingsGear /><Motion /></FileRouter>); };
 Promise.race([hydrateSix(), new Promise(r => setTimeout(() => { (window as any).__egxHydrateOff = true; r(0); }, 2500))]).then(go, go); // the six read the store first; data.json when the store is slow or missing

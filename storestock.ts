@@ -49,7 +49,9 @@ export function storeToStock(code: string, name: string, f: any): any | null {
 }
 const cache: Record<string, Promise<{ j: any; fail: boolean }>> = {};
 // fail is true only when the file exists but could not be read (timeout or network error), never for a file that is not there.
-export const loadStoreFileX = (code: string): Promise<{ j: any; fail: boolean }> => cache[code] || (cache[code] = hasFile('store', code).then(h => h ? retryOnce(() => fetchT('store/' + code + '.json')).then(r => (r.ok ? r.json().then((j: any) => ({ j, fail: false })) : { j: null, fail: r.status !== 404 })) : { j: null, fail: false }).catch(() => ({ j: null, fail: true })).then((x: any) => { if (!x.j) delete cache[code]; return x; }));
+// The store file is requested straight away, in parallel with files_index.json, instead of after it: the index only
+// decided whether a 404 was worth asking for, and a 404 is a real answer that is never retried. One less serial hop.
+export const loadStoreFileX = (code: string): Promise<{ j: any; fail: boolean }> => cache[code] || (cache[code] = retryOnce(() => fetchT('store/' + code + '.json')).then(r => (r.ok ? r.json().then((j: any) => ({ j, fail: false })) : { j: null, fail: r.status !== 404 })).catch(() => ({ j: null, fail: true })).then((x: any) => { if (!x.j) delete cache[code]; return x; }));
 export const loadStoreFile = (code: string): Promise<any> => loadStoreFileX(code).then(x => x.j);
 // slow: still reading past the first timeout. fail: the file exists but could not be read.
 export function useStoreStock(code: string, name: string, enabled: boolean): { s: any | null; done: boolean; slow: boolean; fail: boolean } {
