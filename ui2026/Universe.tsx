@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNotTraded, arD } from './StockStatus';
+import { useLivePrices } from '../livepx';
 import { isRemoved } from '../removedCodes';
 
 // One source of truth for who is listed and how many: universe.json. The live feed only adds prices, never membership.
@@ -37,8 +38,9 @@ const nf = (n: number) => <bdi dir="ltr">{n}</bdi>;
 // Sub-line that adds up to the total.
 export function UniSub({ u }: { u: Uni | undefined }) {
   const nt = useNotTraded();
+  const lf = useLivePrices();
   if (!u || !u.ok) return null;
   const n = nt ? new Set(nt.map(u.canon).filter(c => u.s30.has(c) || u.s70.has(c) || u.sO.has(c))).size : 0;
-  const asOfD = (() => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(u.asOf || ''); return m ? +m[3] + '/' + +m[2] + '/' + m[1] : ''; })();
-  return <p className="eg-note" style={{ margin: '4px 0 8px' }}>{n > 0 ? <>من الـ{nf(u.total)}، {n === 1 ? 'سهم واحد' : n === 2 ? 'سهمين' : <>{nf(n)} سهم</>} من غير أي تداول مسجل. </> : null}{asOfD ? <>آخر تحديث لقائمتنا: <bdi dir="ltr">{asOfD}</bdi>.</> : null}</p>;
+  const asOfD = (() => { const iso = lf && lf.fetched_at_utc ? lf.fetched_at_utc : ''; if (!iso) return ''; try { const t = new Date(iso); if (!Number.isFinite(t.getTime())) return ''; return t.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + t.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } })();
+  return <p className="eg-note" style={{ margin: '4px 0 8px' }}>{n > 0 ? <>من الـ{nf(u.total)}، {n === 1 ? 'سهم واحد' : n === 2 ? 'سهمين' : <>{nf(n)} سهم</>} من غير أي تداول مسجل. </> : null}{asOfD ? <>آخر تحديث للأسعار: <bdi dir="ltr">{asOfD}</bdi>.</> : null}</p>;
 }
