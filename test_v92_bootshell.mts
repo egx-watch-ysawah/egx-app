@@ -21,6 +21,8 @@ t('B8 the shell is still removed when the six-stock hydrate rejects (the same go
 // built output keeps it, and the version stamp still lands
 const D = fs.existsSync('dist/index.html') ? fs.readFileSync('dist/index.html', 'utf8') : '';
 t('B9 dist/index.html carries the shell and the stamped app.js', !D || (D.includes('<div id="boot"') && /src="app\.js\?v=/.test(D) && /href="app\.css\?v=/.test(D)));
-t('B10 the app script is still a plain blocking tag (the shell does not defer it)', !D || /<script src="app\.js\?v=[^"]+"><\/script>/.test(D));
+// Re-pinned when the bundle was split (step a): the entry is now an ES module, so it is deferred by the browser.
+// The boot shell is what covers that gap; this check keeps the entry stamped and type=module.
+t('B10 the app script is a stamped type=module entry', !D || /<script type="module" src="app\.js\?v=[^"]+"><\/script>/.test(D), D.match(/<script[^>]*app\.js[^>]*>/));
 console.log(bad ? 'FAILED ' + bad : 'ALL PASS');
 process.exit(bad ? 1 : 0);

@@ -8,7 +8,8 @@ if(!freshData || !freshData.stocks || !Object.keys(freshData.stocks).length) thr
 if(!freshData.stocks.BONY?.partial&&!freshData.stocks.BONY?.ok) throw new Error('Required current BONY data is invalid; refusing stale snapshot fallback');
 fs.mkdirSync('dist', { recursive: true });
 fs.writeFileSync('data.ts', 'export const DATA: any = ' + fs.readFileSync('data.json', 'utf8') + ';\n');
-await build({ entryPoints: ['main.tsx'], bundle: true, minify: true, outfile: 'dist/app.js', loader: { '.css': 'css' }, define: { 'process.env.NODE_ENV': '"production"' }, target: 'es2019' });
+// One entry, code split: the first load carries the shell and the screens, the heavy parts (the stock page's guide body) load as their own chunk.
+await build({ entryPoints: ['main.tsx'], bundle: true, splitting: true, format: 'esm', outdir: 'dist', entryNames: 'app', chunkNames: 'c/[hash]', minify: true, loader: { '.css': 'css' }, define: { 'process.env.NODE_ENV': '"production"' }, target: 'es2019', logLevel: 'warning' });
 const stamp = Date.now().toString(36);
 for (const f of ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']) fs.copyFileSync(f, 'dist/' + f);
 if(fs.existsSync('idx'))fs.cpSync('idx','dist/idx',{recursive:true}); if(fs.existsSync('store'))fs.cpSync('store','dist/store',{recursive:true}); for(const f of ['ui_inputs.json','card_templates.json','market_multiple_cards.json','ranges_slim.json'])if(fs.existsSync('fairvalue/'+f)){fs.mkdirSync('dist/fairvalue',{recursive:true});fs.copyFileSync('fairvalue/'+f,'dist/fairvalue/'+f);} if(fs.existsSync('fundamentals.json'))fs.copyFileSync('fundamentals.json','dist/fundamentals.json'); if(fs.existsSync('news.json'))fs.copyFileSync('news.json','dist/news.json'); if(fs.existsSync('fundamentals_rest.json'))fs.copyFileSync('fundamentals_rest.json','dist/fundamentals_rest.json'); if(fs.existsSync('studies_rest'))fs.cpSync('studies_rest','dist/studies_rest',{recursive:true});

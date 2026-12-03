@@ -28,6 +28,6 @@ html,body{margin:0;background:#0b0f12;color:#e6e9ee;font-family:system-ui,"Segoe
 [data-theme=light] #boot .bt-h,[data-theme=light] #boot .bt-l{background:#dde3ea}
 [data-theme=light] #boot .bt-n{color:#5a6675}
 </style></head>
-<body><div id="boot" dir="rtl"><div class="bt-bar"><span class="bt-t">أسهمي</span></div><div class="bt-pad"><div class="bt-h"></div><div class="bt-card"><div class="bt-l a"></div><div class="bt-l b"></div><div class="bt-l c"></div></div><p class="bt-n" role="status"><span class="bt-dot"></span>بحمّل...</p></div></div><div id="root"></div><script src="app.js"></script>
+<body><div id="boot" dir="rtl"><div class="bt-bar"><span class="bt-t">أسهمي</span></div><div class="bt-pad"><div class="bt-h"></div><div class="bt-card"><div class="bt-l a"></div><div class="bt-l b"></div><div class="bt-l c"></div></div><p class="bt-n" role="status"><span class="bt-dot"></span>بحمّل...</p></div></div><div id="root"></div><script type="module" src="app.js"></script>
 <script>if('serviceWorker' in navigator){var had=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!rl){rl=true;location.reload()}});addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update();document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update()})})})}</script>
 </body></html>
