@@ -19,7 +19,7 @@ import { Link, useParams } from './shim';
 import { StockChart } from './Chart';
 import { usePrelim, IdxBlockedNote, PrelimTag } from './prelim';
 import { rows as mkRows, resample, RANGES, TF_AR, TF } from './indic';
-import { NoteCard, SourcesBar } from './srcs';
+import { NoteCard, SourcesBar } from './srcs_lazy';
 import { stampNote } from './scen_core';
 import { ScenarioBlock, TeamBlock, StudyMeta, Glossary } from './scen_lazy';
 import { useClientStock } from './clientidx';
