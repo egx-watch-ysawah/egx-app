@@ -8,11 +8,11 @@ const S = await import('./rangesSlim.ts');
 let bad = 0; const t = (n: string, c: boolean, x: any = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n, c ? '' : x); if (!c) bad++; };
 const raw = JSON.parse(slimText); const codes = Object.keys(raw.rows);
 const uni = JSON.parse(fs.readFileSync('universe.json', 'utf8')); const all = new Set([...uni.egx30, ...uni.egx70, ...uni.others]);
-t('V1 slim has 233 rows, one per listed code', codes.length === 233 && [...all].every((c: any) => raw.rows[c]), [codes.length, [...all].filter((c: any) => !raw.rows[c]).slice(0, 5)]);
+t('V1 slim has 228 rows, one per listed code', codes.length === 228 && [...all].every((c: any) => raw.rows[c]), [codes.length, [...all].filter((c: any) => !raw.rows[c]).slice(0, 5)]);
 const KEYS = ['status', 'range', 'confidence_ar', 'confidence_level', 'tier', 'width_pct', 'price', 'price_marker'];
 let nPb = 0; const diff: string[] = [];
 for (const c of codes) { const f = 'studies_rest/studies_rest/pb/' + c + '.json'; if (!fs.existsSync(f)) continue; nPb++; const p = JSON.parse(fs.readFileSync(f, 'utf8')); const r = raw.rows[c]; for (const k of KEYS) if (JSON.stringify(p[k] ?? null) !== JSON.stringify(r[k] ?? null)) diff.push(c + '.' + k); }
-t('V2 slim equals the pb/CODE.json cards in this tree for all ' + nPb + ' codes (' + KEYS.length + ' fields each)', nPb === 233 && diff.length === 0, diff.slice(0, 8));
+t('V2 slim equals the pb/CODE.json cards in this tree for all ' + nPb + ' codes (' + KEYS.length + ' fields each)', nPb === 228 && diff.length === 0, diff.slice(0, 8));
 const a = await S.loadSlim(); const b = await S.loadSlim();
 t('V3 one fetch serves every card (second call cached)', calls === 1 && a === b && !!a, calls);
 t('V4 ABUK range and confidence come from the file', S.slimOf(a, 'ABUK')!.range!.low === 52.27 && S.slimOf(a, 'abuk')!.confidence_level === 'medium' && /^ثقة متوسطة/.test(S.slimOf(a, 'ABUK')!.confidence_ar!));
@@ -26,7 +26,7 @@ t('V7 slim fetch uses default caching with a 8 s abort', S.SLIM_ABORT_MS === 800
 t('V8 the comparison-tab range line shows the file confidence text', rc.includes('{confTxt ? <p data-range-conf="1"') && rc.includes('slimOf(slim, code)') && rc.includes('conf.confidence_ar'));
 // failure is not cached: 3 failed tries give null, the next call fetches again and gets the file (fresh module copy)
 { const F: any = await import('./rangesSlim.ts?fail'); mode = 'throwall'; calls = 0; const r1 = await F.loadSlim(); const c1 = calls; mode = 'ok'; const r2 = await F.loadSlim();
-  t('V9 three failed tries return null, and the failure is not cached (next call returns the file)', r1 === null && c1 === 3 && !!r2 && Object.keys(r2).length === 233, [r1, c1, r2 && Object.keys(r2).length]); }
+  t('V9 three failed tries return null, and the failure is not cached (next call returns the file)', r1 === null && c1 === 3 && !!r2 && Object.keys(r2).length === 228, [r1, c1, r2 && Object.keys(r2).length]); }
 // the build ships the file
 { const bm = fs.readFileSync('build.mjs', 'utf8'); t('V10 build.mjs copies ranges_slim.json into dist/fairvalue', /for\(const f of \[[^\]]*'ranges_slim\.json'[^\]]*\]\)if\(fs\.existsSync\('fairvalue\/'\+f\)\)/.test(bm));
   t('V11 dist/fairvalue/ranges_slim.json exists and is the same file (run after node build.mjs)', fs.existsSync('dist/fairvalue/ranges_slim.json') && fs.readFileSync('dist/fairvalue/ranges_slim.json', 'utf8') === slimText); }
