@@ -107,11 +107,16 @@ jobs:
           done
           python3 test_close_build.py || fail=1
           [ "$fail" = 0 ]
+      - name: 7. Comeback check for the 45 removed codes (report only, writes comeback_report.json, never touches the universe or any stock file, a failure only warns)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: python3 scripts/comeback_check.py "${{ steps.gate.outputs.session }}" --out comeback_report.json
       - name: Commit and push (only when every check passed)
         if: steps.gate.outputs.run == 'true'
         run: |
           S="${{ steps.gate.outputs.session }}"
           git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
+          [ -f comeback_report.json ] && git add comeback_report.json
           git add store fairvalue studies_rest flow_signal.json 'flow_combo_*.json' data.json egx30_level.json signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json 2>/dev/null || true
           git diff --cached --quiet && { echo "nothing changed"; exit 0; }
           git commit -q -m "data: close build $S"
