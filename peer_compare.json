@@ -1,6 +1,6 @@
 {
  "price_session": "2026-12-03",
- "generated_utc": "2026-12-03T15:56:09Z",
+ "generated_utc": "2026-12-03T16:56:54Z",
  "source": "TradingView scanner egypt/scan (single source, not cross-checked, reuse terms unverified)",
  "expected_session": "2026-12-03",
  "up_to_date": true,
@@ -425,7 +425,7 @@
    "price_session": "2026-12-03",
    "price": 14.77,
    "pb": 2.15,
-   "pe": null,
+   "pe": 19.03,
    "n_pb": 7,
    "median_pb": 2.7,
    "vs_pb": "cheaper",
@@ -447,13 +447,13 @@
    ],
    "comparable_pe": false,
    "range_pe_show": false,
-   "reason_pe": "no_own_figure",
+   "reason_pe": "no_peers",
    "quality_pb": "ok",
    "quality_pe": "none",
    "quality": "ok",
    "quality_reason": null,
    "pe_secondary": false,
-   "note": "Group combines the two feed chemicals industries (Specialty and Agricultural) because Specialty alone has too few stocks with figures. Both are chemical producers in the same feed sector. The feed has no own P/E for this stock."
+   "note": "Group combines the two feed chemicals industries (Specialty and Agricultural) because Specialty alone has too few stocks with figures. Both are chemical producers in the same feed sector. Fewer than 3 peers with a P/E in the feed group, so no P/E comparison."
   },
   "ABUK": {
    "group": "Chemicals: Agricultural",
@@ -2908,7 +2908,7 @@
    "feed_industry": "Pharmaceuticals: Major",
    "price_session": "2026-12-03",
    "price": 315.65,
-   "pb": 8.79,
+   "pb": 7.24,
    "pe": 13.86,
    "n_pb": 9,
    "median_pb": 5.25,
@@ -6309,5 +6309,5 @@
    "card_price_note": "card price 13.66 on 2026-12-01; this row is the live scan session 2026-12-03"
   }
  },
- "checked_utc": "2026-12-03T15:56:09Z"
+ "checked_utc": "2026-12-03T16:56:54Z"
 }
