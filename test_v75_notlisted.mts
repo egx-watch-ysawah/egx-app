@@ -9,7 +9,7 @@ const live = ['COMI', 'ORHD', 'HRHO'];
 t('N1 the 20 deleted codes (15 named + 5 removed) all give not-found', gone.length === 20 && gone.every(c => U.notListed(uni, c) === true), gone.filter(c => !U.notListed(uni, c)));
 t('N2 the 3 live codes still open', live.every(c => U.notListed(uni, c) === false), live.filter(c => U.notListed(uni, c)));
 t('N3 lower case and an alias resolve like the code (comi opens, AIHC opens as AIH)', U.notListed(uni, 'comi') === false && U.notListed(uni, 'AIHC') === false);
-t('N4 every one of the 232 listed codes opens', [...uni.s30, ...uni.s70, ...uni.sO].every((c: string) => !U.notListed(uni, c)));
+t('N4 every one of the 228 listed codes opens', [...uni.s30, ...uni.s70, ...uni.sO].every((c: string) => !U.notListed(uni, c)));
 t('N5 while universe.json is loading or missing nothing is hidden by this rule', U.notListed(undefined, 'DEIN') === false && U.notListed(null as any, 'DEIN') === false);
 const I = fs.readFileSync('idx.tsx', 'utf8');
 t('N6 IdxStock uses the rule before the page and waits for the universe', I.includes('if (notListed(UL, kc)) return <div') && I.includes('UL === undefined) return'));
