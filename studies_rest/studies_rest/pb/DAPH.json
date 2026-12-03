@@ -1,111 +1,111 @@
 {
   "code": "DAPH",
   "name_ar": "التعمير والاستشارات الهندسية (تعمير)",
-  "price": 90.44,
+  "price": 89.8,
   "status": "range",
-  "basis": "مكرر القيمة الدفترية من 1.445 لـ 2.008 على القيمة الدفترية 24 جنيه للسهم",
+  "basis": "مكرر القيمة الدفترية من 1.418 لـ 1.995 على القيمة الدفترية 24 جنيه للسهم",
   "range": {
-    "low": 34.68,
-    "base": 44.16,
-    "high": 48.18
+    "low": 34.02,
+    "base": 44.76,
+    "high": 47.88
   },
-  "width_pct": 38.9,
+  "width_pct": 40.7,
   "width_definition": "high/low - 1",
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 87.7,
+  "above_range_pct": 87.6,
   "below_range_flag": false,
   "below_range_pct": null,
-  "headline_ar": "السعر 90.44 فوق النطاق التقريبي (34.68 إلى 48.18) بحوالي 87.7%.",
+  "headline_ar": "السعر 89.80 فوق النطاق التقريبي (34.02 إلى 47.88) بحوالي 87.6%.",
   "multiples": {
-    "low": 1.445,
-    "base": 1.84,
-    "high": 2.0075,
-    "labels": "مكرر القيمة الدفترية من 1.445 (الربع الأول) لـ 2.008 (الربع الأعلى) في 12 شركة، والوسيط 1.84 هو الرقم الأوسط في النطاق"
+    "low": 1.4175,
+    "base": 1.865,
+    "high": 1.995,
+    "labels": "مكرر القيمة الدفترية من 1.418 (الربع الأول) لـ 1.995 (الربع الأعلى) في 12 شركة، والوسيط 1.87 هو الرقم الأوسط في النطاق"
   },
   "peers": [
     {
       "code": "HELI",
       "name": "Heliopolis Housing",
-      "value": 2.53,
-      "date": "2026-12-02",
+      "value": 2.48,
+      "date": "2026-12-03",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "OBRI",
       "name": "El Obour Real Estate Investment",
-      "value": 2.37,
-      "date": "2026-11-26",
+      "value": 2.56,
+      "date": "2026-12-03",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "EHDR",
       "name": "Egyptians Housing Development & Reconstruction",
-      "value": 2.06,
-      "date": "2026-12-02",
+      "value": 2.04,
+      "date": "2026-12-03",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "ORHD",
       "name": "Orascom Development Egypt (S.A.E)",
-      "value": 1.99,
-      "date": "2026-12-02",
+      "value": 1.98,
+      "date": "2026-12-03",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "OCDI",
       "name": "Six of October Development & Investment (SODIC)",
-      "value": 1.96,
-      "date": "2026-12-02",
+      "value": 1.94,
+      "date": "2026-12-03",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "ELSH",
       "name": "El-Shams Housing & Development SA",
-      "value": 1.78,
-      "date": "2026-12-02",
+      "value": 1.76,
+      "date": "2026-12-03",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "TMGH",
       "name": "مجموعة طلعت مصطفى القابضة",
-      "value": 1.76,
-      "date": "2026-12-02",
+      "value": 1.8,
+      "date": "2026-12-03",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "AMER",
       "name": "Amer Group Holding",
-      "value": 1.9,
-      "date": "2026-12-02",
+      "value": 1.93,
+      "date": "2026-12-03",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "PHDC",
       "name": "Palm Hills Development Co.",
-      "value": 1.6,
-      "date": "2026-12-02",
+      "value": 1.57,
+      "date": "2026-12-03",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "PRDC",
       "name": "Pioneers Properties for Urban Development",
-      "value": 0.98,
-      "date": "2026-12-02",
+      "value": 0.96,
+      "date": "2026-12-03",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "EMFD",
       "name": "Emaar Misr for Development SAE",
       "value": 0.92,
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "ELKA",
       "name": "El Kahera Housing",
-      "value": 0.44,
-      "date": "2026-12-02",
+      "value": 0.43,
+      "date": "2026-12-03",
       "source": "feed (TradingView scan)"
     }
   ],
@@ -113,11 +113,11 @@
     "n": 12,
     "mode": "q1_q3",
     "quartiles": "interpolated (linear, position p x (n-1)); even-n median is the average of the two middle values",
-    "q1": 1.445,
-    "median": 1.84,
-    "q3": 2.0075
+    "q1": 1.4175,
+    "median": 1.865,
+    "q3": 1.995
   },
-  "method_ar": "الطريقة: مكرر القيمة الدفترية من 1.445 (الربع الأول) لـ 2.008 (الربع الأعلى) في 12 شركة، والوسيط 1.84 هو الرقم الأوسط في النطاق على القيمة الدفترية للسهم 24 جنيه. الشركة أصولها عقارية ودفترية، فالمقارنة بالقيمة الدفترية.",
+  "method_ar": "الطريقة: مكرر القيمة الدفترية من 1.418 (الربع الأول) لـ 1.995 (الربع الأعلى) في 12 شركة، والوسيط 1.87 هو الرقم الأوسط في النطاق على القيمة الدفترية للسهم 24 جنيه. الشركة أصولها عقارية ودفترية، فالمقارنة بالقيمة الدفترية.",
   "confidence_ar": "ثقة ضعيفة: المقارنة بـ 12 شركة تطوير عقاري والنشاط استشارات هندسية مش تطوير، والعائد على الدفاتر 10.3% في 9 شهور (13.7% لو اتسنى على سنة).",
   "confidence_level": "weak",
   "bvps": 24.0,
@@ -125,7 +125,7 @@
     "النشاط: استشارات هندسية ومشاريع. المقارنة بالقيمة الدفترية لأن أصولها عقارية.",
     "حقوق الملكية 563.7 مليون جنيه على 23.52 مليون سهم = 24.0 جنيه للسهم (قوائم 30 سبتمبر 2026).",
     "الربح 9 شهور 2026: 69.4 مليون جنيه، منها ربح بيع أرض؛ بعد حصة العاملين والمجلس يبقى 58.0 مليون.",
-    "السعر 90.44 يعني حوالي 3.77 مرة الدفترية على دفترية 24.0 جنيه، والمقارنة بـ 12 شركة تطوير عقاري (نفس مجموعة كروت المطورين): من 1.445 مرة (الربع الأول) لـ 2.008 مرة (الربع الأعلى)، والوسيط 1.84 مرة.",
+    "السعر 89.80 يعني حوالي 3.74 مرة الدفترية على دفترية 24.0 جنيه، والمقارنة بـ 12 شركة تطوير عقاري (نفس مجموعة كروت المطورين): من 1.418 مرة (الربع الأول) لـ 1.995 مرة (الربع الأعلى)، والوسيط 1.87 مرة.",
     "حالة القيمة الدفترية 27.59 جنيه (المصدر المتأخر): السعر يبقى حوالي 3.29 مرة الدفترية، والنطاق 39.18 لـ 52.01 جنيه، والسعر فوقه برضه، فالنتيجة مش معلّقة على القيمة الدفترية.",
     "طريقة تانية للمقارنة: الربح المتكرر 9 شهور 58.0 مليون بعد حصة العاملين والمجلس وبدون ربح بيع الأرض، يعني ربح سنة 77.3 مليون وربح سهم 3.29 جنيه؛ على مجموعة التغطية 8.9 لـ 20.0 النطاق يبقى 29.28 لـ 65.80 جنيه والسعر فوقه برضه."
   ],
@@ -148,6 +148,6 @@
   ],
   "tier": 3,
   "review_status": "PASS (market reviewer 03:17)",
-  "as_of": "2026-12-02",
-  "price_date": "2026-12-02"
+  "as_of": "2026-12-03",
+  "price_date": "2026-12-03"
 }
