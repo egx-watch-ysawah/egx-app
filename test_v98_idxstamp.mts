@@ -4,6 +4,7 @@ import fs from 'fs';
 import { prevTradingDay } from './feed';
 let bad = 0; const t = (n: string, c: boolean, x: any = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n, c ? '' : x); if (!c) bad++; };
 const IDX = fs.readFileSync('idx.tsx', 'utf8');
+const GUIDE = fs.readFileSync('guide.tsx', 'utf8');
 
 // A. The session before a date, on the app's own trading-day rule (Sunday to Thursday, holidays out).
 t('A1 Thursday 3 Dec has Wednesday 2 Dec before it', prevTradingDay('2026-12-03') === '2026-12-02', prevTradingDay('2026-12-03'));
@@ -28,5 +29,13 @@ t('D3 the stocks outside the ranking are counted in', IDX.includes('const nX = M
 // E. The header study line says what the page actually shows.
 t('E1 the range is read from every source the page can render one from', IDX.includes('const hasFairRange = !!((pbCard && pbCard.range') && IDX.includes('study.fair_value.range') && IDX.includes('f.fair_value.low_base_high'));
 t('E2 the three outcomes exist and none names a section that does not exist', IDX.includes('ومفيش فيها سعر عادل ولا نطاق لأن مفيش بيانات كافية.') && IDX.includes('والسعر العادل فيها محسوب من القوائم ومكررات شركات شبهه.') && IDX.includes('ومفيش فيها سعر عادل مبني على تاريخ أسعار لأن مفيش تاريخ أسعار.') && !IDX.includes('السعر العادل والخلاصة'));
+// F. A reason line never points at a banner that may not be on the page.
+t('F1 no line points at a jump banner', !IDX.includes('التنبيه فوق') && !GUIDE.includes('التنبيه فوق'));
+t('F2 the jump dates are named from the store file', IDX.includes('const jumpWhen') && IDX.includes('storeJumps') && GUIDE.includes('jumpWhen(s)'));
+// G. The page header resolves the Arabic name for every stock, not only the guarded ones.
+t('G1 the header keeps the page name and uses the table only when the name is the ticker', IDX.includes('{hdrNameOf(code,(unr && unr.name_ar') && IDX.includes('const hdrNameOf') && !IDX.includes('guarded(code)?nameOf(code'));
+t('G2 the jump dates read as a sample, not the full list', IDX.includes("'، منها '") && IDX.includes("' في '"));
+t('G3 VLMRA keeps its own reason', GUIDE.includes('!nop && !s.nohist && s.noind'));
+t('G4 a light page never renders the decision card on the summary tab', GUIDE.includes("tab === 'd' ? (light ? null :"));
 console.log(bad ? 'FAILED ' + bad : 'ALL PASS');
 process.exit(bad ? 1 : 0);
