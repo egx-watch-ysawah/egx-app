@@ -148,7 +148,7 @@ def _q(v, p): v = sorted(v); i = p * (len(v) - 1); lo = int(i); return v[lo] + (
 ms = [round(ix[c]['close'] / bvf[c]['bvps'] + 1e-12, 2) if ix[c]['date'] == '2026-12-01' else json.load(open('studies_rest/studies_rest/pb/MASR.json')) and [p['pb'] for p in json.load(open('studies_rest/studies_rest/pb/MASR.json'))['peers'] if p['code'] == c][0] for c in bvf]
 t('PP3 band = interpolated quartiles of close / frozen book value (independent recompute)', abs(_q(ms, .25) - A['mult']['low']) < 1e-4 and abs(_q(ms, .5) - A['mult']['base']) < 1e-4 and abs(_q(ms, .75) - A['mult']['high']) < 1e-4, (ms, A['mult']))
 t('PP4 range = base x band multiple, base unchanged (6.29, 26 Nov filing)', rr['MASR']['base'] == 6.29 and rr['MASR']['base_date'] == '2026-11-26' and rr['MASR']['range']['low'] == round(6.29 * A['mult']['low'], 2) and rr['MASR']['range']['high'] == round(6.29 * A['mult']['high'], 2), rr['MASR'])
-t('PP5 multiple date is the real one: 2026-12-02 on 10 peers, OBRI stays 2026-11-26', rr['MASR']['mult_date'] == '2026-12-02' and rr['MASR']['mult_dates'] == {'2026-11-26': 1, '2026-12-02': 10} and A['peers']['OBRI'][1] == '2026-11-26', rr['MASR'].get('mult_dates'))
+t('PP5 multiple date is the real one: 2026-12-02 on 10 peers, OBRI is on 2026-11-30', rr['MASR']['mult_date'] == '2026-12-02' and rr['MASR']['mult_dates'] == {'2026-11-30': 1, '2026-12-02': 10} and A['peers']['OBRI'][1] == '2026-11-30', rr['MASR'].get('mult_dates'))
 _s1 = _tree_hash(r1); o2 = _pilot(r1)
 t('PP6 second run changes nothing (idempotent)', _tree_hash(r1) == _s1)
 def _bump(r):

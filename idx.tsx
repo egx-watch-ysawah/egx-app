@@ -13,7 +13,7 @@ import { fetchEgx30Q, fetchLevelQ } from './egx30';
 import { inSessionNow, marketOpenNow, SESSION_CLOSE, baseCloseDate } from './feed';
 import { useLiveStore, overlayRows as overlay } from './livestore';
 import { RefreshBar } from './refresh';
-import { useLivePrices, wildRow, ageMin } from './livepx';
+import { useLivePrices, wildRow, rankMarket, scopeAr, staleMembers, ageMin } from './livepx';
 import { getLc } from './ui2026/HomePanel';
 import { Link, useParams } from './shim';
 import { StockChart } from './Chart';
@@ -77,6 +77,8 @@ function useJson(p: string) {
 // Loading copy for a request that is slow or has failed. One place, so a wording review changes nothing else.
 const SLOW_AR = 'التحميل واخد وقت أطول من المعتاد، وبيحاول تاني...';
 const NETFAIL_AR = 'مقدرتش أحمل بيانات السهم دلوقتي. جرب تحدّث الصفحة.';
+// One line under the three ranking tabs, saying the ranking covers every app stock (wording approved by Youssef, 3 Dec 2026). SCOPE_ON is the release switch.
+const SCOPE_ON = true;
 const L = ({ children }: { children: React.ReactNode }) => <bdi dir="ltr">{children}</bdi>;
 const fmt = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
 const pc = (v: number) => (v > 0 ? '+' : '') + v.toFixed(2) + '%';
@@ -261,10 +263,14 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const hmCd = (iso: string) => { try { return new Date(iso).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } };
   const snapD = d.snap && d.asof ? (() => { try { return new Date(d.asof).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } })() : '';
   const showPct = (r: any): number | null => ((nty && nty[r.code]) || (cmap && cmap[r.code] === 'USD') || r.over || wildRow(lpf, r.code, r.chg) || (!r.live && !r.date) || (!r.live && r.single_source === true) || (!r.live && !!LD && r.date !== LD) || (!r.live && !!d.snap) || !Number.isFinite(r.chg)) ? null : r.chg;
-  const rows = d.rows.filter((r: any) => !(r.code === 'VLMR') && (nq ? (normQ(r.code) + ' ' + normQ(r.name)).includes(nq) : (r.lists.includes(which)))).slice();
-  // In session with live rows: live rows first in every sort; non-live and rejected rows last (they have no change today).
-  const lk = (r: any) => (r.over || wildRow(lpf, r.code, r.chg) ? 0 : r.live === false ? 0 : 1);
-  rows.sort((a: any, b: any) => (d.nLive ? lk(b) - lk(a) : 0) || (sort === 'val' ? (b.val || 0) - (a.val || 0) : sort === 'up' ? ((b.over || wildRow(lpf, b.code, b.chg)) ? -99 : b.chg ?? -99) - ((a.over || wildRow(lpf, a.code, a.chg)) ? -99 : a.chg ?? -99) : ((a.over || wildRow(lpf, a.code, a.chg)) ? 99 : a.chg ?? 99) - ((b.over || wildRow(lpf, b.code, b.chg)) ? 99 : b.chg ?? 99)));
+  // The three tabs rank every app stock from live_prices.json, not only this list. Rows the writer excludes (rejected, prev_mismatch, held_back) are out of all three tabs.
+  const byCode: Record<string, any> = {}; (d.rows || []).forEach((r: any) => { byCode[r.code] = r; });
+  const nmOf = (code: string): string => { const b = byCode[code] || {}; return b.name || (UNL && UNL.names && UNL.names[code]) || (UNL && UNL.map && UNL.map[code] && (UNL.map[code] as any).name_ar) || ((DATA as any).stocks && (DATA as any).stocks[code] && (DATA as any).stocks[code].name) || code; };
+  const rows = rankMarket(lpf, sort, byCode).map((x: any) => ({ ...(x.base || {}), code: x.code, name: arName(x.code, nmOf(x.code)), price: x.price, chg: x.chg, val: x.val, vol: x.vol, date: x.date || (x.base && x.base.date), lists: (x.base && x.base.lists) || [], live: true, votes: x.base && x.base.votes, ok: x.base && x.base.ok, full: x.base && x.base.full })).filter((r: any) => !nq || (normQ(r.code) + ' ' + normQ(r.name)).includes(nq));
+  // A member of this list with no live row today stays on the page: last close, its date, and no % change. It sits below the ranking, which is unchanged.
+  const inRank = new Set(rows.map((r: any) => r.code));
+  const noLive = staleMembers(d.rows || [], inRank, which).filter((r: any) => !nq || (normQ(r.code) + ' ' + normQ(r.name)).includes(nq));
+  const allRows = rows.concat(noLive);
   const nShown = rows.filter((r: any) => r.live && !(r.over || wildRow(lpf, r.code, r.chg))).length;
   const chip = (id: 'val' | 'up' | 'down', n: string) => <button type="button" className={'eg-chip' + (sort === id ? ' on' : '')} onClick={() => setSort(id)}>{n}</button>;
   return <div className="eg-pad ix">
@@ -278,6 +284,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
       <p>الدايرة = عدد الفحوص الفنية الإيجابية من 5 (اتجاه طويل، متوسط، ماكد، RSI، حجم). الخط = إقفال آخر 30 جلسة.</p>
     </ListNote>
     <div className="eg-chips">{chip('val', 'الأعلى تداولًا')}{chip('up', 'الأكثر ارتفاعًا')}{chip('down', 'الأكثر هبوطًا')}</div>
+    {SCOPE_ON ? <p className="eg-note" style={{ margin: '4px 0' }}>{scopeAr(U && U.ok ? U.total : undefined)}</p> : null}
     <p className="eg-note ix-lg"><b>الحجم:</b> عدد الأسهم اللي اتداولت. <b>القيمة:</b> فلوس التداول بالمليون جنيه.</p>
     <p className="chp-x">{xHome.value} {xList.score}</p>
     {!inSessionNow() && tvcL.n > 0 && tvcL.date && LD && tvcL.date > LD ? <p className="eg-note">{'العلامات (فوق وتحت 200 و50) والقراءة الفنية هنا محسوبة على إقفال ' + dmAr(LD) + '، وصفحة السهم محسوبة على إقفال ' + dmAr(tvcL.date)}.</p> : null}
@@ -285,10 +292,10 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
     <IdxBlockedNote live={nShown > 0} cur={LD || undefined} stale={LD ? rows.filter((r: any) => r.date && r.date < LD).length : 0} />
     <ListHead mid="آخر 30 جلسة" />
     {nq && rows.length === 0 && <p className="eg-note">مفيش سهم بالاسم ده في EGX 30 أو EGX 70.</p>}
-    {rows.map((r: any) => {
+    {allRows.map((r: any) => {
       const to = r.full ? '/' + r.code.toLowerCase() : '/s/' + r.code;
       const vl = <><span className="ls-c1"><bdi dir="ltr">{r.vol != null && !(nty && nty[r.code]) ? shortN(r.vol) : '-'}</bdi> <bdi>سهم</bdi></span><span className="ls-c2">{r.val != null && !(nty && nty[r.code]) && !(cmap && cmap[r.code] === 'USD') ? <><bdi dir="ltr">{Math.round(r.val / 1e6).toLocaleString('en-US')}</bdi> <bdi>مليون جنيه</bdi></> : null}</span></>;
-      return <ListRow key={r.code} to={to} off={!(r.ok || r.full) && !(UNL && UNL.cards.includes(String(r.code).toUpperCase()))} name={r.name} code={r.code} flag={<LcFlag code={r.code} small />} tag={nq ? (r.lists.includes('egx30') ? 'EGX 30' : r.lists.includes('egx70') ? 'EGX 70' : '') : undefined} badge={statusBadge(r)} score={voteScore(r)} spark={<ListSpark c={spk && spk[r.code] ? spk[r.code].c : undefined} />} price={nty && nty[r.code] || (r.over || wildRow(lpf, r.code, r.chg)) ? undefined : r.price != null ? unitPx(sv, r.code, fmt(r.price)) : undefined} chg={showPct(r)} na={nty && nty[r.code] ? 'مقيد مؤقتًا ولسه ماتداولش' : cmap && cmap[r.code] === 'USD' ? 'مش معروض بالجنيه' : (r.over || wildRow(lpf, r.code, r.chg)) ? 'حركة اليوم أكبر من حد التداول، فمش بنعرض السعر ولا النسبة' : undefined} volLine={vl} extra={!(nty && nty[r.code]) && !(r.over || wildRow(lpf, r.code, r.chg)) && !(cmap && cmap[r.code] === 'USD') ? <PrelimTag code={r.code} lastOfficial={r.date || null} lastClose={typeof r.close === 'number' ? r.close : null} /> : undefined} />;
+      return <ListRow key={r.code} to={to} off={!(r.ok || r.full) && !(UNL && UNL.cards.includes(String(r.code).toUpperCase()))} name={r.name} code={r.code} flag={<LcFlag code={r.code} small />} tag={nq ? (r.lists.includes('egx30') ? 'EGX 30' : r.lists.includes('egx70') ? 'EGX 70' : '') : undefined} badge={statusBadge(r)} score={voteScore(r)} spark={<ListSpark c={spk && spk[r.code] ? spk[r.code].c : undefined} />} price={nty && nty[r.code] || (r.over || wildRow(lpf, r.code, r.chg)) ? undefined : r.price != null ? unitPx(sv, r.code, fmt(r.price)) : undefined} chg={showPct(r)} na={nty && nty[r.code] ? 'مقيد مؤقتًا ولسه ماتداولش' : cmap && cmap[r.code] === 'USD' ? 'مش معروض بالجنيه' : (r.over || wildRow(lpf, r.code, r.chg)) ? 'حركة اليوم أكبر من حد التداول، فمش بنعرض السعر ولا النسبة' : undefined} volLine={vl} extra={r.staleClose ? <em className="eg-note" style={{ fontStyle: 'normal', fontSize: 12 }}>{'بسعر إقفال ' + dmC(r.staleClose) + ' من غير نسبة'}</em> : !(nty && nty[r.code]) && !(r.over || wildRow(lpf, r.code, r.chg)) && !(cmap && cmap[r.code] === 'USD') ? <PrelimTag code={r.code} lastOfficial={r.date || null} lastClose={typeof r.close === 'number' ? r.close : null} /> : undefined} />;
     })}
     <p className="eg-note">{!inSessionNow() && tvAllFinalWord(d.rows, d.asof) ? tvAllFinalWord(d.rows, d.asof) : !inSessionNow() && tvcL.n > 0 && tvcL.date ? tvPhrase(tvcL, 'لقطة ' + (() => { try { return new Date(d.asof).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return dmAr(String(d.asof).slice(0, 10)); } })() + ' ' + hmC(d.asof)) : <>آخر تحديث للقايمة: <L>{(() => { try { const t = new Date(d.asof); return t.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + t.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return String(d.asof).slice(0, 10); } })()}</L></>} · الأسهم اللي فيها تاريخ ناقص بتظهر بالسعر بس.</p>
   </div>;
