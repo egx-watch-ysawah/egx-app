@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 CAIRO = ZoneInfo('Africa/Cairo')
 SESSION_OPEN, SESSION_CLOSE = 10 * 60, 14 * 60 + 50   # same window as inSessionNow() in feed.ts (Cairo minutes)
 FINAL_AFTER = 15 * 60 + 5                              # after this the day is settled (close price is final)
-HOLD_OLD_CLOSE = ['ARCC', 'CIEB', 'ISPH', 'OBRI', 'TAQA']  # same list as livepx.ts
+HOLD_OLD_CLOSE = []  # same list as livepx.ts (empty since 3 Dec: the five stocks have two-source-confirmed bars through 2 Dec and update live like the rest)
 SCAN_URL = 'https://scanner.tradingview.com/global/scan'  # the endpoint the app itself uses
 
 def now_cairo():
