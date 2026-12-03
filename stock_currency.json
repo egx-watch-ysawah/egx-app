@@ -165,23 +165,6 @@
    "fs_currency": "USD (vendor only)",
    "fs_currency_source": "askborsa says USD; DFM statements not opened",
    "app_fundamentals_currency": "no TradingView fundamentals (blank)"
-  },
-  {
-   "code": "TRTO",
-   "currency": "USD",
-   "source_currency": "TradingView scanner EGX 2026-11-28 14:12 EET: currency=USD, fundamental_currency_code=EGP",
-   "tv_price": 0.059,
-   "tv_volume": 11777,
-   "second_source_kind": "press 2016 only",
-   "second_source_status": "NOT confirmed now",
-   "second_source_says": "Daily News Egypt 2016-05-03 lists Trans Oceans Tours among EGX dollar shares; Mubasher page shows no par value; current quote pages (startamarkets, gurufocus) say USD (same feed)",
-   "second_source_url": "https://dailynewsegypt.com/2016/05/03/stronger-dollar-pushes-foreign-companies-away-from-trading-their-shares-in-egp-on-egx/",
-   "unconfirmed": true,
-   "not_trading_yet": false,
-   "unconfirmed_reason": "price currency confirmed by data vendors only, not by issuer or EGX",
-   "fs_currency": "EGP",
-   "fs_currency_source": "EGX disclosure (FoudaLens news 297362): Egyptian Pound; askborsa and stockanalysis also EGP",
-   "app_fundamentals_currency": "EGP (native)"
   }
  ],
  "twin_usd_lines_not_in_app": [
