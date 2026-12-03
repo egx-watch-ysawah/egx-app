@@ -3,21 +3,21 @@
  "contract": "range.low/base/high = base x mult.low/base/high. base is EPS (method pe) or BVPS (method pb), with its source and date. mult is the peer-panel band with its own source date. The price is not an input to the range: it only sets the marker. Every number here came from the study file: field: = a stored number, derived: = two stated numbers divided (expression in base_source, sentence in base_snippet), text: = transcribed from the file text with the sentence kept in base_snippet, unresolved = not in the file.",
  "studies_dir": "studies_rest/studies_rest/pb",
  "summary": {
-  "files": 232,
+  "files": 227,
   "by_status": {
-   "range": 213,
-   "no_range": 18,
+   "range": 209,
+   "no_range": 17,
    "recorded_point": 1
   },
   "by_base_source": {
-   "field": 161,
-   "text": 47,
+   "field": 158,
+   "text": 46,
    "unresolved": 1,
    "derived": 2
   },
   "by_method": {
-   "pe": 100,
-   "pb": 110,
+   "pe": 98,
+   "pb": 108,
    "unknown": 1
   },
   "unresolved": [
@@ -5809,121 +5809,6 @@
    "base_candidates": 1,
    "base_field_choice": "only candidate"
   },
-  "FCMD": {
-   "code": "FCMD",
-   "as_of": "2026-11-26",
-   "price_date": "2026-11-26",
-   "status": "range",
-   "confidence_level": "very_weak_to_weak",
-   "tier": 3,
-   "stored_range": {
-    "low": 1.69,
-    "base": 3.13,
-    "high": 7.99
-   },
-   "stored_width_pct": 372.8,
-   "method": "pb",
-   "base": 0.559,
-   "base_date": "2026-11-26",
-   "base_source": "field:bvps",
-   "base_snippet": null,
-   "mult": {
-    "low": 3.0149,
-    "base": 5.6076,
-    "high": 14.2926
-   },
-   "mult_source": "مكرر القيمة الدفترية من 3.0149 (أقل رقم) لـ 14.2926 (أعلى رقم) في 3 شركات، والوسيط 5.6076 هو الرقم الأوسط في النطاق",
-   "mult_date": "2026-11-26",
-   "peers": [
-    {
-     "code": "BIOC",
-     "multiple": null,
-     "date": "2026-11-26",
-     "source": "feed (TradingView scan)"
-    },
-    {
-     "code": "SPMD",
-     "multiple": null,
-     "date": "2026-11-26",
-     "source": "feed (TradingView scan)"
-    },
-    {
-     "code": "ISPH",
-     "multiple": null,
-     "date": "2026-11-26",
-     "source": "feed (TradingView scan)"
-    }
-   ],
-   "panel_group": null,
-   "base_candidates": 1,
-   "base_field_choice": "only candidate"
-  },
-  "FERC": {
-   "code": "FERC",
-   "as_of": "2026-11-26",
-   "price_date": "2026-11-26",
-   "status": "range",
-   "confidence_level": "weak",
-   "tier": 1,
-   "stored_range": {
-    "low": 22.5,
-    "base": 29.41,
-    "high": 37.87
-   },
-   "stored_width_pct": 68.3,
-   "method": "pb",
-   "base": 9.63,
-   "base_date": "2026-11-26",
-   "base_source": "text:lines_ar[3]",
-   "base_snippet": "عر 63.02 بيساوي حوالي 6.5 مرة قيمته الدفترية 9.63.",
-   "mult": {
-    "low": 2.336563480865744,
-    "base": 3.053630342182955,
-    "high": 3.9325648817431516
-   },
-   "mult_source": "interpolated quartiles (p x (n-1)) of 6 feed peers; ABUK 3.46 from its own card (73.49 / 21.24 ex-associates) instead of feed 2.875",
-   "mult_date": "2026-11-26",
-   "peers": [
-    {
-     "code": "EGCH",
-     "multiple": 0.46718671803410045,
-     "date": "2026-11-26",
-     "source": "بيانات السوق (TradingView)"
-    },
-    {
-     "code": "MFPC",
-     "multiple": 2.2329977463656885,
-     "date": "2026-11-26",
-     "source": "بيانات السوق (TradingView)"
-    },
-    {
-     "code": "NEDA",
-     "multiple": 2.6472606843659103,
-     "date": "2026-11-26",
-     "source": "بيانات السوق (TradingView)"
-    },
-    {
-     "code": "ABUK",
-     "multiple": 3.46,
-     "date": "2026-11-26",
-     "source": "ABUK card (73.49 / 21.24 ex-associates)"
-    },
-    {
-     "code": "RKAZ",
-     "multiple": 4.0900865089908685,
-     "date": "2026-11-26",
-     "source": "بيانات السوق (TradingView)"
-    },
-    {
-     "code": "EFIC",
-     "multiple": 4.911872016244707,
-     "date": "2026-11-26",
-     "source": "بيانات السوق (TradingView)"
-    }
-   ],
-   "panel_group": null,
-   "base_candidates": 0
-  },
   "FIRE": {
    "code": "FIRE",
    "as_of": "2026-11-26",
@@ -8576,36 +8461,6 @@
    "base_candidates": 1,
    "base_field_choice": "only candidate"
   },
-  "MEGM": {
-   "code": "MEGM",
-   "as_of": "2026-11-26",
-   "price_date": "2026-11-26",
-   "status": "range",
-   "confidence_level": "weak",
-   "tier": 3,
-   "stored_range": {
-    "low": 120.42,
-    "base": 185.36,
-    "high": 270.6
-   },
-   "stored_width_pct": 124.7,
-   "method": "pe",
-   "base": 13.53,
-   "base_date": "2026-11-26",
-   "base_source": "field:eps.main",
-   "base_snippet": null,
-   "mult": {
-    "low": 8.9,
-    "base": 13.7,
-    "high": 20.0
-   },
-   "mult_source": "app reference set (no peer P/E in market data); base = median of set",
-   "mult_date": null,
-   "peers": null,
-   "panel_group": null,
-   "base_candidates": 1,
-   "base_field_choice": "only candidate"
-  },
   "MENA": {
    "code": "MENA",
    "as_of": "2026-12-01",
@@ -9501,36 +9356,6 @@
    ],
    "panel_group": null,
    "base_candidates": 0
-  },
-  "NAPR": {
-   "code": "NAPR",
-   "as_of": "2026-11-26",
-   "price_date": "2026-11-26",
-   "status": "range",
-   "confidence_level": "very_weak_to_weak",
-   "tier": 3,
-   "stored_range": {
-    "low": 1.7,
-    "base": 2.62,
-    "high": 3.82
-   },
-   "stored_width_pct": 124.7,
-   "method": "pe",
-   "base": 0.1909,
-   "base_date": "2026-11-26",
-   "base_source": "field:eps.main",
-   "base_snippet": null,
-   "mult": {
-    "low": 8.9,
-    "base": 13.7,
-    "high": 20.0
-   },
-   "mult_source": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة)",
-   "mult_date": null,
-   "peers": null,
-   "panel_group": null,
-   "base_candidates": 1,
-   "base_field_choice": "only candidate"
   },
   "NARE": {
    "code": "NARE",
@@ -12629,26 +12454,6 @@
    ],
    "panel_group": null,
    "base_candidates": 0
-  },
-  "TRTO": {
-   "code": "TRTO",
-   "as_of": "2026-11-26",
-   "price_date": "2026-11-26",
-   "status": "no_range",
-   "confidence_level": "none",
-   "tier": 3,
-   "stored_range": null,
-   "stored_width_pct": null,
-   "method": null,
-   "base": null,
-   "base_date": null,
-   "base_source": null,
-   "base_snippet": null,
-   "mult": null,
-   "mult_source": null,
-   "mult_date": null,
-   "peers": null,
-   "panel_group": null
   },
   "TWSA": {
    "code": "TWSA",
