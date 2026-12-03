@@ -8,7 +8,7 @@ This is a standing automated fetch of ~120 public chart series once per trading 
 import argparse, datetime, json, os, sys, time
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-HELD = ('ASCM', 'SWDY', 'AMIA')
+HELD = ('SWDY', 'AMIA')
 def tv_only_codes(root):
     out = []
     for fn in sorted(os.listdir(os.path.join(root, 'store'))):
