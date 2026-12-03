@@ -9,7 +9,25 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="أسهمي"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>أسهمي</title>
-<link rel="stylesheet" href="app.css"></head>
-<body><div id="root"></div><script src="app.js"></script>
+<link rel="stylesheet" href="app.css">
+<style>
+html,body{margin:0;background:#0b0f12;color:#e6e9ee;font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+#boot{min-height:100vh;background:#0b0f12}
+#boot .bt-bar{height:56px;display:flex;align-items:center;padding:0 16px;background:#111822;border-bottom:1px solid #1e252f}
+#boot .bt-t{font-size:17px;font-weight:600;letter-spacing:0}
+#boot .bt-pad{padding:16px}
+#boot .bt-h{height:18px;width:46%;border-radius:6px;background:#1e252f;margin:8px 0 16px}
+#boot .bt-card{background:#111822;border:1px solid #1e252f;border-radius:14px;padding:14px}
+#boot .bt-l{height:12px;border-radius:6px;background:#1e252f;margin:10px 0}
+#boot .bt-l.a{width:72%}#boot .bt-l.b{width:44%}#boot .bt-l.c{width:88%}
+#boot .bt-n{margin:14px 0 0;font-size:14px;color:#b4bac4}
+#boot .bt-dot{display:inline-block;width:8px;height:8px;border-radius:4px;background:#25b896;margin-inline-end:6px;vertical-align:middle}
+[data-theme=light] #boot,[data-theme=light] #boot .bt-bar{background:#f4f6f8;color:#10151c}
+[data-theme=light] #boot .bt-bar{border-bottom-color:#dde3ea}
+[data-theme=light] #boot .bt-card{background:#fff;border-color:#dde3ea}
+[data-theme=light] #boot .bt-h,[data-theme=light] #boot .bt-l{background:#dde3ea}
+[data-theme=light] #boot .bt-n{color:#5a6675}
+</style></head>
+<body><div id="boot" dir="rtl"><div class="bt-bar"><span class="bt-t">أسهمي</span></div><div class="bt-pad"><div class="bt-h"></div><div class="bt-card"><div class="bt-l a"></div><div class="bt-l b"></div><div class="bt-l c"></div></div><p class="bt-n" role="status"><span class="bt-dot"></span>بحمّل...</p></div></div><div id="root"></div><script src="app.js"></script>
 <script>if('serviceWorker' in navigator){var had=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!rl){rl=true;location.reload()}});addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update();document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update()})})})}</script>
 </body></html>
