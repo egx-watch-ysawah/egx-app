@@ -1,7 +1,7 @@
 {
   "as_of": "2026-11-28",
   "source": "repo 83e2e42: idx/index.json (egx30, egx70), studies_rest/pages/index.json (ready, 128), studies_rest/unavailable.json (152); aliases and new listings from this package",
-  "total": 233,
+  "total": 228,
   "egx30": [
     "COMI",
     "EMFD",
@@ -160,8 +160,6 @@
     "EPCO",
     "FAIT",
     "FAITA",
-    "FCMD",
-    "FERC",
     "FIRE",
     "FNAR",
     "FTNS",
@@ -187,7 +185,6 @@
     "LUTS",
     "MAAL",
     "MBEG",
-    "MEGM",
     "MENA",
     "MFSC",
     "MHOT",
@@ -200,7 +197,6 @@
     "MOIN",
     "MOSC",
     "NAHO",
-    "NAPR",
     "NARE",
     "NEDA",
     "NHPS",
@@ -229,7 +225,6 @@
     "SUGR",
     "TALM",
     "TANM",
-    "TRTO",
     "TWSA",
     "TYCN",
     "UBEE",
@@ -242,13 +237,11 @@
     "WKOL"
   ],
   "aliases": {
-    "EGS370O1C013": "NAPR",
-    "EGS385S1C012": "FERC",
     "AIHC": "AIH"
   },
   "new_listings": 2,
   "hidden": [
     "VLMR"
   ],
-  "notes": "others = studied + unavailable codes not in egx30/egx70, after aliases. The live Starta feed has two ISIN rows (EGS370O1C013, EGS385S1C012); they are aliases of NAPR and FERC (both already in 'others'). Not live. v2: NBCC (EGX temporary listing, committee 2026-08-26) added to others after the user confirmed it; total 278 before the alias fix. v3: ISIN row EGS220N1C016 is NBCC (same company), alias added and row removed from others: others 178, total 277. v4 (1 Dec 2026): 25 non-trading codes removed from others on the user's ruling (07:22 Dec 1; MLIC added 07:23, first trade expected 3 Dec 2026): ALXD ANCC CID DCCC EEP EFAC EGS65101C015 EGS65621C012 EGS65861C014 EGS72L31C011 EGS73M81C012 EGWA ELAB ENPI GEOS HDST KNGC PMSC SINA TOUR YAYT GROV OCAP EPPK MLIC. others 178 to 153, total 277 to 252. Aliases SIDC (to CID) and EEPM (to EEP) removed with their targets, 6 aliases to 4. v5 (1 Dec 2026): 15 codes with no trading removed from others on the user's ruling (any line with no trading goes): not yet traded EGOTH MITR MMHC NFCI NMIN NBCC; never traded or no volume in the last two scans with the quoted price unchanged from the last trade ACFR SIEG POCO BIDI RTVC DEIN ICLE MISR GTEX. Alias EGS220N1C016 (NBCC) removed with its target. total 232. v6 (1 Dec 2026): NBCC held back in others at the user's request: he confirmed it as an EGX temporary listing (committee 2026-08-26, par EGP 5, no trade yet), so the no-trading sweep does not apply to it until he says so. Alias EGS220N1C016 restored with it. total 233. v7 (1 Dec 2026): NBCC removed again after the user confirmed its deletion (EGX temporary listing, no trade yet; the hold at v6 is over). Alias EGS220N1C016 removed with it. total 232. v8 (3 Dec 2026): MLIC re-added to others: first trading day 3 Dec 2026 (TradingView chart bar close 13.06, volume 92,818,485; offer price 12.80). total 233."
+  "notes": "others = studied + unavailable codes not in egx30/egx70, after aliases. The live Starta feed has two ISIN rows (EGS370O1C013, EGS385S1C012); they are aliases of NAPR and FERC (both already in 'others'). Not live. v2: NBCC (EGX temporary listing, committee 2026-08-26) added to others after the user confirmed it; total 278 before the alias fix. v3: ISIN row EGS220N1C016 is NBCC (same company), alias added and row removed from others: others 178, total 277. v4 (1 Dec 2026): 25 non-trading codes removed from others on the user's ruling (07:22 Dec 1; MLIC added 07:23, first trade expected 3 Dec 2026): ALXD ANCC CID DCCC EEP EFAC EGS65101C015 EGS65621C012 EGS65861C014 EGS72L31C011 EGS73M81C012 EGWA ELAB ENPI GEOS HDST KNGC PMSC SINA TOUR YAYT GROV OCAP EPPK MLIC. others 178 to 153, total 277 to 252. Aliases SIDC (to CID) and EEPM (to EEP) removed with their targets, 6 aliases to 4. v5 (1 Dec 2026): 15 codes with no trading removed from others on the user's ruling (any line with no trading goes): not yet traded EGOTH MITR MMHC NFCI NMIN NBCC; never traded or no volume in the last two scans with the quoted price unchanged from the last trade ACFR SIEG POCO BIDI RTVC DEIN ICLE MISR GTEX. Alias EGS220N1C016 (NBCC) removed with its target. total 232. v6 (1 Dec 2026): NBCC held back in others at the user's request: he confirmed it as an EGX temporary listing (committee 2026-08-26, par EGP 5, no trade yet), so the no-trading sweep does not apply to it until he says so. Alias EGS220N1C016 restored with it. total 233. v7 (1 Dec 2026): NBCC removed again after the user confirmed its deletion (EGX temporary listing, no trade yet; the hold at v6 is over). Alias EGS220N1C016 removed with it. total 232. v8 (3 Dec 2026): MLIC re-added to others: first trading day 3 Dec 2026 (TradingView chart bar close 13.06, volume 92,818,485; offer price 12.80). total 233. v8 (3 Dec 2026): NAPR MEGM FERC FCMD TRTO removed from others on the user's ruling (relayed by the parent 21:09 and 21:12 Cairo): held-back pages with no usable price. Aliases EGS370O1C013 and EGS385S1C012 removed with them. total 228."
 }
