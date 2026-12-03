@@ -11,6 +11,7 @@ Rules:
  - after the session: one more round, then exit.
  - hard stop at LOOP_MAX_SECONDS (default 5.5 hours) so the job ends before GitHub's 6 hour limit.
 Env for tests: FAKE_NOW, LOOP_SLEEP, LOOP_MAX_ROUNDS, NO_GIT=1.
+ A step that runs longer than LOOP_STEP_TIMEOUT (240 s) is killed and the round goes on; a git call longer than LOOP_GIT_TIMEOUT (120 s) counts as failed.
 """
 import os, subprocess, sys, time
 from live_common import *
@@ -18,8 +19,15 @@ from live_common import *
 FILES = ['live_prices.json', 'egx30_level.json', 'signals_prelim.json', 'signals_votes_intraday.json', 'indices.json']
 STEPS = ['scripts/live_prices.py', 'scripts/egx30_level.py', 'scripts/prelim_sparks.py', 'scripts/intraday_votes.py', 'scripts/indices_live.py']
 
-def sh(cmd, **kw):
-    return subprocess.run(cmd, shell=isinstance(cmd, str), **kw)
+STEP_TIMEOUT = int(os.environ.get('LOOP_STEP_TIMEOUT', '240'))   # one hung step (a stuck fetch or git call) must never stall the whole loop
+GIT_TIMEOUT = int(os.environ.get('LOOP_GIT_TIMEOUT', '120'))
+
+def sh(cmd, timeout=None, **kw):
+    try:
+        return subprocess.run(cmd, shell=isinstance(cmd, str), timeout=timeout or GIT_TIMEOUT, **kw)
+    except subprocess.TimeoutExpired:
+        print('TIMEOUT after %ss: %s' % (timeout or GIT_TIMEOUT, cmd if isinstance(cmd, str) else ' '.join(cmd))); sys.stdout.flush()
+        return subprocess.CompletedProcess(cmd, 124)   # 124 = timed out, the caller treats it as a failure and goes on
 
 def commit():
     if os.environ.get('NO_GIT') == '1':
@@ -59,7 +67,7 @@ def main():
                 continue
             print('session is over'); return
         for s in STEPS:
-            r = sh([sys.executable, s]); print('%s exit %d' % (s, r.returncode)); sys.stdout.flush()
+            r = sh([sys.executable, s], timeout=STEP_TIMEOUT); print('%s exit %d' % (s, r.returncode)); sys.stdout.flush()
         commit(); rounds += 1
         if ph == 'after':
             print('settled after the close, done'); return
