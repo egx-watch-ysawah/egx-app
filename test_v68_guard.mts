@@ -116,13 +116,13 @@ const all=rows.filter((r:any)=>/[0-9\u0660-\u0669][0-9.,\u066b\u066c]*\s*مرة/
 t('served DTO: the only record with a multiple pattern is UTOP',all.length===1&&all[0].code==='UTOP');}
 // Removal of 30 non-trading codes (Youssef, 1 Dec 2026): 277 to 247 by REMOVED_CODES, 232 after the data-side deletions in the final universe.json. The last five are the USD no-trade rule: SEIGA SAIB NDRL GPPL SPHT.
 {const R:any=await import('./removedCodes.ts');const fs4=await import('fs');
-const LIST='ALXD ANCC CID DCCC EEP EFAC EGS65101C015 EGS65621C012 EGS65861C014 EGS72L31C011 EGS73M81C012 EGWA ELAB ENPI GEOS HDST KNGC PMSC SINA TOUR YAYT EPPK GROV OCAP MLIC SEIGA SAIB NDRL GPPL SPHT'.split(' ');
-t('removal: removed set is exactly the 30 codes of the list',R.REMOVED_CODES.size===30&&LIST.length===30&&LIST.every((c:string)=>R.REMOVED_CODES.has(c)));
+const LIST='ALXD ANCC CID DCCC EEP EFAC EGS65101C015 EGS65621C012 EGS65861C014 EGS72L31C011 EGS73M81C012 EGWA ELAB ENPI GEOS HDST KNGC PMSC SINA TOUR YAYT EPPK GROV OCAP SEIGA SAIB NDRL GPPL SPHT'.split(' ');
+t('removal: removed set is exactly the 29 codes of the list (MLIC re-added 3 Dec 2026, first trading day)',R.REMOVED_CODES.size===29&&LIST.length===29&&!R.REMOVED_CODES.has('MLIC')&&LIST.every((c:string)=>R.REMOVED_CODES.has(c)));
 t('removal: isRemoved true for every listed code, any case, plus the old aliases SIDC and EEPM',LIST.every((c:string)=>R.isRemoved(c)&&R.isRemoved(c.toLowerCase()))&&R.isRemoved('SIDC')&&R.isRemoved('EEPM'));
 const uni=JSON.parse(fs4.readFileSync('universe.json','utf8'));const allU=[...uni.egx30,...uni.egx70,...uni.others].map((x:string)=>String(x).toUpperCase());
 const keep=allU.filter((c:string)=>!R.isRemoved(c));
-t('removal: universe minus removed is 232 codes ('+keep.length+')',keep.length===232);
-t('removal: no live code is caught (all 232 pass isRemoved=false; ORHD UTOP NBCC HRHO NAPR)',keep.every((c:string)=>!R.isRemoved(c))&&['ORHD','UTOP','NBCC','HRHO','NAPR','MCKX'].every(c=>!R.isRemoved(c)));
+t('removal: universe minus removed is 233 codes ('+keep.length+', MLIC back in)',keep.length===233);
+t('removal: no live code is caught (all 233 pass isRemoved=false; ORHD UTOP NBCC HRHO NAPR)',keep.every((c:string)=>!R.isRemoved(c))&&['ORHD','UTOP','NBCC','HRHO','NAPR','MCKX'].every(c=>!R.isRemoved(c)));
 const dc=fs4.readFileSync('ui2026/DecisionCard.tsx','utf8'),fsx=fs4.readFileSync('ui2026/FairSix.tsx','utf8'),ot=fs4.readFileSync('others.tsx','utf8');
 const has=(src:string,c:string)=>new RegExp('(?<![A-Za-z0-9])'+c+'(?![A-Za-z0-9])').test(src);
 t('removal: DecisionCard.tsx lists contain none of the 25 ('+LIST.filter((c:string)=>has(dc,c)).join(',')+')',LIST.every((c:string)=>!has(dc,c)));
