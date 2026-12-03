@@ -211,9 +211,11 @@
   "ZEOT": "tv_close_hist.json",
   "ZMID": "tv_close_hist.json"
  },
- "excluded_count": 2,
+ "excluded_count": 4,
  "excluded": {
+  "CIEB": "unconfirmed sessions 2026-11-29, 2026-12-01 and 2026-12-02: TradingView and stockanalysis closes differ by 0.06 to 0.12",
   "CRST": "move -13.9% vs previous close 1.15 (not reconciled)",
-  "DGTZ": "fetch disagrees with stored close on 2026-12-01"
+  "DGTZ": "fetch disagrees with stored close on 2026-12-01",
+  "OBRI": "unconfirmed sessions 2026-12-01 and 2026-12-02: TradingView only, stockanalysis not updated"
  }
 }
