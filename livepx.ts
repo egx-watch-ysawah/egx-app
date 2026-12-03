@@ -10,7 +10,7 @@ export const LIVE_PRICE_ALL = true;
 export const isLiveCode = (k: string) => LIVE_PRICE_ALL || LIVE_PRICE_CODES.includes(String(k).toUpperCase());
 export const STALE_MIN = 20; // a direct feed stamp older than this is stale
 export const FILE_STALE_MIN = 30; // file-based live sources (live_prices.json, signals files): the writer's stamp is the feed stamp, already up to 15 min old
-export const HOLD_OLD_CLOSE = ['ARCC', 'CIEB', 'ISPH', 'OBRI', 'TAQA']; // prev-close mismatch under investigation: stay on the last close until cleared
+export const HOLD_OLD_CLOSE: string[] = []; // same list as live_common.py (empty since 3 Dec 2026)
 export type LivePx = { price: number; chg: number; chg_abs: number; prev: number; volume: number; has_ref?: boolean; last_trade?: boolean; ref_src?: string; ref_date?: string }; // has_ref === false: the writer has no official close for this code, so price only (no change, no arrow)
 export type LiveFile = { fetched_at_utc: string; source?: string; prices: Record<string, LivePx>; held_back?: Record<string, string> } | null;
 import { getIndex } from './sharedidx';
@@ -36,6 +36,33 @@ export function useLivePrices(): LiveFile {
 }
 // A list row whose day move is over the trading limit, or that the writer holds back for a move over 10.5%, shows no price and no change.
 export const wildRow = (f: LiveFile, code: string, chg: number | null | undefined) => Math.abs(chg || 0) > 10.5 || !!(f && f.held_back && f.held_back[code] === 'chg_over_10.5');
+// The three ranking tabs rank every app stock from live_prices.json, not only the list the page was opened on.
+// Out of all three tabs: the writer's rejected and prev_mismatch codes, and every held_back row (old close, no volume today, dormant, over the cap).
+// The 10.5% cap is the same one the rows already use: a move above it keeps its price and drops its %.
+export type RankRow = { code: string; chg: number | null; val: number | null; vol: number | null; price: number; date?: string; base?: any };
+export function rankMarket(f: LiveFile, sort: 'val' | 'up' | 'down', base: Record<string, any> = {}): RankRow[] {
+  if (!f || !f.prices) return [];
+  const off = new Set<string>([...((f as any).rejected || []), ...((f as any).prev_mismatch || []), ...Object.keys((f as any).held_back || {})].map((c: any) => String(c).toUpperCase()));
+  const out: RankRow[] = [];
+  Object.keys(f.prices).forEach(code => {
+    if (off.has(code)) return;
+    const x: any = (f.prices as any)[code]; if (!(x && x.price > 0)) return;
+    const raw = x.has_ref === false || !Number.isFinite(x.chg) ? null : x.chg;
+    const chg = raw != null && Math.abs(raw) > 10.5 ? null : raw;
+    const vol = Number.isFinite(x.volume) && x.volume > 0 ? x.volume : null;
+    out.push({ code, chg, vol, val: vol != null ? x.price * vol : null, price: x.price, date: x.date, base: base[code] });
+  });
+  return out.filter(r => sort === 'val' ? r.val != null : r.chg != null).sort((a, b) => sort === 'val' ? (b.val as number) - (a.val as number) : sort === 'up' ? (b.chg as number) - (a.chg as number) : (a.chg as number) - (b.chg as number));
+}
+// The one line under the three ranking tabs: the ranking covers every app stock. The count is the universe's own total, never a literal.
+// Wording approved by Youssef (3 Dec 2026).
+// A member of the list with no live row today stays on the page: its last close, the close date, and no % change (chg null).
+export function staleMembers(baseRows: any[], rankedCodes: Set<string>, which: string): any[] {
+  return (baseRows || []).filter((r: any) => r && r.code !== 'VLMR' && Array.isArray(r.lists) && r.lists.includes(which) && !rankedCodes.has(r.code) && ((r.close > 0) || (r.price > 0)) && /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || '')))
+    .map((r: any) => ({ ...r, live: false, chg: null, price: r.close > 0 ? r.close : r.price, val: null, vol: null, staleClose: String(r.date).slice(0, 10) }));
+}
+export const scopeAr = (n?: number) => 'الترتيب على كل أسهم التطبيق' + (n && n > 0 ? ' (' + n + ' سهم)' : '') + '، مش على القايمة دي لوحدها.';
+
 export const ageMin = (iso: string) => { const t = Date.parse(iso); return isNaN(t) ? Infinity : (Date.now() - t) / 60000; };
 // A usable live row: in session, listed, not held back, numbers valid. lastClose is the shipped close; a prev that is far from it means the feed and our close disagree, so keep the old close.
 export function liveRow(f: LiveFile, k: string, lastClose?: number): { r: LivePx; stale: boolean } | null {
