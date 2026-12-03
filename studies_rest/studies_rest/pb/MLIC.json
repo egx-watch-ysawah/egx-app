@@ -1,0 +1,46 @@
+{
+  "code": "MLIC",
+  "name_ar": "مصر لتأمينات الحياة",
+  "status": "no_range",
+  "price": 13.06,
+  "basis": "none (recorded point only)",
+  "review_status": null,
+  "range": null,
+  "width_pct": null,
+  "width_definition": "high/low - 1",
+  "price_marker": null,
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": "مفيش نطاق لسهم مصر لتأمينات الحياة. السهم لسه في أول يوم تداول، فبنعرض سعره بس من غير نطاق.",
+  "reference_only": null,
+  "headline_ar": "مفيش نطاق لسهم مصر لتأمينات الحياة. السهم بدأ التداول الخميس 3 ديسمبر 2026 بسعر الطرح 12.80 جنيه، وأول إقفال 13.06 جنيه.",
+  "method_ar": "الطريقة: مفيش نطاق محسوب. السهم اتداول يوم واحد بس، فبنعرض سعره المسجل من غير تقييم.",
+  "lines_ar": [
+    "أول جلسة تداول الخميس 3 ديسمبر 2026: الأعلى 13.24 والأدنى 12.89 والإقفال 13.06 جنيه، وحجم التداول حوالي 93 مليون سهم. سعر الطرح كان 12.80.",
+    "الطرح كان 750 مليون سهم (15% من رأس المال) بيع من شركة مصر القابضة للتأمين بسعر 12.80 جنيه.",
+    "مفيش شركات تأمين حياة تانية في قائمتنا نقارنها بيها."
+  ],
+  "confidence_ar": "ثقة ضعيفة: السهم لسه في أول يوم تداول ومفيش تاريخ سعري.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "أول إقفال 13.06 وحجم التداول (إنتربرايز)",
+      "url": "https://enterpriseam.com/egypt/2026/12/03/misr-life-insurance-debuts-on-egx-as-tmg-targets-triple-the-revenues-by-2031/",
+      "date": "2026-12-03"
+    },
+    {
+      "label": "الأعلى 13.24 (كنكفا)",
+      "url": "https://kunkafa.com/news/misr-life-insurance-egx-debut-dec3",
+      "date": "2026-12-03"
+    }
+  ],
+  "open_caveats": [
+    "السهم اتداول يوم واحد بس",
+    "الإقفال من شارت TradingView وإنتربرايز، ومورد البيانات التاني لسه ما حدّثش"
+  ],
+  "tier": 3,
+  "as_of": "2026-12-03",
+  "price_date": "2026-12-03",
+  "multiples": null,
+  "below_range_pct": null
+}
