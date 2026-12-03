@@ -17,6 +17,8 @@ export const SESSION_OPEN = 10 * 60, SESSION_CLOSE = 14 * 60 + 30, SNAPSHOT_END 
 const HOL_SET = new Set<string>((HOLS as any).dates || []); // one holiday list: egx_holidays.json, also read by live_prices.py
 const pad = (n: number) => String(n).padStart(2, '0');
 export const isTradingDay = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d)).getUTCDay() <= 4 && !HOL_SET.has(y + '-' + pad(m) + '-' + pad(d));
+// The trading session before a date, on the same rule (Sunday to Thursday, holidays out). This is the close a day change is measured from when the price is a later session.
+export const prevTradingDay = (iso: string): string => { if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return ''; const t = new Date(iso + 'T00:00:00Z'); for (let i = 0; i < 12; i++) { t.setUTCDate(t.getUTCDate() - 1); if (isTradingDay(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate())) return t.toISOString().slice(0, 10); } return ''; };
 const cairoMin = () => { const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value])); return { day: isTradingDay(+p.year, +p.month, +p.day), m: +p.hour * 60 + +p.minute }; };
 export function inSessionNow(): boolean { const c = cairoMin(); return c.day && c.m >= SESSION_OPEN && c.m <= SNAPSHOT_END; }
 export function marketOpenNow(): boolean { const c = cairoMin(); return c.day && c.m >= SESSION_OPEN && c.m < SESSION_CLOSE; }
