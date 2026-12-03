@@ -15,7 +15,7 @@ t('A4 a bad date gives nothing rather than a wrong date', prevTradingDay('bad') 
 t('B1 the list stamp comes from the live price file', IDX.includes("const fileAt = lpf && typeof (lpf as any).fetched_at_utc === 'string'"));
 t('B2 the bar gets that stamp, not d.asof', IDX.includes('at={nShown ? atIso : undefined}') && !IDX.includes('at={nShown ? d.asof'));
 t('B3 the note chip gets that stamp', IDX.includes('date={nShown > 0 && atDm ? atDm') && !IDX.includes('hmCd(d.asof)'));
-t('B4 the list footer gets that stamp', IDX.includes('آخر تحديث للقايمة: <L>') && IDX.includes('const t = new Date(atIso);') && !IDX.includes('const t = new Date(d.asof);'));
+t('B4 the list footer keeps its note and no longer repeats the stamp', !IDX.includes('آخر تحديث للقايمة:') && IDX.includes('الأسهم اللي فيها تاريخ ناقص بتظهر بالسعر بس.'));
 
 // C. The change is measured from the previous session, not from the session of the price itself.
 t('C1 the base date is the session before the list close', IDX.includes('const PD = prevTradingDay(LD) || LD;'));
@@ -25,5 +25,8 @@ t('C2 the bar and the note use that base date', IDX.includes('closeDate={PD ? dm
 t('D1 the note counts against the universe total', IDX.includes("const TOT = U && U.ok && (U as any).total > 0 ? (U as any).total : rows.length;"));
 t('D2 the note opens with that total', IDX.includes("' من ' + TOT + ' سهم عليهم '"));
 t('D3 the stocks outside the ranking are counted in', IDX.includes('const nX = Math.max(0, TOT - rows.length) + nO;') && IDX.includes("' سهم مفيش سعر لقطة ليهم في القايمة دي'"));
+// E. The header study line says what the page actually shows.
+t('E1 the range is read from every source the page can render one from', IDX.includes('const hasFairRange = !!((pbCard && pbCard.range') && IDX.includes('study.fair_value.range') && IDX.includes('f.fair_value.low_base_high'));
+t('E2 the three outcomes exist and none names a section that does not exist', IDX.includes('ومفيش فيها سعر عادل ولا نطاق لأن مفيش بيانات كافية.') && IDX.includes('والسعر العادل فيها محسوب من القوائم ومكررات شركات شبهه.') && IDX.includes('ومفيش فيها سعر عادل مبني على تاريخ أسعار لأن مفيش تاريخ أسعار.') && !IDX.includes('السعر العادل والخلاصة'));
 console.log(bad ? 'FAILED ' + bad : 'ALL PASS');
 process.exit(bad ? 1 : 0);
