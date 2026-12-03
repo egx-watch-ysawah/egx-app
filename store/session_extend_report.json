@@ -1,6 +1,6 @@
 {
- "date": "2026-12-02",
- "extended_count": 208,
+ "date": "2026-12-03",
+ "extended_count": 212,
  "extended": {
   "AALR": "TradingView chart fetch",
   "ABUK": "tv_close_hist.json",
@@ -26,6 +26,7 @@
   "AMPI": "TradingView chart fetch",
   "APSW": "TradingView chart fetch",
   "ARAB": "TradingView chart fetch",
+  "ARCC": "tv_close_hist.json",
   "ASPI": "tv_close_hist.json",
   "ATLC": "tv_close_hist.json",
   "ATQA": "tv_close_hist.json",
@@ -42,6 +43,7 @@
   "CEFM": "TradingView chart fetch",
   "CERA": "TradingView chart fetch",
   "CICH": "TradingView chart fetch",
+  "CIEB": "tv_close_hist.json",
   "CIRA": "TradingView chart fetch",
   "CLHO": "tv_close_hist.json",
   "CNFN": "tv_close_hist.json",
@@ -50,6 +52,7 @@
   "COSG": "tv_close_hist.json",
   "CPCI": "TradingView chart fetch",
   "CPME": "TradingView chart fetch",
+  "CRST": "TradingView chart fetch",
   "CSAG": "tv_close_hist.json",
   "DAPH": "tv_close_hist.json",
   "DOMT": "TradingView chart fetch",
@@ -93,7 +96,6 @@
   "GGCC": "TradingView chart fetch",
   "GGRN": "TradingView chart fetch",
   "GIHD": "TradingView chart fetch",
-  "GMCI": "TradingView chart fetch",
   "GOUR": "TradingView chart fetch",
   "GPIM": "tv_close_hist.json",
   "GRCA": "TradingView chart fetch",
@@ -114,6 +116,7 @@
   "IRON": "TradingView chart fetch",
   "ISMA": "tv_close_hist.json",
   "ISMQ": "tv_close_hist.json",
+  "ISPH": "tv_close_hist.json",
   "JUFO": "tv_close_hist.json",
   "KABO": "tv_close_hist.json",
   "KORA": "TradingView chart fetch",
@@ -147,9 +150,9 @@
   "NARE": "TradingView chart fetch",
   "NCCW": "tv_close_hist.json",
   "NEDA": "TradingView chart fetch",
-  "NHPS": "TradingView chart fetch",
   "NINH": "TradingView chart fetch",
   "NIPH": "TradingView chart fetch",
+  "OBRI": "tv_close_hist.json",
   "OCDI": "tv_close_hist.json",
   "OCPH": "TradingView chart fetch",
   "ODIN": "TradingView chart fetch",
@@ -193,6 +196,7 @@
   "SWDY": "tv_close_hist.json",
   "TALM": "TradingView chart fetch",
   "TANM": "TradingView chart fetch",
+  "TAQA": "tv_close_hist.json",
   "TMGH": "tv_close_hist.json",
   "TWSA": "TradingView chart fetch",
   "TYCN": "TradingView chart fetch",
@@ -211,11 +215,10 @@
   "ZEOT": "tv_close_hist.json",
   "ZMID": "tv_close_hist.json"
  },
- "excluded_count": 4,
+ "excluded_count": 3,
  "excluded": {
-  "CIEB": "unconfirmed sessions 2026-11-29, 2026-12-01 and 2026-12-02: TradingView and stockanalysis closes differ by 0.06 to 0.12",
-  "CRST": "move -13.9% vs previous close 1.15 (not reconciled)",
   "DGTZ": "fetch disagrees with stored close on 2026-12-01",
-  "OBRI": "unconfirmed sessions 2026-12-01 and 2026-12-02: TradingView only, stockanalysis not updated"
+  "GMCI": "fetch disagrees with stored close on 2026-12-02",
+  "NHPS": "fetch disagrees with stored close on 2026-12-02"
  }
 }

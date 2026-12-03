@@ -2,31 +2,31 @@
   "code": "MASR",
   "name_ar": "مدينة مصر للإسكان والتعمير",
   "status": "range",
-  "price": 6.7,
+  "price": 6.54,
   "basis": "P/B x interpolated peer quartiles (n=11, 11-name statements-matched developers panel)",
   "review_status": "PASS (market reviewer 08:01)",
   "range": {
-    "low": 10.57,
-    "base": 11.95,
-    "high": 12.74
+    "low": 10.47,
+    "base": 12.14,
+    "high": 12.64
   },
-  "width_pct": 20.5,
+  "width_pct": 20.7,
   "width_definition": "high/low - 1",
   "price_marker": "below",
   "above_range_flag": false,
   "above_range_pct": null,
-  "below_range_pct": -36.6,
+  "below_range_pct": -37.5,
   "no_range_reason_ar": null,
   "reference_only": null,
-  "headline_ar": "السعر 6.70 تحت النطاق التقريبي (10.57 لـ 12.74) بحوالي 36.6%.",
-  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.68 لـ 2.025 مرة (الربع الأول لحد الربع التالت لـ لوحة 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم) على القيمة الدفترية للسهم 6.2916.",
+  "headline_ar": "السعر 6.54 تحت النطاق التقريبي (10.47 لـ 12.64) بحوالي 37.5%.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.67 لـ 2.01 مرة (الربع الأول لحد الربع التالت لـ لوحة 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم) على القيمة الدفترية للسهم 6.2916.",
   "lines_ar": [
     "القيمة الدفترية للسهم 6.29 = (حقوق الملكية 13,368.5 مليون ناقص 176.9 مليون حقوق أقلية) على 2,096.7 مليون سهم، من قوائم 9 شهور 2026.",
-    "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.44، EMFD 0.92، PHDC 1.60، TMGH 1.76، ELSH 1.78، AMER 1.90، OCDI 1.96، ORHD 1.99، EHDR 2.06، OBRI 2.37 (سعر 26 نوفمبر 2026)، HELI 2.53.",
+    "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.43، EMFD 0.92، PHDC 1.57، TMGH 1.80، ELSH 1.76، AMER 1.93، OCDI 1.94، ORHD 1.98، EHDR 2.04، OBRI 2.56 (سعر 3 ديسمبر 2026)، HELI 2.48.",
     "في 8 شركات تانية في بيانات السوق من غير دفتر مؤرخ (ZMID وCOPR وTANM وUNIT وCCRS وNHPS وMAAL وUTOP)، مذكورين للسياق بس ومش داخلين في الحساب. PRDC وDAPH مستبعدين لتعارض أرقامهم، وROTO مستبعدة بالحكم، وGPIM وMENA وEALR مضاعفاتهم مشوهة، وATLC نشاطها تأجير تمويلي.",
-    "السعر 6.70 يعني 1.07 مرة الدفترية."
+    "السعر 6.54 يعني 1.04 مرة الدفترية."
   ],
-  "confidence_ar": "ثقة ضعيفة: 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم، والمضاعفات منتشرة من 0.44 لـ 2.53 مرة.",
+  "confidence_ar": "ثقة ضعيفة: 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم، والمضاعفات منتشرة من 0.43 لـ 2.56 مرة.",
   "confidence_level": "weak",
   "sources": [
     {
@@ -48,27 +48,27 @@
   "open_caveats": [
     "8 feed names without dated books are context only (applied:false)",
     "PRDC/DAPH excluded (conflicting books), ROTO excluded by ruling, GPIM/MENA/EALR distorted, ATLC is leasing",
-    "quartile convention: strict interpolation at p x (n-1) for n=11 (q3 2.025), same convention as all other cards"
+    "quartile convention: strict interpolation at p x (n-1) for n=11 (q3 2.01), same convention as all other cards"
   ],
   "tier": 2,
-  "as_of": "2026-12-02",
-  "price_date": "2026-12-02",
+  "as_of": "2026-12-03",
+  "price_date": "2026-12-03",
   "eps": null,
   "multiples": {
-    "low": 1.68,
-    "base": 1.9,
-    "high": 2.025,
-    "min": 0.44,
-    "max": 2.53,
+    "low": 1.665,
+    "base": 1.93,
+    "high": 2.01,
+    "min": 0.43,
+    "max": 2.56,
     "labels": "interpolated quartiles of the 11-name statements-matched developers panel (self excluded where applicable)"
   },
   "peers": [
     {
       "code": "ELKA",
       "name_ar": null,
-      "pb": 0.44,
-      "price": 1.48,
-      "date": "2026-12-02",
+      "pb": 0.43,
+      "price": 1.45,
+      "date": "2026-12-03",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
@@ -77,88 +77,88 @@
       "name_ar": null,
       "pb": 0.92,
       "price": 12.8,
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "PHDC",
       "name_ar": null,
-      "pb": 1.6,
-      "price": 11.36,
-      "date": "2026-12-02",
+      "pb": 1.57,
+      "price": 11.14,
+      "date": "2026-12-03",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "AMER",
       "name_ar": null,
-      "pb": 1.9,
-      "price": 4.07,
-      "date": "2026-12-02",
+      "pb": 1.93,
+      "price": 4.13,
+      "date": "2026-12-03",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "TMGH",
       "name_ar": "مجموعة طلعت مصطفى القابضة",
-      "pb": 1.76,
-      "price": 85.6,
-      "date": "2026-12-02",
+      "pb": 1.8,
+      "price": 87.5,
+      "date": "2026-12-03",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "ELSH",
       "name_ar": null,
-      "pb": 1.78,
-      "price": 11.07,
-      "date": "2026-12-02",
+      "pb": 1.76,
+      "price": 10.99,
+      "date": "2026-12-03",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "OCDI",
       "name_ar": null,
-      "pb": 1.96,
-      "price": 25.98,
-      "date": "2026-12-02",
+      "pb": 1.94,
+      "price": 25.81,
+      "date": "2026-12-03",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "ORHD",
       "name_ar": "أوراسكوم للتنمية مصر",
-      "pb": 1.99,
-      "price": 11.14,
-      "date": "2026-12-02",
+      "pb": 1.98,
+      "price": 11.06,
+      "date": "2026-12-03",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "EHDR",
       "name_ar": null,
-      "pb": 2.06,
-      "price": 2.14,
-      "date": "2026-12-02",
+      "pb": 2.04,
+      "price": 2.12,
+      "date": "2026-12-03",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "OBRI",
       "name_ar": null,
-      "pb": 2.37,
-      "price": 21.3,
-      "date": "2026-11-26",
+      "pb": 2.56,
+      "price": 22.96,
+      "date": "2026-12-03",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
     {
       "code": "HELI",
       "name_ar": null,
-      "pb": 2.53,
-      "price": 6.6,
-      "date": "2026-12-02",
+      "pb": 2.48,
+      "price": 6.48,
+      "date": "2026-12-03",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
@@ -237,9 +237,9 @@
   ],
   "peer_stats": {
     "n": 11,
-    "q1": 1.68,
-    "median": 1.9,
-    "q3": 2.025,
-    "quartile_method": "strict interpolation at p x (n-1), n=11: q1 1.68, median 1.90, q3 2.025"
+    "q1": 1.665,
+    "median": 1.93,
+    "q3": 2.01,
+    "quartile_method": "strict interpolation at p x (n-1), n=11: q1 1.67, median 1.93, q3 2.01"
   }
 }

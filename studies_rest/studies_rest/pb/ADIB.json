@@ -1,7 +1,7 @@
 {
   "code": "ADIB",
   "name_ar": "مصرف أبو ظبي الإسلامي",
-  "price": 47.8,
+  "price": 47.6,
   "status": "range",
   "basis": "مكرر القيمة الدفترية من 0.9225 لـ 1.525 على القيمة الدفترية 31.62 جنيه للسهم",
   "range": {
@@ -16,7 +16,7 @@
   "above_range_pct": null,
   "below_range_flag": false,
   "below_range_pct": null,
-  "headline_ar": "السعر 47.80 جوه النطاق التقريبي (29.17 إلى 48.22).",
+  "headline_ar": "السعر 47.60 جوه النطاق التقريبي (29.17 إلى 48.22).",
   "multiples": {
     "low": 0.9225,
     "base": 1.055,
@@ -106,5 +106,5 @@
   "tier": 3,
   "review_status": "PASS (market reviewer 03:17)",
   "as_of": "2026-11-26",
-  "price_date": "2026-12-02"
+  "price_date": "2026-12-03"
 }
