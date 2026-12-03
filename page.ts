@@ -9,6 +9,8 @@ let idxDone = false;
 const subs = new Set<() => void>();
 const bump = () => subs.forEach(f => f());
 const bust = () => Math.floor(Date.now() / 300000);
+// Any case in the URL opens the capital-code page: #/s/comi and #/s/COMI are the same stock.
+export const routeCode = (c: any): string => String(c == null ? '' : c).trim().toUpperCase();
 export const hashCode = (): string => { const m = /^#\/(?:s\/)?([A-Za-z0-9]+)/.exec(location.hash); return m ? m[1].toUpperCase() : ''; };
 export const preview = () => /[?&]new(=|&|$)/.test(location.hash);
 export const READY = () => ready;
