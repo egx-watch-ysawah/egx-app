@@ -54,10 +54,13 @@ def app_codes():
 
 MAX_REF_SESSIONS = 5   # a reference close older than this many sessions is not used
 
-def study_ref(c, index_rows, today):
+def study_ref(c, index_rows, today, allow_today_pb=False):
     """(price, 'YYYY-MM-DD') reference for a code with no bars: the later-dated of the idx/index.json close and the pb/CODE.json price.
-    An idx row dated today is an intraday snapshot, not a last-session close, so it is skipped."""
+    An idx row dated today is an intraday snapshot, not a last-session close, so it is skipped.
+    A pb card dated today is a close, not a snapshot: the card is priced from the session close. It counts when
+    allow_today_pb is set, which is the first session of a new listing, where the only reference close IS today's close."""
     ok = lambda p, dt: p > 0 and re.fullmatch(r'\d{4}-\d{2}-\d{2}', dt) and dt < today
+    ok_pb = lambda p, dt: p > 0 and re.fullmatch(r'\d{4}-\d{2}-\d{2}', dt) and (dt < today or (allow_today_pb and dt == today))
     cands = []
     r = index_rows.get(c)
     if r and r.get('ok') is not False:
@@ -72,7 +75,7 @@ def study_ref(c, index_rows, today):
     dt = str(d.get('price_date') or d.get('as_of') or '')[:10]
     try:
         p = float(d.get('price'))
-        if ok(p, dt):
+        if ok_pb(p, dt):
             cands.append((dt, 0, p))
     except Exception:
         pass
@@ -141,7 +144,8 @@ def main():
         if ref is None:
             # no bars for this code: price only (no day change, no arrow). Reference = idx/index.json close, else pb/CODE.json price, each with its own date.
             # Allowed distance: 12% + 3% per extra session after the first since that date, capped at 25%; older than 5 sessions is held. Single source, so never a change.
-            ref_ = study_ref(c, index_rows, today)
+            # the pb card dated today counts only when the scan row itself is today's (a row stamped with another date is not today's price)
+            ref_ = study_ref(c, index_rows, today, allow_today_pb=(stamp.get('date') or today) == today)
             if not ref_:
                 held[c] = 'no_study_close'; continue
             refp, refd = ref_
