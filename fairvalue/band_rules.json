@@ -19,18 +19,18 @@
  "caption_counts": {
   "by_kind": {
    "computed_rule": 36,
-   "coverage": 42,
+   "coverage": 40,
    "estimate": 48,
-   "none": 21,
-   "older_multiples": 85
+   "none": 20,
+   "older_multiples": 83
   },
   "computed_rule": 36,
-  "coverage": 42,
+  "coverage": 40,
   "estimate": 48,
-  "none": 21,
-  "older_multiples": 85,
-  "total_rows": 232,
-  "with_caption": 211
+  "none": 20,
+  "older_multiples": 83,
+  "total_rows": 227,
+  "with_caption": 207
  },
  "captions": {
   "constant": "النطاق ده تقدير، مش محسوب من مضاعفات المقارنين.",
@@ -45,12 +45,12 @@
  },
  "contract": "one band_rule per card; recompute from the stored inputs; no served number is changed here",
  "counts": {
-  "adopt_scan_band": 85,
+  "adopt_scan_band": 83,
   "constant": 44,
-  "coverage_band": 42,
+  "coverage_band": 40,
   "match": 32,
   "method_question": 3,
-  "no_band": 21,
+  "no_band": 20,
   "no_input": 1,
   "pending_visible_change": 3,
   "rounding_fix": 1
@@ -73,7 +73,6 @@
   "RAKT",
   "RAYA",
   "SPIN",
-  "TRTO",
   "TWSA",
   "TYCN",
   "UNIP"
@@ -2931,92 +2930,6 @@
     "low": 0.9925
    }
   },
-  "FCMD": {
-   "base_move_pct": 3.84,
-   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
-   "caption_key": "older_multiples",
-   "edge_moves_pct": {
-    "base": 3.84,
-    "high": 3.97,
-    "low": 0.83
-   },
-   "inputs": {
-    "n_used": 3,
-    "session": "2026-11-30",
-    "source": "scan.peers"
-   },
-   "intended_rule": "peers_mmm",
-   "max_edge_move_edge": "high",
-   "max_edge_move_pct": 3.97,
-   "max_move_edge": "high",
-   "max_move_pct": 3.97,
-   "n_scan_peers": 3,
-   "n_study_peers": 0,
-   "params": {
-    "scan_fallback": true
-   },
-   "recomputed": {
-    "base": 5.823,
-    "high": 14.86,
-    "low": 3.04
-   },
-   "rule": "constant",
-   "scan_date": "2026-11-30",
-   "status": "adopt_scan_band",
-   "store_input": {
-    "file": "fairvalue/band_inputs.json",
-    "n_used": 3,
-    "session": "2026-11-30"
-   },
-   "stored": {
-    "base": 5.6076,
-    "high": 14.2926,
-    "low": 3.0149
-   }
-  },
-  "FERC": {
-   "base_move_pct": 0.72,
-   "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
-   "caption_key": "older_multiples",
-   "edge_moves_pct": {
-    "base": 0.72,
-    "high": 1.59,
-    "low": 1.68
-   },
-   "inputs": {
-    "n_used": 6,
-    "session": "2026-11-30",
-    "source": "scan.peers"
-   },
-   "intended_rule": "peers_quartiles",
-   "max_edge_move_edge": "low",
-   "max_edge_move_pct": 1.68,
-   "max_move_edge": "low",
-   "max_move_pct": 1.68,
-   "n_scan_peers": 6,
-   "n_study_peers": 0,
-   "params": {
-    "scan_fallback": true
-   },
-   "recomputed": {
-    "base": 3.03175,
-    "high": 3.9952,
-    "low": 2.375875
-   },
-   "rule": "constant",
-   "scan_date": "2026-11-30",
-   "status": "adopt_scan_band",
-   "store_input": {
-    "file": "fairvalue/band_inputs.json",
-    "n_used": 6,
-    "session": "2026-11-30"
-   },
-   "stored": {
-    "base": 3.053630342182955,
-    "high": 3.9325648817431516,
-    "low": 2.336563480865744
-   }
-  },
   "FIRE": {
    "caption_ar": null,
    "intended_rule": "peers_quartiles",
@@ -4518,21 +4431,6 @@
     "low": 14.9
    }
   },
-  "MEGM": {
-   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
-   "caption_key": "coverage",
-   "n_scan_peers": 0,
-   "n_study_peers": 0,
-   "params": {},
-   "rule": "coverage_band",
-   "scan_date": null,
-   "status": "coverage_band",
-   "stored": {
-    "base": 13.7,
-    "high": 20.0,
-    "low": 8.9
-   }
-  },
   "MENA": {
    "base_move_pct": 3.44,
    "caption_ar": "النطاق ده محسوب على مضاعفات أقدم، مش على المضاعفات المعروضة.",
@@ -5035,21 +4933,6 @@
     "base": 1.42,
     "high": 3.57,
     "low": 1.04
-   }
-  },
-  "NAPR": {
-   "caption_ar": "النطاق بمجموعة التغطية الثابتة (8.9 و13.7 و20.0 مرة).",
-   "caption_key": "coverage",
-   "n_scan_peers": 0,
-   "n_study_peers": 0,
-   "params": {},
-   "rule": "coverage_band",
-   "scan_date": null,
-   "status": "coverage_band",
-   "stored": {
-    "base": 13.7,
-    "high": 20.0,
-    "low": 8.9
    }
   },
   "NARE": {
@@ -6684,20 +6567,6 @@
     "base": 1.725,
     "high": 1.915,
     "low": 1.6025
-   }
-  },
-  "TRTO": {
-   "caption_ar": null,
-   "intended_rule": "peers_quartiles",
-   "n_scan_peers": 0,
-   "n_study_peers": 0,
-   "rule": "no_band",
-   "scan_date": null,
-   "status": "no_band",
-   "stored": {
-    "base": null,
-    "high": null,
-    "low": null
    }
   },
   "TWSA": {
