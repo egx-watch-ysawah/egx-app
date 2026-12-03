@@ -121,8 +121,8 @@ t('removal: removed set is exactly the 29 codes of the list (MLIC re-added 3 Dec
 t('removal: isRemoved true for every listed code, any case, plus the old aliases SIDC and EEPM',LIST.every((c:string)=>R.isRemoved(c)&&R.isRemoved(c.toLowerCase()))&&R.isRemoved('SIDC')&&R.isRemoved('EEPM'));
 const uni=JSON.parse(fs4.readFileSync('universe.json','utf8'));const allU=[...uni.egx30,...uni.egx70,...uni.others].map((x:string)=>String(x).toUpperCase());
 const keep=allU.filter((c:string)=>!R.isRemoved(c));
-t('removal: universe minus removed is 233 codes ('+keep.length+', MLIC back in)',keep.length===233);
-t('removal: no live code is caught (all 233 pass isRemoved=false; ORHD UTOP NBCC HRHO NAPR)',keep.every((c:string)=>!R.isRemoved(c))&&['ORHD','UTOP','NBCC','HRHO','NAPR','MCKX'].every(c=>!R.isRemoved(c)));
+t('removal: universe minus removed is 228 codes ('+keep.length+', MLIC back in, NAPR MEGM FERC FCMD TRTO out)',keep.length===228);
+t('removal: no live code is caught (all 228 pass isRemoved=false; ORHD UTOP NBCC HRHO)',keep.every((c:string)=>!R.isRemoved(c))&&['ORHD','UTOP','NBCC','HRHO','MCKX'].every(c=>!R.isRemoved(c)));
 const dc=fs4.readFileSync('ui2026/DecisionCard.tsx','utf8'),fsx=fs4.readFileSync('ui2026/FairSix.tsx','utf8'),ot=fs4.readFileSync('others.tsx','utf8');
 const has=(src:string,c:string)=>new RegExp('(?<![A-Za-z0-9])'+c+'(?![A-Za-z0-9])').test(src);
 t('removal: DecisionCard.tsx lists contain none of the 25 ('+LIST.filter((c:string)=>has(dc,c)).join(',')+')',LIST.every((c:string)=>!has(dc,c)));
