@@ -3,10 +3,10 @@
  "note": "delayed 15 minutes, single source, not real-time. has_ref false = no official close in the repo: price only, no day change.",
  "fetched_at_utc": "2026-12-03T12:49:57Z",
  "session_date": "2026-12-03",
- "count": 226,
+ "count": 227,
  "with_change": 215,
  "last_trade": 2,
- "price_only": 11,
+ "price_only": 12,
  "held_by_reason": {
   "status_feed_lag": 1,
   "status_dormant": 1,
@@ -1633,6 +1633,13 @@
    "has_ref": true,
    "src": "tv",
    "ut": 1796300714,
+   "date": "2026-12-03"
+  },
+  "MLIC": {
+   "price": 13.06,
+   "volume": 92818485,
+   "has_ref": false,
+   "src": "tv",
    "date": "2026-12-03"
   },
   "MMAT": {
