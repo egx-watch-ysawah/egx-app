@@ -14,7 +14,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: signals-gen
+  group: close-build
   cancel-in-progress: false
 jobs:
   signals:
