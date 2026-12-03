@@ -3,7 +3,6 @@ import { OthersList } from './others';
 import { GoldTab, goldOn } from './gold/gold';
 import { FileCard, NavLink, Link, Route, Routes, useLocation } from './shim';
 import { DATA } from './data';import { V7Card } from './v7';
-import { StockGuide, OnTab } from './guide';
 import { StockChart, Spark, Ring } from './Chart';
 import { rows as mkRows, resample, RANGES, TF_AR, TF } from './indic';
 import { Ex, X } from './explain';

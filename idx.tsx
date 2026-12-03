@@ -38,7 +38,9 @@ import { TMO_MS, fetchT, miss, retryOnce } from './net';
 import { TopWarn } from './topwarn';
 import { StatusBanner, useCur, useCurMap, useNty, useStatus, useSV, unitPx } from './ui2026/StockStatus';
 import { DecisionCard, CARD_ON } from './ui2026/DecisionCard';
-import { StockGuide, OnTab, isReviewed, reviewedRec, HELD } from './guide';
+import { OnTab, HELD } from './guide_core';
+import { isReviewed, reviewedRec } from './guide_rec';
+import { StockGuide } from './guide_lazy';
 import { AUTO_LABEL, AUTO_NOTE, AUTO_DISCLAIMER, NO_DATA, CARD_TEXT, CARDS, TPL_NOTE, TPL_NAME, FV_METHOD, Tpl } from './fundamentalsText';
 
 const cache: Record<string, Promise<any>> = {};
