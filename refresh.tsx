@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useStarta, loadStarta, getFeed, sourceState, fileAt, disagree, inSessionNow, marketOpenNow } from './feed';
-import { stampNote } from './scen';
+import { stampNote } from './scen_core';
 const hm = (iso?: string) => { try { return new Date(iso as string).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' }); } catch { return ''; } };
 const dmS = (iso?: string) => { try { return new Date(iso as string).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } };
 // Manual refresh: reloads the price feed on demand and says honestly what came back.

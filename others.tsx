@@ -1,4 +1,4 @@
-import { TeamBlock } from './scen';
+import { TeamBlock } from './scen_lazy';
 import { NewsBlock } from './news';
 import { useStudy, StudyLight, StudyLightFair } from './studyrest';
 import { FairInline, FAIR6 } from './ui2026/FairSix';

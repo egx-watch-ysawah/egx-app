@@ -1,5 +1,6 @@
 import { tdA, tdW } from './feed';
 import React, { useEffect, useState } from 'react';
+import { Use } from './scen_core';
 import { NEW, PVN, usePage } from './page';
 import { Ex, X } from './explain';
 import TEAM from './team.json';
@@ -41,7 +42,6 @@ export function ScenarioBlock({ s }: { s: any }) {
     {!thin && has && <p className="eg-note eg-foot">قراءة تاريخية للسعر والتذبذب، مش نصيحة ولا توقع. السعر ممكن يتخطى أي مستوى بفجوة. المؤشرات مشتقة من نفس الأسعار فمش أدلة مستقلة.</p>}
   </>;
 }
-export const Use = ({ children }: { children: React.ReactNode }) => <p className="eg-use"><b>ده بيفيدك في إيه؟</b> {children}</p>;
 const GLOSS: [string, string][] = [
   ['RSI', 'مقياس من 0 لـ100 بيقول السهم اتشرى كتير أو اتباع كتير. فوق 70 يعني صعد بسرعة واحتمال التراجع بيزيد، وتحت 30 يعني نزل بسرعة والارتداد مش مضمون.'],
   ['MACD', 'بيقارن متوسطين لحركة السعر عشان يوريك الزخم بيقوى ولا بيقل. لما يرجع تحت خط الإشارة بتبقى دي علامة إن الزخم بيقل، ولوحده بيطلع إشارات كاذبة كتير.'],
@@ -90,13 +90,3 @@ export function StudyMeta({ code }: { code: string }) {
   </Det>;
 }
 
-// Honest freshness note: "delayed up to 20 minutes" only when the snapshot really is that recent.
-export function stampNote(iso?: string, bound = 20): string {
-  const t = iso ? Date.parse(iso) : NaN;
-  if (!Number.isFinite(t)) return 'مش لحظي';
-  if ((Date.now() - t) / 60000 <= bound) return 'آخر لقطة من أقل من ' + bound + ' دقيقة، مش لحظي';
-  const h = Number(new Date(t).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', hour12: false }));
-  const mm = Number(new Date(t).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }).replace(':', '')) ;
-  if (mm >= 1420) return 'إقفال آخر جلسة، السوق مقفول، مش لحظي';
-  return h < 10 ? 'قبل فتح السوق (10:00): آخر لقطة معانا، مش لحظي' : 'آخر لقطة معانا، أقدم من ' + bound + ' دقيقة، مش لحظي';
-}
