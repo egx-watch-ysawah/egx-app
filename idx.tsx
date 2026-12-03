@@ -34,6 +34,7 @@ import { V7Card, isV7, useFairNew } from './v7';
 import { FAIR6 } from './ui2026/FairSix';
 import { FlowCombo } from './ui2026/FlowCombo';
 import { NEW, PVN, routeCode, usePage, usePageGate } from './page';
+import { TMO_MS, fetchT, miss, retryOnce } from './net';
 import { TopWarn } from './topwarn';
 import { StatusBanner, useCur, useCurMap, useNty, useStatus, useSV, unitPx } from './ui2026/StockStatus';
 import { DecisionCard, CARD_ON } from './ui2026/DecisionCard';
@@ -61,12 +62,21 @@ const AR_NAMES: Record<string, string> = {
   PRDC: 'بايونيرز بروبرتيز',
 };
 const arName = (code: string, name: string) => (/[A-Za-z]{3}/.test(String(name || '')) && AR_NAMES[code]) || name;
-const getJson = (p: string) => p === 'idx/index.json' ? getIndex().then(x => { if (!x) throw new Error(p); return x; }) : cache[p] || (cache[p] = (/^idx\/[A-Z0-9]+\.json$/.test(p) && p !== 'idx/index.json' ? hasFile('idx', p.slice(4, -5)) : Promise.resolve(true)).then(h => { if (!h) throw new Error(p); return fetch(p, { cache: 'no-store' }); }).then(r => { if (!r.ok) throw new Error(p); return r.json(); }));
+// One read of one file: a missing file (hasFile false or a 404) is a miss and is never retried; a timeout or a network error gets one more try.
+const oneJson = (p: string) => (/^idx\/[A-Z0-9]+\.json$/.test(p) && p !== 'idx/index.json' ? hasFile('idx', p.slice(4, -5)) : Promise.resolve(true)).then(h => { if (!h) throw miss(p); return fetchT(p); }).then(r => { if (!r.ok) throw miss(p); return r.json(); });
+const getJson = (p: string) => p === 'idx/index.json' ? getIndex().then(x => { if (!x) throw new Error(p); return x; }) : cache[p] || (cache[p] = retryOnce(() => oneJson(p)).catch(e => { delete cache[p]; throw e; }));
+// slow: the request is still running past the first timeout, so the page says it is retrying instead of showing an empty loading line.
+// net: the last error was a timeout or a network error, not a file that is missing.
 function useJson(p: string) {
-  const [d, setD] = useState<any>(null); const [e, setE] = useState(false);
-  useEffect(() => { let on = true; getJson(p).then(x => { if (x && Array.isArray(x.rows)) x.rows.forEach((r: any) => { r.name = arName(r.code, r.name); }); else { const mm = /idx\/([A-Z0-9]+)\.json$/.exec(p); if (x && mm) x.name = arName(mm[1], x.name); } on && setD(x); }).catch(() => { delete cache[p]; on && setE(true); }); return () => { on = false; }; }, [p]);
-  return [d, e] as const;
+  const [d, setD] = useState<any>(null); const [e, setE] = useState(false); const [sl, setSl] = useState(false); const [nt, setNt] = useState(false);
+  useEffect(() => { let on = true; setSl(false); setNt(false); const t: any = setTimeout(() => { if (on) setSl(true); }, TMO_MS); const end = () => { clearTimeout(t); if (on) setSl(false); };
+    getJson(p).then(x => { if (x && Array.isArray(x.rows)) x.rows.forEach((r: any) => { r.name = arName(r.code, r.name); }); else { const mm = /idx\/([A-Z0-9]+)\.json$/.exec(p); if (x && mm) x.name = arName(mm[1], x.name); } on && setD(x); }).catch((err: any) => { delete cache[p]; if (on) { setE(true); setNt(!(err && err.miss)); } }).then(end);
+    return () => { on = false; clearTimeout(t); }; }, [p]);
+  return [d, e, sl, nt] as const;
 }
+// Loading copy for a request that is slow or has failed. One place, so a wording review changes nothing else.
+const SLOW_AR = 'التحميل واخد وقت أطول من المعتاد، وبيحاول تاني...';
+const NETFAIL_AR = 'مقدرتش أحمل بيانات السهم دلوقتي. جرب تحدّث الصفحة.';
 const L = ({ children }: { children: React.ReactNode }) => <bdi dir="ltr">{children}</bdi>;
 const fmt = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
 const pc = (v: number) => (v > 0 ? '+' : '') + v.toFixed(2) + '%';
@@ -231,7 +241,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const cmap = useCurMap();
   const nty = useNty();
   const sv = useSV();
-  const [d0, err] = useJson('idx/index.json');
+  const [d0, err, slowL] = useJson('idx/index.json');
   const st = useLiveStore(); const lpf = useLivePrices();
   const U = useUni();
   const UNL = useUN();
@@ -241,7 +251,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const spk = useSpark(); const tvfL = useTvFile();
   const title = which === 'egx30' ? 'EGX 30' : 'EGX 70';
   if (err) return <div className="eg-pad"><h2 className="eg-h">{title}</h2>{which === 'egx30' ? <Ix30 /> : null}<p className="eg-note">مقدرتش أحمل القايمة. جرب تفتح التطبيق تاني.</p></div>;
-  if (!d) return <div className="eg-pad"><h2 className="eg-h">{title}</h2>{which === 'egx30' ? <Ix30 /> : null}<p className="eg-note">بحمّل القايمة...</p></div>;
+  if (!d) return <div className="eg-pad"><h2 className="eg-h">{title}</h2>{which === 'egx30' ? <Ix30 /> : null}<p className="eg-note">{slowL ? SLOW_AR : 'بحمّل القايمة...'}</p></div>;
   const nq = normQ(q); const tvcL = tvCov(tvfL, (d.rows || []).filter((r: any) => r.lists && r.lists.includes(which) && r.live && !r.over && r.code !== 'VLMR')); // after the close, rows with a TradingView close row use the stock page wording
   // One rule for the percent a row shows, used by the row and by the count lines so their numbers match: none for restricted or USD rows, rows over the trade limit, rows with no close date outside live, and a single-source zero (it cannot be told from no data).
   // The list's close date: the date held by the most rows of this list (same rows as the list, VLMR left out); a tie goes to the latest. One outlier row cannot move it.
@@ -343,11 +353,11 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const U0 = useUni();
   const code0 = routeCode(codeP || prm.code || ''); // the route code is case-insensitive
   const code = U0 && U0.ok && /^EGS/i.test(code0) ? U0.canon(code0) : code0; // an alias ISIN opens the canonical stock
-  const [s1, err1] = useJson('idx/' + code + '.json');
+  const [s1, err1, slow1, net1] = useJson('idx/' + code + '.json');
   const [ixN] = useJson('idx/index.json');
   const six = ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'].includes(code); // the six keep data.json first: that path carries the labelled TradingView close bars
   const stName = (ixN && Array.isArray(ixN.rows) && (ixN.rows.find((r: any) => r.code === code) || {}).name) || (s1 && s1.name) || code;
-  const stS = useStoreStock(code, arName(code, stName), STORE_FIRST && !six); // store/CODE.json first, the old sources stay as fallbacks
+  const stS = useStoreStock(code, arName(code, stName), STORE_FIRST && !six); // s, done, slow, fail: a stalled or failed store read is shown, not swallowed // store/CODE.json first, the old sources stay as fallbacks
   // The 6 portfolio stocks have no idx/CODE.json: their bars live in data.json (Starta, plus TradingView days after Starta's last bar). Use them instead of the bar-less client stub.
   const sD: any = ((DATA as any).stocks || {})[code]; const dOk = !!(err1 && ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'].includes(code) && sD && sD.ok && Array.isArray(sD.bars) && sD.bars.length >= 60);
   const cl = useClientStock(code, !!err1 && !dOk && stS.done); // the others facts block (cl.row) stays for every code without an idx file, store or not
@@ -383,8 +393,9 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const tg = (key: keyof typeof t, name: string) => <button type="button" className={'eg-chip' + (t[key] ? ' on' : '')} aria-pressed={t[key]} onClick={() => setT({ ...t, [key]: !t[key] })}>{t[key] ? '✓ ' : ''}{name}</button>;
   if (code === 'VLMR') return <OtherLight code={code} row={null} reason="" />;
   if (stx && (stx.status === 'not_trading_yet' || stx.status === 'new_listing' || stx.status === 'temporary_listing_sme')) return <OtherLight code={code} row={cl.row || null} reason="" />;
-  if (err) return <><OtherLight code={code} row={cl.row || null} reason={cl.fail || ''} unNode={unr && !cl.row && !hasCard ? <div className="gd-sum"><b>{unLabel(code)}:</b> {unReason(code,unr.reason_ar)}</div> : undefined} />{unr && cl.row ? <div className="eg-pad"><div className="gd-sum"><b>{unLabel(code)}:</b> {unReason(code,unr.reason_ar)}</div></div> : null}</>;
-  if (!s) return <div className="eg-pad"><Link className="eg-back" to={back}>← رجوع</Link><p className="eg-note">بحمّل...</p></div>;
+  const hardFail = !!(net1 || stS.fail); // a timeout or a network error: say so, do not present the stock as unlisted
+  if (err && !hardFail) return <><OtherLight code={code} row={cl.row || null} reason={cl.fail || ''} unNode={unr && !cl.row && !hasCard ? <div className="gd-sum"><b>{unLabel(code)}:</b> {unReason(code,unr.reason_ar)}</div> : undefined} />{unr && cl.row ? <div className="eg-pad"><div className="gd-sum"><b>{unLabel(code)}:</b> {unReason(code,unr.reason_ar)}</div></div> : null}</>;
+  if (!s) return <div className="eg-pad"><Link className="eg-back" to={back}>← رجوع</Link><p className="eg-note">{slow1 || stS.slow ? SLOW_AR : hardFail ? NETFAIL_AR : 'بحمّل...'}</p></div>;
   const f = (fund && fund.stocks && fund.stocks[code]) || (fundR && fundR.stocks && fundR.stocks[code]);
   const chartNode = code === 'VLMRA' ? null : <Det title="الشارت" open>
         <div className="eg-rowlab">مدة الشمعة</div><div className="eg-chips">{(['D', 'W', 'M'] as TF[]).map(x => <button type="button" key={x} className={'eg-chip' + (tf === x ? ' on' : '')} onClick={() => { setTf(x); setN(RANGES[x][1][1]); }}>{TF_AR[x]}</button>)}</div>

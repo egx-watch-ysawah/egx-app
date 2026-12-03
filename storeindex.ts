@@ -2,6 +2,7 @@
 // volume, value, date, votes, 5-day change and ATR taken from store/index.json (built from the same store files and the same engine as the stock page). idx/index.json stays the fallback.
 // Rows only the store has (the others list) are not added: that list keeps reading live_prices. live_prices, prelim and the live overlay are not touched.
 import { STORE_FIRST } from './storestock';
+import { fetchT } from './net';
 const fin = (v: any) => typeof v === 'number' && Number.isFinite(v);
 const ymd = (v: any) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
 export function overlayStoreIndex(old: any, si: any): any {
@@ -21,7 +22,7 @@ export function loadStoreIndex(): Promise<any | null> {
   const p = loadStoreIndex0(); siP = p; const clr = () => { if (siP === p) siP = null; }; p.then(clr, clr); return p;
 }
 async function loadStoreIndex0(): Promise<any | null> {
-  try { const r = await fetch('store/index.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }); if (!r.ok) return null; const j = await r.json(); return j && (j.schema === 1 || j.schema === 2 || j.schema === 3) && j.rows && typeof j.rows === 'object' ? j : null; } catch (e) { return null; }
+  try { const r = await fetchT('store/index.json?t=' + Math.floor(Date.now() / 60000)); if (!r.ok) return null; const j = await r.json(); return j && (j.schema === 1 || j.schema === 2 || j.schema === 3) && j.rows && typeof j.rows === 'object' ? j : null; } catch (e) { return null; }
 }
 
 // The spark of every list row: idx/spark.json with each code's line replaced by the store index spark (the last 30 closes of the same store bars as the price), so the line ends on the row's price.

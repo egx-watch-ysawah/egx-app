@@ -1,6 +1,7 @@
 import React from 'react';
 import { buildStock, strengthOf } from './clientidx';
 import { hasFile } from './ui2026/FileIndex';
+import { TMO_MS, fetchT, retryOnce } from './net';
 // Step 2 of the one-store plan: the stock page reads bars from store/CODE.json (written by scripts/store_build.py) and computes the indicators with the same
 // engine as before (buildStock). Display only. The in-session overlay (live_prices.json, prelim_bars.json, intraday votes) is NOT read here and is not changed:
 // live_loop.py keeps reading idx/CODE.json. A store file never carries indicators; bars are used exactly as stored.
@@ -46,14 +47,18 @@ export function storeToStock(code: string, name: string, f: any): any | null {
   }
   return s;
 }
-const cache: Record<string, Promise<any>> = {};
-export const loadStoreFile = (code: string): Promise<any> => cache[code] || (cache[code] = hasFile('store', code).then(h => (h ? fetch('store/' + code + '.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)) : null)).catch(() => null).then(j => { if (!j) delete cache[code]; return j; }));
-export function useStoreStock(code: string, name: string, enabled: boolean): { s: any | null; done: boolean } {
-  const [f, setF] = React.useState<{ code: string; j: any } | null>(null);
-  React.useEffect(() => { if (!enabled) return; let on = true; loadStoreFile(code).then(j => { on && setF({ code, j }); }); return () => { on = false; }; }, [code, enabled]);
+const cache: Record<string, Promise<{ j: any; fail: boolean }>> = {};
+// fail is true only when the file exists but could not be read (timeout or network error), never for a file that is not there.
+export const loadStoreFileX = (code: string): Promise<{ j: any; fail: boolean }> => cache[code] || (cache[code] = hasFile('store', code).then(h => h ? retryOnce(() => fetchT('store/' + code + '.json')).then(r => (r.ok ? r.json().then((j: any) => ({ j, fail: false })) : { j: null, fail: r.status !== 404 })) : { j: null, fail: false }).catch(() => ({ j: null, fail: true })).then((x: any) => { if (!x.j) delete cache[code]; return x; }));
+export const loadStoreFile = (code: string): Promise<any> => loadStoreFileX(code).then(x => x.j);
+// slow: still reading past the first timeout. fail: the file exists but could not be read.
+export function useStoreStock(code: string, name: string, enabled: boolean): { s: any | null; done: boolean; slow: boolean; fail: boolean } {
+  const [f, setF] = React.useState<{ code: string; j: any; fail: boolean } | null>(null);
+  const [sl, setSl] = React.useState(false);
+  React.useEffect(() => { if (!enabled) return; let on = true; setSl(false); const t: any = setTimeout(() => { if (on) setSl(true); }, TMO_MS); loadStoreFileX(code).then(x => { clearTimeout(t); if (on) { setSl(false); setF({ code, j: x.j, fail: x.fail }); } }); return () => { on = false; clearTimeout(t); }; }, [code, enabled]);
   const done = !enabled || (!!f && f.code === code);
   const s = React.useMemo(() => (enabled && f && f.code === code ? storeToStock(code, name, f.j) : null), [f, code, name, enabled]);
-  return { s, done };
+  return { s, done, slow: !!enabled && !done && sl, fail: !!(enabled && f && f.code === code && f.fail) };
 }
 const MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const dAr = (d: string) => (ymd(d) ? +d.slice(8, 10) + ' ' + MON[+d.slice(5, 7) - 1] : '');
