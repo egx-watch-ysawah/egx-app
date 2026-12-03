@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T11:10:51+02:00",
+ "generated_at": "2026-12-03T11:20:54+02:00",
  "session_date": "2026-12-03",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -15,22 +15,29 @@
  "checked": 207,
  "entries": [
   {
+   "code": "AIFI",
+   "name_ar": "أطلس للاستثمار والصناعات الغذائية",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 2.61,
+   "prev_close": 2.61,
+   "live_price": 2.63,
+   "print_time": "2026-12-03T11:07:41+02:00",
+   "seen_at": "2026-12-03T11:20:23+02:00",
+   "state": "مبدئية"
+  },
+  {
    "code": "COPR",
    "name_ar": "COPR",
    "rule": "breakout60",
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 0.511,
    "prev_close": 0.509,
-   "live_price": 0.539,
+   "live_price": 0.531,
    "print_time": "2026-12-03T11:00:35+02:00",
-   "seen_at": "2026-12-03T11:10:35+02:00",
+   "seen_at": "2026-12-03T11:20:45+02:00",
    "state": "مبدئية"
   }
  ],
- "pending": {
-  "AIFI|breakout60": {
-   "ut": 1796288861,
-   "n": 1
-  }
- }
+ "pending": {}
 }
