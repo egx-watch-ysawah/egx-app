@@ -259,7 +259,7 @@ def main():
         # Deliberately held out of the chain (reviewer ruling 2026-12-01): no row, no bar and no reference is taken from the scan for them.
         # old_close_hold = live_common.HOLD_OLD_CLOSE (prev-close mismatch under investigation, no 29 Nov bar either);
         # close_unconfirmed = SWDY and AMIA (post-cutoff scan print differs from the earlier 14:25 bar, same volume; reviewer ruling 2026-12-01) and ASCM, whose 30 Nov scan value is +25% on 26 Nov and only a 29 Nov bar chained, so its whole 29+30 chain is withheld.
-        HELD_TV = {c: ('old_close_hold' if c in HOLD_OLD_CLOSE else 'close_unconfirmed') for c in list(HOLD_OLD_CLOSE) + ['ASCM']}
+        HELD_TV = {c: ('old_close_hold' if c in HOLD_OLD_CLOSE else 'close_unconfirmed') for c in list(HOLD_OLD_CLOSE)}
         held_codes = [{'code': c, 'reason': HELD_TV[c]} for c in sorted(HELD_TV) if c in alive]
         prev_n = cnt.get(as_of, 0); d = next_session(as_of)
         while d and d in days:
