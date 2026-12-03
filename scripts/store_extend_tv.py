@@ -10,7 +10,7 @@ Writes store/tv_extend_report.json with the extended and the excluded codes."""
 import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from final_close_rule import is_final
-HELD = {'ASCM': 'close_unconfirmed'}
+HELD = {}
 STARTA, TV = 'Starta Markets', 'TradingView'
 TV_NOTES = ['dividends_not_adjusted', 'splits_unverified']
 MAXMOVE = 0.12; KEEP = 420
