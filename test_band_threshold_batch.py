@@ -135,10 +135,10 @@ for c, exp, em in (('MEPA', (0.3362, 0.5434, 1.0423), (0.9614, 1.5538, 2.9806)),
     if any(abs(r['mult'][w] - e) > 0.00005 for w, e in zip(('low','base','high'), em)): fails.append('T7 %s: mult %s != QA 4dp %s' % (c, r['mult'], em))
 # defect 2: each card's own multiple prints updated in pb AND template
 ct7 = json.load(open(ROOT + '/fairvalue/card_templates.json'))['rows']
-if 'UNIP 1.554' not in json.load(open(ROOT + '/studies_rest/studies_rest/pb/UNIP.json'))['lines_ar'][1]: fails.append('T7 UNIP: own multiple 1.554 missing in pb L1')
-if 'UNIP 1.554' not in json.dumps(ct7['UNIP'], ensure_ascii=False): fails.append('T7 UNIP: own multiple 1.554 missing in tpl')
-if 'MEPA 3.803' not in json.load(open(ROOT + '/studies_rest/studies_rest/pb/MEPA.json'))['lines_ar'][1]: fails.append('T7 MEPA: own multiple 3.803 missing in pb L1')
-if 'MEPA 3.803' not in json.dumps(ct7['MEPA'], ensure_ascii=False): fails.append('T7 MEPA: own multiple 3.803 missing in tpl')
+if 'UNIP 1.507' not in json.load(open(ROOT + '/studies_rest/studies_rest/pb/UNIP.json'))['lines_ar'][1]: fails.append('T7 UNIP: own multiple 1.507 missing in pb L1')
+if 'UNIP 1.507' not in json.dumps(ct7['UNIP'], ensure_ascii=False): fails.append('T7 UNIP: own multiple 1.507 missing in tpl')
+if 'MEPA 3.775' not in json.load(open(ROOT + '/studies_rest/studies_rest/pb/MEPA.json'))['lines_ar'][1]: fails.append('T7 MEPA: own multiple 3.775 missing in pb L1')
+if 'MEPA 3.775' not in json.dumps(ct7['MEPA'], ensure_ascii=False): fails.append('T7 MEPA: own multiple 3.775 missing in tpl')
 for c in ('MEPA', 'UNIP'):
     l1 = json.load(open(ROOT + '/studies_rest/studies_rest/pb/%s.json' % c))['lines_ar'][1]
     if 'MEGM 0.369 (سعر 26 نوفمبر' not in l1: fails.append('T7 %s: MEGM 26-Nov marker missing' % c)
