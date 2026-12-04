@@ -23,10 +23,10 @@
   "lines_ar": [
     "أرباح 9 شهور 2026: 239 مليون جنيه (نمو 55.8%) وإيرادات 2.88 مليار؛ أرباح 2025 كلها 214 مليون (انخفاض 6.4%).",
     "ربح السهم 2.57 لآخر 12 شهرًا (214 ناقص 154 زائد 239 مليون) على 116.78 مليون سهم بعد الأسهم المجانية (0.73 سهم لكل سهم في 2025).",
-    "الشركات المقارنة (أسعار 26 نوفمبر): موبكو 6.7 مرة، أبو قير 9.9 (على آخر سنة مالية ليها - سنتها بتنتهي في يونيو)، سيدبك 14.8. فيركيم اتشالت من الحساب: أرباحها نزلت 70% في 9 شهور 2026 فمكررها (حوالي 32) مش مقروء، وكيما خسرانة.",
+    "الشركات المقارنة (أسعار 26 نوفمبر): موبكو 6.7، أبو قير 9.9 (على آخر سنة مالية ليها - سنتها بتنتهي في يونيو)، سيدبك 14.8. كيما خسرانة فمش داخلة الحساب.",
     "3 شركات مقارنة بس اللي مكررها مقروء، فالنطاق أوسع من العادي."
   ],
-  "confidence_ar": "ثقة ضعيفة: 3 شركات مقارنة بس، ومكرر أبو قير على سنة مالية مختلفة (تنتهي في يونيو)، وفيركيم وكيما اتشالوا لأسباب موثقة.",
+  "confidence_ar": "ثقة ضعيفة: 3 شركات مقارنة بس، ومكرر أبو قير على سنة مالية مختلفة (تنتهي في يونيو)، وكيما اتشالت لأسباب موثقة.",
   "confidence_level": "weak",
   "eps": {
     "base": 2.57,
@@ -63,14 +63,6 @@
       "pe": 14.8,
       "date": "2026-11-26",
       "source": "TTM built: FY25 1,130m (Mubasher) - 9M25 1,503m + 9M26 1,496m (Al Mal) = 1,123m, EPS 0.99 on 1,134m shares; price 14.7 TradingView"
-    },
-    {
-      "name": "Ferchem Misr (FERC)",
-      "pe": 32.5,
-      "date": "2026-11-26",
-      "source": "TTM built: FY25 2,184m (Arab Finance/Zawya) - 9M25 2,009m + 9M26 601m (Al Mal) = 776m, EPS 1.94 on 400m shares; price 63.02 TradingView",
-      "excluded_from_stats": true,
-      "exclusion_reason": "9M 2026 profit down 70%, multiple not readable"
     }
   ],
   "peer_stats": {
@@ -78,7 +70,7 @@
     "median": 9.9,
     "q3": 14.8,
     "n": 3,
-    "note": "only 3 readable fertilizer peers; FERC and EGCH excluded with documented reasons"
+    "note": "only 3 readable fertilizer peers; EGCH excluded with a documented reason"
   },
   "sources": [
     {
@@ -115,16 +107,6 @@
       "label": "Al Mal: SKPC 9M 2026 profit 1.496bn",
       "url": "https://almalnews.com/2142021/",
       "date": "2026-10-19"
-    },
-    {
-      "label": "Al Mal: FERC 9M 2026 profit 601m (-70%)",
-      "url": "https://almalnews.com/2146763/",
-      "date": "2026-11-12"
-    },
-    {
-      "label": "Zawya/Arab Finance: FERC FY2025 profit 2.184bn",
-      "url": "https://www.zawya.com/en/capital-markets/equities/egypt-ferchem-masr-reports-4-238-yoy-leap-in-2025-profits-spsrkcr0",
-      "date": "2026-03-09"
     },
     {
       "label": "TradingView scanner (prices, shares)",
