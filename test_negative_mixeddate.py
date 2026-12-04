@@ -8,7 +8,7 @@ TMP = '/tmp/t41neg'
 subprocess.check_call(['bash', '-c', 'rm -rf %s && cp -r %s %s' % (TMP, SRC, TMP)])
 pb_p = os.path.join(TMP, 'studies_rest/studies_rest/pb/UNIP.json')
 pb = json.load(open(pb_p))
-old = 'MEGM 0.369 (سعر 26 نوفمبر، مفيش تداول من وقتها)'
+old = 'MEGM 0.369 (سعر 26 نوفمبر، والسهم مش بتداول من أبريل 2022)'
 assert old in pb['lines_ar'][1], 'fixture anchor missing in pb'
 pb['lines_ar'][1] = pb['lines_ar'][1].replace(old, 'MEGM بسعر 0.3689')
 json.dump(pb, open(pb_p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
