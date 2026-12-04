@@ -2876,6 +2876,11 @@
     "source": "inputs.json MEPA base (text:foudalens.com/disclosures/MEPA.CA/financial_statement/2026-11-16_297874_1.pdf (9M to 30 September 2026): equity 229.0m / 655m shares = 0.3497)",
     "base_date": "2026-09-30"
    }
+  },
+  "RUBX": {
+   "bvps": 3.9163,
+   "source": "pb card: equity 240.93m / 61.52m shares, statements at 30 Sep 2026 (stockanalysis)",
+   "base_date": "2026-09-30"
   }
  }
 }
