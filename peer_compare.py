@@ -393,8 +393,10 @@ MANUAL={
  'AMIA':('Investment holdings (manual group)',['NARE','ASPI','VLMRA','BTFH','ODIN','AIH']),
  'CIEB':('Bank P/B table (manual group)',['FAIT','EXPA','SAUD','CANA','ADIB','COMI','HDBK']),
  # Packaging (1 Dec 2026): one group of four cards, UNIP, MEPA, DTPP and RUBX, so every one of them reads the same names
- # at the same multiples. The set is MEGM, MEPA, UNIP and DTPP and each card excludes itself. RUBX's own book value per
- # share is undated, so RUBX is never a peer inside another card. EPPK is out of every set: suspended 10 Sep 2026.
+ # at the same multiples. The set is MEGM, MEPA, UNIP and DTPP and each card excludes itself. RUBX's book value per share
+ # is dated now (3.9163 = equity 240.93m / 61.52m shares, statements at 30 Sep 2026, 4 Dec 2026) but RUBX is still not a
+ # peer inside another card: its card is the one that reads the group, and the packaging lines keep the four-name set.
+ # EPPK is out of every set: suspended 10 Sep 2026.
  'UNIP':('Packaging (4-name group)',['MEGM','MEPA','DTPP']),
  'MEPA':('Packaging (4-name group)',['MEGM','UNIP','DTPP']),
  'DTPP':('Packaging (4-name group)',['MEGM','UNIP','MEPA']),
@@ -478,7 +480,7 @@ BANK_INDUSTRIES={'Regional Banks','Major Banks'}
 DUP={'VLMR','FAITA'}
 # Not a peer anywhere: EPPK is out of every peer set, MEPA's included (EPPK is suspended).
 # Removed from the app 1 Dec 2026 (no trading, or removed earlier that day); they stay in the feed, so they must never be admitted as a peer.
-NO_PEER={'EPPK','ACFR','BIDI','DEIN','EGOTH','GPPL','GTEX','ICLE','MISR','MITR','MMHC','NBCC','NDRL','NFCI','NMIN','POCO','RTVC','SAIB','SEIGA','SIEG','SPHT'}
+NO_PEER={'FERC','EPPK','ACFR','BIDI','DEIN','EGOTH','GPPL','GTEX','ICLE','MISR','MITR','MMHC','NBCC','NDRL','NFCI','NMIN','POCO','RTVC','SAIB','SEIGA','SIEG','SPHT'}  # FERC added 4 Dec 2026: removed from the app on 3 Dec (remove5), so it is out of every peer group; MEGM is NOT here, it stays a peer on the packaging group with its frozen 26 Nov multiple
 # USD-priced lines (price in USD, not EGP). Kept out of EGP totals and peer medians, so they are excluded as peers everywhere. Their own entries stay; only their peer membership is removed.
 USD={'MOIL','NAHO','GTEX','EGBE','ELAB','ENPI','EGSA','CFGH','PMSC','SAIB','SPHT','NDRL','GPPL'}
 # Stocks the feed does not carry at all (no price, no industry, no figures). They get an empty entry, not a job failure.
