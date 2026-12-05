@@ -1,7 +1,6 @@
 import { unReason, unShort } from './valuationGuard';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from './shim';
-import { FAIR6 } from './ui2026/FairSix';
 import { useUni, UniSub } from './ui2026/Universe';
 import { CARD_ON } from './ui2026/DecisionCard';
 
@@ -27,9 +26,7 @@ export function useUN(): St {
 }
 const CSS = '.un-row{align-items:start}.un-note{grid-column:1/-1;margin-top:4px}.un-badge{display:inline-block;padding:2px 10px;border-radius:999px;background:#ffffff14;color:#cbd5e1;font-size:12px;line-height:1.5}.un-wip{border-radius:12px;white-space:normal;max-width:100%;padding:4px 10px;line-height:1.6}.un-all .ix-r:has(.un-wip){height:auto;min-height:92px;overflow:visible}.un-ok{background:#5eead41a;color:#5eead4}.un-why{margin:6px 0 0;font-size:13px;line-height:1.5;color:#b6c2d4;overflow-wrap:anywhere}.un-all{min-width:0}.un-all .ix-r{display:block}.un-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}.un-top b{font-size:15px;line-height:1.35;min-width:0;overflow-wrap:anywhere}.un-top small{color:#98a8bf;font-size:12px;flex:none}.un-link{display:block;margin:8px 0;padding:11px 12px;border-radius:14px;background:#10203a;border:1px solid #ffffff12;color:inherit;text-decoration:none}.un-link b{display:block;font-size:15px}.un-link small{color:#98a8bf;font-size:12px}';
 if (typeof document !== 'undefined' && !document.getElementById('un-css')) { const el = document.createElement('style'); el.id = 'un-css'; el.textContent = CSS; document.head.appendChild(el); }
-// Stocks in FAIR6 (flow + peers panels) say the study is in progress; everyone else keeps the old wording.
-export const unWip = (code: string) => FAIR6.includes(String(code || '').toUpperCase());
-export const unLabel = (code: string) => (unWip(code) ? 'جاري العمل عليها لحد ما المستندات تكتمل' : 'لسه مفيش دراسة');
+// Every row states its category from the data (kind); the specific reason sits under it, and is dropped when it would repeat the label.
 export const KIND_LABEL: Record<string, string> = {
   filings: 'مستنيين قوائم من الشركة',
   model: 'مش في نموذج التقييم',
