@@ -143,7 +143,7 @@ function IndexSummary({ which, lvl }: { which: 'egx30' | 'egx70'; lvl?: { ms: nu
   </section>;
 }
 
-import { useUN, UnNote, unLabel } from './unavail';
+import { useUN, UnNote, unCat, unWhy } from './unavail';
 import { useUni, UniSub, notListed } from './ui2026/Universe';
 import { hasFile } from './ui2026/FileIndex';
 const normQ = (s: string) => String(s || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
@@ -403,7 +403,7 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const UNS = useUN();
   const unr = UNS && !NEW(code) ? UNS.map[String(code).toUpperCase()] || null : null;
   const hasCard = !!UNS && UNS.cards.includes(String(code).toUpperCase());
-  const unNode = unr && !hasCard ? <div className="gd-sum"><b>{unLabel(code)}:</b> {unReason(code,unr.reason_ar)}</div> : null;
+  const unNode = unr && !hasCard ? <div className="gd-sum">{unWhy(unr) ? <><b>{unCat(unr)}:</b> {unWhy(unr)}</> : <b>{unCat(unr)}</b>}</div> : null;
   const held = HELD.includes(code);
   const finNew = !!(NEW(code) && pgT && pgT.fin_items_ar);
   const [tf, setTf] = useState<TF>('D'); const [n, setN] = useState(130);
@@ -419,7 +419,7 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   if (code === 'VLMR') return <OtherLight code={code} row={null} reason="" />;
   if (stx && (stx.status === 'not_trading_yet' || stx.status === 'new_listing' || stx.status === 'temporary_listing_sme')) return <OtherLight code={code} row={cl.row || null} reason="" />;
   const hardFail = !!(net1 || stS.fail); // a timeout or a network error: say so, do not present the stock as unlisted
-  if (err && !hardFail) return <><OtherLight code={code} row={cl.row || null} reason={cl.fail || ''} unNode={unr && !cl.row && !hasCard ? <div className="gd-sum"><b>{unLabel(code)}:</b> {unReason(code,unr.reason_ar)}</div> : undefined} />{unr && cl.row ? <div className="eg-pad"><div className="gd-sum"><b>{unLabel(code)}:</b> {unReason(code,unr.reason_ar)}</div></div> : null}</>;
+  if (err && !hardFail) return <><OtherLight code={code} row={cl.row || null} reason={cl.fail || ''} unNode={unr && !cl.row && !hasCard ? <div className="gd-sum">{unWhy(unr) ? <><b>{unCat(unr)}:</b> {unWhy(unr)}</> : <b>{unCat(unr)}</b>}</div> : undefined} />{unr && cl.row ? <div className="eg-pad"><div className="gd-sum">{unWhy(unr) ? <><b>{unCat(unr)}:</b> {unWhy(unr)}</> : <b>{unCat(unr)}</b>}</div></div> : null}</>;
   if (!s) return <div className="eg-pad"><Link className="eg-back" to={back}>← رجوع</Link><p className="eg-note">{slow1 || stS.slow ? SLOW_AR : hardFail ? NETFAIL_AR : 'بحمّل...'}</p></div>;
   const f = (fund && fund.stocks && fund.stocks[code]) || (fundR && fundR.stocks && fundR.stocks[code]);
   const hasFairRange = !!((pbCard && pbCard.range && typeof pbCard.range.low === 'number' && typeof pbCard.range.high === 'number') || (study && study.fair_value && Array.isArray(study.fair_value.range) && study.fair_value.range.length === 3) || (f && f.fair_value && Array.isArray(f.fair_value.low_base_high) && f.fair_value.low_base_high.length === 3)); // every source the page can render a range from: the pb card, StudyFair, then AutoFair
@@ -463,4 +463,4 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
       {stx || (isV7(code) && !fairNew && !held) || !(reviewed || pgT || fairNew || held || isV7(code)) ? null : <OnTab id="f"><p className="eg-note">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p></OnTab>}
     </div>
   </div>;
-}
+                    }
