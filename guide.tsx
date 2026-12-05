@@ -115,7 +115,9 @@ function techSummary(s: any): string {
   return a;
 }
 
-const nm = (r: any) => (r.margin != null && r.revenue > 0 && r.profit != null) ? Math.round(r.profit / r.revenue * 1000) / 10 : r.margin;
+const nmPct = (r: any): number | null => { if (!r) return null; if (r.revenue > 0 && r.profit != null) { const v = Math.round(r.profit / r.revenue * 1000) / 10; return isFinite(v) ? v : null; } return (typeof r.margin === 'number' && isFinite(r.margin)) ? r.margin : null; };
+// A loss reads as a loss, and a missing figure drops out of the sentence instead of printing undefined.
+const nmLine = (r: any): string => { const v = nmPct(r); if (v == null) return ''; const m = iso(Math.abs(v).toFixed(1) + '%'); return v < 0 ? 'وخسارة مساهمي الأم حوالي ' + m + ' من الإيراد' : 'وربح مساهمي الأم حوالي ' + m + ' من الإيراد'; };
 function finSummary(k: string, r: any): string {
   if (k === 'BONY') return 'إيجار الشركة زاد 19% والربح المتكرر (حسب تعريف الشركة) زاد 129%، بس أغلب الربح المعلن إعادة تقييم عقارات مش كاش.';
   if (!r) return '';
@@ -123,8 +125,8 @@ function finSummary(k: string, r: any): string {
   if (r.norev) return 'ربح مساهمي الأم ' + n1(r.profit) + (k === 'VLMRA' ? ' م دولار' : ' م') + ' في ' + per(k).lab + '. القوائم مش بتعرض بند إيراد واحد، فالأرقام التفصيلية تحت.';
   const over = r.profit != null && r.revenue > 0 && r.profit > r.revenue;
   if (g != null && over) return 'إيراد ' + per(k).lab + ' ' + (g >= 0 ? 'زاد ' : 'نزل ') + iso(Math.abs(g).toFixed(1) + '%') + ' عن نفس الفترة السنة اللي فاتت، وربح مساهمي الأم ' + n1(r.profit) + (k === 'VLMRA' ? ' م دولار' : ' م') + '، أكبر من الإيراد نفسه، لأن فيه بنود مرة واحدة مش من الإيراد (زي مكسب استبدال)، فالنسبة من الإيراد مش هامش هنا.';
-  if (g != null) return 'إيراد ' + per(k).lab + ' ' + (g >= 0 ? 'زاد ' : 'نزل ') + iso(Math.abs(g).toFixed(1) + '%') + ' عن نفس الفترة السنة اللي فاتت، وربح مساهمي الأم حوالي ' + iso(nm(r) + '%') + ' من الإيراد.';
-  return 'الشركة حققت إيراد ' + n1(r.revenue) + (k === 'VLMRA' ? ' م دولار' : ' م') + ' وربح مساهمي الأم' + (k === 'MASR' ? ' قبل نصيب العاملين والمجلس (بعده 1,588.0 م)' : '') + ' ' + n1(r.profit) + (k === 'VLMRA' ? ' م دولار' : ' م') + ' في ' + per(k).lab + '، يعني حوالي ' + iso(nm(r) + '%') + ' من الإيراد.';
+  if (g != null) return 'إيراد ' + per(k).lab + ' ' + (g >= 0 ? 'زاد ' : 'نزل ') + iso(Math.abs(g).toFixed(1) + '%') + ' عن نفس الفترة السنة اللي فاتت' + (nmLine(r) ? '، ' + nmLine(r) : '') + '.';
+  return 'الشركة حققت إيراد ' + n1(r.revenue) + (k === 'VLMRA' ? ' م دولار' : ' م') + ' وربح مساهمي الأم' + (k === 'MASR' ? ' قبل نصيب العاملين والمجلس (بعده 1,588.0 م)' : '') + ' ' + n1(r.profit) + (k === 'VLMRA' ? ' م دولار' : ' م') + ' في ' + per(k).lab + (nmLine(r) ? '، ' + nmLine(r) : '') + '.';
 }
 
 const Det = ({ children }: { children: React.ReactNode }) => <details className="gd-det"><summary>التفاصيل</summary>{children}</details>;
@@ -188,8 +190,8 @@ function finItems(r: any, k?: string): Item[] {
     mean: 'الربح اللي فضل للمساهمين في الشركة الأم بعد كل المصاريف والفوائد والضرائب، وبعد نصيب الشركاء الأقلية في الشركات التابعة. هو ده اللي بيتحول لـ"ربح السهم".',
     effect: 'بنقسمه على عدد الأسهم عشان نعرف كل سهم ربح كام. لو عدد الأسهم اتغير (أسهم مجانية أو شراء أسهم خزينة) القسمة بتتغير، عشان كده بنتأكد من العدد.'
   });
-  if (!r.norev && r.margin != null) o.push({
-    label: k === 'MASR' ? 'ربح مساهمي الأم على الإيراد' : 'صافي الربح / الإيراد', value: nm(r) + '%', tone: 'mid',
+  if (!r.norev && nmPct(r) != null) o.push({
+    label: k === 'MASR' ? 'ربح مساهمي الأم على الإيراد' : 'صافي الربح / الإيراد', value: nmPct(r) + '%', tone: 'mid',
     mean: 'كام قرش ربح فضل من كل جنيه إيراد في الفترة دي. مثلًا 10% يعني من كل 100 جنيه مبيعات فضل 10 ربح. رقم تقريبي للفترة مش للسنة.',
     effect: 'لما الهامش رفيع، أي زيادة صغيرة في التكلفة أو الفايدة بتمحو الربح بسرعة. ولما يكون عالي، الشركة عندها مساحة تستحمل. ماينفعش نقارن شركة مالية بمصنع.'
   });
@@ -563,4 +565,4 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, fair: fairNo
       <p className="gd-foot">مش نصيحة استثمار، ومفيش أمر بيع أو شراء.</p>
     </div>
   </section></>;
-    }
+  }
