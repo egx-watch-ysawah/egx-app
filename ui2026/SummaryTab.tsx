@@ -37,7 +37,7 @@ function newsLine(line: string, cov: CovRow[] = []): string {
   return 'في الأخبار والإفصاحات' + (dm ? ' (لحد ' + dm[1] + ')' : '') + ' ما لقيناش رأي منشور. ده عن الأخبار والإفصاحات بس، مش عن الأهداف اللي فوق.';
 }
 
-export function SummaryTab({ s, k, p, legacy, cov }: { s: any; k: string; p: any; legacy?: React.ReactNode; cov?: CovRow[] }) {
+export function SummaryTab({ s, k, p, legacy, cov, hidePrice }: { s: any; k: string; p: any; legacy?: React.ReactNode; cov?: CovRow[]; hidePrice?: boolean }) {
   if (s && s.nohist) return <div className="sm"><div className="sm-card sm-miss"><Unavail>مفيش تاريخ أسعار كفاية عند المصدر (أقل من 60 جلسة)، فالمؤشرات والتغيرات مش معروضة.</Unavail></div></div>;
   const d = p.dec_ar || { up: [], down: [], flip: '' };
   const pl = s.plan || {};
@@ -61,7 +61,7 @@ export function SummaryTab({ s, k, p, legacy, cov }: { s: any; k: string; p: any
   const bar = (up: boolean) => up ? 'up' : 'dn';
   return <div className="sm">
     <div className="sm-card">
-      <div className="sm-ph"><b>السعر</b><span className="sm-gv"><Num v={c} /> جنيه</span></div>
+      {!hidePrice && <div className="sm-ph"><b>السعر</b><span className="sm-gv"><Num v={c} /> جنيه</span></div>}
       {pos != null && <div className="sm-range"><span><Num v={lo} /></span><div className="sm-rt"><em style={{ insetInlineStart: pos + '%' }} /></div><span><Num v={hi} /></span></div>}
       <small className="sm-u">مدى 52 أسبوع (أقل إقفال → أعلى إقفال){fromHi != null && <> · عن أعلى إقفال في سنة <Delta p={fromHi} /></>}</small>
     <Tip t={T.range(pos)} /></div>
