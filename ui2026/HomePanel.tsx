@@ -7,6 +7,7 @@ import { xHome } from './Explain';
 import { PrelimTag } from '../prelim';
 import { MarketClock } from './MarketClock';
 import { RangeCard, dmy } from './RangeCard';
+import { OpportunityCard } from './OpportunityCard';
 import { useUni, UniSub } from './Universe';
 import { useLiveStore, overlayRows, useStoreReady } from '../livestore';
 import { useTvFile, tvCov, tvPhrase, tvAllFinalWord } from '../tvclose';
@@ -95,6 +96,7 @@ export function HomePanel() {
     <b dir="ltr" style={{ display: 'flex', gap: 6, whiteSpace: 'nowrap' }}><span className="u" dir="ltr">▲ {a.u}</span><span className="f" dir="rtl" style={{ unicodeBidi: 'isolate' }}>ثابت {a.n - a.u - a.d}</span><span className="d" dir="ltr">▼ {a.d}</span></b></div>;
   return <section className="hp" aria-label="ملخص السوق">
     <MarketClock />
+    <OpportunityCard />
     <RangeCard />
     {(() => {
       // EGX 70 EWI: indices.egx70 {name, close, chg, chg_abs, date} (live state, else static indices.json) wins; else the bundled last-close file (indices.egx70ewi + session_date). Shown only if its date is the latest session date.
@@ -170,4 +172,4 @@ export function HomePanel() {
     </>}
     <UniSub u={U} />
   </section>;
-}
+      }
