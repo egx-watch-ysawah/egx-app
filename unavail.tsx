@@ -34,7 +34,8 @@ export const KIND_LABEL: Record<string, string> = {
   price: 'مستنيين سعر أو تداول',
 };
 export const unCat = (r?: UnRow | null) => (r && r.kind && KIND_LABEL[r.kind]) || 'لسه مفيش دراسة';
-export const unWhy = (r: UnRow) => { const w = unShort(r.code)?.short ?? unReason(r.code, r.reason_ar); const c = unCat(r); return w && w !== c ? w : ''; };
+const unNorm = (s: string) => String(s || '').replace(/[\u064B-\u0652]/g, '').replace(/خسران/g, 'خسارة').replace(/\s+/g, ' ').trim();
+export const unWhy = (r: UnRow) => { const w = unShort(r.code)?.short ?? unReason(r.code, r.reason_ar); const c = unCat(r); return w && unNorm(w) !== unNorm(c) ? w : ''; };
 export const UnNote = ({ r }: { r: UnRow }) => <div className="un-note"><span className="un-badge">{unCat(r)}</span>{unWhy(r) ? <p className="un-why">{unWhy(r)}</p> : null}{unShort(r.code) ? <details className="un-more" style={{ fontSize: 12, marginTop: 6 }}><summary>التفاصيل</summary><p className="un-why" style={{ fontSize: 12 }}>{unShort(r.code)!.full}</p></details> : null}</div>;
 const normQ = (s: string) => String(s || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
 
