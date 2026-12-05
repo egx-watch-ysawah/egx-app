@@ -2499,9 +2499,9 @@
   },
   "QNBE": {
    "COMI": {
-    "bvps": 75.888,
-    "source": "inputs.json COMI base (text:lines_ar[0])",
-    "base_date": "2026-11-26"
+    "bvps": 73.99,
+    "source": "inputs.json COMI base (derived, see its base_source)",
+    "base_date": "2026-09-30"
    },
    "ADIB": {
     "bvps": 31.62,
