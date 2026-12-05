@@ -38,7 +38,12 @@ function newsLine(line: string, cov: CovRow[] = []): string {
 }
 
 export function SummaryTab({ s, k, p, legacy, cov, hidePrice }: { s: any; k: string; p: any; legacy?: React.ReactNode; cov?: CovRow[]; hidePrice?: boolean }) {
-  if (s && s.nohist) return <div className="sm"><div className="sm-card sm-miss"><Unavail>مفيش تاريخ أسعار كفاية عند المصدر (أقل من 60 جلسة)، فالمؤشرات والتغيرات مش معروضة.</Unavail></div></div>;
+  const noHist = !!(s && s.nohist);
+  const d0: any = p && p.dec_ar;
+  // A nohist stock still shows its خلاصة when the page carries dec_ar: the nohist card stays on top and every
+  // history-dependent block (price card, 52-week range, trading gauges) is skipped. No dec_ar, no change.
+  const hasDec = !!(d0 && ((Array.isArray(d0.up) && d0.up.length) || (Array.isArray(d0.down) && d0.down.length) || d0.flip));
+  if (noHist && !hasDec) return <div className="sm"><div className="sm-card sm-miss"><Unavail>مفيش تاريخ أسعار كفاية عند المصدر (أقل من 60 جلسة)، فالمؤشرات والتغيرات مش معروضة.</Unavail></div></div>;
   const d = p.dec_ar || { up: [], down: [], flip: '' };
   const pl = s.plan || {};
   const hi = s.hi52, lo = s.lo52, c = s.close;
@@ -60,17 +65,18 @@ export function SummaryTab({ s, k, p, legacy, cov, hidePrice }: { s: any; k: str
   const miss = allMiss.filter(t => !((hasCov || noCardLine) && (/^آراء منشورة/.test(t) || (hasCov && /^ما لقيناش رأي تاني/.test(t)))));
   const bar = (up: boolean) => up ? 'up' : 'dn';
   return <div className="sm">
-    <div className="sm-card">
+    {noHist && <div className="sm-card sm-miss"><Unavail>مفيش تاريخ أسعار كفاية عند المصدر (أقل من 60 جلسة)، فالمؤشرات والتغيرات مش معروضة.</Unavail></div>}
+    {!noHist && <div className="sm-card">
       {!hidePrice && <div className="sm-ph"><b>السعر</b><span className="sm-gv"><Num v={c} /> جنيه</span></div>}
       {pos != null && <div className="sm-range"><span><Num v={lo} /></span><div className="sm-rt"><em style={{ insetInlineStart: pos + '%' }} /></div><span><Num v={hi} /></span></div>}
       <small className="sm-u">مدى 52 أسبوع (أقل إقفال → أعلى إقفال){fromHi != null && <> · عن أعلى إقفال في سنة <Delta p={fromHi} /></>}</small>
-    <Tip t={T.range(pos)} /></div>
-    <div className="sm-sec">مؤشرات التداول</div>
+    <Tip t={T.range(pos)} /></div>}
+    {!noHist && <><div className="sm-sec">مؤشرات التداول</div>
     <div className="sm-card sm-2">
       {pl.tv != null && <Gauge label="السيولة اليومية" value={pl.tv} min={0.5} max={1000} log text={<><Num v={pl.tv} d={1} /> م.ج</>} tick={5} tickLabel="5" tone={pl.tv < 5 ? 'dn' : undefined} tip={T.liquidity(pl.tv)} note={pl.tv < 5 ? 'أقل من 5 مليون في اليوم: ضعيفة' : 'وسيط قيمة التداول في 60 جلسة (مقياس لوغاريتمي)'} />}
       {pl.atrpct != null && <Gauge label="التذبذب اليومي" value={pl.atrpct} min={0} max={10} text={<Num v={pl.atrpct} d={1} suf="%" />} note="متوسط حركة 14 جلسة من السعر، مش خسارة متوقعة" tip={T.vol(pl.atrpct)} />}
       {ff && <Gauge label="أسهم حرة التداول" value={parseFloat(ff[1])} min={0} max={100} text={<Num v={parseFloat(ff[1])} d={1} suf="%" />} tick={15} tickLabel="15" note="العلامة عند 15%" tip={T.float(parseFloat(ff[1]))} />}
-    </div>
+    </div></>}
     {(d.up.length > 0 || d.down.length > 0) && <><div className="sm-sec">إيه اللي في الأرقام</div>
       <div className="sm-card">
         {d.up.length > 0 && <div className="sm-grp up"><div className="sm-gh"><span className="sm-b up">▲ إيجابي · <bdi dir="ltr">{d.up.length}</bdi></span></div>{d.up.map((t: string, i: number) => <p key={i}><Hi t={reconcile(t, earn)} /></p>)}<Tip t={T.up} /></div>}
