@@ -1933,11 +1933,11 @@
    "confidence_level": "medium",
    "tier": 1,
    "stored_range": {
-    "low": 0.54,
-    "base": 0.92,
-    "high": 1.17
+    "low": 0.5441,
+    "base": 0.9248,
+    "high": 1.1742
    },
-   "stored_width_pct": 116.7,
+   "stored_width_pct": 115.8,
    "method": "pb",
    "base": 0.3045,
    "base_date": "2026-09-30",
@@ -3107,9 +3107,9 @@
    },
    "stored_width_pct": 75.4,
    "method": "pb",
-   "base": 19.2797,
+   "base": 18.25,
    "base_date": "2026-09-30",
-   "base_source": "field:own_bvps",
+   "base_source": "derived: equity of the bank shareholders 24,099.6m less employee share 536m, fund share 54m and the estimated 2025 employee share 696m (10% of 2025 profit 6.96bn, an estimate not printed in the statements), over 1,250m shares = 18.25 (page text QA-passed, relayed by the parent 5 Dec 22:11; not re-read from the statements here)",
    "base_snippet": null,
    "mult": {
     "low": 0.895,
