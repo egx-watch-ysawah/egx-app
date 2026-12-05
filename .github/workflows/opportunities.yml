@@ -1,0 +1,51 @@
+# After-close opportunities block (home). The scan pushes opportunities_picks.json (code, grade, size band, stop only) AFTER close-build has committed the final close.
+# scripts/build_opportunities.py computes every number from store/CODE.json and refuses (non-zero, nothing committed) unless each store row is the FINAL TradingView close of the picks' session.
+# daily-build listens to this workflow (workflow_run) so the new opportunities.json is deployed.
+name: opportunities
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [opportunities_picks.json]
+  workflow_run:
+    workflows: [close-build]   # retry: picks pushed before close-build committed the final close were rejected, so build again once it has committed
+    types: [completed]
+    branches: [main]
+permissions: { contents: write }
+concurrency:
+  group: opportunities
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - name: Gate (on a close-build retry, skip when opportunities.json already has the picks' session or there are no picks)
+        id: gate
+        run: |
+          run=true
+          if [ "${{ github.event_name }}" = workflow_run ]; then
+            ps=$(jq -r .session_date opportunities_picks.json 2>/dev/null || echo none)
+            os=$(jq -r .session_date opportunities.json 2>/dev/null || echo none)
+            if [ "$ps" = none ] || [ "$ps" = "$os" ]; then run=false; echo "nothing to build: picks session $ps, built session $os"; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+      - name: Build opportunities.json (fails, commits nothing, if any row is illogical or not on the final close)
+        if: steps.gate.outputs.run == 'true'
+        run: python3 scripts/build_opportunities.py opportunities_picks.json opportunities.json
+      - name: Commit and push
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
+          git add opportunities.json
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -q -m "data: opportunities $(jq -r .session_date opportunities.json)"
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
+          echo "push failed 3 times"; exit 1
