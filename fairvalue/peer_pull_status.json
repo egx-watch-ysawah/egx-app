@@ -1,0 +1,60 @@
+{
+ "schema": 1,
+ "contract": "Receipt of the daily post-close peer step: the TradingView scan pull and the peer reprice plan. ok=false means the multiples behind the ranges are NOT from the expected session.",
+ "pulled_at": "2026-12-05T10:54:10Z",
+ "source": "TradingView scan (post-close)",
+ "ok": true,
+ "peer_compare": {
+  "ran": false,
+  "status": null,
+  "up_to_date": true,
+  "expected_session": "2026-12-03",
+  "generated_utc": "2026-12-03T16:56:54Z",
+  "stale_reason": null
+ },
+ "session": "2026-12-03",
+ "build_session": "2026-12-03",
+ "fail_reasons": [],
+ "reprice": {
+  "ran": true,
+  "exit": 0,
+  "stderr_tail": "",
+  "enabled": 67,
+  "would_move": [
+   "EGCH"
+  ],
+  "would_move_count": 1,
+  "skipped": [
+   {
+    "code": "CICH",
+    "reason": "peer multiple 17.72 in the text without its code"
+   },
+   {
+    "code": "EHDR",
+    "reason": "peer multiple 2.37 in the text without its code"
+   },
+   {
+    "code": "ELSH",
+    "reason": "peer multiple 2.37 in the text without its code"
+   },
+   {
+    "code": "ISPH",
+    "reason": "ambiguous number 17.8 matches several tracked values with different new values"
+   },
+   {
+    "code": "MHOT",
+    "reason": "number 9.03 equals a band value but its context is not a band context"
+   },
+   {
+    "code": "MIPH",
+    "reason": "alt-base leg 15.095 is not unique in its field"
+   },
+   {
+    "code": "PRDC",
+    "reason": "peer multiple 2.04 in the text without its code"
+   }
+  ],
+  "skipped_count": 7,
+  "unplanned": []
+ }
+}
