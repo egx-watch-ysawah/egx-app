@@ -12,9 +12,9 @@ export function Delta({ p, suf = '%' }: { p: number | null; suf?: string }) {
 }
 // Two-period comparison: current bar coloured by direction, previous grey.
 export const Tip = ({ t }: { t?: string }) => t ? <details className="sm-tip sm-tipd"><summary>إزاي تستفيد</summary><p>{t}</p></details> : null;
-export function PairBars({ label, a, b, la, lb, unit, tip }: { label: string; a: number; b: number; la: string; lb: string; unit?: string; tip?: string }) {
+export function PairBars({ label, a, b, la, lb, unit, tip, pa, pb }: { label: string; a: number; b: number; la: string; lb: string; unit?: string; tip?: string; pa?: number; pb?: number }) {
   const m = Math.max(Math.abs(a), Math.abs(b)) || 1;
-  const p = pct(a, b);
+  const p = pct(typeof pa === 'number' && typeof pb === 'number' ? pa : a, typeof pa === 'number' && typeof pb === 'number' ? pb : b);
   const up = a >= b;
   return <div className="sm-pair">
     <div className="sm-ph"><b>{label}</b><Delta p={p} /></div>
