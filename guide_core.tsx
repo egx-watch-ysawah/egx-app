@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 let guideTab = 't'; let guideOn = false; const guideSubs = new Set<() => void>();
 export const setGuide = (t: string, on: boolean) => { guideTab = t; guideOn = on; guideSubs.forEach(f => f()); };
 // Page blocks that belong to one tab only. With no tab bar on the page (short history), everything shows.
-export const HELD = ['AIH', 'ASPI', 'ATLC', 'BTFH', 'CIEB', 'CNFN']; // AMIA removed locally for the pilot render only
+export const HELD = ['AIH', 'AMIA', 'ASPI', 'ATLC', 'BTFH', 'CIEB', 'CNFN'];
 export const HELD_MSG = 'الصفحة دي لسه تحت المراجعة ومش جاهزة للعرض.';
 export function OnTab({ id, children }: { id: string; children: React.ReactNode }) {
   const [, tick] = useState(0);
