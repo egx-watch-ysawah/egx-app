@@ -1500,14 +1500,14 @@
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
-    "low": 2.93,
-    "base": 3.3,
-    "high": 8.29
+    "low": 3.23,
+    "base": 3.63,
+    "high": 9.12
    },
-   "stored_width_pct": 182.9,
+   "stored_width_pct": 182.4,
    "method": "pb",
-   "base": 3.4032,
-   "base_date": "feed last quarter (date unknown)",
+   "base": 3.7439,
+   "base_date": "قوائم 30 سبتمبر 2026",
    "base_source": "field:own_bvps",
    "base_snippet": null,
    "mult": {
@@ -3321,10 +3321,10 @@
    },
    "stored_width_pct": 49.4,
    "method": "pb",
-   "base": 75.888,
-   "base_date": "2026-11-26",
-   "base_source": "text:lines_ar[0]",
-   "base_snippet": "القيمة الدفترية للسهم 75.888 = حقوق مساهمي الأم 258,407.7 مليون على 3,405",
+   "base": 73.99,
+   "base_date": "2026-09-30",
+   "base_source": "derived: (parent equity 258,407.715m less proposed employee and board share 6,457.451m) / 3,405.14m shares = 73.9912, statements of 30 Sep 2026 (rebuilt by QA, relayed by the parent 5 Dec 20:29; not re-read from the statements here)",
+   "base_snippet": null,
    "mult": {
     "low": 0.91,
     "base": 1.18,
