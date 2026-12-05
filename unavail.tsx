@@ -8,7 +8,7 @@ import { CARD_ON } from './ui2026/DecisionCard';
 // "الدراسة غير متوافرة حاليا": stocks with no study yet. Data-only: a name, a code, a status and a short reason.
 // No numbers, no valuation, no opinion. Data: studies_rest/studies_rest/unavailable.json ([{code,name_ar,reason_ar,extra?}]).
 // ready_names.json maps the published study codes to names; pages/index.json says which studies are live.
-export type UnRow = { code: string; name_ar: string; reason_ar: string; extra?: boolean };
+export type UnRow = { code: string; name_ar: string; reason_ar: string; extra?: boolean; kind?: string };
 type St = { map: Record<string, UnRow>; rows: UnRow[]; ready: string[]; names: Record<string, string>; cards: string[] } | null;
 const bust = () => Math.floor(Date.now() / 300000);
 const getJ = (u: string): Promise<any> => fetch('studies_rest/studies_rest/' + u + '?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
@@ -30,7 +30,15 @@ if (typeof document !== 'undefined' && !document.getElementById('un-css')) { con
 // Stocks in FAIR6 (flow + peers panels) say the study is in progress; everyone else keeps the old wording.
 export const unWip = (code: string) => FAIR6.includes(String(code || '').toUpperCase());
 export const unLabel = (code: string) => (unWip(code) ? 'جاري العمل عليها لحد ما المستندات تكتمل' : 'لسه مفيش دراسة');
-export const UnNote = ({ r }: { r: UnRow }) => <div className="un-note"><span className={'un-badge' + (unWip(r.code) ? ' un-wip' : '')}>{unLabel(r.code)}</span><p className="un-why" style={unWip(r.code) ? { fontSize: 12 } : undefined}>{unShort(r.code)?.short ?? unReason(r.code,r.reason_ar)}</p>{unShort(r.code) ? <details className="un-more" style={{ fontSize: 12, marginTop: 6 }}><summary>التفاصيل</summary><p className="un-why" style={{ fontSize: 12 }}>{unShort(r.code)!.full}</p></details> : null}</div>;
+export const KIND_LABEL: Record<string, string> = {
+  filings: 'مستنيين قوائم من الشركة',
+  model: 'مش في نموذج التقييم',
+  loss: 'خسارة في الفترة',
+  price: 'مستنيين سعر أو تداول',
+};
+export const unCat = (r?: UnRow | null) => (r && r.kind && KIND_LABEL[r.kind]) || 'لسه مفيش دراسة';
+export const unWhy = (r: UnRow) => { const w = unShort(r.code)?.short ?? unReason(r.code, r.reason_ar); const c = unCat(r); return w && w !== c ? w : ''; };
+export const UnNote = ({ r }: { r: UnRow }) => <div className="un-note"><span className="un-badge">{unCat(r)}</span>{unWhy(r) ? <p className="un-why">{unWhy(r)}</p> : null}{unShort(r.code) ? <details className="un-more" style={{ fontSize: 12, marginTop: 6 }}><summary>التفاصيل</summary><p className="un-why" style={{ fontSize: 12 }}>{unShort(r.code)!.full}</p></details> : null}</div>;
 const normQ = (s: string) => String(s || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
 
 export function AllStocks() {
@@ -60,6 +68,6 @@ export function AllStocks() {
     <p className="eg-note">كل سهم بيفتح على صفحته. اللي مالوش دراسة متوافرة دلوقتي مكتوب جنبه حالته والسبب.</p>
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث في كل الأسهم" /></label>
     {rows.length === 0 && <p className="eg-note">مفيش سهم بالاسم ده.</p>}
-    {rows.map(x => <Link key={x.code} to={'/s/' + x.code} className="ix-r"><div className="un-top"><b>{x.name}</b><small dir="ltr">{/^EGS/i.test(x.code) ? '' : x.code}</small></div>{x.un ? <UnNote r={x.un} /> : x.ok ? <span className="un-badge un-ok">دراسة متوافرة</span> : <span className="un-badge">{unLabel(x.code)}</span>}</Link>)}
+    {rows.map(x => <Link key={x.code} to={'/s/' + x.code} className="ix-r"><div className="un-top"><b>{x.name}</b><small dir="ltr">{/^EGS/i.test(x.code) ? '' : x.code}</small></div>{x.un ? <UnNote r={x.un} /> : x.ok ? <span className="un-badge un-ok">دراسة متوافرة</span> : <span className="un-badge">{unCat(null)}</span>}</Link>)}
   </div>;
 }
