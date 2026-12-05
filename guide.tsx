@@ -508,8 +508,12 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, fair: fairNo
   const tab: 't' | 'f' | 'v' | 'd' = tabRaw;
   const setTab = (t: 't' | 'f' | 'v' | 'd') => { setTab0(t); setGuide(t, true); };
   React.useEffect(() => { const g = s.nohist ? 'f' : 't'; setGuide(g, true); return () => setGuide(g, false); }, [k]);
-  const [pmS, setPmS] = useState<any>(null);
-  useEffect(() => { let on = true; if (NEW(k)) loadPilotM(k).then(x => on && setPmS(x)); return () => { on = false; }; }, [k]);
+  // The page summary belongs to one stock. Keep the code with the value and read it through k, so a value that
+  // arrives for one stock can never render under another one's name, even for a single frame.
+  const [pmOwn, setPmOwn] = useState<{ k: string; p: any } | null>(null);
+  const pmS = pmOwn && pmOwn.k === k ? pmOwn.p : null;
+  const pgNow = pageOf(k); // the page can land after this component mounts (slow first visit): pmS has to follow the page, not the mount
+  useEffect(() => { let on = true; if (!NEW(k)) setPmOwn({ k, p: null }); else if (pgNow) setPmOwn({ k, p: pgNow }); else { setPmOwn({ k, p: null }); loadPilotM(k).then(x => on && setPmOwn({ k, p: x })); } return () => { on = false; }; }, [k, !!pgNow]);
   const q0 = useLiveQ(k), qc = useClosedQ(k); const lq = inSessionNow() ? q0 : qc; const lv = lq && !lq.stale && !lq.over && lq.at ? lq : null; // one price layer: live in session, the closed-market snapshot after, else the shipped close (named by date)
   const stamp = (iso: string) => { const x = new Date(iso); return x.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + x.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); };
   const dmx = /^\d{4}-(\d{2})-(\d{2})/.exec(String(s.date || ''));
@@ -525,6 +529,8 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, fair: fairNo
   // The financial tab's period line comes from the page itself. No page means no period claim here:
   // the old hardcoded '9 months to 30 Sep 2026' printed a period the figures did not always carry.
   const finLineAr = (NEW(k) && pmS && pmS.statements_line_date_ar) || 'من القوائم المالية الأصلية للشركة.';
+  const summaryEl = (hidePrice?: boolean) => NEW(k) && pmS && pmS.dec_ar ? <SummaryTab s={s} k={k} p={pmS} hidePrice={hidePrice} cov={((COV[k] && COV[k].rows) || []).map((r: string[]) => ({ src: r[0], txt: r[1] + (covOpinion(r) && r[1].indexOf('مش رأي التطبيق') < 0 ? '. دي آراء الجهات دي مش رأي التطبيق ومش توصية' : ''), when: (covOld(r[2]) ? 'قديمة (أكتر من 90 يوم): ' : '') + r[2] }))} legacy={<DecisionCard s={s} k={k} />} /> : null;
+  const summaryNode = summaryEl();
   const held = HELD.includes(k);
   return <><section className="gd" aria-label="ملخص السهم">
     <style>{CSS}</style>
@@ -536,7 +542,7 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, fair: fairNo
       {tab === 't' && s.nohist ? <p className="gd-sum">القراءة الفنية مش موجودة لأن مفيش تاريخ أسعار للسهم ده عندنا. الشارت والمؤشرات محتاجة جلسات.</p> : null}
       {tab === 't' && !nop && !s.nohist && s.noind ? <p className="gd-sum">{s.jump ? 'القراءة الفنية مش معروضة لأن تاريخ السعر فيه قفزة أكبر من 25%' + jumpWhen(s) + '.' : 'القراءة الفنية مش معروضة للسهم ده دلوقتي.'}</p> : null}
       {tab === 'd' && light ? <p className="gd-sum">الخلاصة مش موجودة للسهم ده لحد ما تتم مراجعته. الأرقام اللي في تبويب المالي من القوائم المنشورة.</p> : null}
-      {guarded(k) && tab === 'v' ? <ClosedComparison code={k} name={hdrName||s.name}/> : guarded(k) && tab === 'd' ? <ClosedValuation code={k} price={s.close} date={s.date} name={hdrName||s.name}/> : s.noind && (tab === 't' || tab === 'd') ? null : tab === 'v' ? <FairInline code={k} now={s && typeof s.close === 'number' ? s.close : undefined} nowDate={s && typeof s.date === 'string' ? s.date : undefined} /> : HELD.includes(k) && tab !== 't' ? (unNote || <p className="gd-sum">{HELD_MSG}</p>) : nop && tab === 't' ? <p className="gd-sum">القراءة الفنية مش معروضة للسهم ده.<small>بيانات الشارت للسهم ده لسه ماتراجعتش، فمستويات السعر والمؤشرات مش معروضة. سعر الإقفال وتاريخه فوق هما اللي معروضين للسهم ده.</small></p> : fairNew && tab === 'v' ? null : light && tab === 'f' ? finNode : light && tab === 'v' ? fairNode : !light && tab === 'v' && WIDE.includes(k) && fairNode ? fairNode : tab === 'd' ? (light ? null : NEW(k) && pmS && pmS.dec_ar ? <SummaryTab s={s} k={k} p={pmS} cov={((COV[k] && COV[k].rows) || []).map((r: string[]) => ({ src: r[0], txt: r[1] + (covOpinion(r) && r[1].indexOf('مش رأي التطبيق') < 0 ? '. دي آراء الجهات دي مش رأي التطبيق ومش توصية' : ''), when: (covOld(r[2]) ? 'قديمة (أكتر من 90 يوم): ' : '') + r[2] }))} legacy={<DecisionCard s={s} k={k} />} /> : <DecisionCard s={s} k={k} />) : tab === 'v' ? (SIX.includes(k) ? <WideFair k={k} fallback={<SourcedFair k={k} />} /> : fairCard(s, k, r)) : <>
+      {guarded(k) && tab === 'v' ? <ClosedComparison code={k} name={hdrName||s.name}/> : guarded(k) && tab === 'd' ? <><ClosedValuation code={k} price={s.close} date={s.date} name={hdrName||s.name}/>{!light ? summaryEl(true) : null}</> : s.noind && (tab === 't' || tab === 'd') ? null : tab === 'v' ? <FairInline code={k} now={s && typeof s.close === 'number' ? s.close : undefined} nowDate={s && typeof s.date === 'string' ? s.date : undefined} /> : HELD.includes(k) && tab !== 't' ? (unNote || <p className="gd-sum">{HELD_MSG}</p>) : nop && tab === 't' ? <p className="gd-sum">القراءة الفنية مش معروضة للسهم ده.<small>بيانات الشارت للسهم ده لسه ماتراجعتش، فمستويات السعر والمؤشرات مش معروضة. سعر الإقفال وتاريخه فوق هما اللي معروضين للسهم ده.</small></p> : fairNew && tab === 'v' ? null : light && tab === 'f' ? finNode : light && tab === 'v' ? fairNode : !light && tab === 'v' && WIDE.includes(k) && fairNode ? fairNode : tab === 'd' ? (light ? null : summaryNode || <DecisionCard s={s} k={k} />) : tab === 'v' ? (SIX.includes(k) ? <WideFair k={k} fallback={<SourcedFair k={k} />} /> : fairCard(s, k, r)) : <>
         {tab === 'f' ? <p className="gd-sum">{tab === 'f' ? (NEW(k) && pmS && pmS.fin_summary_ar ? pmS.fin_summary_ar : finSummary(k, r)) : techSummary(s)}<small>{tab === 'f' ? finLineAr : 'وصف للي حصل لحد إقفال ' + s.date + '، مش توقع.'}</small></p> : <details className="gd-det"><summary>وصف السعر بالكلام</summary><p className="gd-sum">{tab === 'f' ? (NEW(k) && pmS && pmS.fin_summary_ar ? pmS.fin_summary_ar : finSummary(k, r)) : techSummary(s)}<small>{tab === 'f' ? finLineAr : 'وصف للي حصل لحد إقفال ' + s.date + '، مش توقع.'}</small></p></details>}
         <Det>{items.map((it, i) => <div key={i} className={'gd-it ' + (it.tone || '')}>
           <div className={'gd-h' + (PVN() ? ' gd-h2' : '')}><span>{it.label}</span>{PVN() && String(it.value).indexOf(' · ') > 0 ? <Val1 v={String(it.value).split(' · ')[0]} /> : <Val v={it.value} />}</div>{PVN() && String(it.value).indexOf(' · ') > 0 ? <p className="gd-sub">{String(it.value).split(' · ').slice(1).join(' · ')}</p> : null}
@@ -549,4 +555,4 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, fair: fairNo
       <p className="gd-foot">مش نصيحة استثمار، ومفيش أمر بيع أو شراء.</p>
     </div>
   </section></>;
-}
+        }
