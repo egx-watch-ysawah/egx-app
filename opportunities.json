@@ -1,0 +1,70 @@
+{
+ "session_date": "2026-12-03",
+ "as_of": "2026-12-03T16:49:30+02:00",
+ "source": "TradingView (متأخر 15 دقيقة)",
+ "items": [
+  {
+   "code": "EAST",
+   "name_ar": "ايسترن كومباني",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "close": 33.77,
+   "chg_pct": 0.81,
+   "stop": 31.85,
+   "stop_dist_pct": 5.7,
+   "above_sma20": true,
+   "above_sma50": true,
+   "sma50": 31.452,
+   "vol_ratio": 3.2,
+   "value_m": 800
+  },
+  {
+   "code": "ATQA",
+   "name_ar": "عتاقة",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "close": 10.14,
+   "chg_pct": 4.32,
+   "stop": 9.45,
+   "stop_dist_pct": 6.8,
+   "above_sma20": true,
+   "above_sma50": false,
+   "sma50": 10.444,
+   "vol_ratio": 2.4,
+   "value_m": 127
+  },
+  {
+   "code": "MPCO",
+   "name_ar": "المنصورة للدواجن",
+   "grade": "weak",
+   "size_pct": [
+    2,
+    3
+   ],
+   "close": 2.0,
+   "chg_pct": 2.56,
+   "stop": 1.83,
+   "stop_dist_pct": 8.5,
+   "above_sma20": true,
+   "above_sma50": false,
+   "sma50": 2.057,
+   "vol_ratio": 1.3,
+   "value_m": 125
+  }
+ ],
+ "notes": [
+  {
+   "code": "MFPC",
+   "name_ar": "موبكو",
+   "kind": "drop_volume",
+   "chg_pct": -4.93,
+   "vol_ratio": 3.0
+  }
+ ]
+}
