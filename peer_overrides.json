@@ -1,0 +1,14 @@
+{
+  "note": "Corrections to the scanner figures that must survive a refresh. peer_compare.py applies these AFTER the feed, keyed by stock code, so a scanner pull cannot revert them. Every entry carries the basis in words and the as-of date, so a reader can see why the provider figure was replaced.",
+  "stocks": {
+    "AMIA": {
+      "bvps": 3.7439,
+      "bvps_basis": "حقوق مساهمي الأم 1,911,525,328 جنيه على 510,570,561 سهم، قوائم مجمعة 30 سبتمبر 2026",
+      "bvps_as_of": "2026-09-30",
+      "eps": 1.4142,
+      "eps_basis": "ربح مساهمي الأم آخر 12 شهر: 353,990,189 (سنة 2025) + 631,418,833 (9 شهور 2026) - 263,365,759 (9 شهور 2025) = 722,043,263 على 510,570,561 سهم",
+      "eps_as_of": "2026-09-30",
+      "why": "قيمة دفترية المزود 3.4032 من ربع يونيو قبل الاستبدال، وربح السهم 0.8196 من المزود مش مطابق لأي قوائم عندنا. الرقمين الصح من القوائم."
+    }
+  }
+}
