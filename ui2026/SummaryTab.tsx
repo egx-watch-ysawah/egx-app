@@ -19,7 +19,7 @@ const FIXLBL: [string, string][] = [
 const fixLbl = (t: string) => FIXLBL.reduce((a, [x, y]) => a.split(x).join(y), String(t));
 // A percent written in the text next to a pair label must equal the badge computed from the same two numbers.
 const PCTLBL: Record<string, string[]> = { revenue: ['الإيراد'], pretax: ['الربح قبل الضريبة'], parent_profit: ['ربح مساهمي الأم', 'ربح الأم'], net_profit: ['صافي الربح'] };
-const reconcile = (t: string, earn: any[]) => earn.reduce((a: string, e: any) => { const c = pct(e.a, e.b); if (c == null) return a; return (PCTLBL[e.key] || []).reduce((z: string, l: string) => z.replace(new RegExp('(' + l + '\\s*)([+\\-−]?\\d+(?:\\.\\d+)?)%', 'g'), (m: string, pre: string, num: string) => Math.abs(parseFloat(num.replace('−', '-')) - c) <= 0.15 ? pre + (c > 0 ? '+' : '') + c.toFixed(1) + '%' : m), a); }, String(t));
+const reconcile = (t: string, earn: any[]) => earn.reduce((a: string, e: any) => { const c = pct(e.pa ?? e.a, e.pb ?? e.b); if (c == null) return a; return (PCTLBL[e.key] || []).reduce((z: string, l: string) => z.replace(new RegExp('(' + l + '\\s*)([+\\-−]?\\d+(?:\\.\\d+)?)%', 'g'), (m: string, pre: string, num: string) => Math.abs(parseFloat(num.replace('−', '-')) - c) <= 0.15 ? pre + (c > 0 ? '+' : '') + c.toFixed(1) + '%' : m), a); }, String(t));
 
 function splitSentences(t: string): string[] {
   return String(t).split(/(?<=[.؟])\s+/).map(x => x.trim()).filter(Boolean);
@@ -45,10 +45,10 @@ export function SummaryTab({ s, k, p, legacy, cov }: { s: any; k: string; p: any
   const fromHi = hi ? (c / hi - 1) * 100 : null;
   const pos = hi && lo && hi > lo ? Math.min(100, Math.max(0, (c - lo) / (hi - lo) * 100)) : null;
   const ft = p.financial_tab || {};
-  const pair = (key: string, label: string) => { const v = ft[key]; if (!v || typeof v !== 'object') return null; const ks = Object.keys(v).filter(x => typeof v[x] === 'number'); return ks.length >= 2 ? { key, label, a: v[ks[0]], b: v[ks[1]], ka: ks[0], kb: ks[1] } : null; };
+  const pair = (key: string, label: string) => { const v = ft[key]; if (!v || typeof v !== 'object') return null; const ks = Object.keys(v).filter(x => typeof v[x] === 'number'); const pv = p.financial_precise && p.financial_precise[key]; const pa = pv && typeof pv[ks[0]] === 'number' && typeof pv[ks[1]] === 'number' ? pv[ks[0]] : undefined; const pb = pa !== undefined ? pv[ks[1]] : undefined; return ks.length >= 2 ? { key, label, a: v[ks[0]], b: v[ks[1]], ka: ks[0], kb: ks[1], pa, pb } : null; };
   const PER: Record<string, string> = { '9M26': '9 شهور 2026', '9M25': '9 شهور 2025', '6M26': '6 شهور 2026', '6M25': '6 شهور 2025', FY26: 'سنة 2026', FY25: 'سنة 2025', '3M26': '3 شهور 2026', '3M25': '3 شهور 2025', Q1FY27: 'ربع 1', Q1FY26: 'ربع 1 سابق', M9_26: '9 شهور 2026', M9_25: '9 شهور 2025', '9MJ26': '9 شهور (يوليو–مارس) 2026', '9MJ25': '9 شهور (يوليو–مارس) 2025' };
   const earn = [pair('revenue', 'الإيراد'), pair('pretax', 'الربح قبل الضريبة'), pair('parent_profit', 'ربح مساهمي الأم'), pair('net_profit', 'صافي الربح')].filter(Boolean) as any[];
-  const revG = earn.length && earn[0].key === 'revenue' ? pct(earn[0].a, earn[0].b) : null;
+  const revG = earn.length && earn[0].key === 'revenue' ? pct(earn[0].pa ?? earn[0].a, earn[0].pb ?? earn[0].b) : null;
   const eps: any[] = Array.isArray(p.eps_table_ar) ? p.eps_table_ar.filter((e: any) => typeof e.value === 'number') : [];
   const epsMax = Math.max(0, ...eps.map(e => e.value));
   const epsD = epsDec(eps.map(e => e.value));
@@ -78,7 +78,7 @@ export function SummaryTab({ s, k, p, legacy, cov }: { s: any; k: string; p: any
         {d.flip && <div className="sm-grp gr"><div className="sm-gh"><span className="sm-b gr">⇄ اللي يغير الصورة</span></div><p><Hi t={reconcile(d.flip, earn)} /></p><Tip t={T.flip} /></div>}
       </div></>}
     {earn.length > 0 && <><div className="sm-sec">مقارنة الفترتين</div>
-      <div className="sm-card">{earn.map(e => <PairBars key={e.label} label={e.label} a={e.a} b={e.b} la={PER[e.ka] || e.ka} lb={PER[e.kb] || e.kb} tip={tipFor(e.key, pct(e.a, e.b), revG)} />)}{ft.unit_ar && <small className="sm-u">بال{ft.unit_ar}</small>}</div></>}
+      <div className="sm-card">{earn.map(e => <PairBars key={e.label} label={e.label} a={e.a} b={e.b} la={PER[e.ka] || e.ka} lb={PER[e.kb] || e.kb} tip={tipFor(e.key, pct(e.pa ?? e.a, e.pb ?? e.b), revG)} pa={e.pa} pb={e.pb} />)}{ft.unit_ar && <small className="sm-u">بال{ft.unit_ar}</small>}</div></>}
     {eps.length > 0 && <><div className="sm-sec">ربح السهم (جنيه)</div>
       <div className="sm-card">{eps.map((e, i) => <div key={i} className="sm-eps"><div className="sm-br"><u><i className={i === 0 ? 'up' : 'gr2'} style={{ width: Math.max(2, e.value / (epsMax || 1) * 100) + '%' }} /></u><bdi dir="ltr" className="sm-n">{epsFmt(e.value, epsD)}</bdi></div><small className="sm-u">{fixLbl(e.label)}</small></div>)}
         <small className="sm-u">الأعمدة أرقام القوائم أو حسابنا للمقارنة بس، مش توقع.</small><Tip t={T.eps} /></div></>}
