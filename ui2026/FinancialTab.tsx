@@ -25,11 +25,12 @@ export function FinancialTab({ p }: { p: any }) {
   if (!ft) return null;
   const present = (keys: string[]) => keys.filter(x => ft[x] != null);
   const strs = Object.keys(ft).filter(x => typeof ft[x] === 'string' && x !== 'unit_ar');
-  const rk = nums(ft.revenue); const revG = rk.length >= 2 ? pct(ft.revenue[rk[0]], ft.revenue[rk[1]]) : null;
+  const rk = nums(ft.revenue); const prec = (x: string, ks: string[]) => { const v = p.financial_precise && p.financial_precise[x]; return v && ks.length >= 2 && typeof v[ks[0]] === 'number' && typeof v[ks[1]] === 'number' ? [v[ks[0]], v[ks[1]]] : null; };
+  const revG = rk.length >= 2 ? (() => { const q = prec('revenue', rk); return q ? pct(q[0], q[1]) : pct(ft.revenue[rk[0]], ft.revenue[rk[1]]); })() : null;
   const pairBlock = (keys: string[]) => present(keys).map(x => {
     const v = ft[x]; const ks = nums(v);
     if (typeof v !== 'object' || !ks.length) return null;
-    if (ks.length >= 2) return <PairBars key={x} label={LBL[x] || x} a={v[ks[0]]} b={v[ks[1]]} la={PER[ks[0]] || ks[0]} lb={PER[ks[1]] || ks[1]} tip={tipFor(x, pct(v[ks[0]], v[ks[1]]), revG)} />;
+    if (ks.length >= 2) { const q = prec(x, ks); return <PairBars key={x} label={LBL[x] || x} a={v[ks[0]]} b={v[ks[1]]} pa={q ? q[0] : undefined} pb={q ? q[1] : undefined} la={PER[ks[0]] || ks[0]} lb={PER[ks[1]] || ks[1]} tip={tipFor(x, q ? pct(q[0], q[1]) : pct(v[ks[0]], v[ks[1]]), revG)} />; }
     return <div className="sm-pair" key={x}><div className="sm-ph"><b>{LBL[x] || x}</b><span className="sm-gv"><Num v={v[ks[0]]} /></span></div><small className="sm-u">{PER[ks[0]] || ks[0]} · الفترة المقابلة لسه مش موجودة في القوائم</small><Tip t={tipFor(x, null, null)} /></div>;
   });
   const bankish = nums(ft.revenue).some(q => typeof ft.pretax?.[q] === 'number' && ft.revenue[q] && ft.pretax[q] / ft.revenue[q] > 0.6);
