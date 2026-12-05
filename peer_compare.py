@@ -11,6 +11,12 @@ if '--scan-file' in sys.argv:
     i=sys.argv.index('--scan-file'); SCAN_FILE=Path(sys.argv[i+1]); del sys.argv[i:i+2]
 OUT=Path(sys.argv[1] if len(sys.argv)>1 else 'peer_compare.json')
 COLS=['name','close','sector','industry','price_earnings_ttm','price_book_fq','time','earnings_per_share_basic_ttm','book_value_per_share_fq','volume','open','high','low']
+# Corrections that must survive a scanner refresh. A hand-edit of fundamentals.json would be reverted by the next pull, so the
+# corrected figures live in peer_overrides.json and are applied after the feed, keyed by code, with their basis and as-of date.
+try:
+    OVERRIDES=json.loads((Path(__file__).resolve().parent / 'peer_overrides.json').read_text(encoding='utf8')).get('stocks') or {}
+except Exception:
+    OVERRIDES={}
 # stock -> (label, filter on feed row). Group definitions are fixed here, so a change is a visible code change.
 G={
  'ORHD':('Real Estate Development (wider group; feed label is Homebuilding)',lambda r:r['industry']=='Real Estate Development'),
@@ -568,6 +574,12 @@ for c,(label,f) in GROUPS.items():
         else:
             bv=reviewed_bvps(c)
             if bv and res['price']: res['pb']=rd(res['price']/bv);res['pb_src']='reviewed-study:book value per share (9M 2026 statements, as of 30 Sep 2026)'
+    _ov=OVERRIDES.get(c)
+    if _ov and res.get('price'):
+        if _ov.get('bvps'):
+            res['pb']=rd(res['price']/float(_ov['bvps'])); res['pb_src']='override: '+str(_ov.get('bvps_basis') or '')+' (as of '+str(_ov.get('bvps_as_of') or '?')+')'
+        if _ov.get('eps'):
+            res['pe']=rd(res['price']/float(_ov['eps'])); res['pe_src']='override: '+str(_ov.get('eps_basis') or '')+' (as of '+str(_ov.get('eps_as_of') or '?')+')'
     if me and res['pe'] is None:
         eps=pos(me.get('earnings_per_share_basic_ttm'))
         if eps and res['price']: res['pe']=rd(res['price']/eps);res['pe_src']='feed:earnings_per_share_basic_ttm'
