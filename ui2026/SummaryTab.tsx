@@ -46,7 +46,7 @@ export function SummaryTab({ s, k, p, legacy, cov }: { s: any; k: string; p: any
   const pos = hi && lo && hi > lo ? Math.min(100, Math.max(0, (c - lo) / (hi - lo) * 100)) : null;
   const ft = p.financial_tab || {};
   const pair = (key: string, label: string) => { const v = ft[key]; if (!v || typeof v !== 'object') return null; const ks = Object.keys(v).filter(x => typeof v[x] === 'number'); return ks.length >= 2 ? { key, label, a: v[ks[0]], b: v[ks[1]], ka: ks[0], kb: ks[1] } : null; };
-  const PER: Record<string, string> = { '9M26': '9 شهور 2026', '9M25': '9 شهور 2025', '6M26': '6 شهور 2026', '6M25': '6 شهور 2025', FY26: 'سنة 2026', FY25: 'سنة 2025', '3M26': '3 شهور 2026', '3M25': '3 شهور 2025', Q1FY27: 'ربع 1', Q1FY26: 'ربع 1 سابق', M9_26: '9 شهور 2026', M9_25: '9 شهور 2025' };
+  const PER: Record<string, string> = { '9M26': '9 شهور 2026', '9M25': '9 شهور 2025', '6M26': '6 شهور 2026', '6M25': '6 شهور 2025', FY26: 'سنة 2026', FY25: 'سنة 2025', '3M26': '3 شهور 2026', '3M25': '3 شهور 2025', Q1FY27: 'ربع 1', Q1FY26: 'ربع 1 سابق', M9_26: '9 شهور 2026', M9_25: '9 شهور 2025', '9MJ26': '9 شهور (يوليو–مارس) 2026', '9MJ25': '9 شهور (يوليو–مارس) 2025' };
   const earn = [pair('revenue', 'الإيراد'), pair('pretax', 'الربح قبل الضريبة'), pair('parent_profit', 'ربح مساهمي الأم'), pair('net_profit', 'صافي الربح')].filter(Boolean) as any[];
   const revG = earn.length && earn[0].key === 'revenue' ? pct(earn[0].a, earn[0].b) : null;
   const eps: any[] = Array.isArray(p.eps_table_ar) ? p.eps_table_ar.filter((e: any) => typeof e.value === 'number') : [];
