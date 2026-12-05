@@ -2,7 +2,9 @@ import React from 'react';
 import './summary.css';
 export const nf = (n: number, d?: number) => n.toLocaleString('en-US', { maximumFractionDigits: d ?? (Math.abs(n) < 1 && n !== 0 ? 4 : 2) });
 export const Num = ({ v, d, suf }: { v: number; d?: number; suf?: string }) => <bdi dir="ltr" className="sm-n">{nf(v, d)}{suf || ''}</bdi>;
-export const pct = (a: number, b: number) => (b ? (a / b - 1) * 100 : null);
+// نسبة التغيير تتحسب بس لما تكون ذات معنى: الرقمين موجبين، والمقارنة مش صغيرة جداً بالنسبة للرقم الحالي.
+// غير كده البلوك يعرض الرقمين من غير شارة.
+export const pct = (a: number, b: number) => (a > 0 && b > 0 && b >= 0.05 * a ? (a / b - 1) * 100 : null);
 export function Delta({ p, suf = '%' }: { p: number | null; suf?: string }) {
   if (p == null || !isFinite(p)) return null;
   const up = p >= 0;
