@@ -10,12 +10,12 @@
   "review_status": "PASS (market reviewer 07:20)",
   "source": "TradingView scanner egypt/scan, pulled 2026-11-28 (26 Nov bar), single source; peers and feed BVPS as stated",
   "range": {
-    "low": 0.54,
-    "base": 0.92,
-    "high": 1.17
+    "low": 0.5441,
+    "base": 0.9248,
+    "high": 1.1742
   },
   "width_definition": "high/low - 1",
-  "width_pct": 116.7,
+  "width_pct": 115.8,
   "price_marker": "inside",
   "above_range_flag": false,
   "above_range_pct": null,
