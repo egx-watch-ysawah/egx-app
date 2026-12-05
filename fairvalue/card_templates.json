@@ -4334,6 +4334,34 @@
     "confidence_ar": "ثقة ضعيفة: آخر قوائم نصف سنة مش 9 شهور، والنطاق من مجموعة تغطية عامة، وصافي الدين 79.5 مليون والنقدية 1.23 مليون بس، والربح قفز 113% في نص سنة."
    }
   },
+  "HDBK":   {
+    "code": "HDBK",
+    "marker_at_template": "above",
+    "bases": {
+      "eps_base": null,
+      "eps_source": null,
+      "bvps_base": 48.98,
+      "bvps_source": "inputs"
+    },
+    "slots_used": {
+      "price": 1,
+      "above_pct": 1,
+      "pb": 1,
+      "x_vs": 1
+    },
+    "conditioned_sentences": 1,
+    "templated": false,
+    "index_map": {
+      "lines_ar": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "fields": {}
+  },
   "HELI": {
    "code": "HELI",
    "marker_at_template": "inside",
@@ -7088,6 +7116,33 @@
     ],
     "confidence_ar": "ثقة ضعيفة: النطاق واسع والوسيط واقع في فراغ بين الشركات، والمجموعة أغلبها أرقام حقوقها من ربع 30 يونيو مش 30 سبتمبر."
    }
+  },
+  "QNBE":   {
+    "code": "QNBE",
+    "marker_at_template": "below",
+    "bases": {
+      "eps_base": 16.6654,
+      "eps_source": "study:eps",
+      "bvps_base": 63.58,
+      "bvps_source": "inputs"
+    },
+    "slots_used": {
+      "price": 1,
+      "below_pct": 1,
+      "pe": 1
+    },
+    "conditioned_sentences": 1,
+    "templated": false,
+    "index_map": {
+      "lines_ar": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "fields": {}
   },
   "RACC": {
    "code": "RACC",
