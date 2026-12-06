@@ -1,5 +1,5 @@
 {
- "fetched_at_utc": "2026-12-03T17:27:27Z",
+ "fetched_at_utc": "2026-12-06T16:13:35Z",
  "not_found": [],
  "note": "بيانات آلية غير مراجَعة من القوائم الأصلية، قد تكون متأخرة",
  "source": "https://scanner.tradingview.com/egypt/scan",
@@ -7,7 +7,7 @@
   "ABUK": {
    "derived": {
     "bvps": 25.56,
-    "pb": 2.7,
+    "pb": 2.83,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -34,10 +34,10 @@
    },
    "industry": "Chemicals: Agricultural",
    "label": "مراجَع",
-   "market_cap": 89063191505,
+   "market_cap": 87094658816,
    "name": "Abou Kir Fertilizers & Chemical Industries Co.",
    "period": "2026-Q3",
-   "price": 69.02,
+   "price": 72.45,
    "release_date": 1793275200,
    "reviewed": true,
    "sector": "Process Industries",
@@ -67,10 +67,10 @@
    "fields": {},
    "industry": "Investment Banks/Brokers",
    "label": "آلي، غير مراجَع",
-   "market_cap": 2479379784,
+   "market_cap": 2365122492,
    "name": "Act Financial",
    "period": "2026-H1",
-   "price": 2.07,
+   "price": 2.05,
    "release_date": null,
    "reviewed": false,
    "sector": "Finance",
@@ -81,8 +81,8 @@
   "ADIB": {
    "derived": {
     "bvps": 31.61,
-    "pb": 1.51,
-    "pe": 4.35,
+    "pb": 1.49,
+    "pe": 4.3,
     "roe_ttm_pct": 31.0
    },
    "fair_value": {
@@ -115,11 +115,11 @@
    },
    "industry": "Regional Banks",
    "label": "مراجَع",
-   "market_cap": 71699998856,
+   "market_cap": 71399997711,
    "name": "Abu Dhabi Islamic Bank-Egypt",
    "period": "2026-Q3",
-   "price": 47.6,
-   "release_date": 1793707200,
+   "price": 47.08,
+   "release_date": 1762430400,
    "reviewed": true,
    "sector": "Finance",
    "shares": 1500000000,
@@ -154,7 +154,7 @@
    },
    "industry": "Agricultural Commodities/Milling",
    "label": "آلي، غير مراجَع",
-   "market_cap": 3004855049,
+   "market_cap": 3050906421,
    "name": "Atlas for Investment & Food Industries SAE",
    "period": "2026-Q1",
    "price": 2.65,
@@ -167,17 +167,17 @@
   },
   "AIH": {
    "derived": {
-    "bvps": 0.13,
-    "pb": 6.15,
+    "bvps": 0.1,
+    "pb": 7.9,
     "pe": null,
-    "roe_ttm_pct": -75.6
+    "roe_ttm_pct": -86.4
    },
    "fair_value": {
     "basis": "P/B",
     "low_base_high": [
-     0.08,
-     0.12,
-     0.16
+     0.06,
+     0.09,
+     0.13
     ],
     "multiples": [
      0.6,
@@ -189,23 +189,24 @@
     "status": "تقدير آلي"
    },
    "fields": {
-    "book_value_per_share_fq": 0.1308,
-    "earnings_per_share_basic_ttm": -0.155,
-    "net_income_fq": -43387723,
+    "book_value_per_share_fq": 0.1048,
+    "earnings_per_share_basic_ttm": -0.1438,
+    "net_income_fq": -40592218,
     "net_income_fy": -214436987,
-    "net_income_ttm": -199271486,
-    "total_debt_fq": 1453468876,
-    "total_equity_fq": 263515523.0,
-    "total_revenue_fq": 49050017,
+    "net_income_ttm": -181872552,
+    "net_margin_ttm": -75.2534,
+    "total_debt_fq": 1323139995,
+    "total_equity_fq": 210570441,
+    "total_revenue_fq": 40173443,
     "total_revenue_fy": 460291260,
-    "total_revenue_ttm": -98658303
+    "total_revenue_ttm": 241680190
    },
    "industry": "Financial Conglomerates",
    "label": "آلي، غير مراجَع",
-   "market_cap": 1230921773,
+   "market_cap": 1252735574,
    "name": "Arabia Investments Holding SAE",
-   "period": "2026-Q2",
-   "price": 0.8,
+   "period": "2026-Q3",
+   "price": 0.83,
    "release_date": null,
    "reviewed": false,
    "sector": "Finance",
@@ -216,8 +217,8 @@
   "ALCN": {
    "derived": {
     "bvps": 2.72,
-    "pb": 11.6,
-    "pe": 14.59,
+    "pb": 11.45,
+    "pe": 14.39,
     "roe_ttm_pct": 79.5
    },
    "fair_value": {
@@ -251,10 +252,10 @@
    },
    "industry": "Other Transportation",
    "label": "مراجَع",
-   "market_cap": 94748315110,
+   "market_cap": 94033234151,
    "name": "Alexandria Containers & Goods",
    "period": "2026-Q2",
-   "price": 31.56,
+   "price": 31.13,
    "release_date": 1796212800,
    "reviewed": true,
    "sector": "Transportation",
@@ -265,7 +266,7 @@
   "AMER": {
    "derived": {
     "bvps": 2.14,
-    "pb": 1.93,
+    "pb": 1.88,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -294,10 +295,10 @@
    },
    "industry": "Real Estate Development",
    "label": "آلي، غير مراجَع",
-   "market_cap": 3674354620,
+   "market_cap": 3728521956,
    "name": "Amer Group Holding",
    "period": "2026-Q3",
-   "price": 4.13,
+   "price": 4.03,
    "release_date": null,
    "reviewed": false,
    "sector": "Finance",
@@ -308,8 +309,8 @@
   "AMIA": {
    "derived": {
     "bvps": 3.4,
-    "pb": 4.67,
-    "pe": 19.38,
+    "pb": 4.58,
+    "pe": 19.02,
     "roe_ttm_pct": 19.1
    },
    "fair_value": {
@@ -347,10 +348,10 @@
    },
    "industry": "Finance/Rental/Leasing",
    "label": "آلي، غير مراجَع",
-   "market_cap": 8087437695,
+   "market_cap": 8107860498,
    "name": "Arab Moltaqa Investments Company",
    "period": "2026-Q2",
-   "price": 15.88,
+   "price": 15.59,
    "release_date": null,
    "reviewed": false,
    "sector": "Finance",
@@ -361,7 +362,7 @@
   "AMOC": {
    "derived": {
     "bvps": 5.88,
-    "pb": 2.0,
+    "pb": 2.01,
     "pe": 4.42,
     "roe_ttm_pct": 44.8
    },
@@ -396,11 +397,11 @@
    },
    "industry": "Oil Refining/Marketing",
    "label": "مراجَع",
-   "market_cap": 15820875000,
+   "market_cap": 15226784951,
    "name": "Alexandria Mineral Oils Co.",
    "period": "2026-Q3",
-   "price": 11.79,
-   "release_date": 1794744000,
+   "price": 11.8,
+   "release_date": 1786881600,
    "reviewed": true,
    "sector": "Energy Minerals",
    "shares": 1291500000,
@@ -410,8 +411,8 @@
   "ARAB": {
    "derived": {
     "bvps": 0.13,
-    "pb": 2.16,
-    "pe": 29.35,
+    "pb": 2.11,
+    "pe": 28.7,
     "roe_ttm_pct": 7.3
    },
    "fair_value": {
@@ -449,10 +450,10 @@
    },
    "industry": "Real Estate Development",
    "label": "آلي، غير مراجَع",
-   "market_cap": 6573315475,
+   "market_cap": 6453800764,
    "name": "Arab Developers Holding",
    "period": "2026-Q1",
-   "price": 0.27,
+   "price": 0.26,
    "release_date": null,
    "reviewed": false,
    "sector": "Finance",
@@ -485,10 +486,10 @@
    },
    "industry": "Construction Materials",
    "label": "آلي، غير مراجَع",
-   "market_cap": 25446000230,
+   "market_cap": 25149854616,
    "name": "Arabian Cement Company",
    "period": "2026-Q2",
-   "price": 67.09,
+   "price": 67.16,
    "release_date": 1748433600,
    "reviewed": false,
    "sector": "Non-Energy Minerals",
@@ -499,7 +500,7 @@
   "ASCM": {
    "derived": {
     "bvps": 56.02,
-    "pb": 1.0,
+    "pb": 0.98,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -524,10 +525,10 @@
    },
    "industry": "Construction Materials",
    "label": "مراجَع",
-   "market_cap": 2958999958,
+   "market_cap": 3096499958,
    "name": "ASEC Co. for Mining",
    "period": "2026-Q2",
-   "price": 56.3,
+   "price": 54.85,
    "release_date": null,
    "reviewed": true,
    "sector": "Non-Energy Minerals",
@@ -538,7 +539,7 @@
   "ASPI": {
    "derived": {
     "bvps": 0.37,
-    "pb": 0.89,
+    "pb": 0.9,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -567,7 +568,7 @@
    },
    "industry": "Investment Banks/Brokers",
    "label": "آلي، غير مراجَع",
-   "market_cap": 1306500033,
+   "market_cap": 1287000051,
    "name": "Aspire Capital Holding for Financial Investments",
    "period": "2026-Q2",
    "price": 0.33,
@@ -581,7 +582,7 @@
   "ATLC": {
    "derived": {
     "bvps": 3.35,
-    "pb": 1.56,
+    "pb": 1.52,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -612,10 +613,10 @@
    },
    "industry": "Real Estate Development",
    "label": "آلي، غير مراجَع",
-   "market_cap": 2100000000,
+   "market_cap": 2087999916.0000002,
    "name": "Al Tawfeek Leasing Company-A.T.LEASE",
    "period": "2026-Q2",
-   "price": 5.22,
+   "price": 5.09,
    "release_date": null,
    "reviewed": false,
    "sector": "Finance",
@@ -626,7 +627,7 @@
   "ATQA": {
    "derived": {
     "bvps": 2.06,
-    "pb": 4.93,
+    "pb": 4.89,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -651,10 +652,10 @@
    },
    "industry": "Metal Fabrication",
    "label": "آلي، غير مراجَع",
-   "market_cap": 11664000320,
+   "market_cap": 12168000412,
    "name": "Misr National Steel",
    "period": "2026-Q2",
-   "price": 10.14,
+   "price": 10.06,
    "release_date": null,
    "reviewed": false,
    "sector": "Producer Manufacturing",
@@ -687,10 +688,10 @@
    },
    "industry": "Real Estate Development",
    "label": "مراجَع",
-   "market_cap": 7761851864,
+   "market_cap": 7686858195,
    "name": "Bonyan for Development and Trade",
    "period": "2026-Q2",
-   "price": 4.1,
+   "price": 4.06,
    "release_date": null,
    "reviewed": true,
    "sector": "Finance",
@@ -701,8 +702,8 @@
   "BTFH": {
    "derived": {
     "bvps": 2.22,
-    "pb": 0.97,
-    "pe": 33.54,
+    "pb": 0.96,
+    "pe": 33.07,
     "roe_ttm_pct": 2.8
    },
    "fair_value": {
@@ -736,10 +737,10 @@
    },
    "industry": "Investment Banks/Brokers",
    "label": "مراجَع",
-   "market_cap": 23365474895,
+   "market_cap": 23151112951,
    "name": "Beltone Holding",
    "period": "2026-Q2",
-   "price": 2.16,
+   "price": 2.13,
    "release_date": null,
    "reviewed": true,
    "sector": "Finance",
@@ -751,8 +752,8 @@
    "derived": {
     "bvps": -1.43,
     "pb": null,
-    "pe": null,
-    "roe_ttm_pct": null
+    "pe": 73.36,
+    "roe_ttm_pct": 0.3
    },
    "fair_value": {
     "basis": "P/E",
@@ -768,19 +769,27 @@
    },
    "fields": {
     "book_value_per_share_fq": -1.4314,
+    "cash_f_operating_activities_ttm": 48928910000,
+    "earnings_per_share_basic_ttm": 0.0777,
+    "free_cash_flow_ttm": 44966257000,
+    "gross_margin_ttm": 22.8441,
     "net_income_fq": 2036987000,
     "net_income_fy": -1249248000,
+    "net_income_ttm": 220763000,
+    "net_margin_ttm": 0.1315,
+    "operating_margin_ttm": 18.7876,
     "total_debt_fq": 77659051000,
     "total_equity_fq": 82359780000,
     "total_revenue_fq": 54549492000,
-    "total_revenue_fy": 135483193000
+    "total_revenue_fy": 135483193000,
+    "total_revenue_ttm": 167842824000
    },
    "industry": "Investment Managers",
    "label": "مراجَع",
-   "market_cap": 18687705949,
+   "market_cap": 18205234744,
    "name": "QALA For Financial Investments",
    "period": "2026-Q2",
-   "price": 5.66,
+   "price": 5.7,
    "release_date": 1770120000,
    "reviewed": true,
    "sector": "Finance",
@@ -791,8 +800,8 @@
   "CIEB": {
    "derived": {
     "bvps": 19.28,
-    "pb": 1.24,
-    "pe": 4.68,
+    "pb": 1.22,
+    "pe": 4.6,
     "roe_ttm_pct": 26.5
    },
    "fair_value": {
@@ -825,11 +834,11 @@
    },
    "industry": "Major Banks",
    "label": "مراجَع",
-   "market_cap": 29725000858,
+   "market_cap": 29900000095,
    "name": "Credit Agricole Egypt",
    "period": "2026-Q3",
-   "price": 23.92,
-   "release_date": 1793188800,
+   "price": 23.52,
+   "release_date": 1770638400,
    "reviewed": true,
    "sector": "Finance",
    "shares": 1250000000,
@@ -839,8 +848,8 @@
   "CLHO": {
    "derived": {
     "bvps": 2.61,
-    "pb": 5.48,
-    "pe": 42.17,
+    "pb": 5.33,
+    "pe": 41.04,
     "roe_ttm_pct": 11.5
    },
    "fair_value": {
@@ -874,10 +883,10 @@
    },
    "industry": "Hospital/Nursing Management",
    "label": "مراجَع",
-   "market_cap": 20857636496,
+   "market_cap": 20975061502,
    "name": "Cleopatra Hospital Company",
    "period": "2026-Q2",
-   "price": 14.29,
+   "price": 13.91,
    "release_date": 1794830400,
    "reviewed": true,
    "sector": "Health Services",
@@ -910,10 +919,10 @@
    },
    "industry": "Finance/Rental/Leasing",
    "label": "مراجَع",
-   "market_cap": 4919563296,
+   "market_cap": 4811835453,
    "name": "Contact Financial Holding SAE",
    "period": "2026-Q2",
-   "price": 4.02,
+   "price": 3.93,
    "release_date": null,
    "reviewed": true,
    "sector": "Finance",
@@ -924,8 +933,8 @@
   "COMI": {
    "derived": {
     "bvps": 75.89,
-    "pb": 1.66,
-    "pe": 6.26,
+    "pb": 1.65,
+    "pe": 6.24,
     "roe_ttm_pct": 26.4
    },
    "fair_value": {
@@ -958,10 +967,10 @@
    },
    "industry": "Regional Banks",
    "label": "مراجَع",
-   "market_cap": 428706933248,
+   "market_cap": 429047441895,
    "name": "Commercial International Bank - Egypt (CIB) S.A.E.",
    "period": "2026-Q3",
-   "price": 126,
+   "price": 125.5,
    "release_date": 1794294000,
    "reviewed": true,
    "sector": "Finance",
@@ -972,7 +981,7 @@
   "COSG": {
    "derived": {
     "bvps": 0.7,
-    "pb": 1.92,
+    "pb": 1.88,
     "pe": null,
     "roe_ttm_pct": -7.5
    },
@@ -1007,10 +1016,10 @@
    },
    "industry": "Household/Personal Care",
    "label": "آلي، غير مراجَع",
-   "market_cap": 867359991,
+   "market_cap": 842400015,
    "name": "Cairo Oils & Soap",
    "period": "2026-Q3",
-   "price": 1.35,
+   "price": 1.32,
    "release_date": null,
    "reviewed": false,
    "sector": "Consumer Non-Durables",
@@ -1021,7 +1030,7 @@
   "CSAG": {
    "derived": {
     "bvps": 7.6,
-    "pb": 4.7,
+    "pb": 4.52,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -1048,10 +1057,10 @@
    },
    "industry": "Other Transportation",
    "label": "آلي، غير مراجَع",
-   "market_cap": 10889999771,
+   "market_cap": 10704000092,
    "name": "Canal Shipping Agencies Co.",
    "period": "2027-Q1",
-   "price": 35.68,
+   "price": 34.34,
    "release_date": null,
    "reviewed": false,
    "sector": "Transportation",
@@ -1061,17 +1070,17 @@
   },
   "DAPH": {
    "derived": {
-    "bvps": 27.58,
-    "pb": 3.26,
+    "bvps": 30.96,
+    "pb": 2.84,
     "pe": null,
-    "roe_ttm_pct": -8.9
+    "roe_ttm_pct": -1.5
    },
    "fair_value": {
     "basis": "P/B",
     "low_base_high": [
-     16.55,
-     24.82,
-     35.86
+     18.58,
+     27.87,
+     40.25
     ],
     "multiples": [
      0.6,
@@ -1083,27 +1092,27 @@
     "status": "تقدير آلي"
    },
    "fields": {
-    "book_value_per_share_fq": 27.5813,
-    "cash_f_operating_activities_ttm": -418428932,
-    "earnings_per_share_basic_ttm": -3.1608,
-    "gross_margin_ttm": -7.9904,
-    "net_income_fq": -26168103,
+    "book_value_per_share_fq": 30.9622,
+    "cash_f_operating_activities_ttm": -359254757,
+    "earnings_per_share_basic_ttm": -0.507,
+    "gross_margin_ttm": 3.5607,
+    "net_income_fq": 64190046.0,
     "net_income_fy": -138401362,
-    "net_income_ttm": -76305589,
-    "net_margin_ttm": -15.5967,
-    "operating_margin_ttm": -28.5456,
-    "total_debt_fq": 1214368114,
-    "total_equity_fq": 854769584,
-    "total_revenue_fq": 39817504,
+    "net_income_ttm": -13882119,
+    "net_margin_ttm": -1.8427,
+    "operating_margin_ttm": -9.8914,
+    "total_debt_fq": 1346883703,
+    "total_equity_fq": 934364396,
+    "total_revenue_fq": 325974621,
     "total_revenue_fy": 542912257,
-    "total_revenue_ttm": 489241941
+    "total_revenue_ttm": 753339903
    },
    "industry": "Real Estate Development",
    "label": "آلي، غير مراجَع",
-   "market_cap": 2127365905,
+   "market_cap": 2112311583.0000002,
    "name": "Development & Engineering Consultants",
-   "period": "2026-Q2",
-   "price": 89.8,
+   "period": "2026-Q3",
+   "price": 88.07,
    "release_date": null,
    "reviewed": false,
    "sector": "Finance",
@@ -1133,10 +1142,10 @@
    "fields": {},
    "industry": "Apparel/Footwear",
    "label": "مراجَع",
-   "market_cap": 3993151280,
+   "market_cap": 3885952691,
    "name": "Dice Sports & Casual Wear Manufacturers SAE",
    "period": "2026-Q2",
-   "price": 1.45,
+   "price": 1.43,
    "release_date": null,
    "reviewed": true,
    "sector": "Consumer Non-Durables",
@@ -1147,9 +1156,9 @@
   "EAST": {
    "derived": {
     "bvps": 6.49,
-    "pb": 5.2,
-    "pe": 7.96,
-    "roe_ttm_pct": 65.3
+    "pb": 5.14,
+    "pe": 8.48,
+    "roe_ttm_pct": 60.7
    },
    "fair_value": {
     "basis": "P/E",
@@ -1166,26 +1175,26 @@
    "fields": {
     "book_value_per_share_fq": 6.4927,
     "cash_f_operating_activities_ttm": 10273674000,
-    "earnings_per_share_basic_ttm": 4.2422,
+    "earnings_per_share_basic_ttm": 3.9401,
     "free_cash_flow_ttm": 10203240000,
-    "gross_margin_ttm": 39.0697,
+    "gross_margin_ttm": 38.4906,
     "net_income_fq": 4830798000,
     "net_income_fy": 8662101000,
-    "net_income_ttm": 12726495000,
-    "net_margin_ttm": 28.4149,
-    "operating_margin_ttm": 34.0519,
+    "net_income_ttm": 11820266000,
+    "net_margin_ttm": 27.6944,
+    "operating_margin_ttm": 32.0723,
     "total_debt_fq": 33324000.0,
     "total_equity_fq": 19478081000,
     "total_revenue_fq": 12191297000,
     "total_revenue_fy": 37381841000,
-    "total_revenue_ttm": 44788070000
+    "total_revenue_ttm": 42681085000
    },
    "industry": "Tobacco",
    "label": "مراجَع",
-   "market_cap": 100500000000,
+   "market_cap": 101310001373,
    "name": "Eastern Company",
    "period": "2026-Q3",
-   "price": 33.77,
+   "price": 33.4,
    "release_date": 1794484800,
    "reviewed": true,
    "sector": "Consumer Non-Durables",
@@ -1196,8 +1205,8 @@
   "EFID": {
    "derived": {
     "bvps": 3.32,
-    "pb": 6.32,
-    "pe": 12.64,
+    "pb": 6.38,
+    "pe": 12.76,
     "roe_ttm_pct": 47.5
    },
    "fair_value": {
@@ -1231,10 +1240,10 @@
    },
    "industry": "Food: Specialty/Candy",
    "label": "مراجَع",
-   "market_cap": 45849432079,
+   "market_cap": 43985294678,
    "name": "Edita Food Industries SAE",
    "period": "2026-Q3",
-   "price": 21,
+   "price": 21.2,
    "release_date": 1794830400,
    "reviewed": true,
    "sector": "Consumer Non-Durables",
@@ -1244,10 +1253,10 @@
   },
   "EFIH": {
    "derived": {
-    "bvps": 2.88,
-    "pb": 8.35,
-    "pe": 35.05,
-    "roe_ttm_pct": 23.5
+    "bvps": 3.0,
+    "pb": 7.85,
+    "pe": 34.07,
+    "roe_ttm_pct": 22.7
    },
    "fair_value": {
     "basis": "P/E",
@@ -1262,28 +1271,28 @@
     "status": "راجع الدراسة المراجَعة"
    },
    "fields": {
-    "book_value_per_share_fq": 2.8754,
-    "cash_f_operating_activities_ttm": 3209567891,
-    "earnings_per_share_basic_ttm": 0.6847,
-    "free_cash_flow_ttm": 2979495730,
-    "gross_margin_ttm": 56.8748,
-    "net_income_fq": 745202167,
+    "book_value_per_share_fq": 2.9954,
+    "cash_f_operating_activities_ttm": 2855194812,
+    "earnings_per_share_basic_ttm": 0.6901,
+    "free_cash_flow_ttm": 2611013150,
+    "gross_margin_ttm": 56.7716,
+    "net_income_fq": 582465648,
     "net_income_fy": 1942878186,
-    "net_income_ttm": 2373453982,
-    "net_margin_ttm": 30.7512,
-    "operating_margin_ttm": 40.4926,
-    "total_debt_fq": 207392771,
-    "total_equity_fq": 10098759607,
-    "total_revenue_fq": 1927437331,
+    "net_income_ttm": 2392210571,
+    "net_margin_ttm": 29.5688,
+    "operating_margin_ttm": 39.1207,
+    "total_debt_fq": 393901727,
+    "total_equity_fq": 10533617779,
+    "total_revenue_fq": 2108303659.0,
     "total_revenue_fy": 6773084743,
-    "total_revenue_ttm": 7718241080
+    "total_revenue_ttm": 8090325324
    },
    "industry": "Packaged Software",
    "label": "مراجَع",
-   "market_cap": 82853333956,
+   "market_cap": 83200001953,
    "name": "e-finance for Digital and Financial Investments S.A.E.",
-   "period": "2026-Q2",
-   "price": 24,
+   "period": "2026-Q3",
+   "price": 23.51,
    "release_date": 1723723200,
    "reviewed": true,
    "sector": "Technology Services",
@@ -1294,8 +1303,8 @@
   "EGAL": {
    "derived": {
     "bvps": 82.16,
-    "pb": 3.61,
-    "pe": 7.9,
+    "pb": 3.55,
+    "pe": 7.76,
     "roe_ttm_pct": 45.7
    },
    "fair_value": {
@@ -1329,10 +1338,10 @@
    },
    "industry": "Aluminum",
    "label": "مراجَع",
-   "market_cap": 122929129028,
+   "market_cap": 122310379028,
    "name": "Egypt Aluminum",
    "period": "2026-Q4",
-   "price": 296.51,
+   "price": 291.5,
    "release_date": 1716465600,
    "reviewed": true,
    "sector": "Non-Energy Minerals",
@@ -1361,17 +1370,19 @@
    },
    "fields": {
     "book_value_per_share_fq": 21.6402,
+    "net_income_fq": -658735000,
     "net_income_fy": 1794373000,
     "total_debt_fq": 13536433000,
     "total_equity_fq": 42989909000,
+    "total_revenue_fq": 3158554000,
     "total_revenue_fy": 11230989000
    },
    "industry": "Chemicals: Agricultural",
    "label": "آلي، غير مراجَع",
-   "market_cap": 20978274857,
+   "market_cap": 20600823790,
    "name": "Egyptian Chemical Industries",
-   "period": "2026-Q4",
-   "price": 10.37,
+   "period": "2026-Q3",
+   "price": 10.29,
    "release_date": 1720008000,
    "reviewed": false,
    "sector": "Process Industries",
@@ -1382,7 +1393,7 @@
   "EGTS": {
    "derived": {
     "bvps": 0.47,
-    "pb": 27.52,
+    "pb": 27.48,
     "pe": null,
     "roe_ttm_pct": -21.0
    },
@@ -1417,10 +1428,10 @@
    },
    "industry": "Electric Utilities",
    "label": "آلي، غير مراجَع",
-   "market_cap": 13933500481,
+   "market_cap": 13671000481,
    "name": "Egyptian for Tourism Resorts",
    "period": "2026-Q1",
-   "price": 13.02,
+   "price": 13,
    "release_date": null,
    "reviewed": false,
    "sector": "Utilities",
@@ -1431,7 +1442,7 @@
   "EHDR": {
    "derived": {
     "bvps": 1.04,
-    "pb": 2.04,
+    "pb": 1.98,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -1463,7 +1474,7 @@
    "market_cap": 1424639923,
    "name": "Egyptians Housing Development & Reconstruction",
    "period": "2026-Q3",
-   "price": 2.12,
+   "price": 2.06,
    "release_date": null,
    "reviewed": false,
    "sector": "Finance",
@@ -1493,10 +1504,10 @@
    "fields": {},
    "industry": "Electrical Products",
    "label": "آلي، غير مراجَع",
-   "market_cap": 5301664532,
+   "market_cap": 5268528766,
    "name": "Electro Cable Egypt",
    "period": "2026-Q2",
-   "price": 1.59,
+   "price": 1.57,
    "release_date": null,
    "reviewed": false,
    "sector": "Producer Manufacturing",
@@ -1507,7 +1518,7 @@
   "ELKA": {
    "derived": {
     "bvps": 3.34,
-    "pb": 0.43,
+    "pb": 0.42,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -1532,10 +1543,10 @@
    },
    "industry": "Real Estate Development",
    "label": "مراجَع",
-   "market_cap": 2748011534,
+   "market_cap": 2692308652,
    "name": "El Kahera Housing",
    "period": "2026-Q2",
-   "price": 1.45,
+   "price": 1.42,
    "release_date": null,
    "reviewed": true,
    "sector": "Finance",
@@ -1546,7 +1557,7 @@
   "ELSH": {
    "derived": {
     "bvps": 6.23,
-    "pb": 1.76,
+    "pb": 1.74,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -1575,10 +1586,10 @@
    },
    "industry": "Real Estate Development",
    "label": "آلي، غير مراجَع",
-   "market_cap": 2511506181,
+   "market_cap": 2493356198,
    "name": "El-Shams Housing & Development SA",
    "period": "2026-Q3",
-   "price": 10.99,
+   "price": 10.86,
    "release_date": null,
    "reviewed": false,
    "sector": "Finance",
@@ -1618,7 +1629,7 @@
    "name": "Emaar Misr for Development SAE",
    "period": "2026-Q3",
    "price": 12.8,
-   "release_date": 1794484800,
+   "release_date": 1723636800,
    "reviewed": true,
    "sector": "Finance",
    "shares": 5446930000,
@@ -1650,10 +1661,10 @@
    },
    "industry": "Building Products",
    "label": "آلي، غير مراجَع",
-   "market_cap": 5456250000,
+   "market_cap": 5492625000,
    "name": "Industrial Engineering Co. for Construction & Development",
    "period": "2026-Q2",
-   "price": 37.75,
+   "price": 36.92,
    "release_date": null,
    "reviewed": false,
    "sector": "Producer Manufacturing",
@@ -1664,8 +1675,8 @@
   "ETEL": {
    "derived": {
     "bvps": 48.45,
-    "pb": 2.7,
-    "pe": 7.45,
+    "pb": 2.67,
+    "pe": 7.38,
     "roe_ttm_pct": 36.2
    },
    "fair_value": {
@@ -1699,10 +1710,10 @@
    },
    "industry": "Major Telecommunications",
    "label": "مراجَع",
-   "market_cap": 226169932984,
+   "market_cap": 223148408861,
    "name": "Telecom Egypt",
    "period": "2026-Q3",
-   "price": 130.72,
+   "price": 129.5,
    "release_date": 1794484800,
    "reviewed": true,
    "sector": "Communications",
@@ -1713,8 +1724,8 @@
   "ETRS": {
    "derived": {
     "bvps": 5.36,
-    "pb": 2.05,
-    "pe": 13.6,
+    "pb": 2.04,
+    "pe": 13.52,
     "roe_ttm_pct": 16.5
    },
    "fair_value": {
@@ -1752,10 +1763,10 @@
    },
    "industry": "Other Transportation",
    "label": "آلي، غير مراجَع",
-   "market_cap": 2442954901,
+   "market_cap": 2474447952,
    "name": "Egyptian Transport And Commercial Services Co. (Egytrans Nosco)",
    "period": "2026-Q3",
-   "price": 11,
+   "price": 10.93,
    "release_date": null,
    "reviewed": false,
    "sector": "Transportation",
@@ -1766,8 +1777,8 @@
   "EXPA": {
    "derived": {
     "bvps": 15.82,
-    "pb": 0.88,
-    "pe": 3.8,
+    "pb": 0.86,
+    "pe": 3.75,
     "roe_ttm_pct": 23.0
    },
    "fair_value": {
@@ -1798,10 +1809,10 @@
    },
    "industry": "Regional Banks",
    "label": "مراجَع",
-   "market_cap": 25019999313,
+   "market_cap": 24930000687,
    "name": "Export Development Bank of Egypt",
    "period": "2026-Q3",
-   "price": 13.85,
+   "price": 13.66,
    "release_date": null,
    "reviewed": true,
    "sector": "Finance",
@@ -1812,8 +1823,8 @@
   "FWRY": {
    "derived": {
     "bvps": 2.98,
-    "pb": 6.01,
-    "pe": 17.21,
+    "pb": 6.25,
+    "pe": 17.9,
     "roe_ttm_pct": 33.7
    },
    "fair_value": {
@@ -1847,11 +1858,11 @@
    },
    "industry": "Packaged Software",
    "label": "مراجَع",
-   "market_cap": 60840506313,
+   "market_cap": 60976763862,
    "name": "Fawry For Banking Technology And Electronic Payment",
    "period": "2026-Q3",
-   "price": 17.9,
-   "release_date": 1794830400,
+   "price": 18.62,
+   "release_date": 1715688000,
    "reviewed": true,
    "sector": "Technology Services",
    "shares": 3406520000,
@@ -1861,8 +1872,8 @@
   "GBCO": {
    "derived": {
     "bvps": 31.95,
-    "pb": 0.69,
-    "pe": 9.42,
+    "pb": 0.68,
+    "pe": 9.4,
     "roe_ttm_pct": 6.9
    },
    "fair_value": {
@@ -1896,10 +1907,10 @@
    },
    "industry": "Wholesale Distributors",
    "label": "مراجَع",
-   "market_cap": 24250070166,
+   "market_cap": 23783304834,
    "name": "GB Corp",
    "period": "2026-Q3",
-   "price": 21.91,
+   "price": 21.86,
    "release_date": 1786568400,
    "reviewed": true,
    "sector": "Distribution Services",
@@ -1932,10 +1943,10 @@
    },
    "industry": "Industrial Machinery",
    "label": "آلي، غير مراجَع",
-   "market_cap": 2922606586,
+   "market_cap": 2911901205,
    "name": "Gadwa For Industrial Development",
    "period": "2026-Q2",
-   "price": 0.54,
+   "price": 0.53,
    "release_date": null,
    "reviewed": false,
    "sector": "Producer Manufacturing",
@@ -1968,10 +1979,10 @@
    },
    "industry": "Food Retail",
    "label": "آلي، غير مراجَع",
-   "market_cap": 5492000000,
+   "market_cap": 5480000000,
    "name": "Gourmet Egypt.Com Foods",
    "period": null,
-   "price": 13.7,
+   "price": 13.48,
    "release_date": null,
    "reviewed": false,
    "sector": "Retail Trade",
@@ -1982,7 +1993,7 @@
   "GPIM": {
    "derived": {
     "bvps": 0.12,
-    "pb": 14.62,
+    "pb": 14.71,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -2011,10 +2022,10 @@
    },
    "industry": "Real Estate Development",
    "label": "آلي، غير مراجَع",
-   "market_cap": 2749091037,
+   "market_cap": 2765454658,
    "name": "GPI For Urban Growth",
    "period": "2026-Q3",
-   "price": 1.69,
+   "price": 1.7,
    "release_date": null,
    "reviewed": false,
    "sector": "Finance",
@@ -2025,8 +2036,8 @@
   "HDBK": {
    "derived": {
     "bvps": 43.91,
-    "pb": 2.35,
-    "pe": 5.5,
+    "pb": 2.31,
+    "pe": 5.41,
     "roe_ttm_pct": 42.4
    },
    "fair_value": {
@@ -2059,11 +2070,11 @@
    },
    "industry": "Regional Banks",
    "label": "مراجَع",
-   "market_cap": 106557524255,
+   "market_cap": 109469045918,
    "name": "Housing & Development Bank",
    "period": "2026-Q2",
-   "price": 103.02,
-   "release_date": 1786536000,
+   "price": 101.32,
+   "release_date": 1771156800,
    "reviewed": true,
    "sector": "Finance",
    "shares": 1062599999.9999999,
@@ -2073,7 +2084,7 @@
   "HELI": {
    "derived": {
     "bvps": 2.61,
-    "pb": 2.48,
+    "pb": 2.43,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -2098,10 +2109,10 @@
    },
    "industry": "Homebuilding",
    "label": "مراجَع",
-   "market_cap": 26434686679,
+   "market_cap": 25954056463,
    "name": "Heliopolis Housing",
    "period": "2026-Q3",
-   "price": 6.48,
+   "price": 6.34,
    "release_date": 1717329600,
    "reviewed": true,
    "sector": "Consumer Durables",
@@ -2139,10 +2150,10 @@
    },
    "industry": "Investment Banks/Brokers",
    "label": "مراجَع",
-   "market_cap": 38122956577,
+   "market_cap": 38338342709,
    "name": "EFG Holding S.A.E.",
    "period": "2026-Q2",
-   "price": 26.7,
+   "price": 26.6,
    "release_date": 1679486400,
    "reviewed": true,
    "sector": "Finance",
@@ -2175,10 +2186,10 @@
    },
    "industry": "Chemicals: Agricultural",
    "label": "آلي، غير مراجَع",
-   "market_cap": 3152925041,
+   "market_cap": 3204306104,
    "name": "International Co. for Fertilizers & Chemicals",
    "period": "2026-Q2",
-   "price": 27.44,
+   "price": 27.27,
    "release_date": null,
    "reviewed": false,
    "sector": "Process Industries",
@@ -2189,7 +2200,7 @@
   "IDRE": {
    "derived": {
     "bvps": 4.14,
-    "pb": 9.89,
+    "pb": 9.64,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -2218,10 +2229,10 @@
    },
    "industry": "Homebuilding",
    "label": "آلي، غير مراجَع",
-   "market_cap": 1491580618,
+   "market_cap": 1506315832,
    "name": "Ismailia Development & Real Estate Co.",
    "period": "2026-Q1",
-   "price": 40.89,
+   "price": 39.87,
    "release_date": null,
    "reviewed": false,
    "sector": "Consumer Durables",
@@ -2232,8 +2243,8 @@
   "IEEC": {
    "derived": {
     "bvps": 0.25,
-    "pb": 2.97,
-    "pe": 51.55,
+    "pb": 2.9,
+    "pe": 50.35,
     "roe_ttm_pct": 5.8
    },
    "fair_value": {
@@ -2271,10 +2282,10 @@
    },
    "industry": "Engineering & Construction",
    "label": "آلي، غير مراجَع",
-   "market_cap": 1093500000,
+   "market_cap": 1067256000.0000001,
    "name": "Industrial & Engineering Enterprises Co.",
    "period": "2026-Q3",
-   "price": 0.73,
+   "price": 0.71,
    "release_date": null,
    "reviewed": false,
    "sector": "Industrial Services",
@@ -2285,7 +2296,7 @@
   "ISMA": {
    "derived": {
     "bvps": 2.33,
-    "pb": 8.84,
+    "pb": 8.88,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -2310,10 +2321,10 @@
    },
    "industry": "Agricultural Commodities/Milling",
    "label": "آلي، غير مراجَع",
-   "market_cap": 1895971996,
+   "market_cap": 1853739336,
    "name": "Ismailia Misr Poultry",
    "period": "2026-Q2",
-   "price": 20.63,
+   "price": 20.73,
    "release_date": null,
    "reviewed": false,
    "sector": "Process Industries",
@@ -2343,10 +2354,10 @@
    "fields": {},
    "industry": "Steel",
    "label": "آلي، غير مراجَع",
-   "market_cap": 6857643200,
+   "market_cap": 6623193617,
    "name": "Iron & Steel for Mines & Quarries",
    "period": "2026-Q4",
-   "price": 6.78,
+   "price": 6.9,
    "release_date": null,
    "reviewed": false,
    "sector": "Non-Energy Minerals",
@@ -2357,8 +2368,8 @@
   "ISPH": {
    "derived": {
     "bvps": 3.35,
-    "pb": 2.99,
-    "pe": 10.39,
+    "pb": 3.04,
+    "pe": 10.57,
     "roe_ttm_pct": 28.8
    },
    "fair_value": {
@@ -2392,10 +2403,10 @@
    },
    "industry": "Medical Distributors",
    "label": "مراجَع",
-   "market_cap": 11491200256,
+   "market_cap": 11233599701,
    "name": "Ibnsina Pharma",
    "period": "2026-Q3",
-   "price": 10.03,
+   "price": 10.2,
    "release_date": 1794744000,
    "reviewed": true,
    "sector": "Distribution Services",
@@ -2441,7 +2452,7 @@
    },
    "industry": "Food: Meat/Fish/Dairy",
    "label": "مراجَع",
-   "market_cap": 32110741389,
+   "market_cap": 32493187571,
    "name": "Juhayna Food Industries",
    "period": "2026-Q2",
    "price": 22.09,
@@ -2474,10 +2485,10 @@
    "fields": {},
    "industry": "Apparel/Footwear",
    "label": "آلي، غير مراجَع",
-   "market_cap": 4432846171,
+   "market_cap": 4314260454,
    "name": "El Nasr Clothing & Textiles Co.",
    "period": "2026-Q4",
-   "price": 7.64,
+   "price": 7.61,
    "release_date": null,
    "reviewed": false,
    "sector": "Consumer Non-Durables",
@@ -2489,7 +2500,7 @@
    "derived": {
     "bvps": 51.81,
     "pb": 0.77,
-    "pe": 39.95,
+    "pe": 39.79,
     "roe_ttm_pct": 1.9
    },
    "fair_value": {
@@ -2523,10 +2534,10 @@
    },
    "industry": "Building Products",
    "label": "مراجَع",
-   "market_cap": 3290833574,
+   "market_cap": 3333333435,
    "name": "Lecico Egypt SAE",
    "period": "2026-Q3",
-   "price": 40,
+   "price": 39.84,
    "release_date": 1716724800,
    "reviewed": true,
    "sector": "Producer Manufacturing",
@@ -2537,8 +2548,8 @@
   "MASR": {
    "derived": {
     "bvps": 6.26,
-    "pb": 1.04,
-    "pe": 4.55,
+    "pb": 1.03,
+    "pe": 4.49,
     "roe_ttm_pct": 22.9
    },
    "fair_value": {
@@ -2571,10 +2582,10 @@
    },
    "industry": "Real Estate Development",
    "label": "مراجَع",
-   "market_cap": 14304499593,
+   "market_cap": 13962899919,
    "name": "Madinet Masr for Housing & Development",
    "period": "2026-Q3",
-   "price": 6.54,
+   "price": 6.45,
    "release_date": 1723636800,
    "reviewed": true,
    "sector": "Finance",
@@ -2585,7 +2596,7 @@
   "MBSC": {
    "derived": {
     "bvps": 90.96,
-    "pb": 3.69,
+    "pb": 3.61,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -2610,11 +2621,11 @@
    },
    "industry": "Construction Materials",
    "label": "آلي، غير مراجَع",
-   "market_cap": 17877356354,
+   "market_cap": 17661839539,
    "name": "Misr Beni Suef Cement Co. SAE",
    "period": "2026-Q3",
-   "price": 336,
-   "release_date": 1794398400,
+   "price": 328.05,
+   "release_date": 1724932800,
    "reviewed": false,
    "sector": "Non-Energy Minerals",
    "shares": 52565000,
@@ -2624,8 +2635,8 @@
   "MCQE": {
    "derived": {
     "bvps": 44.38,
-    "pb": 4.05,
-    "pe": 6.75,
+    "pb": 3.98,
+    "pe": 6.63,
     "roe_ttm_pct": 47.7
    },
    "fair_value": {
@@ -2659,11 +2670,11 @@
    },
    "industry": "Construction Materials",
    "label": "مراجَع",
-   "market_cap": 17145600586,
+   "market_cap": 17251199707,
    "name": "Misr Cement Co. (Qena)",
    "period": "2026-Q3",
-   "price": 179.7,
-   "release_date": 1794484800,
+   "price": 176.5,
+   "release_date": 1723723200,
    "reviewed": true,
    "sector": "Non-Energy Minerals",
    "shares": 96000000,
@@ -2673,7 +2684,7 @@
   "MCRO": {
    "derived": {
     "bvps": 0.24,
-    "pb": 5.25,
+    "pb": 5.21,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -2698,10 +2709,10 @@
    },
    "industry": "Pharmaceuticals: Major",
    "label": "آلي، غير مراجَع",
-   "market_cap": 4334686048,
+   "market_cap": 4300554694,
    "name": "Macro Group Pharmaceutical S.A.E.",
    "period": "2026-Q2",
-   "price": 1.26,
+   "price": 1.25,
    "release_date": null,
    "reviewed": false,
    "sector": "Health Technology",
@@ -2712,7 +2723,7 @@
   "MEPA": {
    "derived": {
     "bvps": 0.35,
-    "pb": 3.77,
+    "pb": 3.75,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -2737,10 +2748,10 @@
    },
    "industry": "Containers/Packaging",
    "label": "آلي، غير مراجَع",
-   "market_cap": 871150028,
+   "market_cap": 864599956,
    "name": "Medical Packaging Company",
    "period": "2026-Q3",
-   "price": 1.32,
+   "price": 1.31,
    "release_date": null,
    "reviewed": false,
    "sector": "Process Industries",
@@ -2751,8 +2762,8 @@
   "MFPC": {
    "derived": {
     "bvps": 16.48,
-    "pb": 2.34,
-    "pe": 7.06,
+    "pb": 2.38,
+    "pe": 7.18,
     "roe_ttm_pct": 33.1
    },
    "fair_value": {
@@ -2786,10 +2797,10 @@
    },
    "industry": "Chemicals: Agricultural",
    "label": "مراجَع",
-   "market_cap": 116303080356,
+   "market_cap": 110566800082,
    "name": "Misr Fertilizers Production Company MOPCO",
    "period": "2026-Q3",
-   "price": 38.55,
+   "price": 39.2,
    "release_date": 1794830400,
    "reviewed": true,
    "sector": "Process Industries",
@@ -2825,10 +2836,10 @@
    },
    "industry": "Miscellaneous Commercial Services",
    "label": "آلي، غير مراجَع",
-   "market_cap": 512549990,
+   "market_cap": 514560024,
    "name": "Egyptian Modern Education Systems",
    "period": "2027-Q1",
-   "price": 0.51,
+   "price": 0.52,
    "release_date": null,
    "reviewed": false,
    "sector": "Commercial Services",
@@ -2839,8 +2850,8 @@
   "MPCI": {
    "derived": {
     "bvps": 43.59,
-    "pb": 7.24,
-    "pe": 13.86,
+    "pb": 7.21,
+    "pe": 13.79,
     "roe_ttm_pct": 52.3
    },
    "fair_value": {
@@ -2878,10 +2889,10 @@
    },
    "industry": "Pharmaceuticals: Major",
    "label": "آلي، غير مراجَع",
-   "market_cap": 7305025139,
+   "market_cap": 7181037361,
    "name": "Memphis Pharmaceutical & Chemical Industries",
    "period": "2027-Q1",
-   "price": 315.65,
+   "price": 314.11,
    "release_date": null,
    "reviewed": false,
    "sector": "Health Technology",
@@ -2892,7 +2903,7 @@
   "MPCO": {
    "derived": {
     "bvps": 0.22,
-    "pb": 8.98,
+    "pb": 9.34,
     "pe": null,
     "roe_ttm_pct": -78.9
    },
@@ -2927,10 +2938,10 @@
    },
    "industry": "Agricultural Commodities/Milling",
    "label": "آلي، غير مراجَع",
-   "market_cap": 1950000048,
+   "market_cap": 2000000000,
    "name": "Mansourah Poultry Co.",
    "period": "2026-Q3",
-   "price": 2,
+   "price": 2.08,
    "release_date": null,
    "reviewed": false,
    "sector": "Process Industries",
@@ -2941,7 +2952,7 @@
   "MPRC": {
    "derived": {
     "bvps": 21.75,
-    "pb": 1.79,
+    "pb": 1.78,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -2968,10 +2979,10 @@
    },
    "industry": "Movies/Entertainment",
    "label": "آلي، غير مراجَع",
-   "market_cap": 7334888647,
+   "market_cap": 7395570190,
    "name": "Egyptian Media Production City",
    "period": "2026-Q3",
-   "price": 39,
+   "price": 38.66,
    "release_date": null,
    "reviewed": false,
    "sector": "Consumer Services",
@@ -3009,11 +3020,11 @@
    },
    "industry": "Electronics Distributors",
    "label": "آلي، غير مراجَع",
-   "market_cap": 15181731746,
+   "market_cap": 15023117325,
    "name": "MM Group for Industry & International Trade",
    "period": "2026-Q2",
    "price": 6.63,
-   "release_date": 1786881600,
+   "release_date": 1774526400,
    "reviewed": false,
    "sector": "Distribution Services",
    "shares": 2265930000,
@@ -3023,7 +3034,7 @@
   "NCCW": {
    "derived": {
     "bvps": 1.3,
-    "pb": 4.0,
+    "pb": 4.04,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -3048,10 +3059,10 @@
    },
    "industry": "Engineering & Construction",
    "label": "آلي، غير مراجَع",
-   "market_cap": 1348199976,
+   "market_cap": 1310399952,
    "name": "Nasr Co. for Civil Works",
    "period": "2026-Q3",
-   "price": 5.2,
+   "price": 5.26,
    "release_date": null,
    "reviewed": false,
    "sector": "Industrial Services",
@@ -3062,8 +3073,8 @@
   "NIPH": {
    "derived": {
     "bvps": 22.84,
-    "pb": 11.39,
-    "pe": 41.77,
+    "pb": 11.17,
+    "pe": 40.97,
     "roe_ttm_pct": 21.0
    },
    "fair_value": {
@@ -3101,10 +3112,10 @@
    },
    "industry": "Pharmaceuticals: Major",
    "label": "آلي، غير مراجَع",
-   "market_cap": 13375500488,
+   "market_cap": 13000000000,
    "name": "El-Nile Co. for Pharmaceuticals & Chemical Industries",
    "period": "2027-Q1",
-   "price": 260,
+   "price": 255.02,
    "release_date": null,
    "reviewed": false,
    "sector": "Health Technology",
@@ -3115,8 +3126,8 @@
   "OBRI": {
    "derived": {
     "bvps": 8.98,
-    "pb": 2.56,
-    "pe": 11.81,
+    "pb": 2.53,
+    "pe": 11.68,
     "roe_ttm_pct": 21.7
    },
    "fair_value": {
@@ -3154,10 +3165,10 @@
    },
    "industry": "Real Estate Development",
    "label": "آلي، غير مراجَع",
-   "market_cap": 923199997,
+   "market_cap": 918399963,
    "name": "El Obour Real Estate Investment",
    "period": "2026-Q3",
-   "price": 22.96,
+   "price": 22.71,
    "release_date": null,
    "reviewed": false,
    "sector": "Finance",
@@ -3168,8 +3179,8 @@
   "OCDI": {
    "derived": {
     "bvps": 12.93,
-    "pb": 2.0,
-    "pe": 8.29,
+    "pb": 1.95,
+    "pe": 8.1,
     "roe_ttm_pct": 24.0
    },
    "fair_value": {
@@ -3201,10 +3212,10 @@
    },
    "industry": "Real Estate Development",
    "label": "مراجَع",
-   "market_cap": 33495846595.000004,
+   "market_cap": 33276666588,
    "name": "Six of October Development & Investment (SODIC)",
    "period": "2026-Q2",
-   "price": 25.81,
+   "price": 25.23,
    "release_date": 1675944000,
    "reviewed": true,
    "sector": "Finance",
@@ -3237,10 +3248,10 @@
    },
    "industry": "Financial Conglomerates",
    "label": "آلي، غير مراجَع",
-   "market_cap": 3313379375,
+   "market_cap": 3282204978,
    "name": "O B Financial Holding",
    "period": "2026-Q2",
-   "price": 0.74,
+   "price": 0.73,
    "release_date": null,
    "reviewed": false,
    "sector": "Finance",
@@ -3276,7 +3287,7 @@
    },
    "industry": "Wireless Telecommunications",
    "label": "آلي، غير مراجَع",
-   "market_cap": 8340647333.000001,
+   "market_cap": 8235733624,
    "name": "Orascom Investment Holding SAE",
    "period": "2026-Q3",
    "price": 1.57,
@@ -3290,8 +3301,8 @@
   "ORAS": {
    "derived": {
     "bvps": 518.36,
-    "pb": 1.42,
-    "pe": 5.49,
+    "pb": 1.39,
+    "pe": 5.38,
     "roe_ttm_pct": 25.0
    },
    "fair_value": {
@@ -3325,10 +3336,10 @@
    },
    "industry": "Engineering & Construction",
    "label": "مراجَع",
-   "market_cap": 90531737805.6731,
+   "market_cap": 87882699926.38318,
    "name": "Orascom Construction Plc",
    "period": "2026-Q3",
-   "price": 738,
+   "price": 722.52,
    "release_date": null,
    "reviewed": true,
    "sector": "Industrial Services",
@@ -3338,10 +3349,10 @@
   },
   "ORHD": {
    "derived": {
-    "bvps": 5.21,
-    "pb": 2.12,
-    "pe": 7.54,
-    "roe_ttm_pct": 26.2
+    "bvps": 5.59,
+    "pb": 1.97,
+    "pe": 6.9,
+    "roe_ttm_pct": 26.6
    },
    "fair_value": {
     "basis": "P/B",
@@ -3356,26 +3367,26 @@
     "status": "راجع الدراسة المراجَعة"
    },
    "fields": {
-    "book_value_per_share_fq": 5.2062,
-    "earnings_per_share_basic_ttm": 1.4677,
-    "gross_margin_ttm": 30.4947,
-    "net_income_fq": 1235313574,
+    "book_value_per_share_fq": 5.5862,
+    "earnings_per_share_basic_ttm": 1.5937,
+    "gross_margin_ttm": 29.8962,
+    "net_income_fq": 1386034231,
     "net_income_fy": 5549671395,
-    "net_income_ttm": 5352027398,
-    "net_margin_ttm": 18.9565,
-    "operating_margin_ttm": 26.8582,
-    "total_debt_fq": 11886525133,
-    "total_equity_fq": 20395706576,
-    "total_revenue_fq": 8357998643.0,
+    "net_income_ttm": 5811947805,
+    "net_margin_ttm": 18.7228,
+    "operating_margin_ttm": 26.386,
+    "total_debt_fq": 12993793471,
+    "total_equity_fq": 21860533604,
+    "total_revenue_fq": 8521340545.0,
     "total_revenue_fy": 24945058673,
-    "total_revenue_ttm": 28233261964
+    "total_revenue_ttm": 31042139188
    },
    "industry": "Homebuilding",
    "label": "مراجَع",
-   "market_cap": 40662456307,
+   "market_cap": 40370446136,
    "name": "Orascom Development Egypt (S.A.E)",
-   "period": "2026-Q2",
-   "price": 11.06,
+   "period": "2026-Q3",
+   "price": 11,
    "release_date": 1731326400,
    "reviewed": true,
    "sector": "Consumer Durables",
@@ -3386,8 +3397,8 @@
   "ORWE": {
    "derived": {
     "bvps": 32.52,
-    "pb": 0.74,
-    "pe": 5.02,
+    "pb": 0.73,
+    "pe": 4.96,
     "roe_ttm_pct": 13.5
    },
    "fair_value": {
@@ -3421,10 +3432,10 @@
    },
    "industry": "Home Furnishings",
    "label": "مراجَع",
-   "market_cap": 16188710293,
+   "market_cap": 15916016427,
    "name": "Oriental Weavers Carpet",
    "period": "2026-Q3",
-   "price": 23.93,
+   "price": 23.62,
    "release_date": 1723636800,
    "reviewed": true,
    "sector": "Consumer Durables",
@@ -3435,8 +3446,8 @@
   "PHAR": {
    "derived": {
     "bvps": 37.15,
-    "pb": 2.72,
-    "pe": 15.66,
+    "pb": 2.76,
+    "pe": 15.89,
     "roe_ttm_pct": 17.4
    },
    "fair_value": {
@@ -3470,10 +3481,10 @@
    },
    "industry": "Pharmaceuticals: Other",
    "label": "مراجَع",
-   "market_cap": 17052769312,
+   "market_cap": 17064582163,
    "name": "Egyptian International Pharmaceutical Industries Co.",
    "period": "2026-Q3",
-   "price": 101.12,
+   "price": 102.61,
    "release_date": 1794744000,
    "reviewed": true,
    "sector": "Health Technology",
@@ -3484,8 +3495,8 @@
   "PHDC": {
    "derived": {
     "bvps": 7.1,
-    "pb": 1.57,
-    "pe": 7.8,
+    "pb": 1.56,
+    "pe": 7.77,
     "roe_ttm_pct": 18.3
    },
    "fair_value": {
@@ -3519,11 +3530,11 @@
    },
    "industry": "Real Estate Development",
    "label": "مراجَع",
-   "market_cap": 32488625542,
+   "market_cap": 31859446358,
    "name": "Palm Hills Development Co.",
    "period": "2026-Q3",
-   "price": 11.14,
-   "release_date": 1794830400,
+   "price": 11.1,
+   "release_date": 1724587200,
    "reviewed": true,
    "sector": "Finance",
    "shares": 2859910000,
@@ -3532,8 +3543,8 @@
   },
   "POUL": {
    "derived": {
-    "bvps": 4.3,
-    "pb": 1.61,
+    "bvps": 4.66,
+    "pb": 1.46,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -3550,18 +3561,18 @@
     "status": "مفيش بيانات كفاية"
    },
    "fields": {
-    "book_value_per_share_fq": 4.3004,
-    "net_income_fq": 614303293,
-    "total_debt_fq": 286625598,
-    "total_equity_fq": 7705155290,
-    "total_revenue_fq": 3995841871
+    "book_value_per_share_fq": 4.6628,
+    "net_income_fq": 151972377,
+    "total_debt_fq": 444902552,
+    "total_equity_fq": 8343971571,
+    "total_revenue_fq": 4097024335
    },
    "industry": "Agricultural Commodities/Milling",
    "label": "آلي، غير مراجَع",
-   "market_cap": 12543353151,
+   "market_cap": 12382311260,
    "name": "Cairo Poultry Co.",
-   "period": "2026-Q1",
-   "price": 6.92,
+   "period": "2026-Q3",
+   "price": 6.81,
    "release_date": 1723636800,
    "reviewed": false,
    "sector": "Process Industries",
@@ -3597,10 +3608,10 @@
    },
    "industry": "Specialty Stores",
    "label": "آلي، غير مراجَع",
-   "market_cap": 966521612,
+   "market_cap": 950908114,
    "name": "General Co. for Ceramic & Porcelain Products",
    "period": "2027-Q1",
-   "price": 18.88,
+   "price": 18.78,
    "release_date": null,
    "reviewed": false,
    "sector": "Retail Trade",
@@ -3611,8 +3622,8 @@
   "PRDC": {
    "derived": {
     "bvps": 7.1,
-    "pb": 0.91,
-    "pe": 10.15,
+    "pb": 0.9,
+    "pe": 10.02,
     "roe_ttm_pct": 4.6
    },
    "fair_value": {
@@ -3650,10 +3661,10 @@
    },
    "industry": "Real Estate Development",
    "label": "آلي، غير مراجَع",
-   "market_cap": 6756165779,
+   "market_cap": 6563711225,
    "name": "Pioneers Properties for Urban Development",
    "period": "2026-Q2",
-   "price": 6.48,
+   "price": 6.4,
    "release_date": null,
    "reviewed": false,
    "sector": "Finance",
@@ -3665,7 +3676,7 @@
    "derived": {
     "bvps": 1.69,
     "pb": 3.92,
-    "pe": 13.6,
+    "pe": 13.62,
     "roe_ttm_pct": 20.3
    },
    "fair_value": {
@@ -3699,10 +3710,10 @@
    },
    "industry": "Information Technology Services",
    "label": "مراجَع",
-   "market_cap": 27956873827,
+   "market_cap": 28256565412,
    "name": "Raya Holding for Financial Investments SAE",
    "period": "2026-Q3",
-   "price": 6.6,
+   "price": 6.61,
    "release_date": 1787227200,
    "reviewed": true,
    "sector": "Technology Services",
@@ -3713,8 +3724,8 @@
   "RMDA": {
    "derived": {
     "bvps": 1.24,
-    "pb": 4.1,
-    "pe": 27.29,
+    "pb": 4.07,
+    "pe": 27.13,
     "roe_ttm_pct": 14.5
    },
    "fair_value": {
@@ -3748,10 +3759,10 @@
    },
    "industry": "Pharmaceuticals: Major",
    "label": "مراجَع",
-   "market_cap": 10529993694,
+   "market_cap": 10367368458,
    "name": "Tenth of Ramadan Pharmaceutical Industries & Diagnostic-Rameda",
    "period": "2026-Q3",
-   "price": 5.1,
+   "price": 5.07,
    "release_date": 1794744000,
    "reviewed": true,
    "sector": "Health Technology",
@@ -3762,8 +3773,8 @@
   "SCEM": {
    "derived": {
     "bvps": 29.01,
-    "pb": 3.34,
-    "pe": 8.19,
+    "pb": 3.41,
+    "pe": 8.35,
     "roe_ttm_pct": 40.8
    },
    "fair_value": {
@@ -3801,10 +3812,10 @@
    },
    "industry": "Construction Materials",
    "label": "آلي، غير مراجَع",
-   "market_cap": 25097984814,
+   "market_cap": 25298809540,
    "name": "Sinai Cement Co.",
    "period": "2026-Q2",
-   "price": 97,
+   "price": 98.9,
    "release_date": null,
    "reviewed": false,
    "sector": "Non-Energy Minerals",
@@ -3815,7 +3826,7 @@
   "SDTI": {
    "derived": {
     "bvps": 9.63,
-    "pb": 9.78,
+    "pb": 9.25,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -3840,10 +3851,10 @@
    },
    "industry": "Hotels/Resorts/Cruise lines",
    "label": "آلي، غير مراجَع",
-   "market_cap": 4849759289,
+   "market_cap": 4991230376,
    "name": "Sharm Dreams Co. for Tourism Investment",
    "period": "2026-Q2",
-   "price": 94.2,
+   "price": 89.1,
    "release_date": null,
    "reviewed": false,
    "sector": "Consumer Services",
@@ -3854,7 +3865,7 @@
   "SIPC": {
    "derived": {
     "bvps": 0.43,
-    "pb": 10.87,
+    "pb": 10.82,
     "pe": null,
     "roe_ttm_pct": -3.7
    },
@@ -3889,10 +3900,10 @@
    },
    "industry": "Pharmaceuticals: Major",
    "label": "آلي، غير مراجَع",
-   "market_cap": 1172500014,
+   "market_cap": 1162500024,
    "name": "Sabaa International Company for Pharmaceutial and Chemical Industry",
    "period": "2026-Q3",
-   "price": 4.65,
+   "price": 4.63,
    "release_date": null,
    "reviewed": false,
    "sector": "Health Technology",
@@ -3904,7 +3915,7 @@
    "derived": {
     "bvps": 6.86,
     "pb": 2.15,
-    "pe": 19.03,
+    "pe": 19.0,
     "roe_ttm_pct": 11.3
    },
    "fair_value": {
@@ -3938,10 +3949,10 @@
    },
    "industry": "Chemicals: Specialty",
    "label": "مراجَع",
-   "market_cap": 17225459524,
+   "market_cap": 16749180519.000002,
    "name": "Sidi Kerir Petrochemicals",
    "period": "2026-Q3",
-   "price": 14.77,
+   "price": 14.75,
    "release_date": 1794484800,
    "reviewed": true,
    "sector": "Process Industries",
@@ -3977,10 +3988,10 @@
    },
    "industry": "Construction Materials",
    "label": "آلي، غير مراجَع",
-   "market_cap": 8584171312,
+   "market_cap": 8680623047,
    "name": "South Valley Cement Co.",
    "period": "2026-Q2",
-   "price": 9,
+   "price": 8.95,
    "release_date": null,
    "reviewed": false,
    "sector": "Non-Energy Minerals",
@@ -3991,8 +4002,8 @@
   "SWDY": {
    "derived": {
     "bvps": 32.88,
-    "pb": 3.53,
-    "pe": 15.23,
+    "pb": 3.55,
+    "pe": 15.34,
     "roe_ttm_pct": 21.4
    },
    "fair_value": {
@@ -4026,10 +4037,10 @@
    },
    "industry": "Electrical Products",
    "label": "مراجَع",
-   "market_cap": 255267923009,
+   "market_cap": 248079686508,
    "name": "El Sewedy Electric Company",
    "period": "2026-Q2",
-   "price": 116,
+   "price": 116.89,
    "release_date": 1794484800,
    "reviewed": true,
    "sector": "Producer Manufacturing",
@@ -4040,7 +4051,7 @@
   "TAQA": {
    "derived": {
     "bvps": 3.95,
-    "pb": 3.4,
+    "pb": 3.41,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -4065,10 +4076,10 @@
    },
    "industry": "Electric Utilities",
    "label": "آلي، غير مراجَع",
-   "market_cap": 18446105747,
+   "market_cap": 18135063712,
    "name": "TAQA Arabia",
    "period": "2026-Q3",
-   "price": 13.41,
+   "price": 13.44,
    "release_date": 1762948800,
    "reviewed": false,
    "sector": "Utilities",
@@ -4078,10 +4089,10 @@
   },
   "TMGH": {
    "derived": {
-    "bvps": null,
-    "pb": null,
-    "pe": 10.97,
-    "roe_ttm_pct": null
+    "bvps": 48.74,
+    "pb": 1.79,
+    "pe": 11.52,
+    "roe_ttm_pct": 8.9
    },
    "fair_value": {
     "basis": "P/B",
@@ -4096,23 +4107,29 @@
     "status": "راجع الدراسة المراجَعة"
    },
    "fields": {
-    "earnings_per_share_basic_ttm": 7.9781,
-    "net_income_fq": 5062000000,
+    "book_value_per_share_fq": 48.7441,
+    "cash_f_operating_activities_ttm": 18584548781,
+    "earnings_per_share_basic_ttm": 7.5807,
+    "free_cash_flow_ttm": 3405400170,
+    "gross_margin_ttm": 36.643,
+    "net_income_fq": 4243106839,
     "net_income_fy": 14383890306,
-    "net_income_ttm": 16440081587,
-    "net_margin_ttm": 22.1253,
-    "operating_margin_ttm": 30.558,
-    "total_revenue_fq": 17361200000,
+    "net_income_ttm": 15621188426,
+    "net_margin_ttm": 20.3444,
+    "operating_margin_ttm": 28.4008,
+    "total_debt_fq": 92205161977,
+    "total_equity_fq": 175992972539,
+    "total_revenue_fq": 19840554671,
     "total_revenue_fy": 64328270752,
-    "total_revenue_ttm": 74304439407
+    "total_revenue_ttm": 76783794078
    },
    "industry": "Real Estate Development",
    "label": "مراجَع",
-   "market_cap": 176391962871,
+   "market_cap": 180307208252,
    "name": "Talaat Moustafa Group Holding",
    "period": "2026-Q3",
-   "price": 87.5,
-   "release_date": 1794830400,
+   "price": 87.3,
+   "release_date": 1786622400,
    "reviewed": true,
    "sector": "Finance",
    "shares": 2060650000,
@@ -4144,7 +4161,7 @@
    "market_cap": 1058595350,
    "name": "El-Saeed Contracting & Real Estate Investment Co. SCCD",
    "period": "2026-Q2",
-   "price": 1.45,
+   "price": 1.41,
    "release_date": null,
    "reviewed": false,
    "sector": "Industrial Services",
@@ -4155,7 +4172,7 @@
   "UNIP": {
    "derived": {
     "bvps": 0.22,
-    "pb": 1.51,
+    "pb": 1.5,
     "pe": null,
     "roe_ttm_pct": null
    },
@@ -4180,10 +4197,10 @@
    },
    "industry": "Pulp & Paper",
    "label": "مراجَع",
-   "market_cap": 740135921,
+   "market_cap": 742427334,
    "name": "Universal Co. for Paper & Packaging Materials-Unipack",
    "period": "2026-Q3",
-   "price": 0.33,
+   "price": 0.32,
    "release_date": null,
    "reviewed": true,
    "sector": "Process Industries",
@@ -4216,10 +4233,10 @@
    },
    "industry": "Finance/Rental/Leasing",
    "label": "آلي، غير مراجَع",
-   "market_cap": 18957208008,
+   "market_cap": 18620191298,
    "name": "U Consumer Finance S.A.E",
    "period": "2026-Q2",
-   "price": 8.84,
+   "price": 8.85,
    "release_date": null,
    "reviewed": false,
    "sector": "Finance",
@@ -4265,10 +4282,10 @@
    },
    "industry": "Financial Conglomerates",
    "label": "مراجَع",
-   "market_cap": 29401779801.871216,
+   "market_cap": 29369452391.423855,
    "name": "Valmore Holding",
    "period": "2026-Q1",
-   "price": 24.85,
+   "price": 25.19,
    "release_date": 1794830400,
    "reviewed": true,
    "sector": "Finance",
@@ -4298,10 +4315,10 @@
    "fields": {},
    "industry": "Agricultural Commodities/Milling",
    "label": "آلي، غير مراجَع",
-   "market_cap": 2620000076,
+   "market_cap": 2576000023,
    "name": "Extracted Oils & Derivatives Co.",
    "period": "2026-Q4",
-   "price": 12.88,
+   "price": 12.83,
    "release_date": null,
    "reviewed": false,
    "sector": "Process Industries",
@@ -4312,8 +4329,8 @@
   "ZMID": {
    "derived": {
     "bvps": 2.55,
-    "pb": 2.67,
-    "pe": 12.63,
+    "pb": 2.63,
+    "pe": 12.46,
     "roe_ttm_pct": 21.1
    },
    "fair_value": {
@@ -4351,10 +4368,10 @@
    },
    "industry": "Real Estate Development",
    "label": "آلي، غير مراجَع",
-   "market_cap": 6900000095,
+   "market_cap": 6809999943,
    "name": "Zahraa Maadi Investment & Development",
    "period": "2026-Q3",
-   "price": 6.81,
+   "price": 6.72,
    "release_date": null,
    "reviewed": false,
    "sector": "Finance",
