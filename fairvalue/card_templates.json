@@ -1378,31 +1378,41 @@
    }
   },
   "BONY": {
-   "code": "BONY",
-   "marker_at_template": "below",
-   "bases": {
-    "eps_base": null,
-    "eps_source": null,
-    "bvps_base": 7.2,
-    "bvps_source": "inputs"
-   },
-   "slots_used": {
-    "price": 2,
-    "below_pct": 1,
-    "pb": 1
-   },
-   "conditioned_sentences": 1,
-   "templated": false,
-   "index_map": {
-    "lines_ar": [
-     0,
-     1,
-     2,
-     3
-    ]
-   },
-   "fields": {}
-  },
+      "code": "BONY",
+      "marker_at_template": "below",
+      "bases": {
+        "eps_base": null,
+        "eps_source": null,
+        "bvps_base": 7.2,
+        "bvps_source": "inputs"
+      },
+      "slots_used": {
+        "price": 2,
+        "below_pct": 1,
+        "pb": 1
+      },
+      "conditioned_sentences": 1,
+      "templated": true,
+      "index_map": {
+        "lines_ar": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "fields": {
+        "headline_ar": "{{if:marker=below,lt:11.99}}السعر {price:1} تحت النطاق التقريبي (11.99 لـ 14.47) بحوالي {below_pct:1}%.{{/if}}",
+        "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.67 لـ 2.01 مرة (الربع الأول لحد الربع التالت لـ لوحة 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم) على القيمة الدفترية للسهم 7.2.",
+        "lines_ar": [
+          "القيمة الدفترية للسهم 7.2 من قوائم الشركة نفسها (مفيش شركات تابعة في القوائم؛ الشركة الأم Sky Realty Holding بنسبة 78.71%) حتى 30 سبتمبر 2026. دفتر الشركات التانية في اللوحة مجمع، فالمقارنة فيها اختلاف أساس.",
+          "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.43، EMFD 0.92، PHDC 1.57، AMER 1.93، TMGH 1.80، ELSH 1.76، OCDI 1.94، ORHD 1.98، EHDR 2.04، OBRI 2.56 (سعر 3 ديسمبر 2026)، HELI 2.48.",
+          "في 8 شركات تانية في بيانات السوق من غير دفتر مؤرخ (ZMID وCOPR وTANM وUNIT وCCRS وNHPS وMAAL وUTOP)، مذكورين للسياق بس ومش داخلين في الحساب. PRDC وDAPH مستبعدين لتعارض أرقامهم، وROTO مستبعدة بالحكم، وGPIM وMENA وEALR مضاعفاتهم مشوهة، وATLC نشاطها تأجير تمويلي.",
+          "السعر {price:1} يعني مكرر دفترية حوالي {pb:2}."
+        ],
+        "confidence_ar": "ثقة ضعيفة: 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم، والمضاعفات منتشرة من 0.43 لـ 2.56 مرة."
+      }
+    },
   "BQDC": {
    "code": "BQDC",
    "marker_at_template": "inside",
