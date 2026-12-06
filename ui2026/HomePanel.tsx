@@ -27,7 +27,7 @@ export function HomePanel() {
   const U = useUni();
   const [lc, setLc] = useState<any>(null);
   useEffect(() => { let on = true; getLc().then(l => on && setLc(l)); return () => { on = false; }; }, []);
-  const flag = (code: string) => { const st = lc && lc.stocks && lc.stocks[code] && lc.stocks[code].status; return st && st !== 'confirmed' ? (FLAG[st] || 'غير مؤكد') : null; };
+  const flag = (code: string, rowDate?: any) => { const sd = lc && lc.session_date ? String(lc.session_date).slice(0, 10) : ''; const rd = rowDate ? String(rowDate).slice(0, 10) : ''; if (!sd || !rd || sd !== rd) return null; const st = lc && lc.stocks && lc.stocks[code] && lc.stocks[code].status; return st && st !== 'confirmed' ? (FLAG[st] || 'غير مؤكد') : null; };
   const [ix, setIx] = useState<any>(null);
   const [statDone, setStatDone] = useState(false); // the tiles wait for the published file (up to 5 s) so the first read shows the same value as every later read
   useEffect(() => { const t = setTimeout(() => setStatDone(true), 5000); return () => clearTimeout(t); }, []);
@@ -87,7 +87,7 @@ export function HomePanel() {
   const n30 = 30, n70 = 70, tot = bset.length, miss = n30 + n70 - tot; // 30 and 70 are the index sizes by definition
   const brd = (a: any[]) => ({ u: a.filter(r => r.chg > 0).length, d: a.filter(r => r.chg < 0).length, n: a.length });
   const Row = ({ r, w }: { r: any; w: number }) => <Link to={'/s/' + r.code} className="hp-r">
-    <span className="hp-n"><b title={fixN(r.name)}>{fixN(r.name)}</b><small dir="ltr">{r.code}{flag(r.code) ? <em className="hp-fl"> · {flag(r.code)}</em> : null}</small>{liveMode ? <PrelimTag code={r.code} lastOfficial={r.date || null} lastClose={typeof r.close === 'number' ? r.close : null} /> : null}</span>
+    <span className="hp-n"><b title={fixN(r.name)}>{fixN(r.name)}</b><small dir="ltr">{r.code}{flag(r.code, r.date) ? <em className="hp-fl"> · {flag(r.code, r.date)}</em> : null}</small>{liveMode ? <PrelimTag code={r.code} lastOfficial={r.date || null} lastClose={typeof r.close === 'number' ? r.close : null} /> : null}</span>
     <div className="hp-b" dir="ltr"><i className={r.chg > 0 ? 'u' : r.chg < 0 ? 'd' : 'g'} style={{ width: Math.max(3, (Math.abs(r.chg) / w) * 100) + '%' }} /></div>
     <span className={'hp-v ' + (r.chg > 0 ? 'u' : r.chg < 0 ? 'd' : 'f')} dir="ltr">{r.chg > 0 ? '▲' : r.chg < 0 ? '▼' : '–'} {Math.abs(r.chg).toFixed(2)}%</span>
   </Link>;
@@ -161,9 +161,9 @@ export function HomePanel() {
     <p className="chp-x">{liveMode ? (snapMode ? 'ده أكبر تغيّر في ' + tvP('لقطة ' + dmH(ixL.asof)) + ' مقارنة بإقفال ' + baseD + (tvAllH ? '' : '، بسعر متأخر 15 دقيقة') + '. قارنه بحجم التداول قبل ما تدي له وزن.' : 'ده أكبر تغيّر النهارده بس، بسعر متأخر 15 دقيقة. قارنه بحجم التداول قبل ما تدي له وزن.') : xHome.movers}</p>
     <h3 className="hp-h">الأقل أداءً{liveMode ? ' · ' + todL : date ? ' · ' + (dmy(date) || date) : ''}</h3>{!liveMode && date ? <p className="chp-x">الترتيب على تغيّر إقفال {dmy(date) || date}</p> : null}{bot.map(r => <Row key={r.code} r={r} w={mx} />)}
     <h3 className="hp-h">الأعلى قيمة تداول (مليون جنيه){liveMode ? ' · ' + todL : date ? ' · ' + (dmy(date) || date) : ''}</h3>
-    {lead.some(r => flag(r.code) === 'مصدر واحد') ? <p className="chp-x">"مصدر واحد" جنب سهم يعني سعر إقفاله جاي من مصدر واحد بس. باقي الأسهم مؤكدة من أكتر من مصدر.</p> : null}
+    {lead.some(r => flag(r.code, r.date) === 'مصدر واحد') ? <p className="chp-x">"مصدر واحد" جنب سهم يعني سعر إقفاله جاي من مصدر واحد بس. باقي الأسهم مؤكدة من أكتر من مصدر.</p> : null}
     <p className="chp-x">{liveMode ? 'الترتيب على قيمة التداول في ' + todL + (tvAllH ? '' : ' (لقطة مش إقفال رسمي)') : date ? 'الترتيب على قيمة التداول في إقفال ' + (dmy(date) || date) : ''}</p>
-    {lead.map(r => <Link key={r.code} to={'/s/' + r.code} className="hp-r"><span className="hp-n"><b title={r.name}>{r.name}</b><small dir="ltr">{r.code}{flag(r.code) ? <em className="hp-fl"> · {flag(r.code)}</em> : null}</small>{liveMode ? <PrelimTag code={r.code} lastOfficial={r.date || null} lastClose={typeof r.close === 'number' ? r.close : null} /> : null}</span>
+    {lead.map(r => <Link key={r.code} to={'/s/' + r.code} className="hp-r"><span className="hp-n"><b title={r.name}>{r.name}</b><small dir="ltr">{r.code}{flag(r.code, r.date) ? <em className="hp-fl"> · {flag(r.code, r.date)}</em> : null}</small>{liveMode ? <PrelimTag code={r.code} lastOfficial={r.date || null} lastClose={typeof r.close === 'number' ? r.close : null} /> : null}</span>
       <div className="hp-b" dir="ltr"><i className="g" style={{ width: Math.max(3, (r.val / lm) * 100) + '%' }} /></div>
       <span className="hp-v" dir="ltr">{Math.round(r.val / 1e6).toLocaleString('en-US')}</span></Link>)}
     <p className="chp-x">{xHome.value}</p>
@@ -172,4 +172,4 @@ export function HomePanel() {
     </>}
     <UniSub u={U} />
   </section>;
-      }
+}
