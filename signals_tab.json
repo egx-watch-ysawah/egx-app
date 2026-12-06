@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T21:44:31+02:00",
+ "generated_at": "2026-12-06T15:29:19+02:00",
  "as_of_close": "2026-12-03",
  "counters": {
   "discovered": 27976,
@@ -11,18 +11,66 @@
  },
  "signals": [
   {
-   "code": "ABUK",
-   "name_ar": "ابوقير للاسمدة",
+   "code": "ASPI",
+   "name_ar": "أسباير كابيتال القابضة للاستثمارات المالية",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 769% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "price": 0.334,
+   "level": null,
+   "close_time": "2026-12-06T14:30:00+02:00",
+   "status": "tv_close",
+   "status_ar": "إقفال TradingView",
+   "vol_ratio": 7.69,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final"
+  },
+  {
+   "code": "SUGR",
+   "name_ar": "SUGR",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 455% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "price": 54.35,
+   "level": null,
+   "close_time": "2026-12-06T14:30:00+02:00",
+   "status": "tv_close",
+   "status_ar": "إقفال TradingView",
+   "vol_ratio": 4.55,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final"
+  },
+  {
+   "code": "TANM",
+   "name_ar": "TANM",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 542% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "price": 5.44,
+   "level": null,
+   "close_time": "2026-12-06T14:30:00+02:00",
+   "status": "tv_close",
+   "status_ar": "إقفال TradingView",
+   "vol_ratio": 5.42,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final"
+  },
+  {
+   "code": "VERT",
+   "name_ar": "VERT",
    "signal": "rsi30",
    "signal_ar": "تشبع بيع (RSI تحت 30)",
    "direction": "down",
-   "price": 69.02,
+   "price": 3.19,
    "level": null,
-   "close_time": "2026-12-03T14:30:00+02:00",
-   "status": "confirmed",
-   "status_ar": "مؤكدة بإقفال 3 ديسمبر 2026",
-   "vol_ratio": 2.3,
-   "source": "TradingView",
+   "close_time": "2026-12-06T14:30:00+02:00",
+   "status": "tv_close",
+   "status_ar": "إقفال TradingView",
+   "vol_ratio": 0.92,
+   "source": "TradingView scan (delayed 15 min)",
    "confirmed_by_starta": false,
    "vol_basis": null,
    "backtest": {
@@ -32,70 +80,6 @@
     "base5_pct": 45.7,
     "of": "rsi30_stats"
    }
-  },
-  {
-   "code": "ACAP",
-   "name_ar": "ACAP",
-   "signal": "volspike",
-   "signal_ar": "حجم التداول 465% من متوسط 20 جلسة في يوم صاعد",
-   "direction": "up",
-   "price": 7.07,
-   "level": null,
-   "close_time": "2026-12-03T14:30:00+02:00",
-   "status": "confirmed",
-   "status_ar": "مؤكدة بإقفال 3 ديسمبر 2026",
-   "vol_ratio": 4.65,
-   "source": "TradingView",
-   "confirmed_by_starta": false,
-   "vol_basis": "tv_final"
-  },
-  {
-   "code": "AIDC",
-   "name_ar": "AIDC",
-   "signal": "volspike",
-   "signal_ar": "حجم التداول 315% من متوسط 20 جلسة في يوم صاعد",
-   "direction": "up",
-   "price": 0.542,
-   "level": null,
-   "close_time": "2026-12-03T14:30:00+02:00",
-   "status": "confirmed",
-   "status_ar": "مؤكدة بإقفال 3 ديسمبر 2026",
-   "vol_ratio": 3.15,
-   "source": "TradingView",
-   "confirmed_by_starta": false,
-   "vol_basis": "tv_final"
-  },
-  {
-   "code": "AIFI",
-   "name_ar": "أطلس للاستثمار والصناعات الغذائية",
-   "signal": "breakout60",
-   "signal_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "direction": "up",
-   "price": 2.65,
-   "level": 2.61,
-   "close_time": "2026-12-03T14:30:00+02:00",
-   "status": "confirmed",
-   "status_ar": "مؤكدة بإقفال 3 ديسمبر 2026",
-   "vol_ratio": 0.64,
-   "source": "TradingView",
-   "confirmed_by_starta": false,
-   "vol_basis": null
-  },
-  {
-   "code": "UBEE",
-   "name_ar": "UBEE",
-   "signal": "volspike",
-   "signal_ar": "حجم التداول 396% من متوسط 20 جلسة في يوم صاعد",
-   "direction": "up",
-   "price": 16.0,
-   "level": null,
-   "close_time": "2026-12-03T14:30:00+02:00",
-   "status": "confirmed",
-   "status_ar": "مؤكدة بإقفال 3 ديسمبر 2026",
-   "vol_ratio": 3.96,
-   "source": "TradingView",
-   "confirmed_by_starta": false,
-   "vol_basis": "tv_final"
   }
  ],
  "rsi30_label_ar": "تشبع بيع (RSI تحت 30): في الاختبار (4,841 حالة) السهم قفل 5% فوق أو تحت إقفال يوم الإشارة في أي إقفال خلال 5 جلسات في 57% من الحالات، و55% منها نزول. مش إشارة شراء.",
@@ -116,16 +100,30 @@
   "basis_ar": "نفس الاختبار والأساس: 96 سهم، إقفال بس، كل الأيام لنفس الأسهم، على نفس شروط المولّد: بنتخطى يوم الإشارة لو الشمعة مش صالحة أو الحجم صفر أو الحركة فوق 12% عن إقفال اليوم اللي قبله. تشبع بيع: RSI نزل تحت 30 بعد ما كان 30 أو فوق."
  },
  "build": {
-  "built_at_cairo": "2026-12-03T21:44:31+02:00",
+  "built_at_cairo": "2026-12-06T15:29:19+02:00",
   "as_of_close": "2026-12-03",
-  "signals_date": "2026-12-03",
-  "basis": "official",
-  "official_missing": [],
+  "signals_date": "2026-12-06",
+  "basis": "tv_close",
+  "official_missing": [
+   "2026-12-06"
+  ],
   "flow": {
-   "status": "fresh",
+   "status": "paused",
    "last_data_date": "2026-12-03",
    "source": "Starta history + stored TradingView closes (volume final), institutional flow rules",
-   "label_ar": null
+   "label_ar": "إشارات السيولة موقوفة: آخر بيانات 3 ديسمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
+  },
+  "tv_close": {
+   "date": "2026-12-06",
+   "chain": [
+    "2026-12-06"
+   ],
+   "gap": null,
+   "source": "TradingView scan (delayed 15 min)",
+   "cutoff_cairo": "15:20",
+   "rows": 211,
+   "volume_rules": true,
+   "held_for_starta": []
   }
  }
 }
