@@ -12,7 +12,7 @@ const STALE_AN = 'أهداف جهات تانية من صفحات stockanalysis �
 const num = (v: any) => typeof v === 'number' && isFinite(v);
 const reasonLine = (status: string, reason: string) => { const r = String(reason || ''); const st = String(status || ''); return !st || r.startsWith(st.split(' ')[0]) ? r : st + ': ' + r; };
 const PEERS = 'مضاعفات الأقران من stockanalysis آخر 12 شهر ومن تواريخ مختلفة، وربحنا 9 شهور محوّلة لسنة كاملة: الأساس مش متطابق.';
-export const tidy = (x: any) => String(x == null ? '' : x).replace(/((?:مكاسب|مكسب|خسائر|خسارة|أرباح|ربح|فروق|فرق|تغير|التغير|إعادة تقييم)(?:\s+(?:في|ال))?\s*)((?:ال)?قيمة العادلة|(?:ال)?قيمة عادلة)/g, (_m: string, a: string, b: string) => a + b.replace(/ /g, '\u00A0')).replace(/القيمة العادلة/g, 'السعر العادل').replace(/قيمة عادلة/g, 'سعر عادل').replace(/([.،؛:])(\s*[.،؛:])+/g, (m: string) => { const c = m.replace(/[\s]/g, ''); return c[c.length - 1]; }).replace(/(^|\s)([\u0600-\u06FF]{3,})\s+\2(?=\s|[.،؛:]|$)/g, '$1$2').replace(/ {2,}/g, ' ').replace(/\u00A0/g, ' ');
+export const tidy = (x: any) => String(x == null ? '' : x).replace(/((?:مكاسب|مكسب|خسائر|خسارة|أرباح|ربح|فروق|فرق|تغير|التغير|إعادة تقييم)(?:\s+(?:في|ال))?\s*)((?:ال)?قيمة العادلة|(?:ال)?قيمة عادلة)/g, (_m: string, a: string, b: string) => a + b.replace(/ /g, '\u00A0')).replace(/القيمة العادلة/g, 'السعر التقريبي').replace(/قيمة عادلة/g, 'سعر تقريبي').replace(/([.،؛:])(\s*[.،؛:])+/g, (m: string) => { const c = m.replace(/[\s]/g, ''); return c[c.length - 1]; }).replace(/(^|\s)([\u0600-\u06FF]{3,})\s+\2(?=\s|[.،؛:]|$)/g, '$1$2').replace(/ {2,}/g, ' ').replace(/\u00A0/g, ' ');
 const isPeer = (m: any) => m && (m.method_key === 'PE' || m.method_key === 'PB' || /شركات شبهها|شركات مشابهة|أقران/.test(String(m.name_ar || m.label_ar || '')));
 const Cell = ({ l, v, t }: { l: string; v: any; t?: string }) => <div><small>{l}</small>{num(v) ? <b dir="ltr">{fx(v)}</b> : t ? <b className="mid">{t}</b> : <b dir="ltr">-</b>}</div>;
 const Vals = ({ c, b, o, m }: { c: any; b: any; o: any; m?: any }) => (num(c) || num(b) || num(o)) ? <div className="vv"><Cell l={(m && m.low_label_ar) || 'محافظ'} v={c} /><Cell l="الوسط" v={b} t={m && m.midpoint_text_ar} /><Cell l={(m && m.high_label_ar) || 'متفائل'} v={o} /></div> : null;
@@ -53,14 +53,14 @@ export function SourcedFair({ k }: { k: string }) {
   useEffect(() => { let on = true; load().then(x => on && setD(x)); return () => { on = false; }; }, []);
   if (d === undefined) return <p className="gd-sum">بحمّل...</p>;
   const s = d && d.stocks && d.stocks[k];
-  if (!s) return <p className="gd-sum">لسه مش موجود: مقدرتش أحمّل بيانات السعر العادل والمستهدف دلوقتي. جرب تاني بعد شوية.</p>;
+  if (!s) return <p className="gd-sum">لسه مش موجود: مقدرتش أحمّل بيانات السعر التقريبي والمستهدف دلوقتي. جرب تاني بعد شوية.</p>;
   const a = s.aggregate, ts: any[] = s.targets_experimental || [], an = s.analyst_reference || {};
   const vis = ts.filter(t => num(t.value)), vs: number[] = vis.map(t => t.value), hiddenN = ts.length - vis.length;
   const aOk = !!a && num(a.conservative) && num(a.optimistic);
   const bt = (vis.find(t => t.backtest_line && !/مكتوبة مرة واحدة/.test(t.backtest_line)) || {}).backtest_line;
   const day = (d.as_of === '2026-11-25' ? '25 نوفمبر 2026' : d.as_of);
   return <div className="gd-fv fv6"><style>{FV6CSS}</style>
-    <div className="q"><span>السعر العادل</span><span className="tg">تقديري · {day}</span></div>
+    <div className="q"><span>السعر التقريبي</span><span className="tg">تقديري · {day}</span></div>
     {s.price_label_ar ? <p className="ex" style={{ opacity: .85 }}>الأرقام دي محسوبة على سعر {s.price_label_ar}{num(s.price) ? <> (<bdi dir="ltr">{fx(s.price)}</bdi>)</> : null}، مش على سعر اليوم.</p> : null}
     {aOk ? <div className="big"><bdi dir="ltr">{fx(a.conservative)}</bdi> إلى <bdi dir="ltr">{fx(a.optimistic)}</bdi></div> : <div className="big">{a && a.headline_ar ? 'مفيش رقم مجمّع' : 'لسه مش موجود'}</div>}
     <p className="ex">{aOk ? <>سعر تقديري من طرق ليها مرجع مكتوب تحت، عشان تقارنه بالسعر في السوق. {num(a.base) ? <>الوسط <bdi dir="ltr">{fx(a.base)}</bdi>. </> : null}{a.label} ({a.n_methods} طريقة). </> : a && a.headline_ar ? <>{tidy(a.headline_ar)} {tidy(a.have_ar)} </> : <>لسه مش موجود: {(a && a.reason) || 'مفيش تجميع، لأن الطرق الموثوقة أقل من طريقتين.'} الطرق وحالة كل واحدة تحت. </>}سعر الدراسة <bdi dir="ltr">{fx(s.price)}</bdi> ({studyPxText(s.price_note, s.price_label_ar)}).</p>
@@ -157,20 +157,20 @@ export function SixScen({ d, s }: { d: any; s: any }) {
 // Financial-tab valuation block for the six holdings. Data-only: studies_rest/studies_rest/financial_tab_wording_six.json is written by the content agent.
 let cacheF: Promise<any> | null = null;
 const loadF = () => cacheF || (cacheF = fetch('studies_rest/studies_rest/financial_tab_wording_six.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(noCodes).catch(() => null));
-const rename = (t: string) => String(t || '').replace(/القيمة العادلة/g, 'السعر العادل');
+const rename = (t: string) => String(t || '').replace(/القيمة العادلة/g, 'السعر التقريبي');
 export function FinVal6({ k, bony }: { k: string; bony?: boolean }) {
   const [d, setD] = useState<any>(undefined);
   useEffect(() => { let on = true; loadF().then(x => on && setD(x)); return () => { on = false; }; }, []);
   if (d === undefined) return null;
   const s = d && d.stocks && d.stocks[k];
-  if (!s) return <div className={bony ? 'bf-value' : 'fin-value'}><span>السعر العادل</span><b>لسه مش موجود</b><small>مقدرتش أحمّل النص دلوقتي.</small></div>;
+  if (!s) return <div className={bony ? 'bf-value' : 'fin-value'}><span>السعر التقريبي</span><b>لسه مش موجود</b><small>مقدرتش أحمّل النص دلوقتي.</small></div>;
   const an = s.analyst_reference || {};
   const seenBt = new Set<string>(); const once = (x: any) => { const v = String(x || '').trim(); if (!v || /مكتوبة مرة واحدة/.test(v) || seenBt.has(v)) return null; seenBt.add(v); return <div className="na">{tidy(v)}</div>; };
   return <>
     <div className={bony ? 'bf-value' : 'fin-value'}><span>{rename(s.block_title || s.title)}</span><b>{s.badge_ar ? s.badge_ar : s.aggregate_headline_ar ? (/^\s*(مفيش|غير)/.test(s.aggregate_headline_ar) ? 'مفيش رقم مجمّع' : 'تقديري') : (/مفيش نطاق/.test(String(s.summary || '')) ? 'لسه مش موجود' : 'تقديري')}</b><small>{s.aggregate_headline_ar ? <>{tidy(s.aggregate_headline_ar)} {tidy(s.aggregate_have_ar)}</> : <>{rename(s.summary)} {rename(s.small)}</>}</small>{s.profit_change_line ? <small>{s.profit_change_line}</small> : null}</div>
     <div className="fv6"><style>{FV6CSS}</style>
       {s.glossary_ar && Object.keys(s.glossary_ar).length ? <Fold t="معنى الكلمات">{Object.entries(s.glossary_ar).map(([a, b]: any) => <div className="na" key={a}><b>{a}:</b> {String(b)}</div>)}</Fold> : null}
-      <Fold t="طرق السعر العادل ومصادرها">
+      <Fold t="طرق السعر التقريبي ومصادرها">
         {(s.methods || []).map((m: any, i: number) => <div className="mm" key={i}>
           <h5>{m.label_ar} <span className="tg">{m.status || 'تقديري'}</span></h5>
           <Vals c={(m.values || {}).conservative} b={(m.values || {}).base} o={(m.values || {}).optimistic} m={m} />{m.noncore_warning_ar && !m.card_ar ? <div className="ours">{m.noncore_warning_ar}</div> : null}
