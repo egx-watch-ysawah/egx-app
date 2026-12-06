@@ -1,5 +1,5 @@
 """Re-price pb/CODE.json from fairvalue/ranges.json (price, date, marker, flags) and re-render templated text at that price."""
-import json, glob, os, sys, importlib.util
+import json, glob, os, re, sys, importlib.util
 root = os.path.abspath(sys.argv[1]); sys.path.insert(0, f'{root}/scripts')
 import card_templates as ct
 # BRIDGE, deleted in pass 2: three card sentences printed a typed multiple beside a live price slot (MEPA's
@@ -15,9 +15,12 @@ _BRIDGE_ROWS = {
               '"السعر {price:2} ({price_date:0}) يعني حوالي {pe:1} على الربح المحوّل لسنة، وحوالي {x_vs:1:13.48} على القيمة الدفترية 13.48."'),
              ('والسعر {price:2} (3 ديسمبر 2026) أقل من الطرف الأدنى',
               'والسعر {price:2} ({price_date:0}) أقل من الطرف الأدنى')],
-    'AIDC': [('قيمة دفترية 2.81 والنطاق 3.13 / 7.48 / 10.60.',
-              'قيمة دفترية 2.81 والنطاق {band:2:2.81:low} / {band:2:2.81:base} / {band:2:2.81:high}.')],
+    'AIDC': [],   # rewritten below by shape, not by an exact string
 }
+# AIDC's band sentence is matched by its shape, not by the numbers it happens to print: pilot_peer_reprice runs
+# before this and rewrites the sentence to the new band, so an exact-string match misses on any session where the
+# band moved and leaves a typed band beside the card's stored multiples (that is how 3.14 printed against 1.115).
+_AIDC_BAND = re.compile(r'قيمة دفترية ([\d.]+) والنطاق [\d.]+ / [\d.]+ / [\d.]+\.')
 def _slot_bridge(root):
     p = f'{root}/fairvalue/card_templates.json'
     raw = open(p, encoding='utf-8').read(); before = raw
@@ -27,6 +30,11 @@ def _slot_bridge(root):
         win = raw[i:i + 9000]
         for old, new in edits:
             if new not in win and old in win: win = win.replace(old, new, 1)
+        if code == 'AIDC':
+            m = _AIDC_BAND.search(win)
+            if m:
+                base = re.search(r'قيمة دفترية ([\d.]+)', m.group(0)).group(1)
+                win = win.replace(m.group(0), 'قيمة دفترية %s والنطاق {band:2:%s:low} / {band:2:%s:base} / {band:2:%s:high}.' % (base, base, base, base), 1)
         raw = raw[:i] + win + raw[i + 9000:]
     if raw != before:
         json.loads(raw)   # never write a broken file
