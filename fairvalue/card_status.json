@@ -4,10 +4,10 @@
  "contract": "One row per store-flagged code, dimensions kept apart. price_check: independent_match = a second PROVIDER publishes the same session close to the cent, same_provider_match = the store fetch and the scanner agree but both are TradingView (one chain, not corroboration), single = one provider only, retracted = a withdrawn claim. bar_wrong is separate: a known-wrong bar inside the active window blocks the chart and the indicators whether or not the close is settled. card_release: may the decision card be shown. chart_release: may the chart and indicators be shown; a known-bad bar blocks it. valuation_hold: may a valuation be shown, separate from the price. status release = card released and valuation clear. second_source records the nearest published close from another source with its own session, never a same-session match it is not.",
  "label_ar": "غير مؤكد بقوائم الشركة",
  "counts": {
-  "flagged": 7,
-  "release": 13,
-  "withhold": 7,
-  "card_pending": 7,
+  "flagged": 8,
+  "release": 12,
+  "withhold": 8,
+  "card_pending": 8,
   "chart_blocked": 8,
   "valuation_hold": 5
  },
@@ -20,7 +20,6 @@
   "HBCO",
   "INEG",
   "MAAL",
-  "NARE",
   "OCPH",
   "PHGC",
   "SCFM",
@@ -33,6 +32,7 @@
   "EOSB",
   "KWIN",
   "MOIN",
+  "NARE",
   "NIPH"
  ],
  "range_hold": {
@@ -1129,7 +1129,7 @@
    "settles": "the post-bonus share count against the study EPS base"
   },
   "NARE": {
-   "status": "release",
+   "status": "withhold",
    "reason": "two separate things, neither of them verified: the 2026-11-30 close rests on a single source, and the 2024-06-27 session is a 4x move (1.014 to 4.074) with no free record to say whether it was a capital reduction or a bad row",
    "close": 13.32,
    "close_date": "2026-11-30",
@@ -1147,7 +1147,7 @@
    },
    "price_evidence": null,
    "second_source": null,
-   "card_release": "released",
+   "card_release": "pending",
    "chart_release": "released",
    "valuation_hold": "clear",
    "valuation_reason": null,
