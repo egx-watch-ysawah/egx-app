@@ -120,7 +120,7 @@ jobs:
           S="${{ steps.gate.outputs.session }}"
           git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
           [ -f comeback_report.json ] && git add comeback_report.json
-          git add store fairvalue studies_rest peer_compare.json flow_signal.json 'flow_combo_*.json' data.json egx30_level.json signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json 2>/dev/null || true
+          git add store fairvalue studies_rest peer_compare.json flow_signal.json flow_moves.json 'flow_combo_*.json' data.json egx30_level.json signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json 2>/dev/null || true
           git diff --cached --quiet && { echo "nothing changed"; exit 0; }
           git commit -q -m "data: close build $S"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
