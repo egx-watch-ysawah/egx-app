@@ -13,7 +13,7 @@ export function LcFlag({ code, small, closeDate }: { code?: string; small?: bool
   const f = useLcStatus(code);
   if (!f) return null;
   // The snapshot flag belongs to the snapshot's own session: when the page's close is another date (the 6 portfolio stocks after Starta's last bar), the flag is not about that close, so it is not shown.
-  if (!small && closeDate && /^\d{4}-\d{2}-\d{2}/.test(String(closeDate)) && /^\d{4}-\d{2}-\d{2}/.test(String(f.date)) && String(closeDate).slice(0, 10) !== String(f.date).slice(0, 10)) return null;
+  if (closeDate && /^\d{4}-\d{2}-\d{2}/.test(String(closeDate)) && /^\d{4}-\d{2}-\d{2}/.test(String(f.date)) && String(closeDate).slice(0, 10) !== String(f.date).slice(0, 10)) return null;
   return small ? <em className="hp-fl"> · {f.text}</em>
     : <p className="lc-fl">{f.text}: إقفال {/^\d{4}-\d{2}-\d{2}/.test(String(f.date)) ? String(f.date).slice(8, 10) + '/' + String(f.date).slice(5, 7) : f.date}. {f.text === 'مصدر واحد' ? 'السعر جاي من مصدر واحد، ومفيش مصدر تاني نقارن بيه.' : 'السعر مش متطابق بين المصدرين، فاعتبره تقريبي.'}</p>;
 }
