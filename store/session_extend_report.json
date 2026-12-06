@@ -1,6 +1,6 @@
 {
- "date": "2026-12-03",
- "extended_count": 213,
+ "date": "2026-12-06",
+ "extended_count": 211,
  "extended": {
   "AALR": "TradingView chart fetch",
   "ABUK": "tv_close_hist.json",
@@ -27,7 +27,7 @@
   "APSW": "TradingView chart fetch",
   "ARAB": "TradingView chart fetch",
   "ARCC": "tv_close_hist.json",
-  "ASCM": "prelim_bars.json (TradingView scan 16:49 Cairo)",
+  "ASCM": "tv_close_hist.json",
   "ASPI": "tv_close_hist.json",
   "ATLC": "tv_close_hist.json",
   "ATQA": "tv_close_hist.json",
@@ -77,7 +77,6 @@
   "EHDR": "tv_close_hist.json",
   "ELEC": "tv_close_hist.json",
   "ELKA": "tv_close_hist.json",
-  "ELNA": "TradingView chart fetch",
   "ELSH": "tv_close_hist.json",
   "ELWA": "TradingView chart fetch",
   "EMFD": "tv_close_hist.json",
@@ -101,7 +100,6 @@
   "GPIM": "tv_close_hist.json",
   "GRCA": "TradingView chart fetch",
   "GSSC": "TradingView chart fetch",
-  "GTWL": "TradingView chart fetch",
   "HBCO": "TradingView chart fetch",
   "HDBK": "tv_close_hist.json",
   "HELI": "tv_close_hist.json",
@@ -216,10 +214,12 @@
   "ZEOT": "tv_close_hist.json",
   "ZMID": "tv_close_hist.json"
  },
- "excluded_count": 3,
+ "excluded_count": 5,
  "excluded": {
   "DGTZ": "fetch disagrees with stored close on 2026-12-01",
+  "ELNA": "no row for 2026-12-06 in the fetch",
   "GMCI": "fetch disagrees with stored close on 2026-12-02",
+  "GTWL": "move -58.6% vs previous close 120.0 (not reconciled)",
   "NHPS": "fetch disagrees with stored close on 2026-12-02"
  }
 }
