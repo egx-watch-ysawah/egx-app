@@ -16,7 +16,7 @@ export function StockChips({ s, code }: { s: any; code?: string }) {
   const [atrAll, setAtrAll] = React.useState<number[] | null>(null);
   React.useEffect(() => { let on = true; loadAtrAll().then(a => on && setAtrAll(a)); return () => { on = false; }; }, []);
   if (!s || s.nohist) return null;
-  // the six stocks show one fair-value card (fair_six.json) in their السعر العادل tab, so the second comparison number is hidden there
+  // the six stocks show one fair-value card (fair_six.json) in their السعر التقريبي tab, so the second comparison number is hidden there
   const val = code && !FAIR6.includes(code.toUpperCase()) ? VAL[code.toUpperCase()] : undefined;
   const v = s.ok ? verdict(s) : null;
   const vcls = !v ? 'gr' : v.c === 'go' ? 'up' : v.c === 'wait' ? 'dn' : 'gr';
