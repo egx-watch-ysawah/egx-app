@@ -38,6 +38,7 @@ export function FinancialTab({ p }: { p: any }) {
   return <div className="sm">
     <div className="sm-sec">الأرباح <small>({ft.unit_ar || ''})</small></div>
     <div className="sm-card">{pairBlock(INC)}</div>
+    {p.fin_net_basis_note_ar ? <p className="sm-u2">{String(p.fin_net_basis_note_ar)}</p> : null}
     {ft.revenue && bankish && <div className="sm-card sm-miss"><div className="sm-un"><span>لسه مش موجود</span><p>الهوامش مش معروضة: الربح قبل الضريبة أكتر من 60% من الإيراد، وفي الشركات دي الإيراد مش بالضرورة مبيعات، فالمقارنة بين الشركات مضللة.</p></div></div>}
     {ft.revenue && !bankish && <><div className="sm-sec">الهوامش</div>
       <div className="sm-card"><Margin label="مجمل الربح" ft={ft} key1="gross" /><Margin label="الربح قبل الضريبة" ft={ft} key1="pretax" /><Margin label="ربح مساهمي الأم" ft={ft} key1="parent_profit" /><Margin label="صافي الربح" ft={ft} key1="net_profit" /></div></>}
