@@ -28,7 +28,7 @@ t('D2 the note opens with that total', IDX.includes("' من ' + TOT + ' سهم �
 t('D3 the stocks outside the ranking are counted in', IDX.includes('const nX = Math.max(0, TOT - rows.length) + nO;') && IDX.includes("' سهم مفيش سعر لقطة ليهم في القايمة دي'"));
 // E. The header study line says what the page actually shows.
 t('E1 the range is read from every source the page can render one from', IDX.includes('const hasFairRange = !!((pbCard && pbCard.range') && IDX.includes('study.fair_value.range') && IDX.includes('f.fair_value.low_base_high'));
-t('E2 the three outcomes exist and none names a section that does not exist', IDX.includes('ومفيش فيها سعر عادل ولا نطاق لأن مفيش بيانات كافية.') && IDX.includes('والسعر العادل فيها محسوب من القوائم ومكررات شركات شبهه.') && IDX.includes('ومفيش فيها سعر عادل مبني على تاريخ أسعار لأن مفيش تاريخ أسعار.') && !IDX.includes('السعر العادل والخلاصة'));
+t('E2 the three outcomes exist and none names a section that does not exist', IDX.includes('ومفيش فيها سعر تقريبي ولا نطاق لأن مفيش بيانات كافية.') && IDX.includes('والسعر التقريبي فيها محسوب من القوائم ومكررات شركات شبهه.') && IDX.includes('ومفيش فيها سعر تقريبي مبني على تاريخ أسعار لأن مفيش تاريخ أسعار.') && !IDX.includes('السعر العادل والخلاصة'));
 // F. A reason line never points at a banner that may not be on the page.
 t('F1 no line points at a jump banner', !IDX.includes('التنبيه فوق') && !GUIDE.includes('التنبيه فوق'));
 t('F2 the jump dates are named from the store file', IDX.includes('const jumpWhen') && IDX.includes('storeJumps') && GUIDE.includes('jumpWhen(s)'));
