@@ -6,8 +6,8 @@ import { LcFlag } from './LcFlag';
 import { loadAtrAll, atrOf, xTech, xRsi, xChg, xPos, xAtr, xVol, xRef } from './Explain';
 import { VAL, VAL_ASOF, VAL_METHOD } from './valuation';
 import { FAIR6 } from './FairSix';
-import { useUni, notListed } from './Universe';
 import { NEW, pageOf } from '../page';
+import { loadStoreIndex } from '../storeindex';
 // Chip row for stock pages. Uses only fields already in the stock JSON (close, date, chg5/20/60, rsi, votes, plan.atrpct, volx, hi52, lo52).
 // Every missing field is a grey "لسه مش موجود" chip, never a made-up number.
 const num = (v: any) => typeof v === 'number' && Number.isFinite(v);
@@ -16,10 +16,11 @@ const dir = (v: number) => (v > 0 ? 'up' : v < 0 ? 'dn' : 'gr');
 const NA = <b className="chp-v gr">لسه مش موجود</b>;
 export function StockChips({ s, code }: { s: any; code?: string }) {
   const [atrAll, setAtrAll] = React.useState<number[] | null>(null);
-  // A published page for a code with no market row has no valuation to place against a year range, so that chip stays off.
-  const UL = useUni();
+  // A published page with no valuation, for a code with no market row in the store, has nothing to place against a year range.
+  const [si, setSi] = React.useState<any>(null);
+  React.useEffect(() => { let on = true; loadStoreIndex().then(x => on && setSi(x)); return () => { on = false; }; }, []);
   const pgN = code && NEW(String(code).toUpperCase()) ? pageOf(String(code).toUpperCase()) : null;
-  const noRange = !!(pgN && notListed(UL, String(code).toUpperCase()) && !(pgN.scenarios || pgN.book_value || pgN.market_price));
+  const noRange = !!(si && pgN && !(pgN.scenarios || pgN.book_value || pgN.market_price) && !(si.rows && si.rows[String(code).toUpperCase()]));
   React.useEffect(() => { let on = true; loadAtrAll().then(a => on && setAtrAll(a)); return () => { on = false; }; }, []);
   if (!s || s.nohist) return null;
   // the six stocks show one fair-value card (fair_six.json) in their السعر التقريبي tab, so the second comparison number is hidden there
