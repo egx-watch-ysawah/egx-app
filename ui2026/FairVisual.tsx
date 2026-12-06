@@ -2,7 +2,7 @@ import React from 'react';
 import { VAL, VAL_ASOF } from './valuation';
 import FSJ from './fv_scenarios.json';
 const FS: Record<string, any> = (FSJ as any).stocks || {};
-const MN: Record<string, [string, string]> = {"ri": ["الدخل المتبقي (ROE ثابت)", "الدفترية + قيمة الأرباح الزائدة عن تكلفة رأس المال."], "ri_unified": ["الدخل المتبقي الموحد", "نفس الفكرة مع تلاشي ROE وتكلفة رأس المال على 5 سنوات."], "multiples_fwd": ["مضاعف الربحية المتوقعة", "ربح السهم القادم في مضاعف الأقران."], "evebitda": ["مضاعف قيمة المنشأة", "EV/EBITDA الأقران ثم نخصم الدين ونضيف النقد."], "fcff": ["خصم التدفق الحر للمنشأة", "التدفقات قبل الدين ثم نطرح الدين."], "fcfe": ["خصم التدفق الحر للمساهمين", ""], "nav": ["صافي قيمة الأصول", "الأصول ناقص الالتزامات على الأسهم."], "sotp": ["مجموع الأجزاء", "قيمة كل نشاط لوحده ثم نجمعها."], "ddm2": ["خصم التوزيعات مرحلتين", ""], "gordon": ["جوردون", "التوزيع القادم على (العائد المطلوب ناقص النمو)."], "hmodel": ["نموذج H", "نمو توزيعات يتناقص خطيا."], "pb": ["مضاعف القيمة الدفترية العادل", ""], "pe_just": ["مضاعف الربحية العادل", ""], "peg": ["الربحية مقابل النمو", ""], "aeg": ["نمو الأرباح غير العادي", ""], "eva": ["القيمة الاقتصادية المضافة", ""], "grahamNumber": ["رقم جراهام", "حد أعلى للسعر المعقول."], "graham": ["معادلة جراهام للنمو", ""], "ncav": ["صافي الأصول المتداولة", "حد أدنى متحفظ."], "liquidation": ["قيمة التصفية", "حد أدنى."], "montecarlo": ["محاكاة مونت كارلو", "آلاف التجارب والوسيط."], "realoption": ["حق التوسع (خيار حقيقي)", "يضاف ولا يستقل بنفسه."]};
+const MN: Record<string, [string, string]> = {"ri": ["الدخل المتبقي (ROE ثابت)", "الدفترية + قيمة الأرباح الزائدة عن تكلفة رأس المال."], "ri_unified": ["الدخل المتبقي الموحد", "نفس الفكرة مع تلاشي ROE وتكلفة رأس المال على 5 سنوات."], "multiples_fwd": ["مضاعف الربحية المتوقعة", "ربح السهم القادم في مضاعف الأقران."], "evebitda": ["مضاعف قيمة المنشأة", "EV/EBITDA الأقران ثم نخصم الدين ونضيف النقد."], "fcff": ["خصم التدفق الحر للمنشأة", "التدفقات قبل الدين ثم نطرح الدين."], "fcfe": ["خصم التدفق الحر للمساهمين", ""], "nav": ["صافي قيمة الأصول", "الأصول ناقص الالتزامات على الأسهم."], "sotp": ["مجموع الأجزاء", "قيمة كل نشاط لوحده ثم نجمعها."], "ddm2": ["خصم التوزيعات مرحلتين", ""], "gordon": ["جوردون", "التوزيع القادم على (العائد المطلوب ناقص النمو)."], "hmodel": ["نموذج H", "نمو توزيعات يتناقص خطيا."], "pb": ["مضاعف القيمة الدفترية", ""], "pe_just": ["مضاعف الربحية", ""], "peg": ["الربحية مقابل النمو", ""], "aeg": ["نمو الأرباح غير العادي", ""], "eva": ["القيمة الاقتصادية المضافة", ""], "grahamNumber": ["رقم جراهام", "حد أعلى للسعر المعقول."], "graham": ["معادلة جراهام للنمو", ""], "ncav": ["صافي الأصول المتداولة", "حد أدنى متحفظ."], "liquidation": ["قيمة التصفية", "حد أدنى."], "montecarlo": ["محاكاة مونت كارلو", "آلاف التجارب والوسيط."], "realoption": ["حق التوسع (خيار حقيقي)", "يضاف ولا يستقل بنفسه."]};
 const FLT = ['grahamNumber', 'graham', 'ncav', 'liquidation'];
 
 const num = (v: any): v is number => typeof v === 'number' && isFinite(v);
@@ -32,7 +32,7 @@ export function FairHero({ k, s }: { k: string; s: any }) {
   const ks = Array.from(new Set(rows.map((r: any) => r.ke_pct))).sort((a: any, b: any) => a - b) as number[];
   const gs = Array.from(new Set(rows.map((r: any) => r.g_pct))).sort((a: any, b: any) => a - b) as number[];
   const get = (ke: number, g: number) => (rows.find((r: any) => r.ke_pct === ke && r.g_pct === g) || {}).value;
-  return <div className="fvh" aria-label="ملخص مرئي للسعر العادل">
+  return <div className="fvh" aria-label="ملخص مرئي للسعر التقريبي">
     <div className="fvh-b">
       {hasFv ? <>
         <span className="fvh-t">مرجع تحقق (وسيط {num(v.methods) ? v.methods + ' طرق' : 'الطرق'}، نموذج مختلف) <bdi dir="ltr">{f2(v.fv!)}</bdi></span>{(v as any).ke_ar ? <span className="fvh-t g">{(v as any).ke_ar}</span> : null}
@@ -59,7 +59,7 @@ export function FairHero({ k, s }: { k: string; s: any }) {
       </div>
       <p className="fvh-n">أخضر: القيمة أعلى من السعر. أحمر: أقل. افتراضات مش توقع.</p>
     </> : null}
-    {hasFv ? <p className="fvh-n">أرقام العادلة بتاريخ {VAL_ASOF}، السعر بتاريخ {v.price_date}. مش توصية.</p> : null}
+    {hasFv ? <p className="fvh-n">القيم التقريبية بتاريخ {VAL_ASOF}، السعر بتاريخ {v.price_date}. مش توصية.</p> : null}
   </div>;
 }
 
@@ -102,7 +102,7 @@ export function PageFairHero({ d }: { d: any }) {
   const big = b0 && price != null && Math.abs(gap as number) > 100;
   const gp = b0 ? Math.abs(gap as number) : 0;
   const xmax2 = b0 ? Math.max(price, b0.value) * 1.08 : 1;
-  return <div className="fvd" aria-label="ملخص السعر العادل">
+  return <div className="fvd" aria-label="ملخص السعر التقريبي">
     <div className="fvd-c">
       {b0 ? <>
         <div className="fvd-n" dir="rtl">
