@@ -280,7 +280,7 @@ SWDY: { profit: 13601.758, shares: 2139.356, todo: ['ربح الأم 15,296 مل
 function fairCard(s: any, k: string, r: any) {
   if (k === 'BONY') {
     const lo = 6.51, mid = 7.20, hi = 7.89;
-    return <div className="gd-fv"><h4>السعر العادل: تقدير دفتري مؤرخ، تقدير تجريبي منا</h4>
+    return <div className="gd-fv"><h4>السعر التقريبي: تقدير دفتري مؤرخ، تقدير تجريبي منا</h4>
       <p className="gd-sum">السعر الحالي حوالي {(s.close / mid * 100).toFixed(0)}% من القيمة الدفترية التقديرية، يعني السوق مسعّر الأصول بخصم، وممكن يكون لسبب (سيولة، تقييم العقارات).<small>تقدير دفتري، تقدير تجريبي منا.</small></p>
       <div className="gd-rng"><div><small>عقارات -10%</small><b dir="ltr">{lo}</b></div><div><small>بالقوائم</small><b dir="ltr">{mid}</b></div><div><small>عقارات +10%</small><b dir="ltr">{hi}</b></div></div>
       <Det>
@@ -295,7 +295,7 @@ function fairCard(s: any, k: string, r: any) {
   const rows = mult.map(([n, x, t]) => ({ n, t, v: eps * x }));
   const pe = s.close / eps;
   const pos = s.close < rows[0].v ? 'أقل من' : s.close > rows[2].v ? 'أعلى من' : 'جوه';
-  return <div className="gd-fv"><h4>نطاق السعر العادل التقديري · على قوائم {per(k).ttl || per(k).lab + ' 2026'}</h4>
+  return <div className="gd-fv"><h4>نطاق تقريبي من مقارنة الأقران · على قوائم {per(k).ttl || per(k).lab + ' 2026'}</h4>
     <p className="gd-sum">{m.nocmp ? <>النطاق ده بالدولار (محافظ {f(rows[0].v)}، متفائل {f(rows[2].v)} دولار). السعر على الصفحة دي بالجنيه، فمفيش مقارنة مباشرة بينهم.<small>تقدير على قوائم 9 شهور 2026 بالدولار، تقدير تجريبي منا.</small></> : <>{pos === 'أقل من' ? 'السعر الحالي تحت أقل رقم في النطاق التقديري' : pos === 'أعلى من' ? 'السعر الحالي فوق أعلى رقم في النطاق التقديري' : 'السعر الحالي جوه النطاق التقديري'} (المحافظ {f(rows[0].v)}، المتفائل {f(rows[2].v)}){pos === 'أقل من' ? '، يعني السوق مسعّر الأرباح بمضاعف أقل من الافتراضات. مش معناه إنه رخيص، ممكن السوق متوقع ربح أقل.' : pos === 'أعلى من' ? '، يعني السوق مسعّر الأرباح بمضاعف أعلى من الافتراضات.' : rows[2].v / rows[0].v > 2 ? '، وهو واسع (الرقم الأعلى أكبر من الأقل بأكتر من 100%)، فمش بيحدد حاجة لوحده.' : '.'}<small>تقدير على قوائم {per(k).ttl || per(k).lab + ' 2026'}، تقدير تجريبي منا.</small></>}</p>
     <div className="gd-rng">{rows.map(r => <div key={r.n}><small>{r.n} · {r.t}</small><b dir="ltr">{f(r.v)}</b></div>)}</div>
     <Det>
