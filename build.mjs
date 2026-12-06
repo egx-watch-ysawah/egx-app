@@ -26,7 +26,7 @@ if(!fs.existsSync('dist/fairvalue/market_multiple_cards.json'))throw new Error('
 for(const f of ['fairvalue/card_templates.json','fairvalue/ui_inputs.json'])if(!fs.existsSync('dist/'+f))console.warn('WARNING: dist/'+f+' missing: non-guarded stocks use the old page path');
 console.log('built', stamp);
 
-for (const f of ['stock_status.json', 'stock_currency.json', 'flow_signal.json', 'flow_stats.json', 'peer_compare.json', 'universe.json', 'result_card.json', 'opportunities.json', 'signals_live_ledger.json', 'signals_tab.json', 'tv_close_rows.json', 'prelim_bars.json', 'signals_provisional.json', 'range_score_ledger.json', 'egx_holidays.json', ...fs.readdirSync('.').filter(f => /^flow_combo_[A-Z0-9]+\.json$/.test(f))]) if (fs.existsSync(f)) fs.copyFileSync(f, 'dist/' + f);
+for (const f of ['stock_status.json', 'stock_currency.json', 'flow_signal.json', 'flow_stats.json', 'peer_compare.json', 'company_names.json', 'universe.json', 'result_card.json', 'opportunities.json', 'signals_live_ledger.json', 'signals_tab.json', 'tv_close_rows.json', 'prelim_bars.json', 'signals_provisional.json', 'range_score_ledger.json', 'egx_holidays.json', ...fs.readdirSync('.').filter(f => /^flow_combo_[A-Z0-9]+\.json$/.test(f))]) if (fs.existsSync(f)) fs.copyFileSync(f, 'dist/' + f);
 if(fs.existsSync('gold/scenario.json')){fs.mkdirSync('dist/gold',{recursive:true});fs.copyFileSync('gold/scenario.json','dist/gold/scenario.json');}
 if(fs.existsSync('gold/history.jsonl')){fs.mkdirSync('dist/gold',{recursive:true});fs.copyFileSync('gold/history.jsonl','dist/gold/history.jsonl');}
 if(fs.existsSync('gold/macro.json')){fs.mkdirSync('dist/gold',{recursive:true});fs.copyFileSync('gold/macro.json','dist/gold/macro.json');}
