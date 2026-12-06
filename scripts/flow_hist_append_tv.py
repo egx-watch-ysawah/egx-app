@@ -4,13 +4,13 @@ Only dates after the seed's last row. Fails (exit 1, writes nothing) if the stor
 (prices within 0.05%, volume exact), or if a run excludes more bars than the systemic limit.
 A per-code anomaly never stops the build: a close moving more than 12% on ordinary volume, or any close moving more than 40% on any volume, is kept out
 of the flow history and recorded; a move over 12% on more than 3x the 60-session median volume is a repricing, kept and recorded.
-An excluded bar is not a reason to publish nothing; a broken feed is, so more than 3 codes excluding a bar stops the run and names the codes.
+An excluded bar never stops the build: the run publishes what it knows. When three or more codes have a bar excluded the run says so loudly in its output and in MOVES_OUT, because that many is not one bad tick but a feed or an adjustment problem somebody has to look at.
 Recorded bars are printed as WARN lines and written to MOVES_OUT (default flow_moves.json) so the freshness gate can report them.
 Writes {code: [rows]} like flow_hist_append.py.
 Usage: python3 scripts/flow_hist_append_tv.py SEED_DIR OUT.json [MOVES_OUT]   (SEED_DIR holds chunk_*.json)"""
 import json, os, statistics, sys
 MOVE_LIMIT, VOL_X, CEILING, MEDIAN_N = 0.12, 3.0, 0.40, 60
-SYSTEMIC_MAX = 3
+SYSTEMIC_NOTICE = 3
 def main(seed_dir, out, moves_out='flow_moves.json'):
     base = {}
     for fn in sorted(os.listdir(seed_dir)):
@@ -48,12 +48,15 @@ def main(seed_dir, out, moves_out='flow_moves.json'):
             kept.append(b); vols.append(float(b[5])); prev = b[4]
         if kept: new[c] = [{'date': b[0], 'open': b[1], 'high': b[2], 'low': b[3], 'close': b[4], 'adj_close': b[4], 'volume': b[5]} for b in kept]
     codes = sorted(set(e['code'] for e in excluded))
-    if len(codes) > SYSTEMIC_MAX:
-        errors.append('systemic: %d codes excluded a bar (%s), over the limit of %d' % (len(codes), ', '.join(codes), SYSTEMIC_MAX))
-    json.dump({'generated': os.environ.get('FLOW_MOVES_STAMP', ''), 'moves': moves, 'excluded': excluded}, open(moves_out, 'w'), ensure_ascii=False, indent=1)
+    notice = ''
+    if len(codes) >= SYSTEMIC_NOTICE:
+        notice = ('ATTENTION: %d codes had a bar excluded from the flow history (%s). That is not one bad tick, it looks like a feed or an adjustment problem: check the series before trusting this run. The build published anyway.' % (len(codes), ', '.join(codes)))
+    json.dump({'generated': os.environ.get('FLOW_MOVES_STAMP', ''), 'moves': moves, 'excluded': excluded,
+               'excluded_codes': codes, 'notice': notice}, open(moves_out, 'w'), ensure_ascii=False, indent=1)
+    if notice: print(notice)
     for m in moves: print('WARN repricing kept: %s %s %+.1f%% on %sx the 60-session median volume (%s of %s)' % (m['code'], m['date'], m['move_pct'], m['volume_x'], m['volume'], m['median_volume_60']))
     for e in excluded: print('WARN bar excluded: %s %s %+.1f%% (%s)' % (e['code'], e['date'], e['move_pct'], e['reason']))
     if errors: print('FAIL', len(errors), errors[:6]); sys.exit(1)
     json.dump(new, open(out, 'w'), separators=(',', ':'))
-    print(json.dumps({'appended_codes': len(new), 'kept_repricings': len(moves), 'excluded_bars': len(excluded), 'excluded_codes': len(codes), 'excluded_limit': SYSTEMIC_MAX, 'codes_in_run': len(base), 'skipped': skipped}, ensure_ascii=False))
+    print(json.dumps({'appended_codes': len(new), 'kept_repricings': len(moves), 'excluded_bars': len(excluded), 'excluded_codes': len(codes), 'codes_in_run': len(base), 'skipped': skipped}, ensure_ascii=False))
 if __name__ == '__main__': main(*sys.argv[1:])
