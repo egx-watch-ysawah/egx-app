@@ -5,6 +5,7 @@ Slot grammar: {name:D} / {name:Dc} (D decimals, c thousands comma) and {pct_vs:D
  price     = store close                         pe = close / bases.eps_base      pb = close / bases.bvps_base
  above_pct = (close / range.high - 1) x 100      below_pct = (1 - close / range.low) x 100
  pct_vs    = abs(close / REF - 1) x 100          x_vs = close / REF
+ band      = BASE x multiples[low|base|high]     (BASE is a number written in the sentence, times the card's band multiples)
  REF is low | base | high (the card's range), eps | bvps (bases), or a number written in the sentence.
 Conditions: a sentence whose truth depends on where the price sits is wrapped {{if:C1,C2}}...{{/if}} and shown
 only when every condition holds at draw time:
@@ -27,7 +28,7 @@ KEY = r'السعر|سعر|السهم عند|السهم|القيمة السوقي
 BAD_AFTER = re.compile(r'^\s*(شهر|شهرا|شهرًا|شهور|أشهر|سنة|سنين|يوم|شركات|شركة|مليون|مليار|ألف|سهم|أسهم|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر|/|x\b|لـ|إلى|ل\d|و\d)')
 BAD_BEFORE = re.compile(r'(?:^|[\s(])(?:مسجل|إقفال|الرقم|من|إلى|و|/|x|اسمية|اسمي|الاسمية|طرح|الطرح|الشركات|المقارنة|شركات)\s*$|لـ\s*$|/\s*$')
 TAG = re.compile(r'\{\{if:([^}]*)\}\}(.*?)\{\{/if\}\}', re.S)
-SLOT = re.compile(r'\{(\w+):(\d)(c?)(?::([\w.]+))?\}')
+SLOT = re.compile(r'\{(\w+):(\d)(c?)(?::([\w.]+))?(?::([\w.]+))?\}')
 def sents(s): return re.split(r'(?<=[.!؟])\s+|\n', s)
 def dp(lit): return len(lit.split('.')[1]) if '.' in lit else 0
 def close(x, lit, d):
@@ -77,7 +78,7 @@ def ctx_of(d, inp, price=None, date=None):
     r = d.get('range') or {}
     b = bases(d, inp)
     c = {'price': p, 'low': r.get('low'), 'base': r.get('base'), 'high': r.get('high'), 'eps': b['eps_base'], 'bvps': b['bvps_base'],
-         'width_pct': d.get('width_pct'), 'price_date': date or d.get('price_date')}
+         'width_pct': d.get('width_pct'), 'price_date': date or d.get('price_date'), 'multiples': d.get('multiples') or {}}
     return c
 def values(c):
     p = c['price']; out = {}
@@ -163,9 +164,12 @@ def render(t, c):
     def tag(m): return m.group(2) if conds_true(m.group(1), c) else ''
     t = TAG.sub(tag, t)
     def slot(m):
-        k, d, cm, ref = m.group(1), int(m.group(2)), m.group(3), m.group(4)
+        k, d, cm, ref, leg = m.group(1), int(m.group(2)), m.group(3), m.group(4), m.group(5)
         if k == 'price_date': return date_ar(c.get('price_date'))
-        if k in ('pct_vs', 'x_vs', 'mcap'):
+        if k == 'band':
+            b_ = c.get(ref) if ref in c else float(ref)
+            x = b_ * (c.get('multiples') or {})[leg]
+        elif k in ('pct_vs', 'x_vs', 'mcap'):
             r = c.get(ref) if ref in c else float(ref)
             x = abs((c['price'] / r - 1) * 100) if k == 'pct_vs' else c['price'] * r if k == 'mcap' else c['price'] / r
         else: x = v[k]
