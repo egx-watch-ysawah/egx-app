@@ -6,8 +6,6 @@ import { LcFlag } from './LcFlag';
 import { loadAtrAll, atrOf, xTech, xRsi, xChg, xPos, xAtr, xVol, xRef } from './Explain';
 import { VAL, VAL_ASOF, VAL_METHOD } from './valuation';
 import { FAIR6 } from './FairSix';
-import { NEW, pageOf } from '../page';
-import { loadStoreIndex } from '../storeindex';
 // Chip row for stock pages. Uses only fields already in the stock JSON (close, date, chg5/20/60, rsi, votes, plan.atrpct, volx, hi52, lo52).
 // Every missing field is a grey "لسه مش موجود" chip, never a made-up number.
 const num = (v: any) => typeof v === 'number' && Number.isFinite(v);
@@ -16,11 +14,6 @@ const dir = (v: number) => (v > 0 ? 'up' : v < 0 ? 'dn' : 'gr');
 const NA = <b className="chp-v gr">لسه مش موجود</b>;
 export function StockChips({ s, code }: { s: any; code?: string }) {
   const [atrAll, setAtrAll] = React.useState<number[] | null>(null);
-  // A published page with no valuation, for a code with no market row in the store, has nothing to place against a year range.
-  const [si, setSi] = React.useState<any>(null);
-  React.useEffect(() => { let on = true; loadStoreIndex().then(x => on && setSi(x)); return () => { on = false; }; }, []);
-  const pgN = code && NEW(String(code).toUpperCase()) ? pageOf(String(code).toUpperCase()) : null;
-  const noRange = !!(si && pgN && !(pgN.scenarios || pgN.book_value || pgN.market_price) && !(si.rows && si.rows[String(code).toUpperCase()]));
   React.useEffect(() => { let on = true; loadAtrAll().then(a => on && setAtrAll(a)); return () => { on = false; }; }, []);
   if (!s || s.nohist) return null;
   // the six stocks show one fair-value card (fair_six.json) in their السعر التقريبي tab, so the second comparison number is hidden there
@@ -40,8 +33,8 @@ export function StockChips({ s, code }: { s: any; code?: string }) {
       <div className="chp-c"><small>RSI 14</small>{num(s.rsi) ? <b className="chp-v gr" dir="ltr">{s.rsi.toFixed(0)}</b> : NA}<p className="chp-x">{xRsi(s.rsi)}</p></div>
       <div className="chp-c chp-w"><small>التغير</small>
         <div className="chp-3">{ch.map(([n, x]) => <span key={n}><i>{n}</i>{num(x) ? <b className={dir(x)} dir="ltr">{sg(x)}</b> : <b className="gr">لسه مش موجود</b>}</span>)}</div><p className="chp-x">{xChg(s.chg5, s.chg20, s.chg60)}</p></div>
-{noRange ? null :       <div className="chp-c chp-w"><small>مكان السعر في مدى سنة (إقفال)</small>
-        {pos === null ? NA : <><div className="chp-bar" dir="ltr"><u style={{ left: pos + '%' }} /></div><div className="chp-rg" dir="ltr"><span>{lo}</span><span>{c}</span><span>{hi}</span></div><p className="chp-x">{xPos(pos)}</p></>}</div>}
+      <div className="chp-c chp-w"><small>مكان السعر في مدى سنة (إقفال)</small>
+        {pos === null ? NA : <><div className="chp-bar" dir="ltr"><u style={{ left: pos + '%' }} /></div><div className="chp-rg" dir="ltr"><span>{lo}</span><span>{c}</span><span>{hi}</span></div><p className="chp-x">{xPos(pos)}</p></>}</div>
       <div className="chp-c"><small>تذبذب يومي (متوسط 14 جلسة)</small>{atr === null ? NA : <b className="chp-v gr" dir="ltr">{atr}%</b>}<p className="chp-x">{xAtr(atr, atrAll)}</p></div>
       <div className="chp-c"><small>{tvV ? 'حجم TradingView آخر جلسة من المعتاد' : 'حجم آخر جلسة من المعتاد'}</small>{num(s.volx) ? <b className="chp-v gr" dir="ltr">{Math.round(s.volx * 100)}%</b> : NA}<p className="chp-x">{tvV && s.volx < 1.5 ? `حجم TradingView لسه مش نهائي (${Math.round(s.volx * 100)}%)، فمش بنحكم عليه لحد ما الحجم النهائي يوصل.` : xVol(s.volx)}</p></div>
       {val && (val.fv == null || val.price == null
