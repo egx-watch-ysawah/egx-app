@@ -30,7 +30,7 @@ export function FinancialTab({ p }: { p: any }) {
   const pairBlock = (keys: string[]) => present(keys).map(x => {
     const v = ft[x]; const ks = nums(v);
     if (typeof v !== 'object' || !ks.length) return null;
-    if (ks.length >= 2) { const q = prec(x, ks); return <PairBars key={x} label={LBL[x] || x} a={v[ks[0]]} b={v[ks[1]]} pa={q ? q[0] : undefined} pb={q ? q[1] : undefined} la={PER[ks[0]] || ks[0]} lb={PER[ks[1]] || ks[1]} tip={tipFor(x, q ? pct(q[0], q[1]) : pct(v[ks[0]], v[ks[1]]), revG)} />; }
+    if (ks.length >= 2) { const q = prec(x, ks); const lbl = (x === 'parent_profit' && v[ks[0]] < 0) ? 'خسارة مساهمي الأم' : (LBL[x] || x); const row = <PairBars key={x} label={lbl} a={v[ks[0]]} b={v[ks[1]]} pa={q ? q[0] : undefined} pb={q ? q[1] : undefined} la={PER[ks[0]] || ks[0]} lb={PER[ks[1]] || ks[1]} tip={tipFor(x, q ? pct(q[0], q[1]) : pct(v[ks[0]], v[ks[1]]), revG)} />; if (x === 'parent_profit' && p.parent_above_total_ar) return <React.Fragment key={x}>{row}<p className="sm-u2">{String(p.parent_above_total_ar)}</p></React.Fragment>; return row; }
     return <div className="sm-pair" key={x}><div className="sm-ph"><b>{LBL[x] || x}</b><span className="sm-gv"><Num v={v[ks[0]]} /></span></div><small className="sm-u">{PER[ks[0]] || ks[0]} · الفترة المقابلة لسه مش موجودة في القوائم</small><Tip t={tipFor(x, null, null)} /></div>;
   });
   const bankish = nums(ft.revenue).some(q => typeof ft.pretax?.[q] === 'number' && ft.revenue[q] && ft.pretax[q] / ft.revenue[q] > 0.6);
