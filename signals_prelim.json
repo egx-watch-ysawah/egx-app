@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T11:00:42+02:00",
+ "generated_at": "2026-12-06T11:10:46+02:00",
  "session_date": "2026-12-06",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 209,
+ "checked": 210,
  "entries": [
   {
    "code": "VERT",
@@ -21,11 +21,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 3.32,
-   "live_price": 3.2,
+   "live_price": 3.24,
    "print_time": "2026-12-06T10:39:47+02:00",
-   "seen_at": "2026-12-06T10:58:20+02:00",
-   "state": "مبدئية",
-   "rsi": 29.9
+   "seen_at": "2026-12-06T11:09:10+02:00",
+   "state": "رجع فوق 30",
+   "rsi": 30.5
   }
  ],
  "pending": {}
