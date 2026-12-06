@@ -127,4 +127,10 @@ function LegacyRangeLine({ code }: { code: string; now?: number; nowDate?: strin
     <p style={{ margin: '2px 0 0', fontSize: 12, color: '#a5aab2' }}>سعر النطاق من <a href={'https://www.tradingview.com/symbols/EGX-' + code + '/'} target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(e.price_date)}.</p></div>;
 }
 
-export function RangeLine(props:any){return guarded(props.code)||isRemoved(props.code)?null:<LegacyRangeLine {...props}/>;}
+// One page, held on purpose: SEIG prints a range whose own block disowns it (the book has no date, the share
+// count is 2.5m against 5m, and the same block says the comparison is not there), so the printed line comes off
+// that page only. The ledger entry keeps its date, its status and its 20-session scoring: deleting it would
+// erase what was published and leave an unscored obligation. This is not a class rule: the gate for peer sets
+// under five is still an open question.
+const HELD_LINE = ['SEIG'];
+export function RangeLine(props:any){return HELD_LINE.indexOf(String((props&&props.code)||'').toUpperCase())>=0||guarded(props.code)||isRemoved(props.code)?null:<LegacyRangeLine {...props}/>;}
