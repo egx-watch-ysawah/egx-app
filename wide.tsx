@@ -143,7 +143,7 @@ export function WideFair({ k, fallback }: { k: string; fallback?: React.ReactNod
   useEffect(() => { let on = true; (SIX.includes(k) ? loadSix : loadFair)().then(x => on && setD(x)); return () => { on = false; }; }, [k]);
   if (d === undefined) return <p className="gd-sum">بحمّل...</p>;
   const s = d && d.stocks && d.stocks[k];
-  if (!s) return <>{fallback || <p className="gd-sum">لسه مش موجود: مقدرتش أحمّل بيانات السعر العادل دلوقتي. جرب تاني بعد شوية.</p>}</>;
+  if (!s) return <>{fallback || <p className="gd-sum">لسه مش موجود: مقدرتش أحمّل بيانات السعر التقريبي دلوقتي. جرب تاني بعد شوية.</p>}</>;
   const a = s.aggregate || {}, ms = arr(s.methods), cf = s.confidence || {};
   const ov = a.overlap === true && num(a.conservative) && num(a.optimistic);
   return <div className="gd-fv wr fv6"><style>{FV6CSS}</style><style>{CSS}</style>
@@ -198,7 +198,7 @@ export function WideFin({ k }: { k: string }) {
   if (!s) return null;
   const ms = arr(s.methods), gl = s.glossary_ar && typeof s.glossary_ar === 'object' ? Object.entries(s.glossary_ar) : [];
   return <div className="gd-fv wr"><style>{CSS}</style>
-    <div className="q"><span>{str(s.title) || 'كيف حسبنا السعر العادل'}</span>{str(s.badge_ar) ? <span className="tg">{s.badge_ar}</span> : null}</div>
+    <div className="q"><span>{str(s.title) || 'كيف حسبنا السعر التقريبي'}</span>{str(s.badge_ar) ? <span className="tg">{s.badge_ar}</span> : null}</div>
     {str(s.summary) ? <p className="ex" style={{ whiteSpace: 'normal' }}>{s.summary}</p> : null}
     <Tx t={s.small} cls="nt" />
     <Fold t="كيف حسبنا">
