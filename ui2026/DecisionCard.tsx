@@ -69,7 +69,7 @@ const peerLabel = (m: 'pb' | 'pe') => (m === 'pe' ? 'P/E' : 'P/B');
 const peerCode = (p: any) => { const c = p && p.code ? String(p.code) : ''; if (c) return c.toUpperCase(); const m = String((p && (p.name_ar || p.name)) || '').match(/\(([A-Z]{3,6})\)/); return m ? m[1] : ''; };
 const peerVal = (p: any, m: 'pb' | 'pe') => (p && typeof (m === 'pe' ? p.pe : p.pb) === 'number' ? Number(m === 'pe' ? p.pe : p.pb) : null);
 const peerMetricOf = (peers: any): 'pb' | 'pe' => { const a = Array.isArray(peers) ? peers : []; const hb = a.some((p: any) => p && typeof p.pb === 'number'); const he = a.some((p: any) => p && typeof p.pe === 'number'); return !hb && he ? 'pe' : 'pb'; };
-const loadNames = () => ld['company_names'] || (ld['company_names'] = fetch('fairvalue/company_names.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }));
+const loadNames = () => ld['company_names'] || (ld['company_names'] = fetch('company_names.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }));
 function useNameMap(): any { const [m, setM] = React.useState<any>(null); React.useEffect(function () { let on = true; loadNames().then(function (x: any) { if (on) setM(x || {}); }); return function () { on = false; }; }, []); return m; }
 // one peer list for every card: the summary counts exactly the rows it prints, names come from the one canonical map, and the label is the metric the card studies
 function PeerList({ peers, metric }: { peers: any; metric: 'pb' | 'pe' }) {
