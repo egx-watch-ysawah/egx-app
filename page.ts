@@ -5,6 +5,7 @@ const pages: Record<string, any> = {};
 const asked: Record<string, boolean> = {};
 const done: Record<string, boolean> = {};
 let ready: string[] = [];
+let readyNames: Record<string, string> = {};
 let idxDone = false;
 const subs = new Set<() => void>();
 const bump = () => subs.forEach(f => f());
@@ -17,12 +18,14 @@ export const READY = () => ready;
 export const PVN = () => preview() || ready.includes(hashCode());
 export const loadIndex = () => {
   if (asked['#idx']) return; asked['#idx'] = true;
-  fetch('studies_rest/studies_rest/pages/index.json?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(x => { if (x && Array.isArray(x.ready)) ready = x.ready.map((c: string) => String(c).toUpperCase()); }).catch(() => {}).then(() => { idxDone = true; bump(); });
+  fetch('studies_rest/studies_rest/pages/index.json?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(x => { if (x && Array.isArray(x.ready)) ready = x.ready.map((c: string) => String(c).toUpperCase()); }).catch(() => {})
+    .then(() => fetch('studies_rest/studies_rest/ready_names.json?t=' + bust(), { cache: 'no-store' })).then(r => (r && r.ok ? r.json() : null)).then(nm => { if (nm && typeof nm === 'object') { const m: Record<string, string> = {}; Object.keys(nm).forEach(k => { const v = (nm as any)[k]; if (typeof v === 'string' && v.trim()) m[String(k).toUpperCase()] = v; }); readyNames = m; } }).catch(() => {})
+    .then(() => { idxDone = true; bump(); });
 };
 export const loadPage = (code: string): Promise<any> => {
   if (!code) return Promise.resolve(null);
   if (asked[code]) return Promise.resolve(pages[code] || null); asked[code] = true;
-  return fetch('studies_rest/studies_rest/pages/' + code + '.json?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null))  .then(p => { if (p && p.stocks && p.stocks[code]) { const pg = wd({ ...p.stocks[code], footer: p.footer_ar, footer_ar: p.footer_ar, top_warning_ar: p.stocks[code].top_warning_ar || p.top_warning_ar }); return applyMultipleFor(code, pg).then(x => { pages[code] = x; }); } }).catch(() => {}).then(() => { done[code] = true; bump(); return pages[code] || null; });
+  return fetch('studies_rest/studies_rest/pages/' + code + '.json?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null))  .then(p => { if (p && p.stocks && p.stocks[code]) { const pg = wd({ ...p.stocks[code], footer: p.footer_ar, footer_ar: p.footer_ar, top_warning_ar: p.stocks[code].top_warning_ar || p.top_warning_ar }); return applyMultipleFor(code, pg).then(x => { const rn = readyNames[code]; if (rn && typeof x.title_ar_short === 'string' && x.title_ar_short && rn !== x.title_ar_short && rn.indexOf(x.title_ar_short) === 0) x = { ...x, title_ar_short: rn }; pages[code] = x; }); } }).catch(() => {}).then(() => { done[code] = true; bump(); return pages[code] || null; });
 };
 export const pageOf = (code: string) => pages[code] || null;
 export const NEW = (code: string): boolean => !!pages[code] && (preview() || ready.includes(code));
