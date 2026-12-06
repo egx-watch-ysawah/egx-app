@@ -8,6 +8,7 @@ Also fatal, each naming the page:
  - "stocks" holds anything but exactly the file's own code
  - the inner "code" field is missing or differs from the file name (a page shipped under another stock's name must not pass)
  - the page body is empty or thin: no name_ar, or fewer than 10 keys (the thinnest page on main today has 19), because the app treats any non-empty object as a page
+Also fatal, naming the code: a pb card in studies_rest/studies_rest/pb that has no range and no no_range_reason_ar, because that card renders a bare fallback with nothing telling the reader why.
 Files are read as utf-8-sig, like a browser does, so a BOM does not fail the build.
 Direction matters. A ready entry with no page file is a claim to the reader (a stock that says it has a study, a link to nothing): always fatal.
 A page file with no ready entry is invisible, and it is also what the tree looks like between the two commits of a one-file-per-commit publish (page first, then the ready entry).
@@ -52,6 +53,26 @@ for c in sorted(files):
             errs.append('%s.json: page body is empty or thin (%d keys, name_ar %s)' % (c, len(b), 'set' if b.get('name_ar') else 'missing'))
     except Exception as e:
         errs.append('%s.json: unreadable or wrong shape (%s)' % (c, type(e).__name__))
+
+PB = os.path.join(ROOT, 'studies_rest/studies_rest/pb')
+if os.path.isdir(PB):
+    cards = sorted(f for f in os.listdir(PB) if f.endswith('.json'))
+    silent = []
+    for f in cards:
+        c = f[:-5]
+        try:
+            d = load(os.path.join(PB, f))
+        except Exception as e:
+            errs.append('pb/%s: unreadable (%s)' % (f, type(e).__name__)); continue
+        if d.get('status') == 'range' or d.get('range'):
+            continue
+        r = d.get('no_range_reason_ar')
+        if not (isinstance(r, str) and r.strip()):
+            silent.append(c)
+    if silent:
+        errs.append('pb card with no range and no no_range_reason_ar, so the card would print a bare fallback with no reason: %s. Either give the card a range or write the reason in Arabic into no_range_reason_ar.' % ' '.join(silent))
+    else:
+        print('pb: %d cards, every card without a range carries its own no_range_reason_ar' % len(cards))
 
 for w in warns:
     print('::warning::' + w)
