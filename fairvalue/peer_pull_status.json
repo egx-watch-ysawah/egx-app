@@ -1,29 +1,85 @@
 {
  "schema": 1,
  "contract": "Receipt of the daily post-close peer step: the TradingView scan pull and the peer reprice plan. ok=false means the multiples behind the ranges are NOT from the expected session.",
- "pulled_at": "2026-12-05T10:54:10Z",
+ "pulled_at": "2026-12-06T20:17:03Z",
  "source": "TradingView scan (post-close)",
  "ok": true,
  "peer_compare": {
-  "ran": false,
+  "ran": true,
+  "exit": 0,
+  "stderr_tail": "",
   "status": null,
   "up_to_date": true,
-  "expected_session": "2026-12-03",
-  "generated_utc": "2026-12-03T16:56:54Z",
+  "expected_session": "2026-12-06",
+  "generated_utc": "2026-12-06T20:17:04Z",
   "stale_reason": null
  },
- "session": "2026-12-03",
- "build_session": "2026-12-03",
+ "session": "2026-12-06",
+ "build_session": "2026-12-06",
  "fail_reasons": [],
  "reprice": {
   "ran": true,
   "exit": 0,
   "stderr_tail": "",
-  "enabled": 67,
+  "enabled": 66,
   "would_move": [
-   "EGCH"
+   "ABUK",
+   "ACGC",
+   "ACTF",
+   "ADCI",
+   "ADPC",
+   "AIDC",
+   "ALUM",
+   "ATQA",
+   "AXPH",
+   "BIGP",
+   "BONY",
+   "CANA",
+   "CCRS",
+   "CEFM",
+   "CNFN",
+   "COSG",
+   "DAPH",
+   "EALR",
+   "EBSC",
+   "EEII",
+   "EGCH",
+   "ELKA",
+   "EXPA",
+   "GDWA",
+   "GIHD",
+   "GMCI",
+   "HELI",
+   "HRHO",
+   "ICID",
+   "INEG",
+   "KRDI",
+   "LCSW",
+   "MASR",
+   "MCRO",
+   "MEPA",
+   "MILS",
+   "NARE",
+   "NCCW",
+   "NINH",
+   "ODIN",
+   "OLFI",
+   "PHAR",
+   "RKAZ",
+   "RREI",
+   "SCEM",
+   "SEIG",
+   "SIPC",
+   "SMFR",
+   "TANM",
+   "UEFM",
+   "UNIP",
+   "UNIT",
+   "UPMS",
+   "UTOP",
+   "ZMID"
   ],
-  "would_move_count": 1,
+  "would_move_count": 55,
   "skipped": [
    {
     "code": "CICH",
@@ -36,6 +92,18 @@
    {
     "code": "ELSH",
     "reason": "peer multiple 2.37 in the text without its code"
+   },
+   {
+    "code": "FAIT",
+    "reason": "card range is not base x printed band"
+   },
+   {
+    "code": "FNAR",
+    "reason": "ambiguous number 6.85 matches several tracked values with different new values"
+   },
+   {
+    "code": "HDBK",
+    "reason": "card range is not base x printed band"
    },
    {
     "code": "ISPH",
@@ -52,9 +120,13 @@
    {
     "code": "PRDC",
     "reason": "peer multiple 2.04 in the text without its code"
+   },
+   {
+    "code": "QNBE",
+    "reason": "card range is not base x printed band"
    }
   ],
-  "skipped_count": 7,
+  "skipped_count": 11,
   "unplanned": []
  }
 }

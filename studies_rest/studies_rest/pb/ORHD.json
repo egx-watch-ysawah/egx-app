@@ -1,133 +1,133 @@
 {
- "code": "ORHD",
- "name_ar": "أوراسكوم للتنمية مصر",
- "status": "range",
- "price": 11.06,
- "basis": "P/B x interpolated peer quartiles (n=10, 11-name statements-matched developers panel; self excluded)",
- "review_status": "PASS (market reviewer 08:01)",
- "range": {
-  "low": 9.04,
-  "base": 10.42,
-  "high": 11.26
- },
- "width_pct": 24.6,
- "width_definition": "high/low - 1",
- "price_marker": "inside",
- "above_range_flag": false,
- "above_range_pct": null,
- "below_range_pct": null,
- "no_range_reason_ar": null,
- "reference_only": null,
- "headline_ar": "السعر 11.06 جوه النطاق (9.04 لـ 11.26)، وقريب من حده الأعلى.",
- "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.6175 لـ 2.015 مرة (الربع الأول لحد الربع الأعلى لـ لوحة 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم، أسعار 3 ديسمبر 2026، والشركة نفسها خارج حسابها) على القيمة الدفترية للسهم 5.586.",
- "lines_ar": [
-  "القيمة الدفترية للسهم 5.586 = حقوق الأم 20,390.4 مليون على 3,650.13 مليون سهم بعد الأسهم المجانية، من قوائم 9 شهور 2026. لو اتخصم منها 408.3 مليون استثمار في شركة تانية تبقى 5.47.",
-  "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.43، EMFD 0.92، PHDC 1.57، AMER 1.93، TMGH 1.80، ELSH 1.76، OCDI 1.94، ORHD 1.98، EHDR 2.04، OBRI 2.56، HELI 2.48 (أسعار 3 ديسمبر 2026)، والشركة نفسها خارج حسابها.",
-  "في 8 شركات تانية في بيانات السوق من غير دفتر مؤرخ (ZMID وCOPR وTANM وUNIT وCCRS وNHPS وMAAL وUTOP)، مذكورين للسياق بس ومش داخلين في الحساب. PRDC وDAPH مستبعدين لتعارض أرقامهم، وROTO مستبعدة بالحكم، وGPIM وMENA وEALR مضاعفاتهم مشوهة، وATLC نشاطها تأجير تمويلي.",
-  "السعر 11.06 يعني 1.98 مرة الدفترية."
- ],
- "confidence_ar": "ثقة ضعيفة: 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم، والشركة خارج حساب نفسها، والمضاعفات منتشرة من 0.43 لـ 2.56 مرة.",
- "confidence_level": "weak",
- "sources": [
-  {
-   "label": "قوائم ORHD 9 شهور 30 سبتمبر 2026 - صفحة الدراسة",
-   "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pages/ORHD.json",
-   "date": "2026-09-30"
+  "code": "ORHD",
+  "name_ar": "أوراسكوم للتنمية مصر",
+  "status": "range",
+  "price": 11,
+  "basis": "P/B x interpolated peer quartiles (n=10, 11-name statements-matched developers panel; self excluded)",
+  "review_status": "PASS (market reviewer 08:01)",
+  "range": {
+    "low": 9.04,
+    "base": 10.42,
+    "high": 11.26
   },
-  {
-   "label": "لوحة المطورين الموحدة (11 شركة، أسعار 3 ديسمبر 2026)",
-   "url": null,
-   "date": "2026-12-03"
+  "width_pct": 24.6,
+  "width_definition": "high/low - 1",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": null,
+  "below_range_pct": null,
+  "no_range_reason_ar": null,
+  "reference_only": null,
+  "headline_ar": "السعر 11.00 جوه النطاق (9.04 لـ 11.26)، وقريب من حده الأعلى.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.6175 لـ 2.015 مرة (الربع الأول لحد الربع الأعلى لـ لوحة 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم، أسعار 3 ديسمبر 2026، والشركة نفسها خارج حسابها) على القيمة الدفترية للسهم 5.586.",
+  "lines_ar": [
+    "القيمة الدفترية للسهم 5.586 = حقوق الأم 20,390.4 مليون على 3,650.13 مليون سهم بعد الأسهم المجانية، من قوائم 9 شهور 2026. لو اتخصم منها 408.3 مليون استثمار في شركة تانية تبقى 5.47.",
+    "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.43، EMFD 0.92، PHDC 1.57، AMER 1.93، TMGH 1.80، ELSH 1.76، OCDI 1.94، ORHD 1.98، EHDR 2.04، OBRI 2.56، HELI 2.48 (أسعار 3 ديسمبر 2026)، والشركة نفسها خارج حسابها.",
+    "في 8 شركات تانية في بيانات السوق من غير دفتر مؤرخ (ZMID وCOPR وTANM وUNIT وCCRS وNHPS وMAAL وUTOP)، مذكورين للسياق بس ومش داخلين في الحساب. PRDC وDAPH مستبعدين لتعارض أرقامهم، وROTO مستبعدة بالحكم، وGPIM وMENA وEALR مضاعفاتهم مشوهة، وATLC نشاطها تأجير تمويلي.",
+    "السعر 11.06 يعني 1.98 مرة الدفترية."
+  ],
+  "confidence_ar": "ثقة ضعيفة: 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم، والشركة خارج حساب نفسها، والمضاعفات منتشرة من 0.43 لـ 2.56 مرة.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "قوائم ORHD 9 شهور 30 سبتمبر 2026 - صفحة الدراسة",
+      "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pages/ORHD.json",
+      "date": "2026-09-30"
+    },
+    {
+      "label": "لوحة المطورين الموحدة (11 شركة، أسعار 3 ديسمبر 2026)",
+      "url": null,
+      "date": "2026-12-03"
+    },
+    {
+      "label": "أسعار ومضاعفات (TradingView scan، 26 نوفمبر 2026)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "8 feed names without dated books are context only (applied:false)",
+    "PRDC/DAPH excluded (conflicting books), ROTO excluded by ruling, GPIM/MENA/EALR distorted, ATLC is leasing"
+  ],
+  "tier": 2,
+  "as_of": "2026-12-03",
+  "price_date": "2026-12-06",
+  "eps": null,
+  "multiples": {
+    "low": 1.6175,
+    "base": 1.865,
+    "high": 2.015,
+    "min": 0.43,
+    "max": 2.56,
+    "labels": "interpolated quartiles of the 11-name statements-matched developers panel (self excluded where applicable)"
   },
-  {
-   "label": "أسعار ومضاعفات (TradingView scan، 26 نوفمبر 2026)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
+  "peers": [
+    {
+      "code": "ELKA",
+      "pb": 0.43,
+      "date": "2026-12-03",
+      "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
+    },
+    {
+      "code": "EMFD",
+      "pb": 0.92,
+      "date": "2026-12-03",
+      "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
+    },
+    {
+      "code": "PHDC",
+      "pb": 1.57,
+      "date": "2026-12-03",
+      "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
+    },
+    {
+      "code": "AMER",
+      "pb": 1.93,
+      "date": "2026-12-03",
+      "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
+    },
+    {
+      "code": "TMGH",
+      "pb": 1.8,
+      "date": "2026-12-03",
+      "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
+    },
+    {
+      "code": "ELSH",
+      "pb": 1.76,
+      "date": "2026-12-03",
+      "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
+    },
+    {
+      "code": "OCDI",
+      "pb": 1.94,
+      "date": "2026-12-03",
+      "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
+    },
+    {
+      "code": "EHDR",
+      "pb": 2.04,
+      "date": "2026-12-03",
+      "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
+    },
+    {
+      "code": "OBRI",
+      "pb": 2.56,
+      "date": "2026-12-03",
+      "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
+    },
+    {
+      "code": "HELI",
+      "pb": 2.48,
+      "date": "2026-12-03",
+      "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
+    }
+  ],
+  "peer_stats": {
+    "n": 10,
+    "q1": 1.6175,
+    "median": 1.865,
+    "q3": 2.015,
+    "quartile_method": "interpolated at p x (n-1)"
   }
- ],
- "open_caveats": [
-  "8 feed names without dated books are context only (applied:false)",
-  "PRDC/DAPH excluded (conflicting books), ROTO excluded by ruling, GPIM/MENA/EALR distorted, ATLC is leasing"
- ],
- "tier": 2,
- "as_of": "2026-12-03",
- "price_date": "2026-12-03",
- "eps": null,
- "multiples": {
-  "low": 1.6175,
-  "base": 1.865,
-  "high": 2.015,
-  "min": 0.43,
-  "max": 2.56,
-  "labels": "interpolated quartiles of the 11-name statements-matched developers panel (self excluded where applicable)"
- },
- "peers": [
-  {
-   "code": "ELKA",
-   "pb": 0.43,
-   "date": "2026-12-03",
-   "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
-  },
-  {
-   "code": "EMFD",
-   "pb": 0.92,
-   "date": "2026-12-03",
-   "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
-  },
-  {
-   "code": "PHDC",
-   "pb": 1.57,
-   "date": "2026-12-03",
-   "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
-  },
-  {
-   "code": "AMER",
-   "pb": 1.93,
-   "date": "2026-12-03",
-   "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
-  },
-  {
-   "code": "TMGH",
-   "pb": 1.8,
-   "date": "2026-12-03",
-   "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
-  },
-  {
-   "code": "ELSH",
-   "pb": 1.76,
-   "date": "2026-12-03",
-   "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
-  },
-  {
-   "code": "OCDI",
-   "pb": 1.94,
-   "date": "2026-12-03",
-   "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
-  },
-  {
-   "code": "EHDR",
-   "pb": 2.04,
-   "date": "2026-12-03",
-   "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
-  },
-  {
-   "code": "OBRI",
-   "pb": 2.56,
-   "date": "2026-12-03",
-   "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
-  },
-  {
-   "code": "HELI",
-   "pb": 2.48,
-   "date": "2026-12-03",
-   "source": "لوحة المطورين الموحدة 11 شركة (أسعار 3 ديسمبر 2026)"
-  }
- ],
- "peer_stats": {
-  "n": 10,
-  "q1": 1.6175,
-  "median": 1.865,
-  "q3": 2.015,
-  "quartile_method": "interpolated at p x (n-1)"
- }
 }

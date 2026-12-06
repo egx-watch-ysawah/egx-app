@@ -1,6 +1,6 @@
 {
  "price_session": "2026-12-06",
- "generated_utc": "2026-12-06T14:19:26Z",
+ "generated_utc": "2026-12-06T20:17:04Z",
  "source": "TradingView scanner egypt/scan (single source, not cross-checked, reuse terms unverified)",
  "expected_session": "2026-12-06",
  "up_to_date": true,
@@ -848,8 +848,8 @@
    "feed_industry": "Food: Meat/Fish/Dairy",
    "price_session": "2026-12-06",
    "price": 22.09,
-   "pb": 3.72,
-   "pe": 14.55,
+   "pb": 3.46,
+   "pe": 12.15,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
@@ -4057,7 +4057,7 @@
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    3.7174533509249037,
+    3.4599041125714027,
     5.1167669178688735
    ],
    "range_pb_kind": "min_max",
@@ -4069,8 +4069,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    14.552042160737813,
-    14.552042160737813
+    12.154057771664375,
+    12.154057771664375
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4447,7 +4447,7 @@
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    3.7174533509249037,
+    3.4599041125714027,
     5.1167669178688735
    ],
    "range_pb_kind": "min_max",
@@ -4459,8 +4459,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    14.552042160737813,
-    14.552042160737813
+    12.154057771664375,
+    12.154057771664375
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -6255,5 +6255,5 @@
    "card_price_note": "card price 12.93 on 2026-12-03; this row is the live scan session 2026-12-06"
   }
  },
- "checked_utc": "2026-12-06T15:42:21Z"
+ "checked_utc": "2026-12-06T20:17:04Z"
 }
