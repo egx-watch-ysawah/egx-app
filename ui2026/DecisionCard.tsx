@@ -25,7 +25,7 @@ const FAILED = 'fail';
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const ploadRaw = (c: string): Promise<any> => ld['pb/' + c] || (ld['pb/' + c] = (async () => {
   for (let i = 0; i < 3; i++) {
-    try { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 8000); const r = await fetch('studies_rest/studies_rest/pb/' + c + '.json', { signal: ac.signal, priority: 'high' } as any); clearTimeout(t); if (r.ok) return await r.json(); if (r.status === 404) return null; } catch { /* retry */ }
+    try { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 8000); const r = await fetch('studies_rest/studies_rest/pb/' + c + '.json?t=' + Date.now(), { signal: ac.signal, priority: 'high' } as any); clearTimeout(t); if (r.ok) return await r.json(); if (r.status === 404) return null; } catch { /* retry */ }
     await sleep(300 * (i + 1));
   }
   delete ld['pb/' + c]; return FAILED;
