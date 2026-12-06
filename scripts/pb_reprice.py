@@ -44,6 +44,7 @@ R = json.load(open(f'{root}/fairvalue/ranges.json'))['rows']
 inp = json.load(open(f'{root}/fairvalue/inputs.json'))['rows']
 T = json.load(open(f'{root}/fairvalue/card_templates.json'))['rows']
 HOLD_ONLY_FIX = ('AALR', 'AMPI', 'AFMC', 'LUTS')
+PRICE_TEXT_FIX = ('MASR', 'COPR', 'ELKA', 'TANM', 'OBRI', 'BONY', 'ZMID', 'ORHD', 'UNIT', 'NARE', 'SAUD', 'PHDC', 'UEGC', 'RMDA', 'SKPC', 'ASPI', 'LUTS', 'MHOT')   # BRIDGE, deleted in pass 2
 log = {'changed': [], 'marker_mismatch_vs_pb_range': [], 'text_changed': [], 'no_row': [], 'skipped_roundtrip': []}
 for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
     d = json.load(open(f)); code = d['code']; r = R.get(code)
@@ -94,6 +95,55 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
             if y != x: log['text_changed'].append([code, 'lines_ar'])
             if y: new.append(y)
         d['lines_ar'] = new
+    if code in PRICE_TEXT_FIX:   # BRIDGE, deleted in pass 2: these cards have no template row, so their prose was authored once
+        # and the reprice moved the fields around it while the sentence kept the old close - the headline showed the new price
+        # and the body the old one, on the same card. Every number below is recomputed from this card's own price field, its own
+        # bases and its own band; the wording is untouched. Same shape rule that fixed AIDC, applied to the sentence, not the file.
+        pb, pe = v.get('pb'), v.get('pe')
+        def _dec(o):
+            return len(o.split('.')[1]) if '.' in o else 0
+        def _pf(m):   # keep the precision the sentence already prints
+            return m.group(1) + format(p, '.%df' % _dec(m.group(2))) + m.group(3)
+        def _nf(x, n):
+            return lambda m: m.group(1) + format(x + 1e-12, '.%df' % n) + m.group(2)
+        def _claim(m):   # any "السعر <n>" that states the current price prints this card's own price
+            return m.group(1) + format(p + 1e-12, '.%df' % _dec(m.group(2)))
+        CLAIM = re.compile(r'((?:و)?السعر )(\d+(?:\.\d+)?)(?= (?:حوالي|يعني|بيساوي|فوقه|فوقها|يفضل|تحته|تحتها|يبقى|جوه|جواه|فيه|فيها|قريب|أعلى|أقل|كمان|فوق|تحت))')
+        new = []
+        for x in d.get('lines_ar', []):
+            y = x
+            if pb:
+                y = re.sub(r'((?:و)?السعر )([\d.,]+)( يعني (?:حوالي )?)\d+(?:\.\d+)?( مرة (?:القيمة )?الدفترية)', lambda m: _pf(m) + format(pb + 1e-12, '.2f') + m.group(4), y)
+                y = re.sub(r'((?:و)?السعر )([\d.,]+)( بيساوي )\d+(?:\.\d+)?( مرة الدفاتر)', lambda m: _pf(m) + format(pb + 1e-12, '.2f') + m.group(4), y)
+                y = re.sub(r'((?:و)?السعر )([\d.,]+)( يعني مكرر دفترية حوالي )\d+(?:\.\d+)?', lambda m: _pf(m) + format(pb + 1e-12, '.2f'), y)
+                y = re.sub(r'(مكرر قيمة دفترية حوالي )\d+(?:\.\d+)?', lambda m: m.group(1) + format(pb + 1e-12, '.2f'), y)
+            if pe:
+                y = re.sub(r'(وحوالي )\d+(?:\.\d+)?( مرة الربح المحوّل لسنة)', _nf(pe, 1), y)
+            alt = re.search(r'النطاق يبقى ([\d.]+) /', y)
+            if alt and 'below_pct' in v:
+                a = float(alt.group(1))
+                y = re.sub(r'((?:و)?السعر )([\d.,]+)( يبقى تحت الطرف الأدنى بحوالي )\d+(?:\.\d+)?%', lambda m: _pf(m) + format((1 - p / a) * 100 + 1e-12, '.1f') + '%', y)
+            if 'below_pct' in v:
+                y = re.sub(r'((?:و)?السعر )([\d.,]+)( تحت الطرف الأدنى بحوالي )\d+(?:\.\d+)?%', lambda m: _pf(m) + format(v['below_pct'] + 1e-12, '.1f') + '%', y)
+            if 'above_pct' in v:
+                y = re.sub(r'((?:و)?السعر )([\d.,]+)( فوق الطرف الأعلى بحوالي )\d+(?:\.\d+)?%', lambda m: _pf(m) + format(v['above_pct'] + 1e-12, '.1f') + '%', y)
+                y = re.sub(r'(والسعر فوق النطاق بحوالي )\d+(?:\.\d+)?%', lambda m: m.group(1) + format(v['above_pct'] + 1e-12, '.1f') + '%', y)
+            if pe:
+                y = re.sub(r'(والسعر يعني حوالي )\d+(?:\.\d+)?( مرة الأرباح)', lambda m: m.group(1) + format(pe + 1e-12, '.1f') + m.group(2), y)
+                y = re.sub(r'(والسعر بيساوي )\d+(?:\.\d+)?( مرة الربح ده)', lambda m: m.group(1) + format(pe + 1e-12, '.1f') + m.group(2), y)
+            bv = re.search(r'(القيمة الدفترية للسهم )([0-9.]+)( جنيه والسعر [0-9.,]+ أقل منها \(مكرر قيمة دفترية حوالي )([0-9.]+)(\))', y)
+            if bv:   # the multiple printed beside a book value in the same sentence is derived from the price in it
+                try:
+                    y = y.replace(bv.group(0), bv.group(1) + bv.group(2) + bv.group(3) + format(p / float(bv.group(2)) + 1e-12, '.2f') + bv.group(5), 1)
+                except (ValueError, ZeroDivisionError):
+                    pass
+            y = CLAIM.sub(_claim, y)
+            if y != x: log['text_changed'].append([code, 'lines_ar'])
+            new.append(y)
+        d['lines_ar'] = new
+        if d.get('headline_ar'):
+            h = CLAIM.sub(_claim, d['headline_ar'])
+            if h != d['headline_ar']: log['text_changed'].append([code, 'headline_ar']); d['headline_ar'] = h
     if old != (d['price'], d['price_marker'], d['price_date']) or [x for x in log['text_changed'] if x[0] == code]:
         log['changed'].append(code)
     open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
