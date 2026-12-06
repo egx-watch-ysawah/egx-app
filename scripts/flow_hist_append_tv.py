@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 """flow_hist_append_tv.py: adds the stored TradingView sessions (store/CODE.json second segment, volume not final) to the flow history, for the codes the seed holds.
 Only dates after the seed's last row. Fails (exit 1, writes nothing) if the store's last Starta bar disagrees with the seed bar for the same date
-(prices within 0.05%, volume exact), or if an appended close moves more than 12% and does not look like a repricing.
-A move over 12% on more than 3x the 60-session median volume is recorded as a repricing and the build carries on; the same move on ordinary
-volume stays a hard stop, because that is what a bad or unadjusted bar looks like. Any move over 40% stops regardless of volume.
-Recorded repricings are printed as WARN lines and written to MOVES_OUT (default flow_moves.json) so the freshness gate can report them.
+(prices within 0.05%, volume exact), or if a run excludes more bars than the systemic limit.
+A per-code anomaly never stops the build: a close moving more than 12% on ordinary volume, or any close moving more than 40% on any volume, is kept out
+of the flow history and recorded; a move over 12% on more than 3x the 60-session median volume is a repricing, kept and recorded.
+An excluded bar is not a reason to publish nothing; a broken feed is, so more than min(3, 1% of the codes in the run) excluded bars stops the run and names the codes.
+Recorded bars are printed as WARN lines and written to MOVES_OUT (default flow_moves.json) so the freshness gate can report them.
 Writes {code: [rows]} like flow_hist_append.py.
 Usage: python3 scripts/flow_hist_append_tv.py SEED_DIR OUT.json [MOVES_OUT]   (SEED_DIR holds chunk_*.json)"""
 import json, os, statistics, sys
 MOVE_LIMIT, VOL_X, CEILING, MEDIAN_N = 0.12, 3.0, 0.40, 60
+SYSTEMIC_MAX, SYSTEMIC_PCT = 3, 0.01
 def main(seed_dir, out, moves_out='flow_moves.json'):
     base = {}
     for fn in sorted(os.listdir(seed_dir)):
         if fn.startswith('chunk_') and fn.endswith('.json'): base.update(json.load(open(os.path.join(seed_dir, fn))))
-    new, errors, moves, skipped = {}, [], [], {}
+    new, errors, moves, excluded, skipped = {}, [], [], [], {}
     for c, rows in sorted(base.items()):
         p = 'store/%s.json' % c
         if not os.path.exists(p): skipped[c] = 'no store file'; continue
@@ -30,24 +32,30 @@ def main(seed_dir, out, moves_out='flow_moves.json'):
         add = [b for b in f['bars'] if b[0] > last]
         prev = float(rows[-1]['close'])
         vols = [float(r['volume']) for r in rows if r.get('volume') is not None]
+        kept = []
         for b in add:
             ch = b[4] / prev - 1
             base_vol = statistics.median(vols[-MEDIAN_N:]) if vols else 0
             x = (b[5] / base_vol) if base_vol else 0
-            if abs(ch) > CEILING:
-                errors.append('%s %s move %+.1f%% over the 40%% ceiling' % (c, b[0], ch * 100))
-            elif abs(ch) > MOVE_LIMIT:
-                if x > VOL_X:
-                    moves.append({'code': c, 'date': b[0], 'move_pct': round(ch * 100, 2), 'close': b[4],
-                                  'volume': b[5], 'median_volume_60': base_vol, 'volume_x': round(x, 2)})
+            rec = {'code': c, 'date': b[0], 'move_pct': round(ch * 100, 2), 'close': b[4], 'volume': b[5],
+                   'median_volume_60': base_vol, 'volume_x': round(x, 2)}
+            if abs(ch) > MOVE_LIMIT:
+                if abs(ch) > CEILING:
+                    rec['reason'] = 'over the 40%% ceiling (%+.1f%%)' % (ch * 100); excluded.append(rec); continue
+                if x > VOL_X: rec['kind'] = 'repricing'; moves.append(rec)
                 else:
-                    errors.append('%s %s move %+.1f%% on %sx the 60-session median volume' % (c, b[0], ch * 100, round(x, 2) if base_vol else 'no'))
-            vols.append(float(b[5])); prev = b[4]
-        if add: new[c] = [{'date': b[0], 'open': b[1], 'high': b[2], 'low': b[3], 'close': b[4], 'adj_close': b[4], 'volume': b[5]} for b in add]
-    json.dump({'generated': os.environ.get('FLOW_MOVES_STAMP', ''), 'moves': moves}, open(moves_out, 'w'), ensure_ascii=False, indent=1)
-    for m in moves: print('WARN repricing recorded: %s %s %+.1f%% on %sx the 60-session median volume (%s of %s)' % (m['code'], m['date'], m['move_pct'], m['volume_x'], m['volume'], m['median_volume_60']))
-    if moves: print('MOVES', len(moves), 'recorded in %s' % moves_out)
+                    rec['reason'] = 'over 12%% on ordinary volume (%sx the 60-session median)' % (round(x, 2) if base_vol else 'no'); excluded.append(rec); continue
+            kept.append(b); vols.append(float(b[5])); prev = b[4]
+        if kept: new[c] = [{'date': b[0], 'open': b[1], 'high': b[2], 'low': b[3], 'close': b[4], 'adj_close': b[4], 'volume': b[5]} for b in kept]
+    n = len(base)
+    allowed = max(1, min(SYSTEMIC_MAX, int(round(SYSTEMIC_PCT * n))))
+    if len(excluded) > allowed:
+        codes = sorted(set(e['code'] for e in excluded))
+        errors.append('systemic: %d bars excluded across %d codes (%s) over the limit of %d for %d codes' % (len(excluded), len(codes), ', '.join(codes), allowed, n))
+    json.dump({'generated': os.environ.get('FLOW_MOVES_STAMP', ''), 'moves': moves, 'excluded': excluded}, open(moves_out, 'w'), ensure_ascii=False, indent=1)
+    for m in moves: print('WARN repricing kept: %s %s %+.1f%% on %sx the 60-session median volume (%s of %s)' % (m['code'], m['date'], m['move_pct'], m['volume_x'], m['volume'], m['median_volume_60']))
+    for e in excluded: print('WARN bar excluded: %s %s %+.1f%% (%s)' % (e['code'], e['date'], e['move_pct'], e['reason']))
     if errors: print('FAIL', len(errors), errors[:6]); sys.exit(1)
     json.dump(new, open(out, 'w'), separators=(',', ':'))
-    print(json.dumps({'appended_codes': len(new), 'recorded_moves': len(moves), 'skipped': skipped}, ensure_ascii=False))
+    print(json.dumps({'appended_codes': len(new), 'kept_repricings': len(moves), 'excluded_bars': len(excluded), 'excluded_limit': allowed, 'codes_in_run': n, 'skipped': skipped}, ensure_ascii=False))
 if __name__ == '__main__': main(*sys.argv[1:])
