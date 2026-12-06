@@ -67,7 +67,7 @@ export function V7Card({ k, fair }: { k: string; fair?: boolean }) {
       {d.unavailable && d.unavailable.length && !(fair && (d.scenarios || []).some((n: any) => n.text_ar)) ? <div className="v7-u"><b>بنود لسه مش موجودة (السبب جنب كل بند)</b>{d.unavailable.map((u: any, i: number) => <p key={i} className="eg-note">{u.item_ar}: {u.reason_ar}</p>)}</div> : null}
       {d.risks_ar && d.risks_ar.length ? (fair ? <div className="v7-u"><b>نقاط محتاجة انتباه</b>{d.risks_ar.map((r: string, i: number) => <p key={i} className="eg-note">{r}</p>)}</div> : d.risks_ar.map((r: string, i: number) => <p key={i} className="eg-note">{r}</p>)) : null}
     </div>;
-  if (fair) return <div className="v7-fair"><div className="v7-fh"><b>السعر العادل</b></div><PageFairHero d={d} /><details className="v7-fold"><summary>التفاصيل المكتوبة</summary>{v15Node || bodyNode}</details></div>;
+  if (fair) return <div className="v7-fair"><div className="v7-fh"><b>السعر التقريبي</b></div><PageFairHero d={d} /><details className="v7-fold"><summary>التفاصيل المكتوبة</summary>{v15Node || bodyNode}</details></div>;
   return <details className="eg-ex v7"><summary>الأرقام المراجَعة ({d.tag_ar})</summary>
     {bodyNode}</details>;
 }
