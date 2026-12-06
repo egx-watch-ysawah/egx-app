@@ -34,7 +34,7 @@ import { WIDE, WideFair, WideFin } from './wide';
 import { V7Card, isV7, useFairNew } from './v7';
 import { FAIR6 } from './ui2026/FairSix';
 import { FlowCombo } from './ui2026/FlowCombo';
-import { NEW, PVN, routeCode, usePage, usePageGate } from './page';
+import { NEW, PVN, READY, routeCode, usePage, usePageGate } from './page';
 import { TMO_MS, fetchT, miss, retryOnce } from './net';
 import { TopWarn } from './topwarn';
 import { StatusBanner, useCur, useCurMap, useNty, useStatus, useSV, unitPx } from './ui2026/StockStatus';
@@ -363,7 +363,8 @@ export function IdxStock() {
   const okp = usePageGate(kc);
   const UL = useUni();
   if (isRemoved(kc)) return <div className="eg-pad" style={{ paddingTop: 54 }} data-not-found="1"><h2 className="eg-h">الصفحة دي مش موجودة</h2><p className="eg-note">اللينك ده قديم أو الصفحة اتشالت.</p><Link className="eg-back" to="/home">← الرئيسية</Link></div>;
-  if (notListed(UL, kc)) return <div className="eg-pad" style={{ paddingTop: 54 }} data-not-found="1"><h2 className="eg-h">الصفحة دي مش موجودة</h2><p className="eg-note">اللينك ده قديم أو الصفحة اتشالت.</p><Link className="eg-back" to="/home">← الرئيسية</Link></div>;
+  // a code with a published page opens even when it is not in the market universe (IRON is under liquidation and has no store row)
+  if (notListed(UL, kc) && !READY().includes(kc)) return <div className="eg-pad" style={{ paddingTop: 54 }} data-not-found="1"><h2 className="eg-h">الصفحة دي مش موجودة</h2><p className="eg-note">اللينك ده قديم أو الصفحة اتشالت.</p><Link className="eg-back" to="/home">← الرئيسية</Link></div>;
   if (!okp || UL === undefined) return <p className="eg-note">بحمّل...</p>;
   return <IdxStockInner key={kc} />;
 }
