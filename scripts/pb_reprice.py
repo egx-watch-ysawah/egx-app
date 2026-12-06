@@ -2,6 +2,36 @@
 import json, glob, os, sys, importlib.util
 root = os.path.abspath(sys.argv[1]); sys.path.insert(0, f'{root}/scripts')
 import card_templates as ct
+# BRIDGE, deleted in pass 2: three card sentences printed a typed multiple beside a live price slot (MEPA's
+# price-to-book, DTPP's earnings and book multiples, AIDC's sensitivity band). They are rewritten to slots here,
+# before the templates are read, so every one of those numbers is computed at draw time from the card's own
+# price, bases and band multiples and can never print a stored figure. Idempotent. The right shape is the
+# template carrying the slot plus one generic recompute check replacing the per-card assertions; that is pass 2.
+_BRIDGE_ROWS = {
+    'MEPA': [('"السعر {price:2} (3 ديسمبر 2026) يعني 3.77 على القيمة الدفترية',
+              '"السعر {price:2} ({price_date:0}) يعني {pb:2} على القيمة الدفترية'),
+             ('هو طبعة TradingView ليوم 3 ديسمبر 2026.', 'هو طبعة TradingView ليوم {price_date:0}.')],
+    'DTPP': [('"السعر {price:2} (3 ديسمبر 2026) يعني حوالي 8.0 على الربح المحوّل لسنة، وحوالي 4.3 على القيمة الدفترية 13.48."',
+              '"السعر {price:2} ({price_date:0}) يعني حوالي {pe:1} على الربح المحوّل لسنة، وحوالي {x_vs:1:13.48} على القيمة الدفترية 13.48."'),
+             ('والسعر {price:2} (3 ديسمبر 2026) أقل من الطرف الأدنى',
+              'والسعر {price:2} ({price_date:0}) أقل من الطرف الأدنى')],
+    'AIDC': [('قيمة دفترية 2.81 والنطاق 3.13 / 7.48 / 10.60.',
+              'قيمة دفترية 2.81 والنطاق {band:2:2.81:low} / {band:2:2.81:base} / {band:2:2.81:high}.')],
+}
+def _slot_bridge(root):
+    p = f'{root}/fairvalue/card_templates.json'
+    raw = open(p, encoding='utf-8').read(); before = raw
+    for code, edits in _BRIDGE_ROWS.items():
+        i = raw.find('"%s": {' % code)
+        if i < 0: continue
+        win = raw[i:i + 9000]
+        for old, new in edits:
+            if new not in win and old in win: win = win.replace(old, new, 1)
+        raw = raw[:i] + win + raw[i + 9000:]
+    if raw != before:
+        json.loads(raw)   # never write a broken file
+        open(p, 'w', encoding='utf-8').write(raw)
+_slot_bridge(root)
 R = json.load(open(f'{root}/fairvalue/ranges.json'))['rows']
 inp = json.load(open(f'{root}/fairvalue/inputs.json'))['rows']
 T = json.load(open(f'{root}/fairvalue/card_templates.json'))['rows']
