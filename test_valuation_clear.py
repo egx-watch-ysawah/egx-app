@@ -2,8 +2,8 @@
 """test_valuation_clear.py: the valuation_clear gate (default-closed inverse of the flagged split).
 
 Covers QA's regression matrix:
-  1. flagged + valuation_clear (HBCO, INEG): valuation gates open, series gates untouched.
-  2. flagged-only (KWIN, SCFM): no valuation_clear; both gates closed.
+  1. flagged + valuation_clear (HBCO, INEG, and the nine released on 6 Dec 2026): valuation gates open, series gates untouched.
+  2. flagged-only (KWIN, NIPH): no valuation_clear; both gates closed.
   3. normal (ASCM): status normal, no valuation_clear.
   4. derivation: valuation_clear on the index matches card_status released exactly (sync in sync).
   5. client patches: the two valuation readers honor valuation_clear; the four series readers do not.
@@ -24,7 +24,7 @@ def check(name, ok):
     if not ok: fails.append(name)
 
 # 1. HBCO / INEG: flagged + valuation_clear, series side untouched
-for c in ('HBCO', 'INEG'):
+for c in ('HBCO', 'INEG', 'ARAB', 'DTPP', 'GRCA', 'GSSC', 'MAAL', 'NARE', 'OCPH', 'PHGC', 'SCFM'):
     r = idx[c]
     check('%s index status still flagged (chart/indicators gate closed)' % c, r.get('status') == 'flagged')
     check('%s valuation_clear true' % c, r.get('valuation_clear') is True)
@@ -34,7 +34,7 @@ for c in ('HBCO', 'INEG'):
     check('%s card_status released' % c, cs[c].get('card_release') == 'released')
 
 # 2. flagged-only codes: no valuation_clear
-for c in ('KWIN', 'SCFM', 'NARE', 'NIPH'):
+for c in ('KWIN', 'NIPH'):
     check('%s flagged without valuation_clear' % c,
           idx[c].get('status') == 'flagged' and 'valuation_clear' not in idx[c])
 
