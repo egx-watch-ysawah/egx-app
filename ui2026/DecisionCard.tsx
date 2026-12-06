@@ -64,7 +64,19 @@ const PBCSS = `
 .dc-det{margin:10px 0 0}.dc-det summary{min-height:44px;display:flex;align-items:center;font-size:13px;color:#b4bac4;cursor:pointer}
 .dc-det ul{margin:0;padding-inline-start:20px;font-size:12.5px;line-height:1.9;color:#b4bac4}
 `;
-const nameOf = (p: any) => (p && p.name_ar ? p.name_ar : <bdi dir="ltr">{p && p.code}</bdi>);
+const nameOf = (p: any) => (p && (p.name_ar || p.name) ? (p.name_ar || p.name) : <bdi dir="ltr">{p && p.code}</bdi>);
+const peerLabel = (m: 'pb' | 'pe') => (m === 'pe' ? 'P/E' : 'P/B');
+const peerName = (p: any) => (p && (p.name_ar || p.name) ? String(p.name_ar || p.name) : '');
+const peerVal = (p: any, m: 'pb' | 'pe') => (p && typeof (m === 'pe' ? p.pe : p.pb) === 'number' ? Number(m === 'pe' ? p.pe : p.pb) : null);
+const peerMetricOf = (peers: any): 'pb' | 'pe' => { const a = Array.isArray(peers) ? peers : []; const hb = a.some((p: any) => p && typeof p.pb === 'number'); const he = a.some((p: any) => p && typeof p.pe === 'number'); return !hb && he ? 'pe' : 'pb'; };
+const peerRows = (peers: any, m: 'pb' | 'pe') => (Array.isArray(peers) ? peers : []).filter((p: any) => peerName(p) !== '' && peerVal(p, m) != null);
+// one peer list for every card: the summary counts exactly the rows it prints, and the label is the metric the card studies
+function PeerList({ peers, metric }: { peers: any; metric: 'pb' | 'pe' }) {
+  const rows = peerRows(peers, metric);
+  if (!rows.length) return null;
+  return <details className="dc-det"><summary>الشركات المقارنة ({rows.length})</summary><ul>{rows.map((p: any, i: number) => <li key={i}>{nameOf(p)}: {peerLabel(metric)} <N v={peerVal(p, metric) as number} /> مرة{(() => { const dd = p.date ? dateAr(String(p.date)).split(' ').slice(1).join(' ') : ''; return dd ? ' (' + dd + ')' : ''; })()}{p.used_in_range === false ? '، مستبعدة من النطاق' : ''}{p.weak_comparable === true ? '، مقارنة ضعيفة' : ''}</li>)}</ul></details>;
+}
+
 const LEVEL: Record<string, string> = { industry: 'من نفس النشاط', sector: 'من قطاع أوسع مش نفس النشاط', industry_small: 'من نفس النشاط، وعددهم قليل', sector_small: 'من قطاع أوسع مش نفس النشاط، وعددهم قليل' };
 const NOR = (st: string, ms: string) => (st === 'non_egp' ? 'النطاق بالجنيه بس، والسهم ده بيتداول بالدولار.'
   : st === 'no_feed' ? 'السهم مش موجود في بيانات السوق اللي بنقارن بيها.'
@@ -146,7 +158,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
       {lines.filter((t: string) => !(rs && t === rs.line_ar)).map((t: string, i: number) => <li key={'l' + i}>{T((liveOn ? t.replace(/^السعر /, 'الإقفال ') : t) + (stl && t.indexOf('مرة') >= 0 && d.price != null && new RegExp('(^|[^0-9.])' + String(d.price).replace(/\./g, '\\.') + '(?![0-9])').test(t) ? ' (سعر ' + dateAr(price != null && Math.abs(price - d.price) < 0.005 ? stl : String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ') + ')' : ''))}</li>)}
       <li>{T(d.confidence_ar)}</li>
     </ol>}
-    {!holdNo && Array.isArray(d.peers) && d.peers.length > 0 && <details className="dc-det"><summary>الشركات المقارنة ({d.peers.length})</summary><ul>{d.peers.filter((p: any) => p && p.name && typeof p.pe === 'number').map((p: any, i: number) => <li key={i}>{p.name}: مكرر الربحية <N v={p.pe} /> مرة{(() => { const dd = p.date ? dateAr(String(p.date)).split(' ').slice(1).join(' ') : ''; return dd ? ' (' + dd + ')' : ''; })()}{p.used_in_range === false ? '، مستبعدة من النطاق' : ''}{p.weak_comparable === true ? '، مقارنة ضعيفة' : ''}</li>)}</ul></details>}
+    {!holdNo && <PeerList peers={d.peers} metric={peerMetricOf(d.peers)} />}
     {holdNo || (price != null && stl && !show) ? null : price != null && stl ? <p className="dc-ft">النطاق محسوب على أرقام {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}، والسعر اللي فوق من {dateAr(stl).split(' ').slice(1).join(' ')}.</p> : price != null ? <p className="dc-ft">أرقام الإقفال بتاريخ {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}.</p> : <p className="dc-ft">لسه مفيش سعر تداول للسهم ده، فمفيش علامة سعر على النطاق ولا نسبة.</p>}
     {foot}
   </section>;
@@ -260,7 +272,7 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
       {conv && <li>النطاق بيتحرك مع سعر صرف الدولار.</li>}
       {flags}
     </ol>
-    {peers.length > 0 && !(stale && stx.status === 'thin') && <details className="dc-det"><summary>الشركات المقارنة ({peers.length})</summary><ul>{peers.map((p: any, i: number) => <li key={i}>{nameOf(p)}: P/B <N v={+p.pb} /></li>)}</ul></details>}
+    {!(stale && stx.status === 'thin') && <PeerList peers={peers} metric="pb" />}
     <p className="dc-ft">{pdate}</p>
     {foot}
   </section>;
