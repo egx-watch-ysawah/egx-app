@@ -132,5 +132,5 @@ function LegacyRangeLine({ code }: { code: string; now?: number; nowDate?: strin
 // that page only. The ledger entry keeps its date, its status and its 20-session scoring: deleting it would
 // erase what was published and leave an unscored obligation. This is not a class rule: the gate for peer sets
 // under five is still an open question.
-const HELD_LINE = ['SEIG'];
+const HELD_LINE = ['SEIG', 'SWDY', 'FWRY', 'EFIH', 'ORWE', 'GBCO', 'ENGC', 'ASCM', 'PRDC', 'MCQE', 'JUFO', 'TANM', 'ETEL', 'ELEC'];
 export function RangeLine(props:any){return HELD_LINE.indexOf(String((props&&props.code)||'').toUpperCase())>=0||guarded(props.code)||isRemoved(props.code)?null:<LegacyRangeLine {...props}/>;}
