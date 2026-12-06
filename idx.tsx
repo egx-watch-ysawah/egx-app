@@ -344,8 +344,9 @@ function AutoFair({ f, close, code }: { f: any; close: number; code?: string }) 
   const pos = close < lo ? 'تحت أقل رقم في' : close > hi ? 'فوق أعلى رقم في' : 'جوه';
   const fmx = (x: number) => (x >= 1 ? x.toFixed(2) : x.toFixed(3));
   return <div className="gd-fv"><h4>مدى تقديري بمضاعفات عامة · {AUTO_LABEL}</h4>
-    <p className="gd-sum">السعر الحالي {pos} المدى التقديري (الحذر {fmx(lo)}، المتفائل {fmx(hi)}).<small>{AUTO_DISCLAIMER} · مضاعفات افتراضية عامة مش مبنية على دراسة السهم · {periodAr(f.period, code)}</small></p>
+    <p className="gd-sum">السعر الحالي {pos} المدى التقديري (الحذر {fmx(lo)}، المتفائل {fmx(hi)}).<small>مضاعفات افتراضية عامة مش مبنية على دراسة السهم · {periodAr(f.period, code)}</small></p>
     <div className="gd-rng"><div><small>حذر</small><b dir="ltr">{fmx(lo)}</b></div><div><small>أساسي</small><b dir="ltr">{fmx(mid)}</b></div><div><small>متفائل</small><b dir="ltr">{fmx(hi)}</b></div></div>
+    <div style={{ marginTop: 6 }}><small style={{ color: '#a5aab2', fontSize: '11.5px', lineHeight: 1.6 }}>{AUTO_DISCLAIMER}</small></div>
     <details className="gd-det"><summary>التفاصيل</summary><p className="gd-foot">{FV_METHOD(fv.basis, fv.multiples)}</p><p className="gd-foot">{TPL_NOTE[f.template as Tpl]}</p></details></div>;
 }
 
@@ -424,8 +425,8 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const f = (fund && fund.stocks && fund.stocks[code]) || (fundR && fundR.stocks && fundR.stocks[code]);
   const hasFairRange = !!((pbCard && pbCard.range && typeof pbCard.range.low === 'number' && typeof pbCard.range.high === 'number') || (study && study.fair_value && Array.isArray(study.fair_value.range) && study.fair_value.range.length === 3) || (f && f.fair_value && Array.isArray(f.fair_value.low_base_high) && f.fair_value.low_base_high.length === 3)); // every source the page can render a range from: the pb card, StudyFair, then AutoFair
   const fairLine = hasFairRange
-    ? (s.nohist ? (/^P\/B/i.test(String((pbCard && pbCard.basis) || '')) ? 'الدراسة المالية (المالي وتجميع ومقارنة والخلاصة) مبنية على القوائم، ومفيش فيها سعر عادل مبني على تاريخ أسعار لأن مفيش تاريخ أسعار. النطاق اللي في تبويب المالي محسوب من القيمة الدفترية ومكررات شركات شبهه، مش من تاريخ السهم.' : 'الدراسة المالية (المالي وتجميع ومقارنة والخلاصة) مبنية على القوائم، ومفيش فيها سعر عادل مبني على تاريخ أسعار لأن مفيش تاريخ أسعار. النطاق اللي في تبويب المالي محسوب من القوائم ومكررات شركات شبهه، مش من تاريخ السهم.') : 'الدراسة المالية (المالي وتجميع ومقارنة والخلاصة) مبنية على القوائم، والسعر العادل فيها محسوب من القوائم ومكررات شركات شبهه.')
-    : 'الدراسة المالية (المالي وتجميع ومقارنة والخلاصة) مبنية على القوائم، ومفيش فيها سعر عادل ولا نطاق لأن مفيش بيانات كافية.';
+    ? (s.nohist ? (/^P\/B/i.test(String((pbCard && pbCard.basis) || '')) ? 'الدراسة المالية (المالي وتجميع ومقارنة والخلاصة) مبنية على القوائم، ومفيش فيها سعر تقريبي مبني على تاريخ أسعار لأن مفيش تاريخ أسعار. النطاق اللي في تبويب المالي محسوب من القيمة الدفترية ومكررات شركات شبهه، مش من تاريخ السهم.' : 'الدراسة المالية (المالي وتجميع ومقارنة والخلاصة) مبنية على القوائم، ومفيش فيها سعر تقريبي مبني على تاريخ أسعار لأن مفيش تاريخ أسعار. النطاق اللي في تبويب المالي محسوب من القوائم ومكررات شركات شبهه، مش من تاريخ السهم.') : 'الدراسة المالية (المالي وتجميع ومقارنة والخلاصة) مبنية على القوائم، والسعر التقريبي فيها محسوب من القوائم ومكررات شركات شبهه.')
+    : 'الدراسة المالية (المالي وتجميع ومقارنة والخلاصة) مبنية على القوائم، ومفيش فيها سعر تقريبي ولا نطاق لأن مفيش بيانات كافية.';
   const chartNode = code === 'VLMRA' ? null : <Det title="الشارت" open>
         <div className="eg-rowlab">مدة الشمعة</div><div className="eg-chips">{(['D', 'W', 'M'] as TF[]).map(x => <button type="button" key={x} className={'eg-chip' + (tf === x ? ' on' : '')} onClick={() => { setTf(x); setN(RANGES[x][1][1]); }}>{TF_AR[x]}</button>)}</div>
         <div className="eg-rowlab">الفترة المعروضة</div><div className="eg-chips">{RANGES[tf].filter(([, b]) => b <= trows.length).concat([['المتاح كله', trows.length]] as [string, number][]).map(([a, b]) => <button type="button" key={a} className={'eg-chip eg-sm' + (n === b ? ' on' : '')} onClick={() => setN(b)}>{a}</button>)}</div>
