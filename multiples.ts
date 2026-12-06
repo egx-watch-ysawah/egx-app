@@ -135,14 +135,15 @@ function holdHeadline(d: any, m: Mult | null, nP: number, mk: string | null, nPc
 // Slots {price:D}, {pe:D}, {pb:D}, {above_pct:D}, {below_pct:D}, optional "c" for thousands commas. price is always printed with at least 2 decimals, from the store close.
 // "Edge" is defined once here (EDGE_PCT, review proposal): the live price is within EDGE_PCT percent of the range limit it sits just outside. The engineer's own text for edge was gap < range width; that is NOT used (HRHO would read "at the floor" 27% below it).
 export const EDGE_PCT = 5;
-const SLOT = /\{(\w+):(\d)(c?)(?::([\w.]+))?\}/g;
+const SLOT = /\{(\w+):(\d)(c?)(?::([\w.]+))?(?::([\w.]+))?\}/g;
 const IFB = /\{\{if:([^}]*)\}\}([\s\S]*?)\{\{\/if\}\}/g;
 let _tpl: Promise<any> | null = null;
 export function loadTemplates(): Promise<any> {
   if (!_tpl) _tpl = (async () => { try { const r = await fetch('fairvalue/card_templates.json', { cache: 'no-store' }); if (!r.ok) return null; const j = await r.json(); return j && (j.schema === 1 || j.schema === 2) && j.rows ? j : null; } catch { return null; } })();
   return _tpl;
 }
-// Schema 2 grammar: {price|pe|pb|above_pct|below_pct:D[c]}, {x_vs:D:REF} = close/REF, {pct_vs:D:REF} = |close/REF - 1| x 100, {mcap:D:SHARES_M} = close x shares in millions.
+// Schema 2 grammar: {price|pe|pb|above_pct|below_pct:D[c]}, {x_vs:D:REF} = close/REF, {pct_vs:D:REF} = |close/REF - 1| x 100, {mcap:D:SHARES_M} = close x shares in millions,
+// {band:D:BASE:LEG} = BASE (a number written in the sentence, or a REF) x the card's multiples[LEG] - a band drawn on an alternative book value.
 // REF = low|base|high (card range), eps|bvps (bases) or a number. Conditions {{if:C1,C2}}text{{/if}}: marker=above|below|inside, gt:REF, lt:REF, edge=high|low (abs(close/limit - 1) x 100 <= edge_pct), mid=high|low (edge_pct < gap < card width_pct), far=high|low (gap >= width_pct), noedge=high|low (not past the limit by more than edge_pct), near:NUM (abs(close/NUM - 1) x 100 <= near_pct), near=high|low|base (abs(close/ref - 1) x 100 <= near_pct and that ref is the nearest of low, base, high). Unknown tokens fail closed (bad_template).
 export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: number = 10, uncovered: boolean = false, edgePct: number = EDGE_PCT): { card: any; status: 'ok' | 'none' | 'hold_no_headline' | 'bad_template'; hold?: boolean; hidden?: number } {
   if(guarded(d?.code)&&d.code!=='UTOP')return {card:safeLegacy(d),status:'ok'};
@@ -157,7 +158,7 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
     if (typeof x !== 'number' || !fin(x) || !(x > 0)) throw new Error('ref ' + r); return x;
   };
   const num = (x: number | null | undefined, k: string, dec: number, c: string) => { if (x === null || x === undefined || !fin(x)) throw new Error('slot ' + k); return x.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: !!c }); };
-  const slot = (k: string, dec: string, c: string, r?: string): string => {
+  const slot = (k: string, dec: string, c: string, r?: string, leg?: string): string => {
     if (k === 'price') {
       // price slots: 2 decimals for 1 or more; below 1 the real tick decimals (2 to 4), same as card_templates.price_decimals
       const real = (() => { const t = String(+nP.toFixed(4)); return t.includes('.') ? t.split('.')[1].length : 0; })();
@@ -168,6 +169,7 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
     if (k === 'x_vs') return num(nP / ref(r || ''), k, +dec, c);
     if (k === 'pct_vs') return num(100 * Math.abs(nP / ref(r || '') - 1), k, +dec, c);
     if (k === 'mcap') return num(nP * ref(r || ''), k, +dec, c);
+    if (k === 'band') { const mp = (d && d.multiples) || {}; const m_ = mp[leg || '']; if (!fin(m_)) throw new Error('slot ' + k); return num(ref(r || '') * m_, k, +dec, c); }
     if (k in v) return num(v[k], k, +dec, c);
     throw new Error('slot ' + k);
   };
@@ -216,7 +218,7 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
   const one = (s: string): string => {
     let x = s.replace(IFB, (_m, c, body) => { const ok = cond(c); if (!ok) hidden++; return ok ? body : ''; });
     if (mismatch) { const parts = x.split(/(?<=\.)\s+/); const keep = parts.filter(p => !dirRe.test(p)); hidden += parts.length - keep.length; x = keep.join(' '); }
-    x = x.replace(SLOT, (_m, k, dec, c, r) => slot(k, dec, c, r)).replace(/\s{2,}/g, ' ').trim();
+    x = x.replace(SLOT, (_m, k, dec, c, r, leg) => slot(k, dec, c, r, leg)).replace(/\s{2,}/g, ' ').trim();
     // a clause that starts with the conjunction "و" and became the first sentence of its line: the "و" goes
     if (/^\s*\{\{if:/.test(s) && /^و[\u0621-\u064A]/.test(x)) x = x.slice(1);
     return x;
