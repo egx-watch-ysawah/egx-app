@@ -66,7 +66,7 @@ const PBCSS = `
 `;
 const nameOf = (p: any) => (p && (p.name_ar || p.name) ? (p.name_ar || p.name) : <bdi dir="ltr">{p && p.code}</bdi>);
 const peerLabel = (m: 'pb' | 'pe') => (m === 'pe' ? 'P/E' : 'P/B');
-const peerCode = (p: any) => { const c = p && p.code ? String(p.code) : ''; if (c) return c.toUpperCase(); const m = String((p && (p.name_ar || p.name)) || '').match(/\(([A-Z]{3,6})\)/); return m ? m[1] : ''; };
+const peerCode = (p: any) => { const c = p && p.code ? String(p.code) : ''; if (c) return c.toUpperCase(); const nm = String((p && (p.name_ar || p.name)) || '').trim(); if (/^[A-Z0-9]{3,6}$/.test(nm)) return nm; const m = nm.match(/\(([A-Z]{3,6})\)/); return m ? m[1] : ''; };
 const peerVal = (p: any, m: 'pb' | 'pe') => (p && typeof (m === 'pe' ? p.pe : p.pb) === 'number' ? Number(m === 'pe' ? p.pe : p.pb) : null);
 const peerMetricOf = (peers: any): 'pb' | 'pe' => { const a = Array.isArray(peers) ? peers : []; const hb = a.some((p: any) => p && typeof p.pb === 'number'); const he = a.some((p: any) => p && typeof p.pe === 'number'); return !hb && he ? 'pe' : 'pb'; };
 const loadNames = () => ld['company_names'] || (ld['company_names'] = fetch('company_names.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }));
