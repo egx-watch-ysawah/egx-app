@@ -6,27 +6,26 @@
   "as_of": "2026-12-03",
   "price": 13.85,
   "price_date": "2026-12-03",
-  "basis": "P/B (bank). BVPS 15.82 EGP = parent equity 28,470.5m EGP (consolidated 9M stmt) / 1,800m shares (count NOT read in statement; 1.8bn inferred: capital 13.6bn issued + 4.4bn paid under increase account at inferred par 10, matches feed). Peers: canonical QA bank P/B table, 7 banks ex EXPA (HDBK/NBKE not in the table), interpolated quartiles.",
-  "review_status": "PASS (market reviewer 03:17)",
+  "basis": "P/B (bank). BVPS 15.82 EGP = parent equity 28,470.5m EGP (consolidated 9M stmt) / 1,800m shares (count NOT read in statement; 1.8bn inferred: capital 13.6bn issued + 4.4bn paid under increase account at inferred par 10, matches feed). Peers: canonical QA bank P/B table, six banks ex EXPA at 3 December closes (CANA 1.34, COMI 1.66, CIEB 1.24, ADIB 1.51, SAUD 0.93, FAIT 0.65), interpolated quartiles q1 1.0075 / median 1.2900 / q3 1.4675.",
   "range": {
-    "low": 16.53,
-    "base": 20.88,
-    "high": 24.84
+    "low": 15.94,
+    "base": 20.41,
+    "high": 23.22
   },
   "width_definition": "high/low - 1",
-  "width_pct": 50.3,
+  "width_pct": 45.7,
   "price_marker": "below",
   "above_range_flag": false,
   "above_range_pct": null,
-  "below_range_pct": -16.2,
-  "headline_ar": "السهم عند 13.85 تحت أقل نطاق محسوب (16.53) بحوالي 16.2%.",
-  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.05 لـ 1.57 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي لـ 7 بنوك من جدول المقارنة المستخدم، والأساس هو الوسيط 1.32) على القيمة الدفترية للسهم 15.82 جنيه.",
+  "below_range_pct": -13.1,
+  "headline_ar": "السهم عند 13.85 تحت أقل نطاق محسوب (15.94) بحوالي 13.1%.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.0075 لـ 1.4675 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي لـ 6 بنوك من جدول المقارنة المستخدم، والأساس هو الوسيط 1.2900) على القيمة الدفترية للسهم 15.82 جنيه.",
   "lines_ar": [
     "أرباح 9 شهور 2026 (نصيب مساهمي البنك): 4,827.8 مليون جنيه، بنمو حوالي 12% عن 4,313.4 مليون إجمالي نفس الفترة من 2025 (قوائم مجمعة حتى 30 سبتمبر 2026). الربع التالت لوحده 934.5 مليون، أقل بحوالي 44% من 1,666.1 مليون في الربع التالت من 2025.",
     "القيمة الدفترية للسهم 15.82 جنيه على عدد 1.8 مليار سهم (العدد مش مقروء من القوائم؛ مستنتج من رأس المال المصدر 13.6 مليار زائد 4.4 مليار مدفوعة تحت حساب زيادة رأس المال بقيمة اسمية مستنتجة 10 جنيه، وهو نفس عدد مورد البيانات)، والسعر عليها حوالي 0.88 مرة.",
-    "لو احتسبنا الأسهم المصدرة فقط (1.36 مليار)، القيمة الدفترية تبقى 20.93 والنطاق 21.87 لـ 32.86. المعروض هو أساس الـ 1.8 مليار لأن السوق بيسعّر عليه، والزيادة مدفوعة ولسه مش مصدرة.",
+    "لو احتسبنا الأسهم المصدرة فقط (1.36 مليار)، القيمة الدفترية تبقى 20.93 والنطاق 21.09 لـ 30.71. المعروض هو أساس الـ 1.8 مليار لأن السوق بيسعّر عليه، والزيادة مدفوعة ولسه مش مصدرة.",
     "الربح السنوي التقريبي (9 شهور في 4 على 3) حوالي 6.44 مليار، يعني ربح سهم سنوي تقريبي 3.58 على 1.8 مليار سهم. الأرباح الموزعة المدفوعة في الفترة 884.3 مليون.",
-    "المقارنة بـ 7 بنوك من جدول المقارنة المستخدم (من غير البنك نفسه): فيصل الإسلامي 0.66، السعودي للاستثمار 0.91، كريدي أجريكول 1.18، قناة السويس 1.32، أبوظبي الإسلامي 1.49، التجاري الدولي 1.65، التعمير والإسكان 2.13. أرقام فيصل والتعمير والإسكان معلّمة غير مؤكدة في الجدول."
+    "المقارنة بـ 6 بنوك من جدول المقارنة المستخدم (من غير البنك نفسه): فيصل الإسلامي 0.65، السعودي للاستثمار 0.93، كريدي أجريكول 1.24، قناة السويس 1.34، أبوظبي الإسلامي 1.51، التجاري الدولي 1.66. أرقام فيصل معلّمة غير مؤكدة في الجدول، والتعمير والإسكان مستبعد لأن مكرره متعارض بين المصادر في الجدول نفسه."
   ],
   "confidence_ar": "ثقة ضعيفة: القوائم مقروءة من الإفصاح الرسمي، لكن عدد الأسهم مستنتج مش مقروء، وفيه زيادة رأس مال مدفوعة لسه مش مصدرة.",
   "confidence_level": "weak",
@@ -39,10 +38,10 @@
     "basis": "9M26 parent 4,827.755m (stmt); annualised plainly x4/3 ~6,437.0m"
   },
   "multiples": {
-    "low": 1.045,
-    "base": 1.32,
-    "high": 1.57,
-    "labels": "P/B x (canonical bank table, interpolated quartiles)"
+    "low": 1.0075,
+    "base": 1.29,
+    "high": 1.4675,
+    "labels": "P/B x (canonical bank table, interpolated quartiles): q1 1.0075 / median 1.2900 / q3 1.4675 on six banks"
   },
   "peers": [
     {
@@ -96,12 +95,12 @@
     }
   ],
   "peer_stats": {
-    "n": 7,
-    "q1": 1.045,
-    "median": 1.32,
-    "q3": 1.57,
+    "n": 6,
+    "q1": 1.0075,
+    "median": 1.29,
+    "q3": 1.4675,
     "interpolation": "linear at position p*(n-1)",
-    "note": "canonical bank P/B table (feed basis); EXPA/FAIT share counts unconfirmed/inferred; HDBK aggregated unconfirmed; NBKE not in table"
+    "note": "canonical bank P/B table, six banks ex EXPA (CANA, COMI, CIEB, ADIB, SAUD, FAIT). HDBK left out: the canonical table marks it not admitted and its multiple conflicts between sources; NBKE not in the table. EXPA/FAIT share counts unconfirmed/inferred."
   },
   "open_caveats": [
     "عدد الأسهم غير مقروء من القوائم؛ العدد المستخدم 1.8 مليار مستنتج ومطابق لمورد البيانات",
