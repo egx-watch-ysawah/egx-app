@@ -35,3 +35,18 @@ if session != expected:
     print('FAIL: flow_signal session %s != expected trading day %s' % (session, expected))
     sys.exit(1)
 print('freshness ok: session %s' % session)
+
+mv_path = sys.argv[3] if len(sys.argv) > 3 else 'flow_moves.json'
+try:
+    mv = json.load(open(mv_path))
+except (FileNotFoundError, ValueError):
+    mv = None
+if mv:
+    kept = mv.get('moves') or []
+    dropped = mv.get('excluded') or []
+    if kept or dropped:
+        print('WARN: %d repricing bar(s) kept and %d anomalous bar(s) excluded from the flow history in %s:' % (len(kept), len(dropped), mv_path))
+        for m in kept[:20]:
+            print('WARN: kept %s %s %+.2f%% on %sx the 60-session median volume' % (m.get('code'), m.get('date'), m.get('move_pct') or 0, m.get('volume_x')))
+        for e in dropped[:20]:
+            print('WARN: excluded %s %s %+.2f%% (%s)' % (e.get('code'), e.get('date'), e.get('move_pct') or 0, e.get('reason')))
