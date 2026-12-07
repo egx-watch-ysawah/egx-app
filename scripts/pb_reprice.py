@@ -104,6 +104,13 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
         # and the body the old one, on the same card. Every number below is recomputed from this card's own price field, its own
         # bases and its own band; the wording is untouched. Same shape rule that fixed AIDC, applied to the sentence, not the file.
         pb, pe = v.get('pb'), v.get('pe')
+        shm = None
+        for _l in (d.get('lines_ar') or []):   # the share count the card itself prints, so the market cap beside it agrees with it
+            _m = re.search(r'عدد الأسهم ([\d.,]+) مليون', _l)
+            if _m:
+                try: shm = float(_m.group(1).replace(',', ''))
+                except ValueError: shm = None
+                if shm: break
         def _dec(o):
             return len(o.split('.')[1]) if '.' in o else 0
         def _pf(m):   # keep the precision the sentence already prints
@@ -147,6 +154,8 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
                     y = y.replace(bvb.group(0), bvb.group(1) + format(p / float(bvb.group(4)) + 1e-12, '.%df' % _dec(bvb.group(2))) + bvb.group(3) + bvb.group(4) + bvb.group(5), 1)
                 except (ValueError, ZeroDivisionError):
                     pass
+            if shm:   # market cap in the same sentence is this card's price times that share count
+                y = re.sub(r'(القيمة السوقية )(حوالي )?(\d+(?:\.\d+)?)( مليار)', lambda m: m.group(1) + (m.group(2) or '') + format(p * shm / 1000.0 + 1e-12, '.%df' % _dec(m.group(3))) + m.group(4), y)
             y = CLAIM.sub(_claim, y)
             if y != x: log['text_changed'].append([code, 'lines_ar'])
             new.append(y)
