@@ -588,10 +588,52 @@ def assemble(root):
     return idx.replace(' "rows": null,', body, 1)
 
 
+def verify(root):
+    """Refuse a split directory that no longer reproduces the monolith.
+
+    A split of fairvalue/card_templates.json can be made at any time (build.mjs's comment invites it),
+    and once it exists the assemble path reads it instead of the monolith. A split made before a fix
+    silently reverts that fix, and nothing fails: the checker goes green on the reverted file because
+    the rows are the pre-fix state. So: assemble from the rows and compare to the monolith byte for
+    byte, and name the rows that differ rather than the whole file.
+
+    Returns (state, codes): state True when it reproduces, False when it does not, None when there is
+    no split directory or no monolith to compare against (nothing to verify)."""
+    d = os.path.join(root, 'fairvalue', 'card_templates')
+    if not os.path.isdir(os.path.join(d, 'rows')):
+        return None, []
+    mono_path = os.path.join(root, 'fairvalue', 'card_templates.json')
+    if not os.path.exists(mono_path):
+        return None, []
+    with open(mono_path, encoding='utf-8') as f:
+        mono = f.read()
+    got = assemble(root)
+    if got == mono:
+        return True, []
+    try:
+        a = (json.loads(got) or {}).get('rows') or {}
+        b = (json.loads(mono) or {}).get('rows') or {}
+    except ValueError:
+        return False, ['<the assembled text is not valid JSON>']
+    return False, [c for c in sorted(set(a) | set(b)) if a.get(c) != b.get(c)]
+
+
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument('--root', default=ROOT); ap.add_argument('--out')
+    ap.add_argument('--verify', action='store_true', help='assemble from the split rows and fail unless they reproduce the monolith byte for byte')
     a = ap.parse_args(); root = os.path.abspath(a.root)
+    if a.verify:
+        state, codes = verify(root)
+        if state is None:
+            print('verify: no split directory (fairvalue/card_templates/rows/) or no monolith to compare against; nothing to verify')
+            raise SystemExit(0)
+        if state:
+            print('verify: the split rows reproduce fairvalue/card_templates.json byte for byte')
+            raise SystemExit(0)
+        print('verify: FAILED - the split rows do not reproduce the monolith. Differing rows (%d): %s' % (len(codes), ' '.join(codes[:40])))
+        print('verify: assembling from this split would revert every change made to the monolith since the split was taken.')
+        raise SystemExit(1)
     out = build(root); json.dump(out, open(a.out or f'{root}/fairvalue/card_templates.json', 'w'), ensure_ascii=False, indent=1)
     r = out['rows']; sl = {}
     for x in r.values():
