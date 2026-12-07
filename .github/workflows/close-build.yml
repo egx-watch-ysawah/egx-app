@@ -54,6 +54,7 @@ jobs:
           S="${{ steps.gate.outputs.session }}"
           python3 scripts/store_extend_session.py "$S" --fetch /tmp/tv_fetch.json
           python3 scripts/final_close_rule.py .
+          python3 scripts/store_name_fill.py .   # a store row named with its own ticker takes the Arabic name from company_names.json, so the opportunity scan is not short a name
           node scripts/store_index.mjs
       - name: 3. Flow signal and flow combo (TradingView rows added to a work copy of the history, never saved to the cache)
         if: steps.gate.outputs.run == 'true'
