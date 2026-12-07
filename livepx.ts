@@ -11,7 +11,7 @@ export const isLiveCode = (k: string) => LIVE_PRICE_ALL || LIVE_PRICE_CODES.incl
 export const STALE_MIN = 20; // a direct feed stamp older than this is stale
 export const FILE_STALE_MIN = 30; // file-based live sources (live_prices.json, signals files): the writer's stamp is the feed stamp, already up to 15 min old
 export const HOLD_OLD_CLOSE: string[] = []; // same list as live_common.py (empty since 3 Dec 2026)
-export type LivePx = { price: number; chg: number; chg_abs: number; prev: number; volume: number; has_ref?: boolean; last_trade?: boolean; ref_src?: string; ref_date?: string }; // has_ref === false: the writer has no official close for this code, so price only (no change, no arrow)
+export type LivePx = { price: number; chg?: number; chg_abs?: number; prev: number; volume: number; has_ref?: boolean; last_trade?: boolean; may_be_prev_session?: boolean; ref_src?: string; ref_date?: string }; // may_be_prev_session: price and volume both equal the previous session's bar, so the price is kept and no change is printed // has_ref === false: the writer has no official close for this code, so price only (no change, no arrow)
 export type LiveFile = { fetched_at_utc: string; source?: string; prices: Record<string, LivePx>; held_back?: Record<string, string> } | null;
 import { getIndex } from './sharedidx';
 import { loadStoreIndex, refFromStoreIndex } from './storeindex';
@@ -69,7 +69,7 @@ export function liveRow(f: LiveFile, k: string, lastClose?: number): { r: LivePx
   if (!f || !inSessionNow() || HOLD_OLD_CLOSE.includes(k)) return null; if (f.held_back && f.held_back[k]) return null; const r = f.prices[k];
   if (!r || !(r.price > 0)) return null;
   if (typeof (r as any).date === 'string' && (r as any).date < new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })) return null; // a row dated before today is a past close, never a live price
-  if (r.has_ref !== false && (!(r.prev > 0) || !Number.isFinite(r.chg) || !Number.isFinite(r.chg_abs))) return null;
+  if (r.has_ref !== false && !r.may_be_prev_session && (!(r.prev > 0) || !Number.isFinite(r.chg) || !Number.isFinite(r.chg_abs))) return null;   // a flagged row has no change on purpose: it still carries its price
   const tb = r.ref_src === 'tv' ? tvRef(k, null) : null; // prev is the TradingView close: compare it with that close, not the shipped Starta one
   if (r.has_ref !== false && lastClose && lastClose > 0 && !(tb && Math.abs(r.prev / tb.close - 1) <= 0.005) && Math.abs(r.prev / lastClose - 1) > 0.005) return null;
   return { r, stale: ageMin(f.fetched_at_utc) > FILE_STALE_MIN };
