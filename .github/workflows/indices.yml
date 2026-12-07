@@ -61,9 +61,7 @@ jobs:
               json.dump(out,open(OUT,'w'),ensure_ascii=False,indent=1);print('updated')
           else: print('unchanged')
           PY
-      - name: Commit if changed
-        run: |
-          git config user.name "egx-bot"
-          git config user.email "egx-bot@users.noreply.github.com"
-          git add indices.json
-          git diff --cached --quiet || (git commit -m "index update" && git pull --rebase --autostash -q && git push)
+        # No commit step on purpose: the live-prices loop owns indices.json and rewrites it every round in session
+      # (about 10 minutes), while this workflow's best-effort cron lands roughly once an hour. Two writers rebasing
+      # the same file cost a whole round at 11:56 on 7 December 2026. The fetch below keeps its loud failure, so a
+      # broken index still shows up here as a red run and nothing is written.
