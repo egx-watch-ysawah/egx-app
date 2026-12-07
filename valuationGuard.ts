@@ -11,7 +11,7 @@ export const NOROW_REASON:Record<string,string>={"ARAB": "مفيش قوائم 9 
 export const noRowSentence=(c:string)=>STATUS_LABELS[c]?STATUS_LABELS[c]:NOROW_REASON[c]?'مفيش تقييم معروض للسهم ده: '+NOROW_REASON[c]:'مفيش تقييم معروض للسهم ده دلوقتي.';
 export const unShort=(c:string):{short:string;full:string}|null=>guarded(c)&&STATUS_LABELS[c]&&STATUS_SHORT[c]?{short:STATUS_SHORT[c],full:STATUS_LABELS[c]}:null;
 export const unReason=(c:string,raw:string)=>guarded(c)&&STATUS_LABELS[c]?(STATUS_SHORT[c]||STATUS_LABELS[c]):raw;
-export const scopeReason='عرض التقييم مقتصر على يوتوبيا في التجربة الحالية، مش حكم على الشركة.';
+export const scopeReason='تقييم السهم ده لسه تحت المراجعة، ومش بنعرضه لحد ما يتأكد.';
 export function safeLegacy(d:any){return {code:d?.code,name_ar:resolveName(d?.code),price:null,price_date:'',headline_ar:scopeReason,lines_ar:[],method_ar:'',confidence_ar:'',hold_valuation:true,range:null};}
 const n=(v:any)=>typeof v==='number'&&Number.isFinite(v)&&v>0;const str=(v:any)=>typeof v==='string'?v:'';
 export const nameOf=(c:string,h?:string)=>resolveName(c,h);
