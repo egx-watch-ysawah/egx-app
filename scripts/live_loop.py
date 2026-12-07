@@ -36,16 +36,24 @@ def commit():
     sh(['git', 'add'] + [f for f in FILES if os.path.exists(f)])
     if sh('git diff --cached --quiet').returncode == 0:
         return
+    # Exactly what this round wrote, kept byte for byte: a rebase onto origin can conflict on a file a second writer also commits
+    # (indices.json did on 7 December), and a conflict there used to cost the round its own file and the loop 20 minutes.
+    mine = {f: open(f, 'rb').read() for f in subprocess.run(['git', 'diff', '--cached', '--name-only'], capture_output=True, text=True).stdout.split()}
     sh('git commit -q -m "live update"')
     for _ in range(3):
-        if sh('git pull --rebase --autostash -q && git push -q').returncode == 0:
+        if sh('git push -q').returncode == 0:
             return
-        sh('git rebase --abort >/dev/null 2>&1')      # a failed pull can leave the checkout in the middle of a rebase, which would kill every later round
+        # Rejected: take origin's history, then put this round's own bytes back on top of it. A plain push from there is a
+        # fast-forward, so this path can never rewrite main, and there is no rebase to conflict and no reset that drops the round.
+        sh('git fetch -q origin')
+        sh('git reset --hard -q origin/main')
+        for f, b in mine.items():
+            open(f, 'wb').write(b)
+        sh(['git', 'add'] + list(mine))
+        if sh('git diff --cached --quiet').returncode != 0:
+            sh('git commit -q -m "live update"')
         time.sleep(float(os.environ.get('LOOP_GIT_SLEEP', '5')))
-    # Three failures: drop the local commit and take origin as it is. The writers read their old state from the checkout files (live_prices.json, egx30_level.json,
-    # signals_prelim.json, signals_votes_intraday.json), so after the reset they start from the last PUSHED copy and the next round rebuilds the files.
-    sh('git rebase --abort >/dev/null 2>&1; git fetch origin -q && git reset --hard origin/main')
-    print('push failed 3 times, reset to origin/main, the next round rebuilds the files')
+    print('push failed 3 times: the files keep this round\'s bytes and the next round retries')
 
 def main():
     sleep_s = int(os.environ.get('LOOP_SLEEP', '600'))
