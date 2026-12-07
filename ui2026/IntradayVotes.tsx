@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from '../shim';
-import { KEYS } from '../shared';
+import { DATA } from '../data';
 import { inSessionNow } from '../feed';
 import { useLiveStore, quote } from '../livestore';
 import { refClose, guard, lastBarIso as LBD } from './LivePrice';
@@ -55,7 +55,7 @@ function Row({ s, asOf, at }: { s: S; asOf?: string; at?: string }) {
     </div>
     <p style={sub}>القراءة دلوقتي: <bdi dir="ltr">{now}/5</bdi>. عند إقفال آخر جلسة: <bdi dir="ltr">{then}/5</bdi>.{fl.length ? ' اللي اتغيّر أثناء الجلسة: ' + fl.map(n => LBL[n]).join('، ') + '.' : ' ولا مؤشر اتغيّر أثناء الجلسة.'}</p>
     {s.votes && s.votes.vol && ok(s.vol_ratio) ? <p style={sub}>حجم النهارده لحد دلوقتي <bdi dir="ltr">{Math.round(s.vol_ratio * 100)}%</bdi> من متوسط جلسة كاملة، فقراءته أثناء الجلسة أقل دقة من قراءته بعد الإقفال.</p> : null}
-    <Link to={KEYS.includes(s.code) ? '/' + s.code.toLowerCase() : '/s/' + s.code} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, color: '#25b896' }}>افتح صفحة السهم</Link>
+    <Link to={!!(DATA as any).stocks[s.code] ? '/' + s.code.toLowerCase() : '/s/' + s.code} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, color: '#25b896' }}>افتح صفحة السهم</Link>
   </div>;
 }
 

@@ -17,12 +17,10 @@ import { TopWarn } from './topwarn';
 import { AllStocks } from './unavail';
 
 
-import { Home } from './screen_home';
 import { MyPosition, Stock } from './screen_stock';
 import { About, Info, Market } from './screen_info';
 import { BonyFundamentals, DataAge, HoldingComparison, HoldingContext, PartialHistory, Portfolio, PortfolioVisual, averagePosition, calendarAge, consumeSetupFragment, parsePortfolio, setupMessage } from './screen_portfolio';
 import { App } from './App';
-export const KEYS = [];
 export const RULE_AR: Record<string, string> = {
     'RSI<30 (oversold bounce)': 'RSI نزل تحت 30 (احتمال ارتداد)',
     'MACD cross up': 'تقاطع مؤشر الزخم (ماكد) لأعلى والسعر فوق متوسط 200',
@@ -105,3 +103,15 @@ export function FinancialStudy({symbol}:{symbol:string}){const r=records[symbol]
 export function invalidCandles(s:any){return Array.isArray(s.bars)&&s.bars.some((b:any)=>!Array.isArray(b)||b.length<6||!b.slice(1,6).every(Number.isFinite)||b[3]<=0||b[2]<Math.max(b[1],b[4])-0.00001||b[3]>Math.min(b[1],b[4])+0.00001);}
 export const PORTFOLIO_EXPORT:any = null;
 export const PORTFOLIO_KEY = 'egx-private-portfolio-v1';
+// The holdings come only from the portfolio stored on this browser. Nothing in the app carries a list of them.
+export function portfolioSymbols(): string[] {
+    try {
+        const raw = localStorage.getItem(PORTFOLIO_KEY);
+        if (!raw) return [];
+        const v = JSON.parse(raw);
+        const hs = v && Array.isArray(v.holdings) ? v.holdings : [];
+        const out: string[] = [];
+        hs.forEach((h: any) => { const s = h && typeof h.symbol === 'string' ? h.symbol.trim().toUpperCase() : ''; if (s && out.indexOf(s) < 0) out.push(s); });
+        return out;
+    } catch { return []; }
+}

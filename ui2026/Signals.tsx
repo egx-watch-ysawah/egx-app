@@ -4,7 +4,7 @@ import { getIndex } from '../sharedidx';
 import React, { useEffect, useState } from 'react';
 import { Link } from '../shim';
 import { DATA } from '../data';
-import { RULE_AR, KEYS } from '../shared';
+import { RULE_AR } from '../shared';
 import { xSig } from './Explain';
 import { IntradayBlock } from './IntradayVotes';
 import { PrelimBlock } from './PrelimSparks';
@@ -20,7 +20,7 @@ const NAMES = ['trend', 'mid', 'macd', 'rsi', 'vol'] as const;
 const LBL: Record<string, string> = { trend: 'فوق 200', mid: 'فوق 50', macd: 'ماكد', rsi: 'RSI', vol: 'حجم' };
 const sg = (v: number) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toFixed(1) + '%';
 const cls = (v: number) => (v > 0 ? 'up' : v < 0 ? 'dn' : 'gr');
-const to = (code: string) => (KEYS.includes(code) ? '/' + code.toLowerCase() : '/s/' + code);
+const to = (code: string) => ((DATA as any).stocks[code] ? '/' + code.toLowerCase() : '/s/' + code);
 
 function Dots({ votes }: { votes: any }) {
   return <span className="sg-dots" dir="ltr" aria-label="المؤشرات الإيجابية">{NAMES.map(n => <i key={n} className={votes[n] ? 'on' : ''} title={LBL[n]} />)}</span>;
@@ -31,7 +31,7 @@ export function Signals() {
   const tvf = useTvFile(); const st = useLiveStore(); const d = React.useMemo(() => (d0 ? overlayRows(d0, st) : d0), [d0, st.feed, st.file]); // same price layer as the lists and the ticker: live in session, the closed-market snapshot after, else the shipped close
   useEffect(() => { getIndex().then(j => { if (j) setD(j); else setErr(true); }); }, []);
   const fired: any[] = [];
-  KEYS.forEach(k => { const s = (DATA as any).stocks[k]; if (s && s.ok) (s.fire || []).forEach((f: string) => fired.push({ k, s, f, bt: s.bt && s.bt[f] })); });
+  Object.keys(DATA.stocks).forEach(k => { const s = (DATA as any).stocks[k]; if (s && s.ok) (s.fire || []).forEach((f: string) => fired.push({ k, s, f, bt: s.bt && s.bt[f] })); });
   const rows: any[] = d ? d.rows.filter((r: any) => r.votes) : [];
   const score = (r: any) => NAMES.reduce((a, n) => a + (r.votes[n] ? 1 : 0), 0);
   const strong = rows.filter(r => score(r) >= 4).sort((a, b) => score(b) - score(a));
