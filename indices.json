@@ -1,25 +1,25 @@
 {
- "source": "https://startamarkets.com/api/v1/egx30/index and https://scanner.tradingview.com/egypt/scan",
+ "source": "https://scanner.tradingview.com/egypt/scan",
  "note": "delayed free data, not real-time. Read the stamp inside each block, not the file time.",
  "indices": {
   "egx30": {
    "name": "EGX 30",
-   "close": 51356.3,
-   "chg": 1.07,
-   "chg_abs": 545.5,
+   "close": 51309.5,
+   "chg": 0.98,
+   "chg_abs": 498.7,
    "date": "2026-12-07",
    "source": "TradingView EGX:EGX30 (delayed 15 min, single source)",
-   "fetched_at_utc": "2026-12-07T11:46:22Z"
+   "fetched_at_utc": "2026-12-07T11:53:25Z"
   },
   "egx70": {
    "name": "EGX 70 EWI",
-   "close": 17439.7,
-   "chg": 0.56,
-   "chg_abs": 97.7,
+   "close": 17419.3,
+   "chg": 0.45,
+   "chg_abs": 77.3,
    "date": "2026-12-07",
    "source": "TradingView EGX:EGX70EWI (delayed 15 min, single source)",
-   "fetched_at_utc": "2026-12-07T11:46:22Z"
+   "fetched_at_utc": "2026-12-07T11:53:25Z"
   }
  },
- "written_at_utc": "2026-12-07T11:46:22Z"
+ "written_at_utc": "2026-12-07T11:53:25Z"
 }
