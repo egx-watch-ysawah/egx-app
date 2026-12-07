@@ -139,10 +139,6 @@ function holdHeadline(d: any, m: Mult | null, nP: number, mk: string | null, nPc
 // Slots {price:D}, {pe:D}, {pb:D}, {above_pct:D}, {below_pct:D}, {pe_pct:D}, {pb_pct:D}, optional "c" for thousands commas. price is always printed with at least 2 decimals, from the store close.
 // "Edge" is defined once here (EDGE_PCT, review proposal): the live price is within EDGE_PCT percent of the range limit it sits just outside. The engineer's own text for edge was gap < range width; that is NOT used (HRHO would read "at the floor" 27% below it).
 export const EDGE_PCT = 5;
-// The peers' own date on a card. mult_date is the only source (fairvalue/ui_inputs.json, carried through from
-// fairvalue/inputs.json): never the price date, never ranges_slim.as_of, never a default. When the card has no
-// date, the sentence says so in exactly the words the sentence path in scripts/market_multiple_card.py uses.
-export const PEER_DATE_NULL_AR = 'تاريخ مضاعفات الأقران مش مسجل عندنا.';
 const SLOT = /\{(\w+):(\d)(c?)(?::([\w.]+))?(?::([\w.]+))?\}/g;
 const IFB = /\{\{if:([^}]*)\}\}([\s\S]*?)\{\{\/if\}\}/g;
 let _tpl: Promise<any> | null = null;
@@ -160,7 +156,7 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
   const nP = sr.close, rg = d.range && fin(d.range.low) && fin(d.range.high) ? d.range : null;
   const mk = rg ? (nP > rg.high ? 'above' : nP < rg.low ? 'below' : 'inside') : null;
   const b = trow.bases || {};
-  const v: Record<string, number | null> = { price: nP, pe: fin(b.eps_base) && b.eps_base > 0 ? nP / b.eps_base : null, pb: fin(b.bvps_base) && b.bvps_base > 0 ? nP / b.bvps_base : null, above_pct: rg && nP > rg.high ? 100 * (nP / rg.high - 1) : null, below_pct: rg && nP < rg.low ? 100 * (1 - nP / rg.low) : null };
+  const v: Record<string, number | null> = { price: nP, pe: fin(b.eps_base) && b.eps_base > 0 ? nP / b.eps_base : null, pb: fin(b.bvps_base) && b.bvps_base > 0 ? nP / b.bvps_base : null, above_pct: rg && nP > rg.high ? 100 * (nP / rg.high - 1) : null, below_pct: rg && nP < rg.low ? 100 * (1 - nP / rg.low) : null, width: rg ? 100 * (rg.high / rg.low - 1) : null };
   const ref = (r: string): number => {
     const x = r === 'low' ? rg && rg.low : r === 'high' ? rg && rg.high : r === 'base' ? rg && d.range.base : r === 'eps' ? b.eps_base : r === 'bvps' ? b.bvps_base : /^\d+(\.\d+)?$/.test(r) ? +r : null;
     if (typeof x !== 'number' || !fin(x) || !(x > 0)) throw new Error('ref ' + r); return x;
@@ -181,11 +177,6 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
     if (k === 'band') { const mp = (d && d.multiples) || {}; const m_ = mp[leg || '']; if (!fin(m_)) throw new Error('slot ' + k); return num(ref(r || '') * m_, k, +dec, c); }
     if (k === 'low' || k === 'high' || k === 'base') return num(ref(k), k, +dec, c);
     if (k === 'mlow' || k === 'mhigh' || k === 'mbase') { const mp = (d && d.multiples) || {}; const m_ = mp[k.slice(1)]; if (!fin(m_)) throw new Error('slot ' + k); return num(m_, k, +dec, c); }
-    if (k === 'peer_date') {
-      // a whole sentence, not a bare date: the card reads the same whether the date exists or not
-      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String((irow && irow.mult_date) || ''));
-      return m ? ('بيانات الأقران بتاريخ ' + m[3] + '/' + m[2] + '/' + m[1] + '.') : PEER_DATE_NULL_AR;
-    }
     if (k in v) return num(v[k], k, +dec, c);
     throw new Error('slot ' + k);
   };
