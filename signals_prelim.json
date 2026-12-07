@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T10:35:07+02:00",
+ "generated_at": "2026-12-07T10:45:10+02:00",
  "session_date": "2026-12-07",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,12 +12,20 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 207,
- "entries": [],
- "pending": {
-  "HRHO|breakout60": {
-   "ut": 1796632499,
-   "n": 1
+ "checked": 210,
+ "entries": [
+  {
+   "code": "HRHO",
+   "name_ar": "هيرميس",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 26.98,
+   "prev_close": 26.6,
+   "live_price": 27.41,
+   "print_time": "2026-12-07T10:34:59+02:00",
+   "seen_at": "2026-12-07T10:44:30+02:00",
+   "state": "مبدئية"
   }
- }
+ ],
+ "pending": {}
 }
