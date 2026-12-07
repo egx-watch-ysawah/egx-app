@@ -156,6 +156,21 @@ export function loadTemplates(): Promise<any> {
 export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: number = 10, uncovered: boolean = false, edgePct: number = EDGE_PCT): { card: any; status: 'ok' | 'none' | 'hold_no_headline' | 'bad_template'; hold?: boolean; hidden?: number } {
   if(guarded(d?.code)&&d.code!=='UTOP')return {card:safeLegacy(d),status:'ok'};
   if (!d || !trow || !trow.templated || !trow.fields || !sr) return { card: d, status: 'none' };
+  // A held card is not templated. The template's method, confidence and band-edge sentences are built
+  // from a trailing figure and a range the card has just disowned, so filling them prints a computed
+  // multiple on the face of a card whose own sentence says there is no reliable figure to compute
+  // from. One condition on the card's own status: no code list, and it covers every templated field
+  // at once, so a field added later cannot quietly reintroduce this. It runs before the no-headline
+  // guard below and leaves a card that guard would have kept exactly as that guard leaves it.
+  if (String(d?.status || '') === 'no_range') return { card: d, status: 'none' };
+  // A held card is not templated. The template's method, confidence and band-edge sentences are built
+  // from a trailing figure and a range the card has just disowned, so filling them prints a computed
+  // multiple on the face of a card whose own sentence says there is no reliable figure to compute
+  // from. One condition on the card's own status: no code list, and it covers every templated field
+  // at once, so a field added later cannot quietly reintroduce this. It does not replace the
+  // no-headline guard below; it runs before it and leaves a card the narrow guard would have kept
+  // exactly as that guard leaves it.
+  if (String(d?.status || '') === 'no_range') return { card: d, status: 'none' };
   if (!['normal', 'short'].includes(sr.status) || !fin(sr.close) || !(sr.close > 0) || typeof sr.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(sr.date)) return { card: d, status: 'none' };
   const nP = sr.close, rg = d.range && fin(d.range.low) && fin(d.range.high) ? d.range : null;
   const mk = rg ? (nP > rg.high ? 'above' : nP < rg.low ? 'below' : 'inside') : null;
