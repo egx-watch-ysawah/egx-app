@@ -39,7 +39,9 @@ def main():
         return bool(sg) and sg[-1].get('source') == 'TradingView' and sg[-1].get('volume_final') is not True
     for code, r in R['rows'].items():
         if only and code not in only: continue
-        if not r.get('computed') or r.get('withheld'): continue
+        # a hand range is a displayed band like any other, so its price must follow the close too; rows with no band
+        # at all (no base, base_invalid) belong to their own steps (csag_close_step, nr_price_fix) and are left alone
+        if r.get('withheld') or (not r.get('computed') and not r.get('hand_reason')): continue
         pr = P.get(code)
         if not pr: continue
         price, pdate = pr
