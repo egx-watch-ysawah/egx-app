@@ -146,7 +146,7 @@ export function loadTemplates(): Promise<any> {
   if (!_tpl) _tpl = (async () => { try { const r = await fetch('fairvalue/card_templates.json', { cache: 'no-store' }); if (!r.ok) return null; const j = await r.json(); return j && (j.schema === 1 || j.schema === 2) && j.rows ? j : null; } catch { return null; } })();
   return _tpl;
 }
-// Schema 2 grammar: {price|pe|pb|above_pct|below_pct|pe_pct|pb_pct:D[c]} (pe_pct/pb_pct = close/base x 100: the multiple read as a percentage), {x_vs:D:REF} = close/REF, {pct_vs:D:REF} = |close/REF - 1| x 100, {mcap:D:SHARES_M} = close x shares in millions,
+// Schema 2 grammar: {price|pe|pb|above_pct|below_pct|pe_pct|pb_pct:D[c][:BASE]} (pe_pct/pb_pct = close/base x 100, the multiple read as a percentage; BASE is a book value or EPS written in the sentence, used when the live data has no base), {x_vs:D:REF} = close/REF, {pct_vs:D:REF} = |close/REF - 1| x 100, {mcap:D:SHARES_M} = close x shares in millions,
 // {band:D:BASE:LEG} = BASE (a number written in the sentence, or a REF) x the card's multiples[LEG] - a band drawn on an alternative book value.
 // REF = low|base|high (card range), eps|bvps (bases) or a number. Conditions {{if:C1,C2}}text{{/if}}: marker=above|below|inside, gt:REF, lt:REF, edge=high|low (abs(close/limit - 1) x 100 <= edge_pct), mid=high|low (edge_pct < gap < card width_pct), far=high|low (gap >= width_pct), noedge=high|low (not past the limit by more than edge_pct), near:NUM (abs(close/NUM - 1) x 100 <= near_pct), near=high|low|base (abs(close/ref - 1) x 100 <= near_pct and that ref is the nearest of low, base, high). Unknown tokens fail closed (bad_template).
 export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: number = 10, uncovered: boolean = false, edgePct: number = EDGE_PCT): { card: any; status: 'ok' | 'none' | 'hold_no_headline' | 'bad_template'; hold?: boolean; hidden?: number } {
@@ -156,7 +156,7 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
   const nP = sr.close, rg = d.range && fin(d.range.low) && fin(d.range.high) ? d.range : null;
   const mk = rg ? (nP > rg.high ? 'above' : nP < rg.low ? 'below' : 'inside') : null;
   const b = trow.bases || {};
-  const v: Record<string, number | null> = { price: nP, pe: fin(b.eps_base) && b.eps_base > 0 ? nP / b.eps_base : null, pb: fin(b.bvps_base) && b.bvps_base > 0 ? nP / b.bvps_base : null, pe_pct: fin(b.eps_base) && b.eps_base > 0 ? 100 * nP / b.eps_base : null, pb_pct: fin(b.bvps_base) && b.bvps_base > 0 ? 100 * nP / b.bvps_base : null, above_pct: rg && nP > rg.high ? 100 * (nP / rg.high - 1) : null, below_pct: rg && nP < rg.low ? 100 * (1 - nP / rg.low) : null };
+  const v: Record<string, number | null> = { price: nP, pe: fin(b.eps_base) && b.eps_base > 0 ? nP / b.eps_base : null, pb: fin(b.bvps_base) && b.bvps_base > 0 ? nP / b.bvps_base : null, above_pct: rg && nP > rg.high ? 100 * (nP / rg.high - 1) : null, below_pct: rg && nP < rg.low ? 100 * (1 - nP / rg.low) : null };
   const ref = (r: string): number => {
     const x = r === 'low' ? rg && rg.low : r === 'high' ? rg && rg.high : r === 'base' ? rg && d.range.base : r === 'eps' ? b.eps_base : r === 'bvps' ? b.bvps_base : /^\d+(\.\d+)?$/.test(r) ? +r : null;
     if (typeof x !== 'number' || !fin(x) || !(x > 0)) throw new Error('ref ' + r); return x;
@@ -173,6 +173,7 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
     if (k === 'x_vs') return num(nP / ref(r || ''), k, +dec, c);
     if (k === 'pct_vs') return num(100 * Math.abs(nP / ref(r || '') - 1), k, +dec, c);
     if (k === 'mcap') return num(nP * ref(r || ''), k, +dec, c);
+    if (k === 'pb_pct' || k === 'pe_pct') { const bs = r ? ref(r) : (k === 'pb_pct' ? b.bvps_base : b.eps_base); if (!fin(bs) || !(bs > 0)) throw new Error('slot ' + k); return num(100 * nP / bs, k, +dec, c); }
     if (k === 'band') { const mp = (d && d.multiples) || {}; const m_ = mp[leg || '']; if (!fin(m_)) throw new Error('slot ' + k); return num(ref(r || '') * m_, k, +dec, c); }
     if (k === 'low' || k === 'high' || k === 'base') return num(ref(k), k, +dec, c);
     if (k === 'mlow' || k === 'mhigh' || k === 'mbase') { const mp = (d && d.multiples) || {}; const m_ = mp[k.slice(1)]; if (!fin(m_)) throw new Error('slot ' + k); return rfmt(m_, 1); }
@@ -268,4 +269,4 @@ export async function applyTemplatePb(code: string, d: any): Promise<any> {
 export function flaggedCard(d: any, sr: any): any {
   if (!d || typeof d !== 'object' || !sr || sr.status !== 'flagged' || !d.range || !fin(d.range.low) || !fin(d.range.high)) return d;
   return { ...d, hold_flagged: true };
-}
+        }
