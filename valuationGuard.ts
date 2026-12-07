@@ -25,7 +25,7 @@ export function displayCard(code:string,j:any,hdr?:string):ClosedCard{
  if(!d||d.display===false||!['hold_only','market_multiple'].includes(r.state)||typeof r.sentence_ar!=='string')return pending;
  const o={...pending,members:Array.isArray(d.peer_statistics?.members)&&d.peer_statistics?.display!==false?d.peer_statistics.members.filter((x:any)=>typeof x==='string').map((x:string)=>resolveName(x)===x?'':resolveName(x)).filter(Boolean):[],unnamed:Array.isArray(d.peer_statistics?.members)&&d.peer_statistics?.display!==false?d.peer_statistics.members.filter((x:any)=>typeof x==='string'&&resolveName(x)===x).length:0,name:resolveName(code,hdr),close:n(d.close)?d.close:null,date:str(d.price_date),state:r.state as ClosedCard['state']};
  if(r.state==='hold_only')return{...o,sentence:r.sentence_ar};
- if(code!=='UTOP')return {...o,state:'pending',sentence:scopeReason}; // no valuation allowlist expansion
+ if(code!=='UTOP'){const held=STATUS_LABELS[code];return {...o,state:'pending',sentence:held||scopeReason};} // no valuation allowlist expansion; a recorded per-code reason replaces the generic line
  const f=d.figure;if(!f||f.display===false||!n(f.value)||!n(d.market_multiple))return {...o,state:'pending'};
  if(!n(d.close)||Math.abs(d.close/f.value-d.market_multiple)>0.015)return {...o,state:'pending'};
  const period=str(f.period_display_ar)||str(j.lexicon?.period_unrecorded_ar);if(!period)return {...o,state:'pending'};
@@ -38,5 +38,5 @@ export function useClosedCard(code:string,hdr?:string){const [j,setJ]=useState<a
 export const hidePE=(code:string,j:any)=>{if(j===undefined)return guarded(code);if(!j||j.schema!==3)return guarded(code);return j.rows?.[String(code||'').toUpperCase()]?.state==='hold_only';};
 export const useHidePE=(code:string)=>{const [j,setJ]=useState<any>(undefined);useEffect(()=>{let on=true;load().then(x=>on&&setJ(x));return()=>{on=false}},[code]);return hidePE(code,j);};
 // Data period labels like 2027-Q1 are fiscal-year names. Only codes whose 30 June year-end is verified (stockanalysis.com fiscal-year pages and filed year-end statements, checked 1 Dec 2026) are rewritten to the Jul-Sep wording; every other code keeps the raw label.
-export const JUNE_YE=new Set(['NIPH','MOED','CSAG','PRCL']);
+export const JUNE_YE=new Set(['NIPH','MOED','CSAG','PRCL','MPCI']);
 export const periodAr=(p:any,code?:string)=>{const m=/^(\d{4})-Q1$/.exec(String(p||''));if(!m||!JUNE_YE.has(String(code||'').toUpperCase()))return p;const y=+m[1];return y>=2027?'الربع الأول من السنة المالية '+(y-1)+'/'+y+' (يوليو–سبتمبر '+(y-1)+')':p;};
