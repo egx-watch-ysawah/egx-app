@@ -203,6 +203,126 @@
    ],
    "state": "sourced_status_no_dto_row",
    "verification": "both disclosure summary pages read 1 Dec 2026; Arabic wording proposed, needs a native review"
+  },
+  "AMER": {
+   "display": "label_only",
+   "dto_row": true,
+   "figures": null,
+   "label_ar": "الربح اللي بنحسب عليه متجمع من ملخصات أخبار ومش قادرين نفصل منه نصيب مساهمي الأم، وعدد الأسهم من بيانات السوق مش من القوائم، فمفيش تقييم معروض للسهم ده.",
+   "label_short_ar": "الربح متجمع من ملخصات أخبار ونصيب مساهمي الأم مش مفصول.",
+   "basis": "the study builds its P/E on a TTM EPS assembled from news summaries; parent-attributable profit could not be separated and the share count comes from market data, not the statements",
+   "not_stated": "the label states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "source": "studies_rest/studies_rest/pb/AMER.json confidence_ar and lines_ar (الشركات المقارنة... عدد الأسهم 902.79 مليون من بيانات السوق)",
+   "state": "sourced_status_no_valuation",
+   "verification": "written 7 Dec 2026 from studies_rest/studies_rest/pb/AMER.json (basis, confidence_ar, lines_ar) and store/AMER.json; Arabic wording proposed, needs a native review"
+  },
+  "EALR": {
+   "display": "label_only",
+   "dto_row": true,
+   "figures": null,
+   "label_ar": "الشركات اللي بنقارن بيها 9 شركات من قطاعات مختلفة (أغذية ومقاولات وأدوية) أرباحها مش بتدي مكرر ربحية، مش شركات زي شركة استصلاح أراضي، فمفيش تقييم معروض للسهم ده.",
+   "label_short_ar": "الشركات المقارنة 9 شركات من قطاعات مختلفة مش زي الشركة.",
+   "basis": "the study reference set is nine listed companies chosen only because their earnings give no usable P/E; they are not a sector or size comparison for a land-reclamation company",
+   "not_stated": "the label states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "source": "studies_rest/studies_rest/pb/EALR.json basis and lines_ar (الشركات اللي قارنّا بيها... 9 شركات)",
+   "state": "sourced_status_no_valuation",
+   "verification": "written 7 Dec 2026 from studies_rest/studies_rest/pb/EALR.json (basis, confidence_ar, lines_ar) and store/EALR.json; Arabic wording proposed, needs a native review"
+  },
+  "GPIM": {
+   "display": "label_only",
+   "dto_row": true,
+   "figures": null,
+   "label_ar": "الشركة أصغر بكتير من المطورين اللي بنقارن بيهم وإيرادها الأساسي إيجار عقار واحد، وربحها جاي من فايدة الودائع أكتر من الربح قبل الضريبة، فمقارنة القيمة الدفترية بيهم مش تقييم ليها.",
+   "label_short_ar": "الشركة أصغر بكتير من المطورين المقارنين وربحها من فايدة الودائع.",
+   "basis": "the study compares a company whose main revenue is one rented investment property and whose profit is deposit interest against eleven listed developers; the study itself says the company is much smaller than the set",
+   "not_stated": "the label states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "source": "studies_rest/studies_rest/pb/GPIM.json confidence_ar and lines_ar (الشركة صغيرة... فايدة الودائع 4.7 مليون أكبر من الربح قبل الضريبة)",
+   "state": "sourced_status_no_valuation",
+   "verification": "written 7 Dec 2026 from studies_rest/studies_rest/pb/GPIM.json (basis, confidence_ar, lines_ar) and store/GPIM.json; Arabic wording proposed, needs a native review"
+  },
+  "HBCO": {
+   "display": "label_only",
+   "dto_row": false,
+   "figures": null,
+   "label_ar": "مفيش شركات مقاولات مقيدة عندها مكرر ربحية سليم نقارن بيهم، فالنطاق اللي عندنا جاي من مضاعفات تغطية بتاعتنا مش من أقران، وآخر قوائم لقيناها نص سنة 2026 مش 9 شهور.",
+   "label_short_ar": "مفيش شركات مقاولات مقيدة بمكرر ربحية سليم، وآخر قوائم نص سنة 2026.",
+   "basis": "the study states there are no four listed contractors with a usable P/E, so its band is a fixed coverage set of our own, not a peer comparison, and four names whose earnings cannot carry a multiple would give four names and no comparison; the latest filing in the file is H1 2026; decision recorded in docs/STATUS_LABELS.md",
+   "not_stated": "the label states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "source": "studies_rest/studies_rest/pb/HBCO.json basis and peer_stats.note; docs/STATUS_LABELS.md",
+   "state": "sourced_status_no_valuation",
+   "verification": "written 7 Dec 2026 from studies_rest/studies_rest/pb/HBCO.json (basis, confidence_ar, lines_ar) and store/HBCO.json; Arabic wording proposed, needs a native review"
+  },
+  "ICID": {
+   "display": "label_only",
+   "dto_row": true,
+   "figures": null,
+   "label_ar": "المصروفات الإدارية أكبر من إيراد الشركة، والشركات اللي بنقارن بيها 9 شركات من قطاعات مختلفة مش زيها، فمقارنة القيمة الدفترية بيهم مش تقييم ليها.",
+   "label_short_ar": "المصروفات الإدارية أكبر من الإيراد والشركات المقارنة من قطاعات مختلفة.",
+   "basis": "administrative expenses exceed revenue and the study reference set is the same nine mixed-sector companies used where earnings give no usable P/E",
+   "not_stated": "the label states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "source": "studies_rest/studies_rest/pb/ICID.json confidence_ar and lines_ar",
+   "state": "sourced_status_no_valuation",
+   "verification": "written 7 Dec 2026 from studies_rest/studies_rest/pb/ICID.json (basis, confidence_ar, lines_ar) and store/ICID.json; Arabic wording proposed, needs a native review"
+  },
+  "IDRE": {
+   "display": "label_only",
+   "dto_row": true,
+   "figures": null,
+   "label_ar": "الشركة خسرانة في 9 شهور 2026 وإيرادها 1.9 مليون جنيه بس، ومفيش شركة مقارنة في نفس حجمها، فمفيش مقارنة تقول لنا السهم يساوي كام.",
+   "label_short_ar": "الشركة خسرانة وإيرادها 1.9 مليون ومفيش شركة مقارنة في نفس حجمها.",
+   "basis": "the company lost 0.417m in 9M 2026 on activity revenue of 1.922m, and the study states there is no comparable company of the same size",
+   "not_stated": "the label states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "source": "studies_rest/studies_rest/pb/IDRE.json confidence_ar and lines_ar",
+   "state": "sourced_status_no_valuation",
+   "verification": "written 7 Dec 2026 from studies_rest/studies_rest/pb/IDRE.json (basis, confidence_ar, lines_ar) and store/IDRE.json; Arabic wording proposed, needs a native review"
+  },
+  "MAAL": {
+   "display": "label_only",
+   "dto_row": false,
+   "figures": null,
+   "label_ar": "الربح طلع 145% ومفيش مصدر قاريناه بيفسر الطلوع ده، والأساس 9 شهور محوّلة لسنة، فمفيش أساس سنوي مؤكد نبني عليه تقييم.",
+   "label_short_ar": "طلوع الربح 145% مش مشروح في أي مصدر والأساس 9 شهور محوّلة لسنة.",
+   "basis": "the study says the 145% profit rise is not explained by any source read, and its base is nine months annualised at 4/3, not a published full-year figure",
+   "not_stated": "the label states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "source": "studies_rest/studies_rest/pb/MAAL.json confidence_ar and lines_ar",
+   "state": "sourced_status_no_valuation",
+   "verification": "written 7 Dec 2026 from studies_rest/studies_rest/pb/MAAL.json (basis, confidence_ar, lines_ar) and store/MAAL.json; Arabic wording proposed, needs a native review"
+  },
+  "NHPS": {
+   "display": "label_only",
+   "dto_row": true,
+   "figures": null,
+   "label_ar": "حوالي 40% من الربح فرق تقييم أصول مالية بيتحرك مع السوق والدخل نزل 57%، والمقارنة مع مطورين عامين مش شركات إسكان نقابات، فمفيش تقييم بيوصف نشاطها.",
+   "label_short_ar": "40% من الربح فروق تقييم أصول مالية والدخل نزل 57%.",
+   "basis": "about 40% of pre-tax profit is a fair-value gain on financial assets, income fell 57%, and the peer set is general developers rather than syndicate-housing companies",
+   "not_stated": "the label states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "source": "studies_rest/studies_rest/pb/NHPS.json confidence_ar and lines_ar",
+   "state": "sourced_status_no_valuation",
+   "verification": "written 7 Dec 2026 from studies_rest/studies_rest/pb/NHPS.json (basis, confidence_ar, lines_ar) and store/NHPS.json; Arabic wording proposed, needs a native review"
+  },
+  "OCPH": {
+   "display": "label_only",
+   "dto_row": false,
+   "figures": null,
+   "label_ar": "القوائم اللي عندنا قوائم الشركة لوحدها مش مجمعة، وأرقام الشركات المقارنة من بيانات السوق مش مؤكدة بقوائمها، فمفيش تقييم مبني على أرقام مؤكدة.",
+   "label_short_ar": "قوائم الشركة لوحدها مش مجمعة وأرقام المقارنة مش مؤكدة بقوائمها.",
+   "basis": "the statements in the file are standalone, not consolidated, and the peer multiples come from market data without confirmation from each peer's statements",
+   "not_stated": "the label states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "source": "studies_rest/studies_rest/pb/OCPH.json confidence_ar and lines_ar",
+   "state": "sourced_status_no_valuation",
+   "verification": "written 7 Dec 2026 from studies_rest/studies_rest/pb/OCPH.json (basis, confidence_ar, lines_ar) and store/OCPH.json; Arabic wording proposed, needs a native review"
+  },
+  "SUGR": {
+   "display": "label_only",
+   "dto_row": true,
+   "figures": null,
+   "label_ar": "ربح السهم اللي بنحسب عليه 0.227 جنيه بعد شيل فروق عملة حوالي 161 مليون، واللي فاضل ربح صغير جدًا فمكرر الربحية مش بيقول حاجة، وحتى على الربح المطبوع السعر فوق النطاق.",
+   "label_short_ar": "الربح بعد شيل فروق العملة قريب من الصفر فمكرر الربحية مش بيقول حاجة.",
+   "basis": "stripping about 161m of FX gains leaves 24.2m of nine-month profit, so the P/E built on it is not a usable comparison; on the printed profit the price is still above the band",
+   "not_stated": "the label states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "source": "studies_rest/studies_rest/pb/SUGR.json basis, lines_ar and the printed-profit sensitivity line",
+   "state": "sourced_status_no_valuation",
+   "verification": "written 7 Dec 2026 from studies_rest/studies_rest/pb/SUGR.json (basis, confidence_ar, lines_ar) and store/SUGR.json; Arabic wording proposed, needs a native review"
   }
  }
 }
