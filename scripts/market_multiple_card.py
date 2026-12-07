@@ -13,7 +13,7 @@ Every code on the range-hold list gets a record, plus the pilot codes. Two state
 Facts only: close and date from the store row, base from the inputs store, band from the study's own peer set. No Arabic
 wording is generated here; sentence_ar stays null until the native reviewer supplies it.
 """
-import argparse, glob, json, os
+import argparse, glob, json, os, re
 from decimal import Decimal, ROUND_HALF_UP
 
 COVERAGE = 'التغطية'
@@ -155,7 +155,7 @@ def record(R, c, I, S, hold, C):
         # study may hand-pick them, round them or use a coverage band. Kept apart from peer_statistics on purpose.
         out['range_multipliers'] = dict(low=band['low'], base=band['base'], high=band['high'],
                                         source=i.get('mult_source') or 'the study range multipliers',
-                                        date=i.get('mult_date') or '2026-11-26', kind=out['peer_set_kind'],
+                                        date=peer_date_iso(i.get('mult_date')), kind=out['peer_set_kind'],
                                         n_study=(st.get('peer_stats') or {}).get('n'),
                                         bounds='band_endpoints',
                                         bounds_definition='the low and high the range is built on: band endpoints, not the peer set quartiles',
@@ -170,7 +170,7 @@ def record(R, c, I, S, hold, C):
         _ps = dict(n=_n, values=_sv, low=_sv[0], median=_med, high=_sv[-1], members=_members,
                    study_stated_n=((st.get('peer_stats') or {}).get('n') if (st.get('peer_stats') or {}).get('n') is not None else (st.get('peer_stats') or {}).get('count')),
                    excluded=(_excl or None),
-                   date=i.get('mult_date') or '2026-11-26', kind='peer_statistics',
+                   date=peer_date_iso(i.get('mult_date')), kind='peer_statistics',
                    source='the admitted peers own multiples, taken from the study peer list; not the multipliers the range is built on',
                    note='a statistic of the admitted peers own multiples; no gap for this company is computed from it')
         # an excluded peer is named in Arabic from the study peer list, so the sentence carries no Latin ticker
@@ -217,7 +217,7 @@ def record(R, c, I, S, hold, C):
                 else:
                     _b = 'min_max' if ('min/median/max' in _low_s or 'min_max' in _low_s) else 'quartile'
                 _ps2 = dict(n=_sn, study_stated_n=_sn, summary_only=True, values=None,
-                            median=_sum.get('median'), date=i.get('mult_date') or '2026-11-26', kind='peer_statistics',
+                            median=_sum.get('median'), date=peer_date_iso(i.get('mult_date')), kind='peer_statistics',
                             source=('the study publishes this set as a summary row only (n=%d): the member multiples are not listed, '
                                     'so the n and the bounds are the study\'s own' % _sn),
                             note='a statistic of the study own peer set, not a statistic of one member')
@@ -467,6 +467,19 @@ def src_ar(fig):
     return p.split('/')[0].strip() or 'سجل الأرقام'
 
 
+def peer_date_iso(v):
+    """The peers' own date, ISO, or None when it is absent or malformed.
+    mult_date is the only source: never the price date, never ranges_slim.as_of, never a default."""
+    v = str(v or '')
+    return v if re.fullmatch(r'\d{4}-\d{2}-\d{2}', v) else None
+
+
+def peer_date_ar(v):
+    """The same date as dd/mm/yyyy for a sentence, or None when there is none to print."""
+    m = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})', str(v or ''))
+    return ('%s/%s/%s' % (m.group(3), m.group(2), m.group(1))) if m else None
+
+
 def period_ar(fig):
     per = fig.get('period')
     if fig.get('period_ar'):
@@ -508,6 +521,7 @@ def sentence_ar(out):
         if out.get('code') == 'UTOP':
             s += ' الحساب: ربح 9 شهور 8,679,131 جنيه في 4 على 3، على 3,000,000 سهم (المتوسط المرجح، ملاحظة 20). والربع الثالث 2026 لوحده كان خسارة 709,717 جنيه.'  # proposed wording, needs a native review
         # when the band endpoints are numerically the peer quartiles, one clause says it; the two-clause form stays for every other record
+        peer_said = False
         _same = (out.get('code') in MERGE_CODES and rm.get('low') is not None and ps.get('bounds') == 'quartile' and ps.get('q1') is not None and ps.get('q3') is not None
                  and not ps.get('summary_only') and stat_disp(rm['low']) == stat_disp(ps['q1']) and stat_disp(rm['high']) == stat_disp(ps['q3'])
                  and ps.get('median') is not None and ps.get('display') is not False and rm.get('display') is not False)
@@ -515,15 +529,18 @@ def sentence_ar(out):
             _sec = SECTOR_AR.get(out.get('code'))
             s += ' الشركات المقارنة (%s%s): الربع الأول %s والوسيط %s والربع الأعلى %s مرة.' % (
                 n_ar(ps['n']), (' ' + _sec) if _sec else '', stat_disp(ps['q1']), stat_disp(ps['median']), stat_disp(ps['q3']))
+            peer_said = True
         else:
             if rm.get('low') is not None and rm.get('display') is not False:
                 s += ' ومضاعفات النطاق المستخدمة من %s لـ %s مرة، وهي مش إحصائية الشركات المقارنة.' % (stat_disp(rm['low']), stat_disp(rm['high']))
+                peer_said = True
             if ps.get('median') is not None and ps.get('display') is not False:
                 if ps.get('bounds') == 'min_max' and ps.get('low') is not None:
                     s += (' وإحصائية الشركات المقارنة: الأقل %s والوسيط %s والأعلى %s مرة، لعدد %s.'
                           % (stat_disp(ps['low']), stat_disp(ps['median']), stat_disp(ps['high']), n_ar(ps['n'])))
                 else:
                     s += ' وإحصائية الشركات المقارنة: الوسيط %s مرة لعدد %s.' % (stat_disp(ps['median']), n_ar(ps['n']))
+                peer_said = True
                 # the admitted set can be smaller than the set the study stated; say both counts, never only the study's
                 if ps.get('study_stated_n') and ps.get('study_stated_n') != ps.get('n'):
                     s += ' الدراسة ذكرت %s' % n_ar(ps['study_stated_n'])
@@ -534,6 +551,11 @@ def sentence_ar(out):
                         if ps.get('excluded_reason_ar'):
                             s += ' لأن %s' % ps['excluded_reason_ar']
                     s += '.'
+        if peer_said:
+            # every peer comparison names the date its own multiples carry; when there is none, the sentence
+            # says so instead of printing a date nothing supports (Main, 7 Dec 2026)
+            _pd = peer_date_ar(ps.get('date')) or peer_date_ar(rm.get('date'))
+            s += (' بيانات الأقران بتاريخ %s.' % _pd) if _pd else ' تاريخ مضاعفات الأقران مش مسجل عندنا.'
     else:
         s = 'السعر %s جنيه %s. مفيش مضاعف سوقي: %s' % (
             out.get('store_close'), when_txt, HOLD_AR.get(out.get('code')) or 'الرقم اللي لكل سهم محجوز.')
