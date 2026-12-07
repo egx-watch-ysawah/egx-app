@@ -1,16 +1,7 @@
 {
- "session_date": "2026-12-06",
- "as_of": "2026-12-06T16:21:45+02:00",
+ "session_date": "2026-12-07",
+ "as_of": "2026-12-07T17:35:08+02:00",
  "picks": [
-  {
-   "code": "FWRY",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "stop": 17.821
-  },
   {
    "code": "SUGR",
    "grade": "medium",
@@ -18,34 +9,34 @@
     5,
     8
    ],
-   "stop": 51.026
+   "stop": 51.308
+  },
+  {
+   "code": "MPRC",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "stop": 36.879
+  },
+  {
+   "code": "FWRY",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "stop": 17.721
   },
   {
    "code": "MPCO",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "stop": 1.949
-  },
-  {
-   "code": "SCEM",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "stop": 93.908
-  },
-  {
-   "code": "ASPI",
    "grade": "weak",
    "size_pct": [
     2,
     3
    ],
-   "stop": 0.308
+   "stop": 1.993
   }
  ],
  "notes": []
