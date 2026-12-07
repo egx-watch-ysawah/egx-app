@@ -250,6 +250,13 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
     }
   } catch { return { card: d, status: 'bad_template' }; }
   if ([card.headline_ar, card.method_ar, card.confidence_ar, card.band_edge_ar, ...(card.lines_ar || [])].some((s: any) => typeof s === 'string' && /\{\{|\{\w+:\d/.test(s))) return { card: d, status: 'bad_template' };
+  // a template that resolves to no headline cannot speak for this card: keep the card's own headline and lines.
+  // without this the template's static lines overwrite a held card's own sentences and the headline empties out,
+  // which is how ROTO printed "reason not recorded" over a file that carried the reason.
+  if (!String(card.headline_ar || '').trim() && typeof d.headline_ar === 'string' && d.headline_ar.trim()) {
+    card.headline_ar = d.headline_ar;
+    if (Array.isArray(d.lines_ar)) card.lines_ar = d.lines_ar;
+  }
   if (rg && typeof F.headline_ar === 'string' && !String(card.headline_ar || '').trim()) card.headline_ar = generic;
   else if (mismatch && typeof card.headline_ar === 'string' && hidden && !card.headline_ar.includes(generic) && !/\d/.test(card.headline_ar.replace(/\([^)]*\)/g, ''))) card.headline_ar = generic;
   const nPct = mk === 'above' ? +(100 * (nP / rg!.high - 1)).toFixed(1) : mk === 'below' ? +(100 * (1 - nP / rg!.low)).toFixed(1) : null;
