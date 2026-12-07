@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "contract": "Receipt of the daily post-close peer step: the TradingView scan pull and the peer reprice plan. ok=false means the multiples behind the ranges are NOT from the expected session.",
- "pulled_at": "2026-12-06T20:17:03Z",
+ "pulled_at": "2026-12-07T18:40:11Z",
  "source": "TradingView scan (post-close)",
  "ok": true,
  "peer_compare": {
@@ -10,12 +10,12 @@
   "stderr_tail": "",
   "status": null,
   "up_to_date": true,
-  "expected_session": "2026-12-06",
-  "generated_utc": "2026-12-06T20:17:04Z",
+  "expected_session": "2026-12-07",
+  "generated_utc": "2026-12-07T14:39:42Z",
   "stale_reason": null
  },
- "session": "2026-12-06",
- "build_session": "2026-12-06",
+ "session": "2026-12-07",
+ "build_session": "2026-12-07",
  "fail_reasons": [],
  "reprice": {
   "ran": true,
@@ -61,8 +61,6 @@
    "MILS",
    "NARE",
    "NCCW",
-   "NINH",
-   "ODIN",
    "OLFI",
    "PHAR",
    "RKAZ",
@@ -79,7 +77,7 @@
    "UTOP",
    "ZMID"
   ],
-  "would_move_count": 55,
+  "would_move_count": 53,
   "skipped": [
    {
     "code": "CICH",
@@ -91,7 +89,7 @@
    },
    {
     "code": "ELSH",
-    "reason": "peer multiple 2.37 in the text without its code"
+    "reason": "SKIP marker would change (inside -> below) with the new band"
    },
    {
     "code": "FAIT",
@@ -115,7 +113,15 @@
    },
    {
     "code": "MIPH",
-    "reason": "alt-base leg 15.095 is not unique in its field"
+    "reason": "alt-base leg 15.72 is not unique in its field"
+   },
+   {
+    "code": "NINH",
+    "reason": "SKIP marker would change (below -> inside) with the new band"
+   },
+   {
+    "code": "ODIN",
+    "reason": "peer multiple 4.09 in the text without its code"
    },
    {
     "code": "PRDC",
@@ -126,7 +132,7 @@
     "reason": "card range is not base x printed band"
    }
   ],
-  "skipped_count": 11,
+  "skipped_count": 13,
   "unplanned": []
  }
 }

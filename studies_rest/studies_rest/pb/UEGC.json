@@ -1,117 +1,117 @@
 {
- "code": "UEGC",
- "name_ar": "الصعيد العامة للمقاولات والاستثمار العقاري",
- "tier": "3",
- "status": "no_range",
- "as_of": "2026-11-26",
- "price": 1.41,
- "price_date": "2026-12-06",
- "basis": "peer P/E on 2024-2025 average EPS (pre-decline, RAYA pattern)",
- "review_status": "HOLD (checked and wrong, 2026-12-07)",
- "range": null,
- "width_pct": 133.8,
- "width_definition": "high/low - 1",
- "price_marker": "inside",
- "above_range_flag": false,
- "above_range_pct": null,
- "headline_ar": "الرقم اللي كانت الكارت مبنية عليه مش مطابق لقوائم الشركة، فمكرر الربحية والنطاق اتشالوا لحد ما الرقم يتصحح من القوائم.",
- "method_ar": null,
- "lines_ar": [],
- "confidence_ar": "ثقة صفر: مكرر الربحية والنطاق موقوفين.",
- "confidence_level": "none",
- "no_range_reason_ar": "ربح آخر 12 شهر اللي كانت الكارت بتحسبه كان حوالي 29.0 مليون جنيه، وقوائم الشركة بتطلع 41,063,541 جنيه على نصيب مساهمي الأم، فمكرر الربحية والنطاق اتشالوا لحد ما الرقم يتصحح من القوائم.",
- "eps": null,
- "multiples": null,
- "peers": [
-  {
-   "name": "Orascom Construction (ORAS)",
-   "pe": 5.88,
-   "date": "2026-11-26",
-   "source": "TradingView scanner"
-  }
- ],
- "peer_stats": {
-  "note": "single readable listed contractor peer; EGX non-finance reference multiples (8.9 / 13.7, published) used for base and high"
- },
- "sources": [
-  {
-   "label": "Hapi: FY2025 consolidated profit 92.887m, EPS 0.116 vs 0.127",
-   "url": "https://hapijournal.com/2026/04/05/",
-   "date": "2026-04-05"
-  },
-  {
-   "label": "Arab Finance: FY2025 consolidated net 83.875m vs 92.127m",
-   "url": "https://www.arabfinance.com/ar/news/newdetails/",
-   "date": "2026-04-05"
-  },
-  {
-   "label": "Al Mal: 9M 2026 profit 60.65m consolidated (-47.5%), standalone 44.46m",
-   "url": "https://almalnews.com/2148069/",
-   "date": "2026-11-18"
-  },
-  {
-   "label": "Arab Finance: 9M 2026 profit 63.13m",
-   "url": "https://www.arabfinance.com/ar/news/newdetails/",
-   "date": "2026-11"
-  },
-  {
-   "label": "Egyin: board approves capital increase plan (475m rights + 362.6m bonus), 14 Oct 2026",
-   "url": "https://www.egyin.com/article/153916",
-   "date": "2026-10-15"
-  },
-  {
-   "label": "TradingView scanner (price, shares, ORAS multiple)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
-  }
- ],
- "open_caveats": [
-  "two news versions of FY25 profit (83.875m consolidated vs 92.887m 'with minority'); EPS prints 0.116/0.127 used instead",
-  "9M26 attributable vs consolidated not cleanly split (63.13m vs 60.65m)",
-  "the range rests on 2024-2025 earnings; the TTM is much weaker (RAYA pre-decline pattern)",
-  "proposed capital increase not yet confirmed by the exchange; no ex date"
- ],
- "below_range_pct": null,
- "hold_record": {
-  "reason": "checked_and_wrong",
-  "reason_detail": "ttm_understated_29_percent",
-  "sentence_ar": "الرقم اللي كانت الكارت مبنية عليه مش مطابق لقوائم الشركة، فمكرر الربحية والنطاق اتشالوا لحد ما الرقم يتصحح من القوائم.",
-  "held_at": "2026-12-07",
-  "held_by": "ttm basis audit",
-  "note_ar": "الكارت كانت بتحسب آخر 12 شهر بحوالي 29.0 مليون جنيه؛ قوائم الشركة بتطلع 41,063,541 جنيه (83,875,140 + 63,130,682 - 105,942,281) على نصيب مساهمي الأم.",
-  "cut": {
-   "range": {
-    "low": 0.71,
-    "base": 1.08,
-    "high": 1.66
-   },
-   "eps": {
-    "base": 0.12,
-    "basis": "average attributable EPS FY2024 0.127 + FY2025 0.116 (company income statements via Hapi) = 0.1215; TTM consolidated ~ EGP 29.0m (FY25 83.9 - 9M25 115.5 + 9M26 60.7; consolidated basis stated because news does not cleanly split attributable) shows the 2026 decline: Q4-2025 implied loss ~31.6m, 9M26 annualized ~81m near the 2024-25 level",
-    "shares_bn": 0.73007,
-    "shares_status": "TradingView scanner 26 Nov 2026; board-proposed capital increase (475m cash at par 1.0 + 362.6m bonus shares) not yet approved by GA/FRA"
-   },
-   "multiples": {
-    "low": 5.88,
-    "base": 8.9,
-    "high": 13.7,
-    "labels": {
-     "low": "أوراسكوم كونستراكشون: مكرر مقاول واحد مقروء (مش إحصاء قطاع)",
-     "base": "الربع الأول (Q1) لمكررات البورصة للشركات غير المالية، رقم مرجعي معلن",
-     "high": "وسيط مكررات البورصة للشركات غير المالية، رقم مرجعي معلن"
+  "code": "UEGC",
+  "name_ar": "الصعيد العامة للمقاولات والاستثمار العقاري",
+  "tier": "3",
+  "status": "no_range",
+  "as_of": "2026-11-26",
+  "price": 1.42,
+  "price_date": "2026-12-07",
+  "basis": "peer P/E on 2024-2025 average EPS (pre-decline, RAYA pattern)",
+  "review_status": "HOLD (checked and wrong, 2026-12-07)",
+  "range": null,
+  "width_pct": 133.8,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "headline_ar": "الرقم اللي كانت الكارت مبنية عليه مش مطابق لقوائم الشركة، فمكرر الربحية والنطاق اتشالوا لحد ما الرقم يتصحح من القوائم.",
+  "method_ar": null,
+  "lines_ar": [],
+  "confidence_ar": "ثقة صفر: مكرر الربحية والنطاق موقوفين.",
+  "confidence_level": "none",
+  "no_range_reason_ar": "ربح آخر 12 شهر اللي كانت الكارت بتحسبه كان حوالي 29.0 مليون جنيه، وقوائم الشركة بتطلع 41,063,541 جنيه على نصيب مساهمي الأم، فمكرر الربحية والنطاق اتشالوا لحد ما الرقم يتصحح من القوائم.",
+  "eps": null,
+  "multiples": null,
+  "peers": [
+    {
+      "name": "Orascom Construction (ORAS)",
+      "pe": 5.88,
+      "date": "2026-11-26",
+      "source": "TradingView scanner"
     }
-   },
-   "headline_ar": "السعر 1.41 جوه النطاق التقريبي (0.71 إلى 1.66)، والنطاق محسوب على متوسط أرباح 2024-2025 قبل التراجع الأخير، مش على أرباح آخر 12 شهر.",
-   "lines_ar": [
-    "أرباح الشركة كانت مستقرة حوالي 85 لـ 93 مليون جنيه في 2024 و2025 (ربح السهم 0.127 و0.116)، بس أول 9 شهور 2026 نزلت 47.4% لـ 60.7 مليون، حسب إفصاحات الشركة.",
-    "تفصيلة مهمة: أرباح 2025 كلها (83.9 مليون) أقل من أول 9 شهور 2025 (115.5 مليون)، يعني الربع الأخير من 2025 كان خسارة حوالي 31.6 مليون، وعشان كده ربح آخر 12 شهر واطي جدًا؛ بس أرباح أول 9 شهور 2026 لو اتكررت بنفس الوتيرة لآخر السنة هتبقى حوالي 81 مليون، قريبة من مستوى 2024-2025.",
-    "حساسية: ربح آخر 12 شهر المجمع حوالي 29.1 مليون (سنة 2025 كلها 83.9 ناقص أول 9 شهور 2025 البالغ 115.5 زائد أول 9 شهور 2026 البالغ 60.7)، يعني ربح سهم حوالي 0.04 على 730 مليون سهم، وبنفس المكررات النطاق هيبقى حوالي 0.23 لـ 0.55 (الوسط 0.35)، والسعر 1.41 فوقه. عشان كده النطاق الأساسي معمول على أرباح 2024-2025.",
-    "المقارن الوحيد المقروء في المقاولات المصرية هو اوراسكوم كونستراكشون (مكرر حوالي 5.9، 26 نوفمبر) ودي شركة عالمية أكبر بكتير، فاستخدمناها كحد أدنى مع مكررات البورصة المرجعية للشركات غير المالية (8.9 و13.7، رقم معلن).",
-    "مجلس الإدارة وافق في أكتوبر 2026 على مقترح زيادة رأس المال: اكتتاب نقدي 475 مليون بالقيمة الاسمية جنيه واحد + أسهم مجانية 362.6 مليون سهم ممولة من الأرباح المرحلة؛ لسه محتاج موافقة الجمعية والرقابة المالية، فعدد الأسهم ممكن يوصل لحوالي 1.57 مليار، وكل الأرقام على العدد الحالي 730 مليون سهم.",
-    "لو التراجع في الأرباح استمر أو الزيادة اتنفذت، النطاق ده مش صالح.",
-    "تواريخ الأسعار: المكررات المرجعية المستخدمة بتاريخ 24-27 نوفمبر 2026، وسعر السهم في الكارت إغلاق 1 ديسمبر 2026."
-   ],
-   "method_ar": "الطريقة: مكرر ربحية (السعر على ربح السهم) من 5.9 لـ 13.7 على متوسط ربح السهم 2024-2025 البالغ 0.12، لأن أرباح 2026 نازلة. النقاط التلاتة من مصادر مختلفة (مجموعة هجينة مش إحصاء واحد): الأدنى 5.9 من مقاول واحد مقروء (أوراسكوم كونستراكشون)، والوسط 8.9 هو الربع الأول والأعلى 13.7 هو وسيط مكررات البورصة المرجعية للشركات غير المالية."
+  ],
+  "peer_stats": {
+    "note": "single readable listed contractor peer; EGX non-finance reference multiples (8.9 / 13.7, published) used for base and high"
+  },
+  "sources": [
+    {
+      "label": "Hapi: FY2025 consolidated profit 92.887m, EPS 0.116 vs 0.127",
+      "url": "https://hapijournal.com/2026/04/05/",
+      "date": "2026-04-05"
+    },
+    {
+      "label": "Arab Finance: FY2025 consolidated net 83.875m vs 92.127m",
+      "url": "https://www.arabfinance.com/ar/news/newdetails/",
+      "date": "2026-04-05"
+    },
+    {
+      "label": "Al Mal: 9M 2026 profit 60.65m consolidated (-47.5%), standalone 44.46m",
+      "url": "https://almalnews.com/2148069/",
+      "date": "2026-11-18"
+    },
+    {
+      "label": "Arab Finance: 9M 2026 profit 63.13m",
+      "url": "https://www.arabfinance.com/ar/news/newdetails/",
+      "date": "2026-11"
+    },
+    {
+      "label": "Egyin: board approves capital increase plan (475m rights + 362.6m bonus), 14 Oct 2026",
+      "url": "https://www.egyin.com/article/153916",
+      "date": "2026-10-15"
+    },
+    {
+      "label": "TradingView scanner (price, shares, ORAS multiple)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    }
+  ],
+  "open_caveats": [
+    "two news versions of FY25 profit (83.875m consolidated vs 92.887m 'with minority'); EPS prints 0.116/0.127 used instead",
+    "9M26 attributable vs consolidated not cleanly split (63.13m vs 60.65m)",
+    "the range rests on 2024-2025 earnings; the TTM is much weaker (RAYA pre-decline pattern)",
+    "proposed capital increase not yet confirmed by the exchange; no ex date"
+  ],
+  "below_range_pct": null,
+  "hold_record": {
+    "reason": "checked_and_wrong",
+    "reason_detail": "ttm_understated_29_percent",
+    "sentence_ar": "الرقم اللي كانت الكارت مبنية عليه مش مطابق لقوائم الشركة، فمكرر الربحية والنطاق اتشالوا لحد ما الرقم يتصحح من القوائم.",
+    "held_at": "2026-12-07",
+    "held_by": "ttm basis audit",
+    "note_ar": "الكارت كانت بتحسب آخر 12 شهر بحوالي 29.0 مليون جنيه؛ قوائم الشركة بتطلع 41,063,541 جنيه (83,875,140 + 63,130,682 - 105,942,281) على نصيب مساهمي الأم.",
+    "cut": {
+      "range": {
+        "low": 0.71,
+        "base": 1.08,
+        "high": 1.66
+      },
+      "eps": {
+        "base": 0.12,
+        "basis": "average attributable EPS FY2024 0.127 + FY2025 0.116 (company income statements via Hapi) = 0.1215; TTM consolidated ~ EGP 29.0m (FY25 83.9 - 9M25 115.5 + 9M26 60.7; consolidated basis stated because news does not cleanly split attributable) shows the 2026 decline: Q4-2025 implied loss ~31.6m, 9M26 annualized ~81m near the 2024-25 level",
+        "shares_bn": 0.73007,
+        "shares_status": "TradingView scanner 26 Nov 2026; board-proposed capital increase (475m cash at par 1.0 + 362.6m bonus shares) not yet approved by GA/FRA"
+      },
+      "multiples": {
+        "low": 5.88,
+        "base": 8.9,
+        "high": 13.7,
+        "labels": {
+          "low": "أوراسكوم كونستراكشون: مكرر مقاول واحد مقروء (مش إحصاء قطاع)",
+          "base": "الربع الأول (Q1) لمكررات البورصة للشركات غير المالية، رقم مرجعي معلن",
+          "high": "وسيط مكررات البورصة للشركات غير المالية، رقم مرجعي معلن"
+        }
+      },
+      "headline_ar": "السعر 1.41 جوه النطاق التقريبي (0.71 إلى 1.66)، والنطاق محسوب على متوسط أرباح 2024-2025 قبل التراجع الأخير، مش على أرباح آخر 12 شهر.",
+      "lines_ar": [
+        "أرباح الشركة كانت مستقرة حوالي 85 لـ 93 مليون جنيه في 2024 و2025 (ربح السهم 0.127 و0.116)، بس أول 9 شهور 2026 نزلت 47.4% لـ 60.7 مليون، حسب إفصاحات الشركة.",
+        "تفصيلة مهمة: أرباح 2025 كلها (83.9 مليون) أقل من أول 9 شهور 2025 (115.5 مليون)، يعني الربع الأخير من 2025 كان خسارة حوالي 31.6 مليون، وعشان كده ربح آخر 12 شهر واطي جدًا؛ بس أرباح أول 9 شهور 2026 لو اتكررت بنفس الوتيرة لآخر السنة هتبقى حوالي 81 مليون، قريبة من مستوى 2024-2025.",
+        "حساسية: ربح آخر 12 شهر المجمع حوالي 29.1 مليون (سنة 2025 كلها 83.9 ناقص أول 9 شهور 2025 البالغ 115.5 زائد أول 9 شهور 2026 البالغ 60.7)، يعني ربح سهم حوالي 0.04 على 730 مليون سهم، وبنفس المكررات النطاق هيبقى حوالي 0.23 لـ 0.55 (الوسط 0.35)، والسعر 1.41 فوقه. عشان كده النطاق الأساسي معمول على أرباح 2024-2025.",
+        "المقارن الوحيد المقروء في المقاولات المصرية هو اوراسكوم كونستراكشون (مكرر حوالي 5.9، 26 نوفمبر) ودي شركة عالمية أكبر بكتير، فاستخدمناها كحد أدنى مع مكررات البورصة المرجعية للشركات غير المالية (8.9 و13.7، رقم معلن).",
+        "مجلس الإدارة وافق في أكتوبر 2026 على مقترح زيادة رأس المال: اكتتاب نقدي 475 مليون بالقيمة الاسمية جنيه واحد + أسهم مجانية 362.6 مليون سهم ممولة من الأرباح المرحلة؛ لسه محتاج موافقة الجمعية والرقابة المالية، فعدد الأسهم ممكن يوصل لحوالي 1.57 مليار، وكل الأرقام على العدد الحالي 730 مليون سهم.",
+        "لو التراجع في الأرباح استمر أو الزيادة اتنفذت، النطاق ده مش صالح.",
+        "تواريخ الأسعار: المكررات المرجعية المستخدمة بتاريخ 24-27 نوفمبر 2026، وسعر السهم في الكارت إغلاق 1 ديسمبر 2026."
+      ],
+      "method_ar": "الطريقة: مكرر ربحية (السعر على ربح السهم) من 5.9 لـ 13.7 على متوسط ربح السهم 2024-2025 البالغ 0.12، لأن أرباح 2026 نازلة. النقاط التلاتة من مصادر مختلفة (مجموعة هجينة مش إحصاء واحد): الأدنى 5.9 من مقاول واحد مقروء (أوراسكوم كونستراكشون)، والوسط 8.9 هو الربع الأول والأعلى 13.7 هو وسيط مكررات البورصة المرجعية للشركات غير المالية."
+    }
   }
- }
 }

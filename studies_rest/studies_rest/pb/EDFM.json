@@ -1,7 +1,7 @@
 {
   "code": "EDFM",
   "name_ar": "مطاحن شرق الدلتا",
-  "price": 353,
+  "price": 356,
   "status": "range",
   "basis": "مكرر الربحية من 12.7925 لـ 17.065 على ربح السهم 36.56 جنيه",
   "range": {
@@ -15,8 +15,8 @@
   "above_range_flag": false,
   "above_range_pct": null,
   "below_range_flag": true,
-  "below_range_pct": -24.5,
-  "headline_ar": "السعر 353.00 تحت النطاق التقريبي (467.66 إلى 623.85) بحوالي 24.5%.",
+  "below_range_pct": -23.9,
+  "headline_ar": "السعر 356.00 تحت النطاق التقريبي (467.66 إلى 623.85) بحوالي 23.9%.",
   "multiples": {
     "low": 12.7925,
     "base": 14.055,
@@ -106,5 +106,5 @@
   "tier": 3,
   "review_status": "PASS (market reviewer 03:17)",
   "as_of": "2026-11-26",
-  "price_date": "2026-12-06"
+  "price_date": "2026-12-07"
 }

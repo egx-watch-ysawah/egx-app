@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-07T19:07:24+02:00",
- "as_of_close": "2026-12-06",
+ "generated_at": "2026-12-07T20:40:12+02:00",
+ "as_of_close": "2026-12-07",
  "counters": {
   "discovered": 27976,
   "worked": 14624,
@@ -19,12 +19,12 @@
    "price": 13.63,
    "level": null,
    "close_time": "2026-12-07T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 7 ديسمبر 2026",
    "vol_ratio": 3.55,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
-   "vol_basis": "tv_not_final",
+   "vol_basis": "tv_final",
    "backtest": {
     "n": 1523,
     "move5_pct": 53.8,
@@ -43,10 +43,10 @@
    "price": 27.3,
    "level": 26.98,
    "close_time": "2026-12-07T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 7 ديسمبر 2026",
    "vol_ratio": 2.05,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
    "vol_basis": null,
    "backtest": {
@@ -67,12 +67,13 @@
    "price": 29.98,
    "level": 28.67,
    "close_time": "2026-12-07T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "price_unconfirmed",
+   "status_ar": "إقفال 7 ديسمبر 2026 (قيد التأكيد)",
    "vol_ratio": 3.45,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
-   "vol_basis": "tv_not_final",
+   "vol_basis": "tv_final",
+   "price_unconfirmed": true,
    "backtest": {
     "n": 1523,
     "move5_pct": 53.8,
@@ -91,12 +92,13 @@
    "price": 29.98,
    "level": null,
    "close_time": "2026-12-07T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "price_unconfirmed",
+   "status_ar": "إقفال 7 ديسمبر 2026 (قيد التأكيد)",
    "vol_ratio": 3.45,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
-   "vol_basis": "tv_not_final",
+   "vol_basis": "tv_final",
+   "price_unconfirmed": true,
    "backtest": {
     "n": 1523,
     "move5_pct": 53.8,
@@ -115,12 +117,12 @@
    "price": 16.12,
    "level": null,
    "close_time": "2026-12-07T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 7 ديسمبر 2026",
    "vol_ratio": 7.5,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
-   "vol_basis": "tv_not_final",
+   "vol_basis": "tv_final",
    "backtest": {
     "n": 1523,
     "move5_pct": 53.8,
@@ -139,12 +141,12 @@
    "price": 236.85,
    "level": null,
    "close_time": "2026-12-07T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 7 ديسمبر 2026",
    "vol_ratio": 4.79,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
-   "vol_basis": "tv_not_final",
+   "vol_basis": "tv_final",
    "backtest": {
     "n": 1523,
     "move5_pct": 53.8,
@@ -163,10 +165,10 @@
    "price": 11.75,
    "level": 11.64,
    "close_time": "2026-12-07T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 7 ديسمبر 2026",
    "vol_ratio": 1.9,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
    "vol_basis": null,
    "backtest": {
@@ -197,30 +199,16 @@
   "basis_ar": "نفس الاختبار والأساس: 96 سهم، إقفال بس، كل الأيام لنفس الأسهم، على نفس شروط المولّد: بنتخطى يوم الإشارة لو الشمعة مش صالحة أو الحجم صفر أو الحركة فوق 12% عن إقفال اليوم اللي قبله. تشبع بيع: RSI نزل تحت 30 بعد ما كان 30 أو فوق."
  },
  "build": {
-  "built_at_cairo": "2026-12-07T19:07:24+02:00",
-  "as_of_close": "2026-12-06",
+  "built_at_cairo": "2026-12-07T20:40:12+02:00",
+  "as_of_close": "2026-12-07",
   "signals_date": "2026-12-07",
-  "basis": "tv_close",
-  "official_missing": [
-   "2026-12-07"
-  ],
+  "basis": "official",
+  "official_missing": [],
   "flow": {
-   "status": "paused",
-   "last_data_date": "2026-12-06",
+   "status": "fresh",
+   "last_data_date": "2026-12-07",
    "source": "Starta history + stored TradingView closes (volume final), institutional flow rules",
-   "label_ar": "إشارات السيولة موقوفة: آخر بيانات 6 ديسمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
-  },
-  "tv_close": {
-   "date": "2026-12-07",
-   "chain": [
-    "2026-12-07"
-   ],
-   "gap": null,
-   "source": "TradingView scan (delayed 15 min)",
-   "cutoff_cairo": "15:20",
-   "rows": 210,
-   "volume_rules": true,
-   "held_for_starta": []
+   "label_ar": null
   }
  }
 }

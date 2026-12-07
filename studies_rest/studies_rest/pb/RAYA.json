@@ -1,206 +1,207 @@
 {
- "code": "RAYA",
- "name_ar": "راية القابضة للاستثمارات المالية",
- "tier": 3,
- "status": "range",
- "as_of": "2026-11-26",
- "price": 6.06,
- "price_date": "2026-11-26",
- "basis": "sum of the parts on last-12-months core profit (reference range, not a headline value)",
- "review_status": "PASS (RAYA v4 + sensitivity correction)",
- "range": {
-  "low": 3.59,
-  "base": 4.52,
-  "high": 5.45
- },
- "width_pct": 51.8,
- "width_definition": "high/low - 1",
- "price_marker": "above",
- "above_range_flag": true,
- "above_range_pct": 11.2,
- "second_line": {
-  "label_ar": "على أرباح 2025 قبل الانخفاض",
+  "code": "RAYA",
+  "name_ar": "راية القابضة للاستثمارات المالية",
+  "tier": 3,
+  "status": "range",
+  "as_of": "2026-11-26",
+  "price": 6.41,
+  "price_date": "2026-12-07",
+  "basis": "sum of the parts on last-12-months core profit (reference range, not a headline value)",
+  "review_status": "PASS (RAYA v4 + sensitivity correction)",
   "range": {
-   "low": 5.59,
-   "base": 7.07,
-   "high": 8.56
+    "low": 3.59,
+    "base": 4.52,
+    "high": 5.45
   },
-  "price_marker": "inside",
-  "line_ar": "على أرباح 2025 قبل الانخفاض: 5.59 إلى 8.56، والسعر جواه."
- },
- "eps": {
-  "ltm_core_profit_m": 1624.5,
-  "ltm_factor_vs_FY2025": 0.628,
-  "derivation": "Q4 2025 = 2,588 - 1,632 = 956; 9M 2026 core = 1,119 - 450.5 (one-off Asatool gain) = 668.5; LTM core = 1,624.5; factor 1,624.5 / 2,588",
-  "shares_bn": 4.283,
-  "shares_status": "confirmed by FY2025 investor presentation; no bonus or split found"
- },
- "parts": {
-  "derived_fy2025_profit_bn": {
-   "RIT": 2.2,
-   "Aman_100pct": 0.79,
-   "Aman_76pct": 0.599,
-   "Trade": 0.37,
-   "RCX_100pct": 0.31,
-   "others": 0.21,
-   "holding_consolidation_line": -0.98
+  "width_pct": 51.8,
+  "width_definition": "high/low - 1",
+  "price_marker": "above",
+  "above_range_flag": true,
+  "above_range_pct": 17.6,
+  "second_line": {
+    "label_ar": "على أرباح 2025 قبل الانخفاض",
+    "range": {
+      "low": 5.59,
+      "base": 7.07,
+      "high": 8.56
+    },
+    "price_marker": "inside",
+    "line_ar": "على أرباح 2025 قبل الانخفاض: 5.59 إلى 8.56، والسعر جواه."
   },
-  "provenance": "shares of group profit are read from a CHART in the investor presentation; RIT 'more than 2.2bn' is a company statement (a floor); every EGP part profit and the -0.98bn line are DERIVED, not published. 2026 profit by company is not published.",
-  "operating_multiples": {
-   "low": 8.9,
-   "base": 11.3,
-   "high": 13.7,
-   "label": "EGX non-finance P/E, Q1 to median, 36 stocks, 26 Nov (own calc)"
+  "eps": {
+    "ltm_core_profit_m": 1624.5,
+    "ltm_factor_vs_FY2025": 0.628,
+    "derivation": "Q4 2025 = 2,588 - 1,632 = 956; 9M 2026 core = 1,119 - 450.5 (one-off Asatool gain) = 668.5; LTM core = 1,624.5; factor 1,624.5 / 2,588",
+    "shares_bn": 4.283,
+    "shares_status": "confirmed by FY2025 investor presentation; no bonus or split found"
   },
-  "aman_multiples": {
-   "low": 11.6,
-   "base": 15.0,
-   "high": 18.4,
-   "label": "peers Valu 20.5, Fawry 17.7, PagSeguro 5.5, StoneCo 3.3; median to Q3 is a judgment"
+  "parts": {
+    "derived_fy2025_profit_bn": {
+      "RIT": 2.2,
+      "Aman_100pct": 0.79,
+      "Aman_76pct": 0.599,
+      "Trade": 0.37,
+      "RCX_100pct": 0.31,
+      "others": 0.21,
+      "holding_consolidation_line": -0.98
+    },
+    "provenance": "shares of group profit are read from a CHART in the investor presentation; RIT 'more than 2.2bn' is a company statement (a floor); every EGP part profit and the -0.98bn line are DERIVED, not published. 2026 profit by company is not published.",
+    "operating_multiples": {
+      "low": 8.9,
+      "base": 11.3,
+      "high": 13.7,
+      "label": "EGX non-finance P/E, Q1 to median, 36 stocks, 26 Nov (own calc)"
+    },
+    "aman_multiples": {
+      "low": 11.6,
+      "base": 15.0,
+      "high": 18.4,
+      "label": "peers Valu 20.5, Fawry 17.7, PagSeguro 5.5, StoneCo 3.3; median to Q3 is a judgment"
+    },
+    "RACC": {
+      "value_bn": 0.96,
+      "basis": "market value, not a valuation: 7.80 x 205m shares x 59.9%",
+      "shares_status": "205m is from 31 Dec 2025; may have changed after the May 2026 free shares and treasury cancellation: unconfirmed"
+    }
   },
-  "RACC": {
-   "value_bn": 0.96,
-   "basis": "market value, not a valuation: 7.80 x 205m shares x 59.9%",
-   "shares_status": "205m is from 31 Dec 2025; may have changed after the May 2026 free shares and treasury cancellation: unconfirmed"
-  }
- },
- "sensitivities": {
-  "valu_only_aman_18_to_20x": {
-   "low": 4.15,
-   "base": 4.87,
-   "high": 5.59,
-   "price_vs_top_pct": 8.4,
-   "note": "main sensitivity; Valu is the nearest Aman peer"
+  "sensitivities": {
+    "valu_only_aman_18_to_20x": {
+      "low": 4.15,
+      "base": 4.87,
+      "high": 5.59,
+      "price_vs_top_pct": 8.4,
+      "note": "main sensitivity; Valu is the nearest Aman peer"
+    },
+    "rit_2_5bn": {
+      "range": "about 3.6 / 4.5 / 5.5 (barely moves: the holding line is a residual of the reported 2.588bn and becomes about -1.28bn)"
+    },
+    "what_matters": [
+      "Aman's own profit (not disclosed)",
+      "whether the holding/consolidation line recurs",
+      "the single LTM factor 0.628 applied to all parts"
+    ]
   },
-  "rit_2_5bn": {
-   "range": "about 3.6 / 4.5 / 5.5 (barely moves: the holding line is a residual of the reported 2.588bn and becomes about -1.28bn)"
+  "implied_aman": {
+    "at_mid_operating_value": {
+      "operating_value_bn": 12.8,
+      "aman_value_bn": 12.2,
+      "aman_multiple_on_derived_ltm_profit": 32
+    },
+    "at_top_operating_value": {
+      "operating_value_bn": 15.5,
+      "aman_value_bn": 9.5,
+      "aman_multiple_on_derived_ltm_profit": 25
+    }
   },
-  "what_matters": [
-   "Aman's own profit (not disclosed)",
-   "whether the holding/consolidation line recurs",
-   "the single LTM factor 0.628 applied to all parts"
-  ]
- },
- "implied_aman": {
-  "at_mid_operating_value": {
-   "operating_value_bn": 12.8,
-   "aman_value_bn": 12.2,
-   "aman_multiple_on_derived_ltm_profit": 32
+  "peers": [
+    {
+      "name": "Valu",
+      "pe": 20.5,
+      "date": "2026-11-26",
+      "source": "price 9.26 / TTM EPS 0.45 (Zawya 13 Mar FY2025 764.39m; 9M release https://www.zawya.com/en/press-release/companies-news/valu-reports-outstanding-9m-2026-results-2277463)"
+    },
+    {
+      "name": "Fawry",
+      "pe": 17.7,
+      "date": "2026-11-26",
+      "source": "own calc"
+    },
+    {
+      "name": "PagSeguro",
+      "pe": 5.5,
+      "date": "2026-11-28",
+      "source": "themarketsdaily"
+    },
+    {
+      "name": "StoneCo",
+      "pe": 3.3,
+      "date": "2026-11-28",
+      "source": "MarketBeat"
+    }
+  ],
+  "peer_stats": {
+    "n": 4,
+    "median": 11.6,
+    "q3": 18.4,
+    "note": "median to Q3 is a judgment; Valu alone gives 18 to 20x"
   },
-  "at_top_operating_value": {
-   "operating_value_bn": 15.5,
-   "aman_value_bn": 9.5,
-   "aman_multiple_on_derived_ltm_profit": 25
-  }
- },
- "peers": [
-  {
-   "name": "Valu",
-   "pe": 20.5,
-   "date": "2026-11-26",
-   "source": "price 9.26 / TTM EPS 0.45 (Zawya 13 Mar FY2025 764.39m; 9M release https://www.zawya.com/en/press-release/companies-news/valu-reports-outstanding-9m-2026-results-2277463)"
-  },
-  {
-   "name": "Fawry",
-   "pe": 17.7,
-   "date": "2026-11-26",
-   "source": "own calc"
-  },
-  {
-   "name": "PagSeguro",
-   "pe": 5.5,
-   "date": "2026-11-28",
-   "source": "themarketsdaily"
-  },
-  {
-   "name": "StoneCo",
-   "pe": 3.3,
-   "date": "2026-11-28",
-   "source": "MarketBeat"
-  }
- ],
- "peer_stats": {
-  "n": 4,
-  "median": 11.6,
-  "q3": 18.4,
-  "note": "median to Q3 is a judgment; Valu alone gives 18 to 20x"
- },
- "headline_ar": "السعر 6.06 فوق النطاق التقريبي (3.59 إلى 5.45) بحوالي 11% على أرباح آخر 12 شهر.",
- "method_ar": "الطريقة: قيمة الأجزاء. كل شركة تابعة بمكرر ربحية يناسبها (من 8.9 لـ 13.7 مرة للشركات التشغيلية، ومن 11.6 لـ 18.4 مرة لأمان)، وراية سي إكس بسعرها في البورصة (0.96 مليار).",
- "lines_ar": [
-  "على أرباح 2025 قبل الانخفاض: 5.59 إلى 8.56، والسعر جواه.",
-  "السعر الحالي يفترض إن أمان متقيّمة بحوالي 32 مرة ربحها المقدّر (حوالي 12.2 مليار) عند الوسط، وحوالي 25 مرة عند الأعلى.",
-  "أرباح الشركات التابعة مش منشورة. الأرقام مقدّرة من رسم بياني في عرض المستثمرين وتصريح إن ربح راية لتكنولوجيا المعلومات أكتر من 2.2 مليار، وبند التجميع (ناقص 0.98 مليار) هو الباقي.",
-  "لو أمان اتحسبت على مكرر فاليو لوحده (18 لـ 20 مرة) النطاق 4.15 إلى 5.59، والسعر لسه فوقه بحوالي 8%.",
-  "الأهم في النتيجة: ربح أمان الفعلي (مش معلن)، وهل بند التجميع بيتكرر، ومعامل آخر 12 شهر الواحد (0.628).",
-  "عدد أسهم راية سي إكس (205 مليون) من آخر 2025، وممكن يكون اتغير بعد الأسهم المجانية وإلغاء أسهم الخزينة في مايو 2026. غير مؤكد."
- ],
- "confidence_ar": "ثقة ضعيفة جدا إلى ضعيفة: أرباح الأجزاء مقدّرة مش منشورة، ومعامل واحد لكل الأجزاء، والنطاق مرجع مش رقم مؤكد.",
- "confidence_level": "very_weak_to_weak",
- "sources": [
-  {
-   "label": "Investor presentation FY2025",
-   "url": "https://rayacorp.com/wp-content/uploads/2026/07/RH-Investor-Presentation-FY2025.pdf",
-   "date": "2026-07"
-  },
-  {
-   "label": "9M 2026 earnings release (Raya)",
-   "url": "https://foudalens.com/disclosures/RAYA.CA/financial_statement/2026-11-12_297518_2.pdf",
-   "date": "2026-11-11"
-  },
-  {
-   "label": "9M 2026 release (Raya site)",
-   "url": "https://rayacorp.com/raya-holding-reports-egp-49-8-billion-in-revenues-for-9m-2026-up-9-5-year-on-year/",
-   "date": "2026-11-12"
-  },
-  {
-   "label": "Raya IT profit 'more than 2.2bn' (Ahram)",
-   "url": "https://gate.ahram.org.eg/News/5722936.aspx",
-   "date": "2026-07-01"
-  },
-  {
-   "label": "Raya IT 9M revenue (Fintechgate)",
-   "url": "https://www.fintechgate.net/257296",
-   "date": "2026-11-12"
-  },
-  {
-   "label": "Aman 9M revenue (Fintechgate)",
-   "url": "https://www.fintechgate.net/257255",
-   "date": "2026-11-12"
-  },
-  {
-   "label": "Aman 9M revenue (Zawya)",
-   "url": "https://www.zawya.com/en/capital-markets/egypt-aman-holding-delivers-23-yoy-higher-consolidated-revenues-in-9-months-2388493",
-   "date": "2026-11-19"
-  },
-  {
-   "label": "H1 2026 profit (Zawya)",
-   "url": "https://www.zawya.com/en/capital-markets/equities/egypt-raya-holding-registers-17.15-drop-in-h1-2026-consolidated-profits-449780",
-   "date": "2026-08"
-  },
-  {
-   "label": "Aman IPO plan (Zawya)",
-   "url": "https://www.zawya.com/en/economy/aman-holding-mulls-offering-20-stake-on-egyptian-exchange-in-q4-2027-2392990",
-   "date": "2026"
-  },
-  {
-   "label": "Group 9M gain 450.5m and Q3 profit (CNBC Arabia)",
-   "url": "https://www.cnbcarabia.com/",
-   "date": "2026-11-12",
-   "url_status": "partial: full URL not kept in my notes; find by outlet and date"
-  },
-  {
-   "label": "RACC 9M profit 253.18m (Amwal Al Ghad)",
-   "url": "https://www.amwalalghad.com/",
-   "date": "2026-11-11",
-   "url_status": "partial: full URL not kept in my notes; find by outlet and date"
-  }
- ],
- "open_caveats": [
-  "part profits derived, not published",
-  "one LTM factor for all parts",
-  "holding line -0.98bn is a residual",
-  "RACC 205m shares unconfirmed after May 2026 actions",
-  "Aman 9M profit not disclosed"
- ]
+  "headline_ar": "السعر 6.41 فوق النطاق التقريبي (3.59 إلى 5.45) بحوالي 18% على أرباح آخر 12 شهر.",
+  "method_ar": "الطريقة: قيمة الأجزاء. كل شركة تابعة بمكرر ربحية يناسبها (من 8.9 لـ 13.7 مرة للشركات التشغيلية، ومن 11.6 لـ 18.4 مرة لأمان)، وراية سي إكس بسعرها في البورصة (0.96 مليار).",
+  "lines_ar": [
+    "على أرباح 2025 قبل الانخفاض: 5.59 إلى 8.56، والسعر جواه.",
+    "السعر الحالي يفترض إن أمان متقيّمة بحوالي 32 مرة ربحها المقدّر (حوالي 12.2 مليار) عند الوسط، وحوالي 25 مرة عند الأعلى.",
+    "أرباح الشركات التابعة مش منشورة. الأرقام مقدّرة من رسم بياني في عرض المستثمرين وتصريح إن ربح راية لتكنولوجيا المعلومات أكتر من 2.2 مليار، وبند التجميع (ناقص 0.98 مليار) هو الباقي.",
+    "لو أمان اتحسبت على مكرر فاليو لوحده (18 لـ 20 مرة) النطاق 4.15 إلى 5.59، والسعر لسه فوقه بحوالي 15%.",
+    "الأهم في النتيجة: ربح أمان الفعلي (مش معلن)، وهل بند التجميع بيتكرر، ومعامل آخر 12 شهر الواحد (0.628).",
+    "عدد أسهم راية سي إكس (205 مليون) من آخر 2025، وممكن يكون اتغير بعد الأسهم المجانية وإلغاء أسهم الخزينة في مايو 2026. غير مؤكد."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا إلى ضعيفة: أرباح الأجزاء مقدّرة مش منشورة، ومعامل واحد لكل الأجزاء، والنطاق مرجع مش رقم مؤكد.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "Investor presentation FY2025",
+      "url": "https://rayacorp.com/wp-content/uploads/2026/07/RH-Investor-Presentation-FY2025.pdf",
+      "date": "2026-07"
+    },
+    {
+      "label": "9M 2026 earnings release (Raya)",
+      "url": "https://foudalens.com/disclosures/RAYA.CA/financial_statement/2026-11-12_297518_2.pdf",
+      "date": "2026-11-11"
+    },
+    {
+      "label": "9M 2026 release (Raya site)",
+      "url": "https://rayacorp.com/raya-holding-reports-egp-49-8-billion-in-revenues-for-9m-2026-up-9-5-year-on-year/",
+      "date": "2026-11-12"
+    },
+    {
+      "label": "Raya IT profit 'more than 2.2bn' (Ahram)",
+      "url": "https://gate.ahram.org.eg/News/5722936.aspx",
+      "date": "2026-07-01"
+    },
+    {
+      "label": "Raya IT 9M revenue (Fintechgate)",
+      "url": "https://www.fintechgate.net/257296",
+      "date": "2026-11-12"
+    },
+    {
+      "label": "Aman 9M revenue (Fintechgate)",
+      "url": "https://www.fintechgate.net/257255",
+      "date": "2026-11-12"
+    },
+    {
+      "label": "Aman 9M revenue (Zawya)",
+      "url": "https://www.zawya.com/en/capital-markets/egypt-aman-holding-delivers-23-yoy-higher-consolidated-revenues-in-9-months-2388493",
+      "date": "2026-11-19"
+    },
+    {
+      "label": "H1 2026 profit (Zawya)",
+      "url": "https://www.zawya.com/en/capital-markets/equities/egypt-raya-holding-registers-17.15-drop-in-h1-2026-consolidated-profits-449780",
+      "date": "2026-08"
+    },
+    {
+      "label": "Aman IPO plan (Zawya)",
+      "url": "https://www.zawya.com/en/economy/aman-holding-mulls-offering-20-stake-on-egyptian-exchange-in-q4-2027-2392990",
+      "date": "2026"
+    },
+    {
+      "label": "Group 9M gain 450.5m and Q3 profit (CNBC Arabia)",
+      "url": "https://www.cnbcarabia.com/",
+      "date": "2026-11-12",
+      "url_status": "partial: full URL not kept in my notes; find by outlet and date"
+    },
+    {
+      "label": "RACC 9M profit 253.18m (Amwal Al Ghad)",
+      "url": "https://www.amwalalghad.com/",
+      "date": "2026-11-11",
+      "url_status": "partial: full URL not kept in my notes; find by outlet and date"
+    }
+  ],
+  "open_caveats": [
+    "part profits derived, not published",
+    "one LTM factor for all parts",
+    "holding line -0.98bn is a residual",
+    "RACC 205m shares unconfirmed after May 2026 actions",
+    "Aman 9M profit not disclosed"
+  ],
+  "below_range_pct": null
 }
