@@ -8,6 +8,11 @@ self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET')return;c
 const fonts=u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com';
 if(u.hostname!==location.hostname&&!fonts)return;
 if(u.pathname.endsWith('sw.js'))return;
+// app.js is the one file that names every chunk: served from cache it can point at chunk files a newer build deleted,
+// so it is network-first (a revalidated 304 when unchanged) and only falls back to the cached copy when offline.
+if(/\/app\.js$/.test(u.pathname)){
+ e.respondWith(fetch(q,{cache:'no-cache'}).then(r=>{const c=r.clone();if(r.ok)caches.open(V).then(x=>x.put(q,c));return r}).catch(()=>caches.match(q,{ignoreSearch:true}).then(r=>r||caches.match('./'))));
+ return}
 if(isStatic(u)&&!/\.json$/.test(u.pathname)){
  // stale-while-revalidate: serve cache now, refresh in background
  e.respondWith(caches.open(V).then(c=>c.match(q,{ignoreSearch:false}).then(hit=>{
