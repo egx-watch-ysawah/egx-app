@@ -74,9 +74,13 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
                 for i, orig in enumerate(d[k]):
                     s_ = m.get(i)
                     if s_ is None: out.append(orig); continue
-                    if ct.render_field(s_, c_old, k) != orig: log['skipped_roundtrip'].append([code, k, i])  # reworded template: pb shows what the app shows
+                    # BRIDGE, deleted in pass 2: a template field that does not reproduce the line it is mapped to is not
+                    # that line's template, so the card's own text is carried through untouched instead of being re-rendered.
+                    # An empty render never deletes a line either: a reprice may move numbers, never drop a warning it cannot author.
+                    if ct.render_field(s_, c_old, k) != orig:
+                        log['skipped_roundtrip'].append([code, k, i]); out.append(orig); continue
                     n = ct.render_field(s_, c, k)
-                    if n: out.append(n)
+                    out.append(n if n else orig)
                 if out != d[k]: log['text_changed'].append([code, k]); d[k] = out
             elif isinstance(tv, str):
                 if ct.render_field(tv, c_old, k) != d[k]: log['skipped_roundtrip'].append([code, k])
