@@ -275,6 +275,18 @@
    "source": "studies_rest/studies_rest/pb/SUGR.json basis, lines_ar and the printed-profit sensitivity line",
    "state": "sourced_status_no_valuation",
    "verification": "written 7 Dec 2026 from studies_rest/studies_rest/pb/SUGR.json (basis, confidence_ar, lines_ar) and store/SUGR.json; Arabic wording proposed, needs a native review"
+  },
+  "OCPH": {
+   "display": "label_only",
+   "dto_row": true,
+   "figures": null,
+   "label_ar": "النطاق اللي كان معروض للسهم ده اتشال لحد ما نعيد بناءه على أساس واحد: أرقام الشركات المقارنة بتاريخ 26 نوفمبر والسعر إقفال 6 ديسمبر، والطرف الأعلى بيتحرك بين 199 و238 حسب أساس شركة مقارنة لسه أساسها مش محسوم، والجملة اللي كانت بتقول إن السعر عند قاع النطاق مش صحيحة لأن السعر فوق الوسيط. فمفيش تقييم معروض دلوقتي.",
+   "label_short_ar": "النطاق متشال لحد إعادة بنائه على أساس واحد؛ أرقام المقارنة أقدم من السعر والطرف الأعلى مش محسوم.",
+   "basis": "the published band was withdrawn: peer multiples dated 26 November against a 6 December close, the top edge moves between 199 and 238 depending on one peer's unresolved basis, and the headline claim that the price sits at the band's floor is false because the price is 8.7% above the median",
+   "not_stated": "the label states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "source": "fairvalue/market_multiple_cards.json (no row), studies_rest/studies_rest/pb/OCPH.json basis, peer table and headline_ar, and the 7 Dec rebuild note",
+   "state": "sourced_status_no_valuation",
+   "verification": "written 7 Dec 2026 from the withdrawn band's own figures and the rebuild note; Arabic wording proposed, needs a native review"
   }
  }
 }
