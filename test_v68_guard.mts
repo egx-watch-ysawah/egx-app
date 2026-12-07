@@ -19,7 +19,7 @@ for(const c of codes){const x=G.displayCard(c,j),m=G.displayCard(c,null);
 
 const FL='ARAB CRST DTPP EALR EASB EOSB GRCA GSSC HBCO KWIN MAAL MOIN NARE NIPH OCPH SCFM'.split(' ');
 for(const c of FL){const dd=JSON.parse(fs.readFileSync('studies_rest/studies_rest/pb/'+c+'.json','utf8'));const h=renderToStaticMarkup(React.createElement(ClosedValuation,{code:c,price:dd.price,date:'2026-11-30',flagged:true}));
- t(c+' flagged: close-specific warning, price marked (قيد التأكيد), no range/bar/peers/old price line',h.includes('محتاج تأكيد')&&h.includes('(قيد التأكيد)')&&!h.includes('dc-rg')&&!h.includes('dc-bar')&&!h.includes('dc-det')&&!LEAK.some(l=>h.includes(l)));
+ const lab=(CN as any).STATUS_LABELS[c];t(c+' flagged: close-specific warning or recorded reason, price marked (قيد التأكيد), no range/bar/peers/old price line',(lab?h.includes(lab.slice(0,40)):h.includes('محتاج تأكيد'))&&h.includes('(قيد التأكيد)')&&!h.includes('dc-rg')&&!h.includes('dc-bar')&&!h.includes('dc-det')&&!LEAK.some(l=>h.includes(l)));
  const n=renderToStaticMarkup(React.createElement(ClosedValuation,{code:c,price:dd.price,date:'2026-11-30',flagged:false}));t(c+' unflagged: no (قيد التأكيد) marker',!n.includes('قيد التأكيد'));}
 {const h=renderToStaticMarkup(React.createElement(ClosedValuation,{code:'INFI',price:3.5,date:'2026-11-30'}));t('INFI hold card keeps price line + approved footer, no peer list',h.includes('dc-px')&&h.includes('قراءة تحليلية')&&!h.includes('dc-det'));}
 {const m=G.displayCard('UTOP',j).members||[];const u=G.displayCard('UTOP',j).unnamed||0;t('UTOP comparison: all 5 named after verified normalization, no unnamed, no tickers',m.length+u===5&&u===0&&m.every((x:string)=>/[\u0600-\u06FF]/.test(x)&&!/^[A-Z]{3,5}$/.test(x)));}
