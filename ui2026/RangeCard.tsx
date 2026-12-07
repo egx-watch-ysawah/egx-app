@@ -12,6 +12,13 @@ type Ledger = { started_at?: string; note?: string; counters?: { tracked: number
 let P: Promise<Ledger | null> | null = null;
 const load = (): Promise<Ledger | null> => P || (P = fetch('range_score_ledger.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
 const useLedger = () => { const [f, setF] = useState<Ledger | null | undefined>(undefined); useEffect(() => { let on = true; load().then(x => on && setF(x)); return () => { on = false; }; }, []); return f; };
+// Signals group of the same card: the شرارة ledger, written every close. Same rule as the range group: counts until
+// enough outcomes resolve, never a percentage on a handful. Nothing here is derived from the range ledger.
+type SigEntry = { code?: string; status?: string; signal_ar?: string };
+type SigLedger = { launched_at?: string; updated_at?: string; counters?: { discovered_stocks?: number; worked?: number; failed?: number; pending?: number }; entries?: SigEntry[]; rules?: { outcome?: string } };
+let PS: Promise<SigLedger | null> | null = null;
+const loadSignals = (): Promise<SigLedger | null> => PS || (PS = fetch('signals_live_ledger.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
+const useSignals = () => { const [f, setF] = useState<SigLedger | null | undefined>(undefined); useEffect(() => { let on = true; loadSignals().then(x => on && setF(x)); return () => { on = false; }; }, []); return f; };
 const isN = (v: any): v is number => typeof v === 'number' && isFinite(v);
 // Removed codes (removedCodes.ts) never count in the box: the code is gone from the app, so its ledger rows would otherwise keep an invisible stock in the totals. Same list the universe builders filter with.
 export const countedEntries = (L: any) => (L && Array.isArray(L.entries) ? L.entries : []).filter((e: any) => e && e.code && !isRemoved(e.code));
@@ -31,15 +38,16 @@ const big: React.CSSProperties = { display: 'block', fontSize: 22, fontWeight: 7
 const sm: React.CSSProperties = { fontSize: 12, color: '#a5aab2' };
 const note: React.CSSProperties = { fontSize: 12, color: '#a5aab2', lineHeight: 1.7, margin: '6px 0 0' };
 const T = (n: number) => <bdi dir="ltr">{n.toLocaleString('en-US')}</bdi>;
+const sig = (n: number) => (n === 1 ? 'إشارة واحدة' : n === 2 ? 'إشارتين' : n >= 3 && n <= 10 ? 'إشارات' : 'إشارة');
 
-export function RangeCard() {
-  const f = useLedger(); const [info, setInfo] = useState(false); const [open, setOpen] = useState(false);
+export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
+  const f = useLedger(); const sg = useSignals(); const [info, setInfo] = useState(false); const [open, setOpen] = useState(!!initialOpen);
   if (f === undefined) return null;
   const allEn = countedEntries(f);
   const en = allEn.filter(e => e.status !== 'excluded_event');
   const nExcl = allEn.length - en.length;
   const head = <><div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}><h3 style={{ margin: 0, fontSize: 17, color: '#e6e9ee' }}>نتيجتنا</h3><button type="button" aria-expanded={info} onClick={() => setInfo(v => !v)} style={{ minHeight: 44, padding: '0 12px', borderRadius: 10, border: '1px solid #2b323c', background: 'transparent', color: '#25b896', font: 'inherit', fontSize: 13, cursor: 'pointer' }}>إيه هو النطاق؟</button></div>{info ? <p style={{ margin: '4px 0 8px', fontSize: 13, lineHeight: 1.8, color: '#e6e9ee', background: '#0b0f12', border: '1px solid #1e252f', borderRadius: 10, padding: '8px 10px' }}>النطاق: حد أدنى وحد أعلى لسعر السهم، بنحسبهم من مقارنة السهم بشركات شبهه، أو من أرقامه هو لو مفيش شركات شبهه. مش سعر هيحصل أكيد ومش توصية.</p> : null}</>;
-  if (!f || !en.length) return <section style={card} aria-label="نتيجتنا">{head}<p style={{ ...note, fontSize: 13, margin: 0 }}>لسه مفيش نطاقات متسجلة للقياس.</p><p style={note}>مش توصية بشراء أو بيع.</p></section>;
+  if (!f || !en.length) return <section style={card} aria-label="نتيجتنا">{head}<p style={{ ...note, fontSize: 13, margin: 0 }}>لسه مفيش نطاقات متسجلة للقياس.</p>{sigBlock}<p style={note}>مش توصية بشراء أو بيع.</p></section>;
   const tracked = new Set(en.map(e => e.code)).size;
   const isRes = (e: En) => e.status === 'resolved20' || e.status === 'resolved60' || !!(e.outcome20 && isN(e.outcome20.sessions));
   const res = en.filter(isRes);
@@ -52,7 +60,7 @@ export function RangeCard() {
   const nOut = pos('above') + pos('below'), nIn = pos('inside');
   const foot = <><p style={{ ...note, borderTop: '1px solid #1e252f', paddingTop: 8, marginTop: 10 }}>العدّ بيبدأ من {dmy(f.started_at)} ومفيش تاريخ قبله. الأسعار متجمدة على إقفال {dmy(en[0].price_date)}. كل سهم له سطر واحد لكل نطاق، والرقم المنشور هو اللي بيتقاس.</p><p style={note}>سعر النطاق من <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(en[0].price_date)}.</p><p style={note}>مش توصية بشراء أو بيع.</p></>;
   const boxes = <div style={{ display: 'flex', gap: 8 }}><div style={box}><b style={big}>{T(tracked)}</b><span style={sm}>سهم نطاقه اتسجل</span></div><div style={box}><b style={big}>{T(res.length)}</b><span style={sm}>سهم عدّى عليه 20 جلسة واتحسم</span></div></div>;
-  const where = <div style={{ ...sm, margin: '10px 0 0', lineHeight: 1.8 }}>توزيع الـ{T(en.length)} وقت التسجيل: <b style={{ color: '#e6e9ee' }}>{T(pos('above'))}</b> فوق النطاق، <b style={{ color: '#e6e9ee' }}>{T(pos('inside'))}</b> جوّه، <b style={{ color: '#e6e9ee' }}>{T(pos('below'))}</b> تحت.</div>;
+  const where = <div style={{ ...sm, margin: '10px 0 0', lineHeight: 1.8 }}>توزيع الـ{T(en.length)} وقت التسجيل: <b style={{ color: '#e6e9ee' }}>{T(pos('above'))}</b> فوق النطاق، <b style={{ color: '#e6e9ee' }}>{T(pos('inside'))}</b> جوّه، <b style={{ color: '#e6e9ee' }}>{T(pos('below'))}</b> تحت{nopos ? <>{'، و'}<b style={{ color: '#e6e9ee' }}>{T(nopos)}</b> من غير علامة</> : null}.</div>;
   const exclNote = nExcl > 0 ? <div style={{ ...sm, margin: '4px 0 0', lineHeight: 1.8 }}>وفيه <bdi dir="ltr">{nExcl}</bdi> أسهم مش داخلة العدّ خالص لأنها لسه ماتداولتش، وسعرها الاسمي المكتوب على السهم مش سعر سوق.</div> : null;
   const para: React.CSSProperties = { fontSize: 13, color: '#b4bac4', lineHeight: 1.7, margin: '8px 0 0' };
   const track = (n: number) => <div style={{ height: 10, background: 'transparent', border: '1px solid #2b323c', borderRadius: 5, margin: '6px 0 4px', overflow: 'hidden' }}>{n > 0 ? <i style={{ display: 'block', height: '100%', width: Math.min(100, (n / min) * 100) + '%', background: '#a5aab2' }} /> : null}</div>;
@@ -71,14 +79,38 @@ export function RangeCard() {
   const inBlock = inOk && iy !== null
     ? <p style={para}>من الـ{T(nIn)} اللي كانوا جواه النطاق، {T(inKnown.length)} عدّت 20 جلسة، و{T(ih)} منهم (<bdi dir="ltr">{iy}%</bdi>) سعرهم لسه جوّه النطاق.{isN(zc) ? <> نطاق بالعرض ده بيحتوي السعر حوالي <bdi dir="ltr">{Math.round(zc)}%</bdi> من الوقت من غير أي ذكاء (من تاريخ الأسهم لحد {dmy(en[0].price_date)})، فلازم نبقى عند الـ<bdi dir="ltr">{Math.round(zc)}%</bdi> أو أكتر عشان الرقم يبقى له معنى. {Math.abs(iy - zc) <= 5 ? <>إحنا قريبين من مستوى الصدفة{inKnown.length < 100 ? <>، والفرق مش معتبر في {T(inKnown.length)} سهم.</> : '.'}</> : <>إحنا {iy > zc ? 'فوق' : 'تحت'} الـ<bdi dir="ltr">{Math.round(zc)}%</bdi>{inKnown.length < 100 ? <>، بس {T(inKnown.length)} سهم عينة صغيرة، فمش دليل قاطع.</> : '.'}</>}</> : <> معدل المقارنة لسه ماتحسبش.</>}</p>
     : <div style={para}>اللي كان جواه ({T(nIn)} سهم): اتحسم {T(inR.length)} من {T(min)}، لسه بدري على الحكم.{track(inR.length)}</div>;
+  // ---- signals group (same card, its own measurement) ----
+  // The ledger's counters leave out fires whose close is still قيد التأكيد (price_unconfirmed); the rows include them.
+  // One number per reader: the counters, and the excluded fires are named rather than dropped.
+  const se = sg && Array.isArray(sg.entries) ? sg.entries : [];
+  const sc = sg && sg.counters ? sg.counters : null;
+  const sigUnconf = se.filter(x => (x as any).price_unconfirmed === true).length;
+  const sigWorked = sc && isN(sc.worked) ? sc.worked : se.filter(x => x.status === 'worked').length;
+  const sigFailed = sc && isN(sc.failed) ? sc.failed : se.filter(x => x.status === 'failed').length;
+  const sigPending = sc && isN(sc.pending) ? sc.pending : se.filter(x => x.status === 'pending').length;
+  const sigCounted = sigWorked + sigFailed + sigPending;
+  const sigResolved = sigWorked + sigFailed;
+  const sigMin = 30;
+  const sigBlock = sg === undefined ? null : !se.length
+    ? <p style={{ fontSize: 13, color: '#b4bac4', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>إشارات شرارة: لسه مفيش إشارات مسجلة.</p>
+    : <div style={{ margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>
+        <p style={{ fontSize: 13, color: '#e6e9ee', margin: '0 0 6px' }}>إشارات شرارة: <bdi dir="ltr">{T(sigResolved)}</bdi> من <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة اتقيّمت</p>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <div style={box}><b style={{ ...big, color: '#25b896' }}>{T(sigWorked)}</b><span style={sm}>طلعت صح</span></div>
+          <div style={box}><b style={{ ...big, color: '#de575b' }}>{T(sigFailed)}</b><span style={sm}>طلعت غلط</span></div>
+          <div style={box}><b style={big}>{T(sigPending)}</b><span style={sm}>لسه في المدة</span></div>
+        </div>
+        <div style={sm}>{sigResolved < sigMin ? <>لسه بدري نحكم: محتاجين حوالي <bdi dir="ltr">{T(sigMin)}</bdi> إشارة خلص وقتها قبل ما نعرض نسبة.</> : null}</div>
+        {sigUnconf > 0 ? <div style={{ ...sm, marginTop: 4 }}>وفيه <bdi dir="ltr">{T(sigUnconf)}</bdi> {sig(sigUnconf)} على إقفال قيد التأكيد، مش داخلة العدّ.</div> : null}
+      </div>;
   const none = !outR.length && !inR.length;
   const nT = en.length, nR = res.length;
   const seg = (n: number, c: string) => n > 0 ? <i style={{ display: 'block', height: '100%', width: (n / Math.max(1, nT)) * 100 + '%', background: c }} /> : null;
   const lg = (c: string): React.CSSProperties => ({ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: c, marginInlineEnd: 6, verticalAlign: 'middle' });
   const visual = <div style={{ margin: '10px 0 0' }}>
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}><b style={{ fontSize: 30, color: '#e6e9ee', lineHeight: 1 }}><bdi dir="ltr">{nT}</bdi></b><span style={{ fontSize: 13, color: '#b4bac4' }}>سهم نطاقه اتسجل</span></div>
-    <div role="img" aria-label={nOut + ' بره النطاق و' + nIn + ' جوّه'} style={{ display: 'flex', height: 12, borderRadius: 6, overflow: 'hidden', background: '#1e252f', margin: '8px 0 6px', gap: 2 }}>{seg(nOut, '#b4bac4')}{seg(nIn, '#3b4654')}</div>
-    <div style={{ ...sm, lineHeight: 1.9 }}><span style={lg('#b4bac4')} />بره النطاق <b style={{ color: '#e6e9ee' }}>{T(nOut)}</b> <span style={{ margin: '0 6px' }} /><span style={lg('#3b4654')} />جوّه النطاق <b style={{ color: '#e6e9ee' }}>{T(nIn)}</b></div>
+    <div role="img" aria-label={nOut + ' بره النطاق و' + nIn + ' جوّه' + (nopos ? ' و' + nopos + ' من غير علامة' : '')} style={{ display: 'flex', height: 12, borderRadius: 6, overflow: 'hidden', background: '#1e252f', margin: '8px 0 6px', gap: 2 }}>{seg(nOut, '#b4bac4')}{seg(nIn, '#3b4654')}{seg(nopos, '#2b323c')}</div>
+    <div style={{ ...sm, lineHeight: 1.9 }}><span style={lg('#b4bac4')} />بره النطاق <b style={{ color: '#e6e9ee' }}>{T(nOut)}</b> <span style={{ margin: '0 6px' }} /><span style={lg('#3b4654')} />جوّه النطاق <b style={{ color: '#e6e9ee' }}>{T(nIn)}</b>{nopos ? <><span style={{ margin: '0 6px' }} /><span style={lg('#2b323c')} />من غير علامة <b style={{ color: '#e6e9ee' }}>{T(nopos)}</b></> : null}</div>
     <div role="img" aria-label={'اتحسم ' + nR + ' من ' + nT} style={{ height: 8, border: '1px solid #2b323c', borderRadius: 4, margin: '10px 0 4px', overflow: 'hidden', direction: 'ltr' }}>{nR > 0 ? <i style={{ display: 'block', height: '100%', width: Math.min(100, (nR / Math.max(1, nT)) * 100) + '%', background: '#25b896' }} /> : null}</div>
     <div style={sm}>{nR === 0 ? <>لسه ولا نتيجة: <bdi dir="ltr">0</bdi> من <bdi dir="ltr">{nT}</bdi> سهم عدّى عليه 20 جلسة</> : <>اتحسم <bdi dir="ltr">{nR}</bdi> من <bdi dir="ltr">{nT}</bdi> بعد 20 جلسة</>} <span style={{ display: 'inline-block', background: '#1e252f', color: '#b4bac4', borderRadius: 8, padding: '2px 8px', fontSize: 12, marginInlineStart: 6 }}>{dirOk || inOk ? 'نتيجة أولية' : 'لسه بدري نحكم'}</span></div>
   </div>;
@@ -86,20 +118,28 @@ export function RangeCard() {
   const foot2 = <>{startLine}<p style={note}>سعر النطاق من <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(en[0].price_date)}.</p><p style={note}>مش توصية بشراء أو بيع.</p></>;
   const oneLine = <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} style={{ width: '100%', minHeight: 48, display: 'flex', alignItems: 'center', gap: 10, background: 'transparent', border: 0, padding: 0, color: '#e6e9ee', font: 'inherit', cursor: 'pointer', textAlign: 'start' }}>
     <b style={{ fontSize: 17 }}>نتيجتنا</b>
-    <span style={{ flex: 1, fontSize: 13, color: '#b4bac4' }}><bdi dir="ltr">{nT}</bdi> سهم نطاقه اتسجل، {nR === 0 ? 'ولسه ولا نتيجة' : <>واتحسم <bdi dir="ltr">{nR}</bdi></>}</span>
+    <span style={{ flex: 1, fontSize: 13, color: '#b4bac4' }}><bdi dir="ltr">{nT}</bdi> سهم نطاقه اتسجل، {nR === 0 ? 'ولسه ولا نتيجة' : <>واتحسم <bdi dir="ltr">{nR}</bdi></>}{se.length ? <> · <bdi dir="ltr">{T(sigResolved)}</bdi> من <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة اتقيّمت</> : null}</span>
     <span aria-hidden="true" style={{ color: '#25b896', fontSize: 16 }}>{open ? '⌃' : '⌄'}</span></button>;
   return <section style={{ ...card, padding: open ? card.padding : '4px 14px' }} aria-label="نتيجتنا">
     {!open ? oneLine : <>
       {oneLine}
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}><button type="button" aria-expanded={info} onClick={() => setInfo(v => !v)} style={{ minHeight: 44, padding: '0 12px', borderRadius: 10, border: '1px solid #2b323c', background: 'transparent', color: '#25b896', font: 'inherit', fontSize: 13, cursor: 'pointer' }}>إيه هو النطاق؟</button></div>
-      {info ? <p style={{ margin: '4px 0 8px', fontSize: 13, lineHeight: 1.8, color: '#e6e9ee', background: '#0b0f12', border: '1px solid #1e252f', borderRadius: 10, padding: '8px 10px' }}>النطاق: حد أدنى وحد أعلى لسعر السهم، بنحسبهم من مقارنة السهم بشركات شبهه، أو من أرقامه هو لو مفيش شركات شبهه. مش سعر هيحصل أكيد ومش توصية.</p> : null}
+      {info ? <div style={{ margin: '4px 0 10px', fontSize: 13, lineHeight: 1.8, color: '#e6e9ee', background: '#0b0f12', border: '1px solid #1e252f', borderRadius: 10, padding: '10px 12px' }}>
+        <p style={{ margin: 0 }}>النطاق: حد أدنى وحد أعلى لسعر السهم، بنحسبهم من مقارنة السهم بشركات شبهه، أو من أرقامه هو لو مفيش شركات شبهه. مش سعر هيحصل أكيد ومش توصية.</p>
+        <p style={{ margin: '8px 0 0' }}>بنسجّل كل نطاق بننشره بسعر يوم النشر، ونشوف بعد 20 جلسة السعر راح فين.</p>
+        {where}{exclNote}
+        {none ? <p style={{ margin: '8px 0 0' }}>لسه في البداية: ولا سهم عدّى عليه 20 جلسة.</p> : null}
+        {dirBlock}{inBlock}
+        <p style={{ margin: '8px 0 0', color: '#a5aab2' }}>الـ<bdi dir="ltr">{min}</bdi> دي الحد اللي بنحكم عنده في كل مجموعة، عشان الرقم يبقى له معنى.</p>
+        <p style={{ margin: '8px 0 0', color: '#a5aab2' }}>الحكم على الإشارة بيتحسب من الإقفال: صح لو السعر قفل على +5% أو أكتر قبل -5%، وغلط لو العكس، خلال 20 جلسة من ظهورها.</p>
+        {foot2}
+        <p style={{ margin: '4px 0 0', color: '#a5aab2' }}>آخر تحديث للإشارات: {dmy(sg && sg.updated_at)}{sg && sg.counters && isN(sg.counters.discovered_stocks) ? <> · <bdi dir="ltr">{T(sg.counters.discovered_stocks)}</bdi> سهم طلعت منهم إشارة</> : null}</p>
+      </div> : null}
+      <p style={{ fontSize: 13, color: '#e6e9ee', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>النطاقات: <bdi dir="ltr">{T(nR)}</bdi> من <bdi dir="ltr">{T(nT)}</bdi> نطاق اتقيّم</p>
       {visual}
-      <p style={{ fontSize: 13, color: '#b4bac4', lineHeight: 1.7, margin: '10px 0 0' }}>بنسجّل كل نطاق بننشره بسعر يوم النشر، ونشوف بعد 20 جلسة السعر راح فين.</p>
-      {where}{exclNote}
-      {none ? <p style={para}>لسه في البداية: ولا سهم عدّى عليه 20 جلسة.</p> : null}
-      {dirBlock}{inBlock}
-      <p style={note}>الـ<bdi dir="ltr">{min}</bdi> دي الحد اللي بنحكم عنده في كل مجموعة، عشان الرقم يبقى له معنى.</p>
-      {foot2}</>}
+      <div style={sm}>الاتنين لسه بدري: اللي كان بره النطاق اتحسم <bdi dir="ltr">{T(outR.length)}</bdi> من <bdi dir="ltr">{T(min)}</bdi>، واللي كان جواه اتحسم <bdi dir="ltr">{T(inR.length)}</bdi> من <bdi dir="ltr">{T(min)}</bdi>.</div>
+      {sigBlock}
+      <p style={note}>مش توصية بشراء أو بيع.</p></>}
   </section>;
 }
 
