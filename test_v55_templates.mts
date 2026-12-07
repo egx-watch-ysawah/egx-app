@@ -38,10 +38,17 @@ const FILES: Record<string, string> = { 'fairvalue/card_templates.json': 'fairva
   const dFlat = flat ? JSON.parse(fs.readFileSync(dir + flat + '.json', 'utf8')) : { price: 1 };
   const g2 = flat ? await M.applyTemplatePb(flat, dFlat) : { price: 1 };
   t('T6b gate: a code without a templated row is returned untouched', !flat || (g2.price === dFlat.price && g2.headline_ar === dFlat.headline_ar), flat);
-  const flg = Object.keys(si.rows).find((c: string) => si.rows[c] && si.rows[c].status === 'flagged' && fs.existsSync(dir + c + '.json'));
+  // valuation_clear=true is the store saying a human cleared the valuation despite the flag (ARAB today). The gate must
+  // withhold the flagged rows that are NOT cleared, and must leave a cleared row alone; the old pick took the first
+  // flagged row whatever its clearance, which is how this assertion started failing on ARAB without the gate changing.
+  const flg = Object.keys(si.rows).find((c: string) => si.rows[c] && si.rows[c].status === 'flagged' && si.rows[c].valuation_clear !== true && fs.existsSync(dir + c + '.json'));
   const dF = flg ? JSON.parse(fs.readFileSync(dir + flg + '.json', 'utf8')) : null;
   const g3 = flg ? await M.applyTemplatePb(flg, dF) : null;
   t('T6c gate: a flagged store row still withholds the card', !flg || g3.hold_flagged === true, flg);
+  const clrRow = Object.keys(si.rows).find((c: string) => si.rows[c] && si.rows[c].status === 'flagged' && si.rows[c].valuation_clear === true && fs.existsSync(dir + c + '.json'));
+  const dClr = clrRow ? JSON.parse(fs.readFileSync(dir + clrRow + '.json', 'utf8')) : null;
+  const gClr = clrRow ? await M.applyTemplatePb(clrRow, dClr) : null;
+  t('T6e gate: a flagged row a human cleared (valuation_clear) is not withheld', !clrRow || gClr.hold_flagged !== true, clrRow);
   (globalThis as any).window.__egxMultOff = true; const g4 = await M.applyTemplatePb('HRHO', hr); (globalThis as any).window.__egxMultOff = false;
   t('T6d gate: the off switch returns the card untouched', g4.price === hr.price && g4.headline_ar === hr.headline_ar);
   const g5 = await M.applyTemplatePb('ZZZZ', { price: 7, headline_ar: 'x' });
@@ -82,7 +89,9 @@ t('T9 x_vs, pct_vs, mcap, gt and near: synthetic', (() => { const r: any = M.fil
   tpin('T14a F18: HRHO at 35.05 shows the conditioned headline with 35.05 and 5.0%', a.headline_ar === 'السعر 35.05 عند قاع النطاق التقريبي (36.89 لـ 102.55)، أقل من الطرف الأدنى بحوالي 5.0%.', a.headline_ar);
   const b = at(35.04), e = at(26.98);
   tpin('T14b F18: HRHO at 35.04 and 26.98 shows the generic headline, no "at the low" claim anywhere', b.headline_ar === 'السعر 35.04 أقل من الطرف الأدنى (36.89) بحوالي 5.0%، والفرق أصغر من عرض النطاق 178.0% فمش اتجاه.' && e.headline_ar === 'السعر 26.98 أقل من الطرف الأدنى (36.89) بحوالي 26.9%، والفرق أصغر من عرض النطاق 178.0% فمش اتجاه.' && !/عند قاع/.test(txt(b)) && !/عند قاع/.test(txt(e)), [b.headline_ar, e.headline_ar]);
-  t('T14c F18: at 26.98 the other slots still fill (1.03 times book)', (e.lines_ar || []).some((x: string) => typeof x === 'string' && x.includes('السعر 26.98 يعني 1.03 مرة الدفترية')), e.lines_ar && e.lines_ar[2]);
+  // the sentence now prints the book multiple as a percentage of book value (card_templates 1c32db2, verifier patch), so
+  // 26.98 on a 26.16 book reads 103.13% of book. Same number as the old "1.03 مرة الدفترية"; the wording moved, the test did not.
+  t('T14c F18: at 26.98 the other slots still fill (103.13% of book)', (e.lines_ar || []).some((x: string) => typeof x === 'string' && x.includes('السعر 26.98 يعني 103.13% من الدفترية')), e.lines_ar && e.lines_ar[2]);
   t('T14d F18: confidence clause uses the 10% near band: present at 34.30, gone at 26.98 (25.3% away)', String(a.confidence_ar).includes('والسهم قريب من الطرف الأدنى للنطاق.') && !String(e.confidence_ar).includes('والسهم قريب من الطرف الأدنى للنطاق.'), [a.confidence_ar, e.confidence_ar]);
 }{ const nr = (close: number, c: string) => (M.fillTemplatePb({ range: { low: 10, base: 15, high: 20 }, price: 1 }, { templated: true, conditioned_sentences: 1, marker_at_template: 'inside', bases: {}, fields: { headline_ar: 'x{{if:' + c + '}}Y{{/if}}' } }, { status: 'normal', close, date: '2026-11-30' }, null, 10, false, 5).card as any).headline_ar;
   t('T9b near is price-relative (near_pct 10): range 10 to 20, 19.2 is near=high, 17.9 is not (10.5% away); tie guard: 15.4 near=base only', nr(19.2, 'near=high') === 'xY' && nr(18.5, 'near=high') === 'xY' && nr(17.9, 'near=high') === 'x' && nr(15.4, 'near=base') === 'xY' && nr(15.4, 'near=high') === 'x' && nr(10.8, 'near=low') === 'xY' && nr(10.8, 'near=base') === 'x', [nr(19.2, 'near=high'), nr(17.9, 'near=high'), nr(15.4, 'near=base'), nr(10.8, 'near=low')]);
