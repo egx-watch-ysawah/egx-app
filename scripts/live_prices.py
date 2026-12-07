@@ -10,6 +10,9 @@ Rules:
  - code list = pb/*.json file names plus every code with bars. HOLD_OLD_CLOSE codes, stocks with status not_trading_yet / no_trades_in_data / halted, and rows with |chg| over 10.5%, volume 0 and no-reference rows with no reference or too far from it (12% +3% per extra session, cap 25%) or a reference older than 5 sessions are not written (listed in held_back{}).
  - a code with bars gets price, chg, chg_abs, prev, has_ref:true. A code without bars gets price, volume, has_ref:false (price only, no day change).
  - every row also carries src ('tv'), ut (update time, epoch s) and date (its Cairo date) as display stamps; they never trigger a rewrite and change no other rule.
+ - both-equal gate at write time: a row whose price AND volume both equal the previous session's bar is not today's print, it is that
+   bar wearing today's stamp. The price is kept (dropping a real price for a thin name is the worse error), the row carries no chg/chg_abs at
+   all, and it is flagged may_be_prev_session so the app can say the price may be the previous session's. Annotate, never drop.
  - freshness gate at write time: a row whose update time is outside today's Cairo session AND whose change is zero is held back as stale_feed (the feed is still serving the previous session's close). A row stamped today is fresh whatever its change, so a genuinely flat tape still publishes. A round in which no row passes writes nothing at all and logs the skip with the round time.
  - reference close: the last bar in idx/CODE.json before today; when Starta's bar for the previous session is missing and tv_close_rows.json holds that session for the code, its close is the reference and the row carries ref_src 'tv' and ref_date.
  - incomplete run (fewer than 90% of codes priced, or the request fails): exit 1, the old file stays.
@@ -137,6 +140,14 @@ def main():
         if vol <= 0:
             held[c] = 'no_volume_today'; continue
         h = history_before(bars[c], today) if c in bars else []
+        # both-equal test: price AND volume exactly equal to the previous session's bar. A thin name can really repeat a price, so the
+        # volume is what makes this a repeat of the whole bar rather than a quiet tape; the row keeps its price and loses its change.
+        may_prev = False
+        if h:
+            try:
+                may_prev = abs(price - float(h[-1][4])) < 1e-9 and abs(vol - float(h[-1][5])) < 1e-9
+            except Exception:
+                may_prev = False
         ref = float(h[-1][4]) if h else None
         ref_tv = None
         t = tvr.get(c)
@@ -188,7 +199,12 @@ def main():
             # session's close served as today's print. Held back, never printed as current. A row stamped today is always
             # fresh, so a genuinely flat tape still publishes.
             held[c] = 'stale_feed'; stale += 1; continue
-        prices[c] = {'price': round(price, 4), 'chg': round(chg, 4), 'chg_abs': round(price - prev, 4), 'prev': round(prev, 4), 'volume': int(vol), 'has_ref': True, **stamp}
+        row = {'price': round(price, 4), 'prev': round(prev, 4), 'volume': int(vol), 'has_ref': True, **stamp}
+        if may_prev:
+            row['may_be_prev_session'] = True   # no chg, no chg_abs: this price may be the previous session's, so there is no day change to print
+        else:
+            row['chg'] = round(chg, 4); row['chg_abs'] = round(price - prev, 4)
+        prices[c] = row
         if ref_tv: prices[c].update(ref_src='tv', ref_date=ref_tv)   # the day change is against a TradingView close that Starta has not confirmed yet
     if stale and not prices:
         print('freshness gate: round skipped at %s - %d rows carried an update time outside %s whatever their change, so the feed is still on the previous session; nothing written' % (n.strftime('%Y-%m-%d %H:%M'), stale, today))
@@ -208,7 +224,7 @@ def main():
     write_json(os.environ.get('LIVE_OUT', 'live_prices.json'), {
         'source': 'https://scanner.tradingview.com/global/scan', 'note': 'delayed 15 minutes, single source, not real-time. has_ref false = no official close in the repo: price only, no day change.',
         'fetched_at_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'session_date': today,
-        'count': len(prices), 'with_change': sum(1 for v in prices.values() if v['has_ref']), 'last_trade': sum(1 for v in prices.values() if v.get('last_trade')), 'price_only': sum(1 for v in prices.values() if not v['has_ref']),
+        'count': len(prices), 'may_be_prev_session': sum(1 for v in prices.values() if v.get('may_be_prev_session')), 'with_change': sum(1 for v in prices.values() if v['has_ref']), 'last_trade': sum(1 for v in prices.values() if v.get('last_trade')), 'price_only': sum(1 for v in prices.values() if not v['has_ref']),
         'held_by_reason': dict(__import__('collections').Counter(held.values())), 'missing': missing, 'rejected': rejected, 'held_back': held, 'prev_mismatch': mism, 'prices': prices})
     print('updated: %d priced (%d with change, %d price only), %d held back, %d missing, %d rejected, %d prev mismatch' % (
         len(prices), sum(1 for v in prices.values() if v['has_ref']), sum(1 for v in prices.values() if not v['has_ref']), len(held), len(missing), len(rejected), len(mism)))
