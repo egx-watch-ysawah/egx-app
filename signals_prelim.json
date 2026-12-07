@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T14:16:45+02:00",
+ "generated_at": "2026-12-07T14:26:48+02:00",
  "session_date": "2026-12-07",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,9 +21,9 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 26.98,
    "prev_close": 26.6,
-   "live_price": 27.26,
+   "live_price": 27.25,
    "print_time": "2026-12-07T10:34:59+02:00",
-   "seen_at": "2026-12-07T14:14:51+02:00",
+   "seen_at": "2026-12-07T14:25:09+02:00",
    "state": "مبدئية"
   },
   {
@@ -33,16 +33,23 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 28.67,
    "prev_close": 27.27,
-   "live_price": 29.7,
+   "live_price": 29.61,
    "print_time": "2026-12-07T11:35:09+02:00",
-   "seen_at": "2026-12-07T14:14:52+02:00",
+   "seen_at": "2026-12-07T14:26:29+02:00",
+   "state": "مبدئية"
+  },
+  {
+   "code": "SNFC",
+   "name_ar": "SNFC",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 11.64,
+   "prev_close": 11.52,
+   "live_price": 11.75,
+   "print_time": "2026-12-07T14:15:00+02:00",
+   "seen_at": "2026-12-07T14:25:06+02:00",
    "state": "مبدئية"
   }
  ],
- "pending": {
-  "SNFC|breakout60": {
-   "ut": 1796645700,
-   "n": 1
-  }
- }
+ "pending": {}
 }
