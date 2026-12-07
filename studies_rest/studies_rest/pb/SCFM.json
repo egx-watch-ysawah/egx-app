@@ -1,7 +1,7 @@
 {
   "code": "SCFM",
   "name_ar": "مطاحن ومخابز جنوب القاهرة والجيزة",
-  "price": 210,
+  "price": 201.16,
   "status": "range",
   "basis": "مكرر الربحية من 12.36 لـ 17.065 على ربح السهم 18.3 جنيه",
   "range": {
@@ -15,8 +15,8 @@
   "above_range_flag": false,
   "above_range_pct": null,
   "below_range_flag": true,
-  "below_range_pct": -7.2,
-  "headline_ar": "السعر 210.00 تحت النطاق التقريبي (226.25 إلى 312.37) بحوالي 7.2%.",
+  "below_range_pct": -11.1,
+  "headline_ar": "السعر 201.16 تحت النطاق التقريبي (226.25 إلى 312.37) بحوالي 11.1%.",
   "multiples": {
     "low": 12.36,
     "base": 14.055,
@@ -105,5 +105,5 @@
   "tier": 3,
   "review_status": "PASS (market reviewer 03:17)",
   "as_of": "2026-11-26",
-  "price_date": "2026-12-06"
+  "price_date": "2026-12-07"
 }

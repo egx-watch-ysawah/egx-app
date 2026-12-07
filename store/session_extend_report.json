@@ -1,5 +1,5 @@
 {
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "extended_count": 211,
  "extended": {
   "AALR": "TradingView chart fetch",
@@ -77,6 +77,7 @@
   "EHDR": "tv_close_hist.json",
   "ELEC": "tv_close_hist.json",
   "ELKA": "tv_close_hist.json",
+  "ELNA": "TradingView chart fetch",
   "ELSH": "tv_close_hist.json",
   "ELWA": "TradingView chart fetch",
   "EMFD": "tv_close_hist.json",
@@ -126,7 +127,6 @@
   "LUTS": "TradingView chart fetch",
   "MAAL": "TradingView chart fetch",
   "MASR": "tv_close_hist.json",
-  "MBEG": "TradingView chart fetch",
   "MBSC": "tv_close_hist.json",
   "MCQE": "tv_close_hist.json",
   "MCRO": "tv_close_hist.json",
@@ -217,9 +217,9 @@
  "excluded_count": 5,
  "excluded": {
   "DGTZ": "fetch disagrees with stored close on 2026-12-01",
-  "ELNA": "no row for 2026-12-06 in the fetch",
   "GMCI": "fetch disagrees with stored close on 2026-12-02",
-  "GTWL": "move -58.6% vs previous close 120.0 (not reconciled)",
+  "GTWL": "fetch disagrees with stored close on 2026-12-01",
+  "MBEG": "move +19.0% vs previous close 5.46 (not reconciled)",
   "NHPS": "fetch disagrees with stored close on 2026-12-02"
  }
 }

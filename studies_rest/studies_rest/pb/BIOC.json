@@ -4,8 +4,8 @@
   "tier": 3,
   "status": "range",
   "as_of": "2026-11-26",
-  "price": 367.2,
-  "price_date": "2026-12-06",
+  "price": 370.4,
+  "price_date": "2026-12-07",
   "basis": "peer P/E (3 EGX pharma names), own TTM EPS from filings and news",
   "review_status": "pending market review",
   "range": {
@@ -17,7 +17,7 @@
   "width_definition": "high/low - 1",
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 440.8,
+  "above_range_pct": 445.5,
   "eps": {
     "base": 3.69,
     "basis": "TTM: FY2025 net 213.23m (Al Mal 12 Mar 2026) + 9M26 125.0m (Al Borsa News 15 Nov 2026) - 9M25 30.2m = 308.0m on 83.5142m shares; H1 2026 included a 207.1m FX loss (non-recurring, not removed because the 9M split is not read); staff share treatment in the 9M figure unconfirmed",
@@ -59,7 +59,7 @@
     "q3": 18.4,
     "note": "pharma names: OCPH 16.2 rebuilt TTM and RMDA 20.6 recurring TTM (26 Nov 2026; RMDA reported TTM about 27.6x), PHAR 15.9 own 9M-annualized page value (استثناء معلن لقلة المقارنين: 3 بس)"
   },
-  "headline_ar": "السعر 367.20 فوق النطاق التقريبي (59.2 إلى 67.9) بحوالي 441%.",
+  "headline_ar": "السعر 370.40 فوق النطاق التقريبي (59.20 إلى 67.90) بحوالي 446%.",
   "method_ar": "الطريقة: مكرر الربحية من حوالي 16.05 لـ حوالي 18.40 مرة (الوسيط حوالي 16.20) على ربح السهم 3.69، ومقارنة بـ 3 شركات.",
   "lines_ar": [
     "ربح السهم 3.69 محسوب على 12 شهر: أرباح 2025 (213.2 مليون) زائد 9 شهور 2026 (125.0 مليون) ناقص 9 شهور 2025 (30.2) يعني 308 مليون على 83.5 مليون سهم.",

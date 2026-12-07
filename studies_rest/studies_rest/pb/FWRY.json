@@ -1,137 +1,138 @@
 {
- "code": "FWRY",
- "name_ar": "فوري لتكنولوجيا البنوك والمدفوعات الالكترونية",
- "tier": 3,
- "status": "range",
- "as_of": "2026-11-26",
- "price": 17.2,
- "price_date": "2026-11-26",
- "basis": "own recent P/E band (9 quarter ends, Sep 2024 to Sep 2026)",
- "review_status": "PASS (FWRY v3)",
- "range": {
-  "low": 16.73,
-  "base": 19.12,
-  "high": 22.96
- },
- "width_pct": 37.2,
- "width_definition": "high/low - 1",
- "price_marker": "inside",
- "above_range_flag": false,
- "above_range_pct": null,
- "eps": {
-  "ttm": 0.973,
-  "run_rate": 1.053,
-  "base_avg": 1.013,
-  "basis": "profit after minorities (93.5% of the feed's 1.04); run-rate = 9M 2,690m x 4/3 / 3,406.5m shares",
-  "shares_bn": 3.4065,
-  "shares_status": "implied from quarter profit / quarter EPS, same on all 9 quarter ends"
- },
- "multiples": {
-  "low": 17.2,
-  "base": 18.9,
-  "high": 21.8,
-  "low_label": "lowest of own 9 points, on TTM EPS 0.973",
-  "high_label": "highest of own 9 points, on run-rate EPS 1.053"
- },
- "peers": [
-  {
-   "name": "PagSeguro",
-   "pe": 5.5,
-   "date": "2026-11-28",
-   "source": "https://www.themarketsdaily.com/2026/11/28/pagseguro-digital-nysepags-stock-gets-price-target-reduction-from-susquehanna.html",
-   "used_in_range": false
+  "code": "FWRY",
+  "name_ar": "فوري لتكنولوجيا البنوك والمدفوعات الالكترونية",
+  "tier": 3,
+  "status": "range",
+  "as_of": "2026-11-26",
+  "price": 18.5,
+  "price_date": "2026-12-07",
+  "basis": "own recent P/E band (9 quarter ends, Sep 2024 to Sep 2026)",
+  "review_status": "PASS (FWRY v3)",
+  "range": {
+    "low": 16.73,
+    "base": 19.12,
+    "high": 22.96
   },
-  {
-   "name": "StoneCo",
-   "pe": 3.3,
-   "date": "2026-11-28",
-   "source": "https://www.marketbeat.com/instant-alerts/analyst-stoneco-nasdaq-stne-stock-gets-downgrade-from-zacks-research-2026-11-28/",
-   "used_in_range": false
+  "width_pct": 37.2,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "eps": {
+    "ttm": 0.973,
+    "run_rate": 1.053,
+    "base_avg": 1.013,
+    "basis": "profit after minorities (93.5% of the feed's 1.04); run-rate = 9M 2,690m x 4/3 / 3,406.5m shares",
+    "shares_bn": 3.4065,
+    "shares_status": "implied from quarter profit / quarter EPS, same on all 9 quarter ends"
   },
-  {
-   "name": "Adyen",
-   "pe": 22.5,
-   "date": "2026-11-20",
-   "source": "https://www.investing.com/news/transcripts/adyen-at-morgan-stanley-conference-growth-margins-and-new-bets-93CH-5041025",
-   "used_in_range": false
+  "multiples": {
+    "low": 17.2,
+    "base": 18.9,
+    "high": 21.8,
+    "low_label": "lowest of own 9 points, on TTM EPS 0.973",
+    "high_label": "highest of own 9 points, on run-rate EPS 1.053"
   },
-  {
-   "name": "Paytm",
-   "pe": 131,
-   "date": "2026",
-   "source": "https://mathstock.com/nifty50/paytm-131x-trailing-pe-needs-profit-to-double-twice/",
-   "used_in_range": false,
-   "note": "excluded, near-zero profit"
-  }
- ],
- "peer_stats": {
-  "note": "peers are context only; set too wide (3.3 to 22.5) to set the range"
- },
- "pending_bonus_shares": {
-  "tag": "pending_bonus_shares",
-  "status": "approved by board 2026-11-16, effective date NOT found",
-  "bonus_ratio": "1 free share per share",
-  "share_factor": 2.0,
-  "reference_shares_bn": 3.4065,
-  "pre_bonus_range": {
-   "low": 16.73,
-   "base": 19.12,
-   "high": 22.96
+  "peers": [
+    {
+      "name": "PagSeguro",
+      "pe": 5.5,
+      "date": "2026-11-28",
+      "source": "https://www.themarketsdaily.com/2026/11/28/pagseguro-digital-nysepags-stock-gets-price-target-reduction-from-susquehanna.html",
+      "used_in_range": false
+    },
+    {
+      "name": "StoneCo",
+      "pe": 3.3,
+      "date": "2026-11-28",
+      "source": "https://www.marketbeat.com/instant-alerts/analyst-stoneco-nasdaq-stne-stock-gets-downgrade-from-zacks-research-2026-11-28/",
+      "used_in_range": false
+    },
+    {
+      "name": "Adyen",
+      "pe": 22.5,
+      "date": "2026-11-20",
+      "source": "https://www.investing.com/news/transcripts/adyen-at-morgan-stanley-conference-growth-margins-and-new-bets-93CH-5041025",
+      "used_in_range": false
+    },
+    {
+      "name": "Paytm",
+      "pe": 131,
+      "date": "2026",
+      "source": "https://mathstock.com/nifty50/paytm-131x-trailing-pe-needs-profit-to-double-twice/",
+      "used_in_range": false,
+      "note": "excluded, near-zero profit"
+    }
+  ],
+  "peer_stats": {
+    "note": "peers are context only; set too wide (3.3 to 22.5) to set the range"
   },
-  "post_bonus_range": {
-   "low": 8.37,
-   "base": 9.56,
-   "high": 11.48
+  "pending_bonus_shares": {
+    "tag": "pending_bonus_shares",
+    "status": "approved by board 2026-11-16, effective date NOT found",
+    "bonus_ratio": "1 free share per share",
+    "share_factor": 2.0,
+    "reference_shares_bn": 3.4065,
+    "pre_bonus_range": {
+      "low": 16.73,
+      "base": 19.12,
+      "high": 22.96
+    },
+    "post_bonus_range": {
+      "low": 8.37,
+      "base": 9.56,
+      "high": 11.48
+    },
+    "post_bonus_eps_ref": {
+      "ttm": 0.487,
+      "run_rate": 0.527
+    },
+    "pre_bonus_line_ar": "النطاق قبل الأسهم المجانية (سهم مجاني لكل سهم)، وهيتغير للنص لما البورصة تأكد التاريخ.",
+    "source": "https://www.cnbcarabia.com/159893/2026/16/11/%D9%81%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AA%D9%82%D8%B1%D8%B1-%D9%85%D8%B6%D8%A7%D8%B9%D9%81%D8%A9-%D8%B1%D8%A3%D8%B3%D9%85%D8%A7%D9%84%D9%87%D8%A7-%D8%A5%D9%84%D9%89-3.4-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AC%D9%86%D9%8A%D9%87-%D8%B9%D8%A8%D8%B1-%D8%A3%D8%B3%D9%87%D9%85-%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9"
   },
-  "post_bonus_eps_ref": {
-   "ttm": 0.487,
-   "run_rate": 0.527
-  },
-  "pre_bonus_line_ar": "النطاق قبل الأسهم المجانية (سهم مجاني لكل سهم)، وهيتغير للنص لما البورصة تأكد التاريخ.",
-  "source": "https://www.cnbcarabia.com/159893/2026/16/11/%D9%81%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AA%D9%82%D8%B1%D8%B1-%D9%85%D8%B6%D8%A7%D8%B9%D9%81%D8%A9-%D8%B1%D8%A3%D8%B3%D9%85%D8%A7%D9%84%D9%87%D8%A7-%D8%A5%D9%84%D9%89-3.4-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AC%D9%86%D9%8A%D9%87-%D8%B9%D8%A8%D8%B1-%D8%A3%D8%B3%D9%87%D9%85-%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9"
- },
- "headline_ar": "السعر 17.20 جوه النطاق التقريبي (16.73 إلى 22.96)، وقريب من الأدنى.",
- "method_ar": "الطريقة: مكرر الربحية بنطاق آخر سنتين للسهم نفسه (من 17.2 لـ 21.8 مرة، والوسيط 18.9) على ربح السهم من 0.973 لـ 1.053.",
- "lines_ar": [
-  "النطاق قبل الأسهم المجانية (سهم مجاني لكل سهم)، وهيتغير للنص لما البورصة تأكد التاريخ.",
-  "بعد الأسهم المجانية النطاق هيبقى حوالي 8.37 إلى 11.48.",
-  "الحد الأعلى 22.96 هو أعلى مستوى للسهم نفسه في آخر سنتين على أرباح المعدل السنوي، مش هدف.",
-  "الشركات المقارنة (باج سيجورو 5.5 وستون كو 3.3 وأديين 22.5) واسعة جدا فمبتحددش النطاق."
- ],
- "confidence_ar": "ثقة ضعيفة: مفيش توقعات مجانية للأرباح، وفترة المقارنة قصيرة (9 قراءات) وفيها صعود قوي للسهم، ونسبة الأقلية متاخدة من التسعة شهور.",
- "confidence_level": "weak",
- "sources": [
-  {
-   "label": "9M 2026 release",
-   "url": "https://almotawwer.com/english/334160/",
-   "date": "2026-11-15"
-  },
-  {
-   "label": "9M 2026 profit (The Grid)",
-   "url": "https://thegridnews.com/fawry-reports-32-2-surge-in-9m-2026-net-profit-to-egp-2-69-billion-as-revenue-reaches-egp-8-35-billion/",
-   "date": "2026-11-15"
-  },
-  {
-   "label": "9M 2026 (BusinessTec)",
-   "url": "https://www.businesstec.news/25132",
-   "date": "2026-11"
-  },
-  {
-   "label": "Loan book (Technotime)",
-   "url": "https://www.technotime.net/18577",
-   "date": "2026-11"
-  },
-  {
-   "label": "Price and P/E history",
-   "url": "TradingView scanner egypt/scan feed, quarters to Sep 2026",
-   "date": "2026-11-28"
-  }
- ],
- "open_caveats": [
-  "bonus effective date unknown",
-  "no free consensus forecast",
-  "band has only 9 points",
-  "minority ratio from 9M applied to all TTM",
-  "Q4 can differ"
- ]
+  "headline_ar": "",
+  "method_ar": "الطريقة: مكرر الربحية بنطاق آخر سنتين للسهم نفسه (من 17.2 لـ 21.8 مرة، والوسيط 18.9) على ربح السهم من 0.973 لـ 1.053.",
+  "lines_ar": [
+    "النطاق قبل الأسهم المجانية (سهم مجاني لكل سهم)، وهيتغير للنص لما البورصة تأكد التاريخ.",
+    "بعد الأسهم المجانية النطاق هيبقى حوالي 8.37 إلى 11.48.",
+    "الحد الأعلى 22.96 هو أعلى مستوى للسهم نفسه في آخر سنتين على أرباح المعدل السنوي، مش هدف.",
+    "الشركات المقارنة (باج سيجورو 5.5 وستون كو 3.3 وأديين 22.5) واسعة جدا فمبتحددش النطاق."
+  ],
+  "confidence_ar": "ثقة ضعيفة: مفيش توقعات مجانية للأرباح، وفترة المقارنة قصيرة (9 قراءات) وفيها صعود قوي للسهم، ونسبة الأقلية متاخدة من التسعة شهور.",
+  "confidence_level": "weak",
+  "sources": [
+    {
+      "label": "9M 2026 release",
+      "url": "https://almotawwer.com/english/334160/",
+      "date": "2026-11-15"
+    },
+    {
+      "label": "9M 2026 profit (The Grid)",
+      "url": "https://thegridnews.com/fawry-reports-32-2-surge-in-9m-2026-net-profit-to-egp-2-69-billion-as-revenue-reaches-egp-8-35-billion/",
+      "date": "2026-11-15"
+    },
+    {
+      "label": "9M 2026 (BusinessTec)",
+      "url": "https://www.businesstec.news/25132",
+      "date": "2026-11"
+    },
+    {
+      "label": "Loan book (Technotime)",
+      "url": "https://www.technotime.net/18577",
+      "date": "2026-11"
+    },
+    {
+      "label": "Price and P/E history",
+      "url": "TradingView scanner egypt/scan feed, quarters to Sep 2026",
+      "date": "2026-11-28"
+    }
+  ],
+  "open_caveats": [
+    "bonus effective date unknown",
+    "no free consensus forecast",
+    "band has only 9 points",
+    "minority ratio from 9M applied to all TTM",
+    "Q4 can differ"
+  ],
+  "below_range_pct": null
 }

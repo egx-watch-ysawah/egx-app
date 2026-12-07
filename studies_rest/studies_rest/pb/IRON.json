@@ -1,67 +1,67 @@
 {
- "code": "IRON",
- "name_ar": "الحديد والصلب المصرية (تحت التصفية)",
- "status": "range",
- "price": 24.06,
- "basis": "own 52-week price history (company under liquidation; P/E not meaningful)",
- "review_status": "قيد المراجعة",
- "range": {
-  "low": 23.13,
-  "base": 31.04,
-  "high": 38.94
- },
- "width_pct": 68.4,
- "width_definition": "high/low - 1",
- "price_marker": "inside",
- "above_range_flag": false,
- "above_range_pct": null,
- "no_range_reason_ar": null,
- "reference_only": null,
- "headline_ar": "السعر 24.06 قريب من أول مدى آخر 52 أسبوع (23.13 إلى 38.94)، والشركة في تصفية اتمدت لحد يناير 2027.",
- "method_ar": "الطريقة: مدى سعر آخر 52 أسبوع بس (من 23.13 لـ 38.94)، لأن الشركة تحت التصفية ومفيش نشاط تشغيلي نبني عليه مضاعف ربحية. ده مدى تاريخي مش تقييم.",
- "lines_ar": [
-  "الشركة تحت التصفية من 2022. الجمعية العامة في 19 أكتوبر 2026 وافقت على مد التصفية سنة إضافية من يناير 2027 أو لحد ما التصفية تخلص، واعتمدت فائض تصفية 210 مليون جنيه.",
-  "إيرادات سنة 2025/2026 حوالي 1.5 مليون جنيه بس (مفيش نشاط تشغيلي حقيقي)، فأي ربح ظاهر هو ناتج تصفية أصول مش أرباح تشغيل، وعشان كده مش بنستخدم مضاعف ربحية.",
-  "عدد الأسهم 976.87 مليون من مورد البيانات. تنبيه مهم: الشركة دي مختلفة عن الحديد والصلب للمناجم والمحاجر (ISMQ) اللي ليها خط تداول تاني وسعر مختلف، ومفيش ربط بين السهمين في البيانات.",
-  "مفيش قيمة دفترية حديثة قدرنا نأكدها من مصدر مقروء (القوائم المنشورة ممسوحة ضوئيًا)."
- ],
- "confidence_ar": "ثقة ضعيفة جدًا: شركة في تصفية بإيراد شبه صفر، والسعر بيتحرك على أخبار التصفية مش على أرباح. المدى التاريخي هو أقصى حاجة أمينة نقدر نقولها.",
- "confidence_level": "very_weak",
- "sources": [
-  {
-   "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
-   "url": "https://scanner.tradingview.com/egypt/scan",
-   "date": "2026-11-26"
+  "code": "IRON",
+  "name_ar": "الحديد والصلب المصرية (تحت التصفية)",
+  "status": "range",
+  "price": 25.45,
+  "basis": "own 52-week price history (company under liquidation; P/E not meaningful)",
+  "review_status": "قيد المراجعة",
+  "range": {
+    "low": 23.13,
+    "base": 31.04,
+    "high": 38.94
   },
-  {
-   "label": "مد التصفية سنة إضافية (البورصة)",
-   "url": "https://alborsaanews.com/2026/10/20/2000520",
-   "date": "2026-10-20"
+  "width_pct": 68.4,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "reference_only": null,
+  "headline_ar": "السعر 24.06 قريب من أول مدى آخر 52 أسبوع (23.13 إلى 38.94)، والشركة في تصفية اتمدت لحد يناير 2027.",
+  "method_ar": "الطريقة: مدى سعر آخر 52 أسبوع بس (من 23.13 لـ 38.94)، لأن الشركة تحت التصفية ومفيش نشاط تشغيلي نبني عليه مضاعف ربحية. ده مدى تاريخي مش تقييم.",
+  "lines_ar": [
+    "الشركة تحت التصفية من 2022. الجمعية العامة في 19 أكتوبر 2026 وافقت على مد التصفية سنة إضافية من يناير 2027 أو لحد ما التصفية تخلص، واعتمدت فائض تصفية 210 مليون جنيه.",
+    "إيرادات سنة 2025/2026 حوالي 1.5 مليون جنيه بس (مفيش نشاط تشغيلي حقيقي)، فأي ربح ظاهر هو ناتج تصفية أصول مش أرباح تشغيل، وعشان كده مش بنستخدم مضاعف ربحية.",
+    "عدد الأسهم 976.87 مليون من مورد البيانات. تنبيه مهم: الشركة دي مختلفة عن الحديد والصلب للمناجم والمحاجر (ISMQ) اللي ليها خط تداول تاني وسعر مختلف، ومفيش ربط بين السهمين في البيانات.",
+    "مفيش قيمة دفترية حديثة قدرنا نأكدها من مصدر مقروء (القوائم المنشورة ممسوحة ضوئيًا)."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدًا: شركة في تصفية بإيراد شبه صفر، والسعر بيتحرك على أخبار التصفية مش على أرباح. المدى التاريخي هو أقصى حاجة أمينة نقدر نقولها.",
+  "confidence_level": "very_weak",
+  "sources": [
+    {
+      "label": "ماسح TradingView (مصدر السعر والمضاعفات)",
+      "url": "https://scanner.tradingview.com/egypt/scan",
+      "date": "2026-11-26"
+    },
+    {
+      "label": "مد التصفية سنة إضافية (البورصة)",
+      "url": "https://alborsaanews.com/2026/10/20/2000520",
+      "date": "2026-10-20"
+    },
+    {
+      "label": "اعتماد فائض التصفية 210 مليون (مباشر عبر Hosny & Partners)",
+      "url": "https://hpfirm.law/en/post/3608/iron-and-steel-general-assembly-extends-liquidation-period-by-one-year-and/",
+      "date": "2026-10-20"
+    },
+    {
+      "label": "ملف الشركة وأرقامها (stockanalysis / S&P Global)",
+      "url": "https://stockanalysis.com/quote/egx/IRON/",
+      "date": "2026-11-29"
+    }
+  ],
+  "open_caveats": [
+    "رقم 210 مليون هو فائض تصفية مش ربح تشغيل",
+    "القوائم المالية المنشورة ممسوحة ضوئيًا ومن غير طبقة نص، مقدرناش نستخرج القيمة الدفترية منها",
+    "عدد الأسهم من مورد البيانات مش من القوائم"
+  ],
+  "tier": 3,
+  "as_of": "2026-12-01",
+  "price_date": "2026-12-07",
+  "multiples": {
+    "low": null,
+    "base": null,
+    "high": null,
+    "labels": "no multiple used: 52-week price band only"
   },
-  {
-   "label": "اعتماد فائض التصفية 210 مليون (مباشر عبر Hosny & Partners)",
-   "url": "https://hpfirm.law/en/post/3608/iron-and-steel-general-assembly-extends-liquidation-period-by-one-year-and/",
-   "date": "2026-10-20"
-  },
-  {
-   "label": "ملف الشركة وأرقامها (stockanalysis / S&P Global)",
-   "url": "https://stockanalysis.com/quote/egx/IRON/",
-   "date": "2026-11-29"
-  }
- ],
- "open_caveats": [
-  "رقم 210 مليون هو فائض تصفية مش ربح تشغيل",
-  "القوائم المالية المنشورة ممسوحة ضوئيًا ومن غير طبقة نص، مقدرناش نستخرج القيمة الدفترية منها",
-  "عدد الأسهم من مورد البيانات مش من القوائم"
- ],
- "tier": 3,
- "as_of": "2026-12-01",
- "price_date": "2026-12-01",
- "multiples": {
-  "low": null,
-  "base": null,
-  "high": null,
-  "labels": "no multiple used: 52-week price band only"
- },
- "below_range_pct": null
+  "below_range_pct": null
 }

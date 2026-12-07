@@ -2,7 +2,7 @@
   "code": "MOED",
   "name_ar": "المصرية لنظم التعليم الحديثة",
   "status": "range",
-  "price": 0.52,
+  "price": 0.516,
   "basis": "peer P/E (3 peers), TTM EPS 0.0073 on 1,005m shares (pre-swap)",
   "review_status": "DRAFT v2 after reviewer challenge",
   "range": {
@@ -14,7 +14,7 @@
   "width_definition": "high/low - 1",
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 213.3,
+  "above_range_pct": 210.8,
   "no_range_reason_ar": null,
   "reference_only": null,
   "eps": {
@@ -57,7 +57,7 @@
     "q3": 22.79,
     "note": "n=3 تحت الحد الأدنى المعتاد (4-6): استثناء قلة المقارنين، والنطاق من الربع الأول للربع الأعلى. القاهرة للخدمات التعليمية اتشالت لأن مكررها مشوه ببند غير متكرر وهي تابعة لسيرا. TALM feed cross-check 23.88; السهم السعودي بعملة مربوطة بالدولار."
   },
-  "headline_ar": "السعر 0.52 أعلى من النطاق التقريبي (0.112 إلى 0.166) بحوالي 213%.",
+  "headline_ar": "السعر 0.516 أعلى من النطاق التقريبي (0.112 إلى 0.166) بحوالي 211%.",
   "method_ar": "الطريقة: مكرر الربحية من 15.405 لـ 22.79 مرة (من الربع الأول للربع الأعلى لـ 3 شركات، وده اجتهاد مش قاعدة) على ربح السهم 0.007 لآخر 12 شهر.",
   "lines_ar": [
     "المقارنة بـ 3 شركات تعليم بس (اتنين في مصر وواحدة في السعودية بعملة مربوطة بالدولار)، فالنطاق استرشادي.",
@@ -113,7 +113,7 @@
   ],
   "tier": 3,
   "as_of": "2026-11-26",
-  "price_date": "2026-12-06",
+  "price_date": "2026-12-07",
   "pending_corporate_action": {
     "type": "combination_new_shares",
     "ex_date": null,
