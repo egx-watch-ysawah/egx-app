@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T11:15:20+02:00",
+ "generated_at": "2026-12-07T11:25:22+02:00",
  "session_date": "2026-12-07",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 211,
+ "checked": 210,
  "entries": [
   {
    "code": "HRHO",
@@ -23,14 +23,9 @@
    "prev_close": 26.6,
    "live_price": 27.27,
    "print_time": "2026-12-07T10:34:59+02:00",
-   "seen_at": "2026-12-07T11:15:02+02:00",
+   "seen_at": "2026-12-07T11:25:01+02:00",
    "state": "مبدئية"
   }
  ],
- "pending": {
-  "ICFC|breakout60": {
-   "ut": 1796634915,
-   "n": 1
-  }
- }
+ "pending": {}
 }
