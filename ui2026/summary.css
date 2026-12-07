@@ -75,3 +75,4 @@
 .sm .sm-tipd[open] summary::before{transform:rotate(90deg)}
 .sm .sm-tipd summary::after{content:'';position:absolute;inset:-6px 0 -6px 0}
 .sm .sm-tipd p{margin:0 0 8px;padding:0 4px;font-size:12px;line-height:1.8;color:#b4bac4}
+.sm-stale{margin:6px 0 2px;font-size:13px;line-height:1.7;color:#f0b429;background:rgba(240,180,41,.12);border:1px solid rgba(240,180,41,.35);border-radius:8px;padding:6px 8px}
