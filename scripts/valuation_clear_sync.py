@@ -23,8 +23,9 @@ def main(root, apply):
     released = {c for c, r in (cs.get('rows') or {}).items()
                 if r.get('card_release') == 'released' or r.get('status') == 'release'}
     raw = open(ipath, 'rb').read()
+    nl = b'\n' if raw.endswith(b'\n') else b''  # the committed file owns the trailing newline; store_index.mjs writes none
     idx = json.loads(raw.decode('utf8'))
-    assert dump(idx).encode('utf8') == raw, 'store/index.json round-trip mismatch: file is not in store_index.mjs byte format'
+    assert dump(idx).encode('utf8') + nl == raw, 'store/index.json round-trip mismatch: file is not in store_index.mjs byte format'
     rows = idx['rows']
     added, removed = [], []
     for c, r in rows.items():
@@ -34,7 +35,7 @@ def main(root, apply):
             r['valuation_clear'] = True; added.append(c)
         elif has and not want:
             del r['valuation_clear']; removed.append(c)
-    out = dump(idx).encode('utf8')
+    out = dump(idx).encode('utf8') + nl
     print('released in card_status: %d' % len(released))
     print('valuation_clear added (%d): %s' % (len(added), ' '.join(sorted(added))))
     print('valuation_clear removed (%d): %s' % (len(removed), ' '.join(sorted(removed))))
