@@ -172,6 +172,10 @@ def render(t, c):
         elif k in ('pct_vs', 'x_vs', 'mcap'):
             r = c.get(ref) if ref in c else float(ref)
             x = abs((c['price'] / r - 1) * 100) if k == 'pct_vs' else c['price'] * r if k == 'mcap' else c['price'] / r
+        elif k in ('low', 'high', 'base', 'mlow', 'mhigh', 'mbase'):
+            src = c.get(k) if k in ('low', 'high', 'base') else (c.get('multiples') or {}).get(k[1:])
+            if src is None: return ''
+            return _rng(src, 2 if k in ('low', 'high', 'base') else 1)
         else: x = v[k]
         if k == 'price': d = price_decimals(x, d)   # owner rule 2 Dec 2026: price shows as stored: 2 decimals from 1 up, real tick decimals (2 to 4) below 1
         return format(x, (',.' if cm else '.') + str(d) + 'f')
@@ -191,6 +195,10 @@ def _band_width(code):
     f = os.path.join(ROOT, 'studies_rest/studies_rest/pb', code + '.json')
     try: return json.load(open(f, encoding='utf-8')).get('width_pct')
     except Exception: return None
+def _rng(x, floor=2):
+    """A range bound or a peer multiple, printed with its own decimals and a floor (QA 7 Dec 2026): 0.4 -> 0.40, 0.112 -> 0.112, 6.6 -> 6.6."""
+    s = ('%.6f' % float(x)).rstrip('0'); nat = len(s.split('.')[1]) if '.' in s else 0
+    return format(float(x), '.%df' % max(floor, nat))
 def _two_dp(lit):
     return lit if ('.' in lit and len(lit.split('.')[1]) >= 2) else (lit + '0' if '.' in lit else lit + '.00')
 def complete_headline(code, h):
@@ -285,6 +293,25 @@ def templ_sentence(sent, c, vals, prev=''):
             o2.append(text[q:]); return finish(''.join(o2), conds, c, used)
     return finish(''.join(out) + sent[last:], conds, c, used)
 
+RANGE_SLOT = ()   # codes whose range and multiples literals print as slots; a code joins this list only after its card is proved
+CUR_CODE = None
+RANGE_PAREN = re.compile(r'\(([\d.,]+)\s*(?:إلى|لـ)\s*([\d.,]+)\)')
+MULT_PICK = re.compile(r'(النطاق المختار\s*(?:من\s*)?)([\d.,]+)\s*(?:إلى|لـ)\s*([\d.,]+)')
+MULT_PE = re.compile(r'(مكرر[^.]{0,30}?من\s+)([\d.,]+)(\s+إلى\s+)([\d.,]+)(\s+مرة)')
+def range_slots(t, c, code=None):
+    """A sentence that prints the card's own range or peer multiples as a literal keeps the old number when the range
+    moves (QA 7 Dec 2026: AMER printed 1.15 to 1.62 against a 1.2 to 1.44 range). In a listed code the literal becomes
+    a slot resolved from the card's own data at render: {low}/{high} for the range, {mlow}/{mhigh} for the multiples.
+    The peers' own full range in the same sentence is left alone: only the picked band and the method's multiple move."""
+    code = code if code is not None else CUR_CODE
+    if code not in RANGE_SLOT: return t
+    mp = c.get('multiples') or {}
+    if mp.get('low') is not None and mp.get('high') is not None:
+        t = MULT_PE.sub(lambda m: m.group(1) + '{mlow:1}' + m.group(3) + '{mhigh:1}' + m.group(5), t)
+        t = MULT_PICK.sub(lambda m: m.group(1) + '{mlow:1} إلى {mhigh:1}', t)
+    if c.get('low') is not None and c.get('high') is not None:
+        t = RANGE_PAREN.sub(lambda m: '({low:2} إلى {high:2})', t)
+    return t
 UNRES = []
 STATIC_PRICE = re.compile(r'(?:السعر|والسعر|فالسعر)[^.؛،]{0,40}?(?<![\d.])\d+(?:\.\d+)?\s*(?:مرة|مرات|%)')
 EXCL = re.compile(r'أسبوع|أسابيع|اسمي|نظري|معدل|الموزع|كوبون|توزيع|عائد|حد أدنى|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر|مليار|المقدّر')
@@ -389,6 +416,7 @@ def templ_string(s, c, vals, field=''):
     for sent in sents(s):
         prev_orig = prev
         t, u, cd = templ_sentence(sent, c, vals, prev); prev = sent
+        t = range_slots(t, c)
         if field == 'band_edge_ar': t = be_slots(width_guard(t, c))
         if not t.startswith('{{if'):
             t2, rem = drop_unbacked(t, field)
