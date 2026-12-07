@@ -160,7 +160,7 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
   const nP = sr.close, rg = d.range && fin(d.range.low) && fin(d.range.high) ? d.range : null;
   const mk = rg ? (nP > rg.high ? 'above' : nP < rg.low ? 'below' : 'inside') : null;
   const b = trow.bases || {};
-  const v: Record<string, number | null> = { price: nP, pe: fin(b.eps_base) && b.eps_base > 0 ? nP / b.eps_base : null, pb: fin(b.bvps_base) && b.bvps_base > 0 ? nP / b.bvps_base : null, above_pct: rg && nP > rg.high ? 100 * (nP / rg.high - 1) : null, below_pct: rg && nP < rg.low ? 100 * (1 - nP / rg.low) : null };
+  const v: Record<string, number | null> = { price: nP, pe: fin(b.eps_base) && b.eps_base > 0 ? nP / b.eps_base : null, pb: fin(b.bvps_base) && b.bvps_base > 0 ? nP / b.bvps_base : null, above_pct: rg && nP > rg.high ? 100 * (nP / rg.high - 1) : null, below_pct: rg && nP < rg.low ? 100 * (1 - nP / rg.low) : null, width: rg ? 100 * (rg.high / rg.low - 1) : null };
   const ref = (r: string): number => {
     const x = r === 'low' ? rg && rg.low : r === 'high' ? rg && rg.high : r === 'base' ? rg && d.range.base : r === 'eps' ? b.eps_base : r === 'bvps' ? b.bvps_base : /^\d+(\.\d+)?$/.test(r) ? +r : null;
     if (typeof x !== 'number' || !fin(x) || !(x > 0)) throw new Error('ref ' + r); return x;
