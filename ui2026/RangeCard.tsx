@@ -118,7 +118,10 @@ function LegacyRangeLine({ code }: { code: string; now?: number; nowDate?: strin
     if (!(typeof stx.last_close === 'number' && stx.last_close > 0 && sd)) return null;
     return <div className="rl-line" style={{ background: '#111822', border: '1px solid #1e252f', borderRadius: 12, padding: '10px 12px', margin: '8px 0', fontSize: 13, lineHeight: 1.8, color: '#b4bac4' }}><p style={{ margin: 0 }}>السعر اللي عندنا <bdi dir="ltr">{fx(stx.last_close)}</bdi> من {arD(sd)}، فمش بنقارنه بالنطاق.</p></div>;
   }
-  const pz = e.marker_at_publish ? ' يعني ' + POS[e.marker_at_publish].replace('النطاق', 'النطاق') : '';
+  // A range that is not published now takes its verdict with it: the dated record stays (it is honest history), but
+  // nothing on this page may tell a reader the price was above or below a range that is not published.
+  const noRangeNow = !!conf && (conf.status === 'no_range' || !conf.range);
+  const pz = !noRangeNow && e.marker_at_publish ? ' يعني ' + POS[e.marker_at_publish].replace('النطاق', 'النطاق') : '';
   return <div className="rl-line" style={{ background: '#111822', border: '1px solid #1e252f', borderRadius: 12, padding: '10px 12px', margin: '8px 0', fontSize: 13, lineHeight: 1.8, color: '#b4bac4' }}>
     {PLACED_BEFORE_CLOSE[e.id] && e.status === 'open'
       ? <p style={{ margin: 0 }}>النطاق اتحط في {dlong(e.published_at)} قبل إقفال الجلسة (من <bdi dir="ltr">{fx3(e.range.q1)}</bdi> لـ <bdi dir="ltr">{fx3(e.range.q3)}</bdi>)، وكان مبني على إقفال {dlong(e.price_date)} وهو <bdi dir="ltr">{fxr(e.price_at_publish)}</bdi>. بنقيّمه بعد 20 جلسة بداية من جلسة {dlong(PLACED_BEFORE_CLOSE[e.id])}.</p>
