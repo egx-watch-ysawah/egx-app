@@ -45,7 +45,9 @@ def main():
         read = int(n.timestamp())
         out[k] = {'level': round(float(d[0]), 2), 'chg': round(float(d[1]), 4) if num(d[1]) else None, 'open': d[2], 'high': d[3], 'low': d[4],
                   'ut': read, 'scanner_update_time': int(d[7]) if len(d) > 7 and num(d[7]) and d[7] >= 1e9 else None, 'mode': d[6], 'src': 'tv',
-                  'date': datetime.fromtimestamp(read, timezone.utc).astimezone(n.tzinfo).strftime('%Y-%m-%d')}
+                                    # date follows the scanner's own tick, never the time the level last moved: "a new tick at the same level" and
+                  # "no new tick" are different facts, and a date taken from the change cannot tell them apart (QA 7 Dec 2026).
+                  'date': datetime.fromtimestamp(int(d[7]) if len(d) > 7 and num(d[7]) and d[7] >= 1e9 else stamp, timezone.utc).astimezone(n.tzinfo).strftime('%Y-%m-%d')}
     if 'EGX30' not in out: raise SystemExit('no EGX30 row, keeping the old file')
     p = os.environ.get('EGX30_OUT', 'egx30_level.json'); old = load_json(p, {}) or {}
     prev = ((old.get('indices') or {}).get('EGX30') or {}).get('level')
@@ -55,7 +57,7 @@ def main():
         o = (old.get('indices') or {}).get(k) or {}
         if o and num(o.get('ut')):
             if all(o.get(f) == v.get(f) for f in ('level', 'chg', 'open', 'high', 'low')):
-                v['ut'], v['date'] = o['ut'], o.get('date', v['date'])
+                v['ut'] = o['ut']   # ut stays the time the level last moved; the date keeps following the scanner's tick, not ut
             elif v['ut'] < o['ut']:
                 v['ut'] = o['ut']
     hol = holidays(); today = n.strftime('%Y-%m-%d'); sd = str(old.get('session_date') or '')
