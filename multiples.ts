@@ -256,6 +256,8 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
   if (!String(card.headline_ar || '').trim() && typeof d.headline_ar === 'string' && d.headline_ar.trim()) {
     card.headline_ar = d.headline_ar;
     if (Array.isArray(d.lines_ar)) card.lines_ar = d.lines_ar;
+    // the method line belongs to the same card: a template that cannot headline it cannot describe its method either
+    if (typeof d.method_ar === 'string' && d.method_ar.trim()) card.method_ar = d.method_ar;
   }
   if (rg && typeof F.headline_ar === 'string' && !String(card.headline_ar || '').trim()) card.headline_ar = generic;
   else if (mismatch && typeof card.headline_ar === 'string' && hidden && !card.headline_ar.includes(generic) && !/\d/.test(card.headline_ar.replace(/\([^)]*\)/g, ''))) card.headline_ar = generic;
