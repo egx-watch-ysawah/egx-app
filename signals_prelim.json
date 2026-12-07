@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T11:35:26+02:00",
+ "generated_at": "2026-12-07T11:45:29+02:00",
  "session_date": "2026-12-07",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,16 +21,23 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 26.98,
    "prev_close": 26.6,
-   "live_price": 27.3,
+   "live_price": 27.23,
    "print_time": "2026-12-07T10:34:59+02:00",
-   "seen_at": "2026-12-07T11:34:04+02:00",
+   "seen_at": "2026-12-07T11:43:19+02:00",
+   "state": "مبدئية"
+  },
+  {
+   "code": "ICFC",
+   "name_ar": "الدولية للأسمدة",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 28.67,
+   "prev_close": 27.27,
+   "live_price": 29.45,
+   "print_time": "2026-12-07T11:35:09+02:00",
+   "seen_at": "2026-12-07T11:44:35+02:00",
    "state": "مبدئية"
   }
  ],
- "pending": {
-  "ICFC|breakout60": {
-   "ut": 1796636109,
-   "n": 1
-  }
- }
+ "pending": {}
 }
