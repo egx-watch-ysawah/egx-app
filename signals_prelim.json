@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T11:25:22+02:00",
+ "generated_at": "2026-12-07T11:35:26+02:00",
  "session_date": "2026-12-07",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 210,
+ "checked": 211,
  "entries": [
   {
    "code": "HRHO",
@@ -21,11 +21,16 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 26.98,
    "prev_close": 26.6,
-   "live_price": 27.27,
+   "live_price": 27.3,
    "print_time": "2026-12-07T10:34:59+02:00",
-   "seen_at": "2026-12-07T11:25:01+02:00",
+   "seen_at": "2026-12-07T11:34:04+02:00",
    "state": "مبدئية"
   }
  ],
- "pending": {}
+ "pending": {
+  "ICFC|breakout60": {
+   "ut": 1796636109,
+   "n": 1
+  }
+ }
 }
