@@ -27,7 +27,20 @@ html,body{margin:0;background:#0b0f12;color:#e6e9ee;font-family:system-ui,"Segoe
 [data-theme=light] #boot .bt-card{background:#fff;border-color:#dde3ea}
 [data-theme=light] #boot .bt-h,[data-theme=light] #boot .bt-l{background:#dde3ea}
 [data-theme=light] #boot .bt-n{color:#5a6675}
+#bootslow{display:none;margin-top:14px}
+#boot .bt-n2{margin:0 0 10px;font-size:14px;color:#b4bac4;line-height:1.5}
+#boot .bt-retry{font:inherit;font-size:14px;padding:9px 18px;border-radius:10px;border:1px solid #25b896;background:#111822;color:#e6e9ee;cursor:pointer}
+[data-theme=light] #boot .bt-n2{color:#5a6675}
+[data-theme=light] #boot .bt-retry{background:#fff;border-color:#25b896;color:#10151c}
 </style></head>
-<body><div id="boot" dir="rtl"><div class="bt-bar"><span class="bt-t">أسهمي</span></div><div class="bt-pad"><div class="bt-h"></div><div class="bt-card"><div class="bt-l a"></div><div class="bt-l b"></div><div class="bt-l c"></div></div><p class="bt-n" role="status"><span class="bt-dot"></span>بحمّل...</p></div></div><div id="root"></div><script type="module" src="app.js"></script>
+<body><div id="boot" dir="rtl"><div class="bt-bar"><span class="bt-t">أسهمي</span></div><div class="bt-pad"><div class="bt-h"></div><div class="bt-card"><div class="bt-l a"></div><div class="bt-l b"></div><div class="bt-l c"></div></div><p class="bt-n" role="status"><span class="bt-dot"></span>بحمّل...</p><div id="bootslow"><p class="bt-n2">الصفحة بتاخد وقت أطول من المعتاد. لو ما فتحتش، دوس حمّل تاني.</p><button type="button" class="bt-retry" onclick="__bootRetry()">حمّل تاني</button></div></div></div><div id="root"></div><script>
+// If the app has not mounted after 40s the shell itself did not arrive - a chunk a newer build deleted, or a stalled
+// connection. Say so and offer a retry that clears the cached copies first; a plain reload would fetch the same dead
+// name from the same cache. The block disappears the moment the app mounts.
+(function(){var done=false,t=setTimeout(function(){if(done)return;var r=document.getElementById('root');if(r&&r.childElementCount>0){done=true;return}var el=document.getElementById('bootslow');if(el)el.style.display='block'},40000);
+window.__bootRetry=function(){var go=function(){location.reload()};try{var c=window.caches;if(c&&c.keys){c.keys().then(function(ks){return Promise.all(ks.map(function(k){return c.delete(k)}))}).then(go).catch(go);return}}catch(e){}go()};
+function watch(){var r=document.getElementById('root');if(!r)return;var mo=new MutationObserver(function(){if(r.childElementCount>0){done=true;clearTimeout(t);mo.disconnect();var el=document.getElementById('bootslow');if(el)el.style.display='none'}});mo.observe(r,{childList:true});if(r.childElementCount>0){done=true;clearTimeout(t);mo.disconnect()}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();})();
+</script><script type="module" src="app.js"></script>
 <script>if('serviceWorker' in navigator){var had=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!rl){rl=true;location.reload()}});addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update();document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update()})})})}</script>
 </body></html>
