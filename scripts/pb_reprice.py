@@ -45,6 +45,14 @@ inp = json.load(open(f'{root}/fairvalue/inputs.json'))['rows']
 T = json.load(open(f'{root}/fairvalue/card_templates.json'))['rows']
 HOLD_ONLY_FIX = ('AALR', 'AMPI', 'AFMC', 'LUTS')
 PRICE_TEXT_FIX = ('MASR', 'COPR', 'ELKA', 'TANM', 'OBRI', 'BONY', 'ZMID', 'ORHD', 'UNIT', 'NARE', 'SAUD', 'PHDC', 'UEGC', 'RMDA', 'SKPC', 'ASPI', 'LUTS', 'MHOT', 'AMER')   # BRIDGE, deleted in pass 2
+
+def _render(tpl, c, k, log, code):
+    """Render one field; a template the renderer cannot fill skips that card's text instead of killing the run."""
+    try:
+        return ct.render_field(tpl, c, k)
+    except Exception as e:
+        log.setdefault('template_skip', []).append([code, k, type(e).__name__, str(e)])
+        return None
 log = {'changed': [], 'marker_mismatch_vs_pb_range': [], 'text_changed': [], 'no_row': [], 'skipped_roundtrip': []}
 for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
     d = json.load(open(f)); code = d['code']; r = R.get(code)
@@ -77,14 +85,14 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
                     # BRIDGE, deleted in pass 2: a template field that does not reproduce the line it is mapped to is not
                     # that line's template, so the card's own text is carried through untouched instead of being re-rendered.
                     # An empty render never deletes a line either: a reprice may move numbers, never drop a warning it cannot author.
-                    if ct.render_field(s_, c_old, k) != orig:
+                    if _render(s_, c_old, k, log, code) != orig:
                         log['skipped_roundtrip'].append([code, k, i]); out.append(orig); continue
-                    n = ct.render_field(s_, c, k)
+                    n = _render(s_, c, k, log, code)
                     out.append(n if n else orig)
                 if out != d[k]: log['text_changed'].append([code, k]); d[k] = out
             elif isinstance(tv, str):
-                if ct.render_field(tv, c_old, k) != d[k]: log['skipped_roundtrip'].append([code, k])
-                n = ct.render_field(tv, c, k)
+                if _render(tv, c_old, k, log, code) != d[k]: log['skipped_roundtrip'].append([code, k])
+                n = _render(tv, c, k, log, code)
                 if n != d[k]: log['text_changed'].append([code, k]); d[k] = n
     if code in HOLD_ONLY_FIX:   # hold_only cards carry no template: headline numbers recomputed by formula, price-multiple clauses removed
         import re
