@@ -16,7 +16,8 @@ export function multipleOf(row: any, sr: any): Mult | null {
 const dm = (iso: string) => iso.slice(8, 10) + '/' + iso.slice(5, 7);
 const f2 = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
 // A range bound or a peer multiple is printed from the card's own data, never from a literal inside the sentence
-// (QA 7 Dec 2026). Its own decimals win, with a floor: 2 for a range bound (0.4 -> 0.40, 0.112 -> 0.112), 1 for a multiple.
+// (QA 7 Dec 2026). A range bound prints exactly the decimals its slot declares ({low:2} -> 0.54 for 0.5441, {low:3} -> 0.112);
+// a peer multiple keeps the value's own decimals with a floor of 1.
 const rfmt = (v: number, floor: number) => { const nat = (String(+v.toFixed(6)).split('.')[1] || '').length; const d = Math.max(floor, nat); return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: false }); };
 // Rewrites the price-dependent sentences of one study page. Each rule fires only when the sentence's own printed base equals the stored base to 2 decimals, so a different base is never relabelled.
 export function rewriteText(s: string, m: Mult, bvps: number | null): string {
@@ -173,7 +174,7 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
     if (k === 'pct_vs') return num(100 * Math.abs(nP / ref(r || '') - 1), k, +dec, c);
     if (k === 'mcap') return num(nP * ref(r || ''), k, +dec, c);
     if (k === 'band') { const mp = (d && d.multiples) || {}; const m_ = mp[leg || '']; if (!fin(m_)) throw new Error('slot ' + k); return num(ref(r || '') * m_, k, +dec, c); }
-    if (k === 'low' || k === 'high' || k === 'base') return rfmt(ref(k), 2);
+    if (k === 'low' || k === 'high' || k === 'base') return num(ref(k), k, +dec, c);
     if (k === 'mlow' || k === 'mhigh' || k === 'mbase') { const mp = (d && d.multiples) || {}; const m_ = mp[k.slice(1)]; if (!fin(m_)) throw new Error('slot ' + k); return rfmt(m_, 1); }
     if (k in v) return num(v[k], k, +dec, c);
     throw new Error('slot ' + k);
@@ -267,4 +268,4 @@ export async function applyTemplatePb(code: string, d: any): Promise<any> {
 export function flaggedCard(d: any, sr: any): any {
   if (!d || typeof d !== 'object' || !sr || sr.status !== 'flagged' || !d.range || !fin(d.range.low) || !fin(d.range.high)) return d;
   return { ...d, hold_flagged: true };
-}
+        }
