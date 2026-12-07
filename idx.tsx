@@ -418,10 +418,17 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   useEffect(() => { (window as any).__egxOther = isOther; window.dispatchEvent(new Event('egx-nav')); return () => { (window as any).__egxOther = false; window.dispatchEvent(new Event('egx-nav')); }; }, [isOther]);
   const back = isOther ? '/others' : row && !row.lists.includes('egx30') ? '/egx70' : '/egx30';
   const tg = (key: keyof typeof t, name: string) => <button type="button" className={'eg-chip' + (t[key] ? ' on' : '')} aria-pressed={t[key]} onClick={() => setT({ ...t, [key]: !t[key] })}>{t[key] ? '✓ ' : ''}{name}</button>;
+  // A price-only code with no live row today is not a code without price data: when the pb card carries a dated last close,
+  // show that close with the date it was printed and say it has not traded yet today, instead of the not-in-the-price-data
+  // line, which is a false statement about a stock that simply has no print yet (QA 7 Dec 2026).
+  const pbLast: any = (pbCard && typeof pbCard.price === 'number' && pbCard.price > 0 && typeof pbCard.price_date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(pbCard.price_date)) ? pbCard : null;
+  const pbDay = pbLast ? (pbLast.price_date.slice(8, 10) + '/' + pbLast.price_date.slice(5, 7)) : '';
+  const clRow: any = cl.row || (pbLast ? { symbol: code, name_ar: pbLast.name_ar || '', name_en: code, sector_name: '', last_price: pbLast.price, prev_close: 0, change_percent: null, volume: 0, market_cap: null, pe_ratio: null, pb_ratio: null, high: 0, low: 0, open_price: 0, high_52w: null, low_52w: null, as_of: pbLast.price_date, is_stale: true } : null);
+  const clReason = cl.row ? (cl.fail || '') : (pbLast ? ('آخر سعر ' + pbLast.price + ' بتاريخ ' + pbDay + ' — لسه ماتداولش النهاردة.') : (cl.fail || ''));
   if (code === 'VLMR') return <OtherLight code={code} row={null} reason="" />;
   if (stx && (stx.status === 'not_trading_yet' || stx.status === 'new_listing' || stx.status === 'temporary_listing_sme')) return <OtherLight code={code} row={cl.row || null} reason="" />;
   const hardFail = !!(net1 || stS.fail); // a timeout or a network error: say so, do not present the stock as unlisted
-  if (err && !hardFail) return <><OtherLight code={code} row={cl.row || null} reason={cl.fail || ''} unNode={unr && !cl.row && !hasCard ? <div className="gd-sum">{unWhy(unr) ? <><b>{unCat(unr)}:</b> {unWhy(unr)}</> : <b>{unCat(unr)}</b>}</div> : undefined} />{unr && cl.row ? <div className="eg-pad"><div className="gd-sum">{unWhy(unr) ? <><b>{unCat(unr)}:</b> {unWhy(unr)}</> : <b>{unCat(unr)}</b>}</div></div> : null}</>;
+    if (err && !hardFail) return <><OtherLight code={code} row={clRow} reason={clReason} unNode={unr && !cl.row && !hasCard ? <div className="gd-sum">{unWhy(unr) ? <><b>{unCat(unr)}:</b> {unWhy(unr)}</> : <b>{unCat(unr)}</b>}</div> : undefined} />{unr && cl.row ? <div className="eg-pad"><div className="gd-sum">{unWhy(unr) ? <><b>{unCat(unr)}:</b> {unWhy(unr)}</> : <b>{unCat(unr)}</b>}</div></div> : null}</>;
   if (!s) return <div className="eg-pad"><Link className="eg-back" to={back}>← رجوع</Link><p className="eg-note">{slow1 || stS.slow ? SLOW_AR : hardFail ? NETFAIL_AR : 'بحمّل...'}</p></div>;
   const f = (fund && fund.stocks && fund.stocks[code]) || (fundR && fundR.stocks && fundR.stocks[code]);
   const hasFairRange = !!((pbCard && pbCard.range && typeof pbCard.range.low === 'number' && typeof pbCard.range.high === 'number') || (study && study.fair_value && Array.isArray(study.fair_value.range) && study.fair_value.range.length === 3) || (f && f.fair_value && Array.isArray(f.fair_value.low_base_high) && f.fair_value.low_base_high.length === 3)); // every source the page can render a range from: the pb card, StudyFair, then AutoFair
