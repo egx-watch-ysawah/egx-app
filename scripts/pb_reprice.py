@@ -44,7 +44,7 @@ R = json.load(open(f'{root}/fairvalue/ranges.json'))['rows']
 inp = json.load(open(f'{root}/fairvalue/inputs.json'))['rows']
 T = json.load(open(f'{root}/fairvalue/card_templates.json'))['rows']
 HOLD_ONLY_FIX = ('AALR', 'AMPI', 'AFMC', 'LUTS')
-PRICE_TEXT_FIX = ('MASR', 'COPR', 'ELKA', 'TANM', 'OBRI', 'BONY', 'ZMID', 'ORHD', 'UNIT', 'NARE', 'SAUD', 'PHDC', 'UEGC', 'RMDA', 'SKPC', 'ASPI', 'LUTS', 'MHOT')   # BRIDGE, deleted in pass 2
+PRICE_TEXT_FIX = ('MASR', 'COPR', 'ELKA', 'TANM', 'OBRI', 'BONY', 'ZMID', 'ORHD', 'UNIT', 'NARE', 'SAUD', 'PHDC', 'UEGC', 'RMDA', 'SKPC', 'ASPI', 'LUTS', 'MHOT', 'AMER')   # BRIDGE, deleted in pass 2
 log = {'changed': [], 'marker_mismatch_vs_pb_range': [], 'text_changed': [], 'no_row': [], 'skipped_roundtrip': []}
 for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
     d = json.load(open(f)); code = d['code']; r = R.get(code)
@@ -139,6 +139,12 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
             if bv:   # the multiple printed beside a book value in the same sentence is derived from the price in it
                 try:
                     y = y.replace(bv.group(0), bv.group(1) + bv.group(2) + bv.group(3) + format(p / float(bv.group(2)) + 1e-12, '.2f') + bv.group(5), 1)
+                except (ValueError, ZeroDivisionError):
+                    pass
+            bvb = re.search(r'((?:و)?السعر )(\d+(?:\.\d+)?)( مرة القيمة الدفترية للسهم \()([0-9.]+)(\))', y)
+            if bvb:   # the multiple printed in front of a book value in the same sentence is derived from the price beside it
+                try:
+                    y = y.replace(bvb.group(0), bvb.group(1) + format(p / float(bvb.group(4)) + 1e-12, '.%df' % _dec(bvb.group(2))) + bvb.group(3) + bvb.group(4) + bvb.group(5), 1)
                 except (ValueError, ZeroDivisionError):
                     pass
             y = CLAIM.sub(_claim, y)
