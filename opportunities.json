@@ -1,26 +1,8 @@
 {
- "session_date": "2026-12-06",
- "as_of": "2026-12-06T16:21:45+02:00",
+ "session_date": "2026-12-07",
+ "as_of": "2026-12-07T17:35:08+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
-  {
-   "code": "FWRY",
-   "name_ar": "فوري لتكنولوجيا البنوك والمدفوعات الالكترونية",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "close": 18.62,
-   "chg_pct": 4.02,
-   "stop": 17.821,
-   "stop_dist_pct": 4.3,
-   "above_sma20": true,
-   "above_sma50": true,
-   "sma50": 17.805,
-   "vol_ratio": 2.7,
-   "value_m": 284
-  },
   {
    "code": "SUGR",
    "name_ar": "الدلتا للسكر",
@@ -29,69 +11,69 @@
     5,
     8
    ],
-   "close": 54.35,
-   "chg_pct": 6.99,
-   "stop": 51.026,
-   "stop_dist_pct": 6.1,
+   "close": 54.42,
+   "chg_pct": 0.13,
+   "stop": 51.308,
+   "stop_dist_pct": 5.7,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 51.813,
-   "vol_ratio": 4.5,
-   "value_m": 108
+   "sma50": 51.797,
+   "vol_ratio": 1.9,
+   "value_m": 52
+  },
+  {
+   "code": "MPRC",
+   "name_ar": "مدينة الانتاج الاعلامى",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "close": 39.12,
+   "chg_pct": 1.19,
+   "stop": 36.879,
+   "stop_dist_pct": 5.7,
+   "above_sma20": true,
+   "above_sma50": true,
+   "sma50": 36.678,
+   "vol_ratio": 1.7,
+   "value_m": 33
+  },
+  {
+   "code": "FWRY",
+   "name_ar": "فوري لتكنولوجيا البنوك والمدفوعات الالكترونية",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "close": 18.5,
+   "chg_pct": -0.64,
+   "stop": 17.721,
+   "stop_dist_pct": 4.2,
+   "above_sma20": true,
+   "above_sma50": true,
+   "sma50": 17.802,
+   "vol_ratio": 1.6,
+   "value_m": 191
   },
   {
    "code": "MPCO",
    "name_ar": "المنصورة للدواجن",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "close": 2.08,
-   "chg_pct": 4.0,
-   "stop": 1.949,
-   "stop_dist_pct": 6.3,
-   "above_sma20": true,
-   "above_sma50": true,
-   "sma50": 2.047,
-   "vol_ratio": 2.4,
-   "value_m": 241
-  },
-  {
-   "code": "SCEM",
-   "name_ar": "اسمنت سيناء",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "close": 98.9,
-   "chg_pct": 1.96,
-   "stop": 93.908,
-   "stop_dist_pct": 5.0,
-   "above_sma20": true,
-   "above_sma50": true,
-   "sma50": 90.399,
-   "vol_ratio": 1.7,
-   "value_m": 89
-  },
-  {
-   "code": "ASPI",
-   "name_ar": "أسباير كابيتال القابضة للاستثمارات المالية",
    "grade": "weak",
    "size_pct": [
     2,
     3
    ],
-   "close": 0.334,
-   "chg_pct": 1.21,
-   "stop": 0.308,
-   "stop_dist_pct": 7.8,
+   "close": 2.12,
+   "chg_pct": 1.92,
+   "stop": 1.993,
+   "stop_dist_pct": 6.0,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 0.326,
-   "vol_ratio": 7.7,
-   "value_m": 171
+   "sma50": 2.041,
+   "vol_ratio": 1.3,
+   "value_m": 146
   }
  ],
  "notes": []
