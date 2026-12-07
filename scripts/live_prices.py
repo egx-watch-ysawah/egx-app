@@ -10,6 +10,7 @@ Rules:
  - code list = pb/*.json file names plus every code with bars. HOLD_OLD_CLOSE codes, stocks with status not_trading_yet / no_trades_in_data / halted, and rows with |chg| over 10.5%, volume 0 and no-reference rows with no reference or too far from it (12% +3% per extra session, cap 25%) or a reference older than 5 sessions are not written (listed in held_back{}).
  - a code with bars gets price, chg, chg_abs, prev, has_ref:true. A code without bars gets price, volume, has_ref:false (price only, no day change).
  - every row also carries src ('tv'), ut (update time, epoch s) and date (its Cairo date) as display stamps; they never trigger a rewrite and change no other rule.
+ - freshness gate at write time: a row whose update time is outside today's Cairo session AND whose change is zero is held back as stale_feed (the feed is still serving the previous session's close). A row stamped today is fresh whatever its change, so a genuinely flat tape still publishes. A round in which no row passes writes nothing at all and logs the skip with the round time.
  - reference close: the last bar in idx/CODE.json before today; when Starta's bar for the previous session is missing and tv_close_rows.json holds that session for the code, its close is the reference and the row carries ref_src 'tv' and ref_date.
  - incomplete run (fewer than 90% of codes priced, or the request fails): exit 1, the old file stays.
  - the file is rewritten only when a price changed or the old stamp is older than 12 minutes (the app calls a stamp over 20 minutes old stale).
@@ -113,7 +114,7 @@ def main():
             tvr, tv_top = (_t.get('rows') or {}), str(_t.get('date') or '')
         except Exception as e:
             print('WARNING: tv_close_rows.json is unreadable (%s); day change uses the Starta close only' % e, file=sys.stderr)
-    prices, missing, rejected, mism, held = {}, [], [], [], {}
+    prices, missing, rejected, mism, held, stale = {}, [], [], [], {}, 0
     for c in codes:
         d = rows.get(c)
         if c in HOLD_OLD_CLOSE:
@@ -127,6 +128,10 @@ def main():
         ut = d[4] if len(d) > 4 and isinstance(d[4], (int, float)) and d[4] > 1e9 else None
         stamp = {'src': 'tv'}   # per-row stamps (display only): src = TradingView scan; ut = the row's update time (epoch s); date = its Cairo date
         if ut: stamp.update(ut=int(ut), date=datetime.fromtimestamp(ut, timezone.utc).astimezone(now_cairo().tzinfo).strftime('%Y-%m-%d'))
+        if stamp.get('date') and stamp['date'] != today and abs(chg) < 1e-9:
+            # freshness gate: the feed's own update time is before today and the change is zero, which is the previous
+            # session's close being served as if it were today's print. Held back, never printed as current.
+            held[c] = 'stale_feed'; stale += 1; continue
         if abs(chg) > MAX_CHG:
             held[c] = 'chg_over_%s' % MAX_CHG; continue
         if vol <= 0:
@@ -178,6 +183,9 @@ def main():
             mism.append(c)
         prices[c] = {'price': round(price, 4), 'chg': round(chg, 4), 'chg_abs': round(price - prev, 4), 'prev': round(prev, 4), 'volume': int(vol), 'has_ref': True, **stamp}
         if ref_tv: prices[c].update(ref_src='tv', ref_date=ref_tv)   # the day change is against a TradingView close that Starta has not confirmed yet
+    if stale and not prices:
+        print('freshness gate: round skipped at %s - %d rows carried an update time outside %s with a zero change, so the feed is still on the previous session; nothing written' % (n.strftime('%Y-%m-%d %H:%M'), stale, today))
+        return
     need = len([c for c in codes if c not in held])
     if len(prices) < 0.9 * need:
         raise SystemExit('incomplete (%d of %d priced), keeping the old file' % (len(prices), need))
