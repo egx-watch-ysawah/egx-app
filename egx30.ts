@@ -14,7 +14,10 @@ const fetchLevelFile = (): Promise<any> => {
 export const fetchLevelQ = (key: 'EGX30' | 'EGX70EWI'): Promise<any> => fetchLevelFile().then((j: any) => {
   const k = j && j.indices && j.indices[key];
   if (!k || !(k.level > 0) || !Number.isFinite(k.chg)) return Promise.reject();
-  const ut = Number(k.ut); const ms = Number.isFinite(ut) && ut > 1e9 ? (ut > 1e12 ? ut : ut * 1000) : Date.parse(String(j.fetched_at_utc || ''));
+  // Freshness follows the scanner's own tick when it is present: a level that has not moved since the close is still today's
+  // tick if the scanner says so, and a level whose tick is yesterday is stale whatever the level-change time says (QA 7 Dec 2026).
+  const tick = Number(k.scanner_update_time); const ut = Number(k.ut);
+  const ms = Number.isFinite(tick) && tick > 1e9 ? tick * 1000 : (Number.isFinite(ut) && ut > 1e9 ? (ut > 1e12 ? ut : ut * 1000) : Date.parse(String(j.fetched_at_utc || '')));
   if (!Number.isFinite(ms) || (Date.now() - ms) / 60000 > EGX30_STALE_MIN) return Promise.reject();
   return { quote: { value: k.level, changePercent: k.chg, timestamp: new Date(ms).toISOString() }, delaySeconds: 900 };
 });
