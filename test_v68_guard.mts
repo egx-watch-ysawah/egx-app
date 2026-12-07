@@ -1,5 +1,5 @@
 import fs from'fs';(globalThis as any).window={};(globalThis as any).localStorage={getItem:()=>null};(globalThis as any).fetch=async()=>({ok:false,json:async()=>null});
-const G=await import('./valuationGuard');const M=await import('./multiples');const React=(await import('react')).default;const{renderToStaticMarkup}=await import('react-dom/server');const{ClosedValuation,ClosedComparison}=await import('./ui2026/ClosedValuation');
+const G=await import('./valuationGuard');const CN=await import('./canonicalNames');const M=await import('./multiples');const React=(await import('react')).default;const{renderToStaticMarkup}=await import('react-dom/server');const{ClosedValuation,ClosedComparison}=await import('./ui2026/ClosedValuation');
 const j=JSON.parse(fs.readFileSync('fairvalue/market_multiple_cards.json','utf8'));let bad=0,n=0;const t=(m:string,c:boolean)=>{n++;console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};
 const codes=[...G.GUARDED_CODES];t('48 guarded codes',codes.length===48);
 t('8 chart blocks exactly',[...G.CHART_BLOCKED].sort().join()==='ARAB,CRST,GRCA,HBCO,INEG,KWIN,MOIN,NIPH');
@@ -11,7 +11,7 @@ for(const c of codes){const x=G.displayCard(c,j),m=G.displayCard(c,null);
  t(c+' never shows legacy leak text',!LEAK.some(l=>new RegExp('(?<![\\d.])'+l.replace(/\./g,'\\.')+'(?![\\d])').test(x.sentence)));
  const r=j.rows[c];if(!r)t(c+' no-row sentence is the grounded one',x.sentence===G.noRowSentence(c)&&x.state==='pending');
  else if(r.state==='hold_only')t(c+' hold sentence = frozen DTO sentence verbatim',x.sentence===r.sentence_ar);
- else if(c!=='UTOP')t(c+' nonpilot market_multiple shows scope reason, not its figure',x.sentence===G.scopeReason);
+ else if(c!=='UTOP'){const held=(CN as any).STATUS_LABELS[c];t(c+' nonpilot market_multiple shows its recorded reason or the scope reason, not its figure',x.sentence===(held||G.scopeReason));}
  const d={code:c,name_ar:'x',price:9,headline_ar:'LEAK',lines_ar:['LEAK'],range:{low:1,high:2}};const s=JSON.stringify(G.safeLegacy(d));
  t(c+' safeLegacy: complete, no range, no old text',!s.includes('LEAK')&&G.safeLegacy(d).range===null&&!!G.safeLegacy(d).headline_ar);
  if(c!=='UTOP'){const raw={code:c,price:20,headline_ar:'LEAK',lines_ar:['LEAK'],range:{low:1,high:2},multiples:{base:.03}};for(const f of ['fillTemplatePb','repricePb','applyTemplatePb','applyMultiplePb'] as const){const fn:any=(M as any)[f];if(!fn)continue;let out:any;try{out=await fn(c==='x'?raw:raw,{templated:true,fields:{}},{status:'normal',close:20,date:'2026-11-30'},{});}catch(e){out={err:1}}t(c+' '+f+' returns no old text/null',out!==null&&!JSON.stringify(out).includes('LEAK'));}}
