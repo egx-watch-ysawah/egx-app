@@ -128,6 +128,8 @@ function IndexSummary({ which, lvl }: { which: 'egx30' | 'egx70'; lvl?: { ms: nu
   const sg = (v: number, d: number) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const ft = (iso: string, timeOnly?: boolean) => { try { const dt = new Date(iso); const o: any = { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }; const tm = dt.toLocaleTimeString('en-GB', o); const dd = dt.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); const today = new Date().toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); return timeOnly || dd === today ? tm : tm + ' ' + dd; } catch { return ''; } };
   // Stamp: the block's own fetched_at_utc first, then the old top-level field (removed from new indices.json). An unparsable stamp is hidden, never shown as "Invalid Date".
+  // In session, a card whose stamp is not today is showing a previous close: say so, so nobody reads a dated level as today's (QA 7 Dec 2026).
+  const isTodayCairo = (iso: string) => { try { const f = (t: Date) => t.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo' }); return f(new Date(iso)) === f(new Date()); } catch { return true; } };
   const fa: string = (x && x.fetched_at_utc) || j.fetched_at_utc || '';
   let at = '';
   try { const dt = new Date(fa); if (isNaN(+dt)) throw new Error('bad stamp'); const o: any = { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }; const t = dt.toLocaleTimeString('en-GB', o); const d = dt.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); at = t + ' ' + d; } catch { /* ignore */ }
@@ -138,7 +140,7 @@ function IndexSummary({ which, lvl }: { which: 'egx30' | 'egx70'; lvl?: { ms: nu
       <div className={'hb-day ' + cls} dir="ltr">{Number.isFinite(x.chg_abs) ? <span>{sg(x.chg_abs, 1)}</span> : null}<span>{up ? '▲' : '▼'} {sg(x.chg, 2)}%</span></div>
       <p className="ixs-s">{closed && lastSess ? (up ? 'المؤشر طالع ' : 'المؤشر نازل ') + (beforeClose0 ? 'في آخر قيمة وصلتنا ' : 'في آخر جلسة ') + '(' + lastSess + ')' : up ? 'المؤشر طالع النهارده' : 'المؤشر نازل النهارده'}</p>
       {closed && lastSess ? <p className="ixs-t">{beforeClose0 ? 'آخر قيمة قبل الإقفال، مش إقفال الجلسة' : 'إقفال آخر جلسة'} (<bdi dir="ltr">{lastSess}</bdi>)</p> : j.live ? <><p className="ixs-t">آخر تحديث <bdi dir="ltr">{ft(j.loaded_at, true)}</bdi>. المصدر بيعلن إن الرقم متأخر حوالي {Math.round((j.delay_s || 900) / 60)} دقيقة، مش لحظي.</p><p className="ixs-t">TradingView، متأخر {Math.round((j.delay_s || 900) / 60)} دقيقة</p></>
-        : <p className="ixs-t">{at && <>آخر تحديث <bdi dir="ltr">{at}</bdi> · </>}{stampNote(fa)}</p>}
+        : <><p className="ixs-t">{at && <>آخر تحديث <bdi dir="ltr">{at}</bdi> · </>}{stampNote(fa)}</p>{!closed && fa && !isTodayCairo(fa) ? <p className="ixs-t">المؤشر لسه ماجالهوش تيك من مصدره النهاردة، فالرقم اللي فوق إقفال سابق مش حركة النهاردة.</p> : null}</>}
     </div>
   </section>;
 }
