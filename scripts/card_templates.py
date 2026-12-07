@@ -560,6 +560,34 @@ def build(root=ROOT):
             'edge_pct': EDGE_PCT, 'conditions': 'sentence wrapped {{if:C1,C2}}...{{/if}}, shown only when all hold: marker=above|below|inside; gt:REF; lt:REF; edge=high|low (abs(close/limit - 1) x 100 <= edge_pct = 5); mid=high|low (outside that limit, gap > edge_pct and < width_pct of the card); far=high|low (outside that limit, gap >= width_pct); gap = abs(close/limit - 1) x 100; near=high|low|base (abs(close/ref - 1) x 100 <= near_pct)',
             'forced_price_slots': forced,
             'rows': rows, 'dropped_clauses': drops_all, 'unresolved_sentences': UNRES_OUT, 'selfcheck_fail': fail, 'rounded_at_study_price': rounded_ex, 'uncovered_price_sentences': uncovered, 'uncovered_codes': sorted(uncovered_codes)}
+def assemble(root):
+    """The card templates as text: the split directory wins when it exists, else the monolith.
+    A text splice, never a re-dump: the row files and the index are joined at the byte level so the
+    number formatting written above survives (24.0 stays 24.0). Readers that want the data can
+    json.loads the result; nothing here re-serializes it."""
+    d = os.path.join(root, 'fairvalue', 'card_templates')
+    if not os.path.isdir(os.path.join(d, 'rows')):
+        with open(os.path.join(root, 'fairvalue', 'card_templates.json'), encoding='utf-8') as f:
+            return f.read()
+    with open(os.path.join(d, 'index.json'), encoding='utf-8') as f:
+        idx = f.read()
+    codes = sorted(x[:-5] for x in os.listdir(os.path.join(d, 'rows')) if x.endswith('.json'))
+    parts = []
+    for c in codes:
+        with open(os.path.join(d, 'rows', c + '.json'), encoding='utf-8') as f:
+            txt = f.read()
+        if txt.endswith('\n'):
+            txt = txt[:-1]
+        L = txt.split('\n')
+        head = '  "' + c + '": ' + L[0]
+        rest = [('  ' + l) if l else l for l in L[1:]]
+        parts.append(head + (('\n' + '\n'.join(rest)) if rest else ''))
+    body = ' "rows": {\n' + ',\n'.join(parts) + '\n },'
+    if ' "rows": null,' not in idx:
+        raise ValueError('index.json has no "rows": null, placeholder')
+    return idx.replace(' "rows": null,', body, 1)
+
+
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument('--root', default=ROOT); ap.add_argument('--out')
