@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
-"""A card must not print a close date that does not match the store row behind it.
+"""A card must not print a price without saying which session it came from, and must not print a
+date its own number contradicts.
 
-The close build stops on its first failure and commits nothing, so a failed close leaves yesterday's
-close serving under today's date. This checks the two things a reader can be misled by: a date printed
-next to a price, and a price printed with no date at all. It reads the card text the renderer reads
-(pages/<CODE>.json for a study card, pb/<CODE>.json for a range card) and the store row for the code.
+The comparison that matters is the label against the session of the number, not against the store's
+latest date. A card that prints the 26 November close and says so is honest and out of date, which a
+reader can see. A card that prints that same number with no date claims to be current, which he cannot
+see. A card that prints a number and a date the number never closed at is the only false statement in
+the set, and it is the one worth failing on.
 
-It annotates and never blocks: the exit code is 0 unless --strict is passed, because the standing rule is
-that a guard does not block or alter data. A card that states no price at all is reported separately: it
-cannot be checked, and saying so is better than passing it.
+Three findings, in that order of seriousness:
+  FALSE_LABEL   the card states a date and the printed price never closed on that date
+  UNDATED       the printed price is not the store's latest close and the card states no date for it
+  UNEXPLAINED   the printed price is not a close on any session in the store history
+
+It annotates and never blocks: the exit code is 0 unless --strict is passed, because the standing rule
+is that a guard does not block or alter data. A card that states no price at all is reported separately:
+it cannot be checked, and saying so is better than passing it.
 """
 import json, os, re, sys
 
@@ -61,13 +68,29 @@ def prices_in(text):
     return out
 
 
+def sessions_for(root, code):
+    """[(date, close)] from the store's own history file, oldest first."""
+    p = os.path.join(root, 'store', code + '.json')
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding='utf-8') as f:
+        bars = (json.load(f) or {}).get('bars') or []
+    out = []
+    for b in bars:
+        try:
+            out.append((str(b[0]), float(b[4])))
+        except (IndexError, TypeError, ValueError):
+            continue
+    return out
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('-')]
     strict = '--strict' in sys.argv
     root = args[0] if args else ROOT
     with open(os.path.join(root, 'store', 'index.json'), encoding='utf-8') as f:
         store = (json.load(f) or {}).get('rows') or {}
-    bad, noprice, checked = [], [], 0
+    findings, noprice, checked = [], [], 0
     for code, row in sorted(store.items()):
         obj, sub = card_text(root, code)
         if obj is None:
@@ -79,18 +102,28 @@ def main():
             noprice.append((code, sub))
             continue
         checked += 1
-        wrong_price = [x for x in pr if isinstance(close, (int, float)) and abs(x - close) > 0.005]
-        wrong_date = [d for d in dt if d != sdate]
-        if wrong_price or wrong_date:
-            bad.append((code, sub, sorted(set(wrong_price))[:3], sorted(set(wrong_date))[:3], close, sdate))
-    print('cards stating a price: %d | no price stated: %d | mismatched: %d' % (checked, len(noprice), len(bad)))
-    for code, sub, wp, wd, close, sdate in bad:
-        print('  %-6s %-6s price %s vs store %s | date %s vs store %s' % (code, sub, wp, close, wd, sdate))
+        sessions = sessions_for(root, code)          # [(date, close), ...] oldest first
+        for price in sorted(set(pr)):
+            closed_on = [d for d, c in sessions if abs(c - price) < 0.005]
+            session = closed_on[-1] if closed_on else None
+            if session is None:
+                findings.append(('UNEXPLAINED', code, sub, price, None, dt, sdate))
+            elif dt and not (set(dt) & set(closed_on)):
+                # the label is false only if the price never closed on the date the card names
+                findings.append(('FALSE_LABEL', code, sub, price, session, dt, sdate))
+            elif not dt and isinstance(close, (int, float)) and abs(price - close) > 0.005:
+                findings.append(('UNDATED', code, sub, price, session, dt, sdate))
+    order = {'FALSE_LABEL': 0, 'UNEXPLAINED': 1, 'UNDATED': 2}
+    findings.sort(key=lambda f: (order[f[0]], f[1]))
+    print('cards stating a price: %d | no price stated: %d | findings: %d' % (checked, len(noprice), len(findings)))
+    for kind, code, sub, price, session, dt, sdate in findings:
+        print('  %-11s %-6s %-6s price %-8s session %-10s card says %-14s store latest %s'
+              % (kind, code, sub, price, session or '-', ','.join(dt) or '-', sdate))
     if noprice:
         print('no price stated (not checkable):', ' '.join(c for c, _ in noprice[:40]))
     # annotates, never blocks: the standing rule is that no guard blocks or alters data. --strict is for a
     # human running it by hand, not for a build step.
-    return (1 if bad else 0) if strict else 0
+    return (1 if findings else 0) if strict else 0
 
 
 if __name__ == '__main__':
