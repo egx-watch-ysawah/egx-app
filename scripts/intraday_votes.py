@@ -67,6 +67,10 @@ def main():
             s['no_live_price'] = True
         elif guard(q['price'], None, ref) == 'bad':
             s['price_anomaly'] = True
+        elif q.get('date') and q['date'] != today:
+            # a price whose own update date is not today is not today's print: it carries its date and no change,
+            # never a zero change, which would read as a claim that the stock did not move (QA 7 Dec 2026: ORHD)
+            s.update(price=q['price'], price_date=q['date'], stale=True)
         else:
             vn, ratio = votes_at(closes + [float(q['price'])], vols + [float(q.get('volume') or 0)])
             s.update(price=q['price'], chg_pct=round((q['price'] / ref - 1) * 100, 2), votes=vn,
@@ -74,7 +78,7 @@ def main():
                      vol_ratio_label_ar='من متوسط جلسة كاملة')
         stocks.append(s)
     out = {'generated_at': at.astimezone(CAIRO).isoformat(timespec='seconds'), 'session_date': today, 'as_of_close': as_of,
-           'feed': {'source': 'TradingView scanner, delayed', 'delay_minutes': 15}, 'stale': False, 'stale_threshold_minutes': 20, 'stocks': stocks}
+           'feed': {'source': 'TradingView scanner, delayed', 'delay_minutes': 15}, 'stale': any(x.get('stale') for x in stocks), 'stale_threshold_minutes': 20, 'stocks': stocks}
     old = load_json('signals_votes_intraday.json', {}) or {}
     if old.get('generated_at') == out['generated_at'] and old.get('stocks') == out['stocks']:
         print('unchanged'); return
