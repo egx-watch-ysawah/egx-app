@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T11:05:16+02:00",
+ "generated_at": "2026-12-07T11:15:20+02:00",
  "session_date": "2026-12-07",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,11 +21,16 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 26.98,
    "prev_close": 26.6,
-   "live_price": 27.35,
+   "live_price": 27.27,
    "print_time": "2026-12-07T10:34:59+02:00",
-   "seen_at": "2026-12-07T11:05:06+02:00",
+   "seen_at": "2026-12-07T11:15:02+02:00",
    "state": "مبدئية"
   }
  ],
- "pending": {}
+ "pending": {
+  "ICFC|breakout60": {
+   "ut": 1796634915,
+   "n": 1
+  }
+ }
 }
