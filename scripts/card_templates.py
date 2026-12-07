@@ -79,6 +79,9 @@ def ctx_of(d, inp, price=None, date=None):
     b = bases(d, inp)
     c = {'price': p, 'low': r.get('low'), 'base': r.get('base'), 'high': r.get('high'), 'eps': b['eps_base'], 'bvps': b['bvps_base'],
          'width_pct': d.get('width_pct'), 'price_date': date or d.get('price_date'), 'multiples': d.get('multiples') or {}}
+    md = str(((inp or {}).get('mult_date') if isinstance(inp, dict) else '') or '')
+    mm = re.match(r'^(\d{4})-(\d{2})-(\d{2})$', md)
+    c['peer_date'] = ('بيانات الأقران بتاريخ %s/%s/%s.' % (mm.group(3), mm.group(2), mm.group(1))) if mm else PEER_DATE_NULL_AR
     return c
 def values(c):
     p = c['price']; out = {}
@@ -86,6 +89,11 @@ def values(c):
     out['price'] = p
     if c['eps']: out['pe'] = p / c['eps']
     if c['bvps']: out['pb'] = p / c['bvps']
+    # the same four slots multiples.ts carries, so the build's renderer and the browser's agree:
+    # width = 100 x (high/low - 1); pe_pct / pb_pct = 100 x price / base, only when the base is positive
+    if c.get('high') and c.get('low'): out['width'] = 100 * (c['high'] / c['low'] - 1)
+    if c['eps'] and c['eps'] > 0: out['pe_pct'] = 100 * p / c['eps']
+    if c['bvps'] and c['bvps'] > 0: out['pb_pct'] = 100 * p / c['bvps']
     if c['high'] and p > c['high']: out['above_pct'] = (p / c['high'] - 1) * 100
     if c['low'] and p < c['low']: out['below_pct'] = (1 - p / c['low']) * 100
     return out
@@ -152,6 +160,7 @@ def render_field(t, c, field):
     s = render(t, c)
     if field == 'band_edge_ar': s = re.sub(r'(?<=\d)\.00(?=\s|$|،|\))', '', s)
     return s
+PEER_DATE_NULL_AR = 'تاريخ مضاعفات الأقران مش مسجل عندنا.'
 MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 def date_ar(iso):
     y, m, d = str(iso).split('-')[:3]; return '%d %s %s' % (int(d), MONTHS_AR[int(m) - 1], y)
@@ -176,7 +185,18 @@ def render(t, c):
             src = c.get(k) if k in ('low', 'high', 'base') else (c.get('multiples') or {}).get(k[1:])
             if src is None: return ''
             return _rng(src, 2 if k in ('low', 'high', 'base') else 1)
-        else: x = v[k]
+        elif k in ('pb_pct', 'pe_pct'):
+            # multiples.ts: const bs = r ? ref(r) : (k==='pb_pct' ? bvps_base : eps_base); throw unless bs > 0
+            if ref:
+                bs = c.get(ref) if ref in c else (float(ref) if re.match(r'^\d+(\.\d+)?$', str(ref)) else None)
+            else:
+                bs = c['bvps'] if k == 'pb_pct' else c['eps']
+            if bs is None or not (bs > 0): raise ValueError('slot ' + k)
+            x = 100 * c['price'] / bs
+        elif k == 'peer_date': return c.get('peer_date') or PEER_DATE_NULL_AR
+        else:
+            if k not in v: raise ValueError('slot ' + k)
+            x = v[k]
         if k == 'price': d = price_decimals(x, d)   # owner rule 2 Dec 2026: price shows as stored: 2 decimals from 1 up, real tick decimals (2 to 4) below 1
         return format(x, (',.' if cm else '.') + str(d) + 'f')
     return re.sub(r'\s{2,}', ' ', SLOT.sub(slot, t)).strip()
