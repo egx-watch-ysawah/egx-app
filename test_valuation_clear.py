@@ -15,7 +15,8 @@ root = sys.argv[1] if len(sys.argv) > 1 else '.'
 J = lambda p: json.load(open(os.path.join(root, p), encoding='utf8'))
 src = lambda p: open(os.path.join(root, p), encoding='utf8').read()
 
-idx = J('store/index.json')['rows']
+idx_all = J('store/index.json')
+idx = idx_all['rows']
 cs = J('fairvalue/card_status.json')['rows']
 fails = []
 
@@ -24,7 +25,7 @@ def check(name, ok):
     if not ok: fails.append(name)
 
 # 1. HBCO / INEG: flagged + valuation_clear, series side untouched
-for c in ('HBCO', 'INEG', 'ARAB', 'DTPP', 'GRCA', 'GSSC', 'MAAL', 'OCPH', 'PHGC', 'SCFM'):
+for c in ('HBCO', 'INEG', 'ARAB', 'DTPP', 'GRCA', 'GSSC', 'MAAL', 'PHGC', 'SCFM'):
     r = idx[c]
     check('%s index status still flagged (chart/indicators gate closed)' % c, r.get('status') == 'flagged')
     check('%s valuation_clear true' % c, r.get('valuation_clear') is True)
@@ -34,7 +35,7 @@ for c in ('HBCO', 'INEG', 'ARAB', 'DTPP', 'GRCA', 'GSSC', 'MAAL', 'OCPH', 'PHGC'
     check('%s card_status released' % c, cs[c].get('card_release') == 'released')
 
 # 2. flagged-only codes: no valuation_clear
-for c in ('KWIN', 'NARE', 'NIPH'):
+for c in ('KWIN', 'NARE', 'NIPH', 'OCPH'):
     check('%s flagged without valuation_clear' % c,
           idx[c].get('status') == 'flagged' and 'valuation_clear' not in idx[c])
 
@@ -45,6 +46,17 @@ check('ASCM normal, no valuation_clear', idx['ASCM'].get('status') == 'normal' a
 released = {c for c, r in cs.items() if r.get('card_release') == 'released' or r.get('status') == 'release'}
 stamped = {c for c, r in idx.items() if r.get('valuation_clear') is True}
 check('index valuation_clear set == card_status released set', stamped == released)
+
+# 4b. OCPH: band withdrawn on 7 Dec 2026, series still flagged, card_status not released
+check('OCPH card_status not released (withheld, band withdrawn)', 'OCPH' not in released and cs['OCPH'].get('status') == 'withhold' and cs['OCPH'].get('card_release') == 'withheld')
+check('OCPH index still flagged with no valuation_clear', idx['OCPH'].get('status') == 'flagged' and 'valuation_clear' not in idx['OCPH'])
+
+# 4c. the derivation script's serializer reproduces the committed file byte for byte,
+#     trailing newline included; it used to refuse to run on its own output
+raw = open(os.path.join(root, 'store/index.json'), 'rb').read()
+nl = b'\n' if raw.endswith(b'\n') else b''
+rt = json.dumps(idx_all, ensure_ascii=False, separators=(',', ':')).encode('utf8') + nl
+check('store/index.json round-trips through the sync serializer', rt == raw)
 
 # 5. client source checks
 cv = src('ui2026/ClosedValuation.tsx')
