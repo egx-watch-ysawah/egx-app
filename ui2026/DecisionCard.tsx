@@ -149,7 +149,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   const head1 = holdWhy ? holdWhy : holdFl ? 'إقفال سهم ' + String(d.name_ar || d.code || '') + ' محتاج تأكيد قبل ما نعرض نطاقه، فالنطاق مش معروض دلوقتي.' : holdNo ? 'السعر بعيد عن النطاق المحسوب بأكتر من 100%، فالنطاق مش بنعرضه لسهم ' + String(d.name_ar || d.code || '') + '، ومفيش مقارنة بالشركات المشابهة نقدر نعرضها.' : exHide ? 'النطاق القديم اتشال من تاريخ استحقاق ' + (rights && pb === rights ? 'زيادة رأس المال' : corp && pb === corp ? 'تغيير عدد الأسهم' : 'الأسهم المجانية') + '، بنحدّث الأرقام.' : dropPct != null ? 'السعر نزل حوالي ' + dropPct + '% في جلسة واحدة، فبنخفي النطاق القديم لحد ما نحدّث الأرقام.'
     : stl ? (stlTr ? 'آخر تداول كان يوم ' + dateAr(stl) : 'آخر إقفال عندنا كان ' + dateAr(stl).split(' ').slice(1).join(' ')) + ' فمش بنقارن.'
     : elsewhere ? elsewhere
-    : same || price == null || cardSays ? String(d.headline_ar || '')
+    : String(d.headline_ar || '').trim() || price == null || cardSays ? String(d.headline_ar || '')
     : !rg ? 'مفيش نطاق لسهم ' + String(d.name_ar || '') + '.'
     : null;
   const pd = d.pending_dividend && d.pending_dividend.tag === 'cash_dividend_in_price' ? d.pending_dividend : null;
@@ -161,6 +161,8 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   const ofr = ofr0 && String(ofr0.show_until || ofr0.fra_deadline || '9999') >= today ? ofr0 : null;
   const isOfrLine = (t: string) => !!ofr0 && typeof ofr0.low === 'number' && typeof ofr0.high === 'number' && t.indexOf(String(ofr0.low)) >= 0 && t.indexOf(String(ofr0.high)) >= 0;
   const lines: string[] = hid ? [] : (Array.isArray(d.lines_ar) ? d.lines_ar : []).map(String).filter((t: string, i: number) => !(pb && t === pb.pre_bonus_line_ar) && !(rights && pb === rights && (t.indexOf('النطاق قبل زيادة رأس المال') === 0 || t.indexOf('زيادة رأس مال مؤكدة المواعيد') === 0)) && !(pd && i === pdIdx) && !isOfrLine(t));
+  const nrTxt = typeof d.no_range_reason_ar === 'string' ? String(d.no_range_reason_ar).trim() : '';
+  const nrShown = nrTxt && !lines.some((l: string) => l.trim() === nrTxt || l.indexOf(nrTxt) >= 0) ? nrTxt : '';
   const rs = d.second_line && d.second_line.range ? d.second_line : null;
   const pending = pb ? <div className="dc-v" data-tag={rights && pb === rights ? 'pending_rights_issue' : corp && pb === corp ? 'pending_corporate_action' : 'pending_bonus_shares'}>{T(pb.pre_bonus_line_ar)}{rights && pb === rights || corp && pb === corp ? null : <span>أسهم مجانية معلنة وتاريخها لسه ماتأكدش.</span>}</div> : null;
   return <section className="dc" aria-label="ملخص القرار">{style}{head}
@@ -297,6 +299,7 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
       {!stale && d.own_pb_at_price != null && typeof d.own_bvps === 'number' && d.own_bvps > 0 && <li>السعر بيساوي <N v={d.own_pb_at_price} /> مرة القيمة الدفترية للسهم (<N v={d.own_bvps} /> جنيه للسهم، {bvSrc}{conv ? ' ' : '، '}{bvDate}).</li>}
       {typeof mm.low === 'number' && typeof mm.high === 'number' && <li>{d.n_peers} شركة {LEVEL[d.peer_level] || (usd ? 'مسعّرة بالدولار' : 'مشابهة')} بتتداول على P/B من <N v={mm.low} /> لـ <N v={mm.high} /> مرة{typeof mm.median === 'number' ? <>، والوسيط <N v={mm.median} /></> : null}. بنضرب ده في القيمة الدفترية للسهم.</li>}
       <li>{d.confidence_ar}</li>
+      {nrShown && <li>{nrShown}</li>}
       {far && <li>السعر الحالي بعيد جدا عن {noRg ? 'نطاق المقارنة' : 'النطاق'} ({far.dir} بحوالي <bdi dir="ltr">{far.x.toFixed(1)}</bdi> مرات)، فالقراءة دي للاستدلال بس.</li>}
       {conv && <li>النطاق بيتحرك مع سعر صرف الدولار.</li>}
       {flags}
