@@ -181,6 +181,13 @@ def main():
             rejected.append(c); continue
         if g == 'noPrev':
             mism.append(c)
+        if stamp.get('date') and stamp['date'] != today and abs(chg) < 1e-9:
+            # freshness gate, judged on the change the card prints, not the feed's raw change: the feed measures its change
+            # from the session BEFORE our reference, so a row still on the previous session's close carries a nonzero raw
+            # change while its printed change recomputes to zero. Date before today + printed change zero = the previous
+            # session's close served as today's print. Held back, never printed as current. A row stamped today is always
+            # fresh, so a genuinely flat tape still publishes.
+            held[c] = 'stale_feed'; stale += 1; continue
         prices[c] = {'price': round(price, 4), 'chg': round(chg, 4), 'chg_abs': round(price - prev, 4), 'prev': round(prev, 4), 'volume': int(vol), 'has_ref': True, **stamp}
         if ref_tv: prices[c].update(ref_src='tv', ref_date=ref_tv)   # the day change is against a TradingView close that Starta has not confirmed yet
     if stale and not prices:
