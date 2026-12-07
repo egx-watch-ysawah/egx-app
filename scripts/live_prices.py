@@ -128,7 +128,7 @@ def main():
         ut = d[4] if len(d) > 4 and isinstance(d[4], (int, float)) and d[4] > 1e9 else None
         stamp = {'src': 'tv'}   # per-row stamps (display only): src = TradingView scan; ut = the row's update time (epoch s); date = its Cairo date
         if ut: stamp.update(ut=int(ut), date=datetime.fromtimestamp(ut, timezone.utc).astimezone(now_cairo().tzinfo).strftime('%Y-%m-%d'))
-        if stamp.get('date') and stamp['date'] != today and abs(chg) < 1e-9:
+        if stamp.get('date') and stamp['date'] != today:
             # freshness gate: the feed's own update time is before today and the change is zero, which is the previous
             # session's close being served as if it were today's print. Held back, never printed as current.
             held[c] = 'stale_feed'; stale += 1; continue
@@ -181,7 +181,7 @@ def main():
             rejected.append(c); continue
         if g == 'noPrev':
             mism.append(c)
-        if stamp.get('date') and stamp['date'] != today and abs(chg) < 1e-9:
+        if stamp.get('date') and stamp['date'] != today:
             # freshness gate, judged on the change the card prints, not the feed's raw change: the feed measures its change
             # from the session BEFORE our reference, so a row still on the previous session's close carries a nonzero raw
             # change while its printed change recomputes to zero. Date before today + printed change zero = the previous
@@ -191,7 +191,7 @@ def main():
         prices[c] = {'price': round(price, 4), 'chg': round(chg, 4), 'chg_abs': round(price - prev, 4), 'prev': round(prev, 4), 'volume': int(vol), 'has_ref': True, **stamp}
         if ref_tv: prices[c].update(ref_src='tv', ref_date=ref_tv)   # the day change is against a TradingView close that Starta has not confirmed yet
     if stale and not prices:
-        print('freshness gate: round skipped at %s - %d rows carried an update time outside %s with a zero change, so the feed is still on the previous session; nothing written' % (n.strftime('%Y-%m-%d %H:%M'), stale, today))
+        print('freshness gate: round skipped at %s - %d rows carried an update time outside %s whatever their change, so the feed is still on the previous session; nothing written' % (n.strftime('%Y-%m-%d %H:%M'), stale, today))
         return
     need = len([c for c in codes if c not in held])
     if len(prices) < 0.9 * need:
