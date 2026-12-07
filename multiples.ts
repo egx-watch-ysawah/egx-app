@@ -176,7 +176,7 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
     if (k === 'pb_pct' || k === 'pe_pct') { const bs = r ? ref(r) : (k === 'pb_pct' ? b.bvps_base : b.eps_base); if (!fin(bs) || !(bs > 0)) throw new Error('slot ' + k); return num(100 * nP / bs, k, +dec, c); }
     if (k === 'band') { const mp = (d && d.multiples) || {}; const m_ = mp[leg || '']; if (!fin(m_)) throw new Error('slot ' + k); return num(ref(r || '') * m_, k, +dec, c); }
     if (k === 'low' || k === 'high' || k === 'base') return num(ref(k), k, +dec, c);
-    if (k === 'mlow' || k === 'mhigh' || k === 'mbase') { const mp = (d && d.multiples) || {}; const m_ = mp[k.slice(1)]; if (!fin(m_)) throw new Error('slot ' + k); return rfmt(m_, 1); }
+    if (k === 'mlow' || k === 'mhigh' || k === 'mbase') { const mp = (d && d.multiples) || {}; const m_ = mp[k.slice(1)]; if (!fin(m_)) throw new Error('slot ' + k); return num(m_, k, +dec, c); }
     if (k in v) return num(v[k], k, +dec, c);
     throw new Error('slot ' + k);
   };
