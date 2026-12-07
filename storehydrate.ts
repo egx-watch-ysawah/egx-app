@@ -2,7 +2,7 @@ import { DATA } from './data';
 import { storeToStock, loadStoreFile, STORE_FIRST } from './storestock';
 // Step 2b: the six portfolio stocks (and everything that reads DATA.stocks: portfolio tab, home board, signals list) read their bars and indicators from store/CODE.json first.
 // data.json stays as the fallback and keeps its non-engine fields (bt, buckets, base, jumps, dropped, score, source links). Display only: live_prices, prelim and tvclose overlays are not touched.
-export const SIX = ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'];
+export const SIX: string[] = Object.keys(DATA.stocks); // the stocks data.json carries, not a list written here
 const ENGINE = ['close', 'date', 'chg5', 'chg20', 'chg60', 'rsi', 'votes', 'volx', 'plan', 'fire', 'bars', 'hi52', 'lo52', 'historyCount', 'no200', 'short', 'jump'];
 // Pure merge: old = DATA.stocks[k], ns = storeToStock(...), f = the store file. Returns null when the store must not replace data.json.
 export function mergeStore(old: any, ns: any, f: any): any | null {

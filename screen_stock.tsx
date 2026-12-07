@@ -27,8 +27,7 @@ import { LivePrice } from './ui2026/LivePrice';
 import { AllStocks } from './unavail';
 
 
-import { Det, ENCRYPTED_PORTFOLIO, Evidence, FinancialStudy, KEYS, L, PORTFOLIO_KEY, Plan3, Price, RULE_AR, Short, fmt, invalidCandles, num, pc, reason, records, verdict, w20, why } from './shared';
-import { Home } from './screen_home';
+import { Det, ENCRYPTED_PORTFOLIO, Evidence, FinancialStudy, L, PORTFOLIO_KEY, Plan3, Price, RULE_AR, Short, fmt, invalidCandles, num, pc, reason, records, verdict, w20, why } from './shared';
 import { About, Info, Market } from './screen_info';
 import { BonyFundamentals, DataAge, HoldingComparison, HoldingContext, PartialHistory, Portfolio, PortfolioVisual, averagePosition, calendarAge, consumeSetupFragment, parsePortfolio, setupMessage } from './screen_portfolio';
 import { App } from './App';

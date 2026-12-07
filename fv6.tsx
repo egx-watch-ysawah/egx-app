@@ -1,9 +1,10 @@
 import { tdP } from './feed';
+import { DATA } from './data';
 import { studyPxText } from './ui2026/StudyPx';
 import React, { useEffect, useState } from 'react';
 
 // Sourced fair price and experimental targets for the six holdings. Data-only: studies_rest/studies_rest/fair_value_sourced_six.json is written by the content agent. Market data only.
-export const SIX = ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'];
+export const SIX: string[] = Object.keys(DATA.stocks);
 let cache: Promise<any> | null = null;
 const load = () => cache || (cache = fetch('studies_rest/studies_rest/fair_value_sourced_six.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(noCodes).catch(() => null));
 // Display-only: the content files name the two scenarios T1/T3 (and the removed T2); readers see words, not codes.

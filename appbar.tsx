@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation } from './shim';
 import I70 from './index70.json';
+import { DATA } from './data';
 import { goldOn } from './gold/gold';
 import { useSignalStocks } from './ui2026/HomeSignals';
 const C70: string[] = (I70 as any).codes || [];
 
-const SYMS = ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'];
+const SYMS: string[] = Object.keys(DATA.stocks);
 
 export function AppBar() {
   const loc = useLocation();

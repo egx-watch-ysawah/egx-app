@@ -5,8 +5,10 @@ import { useStarta, inSessionNow, baseCloseDate } from './feed';
 import { useLiveStore, quote, storeStamp, overlayRows } from './livestore';
 import { stampNote } from './scen_core';
 import { useTvFile, tvCov } from './tvclose';
+import { portfolioSymbols } from './shared';
 
-const SYMS = ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'];
+// The strip is the reader's own holdings: the symbols come from the portfolio stored on this browser
+// (PORTFOLIO_KEY) and nothing else. No portfolio unlocked, no strip.
 const fmt = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
 
 // The strip's closed label comes from the dates of the strip's OWN symbols (never the modal date of the whole index), so the label, title, aria-label and prices agree with the rows shown.
@@ -19,9 +21,12 @@ export function closedStrip(ir: any[], syms: string[]): { items: { k: string; cl
 }
 
 export function Ticker() {
+  const [SYMS, setSYMS] = useState<string[]>(() => portfolioSymbols());
+  useEffect(() => { const u = () => setSYMS(portfolioSymbols()); window.addEventListener('egx-portfolio-imported', u); window.addEventListener('storage', u); return () => { window.removeEventListener('egx-portfolio-imported', u); window.removeEventListener('storage', u); }; }, []);
   const f0 = useStarta(); const st = useLiveStore(); const tvf = useTvFile();
   const [ix, setIx] = useState<any>(null);
   useEffect(() => { let on = true; if (!inSessionNow()) getIndex().then(x => on && x && setIx(x)); return () => { on = false; }; }, []);
+  if (!SYMS.length) return null; // every hook above has run; the strip itself is the reader's own holdings, so nothing to show without them
   let closeLbl = ''; let snapBase = '';
   // In session the strip reads the shared price layer (same number as the stock page and the portfolio); a stock with no verified price is left out. Outside the session it shows the last Starta snapshot with its own date.
   let f = f0; let items: { k: string; close: number; d: number | null }[];

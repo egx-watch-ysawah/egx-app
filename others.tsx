@@ -20,8 +20,9 @@ import { xList } from './ui2026/ExplainLists';
 import { ListHead, ListRow, ListNote, DayRange } from './ui2026/Lists';
 import { useUni, UniSub } from './ui2026/Universe';
 import { DecisionCard, CARD_ON } from './ui2026/DecisionCard';
+import { DATA } from './data';
 // "باقي الأسهم": symbols of live_prices.json that are not in EGX 30, EGX 70 or the portfolio pages. Automatic data only, no review, no verdict.
-const PORT = ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'];
+const PORT: string[] = Object.keys(DATA.stocks);
 const fmt = (v: number) => (v == null || !isFinite(v) ? '-' : v >= 1 ? v.toFixed(2) : v.toFixed(3));
 const pc = (v: number) => (v > 0 ? '+' : '') + v.toFixed(2) + '%';
 const big = (v: number) => { const a = Math.abs(v); return a >= 1e9 ? (v / 1e9).toFixed(2) + ' مليار' : a >= 1e6 ? (v / 1e6).toFixed(1) + ' مليون' : Math.round(v).toLocaleString('en-US'); };

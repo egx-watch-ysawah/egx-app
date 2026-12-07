@@ -18,8 +18,7 @@ import { TopWarn } from './topwarn';
 import { AllStocks } from './unavail';
 
 
-import { Det, ENCRYPTED_PORTFOLIO, Evidence, FinancialStudy, KEYS, L, PORTFOLIO_KEY, Plan3, Price, RULE_AR, Short, fmt, invalidCandles, num, pc, reason, records, verdict, w20, why } from './shared';
-import { Home } from './screen_home';
+import { Det, ENCRYPTED_PORTFOLIO, Evidence, FinancialStudy, L, PORTFOLIO_KEY, Plan3, Price, RULE_AR, Short, fmt, invalidCandles, num, pc, reason, records, verdict, w20, why } from './shared';
 import { MyPosition, Stock } from './screen_stock';
 import { About, Info, Market } from './screen_info';
 import { App } from './App';
@@ -27,7 +26,7 @@ export function parsePortfolio(x:any) {
     if(x.version!==1||!Array.isArray(x.holdings)||!x.holdings.length||x.holdings.length>100)throw Error('صيغة الملف مش مدعومة.');
     const seen=new Set();
     const rows=x.holdings.map((h:any)=>{
-        if(!KEYS.includes(h.symbol)||seen.has(h.symbol)||!Number.isFinite(h.weight)||h.weight<0||h.weight>100||!(h.averageCost===null||(Number.isFinite(h.averageCost)&&h.averageCost>0)))throw Error('راجع رموز الأسهم والأوزان ومتوسطات الشراء في الملف.');
+        if(!(DATA as any).stocks[h.symbol]||seen.has(h.symbol)||!Number.isFinite(h.weight)||h.weight<0||h.weight>100||!(h.averageCost===null||(Number.isFinite(h.averageCost)&&h.averageCost>0)))throw Error('راجع رموز الأسهم والأوزان ومتوسطات الشراء في الملف.');
         seen.add(h.symbol);if(h.quantity!==undefined&&h.quantity!==null&&(!Number.isFinite(h.quantity)||h.quantity<=0))throw Error('راجع الكميات.');
         return {symbol:h.symbol,weight:h.weight,averageCost:h.averageCost,quantity:h.quantity??null};
     });
@@ -115,7 +114,7 @@ export function Portfolio() {
             if(f.size>100000)throw Error('الملف أكبر من الحجم المسموح.');
             const rows=parsePortfolio(JSON.parse(await f.text()));
             setHoldings(rows);setErr('');
-            try{localStorage.setItem(PORTFOLIO_KEY,JSON.stringify({version:1,holdings:rows}));setSaved(true);}catch{setSaved(false);setErr('المتصفح رفض الحفظ. البيانات مفتوحة للجلسة الحالية بس؛ جرّب متصفح عادي مش وضع خاص.');}
+            try{localStorage.setItem(PORTFOLIO_KEY,JSON.stringify({version:1,holdings:rows}));setSaved(true);window.dispatchEvent(new Event('egx-portfolio-imported'));}catch{setSaved(false);setErr('المتصفح رفض الحفظ. البيانات مفتوحة للجلسة الحالية بس؛ جرّب متصفح عادي مش وضع خاص.');}
         }catch(ex){setErr(ex instanceof SyntaxError?'الملف مش JSON سليم. اختار ملف المحفظة المجهز لك.':ex instanceof Error?ex.message:'مقدرتش أقرأ الملف.');}
         e.target.value='';
     }
@@ -129,7 +128,7 @@ export function Portfolio() {
             const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(blob.salt),iterations:blob.iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
             const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(blob.iv)},key,bytes(blob.data));
             const rows=parsePortfolio(JSON.parse(new TextDecoder().decode(raw)));
-            localStorage.setItem(PORTFOLIO_KEY,JSON.stringify({version:1,holdings:rows}));
+            localStorage.setItem(PORTFOLIO_KEY,JSON.stringify({version:1,holdings:rows}));window.dispatchEvent(new Event('egx-portfolio-imported'));
             setHoldings(rows);setSaved(true);setPassphrase('');setErr('تم فتح المحفظة وحفظها على المتصفح ده.');
         }catch{setErr('كلمة الفتح مش صحيحة، أو المتصفح منع الحفظ. جرّب تاني في نفس المتصفح العادي.');}
         finally{setUnlocking(false);}

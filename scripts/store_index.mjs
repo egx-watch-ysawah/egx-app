@@ -23,7 +23,7 @@ const RD = Date; globalThis.Date = class extends RD { constructor(...a) { if (a.
 globalThis.window = globalThis.window || { addEventListener() {}, removeEventListener() {}, dispatchEvent() {}, location: { hash: '' } };
 globalThis.localStorage = globalThis.localStorage || { getItem() { return null; }, setItem() {} };
 const { storeToStock } = await import(pathToFileURL(path.join(tmp, 'entry.mjs')).href);
-const U = J('universe.json'); const data = J('data.json'); const SIX = ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'];
+const U = J('universe.json'); const data = J('data.json'); const SIX = Object.keys(data.stocks);
 const rows = {}, none = {};
 for (const r of man.rows) {
   if (r.status === 'none') { none[r.code] = r.reason; continue; }

@@ -383,11 +383,11 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const code = U0 && U0.ok && /^EGS/i.test(code0) ? U0.canon(code0) : code0; // an alias ISIN opens the canonical stock
   const [s1, err1, slow1, net1] = useJson('idx/' + code + '.json');
   const [ixN] = useJson('idx/index.json');
-  const six = ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'].includes(code); // the six keep data.json first: that path carries the labelled TradingView close bars
+  const six = !!((DATA as any).stocks || {})[code]; // the six keep data.json first: that path carries the labelled TradingView close bars
   const stName = (ixN && Array.isArray(ixN.rows) && (ixN.rows.find((r: any) => r.code === code) || {}).name) || (s1 && s1.name) || code;
   const stS = useStoreStock(code, arName(code, stName), STORE_FIRST && !six); // s, done, slow, fail: a stalled or failed store read is shown, not swallowed // store/CODE.json first, the old sources stay as fallbacks
   // The 6 portfolio stocks have no idx/CODE.json: their bars live in data.json (Starta, plus TradingView days after Starta's last bar). Use them instead of the bar-less client stub.
-  const sD: any = ((DATA as any).stocks || {})[code]; const dOk = !!(err1 && ['MASR', 'BONY', 'HRHO', 'UNIP', 'PHAR', 'ORHD'].includes(code) && sD && sD.ok && Array.isArray(sD.bars) && sD.bars.length >= 60);
+  const sD: any = ((DATA as any).stocks || {})[code]; const dOk = !!(err1 && !!((DATA as any).stocks || {})[code] && sD && sD.ok && Array.isArray(sD.bars) && sD.bars.length >= 60);
   const cl = useClientStock(code, !!err1 && !dOk && stS.done); // the others facts block (cl.row) stays for every code without an idx file, store or not
   const tvs = useTvStock(stS.s || (stS.done ? (s1 || (dOk ? sD : null) || cl.s) : null), code); const s = tvs.s; const tvr = tvs.tv; const tvRow = tvs.row; // TradingView close bar appended while Starta lacks that date
   const err = !!err1 && !dOk && stS.done && !stS.s && cl.done && !cl.s;

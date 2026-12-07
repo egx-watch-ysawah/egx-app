@@ -21,8 +21,7 @@ import { TopWarn } from './topwarn';
 import { AllStocks } from './unavail';
 
 
-import { Det, ENCRYPTED_PORTFOLIO, Evidence, FinancialStudy, KEYS, L, PORTFOLIO_KEY, Plan3, Price, RULE_AR, Short, fmt, invalidCandles, num, pc, reason, records, verdict, w20, why } from './shared';
-import { Home } from './screen_home';
+import { Det, ENCRYPTED_PORTFOLIO, Evidence, FinancialStudy, L, PORTFOLIO_KEY, Plan3, Price, RULE_AR, Short, fmt, invalidCandles, num, pc, reason, records, verdict, w20, why } from './shared';
 import { MyPosition, Stock } from './screen_stock';
 import { About, Info, Market } from './screen_info';
 import { HomePanel } from './ui2026/HomePanel';
@@ -39,7 +38,7 @@ export function App() {
     return <FileCard lang="ar" dir="rtl">
         <div className="eg-top"><h1 className="eg-title">أسهمي</h1><span className="eg-live">محفظتي · بيانات يومية</span></div>
         <StocksSubTabs/>
-        <Routes>{KEYS.map(k=><Route key={k} path={"/"+k.toLowerCase()} element={<PageSwitch k={k} old={<Stock key={k} k={k}/>}/>}/>)}<Route path="/egx30" element={<IndexList which="egx30"/>}/><Route path="/egx70" element={<IndexList which="egx70"/>}/><Route path="/s/:code" element={<IdxStock/>}/>{goldOn()&&<Route path="/gold" element={<GoldTab/>}/>}<Route path="/others" element={<OthersList/>}/><Route path="/all" element={<AllStocks/>}/><Route path="/o/:code" element={<IdxStock/>}/><Route path="/signals" element={<Signals/>}/><Route path="/spark" element={<SignalsPage/>}/><Route path="/fair" element={<FairSix/>}/><Route path="/home" element={<div className="eg-pad"><HomePanel/><Market/></div>}/><Route path="/more" element={<Info/>}/><Route path="/stocks" element={<Navigate to="/egx30" replace/>}/><Route path="*" element={<Catch/>}/></Routes>
+        <Routes>{Object.keys(DATA.stocks).map(k=><Route key={k} path={"/"+k.toLowerCase()} element={<PageSwitch k={k} old={<Stock key={k} k={k}/>}/>}/>)}<Route path="/egx30" element={<IndexList which="egx30"/>}/><Route path="/egx70" element={<IndexList which="egx70"/>}/><Route path="/s/:code" element={<IdxStock/>}/>{goldOn()&&<Route path="/gold" element={<GoldTab/>}/>}<Route path="/others" element={<OthersList/>}/><Route path="/all" element={<AllStocks/>}/><Route path="/o/:code" element={<IdxStock/>}/><Route path="/signals" element={<Signals/>}/><Route path="/spark" element={<SignalsPage/>}/><Route path="/fair" element={<FairSix/>}/><Route path="/home" element={<div className="eg-pad"><HomePanel/><Market/></div>}/><Route path="/more" element={<Info/>}/><Route path="/stocks" element={<Navigate to="/egx30" replace/>}/><Route path="*" element={<Catch/>}/></Routes>
         <DisclaimerLine/>
     </FileCard>;
 }
