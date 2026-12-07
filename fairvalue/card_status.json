@@ -5,8 +5,8 @@
  "label_ar": "غير مؤكد بقوائم الشركة",
  "counts": {
   "flagged": 8,
-  "release": 12,
-  "withhold": 8,
+  "release": 11,
+  "withhold": 9,
   "card_pending": 8,
   "chart_blocked": 8,
   "valuation_hold": 5
@@ -1252,8 +1252,8 @@
    "settles": "dated session and adjustment evidence for 6 Aug 2025 from the feed or the EGX record; until then the chart and indicators stay withheld"
   },
   "OCPH": {
-   "status": "release",
-   "reason": "the only jump is outside the window; the 1-for-1 bonus of 5 Aug 2026 is already in the 24m share count",
+   "status": "withhold",
+   "reason": "band withdrawn pending a single-basis rebuild: peer multiples dated 26 November against the 6 December close, the top edge moves between 199 and 238 on one peer's unresolved basis, and the headline claim that the price sits at the band floor is false (the price is 8.7% above the median)",
    "close": 191.86,
    "close_date": "2026-11-30",
    "price_check": "single",
