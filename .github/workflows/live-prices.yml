@@ -5,6 +5,9 @@
 # The loop exits at once on Fri/Sat, on holidays, and when it starts more than 30 minutes before the open; a start inside the session just joins it.
 # concurrency (no cancel) keeps one loop running; a later start waits, finds the session over and exits.
 # Standard library only. Public repo: standard runners are free. Cost per trading day: about 5 billed hours (one long job) instead of 26 short ones.
+# Freshness rule (2026-12-07): TradingView serves the previous session's closes until roughly 10:21 Cairo, so live_prices.py gates at write time:
+# a row whose update_time is outside today's session and whose change is zero is held back as stale_feed, and a round in which no row passes
+# writes nothing and logs the skip with the round time. A row stamped today is fresh whatever its change, so a genuinely flat tape still publishes.
 name: live-prices
 on:
   workflow_dispatch:
