@@ -4,8 +4,8 @@
  "source": "https://scanner.tradingview.com/global/scan",
  "note": "PRELIMINARY stand-in built from the delayed TradingView scan. Not the official EGX close; volume is not final either. Replaced by the official Starta bar (idx/CODE.json) when it arrives. Not for flow, volume or indicator calculations.",
  "date": "2026-12-07",
- "built_at_utc": "2026-12-07T13:50:23Z",
- "built_at_cairo": "2026-12-07T15:50:23+02:00",
+ "built_at_utc": "2026-12-07T15:35:09Z",
+ "built_at_cairo": "2026-12-07T17:35:08+02:00",
  "count": 226,
  "auction_total": 226,
  "auction_late": 124,
@@ -1587,7 +1587,7 @@
     39.22,
     39.22,
     1207,
-    1796649977
+    1796657097
    ]
   ],
   "ELSH": [
