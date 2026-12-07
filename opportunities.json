@@ -1,70 +1,98 @@
 {
- "session_date": "2026-12-03",
- "as_of": "2026-12-03T16:49:30+02:00",
+ "session_date": "2026-12-06",
+ "as_of": "2026-12-06T16:21:45+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
   {
-   "code": "EAST",
-   "name_ar": "ايسترن كومباني",
+   "code": "FWRY",
+   "name_ar": "فوري لتكنولوجيا البنوك والمدفوعات الالكترونية",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 33.77,
-   "chg_pct": 0.81,
-   "stop": 31.85,
-   "stop_dist_pct": 5.7,
+   "close": 18.62,
+   "chg_pct": 4.02,
+   "stop": 17.821,
+   "stop_dist_pct": 4.3,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 31.452,
-   "vol_ratio": 3.2,
-   "value_m": 800
+   "sma50": 17.805,
+   "vol_ratio": 2.7,
+   "value_m": 284
   },
   {
-   "code": "ATQA",
-   "name_ar": "عتاقة",
+   "code": "SUGR",
+   "name_ar": "الدلتا للسكر",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 10.14,
-   "chg_pct": 4.32,
-   "stop": 9.45,
-   "stop_dist_pct": 6.8,
+   "close": 54.35,
+   "chg_pct": 6.99,
+   "stop": 51.026,
+   "stop_dist_pct": 6.1,
    "above_sma20": true,
-   "above_sma50": false,
-   "sma50": 10.444,
-   "vol_ratio": 2.4,
-   "value_m": 127
+   "above_sma50": true,
+   "sma50": 51.813,
+   "vol_ratio": 4.5,
+   "value_m": 108
   },
   {
    "code": "MPCO",
    "name_ar": "المنصورة للدواجن",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "close": 2.08,
+   "chg_pct": 4.0,
+   "stop": 1.949,
+   "stop_dist_pct": 6.3,
+   "above_sma20": true,
+   "above_sma50": true,
+   "sma50": 2.047,
+   "vol_ratio": 2.4,
+   "value_m": 241
+  },
+  {
+   "code": "SCEM",
+   "name_ar": "اسمنت سيناء",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "close": 98.9,
+   "chg_pct": 1.96,
+   "stop": 93.908,
+   "stop_dist_pct": 5.0,
+   "above_sma20": true,
+   "above_sma50": true,
+   "sma50": 90.399,
+   "vol_ratio": 1.7,
+   "value_m": 89
+  },
+  {
+   "code": "ASPI",
+   "name_ar": "أسباير كابيتال القابضة للاستثمارات المالية",
    "grade": "weak",
    "size_pct": [
     2,
     3
    ],
-   "close": 2.0,
-   "chg_pct": 2.56,
-   "stop": 1.83,
-   "stop_dist_pct": 8.5,
+   "close": 0.334,
+   "chg_pct": 1.21,
+   "stop": 0.308,
+   "stop_dist_pct": 7.8,
    "above_sma20": true,
-   "above_sma50": false,
-   "sma50": 2.057,
-   "vol_ratio": 1.3,
-   "value_m": 125
+   "above_sma50": true,
+   "sma50": 0.326,
+   "vol_ratio": 7.7,
+   "value_m": 171
   }
  ],
- "notes": [
-  {
-   "code": "MFPC",
-   "name_ar": "موبكو",
-   "kind": "drop_volume",
-   "chg_pct": -4.93,
-   "vol_ratio": 3.0
-  }
- ]
+ "notes": []
 }
