@@ -1,6 +1,7 @@
 import React from 'react';
 import { PairBars, Gauge, Num, Unavail, nf, pct, Delta, Tip } from './SummaryBits';
 import { T, tipFor } from './tips';
+import { StaleClose } from './StaleClose';
 import './summary.css';
 
 const NUMRE = /([+\-−]?[\d][\d,]*(?:\.\d+)?%?)/g;
@@ -37,6 +38,8 @@ function newsLine(line: string, cov: CovRow[] = []): string {
   return 'في الأخبار والإفصاحات' + (dm ? ' (لحد ' + dm[1] + ')' : '') + ' ما لقيناش رأي منشور. ده عن الأخبار والإفصاحات بس، مش عن الأهداف اللي فوق.';
 }
 
+// The close on this page is older than the last session the market has had: say so once, next to the price.
+
 export function SummaryTab({ s, k, p, legacy, cov, hidePrice }: { s: any; k: string; p: any; legacy?: React.ReactNode; cov?: CovRow[]; hidePrice?: boolean }) {
   const noHist = !!(s && s.nohist);
   const d0: any = p && p.dec_ar;
@@ -68,6 +71,7 @@ export function SummaryTab({ s, k, p, legacy, cov, hidePrice }: { s: any; k: str
     {noHist && <div className="sm-card sm-miss"><Unavail>مفيش تاريخ أسعار كفاية عند المصدر (أقل من 60 جلسة)، فالمؤشرات والتغيرات مش معروضة.</Unavail></div>}
     {!noHist && <div className="sm-card">
       {!hidePrice && <div className="sm-ph"><b>السعر</b><span className="sm-gv"><Num v={c} /> جنيه</span></div>}
+      {!hidePrice && <StaleClose date={s && s.date} />}
       {pos != null && <div className="sm-range"><span><Num v={lo} /></span><div className="sm-rt"><em style={{ insetInlineStart: pos + '%' }} /></div><span><Num v={hi} /></span></div>}
       <small className="sm-u">مدى 52 أسبوع (أقل إقفال → أعلى إقفال){fromHi != null && <> · عن أعلى إقفال في سنة <Delta p={fromHi} /></>}</small>
     <Tip t={T.range(pos)} /></div>}
