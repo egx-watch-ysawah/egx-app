@@ -21,7 +21,7 @@ import { TopWarn } from './topwarn';
 import { AllStocks } from './unavail';
 
 
-import { Det, ENCRYPTED_PORTFOLIO, Evidence, FinancialStudy, L, PORTFOLIO_KEY, Plan3, Price, RULE_AR, Short, fmt, invalidCandles, num, pc, reason, records, verdict, w20, why } from './shared';
+import { Det, Evidence, FinancialStudy, L, PORTFOLIO_KEY, Plan3, Price, RULE_AR, Short, fmt, invalidCandles, num, pc, reason, records, verdict, w20, why } from './shared';
 import { MyPosition, Stock } from './screen_stock';
 import { About, Info, Market } from './screen_info';
 import { HomePanel } from './ui2026/HomePanel';
