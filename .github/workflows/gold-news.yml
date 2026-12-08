@@ -7,6 +7,7 @@ on:
     - cron: "11 * * * *"
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: gold-news
 jobs:
@@ -19,8 +20,19 @@ jobs:
           python-version: "3.11"
       - run: python3 scripts/gold_news.py
       - name: Commit if changed
+        id: push
         run: |
           git config user.name "gold-news"; git config user.email "actions@users.noreply.github.com"
           git add gold/news.json
-          git diff --cached --quiet && { echo "no change"; exit 0; }
-          git commit -m "gold news $(date -u +'%F %H:%M')"; git pull --rebase --autostash -q && git push
+          if git diff --cached --quiet; then echo "no change"; echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "gold news $(date -u +'%F %H:%M')"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -q && git push -q; then echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 5
+          done
+          echo "push failed 3 times"; exit 1
+      - name: Start the site build so the new headlines are live without waiting for the scheduled build
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily.yml --ref main
