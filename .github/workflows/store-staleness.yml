@@ -1,0 +1,76 @@
+name: store-staleness
+
+# A store row freezes silently when the extend run refuses it: the row keeps its
+# old as_of and looks normal on the page. This workflow names every row more than
+# one session behind, with the reason the extend run gave, and keeps one issue
+# open while any exist.
+#
+# It does not fail the build on purpose. A stale row is a data fact about one
+# company, and the deploy pipeline is shared with reader-facing fixes, so blocking
+# the deploy on it would hold up unrelated work. The issue carries the finding.
+
+on:
+  schedule:
+    - cron: "30 18 * * 0-4"   # 20:30 Cairo winter, after the evening extend run
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: store-staleness
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Name every row more than one session behind
+        run: |
+          python3 scripts/store_staleness_check.py --store-dir store | tee staleness.md
+          {
+            echo "## Store rows more than one session behind"
+            echo
+            cat staleness.md
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          TITLE="Store rows more than one session behind"
+          COUNT=$(python3 scripts/store_staleness_check.py --store-dir store --json \
+            | python3 -c "import json,sys; print(len(json.load(sys.stdin)['behind']))")
+          gh label create store-staleness --color B60205 \
+            --description "A store row stopped updating" --force >/dev/null 2>&1 || true
+          EXISTING=$(gh issue list --label store-staleness --state open --json number \
+            --jq '.[0].number // empty')
+
+          if [ "$COUNT" -eq 0 ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --body "Every row is at most one session behind again. Closing."
+              gh issue close "$EXISTING"
+            fi
+            echo "No row is more than one session behind."
+            exit 0
+          fi
+
+          {
+            cat staleness.md
+            echo
+            echo "---"
+            echo "Opened by the store-staleness check (run $GITHUB_RUN_ID). A row that stops updating keeps"
+            echo "showing its last close with an old date, so it needs either a backfill from a source that"
+            echo "agrees, or a note on the row saying when it last traded."
+          } > issue.md
+
+          if [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --body-file issue.md
+            echo "Updated issue #$EXISTING with $COUNT row(s)."
+          else
+            gh issue create --title "$TITLE" --body-file issue.md --label store-staleness
+          fi
