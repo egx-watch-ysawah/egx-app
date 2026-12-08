@@ -327,7 +327,9 @@ def main():
     ledger['official_through'] = as_of; ledger['processed_through'] = as_of
     ledger.pop('tv_seen', None); ledger.pop('tv_expired', None)
     ledger['tv_chain'] = {'dates': chain, 'gap': tv_gap}
-    if recons: ledger['tv_reconcile'] = ((ledger.get('tv_reconcile') or []) + recons)[-20:]
+    # Keep a year of sessions, not 20 dates (owner, 8 Dec 2026): a reconciled date's TradingView-vs-Starta comparison
+    # must still be readable a year later, so the published ledger carries ~260 EGX sessions (a year plus holiday margin).
+    if recons: ledger['tv_reconcile'] = ((ledger.get('tv_reconcile') or []) + recons)[-260:]
     _r = ledger.setdefault('rules', {}); _c = _old_counters
     if not _r.get('outcome') or (_c.get('worked', 0) + _c.get('failed', 0)) == 0:
         _r['outcome'] = 'checked at each close for up to 20 sessions after the fire, on the CLOSE only: worked = a close at or above +5% from the fire close before a close at or below -5% (for rsi30: -5% before +5%); failed = the other side first, or no close at either level in 20 sessions; pending = window still open. Wording fixed on 2026-11-29 (close-based, unrounded fire close); no entry had been resolved before that date.'
