@@ -1,6 +1,6 @@
 {
- "session_date": "2026-12-07",
- "as_of": "2026-12-07T17:35:08+02:00",
+ "session_date": "2026-12-08",
+ "as_of": "2026-12-08T15:45:34+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
   {
@@ -11,69 +11,69 @@
     5,
     8
    ],
-   "close": 54.42,
-   "chg_pct": 0.13,
-   "stop": 51.308,
+   "close": 55.14,
+   "chg_pct": 1.32,
+   "stop": 51.989,
    "stop_dist_pct": 5.7,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 51.797,
+   "sma50": 51.831,
    "vol_ratio": 1.9,
-   "value_m": 52
+   "value_m": 57
   },
   {
-   "code": "MPRC",
-   "name_ar": "مدينة الانتاج الاعلامى",
+   "code": "SAUD",
+   "name_ar": "بنك البركة مصر",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 39.12,
-   "chg_pct": 1.19,
-   "stop": 36.879,
-   "stop_dist_pct": 5.7,
+   "close": 23.5,
+   "chg_pct": 4.12,
+   "stop": 22.285,
+   "stop_dist_pct": 5.2,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 36.678,
-   "vol_ratio": 1.7,
-   "value_m": 33
+   "sma50": 21.927,
+   "vol_ratio": 3.7,
+   "value_m": 73
   },
   {
-   "code": "FWRY",
-   "name_ar": "فوري لتكنولوجيا البنوك والمدفوعات الالكترونية",
+   "code": "TANM",
+   "name_ar": "تنمية للاستثمار العقاري",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 18.5,
-   "chg_pct": -0.64,
-   "stop": 17.721,
-   "stop_dist_pct": 4.2,
+   "close": 5.99,
+   "chg_pct": 1.18,
+   "stop": 5.515,
+   "stop_dist_pct": 7.9,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 17.802,
-   "vol_ratio": 1.6,
-   "value_m": 191
+   "sma50": 5.702,
+   "vol_ratio": 3.5,
+   "value_m": 51
   },
   {
-   "code": "MPCO",
-   "name_ar": "المنصورة للدواجن",
-   "grade": "weak",
+   "code": "SNFC",
+   "name_ar": "الشرقية الوطنية للأمن الغذائي",
+   "grade": "medium",
    "size_pct": [
-    2,
-    3
+    5,
+    8
    ],
-   "close": 2.12,
-   "chg_pct": 1.92,
-   "stop": 1.993,
-   "stop_dist_pct": 6.0,
+   "close": 11.79,
+   "chg_pct": 0.34,
+   "stop": 11.434,
+   "stop_dist_pct": 3.0,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 2.041,
-   "vol_ratio": 1.3,
-   "value_m": 146
+   "sma50": 11.216,
+   "vol_ratio": 2.1,
+   "value_m": 21
   }
  ],
  "notes": []
