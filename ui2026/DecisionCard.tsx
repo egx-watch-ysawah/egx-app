@@ -186,6 +186,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
     {holdNo ? null : <ol>
       {lines.filter((t: string) => !(rs && t === rs.line_ar)).map((t: string, i: number) => <li key={'l' + i}>{T((liveOn ? t.replace(/^السعر /, 'الإقفال ') : t) + (stl && t.indexOf('مرة') >= 0 && d.price != null && new RegExp('(^|[^0-9.])' + String(d.price).replace(/\./g, '\\.') + '(?![0-9])').test(t) ? ' (سعر ' + dateAr(price != null && Math.abs(price - d.price) < 0.005 ? stl : String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ') + ')' : ''))}</li>)}
       <li>{T(d.confidence_ar)}</li>
+      {nrShown && <li>{nrShown}</li>}
     </ol>}
     {!holdNo && <PeerList peers={d.peers} metric={peerMetricOf(d.peers)} />}
     {holdNo || (price != null && stl && !show) ? null : price != null && stl ? <p className="dc-ft">النطاق محسوب على أرقام {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}، والسعر اللي فوق من {dateAr(stl).split(' ').slice(1).join(' ')}.</p> : price != null ? <p className="dc-ft">أرقام الإقفال بتاريخ {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}.</p> : <p className="dc-ft">لسه مفيش سعر تداول للسهم ده، فمفيش علامة سعر على النطاق ولا نسبة.</p>}
@@ -299,7 +300,6 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
       {!stale && d.own_pb_at_price != null && typeof d.own_bvps === 'number' && d.own_bvps > 0 && <li>السعر بيساوي <N v={d.own_pb_at_price} /> مرة القيمة الدفترية للسهم (<N v={d.own_bvps} /> جنيه للسهم، {bvSrc}{conv ? ' ' : '، '}{bvDate}).</li>}
       {typeof mm.low === 'number' && typeof mm.high === 'number' && <li>{d.n_peers} شركة {LEVEL[d.peer_level] || (usd ? 'مسعّرة بالدولار' : 'مشابهة')} بتتداول على P/B من <N v={mm.low} /> لـ <N v={mm.high} /> مرة{typeof mm.median === 'number' ? <>، والوسيط <N v={mm.median} /></> : null}. بنضرب ده في القيمة الدفترية للسهم.</li>}
       <li>{d.confidence_ar}</li>
-      {nrShown && <li>{nrShown}</li>}
       {far && <li>السعر الحالي بعيد جدا عن {noRg ? 'نطاق المقارنة' : 'النطاق'} ({far.dir} بحوالي <bdi dir="ltr">{far.x.toFixed(1)}</bdi> مرات)، فالقراءة دي للاستدلال بس.</li>}
       {conv && <li>النطاق بيتحرك مع سعر صرف الدولار.</li>}
       {flags}
