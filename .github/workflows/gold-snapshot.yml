@@ -6,6 +6,7 @@ on:
     - cron: "5 21,22 * * 1-5"   # 17:05 New York in both DST states; the script keeps only the run that falls in the 17:xx NY hour
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: gold-snapshot
 jobs:
@@ -14,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Append snapshot (append-only)
+        id: snap
         run: |
           set -e
           H=$(TZ=America/New_York date +%H)
@@ -32,5 +34,22 @@ jobs:
           import json
           print(json.dumps({"latest": [json.loads(l) for l in open("gold/history.jsonl")][-1]}))
           PY
+          echo "wrote=true" >> "$GITHUB_OUTPUT"
+      - name: Commit the new snapshot
+        id: push
+        if: steps.snap.outputs.wrote == 'true'
+        run: |
+          set -e
+          D=$(TZ=America/New_York date +%F)
           git config user.name "gold-snapshot"; git config user.email "actions@users.noreply.github.com"
-          git add gold/history.jsonl; git commit -m "gold snapshot $D"; git pull --rebase --autostash -q && git push
+          git add gold/history.jsonl; git commit -m "gold snapshot $D"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -q && git push -q; then echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 5
+          done
+          echo "push failed 3 times"; exit 1
+      - name: Start the site build so the new snapshot is live without waiting for the scheduled build
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily.yml --ref main
