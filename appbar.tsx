@@ -20,7 +20,7 @@ export function AppBar() {
   useEffect(() => { const q = loc.pathname.toLowerCase(); document.body.classList.toggle('pf', !(q === '/home' || q === '/signals' || q === '/spark' || q === '/more' || q === '/stocks' || q === '/egx30' || q === '/egx70' || q === '/others' || q === '/all' || q === '/gold' || q.startsWith('/s/') || q.startsWith('/o/') || SYMS.some(s => q === '/' + s.toLowerCase()))); }, [loc.pathname]);
   const p = loc.pathname.toLowerCase();
   const stocksOn = p === '/egx30' || p === '/egx70' || p === '/others' || p === '/all' || p === '/gold' || p === '/stocks' || p.startsWith('/s/') || p.startsWith('/o/');
-  const portOn = p === '/' || SYMS.some(s => p === '/' + s.toLowerCase());
+  const portOn = p === '/portfolio' || SYMS.some(s => p === '/' + s.toLowerCase());
   return (
     <nav className="ab" aria-label="التنقل">
       <NavLink to="/home" className={({ isActive }: any) => 'ab-i' + (isActive ? ' on' : '')}>
@@ -39,7 +39,7 @@ export function AppBar() {
         <span style={{ position: 'relative', display: 'inline-flex' }}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>{nSig > 0 ? <b aria-label={nSig + ' سهم عليه إشارة'} style={{ position: 'absolute', top: -6, insetInlineEnd: -12, minWidth: 16, height: 16, borderRadius: 8, background: '#25b896', color: '#06201a', fontSize: 11, lineHeight: '16px', textAlign: 'center', padding: '0 4px', fontWeight: 700 }}>{nSig}</b> : null}</span>
         <span>شرارة</span>
       </NavLink>
-      <NavLink to="/" end className={() => 'ab-i' + (portOn ? ' on' : '')}>
+      <NavLink to="/portfolio" end className={() => 'ab-i' + (portOn ? ' on' : '')}>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/></svg>
         <span>محفظتي</span>
       </NavLink>
