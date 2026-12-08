@@ -4,8 +4,8 @@
   "tier": 3,
   "status": "range",
   "as_of": "2026-11-26",
-  "price": 23.5,
-  "price_date": "2026-12-07",
+  "price": 23.31,
+  "price_date": "2026-12-08",
   "basis": "market multiples (EGX non-finance fallback) x own TTM EPS ex 9M26 one-offs",
   "review_status": "PASS (market reviewer 16:17)",
   "range": {
@@ -36,7 +36,7 @@
     "n": 0,
     "note": "no usable listed peers on the EGX; EGX non-finance market multiples used as labeled fallback (Q1 8.9, median 13.7, Q3 20.0)"
   },
-  "headline_ar": "السعر 23.50 تحت النطاق التقريبي (38.4 إلى 86.2) بحوالي 38.8%.",
+  "headline_ar": "السعر 23.31 تحت النطاق التقريبي (38.4 إلى 86.2) بحوالي 39.3%.",
   "method_ar": "الطريقة: مفيش شركات مشابهة مقيدة مناسبة، فاستخدمنا مكررات سوق البورصة للشركات غير المالية (من 8.9 لـ 20.0، وسيطها 13.7) على ربح السهم 4.31.",
   "lines_ar": [
     "ربح السهم 4.31 محسوب على 12 شهر: أرباح 2025 (2,260 مليون من خبر) زائد 9 شهور 2026 (2,637.7) ناقص 9 شهور 2025 (1,658.2)، وبعد شيل بنود 9 شهور 2026 اللي مش متكررة (مكسب بيع أصول ثابتة 560.0 مليون وغيره) بعد الضريبة.",
@@ -74,5 +74,5 @@
     "fallback multiples are market-wide, not peers",
     "no pending bonus/split found in free news as of 2026-11-29"
   ],
-  "below_range_pct": -38.8
+  "below_range_pct": -39.3
 }

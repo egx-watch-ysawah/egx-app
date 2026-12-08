@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "contract": "Receipt of the daily post-close peer step: the TradingView scan pull and the peer reprice plan. ok=false means the multiples behind the ranges are NOT from the expected session.",
- "pulled_at": "2026-12-07T18:40:11Z",
+ "pulled_at": "2026-12-08T14:48:50Z",
  "source": "TradingView scan (post-close)",
  "ok": true,
  "peer_compare": {
@@ -10,12 +10,12 @@
   "stderr_tail": "",
   "status": null,
   "up_to_date": true,
-  "expected_session": "2026-12-07",
-  "generated_utc": "2026-12-07T14:39:42Z",
+  "expected_session": "2026-12-08",
+  "generated_utc": "2026-12-08T14:37:52Z",
   "stale_reason": null
  },
- "session": "2026-12-07",
- "build_session": "2026-12-07",
+ "session": "2026-12-08",
+ "build_session": "2026-12-08",
  "fail_reasons": [],
  "reprice": {
   "ran": true,
@@ -32,7 +32,6 @@
    "ALUM",
    "ATQA",
    "AXPH",
-   "BIGP",
    "BONY",
    "CANA",
    "CCRS",
@@ -63,7 +62,6 @@
    "NCCW",
    "OLFI",
    "PHAR",
-   "RKAZ",
    "RREI",
    "SCEM",
    "SEIG",
@@ -77,8 +75,12 @@
    "UTOP",
    "ZMID"
   ],
-  "would_move_count": 53,
+  "would_move_count": 51,
   "skipped": [
+   {
+    "code": "BIGP",
+    "reason": "a peer date (6 ديسمبر 2026) is written in the text and the peers now carry different dates"
+   },
    {
     "code": "CICH",
     "reason": "peer multiple 17.72 in the text without its code"
@@ -89,7 +91,7 @@
    },
    {
     "code": "ELSH",
-    "reason": "SKIP marker would change (inside -> below) with the new band"
+    "reason": "peer multiple 2.37 in the text without its code"
    },
    {
     "code": "FAIT",
@@ -130,9 +132,13 @@
    {
     "code": "QNBE",
     "reason": "card range is not base x printed band"
+   },
+   {
+    "code": "RKAZ",
+    "reason": "number 1.82 is both a band value and a peer multiple with different new values"
    }
   ],
-  "skipped_count": 13,
+  "skipped_count": 15,
   "unplanned": []
  }
 }

@@ -2,7 +2,7 @@
   "code": "CLHO",
   "name_ar": "مستشفى كليوباترا",
   "status": "range",
-  "price": 13.51,
+  "price": 13.2,
   "basis": "peer P/E (3 hospital peers), reported EPS TTM to Jun 2026",
   "review_status": "PASS with fixes applied (CLHO v2)",
   "range": {
@@ -14,7 +14,7 @@
   "width_definition": "high/low - 1",
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 59.5,
+  "above_range_pct": 55.8,
   "eps": {
     "main": 0.34,
     "basis": "reported EPS: FY2025 0.46 minus H1 2025 0.31 plus H1 2026 0.19 (company EPS lines). Matches feed EPS 0.3389",
@@ -64,13 +64,13 @@
     "median": 24.9,
     "note": "Below the 4 to 6 standard. Selective set, third-party pages, no Egypt discount. Dallah excluded (one-off), Aster DM excluded (merger)."
   },
-  "headline_ar": "السعر 13.51 فوق النطاق التقريبي (4.90 إلى 8.47) بحوالي 60%.",
+  "headline_ar": "السعر 13.20 فوق النطاق التقريبي (4.90 إلى 8.47) بحوالي 56%.",
   "method_ar": "الطريقة: مكرر الربحية من 14.4 لـ 24.9 مرة على ربح السهم المعلن 0.34 لآخر 12 شهر لحد يونيو 2026. النطاق من الأقل للوسيط وده اجتهاد مش قاعدة.",
   "lines_ar": [
     "المقارنة بـ 3 مستشفيات بس (اتنين في السعودية وواحد في مصر)، مختارة، وبدون خصم لمخاطر مصر. سليمان الحبيب (31.6) مش بيحدد النطاق، والوسيط هو النزهة (24.9).",
     "الإيرادات زادت 27.4% في النصف الأول لكن الربح نزل 34.4%: تكلفة الإيراد والمصروفات التمويلية زادت، وربح التشغيل نزل 11.7%.",
     "حسابنا واقف عند يونيو 2026 لأن نتايج الربع الثالث متأخرة.",
-    "حساسية: على ربح السهم قبل حصة العاملين (0.438) النطاق 6.31 إلى 10.92 والسعر لسه فوقه بحوالي 24%."
+    "حساسية: على ربح السهم قبل حصة العاملين (0.438) النطاق 6.31 إلى 10.92 والسعر لسه فوقه بحوالي 21%."
   ],
   "confidence_ar": "ثقة ضعيفة جدا: 3 شركات بس للمقارنة، ونتايج الربع الثالث متأخرة، وسبب نزول الربح مش كله مفصّل.",
   "confidence_level": "very_weak_to_weak",
@@ -114,6 +114,6 @@
   ],
   "tier": 3,
   "as_of": "2026-11-26",
-  "price_date": "2026-12-07",
+  "price_date": "2026-12-08",
   "below_range_pct": null
 }
