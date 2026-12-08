@@ -18,7 +18,7 @@ import { AllStocks } from './unavail';
 
 
 import { RuleCards } from './ui2026/More';
-import { Det, ENCRYPTED_PORTFOLIO, Evidence, FinancialStudy, L, PORTFOLIO_KEY, Plan3, Price, RULE_AR, Short, fmt, invalidCandles, num, pc, reason, records, verdict, w20, why } from './shared';
+import { Det, Evidence, FinancialStudy, L, PORTFOLIO_KEY, Plan3, Price, RULE_AR, Short, fmt, invalidCandles, num, pc, reason, records, verdict, w20, why } from './shared';
 import { MyPosition, Stock } from './screen_stock';
 import { BonyFundamentals, DataAge, HoldingComparison, HoldingContext, PartialHistory, Portfolio, PortfolioVisual, averagePosition, calendarAge, consumeSetupFragment, parsePortfolio, setupMessage } from './screen_portfolio';
 import { App } from './App';
