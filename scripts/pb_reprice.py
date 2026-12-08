@@ -2,6 +2,7 @@
 import json, glob, os, re, sys, importlib.util
 root = os.path.abspath(sys.argv[1]); sys.path.insert(0, f'{root}/scripts')
 import card_templates as ct
+import price_sync as ps   # the price-derived pass: same pass as the price move, one rule for every card
 # BRIDGE, deleted in pass 2: three card sentences printed a typed multiple beside a live price slot (MEPA's
 # price-to-book, DTPP's earnings and book multiples, AIDC's sensitivity band). They are rewritten to slots here,
 # before the templates are read, so every one of those numbers is computed at draw time from the card's own
@@ -174,6 +175,12 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
         if d.get('headline_ar'):
             h = CLAIM.sub(_claim, d['headline_ar'])
             if h != d['headline_ar']: log['text_changed'].append([code, 'headline_ar']); d['headline_ar'] = h
+    # The card pass owns every price-derived number and flag: price claims, distance outside the range, book and
+    # earnings multiples, book percent, market cap, marker and above/below flags. It runs here, in the same pass that
+    # moves the price, for every card with no per-card list, so a repricing cannot update one field and miss another.
+    _ch, _pr, _T = ps.sync_card(d, inp.get(code), code)
+    for _c in _ch: log['text_changed'].append([code, '%s:%s' % (_c[0], _c[3])])
+    if _pr: log.setdefault('price_sync_hold', []).append([code, _pr])
     if old != (d['price'], d['price_marker'], d['price_date']) or [x for x in log['text_changed'] if x[0] == code]:
         log['changed'].append(code)
     open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
