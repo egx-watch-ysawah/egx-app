@@ -8,6 +8,7 @@ on:
     - cron: "30 12,13,14 * * 0-4"
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: prelim-bar
   cancel-in-progress: false
@@ -20,13 +21,22 @@ jobs:
       - name: Build the preliminary bar
         run: python3 scripts/prelim_bar.py
       - name: Commit prelim_bars.json and prelim_health.json when they changed
+        id: push
         if: always()   # the cleanup and the run log must be committed even when the build step exits 1
         run: |
           git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
           for f in prelim_bars.json prelim_health.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
-          git diff --cached --quiet && exit 0
+          if git diff --cached --quiet; then echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -q -m "prelim bar"
-          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -q && git push -q; then echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 5
+          done
           echo "push failed 3 times"; exit 1
+      - name: Start the site build so the new bar is live without waiting for the scheduled build
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily.yml --ref main
