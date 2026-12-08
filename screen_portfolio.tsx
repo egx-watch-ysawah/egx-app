@@ -18,7 +18,7 @@ import { TopWarn } from './topwarn';
 import { AllStocks } from './unavail';
 
 
-import { Det, ENCRYPTED_PORTFOLIO, Evidence, FinancialStudy, L, PORTFOLIO_KEY, Plan3, Price, RULE_AR, Short, fmt, invalidCandles, num, pc, reason, records, verdict, w20, why } from './shared';
+import { Det, Evidence, FinancialStudy, L, PORTFOLIO_KEY, Plan3, Price, RULE_AR, Short, fmt, invalidCandles, num, pc, reason, records, verdict, w20, why } from './shared';
 import { MyPosition, Stock } from './screen_stock';
 import { About, Info, Market } from './screen_info';
 import { App } from './App';
@@ -100,8 +100,6 @@ export function Portfolio() {
     const [holdings,setHoldings] = useState<any[]>(()=>{try {const v=localStorage.getItem(PORTFOLIO_KEY);return v?parsePortfolio(JSON.parse(v)):[];}catch{return [];}});
     const [err,setErr] = useState(setupMessage);
     const [setupCode,setSetupCode] = useState('');
-    const [passphrase,setPassphrase] = useState('');
-    const [unlocking,setUnlocking] = useState(false);
     const [holdingSort,setHoldingSort] = useState('weight');
     const gap=(h:any)=>h.averageCost?Math.abs(100*(DATA.stocks[h.symbol].close/h.averageCost-1)):-1;
     const orderedHoldings=[...holdings].sort((a,b)=>holdingSort==='gap'?gap(b)-gap(a):b.weight-a.weight);
@@ -118,27 +116,23 @@ export function Portfolio() {
         }catch(ex){setErr(ex instanceof SyntaxError?'الملف مش JSON سليم. اختار ملف المحفظة المجهز لك.':ex instanceof Error?ex.message:'مقدرتش أقرأ الملف.');}
         e.target.value='';
     }
-    async function unlock(){
-        setUnlocking(true);setErr('');
-        try{
-            const blob=ENCRYPTED_PORTFOLIO;
-            if(!blob||blob.v!==1||blob.iterations!==600000)throw Error();
-            const bytes=(v:string)=>Uint8Array.from(atob(v),c=>c.charCodeAt(0));
-            const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(passphrase),'PBKDF2',false,['deriveKey']);
-            const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(blob.salt),iterations:blob.iterations,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
-            const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(blob.iv)},key,bytes(blob.data));
-            const rows=parsePortfolio(JSON.parse(new TextDecoder().decode(raw)));
-            localStorage.setItem(PORTFOLIO_KEY,JSON.stringify({version:1,holdings:rows}));window.dispatchEvent(new Event('egx-portfolio-imported'));
-            setHoldings(rows);setSaved(true);setPassphrase('');setErr('تم فتح المحفظة وحفظها على المتصفح ده.');
-        }catch{setErr('كلمة الفتح مش صحيحة، أو المتصفح منع الحفظ. جرّب تاني في نفس المتصفح العادي.');}
-        finally{setUnlocking(false);}
-    }
     function remove(){try{localStorage.removeItem(PORTFOLIO_KEY);setHoldings([]);setSaved(false);setErr('');}catch{setErr('المتصفح منع حذف التخزين. امسح بيانات الموقع من إعداداته.');}}
+    function exportFile(){
+        try{
+            const payload={version:1,holdings:holdings.map(h=>({symbol:h.symbol,weight:h.weight,averageCost:h.averageCost,quantity:h.quantity??null}))};
+            const d=new Date(); const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+            const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,1)],{type:'application/json'}));
+            const a=document.createElement('a'); a.href=url; a.download='egx-portfolio-'+ds+'.json';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(()=>URL.revokeObjectURL(url),4000);
+            setErr('اتنزّل ملف محفظتك على جهازك. احتفظ بيه، ده نسختك الاحتياطية.');
+        }catch{setErr('المتصفح منع التنزيل. جرّب متصفح عادي مش وضع خاص.');}
+    }
     return <div className="eg-pad"><h2 className="eg-h">محفظتي</h2>
-        <p className="eg-note eg-priv">الحفظ: نسخة مشفرة على الموقع، وبعد الفتح بتتحفظ نسخة غير مشفرة على المتصفح ده بس. اللي يستخدم نفس المتصفح يقدر يشوفها، ومسح بيانات الموقع يضيّعها، ومفيش مزامنة بين الأجهزة.</p>
-        {!holdings.length&&ENCRYPTED_PORTFOLIO&&<section className="portfolio-import"><h3>افتح محفظتك</h3><p className="eg-note">اكتب كلمة الفتح مرة واحدة. بعدها البيانات هتفتح تلقائيًا على المتصفح ده من غير ملف.</p><form onSubmit={e=>{e.preventDefault();unlock();}}><input type="password" aria-label="كلمة فتح المحفظة" autoComplete="off" value={passphrase} onChange={e=>setPassphrase(e.target.value)} style={{width:'100%',padding:12,boxSizing:'border-box'}}/><button className="eg-chip" type="submit" disabled={unlocking||!passphrase}>{unlocking?'جاري الفتح...':'افتح واحفظ محفظتي'}</button></form><p className="eg-note">الموقع فيه نسخة مشفرة قابلة للتحميل. حد يقدر يجرب كلمات عليها خارج الموقع من غير حد، فعبارة الفتح لازم تكون طويلة وصعبة. مسح النسخة المحلية لا يمسح النسخة المشفرة من الموقع أو تاريخه.</p></section>}
-        {!ENCRYPTED_PORTFOLIO&&(!holdings.length ? <label className="portfolio-import">إعداد المحفظة مرة واحدة <input type="file" accept="application/json,.json" onChange={load}/></label> : <Det title="تحديث ملف المحفظة"><label className="portfolio-import">اختار الملف الجديد <input type="file" accept="application/json,.json" onChange={load}/></label></Det>)}
-        {!ENCRYPTED_PORTFOLIO&&<Det title="الإعداد من غير اختيار ملف"><p className="eg-note">لو الرابط مفتحش البيانات تلقائيًا، انسخ رابط الإعداد الخاص من الرسالة والصقه هنا. اللصق والاستيراد بيحصلوا على جهازك من غير رفع.</p><textarea aria-label="رابط الإعداد الخاص" value={setupCode} onChange={e=>setSetupCode(e.target.value)} style={{width:'100%',minHeight:80,boxSizing:'border-box'}}/><button type="button" className="eg-chip" onClick={()=>{try{const text=setupCode.trim();const code=text.includes('setup=')?text.split('setup=')[1].split(/[\s&#]/)[0]:text;if(!code||code.length>15000)throw Error();const rows=parsePortfolio(JSON.parse(atob(code.replace(/-/g,'+').replace(/_/g,'/'))));localStorage.setItem(PORTFOLIO_KEY,JSON.stringify({version:1,holdings:rows}));setHoldings(rows);setSaved(true);setSetupCode('');setErr('تم إعداد المحفظة وحفظها على المتصفح ده.');}catch{setErr('الرابط ناقص أو المتصفح منع الحفظ. انسخ رسالة الرابط كاملة وحاول تاني.');}}}>احفظ المحفظة من الرابط</button></Det>}
+        <p className="eg-note eg-priv">الحفظ: نسخة على المتصفح ده بس، بتتحفظ لما تختار ملف المحفظة أو تلصق رابط الإعداد. مفيش نسخة على الموقع، واللي يستخدم نفس المتصفح يقدر يشوفها، ومسح بيانات الموقع يضيّعها، ومفيش مزامنة بين الأجهزة.</p>
+                {(!holdings.length ? <label className="portfolio-import">إعداد المحفظة مرة واحدة <input type="file" accept="application/json,.json" onChange={load}/></label> : <Det title="تحديث ملف المحفظة"><label className="portfolio-import">اختار الملف الجديد <input type="file" accept="application/json,.json" onChange={load}/></label></Det>)}
+        {!!holdings.length&&<button type="button" className="eg-chip portfolio-export" onClick={exportFile}>نزّل ملف محفظتك · نسخة احتياطية</button>}
+        {<Det title="الإعداد من غير اختيار ملف"><p className="eg-note">لو الرابط مفتحش البيانات تلقائيًا، انسخ رابط الإعداد الخاص من الرسالة والصقه هنا. اللصق والاستيراد بيحصلوا على جهازك من غير رفع.</p><textarea aria-label="رابط الإعداد الخاص" value={setupCode} onChange={e=>setSetupCode(e.target.value)} style={{width:'100%',minHeight:80,boxSizing:'border-box'}}/><button type="button" className="eg-chip" onClick={()=>{try{const text=setupCode.trim();const code=text.includes('setup=')?text.split('setup=')[1].split(/[\s&#]/)[0]:text;if(!code||code.length>15000)throw Error();const rows=parsePortfolio(JSON.parse(atob(code.replace(/-/g,'+').replace(/_/g,'/'))));localStorage.setItem(PORTFOLIO_KEY,JSON.stringify({version:1,holdings:rows}));setHoldings(rows);setSaved(true);setSetupCode('');setErr('تم إعداد المحفظة وحفظها على المتصفح ده.');}catch{setErr('الرابط ناقص أو المتصفح منع الحفظ. انسخ رسالة الرابط كاملة وحاول تاني.');}}}>احفظ المحفظة من الرابط</button></Det>}
         
         <Link to="/all" className="un-link"><b>كل الأسهم</b><small>كل الأسهم اللي عندنا، واللي مالهاش دراسة مكتوب جنبها السبب</small></Link>
         {err&&<p role="alert" className="eg-note eg-warn">{err}</p>}
