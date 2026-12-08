@@ -68,6 +68,26 @@ def main(root, date):
     except Exception as _e: print('WARN peer reprice check could not run: %s' % _e)
     counts = {'date': date, 'official_starta': starta, 'tradingview_final': nofin, 'tradingview_not_final': nonfin, 'held': len(held), 'excluded_other': len([c for c in exc if c not in held]), 'no_bars': len([r for r in man if r['status'] == 'none']), 'total': len(man)}
     print(json.dumps(counts, ensure_ascii=False)); print('excluded:', json.dumps(exc, ensure_ascii=False)[:1500])
+
+    # No no_range card may carry lines_ar or confidence_ar with an empty headline_ar: that combination
+    # skips the full card and lands on the one-line branch, which prints the reason and silently drops
+    # both (ROTO, 8 Dec 2026). Data fault, so it fails the build rather than warning.
+    pbd = os.path.join(root, 'studies_rest/studies_rest/pb')
+    if os.path.isdir(pbd):
+        for fn in sorted(os.listdir(pbd)):
+            if not fn.endswith('.json'):
+                continue
+            try:
+                c = json.load(open(os.path.join(pbd, fn), encoding='utf8'))
+            except Exception:
+                continue
+            if c.get('status') != 'no_range' or (c.get('headline_ar') or '').strip():
+                continue
+            has_lines = isinstance(c.get('lines_ar'), list) and len(c['lines_ar']) > 0
+            has_conf = bool((c.get('confidence_ar') or '').strip())
+            if has_lines or has_conf:
+                bad.append('%s is no_range with an empty headline but lines/confidence the card drops' % fn[:-5])
+
     if bad: print('FAIL', len(bad), bad[:12]); sys.exit(1)
     print('close-build checks ok')
 if __name__ == '__main__':
