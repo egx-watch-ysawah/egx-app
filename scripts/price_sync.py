@@ -360,6 +360,18 @@ def sync_card(d, inp, code=''):
             changed.append(['below_range_flag', d.get('below_range_flag'), None, 'flag']); d['below_range_flag'] = None
         elif mk == 'below' and 'below_range_flag' in d and d['below_range_flag'] is not True:
             changed.append(['below_range_flag', d.get('below_range_flag'), True, 'flag']); d['below_range_flag'] = True
+        # confidence_ar states the same distance in prose and is stored too: recompute it here, in the same pass.
+        # The word carries the direction, so the printed number is the absolute distance.
+        ca = d.get('confidence_ar')
+        if isinstance(ca, str) and mk in ('above', 'below'):
+            want = abs(round((P / H - 1) * 100, 1)) if mk == 'above' else abs(round((1 - P / L) * 100, 1))
+            word = 'فوق' if mk == 'above' else 'تحت'
+            m = re.search(r'(فوق|تحت)\s+النطاق\s+بحوالي\s+([0-9.]+)\s*%', ca)
+            if m:
+                lit_ca = word + ' النطاق بحوالي ' + fmt_like(want, m.group(2), 1) + '%'
+                if lit_ca != m.group(0):
+                    changed.append(['confidence_ar', m.group(0), lit_ca, 'pct'])
+                    d['confidence_ar'] = ca[:m.start()] + lit_ca + ca[m.end():]
     return changed, [], T
 
 def apply_to_file(path, inp, apply=True, code=''):
