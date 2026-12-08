@@ -5,6 +5,7 @@ on:
     - cron: "30 15 * * 0-4"
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: fundamentals
   cancel-in-progress: false
@@ -16,10 +17,20 @@ jobs:
       - name: Pull scanner fundamentals
         run: python3 scripts/fundamentals.py 100 fundamentals.json scripts/symbols.txt
       - name: Commit if changed
+        id: push
         run: |
           git config user.name "fundamentals-bot"
           git config user.email "actions@users.noreply.github.com"
           git add fundamentals.json
-          git diff --cached --quiet && echo unchanged && exit 0
+          if git diff --cached --quiet; then echo unchanged; echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "fundamentals: daily scanner refresh"
-          git pull --rebase --autostash origin main && git push
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -q origin main && git push -q; then echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 5
+          done
+          echo "push failed 3 times"; exit 1
+      - name: Start the site build so the new fundamentals are live without waiting for the scheduled build
+        if: steps.push.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily.yml --ref main
