@@ -2,7 +2,7 @@
   "code": "AMII",
   "name_ar": "العربية للصناعات المعدنية والاستثمارات الصناعية",
   "status": "range",
-  "price": 8.23,
+  "price": 8.55,
   "basis": "P/B x peer min/median/max (n=3, building products; loss-making with positive equity)",
   "review_status": "PASS (market reviewer 08:01)",
   "range": {
@@ -14,11 +14,11 @@
   "width_definition": "high/low - 1",
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 140.6,
+  "above_range_pct": 150.0,
   "below_range_pct": null,
   "no_range_reason_ar": null,
   "reference_only": null,
-  "headline_ar": "السعر 8.23 فوق النطاق التقريبي (1.119 لـ 3.42) بحوالي 141%.",
+  "headline_ar": "السعر 8.55 فوق النطاق التقريبي (1.119 لـ 3.42) بحوالي 150%.",
   "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.785 لـ 2.4 مرة (أقل ووسط وأعلى رقم لـ 3 شركات منتجات بناء) على القيمة الدفترية للسهم 1.425 من قوائم النصف الأول 2026. الشركة خسرانة فمكرر الربحية مش مقياس.",
   "lines_ar": [
     "القيمة الدفترية للسهم 1.425 = حقوق الملكية 106,807,241 على 74,942,787 سهم، من قوائم النصف الأول بتاريخ 30 يونيو 2026 (فحص محدود UHY بتاريخ 14 نوفمبر 2026). الدفتر بتاريخ 30 يونيو: خسارة النصف 9.9 مليون وخسارة 9 شهور 6.2 مليون، يعني الدفتر الحالي أعلى شوية.",
@@ -52,7 +52,7 @@
   ],
   "tier": 3,
   "as_of": "2026-12-01",
-  "price_date": "2026-12-07",
+  "price_date": "2026-12-08",
   "eps": null,
   "multiples": {
     "low": 0.785,

@@ -2,30 +2,30 @@
   "code": "PHAR",
   "name_ar": "إيبيكو",
   "status": "range",
-  "price": 101.5,
+  "price": 99.32,
   "basis": "P/B x interpolated peer quartiles (n=10, dated pharma table); book without the associate deduction, same basis as peers",
   "review_status": "PASS (market reviewer 08:01)",
   "range": {
-    "low": 155.66,
-    "base": 217.7,
-    "high": 304.72
+    "low": 155.38,
+    "base": 215.84,
+    "high": 306.02
   },
-  "width_pct": 95.8,
+  "width_pct": 96.9,
   "width_definition": "high/low - 1",
   "price_marker": "below",
   "above_range_flag": false,
   "above_range_pct": null,
-  "below_range_pct": -34.8,
+  "below_range_pct": -36.1,
   "no_range_reason_ar": null,
   "reference_only": null,
-  "headline_ar": "السعر 101.50 تحت النطاق التقريبي (155.66 لـ 304.72) بحوالي 34.8%.",
-  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 4.19 لـ 8.2025 مرة (الربع الأول لحد الربع التالت لـ 10 شركات أدوية من جدول المقارنة) على القيمة الدفترية للسهم 37.15 من غير خصم استثمار الشركة الزميلة، نفس أساس الشركات المقارنة. بيانات الأقران بتاريخ 07/12/2026.",
+  "headline_ar": "السعر 99.32 تحت النطاق التقريبي (155.38 لـ 306.02) بحوالي 36.1%.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 4.1825 لـ 8.2375 مرة (الربع الأول لحد الربع التالت لـ 10 شركات أدوية من جدول المقارنة) على القيمة الدفترية للسهم 37.15 من غير خصم استثمار الشركة الزميلة، نفس أساس الشركات المقارنة. بيانات الأقران بتاريخ 08/12/2026.",
   "lines_ar": [
     "القيمة الدفترية للسهم 37.15 = حقوق الأم 6,270.1 مليون على 168.76 مليون سهم من غير خصم استثمار شركة المهن الطبية للأدوية (374.9 مليون)، عشان يبقى نفس أساس شركات الجدول، حسب القوائم 30 سبتمبر 2026.",
-    "10 شركات أدوية من جدول المقارنة: MIPH 1.44، RMDA 4.10، ADCI 4.02، MCRO 4.46، AXPH 4.98، OCPH 6.74، CPCI 6.95، MPCI 8.62، SIPC 10.94، NIPH 12.12. أغلبها من بيانات السوق من غير تأكيد ودفاتر MIPH وNIPH وMPCI بتاريخ 30 يونيو وCPCI 31 مارس وOCPH 30 سبتمبر 2025.",
+    "10 شركات أدوية من جدول المقارنة: MIPH 1.43، RMDA 4.10، ADCI 3.95، MCRO 4.43، AXPH 4.93، OCPH 6.69، CPCI 6.91، MPCI 8.68، SIPC 10.84، NIPH 11.72. أغلبها من بيانات السوق من غير تأكيد ودفاتر MIPH وNIPH وMPCI بتاريخ 30 يونيو وCPCI 31 مارس وOCPH 30 سبتمبر 2025.",
     "السعر 102.61 يعني 2.76 مرة الدفترية."
   ],
-  "confidence_ar": "ثقة ضعيفة: نص شركات الجدول دفاترها قديمة (يونيو ومارس وواحدة سبتمبر 2025) والكل من بيانات السوق من غير تأكيد، والمضاعفات منتشرة من 1.44 لـ 12.12 مرة.",
+  "confidence_ar": "ثقة ضعيفة: نص شركات الجدول دفاترها قديمة (يونيو ومارس وواحدة سبتمبر 2025) والكل من بيانات السوق من غير تأكيد، والمضاعفات منتشرة من 1.43 لـ 11.72 مرة.",
   "confidence_level": "weak",
   "sources": [
     {
@@ -51,24 +51,24 @@
     "this table is now the single pharma table (pod3 rebases SIPC to it)"
   ],
   "tier": 2,
-  "as_of": "2026-12-07",
-  "price_date": "2026-12-07",
+  "as_of": "2026-12-08",
+  "price_date": "2026-12-08",
   "eps": null,
   "multiples": {
-    "low": 4.19,
-    "base": 5.86,
-    "high": 8.2025,
-    "min": 1.44,
-    "max": 12.12,
+    "low": 4.1825,
+    "base": 5.81,
+    "high": 8.2375,
+    "min": 1.43,
+    "max": 11.72,
     "labels": "interpolated quartiles of 10 pharma-table peers (PHAR excluded)"
   },
   "peers": [
     {
       "code": "MIPH",
       "name_ar": null,
-      "pb": 1.44,
-      "price": 775,
-      "date": "2026-12-07",
+      "pb": 1.43,
+      "price": 774.02,
+      "date": "2026-12-08",
       "source": "canonical pharma table",
       "applied": true
     },
@@ -77,88 +77,88 @@
       "name_ar": null,
       "pb": 4.1,
       "price": 5.1,
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "ADCI",
       "name_ar": null,
-      "pb": 4.02,
-      "price": 232,
-      "date": "2026-12-07",
+      "pb": 3.95,
+      "price": 228,
+      "date": "2026-12-08",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "MCRO",
       "name_ar": null,
-      "pb": 4.46,
-      "price": 1.28,
-      "date": "2026-12-07",
+      "pb": 4.43,
+      "price": 1.27,
+      "date": "2026-12-08",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "AXPH",
       "name_ar": null,
-      "pb": 4.98,
-      "price": 1307,
-      "date": "2026-12-07",
+      "pb": 4.93,
+      "price": 1293.99,
+      "date": "2026-12-08",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "OCPH",
       "name_ar": null,
-      "pb": 6.74,
-      "price": 186.47,
-      "date": "2026-12-07",
+      "pb": 6.69,
+      "price": 185.16,
+      "date": "2026-12-08",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "CPCI",
       "name_ar": null,
-      "pb": 6.95,
-      "price": 540.4,
-      "date": "2026-12-07",
+      "pb": 6.91,
+      "price": 537.5,
+      "date": "2026-12-08",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "MPCI",
       "name_ar": null,
-      "pb": 8.62,
-      "price": 319.58,
-      "date": "2026-12-07",
+      "pb": 8.68,
+      "price": 321.91,
+      "date": "2026-12-08",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "SIPC",
       "name_ar": null,
-      "pb": 10.94,
-      "price": 4.68,
-      "date": "2026-12-07",
+      "pb": 10.84,
+      "price": 4.64,
+      "date": "2026-12-08",
       "source": "canonical pharma table",
       "applied": true
     },
     {
       "code": "NIPH",
       "name_ar": null,
-      "pb": 12.12,
-      "price": 259.45,
-      "date": "2026-12-07",
+      "pb": 11.72,
+      "price": 251,
+      "date": "2026-12-08",
       "source": "canonical pharma table",
       "applied": true
     }
   ],
   "peer_stats": {
     "n": 10,
-    "q1": 4.19,
-    "median": 5.86,
-    "q3": 8.2025,
+    "q1": 4.1825,
+    "median": 5.81,
+    "q3": 8.2375,
     "quartile_method": "interpolated at p x (n-1)"
   }
 }

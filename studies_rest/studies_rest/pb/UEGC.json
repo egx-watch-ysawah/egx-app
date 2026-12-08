@@ -1,56 +1,56 @@
 {
- "code": "UEGC",
- "name_ar": "الصعيد العامة للمقاولات والاستثمار العقاري",
- "status": "no_range",
- "price": 1.41,
- "basis": "none (trailing figure withdrawn; statement rows only)",
- "review_status": "HOLD (9M consolidated statements read 2026-12-07; FY2025 not read)",
- "range": null,
- "width_pct": null,
- "width_definition": null,
- "price_marker": null,
- "above_range_flag": null,
- "above_range_pct": null,
- "below_range_pct": null,
- "eps": null,
- "multiples": null,
- "peers": [],
- "peer_stats": null,
- "headline_ar": "أرقام آخر 12 شهر اللي كانت على الكارت مش متحقق منها من قوائم الشركة، فمكرر الربحية والنطاق اتشالوا.",
- "method_ar": null,
- "lines_ar": [
-  "9 شهور 2026: إيرادات مجمعة 1,482,844,687 جنيه، مقابل 1,585,776,985 في نفس الفترة من 2025.",
-  "9 شهور 2026: مجمل ربح 613,996,265 جنيه، مقابل 452,988,601 في نفس الفترة من 2025.",
-  "9 شهور 2026: صافي ربح مجمع 60,657,273 جنيه، منها 63,130,682 نصيب مساهمي الشركة الأم، وحقوق الأقلية سالبة (2,473,409)."
- ],
- "confidence_ar": "ثقة صفر: مكرر الربحية والنطاق موقوفين.",
- "confidence_level": "none",
- "sources": [
-  {
-   "label": "قائمة الأرباح أو الخسائر المجمعة، 9 شهور 2026 (منشورة 18 نوفمبر 2026)، صفحة 5 من 40",
-   "url": "https://foudalens.com/disclosures/UEGC.CA/financial_statement/2026-11-18_298146_2.pdf",
-   "date": "2026-11-18"
-  }
- ],
- "open_caveats": [
-  "annual_not_read_yet"
- ],
- "tier": "3",
- "as_of": "2026-11-26",
- "price_date": "2026-12-06",
- "hold_record": {
-  "reason": "checked_and_wrong",
-  "reason_detail": "figures_not_in_statements",
-  "sentence_ar": "أرقام آخر 12 شهر اللي كانت على الكارت مش متحقق منها من قوائم الشركة، فمكرر الربحية والنطاق اتشالوا.",
-  "held_at": "2026-12-07",
-  "held_by": "ttm basis audit",
-  "cut": {
-   "lines_ar": [],
-   "figures": [
-    "41,063,541"
-   ]
-  }
- },
- "no_range_reason_ar": "الحساب القديم لآخر 12 شهر كان على ربح حوالي 29.0 مليون جنيه، والقوائم المجمعة لـ9 شهور 2026 بتطلع صافي ربح 60,657,273 جنيه، منها 63,130,682 على نصيب مساهمي الشركة الأم. القوائم السنوية لسنة 2025 لسه ما اتقرتش من قوائم الشركة، فمفيش سنة كاملة نضيفها للـ9 شهور، وبالتالي مفيش رقم موثوق لآخر 12 شهر ولا مكرر ولا نطاق.",
- "basis_type": "P/E"
+  "code": "UEGC",
+  "name_ar": "الصعيد العامة للمقاولات والاستثمار العقاري",
+  "status": "no_range",
+  "price": 1.41,
+  "basis": "none (trailing figure withdrawn; statement rows only)",
+  "review_status": "HOLD (9M consolidated statements read 2026-12-07; FY2025 not read)",
+  "range": null,
+  "width_pct": null,
+  "width_definition": null,
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "below_range_pct": null,
+  "eps": null,
+  "multiples": null,
+  "peers": [],
+  "peer_stats": null,
+  "headline_ar": "أرقام آخر 12 شهر اللي كانت على الكارت مش متحقق منها من قوائم الشركة، فمكرر الربحية والنطاق اتشالوا.",
+  "method_ar": null,
+  "lines_ar": [
+    "9 شهور 2026: إيرادات مجمعة 1,482,844,687 جنيه، مقابل 1,585,776,985 في نفس الفترة من 2025.",
+    "9 شهور 2026: مجمل ربح 613,996,265 جنيه، مقابل 452,988,601 في نفس الفترة من 2025.",
+    "9 شهور 2026: صافي ربح مجمع 60,657,273 جنيه، منها 63,130,682 نصيب مساهمي الشركة الأم، وحقوق الأقلية سالبة (2,473,409)."
+  ],
+  "confidence_ar": "ثقة صفر: مكرر الربحية والنطاق موقوفين.",
+  "confidence_level": "none",
+  "sources": [
+    {
+      "label": "قائمة الأرباح أو الخسائر المجمعة، 9 شهور 2026 (منشورة 18 نوفمبر 2026)، صفحة 5 من 40",
+      "url": "https://foudalens.com/disclosures/UEGC.CA/financial_statement/2026-11-18_298146_2.pdf",
+      "date": "2026-11-18"
+    }
+  ],
+  "open_caveats": [
+    "annual_not_read_yet"
+  ],
+  "tier": "3",
+  "as_of": "2026-11-26",
+  "price_date": "2026-12-08",
+  "hold_record": {
+    "reason": "checked_and_wrong",
+    "reason_detail": "figures_not_in_statements",
+    "sentence_ar": "أرقام آخر 12 شهر اللي كانت على الكارت مش متحقق منها من قوائم الشركة، فمكرر الربحية والنطاق اتشالوا.",
+    "held_at": "2026-12-07",
+    "held_by": "ttm basis audit",
+    "cut": {
+      "lines_ar": [],
+      "figures": [
+        "41,063,541"
+      ]
+    }
+  },
+  "no_range_reason_ar": "الحساب القديم لآخر 12 شهر كان على ربح حوالي 29.0 مليون جنيه، والقوائم المجمعة لـ9 شهور 2026 بتطلع صافي ربح 60,657,273 جنيه، منها 63,130,682 على نصيب مساهمي الشركة الأم. القوائم السنوية لسنة 2025 لسه ما اتقرتش من قوائم الشركة، فمفيش سنة كاملة نضيفها للـ9 شهور، وبالتالي مفيش رقم موثوق لآخر 12 شهر ولا مكرر ولا نطاق.",
+  "basis_type": "P/E"
 }
