@@ -12,6 +12,10 @@ name: price-sync
 
 on:
   workflow_dispatch:
+  # fires only when the pass itself changes, so a commit to any other file never runs it
+  push:
+    branches: [main]
+    paths: [scripts/price_sync.py]
 
 permissions:
   contents: write
