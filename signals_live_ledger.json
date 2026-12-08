@@ -1,7 +1,7 @@
 {
  "version": 1,
  "launched_at": "2026-11-26",
- "updated_at": "2026-12-08T09:25:26+02:00",
+ "updated_at": "2026-12-08T15:45:54+02:00",
  "rules": {
   "entry": "one entry per stock per signal event, first fire only (edge): breakout60 = first close above the highest close of the prior 60 sessions after a close still below it; volspike = first day volume >= 3x the 20-day average on an up day after a non-spike day; rsi30 = RSI14 crossing below 30 (direction down, falling-knife label)",
   "locked_combo": "breakout60 + volspike same day + avg daily traded value >= 1m EGP over 20 sessions",
@@ -10,11 +10,11 @@
   "guards": "بيتخطى السهم لليوم لو: الشمعة مش صالحة، أو حركة فوق 12% بتتخطى لليوم، أو أقل من 62 جلسة رسمية. الدفتر بيتقدم لجلسة بس لما 90% على الأقل من الأسهم اللي كان ليها شمعة في الجلسة اللي قبلها ليها شمعة فيها."
  },
  "counters": {
-  "discovered_stocks": 43,
+  "discovered_stocks": 46,
   "worked": 3,
   "failed": 9,
-  "pending": 38,
-  "close_tv_pending": 0
+  "pending": 41,
+  "close_tv_pending": 3
  },
  "entries": [
   {
@@ -1320,12 +1320,89 @@
    "source": "TradingView",
    "confirmed_by_starta": false,
    "vol_basis": null
+  },
+  {
+   "id": "ATLC-2026-12-08-volspike",
+   "code": "ATLC",
+   "name_ar": "التوفيق للتأجير التمويلي",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 323% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "fired_at": "2026-12-08",
+   "fire_type": "close_tv",
+   "price": 5.44,
+   "fire_close": 5.44,
+   "level": null,
+   "vol_ratio": 3.23,
+   "locked_combo": false,
+   "status": "pending",
+   "sessions_elapsed": 0,
+   "target_up": 5.712,
+   "target_down": 5.168,
+   "resolved_at": null,
+   "resolved_price": null,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final",
+   "label_ar": "إقفال TradingView"
+  },
+  {
+   "id": "NCCW-2026-12-08-volspike",
+   "code": "NCCW",
+   "name_ar": "النصر للأعمال المدنية",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 601% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "fired_at": "2026-12-08",
+   "fire_type": "close_tv",
+   "price": 5.61,
+   "fire_close": 5.61,
+   "level": null,
+   "vol_ratio": 6.01,
+   "locked_combo": false,
+   "status": "pending",
+   "sessions_elapsed": 0,
+   "target_up": 5.891,
+   "target_down": 5.33,
+   "resolved_at": null,
+   "resolved_price": null,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final",
+   "label_ar": "إقفال TradingView"
+  },
+  {
+   "id": "SAUD-2026-12-08-volspike",
+   "code": "SAUD",
+   "name_ar": "SAUD",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 374% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "fired_at": "2026-12-08",
+   "fire_type": "close_tv",
+   "price": 23.5,
+   "fire_close": 23.5,
+   "level": null,
+   "vol_ratio": 3.74,
+   "locked_combo": false,
+   "status": "pending",
+   "sessions_elapsed": 0,
+   "target_up": 24.675,
+   "target_down": 22.325,
+   "resolved_at": null,
+   "resolved_price": null,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final",
+   "label_ar": "إقفال TradingView"
   }
  ],
  "official_through": "2026-12-07",
  "processed_through": "2026-12-07",
  "tv_chain": {
-  "dates": [],
+  "dates": [
+   "2026-12-08"
+  ],
   "gap": null
  },
  "tv_reconcile": [
