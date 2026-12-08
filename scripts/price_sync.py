@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# price-derived numbers: one pass, run by pb_reprice inside the price move, and by .github/workflows/price-sync.yml on demand.
 """price_sync.py ROOT [--check] [--only=CODE,CODE] [-v]
 
 ONE pass that recomputes every number in a pb card that is derived from that card's own price, from the price the
@@ -211,6 +210,24 @@ def scan(d, inp):
                                 end=off + m.end(1), sent=sent, anchored=False, base=None, ps=ps, cands=cands,
                                 explicit=bool(find_bvps_printed(sent) or ('بعد الخصم' in cl and after_bvps)),
                                 f=lambda p, b: p / b))
+            # 3b. the reversed shape: "والسعر عليها حوالي X مرة" (the base is named earlier in the sentence)
+            for m in re.finditer(r'(?:السعر|السهم)\s+(?:عليها|عليه)\s+(?:حوالي\s+)?' + NUMRE + r'\s*مرة', sent):
+                cl = _clause(sent, m.start())
+                if PEER.search(cl) or SCEN.search(cl): continue
+                ps = _price_in(cl) or _price_in(sent) or T
+                if ps is None: continue
+                cands = []
+                if 'الدفترية' not in sent and 'ربح' in sent:
+                    kind = 'pe_x'
+                    cands += [('printed', num(x)) for x in re.findall(r'([\d.,]+)\s*(?:جنيه|للسهم)', sent) if num(x) > 0]
+                    cands += [(k, b) for k, b in (('printed', find_eps_printed(sent)), ('printed', printed_eps), ('struct', eps)) if b and b > 0]
+                else:
+                    kind = 'book_x'
+                    for b in [num(x) for x in re.findall(r'([\d.,]+)\s*(?:جنيه|للسهم)', sent)] + [find_bvps_printed(sent), plain_bvps, bvps]:
+                        if b and b > 0: cands.append(('printed', b))
+                raw.append(dict(field=fname, lit=m.group(1), kind=kind, expected=None, start=off + m.start(1),
+                                end=off + m.end(1), sent=sent, anchored=False, base=None, ps=ps, cands=cands,
+                                explicit=bool(find_bvps_printed(sent)), f=lambda p, b: p / b))
             for m in re.finditer(NUMRE + r'%\s*من\s+القيمة\s+الدفتري(?:ة|ه)', sent):
                 cl = _clause(sent, m.start()); ps = _price_in(cl) or _price_in(sent) or (T if re.search(r'السعر|السهم\s+عند', cl) else None)
                 if ps is None or PEER.search(cl) or SCEN.search(cl): continue
