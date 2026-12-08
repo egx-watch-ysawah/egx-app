@@ -11,7 +11,7 @@ the range, and that the card's price is the store's close on the card's own pric
 Runs in the after-close build right after the card pass (close_build.yml), so a repricing that moves the price and
 leaves a percentage behind fails the build instead of shipping. Exit 1 on any FAIL. --verbose prints every claim.
 Stdlib only."""
-import json, os, sys, glob
+import json, os, sys, glob, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import price_sync as ps
 
@@ -49,6 +49,17 @@ for p in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.jso
         elif P < L:
             want = round((1 - P / L) * 100, 1)
             if d.get('below_range_pct') is not None and abs(d['below_range_pct'] + want) > 0.05: bad.append('below_range_pct %s != -%s' % (d.get('below_range_pct'), want))
+    # confidence_ar carries the same distance in prose: it must equal the range the card prints
+    ca = d.get('confidence_ar')
+    if isinstance(ca, str) and L and H:
+        m = re.search(r'(فوق|تحت)\s+النطاق\s+بحوالي\s+([0-9.]+)\s*%', ca)
+        if m:
+            w = 'فوق' if P > H else 'تحت' if P < L else None
+            want = abs(round((P / H - 1) * 100, 1)) if P > H else abs(round((1 - P / L) * 100, 1)) if P < L else None
+            if want is None:
+                bad.append('confidence_ar %s but the price is inside the range' % m.group(0))
+            elif w != m.group(1) or abs(want - float(m.group(2))) > 0.05:
+                bad.append('confidence_ar %s != %s النطاق بحوالي %s%%' % (m.group(0), w, want))
     # the card's price must be a real close: the store's bar on the card's own price_date
     sp = os.path.join(root, 'store/%s.json' % code)
     if os.path.exists(sp):
