@@ -127,4 +127,4 @@ export function Stock({ k }: { k: string }) {
             <OnTab id="f"><TeamBlock code={k} /></OnTab><OnTab id="d"><NewsBlock code={k} /></OnTab><OnTab id="t"><Glossary /></OnTab>
         </div>
     </div>;
-                                                    }
+}
