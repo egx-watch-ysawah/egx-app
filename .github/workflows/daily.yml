@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: [gold-scenario, peer-compare, signals-gen, close-build, opportunities]
+    workflows: [gold-scenario, peer-compare, signals-gen, close-build, opportunities, price-sync]
     types: [completed]
     branches: [main]
   schedule:
