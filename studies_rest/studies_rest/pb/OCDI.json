@@ -1,5 +1,5 @@
 {
-  "above_range_flag": true,
+  "above_range_flag": false,
   "above_range_pct": null,
   "as_of": "2026-11-26",
   "basis": "مضاعف القيمة الدفترية من 1.6175 لـ 2.0250 مرة (10 شركات تطوير عقاري) على قيمة دفترية 13.281 جنيه من قوائم 30 سبتمبر 2026",
@@ -108,7 +108,7 @@
   ],
   "price": 25.47,
   "price_date": "2026-12-07",
-  "price_marker": "above",
+  "price_marker": "inside",
   "range": {
     "base": 24.77,
     "high": 26.89,
