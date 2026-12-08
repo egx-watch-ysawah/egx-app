@@ -1,6 +1,6 @@
 {
- "session_date": "2026-12-07",
- "as_of": "2026-12-07T17:35:08+02:00",
+ "session_date": "2026-12-08",
+ "as_of": "2026-12-08T15:45:34+02:00",
  "picks": [
   {
    "code": "SUGR",
@@ -9,34 +9,34 @@
     5,
     8
    ],
-   "stop": 51.308
+   "stop": 51.989
   },
   {
-   "code": "MPRC",
+   "code": "SAUD",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "stop": 36.879
+   "stop": 22.285
   },
   {
-   "code": "FWRY",
+   "code": "TANM",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "stop": 17.721
+   "stop": 5.515
   },
   {
-   "code": "MPCO",
-   "grade": "weak",
+   "code": "SNFC",
+   "grade": "medium",
    "size_pct": [
-    2,
-    3
+    5,
+    8
    ],
-   "stop": 1.993
+   "stop": 11.434
   }
  ],
  "notes": []
