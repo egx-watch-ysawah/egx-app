@@ -1,21 +1,39 @@
 {
  "preliminary": true,
  "build": {
-  "built_at_cairo": "2026-12-08T09:25:26+02:00",
+  "built_at_cairo": "2026-12-08T15:45:54+02:00",
   "as_of_close": "2026-12-07",
-  "signals_date": "2026-12-07",
-  "basis": "official",
-  "official_missing": [],
+  "signals_date": "2026-12-08",
+  "basis": "tv_close",
+  "official_missing": [
+   "2026-12-08"
+  ],
   "flow": {
-   "status": "fresh",
+   "status": "paused",
    "last_data_date": "2026-12-07",
    "source": "Starta history + stored TradingView closes (volume final), institutional flow rules",
-   "label_ar": null
+   "label_ar": "إشارات السيولة موقوفة: آخر بيانات 7 ديسمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
+  },
+  "tv_close": {
+   "date": "2026-12-08",
+   "chain": [
+    "2026-12-08"
+   ],
+   "gap": null,
+   "source": "TradingView scan (delayed 15 min)",
+   "cutoff_cairo": "15:20",
+   "rows": 212,
+   "volume_rules": true,
+   "held_for_starta": []
   },
   "prelim_built_at_cairo": null
  },
  "note_ar": "شرارات أولية من شمعة أولية مش إقفال رسمي، واختراق 60 جلسة وتشبع البيع بس لأن حجم التداول لسه أولي. مش بتتحسب في العداد. بتتأكد أو بتتلغي لما إقفال البورصة الرسمي يوصل.",
  "entries": [],
  "info": {},
- "skipped": {}
+ "skipped": {
+  "2026-12-08": {
+   "ELNA": "tv_no_bar"
+  }
+ }
 }
