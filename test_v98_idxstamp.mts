@@ -25,7 +25,7 @@ t('C2 the bar and the note use that base date', IDX.includes('closeDate={PD ? dm
 // D. The counts add up to the universe the ranking line above names.
 t('D1 the note counts against the universe total', IDX.includes("const TOT = U && U.ok && (U as any).total > 0 ? (U as any).total : rows.length;"));
 t('D2 the note opens with that total', IDX.includes("' من ' + TOT + ' سهم عليهم '"));
-t('D3 the stocks outside the ranking are counted in', IDX.includes('const nX = Math.max(0, TOT - rows.length) + nO;') && IDX.includes("' سهم مفيش سعر لقطة ليهم في القايمة دي'"));
+t('D3 the counts come off the rows the list draws, and the ones it does not draw get their own clause', IDX.includes('const nX = Math.max(0, TOT - allRows.length);') && IDX.includes('const nMiss = allRows.filter((r: any) => !wl(r) && r.price == null).length;') && IDX.includes("' سهم مفيش سعر لقطة ليهم في القايمة دي'") && IDX.includes("' سهم في الكون مش في القايمة دي'"));
 // E. The header study line says what the page actually shows.
 t('E1 the range is read from every source the page can render one from', IDX.includes('const hasFairRange = !!((pbCard && pbCard.range') && IDX.includes('study.fair_value.range') && IDX.includes('f.fair_value.low_base_high'));
 t('E2 the three outcomes exist and none names a section that does not exist', IDX.includes('ومفيش فيها سعر تقريبي ولا نطاق لأن مفيش بيانات كافية.') && IDX.includes('والسعر التقريبي فيها محسوب من القوائم ومكررات شركات شبهه.') && IDX.includes('ومفيش فيها سعر تقريبي مبني على تاريخ أسعار لأن مفيش تاريخ أسعار.') && !IDX.includes('السعر العادل والخلاصة'));
