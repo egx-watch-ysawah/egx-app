@@ -52,6 +52,24 @@ def tv_row_final(ut):
         z = datetime.fromtimestamp(ut, ZoneInfo('Africa/Cairo')); return z.hour * 60 + z.minute >= FINAL_MIN
     except Exception: return False
 _SEG = {}
+def _ref_sources(codes, date):
+    """Which source the compared bar of each code came from: the store segment covering the date. Never assumes Starta."""
+    out = collections.Counter()
+    for c in codes:
+        if c not in _SEG:
+            f = load_json('store/%s.json' % c, {}) or {}; _SEG[c] = f.get('segments') or []
+        seg = next((g for g in _SEG[c] if str(g.get('from') or '') <= date <= str(g.get('to') or '')), None)
+        if seg: out[seg.get('source') or 'unknown'] += 1
+    return out
+def _recon_label(srcs):
+    """The sources a reconciliation actually compared (owner, 8 Dec 2026). A date whose reference bar is the TradingView
+    bar is not corroboration: the entry says so instead of reading as two sources agreeing. `compared` stays the count."""
+    keys = sorted(k for k in srcs if k)
+    ref = keys[0] if len(keys) == 1 else ('mixed: ' + ', '.join(keys) if keys else 'unknown')
+    ok = ref == 'Starta Markets'
+    lab = ('المرجع إقفال Starta، فالفرق هنا مقارنة بين مصدرين.' if ok
+           else 'المرجع إقفال TradingView نفسه، فالفرق صفر معناه نفس المصدر مش مصدرين متطابقين.')
+    return {'ref_source': ref, 'compared_sources': 'TradingView vs ' + ref, 'corroborated': ok, 'label_ar': lab}
 def bar_provenance(code, date, k, locked):
     """Where the bar of a confirmed fire comes from: the store segment that covers the date (Starta or TradingView, with its volume_final), else Starta (idx)."""
     if code not in _SEG:
@@ -238,17 +256,17 @@ def main():
     # (b) Starta's bar for a stored date has arrived (date <= as_of): compare, record, drop the TV rows of that date
     recons = []
     for rd in sorted(d for d in days if d <= as_of):
-        diffs = []; cmp_n = 0
+        diffs = []; cmp_n = 0; cmp_codes = []
         for c, r in days[rd]['rows'].items():
             ob = next((b for b in (bars.get(c) or []) if str(b[0]) == rd), None)
             if not ob: continue
-            cmp_n += 1
+            cmp_n += 1; cmp_codes.append(c)
             if abs(ob[4] - r[3]) > 1e-9: diffs.append({'code': c, 'tv_close': r[3], 'starta_close': ob[4], 'diff_pct': round((ob[4] / r[3] - 1) * 100, 2)})
         ids = [i for i, e in tv_old.items() if e['fired_at'] == rd]
         kept = sorted(i for i in ids if i in entries and entries[i].get('fire_type') != 'close_tv')
         withdrawn = sorted(i for i in ids if i not in entries)
         new = sorted(i for i, e in entries.items() if e['fired_at'] == rd and e.get('fire_type') != 'close_tv' and i not in tv_old)
-        recons.append({'date': rd, 'checked_at': n.isoformat(timespec='seconds'), 'compared': cmp_n, 'closes_differ': diffs, 'signals_kept': kept, 'signals_withdrawn': withdrawn, 'signals_new_from_starta': new})
+        recons.append({'date': rd, 'checked_at': n.isoformat(timespec='seconds'), 'compared': cmp_n, 'closes_differ': diffs, 'signals_kept': kept, 'signals_withdrawn': withdrawn, 'signals_new_from_starta': new, **_recon_label(_ref_sources(cmp_codes, rd))})
         del days[rd]
     recon = recons[-1] if recons else None
     # (c) the chain: sessions after as_of, one by one, while a stored bar exists and the session is complete enough
@@ -330,6 +348,12 @@ def main():
     # Keep a year of sessions, not 20 dates (owner, 8 Dec 2026): a reconciled date's TradingView-vs-Starta comparison
     # must still be readable a year later, so the published ledger carries ~260 EGX sessions (a year plus holiday margin).
     if recons: ledger['tv_reconcile'] = ((ledger.get('tv_reconcile') or []) + recons)[-260:]
+    _bd = {}
+    for _c, _v in bars.items():
+        for _b in _v: _bd.setdefault(str(_b[0]), []).append(_c)
+    for _e in (ledger.get('tv_reconcile') or []):
+        if isinstance(_e, dict) and _e.get('date') and 'compared_sources' not in _e:
+            _e.update(_recon_label(_ref_sources(_bd.get(_e['date']) or [], _e['date'])))
     _r = ledger.setdefault('rules', {}); _c = _old_counters
     if not _r.get('outcome') or (_c.get('worked', 0) + _c.get('failed', 0)) == 0:
         _r['outcome'] = 'checked at each close for up to 20 sessions after the fire, on the CLOSE only: worked = a close at or above +5% from the fire close before a close at or below -5% (for rsi30: -5% before +5%); failed = the other side first, or no close at either level in 20 sessions; pending = window still open. Wording fixed on 2026-11-29 (close-based, unrounded fire close); no entry had been resolved before that date.'
