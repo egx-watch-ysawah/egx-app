@@ -62,8 +62,11 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
     d2 = dict(d); d2['range'] = ct.aligned_range(root, inp, code, d)
     p = r['price']; c = ct.ctx_of(d2, inp.get(code), p, r['price_date'])
     old = (d['price'], d['price_marker'], d['price_date'])
-    mk = r['marker'] or (ct.marker(c) if d['range'] else None)   # AFMC: ranges.json has no range, pb card keeps its study range
-    if d['range'] and ct.marker(c) != mk: log['marker_mismatch_vs_pb_range'].append([code, ct.marker(c), mk])
+    # The card's own price against its own range decides the marker; ranges.json's marker is the fallback for a card
+    # that carries no range (AFMC). A disagreement is still recorded, so an upstream range change is never hidden.
+    own_mk = ct.marker(c) if d['range'] else None
+    mk = own_mk or r['marker']
+    if d['range'] and own_mk != r['marker']: log['marker_mismatch_vs_pb_range'].append([code, own_mk, r['marker']])
     v = ct.values(c)
     d['price'] = p; d['price_date'] = r['price_date']; d['price_marker'] = mk
     d['above_range_flag'] = mk == 'above'
