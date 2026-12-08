@@ -1,7 +1,7 @@
 {
  "version": 1,
  "launched_at": "2026-11-26",
- "updated_at": "2026-12-08T08:38:07+02:00",
+ "updated_at": "2026-12-08T09:25:26+02:00",
  "rules": {
   "entry": "one entry per stock per signal event, first fire only (edge): breakout60 = first close above the highest close of the prior 60 sessions after a close still below it; volspike = first day volume >= 3x the 20-day average on an up day after a non-spike day; rsi30 = RSI14 crossing below 30 (direction down, falling-knife label)",
   "locked_combo": "breakout60 + volspike same day + avg daily traded value >= 1m EGP over 20 sessions",
@@ -1343,7 +1343,11 @@
    "signals_withdrawn": [],
    "signals_new_from_starta": [
     "SDTI-2026-12-02-breakout60"
-   ]
+   ],
+   "ref_source": "TradingView",
+   "compared_sources": "TradingView vs TradingView",
+   "corroborated": false,
+   "label_ar": "المرجع إقفال TradingView نفسه، فالفرق صفر معناه نفس المصدر مش مصدرين متطابقين."
   },
   {
    "date": "2026-12-03",
@@ -1358,7 +1362,11 @@
     "UBEE-2026-12-03-volspike"
    ],
    "signals_withdrawn": [],
-   "signals_new_from_starta": []
+   "signals_new_from_starta": [],
+   "ref_source": "TradingView",
+   "compared_sources": "TradingView vs TradingView",
+   "corroborated": false,
+   "label_ar": "المرجع إقفال TradingView نفسه، فالفرق صفر معناه نفس المصدر مش مصدرين متطابقين."
   },
   {
    "date": "2026-12-06",
@@ -1372,7 +1380,11 @@
     "VERT-2026-12-06-rsi30"
    ],
    "signals_withdrawn": [],
-   "signals_new_from_starta": []
+   "signals_new_from_starta": [],
+   "ref_source": "TradingView",
+   "compared_sources": "TradingView vs TradingView",
+   "corroborated": false,
+   "label_ar": "المرجع إقفال TradingView نفسه، فالفرق صفر معناه نفس المصدر مش مصدرين متطابقين."
   },
   {
    "date": "2026-12-07",
@@ -1389,7 +1401,11 @@
     "SNFC-2026-12-07-breakout60"
    ],
    "signals_withdrawn": [],
-   "signals_new_from_starta": []
+   "signals_new_from_starta": [],
+   "ref_source": "TradingView",
+   "compared_sources": "TradingView vs TradingView",
+   "corroborated": false,
+   "label_ar": "المرجع إقفال TradingView نفسه، فالفرق صفر معناه نفس المصدر مش مصدرين متطابقين."
   }
  ],
  "partial_sessions": []
