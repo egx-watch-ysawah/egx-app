@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# price-derived numbers: one pass, run by pb_reprice inside the price move, and by .github/workflows/price-sync.yml on demand.
 """price_sync.py ROOT [--check] [--only=CODE,CODE] [-v]
 
 ONE pass that recomputes every number in a pb card that is derived from that card's own price, from the price the
