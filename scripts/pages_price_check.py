@@ -1,0 +1,185 @@
+"""Read-only check: every price-derived figure a study page prints must agree with the card's own price.
+
+A study page (studies_rest/studies_rest/pages/CODE.json) carries prose that quotes a price and then
+does arithmetic on it: distance to a scenario, percent of book, a multiple of book, distance to the
+fair-value range, and the close date the figures belong to. When the card's price moves, those
+figures go stale and the page reads as fabricated rather than out of date.
+
+This script never writes. It walks every page, finds the sentences that carry a price, recomputes
+each figure from the card's price, and reports what disagrees. Exit 1 when anything disagrees.
+
+    python3 scripts/pages_price_check.py .            # report
+    python3 scripts/pages_price_check.py . --quiet    # totals only
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+NUM = r'([\d][\d.,]*[\d]|[\d])'
+SAL = '\u0627\u0644\u0633\u0639\u0631'                      # السعر
+BOOK = '\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u062f\u0641\u062a\u0631\u064a'   # القيمة الدفترية
+MONTHS = {
+    '\u064a\u0646\u0627\u064a\u0631': 1, '\u0641\u0628\u0631\u0627\u064a\u0631': 2,
+    '\u0645\u0627\u0631\u0633': 3, '\u0623\u0628\u0631\u064a\u0644': 4, '\u0627\u0628\u0631\u064a\u0644': 4,
+    '\u0645\u0627\u064a\u0648': 5, '\u064a\u0648\u0646\u064a\u0648': 6, '\u064a\u0648\u0644\u064a\u0648': 7,
+    '\u0623\u063a\u0633\u0637\u0633': 8, '\u0627\u063a\u0633\u0637\u0633': 8, '\u0633\u0628\u062a\u0645\u0628\u0631': 9,
+    '\u0623\u0643\u062a\u0648\u0628\u0631': 10, '\u0627\u0643\u062a\u0648\u0628\u0631': 10,
+    '\u0646\u0648\u0641\u0645\u0628\u0631': 11, '\u062f\u064a\u0633\u0645\u0628\u0631': 12,
+}
+
+
+def num(s):
+    try:
+        return float(str(s).replace(',', '').rstrip('.'))
+    except (TypeError, ValueError):
+        return None
+
+
+def decs(lit):
+    return len(lit.split('.')[1]) if '.' in lit else 0
+
+
+def fmt(value, like):
+    d = decs(like)
+    return ('%.' + str(d) + 'f') % value
+
+
+def tol(lit):
+    d = decs(lit)
+    return 0.5 * (10 ** -d) + 1e-9
+
+
+def same(value, lit):
+    v = num(lit)
+    return value is not None and v is not None and abs(value - v) <= tol(lit) + 0.0015 * abs(v)
+
+
+def card_price_date(d):
+    s = d.get('price_date') or d.get('as_of') or ''
+    m = re.match(r'(\d{4})-(\d{2})-(\d{2})', str(s))
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+
+
+def sentences(text):
+    return [s for s in re.split(r'(?<=[.!؟])\s+|\n', text) if s.strip()]
+
+
+def check_text(text, price, pdate):
+    """Every price-derived claim in one string. Returns [(what, printed, expected_or_None, kind)]."""
+    out = []
+    for s in sentences(text):
+        m = re.search(SAL + r'\s+' + NUM, s)
+        if not m:
+            continue
+        lit = m.group(1)
+        out.append(('price', lit, fmt(price, lit), 'value'))
+        # the close date the sentence says its figures belong to
+        for dm in re.finditer(r'\u0625\u063a\u0644\u0627\u0642\s+(\d{1,2})\s+(\S+)\s+(\d{4})', s):
+            mon = MONTHS.get(dm.group(2).strip('\u060c).'))
+            if mon and pdate and (int(dm.group(3)), mon, int(dm.group(1))) != pdate:
+                out.append(('close_date', dm.group(0), '%04d-%02d-%02d' % pdate, 'date'))
+        # percent of book value, when the sentence prints the base
+        for bm in re.finditer(r'\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%\s*\u0645\u0646\s+' + BOOK + r'(?:\s+' + NUM + r')?', s):
+            base = num(bm.group(2)) if bm.lastindex and bm.group(2) else None
+            if base:
+                out.append(('book_pct', bm.group(1), fmt(price / base * 100, bm.group(1)), 'value'))
+        # a multiple of book value
+        for bm in re.finditer(r'\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'\s*\u0645\u0631\u0629\s+\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629(?:\s+' + NUM + r')?', s):
+            base = num(bm.group(2)) if bm.lastindex and bm.group(2) else None
+            if base:
+                out.append(('book_x', bm.group(1), fmt(price / base, bm.group(1)), 'value'))
+        # distance above a scenario the sentence prints as the base
+        for sm in re.finditer(r'\u0645\u0646\s+\u0627\u0644\u062d\u0627\u0644\u0629\s+\u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629\s*\(' + NUM + r'[^)]*\)\s*\u0628\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%', s):
+            base = num(sm.group(1))
+            if base:
+                out.append(('scenario_pct', sm.group(2), fmt((price - base) / base * 100, sm.group(2)), 'value'))
+        # distance above the top of a fair-value range the sentence prints
+        for rm in re.finditer(r'\(' + NUM + r'\s*\u0625\u0644\u0649\s+' + NUM + r'\)\s*\u0628\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%', s):
+            high = num(rm.group(2))
+            if high:
+                out.append(('range_pct', rm.group(3), fmt((price - high) / high * 100, rm.group(3)), 'value'))
+    return out
+
+
+def main(root, quiet=False):
+    pages = sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pages/*.json')))
+    cards = {}
+    for p in glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json')):
+        d = json.load(open(p))
+        cards[d.get('code') or os.path.basename(p)[:-5]] = d
+    ok, bad, noprice, unchecked = [], [], [], 0
+    for p in pages:
+        code = os.path.basename(p)[:-5]
+        d = json.load(open(p))
+        card = cards.get(code)
+        price = num(card.get('price')) if card else None
+        if not price:
+            noprice.append(code)
+            continue
+        pdate = card_price_date(card)
+        problems = []
+        seen = 0
+
+        def structured(o, path):
+            """the page's own market price block: the figure and the close date it belongs to"""
+            nonlocal seen
+            lab = str(o.get('label_ar') or '')
+            val = o.get('value')
+            if isinstance(val, (int, float)) and '\u0633\u0639\u0631' in lab and '\u0627\u0644\u0633\u0648\u0642' in lab:
+                seen += 1
+                if abs(float(val) - price) > 0.5 * 10 ** -2 + 1e-9:
+                    problems.append((path + '.value', 'market_price', ('%.2f' % float(val)), '%.2f' % price))
+                aso = str(o.get('as_of_ar') or '')
+                dm = re.search(r'(\d{1,2})\s+(\S+)\s+(\d{4})', aso)
+                if dm:
+                    mon = MONTHS.get(dm.group(2).strip('\u060c).'))
+                    if mon and pdate and (int(dm.group(3)), mon, int(dm.group(1))) != pdate:
+                        problems.append((path + '.as_of_ar', 'close_date', dm.group(0), '%04d-%02d-%02d' % pdate))
+
+        def walk(o, path=''):
+            nonlocal seen
+            if isinstance(o, dict):
+                if 'label_ar' in o and 'value' in o:
+                    structured(o, path)
+                for k, v in o.items():
+                    walk(v, path + '.' + k)
+            elif isinstance(o, list):
+                for i, v in enumerate(o):
+                    walk(v, path + '[%d]' % i)
+            elif isinstance(o, str) and SAL in o:
+                for what, printed, expected, kind in check_text(o, price, pdate):
+                    seen += 1
+                    if kind == 'date':
+                        problems.append((path, what, printed, expected))
+                    elif not same(num(expected), printed):
+                        problems.append((path, what, printed, expected))
+        walk(d)
+        if not seen:
+            noprice.append(code)
+            continue
+        if problems:
+            bad.append((code, price, problems))
+        else:
+            ok.append(code)
+    if not quiet:
+        for code, price, problems in bad:
+            print('FAIL %s (card price %s)' % (code, price))
+            for path, what, printed, expected in problems[:6]:
+                print('   %-34s %-13s printed %-12s expected %s' % (path.replace('.stocks.' + code, ''), what, printed, expected))
+        for code in noprice:
+            print('INFO %s: no price sentence in the page' % code)
+    n_bad_fig = sum(len(p[2]) for p in bad)
+    print('pages %d, with a price sentence %d, pass %d, fail %d, no price sentence %d, disagreeing figures %d'
+          % (len(pages), len(pages) - len(noprice), len(ok), len(bad), len(noprice), n_bad_fig))
+    if bad:
+        worst = sorted(bad, key=lambda x: -len(x[2]))[:3]
+        for code, price, problems in worst:
+            print('WORST %s: %d disagreeing figures, card price %s' % (code, len(problems), price))
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    root = sys.argv[1] if len(sys.argv) > 1 else '.'
+    sys.exit(main(root, quiet='--quiet' in sys.argv))
