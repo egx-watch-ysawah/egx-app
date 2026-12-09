@@ -118,13 +118,23 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   // the share count is 2.5m against 5m, and the same block says there is no comparison), so that page prints no range
   // anywhere: no study-card range, no price-inside-range line, and the reason below instead of them. The ledger entry
   // keeps its date, its status and its 20-session scoring. This is not a class rule.
+  // This map is a hard-coded UI constant, not a condition on the data: a code listed here prints its sentence and no
+  // range whatever ranges.json and the card record carry. Regenerating the data or the templates cannot lift it, since
+  // nothing in the build reads this map. Removing the entry is the only thing that brings a range back, so read the
+  // entry before regenerating anything for a listed code, otherwise the regeneration looks like it failed when the page
+  // still shows no range.
   const HELD_RANGE_WHY: Record<string, string> = {
     SEIG: 'النطاق مش معروض للسهم ده: القيمة الدفترية اللي في بيانات السوق من غير تاريخ، وعدد الأسهم فيها 2.5 مليون بدل 5 ملايين، فالنطاق مش موثوق، ومفيش مقارنة بالشركات اللي زيه.',
     SWDY: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
     FWRY: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
     EFIH: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
     ORWE: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
-    GBCO: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
+    // GBCO: hold lifted 9 Dec 2026. Its statement rows were rebuilt and are final (FY2025 net after NCI 2,880.0m,
+    // 9M2025 2,423.1m, 9M2026 2,086.5m, TTM 2,543.4m on 1,085,500,000 shares, range 20.85 / 26.48 / 32.10 at 8.9 /
+    // 11.3 / 13.7). QA checked the three legs against the company's own consolidated income statement tables, the
+    // minority-interest sign against two independent statements, and the share count on the company's own
+    // share-information page. The entry is gone, not the card: the range now prints from the card and ranges.json,
+    // which agree to two decimals on an EPS base of 2.3431.
     ENGC: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
     ASCM: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
     PRDC: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
