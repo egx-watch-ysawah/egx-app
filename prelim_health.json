@@ -156,6 +156,17 @@
    "outcome": "stale_scan",
    "same": 213,
    "with_history": 216
+  },
+  {
+   "built_at_cairo": "2026-12-09T16:15:04+02:00",
+   "date": "2026-12-09",
+   "count": 227,
+   "auction_late": 121,
+   "auction_batch_rows": 53,
+   "auction_share": 0.533,
+   "auction_share_ex_batch": 0.2996,
+   "low_share": false,
+   "outcome": "built"
   }
  ],
  "days": {
