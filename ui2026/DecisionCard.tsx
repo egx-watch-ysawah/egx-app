@@ -188,7 +188,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
       {nrShown && <li>{nrShown}</li>}
     </ol>}
     {!holdNo && <PeerList peers={d.peers} metric={peerMetricOf(d.peers)} />}
-    {holdNo || (price != null && stl && !show) ? null : price != null && stl ? <p className="dc-ft">النطاق محسوب على أرقام {dateAr(String(d.as_of || d.price_date || '')).split(' ').slice(1).join(' ')}، والسعر اللي فوق من {dateAr(stl).split(' ').slice(1).join(' ')}.</p> : price != null ? <p className="dc-ft">الأرقام محسوبة على إقفال {dateAr(String(d.as_of || d.price_date || '')).split(' ').slice(1).join(' ')}.</p> : <p className="dc-ft">لسه مفيش سعر تداول للسهم ده، فمفيش علامة سعر على النطاق ولا نسبة.</p>}
+    {holdNo || (price != null && stl && !show) ? null : price != null && stl ? <p className="dc-ft">النطاق محسوب على أرقام {dateAr(String(d.as_of || d.price_date || '')).split(' ').slice(1).join(' ')}، والسعر اللي فوق من {dateAr(stl).split(' ').slice(1).join(' ')}.</p> : price != null ? (function () { const c0 = String(d.code || '').toUpperCase(); const pD = dateAr(String(d.price_date || '')).split(' ').slice(1).join(' '); const aD = dateAr(String(d.as_of || d.price_date || '')).split(' ').slice(1).join(' '); if (c0 !== 'SAUD' && c0 !== 'GOUR') return <p className="dc-ft">الأرقام محسوبة على إقفال {aD}.</p>; if (pD && aD && pD !== aD) return <p className="dc-ft">السعر والنسب على إقفال {pD}، والنطاق على أرقام {aD}.</p>; return <p className="dc-ft">الأرقام محسوبة على إقفال {pD || aD}.</p>; })() : <p className="dc-ft">لسه مفيش سعر تداول للسهم ده، فمفيش علامة سعر على النطاق ولا نسبة.</p>}
     {foot}
   </section>;
 }
