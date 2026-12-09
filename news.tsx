@@ -19,9 +19,14 @@ const NC = ({ t, src }: { t: any; src?: any[] }) => {
 // Closed-line text for the news box: how many items it carries and the newest item's own date.
 // A date is never taken from the pull stamp: on BONY the stamp is the pull's own day while the newest
 // disclosure is three weeks older, so a stamp date would read as fresh news that is not there.
+// Two noun forms, because the two branches carry different things: a page's box carries official
+// disclosures (إفصاح), the general box carries press reports (بند). Neither word is true of the other,
+// and calling a newspaper story an official filing is the one claim the line must never make.
 const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
-const countAr = (n: number) => n === 1 ? 'إفصاح واحد' : n === 2 ? 'إفصاحين' : n + ' إفصاحات';
-const boxLine = (n: number, dateAr: string) => 'آخر الأخبار — ' + (n === 0 ? 'مفيش إفصاحات حديثة' : countAr(n) + (dateAr ? '، آخرها ' + dateAr : ''));
+const arDay = (iso: string) => { const t = Date.parse(iso); if (!isFinite(t)) return ''; const g = new Date(t); return g.getDate() + ' ' + AR_MONTHS[g.getMonth()] + ' ' + g.getFullYear(); };
+const discAr = (n: number) => n === 1 ? 'إفصاح واحد' : n === 2 ? 'إفصاحين' : n + ' إفصاحات';
+const itemAr = (n: number) => n === 1 ? 'بند واحد' : n === 2 ? 'بندين' : n + ' بنود';
+const boxLine = (n: number, dateAr: string, words: (n: number) => string, none: string) => 'آخر الأخبار — ' + (n === 0 ? none : words(n) + (dateAr ? '، آخرها ' + dateAr : ''));
 
 export function NewsBlock({ code }: { code: string }) {
   const [d, setD] = useState<any>(undefined);
@@ -31,13 +36,14 @@ export function NewsBlock({ code }: { code: string }) {
   useEffect(() => { let on = true; load().then(x => on && setD(x)).catch(() => on && setD(null)); return () => { on = false; }; }, []);
   const now = Date.now();
   const items: Item[] = d && Array.isArray(d.items) ? d.items.filter((x: Item) => x.code === code && now - Date.parse(x.published_at) <= HOURS * 3600e3 && Date.parse(x.published_at) <= now + 3600e3).sort((a: Item, b: Item) => Date.parse(b.published_at) - Date.parse(a.published_at)) : [];
-  // Pilot on MASR only: the closed line carries the count and the newest item's own date, and falls back
-  // to the count alone when the items carry no date rather than borrowing the pull stamp.
+  // The closed line carries the count and the newest item's own date, and falls back to the count alone
+  // when the items carry no date rather than borrowing the pull stamp.
   const pmItems: any[] = pm && Array.isArray(pm.news_checks_ar) ? pm.news_checks_ar : [];
   const newestAr: string = pmItems.length && pmItems[0] && typeof pmItems[0].date_ar === 'string' ? pmItems[0].date_ar : '';
-  const closedLine = code === 'MASR' && pm && Array.isArray(pm.news_checks_ar) ? boxLine(pmItems.length, newestAr) : 'آخر الأخبار';
-  if (NEW(code)) return <details className="eg-ex"><summary>{closedLine}</summary><div className="eg-exb"><p className="eg-note">{pm && pm.news_as_of_ar ? <>{pm.news_as_of_ar}. {pm && pm.news_disclosure_ar}</> : d && d.as_of ? <>آخر تحديث لملف الأخبار: <bdi dir="ltr">{when(d.as_of)}</bdi>. مفيش فيه خبر للسهم ده في آخر 48 ساعة قبل التحديث ده (الفحص بالاسم، ممكن يفوت خبر). {pm && pm.news_disclosure_ar}</> : 'ملف الأخبار مش جاهز دلوقتي.'}</p>{pm && pm.news_checks_ar ? pm.news_checks_ar.map((t: any, j: number) => <NC key={'nc' + j} t={t} src={pm.sources_ar} />) : null}</div></details>;
-  return <details className="eg-ex"><summary>آخر الأخبار</summary><div className="eg-exb">
+  const discLine = pm && Array.isArray(pm.news_checks_ar) ? boxLine(pmItems.length, newestAr, discAr, 'مفيش إفصاحات حديثة') : 'آخر الأخبار';
+  const newsLine = d && Array.isArray(d.items) ? boxLine(items.length, items.length ? arDay(items[0].published_at) : '', itemAr, 'مفيش بنود حديثة') : 'آخر الأخبار';
+  if (NEW(code)) return <details className="eg-ex"><summary>{discLine}</summary><div className="eg-exb"><p className="eg-note">{pm && pm.news_as_of_ar ? <>{pm.news_as_of_ar}. {pm && pm.news_disclosure_ar}</> : d && d.as_of ? <>آخر تحديث لملف الأخبار: <bdi dir="ltr">{when(d.as_of)}</bdi>. مفيش فيه خبر للسهم ده في آخر 48 ساعة قبل التحديث ده (الفحص بالاسم، ممكن يفوت خبر). {pm && pm.news_disclosure_ar}</> : 'ملف الأخبار مش جاهز دلوقتي.'}</p>{pm && pm.news_checks_ar ? pm.news_checks_ar.map((t: any, j: number) => <NC key={'nc' + j} t={t} src={pm.sources_ar} />) : null}</div></details>;
+  return <details className="eg-ex"><summary>{newsLine}</summary><div className="eg-exb">
     <p className="eg-use"><b>ده بيفيدك في إيه؟</b> تشوف اللي اتنشر عن الشركة في آخر 48 ساعة ومصدره، من غير تفسير.</p>
     {d === undefined ? <p className="eg-note">بحمّل الأخبار...</p>
       : d === null ? <p className="eg-note">لسه مش موجود: ملف الأخبار مش جاهز دلوقتي.</p>
