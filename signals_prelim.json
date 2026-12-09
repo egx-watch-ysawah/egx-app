@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T10:40:26+02:00",
+ "generated_at": "2026-12-09T10:50:35+02:00",
  "session_date": "2026-12-09",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -13,14 +13,24 @@
  ],
  "start_cairo": "10:30",
  "checked": 213,
- "entries": [],
+ "entries": [
+  {
+   "code": "ADCI",
+   "name_ar": "ADCI",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 228.0,
+   "live_price": 223.5,
+   "print_time": "2026-12-09T10:35:43+02:00",
+   "seen_at": "2026-12-09T10:46:07+02:00",
+   "state": "مبدئية",
+   "rsi": 28.7
+  }
+ ],
  "pending": {
-  "ADCI|rsi30": {
-   "ut": 1796805343,
-   "n": 1
-  },
-  "ICFC|breakout60": {
-   "ut": 1796805593,
+  "ETRS|breakout60": {
+   "ut": 1796806227,
    "n": 1
   }
  }
