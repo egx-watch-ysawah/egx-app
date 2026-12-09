@@ -313,7 +313,7 @@ def mapper(P):
             if len(cands) > 1: raise No('alternative-base sentence: several earlier numbers fit as the base (%s)' % sorted(cands))
             bv = list(cands)[0]
             for (t, g), i in zip(toks, idx_):
-                d_ = len(t.split('.')[1]) if '.' in t else 0; nv = hup(float(t) * _bn[i] / _bm[i], d_)   # QA ruling 1: full-precision (per-limit ratio), never the rounded printed base
+                d_ = len(t.split('.')[1]) if '.' in t else 0; nv = hup(bv * _bn[i], d_)   # the sentence's own printed base x the NEW multiple at full precision. The per-limit ratio this replaces (printed limit x new/old) carried the printed limit's rounding into the new leg: AIDC printed 3.15 x 1.1125/1.1225 = 3.1219 -> 3.12 while 2.81 x 1.1125 = 3.1261 -> 3.13, one piaster off on a number the reader multiplies himself (PP27, 9 Dec)
                 edits.append((m.start(g), m.end(g), nv)); pspans.append((m.start(g), m.end(g))); rep.append((field, t, nv, 'alt-base %s (ratio)' % bv))
         # "... = B للسهم، والسعر عليها X مرة": X is price / B, so it follows the price. It must already be within 0.03 of price / B (else skip the card).
         for m in list(re.finditer(r'= (\d+(?:\.\d+)?) للسهم، والسعر عليها (\d+\.\d+) مرة', src)):
