@@ -26,6 +26,29 @@ export function Ticker() {
   const f0 = useStarta(); const st = useLiveStore(); const tvf = useTvFile();
   const [ix, setIx] = useState<any>(null);
   useEffect(() => { let on = true; if (!inSessionNow()) getIndex().then(x => on && x && setIx(x)); return () => { on = false; }; }, []);
+  // The strip only animates when one copy of the rows is at least as wide as the frame it scrolls in. A copy
+  // narrower than the frame cannot fill it, so the loop would clip the last row at the seam and leave the right
+  // side blank at the end of every cycle; in that case the rows render once and sit still. Widths are measured at
+  // render time, so the rule holds at phone widths and when the portfolio changes length. Do not go back to
+  // "always duplicate and translate -50%": that is the seam this replaced. If a portfolio ever gets long enough
+  // that the motion is the only way to fit it, render enough copies to cover twice the frame and translate by
+  // 100/reps instead of 50%.
+  const vpRef = React.useRef<HTMLDivElement | null>(null);
+  const cpRef = React.useRef<HTMLDivElement | null>(null);
+  const [anim, setAnim] = React.useState(false);
+  useEffect(() => {
+    const measure = () => {
+      const vp = vpRef.current, cp = cpRef.current;
+      if (!vp || !cp) return;
+      const w = cp.scrollWidth || cp.getBoundingClientRect().width || 0;
+      setAnim(w > 0 && w >= vp.clientWidth);
+    };
+    measure();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    if (ro) { if (vpRef.current) ro.observe(vpRef.current); if (cpRef.current) ro.observe(cpRef.current); }
+    window.addEventListener('resize', measure);
+    return () => { if (ro) ro.disconnect(); window.removeEventListener('resize', measure); };
+  });
   if (!SYMS.length) return null; // every hook above has run; the strip itself is the reader's own holdings, so nothing to show without them
   let closeLbl = ''; let snapBase = '';
   // In session the strip reads the shared price layer (same number as the stock page and the portfolio); a stock with no verified price is left out. Outside the session it shows the last Starta snapshot with its own date.
@@ -60,7 +83,7 @@ export function Ticker() {
   ));
   return (
     <div className="tk" role="region" aria-label={'شريط الأسهم، ' + (closeLbl || 'آخر لقطة ' + dm + ' ' + hm + (snapBase ? '، التغيّر ' + snapBase : ''))} title={closeLbl ? closeLbl + '، مش لحظي' : snapBase ? 'لقطة ' + dm + ' ' + hm + '، ' + 'التغيّر ' + snapBase + '، مش لحظي' : 'آخر لقطة من المصدر ' + dm + ' ' + hm + '، ' + stampNote(f.at)}>
-      <div className="tk-vp"><div className="tk-track">{row('')}{row('-b')}</div></div>
+      <div className="tk-vp" ref={vpRef}><div className={'tk-track' + (anim ? ' tk-run' : '')}><div className="tk-cp" ref={cpRef}>{row('')}</div>{anim ? <div className="tk-cp" aria-hidden="true">{row('-b')}</div> : null}</div></div>
       <span className="tk-at" dir="ltr">{closeLbl || dm + ' ' + hm + (snapBase ? ' · ' + snapBase : '')}</span>
     </div>
   );
