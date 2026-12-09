@@ -74,7 +74,7 @@ const HELD_AR: Record<string, string> = {
 export function heldByReason(f: LiveFile): { held: number; reasons: { n: number; why: string }[] } | null {
   if (!f) return null;
   const hb: any = (f as any).held_by_reason || {};
-  const reasons = Object.keys(hb).filter(k => Number(hb[k]) > 0).map(k => ({ n: Number(hb[k]), why: HELD_AR[k] || 'سبب تاني' }));
+  const reasons = Object.keys(hb).filter(k => Number(hb[k]) > 0 && !!HELD_AR[k]).map(k => ({ n: Number(hb[k]), why: HELD_AR[k] })); // an unknown bucket drops out of the sentence instead of becoming 'سبب تاني'
   const held = reasons.reduce((a, r) => a + r.n, 0);
   return held > 0 ? { held, reasons } : null;
 }

@@ -37,7 +37,7 @@ export function TechnicalSummary({ s }: { s: any }) {
       <path d={c.map((y, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(y).toFixed(1)).join('')} fill="none" stroke="#e8ecf2" strokeWidth={1.5} strokeLinejoin="round" />
       <circle cx={X(c.length - 1)} cy={Y(c[c.length - 1])} r={3} fill="#e8ecf2" />
     </svg>
-    <div className="ts-l"><span><i style={{ background: DN }} />مقاومة (أعلى 20 جلسة) <bdi dir="ltr">{res != null ? f(res) : 'لسه ما اتحسبش'}</bdi></span><span><i style={{ background: UP }} />دعم (أقل 20 جلسة) <bdi dir="ltr">{sup != null ? f(sup) : 'لسه ما اتحسبش'}</bdi></span></div>
+    <div className="ts-l"><span><i style={{ background: DN }} />مقاومة (أعلى 20 جلسة) <bdi dir="ltr">{res != null ? f(res) : 'مش متاح'}</bdi></span><span><i style={{ background: UP }} />دعم (أقل 20 جلسة) <bdi dir="ltr">{sup != null ? f(sup) : 'مش متاح'}</bdi></span></div>
     <p className="chp-x">{xTechS.lv}</p>
     {s.bars.length < 200 && <p className="ts-f"><b>تنبيه:</b> التاريخ <bdi dir="ltr">{s.bars.length}</bdi> جلسة بس (أقل من 200)، فمتوسط 200 جلسة لسه ما اتحسبش لأن التاريخ أقل من 200 جلسة. باقي الأرقام أقل موثوقية.</p>}
     <p className="ts-f">لحد إقفال {dmy(s.date) || s.date}{s.tv ? ' (TradingView)' : ''} · آخر 60 جلسة · مستويات للمراقبة بس، وصف للي حصل، مش توصية.</p>

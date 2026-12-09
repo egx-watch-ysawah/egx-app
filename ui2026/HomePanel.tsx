@@ -30,7 +30,7 @@ export function HomePanel() {
   const MK = marketCountAr(lpf, U && U.ok ? U.total : undefined); // the whole market: the total and how many carry a price, so the 99-of-99 above is not read as the market
   const [lc, setLc] = useState<any>(null);
   useEffect(() => { let on = true; getLc().then(l => on && setLc(l)); return () => { on = false; }; }, []);
-  const flag = (code: string, rowDate?: any) => { const sd = lc && lc.session_date ? String(lc.session_date).slice(0, 10) : ''; const rd = rowDate ? String(rowDate).slice(0, 10) : ''; if (!sd || !rd || sd !== rd) return null; const st = lc && lc.stocks && lc.stocks[code] && lc.stocks[code].status; return st && st !== 'confirmed' ? (FLAG[st] || 'غير مؤكد') : null; };
+  const flag = (code: string, rowDate?: any) => { const sd = lc && lc.session_date ? String(lc.session_date).slice(0, 10) : ''; const rd = rowDate ? String(rowDate).slice(0, 10) : ''; if (!sd || !rd || sd !== rd) return null; const st = lc && lc.stocks && lc.stocks[code] && lc.stocks[code].status; return st && st !== 'confirmed' ? (FLAG[st] || null) : null; }; // a status outside the known map prints nothing: 'غير مؤكد' is itself a claim
   const [ix, setIx] = useState<any>(null);
   const [statDone, setStatDone] = useState(false); // the tiles wait for the published file (up to 5 s) so the first read shows the same value as every later read
   useEffect(() => { const t = setTimeout(() => setStatDone(true), 5000); return () => clearTimeout(t); }, []);

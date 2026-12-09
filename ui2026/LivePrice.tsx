@@ -87,7 +87,7 @@ function OfficialBlock({ k, base, prev, bsrc }: { bsrc?: string; k: string; base
       <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
       {ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
-    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>إقفال {d(base.date)} · من {srcAr(bsrc) || 'المصدر اليومي'}{ch !== null && prev ? <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{d(prev.date)}</span></> : null}. {newer ? 'مفيش إقفال ' + d(newer) + ' من TradingView للسهم ده.' : inSessionNow() ? 'مفيش سعر لحظي للسهم ده دلوقتي.' : ''}</p>
+    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>إقفال {d(base.date)} {srcAr(bsrc) ? ' · من ' + srcAr(bsrc) : ''}{ch !== null && prev ? <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{d(prev.date)}</span></> : null}. {newer ? 'مفيش إقفال ' + d(newer) + ' من TradingView للسهم ده.' : inSessionNow() ? 'مفيش سعر لحظي للسهم ده دلوقتي.' : ''}</p>
   </section>;
 }
 function TvPriceBlock({ tv, base }: { tv: TvRow; base?: { date: string; close: number } }) {
