@@ -146,6 +146,6 @@ jobs:
         if: failure() && steps.fetch.outcome != 'failure' && (github.event_name != 'schedule' || github.event.schedule == '0 15,16 * * 0-4')
         run: |
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          BEHIND="$(python3 scripts/price_freshness_report.py . 2>&1 | grep -m1 BEHIND || true)"
+          BEHIND="$(python3 scripts/price_freshness_report.py . 2>&1 | grep -m1 '^  BEHIND ' || true)"
           BODY="Run: $RUN"$'\n'"Commit and push: ${{ steps.commit.outcome }}. Price freshness gate: ${{ steps.freshness.outcome }}."$'\n'"First BEHIND line: ${BEHIND:-none}"$'\n'"If Commit and push says success, the night data is live and only a later check failed. If it says skipped, an earlier step failed and nothing was committed. The failing step is named in the run log."
           gh issue create --title "close-build: a step failed, check which one in the run" --body "$BODY"
