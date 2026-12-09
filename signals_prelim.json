@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T11:00:38+02:00",
+ "generated_at": "2026-12-09T11:10:47+02:00",
  "session_date": "2026-12-09",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,12 +21,17 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 228.0,
-   "live_price": 228.0,
+   "live_price": 224.01,
    "print_time": "2026-12-09T10:35:43+02:00",
-   "seen_at": "2026-12-09T10:59:39+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 31.1
+   "seen_at": "2026-12-09T11:06:48+02:00",
+   "state": "مبدئية",
+   "rsi": 29.0
   }
  ],
- "pending": {}
+ "pending": {
+  "ETRS|breakout60": {
+   "ut": 1796807430,
+   "n": 1
+  }
+ }
 }
