@@ -55,18 +55,23 @@ export function useMacro(): Macro | null | undefined {
   return m;
 }
 
-export function useGoldPx(): { p: number | null; src: string; live: boolean } {
+const READ_MAX_MS = 24 * 3600 * 1000;
+// Why there is no price, when the reason is a read we have but cannot use.
+const reasonNoPx = (g: { oldRead?: string }) => g.oldRead ? 'آخر قراءة كانت ' + g.oldRead + '، أقدم من 24 ساعة' : 'قراءة السعر مش متاحة دلوقتي';
+const whyNoPx = (g: { oldRead?: string }) => g.oldRead ? 'آخر قراءة أقدم من 24 ساعة، فمفيش مقارنة بالأهداف' : 'السعر مش متاح دلوقتي، فمفيش مقارنة بالأهداف';
+export function useGoldPx(): { p: number | null; src: string; live: boolean; oldRead?: string } {
   const l = useLive(); const { snap } = useGoldSnap();
   const [last, setLast] = React.useState<{ p: number; at: string } | null | undefined>(undefined);
   React.useEffect(() => { let on = true; loadLast().then(x => on && setLast(x)); return () => { on = false; }; }, []);
   const lp = livePrice(l, snap);
   if (lp && lp.live && lp.p > 0) return { p: lp.p, src: lp.src, live: true };
   // No live read: show the last successful one with its own stamp, so an old number reads as old. No read at all: no price.
-  if (last) return { p: last.p, src: 'آخر قراءة ' + lastReadAr(last.at), live: false };
+  // A read older than a day is not a price any more, so it is dropped and the page says why instead of showing it.
+  if (last) { const t = Date.parse(last.at); if (isFinite(t) && Date.now() - t <= READ_MAX_MS) return { p: last.p, src: 'آخر قراءة ' + lastReadAr(last.at), live: false }; return { p: null, src: '', live: false, oldRead: lastReadAr(last.at) }; }
   return { p: null, src: '', live: false };
 }
 
-export function ForecastChart({ px }: { px: number | null }) {
+export function ForecastChart({ px, why }: { px: number | null; why?: string }) {
   const has = px != null && isFinite(px); const pv = has ? (px as number) : 0;
   const W = 360, H = 250, L = 38, R = 8, Tp = 12, B = 26;
   const t0 = Date.now(), t1 = T('2028-12-31') + 20 * 864e5;
@@ -87,7 +92,7 @@ export function ForecastChart({ px }: { px: number | null }) {
     {lv(3500, true)}
     {has ? <><line x1={L} x2={W - R} y1={y(pv)} y2={y(pv)} stroke="#edeef0" strokeDasharray="5 4" />
     <text x={W - R} y={y(pv) - 4} textAnchor="end" fontSize="10.5" fill="#edeef0">{n0(pv)}</text>
-    <circle cx={L} cy={y(pv)} r="4.5" fill="#edeef0" /></> : <text x={W / 2} y={H / 2} textAnchor="middle" fontSize="11" fill="#b4bac4">السعر مش متاح دلوقتي، فمفيش مقارنة بالأهداف</text>}
+    <circle cx={L} cy={y(pv)} r="4.5" fill="#edeef0" /></> : <text x={W / 2} y={H / 2} textAnchor="middle" fontSize="11" fill="#b4bac4">{why || 'السعر مش متاح دلوقتي، فمفيش مقارنة بالأهداف'}</text>}
     {TARGETS.map(a => { const cx = pos(a); const mid = a.hi ? (a.v + a.hi) / 2 : a.v; const col = !has ? '#a5aab2' : mid > pv ? '#25b896' : '#de575b'; const cy = y(mid);
       return <g key={a.n}>
         {a.hi ? <line x1={cx} x2={cx} y1={y(a.hi)} y2={y(a.v)} stroke={col} strokeWidth="5" strokeLinecap="round" opacity=".55" /> : null}
@@ -113,7 +118,7 @@ export function VerdictVisual() {
   const wdLine = (d: string) => new Intl.DateTimeFormat('ar-EG', { weekday: 'long', timeZone: 'Africa/Cairo' }).format(new Date(d + 'T12:00:00Z')) + ' ' + arD(d);
   return <section className="gd-card gf" id="gld-verdict"><h3>الذهب بالأرقام</h3>
     <div className="gf-t3 two">
-      <span><i>سعر الأونصة دلوقتي</i><b className="gr" dir="ltr">{g.p == null ? 'مش متاح' : g.p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b><em>{g.p == null ? 'قراءة السعر مش متاحة دلوقتي' : 'دولار · ' + (g.live ? 'gold-api لايف' : g.src)}</em></span>
+      <span><i>سعر الأونصة دلوقتي</i><b className="gr" dir="ltr">{g.p == null ? 'مش متاح' : g.p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b><em>{g.p == null ? reasonNoPx(g) : 'دولار · ' + (g.live ? 'gold-api لايف' : g.src)}</em></span>
       <span><i>الفايدة الأمريكية</i><b className="gr" dir="ltr">{m ? m.fedRate.lower.toFixed(2) + '–' + m.fedRate.upper.toFixed(2) + '%' : 'مش متاحة'}</b><em>{m ? asOfAr(m.fedRate.through, cairoToday) : 'قراءة الفايدة مش متاحة دلوقتي'}</em></span>
     </div>
     <div className="gf-evs">
@@ -129,7 +134,7 @@ export function VerdictVisual() {
       <div className="gf-e3 s"><span className="gf-dd"><b dir="ltr">{dd('2026-12-10')}</b><small>يوم</small></span><div><b>التضخم الأمريكي (CPI)</b><small>الخميس 10 ديسمبر · 15:30 القاهرة</small></div></div>
     </div>
     <h4 className="gf-h">السعر ومستويات وأهداف الجهات</h4>
-    <ForecastChart px={g.p} /><Key px={g.p} />
+    <ForecastChart px={g.p} why={g.p == null ? whyNoPx(g) : undefined} /><Key px={g.p} />
     <p className="gf-ex">الأرقام بتواريخها في تبويب التوقعات. أهداف الجهات مش توقعنا.</p>
   </section>;
 }
@@ -140,7 +145,7 @@ export function ForecastBoard() {
     <GoldRange />
     <section className="gd-card"><h3>أهداف الجهات (مش توقعنا)</h3>
       <p className="gf-ex">آراء جهات منشورة، بتواريخها. آخر مراجعة {STAMP}.</p>
-      <ForecastChart px={g.p} /><Key px={g.p} />
+      <ForecastChart px={g.p} why={g.p == null ? whyNoPx(g) : undefined} /><Key px={g.p} />
       <p className="gf-p">البنوك كتبت أهدافها وهي عارفة إن الفيدرالي هيرفع الفايدة (جولدمان واليو بي إس ذكروا الرفع صراحة)، وقالوا إن الذهب هيفضل تحت ضغط الأول، والصعود مربوط بتوقف الرفع وبدء التخفيض في 2027.</p>
       <p className="gf-p">دي آراء بنوك بتواريخها، مش توقعنا.{targetsAbove(g.p)} والمصادر ما شرحتش إزاي هتوصل لها. القرار قرارك.</p>
       {g.p != null ? <div className="gf-tb">{[...TARGETS].sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : x.n - y.n)).map(a => {
@@ -227,7 +232,7 @@ export function GoldScenario() {
     {stale ? <div className="sc-na"><b>لسه مش موجود</b><span>{s ? 'البيانات قديمة: الذهب لحد ' + arD(s.goldThrough) + '، الدولار لحد ' + arD(s.dollarThrough) : 'الحساب مش جاهز دلوقتي (ملف الأرقام ما اتحملش)'}</span></div> : s && <>
       <p className="gf-e">اللي حصل فعلًا في شهور (20 يوم تداول) الدولار اتحرك فيها، مش توقع. كل خانة شهر، والشريط من أقل 10% لأعلى 10%، والنقطة الوسيط.</p>
       <div className="sc-t2"><span className="sc-i"><i>الدولار آخر 20 يوم تداول</i><b dir="ltr">{(s.dollarMove20d > 0 ? '▲ +' : s.dollarMove20d < 0 ? '▼ ناقص ' : '') + Math.abs(s.dollarMove20d).toFixed(2)}%</b><em>لحد {arD(s.dollarThrough)}</em></span>
-        {g.p != null ? <span className="sc-i"><i>الذهب الآن</i><b dir="ltr">{n0(g.p)}</b><em>{g.live ? 'لايف' : g.src}</em></span> : <span className="sc-i"><i>الذهب الآن</i><b>مش متاح</b><em>قراءة السعر مش متاحة دلوقتي</em></span>}</div>
+        {g.p != null ? <span className="sc-i"><i>الذهب الآن</i><b dir="ltr">{n0(g.p)}</b><em>{g.live ? 'لايف' : g.src}</em></span> : <span className="sc-i"><i>الذهب الآن</i><b>مش متاح</b><em>{reasonNoPx(g)}</em></span>}</div>
       {g.p != null ? <><ScnBlock title="الدولار طلع من 1% لـ 4%" s={s.dollarUp} px={g.p} />
       <ScnBlock title="الدولار نزل أكتر من 1%" s={s.dollarDown} px={g.p} /></> : null}
       <p className="gf-e">ذهب: عقود كوميكس الآجلة (Yahoo) لحد {arD(s.goldThrough)} · دولار: FRED لحد {arD(s.dollarThrough)} · {s.dollarUp.n} و{s.dollarDown.n} فترة من {s.from.slice(0, 4)}. مش نصيحة.</p></>}
