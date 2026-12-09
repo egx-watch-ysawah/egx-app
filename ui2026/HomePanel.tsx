@@ -11,6 +11,7 @@ import { OpportunityCard } from './OpportunityCard';
 import { useUni, UniSub } from './Universe';
 import { useLiveStore, overlayRows, useStoreReady } from '../livestore';
 import { useTvFile, tvCov, tvPhrase, tvAllFinalWord } from '../tvclose';
+import { useLivePrices, marketCountAr } from '../livepx';
 
 const INDICES_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/indices.json';
 const fin = (x: any): x is number => typeof x === 'number' && isFinite(x);
@@ -25,6 +26,8 @@ export const FLAG: Record<string, string> = { 'single-source': 'مصدر واح�
 const fixN = (n: any) => typeof n === 'string' ? n.replace(/للادوية/g, 'للأدوية') : n;
 export function HomePanel() {
   const U = useUni();
+  const lpf = useLivePrices();
+  const MK = marketCountAr(lpf, U && U.ok ? U.total : undefined); // the whole market: the total and how many carry a price, so the 99-of-99 above is not read as the market
   const [lc, setLc] = useState<any>(null);
   useEffect(() => { let on = true; getLc().then(l => on && setLc(l)); return () => { on = false; }; }, []);
   const flag = (code: string, rowDate?: any) => { const sd = lc && lc.session_date ? String(lc.session_date).slice(0, 10) : ''; const rd = rowDate ? String(rowDate).slice(0, 10) : ''; if (!sd || !rd || sd !== rd) return null; const st = lc && lc.stocks && lc.stocks[code] && lc.stocks[code].status; return st && st !== 'confirmed' ? (FLAG[st] || 'غير مؤكد') : null; };
@@ -154,6 +157,7 @@ export function HomePanel() {
     <div className="hp-st big" dir="ltr"><i className="u" style={{ flex: up }} /><i className="f" style={{ flex: fl }} /><i className="d" style={{ flex: dn }} /></div>
     <div className="hp-lg" dir="ltr"><span className="u">▲ {up} طالع</span><span className="f">{fl} ثابت</span><span className="d">▼ {dn} نازل</span></div>
     <p className="chp-x" style={{ textAlign: 'center' }}>{liveMode ? <>{snapMode ? 'الاتساع ده من أسعار ' + tvP('لقطة ' + dmH(ixL.asof)) + ' مقارنة بإقفال ' + baseD + '، لـ' : 'الاتساع ده من أسعار النهارده المتأخرة 15 دقيقة، لـ'} <bdi dir="ltr">{tot}</bdi> من <bdi dir="ltr">{memAll}</bdi> سهم. الباقي مش محسوب هنا لأن مفيش له سعر متأكد منه دلوقتي. {tvAllH ? null : <>آخر لقطة <bdi dir="ltr">{(() => { try { return new Date(ixL.asof).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } })()}</bdi>.{marketOpenNow() ? null : snapMode ? ' السوق قفل، ودي آخر لقطة.' : ' السوق قفل، ودي آخر لقطة قبل الإقفال.'}</>}</> : date ? <>الاتساع ده من إغلاق <bdi dir="ltr">{dmy(date) || date}</bdi>، مش من تداول النهارده. </> : null}{liveMode ? null : <>من <bdi dir="ltr">{tot}</bdi> سهم (اللي عندنا في القائمتين).</>}{!liveMode && miss > 0 ? (miss === 1 ? ' عضو واحد في EGX 70 لسه مش في قايمتنا.' : <> <bdi dir="ltr">{miss}</bdi> أعضاء لسه مش في قايمتنا.</>) : null}</p>
+    {MK ? <p className="eg-note" style={{ margin: '4px 0', textAlign: 'center' }}>{MK}</p> : null}
     <p className="chp-x">{xHome.breadth}</p>
     {e30.length ? <Br t={'EGX 30 · ' + e30.length + ' من ' + n30} a={brd(e30)} /> : null}{e70.length ? <Br t={'EGX 70 · ' + e70.length + ' من ' + n70} a={brd(e70)} /> : null}
     <div className="hp-lg" dir="ltr" style={{ justifyContent: 'center', gap: 14, marginTop: 4, fontWeight: 400, color: '#b4bac4' }}><span><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: '#25b896', marginInlineEnd: 5 }} />طالع</span><span><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: '#4b5563', marginInlineEnd: 5 }} />ثابت</span><span><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 3, background: '#de575b', marginInlineEnd: 5 }} />نازل</span></div>
