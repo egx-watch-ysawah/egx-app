@@ -6,7 +6,8 @@ export function useLcStatus(code?: string): { text: string; date: string } | nul
   const [lc, setLc] = useState<any>(null);
   useEffect(() => { let on = true; getLc().then(l => on && setLc(l)); return () => { on = false; }; }, []);
   const st = code && lc && lc.stocks && lc.stocks[code.toUpperCase()] && lc.stocks[code.toUpperCase()].status;
-  return st && st !== 'confirmed' ? { text: FLAG[st] || 'غير مؤكد', date: String(lc.session_date || '') } : null;
+  const txt = st && st !== 'confirmed' ? FLAG[st] : ''; // unknown status: no tag rather than 'غير مؤكد'
+  return txt ? { text: txt, date: String(lc.session_date || '') } : null;
 }
 // small = inline tag for list rows. Default = one line for the stock page header.
 export function LcFlag({ code, small, closeDate }: { code?: string; small?: boolean; closeDate?: string }) {

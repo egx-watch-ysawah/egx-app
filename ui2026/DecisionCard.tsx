@@ -95,9 +95,10 @@ const NOR = (st: string, ms: string) => (st === 'non_egp' ? 'النطاق بال
 
 // numbers with a percent sign stay left-to-right inside Arabic text
 const T = (t: any) => String(t == null ? '' : t).split(/(\d[\d.,]*%)/).map((x, i) => (i % 2 ? <bdi key={i} dir="ltr">{x}</bdi> : x));
+const U = (w: string) => (w ? ' ' + w : ''); // a currency word only when a data source states it, so no stray space when there is none
 // the six individually studied stocks (file carries its own Arabic lines); the card only lays them out
 function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, src }: { d: any; price: number | null; pdt: string; prev?: number; style: any; head: any; foot: any; stl?: string; stlTr?: boolean; nt?: boolean; src?: string }) {
-  const cw = useCur(String(d.code || '')).word || 'جنيه';
+  const cw = useCur(String(d.code || '')).word; // no currency word when the status file has none for this code; never a default of جنيه
   const [slimR, setSlimR] = useState<any>(null); useEffect(() => { let on = true; Promise.resolve(loadSlim()).then((x: any) => on && setSlimR(x)).catch(() => {}); return () => { on = false; }; }, []);
   const prov = provisionalView(slimOf(slimR, String(d.code || ''))); // data flags price_provisional / direction_withheld, null on old data
   const lq = useLiveQ(isLiveCode(String(d.code || '')) ? String(d.code) : ''); const liveOn = !!lq && !lq.stale && !lq.over; // live block above: this card speaks of the close, so 'السعر' never carries two numbers
@@ -152,7 +153,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   const pm = stl ? null : price != null && show ? (cardSays ? Math.min(rg.high, Math.max(rg.low, price)) : price) : price;
   const lo = show ? Math.min(rg.low, pm != null ? pm : rg.low) * 0.94 : 0, hi = show ? Math.max(rg.high, pm != null ? pm : rg.high) * 1.04 : 1;
   const X = (v: number) => (hi > lo ? ((v - lo) / (hi - lo)) * 100 : 50);
-  const tag = String(d.confidence_ar || '').split(':')[0] || 'ثقة منخفضة';
+  const tag = String(d.confidence_ar || '').split(':')[0].trim(); // no chip when the card carries no confidence: 'ثقة منخفضة' would be a claim the data never made
   const elsewhere = !rg && typeof d.range_elsewhere_ar === 'string' ? d.range_elsewhere_ar.trim() : ''; // data flag: the range is on another tab (bank pages), so this card says where instead of 'no range'
   const head1 = holdWhy ? holdWhy : holdFl ? 'إقفال سهم ' + String(d.name_ar || d.code || '') + ' محتاج تأكيد قبل ما نعرض نطاقه، فالنطاق مش معروض دلوقتي.' : holdNo ? 'السعر بعيد عن النطاق المحسوب بأكتر من 100%، فالنطاق مش بنعرضه لسهم ' + String(d.name_ar || d.code || '') + '، ومفيش مقارنة بالشركات المشابهة نقدر نعرضها.' : exHide ? 'النطاق القديم اتشال من تاريخ استحقاق ' + (rights && pb === rights ? 'زيادة رأس المال' : corp && pb === corp ? 'تغيير عدد الأسهم' : 'الأسهم المجانية') + '، بنحدّث الأرقام.' : dropPct != null ? 'السعر نزل حوالي ' + dropPct + '% في جلسة واحدة، فبنخفي النطاق القديم لحد ما نحدّث الأرقام.'
     : stl ? (stlTr ? 'آخر تداول كان يوم ' + dateAr(stl) : 'آخر إقفال عندنا كان ' + dateAr(stl).split(' ').slice(1).join(' ')) + ' فمش بنقارن.'
@@ -174,10 +175,10 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   const rs = d.second_line && d.second_line.range ? d.second_line : null;
   const pending = pb ? <div className="dc-v" data-tag={rights && pb === rights ? 'pending_rights_issue' : corp && pb === corp ? 'pending_corporate_action' : 'pending_bonus_shares'}>{T(pb.pre_bonus_line_ar)}{rights && pb === rights || corp && pb === corp ? null : <span>أسهم مجانية معلنة وتاريخها لسه ماتأكدش.</span>}</div> : null;
   return <section className="dc" aria-label="ملخص القرار">{style}{head}
-    <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg && !holdNo ? 'نطاق تقريبي' : elsewhere ? 'النطاق في الخلاصة' : 'مفيش نطاق'}</span>{elsewhere ? null : <span className="dc-pbt w">{tag}</span>}</div>
+    <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg && !holdNo ? 'نطاق تقريبي' : elsewhere ? 'النطاق في الخلاصة' : 'مفيش نطاق'}</span>{elsewhere || !tag ? null : <span className="dc-pbt w">{tag}</span>}</div>
     {holdNo || methodWithdrawn ? null : <p className="dc-ft" style={{ marginTop: 8 }}>{T(d.method_ar)}</p>}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.low_label ? <p className="dc-ft">الحد الأدنى: {T(mlab.low_label)}</p> : null}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.high_label ? <p className="dc-ft">الحد الأعلى: {T(mlab.high_label)}</p> : null}
     {price != null && pdt ? <div className="dc-px"><N v={price} /><small>{cw}{nt ? '، آخر إقفال عندنا ' + dateAr(pdt).split(' ').slice(1).join(' ') + (src ? ' حسب ' + src : '') + '، وتاريخ آخر تداول مش معروف' : '، ' + (prov && !holdFl ? prov.label : priceWord(pdt) + dateAr(pdt))}{holdFl ? ' (قيد التأكيد)' : ''}</small>{d && typeof (d as any).feed_status_ar === 'string' && String((d as any).feed_status_ar).trim() ? <p className="dc-ft" style={{ color: '#f0b429' }}>{String((d as any).feed_status_ar)}</p> : null}</div> : null}
-    {show ? <div className="dc-rg">نطاق تقريبي: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b> {cw}.</div> : null}
+    {show ? <div className="dc-rg">نطاق تقريبي: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b>{U(cw)}.</div> : null}
     {show ? <div className="dc-ft">مقارنة بأقران، مش قيمة عادلة للسهم.</div> : null}
     {show && rg.low !== rg.high ? <><div className="dc-bar" role="img" aria-label="السعر مقابل النطاق">
       <div className="dc-ov" style={{ left: X(rg.low) + '%', width: Math.max(1, X(rg.high) - X(rg.low)) + '%' }} />
@@ -229,7 +230,7 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
   }
   const method = d && d.method ? String(d.method) : 'pb_peers';
   const hist = method === 'price_history_52w', usd = !!d && (d.currency === 'USD' || method === 'usd_pb_peers');
-  const unit = usd ? 'دولار' : 'جنيه';
+  const unit = usd ? 'دولار' : d && d.currency === 'EGP' ? 'جنيه' : ''; // only what the card's own data says
   // USD stocks: no currency conversion, compare in USD only, with the file's own price
   // pages that pass no live close (status pages): use the file price with the file's own date
   const fpx = !stx && !usd && !(typeof close === 'number' && close > 0) && d && typeof d.price === 'number' && d.price > 0 ? d.price : null;
@@ -241,7 +242,7 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
   const placeholder = (!stx || stx.status === 'no_trades_in_data') && !!d && d.method === 'none' && (Array.isArray(d.review_flags) ? d.review_flags : []).some((f: any) => /52-week low = high = last price/.test(String(f)));
   const newl = !!d && !!d.single_source && d.single_source.is_single_source === true;
   const sinceFirst = !!d && d.range_label === 'since_first_trade';
-  const px = !placeholder && price != null && pdt ? <div className="dc-px"><N v={price} /><small>{unit}، {usd ? 'سعر ' : priceWord(pdt)}{dateAr(pdt)}</small>{newl || (sp && stx && stx.status === 'new_listing') ? <p className="dc-ft">السعر من مصدر واحد.</p> : null}{d && typeof (d as any).feed_status_ar === 'string' && String((d as any).feed_status_ar).trim() ? <p className="dc-ft" style={{ color: '#f0b429' }}>{String((d as any).feed_status_ar)}</p> : null}</div> : null;
+  const px = !placeholder && price != null && pdt ? <div className="dc-px"><N v={price} /><small>{U(unit)}، {usd ? 'سعر ' : priceWord(pdt)}{dateAr(pdt)}</small>{newl || (sp && stx && stx.status === 'new_listing') ? <p className="dc-ft">السعر من مصدر واحد.</p> : null}{d && typeof (d as any).feed_status_ar === 'string' && String((d as any).feed_status_ar).trim() ? <p className="dc-ft" style={{ color: '#f0b429' }}>{String((d as any).feed_status_ar)}</p> : null}</div> : null;
   const rg = d && d.range && typeof d.range.low === 'number' && typeof d.range.high === 'number' ? d.range : null;
   const neg = !!d && !!rg && !hist && (rg.low <= 0 || (typeof d.own_bvps === 'number' && d.own_bvps <= 0));
   if (!d || !rg || neg) {
@@ -250,7 +251,7 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
     return <section className="dc" aria-label="ملخص القرار">{style}{head}{d && String((d as any).status || '') === 'no_range' ? <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">مفيش نطاق</span></div> : null}{px}{placeholder ? <div className="dc-ft">مفيش تداول في بياناتنا.</div> : null}<div className="dc-v">{line}</div>{d && d.profile && d.profile.last_updated ? <p className="dc-ft">ملف الشركة على موقع arabfinance.com آخر تحديث له: <bdi dir="ltr">{String(d.profile.last_updated)}</bdi>.</p> : null}{foot}</section>;
   }
   const mm = d.multiples || {};
-  const tag = String(d.confidence_ar || '').split(':')[0] || 'ثقة منخفضة';
+  const tag = String(d.confidence_ar || '').split(':')[0].trim(); // no chip when the card carries no confidence: 'ثقة منخفضة' would be a claim the data never made
   const lvl = String(d.confidence_level || ''), noConf = lvl === 'none';
   const weak = d.tier === 3 || /ضعيفة/.test(tag) || lvl === 'very_weak' || noConf;
   const same = price != null && !!pdt && (!!sp || usd || (d.price_date || d.as_of) === eff || (hist && String(d.as_of) === eff));
@@ -282,14 +283,14 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
   const pdate = d.peer_data_date_ar ? String(d.peer_data_date_ar)
     : hist ? (W52 === 'من أول تداول' ? 'مدى السعر من أول تداول من بيانات السوق' : 'مدى الـ52 أسبوع من بيانات السوق') + (rs ? ' (سحبة ' + rs[1] + ' نوفمبر ' + rs[2] + ')' : '') + (price != null && pdt && !placeholder ? '، وسعر الإقفال ' + dateAr(pdt).split(' ').slice(1).join(' ') + '.' : '.')
     : 'بيانات الشركات المقارنة بتاريخ ' + dateAr(String(d.as_of || '')).split(' ').slice(1).join(' ') + '.';
-  const mline = d.method_ar ? String(d.method_ar) : 'نطاق من مقارنة السعر بالقيمة الدفترية (P/B) للشركات المشابهة';
+  const mline = d.method_ar ? String(d.method_ar).trim() : ''; // no method line when the card does not carry one: the P/B sentence is not this card's method
   return <section className="dc" aria-label="ملخص القرار">{style}
     {head}
-    <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{hist ? 'مدى سعر تاريخي' : usd ? 'P/B بالدولار' : 'مقارنة P/B بس، مش زي بطاقة الطريقتين'}</span><span className={'dc-pbt' + (weak ? ' w' : '')}>{tag}</span></div>
-    <p className="dc-ft" style={{ marginTop: 8 }}>الطريقة: {mline}</p>
+    <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{hist ? 'مدى سعر تاريخي' : usd ? 'P/B بالدولار' : 'مقارنة P/B بس، مش زي بطاقة الطريقتين'}</span>{tag ? <span className={'dc-pbt' + (weak ? ' w' : '')}>{tag}</span> : null}</div>
+    {mline ? <p className="dc-ft" style={{ marginTop: 8 }}>الطريقة: {mline}</p> : null}
     {px}
-    {hist ? (flat ? <div className="dc-rg">أدنى وأعلى سعر {W52} متساويين: <b><N v={rg.low} /></b> {unit}، يعني مفيش مدى.</div> : <div className="dc-rg">أدنى وأعلى سعر {W52}: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b> {unit}.</div>)
-      : noRg ? null : <div className="dc-rg">نطاق تقديري {usd ? 'بالدولار ' : ''}من مقارنة السعر بالقيمة الدفترية (P/B) بس: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b> {unit}.</div>}
+    {hist ? (flat ? <div className="dc-rg">أدنى وأعلى سعر {W52} متساويين: <b><N v={rg.low} /></b>{U(unit)}، يعني مفيش مدى.</div> : <div className="dc-rg">أدنى وأعلى سعر {W52}: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b>{U(unit)}.</div>)
+      : noRg ? null : <div className="dc-rg">نطاق تقديري {usd ? 'بالدولار ' : ''}من مقارنة السعر بالقيمة الدفترية (P/B) بس: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b>{U(unit)}.</div>}
     {!hist && !flat && !noRg ? <div className="dc-ft">مقارنة بأقران، مش قيمة عادلة للسهم.</div> : null}
     {!flat && !noRg && <><div className="dc-bar" role="img" aria-label="السعر مقابل النطاق">
       <div className="dc-ov" style={{ left: X(rg.low) + '%', width: Math.max(1, X(rg.high) - X(rg.low)) + '%' }} />
