@@ -19,6 +19,7 @@ export const fetchLevelQ = (key: 'EGX30' | 'EGX70EWI'): Promise<any> => fetchLev
   const tick = Number(k.scanner_update_time); const ut = Number(k.ut);
   const ms = Number.isFinite(tick) && tick > 1e9 ? tick * 1000 : (Number.isFinite(ut) && ut > 1e9 ? (ut > 1e12 ? ut : ut * 1000) : Date.parse(String(j.fetched_at_utc || '')));
   if (!Number.isFinite(ms) || (Date.now() - ms) / 60000 > EGX30_STALE_MIN) return Promise.reject();
-  return { quote: { value: k.level, changePercent: k.chg, timestamp: new Date(ms).toISOString() }, delaySeconds: 900 };
+  // file_at: the level file's own read stamp, so a card showing the scanner's tick can also print when we last read the file.
+  return { quote: { value: k.level, changePercent: k.chg, timestamp: new Date(ms).toISOString() }, delaySeconds: 900, file_at: typeof j.fetched_at_utc === 'string' ? j.fetched_at_utc : '' };
 });
 export const fetchEgx30Q = (): Promise<any> => fetchLevelQ('EGX30');
