@@ -111,6 +111,11 @@ jobs:
           done
           python3 test_close_build.py || fail=1
           [ "$fail" = 0 ]
+      - name: 6b. Price gates, no card and no page may print a figure that disagrees with its own price
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          python3 scripts/price_check.py .
+          python3 scripts/pages_price_check.py .
       - name: 7. Comeback check for the 45 removed codes (report only, writes comeback_report.json, never touches the universe or any stock file, a failure only warns)
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
