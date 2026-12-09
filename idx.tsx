@@ -14,7 +14,7 @@ import { fetchEgx30Q, fetchLevelQ } from './egx30';
 import { inSessionNow, marketOpenNow, SESSION_CLOSE, baseCloseDate, prevTradingDay } from './feed';
 import { useLiveStore, overlayRows as overlay } from './livestore';
 import { RefreshBar } from './refresh';
-import { useLivePrices, wildRow, rankMarket, scopeAr, staleMembers, ageMin, priceFileCountAr } from './livepx';
+import { useLivePrices, wildRow, rankMarket, scopeAr, staleMembers, ageMin, priceFileCountAr, noPriceWhyAr } from './livepx';
 import { getLc } from './ui2026/HomePanel';
 import { Link, useParams } from './shim';
 import { StockChart } from './Chart';
@@ -355,7 +355,8 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
       const hit = mem.find(c => normQ(c).includes(nq)) || mem.find(c => normQ((UN && UN.names && UN.names[c]) || '').includes(nq));
       if (!hit) return <p className="eg-note">مفيش سهم بالاسم ده في EGX 30 أو EGX 70.</p>;
       const u = UN && UN.rows ? UN.rows.find((r: any) => String(r.code).toUpperCase() === hit) : null;
-      return <p className="eg-note">{hit} في الكون بس مالوش صف في القايمة دي: {unCat(u)}{u && unWhy(u) ? '، ' + unWhy(u) : ''}. <Link to={'/s/' + hit}>صفحة السهم</Link></p>;
+      const why = noPriceWhyAr(lpf, hit);
+      return <p className="eg-note">{hit} في الكون بس مالوش صف في القايمة دي: {why ? 'مفيش سعر، ' + why : unCat(u) + (u && unWhy(u) ? '، ' + unWhy(u) : '')}. <Link to={'/s/' + hit}>صفحة السهم</Link></p>;
     })() : null}
     {allRows.map((r: any) => {
       const to = r.full ? '/' + r.code.toLowerCase() : '/s/' + r.code;
