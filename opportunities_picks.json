@@ -1,15 +1,15 @@
 {
- "session_date": "2026-12-08",
- "as_of": "2026-12-08T15:45:34+02:00",
+ "session_date": "2026-12-09",
+ "as_of": "2026-12-09T16:15:04+02:00",
  "picks": [
   {
-   "code": "SUGR",
+   "code": "ETRS",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "stop": 51.989
+   "stop": 10.754
   },
   {
    "code": "SAUD",
@@ -18,25 +18,25 @@
     5,
     8
    ],
-   "stop": 22.285
+   "stop": 22.311
   },
   {
-   "code": "TANM",
+   "code": "CSAG",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "stop": 5.515
+   "stop": 34.501
   },
   {
-   "code": "SNFC",
-   "grade": "medium",
+   "code": "EBSC",
+   "grade": "weak",
    "size_pct": [
-    5,
-    8
+    2,
+    3
    ],
-   "stop": 11.434
+   "stop": 1.606
   }
  ],
  "notes": []
