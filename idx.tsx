@@ -375,11 +375,28 @@ export function IdxStock() {
   const kc = routeCode(kc0); // #/s/comi opens the same page as #/s/COMI
   const okp = usePageGate(kc);
   const UL = useUni();
+  const stt = useStatus(kc); // a registered stock that has not traded yet still gets a page instead of 'الصفحة دي مش موجودة'
   if (isRemoved(kc)) return <div className="eg-pad" style={{ paddingTop: 54 }} data-not-found="1"><h2 className="eg-h">الصفحة دي مش موجودة</h2><p className="eg-note">اللينك ده قديم أو الصفحة اتشالت.</p><Link className="eg-back" to="/home">← الرئيسية</Link></div>;
   // a code with a published page opens even when it is not in the market universe (IRON is under liquidation and has no store row)
-  if (notListed(UL, kc) && !READY().includes(kc)) return <div className="eg-pad" style={{ paddingTop: 54 }} data-not-found="1"><h2 className="eg-h">الصفحة دي مش موجودة</h2><p className="eg-note">اللينك ده قديم أو الصفحة اتشالت.</p><Link className="eg-back" to="/home">← الرئيسية</Link></div>;
+  if (notListed(UL, kc) && !READY().includes(kc)) {
+    // A stock can be registered with EGX and not trading yet (NBCC, temporary listing 26 August 2026). It is not in a list, so it stays out of the counts,
+    // but a link to it must land on a page that says there is nothing to show. No price is invented from the par value it was registered at.
+    if (stt && stt.status === 'not_trading_yet') return <NotTradedYet code={kc} st={stt} />;
+    return <div className="eg-pad" style={{ paddingTop: 54 }} data-not-found="1"><h2 className="eg-h">الصفحة دي مش موجودة</h2><p className="eg-note">اللينك ده قديم أو الصفحة اتشالت.</p><Link className="eg-back" to="/home">← الرئيسية</Link></div>;
+  }
   if (!okp || UL === undefined) return <p className="eg-note">بحمّل...</p>;
   return <IdxStockInner key={kc} />;
+}
+
+// A registered stock that has not traded: the page prints the status line the data file carries and says plainly that there is no price to show.
+function NotTradedYet({ code, st }: { code: string; st: any }) {
+  const nm = String(st && st.name ? st.name : code);
+  return <div className="eg-pad" style={{ paddingTop: 54 }} data-not-traded="1">
+    <Link className="eg-back" to="/others">← باقي الأسهم</Link>
+    <h2 className="eg-h">{nm} <small dir="ltr">{code}</small></h2>
+    {st && st.status_ar ? <p className="eg-note" data-status-line="1">{String(st.status_ar)}</p> : null}
+    <p className="eg-note">مفيش سعر نعرضه: السهم لسه ماتداولش، فمفيش إقفال ولا شارت ولا تحليل فني. السطر اللي فوق هو آخر حاجة عندنا عنه.</p>
+  </div>;
 }
 
 export function PageSwitch({ k, old }: { k: string; old: React.ReactElement }) {
