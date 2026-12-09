@@ -122,6 +122,7 @@ jobs:
         continue-on-error: true
         run: python3 scripts/comeback_check.py "${{ steps.gate.outputs.session }}" --out comeback_report.json
       - name: Commit and push (only when every check passed)
+        id: commit
         if: steps.gate.outputs.run == 'true'
         run: |
           S="${{ steps.gate.outputs.session }}"
@@ -133,6 +134,7 @@ jobs:
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
           echo "push failed 3 times"; exit 1
       - name: 8. Price freshness gate, AFTER the commit and push so the data goes live first; fails the run visibly when a card with store bars is not on the latest store close (cards with no store bars never fail it)
+        id: freshness
         if: steps.gate.outputs.run == 'true'
         run: python3 scripts/price_freshness_report.py .
       - name: Open the blocked issue when the TradingView fetch stopped
@@ -143,4 +145,7 @@ jobs:
       - name: Open an issue when a later step failed (last retry only)
         if: failure() && steps.fetch.outcome != 'failure' && (github.event_name != 'schedule' || github.event.schedule == '0 15,16 * * 0-4')
         run: |
-          gh issue create --title "close-build: a step failed, nothing committed" --body "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          BEHIND="$(python3 scripts/price_freshness_report.py . 2>&1 | grep -m1 BEHIND || true)"
+          BODY="Run: $RUN"$'\n'"Commit and push: ${{ steps.commit.outcome }}. Price freshness gate: ${{ steps.freshness.outcome }}."$'\n'"First BEHIND line: ${BEHIND:-none}"$'\n'"If Commit and push says success, the night data is live and only a later check failed. If it says skipped, an earlier step failed and nothing was committed. The failing step is named in the run log."
+          gh issue create --title "close-build: a step failed, check which one in the run" --body "$BODY"
