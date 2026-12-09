@@ -321,6 +321,9 @@ CUR_CODE = None
 RANGE_PAREN = re.compile(r'\(([\d.,]+)\s*(?:إلى|لـ)\s*([\d.,]+)\)')
 MULT_PICK = re.compile(r'(النطاق المختار\s*(?:من\s*)?)([\d.,]+)\s*(?:إلى|لـ)\s*([\d.,]+)')
 MULT_PE = re.compile(r'(مكرر[^.]{0,30}?من\s+)([\d.,]+)(\s+إلى\s+)([\d.,]+)(\s+مرة)')
+# A guard that reads a module global nobody sets is always true: CUR_CODE was never assigned anywhere, so every code
+# fell out of RANGE_SLOT and the placeholders below were never written - every range on every card stayed literal text
+# wearing a template. build() now sets CUR_CODE per card (9 Dec 2026).
 def range_slots(t, c, code=None):
     """A sentence that prints the card's own range or peer multiples as a literal keeps the old number when the range
     moves (QA 7 Dec 2026: AMER printed 1.15 to 1.62 against a 1.2 to 1.44 range). In a listed code the literal becomes
