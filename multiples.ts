@@ -146,9 +146,20 @@ export const PEER_DATE_NULL_AR = 'تاريخ مضاعفات الأقران مش 
 const SLOT = /\{(\w+):(\d)(c?)(?::([\w.]+))?(?::([\w.]+))?\}/g;
 const IFB = /\{\{if:([^}]*)\}\}([\s\S]*?)\{\{\/if\}\}/g;
 let _tpl: Promise<any> | null = null;
-export function loadTemplates(): Promise<any> {
+let _tplI: Promise<any> | null = null;
+const _tplR: Record<string, Promise<any>> = {};
+const loadTplIndex = () => _tplI || (_tplI = fetch('fairvalue/card_templates/index.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(j => (j && (j.schema === 1 || j.schema === 2) && j.slots ? j : null)));
+const loadTplRow = (code: string) => _tplR[code] || (_tplR[code] = fetch('fairvalue/card_templates/rows/' + encodeURIComponent(code) + '.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
+const loadMonolith = () => {
   if (!_tpl) _tpl = (async () => { try { const r = await fetch('fairvalue/card_templates.json', { cache: 'no-store' }); if (!r.ok) return null; const j = await r.json(); return j && (j.schema === 1 || j.schema === 2) && j.rows ? j : null; } catch { return null; } })();
   return _tpl;
+};
+// The card needs its own sentence, not the whole market's: index.json carries the shared grammar, slots and
+// conditions (about 1 KB) and rows/<CODE>.json carries that code's row. A build without the split, or a code
+// with no row file, falls back to the monolith so nothing degrades.
+export function loadTemplates(code?: string): Promise<any> {
+  if (!code) return loadMonolith();
+  return Promise.all([loadTplIndex(), loadTplRow(code)]).then(([ix, row]) => (ix && row) ? { ...ix, rows: { [code]: row } } : loadMonolith());
 }
 // Schema 2 grammar: {price|pe|pb|above_pct|below_pct|pe_pct|pb_pct:D[c][:BASE]} (pe_pct/pb_pct = close/base x 100, the multiple read as a percentage; BASE is a book value or EPS written in the sentence, used when the live data has no base), {x_vs:D:REF} = close/REF, {pct_vs:D:REF} = |close/REF - 1| x 100, {mcap:D:SHARES_M} = close x shares in millions,
 // {band:D:BASE:LEG} = BASE (a number written in the sentence, or a REF) x the card's multiples[LEG] - a band drawn on an alternative book value.
@@ -294,7 +305,7 @@ export async function applyTemplatePb(code: string, d: any): Promise<any> {
     // v69: templates apply to every code that has a templated row, not only the pilot. A code without one,
     // or a build where the template file is missing, keeps today's card (fillTemplatePb returns status 'none').
     if ((window as any).__egxMultOff) return d;
-    const [tp, inp, si] = await Promise.all([loadTemplates(), loadInputs(), loadStoreIndex()]);
+    const [tp, inp, si] = await Promise.all([loadTemplates(code), loadInputs(), loadStoreIndex()]);
     const r = fillTemplatePb(d, tp && tp.rows && tp.rows[code], si && si.rows && si.rows[code], inp && inp.rows && inp.rows[code], tp && fin(tp.near_pct) ? tp.near_pct : 10, !!(tp && Array.isArray(tp.uncovered_codes) && tp.uncovered_codes.indexOf(code) >= 0), tp && fin(tp.edge_pct) ? tp.edge_pct : EDGE_PCT);
     return r.card;
   } catch { return d; }
