@@ -14,7 +14,7 @@ const NC = ({ t, src }: { t: any; src?: any[] }) => {
   const txt: string = typeof t === 'string' ? t : (t && (t.text || t.text_ar)) || '';
   const own: string | null = t && typeof t === 'object' && typeof t.url === 'string' && /^https:\/\//.test(t.url) ? t.url : null;
   const links = own ? [{ label: 'المصدر', url: own }] : (typeof t === 'string' ? (src || []).filter((s: any) => s && s.url && /^https:\/\//.test(s.url) && outlet(s.label || '') && txt.indexOf(outlet(s.label)) >= 0) : []);
-  return <><p className="eg-note">{txt}</p>{links.length ? <p className="eg-note v7-s">{links.map((l: any, i: number) => <React.Fragment key={i}>{i ? ' · ' : 'المصدر: '}<a href={l.url} target="_blank" rel="noreferrer noopener">{own ? 'الرابط' : outlet(l.label)}</a></React.Fragment>)}</p> : null}</>;
+  return <><p className="eg-note">{txt}</p>{links.length ? <p className="eg-note v7-s">{links.map((l: any, i: number) => <React.Fragment key={i}>{i ? ' · ' : 'المصدر: '}<a className="eg-src" href={l.url} target="_blank" rel="noreferrer noopener">{own ? 'افتح المستند' : outlet(l.label)}</a></React.Fragment>)}</p> : null}</>;
 };
 export function NewsBlock({ code }: { code: string }) {
   const [d, setD] = useState<any>(undefined);
