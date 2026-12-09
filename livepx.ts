@@ -109,6 +109,25 @@ export function priceFileCountAr(f: LiveFile, total?: number): string {
   return 'في ملف الأسعار: ' + live + ' من ' + total + ' سهم عليهم سعر' + (held > 0 ? '، و' + held + ' من غير سعر' + why : '') + '.';
 }
 
+// Why one stock has no price on the page, in that stock's own words. The price writer is the only authority for it: a study
+// file's "price not ready" describes the study, not the row, and printing it as the row's reason is a different statement.
+const HELD_ROW_AR: Record<string, string> = {
+  'chg_over_10.5': 'حركة اليوم أكبر من حد التداول',
+  study_close_too_old: 'آخر إقفال مرجعي عندنا أقدم من 5 جلسات',
+  stale_feed: 'مصدر السعر متأخر',
+  old_close: 'آخر إقفال عندنا قديم',
+  no_volume: 'مفيش تداول عليه النهاردة',
+  no_volume_today: 'مفيش تداول عليه النهاردة',
+  no_study_close: 'مفيش إقفال مرجعي عندنا',
+  far_from_study_close: 'سعره بعيد عن آخر إقفال عندنا',
+  dormant: 'مش بيتداول',
+};
+export function noPriceWhyAr(f: LiveFile, code: string): string {
+  const hb: any = f && (f as any).held_back;
+  const r = hb ? hb[String(code).toUpperCase()] : '';
+  return (r && HELD_ROW_AR[r]) || '';
+}
+
 export const ageMin = (iso: string) => { const t = Date.parse(iso); return isNaN(t) ? Infinity : (Date.now() - t) / 60000; };
 // A usable live row: in session, listed, not held back, numbers valid. lastClose is the shipped close; a prev that is far from it means the feed and our close disagree, so keep the old close.
 export function liveRow(f: LiveFile, k: string, lastClose?: number): { r: LivePx; stale: boolean } | null {
