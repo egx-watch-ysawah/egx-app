@@ -116,6 +116,10 @@ jobs:
         run: |
           python3 scripts/price_check.py .
           python3 scripts/pages_price_check.py .
+      - name: 6c. Price freshness report, cards not on the latest store close (report only, never fails the build)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: python3 scripts/price_freshness_report.py .
       - name: 7. Comeback check for the 45 removed codes (report only, writes comeback_report.json, never touches the universe or any stock file, a failure only warns)
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
