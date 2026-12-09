@@ -1,0 +1,125 @@
+{
+ "landed": "2026-12-10",
+ "empty_by": "2026-12-16",
+ "baseline_entries": 16,
+ "note": "Growth fails the build. Additions need Main's word in advance, not a commit that appears later. When empty_by passes with entries left, the gate turns hard and the orphans get fixed first.",
+ "entries": [
+  {
+   "item": "guide.tsx",
+   "symbols": "FinCards",
+   "reason": "nothing uses it anywhere, not even inside guide.tsx",
+   "removed_by": "delete the export or wire it, by the owner of that screen, before 2026-12-16"
+  },
+  {
+   "item": "livestore.ts",
+   "symbols": "liveOpen",
+   "reason": "nothing uses it anywhere",
+   "removed_by": "delete the export or wire it, by the owner of that screen, before 2026-12-16"
+  },
+  {
+   "item": "tvclose.tsx",
+   "symbols": "useTvDiff",
+   "reason": "nothing uses it anywhere",
+   "removed_by": "delete the export or wire it, by the owner of that screen, before 2026-12-16"
+  },
+  {
+   "item": "ui2026/BottomNav.tsx",
+   "symbols": "BottomNav",
+   "reason": "nothing uses it anywhere",
+   "removed_by": "delete the export or wire it, by the owner of that screen, before 2026-12-16"
+  },
+  {
+   "item": "ui2026/FairSix.tsx",
+   "symbols": "FairCard and FairLink",
+   "reason": "both unused; this file entry covers both symbols",
+   "removed_by": "delete the export or wire it, by the owner of that screen, before 2026-12-16"
+  },
+  {
+   "item": "ui2026/GoldVisual.tsx",
+   "symbols": "GoldHeroCard",
+   "reason": "nothing uses it anywhere",
+   "removed_by": "delete the export or wire it, by the owner of that screen, before 2026-12-16"
+  },
+  {
+   "item": "ui2026/HomeSignals.tsx",
+   "symbols": "HomeTabs",
+   "reason": "nothing uses it anywhere",
+   "removed_by": "delete the export or wire it, by the owner of that screen, before 2026-12-16"
+  },
+  {
+   "item": "ui2026/ResultCard.tsx",
+   "symbols": "ResultCard",
+   "reason": "nothing uses it anywhere",
+   "removed_by": "delete the export or wire it, by the owner of that screen, before 2026-12-16"
+  },
+  {
+   "item": "ui2026/StatLine.tsx",
+   "symbols": "StatLine",
+   "reason": "nothing uses it anywhere",
+   "removed_by": "delete the export or wire it, by the owner of that screen, before 2026-12-16"
+  },
+  {
+   "item": "fairvalue/band_rules.json",
+   "reason": "no code reads it today; sits in live range work",
+   "removed_by": "owner decides read-it-or-remove-it before 2026-12-16; kept and wired if it is the only copy of a computed input; never deleted on the strength of \"nothing reads it\""
+  },
+  {
+   "item": "fairvalue/panel.json",
+   "reason": "no code reads it today; sits in live range work",
+   "removed_by": "owner decides read-it-or-remove-it before 2026-12-16; kept and wired if it is the only copy of a computed input; never deleted on the strength of \"nothing reads it\""
+  },
+  {
+   "item": "fairvalue/peer_multiples.json",
+   "reason": "no code reads it today; sits in peer-multiple work",
+   "removed_by": "owner decides read-it-or-remove-it before 2026-12-16; kept and wired if it is the only copy of a computed input; never deleted on the strength of \"nothing reads it\""
+  },
+  {
+   "item": "fairvalue/range_slots_HRHO.json",
+   "reason": "no code reads it today; sits in live range work",
+   "removed_by": "owner decides read-it-or-remove-it before 2026-12-16; kept and wired if it is the only copy of a computed input; never deleted on the strength of \"nothing reads it\""
+  },
+  {
+   "item": "signals_last10.json",
+   "reason": "no code reads it today",
+   "removed_by": "owner decides read-it-or-remove-it before 2026-12-16; kept and wired if it is the only copy of a computed input; never deleted on the strength of \"nothing reads it\""
+  },
+  {
+   "item": "tv_dec1_fetch.json",
+   "reason": "no code reads it today",
+   "removed_by": "owner decides read-it-or-remove-it before 2026-12-16; kept and wired if it is the only copy of a computed input; never deleted on the strength of \"nothing reads it\""
+  },
+  {
+   "items": [
+    "scripts/afmc_withheld.py",
+    "scripts/check_card_dates.py",
+    "scripts/check_template_literals.py",
+    "scripts/csag_pending_dividend.py",
+    "scripts/dgtz_release_rebase.py",
+    "scripts/fix_bank_basis.py",
+    "scripts/fix_followup5.py",
+    "scripts/fix_gdwa_provenance.py",
+    "scripts/fix_inputs11.py",
+    "scripts/fix_leftovers10b.py",
+    "scripts/fix_mlic_live.py",
+    "scripts/fix_name_easb.py",
+    "scripts/fix_name_map4.py",
+    "scripts/fix_nhps_leftover.py",
+    "scripts/fix_odin_scem.py",
+    "scripts/fix_peer_basis.py",
+    "scripts/fix_peer_basis2.py",
+    "scripts/fix_provenance9.py",
+    "scripts/fix_set_date11.py",
+    "scripts/fix_uefm_eps.py",
+    "scripts/flow_shared.py",
+    "scripts/marker_sweep.py",
+    "scripts/price_stamp_sync.py",
+    "scripts/store_extend_tv.py",
+    "scripts/template_date_slot.py",
+    "scripts/template_stale_clause.py",
+    "scripts/tv_gap6.py"
+   ],
+   "reason": "scripts no workflow runs: pre-check one-off migrations, not wired by design. headline_regions.py is the exception: WIRED, NOT MARKED, because it is the defect this check exists to catch.",
+   "removed_by": "each file gets a \"# one-off: <what it did>\" header the next time it is touched; headline_regions.py leaves this list when it is wired into close-build.yml; the list shrinks, never grows"
+  }
+ ]
+}
