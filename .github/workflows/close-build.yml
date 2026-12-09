@@ -107,7 +107,7 @@ jobs:
           python3 scripts/close_build_check.py "$S"
           node -e "require('fs').writeFileSync('data.ts','export const DATA: any = '+require('fs').readFileSync('data.json','utf8')+';\n')"
           fail=0
-          for t in test_v51_multiples test_v55_templates test_v78_rangewords test_v79_provwire test_v81_heldlabel test_v83_dates test_v84_closedmatch test_v85_datedslot test_v86_finalclose test_v92_sigdates; do
+          for t in test_v51_multiples test_v55_templates test_v78_rangewords test_v79_provwire test_v81_heldlabel test_v83_dates test_v84_closedmatch test_v85_datedslot test_v86_finalclose test_v92_sigdates test_v99_setupcode; do
             npx tsx $t.mts > /tmp/$t.out 2>&1 || { echo "FAILED: $t"; grep '^FAIL' /tmp/$t.out | head -5; fail=1; }
           done
           python3 test_close_build.py || fail=1
