@@ -87,11 +87,12 @@ jobs:
           rm -rf /tmp/pb_main && cp -r studies_rest/studies_rest/pb /tmp/pb_main
           python3 scripts/ranges_reprice.py --root .
           python3 scripts/pb_reprice.py "$PWD"
-          python3 scripts/nr_price_fix.py "$PWD" "$S"
           python3 scripts/pb_restore_lines.py /tmp/pb_main studies_rest/studies_rest/pb
           python3 scripts/sensitivity_price_sync.py "$PWD"   # "والسعر عليها X مرة" in pb sensitivity.label_ar follows the repriced price (pilot_peer_reprice runs before the price moves)
           python3 scripts/headline_price_sync.py "$PWD"   # headline "السعر X" = pb price (2 decimals from stored, real tick decimals below 1); cards whose template is not rendered by pb_reprice kept the old close price
           python3 scripts/unconfirmed_flags.py "$PWD" "$S"
+          python3 scripts/price_only_sync.py "$PWD"   # a card price follows the store close whatever the range does (withheld, no base, hand reason, no range); ranges_reprice and pb_reprice both skip those rows
+          python3 scripts/pages_price_sync.py "$PWD"   # study pages follow the card prices the same build wrote, so a page can never sit on an older close than its card
           python3 scripts/slim_regen.py "$PWD"
           python3 scripts/csag_close_step.py "$PWD" "$S"   # CSAG is a hold-type row: moves its price, headline and slim row to the session close (warns and leaves it when the price leaves the lowest 15 percent of the band)
           python3 scripts/market_multiple_card.py --root . --out /tmp/mmc_full.json
