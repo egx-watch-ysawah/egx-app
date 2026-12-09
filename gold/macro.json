@@ -1,10 +1,10 @@
 {
  "kind": "gold-macro",
- "builtAt": "2026-12-09 16:32",
- "builtAtTs": 1796826769959,
+ "builtAt": "2026-12-09 22:03",
+ "builtAtTs": 1796846636056,
  "fedRate": {
-  "lower": 3.75,
-  "upper": 4.0,
+  "lower": 4.0,
+  "upper": 4.25,
   "through": "2026-12-09"
  },
  "realYield": {
@@ -40,5 +40,13 @@
   "dollarIndex": "https://fred.stlouisfed.org/series/DTWEXBGS",
   "fedWatch": "CME 30-day fed funds futures, meeting-month contract (Yahoo) + FRED DFF",
   "levels": "COMEX GC=F daily (Yahoo Finance)"
+ },
+ "lastDecision": {
+  "date": "2026-12-09",
+  "changeBp": 25,
+  "lower": 4.0,
+  "upper": 4.25,
+  "vote": "12-0",
+  "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
  }
 }
