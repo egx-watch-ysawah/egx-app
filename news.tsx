@@ -41,7 +41,17 @@ export function NewsBlock({ code }: { code: string }) {
   const pmItems: any[] = pm && Array.isArray(pm.news_checks_ar) ? pm.news_checks_ar : [];
   const newestAr: string = pmItems.length && pmItems[0] && typeof pmItems[0].date_ar === 'string' ? pmItems[0].date_ar : '';
   const discLine = pm && Array.isArray(pm.news_checks_ar) ? boxLine(pmItems.length, newestAr, discAr, 'مفيش إفصاحات حديثة') : 'آخر الأخبار';
-  const newsLine = d && Array.isArray(d.items) ? boxLine(items.length, items.length ? arDay(items[0].published_at) : '', itemAr, 'مفيش بنود حديثة') : 'آخر الأخبار';
+  // The press feed has three states, and the middle one is the trap: a file that has not been rewritten in
+  // longer than the window it describes says nothing about the world, so "no items in 48 hours" there would
+  // read as coverage when there is none. Its own stamp is the only honest thing it can offer, because the
+  // claim is about the box. On the disclosure branch the reverse holds: the stamp is when we fetched and the
+  // item's own date is when the thing happened, so the stamp is never allowed into that line.
+  const stampAt = d && typeof d.as_of === 'string' ? Date.parse(d.as_of) : NaN;
+  const newsLine = !d || !Array.isArray(d.items) ? 'آخر الأخبار'
+    : items.length ? boxLine(items.length, arDay(items[0].published_at), itemAr, '')
+    : !isFinite(stampAt) ? 'آخر الأخبار'
+    : now - stampAt > HOURS * 3600e3 ? 'آخر الأخبار — الصندوق متأخر، آخر تحديث ' + arDay(d.as_of)
+    : 'آخر الأخبار — مفيش بنود حديثة';
   if (NEW(code)) return <details className="eg-ex"><summary>{discLine}</summary><div className="eg-exb"><p className="eg-note">{pm && pm.news_as_of_ar ? <>{pm.news_as_of_ar}. {pm && pm.news_disclosure_ar}</> : d && d.as_of ? <>آخر تحديث لملف الأخبار: <bdi dir="ltr">{when(d.as_of)}</bdi>. مفيش فيه خبر للسهم ده في آخر 48 ساعة قبل التحديث ده (الفحص بالاسم، ممكن يفوت خبر). {pm && pm.news_disclosure_ar}</> : 'ملف الأخبار مش جاهز دلوقتي.'}</p>{pm && pm.news_checks_ar ? pm.news_checks_ar.map((t: any, j: number) => <NC key={'nc' + j} t={t} src={pm.sources_ar} />) : null}</div></details>;
   return <details className="eg-ex"><summary>{newsLine}</summary><div className="eg-exb">
     <p className="eg-use"><b>ده بيفيدك في إيه؟</b> تشوف اللي اتنشر عن الشركة في آخر 48 ساعة ومصدره، من غير تفسير.</p>
