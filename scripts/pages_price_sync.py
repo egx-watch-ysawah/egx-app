@@ -28,7 +28,8 @@ SAL = '\u0627\u0644\u0633\u0639\u0631'                                  # الس
 SAL_SOUQ = '\u0633\u0639\u0631'                                          # سعر
 BOOK = '\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u062f\u0641\u062a\u0631\u064a'  # القيمة الدفترية
 BOOK_SHORT = '\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629'          # الدفترية
-IGHLAAQ = '\u0625\u063a\u0644\u0627\u0642'                               # إغلاق
+IGHLAAQ = '\u0625\u063a\u0644\u0627\u0642'
+IQFAAL = '\u0625\u0642\u0641\u0627\u0644'                                # إقفال, same meaning, other spelling                               # إغلاق
 MONTH_NAMES = {
     1: '\u064a\u0646\u0627\u064a\u0631', 2: '\u0641\u0628\u0631\u0627\u064a\u0631', 3: '\u0645\u0627\u0631\u0633',
     4: '\u0623\u0628\u0631\u064a\u0644', 5: '\u0645\u0627\u064a\u0648', 6: '\u064a\u0648\u0646\u064a\u0648',
@@ -82,11 +83,12 @@ def rewrite_text(text, price, pdate):
     """Rewrite every price-derived figure in one string. Returns (new_text, changes, unresolved)."""
     changes, unresolved = [], []
     # the close date the page says its figures belong to, wherever it appears
-    for dm in list(re.finditer(IGHLAAQ + r'\s+(\d{1,2})\s+(\S+)\s+(\d{4})', text)):
-        mon = MONTHS.get(dm.group(2).strip('\u060c).'))
-        if mon and (int(dm.group(3)), mon, int(dm.group(1))) != pdate:
-            changes.append(('close_date', dm.group(0), IGHLAAQ + ' ' + date_ar(pdate)))
-            text = text[:dm.start()] + IGHLAAQ + ' ' + date_ar(pdate) + text[dm.end():]
+    for dm in list(re.finditer(r'(' + IGHLAAQ + '|' + IQFAAL + r')\s+(\d{1,2})\s+(\S+)\s+(\d{4})', text)):
+        mon = MONTHS.get(dm.group(3).strip('\u060c).'))
+        if mon and (int(dm.group(4)), mon, int(dm.group(2))) != pdate:
+            new_date = dm.group(1) + ' ' + date_ar(pdate)
+            changes.append(('close_date', dm.group(0), new_date))
+            text = text[:dm.start()] + new_date + text[dm.end():]
     # the price claims and the close date, sentence by sentence
     out = []
     for sent in re.split(r'(?<=[.!؟])\s+', text):

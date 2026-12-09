@@ -69,17 +69,16 @@ def sentences(text):
 def check_text(text, price, pdate):
     """Every price-derived claim in one string. Returns [(what, printed, expected_or_None, kind)]."""
     out = []
+    for dm in re.finditer(r'(?:\u0625\u063a\u0644\u0627\u0642|\u0625\u0642\u0641\u0627\u0644)\s+(\d{1,2})\s+(\S+)\s+(\d{4})', text):
+        mon = MONTHS.get(dm.group(2).strip('\u060c).'))
+        if mon and pdate and (int(dm.group(3)), mon, int(dm.group(1))) != pdate:
+            out.append(('close_date', dm.group(0), '%04d-%02d-%02d' % pdate, 'date'))
     for s in sentences(text):
         m = re.search(SAL + r'\s+' + NUM, s)
         if not m:
             continue
         lit = m.group(1)
         out.append(('price', lit, fmt(price, lit), 'value'))
-        # the close date the sentence says its figures belong to
-        for dm in re.finditer(r'\u0625\u063a\u0644\u0627\u0642\s+(\d{1,2})\s+(\S+)\s+(\d{4})', s):
-            mon = MONTHS.get(dm.group(2).strip('\u060c).'))
-            if mon and pdate and (int(dm.group(3)), mon, int(dm.group(1))) != pdate:
-                out.append(('close_date', dm.group(0), '%04d-%02d-%02d' % pdate, 'date'))
         # percent of book value, when the sentence prints the base
         for bm in re.finditer(r'\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%\s*\u0645\u0646\s+' + BOOK + r'(?:\s+' + NUM + r')?', s):
             base = num(bm.group(2)) if bm.lastindex and bm.group(2) else None
