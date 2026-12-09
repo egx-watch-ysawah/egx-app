@@ -140,6 +140,10 @@ def conds_true(conds, c):
         elif q.startswith('near:'):
             ref = float(q[5:])
             if abs(p / ref - 1) * 100 > NEAR_PCT: return False
+        elif q.startswith('notnear='):
+            # the complement of near=REF: the inside sentence that carries no "قريب من" qualifier. Same shape as notedge=.
+            ref = {'high': c['high'], 'low': c['low'], 'base': c['base']}[q[8:]]
+            if ref is not None and abs(p / ref - 1) * 100 <= NEAR_PCT: return False
         elif q.startswith('near='):
             name, _, pct = q[5:].partition(',')   # near=REF or near=REF,N (N = percent measured against that edge)
             ref = {'high': c['high'], 'low': c['low'], 'base': c['base']}[name]
