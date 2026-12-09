@@ -131,6 +131,9 @@ function IndexSummary({ which, lvl }: { which: 'egx30' | 'egx70'; lvl?: { ms: nu
   // In session, a card whose stamp is not today is showing a previous close: say so, so nobody reads a dated level as today's (QA 7 Dec 2026).
   const isTodayCairo = (iso: string) => { try { const f = (t: Date) => t.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo' }); return f(new Date(iso)) === f(new Date()); } catch { return true; } };
   const fa: string = (x && x.fetched_at_utc) || j.fetched_at_utc || '';
+  // The level read's own read stamp (egx30_level.json fetched_at_utc), and the block file's read stamp: printed next to the stamp that is only a change or only the source's tick.
+  const lvRd = hasLv && lvl && lvl.q && typeof lvl.q.file_at === 'string' && lvl.q.file_at ? ft(lvl.q.file_at, true) : '';
+  const rAt0 = (() => { const w = j && typeof j.written_at_utc === 'string' ? new Date(j.written_at_utc) : null; if (!w || isNaN(+w)) return ''; try { return w.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }) + ' ' + w.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } })();
   let at = '';
   try { const dt = new Date(fa); if (isNaN(+dt)) throw new Error('bad stamp'); const o: any = { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }; const t = dt.toLocaleTimeString('en-GB', o); const d = dt.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); at = t + ' ' + d; } catch { /* ignore */ }
   return <section className="hb ixs" aria-label={'مؤشر ' + x.name}>
@@ -139,8 +142,8 @@ function IndexSummary({ which, lvl }: { which: 'egx30' | 'egx70'; lvl?: { ms: nu
       <b className="hb-total" dir="ltr">{x.close.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</b>
       <div className={'hb-day ' + cls} dir="ltr">{Number.isFinite(x.chg_abs) ? <span>{sg(x.chg_abs, 1)}</span> : null}<span>{up ? '▲' : '▼'} {sg(x.chg, 2)}%</span></div>
       <p className="ixs-s">{closed && lastSess ? (up ? 'المؤشر طالع ' : 'المؤشر نازل ') + (beforeClose0 ? 'في آخر قيمة وصلتنا ' : 'في آخر جلسة ') + '(' + lastSess + ')' : up ? 'المؤشر طالع النهارده' : 'المؤشر نازل النهارده'}</p>
-      {closed && lastSess ? <p className="ixs-t">{beforeClose0 ? 'آخر قيمة قبل الإقفال، مش إقفال الجلسة' : 'إقفال آخر جلسة'} (<bdi dir="ltr">{lastSess}</bdi>)</p> : j.live ? <><p className="ixs-t">آخر تحديث <bdi dir="ltr">{ft(j.loaded_at, true)}</bdi>. المصدر بيعلن إن الرقم متأخر حوالي {Math.round((j.delay_s || 900) / 60)} دقيقة، مش لحظي.</p><p className="ixs-t">TradingView، متأخر {Math.round((j.delay_s || 900) / 60)} دقيقة</p></>
-        : <><p className="ixs-t">{at && <>آخر تحديث <bdi dir="ltr">{at}</bdi> · </>}{stampNote(fa)}</p>{!closed && fa && !isTodayCairo(fa) ? <p className="ixs-t">المؤشر لسه ماجالهوش تيك من مصدره النهاردة، فالرقم اللي فوق إقفال سابق مش حركة النهاردة.</p> : null}</>}
+      {closed && lastSess ? <p className="ixs-t">{beforeClose0 ? 'آخر قيمة قبل الإقفال، مش إقفال الجلسة' : 'إقفال آخر جلسة'} (<bdi dir="ltr">{lastSess}</bdi>)</p> : j.live ? <><p className="ixs-t">{hasLv ? <>آخر تحديث من المصدر <bdi dir="ltr">{ft(j.loaded_at, true)}</bdi>{lvRd ? <>، آخر قراءة <bdi dir="ltr">{lvRd}</bdi></> : null}</> : <>آخر قراءة <bdi dir="ltr">{ft(j.loaded_at, true)}</bdi></>}. المصدر بيعلن إن الرقم متأخر حوالي {Math.round((j.delay_s || 900) / 60)} دقيقة، مش لحظي.</p><p className="ixs-t">TradingView، متأخر {Math.round((j.delay_s || 900) / 60)} دقيقة</p></>
+        : <><p className="ixs-t">{at && <>آخر تغيير <bdi dir="ltr">{at}</bdi>{rAt0 ? <>، آخر قراءة <bdi dir="ltr">{rAt0}</bdi></> : null} · </>}{stampNote(fa)}</p>{!closed && fa && !isTodayCairo(fa) ? <p className="ixs-t">المؤشر لسه ماجالهوش تيك من مصدره النهاردة، فالرقم اللي فوق إقفال سابق مش حركة النهاردة.</p> : null}</>}
     </div>
   </section>;
 }
@@ -177,7 +180,7 @@ function useStatic(): any {
   }, []);
   return j || (tried ? undefined : null);
 }
-function IdxCard({ x, title, aria }: { x: any; title: string; aria: string }) {
+function IdxCard({ x, title, aria, readAt }: { x: any; title: string; aria: string; readAt?: string }) {
   // A move that rounds to 0.00% but has a real point change: derive the % from the points so the direction matches.
   const c = x.chg === 0 && Number.isFinite(x.chg_abs) && x.chg_abs !== 0 ? (100 * x.chg_abs) / (x.close - x.chg_abs) : x.chg;
   const tiny = c !== 0 && Math.abs(c) < 0.005, up = c >= 0;
@@ -189,6 +192,11 @@ function IdxCard({ x, title, aria }: { x: any; title: string; aria: string }) {
   const tm = fs && !isNaN(+fs) ? fs.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }) : '';
   const dd = fs && !isNaN(+fs) ? fs.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) : '';
   const at = tm ? (live ? tm : tm + ' ' + dd) : '';
+  // Two stamps, never one: the block's stamp is when its number last changed (indices_live.py keeps it while the value holds), and the file's written_at_utc is when we last read the source. One alone misleads: the change stamp makes a flat index look broken, the read stamp would make an unchanged number look fresh (Youssef, 9 Dec 2026).
+  const rf = typeof readAt === 'string' && readAt ? new Date(readAt) : null;
+  const rtm = rf && !isNaN(+rf) ? rf.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }) : '';
+  const rdd = rf && !isNaN(+rf) ? rf.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) : '';
+  const rAt = rtm ? (live ? rtm : rtm + ' ' + rdd) : '';
   const fm = fs && !isNaN(+fs) ? (() => { const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(fs).map(z => [z.type, z.value])); return +p.hour * 60 + +p.minute; })() : null;
   const beforeClose = !x.closeOnly && !live && fm !== null && fm < SESSION_CLOSE + 15; // a stamp before 14:45 is not a close (same rule as Home)
   const sr = typeof x.source === 'string' ? ['TradingView', /delayed 15 min/i.test(x.source) ? 'متأخر 15 دقيقة' : '', /single source/i.test(x.source) ? 'مصدر واحد' : ''].filter(Boolean).join('، ') : '';
@@ -199,7 +207,7 @@ function IdxCard({ x, title, aria }: { x: any; title: string; aria: string }) {
       : <div className={'hb-day ' + (up ? 'hb-up' : 'hb-down')} dir="ltr">{Number.isFinite(x.chg_abs) ? <span>{sg(x.chg_abs, 1)}</span> : null}<span>{up ? '▲' : '▼'} {sg(c, 2)}%</span></div>}
     <p className="ixs-s">{(up ? 'المؤشر طالع ' : 'المؤشر نازل ') + (live && !staleStamp ? 'النهارده' : live ? 'في آخر قيمة وصلتنا' : x.closeOnly ? 'في إقفال ' + dmyS(x.date) : beforeClose ? 'في آخر قيمة وصلتنا (' + dmyS(x.date) + ')' : 'في جلسة ' + dmyS(x.date))}</p>
     {x.closeOnly ? <p className="ixs-t">إقفال <bdi dir="ltr">{dmyS(x.date)}</bdi>. مش لحظي.</p>
-      : <p className="ixs-t">{sr}{sr && at ? ' · ' : ''}{at ? <>آخر تحديث للمؤشر <bdi dir="ltr">{at}</bdi></> : null}{sr || at ? '. ' : ''}مش لحظي، والتاريخ <bdi dir="ltr">{dmyS(x.date)}</bdi>.</p>}
+      : <p className="ixs-t">{sr}{sr && at ? ' · ' : ''}{at ? <>آخر تغيير للمؤشر <bdi dir="ltr">{at}</bdi>{rAt ? <>، آخر قراءة <bdi dir="ltr">{rAt}</bdi></> : null}</> : null}{sr || at ? '. ' : ''}مش لحظي، والتاريخ <bdi dir="ltr">{dmyS(x.date)}</bdi>.</p>}
   </div></section>;
 }
 // The level file (the 10-minute loop) is fresher than the indices block (a */15 cron that lands about once an hour in practice) for most of the session. When the level read validates and its stamp is newer than the block's stamp, the card shows it; otherwise the block stands. After the close the level stamp ages past 20 minutes, the read is rejected, and the block's close shows.
@@ -233,7 +241,7 @@ function Ix70({ sess }: { sess?: string }) {
   const bmx = fx && typeof fx.fetched_at_utc === 'string' ? Date.parse(fx.fetched_at_utc) : NaN; // the level file wins only over a date-fresh block, and only with a newer stamp
   if (freshB(fx, sess) && lv && Number.isFinite(bmx) && lv.ms > bmx) return <IndexSummary which="egx70" lvl={lv} />;
   if (!x) return <section className="hb ixs" aria-label="مؤشر EGX 70"><div className="hb-top"><small>مؤشر EGX 70 (متساوي الأوزان)</small><p className="eg-note" style={{ margin: 0 }}>لسه مش واصل{fx && fx.date && Number.isFinite(fx.close) ? <>: آخر رقم عندنا بتاريخ <bdi dir="ltr">{dmyS(fx.date)}</bdi></> : ''}</p></div></section>;
-  return <IdxCard x={x} title="مؤشر EGX 70 (متساوي الأوزان)" aria="مؤشر EGX 70" />;
+  return <IdxCard x={x} title="مؤشر EGX 70 (متساوي الأوزان)" aria="مؤشر EGX 70" readAt={j && typeof j.written_at_utc === 'string' ? j.written_at_utc : ''} />;
 }
 function Ix30({ sess }: { sess?: string }) {
   const j = useStatic();
@@ -241,7 +249,8 @@ function Ix30({ sess }: { sess?: string }) {
   if (j === null) return <section className="hb ixs" aria-label="مؤشر EGX 30"><div className="hb-top"><small>مؤشر EGX 30</small><p className="eg-note" style={{ margin: 0 }}>بيتحمّل...</p></div></section>;
   const b = j && j.indices && j.indices.egx30;
   const bm = b && typeof b.fetched_at_utc === 'string' ? Date.parse(b.fetched_at_utc) : NaN; // the level file wins only with a newer stamp; otherwise the block stands
-  return freshB(b, sess) && !(lv && Number.isFinite(bm) && lv.ms > bm) ? <IdxCard x={b} title="مؤشر EGX 30" aria="مؤشر EGX 30" /> : <IndexSummary which="egx30" lvl={lv} />;
+  const bRead = j && typeof j.written_at_utc === 'string' ? j.written_at_utc : '';
+  return freshB(b, sess) && !(lv && Number.isFinite(bm) && lv.ms > bm) ? <IdxCard x={b} title="مؤشر EGX 30" aria="مؤشر EGX 30" readAt={bRead} /> : <IndexSummary which="egx30" lvl={lv} />;
 }
 
 export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
