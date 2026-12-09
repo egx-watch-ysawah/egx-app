@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T10:30:17+02:00",
+ "generated_at": "2026-12-09T10:40:26+02:00",
  "session_date": "2026-12-09",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,16 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 212,
+ "checked": 213,
  "entries": [],
- "pending": {}
+ "pending": {
+  "ADCI|rsi30": {
+   "ut": 1796805343,
+   "n": 1
+  },
+  "ICFC|breakout60": {
+   "ut": 1796805593,
+   "n": 1
+  }
+ }
 }
