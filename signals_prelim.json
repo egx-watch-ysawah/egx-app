@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-08T16:48:50+02:00",
- "session_date": "2026-12-08",
+ "generated_at": "2026-12-09T10:10:12+02:00",
+ "session_date": "2026-12-09",
  "feed": {
   "source": "TradingView scanner, delayed",
   "delay_minutes": 15
  },
- "state_label_ar": null,
- "settled": true,
+ "state_label_ar": "شرارة مبدئية، مش مؤكدة لحد الإقفال",
+ "settled": false,
  "rules": [
   "breakout60",
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 212,
+ "checked": 40,
  "entries": [],
  "pending": {}
 }
