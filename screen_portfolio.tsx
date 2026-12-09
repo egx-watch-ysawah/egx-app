@@ -19,6 +19,7 @@ import { AllStocks } from './unavail';
 
 
 import { Det, Evidence, FinancialStudy, L, PORTFOLIO_KEY, Plan3, Price, RULE_AR, Short, fmt, invalidCandles, num, pc, reason, records, verdict, w20, why } from './shared';
+import { inPortfolioUniverse } from './portfoliouni';
 import { MyPosition, Stock } from './screen_stock';
 import { About, Info, Market } from './screen_info';
 import { App } from './App';
@@ -26,7 +27,7 @@ export function parsePortfolio(x:any) {
     if(x.version!==1||!Array.isArray(x.holdings)||!x.holdings.length||x.holdings.length>100)throw Error('صيغة الملف مش مدعومة.');
     const seen=new Set();
     const rows=x.holdings.map((h:any)=>{
-        if(!(DATA as any).stocks[h.symbol]||seen.has(h.symbol)||!Number.isFinite(h.weight)||h.weight<0||h.weight>100||!(h.averageCost===null||(Number.isFinite(h.averageCost)&&h.averageCost>0)))throw Error('راجع رموز الأسهم والأوزان ومتوسطات الشراء في الملف.');
+        if(!inPortfolioUniverse(h.symbol)||seen.has(h.symbol)||!Number.isFinite(h.weight)||h.weight<0||h.weight>100||!(h.averageCost===null||(Number.isFinite(h.averageCost)&&h.averageCost>0)))throw Error('راجع رموز الأسهم والأوزان ومتوسطات الشراء في الملف.');
         seen.add(h.symbol);if(h.quantity!==undefined&&h.quantity!==null&&(!Number.isFinite(h.quantity)||h.quantity<=0))throw Error('راجع الكميات.');
         return {symbol:h.symbol,weight:h.weight,averageCost:h.averageCost,quantity:h.quantity??null};
     });
