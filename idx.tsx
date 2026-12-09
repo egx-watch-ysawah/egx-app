@@ -13,7 +13,7 @@ import { fetchEgx30Q, fetchLevelQ } from './egx30';
 import { inSessionNow, marketOpenNow, SESSION_CLOSE, baseCloseDate, prevTradingDay } from './feed';
 import { useLiveStore, overlayRows as overlay } from './livestore';
 import { RefreshBar } from './refresh';
-import { useLivePrices, wildRow, rankMarket, scopeAr, staleMembers, ageMin } from './livepx';
+import { useLivePrices, wildRow, rankMarket, scopeAr, staleMembers, ageMin, marketCountAr } from './livepx';
 import { getLc } from './ui2026/HomePanel';
 import { Link, useParams } from './shim';
 import { StockChart } from './Chart';
@@ -293,12 +293,14 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const allRows = rows.concat(noLive);
   const nShown = rows.filter((r: any) => r.live && !(r.over || wildRow(lpf, r.code, r.chg))).length;
   const TOT = U && U.ok && (U as any).total > 0 ? (U as any).total : rows.length; // the universe the line above names, so the counts below add up to it
+  const MK = marketCountAr(lpf, U && U.ok ? (U as any).total : undefined); // the whole market in one sentence: the total, the live count, and the held-back ones by reason
   const chip = (id: 'val' | 'up' | 'down', n: string) => <button type="button" className={'eg-chip' + (sort === id ? ' on' : '')} onClick={() => setSort(id)}>{n}</button>;
   return <div className="eg-pad ix">
     <h2 className="eg-h">{title} <span className="ix-n">{nq ? '· نتايج البحث (' + rows.length + ')' : U && U.ok ? (which === 'egx30' ? '(' + U.n30 + ' سهم)' : '(' + U.n70 + ' من 70)') : ''}</span></h2>
     <UniSub u={U} />
     {which === 'egx30' ? <Ix30 sess={((d.rows || []).find((r: any) => r.date) || {}).date} /> : <Ix70 sess={((d.rows || []).find((r: any) => r.date) || {}).date} />}
     <RefreshBar tvClose={tvcL} none={inSessionNow() && !nShown} at={nShown ? atIso : undefined} src={nShown ? d.src : undefined} closeDate={dmC(LD)} closeOnly={!inSessionNow() && !nShown} />
+    {MK ? <p className="eg-note" style={{ margin: '4px 0' }}>{MK}</p> : null}
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث عن سهم" autoComplete="off" /></label>
     <ListNote line="الحالة وصف للسعر من المتوسطات، مش توصية." date={nShown > 0 && atDm ? atDm : !inSessionNow() && d.snap && snapD ? snapD : LD ? LD.slice(5).split('-').reverse().join('/') : ''}>
       <p>الأسعار: {!inSessionNow() && d.snap && snapD ? (tvAllFinalWord(d.rows, d.asof) || tvPhrase(tvcL, 'لقطة ' + snapD + ' الساعة ' + hmC(d.asof) + ' (مش إقفال، ومش لحظي)')) + '، والتغيّر من إقفال ' + dmC(LD) : stampNote(atIso, d.src === 'tv' ? 30 : 20)}. التغيّر يومي. الحالة وصف للسعر من متوسط 200 و50 جلسة، مش توصية.{which === 'egx70' ? ' ' + d.note70 : ''}</p>

@@ -62,6 +62,39 @@ export function staleMembers(baseRows: any[], rankedCodes: Set<string>, which: s
     .map((r: any) => ({ ...r, live: false, chg: null, price: r.close > 0 ? r.close : r.price, val: null, vol: null, staleClose: String(r.date).slice(0, 10) }));
 }
 export const scopeAr = (n?: number) => 'الترتيب على كل أسهم التطبيق' + (n && n > 0 ? ' (' + n + ' سهم)' : '') + '، مش على القايمة دي لوحدها.';
+// The writer's own held_by_reason buckets in words, so the held-back codes are a number the reader can see, not something explained elsewhere.
+const HELD_AR: Record<string, string> = {
+  'chg_over_10.5': 'حركته فوق حد التداول',
+  study_close_too_old: 'إقفال دراستهم قديم',
+  stale_feed: 'مصدر سعرهم متأخر',
+  old_close: 'إقفاله قديم',
+  no_volume: 'مفيش تداول عليه النهاردة',
+  dormant: 'مش بيتداول',
+};
+export function heldByReason(f: LiveFile): { held: number; reasons: { n: number; why: string }[] } | null {
+  if (!f) return null;
+  const hb: any = (f as any).held_by_reason || {};
+  const reasons = Object.keys(hb).filter(k => Number(hb[k]) > 0).map(k => ({ n: Number(hb[k]), why: HELD_AR[k] || 'سبب تاني' }));
+  const held = reasons.reduce((a, r) => a + r.n, 0);
+  return held > 0 ? { held, reasons } : null;
+}
+export const reasonsAr = (rs: { n: number; why: string }[]) => rs.map((r, i) => (i ? '، و' : '') + (r.n === 1 ? 'سهم واحد ' : r.n + ' ') + r.why).join('');
+// The same breakdown for a page counting its own list: only when the buckets add up to the number that page is showing.
+export function heldTailAr(f: LiveFile, n: number): string {
+  const hb = heldByReason(f);
+  return hb && hb.held === n ? ': ' + reasonsAr(hb.reasons) : '';
+}
+// One sentence for the whole market: the total, how many carry a price today, and the rest by reason. The total comes from universe.json and the count from the live file, never a literal.
+// Youssef holds the total as one number he can trust, so the two are always printed together (9 Dec 2026).
+export function marketCountAr(f: LiveFile, total?: number): string {
+  if (!f || !f.prices || !total || total <= 0) return '';
+  const live = Object.keys(f.prices).filter(c => { const x: any = (f.prices as any)[c]; return x && x.price > 0; }).length;
+  if (!(live > 0)) return '';
+  const held = Math.max(0, total - live);
+  const hb = heldByReason(f);
+  const why = hb && hb.held === held ? ': ' + reasonsAr(hb.reasons) : '';
+  return 'الأسعار على ' + live + ' سهم من ' + total + (held > 0 ? '، و' + held + ' سهم مفيش ليهم سعر دلوقتي' + why : '') + '.';
+}
 
 export const ageMin = (iso: string) => { const t = Date.parse(iso); return isNaN(t) ? Infinity : (Date.now() - t) / 60000; };
 // A usable live row: in session, listed, not held back, numbers valid. lastClose is the shipped close; a prev that is far from it means the feed and our close disagree, so keep the old close.
