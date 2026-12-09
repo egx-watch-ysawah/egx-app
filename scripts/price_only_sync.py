@@ -98,10 +98,15 @@ def main():
         inp = (json.load(open(os.path.join(root, 'fairvalue/inputs.json')))['rows'] or {})
     except Exception:
         inp = {}
+    try:
+        T = (json.load(open(os.path.join(root, 'fairvalue/card_templates.json'), encoding='utf8'))['rows'] or {})
+    except Exception:
+        T = {}
     plan_path = os.path.join(root, 'fairvalue/ranges.json')
     plan_raw = open(plan_path, 'rb').read()
     P = json.loads(plan_raw.decode('utf8'))
     moved, refused, nobars = [], [], []
+    rerendered, rerendered_kept = [], []
     for f in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json'))):
         code = os.path.basename(f)[:-5]
         d = json.load(open(f, encoding='utf8'))
@@ -135,6 +140,50 @@ def main():
             except Exception as e:
                 refused.append((code, 'sync error: %s' % e))
                 continue
+        # A no-range card is never re-rendered by pb_reprice (it skips every row with no plan price), so this pass
+        # moves the price and the multiple the sentence prints stays at the old close (EMFD, 9 Dec 2026: 12.40
+        # printed against 0.97). Render this card's templated fields at the new price with pb_reprice's rule: a
+        # template that does not reproduce the stored line is not that line's template, and an empty render never
+        # deletes a line. Only inside the no-range branch, so a card with a range is untouched here.
+        if not has_range:
+            t = T.get(code) or {}
+            if t.get('fields') and t.get('templated'):
+                import card_templates as ct
+                d_old = dict(d2)
+                d_old['price'] = old_price if old_price is not None else d2['price']
+                d_old['price_date'] = old_date or d2['price_date']
+                c_old = ct.ctx_of(d_old, inp.get(code))
+                c_new = ct.ctx_of(d2, inp.get(code))
+                for k, tv in t['fields'].items():
+                    if k not in d2:
+                        continue
+                    if isinstance(d2[k], list):
+                        kept = (t.get('index_map') or {}).get(k)
+                        if kept is None or len(kept) != len(tv):
+                            continue
+                        m = dict(zip(kept, tv)); out = []
+                        for i, orig in enumerate(d2[k]):
+                            s_ = m.get(i)
+                            if s_ is None:
+                                out.append(orig); continue
+                            try:
+                                if ct.render_field(s_, c_old, k) != orig:
+                                    rerendered_kept.append([code, k, i]); out.append(orig); continue
+                                n = ct.render_field(s_, c_new, k)
+                            except Exception:
+                                out.append(orig); continue
+                            out.append(n if n else orig)
+                        if out != d2[k]:
+                            rerendered.append([code, k]); d2[k] = out
+                    elif isinstance(tv, str):
+                        try:
+                            if ct.render_field(tv, c_old, k) != d2[k]:
+                                rerendered_kept.append([code, k]); continue
+                            n = ct.render_field(tv, c_new, k)
+                        except Exception:
+                            continue
+                        if n:
+                            rerendered.append([code, k]); d2[k] = n
         blob = json.dumps(d2, ensure_ascii=False)
         # the old figure may still be printed when it rounds to the same string as the new one (126.11 -> "126"),
         # so only a figure whose printed form actually changed counts as surviving
@@ -202,7 +251,9 @@ def main():
         plan_changed = True
     if plan_changed and not CHECK:
         open(plan_path, 'wb').write(dump_like(P, plan_raw, json.loads(plan_raw.decode('utf8'))))
-    print(json.dumps({'moved': len(moved), 'refused': len(refused), 'no_store_bars': len(nobars), 'written': not CHECK}, ensure_ascii=False))
+    print(json.dumps({'moved': len(moved), 'refused': len(refused), 'no_store_bars': len(nobars), 'text_rerendered': len(rerendered), 'text_kept': len(rerendered_kept), 'written': not CHECK}, ensure_ascii=False))
+    for row in rerendered_kept:
+        print('  KEPT %s %s%s: the template does not reproduce the stored line, so it is carried through untouched' % (row[0], row[1], ('[%d]' % row[2]) if len(row) > 2 else ''))
     for m in moved:
         print('  MOVE %-6s %s -> %s  price %s -> %s%s' % (m[0], m[1] or 'none', m[2], m[3], m[4], '' if m[5] else '  (no range: price only)'))
     for c, why in refused:
