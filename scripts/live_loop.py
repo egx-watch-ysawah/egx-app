@@ -16,8 +16,8 @@ Env for tests: FAKE_NOW, LOOP_SLEEP, LOOP_MAX_ROUNDS, NO_GIT=1.
 import os, subprocess, sys, time
 from live_common import *
 
-FILES = ['live_prices.json', 'egx30_level.json', 'signals_prelim.json', 'signals_votes_intraday.json', 'indices.json']
-STEPS = ['scripts/live_prices.py', 'scripts/egx30_level.py', 'scripts/prelim_sparks.py', 'scripts/intraday_votes.py', 'scripts/indices_live.py']
+FILES = ['live_prices.json', 'egx30_level.json', 'signals_prelim.json', 'signals_votes_intraday.json', 'indices.json', 'gold/last_price.json']
+STEPS = ['scripts/live_prices.py', 'scripts/egx30_level.py', 'scripts/prelim_sparks.py', 'scripts/intraday_votes.py', 'scripts/indices_live.py', 'scripts/gold_price.py']
 
 STEP_TIMEOUT = int(os.environ.get('LOOP_STEP_TIMEOUT', '240'))   # one hung step (a stuck fetch or git call) must never stall the whole loop
 GIT_TIMEOUT = int(os.environ.get('LOOP_GIT_TIMEOUT', '120'))
