@@ -125,9 +125,12 @@ def main():
     hi20, lo20 = hlo(20); hi5, lo5 = hlo(5)
     if not (500 <= lo5 <= hi5 <= hi20 <= 10000 and 500 <= lo20 <= hi20): raise SystemExit('levels insane')
 
-    # The Fed publishes a decision hours before FRED's daily series carries it, and a hand-recorded decision
-    # must not be undone by a run that reads the older band: the later 'through' wins, and the decision block
-    # is carried forward so the page can state what was decided instead of odds about a meeting that has happened.
+    # WHY THIS GUARD EXISTS (keep it, do not tidy it away): FRED publishes the new target band hours after the
+    # FOMC statement, so a run inside that window reads yesterday's band. Without this, the 22:50 UTC run on a
+    # decision day would rewrite fedRate back to the pre-decision band and drop lastDecision, and the card would
+    # go on claiming a decision while showing the rate from before it. A scheduled writer silently restoring a
+    # stale value is worse than a stale file, because afterwards nothing looks wrong.
+    # So: the later 'through' wins, and a recorded decision is carried forward until FRED itself reaches it.
     try: prev = json.load(open('gold/macro.json'))
     except Exception: prev = None
     last_decision = prev.get('lastDecision') if isinstance(prev, dict) else None
