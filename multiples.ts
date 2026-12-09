@@ -216,6 +216,8 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
       // Three bands past a limit, gap = abs(close/limit - 1) x 100 (data engineer v4, 1 Dec 2026): edge gap <= edge_pct (5); mid edge_pct < gap < width_pct; far gap >= width_pct (strict, so "smaller than the band width" is always true on a mid line). width_pct is the card's own (d.width_pct, else high/low - 1). The three never fire together and each needs the close beyond that limit.
       // noedge=high|low is "not far in the old 5% sense": the close is on the other side of the limit, or beyond it but within edge_pct.
       // far=low cannot fire on today's rows (below the low the gap is under 100 and every width is over 124); it is kept so the grammar is complete.
+      // notedge=high|low: the close is NOT within edge_pct of that limit, either side. Used on the inside sentence so it never prints beside the "close to the cap" sentence.
+      if ((m = /^notedge=(high|low)$/.exec(tok))) { if (!rg) return false; if (100 * Math.abs(nP / (m[1] === 'high' ? rg.high : rg.low) - 1) <= edgePct) return false; continue; }
       if ((m = /^(far|mid|noedge)=(high|low)$/.exec(tok))) {
         if (!rg) return false;
         const hi = m[2] === 'high'; const lim = hi ? rg.high : rg.low;

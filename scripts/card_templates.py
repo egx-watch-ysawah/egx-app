@@ -120,6 +120,9 @@ def conds_true(conds, c):
         elif q.startswith('edge='):
             ref = c['high'] if q[5:] == 'high' else c['low']
             if not ref or abs(p / ref - 1) * 100 > EDGE_PCT: return False
+        elif q.startswith('notedge='):
+            ref = c['high'] if q[8:] == 'high' else c['low']
+            if not ref or abs(p / ref - 1) * 100 <= EDGE_PCT: return False
         elif q.startswith('far=') or q.startswith('mid=') or q.startswith('noedge='):
             # Gap = distance outside that limit, as a percent of the limit: above high (close/high - 1) x 100, below low (1 - close/low) x 100.
             # edge=  gap <= EDGE_PCT (5).   mid=  EDGE_PCT < gap < width_pct.   far=  gap >= width_pct (the card's band width, high/low - 1).
@@ -238,7 +241,7 @@ def complete_headline(code, h):
         out.append('{{if:marker=below,mid=low}}السعر %sأقل من الطرف الأدنى (%s) بحوالي {below_pct:1}%%،%s{{/if}}' % (pr, lo, qual or '.'))
         out.append('{{if:marker=below,far=low}}السعر %sأقل من الطرف الأدنى (%s) بحوالي {below_pct:1}%%.{{/if}}' % (pr, lo))
     else: out.append('{{if:marker=below}}السعر %sأقل من الطرف الأدنى (%s) بحوالي {below_pct:1}%%.{{/if}}' % (pr, lo))
-    out.append('{{if:marker=inside%s}}السعر %sجوه النطاق التقريبي (%s إلى %s).{{/if}}' % (',noedge=high' if inside_edge else '', pr, lo, hi))
+    out.append('{{if:marker=inside%s}}السعر %sجوه النطاق التقريبي (%s إلى %s).{{/if}}' % (',notedge=high' if inside_edge else '', pr, lo, hi))
     if has_high:
         out.append('{{if:marker=above,mid=high}}السعر %sأعلى من الطرف الأعلى (%s) بحوالي {above_pct:1}%%،%s{{/if}}' % (pr, hi, qual or '.'))
         out.append('{{if:marker=above,far=high}}السعر %sأعلى من الطرف الأعلى (%s) بحوالي {above_pct:1}%%.{{/if}}' % (pr, hi))
