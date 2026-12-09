@@ -1,0 +1,242 @@
+"""Bring every study page's price-derived figures to the card's own price.
+
+A page (studies_rest/studies_rest/pages/CODE.json) carries two layers:
+
+  1. a structured market_price block: value, unit, and an as_of_ar string that names the close date
+     the figure belongs to;
+  2. prose that does arithmetic on that price: percent of book value, a multiple of book value, the
+     distance above a scenario the sentence prints as its base, and the distance above the top of a
+     range the sentence prints.
+
+This pass moves the price, the close date and every prose figure that has a base printed in its own
+sentence. A sentence whose base is only named in words ("من حسابنا") cannot be recomputed here: it is
+reported, never guessed at, because a number changed under a sentence that still reads the old way is
+the same fault in a new place.
+
+    python3 scripts/pages_price_sync.py .            # rewrite
+    python3 scripts/pages_price_sync.py . --check    # report only, writes nothing
+    python3 scripts/pages_price_sync.py . -v         # name every change
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+NUM = r'([\d][\d.,]*[\d]|[\d])'
+SAL = '\u0627\u0644\u0633\u0639\u0631'                                  # السعر
+SAL_SOUQ = '\u0633\u0639\u0631'                                          # سعر
+BOOK = '\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u062f\u0641\u062a\u0631\u064a'  # القيمة الدفترية
+BOOK_SHORT = '\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629'          # الدفترية
+IGHLAAQ = '\u0625\u063a\u0644\u0627\u0642'                               # إغلاق
+MONTH_NAMES = {
+    1: '\u064a\u0646\u0627\u064a\u0631', 2: '\u0641\u0628\u0631\u0627\u064a\u0631', 3: '\u0645\u0627\u0631\u0633',
+    4: '\u0623\u0628\u0631\u064a\u0644', 5: '\u0645\u0627\u064a\u0648', 6: '\u064a\u0648\u0646\u064a\u0648',
+    7: '\u064a\u0648\u0644\u064a\u0648', 8: '\u0623\u063a\u0633\u0637\u0633', 9: '\u0633\u0628\u062a\u0645\u0628\u0631',
+    10: '\u0623\u0643\u062a\u0648\u0628\u0631', 11: '\u0646\u0648\u0641\u0645\u0628\u0631', 12: '\u062f\u064a\u0633\u0645\u0628\u0631',
+}
+MONTHS = {}
+for _n, _s in MONTH_NAMES.items():
+    MONTHS[_s] = _n
+MONTHS['\u0627\u0628\u0631\u064a\u0644'] = 4
+MONTHS['\u0627\u063a\u0633\u0637\u0633'] = 8
+MONTHS['\u0627\u0643\u062a\u0648\u0628\u0631'] = 10
+
+
+def num(s):
+    try:
+        return float(str(s).replace(',', '').rstrip('.'))
+    except (TypeError, ValueError):
+        return None
+
+
+def decs(lit):
+    return len(lit.split('.')[1]) if '.' in lit else 0
+
+
+def fmt(value, like):
+    return ('%.' + str(decs(like)) + 'f') % value
+
+
+def tol(lit):
+    return 0.5 * (10 ** -decs(lit)) + 1e-9
+
+
+def same(value, lit):
+    v = num(lit)
+    return value is not None and v is not None and abs(value - v) <= tol(lit) + 0.0015 * abs(v)
+
+
+def card_date(d):
+    s = str(d.get('price_date') or d.get('as_of') or '')
+    m = re.match(r'(\d{4})-(\d{2})-(\d{2})', s)
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+
+
+def date_ar(pdate):
+    y, mo, day = pdate
+    return '%d %s %d' % (day, MONTH_NAMES[mo], y)
+
+
+def rewrite_text(text, price, pdate):
+    """Rewrite every price-derived figure in one string. Returns (new_text, changes, unresolved)."""
+    changes, unresolved = [], []
+    # the close date the page says its figures belong to, wherever it appears
+    for dm in list(re.finditer(IGHLAAQ + r'\s+(\d{1,2})\s+(\S+)\s+(\d{4})', text)):
+        mon = MONTHS.get(dm.group(2).strip('\u060c).'))
+        if mon and (int(dm.group(3)), mon, int(dm.group(1))) != pdate:
+            changes.append(('close_date', dm.group(0), IGHLAAQ + ' ' + date_ar(pdate)))
+            text = text[:dm.start()] + IGHLAAQ + ' ' + date_ar(pdate) + text[dm.end():]
+    # the price claims and the close date, sentence by sentence
+    out = []
+    for sent in re.split(r'(?<=[.!؟])\s+', text):
+        new = sent
+        m = re.search(SAL + r'\s+' + NUM, new)
+        if m:
+            lit = m.group(1)
+            want = fmt(price, lit)
+            if not same(price, lit):
+                changes.append(('price', lit, want))
+                new = new[:m.start(1)] + want + new[m.end(1):]
+            # figures in the same sentence, each recomputed from the base the sentence prints
+            for pat, kind, fn in (
+                (r'(\u062d\u0648\u0627\u0644\u064a\s+)' + NUM + r'(%\s*\u0645\u0646\s+' + BOOK + r'(?:\s+' + NUM + r')?)', 'book_pct', None),
+                (r'(\u062d\u0648\u0627\u0644\u064a\s+)' + NUM + r'(\s*\u0645\u0631\u0629\s+' + BOOK_SHORT + r'(?:\s+' + NUM + r')?)', 'book_x', None),
+            ):
+                mm = re.search(pat, new)
+                if mm:
+                    lit2 = mm.group(2)
+                    base = None
+                    bm = re.search(BOOK + r'\s+' + NUM, new) or re.search(BOOK_SHORT + r'\s+' + NUM, new) or re.search(r'\u0639\u0644\u0649\s+' + NUM, new)
+                    if bm:
+                        base = num(bm.group(1))
+                    if base:
+                        want = price / base * 100 if kind == 'book_pct' else price / base
+                        if not same(want, lit2):
+                            changes.append((kind, lit2, fmt(want, lit2)))
+                            new = new[:mm.start(2)] + fmt(want, lit2) + new[mm.end(2):]
+            sm = re.search(r'\u0645\u0646\s+\u0627\u0644\u062d\u0627\u0644\u0629\s+\u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629\s*\(' + NUM + r'[^)]*\)\s*\u0628\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%', new)
+            if sm:
+                base = num(sm.group(1))
+                if base:
+                    want = (price - base) / base * 100
+                    if not same(want, sm.group(2)):
+                        changes.append(('scenario_pct', sm.group(2), fmt(want, sm.group(2))))
+                        new = new[:sm.start(2)] + fmt(want, sm.group(2)) + new[sm.end(2):]
+            rm = re.search(r'\(' + NUM + r'\s*\u0625\u0644\u0649\s+' + NUM + r'\)\s*\u0628\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%', new)
+            if rm:
+                high = num(rm.group(2))
+                if high:
+                    want = (price - high) / high * 100
+                    if not same(want, rm.group(3)):
+                        changes.append(('range_pct', rm.group(3), fmt(want, rm.group(3))))
+                        new = new[:rm.start(3)] + fmt(want, rm.group(3)) + new[rm.end(3):]
+            # a base named only in words cannot be recomputed here
+            for um in re.finditer(r'\u0628\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%\s*\u0645\u0646\s+\u062d\u0633\u0627\u0628\u0646\u0627', new):
+                unresolved.append(('base_in_words', um.group(1), sent[:80]))
+        out.append(new)
+    return ' '.join(out) if len(out) > 1 else out[0], changes, unresolved
+
+
+def sync_page(page, card):
+    """Returns (new_page, changes, unresolved). Does not write."""
+    price = num(card.get('price'))
+    pdate = card_date(card)
+    if not price or not pdate:
+        return page, [], [('no card price', '', '')]
+    changes, unresolved = [], []
+
+    def walk(o, path=''):
+        if isinstance(o, dict):
+            lab = str(o.get('label_ar') or '')
+            if isinstance(o.get('value'), (int, float)) and SAL_SOUQ in lab and '\u0627\u0644\u0633\u0648\u0642' in lab:
+                if ('%.2f' % float(o['value'])) != ('%.2f' % price):
+                    changes.append((path + '.value', '%.2f' % float(o['value']), '%.2f' % price))
+                    o['value'] = float('%.2f' % price)
+                aso = str(o.get('as_of_ar') or '')
+                dm = re.search(r'(\d{1,2})\s+(\S+)\s+(\d{4})', aso)
+                if dm and MONTHS.get(dm.group(2).strip('\u060c).')):
+                    have = (int(dm.group(3)), MONTHS[dm.group(2).strip('\u060c).')], int(dm.group(1)))
+                    if have != pdate:
+                        new = aso[:dm.start()] + date_ar(pdate) + aso[dm.end():]
+                        changes.append((path + '.as_of_ar', dm.group(0), date_ar(pdate)))
+                        o['as_of_ar'] = new
+            for k, v in o.items():
+                walk(v, path + '.' + k)
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                walk(v, path + '[%d]' % i)
+        elif isinstance(o, str):
+            new, ch, un = rewrite_text(o, price, pdate)
+            if ch:
+                changes.extend([(path + '.' + c[0], c[1], c[2]) for c in ch])
+            unresolved.extend(un)
+            if new != o:
+                return new
+        return None
+
+    def walk_apply(o, path=''):
+        if isinstance(o, dict):
+            lab = str(o.get('label_ar') or '')
+            if isinstance(o.get('value'), (int, float)) and SAL_SOUQ in lab and '\u0627\u0644\u0633\u0648\u0642' in lab:
+                if ('%.2f' % float(o['value'])) != ('%.2f' % price):
+                    o['value'] = float('%.2f' % price)
+                aso = str(o.get('as_of_ar') or '')
+                dm = re.search(r'(\d{1,2})\s+(\S+)\s+(\d{4})', aso)
+                if dm and MONTHS.get(dm.group(2).strip('\u060c).')):
+                    have = (int(dm.group(3)), MONTHS[dm.group(2).strip('\u060c).')], int(dm.group(1)))
+                    if have != pdate:
+                        o['as_of_ar'] = aso[:dm.start()] + date_ar(pdate) + aso[dm.end():]
+            for k, v in list(o.items()):
+                o[k] = walk_apply(v, path + '.' + k)
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                o[i] = walk_apply(v, path + '[%d]' % i)
+        elif isinstance(o, str):
+            new, _, _ = rewrite_text(o, price, pdate)
+            return new
+        return o
+
+    walk(page)
+    if not changes:
+        return page, [], unresolved
+    page = walk_apply(page)
+    return page, changes, unresolved
+
+
+def main(root, check=False, verbose=False):
+    cards = {}
+    for p in glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json')):
+        d = json.load(open(p))
+        cards[d.get('code') or os.path.basename(p)[:-5]] = d
+    n_pages = n_changed = n_figs = 0
+    unresolved = []
+    for p in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pages/*.json'))):
+        code = os.path.basename(p)[:-5]
+        card = cards.get(code)
+        if not card:
+            continue
+        n_pages += 1
+        page = json.load(open(p))
+        new, changes, un = sync_page(page, card)
+        for u in un:
+            unresolved.append((code, u))
+        if changes:
+            n_changed += 1
+            n_figs += len(changes)
+            if verbose:
+                print('%s (%d):' % (code, len(changes)))
+                for path, old, want in changes[:8]:
+                    print('   %-46s %s -> %s' % (path.replace('.stocks.' + code, ''), old, want))
+            if not check:
+                open(p, 'w').write(json.dumps(new, ensure_ascii=False, indent=2) + '\n')
+    for code, u in unresolved:
+        print('STALE %s: %s %s (%s)' % (code, u[0], u[1], u[2]))
+    print(json.dumps({'pages': n_pages, 'pages_changed': n_changed, 'figures_changed': n_figs,
+                      'cannot_recompute': len(unresolved), 'written': not check}, ensure_ascii=False))
+    return 0
+
+
+if __name__ == '__main__':
+    root = sys.argv[1] if len(sys.argv) > 1 else '.'
+    sys.exit(main(root, check='--check' in sys.argv, verbose='-v' in sys.argv))
