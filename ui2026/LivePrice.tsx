@@ -50,7 +50,11 @@ export function quoteFor(f: ReturnType<typeof useStarta>, file: ReturnType<typeo
   if (noRefRow) { const rc = refClose(k); if (rc && Math.abs(price / rc - 1) > 0.12) return null; return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: null, ab: null, src, at, hold: false, stale: ageMin(at) > FILE_STALE_MIN, oc: null, lt: lastTr }; } // no official close at the writer: price only
   const g = guard(k, price, fprev, oc);
   // No reference close in the app for this code (its last official bar is older than the feed's prev, e.g. Starta stale since 26/11 and no TradingView base yet): the live price is still a real, dated TradingView price, so show it alone with no change and no verdict, exactly like a row the writer has no close for. The feed's own prev is the only sanity check left (12%, the same bound the guard uses). Without a usable prev it stays hidden.
-  if (g === 'noRef') { if (!(typeof fprev === 'number' && fprev > 0) || Math.abs(price / fprev - 1) > 0.12) return null; return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: null, ab: null, src, at, hold: false, stale: ageMin(at) > FILE_STALE_MIN, oc: null, lt: lastTr }; }
+  if (g === 'noRef') { if (!(typeof fprev === 'number' && fprev > 0) || Math.abs(price / fprev - 1) > 0.12) return null;
+    // The app has no reference close of its own for this code (not in the bundled bars, and idx/index.json has no usable row):
+    // the feed row's own previous close is a real, dated base - the writer marks has_ref false when it has none - so the change
+    // is measured from it rather than dropped. Where refClose resolves above it still wins, so one code cannot show two changes.
+    return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: 100 * (rp(price) / rp(fprev) - 1), ab: +(rp(price) - rp(fprev)).toFixed(3), src, at, hold: false, stale: ageMin(at) > FILE_STALE_MIN, oc: rp(fprev), lt: lastTr }; }
   const hold = HOLD_OLD_CLOSE.includes(k); const stale = src === 'TradingView' && !at ? (!got || Date.now() - got > STALE_MIN * 60000) : ageMin(at) > (src === 'TradingView' ? FILE_STALE_MIN : STALE_MIN);
   return { tvb: !!tvr, bd: bdTv, ts: at || (got ? new Date(got).toISOString() : ''), price, ch: !hold && !mpRow && oc && g === 'ok' ? 100 * (rp(price) / rp(oc) - 1) : null, ab: !hold && !mpRow && oc && g === 'ok' ? +(rp(price) - rp(oc)).toFixed(3) : null, src, at, hold, stale, oc, over: g === 'bad', np: g === 'noPrev', lt: lastTr, mp: mpRow || undefined };
 }
