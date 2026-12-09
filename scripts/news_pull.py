@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""Daily official-disclosure pull for the study pages' news box.
+
+Source of record: the Egyptian Exchange's own news feed. The EGX site (beta.egx.com.eg)
+serves the media-centre feed from one BFF endpoint and filters it by "security type" ids;
+the Corporate Disclosures tab uses the set {3,4,5,6,7,8,16}. Each returned item carries
+the exchange's own Arabic heading, its timestamp, and the link to the primary document
+the exchange publishes (a /downloads/Bulletins/*.pdf). Search is full-text, so every item
+is matched back to the company by its Reuters code (CODE.CA) before it is used.
+
+Writes exactly three fields on studies_rest/studies_rest/pages/<CODE>.json:
+  news_as_of_ar, news_disclosure_ar, news_checks_ar
+and nothing else. Fail-safe: any fetch or parse failure exits non-zero before a single
+file is written, so the page keeps its last good news instead of going blank.
+
+Usage:
+  python3 scripts/news_pull.py --codes MASR [--days 30] [--max-items 15] [--dry-run] [--root .]
+"""
+import argparse, html, json, os, re, sys, time, urllib.error, urllib.request
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+CAIRO = ZoneInfo('Africa/Cairo')
+BFF = 'https://beta.egx.com.eg/api/bff/egx/news-search'
+# The Corporate Disclosures tab's security-type ids, read off the EGX site's own request.
+DISCLOSURE_SEC_IDS = [3, 4, 5, 6, 7, 8, 16]
+HEADERS = {
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+    'x-egx-bff-request': '1',
+    'Origin': 'https://beta.egx.com.eg',
+    'Referer': 'https://beta.egx.com.eg/en/media-center?tab=disclosure',
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+                  '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+}
+AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+             'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+PDF_RE = re.compile(r'<a\s+href="(/downloads/[^"]+?\.pdf)"[^>]*>(.*?)</a>', re.I | re.S)
+
+
+class PullError(Exception):
+    pass
+
+
+def post(body, tries=3):
+    data = json.dumps(body).encode()
+    err = None
+    for i in range(tries):
+        try:
+            rq = urllib.request.Request(BFF, data=data, headers=HEADERS, method='POST')
+            with urllib.request.urlopen(rq, timeout=30) as r:
+                raw = r.read().decode('utf-8', 'replace')
+            if raw.lstrip().startswith('<'):
+                raise PullError('the exchange answered with an HTML block page, not JSON')
+            j = json.loads(raw)
+            if not j.get('success', True) and not j.get('data'):
+                raise PullError('BFF said: %s' % j.get('message'))
+            return j
+        except Exception as e:  # network, block page, bad JSON
+            err = e
+            time.sleep(3 * (i + 1))
+    raise PullError('news-search failed: %s' % err)
+
+
+def fetch_feed(date_from, date_to):
+    """One pull of the exchange's whole disclosure feed for the window, paginated. This is how
+    the wide run works: a few requests for the market instead of one request per stock."""
+    out, page = [], 1
+    while page <= 60:
+        # searchText is left out on purpose: an empty one trips the exchange's web filter,
+        # while an absent one returns the whole feed for the window.
+        j = post({'marketSessionNews': False, 'secIds': DISCLOSURE_SEC_IDS, 'interval': 50,
+                  'pageNumber': page, 'pageSize': 50,
+                  'dateFrom': date_from, 'dateTo': date_to, 'count': 50})
+        chunk = j.get('data') or []
+        out.extend(chunk)
+        if len(chunk) < 50 or len(out) >= int(j.get('totalCount') or 0):
+            break
+        page += 1
+    return out
+
+
+def reuters_code(it):
+    blob = '%s %s' % (it.get('headingArabic') or '', it.get('content') or '')
+    m = re.search(r'Reuters[^A-Z]{0,12}([A-Z0-9]{3,8})\.CA', blob)
+    if m:
+        return m.group(1)
+    m = re.search(r'\(([A-Z0-9]{3,8})\.CA\)', blob)
+    return m.group(1) if m else None
+
+
+def fetch_items(code, date_from, date_to):
+    out, page = [], 1
+    while page <= 10:
+        j = post({'marketSessionNews': False, 'secIds': DISCLOSURE_SEC_IDS, 'interval': 50,
+                  'pageNumber': page, 'pageSize': 50, 'searchText': code,
+                  'dateFrom': date_from, 'dateTo': date_to, 'count': 50})
+        chunk = j.get('data') or []
+        out.extend(chunk)
+        if len(chunk) < 50 or len(out) >= int(j.get('totalCount') or 0):
+            break
+        page += 1
+    return out
+
+
+def own(code, it):
+    """Full-text search returns anything that mentions the code's company, so match it back
+    by the Reuters code the exchange prints in the item itself."""
+    blob = '%s %s' % (it.get('headingArabic') or '', it.get('content') or '')
+    return re.search(r'(?<![A-Z])' + re.escape(code) + r'\.CA(?![A-Z])', blob) is not None
+
+
+def ar_date(dt):
+    return '%d %s %d' % (dt.day, AR_MONTHS[dt.month - 1], dt.year)
+
+
+def ar_time(dt):
+    h = dt.hour % 12 or 12
+    return '%d:%02d %s' % (h, dt.minute, 'مساءً' if dt.hour >= 12 else 'صباحًا')
+
+
+def subject_ar(it, code):
+    """The exchange's own Arabic heading, cut back to what the disclosure is about: the
+    "(CODE.CA)" marker comes out, and so does a company-name prefix when the heading already
+    carries the subject after a dash or after "بشأن". A heading that puts a verb straight after
+    the name keeps the name, or it would read as a sentence with no subject. Nothing is
+    reworded: whatever is left is verbatim."""
+    h = (it.get('headingArabic') or '').replace('\u00a0', ' ').strip()
+    if not h:
+        return ''
+    m = re.search(r'\(\s*%s\.CA\s*\)' % re.escape(code), h)
+    if m:
+        before = h[:m.start()].strip()
+        after = re.sub(r'^[\s\-\u2013\u2014:\u060c]+', '', h[m.end():]).strip()
+        after = re.sub(r'^(بشأن|بخصوص)\s+', '', after).strip(' .\u060c')
+        if not after:
+            return before
+        if re.match(r'^(تعلن|يعلن|تُعلن|إعلان|اعلان)\b', after) and before:
+            return re.sub(r'\s+', ' ', before + ' ' + after)
+        return re.sub(r'\s+', ' ', after)
+    h = re.sub(r'^\s*(بيان|إفصاح)\s+من\s+.*?(بشأن|بخصوص)\s+', '', h)
+    return re.sub(r'\s+', ' ', h).strip(' .\u060c')
+
+
+def pdf_links(it):
+    out = []
+    for href, label in PDF_RE.findall(it.get('content') or ''):
+        lab = html.unescape(re.sub(r'<[^>]+>', '', label)).strip()
+        m = re.search(r'\((\d+)\s*KB\)', lab, re.I)
+        out.append({'url': 'https://www.egx.com.eg' + href,
+                    'kb': int(m.group(1)) if m else None,
+                    'label': re.sub(r'\s*\(\d+\s*KB\)\s*$', '', lab, flags=re.I).strip()})
+    return out
+
+
+def build(code, items, now, max_items):
+    rows = []
+    for it in items:
+        if not own(code, it):
+            continue
+        try:
+            dt = datetime.strptime(it['dateStamp'], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=CAIRO)
+        except Exception:
+            continue
+        pdfs = pdf_links(it)
+        subj = subject_ar(it, code)
+        if pdfs:
+            doc = 'المستند الأصلي (%d\u00a0ك.ب)' % pdfs[0]['kb'] if pdfs[0]['kb'] else 'المستند الأصلي (ملف PDF)'
+            if len(pdfs) > 1:
+                doc += ' وملف تاني (%d\u00a0ك.ب)' % pdfs[1]['kb'] if pdfs[1]['kb'] else ' وملف تاني'
+            url = pdfs[0]['url']
+        else:
+            doc = 'الخبر على موقع البورصة (من غير مستند مرفق)'
+            url = 'https://beta.egx.com.eg/en/news/%s' % it['code']
+        rows.append({'dt': dt, 'subject': subj, 'url': url, 'doc': doc, 'id': it['code']})
+    rows.sort(key=lambda r: r['dt'], reverse=True)
+    if not rows:
+        return None
+    shown = rows[:max_items]
+    checks = [{'text': 'إفصاح رسمي (%s، %s): %s. %s.' % (ar_date(r['dt']), ar_time(r['dt']), r['subject'], r['doc']),
+               'url': r['url']} for r in shown]
+    d_first, d_last = rows[-1]['dt'], rows[0]['dt']
+    span = ar_date(d_first) if d_first.date() == d_last.date() else '%s لحد %s' % (ar_date(d_first), ar_date(d_last))
+    head = 'قرأنا الإفصاح الرسمي من البورصة: %d إفصاح من %s، آخرها %s يوم %s.' % (
+        len(rows), span, rows[0]['subject'], ar_date(d_last))
+    if len(rows) > len(shown):
+        head += ' تحت آخر %d إفصاح منهم.' % len(shown)
+    return {
+        'news_as_of_ar': 'آخر تحديث للصندوق: %s، %s' % (ar_date(now), ar_time(now)),
+        'news_disclosure_ar': head,
+        'news_checks_ar': checks,
+    }, len(rows)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--codes', default='', help='comma-separated tickers, e.g. MASR')
+    ap.add_argument('--all', action='store_true', help='every page file under studies_rest/studies_rest/pages')
+    ap.add_argument('--days', type=int, default=30)
+    ap.add_argument('--max-items', type=int, default=20)
+    ap.add_argument('--root', default='.')
+    ap.add_argument('--dry-run', action='store_true')
+    a = ap.parse_args()
+    now = datetime.now(CAIRO)
+    d_to = now.strftime('%Y-%m-%d')
+    d_from = (now - timedelta(days=a.days)).strftime('%Y-%m-%d')
+
+    built, failed = {}, []
+    if a.all:
+        codes = sorted(p[:-5] for p in os.listdir('%s/studies_rest/studies_rest/pages' % a.root)
+                       if p.endswith('.json') and p != 'index.json')
+        try:
+            feed = fetch_feed(d_from, d_to)
+        except PullError as e:
+            print('FAIL feed: %s' % e, file=sys.stderr)
+            return 2
+        by_code = {}
+        for it in feed:
+            c = reuters_code(it)
+            if c:
+                by_code.setdefault(c, []).append(it)
+        print('feed: %d items, %d companies, %d page files' % (len(feed), len(by_code), len(codes)))
+        for code in codes:
+            res = build(code, by_code.get(code, []), now, a.max_items)
+            if res is None:
+                continue
+            built[code] = res[0]
+        print('built %d pages' % len(built))
+    for code in [c.strip().upper() for c in a.codes.split(',') if c.strip()]:
+        try:
+            items = fetch_items(code, d_from, d_to)
+            res = build(code, items, now, a.max_items)
+        except PullError as e:
+            print('FAIL %s: %s' % (code, e), file=sys.stderr)
+            failed.append(code)
+            continue
+        if res is None:
+            print('note: %s has no official disclosure in %s..%s; its news box is left as it is' % (code, d_from, d_to),
+                  file=sys.stderr)
+            continue
+        built[code] = res[0]
+        print('ok %s: %d disclosure(s), %d listed' % (code, res[1], len(res[0]['news_checks_ar'])))
+
+    if failed:
+        print('nothing written: %s failed' % ','.join(failed), file=sys.stderr)
+        return 2
+    if not built:
+        return 0
+    if a.dry_run:
+        print(json.dumps(built, ensure_ascii=False, indent=1))
+        return 0
+    for code, fields in built.items():
+        path = '%s/studies_rest/studies_rest/pages/%s.json' % (a.root, code)
+        with open(path, encoding='utf-8') as f:
+            page = json.load(f)
+        if code not in page.get('stocks', {}):
+            print('FAIL %s: no stocks.%s in %s' % (code, code, path), file=sys.stderr)
+            return 2
+        before = {k: page['stocks'][code].get(k) for k in fields}
+        page['stocks'][code].update(fields)
+        with open(path, 'w', encoding='utf-8') as f:
+            json.dump(page, f, ensure_ascii=False, indent=2)
+            f.write('\n')
+        print('wrote %s (%d of 3 fields changed)' % (path, sum(1 for k in fields if before[k] != fields[k])))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
