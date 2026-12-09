@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T12:11:22+02:00",
+ "generated_at": "2026-12-09T12:21:24+02:00",
  "session_date": "2026-12-09",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,11 +21,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 228.0,
-   "live_price": 223.5,
+   "live_price": 224.0,
    "print_time": "2026-12-09T10:35:43+02:00",
-   "seen_at": "2026-12-09T12:10:07+02:00",
+   "seen_at": "2026-12-09T12:16:49+02:00",
    "state": "مبدئية",
-   "rsi": 28.7
+   "rsi": 29.0
   },
   {
    "code": "ETRS",
@@ -34,9 +34,9 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 11.23,
    "prev_close": 11.15,
-   "live_price": 11.52,
+   "live_price": 11.53,
    "print_time": "2026-12-09T11:10:30+02:00",
-   "seen_at": "2026-12-09T12:11:11+02:00",
+   "seen_at": "2026-12-09T12:21:11+02:00",
    "state": "مبدئية"
   }
  ],
