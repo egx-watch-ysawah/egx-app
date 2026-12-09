@@ -96,7 +96,9 @@ export function ForecastChart({ px }: { px: number | null }) {
   </svg>;
 }
 
-const Key = ({ px }: { px: number | null }) => <><p className="gf-key lv"><span><b>• • •</b> 5,405 قمة إقفال (29 يناير) من GoldPrice.com (سعر فوري)، من إقفال لإقفال</span><span><b>• • •</b> 4,000 كان دعم، اتكسر 23 أكتوبر</span><span><b>• • •</b> 3,500 قاع 20 نوفمبر (سعر فوري): إقفال 3,538، أقل سعر في اليوم 3,503</span><span><b>- - -</b> السعر دلوقتي{px != null ? ' ' + n0(px) : ' مش متاح'}</span></p><p className="gf-key"><span><b className="up">أخضر</b> أعلى من السعر · <b className="dn">أحمر</b> أقل</span></p></>;
+const Key = ({ px }: { px: number | null }) => <><p className="gf-key lv"><span><b>• • •</b> 5,405 قمة إقفال (29 يناير) من GoldPrice.com (سعر فوري)، من إقفال لإقفال</span><span><b>• • •</b> 4,000 كان دعم، اتكسر 23 أكتوبر</span><span><b>• • •</b> 3,500 قاع 20 نوفمبر (سعر فوري): إقفال 3,538، أقل سعر في اليوم 3,503</span><span><b>- - -</b> السعر دلوقتي{px != null ? ' ' + n0(px) : ' مش متاح'}</span></p>{px != null ? <p className="gf-key"><span><b className="up">أخضر</b> أعلى من السعر · <b className="dn">أحمر</b> أقل</span></p> : null}</>;
+// The "targets above today's price" line is a fact about the price, so it is derived from the price, and it is not said at all without one.
+const targetsAbove = (px: number | null) => px == null ? '' : TARGETS.every(a => a.v > px) ? ' وأهداف آخر 2026 أعلى من السعر دلوقتي' : TARGETS.every(a => a.v <= px) ? ' وأهداف آخر 2026 تحت السعر دلوقتي' : ' وأهداف آخر 2026 ' + TARGETS.filter(a => a.v > px).length + ' منها فوق السعر دلوقتي والباقي تحته';
 const cairoDay = () => T(new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date()));
 
 // Overview block: price now, US rate, next event, chart. No verdict, no strength rating.
@@ -140,7 +142,7 @@ export function ForecastBoard() {
       <p className="gf-ex">آراء جهات منشورة، بتواريخها. آخر مراجعة {STAMP}.</p>
       <ForecastChart px={g.p} /><Key px={g.p} />
       <p className="gf-p">البنوك كتبت أهدافها وهي عارفة إن الفيدرالي هيرفع الفايدة (جولدمان واليو بي إس ذكروا الرفع صراحة)، وقالوا إن الذهب هيفضل تحت ضغط الأول، والصعود مربوط بتوقف الرفع وبدء التخفيض في 2027.</p>
-      <p className="gf-p">دي آراء بنوك بتواريخها، مش توقعنا. وأهداف آخر 2026 أعلى من السعر دلوقتي والمصادر ما شرحتش إزاي هتوصل لها. القرار قرارك.</p>
+      <p className="gf-p">دي آراء بنوك بتواريخها، مش توقعنا.{targetsAbove(g.p)} والمصادر ما شرحتش إزاي هتوصل لها. القرار قرارك.</p>
       {g.p != null ? <div className="gf-tb">{[...TARGETS].sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : x.n - y.n)).map(a => {
         const mid = a.hi ? (a.v + a.hi) / 2 : a.v; const gp = (mid / g.p - 1) * 100;
         return <div className="gf-tr" key={a.n}>
