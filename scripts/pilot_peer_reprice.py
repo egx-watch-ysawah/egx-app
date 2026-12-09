@@ -20,6 +20,19 @@ CUE = re.compile(r'\bq[13]\b|median|quartile|interpolat|\bmin\b|\bmax\b|مرة|�
 NUMR = re.compile(r'(?<![\d.,])\d+\.\d+(?![\d])')
 SKIPK = {'code', 'name_ar', 'review_status', 'url', 'peers', 'price_date', 'as_of', 'date', 'status', 'method', 'basis', 'tier', 'confidence_level', 'price_marker', 'width_definition'}
 
+# A row whose card values on a different method is not the peer-multiple refresh's to rewrite: peer multiples are not a
+# range for the bank required-return model, and a P/B band is not the range for a card that values on a P/E band. The row
+# keeps its own range and its own multiples; the price-derived marker and gap below still follow the new close. Every skip
+# is printed with the run so a row that stops moving is visible instead of silent.
+RANGE_KEPT = []
+
+def card_method(pb):
+    s = pb.get('method_ar') or ''
+    if 'العائد المطلوب' in s: return 'bank_model'
+    if 'مكرر ربحية' in s or 'مكرر الربحية' in s: return 'pe'
+    if 'قيمة دفترية' in s or 'مكرر الدفتر' in s: return 'pb'
+    return None
+
 
 def fmt_of(raw):
     lines = raw.split('\n'); ind = None
@@ -699,8 +712,12 @@ def run(root, dry=False, survey=False):
                     od = sc['date']; ar_old = '%d %s %d' % (int(od[8:]), MONTHS[int(od[5:7]) - 1], int(od[:4])); ar_new = '%d %s %d' % (int(as_of[8:]), MONTHS[int(as_of[5:7]) - 1], int(as_of[:4]))
                     if 'ومضاعفات' in (sc.get('label') or '') or ar_old in (sc.get('label') or ''):
                         sc['label'] = (sc.get('label') or '').replace(ar_old, ar_new); sc['date'] = as_of
-            rR['mult'] = {'low': nb[mk['low']], 'base': nb[mk['base']], 'high': nb[mk['high']]}; rR['mult_date'] = as_of; rR['mult_dates'] = dict(sorted(dates.items()))
-            rR['range'] = {'low': rnd(rR['base'] * nb[mk['low']], rR.get('dp', 2)), 'base': rnd(rR['base'] * nb[mk['base']], rR.get('dp', 2)), 'high': rnd(rR['base'] * nb[mk['high']], rR.get('dp', 2))}
+            _cm = card_method(pb)
+            if _cm == 'bank_model' or (_cm in ('pe', 'pb') and _cm != rR.get('method')):
+                RANGE_KEPT.append([code, _cm, rR.get('method')])
+            else:
+                rR['mult'] = {'low': nb[mk['low']], 'base': nb[mk['base']], 'high': nb[mk['high']]}; rR['mult_date'] = as_of; rR['mult_dates'] = dict(sorted(dates.items()))
+                rR['range'] = {'low': rnd(rR['base'] * nb[mk['low']], rR.get('dp', 2)), 'base': rnd(rR['base'] * nb[mk['base']], rR.get('dp', 2)), 'high': rnd(rR['base'] * nb[mk['high']], rR.get('dp', 2))}
             rR['width_pct'] = round((rR['range']['high'] / rR['range']['low'] - 1) * 100, 2)
             rR['marker'] = mark(Pl['price'], rR['range']['low'], rR['range']['high'])
             if rR['marker'] == 'below': rR['gap_pct'] = round((Pl['price'] / rR['range']['low'] - 1) * 100, 2)
@@ -785,3 +802,4 @@ if __name__ == '__main__':
         ok = [c for c, v in r.items() if 'skipped' not in v]; why = collections.Counter(re.sub(r'peer \w+', 'peer X', re.sub(r'[\d.]+', 'N', v['skipped']))[:90] for v in r.values() if 'skipped' in v)
         print(json.dumps({'eligible': ok, 'n': len(ok), 'reasons': why.most_common()}, ensure_ascii=False, indent=1))
     else: print(json.dumps({c: {k: v for k, v in x.items() if k != 'swaps'} for c, x in r.items()}, ensure_ascii=False, indent=1))
+    if RANGE_KEPT: print(json.dumps({'range_kept_method': RANGE_KEPT}, ensure_ascii=False), file=sys.stderr)
