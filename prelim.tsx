@@ -81,6 +81,19 @@ export function staleTail(n: number): string {
   if (n === 2) return 'ما عدا سهمين لسه واقفين عند إقفالات أقدم، والتحديث لسه ما وصلش لهم.';
   return 'ما عدا ' + n + ' أسهم لسه واقفة عند إقفالات أقدم، والتحديث لسه ما وصلش ليها.';
 }
+// The index file itself, dated: idx/source_status.json says when the index data last refreshed and whether the source is
+// answering. List rows can carry newer closes (the portfolio patch) while the constituent list and its reference closes
+// are older, so this line is about the index data, not the prices.
+export function IdxDated({ snap }: { snap?: string }) {
+  const [j, setJ] = useState<any>(null);
+  useEffect(() => { let on = true; fetch('idx/source_status.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(x => on && setJ(x)); return () => { on = false; }; }, []);
+  if (!j || j.status !== 'blocked') return null;
+  const d = String(j.last_ok || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
+  const sd = String(snap || '').slice(0, 10);
+  if (sd && d >= sd) return null;
+  return <p className="eg-note" data-idx-dated="1" style={{ margin: '4px 0' }}>بيانات الفهرس (القايمة والإقفالات المرجعية) آخر تحديث {arD(d)}: مصدرها Starta اتوقف عن الرد، والأسعار اللي تحت من آخر لقطة.</p>;
+}
 export function IdxBlockedNote({ tv, live, cur, stale, own }: { tv?: string; live?: boolean; cur?: string; stale?: number; own?: string }) {
   const [j, setJ] = useState<any>(null);
   useEffect(() => { let on = true; loadSS().then(x => on && setJ(x)); return () => { on = false; }; }, []);
