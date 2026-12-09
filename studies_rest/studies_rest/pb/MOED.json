@@ -2,19 +2,19 @@
   "code": "MOED",
   "name_ar": "المصرية لنظم التعليم الحديثة",
   "status": "range",
-  "price": 0.506,
+  "price": 0.499,
   "basis": "peer P/E (3 peers), TTM EPS 0.0073 on 1,005m shares (pre-swap)",
   "review_status": "DRAFT v2 after reviewer challenge",
   "range": {
-    "low": 0.114,
-    "base": 0.144,
+    "low": 0.115,
+    "base": 0.145,
     "high": 0.168
   },
-  "width_pct": 47.4,
+  "width_pct": 46.1,
   "width_definition": "high/low - 1",
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 201.2,
+  "above_range_pct": 197.0,
   "no_range_reason_ar": null,
   "reference_only": null,
   "eps": {
@@ -25,10 +25,10 @@
     "attributable_status": "standalone figures (subsidiary carried as investment); consolidated would differ"
   },
   "multiples": {
-    "low": 15.595,
-    "base": 19.71,
-    "high": 23.02,
-    "labels": "Q1 (15.595) / median (19.71) / Q3 (23.02) of 3 peers, percentile position p x (n-1); n=3 thin-peer exception (below the usual 4-6): full Q1-Q3 spread used because weak data gets a wide range; no discount on either end"
+    "low": 15.69,
+    "base": 19.9,
+    "high": 23.04,
+    "labels": "Q1 (15.69) / median (19.90) / Q3 (23.04) of 3 peers, percentile position p x (n-1); n=3 thin-peer exception (below the usual 4-6): full Q1-Q3 spread used because weak data gets a wide range; no discount on either end"
   },
   "peers": [
     {
@@ -39,26 +39,26 @@
     },
     {
       "name": "القاهرة للاستثمار - سيرا (مصر): تعليم",
-      "pe": 19.71,
-      "date": "2026-12-08",
+      "pe": 19.9,
+      "date": "2026-12-09",
       "source": "stockanalysis.com"
     },
     {
       "name": "تعليم لإدارة المدارس (مصر)",
-      "pe": 26.33,
-      "date": "2026-12-08",
+      "pe": 26.18,
+      "date": "2026-12-09",
       "source": "stockanalysis.com"
     }
   ],
   "peer_stats": {
     "n": 3,
-    "q1": 15.595,
-    "median": 19.71,
-    "q3": 23.02,
+    "q1": 15.69,
+    "median": 19.9,
+    "q3": 23.04,
     "note": "n=3 تحت الحد الأدنى المعتاد (4-6): استثناء قلة المقارنين، والنطاق من الربع الأول للربع الأعلى. القاهرة للخدمات التعليمية اتشالت لأن مكررها مشوه ببند غير متكرر وهي تابعة لسيرا. TALM feed cross-check 23.88; السهم السعودي بعملة مربوطة بالدولار."
   },
-  "headline_ar": "السعر 0.506 أعلى من النطاق التقريبي (0.114 إلى 0.168) بحوالي 201%.",
-  "method_ar": "الطريقة: مكرر الربحية من 15.595 لـ 23.02 مرة (من الربع الأول للربع الأعلى لـ 3 شركات، وده اجتهاد مش قاعدة) على ربح السهم 0.007 لآخر 12 شهر.",
+  "headline_ar": "السعر 0.499 أعلى من النطاق التقريبي (0.115 إلى 0.168) بحوالي 197%.",
+  "method_ar": "الطريقة: مكرر الربحية من 15.69 لـ 23.04 مرة (من الربع الأول للربع الأعلى لـ 3 شركات، وده اجتهاد مش قاعدة) على ربح السهم 0.007 لآخر 12 شهر.",
   "lines_ar": [
     "المقارنة بـ 3 شركات تعليم بس (اتنين في مصر وواحدة في السعودية بعملة مربوطة بالدولار)، فالنطاق استرشادي.",
     "الأرباح دي من نشاط التعليم بس. الشركة بتستحوذ على 90% من العرفة للتنمية والاستثمار مقابل حوالي 14.6 مليار سهم جديد (4.23 سهم لكل سهم عرفة)، والزيادة لسه متقيدتش لحد 28 نوفمبر 2026.",
@@ -112,8 +112,8 @@
     "Q1 figures standalone; consolidated post-swap would differ"
   ],
   "tier": 3,
-  "as_of": "2026-12-08",
-  "price_date": "2026-12-08",
+  "as_of": "2026-12-09",
+  "price_date": "2026-12-09",
   "pending_corporate_action": {
     "type": "combination_new_shares",
     "ex_date": null,
@@ -123,5 +123,5 @@
   },
   "below_range_pct": null,
   "base_date": "2026-11-26",
-  "mult_date": "2026-12-08"
+  "mult_date": "2026-12-09"
 }

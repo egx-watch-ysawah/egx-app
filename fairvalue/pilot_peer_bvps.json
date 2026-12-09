@@ -3265,6 +3265,23 @@
     "source": "store close 124.25 on 2026-11-26 / printed multiple 1.64 (error up to +-0.30%)",
     "base_date": "2026-11-26"
    }
+  },
+  "VALU": {
+   "FWRY": {
+    "eps": 1.040532365396249,
+    "source": "store close 17.2 on 2026-11-26 / printed multiple 16.53 (error up to +-0.03%)",
+    "base_date": "2026-11-26"
+   },
+   "CNFN": {
+    "eps": 0.2126,
+    "source": "inputs.json CNFN base (field:eps.main)",
+    "base_date": "2026-11-26"
+   },
+   "BTFH": {
+    "eps": 0.12471264367816093,
+    "source": "store close 2.17 on 2026-11-26 / printed multiple 17.4 (error up to +-0.03%)",
+    "base_date": "2026-11-26"
+   }
   }
  }
 }
