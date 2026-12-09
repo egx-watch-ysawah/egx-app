@@ -1,0 +1,29 @@
+name: caller-check
+# Nothing in this repo may exist with no consumer: a script no workflow runs, a data file no code reads,
+# an export nothing uses. Each of those shipped a real defect in December 2026.
+#
+# This runs as its own workflow on purpose. It must fail loudly and be visible, and it must never sit on the
+# path that publishes the close: a failed close build leaves the site on yesterday's data, and a new test
+# must not become the thing that freezes the site, least of all on its first live runs when a false positive
+# is most likely. The allowlist in scripts/caller_allow.json carries a baseline count and an empty-by date,
+# and growth fails the check, so the list cannot become the thing it was meant to prevent.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "15 6 * * *"
+permissions:
+  contents: read
+concurrency:
+  group: caller-check
+jobs:
+  caller:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Every script, data file and export must have a consumer
+        run: python3 scripts/caller_check.py .
