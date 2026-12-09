@@ -94,12 +94,15 @@ export function IdxDated({ snap }: { snap?: string }) {
   if (sd && d >= sd) return null;
   return <p className="eg-note" data-idx-dated="1" style={{ margin: '4px 0' }}>بيانات الفهرس (القايمة والإقفالات المرجعية) آخر تحديث {arD(d)}: مصدرها Starta اتوقف عن الرد، والأسعار اللي تحت من آخر لقطة.</p>;
 }
-export function IdxBlockedNote({ tv, live, cur, stale, own }: { tv?: string; live?: boolean; cur?: string; stale?: number; own?: string }) {
+export function IdxBlockedNote({ tv, live, cur, stale, own, storeAsOf }: { tv?: string; live?: boolean; cur?: string; stale?: number; own?: string; storeAsOf?: string }) {
   const [j, setJ] = useState<any>(null);
   useEffect(() => { let on = true; loadSS().then(x => on && setJ(x)); return () => { on = false; }; }, []);
   if (!j || j.status !== 'blocked' || live) return null;
   const rawD = String(j.last_ok || '').slice(0, 10);
   const ownD = /^\d{4}-\d{2}-\d{2}$/.test(String(own || '').slice(0, 10)) ? String(own).slice(0, 10) : '';
-  const d = arD(tv && ownD && ownD > rawD ? ownD : rawD); // a stock page names the stock's own date, never an older chain date
-  return <p className="eg-note" role="status" data-idx-blocked="1" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee' }}>{tv ? (d ? 'التاريخ الرسمي عندنا لحد ' + d + '، و' : '') + 'لسه ما نزلش عندنا ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + '. إقفال ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + ' من TradingView.' : d ? (cur && stale && cur > rawD ? 'أسعار القايمة لحد إقفال ' + arD(cur) + '، ' + staleTail(stale) : ownD ? 'سعر إقفال السهم ده لسه واقف عند ' + arD(ownD) + '، والتحديث لسه ما وصلش له.' : 'أسعار إقفال القايمة لحد ' + d + '، والتحديث لسه ما وصلش') : 'تحديث أسعار القايمة لسه ما وصلش'}</p>;
+  const d = arD(tv && ownD && ownD > rawD ? ownD : rawD);
+  // the official date the first clause names is the store's own as_of, never the intraday session date: with the intraday
+  // close in hand the sentence used to read "the official date here is 9 December, and 09/12 has not arrived" on the same line.
+  const stD = /^\d{4}-\d{2}-\d{2}$/.test(String(storeAsOf || '').slice(0, 10)) ? String(storeAsOf).slice(0, 10) : rawD; // a stock page names the stock's own date, never an older chain date
+  return <p className="eg-note" role="status" data-idx-blocked="1" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee' }}>{tv ? (stD ? 'التاريخ الرسمي عندنا لحد ' + arD(stD) + '، و' : '') + 'لسه ما نزلش عندنا ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + '. إقفال ' + tv.slice(8, 10) + '/' + tv.slice(5, 7) + ' من TradingView.' : d ? (cur && stale && cur > rawD ? 'أسعار القايمة لحد إقفال ' + arD(cur) + '، ' + staleTail(stale) : ownD ? 'سعر إقفال السهم ده لسه واقف عند ' + arD(ownD) + '، والتحديث لسه ما وصلش له.' : 'أسعار إقفال القايمة لحد ' + d + '، والتحديث لسه ما وصلش') : 'تحديث أسعار القايمة لسه ما وصلش'}</p>;
 }
