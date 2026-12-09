@@ -23,6 +23,8 @@ const adt = (iso: string) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso); r
 const n0 = (v: number) => Math.round(v).toLocaleString('en-US');
 const pc = (v: number) => (v > 0 ? '▲ +' : v < 0 ? '▼ ناقص ' : '') + Math.abs(v).toFixed(0) + '%';
 const cl = (v: number) => (v > 0 ? 'up' : v < 0 ? 'dn' : 'gr');
+// Every macro reading carries its own as-of date, and a date that is not today says so instead of looking like this morning's (9 Dec 2026).
+const asOfAr = (d: string, today: string) => arD(d) + (d === today ? '' : ' · مش النهارده');
 const T = (iso: string) => Date.parse(iso + 'T00:00:00Z');
 const FALLBACK = { p: 3638, src: 'gold-api، ' + STAMP };
 
@@ -96,12 +98,12 @@ export function VerdictVisual() {
   const cairoToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
   const fw0 = m && m.fedWatch ? m.fedWatch : null;
   const fw = fw0 && fw0.meeting >= cairoToday ? fw0 : null; // freshness gate: never show odds for a past meeting
-  const meetD = fw ? fw.meeting : (!m ? '2026-12-09' : null); // fixed date only while the macro file has not loaded
+  const meetD = fw ? fw.meeting : null; // no meeting date when the macro file is missing: an absent date is honest, a fixed one is not
   const wdLine = (d: string) => new Intl.DateTimeFormat('ar-EG', { weekday: 'long', timeZone: 'Africa/Cairo' }).format(new Date(d + 'T12:00:00Z')) + ' ' + arD(d);
   return <section className="gd-card gf" id="gld-verdict"><h3>الذهب بالأرقام</h3>
     <div className="gf-t3 two">
       <span><i>سعر الأونصة دلوقتي</i><b className="gr" dir="ltr">{g.live ? g.p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : n0(g.p)}</b><em>دولار · {g.live ? 'gold-api لايف' : g.src}</em></span>
-      <span><i>الفايدة الأمريكية</i><b className="gr" dir="ltr">{m ? m.fedRate.lower.toFixed(2) + '–' + m.fedRate.upper.toFixed(2) + '%' : '3.75–4.00%'}</b><em>{m ? arD(m.fedRate.through) : STAMP}</em></span>
+      <span><i>الفايدة الأمريكية</i><b className="gr" dir="ltr">{m ? m.fedRate.lower.toFixed(2) + '–' + m.fedRate.upper.toFixed(2) + '%' : 'مش متاحة'}</b><em>{m ? asOfAr(m.fedRate.through, cairoToday) : 'قراءة الفايدة مش متاحة دلوقتي'}</em></span>
     </div>
     <div className="gf-evs">
       <div className="gf-e3">{meetD && <span className="gf-dd"><b dir="ltr">{dd(meetD)}</b><small>يوم</small></span>}
@@ -273,13 +275,15 @@ const RG_CSS = `.rg-det{margin-top:12px;background:#0b0f12;border-radius:12px}.r
 
 export function GoldFacts() {
   const m = useMacro();
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+  // No macro file, no numbers: the card says the readings are not available rather than printing a last-known value that reads as this morning's.
   return <div className="gf">
     <section className="gd-card"><h3>الفايدة والدولار</h3>
-      <div className="gf-t3">
-        <span className="gf-w"><i>الفايدة الأمريكية</i><b dir="ltr">{m ? m.fedRate.lower.toFixed(2) + '–' + m.fedRate.upper.toFixed(2) + '%' : '3.75–4.00%'}</b><em>{m ? arD(m.fedRate.through) : STAMP}</em></span>
-        <span><i>العائد الحقيقي</i><b dir="ltr">{m ? m.realYield.value.toFixed(2) + '%' : '2.79%'}</b><em>{m ? arD(m.realYield.through) : '24 نوفمبر'}</em></span>
-        <span><i>مؤشر الدولار الواسع (مش DXY)</i><b dir="ltr">{m ? m.dollarIndex.value.toFixed(2) : '123.60'}</b><em>{m ? arD(m.dollarIndex.through) : '20 نوفمبر'}</em></span>
-      </div>
+      {!m ? <p className="gf-e">قراءات الفايدة والدولار مش متاحة دلوقتي، فمش بنعرض أرقام.</p> : <div className="gf-t3">
+        <span className="gf-w"><i>الفايدة الأمريكية</i><b dir="ltr">{m.fedRate.lower.toFixed(2) + '–' + m.fedRate.upper.toFixed(2) + '%'}</b><em>{asOfAr(m.fedRate.through, today)}</em></span>
+        <span><i>العائد الحقيقي</i><b dir="ltr">{m.realYield.value.toFixed(2) + '%'}</b><em>{asOfAr(m.realYield.through, today)}</em></span>
+        <span><i>مؤشر الدولار الواسع (مش DXY)</i><b dir="ltr">{m.dollarIndex.value.toFixed(2)}</b><em>{asOfAr(m.dollarIndex.through, today)}</em></span>
+      </div>}
       <p className="gf-e gf-lk"><span>الفايدة: آخر رفع 16 سبتمبر</span>{F('https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm', 'الفيدرالي')}<span>العائد الحقيقي</span>{F('https://fred.stlouisfed.org/series/DFII10', 'FRED DFII10')}<span>الدولار</span>{F('https://fred.stlouisfed.org/series/DTWEXBGS', 'FRED DTWEXBGS')}</p>
     </section>
     <GoldScenario />
