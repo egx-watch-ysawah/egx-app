@@ -90,6 +90,7 @@ jobs:
           python3 scripts/pb_restore_lines.py /tmp/pb_main studies_rest/studies_rest/pb
           python3 scripts/sensitivity_price_sync.py "$PWD"   # "والسعر عليها X مرة" in pb sensitivity.label_ar follows the repriced price (pilot_peer_reprice runs before the price moves)
           python3 scripts/headline_price_sync.py "$PWD"   # headline "السعر X" = pb price (2 decimals from stored, real tick decimals below 1); cards whose template is not rendered by pb_reprice kept the old close price
+          python3 scripts/headline_guard.py "$PWD"   # a card prints no position claim the live price contradicts: the headline is withdrawn, the card keeps its lines, and the log names both numbers and both dates. Reports, never fails the build
           python3 scripts/unconfirmed_flags.py "$PWD" "$S"
           python3 scripts/price_only_sync.py "$PWD"   # a card price follows the store close whatever the range does (withheld, no base, hand reason, no range); ranges_reprice and pb_reprice both skip those rows
           python3 scripts/pages_price_sync.py "$PWD"   # study pages follow the card prices the same build wrote, so a page can never sit on an older close than its card
