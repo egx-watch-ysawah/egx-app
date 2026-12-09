@@ -16,6 +16,30 @@ fs.rmSync('dist/c', { recursive: true, force: true });
 await build({ entryPoints: ['main.tsx'], bundle: true, splitting: true, format: 'esm', outdir: 'dist', entryNames: 'app', chunkNames: 'c/[hash]', minify: true, loader: { '.css': 'css' }, define: { 'process.env.NODE_ENV': '"production"' }, target: 'es2019', logLevel: 'warning' });
 const stamp = Date.now().toString(36);
 for (const f of ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']) fs.copyFileSync(f, 'dist/' + f);
+// store index guard: close-build rebuilds store/index.json from the store files in the same job, so a row only falls
+// behind when something else touched a store file. The store file is the newer truth: repair from it and carry on,
+// never freeze the build. The other direction, an index row ahead of its store file, means something wrote the index
+// without the data behind it, so it is reported and left alone.
+try {
+  const ixG = JSON.parse(fs.readFileSync('store/index.json', 'utf8')).rows || {};
+  const manG = JSON.parse(fs.readFileSync('store/manifest.json', 'utf8')).rows || [];
+  const asOf = c => { try { return JSON.parse(fs.readFileSync('store/' + c + '.json', 'utf8')).as_of; } catch { return null; } };
+  const behind = [], ahead = [];
+  for (const r of manG) {
+    if (r.status === 'none') continue;
+    const sa = asOf(r.code), ia = ixG[r.code] && ixG[r.code].as_of;
+    if (!sa || !ia) continue;
+    if (String(sa) > String(ia)) behind.push(r.code + ' (store ' + sa + ' > index ' + ia + ')');
+    else if (String(sa) < String(ia)) ahead.push(r.code + ' (index ' + ia + ' > store ' + sa + ')');
+  }
+  if (behind.length) {
+    console.log('store index repair: ' + behind.length + ' row(s) behind the store, rebuilding the index from the store files: ' + behind.join(', '));
+    const { execFileSync } = await import('child_process');
+    execFileSync('node', ['scripts/store_index.mjs'], { stdio: 'inherit' });
+  }
+  if (ahead.length) console.log('WARNING: store index row ahead of its store file, left as it is: ' + ahead.join(', '));
+  if (!behind.length && !ahead.length) console.log('store index guard: every row matches its store file');
+} catch (e) { console.warn('WARNING: store index guard could not run: ' + e.message); }
 if(fs.existsSync('idx'))fs.cpSync('idx','dist/idx',{recursive:true}); if(fs.existsSync('store'))fs.cpSync('store','dist/store',{recursive:true}); for(const f of ['ui_inputs.json','card_templates.json','market_multiple_cards.json','ranges_slim.json'])if(fs.existsSync('fairvalue/'+f)){fs.mkdirSync('dist/fairvalue',{recursive:true});fs.copyFileSync('fairvalue/'+f,'dist/fairvalue/'+f);} if(fs.existsSync('fundamentals.json'))fs.copyFileSync('fundamentals.json','dist/fundamentals.json'); if(fs.existsSync('news.json'))fs.copyFileSync('news.json','dist/news.json'); if(fs.existsSync('fundamentals_rest.json'))fs.copyFileSync('fundamentals_rest.json','dist/fundamentals_rest.json'); if(fs.existsSync('studies_rest'))fs.cpSync('studies_rest','dist/studies_rest',{recursive:true});
 // card_templates split for the page: index.json (shared grammar and slots) plus rows/<CODE>.json (one card's row), byte-exact from the monolith the engineer ships.
 try { const { emitSplit } = await import('./scripts/split_card_templates.mjs'); const sp = emitSplit('fairvalue/card_templates.json', 'dist/fairvalue/card_templates'); console.log('card_templates split: ' + sp.codes + ' rows · index ' + sp.indexBytes + ' B · rows ' + sp.rowBytes + ' B'); } catch (e) { console.warn('WARNING: card_templates split not emitted: ' + e.message); }
