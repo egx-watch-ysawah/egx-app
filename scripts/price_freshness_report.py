@@ -31,7 +31,7 @@ for f in cards:
         continue
     behind.append((code, cdate, ldate, d.get('price'), lclose, 'no range' if d.get('range') is None else 'range'))
 
-print('price freshness: %d cards, %d on the latest store close, %d behind, %d with no store bars'
+print('price freshness: %d cards, %d on their own store close, %d cards behind their own store, %d with no store bars'
       % (len(cards), same, len(behind), len(nodata)))
 for code, cdate, ldate, cprice, lclose, why in behind:
     print('  BEHIND %-6s card %s (%s) latest store %s (%s) %s' % (code, cdate or 'none', cprice, ldate, lclose, why))
@@ -42,6 +42,6 @@ if nodata:
 newest = max([d for _, d in storelag], default='')
 lag = sorted([x for x in storelag if x[1] < newest])
 if lag:
-    print('  STORE BEHIND the %s session: %s' % (newest, ' '.join('%s (%s)' % x for x in lag)))
+    print('  STORE LAGGING the newest session, not a card fault: ' + ', '.join("%s's store ends %s" % (c, d) for c, d in lag))
 # hard gate: only a card behind its own store fails; no-store-bars and store lag are printed, not failed
 sys.exit(1 if behind else 0)
