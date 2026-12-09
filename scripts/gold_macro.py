@@ -125,10 +125,20 @@ def main():
     hi20, lo20 = hlo(20); hi5, lo5 = hlo(5)
     if not (500 <= lo5 <= hi5 <= hi20 <= 10000 and 500 <= lo20 <= hi20): raise SystemExit('levels insane')
 
+    # The Fed publishes a decision hours before FRED's daily series carries it, and a hand-recorded decision
+    # must not be undone by a run that reads the older band: the later 'through' wins, and the decision block
+    # is carried forward so the page can state what was decided instead of odds about a meeting that has happened.
+    try: prev = json.load(open('gold/macro.json'))
+    except Exception: prev = None
+    last_decision = prev.get('lastDecision') if isinstance(prev, dict) else None
+    band = {'lower': fed_l['value'], 'upper': fed_u['value'], 'through': fed_u['through']}
+    if isinstance(last_decision, dict) and str(last_decision.get('date', '')) > str(band['through']):
+        band = {'lower': last_decision['lower'], 'upper': last_decision['upper'], 'through': last_decision['date']}
+
     cairo_now = datetime.datetime.now(CAIRO)
     doc = {
         'kind': 'gold-macro', 'builtAt': cairo_now.strftime('%Y-%m-%d %H:%M'), 'builtAtTs': int(cairo_now.timestamp() * 1000),
-        'fedRate': {'lower': fed_l['value'], 'upper': fed_u['value'], 'through': fed_u['through']},
+        'fedRate': band,
         'realYield': {'value': ry['value'], 'through': ry['through']},
         'dollarIndex': {'value': round(dxy['value'], 2), 'through': dxy['through']},
         'fedWatch': fw,
@@ -140,6 +150,7 @@ def main():
             'fedWatch': 'CME 30-day fed funds futures, meeting-month contract (Yahoo) + FRED DFF',
             'levels': 'COMEX GC=F daily (Yahoo Finance)'}
     }
+    if last_decision: doc['lastDecision'] = last_decision
     # Write only when content changed, so the bot does not commit on every run (builtAt/builtAtTs always change).
     try: old = json.load(open('gold/macro.json'))
     except Exception: old = None
