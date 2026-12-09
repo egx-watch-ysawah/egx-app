@@ -56,6 +56,9 @@
 .eg-h{font-size:26px;font-weight:800}
 .gd-lead,.eg-note{line-height:1.95}
 .eg-note a,.eg-lead a{padding-block:6px;display:inline-block}
+/* the source link inside the news box must read as a link, not a grey label: the 2026 theme
+   paints every anchor #c1c5cb, so this one rule puts the accent and the underline back */
+html:not([data-theme=light]) body .eg-exb .eg-note a.eg-src,.eg-exb .eg-note a.eg-src{color:#8dbbff!important;text-decoration-line:underline!important;text-decoration-color:#8dbbff99!important;text-underline-offset:3px}
 .tk{-webkit-backdrop-filter:none;backdrop-filter:none;background:#080d16f7;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
 .ab{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0a0f1af7}
 .eg-tabs,.eg-back{-webkit-backdrop-filter:none;backdrop-filter:none}
