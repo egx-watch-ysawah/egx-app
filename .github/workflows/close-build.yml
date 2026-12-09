@@ -117,9 +117,6 @@ jobs:
         run: |
           python3 scripts/price_check.py .
           python3 scripts/pages_price_check.py .
-      - name: 6c. Price freshness gate, fails when a card with store bars is not on the latest store close (cards with no store bars never fail it)
-        if: steps.gate.outputs.run == 'true'
-        run: python3 scripts/price_freshness_report.py .
       - name: 7. Comeback check for the 45 removed codes (report only, writes comeback_report.json, never touches the universe or any stock file, a failure only warns)
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
@@ -135,6 +132,9 @@ jobs:
           git commit -q -m "data: close build $S"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
           echo "push failed 3 times"; exit 1
+      - name: 8. Price freshness gate, AFTER the commit and push so the data goes live first; fails the run visibly when a card with store bars is not on the latest store close (cards with no store bars never fail it)
+        if: steps.gate.outputs.run == 'true'
+        run: python3 scripts/price_freshness_report.py .
       - name: Open the blocked issue when the TradingView fetch stopped
         if: failure() && steps.fetch.outcome == 'failure'
         run: |
