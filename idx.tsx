@@ -13,7 +13,7 @@ import { fetchEgx30Q, fetchLevelQ } from './egx30';
 import { inSessionNow, marketOpenNow, SESSION_CLOSE, baseCloseDate, prevTradingDay } from './feed';
 import { useLiveStore, overlayRows as overlay } from './livestore';
 import { RefreshBar } from './refresh';
-import { useLivePrices, wildRow, rankMarket, scopeAr, staleMembers, ageMin, marketCountAr } from './livepx';
+import { useLivePrices, wildRow, rankMarket, scopeAr, staleMembers, ageMin, priceFileCountAr } from './livepx';
 import { getLc } from './ui2026/HomePanel';
 import { Link, useParams } from './shim';
 import { StockChart } from './Chart';
@@ -293,19 +293,45 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const allRows = rows.concat(noLive);
   const nShown = rows.filter((r: any) => r.live && !(r.over || wildRow(lpf, r.code, r.chg))).length;
   const TOT = U && U.ok && (U as any).total > 0 ? (U as any).total : rows.length; // the universe the line above names, so the counts below add up to it
-  const MK = marketCountAr(lpf, U && U.ok ? (U as any).total : undefined); // the whole market in one sentence: the total, the live count, and the held-back ones by reason
+  // One coverage figure for the page, counting the rows this page shows: price with a change, price without one, and how
+  // many of the universe are not on this list. The whole-market count lives in the note, said about the price file.
+  const COV = (() => {
+    if (!(rows.length > 0)) return '';
+    const wl = (r: any) => !!(r.over || wildRow(lpf, r.code, r.chg));
+    if (inSessionNow()) {
+      const n = rows.filter((r: any) => r.live && !wl(r)).length;
+      const o = rows.filter(wl).length;
+      const m = rows.filter((r: any) => !wl(r) && !r.live && r.price == null).length;
+      const dt = LD ? LD.slice(5).split('-').reverse().join('/') : '';
+      const c = rows.filter((r: any) => !r.live && !wl(r) && !!LD && r.date === LD).length;
+      const z = rows.length - n - o - c;
+      if (n === 0) return 'مفيش أسعار دلوقتي، والأسعار ' + (d.nLive ? 'لآخر جلسة من غير نسبة' : 'والنسب لآخر جلسة') + (o > 0 ? '، و' + o + ' سهم حركتهم فوق حد التداول فمش بنعرض لهم نسبة' : '') + (m > 0 ? '، و' + m + ' سهم مفيش سعر لقطة ليهم في القايمة دي' : '') + '.';
+      return n + ' من ' + rows.length + ' سهم في القايمة عليهم ' + (marketOpenNow() ? 'سعر لحظي دلوقتي' : 'آخر لقطة سعر (السوق قفل)') + (c > 0 ? '، و' + c + ' سهم بسعر إقفال' + (dt ? ' ' + dt : '') + ' من غير نسبة' : '') + (z > 0 ? '، و' + z + ' سهم ' + (dt ? 'تاريخ إقفالهم مختلف عن ' + dt + ' أو ناقص' : 'من غير نسبة') : '') + (o > 0 ? '، و' + o + ' سهم حركتهم فوق حد التداول فمش بنعرض لهم نسبة' : '') + (m > 0 ? '، و' + m + ' سهم مفيش سعر لقطة ليهم في القايمة دي' : '') + '.';
+    }
+    if (nq) return '';
+    const bd = dmC(LD);
+    const pxOn = (r: any) => !wl(r) && r.price != null;
+    const nA = allRows.filter((r: any) => pxOn(r) && showPct(r) !== null).length;
+    const nPO = allRows.filter((r: any) => pxOn(r) && showPct(r) === null).length;
+    const nO = allRows.filter(wl).length;
+    const nMiss = allRows.filter((r: any) => !wl(r) && r.price == null).length;
+    const nX = Math.max(0, TOT - allRows.length);
+    return (nA > 0 ? nA + ' من ' + allRows.length + ' سهم في القايمة عليهم ' + tvPhrase(tvcL, 'سعر لقطة ' + atDm + ' الساعة ' + hmC(atIso)) + ' وتغيّر من إقفال ' + bd : nPO + ' من ' + allRows.length + ' سهم في القايمة عليهم سعر وتغيّر إقفال ' + bd) + (nPO > 0 ? '، و' + nPO + ' سهم بسعر من غير نسبة' : '') + (nO > 0 ? '، و' + nO + ' سهم حركتهم فوق حد التداول فمش بنعرض لهم نسبة' : '') + (nMiss > 0 ? '، و' + nMiss + ' سهم مفيش سعر لقطة ليهم في القايمة دي' : '') + (nX > 0 ? '، و' + nX + ' سهم من ' + TOT + ' مش في القايمة دي' : '') + '.';
+  })();
+  const MKF = priceFileCountAr(lpf, U && U.ok ? (U as any).total : undefined); // the price file's own count, for the note
   const chip = (id: 'val' | 'up' | 'down', n: string) => <button type="button" className={'eg-chip' + (sort === id ? ' on' : '')} onClick={() => setSort(id)}>{n}</button>;
   return <div className="eg-pad ix">
     <h2 className="eg-h">{title} <span className="ix-n">{nq ? '· نتايج البحث (' + rows.length + ')' : U && U.ok ? (which === 'egx30' ? '(' + U.n30 + ' سهم)' : '(' + U.n70 + ' من 70)') : ''}</span></h2>
     <UniSub u={U} />
     {which === 'egx30' ? <Ix30 sess={((d.rows || []).find((r: any) => r.date) || {}).date} /> : <Ix70 sess={((d.rows || []).find((r: any) => r.date) || {}).date} />}
     <RefreshBar tvClose={tvcL} none={inSessionNow() && !nShown} at={nShown ? atIso : undefined} src={nShown ? d.src : undefined} closeDate={dmC(LD)} closeOnly={!inSessionNow() && !nShown} />
-    {MK ? <p className="eg-note" style={{ margin: '4px 0' }}>{MK}</p> : null}
+    {COV ? <p className="eg-note" style={{ margin: '4px 0' }}>{COV}</p> : null}
     <IdxDated snap={fileAt} />
 
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث عن سهم" autoComplete="off" /></label>
     <ListNote line="الحالة وصف للسعر من المتوسطات، مش توصية." date={nShown > 0 && atDm ? atDm : !inSessionNow() && d.snap && snapD ? snapD : LD ? LD.slice(5).split('-').reverse().join('/') : ''}>
       <p>الأسعار: {!inSessionNow() && d.snap && snapD ? (tvAllFinalWord(d.rows, d.asof) || tvPhrase(tvcL, 'لقطة ' + snapD + ' الساعة ' + hmC(d.asof) + ' (مش إقفال، ومش لحظي)')) + '، والتغيّر من إقفال ' + dmC(LD) : stampNote(atIso, d.src === 'tv' ? 30 : 20)}. التغيّر يومي. الحالة وصف للسعر من متوسط 200 و50 جلسة، مش توصية.{which === 'egx70' ? ' ' + d.note70 : ''}</p>
+      {MKF ? <p>{MKF}</p> : null}
       <p>الدايرة = عدد الفحوص الفنية الإيجابية من 5 (اتجاه طويل، متوسط، ماكد، RSI، حجم). الخط = إقفال آخر 30 جلسة.</p>
     </ListNote>
     <div className="eg-chips">{chip('val', 'الأعلى تداولًا')}{chip('up', 'الأكثر ارتفاعًا')}{chip('down', 'الأكثر هبوطًا')}</div>
@@ -313,7 +339,6 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
     <p className="eg-note ix-lg"><b>الحجم:</b> عدد الأسهم اللي اتداولت. <b>القيمة:</b> فلوس التداول بالمليون جنيه.</p>
     <p className="chp-x">{xHome.value} {xList.score}</p>
     {!inSessionNow() && tvcL.n > 0 && tvcL.date && LD && tvcL.date > LD ? <p className="eg-note">{'العلامات (فوق وتحت 200 و50) والقراءة الفنية هنا محسوبة على إقفال ' + dmAr(LD) + '، وصفحة السهم محسوبة على إقفال ' + dmAr(tvcL.date)}.</p> : null}
-    {inSessionNow() && rows.length > 0 ? (() => { const wl = (r: any) => !!(r.over || wildRow(lpf, r.code, r.chg)); const n = rows.filter((r: any) => r.live && !wl(r)).length; const o = rows.filter(wl).length; const m = rows.filter((r: any) => !wl(r) && !r.live && r.price == null).length; const dtI = LD; const dt = dtI.slice(5).split('-').reverse().join('/'); const c = rows.filter((r: any) => !r.live && !wl(r) && !!dtI && r.date === dtI).length; const z = rows.length - n - o - c; return n === 0 ? <p className="eg-note" style={{ margin: '4px 0' }}>مفيش أسعار دلوقتي، والأسعار {d.nLive ? 'لآخر جلسة من غير نسبة' : 'والنسب لآخر جلسة'}{o > 0 ? '، و' + o + ' سهم حركتهم فوق حد التداول فمش بنعرض لهم نسبة' : ''}{m > 0 ? '، و' + m + ' سهم مفيش سعر لقطة ليهم في القايمة دي' : ''}.</p> : n < rows.length ? <p className="eg-note" style={{ margin: '4px 0' }}>{n} من {rows.length} سهم عليهم {marketOpenNow() ? 'سعر لحظي دلوقتي' : 'آخر لقطة سعر (السوق قفل)'}{c > 0 ? '، و' + c + ' سهم بسعر إقفال' + (dt ? ' ' + dt : '') + ' من غير نسبة' : ''}{z > 0 ? '، و' + z + ' سهم ' + (dt ? 'تاريخ إقفالهم مختلف عن ' + dt + ' أو ناقص' : 'من غير نسبة') : ''}{o > 0 ? '، و' + o + ' سهم حركتهم فوق حد التداول فمش بنعرض لهم نسبة' : ''}{m > 0 ? '، و' + m + ' سهم مفيش سعر لقطة ليهم في القايمة دي' : ''}.</p> : null; })() : null}{!inSessionNow() && rows.length > 0 && !nq ? (() => { const wl = (r: any) => !!(r.over || wildRow(lpf, r.code, r.chg)); const bd = dmC(LD); const pxOn = (r: any) => !wl(r) && r.price != null; const nA = allRows.filter((r: any) => pxOn(r) && showPct(r) !== null).length; const nPO = allRows.filter((r: any) => pxOn(r) && showPct(r) === null).length; const nO = allRows.filter(wl).length; const nMiss = allRows.filter((r: any) => !wl(r) && r.price == null).length; const nX = Math.max(0, TOT - allRows.length); return <p className="eg-note" style={{ margin: '4px 0' }}>{nA > 0 ? nA + ' من ' + TOT + ' سهم عليهم ' + tvPhrase(tvcL, 'سعر لقطة ' + atDm + ' الساعة ' + hmC(atIso)) + ' وتغيّر من إقفال ' + bd : nPO + ' من ' + TOT + ' سهم عليهم سعر وتغيّر إقفال ' + bd}{nPO > 0 ? '، و' + nPO + ' سهم بسعر من غير نسبة' : ''}{nO > 0 ? '، و' + nO + ' سهم حركتهم فوق حد التداول فمش بنعرض لهم نسبة' : ''}{nMiss > 0 ? '، و' + nMiss + ' سهم مفيش سعر لقطة ليهم في القايمة دي' : ''}{nX > 0 ? '، و' + nX + ' سهم في الكون مش في القايمة دي' : ''}.</p>; })() : null}
     <IdxBlockedNote live={nShown > 0} cur={LD || undefined} stale={LD ? rows.filter((r: any) => r.date && r.date < LD).length : 0} />
     <ListHead mid="آخر 30 جلسة" />
     {nq && rows.length === 0 && <p className="eg-note">مفيش سهم بالاسم ده في EGX 30 أو EGX 70.</p>}

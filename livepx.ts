@@ -97,6 +97,18 @@ export function marketCountAr(f: LiveFile, total?: number): string {
   return 'الأسعار على ' + live + ' سهم من ' + total + (held > 0 ? '، و' + held + ' سهم مفيش ليهم سعر دلوقتي' + why : '') + '.';
 }
 
+// The same count as marketCountAr, but said about the price file rather than about the page, for the note where the
+// filters are explained. Naming the file keeps it from being read as a second figure for what the rows show.
+export function priceFileCountAr(f: LiveFile, total?: number): string {
+  if (!f || !f.prices || !total || total <= 0) return '';
+  const live = Object.keys(f.prices).filter(c => { const x: any = (f.prices as any)[c]; return x && x.price > 0; }).length;
+  if (!(live > 0)) return '';
+  const held = Math.max(0, total - live);
+  const hb = heldByReason(f);
+  const why = hb && hb.held === held ? ': ' + reasonsAr(hb.reasons) : '';
+  return 'في ملف الأسعار: ' + live + ' من ' + total + ' سهم عليهم سعر' + (held > 0 ? '، و' + held + ' من غير سعر' + why : '') + '.';
+}
+
 export const ageMin = (iso: string) => { const t = Date.parse(iso); return isNaN(t) ? Infinity : (Date.now() - t) / 60000; };
 // A usable live row: in session, listed, not held back, numbers valid. lastClose is the shipped close; a prev that is far from it means the feed and our close disagree, so keep the old close.
 export function liveRow(f: LiveFile, k: string, lastClose?: number): { r: LivePx; stale: boolean } | null {
