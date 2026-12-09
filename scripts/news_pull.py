@@ -177,7 +177,11 @@ def build(code, items, now, max_items):
     if not rows:
         return None
     shown = rows[:max_items]
+    # Each item carries its own date, so a page can name the newest disclosure's date without parsing
+    # the sentence, and without falling back to news_as_of_ar, which is the pull's own stamp and not the
+    # newest item's date (BONY on 9 December: stamp today, newest disclosure 16 November).
     checks = [{'text': 'إفصاح رسمي (%s، %s): %s. %s.' % (ar_date(r['dt']), ar_time(r['dt']), r['subject'], r['doc']),
+               'date_ar': ar_date(r['dt']),
                'url': r['url']} for r in shown]
     d_first, d_last = rows[-1]['dt'], rows[0]['dt']
     span = ar_date(d_first) if d_first.date() == d_last.date() else '%s لحد %s' % (ar_date(d_first), ar_date(d_last))
