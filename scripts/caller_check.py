@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Caller check: nothing in this repo may exist with no consumer.
+
+Three shapes, each of which shipped a real defect in December 2026:
+  script - a script no workflow and no other script runs (headline_regions.py changed zero rows for days
+           because nothing called it; the fix existed and had no caller)
+  data   - a data file no code reads (root news.json went fourteen days stale because nothing wrote it
+           and nobody owned it)
+  export - an exported symbol nothing uses (a fix with no caller looks exactly like a working fix)
+
+Two rules that this check learned the hard way, both worth keeping:
+  * A dynamic name is a caller. 230 files named flow_combo_<CODE>.json are read by a path the code builds
+    at runtime, so a literal search for the filename finds nothing. Treat a computed name as referenced,
+    or the check cries wolf and gets switched off.
+  * A grandfathered entry must name who removes it and by when. scripts/caller_allow.json carries a
+    baseline count and an empty-by date, and growth fails the build, so the allowlist cannot become the
+    thing it was meant to prevent.
+
+Run: python3 scripts/caller_check.py .
+Exit 0 when every item has a consumer or sits on the allowlist; exit 1 otherwise.
+"""
+import datetime, json, os, re, sys
+
+ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
+ALLOW_PATH = os.path.join(ROOT, 'scripts', 'caller_allow.json')
+SKIP_DIRS = {'.git', 'node_modules', 'dist', '__pycache__', 'studies_rest', 'idx', 'tv_stocks', 'store', 'flow_hist_seed'}
+CODE_EXT = ('.tsx', '.ts', '.mjs', '.mts', '.js', '.py', '.yml', '.yaml')
+ONE_OFF = ('one-off', 'one off', 'ran once')  # header marker for a script that is deliberately not wired
+
+def rel_files():
+    out = []
+    for base, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+        for f in files:
+            out.append(os.path.relpath(os.path.join(base, f), ROOT).replace(os.sep, '/'))
+    return sorted(out)
+
+FILES = rel_files()
+_CACHE = {}
+def text(p):
+    if p not in _CACHE:
+        try:
+            _CACHE[p] = open(os.path.join(ROOT, p), encoding='utf-8', errors='replace').read()
+        except Exception:
+            _CACHE[p] = ''
+    return _CACHE[p]
+
+CODE = [p for p in FILES if p.endswith(CODE_EXT)]
+def referenced(name, self_path=None):
+    for p in CODE:
+        if p == self_path:
+            continue
+        if name in text(p):
+            return True
+    return False
+
+def dynamic_name_read(base):
+    """flow_combo_MASR.json is read as 'flow_combo_' + code: a computed prefix counts as a reader."""
+    toks = re.split(r'[_-]', base.rsplit('.', 1)[0])
+    for i in range(2, len(toks) + 1):
+        prefix = '_'.join(toks[:i]) + '_'
+        if len(prefix) >= 6 and referenced(prefix):
+            return True
+    return False
+
+def used_anywhere(sym, self_path):
+    n = len(re.findall(r'\b' + re.escape(sym) + r'\b', text(self_path)))
+    if n > 1:
+        return True
+    return referenced(sym, self_path)
+
+def find_violations():
+    bad = []
+    for p in FILES:
+        if p.startswith('scripts/') and p.endswith('.py') and not p.endswith('__init__.py'):
+            base = os.path.basename(p)
+            if referenced(base, p):
+                continue
+            head = '\n'.join(text(p).splitlines()[:8]).lower()
+            if any(m in head for m in ONE_OFF):
+                continue
+            bad.append(('script', p, 'no workflow and no other script runs ' + base))
+    for p in FILES:
+        if not p.endswith('.json'):
+            continue
+        if '/' in p and not p.startswith(('gold/', 'fairvalue/')):
+            continue
+        if p in ('package.json', 'tsconfig.json', 'package-lock.json'):
+            continue
+        base = os.path.basename(p)
+        if referenced(base) or dynamic_name_read(base):
+            continue
+        bad.append(('data', p, 'no code reads ' + base))
+    for p in FILES:
+        if not (p.endswith('.tsx') or p.endswith('.ts')):
+            continue
+        if '/' in p and not p.startswith('ui2026/'):
+            continue
+        for m in re.finditer(r'^export\s+(?:async\s+)?(?:function|const|let|class)\s+([A-Za-z_$][\w$]*)', text(p), re.M):
+            sym = m.group(1)
+            if not used_anywhere(sym, p):
+                bad.append(('export', p, 'nothing uses ' + sym))
+    return bad
+
+def load_allow():
+    try:
+        return json.load(open(ALLOW_PATH, encoding='utf-8'))
+    except Exception:
+        return {'entries': [], 'baseline_entries': 0, 'landed': '', 'empty_by': ''}
+
+def main():
+    allow = load_allow()
+    entries = allow.get('entries', [])
+    problems = []
+    allowed = set()
+    for e in entries:
+        items = e.get('items') or ([e['item']] if e.get('item') else [])
+        if not items:
+            problems.append('allowlist entry names no item')
+        for k in ('reason', 'removed_by'):
+            if not e.get(k):
+                problems.append('allowlist entry missing %s: %s' % (k, items[:1]))
+        allowed.update(items)
+    if len(entries) > int(allow.get('baseline_entries', 0)):
+        problems.append('allowlist grew to %d entries, baseline is %s: it may only shrink' % (len(entries), allow.get('baseline_entries')))
+    empty_by = allow.get('empty_by') or ''
+    if empty_by and entries and datetime.date.today() > datetime.date.fromisoformat(empty_by):
+        problems.append('allowlist should have been empty by %s and still holds %d entries: the gate is hard from today' % (empty_by, len(entries)))
+    bad = [b for b in find_violations() if b[1] not in allowed]
+    for kind, path, why in bad:
+        problems.append('%s: %s (%s)' % (kind, path, why))
+    if problems:
+        print('CALLER CHECK FAILED (%d)' % len(problems))
+        for p in problems:
+            print('FAIL ' + p)
+        return 1
+    print('caller check: %d files, %d allowlisted entries, 0 orphans' % (len(FILES), len(entries)))
+    return 0
+
+if __name__ == '__main__':
+    sys.exit(main())
