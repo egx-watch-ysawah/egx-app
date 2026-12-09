@@ -120,5 +120,7 @@
     "only 3 readable peers; range is wider than the 4-6 peer standard",
     "book value is end-2025; no 9M26 equity read"
   ],
-  "below_range_pct": null
+  "below_range_pct": null,
+  "base_date": "2026-11-26",
+  "mult_date": "2026-11-26"
 }

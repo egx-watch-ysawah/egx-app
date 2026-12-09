@@ -209,6 +209,34 @@ def main():
         print('  REFUSED %-6s %s' % (c, why))
     if nobars:
         print('  NO STORE BARS: ' + ' '.join(nobars))
+    stamp_dates(root, P, CHECK)
+
+
+def stamp_dates(root, P, CHECK):
+    """put the two band-side dates on the card itself, taken from the plan row: the multiple date and the base date.
+
+    A range has two dates that drift apart: the multiple is a peer band that refreshes with the close, the base is a
+    reviewed study figure that cannot refresh daily. The card names each one where they differ, so both live on the card.
+    """
+    wrote = []
+    for f in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json'))):
+        code = os.path.basename(f)[:-5]
+        r = (P.get('rows') or {}).get(code) or {}
+        if not isinstance(r, dict):
+            continue
+        iso = lambda v: v if isinstance(v, str) and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', v) else None
+        want = {'base_date': iso(r.get('base_date')), 'mult_date': iso(r.get('mult_date'))}
+        d = json.load(open(f, encoding='utf8'))
+        if all(d.get(k) == v for k, v in want.items()):
+            continue
+        raw = open(f, 'rb').read()
+        d.update(want)
+        wrote.append(code)
+        if not CHECK:
+            open(f, 'wb').write(dump_like(d, raw, json.loads(raw.decode('utf8'))))
+    print(json.dumps({'dates_stamped': len(wrote), 'written': not CHECK}, ensure_ascii=False))
+    if wrote:
+        print('  DATES ' + ' '.join(wrote))
 
 
 if __name__ == '__main__':
