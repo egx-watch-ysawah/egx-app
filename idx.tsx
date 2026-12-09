@@ -7,6 +7,7 @@ import { xList } from './ui2026/ExplainLists';
 import { xHome } from './ui2026/Explain';
 import { LcFlag } from "./ui2026/LcFlag";
 import { ListHead, ListRow, ListNote, ListSpark, useSpark, statusBadge, voteScore } from './ui2026/Lists';
+import { loadStoreIndex } from './storeindex';
 import React, { useEffect, useState } from 'react';
 import { LivePrice, TvSrcNote, storeFinalToday, registerStorePage } from './ui2026/LivePrice';
 import { fetchEgx30Q, fetchLevelQ } from './egx30';
@@ -265,6 +266,11 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const [sort, setSort] = useState<'val' | 'up' | 'down'>('val');
   const [q, setQ] = useState('');
   const spk = useSpark(); const tvfL = useTvFile();
+  // The store's own row for every listed code. The badge and the dimming read this, not membership in idx/index.json,
+  // which only ever held the 30 EGX30 and 69 EGX70 members; without it the other 129 rows borrowed the nearest wording
+  // and claimed a missing date about stocks whose data was current.
+  const [siRows, setSiRows] = React.useState<Record<string, any> | null>(null);
+  React.useEffect(() => { let on = true; loadStoreIndex().then(si => { const r = si && (si as any).rows; if (on && r && typeof r === 'object' && !Array.isArray(r)) setSiRows(r); }).catch(() => {}); return () => { on = false; }; }, []);
   const UN = useUN();
   const title = which === 'egx30' ? 'EGX 30' : 'EGX 70';
   if (err) return <div className="eg-pad"><h2 className="eg-h">{title}</h2>{which === 'egx30' ? <Ix30 /> : null}<p className="eg-note">مقدرتش أحمل القايمة. جرب تفتح التطبيق تاني.</p></div>;
@@ -287,7 +293,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   // The three tabs rank every app stock from live_prices.json, not only this list. Rows the writer excludes (rejected, prev_mismatch, held_back) are out of all three tabs.
   const byCode: Record<string, any> = {}; (d.rows || []).forEach((r: any) => { byCode[r.code] = r; });
   const nmOf = (code: string): string => { const b = byCode[code] || {}; return b.name || (UNL && UNL.names && UNL.names[code]) || (UNL && UNL.map && UNL.map[code] && (UNL.map[code] as any).name_ar) || ((DATA as any).stocks && (DATA as any).stocks[code] && (DATA as any).stocks[code].name) || code; };
-  const rows = rankMarket(lpf, sort, byCode).map((x: any) => ({ ...(x.base || {}), code: x.code, name: arName(x.code, nmOf(x.code)), price: x.price, chg: x.chg, val: x.val, vol: x.vol, date: x.date || (x.base && x.base.date), lists: (x.base && x.base.lists) || [], live: true, votes: x.base && x.base.votes, ok: x.base && x.base.ok, full: x.base && x.base.full })).filter((r: any) => !nq || (normQ(r.code) + ' ' + normQ(r.name)).includes(nq));
+  const rows = rankMarket(lpf, sort, byCode).map((x: any) => ({ ...(x.base || {}), code: x.code, name: arName(x.code, nmOf(x.code)), price: x.price, chg: x.chg, val: x.val, vol: x.vol, date: x.date || (x.base && x.base.date), lists: (x.base && x.base.lists) || [], live: true, votes: (siRows && siRows[x.code] && siRows[x.code].indicators && siRows[x.code].indicators.votes) || (x.base && x.base.votes), short: !!(siRows && siRows[x.code] && siRows[x.code].short), stStatus: siRows && siRows[x.code] ? siRows[x.code].status : undefined, ok: (x.base && x.base.ok) || (!!(siRows && siRows[x.code]) && ['normal', 'short', 'flagged'].includes(siRows[x.code].status) && Number(siRows[x.code].close) > 0), full: x.base && x.base.full })).filter((r: any) => !nq || (normQ(r.code) + ' ' + normQ(r.name)).includes(nq));
   // A member of this list with no live row today stays on the page: last close, its date, and no % change. It sits below the ranking, which is unchanged.
   const inRank = new Set(rows.map((r: any) => r.code));
   const noLive = staleMembers(d.rows || [], inRank, which).filter((r: any) => !nq || (normQ(r.code) + ' ' + normQ(r.name)).includes(nq));

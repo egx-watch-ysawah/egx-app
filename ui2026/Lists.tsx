@@ -31,10 +31,15 @@ export function Score({ n, of }: { n: number; of: number }) {
   return <svg className="ls-sc" width={28} height={28} viewBox="0 0 28 28" role="img" aria-label={`${n} من ${of} فحوص فنية إيجابية`}><circle cx={14} cy={14} r={r} fill="none" stroke="#1e252f" strokeWidth={3} /><circle cx={14} cy={14} r={r} fill="none" stroke={col} strokeWidth={3} strokeDasharray={c} strokeDashoffset={c * (1 - f)} strokeLinecap="round" transform="rotate(-90 14 14)" /><text x={14} y={17.5} textAnchor="middle" fontSize={10} fontWeight={700} fill="#e8ecf2">{n}</text></svg>;
 }
 // Status from the stored votes: same rule as the old text line, shorter wording.
+// A badge must have a source, and it says what that source says. Votes come from the store row (store/index.json), which
+// every listed stock has, not from membership in idx/index.json, which only ever held the index members: a row with no
+// votes says the analysis is missing rather than borrowing the nearest wording about the company or its date, and a row
+// whose series is too short says the window is short rather than reading a 200-day level it cannot have.
 export function statusBadge(r: any): { t: string; tone: Tone } {
   if (r.full) return { t: 'تحليل كامل', tone: 'up' };
-  if (!r.ok) return { t: 'تاريخ ناقص', tone: 'gr' };
+  if (r.short) return { t: 'تاريخ التحليل قصير', tone: 'gr' };
   const v = r.votes || {};
+  if (!Object.keys(v).length) return { t: 'مفيش تحليل', tone: 'gr' };
   return v.trend && v.mid ? { t: 'فوق 200 و50', tone: 'up' } : !v.trend && !v.mid ? { t: 'تحت 200 و50', tone: 'dn' } : v.trend ? { t: 'فوق 200، تحت 50', tone: 'gr' } : { t: 'تحت 200، فوق 50', tone: 'gr' };
 }
 export const voteScore = (r: any): [number, number] | null => { const v = r.votes; if (!v || !Object.keys(v).length) return null; const k = ['trend', 'mid', 'macd', 'rsi', 'vol']; return [k.reduce((a, x) => a + (v[x] ? 1 : 0), 0), k.length]; };
