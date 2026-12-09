@@ -538,7 +538,7 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
       {guarded(code) || FAIR6.includes(code) || code === 'VLMRA' ? null : <OnTab id="t"><div className="sm fs-in"><FlowCombo k={code} /></div></OnTab>}
       <OnTab id="t">{code === 'VLMRA' || s.jump || s.short || s.nohist ? null : <ScenarioBlock s={s} />}</OnTab>
       {held ? null : <OnTab id="f"><TeamBlock code={code} /></OnTab>}
-      {held ? null : <OnTab id={reviewed ? 'd' : 'f'}><NewsBlock code={code} /></OnTab>}
+      <OnTab id={reviewed ? 'd' : 'f'}><NewsBlock code={code} /></OnTab>
       <OnTab id="t"><Glossary /></OnTab>
       {held ? null : <OnTab id="f">{reviewed ? <StudyMeta code={code} /> : null}</OnTab>}
       {held ? null : <OnTab id="f"><SourcesBar code={code} reviewed={reviewed} /></OnTab>}
