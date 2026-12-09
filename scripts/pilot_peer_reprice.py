@@ -121,6 +121,10 @@ def plan(root, code, ctx):
             if all(abs(tri[i] - mu[k]) <= 0.0051 for i, k in enumerate((mk['low'], mk['base'], mk['high']))): rule = nm; break
     if not rule: raise No('printed band does not reproduce from the applied peers (quartile or lowest/median/highest)')
     _d = 2 if max(dec(mu[k]) for k in mk.values()) <= 2 else 4; old_dec = {k: _d for k in mk.values()}
+    # The base is the quotient, not the quotient rounded to what the method line prints: a range that inherits a rounded
+    # input prints edges the reader cannot reproduce from the base the card shows (GBCO 2.34 against 2.3431 and ARCC
+    # 10.96 against 10.9636, both 9 Dec 2026). Wherever the base is printed, print it at the precision it is used at, or
+    # say that it is rounded.
     base = None; dp = rR.get('dp', 2)
     cands = [rR.get('base')]
     m = re.search(r'(\d+\.\d{3,})', pb.get('method_ar') or ''); 
