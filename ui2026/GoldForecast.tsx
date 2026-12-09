@@ -105,6 +105,9 @@ const Key = ({ px }: { px: number | null }) => <><p className="gf-key lv"><span>
 // The "targets above today's price" line is a fact about the price, so it is derived from the price, and it is not said at all without one.
 const targetsAbove = (px: number | null) => px == null ? '' : TARGETS.every(a => a.v > px) ? ' وأهداف آخر 2026 أعلى من السعر دلوقتي' : TARGETS.every(a => a.v <= px) ? ' وأهداف آخر 2026 تحت السعر دلوقتي' : ' وأهداف آخر 2026 ' + TARGETS.filter(a => a.v > px).length + ' منها فوق السعر دلوقتي والباقي تحته';
 const cairoDay = () => T(new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date()));
+// US releases the card counts down to. The date is the fact; the day count and the passed wording are computed
+// from it, so a row never counts backwards past its own date.
+const EVENTS: { d: string; n: string }[] = [{ d: '2026-12-04', n: 'تقرير الوظائف الأمريكي' }, { d: '2026-12-10', n: 'التضخم الأمريكي (CPI)' }];
 
 // Overview block: price now, US rate, next event, chart. No verdict, no strength rating.
 export function VerdictVisual() {
@@ -113,25 +116,31 @@ export function VerdictVisual() {
   const dd = (d: string) => { const n = Math.round((T(d) - cairoDay()) / 864e5); return n >= 0 ? String(n) : '-' };
   const cairoToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
   const fw0 = m && m.fedWatch ? m.fedWatch : null;
-  const fw = fw0 && fw0.meeting >= cairoToday ? fw0 : null; // freshness gate: never show odds for a past meeting
-  const meetD = fw ? fw.meeting : null; // no meeting date when the macro file is missing: an absent date is honest, a fixed one is not
+  // Odds are only honest before the decision: the statement lands at 21:00 Cairo on the meeting's second day, so
+  // odds are shown only while the meeting is still ahead, and once it has passed the row states what was decided.
+  const fw = fw0 && fw0.meeting > cairoToday ? fw0 : null;
+  const ldec = m && (m as any).lastDecision && /^\d{4}-\d{2}-\d{2}$/.test(String((m as any).lastDecision.date)) && (m as any).lastDecision.date <= cairoToday ? (m as any).lastDecision : null;
+  const meetD = fw ? fw.meeting : ldec ? ldec.date : null; // no meeting date when the macro file is missing: an absent date is honest, a fixed one is not
   const wdLine = (d: string) => new Intl.DateTimeFormat('ar-EG', { weekday: 'long', timeZone: 'Africa/Cairo' }).format(new Date(d + 'T12:00:00Z')) + ' ' + arD(d);
+  const decWord = (d: any) => { const bp = Number(d.changeBp) || 0; const band = Number(d.lower).toFixed(2) + '–' + Number(d.upper).toFixed(2) + '%'; return (bp > 0 ? 'رفع ' + bp + ' نقطة أساس' : bp < 0 ? 'خفض ' + Math.abs(bp) + ' نقطة أساس' : 'تثبيت') + ' · ' + band; };
   return <section className="gd-card gf" id="gld-verdict"><h3>الذهب بالأرقام</h3>
     <div className="gf-t3 two">
       <span><i>سعر الأونصة دلوقتي</i><b className="gr" dir="ltr">{g.p == null ? 'مش متاح' : g.p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b><em>{g.p == null ? reasonNoPx(g) : 'دولار · ' + (g.live ? 'gold-api لايف' : g.src)}</em></span>
       <span><i>الفايدة الأمريكية</i><b className="gr" dir="ltr">{m ? m.fedRate.lower.toFixed(2) + '–' + m.fedRate.upper.toFixed(2) + '%' : 'مش متاحة'}</b><em>{m ? asOfAr(m.fedRate.through, cairoToday) : 'قراءة الفايدة مش متاحة دلوقتي'}</em></span>
     </div>
     <div className="gf-evs">
-      <div className="gf-e3">{meetD && <span className="gf-dd"><b dir="ltr">{dd(meetD)}</b><small>يوم</small></span>}
+      <div className="gf-e3">{fw && meetD && <span className="gf-dd"><b dir="ltr">{dd(meetD)}</b><small>يوم</small></span>}
         <div><b>{'قرار الفيدرالي' + (meetD ? ' · ' + wdLine(meetD) : '')}</b>
           {fw ? <>
             <div className="gf-rf"><b dir="ltr" className="gr">{'~' + fw.hikeProb + '%'}</b><small>احتمال الرفع: {fw.hikeProb >= 50 ? 'السوق شايف رفع' : 'السوق شايف تثبيت'} (محسوبة من عقود الفايدة {fw.contract || ''}، {arD(fw.contractThrough)})</small></div>
             <div className="gf-bt gf-p" dir="ltr"><div className="gf-bf" style={{ width: fw.hikeProb + '%' }} /></div>
             {fw.hikeProb >= 50 ? <p className="gf-e">الفايدة العالية بتضغط على الذهب.</p> : null}</>
+          : ldec ? <div className="gf-rf"><b dir="ltr" className="gr">{decWord(ldec)}</b></div>
           : <div className="gf-rf"><small>مفيش نسبة دلوقتي</small></div>}
         </div></div>
-      <div className="gf-e3 s"><span className="gf-dd"><b dir="ltr">{dd('2026-12-04')}</b><small>يوم</small></span><div><b>تقرير الوظائف الأمريكي</b><small>الجمعة 4 ديسمبر · 15:30 القاهرة</small></div></div>
-      <div className="gf-e3 s"><span className="gf-dd"><b dir="ltr">{dd('2026-12-10')}</b><small>يوم</small></span><div><b>التضخم الأمريكي (CPI)</b><small>الخميس 10 ديسمبر · 15:30 القاهرة</small></div></div>
+      {EVENTS.map(e => { const past = T(e.d) < cairoDay(); return <div className="gf-e3 s" key={e.d}>
+        {past ? null : <span className="gf-dd"><b dir="ltr">{dd(e.d)}</b><small>يوم</small></span>}
+        <div><b>{e.n}</b><small>{wdLine(e.d)}{past ? ' · عدّى' : ' · 15:30 القاهرة'}</small></div></div>; })}
     </div>
     <h4 className="gf-h">السعر ومستويات وأهداف الجهات</h4>
     <ForecastChart px={g.p} why={g.p == null ? whyNoPx(g) : undefined} /><Key px={g.p} />
