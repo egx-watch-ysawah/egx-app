@@ -1,0 +1,56 @@
+# Daily official-disclosure refresh for the study pages' news box.
+# One pull of the exchange's disclosure feed for the market, matched to every page by Reuters code,
+# then the three news fields on each page are rewritten. Nothing else on a page is touched: the
+# guard step fails the run if any other file changed.
+# Times are Cairo. The session closes 14:30 and the exchange keeps posting disclosures into the
+# evening (a treasury-purchase filing landed 16:50 on 09/12), so the first run is 18:30 with a
+# 20:30 retry. Cairo is UTC+2 in winter and UTC+3 in summer, so each time has two UTC crons.
+name: news-pull
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 15,16 * * 0-4"   # 18:30 Cairo in summer and in winter; the second fire rewrites the same content and commits nothing
+    - cron: "30 17,18 * * 0-4"   # 20:30 Cairo retry, same two-season pair
+permissions: { contents: write }
+concurrency:
+  group: news-pull
+  cancel-in-progress: false
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Pull the disclosures into the pages (writes nothing if the pull fails)
+        run: python3 scripts/news_pull.py --all --days 30 --max-items 8 --root .
+      - name: "Guard: only the three news fields may change, and only on page files"
+        run: |
+          bad=$(git diff --name-only | grep -v '^studies_rest/studies_rest/pages/[A-Z0-9]*\.json$' || true)
+          if [ -n "$bad" ]; then echo "unexpected files changed:"; echo "$bad"; exit 1; fi
+          if git diff --quiet; then echo "no change"; exit 0; fi
+          python3 - <<'EOF'
+          import json, subprocess
+          files = subprocess.check_output(['git','diff','--name-only'], text=True).split()
+          allowed = {'news_as_of_ar', 'news_disclosure_ar', 'news_checks_ar'}
+          for f in files:
+              old = json.loads(subprocess.check_output(['git','show','HEAD:'+f], text=True))
+              new = json.load(open(f, encoding='utf-8'))
+              for code, page in new['stocks'].items():
+                  before = old['stocks'].get(code, {})
+                  changed = {k for k in page if page.get(k) != before.get(k)}
+                  extra = changed - allowed
+                  if extra:
+                      raise SystemExit('%s %s: fields outside the news box changed: %s' % (f, code, sorted(extra)))
+          print('only news fields changed')
+          EOF
+      - name: Commit
+        run: |
+          git config user.name "egx-bot"
+          git config user.email "egx-bot@users.noreply.github.com"
+          git add -A studies_rest/studies_rest/pages
+          git diff --cached --quiet || (git commit -m "news: official disclosures through $(date -u +%F)" && git pull --rebase --autostash -q && git push)
