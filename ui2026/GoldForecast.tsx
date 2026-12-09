@@ -26,7 +26,11 @@ const cl = (v: number) => (v > 0 ? 'up' : v < 0 ? 'dn' : 'gr');
 // Every macro reading carries its own as-of date, and a date that is not today says so instead of looking like this morning's (9 Dec 2026).
 const asOfAr = (d: string, today: string) => arD(d) + (d === today ? '' : ' · مش النهارده');
 const T = (iso: string) => Date.parse(iso + 'T00:00:00Z');
-const FALLBACK = { p: 3638, src: 'gold-api، ' + STAMP };
+// The last successful read, written by scripts/gold_price.py and committed by the live loop. It is a dated read, never a stand-in constant.
+const LAST_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/gold/last_price.json';
+let LAST_P: Promise<{ p: number; at: string } | null> | null = null;
+const loadLast = (): Promise<{ p: number; at: string } | null> => LAST_P || (LAST_P = fetch(LAST_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then((j: any) => (j && j.kind === 'gold-last-price' && typeof j.price === 'number' && j.price > 0 && typeof j.read_at_utc === 'string') ? { p: j.price, at: j.read_at_utc } : null));
+const lastReadAr = (iso: string) => { const t = Date.parse(iso); if (!isFinite(t)) return ''; try { return new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(t)); } catch (e) { return ''; } };
 
 // ---- gold/macro.json (scheduled Action: Fed rate, real yield, dollar index, meeting odds, key levels) ----
 type Macro = { builtAt: string; builtAtTs?: number; fedRate: { lower: number; upper: number; through: string }; realYield: { value: number; through: string }; dollarIndex: { value: number; through: string };
@@ -51,14 +55,19 @@ export function useMacro(): Macro | null | undefined {
   return m;
 }
 
-export function useGoldPx(): { p: number; src: string; live: boolean } {
+export function useGoldPx(): { p: number | null; src: string; live: boolean } {
   const l = useLive(); const { snap } = useGoldSnap();
+  const [last, setLast] = React.useState<{ p: number; at: string } | null | undefined>(undefined);
+  React.useEffect(() => { let on = true; loadLast().then(x => on && setLast(x)); return () => { on = false; }; }, []);
   const lp = livePrice(l, snap);
   if (lp && lp.live && lp.p > 0) return { p: lp.p, src: lp.src, live: true };
-  return { p: FALLBACK.p, src: FALLBACK.src, live: false };
+  // No live read: show the last successful one with its own stamp, so an old number reads as old. No read at all: no price.
+  if (last) return { p: last.p, src: 'آخر قراءة ' + lastReadAr(last.at), live: false };
+  return { p: null, src: '', live: false };
 }
 
-export function ForecastChart({ px }: { px: number }) {
+export function ForecastChart({ px }: { px: number | null }) {
+  const has = px != null && isFinite(px); const pv = has ? (px as number) : 0;
   const W = 360, H = 250, L = 38, R = 8, Tp = 12, B = 26;
   const t0 = Date.now(), t1 = T('2028-12-31') + 20 * 864e5;
   const lo = 3400, hi = 5800;
@@ -76,10 +85,10 @@ export function ForecastChart({ px }: { px: number }) {
     {lv(5405, true)}
     {lv(4000, true)}
     {lv(3500, true)}
-    <line x1={L} x2={W - R} y1={y(px)} y2={y(px)} stroke="#edeef0" strokeDasharray="5 4" />
-    <text x={W - R} y={y(px) - 4} textAnchor="end" fontSize="10.5" fill="#edeef0">{n0(px)}</text>
-    <circle cx={L} cy={y(px)} r="4.5" fill="#edeef0" />
-    {TARGETS.map(a => { const cx = pos(a); const mid = a.hi ? (a.v + a.hi) / 2 : a.v; const col = mid > px ? '#25b896' : '#de575b'; const cy = y(mid);
+    {has ? <><line x1={L} x2={W - R} y1={y(pv)} y2={y(pv)} stroke="#edeef0" strokeDasharray="5 4" />
+    <text x={W - R} y={y(pv) - 4} textAnchor="end" fontSize="10.5" fill="#edeef0">{n0(pv)}</text>
+    <circle cx={L} cy={y(pv)} r="4.5" fill="#edeef0" /></> : <text x={W / 2} y={H / 2} textAnchor="middle" fontSize="11" fill="#b4bac4">السعر مش متاح دلوقتي، فمفيش مقارنة بالأهداف</text>}
+    {TARGETS.map(a => { const cx = pos(a); const mid = a.hi ? (a.v + a.hi) / 2 : a.v; const col = !has ? '#a5aab2' : mid > pv ? '#25b896' : '#de575b'; const cy = y(mid);
       return <g key={a.n}>
         {a.hi ? <line x1={cx} x2={cx} y1={y(a.hi)} y2={y(a.v)} stroke={col} strokeWidth="5" strokeLinecap="round" opacity=".55" /> : null}
         <circle cx={cx} cy={cy} r="9" fill={col} stroke={col} strokeWidth="1.6" />
@@ -102,7 +111,7 @@ export function VerdictVisual() {
   const wdLine = (d: string) => new Intl.DateTimeFormat('ar-EG', { weekday: 'long', timeZone: 'Africa/Cairo' }).format(new Date(d + 'T12:00:00Z')) + ' ' + arD(d);
   return <section className="gd-card gf" id="gld-verdict"><h3>الذهب بالأرقام</h3>
     <div className="gf-t3 two">
-      <span><i>سعر الأونصة دلوقتي</i><b className="gr" dir="ltr">{g.live ? g.p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : n0(g.p)}</b><em>دولار · {g.live ? 'gold-api لايف' : g.src}</em></span>
+      <span><i>سعر الأونصة دلوقتي</i><b className="gr" dir="ltr">{g.p == null ? 'مش متاح' : g.p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b><em>{g.p == null ? 'قراءة السعر مش متاحة دلوقتي' : 'دولار · ' + (g.live ? 'gold-api لايف' : g.src)}</em></span>
       <span><i>الفايدة الأمريكية</i><b className="gr" dir="ltr">{m ? m.fedRate.lower.toFixed(2) + '–' + m.fedRate.upper.toFixed(2) + '%' : 'مش متاحة'}</b><em>{m ? asOfAr(m.fedRate.through, cairoToday) : 'قراءة الفايدة مش متاحة دلوقتي'}</em></span>
     </div>
     <div className="gf-evs">
@@ -132,7 +141,7 @@ export function ForecastBoard() {
       <ForecastChart px={g.p} /><Key px={g.p} />
       <p className="gf-p">البنوك كتبت أهدافها وهي عارفة إن الفيدرالي هيرفع الفايدة (جولدمان واليو بي إس ذكروا الرفع صراحة)، وقالوا إن الذهب هيفضل تحت ضغط الأول، والصعود مربوط بتوقف الرفع وبدء التخفيض في 2027.</p>
       <p className="gf-p">دي آراء بنوك بتواريخها، مش توقعنا. وأهداف آخر 2026 أعلى من السعر دلوقتي والمصادر ما شرحتش إزاي هتوصل لها. القرار قرارك.</p>
-      <div className="gf-tb">{[...TARGETS].sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : x.n - y.n)).map(a => {
+      {g.p != null ? <div className="gf-tb">{[...TARGETS].sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : x.n - y.n)).map(a => {
         const mid = a.hi ? (a.v + a.hi) / 2 : a.v; const gp = (mid / g.p - 1) * 100;
         return <div className="gf-tr" key={a.n}>
           <span className={'gf-n f ' + cl(gp)}>{a.n}</span>
@@ -143,8 +152,8 @@ export function ForecastBoard() {
         <div className="gf-tr wb"><span className="gf-n na">-</span>
           <div className="gf-m"><b>البنك الدولي</b><span className="gf-wb" dir="ltr">{WB.map(w => <span key={w.y}><i>{w.y}</i><b>{n0(w.v)}</b></span>)}</span></div>
           <p className="gf-e">متوسط السنة كلها، مش سعر يوم (28 أكتوبر). مش على الرسم. <a href={WB_URL} target="_blank" rel="noreferrer">المصدر</a></p></div>
-      </div>
-      <p className="gf-ex">النسبة = الفرق عن السعر الآن ({g.live ? 'لايف' : g.src}). تاريخ "بعد 3 شهور" محسوب من تاريخ النشر.</p>
+      </div> : <p className="gf-ex">السعر مش متاح دلوقتي، فمش بنحسب فرق كل هدف عن السعر.</p>}
+      {g.p != null ? <p className="gf-ex">النسبة = الفرق عن السعر الآن ({g.live ? 'لايف' : g.src}). تاريخ "بعد 3 شهور" محسوب من تاريخ النشر.</p> : null}
     </section>
     <GoldFooter />
   </div>;
@@ -216,9 +225,9 @@ export function GoldScenario() {
     {stale ? <div className="sc-na"><b>لسه مش موجود</b><span>{s ? 'البيانات قديمة: الذهب لحد ' + arD(s.goldThrough) + '، الدولار لحد ' + arD(s.dollarThrough) : 'الحساب مش جاهز دلوقتي (ملف الأرقام ما اتحملش)'}</span></div> : s && <>
       <p className="gf-e">اللي حصل فعلًا في شهور (20 يوم تداول) الدولار اتحرك فيها، مش توقع. كل خانة شهر، والشريط من أقل 10% لأعلى 10%، والنقطة الوسيط.</p>
       <div className="sc-t2"><span className="sc-i"><i>الدولار آخر 20 يوم تداول</i><b dir="ltr">{(s.dollarMove20d > 0 ? '▲ +' : s.dollarMove20d < 0 ? '▼ ناقص ' : '') + Math.abs(s.dollarMove20d).toFixed(2)}%</b><em>لحد {arD(s.dollarThrough)}</em></span>
-        <span className="sc-i"><i>الذهب الآن</i><b dir="ltr">{n0(g.p)}</b><em>{g.live ? 'لايف' : g.src}</em></span></div>
-      <ScnBlock title="الدولار طلع من 1% لـ 4%" s={s.dollarUp} px={g.p} />
-      <ScnBlock title="الدولار نزل أكتر من 1%" s={s.dollarDown} px={g.p} />
+        {g.p != null ? <span className="sc-i"><i>الذهب الآن</i><b dir="ltr">{n0(g.p)}</b><em>{g.live ? 'لايف' : g.src}</em></span> : <span className="sc-i"><i>الذهب الآن</i><b>مش متاح</b><em>قراءة السعر مش متاحة دلوقتي</em></span>}</div>
+      {g.p != null ? <><ScnBlock title="الدولار طلع من 1% لـ 4%" s={s.dollarUp} px={g.p} />
+      <ScnBlock title="الدولار نزل أكتر من 1%" s={s.dollarDown} px={g.p} /></> : null}
       <p className="gf-e">ذهب: عقود كوميكس الآجلة (Yahoo) لحد {arD(s.goldThrough)} · دولار: FRED لحد {arD(s.dollarThrough)} · {s.dollarUp.n} و{s.dollarDown.n} فترة من {s.from.slice(0, 4)}. مش نصيحة.</p></>}
   </section>;
 }
@@ -247,9 +256,9 @@ export function GoldRange() {
   const g = useGoldPx();
   React.useEffect(() => { let on = true; loadRng().then(x => on && setR(x)); return () => { on = false; }; }, []);
   if (r === undefined) return null;
-  const stale = !r || dAge(r.goldThrough) > 10;
+  const noPx = g.p == null; const stale = !r || dAge(r.goldThrough) > 10 || noPx;
   return <section className="gd-card sc"><style>{SCN_CSS + RG_CSS}</style><h3>الذهب ممكن يزيد ويقل لحد كام</h3>
-    {stale ? <div className="sc-na"><b>لسه مش موجود</b><span>{r ? 'البيانات قديمة: الذهب لحد ' + arD(r.goldThrough) : 'الحساب مش جاهز دلوقتي (ملف الأرقام ما اتحملش)'}</span></div> : r && (() => {
+    {stale ? <div className="sc-na"><b>لسه مش موجود</b><span>{noPx ? 'سعر الذهب مش متاح دلوقتي، فمفيش مدى نحسبه.' : r ? 'البيانات قديمة: الذهب لحد ' + arD(r.goldThrough) : 'الحساب مش جاهز دلوقتي (ملف الأرقام ما اتحملش)'}</span></div> : r && (() => {
       const hi60 = g.p * Math.exp(ZR * r.sigmaDaily / 100 * Math.sqrt(60)), lo60 = g.p * Math.exp(-ZR * r.sigmaDaily / 100 * Math.sqrt(60));
       const pad = (hi60 - lo60) * 0.04; const lo0 = lo60 - pad, hi0 = hi60 + pad;
       return <>
@@ -312,7 +321,7 @@ export function SpecBoard() {
   React.useEffect(() => { let on = true; loadRng().then(x => on && setR(x)); return () => { on = false; }; }, []);
   return <div className="gf">
     <section className="gd-card sc"><style>{SCN_CSS + RG_CSS}</style><h3>مدى الأسبوع</h3>
-      {r === undefined ? null : (!r || dAge(r.goldThrough) > 10) ? <div className="sc-na"><b>لسه مش موجود</b><span>{r ? 'البيانات قديمة: الذهب لحد ' + arD(r.goldThrough) : 'الحساب مش جاهز دلوقتي (ملف الأرقام ما اتحملش)'}</span></div> : (() => {
+      {r === undefined ? null : (!r || dAge(r.goldThrough) > 10 || g.p == null) ? <div className="sc-na"><b>لسه مش موجود</b><span>{g.p == null ? 'سعر الذهب مش متاح دلوقتي، فمفيش مدى نحسبه.' : r ? 'البيانات القديمة: الذهب لحد ' + arD(r.goldThrough) : 'الحساب مش جاهز دلوقتي (ملف الأرقام ما اتحملش)'}</span></div> : (() => {
         const sg5 = r.sigmaDaily / 100 * Math.sqrt(5);
         const hi5r = g.p * Math.exp(ZR * sg5), lo5r = g.p * Math.exp(-ZR * sg5);
         const pad = (hi5r - lo5r) * 0.06;
