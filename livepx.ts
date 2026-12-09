@@ -69,6 +69,7 @@ const HELD_AR: Record<string, string> = {
   stale_feed: 'مصدر سعرهم متأخر',
   old_close: 'إقفاله قديم',
   no_volume: 'مفيش تداول عليه النهاردة',
+  no_volume_today: 'مفيش تداول عليه النهاردة', // ELNA 9 Dec: no trade today, which is not a feed problem
   dormant: 'مش بيتداول',
 };
 export function heldByReason(f: LiveFile): { held: number; reasons: { n: number; why: string }[] } | null {

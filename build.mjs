@@ -2,6 +2,7 @@ import { build } from 'esbuild';
 import fs from 'fs';
 await import('./gen_names.mjs');
 await import('./gen_currency_check.mjs');
+await import('./gen_held_check.mjs');
 if(!fs.existsSync('fairvalue/market_multiple_cards.json'))throw new Error('Required fairvalue/market_multiple_cards.json is missing');
 if (!fs.existsSync('data.json')) throw new Error('Required current data.json is missing; refusing stale snapshot fallback');
 const freshData=JSON.parse(fs.readFileSync('data.json','utf8'));
