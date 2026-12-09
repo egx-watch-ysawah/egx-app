@@ -97,7 +97,9 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
             elif isinstance(tv, str):
                 if _render(tv, c_old, k, log, code) != d[k]: log['skipped_roundtrip'].append([code, k])
                 n = _render(tv, c, k, log, code)
-                if n != d[k]: log['text_changed'].append([code, k]); d[k] = n
+                if not n and d[k]:
+                    log.setdefault('field_kept', []).append([code, k])   # an empty render never deletes text either (ROTO and GTWL lost their headline this way)
+                elif n != d[k]: log['text_changed'].append([code, k]); d[k] = n
     if code in HOLD_ONLY_FIX:   # hold_only cards carry no template: headline numbers recomputed by formula, price-multiple clauses removed
         import re
         h = d['headline_ar']; po = re.search(r'السعر ([\d.]+)', h).group(1); dec = len(po.split('.')[1]) if '.' in po else 0

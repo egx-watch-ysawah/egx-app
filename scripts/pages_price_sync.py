@@ -44,6 +44,8 @@ MONTHS['\u0627\u063a\u0633\u0637\u0633'] = 8
 MONTHS['\u0627\u0643\u062a\u0648\u0628\u0631'] = 10
 
 
+from price_only_sync import dump_like  # keep each page in the JSON style it already uses, so a figure change stays a small diff
+
 def num(s):
     try:
         return float(str(s).replace(',', '').rstrip('.'))
@@ -231,7 +233,8 @@ def main(root, check=False, verbose=False):
                 for path, old, want in changes[:8]:
                     print('   %-46s %s -> %s' % (path.replace('.stocks.' + code, ''), old, want))
             if not check:
-                open(p, 'w').write(json.dumps(new, ensure_ascii=False, indent=2) + '\n')
+                raw = open(p, 'rb').read()
+                open(p, 'wb').write(dump_like(new, raw, json.loads(raw.decode('utf8'))))
     for code, u in unresolved:
         print('STALE %s: %s %s (%s)' % (code, u[0], u[1], u[2]))
     print(json.dumps({'pages': n_pages, 'pages_changed': n_changed, 'figures_changed': n_figs,
