@@ -1,7 +1,7 @@
 {
  "version": 1,
  "launched_at": "2026-11-26",
- "updated_at": "2026-12-09T17:43:38+02:00",
+ "updated_at": "2026-12-09T17:51:16+02:00",
  "rules": {
   "entry": "one entry per stock per signal event, first fire only (edge): breakout60 = first close above the highest close of the prior 60 sessions after a close still below it; volspike = first day volume >= 3x the 20-day average on an up day after a non-spike day; rsi30 = RSI14 crossing below 30 (direction down, falling-knife label)",
   "locked_combo": "breakout60 + volspike same day + avg daily traded value >= 1m EGP over 20 sessions",
