@@ -1,25 +1,25 @@
 {
- "session_date": "2026-12-08",
- "as_of": "2026-12-08T15:45:34+02:00",
+ "session_date": "2026-12-09",
+ "as_of": "2026-12-09T16:15:04+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
   {
-   "code": "SUGR",
-   "name_ar": "الدلتا للسكر",
+   "code": "ETRS",
+   "name_ar": "إيجيترانس",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 55.14,
-   "chg_pct": 1.32,
-   "stop": 51.989,
-   "stop_dist_pct": 5.7,
+   "close": 11.31,
+   "chg_pct": 1.43,
+   "stop": 10.754,
+   "stop_dist_pct": 4.9,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 51.831,
-   "vol_ratio": 1.9,
-   "value_m": 57
+   "sma50": 10.745,
+   "vol_ratio": 3.8,
+   "value_m": 63
   },
   {
    "code": "SAUD",
@@ -30,50 +30,50 @@
     8
    ],
    "close": 23.5,
-   "chg_pct": 4.12,
-   "stop": 22.285,
-   "stop_dist_pct": 5.2,
+   "chg_pct": 0.0,
+   "stop": 22.311,
+   "stop_dist_pct": 5.1,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 21.927,
-   "vol_ratio": 3.7,
-   "value_m": 73
+   "sma50": 21.955,
+   "vol_ratio": 3.1,
+   "value_m": 68
   },
   {
-   "code": "TANM",
-   "name_ar": "تنمية للاستثمار العقاري",
+   "code": "CSAG",
+   "name_ar": "القناة للتوكيلات الملاحية",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 5.99,
-   "chg_pct": 1.18,
-   "stop": 5.515,
-   "stop_dist_pct": 7.9,
+   "close": 36.66,
+   "chg_pct": 4.74,
+   "stop": 34.501,
+   "stop_dist_pct": 5.9,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 5.702,
-   "vol_ratio": 3.5,
-   "value_m": 51
-  },
-  {
-   "code": "SNFC",
-   "name_ar": "الشرقية الوطنية للأمن الغذائي",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "close": 11.79,
-   "chg_pct": 0.34,
-   "stop": 11.434,
-   "stop_dist_pct": 3.0,
-   "above_sma20": true,
-   "above_sma50": true,
-   "sma50": 11.216,
-   "vol_ratio": 2.1,
+   "sma50": 35.501,
+   "vol_ratio": 2.3,
    "value_m": 21
+  },
+  {
+   "code": "EBSC",
+   "name_ar": "اصول إى إس بى للوساطة في الاوراق المالية",
+   "grade": "weak",
+   "size_pct": [
+    2,
+    3
+   ],
+   "close": 1.73,
+   "chg_pct": 4.85,
+   "stop": 1.606,
+   "stop_dist_pct": 7.2,
+   "above_sma20": true,
+   "above_sma50": true,
+   "sma50": 1.566,
+   "vol_ratio": 8.1,
+   "value_m": 20
   }
  ],
  "notes": []
