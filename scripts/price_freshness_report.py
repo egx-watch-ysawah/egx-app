@@ -5,8 +5,9 @@ scripts/ranges_reprice.py only fills the plan's price for rows that are computed
 with no range, or with a base the model cannot compute, therefore keeps whatever price it last had: the
 price stops moving because the range stopped existing, which is not a reason to freeze a price.
 
-Prints one line per card that is behind, then a count. Exit code is always 0 on purpose: eleven known
-cards behind must not stop the nightly build. Turn this into a hard gate only when the count is zero.
+Prints one line per card that is behind, then a count. Exit code is 1 when any card that HAS store bars is
+behind the latest store close, and 0 otherwise. Cards with no store bars (a data gap, nothing to compare with)
+and a store that is itself a session behind (a store lag, not a card fault) never change the exit code.
 """
 import glob, json, os, sys
 
@@ -42,3 +43,5 @@ newest = max([d for _, d in storelag], default='')
 lag = sorted([x for x in storelag if x[1] < newest])
 if lag:
     print('  STORE BEHIND the %s session: %s' % (newest, ' '.join('%s (%s)' % x for x in lag)))
+# hard gate: only a card behind its own store fails; no-store-bars and store lag are printed, not failed
+sys.exit(1 if behind else 0)
