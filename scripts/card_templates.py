@@ -316,7 +316,7 @@ def templ_sentence(sent, c, vals, prev=''):
             o2.append(text[q:]); return finish(''.join(o2), conds, c, used)
     return finish(''.join(out) + sent[last:], conds, c, used)
 
-RANGE_SLOT = ('AMER', 'MOED', 'VERT', 'RKAZ')   # codes whose range and multiples literals print as slots; a code joins this list only after its card is proved
+RANGE_SLOT = ('AMER', 'MOED', 'VERT', 'RKAZ', 'MFPC', 'GBCO')   # codes whose range and multiples literals print as slots; a code joins this list only after its card is proved
 CUR_CODE = None
 RANGE_PAREN = re.compile(r'\(([\d.,]+)\s*(?:إلى|لـ)\s*([\d.,]+)\)')
 MULT_PICK = re.compile(r'(النطاق المختار\s*(?:من\s*)?)([\d.,]+)\s*(?:إلى|لـ)\s*([\d.,]+)')
@@ -501,6 +501,8 @@ def build(root=ROOT):
     ROUNDED.clear(); rounded_ex = []; rows = {}; fail = []; drops_all = []; uncovered = 0; uncovered_codes = set()
     for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
         d = json.load(open(f)); code = d['code']
+        global CUR_CODE
+        CUR_CODE = code   # range_slots() reads this; it was never assigned, so the RANGE_SLOT rewrite never fired
         if (inp.get(code) or {}).get('card_route') == 'market_multiples':
             # QA 23:32: a code routed to the market-multiple record must not keep a template built on the legacy base.
             # The whole card goes, slots and static figures with it, so no forced fallback can reach 0.03, 4.049, 0.1047,
