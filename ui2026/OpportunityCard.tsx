@@ -74,7 +74,7 @@ export function OpportunityCard() {
     : (items.length === 1 ? 'سهم واحد' : items.length === 2 ? 'سهمين' : items.length + ' أسهم') + ' للمتابعة' + (weakDay ? '، واليوم ضعيف.' : '.');
   const hm = when!.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s*am/i, ' ص').replace(/\s*pm/i, ' م');
   return <section style={card} aria-label="فرص بعد الإقفال">
-    {head(<>{oneLine}<small style={{ display: 'block', color: '#a5aab2', fontSize: 12, marginTop: 2 }}>بعد إقفال {arD(sd)} · اتحدّث {hm}</small></>, true)}
+    {head(<>{oneLine}<small style={{ display: 'block', color: '#a5aab2', fontSize: 12, marginTop: 2 }}>بعد إقفال {arD(sd)} · المسح اتعمل الساعة {hm}</small></>, true)}
     {open ? <>
       {items.map((x, i) => <Item key={x.code} x={x} i={i} />)}
       {dropped > 0 ? <p style={note}>فيه {T(dropped)} {dropped === 1 ? 'سهم' : 'أسهم'} اتشال من القايمة لأن أرقامه ماعدّتش الفحص.</p> : null}
