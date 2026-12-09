@@ -265,6 +265,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const [sort, setSort] = useState<'val' | 'up' | 'down'>('val');
   const [q, setQ] = useState('');
   const spk = useSpark(); const tvfL = useTvFile();
+  const UN = useUN();
   const title = which === 'egx30' ? 'EGX 30' : 'EGX 70';
   if (err) return <div className="eg-pad"><h2 className="eg-h">{title}</h2>{which === 'egx30' ? <Ix30 /> : null}<p className="eg-note">مقدرتش أحمل القايمة. جرب تفتح التطبيق تاني.</p></div>;
   if (!d) return <div className="eg-pad"><h2 className="eg-h">{title}</h2>{which === 'egx30' ? <Ix30 /> : null}<p className="eg-note">{slowL ? SLOW_AR : 'بحمّل القايمة...'}</p></div>;
@@ -341,7 +342,15 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
     {!inSessionNow() && tvcL.n > 0 && tvcL.date && LD && tvcL.date > LD ? <p className="eg-note">{'العلامات (فوق وتحت 200 و50) والقراءة الفنية هنا محسوبة على إقفال ' + dmAr(LD) + '، وصفحة السهم محسوبة على إقفال ' + dmAr(tvcL.date)}.</p> : null}
     <IdxBlockedNote live={nShown > 0} cur={LD || undefined} stale={LD ? rows.filter((r: any) => r.date && r.date < LD).length : 0} />
     <ListHead mid="آخر 30 جلسة" />
-    {nq && rows.length === 0 && <p className="eg-note">مفيش سهم بالاسم ده في EGX 30 أو EGX 70.</p>}
+    {nq && rows.length === 0 ? (() => {
+      // A search that matches a stock in the universe but has no row here is not "no such stock": the stock exists, and the
+      // page owes the reader its state and why it has no row, rather than denying it exists because it has no price today.
+      const mem = U && U.ok ? [...U.s30, ...U.s70, ...U.sO] : [];
+      const hit = mem.find(c => normQ(c).includes(nq)) || mem.find(c => normQ((UN && UN.names && UN.names[c]) || '').includes(nq));
+      if (!hit) return <p className="eg-note">مفيش سهم بالاسم ده في EGX 30 أو EGX 70.</p>;
+      const u = UN && UN.rows ? UN.rows.find((r: any) => String(r.code).toUpperCase() === hit) : null;
+      return <p className="eg-note">{hit} في الكون بس مالوش صف في القايمة دي: {unCat(u)}{u && unWhy(u) ? '، ' + unWhy(u) : ''}. <Link to={'/s/' + hit}>صفحة السهم</Link></p>;
+    })() : null}
     {allRows.map((r: any) => {
       const to = r.full ? '/' + r.code.toLowerCase() : '/s/' + r.code;
       const vl = <><span className="ls-c1"><bdi dir="ltr">{r.vol != null && !(nty && nty[r.code]) ? shortN(r.vol) : '-'}</bdi> <bdi>سهم</bdi></span><span className="ls-c2">{r.val != null && !(nty && nty[r.code]) && !(cmap && cmap[r.code] === 'USD') ? <><bdi dir="ltr">{Math.round(r.val / 1e6).toLocaleString('en-US')}</bdi> <bdi>مليون جنيه</bdi></> : null}</span></>;
