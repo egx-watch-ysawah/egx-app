@@ -112,7 +112,9 @@ jobs:
             npx tsx $t.mts > /tmp/$t.out 2>&1 || { echo "FAILED: $t"; grep '^FAIL' /tmp/$t.out | head -5; fail=1; }
           done
           python3 test_close_build.py || fail=1
-          python3 scripts/caller_check.py . || fail=1
+          # Reports only, never fails this job: a failed close build leaves the site on yesterday's data,
+          # and no check may take today's close down. The loud failure lives in the caller-check workflow.
+          python3 scripts/caller_check.py . || echo "::warning::caller check reported orphans; see the caller-check workflow"
           [ "$fail" = 0 ]
       - name: 6b. Price gates, no card and no page may print a figure that disagrees with its own price
         if: steps.gate.outputs.run == 'true'
