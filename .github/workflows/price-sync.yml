@@ -15,7 +15,7 @@ on:
   # fires only when the pass itself changes, so a commit to any other file never runs it
   push:
     branches: [main]
-    paths: [scripts/price_sync.py]
+    paths: [scripts/price_sync.py, scripts/pages_price_sync.py]
 
 permissions:
   contents: write
@@ -40,9 +40,13 @@ jobs:
         run: |
           python3 scripts/price_check.py .
           python3 scripts/check_headlines.py .
+      - name: Recompute every price-derived figure on the study pages from each card's price
+        run: python3 scripts/pages_price_sync.py .
+      - name: Gate, no page may print a figure that disagrees with its own card
+        run: python3 scripts/pages_price_check.py .
       - name: Commit the result
         run: |
           git config user.name "egx-bot"
           git config user.email "egx-bot@users.noreply.github.com"
-          git add studies_rest/studies_rest/pb
+          git add studies_rest/studies_rest/pb studies_rest/studies_rest/pages
           git diff --cached --quiet || (git commit -m "cards: recompute every price-derived number from the card's own price" && git pull --rebase --autostash -q && git push)
