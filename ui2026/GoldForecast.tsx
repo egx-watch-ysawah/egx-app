@@ -122,7 +122,8 @@ export function VerdictVisual() {
   const ldec = m && (m as any).lastDecision && /^\d{4}-\d{2}-\d{2}$/.test(String((m as any).lastDecision.date)) && (m as any).lastDecision.date <= cairoToday ? (m as any).lastDecision : null;
   const meetD = fw ? fw.meeting : ldec ? ldec.date : null; // no meeting date when the macro file is missing: an absent date is honest, a fixed one is not
   const wdLine = (d: string) => new Intl.DateTimeFormat('ar-EG', { weekday: 'long', timeZone: 'Africa/Cairo' }).format(new Date(d + 'T12:00:00Z')) + ' ' + arD(d);
-  const decWord = (d: any) => { const bp = Number(d.changeBp) || 0; const band = Number(d.lower).toFixed(2) + '–' + Number(d.upper).toFixed(2) + '%'; return (bp > 0 ? 'رفع ' + bp + ' نقطة أساس' : bp < 0 ? 'خفض ' + Math.abs(bp) + ' نقطة أساس' : 'تثبيت') + ' · ' + band; };
+  const macroStamp = (b: string) => { const m = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})/.exec(b || ''); return m ? arD(m[1]) + ' ' + m[2] : ''; };
+const decWord = (d: any) => { const bp = Number(d.changeBp) || 0; const band = Number(d.lower).toFixed(2) + '–' + Number(d.upper).toFixed(2) + '%'; return (bp > 0 ? 'رفع ' + bp + ' نقطة أساس' : bp < 0 ? 'خفض ' + Math.abs(bp) + ' نقطة أساس' : 'تثبيت') + ' · ' + band; };
   return <section className="gd-card gf" id="gld-verdict"><h3>الذهب بالأرقام</h3>
     <div className="gf-t3 two">
       <span><i>سعر الأونصة دلوقتي</i><b className="gr" dir="ltr">{g.p == null ? 'مش متاح' : g.p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b><em>{g.p == null ? reasonNoPx(g) : 'دولار · ' + (g.live ? 'gold-api لايف' : g.src)}</em></span>
@@ -142,6 +143,7 @@ export function VerdictVisual() {
         {past ? null : <span className="gf-dd"><b dir="ltr">{dd(e.d)}</b><small>يوم</small></span>}
         <div><b>{e.n}</b><small>{wdLine(e.d)}{past ? ' · عدّى' : ' · 15:30 القاهرة'}</small></div></div>; })}
     </div>
+    {m && macroStamp(m.builtAt) ? <p className="gf-ex">أرقام الفايدة والدولار من ملف اتحدّث {macroStamp(m.builtAt)} بتوقيت القاهرة.</p> : null}
     <h4 className="gf-h">السعر ومستويات وأهداف الجهات</h4>
     <ForecastChart px={g.p} why={g.p == null ? whyNoPx(g) : undefined} /><Key px={g.p} />
     <p className="gf-ex">الأرقام بتواريخها في تبويب التوقعات. أهداف الجهات مش توقعنا.</p>
