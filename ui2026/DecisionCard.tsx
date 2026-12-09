@@ -173,7 +173,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   return <section className="dc" aria-label="ملخص القرار">{style}{head}
     <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg && !holdNo ? 'نطاق تقريبي' : elsewhere ? 'النطاق في الخلاصة' : 'مفيش نطاق'}</span>{elsewhere ? null : <span className="dc-pbt w">{tag}</span>}</div>
     {holdNo || methodWithdrawn ? null : <p className="dc-ft" style={{ marginTop: 8 }}>{T(d.method_ar)}</p>}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.low_label ? <p className="dc-ft">الحد الأدنى: {T(mlab.low_label)}</p> : null}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.high_label ? <p className="dc-ft">الحد الأعلى: {T(mlab.high_label)}</p> : null}
-    {price != null && pdt ? <div className="dc-px"><N v={price} /><small>{cw}{nt ? '، آخر إقفال عندنا ' + dateAr(pdt).split(' ').slice(1).join(' ') + (src ? ' حسب ' + src : '') + '، وتاريخ آخر تداول مش معروف' : '، ' + (prov && !holdFl ? prov.label : 'إقفال ' + dateAr(pdt))}{holdFl ? ' (قيد التأكيد)' : ''}</small></div> : null}
+    {price != null && pdt ? <div className="dc-px"><N v={price} /><small>{cw}{nt ? '، آخر إقفال عندنا ' + dateAr(pdt).split(' ').slice(1).join(' ') + (src ? ' حسب ' + src : '') + '، وتاريخ آخر تداول مش معروف' : '، ' + (prov && !holdFl ? prov.label : 'إقفال ' + dateAr(pdt))}{holdFl ? ' (قيد التأكيد)' : ''}</small>{d && typeof (d as any).feed_status_ar === 'string' && String((d as any).feed_status_ar).trim() ? <p className="dc-ft" style={{ color: '#f0b429' }}>{String((d as any).feed_status_ar)}</p> : null}</div> : null}
     {show ? <div className="dc-rg">نطاق تقريبي: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b> {cw}.</div> : null}
     {show ? <div className="dc-ft">مقارنة بأقران، مش قيمة عادلة للسهم.</div> : null}
     {show && rg.low !== rg.high ? <><div className="dc-bar" role="img" aria-label="السعر مقابل النطاق">
@@ -238,7 +238,7 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
   const placeholder = (!stx || stx.status === 'no_trades_in_data') && !!d && d.method === 'none' && (Array.isArray(d.review_flags) ? d.review_flags : []).some((f: any) => /52-week low = high = last price/.test(String(f)));
   const newl = !!d && !!d.single_source && d.single_source.is_single_source === true;
   const sinceFirst = !!d && d.range_label === 'since_first_trade';
-  const px = !placeholder && price != null && pdt ? <div className="dc-px"><N v={price} /><small>{unit}، {usd ? 'سعر ' : 'إقفال '}{dateAr(pdt)}</small>{newl || (sp && stx && stx.status === 'new_listing') ? <p className="dc-ft">السعر من مصدر واحد.</p> : null}</div> : null;
+  const px = !placeholder && price != null && pdt ? <div className="dc-px"><N v={price} /><small>{unit}، {usd ? 'سعر ' : 'إقفال '}{dateAr(pdt)}</small>{newl || (sp && stx && stx.status === 'new_listing') ? <p className="dc-ft">السعر من مصدر واحد.</p> : null}{d && typeof (d as any).feed_status_ar === 'string' && String((d as any).feed_status_ar).trim() ? <p className="dc-ft" style={{ color: '#f0b429' }}>{String((d as any).feed_status_ar)}</p> : null}</div> : null;
   const rg = d && d.range && typeof d.range.low === 'number' && typeof d.range.high === 'number' ? d.range : null;
   const neg = !!d && !!rg && !hist && (rg.low <= 0 || (typeof d.own_bvps === 'number' && d.own_bvps <= 0));
   if (!d || !rg || neg) {
