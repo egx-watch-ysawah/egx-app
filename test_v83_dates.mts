@@ -1,7 +1,7 @@
 import fs from 'fs';
 let f = 0; const t = (n: string, c: boolean) => { console.log((c ? 'PASS ' : 'FAIL ') + n); if (!c) f++; };
 const idx = fs.readFileSync('idx.tsx', 'utf8'), cv = fs.readFileSync('ui2026/ClosedValuation.tsx', 'utf8');
-t('D1 banner date falls back to the store TradingView segment date, only when the last stored bar is TradingView', idx.includes("<IdxBlockedNote tv={tvr ? tvr.session_date : (s && s.storeLastSrc === 'TradingView' && /^\\d{4}-\\d{2}-\\d{2}$/.test(String(s.storeAsOf || '')) ? String(s.storeAsOf) : undefined)} own={s && s.date ? String(s.date).slice(0, 10) : undefined} />"));
+t('D1 banner date falls back to the store TradingView segment date, only when the last stored bar is TradingView', idx.includes("<IdxBlockedNote tv={tvr ? tvr.session_date : (s && s.storeLastSrc === 'TradingView' && /^\\d{4}-\\d{2}-\\d{2}$/.test(String(s.storeAsOf || '')) ? String(s.storeAsOf) : undefined)} own={s && s.date ? String(s.date).slice(0, 10) : undefined} storeAsOf={s && s.storeAsOf ? String(s.storeAsOf).slice(0, 10) : undefined} />"));
 const re = /^(السعر [\d.,]+ جنيه) في \d{1,2} \S+ \d{4}/;
 const x = 'السعر 228.0 جنيه في 30 نوفمبر 2026. مفيش مضاعف سوقي: ربحية';
 t('D2 comparison sentence prefix is rewritten to the label', x.replace(re, '$1، إقفال مبدئي 30 نوفمبر') === 'السعر 228.0 جنيه، إقفال مبدئي 30 نوفمبر. مفيش مضاعف سوقي: ربحية');
