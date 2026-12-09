@@ -133,10 +133,9 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   const holdNo = d.hold_no_headline === true || holdFl || !!holdWhy; // more than 100% over the range and no market-vs-peers headline possible: no range text, no bar
   const hid = dropPct != null || exHide || holdNo;
   // guard: a card whose range was withdrawn never prints a range sentence, whatever the record still carries
-  const dStatus = String((d as any).status || '');
-  const dHlRaw = String((d as any).headline_ar || '').trim();
+  const dHlRaw = d && typeof d.headline_ar === 'string' ? d.headline_ar.trim() : '';
   const dHlClaim = /(فوق|تحت|جوه|عند سقف|أعلى من|أقل من)\s*النطاق|النطاق التقريبي|نطاق عريض/.test(dHlRaw);
-  const hlSafe = (dStatus === 'no_range' || !rg) && dHlClaim ? '' : dHlRaw;
+  const hlSafe = d && dHlClaim && (String((d as any).status || '') === 'no_range' || !rg) ? (rg ? '' : 'مفيش نطاق لسهم ' + String(d.code || '') + '.') : dHlRaw;
   const show = !!rg && !hid;
   const pos = show && price != null ? (price > rg.high ? 'فوق' : price < rg.low ? 'تحت' : 'جوه') : '';
   // band-edge / flat cards: the card's own headline and band_edge_ar speak; the page never computes its own above/below box for them
@@ -214,7 +213,7 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
   const date = dt ? String(dt).slice(0, 10) : '';
   if (d === undefined) return <section className="dc" aria-label="ملخص القرار">{style}{<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>}<p className="dc-ft">بيتحمّل النطاق...</p></section>;
   if (d === FAILED) return <section className="dc" aria-label="ملخص القرار">{style}{<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>}<div className="dc-v">مقدرتش أحمّل النطاق دلوقتي. ده مش معناه إن مفيش نطاق للسهم.</div><button type="button" className="eg-chip" style={{ minHeight: 44, marginTop: 8 }} onClick={() => setRt(x => x + 1)}>جرب تاني</button>{foot0}</section>;
-  if (d && hlSafe && Array.isArray(d.lines_ar) && (typeof d.price === 'number' || d.price === null)) {
+  if (d && d.headline_ar && Array.isArray(d.lines_ar) && (typeof d.price === 'number' || d.price === null)) {
     const live = typeof close === 'number' && close > 0 && date;
     // no confirmed trading (status file): never the par or feed price; only the dated last confirmed close when the status file has one
     const blk0 = !!stx && ['not_trading_yet', 'no_trades_in_data', 'temporary_listing_sme', 'halted'].includes(stx.status);
