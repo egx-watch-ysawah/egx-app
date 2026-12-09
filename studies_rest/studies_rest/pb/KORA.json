@@ -144,5 +144,7 @@
     "high": 20.165,
     "labels": "Q1 (8.615) / median (12.37) / Q3 (20.165) of 4 peers, percentile position p x (n-1); full Q1-Q3 used per weak-data wide-range rule; no discount on either end; peer multiples span 5.9 to 35 so the range is deliberately wide; peers dated 26 Nov 2026 vs 1 Dec 2026 price"
   },
-  "below_range_pct": null
+  "below_range_pct": null,
+  "base_date": "2026-11-26",
+  "mult_date": "2026-11-26"
 }

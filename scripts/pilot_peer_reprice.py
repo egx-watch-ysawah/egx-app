@@ -686,7 +686,7 @@ def run(root, dry=False, survey=False):
             if 'max' in (pb.get('peer_stats') or {}): pb['peer_stats']['max'] = max(Pl['ms'])
             pb['range'] = {'low': nr['low'], 'base': nr['base'], 'high': nr['high']}
             if isinstance(pb.get('width_pct'), (int, float)): pb['width_pct'] = round((nr['high'] / nr['low'] - 1) * 100, 1)
-            pb['as_of'] = as_of
+            pb['as_of'] = as_of; pb['mult_date'] = as_of; pb['base_date'] = rR.get('base_date') or pb.get('base_date')
             for p in pb['peers']:
                 if p.get('code') in byc and p.get('applied') is not False:
                     if isinstance(p.get(Pl['key']), (int, float)): p[Pl['key']] = byc[p['code']][1]

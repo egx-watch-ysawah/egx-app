@@ -58,5 +58,7 @@
   "peer_stats": {
     "quartile_method": "interpolated",
     "set": "coverage 8.9/13.7/20.0"
-  }
+  },
+  "base_date": "2026-11-26",
+  "mult_date": null
 }

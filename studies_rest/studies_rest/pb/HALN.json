@@ -1,74 +1,120 @@
 {
- "code": "HALN",
- "name_ar": "إم إن تي حالن",
- "status": "range",
- "price": 20.9,
- "basis": "peer P/E band (4 EGX non-bank financials, attributable TTM) on ex-one-off TTM EPS 0.925",
- "review_status": "PASS v5 (market reviewer 02:57)",
- "range": {
-  "low": 17.81,
-  "base": 19.9,
-  "high": 21.98
- },
- "width_pct": 23.4,
- "width_definition": "high/low - 1",
- "price_marker": "inside",
- "above_range_flag": false,
- "above_range_pct": null,
- "no_range_reason_ar": null,
- "reference_only": null,
- "eps": {
-  "main": 0.925,
-  "basis": "Ex-one-off TTM = FY2025 1,980m - 9M 2025 1,967m + (9M 2026 1,746m - 279m one-off) = 1,480m over 1,600m shares. One-off described by company and press as an intra-group loan waiver. As-reported TTM 1,759m, EPS 1.0994 (sensitivity). Consolidated basis, no attributable split published; implied Q4 2025 ~13m",
-  "shares": 1600000000,
-  "shares_status": "مشتقة من القيمة السوقية (market cap / price from the 26 Nov feed); prospectus count not verified",
-  "attributable_status": "consolidated per the 3Q26 release; attributable split not published"
- },
- "multiples": {
-  "low": 19.26,
-  "base": 21.51,
-  "high": 23.76,
-  "labels": "median (19.255) to Q3 (23.76) of 4 EGX non-bank financials, P/E on trailing-12-month profit attributable to parent shareholders (CNFN and VALU computed from their financial statements, FWRY and BTFH from market data), 26 Nov 2026; standard percentile position 0.75 x (n-1); Q1 not used, range is median to Q3; median to Q3 is a judgment; no discount on either end"
- },
- "peers": [
-  {"name": "فوري (مصر): مدفوعات", "pe": 16.53, "date": "2026-11-26", "source": "market data feed"},
-  {"name": "كونتكت المالية القابضة (مصر): تمويل غير مصرفي", "pe": 18.06, "date": "2026-11-26", "source": "computed: feed mc 4,596m / attributable TTM 254.5m (FY25 345.1m - 9M25 204.4m + 9M26 113.9m, company FS)"},
-  {"name": "فاليو (مصر): تمويل استهلاكي", "pe": 20.45, "date": "2026-11-26", "source": "computed: feed mc 19,505m / attributable TTM 953.7m (FY25 764.4m - 9M25 541.4m + 9M26 730.8m, company FS)"},
-  {"name": "بلتون المالية القابضة (مصر): خدمات مالية", "pe": 33.7, "date": "2026-11-26", "source": "market data feed"}
- ],
- "peer_stats": {
-  "n": 4,
-  "median": 19.26,
-  "q3": 23.76,
-  "note": "كونتكت وفاليو محسوبين على أرباح 12 شهر عائدة للمساهمين من القوائم، وفوري وبلتون من بيانات السوق."
- },
- "headline_ar": "السعر 20.90 جوه النطاق التقريبي (17.81 إلى 21.98)، في النص الأعلى منه.",
- "method_ar": "الطريقة: مكرر الربحية من 19.3 لـ 23.8 مرة (من الوسيط لحد الربع الأعلى لـ 4 شركات مالية غير مصرفية، كونتكت وفاليو محسوبين من القوائم على أرباح 12 شهر عائدة للمساهمين، وفوري وبلتون من بيانات السوق، وده اجتهاد مش قاعدة) على ربح السهم 0.925 لآخر 12 شهر بعد شطب إيراد استثنائي.",
- "lines_ar": [
-  "المقارنة بـ 4 شركات مالية غير مصرفية في 26 نوفمبر 2026: فوري 16.5 مرة (بيانات السوق)، كونتكت 18.1 (محسوبة من القوائم)، فاليو 20.4 (محسوبة من القوائم)، بلتون 33.7 (بيانات السوق).",
-  "أرباح حالن لآخر 12 شهر بعد شطب 279 مليون: 1.48 مليار، ربح السهم 0.925 على 1.6 مليار سهم (العدد مشتق من القيمة السوقية). الـ 279 مليون وصفتهم الشركة والصحافة كإيراد من التنازل عن قرض بين شركات المجموعة، وإحنا مش زودنا على الوصف ده.",
-  "الربع الرابع 2025 الضمني حوالي 13 مليون بس (1.98 مليار للسنة ناقص 1.97 مليار للتسعة شهور) مقابل 1.21 مليار في الربع الثالث 2025، فأرباح الـ 12 شهر متأثرة بيه.",
-  "أرقام حالن مجمعة زي ما نشرتها الشركة في بيان الربع الثالث؛ مفيش تقسيم معلن للعائد على المساهمين.",
-  "حساسية: من غير شطب الـ 279 مليون (الأرباح زي ما اتنشرت): ربح السهم 1.10 والنطاق 21.2/23.6/26.1، والسعر يبقى تحت الحد الأدنى بشوية."
- ],
- "confidence_ar": "ثقة ضعيفة جدا: الشركة اتقيدت حديثا (أكتوبر 2026)، ومفيش تقسيم معلن لأرباح المساهمين، ومكررات المقارنة متباعدة (من 16.5 لـ 33.7 مرة)، وعدد الأسهم مشتق من القيمة السوقية، والربع الرابع 2025 الضمني حوالي 13 مليون بس.",
- "confidence_level": "very_weak_to_weak",
- "sources": [
-  {"label": "MNT-Halan 3Q26 earnings release: 9M26 1,746m, 9M25 1,967m, Q3-25 1,213m, 279m one-off (company PDF)", "url": "https://www.mnt-halan.com/documents/ir/financials/(AR)%20MNT-Tech%20Holding%20-%20Earnings%20Release%20-%203Q26.pdf", "date": "2026-11-13"},
-  {"label": "FY2025 net profit 1.98bn (FintechGate)", "url": "https://www.fintechgate.net/253691", "date": "2026-03-01"},
-  {"label": "CNFN 9M26 consolidated FS: attributable 9M26 113.87m, 9M25 204.42m (FoudaLens PDF)", "url": "https://foudalens.com/disclosures/CNFN.CA/financial_statement/2026-11-19_298255_1.pdf", "date": "2026-11-19"},
-  {"label": "CNFN FY2025 consolidated FS: FY25 attributable 345.10m, consolidated 470.86m, EPS 0.29; FY24 attributable 692.30m (company IR PDF)", "url": "https://irfiles.technologyverse.com/srwa/CFH-Cons-arabic-final-31-12-2025.pdf", "date": "2026-03-25"},
-  {"label": "VALU 9M26 consolidated FS: attributable 9M26 730.76m, 9M25 541.43m (FoudaLens PDF)", "url": "https://foudalens.com/disclosures/VALU.CA/financial_statement/2026-11-16_297958_1.pdf", "date": "2026-11-16"},
-  {"label": "VALU FY2025 profit 764.4m (Arab Finance)", "url": "https://www.arabfinance.com/ar/news/newdetails/", "date": "2026-03-01"}
- ],
- "open_caveats": [
-  "HALN attributable split not published (figures consolidated)",
-  "Shares feed-derived (مشتقة من القيمة السوقية)",
-  "Implied Q4 2025 ~13m against Q3 2025 1,213m",
-  "FY2025 1.98bn is a press figure; release implies ~1.99bn",
-  "Recheck after Q4 2026 results"
- ],
- "tier": 3,
- "as_of": "2026-11-26",
- "price_date": "2026-11-26"
+  "code": "HALN",
+  "name_ar": "إم إن تي حالن",
+  "status": "range",
+  "price": 20.9,
+  "basis": "peer P/E band (4 EGX non-bank financials, attributable TTM) on ex-one-off TTM EPS 0.925",
+  "review_status": "PASS v5 (market reviewer 02:57)",
+  "range": {
+    "low": 17.81,
+    "base": 19.9,
+    "high": 21.98
+  },
+  "width_pct": 23.4,
+  "width_definition": "high/low - 1",
+  "price_marker": "inside",
+  "above_range_flag": false,
+  "above_range_pct": null,
+  "no_range_reason_ar": null,
+  "reference_only": null,
+  "eps": {
+    "main": 0.925,
+    "basis": "Ex-one-off TTM = FY2025 1,980m - 9M 2025 1,967m + (9M 2026 1,746m - 279m one-off) = 1,480m over 1,600m shares. One-off described by company and press as an intra-group loan waiver. As-reported TTM 1,759m, EPS 1.0994 (sensitivity). Consolidated basis, no attributable split published; implied Q4 2025 ~13m",
+    "shares": 1600000000,
+    "shares_status": "مشتقة من القيمة السوقية (market cap / price from the 26 Nov feed); prospectus count not verified",
+    "attributable_status": "consolidated per the 3Q26 release; attributable split not published"
+  },
+  "multiples": {
+    "low": 19.26,
+    "base": 21.51,
+    "high": 23.76,
+    "labels": "median (19.255) to Q3 (23.76) of 4 EGX non-bank financials, P/E on trailing-12-month profit attributable to parent shareholders (CNFN and VALU computed from their financial statements, FWRY and BTFH from market data), 26 Nov 2026; standard percentile position 0.75 x (n-1); Q1 not used, range is median to Q3; median to Q3 is a judgment; no discount on either end"
+  },
+  "peers": [
+    {
+      "name": "فوري (مصر): مدفوعات",
+      "pe": 16.53,
+      "date": "2026-11-26",
+      "source": "market data feed"
+    },
+    {
+      "name": "كونتكت المالية القابضة (مصر): تمويل غير مصرفي",
+      "pe": 18.06,
+      "date": "2026-11-26",
+      "source": "computed: feed mc 4,596m / attributable TTM 254.5m (FY25 345.1m - 9M25 204.4m + 9M26 113.9m, company FS)"
+    },
+    {
+      "name": "فاليو (مصر): تمويل استهلاكي",
+      "pe": 20.45,
+      "date": "2026-11-26",
+      "source": "computed: feed mc 19,505m / attributable TTM 953.7m (FY25 764.4m - 9M25 541.4m + 9M26 730.8m, company FS)"
+    },
+    {
+      "name": "بلتون المالية القابضة (مصر): خدمات مالية",
+      "pe": 33.7,
+      "date": "2026-11-26",
+      "source": "market data feed"
+    }
+  ],
+  "peer_stats": {
+    "n": 4,
+    "median": 19.26,
+    "q3": 23.76,
+    "note": "كونتكت وفاليو محسوبين على أرباح 12 شهر عائدة للمساهمين من القوائم، وفوري وبلتون من بيانات السوق."
+  },
+  "headline_ar": "السعر 20.90 جوه النطاق التقريبي (17.81 إلى 21.98)، في النص الأعلى منه.",
+  "method_ar": "الطريقة: مكرر الربحية من 19.3 لـ 23.8 مرة (من الوسيط لحد الربع الأعلى لـ 4 شركات مالية غير مصرفية، كونتكت وفاليو محسوبين من القوائم على أرباح 12 شهر عائدة للمساهمين، وفوري وبلتون من بيانات السوق، وده اجتهاد مش قاعدة) على ربح السهم 0.925 لآخر 12 شهر بعد شطب إيراد استثنائي.",
+  "lines_ar": [
+    "المقارنة بـ 4 شركات مالية غير مصرفية في 26 نوفمبر 2026: فوري 16.5 مرة (بيانات السوق)، كونتكت 18.1 (محسوبة من القوائم)، فاليو 20.4 (محسوبة من القوائم)، بلتون 33.7 (بيانات السوق).",
+    "أرباح حالن لآخر 12 شهر بعد شطب 279 مليون: 1.48 مليار، ربح السهم 0.925 على 1.6 مليار سهم (العدد مشتق من القيمة السوقية). الـ 279 مليون وصفتهم الشركة والصحافة كإيراد من التنازل عن قرض بين شركات المجموعة، وإحنا مش زودنا على الوصف ده.",
+    "الربع الرابع 2025 الضمني حوالي 13 مليون بس (1.98 مليار للسنة ناقص 1.97 مليار للتسعة شهور) مقابل 1.21 مليار في الربع الثالث 2025، فأرباح الـ 12 شهر متأثرة بيه.",
+    "أرقام حالن مجمعة زي ما نشرتها الشركة في بيان الربع الثالث؛ مفيش تقسيم معلن للعائد على المساهمين.",
+    "حساسية: من غير شطب الـ 279 مليون (الأرباح زي ما اتنشرت): ربح السهم 1.10 والنطاق 21.2/23.6/26.1، والسعر يبقى تحت الحد الأدنى بشوية."
+  ],
+  "confidence_ar": "ثقة ضعيفة جدا: الشركة اتقيدت حديثا (أكتوبر 2026)، ومفيش تقسيم معلن لأرباح المساهمين، ومكررات المقارنة متباعدة (من 16.5 لـ 33.7 مرة)، وعدد الأسهم مشتق من القيمة السوقية، والربع الرابع 2025 الضمني حوالي 13 مليون بس.",
+  "confidence_level": "very_weak_to_weak",
+  "sources": [
+    {
+      "label": "MNT-Halan 3Q26 earnings release: 9M26 1,746m, 9M25 1,967m, Q3-25 1,213m, 279m one-off (company PDF)",
+      "url": "https://www.mnt-halan.com/documents/ir/financials/(AR)%20MNT-Tech%20Holding%20-%20Earnings%20Release%20-%203Q26.pdf",
+      "date": "2026-11-13"
+    },
+    {
+      "label": "FY2025 net profit 1.98bn (FintechGate)",
+      "url": "https://www.fintechgate.net/253691",
+      "date": "2026-03-01"
+    },
+    {
+      "label": "CNFN 9M26 consolidated FS: attributable 9M26 113.87m, 9M25 204.42m (FoudaLens PDF)",
+      "url": "https://foudalens.com/disclosures/CNFN.CA/financial_statement/2026-11-19_298255_1.pdf",
+      "date": "2026-11-19"
+    },
+    {
+      "label": "CNFN FY2025 consolidated FS: FY25 attributable 345.10m, consolidated 470.86m, EPS 0.29; FY24 attributable 692.30m (company IR PDF)",
+      "url": "https://irfiles.technologyverse.com/srwa/CFH-Cons-arabic-final-31-12-2025.pdf",
+      "date": "2026-03-25"
+    },
+    {
+      "label": "VALU 9M26 consolidated FS: attributable 9M26 730.76m, 9M25 541.43m (FoudaLens PDF)",
+      "url": "https://foudalens.com/disclosures/VALU.CA/financial_statement/2026-11-16_297958_1.pdf",
+      "date": "2026-11-16"
+    },
+    {
+      "label": "VALU FY2025 profit 764.4m (Arab Finance)",
+      "url": "https://www.arabfinance.com/ar/news/newdetails/",
+      "date": "2026-03-01"
+    }
+  ],
+  "open_caveats": [
+    "HALN attributable split not published (figures consolidated)",
+    "Shares feed-derived (مشتقة من القيمة السوقية)",
+    "Implied Q4 2025 ~13m against Q3 2025 1,213m",
+    "FY2025 1.98bn is a press figure; release implies ~1.99bn",
+    "Recheck after Q4 2026 results"
+  ],
+  "tier": 3,
+  "as_of": "2026-11-26",
+  "price_date": "2026-11-26",
+  "base_date": "2026-11-26",
+  "mult_date": "2026-11-26"
 }
