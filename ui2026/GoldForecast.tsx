@@ -87,7 +87,7 @@ export function ForecastChart({ px }: { px: number }) {
   </svg>;
 }
 
-const Key = () => <><p className="gf-key lv"><span><b>• • •</b> 5,405 قمة إقفال (29 يناير) من GoldPrice.com (سعر فوري)، من إقفال لإقفال</span><span><b>• • •</b> 4,000 كان دعم، اتكسر 23 أكتوبر</span><span><b>• • •</b> 3,500 قاع 20 نوفمبر (سعر فوري): إقفال 3,538، أقل سعر في اليوم 3,503</span><span><b>- - -</b> السعر دلوقتي</span></p><p className="gf-key"><span><b className="up">أخضر</b> أعلى من السعر · <b className="dn">أحمر</b> أقل</span></p></>;
+const Key = ({ px }: { px: number | null }) => <><p className="gf-key lv"><span><b>• • •</b> 5,405 قمة إقفال (29 يناير) من GoldPrice.com (سعر فوري)، من إقفال لإقفال</span><span><b>• • •</b> 4,000 كان دعم، اتكسر 23 أكتوبر</span><span><b>• • •</b> 3,500 قاع 20 نوفمبر (سعر فوري): إقفال 3,538، أقل سعر في اليوم 3,503</span><span><b>- - -</b> السعر دلوقتي{px != null ? ' ' + n0(px) : ' مش متاح'}</span></p><p className="gf-key"><span><b className="up">أخضر</b> أعلى من السعر · <b className="dn">أحمر</b> أقل</span></p></>;
 const cairoDay = () => T(new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date()));
 
 // Overview block: price now, US rate, next event, chart. No verdict, no strength rating.
@@ -118,7 +118,7 @@ export function VerdictVisual() {
       <div className="gf-e3 s"><span className="gf-dd"><b dir="ltr">{dd('2026-12-10')}</b><small>يوم</small></span><div><b>التضخم الأمريكي (CPI)</b><small>الخميس 10 ديسمبر · 15:30 القاهرة</small></div></div>
     </div>
     <h4 className="gf-h">السعر ومستويات وأهداف الجهات</h4>
-    <ForecastChart px={g.p} /><Key />
+    <ForecastChart px={g.p} /><Key px={g.p} />
     <p className="gf-ex">الأرقام بتواريخها في تبويب التوقعات. أهداف الجهات مش توقعنا.</p>
   </section>;
 }
@@ -129,7 +129,7 @@ export function ForecastBoard() {
     <GoldRange />
     <section className="gd-card"><h3>أهداف الجهات (مش توقعنا)</h3>
       <p className="gf-ex">آراء جهات منشورة، بتواريخها. آخر مراجعة {STAMP}.</p>
-      <ForecastChart px={g.p} /><Key />
+      <ForecastChart px={g.p} /><Key px={g.p} />
       <p className="gf-p">البنوك كتبت أهدافها وهي عارفة إن الفيدرالي هيرفع الفايدة (جولدمان واليو بي إس ذكروا الرفع صراحة)، وقالوا إن الذهب هيفضل تحت ضغط الأول، والصعود مربوط بتوقف الرفع وبدء التخفيض في 2027.</p>
       <p className="gf-p">دي آراء بنوك بتواريخها، مش توقعنا. وأهداف آخر 2026 أعلى من السعر دلوقتي والمصادر ما شرحتش إزاي هتوصل لها. القرار قرارك.</p>
       <div className="gf-tb">{[...TARGETS].sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : x.n - y.n)).map(a => {
@@ -284,7 +284,7 @@ export function GoldFacts() {
         <span><i>العائد الحقيقي</i><b dir="ltr">{m.realYield.value.toFixed(2) + '%'}</b><em>{asOfAr(m.realYield.through, today)}</em></span>
         <span><i>مؤشر الدولار الواسع (مش DXY)</i><b dir="ltr">{m.dollarIndex.value.toFixed(2)}</b><em>{asOfAr(m.dollarIndex.through, today)}</em></span>
       </div>}
-      <p className="gf-e gf-lk"><span>الفايدة: آخر رفع 16 سبتمبر</span>{F('https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm', 'الفيدرالي')}<span>العائد الحقيقي</span>{F('https://fred.stlouisfed.org/series/DFII10', 'FRED DFII10')}<span>الدولار</span>{F('https://fred.stlouisfed.org/series/DTWEXBGS', 'FRED DTWEXBGS')}</p>
+      {m ? <p className="gf-e gf-lk"><span>الفايدة: آخر رفع 16 سبتمبر</span>{F('https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm', 'الفيدرالي')}<span>العائد الحقيقي</span>{F('https://fred.stlouisfed.org/series/DFII10', 'FRED DFII10')}<span>الدولار</span>{F('https://fred.stlouisfed.org/series/DTWEXBGS', 'FRED DTWEXBGS')}</p> : null}
     </section>
     <GoldScenario />
     <section className="gd-card"><h3>شراء البنوك المركزية</h3>
