@@ -12,6 +12,7 @@ import { Link, useParams } from './shim';
 import { RefreshBar } from './refresh';
 import { useLivePrices, wildRow, IDXREF, FILE_STALE_MIN } from './livepx';
 import { useLiveStore, quote, storeStamp, cairoYMD } from './livestore';
+import { loadStoreIndex } from './storeindex';
 import { tvFinalWord } from './tvclose';
 import { inSessionNow, marketOpenNow, isTradingDay, SESSION_CLOSE, baseCloseDate } from './feed';
 import { LivePrice } from './ui2026/LivePrice';
@@ -41,10 +42,18 @@ const useUnNames = (): Record<string, string> | undefined => {
   useEffect(() => { let on = true; (UNP || (UNP = fetch('studies_rest/studies_rest/unavailable.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []).then((a: any) => { const o: Record<string, string> = {}; if (Array.isArray(a)) a.forEach((r: any) => { if (r && r.code && r.name_ar) o[String(r.code).toUpperCase()] = r.name_ar; }); return o; }))).then(x => on && setM(x)); return () => { on = false; }; }, []);
   return m;
 };
+// The store index (store/index.json): each code's close, previous close and session date from the store bars. Read here so a
+// closed session prints that session's own close, not a feed quote taken before the close.
+const useStoreRows = (): Record<string, any> | null => {
+  const [m, setM] = useState<Record<string, any> | null>(null);
+  useEffect(() => { let on = true; loadStoreIndex().then((si: any) => { if (on && si && si.rows && typeof si.rows === 'object') setM(si.rows); }); return () => { on = false; }; }, []);
+  return m;
+};
 export function OthersList() {
   const lpf = useLivePrices(); const store = useLiveStore();
   const nty = useNty();
   const sv = useSV();
+  const sIdx = useStoreRows();
   const d0: Data | null = null; const err = true; // rows come from the shared live_prices.json store only
   const [q, setQ] = useState('');
   const U = useUni();
@@ -65,13 +74,21 @@ export function OthersList() {
     const ses = inSessionNow();
     const pr = (v: number) => +(v >= 1 ? v.toFixed(2) : v.toFixed(3));
     const ff = store.file; const ft = ff && !ses ? cairoYMD(ff.fetched_at_utc) : null; const fOk = !!ft && isTradingDay(ft.y, ft.mo, ft.da) && ft.m >= SESSION_CLOSE; // closed: the file snapshot counts only when it was stamped on a trading day at or after the session end
-    const fsRow = (r: Row): Row => { if (!fOk || !ff || (ff.held_back && ff.held_back[r.symbol])) return r; const v: any = ff.prices[r.symbol]; if (!v || !(v.price > 0)) return r; const price = pr(v.price); const vol = Number.isFinite(v.volume) ? v.volume : 0; const ref = IDXREF[r.symbol]; if (v.has_ref === false || !(v.prev > 0) || (ref && Math.abs(v.prev / ref[0] - 1) > 0.005)) return { ...r, last_price: price, change_percent: NaN, volume: vol, as_of: ff.fetched_at_utc, is_stale: false, _fs: true } as any; const ch = 100 * (price / pr(v.prev) - 1); if (Math.abs(ch) > 10.5) return { ...r, _over: true } as any; return { ...r, last_price: price, prev_close: pr(v.prev), change_percent: ch, volume: vol, as_of: ff.fetched_at_utc, is_stale: false, _fs: true } as any; };
+    const fsRow = (r: Row): Row => { if (!fOk || !ff || (ff.held_back && ff.held_back[r.symbol])) return r; const v: any = ff.prices[r.symbol]; if (!v || !(v.price > 0)) return r; const price = pr(v.price); const vol = Number.isFinite(v.volume) ? v.volume : 0; const ref = IDXREF[r.symbol];
+      // A closed session's row prints that session's close. The feed's own quote can predate the 14:30 close (the writer snapshots a delayed feed),
+      // so a quote stamped before SESSION_CLOSE is not a close: the row takes the store's close for that session and the store's own previous close
+      // for the change. No store row for that session means the row is left exactly as it was; nothing is substituted for a missing close.
+      const qt = typeof v.ut === 'number' && v.ut > 0 ? cairoYMD(new Date(v.ut * 1000).toISOString()) : null;
+      const sid: any = sIdx ? sIdx[r.symbol] : null;
+      const sOk = !!(sid && String(sid.date || '') === String(v.date || '') && Number.isFinite(sid.close) && sid.close > 0);
+      if (qt && qt.m < SESSION_CLOSE) { if (!sOk) return { ...r, last_price: price, change_percent: NaN, volume: vol, as_of: ff.fetched_at_utc, is_stale: false, _fs: true } as any; const sc = pr(sid.close); const spv = Number.isFinite(sid.prev_close) && sid.prev_close > 0 ? pr(sid.prev_close) : null; const sch = spv ? 100 * (sc / spv - 1) : NaN; if (Math.abs(sch) > 10.5) return { ...r, _over: true } as any; return { ...r, last_price: sc, prev_close: spv ?? r.prev_close, change_percent: sch, volume: vol, as_of: ff.fetched_at_utc, is_stale: false, _fs: true } as any; }
+      if (v.has_ref === false || !(v.prev > 0) || (ref && Math.abs(v.prev / ref[0] - 1) > 0.005)) return { ...r, last_price: price, change_percent: NaN, volume: vol, as_of: ff.fetched_at_utc, is_stale: false, _fs: true } as any; const ch = 100 * (price / pr(v.prev) - 1); if (Math.abs(ch) > 10.5) return { ...r, _over: true } as any; return { ...r, last_price: price, prev_close: pr(v.prev), change_percent: ch, volume: vol, as_of: ff.fetched_at_utc, is_stale: false, _fs: true } as any; };
     const based: Row[] = !ses ? base.map(fsRow) : ses ? base.map(r => { const k = quote(store, r.symbol); if (!k || k.stale) return (r.last_price > 0 ? { ...r, _nq: true } : r) as any; if (k.over) return { ...r, _over: true } as any; // volume comes from the same source as the price shown; no matching volume means "-"
       const fvv = store.file && store.file.prices[r.symbol] ? store.file.prices[r.symbol].volume : undefined; const vol = k.src === 'Starta Markets' ? (r.last_price > 0 && Number.isFinite(r.volume) ? r.volume : null) : (Number.isFinite(fvv as number) ? fvv : null); return { ...r, last_price: k.price, change_percent: k.ch, volume: vol, _vn: vol === null, _q: k } as any; }) : base;
     const f = nq ? based.filter(r => (normQ(r.symbol) + ' ' + normQ(r.name_ar) + ' ' + normQ(r.name_en)).includes(nq)) : based;
     const wl = (r: Row) => (r as any)._over || (r as any)._nq || wildRow(lpf, r.symbol, r.change_percent) ? 1 : 0;
     return f.slice().sort((a, b) => wl(a) - wl(b) || (b.last_price * (b.volume || 0)) - (a.last_price * (a.volume || 0)) || String(a.name_ar || a.name_en || a.symbol).localeCompare(String(b.name_ar || b.name_en || b.symbol), 'ar'));
-  }, [d, q, U, unr, sv, lpf, store.feed, store.file]);
+  }, [d, q, U, unr, sv, lpf, sIdx, store.feed, store.file]);
   const nFs = rows.filter(r => (r as any)._fs).length; const atF = nFs > 0 && store.file ? store.file.fetched_at_utc : '';
   const lq = rows.map(r => (r as any)._q).filter((x: any) => x && !wildRow(lpf, '', x.ch)); const rbAt = lq.length ? (storeStamp(store) || lq.map((x: any) => x.ts || '').filter(Boolean).sort()[0]) : (atF || undefined); const rbSrc = lq.length ? (lq.some((x: any) => x.src !== 'Starta Markets') ? 'tv' : 'starta') as 'tv' | 'starta' : atF ? 'tv' as const : undefined;
   if (!d && store.file) return <div className="eg-pad"><h2 className="eg-h">باقي الأسهم</h2><p className="eg-note">لقطة الأسعار مش جاهزة دلوقتي. جرب تاني بعد شوية.</p></div>;
