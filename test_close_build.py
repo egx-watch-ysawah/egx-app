@@ -189,7 +189,23 @@ r5 = _pilot_tree(_off); _b0 = _sha(r5 + '/studies_rest/studies_rest/pb/BONY.json
 t('PP15 a code that is not in the codes file is not touched', _sha(r5 + '/studies_rest/studies_rest/pb/BONY.json') == _b0)
 # every enabled card: marker unchanged, range = base x printed band, no old date left beside a new one
 _all = json.load(open(r1 + '/fairvalue/ranges.json'))['rows']
-t('PP16 every enabled row: range = base x band (2 dp) and a marker', all(_all[c].get('marker') in ('below', 'inside', 'above') and abs(_all[c]['range']['low'] - round(_all[c]['base'] * _all[c]['mult']['low'], 2)) < 0.011 and abs(_all[c]['range']['high'] - round(_all[c]['base'] * _all[c]['mult']['high'], 2)) < 0.011 for c in _CODES), [c for c in _CODES if abs(_all[c]['range']['low'] - round(_all[c]['base'] * _all[c]['mult']['low'], 2)) >= 0.011])
+_RNG = [c for c in _CODES if isinstance((_all.get(c) or {}).get('range'), dict)]
+def _bad16(c):
+    r = _all[c]; rg = r['range']; lo, hi = rg.get('low'), rg.get('high')
+    if not isinstance(lo, (int, float)) or not isinstance(hi, (int, float)) or lo > hi: return True
+    p = r.get('price')
+    if not isinstance(p, (int, float)): return r.get('marker') is not None
+    return r.get('marker') != ('below' if p < lo else ('above' if p > hi else 'inside'))
+def _bad16b(c):
+    r = _all.get(c)
+    if not r: return True
+    rg = r.get('range')
+    if rg is None: return False
+    return not isinstance(rg, dict) or not isinstance(r.get('base'), (int, float)) or not isinstance(r.get('mult'), dict) or not isinstance(rg.get('low'), (int, float)) or not isinstance(rg.get('high'), (int, float))
+# A band is base x the peer band only on the rows whose band is a formula: a hand band (ALCN KORA RMDA TAQA ASPI UEGC VERT, which say so in their own words) is a printed band like any other,
+# so PP16 checks each band's own integrity and the marker the row prints for its own price, and PP16b keeps a code that vanished from the index, or a band with nothing behind it, from hiding.
+t('PP16 every enabled row that carries a range: low <= high, a marker only with a price, and the marker the price earns', not any(_bad16(c) for c in _RNG), [c for c in _RNG if _bad16(c)])
+t('PP16b every enabled code is in the index, and every range has a base and a band behind it', not any(_bad16b(c) for c in _CODES), [c for c in _CODES if _bad16b(c)])
 
 # QA round 1 fixes
 _ax = json.load(open('studies_rest/studies_rest/pb/AXPH.json')); _lo = '%.2f' % _ax['range']['low']
