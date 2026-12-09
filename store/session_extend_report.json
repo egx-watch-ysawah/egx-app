@@ -1,6 +1,6 @@
 {
- "date": "2026-12-08",
- "extended_count": 212,
+ "date": "2026-12-09",
+ "extended_count": 215,
  "extended": {
   "AALR": "TradingView chart fetch",
   "ABUK": "tv_close_hist.json",
@@ -11,7 +11,6 @@
   "ADCI": "TradingView chart fetch",
   "ADIB": "tv_close_hist.json",
   "ADPC": "TradingView chart fetch",
-  "ADRI": "TradingView chart fetch",
   "AFMC": "TradingView chart fetch",
   "AIDC": "TradingView chart fetch",
   "AIFI": "tv_close_hist.json",
@@ -78,6 +77,7 @@
   "EHDR": "tv_close_hist.json",
   "ELEC": "tv_close_hist.json",
   "ELKA": "tv_close_hist.json",
+  "ELNA": "TradingView chart fetch",
   "ELSH": "tv_close_hist.json",
   "ELWA": "TradingView chart fetch",
   "EMFD": "tv_close_hist.json",
@@ -97,10 +97,12 @@
   "GGCC": "TradingView chart fetch",
   "GGRN": "TradingView chart fetch",
   "GIHD": "TradingView chart fetch",
+  "GMCI": "TradingView chart fetch",
   "GOUR": "TradingView chart fetch",
   "GPIM": "tv_close_hist.json",
   "GRCA": "TradingView chart fetch",
   "GSSC": "TradingView chart fetch",
+  "GTWL": "TradingView chart fetch",
   "HBCO": "TradingView chart fetch",
   "HDBK": "tv_close_hist.json",
   "HELI": "tv_close_hist.json",
@@ -127,6 +129,7 @@
   "LUTS": "TradingView chart fetch",
   "MAAL": "TradingView chart fetch",
   "MASR": "tv_close_hist.json",
+  "MBEG": "TradingView chart fetch",
   "MBSC": "tv_close_hist.json",
   "MCQE": "tv_close_hist.json",
   "MCRO": "tv_close_hist.json",
@@ -215,11 +218,8 @@
   "ZEOT": "tv_close_hist.json",
   "ZMID": "tv_close_hist.json"
  },
- "excluded_count": 4,
+ "excluded_count": 1,
  "excluded": {
-  "ELNA": "no row for 2026-12-08 in the fetch",
-  "GMCI": "fetch disagrees with stored close on 2026-12-02",
-  "GTWL": "fetch disagrees with stored close on 2026-12-01",
-  "MBEG": "move +21.4% vs previous close 5.46 (not reconciled)"
+  "ADRI": "fetch disagrees with stored close on 2026-12-08"
  }
 }
