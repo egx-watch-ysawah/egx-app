@@ -2,7 +2,7 @@
 """unconfirmed_flags.py: mark prices that are still 'قيد التأكيد' (parent decision 1 Dec 2026). Codes: a move of 9.5% or more on the session date in the store, plus IBCT and DGTZ, which have two different TradingView readings and no second source.
 Sets price_unconfirmed true on the ranges.json row (the number itself is doubtful, whatever the source); a computed, non-withheld row also gets direction_withheld true.
 price_provisional is NOT set here: TradingView closes after 15:30 Cairo are final (final_close_rule.py), so only the price_unconfirmed label ("قيد التأكيد") shows.
-Run after ranges_reprice.py and nr_price_fix.py. Usage: python3 scripts/unconfirmed_flags.py <root> [SESSION_DATE, default the newest store date]"""
+Run after ranges_reprice.py and price_only_sync.py. Usage: python3 scripts/unconfirmed_flags.py <root> [SESSION_DATE, default the newest store date]"""
 import json, sys
 root = sys.argv[1]; I = json.load(open(f'{root}/store/index.json'))['rows']; SESS = sys.argv[2] if len(sys.argv) > 2 else max(r.get('date') or '' for r in I.values()); p = f'{root}/fairvalue/ranges.json'; raw = open(p, encoding='utf8').read(); R = json.loads(raw)
 # DGTZ exception (QA 2 Dec 2026): once card_status.json holds DGTZ as price_check 'independent_match' for the store bar's own date (owner rule 2 Dec 07:35: TV close overridden by TV's next open plus an independent close),

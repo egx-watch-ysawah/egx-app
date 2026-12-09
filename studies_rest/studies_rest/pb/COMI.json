@@ -2,7 +2,7 @@
  "code": "COMI",
  "name_ar": "البنك التجاري الدولي",
  "status": "no_range",
- "price": 126,
+ "price": 126.11,
  "basis": "none (recorded point only)",
  "range": null,
  "width_pct": null,
@@ -11,9 +11,9 @@
  "above_range_flag": false,
  "above_range_pct": null,
  "below_range_pct": null,
- "no_range_reason_ar": "مفيش نطاق لسهم COMI. الكارت مسجل على إقفال 3 ديسمبر 2026 وهو 126 جنيه، وآخر إقفال في السوق 6 ديسمبر 2026 وهو 125.50 جنيه. الاتنين مطبوعين عشان الفرق يبان: 126 إقفال التسجيل، و125.50 آخر إقفال.",
+ "no_range_reason_ar": "الكارت والسوق على إقفال 8 ديسمبر 2026، والسعر 126.11، فمفيش فرق بينهم.",
  "reference_only": null,
- "headline_ar": "مفيش نطاق لسهم COMI. الكارت مسجل على إقفال 3 ديسمبر 2026 وهو 126، وآخر إقفال 6 ديسمبر 2026 هو 125.50.",
+ "headline_ar": "مفيش نطاق لسهم COMI.",
  "lines_ar": [
   "7 بنوك من الجدول المستخدم: FAIT 0.68، EXPA 0.90، SAUD 0.92، CIEB 1.18، CANA 1.27، ADIB 1.45، HDBK 2.05."
  ],
@@ -43,7 +43,7 @@
  ],
  "tier": 2,
  "as_of": "2026-11-26",
- "price_date": "2026-12-03",
+ "price_date": "2026-12-08",
  "eps": null,
  "multiples": {
   "low": 0.91,

@@ -40,7 +40,7 @@ def main():
     for code, r in R['rows'].items():
         if only and code not in only: continue
         # a hand range is a displayed band like any other, so its price must follow the close too; rows with no band
-        # at all (no base, base_invalid) belong to their own steps (csag_close_step, nr_price_fix) and are left alone
+        # at all (no base, base_invalid) belong to their own steps (csag_close_step, price_only_sync) and are left alone
         if r.get('withheld') or (not r.get('computed') and not r.get('hand_reason')): continue
         pr = P.get(code)
         if not pr: continue

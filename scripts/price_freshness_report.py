@@ -12,7 +12,7 @@ import glob, json, os, sys
 
 root = sys.argv[1] if len(sys.argv) > 1 else '.'
 cards = sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json')))
-behind, nodata, same = [], [], 0
+behind, nodata, same, storelag = [], [], 0, []
 for f in cards:
     d = json.load(open(f, encoding='utf8'))
     code = os.path.basename(f)[:-5]
@@ -23,6 +23,7 @@ for f in cards:
         continue
     last = bars[-1]
     ldate, lclose = str(last[0]), last[4]
+    storelag.append((code, ldate))
     cdate = str(d.get('price_date') or '')
     if cdate == ldate:
         same += 1
@@ -35,3 +36,9 @@ for code, cdate, ldate, cprice, lclose, why in behind:
     print('  BEHIND %-6s card %s (%s) latest store %s (%s) %s' % (code, cdate or 'none', cprice, ldate, lclose, why))
 if nodata:
     print('  NO STORE BARS: ' + ' '.join(nodata))
+# a card cannot be behind its own store, so a store that stopped extending hides a frozen price: compare the
+# store files with each other, not only with their card
+newest = max([d for _, d in storelag], default='')
+lag = sorted([x for x in storelag if x[1] < newest])
+if lag:
+    print('  STORE BEHIND the %s session: %s' % (newest, ' '.join('%s (%s)' % x for x in lag)))
