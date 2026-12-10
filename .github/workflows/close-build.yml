@@ -200,9 +200,17 @@ jobs:
           git commit -q -m "cards: close build $S"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
           echo "push failed 3 times"; exit 1
-      - name: 8. Price freshness gate, AFTER both commits and pushes so the data and the cards go live first; fails the run visibly when a card with store bars is not on the latest store close (cards with no store bars never fail it)
+      # A gate whose job is to shout about stale cards must run whether or not the card checks passed. It used to
+      # sit behind step 7 with the same condition as everything else, so on 10 Dec 2026 the card checks refused two
+      # card texts and skipped the gate that exists to report exactly that: the data went live with yesterday's cards
+      # and nothing shouted. Its condition now names the data commit, not the card steps: if the data published, the
+      # cards are checked against it whatever step 7 decided, and if the data did not publish there is nothing live to
+      # shout about. The card commit below step 7 still waits for the card checks, on purpose: refused card text is not
+      # published. Fails the run visibly when a card with store bars is not on the latest store close (cards with no
+      # store bars never fail it).
+      - name: 8. Price freshness gate, after the data commit and whatever the card checks did
         id: freshness
-        if: steps.gate.outputs.run == 'true'
+        if: ${{ !cancelled() && steps.commit_data.outcome == 'success' }}
         run: python3 scripts/price_freshness_report.py .
       - name: Open the blocked issue when the TradingView fetch stopped
         if: failure() && steps.fetch.outcome == 'failure'
