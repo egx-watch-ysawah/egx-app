@@ -31,6 +31,16 @@ const pvDec = (k: string) => { const d = DEC[k]; const pg = pageOf(k); return PV
 
 type Item = { label: string; value: string; mean: string; effect: string; tone?: 'ok' | 'no' | 'mid' };
 
+// The disclosures box lives at the bottom of the المالي tab, where a reader who never switches tabs
+// never sees it. This line carries its two facts (how many, how recent) into the default view and
+// switches to that tab when tapped; the box itself is untouched.
+const discWords = (n: number) => n === 1 ? 'إفصاح واحد' : n === 2 ? 'إفصاحين' : n + ' إفصاحات';
+// The count is the number of disclosures, not the length of the list the box happens to show: the sentence the
+// box carries already states it ("16 إفصاح ... تحت آخر 8 إفصاح منهم"), and once the pull writes news_total that
+// field wins. Falling back to the sentence keeps today's pages right instead of quoting 8 for a page with 16.
+const newsTotal = (pm: any) => { const t = Number(pm && pm.news_total); if (t > 0) return t; const m = /:\s*([0-9]+)\s*إفصاح/.exec(String((pm && pm.news_disclosure_ar) || '')); if (m) return Number(m[1]); return 0; };
+const newsCountLine = (items: any[], total?: number) => { const n = total && total > 0 ? total : items.length; const d = n && items[0] && typeof items[0].date_ar === 'string' ? items[0].date_ar : ''; return 'فيه ' + discWords(n) + (d ? '، ' + (n === 1 ? 'آخره ' : n === 2 ? 'آخرهم ' : 'آخرها ') + d : ''); };
+
 const CSS = `
 .gd{margin:14px 0 16px;border:1px solid #1e252f;border-radius:14px;background:#0f171d;overflow:visible}
 .gd-tabs{display:flex;gap:6px;padding:8px;background:#111822;border-bottom:1px solid #1e252f}
@@ -38,6 +48,8 @@ const CSS = `
 @media(max-width:360px){.gd-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gd-tab.on{background:#42464d;color:#fff;border-color:#6a717c}
 .gd-body{padding:12px}
+.gd-news{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:start;background:#111822;border:1px solid #1e252f;border-radius:10px;padding:9px 12px;margin:0 0 10px;color:#b4bac4;font:inherit;font-size:12.5px;line-height:1.6;cursor:pointer}
+.gd-news i{font-style:normal;color:#8a919c}
 .gd-lead{margin:0 0 10px;color:#d4d7db;font-size:14px;line-height:1.8}
 .gd-it{border:1px solid #1e252f;border-radius:12px;padding:10px 12px;margin:0 0 10px;background:#0c1216}
 .gd-it.ok{border-inline-start:4px solid #2ee59d}.gd-it.no{border-inline-start:4px solid #ff7a7a}.gd-it.mid{border-inline-start:4px solid #6a717c}
@@ -549,6 +561,7 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, fair: fairNo
     {!nop && !s.noind && !CHART_BLOCKED.has(k) && tab === 't' && <TrendVerdict s={s} />}{!light && !held && !s.noind && tab === 'd' && !(NEW(k) && pmS && pmS.dec_ar) && <DecSum s={sx} k={k} />}
     {tab === 't' && !nop ? (CHART_BLOCKED.has(k)?<p className="gd-sum">الشارت والمؤشرات مش معروضة لحد تأكيد بيانات الجلسات.</p>:chart) : null}
     <div className="gd-body">
+      {tab === 't' && pmS && Array.isArray(pmS.news_checks_ar) && pmS.news_checks_ar.length ? <button type="button" className="gd-news" onClick={() => setTab('f')}><span>{newsCountLine(pmS.news_checks_ar, newsTotal(pmS))}</span><i>‹</i></button> : null}
       {tab === 't' && s.nohist ? <p className="gd-sum">القراءة الفنية مش موجودة لأن مفيش تاريخ أسعار للسهم ده عندنا. الشارت والمؤشرات محتاجة جلسات.</p> : null}
       {tab === 't' && !nop && !s.nohist && s.noind ? <p className="gd-sum">{s.jump ? 'القراءة الفنية مش معروضة لأن تاريخ السعر فيه قفزة أكبر من 25%' + jumpWhen(s) + '.' : 'القراءة الفنية مش معروضة للسهم ده دلوقتي.'}</p> : null}
       {tab === 'd' && light ? <p className="gd-sum">الخلاصة مش موجودة للسهم ده لحد ما تتم مراجعته. الأرقام اللي في تبويب المالي من القوائم المنشورة.</p> : null}
