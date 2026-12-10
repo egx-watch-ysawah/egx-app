@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { NEW, usePage } from './page';
+import { discWords, newsTotal } from './news_count';
 
 // "آخر الأخبار": reads news.json (written by the news agent, pushed by the app owner). Facts only, no interpretation.
 type Item = { code: string; title: string; source: string; url?: string | null; published_at: string; status: 'confirmed' | 'reported'; note?: string | null };
@@ -24,7 +25,6 @@ const NC = ({ t, src }: { t: any; src?: any[] }) => {
 // and calling a newspaper story an official filing is the one claim the line must never make.
 const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const arDay = (iso: string) => { const t = Date.parse(iso); if (!isFinite(t)) return ''; const g = new Date(t); return g.getDate() + ' ' + AR_MONTHS[g.getMonth()] + ' ' + g.getFullYear(); };
-const discAr = (n: number) => n === 1 ? 'إفصاح واحد' : n === 2 ? 'إفصاحين' : n + ' إفصاحات';
 const itemAr = (n: number) => n === 1 ? 'بند واحد' : n === 2 ? 'بندين' : n + ' بنود';
 const boxLine = (n: number, dateAr: string, words: (n: number) => string, none: string) => 'آخر الأخبار — ' + (n === 0 ? none : words(n) + (dateAr ? '، آخرها ' + dateAr : ''));
 
@@ -40,7 +40,16 @@ export function NewsBlock({ code }: { code: string }) {
   // when the items carry no date rather than borrowing the pull stamp.
   const pmItems: any[] = pm && Array.isArray(pm.news_checks_ar) ? pm.news_checks_ar : [];
   const newestAr: string = pmItems.length && pmItems[0] && typeof pmItems[0].date_ar === 'string' ? pmItems[0].date_ar : '';
-  const discLine = pm && Array.isArray(pm.news_checks_ar) ? boxLine(pmItems.length, newestAr, discAr, 'مفيش إفصاحات حديثة') : 'آخر الأخبار';
+  // The header states the same number as the line on the technical tab: both call newsTotal, so a page cannot
+  // show two counts for one thing. Three states, and the middle one must not lie in either direction: items
+  // present is the total, nothing listed and nothing claimed by the total is a true empty, and a total with no
+  // list is a partial write - that page shows no count at all rather than deny sixteen disclosures it cannot
+  // list or claim sixteen while showing none.
+  const discTot = newsTotal(pm);
+  const discLine = pm && Array.isArray(pm.news_checks_ar)
+    ? (pmItems.length ? boxLine(discTot > 0 ? discTot : pmItems.length, newestAr, discWords, 'مفيش إفصاحات حديثة')
+      : discTot > 0 ? 'آخر الأخبار' : boxLine(0, '', discWords, 'مفيش إفصاحات حديثة'))
+    : 'آخر الأخبار';
   // The press feed has three states, and the middle one is the trap: a file that has not been rewritten in
   // longer than the window it describes says nothing about the world, so "no items in 48 hours" there would
   // read as coverage when there is none. Its own stamp is the only honest thing it can offer, because the
