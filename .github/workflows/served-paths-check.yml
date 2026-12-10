@@ -1,0 +1,38 @@
+name: served-paths-check
+# Every file the app asks for at runtime must exist where the app runs.
+# The list is extracted from the source (scripts/served_paths_check.py), never typed by hand, so it
+# catches the file someone added today and never copied into dist.
+#
+# Two real failures on 10 December 2026, both silent: fairvalue/card_status.json sat in the repository and
+# build.mjs never copied it, so every withhold flag the close build computed reached no page; and
+# studies_rest/studies_rest/fair_new.json was requested by v7.tsx and written by nothing.
+#
+# Its own workflow on purpose, like caller-check: a failed close build leaves the site on yesterday's data,
+# so this must not sit on the path that publishes the close.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "25 15 * * *"   # 17:25 Cairo, after the close build's deploy window
+permissions:
+  contents: read
+concurrency:
+  group: served-paths-check
+jobs:
+  served:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Every runtime fetch must resolve on the published site
+        run: |
+          BASE="https://egx-watch-ysawah.github.io/egx-app/"
+          for i in 1 2 3; do
+            if python3 scripts/served_paths_check.py --base "$BASE"; then exit 0; fi
+            echo "attempt $i did not pass: a Pages deploy takes about a minute, retrying"
+            sleep 90
+          done
+          exit 1
