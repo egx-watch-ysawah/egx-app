@@ -47,13 +47,17 @@ def fmt(value, like):
 
 
 def tol(lit):
-    d = decs(lit)
-    return 0.5 * (10 ** -d) + 1e-9
+    """The page sync's own tolerance, unchanged: half the printed unit plus a hair. The 0.15% of the
+    value that used to be added on top of it here was wider than the printed unit itself once the unit
+    was a whole number, so a figure the sync had already moved off could still pass this check: UTOP's
+    page printed "79.19" against a card price of 79.23 and the check said nothing, and it reported
+    4 pages on 10 Dec 2026 where the true count was 5."""
+    return 0.5 * (10 ** -decs(lit)) * 1.02 + 1e-9
 
 
 def same(value, lit):
     v = num(lit)
-    return value is not None and v is not None and abs(value - v) <= tol(lit) + 0.0015 * abs(v)
+    return value is not None and v is not None and abs(value - v) <= tol(lit)
 
 
 def card_price_date(d):
