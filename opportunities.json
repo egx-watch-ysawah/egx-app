@@ -1,25 +1,61 @@
 {
- "session_date": "2026-12-09",
- "as_of": "2026-12-09T16:15:04+02:00",
+ "session_date": "2026-12-10",
+ "as_of": "2026-12-10T16:16:13+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
   {
-   "code": "ETRS",
-   "name_ar": "إيجيترانس",
+   "code": "MPCO",
+   "name_ar": "المنصورة للدواجن",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 11.31,
-   "chg_pct": 1.43,
-   "stop": 10.754,
-   "stop_dist_pct": 4.9,
+   "close": 2.21,
+   "chg_pct": 5.24,
+   "stop": 2.078,
+   "stop_dist_pct": 6.0,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 10.745,
-   "vol_ratio": 3.8,
-   "value_m": 63
+   "sma50": 2.026,
+   "vol_ratio": 2.9,
+   "value_m": 318
+  },
+  {
+   "code": "EBSC",
+   "name_ar": "اصول إى إس بى للوساطة في الاوراق المالية",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "close": 1.74,
+   "chg_pct": 0.58,
+   "stop": 1.609,
+   "stop_dist_pct": 7.5,
+   "above_sma20": true,
+   "above_sma50": true,
+   "sma50": 1.567,
+   "vol_ratio": 11.5,
+   "value_m": 38
+  },
+  {
+   "code": "AMII",
+   "name_ar": "العربية للصناعات المعدنية والاستثمارات الصناعية",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "close": 9.34,
+   "chg_pct": 6.26,
+   "stop": 8.686,
+   "stop_dist_pct": 7.0,
+   "above_sma20": true,
+   "above_sma50": true,
+   "sma50": 8.872,
+   "vol_ratio": 3.5,
+   "value_m": 119
   },
   {
    "code": "SAUD",
@@ -29,15 +65,15 @@
     5,
     8
    ],
-   "close": 23.5,
-   "chg_pct": 0.0,
-   "stop": 22.311,
-   "stop_dist_pct": 5.1,
+   "close": 23.7,
+   "chg_pct": 0.85,
+   "stop": 22.528,
+   "stop_dist_pct": 4.9,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 21.955,
-   "vol_ratio": 3.1,
-   "value_m": 68
+   "sma50": 21.986,
+   "vol_ratio": 2.4,
+   "value_m": 58
   },
   {
    "code": "CSAG",
@@ -47,33 +83,15 @@
     5,
     8
    ],
-   "close": 36.66,
-   "chg_pct": 4.74,
-   "stop": 34.501,
+   "close": 37.5,
+   "chg_pct": 2.29,
+   "stop": 35.286,
    "stop_dist_pct": 5.9,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 35.501,
-   "vol_ratio": 2.3,
-   "value_m": 21
-  },
-  {
-   "code": "EBSC",
-   "name_ar": "اصول إى إس بى للوساطة في الاوراق المالية",
-   "grade": "weak",
-   "size_pct": [
-    2,
-    3
-   ],
-   "close": 1.73,
-   "chg_pct": 4.85,
-   "stop": 1.606,
-   "stop_dist_pct": 7.2,
-   "above_sma20": true,
-   "above_sma50": true,
-   "sma50": 1.566,
-   "vol_ratio": 8.1,
-   "value_m": 20
+   "sma50": 35.537,
+   "vol_ratio": 2.2,
+   "value_m": 22
   }
  ],
  "notes": []
