@@ -7,7 +7,8 @@ import {NAMES,NAME_UNRESOLVED,STATUS_LABELS,STATUS_SHORT} from './canonicalNames
 // Single name resolver. 1) checked table (agreed sources or explicit verified normalization). 2) page header name ONLY if the code is not unresolved and the text has no former-name/index-tag/Latin text. 3) the ticker, honestly. DTO name_ar is never used as a name.
 const BAD_TXT=/سابق|\(\s*EGX\s*\d+\s*\)|[A-Za-z]{3}/;
 export function resolveName(code:string,hdr?:string):string{if(NAMES[code])return NAMES[code];const h=typeof hdr==='string'?hdr.trim():'';if(h&&h!==code&&!NAME_UNRESOLVED.has(code)&&!BAD_TXT.test(h))return h;return code;}
-export const NOROW_REASON:Record<string,string>={"EASB": "قطاع مالي أو بنوك","EOSB": "قطاع مالي أو بنوك","KWIN": "قطاع مالي أو بنوك","PHGC": "مفيش قوائم 9 شهور منشورة","SCFM": "مفيش قوائم 9 شهور منشورة"}; // studies_rest/unavailable.json reason_ar, verbatim
+// SCFM was removed here on 10 Dec 2026: its card carries a band, so it has no no-range reason to print, and a second copy of a fixed string is how that string comes back. The retired text is kept in status_projection.json under SCFM retracted_legacy_reason, display:false.
+export const NOROW_REASON:Record<string,string>={"EASB": "قطاع مالي أو بنوك","EOSB": "قطاع مالي أو بنوك","KWIN": "قطاع مالي أو بنوك","PHGC": "مفيش قوائم مالية بعد قوائم 2024، وآخر فحص لـ300 إفصاح في 29 نوفمبر 2026."}; // studies_rest/unavailable.json reason_ar, verbatim
 export const noRowSentence=(c:string)=>STATUS_LABELS[c]?STATUS_LABELS[c]:NOROW_REASON[c]?'مفيش تقييم معروض للسهم ده: '+NOROW_REASON[c]:'مفيش تقييم معروض للسهم ده دلوقتي.';
 export const unShort=(c:string):{short:string;full:string}|null=>guarded(c)&&STATUS_LABELS[c]&&STATUS_SHORT[c]?{short:STATUS_SHORT[c],full:STATUS_LABELS[c]}:null;
 export const unReason=(c:string,raw:string)=>guarded(c)&&STATUS_LABELS[c]?(STATUS_SHORT[c]||STATUS_LABELS[c]):raw;
