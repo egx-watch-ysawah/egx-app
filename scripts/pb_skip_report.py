@@ -24,16 +24,19 @@ except (FileNotFoundError, ValueError) as e:
 rows = {}   # (code, field, index) -> {'text': str, 'reasons': set}
 
 
-def _add(code, field, index, reason, text):
-    r = rows.setdefault((code, field, index), {'text': '', 'reasons': set()})
+def _add(code, field, index, reason, text, outcome='kept', would_have=''):
+    r = rows.setdefault((code, field, index), {'text': '', 'reasons': set(), 'outcome': outcome, 'would_have': would_have})
     r['reasons'].add(reason)
     if not r['text'] and text:
         r['text'] = text
+    if not r.get('would_have') and would_have:
+        r['would_have'] = would_have
 
 
 for e in log.get('skipped_roundtrip') or []:
     if isinstance(e, dict):
-        _add(e.get('code'), e.get('field'), e.get('index'), e.get('reason') or 'roundtrip_mismatch', e.get('text') or '')
+        _add(e.get('code'), e.get('field'), e.get('index'), e.get('reason') or 'roundtrip_mismatch', e.get('text') or '',
+             e.get('outcome') or 'kept', e.get('would_have') or '')
     else:   # a log written before the reason and the text were recorded
         _add(e[0], e[1], e[2] if len(e) > 2 else None, 'roundtrip_mismatch', '')
 for e in log.get('field_kept') or []:
@@ -49,12 +52,32 @@ for r in rows.values():
     for x in r['reasons']:
         reasons[x] = reasons.get(x, 0) + 1
 
-print('## Frozen card lines')
+outcomes = {}
+for r in rows.values():
+    for x in r['reasons']:
+        pass
+_oc = {'written': 0, 'kept': 0, 'blocked': 0}
+for e in log.get('skipped_roundtrip') or []:
+    if isinstance(e, dict):
+        o = e.get('outcome') or 'kept'
+        _oc[o] = _oc.get(o, 0) + 1
+print('## Card lines the reprice could not re-render')
 print()
-print('**%d line%s across %d card%s** kept their own text because the reprice could not re-render them. A kept line '
-      'keeps whatever numbers it was written with, so it can carry an older close than its own card. This counts lines '
-      'the reprice could not author; it does not yet say how many of them print a number that has moved.'
-      % (len(rows), '' if len(rows) == 1 else 's', len(cards), '' if len(cards) == 1 else 's'))
+print('**%d line%s across %d card%s** did not reproduce from their template. They are three different things and are '
+      'counted apart: **%d written** (the template\'s text replaced the card\'s text, nothing is frozen), **%d kept** '
+      '(the card\'s text is still on the card), **%d blocked** (a guard stopped a write that would have printed a range '
+      'on a card whose range was withdrawn).'
+      % (len(rows), '' if len(rows) == 1 else 's', len(cards), '' if len(cards) == 1 else 's',
+         _oc.get('written', 0), _oc.get('kept', 0), _oc.get('blocked', 0)))
+print()
+print('A kept line keeps whatever numbers it was written with, so it can carry an older close than its own card. This '
+      'counts lines the template does not author; it does not yet say how many of them print a number that has moved.')
+print()
+print('| outcome | lines |')
+print('| --- | --- |')
+for o in ('written', 'kept', 'blocked'):
+    print('| %s | %d |' % (o, _oc.get(o, 0)))
+print()
 print()
 print('| field | lines | cards |')
 print('| --- | --- | --- |')
@@ -85,13 +108,27 @@ print()
 for field in sorted(by_field, key=lambda f: (FIELD_ORDER.get(f, 9), f)):
     print('**%s** (%d)' % (field, len(by_field[field])))
     print()
-    print('| card | line | reason | text kept |')
-    print('| --- | --- | --- | --- |')
+    print('| card | line | outcome | reason | text on the card | template would have written |')
+    print('| --- | --- | --- | --- | --- | --- |')
     for code, index, r in sorted(by_field[field], key=lambda x: (x[0], -1 if x[1] is None else x[1])):
         t = ' '.join((r['text'] or '').split())
-        if len(t) > 140:
-            t = t[:139] + '…'
-        print('| %s | %s | %s | %s |' % (code, 'whole field' if index is None else index + 1,
-                                         ' + '.join(sorted(r['reasons'])), t.replace('|', '/')))
+        w = ' '.join((r.get('would_have') or '').split())
+        if len(t) > 140: t = t[:139] + '…'
+        if len(w) > 140: w = w[:139] + '…'
+        print('| %s | %s | %s | %s | %s | %s |' % (code, 'whole field' if index is None else index + 1,
+                                                   r.get('outcome') or 'kept', ' + '.join(sorted(r['reasons'])),
+                                                   t.replace('|', '/'), w.replace('|', '/')))
     print()
-print('The whole text of every frozen line is in the reprice log (%s).' % path)
+blocked = [(c, i, r) for (c, f, i), r in rows.items() if (r.get('outcome') or 'kept') == 'blocked']
+if blocked:
+    print('### Blocked: a range claim stopped on a card whose range was withdrawn')
+    print()
+    print('The card carries no range, and the template would have printed a sentence quoting one. The card keeps its own '
+          'text. Each line below is a figure the withdrawal itself disqualified, stopped before it reached a reader.')
+    print()
+    for c, i, r in sorted(blocked, key=lambda x: x[0]):
+        print('- **%s** %s: kept `%s`' % (c, 'whole field' if i is None else 'line %d' % (i + 1),
+                                          ' '.join((r['text'] or '').split())[:200]))
+        print('  would have written `%s`' % ' '.join((r.get('would_have') or '').split())[:200])
+    print()
+print('The whole text of every line above is in the reprice log (%s).' % path)
