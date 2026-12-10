@@ -27,12 +27,18 @@ jobs:
         with:
           python-version: "3.11"
       - name: Pull the disclosures into the pages (writes nothing if the pull fails)
-        run: python3 scripts/news_pull.py --all --days 30 --max-items 8 --root .
+        run: |
+          set -o pipefail
+          rc=0
+          python3 scripts/news_pull.py --all --days 30 --max-items 8 --root . 2>&1 | tee /tmp/pull.log || rc=$?
+          # The one line every run leaves behind, on a quiet night too: what it wrote, out of what it was given.
+          grep -F 'آخر تشغيل' /tmp/pull.log >> "$GITHUB_STEP_SUMMARY" || true
+          exit $rc
       - name: "Guard: only the three news fields may change, and only on page files"
         run: |
           bad=$(git diff --name-only | grep -v '^studies_rest/studies_rest/pages/[A-Z0-9]*\.json$' || true)
           if [ -n "$bad" ]; then echo "unexpected files changed:"; echo "$bad"; exit 1; fi
-          if git diff --quiet; then echo "no change"; exit 0; fi
+          if git diff --quiet; then echo "no change in the page files; the pull step above printed what it wrote (0 disclosures in 0 pages on a quiet night is the correct line, not a failure)"; exit 0; fi
           python3 - <<'EOF'
           import json, subprocess
           files = subprocess.check_output(['git','diff','--name-only'], text=True).split()
