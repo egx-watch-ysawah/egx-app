@@ -1,45 +1,18 @@
 {
- "generated_at": "2026-12-10T14:43:13+02:00",
+ "generated_at": "2026-12-10T17:28:06+02:00",
  "session_date": "2026-12-10",
  "feed": {
   "source": "TradingView scanner, delayed",
   "delay_minutes": 15
  },
- "state_label_ar": "شرارة مبدئية، مش مؤكدة لحد الإقفال",
- "settled": false,
+ "state_label_ar": null,
+ "settled": true,
  "rules": [
   "breakout60",
   "rsi30"
  ],
  "start_cairo": "10:30",
  "checked": 214,
- "entries": [
-  {
-   "code": "FTNS",
-   "name_ar": "FTNS",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 0.88,
-   "live_price": 0.86,
-   "print_time": "2026-12-10T12:37:49+02:00",
-   "seen_at": "2026-12-10T14:25:09+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 30.8
-  },
-  {
-   "code": "VERT",
-   "name_ar": "VERT",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 3.14,
-   "live_price": 3.02,
-   "print_time": "2026-12-10T10:27:53+02:00",
-   "seen_at": "2026-12-10T14:25:09+02:00",
-   "state": "مبدئية",
-   "rsi": 28.8
-  }
- ],
+ "entries": [],
  "pending": {}
 }
