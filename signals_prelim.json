@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T10:10:18+02:00",
+ "generated_at": "2026-12-10T10:30:37+02:00",
  "session_date": "2026-12-10",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,12 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 44,
+ "checked": 206,
  "entries": [],
- "pending": {}
+ "pending": {
+  "VERT|rsi30": {
+   "ut": 1796891273,
+   "n": 1
+  }
+ }
 }
