@@ -223,6 +223,7 @@ def main():
     d_from = (now - timedelta(days=a.days)).strftime('%Y-%m-%d')
 
     built, failed = {}, []
+    counts, feed_items, feed_codes = {}, 0, 0
     if a.all:
         codes = sorted(p[:-5] for p in os.listdir('%s/studies_rest/studies_rest/pages' % a.root)
                        if p.endswith('.json') and p != 'index.json')
@@ -236,12 +237,14 @@ def main():
             c = reuters_code(it)
             if c:
                 by_code.setdefault(c, []).append(it)
+        feed_items, feed_codes = len(feed), len(by_code)
         print('feed: %d items, %d companies, %d page files' % (len(feed), len(by_code), len(codes)))
         for code in codes:
             res = build(code, by_code.get(code, []), now, a.max_items)
             if res is None:
                 continue
             built[code] = res[0]
+            counts[code] = res[1]
         print('built %d pages' % len(built))
     for code in [c.strip().upper() for c in a.codes.split(',') if c.strip()]:
         try:
@@ -256,11 +259,22 @@ def main():
                   file=sys.stderr)
             continue
         built[code] = res[0]
+        counts[code] = res[1]
         print('ok %s: %d disclosure(s), %d listed' % (code, res[1], len(res[0]['news_checks_ar'])))
 
+    # The line every run leaves behind, including a run that wrote nothing. A mechanism that passes without
+    # doing anything looks exactly like one that works, which is how "no change" hid two real defects in
+    # December 2026. Zero written is not a failure on its own: a quiet night with an empty feed is a quiet
+    # night. The failure is a feed that carried disclosures and wrote none of them.
+    disclosures = sum(counts.values())
+    print('آخر تشغيل كتب %d إفصاح في %d صفحة (feed %d items, %d companies)'
+          % (disclosures, len(built), feed_items, feed_codes))
     if failed:
         print('nothing written: %s failed' % ','.join(failed), file=sys.stderr)
         return 2
+    if feed_items and not built:
+        print('FAIL: the feed carried %d disclosure(s) and no page was written' % feed_items, file=sys.stderr)
+        return 3
     if not built:
         return 0
     if a.dry_run:
