@@ -133,6 +133,9 @@ jobs:
         run: |
           python3 scripts/ranges_consistency.py | tee /tmp/ranges_consistency.out
           cat /tmp/ranges_consistency.out >> "$GITHUB_STEP_SUMMARY"
+      - name: 5c. The withdrawal log (every card that stopped printing a range since the last build is written down before the commit)
+        if: steps.gate.outputs.run == 'true'
+        run: python3 scripts/withdrawal_watch.py .
       - name: 6. Data checks before the data commit (the store, the session, the flags, the rule tests)
         if: steps.gate.outputs.run == 'true'
         run: |
