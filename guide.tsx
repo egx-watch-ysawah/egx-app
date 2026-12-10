@@ -1,4 +1,5 @@
 import { HELD, HELD_MSG, OnTab, setGuide } from './guide_core';
+import { discWords, newsTotal } from './news_count';
 import { isReviewed, reviewedRec, EXTRA_REC } from './guide_rec';
 import {guarded,CHART_BLOCKED} from './valuationGuard';
 import {ClosedValuation,ClosedComparison} from './ui2026/ClosedValuation';
@@ -33,12 +34,11 @@ type Item = { label: string; value: string; mean: string; effect: string; tone?:
 
 // The disclosures box lives at the bottom of the المالي tab, where a reader who never switches tabs
 // never sees it. This line carries its two facts (how many, how recent) into the default view and
-// switches to that tab when tapped; the box itself is untouched.
-const discWords = (n: number) => n === 1 ? 'إفصاح واحد' : n === 2 ? 'إفصاحين' : n + ' إفصاحات';
+// switches to that tab when tapped; the box itself is untouched. The count comes from news_count.ts, the
+// same function the box header reads, so the two lines cannot state two numbers for one page.
 // The count is the number of disclosures, not the length of the list the box happens to show: the sentence the
 // box carries already states it ("16 إفصاح ... تحت آخر 8 إفصاح منهم"), and once the pull writes news_total that
 // field wins. Falling back to the sentence keeps today's pages right instead of quoting 8 for a page with 16.
-const newsTotal = (pm: any) => { const t = Number(pm && pm.news_total); if (t > 0) return t; const m = /:\s*([0-9]+)\s*إفصاح/.exec(String((pm && pm.news_disclosure_ar) || '')); if (m) return Number(m[1]); return 0; };
 const newsCountLine = (items: any[], total?: number) => { const n = total && total > 0 ? total : items.length; const d = n && items[0] && typeof items[0].date_ar === 'string' ? items[0].date_ar : ''; return 'فيه ' + discWords(n) + (d ? '، ' + (n === 1 ? 'آخره ' : n === 2 ? 'آخرهم ' : 'آخرها ') + d : ''); };
 
 const CSS = `
@@ -578,4 +578,4 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, fair: fairNo
       <p className="gd-foot">مش نصيحة استثمار، ومفيش أمر بيع أو شراء.</p>
     </div>
   </section></>;
-  }
+    }
