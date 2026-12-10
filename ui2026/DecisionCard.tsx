@@ -224,12 +224,15 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
   const sp = stx && stx.status !== 'not_trading_yet' && typeof stx.last_close === 'number' && stx.last_close > 0 && (stx.last_close_as_of || stx.last_traded) ? stx : null;
   const spd = sp ? String(sp.last_close_as_of || sp.last_traded) : '';
   useEffect(() => { let on = true; setD(undefined); pload(code).then(j => on && setD(j)); return () => { on = false; }; }, [code, rt]);
+  // A wait the reader cannot act on is not a state: after 12 s with no data the card says so in words and offers the retry, and the load keeps running underneath. 12 s sits past the first 8 s abort (so one slow attempt has already failed and a retry is in flight) and well inside the ~25 s worst case of the three tries.
+  const [slow, setSlow] = useState(false);
+  useEffect(() => { setSlow(false); if (d !== undefined) return; const t = setTimeout(() => setSlow(true), 12000); return () => clearTimeout(t); }, [d, code, rt]);
   const style = <style>{CSS + PBCSS}</style>; const foot0 = <p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>;
   const sess = '2026-11-26';
   const ddiff = (a: string, b: string) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
   const stale = !!sp && ['halted', 'dormant', 'thin'].includes(stx.status) && ddiff(spd, sess) > 14;
   const date = dt ? String(dt).slice(0, 10) : '';
-  if (d === undefined) return <section className="dc" aria-label="ملخص القرار">{style}{<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>}<p className="dc-ft">بيتحمّل النطاق...</p></section>;
+  if (d === undefined) return <section className="dc" aria-label="ملخص القرار">{style}{<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>}{slow ? <div className="dc-v">مقدرتش أحمّل النطاق في الوقت المتوقع. ده مش معناه إن مفيش نطاق للسهم.<button type="button" className="eg-chip" style={{ minHeight: 44, marginTop: 8 }} onClick={() => setRt(x => x + 1)}>جرب تاني</button></div> : <p className="dc-ft">بيتحمّل النطاق...</p>}</section>;
   if (d === FAILED) return <section className="dc" aria-label="ملخص القرار">{style}{<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>}<div className="dc-v">مقدرتش أحمّل النطاق دلوقتي. ده مش معناه إن مفيش نطاق للسهم.</div><button type="button" className="eg-chip" style={{ minHeight: 44, marginTop: 8 }} onClick={() => setRt(x => x + 1)}>جرب تاني</button>{foot0}</section>;
   if (d && d.headline_ar && Array.isArray(d.lines_ar) && (typeof d.price === 'number' || d.price === null)) {
     const live = typeof close === 'number' && close > 0 && date;
