@@ -14,7 +14,7 @@ SIDE = 'all'
 for _i, _a in enumerate(sys.argv):
     if _a == '--side' and _i + 1 < len(sys.argv): SIDE = sys.argv[_i + 1]
 _CARD = set(('PP1 PP2 PP3 PP4 PP5 PP6 PP7 PP8 PP9 PP10 PP11 PP12 PP15 PP16 PP17 PP19 PP20 PP21 PP22 PP24 PP25 '
-             'PP26 PP27 PP28 PP29 PP30 PP31 PP32 PP33 PP34 U5 U8 U8b U9 U9b U10 Z1 Z2 Z3 Z3b Z4 Z5').split())
+             'PP26 PP27 PP28 PP29 PP30 PP31 PP32 PP33 PP34 PP35 U5 U8 U8b U9 U9b U10 Z1 Z2 Z3 Z3b Z4 Z5').split())
 def _side(name): return 'card' if name.split(' ')[0].rstrip(':') in _CARD else 'data'
 def t(name, ok, x=None):
     global bad
@@ -243,6 +243,20 @@ def _ident16(c):
 _FORM = [c for c in _all if (_all[c] or {}).get('band_kind') == 'formula']
 print('PP16c rows marked band_kind=formula: %d of %d' % (len(_FORM), len(_all)))
 t('PP16c every row marked band_kind=formula: range = base x band at the row\'s own dp, all three points', bool(_FORM) and not any(_ident16(c) for c in _FORM), [(c, _ident16(c)) for c in _FORM if _ident16(c)] or 'no row is marked formula')
+# PP35: a band the plan withdrew must not be printed. ranges.json is the authority on whether a stock has a band;
+# the row's stored_range is the memory of the band it used to have, not the band. Six cards read that memory as live
+# on 10 Dec 2026 (AIH APSW CERA EGTS SPIN TWSA: range null, computed false, band_kind none on the row) and printed a
+# distance outside it that ran to hundreds of percent. The check is the invariant, not a list: no card may carry a
+# band its own plan row does not carry.
+_RGP = json.load(open('fairvalue/ranges.json'))['rows']
+_bad35 = []
+for _n35 in sorted(os.listdir('studies_rest/studies_rest/pb')):
+    if not _n35.endswith('.json'): continue
+    _d35 = json.load(open('studies_rest/studies_rest/pb/' + _n35)); _r35 = _RGP.get(_d35.get('code') or _n35[:-5]) or {}
+    _pr35 = (_r35.get('range') or {}).get('low') is not None and (_r35.get('range') or {}).get('high') is not None
+    _cr35 = (_d35.get('range') or {}).get('low') is not None and (_d35.get('range') or {}).get('high') is not None
+    if not _pr35 and _cr35: _bad35.append(_d35.get('code'))
+t('PP35 no card prints a band its plan row does not carry (stored_range is a memory, not a band)', not _bad35, _bad35)
 
 # QA round 1 fixes
 _ax = json.load(open('studies_rest/studies_rest/pb/AXPH.json')); _lo = '%.2f' % _ax['range']['low']
