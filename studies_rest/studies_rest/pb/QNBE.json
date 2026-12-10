@@ -16,11 +16,46 @@
   "above_range_flag": false,
   "above_range_pct": null,
   "eps": {
-    "main": 16.6654,
-    "basis": "ربح آخر 12 شهر = 30,070.0 مليون (سنة 2025) + 28,050.0 (9 شهور 2026) ناقص 22,209.0 (9 شهور 2025) = 35,911.0 مليون جنيه على 2,154.82 مليون سهم (مكرر ربحية 3.34)",
+    "main": 16.6649,
+    "basis": "ربح آخر 12 شهر = 30,070.0 مليون (سنة 2025) + 28,050.0 (9 شهور 2026) ناقص 22,210.0 (9 شهور 2025) = 35,910.0 مليون جنيه على 2,154.82 مليون سهم (مكرر ربحية 3.34)",
     "shares": 2154820000,
     "shares_status": "2,154,820,000 سهم، مشتقة من القيمة السوقية على السعر في بيانات السوق؛ التوزيع النقدي 2.00 جنيه للسهم اتدفع في مارس 2026، مفيش زيادة رأسمال أو أسهم مجانية معلقة",
-    "attributable_status": "حقوق المساهمين 137 مليار جنيه في 30 سبتمبر 2026؛ ممكن تكون قبل حقوق الأقلية"
+    "attributable_status": "حقوق المساهمين 137 مليار جنيه في 30 سبتمبر 2026؛ ممكن تكون قبل حقوق الأقلية",
+    "legs": [
+      {
+        "name": "FY2025",
+        "profit_m": 30070.0,
+        "source_kind": "filing",
+        "source_url": "https://chiefcapitalco.com/wp-content/uploads/companydata/egx-egyptian-stock-exchange/banks/financialstatements.pdfs/qatar-national-bank/qatar-national-bank_2025.pdf",
+        "period_from": "2025-01-01",
+        "period_to": "2025-12-31",
+        "verified": true,
+        "source_note": "audited consolidated statements FY2025 (KPMG), income statement: net profit for the year 30,065,417,445, attributable in full to equity holders of the Bank, non-controlling interest nil; weighted average shares 2,154,822,966. Card prints 30,070.0, the same figure rounded to the nearest 10m. Read from an EGX filing mirror (chiefcapitalco.com), not the issuer's own copy.",
+        "issuer_url": "https://www.qnb.com.eg/sites/qnb/qnbegypt/document/en/enQ42025PressRelease"
+      },
+      {
+        "name": "9M2026",
+        "profit_m": 28050.0,
+        "source_kind": "release",
+        "period_from": "2026-01-01",
+        "period_to": "2026-09-30",
+        "verified": true,
+        "source_note": "company 9M26 press release: net profit EGP 28,054 million, up 26% YoY; carried by Zawya the same day. Card prints 28,050.0, rounded to the nearest 10m. QNB has no non-controlling interest, so consolidated net profit is the attributable figure.",
+        "source_url": "https://qnb.com.eg/sites/qnb/qnbegypt/document/en/enQ32026PressRelease"
+      },
+      {
+        "name": "9M2025",
+        "profit_m": 22210.0,
+        "source_kind": "news",
+        "period_from": "2025-01-01",
+        "period_to": "2025-09-30",
+        "verified": true,
+        "source_note": "9M2025 net profit EGP 22.2 billion as the company's 3Q25 release states it; the exact 22.21bn, and so this leg's 22,210.0, comes from Mubasher's report of that release on 9 October 2025, so the kind is news and not the release itself. Allowed to stand only because this card's band rests on book value: no range is supported by this leg. If a band ever moves onto this arithmetic, replace the leg with the release's own figure first. The card printed 22,209.0, one million low, which made the TTM one million high.",
+        "source_url": "https://www.qnb.com.eg/sites/qnb/qnbegypt/document/en/enQ32025PressRelease"
+      }
+    ],
+    "eps_definition_note": "the bank's own FY2025 EPS is 12.14, computed in note 14 on the separate statements: net profit 29,120,218,205 less board remuneration 19,500,000 and staff profit share 2,941,336,190 = 26,159,382,015 over 2,154,822,966 shares. The card's 16.6654 is consolidated attributable TTM over the same share count, so the two are different measures and the gap is not an error in either.",
+    "ttm_profit_m": 35910.0
   },
   "multiples": {
     "low": 0.92,
