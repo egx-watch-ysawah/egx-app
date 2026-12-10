@@ -12,6 +12,7 @@ import { useUni, UniSub } from './Universe';
 import { useLiveStore, overlayRows, useStoreReady } from '../livestore';
 import { useTvFile, tvCov, tvPhrase, tvAllFinalWord } from '../tvclose';
 import { useLivePrices, marketCountAr } from '../livepx';
+import { PriceStale } from './PriceStale';
 
 const INDICES_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/indices.json';
 const fin = (x: any): x is number => typeof x === 'number' && isFinite(x);
@@ -144,7 +145,7 @@ export function HomePanel() {
             : <span className={c >= 0 ? 'u' : 'd'} dir="ltr">{c >= 0 ? '▲ +' : '▼ -'}{Math.abs(c).toFixed(2)}%</span>}
           {tiny ? null : pts(x.chg_abs)}{pre !== '' ? <small style={{ color: '#b4bac4', fontSize: 11.5 }}>مش لحظي</small> : null}{srcAr(x.source) ? <small style={{ color: '#b4bac4', fontSize: 11.5 }}>{srcAr(x.source)}{tmS(x.fetched_at_utc) ? <> · {pre === 'آخر قيمة ' ? 'آخر قيمة' : rd ? 'آخر تغيير' : 'آخر تحديث'} <bdi dir="ltr">{tmS(x.fetched_at_utc)}</bdi>{rd && tmS(rd) ? <>، آخر قراءة <bdi dir="ltr">{tmS(rd)}</bdi></> : null}{beforeClose ? ' (قبل الإقفال)' : ''}</> : null}</small> : null}<p className="chp-x">{line}</p></div>;
       };
-      return <><div className="hp-ix2">
+      return <><PriceStale /><div className="hp-ix2">
         <Half nm="EGX 30" x={q30} pre={e30Close ? 'إغلاق ' : ''} rd={useB && e30b && stat && typeof stat.written_at_utc === 'string' ? stat.written_at_utc : ''} line={e30Close && dt && q30 && q30.fetched_at_utc && !isCloseStamp(q30.fetched_at_utc) ? 'ده آخر رقم وصل للمؤشر، قبل الإقفال، مش إقفال الجلسة. التفاصيل في تاب EGX 30.' : e30Close && dt ? <>آخر إغلاق لـ<bdi dir="ltr">EGX30</bdi> هو <bdi dir="ltr">{sh(dt)}</bdi>. الرقم اللحظي في تاب EGX 30.</> : 'بيلخص حركة أكبر 30 سهم.'} />
         <Half nm="EGX 70 EWI" x={e70x} pre={e70Live ? '' : 'إغلاق '} rd={fkOk && fk && stat && stat.indices && stat.indices.egx70 && fk.fetched_at_utc === stat.indices.egx70.fetched_at_utc && typeof stat.written_at_utc === 'string' ? stat.written_at_utc : ''} line="مؤشر متساوي الأوزان: كل سهم وزنه زي التاني." />
       </div>
