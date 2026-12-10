@@ -1,15 +1,33 @@
 {
- "session_date": "2026-12-09",
- "as_of": "2026-12-09T16:15:04+02:00",
+ "session_date": "2026-12-10",
+ "as_of": "2026-12-10T16:16:13+02:00",
  "picks": [
   {
-   "code": "ETRS",
+   "code": "MPCO",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "stop": 10.754
+   "stop": 2.078
+  },
+  {
+   "code": "EBSC",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "stop": 1.609
+  },
+  {
+   "code": "AMII",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "stop": 8.686
   },
   {
    "code": "SAUD",
@@ -18,7 +36,7 @@
     5,
     8
    ],
-   "stop": 22.311
+   "stop": 22.528
   },
   {
    "code": "CSAG",
@@ -27,16 +45,7 @@
     5,
     8
    ],
-   "stop": 34.501
-  },
-  {
-   "code": "EBSC",
-   "grade": "weak",
-   "size_pct": [
-    2,
-    3
-   ],
-   "stop": 1.606
+   "stop": 35.286
   }
  ],
  "notes": []
