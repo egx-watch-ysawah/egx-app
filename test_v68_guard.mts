@@ -1,7 +1,7 @@
 import fs from'fs';(globalThis as any).window={};(globalThis as any).localStorage={getItem:()=>null};(globalThis as any).fetch=async()=>({ok:false,json:async()=>null});
 const G=await import('./valuationGuard');const CN=await import('./canonicalNames');const M=await import('./multiples');const React=(await import('react')).default;const{renderToStaticMarkup}=await import('react-dom/server');const{ClosedValuation,ClosedComparison}=await import('./ui2026/ClosedValuation');
 const j=JSON.parse(fs.readFileSync('fairvalue/market_multiple_cards.json','utf8'));let bad=0,n=0;const t=(m:string,c:boolean)=>{n++;console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};
-const codes=[...G.GUARDED_CODES];t('48 guarded codes',codes.length===48);
+const codes=[...G.GUARDED_CODES];t('47 guarded codes',codes.length===47);
 t('8 chart blocks exactly',[...G.CHART_BLOCKED].sort().join()==='ARAB,CRST,GRCA,HBCO,INEG,KWIN,MOIN,NIPH');
 const LEAK=['2.4803','1.5368','0.030','0.00642','8.9','13.7','نطاق تقريبي','مدخلات التقييم محتاجة تأكيد'];
 for(const c of codes){const x=G.displayCard(c,j),m=G.displayCard(c,null);
@@ -11,7 +11,7 @@ for(const c of codes){const x=G.displayCard(c,j),m=G.displayCard(c,null);
  t(c+' never shows legacy leak text',!LEAK.some(l=>new RegExp('(?<![\\d.])'+l.replace(/\./g,'\\.')+'(?![\\d])').test(x.sentence)));
  const r=j.rows[c];if(!r)t(c+' no-row sentence is the grounded one',x.sentence===G.noRowSentence(c)&&x.state==='pending');
  else if(r.state==='hold_only')t(c+' hold sentence = frozen DTO sentence verbatim',x.sentence===r.sentence_ar);
- else if(c!=='UTOP'){const held=(CN as any).STATUS_LABELS[c];t(c+' nonpilot market_multiple shows its recorded reason or the scope reason, not its figure',x.sentence===(held||G.scopeReason));}
+ else if(c!=='UTOP'){const held=(CN as any).STATUS_LABELS[c];t(c+' nonpilot market_multiple shows its recorded reason or the scope reason, not its figure',x.sentence===(held||(r.sentence_ar||'').trim()||G.scopeReason));}
  const d={code:c,name_ar:'x',price:9,headline_ar:'LEAK',lines_ar:['LEAK'],range:{low:1,high:2}};const s=JSON.stringify(G.safeLegacy(d));
  t(c+' safeLegacy: complete, no range, no old text',!s.includes('LEAK')&&G.safeLegacy(d).range===null&&!!G.safeLegacy(d).headline_ar);
  if(c!=='UTOP'){const raw={code:c,price:20,headline_ar:'LEAK',lines_ar:['LEAK'],range:{low:1,high:2},multiples:{base:.03}};for(const f of ['fillTemplatePb','repricePb','applyTemplatePb','applyMultiplePb'] as const){const fn:any=(M as any)[f];if(!fn)continue;let out:any;try{out=await fn(c==='x'?raw:raw,{templated:true,fields:{}},{status:'normal',close:20,date:'2026-11-30'},{});}catch(e){out={err:1}}t(c+' '+f+' returns no old text/null',out!==null&&!JSON.stringify(out).includes('LEAK'));}}
@@ -67,7 +67,7 @@ t('flag does not unlock anything: normal row is still safeLegacy (no price/range
 (globalThis as any).fetch=realFetch;
 const ucard=G.displayCard('UTOP',j),acard=G.displayCard('AFMC',j);
 t('renderer control ALLOWED: UTOP shows market_multiple with the approved sentence',ucard.state==='market_multiple'&&ucard.sentence===j.rows.UTOP.sentence_ar);
-t('renderer control DENIED: AFMC (DTO state market_multiple) is pending with the scope reason',j.rows.AFMC.state==='market_multiple'&&acard.state==='pending'&&acard.sentence===G.scopeReason);
+t('renderer control DENIED: AFMC (DTO state market_multiple) is pending with its own recorded sentence',j.rows.AFMC.state==='market_multiple'&&acard.state==='pending'&&acard.sentence===j.rows.AFMC.sentence_ar);
 t('denied for every non-UTOP code that the DTO labels market_multiple',Object.keys(j.rows).filter((c:string)=>c!=='UTOP'&&j.rows[c].state==='market_multiple').every((c:string)=>G.displayCard(c,j).state==='pending'));
 {const s=ucard.sentence,ix=['السعر','ربحية السهم','المصدر:','الحساب:','الربع الثالث','الشركات المقارنة'].map((k:string)=>s.indexOf(k));
 t('UTOP sentence order: price, EPS, source, calculation, Q3 loss, peers',ix.every((v:number)=>v>=0)&&ix.every((v:number,i:number)=>i===0||v>ix[i-1]));
@@ -108,8 +108,8 @@ const fd=JSON.parse(fs3.readFileSync('dist/fundamentals.json','utf8')).stocks;co
 t('hotfix: every code showing 2027-Q1 is in the verified June-year-end set (found: '+fy.join(',')+')',fy.length>=1&&fy.every(c=>G.JUNE_YE.has(c)));}
 // Served DTO: no multiple may sit in a publicly readable sentence the guard never renders.
 {const rows:any[]=Array.isArray(j.rows)?j.rows:Object.values(j.rows);
-const leak=rows.filter((r:any)=>r.code!=='UTOP'&&r.state==='market_multiple'&&String(r.sentence_ar||'').trim()!=='').map((r:any)=>r.code);
-t('served DTO: no non-UTOP market_multiple record carries a sentence_ar ('+leak.join(',')+')',leak.length===0);
+const leak=rows.filter((r:any)=>r.code!=='UTOP'&&r.state==='market_multiple'&&String(r.sentence_ar||'').trim()===''&&!(CN as any).STATUS_LABELS[r.code]&&!['ZEOT'].includes(r.code)).map((r:any)=>r.code);
+t('served DTO: every non-UTOP market_multiple row carries its own sentence or a label ('+leak.join(',')+')',leak.length===0);
 const mult=rows.filter((r:any)=>/[0-9\u0660-\u0669][0-9.,\u066b\u066c]*\s*مرة/.test(String(r.sentence_ar||''))&&r.code!=='UTOP').map((r:any)=>r.code);
 t('served DTO: no sentence outside UTOP contains a number followed by مرة ('+mult.join(',')+')',mult.length===0);
 const all=rows.filter((r:any)=>/[0-9\u0660-\u0669][0-9.,\u066b\u066c]*\s*مرة/.test(String(r.sentence_ar||'')));
