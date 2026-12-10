@@ -151,6 +151,11 @@ function LegacyRangeLine({ code }: { code: string; now?: number; nowDate?: strin
   if (!f || !Array.isArray(f.entries)) return null;
   const es = f.entries.filter(e => e && e.code === code).sort((a, b) => (a.published_at < b.published_at ? 1 : -1));
   const e = es[0]; if (!e || e.status === 'excluded_event' || !e.range || !isN(e.price_at_publish)) return null;
+  // A superseded entry keeps its date and its numbers (the record of what was published) but never a live verdict and
+  // never a 20-session promise: the basis it was computed on no longer holds (GTWL, 10 Dec 2026: the post-rights share
+  // count is not registered, and the price series was restated by 0.34519 on 6 Dec 2026).
+  const supAt = typeof (e as any).superseded_at === 'string' ? String((e as any).superseded_at) : '';
+  const supWhy = typeof (e as any).superseded_reason_ar === 'string' ? String((e as any).superseded_reason_ar).trim() : '';
   // blocked status, or the last dated close is over 14 days before the range date: no comparison, no above/below verdict, no 20-session tracker line
   const sd = stx ? String(stx.last_close_as_of || stx.last_traded || '') : '';
   const gap = sd && e.price_date ? Math.round((Date.parse(String(e.price_date).slice(0, 10) + 'T00:00:00Z') - Date.parse(sd.slice(0, 10) + 'T00:00:00Z')) / 864e5) : 0;
@@ -161,12 +166,13 @@ function LegacyRangeLine({ code }: { code: string; now?: number; nowDate?: strin
   // A range that is not published now takes its verdict with it: the dated record stays (it is honest history), but
   // nothing on this page may tell a reader the price was above or below a range that is not published.
   const noRangeNow = !!conf && (conf.status === 'no_range' || !conf.range);
-  const pz = !noRangeNow && e.marker_at_publish ? ' يعني ' + POS[e.marker_at_publish].replace('النطاق', 'النطاق') : '';
+  const pz = !supAt && !noRangeNow && e.marker_at_publish ? ' يعني ' + POS[e.marker_at_publish].replace('النطاق', 'النطاق') : '';
   return <div className="rl-line" style={{ background: '#111822', border: '1px solid #1e252f', borderRadius: 12, padding: '10px 12px', margin: '8px 0', fontSize: 13, lineHeight: 1.8, color: '#b4bac4' }}>
-    {PLACED_BEFORE_CLOSE[e.id] && e.status === 'open'
+    {supAt ? <p style={{ margin: 0 }}>النطاق اتحط في {dmy(e.published_at)} على إقفال {dmy(e.price_date)} (من <bdi dir="ltr">{fxr(e.range.q1)}</bdi> لـ <bdi dir="ltr">{fxr(e.range.q3)}</bdi>). <b>متجاوَز من {dmy(supAt)}</b>{supWhy ? ': ' + supWhy : '.'}</p>
+      : PLACED_BEFORE_CLOSE[e.id] && e.status === 'open'
       ? <p style={{ margin: 0 }}>النطاق اتحط في {dlong(e.published_at)} قبل إقفال الجلسة (من <bdi dir="ltr">{fx3(e.range.q1)}</bdi> لـ <bdi dir="ltr">{fx3(e.range.q3)}</bdi>)، وكان مبني على إقفال {dlong(e.price_date)} وهو <bdi dir="ltr">{fxr(e.price_at_publish)}</bdi>. بنقيّمه بعد 20 جلسة بداية من جلسة {dlong(PLACED_BEFORE_CLOSE[e.id])}.</p>
       : <p style={{ margin: 0 }}>النطاق اتحط في {dmy(e.published_at)} على إقفال {dmy(e.price_date)} (من <bdi dir="ltr">{fxr(e.range.q1)}</bdi> لـ <bdi dir="ltr">{fxr(e.range.q3)}</bdi>). سعر إقفال النطاق (TradingView) <bdi dir="ltr">{fxr(e.price_at_publish)}</bdi>،{pz ? pz + '. ' : ' '}{e.status === 'open' ? 'هنقيّمه بعد 20 جلسة.' : ''}</p>}
-    {confTxt ? <p data-range-conf="1" style={{ margin: '4px 0 0' }}>{confTxt}</p> : null}
+    {confTxt && !supAt ? <p data-range-conf="1" style={{ margin: '4px 0 0' }}>{confTxt}</p> : null}
     <p style={{ margin: '2px 0 0', fontSize: 12, color: '#a5aab2' }}>سعر النطاق من <a href={'https://www.tradingview.com/symbols/EGX-' + code + '/'} target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(e.price_date)}.</p></div>;
 }
 
