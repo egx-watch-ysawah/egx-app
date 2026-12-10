@@ -135,7 +135,10 @@ def main():
     except Exception: prev = None
     last_decision = prev.get('lastDecision') if isinstance(prev, dict) else None
     band = {'lower': fed_l['value'], 'upper': fed_u['value'], 'through': fed_u['through']}
-    if isinstance(last_decision, dict) and str(last_decision.get('date', '')) > str(band['through']):
+    # A decision dated the same day as FRED's last observation must still win: on the decision day FRED reports the
+    # old band with the decision date on it, so a strict '>' left fedRate on the pre-decision range while lastDecision
+    # carried the new one, and the card printed 3.75-4.00 above a line that said 4.00-4.25 for the same date.
+    if isinstance(last_decision, dict) and str(last_decision.get('date', '')) >= str(band['through']):
         band = {'lower': last_decision['lower'], 'upper': last_decision['upper'], 'through': last_decision['date']}
 
     cairo_now = datetime.datetime.now(CAIRO)
