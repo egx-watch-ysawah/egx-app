@@ -59,12 +59,41 @@ def _render(tpl, c, k, log, code):
         log.setdefault('template_skip', []).append([code, k, type(e).__name__, str(e)])
         return None
 
-def _skip(log, code, k, i, reason, text):
+def _skip(log, code, k, i, reason, text, would_have=None, outcome='kept'):
     """One line the reprice could not author: the card, the field, the line it sits on, why it was kept, and the text
     that stayed. The reason is part of the record, never dropped: 'the template no longer reproduces this text' and
     'this card is held on purpose' are a defect and a decision, and a count that merges them sends somebody chasing a
-    deliberate hold."""
-    log['skipped_roundtrip'].append({'code': code, 'field': k, 'index': i, 'reason': reason, 'text': text})
+    deliberate hold.
+
+    would_have is what this session's template renders for the same line, so 'did the number a reader sees move' is a
+    diff of two strings instead of a guess at which digits in a sentence are a price.
+
+    outcome is what actually happened to the card, and it is three things, not one:
+      written - the template's text replaced the card's text; the line is not frozen at all.
+      kept    - the card's text is still on the card, untouched.
+      blocked - a guard stopped the write: the card has no range and the template would have printed a range claim.
+    A count that calls all three 'kept' says the card is frozen when it was rewritten, which is how a wrong number
+    gets believed."""
+    log['skipped_roundtrip'].append({'code': code, 'field': k, 'index': i, 'reason': reason, 'text': text,
+                                     'would_have': would_have, 'outcome': outcome})
+_RANGE_CLAIM = re.compile(r'النطاق|نطاق')
+_RANGE_PAIR = re.compile(r'\d[\d,.]*\s*(?:لـ|إلى|الي|-|–)\s*\d[\d,.]*')
+
+
+def _withdrawn_range(d):
+    """A card whose range was taken away: it carries no range of its own, or it says so in its status."""
+    return (d.get('status') == 'no_range') or not d.get('range')
+
+
+def _quotes_range(text):
+    """Does this sentence put a range in front of a reader: two numbers joined as a span, or a claim that the price
+    sits inside, under or over one. A withdrawal note names the range it is withdrawing, so the caller only ever asks
+    this about the text it is about to WRITE, never about the text it is keeping."""
+    if not text: return False
+    return bool(_RANGE_CLAIM.search(text) and _RANGE_PAIR.search(text)) or bool(
+        re.search(r'(?:جوه|تحت|فوق)\s*النطاق|النطاق\s*التقريبي', text))
+
+
 log = {'changed': [], 'marker_mismatch_vs_pb_range': [], 'text_changed': [], 'no_row': [], 'skipped_roundtrip': []}
 for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
     d = json.load(open(f)); code = d['code']; r = R.get(code)
@@ -100,19 +129,36 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
                     # BRIDGE, deleted in pass 2: a template field that does not reproduce the line it is mapped to is not
                     # that line's template, so the card's own text is carried through untouched instead of being re-rendered.
                     # An empty render never deletes a line either: a reprice may move numbers, never drop a warning it cannot author.
-                    if _render(s_, c_old, k, log, code) != orig:
-                        _skip(log, code, k, i, 'render_raised' if _render_err else 'roundtrip_mismatch', orig)
+                    rt = _render(s_, c_old, k, log, code)
+                    err_old = _render_err
+                    if rt != orig:
+                        _skip(log, code, k, i, 'render_raised' if err_old else 'roundtrip_mismatch', orig,
+                              _render(s_, c, k, log, code), 'kept')
                         out.append(orig); continue
                     n = _render(s_, c, k, log, code)
                     out.append(n if n else orig)
                 if out != d[k]: log['text_changed'].append([code, k]); d[k] = out
             elif isinstance(tv, str):
-                if _render(tv, c_old, k, log, code) != d[k]:
-                    _skip(log, code, k, None, 'render_raised' if _render_err else 'roundtrip_mismatch', d[k])
+                rt = _render(tv, c_old, k, log, code)
+                err_old = _render_err
                 n = _render(tv, c, k, log, code)
-                if not n and d[k]:
+                mismatch = rt != d[k]
+                # A card whose range was withdrawn must not be handed a sentence that quotes one. ACAP's card says the
+                # range was taken away because no twelve-month figure could be read from its statements; the template
+                # still computes a span from the old base and would print 'السعر 6.85 تحت النطاق (7.21 لـ 15.11)', which
+                # is the figure the withdrawal itself disqualified.
+                blocked = bool(d[k]) and bool(n) and n != d[k] and _withdrawn_range(d) and _quotes_range(n)
+                if blocked: outcome = 'blocked'
+                elif not n and d[k]: outcome = 'kept'
+                elif n != d[k]: outcome = 'written'
+                else: outcome = 'kept'
+                if mismatch or blocked:
+                    _skip(log, code, k, None, 'range_withdrawn' if blocked else ('render_raised' if err_old else 'roundtrip_mismatch'), d[k], n, outcome)
+                if outcome == 'blocked':
+                    pass
+                elif not n and d[k]:
                     log.setdefault('field_kept', []).append([code, k, d[k]])   # an empty render never deletes text either (ROTO and GTWL lost their headline this way)
-                elif n != d[k]: log['text_changed'].append([code, k]); d[k] = n
+                elif outcome == 'written': log['text_changed'].append([code, k]); d[k] = n
     if code in HOLD_ONLY_FIX:   # hold_only cards carry no template: headline numbers recomputed by formula, price-multiple clauses removed
         import re
         h = d['headline_ar']; po = re.search(r'السعر ([\d.]+)', h).group(1); dec = len(po.split('.')[1]) if '.' in po else 0
@@ -200,5 +246,9 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
         log['changed'].append(code)
     open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
 print({k: len(v) for k, v in log.items()})
-print('pb reprice: %d line(s) kept because the template does not reproduce them, across %d card(s)' % (len(log['skipped_roundtrip']), len({e['code'] for e in log['skipped_roundtrip']})))
+_oc = {}
+for _e in log['skipped_roundtrip']: _oc[_e.get('outcome') or 'kept'] = _oc.get(_e.get('outcome') or 'kept', 0) + 1
+print('pb reprice: %d card line(s) the template does not reproduce: %d written, %d kept, %d blocked, across %d card(s)'
+      % (len(log['skipped_roundtrip']), _oc.get('written', 0), _oc.get('kept', 0), _oc.get('blocked', 0),
+         len({e['code'] for e in log['skipped_roundtrip']})))
 json.dump(log, open('/tmp/pb_reprice_log.json', 'w'), ensure_ascii=False, indent=1)
