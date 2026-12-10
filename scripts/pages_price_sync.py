@@ -95,7 +95,9 @@ def rewrite_text(text, price, pdate):
     out = []
     for sent in re.split(r'(?<=[.!؟])\s+', text):
         new = sent
-        m = re.search(SAL + r'\s+' + NUM, new)
+        m = re.search(SAL + r'(?:\s+\u0627\u0644\u062d\u0627\u0644\u064a)?\s+' + NUM + r'(?![\d.,])', new)
+        if m and new[m.end(1):].lstrip().startswith('%'):
+            m = None   # a percentage, not a price claim: "\u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u062d\u0627\u0644\u064a 94% \u0645\u0646 \u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629" is a ratio and is not rewritten here
         if m:
             lit = m.group(1)
             want = fmt(price, lit)
