@@ -1,0 +1,97 @@
+"""State every card line the reprice could not author, in the build and in the step summary.
+
+pb_reprice keeps a card's own text when its template no longer reproduces that text, and keeps it when the render
+comes back empty. Those lines are not cosmetic: a kept line keeps whatever numbers it was written with, so a card can
+print this session's price in the headline and an older one in the body. Until now the only trace was a count of a log
+key in the run log, which nobody reads and which dies with the runner.
+
+This prints the count the build states, broken down by field and by reason, then each frozen line with the text that
+stayed. A missing log is reported as unknown, never as zero: a report that never looked at the cards must not read
+like a clean card set.
+"""
+import json, sys
+
+path = sys.argv[1] if len(sys.argv) > 1 else '/tmp/pb_reprice_log.json'
+try:
+    log = json.load(open(path, encoding='utf-8'))
+except (FileNotFoundError, ValueError) as e:
+    print('## Frozen card lines')
+    print()
+    print('**unknown**: %s was not written (%s). The reprice did not run in this job, so this report has not looked '
+          'at the cards. Not a zero.' % (path, type(e).__name__))
+    sys.exit(1)
+
+rows = {}   # (code, field, index) -> {'text': str, 'reasons': set}
+
+
+def _add(code, field, index, reason, text):
+    r = rows.setdefault((code, field, index), {'text': '', 'reasons': set()})
+    r['reasons'].add(reason)
+    if not r['text'] and text:
+        r['text'] = text
+
+
+for e in log.get('skipped_roundtrip') or []:
+    if isinstance(e, dict):
+        _add(e.get('code'), e.get('field'), e.get('index'), e.get('reason') or 'roundtrip_mismatch', e.get('text') or '')
+    else:   # a log written before the reason and the text were recorded
+        _add(e[0], e[1], e[2] if len(e) > 2 else None, 'roundtrip_mismatch', '')
+for e in log.get('field_kept') or []:
+    _add(e[0], e[1], None, 'empty_render', e[2] if len(e) > 2 else '')
+
+FIELD_ORDER = {'lines_ar': 0, 'headline_ar': 1}
+by_field = {}
+for (code, field, index), r in rows.items():
+    by_field.setdefault(field, []).append((code, index, r))
+cards = sorted({c for (c, _, _) in rows})
+reasons = {}
+for r in rows.values():
+    for x in r['reasons']:
+        reasons[x] = reasons.get(x, 0) + 1
+
+print('## Frozen card lines')
+print()
+print('**%d line%s across %d card%s** kept their own text because the reprice could not re-render them. A kept line '
+      'keeps whatever numbers it was written with, so it can carry an older close than its own card. This counts lines '
+      'the reprice could not author; it does not yet say how many of them print a number that has moved.'
+      % (len(rows), '' if len(rows) == 1 else 's', len(cards), '' if len(cards) == 1 else 's'))
+print()
+print('| field | lines | cards |')
+print('| --- | --- | --- |')
+for field in sorted(by_field, key=lambda f: (FIELD_ORDER.get(f, 9), f)):
+    fs = by_field[field]
+    print('| %s | %d | %d |' % (field, len(fs), len({c for (c, _, _) in fs})))
+print()
+print('By reason: ' + ', '.join('%s %d' % (k, reasons[k]) for k in sorted(reasons)) + '.')
+print()
+
+held = log.get('no_row') or []
+withheld = [x[0] if isinstance(x, list) else x for x in held if (x[1] if isinstance(x, list) and len(x) > 1 else '') == 'withheld']
+no_price = [x[0] if isinstance(x, list) else x for x in held if (x[1] if isinstance(x, list) and len(x) > 1 else '') != 'withheld']
+if withheld or no_price:
+    print('### Cards held whole, not lines')
+    print()
+    print('These are card-level, and they are a different thing from a frozen line: `withheld` is the card held on '
+          'purpose (it keeps its own no-range row), `no_price` is a card the session gave no price.')
+    print()
+    if withheld:
+        print('- withheld, on purpose: %s' % ', '.join(sorted(withheld)))
+    if no_price:
+        print('- no price this session: %s' % ', '.join(sorted(no_price)))
+    print()
+
+print('### The lines')
+print()
+for field in sorted(by_field, key=lambda f: (FIELD_ORDER.get(f, 9), f)):
+    print('**%s** (%d)' % (field, len(by_field[field])))
+    print()
+    print('| card | line | reason | text kept |')
+    print('| --- | --- | --- | --- |')
+    for code, index, r in sorted(by_field[field], key=lambda x: (x[0], -1 if x[1] is None else x[1])):
+        t = ' '.join((r['text'] or '').split())
+        if len(t) > 140:
+            t = t[:139] + '…'
+        print('| %s | %s | %s | %s |' % (code, 'whole field' if index is None else index + 1,
+                                         ' + '.join(sorted(r['reasons'])), t.replace('|', '/')))
+    print()
+print('The whole text of every frozen line is in the reprice log (%s).' % path)
