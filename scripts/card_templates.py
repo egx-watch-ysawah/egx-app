@@ -95,6 +95,10 @@ def values(c):
     if c['eps'] and c['eps'] > 0: out['pe_pct'] = 100 * p / c['eps']
     if c['bvps'] and c['bvps'] > 0: out['pb_pct'] = 100 * p / c['bvps']
     if c['high'] and p > c['high']: out['above_pct'] = (p / c['high'] - 1) * 100
+    # below_pct is a fraction OF THE LOW, so it is bounded by 100 and can never exceed it.
+    # A rule written as "below_pct > 100" (the mirror of the above-side "above_pct > 100") is
+    # DEAD on this scale and would silently never fire. The symmetric condition is
+    # low / price - 1 > 1, i.e. price < low / 2. Nothing checks the below side today.
     if c['low'] and p < c['low']: out['below_pct'] = (1 - p / c['low']) * 100
     return out
 def marker(c):
