@@ -14,7 +14,7 @@ SIDE = 'all'
 for _i, _a in enumerate(sys.argv):
     if _a == '--side' and _i + 1 < len(sys.argv): SIDE = sys.argv[_i + 1]
 _CARD = set(('PP1 PP2 PP3 PP4 PP5 PP6 PP7 PP8 PP9 PP10 PP11 PP12 PP15 PP16 PP17 PP19 PP20 PP21 PP22 PP24 PP25 '
-             'PP26 PP27 PP28 PP29 PP30 PP31 PP32 PP33 U5 U8 U8b U9 U9b U10 Z1 Z2 Z3 Z3b Z4 Z5').split())
+             'PP26 PP27 PP28 PP29 PP30 PP31 PP32 PP33 PP34 U5 U8 U8b U9 U9b U10 Z1 Z2 Z3 Z3b Z4 Z5').split())
 def _side(name): return 'card' if name.split(' ')[0].rstrip(':') in _CARD else 'data'
 def t(name, ok, x=None):
     global bad
@@ -252,6 +252,27 @@ if 'CEFM' in _CODES:
     t('PP26 CEFM leave-one-out range = EPS x lowest and highest of the other peers (new prices)', abs(_cb * _lv[0] - float(_cn[0])) <= 0.06 and abs(_cb * _lv[-1] - float(_cn[1])) <= 0.06, (_cn, _cb, _lv))
 _ai = _pbd('AIDC'); _am = _ai['multiples']; _al = [x for x in _ai['lines_ar'] if 'قيمة دفترية 2.81' in x][0]; _an = [float(v) for v in re.findall(r'النطاق (\d+\.\d+) / (\d+\.\d+) / (\d+\.\d+)', _al)[0]]
 t('PP27 AIDC alternative-base sentence = 2.81 x the band multiples', all(abs(2.81 * _am[k] - v) <= 0.006 for k, v in zip(('low', 'base', 'high'), _an)), (_an, _am))
+# PP34 (the same defect on the threshold path, 10 Dec): a threshold that is an alternative-base edge must be the printed base x the
+# current multiple, the same number as the edge printed beside it - never the printed threshold times the ratio, which carries the
+# printed threshold's rounding into the leg (ADCI printed 169.84 next to its own 169.86 edge, MILS 61.60 next to 61.58).
+def _thr_base_edge(row, base_label):
+    for x in ((row or {}).get('fields') or {}).get('lines_ar') or []:
+        if not isinstance(x, str) or 'النطاق يبقى' not in x or '{{if:gt:' not in x: continue
+        b = re.search(base_label + r' ([\d.]+)', x); e = re.search(r'النطاق يبقى ([\d.]+) / ([\d.]+) / ([\d.]+)', x) or re.search(r'النطاق يبقى ([\d.]+) لـ ([\d.]+)', x)
+        if b and e: return float(b.group(1)), float(re.search(r'\{\{if:gt:([\d.]+)', x).group(1)), [float(v) for v in e.groups()]
+    return None
+import pilot_peer_reprice as _pr34
+r7 = _pilot_tree(); _pilot(r7)
+_tpl7 = json.load(open(r7 + '/fairvalue/card_templates.json'))['rows']; _rng7 = json.load(open(r7 + '/fairvalue/ranges.json'))['rows']
+_pp34 = []
+for _c7, _lab7 in (('ADCI', r'ربح السهم'), ('MILS', r'ربح سهم')):
+    _g7 = _thr_base_edge(_tpl7.get(_c7), _lab7); _m7 = (_rng7.get(_c7) or {}).get('mult') or {}
+    if not _g7: print('SKIP PP34 %s (no alternative-base sentence with a condition on this session)' % _c7); continue
+    _b7, _t7, _e7 = _g7
+    _pairs7 = list(zip(('low', 'base', 'high'), _e7)) if len(_e7) == 3 else [('low', _e7[0]), ('high', _e7[-1])]
+    _pp34.append((_c7, _t7, [(k, _pr34.hup(_b7 * _m7[k], 2), e) for k, e in _pairs7]))
+t('PP34 threshold on an alternative-base edge = printed base x the current multiple, the number printed beside it',
+  bool(_pp34) and all(any(abs(t_ - float(w_)) < 1e-9 and abs(t_ - e_) < 1e-9 for _k, w_, e_ in _w7) for _c, t_, _w7 in _pp34), _pp34)
 if SESSION == _PIN:   # PP28 reads the 2 Dec price text of EGCH; on any other session it stands down
     _eg = _pbd('EGCH'); _el = _eg['sensitivity']['label_ar']; _ex = float(re.search(r'والسعر ([\d.]+) جنيه \(إقفال 2 ديسمبر 2026\)', _el).group(1)) / 8.40; _er = [float(v) for v in re.search(r'النطاق على ده ([\d.]+) إلى ([\d.]+)', _el).groups()]
     t('PP28 EGCH sensitivity: price multiple = price / 8.40 and range = 8.40 x the band multiples', abs(_eg['price'] / 8.40 - _ex) < 0.006 and abs(8.40 * _eg['multiples']['low'] - _er[0]) <= 0.06 and abs(8.40 * _eg['multiples']['high'] - _er[1]) <= 0.06, (_ex, _er))
