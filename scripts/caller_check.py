@@ -5,7 +5,7 @@ Three shapes, each of which shipped a real defect in December 2026:
   script - a script no workflow and no other script runs (headline_regions.py changed zero rows for days
            because nothing called it; the fix existed and had no caller)
   data   - a data file no code reads (root news.json went fourteen days stale because nothing wrote it
-           and nobody owned it)
+           and nobody owned it; deleted from the repo on 10 December 2026)
   export - an exported symbol nothing uses (a fix with no caller looks exactly like a working fix)
 
 Two rules that this check learned the hard way, both worth keeping:
