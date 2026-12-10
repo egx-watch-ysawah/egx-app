@@ -1,0 +1,9 @@
+{
+  "why": "A runtime path that cannot be extracted mechanically, or that is deliberately absent, is named here with a written reason. The check prints every entry it suppresses, with this reason, on every run: the allowlist is read in review, not trusted in silence.",
+  "allow": [
+    {
+      "path": "last_close.json",
+      "reason": "Second in LC_FILES (ui2026/HomePanel.tsx:23). getLc stops at the first file that answers, so last_close_fallback.json is the live source and last_close.json is the fallback for the day the primary is missing. 404 here is the design, not a gap: if this line ever disappears, the check goes red and someone reads why."
+    }
+  ]
+}
