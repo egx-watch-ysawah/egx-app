@@ -1,15 +1,16 @@
 {
  "source": "https://scanner.tradingview.com/global/scan",
  "note": "delayed 15 minutes, single source, not real-time. has_ref false = no official close in the repo: price only, no day change.",
- "fetched_at_utc": "2026-12-10T12:33:11Z",
+ "fetched_at_utc": "2026-12-10T12:43:13Z",
  "session_date": "2026-12-10",
- "count": 216,
+ "count": 215,
  "may_be_prev_session": 0,
- "with_change": 215,
+ "with_change": 214,
  "last_trade": 0,
  "price_only": 1,
  "held_by_reason": {
-  "study_close_too_old": 11
+  "study_close_too_old": 11,
+  "chg_over_10.5": 1
  },
  "missing": [],
  "rejected": [
@@ -24,6 +25,7 @@
   "EGBE": "study_close_too_old",
   "EGSA": "study_close_too_old",
   "FAITA": "study_close_too_old",
+  "GIHD": "chg_over_10.5",
   "HALN": "study_close_too_old",
   "MOIL": "study_close_too_old",
   "NAHO": "study_close_too_old"
@@ -31,31 +33,31 @@
  "prev_mismatch": [],
  "prices": {
   "AALR": {
-   "price": 222.5,
+   "price": 222.64,
    "prev": 222.3,
-   "volume": 92309,
+   "volume": 92635,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905787,
    "date": "2026-12-10",
-   "chg": 0.09,
-   "chg_abs": 0.2
+   "chg": 0.1529,
+   "chg_abs": 0.34
   },
   "ABUK": {
-   "price": 68.9,
+   "price": 68.79,
    "prev": 68.12,
-   "volume": 805228,
+   "volume": 853400,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905726,
    "date": "2026-12-10",
-   "chg": 1.145,
-   "chg_abs": 0.78
+   "chg": 0.9836,
+   "chg_abs": 0.67
   },
   "ACAMD": {
    "price": 1.86,
    "prev": 1.87,
-   "volume": 34598900,
+   "volume": 39276803,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905713,
@@ -64,31 +66,31 @@
    "chg_abs": -0.01
   },
   "ACAP": {
-   "price": 6.94,
+   "price": 6.89,
    "prev": 6.85,
    "volume": 447054,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 1.3139,
-   "chg_abs": 0.09
+   "chg": 0.5839,
+   "chg_abs": 0.04
   },
   "ACGC": {
-   "price": 13.7,
+   "price": 13.69,
    "prev": 13.56,
-   "volume": 383198,
+   "volume": 393882,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905504,
    "date": "2026-12-10",
-   "chg": 1.0324,
-   "chg_abs": 0.14
+   "chg": 0.9587,
+   "chg_abs": 0.13
   },
   "ACTF": {
    "price": 2.02,
    "prev": 2.01,
-   "volume": 2412642,
+   "volume": 2635785,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905708,
@@ -97,20 +99,20 @@
    "chg_abs": 0.01
   },
   "ADCI": {
-   "price": 220.0,
+   "price": 221.14,
    "prev": 223.31,
    "volume": 5215,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -1.4822,
-   "chg_abs": -3.31
+   "chg": -0.9717,
+   "chg_abs": -2.17
   },
   "ADIB": {
    "price": 46.8,
    "prev": 46.7,
-   "volume": 252633,
+   "volume": 286821,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905727,
@@ -119,163 +121,163 @@
    "chg_abs": 0.1
   },
   "ADPC": {
-   "price": 2.89,
+   "price": 2.9,
    "prev": 2.9,
-   "volume": 542399,
+   "volume": 549399,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905589,
    "date": "2026-12-10",
-   "chg": -0.3448,
-   "chg_abs": -0.01
+   "chg": 0.0,
+   "chg_abs": 0.0
   },
   "AFMC": {
-   "price": 128.0,
+   "price": 127.82,
    "prev": 127.0,
-   "volume": 54283,
+   "volume": 54814,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905742,
    "date": "2026-12-10",
-   "chg": 0.7874,
-   "chg_abs": 1.0
+   "chg": 0.6457,
+   "chg_abs": 0.82
   },
   "AIDC": {
-   "price": 0.513,
+   "price": 0.51,
    "prev": 0.515,
-   "volume": 20828245,
+   "volume": 22821809,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905543,
    "date": "2026-12-10",
-   "chg": -0.3883,
-   "chg_abs": -0.002
+   "chg": -0.9709,
+   "chg_abs": -0.005
   },
   "AIFI": {
-   "price": 2.63,
+   "price": 2.64,
    "prev": 2.61,
-   "volume": 8636106,
+   "volume": 8742763,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905780,
    "date": "2026-12-10",
-   "chg": 0.7663,
-   "chg_abs": 0.02
+   "chg": 1.1494,
+   "chg_abs": 0.03
   },
   "AIH": {
-   "price": 0.797,
+   "price": 0.799,
    "prev": 0.804,
-   "volume": 11659379,
+   "volume": 14562016,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905756,
    "date": "2026-12-10",
-   "chg": -0.8706,
-   "chg_abs": -0.007
+   "chg": -0.6219,
+   "chg_abs": -0.005
   },
   "ALCN": {
-   "price": 30.88,
+   "price": 30.58,
    "prev": 30.61,
-   "volume": 279685,
+   "volume": 281614,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905765,
    "date": "2026-12-10",
-   "chg": 0.8821,
-   "chg_abs": 0.27
+   "chg": -0.098,
+   "chg_abs": -0.03
   },
   "ALUM": {
-   "price": 19.29,
+   "price": 19.51,
    "prev": 19.2,
-   "volume": 68239,
+   "volume": 69242,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905714,
    "date": "2026-12-10",
-   "chg": 0.4687,
-   "chg_abs": 0.09
+   "chg": 1.6146,
+   "chg_abs": 0.31
   },
   "AMER": {
-   "price": 3.78,
+   "price": 3.79,
    "prev": 3.78,
-   "volume": 12304302,
+   "volume": 12960572,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905761,
    "date": "2026-12-10",
-   "chg": 0.0,
-   "chg_abs": 0.0
+   "chg": 0.2646,
+   "chg_abs": 0.01
   },
   "AMES": {
-   "price": 34.1,
+   "price": 34.18,
    "prev": 34.41,
-   "volume": 1705411,
+   "volume": 1754099,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905659,
    "date": "2026-12-10",
-   "chg": -0.9009,
-   "chg_abs": -0.31
+   "chg": -0.6684,
+   "chg_abs": -0.23
   },
   "AMIA": {
-   "price": 15.42,
+   "price": 15.27,
    "prev": 14.86,
-   "volume": 1256461,
+   "volume": 1354386,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905735,
    "date": "2026-12-10",
-   "chg": 3.7685,
-   "chg_abs": 0.56
+   "chg": 2.7591,
+   "chg_abs": 0.41
   },
   "AMII": {
-   "price": 9.41,
+   "price": 9.34,
    "prev": 8.79,
-   "volume": 12560946,
+   "volume": 12689304,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905702,
    "date": "2026-12-10",
-   "chg": 7.0535,
-   "chg_abs": 0.62
+   "chg": 6.2571,
+   "chg_abs": 0.55
   },
   "AMOC": {
-   "price": 11.33,
+   "price": 11.29,
    "prev": 11.37,
-   "volume": 4283959,
+   "volume": 4451522,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905736,
    "date": "2026-12-10",
-   "chg": -0.3518,
-   "chg_abs": -0.04
+   "chg": -0.7036,
+   "chg_abs": -0.08
   },
   "AMPI": {
-   "price": 2.31,
+   "price": 2.3,
    "prev": 2.24,
    "volume": 207768,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 3.125,
-   "chg_abs": 0.07
+   "chg": 2.6786,
+   "chg_abs": 0.06
   },
   "APSW": {
-   "price": 7.33,
+   "price": 7.39,
    "prev": 7.37,
    "volume": 26119,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.5427,
-   "chg_abs": -0.04
+   "chg": 0.2714,
+   "chg_abs": 0.02
   },
   "ARAB": {
    "price": 0.263,
    "prev": 0.262,
-   "volume": 247984436,
+   "volume": 279810422,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905769,
@@ -284,119 +286,119 @@
    "chg_abs": 0.001
   },
   "ARCC": {
-   "price": 63.3,
+   "price": 63.33,
    "prev": 64.5,
-   "volume": 1186414,
+   "volume": 1200598,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905797,
    "date": "2026-12-10",
-   "chg": -1.8605,
-   "chg_abs": -1.2
+   "chg": -1.814,
+   "chg_abs": -1.17
   },
   "ASCM": {
-   "price": 53.26,
+   "price": 53.44,
    "prev": 53.87,
-   "volume": 164148,
+   "volume": 168867,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905729,
    "date": "2026-12-10",
-   "chg": -1.1324,
-   "chg_abs": -0.61
+   "chg": -0.7982,
+   "chg_abs": -0.43
   },
   "ASPI": {
-   "price": 0.314,
+   "price": 0.313,
    "prev": 0.314,
-   "volume": 25699128,
+   "volume": 26772414,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905508,
    "date": "2026-12-10",
-   "chg": 0.0,
-   "chg_abs": 0.0
+   "chg": -0.3185,
+   "chg_abs": -0.001
   },
   "ATLC": {
-   "price": 5.2,
+   "price": 5.21,
    "prev": 5.32,
-   "volume": 2776546,
+   "volume": 2961906,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905755,
    "date": "2026-12-10",
-   "chg": -2.2556,
-   "chg_abs": -0.12
+   "chg": -2.0677,
+   "chg_abs": -0.11
   },
   "ATQA": {
-   "price": 9.7,
+   "price": 9.68,
    "prev": 9.61,
-   "volume": 2125046,
+   "volume": 2219306,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905794,
    "date": "2026-12-10",
-   "chg": 0.9365,
-   "chg_abs": 0.09
+   "chg": 0.7284,
+   "chg_abs": 0.07
   },
   "AXPH": {
-   "price": 1287.0,
+   "price": 1285.27,
    "prev": 1286.17,
-   "volume": 1603,
+   "volume": 1629,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905505,
    "date": "2026-12-10",
-   "chg": 0.0645,
-   "chg_abs": 0.83
+   "chg": -0.07,
+   "chg_abs": -0.9
   },
   "BIGP": {
-   "price": 0.203,
+   "price": 0.205,
    "prev": 0.206,
    "volume": 943012,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -1.4563,
-   "chg_abs": -0.003
+   "chg": -0.4854,
+   "chg_abs": -0.001
   },
   "BINV": {
-   "price": 52.4,
+   "price": 52.01,
    "prev": 52.29,
-   "volume": 20922,
+   "volume": 21318,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905593,
    "date": "2026-12-10",
-   "chg": 0.2104,
-   "chg_abs": 0.11
+   "chg": -0.5355,
+   "chg_abs": -0.28
   },
   "BIOC": {
-   "price": 337.8,
+   "price": 337.82,
    "prev": 335.01,
-   "volume": 143054,
+   "volume": 148200,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905798,
    "date": "2026-12-10",
-   "chg": 0.8328,
-   "chg_abs": 2.79
+   "chg": 0.8388,
+   "chg_abs": 2.81
   },
   "BONY": {
-   "price": 3.98,
+   "price": 4.0,
    "prev": 4.04,
-   "volume": 5501351,
+   "volume": 5657892,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905795,
    "date": "2026-12-10",
-   "chg": -1.4851,
-   "chg_abs": -0.06
+   "chg": -0.9901,
+   "chg_abs": -0.04
   },
   "BTFH": {
    "price": 2.18,
    "prev": 2.19,
-   "volume": 10186700,
+   "volume": 10989702,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905739,
@@ -407,7 +409,7 @@
   "CAED": {
    "price": 97.03,
    "prev": 97.87,
-   "volume": 66893,
+   "volume": 66933,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905787,
@@ -416,31 +418,31 @@
    "chg_abs": -0.84
   },
   "CANA": {
-   "price": 32.79,
+   "price": 32.72,
    "prev": 32.76,
    "volume": 209571,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905724,
    "date": "2026-12-10",
-   "chg": 0.0916,
-   "chg_abs": 0.03
+   "chg": -0.1221,
+   "chg_abs": -0.04
   },
   "CCAP": {
-   "price": 5.33,
+   "price": 5.31,
    "prev": 5.33,
-   "volume": 20035515,
+   "volume": 21124245,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905766,
    "date": "2026-12-10",
-   "chg": 0.0,
-   "chg_abs": 0.0
+   "chg": -0.3752,
+   "chg_abs": -0.02
   },
   "CCRS": {
    "price": 2.4,
    "prev": 2.33,
-   "volume": 14558854,
+   "volume": 15173396,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905710,
@@ -449,20 +451,20 @@
    "chg_abs": 0.07
   },
   "CEFM": {
-   "price": 119.7,
+   "price": 119.05,
    "prev": 117.0,
    "volume": 1443,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 2.3077,
-   "chg_abs": 2.7
+   "chg": 1.7521,
+   "chg_abs": 2.05
   },
   "CERA": {
    "price": 0.99,
    "prev": 0.99,
-   "volume": 9916978,
+   "volume": 12097044,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905772,
@@ -471,42 +473,42 @@
    "chg_abs": 0.0
   },
   "CICH": {
-   "price": 10.0,
+   "price": 9.99,
    "prev": 10.0,
-   "volume": 108668,
+   "volume": 109640,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905508,
    "date": "2026-12-10",
-   "chg": 0.0,
-   "chg_abs": 0.0
+   "chg": -0.1,
+   "chg_abs": -0.01
   },
   "CIEB": {
-   "price": 23.63,
+   "price": 23.53,
    "prev": 23.47,
-   "volume": 105428,
+   "volume": 105512,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905507,
    "date": "2026-12-10",
-   "chg": 0.6817,
-   "chg_abs": 0.16
+   "chg": 0.2556,
+   "chg_abs": 0.06
   },
   "CIRA": {
-   "price": 38.28,
+   "price": 38.07,
    "prev": 38.35,
-   "volume": 44680,
+   "volume": 45680,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905508,
    "date": "2026-12-10",
-   "chg": -0.1825,
-   "chg_abs": -0.07
+   "chg": -0.7301,
+   "chg_abs": -0.28
   },
   "CLHO": {
    "price": 13.0,
    "prev": 13.15,
-   "volume": 1367205,
+   "volume": 1384598,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905788,
@@ -515,86 +517,86 @@
    "chg_abs": -0.15
   },
   "CNFN": {
-   "price": 3.88,
+   "price": 3.84,
    "prev": 3.85,
    "volume": 447311,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905718,
    "date": "2026-12-10",
-   "chg": 0.7792,
-   "chg_abs": 0.03
+   "chg": -0.2597,
+   "chg_abs": -0.01
   },
   "COMI": {
-   "price": 125.61,
+   "price": 125.5,
    "prev": 125.97,
-   "volume": 1207505,
+   "volume": 1331027,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905756,
    "date": "2026-12-10",
-   "chg": -0.2858,
-   "chg_abs": -0.36
+   "chg": -0.3731,
+   "chg_abs": -0.47
   },
   "COPR": {
-   "price": 0.445,
+   "price": 0.446,
    "prev": 0.43,
-   "volume": 60287312,
+   "volume": 62200963,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905765,
    "date": "2026-12-10",
-   "chg": 3.4884,
-   "chg_abs": 0.015
+   "chg": 3.7209,
+   "chg_abs": 0.016
   },
   "COSG": {
-   "price": 1.33,
+   "price": 1.34,
    "prev": 1.31,
-   "volume": 8758326,
+   "volume": 9390372,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905620,
    "date": "2026-12-10",
-   "chg": 1.5267,
-   "chg_abs": 0.02
+   "chg": 2.2901,
+   "chg_abs": 0.03
   },
   "CPCI": {
-   "price": 531.0,
+   "price": 530.96,
    "prev": 535.5,
    "volume": 2136,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.8403,
-   "chg_abs": -4.5
+   "chg": -0.8478,
+   "chg_abs": -4.54
   },
   "CPME": {
-   "price": 35.05,
+   "price": 35.09,
    "prev": 35.99,
-   "volume": 50303,
+   "volume": 53803,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905508,
    "date": "2026-12-10",
-   "chg": -2.6118,
-   "chg_abs": -0.94
+   "chg": -2.5007,
+   "chg_abs": -0.9
   },
   "CRST": {
-   "price": 0.95,
+   "price": 0.96,
    "prev": 0.91,
-   "volume": 413351000,
+   "volume": 417152810,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905796,
    "date": "2026-12-10",
-   "chg": 4.3956,
-   "chg_abs": 0.04
+   "chg": 5.4945,
+   "chg_abs": 0.05
   },
   "CSAG": {
    "price": 37.5,
    "prev": 36.66,
-   "volume": 551236,
+   "volume": 579702,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905760,
@@ -603,20 +605,20 @@
    "chg_abs": 0.84
   },
   "DAPH": {
-   "price": 84.0,
+   "price": 83.96,
    "prev": 84.41,
-   "volume": 47165,
+   "volume": 48291,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905737,
    "date": "2026-12-10",
-   "chg": -0.4857,
-   "chg_abs": -0.41
+   "chg": -0.5331,
+   "chg_abs": -0.45
   },
   "DGTZ": {
    "price": 1.78,
    "prev": 1.78,
-   "volume": 386115,
+   "volume": 438623,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905776,
@@ -625,53 +627,53 @@
    "chg_abs": 0.0
   },
   "DOMT": {
-   "price": 23.72,
+   "price": 23.86,
    "prev": 23.79,
    "volume": 20978,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.2942,
-   "chg_abs": -0.07
+   "chg": 0.2942,
+   "chg_abs": 0.07
   },
   "DSCW": {
-   "price": 1.4,
+   "price": 1.39,
    "prev": 1.39,
    "volume": 4394954,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 0.7194,
-   "chg_abs": 0.01
+   "chg": 0.0,
+   "chg_abs": 0.0
   },
   "DTPP": {
-   "price": 53.83,
+   "price": 53.95,
    "prev": 53.81,
-   "volume": 180578,
+   "volume": 182177,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905758,
    "date": "2026-12-10",
-   "chg": 0.0372,
-   "chg_abs": 0.02
+   "chg": 0.2602,
+   "chg_abs": 0.14
   },
   "EALR": {
-   "price": 296.9,
+   "price": 292.8,
    "prev": 291.8,
-   "volume": 62705,
+   "volume": 63154,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905563,
    "date": "2026-12-10",
-   "chg": 1.7478,
-   "chg_abs": 5.1
+   "chg": 0.3427,
+   "chg_abs": 1.0
   },
   "EASB": {
    "price": 5.55,
    "prev": 5.51,
-   "volume": 466141,
+   "volume": 477464,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905671,
@@ -680,108 +682,108 @@
    "chg_abs": 0.04
   },
   "EAST": {
-   "price": 33.8,
+   "price": 33.81,
    "prev": 34.01,
-   "volume": 1108324,
+   "volume": 1112247,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905631,
    "date": "2026-12-10",
-   "chg": -0.6175,
-   "chg_abs": -0.21
+   "chg": -0.5881,
+   "chg_abs": -0.2
   },
   "EBSC": {
-   "price": 1.73,
+   "price": 1.74,
    "prev": 1.73,
-   "volume": 20674312,
+   "volume": 21798529,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905748,
    "date": "2026-12-10",
-   "chg": 0.0,
-   "chg_abs": 0.0
+   "chg": 0.578,
+   "chg_abs": 0.01
   },
   "ECAP": {
-   "price": 27.06,
+   "price": 27.08,
    "prev": 27.49,
-   "volume": 17553,
+   "volume": 18318,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905751,
    "date": "2026-12-10",
-   "chg": -1.5642,
-   "chg_abs": -0.43
+   "chg": -1.4915,
+   "chg_abs": -0.41
   },
   "EDFM": {
-   "price": 348.0,
+   "price": 349.48,
    "prev": 351.0,
    "volume": 900,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.8547,
-   "chg_abs": -3.0
+   "chg": -0.433,
+   "chg_abs": -1.52
   },
   "EEII": {
-   "price": 2.06,
+   "price": 2.05,
    "prev": 2.03,
-   "volume": 3052836,
+   "volume": 3052975,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905791,
    "date": "2026-12-10",
-   "chg": 1.4778,
-   "chg_abs": 0.03
+   "chg": 0.9852,
+   "chg_abs": 0.02
   },
   "EFIC": {
-   "price": 152.02,
+   "price": 152.1,
    "prev": 153.2,
-   "volume": 14055,
+   "volume": 14155,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905649,
    "date": "2026-12-10",
-   "chg": -0.7702,
-   "chg_abs": -1.18
+   "chg": -0.718,
+   "chg_abs": -1.1
   },
   "EFID": {
-   "price": 21.31,
+   "price": 21.3,
    "prev": 21.3,
-   "volume": 895092,
+   "volume": 933108,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905622,
    "date": "2026-12-10",
-   "chg": 0.0469,
-   "chg_abs": 0.01
+   "chg": 0.0,
+   "chg_abs": 0.0
   },
   "EFIH": {
-   "price": 24.03,
+   "price": 24.08,
    "prev": 24.0,
-   "volume": 684571,
+   "volume": 690811,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905758,
    "date": "2026-12-10",
-   "chg": 0.125,
-   "chg_abs": 0.03
+   "chg": 0.3333,
+   "chg_abs": 0.08
   },
   "EGAL": {
-   "price": 288.0,
+   "price": 288.19,
    "prev": 288.39,
-   "volume": 69824,
+   "volume": 70705,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905724,
    "date": "2026-12-10",
-   "chg": -0.1352,
-   "chg_abs": -0.39
+   "chg": -0.0694,
+   "chg_abs": -0.2
   },
   "EGAS": {
    "price": 48.5,
    "prev": 48.88,
-   "volume": 30581,
+   "volume": 32831,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905746,
@@ -790,42 +792,42 @@
    "chg_abs": -0.38
   },
   "EGCH": {
-   "price": 9.83,
+   "price": 9.81,
    "prev": 9.82,
-   "volume": 941422,
+   "volume": 967118,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905769,
    "date": "2026-12-10",
-   "chg": 0.1018,
-   "chg_abs": 0.01
+   "chg": -0.1018,
+   "chg_abs": -0.01
   },
   "EGREF": {
-   "price": 21.3,
+   "price": 21.25,
    "prev": 21.04,
    "volume": 34130,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 1.2357,
-   "chg_abs": 0.26
+   "chg": 0.9981,
+   "chg_abs": 0.21
   },
   "EGTS": {
-   "price": 12.42,
+   "price": 12.43,
    "prev": 12.49,
-   "volume": 1024213,
+   "volume": 1029979,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905508,
    "date": "2026-12-10",
-   "chg": -0.5604,
-   "chg_abs": -0.07
+   "chg": -0.4804,
+   "chg_abs": -0.06
   },
   "EHDR": {
    "price": 2.05,
    "prev": 2.06,
-   "volume": 5286037,
+   "volume": 5413674,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905768,
@@ -836,7 +838,7 @@
   "ELEC": {
    "price": 1.54,
    "prev": 1.52,
-   "volume": 6824158,
+   "volume": 6872930,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905767,
@@ -845,42 +847,42 @@
    "chg_abs": 0.02
   },
   "ELKA": {
-   "price": 1.4,
+   "price": 1.42,
    "prev": 1.4,
-   "volume": 2659123,
+   "volume": 2995899,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905742,
    "date": "2026-12-10",
-   "chg": 0.0,
-   "chg_abs": 0.0
+   "chg": 1.4286,
+   "chg_abs": 0.02
   },
   "ELNA": {
-   "price": 39.22,
+   "price": 41.28,
    "prev": 39.22,
    "volume": 7,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 0.0,
-   "chg_abs": 0.0
+   "chg": 5.2524,
+   "chg_abs": 2.06
   },
   "ELSH": {
-   "price": 10.54,
+   "price": 10.43,
    "prev": 10.67,
    "volume": 1809799,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -1.2184,
-   "chg_abs": -0.13
+   "chg": -2.2493,
+   "chg_abs": -0.24
   },
   "ELWA": {
    "price": 1.02,
    "prev": 1.08,
-   "volume": 2445299,
+   "volume": 2448090,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905753,
@@ -891,7 +893,7 @@
   "EMFD": {
    "price": 12.33,
    "prev": 12.4,
-   "volume": 338428,
+   "volume": 343528,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905723,
@@ -900,31 +902,31 @@
    "chg_abs": -0.07
   },
   "ENGC": {
-   "price": 37.2,
+   "price": 36.93,
    "prev": 36.82,
-   "volume": 99972,
+   "volume": 105089,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905731,
    "date": "2026-12-10",
-   "chg": 1.032,
-   "chg_abs": 0.38
+   "chg": 0.2988,
+   "chg_abs": 0.11
   },
   "EOSB": {
-   "price": 1.67,
+   "price": 1.61,
    "prev": 1.68,
    "volume": 25183,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.5952,
-   "chg_abs": -0.01
+   "chg": -4.1667,
+   "chg_abs": -0.07
   },
   "EPCO": {
    "price": 8.73,
    "prev": 8.22,
-   "volume": 1992938,
+   "volume": 2011601,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905698,
@@ -933,119 +935,119 @@
    "chg_abs": 0.51
   },
   "ETEL": {
-   "price": 136.5,
+   "price": 135.02,
    "prev": 137.99,
-   "volume": 1834488,
+   "volume": 2069088,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905798,
    "date": "2026-12-10",
-   "chg": -1.0798,
-   "chg_abs": -1.49
+   "chg": -2.1523,
+   "chg_abs": -2.97
   },
   "ETRS": {
-   "price": 11.52,
+   "price": 11.61,
    "prev": 11.31,
-   "volume": 2283575,
+   "volume": 2399463,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905720,
    "date": "2026-12-10",
-   "chg": 1.8568,
-   "chg_abs": 0.21
+   "chg": 2.6525,
+   "chg_abs": 0.3
   },
   "EXPA": {
-   "price": 13.28,
+   "price": 13.39,
    "prev": 13.44,
-   "volume": 266568,
+   "volume": 303368,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905773,
    "date": "2026-12-10",
-   "chg": -1.1905,
-   "chg_abs": -0.16
+   "chg": -0.372,
+   "chg_abs": -0.05
   },
   "FAIT": {
-   "price": 48.2,
+   "price": 48.04,
    "prev": 48.38,
    "volume": 21182,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.3721,
-   "chg_abs": -0.18
+   "chg": -0.7028,
+   "chg_abs": -0.34
   },
   "FIRE": {
-   "price": 4.05,
+   "price": 4.14,
    "prev": 4.14,
-   "volume": 29295,
+   "volume": 29296,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905586,
    "date": "2026-12-10",
-   "chg": -2.1739,
-   "chg_abs": -0.09
+   "chg": 0.0,
+   "chg_abs": 0.0
   },
   "FNAR": {
-   "price": 9.26,
+   "price": 9.31,
    "prev": 9.31,
    "volume": 15153,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.5371,
-   "chg_abs": -0.05
+   "chg": 0.0,
+   "chg_abs": 0.0
   },
   "FTNS": {
-   "price": 0.874,
+   "price": 0.86,
    "prev": 0.88,
    "volume": 314979,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.6818,
-   "chg_abs": -0.006
+   "chg": -2.2727,
+   "chg_abs": -0.02
   },
   "FWRY": {
-   "price": 18.34,
+   "price": 18.5,
    "prev": 18.49,
-   "volume": 2432798,
+   "volume": 2815654,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905640,
    "date": "2026-12-10",
-   "chg": -0.8112,
-   "chg_abs": -0.15
+   "chg": 0.0541,
+   "chg_abs": 0.01
   },
   "GBCO": {
-   "price": 20.48,
+   "price": 20.45,
    "prev": 20.4,
-   "volume": 4270509,
+   "volume": 4321396,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905791,
    "date": "2026-12-10",
-   "chg": 0.3922,
-   "chg_abs": 0.08
+   "chg": 0.2451,
+   "chg_abs": 0.05
   },
   "GDWA": {
-   "price": 0.515,
+   "price": 0.51,
    "prev": 0.517,
    "volume": 6648507,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.3868,
-   "chg_abs": -0.002
+   "chg": -1.354,
+   "chg_abs": -0.007
   },
   "GGCC": {
    "price": 0.5,
    "prev": 0.498,
-   "volume": 12976631,
+   "volume": 13369181,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905597,
@@ -1056,7 +1058,7 @@
   "GGRN": {
    "price": 0.96,
    "prev": 0.96,
-   "volume": 3774450,
+   "volume": 3781650,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905780,
@@ -1064,76 +1066,65 @@
    "chg": 0.0,
    "chg_abs": 0.0
   },
-  "GIHD": {
-   "price": 52.49,
-   "prev": 49.22,
-   "volume": 1026159,
-   "has_ref": true,
-   "src": "tv",
-   "ut": 1796905788,
-   "date": "2026-12-10",
-   "chg": 6.6436,
-   "chg_abs": 3.27
-  },
   "GMCI": {
-   "price": 1.5,
+   "price": 1.49,
    "prev": 1.48,
    "volume": 44175,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 1.3514,
-   "chg_abs": 0.02
+   "chg": 0.6757,
+   "chg_abs": 0.01
   },
   "GOUR": {
-   "price": 13.52,
+   "price": 13.96,
    "prev": 13.23,
-   "volume": 924792,
+   "volume": 1046562,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905600,
    "date": "2026-12-10",
-   "chg": 2.192,
-   "chg_abs": 0.29
+   "chg": 5.5178,
+   "chg_abs": 0.73
   },
   "GPIM": {
-   "price": 1.64,
+   "price": 1.63,
    "prev": 1.65,
-   "volume": 2781523,
+   "volume": 2887355,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905735,
    "date": "2026-12-10",
-   "chg": -0.6061,
-   "chg_abs": -0.01
+   "chg": -1.2121,
+   "chg_abs": -0.02
   },
   "GRCA": {
-   "price": 31.45,
+   "price": 31.22,
    "prev": 31.3,
-   "volume": 200488,
+   "volume": 202091,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905508,
    "date": "2026-12-10",
-   "chg": 0.4792,
-   "chg_abs": 0.15
+   "chg": -0.2556,
+   "chg_abs": -0.08
   },
   "GSSC": {
-   "price": 228.8,
+   "price": 231.39,
    "prev": 231.0,
-   "volume": 4973,
+   "volume": 5438,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905622,
    "date": "2026-12-10",
-   "chg": -0.9524,
-   "chg_abs": -2.2
+   "chg": 0.1688,
+   "chg_abs": 0.39
   },
   "GTWL": {
    "price": 49.01,
    "prev": 50.61,
-   "volume": 780019,
+   "volume": 813666,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905799,
@@ -1142,119 +1133,119 @@
    "chg_abs": -1.6
   },
   "HBCO": {
-   "price": 9.29,
+   "price": 9.26,
    "prev": 9.13,
-   "volume": 340953,
+   "volume": 340973,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905542,
    "date": "2026-12-10",
-   "chg": 1.7525,
-   "chg_abs": 0.16
+   "chg": 1.4239,
+   "chg_abs": 0.13
   },
   "HDBK": {
-   "price": 98.6,
+   "price": 99.24,
    "prev": 99.95,
-   "volume": 240125,
+   "volume": 246676,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905652,
    "date": "2026-12-10",
-   "chg": -1.3507,
-   "chg_abs": -1.35
+   "chg": -0.7104,
+   "chg_abs": -0.71
   },
   "HELI": {
-   "price": 6.37,
+   "price": 6.4,
    "prev": 6.47,
-   "volume": 3288782,
+   "volume": 3480375,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905798,
    "date": "2026-12-10",
-   "chg": -1.5456,
-   "chg_abs": -0.1
+   "chg": -1.0819,
+   "chg_abs": -0.07
   },
   "HRHO": {
-   "price": 26.39,
+   "price": 26.4,
    "prev": 26.61,
-   "volume": 1997103,
+   "volume": 2171855,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905683,
    "date": "2026-12-10",
-   "chg": -0.8268,
-   "chg_abs": -0.22
+   "chg": -0.7892,
+   "chg_abs": -0.21
   },
   "IBCT": {
-   "price": 10.2,
+   "price": 10.18,
    "prev": 10.1,
    "volume": 20266,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 0.9901,
-   "chg_abs": 0.1
+   "chg": 0.7921,
+   "chg_abs": 0.08
   },
   "ICFC": {
-   "price": 29.3,
+   "price": 29.31,
    "prev": 29.1,
-   "volume": 328704,
+   "volume": 332580,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905717,
    "date": "2026-12-10",
-   "chg": 0.6873,
-   "chg_abs": 0.2
+   "chg": 0.7216,
+   "chg_abs": 0.21
   },
   "ICID": {
-   "price": 17.7,
+   "price": 17.67,
    "prev": 17.64,
    "volume": 64773,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 0.3401,
-   "chg_abs": 0.06
+   "chg": 0.1701,
+   "chg_abs": 0.03
   },
   "IDRE": {
-   "price": 40.2,
+   "price": 40.18,
    "prev": 39.23,
-   "volume": 198316,
+   "volume": 204379,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905717,
    "date": "2026-12-10",
-   "chg": 2.4726,
-   "chg_abs": 0.97
+   "chg": 2.4216,
+   "chg_abs": 0.95
   },
   "IEEC": {
-   "price": 0.668,
+   "price": 0.666,
    "prev": 0.671,
-   "volume": 13844820,
+   "volume": 14557426,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905512,
    "date": "2026-12-10",
-   "chg": -0.4471,
-   "chg_abs": -0.003
+   "chg": -0.7452,
+   "chg_abs": -0.005
   },
   "IFAP": {
-   "price": 16.06,
+   "price": 16.05,
    "prev": 15.97,
-   "volume": 108524,
+   "volume": 111124,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905782,
    "date": "2026-12-10",
-   "chg": 0.5636,
-   "chg_abs": 0.09
+   "chg": 0.5009,
+   "chg_abs": 0.08
   },
   "INEG": {
    "price": 0.333,
    "prev": 0.34,
-   "volume": 8084251,
+   "volume": 8236375,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905676,
@@ -1263,53 +1254,53 @@
    "chg_abs": -0.007
   },
   "INFI": {
-   "price": 142.14,
+   "price": 141.82,
    "prev": 146.9,
-   "volume": 692014,
+   "volume": 709880,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905754,
    "date": "2026-12-10",
-   "chg": -3.2403,
-   "chg_abs": -4.76
+   "chg": -3.4581,
+   "chg_abs": -5.08
   },
   "IRON": {
-   "price": 24.35,
+   "price": 24.25,
    "prev": 24.43,
-   "volume": 178333,
+   "volume": 178698,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905506,
    "date": "2026-12-10",
-   "chg": -0.3275,
-   "chg_abs": -0.08
+   "chg": -0.7368,
+   "chg_abs": -0.18
   },
   "ISMA": {
-   "price": 20.16,
+   "price": 20.19,
    "prev": 19.69,
-   "volume": 795493,
+   "volume": 801991,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905738,
    "date": "2026-12-10",
-   "chg": 2.387,
-   "chg_abs": 0.47
+   "chg": 2.5394,
+   "chg_abs": 0.5
   },
   "ISMQ": {
-   "price": 6.72,
+   "price": 6.73,
    "prev": 6.72,
-   "volume": 529601,
+   "volume": 587125,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905733,
    "date": "2026-12-10",
-   "chg": 0.0,
-   "chg_abs": 0.0
+   "chg": 0.1488,
+   "chg_abs": 0.01
   },
   "ISPH": {
    "price": 9.88,
    "prev": 10.22,
-   "volume": 8252933,
+   "volume": 8395622,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905766,
@@ -1318,42 +1309,42 @@
    "chg_abs": -0.34
   },
   "JUFO": {
-   "price": 21.85,
+   "price": 21.98,
    "prev": 21.77,
-   "volume": 1111866,
+   "volume": 1114416,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905779,
    "date": "2026-12-10",
-   "chg": 0.3675,
-   "chg_abs": 0.08
+   "chg": 0.9646,
+   "chg_abs": 0.21
   },
   "KABO": {
-   "price": 7.36,
+   "price": 7.31,
    "prev": 7.34,
-   "volume": 3605034,
+   "volume": 3626688,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905770,
    "date": "2026-12-10",
-   "chg": 0.2725,
-   "chg_abs": 0.02
+   "chg": -0.4087,
+   "chg_abs": -0.03
   },
   "KORA": {
-   "price": 1.77,
+   "price": 1.78,
    "prev": 1.76,
-   "volume": 27742993,
+   "volume": 28710875,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905735,
    "date": "2026-12-10",
-   "chg": 0.5682,
-   "chg_abs": 0.01
+   "chg": 1.1364,
+   "chg_abs": 0.02
   },
   "KRDI": {
    "price": 0.332,
    "prev": 0.334,
-   "volume": 10599710,
+   "volume": 11032840,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905594,
@@ -1362,75 +1353,75 @@
    "chg_abs": -0.002
   },
   "KWIN": {
-   "price": 66.0,
+   "price": 66.01,
    "prev": 65.52,
-   "volume": 143326,
+   "volume": 144996,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905726,
    "date": "2026-12-10",
-   "chg": 0.7326,
-   "chg_abs": 0.48
+   "chg": 0.7479,
+   "chg_abs": 0.49
   },
   "KZPC": {
-   "price": 10.01,
+   "price": 10.0,
    "prev": 9.92,
-   "volume": 808131,
+   "volume": 850131,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905785,
    "date": "2026-12-10",
-   "chg": 0.9073,
-   "chg_abs": 0.09
+   "chg": 0.8065,
+   "chg_abs": 0.08
   },
   "LCSW": {
-   "price": 37.91,
+   "price": 37.6,
    "prev": 38.45,
-   "volume": 201582,
+   "volume": 239534,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905798,
    "date": "2026-12-10",
-   "chg": -1.4044,
-   "chg_abs": -0.54
+   "chg": -2.2107,
+   "chg_abs": -0.85
   },
   "LUTS": {
-   "price": 0.569,
+   "price": 0.572,
    "prev": 0.553,
-   "volume": 72234239,
+   "volume": 75415243,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905799,
    "date": "2026-12-10",
-   "chg": 2.8933,
-   "chg_abs": 0.016
+   "chg": 3.4358,
+   "chg_abs": 0.019
   },
   "MAAL": {
-   "price": 5.97,
+   "price": 6.0,
    "prev": 6.0,
-   "volume": 2437291,
+   "volume": 2511791,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905761,
    "date": "2026-12-10",
-   "chg": -0.5,
-   "chg_abs": -0.03
+   "chg": 0.0,
+   "chg_abs": 0.0
   },
   "MASR": {
-   "price": 6.26,
+   "price": 6.28,
    "prev": 6.25,
-   "volume": 1469068,
+   "volume": 1583613,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905773,
    "date": "2026-12-10",
-   "chg": 0.16,
-   "chg_abs": 0.01
+   "chg": 0.48,
+   "chg_abs": 0.03
   },
   "MBEG": {
    "price": 6.25,
    "prev": 6.29,
-   "volume": 8123955,
+   "volume": 8484238,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905796,
@@ -1441,7 +1432,7 @@
   "MBSC": {
    "price": 320.3,
    "prev": 321.23,
-   "volume": 35043,
+   "volume": 36726,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905662,
@@ -1450,86 +1441,86 @@
    "chg_abs": -0.93
   },
   "MCQE": {
-   "price": 174.3,
+   "price": 174.1,
    "prev": 174.25,
-   "volume": 56852,
+   "volume": 63362,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905778,
    "date": "2026-12-10",
-   "chg": 0.0287,
-   "chg_abs": 0.05
+   "chg": -0.0861,
+   "chg_abs": -0.15
   },
   "MCRO": {
-   "price": 1.26,
+   "price": 1.27,
    "prev": 1.27,
-   "volume": 7567882,
+   "volume": 8280326,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905784,
    "date": "2026-12-10",
-   "chg": -0.7874,
-   "chg_abs": -0.01
+   "chg": 0.0,
+   "chg_abs": 0.0
   },
   "MENA": {
-   "price": 6.32,
+   "price": 6.28,
    "prev": 6.32,
    "volume": 320818,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 0.0,
-   "chg_abs": 0.0
+   "chg": -0.6329,
+   "chg_abs": -0.04
   },
   "MEPA": {
-   "price": 1.29,
+   "price": 1.28,
    "prev": 1.29,
-   "volume": 5085111,
+   "volume": 5559093,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905675,
    "date": "2026-12-10",
-   "chg": 0.0,
-   "chg_abs": 0.0
+   "chg": -0.7752,
+   "chg_abs": -0.01
   },
   "MFPC": {
-   "price": 37.0,
+   "price": 37.05,
    "prev": 36.55,
-   "volume": 1529786,
+   "volume": 1548664,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905748,
    "date": "2026-12-10",
-   "chg": 1.2312,
-   "chg_abs": 0.45
+   "chg": 1.368,
+   "chg_abs": 0.5
   },
   "MFSC": {
-   "price": 33.55,
+   "price": 33.8,
    "prev": 33.71,
-   "volume": 21147,
+   "volume": 21207,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905661,
    "date": "2026-12-10",
-   "chg": -0.4746,
-   "chg_abs": -0.16
+   "chg": 0.267,
+   "chg_abs": 0.09
   },
   "MHOT": {
-   "price": 15.39,
+   "price": 15.59,
    "prev": 15.36,
-   "volume": 529356,
+   "volume": 529357,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905508,
    "date": "2026-12-10",
-   "chg": 0.1953,
-   "chg_abs": 0.03
+   "chg": 1.4974,
+   "chg_abs": 0.23
   },
   "MICH": {
    "price": 44.0,
    "prev": 43.21,
-   "volume": 334070,
+   "volume": 334450,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905614,
@@ -1538,50 +1529,50 @@
    "chg_abs": 0.79
   },
   "MILS": {
-   "price": 132.5,
+   "price": 133.77,
    "prev": 128.0,
-   "volume": 29344,
+   "volume": 29399,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905770,
    "date": "2026-12-10",
-   "chg": 3.5156,
-   "chg_abs": 4.5
+   "chg": 4.5078,
+   "chg_abs": 5.77
   },
   "MIPH": {
-   "price": 770.0,
+   "price": 767.53,
    "prev": 765.0,
    "volume": 70,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 0.6536,
-   "chg_abs": 5.0
+   "chg": 0.3307,
+   "chg_abs": 2.53
   },
   "MLIC": {
    "price": 12.12,
-   "volume": 9878500,
+   "volume": 9991043,
    "has_ref": false,
    "src": "tv",
    "ut": 1796905796,
    "date": "2026-12-10"
   },
   "MMAT": {
-   "price": 4.89,
+   "price": 4.82,
    "prev": 4.9,
    "volume": 138253,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.2041,
-   "chg_abs": -0.01
+   "chg": -1.6327,
+   "chg_abs": -0.08
   },
   "MOED": {
    "price": 0.495,
    "prev": 0.499,
-   "volume": 4139223,
+   "volume": 4441104,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905605,
@@ -1590,64 +1581,64 @@
    "chg_abs": -0.004
   },
   "MOIN": {
-   "price": 28.0,
+   "price": 28.03,
    "prev": 27.7,
-   "volume": 52994,
+   "volume": 53511,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905678,
    "date": "2026-12-10",
-   "chg": 1.083,
-   "chg_abs": 0.3
+   "chg": 1.1913,
+   "chg_abs": 0.33
   },
   "MOSC": {
-   "price": 280.1,
+   "price": 280.01,
    "prev": 275.05,
-   "volume": 19122,
+   "volume": 19826,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905600,
    "date": "2026-12-10",
-   "chg": 1.836,
-   "chg_abs": 5.05
+   "chg": 1.8033,
+   "chg_abs": 4.96
   },
   "MPCI": {
-   "price": 317.0,
+   "price": 317.1,
    "prev": 317.19,
-   "volume": 310643,
+   "volume": 312031,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905763,
    "date": "2026-12-10",
-   "chg": -0.0599,
-   "chg_abs": -0.19
+   "chg": -0.0284,
+   "chg_abs": -0.09
   },
   "MPCO": {
-   "price": 2.22,
+   "price": 2.21,
    "prev": 2.1,
-   "volume": 140149897,
+   "volume": 143397316,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905790,
    "date": "2026-12-10",
-   "chg": 5.7143,
-   "chg_abs": 0.12
+   "chg": 5.2381,
+   "chg_abs": 0.11
   },
   "MPRC": {
-   "price": 38.9,
+   "price": 38.05,
    "prev": 38.0,
-   "volume": 176958,
+   "volume": 197972,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905553,
    "date": "2026-12-10",
-   "chg": 2.3684,
-   "chg_abs": 0.9
+   "chg": 0.1316,
+   "chg_abs": 0.05
   },
   "MTIE": {
    "price": 6.84,
    "prev": 6.48,
-   "volume": 23476124,
+   "volume": 23739948,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905757,
@@ -1656,86 +1647,86 @@
    "chg_abs": 0.36
   },
   "NARE": {
-   "price": 13.33,
+   "price": 13.44,
    "prev": 13.51,
-   "volume": 172298,
+   "volume": 173798,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905672,
    "date": "2026-12-10",
-   "chg": -1.3323,
-   "chg_abs": -0.18
+   "chg": -0.5181,
+   "chg_abs": -0.07
   },
   "NCCW": {
-   "price": 5.59,
+   "price": 5.55,
    "prev": 5.45,
-   "volume": 4265832,
+   "volume": 4811307,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905738,
    "date": "2026-12-10",
-   "chg": 2.5688,
-   "chg_abs": 0.14
+   "chg": 1.8349,
+   "chg_abs": 0.1
   },
   "NEDA": {
-   "price": 2.38,
+   "price": 2.46,
    "prev": 2.39,
    "volume": 57147,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.4184,
-   "chg_abs": -0.01
+   "chg": 2.9289,
+   "chg_abs": 0.07
   },
   "NHPS": {
-   "price": 58.03,
+   "price": 58.02,
    "prev": 57.29,
-   "volume": 33902,
+   "volume": 34002,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905671,
    "date": "2026-12-10",
-   "chg": 1.2917,
-   "chg_abs": 0.74
+   "chg": 1.2742,
+   "chg_abs": 0.73
   },
   "NINH": {
-   "price": 14.23,
+   "price": 14.17,
    "prev": 14.18,
    "volume": 126973,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 0.3526,
-   "chg_abs": 0.05
+   "chg": -0.0705,
+   "chg_abs": -0.01
   },
   "NIPH": {
-   "price": 241.5,
+   "price": 242.45,
    "prev": 243.2,
-   "volume": 139295,
+   "volume": 141392,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905762,
    "date": "2026-12-10",
-   "chg": -0.699,
-   "chg_abs": -1.7
+   "chg": -0.3084,
+   "chg_abs": -0.75
   },
   "OBRI": {
-   "price": 21.94,
+   "price": 21.83,
    "prev": 22.1,
-   "volume": 196801,
+   "volume": 197801,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905793,
    "date": "2026-12-10",
-   "chg": -0.724,
-   "chg_abs": -0.16
+   "chg": -1.2217,
+   "chg_abs": -0.27
   },
   "OCDI": {
    "price": 25.0,
    "prev": 24.98,
-   "volume": 663421,
+   "volume": 663772,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905508,
@@ -1744,119 +1735,119 @@
    "chg_abs": 0.02
   },
   "OCPH": {
-   "price": 188.95,
+   "price": 188.3,
    "prev": 184.09,
    "volume": 10901,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 2.64,
-   "chg_abs": 4.86
+   "chg": 2.2869,
+   "chg_abs": 4.21
   },
   "ODIN": {
-   "price": 2.06,
+   "price": 2.07,
    "prev": 2.1,
-   "volume": 419538,
+   "volume": 447064,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905725,
    "date": "2026-12-10",
-   "chg": -1.9048,
-   "chg_abs": -0.04
+   "chg": -1.4286,
+   "chg_abs": -0.03
   },
   "OFH": {
-   "price": 0.735,
+   "price": 0.731,
    "prev": 0.74,
-   "volume": 16765515,
+   "volume": 16845989,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905669,
    "date": "2026-12-10",
-   "chg": -0.6757,
-   "chg_abs": -0.005
+   "chg": -1.2162,
+   "chg_abs": -0.009
   },
   "OIH": {
-   "price": 1.56,
+   "price": 1.57,
    "prev": 1.56,
-   "volume": 12358618,
+   "volume": 14352467,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905508,
    "date": "2026-12-10",
-   "chg": 0.0,
-   "chg_abs": 0.0
+   "chg": 0.641,
+   "chg_abs": 0.01
   },
   "OLFI": {
-   "price": 19.47,
+   "price": 19.49,
    "prev": 19.7,
-   "volume": 192583,
+   "volume": 192638,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905504,
    "date": "2026-12-10",
-   "chg": -1.1675,
-   "chg_abs": -0.23
+   "chg": -1.066,
+   "chg_abs": -0.21
   },
   "ORAS": {
-   "price": 729.0,
+   "price": 728.0,
    "prev": 730.0,
-   "volume": 913379,
+   "volume": 926296,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905789,
    "date": "2026-12-10",
-   "chg": -0.137,
-   "chg_abs": -1.0
+   "chg": -0.274,
+   "chg_abs": -2.0
   },
   "ORHD": {
-   "price": 10.67,
+   "price": 10.65,
    "prev": 10.72,
-   "volume": 4327729,
+   "volume": 4477482,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905622,
    "date": "2026-12-10",
-   "chg": -0.4664,
-   "chg_abs": -0.05
+   "chg": -0.653,
+   "chg_abs": -0.07
   },
   "ORWE": {
-   "price": 23.5,
+   "price": 23.49,
    "prev": 23.35,
-   "volume": 1355581,
+   "volume": 1384760,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905781,
    "date": "2026-12-10",
-   "chg": 0.6424,
-   "chg_abs": 0.15
+   "chg": 0.5996,
+   "chg_abs": 0.14
   },
   "PHAR": {
-   "price": 99.4,
+   "price": 99.2,
    "prev": 99.01,
-   "volume": 161584,
+   "volume": 164782,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905742,
    "date": "2026-12-10",
-   "chg": 0.3939,
-   "chg_abs": 0.39
+   "chg": 0.1919,
+   "chg_abs": 0.19
   },
   "PHDC": {
-   "price": 11.22,
+   "price": 11.19,
    "prev": 11.3,
-   "volume": 3726731,
+   "volume": 3828233,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905799,
    "date": "2026-12-10",
-   "chg": -0.708,
-   "chg_abs": -0.08
+   "chg": -0.9735,
+   "chg_abs": -0.11
   },
   "PHGC": {
    "price": 0.081,
    "prev": 0.078,
-   "volume": 103439896,
+   "volume": 105687408,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905736,
@@ -1865,53 +1856,53 @@
    "chg_abs": 0.003
   },
   "PHTV": {
-   "price": 343.7,
+   "price": 343.35,
    "prev": 341.0,
    "volume": 1423,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 0.7918,
-   "chg_abs": 2.7
+   "chg": 0.6891,
+   "chg_abs": 2.35
   },
   "POUL": {
-   "price": 6.6,
+   "price": 6.61,
    "prev": 6.53,
-   "volume": 12193961,
+   "volume": 12408597,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905798,
    "date": "2026-12-10",
-   "chg": 1.072,
-   "chg_abs": 0.07
+   "chg": 1.2251,
+   "chg_abs": 0.08
   },
   "PRCL": {
-   "price": 18.55,
+   "price": 18.38,
    "prev": 18.38,
-   "volume": 314848,
+   "volume": 315848,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905506,
    "date": "2026-12-10",
-   "chg": 0.9249,
-   "chg_abs": 0.17
+   "chg": 0.0,
+   "chg_abs": 0.0
   },
   "PRDC": {
-   "price": 6.44,
+   "price": 6.43,
    "prev": 6.39,
-   "volume": 1085986,
+   "volume": 1101737,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905504,
    "date": "2026-12-10",
-   "chg": 0.7825,
-   "chg_abs": 0.05
+   "chg": 0.626,
+   "chg_abs": 0.04
   },
   "PRMH": {
    "price": 2.0,
    "prev": 2.02,
-   "volume": 3586954,
+   "volume": 3777910,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905508,
@@ -1922,7 +1913,7 @@
   "QNBE": {
    "price": 55.6,
    "prev": 55.93,
-   "volume": 73069,
+   "volume": 74699,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905573,
@@ -1931,53 +1922,53 @@
    "chg_abs": -0.33
   },
   "RACC": {
-   "price": 8.1,
+   "price": 8.12,
    "prev": 8.06,
-   "volume": 187588,
+   "volume": 192088,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905656,
    "date": "2026-12-10",
-   "chg": 0.4963,
-   "chg_abs": 0.04
+   "chg": 0.7444,
+   "chg_abs": 0.06
   },
   "RAKT": {
-   "price": 22.25,
+   "price": 22.35,
    "prev": 22.35,
    "volume": 2835,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.4474,
-   "chg_abs": -0.1
+   "chg": 0.0,
+   "chg_abs": 0.0
   },
   "RAYA": {
-   "price": 6.49,
+   "price": 6.45,
    "prev": 6.35,
-   "volume": 5402981,
+   "volume": 5417654,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905779,
    "date": "2026-12-10",
-   "chg": 2.2047,
-   "chg_abs": 0.14
+   "chg": 1.5748,
+   "chg_abs": 0.1
   },
   "RKAZ": {
-   "price": 3.84,
+   "price": 3.77,
    "prev": 3.85,
    "volume": 151458,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.2597,
-   "chg_abs": -0.01
+   "chg": -2.0779,
+   "chg_abs": -0.08
   },
   "RMDA": {
    "price": 5.08,
    "prev": 5.1,
-   "volume": 1068354,
+   "volume": 1069792,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905505,
@@ -1986,20 +1977,20 @@
    "chg_abs": -0.02
   },
   "ROTO": {
-   "price": 31.24,
+   "price": 31.63,
    "prev": 31.38,
    "volume": 120467,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.4461,
-   "chg_abs": -0.14
+   "chg": 0.7967,
+   "chg_abs": 0.25
   },
   "RREI": {
    "price": 2.7,
    "prev": 2.68,
-   "volume": 1361539,
+   "volume": 1363539,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905507,
@@ -2010,7 +2001,7 @@
   "RUBX": {
    "price": 12.36,
    "prev": 12.15,
-   "volume": 1657010,
+   "volume": 1732789,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905799,
@@ -2019,86 +2010,86 @@
    "chg_abs": 0.21
   },
   "SAUD": {
-   "price": 23.71,
+   "price": 23.7,
    "prev": 23.5,
-   "volume": 2406487,
+   "volume": 2445310,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905766,
    "date": "2026-12-10",
-   "chg": 0.8936,
-   "chg_abs": 0.21
+   "chg": 0.8511,
+   "chg_abs": 0.2
   },
   "SCEM": {
-   "price": 92.55,
+   "price": 93.0,
    "prev": 93.9,
-   "volume": 177890,
+   "volume": 192460,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905762,
    "date": "2026-12-10",
-   "chg": -1.4377,
-   "chg_abs": -1.35
+   "chg": -0.9585,
+   "chg_abs": -0.9
   },
   "SCFM": {
-   "price": 193.51,
+   "price": 193.89,
    "prev": 190.0,
    "volume": 10576,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 1.8474,
-   "chg_abs": 3.51
+   "chg": 2.0474,
+   "chg_abs": 3.89
   },
   "SCTS": {
-   "price": 506.0,
+   "price": 506.34,
    "prev": 503.01,
    "volume": 8699,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 0.5944,
-   "chg_abs": 2.99
+   "chg": 0.662,
+   "chg_abs": 3.33
   },
   "SDTI": {
-   "price": 88.01,
+   "price": 87.97,
    "prev": 88.37,
-   "volume": 169185,
+   "volume": 172303,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905690,
    "date": "2026-12-10",
-   "chg": -0.4074,
-   "chg_abs": -0.36
+   "chg": -0.4526,
+   "chg_abs": -0.4
   },
   "SEIG": {
-   "price": 219.49,
+   "price": 217.88,
    "prev": 217.56,
-   "volume": 5186,
+   "volume": 5233,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905526,
    "date": "2026-12-10",
-   "chg": 0.8871,
-   "chg_abs": 1.93
+   "chg": 0.1471,
+   "chg_abs": 0.32
   },
   "SIPC": {
-   "price": 4.44,
+   "price": 4.47,
    "prev": 4.5,
-   "volume": 2097108,
+   "volume": 2195724,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905764,
    "date": "2026-12-10",
-   "chg": -1.3333,
-   "chg_abs": -0.06
+   "chg": -0.6667,
+   "chg_abs": -0.03
   },
   "SKPC": {
    "price": 14.5,
    "prev": 14.6,
-   "volume": 3520891,
+   "volume": 3707595,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905706,
@@ -2107,97 +2098,97 @@
    "chg_abs": -0.1
   },
   "SMFR": {
-   "price": 222.0,
+   "price": 222.06,
    "prev": 225.02,
-   "volume": 25998,
+   "volume": 26653,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905700,
    "date": "2026-12-10",
-   "chg": -1.3421,
-   "chg_abs": -3.02
+   "chg": -1.3154,
+   "chg_abs": -2.96
   },
   "SNFC": {
-   "price": 12.06,
+   "price": 12.05,
    "prev": 11.85,
    "volume": 1426255,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 1.7722,
-   "chg_abs": 0.21
+   "chg": 1.6878,
+   "chg_abs": 0.2
   },
   "SPIN": {
-   "price": 15.09,
+   "price": 15.1,
    "prev": 15.33,
    "volume": 98490,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -1.5656,
-   "chg_abs": -0.24
+   "chg": -1.5003,
+   "chg_abs": -0.23
   },
   "SPMD": {
-   "price": 0.327,
+   "price": 0.326,
    "prev": 0.312,
    "volume": 44613758,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905787,
    "date": "2026-12-10",
-   "chg": 4.8077,
-   "chg_abs": 0.015
+   "chg": 4.4872,
+   "chg_abs": 0.014
   },
   "SUGR": {
-   "price": 55.32,
+   "price": 55.33,
    "prev": 54.9,
-   "volume": 406126,
+   "volume": 416151,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905753,
    "date": "2026-12-10",
-   "chg": 0.765,
-   "chg_abs": 0.42
+   "chg": 0.7832,
+   "chg_abs": 0.43
   },
   "SVCE": {
-   "price": 8.66,
+   "price": 8.63,
    "prev": 8.66,
-   "volume": 2179789,
+   "volume": 2319581,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905697,
    "date": "2026-12-10",
-   "chg": 0.0,
-   "chg_abs": 0.0
+   "chg": -0.3464,
+   "chg_abs": -0.03
   },
   "SWDY": {
-   "price": 114.5,
+   "price": 114.0,
    "prev": 114.59,
-   "volume": 112945,
+   "volume": 117314,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905765,
    "date": "2026-12-10",
-   "chg": -0.0785,
-   "chg_abs": -0.09
+   "chg": -0.5149,
+   "chg_abs": -0.59
   },
   "TALM": {
-   "price": 20.0,
+   "price": 20.01,
    "prev": 19.9,
-   "volume": 192091,
+   "volume": 194018,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905775,
    "date": "2026-12-10",
-   "chg": 0.5025,
-   "chg_abs": 0.1
+   "chg": 0.5528,
+   "chg_abs": 0.11
   },
   "TANM": {
    "price": 5.9,
    "prev": 5.86,
-   "volume": 2505694,
+   "volume": 2545848,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905702,
@@ -2206,37 +2197,37 @@
    "chg_abs": 0.04
   },
   "TAQA": {
-   "price": 13.26,
+   "price": 13.24,
    "prev": 13.12,
-   "volume": 2692156,
+   "volume": 2748107,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905563,
    "date": "2026-12-10",
-   "chg": 1.0671,
-   "chg_abs": 0.14
+   "chg": 0.9146,
+   "chg_abs": 0.12
   },
   "TMGH": {
-   "price": 87.8,
+   "price": 87.65,
    "prev": 88.3,
-   "volume": 1251719,
+   "volume": 1264755,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905778,
    "date": "2026-12-10",
-   "chg": -0.5663,
-   "chg_abs": -0.5
+   "chg": -0.7361,
+   "chg_abs": -0.65
   },
   "TWSA": {
-   "price": 6.09,
+   "price": 6.05,
    "prev": 6.08,
    "volume": 278143,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905700,
    "date": "2026-12-10",
-   "chg": 0.1645,
-   "chg_abs": 0.01
+   "chg": -0.4934,
+   "chg_abs": -0.03
   },
   "TYCN": {
    "price": 11.82,
@@ -2250,42 +2241,42 @@
    "chg_abs": 0.37
   },
   "UBEE": {
-   "price": 15.39,
+   "price": 15.26,
    "prev": 14.93,
    "volume": 119155,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 3.081,
-   "chg_abs": 0.46
+   "chg": 2.2103,
+   "chg_abs": 0.33
   },
   "UEFM": {
-   "price": 460.0,
+   "price": 462.09,
    "prev": 460.05,
    "volume": 795,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.0109,
-   "chg_abs": -0.05
+   "chg": 0.4434,
+   "chg_abs": 2.04
   },
   "UEGC": {
-   "price": 1.4,
+   "price": 1.39,
    "prev": 1.38,
-   "volume": 5968894,
+   "volume": 6389293,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905652,
    "date": "2026-12-10",
-   "chg": 1.4493,
-   "chg_abs": 0.02
+   "chg": 0.7246,
+   "chg_abs": 0.01
   },
   "UNIP": {
    "price": 0.311,
    "prev": 0.319,
-   "volume": 4357084,
+   "volume": 4426389,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905778,
@@ -2294,108 +2285,108 @@
    "chg_abs": -0.008
   },
   "UNIT": {
-   "price": 16.68,
+   "price": 16.41,
    "prev": 16.41,
    "volume": 1048,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 1.6453,
-   "chg_abs": 0.27
+   "chg": 0.0,
+   "chg_abs": 0.0
   },
   "UPMS": {
-   "price": 8.95,
+   "price": 9.05,
    "prev": 8.97,
    "volume": 1374,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -0.223,
-   "chg_abs": -0.02
+   "chg": 0.8919,
+   "chg_abs": 0.08
   },
   "UTOP": {
-   "price": 79.23,
+   "price": 79.39,
    "prev": 79.19,
    "volume": 2123,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": 0.0505,
-   "chg_abs": 0.04
+   "chg": 0.2526,
+   "chg_abs": 0.2
   },
   "VALU": {
-   "price": 8.66,
+   "price": 8.61,
    "prev": 8.77,
-   "volume": 432136,
+   "volume": 445387,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905666,
    "date": "2026-12-10",
-   "chg": -1.2543,
-   "chg_abs": -0.11
+   "chg": -1.8244,
+   "chg_abs": -0.16
   },
   "VERT": {
-   "price": 3.06,
+   "price": 3.02,
    "prev": 3.14,
    "volume": 315082,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905509,
    "date": "2026-12-10",
-   "chg": -2.5478,
-   "chg_abs": -0.08
+   "chg": -3.8217,
+   "chg_abs": -0.12
   },
   "VLMRA": {
-   "price": 24.35,
+   "price": 24.48,
    "prev": 24.03,
-   "volume": 836780,
+   "volume": 877811,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905508,
    "date": "2026-12-10",
-   "chg": 1.3317,
-   "chg_abs": 0.32
+   "chg": 1.8727,
+   "chg_abs": 0.45
   },
   "WCDF": {
-   "price": 496.0,
+   "price": 494.87,
    "prev": 497.97,
-   "volume": 138,
+   "volume": 144,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905504,
    "date": "2026-12-10",
-   "chg": -0.3956,
-   "chg_abs": -1.97
+   "chg": -0.6225,
+   "chg_abs": -3.1
   },
   "WKOL": {
-   "price": 165.5,
+   "price": 165.91,
    "prev": 162.13,
-   "volume": 45948,
+   "volume": 46297,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905666,
    "date": "2026-12-10",
-   "chg": 2.0786,
-   "chg_abs": 3.37
+   "chg": 2.3315,
+   "chg_abs": 3.78
   },
   "ZEOT": {
-   "price": 13.1,
+   "price": 13.13,
    "prev": 12.52,
-   "volume": 1201702,
+   "volume": 1239244,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905800,
    "date": "2026-12-10",
-   "chg": 4.6326,
-   "chg_abs": 0.58
+   "chg": 4.8722,
+   "chg_abs": 0.61
   },
   "ZMID": {
    "price": 6.48,
    "prev": 6.61,
-   "volume": 3875456,
+   "volume": 4307307,
    "has_ref": true,
    "src": "tv",
    "ut": 1796905799,
