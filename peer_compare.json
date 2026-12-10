@@ -1,6 +1,6 @@
 {
  "price_session": "2026-12-10",
- "generated_utc": "2026-12-10T15:14:33Z",
+ "generated_utc": "2026-12-10T16:36:28Z",
  "source": "TradingView scanner egypt/scan (single source, not cross-checked, reuse terms unverified)",
  "expected_session": "2026-12-10",
  "up_to_date": true,
@@ -14,8 +14,8 @@
    "pb": 1.91,
    "pe": 6.68,
    "pe_src": "feed:earnings_per_share_basic_ttm",
-   "n_pb": 25,
-   "median_pb": 2.54,
+   "n_pb": 26,
+   "median_pb": 2.49,
    "vs_pb": "cheaper",
    "range_pb": [
     0.42497538434833615,
@@ -50,7 +50,6 @@
    "price": 6.28,
    "pb": 1.0,
    "pe": 4.37,
-   "pb_src": "reviewed-study:book value per share (9M 2026 statements, as of 30 Sep 2026)",
    "n_pb": 25,
    "median_pb": 2.54,
    "vs_pb": "cheaper",
@@ -87,8 +86,8 @@
    "price": 4,
    "pb": null,
    "pe": null,
-   "n_pb": 25,
-   "median_pb": 2.54,
+   "n_pb": 26,
+   "median_pb": 2.49,
    "vs_pb": null,
    "range_pb": [
     0.42497538434833615,
@@ -193,7 +192,7 @@
    "feed_industry": "Pulp & Paper",
    "price_session": "2026-12-10",
    "price": 0.311,
-   "pb": 1.48,
+   "pb": 1.44,
    "pe": null,
    "n_pb": 3,
    "median_pb": 3.72,
@@ -295,8 +294,8 @@
    "price": 87.65,
    "pb": 1.8,
    "pe": 11.56,
-   "n_pb": 24,
-   "median_pb": 2.63,
+   "n_pb": 25,
+   "median_pb": 2.54,
    "vs_pb": "cheaper",
    "range_pb": [
     0.42497538434833615,
@@ -461,7 +460,7 @@
    "pb": 2.69,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 2.68,
+   "median_pb": 2.59,
    "vs_pb": "dearer",
    "range_pb": [
     0.5316805169170334,
@@ -470,7 +469,7 @@
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
    "comparable_pb": true,
-   "range_pb_show": false,
+   "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 1,
    "median_pe": null,
@@ -532,8 +531,8 @@
    "price": 11.19,
    "pb": 1.58,
    "pe": 7.83,
-   "n_pb": 24,
-   "median_pb": 2.63,
+   "n_pb": 25,
+   "median_pb": 2.54,
    "vs_pb": "cheaper",
    "range_pb": [
     0.42497538434833615,
@@ -951,7 +950,7 @@
    "pe": null,
    "pb_src": "reviewed-study:book value per share (9M 2026 statements, as of 30 Sep 2026)",
    "n_pb": 6,
-   "median_pb": 2.69,
+   "median_pb": 2.64,
    "vs_pb": "cheaper",
    "range_pb": [
     0.5316805169170334,
@@ -960,7 +959,7 @@
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
    "comparable_pb": true,
-   "range_pb_show": false,
+   "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 1,
    "median_pe": null,
@@ -1022,8 +1021,8 @@
    "price": 1.42,
    "pb": 0.42,
    "pe": null,
-   "n_pb": 24,
-   "median_pb": 2.63,
+   "n_pb": 25,
+   "median_pb": 2.54,
    "vs_pb": "cheaper",
    "range_pb": [
     0.8825120889125562,
@@ -1298,8 +1297,8 @@
    "price": 3.79,
    "pb": 1.77,
    "pe": null,
-   "n_pb": 24,
-   "median_pb": 2.63,
+   "n_pb": 25,
+   "median_pb": 2.54,
    "vs_pb": "cheaper",
    "range_pb": [
     0.42497538434833615,
@@ -1644,8 +1643,8 @@
    "price": 25,
    "pb": 1.93,
    "pe": 8.03,
-   "n_pb": 24,
-   "median_pb": 2.63,
+   "n_pb": 25,
+   "median_pb": 2.54,
    "vs_pb": "cheaper",
    "range_pb": [
     0.42497538434833615,
@@ -1748,7 +1747,7 @@
    "price_session": "2026-12-10",
    "price": 5.31,
    "pb": null,
-   "pe": 8.06,
+   "pe": 7.94,
    "n_pb": 5,
    "median_pb": 1.92,
    "vs_pb": null,
@@ -1890,8 +1889,8 @@
    "price": 83.96,
    "pb": 2.71,
    "pe": null,
-   "n_pb": 24,
-   "median_pb": 2.49,
+   "n_pb": 25,
+   "median_pb": 2.43,
    "vs_pb": "dearer",
    "range_pb": [
     0.42497538434833615,
@@ -1962,8 +1961,8 @@
    "price": 2.05,
    "pb": 1.97,
    "pe": null,
-   "n_pb": 24,
-   "median_pb": 2.63,
+   "n_pb": 25,
+   "median_pb": 2.54,
    "vs_pb": "cheaper",
    "range_pb": [
     0.42497538434833615,
@@ -1998,8 +1997,8 @@
    "price": 10.54,
    "pb": 1.69,
    "pe": null,
-   "n_pb": 24,
-   "median_pb": 2.63,
+   "n_pb": 25,
+   "median_pb": 2.54,
    "vs_pb": "cheaper",
    "range_pb": [
     0.42497538434833615,
@@ -2034,8 +2033,8 @@
    "price": 12.33,
    "pb": 0.88,
    "pe": null,
-   "n_pb": 24,
-   "median_pb": 2.63,
+   "n_pb": 25,
+   "median_pb": 2.54,
    "vs_pb": "cheaper",
    "range_pb": [
     0.42497538434833615,
@@ -2106,8 +2105,8 @@
    "price": 1.63,
    "pb": 14.1,
    "pe": null,
-   "n_pb": 24,
-   "median_pb": 2.49,
+   "n_pb": 25,
+   "median_pb": 2.43,
    "vs_pb": "dearer",
    "range_pb": [
     0.42497538434833615,
@@ -2313,8 +2312,8 @@
    "price": 21.83,
    "pb": 2.43,
    "pe": 11.23,
-   "n_pb": 24,
-   "median_pb": 2.63,
+   "n_pb": 25,
+   "median_pb": 2.54,
    "vs_pb": "cheaper",
    "range_pb": [
     0.42497538434833615,
@@ -2349,8 +2348,8 @@
    "price": 6.43,
    "pb": 0.91,
    "pe": 10.07,
-   "n_pb": 24,
-   "median_pb": 2.63,
+   "n_pb": 25,
+   "median_pb": 2.54,
    "vs_pb": "cheaper",
    "range_pb": [
     0.42497538434833615,
@@ -2457,9 +2456,9 @@
    "price": 6.48,
    "pb": 2.54,
    "pe": 12.02,
-   "n_pb": 24,
-   "median_pb": 2.57,
-   "vs_pb": "cheaper",
+   "n_pb": 25,
+   "median_pb": 2.43,
+   "vs_pb": "dearer",
    "range_pb": [
     0.42497538434833615,
     20.832799706291677
@@ -2603,8 +2602,8 @@
    "price": 5.21,
    "pb": 1.56,
    "pe": null,
-   "n_pb": 24,
-   "median_pb": 2.63,
+   "n_pb": 25,
+   "median_pb": 2.54,
    "vs_pb": "cheaper",
    "range_pb": [
     0.42497538434833615,
@@ -3172,7 +3171,7 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    8.058886022158141,
+    7.941968291953335,
     25.182325678159057
    ],
    "comparable_pe": false,
@@ -3244,7 +3243,7 @@
    "median_pe": 12.74,
    "vs_pe": null,
    "range_pe": [
-    8.058886022158141,
+    7.941968291953335,
     25.182325678159057
    ],
    "comparable_pe": false,
@@ -3421,7 +3420,7 @@
    "median_pe": 12.74,
    "vs_pe": null,
    "range_pe": [
-    8.058886022158141,
+    7.941968291953335,
     25.182325678159057
    ],
    "comparable_pe": false,
@@ -3493,7 +3492,7 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    8.058886022158141,
+    7.941968291953335,
     12.739726027397262
    ],
    "comparable_pe": false,
@@ -3945,8 +3944,8 @@
    "price": 222.64,
    "pb": null,
    "pe": null,
-   "n_pb": 25,
-   "median_pb": 2.54,
+   "n_pb": 26,
+   "median_pb": 2.49,
    "vs_pb": null,
    "range_pb": [
     0.42497538434833615,
@@ -3981,8 +3980,8 @@
    "price": 6.94,
    "pb": null,
    "pe": null,
-   "n_pb": 25,
-   "median_pb": 2.54,
+   "n_pb": 26,
+   "median_pb": 2.49,
    "vs_pb": null,
    "range_pb": [
     0.42497538434833615,
@@ -4089,8 +4088,8 @@
    "price": 10.59,
    "pb": null,
    "pe": null,
-   "n_pb": 25,
-   "median_pb": 2.54,
+   "n_pb": 26,
+   "median_pb": 2.49,
    "vs_pb": null,
    "range_pb": [
     0.42497538434833615,
@@ -4545,8 +4544,8 @@
    "price": 4.14,
    "pb": null,
    "pe": null,
-   "n_pb": 25,
-   "median_pb": 2.54,
+   "n_pb": 26,
+   "median_pb": 2.49,
    "vs_pb": null,
    "range_pb": [
     0.42497538434833615,
@@ -5244,8 +5243,8 @@
    "price": 0.263,
    "pb": 2.1,
    "pe": 28.59,
-   "n_pb": 24,
-   "median_pb": 2.63,
+   "n_pb": 25,
+   "median_pb": 2.54,
    "vs_pb": "cheaper",
    "range_pb": [
     0.42497538434833615,
@@ -5802,8 +5801,8 @@
    "group": "Chemicals: Agricultural",
    "feed_industry": "Chemicals: Agricultural",
    "price_session": "2026-12-10",
-   "price": 2.46,
-   "pb": 2.68,
+   "price": 2.38,
+   "pb": 2.59,
    "pe": null,
    "n_pb": 5,
    "median_pb": 2.69,
@@ -5914,7 +5913,7 @@
    "pb": 4.02,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 2.68,
+   "median_pb": 2.59,
    "vs_pb": "dearer",
    "range_pb": [
     0.5316805169170334,
@@ -5923,7 +5922,7 @@
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
    "comparable_pb": true,
-   "range_pb_show": false,
+   "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 1,
    "median_pe": null,
@@ -5949,8 +5948,8 @@
    "price": 31.24,
    "pb": 3.57,
    "pe": 17.87,
-   "n_pb": 24,
-   "median_pb": 2.49,
+   "n_pb": 25,
+   "median_pb": 2.43,
    "vs_pb": "dearer",
    "range_pb": [
     0.42497538434833615,
@@ -6157,7 +6156,7 @@
    "feed_industry": "Containers/Packaging",
    "price_session": "2026-12-10",
    "price": 1.28,
-   "pb": 3.69,
+   "pb": 3.66,
    "pe": null,
    "n_pb": 3,
    "median_pb": 1.48,
@@ -6191,7 +6190,7 @@
    "feed_industry": "Containers/Packaging",
    "price_session": "2026-12-10",
    "price": 53.95,
-   "pb": 3.99,
+   "pb": 4.0,
    "pe": null,
    "n_pb": 3,
    "median_pb": 1.48,
@@ -6255,5 +6254,5 @@
    "card_price_note": "card price 12.15 on 2026-12-09; this row is the live scan session 2026-12-10"
   }
  },
- "checked_utc": "2026-12-10T15:28:07Z"
+ "checked_utc": "2026-12-10T16:36:28Z"
 }
