@@ -27,6 +27,16 @@ export function lastExpectedSession(now: Date = new Date()): string {
   return d;
 }
 
+// The session a live price feed should be carrying right now: today while today is a trading day, otherwise
+// the last trading day. Not the same question as lastExpectedSession, which waits until 17:30 because a close
+// is not written before then; a live price file is expected to carry today's session from the open.
+export function expectedPriceSession(now: Date = new Date()): string {
+  const { date } = cairo(now);
+  let d = date;
+  for (let i = 0; i < 21 && !trading(d); i++) d = shift(d, -1);
+  return d;
+}
+
 const dm = (d: string) => d.slice(8, 10) + '/' + d.slice(5, 7);
 
 // One sentence, the same everywhere it appears. Null when the close is the expected session.
