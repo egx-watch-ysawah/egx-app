@@ -124,6 +124,9 @@
   {
    "item": "scripts/ttm_legs_pass.py",
    "symbols": "the whole script",
+   "approved": "2026-12-10",
+   "approved_by": "owner",
+   "approved_note": "added by bedfa458 before the approval was in hand; taken after the fact on 2026-12-10, and this entry carries that approval dated the day it was taken",
    "reason": "a one-off pass run by hand whose output is the data in the commit that added it (2026-12-10): it recomputes the TTM legs and bases for fourteen cards once, and no workflow and no other script should call it",
    "removed_by": "delete it once the fourteen cards it produced are confirmed on the live site; until then it is the record of how those numbers were derived, and nothing needs it at run time"
   }
