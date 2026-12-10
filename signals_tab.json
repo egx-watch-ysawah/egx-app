@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T16:13:17+02:00",
+ "generated_at": "2026-12-10T16:16:39+02:00",
  "as_of_close": "2026-12-09",
  "counters": {
   "discovered": 27976,
@@ -11,18 +11,162 @@
  },
  "signals": [
   {
-   "code": "ADCI",
-   "name_ar": "ADCI",
+   "code": "AALR",
+   "name_ar": "AALR",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 386% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "price": 222.64,
+   "level": null,
+   "close_time": "2026-12-10T14:30:00+02:00",
+   "status": "tv_close",
+   "status_ar": "إقفال TradingView",
+   "vol_ratio": 3.86,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final",
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
+  },
+  {
+   "code": "AMII",
+   "name_ar": "AMII",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 347% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "price": 9.34,
+   "level": null,
+   "close_time": "2026-12-10T14:30:00+02:00",
+   "status": "tv_close",
+   "status_ar": "إقفال TradingView",
+   "vol_ratio": 3.47,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final",
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
+  },
+  {
+   "code": "EALR",
+   "name_ar": "EALR",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 644% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "price": 292.8,
+   "level": null,
+   "close_time": "2026-12-10T14:30:00+02:00",
+   "status": "tv_close",
+   "status_ar": "إقفال TradingView",
+   "vol_ratio": 6.44,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final",
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
+  },
+  {
+   "code": "EPCO",
+   "name_ar": "EPCO",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 533% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "price": 8.73,
+   "level": null,
+   "close_time": "2026-12-10T14:30:00+02:00",
+   "status": "tv_close",
+   "status_ar": "إقفال TradingView",
+   "vol_ratio": 5.33,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final",
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
+  },
+  {
+   "code": "MTIE",
+   "name_ar": "إم تي أي",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 466% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "price": 6.84,
+   "level": null,
+   "close_time": "2026-12-10T14:30:00+02:00",
+   "status": "tv_close",
+   "status_ar": "إقفال TradingView",
+   "vol_ratio": 4.66,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final",
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
+  },
+  {
+   "code": "TAQA",
+   "name_ar": "TAQA Arabia",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 452% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "price": 13.24,
+   "level": null,
+   "close_time": "2026-12-10T14:30:00+02:00",
+   "status": "tv_close",
+   "status_ar": "إقفال TradingView",
+   "vol_ratio": 4.52,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final",
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
+  },
+  {
+   "code": "VERT",
+   "name_ar": "VERT",
    "signal": "rsi30",
    "signal_ar": "تشبع بيع (RSI تحت 30)",
    "direction": "down",
-   "price": 223.31,
+   "price": 3.06,
    "level": null,
-   "close_time": "2026-12-09T14:30:00+02:00",
-   "status": "confirmed",
-   "status_ar": "مؤكدة بإقفال 9 ديسمبر 2026",
-   "vol_ratio": 0.5,
-   "source": "TradingView",
+   "close_time": "2026-12-10T14:30:00+02:00",
+   "status": "tv_close",
+   "status_ar": "إقفال TradingView",
+   "vol_ratio": 0.61,
+   "source": "TradingView scan (delayed 15 min)",
    "confirmed_by_starta": false,
    "vol_basis": null,
    "backtest": {
@@ -31,125 +175,6 @@
     "down_share_pct": 54.8,
     "base5_pct": 45.7,
     "of": "rsi30_stats"
-   }
-  },
-  {
-   "code": "EBSC",
-   "name_ar": "EBSC",
-   "signal": "volspike",
-   "signal_ar": "حجم التداول 807% من متوسط 20 جلسة في يوم صاعد",
-   "direction": "up",
-   "price": 1.73,
-   "level": null,
-   "close_time": "2026-12-09T14:30:00+02:00",
-   "status": "confirmed",
-   "status_ar": "مؤكدة بإقفال 9 ديسمبر 2026",
-   "vol_ratio": 8.07,
-   "source": "TradingView",
-   "confirmed_by_starta": false,
-   "vol_basis": "tv_final",
-   "backtest": {
-    "n": 1523,
-    "move5_pct": 53.8,
-    "base5_pct": 45.7,
-    "worked20_pct": 55.0,
-    "worked_base20_pct": 46.3,
-    "of": "locked_rule"
-   }
-  },
-  {
-   "code": "ETRS",
-   "name_ar": "إيجيترانس",
-   "signal": "breakout60",
-   "signal_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "direction": "up",
-   "price": 11.31,
-   "level": 11.23,
-   "close_time": "2026-12-09T14:30:00+02:00",
-   "status": "confirmed",
-   "status_ar": "مؤكدة بإقفال 9 ديسمبر 2026",
-   "vol_ratio": 3.83,
-   "source": "TradingView",
-   "confirmed_by_starta": false,
-   "vol_basis": "tv_final",
-   "backtest": {
-    "n": 1523,
-    "move5_pct": 53.8,
-    "base5_pct": 45.7,
-    "worked20_pct": 55.0,
-    "worked_base20_pct": 46.3,
-    "of": "locked_rule"
-   }
-  },
-  {
-   "code": "ETRS",
-   "name_ar": "إيجيترانس",
-   "signal": "volspike",
-   "signal_ar": "حجم التداول 383% من متوسط 20 جلسة في يوم صاعد",
-   "direction": "up",
-   "price": 11.31,
-   "level": null,
-   "close_time": "2026-12-09T14:30:00+02:00",
-   "status": "confirmed",
-   "status_ar": "مؤكدة بإقفال 9 ديسمبر 2026",
-   "vol_ratio": 3.83,
-   "source": "TradingView",
-   "confirmed_by_starta": false,
-   "vol_basis": "tv_final",
-   "backtest": {
-    "n": 1523,
-    "move5_pct": 53.8,
-    "base5_pct": 45.7,
-    "worked20_pct": 55.0,
-    "worked_base20_pct": 46.3,
-    "of": "locked_rule"
-   }
-  },
-  {
-   "code": "GBCO",
-   "name_ar": "جي بي اوتو",
-   "signal": "rsi30",
-   "signal_ar": "تشبع بيع (RSI تحت 30)",
-   "direction": "down",
-   "price": 20.4,
-   "level": null,
-   "close_time": "2026-12-09T14:30:00+02:00",
-   "status": "confirmed",
-   "status_ar": "مؤكدة بإقفال 9 ديسمبر 2026",
-   "vol_ratio": 1.55,
-   "source": "TradingView",
-   "confirmed_by_starta": false,
-   "vol_basis": null,
-   "backtest": {
-    "n": 4841,
-    "move5_pct": 56.8,
-    "down_share_pct": 54.8,
-    "base5_pct": 45.7,
-    "of": "rsi30_stats"
-   }
-  },
-  {
-   "code": "RAKT",
-   "name_ar": "RAKT",
-   "signal": "volspike",
-   "signal_ar": "حجم التداول 350% من متوسط 20 جلسة في يوم صاعد",
-   "direction": "up",
-   "price": 22.35,
-   "level": null,
-   "close_time": "2026-12-09T14:30:00+02:00",
-   "status": "confirmed",
-   "status_ar": "مؤكدة بإقفال 9 ديسمبر 2026",
-   "vol_ratio": 3.5,
-   "source": "TradingView",
-   "confirmed_by_starta": false,
-   "vol_basis": "tv_final",
-   "backtest": {
-    "n": 1523,
-    "move5_pct": 53.8,
-    "base5_pct": 45.7,
-    "worked20_pct": 55.0,
-    "worked_base20_pct": 46.3,
-    "of": "locked_rule"
    }
   }
  ],
@@ -171,16 +196,30 @@
   "basis_ar": "نفس الاختبار والأساس: 96 سهم، إقفال بس، كل الأيام لنفس الأسهم، على نفس شروط المولّد: بنتخطى يوم الإشارة لو الشمعة مش صالحة أو الحجم صفر أو الحركة فوق 12% عن إقفال اليوم اللي قبله. تشبع بيع: RSI نزل تحت 30 بعد ما كان 30 أو فوق."
  },
  "build": {
-  "built_at_cairo": "2026-12-10T16:13:17+02:00",
+  "built_at_cairo": "2026-12-10T16:16:39+02:00",
   "as_of_close": "2026-12-09",
-  "signals_date": "2026-12-09",
-  "basis": "official",
-  "official_missing": [],
+  "signals_date": "2026-12-10",
+  "basis": "tv_close",
+  "official_missing": [
+   "2026-12-10"
+  ],
   "flow": {
-   "status": "fresh",
+   "status": "paused",
    "last_data_date": "2026-12-09",
    "source": "Starta history + stored TradingView closes (volume final), institutional flow rules",
-   "label_ar": null
+   "label_ar": "إشارات السيولة موقوفة: آخر بيانات 9 ديسمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
+  },
+  "tv_close": {
+   "date": "2026-12-10",
+   "chain": [
+    "2026-12-10"
+   ],
+   "gap": null,
+   "source": "TradingView scan (delayed 15 min)",
+   "cutoff_cairo": "15:20",
+   "rows": 214,
+   "volume_rules": true,
+   "held_for_starta": []
   }
  }
 }
