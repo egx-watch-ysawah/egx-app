@@ -89,6 +89,14 @@ _g8 = [x for x in _steps if x.startswith('8. Price freshness gate')]
 _g8head = _g8[0].split('\n        run:')[0] if _g8 else ''
 t('L7 the price freshness gate runs whatever the card checks did (a card-check failure cannot skip it)', len(_g8) == 1 and 'steps.commit_data.outcome' in _g8head and 'commit_cards' not in _g8head and '!cancelled()' in _g8head, _g8head or 'step 8 not found')
 t('L8 the freshness gate still follows the card commit, and the card commit still waits for the card checks', _cb.index('7b. Commit and push the card text') < _cb.index('8. Price freshness gate') < _cb.index('Open the blocked issue') and _g8head.index('commit_data') > 0 and 'id: commit_cards' in _cb)
+# L9: one rounding rule, in the sync and in the check that reports what the sync left behind. When the check's
+# tolerance was the wider of the two it could not report the very shapes the sync kept: on 10 Dec 2026 UTOP's page
+# printed 79.19 against a card price of 79.23 and the check passed it, and FAIT's 15 survived as a rounding accident.
+import pages_price_sync as _PPS, pages_price_check as _PPC
+_probes = [(14.49, '15'), (320.3, '321'), (48.2, '48.20'), (60.42, '61'), (79.19, '79.23'), (11.29, '11.37'), (99.2, '99.01')]
+_rule = [(a, b) for a, b in _probes if _PPS.same(a, b) != _PPC.same(a, b)]
+t('L9 the page sync and the page check use one rounding rule (the check reports what the sync refuses to keep)',
+  not _rule and not _PPS.same(79.19, '79.23') and not _PPS.same(320.3, '321') and _PPS.same(48.2, '48.20'), _rule)
 # provenance, final volume, settle
 import signals_gen as SG
 e2 = tempfile.mkdtemp(); os.makedirs(e2 + '/store'); os.chdir(e2)
