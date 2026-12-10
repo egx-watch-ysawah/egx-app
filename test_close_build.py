@@ -80,6 +80,15 @@ src = open('scripts/close_build_check.py').read()
 t('L4 close check fails when the spark tab is not on the session (source check)', "signals_tab as_of_close" in src and "processed_through" in src and "held-back or partial" in src)
 t('L5 close-build runs the index pass with INDEX_CLOSE_PASS and commits egx30_level.json', 'INDEX_CLOSE_PASS=1 python3 scripts/egx30_level.py' in open('.github/workflows/close-build.yml').read() and 'egx30_level.json' in open('.github/workflows/close-build.yml').read().split('Commit and push')[1])
 t('L6 signals-gen also runs after flow-signal and close-build', all(x in open('.github/workflows/signals-gen.yml').read().split('workflow_run:')[1].split('schedule:')[0] for x in ('prelim-bar', 'flow-signal', 'close-build')))
+# L7/L8: the price freshness gate must run after the card commit and independent of the card checks. It exists to report
+# the very failure that skips a card commit, and on 10 Dec 2026 it was skipped by it: step 7 refused two card texts and the
+# site went live with cards a session behind and nothing shouted. Its condition names the data commit, never the card steps.
+_cb = open('.github/workflows/close-build.yml', encoding='utf8').read()
+_steps = _cb.split('\n      - name: ')
+_g8 = [x for x in _steps if x.startswith('8. Price freshness gate')]
+_g8head = _g8[0].split('\n        run:')[0] if _g8 else ''
+t('L7 the price freshness gate runs whatever the card checks did (a card-check failure cannot skip it)', len(_g8) == 1 and 'steps.commit_data.outcome' in _g8head and 'commit_cards' not in _g8head and '!cancelled()' in _g8head, _g8head or 'step 8 not found')
+t('L8 the freshness gate still follows the card commit, and the card commit still waits for the card checks', _cb.index('7b. Commit and push the card text') < _cb.index('8. Price freshness gate') < _cb.index('Open the blocked issue') and _g8head.index('commit_data') > 0 and 'id: commit_cards' in _cb)
 # provenance, final volume, settle
 import signals_gen as SG
 e2 = tempfile.mkdtemp(); os.makedirs(e2 + '/store'); os.chdir(e2)
