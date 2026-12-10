@@ -18,7 +18,7 @@ import { loadStoreIndex, refFromStoreIndex } from './storeindex';
 let cur: LiveFile = null; let lastAt = 0; let busy = false; const subs = new Set<(f: LiveFile) => void>(); let timer: any = null;
 // The loader's own health, so the page can stop claiming it is still working. fails counts consecutive failures;
 // lastOkAt is when a good file last landed, which is the only honest way to say how old what the reader sees is.
-let fails = 0; let lastOkAt = 0; let stalled = false; const healthSubs = new Set<() => void>(); const notifyHealth = () => healthSubs.forEach(f => f());
+let fails = 0; let lastOkAt = 0; let lastStamp = ''; let stalled = false; const healthSubs = new Set<() => void>(); const notifyHealth = () => healthSubs.forEach(f => f());
 export const FEED_FAIL_LIMIT = 3; // after this many failures in a row the page says so instead of spinning
 // One whole attempt gets this long, reference fetch and prices fetch alike. A request that never settles is the
 // worst case for a reader: without a deadline the page keeps claiming it is loading and never says anything.
@@ -46,7 +46,7 @@ async function load() {
     if (!r.ok) throw new Error('live_prices.json answered ' + r.status);
     const j = await r.json();
     if (!(j && j.prices && typeof j.fetched_at_utc === 'string')) throw new Error('live_prices.json has no prices block');
-    cur = j; lastOkAt = Date.now();
+    cur = j; lastOkAt = Date.now(); lastStamp = String(j.fetched_at_utc || '');
     if (fails || stalled) { fails = 0; stalled = false; notifyHealth(); }
     subs.forEach(f => f(cur));
   } catch (e) {
@@ -57,10 +57,10 @@ async function load() {
   } finally { busy = false; }
 }
 // Health as the page sees it: how many loads failed in a row, and when a good file last landed.
-export function useFeedHealth(): { fails: number; lastOkAt: number; stalled: boolean } {
+export function useFeedHealth(): { fails: number; lastOkAt: number; lastStamp: string; stalled: boolean } {
   const [, tick] = useState(0);
   useEffect(() => { const f = () => tick(x => x + 1); healthSubs.add(f); return () => { healthSubs.delete(f); }; }, []);
-  return { fails, lastOkAt, stalled };
+  return { fails, lastOkAt, lastStamp, stalled };
 }
 export function useLivePrices(): LiveFile {
   useTvFile(); // loads tv_close_rows.json for the shared base rule
