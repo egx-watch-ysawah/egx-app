@@ -5,8 +5,21 @@ sys.path.insert(0, 'scripts')
 from zoneinfo import ZoneInfo
 import final_close_rule as F, close_build_gate as G
 bad = 0
+# Two gates, one file. --side data runs only the assertions that read data files, --side card only the ones that read
+# rendered card or page text, so a card assertion can never hold the data commit: close-build step 6 commits and pushes
+# the data first, and step 7 then runs the card gate against a tree whose data is already on main. No flag runs every
+# assertion, which is what a person running this file by hand gets. The two sides together are the whole file: nothing
+# is dropped, and no assertion is skipped by both.
+SIDE = 'all'
+for _i, _a in enumerate(sys.argv):
+    if _a == '--side' and _i + 1 < len(sys.argv): SIDE = sys.argv[_i + 1]
+_CARD = set(('PP1 PP2 PP3 PP4 PP5 PP6 PP7 PP8 PP9 PP10 PP11 PP12 PP15 PP16 PP17 PP19 PP20 PP21 PP22 PP24 PP25 '
+             'PP26 PP27 PP28 PP29 PP30 PP31 PP32 PP33 U5 U8 U8b U9 U9b U10 Z1 Z2 Z3 Z3b Z4 Z5').split())
+def _side(name): return 'card' if name.split(' ')[0].rstrip(':') in _CARD else 'data'
 def t(name, ok, x=None):
-    global bad; print(('PASS ' if ok else 'FAIL ') + name, '' if ok else repr(x)); bad += 0 if ok else 1
+    global bad
+    if SIDE != 'all' and _side(name) != SIDE: return
+    print(('PASS ' if ok else 'FAIL ') + name, '' if ok else repr(x)); bad += 0 if ok else 1
 # final-close rule: 15:30 Cairo of the session date
 t('R1 16:36 Cairo on the session date is final', F.is_final('2026-12-01T16:36:50+02:00', '2026-12-01'))
 t('R2 15:29 Cairo is not final', not F.is_final('2026-12-01T15:29:59+02:00', '2026-12-01'))
