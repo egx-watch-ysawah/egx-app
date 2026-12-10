@@ -485,7 +485,8 @@ def mapper(P):
                 if _om[w] is not None and abs(_om[w] - v) < 1e-9:
                     rep.append((field, t, hup(P['nb'][mk[w]], _dp), 'threshold = band ' + w))
                     return hup(P['nb'][mk[w]], _dp)
-            # a threshold that is alt-base x an old band edge moves with the band (QA ruling 1: full-precision base = threshold / old edge, i.e. the ratio; never the rounded printed base). Anchor: the alt range legs or a matching printed base appear in the card. A printed leg owned by a peer aborts the move (QA ruling 2); owned legs move together.
+            # a threshold that is alt-base x an old band edge moves with the band. Anchor: the alt range legs or a matching printed base appear in the card. A printed leg owned by a peer aborts the move (QA ruling 2); owned legs move together.
+            # The new leg is the base x the new edge, the same arithmetic the alternative-base sentence uses since PP27. The quotient threshold / old edge this replaces (QA ruling 1) carries the printed threshold's rounding into every leg it moves: OLFI prints 2.06 x 6.93 / 11.98 / 13.53 = 14.28 / 24.68 / 27.87, while 14.28 / 6.93 = 2.0606 and 2.0606 x 11.98 = 24.69, which is not the number the card prints next to it.
             for w in ('low', 'base', 'high'):
                 if not _om[w]: continue
                 alt = v / _om[w]
@@ -505,15 +506,24 @@ def mapper(P):
                 if _abort:
                     rep.append((field, t, t, 'alt-base move aborted: a printed leg is a peer multiple'))
                     return t
+                # the base the legs are built from: a number the card prints AS a base (ربح السهم / ربح سهم / قيمة دفترية / للسهم) and that
+                # equals the quotient within its own rounding. PP27's arithmetic: base x the new edge. No printed base -> the quotient
+                # stands alone, so a number that only looks like one (DAPH's 26.45 against a 13.7 multiple) is left exactly as it was.
+                _btxt = P.get('_alltext') or src
+                _bcan = []
+                for _m in re.finditer(r'(?:ربح السهم|ربح سهم|قيمة دفترية|القيمة الدفترية|للسهم)\s*\(?\s*(\d+(?:\.\d+)?)', _btxt):
+                    _tk = _m.group(1); _bcan.append((float(_tk), len(_tk.split('.')[1]) if '.' in _tk else 0))
+                _bc = [(num, nd) for num, nd in _bcan if abs(num - alt) <= 0.5 * 10 ** -nd + 1e-9]
+                _bs = min(_bc, key=lambda c: abs(c[0] - alt))[0] if _bc else alt
                 for tok2, w2, dt2 in _leghits:
-                    nv2 = hup(alt * P['nb'][mk[w2]], dt2)
+                    nv2 = hup(_bs * P['nb'][mk[w2]], dt2)
                     if tok2 == nv2: continue
                     _pat = r'(?<![\d.,])' + re.escape(tok2) + r'(?![\d])'
                     if len(re.findall(_pat, out)) != 1: raise No('alt-base leg %s is not unique in its field' % tok2)
                     out = re.sub(_pat, lambda _: nv2, out, count=1)
                     rep.append((field, tok2, nv2, 'alt-base leg ' + w2 + ' (moves with threshold ' + t + ')'))
-                rep.append((field, t, hup(alt * P['nb'][mk[w]], _dp), 'threshold = alt-base x band ' + w))
-                return hup(alt * P['nb'][mk[w]], _dp)
+                rep.append((field, t, hup(_bs * P['nb'][mk[w]], _dp), 'threshold = alt-base x band ' + w + (' (base %s)' % _bs if _bs != alt else ' (quotient)')))
+                return hup(_bs * P['nb'][mk[w]], _dp)
             # a threshold that is the high edge of a coverage-sensitivity range (base x a multiple printed in the same text, not from the repriced peers) does not move
             if any(abs(P['base'] * float(m_) - v) <= 0.006 + 0.0005 * v for m_ in re.findall(r'(?<![\d.])(\d+\.\d)(?![\d.])', src)): return t
             # a threshold tied to a non-reprinted reference set (coverage group or an independently described panel) does not move
