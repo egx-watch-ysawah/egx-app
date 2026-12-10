@@ -24,11 +24,13 @@ const N = ({ v }: { v: number }) => (v < 0 ? <bdi>ناقص <bdi dir="ltr">{f2(Ma
 let cache: Promise<any> | null = null;
 const ld: Record<string, Promise<any>> = {};
 // pb files: a failed or slow fetch is retried quickly (3 tries, 8 s each, default caching) and never cached as "no file"; only a real 404 means the stock has no card.
+// The 8 s abort covers the whole read, the body included: a response that sends its headers and then stalls mid-body used to leave the card on 'بيتحمّل النطاق...' with no error and no retry, so the timer is cleared only after r.json() has resolved.
 const FAILED = 'fail';
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 const ploadRaw = (c: string): Promise<any> => ld['pb/' + c] || (ld['pb/' + c] = (async () => {
   for (let i = 0; i < 3; i++) {
-    try { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 8000); const r = await fetch('studies_rest/studies_rest/pb/' + c + '.json?t=' + Date.now(), { signal: ac.signal, priority: 'high' } as any); clearTimeout(t); if (r.ok) return await r.json(); if (r.status === 404) return null; } catch { /* retry */ }
+    const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 8000);
+    try { const r = await fetch('studies_rest/studies_rest/pb/' + c + '.json?t=' + Date.now(), { signal: ac.signal, priority: 'high' } as any); if (r.ok) return await r.json(); if (r.status === 404) return null; } catch { /* retry */ } finally { clearTimeout(t); }
     await sleep(300 * (i + 1));
   }
   delete ld['pb/' + c]; return FAILED;
