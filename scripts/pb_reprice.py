@@ -47,18 +47,29 @@ T = json.load(open(f'{root}/fairvalue/card_templates.json'))['rows']
 HOLD_ONLY_FIX = ('AALR', 'AMPI', 'AFMC', 'LUTS')
 PRICE_TEXT_FIX = ('MASR', 'COPR', 'ELKA', 'TANM', 'OBRI', 'BONY', 'ZMID', 'ORHD', 'UNIT', 'NARE', 'SAUD', 'PHDC', 'UEGC', 'RMDA', 'SKPC', 'ASPI', 'LUTS', 'MHOT', 'AMER')   # BRIDGE, deleted in pass 2
 
+_render_err = None
 def _render(tpl, c, k, log, code):
     """Render one field; a template the renderer cannot fill skips that card's text instead of killing the run."""
+    global _render_err
+    _render_err = None
     try:
         return ct.render_field(tpl, c, k)
     except Exception as e:
+        _render_err = type(e).__name__
         log.setdefault('template_skip', []).append([code, k, type(e).__name__, str(e)])
         return None
+
+def _skip(log, code, k, i, reason, text):
+    """One line the reprice could not author: the card, the field, the line it sits on, why it was kept, and the text
+    that stayed. The reason is part of the record, never dropped: 'the template no longer reproduces this text' and
+    'this card is held on purpose' are a defect and a decision, and a count that merges them sends somebody chasing a
+    deliberate hold."""
+    log['skipped_roundtrip'].append({'code': code, 'field': k, 'index': i, 'reason': reason, 'text': text})
 log = {'changed': [], 'marker_mismatch_vs_pb_range': [], 'text_changed': [], 'no_row': [], 'skipped_roundtrip': []}
 for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
     d = json.load(open(f)); code = d['code']; r = R.get(code)
-    if r and r.get('withheld'): log['no_row'].append(code); continue   # withheld rows (AFMC) keep their own no-range card
-    if not r or r.get('price') is None: log['no_row'].append(code); continue
+    if r and r.get('withheld'): log['no_row'].append([code, 'withheld']); continue   # withheld rows (AFMC) keep their own no-range card, on purpose
+    if not r or r.get('price') is None: log['no_row'].append([code, 'no_price']); continue
     t = T.get(code) or {}
     d2 = dict(d); d2['range'] = ct.aligned_range(root, inp, code, d)
     p = r['price']; c = ct.ctx_of(d2, inp.get(code), p, r['price_date'])
@@ -90,15 +101,17 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
                     # that line's template, so the card's own text is carried through untouched instead of being re-rendered.
                     # An empty render never deletes a line either: a reprice may move numbers, never drop a warning it cannot author.
                     if _render(s_, c_old, k, log, code) != orig:
-                        log['skipped_roundtrip'].append([code, k, i]); out.append(orig); continue
+                        _skip(log, code, k, i, 'render_raised' if _render_err else 'roundtrip_mismatch', orig)
+                        out.append(orig); continue
                     n = _render(s_, c, k, log, code)
                     out.append(n if n else orig)
                 if out != d[k]: log['text_changed'].append([code, k]); d[k] = out
             elif isinstance(tv, str):
-                if _render(tv, c_old, k, log, code) != d[k]: log['skipped_roundtrip'].append([code, k])
+                if _render(tv, c_old, k, log, code) != d[k]:
+                    _skip(log, code, k, None, 'render_raised' if _render_err else 'roundtrip_mismatch', d[k])
                 n = _render(tv, c, k, log, code)
                 if not n and d[k]:
-                    log.setdefault('field_kept', []).append([code, k])   # an empty render never deletes text either (ROTO and GTWL lost their headline this way)
+                    log.setdefault('field_kept', []).append([code, k, d[k]])   # an empty render never deletes text either (ROTO and GTWL lost their headline this way)
                 elif n != d[k]: log['text_changed'].append([code, k]); d[k] = n
     if code in HOLD_ONLY_FIX:   # hold_only cards carry no template: headline numbers recomputed by formula, price-multiple clauses removed
         import re
@@ -186,4 +199,6 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
     if old != (d['price'], d['price_marker'], d['price_date']) or [x for x in log['text_changed'] if x[0] == code]:
         log['changed'].append(code)
     open(f, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
-print({k: len(v) for k, v in log.items()}); json.dump(log, open('/tmp/pb_reprice_log.json', 'w'), ensure_ascii=False, indent=1)
+print({k: len(v) for k, v in log.items()})
+print('pb reprice: %d line(s) kept because the template does not reproduce them, across %d card(s)' % (len(log['skipped_roundtrip']), len({e['code'] for e in log['skipped_roundtrip']})))
+json.dump(log, open('/tmp/pb_reprice_log.json', 'w'), ensure_ascii=False, indent=1)
