@@ -62,10 +62,12 @@ export function HomePanel() {
   const st = useLiveStore(); const ready = useStoreReady(); const tvf = useTvFile(); const hold = !ready;
   // The loader's own health: after FEED_FAIL_LIMIT failures in a row the page stops pretending it is still working.
   const health = useFeedHealth(); const feedDown = health.stalled || health.fails >= FEED_FAIL_LIMIT;
-  const lastOkAr = health.lastOkAt ? new Date(health.lastOkAt).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }) : '';
+  // The stamp of the prices themselves, not the time this browser downloaded them: a reader can use the age of the
+  // numbers, and the download time is an internal fact that only reads as the page contradicting its own other line.
+  const lastOkAr = (() => { const st = health.lastStamp; if (!st) return ''; const d = new Date(st); if (isNaN(d.getTime())) return ''; const opt: any = { timeZone: 'Africa/Cairo' }; const day = d.toLocaleDateString('en-GB', { ...opt, day: '2-digit', month: '2-digit' }); const hm = d.toLocaleTimeString('en-GB', { ...opt, hour: '2-digit', minute: '2-digit', hour12: false }); const today = new Date().toLocaleDateString('en-GB', { ...opt, day: '2-digit', month: '2-digit' }); return day === today ? hm : day + ' ' + hm; })();
   // Rendered ahead of every early return below: a feed that stopped loading must say so on the page even when the
   // panel has no rows to show, which is exactly the case a spinner used to cover.
-  const feedDownLine = feedDown ? <p className="eg-note" data-feed-down="1" role="status">{lastOkAr ? 'أسعار الأسهم النهارده مش بتوصل، وآخر تحميل ناجح كان ' + lastOkAr + '.' : 'أسعار الأسهم النهارده مش بتوصل، ولسه مفيش تحميل ناجح.'}</p> : null;
+  const feedDownLine = feedDown ? <p className="eg-note" data-feed-down="1" role="status">{lastOkAr ? 'أسعار الأسهم النهارده مش بتوصل، وآخر أسعار وصلت كانت بتاعة ' + lastOkAr + '.' : 'أسعار الأسهم النهارده مش بتوصل، ولسه مفيش تحميل ناجح.'}</p> : null;
   const ixL = React.useMemo(() => overlayRows(ix, st), [ix, st.feed, st.file]);
   if (!ix) return <section className="hp">{feedDownLine}<p className="eg-note">بحمّل...</p></section>;
   const liveMode = !!ixL && ixL.nLive > 0 && Array.isArray(ixL.rows) && ixL.rows.some((r: any) => r.live && fin(r.chg));
