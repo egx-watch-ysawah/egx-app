@@ -8,23 +8,56 @@
   "name_ar": "الزيوت المستخلصة ومنتجاتها",
   "price": 12.52,
   "currency": "EGP",
-  "basis": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 0.3048 (TTM حتى 30 سبتمبر 2026: السنة المالية 2025/2026 (65.059 مليون) ناقص الربع الأول منها (14.47) زائد الربع الأول 2026/2027 (10.36) = 60.95 مليون على 200 مليون سهم)",
+  "basis": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 0.3047 (TTM حتى 30 سبتمبر 2026: السنة المالية 2025/2026 (65.059 مليون) ناقص الربع الأول منها (14.470) زائد الربع الأول 2026/2027 (10.355) = 60.944 مليون على 200 مليون سهم)",
   "range": {
     "low": 2.71,
-    "base": 4.18,
-    "high": 6.1
+    "base": 4.17,
+    "high": 6.09
   },
-  "width_pct": 125.1,
+  "width_pct": 124.72,
   "width_definition": "high/low - 1",
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 105.2,
+  "above_range_pct": 105.6,
   "below_range_pct": null,
   "eps": {
-    "main": 0.3048,
-    "basis": "TTM حتى 30 سبتمبر 2026: السنة المالية 2025/2026 (65.059 مليون) ناقص الربع الأول منها (14.47) زائد الربع الأول 2026/2027 (10.36) = 60.95 مليون على 200 مليون سهم",
+    "main": 0.3047,
+    "basis": "TTM حتى 30 سبتمبر 2026: السنة المالية 2025/2026 (65.059 مليون) ناقص الربع الأول منها (14.470) زائد الربع الأول 2026/2027 (10.355) = 60.944 مليون على 200 مليون سهم = 0.3047 جنيه",
     "shares": 200000000,
-    "shares_status": "من بيانات السوق (مسح TradingView)، مطابقة للقيمة السوقية"
+    "shares_status": "من بيانات السوق (مسح TradingView)، مطابقة للقيمة السوقية",
+    "legs": [
+      {
+        "name": "FY2025/26",
+        "profit_m": 65.059,
+        "source_kind": "results release",
+        "source_url": "https://foudalens.com/disclosures/ZEOT.CA/financial_statement/2026-10-27_296617_3.pdf",
+        "period_from": "2025-07-01",
+        "period_to": "2026-06-30",
+        "verified": true,
+        "source_note": "annual disclosure lodged 27 October 2026, board key-figures table, PDF page 11, EGP thousands: net profit after tax 65,059 against 2,564 the year before. The same figure is the net profit row of the financial position at 30 June 2026 on page 6 of the November interim filing. Read as an image from an Arabic scan. The audited set is lodged separately at https://foudalens.com/disclosures/ZEOT.CA/financial_statement/2026-11-05_346750_nd6aaf22dd8.pdf but that file is the auditor's report only, five pages; I did not read an income statement page in it, so this leg is recorded as a results release, not a statement set."
+      },
+      {
+        "name": "Q1 2026/27",
+        "profit_m": 10.355,
+        "source_kind": "statement set",
+        "source_url": "https://foudalens.com/disclosures/ZEOT.CA/financial_statement/2026-11-16_297839_1.pdf",
+        "period_from": "2026-07-01",
+        "period_to": "2026-09-30",
+        "verified": true,
+        "source_note": "interim financial statements for the quarter ended 30 September 2026, lodged 16 November 2026, income statement PDF page 7, EGP thousands: net profit after tax 10,355 (before tax 13,459 less income tax 3,104). Limited review by Kreston Egypt, qualified. The card printed 10.36 from a news rounding; the filing prints 10,355."
+      },
+      {
+        "name": "Q1 2025/26",
+        "profit_m": 14.47,
+        "source_kind": "statement set",
+        "source_url": "https://foudalens.com/disclosures/ZEOT.CA/financial_statement/2026-11-16_297839_1.pdf",
+        "period_from": "2025-07-01",
+        "period_to": "2025-09-30",
+        "verified": true,
+        "source_note": "same income statement, comparative column 2025/09/30, EGP thousands: net profit after tax 14,470 (before tax 18,850 less income tax 4,363). Ties to the card's 14.47 exactly."
+      }
+    ],
+    "legs_sum_m": 60.944
   },
   "multiples": {
     "low": 8.9,
@@ -32,8 +65,9 @@
     "high": 20.0,
     "labels": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة)"
   },
-  "headline_ar": "السعر 12.52 فوق النطاق التقريبي (2.71 إلى 6.10) بحوالي 105.2%.",
+  "headline_ar": "السعر 12.52 فوق النطاق التقريبي (2.71 إلى 6.09) بحوالي 105.6%.",
   "lines_ar": [
+    "تحفظ المراجع الخارجي على قوائم السنة المالية 2025/2026 (المنتهية 30 يونيو 2026): حوالي 35.7 مليون جنيه تكلفة نقص توريدات اتحملت على الأرباح المحتجزة بدل قائمة الدخل، والضريبة أقل بحوالي 8.63 مليون بسببها، وحوالي 1.37 مليون صيانة اتسجلت مصروف بدل ما ترسمل. يعني ربح 65.06 مليون اللي النطاق محسوب عليه متحفظ عليه.",
     "ربح الربع الأول 2026/2027 تراجع 28.4% (10.36 مليون)، والشركة عزت ده لارتفاع تكاليف إنتاج الزيت التمويني المتسعر جبريا.",
     "ربح السنة المالية 2025/2026 كان 65.06 مليون بعد 2.56 مليون بس في السنة اللي قبلها، يعني الربح بيتقلب بسرعة.",
     "ربح السهم الأساسي المنشور للسنة المالية 2025/2026 هو 0.325 جنيه."
@@ -42,23 +76,26 @@
   "confidence_level": "very_weak_to_weak",
   "sources": [
     {
-      "label": "السنة المالية 2025/2026 (Zawya/Arab Finance)",
-      "url": "https://www.zawya.com/en/capital-markets/egypt-extracted-oils-fy202526-profits-jump-2437-yoy-2029252",
-      "date": "2026-11-06"
+      "label": "إفصاح نتائج السنة المالية 2025/2026 (قوائم 30 يونيو 2026)",
+      "url": "https://foudalens.com/disclosures/ZEOT.CA/financial_statement/2026-10-27_296617_3.pdf",
+      "date": "2026-10-27",
+      "kind": "results release"
     },
     {
-      "label": "الربع الأول 2026/2027 (أموال الغد)",
-      "url": "https://amwalalghad.com/2026/11/10/%D8%A3%D8%B1%D8%A8%D8%A7%D8%AD-%D8%A7%D9%84%D8%B2%D9%8A%D9%88%D8%AA-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AE%D9%84%D8%B5%D8%A9-%D8%AA%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-28-4-%D8%AE%D9%84%D8%A7%D9%84-%D8%A7/",
-      "date": "2026-11-10"
+      "label": "قوائم الربع الأول 2026/2027، مراجعة محدودة (30 سبتمبر 2026)",
+      "url": "https://foudalens.com/disclosures/ZEOT.CA/financial_statement/2026-11-16_297839_1.pdf",
+      "date": "2026-11-16",
+      "kind": "statement set"
     },
     {
-      "label": "السعر (مسح TradingView المجاني)",
+      "label": "السعر والمكررات (مسح TradingView)",
       "url": "https://scanner.tradingview.com/egypt/scan",
       "date": "2026-11-26"
     }
   ],
   "open_caveats": [
-    "الزيت التمويني متسعر جبريا والربح بيتحكم فيه قرار التسعير"
+    "الزيت التمويني متسعر جبريا والربح بيتحكم فيه قرار التسعير",
+    "تحفظ مراجع خارجي على قوائم 2025/2026: 35.7 مليون تكلفة نقص توريدات على الأرباح المحتجزة بدل قائمة الدخل (ضريبة أقل 8.63 مليون)، و1.37 مليون صيانة مصروف بدل رسملة"
   ],
   "peer_stats": {
     "quartile_method": "interpolated",
