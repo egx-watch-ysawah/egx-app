@@ -214,11 +214,35 @@ def _bad16b(c):
     if not r: return True
     rg = r.get('range')
     if rg is None: return False
-    return not isinstance(rg, dict) or not isinstance(r.get('base'), (int, float)) or not isinstance(r.get('mult'), dict) or not isinstance(rg.get('low'), (int, float)) or not isinstance(rg.get('high'), (int, float))
+    if not isinstance(rg, dict) or not isinstance(rg.get('low'), (int, float)) or not isinstance(rg.get('high'), (int, float)): return True
+    # a row that says its band is hand-set carries the band, not a base and a band multiplier behind it
+    if r.get('band_kind') == 'hand': return False
+    return not isinstance(r.get('base'), (int, float)) or not isinstance(r.get('mult'), dict)
 # A band is base x the peer band only on the rows whose band is a formula: a hand band (ALCN KORA RMDA TAQA ASPI UEGC VERT, which say so in their own words) is a printed band like any other,
 # so PP16 checks each band's own integrity and the marker the row prints for its own price, and PP16b keeps a code that vanished from the index, or a band with nothing behind it, from hiding.
 t('PP16 every enabled row that carries a range: low <= high, a marker only with a price, and the marker the price earns', not any(_bad16(c) for c in _RNG), [c for c in _RNG if _bad16(c)])
-t('PP16b every enabled code is in the index, and every range has a base and a band behind it', not any(_bad16b(c) for c in _CODES), [c for c in _CODES if _bad16b(c)])
+t('PP16b every enabled code is in the index, and every range has a band behind it (and a base and a mult unless the row says the band is hand-set)', not any(_bad16b(c) for c in _CODES), [c for c in _CODES if _bad16b(c)])
+# PP16c: the base x band identity, asserted again, for exactly the rows that say their band is a formula (band_kind on the ranges.json row).
+# It was dropped on 9 Dec because the widened enabled list mixed formula bands, hand bands and no-range codes into one all(); the marker is
+# what makes the list exact, so the assertion comes back keyed on the rows themselves instead of a hardcoded list of codes. The rollout is one
+# row at a time: an unmarked row is not asserted here, the marked count is printed, and an empty marked list fails rather than passing quietly.
+from decimal import Decimal, ROUND_HALF_UP
+def _dp16(r):
+    if isinstance(r.get('dp'), int): return r['dp']
+    rg = r.get('range') or {}
+    return 4 if any(isinstance(rg.get(k), (int, float)) and abs(rg[k]) < 1 for k in ('low', 'base', 'high')) else 2
+def _ident16(c):
+    r = _all[c]; b, m, rg = r.get('base'), r.get('mult'), r.get('range')
+    if not isinstance(b, (int, float)) or not isinstance(m, dict) or not isinstance(rg, dict): return 'no base, band or range'
+    q = Decimal(1).scaleb(-_dp16(r))
+    for k in ('low', 'base', 'high'):
+        if not isinstance(m.get(k), (int, float)) or not isinstance(rg.get(k), (int, float)): return 'missing ' + k
+        want = (Decimal(str(b)) * Decimal(str(m[k]))).quantize(q, rounding=ROUND_HALF_UP)
+        if Decimal(str(rg[k])).quantize(q) != want: return '%s is %s, base x band is %s' % (k, rg[k], want)
+    return None
+_FORM = [c for c in _all if (_all[c] or {}).get('band_kind') == 'formula']
+print('PP16c rows marked band_kind=formula: %d of %d' % (len(_FORM), len(_all)))
+t('PP16c every row marked band_kind=formula: range = base x band at the row\'s own dp, all three points', bool(_FORM) and not any(_ident16(c) for c in _FORM), [(c, _ident16(c)) for c in _FORM if _ident16(c)] or 'no row is marked formula')
 
 # QA round 1 fixes
 _ax = json.load(open('studies_rest/studies_rest/pb/AXPH.json')); _lo = '%.2f' % _ax['range']['low']
