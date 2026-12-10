@@ -41,6 +41,7 @@ export const KIND_LABEL: Record<string, string> = {
   loss: 'خسارة في الفترة',
   price: 'مستنيين سعر أو تداول',
   unread: 'قوائم لسه ما اتقراتش عندنا',
+  shares: 'عدد الأسهم بعد زيادة رأس المال لسه ما اتأكدش',
 };
 export const unCat = (r?: UnRow | null) => (r && r.kind && KIND_LABEL[r.kind]) || 'لسه مفيش دراسة';
 const unNorm = (s: string) => String(s || '').replace(/[\u064B-\u0652]/g, '').replace(/خسران/g, 'خسارة').replace(/\s+/g, ' ').trim();
