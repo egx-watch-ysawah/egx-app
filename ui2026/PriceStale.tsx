@@ -1,11 +1,17 @@
-// While live_prices.json's session_date is older than the session the market should be carrying, nothing on the
-// page may read yesterday's close as the last value. One sentence, the same words on every surface that shows a
-// price, so the home market panel, the index box under it and the signals page cannot tell three stories.
-// The condition is the file's own session_date, not the clock, so the line clears itself the moment today's
-// prices write. The reason is named only when the file's own stamp says which of the two it is: the file was not
-// refreshed, or it was refreshed and the source has not published the session yet.
+// Every price on a page has to agree about which session it came from. This note is the one place that says so:
+// the home market panel and the signals page both render it, and it reads three things, never the clock alone:
+//   - live_prices.json's session_date (the price side),
+//   - each index block's own date, cross-checked against the stamp carried with that value (the index box),
+//   - whether the price store has finished loading (the "بيتحمّل الأسعار" state).
+// The index date is the date of the value inside the block, never the day the file was fetched: egx30_level.json
+// carries session_date = today while every index inside it is dated the previous session, so reading the file's
+// stamp would call yesterday's level today's. When a block's date and the stamp with its value disagree, the older
+// of the two wins: a block that pairs today's date with yesterday's value then reads stale, which is the failure
+// that would otherwise pass silently.
+// One sentence per state, and the states are the real ones: everything stale, prices arriving while the index box
+// is still on the previous close, and nothing to say. The condition is the files' own dates, so the note clears
+// itself the moment they carry the expected session. The reason is named only when a stamp says which it is.
 import React from 'react';
-import { useLivePrices } from '../livepx';
 import { expectedPriceSession } from './session';
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -14,20 +20,50 @@ const cairoDay = (iso: string) => { const t = Date.parse(iso); return isNaN(t) ?
 const cairoTime = (iso: string) => { const t = Date.parse(iso); return isNaN(t) ? '' : new Date(t).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); };
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
 
-export function priceStaleText(f: any, exp: string = expectedPriceSession()): string | null {
-  const sd = f && typeof f.session_date === 'string' && ISO.test(f.session_date) ? f.session_date : '';
-  if (!sd || !ISO.test(exp) || sd >= exp) return null; // current session, or the field is not there to judge by
-  const st = f && typeof f.fetched_at_utc === 'string' && !isNaN(Date.parse(f.fetched_at_utc)) ? f.fetched_at_utc : '';
-  const stampDay = st ? cairoDay(st) : '';
+// The Cairo day of a stamp that may be unix seconds or an ISO string. '' when it carries neither.
+const stampDay = (x: any): string => {
+  if (x === null || x === undefined || x === '') return '';
+  if (typeof x === 'number' || /^\d+$/.test(String(x))) { const n = Number(x); return isFinite(n) && n > 1e9 ? new Date(n * 1000).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) : ''; }
+  const t = Date.parse(String(x)); return isNaN(t) ? '' : new Date(t).toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+};
+// The date a value is really from: its own date field, but never later than the stamp carried with that value.
+export const valueDay = (date?: string, stamp?: any): string | undefined => {
+  const d = typeof date === 'string' && ISO.test(date) ? date : '';
+  const u = stampDay(stamp);
+  if (!d) return u || undefined;
+  if (!u) return d;
+  return d < u ? d : u;
+};
+
+export type FeedFacts = {
+  live?: any;                        // live_prices.json as the app holds it
+  idxDates?: (string | undefined)[]; // the date of each index value on screen, from valueDay()
+  ready?: boolean;                   // the price store finished loading
+};
+
+export function priceFeedNote(f: FeedFacts, exp: string = expectedPriceSession()): string | null {
+  const live = f.live;
+  const ps = live && typeof live.session_date === 'string' && ISO.test(live.session_date) ? live.session_date : '';
+  const idx = (f.idxDates || []).filter((d): d is string => !!d && ISO.test(d) && d < exp).sort();
+  const pricesStale = !!ps && ps < exp;
+  if (!ps && !idx.length) return null; // no dated price and no dated index: nothing to judge, so say nothing
+  const st = live && typeof live.fetched_at_utc === 'string' && !isNaN(Date.parse(live.fetched_at_utc)) ? live.fetched_at_utc : '';
   const time = st ? cairoTime(st) : '';
-  const why = !st ? '' : stampDay !== today()
-    ? ' وملف الأسعار نفسه ما اتحدثش من ' + (stampDay === sd ? 'ساعتها' : dm(stampDay) + ' ' + time) + '.'
-    : ' وملف الأسعار اتحدث النهارده ' + time + '، بس جلسة النهارده لسه ما وصلتش من المصدر.';
-  return 'أسعار النهارده مش بتتحدث: اللي معروض إقفال جلسة ' + dm(sd) + (time ? '، وآخر وقت للسعر ' + time : '') + '.' + why;
+  const n = live && live.prices ? Object.keys(live.prices).length : 0;
+  const idxClause = idx.length ? ' ومؤشرات EGX 30 و EGX 70 ' + (idx.length === 1 ? 'على إقفال ' : 'لسه على إقفال ') + dm(idx[0]) + '.' : '';
+  if (pricesStale) {
+    const why = !st ? '' : cairoDay(st) !== today()
+      ? ' وملف الأسعار نفسه ما اتحدثش من ' + (cairoDay(st) === ps ? 'ساعتها' : dm(cairoDay(st)) + ' ' + time) + '.'
+      : ' وملف الأسعار اتحدث النهارده ' + time + '، بس جلسة النهارده لسه ما وصلتش من المصدر.';
+    return 'أسعار النهارده مش بتتحدث: اللي معروض إقفال جلسة ' + dm(ps) + (time ? '، وآخر وقت للسعر ' + time : '') + '.' + why + idxClause;
+  }
+  // The file carries the expected session: prices are arriving. What is still old, or still loading, is the story.
+  if (f.ready === false) return 'الأسعار لسه بتتحمّل النهارده' + (n ? ': ' + n + ' سهم بس وصلوا لحد دلوقتي' : '') + '.' + idxClause;
+  if (!idx.length) return null; // prices current and the index box is current: nothing to say
+  return 'أسعار النهارده ' + (n ? n + ' سهم بس' : 'لسه بتوصل') + '،' + idxClause.replace(/^ /, ' ') + ' فالأرقام دي مش من نفس اليوم.';
 }
 
-export function PriceStale({ className }: { className?: string }) {
-  const f = useLivePrices();
-  const t = priceStaleText(f);
-  return t ? <p className={'pf-stale' + (className ? ' ' + className : '')} data-price-stale="1" role="status">{t}</p> : null;
+export function PriceStale(props: FeedFacts & { className?: string }) {
+  const t = priceFeedNote(props);
+  return t ? <p className={'pf-stale' + (props.className ? ' ' + props.className : '')} data-price-stale="1" role="status">{t}</p> : null;
 }
