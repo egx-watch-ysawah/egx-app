@@ -9,8 +9,9 @@ import { xSig } from './Explain';
 import { IntradayBlock } from './IntradayVotes';
 import { PrelimBlock } from './PrelimSparks';
 import { baseCloseDate } from '../feed';
-import { useLiveStore, overlayRows } from '../livestore';
+import { useLiveStore, overlayRows, useStoreReady } from '../livestore';
 import { useTvFile, tvCov, tvPhrase } from '../tvclose';
+import { PriceStale } from './PriceStale';
 // Signals screen. Only data that exists:
 //  - fired signals + their own backtest sample (n, win %, avg %) for the 6 held stocks (data.json: fire, bt)
 //  - technical score = count of positive indicators out of 5 (votes) for EGX30/EGX70 rows in idx/index.json
@@ -28,7 +29,7 @@ function Dots({ votes }: { votes: any }) {
 
 export function Signals() {
   const [d0, setD] = useState<any>(null); const [err, setErr] = useState(false);
-  const tvf = useTvFile(); const st = useLiveStore(); const d = React.useMemo(() => (d0 ? overlayRows(d0, st) : d0), [d0, st.feed, st.file]); // same price layer as the lists and the ticker: live in session, the closed-market snapshot after, else the shipped close
+  const tvf = useTvFile(); const st = useLiveStore(); const ready = useStoreReady(); const d = React.useMemo(() => (d0 ? overlayRows(d0, st) : d0), [d0, st.feed, st.file]); // same price layer as the lists and the ticker: live in session, the closed-market snapshot after, else the shipped close
   useEffect(() => { getIndex().then(j => { if (j) setD(j); else setErr(true); }); }, []);
   const fired: any[] = [];
   Object.keys(DATA.stocks).forEach(k => { const s = (DATA as any).stocks[k]; if (s && s.ok) (s.fire || []).forEach((f: string) => fired.push({ k, s, f, bt: s.bt && s.bt[f] })); });
@@ -58,6 +59,7 @@ export function Signals() {
       <PrelimBlock />
       <IntradayBlock />
       <p className="sg-note">باقي الصفحة: وصف للي حصل لحد الإقفال، مش توصية. الأرقام من نفس بيانات صفحات الأسهم.</p>
+      <PriceStale live={st.file} ready={ready} />
       <h3 className="sg-h">إشارات آخر إقفال</h3>
       {fired.length === 0 ? <div className="sg-na">{noFireLine(String((DATA as any).stocks.HRHO?.date || ''))}</div> :
         fired.map(x => (
