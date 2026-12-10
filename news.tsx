@@ -3,7 +3,7 @@ import { usePage, READY } from './page';
 import { discWords, newsTotal } from './news_count';
 
 // "آخر الأخبار": the news lives in the page files (news_checks_ar / news_as_of_ar / news_disclosure_ar), written by the
-// content agent. Root news.json stopped being produced in November and is retired: a page without news fields says it has
+// content agent. Root news.json was deleted from the repo on 10 December 2026 (nothing had written it since 25 November): a page without news fields says it has
 // no news file for that stock instead of printing a fifteen-day-old feed under a heading that reads as current.
 const wd = (x: string) => (x || '').replace(/[٠-٩]/g, c => String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/٫/g, '.').replace(/٬/g, ',');
 const when = (iso: string) => { try { const d = new Date(iso); return d.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } };
