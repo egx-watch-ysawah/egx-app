@@ -1,81 +1,81 @@
 {
-  "code": "ORWE",
-  "name_ar": "النساجون الشرقيون للسجاد",
-  "tier": 3,
-  "status": "range",
-  "as_of": "2026-11-26",
-  "price": 23.35,
-  "price_date": "2026-12-09",
-  "basis": "market multiples (EGX non-finance fallback) x own TTM EPS ex 9M26 one-offs",
-  "review_status": "PASS (market reviewer 16:17)",
-  "range": {
-    "low": 37.38,
-    "base": 57.54,
-    "high": 84.0
+ "code": "ORWE",
+ "name_ar": "النساجون الشرقيون للسجاد",
+ "tier": 3,
+ "status": "range",
+ "as_of": "2026-11-26",
+ "price": 23.35,
+ "price_date": "2026-12-09",
+ "basis": "market multiples (EGX non-finance fallback) x own TTM EPS ex 9M26 one-offs",
+ "review_status": "PASS (market reviewer 16:17)",
+ "range": {
+  "low": 37.38,
+  "base": 57.54,
+  "high": 84.0
+ },
+ "width_pct": 124.72,
+ "width_definition": "high/low - 1",
+ "price_marker": "below",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "eps": {
+  "base": 4.2001,
+  "basis": "TTM attributable: FY2025 2,189.3m from the consolidated FY2025 statements, page 6 (2,189,343,558) + 9M26 attributable 2,637.7m - 9M25 1,658.2m = 3,168.8m, minus 9M26 one-offs after tax and parent share 375.3m (fixed-asset sale gain 560.0m, provision reversal 20.0m, FX loss 82.2m added back; FY25 one-offs not removed, unknown) = 2,793.5m on 665.107m shares",
+  "shares_bn": 0.6651,
+  "shares_status": "665,107,268, statements note 30",
+  "ttm_profit_m": 2793.5
+ },
+ "multiples": {
+  "low": 8.9,
+  "base": 13.7,
+  "high": 20.0,
+  "low_label": "EGX non-finance Q1 (fallback)",
+  "high_label": "EGX non-finance Q3 (fallback)"
+ },
+ "peers": [],
+ "peer_stats": {
+  "n": 0,
+  "note": "no usable listed peers on the EGX; EGX non-finance market multiples used as labeled fallback (Q1 8.9, median 13.7, Q3 20.0)"
+ },
+ "headline_ar": "السعر 23.35 تحت النطاق التقريبي (37.38 إلى 84.00) بحوالي 37.5%.",
+ "method_ar": "الطريقة: مفيش شركات مشابهة مقيدة مناسبة، فاستخدمنا مكررات سوق البورصة للشركات غير المالية (من 8.9 لـ 20.0، وسيطها 13.7) على ربح السهم 4.2.",
+ "lines_ar": [
+  "ربح السهم 4.20 محسوب على 12 شهر: أرباح سنة 2025 من القوائم المجمعة (2,189.3 مليون، صفحة 6) زائد 9 شهور 2026 (2,637.7) ناقص 9 شهور 2025 (1,658.2)، وبعد شيل بنود 9 شهور 2026 اللي مش متكررة (مكسب بيع أصول ثابتة 560.0 مليون وغيره) بعد الضريبة.",
+  "مفيش شركات سجاد مقيدة في البورصة المصرية للمقارنة؛ للمرجع بس موهوك الأمريكية مكررها حوالي 17.0 (موقع كومبانيز ماركت كاب، نوفمبر 2026)، ومش داخلة في حساب النطاق.",
+  "السعر يساوي مكرر ربحية حوالي 5.6، أقل من الحد الأدنى للنطاق (مكرر 8.9).",
+  "القيمة الدفترية للسهم 32.52 ارتفعت أساسًا من فروق ترجمة القوائم (حوالي 61% من حقوق الملكية)، فالسعر يساوي مكرر قيمة دفترية حوالي 0.75.",
+  "هامش مجمل الربح 13.3% في 9 شهور 2026 مقابل 12.0% في 9 شهور 2025 (حسابنا من القوائم)."
+ ],
+ "confidence_ar": "ثقة ضعيفة جدًا: النطاق مبني على مكررات السوق كله مش شركات مشابهة، وربح 2025 من خبر، وبنود 2025 غير المتكررة ما اتشالتش.",
+ "confidence_level": "very_weak_to_weak",
+ "sources": [
+  {
+   "label": "قوائم النساجون الشرقيون المجمعة 9 شهور حتى 30 سبتمبر 2026",
+   "url": "https://foudalens.com/disclosures/ORWE.CA/",
+   "date": "2026-11"
   },
-  "width_pct": 124.72,
-  "width_definition": "high/low - 1",
-  "price_marker": "below",
-  "above_range_flag": false,
-  "above_range_pct": null,
-  "eps": {
-    "base": 4.2001,
-    "basis": "TTM attributable: FY2025 2,189.3m from the consolidated FY2025 statements, page 6 (2,189,343,558) + 9M26 attributable 2,637.7m - 9M25 1,658.2m = 3,168.8m, minus 9M26 one-offs after tax and parent share 375.3m (fixed-asset sale gain 560.0m, provision reversal 20.0m, FX loss 82.2m added back; FY25 one-offs not removed, unknown) = 2,793.5m on 665.107m shares",
-    "shares_bn": 0.6651,
-    "shares_status": "665,107,268, statements note 30",
-    "ttm_profit_m": 2793.5
+  {
+   "label": "أرباح 2025: 2.26 مليار (معلومات مباشر)",
+   "url": "https://www.mubasher.info/news/4562692/",
+   "date": "2026-03-01"
   },
-  "multiples": {
-    "low": 8.9,
-    "base": 13.7,
-    "high": 20.0,
-    "low_label": "EGX non-finance Q1 (fallback)",
-    "high_label": "EGX non-finance Q3 (fallback)"
+  {
+   "label": "موهوك المكرر 17.0 (كومبانيز ماركت كاب)",
+   "url": "https://companiesmarketcap.com/mohawk-industries/pe-ratio/",
+   "date": "2026-11"
   },
-  "peers": [],
-  "peer_stats": {
-    "n": 0,
-    "note": "no usable listed peers on the EGX; EGX non-finance market multiples used as labeled fallback (Q1 8.9, median 13.7, Q3 20.0)"
-  },
-  "headline_ar": "السعر 23.35 تحت النطاق التقريبي (37.38 إلى 84.00) بحوالي 37.5%.",
-  "method_ar": "الطريقة: مفيش شركات مشابهة مقيدة مناسبة، فاستخدمنا مكررات سوق البورصة للشركات غير المالية (من 8.9 لـ 20.0، وسيطها 13.7) على ربح السهم 4.31.",
-  "lines_ar": [
-    "ربح السهم 4.20 محسوب على 12 شهر: أرباح سنة 2025 من القوائم المجمعة (2,189.3 مليون، صفحة 6) زائد 9 شهور 2026 (2,637.7) ناقص 9 شهور 2025 (1,658.2)، وبعد شيل بنود 9 شهور 2026 اللي مش متكررة (مكسب بيع أصول ثابتة 560.0 مليون وغيره) بعد الضريبة.",
-    "مفيش شركات سجاد مقيدة في البورصة المصرية للمقارنة؛ للمرجع بس موهوك الأمريكية مكررها حوالي 17.0 (موقع كومبانيز ماركت كاب، نوفمبر 2026)، ومش داخلة في حساب النطاق.",
-    "السعر يساوي مكرر ربحية حوالي 5.6، أقل من الحد الأدنى للنطاق (مكرر 8.9).",
-    "القيمة الدفترية للسهم 32.52 ارتفعت أساسًا من فروق ترجمة القوائم (حوالي 61% من حقوق الملكية)، فالسعر يساوي مكرر قيمة دفترية حوالي 0.75.",
-    "هامش مجمل الربح 13.3% في 9 شهور 2026 مقابل 12.0% في 9 شهور 2025 (حسابنا من القوائم)."
-  ],
-  "confidence_ar": "ثقة ضعيفة جدًا: النطاق مبني على مكررات السوق كله مش شركات مشابهة، وربح 2025 من خبر، وبنود 2025 غير المتكررة ما اتشالتش.",
-  "confidence_level": "very_weak_to_weak",
-  "sources": [
-    {
-      "label": "قوائم النساجون الشرقيون المجمعة 9 شهور حتى 30 سبتمبر 2026",
-      "url": "https://foudalens.com/disclosures/ORWE.CA/",
-      "date": "2026-11"
-    },
-    {
-      "label": "أرباح 2025: 2.26 مليار (معلومات مباشر)",
-      "url": "https://www.mubasher.info/news/4562692/",
-      "date": "2026-03-01"
-    },
-    {
-      "label": "موهوك المكرر 17.0 (كومبانيز ماركت كاب)",
-      "url": "https://companiesmarketcap.com/mohawk-industries/pe-ratio/",
-      "date": "2026-11"
-    },
-    {
-      "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
-      "url": "https://startamarkets.com/api/v1/egx/stock/ORWE",
-      "date": "2026-11-26"
-    }
-  ],
-  "open_caveats": [
-    "FY2025 2,260m is a news figure and its attributable status is unconfirmed; FY25 one-offs not removed",
-    "fallback multiples are market-wide, not peers",
-    "no pending bonus/split found in free news as of 2026-11-29"
-  ],
-  "below_range_pct": -37.53,
-  "base_date": "2026-11-26",
-  "mult_date": null
+  {
+   "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
+   "url": "https://startamarkets.com/api/v1/egx/stock/ORWE",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "FY2025 2,260m is a news figure and its attributable status is unconfirmed; FY25 one-offs not removed",
+  "fallback multiples are market-wide, not peers",
+  "no pending bonus/split found in free news as of 2026-11-29"
+ ],
+ "below_range_pct": -37.53,
+ "base_date": "2026-11-26",
+ "mult_date": null
 }
