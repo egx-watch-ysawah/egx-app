@@ -42,7 +42,7 @@ jobs:
           python3 - <<'EOF'
           import json, subprocess
           files = subprocess.check_output(['git','diff','--name-only'], text=True).split()
-          allowed = {'news_as_of_ar', 'news_disclosure_ar', 'news_checks_ar'}
+          allowed = {'news_as_of_ar', 'news_disclosure_ar', 'news_checks_ar', 'news_total'}
           for f in files:
               old = json.loads(subprocess.check_output(['git','show','HEAD:'+f], text=True))
               new = json.load(open(f, encoding='utf-8'))
