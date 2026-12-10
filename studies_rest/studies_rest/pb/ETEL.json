@@ -21,7 +21,41 @@
     "basis": "TTM = 22,550.0 مليون (سنة 2025) + 24,382.8 (9 شهور 2026) ناقص 16,968.5 (9 شهور 2025) = 29,964.3 مليون جنيه على 1,707.07 مليون سهم",
     "shares": 1707071600,
     "shares_status": "1,707,071,600 سهم من ملاحظة 12 في قوائم 30 سبتمبر 2026؛ مفيش أسهم مجانية أو تجزئة معلقة",
-    "attributable_status": "صافي ربح مساهمي الشركة الأم، مؤكد من القوائم (ملاحظة 12)"
+    "attributable_status": "صافي ربح مساهمي الشركة الأم، مؤكد من القوائم (ملاحظة 12)",
+    "legs": [
+      {
+        "name": "FY2025",
+        "profit_m": 22550.0,
+        "source_kind": "filing",
+        "source_url": "https://chiefcapitalco.com/wp-content/uploads/companydata/egx-egyptian-stock-exchange/it-and-media-and-communication-services/financialstatements.pdfs/telecom-egypt/telecom-egypt_2025.pdf",
+        "period_from": "2025-01-01",
+        "period_to": "2025-12-31",
+        "verified": true,
+        "source_note": "audited consolidated statements FY2025, income statement page 3: net profit for the year for shareholders of the company 22,554,632 thousand, non-controlling interest 23,431, total 22,578,063. Card prints 22,550.0, the same figure rounded to the nearest 10m. Read from an EGX filing mirror (chiefcapitalco.com), not the issuer's own copy, because ir.te.eg did not respond.",
+        "issuer_url": "https://ir.te.eg/IRMedia/Financial_Information/EAS_Consolidated_Statement/2026/EAS_Consolidated_Statement38a2837b-8610-4c24-aa82-ac57ea993e7e.pdf",
+        "tie_note": "second host, same figure: Zawya carrying Arab Finance, 26 February 2026, reported consolidated net profit attributable to shareholders of EGP 22.554bn for 2025"
+      },
+      {
+        "name": "9M2026",
+        "profit_m": 24382.8,
+        "source_kind": "filing",
+        "source_url": "https://foudalens.com/disclosures/ETEL.CA/financial_statement/2026-11-12_297456_2.pdf",
+        "period_from": "2026-01-01",
+        "period_to": "2026-09-30",
+        "verified": true,
+        "source_note": "interim consolidated statements for the nine months ended 30 September 2026, lodged 12 November 2026, profit or loss page 2 (PDF page 6), EGP thousands: net profit for the period 24,342,921; attributable to shareholders of the holding company 24,382,830; non-controlling interest (39,909). Arabic scan read as an image. Card prints 24,382.8."
+      },
+      {
+        "name": "9M2025",
+        "profit_m": 16968.5,
+        "source_kind": "filing",
+        "source_url": "https://foudalens.com/disclosures/ETEL.CA/financial_statement/2026-11-12_297456_2.pdf",
+        "period_from": "2025-01-01",
+        "period_to": "2025-09-30",
+        "verified": true,
+        "source_note": "same statement, comparative column: net profit 16,987,151; attributable to shareholders of the holding company 16,968,461; non-controlling interest 18,690. Card prints 16,968.5."
+      }
+    ]
   },
   "multiples": {
     "low": 8.9,

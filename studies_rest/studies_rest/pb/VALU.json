@@ -17,10 +17,42 @@
   "above_range_pct": 0.7,
   "eps": {
     "main": 0.4527,
-    "basis": "ربح آخر 12 شهر = 764 مليون (سنة 2025) + 731 (9 شهور 2026) ناقص 541.5 (9 شهور 2025) = 953.5 مليون جنيه على 2,106.36 مليون سهم",
+    "basis": "ربح آخر 12 شهر = 764 مليون (سنة 2025) + 731 (9 شهور 2026) ناقص 541.4 (9 شهور 2025) = 953.6 مليون جنيه على 2,106.36 مليون سهم",
     "shares": 2106356400,
     "shares_status": "2,106,356,400 سهم، مشتقة من القيمة السوقية على السعر في بيانات السوق؛ مفيش أسهم مجانية أو تجزئة معلقة",
-    "attributable_status": "صافي ربح عائد لمساهمي الشركة الأم؛ حقوق الأقلية مش مؤثرة على الأساس"
+    "attributable_status": "صافي ربح عائد لمساهمي الشركة الأم؛ حقوق الأقلية مش مؤثرة على الأساس",
+    "legs": [
+      {
+        "name": "FY2025",
+        "profit_m": 764.0,
+        "source_kind": "release",
+        "source_url": "https://www.zawya.com/en/capital-markets/equities/egypt-u-consumer-finances-2025-consolidated-profit-leaps-80-8-yoy-355338",
+        "period_from": "2025-01-01",
+        "period_to": "2025-12-31",
+        "verified": false,
+        "source_note": "FY2025 consolidated net profit attributable to the parent 764,390,000 as reported. FY2025 consolidated statements are not in the FoudaLens archive, which starts in 2026, so this leg rests on the reported result and not on a filing I could open."
+      },
+      {
+        "name": "9M2026",
+        "profit_m": 731.0,
+        "source_kind": "filing",
+        "source_url": "https://foudalens.com/disclosures/VALU.CA/financial_statement/2026-11-16_297958_2.pdf",
+        "period_from": "2026-01-01",
+        "period_to": "2026-09-30",
+        "verified": true,
+        "source_note": "consolidated income statement, page 5: profit attributable to owners of the company 730,762,824; non-controlling interest 13,761; EPS 0.35. Scan read as an image."
+      },
+      {
+        "name": "9M2025",
+        "profit_m": 541.4,
+        "source_kind": "filing",
+        "source_url": "https://foudalens.com/disclosures/VALU.CA/financial_statement/2026-11-16_297958_2.pdf",
+        "period_from": "2025-01-01",
+        "period_to": "2025-09-30",
+        "verified": true,
+        "source_note": "same statement, comparative column: attributable to owners 541,431,138; non-controlling interest 9,700; EPS 0.26. Corrected from 541.5 to 541.4 so the printed arithmetic ties: 764 + 731 - 541.4 = 953.6."
+      }
+    ]
   },
   "multiples": {
     "low": 17.7175,

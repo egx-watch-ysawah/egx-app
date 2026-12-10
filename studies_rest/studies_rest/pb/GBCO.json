@@ -39,15 +39,17 @@
         "name": "FY2025",
         "profit_m": 2880.0,
         "source_url": "https://ir.gb-corporation.com/media/earnings/releases/GB_Corp_ER_4Q25-_E_-_Final.pdf",
-        "source_kind": "filing",
+        "source_kind": "release",
         "period_from": "2025-01-01",
-        "period_to": "2025-12-31"
+        "period_to": "2025-12-31",
+        "preferred_source_url": "https://ir.gb-corporation.com/media/fundamentals/statements/GB_Corp_Consolidated_E_31_December_2025..pdf",
+        "preferred_source_note": "audited consolidated statements for the year ended 31 December 2025, the preferred source for the annual leg; the file on the company's site did not open when read, so the leg figure is taken from the 4Q25 release"
       },
       {
         "name": "9M2025",
         "profit_m": 2423.1,
         "source_url": "https://ir.gb-corporation.com/media/earnings/releases/GB_Corp_ER_3Q26-_E_-_Final_0JRPUdZ.pdf",
-        "source_kind": "filing",
+        "source_kind": "release",
         "period_from": "2025-01-01",
         "period_to": "2025-09-30"
       },
@@ -55,7 +57,7 @@
         "name": "9M2026",
         "profit_m": 2086.5,
         "source_url": "https://ir.gb-corporation.com/media/earnings/releases/GB_Corp_ER_3Q26-_E_-_Final_0JRPUdZ.pdf",
-        "source_kind": "filing",
+        "source_kind": "release",
         "period_from": "2026-01-01",
         "period_to": "2026-09-30"
       }
