@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNotTraded, arD } from './StockStatus';
 import { useLivePrices } from '../livepx';
 import { isRemoved } from '../removedCodes';
+import { TMO_MS, fetchT } from '../net';
 
 // One source of truth for who is listed and how many: universe.json. The live feed only adds prices, never membership.
 export type Uni = { ok: boolean; total: number; n30: number; n70: number; nO: number; asOf: string; s30: Set<string>; s70: Set<string>; sO: Set<string>; canon: (c: string) => string; hidden: Set<string> } | null;
@@ -25,7 +26,19 @@ export const buildUni = (j: any): Uni => {
   const ok = clean && Number.isInteger(j.total) && (j.total === sum || j.total === sum + dropped);
   return { ok, total: sum, n30: s30.size, n70: s70.size, nO: sO.size, asOf: typeof j.as_of === 'string' ? j.as_of : '', s30, s70, sO, canon, hidden };
 };
-export const getUni = (): Promise<Uni> => P || (P = fetch('universe.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(buildUni));
+// A universe that never answers must not hold a stock page on its loading line forever: one request, one hard
+// deadline, and a slow flag that lets the page tell the reader it is still waiting instead of saying nothing.
+let uniSlow = false; const uniSubs = new Set<() => void>();
+const markSlow = (v: boolean) => { if (uniSlow !== v) { uniSlow = v; uniSubs.forEach(f => f()); } };
+export function useUniSlow(): boolean {
+  const [, t] = useState(0);
+  useEffect(() => { const f = () => t(x => x + 1); uniSubs.add(f); return () => { uniSubs.delete(f); }; }, []);
+  return uniSlow;
+}
+export const getUni = (): Promise<Uni> => P || (P = (() => {
+  const slow: any = setTimeout(() => markSlow(true), Math.round(TMO_MS / 2));
+  return fetchT('universe.json?t=' + Date.now()).then(r => (r.ok ? r.json() : null)).catch(() => null).then(b => { clearTimeout(slow); markSlow(false); return buildUni(b); });
+})());
 // A code is listed only when universe.json has it (after alias and removal rules). Used by the stock route: anything else shows the one not-found page.
 export const notListed = (u: Uni | undefined, code: string): boolean => !!u && (isRemoved(code) || !(u.s30.has(u.canon(code)) || u.s70.has(u.canon(code)) || u.sO.has(u.canon(code))));
 // undefined while loading, null when missing or malformed, otherwise the checked universe (u.ok false = counts do not add up, show no number).
