@@ -136,9 +136,6 @@ jobs:
           set -o pipefail   # the default shell has no pipefail: without it the gate's exit 1 was swallowed by tee and the run went on to the data commit
           python3 scripts/ranges_consistency.py | tee /tmp/ranges_consistency.out
           cat /tmp/ranges_consistency.out >> "$GITHUB_STEP_SUMMARY"
-      - name: 5c. The withdrawal log (every card that stopped printing a range since the last build is written down before the commit)
-        if: steps.gate.outputs.run == 'true'
-        run: python3 scripts/withdrawal_watch.py .
       - name: 6. Data checks before the data commit (the store, the session, the flags, the rule tests)
         if: steps.gate.outputs.run == 'true'
         run: |
@@ -204,6 +201,25 @@ jobs:
           git add fairvalue studies_rest
           git diff --cached --quiet && { echo "nothing changed in the card text"; exit 0; }
           git commit -q -m "cards: close build $S"
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
+          echo "push failed 3 times"; exit 1
+      # The withdrawal record must not depend on a stage that can fail. It runs after the data commit and after 7b,
+      # whatever step 7 decided (!cancelled(), not success()), reads the cards as the build left them in the working
+      # tree, and commits ONLY fairvalue/withdrawal_log.json in a commit of its own. A night the card checks refuse the
+      # card text still lands the record. It is not continue-on-error: a crash in it turns the run red, and nothing
+      # after it is held (step 8 and the issue steps use !cancelled() / failure()). Caveat, on purpose: on a night 7b
+      # is held, the log says a card was withdrawn that the site has not yet published; the log records what the
+      # build computed, and the run summary of step 7 says whether the card text went out.
+      - name: 7c. The withdrawal log, its own commit, whatever the card checks did
+        id: wwatch
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' && steps.commit_data.outcome == 'success' }}
+        run: |
+          S="${{ steps.gate.outputs.session }}"
+          python3 scripts/withdrawal_watch.py .
+          git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
+          git add fairvalue/withdrawal_log.json
+          git diff --cached --quiet && { echo "withdrawal log unchanged"; exit 0; }
+          git commit -q -m "withdrawals: close build $S" -- fairvalue/withdrawal_log.json
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
           echo "push failed 3 times"; exit 1
       # A gate whose job is to shout about stale cards must run whether or not the card checks passed. It used to
