@@ -106,6 +106,15 @@ jobs:
           python3 scripts/csag_close_step.py "$PWD" "$S"   # CSAG is a hold-type row: moves its price, headline and slim row to the session close (warns and leaves it when the price leaves the lowest 15 percent of the band)
           python3 scripts/market_multiple_card.py --root . --out /tmp/mmc_full.json
           python3 scripts/mmc_refresh.py . /tmp/mmc_full.json scripts/v19_strip_dto.py
+      # A line the reprice could not author is stated here, in the run log and in the step summary, instead of being
+      # left to a count of a log key that dies with the runner. Reports, never fails the build: a missing log is said
+      # out loud as unknown, and no reporting step may take today's close down.
+      - name: 5a. Frozen card lines (every line the reprice kept instead of re-rendering it, with the text that stayed)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: |
+          python3 scripts/pb_skip_report.py /tmp/pb_reprice_log.json | tee /tmp/pb_skip_report.md
+          cat /tmp/pb_skip_report.md >> "$GITHUB_STEP_SUMMARY"
       - name: 5b. Price signals (شرارة), after the unconfirmed flags it reads (ranges.json price_unconfirmed)
         if: steps.gate.outputs.run == 'true'
         run: python3 scripts/signals_gen.py
