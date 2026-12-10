@@ -47,3 +47,13 @@ Order of work: precision first, then the token, both before a close. After both,
 A script file passed to the browser is capped at 262,144 bytes, so a whole-file replace cannot carry a file like `fairvalue/card_templates.json` (436,325 bytes). Do not try: the edit silently never runs and the hour is gone.
 
 Do this instead. Open the editor page, read the buffer with `view.state.doc.toString()`, find the row by its key, bound the window at the next row key, check each string you intend to change appears exactly once inside that window, dispatch only those ranges, then hash the **whole buffer** and compare it with the sha256 of the locally edited file. Submit only on an exact match. Proof: GBCO's row, 2026-12-10, whole-buffer sha256 `6e27364c7780f62ee1f32fe0c6a1c8599e83d6de58d014ccfcd21709e358e622` matched the local file before the commit went in.
+
+## 2026-12-10 — Three page states that read alike unless you name the route
+
+A study page is drawn from the card, so the page and the card can disagree in two directions, and the app has a different sentence for each state:
+
+1. `#/s/CODE` — the page. Renders the study from the card.
+2. `#/CODE` — a bare code. The app only knows `#/s/CODE`, so it answers «اللينك ده مش معروف عندنا». This is not a missing page; it is the wrong address.
+3. `#/s/CODE` on a code with no store row at all — «اللينك ده قديم أو الصفحة اتشالت». SIDC and EEPM answer this. CME joined them on 2026-12-10: its list badge reads ready while the page says the page is gone.
+
+Read a missing page off the bare route and it looks like state 3, which is how three existing pages were reported as absent on 2026-12-10. The check, every time: open `#/s/CODE`, quote the sentence the page gives, and name the route in the report. A bare code and a code under `/s/` are different addresses.
