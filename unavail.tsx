@@ -1,4 +1,5 @@
 import { unReason, unShort } from './valuationGuard';
+import { NAMES, NAME_UNRESOLVED } from './canonicalNames';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from './shim';
 import { useUni, UniSub } from './ui2026/Universe';
@@ -12,6 +13,10 @@ type St = { map: Record<string, UnRow>; rows: UnRow[]; ready: string[]; names: R
 const bust = () => Math.floor(Date.now() / 300000);
 const getJ = (u: string): Promise<any> => fetch('studies_rest/studies_rest/' + u + '?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 const getF = (u: string): Promise<any> => fetch('fairvalue/' + u + '?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+// /#/all labels a row with the name the pipeline resolved, and only with that name. A code NAME_UNRESOLVED holds
+// back prints its code: withholding is the pipeline's more recent judgement, and a display fallback is not the
+// place to overturn it. Do not widen this to company_names.json - that would name the withheld rows.
+const pipelineName = (c: string) => (!NAME_UNRESOLVED.has(c) && NAMES[c]) || '';
 let cache: Promise<St> | null = null;
 const load = (): Promise<St> => cache || (cache = Promise.all([getJ('unavailable.json'), getJ('pages/index.json'), getJ('ready_names.json'), getJ('card_codes.json'), getF('ranges_slim.json'), getF('card_status.json'), fetch('files_index.json?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null)]).then(([u, ix, nm, cc, sl, cst, fi]) => {
   const rows: UnRow[] = Array.isArray(u) ? u.filter((r: any) => r && r.code && r.reason_ar) : [];
@@ -59,12 +64,12 @@ export function AllStocks() {
       // Membership and count come from universe.json; the study files only add names and reasons.
       const rs = new Set(st.ready.map(U.canon)); const m2: Record<string, UnRow> = {};
       st.rows.forEach(r => { const c = U.canon(String(r.code).toUpperCase()); if (!m2[c] || String(r.code).toUpperCase() === c) m2[c] = r; });
-      return [...U.s30, ...U.s70, ...U.sO].map(c => { const u = m2[c] || null; return { code: c, name: st.names[c] || (u && u.name_ar) || (/^EGS/i.test(c) ? '' : c), un: rs.has(c) ? null as UnRow | null : u, ok: rs.has(c) }; }).sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+      return [...U.s30, ...U.s70, ...U.sO].map(c => { const u = m2[c] || null; return { code: c, name: st.names[c] || (u && u.name_ar) || pipelineName(c) || (/^EGS/i.test(c) ? '' : c), un: rs.has(c) ? null as UnRow | null : u, ok: rs.has(c) }; }).sort((a, b) => a.name.localeCompare(b.name, 'ar'));
     }
     const rs = new Set(st.ready);
-    const un = st.rows.filter(r => !rs.has(String(r.code).toUpperCase())).map(r => ({ code: String(r.code).toUpperCase(), name: r.name_ar || r.code, un: r, ok: false }));
+    const un = st.rows.filter(r => !rs.has(String(r.code).toUpperCase())).map(r => ({ code: String(r.code).toUpperCase(), name: r.name_ar || pipelineName(String(r.code).toUpperCase()) || r.code, un: r, ok: false }));
     const unc = new Set(un.map(x => x.code));
-    const rd = st.ready.filter(c => !unc.has(c)).map(c => ({ code: c, name: st.names[c] || c, un: null as UnRow | null, ok: true }));
+    const rd = st.ready.filter(c => !unc.has(c)).map(c => ({ code: c, name: st.names[c] || pipelineName(c) || c, un: null as UnRow | null, ok: true }));
     return [...rd, ...un].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
   }, [st, U]);
   const nq = normQ(q);
