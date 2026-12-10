@@ -16,6 +16,13 @@ export type LiveFile = { fetched_at_utc: string; source?: string; session_date?:
 import { getIndex } from './sharedidx';
 import { loadStoreIndex, refFromStoreIndex } from './storeindex';
 let cur: LiveFile = null; let lastAt = 0; let busy = false; const subs = new Set<(f: LiveFile) => void>(); let timer: any = null;
+// The loader's own health, so the page can stop claiming it is still working. fails counts consecutive failures;
+// lastOkAt is when a good file last landed, which is the only honest way to say how old what the reader sees is.
+let fails = 0; let lastOkAt = 0; let stalled = false; const healthSubs = new Set<() => void>(); const notifyHealth = () => healthSubs.forEach(f => f());
+export const FEED_FAIL_LIMIT = 3; // after this many failures in a row the page says so instead of spinning
+// One whole attempt gets this long, reference fetch and prices fetch alike. A request that never settles is the
+// worst case for a reader: without a deadline the page keeps claiming it is loading and never says anything.
+export const FEED_TIMEOUT_MS = 8000;
 // Last-session close for stocks that are not in the bundled data: idx/index.json rows {code, close, date}. Used only as the day-change reference and the sanity check.
 export const IDXREF: Record<string, [number, string]> = {}; let refTried = 0;
 async function loadRef() {
@@ -24,9 +31,36 @@ async function loadRef() {
   try { const si = await loadStoreIndex(); const r = refFromStoreIndex(si, new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })); Object.keys(r).forEach(k => { IDXREF[k] = r[k]; }); } catch { /* the idx reference stays */ }
 }
 async function load() {
-  if (busy || Date.now() - lastAt < 4000) return; busy = true; lastAt = Date.now(); await loadRef();
-  try { const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 8000); let r: Response; try { r = await fetch(LIVE_PRICES_URL + '?t=' + Date.now(), { cache: 'no-store', signal: ac.signal }); } finally { clearTimeout(to); } if (r.ok) { const j = await r.json(); if (j && j.prices && typeof j.fetched_at_utc === 'string') { cur = j; subs.forEach(f => f(cur)); } } } catch { /* keep the last good file */ }
-  busy = false;
+  if (busy || Date.now() - lastAt < 4000) return;
+  busy = true; lastAt = Date.now();
+  // The latch clears in finally, whatever happens: a throw before it used to leave busy true for the rest of the
+  // session, so every retry returned immediately and the page sat on its spinner without ever trying again.
+  let timedOut = false;
+  try {
+    // The reference fetch is best effort, so a stall there cannot hold the prices attempt hostage: past the
+    // deadline the prices fetch runs anyway and the reference fills in later if it lands.
+    await Promise.race([loadRef().catch(() => {}), new Promise(res => setTimeout(res, FEED_TIMEOUT_MS))]);
+    const ac = new AbortController(); const to = setTimeout(() => { timedOut = true; ac.abort(); }, FEED_TIMEOUT_MS);
+    let r: Response;
+    try { r = await fetch(LIVE_PRICES_URL + '?t=' + Date.now(), { cache: 'no-store', signal: ac.signal }); } finally { clearTimeout(to); }
+    if (!r.ok) throw new Error('live_prices.json answered ' + r.status);
+    const j = await r.json();
+    if (!(j && j.prices && typeof j.fetched_at_utc === 'string')) throw new Error('live_prices.json has no prices block');
+    cur = j; lastOkAt = Date.now();
+    if (fails || stalled) { fails = 0; stalled = false; notifyHealth(); }
+    subs.forEach(f => f(cur));
+  } catch (e) {
+    fails++; if (timedOut) stalled = true;
+    // logged, not swallowed: the console is the only place a silent retry loop shows its work
+    console.warn('[live_prices] load failed (' + fails + ' in a row' + (timedOut ? ', no answer in ' + FEED_TIMEOUT_MS + 'ms' : '') + ')', e);
+    notifyHealth();
+  } finally { busy = false; }
+}
+// Health as the page sees it: how many loads failed in a row, and when a good file last landed.
+export function useFeedHealth(): { fails: number; lastOkAt: number; stalled: boolean } {
+  const [, tick] = useState(0);
+  useEffect(() => { const f = () => tick(x => x + 1); healthSubs.add(f); return () => { healthSubs.delete(f); }; }, []);
+  return { fails, lastOkAt, stalled };
 }
 export function useLivePrices(): LiveFile {
   useTvFile(); // loads tv_close_rows.json for the shared base rule
