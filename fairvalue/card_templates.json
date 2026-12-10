@@ -3721,8 +3721,8 @@
     "bvps_source": null
    },
    "slots_used": {},
-   "conditioned_sentences": 0,
-   "templated": false,
+   "conditioned_sentences": 4,
+   "templated": true,
    "index_map": {
     "lines_ar": [
      0,
@@ -3732,7 +3732,7 @@
     ]
    },
    "fields": {
-    "headline_ar": "",
+    "headline_ar": "{{if:marker=below,edge=low}}السعر {price:2} ({price_date:0}) عند قاع النطاق التقريبي ({low:2} إلى {high:2})، والفرق {below_pct:1}% أصغر من عرض النطاق {width:1}%.{{/if}} {{if:marker=below,notedge=low}}السعر {price:2} ({price_date:0}) أقل من النطاق التقريبي ({low:2} إلى {high:2}) بحوالي {below_pct:1}%.{{/if}} {{if:marker=inside}}السعر {price:2} ({price_date:0}) جوه النطاق التقريبي ({low:2} إلى {high:2}).{{/if}} {{if:marker=above}}السعر {price:2} ({price_date:0}) فوق النطاق التقريبي ({low:2} إلى {high:2}) بحوالي {above_pct:1}%.{{/if}}",
     "method_ar": "الطريقة: مكرر الربحية (السعر على ربح السهم) من 8.9 لـ 13.7 مرة على ربح السهم 2.3431، باستخدام مكررات البورصة غير المالية المرجعية.",
     "lines_ar": [
      "أرباح 9 شهور 2026: 2.09 مليار (انخفاض 13.9%)، وحسب إفصاح الشركة السبب تكاليف تمويل أعلى ومخصصات أكبر وضغط نشاط السيارات الإقليمي؛ الربع الثالث لوحده نما 9.9%.",
