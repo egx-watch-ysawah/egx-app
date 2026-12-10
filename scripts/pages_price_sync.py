@@ -62,12 +62,16 @@ def fmt(value, like):
 
 
 def tol(lit):
-    return 0.5 * (10 ** -decs(lit)) + 1e-9
+    return 0.5 * (10 ** -decs(lit)) * 1.02 + 1e-9
 
 
 def same(value, lit):
+    """One rounding rule for the page and the card: price_sync's (half the printed unit plus a hair). The
+    0.15% of the value that used to be added here on top of that half unit was wider than the printed unit
+    itself once the unit was a whole number: 14.49 passed as "15%", 320.3 passed as "321" and 60.4% passed
+    as "61%", so the page kept a figure the card had already moved off."""
     v = num(lit)
-    return value is not None and v is not None and abs(value - v) <= tol(lit) + 0.0015 * abs(v)
+    return value is not None and v is not None and abs(value - v) <= tol(lit)
 
 
 def card_date(d):
