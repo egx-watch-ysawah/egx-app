@@ -153,7 +153,7 @@ def pdf_links(it):
     return out
 
 
-def build(code, items, now, max_items):
+def build(code, items, now, max_items, window_days=30):
     rows = []
     for it in items:
         if not own(code, it):
@@ -188,12 +188,15 @@ def build(code, items, now, max_items):
     # The old frame read "N إفصاح من <first> لحد <last>", which a reader takes as the window that was
     # searched rather than the list that was found. This says what it is: how many, the newest one and its
     # day, and the oldest day only when it differs. Same fields, same date format.
+    # The window is named in the sentence. Without it "4 إفصاحات" reads as the company's own count,
+    # when it is what we found inside the days we searched: COMI has 11 in six months and the page
+    # said 4, because the window starts thirty days back and the reader cannot see the cut.
     if len(rows) == 1:
-        head = 'قرأنا الإفصاحات الرسمية من البورصة: إفصاح واحد، وهو %s يوم %s.' % (
-            rows[0]['subject'], ar_date(d_last))
+        head = 'قرأنا الإفصاحات الرسمية من البورصة في آخر %d يوم: إفصاح واحد، وهو %s يوم %s.' % (
+            window_days, rows[0]['subject'], ar_date(d_last))
     else:
-        head = 'قرأنا الإفصاحات الرسمية من البورصة: %d إفصاحات، أحدثها %s يوم %s' % (
-            len(rows), rows[0]['subject'], ar_date(d_last))
+        head = 'قرأنا الإفصاحات الرسمية من البورصة في آخر %d يوم: %d إفصاحات، أحدثها %s يوم %s' % (
+            window_days, len(rows), rows[0]['subject'], ar_date(d_last))
         if d_first.date() != d_last.date():
             head += '، وأقدمها يوم %s' % ar_date(d_first)
         head += '.'
@@ -207,6 +210,40 @@ def build(code, items, now, max_items):
         'news_total': len(rows),
         'news_checks_ar': checks,
     }, len(rows)
+
+
+def stamp(it):
+    """An item's own timestamp, or None when the feed sends one we cannot read."""
+    try:
+        return datetime.strptime(it['dateStamp'], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=CAIRO)
+    except Exception:
+        return None
+
+
+def newest_stamp(items):
+    ds = [d for d in (stamp(it) for it in items) if d]
+    return max(ds) if ds else None
+
+
+def load_holidays(root):
+    """The exchange's own closure list: the same egx_holidays.json the rest of the repo reads."""
+    try:
+        with open(os.path.join(root, 'egx_holidays.json'), encoding='utf-8') as f:
+            return set(json.load(f).get('dates') or [])
+    except Exception:
+        return set()
+
+
+def session_before(day, n, hol):
+    """The day n EGX sessions before `day`. Friday and Saturday are not sessions and neither is a
+    date in egx_holidays.json. Counting with timedelta(days=n) instead would call every Saturday
+    stale, and a guard that cries wolf on Saturdays gets switched off."""
+    cur, left = day, n
+    while left > 0:
+        cur -= timedelta(days=1)
+        if cur.weekday() not in (4, 5) and cur.isoformat() not in hol:
+            left -= 1
+    return cur
 
 
 def main():
@@ -223,6 +260,7 @@ def main():
     d_from = (now - timedelta(days=a.days)).strftime('%Y-%m-%d')
 
     built, failed = {}, []
+    feed_newest = None
     counts, feed_items, feed_codes = {}, 0, 0
     if a.all:
         codes = sorted(p[:-5] for p in os.listdir('%s/studies_rest/studies_rest/pages' % a.root)
@@ -238,9 +276,10 @@ def main():
             if c:
                 by_code.setdefault(c, []).append(it)
         feed_items, feed_codes = len(feed), len(by_code)
+        feed_newest = newest_stamp(feed)
         print('feed: %d items, %d companies, %d page files' % (len(feed), len(by_code), len(codes)))
         for code in codes:
-            res = build(code, by_code.get(code, []), now, a.max_items)
+            res = build(code, by_code.get(code, []), now, a.max_items, a.days)
             if res is None:
                 continue
             built[code] = res[0]
@@ -249,7 +288,10 @@ def main():
     for code in [c.strip().upper() for c in a.codes.split(',') if c.strip()]:
         try:
             items = fetch_items(code, d_from, d_to)
-            res = build(code, items, now, a.max_items)
+            cand = newest_stamp(items)
+            if cand and (feed_newest is None or cand > feed_newest):
+                feed_newest = cand
+            res = build(code, items, now, a.max_items, a.days)
         except PullError as e:
             print('FAIL %s: %s' % (code, e), file=sys.stderr)
             failed.append(code)
@@ -267,8 +309,23 @@ def main():
     # December 2026. Zero written is not a failure on its own: a quiet night with an empty feed is a quiet
     # night. The failure is a feed that carried disclosures and wrote none of them.
     disclosures = sum(counts.values())
-    print('آخر تشغيل كتب %d إفصاح في %d صفحة (feed %d items, %d companies)'
-          % (disclosures, len(built), feed_items, feed_codes))
+    print('آخر تشغيل كتب %d إفصاح في %d صفحة (feed %d items, %d companies، أحدث إفصاح %s)'
+          % (disclosures, len(built), feed_items, feed_codes,
+             ar_date(feed_newest) if feed_newest else 'مفيش'))
+
+    # A feed that stops moving is the failure this line exists to catch: the pull writes nothing,
+    # prints a zero, and every gate calls it a quiet night. Three sessions, not three days, and
+    # counted off the exchange's own calendar so a weekend or a holiday is not a false alarm.
+    if a.all:
+        hol = load_holidays(a.root)
+        cutoff = session_before(now.date(), 3, hol)
+        if feed_newest is None:
+            print('FAIL: the feed came back empty; that is not a quiet night', file=sys.stderr)
+            return 4
+        if feed_newest.date() < cutoff:
+            print('FAIL: newest disclosure in the feed is %s, older than three sessions (cutoff %s)'
+                  % (feed_newest.date().isoformat(), cutoff.isoformat()), file=sys.stderr)
+            return 4
     if failed:
         print('nothing written: %s failed' % ','.join(failed), file=sys.stderr)
         return 2
@@ -298,3 +355,4 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+
