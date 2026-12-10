@@ -2,6 +2,19 @@
 
 Written by the publisher, newest first. One entry per defect that is real, reproducible and not yet fixed, with the date it was found and the thing that proves it. An entry leaves this file when it is fixed, and the commit that fixes it says which entry it closes.
 
+## 2026-12-10 — The build writes sentences the page will not show, and the guard replaces instead of annotating
+
+`valuationGuard.ts` line 3 holds `GUARDED_CODES`, 48 codes, with the comment "Closed local pilot contract". It was added on 1 Dec 2026 in `ea2768e9`, whose message is one line and carries no reason. Its data source is `status_projection.json` (`as_of` 2026-12-01): 34 `dto_codes` plus the codes that have no row in `market_multiple_cards.json`. That file's own `ownership` block says the DTO is authoritative for a code with a row and the projection is a label only for a code without one.
+
+`multiples.ts` does not follow that. Lines 107, 113, 168 and 306 return `safeLegacy(d)` for every guarded code except UTOP, which replaces the card outright: `headline_ar` becomes the generic review line, `price` and `range` become null. So the guard does not annotate a card, it substitutes for one, and the sentence the build wrote into that card is written for nobody.
+
+What a reader actually sees, checked on the live site on 10 Dec at build 09:52, five pages read directly:
+- 11 guarded codes have a `hold_only` row whose `sentence_ar` is a dated, sourced reason. The page shows it. ADRI: "13.78 last available close 8 Dec, no market multiple: the per-share figure is old", CAED: "one comparison company and the basis is not sensible", MOIN: "the close needs confirmation before we show any valuation".
+- 9 guarded codes carry a sourced label in `status_projection.json`. The page shows it. AMER verified live.
+- 15 guarded codes have a DTO row whose state is `market_multiple` but whose `sentence_ar` is empty, and no projection label. These print the generic "under review" line with no date and no path out: AFMC, AIFI, AMES, AMII, BIOC, CPME, DOMT, INFI, MENA, MMAT, MOED, SDTI, SNFC, VERT, ZEOT. AIFI and BIOC verified live; the rest by the same code path.
+
+So the defect is not that the app holds 48 codes. Where a reason exists the app is right and the build's sentence is wrong: for CAED the build publishes "above the range by 1679%" from inputs its own DTO calls not sensible. The defect is the 15 with no reason, and the implementation that discards a published sentence to print a generic one in its place.
+
 ## 2026-12-10 — Two renderers, one template grammar, and the reader sees the one that was behind
 
 `scripts/card_templates.py` writes the card text at build time. `multiples.ts` re-renders the same templates in the browser at draw time. They do not agree, and the one a reader sees is the one that was behind.
