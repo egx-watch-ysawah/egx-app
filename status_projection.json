@@ -287,6 +287,46 @@
    "source": "fairvalue/market_multiple_cards.json (no row), studies_rest/studies_rest/pb/OCPH.json basis, peer table and headline_ar, and the 7 Dec rebuild note",
    "state": "sourced_status_no_valuation",
    "verification": "written 7 Dec 2026 from the withdrawn band's own figures and the rebuild note; Arabic wording proposed, needs a native review"
+  },
+  "EASB": {
+   "display": "label_only",
+   "dto_row": false,
+   "label_ar": "التقييم مش معروض لحد ما نأكد إقفال السهم من مصدر تاني غير تريدينج فيو. ولما يرجع، خد بالك إن 20 مليون سهم مجانية موافقة عليها الجمعية في 9 أبريل 2026 ولسه مش مسجلة، فعدد الأسهم اللي محسوب عليه ربح السهم ممكن يتغير.",
+   "label_short_ar": "التقييم موقوف لحد ما يتأكد إقفال السهم من مصدر تاني.",
+   "state": "sourced_status_no_dto_row",
+   "verification": "written 10 Dec 2026 from the code's own card_status row, study file and the live page; needs a native Arabic read before it ships"
+  },
+  "EOSB": {
+   "display": "label_only",
+   "dto_row": false,
+   "label_ar": "التقييم مش معروض لحد ما نأكد إقفال السهم من مصدر تاني غير تريدينج فيو. والنطاق جاهز على القيمة الدفترية من قوائم 9 شهور، بس حقوق الملكية صغيرة جدا (12.12 مليون جنيه) وفيها فقرة لفت نظر عن الاستمرارية، فالأساس نفسه محتاج قراية.",
+   "label_short_ar": "التقييم موقوف لحد ما يتأكد إقفال السهم من مصدر تاني.",
+   "state": "sourced_status_no_dto_row",
+   "verification": "written 10 Dec 2026 from the code's own card_status row, study file and the live page; needs a native Arabic read before it ships"
+  },
+  "KWIN": {
+   "display": "label_only",
+   "dto_row": false,
+   "label_ar": "التقييم مش معروض لحد ما نأكد إقفال السهم من مصدر تاني غير تريدينج فيو، وجلسة 15 أبريل 2025 فيها طلوع 32% من غير إجراء على الأسهم نقدر نثبته. والنطاق جاهز على القيمة الدفترية من قوائم 9 شهور، ونقطة ضعفه إن أكبر زيادة في حقوق الملكية جاية من بيع أسهم خزينة مش من التشغيل.",
+   "label_short_ar": "التقييم موقوف لحد ما يتأكد الإقفال وسجل جلسة 15 أبريل 2025.",
+   "state": "sourced_status_no_dto_row",
+   "verification": "written 10 Dec 2026 from the code's own card_status row, study file and the live page; needs a native Arabic read before it ships"
+  },
+  "CRST": {
+   "display": "label_only",
+   "dto_row": false,
+   "label_ar": "التقييم مش معروض لحد ما نأكد إقفال السهم من مصدر تاني، وجلسة 22 سبتمبر 2025 نزلت 41% وطلعت 36% في اليوم اللي بعده ومفيش سجل جلسة يحسم إذا كانت الحركة حقيقية ولا تصحيح لتجزئة. النطاق جاهز على القيمة الدفترية من قوائم 30 سبتمبر المستقلة، ويرجع مع الإقفال المتأكد.",
+   "label_short_ar": "التقييم موقوف لحد ما يتأكد الإقفال وسجل جلسة 22 سبتمبر 2025.",
+   "state": "sourced_status_no_dto_row",
+   "verification": "written 10 Dec 2026 from the code's own card_status row, study file and the live page; needs a native Arabic read before it ships"
+  },
+  "NARE": {
+   "display": "label_only",
+   "dto_row": false,
+   "label_ar": "التقييم مش معروض لحد ما نأكد إقفال السهم من مصدر تاني، وجلسة 27 يونيو 2024 فيها حركة 4 أضعاف من غير سجل يقول إذا كانت تخفيض رأس مال ولا صف سعر غلط. والنطاق جاهز على القيمة الدفترية، بس معظم حقوق الملكية احتياطي إعادة تقييم 1,140.3 مليون بتقييم مكتب استشاري والشركة قابضة مش مطور عقاري.",
+   "label_short_ar": "التقييم موقوف لحد ما يتأكد الإقفال وسجل جلسة 27 يونيو 2024.",
+   "state": "sourced_status_no_dto_row",
+   "verification": "written 10 Dec 2026 from the code's own card_status row, study file and the live page; needs a native Arabic read before it ships"
   }
  }
 }
