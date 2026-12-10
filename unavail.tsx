@@ -72,8 +72,8 @@ export function AllStocks() {
   const cardBadge = (code: string) => {
     const sl0 = st.slim[code];
     if (st.held.has(code)) { const a = st.heldAsOf; const d = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(a) ? a.slice(8, 10) + '/' + a.slice(5, 7) : ''; return <span className="un-badge un-wip">{(unShort(code)?.short || 'التقييم موقوف') + (d ? ' · ' + d : '')}</span>; }
-    // A card with no store row renders on a price-only page, so its study is not published there yet. Say that, dated, instead of claiming a study the link does not show. True whether or not the card carries a band, and true whether or not the page-file list calls it ready.
-    if (sl0 && !st.stored.has(code)) { const a = String(sl0.as_of || ''); const d = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(a) ? a.slice(8, 10) + '/' + a.slice(5, 7) : ''; return <span className="un-badge">الدراسة جاهزة{d ? ' ' + d : ''}، والصفحة لسه مش منشورة</span>; }
+    // A card with no store row renders on a price-only page, so its study is not published there yet. Say that, and date the price, not the study: slim.as_of is a frozen field (it reads 26/11 on a study cut on 9/12), while price_date is the stored close the number actually stands on.
+    if (sl0 && !st.stored.has(code)) { const a = String(sl0.price_date || ''); const d = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(a) ? a.slice(8, 10) + '/' + a.slice(5, 7) : ''; return <span className="un-badge">الدراسة جاهزة، والصفحة لسه مش منشورة{d ? ' — السعر على إقفال ' + d : ''}</span>; }
     if (sl0 && sl0.status === 'range') return <span className="un-badge un-ok">دراسة متوافرة</span>;
     return sl0 ? <span className="un-badge">تقييم من غير نطاق</span> : <span className="un-badge">{unCat(null)}</span>;
   };
