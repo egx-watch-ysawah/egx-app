@@ -85,6 +85,11 @@ export function AllStocks() {
     <p className="eg-note">كل سهم بيفتح على صفحته. اللي مالوش دراسة متوافرة دلوقتي مكتوب جنبه حالته والسبب.</p>
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث في كل الأسهم" /></label>
     {rows.length === 0 && <p className="eg-note">مفيش سهم بالاسم ده.</p>}
-    {rows.map(x => <Link key={x.code} to={'/s/' + x.code} className="ix-r"><div className="un-top"><b>{x.name}</b><small dir="ltr">{/^EGS/i.test(x.code) ? '' : x.code}</small></div>{x.un ? <UnNote r={x.un} /> : x.ok && st.stored.has(x.code) ? <span className="un-badge un-ok">دراسة متوافرة</span> : cardBadge(x.code)}</Link>)}
+    // A row with no resolved name prints the code once, not twice: the bold is the name and the small text is the code,
+    // so a code used as the name printed «AFDIAFDI» on 61 of 228 rows (10 December 2026 build).
+    // Do not fill those rows from company_names.json: the codes that carry a name in the manifest yet print doubled
+    // (AIFI ARAB ASPI ATLC BTFH CLHO CNFN DAPH EBSC LCSW OFH OIH SDTI TAQA ZEOT) are the ones the name pipeline holds
+    // back, so that shortcut puts a withheld name in front of a reader. Names arrive through name_contract.json.
+    {rows.map(x => <Link key={x.code} to={'/s/' + x.code} className="ix-r"><div className="un-top">{x.name && x.name !== x.code ? <b>{x.name}</b> : null}<small dir="ltr">{/^EGS/i.test(x.code) ? '' : x.code}</small></div>{x.un ? <UnNote r={x.un} /> : x.ok && st.stored.has(x.code) ? <span className="un-badge un-ok">دراسة متوافرة</span> : cardBadge(x.code)}</Link>)}
   </div>;
 }
