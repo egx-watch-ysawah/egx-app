@@ -11,7 +11,7 @@ import { OpportunityCard } from './OpportunityCard';
 import { useUni, UniSub } from './Universe';
 import { useLiveStore, overlayRows, useStoreReady } from '../livestore';
 import { useTvFile, tvCov, tvPhrase, tvAllFinalWord } from '../tvclose';
-import { useLivePrices, marketCountAr } from '../livepx';
+import { useLivePrices, marketCountAr, useFeedHealth, FEED_FAIL_LIMIT } from '../livepx';
 import { PriceStale, valueDay } from './PriceStale';
 
 const INDICES_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/indices.json';
@@ -60,8 +60,14 @@ export function HomePanel() {
   }, []);
   // One shared price layer: in session, every row the store has a verified price and change for is live (N of M); the rest are left out, never mixed in as close rows.
   const st = useLiveStore(); const ready = useStoreReady(); const tvf = useTvFile(); const hold = !ready;
+  // The loader's own health: after FEED_FAIL_LIMIT failures in a row the page stops pretending it is still working.
+  const health = useFeedHealth(); const feedDown = health.stalled || health.fails >= FEED_FAIL_LIMIT;
+  const lastOkAr = health.lastOkAt ? new Date(health.lastOkAt).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }) : '';
+  // Rendered ahead of every early return below: a feed that stopped loading must say so on the page even when the
+  // panel has no rows to show, which is exactly the case a spinner used to cover.
+  const feedDownLine = feedDown ? <p className="eg-note" data-feed-down="1" role="status">{lastOkAr ? 'أسعار النهارده مش بتوصل، وآخر تحميل ناجح كان ' + lastOkAr + '.' : 'أسعار النهارده مش بتوصل، ولسه مفيش تحميل ناجح.'}</p> : null;
   const ixL = React.useMemo(() => overlayRows(ix, st), [ix, st.feed, st.file]);
-  if (!ix) return <section className="hp"><p className="eg-note">بحمّل...</p></section>;
+  if (!ix) return <section className="hp">{feedDownLine}<p className="eg-note">بحمّل...</p></section>;
   const liveMode = !!ixL && ixL.nLive > 0 && Array.isArray(ixL.rows) && ixL.rows.some((r: any) => r.live && fin(r.chg));
   const memAll = (ix.rows || []).filter((r: any) => Array.isArray(r.lists) && (r.lists.includes('egx30') || r.lists.includes('egx70'))).length;
   const snapMode = liveMode && !!ixL.snap; // market closed, rows are the last snapshot against the shipped close
@@ -74,7 +80,7 @@ export function HomePanel() {
   const majD = baseCloseDate((ix.rows || []).filter((r: any) => r.code !== 'VLMR').map((r: any) => r.date));
   const srcRows: any[] = liveMode ? ixL.rows.filter((r: any) => r.live) : (ix.rows || []).filter((r: any) => !((r.full === true || r.late === true) && r.date && majD && String(r.date).slice(0, 10) !== String(majD).slice(0, 10)));
   const rows: any[] = srcRows.filter((r: any) => fin(r.chg) && (r.ok !== false || r.full === true));
-  if (!rows.length) return <section className="hp"><p className="hp-na">لسه مش موجود: مقدرتش أقرا بيانات الأسهم دلوقتي.</p></section>;
+  if (!rows.length) return <section className="hp">{feedDownLine}<p className="hp-na">لسه مش موجود: مقدرتش أقرا بيانات الأسهم دلوقتي.</p></section>;
   const date = (rows.find((r: any) => r.date) || {}).date as string | undefined;
   // Breadth: every EGX30/EGX70 member with a day change counts (the ok flag is ignored here). Movers and leaders below keep the stricter rows.
   const bset: any[] = srcRows.filter((r: any) => fin(r.chg) && Array.isArray(r.lists) && (r.lists.includes('egx30') || r.lists.includes('egx70')));
@@ -153,7 +159,7 @@ export function HomePanel() {
       {!hold && !waitIdx && !inSessionNow() && baseD && dt && (snapMode || sh(dt) !== baseD) ? <p className="chp-x" style={{ textAlign: 'center' }}>{snapMode ? <>المؤشر {e30Close && !beforeCloseT ? 'إقفال' : 'آخر قيمة'} <bdi dir="ltr">{sh(dt)}</bdi>، والأسهم تحت {tvc.n > 0 ? tvP('لقطة ' + dmH(ixL.asof) + ' الساعة ' + hmH(ixL.asof)) : <>لقطة <bdi dir="ltr">{dmH(ixL.asof)}</bdi> الساعة <bdi dir="ltr">{hmH(ixL.asof)}</bdi></>} والتغيّر من إقفال <bdi dir="ltr">{baseD}</bdi>.</> : <>المؤشر {e30Close && !beforeCloseT ? 'إقفال' : 'آخر قيمة'} <bdi dir="ltr">{sh(dt)}</bdi>، والأسهم تحت على إقفال <bdi dir="ltr">{baseD}</bdi>.</>}</p> : null}
       {e70x && dt && iso(dt) && e70Date > iso(dt) ? <p className="chp-x" style={{ textAlign: 'center' }}>{e70Live ? <>الشمال أرقام النهارده ومتأخرة 15 دقيقة ومقارنة بإغلاق <bdi dir="ltr">{sh(dt)}</bdi>، اليمين آخر جلسة مغلقة <bdi dir="ltr">{sh(dt)}</bdi>.</> : <>الشمال إغلاق <bdi dir="ltr">{e70Date.slice(8, 10) + '/' + e70Date.slice(5, 7)}</bdi>، اليمين إغلاق <bdi dir="ltr">{sh(dt)}</bdi>.</>}</p> : e70x && dt && iso(dt) && e70Date < iso(dt) && !e30Close ? <p className="chp-x" style={{ textAlign: 'center' }}>الشمال آخر إغلاق <bdi dir="ltr">{e70Date.slice(8, 10) + '/' + e70Date.slice(5, 7)}</bdi> لأن مؤشر EGX 70 مش واصل، واليمين رقم النهارده متأخر 15 دقيقة.</p> : null}</>;
     })()}
-    {hold ? <p className="eg-note">بيتحمّل الأسعار...</p> : <>
+    {feedDownLine ? feedDownLine : hold ? <p className="eg-note">بيتحمّل الأسعار...</p> : <>
     <h3 className="hp-h">اتساع المؤشرين {liveMode ? '· ' + todL : date ? '· إغلاق ' + (dmy(date) || date) : ''}</h3>
     <div className="hp-st big" dir="ltr"><i className="u" style={{ flex: up }} /><i className="f" style={{ flex: fl }} /><i className="d" style={{ flex: dn }} /></div>
     <div className="hp-lg" dir="ltr"><span className="u">▲ {up} طالع</span><span className="f">{fl} ثابت</span><span className="d">▼ {dn} نازل</span></div>
