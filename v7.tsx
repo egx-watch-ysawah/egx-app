@@ -78,9 +78,9 @@ export function useFairNew(k: string) {
     if (!isV7(k)) { setOn(false); return; }
     if (/[?&]new(=|&|$)/.test(location.hash)) { setOn(true); return; }
     if (NEWP(k)) { setOn(true); return; }
-    let live = true;
-    fetch('studies_rest/studies_rest/fair_new.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(x => { if (live) setOn(!!(x && Array.isArray(x.codes) && x.codes.includes(k))); }).catch(() => {});
-    return () => { live = false; };
+    // No fourth switch. fair_new.json was a runtime list nothing ever wrote, so this asked for a file that
+    // could not exist every five minutes; ready (pages/index.json) and ?new are the two real switches.
+    setOn(false);
   }, [k, pgx]);
   return on;
 }
