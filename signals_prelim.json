@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T12:31:56+02:00",
+ "generated_at": "2026-12-10T12:41:59+02:00",
  "session_date": "2026-12-10",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -28,5 +28,10 @@
    "rsi": 28.9
   }
  ],
- "pending": {}
+ "pending": {
+  "FTNS|rsi30": {
+   "ut": 1796899069,
+   "n": 1
+  }
+ }
 }
