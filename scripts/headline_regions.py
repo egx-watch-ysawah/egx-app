@@ -67,7 +67,11 @@ def complete(code, d, H, lo, hi):
         add.append('{{if:marker=above,notedge=high}}السعر {price:%s} %sفوق النطاق التقريبي ({low:2} إلى {high:2}) بحوالي {above_pct:1}%%.{{/if}}' % (P, cur))
     out = (H + ' ' + ' '.join(add)).strip() if add else H
     out = add_date(out)
-    left = [i for i, s in enumerate(speak(code, d, out, lo, hi)) if not s]
+    # a render that does not contain the price is not a sentence: a trailing note ("the range was computed on 26 November") makes the
+    # render non-empty while the card still says nothing about where the price sits. ARCC and DTPP passed this counter that way.
+    r2 = speak(code, d, out, lo, hi)
+    pv = [ct.render('{price:%s}' % P, ct.ctx_of(d, inp.get(code), p, d.get('price_date'))).strip() for p in probes(lo, hi)]
+    left = [i for i, s in enumerate(r2) if not s or pv[i] not in s]
     if left:
         notes.append('still empty in regions %s' % left)
     return out, add, notes
