@@ -135,7 +135,9 @@ jobs:
           S="${{ steps.gate.outputs.session }}"
           git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
           [ -f comeback_report.json ] && git add comeback_report.json
-          git add store peer_compare.json flow_signal.json flow_moves.json 'flow_combo_*.json' data.json egx30_level.json signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json 2>/dev/null || true
+          # The day's market figures publish with the data: the ranges and the inputs they rest on are what a reader
+          # reads every session, so a failing card assertion must not hold them back. Only card text waits for step 7b.
+          git add store peer_compare.json flow_signal.json flow_moves.json 'flow_combo_*.json' data.json egx30_level.json signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json fairvalue/ranges.json fairvalue/ranges_slim.json fairvalue/inputs.json 2>/dev/null || true
           git diff --cached --quiet && { echo "nothing changed in the data"; exit 0; }
           git commit -q -m "data: close build $S"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
@@ -156,6 +158,8 @@ jobs:
         run: |
           S="${{ steps.gate.outputs.session }}"
           git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
+          # Card text only. fairvalue/ranges.json, ranges_slim.json and inputs.json already went in the data commit
+          # above, and studies_rest holds the pb cards and the study pages these assertions are about.
           git add fairvalue studies_rest
           git diff --cached --quiet && { echo "nothing changed in the card text"; exit 0; }
           git commit -q -m "cards: close build $S"
