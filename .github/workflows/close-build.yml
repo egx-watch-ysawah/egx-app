@@ -155,12 +155,29 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: |
           fail=0
-          for t in test_v51_multiples test_v55_templates test_v78_rangewords test_v79_provwire test_v81_heldlabel test_v83_dates test_v84_closedmatch test_v85_datedslot test_v86_finalclose test_v92_sigdates test_v99_setupcode; do
-          done
           python3 test_close_build.py --side card || fail=1
           python3 scripts/price_check.py . || fail=1
           python3 scripts/pages_price_check.py . || fail=1
           [ "$fail" = 0 ]
+      # The eleven card tests were named in a loop with an empty body, so they have never run in this build:
+      # an empty loop is a gate that never gated. They run here and are reported; a FAIL is said out loud and
+      # does not take tonight's close down. They earn the right to fail the build once a run comes back green.
+      - name: 7a. The eleven card tests, reported and not gating yet (they have never run)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: |
+          : > /tmp/card_tests.md
+          for t in test_v51_multiples test_v55_templates test_v78_rangewords test_v79_provwire test_v81_heldlabel test_v83_dates test_v84_closedmatch test_v85_datedslot test_v86_finalclose test_v92_sigdates test_v99_setupcode; do
+            if npx tsx $t.mts > /tmp/$t.out 2>&1; then
+              echo "PASS $t" >> /tmp/card_tests.md
+            else
+              echo "FAIL $t" >> /tmp/card_tests.md
+              grep '^FAIL' /tmp/$t.out | head -5 >> /tmp/card_tests.md || true
+            fi
+          done
+          cat /tmp/card_tests.md
+          cat /tmp/card_tests.md >> "$GITHUB_STEP_SUMMARY"
+          echo "card tests: reported, not gating tonight"
       - name: 7b. Commit and push the card text (only when the card and page checks passed)
         id: commit_cards
         if: steps.gate.outputs.run == 'true'
