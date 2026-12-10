@@ -127,7 +127,7 @@ jobs:
       # Before the data commit, for the same reason 5c is: this check exists to stop the push, so it has to run
       # while the push is still ahead of it. It is not continue-on-error. A disagreement that is not in the
       # baseline fails the run and the site stays on yesterday's data, which is the lesser harm.
-      - name: 5d. The two range files agree, or the run stops (baseline: fairvalue/ranges_baseline.json)
+      - name: 5d. The two range files agree, or the run stops (baseline in fairvalue/ranges_baseline.json)
         if: steps.gate.outputs.run == 'true'
         run: |
           python3 scripts/ranges_consistency.py | tee /tmp/ranges_consistency.out
