@@ -4,6 +4,16 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-10 — A value written in a shape the reader of it cannot see
+
+`scripts/pages_price_sync.py` recomputes a card's market cap only when the sentence carries the string "مليار جنيه" with that exact phrasing. DSCW's line reads "القيمة السوقية 3.99 مليار (1.39 ضرب 2.68 مليار سهم)", which never matches, so the cap stayed at the 1-2 December price of 1.49 while the price fell to 1.39. Of the 124 cards carrying a price and a share count, DSCW is the only one the sync cannot reach and the only one wrong.
+
+This is the third instance today of one failure: a value written in a shape its own reader cannot see, the other two being the guarded cards whose published sentence the app discards and the withdrawn cards whose method sentence still narrates the band. The second half of the fix belongs to the frozen-card-line work: when the sync cannot match a sentence it must say so, not leave the old number standing, so the next one of these fails loudly instead of quietly.
+
+## 2026-12-10 — Two rows, one commit, because the editor writes one file at a time
+
+ZEOT's re-cut and VALU's withdrawal share commit 270a4d95 in `fairvalue/ranges.json`, and their `ranges_slim.json` rows share 3767cfc3. Nothing is missing: the desk's two patches each touch that one file, and the web editor commits one file per commit, so both rows went in together. ZEOT's caveat typo is in the same commit as its re-cut for the same reason. Read this before hunting for a commit that does not exist.
+
 ## 2026-12-10 — The build writes sentences the page will not show, and the guard replaces instead of annotating
 
 `valuationGuard.ts` line 3 holds `GUARDED_CODES`, 48 codes, with the comment "Closed local pilot contract". It was added on 1 Dec 2026 in `ea2768e9`, whose message is one line and carries no reason. Its data source is `status_projection.json` (`as_of` 2026-12-01): 34 `dto_codes` plus the codes that have no row in `market_multiple_cards.json`. That file's own `ownership` block says the DTO is authoritative for a code with a row and the projection is a label only for a code without one.
