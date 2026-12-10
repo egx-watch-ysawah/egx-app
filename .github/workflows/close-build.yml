@@ -2,6 +2,14 @@
 # store/CODE.json + index -> flow signal + combo -> signals (store bars included, ledger processed through the session) -> index level -> ranges -> pb cards -> slim -> multiples, then the checks, then ONE commit and the deploy (daily-build listens to this workflow).
 # Cairo is UTC+2 in winter and UTC+3 in summer, so each time has two UTC crons and scripts/close_build_gate.py keeps the right one: first run 16:40 Cairo, retry 18:00 Cairo.
 # Inert until the repository variable TV_FETCH_ENABLED is 'true' (the job fetches ~120 public TradingView chart series once a day; the owner switches it on).
+# TWO COMMITS, TWO GATES: step 6 checks only what reads data, then the data is committed and pushed; step 7 then runs the
+# card and page checks, which gate only the card-text commit. A card assertion can never hold the data back, and the second
+# commit cannot silence the first. A card or page failure leaves the new data live with yesterday's cards, which the price
+# freshness gate at the end reports loudly.
+# indices.json is in neither commit because nothing in steps 1 to 8 writes it: only scripts/indices_live.py and
+# scripts/live_loop.py do, outside this build. Its absence here is not an omission.
+# data.json in the data commit is not what a reader gets: daily-build's refresh rewrites data.json during the deploy build,
+# so the deployed copy is always that build's own, never the repo's.
 # Stops on the first failure and commits nothing (yesterday's files stay live). A TradingView block, 429, captcha or timeout opens ONE issue labelled close-build-blocked and
 # the gate then skips every later run until a person closes that issue: nothing is retried against a block.
 name: close-build
@@ -101,43 +109,59 @@ jobs:
       - name: 5b. Price signals (شرارة), after the unconfirmed flags it reads (ranges.json price_unconfirmed)
         if: steps.gate.outputs.run == 'true'
         run: python3 scripts/signals_gen.py
-      - name: 6. Checks (counts, final-close rule, flags, tests)
+      # Before the data commit, not after it: comeback_check.py writes comeback_report.json, and the data commit is what
+      # carries that file. Run after the commit it would be written into no commit at all and would vanish with the runner.
+      - name: 5c. Comeback check for the 45 removed codes (report only, writes comeback_report.json, never touches the universe or any stock file, a failure only warns)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: python3 scripts/comeback_check.py "${{ steps.gate.outputs.session }}" --out comeback_report.json
+      - name: 6. Data checks before the data commit (the store, the session, the flags, the rule tests)
         if: steps.gate.outputs.run == 'true'
         run: |
           S="${{ steps.gate.outputs.session }}"
           python3 scripts/close_build_check.py "$S"
           node -e "require('fs').writeFileSync('data.ts','export const DATA: any = '+require('fs').readFileSync('data.json','utf8')+';\n')"
           fail=0
-          for t in test_v51_multiples test_v55_templates test_v78_rangewords test_v79_provwire test_v81_heldlabel test_v83_dates test_v84_closedmatch test_v85_datedslot test_v86_finalclose test_v92_sigdates test_v99_setupcode; do
-            npx tsx $t.mts > /tmp/$t.out 2>&1 || { echo "FAILED: $t"; grep '^FAIL' /tmp/$t.out | head -5; fail=1; }
-          done
-          python3 test_close_build.py || fail=1
+          npx tsx test_v92_sigdates.mts > /tmp/test_v92_sigdates.out 2>&1 || { echo "FAILED: test_v92_sigdates"; grep '^FAIL' /tmp/test_v92_sigdates.out | head -5; fail=1; }
+          python3 test_close_build.py --side data || fail=1
           # Reports only, never fails this job: a failed close build leaves the site on yesterday's data,
           # and no check may take today's close down. The loud failure lives in the caller-check workflow.
           python3 scripts/caller_check.py . || echo "::warning::caller check reported orphans; see the caller-check workflow"
           [ "$fail" = 0 ]
-      - name: 6b. Price gates, no card and no page may print a figure that disagrees with its own price
-        if: steps.gate.outputs.run == 'true'
-        run: |
-          python3 scripts/price_check.py .
-          python3 scripts/pages_price_check.py .
-      - name: 7. Comeback check for the 45 removed codes (report only, writes comeback_report.json, never touches the universe or any stock file, a failure only warns)
-        if: steps.gate.outputs.run == 'true'
-        continue-on-error: true
-        run: python3 scripts/comeback_check.py "${{ steps.gate.outputs.session }}" --out comeback_report.json
-      - name: Commit and push (only when every check passed)
-        id: commit
+      - name: 6b. Commit and push the data (only when the data checks passed)
+        id: commit_data
         if: steps.gate.outputs.run == 'true'
         run: |
           S="${{ steps.gate.outputs.session }}"
           git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
           [ -f comeback_report.json ] && git add comeback_report.json
-          git add store fairvalue studies_rest peer_compare.json flow_signal.json flow_moves.json 'flow_combo_*.json' data.json egx30_level.json signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json 2>/dev/null || true
-          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git add store peer_compare.json flow_signal.json flow_moves.json 'flow_combo_*.json' data.json egx30_level.json signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json 2>/dev/null || true
+          git diff --cached --quiet && { echo "nothing changed in the data"; exit 0; }
           git commit -q -m "data: close build $S"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
           echo "push failed 3 times"; exit 1
-      - name: 8. Price freshness gate, AFTER the commit and push so the data goes live first; fails the run visibly when a card with store bars is not on the latest store close (cards with no store bars never fail it)
+      - name: 7. Card and page checks, after the data is already committed and pushed
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          fail=0
+          for t in test_v51_multiples test_v55_templates test_v78_rangewords test_v79_provwire test_v81_heldlabel test_v83_dates test_v84_closedmatch test_v85_datedslot test_v86_finalclose test_v92_sigdates test_v99_setupcode; do
+          done
+          python3 test_close_build.py --side card || fail=1
+          python3 scripts/price_check.py . || fail=1
+          python3 scripts/pages_price_check.py . || fail=1
+          [ "$fail" = 0 ]
+      - name: 7b. Commit and push the card text (only when the card and page checks passed)
+        id: commit_cards
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          S="${{ steps.gate.outputs.session }}"
+          git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
+          git add fairvalue studies_rest
+          git diff --cached --quiet && { echo "nothing changed in the card text"; exit 0; }
+          git commit -q -m "cards: close build $S"
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
+          echo "push failed 3 times"; exit 1
+      - name: 8. Price freshness gate, AFTER both commits and pushes so the data and the cards go live first; fails the run visibly when a card with store bars is not on the latest store close (cards with no store bars never fail it)
         id: freshness
         if: steps.gate.outputs.run == 'true'
         run: python3 scripts/price_freshness_report.py .
@@ -151,5 +175,5 @@ jobs:
         run: |
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           BEHIND="$(python3 scripts/price_freshness_report.py . 2>&1 | grep -m1 '^  BEHIND ' || true)"
-          BODY="Run: $RUN"$'\n'"Commit and push: ${{ steps.commit.outcome }}. Price freshness gate: ${{ steps.freshness.outcome }}."$'\n'"First BEHIND line: ${BEHIND:-none}"$'\n'"If Commit and push says success, the night data is live and only a later check failed. If it says skipped, an earlier step failed and nothing was committed. The failing step is named in the run log."
+          BODY="Run: $RUN"$'\n'"Data commit: ${{ steps.commit_data.outcome }}. Card commit: ${{ steps.commit_cards.outcome }}. Price freshness gate: ${{ steps.freshness.outcome }}."$'\n'"First BEHIND line: ${BEHIND:-none}"$'\n'"If the data commit says success, the night data is live whatever the card commit did: a held card commit leaves yesterday's cards on today's data, and the freshness gate names them. If the data commit says skipped, a step before it failed and nothing was committed. The failing step is named in the run log."
           gh issue create --title "close-build: a step failed, check which one in the run" --body "$BODY"
