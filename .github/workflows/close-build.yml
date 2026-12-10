@@ -131,6 +131,7 @@ jobs:
       - name: 5d. The two range files agree, or the run stops (baseline in fairvalue/ranges_baseline.json)
         if: steps.gate.outputs.run == 'true'
         run: |
+          set -o pipefail   # the default shell has no pipefail: without it the gate's exit 1 was swallowed by tee and the run went on to the data commit
           python3 scripts/ranges_consistency.py | tee /tmp/ranges_consistency.out
           cat /tmp/ranges_consistency.out >> "$GITHUB_STEP_SUMMARY"
       - name: 5c. The withdrawal log (every card that stopped printing a range since the last build is written down before the commit)
