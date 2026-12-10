@@ -185,13 +185,26 @@ def build(code, items, now, max_items):
                'url': r['url']} for r in shown]
     d_first, d_last = rows[-1]['dt'], rows[0]['dt']
     span = ar_date(d_first) if d_first.date() == d_last.date() else '%s لحد %s' % (ar_date(d_first), ar_date(d_last))
-    head = 'قرأنا الإفصاح الرسمي من البورصة: %d إفصاح من %s، آخرها %s يوم %s.' % (
-        len(rows), span, rows[0]['subject'], ar_date(d_last))
+    # The old frame read "N إفصاح من <first> لحد <last>", which a reader takes as the window that was
+    # searched rather than the list that was found. This says what it is: how many, the newest one and its
+    # day, and the oldest day only when it differs. Same fields, same date format.
+    if len(rows) == 1:
+        head = 'قرأنا الإفصاحات الرسمية من البورصة: إفصاح واحد، وهو %s يوم %s.' % (
+            rows[0]['subject'], ar_date(d_last))
+    else:
+        head = 'قرأنا الإفصاحات الرسمية من البورصة: %d إفصاحات، أحدثها %s يوم %s' % (
+            len(rows), rows[0]['subject'], ar_date(d_last))
+        if d_first.date() != d_last.date():
+            head += '، وأقدمها يوم %s' % ar_date(d_first)
+        head += '.'
     if len(rows) > len(shown):
         head += ' تحت آخر %d إفصاح منهم.' % len(shown)
     return {
         'news_as_of_ar': 'آخر تحديث للصندوق: %s، %s' % (ar_date(now), ar_time(now)),
         'news_disclosure_ar': head,
+        # The total the sentence counts, so a surface that shows only the newest few can still say how many
+        # disclosures there are instead of quoting the length of its own shortened list.
+        'news_total': len(rows),
         'news_checks_ar': checks,
     }, len(rows)
 
