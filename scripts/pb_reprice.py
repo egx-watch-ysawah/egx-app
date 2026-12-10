@@ -101,6 +101,7 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
     if not r or r.get('price') is None: log['no_row'].append([code, 'no_price']); continue
     t = T.get(code) or {}
     d2 = dict(d); d2['range'] = ct.aligned_range(root, inp, code, d)
+    if d2['range'] and d2['range'] != d.get('range'): d['range'] = dict(d2['range'])   # the card prints the ranges.json band, never its own copy
     p = r['price']; c = ct.ctx_of(d2, inp.get(code), p, r['price_date'])
     old = (d['price'], d['price_marker'], d['price_date'])
     # The card's own price against its own range decides the marker; ranges.json's marker is the fallback for a card

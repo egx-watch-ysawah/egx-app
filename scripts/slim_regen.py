@@ -13,6 +13,10 @@ for code, s in S['rows'].items():
     for k in list(s):
         if k in ('price_provisional', 'direction_withheld', 'price_unconfirmed'): continue
         elif k in d and (k != 'as_of' or (d.get('status') in ('no_range', 'recorded_point') and d.get('as_of') == d.get('price_date'))): s[k] = d[k]
+    rb = R[code].get('range')
+    if not R[code].get('withheld') and isinstance(rb, dict) and isinstance(rb.get('low'), (int, float)) and 'range' in s:
+        s['range'] = dict(rb)   # the band comes from the ranges.json row, the same one the card prints (never the card's own copy)
+        if 'width_pct' in s and R[code].get('width_pct') is not None: s['width_pct'] = R[code]['width_pct']
     n += before != json.dumps(s, ensure_ascii=False, sort_keys=True)
 open(p, 'w', encoding='utf8').write(json.dumps(S, ensure_ascii=False) + '\n')
 print('rows changed', n)
