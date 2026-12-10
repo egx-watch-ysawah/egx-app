@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T12:41:59+02:00",
+ "generated_at": "2026-12-10T12:52:02+02:00",
  "session_date": "2026-12-10",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -15,6 +15,19 @@
  "checked": 215,
  "entries": [
   {
+   "code": "FTNS",
+   "name_ar": "FTNS",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 0.88,
+   "live_price": 0.85,
+   "print_time": "2026-12-10T12:37:49+02:00",
+   "seen_at": "2026-12-10T12:45:24+02:00",
+   "state": "مبدئية",
+   "rsi": 29.8
+  },
+  {
    "code": "VERT",
    "name_ar": "VERT",
    "rule": "rsi30",
@@ -23,15 +36,10 @@
    "prev_close": 3.14,
    "live_price": 3.03,
    "print_time": "2026-12-10T10:27:53+02:00",
-   "seen_at": "2026-12-10T12:31:36+02:00",
+   "seen_at": "2026-12-10T12:45:42+02:00",
    "state": "مبدئية",
    "rsi": 28.9
   }
  ],
- "pending": {
-  "FTNS|rsi30": {
-   "ut": 1796899069,
-   "n": 1
-  }
- }
+ "pending": {}
 }
