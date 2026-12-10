@@ -12,7 +12,10 @@ const bump = () => subs.forEach(f => f());
 const bust = () => Math.floor(Date.now() / 300000);
 // Any case in the URL opens the capital-code page: #/s/comi and #/s/COMI are the same stock.
 export const routeCode = (c: any): string => String(c == null ? '' : c).trim().toUpperCase();
-export const hashCode = (): string => { const m = /^#\/(?:s\/)?([A-Za-z0-9]+)/.exec(location.hash); return m ? m[1].toUpperCase() : ''; };
+// The named routes are not stock codes. #/home parsed as code "HOME", and boot asked for store/HOME.json,
+// a file nothing has ever written: a 404 on every visit to the home screen. A named route now reads as no code.
+const ROUTE_NAMES = new Set(['home', 'portfolio', 'more', 'gold', 'others', 'all', 'signals', 'spark', 'fair', 'egx30', 'egx70', 'stocks']);
+export const hashCode = (): string => { const m = /^#\/(?:s\/)?([A-Za-z0-9]+)/.exec(location.hash); if (!m) return ''; const c = m[1].toUpperCase(); return ROUTE_NAMES.has(c.toLowerCase()) ? '' : c; };
 export const preview = () => /[?&]new(=|&|$)/.test(location.hash);
 export const READY = () => ready;
 export const PVN = () => preview() || ready.includes(hashCode());
