@@ -192,8 +192,8 @@ export const GOLD_SKIN3 = `
 .gf-m{display:flex;flex-direction:column;gap:1px;min-width:0}.gf-m b{font-size:13.5px;color:#edeef0}.gf-v1{font-size:19px;font-weight:700;color:#edeef0;font-variant-numeric:tabular-nums;text-align:end}
 .gf-g{display:flex;flex-direction:column;align-items:flex-end;gap:1px}.gf-g b{font-size:14px;font-variant-numeric:tabular-nums}.gf-g b.up{color:#25b896}.gf-g b.dn{color:#de575b}.gf-g small{font-size:11px;color:#a5aab2}
 .gf-e{grid-column:1/-1;margin:2px 0 0!important;font-size:11.5px!important;line-height:1.5!important;color:#a5aab2}.gf-e a{color:#b4bac4;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
-.gf-ev{display:flex;flex-direction:column;gap:8px}.gf-e3{display:grid;grid-template-columns:56px 1fr;gap:10px;background:#0b0f12;border-radius:12px;padding:10px}
-.gf-dd{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111822;border-radius:10px}.gf-dd b{font-size:26px;color:#edeef0;font-variant-numeric:tabular-nums}.gf-dd small{font-size:11px;color:#a5aab2}
+.gf-ev{display:flex;flex-direction:column;gap:8px}.gf-e3{display:flex;gap:10px;background:#0b0f12;border-radius:12px;padding:10px}.gf-e3>div{flex:1 1 auto;min-width:0}
+.gf-dd{flex:0 0 56px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111822;border-radius:10px}.gf-dd b{font-size:26px;color:#edeef0;font-variant-numeric:tabular-nums}.gf-dd small{font-size:11px;color:#a5aab2}
 .gf-e3>div>b{font-size:14px;color:#edeef0;display:block}.gf-e3>div>small{font-size:11.5px;color:#a5aab2;display:block}.gf-rf{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:4px}.gf-rf b{font-size:17px}.gf-rf b.gr{color:#edeef0}.gf-rf b.na{color:#a5aab2;font-size:14px}.gf-rf small{font-size:11px;color:#a5aab2}
 .gf-bars{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}.gf-b{display:grid;grid-template-columns:96px 1fr 48px;gap:8px;align-items:center;font-size:12px;color:#b4bac4}.gf-b b{font-size:13px;color:#edeef0;font-variant-numeric:tabular-nums;text-align:end}
 .gf-bt{position:relative;height:10px;background:#1e252f;border-radius:5px;overflow:hidden}.gf-bf{height:100%;background:#a5aab2;border-radius:5px}.gf-bt u{position:absolute;top:0;bottom:0;width:2px;background:#edeef0}
@@ -311,7 +311,7 @@ export function GoldFacts() {
         <span><i>العائد الحقيقي</i><b dir="ltr">{m.realYield.value.toFixed(2) + '%'}</b><em>{asOfAr(m.realYield.through, today)}</em></span>
         <span><i>مؤشر الدولار الواسع (مش DXY)</i><b dir="ltr">{m.dollarIndex.value.toFixed(2)}</b><em>{asOfAr(m.dollarIndex.through, today)}</em></span>
       </div>}
-      {m ? <p className="gf-e gf-lk"><span>الفايدة: آخر رفع 16 سبتمبر</span>{F('https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm', 'الفيدرالي')}<span>العائد الحقيقي</span>{F('https://fred.stlouisfed.org/series/DFII10', 'FRED DFII10')}<span>الدولار</span>{F('https://fred.stlouisfed.org/series/DTWEXBGS', 'FRED DTWEXBGS')}</p> : null}
+      {m ? <p className="gf-e gf-lk"><span>الفايدة: آخر رفع 9 ديسمبر</span>{F('https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm', 'الفيدرالي')}<span>العائد الحقيقي</span>{F('https://fred.stlouisfed.org/series/DFII10', 'FRED DFII10')}<span>الدولار</span>{F('https://fred.stlouisfed.org/series/DTWEXBGS', 'FRED DTWEXBGS')}</p> : null}
     </section>
     <GoldScenario />
     <section className="gd-card"><h3>شراء البنوك المركزية</h3>
