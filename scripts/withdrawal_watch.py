@@ -7,7 +7,7 @@ and only four were told. This script closes that gap at the source: it runs insi
 to the status map the previous build left behind, and appends every move into and out of no_range to
 fairvalue/withdrawal_log.json, with the card's own headline and its own return-condition sentence.
 
-The log is committed with the rest of the build, so the count is in the record before anyone reads it, and a
+The log is committed on its own (build step 7c), so a night the card checks fail still lands the record, and a
 daily check reads the log instead of reconstructing nine commits.
 
 Usage:
