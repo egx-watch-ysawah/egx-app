@@ -12,7 +12,7 @@ export const STALE_MIN = 20; // a direct feed stamp older than this is stale
 export const FILE_STALE_MIN = 30; // file-based live sources (live_prices.json, signals files): the writer's stamp is the feed stamp, already up to 15 min old
 export const HOLD_OLD_CLOSE: string[] = []; // same list as live_common.py (empty since 3 Dec 2026)
 export type LivePx = { price: number; chg?: number; chg_abs?: number; prev: number; volume: number; has_ref?: boolean; last_trade?: boolean; may_be_prev_session?: boolean; ref_src?: string; ref_date?: string }; // may_be_prev_session: price and volume both equal the previous session's bar, so the price is kept and no change is printed // has_ref === false: the writer has no official close for this code, so price only (no change, no arrow)
-export type LiveFile = { fetched_at_utc: string; source?: string; prices: Record<string, LivePx>; held_back?: Record<string, string> } | null;
+export type LiveFile = { fetched_at_utc: string; source?: string; session_date?: string; note?: string; prices: Record<string, LivePx>; held_back?: Record<string, string> } | null;
 import { getIndex } from './sharedidx';
 import { loadStoreIndex, refFromStoreIndex } from './storeindex';
 let cur: LiveFile = null; let lastAt = 0; let busy = false; const subs = new Set<(f: LiveFile) => void>(); let timer: any = null;
