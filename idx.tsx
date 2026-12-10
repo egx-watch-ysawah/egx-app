@@ -150,7 +150,7 @@ function IndexSummary({ which, lvl }: { which: 'egx30' | 'egx70'; lvl?: { ms: nu
 }
 
 import { useUN, UnNote, unCat, unWhy } from './unavail';
-import { useUni, UniSub, notListed } from './ui2026/Universe';
+import { useUni, UniSub, notListed, useUniSlow } from './ui2026/Universe';
 import { hasFile } from './ui2026/FileIndex';
 const normQ = (s: string) => String(s || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();
 
@@ -416,7 +416,7 @@ const hdrNameOf = (c: string, nm: string): string => { const t = String(nm || ''
 export function IdxStock() {
   const { code: kc0 = '' } = useParams();
   const kc = routeCode(kc0); // #/s/comi opens the same page as #/s/COMI
-  const okp = usePageGate(kc);
+  const okp = usePageGate(kc); const uniSlow = useUniSlow();
   const UL = useUni();
   const stt = useStatus(kc); // a registered stock that has not traded yet still gets a page instead of 'الصفحة دي مش موجودة'
   if (isRemoved(kc)) return <div className="eg-pad" style={{ paddingTop: 54 }} data-not-found="1"><h2 className="eg-h">الصفحة دي مش موجودة</h2><p className="eg-note">اللينك ده قديم أو الصفحة اتشالت.</p><Link className="eg-back" to="/home">← الرئيسية</Link></div>;
@@ -427,7 +427,7 @@ export function IdxStock() {
     if (stt && stt.status === 'not_trading_yet') return <NotTradedYet code={kc} st={stt} />;
     return <div className="eg-pad" style={{ paddingTop: 54 }} data-not-found="1"><h2 className="eg-h">الصفحة دي مش موجودة</h2><p className="eg-note">اللينك ده قديم أو الصفحة اتشالت.</p><Link className="eg-back" to="/home">← الرئيسية</Link></div>;
   }
-  if (!okp || UL === undefined) return <p className="eg-note">بحمّل...</p>;
+  if (!okp || UL === undefined) return <p className="eg-note" data-gate-slow={uniSlow ? '1' : '0'}>{uniSlow ? SLOW_AR : 'بحمّل...'}</p>;
   return <IdxStockInner key={kc} />;
 }
 
@@ -545,4 +545,4 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
       {stx || (isV7(code) && !fairNew && !held) || !(reviewed || pgT || fairNew || held || isV7(code)) ? null : <OnTab id="f"><p className="eg-note">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p></OnTab>}
     </div>
   </div>;
-}
+                                                         }
