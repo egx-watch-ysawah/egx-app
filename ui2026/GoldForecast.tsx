@@ -34,7 +34,7 @@ const lastReadAr = (iso: string) => { const t = Date.parse(iso); if (!isFinite(t
 
 // ---- gold/macro.json (scheduled Action: Fed rate, real yield, dollar index, meeting odds, key levels) ----
 type Macro = { builtAt: string; builtAtTs?: number; fedRate: { lower: number; upper: number; through: string }; realYield: { value: number; through: string }; dollarIndex: { value: number; through: string };
-  fedWatch: null | { meeting: string; hikeProb: number; contract?: string; contractThrough: string; derived: boolean };
+  fedWatch: null | { meeting: string; hikeProb: number; contract?: string; contractThrough: string; effThrough?: string; effRate?: number; derived: boolean };
   levels: { hi20: number; lo20: number; hi5: number; lo5: number; through: string } };
 // Read from raw.githubusercontent (like live_prices.json): bot commits with GITHUB_TOKEN do not trigger the publish workflow,
 // so same-origin dist copies would go stale; raw serves the latest commit immediately.
@@ -118,7 +118,12 @@ export function VerdictVisual() {
   const fw0 = m && m.fedWatch ? m.fedWatch : null;
   // Odds are only honest before the decision: the statement lands at 21:00 Cairo on the meeting's second day, so
   // odds are shown only while the meeting is still ahead, and once it has passed the row states what was decided.
-  const fw = fw0 && fw0.meeting > cairoToday ? fw0 : null;
+  // Odds are also only honest while the effective rate they are measured against is current: the odds are
+  // (post-meeting implied rate - FRED DFF effective rate) / 25bp, so while DFF's observation is older than the band in
+  // force, a decision already taken reads as a fresh hike priced at 100%. Keyed on the dates, not on a day count, so
+  // the row returns by itself the moment FRED publishes and nobody has to notice.
+  const dffCurrent = !!(m && fw0 && String((fw0 as any).effThrough || '') >= String(m.fedRate.through));
+  const fw = fw0 && fw0.meeting > cairoToday && dffCurrent ? fw0 : null;
   const ldec = m && (m as any).lastDecision && /^\d{4}-\d{2}-\d{2}$/.test(String((m as any).lastDecision.date)) && (m as any).lastDecision.date <= cairoToday ? (m as any).lastDecision : null;
   const meetD = fw ? fw.meeting : ldec ? ldec.date : null; // no meeting date when the macro file is missing: an absent date is honest, a fixed one is not
   const wdLine = (d: string) => new Intl.DateTimeFormat('ar-EG', { weekday: 'long', timeZone: 'Africa/Cairo' }).format(new Date(d + 'T12:00:00Z')) + ' ' + arD(d);
