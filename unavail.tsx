@@ -8,7 +8,7 @@ import { CARD_ON } from './ui2026/DecisionCard';
 // No numbers, no valuation, no opinion. Data: studies_rest/studies_rest/unavailable.json ([{code,name_ar,reason_ar,extra?}]).
 // ready_names.json maps the published study codes to names; pages/index.json says which studies are live.
 export type UnRow = { code: string; name_ar: string; reason_ar: string; extra?: boolean; kind?: string };
-type St = { map: Record<string, UnRow>; rows: UnRow[]; ready: string[]; names: Record<string, string>; cards: string[]; slim: Record<string, any>; held: Set<string>; stored: Set<string> } | null;
+type St = { map: Record<string, UnRow>; rows: UnRow[]; ready: string[]; names: Record<string, string>; cards: string[]; slim: Record<string, any>; held: Set<string>; heldAsOf: string; stored: Set<string> } | null;
 const bust = () => Math.floor(Date.now() / 300000);
 const getJ = (u: string): Promise<any> => fetch('studies_rest/studies_rest/' + u + '?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 const getF = (u: string): Promise<any> => fetch('fairvalue/' + u + '?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
@@ -21,9 +21,11 @@ const load = (): Promise<St> => cache || (cache = Promise.all([getJ('unavailable
   // The list badge reads the card's own state: the slim range file says whether a band is shown, card_status says whether the card is held. Nothing here is a second mapping of the same fact.
   const slim: Record<string, any> = sl && sl.rows && typeof sl.rows === 'object' ? sl.rows : {};
   const held = new Set<string>(Object.keys((cst && cst.rows) || {}).filter(k => cst.rows[k] && cst.rows[k].status === 'withhold').map(k => k.toUpperCase()));
+  // The date the held states were decided on. A badge with no date reads as today's judgement even when it is ten days old.
+  const heldAsOf = String((cst && cst.as_of) || '');
   // files_index.json lists the codes that have a store file, so the list can tell a published study page from a card whose stock page is price-only.
   const stored = new Set<string>(fi && Array.isArray(fi.store) ? fi.store.map((c: any) => String(c).toUpperCase()) : []);
-  return { map, rows, ready, names: nm && typeof nm === 'object' ? nm : {}, cards, slim, held, stored };
+  return { map, rows, ready, names: nm && typeof nm === 'object' ? nm : {}, cards, slim, held, heldAsOf, stored };
 }));
 export function useUN(): St {
   const [s, setS] = useState<St>(null);
@@ -69,7 +71,7 @@ export function AllStocks() {
   // A stock we have studied never says we have not studied it: the badge is the card's own state.
   const cardBadge = (code: string) => {
     const sl0 = st.slim[code];
-    if (st.held.has(code)) return <span className="un-badge un-wip">{unShort(code)?.short || 'التقييم موقوف'}</span>;
+    if (st.held.has(code)) { const a = st.heldAsOf; const d = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(a) ? a.slice(8, 10) + '/' + a.slice(5, 7) : ''; return <span className="un-badge un-wip">{(unShort(code)?.short || 'التقييم موقوف') + (d ? ' · ' + d : '')}</span>; }
     // A card with no store row renders on a price-only page, so its study is not published there yet. Say that, dated, instead of claiming a study the link does not show. True whether or not the card carries a band, and true whether or not the page-file list calls it ready.
     if (sl0 && !st.stored.has(code)) { const a = String(sl0.as_of || ''); const d = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(a) ? a.slice(8, 10) + '/' + a.slice(5, 7) : ''; return <span className="un-badge">الدراسة جاهزة{d ? ' ' + d : ''}، والصفحة لسه مش منشورة</span>; }
     if (sl0 && sl0.status === 'range') return <span className="un-badge un-ok">دراسة متوافرة</span>;
