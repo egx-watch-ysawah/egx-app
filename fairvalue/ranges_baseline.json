@@ -1,0 +1,1547 @@
+{
+ "count": 82,
+ "entries": {
+  "ACAMD": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     0.046,
+     0.056,
+     0.065
+    ],
+    "slim_status": "range"
+   }
+  },
+  "ACAP": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     7.21,
+     8.27,
+     15.11
+    ],
+    "ranges_status": "range",
+    "slim_band": null,
+    "slim_status": "no_range"
+   }
+  },
+  "ADIB": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the card carries the required-return range and ranges.json still holds a P/B row for the five banks; recorded as the 0c finding, closed when the required_return method lands in ranges.json",
+   "class": "bank_required_return",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     29.17,
+     33.36,
+     48.22
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     18.5,
+     30.4,
+     34.3
+    ],
+    "slim_status": "range"
+   }
+  },
+  "ADPC": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     2.05,
+     2.51,
+     4.7
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     2.03,
+     2.5,
+     4.69
+    ],
+    "slim_status": "range"
+   }
+  },
+  "ADRI": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     1.65,
+     2.03,
+     3.8
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     1.64,
+     2.02,
+     3.79
+    ],
+    "slim_status": "range"
+   }
+  },
+  "AIDC": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     4.2474,
+     10.0793,
+     14.7562
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     4.25,
+     10.08,
+     14.76
+    ],
+    "slim_status": "range"
+   }
+  },
+  "AIFI": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.244,
+     0.436,
+     0.7317
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.24,
+     0.44,
+     0.73
+    ],
+    "slim_status": "range"
+   }
+  },
+  "AIH": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     0.153,
+     0.199,
+     0.23
+    ],
+    "slim_status": "range"
+   }
+  },
+  "AJWA": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     98.02,
+     129.89,
+     225.51
+    ],
+    "ranges_status": "range",
+    "slim_band": null,
+    "slim_status": "no_range"
+   }
+  },
+  "ALUM": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     8.51,
+     10.4,
+     18.1
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     8.47,
+     10.3,
+     18.01
+    ],
+    "slim_status": "range"
+   }
+  },
+  "AMII": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     1.08,
+     2.29,
+     3.25
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     1.057,
+     2.286,
+     3.255
+    ],
+    "slim_status": "range"
+   }
+  },
+  "AMOC": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     18.69,
+     28.77,
+     42.0
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     18.7,
+     28.78,
+     42.01
+    ],
+    "slim_status": "range"
+   }
+  },
+  "AMPI": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.2994,
+     0.3968,
+     0.6889
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.3,
+     0.4,
+     0.69
+    ],
+    "slim_status": "range"
+   }
+  },
+  "APSW": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     0.31,
+     0.43,
+     0.48
+    ],
+    "slim_status": "range"
+   }
+  },
+  "ARAB": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.1606,
+     0.1815,
+     0.2375
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.162,
+     0.179,
+     0.234
+    ],
+    "slim_status": "range"
+   }
+  },
+  "BIGP": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.0756,
+     0.1788,
+     0.3359
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.076,
+     0.179,
+     0.336
+    ],
+    "slim_status": "range"
+   }
+  },
+  "CERA": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     0.126,
+     0.194,
+     0.284
+    ],
+    "slim_status": "range"
+   }
+  },
+  "COPR": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.2732,
+     0.2922,
+     0.3113
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.27,
+     0.29,
+     0.31
+    ],
+    "slim_status": "range"
+   }
+  },
+  "CPCI": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     512.35,
+     558.4,
+     976.84
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     512.3,
+     558.3,
+     976.7
+    ],
+    "slim_status": "range"
+   }
+  },
+  "CRST": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.4081,
+     0.6802,
+     0.9373
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.41,
+     0.68,
+     0.94
+    ],
+    "slim_status": "range"
+   }
+  },
+  "CSAG": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     34.8,
+     53.56,
+     78.19
+    ],
+    "slim_status": "range"
+   }
+  },
+  "DSCW": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     0.386,
+     0.594,
+     0.868
+    ],
+    "slim_status": "range"
+   }
+  },
+  "EALR": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     40.8,
+     49.86,
+     86.8
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     40.62,
+     49.43,
+     86.37
+    ],
+    "slim_status": "range"
+   }
+  },
+  "EBSC": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.4098,
+     0.9282,
+     1.4384
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.41,
+     0.928,
+     1.438
+    ],
+    "slim_status": "range"
+   }
+  },
+  "EFID": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     14.39,
+     22.15,
+     32.33
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     14.76,
+     22.72,
+     33.16
+    ],
+    "slim_status": "range"
+   }
+  },
+  "EGBE": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.5103,
+     0.651,
+     0.8524
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.51,
+     0.65,
+     0.85
+    ],
+    "slim_status": "range"
+   }
+  },
+  "EGTS": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     0.57,
+     0.91,
+     1.17
+    ],
+    "slim_status": "range"
+   }
+  },
+  "ELEC": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     1.08,
+     2.44,
+     3.81
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     1.08,
+     2.45,
+     3.81
+    ],
+    "slim_status": "range"
+   }
+  },
+  "ELKA": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     5.83,
+     6.54,
+     8.42
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     5.87,
+     6.37,
+     8.28
+    ],
+    "slim_status": "range"
+   }
+  },
+  "EOSB": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.4192,
+     0.9494,
+     1.4714
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.419,
+     0.949,
+     1.471
+    ],
+    "slim_status": "range"
+   }
+  },
+  "EPCO": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     5.85,
+     6.38,
+     9.54
+    ],
+    "slim_status": "range"
+   }
+  },
+  "ETRS": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     12.62,
+     13.27,
+     13.86
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     12.62,
+     13.24,
+     13.86
+    ],
+    "slim_status": "range"
+   }
+  },
+  "FAIT": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the card carries the required-return range and ranges.json still holds a P/B row for the five banks; recorded as the 0c finding, closed when the required_return method lands in ranges.json",
+   "class": "bank_required_return",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     73.2,
+     92.47,
+     109.98
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     27.6,
+     38.5,
+     42.1
+    ],
+    "slim_status": "range"
+   }
+  },
+  "FIRE": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     null,
+     null,
+     null
+    ],
+    "slim_status": "recorded_point"
+   }
+  },
+  "FWRY": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     16.73,
+     19.12,
+     22.96
+    ],
+    "slim_status": "range"
+   }
+  },
+  "GDWA": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     2.4676,
+     2.8573,
+     5.2767
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     2.47,
+     2.86,
+     5.28
+    ],
+    "slim_status": "range"
+   }
+  },
+  "GGCC": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.6132,
+     0.9439,
+     1.378
+    ],
+    "ranges_status": "range",
+    "slim_band": null,
+    "slim_status": "no_range"
+   }
+  },
+  "GGRN": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.5874,
+     0.9042,
+     1.32
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.59,
+     0.91,
+     1.33
+    ],
+    "slim_status": "range"
+   }
+  },
+  "GPIM": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.1855,
+     0.1931,
+     0.2196
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.186,
+     0.193,
+     0.22
+    ],
+    "slim_status": "range"
+   }
+  },
+  "HALN": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     17.82,
+     19.9,
+     21.98
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     17.81,
+     19.9,
+     21.98
+    ],
+    "slim_status": "range"
+   }
+  },
+  "HDBK": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the card carries the required-return range and ranges.json still holds a P/B row for the five banks; recorded as the 0c finding, closed when the required_return method lands in ranges.json",
+   "class": "bank_required_return",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     44.08,
+     57.8,
+     69.06
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     39.8,
+     57.1,
+     62.8
+    ],
+    "slim_status": "range"
+   }
+  },
+  "ICFC": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     17.32,
+     25.44,
+     38.04
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     17.3,
+     25.4,
+     38.0
+    ],
+    "slim_status": "range"
+   }
+  },
+  "ICID": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     3.56,
+     4.36,
+     7.58
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     3.55,
+     4.32,
+     7.55
+    ],
+    "slim_status": "range"
+   }
+  },
+  "IDRE": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     6.99,
+     7.9,
+     10.34
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     7.07,
+     7.77,
+     10.17
+    ],
+    "slim_status": "range"
+   }
+  },
+  "IEEC": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.3609,
+     0.628,
+     0.9046
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.361,
+     0.628,
+     0.905
+    ],
+    "slim_status": "range"
+   }
+  },
+  "IFAP": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     9.91,
+     15.26,
+     22.27
+    ],
+    "slim_status": "range"
+   }
+  },
+  "INEG": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.2306,
+     0.2807,
+     0.4905
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.23,
+     0.28,
+     0.49
+    ],
+    "slim_status": "range"
+   }
+  },
+  "IRON": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     23.13,
+     31.04,
+     38.94
+    ],
+    "slim_status": "range"
+   }
+  },
+  "ISMA": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     3.91,
+     12.18,
+     20.65
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     3.91,
+     12.18,
+     20.64
+    ],
+    "slim_status": "range"
+   }
+  },
+  "JUFO": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     13.29,
+     17.8,
+     21.82
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     13.3,
+     17.8,
+     21.8
+    ],
+    "slim_status": "range"
+   }
+  },
+  "KRDI": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.4237,
+     0.5156,
+     0.901
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.424,
+     0.516,
+     0.901
+    ],
+    "slim_status": "range"
+   }
+  },
+  "LUTS": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.0571,
+     0.088,
+     0.1284
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.057,
+     0.088,
+     0.128
+    ],
+    "slim_status": "range"
+   }
+  },
+  "MENA": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.7412,
+     0.7918,
+     0.8455
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.74,
+     0.79,
+     0.85
+    ],
+    "slim_status": "range"
+   }
+  },
+  "MFPC": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     32.75,
+     42.31,
+     51.86
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     32.7,
+     42.3,
+     51.8
+    ],
+    "slim_status": "range"
+   }
+  },
+  "MOED": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.1145,
+     0.1453,
+     0.1682
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.115,
+     0.145,
+     0.168
+    ],
+    "slim_status": "range"
+   }
+  },
+  "MOSC": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     134.21,
+     206.6,
+     301.6
+    ],
+    "slim_status": "range"
+   }
+  },
+  "MPCI": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     277.16,
+     319.8,
+     362.44
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     277.2,
+     319.9,
+     362.5
+    ],
+    "slim_status": "range"
+   }
+  },
+  "MPCO": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.3387,
+     1.1051,
+     1.7824
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.339,
+     1.105,
+     1.782
+    ],
+    "slim_status": "range"
+   }
+  },
+  "MPRC": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     31.98,
+     49.23,
+     71.87
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     32.0,
+     49.2,
+     71.9
+    ],
+    "slim_status": "range"
+   }
+  },
+  "NAHO": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.4261,
+     0.5818,
+     1.4626
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.43,
+     0.58,
+     1.46
+    ],
+    "slim_status": "range"
+   }
+  },
+  "NIPH": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     58.24,
+     71.68,
+     89.6
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     58.2,
+     71.6,
+     89.5
+    ],
+    "slim_status": "range"
+   }
+  },
+  "OBRI": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     14.46,
+     15.54,
+     18.32
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     15.38,
+     17.38,
+     19.31
+    ],
+    "slim_status": "range"
+   }
+  },
+  "ODIN": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.7803,
+     1.8741,
+     2.6405
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.78,
+     1.87,
+     2.64
+    ],
+    "slim_status": "range"
+   }
+  },
+  "OFH": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.7735,
+     1.5283,
+     1.9446
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.77,
+     1.53,
+     1.94
+    ],
+    "slim_status": "range"
+   }
+  },
+  "OIH": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     0.295,
+     0.432,
+     0.783
+    ],
+    "slim_status": "range"
+   }
+  },
+  "ORAS": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     1136.53,
+     1749.49,
+     2554.0
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     1136.5,
+     1749.5,
+     2554.0
+    ],
+    "slim_status": "range"
+   }
+  },
+  "PRCL": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     null,
+     null,
+     null
+    ],
+    "slim_status": "recorded_point"
+   }
+  },
+  "QNBE": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the card carries the required-return range and ranges.json still holds a P/B row for the five banks; recorded as the 0c finding, closed when the required_return method lands in ranges.json",
+   "class": "bank_required_return",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     58.49,
+     78.84,
+     100.77
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     37.6,
+     57.0,
+     63.5
+    ],
+    "slim_status": "range"
+   }
+  },
+  "RAKT": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     null,
+     null,
+     null
+    ],
+    "slim_status": "recorded_point"
+   }
+  },
+  "RAYA": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     3.59,
+     4.52,
+     5.45
+    ],
+    "slim_status": "range"
+   }
+  },
+  "ROTO": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     23.51,
+     36.2,
+     52.84
+    ],
+    "ranges_status": "range",
+    "slim_band": null,
+    "slim_status": "no_range"
+   }
+  },
+  "RUBX": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     10.34,
+     14.78,
+     15.78
+    ],
+    "slim_status": "range"
+   }
+  },
+  "SAUD": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the card carries the required-return range and ranges.json still holds a P/B row for the five banks; recorded as the 0c finding, closed when the required_return method lands in ranges.json",
+   "class": "bank_required_return",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     23.05,
+     28.88,
+     34.92
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     10.3,
+     14.9,
+     16.5
+    ],
+    "slim_status": "range"
+   }
+  },
+  "SCTS": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     354.67,
+     428.05,
+     503.88
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     354.91,
+     428.78,
+     502.78
+    ],
+    "slim_status": "range"
+   }
+  },
+  "SKPC": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     11.34,
+     14.58,
+     17.82
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     11.3,
+     14.6,
+     17.8
+    ],
+    "slim_status": "range"
+   }
+  },
+  "SPIN": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     2.61,
+     3.64,
+     4.12
+    ],
+    "slim_status": "range"
+   }
+  },
+  "SPMD": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.3108,
+     0.4068,
+     0.4972
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.31,
+     0.4,
+     0.5
+    ],
+    "slim_status": "range"
+   }
+  },
+  "SWDY": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     101.09,
+     122.19,
+     143.28
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     101.1,
+     122.2,
+     143.3
+    ],
+    "slim_status": "range"
+   }
+  },
+  "TWSA": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": null,
+    "ranges_status": "no_range",
+    "slim_band": [
+     1.17,
+     1.29,
+     1.7
+    ],
+    "slim_status": "range"
+   }
+  },
+  "UEGC": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
+   "class": "status_mismatch",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.71,
+     1.08,
+     1.66
+    ],
+    "ranges_status": "range",
+    "slim_band": null,
+    "slim_status": "no_range"
+   }
+  },
+  "VERT": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 4,
+    "ranges_band": [
+     0.399,
+     0.4767,
+     0.5575
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     0.4,
+     0.48,
+     0.56
+    ],
+    "slim_status": "range"
+   }
+  },
+  "VLMRA": {
+   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
+   "approved_note": "the two rows were computed at different bases or rounding points; closed by the pass that recomputes both from one source",
+   "class": "range_beyond_dp",
+   "divergence": {
+    "dp": 2,
+    "ranges_band": [
+     23.98,
+     31.13,
+     32.02
+    ],
+    "ranges_status": "range",
+    "slim_band": [
+     24.0,
+     31.2,
+     32.1
+    ],
+    "slim_status": "range"
+   }
+  }
+ },
+ "purpose": "Every disagreement between fairvalue/ranges.json and fairvalue/ranges_slim.json that existed when the check went in. This list may shrink and may not grow: adding an entry, or moving one, needs a person's approval written in that entry.",
+ "schema": 1
+}
