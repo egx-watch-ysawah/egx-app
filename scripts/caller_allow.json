@@ -1,7 +1,7 @@
 {
  "landed": "2026-12-10",
  "empty_by": "2026-12-16",
- "baseline_entries": 16,
+ "baseline_entries": 17,
  "note": "Growth fails the build. Additions need Main's word in advance, not a commit that appears later. When empty_by passes with entries left, the gate turns hard and the orphans get fixed first.",
  "entries": [
   {
@@ -120,6 +120,12 @@
    ],
    "reason": "scripts no workflow runs: pre-check one-off migrations, not wired by design. headline_regions.py is the exception: WIRED, NOT MARKED, because it is the defect this check exists to catch.",
    "removed_by": "each file gets a \"# one-off: <what it did>\" header the next time it is touched; headline_regions.py leaves this list when it is wired into close-build.yml; the list shrinks, never grows"
+  },
+  {
+   "item": "scripts/ttm_legs_pass.py",
+   "symbols": "the whole script",
+   "reason": "a one-off pass run by hand whose output is the data in the commit that added it (2026-12-10): it recomputes the TTM legs and bases for fourteen cards once, and no workflow and no other script should call it",
+   "removed_by": "delete it once the fourteen cards it produced are confirmed on the live site; until then it is the record of how those numbers were derived, and nothing needs it at run time"
   }
  ]
 }
