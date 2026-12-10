@@ -144,3 +144,6 @@ body:has(.set-btn) .eg-pad:not(:has(.gd))>.eg-back:first-child{margin-top:54px}
 .hp-ix2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hp-ix2 .hp-ix{padding:12px 8px;min-width:0}.hp-ix2 .hp-ix b{font-size:22px}.hp-ix2 .hp-ix small{text-align:center}.hp-ix2 .chp-x{text-align:center;margin:2px 0 0}
 
 .ixs .hb-top{grid-template-columns:minmax(0,1fr)}.ixs-t,.ixs-s{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+
+/* The stale price feed line: same amber note the app uses where a number cannot be current. */
+.pf-stale{margin:8px 0;border:1px solid #e0a030;border-radius:10px;padding:8px 10px;background:rgba(224,160,48,.07);color:#e6e9ee;font-size:13px;line-height:1.9}
