@@ -95,7 +95,11 @@ def rewrite_text(text, price, pdate):
     out = []
     for sent in re.split(r'(?<=[.!؟])\s+', text):
         new = sent
-        m = re.search(SAL + r'(?:\s+\u0627\u0644\u062d\u0627\u0644\u064a)?\s+' + NUM + r'(?![\d.,])', new)
+        # The guard after the number rejects a number this pattern only half-matched: another digit, or a
+        # decimal point followed by a digit, still to come. It must not reject the sentence's own full stop,
+        # which is how AMOC's page kept "لسه أعلى من السعر 11.37." while the card moved to 11.29: a price
+        # claim at the end of a sentence was invisible to this pass, so it was never brought to the card's price.
+        m = re.search(SAL + r'(?:\s+\u0627\u0644\u062d\u0627\u0644\u064a)?\s+' + NUM + r'(?![\d]|[.,]\d)', new)
         if m and new[m.end(1):].lstrip().startswith('%'):
             m = None   # a percentage, not a price claim: "\u0627\u0644\u0633\u0639\u0631 \u0627\u0644\u062d\u0627\u0644\u064a 94% \u0645\u0646 \u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629" is a ratio and is not rewritten here
         if m:
