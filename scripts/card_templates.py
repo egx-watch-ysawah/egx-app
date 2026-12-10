@@ -501,10 +501,13 @@ ALIGN_RANGE = ('ACAP', 'MOSC')
 
 
 def aligned_range(root, inp, code, d):
-    if code not in ALIGN_RANGE:
-        return d.get('range') or {}
+    # ONE band per stock: ranges.json's row is the source, the card prints it and slim copies it. (ALIGN_RANGE used to name the
+    # two codes this applied to; it now applies to every code whose ranges row carries a band. A row with no band leaves the card's own.)
     R = json.load(open(f'{root}/fairvalue/ranges.json'))['rows'].get(code) or {}
-    return R.get('range') or (d.get('range') or {})
+    rb = R.get('range')
+    if isinstance(rb, dict) and isinstance(rb.get('low'), (int, float)) and not R.get('withheld'):
+        return rb
+    return d.get('range') or {}
 
 
 def build(root=ROOT):
