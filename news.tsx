@@ -35,12 +35,13 @@ export function NewsBlock({ code }: { code: string }) {
   const newestAr: string = pmItems.length && pmItems[0] && typeof pmItems[0].date_ar === 'string' ? pmItems[0].date_ar : '';
   const discTot = newsTotal(pm);
   const discLine = pm && Array.isArray(pm.news_checks_ar)
-    ? (pmItems.length ? boxLine(discTot > 0 ? discTot : pmItems.length, newestAr, discWords, 'مفيش إفصاحات حديثة')
+    ? (pmItems.length ? boxLine(pmItems.length, newestAr, discWords, 'مفيش إفصاحات حديثة')
       : discTot > 0 ? 'آخر الأخبار' : boxLine(0, '', discWords, 'مفيش إفصاحات حديثة'))
     : 'آخر الأخبار';
   const NO_NEWS = 'مفيش عندنا ملف أخبار للسهم ده.';
   if (waiting) return <details className="eg-ex"><summary>آخر الأخبار</summary><div className="eg-exb"><p className="eg-note">بحمّل الأخبار...</p></div></details>;
-  const hasNews = !!(pm && (pmItems.length || pm.news_as_of_ar || pm.news_disclosure_ar));
-  if (!hasNews) return <details className="eg-ex"><summary>آخر الأخبار</summary><div className="eg-exb"><p className="eg-note">{NO_NEWS}</p></div></details>;
+  // No rows is one state, whatever else the file carries: the box says we have no news file, and a page that does carry a
+  // disclosure line says it under that sentence instead of replacing it (QNBE is the only page in that shape).
+  if (!pmItems.length) return <details className="eg-ex"><summary>آخر الأخبار</summary><div className="eg-exb"><p className="eg-note">{NO_NEWS}</p>{pm && pm.news_disclosure_ar ? <p className="eg-note">{pm.news_disclosure_ar}</p> : null}</div></details>;
   return <details className="eg-ex"><summary>{discLine}</summary><div className="eg-exb"><p className="eg-note">{pm && pm.news_as_of_ar ? <>{pm.news_as_of_ar}. {pm && pm.news_disclosure_ar}</> : pm && pm.news_disclosure_ar ? <>{pm.news_disclosure_ar}</> : NO_NEWS}</p>{pmItems.length ? pmItems.map((t: any, j: number) => <NC key={'nc' + j} t={t} src={pm.sources_ar} />) : null}</div></details>;
 }
