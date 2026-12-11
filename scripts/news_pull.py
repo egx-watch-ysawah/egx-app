@@ -354,8 +354,24 @@ def main():
             items = by_code.get(code, [])
             empty_ok = False
             if not items and has_note(a.root, code):
-                skipped_notes.append(code)
-                print('note: %s carries a hand-written news note and no box; left as it is' % code, file=sys.stderr)
+                # A hand-written note and no box: the page is left exactly as it is. The probe still runs,
+                # read-only, because this is the page shape where the two-code mapping gap used to announce
+                # itself; a fix that quieted it would leave a real defect with no voice.
+                try:
+                    probe = [it for it in fetch_items(code, d_from, d_to) if own(code, it)]
+                except PullError as e:
+                    print('FAIL probe %s: %s' % (code, e), file=sys.stderr)
+                    continue
+                skipped_notes.append((code, len(probe)))
+                line = ('left as it is (hand-written note, no box): %s, %d disclosure(s) found by the '
+                        'per-code probe' % (code, len(probe)))
+                print(line, file=sys.stderr)
+                summary(line)
+                if probe:
+                    w = ('WARN %s: %d disclosure(s) in the window that the wide feed did not map to this '
+                         'code; page left as it is (see KNOWN_DEFECTS)' % (code, len(probe)))
+                    print(w, file=sys.stderr)
+                    summary(w)
                 continue
             if not items and has_box(a.root, code):
                 # The wide feed is matched by the Reuters code printed inside the item, and a company whose
@@ -384,7 +400,7 @@ def main():
         print('built %d pages' % len(built))
         if skipped_notes:
             line = ('left as they are (hand-written note, no box): %d page(s): %s'
-                    % (len(skipped_notes), ', '.join(skipped_notes)))
+                    % (len(skipped_notes), ', '.join('%s (%d found)' % (c, n) for c, n in skipped_notes)))
             print(line, file=sys.stderr)
             summary(line)
     for code in [c.strip().upper() for c in a.codes.split(',') if c.strip()]:
