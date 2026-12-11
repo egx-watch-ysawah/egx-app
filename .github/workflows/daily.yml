@@ -38,6 +38,7 @@ jobs:
       - name: One-time wording sweep, applied and committed
         run: |
           python3 scripts/fix_today_words.py .
+          git apply wording/policy-and-estimate-reasons.patch
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "egx-bot"
             git config user.email "egx-bot@users.noreply.github.com"
