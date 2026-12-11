@@ -30,6 +30,11 @@ NUM = r'-?[\d][\d,]*\.?\d*'
 PRICE = re.compile(SAL + r' (' + NUM + r')')
 PAIR = re.compile(r'\((' + NUM + r')[^()]{0,40}?\)[^()]{0,60}?' + PCT + r' (' + NUM + r')%')
 ANY = re.compile(PCT + r' (' + NUM + r')%')
+# The same claim with the range printed in words instead of inside the parentheses: "نطاق القيمة A إلى B، والسعر P فوق
+# النطاق بحوالي N%". Same arithmetic, different punctuation, and it went unseen by both the sync and the check until three
+# pages were found printing 13 where the price gives 15. A parenthesised base between the range and the percentage means
+# the percentage has its own base and is not this shape.
+RANGE = re.compile(r'(' + NUM + r')\s*\u0625\u0644\u0649\s*(' + NUM + r')')
 
 
 def _num(s):
@@ -79,6 +84,26 @@ def check_page(path):
             if _rhu(printed) != exp:
                 bad.append({'reason': 'stale', 'value': v, 'printed': printed, 'expected': exp,
                             'price': price, 'sentence': s[:200]})
+    for s in strs:
+        pm = PRICE.search(s)
+        if not pm:
+            continue
+        price = _num(pm.group(1))
+        for rg in RANGE.finditer(s):
+            m = ANY.search(s, rg.end())
+            if not m:
+                continue
+            if ')' in s[rg.end():m.start()]:      # a parenthesised base sits between: this percentage is not the range's
+                continue
+            high = _num(rg.group(2))
+            if high <= 0:
+                bad.append({'reason': 'unreadable', 'printed': m.group(1), 'expected': None, 'sentence': s[:200]})
+                continue
+            exp = _rhu(100 * (price / high - 1))
+            printed = _num(m.group(1))
+            if _rhu(printed) != exp:
+                bad.append({'reason': 'stale_words', 'value': high, 'printed': printed, 'expected': exp,
+                            'price': price, 'sentence': s[:200]})
     return bad
 
 
@@ -95,6 +120,8 @@ def main(root, quiet=False):
         for b in bad:
             if b['reason'] == 'unreadable':
                 print(f"FAIL {code}: a percentage that no preceding value accounts for: {b['printed']}% | {b['sentence']}")
+            elif b['reason'] == 'stale_words':
+                print(f"FAIL {code}: range top {b['value']:g} printed {b['printed']:g}% at a price of {b['price']:g}, which gives {b['expected']}% (range in words) | {b['sentence']}")
             else:
                 print(f"FAIL {code}: {b['value']} printed {b['printed']:g}% at a price of {b['price']:g}, which gives {b['expected']}%")
     print(f"page percentages: {len(pages)} pages, {len(flagged)} flagged, {total} disagreeing figure(s)")
