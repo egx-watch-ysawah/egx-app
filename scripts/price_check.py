@@ -26,7 +26,9 @@ for p in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.jso
     d = json.load(open(p, encoding='utf8'))
     P = d.get('price')
     if not isinstance(P, (int, float)): continue
-    if not d.get('headline_ar') or not isinstance(d.get('lines_ar'), list): continue
+    # A withdrawn headline is a fact about one field, not about the card: the lines carry the price and the range and
+    # they are what a reader sees when the sentence is gone, so a card with an empty headline is still checked.
+    if not isinstance(d.get('lines_ar'), list): continue
     checked += 1
     claims, problems, T = ps.scan(d, INP.get(code))
     claims_n += len(claims)
