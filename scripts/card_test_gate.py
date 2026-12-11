@@ -71,6 +71,19 @@ def fixture(root):
         print('data.ts was missing (build.mjs writes it from data.json): wrote it so the suites that import the UI chain can run')
 
 
+def tail(r, n=4):
+    return [l[:300] for l in r['output'].splitlines() if l.strip()][-n:]
+
+
+def cause(r):
+    """The one line that says why a suite never reached an assertion: its last error line, or its last output line."""
+    lines = [l.strip() for l in r['output'].splitlines() if l.strip()]
+    for l in reversed(lines):
+        if 'Error' in l or 'error' in l or 'SyntaxError' in l or 'Cannot find' in l:
+            return l[:200]
+    return (lines[-1][:200] if lines else 'no output at all')
+
+
 def run_suite(cmd, name, root, timeout):
     proc = subprocess.run(cmd + [name + '.mts'], cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                           text=True, timeout=timeout)
@@ -116,18 +129,21 @@ def main():
                  'fails': ['timed out after %ds' % args.timeout], 'output': ''}
         results.append(r)
         # The guard. No assertion executed is a failure of this step whatever the exit code says: that is exactly how
-        # four suites and a loop with an empty body looked green for nine days.
+        # four suites and a loop with an empty body looked green for nine days. The two shapes are named apart, because
+        # whoever reads the log in a hurry needs to know whether the suite was hollow or whether it fell over before it
+        # could run: the first is a test that stopped testing, the second is usually the environment.
         if r['assertions'] == 0:
-            hollow.append(r)
+            if r['rc'] in (0,):
+                hollow.append(r)
+            else:
+                broken.append(r)
         elif r['fail'] or r['rc'] not in (0,):
             red.append(r)
-        if r['assertions'] == 0 and r['rc'] not in (0,):
-            broken.append(r)
 
     lines = ['| suite | exit | pass | fail | skip | assertions | verdict |', '| --- | --- | --- | --- | --- | --- | --- |']
     for r in results:
         if r['assertions'] == 0:
-            verdict = 'ASSERTED NOTHING'
+            verdict = 'ASSERTED NOTHING' if r['rc'] in (0,) else 'CRASHED'
         elif r['fail'] or r['rc'] not in (0,):
             verdict = 'RED'
         else:
@@ -141,10 +157,13 @@ def main():
     print(table)
     print('%d suites, %d assertions executed' % (len(results), total))
     for r in hollow:
-        print('ASSERTED NOTHING: %s exited %s and ran no assertion' % (r['suite'], r['rc']))
-        tail = [l for l in r['output'].splitlines() if l.strip()][-4:]
-        for l in tail:
-            print('    ' + l[:300])
+        print('ASSERTED NOTHING: %s exited 0 having executed no assertion. The suite is hollow, not green: an empty run '
+              'is the one result that looks exactly like a pass.' % r['suite'])
+        for l in tail(r):
+            print('    ' + l)
+    for r in broken:
+        print('CRASHED: %s exited %s before executing a single assertion (%s). The suite did not run, so it is not a '
+              'pass: the build fails here so a crashed suite is never counted as green.' % (r['suite'], r['rc'], cause(r)))
     for r in red:
         print('RED: %s exited %s with %d failing assertion(s)' % (r['suite'], r['rc'], r['fail']))
         for f in r['fails'][:5]:
@@ -155,19 +174,23 @@ def main():
         with open(summary, 'a', encoding='utf-8') as fh:
             fh.write('### Card tests\n\n' + table + '\n\n%d suites, %d assertions executed.\n' % (len(results), total))
             for r in hollow:
-                fh.write('\n**ASSERTED NOTHING**: `%s` exited %s and ran no assertion.\n' % (r['suite'], r['rc']))
+                fh.write('\n**ASSERTED NOTHING**: `%s` exited 0 having executed no assertion. The suite is hollow, not green.\n' % r['suite'])
+            for r in broken:
+                fh.write('\n**CRASHED**: `%s` exited %s before executing a single assertion (%s). The suite did not run.\n' % (r['suite'], r['rc'], cause(r)))
             for r in red:
                 fh.write('\n**RED**: `%s` failed %d assertion(s).\n' % (r['suite'], r['fail']))
 
     report = {'runner': how, 'suites': [{k: v for k, v in r.items() if k != 'output'} for r in results],
-              'assertions': total, 'hollow': [r['suite'] for r in hollow], 'red': [r['suite'] for r in red]}
+              'assertions': total, 'hollow': [r['suite'] for r in hollow], 'crashed': [r['suite'] for r in broken],
+              'red': [r['suite'] for r in red]}
     if os.environ.get('CARD_TESTS_JSON'):
         with open(os.environ['CARD_TESTS_JSON'], 'w', encoding='utf-8') as fh:
             json.dump(report, fh, indent=1)
-    print(json.dumps({'hollow': report['hollow'], 'red': report['red'], 'assertions': total}))
+    print(json.dumps({'hollow': report['hollow'], 'crashed': report['crashed'], 'red': report['red'], 'assertions': total}))
 
-    if hollow:
-        print('FAILED: %d suite(s) executed no assertion. An empty run is not a pass.' % len(hollow))
+    if hollow or broken:
+        print('FAILED: %d suite(s) executed no assertion (%d hollow, %d crashed). An empty run is not a pass.'
+              % (len(hollow) + len(broken), len(hollow), len(broken)))
         return 1
     if args.verdict and red:
         print('FAILED: %d suite(s) are red and --verdict is on.' % len(red))
