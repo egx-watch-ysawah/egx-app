@@ -12,7 +12,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from final_close_rule import is_final
 HELD = {}
 STARTA, TV = 'Starta Markets', 'TradingView'
-TV_NOTES = ['dividends_not_adjusted', 'splits_unverified']
+# 'adjustment: splits' says the feed adjusted the series; this note says we have not checked that adjustment
+# against a disclosure. Sharing the word 'splits' made the pair read as a contradiction; they are two facts.
+TV_NOTES = ['dividends_not_adjusted', 'adjustment_unverified_against_disclosure']
 MAXMOVE = 0.12; KEEP = 420
 def dump(o): return json.dumps(o, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
 def ok(b):
