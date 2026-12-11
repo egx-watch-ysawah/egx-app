@@ -274,6 +274,35 @@ for _n35 in sorted(os.listdir('studies_rest/studies_rest/pb')):
     _cr35 = (_d35.get('range') or {}).get('low') is not None and (_d35.get('range') or {}).get('high') is not None
     if not _pr35 and _cr35: _bad35.append(_d35.get('code'))
 t('PP35 no card prints a band its plan row does not carry (stored_range is a memory, not a band)', not _bad35, _bad35)
+# PP36: a labelled block that stamps its number with the card's own close date must carry the card's price.
+# pages_price_sync rewrote every close date in a page to the card's close, including a market_assumption
+# block's as_of_ar, while the block's value stayed put: nine pages (ADIB BONY FAIT HDBK MASR MTIE ORHD PHAR
+# SAUD) read "إغلاق 9 ديسمبر 2026" over a number that was the close of 26 November, and the page check only
+# ever looked at the live market price block. This is the invariant over every page, not a list of nine.
+_M36 = {'يناير': 1, 'فبراير': 2, 'مارس': 3,
+        'أبريل': 4, 'ابريل': 4, 'مايو': 5,
+        'يونيو': 6, 'يوليو': 7, 'أغسطس': 8,
+        'اغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10,
+        'اكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
+_bad36 = []
+for _n36 in sorted(os.listdir('studies_rest/studies_rest/pages')):
+    if not _n36.endswith('.json'): continue
+    _c36 = _n36[:-5]
+    _pg36 = json.load(open('studies_rest/studies_rest/pages/' + _n36)).get('stocks', {}).get(_c36) or {}
+    _pb36 = 'studies_rest/studies_rest/pb/' + _n36
+    if not os.path.exists(_pb36): continue
+    _cd36 = json.load(open(_pb36))
+    _pr36 = _cd36.get('price')
+    if not isinstance(_pr36, (int, float)): continue
+    _dt36 = str(_cd36.get('price_date') or _cd36.get('as_of') or '')[:10]
+    for _k36, _b36 in (_pg36.items() if isinstance(_pg36, dict) else []):
+        if not isinstance(_b36, dict) or 'label_ar' not in _b36 or not isinstance(_b36.get('value'), (int, float)): continue
+        _m36 = re.search(r'(\d{1,2})\s+(\S+)\s+(\d{4})', str(_b36.get('as_of_ar') or ''))
+        _mo36 = _M36.get(_m36.group(2).strip('\u060c).')) if _m36 else None
+        if not _mo36: continue
+        if '%04d-%02d-%02d' % (int(_m36.group(3)), _mo36, int(_m36.group(1))) != _dt36: continue
+        if abs(float(_b36['value']) - _pr36) > 0.005 + 1e-9: _bad36.append((_c36, _k36, _b36['value'], _pr36))
+t('PP36 a block dated to the card\'s close carries the card\'s price (the date cannot walk over a number it does not describe)', not _bad36, _bad36[:6])
 
 # QA round 1 fixes
 _ax = json.load(open('studies_rest/studies_rest/pb/AXPH.json')); _lo = '%.2f' % _ax['range']['low']
