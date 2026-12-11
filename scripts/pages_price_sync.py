@@ -58,7 +58,14 @@ def decs(lit):
 
 
 def fmt(value, like):
-    return ('%.' + str(decs(like)) + 'f') % value
+    s = ('%.' + str(decs(like)) + 'f') % value
+    if ',' in like:   # the house prints 1,265% and 2,160%: keep the separator the figure it replaces used
+        neg = s.startswith('-')
+        if neg:
+            s = s[1:]
+        ip, _, fp = s.partition('.')
+        s = ('-' if neg else '') + format(int(ip), ',') + (('.' + fp) if fp else '')
+    return s
 
 
 def tol(lit):
@@ -145,6 +152,10 @@ def rewrite_text(text, price, pdate):
                 base = num(sm.group(1))
                 if not base:
                     continue
+                if '\u0625\u0644\u0649' in sm.group(0).split(')')[0]:
+                    continue   # "(A \u0625\u0644\u0649 B) \u0628\u062d\u0648\u0627\u0644\u064a N%" is a range, and the range pass below owns it. Rewriting it
+                               # here too made the two passes trade the figure back and forth: the file ended up identical,
+                               # but every run reported two pages changed. A converged tree must report zero.
                 lit3 = sm.group(2)
                 want = (price - base) / base * 100
                 if not lit3.lstrip().startswith('-'):
