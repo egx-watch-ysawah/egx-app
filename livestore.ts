@@ -42,7 +42,7 @@ export const closedSnap = (s: LiveStore, code: string, base: number, baseDate: s
   const t = cairoYMD(c.ts); if (!t || t.d <= baseDate || !isTradingDay(t.y, t.mo, t.da) || t.m < SESSION_CLOSE) return null; // dated after the close, a trading day, stamped at or after the session end (14:30); an older stamp falls back to the shipped close
   if (Math.abs(c.prev / base - 1) > 0.005) return null; // its previous close is not our shipped close: no honest base
   const pr = (v: number) => +(v >= 1 ? v.toFixed(2) : v.toFixed(3)); // the percent is computed from the prices as printed (same decimals as the rows), so price and percent always agree
-  const price = pr(c.price), ch = 100 * (price / pr(base) - 1); if (Math.abs(ch) > 10.5) return 'over';
+  const price = pr(c.price), ch = 100 * (price / pr(base) - 1); if (Math.abs(ch) > 20.5) return 'over'; // the exchange's band, not 10.5: the same cap the rows and the rankings use
   return { price, ch, ts: c.ts, src: c.src, vol: c.vol };
 };
 const overlayClosed = (d: any, st: LiveStore) => {
