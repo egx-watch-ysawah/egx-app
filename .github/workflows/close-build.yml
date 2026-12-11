@@ -87,6 +87,26 @@ jobs:
       - name: 4c. Peer multiples after the close (pull the TradingView scan, record the reprice plan)
         if: steps.gate.outputs.run == 'true'
         run: python3 scripts/peer_pull_status.py "$PWD" --session "${{ steps.gate.outputs.session }}"   # fails the run when the scan is not the expected session's, so yesterday's peer multiples are never carried forward silently; writes fairvalue/peer_pull_status.json
+      # The generated slim must be what its own generator produces, checked on the tree as committed and BEFORE step 5
+      # regenerates it: a step that regenerates and then compares heals what it is about to inspect. 11 Dec 2026 was
+      # one write: a commit changed ranges.json's GIHD row and did not regenerate the slim, and nothing noticed until
+      # the next close build had already healed it.
+      - name: 4z. The committed slim is what slim_regen produces (a stale generated file fails the build)
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          T=$(mktemp -d)
+          mkdir -p "$T/fairvalue" "$T/studies_rest/studies_rest" "$T/store"
+          cp fairvalue/ranges_slim.json fairvalue/ranges.json "$T/fairvalue/"
+          cp -r studies_rest/studies_rest/pb "$T/studies_rest/studies_rest/"
+          cp -r store/. "$T/store/"
+          python3 scripts/slim_regen.py "$T" > /dev/null
+          if ! cmp -s fairvalue/ranges_slim.json "$T/fairvalue/ranges_slim.json"; then
+            echo "::error::fairvalue/ranges_slim.json is stale against slim_regen. Run python3 scripts/slim_regen.py . and commit fairvalue/ranges_slim.json in its own commit."
+            python3 -c "import json,sys;a=json.load(open('fairvalue/ranges_slim.json'))['rows'];b=json.load(open(sys.argv[1]))['rows'];d=[c for c in b if json.dumps(a.get(c),sort_keys=True)!=json.dumps(b[c],sort_keys=True)];print('rows that differ (%d of %d): %s'%(len(d),len(b),' '.join(d[:30])))" "$T/fairvalue/ranges_slim.json" | tee -a "$GITHUB_STEP_SUMMARY"
+            rm -rf "$T"; exit 1
+          fi
+          echo "slim: the committed file is exactly what slim_regen produces" | tee -a "$GITHUB_STEP_SUMMARY"
+          rm -rf "$T"
       - name: 5. Ranges, pb cards, slim, multiples
         if: steps.gate.outputs.run == 'true'
         run: |
