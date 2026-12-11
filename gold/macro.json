@@ -1,7 +1,7 @@
 {
  "kind": "gold-macro",
- "builtAt": "2026-12-11 01:56",
- "builtAtTs": 1796946966616,
+ "builtAt": "2026-12-11 16:32",
+ "builtAtTs": 1796999528144,
  "fedRate": {
   "lower": 4.0,
   "upper": 4.25,
@@ -23,16 +23,16 @@
   "effThrough": "2026-12-09",
   "contract": "ZQF27.CBT",
   "contractPrice": 95.835,
-  "contractThrough": "2026-12-10",
+  "contractThrough": "2026-12-11",
   "derived": true,
   "method": "month-blend: 26d before / 5d after the meeting, 25bp step"
  },
  "levels": {
-  "hi20": 4005.9,
+  "hi20": 3927.2,
   "lo20": 3425.2,
   "hi5": 3881.2,
-  "lo5": 3653.6,
-  "through": "2026-12-10"
+  "lo5": 3662.3,
+  "through": "2026-12-11"
  },
  "sources": {
   "fedRate": "https://fred.stlouisfed.org/series/DFEDTARU",
