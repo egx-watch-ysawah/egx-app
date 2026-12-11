@@ -10,7 +10,9 @@ The note `splits_unverified` was renamed to `adjustment_unverified_against_discl
 
 The rule this earns: before any rename, grep the whole codebase for the literal and list every file that reads it or writes it. Change the readers in the same change, or keep the old value readable as a fallback, and only then run the migration. A rename that cannot be made backward-compatible needs its readers changed first and the data after.
 
-Searched on 11 December: 125 files carry the literal. 122 are `tv_stocks/*.json` source pulls, where the word is what the source said at the time and stays. The three others are the reader (`storestock.ts`, fixed to accept both labels), the migration itself (`scripts/rename_splits_note.py`, whose OLD constant must keep the old word to find anything), and one writer (`scripts/held_five_segment.py`, whose NOTES constant would write the retired label if that one-off were ever re-run; it is guarded as already applied and is left as the record of what it wrote).
+Searched on 11 December, every file in the repo that carries the literal: 122 `tv_stocks/*.json` source pulls, where the word is what the source said at the time and stays; `storestock.ts`, the reader, which now accepts both labels so a series pulled before the rename still reads correctly; `scripts/rename_splits_note.py`, the migration itself, whose OLD constant must keep the old word to find anything; and this entry. No script, test or workflow compares against it.
+
+A second writer was found in the same search and disarmed: `scripts/held_five_segment.py` built its store notes from a constant naming the retired label, so re-running that one-off on a fresh tree would have written the old label back into five store files. Its guard only protects the tree it already ran on. The constant now names the new label.
 
 ## 2026-12-11 — One jump recorded twice, and no cause on any of them
 
