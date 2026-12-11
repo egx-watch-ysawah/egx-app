@@ -2,7 +2,12 @@ name: daily-build
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: [gold-scenario, peer-compare, signals-gen, close-build, opportunities, price-sync]
+    # Every workflow that commits a file the site serves. build.mjs copies these into dist, so a
+    # commit to one of them is invisible until a build runs. Adding a workflow that commits
+    # reader-facing data means adding it here in the same change.
+    workflows: [gold-scenario, peer-compare, signals-gen, close-build, opportunities, price-sync,
+                news-pull, prelim-bar, fundamentals, gold-macro, gold-news, gold-snapshot,
+                apply-card-templates, remove-template-rows]
     types: [completed]
     branches: [main]
   schedule:
