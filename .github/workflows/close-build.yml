@@ -133,6 +133,7 @@ jobs:
           python3 scripts/unconfirmed_flags.py "$PWD" "$S"
           python3 scripts/price_only_sync.py "$PWD"   # a card price follows the store close whatever the range does (withheld, no base, hand reason, no range); ranges_reprice and pb_reprice both skip those rows
           python3 scripts/pages_price_sync.py "$PWD"   # study pages follow the card prices the same build wrote, so a page can never sit on an older close than its card
+          python3 scripts/page_dec_sync.py "$PWD"   # a page's price sentence is its card's: a band range_withdraw took off the card above stops printing on the page in the SAME build. The 4z2 gate runs before step 5, so it cannot see a band this step withdraws; without this line APSW, SPIN and TWSA kept printing a withdrawn band for a session
           python3 scripts/slim_regen.py "$PWD"
           python3 scripts/csag_close_step.py "$PWD" "$S"   # CSAG is a hold-type row: moves its price, headline and slim row to the session close (warns and leaves it when the price leaves the lowest 15 percent of the band)
           python3 scripts/market_multiple_card.py --root . --out /tmp/mmc_full.json
@@ -199,6 +200,7 @@ jobs:
           python3 scripts/price_check.py . || fail=1
           python3 scripts/pages_price_check.py . || fail=1
           python3 scripts/page_pct_check.py . || fail=1   # a scenario sentence that prints a price must agree with it; reports, never rewrites
+          python3 scripts/page_dec_sync.py . --check || fail=1   # the same invariant on the tree this build just wrote: a card with no band leaves no page printing one (step 5 now writes it, so a failure here is a page the write could not reach)
           python3 scripts/withdrawal_gate.py . || fail=1   # a withdrawn headline must stay withdrawn; fails, never logs
           [ "$fail" = 0 ]
       # The card tests were named in a loop with an empty body, so they never ran; they then ran under
