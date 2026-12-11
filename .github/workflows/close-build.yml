@@ -269,7 +269,12 @@ jobs:
       - name: Open an issue when a later step failed (last retry only)
         if: failure() && steps.fetch.outcome != 'failure' && (github.event_name != 'schedule' || github.event.schedule == '0 15,16 * * 0-4')
         run: |
+          set -u
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           BEHIND="$(python3 scripts/price_freshness_report.py . 2>&1 | grep -m1 '^  BEHIND ' || true)"
-          BODY="Run: $RUN"$'\n'"Data commit: ${{ steps.commit_data.outcome }}. Card commit: ${{ steps.commit_cards.outcome }}. Price freshness gate: ${{ steps.freshness.outcome }}."$'\n'"First BEHIND line: ${BEHIND:-none}"$'\n'"If the data commit says success, the night data is live whatever the card commit did: a held card commit leaves yesterday's cards on today's data, and the freshness gate names them. If the data commit says skipped, a step before it failed and nothing was committed. The failing step is named in the run log."
-          gh issue create --title "close-build: a step failed, check which one in the run" --body "$BODY"
+          # Name the failing step rather than pointing at the log: "check which one in the run" is how a red close
+          # build goes unread.
+          STEP=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs" --jq '[.jobs[] | .steps[] | select(.conclusion == "failure") | .name] | first // "unknown"' 2>/dev/null || echo unknown)
+          LIVE=$(curl -s "https://egx-watch-ysawah.github.io/egx-app/" | grep -o 'app.js?v=[a-z0-9]*' | head -1 || true)
+          BODY="Run: $RUN"$'\n'"Failing step: ${STEP:-unknown}"$'\n'"Head commit: ${{ github.sha }}"$'\n'"Data commit: ${{ steps.commit_data.outcome }}. Card commit: ${{ steps.commit_cards.outcome }}. Price freshness gate: ${{ steps.freshness.outcome }}."$'\n'"First BEHIND line: ${BEHIND:-none}"$'\n'"The site is still serving: ${LIVE:-could not read the live page}"$'\n'"If the data commit says success, the night data is live whatever the card commit did: a held card commit leaves yesterday's cards on today's data, and the freshness gate names them. If the data commit says skipped, a step before it failed and nothing was committed."
+          gh issue create --title "close-build: ${STEP:-a step} failed" --body "$BODY"
