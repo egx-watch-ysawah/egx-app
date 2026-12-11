@@ -48,19 +48,6 @@ jobs:
           git config user.email "egx-bot@users.noreply.github.com"
           git add data.json
           git diff --cached --quiet || (git commit -m "daily data refresh" && git pull --rebase --autostash -q && git push)
-      # ONE-TIME MIGRATION, 11 Dec 2026: splits_unverified becomes adjustment_unverified_against_disclosure on every
-      # store row and every index row. It runs here because it rewrites 217 data files and a bot commit is the only way
-      # to land that many at once. The script is idempotent (a second run writes nothing) and prints its two counts, so
-      # the run's own log says 216 and 215. THIS STEP IS REMOVED IN THE NEXT COMMIT once the data is in: a migration that
-      # stays in the publishing workflow is one nobody later knows has already run.
-      - name: Migrate the splits note (one time)
-        if: github.event_name != 'push' && github.event_name != 'workflow_run'
-        run: |
-          git config user.name "egx-bot"
-          git config user.email "egx-bot@users.noreply.github.com"
-          python3 scripts/rename_splits_note.py . | tee /tmp/rename_splits_note.out
-          git add -A store
-          git diff --cached --quiet || (git commit -m "store: the note is adjustment_unverified_against_disclosure, not splits_unverified" && git pull --rebase --autostash -q && git push)
       - name: Refresh index data (EGX 30 / EGX 70)
         id: mkidx
         if: (github.event_name != 'push' && github.event_name != 'workflow_run') || hashFiles('idx/index.json') == ''
