@@ -107,7 +107,10 @@ const targetsAbove = (px: number | null) => px == null ? '' : TARGETS.every(a =>
 const cairoDay = () => T(new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date()));
 // US releases the card counts down to. The date is the fact; the day count and the passed wording are computed
 // from it, so a row never counts backwards past its own date.
-const EVENTS: { d: string; n: string }[] = [{ d: '2026-12-04', n: 'تقرير الوظائف الأمريكي' }, { d: '2026-12-10', n: 'التضخم الأمريكي (CPI)' }];
+// The events and their lines come from gold_news_events.json. There is no literal list and no fallback: a list in this
+// file was complete when it was written and stale the moment an event passed, and a fallback would be the same trap with
+// a longer fuse. An event whose line is not written prints that, never a status word.
+import NEWS from '../gold_news_events.json';
 
 // Overview block: price now, US rate, next event, chart. No verdict, no strength rating.
 export function VerdictVisual() {
@@ -144,9 +147,10 @@ const decWord = (d: any) => { const bp = Number(d.changeBp) || 0; const band = N
           : ldec ? <div className="gf-rf"><b dir="ltr" className="gr">{decWord(ldec)}</b></div>
           : <div className="gf-rf"><small>مفيش نسبة دلوقتي</small></div>}
         </div></div>
-      {EVENTS.map(e => { const past = T(e.d) < cairoDay(); return <div className="gf-e3 s" key={e.d}>
-        {past ? null : <span className="gf-dd"><b dir="ltr">{dd(e.d)}</b><small>يوم</small></span>}
-        <div><b>{e.n}</b><small>{wdLine(e.d)}{past ? ' · عدّى' : ' · 15:30 القاهرة'}</small></div></div>; })}
+      {(NEWS as any).events.map((e: any) => { const past = T(e.date) < cairoDay(); return <div className="gf-e3 s" key={e.date}>
+        {past ? null : <span className="gf-dd"><b dir="ltr">{dd(e.date)}</b><small>يوم</small></span>}
+        <div><b>{e.name_ar}</b><small>{wdLine(e.date)}{past ? '' : ' · ' + (e.time_ar || '15:30 القاهرة')}</small>
+          {past ? (e.written && e.line_ar ? <p className="gf-e">{e.line_ar}</p> : <p className="gf-e">الخط بتاع الحدث ده لسه مش مكتوب.</p>) : null}</div></div>; })}
     </div>
     {m && macroStamp(m.builtAt) ? <p className="gf-ex">أرقام الفايدة والدولار من ملف اتحدّث {macroStamp(m.builtAt)} بتوقيت القاهرة.</p> : null}
     <h4 className="gf-h">السعر ومستويات وأهداف الجهات</h4>
