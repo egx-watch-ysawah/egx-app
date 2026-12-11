@@ -1,0 +1,33 @@
+{
+ "schema": "gold_news_events.json v1. One row per scheduled US release the gold panel counts down to. date YYYY-MM-DD (Cairo), name_ar the event's name, time_ar the release time shown while the event is ahead, written true only when line_ar is complete, line_ar the finished line in the approved order (release and figure, the rule, the trade, the measured impact, the meaning, the verdict last), impact_kind one of live / bar_derived / not_measured, verdict one of none_near / stood_aside / cost.",
+ "rule": "An event whose date has passed and whose written flag is false prints «الخط بتاع الحدث ده لسه مش مكتوب.» and nothing else. No status word, no «عدّى»: a status word asserts that something was tested and passed, and on 4 December nothing was. Adding next month's release is a row in this file, never an edit to the component.",
+ "events": [
+  {
+   "date": "2026-12-04",
+   "name_ar": "تقرير الوظائف الأمريكي",
+   "time_ar": "15:30 القاهرة",
+   "written": true,
+   "impact_kind": "live",
+   "verdict": "none_near",
+   "line_ar": "تقرير الوظائف الأمريكي — 4 ديسمبر: −6,000 وظيفة، والبطالة 4.0%، والأجور +3.0% سنوياً. القاعدة: ليس عضواً في جدول الضجيج، فلا نافذة بعد النشر ولا مرساة؛ الجلسة العادية هي التي عملت. التداول: لا شيء، والحساب كان خارج الدخول حتى 13:17Z. الأثر (قراءة حيّة عند 13:34Z): الذهب 3,637 عند النشر 13:30Z إلى 3,693 في قراءة 13:34Z، أي +56 دولاراً في أربع دقائق. المعنى: الوظائف نزلت 6,000 والسيناريو كان زيادة 86,000، فالخبر ضعيف عن سوق العمل، والذهب طلع لأن سوق العمل الضعيف بيقلل احتمال رفع الفايدة. النتيجة: لا شيء قربها."
+  },
+  {
+   "date": "2026-12-10",
+   "name_ar": "التضخم الأمريكي (CPI)",
+   "time_ar": "15:30 القاهرة",
+   "written": true,
+   "impact_kind": "bar_derived",
+   "verdict": "none_near",
+   "line_ar": "التضخم الأمريكي (CPI) — 10 ديسمبر: −0.1% شهرياً، +3.7% سنوياً، والأساسي +2.9%. القاعدة: صمت 15 دقيقة بعد النشر ثم صندوق 13:45–14:15Z، وناجح على اختبار 210 دقائق بـ435. التداول: لا شيء، ولم تُلغَ إشارة. الأثر (من الأشرطة بعد الحدث، لا قراءة حيّة): الذهب 3,801.549 عند فتح شريط 13:30Z إلى 3,771.832 عند إغلاق شريط 14:10Z، أي −29.72 دولاراً، وشريط 13:30Z نفسه تحرك 64.55 دولاراً بين طرفيه. المعنى: التضخم نزل من الطاقة والبنزين والأساسي زي المتوقع، فالخبر ضعيف في الظاهر ومفيهوش إشارة جديدة للفايدة، والنزول تصحيح لطلعة حصلت في نفس اللحظة. النتيجة: لا شيء قربها."
+  },
+  {
+   "date": "2026-12-09",
+   "name_ar": "قرار الفيدرالي (FOMC)",
+   "time_ar": "21:00 القاهرة",
+   "written": true,
+   "impact_kind": "bar_derived",
+   "verdict": "none_near",
+   "line_ar": "قرار الفيدرالي — 9 ديسمبر: رفع 0.25 نقطة إلى 4.00–4.25% من 3.75–4.00%، بإجماع 12-0. القاعدة: القرار خارج نافذة الصفقات، والصفقة الوحيدة في اليوم كانت قبل الإعلان. التداول: لا شيء عند الإعلان. الأثر (من الأشرطة بعد الحدث، لا قراءة حيّة): الذهب 3,785.887 إلى 3,723.579، أي −62.31 دولاراً. المعنى: الرفع بيرفع تكلفة الاحتفاظ بالذهب، فالنزول في اتجاه القاعدة مش مفاجأة. النتيجة: لا شيء قربها."
+  }
+ ]
+}
