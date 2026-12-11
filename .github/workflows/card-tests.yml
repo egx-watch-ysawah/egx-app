@@ -1,0 +1,48 @@
+# Manual proof harness for the card tests. The close build runs the same gate in step 7a, but a run there also fetches
+# data, commits it and deploys, and its checkout is pinned to main, so it cannot show what a branch does. This workflow
+# runs the card gate alone, on the ref it is dispatched on, with no data, no commit and no deploy: nothing it does can
+# publish anything. No schedule and no push trigger, so it only ever runs when a person dispatches it.
+#
+# Two runs make the proof:
+#   1. dispatch on a branch, break_pin off: the table of exit codes and assertion counts per suite, from CI.
+#   2. dispatch on the same branch, break_pin on: one suite is put back into the shape that looked green for nine days
+#      (a bare SKIP and process.exit(0) before its first assertion) and the run must FAIL, naming that suite.
+name: card-tests
+on:
+  workflow_dispatch:
+    inputs:
+      break_pin:
+        description: "Put one suite back into the skip-and-exit-0 shape, to prove the zero-assertion guard fails the run"
+        type: boolean
+        default: false
+permissions: { contents: read }
+concurrency:
+  group: card-tests-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  card-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install
+        run: npm install --no-audit --no-fund --silent
+      - name: Break a pin on purpose, to prove the guard fires (only when break_pin is set)
+        if: ${{ inputs.break_pin }}
+        run: |
+          python3 - <<'PY'
+          import io
+          p = 'test_v84_closedmatch.mts'
+          s = io.open(p, encoding='utf-8').read()
+          pin = "if (true) { console.log('SKIP pinned to 2026-12-02, store session is later'); process.exit(0); }\n"
+          head = "import fs from 'fs';\n"
+          assert head in s, 'v84 no longer starts the way this harness expects'
+          io.open(p, 'w', encoding='utf-8').write(s.replace(head, head + pin, 1))
+          print('broken on purpose: v84 now skips before its first assertion, the shape that looked green for nine days')
+          PY
+          head -6 test_v84_closedmatch.mts
+      - name: Card test gate
+        run: python3 scripts/card_test_gate.py
