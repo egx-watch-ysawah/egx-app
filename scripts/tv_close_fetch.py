@@ -16,13 +16,19 @@ def tv_only_codes(root):
         sg = json.load(open(os.path.join(root, 'store', fn), encoding='utf8')).get('segments') or []
         if sg and all(s.get('source') == 'TradingView' for s in sg): out.append(fn[:-5])
     return out
+def none_codes(root):
+    # tv_only_codes walks store files, so a code with no store file at all is invisible to it: the rows the manifest records as
+    # status none are exactly the codes nobody ever asked the source for, and no later step could create their series either.
+    man = json.load(open(os.path.join(root, 'store', 'manifest.json'), encoding='utf8'))
+    return [r['code'] for r in man.get('rows', []) if r.get('status') == 'none']
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('date'); ap.add_argument('out'); ap.add_argument('--root', default='.'); ap.add_argument('--budget', type=int, default=600); a = ap.parse_args()
     import tv_gap6 as t
     rows, errs, stopped, t0 = {}, {}, None, time.time()
-    for c in tv_only_codes(os.path.abspath(a.root)):
+    new = none_codes(os.path.abspath(a.root))
+    for c in tv_only_codes(os.path.abspath(a.root)) + new:
         if time.time() - t0 > a.budget: stopped = {'code': c, 'error': 'time budget %ds reached' % a.budget}; break
-        try: rows[c] = t.tv_rows(c, 8)
+        try: rows[c] = t.tv_rows(c, 200 if c in new else 8)  # a new series starts from all the history the source will give
         except RuntimeError as e:
             if 'symbol error' in str(e): errs[c] = str(e)
             else: stopped = {'code': c, 'error': str(e)}; break
