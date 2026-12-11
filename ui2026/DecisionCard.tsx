@@ -8,6 +8,7 @@ import { loadSlim, slimOf } from '../rangesSlim';
 import { provisionalView, DIRECTION_WITHHELD_LINE } from '../rangewords';
 import { isLiveCode } from '../livepx';
 import { inSessionNow } from '../feed';
+import { loadPbCard, PB_FAILED } from '../pbcard';
 // A price dated today while the session is open can only be a live price (a stored close never carries today's date before the close), so it is not called a close.
 const priceWord = (pdt: any): string => (inSessionNow() && String(pdt || '').slice(0, 10) === new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) ? 'آخر سعر ' : 'إقفال ');
 
@@ -25,16 +26,9 @@ let cache: Promise<any> | null = null;
 const ld: Record<string, Promise<any>> = {};
 // pb files: a failed or slow fetch is retried quickly (3 tries, 8 s each, default caching) and never cached as "no file"; only a real 404 means the stock has no card.
 // The 8 s abort covers the whole read, the body included: a response that sends its headers and then stalls mid-body used to leave the card on 'بيتحمّل النطاق...' with no error and no retry, so the timer is cleared only after r.json() has resolved.
-const FAILED = 'fail';
-const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
-const ploadRaw = (c: string): Promise<any> => ld['pb/' + c] || (ld['pb/' + c] = (async () => {
-  for (let i = 0; i < 3; i++) {
-    const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 8000);
-    try { const r = await fetch('studies_rest/studies_rest/pb/' + c + '.json?t=' + Date.now(), { signal: ac.signal, priority: 'high' } as any); if (r.ok) return await r.json(); if (r.status === 404) return null; } catch { /* retry */ } finally { clearTimeout(t); }
-    await sleep(300 * (i + 1));
-  }
-  delete ld['pb/' + c]; return FAILED;
-})());
+const FAILED = PB_FAILED;
+// The pb read itself lives in pbcard.ts so the fair blocks in idx.tsx and this card share one request for one file.
+const ploadRaw = (c: string): Promise<any> => loadPbCard(c);
 // the study file is cached, the store-driven part (flagged withholding, template redraw) is applied on every read so a row that returns to normal clears it
 const pload = (c: string): Promise<any> => ploadRaw(c).then(j => (j && j !== FAILED && typeof j === 'object' ? applyTemplatePb(c, j) : j));
 const load = (f: string) => ld[f] || (ld[f] = fetch('studies_rest/studies_rest/' + f, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
