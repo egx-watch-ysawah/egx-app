@@ -37,6 +37,7 @@ SUITES = [
     'test_v92_sigdates',
     'test_v99_setupcode',
     'test_unavail_reasons',
+    'test_notnear',
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the
@@ -169,6 +170,17 @@ def main():
         for f in r['fails'][:5]:
             print('    ' + f)
 
+    # A card served from its stored sentence is not an error here and must not cost the build, but it must be visible:
+    # the renderer records every fallback with the card code, the template key and the token that caused it, and the
+    # suite prints them plus one count line. Silence is how notnear= looked like a rendered card for a day.
+    served = []
+    for r in results:
+        for line in r['output'].splitlines():
+            if line.startswith('STORED_SENTENCES_SERVED=') or line.startswith('BAD_TEMPLATE '):
+                served.append(line.strip())
+    for line in served:
+        print(line)
+
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
     if summary:
         with open(summary, 'a', encoding='utf-8') as fh:
@@ -179,6 +191,8 @@ def main():
                 fh.write('\n**CRASHED**: `%s` exited %s before executing a single assertion (%s). The suite did not run.\n' % (r['suite'], r['rc'], cause(r)))
             for r in red:
                 fh.write('\n**RED**: `%s` failed %d assertion(s).\n' % (r['suite'], r['fail']))
+            for line in served:
+                fh.write('\n`%s`\n' % line)
 
     report = {'runner': how, 'suites': [{k: v for k, v in r.items() if k != 'output'} for r in results],
               'assertions': total, 'hollow': [r['suite'] for r in hollow], 'crashed': [r['suite'] for r in broken],
