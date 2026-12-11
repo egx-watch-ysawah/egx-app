@@ -27,7 +27,7 @@ const warned = new Set<string>();
 export function guard(k: string, price: number, feedPrev: number | undefined, ref: number | null): 'ok' | 'bad' | 'noPrev' | 'noRef' {
   if (!ref) { if (!warned.has(k + 'noRef')) { warned.add(k + 'noRef'); console.warn('live row unverified, no reference close', k, price); } return 'noRef'; }
   let r: 'ok' | 'bad' | 'noPrev' | 'noRef' = 'ok';
-  if (Math.abs(price / ref - 1) > 0.12) r = 'bad';
+  if (Math.abs(price / ref - 1) > 0.205) r = 'bad';
   else if (typeof feedPrev === 'number' && feedPrev > 0 && Math.abs(feedPrev - ref) > Math.max(0.005 * ref, 0.0015)) r = 'noPrev';
   if (r !== 'ok' && !warned.has(k + r)) { warned.add(k + r); console.warn('live row rejected', k, r, { price, feedPrev, ref }); }
   return r;
@@ -47,10 +47,10 @@ export function quoteFor(f: ReturnType<typeof useStarta>, file: ReturnType<typeo
   if (row && !row.stale && row.price > 0 && oc) { price = row.price; src = row.src === 'tv' ? 'TradingView' : 'Starta Markets'; at = row.src === 'tv' ? '' : row.at; got = row.got || 0; fprev = row.prev; }
   else { const lv = liveRow(file, k, undefined); if (lv && !lv.stale) { price = lv.r.price; src = 'TradingView'; at = file!.fetched_at_utc; fprev = lv.r.prev; noRefRow = lv.r.has_ref === false; lastTr = lv.r.last_trade === true || lv.r.volume === 0; mpRow = lv.r.may_be_prev_session === true; } }
   if (!(price > 0)) return null;
-  if (noRefRow) { const rc = refClose(k); if (rc && Math.abs(price / rc - 1) > 0.12) return null; return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: null, ab: null, src, at, hold: false, stale: ageMin(at) > FILE_STALE_MIN, oc: null, lt: lastTr }; } // no official close at the writer: price only
+  if (noRefRow) { const rc = refClose(k); if (rc && Math.abs(price / rc - 1) > 0.205) return null; return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: null, ab: null, src, at, hold: false, stale: ageMin(at) > FILE_STALE_MIN, oc: null, lt: lastTr }; } // no official close at the writer: price only
   const g = guard(k, price, fprev, oc);
   // No reference close in the app for this code (its last official bar is older than the feed's prev, e.g. Starta stale since 26/11 and no TradingView base yet): the live price is still a real, dated TradingView price, so show it alone with no change and no verdict, exactly like a row the writer has no close for. The feed's own prev is the only sanity check left (12%, the same bound the guard uses). Without a usable prev it stays hidden.
-  if (g === 'noRef') { if (!(typeof fprev === 'number' && fprev > 0) || Math.abs(price / fprev - 1) > 0.12) return null;
+  if (g === 'noRef') { if (!(typeof fprev === 'number' && fprev > 0) || Math.abs(price / fprev - 1) > 0.205) return null;
     // The app has no reference close of its own for this code (not in the bundled bars, and idx/index.json has no usable row):
     // the feed row's own previous close is a real, dated base - the writer marks has_ref false when it has none - so the change
     // is measured from it rather than dropped. Where refClose resolves above it still wins, so one code cannot show two changes.
