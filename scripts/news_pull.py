@@ -168,7 +168,31 @@ def held_newest(root, code):
     return ''
 
 
-def build(code, items, now, max_items, window_days=30, held=''):
+def summary(line):
+    """Write a line to the run summary as well as the log. A warning that exists only in a step log is a
+    warning nobody reads, and the run page is where this is actually looked at."""
+    path = os.environ.get('GITHUB_STEP_SUMMARY')
+    if not path:
+        return
+    try:
+        with open(path, 'a', encoding='utf-8') as f:
+            f.write(line + '\n')
+    except Exception:
+        pass
+
+
+def has_box(root, code):
+    """Whether the page already carries a news box. The empty-window rule is about boxes that exist; a page
+    with none is left with none rather than gaining a box nobody asked for."""
+    try:
+        with open('%s/studies_rest/studies_rest/pages/%s.json' % (root, code), encoding='utf-8') as f:
+            p = json.load(f).get('stocks', {}).get(code, {})
+        return bool(p.get('news_as_of_ar') or p.get('news_disclosure_ar'))
+    except Exception:
+        return False
+
+
+def build(code, items, now, max_items, window_days=30, held='', empty_ok=False):
     rows = []
     for it in items:
         if not own(code, it):
@@ -197,6 +221,8 @@ def build(code, items, now, max_items, window_days=30, held=''):
         # so a disclosure that has dropped out of the window stays on the page, under a sentence that says
         # it is older than the window.
         head = 'قرأنا الإفصاحات الرسمية من البورصة في آخر %d يوم: مفيش ولا إفصاح.' % window_days
+        if not empty_ok:
+            return None
         if held:
             head += ' آخر إفصاح عند الشركة قبل كده يوم %s.' % held
         else:
@@ -309,7 +335,30 @@ def main():
         feed_newest = newest_stamp(feed)
         print('feed: %d items, %d companies, %d page files' % (len(feed), len(by_code), len(codes)))
         for code in codes:
-            res = build(code, by_code.get(code, []), now, a.max_items, a.days, held_newest(a.root, code))
+            items = by_code.get(code, [])
+            empty_ok = False
+            if not items and has_box(a.root, code):
+                # The wide feed is matched by the Reuters code printed inside the item, and a company whose
+                # items print two codes never matches (KNOWN_DEFECTS, 2026-12-11). Before a page is told its
+                # window is empty, ask the per-code search, which matches the code anywhere in the item.
+                # Disclosures it finds mean the page is left exactly as it is and the run says so: that is a
+                # mapping defect to fix, not an empty window to record.
+                try:
+                    probe = [it for it in fetch_items(code, d_from, d_to) if own(code, it)]
+                except PullError as e:
+                    print('FAIL probe %s: %s' % (code, e), file=sys.stderr)
+                    failed.append(code)
+                    continue
+                if probe:
+                    w = ('WARN %s: %d disclosure(s) in the window that the wide feed did not map to this '
+                         'code; page left as it is (see KNOWN_DEFECTS)' % (code, len(probe)))
+                    print(w, file=sys.stderr)
+                    summary(w)
+                    continue
+                empty_ok = True
+            res = build(code, items, now, a.max_items, a.days, held_newest(a.root, code), empty_ok)
+            if res is None:
+                continue
             built[code] = res[0]
             counts[code] = res[1]
         print('built %d pages' % len(built))
@@ -319,10 +368,13 @@ def main():
             cand = newest_stamp(items)
             if cand and (feed_newest is None or cand > feed_newest):
                 feed_newest = cand
-            res = build(code, items, now, a.max_items, a.days, held_newest(a.root, code))
+            res = build(code, items, now, a.max_items, a.days, held_newest(a.root, code), has_box(a.root, code))
         except PullError as e:
             print('FAIL %s: %s' % (code, e), file=sys.stderr)
             failed.append(code)
+            continue
+        if res is None:
+            print('note: %s has no news box; left as it is' % code, file=sys.stderr)
             continue
         built[code] = res[0]
         counts[code] = res[1]
