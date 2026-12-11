@@ -16,7 +16,9 @@ Rules:
    the code is not in HOLD_OLD_CLOSE; |change|<=10.5 (as live_prices.py); not a par row; volume > 0 (else skipped, reason no_volume);
    not identical to the last official bar; no official bar for today exists yet. Every stock is treated the same, the six portfolio stocks too.
  - scan-level guard: if more than 90% of the rows that have official history equal the previous official candle (o,h,l,c), the whole scan is
-   treated as stale: no bars are written, exit 1.
+   treated as stale: no bars are written, a ::warning:: annotation is printed and the run exits 0, because a stale scan at that hour is an
+   expected state and a red run for it trains everyone to ignore red (it was red at 16:04 on 9 and 10 Dec 2026 and nothing was told).
+   A genuine failure still exits 1: the scanner not answering, or fewer than 80% of the expected bars valid.
  - auction share is a WARNING, never a gate (a silent wait would leave no candle with no visible cause). Written to prelim_bars.json as auction_late / auction_total,
    auction_share (rows with update_time at or after 14:29, includes the post-close batch) and auction_share_ex_batch (rows updated 14:29 to 14:59, the real figure).
    Every run that reaches the scan is logged in prelim_health.json runs[] with its outcome (built, unchanged, stale_scan, incomplete) and low_share.
@@ -159,7 +161,12 @@ def main():
     same = [c for c, r in hist if [r[2], r[3], r[4], r[5]] == [bars[c][-1][1], bars[c][-1][2], bars[c][-1][3], bars[c][-1][4]]]
     if len(hist) >= 20 and len(same) > STALE_SHARE * len(hist):
         log_run(health_path, {'built_at_cairo': n.isoformat(timespec='seconds'), 'date': today, 'outcome': 'stale_scan', 'same': len(same), 'with_history': len(hist)})
-        raise SystemExit('stale scan: %d of %d rows with history equal the previous official candle, no bars written' % (len(same), len(hist)))
+        # A stale scan at this hour is an expected state, not a failure: the exchange's own scan is still carrying the
+        # previous official candle. This used to raise, which turned a red run into a normal afternoon and hid the real
+        # failures beside it - on 9 and 10 Dec 2026 it was red at 16:04 both days and nothing was told. Exit 0 with a
+        # warning annotation; a genuine failure (the scanner not answering, or a scan incomplete) still exits 1.
+        print('::warning::stale scan at %s Cairo: %d of %d rows with history still equal the previous official candle, no bars written. Expected when the scan has not refreshed yet; nothing is broken and this run is not an error.' % (n.isoformat(timespec='seconds'), len(same), len(hist)))
+        return
     new, skipped = {}, {}
     for c in codes:
         if any(str(x[0]) == today for x in (bars.get(c) or [])):
