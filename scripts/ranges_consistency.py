@@ -42,7 +42,8 @@ def band(row):
     for k in ("low", "base", "high"):
         v = r.get(k)
         out.append(None if v is None else round(float(v), 6))
-    return tuple(out)
+    # A range object with three null edges is another encoding of no band.
+    return None if all(v is None for v in out) else tuple(out)
 
 
 def status_of(row, slim_row):
@@ -74,10 +75,10 @@ def divergence(code, rr, ss):
     """Return None when the two files agree, else a dict describing the disagreement."""
     a = rr.get(code)
     b = ss.get(code)
-    sa = status_of(a, None)
-    sb = status_of(a, b)
     ba = band(a)
     bb = band(b)
+    sa = absence_word(status_of(a, None), ba)
+    sb = absence_word(status_of(a, b), bb)
     dp = dp_of(a, b)
     if sa == sb and same(ba, bb, dp):
         return None
@@ -88,6 +89,14 @@ def divergence(code, rr, ss):
         "slim_band": bb,
         "dp": dp,
     }
+
+
+def absence_word(status, b):
+    # One absence, two vocabularies: the ranges row says no_range with band_kind none, the slim row says recorded_point and
+    # carries (None, None, None). Neither prints a band, so the two files agree about the fact and differ only about the word.
+    # The check compares the fact: a side with no band reads as 'none' whatever it calls itself, and a side that has one keeps
+    # its own status, so a real disagreement about a band's status is still caught.
+    return 'none' if (b is None or all(v is None for v in b)) else status
 
 
 def classify(code, div):
