@@ -50,7 +50,9 @@ export function StatusBanner({ k }: { k: string }) {
   const m = useSS(); const s = m && m.rows[k]; if (!s || !m) return null;
   const lag = s.status === 'feed_lag'; const d = arD(s.last_traded);
   const px = typeof s.last_close === 'number' && isFinite(s.last_close) ? s.last_close : null;
-  const usd = (m.cur[k] || 'EGP') === 'USD'; const un = usd ? 'دولار' : 'جنيه';
+  // A code with no currency record has no unit word. The default here used to be EGP, so EGBE printed its USD price beside جنيه while the
+  // card beside it said دولار (QA 10 Dec 2026): a default is a claim, and this one was a claim about the currency of a price.
+  const usd = m.cur[k] === 'USD'; const un = m.cur[k] ? (usd ? 'دولار' : 'جنيه') : '';
   const unconf = usd && !!m.unconf[k];
   const sp = typeof s.last_trade_price_starta === 'number' && px != null && s.last_trade_price_starta !== px;
   const dormant = s.status === 'dormant'; const tls = s.status === 'temporary_listing_sme';
