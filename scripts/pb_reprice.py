@@ -3,6 +3,7 @@ import json, glob, os, re, sys, importlib.util
 root = os.path.abspath(sys.argv[1]); sys.path.insert(0, f'{root}/scripts')
 import card_templates as ct
 import price_sync as ps   # the price-derived pass: same pass as the price move, one rule for every card
+from price_only_sync import dump_like as _dump_like   # keep a band-only card in the JSON style it already has
 # BRIDGE, deleted in pass 2: three card sentences printed a typed multiple beside a live price slot (MEPA's
 # price-to-book, DTPP's earnings and book multiples, AIDC's sensitivity band). They are rewritten to slots here,
 # before the templates are read, so every one of those numbers is computed at draw time from the card's own
@@ -98,7 +99,15 @@ log = {'changed': [], 'marker_mismatch_vs_pb_range': [], 'text_changed': [], 'no
 for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
     d = json.load(open(f)); code = d['code']; r = R.get(code)
     if r and r.get('withheld'): log['no_row'].append([code, 'withheld']); continue   # withheld rows (AFMC) keep their own no-range card, on purpose
-    if not r or r.get('price') is None: log['no_row'].append([code, 'no_price']); continue
+    if not r or r.get('price') is None:
+        # No price today, so nothing to reprice. The band still comes from the ranges row: copying a band needs no price,
+        # only moving the marker does. (HALN sat on 17.81 against a row of 17.82 because this line skipped it whole.)
+        log['no_row'].append([code, 'no_price'])
+        rb = ct.aligned_range(root, inp, code, d)
+        if rb and rb != d.get('range'):
+            raw0 = open(f, 'rb').read(); d2 = json.loads(raw0.decode('utf8')); d2['range'] = dict(rb)
+            open(f, 'wb').write(_dump_like(d2, raw0, d)); log.setdefault('band_only_no_price', []).append(code)
+        continue
     t = T.get(code) or {}
     d2 = dict(d); d2['range'] = ct.aligned_range(root, inp, code, d)
     if d2['range'] and d2['range'] != d.get('range'): d['range'] = dict(d2['range'])   # the card prints the ranges.json band, never its own copy
