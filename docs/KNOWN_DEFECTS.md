@@ -4,13 +4,15 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
-## 2026-12-11 — A dispatch that counts, and a decision-card read that is not a disappearance
+## 2026-12-11 — A dispatch that counts, and two reads that were not what they looked like
 
 Two procedures from a day that lost three clicks and one false alarm. Both belong to the publishing trigger, not to the incident that produced them.
 
 **Dispatching a workflow.** The button inside the Run-workflow dialog stays `disabled` while the branch list loads, so a click on it - by ref, by coordinates, by anything - does nothing and reports nothing. Coordinates are not the problem and clicking harder is not the fix; two dispatches failed that way on 11 Dec before the control was inspected. The procedure that works: open the dialog with the outer control, poll the button **inside** the dialog until `disabled` is false, click that element, then confirm the run exists through the API (`actions/workflows/<id>/runs`, newest run, `created_at` after the click). A dispatch counts when the API shows the run, never when a click returns true. A click that works navigates the page, because the dialog is a form, so an execute-js call reporting "the page navigated" after the click is the submit landing and not a failure.
 
 **Reading a decision card.** On a stock page the decision card leaves the DOM when the summary tab (الخلاصة) is selected - the tab replaces the card area - so a read taken after that click finds no card at all and reads exactly like a change that removed it. Read the decision card on the default view. And when the question is whether a deploy changed something, clear the service worker and the caches first; a stale bundle answers a different question than the one being asked.
+
+**Before calling a page broken.** Three times on 11 Dec a correct page read as broken in one reader: a confidence line that was live, a decision card that had not been removed, and a list route that returned 79 characters of shell where 228 rows render. Each time the page was fine and the reader's copy of the bundle was not. So the check comes first, and it is a step in the read, not a doubt to note afterwards: clear the service worker registrations and the caches in the browser doing the reading, then navigate to a URL with a cache-buster query before the hash - `/?cb=<unix-seconds>#/all` - so the document is one the service worker has no copy of. Say which cache you cleared and that you cleared it, because a read without that step answers a different question. 79 characters of shell is what a boot that never completes looks like; a missing page says so in words.
 
 ## 2026-12-11 — A label rename is not done when the data is renamed
 
