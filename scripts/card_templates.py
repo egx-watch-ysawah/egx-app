@@ -562,6 +562,39 @@ def build(root=ROOT):
                       'templated': bool(used), 'index_map': idx_map, 'fields': card}
     for x_ in drops_all: rows[x_['code']].setdefault('dropped', []).append({k_: v_ for k_, v_ in x_.items() if k_ != 'code'})
     forced = []
+    # THE RULE: a card that prints its own price carries a price slot, whether or not it has a range to compare that price
+    # with. The engine builds slots out of sentences it can parse whole, so a no_range card - whose headline is a withdrawal
+    # sentence full of figures that belong to the reason, not to the price - came out with no slots, and its price stopped
+    # following the price. A card with no price slot anywhere has the literal equal to its own price replaced by the slot:
+    # the same substitution the named list below performs, except this one asks the card instead of a list.
+    for _c, _row in sorted(rows.items()):
+        if _row.get('slots_used', {}).get('price'):
+            continue
+        _f = os.path.join(root, 'studies_rest/studies_rest/pb', _c + '.json')
+        if not os.path.exists(_f):
+            continue
+        _pr = _num(json.load(open(_f, encoding='utf-8')).get('price'))
+        if _pr is None:
+            continue
+        _hits2 = []
+        def _rep2(txt, _pr=_pr, _hits2=_hits2):
+            out = txt
+            for lit in sorted({format(_pr, '.2f'), format(_pr, 'g')}, key=len, reverse=True):
+                dd = len(lit.split('.')[1]) if '.' in lit else 0
+                nw = re.sub(r'(?<![\d.])' + re.escape(lit) + r'(?![\d])', '{price:%d}' % dd, out)
+                if nw != out:
+                    _hits2.append((lit, '{price:%d}' % dd)); out = nw
+            return out
+        for _fld in ('headline_ar', 'no_range_reason_ar', 'lines_ar', 'confidence_ar', 'method_ar'):
+            _v = _row['fields'].get(_fld)
+            if isinstance(_v, list):
+                _row['fields'][_fld] = [_rep2(x) if isinstance(x, str) else x for x in _v]
+            elif isinstance(_v, str):
+                _row['fields'][_fld] = _rep2(_v)
+        if _hits2:
+            _row['slots_used']['price'] = len(_hits2)
+            _row['templated'] = True
+            forced.append({'code': _c, 'study_price': _pr, 'slots': _hits2, 'why': 'the card prints its own price and had no price slot'})
     for _c in sorted(FORCE_PRICE_SLOT & set(rows)):
         _f = os.path.join(root, 'studies_rest/studies_rest/pb', _c + '.json')
         if not os.path.exists(_f):
@@ -693,8 +726,14 @@ if __name__ == '__main__':
                 cause = None
                 if os.path.exists(card):
                     try:
-                        if not str(json.load(open(card, encoding='utf8')).get('headline_ar') or '').strip():
+                        cd = json.load(open(card, encoding='utf8'))
+                        txt = ' | '.join([str(cd.get(k) or '') for k in ('headline_ar', 'no_range_reason_ar', 'confidence_ar', 'method_ar')]
+                                         + [str(x) for x in (cd.get('lines_ar') or [])])
+                        pr = cd.get('price')
+                        if not str(cd.get('headline_ar') or '').strip():
                             cause = 'the card headline_ar is empty (a withdrawn sentence has no slots)'
+                        elif isinstance(pr, (int, float)) and format(pr, '.2f') not in txt and format(pr, 'g') not in txt:
+                            cause = 'the card prints no number equal to its own price, so no price slot can exist'
                     except Exception:
                         cause = None
                 falls.append((code, was, now, cause))
