@@ -41,7 +41,7 @@ def main():
     check = '--check' in sys.argv
     pages = f'{root}/studies_rest/studies_rest/pages'
     cards = f'{root}/studies_rest/studies_rest/pb'
-    replaced, stale, written = [], [], []
+    replaced, stale, written, elsewhere = [], [], [], []
     for f in sorted(glob.glob(pages + '/*.json')):
         if f.endswith('index.json'):
             continue
@@ -58,6 +58,12 @@ def main():
             continue
         head = (card.get('headline_ar') or '').strip()
         if not head:
+            continue
+        # A card can say, in its own words, that its band is computed somewhere else - CIEB is the one case today:
+        # range null with range_elsewhere_ar naming the residual-income band on the summary tab (14.6 to 19.5). The
+        # page printing that band is the card's own instruction, not a stale copy, so it is skipped and named.
+        if (card.get('range_elsewhere_ar') or '').strip():
+            elsewhere.append((code, card['range_elsewhere_ar'].strip()[:100]))
             continue
         for bucket, i, s in list(sentences(dec)):
             t = s.strip()
@@ -79,7 +85,9 @@ def main():
         print(f'   was: {was[:110]}')
     for code, s in stale:
         print(f'{code}: a no-band card whose page still places the price against a band (reported, not gating) -> {s[:110]}')
-    print(f'price sentences replaced: {len(replaced)}; positional band claims reported: {len(stale)}')
+    for code, why in elsewhere:
+        print(f'{code}: skipped, the card declares its band elsewhere -> {why}')
+    print(f'price sentences replaced: {len(replaced)}; positional band claims reported: {len(stale)}; cards declaring a band elsewhere: {len(elsewhere)}')
     if check and replaced:
         sys.exit(1)
 
