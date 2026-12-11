@@ -19,18 +19,10 @@ rows.forEach(r => { const k = norm(r.reason_ar); (groups[k] = groups[k] || []).p
 const dup = Object.keys(groups).filter(k => groups[k].length > 1).map(k => groups[k].length + 'x ' + groups[k].slice(0, 4).join('/'));
 console.log('note: repeated reason strings, not asserted here: ' + (dup.join(' · ') || 'none'));
 
-// The list may not call a study published when the stock's page cannot show it. A card with no store row renders on a
-// price-only page, so the not-yet-published state has to win over both the band and the page-file ready list.
+// The list may not deny a study the page shows. Measured on the live site 10 Dec 2026: every code with a pb card renders
+// that card on its page, with its own price and date, even when it has no store row and that price is old.
 const SRC = fs.readFileSync('unavail.tsx', 'utf8');
-t('a code with no store row is routed to the not-yet-published state before the band is looked at',
-  SRC.indexOf('!st.stored.has(code)') > -1 && SRC.indexOf('!st.stored.has(code)') < SRC.indexOf("sl0.status === 'range'"));
-t('the published-study label is printed only for a code with a store row', /x\.ok && st\.stored\.has\(x\.code\)/.test(SRC));
-// Every card with no store row prints a date, so the state never goes out blank.
-const slimRows: Record<string, any> = JSON.parse(fs.readFileSync('fairvalue/ranges_slim.json', 'utf8')).rows;
-const store = new Set<string>(fs.existsSync('store') ? fs.readdirSync('store').map(f => f.replace(/\.json$/, '')) : []);
-const ready: string[] = JSON.parse(fs.readFileSync('studies_rest/studies_rest/pages/index.json', 'utf8')).ready;
-const carded = [...new Set([...ready, ...Object.keys(slimRows)])].filter(c => slimRows[c] && !store.has(c));
-const undated = carded.filter(c => !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(String(slimRows[c].as_of || '')));
-t('every card with no store row carries the date the badge prints (' + carded.length + ' codes, undated: ' + (undated.join(',') || 'none') + ')', undated.length === 0);
+t('the list never says a study is unpublished', !SRC.includes('والصفحة لسه مش منشورة'));
+t('a missing store row is not a reason to deny a card that exists', !SRC.includes('!st.stored.has(code)'));
 console.log(bad ? 'FAILED ' + bad + ' of ' + n : 'ALL PASS (' + n + ')');
 if (bad) process.exitCode = 1;
