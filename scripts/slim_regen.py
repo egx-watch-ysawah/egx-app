@@ -22,6 +22,11 @@ for code, s in S['rows'].items():
         if k in ('price_provisional', 'direction_withheld', 'price_unconfirmed'): continue
         elif k in BAND or k in PRICE: continue
         elif k in d and (k != 'as_of' or (d.get('status') in ('no_range', 'recorded_point') and d.get('as_of') == d.get('price_date'))): s[k] = d[k]
+    # The card's own sentence about the price feed, carried into the slim so the list can say it. A card with no price
+    # series prints it on its own page (BQDC, HALN, AJWA, AFDI, EGBE: «مفيش صفوف تداول للسهم ده في بياناتنا...»); the
+    # list cannot read the card, and files_index.json answered the wrong question, so the fact has to travel here.
+    if isinstance(d.get('feed_status_ar'), str) and d['feed_status_ar'].strip(): s['feed_status_ar'] = d['feed_status_ar']
+    else: s.pop('feed_status_ar', None)
     rb = R[code].get('range')
     if not R[code].get('withheld') and isinstance(rb, dict) and isinstance(rb.get('low'), (int, float)) and 'range' in s:
         s['range'] = dict(rb)   # the band comes from the ranges.json row, the same one the card prints (never the card's own copy)
