@@ -673,7 +673,42 @@ if __name__ == '__main__':
         print('verify: FAILED - the split rows do not reproduce the monolith. Differing rows (%d): %s' % (len(codes), ' '.join(codes[:40])))
         print('verify: assembling from this split would revert every change made to the monolith since the split was taken.')
         raise SystemExit(1)
-    out = build(root); json.dump(out, open(a.out or f'{root}/fairvalue/card_templates.json', 'w'), ensure_ascii=False, indent=1)
+    out = build(root)
+    # THE FILE IS NOT THE SCRIPT'S TO OVERWRITE WHEN IT KNOWS LESS. A row whose slots_used falls is a price-derived figure
+    # that stops following the price, which is the defect this tree spent 11 December removing. So the write is refused,
+    # not logged, unless every fall has a named cause the script can point at in the card itself. The one cause known today
+    # is a card whose headline_ar is empty: a withdrawn sentence has no slots because there is no sentence.
+    tgt = a.out or f'{root}/fairvalue/card_templates.json'
+    falls, explained, unexplained = [], [], []
+    if os.path.exists(tgt):
+        try:
+            prev = (json.load(open(tgt, encoding='utf8')) or {}).get('rows') or {}
+        except Exception:
+            prev = {}
+        for code, row in sorted(out['rows'].items()):
+            was = sum((prev.get(code) or {}).get('slots_used', {}).values()) if code in prev else None
+            now = sum((row.get('slots_used') or {}).values())
+            if was is not None and now < was:
+                card = os.path.join(root, 'studies_rest/studies_rest/pb/%s.json' % code)
+                cause = None
+                if os.path.exists(card):
+                    try:
+                        if not str(json.load(open(card, encoding='utf8')).get('headline_ar') or '').strip():
+                            cause = 'the card headline_ar is empty (a withdrawn sentence has no slots)'
+                    except Exception:
+                        cause = None
+                falls.append((code, was, now, cause))
+                (explained if cause else unexplained).append(code)
+    if unexplained:
+        for code, was, now, cause in falls:
+            print('slot fall %-5s %d -> %d  %s' % (code, was, now, cause or 'UNEXPLAINED'))
+        print('refusing to write %s: %d row(s) lose slots and %d of them have no named cause (%s)'
+              % (tgt, len(falls), len(unexplained), ' '.join(unexplained[:30])))
+        raise SystemExit(1)
+    for code, was, now, cause in falls:
+        print('slot fall %-5s %d -> %d  %s' % (code, was, now, cause))
+    print('slot guard: %d row(s) lose slots, all explained by a named cause; writing' % len(falls))
+    json.dump(out, open(tgt, 'w'), ensure_ascii=False, indent=1)
     r = out['rows']; sl = {}
     for x in r.values():
         for k, v in x['slots_used'].items(): sl[k] = sl.get(k, 0) + v
