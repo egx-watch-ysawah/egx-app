@@ -22,10 +22,12 @@ const mr = (x: number) => { const t = x.toFixed(2); const v = Number(t); return 
 const plNo = (n: number) => (n <= 0 ? 'مفيش ولا شركة' : n === 1 ? 'شركة واحدة بس' : n === 2 ? 'شركتين بس' : n + ' ' + co(n) + ' بس');
 type MB = { head: React.ReactNode; det: React.ReactNode; why?: React.ReactNode };
 // Plain version: one line with the meaning first, then the slider. Every honesty line (what the ratio is, cut bar, group note, source) goes under one tap-to-open.
-function Metric({ code, s, k, cw, tvD }: { code: string; s: any; k: 'pb' | 'pe'; cw: string; tvD?: string }): MB {
+function Metric({ code, s, k, cw, pw, tvD }: { code: string; s: any; k: 'pb' | 'pe'; cw: string; pw: string; tvD?: string }): MB {
   // A price-to-book ratio has no unit, so the ratio sentence carries none; a per-share amount does, and only when a record gives a
   // currency. The unit word used to sit on the ratio, which is how a dollar price ended up in a pounds sentence (EGBE, 11 Dec 2026).
-  const uw = cw === 'جنيه' ? ' جنيه' : '';
+  // cw is the statement currency (what the company reports in); pw is the price currency (what the share trades in). The
+  // per-share amounts in this block are price-currency figures, so they take pw; the ratio takes no unit at all.
+  const uw = pw ? ' ' + pw : '';
   const usd = cw === 'دولار'; const isPb = k === 'pb'; const own = s[k], n = s['n_' + k], md = s['median_' + k], rg = s['range_' + k];
   const name = isPb ? 'السعر مقابل القيمة في الدفاتر' : 'السعر مقابل الربح';
   const what = isPb ? 'قيمة الشركة في دفاترها' : 'الربح';
@@ -78,7 +80,7 @@ function LegacyPeers({ code }: { code: string }) {
   const tvD = (() => { const r: any = tvf && tvf.rows ? tvf.rows[code] : null; return hasTvRow(tvf, code) && r && s.price > 0 && s.price_session && String(s.price_session).slice(0, 10) === r.session_date && pxTv(r.close) === pxTv(s.price) ? r.session_date : (tvFinalDm(j.generated_utc) && s.price > 0 && String(s.price_session || '').slice(0, 10) === String(j.generated_utc).slice(0, 10) && typeof j.source === 'string' && /^TradingView/.test(j.source) ? String(s.price_session).slice(0, 10) : ''); })(); // exact match at displayed precision
   // The page header shows the TradingView close; P/B and P/E come from the data file's own price. Say both prices plainly, never recompute.
   const tvN = (() => { const t = pickTv(tvf, code, s.price_session ? String(s.price_session).slice(0, 10) : null); if (!t || !(s.price > 0) || pxTv(t.close) === pxTv(s.price)) return null; return <p className="pd" data-tv-valuation="1" style={{ margin: '8px 0 0' }}>السعر في أول الصفحة <bdi dir="ltr">{pxTv(t.close)}</bdi> (إقفال {dmAr(t.session_date)} من TradingView). مضاعفات المقارنة هنا محسوبة على سعر <bdi dir="ltr">{pxTv(s.price)}</bdi> (إقفال {dmAr(String(s.price_session))})، فالمقارنة تقريبية.</p>; })();
-  const pb = Metric({ code, s, k: 'pb', cw: cu.word, tvD }), pe = Metric({ code, s, k: 'pe', cw: cu.word, tvD });
+  const pb = Metric({ code, s, k: 'pb', cw: cu.word, pw: cu.pword, tvD }), pe = Metric({ code, s, k: 'pe', cw: cu.word, pw: cu.pword, tvD });
   const LV: any = (() => { const r = fd && fd.rows[code]; const sq = quote(lst, code); if (!inSessionNow() || !r || r.src !== 'starta' || r.stale || !sq || sq.stale || sq.over || sq.src !== 'Starta Markets' || sq.price !== r.price || !(s.price > 0) || !(r.price > 0) || !s.price_session || Math.abs(r.price / s.price - 1) > 0.25) return null; const t = feedWin(r.at, hol); if (!t || !(t.date > s.price_session)) return null; const ok = (m: 'pb' | 'pe') => s['comparable_' + m] !== false && !(m === 'pe' && s.pe_secondary) && s[m] != null && s.quality !== 'weak' && typeof s['n_' + m] === 'number' && s['n_' + m] >= 5 && s['median_' + m] != null && !!s['range_' + m]; const f = r.price / s.price; const parts = [ok('pb') ? <bdi key="b" dir="ltr">P/B {(s.pb * f).toFixed(2)}</bdi> : null, ok('pe') ? <bdi key="e" dir="ltr">P/E {(s.pe * f).toFixed(2)}</bdi> : null].filter(Boolean); if (!parts.length) return null; return { r, t, parts, el: <div className="l1" style={{ borderTop: '1px solid #1e252f', paddingTop: 8 }}><span style={{ background: "#1e252f", color: "#edeef0", borderRadius: 999, padding: "2px 10px", fontSize: 12, fontWeight: 600 }}>أولية</span> {parts.reduce((a: any[], x: any, i: number) => (i ? [...a, ' · ', x] : [x]), [])} بآخر سعر <bdi dir="ltr">{r.price.toFixed(2)}</bdi> {cu.word}، من المصدر الساعة <bdi dir="ltr">{t.time}</bdi>.</div> }; })();
   return <><div className="sm-sec">مقارنة بالشركات اللي زيه</div><div className="sm-card pr"><style>{CSS}</style>
     {stale && <span className="sb">أرقام قديمة: {baseLab(j.price_session || j.generated_utc, iso2ar(j.price_session || j.generated_utc))}</span>}
