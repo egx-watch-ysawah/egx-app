@@ -1,0 +1,21 @@
+{
+  "MOIN 2026-01-08": {
+    "cause": "reversed_print",
+    "cause_basis": "audit: four-classified-20261211.md - the bar on 6 January is the 5 January close divided by exactly 1.3000, the disclosed bonus factor, and the level returns within 2.5 percent; the down leg is below the detector's 25 percent threshold, so it is supplied here",
+    "extra_legs": [
+      {"date": "2026-01-06", "from_date": "2026-01-05", "from_close": 23.0769, "to_close": 17.7514, "move": -0.2308}
+    ]
+  },
+  "CRST 2025-09-22": {
+    "cause": "one_bar_basis_break_unresolved",
+    "cause_basis": "audit: four-classified-20261211.md - one bar sits on a different basis from its neighbours; the rights issue disclosed for this stock is 1 for 1 at 0.16, whose own factor is 1.4297 against the bar's 1.6904, and the level is not restored, so the correct value is not established"
+  },
+  "HBCO 2026-09-21": {
+    "cause": "one_bar_basis_break_unresolved",
+    "cause_basis": "audit: four-classified-20261211.md - one bar sits on a different basis from its neighbours; the disclosed 0.5 for 1 rights issue at 1.025 gives a factor of 1.4297 against the bar's 1.4988, and the subscription was postponed by the regulator, so there is no corporate action to adjust for and the correct value is not established"
+  },
+  "INEG 2026-11-16": {
+    "cause": "one_bar_basis_break_unresolved",
+    "cause_basis": "audit: four-classified-20261211.md - one bar sits on a different basis from its neighbours; the disclosed 0.8 for 1 rights issue at 0.1025 gives a factor of 1.4828 against the bar's 1.7010, and the correct value is not established"
+  }
+}
