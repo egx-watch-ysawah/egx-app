@@ -36,7 +36,7 @@ export function FinancialTab({ p }: { p: any }) {
   const bankish = nums(ft.revenue).some(q => typeof ft.pretax?.[q] === 'number' && ft.revenue[q] && ft.pretax[q] / ft.revenue[q] > 0.6);
   const epsRows = present(EPS).filter(x => typeof ft[x] === 'number' || nums(ft[x]).length);
   return <div className="sm">
-    <div className="sm-sec">الأرباح <small>({ft.unit_ar || ''})</small></div>
+    {present(INC).some(x => typeof ft[x] === 'object' ? nums(ft[x]).length > 0 : typeof ft[x] === 'number') && <div className="sm-sec">الأرباح <small>({ft.unit_ar || ''})</small></div>}
     <div className="sm-card">{pairBlock(INC)}</div>
     {p.fin_net_basis_note_ar ? <p className="sm-u2">{String(p.fin_net_basis_note_ar)}</p> : null}
     {ft.revenue && bankish && <div className="sm-card sm-miss"><div className="sm-un"><span>لسه مش موجود</span><p>الهوامش مش معروضة: الربح قبل الضريبة أكتر من 60% من الإيراد، وفي الشركات دي الإيراد مش بالضرورة مبيعات، فالمقارنة بين الشركات مضللة.</p></div></div>}
