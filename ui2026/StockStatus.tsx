@@ -24,9 +24,12 @@ const load = () => P || (P = Promise.all([lj('stock_status.json'), lj('stock_cur
 function useSS(): SS | null | undefined { const [m, setM] = React.useState<SS | null | undefined>(undefined); React.useEffect(() => { let on = true; load().then(x => on && setM(x)); return () => { on = false; }; }, []); return m; }
 export function useStatus(k: string): any { const m = useSS(); return m ? m.rows[k] || null : null; }
 export function useCurMap(): Record<string, string> | undefined { const m = useSS(); return m === undefined ? undefined : m ? m.cur : {}; }
-export function useCur(k: string): { word: string; short: string; usd: boolean; ready: boolean; unconf: boolean; nc: boolean; fs: string } { const m = useSS(); const usd = !!(m && m.cur[k] === 'USD'); const ready = m !== undefined; const unconf = !!(m && m.unconf[k]); const nc = !!(m && m.nc[k]); const fs = (m && m.fs[k]) || ''; // no currency in the status file for this code: no word, and never a default of جنيه
+export function useCur(k: string): { word: string; short: string; pword: string; usd: boolean; ready: boolean; unconf: boolean; nc: boolean; fs: string } { const m = useSS(); const usd = !!(m && m.cur[k] === 'USD'); const ready = m !== undefined; const unconf = !!(m && m.unconf[k]); const nc = !!(m && m.nc[k]); const fs = (m && m.fs[k]) || ''; // no currency in the status file for this code: no word, and never a default of جنيه
   const word = fs === 'USD' ? 'دولار' : fs === 'EGP' ? 'جنيه' : '', short = fs === 'USD' ? 'دولار' : fs === 'EGP' ? 'ج.م' : '';
-  return { word, short, usd, ready, unconf, nc, fs }; }
+  // The price currency and the statement currency are two facts and can differ: EGBE reports in pounds and trades in dollars.
+  // A word travels with the number it describes, so both are exposed and the call site names the one true for its figure.
+  const pc = (m && m.cur[k]) || ''; const pword = pc === 'USD' ? 'دولار' : pc === 'EGP' ? 'جنيه' : '';
+  return { word, short, pword, usd, ready, unconf, nc, fs }; }
 export function useNty(): Record<string, boolean> | undefined { const m = useSS(); if (m === undefined) return undefined; const o: Record<string, boolean> = {}; if (m) for (const k of Object.keys(m.rows)) if (m.rows[k].status === 'not_trading_yet' || m.rows[k].status === 'new_listing') o[k] = true; return o; }
 // Codes whose status row says the stock has not traded yet (used for the "لسه ماتداولوش" count).
 export function useNotTraded(): string[] | undefined { const m = useSS(); if (m === undefined) return undefined; return m ? Object.keys(m.rows).filter(k => m.rows[k].status === 'not_trading_yet') : []; }
