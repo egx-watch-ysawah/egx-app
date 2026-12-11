@@ -2,6 +2,7 @@ import React from 'react';
 import { PairBars, Gauge, Num, Unavail, nf, pct, Delta, Tip } from './SummaryBits';
 import { T, tipFor } from './tips';
 import { StaleClose } from './StaleClose';
+import NOTES from '../notes.json';
 import './summary.css';
 
 const NUMRE = /([+\-−]?[\d][\d,]*(?:\.\d+)?%?)/g;
@@ -53,7 +54,10 @@ export function SummaryTab({ s, k, p, legacy, cov, hidePrice }: { s: any; k: str
   const fromHi = hi ? (c / hi - 1) * 100 : null;
   const pos = hi && lo && hi > lo ? Math.min(100, Math.max(0, (c - lo) / (hi - lo) * 100)) : null;
   const ft = p.financial_tab || {};
-  const pair = (key: string, label: string) => { const v = ft[key]; if (!v || typeof v !== 'object') return null; const ks = Object.keys(v).filter(x => typeof v[x] === 'number'); const pv = p.financial_precise && p.financial_precise[key]; const pa = pv && typeof pv[ks[0]] === 'number' && typeof pv[ks[1]] === 'number' ? pv[ks[0]] : undefined; const pb = pa !== undefined ? pv[ks[1]] : undefined; return ks.length >= 2 ? { key, label, a: v[ks[0]], b: v[ks[1]], ka: ks[0], kb: ks[1], pa, pb } : null; };
+  // A label that says ربح above a negative number is the same lie in the other direction, and it is the
+  // template's, not the page's: the financial tab already flips the word by the sign, so the summary does too.
+  const signLbl = (l: string, a: any) => (typeof a === 'number' && a < 0 ? l.replace(/^ربح /, 'خسارة ') : l);
+  const pair = (key: string, label: string) => { const v = ft[key]; if (!v || typeof v !== 'object') return null; const ks = Object.keys(v).filter(x => typeof v[x] === 'number'); const pv = p.financial_precise && p.financial_precise[key]; const pa = pv && typeof pv[ks[0]] === 'number' && typeof pv[ks[1]] === 'number' ? pv[ks[0]] : undefined; const pb = pa !== undefined ? pv[ks[1]] : undefined; return ks.length >= 2 ? { key, label: signLbl(label, v[ks[0]]), a: v[ks[0]], b: v[ks[1]], ka: ks[0], kb: ks[1], pa, pb } : null; };
   const PER: Record<string, string> = { '9MFY26': '9 شهور من السنة المالية 2025/2026', '9MFY25': '9 شهور من السنة المالية 2024/2025', '31_5_26': '31 مايو 2026', '31_8_25': '31 أغسطس 2025', '9M26': '9 شهور 2026', '9M25': '9 شهور 2025', '9M24': '9 شهور 2024', '6M26': '6 شهور 2026', '6M25': '6 شهور 2025', FY26: 'سنة 2026', FY25: 'سنة 2025', '3M26': '3 شهور 2026', '3M25': '3 شهور 2025', Q1FY27: 'ربع 1', Q1FY26: 'ربع 1 سابق', M9_26: '9 شهور 2026', M9_25: '9 شهور 2025', '9MJ26': '9 شهور (يوليو–مارس) 2026', '9MJ25': '9 شهور (يوليو–مارس) 2025' };
   const earn = [pair('revenue', 'الإيراد'), pair('pretax', 'الربح قبل الضريبة'), pair('parent_profit', 'ربح مساهمي الأم'), pair('net_profit', 'صافي الربح')].filter(Boolean) as any[];
   const revG = earn.length && earn[0].key === 'revenue' ? pct(earn[0].pa ?? earn[0].a, earn[0].pb ?? earn[0].b) : null;
@@ -66,9 +70,14 @@ export function SummaryTab({ s, k, p, legacy, cov, hidePrice }: { s: any; k: str
   const allMiss = splitSentences(p.missing_ar || '');
   const noCardLine = !hasCov ? (allMiss.find(t => /^آراء منشورة/.test(t)) || null) : null;
   const miss = allMiss.filter(t => !((hasCov || noCardLine) && (/^آراء منشورة/.test(t) || (hasCov && /^ما لقيناش رأي تاني/.test(t)))));
+  // The notes box at the bottom carries the confidence line; a reader who never reaches it must still know
+  // that every figure above it rests on a reading we have not confirmed. Only the unconfirmed ones surface here.
+  const noteConf = String((((NOTES as any).notes || {})[k] || {}).confidence_ar || '').trim();
+  const unconf = /^غير مؤكد/.test(noteConf) ? noteConf : '';
   const bar = (up: boolean) => up ? 'up' : 'dn';
   return <div className="sm">
     {noHist && <div className="sm-card sm-miss"><Unavail>مفيش تاريخ أسعار كفاية عند المصدر (أقل من 60 جلسة)، فالمؤشرات والتغيرات مش معروضة.</Unavail></div>}
+    {!noHist && unconf && <div className="sm-card sm-miss"><Unavail>درجة التأكد: {unconf}</Unavail></div>}
     {!noHist && <div className="sm-card">
       {!hidePrice && <div className="sm-ph"><b>السعر</b><span className="sm-gv"><Num v={c} /> جنيه</span></div>}
       {!hidePrice && <StaleClose date={s && s.date} />}
