@@ -17,6 +17,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -98,6 +99,33 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # A red build used to be silent: no issue, no alert, and the site quietly on the previous build until something
+      # else happened to deploy (11 Dec 2026, #5185, 21 minutes). This names the run, the failing step, the head
+      # commit and the build the site is still serving, because that last one is the consequence a reader cares about.
+      - name: 9. A red build opens an issue (run, failing step, head, and the build the site is still serving)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -u
+          STEP=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" --jq '[.jobs[] | .steps[] | select(.conclusion == "failure") | .name] | first // "unknown"' 2>/dev/null || echo unknown)
+          LIVE=$(curl -s "https://egx-watch-ysawah.github.io/egx-app/" | grep -o 'app.js?v=[a-z0-9]*' | head -1 || true)
+          {
+            echo "Workflow: $GITHUB_WORKFLOW. Run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "Event: $GITHUB_EVENT_NAME. Head commit: $GITHUB_SHA"
+            echo "Failing step: ${STEP:-unknown}"
+            echo "The site is still serving: ${LIVE:-could not read the live page}"
+            echo
+            echo "The deploy job is skipped when the build fails, so nothing published and readers are on the previous build. This issue closes nothing and blocks nothing; it is the alarm that was missing."
+          } > /tmp/build-failure.md
+          cat /tmp/build-failure.md >> "$GITHUB_STEP_SUMMARY"
+          gh label create build-failure --color B60205 --description "A build went red and the site is on the previous one" --force >/dev/null 2>&1 || true
+          EXISTING=$(gh issue list --label build-failure --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file /tmp/build-failure.md
+          else
+            gh issue create --title "A build went red: the site is on the previous build" --label build-failure --body-file /tmp/build-failure.md
+          fi
   deploy:
     needs: build
     runs-on: ubuntu-latest
