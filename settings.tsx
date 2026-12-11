@@ -13,7 +13,12 @@ function tag() {
   });
 }
 
+// The stamp the running bundle was built with, not the one on the document that served it. The service worker serves
+// app.js network-first and index.html from the cache of the build it installed, so a reader mid-update holds a new
+// bundle under an old document: reading the document's ?v= then reports a build that is not the one executing.
+declare const __BUILD_STAMP__: string | undefined;
 function buildId(): string {
+  try { if (typeof __BUILD_STAMP__ === 'string' && __BUILD_STAMP__) return __BUILD_STAMP__; } catch (e) {}
   const s = document.querySelector('script[src*="app.js"]') as HTMLScriptElement | null;
   const m = s && /[?&]v=([\w-]+)/.exec(s.src);
   return m ? m[1] : 'dev';
