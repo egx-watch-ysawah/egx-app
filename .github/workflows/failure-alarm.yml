@@ -1,0 +1,118 @@
+name: failure-alarm
+
+# One alarm for every red run in the repo. A failed build is only one of the ways this site goes stale: on 10 and 11
+# December the ones that bit us were a data workflow that failed after committing (gold-macro #22, data on main from
+# 23:56Z and never published), a build that failed at the ready-list check (#5185, site on the previous build for 21
+# minutes) and a prelim-bar that went red twice at 16:04 for an expected state. None of them told anyone.
+#
+# This workflow watches every workflow in the repo, so it cannot be forgotten when a new one is added. It cannot be
+# "every workflow" in the trigger itself - GitHub requires workflow_run to name them - so the list below is checked
+# by the coverage job at 21:15 Cairo, which opens an issue naming any workflow that exists and is not on it. That is
+# the difference between a list that goes stale silently and one that says so.
+on:
+  workflow_run:
+    workflows:
+      - apply-card-templates
+      - caller-check
+      - card-tests
+      - close-build
+      - daily-build
+      - datacedar-check
+      - fundamentals
+      - gold-macro
+      - gold-news
+      - gold-scenario
+      - gold-snapshot
+      - indices
+      - live-prices
+      - news-pull
+      - opportunities
+      - peer-compare
+      - prelim-bar
+      - price-sync
+      - remove-template-rows
+      - served-paths-check
+      - signals-gen
+      - store-staleness
+    types: [completed]
+  schedule:
+    - cron: "15 19 * * *"   # 21:15 Cairo: is every workflow in the repo covered by the list above?
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+jobs:
+  alarm:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Name the red run, its failing step, its head and the build the site is still serving
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -u
+          WF="${{ github.event.workflow_run.name }}"
+          RID="${{ github.event.workflow_run.id }}"
+          RUN="${{ github.event.workflow_run.html_url }}"
+          HEAD="${{ github.event.workflow_run.head_sha }}"
+          STEP=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RID/jobs" --jq '[.jobs[] | .steps[] | select(.conclusion == "failure") | .name] | first // "unknown"' 2>/dev/null || echo unknown)
+          LIVE=$(curl -s "https://egx-watch-ysawah.github.io/egx-app/" | grep -o 'app.js?v=[a-z0-9]*' | head -1 || true)
+          {
+            echo "Workflow: $WF"
+            echo "Run: $RUN"
+            echo "Failing step: ${{ STEP:-unknown }}"
+            echo "Head commit: $HEAD"
+            echo "The site is still serving: ${{ LIVE:-could not read the live page }}"
+            echo
+            echo "A run that commits and then fails leaves its commit on main unbuilt, because the build only fires for a"
+            echo "successful run. If this workflow writes data, check whether its commit landed and whether the site is behind it."
+          } > /tmp/red.md
+          cat /tmp/red.md >> "$GITHUB_STEP_SUMMARY"
+          gh label create red-run --color B60205 --description "A workflow run went red" --force >/dev/null 2>&1 || true
+          EXISTING=$(gh issue list --label red-run --state open --search "\"$WF\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file /tmp/red.md
+          else
+            gh issue create --title "red run: $WF" --label red-run --body-file /tmp/red.md
+          fi
+
+  coverage:
+    if: github.event_name != 'workflow_run'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every workflow in the repo is on the list this alarm watches
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -u
+          python3 - "$GITHUB_REPOSITORY" <<'PYEOF' > /tmp/missing.txt
+          import glob, os, re
+          here = os.path.join('.github', 'workflows', 'failure-alarm.yml')
+          text = open(here, encoding='utf-8').read()
+          block = text.split('workflows:', 1)[1].split('types:', 1)[0]
+          watched = {l.strip()[2:].strip() for l in block.splitlines() if l.strip().startswith('- ')}
+          have = set()
+          for f in glob.glob('.github/workflows/*.yml'):
+              first = ''
+              for line in open(f, encoding='utf-8'):
+                  m = re.match(r'^name:\s*(.+?)\s*$', line)
+                  if m:
+                      first = m.group(1).strip().strip('"').strip("'")
+                      break
+              n = first or os.path.basename(f)[:-4]
+              if n != 'failure-alarm':
+                  have.add(n)
+          for n in sorted(have - watched):
+              print(n)
+          PYEOF
+          if [ -s /tmp/missing.txt ]; then
+            BODY="These workflows exist and are not on failure-alarm's list, so a red run in them tells nobody: $(tr '\n' ' ' < /tmp/missing.txt)"
+            gh label create red-run --color B60205 --description "A workflow run went red" --force >/dev/null 2>&1 || true
+            gh issue create --title "failure-alarm: a workflow is not covered" --label red-run --body "$BODY"
+          else
+            echo "every workflow in the repo is covered"
+          fi
