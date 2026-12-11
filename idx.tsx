@@ -27,6 +27,7 @@ import { useClientStock } from './clientidx';
 import { getIndex } from './sharedidx';
 import { useStoreStock, STORE_FIRST, StoreNote, StoreFlagBanner, StoreShortNote } from './storestock';
 import { DATA } from './data';
+import { loadPbCard, PB_FAILED } from './pbcard';
 import { tvAllFinalWord, useTvFile, tvCov, tvPhrase, useTvStock, TvLine, TvVolLine, TvNote, TvDiffNote, TvGapNote, tvSess, dmAr } from './tvclose';
 import { OtherFacts, OtherLight } from './others';
 import { NewsBlock } from './news';
@@ -406,8 +407,9 @@ function AutoFair({ f, close, code }: { f: any; close: number; code?: string }) 
     <details className="gd-det"><summary>التفاصيل</summary><p className="gd-foot">{FV_METHOD(fv.basis, fv.multiples)}</p><p className="gd-foot">{TPL_NOTE[f.template as Tpl]}</p></details></div>;
 }
 
-const PB_CARD: Record<string, Promise<any>> = {};
-const pbCardFile = (code: string) => PB_CARD[code] || (PB_CARD[code] = fetch('studies_rest/studies_rest/pb/' + String(code || '').toUpperCase() + '.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
+// The same pb read the decision card makes: one shared request per stock (pbcard.ts), and a failed read stays null here
+// because the fair block has nothing to say about it.
+const pbCardFile = (code: string) => loadPbCard(code).then(x => (x === PB_FAILED ? null : x));
 function usePbCard(code: string) { const [d, setD] = React.useState<any>(null); React.useEffect(() => { let on = true; setD(null); pbCardFile(code).then(x => { if (on) setD(x); }); return () => { on = false; }; }, [code]); return d; }
 // The jump dates the page can name for itself, from the store file's own list: a line never points at a banner that may not be rendered.
 export const jumpWhen = (s: any): string => { const j = Array.isArray(s && s.storeJumps) ? s.storeJumps : []; const ds = j.filter((x: any) => Array.isArray(x) && /^\d{4}-\d{2}-\d{2}$/.test(String(x[0]))).slice(0, 2).map((x: any) => String(x[0]).split('-').reverse().join('/')); return ds.length === 1 ? ' في ' + ds[0] : ds.length ? '، منها ' + ds[0] + ' و' + ds[1] : ''; };
