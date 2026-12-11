@@ -173,7 +173,15 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
         import re
         h = d['headline_ar']; po = re.search(r'السعر ([\d.]+)', h).group(1); dec = len(po.split('.')[1]) if '.' in po else 0
         h = re.sub(r'السعر [\d.]+', 'السعر ' + format(p, '.%df' % dec).rstrip('0').rstrip('.') if dec == 0 else 'السعر ' + format(p, '.%df' % dec), h, count=1)
-        h = re.sub(r'بحوالي [\d.]+%', 'بحوالي %.1f%%' % v['above_pct'], h, count=1)
+        # One distance claim in the headline: rewrite it wherever it sits, not only the first match.
+        # count=1 here left a second percentage frozen beside a live price if a headline ever carried
+        # two, which is the same fault as the page sentences. A headline with more than one is now
+        # reported instead of half-rewritten.
+        _pcts = re.findall(r'بحوالي ([\d.]+)%', h)
+        if len(_pcts) == 1:
+            h = re.sub(r'(بحوالي )[\d.]+%', lambda mm: mm.group(1) + '%.1f%%' % v['above_pct'], h)
+        elif _pcts:
+            log.setdefault('headline_pcts_unresolved', []).append([code, _pcts])
         if h != d['headline_ar']: log['text_changed'].append([code, 'headline_ar']); d['headline_ar'] = h
         new = []
         for x in d.get('lines_ar', []):
