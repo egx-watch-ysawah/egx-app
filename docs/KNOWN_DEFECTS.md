@@ -4,6 +4,26 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-11 — A hand-written note counted as a box, so a generated empty sentence overwrote it
+
+`has_box()` in `scripts/news_pull.py` returned true when a page carried `news_as_of_ar` **or** `news_disclosure_ar`. QNBE carries a hand-written coverage note in `news_disclosure_ar` and no box, so the page counted as boxed: the per-code probe ran, found nothing inside the window, and the generated empty sentence replaced the note. OCDI is the same shape, with a hand-written note and a manual review stamp reading «آخر مراجعة للأخبار والإفصاحات: 26 نوفمبر 2026».
+
+The two sentences do not say the same thing. The note says we have not opened the company's recent disclosures ourselves. The generated sentence says the 30-day window holds no disclosure. Replacing the first with the second turns an honest «we have not checked» into a confident «there is nothing there», and that is the one class of sentence that must not be published.
+
+Found on 11 December in run 48686261183: the box count moved from 140 page files / 135 with a box / 5 without to 140 / 136 / 4, and the page that moved was QNBE. OCDI was found by asking the same question of the five pages that kept the generated sentence.
+
+Fixed in b93022a5. `has_box()` now requires the stamp **and** `news_total`, because the script writes the two together and nothing else writes them; a page carrying a note and no box is skipped, and the run summary names its codes and the count beside them, so the skip can be checked page by page instead of taken on trust. QNBE and OCDI restored byte-identical to 7574a875, blobs `22e8d21d` and `5de01bc1`.
+
+The fix had one consequence that had to be repaired with it. Requiring the stamp and the total moved FAIT, which carries a hand note and no total, off the probe path and onto the skip path, and the run stopped printing the WARN that announced the two-code mapping gap below. A quiet defect is worse than a loud one, and the change that quieted it was ours, so the skip path now probes as well: read-only, never writing the page, only on pages carrying a hand note, and the summary names each code with the number the probe found so the warning is per code and not a count.
+
+## 2026-12-11 — Two codes in one parenthesis, and the page loses every disclosure in the window
+
+The exchange's feed prints a company's Reuters codes inside a parenthesis in the subject, and some items print two. `reuters_code()` matches only a single-code parenthesis and `subject_ar()` strips only a single-code marker, so an item carrying two codes maps to neither page.
+
+Measured on 11 December over the 30-day window: 1467 feed items, 233 companies mapped, and 4 items in the window carrying a two-code parenthesis, 2 of them FAIT's and 2 VLMR's. FAIT loses all five of its window disclosures and VLMR undercounts by two.
+
+The per-code probe in the pull finds them, which is why the run summary now prints «WARN FAIT: 5 disclosure(s) in the window that the wide feed did not map to this code; page left as it is». The page is left alone rather than told its window is empty; the counting is still wrong until `reuters_code()` reads every code in the parenthesis.
+
 ## 2026-12-10 — A value written in a shape the reader of it cannot see
 
 `scripts/pages_price_sync.py` recomputes a card's market cap only when the sentence carries the string "مليار جنيه" with that exact phrasing. DSCW's line reads "القيمة السوقية 3.99 مليار (1.39 ضرب 2.68 مليار سهم)", which never matches, so the cap stayed at the 1-2 December price of 1.49 while the price fell to 1.39. Of the 124 cards carrying a price and a share count, DSCW is the only one the sync cannot reach and the only one wrong.
