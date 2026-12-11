@@ -29,7 +29,12 @@ const covOpinion = (r: string[]) => /هدف|الهدف|أهداف|المستهد
 const pvVol = (s: any, v: any) => { const b = (s.bars || []); const lv = b.length ? b[b.length - 1][5] : null; const lead = lv != null && Number.isFinite(lv) ? 'آخر جلسة اتداول فيها ' + Math.round(lv).toLocaleString('en-US') + ' سهم، يعني ' + Math.round(s.volx * 100) + '% من المتوسط في آخر 20 جلسة. ده مقارنة بنفس السهم. الحجم من مصدر واحد، وبيعكس البيانات وقت اللقطة، وآخر شمعة ممكن تكون قبل المزاد الأخير.' : 'آخر جلسة اتداولت بحوالي ' + Math.round(s.volx * 100) + '% من المتوسط في آخر 20 جلسة. ده مقارنة بنفس السهم. الحجم من مصدر واحد، وبيعكس البيانات وقت اللقطة، وآخر شمعة ممكن تكون قبل المزاد الأخير.'; return lead + (s.plan && s.plan.tv != null ? ' السيولة المعتادة (الرقم الأوسط لقيمة التداول اليومي في آخر 60 جلسة) حوالي ' + s.plan.tv + ' مليون جنيه في اليوم، وده حاجة تانية.' : ''); };
 const MT_ATT = 'مجمل الربح 1,815.7 مليون مقابل 1,759.4، زاد 3% بس، والإيراد زاد 15.6%. يعني التكلفة المباشرة زادت أسرع من المبيعات، فمن كل جنيه مبيعات فضل ربح أقل من السنة اللي فاتت قبل المصاريف العامة. الربع التالت: المجمل زاد 11% (657.1 مليون مقابل 592.1) والإيراد زاد 17%، فالهامش 9.9% (أحسن من متوسط الـ9 شهور 9.4% لكن أقل من 10.4% في نفس الربع السنة اللي فاتت). ';
 const MT_LIM = 'فحص محدود من غير تحفظات: المراجع فحص القوائم فحص أخف من التدقيق الكامل، ومكتبش إنه مش موافق على أي بند.';
-const pvDec = (k: string) => { const d = DEC[k]; const pg = pageOf(k); return PVN() && NEW(k) && pg && pg.dec_ar ? { ...(d || {}), up: pg.dec_ar.up, down: pg.dec_ar.down, flip: pg.dec_ar.flip } : d; };
+// A code that is not in the hardcoded DEC map has no decision points until its page JSON arrives, and this used
+// to return undefined for it: SCTS's الخلاصة tab threw "Cannot read properties of undefined (reading 'up')" on the
+// render before the page landed. The map was complete when it was written and stopped being complete as codes were
+// added, so the fallback is now an empty state that every reader can render, not a lookup that can miss.
+const EMPTY_DEC = { up: [] as string[], down: [] as string[], flip: '' };
+const pvDec = (k: string) => { const d = DEC[k] || EMPTY_DEC; const pg = pageOf(k); return PVN() && NEW(k) && pg && pg.dec_ar ? { ...d, up: pg.dec_ar.up, down: pg.dec_ar.down, flip: pg.dec_ar.flip } : d; };
 
 type Item = { label: string; value: string; mean: string; effect: string; tone?: 'ok' | 'no' | 'mid' };
 
