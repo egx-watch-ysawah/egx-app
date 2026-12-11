@@ -88,7 +88,12 @@ def date_ar(pdate):
 def rewrite_text(text, price, pdate):
     """Rewrite every price-derived figure in one string. Returns (new_text, changes, unresolved)."""
     changes, unresolved = [], []
-    # the close date the page says its figures belong to, wherever it appears
+    # the close date the page says its figures belong to, wherever it appears.
+    # Except inside a labelled block (label_ar + value), which owns its own as_of_ar: a block that is not the
+    # live market price quotes a study's price on the day the study was priced, and this pass has no way to
+    # know that day. It used to rewrite the date anyway, so the block's date walked forward to the card's
+    # close on every build while its value stayed: nine pages read "إغلاق 10 ديسمبر" over a number that was
+    # the close of 26 November. walk/walk_apply hand this function every string but as_of_ar of those blocks.
     for dm in list(re.finditer(r'(' + IGHLAAQ + '|' + IQFAAL + r')\s+(\d{1,2})\s+(\S+)\s+(\d{4})', text)):
         mon = MONTHS.get(dm.group(3).strip('\u060c).'))
         if mon and (int(dm.group(4)), mon, int(dm.group(2))) != pdate:
@@ -176,6 +181,8 @@ def sync_page(page, card):
                         changes.append((path + '.as_of_ar', dm.group(0), date_ar(pdate)))
                         o['as_of_ar'] = new
             for k, v in o.items():
+                if k == 'as_of_ar' and 'label_ar' in o and not (SAL_SOUQ in lab and '\u0627\u0644\u0633\u0648\u0642' in lab):
+                    continue   # a labelled block owns its own close date: see the note at rewrite_text's date pass
                 walk(v, path + '.' + k)
         elif isinstance(o, list):
             for i, v in enumerate(o):
@@ -202,6 +209,8 @@ def sync_page(page, card):
                     if have != pdate:
                         o['as_of_ar'] = aso[:dm.start()] + date_ar(pdate) + aso[dm.end():]
             for k, v in list(o.items()):
+                if k == 'as_of_ar' and 'label_ar' in o and not (SAL_SOUQ in lab and '\u0627\u0644\u0633\u0648\u0642' in lab):
+                    continue   # a labelled block owns its own close date: see the note at rewrite_text's date pass
                 o[k] = walk_apply(v, path + '.' + k)
         elif isinstance(o, list):
             for i, v in enumerate(o):
