@@ -68,11 +68,12 @@ export function useLivePrices(): LiveFile {
   useEffect(() => { subs.add(setF); load(); if (!timer) timer = setInterval(() => { if (document.visibilityState === 'visible' && inSessionNow()) load(); }, 60000); setF(cur); return () => { subs.delete(setF); }; }, []);
   return f;
 }
-// A list row whose day move is over the trading limit, or that the writer holds back for a move over 10.5%, shows no price and no change.
-export const wildRow = (f: LiveFile, code: string, chg: number | null | undefined) => Math.abs(chg || 0) > 10.5 || !!(f && f.held_back && f.held_back[code] === 'chg_over_10.5');
+// A list row whose day move is over the exchange's band, or that the writer holds back for a move beyond it with no candle to check,
+// shows no price and no change. The band is 20%, not the 10.5% this carried: our own history has 1,248 days above 10.5% (QA 10 Dec 2026).
+export const wildRow = (f: LiveFile, code: string, chg: number | null | undefined) => Math.abs(chg || 0) > 20.5 || !!(f && f.held_back && String(f.held_back[code] || '').indexOf('chg_over_') === 0);
 // The three ranking tabs rank every app stock from live_prices.json, not only the list the page was opened on.
 // Out of all three tabs: the writer's rejected and prev_mismatch codes, and every held_back row (old close, no volume today, dormant, over the cap).
-// The 10.5% cap is the same one the rows already use: a move above it keeps its price and drops its %.
+// The band cap is the same one the rows already use: a move above it keeps its price and drops its %.
 export type RankRow = { code: string; chg: number | null; val: number | null; vol: number | null; price: number; date?: string; base?: any };
 export function rankMarket(f: LiveFile, sort: 'val' | 'up' | 'down', base: Record<string, any> = {}): RankRow[] {
   if (!f || !f.prices) return [];
@@ -82,7 +83,7 @@ export function rankMarket(f: LiveFile, sort: 'val' | 'up' | 'down', base: Recor
     if (off.has(code)) return;
     const x: any = (f.prices as any)[code]; if (!(x && x.price > 0)) return;
     const raw = x.has_ref === false || !Number.isFinite(x.chg) ? null : x.chg;
-    const chg = raw != null && Math.abs(raw) > 10.5 ? null : raw;
+    const chg = raw != null && Math.abs(raw) > 20.5 ? null : raw;
     const vol = Number.isFinite(x.volume) && x.volume > 0 ? x.volume : null;
     out.push({ code, chg, vol, val: vol != null ? x.price * vol : null, price: x.price, date: x.date, base: base[code] });
   });
@@ -98,6 +99,7 @@ export function staleMembers(baseRows: any[], rankedCodes: Set<string>, which: s
 export const scopeAr = (n?: number) => 'الترتيب على كل أسهم التطبيق' + (n && n > 0 ? ' (' + n + ' سهم)' : '') + '، مش على القايمة دي لوحدها.';
 // The writer's own held_by_reason buckets in words, so the held-back codes are a number the reader can see, not something explained elsewhere.
 const HELD_AR: Record<string, string> = {
+  'chg_over_20.5': 'حركته فوق حد التداول',
   'chg_over_10.5': 'حركته فوق حد التداول',
   study_close_too_old: 'إقفال دراستهم قديم',
   stale_feed: 'مصدر سعرهم متأخر',
@@ -146,6 +148,7 @@ export function priceFileCountAr(f: LiveFile, total?: number): string {
 // Why one stock has no price on the page, in that stock's own words. The price writer is the only authority for it: a study
 // file's "price not ready" describes the study, not the row, and printing it as the row's reason is a different statement.
 const HELD_ROW_AR: Record<string, string> = {
+  'chg_over_20.5': 'حركة اليوم أكبر من حد التداول',
   'chg_over_10.5': 'حركة اليوم أكبر من حد التداول',
   study_close_too_old: 'آخر إقفال مرجعي عندنا أقدم من 5 جلسات',
   stale_feed: 'مصدر السعر متأخر',
