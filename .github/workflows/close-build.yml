@@ -107,6 +107,14 @@ jobs:
           fi
           echo "slim: the committed file is exactly what slim_regen produces" | tee -a "$GITHUB_STEP_SUMMARY"
           rm -rf "$T"
+      # The card is not the page. dec_ar is written into the page file when the page is built and keeps its own copy
+      # of the card's price sentence, so a band the plan withdrew stays printed on the page while the card and the
+      # three range files all say it is off (MPCI, 11 Dec 2026). This fails only on that: a page whose card has no
+      # band and whose price sentence still states one. Wording drift on a page whose card still carries a band is
+      # not a defect and does not stop anything.
+      - name: 4z2. A page's price sentence is its card's, so a withdrawn band cannot stay printed
+        if: steps.gate.outputs.run == 'true'
+        run: python3 scripts/page_dec_sync.py . --check
       - name: 5. Ranges, pb cards, slim, multiples
         if: steps.gate.outputs.run == 'true'
         run: |
