@@ -4,6 +4,14 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-11 — A label rename is not done when the data is renamed
+
+The note `splits_unverified` was renamed to `adjustment_unverified_against_disclosure` across 217 series files, the index and the manifest. The rename changed the data and left the reader: `storestock.ts` decided whether to print the page's splits caveat by testing for the old literal, so on the renamed tree that sentence stopped rendering for every series that carried it. Nothing printed to say it had gone. No reader saw it, because the rename has not been published, but the tree was wrong for about an hour.
+
+The rule this earns: before any rename, grep the whole codebase for the literal and list every file that reads it or writes it. Change the readers in the same change, or keep the old value readable as a fallback, and only then run the migration. A rename that cannot be made backward-compatible needs its readers changed first and the data after.
+
+Searched on 11 December: 125 files carry the literal. 122 are `tv_stocks/*.json` source pulls, where the word is what the source said at the time and stays. The three others are the reader (`storestock.ts`, fixed to accept both labels), the migration itself (`scripts/rename_splits_note.py`, whose OLD constant must keep the old word to find anything), and one writer (`scripts/held_five_segment.py`, whose NOTES constant would write the retired label if that one-off were ever re-run; it is guarded as already applied and is left as the record of what it wrote).
+
 ## 2026-12-11 — One jump recorded twice, and no cause on any of them
 
 `jumps_detail` writes one entry per move over 25 percent, so a print that drops and recovers is two entries, and a reader of the list cannot tell one event from two. The 37 recorded legs across 20 series are 31 events.
