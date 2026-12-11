@@ -1,4 +1,5 @@
 import { unReason, unShort } from './valuationGuard';
+import { heldText, heldCause } from './heldcard';
 import { NAMES, NAME_UNRESOLVED } from './canonicalNames';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from './shim';
@@ -51,7 +52,7 @@ export const KIND_LABEL: Record<string, string> = {
 export const unCat = (r?: UnRow | null) => (r && r.kind && KIND_LABEL[r.kind]) || 'لسه مفيش دراسة';
 const unNorm = (s: string) => String(s || '').replace(/[\u064B-\u0652]/g, '').replace(/خسران/g, 'خسارة').replace(/\s+/g, ' ').trim();
 export const unWhy = (r: UnRow) => { const w = unShort(r.code)?.short ?? unReason(r.code, r.reason_ar); const c = unCat(r); return w && unNorm(w) !== unNorm(c) ? w : ''; };
-export const UnNote = ({ r }: { r: UnRow }) => <div className="un-note"><span className="un-badge">{unCat(r)}</span>{unWhy(r) ? <p className="un-why">{unWhy(r)}</p> : null}{unShort(r.code) ? <details className="un-more" style={{ fontSize: 12, marginTop: 6 }}><summary>التفاصيل</summary><p className="un-why" style={{ fontSize: 12 }}>{unShort(r.code)!.full}</p></details> : null}</div>;
+export const UnNote = ({ r, hideWhy, heldSentence }: { r: UnRow; hideWhy?: boolean; heldSentence?: string }) => <div className="un-note"><span className="un-badge">{unCat(r)}</span>{heldSentence ? <p className="un-why">{heldSentence}</p> : unWhy(r) && !hideWhy ? <p className="un-why">{unWhy(r)}</p> : null}{unShort(r.code) ? <details className="un-more" style={{ fontSize: 12, marginTop: 6 }}><summary>التفاصيل</summary><p className="un-why" style={{ fontSize: 12 }}>{unShort(r.code)!.full}</p></details> : null}</div>;
 const normQ = (s: string) => String(s || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
 
 export function AllStocks() {
@@ -77,7 +78,7 @@ export function AllStocks() {
   // A stock we have studied never says we have not studied it: the badge is the card's own state.
   const cardBadge = (code: string) => {
     const sl0 = st.slim[code];
-    if (st.held.has(code)) { const a = st.heldAsOf; const d = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(a) ? a.slice(8, 10) + '/' + a.slice(5, 7) : ''; return <span className="un-badge un-wip">{(unShort(code)?.short || 'التقييم موقوف') + (d ? ' · ' + d : '')}</span>; }
+    if (st.held.has(code)) return <span className="un-badge un-wip">{heldText(heldCause(code), st.heldAsOf)}</span>; // same sentence as the page banner
     // A card with no store row renders on a price-only page, so its study is not published there yet. Say that, dated, instead of claiming a study the link does not show. True whether or not the card carries a band, and true whether or not the page-file list calls it ready.
     if (sl0 && !st.stored.has(code)) { const a = String(sl0.as_of || ''); const d = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(a) ? a.slice(8, 10) + '/' + a.slice(5, 7) : ''; return <span className="un-badge">الدراسة جاهزة{d ? ' ' + d : ''}، والصفحة لسه مش منشورة</span>; }
     if (sl0 && sl0.status === 'range') return <span className="un-badge un-ok">دراسة متوافرة</span>;
@@ -90,6 +91,6 @@ export function AllStocks() {
     <p className="eg-note">كل سهم بيفتح على صفحته. اللي مالوش دراسة متوافرة دلوقتي مكتوب جنبه حالته والسبب.</p>
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث في كل الأسهم" /></label>
     {rows.length === 0 && <p className="eg-note">مفيش سهم بالاسم ده.</p>}
-    {rows.map(x => <Link key={x.code} to={'/s/' + x.code} className="ix-r"><div className="un-top">{x.name && x.name !== x.code ? <b>{x.name}</b> : null}<small dir="ltr">{/^EGS/i.test(x.code) ? '' : x.code}</small></div>{x.un ? <UnNote r={x.un} /> : !st.held.has(x.code) && x.ok && st.stored.has(x.code) ? <span className="un-badge un-ok">دراسة متوافرة</span> : cardBadge(x.code)}</Link>)}
+    {rows.map(x => <Link key={x.code} to={'/s/' + x.code} className="ix-r"><div className="un-top">{x.name && x.name !== x.code ? <b>{x.name}</b> : null}<small dir="ltr">{/^EGS/i.test(x.code) ? '' : x.code}</small></div>{x.un ? <UnNote r={x.un} heldSentence={st.held.has(x.code) ? heldText(heldCause(x.code) || unWhy(x.un), st.heldAsOf) : ''} /> : !st.held.has(x.code) && x.ok && st.stored.has(x.code) ? <span className="un-badge un-ok">دراسة متوافرة</span> : cardBadge(x.code)}</Link>)}
   </div>;
 }
