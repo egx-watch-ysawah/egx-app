@@ -148,7 +148,15 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   const hlSafe = d && dHlClaim && (String((d as any).status || '') === 'no_range' || !rg) ? (rg ? '' : 'مفيش نطاق لسهم ' + String(d.code || '') + '.') : dHlRaw;
   // guard: a no_range card never prints a range-method line; only the plain no-method statements (مفيش / من غير نطاق) stay
   const methodWithdrawn = (String((d as any).status || '') === 'no_range' || !rg) && !/^(الطريقة: )?(مفيش|من غير نطاق)/.test(String(d.method_ar || '').trim());
-  const show = !!rg && !hid;
+  // Two guards, two different measures, and they are not symmetric on purpose. A price ABOVE the range is
+  // expensive, and the percentage guard below withholds it. A price BELOW the range is the whole reason a range
+  // exists, so it is not withheld for being below; it is withheld only when the near bound sits so far above the
+  // market price that the number cannot describe the stock. Nothing can be more than 100% below a bound, so the
+  // below-side measure has to be a ratio, not a percentage: at 3x the low bound is three times the market price.
+  // Do not "fix" the asymmetry by putting both sides on one measure; they answer different questions.
+  const BELOW_RATIO_GUARD = 3;
+  const farBelow = !!rg && !hid && price != null && price > 0 && rg.low > 0 && rg.low / price >= BELOW_RATIO_GUARD;
+  const show = !!rg && !hid && !farBelow;
   const pos = show && price != null ? (price > rg.high ? 'فوق' : price < rg.low ? 'تحت' : 'جوه') : '';
   // band-edge / flat cards: the card's own headline and band_edge_ar speak; the page never computes its own above/below box for them
   const edgeTxt = !stl && typeof d.band_edge_ar === 'string' ? d.band_edge_ar.trim() : '';
@@ -161,7 +169,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   const X = (v: number) => (hi > lo ? ((v - lo) / (hi - lo)) * 100 : 50);
   const tag = String(d.confidence_ar || '').split(':')[0].trim(); // no chip when the card carries no confidence: 'ثقة منخفضة' would be a claim the data never made
   const elsewhere = !rg && typeof d.range_elsewhere_ar === 'string' ? d.range_elsewhere_ar.trim() : ''; // data flag: the range is on another tab (bank pages), so this card says where instead of 'no range'
-  const head1 = holdWhy ? holdWhy : holdFl ? 'إقفال سهم ' + String(d.name_ar || d.code || '') + ' محتاج تأكيد قبل ما نعرض نطاقه، فالنطاق مش معروض دلوقتي.' : holdNo ? 'السعر بعيد عن النطاق المحسوب بأكتر من 100%، فالنطاق مش بنعرضه لسهم ' + String(d.name_ar || d.code || '') + '، ومفيش مقارنة بالشركات المشابهة نقدر نعرضها.' : exHide ? 'النطاق القديم اتشال من تاريخ استحقاق ' + (rights && pb === rights ? 'زيادة رأس المال' : corp && pb === corp ? 'تغيير عدد الأسهم' : 'الأسهم المجانية') + '، بنحدّث الأرقام.' : dropPct != null ? 'السعر نزل حوالي ' + dropPct + '% في جلسة واحدة، فبنخفي النطاق القديم لحد ما نحدّث الأرقام.'
+  const head1 = farBelow ? 'النطاق المحسوب مش معروض: الحد الأدنى بتاعه كان حوالي ' + f2(Math.round((rg.low / price) * 10) / 10) + ' مرة سعر السوق (' + f2(rg.low) + ' جنيه مقابل ' + f2(price) + ')، والمضاعف اللي طلع منه مبني على مدخلات مش محسومة، فمقارنة بعيدة كده مش بتوصف السهم.' : holdWhy ? holdWhy : holdFl ? 'إقفال سهم ' + String(d.name_ar || d.code || '') + ' محتاج تأكيد قبل ما نعرض نطاقه، فالنطاق مش معروض دلوقتي.' : holdNo ? 'السعر بعيد عن النطاق المحسوب بأكتر من 100%، فالنطاق مش بنعرضه لسهم ' + String(d.name_ar || d.code || '') + '، ومفيش مقارنة بالشركات المشابهة نقدر نعرضها.' : exHide ? 'النطاق القديم اتشال من تاريخ استحقاق ' + (rights && pb === rights ? 'زيادة رأس المال' : corp && pb === corp ? 'تغيير عدد الأسهم' : 'الأسهم المجانية') + '، بنحدّث الأرقام.' : dropPct != null ? 'السعر نزل حوالي ' + dropPct + '% في جلسة واحدة، فبنخفي النطاق القديم لحد ما نحدّث الأرقام.'
     : stl ? (stlTr ? 'آخر تداول كان يوم ' + dateAr(stl) : 'آخر إقفال عندنا كان ' + dateAr(stl).split(' ').slice(1).join(' ')) + ' فمش بنقارن.'
     : elsewhere ? elsewhere
     : hlSafe || price == null || cardSays ? hlSafe
