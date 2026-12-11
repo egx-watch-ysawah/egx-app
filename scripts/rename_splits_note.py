@@ -40,3 +40,18 @@ for code, row in (idx.get('rows') or {}).items():
         rows += 1
 open(ip, 'w', encoding='utf-8').write(dump(idx) + ('\n' if raw.endswith('\n') else ''))
 print('store files rewritten:', files, '| index rows renamed:', rows)
+
+mp = f'{root}/store/manifest.json'
+raw = open(mp, encoding='utf-8').read()
+man = json.loads(raw)
+mrow = 0
+for row in man.get('rows') or []:
+    if OLD in (row.get('notes') or []):
+        row['notes'] = [NEW if n == OLD else n for n in row['notes']]
+        mrow += 1
+    for seg in row.get('segments') or []:
+        if OLD in (seg.get('notes') or []):
+            seg['notes'] = [NEW if n == OLD else n for n in seg['notes']]
+            mrow += 1
+open(mp, 'w', encoding='utf-8').write(dump(man) + ('\n' if raw.endswith('\n') else ''))
+print('manifest rows renamed:', mrow)
