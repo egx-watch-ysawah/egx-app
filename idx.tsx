@@ -550,11 +550,11 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
       {guarded(code) || FAIR6.includes(code) || code === 'VLMRA' ? null : <OnTab id="t"><div className="sm fs-in"><FlowCombo k={code} /></div></OnTab>}
       <OnTab id="t">{code === 'VLMRA' || s.jump || s.short || s.nohist ? null : <ScenarioBlock s={s} />}</OnTab>
       {held ? null : <OnTab id="f"><TeamBlock code={code} /></OnTab>}
-      <OnTab id={reviewed ? 'd' : 'f'}><NewsBlock code={code} /></OnTab>
+      <OnTab id={code === 'VLMRA' ? 'f' : reviewed ? 'd' : 'f'}><NewsBlock code={code} /></OnTab>
       <OnTab id="t"><Glossary /></OnTab>
       {held ? null : <OnTab id="f">{reviewed ? <StudyMeta code={code} /> : null}</OnTab>}
       {held ? null : <OnTab id="f"><SourcesBar code={code} reviewed={reviewed} /></OnTab>}
       {stx || (isV7(code) && !fairNew && !held) || !(reviewed || pgT || fairNew || held || isV7(code)) ? null : <OnTab id="f"><p className="eg-note">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p></OnTab>}
     </div>
   </div>;
-                                                         }
+}
