@@ -435,13 +435,15 @@ export function IdxStock() {
 }
 
 // A registered stock that has not traded: the page prints the status line the data file carries and says plainly that there is no price to show.
+// The sentence below is bound to that status line and to the date it carries, because the status is our record as of a date, not a
+// standing fact about the market (same class as the AJWA reason line, 11 Dec 2026).
 function NotTradedYet({ code, st }: { code: string; st: any }) {
   const nm = String(st && st.name ? st.name : code);
   return <div className="eg-pad" style={{ paddingTop: 54 }} data-not-traded="1">
     <Link className="eg-back" to="/others">← باقي الأسهم</Link>
     <h2 className="eg-h">{nm} <small dir="ltr">{code}</small></h2>
     {st && st.status_ar ? <p className="eg-note" data-status-line="1">{String(st.status_ar)}</p> : null}
-    <p className="eg-note">مفيش سعر نعرضه: السهم لسه ماتداولش، فمفيش إقفال ولا شارت ولا تحليل فني. السطر اللي فوق هو آخر حاجة عندنا عنه.</p>
+    <p className="eg-note">مفيش سعر نعرضه: السهم مسجل عند البورصة ولسه ماتداولش في آخر معلومة عندنا{st && st.status_ar ? ' اللي فوق' : ''}، فمفيش إقفال ولا شارت ولا تحليل فني{st && st.status_ar ? '، والسطر اللي فوق هو آخر حاجة عندنا عنه' : ''}.</p>
   </div>;
 }
 
@@ -496,12 +498,14 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const back = isOther ? '/others' : row && !row.lists.includes('egx30') ? '/egx70' : '/egx30';
   const tg = (key: keyof typeof t, name: string) => <button type="button" className={'eg-chip' + (t[key] ? ' on' : '')} aria-pressed={t[key]} onClick={() => setT({ ...t, [key]: !t[key] })}>{t[key] ? '✓ ' : ''}{name}</button>;
   // A price-only code with no live row today is not a code without price data: when the pb card carries a dated last close,
-  // show that close with the date it was printed and say it has not traded yet today, instead of the not-in-the-price-data
-  // line, which is a false statement about a stock that simply has no print yet (QA 7 Dec 2026).
+  // show that close with the date it was printed and say we hold no newer trading rows for it, instead of the
+  // not-in-the-price-data line, which is a false statement about a stock that simply has no print yet (QA 7 Dec 2026).
+  // The sentence stops at what we hold: 'no newer rows' is ours, 'it has not traded today' is the market's and we do not
+  // know it (AJWA printed both on one page on the live build, 11 Dec 2026).
   const pbLast: any = (pbCard && typeof pbCard.price === 'number' && pbCard.price > 0 && typeof pbCard.price_date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(pbCard.price_date)) ? pbCard : null;
   const pbDay = pbLast ? (pbLast.price_date.slice(8, 10) + '/' + pbLast.price_date.slice(5, 7)) : '';
   const clRow: any = cl.row || (pbLast ? { symbol: code, name_ar: pbLast.name_ar || '', name_en: code, sector_name: '', last_price: pbLast.price, prev_close: 0, change_percent: null, volume: 0, market_cap: null, pe_ratio: null, pb_ratio: null, high: 0, low: 0, open_price: 0, high_52w: null, low_52w: null, as_of: pbLast.price_date, is_stale: true } : null);
-  const clReason = cl.row ? (cl.fail || '') : (pbLast ? ('آخر سعر ' + pbLast.price + ' بتاريخ ' + pbDay + ' — لسه ماتداولش النهاردة.') : (cl.fail || ''));
+  const clReason = cl.row ? (cl.fail || '') : (pbLast ? ('آخر سعر ' + pbLast.price + ' بتاريخ ' + pbDay + ' — مفيش عندنا صفوف تداول أحدث من كده.') : (cl.fail || ''));
   if (code === 'VLMR') return <OtherLight code={code} row={null} reason="" />;
   if (stx && (stx.status === 'not_trading_yet' || stx.status === 'new_listing' || stx.status === 'temporary_listing_sme')) return <OtherLight code={code} row={cl.row || null} reason="" />;
   const hardFail = !!(net1 || stS.fail); // a timeout or a network error: say so, do not present the stock as unlisted
