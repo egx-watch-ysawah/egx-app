@@ -1,7 +1,5 @@
 name: daily-build
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
   workflow_run:
     workflows: [gold-scenario, peer-compare, signals-gen, close-build, opportunities, price-sync]
