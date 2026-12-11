@@ -2,6 +2,7 @@ import { HELD, HELD_MSG, OnTab, setGuide } from './guide_core';
 import { discWords, newsTotal } from './news_count';
 import { isReviewed, reviewedRec, EXTRA_REC } from './guide_rec';
 import {guarded,CHART_BLOCKED} from './valuationGuard';
+import {useHeld,isHeld} from './heldcard';
 import {ClosedValuation,ClosedComparison} from './ui2026/ClosedValuation';
 import { dmy } from './ui2026/RangeCard';
 import { tdP, inSessionNow } from './feed';
@@ -527,6 +528,9 @@ export function FinCards({ k, r }: { k: string; r: any }) {
 
 export function StockGuide({ hdrName, s, k, r, light, fin: finNode, fair: fairNode, chart, fairNew, unNote, topCard }: { hdrName?: string; topCard?: React.ReactNode; unNote?: React.ReactNode; fairNew?: boolean; s: any; k: string; r: any; light?: boolean; fin?: React.ReactNode; fair?: React.ReactNode; chart?: React.ReactNode }) {
   const [tabRaw, setTab0] = useState<'t' | 'f' | 'v' | 'd'>(s.nohist ? 'f' : 't');
+  // The card's own state, read from fairvalue/card_status.json: a withheld code is withheld on this page even when
+  // its price series is clean and the price rule never fires.
+  const hs = useHeld();
   const tab: 't' | 'f' | 'v' | 'd' = tabRaw;
   const setTab = (t: 't' | 'f' | 'v' | 'd') => { setTab0(t); setGuide(t, true); };
   React.useEffect(() => { const g = s.nohist ? 'f' : 't'; setGuide(g, true); return () => setGuide(g, false); }, [k]);
@@ -554,10 +558,11 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, fair: fairNo
   const summaryEl = (hidePrice?: boolean) => NEW(k) && pmS && pmS.dec_ar ? <SummaryTab s={s} k={k} p={pmS} hidePrice={hidePrice} cov={((COV[k] && COV[k].rows) || []).map((r: string[]) => ({ src: r[0], txt: r[1] + (covOpinion(r) && r[1].indexOf('مش رأي التطبيق') < 0 ? '. دي آراء الجهات دي مش رأي التطبيق ومش توصية' : ''), when: (covOld(r[2]) ? 'قديمة (أكتر من 90 يوم): ' : '') + r[2] }))} legacy={<DecisionCard s={s} k={k} />} /> : null;
   const summaryNode = summaryEl();
   const held = HELD.includes(k);
+  const wh = isHeld(hs, k); const gd = guarded(k) || wh;
   return <><section className="gd" aria-label="ملخص السهم">
     <style>{CSS}</style>
     <div className="gd-tabs">{tb('t', 'الفني')}{tb('f', 'المالي')}{tb('v', 'تجميع ومقارنة')}{!nop && tb('d', 'الخلاصة')}</div>
-    {tab === 't' || (s.nohist && tab === 'f') ? (guarded(k)?<ClosedValuation code={k} price={s.close} date={s.date} name={hdrName||s.name}/>:topCard) : null}
+    {tab === 't' || (s.nohist && tab === 'f') ? (gd?<ClosedValuation code={k} price={s.close} date={s.date} name={hdrName||s.name}/>:topCard) : null}
     {!nop && !s.noind && !CHART_BLOCKED.has(k) && tab === 't' && <TrendVerdict s={s} />}{!light && !held && !s.noind && tab === 'd' && !(NEW(k) && pmS && pmS.dec_ar) && <DecSum s={sx} k={k} />}
     {tab === 't' && !nop ? (CHART_BLOCKED.has(k)?<p className="gd-sum">الشارت والمؤشرات مش معروضة لحد تأكيد بيانات الجلسات.</p>:chart) : null}
     <div className="gd-body">
@@ -565,7 +570,7 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, fair: fairNo
       {tab === 't' && s.nohist ? <p className="gd-sum">القراءة الفنية مش موجودة لأن مفيش تاريخ أسعار للسهم ده عندنا. الشارت والمؤشرات محتاجة جلسات.</p> : null}
       {tab === 't' && !nop && !s.nohist && s.noind ? <p className="gd-sum">{s.jump ? 'القراءة الفنية مش معروضة لأن تاريخ السعر فيه قفزة أكبر من 25%' + jumpWhen(s) + '.' : 'القراءة الفنية مش معروضة للسهم ده دلوقتي.'}</p> : null}
       {tab === 'd' && light ? <p className="gd-sum">الخلاصة مش موجودة للسهم ده لحد ما تتم مراجعته. الأرقام اللي في تبويب المالي من القوائم المنشورة.</p> : null}
-      {guarded(k) && tab === 'v' ? <ClosedComparison code={k} name={hdrName||s.name}/> : guarded(k) && tab === 'd' ? <><ClosedValuation code={k} price={s.close} date={s.date} name={hdrName||s.name}/>{!light ? summaryEl(true) : null}</> : s.noind && (tab === 't' || tab === 'd') ? null : tab === 'v' ? <FairInline code={k} now={s && typeof s.close === 'number' ? s.close : undefined} nowDate={s && typeof s.date === 'string' ? s.date : undefined} /> : HELD.includes(k) && tab !== 't' ? (unNote || <p className="gd-sum">{HELD_MSG}</p>) : nop && tab === 't' ? <p className="gd-sum">القراءة الفنية مش معروضة للسهم ده.<small>بيانات الشارت للسهم ده لسه ماتراجعتش، فمستويات السعر والمؤشرات مش معروضة. سعر الإقفال وتاريخه فوق هما اللي معروضين للسهم ده.</small></p> : fairNew && tab === 'v' ? null : light && tab === 'f' ? finNode : light && tab === 'v' ? fairNode : !light && tab === 'v' && WIDE.includes(k) && fairNode ? fairNode : tab === 'd' ? (light ? null : summaryNode || <DecisionCard s={s} k={k} />) : tab === 'v' ? (SIX.includes(k) ? <WideFair k={k} fallback={<SourcedFair k={k} />} /> : fairCard(s, k, r)) : <>
+      {gd && tab === 'v' ? <ClosedComparison code={k} name={hdrName||s.name}/> : gd && tab === 'd' ? <><ClosedValuation code={k} price={s.close} date={s.date} name={hdrName||s.name}/>{!light ? summaryEl(true) : null}</> : s.noind && (tab === 't' || tab === 'd') ? null : tab === 'v' ? <FairInline code={k} now={s && typeof s.close === 'number' ? s.close : undefined} nowDate={s && typeof s.date === 'string' ? s.date : undefined} /> : HELD.includes(k) && tab !== 't' ? (unNote || <p className="gd-sum">{HELD_MSG}</p>) : nop && tab === 't' ? <p className="gd-sum">القراءة الفنية مش معروضة للسهم ده.<small>بيانات الشارت للسهم ده لسه ماتراجعتش، فمستويات السعر والمؤشرات مش معروضة. سعر الإقفال وتاريخه فوق هما اللي معروضين للسهم ده.</small></p> : fairNew && tab === 'v' ? null : light && tab === 'f' ? finNode : light && tab === 'v' ? fairNode : !light && tab === 'v' && WIDE.includes(k) && fairNode ? fairNode : tab === 'd' ? (light ? null : summaryNode || <DecisionCard s={s} k={k} />) : tab === 'v' ? (SIX.includes(k) ? <WideFair k={k} fallback={<SourcedFair k={k} />} /> : fairCard(s, k, r)) : <>
         {tab === 'f' ? <p className="gd-sum">{tab === 'f' ? (NEW(k) && pmS && pmS.fin_summary_ar ? pmS.fin_summary_ar : finSummary(k, r)) : techSummary(s)}<small>{tab === 'f' ? finLineAr : 'وصف للي حصل لحد إقفال ' + s.date + '، مش توقع.'}</small></p> : <details className="gd-det"><summary>وصف السعر بالكلام</summary><p className="gd-sum">{tab === 'f' ? (NEW(k) && pmS && pmS.fin_summary_ar ? pmS.fin_summary_ar : finSummary(k, r)) : techSummary(s)}<small>{tab === 'f' ? finLineAr : 'وصف للي حصل لحد إقفال ' + s.date + '، مش توقع.'}</small></p></details>}
         <Det>{items.map((it, i) => <div key={i} className={'gd-it ' + (it.tone || '')}>
           <div className={'gd-h' + (PVN() ? ' gd-h2' : '')}><span>{it.label}</span>{PVN() && String(it.value).indexOf(' · ') > 0 ? <Val1 v={String(it.value).split(' · ')[0]} /> : <Val v={it.value} />}</div>{PVN() && String(it.value).indexOf(' · ') > 0 ? <p className="gd-sub">{String(it.value).split(' · ').slice(1).join(' · ')}</p> : null}
