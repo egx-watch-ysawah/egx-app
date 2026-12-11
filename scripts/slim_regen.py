@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
-"""slim_regen.py: refresh fairvalue/ranges_slim.json from the pb cards and ranges.json. Starts from the live slim file and changes only values: every key already in a slim row is copied from its pb card;
-price_provisional and direction_withheld come from the ranges.json row when it has them. Format kept: one line, ensure_ascii False, trailing newline.
+"""slim_regen.py: refresh fairvalue/ranges_slim.json from the pb cards, the ranges rows and the store.
+
+The split is deliberate and it is the point of this file:
+- the band fields (range, width_pct) come from fairvalue/ranges.json, the authority on whether a stock has a band;
+- price and price_date come from store/<CODE>.json, the last confirmed close. The card's price is a session behind
+  whenever close-build has not repriced since the last close, so a regen that takes the price from the card can only
+  move it backwards (11 Dec 2026: 202 of 228 rows would have gone back one session);
+- everything else is copied from the pb card.
+Format kept: one line, ensure_ascii False, trailing newline.
 Usage: python3 scripts/slim_regen.py <root>"""
-import json, sys
+import json, os, sys
 root = sys.argv[1]; p = f'{root}/fairvalue/ranges_slim.json'; raw = open(p, encoding='utf8').read(); S = json.loads(raw)
 R = json.load(open(f'{root}/fairvalue/ranges.json'))['rows']; n = 0
+BAND = ('range', 'width_pct'); PRICE = ('price', 'price_date')
 for code, s in S['rows'].items():
     d = json.load(open(f'{root}/studies_rest/studies_rest/pb/{code}.json', encoding='utf-8')); before = json.dumps(s, ensure_ascii=False, sort_keys=True)
     for k in ('price_provisional', 'direction_withheld', 'price_unconfirmed'):
@@ -12,11 +20,21 @@ for code, s in S['rows'].items():
         elif k in ('price_unconfirmed', 'direction_withheld'): s.pop(k, None)   # a flag that lapsed on the ranges.json row must lapse in slim too (2 Dec 2026: KABO, SCTS stayed True)
     for k in list(s):
         if k in ('price_provisional', 'direction_withheld', 'price_unconfirmed'): continue
+        elif k in BAND or k in PRICE: continue
         elif k in d and (k != 'as_of' or (d.get('status') in ('no_range', 'recorded_point') and d.get('as_of') == d.get('price_date'))): s[k] = d[k]
     rb = R[code].get('range')
     if not R[code].get('withheld') and isinstance(rb, dict) and isinstance(rb.get('low'), (int, float)) and 'range' in s:
         s['range'] = dict(rb)   # the band comes from the ranges.json row, the same one the card prints (never the card's own copy)
         if 'width_pct' in s and R[code].get('width_pct') is not None: s['width_pct'] = R[code]['width_pct']
+    sp = f'{root}/store/{code}.json'
+    if os.path.exists(sp):
+        bars = (json.load(open(sp, encoding='utf-8')).get('bars') or [])
+        if bars:
+            last = bars[-1]
+            if isinstance(last, list) and len(last) >= 5:
+                s['price'] = last[4]; s['price_date'] = last[0]      # the store is the authority for the price
+            elif isinstance(last, dict) and last.get('close') is not None:
+                s['price'] = last['close']; s['price_date'] = last.get('date')
     n += before != json.dumps(s, ensure_ascii=False, sort_keys=True)
 open(p, 'w', encoding='utf8').write(json.dumps(S, ensure_ascii=False) + '\n')
 print('rows changed', n)
