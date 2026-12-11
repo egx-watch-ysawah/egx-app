@@ -24,5 +24,11 @@ console.log('note: repeated reason strings, not asserted here: ' + (dup.join(' �
 const SRC = fs.readFileSync('unavail.tsx', 'utf8');
 t('the list never says a study is unpublished', !SRC.includes('والصفحة لسه مش منشورة'));
 t('a missing store row is not a reason to deny a card that exists', !SRC.includes('!st.stored.has(code)'));
+// The other half of that statement: a card with no price series says so, and the row carries it from the card's own
+// sentence through the slim. Eleven codes had no series on 11 Dec 2026; the list said «دراسة متوافرة» and nothing else.
+const slimAll: Record<string, any> = JSON.parse(fs.readFileSync('fairvalue/ranges_slim.json', 'utf8')).rows;
+const NO_SERIES = ['AFDI', 'AJWA', 'AREH', 'BQDC', 'CFGH', 'EGBE', 'EGSA', 'FAITA', 'HALN', 'MOIL', 'NAHO'];
+t('every card with no price series carries its feed sentence into the slim (' + NO_SERIES.length + ')', NO_SERIES.every(c => typeof (slimAll[c] || {}).feed_status_ar === 'string' && String(slimAll[c].feed_status_ar).trim().length > 0), NO_SERIES.filter(c => !(slimAll[c] || {}).feed_status_ar));
+t('the list prints the feed sentence beside the badge', SRC.includes('feed_status_ar'));
 console.log(bad ? 'FAILED ' + bad + ' of ' + n : 'ALL PASS (' + n + ')');
 if (bad) process.exitCode = 1;
