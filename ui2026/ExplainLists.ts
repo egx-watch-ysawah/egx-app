@@ -1,7 +1,7 @@
 // One-line "how to use this number" for lists, More cards and the technical summary. Same style as Explain.ts: describes what the number means and what to compare it to, never advice.
 export const xList = {
   score: 'الدايرة بتعد الفحوص الفنية الإيجابية من 5، والخط بيوريك اتجاه آخر 30 جلسة. قارنها بسهم تاني، دي وصف مش توصية.',
-  range: 'الشريط بيوريك آخر سعر بين أقل وأعلى سعر النهارده، وبيظهر بس لما المدى والسعر من نفس المصدر. قارنه بتغيّر اليوم.',
+  range: 'الشريط بيوريك آخر سعر بين أقل وأعلى سعر في السنة، وبيظهر بس لما المدى والسعر من نفس المصدر. قارنه بتغيّر اليوم.',
 };
 export const xMore: Record<string, string> = {
   h: 'ده الوقت اللي الأسعار بتتحرك فيه، وبعده لحد 14:30 مزاد الإغلاق. قارن وقت أمرك بيه.',
