@@ -327,6 +327,125 @@
    "label_short_ar": "التقييم موقوف لحد ما يتأكد الإقفال وسجل جلسة 27 يونيو 2024.",
    "state": "sourced_status_no_dto_row",
    "verification": "written 10 Dec 2026 from the code's own card_status row, study file and the live page; needs a native Arabic read before it ships"
+  },
+  "ARAB": {
+   "basis": "P/B on BVPS 0.0950 taken from the 31 Mar 2026 balance sheet (9M 2026 statements not published), share count 23,903m from market data, figures read automatically from one source",
+   "display": "label_only",
+   "dto_row": false,
+   "figures": null,
+   "label_ar": "النطاق اللي معروض لسهم المطورون العرب القابضة (ARAB) في كارت الدراسة مبني على قيمة دفترية من ميزانية 31 مارس 2026 لأن قوائم 9 شهور 2026 لسه مش منشورة، وعلى عدد أسهم جاي من بيانات السوق مش من القوائم، والأرقام مقروءة آليًا من مصدر واحد. النطاق يرجع على أساس من القوائم لما تنزل قوائم 9 شهور ويبقى عندنا عدد أسهم منشور.",
+   "label_short_ar": "النطاق على قيمة دفترية من مارس 2026 لأن قوائم 9 شهور لسه مش منشورة.",
+   "not_stated": "states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "sources": [
+    {
+     "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pb/ARAB.json",
+     "what": "the code's own study card (studies_rest/studies_rest/pb/ARAB.json): basis, confidence_ar and lines_ar"
+    }
+   ],
+   "state": "sourced_status_no_dto_row",
+   "verification": "written 11 Dec 2026 from the code's own study card and its card_status row; Arabic wording proposed, needs a native review"
+  },
+  "GRCA": {
+   "basis": "P/B quartiles of a nine-broker table applied to a feed-implied BVPS of 7.90; the audited group book at 31 Mar 2026 predates the capital increase, and the standalone equity at 30 Sep 2026 is a different number",
+   "display": "label_only",
+   "dto_row": false,
+   "figures": null,
+   "label_ar": "النطاق اللي معروض لسهم جراند انفستمنت القابضة (GRCA) في كارت الدراسة مبني على قيمة دفترية من بيانات السوق، والدفاتر نفسها مش على أساس واحد: القوائم المجمعة المدققة سابقة لزيادة رأس المال، والقوائم المستقلة في 30 سبتمبر 2026 بتدي رقم مختلف، وجدول شركات السمسرة مصادره مختلطة. النطاق يرجع على أساس واحد لما تطلع قيمة دفترية من قوائم 30 سبتمبر 2026 المجمعة بعد الزيادة، والشركات المقارنة على نفس الأساس.",
+   "label_short_ar": "القيمة الدفترية جاية من بيانات السوق والدفاتر مش على أساس واحد.",
+   "not_stated": "states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "sources": [
+    {
+     "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pb/GRCA.json",
+     "what": "the code's own study card (studies_rest/studies_rest/pb/GRCA.json): basis, confidence_ar and lines_ar"
+    }
+   ],
+   "state": "sourced_status_no_dto_row",
+   "verification": "written 11 Dec 2026 from the code's own study card and its card_status row; Arabic wording proposed, needs a native review"
+  },
+  "GSSC": {
+   "basis": "our own coverage-set multiples (8.9 / 13.7 / 20.0) on a full-year EPS to 30 Jun 2026; no grain-storage peer carries a usable P/E, and the share count is derived from market cap",
+   "display": "label_only",
+   "dto_row": false,
+   "figures": null,
+   "label_ar": "النطاق اللي معروض لسهم العامة للصوامع والتخزين (GSSC) في كارت الدراسة مبني على مكررات مجموعة التغطية بتاعتنا مش على شركات صوامع زيها، لأن مفيش شركة صوامع وتخزين مقيدة عندنا بمكرر ربحية سليم، وعدد الأسهم نفسه مشتق من القيمة السوقية مش من إفصاح. النطاق يرجع على شركات زيها لما يبقى عندنا عدد أسهم من القوائم وشركتين أو تلاتة من نفس النشاط بمكررات متأكدة.",
+   "label_short_ar": "النطاق على مكررات مجموعة التغطية، وعدد الأسهم مشتق من القيمة السوقية.",
+   "not_stated": "states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "sources": [
+    {
+     "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pb/GSSC.json",
+     "what": "the code's own study card (studies_rest/studies_rest/pb/GSSC.json): basis, confidence_ar and lines_ar"
+    }
+   ],
+   "state": "sourced_status_no_dto_row",
+   "verification": "written 11 Dec 2026 from the code's own study card and its card_status row; Arabic wording proposed, needs a native review"
+  },
+  "DTPP": {
+   "basis": "coverage-set P/E 8.9 / 13.7 / 20.0 on a run-rate EPS built from nine-month profit less the staff and board share; no listed packaging peer has a usable P/E",
+   "display": "label_only",
+   "dto_row": false,
+   "figures": null,
+   "label_ar": "النطاق اللي معروض لسهم دلتا للطباعة والتغليف (DTPP) في كارت الدراسة مبني على مكررات مجموعة التغطية العامة لأن مفيش شركة تغليف مقيدة عندنا بمكرر ربحية قابل للاستخدام (إي باك موقوفة وميجا ميزة مش بتتداول)، وربح 9 شهور 2026 زاد أكتر من الضعف من غير تفسير منشور، وحصة العاملين والمجلس رقم تقديري مطبوع في القوائم. النطاق يرجع على شركات تغليف لما يبقى عندها مكررات متأكدة ويطلع تفسير منشور لقفزة الربح.",
+   "label_short_ar": "النطاق على مكررات التغطية لأن مفيش شركة تغليف بمكرر سليم، وقفزة الربح من غير تفسير.",
+   "not_stated": "states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "sources": [
+    {
+     "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pb/DTPP.json",
+     "what": "the code's own study card (studies_rest/studies_rest/pb/DTPP.json): basis, confidence_ar and lines_ar"
+    }
+   ],
+   "state": "sourced_status_no_dto_row",
+   "verification": "written 11 Dec 2026 from the code's own study card and its card_status row; Arabic wording proposed, needs a native review"
+  },
+  "HBCO": {
+   "basis": "coverage-set P/E 8.9 / 13.7 / 20.0 on a trailing-twelve-month EPS built from FY25 plus H1 2026 less H1 2025; latest filing is H1 2026, and no four listed contractors carry a usable P/E",
+   "display": "label_only",
+   "dto_row": false,
+   "figures": null,
+   "label_ar": "النطاق اللي معروض لسهم هيبكو للاستثمارات التجارية والتنمية العقارية (HBCO) في كارت الدراسة مبني على مكررات مجموعة التغطية بتاعتنا لأن مفيش أربع شركات مقاولات مقيدة عندها مكرر ربحية سليم، وآخر قوائم عندنا نصف سنة (يونيو 2026) مش 9 شهور. النطاق يرجع على شركات مقاولات لما تنزل قوائم 9 شهور ويبقى عندها مكررات متأكدة.",
+   "label_short_ar": "النطاق على مكررات التغطية وآخر قوائم نصف سنة مش 9 شهور.",
+   "not_stated": "states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "sources": [
+    {
+     "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pb/HBCO.json",
+     "what": "the code's own study card (studies_rest/studies_rest/pb/HBCO.json): basis, confidence_ar and lines_ar"
+    }
+   ],
+   "state": "sourced_status_no_dto_row",
+   "verification": "written 11 Dec 2026 from the code's own study card and its card_status row; Arabic wording proposed, needs a native review"
+  },
+  "INEG": {
+   "basis": "P/B on BVPS 0.0798 (standalone equity over 500m shares) against nine listed companies whose earnings give no usable P/E; a 400m-share rights issue is pending and its issue price is not disclosed",
+   "display": "label_only",
+   "dto_row": false,
+   "figures": null,
+   "label_ar": "النطاق اللي معروض لسهم المجموعة المتكاملة للأعمال الهندسية (INEG) في كارت الدراسة على القيمة الدفترية مش على مكرر ربحية، لأن معظم الربح جاي من بيع أصول، والمقارنة مع شركات أرباحها مش بتدي مكرر، وكمان فيه زيادة رأس مال جديدة تحت التسجيل هتغيّر عدد الأسهم وسعر الإصدار مش معلن. النطاق يرجع لما تتسجل الزيادة ويبقى عندنا عدد أسهم نهائي ومجموعة مقارنة أرباحها تقبل مكرر.",
+   "label_short_ar": "الربح من بيع أصول، والنطاق على الدفترية مع زيادة أسهم تحت التسجيل.",
+   "not_stated": "states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "sources": [
+    {
+     "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pb/INEG.json",
+     "what": "the code's own study card (studies_rest/studies_rest/pb/INEG.json): basis, confidence_ar and lines_ar"
+    }
+   ],
+   "state": "sourced_status_no_dto_row",
+   "verification": "written 11 Dec 2026 from the code's own study card and its card_status row; Arabic wording proposed, needs a native review"
+  },
+  "MAAL": {
+   "basis": "no published full-year profit attributable to the parent; the available base is nine-month attributable profit converted to a year, and about 91% of revenue is North Coast deliveries recognised on delivery",
+   "display": "label_only",
+   "dto_row": false,
+   "figures": null,
+   "label_ar": "مفيش نطاق لسهم مرسيليا المصرية الخليجية للاستثمار العقاري (MAAL) دلوقتي: الأساس ربح 9 شهور محوّل لسنة (في 4/3)، وطلوع الربح 145% جاي من إيرادات التسليم (حوالي 91% من الإيراد تسليمات الساحل الشمالي، ملاحظة 5-1 صفحة 18 في قوائم 9 شهور 2026)، ومفيش ربح سنة كاملة منسوب لمساهمي الأم منشور نقارن بيه، والنطاق يرجع لما يبقى فيه رقم سنة كاملة.",
+   "label_short_ar": "مفيش ربح سنة كاملة منسوب لمساهمي الأم؛ الأساس 9 شهور محوّلة لسنة.",
+   "not_stated": "states the data limitation only: it makes no claim about the company's prospects, about the price being wrong, or about what the shares are worth",
+   "sources": [
+    {
+     "url": "https://egx-watch-ysawah.github.io/egx-app/studies_rest/studies_rest/pb/MAAL.json",
+     "what": "the code's own study card (studies_rest/studies_rest/pb/MAAL.json): basis, confidence_ar and lines_ar"
+    }
+   ],
+   "state": "sourced_status_no_dto_row",
+   "verification": "written 11 Dec 2026 from the code's own study card and its card_status row; Arabic wording proposed, needs a native review"
   }
  }
 }
