@@ -173,6 +173,29 @@ def rewrite_text(text, price, pdate):
                     if not same(want, rm.group(3)):
                         changes.append(('range_pct', rm.group(3), fmt(want, rm.group(3))))
                         new = new[:rm.start(3)] + fmt(want, rm.group(3)) + new[rm.end(3):]
+            # The same range claim with the range printed in words instead of inside the parentheses:
+            # "\u0646\u0637\u0627\u0642 \u0627\u0644\u0642\u064a\u0645\u0629 A \u0625\u0644\u0649 B\u060c \u0648\u0627\u0644\u0633\u0639\u0631 P \u0641\u0648\u0642 \u0627\u0644\u0646\u0637\u0627\u0642 \u0628\u062d\u0648\u0627\u0644\u064a N%". Three pages printed a stale figure in it (FAIT 13 for 15,
+            # HDBK 60 for 59, SAUD 36.8 for 42) because neither this pass nor the check could see the shape. A parenthesised
+            # base between the range and the percentage means the percentage has its own base and is not this shape.
+            for wm in re.finditer(NUM + r'\s*\u0625\u0644\u0649\s*' + NUM, new):
+                if wm.start() and new[wm.start()-1] == '(' and wm.end() < len(new) and new[wm.end()] == ')':
+                    continue   # the parenthesised range clause, which the range pass above already owns
+                pm = re.search(r'\u0628\u062d\u0648\u0627\u0644\u064a\s+(-?(?:[\d][\d.,]*[\d]|[\d]))%', new[wm.end():])
+                if not pm:
+                    continue
+                if ')' in new[wm.end():wm.end()+pm.start()]:
+                    continue
+                high = num(wm.group(2))
+                if not high:
+                    continue
+                lit4 = pm.group(1)
+                want = (price - high) / high * 100
+                if not lit4.lstrip().startswith('-'):
+                    want = abs(want)
+                if not same(want, lit4):
+                    a0 = wm.end() + pm.start(1); b0 = wm.end() + pm.end(1)
+                    changes.append(('words_range_pct', lit4, fmt(want, lit4)))
+                    new = new[:a0] + fmt(want, lit4) + new[b0:]
             # a base named only in words cannot be recomputed here
             for um in re.finditer(r'\u0628\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%\s*\u0645\u0646\s+\u062d\u0633\u0627\u0628\u0646\u0627', new):
                 unresolved.append(('base_in_words', um.group(1), sent[:80]))
