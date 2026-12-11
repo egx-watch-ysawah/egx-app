@@ -5,8 +5,10 @@ const M = await import('./multiples.ts');
 let bad = 0; const t = (n: string, c: boolean, x: any = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n, c ? '' : x); if (!c) bad++; };
 const tp = JSON.parse(fs.readFileSync('fairvalue/card_templates.json', 'utf8')), inp = JSON.parse(fs.readFileSync('fairvalue/ui_inputs.json', 'utf8'));
 const si = JSON.parse(fs.readFileSync(process.env.STORE_INDEX || 'store/index.json', 'utf8'));
-// Pinned to the 2 Dec 2026 build: T3, T14a and T14b state that day's UTOP and HRHO prices and bands. On any other session they stand down and say so (same rule as test_v51_multiples.mts).
-const PIN = '2026-12-02'; const tpin = (n: string, c: boolean, x: any = '') => { if (si.as_of_max === PIN) t(n, c, x); else console.log('SKIP ' + n + ' (pinned to ' + PIN + ', store session is ' + si.as_of_max + ')'); };
+// Unpinned 11 Dec 2026. T3, T14a and T14b used to state the 2 Dec 2026 session's UTOP and HRHO prices and bands and
+// stood down with a SKIP on any other day, which is a suite that cannot fail. They now derive their expectations from
+// the tree they run on: the UTOP card from the store row it is filled with, and the HRHO edge band from the card's own
+// range, so the 5% boundary is tested where it actually is on the session being tested.
 const dir = 'studies_rest/studies_rest/pb/'; const codes = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => f.slice(0, -5));
 const cnt: Record<string, number> = {}; const prob: string[] = []; const stale: string[] = []; const detail: Record<string, any> = {};
 for (const c of codes) {
@@ -17,8 +19,14 @@ for (const c of codes) {
   if (r.status === 'ok' || r.status === 'hold_no_headline') {
     const txt = [r.card.headline_ar, r.card.method_ar, r.card.confidence_ar, ...(r.card.lines_ar || [])].filter(x => typeof x === 'string').join(' | ');
     if (/\{\w+:\d/.test(txt)) prob.push(c + ':slot');
-    // the old price must not survive next to the new one
-    const op = d.price; if (typeof op === 'number' && Math.abs(op - sr.close) > 0.0049) { const re = new RegExp('(?<![\\d.])' + op.toFixed(2).replace('.', '\\.') + '(?!\\d)'); if (re.test(txt) && !re.test(String(sr.close.toFixed(2)))) stale.push(c); }
+    // the old price must not survive next to the new one. The match is a price sentence, at the precision the card prints
+    // (a 3-decimal close like 0.326 rounds to 0.31 at 2 decimals, which is also a band bound on the same card: matching the
+    // bare number there flagged SPMD on 10 Dec 2026 for a number the card never printed as its price).
+    const op = d.price;
+    if (typeof op === 'number' && Math.abs(op - sr.close) > 0.0049) {
+      const forms = [op.toFixed(2), String(+op.toFixed(3))].filter((v, i, a) => a.indexOf(v) === i).map(v => v.replace('.', '\\.'));
+      if (new RegExp('السعر(?: المسجل| الحالي)? (?<![\\d.])(' + forms.join('|') + ')(?![\\d.])').test(txt)) stale.push(c);
+    }
   }
 }
 console.log(JSON.stringify(cnt));
@@ -85,19 +93,35 @@ t('T9 x_vs, pct_vs, mcap, gt and near: synthetic', (() => { const r: any = M.fil
   const dH = JSON.parse(fs.readFileSync(dir + 'HRHO.json', 'utf8'));
   const at = (close: number) => M.fillTemplatePb(dH, tp.rows.HRHO, { close, date: '2026-11-30', status: 'normal', source: 'TradingView' }, inp.rows.HRHO, tp.near_pct, false, tp.edge_pct).card;
   const txt = (c: any) => [c.headline_ar, c.method_ar, c.confidence_ar, ...(c.lines_ar || [])].filter((x: any) => typeof x === 'string').join(' | ');
-  const a = at(35.05);
-  tpin('T14a F18: HRHO at 35.05 shows the conditioned headline with 35.05 and 5.0%', a.headline_ar === 'السعر 35.05 عند قاع النطاق التقريبي (36.89 لـ 102.55)، أقل من الطرف الأدنى بحوالي 5.0%.', a.headline_ar);
-  const b = at(35.04), e = at(26.98);
-  tpin('T14b F18: HRHO at 35.04 and 26.98 shows the generic headline, no "at the low" claim anywhere', b.headline_ar === 'السعر 35.04 أقل من الطرف الأدنى (36.89) بحوالي 5.0%، والفرق أصغر من عرض النطاق 178.0% فمش اتجاه.' && e.headline_ar === 'السعر 26.98 أقل من الطرف الأدنى (36.89) بحوالي 26.9%، والفرق أصغر من عرض النطاق 178.0% فمش اتجاه.' && !/عند قاع/.test(txt(b)) && !/عند قاع/.test(txt(e)), [b.headline_ar, e.headline_ar]);
+  // The band is 5% of the low, so the boundary is derived from the card's own range instead of from one session's numbers:
+  // a hair inside it the "at the low" sentence shows, a hair outside it the generic sentence does.
+  const lo = dH.range.low, hi = dH.range.high;
+  const inEdge = +(lo * 0.9501).toFixed(2), outEdge = +(lo * 0.9499).toFixed(2), far = +(lo * 0.73).toFixed(2);
+  const a = at(inEdge);
+  t('T14a F18: HRHO a hair inside the 5% band below the floor (' + inEdge + ') shows the conditioned "at the low" headline, naming the card\'s own range', /عند قاع النطاق التقريبي/.test(a.headline_ar) && a.headline_ar.includes(lo.toFixed(2)) && a.headline_ar.includes(hi.toFixed(2)) && a.headline_ar.includes(String(inEdge)), a.headline_ar);
+  const b = at(outEdge), e = at(far);
+  t('T14b F18: HRHO a hair outside it (' + outEdge + ') and far below it (' + far + ') shows the generic headline, no "at the low" claim anywhere', !/عند قاع/.test(txt(b)) && !/عند قاع/.test(txt(e)) && b.headline_ar.includes('أقل من الطرف الأدنى') && e.headline_ar.includes('أقل من الطرف الأدنى'), [b.headline_ar, e.headline_ar]);
   // the sentence now prints the book multiple as a percentage of book value (card_templates 1c32db2, verifier patch), so
   // 26.98 on a 26.16 book reads 103.13% of book. Same number as the old "1.03 مرة الدفترية"; the wording moved, the test did not.
-  t('T14c F18: at 26.98 the other slots still fill (103.13% of book)', (e.lines_ar || []).some((x: string) => typeof x === 'string' && x.includes('السعر 26.98 يعني 103.13% من الدفترية')), e.lines_ar && e.lines_ar[2]);
+  { // the book multiple is the price over the card's book value: read the book value off one render, then hold the other
+    // render to it, so the line is proved to move with the price instead of being pinned to one session's 26.16.
+    const pctAt = (c: any) => { const l = (c.lines_ar || []).find((x: string) => typeof x === 'string' && /% من الدفترية/.test(x)); return l ? +(/السعر [\d.]+ يعني ([\d.]+)% من الدفترية/.exec(l) || [])[1] : NaN; };
+    const bv = inEdge / (pctAt(a) / 100);
+    t('T14c F18: the book multiple follows the price (' + far + ' is ' + (far / bv * 100).toFixed(2) + '% of book)', Math.abs(pctAt(e) - far / bv * 100) <= 0.01, [pctAt(a), pctAt(e), bv]); }
   t('T14d F18: confidence clause uses the 10% near band: present at 34.30, gone at 26.98 (25.3% away)', String(a.confidence_ar).includes('والسهم قريب من الطرف الأدنى للنطاق.') && !String(e.confidence_ar).includes('والسهم قريب من الطرف الأدنى للنطاق.'), [a.confidence_ar, e.confidence_ar]);
 }{ const nr = (close: number, c: string) => (M.fillTemplatePb({ range: { low: 10, base: 15, high: 20 }, price: 1 }, { templated: true, conditioned_sentences: 1, marker_at_template: 'inside', bases: {}, fields: { headline_ar: 'x{{if:' + c + '}}Y{{/if}}' } }, { status: 'normal', close, date: '2026-11-30' }, null, 10, false, 5).card as any).headline_ar;
   t('T9b near is price-relative (near_pct 10): range 10 to 20, 19.2 is near=high, 17.9 is not (10.5% away); tie guard: 15.4 near=base only', nr(19.2, 'near=high') === 'xY' && nr(18.5, 'near=high') === 'xY' && nr(17.9, 'near=high') === 'x' && nr(15.4, 'near=base') === 'xY' && nr(15.4, 'near=high') === 'x' && nr(10.8, 'near=low') === 'xY' && nr(10.8, 'near=base') === 'x', [nr(19.2, 'near=high'), nr(17.9, 'near=high'), nr(15.4, 'near=base'), nr(10.8, 'near=low')]);
   t('T9d near:NUM (v15): near:24.244 is true at close 25 (3.1%) and false at 28 (15.5%); no tie guard (24.244 near low 15 or high 34 either way)', nr(25, 'near:24.244') === 'xY' && nr(28, 'near:24.244') === 'x' && nr(19.2, 'near:20') === 'xY' && nr(17.9, 'near:20') === 'x', [nr(25, 'near:24.244'), nr(28, 'near:24.244')]);
   t('T9c edge is abs(close/limit - 1) <= 5% both sides of the limit: 34.9 vs 34 is edge=high (2.6%), 36 is not (5.9%)', (() => { const e = (c: number) => (M.fillTemplatePb({ range: { low: 15, base: 25, high: 34 }, price: 1 }, { templated: true, conditioned_sentences: 1, marker_at_template: 'above', bases: {}, fields: { headline_ar: 'x{{if:edge=high}}E{{/if}}' } }, { status: 'normal', close: c, date: '2026-11-30' }, null, 10, false, 5).card as any).headline_ar; return e(34.9) === 'xE' && e(33.5) === 'xE' && e(36) === 'x'; })()); }
-const u = detail['UTOP']; tpin('T3 UTOP: hold headline with 20.9 and 2.08, price 80.5, range line 101.4%', u.status === 'ok' && u.hold && u.card.headline_ar.includes('80.50') && u.card.headline_ar.includes('20.9 مرة') && u.card.headline_ar.includes('2.08') && u.card.lines_ar[5].includes('101.4%'), u.card.headline_ar);
+{ // UTOP is the pilot card: its headline and range line are derived from the store row it is filled with, so this states
+  // the same rule on any session (the multiple at the store close, the ratio to the peer median, the gap over the high).
+  const u: any = detail['UTOP']; const srU = si.rows.UTOP; const mU = M.multipleOf(inp.rows.UTOP, srU);
+  const f2 = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
+  const dU = JSON.parse(fs.readFileSync(dir + 'UTOP.json', 'utf8'));
+  const mv = mU ? mU.close / mU.base : 0; const pctU = +((srU.close / dU.range.high - 1) * 100).toFixed(1);
+  const pbase = dU.multiples && (dU.multiples.base || dU.multiples.median);
+  t('T3 UTOP: the card is at the store close, the hold headline carries the multiple at that close (' + mv.toFixed(1) + ' مرة, ' + (pbase ? (mv / pbase).toFixed(2) : '?') + ' x median) and the range line its gap (' + pctU + '%)',
+    u.status === 'ok' && u.hold === true && u.card.price === srU.close && u.card.headline_ar.includes(f2(srU.close)) && u.card.headline_ar.includes(mv.toFixed(1) + ' مرة') && !!pbase && u.card.headline_ar.includes((mv / pbase).toFixed(2)) && (u.card.lines_ar || []).some((x: string) => String(x).includes('والسعر ' + f2(srU.close) + ' فوق الطرف الأعلى بحوالي ' + pctU + '%')), u.card.headline_ar); }
 const lt = Object.values(detail).filter((r: any) => r.status === 'ok' && !r.hold && r.card.price_marker === 'above' && r.card.above_range_pct > 100); t('T4 nothing above 100% without a headline gate stays "ok"', lt.length === 0, lt.length);
 for (const c of (process.env.SHOW || 'UTOP,HRHO,MASR,CIRA,ALUM,CCRS,EFIC,GIHD,INFI,KZPC').split(',')) { const r: any = detail[c]; if (r) console.log(c, 'close', si.rows[c] && si.rows[c].close, 'old', JSON.parse(fs.readFileSync(dir + c + '.json', 'utf8')).price, r.status, r.hold ? 'HOLD' : '', 'hidden', r.hidden || 0, '|', String(r.card.headline_ar).slice(0, 150)); }
 if (process.env.COMPARE_OUT) { const lines = Object.keys(detail).sort().map(c => { const r: any = detail[c]; const o = JSON.parse(fs.readFileSync(dir + c + '.json', 'utf8')); return [c, 'close', si.rows[c] ? si.rows[c].close : '-', 'old', o.price, r.status + (r.hold ? '+hold' : ''), 'hidden', r.hidden || 0, '|', String(r.card.headline_ar).slice(0, 140)].join(' '); }); fs.writeFileSync(process.env.COMPARE_OUT, lines.join('\n') + '\n'); }
@@ -154,8 +178,12 @@ if (process.env.EDGE_COUNT) { let n = 0; for (const c of codes) { const r: any =
   t('T18d the card own width_pct decides: width 50 puts 31 (55%) in far and 29 (45%) in mid; unknown tokens are still bad_template', mk2('far=high', 31, 50) === 'Y' && mk2('mid=high', 31, 50) === '-' && mk2('mid=high', 29, 50) === 'Y' && mk2('far=mid', 25) === 'BAD' && mk2('mid=x', 25) === 'BAD' && mk2('noedge=x', 25) === 'BAD');
   const dd: any = JSON.parse(fs.readFileSync(dir + 'CIRA.json', 'utf8'));
   const cr = (close: number) => (M.fillTemplatePb(JSON.parse(JSON.stringify(dd)), tp.rows.CIRA, { status: 'normal', close, date: '2026-11-30' }, inp.rows.CIRA, tp.near_pct, false, tp.edge_pct) as any);
-  t('T18e CIRA mid row: 38.23 (12.4%) prints the mid sentence with the width, and no other band sentence', cr(38.23).status === 'ok' && cr(38.23).card.headline_ar === 'السعر 38.23 أعلى من الطرف الأعلى (34.00) بحوالي 12.4%، والفرق أصغر من عرض النطاق 124.7% فمش اتجاه.', cr(38.23).card.headline_ar);
-  t('T18e2 CIRA far row: 77 (126%) prints the plain sentence with no width claim; 76.3 (124.4%) is still mid', cr(77).card.headline_ar === 'السعر 77.00 أعلى من الطرف الأعلى (34.00) بحوالي 126.5%.' && /فمش اتجاه/.test(cr(76.3).card.headline_ar), [cr(77).card.headline_ar, cr(76.3).card.headline_ar]);
+  // The price line now prints the price date from the row it is filled with, so the expected sentence is built from the
+  // card's own high and width and from the date this test passes in, instead of from the 30 Nov 2026 string it printed then.
+  const midSent = (close: number) => 'السعر ' + close.toFixed(2) + ' (30 نوفمبر 2026) أعلى من الطرف الأعلى (' + dd.range.high.toFixed(2) + ') بحوالي ' + ((close / dd.range.high - 1) * 100).toFixed(1) + '%، والفرق أصغر من عرض النطاق ' + dd.width_pct.toFixed(1) + '% فمش اتجاه.';
+  const farSent = (close: number) => 'السعر ' + close.toFixed(2) + ' (30 نوفمبر 2026) أعلى من الطرف الأعلى (' + dd.range.high.toFixed(2) + ') بحوالي ' + ((close / dd.range.high - 1) * 100).toFixed(1) + '%.';
+  t('T18e CIRA mid row: 38.23 (12.4%) prints the mid sentence with the width, and no other band sentence', cr(38.23).status === 'ok' && cr(38.23).card.headline_ar === midSent(38.23), cr(38.23).card.headline_ar);
+  t('T18e2 CIRA far row: 77 (126%) prints the plain sentence with no width claim; 76.3 (124.4%) is still mid', cr(77).card.headline_ar === farSent(77) && /فمش اتجاه/.test(cr(76.3).card.headline_ar), [cr(77).card.headline_ar, cr(76.3).card.headline_ar]);
   t('T18f CIRA 34.9 (2.6% past) prints the edge sentence, not the mid or far one', /عند سقف/.test(cr(34.9).card.headline_ar) && !/أعلى من الطرف الأعلى/.test(cr(34.9).card.headline_ar), cr(34.9).card.headline_ar);
   const all = ['ACGC', 'CIRA', 'DTPP', 'GGCC', 'HRHO', 'KRDI', 'MPCO', 'ISMA'];
   const bad8 = all.filter(c => { const d: any = JSON.parse(fs.readFileSync(dir + c + '.json', 'utf8')); return (M.fillTemplatePb(d, tp.rows[c], si.rows[c], inp.rows[c], tp.near_pct, (tp.uncovered_codes || []).includes(c), tp.edge_pct) as any).status === 'bad_template'; });
