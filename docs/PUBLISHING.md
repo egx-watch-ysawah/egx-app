@@ -13,3 +13,15 @@ A push to main publishes nothing. Commits to page files, data files, workflows o
 ## Why this changed, 11 December 2026
 
 Until then `daily.yml` also ran on `push`, so every commit to main was a publish. That is a side effect nobody asked for, and it produced a workaround: disable daily-build, commit, re-enable. The workaround was worse than the defect it avoided. A disabled workflow does not fire on a push, so a push made inside the window silently lost its build (the guard commit 5531fd7f at 23:48Z on 10 December is the instance), and a dispatch made inside the window fails with `422 workflow is disabled`, an error that reads like a permissions problem and cost an hour of diagnosis on the gold-macro run at 23:55Z. Removing the push trigger removes both, because a push that publishes nothing needs no window.
+
+## What starts a build
+
+A build runs on the two crons, on an explicit dispatch, and when any workflow in the `workflow_run` list in `daily.yml` finishes successfully. That list is the set of workflows that commit a file the site serves: `build.mjs` copies those files into `dist`, so a commit to one of them changes nothing a reader sees until a build runs.
+
+On the list: gold-scenario, peer-compare, signals-gen, close-build, opportunities, price-sync, news-pull, prelim-bar, fundamentals, gold-macro, gold-news, gold-snapshot, apply-card-templates, remove-template-rows.
+
+Every one of them commits a file that `build.mjs` copies into `dist`: `studies_rest/studies_rest/pages` (news-pull), `prelim_bars.json` and `prelim_health.json` (prelim-bar, the first fetched by the app at runtime), `fundamentals.json` (fundamentals), `gold/macro.json`, `gold/news.json`, `gold/history.jsonl` and `gold/scenario.json` (the four gold workflows), `fairvalue/card_templates.json` (apply-card-templates and remove-template-rows, both one-off maintenance runs), and the store, page, peer and signal files the six that were already listed write.
+
+No workflow commits only files no reader sees, so none is left off for that reason. The workflows not on the list do not commit at all (caller-check, served-paths-check, datacedar-check, indices, store-staleness, live-prices, card-templates, price-sync is listed), and daily-build itself is the build.
+
+**A new workflow that commits reader-facing data must be added to the `workflow_run` list in the same change that adds it.** The list cannot fail; a missing name is silent, and silence looks like a quiet day.
