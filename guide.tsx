@@ -571,7 +571,7 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, fair: fairNo
     {!nop && !s.noind && !CHART_BLOCKED.has(k) && tab === 't' && <TrendVerdict s={s} />}{!light && !held && !s.noind && tab === 'd' && !(NEW(k) && pmS && pmS.dec_ar) && <DecSum s={sx} k={k} />}
     {tab === 't' && !nop ? (CHART_BLOCKED.has(k)?<p className="gd-sum">الشارت والمؤشرات مش معروضة لحد تأكيد بيانات الجلسات.</p>:chart) : null}
     <div className="gd-body">
-      {tab === 't' && pmS && Array.isArray(pmS.news_checks_ar) && pmS.news_checks_ar.length ? <button type="button" className="gd-news" onClick={() => setTab('f')}><span>{newsCountLine(pmS.news_checks_ar, newsTotal(pmS))}</span><i>‹</i></button> : null}
+      {tab === 't' && pmS && Array.isArray(pmS.news_checks_ar) && pmS.news_checks_ar.length ? <button type="button" className="gd-news" onClick={() => setTab(isReviewed(k) && !nop ? 'd' : 'f')}><span>{newsCountLine(pmS.news_checks_ar, newsTotal(pmS))}</span><i>‹</i></button> : null}
       {tab === 't' && s.nohist ? <p className="gd-sum">القراءة الفنية مش موجودة لأن مفيش تاريخ أسعار للسهم ده عندنا. الشارت والمؤشرات محتاجة جلسات.</p> : null}
       {tab === 't' && !nop && !s.nohist && s.noind ? <p className="gd-sum">{s.jump ? 'القراءة الفنية مش معروضة لأن تاريخ السعر فيه قفزة أكبر من 25%' + jumpWhen(s) + '.' : 'القراءة الفنية مش معروضة للسهم ده دلوقتي.'}</p> : null}
       {/* The banner and the card come from two different sources: the banner from page readiness (!reviewed && !NEW),
@@ -592,4 +592,4 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, fair: fairNo
       <p className="gd-foot">مش نصيحة استثمار، ومفيش أمر بيع أو شراء.</p>
     </div>
   </section></>;
-    }
+                }
