@@ -329,8 +329,16 @@ def _frz(r):
     j = json.load(open(r + '/store/index.json')); j['rows']['TMGH']['close'] = 100.0; json.dump(j, open(r + '/store/index.json', 'w'), separators=(',', ':'))
 r6 = _pilot_tree(_frz); _pilot(r6)
 _ac = json.load(open(r6 + '/studies_rest/studies_rest/pb/ACTF.json')); _ac0 = json.load(open('studies_rest/studies_rest/pb/ACTF.json'))
-_nn = [p for p in _ac['peers'] if not p.get('code')]; _nn0 = [p for p in _ac0['peers'] if not p.get('code')]
-t('PP19 a peer with no ticker keeps its printed multiple and date', [(p['name'], p.get('pb'), p.get('date')) for p in _nn] == [(p['name'], p.get('pb'), p.get('date')) for p in _nn0])
+# PP19 was written on 1 Dec at 21:56, one minute before the peer name map gave ACTF's ten no-code peers a ticker
+# (8106ed90, 21:57). A peer the map resolves is repriced on purpose - that is what PP18 and PP23 assert the map is
+# for - so the old form of this assertion contradicted a later, reviewed feature and had been red since 2 Dec, which
+# step 7 then turned into a card-commit blocker on 10 Dec. The invariant it was reaching for is narrower and is kept:
+# a peer with no code AND no name-map entry cannot be repriced, so it must keep its printed multiple and date. AFDI is
+# that peer on ACTF (not in the map, date stays 26 November), so the assertion is never vacuous.
+_nm19 = {k: v['code'] for k, v in json.load(open('fairvalue/peer_name_map.json'))['names'].items()}
+def _free19(p): return not p.get('code') and p.get('name') not in _nm19
+_nn = [p for p in _ac['peers'] if _free19(p)]; _nn0 = [p for p in _ac0['peers'] if _free19(p)]
+t('PP19 a peer with no ticker and no name-map entry keeps its printed multiple and date', bool(_nn) and [(p['name'], p.get('pb'), p.get('date')) for p in _nn] == [(p['name'], p.get('pb'), p.get('date')) for p in _nn0], [(p['name'], p.get('pb'), p.get('date')) for p in _nn])
 t('PP23 EEII (8 of 8 peers repriced via the name map) is enabled', 'EEII' in _CODES)
 _pa = json.load(open('studies_rest/studies_rest/pb/ASCM.json'))
 t('PP32 ASCM: the displayed caveat line and the decision record do not diverge (lines_ar[5] == open_caveats[2])', len(_pa['lines_ar']) > 5 and len(_pa['open_caveats']) > 2 and _pa['lines_ar'][5] == _pa['open_caveats'][2])
