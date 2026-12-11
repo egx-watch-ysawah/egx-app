@@ -45,7 +45,7 @@ def fetch(codes):
 
 PB_DIR = 'studies_rest/studies_rest/pb'
 NO_TRADE_STATUS = ('not_trading_yet', 'no_trades_in_data', 'halted', 'dormant', 'feed_lag', 'temporary_listing_sme')   # held back: no real trade, a scan price would be a par or stale price
-MAX_CHG = 10.5                                                          # daily limit is 10%; more than this from the feed's own change is held back
+MAX_CHG = 20.5                                                          # the exchange's daily band is 20%; beyond that, and with no candle to check it against, a move is held back
 
 def app_codes():
     """Every app code: the pb/*.json file names (all stocks), plus any code that has bars."""
@@ -135,11 +135,15 @@ def main():
             # freshness gate: the feed's own update time is before today and the change is zero, which is the previous
             # session's close being served as if it were today's print. Held back, never printed as current.
             held[c] = 'stale_feed'; stale += 1; continue
-        if abs(chg) > MAX_CHG:
-            held[c] = 'chg_over_%s' % MAX_CHG; continue
         if vol <= 0:
             held[c] = 'no_volume_today'; continue
         h = history_before(bars[c], today) if c in bars else []
+        # A move beyond the band is held only when there is no candle of ours to check it against. With a confirmed
+        # previous-session close the percentage is measured from our own reference, and a big move is the market's answer
+        # rather than a data fault: the old line held anything over 10.5% before it ever looked at the candle, which is how
+        # GIHD's +10.63% on 1.13 million shares went missing (QA 10 Dec 2026). No reference is now the only thing that holds.
+        if abs(chg) > MAX_CHG and not h:
+            held[c] = 'chg_over_%s' % MAX_CHG; continue
         # both-equal test: price AND volume exactly equal to the previous session's bar. A thin name can really repeat a price, so the
         # volume is what makes this a repeat of the whole bar rather than a quiet tape; the row keeps its price and loses its change.
         may_prev = False
