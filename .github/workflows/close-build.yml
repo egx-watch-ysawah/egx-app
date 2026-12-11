@@ -171,6 +171,7 @@ jobs:
           python3 scripts/price_check.py . || fail=1
           python3 scripts/pages_price_check.py . || fail=1
           python3 scripts/page_pct_check.py . || fail=1   # a scenario sentence that prints a price must agree with it; reports, never rewrites
+          python3 scripts/withdrawal_gate.py . || fail=1   # a withdrawn headline must stay withdrawn; fails, never logs
           [ "$fail" = 0 ]
       # The eleven card tests were named in a loop with an empty body, so they have never run in this build:
       # an empty loop is a gate that never gated. They run here and are reported; a FAIL is said out loud and
