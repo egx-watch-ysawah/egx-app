@@ -62,11 +62,13 @@ def history_before(bars, today):
     return [b for b in bars if str(b[0]) < today]
 
 def guard(price, feed_prev, ref):
-    """Same rules as guard() in ui2026/LivePrice.tsx. 'bad' = more than 12% from the reference close (the daily limit is 10%);
+    """Same rules as guard() in ui2026/LivePrice.tsx. 'bad' = more than 20.5% from the reference close, the exchange's own daily
+    band with a small margin rather than the 12% this carried: the app's own history has 1,248 days above 10.5% across 216 codes
+    and only 11 codes that look like a genuine 10% limit (QA 10 Dec 2026), so a 12% guard rejected real sessions.
     'noPrev' = the feed's own previous close differs from ours by more than max(0.5%, 0.0015)."""
     if not ref:
         return 'ok'
-    if abs(price / ref - 1) > 0.12:
+    if abs(price / ref - 1) > 0.205:
         return 'bad'
     if feed_prev and feed_prev > 0 and abs(feed_prev - ref) > max(0.005 * ref, 0.0015):
         return 'noPrev'
