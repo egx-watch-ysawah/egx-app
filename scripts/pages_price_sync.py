@@ -92,7 +92,28 @@ def date_ar(pdate):
     return '%d %s %d' % (day, MONTH_NAMES[mo], y)
 
 
-def rewrite_text(text, price, pdate):
+# Two price claims the "السعر <n>" pattern cannot see, found by sweeping every page on 11 Dec 2026 for a number
+# that equalled an old card price in a sentence with a price word: the last recorded price (AFMC "آخر سعر مسجل
+# 127.00" kept 127.00 while the store was at 127.82) and a multiple printed beside the price it was computed on
+# (ATLC "مكرر ربحية 9.2 مرة على سعر 5.32"). Both are only claimed when the sentence prints no date: a sentence
+# that dates its figure says which session the number belongs to and is honest at any later close (EGREF, TYCN).
+# The multiple is recomputed from the ratio the sentence itself prints, never from an outside EPS, so the two
+# numbers move together and a reader cannot see a multiple that contradicts the price beside it.
+LAST_PRICE = '\u0622\u062e\u0631\\s+\u0633\u0639\u0631\\s+\u0645\u0633\u062c\u0644\\s+'          # آخر سعر مسجل
+MULT_AT_PRICE = ('\u0645\u0643\u0631\u0631\\s+\u0631\u0628\u062d\u064a\u0629\\s+' + NUM +
+                 '\\s*\u0645\u0631\u0629\\s+\u0639\u0644\u0649\\s+\u0633\u0639\u0631\\s+' + NUM)      # مكرر ربحية N مرة على سعر P
+DATED_IN_SENTENCE = re.compile(MONTH_NAMES[1] + '|' + MONTH_NAMES[2] + '|' + MONTH_NAMES[3] + '|' + MONTH_NAMES[4] +
+                               '|' + MONTH_NAMES[5] + '|' + MONTH_NAMES[6] + '|' + MONTH_NAMES[7] + '|' + MONTH_NAMES[8] +
+                               '|' + MONTH_NAMES[9] + '|' + MONTH_NAMES[10] + '|' + MONTH_NAMES[11] + '|' + MONTH_NAMES[12] +
+                               '|\u0627\u0628\u0631\u064a\u0644|\u0627\u063a\u0633\u0637\u0633|\u0627\u0643\u062a\u0648\u0628\u0631')
+# Exempt by name, with the reason, never by pattern: a pattern that exempts is the same trap as a pattern that
+# over-catches. ISMQ prints 5.2 percent of 6.72 and a 0.01 move does not change a printed 5.2 percent.
+EXEMPT_PRICE_CLAIM = {
+    'ISMQ': 'a 0.01 move does not change the printed 5.2 percent beside it',
+}
+
+
+def rewrite_text(text, price, pdate, code=None):
     """Rewrite every price-derived figure in one string. Returns (new_text, changes, unresolved)."""
     changes, unresolved = [], []
     # the close date the page says its figures belong to, wherever it appears.
@@ -111,6 +132,25 @@ def rewrite_text(text, price, pdate):
     out = []
     for sent in re.split(r'(?<=[.!؟])\s+', text):
         new = sent
+        if code not in EXEMPT_PRICE_CLAIM and not DATED_IN_SENTENCE.search(sent):
+            for pm in reversed(list(re.finditer(LAST_PRICE + NUM, new))):
+                lit = pm.group(1)
+                if not same(price, lit):
+                    changes.append(('last_price', lit, fmt(price, lit)))
+                    new = new[:pm.start(1)] + fmt(price, lit) + new[pm.end(1):]
+            for mm in reversed(list(re.finditer(MULT_AT_PRICE, new))):
+                mlit, plit = mm.group(1), mm.group(2)
+                mv, pv = num(mlit), num(plit)
+                if not (mv and pv):
+                    continue
+                want_p = price
+                want_m = mv * want_p / pv      # the sentence's own ratio: mult = price / EPS, so it moves as price does
+                if same(want_p, plit) and same(want_m, mlit):
+                    continue
+                new = new[:mm.start(2)] + fmt(want_p, plit) + new[mm.end(2):]
+                if not same(want_m, mlit):
+                    new = new[:mm.start(1)] + fmt(want_m, mlit) + new[mm.end(1):]
+                changes.append(('mult_at_price', mlit + ' / ' + plit, fmt(want_m, mlit) + ' / ' + fmt(want_p, plit)))
         # The guard after the number rejects a number this pattern only half-matched: another digit, or a
         # decimal point followed by a digit, still to come. It must not reject the sentence's own full stop,
         # which is how AMOC's page kept "لسه أعلى من السعر 11.37." while the card moved to 11.29: a price
@@ -205,6 +245,7 @@ def rewrite_text(text, price, pdate):
 
 def sync_page(page, card):
     """Returns (new_page, changes, unresolved). Does not write."""
+    code = card.get('code')
     price = num(card.get('price'))
     pdate = card_date(card)
     if not price or not pdate:
@@ -234,7 +275,7 @@ def sync_page(page, card):
             for i, v in enumerate(o):
                 walk(v, path + '[%d]' % i)
         elif isinstance(o, str):
-            new, ch, un = rewrite_text(o, price, pdate)
+            new, ch, un = rewrite_text(o, price, pdate, code)
             if ch:
                 changes.extend([(path + '.' + c[0], c[1], c[2]) for c in ch])
             unresolved.extend(un)
@@ -262,7 +303,7 @@ def sync_page(page, card):
             for i, v in enumerate(o):
                 o[i] = walk_apply(v, path + '[%d]' % i)
         elif isinstance(o, str):
-            new, _, _ = rewrite_text(o, price, pdate)
+            new, _, _ = rewrite_text(o, price, pdate, code)
             return new
         return o
 
