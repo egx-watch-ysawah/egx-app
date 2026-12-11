@@ -33,7 +33,9 @@ const L = ({ children }: { children: React.ReactNode }) => <bdi dir="ltr">{child
 type Row = { symbol: string; name_ar: string; name_en: string; sector_name: string; last_price: number; prev_close: number; change_percent: number; volume: number; market_cap: number | null; pe_ratio?: number | null; pb_ratio?: number | null; high: number; low: number; open_price: number; high_52w: number | null; low_52w: number | null; as_of: string; is_stale: boolean };
 type Data = { all: Row[]; mine: Set<string> };
 const status = (r: Row) => r.is_stale ? 'آخر سعر قديم، ' + cairo(r.as_of) : (r as any)._vn ? '' : !(r.volume > 0) ? 'مفيش تداول في آخر لقطة' : '';
-const Label = () => <p className="eg-note ot-lb"><b>بيانات آلية فقط، مش مراجَعة.</b> الأرقام من TradingView بدون مراجعة، من غير فحص قوائم ولا تحليل ولا رأي.</p>;
+// The banner says what the reader is looking at. On a page that also renders a study built from the statements, claiming
+// there is no statement check and no analysis is false about the page the reader is on (AJWA, read on the live build 11 Dec 2026).
+const Label = ({ study }: { study?: boolean }) => <p className="eg-note ot-lb"><b>بيانات آلية فقط، مش مراجَعة.</b> الأرقام من TradingView بدون مراجعة، {study ? 'والدراسة المالية تحت مبنية على القوائم، مش مراجَعة.' : 'من غير فحص قوائم ولا تحليل ولا رأي.'}</p>;
 
 let UNP: Promise<Record<string, string>> | null = null;
 // Arabic names for codes the feed does not carry, from the study files (names only).
@@ -212,7 +214,7 @@ export function OtherLight({ code, row, reason, unNode }: { code: string; row: a
     <h2 className="eg-h">{NMO[code] || row.name_ar || row.name_en} <L>{code}</L></h2>
     <LivePrice k={code} />
     <StatusBanner k={code} />
-    <Label />
+    <Label study={!!study} />
     <div className="ot-px"><b dir="ltr">{fmt(row.last_price)}</b><small>{cur.short}</small>{Number.isFinite(row.change_percent) && row.prev_close > 0 ? <span className={row.change_percent >= 0 ? 'u' : 'd'} dir="ltr">{row.change_percent >= 0 ? '▲' : '▼'} {Math.abs(row.change_percent).toFixed(2)}%</span> : <small>السعر بس</small>}</div>
     <UsdNote k={code} />
     {CARD_ON.has(code) ? <DecisionCard code={code} /> : null}
