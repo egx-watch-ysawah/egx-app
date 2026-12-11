@@ -17,6 +17,12 @@ for(const c of codes){const x=G.displayCard(c,j),m=G.displayCard(c,null);
  if(c!=='UTOP'){const raw={code:c,price:20,headline_ar:'LEAK',lines_ar:['LEAK'],range:{low:1,high:2},multiples:{base:.03}};for(const f of ['fillTemplatePb','repricePb','applyTemplatePb','applyMultiplePb'] as const){const fn:any=(M as any)[f];if(!fn)continue;let out:any;try{out=await fn(c==='x'?raw:raw,{templated:true,fields:{}},{status:'normal',close:20,date:'2026-11-30'},{});}catch(e){out={err:1}}t(c+' '+f+' returns no old text/null',out!==null&&!JSON.stringify(out).includes('LEAK'));}}
 }
 
+// A sentence that lives in two places drifts: the status_projection label is what a reader sees while the pb card loads or if its read fails, and the card's own no_range_reason_ar is what they see once it arrives. Two different sentences for one card is how a page says one thing and then another, so the build fails when they part. Added 11 Dec 2026 with the MAAL change (displayCard reads the card's own sentence when there is no DTO row).
+{const SP=(JSON.parse(fs.readFileSync('status_projection.json','utf8')) as any).status_projection||{};let drift=0,pairs=0;
+ for(const c of Object.keys(SP)){let p:any=null;try{p=JSON.parse(fs.readFileSync('studies_rest/studies_rest/pb/'+c+'.json','utf8'))}catch(e){continue}
+  const own=p&&typeof p.no_range_reason_ar==='string'?p.no_range_reason_ar.trim():'';const lab=typeof SP[c].label_ar==='string'?SP[c].label_ar.trim():'';
+  if(!own||!lab)continue;pairs++;if(own!==lab){drift++;console.log('FAIL '+c+': the status_projection label and the card sentence say different things');}}
+ t('every label that also sits on a card says the same words ('+pairs+' pairs)',drift===0&&pairs>=2);}
 const FL='ARAB CRST DTPP EALR EASB EOSB GRCA GSSC HBCO KWIN MAAL MOIN NARE NIPH OCPH SCFM'.split(' ');
 for(const c of FL){const dd=JSON.parse(fs.readFileSync('studies_rest/studies_rest/pb/'+c+'.json','utf8'));const h=renderToStaticMarkup(React.createElement(ClosedValuation,{code:c,price:dd.price,date:'2026-11-30',flagged:true}));
  const lab=(CN as any).STATUS_LABELS[c];t(c+' flagged: close-specific warning or recorded reason, price marked (قيد التأكيد), no range/bar/peers/old price line',(lab?h.includes(lab.slice(0,40)):h.includes('محتاج تأكيد'))&&h.includes('(قيد التأكيد)')&&!h.includes('dc-rg')&&!h.includes('dc-bar')&&!h.includes('dc-det')&&!LEAK.some(l=>h.includes(l)));
@@ -52,7 +58,7 @@ t('PHGC no-row: sourced date-bound label, label only, no figure',/25 نوفمب�
 t('rejected name patterns never resolve',['EGX70','سابقا','المعاشر باي','المؤشر للبرمجة'].every(p=>!Object.values(G.NAMES_FOR_TEST||{}).some((v:any)=>v.includes(p)))&&G.resolveName('ZZZZ','x (EGX70)')==='ZZZZ'&&G.resolveName('ZZZZ','x سابقا')==='ZZZZ');
 t('ARAB/ZEOT/SDTI checked names',G.resolveName('ARAB')==='المطورون العرب القابضة'&&G.resolveName('ZEOT')==='الزيوت المستخلصة ومنتجاتها'&&G.resolveName('SDTI')==='شارم دريمز للاستثمار السياحى');
 t('PHGC short: dated (25 and 24 Nov), 40k, no 15-day claim; full detail keeps 15-day with its basis',(()=>{const u=G.unShort('PHGC');return !!u&&/25 نوفمبر 2026/.test(u.short)&&/24 نوفمبر 2026/.test(u.short)&&/40 ألف/.test(u.short)&&!/15/.test(u.short)&&/15 يوم من تاريخ انتهاء المهلة الممنوحة/.test(u.full)&&u.full===G.noRowSentence('PHGC')})());
-t('unShort only for PHGC and SCFM',['UTOP','AFMC','ARAB'].every(c=>G.unShort(c)===null)&&!!G.unShort('SCFM'));
+t('short form only where one is recorded: none for UTOP, AFMC and MOIN; one for PHGC, SCFM and the seven labels added 11 Dec',['UTOP','AFMC','MOIN'].every(c=>G.unShort(c)===null)&&!!G.unShort('SCFM')&&['ARAB','GRCA','GSSC','DTPP','HBCO','INEG','MAAL'].every(c=>{const u=G.unShort(c);return !!u&&typeof u.short==='string'&&u.short.length>20&&u.full===G.noRowSentence(c)}));
 t('SCFM v18v: short + full with archive read date, legacy reason never shown',(()=>{const u=G.unShort('SCFM');return !!u&&/30 سبتمبر 2026/.test(u.short)&&/1 ديسمبر 2026/.test(u.full)&&/15 نوفمبر 2026/.test(u.full)&&!/مفيش قوائم 9 شهور/.test(u.short+u.full)&&u.full===G.noRowSentence('SCFM')})());
 
 // ---- v57 replacement coverage (documented in V57_REPLACEMENT_MAP.md) ----
