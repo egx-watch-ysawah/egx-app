@@ -4,6 +4,20 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-11 — One jump recorded twice, and no cause on any of them
+
+`jumps_detail` writes one entry per move over 25 percent, so a print that drops and recovers is two entries, and a reader of the list cannot tell one event from two. The 37 recorded legs across 20 series are 31 events.
+
+Measured on 11 December by grouping each leg with an opposite leg within four sessions: 31 episodes. Four restore the level within 5 percent of where it started (MOIN 2025-04-29, MOIN 2026-01-06, NIPH 2025-08-06, ARAB 2025-03-11). Three are one bar sitting on a different basis from its neighbours, with the correct value not established (CRST 2025-09-22, HBCO 2026-09-21, INEG 2026-11-16). 24 are single legs with no reversal recorded, and each says so rather than naming a cause.
+
+Fixed in the commit that adds `scripts/build_jump_events.py`, which closes this entry. It writes `jump_events` into each series: one record per episode, both legs inside it, and a cause or an explicit unknown. `test_jump_events.py` fails on the tree before the script runs (20 series, 37 legs, no episodes) and passes after (38 legs in 31 episodes). The MOIN record carries the 6 January down leg that the 25 percent threshold missed, because the audit established it; causes taken from a company's disclosure live in `scripts/jump_causes_audited.json` and the script never asserts a cause it cannot see in the bars.
+
+## 2026-12-11 — A missing split-shaped move is evidence the series is already adjusted, not evidence that the adjustment is missing
+
+Read this before any adjustment work. 121 series carry `adjustment: splits` and none shows a split-shaped drop, which was read as "the adjustment was never applied". MOIN shows the opposite. The 0.3-for-1 bonus disclosed for MOIN has its last entitlement day on 11 January 2026 and a reference price from 12 January, and the series moves -2.34 percent across that date instead of the -23 percent an unadjusted series would show, on ordinary volume (77,986 shares). The 6 January bar is the 5 January close divided by exactly 1.3000, the bonus factor, so the factor is in the source's pipeline and one bar took it twice. The raw pull (`tv_stocks/MOIN.json`, as of 30 November 2026) carries the same seven closes as the store, so the fault is TradingView's and not ours.
+
+So do not apply a factor to a series because the jump is missing. The missing jump is the proof the factor is already in, and applying one would count it twice. What is unverified is whether the source's factor matches the company's disclosure, which is what `adjustment_unverified_against_disclosure` says and all it says.
+
 ## 2026-12-11 — A hand-written note counted as a box, so a generated empty sentence overwrote it
 
 `has_box()` in `scripts/news_pull.py` returned true when a page carried `news_as_of_ar` **or** `news_disclosure_ar`. QNBE carries a hand-written coverage note in `news_disclosure_ar` and no box, so the page counted as boxed: the per-code probe ran, found nothing inside the window, and the generated empty sentence replaced the note. OCDI is the same shape, with a hand-written note and a manual review stamp reading «آخر مراجعة للأخبار والإفصاحات: 26 نوفمبر 2026».
