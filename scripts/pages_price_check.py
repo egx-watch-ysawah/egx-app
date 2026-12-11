@@ -19,6 +19,14 @@ import sys
 
 NUM = r'([\d][\d.,]*[\d]|[\d])'
 SAL = '\u0627\u0644\u0633\u0639\u0631'                      # السعر
+# kept identical to pages_price_sync: the sync rewrites these two shapes and this check must be able to see them,
+# or a figure the sync moves would never be verified.
+LAST_PRICE = '\u0622\u062e\u0631\\s+\u0633\u0639\u0631\\s+\u0645\u0633\u062c\u0644\\s+'
+MULT_AT_PRICE = ('\u0645\u0643\u0631\u0631\\s+\u0631\u0628\u062d\u064a\u0629\\s+' + NUM +
+                 '\\s*\u0645\u0631\u0629\\s+\u0639\u0644\u0649\\s+\u0633\u0639\u0631\\s+' + NUM)
+_MONTHS_AR = ['\u064a\u0646\u0627\u064a\u0631', '\u0641\u0628\u0631\u0627\u064a\u0631', '\u0645\u0627\u0631\u0633', '\u0623\u0628\u0631\u064a\u0644', '\u0627\u0628\u0631\u064a\u0644', '\u0645\u0627\u064a\u0648', '\u064a\u0648\u0646\u064a\u0648', '\u064a\u0648\u0644\u064a\u0648', '\u0623\u063a\u0633\u0637\u0633', '\u0627\u063a\u0633\u0637\u0633', '\u0633\u0628\u062a\u0645\u0628\u0631', '\u0623\u0643\u062a\u0648\u0628\u0631', '\u0627\u0643\u062a\u0648\u0628\u0631', '\u0646\u0648\u0641\u0645\u0628\u0631', '\u062f\u064a\u0633\u0645\u0628\u0631']
+DATED_IN_SENTENCE = re.compile('|'.join(_MONTHS_AR))
+EXEMPT_PRICE_CLAIM = {'ISMQ': 'a 0.01 move does not change the printed 5.2 percent beside it'}
 BOOK = '\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u062f\u0641\u062a\u0631\u064a'   # القيمة الدفترية
 MONTHS = {
     '\u064a\u0646\u0627\u064a\u0631': 1, '\u0641\u0628\u0631\u0627\u064a\u0631': 2,
@@ -70,7 +78,7 @@ def sentences(text):
     return [s for s in re.split(r'(?<=[.!؟])\s+|\n', text) if s.strip()]
 
 
-def check_text(text, price, pdate):
+def check_text(text, price, pdate, code=None):
     """Every price-derived claim in one string. Returns [(what, printed, expected_or_None, kind)]."""
     out = []
     for dm in re.finditer(r'(?:\u0625\u063a\u0644\u0627\u0642|\u0625\u0642\u0641\u0627\u0644)\s+(\d{1,2})\s+(\S+)\s+(\d{4})', text):
@@ -98,6 +106,16 @@ def check_text(text, price, pdate):
             base = num(sm.group(1))
             if base:
                 out.append(('scenario_pct', sm.group(2), fmt((price - base) / base * 100, sm.group(2)), 'value'))
+        # The two claims the "السعر <n>" pattern cannot see, checked here with the same shape and the same
+        # exemptions the sync uses (AFMC's last recorded price, ATLC's multiple beside its own price).
+        if code not in EXEMPT_PRICE_CLAIM and not DATED_IN_SENTENCE.search(s):
+            for pm in re.finditer(LAST_PRICE + NUM, s):
+                out.append(('last_price', pm.group(1), fmt(price, pm.group(1)), 'value'))
+            for mm in re.finditer(MULT_AT_PRICE, s):
+                mv, pv = num(mm.group(1)), num(mm.group(2))
+                if mv and pv:
+                    out.append(('mult_at_price', mm.group(1), fmt(mv * price / pv, mm.group(1)), 'value'))
+                    out.append(('price_at_mult', mm.group(2), fmt(price, mm.group(2)), 'value'))
         # distance above the top of a fair-value range the sentence prints
         for rm in re.finditer(r'\(' + NUM + r'\s*\u0625\u0644\u0649\s+' + NUM + r'\)\s*\u0628\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%', s):
             high = num(rm.group(2))
@@ -161,8 +179,8 @@ def main(root, quiet=False):
             elif isinstance(o, list):
                 for i, v in enumerate(o):
                     walk(v, path + '[%d]' % i)
-            elif isinstance(o, str) and SAL in o:
-                for what, printed, expected, kind in check_text(o, price, pdate):
+            elif isinstance(o, str) and (SAL in o or '\u0633\u0639\u0631 \u0645\u0633\u062c\u0644' in o or '\u0639\u0644\u0649 \u0633\u0639\u0631' in o):   # the two shapes below do not say السعر
+                for what, printed, expected, kind in check_text(o, price, pdate, code):
                     seen += 1
                     if kind == 'date':
                         problems.append((path, what, printed, expected))
