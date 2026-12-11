@@ -13,8 +13,8 @@ fs.writeFileSync('data.ts', 'export const DATA: any = ' + fs.readFileSync('data.
 // Chunks are content-hashed, so a previous build's chunk files must not survive: dist/c is rebuilt every time.
 fs.rmSync('dist/c', { recursive: true, force: true });
 // One entry, code split: the first load carries the shell and the screens, the heavy parts (the stock page's guide body) load as their own chunk.
+const stamp = Date.now().toString(36);   // declared before the build: the bundle carries it (__BUILD_STAMP__)
 await build({ entryPoints: ['main.tsx'], bundle: true, splitting: true, format: 'esm', outdir: 'dist', entryNames: 'app', chunkNames: 'c/[hash]', minify: true, charset: 'utf8', loader: { '.css': 'css' }, define: { 'process.env.NODE_ENV': '"production"', __BUILD_STAMP__: JSON.stringify(stamp) }, target: 'es2019', logLevel: 'warning' });
-const stamp = Date.now().toString(36);
 for (const f of ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']) fs.copyFileSync(f, 'dist/' + f);
 // store index guard: close-build rebuilds store/index.json from the store files in the same job, so a row only falls
 // behind when something else touched a store file. The store file is the newer truth: repair from it and carry on,
