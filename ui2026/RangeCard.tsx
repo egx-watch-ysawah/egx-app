@@ -176,10 +176,15 @@ function LegacyRangeLine({ code }: { code: string; now?: number; nowDate?: strin
     <p style={{ margin: '2px 0 0', fontSize: 12, color: '#a5aab2' }}>سعر النطاق من <a href={'https://www.tradingview.com/symbols/EGX-' + code + '/'} target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(e.price_date)}.</p></div>;
 }
 
-// One page, held on purpose: SEIG prints a range whose own block disowns it (the book has no date, the share
+// One page, held on purpose: SEIG prints a range whose own block disowns it
+// AJWA is here for the same reason by the same route: fairvalue/inputs.json still carries a stored range
+// (98.02 to 225.51, 26 November 2026) while pb/AJWA.json says no_range on a 2025 loss of 89.63 million, parent
+// equity that is mostly a currency translation difference, and a going-concern qualification. Two records disagree,
+// and the page printed the older one beside the newer one's no-range line. inputs.json is rewritten by the
+// pipeline, so the durable place for this decision is here, not there. (the book has no date, the share
 // count is 2.5m against 5m, and the same block says the comparison is not there), so the printed line comes off
 // that page only. The ledger entry keeps its date, its status and its 20-session scoring: deleting it would
 // erase what was published and leave an unscored obligation. This is not a class rule: the gate for peer sets
 // under five is still an open question.
-const HELD_LINE = ['SEIG', 'SWDY', 'FWRY', 'EFIH', 'ORWE', 'GBCO', 'ENGC', 'ASCM', 'PRDC', 'MCQE', 'JUFO', 'TANM', 'ETEL', 'ELEC'];
+const HELD_LINE = ['SEIG', 'AJWA', 'SWDY', 'FWRY', 'EFIH', 'ORWE', 'GBCO', 'ENGC', 'ASCM', 'PRDC', 'MCQE', 'JUFO', 'TANM', 'ETEL', 'ELEC'];
 export function RangeLine(props:any){return HELD_LINE.indexOf(String((props&&props.code)||'').toUpperCase())>=0||guarded(props.code)||isRemoved(props.code)?null:<LegacyRangeLine {...props}/>;}
