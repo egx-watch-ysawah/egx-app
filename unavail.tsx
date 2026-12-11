@@ -10,7 +10,7 @@ import { CARD_ON } from './ui2026/DecisionCard';
 // No numbers, no valuation, no opinion. Data: studies_rest/studies_rest/unavailable.json ([{code,name_ar,reason_ar,extra?}]).
 // ready_names.json maps the published study codes to names; pages/index.json says which studies are live.
 export type UnRow = { code: string; name_ar: string; reason_ar: string; extra?: boolean; kind?: string };
-type St = { map: Record<string, UnRow>; rows: UnRow[]; ready: string[]; names: Record<string, string>; cards: string[]; slim: Record<string, any>; held: Set<string>; heldAsOf: string; stored: Set<string> } | null;
+type St = { map: Record<string, UnRow>; rows: UnRow[]; ready: string[]; names: Record<string, string>; cards: string[]; slim: Record<string, any>; held: Set<string>; heldAsOf: string } | null;
 const bust = () => Math.floor(Date.now() / 300000);
 const getJ = (u: string): Promise<any> => fetch('studies_rest/studies_rest/' + u + '?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 const getF = (u: string): Promise<any> => fetch('fairvalue/' + u + '?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
@@ -19,7 +19,7 @@ const getF = (u: string): Promise<any> => fetch('fairvalue/' + u + '?t=' + bust(
 // place to overturn it. Do not widen this to company_names.json - that would name the withheld rows.
 const pipelineName = (c: string) => (!NAME_UNRESOLVED.has(c) && NAMES[c]) || '';
 let cache: Promise<St> | null = null;
-const load = (): Promise<St> => cache || (cache = Promise.all([getJ('unavailable.json'), getJ('pages/index.json'), getJ('ready_names.json'), getJ('card_codes.json'), getF('ranges_slim.json'), getF('card_status.json'), fetch('files_index.json?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null)]).then(([u, ix, nm, cc, sl, cst, fi]) => {
+const load = (): Promise<St> => cache || (cache = Promise.all([getJ('unavailable.json'), getJ('pages/index.json'), getJ('ready_names.json'), getJ('card_codes.json'), getF('ranges_slim.json'), getF('card_status.json')]).then(([u, ix, nm, cc, sl, cst]) => {
   const rows: UnRow[] = Array.isArray(u) ? u.filter((r: any) => r && r.code && r.reason_ar) : [];
   const map: Record<string, UnRow> = {}; rows.forEach(r => { map[String(r.code).toUpperCase()] = r; });
   const ready: string[] = ix && Array.isArray(ix.ready) ? ix.ready.map((c: any) => String(c).toUpperCase()) : [];
@@ -29,9 +29,9 @@ const load = (): Promise<St> => cache || (cache = Promise.all([getJ('unavailable
   const held = new Set<string>(Object.keys((cst && cst.rows) || {}).filter(k => cst.rows[k] && cst.rows[k].status === 'withhold').map(k => k.toUpperCase()));
   // The date the held states were decided on. A badge with no date reads as today's judgement even when it is ten days old.
   const heldAsOf = String((cst && cst.as_of) || '');
-  // files_index.json lists the codes that have a store file, so the list can tell a published study page from a card whose stock page is price-only.
-  const stored = new Set<string>(fi && Array.isArray(fi.store) ? fi.store.map((c: any) => String(c).toUpperCase()) : []);
-  return { map, rows, ready, names: nm && typeof nm === 'object' ? nm : {}, cards, slim, held, heldAsOf, stored };
+  // files_index.json used to decide this and it was the wrong file: it lists store rows, not published cards. A card
+  // that exists is on its page whether or not a store row gives it a fresh price, so the list no longer asks it.
+  return { map, rows, ready, names: nm && typeof nm === 'object' ? nm : {}, cards, slim, held, heldAsOf };
 }));
 export function useUN(): St {
   const [s, setS] = useState<St>(null);
@@ -76,14 +76,12 @@ export function AllStocks() {
   const nq = normQ(q);
   const rows = useMemo(() => (nq ? all.filter(x => (normQ(x.code) + ' ' + normQ(x.name)).includes(nq)) : all), [all, nq]);
   // A stock we have studied never says we have not studied it: the badge is the card's own state.
-  const cardBadge = (code: string, published = false) => {
+  // A card that exists is on its page: every code with a pb card renders it, with its own price and date, even when no
+  // store row means that price is old. Measured on the live site 10 Dec 2026 for AFDI, BQDC, EGBE, FAITA, HALN, NAHO,
+  // AREH and AJWA. files_index.json lists store rows, not published cards, and was the wrong file for this question.
+  const cardBadge = (code: string) => {
     const sl0 = st.slim[code];
     if (st.held.has(code)) return <span className="un-badge un-wip">{heldText(heldCause(code), st.heldAsOf)}</span>; // same sentence as the page banner
-    // A card with no store row renders on a price-only page, so its study is not published there yet. Say that, dated, instead of claiming a study the link does not show. True whether or not the card carries a band, and true whether or not the page-file list calls it ready.
-    if (sl0 && !st.stored.has(code)) { const a = String(sl0.as_of || ''); const d = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(a) ? a.slice(8, 10) + '/' + a.slice(5, 7) : '';
-      // A page that is published and open is not 'not published': what is missing there is the price series, and the old wording sent
-      // the reader looking for a page that already exists (8 of 11 on /#/all, QA 10 Dec 2026).
-      return <span className="un-badge">الدراسة جاهزة{d ? ' ' + d : ''}، {published ? 'وبيانات السعر لسه مش عندنا' : 'والصفحة لسه مش منشورة'}</span>; }
     if (sl0 && sl0.status === 'range') return <span className="un-badge un-ok">دراسة متوافرة</span>;
     return sl0 ? <span className="un-badge">تقييم من غير نطاق</span> : <span className="un-badge">{unCat(null)}</span>;
   };
@@ -94,6 +92,6 @@ export function AllStocks() {
     <p className="eg-note">كل سهم بيفتح على صفحته. اللي مالوش دراسة متوافرة دلوقتي مكتوب جنبه حالته والسبب.</p>
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث في كل الأسهم" /></label>
     {rows.length === 0 && <p className="eg-note">مفيش سهم بالاسم ده.</p>}
-    {rows.map(x => <Link key={x.code} to={'/s/' + x.code} className="ix-r"><div className="un-top">{x.name && x.name !== x.code ? <b>{x.name}</b> : null}<small dir="ltr">{/^EGS/i.test(x.code) ? '' : x.code}</small></div>{x.un ? <UnNote r={x.un} heldSentence={st.held.has(x.code) ? heldText(heldCause(x.code) || unWhy(x.un), st.heldAsOf) : ''} /> : !st.held.has(x.code) && x.ok && st.stored.has(x.code) ? <span className="un-badge un-ok">دراسة متوافرة</span> : cardBadge(x.code, x.ok)}</Link>)}
+    {rows.map(x => <Link key={x.code} to={'/s/' + x.code} className="ix-r"><div className="un-top">{x.name && x.name !== x.code ? <b>{x.name}</b> : null}<small dir="ltr">{/^EGS/i.test(x.code) ? '' : x.code}</small></div>{x.un ? <UnNote r={x.un} heldSentence={st.held.has(x.code) ? heldText(heldCause(x.code) || unWhy(x.un), st.heldAsOf) : ''} /> : x.ok ? <span className="un-badge un-ok">دراسة متوافرة</span> : cardBadge(x.code)}</Link>)}
   </div>;
 }
