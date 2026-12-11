@@ -4,6 +4,17 @@ root = os.path.abspath(sys.argv[1]); sys.path.insert(0, f'{root}/scripts')
 import card_templates as ct
 import price_sync as ps   # the price-derived pass: same pass as the price move, one rule for every card
 from price_only_sync import dump_like as _dump_like   # keep a band-only card in the JSON style it already has
+
+# A withdrawn headline is a decision, not a card state. fairvalue/headline_withdrawn.json is the record, and the render
+# must not put a sentence back on a code whose sentence was withdrawn: that is exactly how the 10 December upload restored
+# eight of the ten withdrawals from 9 December. A code in this set keeps whatever its card holds - which is nothing.
+def _withdrawn_headlines(r):
+    try:
+        j = json.load(open(os.path.join(r, 'fairvalue/headline_withdrawn.json'), encoding='utf-8'))
+        return {str(x.get('code') or '').upper() for x in (j.get('withdrawn') or [])}
+    except Exception:
+        return set()
+_WD_HEADS = _withdrawn_headlines(root)
 # BRIDGE, deleted in pass 2: three card sentences printed a typed multiple beside a live price slot (MEPA's
 # price-to-book, DTPP's earnings and book multiples, AIDC's sensitivity band). They are rewritten to slots here,
 # before the templates are read, so every one of those numbers is computed at draw time from the card's own
@@ -149,6 +160,11 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
                     out.append(n if n else orig)
                 if out != d[k]: log['text_changed'].append([code, k]); d[k] = out
             elif isinstance(tv, str):
+                if k == 'headline_ar' and code in _WD_HEADS:
+                    if d.get(k):
+                        log.setdefault('withdrawn_headline_kept_out', []).append([code, str(d[k])[:70]])
+                        d[k] = ''
+                    continue
                 rt = _render(tv, c_old, k, log, code)
                 err_old = _render_err
                 n = _render(tv, c, k, log, code)
