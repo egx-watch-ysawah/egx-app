@@ -512,6 +512,17 @@ def aligned_range(root, inp, code, d):
 
 def build(root=ROOT):
     UNRES.clear(); inp = json.load(open(f'{root}/fairvalue/inputs.json'))['rows']
+    # THE FILE IS THE AUTHORITY WHERE IT KNOWS MORE. A committed row's headline carries one conditional branch per marker -
+    # inside, below, above - so the card keeps a correct sentence whichever side of the range the price lands on, and it
+    # carries the date as a slot. Reconstructing that sentence from the card as it stands today yields the single branch
+    # that matches today and a literal date, which freezes the sentence at today's position: when the price crosses an edge
+    # the card goes on saying what it said before. So a committed template that reproduces the card's own text at the
+    # card's own values is kept as it is, and only a template that does not reproduce that text is rebuilt.
+    try:
+        _prev_rows = (json.load(open(f'{root}/fairvalue/card_templates.json', encoding='utf8')) or {}).get('rows') or {}
+    except Exception:
+        _prev_rows = {}
+    kept_from_file = []
     ROUNDED.clear(); rounded_ex = []; rows = {}; fail = []; drops_all = []; uncovered = 0; uncovered_codes = set()
     for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
         d = json.load(open(f)); code = d['code']
@@ -554,6 +565,28 @@ def build(root=ROOT):
                     if re.search(r'(السعر|سعر|السهم عند)\s*(المعروض|الحالي|السوقي)?\s*\d', plain) and not SLOT.search(plain):
                         if not allowed_price_sentence(code, sent):
                             uncovered += 1; uncovered_codes.add(code)
+        _pr = _prev_rows.get(code) or {}
+        for _k in ('headline_ar', 'method_ar', 'confidence_ar', 'no_range_reason_ar'):
+            _old_t = (_pr.get('fields') or {}).get(_k)
+            _new_t = card.get(_k)
+            if not isinstance(_old_t, str) or not isinstance(_new_t, str) or _old_t == _new_t:
+                continue
+            if not SLOT.search(_old_t):
+                continue
+            try:
+                _ok = render(_old_t, c).strip() == str(d.get(_k) or '').strip()
+            except Exception:
+                _ok = False
+            if not _ok:
+                continue
+            for _m in SLOT.finditer(_new_t):
+                used[_m.group(1)] = used.get(_m.group(1), 0) - 1
+                if used[_m.group(1)] <= 0:
+                    used.pop(_m.group(1), None)
+            card[_k] = _old_t
+            for _m in SLOT.finditer(_old_t):
+                used[_m.group(1)] = used.get(_m.group(1), 0) + 1
+            kept_from_file.append({'code': code, 'field': _k})
         if code in HEADLINE_NINE and card.get('headline_ar'):
             card['headline_ar'], _ok9 = complete_headline(code, card['headline_ar'])
             if not _ok9: fail.append((code, 'headline_ar complete'))
