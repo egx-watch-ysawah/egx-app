@@ -523,6 +523,8 @@ def build(root=ROOT):
     except Exception:
         _prev_rows = {}
     kept_from_file = []
+    global KEEP_OUTCOMES
+    KEEP_OUTCOMES = []
     ROUNDED.clear(); rounded_ex = []; rows = {}; fail = []; drops_all = []; uncovered = 0; uncovered_codes = set()
     for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
         d = json.load(open(f)); code = d['code']
@@ -566,6 +568,40 @@ def build(root=ROOT):
                         if not allowed_price_sentence(code, sent):
                             uncovered += 1; uncovered_codes.add(code)
         _pr = _prev_rows.get(code) or {}
+        def _same_claim(_t, _k):
+            """Three outcomes and no fourth. Same claim and same numbers: keep. Same claim, numbers that differ only in
+            how they print: keep - compared as parsed numbers, exactly, and a side that does not parse falls back to the
+            strict string test rather than to a looser one. Anything else: do not keep. A template whose range state does
+            not match the card's is never kept, whatever the text says: that is a sentence describing a card that no
+            longer exists."""
+            _card = str(d.get(_k) or '').strip()
+            _has_range = bool(d.get('range') and d['range'].get('low') and d['range'].get('high'))
+            _t_range = ('{low:' in _t) or ('{high:' in _t) or ('marker=' in _t)
+            _t_norange = ('\u0645\u0641\u064a\u0634 \u0646\u0637\u0627\u0642' in _t) or ('\u0627\u0644\u0646\u0637\u0627\u0642 \u0627\u062a\u0634\u0627\u0644' in _t)
+            if (_t_range and not _has_range) or (_t_norange and _has_range):
+                return False, 'state'
+            try:
+                _r = render(_t, c).strip()
+            except Exception:
+                return False, 'render'
+            if _r == _card:
+                return True, 'exact'
+            _tn = re.findall(r'-?[\d][\d,]*\.?\d*', _r)
+            _cn = re.findall(r'-?[\d][\d,]*\.?\d*', _card)
+            if len(_tn) != len(_cn) or not _tn:
+                return False, 'text'
+            _tw = re.sub(r'-?[\d][\d,]*\.?\d*', '#', _r)
+            _cw = re.sub(r'-?[\d][\d,]*\.?\d*', '#', _card)
+            if _tw != _cw:
+                return False, 'text'
+            for _a, _b in zip(_tn, _cn):
+                try:
+                    if float(_a.replace(',', '')) != float(_b.replace(',', '')):
+                        return False, 'number'
+                except Exception:
+                    if _a != _b:
+                        return False, 'number'
+            return True, 'numbers'
         for _k in ('headline_ar', 'method_ar', 'confidence_ar', 'no_range_reason_ar'):
             _old_t = (_pr.get('fields') or {}).get(_k)
             _new_t = card.get(_k)
@@ -573,10 +609,8 @@ def build(root=ROOT):
                 continue
             if not SLOT.search(_old_t):
                 continue
-            try:
-                _ok = render(_old_t, c).strip() == str(d.get(_k) or '').strip()
-            except Exception:
-                _ok = False
+            _ok, _why = _same_claim(_old_t, _k)
+            KEEP_OUTCOMES.append({'code': code, 'field': _k, 'outcome': 'kept-' + _why if _ok else 'refused-' + _why})
             if not _ok:
                 continue
             for _m in SLOT.finditer(_new_t):
@@ -663,7 +697,7 @@ def build(root=ROOT):
             'refs': 'low|base|high = card range, eps|bvps = bases, or a number written in the sentence',
             'grammar': r'slot regex \{(\w+):(\d)(c?)(?::([\w.]+))?\}; D = decimals, c = thousands comma',
             'edge_pct': EDGE_PCT, 'conditions': 'sentence wrapped {{if:C1,C2}}...{{/if}}, shown only when all hold: marker=above|below|inside; gt:REF; lt:REF; edge=high|low (abs(close/limit - 1) x 100 <= edge_pct = 5); mid=high|low (outside that limit, gap > edge_pct and < width_pct of the card); far=high|low (outside that limit, gap >= width_pct); gap = abs(close/limit - 1) x 100; near=high|low|base (abs(close/ref - 1) x 100 <= near_pct)',
-            'forced_price_slots': forced,
+            'forced_price_slots': forced, 'keep_outcomes': KEEP_OUTCOMES,
             'rows': rows, 'dropped_clauses': drops_all, 'unresolved_sentences': UNRES_OUT, 'selfcheck_fail': fail, 'rounded_at_study_price': rounded_ex, 'uncovered_price_sentences': uncovered, 'uncovered_codes': sorted(uncovered_codes)}
 def assemble(root):
     """The card templates as text: the split directory wins when it exists, else the monolith.
@@ -745,6 +779,9 @@ if __name__ == '__main__':
     # not logged, unless every fall has a named cause the script can point at in the card itself. The one cause known today
     # is a card whose headline_ar is empty: a withdrawn sentence has no slots because there is no sentence.
     tgt = a.out or f'{root}/fairvalue/card_templates.json'
+    # The guard always measures against the committed file, never against whatever --out names: a dry run that writes
+    # elsewhere must still be told what it would have cost.
+    ref = f'{root}/fairvalue/card_templates.json'
     # THE MEASURE IS THE TEMPLATE, NOT THE BRANCH THAT PRINTS TODAY. slots_used counts the slots in the sentence a reader
     # sees now; a template carries one branch per marker, so a row can lose two thirds of what it knows while its printed
     # count barely moves. Every count below is taken from the templates themselves.
@@ -762,9 +799,9 @@ if __name__ == '__main__':
         return h.count('{{if:')
 
     falls, explained, unresolved, unexplained = [], [], [], []
-    if os.path.exists(tgt):
+    if os.path.exists(ref):
         try:
-            prev = (json.load(open(tgt, encoding='utf8')) or {}).get('rows') or {}
+            prev = (json.load(open(ref, encoding='utf8')) or {}).get('rows') or {}
         except Exception:
             prev = {}
         for code, row in sorted(out['rows'].items()):
