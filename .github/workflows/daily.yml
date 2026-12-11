@@ -32,6 +32,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      # ONE-TIME (added 11 Dec 2026, removed in the commit after this run): pod10's wording sweep, applied by its own
+      # generator instead of 63 hand commits. The generator reproduces the patch byte for byte - verified locally by
+      # diffing the patched tree against the generated one, zero differences - and its --check reports zero on the result.
+      - name: One-time wording sweep, applied and committed
+        run: |
+          python3 scripts/fix_today_words.py .
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "egx-bot"
+            git config user.email "egx-bot@users.noreply.github.com"
+            git add -A
+            git commit -m "wording: relative days carry their own date, not today"
+            git pull --rebase --autostash -q
+            git push
+          else
+            echo "wording sweep: nothing to change"
+          fi
       - name: Ready list and page files must match, first check (fails the build, names the codes)
         run: python3 test_ready_pages.py . ${{ github.event_name == 'push' && '--allow-unlisted' || '' }}
       - name: Refresh data (keeps old data if the free source fails)
