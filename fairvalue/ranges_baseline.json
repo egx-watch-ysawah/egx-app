@@ -1,55 +1,6 @@
 {
- "count": 3,
- "entries": {
-  "FIRE": {
-   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
-   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
-   "class": "status_mismatch",
-   "divergence": {
-    "dp": 2,
-    "ranges_band": null,
-    "ranges_status": "no_range",
-    "slim_band": [
-     null,
-     null,
-     null
-    ],
-    "slim_status": "recorded_point"
-   }
-  },
-  "PRCL": {
-   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
-   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
-   "class": "status_mismatch",
-   "divergence": {
-    "dp": 2,
-    "ranges_band": null,
-    "ranges_status": "no_range",
-    "slim_band": [
-     null,
-     null,
-     null
-    ],
-    "slim_status": "recorded_point"
-   }
-  },
-  "RAKT": {
-   "approved_by": "owner, via Main, 2026-12-10 (the day the check went in)",
-   "approved_note": "one file was written without the other at some earlier point; each is closed by the batch that brings both sides to the same status",
-   "class": "status_mismatch",
-   "divergence": {
-    "dp": 2,
-    "ranges_band": null,
-    "ranges_status": "no_range",
-    "slim_band": [
-     null,
-     null,
-     null
-    ],
-    "slim_status": "recorded_point"
-   }
-  }
- },
+ "count": 0,
+ "entries": {},
  "purpose": "Every disagreement between fairvalue/ranges.json and fairvalue/ranges_slim.json that existed when the check went in. This list may shrink and may not grow: adding an entry, or moving one, needs a person's approval written in that entry.",
  "schema": 1
 }
