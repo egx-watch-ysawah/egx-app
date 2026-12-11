@@ -505,7 +505,10 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const pbLast: any = (pbCard && typeof pbCard.price === 'number' && pbCard.price > 0 && typeof pbCard.price_date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(pbCard.price_date)) ? pbCard : null;
   const pbDay = pbLast ? (pbLast.price_date.slice(8, 10) + '/' + pbLast.price_date.slice(5, 7)) : '';
   const clRow: any = cl.row || (pbLast ? { symbol: code, name_ar: pbLast.name_ar || '', name_en: code, sector_name: '', last_price: pbLast.price, prev_close: 0, change_percent: null, volume: 0, market_cap: null, pe_ratio: null, pb_ratio: null, high: 0, low: 0, open_price: 0, high_52w: null, low_52w: null, as_of: pbLast.price_date, is_stale: true } : null);
-  const clReason = cl.row ? (cl.fail || '') : (pbLast ? ('آخر سعر ' + pbLast.price + ' بتاريخ ' + pbDay + ' — مفيش عندنا صفوف تداول أحدث من كده.') : (cl.fail || ''));
+  // The reason under the price is the card's own feed line, not a sentence composed here: the card knows what the source did and says
+  // so in feed_status_ar, and a composed line claimed a stock had not traded while the card said we did not know (7 pages, QA 10 Dec 2026).
+  // The fallback states the close and its date and claims nothing about the session.
+  const clReason = cl.row ? (cl.fail || '') : (pbLast ? (String(pbLast.feed_status_ar || '').trim() || ('آخر سعر ' + pbLast.price + ' بتاريخ ' + pbDay + '.')) : (cl.fail || ''));
   if (code === 'VLMR') return <OtherLight code={code} row={null} reason="" />;
   if (stx && (stx.status === 'not_trading_yet' || stx.status === 'new_listing' || stx.status === 'temporary_listing_sme')) return <OtherLight code={code} row={cl.row || null} reason="" />;
   const hardFail = !!(net1 || stS.fail); // a timeout or a network error: say so, do not present the stock as unlisted
