@@ -153,7 +153,22 @@ def pdf_links(it):
     return out
 
 
-def build(code, items, now, max_items, window_days=30):
+def held_newest(root, code):
+    """The newest disclosure date the page already carries, or '' when it carries none. Read off the page
+    so an empty window can still name the last disclosure we hold instead of saying nothing at all."""
+    try:
+        with open('%s/studies_rest/studies_rest/pages/%s.json' % (root, code), encoding='utf-8') as f:
+            page = json.load(f)
+        for it in page.get('stocks', {}).get(code, {}).get('news_checks_ar') or []:
+            d = it.get('date_ar')
+            if d:
+                return d
+    except Exception:
+        pass
+    return ''
+
+
+def build(code, items, now, max_items, window_days=30, held=''):
     rows = []
     for it in items:
         if not own(code, it):
@@ -175,7 +190,22 @@ def build(code, items, now, max_items, window_days=30):
         rows.append({'dt': dt, 'subject': subj, 'url': url, 'doc': doc, 'id': it['code']})
     rows.sort(key=lambda r: r['dt'], reverse=True)
     if not rows:
-        return None
+        # Checked and empty is a fact, and a better fact than an old date. The box states the day it was
+        # checked and says in words that nothing falls inside the window, so a page a run skips can no
+        # longer sit for weeks carrying a stamp from the last time it had something. The list the page
+        # already holds is deliberately not returned here: the writer updates only the keys it is given,
+        # so a disclosure that has dropped out of the window stays on the page, under a sentence that says
+        # it is older than the window.
+        head = 'قرأنا الإفصاحات الرسمية من البورصة في آخر %d يوم: مفيش ولا إفصاح.' % window_days
+        if held:
+            head += ' آخر إفصاح عند الشركة قبل كده يوم %s.' % held
+        else:
+            head += ' ومفيش عندنا إفصاح محفوظ بتاريخ.'
+        return {
+            'news_as_of_ar': 'آخر تحديث للصندوق: %s، %s' % (ar_date(now), ar_time(now)),
+            'news_disclosure_ar': head,
+            'news_total': 0,
+        }, 0
     shown = rows[:max_items]
     # Each item carries its own date, so a page can name the newest disclosure's date without parsing
     # the sentence, and without falling back to news_as_of_ar, which is the pull's own stamp and not the
@@ -279,9 +309,7 @@ def main():
         feed_newest = newest_stamp(feed)
         print('feed: %d items, %d companies, %d page files' % (len(feed), len(by_code), len(codes)))
         for code in codes:
-            res = build(code, by_code.get(code, []), now, a.max_items, a.days)
-            if res is None:
-                continue
+            res = build(code, by_code.get(code, []), now, a.max_items, a.days, held_newest(a.root, code))
             built[code] = res[0]
             counts[code] = res[1]
         print('built %d pages' % len(built))
@@ -291,18 +319,14 @@ def main():
             cand = newest_stamp(items)
             if cand and (feed_newest is None or cand > feed_newest):
                 feed_newest = cand
-            res = build(code, items, now, a.max_items, a.days)
+            res = build(code, items, now, a.max_items, a.days, held_newest(a.root, code))
         except PullError as e:
             print('FAIL %s: %s' % (code, e), file=sys.stderr)
             failed.append(code)
             continue
-        if res is None:
-            print('note: %s has no official disclosure in %s..%s; its news box is left as it is' % (code, d_from, d_to),
-                  file=sys.stderr)
-            continue
         built[code] = res[0]
         counts[code] = res[1]
-        print('ok %s: %d disclosure(s), %d listed' % (code, res[1], len(res[0]['news_checks_ar'])))
+        print('ok %s: %d disclosure(s), %d listed' % (code, res[1], len(res[0].get('news_checks_ar') or [])))
 
     # The line every run leaves behind, including a run that wrote nothing. A mechanism that passes without
     # doing anything looks exactly like one that works, which is how "no change" hid two real defects in
@@ -349,7 +373,7 @@ def main():
         with open(path, 'w', encoding='utf-8') as f:
             json.dump(page, f, ensure_ascii=False, indent=2)
             f.write('\n')
-        print('wrote %s (%d of 3 fields changed)' % (path, sum(1 for k in fields if before[k] != fields[k])))
+        print('wrote %s (%d of %d fields changed)' % (path, sum(1 for k in fields if before[k] != fields[k]), len(fields)))
     return 0
 
 
