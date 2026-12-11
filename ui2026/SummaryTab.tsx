@@ -72,12 +72,14 @@ export function SummaryTab({ s, k, p, legacy, cov, hidePrice }: { s: any; k: str
   const miss = allMiss.filter(t => !((hasCov || noCardLine) && (/^آراء منشورة/.test(t) || (hasCov && /^ما لقيناش رأي تاني/.test(t)))));
   // The notes box at the bottom carries the confidence line; a reader who never reaches it must still know
   // that every figure above it rests on a reading we have not confirmed. Only the unconfirmed ones surface here.
+  // It is its own labelled row, not an Unavail block: a confidence note is a caveat about the numbers that are
+  // present, and «لسه مش موجود» is a claim that something is missing. ACTF, 11 Dec 2026.
   const noteConf = String((((NOTES as any).notes || {})[k] || {}).confidence_ar || '').trim();
   const unconf = /^غير مؤكد/.test(noteConf) ? noteConf : '';
   const bar = (up: boolean) => up ? 'up' : 'dn';
   return <div className="sm">
     {noHist && <div className="sm-card sm-miss"><Unavail>مفيش تاريخ أسعار كفاية عند المصدر (أقل من 60 جلسة)، فالمؤشرات والتغيرات مش معروضة.</Unavail></div>}
-    {!noHist && unconf && <div className="sm-card sm-miss"><Unavail>درجة التأكد: {unconf}</Unavail></div>}
+    {!noHist && unconf && <div className="sm-card sm-miss"><b style={{ fontSize: 13, color: '#e6e9ee' }}>درجة التأكد</b><p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.8, color: '#9aa2ad' }}>{unconf}</p></div>}
     {!noHist && <div className="sm-card">
       {!hidePrice && <div className="sm-ph"><b>السعر</b><span className="sm-gv"><Num v={c} /> جنيه</span></div>}
       {!hidePrice && <StaleClose date={s && s.date} />}
