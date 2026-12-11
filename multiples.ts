@@ -139,6 +139,14 @@ function holdHeadline(d: any, m: Mult | null, nP: number, mk: string | null, nPc
 // Slots {price:D}, {pe:D}, {pb:D}, {above_pct:D}, {below_pct:D}, {pe_pct:D}, {pb_pct:D}, optional "c" for thousands commas. price is always printed with at least 2 decimals, from the store close.
 // "Edge" is defined once here (EDGE_PCT, review proposal): the live price is within EDGE_PCT percent of the range limit it sits just outside. The engineer's own text for edge was gap < range width; that is NOT used (HRHO would read "at the floor" 27% below it).
 export const EDGE_PCT = 5;
+// Every card this renderer serves from its stored sentence instead of rendering it, with the template key and the token
+// that caused it. A silent fallback is how notnear= survived a day looking like a rendered card: the throw was caught,
+// the stored sentence printed, and nothing said so. Counted, never fatal - a data refresh that brings an unknown token
+// must not cost the build - and printed by test_notnear.mts, which puts the count in the run summary (11 Dec 2026).
+const BAD_TEMPLATES: { code: string; key: string; token: string }[] = [];
+function noteBadTemplate(code: any, key: string, token: string) { BAD_TEMPLATES.push({ code: String(code || '?'), key: String(key || '?'), token: String(token) }); }
+export function badTemplates(): { code: string; key: string; token: string }[] { return BAD_TEMPLATES.slice(); }
+export function clearBadTemplates(): void { BAD_TEMPLATES.length = 0; }
 // The peers' own date on a card. mult_date is the only source (fairvalue/ui_inputs.json, carried through from
 // fairvalue/inputs.json): never the price date, never ranges_slim.as_of, never a default. When the card has no
 // date, the sentence says so in exactly the words the sentence path in scripts/market_multiple_card.py uses.
@@ -249,6 +257,19 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
         const dist = Math.abs(nP - r), others = [rg.low, rg.high, ...(fin(d.range.base) ? [d.range.base] : [])].filter(x => x !== r);
         if (!others.every(o => dist < Math.abs(nP - o))) return false; continue;
       }
+      if ((m = /^notnear=(high|low|base)$/.exec(tok))) {
+        // The exact complement of near=: same ref set, same threshold (near_pct, or the next numeric token as near= takes),
+        // same tie guard, inverted - so the near branch and the notnear branch can never both print and never both stay
+        // silent. The build has written notnear= since e1e7faf (10 Dec 2026) on four cards (ARCC, AREH, FWRY, JUFO) and
+        // this renderer threw on the token, caught its own throw as bad_template and served the stored sentence.
+        if (!rg) return false;
+        const thrN = /^\d+(?:\.\d+)?$/.test(toks[i + 1] || '') ? +toks[++i] : nearPct;
+        const rN = ref(m[1]);
+        const withinN = 100 * Math.abs(nP / rN - 1) <= thrN;
+        const distN = Math.abs(nP - rN), othersN = [rg.low, rg.high, ...(fin(d.range.base) ? [d.range.base] : [])].filter(x => x !== rN);
+        const nearestN = othersN.every(o => distN < Math.abs(nP - o));
+        if (withinN && nearestN) return false; continue;
+      }
       throw new Error('cond ' + tok);
     }
     return true;
@@ -268,16 +289,17 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
     return x;
   };
   const F = trow.fields; const card: any = { ...d, price: nP, price_date: sr.date };
+  let curKey = '';   // the field being rendered when a token threw, so the record names the key, not just the card
   try {
-    for (const k of ['headline_ar', 'method_ar', 'confidence_ar', 'no_range_reason_ar', 'band_edge_ar']) if (typeof F[k] === 'string') card[k] = one(F[k]);
+    for (const k of ['headline_ar', 'method_ar', 'confidence_ar', 'no_range_reason_ar', 'band_edge_ar']) if (typeof F[k] === 'string') { curKey = k; card[k] = one(F[k]); }
     if (Array.isArray(F.lines_ar)) {
       const keepIdx: number[] = []; const out: string[] = [];
-      F.lines_ar.forEach((x: any, i: number) => { if (typeof x !== 'string') { out.push(x); keepIdx.push(i); return; } let y = one(x); if (y && i > 0 && !keepIdx.includes(i - 1) && /^و[\u0621-\u064A]/.test(y)) y = y.slice(1); if (y) { out.push(y); keepIdx.push(i); } });
+      F.lines_ar.forEach((x: any, i: number) => { if (typeof x !== 'string') { out.push(x); keepIdx.push(i); return; } curKey = 'lines_ar[' + i + ']'; let y = one(x); if (y && i > 0 && !keepIdx.includes(i - 1) && /^و[\u0621-\u064A]/.test(y)) y = y.slice(1); if (y) { out.push(y); keepIdx.push(i); } });
       card.lines_ar = out;
       const pd = d.pending_dividend; if (pd && Number.isInteger(pd.line_index_in_lines_ar)) { const im = trow.index_map && Array.isArray(trow.index_map.lines_ar) ? trow.index_map.lines_ar[pd.line_index_in_lines_ar] : pd.line_index_in_lines_ar; const ni = Number.isInteger(im) ? keepIdx.indexOf(im) : -1; card.pending_dividend = { ...pd, line_index_in_lines_ar: ni }; }
     }
-  } catch { return { card: d, status: 'bad_template' }; }
-  if ([card.headline_ar, card.method_ar, card.confidence_ar, card.band_edge_ar, ...(card.lines_ar || [])].some((s: any) => typeof s === 'string' && /\{\{|\{\w+:\d/.test(s))) return { card: d, status: 'bad_template' };
+  } catch (e) { noteBadTemplate(d && d.code, curKey, String((e && (e as any).message) || e)); return { card: d, status: 'bad_template' }; }
+  if ([card.headline_ar, card.method_ar, card.confidence_ar, card.band_edge_ar, ...(card.lines_ar || [])].some((s: any) => typeof s === 'string' && /\{\{|\{\w+:\d/.test(s))) { noteBadTemplate(d && d.code, 'rendered-text', 'unfilled placeholder'); return { card: d, status: 'bad_template' }; }
   // a template that resolves to no headline cannot speak for this card: keep the card's own headline and lines.
   // without this the template's static lines overwrite a held card's own sentences and the headline empties out,
   // which is how ROTO printed "reason not recorded" over a file that carried the reason.
