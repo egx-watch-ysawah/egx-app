@@ -1,6 +1,8 @@
 name: gold-news
 # Refreshes gold/news.json (gold headlines from Google News RSS, Arabic + English) hourly.
 # If the fetch or sanity check fails, the script exits non-zero and the existing file stays untouched (the page says when it last updated).
+# No dispatch step: daily-build runs on this workflow's completion (workflow_run in daily.yml), so a second
+# dispatch from here was a duplicate build for the same event.
 on:
   workflow_dispatch:
   schedule:
@@ -31,8 +33,3 @@ jobs:
             sleep 5
           done
           echo "push failed 3 times"; exit 1
-      - name: Start the site build so the new headlines are live without waiting for the scheduled build
-        if: steps.push.outputs.pushed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run daily.yml --ref main
