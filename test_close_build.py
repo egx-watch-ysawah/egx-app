@@ -180,8 +180,19 @@ A = o1['MASR']['after']; rr = json.load(open(r1 + '/fairvalue/ranges.json'))['ro
 t('PP2 only enabled rows of ranges.json can change', all(rr[k] == r0[k] for k in r0 if k not in _CODES))
 ix = json.load(open('store/index.json'))['rows']; bvf = json.load(open(r1 + '/fairvalue/pilot_peer_bvps.json'))['rows']['MASR']
 def _q(v, p): v = sorted(v); i = p * (len(v) - 1); lo = int(i); return v[lo] + (v[min(lo + 1, len(v) - 1)] - v[lo]) * (i - lo)
-ms = [round(ix[c]['close'] / bvf[c]['bvps'] + 1e-12, 2) if ix[c]['date'] == '2026-12-01' else json.load(open('studies_rest/studies_rest/pb/MASR.json')) and [p['pb'] for p in json.load(open('studies_rest/studies_rest/pb/MASR.json'))['peers'] if p['code'] == c][0] for c in bvf]
-t('PP3 band = interpolated quartiles of close / frozen book value (independent recompute)', abs(_q(ms, .25) - A['mult']['low']) < 1e-4 and abs(_q(ms, .5) - A['mult']['base']) < 1e-4 and abs(_q(ms, .75) - A['mult']['high']) < 1e-4, (ms, A['mult']))
+def _rhu2(x):
+    from decimal import Decimal, ROUND_HALF_UP
+    return float(Decimal(repr(round(x, 8))).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))   # the pilot's own rhu: half-up at the decimals MASR's panel prints (2)
+_pb_masr = json.load(open('studies_rest/studies_rest/pb/MASR.json'))
+_pb_printed = {p['code']: p for p in _pb_masr['peers'] if p.get('applied')}
+def _peer_mult(c):
+    """A peer's multiple from its store close over the frozen book value, recomputed on every session: no pinned date, no reading of the card's own numbers. A peer with no newer close than its printed one keeps its printed multiple, which is the pilot's own rule."""
+    row = ix.get(c) or {}
+    if isinstance(row.get('close'), (int, float)) and (row.get('date') or '') >= (_pb_printed.get(c, {}).get('date') or ''):
+        return _rhu2(row['close'] / bvf[c]['bvps'])
+    return (_pb_printed.get(c) or {}).get('pb')
+ms = [_peer_mult(c) for c in bvf]
+t('PP3 band = interpolated quartiles of close / frozen book value (independent recompute)', None not in ms and all(abs(_rhu2(_q(ms, p_)) - A['mult'][k]) < 1e-9 for p_, k in ((.25, 'low'), (.5, 'base'), (.75, 'high'))), (ms, A['mult']))
 t('PP4 range = base x band multiple, base unchanged (6.29, 26 Nov filing)', rr['MASR']['base'] == 6.29 and rr['MASR']['base_date'] == '2026-11-26' and rr['MASR']['range']['low'] == round(6.29 * A['mult']['low'], 2) and rr['MASR']['range']['high'] == round(6.29 * A['mult']['high'], 2), rr['MASR'])
 tp('PP5 multiple date is the real one: 2026-12-02 on 10 peers, OBRI is on 2026-11-30', rr['MASR']['mult_date'] == '2026-12-02' and rr['MASR']['mult_dates'] == {'2026-11-30': 1, '2026-12-02': 10} and A['peers']['OBRI'][1] == '2026-11-30', rr['MASR'].get('mult_dates'))
 _s1 = _tree_hash(r1); o2 = _pilot(r1)
