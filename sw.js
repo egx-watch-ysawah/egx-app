@@ -7,7 +7,11 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 // can go stale inside one build: cache-first, keyed by path because the app asks for some of them with a per-minute ?t=.
 // Anything that moves inside a session (live_prices, tv_close_rows, prelim_bars, the signal ledgers, opportunities) is not
 // in this list and keeps the network-first path below, so no figure the app calls live is served from here.
-const buildFile=u=>/^\/(store|studies_rest|fairvalue|idx)\//.test(u.pathname)||/^\/(company_names|universe|files_index|fundamentals|fundamentals_rest|stock_currency)\.json$/.test(u.pathname);
+// The site is served under a base path (/egx-app/ on Pages, / at a root deployment), so every path test here runs on the
+// path inside the deployment: the base comes from this worker's own scope and is never written down.
+const basePath=()=>{try{const s=new URL(self.registration.scope).pathname;return s.length>1&&s.endsWith('/')?s.slice(0,-1):(s==='/'?'':s)}catch(e){return ''}};
+const inScope=p=>{const b=basePath();return b&&p.indexOf(b+'/')===0?p.slice(b.length):p};
+const buildFile=u=>{const p=inScope(u.pathname);return /^\/(store|studies_rest|fairvalue|idx)\//.test(p)||/^\/(company_names|universe|files_index|fundamentals|fundamentals_rest|stock_currency)\.json$/.test(p)};
 const isStatic=u=>/\.(js|css|woff2?|png|webmanifest)$/.test(u.pathname)||u.pathname.endsWith('/')||u.pathname.endsWith('index.html')||u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com';
 const isData=u=>/\.json$/.test(u.pathname)||u.hostname!==location.hostname;
 self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET')return;const u=new URL(q.url);
