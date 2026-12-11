@@ -73,6 +73,10 @@ export function AllStocks() {
     const rd = st.ready.filter(c => !unc.has(c)).map(c => ({ code: c, name: st.names[c] || pipelineName(c) || c, un: null as UnRow | null, ok: true }));
     return [...rd, ...un].sort((a, b) => a.name.localeCompare(b.name, 'ar'));
   }, [st, U]);
+  // The card's own sentence about the price feed, carried through the slim. A card with no price series says so on its
+  // own page; the row has to say it too, or «دراسة متوافرة» is a true statement that lost half of itself (BQDC, HALN,
+  // AJWA and the other eight, 11 Dec 2026).
+  const feedWhy = (code: string) => String((st.slim[code] || {}).feed_status_ar || '').trim();
   const nq = normQ(q);
   const rows = useMemo(() => (nq ? all.filter(x => (normQ(x.code) + ' ' + normQ(x.name)).includes(nq)) : all), [all, nq]);
   // A stock we have studied never says we have not studied it: the badge is the card's own state.
@@ -92,6 +96,6 @@ export function AllStocks() {
     <p className="eg-note">كل سهم بيفتح على صفحته. اللي مالوش دراسة متوافرة دلوقتي مكتوب جنبه حالته والسبب.</p>
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث في كل الأسهم" /></label>
     {rows.length === 0 && <p className="eg-note">مفيش سهم بالاسم ده.</p>}
-    {rows.map(x => <Link key={x.code} to={'/s/' + x.code} className="ix-r"><div className="un-top">{x.name && x.name !== x.code ? <b>{x.name}</b> : null}<small dir="ltr">{/^EGS/i.test(x.code) ? '' : x.code}</small></div>{x.un ? <UnNote r={x.un} heldSentence={st.held.has(x.code) ? heldText(heldCause(x.code) || unWhy(x.un), st.heldAsOf) : ''} /> : x.ok ? <span className="un-badge un-ok">دراسة متوافرة</span> : cardBadge(x.code)}</Link>)}
+    {rows.map(x => <Link key={x.code} to={'/s/' + x.code} className="ix-r"><div className="un-top">{x.name && x.name !== x.code ? <b>{x.name}</b> : null}<small dir="ltr">{/^EGS/i.test(x.code) ? '' : x.code}</small></div>{x.un ? <UnNote r={x.un} heldSentence={st.held.has(x.code) ? heldText(heldCause(x.code) || unWhy(x.un), st.heldAsOf) : ''} /> : <>{x.ok ? <span className="un-badge un-ok">دراسة متوافرة</span> : cardBadge(x.code)}{feedWhy(x.code) ? <p className="un-why">{feedWhy(x.code)}</p> : null}</>}</Link>)}
   </div>;
 }
