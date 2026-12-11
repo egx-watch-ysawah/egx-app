@@ -69,8 +69,8 @@ const dmy = (d: string) => d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(
 // Source label under the chart: where the bars come from, by segment. Dates are the file's own. Arabic wording: needs a native review.
 export function StoreNote({ s }: { s: any }): React.ReactElement | null {
   if (!s || !s.storeFile) return null;
-  const tv = !!s.storeTvFrom; const N: string[] = s.storeNotes || []; const known = N.includes('splits_unverified') || N.includes('dividends_not_adjusted');
-  const split = tv && (!known || N.includes('splits_unverified')); const div = tv && (!known || N.includes('dividends_not_adjusted'));
+  const tv = !!s.storeTvFrom; const N: string[] = s.storeNotes || []; const SPLIT = N.includes('adjustment_unverified_against_disclosure') || N.includes('splits_unverified'); const known = SPLIT || N.includes('dividends_not_adjusted');
+  const split = tv && (!known || SPLIT); const div = tv && (!known || N.includes('dividends_not_adjusted'));
   const z = s.storeZero as number; const stSeg = (s.storeSegments || []).filter((g: any) => /^Starta/i.test(String(g.source))).pop(); const stTo = stSeg && ymd(stSeg.to) ? String(stSeg.to) : '';
   const l1 = s.storeTvOnly ? 'المصدر: TradingView، لحد ' + dAr(String(s.storeAsOf)) + '. مفيش مراجعة تانية للأسعار دي.' : tv ? 'الشموع اليومية' + (stTo ? ' لحد ' + dm(stTo) : '') + '، وبعدها من TradingView (من ' + dm(String(s.storeTvFrom)) + ' لحد ' + dm(String(s.storeAsOf)) + '). الجزء ده مالوش مراجعة تانية.' : 'الشموع اليومية لحد ' + dm(String(s.storeAsOf)) + '.';
   const l2 = (split ? 'التجزئة والأسهم المجانية: مش متأكدين إنها معدلة في الأسعار دي. ' : '') + (div ? 'توزيعات الأرباح مش معدلة.' : '') + (tv && s.storeTvVolFinal === false ? ' حجم آخر جلسة مش نهائي.' : '') + (z > 0 ? ' ' + (z === 1 ? 'يوم واحد من غير تداول اتشال من الشارت وماتعوضش بسعر تاني.' : (z === 2 ? 'يومين' : z + ' أيام') + ' من غير تداول اتشالوا من الشارت وماتعوضوش بسعر تاني.') : '');
