@@ -184,6 +184,11 @@ jobs:
       - name: 7a. Card tests, exit code and assertion count per suite, and a suite that asserts nothing fails the build
         if: steps.gate.outputs.run == 'true'
         run: python3 scripts/card_test_gate.py
+      # Its own step, and it gates: the whole defect was a guard with no reader and a gate that cannot fail, so a
+      # narrow check that names codes must not live inside the gate above, which reports a red suite and moves on.
+      - name: 7a2. A missing list cannot state a policy (gating)
+        if: steps.gate.outputs.run == 'true'
+        run: npx tsx test_missing_policy.mts
       - name: 7b. Commit and push the card text (only when the card and page checks passed)
         id: commit_cards
         if: steps.gate.outputs.run == 'true'
