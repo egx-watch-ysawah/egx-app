@@ -108,6 +108,9 @@ DATED_IN_SENTENCE = re.compile(MONTH_NAMES[1] + '|' + MONTH_NAMES[2] + '|' + MON
                                '|\u0627\u0628\u0631\u064a\u0644|\u0627\u063a\u0633\u0637\u0633|\u0627\u0643\u062a\u0648\u0628\u0631')
 # Exempt by name, with the reason, never by pattern: a pattern that exempts is the same trap as a pattern that
 # over-catches. ISMQ prints 5.2 percent of 6.72 and a 0.01 move does not change a printed 5.2 percent.
+# A multiple printed against the price it was computed on, with its base in another sentence (ATLC).
+PRICE_ON_IT = '\u0627\u0644\u0633\u0639\u0631\\s+'                                     # السعر 
+MULT_TIMES = '\\s+\u0639\u0644\u064a\u0647\u0627\\s+'                                  #  عليها
 EXEMPT_PRICE_CLAIM = {
     'ISMQ': 'a 0.01 move does not change the printed 5.2 percent beside it',
 }
@@ -150,7 +153,23 @@ def rewrite_text(text, price, pdate, code=None):
                 new = new[:mm.start(2)] + fmt(want_p, plit) + new[mm.end(2):]
                 if not same(want_m, mlit):
                     new = new[:mm.start(1)] + fmt(want_m, mlit) + new[mm.end(1):]
-                changes.append(('mult_at_price', mlit + ' / ' + plit, fmt(want_m, mlit) + ' / ' + fmt(want_p, plit)))
+            # A multiple the sentence prints against the price it was computed on, with its base in ANOTHER
+            # sentence: ATLC "السعر 5.32 عليها 1.59 مرة" (1.59 is 5.32 / 3.3492, the book value per share the
+            # block prints two lines above). The pair implies the base, so the multiple moves with the price
+            # without reading any outside figure. This runs on the sentence as it stands, before the price pass
+            # below, which would otherwise rewrite the price first and leave the ratio computed on the new one.
+            for pm in reversed(list(re.finditer(PRICE_ON_IT + NUM + MULT_TIMES + NUM + r'\s*\u0645\u0631\u0629', new))):
+                plit, mlit = pm.group(1), pm.group(2)
+                pv, mv = num(plit), num(mlit)
+                if not (pv and mv) or same(price, plit):
+                    continue
+                want_m = mv * price / pv
+                if same(want_m, mlit):
+                    continue
+                new = new[:pm.start(2)] + fmt(want_m, mlit) + new[pm.end(2):]
+                new = new[:pm.start(1)] + fmt(price, plit) + new[pm.end(1):]
+                changes.append(('price_and_multiple', plit + ' / ' + mlit,
+                                fmt(price, plit) + ' / ' + fmt(want_m, mlit)))
         # The guard after the number rejects a number this pattern only half-matched: another digit, or a
         # decimal point followed by a digit, still to come. It must not reject the sentence's own full stop,
         # which is how AMOC's page kept "لسه أعلى من السعر 11.37." while the card moved to 11.29: a price
