@@ -134,14 +134,26 @@ def rewrite_text(text, price, pdate):
                         if not same(want, lit2):
                             changes.append((kind, lit2, fmt(want, lit2)))
                             new = new[:mm.start(2)] + fmt(want, lit2) + new[mm.end(2):]
-            sm = re.search(r'\u0645\u0646\s+\u0627\u0644\u062d\u0627\u0644\u0629\s+\u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629\s*\(' + NUM + r'[^)]*\)\s*\u0628\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%', new)
-            if sm:
+            # Every scenario clause in the sentence, not only the base case. This used to search for
+            # "\u0645\u0646 \u0627\u0644\u062d\u0627\u0644\u0629 \u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629 (V) \u0628\u062d\u0648\u0627\u0644\u064a N%" alone, so a sentence that compares the price with
+            # four scenarios had its first percentage brought to the new price and the rest left frozen:
+            # nine pages printed a live price beside percentages computed at an older one. The sign
+            # convention of the printed figure is kept (NARE prints 31 after the "less than" words, DTPP
+            # prints -7 after the same words), so a re-render changes the number, never how it reads.
+            hits = []
+            for sm in re.finditer(r'\(' + NUM + r'[^()]{0,40}?\)\s*\u0628\u062d\u0648\u0627\u0644\u064a\s+(-?(?:[\d][\d.,]*[\d]|[\d]))%', new):
                 base = num(sm.group(1))
-                if base:
-                    want = (price - base) / base * 100
-                    if not same(want, sm.group(2)):
-                        changes.append(('scenario_pct', sm.group(2), fmt(want, sm.group(2))))
-                        new = new[:sm.start(2)] + fmt(want, sm.group(2)) + new[sm.end(2):]
+                if not base:
+                    continue
+                lit3 = sm.group(2)
+                want = (price - base) / base * 100
+                if not lit3.lstrip().startswith('-'):
+                    want = abs(want)
+                if not same(want, lit3):
+                    hits.append((sm.start(2), sm.end(2), lit3, fmt(want, lit3)))
+            for a, b, lit3, rep in reversed(hits):
+                changes.append(('scenario_pct', lit3, rep))
+                new = new[:a] + rep + new[b:]
             rm = re.search(r'\(' + NUM + r'\s*\u0625\u0644\u0649\s+' + NUM + r'\)\s*\u0628\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%', new)
             if rm:
                 high = num(rm.group(2))
