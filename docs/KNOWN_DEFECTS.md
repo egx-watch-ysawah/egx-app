@@ -4,6 +4,14 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-11 — A dispatch that counts, and a decision-card read that is not a disappearance
+
+Two procedures from a day that lost three clicks and one false alarm. Both belong to the publishing trigger, not to the incident that produced them.
+
+**Dispatching a workflow.** The button inside the Run-workflow dialog stays `disabled` while the branch list loads, so a click on it - by ref, by coordinates, by anything - does nothing and reports nothing. Coordinates are not the problem and clicking harder is not the fix; two dispatches failed that way on 11 Dec before the control was inspected. The procedure that works: open the dialog with the outer control, poll the button **inside** the dialog until `disabled` is false, click that element, then confirm the run exists through the API (`actions/workflows/<id>/runs`, newest run, `created_at` after the click). A dispatch counts when the API shows the run, never when a click returns true. A click that works navigates the page, because the dialog is a form, so an execute-js call reporting "the page navigated" after the click is the submit landing and not a failure.
+
+**Reading a decision card.** On a stock page the decision card leaves the DOM when the summary tab (الخلاصة) is selected - the tab replaces the card area - so a read taken after that click finds no card at all and reads exactly like a change that removed it. Read the decision card on the default view. And when the question is whether a deploy changed something, clear the service worker and the caches first; a stale bundle answers a different question than the one being asked.
+
 ## 2026-12-11 — A label rename is not done when the data is renamed
 
 The note `splits_unverified` was renamed to `adjustment_unverified_against_disclosure` across 217 series files, the index and the manifest. The rename changed the data and left the reader: `storestock.ts` decided whether to print the page's splits caveat by testing for the old literal, so on the renamed tree that sentence stopped rendering for every series that carried it. Nothing printed to say it had gone. No reader saw it, because the rename has not been published, but the tree was wrong for about an hour.
@@ -80,7 +88,7 @@ So the defect is not that the app holds 48 codes. Where a reason exists the app 
 Two disagreements, both found today by rendering all 169 templated cards through both renderers and comparing:
 
 1. Slot precision. `{low:2}` and `{high:2}` print differently: the build keeps the value's own precision and pads to the slot (`13.30`, `0.5441`), the app prints exactly the slot's decimals and drops the trailing zero (`13.3`, `0.54`). On a card whose bound is `0.5441` that is a different number in the last digits, on a card nobody is looking at.
-2. The `notnear=` condition. The build understands it; the app does not, and fails closed (`multiples.ts` line 166: unknown tokens are `bad_template`). Four cards use it (ARCC, AREH, FWRY, JUFO), so at any price inside their range the app cannot render them at all and leaves the stored sentence standing. They read correctly today only because the build wrote them today; tomorrow their sentence stops following the price.
+2. The `notnear=` condition. The build understands it; the app does not, and fails closed (`multiples.ts` line 166: unknown tokens are `bad_template`). Four cards use it (ARCC, AREH, FWRY, JUFO), so at any price inside their range the app cannot render them at all and leaves the stored sentence standing. They read correctly today only because the build wrote them today; tomorrow their sentence stops following the price. **Fixed 2026-12-11, commit `539ccc969e`**: `notnear=REF` is now the exact complement of `near=REF` in `multiples.ts` - same ref set, same threshold, same tie guard inverted - proved red then green by `test_notnear.mts` (9 failures on main before, 13 assertions after), and the renderer now records every card it serves from its stored sentence (`badTemplates()`, with code, template key and token), which `scripts/card_test_gate.py` prints into the build log and the run summary.
 
 Proof, 2026-12-10, every templated card with a price, both renderers, the card's own price as the input: 114 render identically; 13 differ only in slot precision; 37 show the app's review/hold placeholder where the build wrote a price sentence (a separate gate, not a formatting fault); 1 (UTOP) takes a different branch.
 
