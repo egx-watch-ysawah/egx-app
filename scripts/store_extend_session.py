@@ -19,9 +19,42 @@ def main(root, date, fetch):
     hist = J('tv_close_hist.json')['days'].get(date, {}).get('rows', {}); man = J('store/manifest.json')
     extra = json.load(open(fetch))['rows'] if fetch else {}
     ext, excl, src = {}, {}, {}
+    cur, names = {}, {}
+    try:
+        for x in J('stock_currency.json').get('stocks', []): cur[x.get('code')] = x.get('currency')
+    except Exception: pass
+    try: names = J('company_names.json')
+    except Exception: pass
+    created = {}
     for r in man['rows']:
         c = r['code']
-        if r['status'] == 'none' or r['segments'][-1]['source'] != TV: continue
+        if r['status'] == 'none':
+            # A code the manifest records as having no series has no store file, so the extend path below can never reach it and no
+            # other step creates one: the twelve status-none rows sat on the 26 November card close for ten sessions. The chart fetch
+            # now asks the source for these codes (tv_close_fetch.py), and the first bars it returns become the file.
+            if c in HELD: excl[c] = HELD[c]; continue
+            if c not in extra: excl[c] = 'no series in the fetch'; continue
+            nb = [[x['date'], x['open'], x['high'], x['low'], x['close'], x['volume']] for x in extra[c]]
+            nb = [b for b in nb if ok(b)][-KEEP:]
+            # storeToStock refuses a file under 60 bars, so a shorter series would be a file the app never reads: the code keeps
+            # its status and the report says what the source actually returns.
+            if len(nb) < 60: excl[c] = 'source returns %d bars, under the 60-bar store floor' % len(nb); continue
+            from datetime import datetime as _dt
+            from zoneinfo import ZoneInfo as _ZI
+            now = _dt.now(_ZI('Africa/Cairo')).isoformat(timespec='seconds')
+            seg = {'source': TV, 'from': nb[0][0], 'to': nb[-1][0], 'bars': len(nb), 'as_of': nb[-1][0],
+                   'via': 'TradingView chart fetch', 'fetched_at': now, 'volume_final': is_final(now, nb[-1][0])}
+            f = {'code': c, 'status': 'normal', 'source': TV, 'as_of': nb[-1][0], 'fetched_at': now, 'segments': [seg],
+                 'limits': [], 'notes': ['dividends_not_adjusted', 'adjustment_unverified_against_disclosure'], 'historyCount': len(nb), 'bars': nb, 'schema': 2,
+                 'name': names.get(c, c), 'bars_count': len(nb), 'currency': cur.get(c), 'adjustment': 'splits',
+                 'zero_volume_dropped': 0, 'zero_volume_dates': [], 'zero_volume_last60': 0, 'jumps': [], 'jumps_detail': []}
+            open(os.path.join(root, 'store/%s.json' % c), 'w', encoding='utf8').write(dump(f))
+            r.update(status='normal', reason=None, source=TV, as_of=nb[-1][0], bars=len(nb), historyCount=len(nb),
+                     segments=[{k: v for k, v in seg.items() if k in ('source', 'from', 'to', 'bars', 'as_of')}],
+                     input=None, input_sha256=None, notes=['created_from_chart_fetch'])
+            created[c] = '%d bars to %s' % (len(nb), nb[-1][0])
+            continue
+        if r['segments'][-1]['source'] != TV: continue
         f = J('store/%s.json' % c); last = f['bars'][-1]
         if c in HELD: excl[c] = HELD[c]; continue
         if last[0] >= date: excl[c] = 'already has %s' % date; continue
@@ -47,9 +80,9 @@ def main(root, date, fetch):
         ext[c] = src[c]
         r.update(as_of=date, bars=len(bars), segments=[{k: v for k, v in s.items() if k in ('source', 'from', 'to', 'bars', 'as_of')} for s in f['segments']])
     open(os.path.join(root, 'store/manifest.json'), 'w', encoding='utf8').write(dump(man))
-    rep = {'date': date, 'extended_count': len(ext), 'extended': ext, 'excluded_count': len(excl), 'excluded': dict(sorted(excl.items()))}
+    rep = {'date': date, 'extended_count': len(ext), 'extended': ext, 'created_count': len(created), 'created': dict(sorted(created.items())), 'excluded_count': len(excl), 'excluded': dict(sorted(excl.items()))}
     open(os.path.join(root, 'store/session_extend_report.json'), 'w', encoding='utf8').write(json.dumps(rep, ensure_ascii=False, indent=1))
-    if ext:
+    if ext or created:
         # store/index.json is built from the store files, so any refresh that moves a bar has to rebuild it here:
         # a single-name refresh run outside the build used to leave that name's index row on an older close
         try:
