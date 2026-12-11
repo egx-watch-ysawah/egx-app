@@ -1,0 +1,15 @@
+# Publishing the site
+
+Short, because there is one rule.
+
+Publishing happens in three ways and no others:
+
+1. The two scheduled builds in `.github/workflows/daily.yml`, `30 13 * * 0-4` and `45 17 * * 0-4`. Both crons are UTC: in Cairo that is 15:30 and 19:45 in winter (UTC+2), and 16:30 and 20:45 in summer (UTC+3). Unlike `news-pull.yml`, `daily.yml` carries no two-season cron pair, so the summer times are an hour later than the winter ones. That is the cron, not a defect.
+2. The completion of one of the six data workflows listed under `workflow_run` in `daily.yml` (gold-scenario, peer-compare, signals-gen, close-build, opportunities, price-sync). These are themselves scheduled, and the build runs only when the workflow that finished succeeded.
+3. An explicit dispatch: Actions, daily-build, Run workflow, or `gh workflow run daily.yml --ref main`.
+
+A push to main publishes nothing. Commits to page files, data files, workflows or docs land on main and wait for the next scheduled build or for a dispatch.
+
+## Why this changed, 11 December 2026
+
+Until then `daily.yml` also ran on `push`, so every commit to main was a publish. That is a side effect nobody asked for, and it produced a workaround: disable daily-build, commit, re-enable. The workaround was worse than the defect it avoided. A disabled workflow does not fire on a push, so a push made inside the window silently lost its build (the guard commit 5531fd7f at 23:48Z on 10 December is the instance), and a dispatch made inside the window fails with `422 workflow is disabled`, an error that reads like a permissions problem and cost an hour of diagnosis on the gold-macro run at 23:55Z. Removing the push trigger removes both, because a push that publishes nothing needs no window.
