@@ -187,7 +187,22 @@ def has_box(root, code):
     try:
         with open('%s/studies_rest/studies_rest/pages/%s.json' % (root, code), encoding='utf-8') as f:
             p = json.load(f).get('stocks', {}).get(code, {})
-        return bool(p.get('news_as_of_ar') or p.get('news_disclosure_ar'))
+        # A box is what this script writes, and it writes the stamp and the total together. Keying on the
+        # stamp alone counted a hand-written coverage note (QNBE) and a manual review stamp (OCDI) as boxes,
+        # and the generated empty sentence then replaced an honest "we have not checked" with a confident
+        # "there is nothing there". A page that carries a note but no total has no box and is left alone.
+        return p.get('news_as_of_ar') is not None and p.get('news_total') is not None
+    except Exception:
+        return False
+
+
+def has_note(root, code):
+    """Whether the page carries a hand-written note in the news field and no box. Such a page is skipped and
+    named in the run summary: a count would not let anyone check the pages that were skipped."""
+    try:
+        with open('%s/studies_rest/studies_rest/pages/%s.json' % (root, code), encoding='utf-8') as f:
+            p = json.load(f).get('stocks', {}).get(code, {})
+        return bool(p.get('news_disclosure_ar')) and not has_box(root, code)
     except Exception:
         return False
 
@@ -334,9 +349,14 @@ def main():
         feed_items, feed_codes = len(feed), len(by_code)
         feed_newest = newest_stamp(feed)
         print('feed: %d items, %d companies, %d page files' % (len(feed), len(by_code), len(codes)))
+        skipped_notes = []
         for code in codes:
             items = by_code.get(code, [])
             empty_ok = False
+            if not items and has_note(a.root, code):
+                skipped_notes.append(code)
+                print('note: %s carries a hand-written news note and no box; left as it is' % code, file=sys.stderr)
+                continue
             if not items and has_box(a.root, code):
                 # The wide feed is matched by the Reuters code printed inside the item, and a company whose
                 # items print two codes never matches (KNOWN_DEFECTS, 2026-12-11). Before a page is told its
@@ -362,6 +382,11 @@ def main():
             built[code] = res[0]
             counts[code] = res[1]
         print('built %d pages' % len(built))
+        if skipped_notes:
+            line = ('left as they are (hand-written note, no box): %d page(s): %s'
+                    % (len(skipped_notes), ', '.join(skipped_notes)))
+            print(line, file=sys.stderr)
+            summary(line)
     for code in [c.strip().upper() for c in a.codes.split(',') if c.strip()]:
         try:
             items = fetch_items(code, d_from, d_to)
