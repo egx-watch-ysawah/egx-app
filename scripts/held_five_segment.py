@@ -23,7 +23,7 @@ SA_CLOSE = {  # stockanalysis.com history closes, same dates
 SA_VOL = {'ISPH':{'2026-12-02':2731169},'ARCC':{'2026-12-02':402262},'TAQA':{'2026-12-02':714852},'OBRI':{'2026-11-30':883679},'CIEB':{'2026-11-30':1223054}}
 TV = 'TradingView'; FETCHED = '2026-12-03T11:47:00+02:00'; MAXMOVE = 0.12
 VIA = 'TradingView chart fetch (tv_gap6.tv_rows, 2026-12-03 11:47 Cairo), close confirmed by stockanalysis.com history page'
-NOTES = ['dividends_not_adjusted', 'splits_unverified', 'closes_two_source_confirmed']
+NOTES = ['dividends_not_adjusted', 'adjustment_unverified_against_disclosure', 'closes_two_source_confirmed']
 GAPS = {  # sessions left out because no second source confirms the close: explicit in the segment notes and in the extend report the close gate reads
  'OBRI': ('2026-12-01', '2026-12-02', 'unconfirmed sessions 2026-12-01 and 2026-12-02: TradingView only, stockanalysis not updated'),
  'CIEB': ('2026-11-29', '2026-12-02', 'unconfirmed sessions 2026-11-29, 2026-12-01 and 2026-12-02: TradingView and stockanalysis closes differ by 0.06 to 0.12'),
