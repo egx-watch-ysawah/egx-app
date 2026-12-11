@@ -126,20 +126,30 @@ def main(root, quiet=False):
         seen = 0
 
         def structured(o, path):
-            """the page's own market price block: the figure and the close date it belongs to"""
+            """a labelled block: the figure it carries and the close date it says that figure belongs to"""
             nonlocal seen
             lab = str(o.get('label_ar') or '')
             val = o.get('value')
-            if isinstance(val, (int, float)) and '\u0633\u0639\u0631' in lab and '\u0627\u0644\u0633\u0648\u0642' in lab:
+            if not isinstance(val, (int, float)):
+                return
+            live = '\u0633\u0639\u0631' in lab and '\u0627\u0644\u0633\u0648\u0642' in lab
+            aso = str(o.get('as_of_ar') or '')
+            dm = re.search(r'(\d{1,2})\s+(\S+)\s+(\d{4})', aso)
+            mon = MONTHS.get(dm.group(2).strip('\u060c).')) if dm else None
+            names = (int(dm.group(3)), mon, int(dm.group(1))) if (dm and mon) else None
+            if live:
                 seen += 1
                 if abs(float(val) - price) > 0.5 * 10 ** -2 + 1e-9:
                     problems.append((path + '.value', 'market_price', ('%.2f' % float(val)), '%.2f' % price))
-                aso = str(o.get('as_of_ar') or '')
-                dm = re.search(r'(\d{1,2})\s+(\S+)\s+(\d{4})', aso)
-                if dm:
-                    mon = MONTHS.get(dm.group(2).strip('\u060c).'))
-                    if mon and pdate and (int(dm.group(3)), mon, int(dm.group(1))) != pdate:
-                        problems.append((path + '.as_of_ar', 'close_date', dm.group(0), '%04d-%02d-%02d' % pdate))
+                if names and pdate and names != pdate:
+                    problems.append((path + '.as_of_ar', 'close_date', dm.group(0), '%04d-%02d-%02d' % pdate))
+            elif names and pdate and names == pdate and abs(float(val) - price) > 0.5 * 10 ** -2 + 1e-9:
+                # A block that is not the live market price cannot stamp its number with the card's own close
+                # date either. Nine pages did: pages_price_sync walked that date forward on every build while
+                # the value stayed, and this check only ever looked at the live market price block, so a page
+                # saying "close of today" over a number from 26 November passed every gate.
+                seen += 1
+                problems.append((path + '.value', 'close_date_price', ('%.2f' % float(val)), '%.2f' % price))
 
         def walk(o, path=''):
             nonlocal seen
