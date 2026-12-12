@@ -39,6 +39,7 @@ SUITES = [
     'test_v100_goldoddsband',
     'test_unavail_reasons',
     'test_notnear',
+    'test_v101_snapsaysclose',
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the
