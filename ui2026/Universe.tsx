@@ -54,6 +54,8 @@ export function UniSub({ u }: { u: Uni | undefined }) {
   const lf = useLivePrices();
   if (!u || !u.ok) return null;
   const n = nt ? new Set(nt.map(u.canon).filter(c => u.s30.has(c) || u.s70.has(c) || u.sO.has(c))).size : 0;
-  const asOfD = (() => { const iso = lf && lf.fetched_at_utc ? lf.fetched_at_utc : ''; if (!iso) return ''; try { const t = new Date(iso); if (!Number.isFinite(t.getTime())) return ''; return t.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + t.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } })();
+  // The price's own time: the oldest quote in the file, not the writer's stamp. The stamp says when the file was read, which is a build fact.
+  const ownIso = (() => { const pr = (lf && lf.prices) || {}; const a = Object.keys(pr).map(k => Number((pr as any)[k] && (pr as any)[k].ut)).filter(u => Number.isFinite(u) && u > 0); return a.length ? new Date(Math.min.apply(null, a) * 1000).toISOString() : ''; })();
+  const asOfD = (() => { const iso = ownIso || (lf && lf.fetched_at_utc ? lf.fetched_at_utc : ''); if (!iso) return ''; try { const t = new Date(iso); if (!Number.isFinite(t.getTime())) return ''; return t.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + t.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } })();
   return <p className="eg-note" style={{ margin: '4px 0 8px' }}>{n > 0 ? <>من الـ{nf(u.total)}، {n === 1 ? 'سهم واحد' : n === 2 ? 'سهمين' : <>{nf(n)} سهم</>} من غير أي تداول مسجل. </> : null}{asOfD ? <>آخر تحديث للأسعار: <bdi dir="ltr">{asOfD}</bdi>.</> : null}</p>;
 }
