@@ -4,11 +4,13 @@ import { DATA } from '../data';
 import { useStarta, inSessionNow } from '../feed';
 import { useLivePrices, liveRow, IDXREF, HOLD_OLD_CLOSE, STALE_MIN, FILE_STALE_MIN, ageMin, isLiveCode } from '../livepx';
 import { closedSnap, cairoYMD } from '../livestore';
-import { isTradingDay, SESSION_CLOSE } from '../feed';
+import { isTradingDay, SESSION_CLOSE, predatesClose } from '../feed';
 import { tvRef, useTvFile, hasTvRow, tvFinalDm } from '../tvclose';
 import type { TvRow } from '../tvclose';
 const hm = (iso: string) => { const d = new Date(iso); return isNaN(+d) ? '' : d.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); };
 const sg = (v: number, d: number) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toFixed(d);
+// The day and month of a stamp in Cairo, the form the price lines use.
+const snapDm = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' });
 // Official close = last shipped bar, used only when its date is the newest bar date across the universe. Day change is computed from it, never from the feed's own prev.
 const lastDate = (() => { let m = ''; const st = (DATA as any).stocks || {}; for (const k of Object.keys(st)) { const b = st[k] && st[k].bars; const d = b && b.length ? String(b[b.length - 1][0]) : ''; if (d > m) m = d; } return m; })();
 export const lastCloseDate = lastDate; // newest shipped bar date = the last confirmed close
@@ -32,7 +34,7 @@ export function guard(k: string, price: number, feedPrev: number | undefined, re
   if (r !== 'ok' && !warned.has(k + r)) { warned.add(k + r); console.warn('live row rejected', k, r, { price, feedPrev, ref }); }
   return r;
 }
-export type LiveQ = { tvb?: boolean; snap?: boolean; bd?: string; ts?: string; price: number; ch: number | null; ab: number | null; src: string; at: string; hold: boolean; stale: boolean; oc: number | null; over?: boolean; np?: boolean; lt?: boolean; mp?: boolean };
+export type LiveQ = { tvb?: boolean; snap?: boolean; snapAt?: string; preClose?: boolean; bd?: string; ts?: string; price: number; ch: number | null; ab: number | null; src: string; at: string; hold: boolean; stale: boolean; oc: number | null; over?: boolean; np?: boolean; lt?: boolean; mp?: boolean };
 // Shared by the stock page block and the portfolio cards. null outside the session or with no usable row.
 export function useLiveQ(k: string): LiveQ | null { useTvFile(); return quoteFor(useStarta(), useLivePrices(), k); }
 // The one price rule for every screen: a fresh Starta row that has a reference close, else the file row, else nothing. Pure: callers pass the two feeds.
@@ -72,10 +74,13 @@ export function closedQuote(f: ReturnType<typeof useStarta>, file: ReturnType<ty
   if (!(base > 0) || !bd) { // no shipped close to compare with: the file's snapshot price only (same price the Others list shows), no change
     const v: any = file && file.prices[k]; const t = file ? cairoYMD(file.fetched_at_utc) : null;
     if (!v || !(v.price > 0) || !file || (file.held_back && file.held_back[k]) || !t || !isTradingDay(t.y, t.mo, t.da) || t.m < SESSION_CLOSE) return null;
-    return { snap: true, ts: file.fetched_at_utc, price: rp(v.price), ch: null, ab: null, src: 'TradingView', at: file.fetched_at_utc, hold: false, stale: false, oc: null };
+    const qAt = Number(v.ut) > 0 ? new Date(Number(v.ut) * 1000).toISOString() : file.fetched_at_utc; // the price's own time, not the writer's stamp
+    return { snap: true, ts: qAt, snapAt: qAt, preClose: predatesClose(qAt), price: rp(v.price), ch: null, ab: null, src: 'TradingView', at: qAt, hold: false, stale: false, oc: null };
   }
   const cs = closedSnap({ feed: f, file } as any, k, base, bd); if (!cs || cs === 'over') return null;
-  return { tvb: !!tb, snap: true, bd, ts: cs.ts, price: cs.price, ch: cs.ch, ab: +(cs.price - rp(base)).toFixed(3), src: cs.src, at: cs.ts, hold: false, stale: false, oc: base };
+  // A snapshot carries what it is: the price's own time and whether it was taken before the session close. The caller can
+  // no longer receive a snapshot it cannot tell from a close.
+  return { tvb: !!tb, snap: true, bd, ts: cs.at, snapAt: cs.at, preClose: cs.preClose, price: cs.price, ch: cs.ch, ab: +(cs.price - rp(base)).toFixed(3), src: cs.src, at: cs.at, hold: false, stale: false, oc: base };
 }
 // After the close the TradingView close row (tv_close_rows.json) is the price and change. base = the last official Starta close the change is measured from.
 export function LivePrice({ k, tv, base, prev, bsrc }: { bsrc?: string; k: string; tv?: TvRow | null; base?: { date: string; close: number }; prev?: { date: string; close: number } | null }) { return !isLiveCode(k) ? null : <><style>{`html[data-theme=light] body section.lp p.chp-x,html[data-theme=light] body section.lp p.chp-x *{color:gainsboro !important;opacity:1 !important}html[data-theme=light] body section.lp span[style*='a5aab2'],html[data-theme=light] body section.lp span[style*='165, 170, 178']{color:lightgray !important}`}</style>{ tv && !inSessionNow() ? <TvPriceBlock tv={tv} base={base} /> : <LivePriceBlock k={k} official={tv ? undefined : base} prev={prev} bsrc={bsrc} />}</>; }
@@ -115,6 +120,6 @@ function LivePriceBlock({ k, official, prev, bsrc }: { bsrc?: string; k: string;
       <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
       {ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
-    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>{lt ? 'آخر سعر تداول (مش بالضرورة النهارده)' : src === 'TradingView' && tvFinalDm(q.at) ? 'إقفال ' + tvFinalDm(q.at) + ' · من TradingView' : q.snap ? 'لقطة ' + new Date(q.at).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) : src === 'TradingView' ? 'متأخر 15 دقيقة' : 'لقطة'}{lt || (src === 'TradingView' && tvFinalDm(q.at)) ? null : at ? <> · آخر تحديث <bdi dir="ltr">{hm(at)}</bdi></> : null}{src === 'TradingView' && tvFinalDm(q.at) ? null : <> · {src}</>}{ch === null ? (mp ? ' · السعر ده ممكن يكون إقفال الجلسة السابقة، فمفيش نسبة تغيير' : np ? ' · إقفال آخر جلسة في لقطة المصدر مختلف عن إقفالنا، فمش بنعرض نسبة التغير' : hold ? ' · التغيير هيظهر بعد مراجعة إقفال السهم' : ' · مفيش إقفال سابق نحسب منه التغيير') : <> · {q.tvb ? 'التغيير عن إقفال TradingView' : 'التغيير من إقفال'} <span style={{ whiteSpace: 'nowrap' }}>{q.bd ? q.bd.slice(8, 10) + '/' + q.bd.slice(5, 7) : liveDate}</span></>}</p>
+    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>{lt ? 'آخر سعر تداول (مش بالضرورة النهارده)' : q.snap && q.preClose ? 'لقطة ' + snapDm(q.at) : src === 'TradingView' && tvFinalDm(q.at) ? 'إقفال ' + tvFinalDm(q.at) + ' · من TradingView' : q.snap ? 'لقطة ' + snapDm(q.at) : src === 'TradingView' ? 'متأخر 15 دقيقة' : 'لقطة'}{lt || (src === 'TradingView' && tvFinalDm(q.at)) ? null : at ? <> · آخر تحديث <bdi dir="ltr">{hm(at)}</bdi></> : null}{src === 'TradingView' && tvFinalDm(q.at) ? null : <> · {src}</>}{ch === null ? (mp ? ' · السعر ده ممكن يكون إقفال الجلسة السابقة، فمفيش نسبة تغيير' : np ? ' · إقفال آخر جلسة في لقطة المصدر مختلف عن إقفالنا، فمش بنعرض نسبة التغير' : hold ? ' · التغيير هيظهر بعد مراجعة إقفال السهم' : ' · مفيش إقفال سابق نحسب منه التغيير') : <> · {q.tvb ? 'التغيير عن إقفال TradingView' : 'التغيير من إقفال'} <span style={{ whiteSpace: 'nowrap' }}>{q.bd ? q.bd.slice(8, 10) + '/' + q.bd.slice(5, 7) : liveDate}</span></>}</p>
   </section>;
 }
