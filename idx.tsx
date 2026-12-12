@@ -283,7 +283,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const LD = baseCloseDate(d.rows.filter((r: any) => r.code !== 'VLMR' && r.lists && r.lists.includes(which)).map((r: any) => r.date));
   // The stamp the list is actually showing: the live price file's own read time. The shipped index file's asof froze on 26/11 when Starta stopped, so it is only the fallback.
   const fileAt = lpf && typeof (lpf as any).fetched_at_utc === 'string' ? (lpf as any).fetched_at_utc : '';
-  const atIso = fileAt || (d.snap ? d.asof : '') || '';
+  const atIso = (!inSessionNow() && d.snap && d.asof ? d.asof : '') || fileAt || ''; // a snapshot is named by its own price time; the file stamp is only the read time
   const atDm = atIso ? (() => { try { return new Date(atIso).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } })() : '';
   // The close the change is measured from: the session before the price's own session (feed.prevTradingDay, same holidays).
   const dmC = (x: string) => (x ? x.slice(5).split('-').reverse().join('/') : '');
@@ -335,7 +335,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
     {which === 'egx30' ? <Ix30 sess={((d.rows || []).find((r: any) => r.date) || {}).date} /> : <Ix70 sess={((d.rows || []).find((r: any) => r.date) || {}).date} />}
     <RefreshBar tvClose={tvcL} none={inSessionNow() && !nShown} at={nShown ? atIso : undefined} src={nShown ? d.src : undefined} closeDate={dmC(LD)} closeOnly={!inSessionNow() && !nShown} />
     {COV ? <p className="eg-note" style={{ margin: '4px 0' }}>{COV}</p> : null}
-    <IdxDated snap={fileAt} />
+    <IdxDated snap={!inSessionNow() && d.snap && d.asof ? d.asof : fileAt} />
 
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث عن سهم" autoComplete="off" /></label>
     <ListNote line="الحالة وصف للسعر من المتوسطات، مش توصية." date={nShown > 0 && atDm ? atDm : !inSessionNow() && d.snap && snapD ? snapD : LD ? LD.slice(5).split('-').reverse().join('/') : ''}>
@@ -557,4 +557,4 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
       {stx || (isV7(code) && !fairNew && !held) || !(reviewed || pgT || fairNew || held || isV7(code)) ? null : <OnTab id="f"><p className="eg-note">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p></OnTab>}
     </div>
   </div>;
-}
+      }
