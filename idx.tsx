@@ -265,6 +265,8 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const U = useUni();
   const UNL = useUN();
   const d = React.useMemo(() => overlay(d0, st), [d0, st.feed, st.file]);
+  // TEMPORARY (12 Dec 2026, remove in the same pass): what the list actually holds for a snapshot's time.
+  if (d && d.rows) { const sn = (d.rows as any[]).filter(r => r && r.snap).slice(0, 3).map(r => r.sts); console.log('IXCLOCK', JSON.stringify({ snap: !!(d as any).snap, asof: (d as any).asof, sts: sn })); }
   const [sort, setSort] = useState<'val' | 'up' | 'down'>('val');
   const [q, setQ] = useState('');
   const spk = useSpark(); const tvfL = useTvFile();
@@ -557,4 +559,4 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
       {stx || (isV7(code) && !fairNew && !held) || !(reviewed || pgT || fairNew || held || isV7(code)) ? null : <OnTab id="f"><p className="eg-note">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p></OnTab>}
     </div>
   </div>;
-      }
+                                                                                                                                  }
