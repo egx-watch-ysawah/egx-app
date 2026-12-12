@@ -14,6 +14,13 @@ let busy = false;
 // The close date of a set of rows: the date held by the most rows, a tie going to the latest. One outlier row cannot move it. Lists, the bar and the ticker all use this one definition.
 export const baseCloseDate = (dates: any[]): string => { const cnt: Record<string, number> = {}; dates.forEach(x => { if (typeof x === 'string' && x) cnt[x] = (cnt[x] || 0) + 1; }); let best = ''; Object.keys(cnt).forEach(k => { if (!best || cnt[k] > cnt[best] || (cnt[k] === cnt[best] && k > best)) best = k; }); return best; };
 export const SESSION_OPEN = 10 * 60, SESSION_CLOSE = 14 * 60 + 30, SNAPSHOT_END = 14 * 60 + 50;
+// A price's own clock time in Cairo, in minutes of the day. The writer's file stamp says when the file was read; the row's
+// own time says when that price was taken, and the two differ by the feed's 15-minute delay.
+export const cairoMinOf = (iso: string): number | null => { const t = new Date(iso); if (isNaN(+t)) return null; const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(t).map(x => [x.type, x.value])); return (+p.hour % 24) * 60 + +p.minute; };
+// A delayed snapshot taken before the session close is not that session's close: it is the last trade the feed had seen.
+// One rule for every screen that has to say which of the two it is holding (10 Dec 2026: MLIC's quote was 14:29:56, its
+// file was stamped 14:43, and the decision card called that price the close of 10 December).
+export const predatesClose = (iso: string | null | undefined): boolean => { const m = iso ? cairoMinOf(iso) : null; return m !== null && m < SESSION_CLOSE; };
 const HOL_SET = new Set<string>((HOLS as any).dates || []); // one holiday list: egx_holidays.json, also read by live_prices.py
 const pad = (n: number) => String(n).padStart(2, '0');
 export const isTradingDay = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d)).getUTCDay() <= 4 && !HOL_SET.has(y + '-' + pad(m) + '-' + pad(d));
