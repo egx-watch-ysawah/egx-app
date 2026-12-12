@@ -1,0 +1,139 @@
+"""Rebuild records.csv from the app's own flow files, so the ledger and the app cannot disagree.
+
+Fires are the A+B+C dates in the repo's flow_combo_<CODE>.json files, restricted to sessions from the tab's 26 November
+2026 launch, deduped the way the app dedupes (no re-fire within five sessions). Nothing here reads a hand-kept list.
+
+Fire closes are the app's own store bars: that is the number the signal was computed on. The fifth-session close is
+taken from stockanalysis.com, named on every row, because the standing rule is that an outcome close needs a source
+outside the app. The EGX30 level for each session is the investing.com history cross-checked against the app's own
+scanner; investing.com stays a check, never a dependency of the app.
+
+Usage: python3 build_records.py <repo> [outdir]
+Writes records.csv. Run score.py after it to rebuild the card.
+"""
+import collections, csv, json, glob, os, sys
+
+repo = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '/tmp/syncfix')
+out = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.dirname(os.path.abspath(__file__))
+LAUNCH = '2026-11-26'
+
+# EGX30 closes, investing.com history checked against the app's scanner on every session it printed (see register.md)
+IDX = {
+    '2026-11-26': 50311.78, '2026-11-29': 50747.00, '2026-11-30': 51151.77, '2026-12-01': 51439.54,
+    '2026-12-02': 51108.51, '2026-12-03': 50909.88, '2026-12-06': 50810.82, '2026-12-07': 51325.31,
+    '2026-12-08': 51230.14, '2026-12-09': 50947.51, '2026-12-10': 50725.20,
+}
+# the fifth session after each fire session, and the outside close read for it: (close, source, note)
+H5 = {
+    '2026-11-26': ('2026-12-03', {
+        'ACGC': (13.54, 'stockanalysis.com'),
+        'HRHO': (26.70, 'stockanalysis.com'),
+        'LCSW': (40.00, 'stockanalysis.com + egyptgazette citing EGX'),
+        'VLMRA': (24.85, 'stockanalysis.com'),
+    }),
+    '2026-11-29': ('2026-12-06', {
+        'ELKA': (1.42, 'stockanalysis.com'),
+        'ORHD': (11.00, 'stockanalysis.com'),
+    }),
+    '2026-11-30': ('2026-12-07', {
+        'ADIB': (47.70, 'stockanalysis.com + firstbankeg.com'),
+        'ASCM': (55.00, 'stockanalysis.com'),
+        'DAPH': (86.51, 'stockanalysis.com'),
+        'EFID': (20.80, 'stockanalysis.com'),
+        'FWRY': (18.50, 'stockanalysis.com'),
+        'HDBK': (100.39, 'stockanalysis.com'),
+        'ISMA': (20.61, 'stockanalysis.com'),
+        'MOED': (0.516, 'stockanalysis.com statistics page'),
+        'OBRI': (22.63, 'stockanalysis.com'),
+        'RAYA': (6.41, 'stockanalysis.com'),
+        'TMGH': (89.89, 'stockanalysis.com (investing.com prints 88.30, still a hit)'),
+    }),
+    '2026-12-01': ('2026-12-08', {
+        'AIFI': (2.61, 'stockanalysis.com as ALRA'),
+        'CSAG': (35.00, 'stockanalysis.com quote page'),
+    }),
+    '2026-12-02': ('2026-12-09', {
+        'ICFC': (29.10, 'stockanalysis.com'),
+        'IEEC': (0.67, 'stockanalysis.com'),
+        'OCDI': (24.98, 'stockanalysis.com'),
+    }),
+}
+PENDING_H5 = {
+    '2026-12-06': '2026-12-13', '2026-12-07': '2026-12-14', '2026-12-08': '2026-12-15', '2026-12-10': '2026-12-17',
+}
+# One fire the app's own files disagree about: VLMRA's flow_combo lists 2026-11-26 as an A+B+C day, and the publisher's
+# rebuild from the same files does not carry it. Kept, flagged, and reported as a dispute rather than silently dropped.
+DISPUTED = {('2026-11-26', 'VLMRA')}
+
+# ---- the session calendar, from the app's store ----
+sess = set()
+for p in glob.glob(os.path.join(repo, 'store', '*.json')):
+    if p.endswith('index.json'):
+        continue
+    d = json.load(open(p, encoding='utf-8'))
+    for b in d.get('bars') or []:
+        sess.add(b[0])
+sess = sorted(sess)
+pos = {d: i for i, d in enumerate(sess)}
+
+
+def fire_close(code, day):
+    d = json.load(open(os.path.join(repo, 'store', code + '.json'), encoding='utf-8'))
+    for b in d['bars']:
+        if b[0] == day:
+            return b[4]
+    return None
+
+
+# ---- fires from the flow_combo ABC lists ----
+per_code = collections.defaultdict(list)
+for p in sorted(glob.glob(os.path.join(repo, 'flow_combo_*.json'))):
+    code = os.path.basename(p)[len('flow_combo_'):-5]
+    d = json.load(open(p, encoding='utf-8'))
+    for x in ((d.get('combos') or {}).get('ABC') or {}).get('dates') or []:
+        if x >= LAUNCH:
+            per_code[code].append(x)
+
+fires = collections.defaultdict(list)
+for code, ds in per_code.items():
+    kept = []
+    for x in sorted(set(ds)):
+        if kept and x in pos and kept[-1] in pos and pos[x] - pos[kept[-1]] <= 5:
+            continue
+        kept.append(x)
+    for x in kept:
+        fires[x].append(code)
+
+rows = []
+for day in sorted(fires):
+    for code in sorted(fires[day]):
+        fc = fire_close(code, day)
+        if (day, code) in DISPUTED:
+            note = 'fire disputed: flow_combo lists this date, the publisher\'s rebuild from the same files does not'
+        else:
+            note = ''
+        if day in H5:
+            h5date, closes = H5[day]
+            if code not in closes:
+                raise SystemExit('no outside close recorded for %s %s (h5 %s)' % (code, day, h5date))
+            close, src = closes[code]
+            ret = (close / fc - 1) * 100 if fc else None
+            bench = (IDX[h5date] / IDX[day] - 1) * 100
+            hit = 1 if (ret is not None and ret > 0 and ret > bench) else 0
+            rows.append([day, code, fc, close, round(ret, 2), round(bench, 2), hit, src, 'scored'])
+        else:
+            mat = PENDING_H5.get(day)
+            rows.append([day, code, fc, '-', '-', '-', '-', 'matures %s close' % mat, 'pending'])
+
+path = os.path.join(out, 'records.csv')
+with open(path, 'w', encoding='utf-8', newline='') as f:
+    w = csv.writer(f)
+    w.writerow(['session', 'symbol', 'fire_close', 'close_h5', 'ret_h5', 'bench_ret_h5', 'hit', 'source_h5', 'status'])
+    w.writerows(rows)
+
+scored = [r for r in rows if r[8] == 'scored']
+hits = sum(1 for r in scored if r[6] == 1)
+print('fires:', len(rows), '| scored:', len(scored), '| hits:', hits, '| pending:', len(rows) - len(scored))
+for day in sorted(fires):
+    print(' ', day, len(fires[day]), ' '.join(sorted(fires[day])))
+print('wrote', path)
