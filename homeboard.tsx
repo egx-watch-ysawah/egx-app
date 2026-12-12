@@ -127,7 +127,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
   const live: Live = usable.length ? { at: usable.map(q => q.ts || '').filter(Boolean).sort()[0] || '', stocks: {} } : null;
   const allStarta = usable.length > 0 && usable.every(q => q.src === 'Starta Markets');
   const usedLp = usable.length > 0 && !allStarta;
-  const snapMode = !inSessionNow() && usable.some(q => q.snap); const snapFinal = snapMode && usable.filter(q => q.snap).every(q => q.src === 'TradingView' && !!tvFinalWord(q.at)); const sDm = (iso?: string) => { const d = iso ? new Date(iso) : null; return d && !isNaN(+d) ? d.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) : ''; }; const snapBd = (() => { const b = usable.find(q => q.bd)?.bd; return b ? b.slice(8, 10) + '/' + b.slice(5, 7) : ''; })();
+  const snapMode = !inSessionNow() && usable.some(q => q.snap); const snapFinal = snapMode && usable.filter(q => q.snap).every(q => q.src === 'TradingView' && q.preClose !== true && !!tvFinalWord(q.at)); const sDm = (iso?: string) => { const d = iso ? new Date(iso) : null; return d && !isNaN(+d) ? d.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) : ''; }; const snapBd = (() => { const b = usable.find(q => q.bd)?.bd; return b ? b.slice(8, 10) + '/' + b.slice(5, 7) : ''; })();
   const live0 = allStarta ? live : null;
   const fresh = freshState(live ? live.at : undefined, !allStarta && usedLp);
   const rows = [...holdings].filter(h => DATA.stocks[h.symbol]).sort((a, b) => b.weight - a.weight).map(h => {
@@ -224,4 +224,4 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
       <DivCalendar />
     </section>
   );
-}
+    }
