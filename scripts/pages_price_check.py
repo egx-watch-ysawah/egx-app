@@ -86,7 +86,15 @@ def check_text(text, price, pdate, code=None):
         if mon and pdate and (int(dm.group(3)), mon, int(dm.group(1))) != pdate:
             out.append(('close_date', dm.group(0), '%04d-%02d-%02d' % pdate, 'date'))
     for s in sentences(text):
-        m = re.search(SAL + r'\s+' + NUM, s)
+        # The first «السعر <n>» is the price claim, unless the number is followed by «مرة»: «السعر 4.4 مرة
+        # الدفاتر» says the price is 4.4 times book, and the number is a multiple, not a price. Two pages
+        # (GMCI, GSSC, 11 Dec 2026) were failed by that pattern on sentences that were right.
+        m = None
+        for cand in re.finditer(SAL + r'\s+' + NUM, s):
+            if re.match(r'\s*\u0645\u0631\u0629', s[cand.end():cand.end() + 12]):
+                continue
+            m = cand
+            break
         if not m:
             continue
         lit = m.group(1)
