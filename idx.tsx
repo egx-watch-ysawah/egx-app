@@ -265,8 +265,6 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const U = useUni();
   const UNL = useUN();
   const d = React.useMemo(() => overlay(d0, st), [d0, st.feed, st.file]);
-  // TEMPORARY (12 Dec 2026, remove in the same pass): what the list actually holds for a snapshot's time.
-  if (d && d.rows) { const sn = (d.rows as any[]).filter(r => r && r.snap).slice(0, 3).map(r => r.sts); console.log('IXCLOCK', JSON.stringify({ snap: !!(d as any).snap, asof: (d as any).asof, sts: sn })); }
   const [sort, setSort] = useState<'val' | 'up' | 'down'>('val');
   const [q, setQ] = useState('');
   const spk = useSpark(); const tvfL = useTvFile();
@@ -285,7 +283,11 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const LD = baseCloseDate(d.rows.filter((r: any) => r.code !== 'VLMR' && r.lists && r.lists.includes(which)).map((r: any) => r.date));
   // The stamp the list is actually showing: the live price file's own read time. The shipped index file's asof froze on 26/11 when Starta stopped, so it is only the fallback.
   const fileAt = lpf && typeof (lpf as any).fetched_at_utc === 'string' ? (lpf as any).fetched_at_utc : '';
-  const atIso = (!inSessionNow() && d.snap && d.asof ? d.asof : '') || fileAt || ''; // a snapshot is named by its own price time; the file stamp is only the read time
+  // A snapshot is named by the price's own time. The overlay carries it when the list's own rows are snapshots; when they are not (the
+  // index file is older than the live file, so closedSnap finds no base for these rows and leaves them alone) the rows still show live
+  // file prices, so the price's own time is the oldest quote in that file. The writer's stamp is the last resort, never the first.
+  const ownAtIso = (() => { const pr: any = (lpf && (lpf as any).prices) || {}; const a = Object.keys(pr).map(k => Number(pr[k] && pr[k].ut)).filter(u => Number.isFinite(u) && u > 0); return a.length ? new Date(Math.min.apply(null, a) * 1000).toISOString() : ''; })();
+  const atIso = (!inSessionNow() && d.snap && d.asof ? d.asof : '') || ownAtIso || fileAt || '';
   const atDm = atIso ? (() => { try { return new Date(atIso).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } })() : '';
   // The close the change is measured from: the session before the price's own session (feed.prevTradingDay, same holidays).
   const dmC = (x: string) => (x ? x.slice(5).split('-').reverse().join('/') : '');
@@ -559,4 +561,4 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
       {stx || (isV7(code) && !fairNew && !held) || !(reviewed || pgT || fairNew || held || isV7(code)) ? null : <OnTab id="f"><p className="eg-note">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p></OnTab>}
     </div>
   </div>;
-                                                                                                                                  }
+}
