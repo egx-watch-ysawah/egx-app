@@ -1,0 +1,29 @@
+# Scoring method for the Flow+Peers tab (v1, Nov 28 2026)
+What the tab claims (read from app code, not assumed):
+- Accumulation sign (A: value >2x median 60; B: close in top third; C: 10-session up-volume share >60% and close>SMA20). App says it is a description, not a forecast. The forecast-like part: "when the same combination happened before in this stock, what followed" (5/10/20 sessions: win %, mean change).
+- Peers: cheaper/dearer vs peer median P/B and P/E. A valuation hint, not a dated forecast.
+Scoring (fixed in advance, no changes after seeing results):
+1. Event: stock with fired=true (deduped, >5 sessions since last fire) in flow_signal.json for session D. Record combo, close at D, stock's own historical win%/mean for h5/h10/h20, EGX30 close at D.
+2. Outcome at h=1,5,10,20 sessions after D (closes, same source, timestamped, unconfirmed flagged).
+3. HIT (main, h5 and h10 reported separately): stock return > 0 AND > EGX30 return same window. Also report raw up/down alone. Tie (|ret|<0.1%) = no call.
+4. Excluded and listed with reason: suspended/halted days, no trade, window with >25% single-day glitch, stale prices. Never dropped silently.
+5. Day rate = hits / events matured that day, always with n. Running rate = all matured events. Compare to the stock's own historical win% and to base rate (all stocks same window), else a rate means nothing.
+6. Sessions with no event: reported as "no signals", not as 100%/0%.
+7. Peers: score separately, h20, "cheaper" vs peer-median relative return. Start after signals scoring is stable.
+8. Small n: under 30 matured events say "too early to judge".
+
+## Card rules (added 2026-12-06, from main)
+9. Name the basis of every figure. If a close is confirmed only against TradingView, the card says so; a second vendor (e.g. stockanalysis.com quote page) is named as such and never described as a cross-check of itself. The app's own tv_reconcile is not a second source while the Starta segment is frozen (Starta API 403 since 2026-11-26).
+10. events_today stays null, with a reason field, whenever the flow file for the session is not published yet. "Not published" is never shown as "no signals".
+11. Report a matured batch as it is (0 of 3 is 0 of 3) and never present a count under 30 as a verdict in either direction.
+
+## Card rule 12 - unconfirmable is a terminal state
+A signal on a code with no outside source (the 14 listed in register.md) is reported as unconfirmable at the
+moment it fires, with the reason. It is never carried as pending, because pending that can never resolve
+reads to the user exactly like a number nobody verified. Unconfirmable signals are counted on their own line
+in the card, not inside total_matured and not as missing data.
+
+## Card rule 13 - size beside the count
+The card carries mean_excess_pct and median_excess_pct beside the hit count, both measured as the stock's
+5-session return minus the EGX30's over the same window. A low hit rate with small hits and large misses
+must not read like a mild problem. Median sits next to the mean so one outlier cannot carry the story.
