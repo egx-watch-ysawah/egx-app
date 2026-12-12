@@ -124,7 +124,7 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   const foot2 = <>{startLine}<p style={note}>سعر النطاق من <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(en[0].price_date)}.</p><p style={note}>مش توصية بشراء أو بيع.</p></>;
   const oneLine = <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} style={{ width: '100%', minHeight: 48, display: 'flex', alignItems: 'center', gap: 10, background: 'transparent', border: 0, padding: 0, color: '#e6e9ee', font: 'inherit', cursor: 'pointer', textAlign: 'start' }}>
     <b style={{ fontSize: 17 }}>نتيجتنا</b>
-    <span style={{ flex: 1, fontSize: 13, color: '#b4bac4' }}><bdi dir="ltr">{nT}</bdi> سهم نطاقه اتسجل، {nR === 0 ? 'ولسه ولا نتيجة' : <>واتحسم <bdi dir="ltr">{nR}</bdi></>}{rcOk ? <> · <bdi dir="ltr">{T(sigResolved)}</bdi> من <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة اتقيّمت</> : null}</span>
+    <span style={{ flex: 1, fontSize: 13, color: '#b4bac4' }}><bdi dir="ltr">{nT}</bdi> سهم نطاقه اتسجل، {nR === 0 ? 'ولسه مفيش ولا سهم منهم عدّى عليه 20 جلسة' : <>واتحسم <bdi dir="ltr">{nR}</bdi> منهم بعد 20 جلسة</>}{rcOk ? <> · <bdi dir="ltr">{T(sigResolved)}</bdi> من <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة اتقيّمت</> : null}</span>
     <span aria-hidden="true" style={{ color: '#25b896', fontSize: 16 }}>{open ? '⌃' : '⌄'}</span></button>;
   return <section style={{ ...card, padding: open ? card.padding : '4px 14px' }} aria-label="نتيجتنا">
     {!open ? oneLine : <>
