@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLivePrices, FILE_STALE_MIN } from './livepx';
+import { predatesClose } from './feed';
 // Same engine as egx.py + mkindex.py (RSI, MACD, SMA50/200, ATR, votes, scenario levels). With no history file it only builds the price-only stock.
 const r = (x: number, n: number) => { const p = Math.pow(10, n); return Math.round((x + Number.EPSILON * Math.sign(x)) * p) / p; };
 function ewm(x: number[], alpha: number): number[] {
@@ -25,7 +26,7 @@ export function buildStock(code: string, name: string, raw: any[], quote?: any, 
   rows.sort((a, b) => a[0] < b[0] ? -1 : 1);
   const y = new Date(today); y.setFullYear(y.getFullYear() - 3); const lim = y.toISOString().slice(0, 10);
   rows = rows.filter(x => x[0] >= lim && x[5] > 0 && Number.isFinite(x[4]));
-  if (rows.length < 60) return { s: { name, ok: true, nohist: true, close: r(+(quote && quote.last_price) || 0, 3), date: String((quote && quote.as_of) || '').slice(0, 10), chg5: NaN, chg20: NaN, chg60: NaN, rsi: NaN, votes: {}, volx: NaN, plan: { entry: 0, stop: 0, target: 0, trail: 0, tv: 0 }, fire: [], bars: [], hi52: NaN, lo52: NaN, historyCount: rows.length, source: 'https://startamarkets.com/symbol/' + code + '/history', sourceName: 'Starta Markets', qualityChecked: true, auto: true, client: true } };
+  if (rows.length < 60) return { s: { name, ok: true, nohist: true, close: r(+(quote && quote.last_price) || 0, 3), date: String((quote && quote.as_of) || '').slice(0, 10), snap: !!quote, snapAt: String((quote && (quote.quote_at || quote.as_of)) || ''), snapPreClose: predatesClose(String((quote && (quote.quote_at || quote.as_of)) || '')), chg5: NaN, chg20: NaN, chg60: NaN, rsi: NaN, votes: {}, volx: NaN, plan: { entry: 0, stop: 0, target: 0, trail: 0, tv: 0 }, fire: [], bars: [], hi52: NaN, lo52: NaN, historyCount: rows.length, source: 'https://startamarkets.com/symbol/' + code + '/history', sourceName: 'Starta Markets', qualityChecked: true, auto: true, client: true } }; // a price-only stock is built from the snapshot: it carries the price's own time and whether it predates the close, so the card it feeds can say what it holds
   const short = rows.length < 260;
   const O = rows.map(x => x[1]), H = rows.map(x => x[2]), Lw = rows.map(x => x[3]), C = rows.map(x => x[4]), V = rows.map(x => x[5]);
   let jumps = 0; for (let i = 1; i < C.length; i++) if (Math.abs(C[i] / C[i - 1] - 1) > 0.25) jumps++;
@@ -66,7 +67,7 @@ export function buildStock(code: string, name: string, raw: any[], quote?: any, 
 }
 
 const FEEDSYM: Record<string, string> = {};
-export type StartaFull = { symbol: string; name_ar: string; name_en: string; sector_name: string; last_price: number; prev_close: number; change_percent: number; volume: number; market_cap: number | null; pe_ratio: number | null; pb_ratio: number | null; high: number; low: number; open_price: number; high_52w: number | null; low_52w: number | null; as_of: string; is_stale: boolean };
+export type StartaFull = { symbol: string; name_ar: string; name_en: string; sector_name: string; last_price: number; prev_close: number; change_percent: number; volume: number; market_cap: number | null; pe_ratio: number | null; pb_ratio: number | null; high: number; low: number; open_price: number; high_52w: number | null; low_52w: number | null; as_of: string; quote_at?: string; is_stale: boolean }; // quote_at: the price's own time from the live file, when the file carries one
 // Stocks with no prebuilt idx/<CODE>.json: no history file means no computed analysis. The page gets the live row from live_prices.json (same shared store), shown as a price-only stock.
 export function useClientStock(code: string, enabled: boolean) {
   const file = useLivePrices();
@@ -75,7 +76,7 @@ export function useClientStock(code: string, enabled: boolean) {
     if (!file) return { done: false };
     const x: any = file.prices[code]; const hb = file.held_back && file.held_back[code];
     if (!x || !(x.price > 0) || hb) return { done: true, fail: 'السهم ده مش في بيانات الأسعار دلوقتي.', row: null };
-    const row: StartaFull = { symbol: code, name_ar: '', name_en: code, sector_name: '', last_price: x.price, prev_close: x.prev > 0 ? x.prev : 0, change_percent: x.has_ref === false || !(x.prev > 0) || !Number.isFinite(x.chg) ? (null as any) : x.chg, volume: Number.isFinite(x.volume) ? x.volume : 0, market_cap: null, pe_ratio: null, pb_ratio: null, high: 0, low: 0, open_price: 0, high_52w: null, low_52w: null, as_of: file.fetched_at_utc, is_stale: (Date.now() - Date.parse(file.fetched_at_utc)) / 60000 > FILE_STALE_MIN };
+    const row: StartaFull = { symbol: code, name_ar: '', name_en: code, sector_name: '', last_price: x.price, prev_close: x.prev > 0 ? x.prev : 0, change_percent: x.has_ref === false || !(x.prev > 0) || !Number.isFinite(x.chg) ? (null as any) : x.chg, volume: Number.isFinite(x.volume) ? x.volume : 0, market_cap: null, pe_ratio: null, pb_ratio: null, high: 0, low: 0, open_price: 0, high_52w: null, low_52w: null, as_of: file.fetched_at_utc, quote_at: Number((x as any).ut) > 0 ? new Date(Number((x as any).ut) * 1000).toISOString() : file.fetched_at_utc, is_stale: (Date.now() - Date.parse(file.fetched_at_utc)) / 60000 > FILE_STALE_MIN };
     const b = buildStock(code, code, [], row, undefined);
     return 's' in b ? { done: true, s: b.s, row } : { done: true, fail: b.fail, row };
   }, [code, enabled, file]);
