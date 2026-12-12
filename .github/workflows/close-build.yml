@@ -219,12 +219,12 @@ jobs:
       # session and printed SKIP on every later day, exiting 0 with no assertion. All three are gone.
       # The suites now run through scripts/card_test_gate.py, which records each suite's exit code and assertion
       # count and FAILS THIS STEP when a suite executes no assertion at all: an empty run is the one result that looks
-      # exactly like a pass. The verdict gate (--verdict, a red suite fails the build) stays off until v55 is green;
-      # its two remaining failures are the notnear token that the build understands and multiples.ts does not, which
-      # is app code, not this step. When v55 goes green, add --verdict here and nothing else changes.
-      - name: 7a. Card tests, exit code and assertion count per suite, and a suite that asserts nothing fails the build
+      # exactly like a pass. The verdict gate is ON: a suite that asserts and fails now fails the build, which this
+      # step could not do while v55 was red on the notnear token in multiples.ts. multiples.ts learned the token in
+      # 539ccc969e, v55 has been 48 of 48 with no skips since, and test_notnear runs inside the gate with it.
+      - name: 7a. Card tests, exit code and assertion count per suite, and a suite that asserts nothing fails the build, and with --verdict a red one does too
         if: steps.gate.outputs.run == 'true'
-        run: python3 scripts/card_test_gate.py
+        run: python3 scripts/card_test_gate.py --verdict
       # Its own step, and it gates: the whole defect was a guard with no reader and a gate that cannot fail, so a
       # narrow check that names codes must not live inside the gate above, which reports a red suite and moves on.
       - name: 7a2. A missing list cannot state a policy (gating)
