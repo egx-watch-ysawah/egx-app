@@ -11,6 +11,16 @@ import { inSessionNow } from '../feed';
 import { loadPbCard, PB_FAILED } from '../pbcard';
 // A price dated today while the session is open can only be a live price (a stored close never carries today's date before the close), so it is not called a close.
 const priceWord = (pdt: any): string => (inSessionNow() && String(pdt || '').slice(0, 10) === new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) ? 'آخر سعر ' : 'إقفال ');
+// A price handed to the card can be a snapshot taken before the session close (a delayed feed's last trade, or a price-only
+// stock built from the live file). The card can only say what it was handed, so what the price is gets carried with it:
+// Snap.at is the price's own time and Snap.preClose says it predates the close. One function decides the sentence, and
+// both card layouts read it, so a snapshot can never be printed as a close and a real close is never demoted to a snapshot.
+export type Snap = { at?: string; preClose?: boolean };
+const snapDmHm = (iso?: string): string => { const d = iso ? new Date(iso) : null; return d && !isNaN(+d) ? d.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }) : ''; };
+export function priceLine(pdt: string, snap?: Snap): { word: string; date: string } {
+  if (snap && snap.preClose === true) return { word: 'لقطة ', date: snapDmHm(snap.at) }; // a price taken before the close, with its own time
+  return { word: priceWord(pdt), date: dateAr(pdt) }; // a close, named by its date
+}
 
 // Decision card for one stock, inside the الفني tab. Reads the same fair-value file the fair-value tab reads.
 const DAYS = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
@@ -93,7 +103,8 @@ const NOR = (st: string, ms: string) => (st === 'non_egp' ? 'النطاق بال
 const T = (t: any) => String(t == null ? '' : t).split(/(\d[\d.,]*%)/).map((x, i) => (i % 2 ? <bdi key={i} dir="ltr">{x}</bdi> : x));
 const U = (w: string) => (w ? ' ' + w : ''); // a currency word only when a data source states it, so no stray space when there is none
 // the six individually studied stocks (file carries its own Arabic lines); the card only lays them out
-function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, src }: { d: any; price: number | null; pdt: string; prev?: number; style: any; head: any; foot: any; stl?: string; stlTr?: boolean; nt?: boolean; src?: string }) {
+function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, src, snap }: { d: any; price: number | null; pdt: string; prev?: number; style: any; head: any; foot: any; stl?: string; stlTr?: boolean; nt?: boolean; src?: string; snap?: Snap }) {
+  const pl = priceLine(pdt, snap);
   const cw = useCur(String(d.code || '')).word; // no currency word when the status file has none for this code; never a default of جنيه
   const [slimR, setSlimR] = useState<any>(null); useEffect(() => { let on = true; Promise.resolve(loadSlim()).then((x: any) => on && setSlimR(x)).catch(() => {}); return () => { on = false; }; }, []);
   const prov = provisionalView(slimOf(slimR, String(d.code || ''))); // data flags price_provisional / direction_withheld, null on old data
@@ -191,7 +202,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   return <section className="dc" aria-label="ملخص القرار">{style}{head}
     <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg && !holdNo ? 'نطاق تقريبي' : elsewhere ? 'النطاق في الخلاصة' : 'مفيش نطاق'}</span>{elsewhere || !tag ? null : <span className="dc-pbt w">{tag}</span>}</div>
     {holdNo || methodWithdrawn ? null : <p className="dc-ft" style={{ marginTop: 8 }}>{T(d.method_ar)}</p>}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.low_label ? <p className="dc-ft">الحد الأدنى: {T(mlab.low_label)}</p> : null}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.high_label ? <p className="dc-ft">الحد الأعلى: {T(mlab.high_label)}</p> : null}
-    {price != null && pdt ? <div className="dc-px"><N v={price} /><small>{cw}{nt ? '، آخر إقفال عندنا ' + dateAr(pdt).split(' ').slice(1).join(' ') + (src ? ' حسب ' + src : '') + '، وتاريخ آخر تداول مش معروف' : '، ' + (prov && !holdFl ? prov.label : priceWord(pdt) + dateAr(pdt))}{holdFl ? ' (قيد التأكيد)' : ''}</small>{d && typeof (d as any).feed_status_ar === 'string' && String((d as any).feed_status_ar).trim() ? <p className="dc-ft" style={{ color: '#f0b429' }}>{String((d as any).feed_status_ar)}</p> : null}</div> : null}
+    {price != null && pdt ? <div className="dc-px"><N v={price} /><small>{cw}{nt ? '، آخر إقفال عندنا ' + dateAr(pdt).split(' ').slice(1).join(' ') + (src ? ' حسب ' + src : '') + '، وتاريخ آخر تداول مش معروف' : '، ' + (prov && !holdFl ? prov.label : pl.word + pl.date)}{holdFl ? ' (قيد التأكيد)' : ''}</small>{d && typeof (d as any).feed_status_ar === 'string' && String((d as any).feed_status_ar).trim() ? <p className="dc-ft" style={{ color: '#f0b429' }}>{String((d as any).feed_status_ar)}</p> : null}</div> : null}
     {show ? <div className="dc-rg">نطاق تقريبي: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b>{U(cw)}.</div> : null}
     {show ? <div className="dc-ft">مقارنة بأقران، مش قيمة عادلة للسهم.</div> : null}
     {show && rg.low !== rg.high ? <><div className="dc-bar" role="img" aria-label="السعر مقابل النطاق">
@@ -218,7 +229,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   </section>;
 }
 
-function PBCard({ code, close, date: dt, prev }: { code: string; close?: number; date?: string; prev?: number }) {
+function PBCard({ code, close, date: dt, prev, snap }: { code: string; close?: number; date?: string; prev?: number; snap?: Snap }) {
   const [d0, setD] = useState<any>(undefined); const [rt, setRt] = useState(0);
   const d = d0 && typeof d0.price === 'string' && d0.price.trim() !== '' && isFinite(Number(d0.price)) ? { ...d0, price: Number(d0.price) } : d0;
   const stx = useStatus(code);
@@ -243,7 +254,7 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
     const fst = sp && (blk0 || ['dormant', 'thin'].includes(stx.status)) && ddiff(spd, sess) > 14 ? spd : '';
     const blk = blk0 || !!fst;
     const bpx = blk ? (sp ? sp.last_close : null) : live ? close! : d.price; const bdt = blk ? (sp ? spd : '') : live ? date : String(d.price_date || d.as_of || '');
-    return <Final6 d={d} price={bpx} pdt={bdt} prev={blk ? undefined : prev} stl={fst} stlTr={!!(sp && sp.last_traded)} nt={!!(blk && sp && !sp.last_traded)} src={stx && typeof stx.status_ar === 'string' && stx.status_ar.indexOf('African Markets') >= 0 && sp && !sp.last_traded ? 'African Markets' : ''} style={style} head={<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>} foot={<p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>} />;
+    return <Final6 d={d} price={bpx} pdt={bdt} snap={snap} prev={blk ? undefined : prev} stl={fst} stlTr={!!(sp && sp.last_traded)} nt={!!(blk && sp && !sp.last_traded)} src={stx && typeof stx.status_ar === 'string' && stx.status_ar.indexOf('African Markets') >= 0 && sp && !sp.last_traded ? 'African Markets' : ''} style={style} head={<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>} foot={<p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>} />;
   }
   const method = d && d.method ? String(d.method) : 'pb_peers';
   const hist = method === 'price_history_52w', usd = !!d && (d.currency === 'USD' || method === 'usd_pb_peers');
@@ -254,12 +265,13 @@ function PBCard({ code, close, date: dt, prev }: { code: string; close?: number;
   const eff = date || (fpx != null ? String(d.price_date || d.as_of || '') : '');
   const price = sp ? sp.last_close : stx ? null : fpx != null ? fpx : usd ? (d && typeof d.price === 'number' ? d.price : null) : (typeof close === 'number' && close > 0 ? close : null);
   const pdt = sp ? spd : usd ? String(d && d.as_of || '') : eff;
+  const pl = priceLine(pdt, snap); // what the price on this card is: a close, or a snapshot with its own time
   const head = <div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>;
   const foot = <p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>;
   const placeholder = (!stx || stx.status === 'no_trades_in_data') && !!d && d.method === 'none' && (Array.isArray(d.review_flags) ? d.review_flags : []).some((f: any) => /52-week low = high = last price/.test(String(f)));
   const newl = !!d && !!d.single_source && d.single_source.is_single_source === true;
   const sinceFirst = !!d && d.range_label === 'since_first_trade';
-  const px = !placeholder && price != null && pdt ? <div className="dc-px"><N v={price} /><small>{U(unit)}، {usd ? 'سعر ' : priceWord(pdt)}{dateAr(pdt)}</small>{newl || (sp && stx && stx.status === 'new_listing') ? <p className="dc-ft">السعر من مصدر واحد.</p> : null}{d && typeof (d as any).feed_status_ar === 'string' && String((d as any).feed_status_ar).trim() ? <p className="dc-ft" style={{ color: '#f0b429' }}>{String((d as any).feed_status_ar)}</p> : null}</div> : null;
+  const px = !placeholder && price != null && pdt ? <div className="dc-px"><N v={price} /><small>{U(unit)}، {usd ? 'سعر ' : pl.word}{pl.date}</small>{newl || (sp && stx && stx.status === 'new_listing') ? <p className="dc-ft">السعر من مصدر واحد.</p> : null}{d && typeof (d as any).feed_status_ar === 'string' && String((d as any).feed_status_ar).trim() ? <p className="dc-ft" style={{ color: '#f0b429' }}>{String((d as any).feed_status_ar)}</p> : null}</div> : null;
   const rg = d && d.range && typeof d.range.low === 'number' && typeof d.range.high === 'number' ? d.range : null;
   const neg = !!d && !!rg && !hist && (rg.low <= 0 || (typeof d.own_bvps === 'number' && d.own_bvps <= 0));
   if (!d || !rg || neg) {
@@ -343,8 +355,8 @@ const B3 = ["UEGC", "ASCM", "LCSW", "CSAG", "OFH", "ARAB", "COSG", "POUL", "PRCL
 const B4 = ["AALR", "ACAMD", "ACAP", "ACFR", "ACGC", "ADCI", "ADPC", "ADRI", "AFDI", "AFMC", "AIDC", "AJWA", "ALUM", "AMES", "AMII", "AMPI", "APSW", "AREH", "AXPH", "BIDI", "BIGP", "BINV", "BIOC", "BQDC", "CAED", "CANA", "CCRS", "CEFM", "CERA", "CFGH", "CICH", "CIRA", "COPR", "CPCI", "CPME", "CRST", "DEIN", "DGTZ", "DOMT", "DTPP", "EALR", "EASB", "EBSC", "ECAP", "EDFM", "EEII", "EFIC", "EGAS", "EGBE", "EGOTH", "EGREF", "EGSA", "ELNA", "ELWA", "EOSB", "EPCO", "FAIT", "FAITA", "FCMD", "FERC", "FIRE", "FNAR", "FTNS", "GGCC", "GGRN", "GIHD", "GMCI", "GRCA", "GSSC", "GTEX", "GTWL"];
 const B5 = ["MASR", "BONY", "HRHO", "UNIP", "PHAR", "ORHD", "HALN", "HBCO", "IBCT", "ICID", "ICLE", "IFAP", "INEG", "INFI", "IRON", "KORA", "KRDI", "KWIN", "KZPC", "LUTS", "MAAL", "MBEG", "MEGM", "MENA", "MFSC", "MHOT", "MICH", "MILS", "MIPH", "MISR", "MITR", "MMAT", "MMHC", "MOIL", "MOIN", "MOSC", "NAHO", "NAPR", "NARE", "NBCC", "NEDA", "NFCI", "NHPS", "NINH", "NMIN", "OCPH", "ODIN", "OLFI", "PHGC", "PHTV", "POCO", "PRMH", "QNBE", "RACC", "RAKT", "RKAZ", "ROTO", "RREI", "RTVC", "RUBX", "SAUD", "SCFM", "SCTS", "SEIG", "SIEG", "SMFR", "SNFC", "SPIN", "SPMD", "SUGR", "TALM", "TANM", "TRTO", "TWSA", "TYCN", "UBEE", "UEFM", "UNIT", "UPMS", "UTOP", "VERT", "WCDF", "WKOL", "COMI", "MLIC"];
 export const CARD_ON = new Set<string>([...B2, ...B3, ...B4, ...B5]);
-export function DecisionCard({ code, close, date, prev }: { code: string; close?: number; date?: string; prev?: number }) {
-  return guarded(code)?<ClosedValuation code={code}/>:<PBCard code={code} close={close} date={date} prev={prev} />;
+export function DecisionCard({ code, close, date, prev, snap }: { code: string; close?: number; date?: string; prev?: number; snap?: Snap }) {
+  return guarded(code)?<ClosedValuation code={code}/>:<PBCard code={code} close={close} date={date} prev={prev} snap={snap} />;
 }
 
 export function Final6(props:any){return guarded(props.d?.code)?<ClosedValuation code={props.d.code}/>:<LegacyFinal6 {...props}/>;}
