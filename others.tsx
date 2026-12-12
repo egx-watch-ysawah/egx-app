@@ -14,7 +14,7 @@ import { useLivePrices, wildRow, IDXREF, FILE_STALE_MIN, heldTailAr, noPriceWhyA
 import { useLiveStore, quote, storeStamp, cairoYMD } from './livestore';
 import { loadStoreIndex } from './storeindex';
 import { tvFinalWord } from './tvclose';
-import { inSessionNow, marketOpenNow, isTradingDay, SESSION_CLOSE, baseCloseDate } from './feed';
+import { inSessionNow, marketOpenNow, isTradingDay, SESSION_CLOSE, baseCloseDate, predatesClose } from './feed';
 import { LivePrice } from './ui2026/LivePrice';
 import { NEW } from './page';
 import { xList } from './ui2026/ExplainLists';
@@ -80,10 +80,10 @@ export function OthersList() {
       // A closed session's row prints that session's close. The feed's own quote can predate the 14:30 close (the writer snapshots a delayed feed),
       // so a quote stamped before SESSION_CLOSE is not a close: the row takes the store's close for that session and the store's own previous close
       // for the change. No store row for that session means the row is left exactly as it was; nothing is substituted for a missing close.
-      const qt = typeof v.ut === 'number' && v.ut > 0 ? cairoYMD(new Date(v.ut * 1000).toISOString()) : null;
+      const qt = predatesClose(typeof v.ut === 'number' && v.ut > 0 ? new Date(v.ut * 1000).toISOString() : ff.fetched_at_utc); // the quote's own time, one rule with closedQuote and the card
       const sid: any = sIdx ? sIdx[r.symbol] : null;
       const sOk = !!(sid && String(sid.date || '') === String(v.date || '') && Number.isFinite(sid.close) && sid.close > 0);
-      if (qt && qt.m < SESSION_CLOSE) { if (!sOk) {
+      if (qt) { if (!sOk) {
         // The snapshot's quote is stamped before the 14:30 close (the feed is delayed), so it is not a close: the price stays a snapshot
         // price. The change is still real arithmetic against the snapshot's own previous close, so it is measured from it, with the same
         // checks the close path uses: the writer says has_ref false when it has no previous close, and the base must agree with the store's
