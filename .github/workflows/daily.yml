@@ -94,6 +94,8 @@ jobs:
           git diff --cached --quiet || (git commit -m "index data refresh" && git pull --rebase --autostash -q && git push)
       - name: Ready list and page files must match, second check on the tree about to be built (the data refresh and rebases can change it)
         run: python3 test_ready_pages.py . ${{ github.event_name == 'push' && '--allow-unlisted' || '' }}
+      - name: Every ready code must draw a decision card (fails the build, names the codes)
+        run: python3 scripts/check_decision_cards.py .
       - run: pip install pillow && python make_icons.py
       - run: npm install && npm run build
       - uses: actions/upload-pages-artifact@v3
