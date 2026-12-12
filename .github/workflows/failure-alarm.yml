@@ -63,9 +63,9 @@ jobs:
           {
             echo "Workflow: $WF"
             echo "Run: $RUN"
-            echo "Failing step: ${{ STEP:-unknown }}"
+            echo "Failing step: ${STEP:-unknown}"
             echo "Head commit: $HEAD"
-            echo "The site is still serving: ${{ LIVE:-could not read the live page }}"
+            echo "The site is still serving: ${LIVE:-could not read the live page }}"
             echo
             echo "A run that commits and then fails leaves its commit on main unbuilt, because the build only fires for a"
             echo "successful run. If this workflow writes data, check whether its commit landed and whether the site is behind it."
