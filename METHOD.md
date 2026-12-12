@@ -27,3 +27,11 @@ in the card, not inside total_matured and not as missing data.
 The card carries mean_excess_pct and median_excess_pct beside the hit count, both measured as the stock's
 5-session return minus the EGX30's over the same window. A low hit rate with small hits and large misses
 must not read like a mild problem. Median sits next to the mean so one outlier cannot carry the story.
+
+## Card rule 14 - a session file is not the fire list
+The flow file published for a session is a snapshot, not the whole market: the 10 December 2026 file carries 95 stocks of 221.
+Absence from it proves nothing, so the fire list comes from the per-code flow_combo_<CODE>.json files, deduped the way the app
+dedupes (no re-fire within five sessions). VLMRA fired on 26 November - its combo dates run 2026-03-12, 2026-04-22, 2026-09-02,
+2026-11-26 - and the 10 December file itself names it with lastFire 2026-11-26 and sessionsSinceLastFire 10. A rebuild that read
+only session files dropped VLMRA, and would drop every other code the snapshot left out. Three sources agree on that fire: the
+per-code combo file, the session file's own row, and the store bar the signal was computed on.
