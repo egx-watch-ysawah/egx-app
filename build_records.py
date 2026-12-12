@@ -127,7 +127,7 @@ for day in sorted(fires):
 
 path = os.path.join(out, 'records.csv')
 with open(path, 'w', encoding='utf-8', newline='') as f:
-    w = csv.writer(f)
+    w = csv.writer(f, lineterminator='\n')
     w.writerow(['session', 'symbol', 'fire_close', 'close_h5', 'ret_h5', 'bench_ret_h5', 'hit', 'source_h5', 'status'])
     w.writerows(rows)
 
