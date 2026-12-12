@@ -112,6 +112,13 @@ const cairoDay = () => T(new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Ca
 // a longer fuse. An event whose line is not written prints that, never a status word.
 import NEWS from '../gold_news_events.json';
 
+// The two calls the Fed row makes, kept pure so a test can hold them: whether the effective rate the odds are
+// measured against sits inside the band in force, and what a given probability is allowed to be called.
+// A probability of exactly 50 is not a view in either direction: the market is split, and the row says so.
+export const oddsHonest = (band: { lower: number; upper: number }, effRate: number) =>
+  Number.isFinite(effRate) && effRate >= band.lower && effRate <= band.upper;
+export const oddsWord = (p: number) => (p > 50 ? 'السوق شايف رفع' : p === 50 ? 'السوق منقسم' : 'السوق شايف تثبيت');
+
 // Overview block: price now, US rate, next event, chart. No verdict, no strength rating.
 export function VerdictVisual() {
   const g = useGoldPx();
@@ -125,7 +132,11 @@ export function VerdictVisual() {
   // (post-meeting implied rate - FRED DFF effective rate) / 25bp, so while DFF's observation is older than the band in
   // force, a decision already taken reads as a fresh hike priced at 100%. Keyed on the dates, not on a day count, so
   // the row returns by itself the moment FRED publishes and nobody has to notice.
-  const dffCurrent = !!(m && fw0 && String((fw0 as any).effThrough || '') >= String(m.fedRate.through));
+  // The test is on the value, not on the date: FRED's DFF series lags the target-band series by a business day,
+  // so a date comparison hid the row on ordinary days. What the guard was built for is an effective rate that
+  // sits outside the band in force (3.89 under a 4.00-4.25 band read as a fresh hike priced at 100%); that is
+  // what this catches, and a rate inside the band means the odds are measured against the band in force.
+  const dffCurrent = !!(m && fw0 && oddsHonest(m.fedRate, Number((fw0 as any).effRate)));
   const fw = fw0 && fw0.meeting > cairoToday && dffCurrent ? fw0 : null;
   const ldec = m && (m as any).lastDecision && /^\d{4}-\d{2}-\d{2}$/.test(String((m as any).lastDecision.date)) && (m as any).lastDecision.date <= cairoToday ? (m as any).lastDecision : null;
   const meetD = fw ? fw.meeting : ldec ? ldec.date : null; // no meeting date when the macro file is missing: an absent date is honest, a fixed one is not
@@ -141,9 +152,9 @@ const decWord = (d: any) => { const bp = Number(d.changeBp) || 0; const band = N
       <div className="gf-e3">{fw && meetD && <span className="gf-dd"><b dir="ltr">{dd(meetD)}</b><small>يوم</small></span>}
         <div><b>{'قرار الفيدرالي' + (meetD ? ' · ' + wdLine(meetD) : '')}</b>
           {fw ? <>
-            <div className="gf-rf"><b dir="ltr" className="gr">{'~' + fw.hikeProb + '%'}</b><small>احتمال الرفع: {fw.hikeProb >= 50 ? 'السوق شايف رفع' : 'السوق شايف تثبيت'} (محسوبة من عقود الفايدة {fw.contract || ''}، {arD(fw.contractThrough)})</small></div>
+            <div className="gf-rf"><b dir="ltr" className="gr">{'~' + fw.hikeProb + '%'}</b><small>احتمال الرفع: {oddsWord(fw.hikeProb)} (محسوبة من عقود الفايدة {fw.contract || ''}، {arD(fw.contractThrough)})</small></div>
             <div className="gf-bt gf-p" dir="ltr"><div className="gf-bf" style={{ width: fw.hikeProb + '%' }} /></div>
-            {fw.hikeProb >= 50 ? <p className="gf-e">الفايدة العالية بتضغط على الذهب.</p> : null}</>
+            {fw.hikeProb > 50 ? <p className="gf-e">الفايدة العالية بتضغط على الذهب.</p> : null}</>
           : ldec ? <div className="gf-rf"><b dir="ltr" className="gr">{decWord(ldec)}</b></div>
           : <div className="gf-rf"><small>مفيش نسبة دلوقتي</small></div>}
         </div></div>
