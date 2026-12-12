@@ -19,6 +19,13 @@ type SigLedger = { launched_at?: string; updated_at?: string; counters?: { disco
 let PS: Promise<SigLedger | null> | null = null;
 const loadSignals = (): Promise<SigLedger | null> => PS || (PS = fetch('signals_live_ledger.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
 const useSignals = () => { const [f, setF] = useState<SigLedger | null | undefined>(undefined); useEffect(() => { let on = true; loadSignals().then(x => on && setF(x)); return () => { on = false; }; }, []); return f; };
+// The result card (result_card.json) is the only file that knows how many signals have matured and how many of those were right.
+// The home card reads its numbers from here, so the number a reader sees and the number in the file cannot differ. If the file is
+// missing or carries no counts, the signal line is not shown at all rather than falling back to a second, hand-kept count.
+type ResultCard = { as_of?: string; session_date?: string; total_matured?: number; total_hits?: number; total_pending?: number; min_for_verdict?: number; state?: string; method_note_ar?: string };
+let PC: Promise<ResultCard | null> | null = null;
+const loadCard = (): Promise<ResultCard | null> => PC || (PC = fetch('result_card.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
+const useCard = () => { const [f, setF] = useState<ResultCard | null | undefined>(undefined); useEffect(() => { let on = true; loadCard().then(x => on && setF(x)); return () => { on = false; }; }, []); return f; };
 const isN = (v: any): v is number => typeof v === 'number' && isFinite(v);
 // Removed codes (removedCodes.ts) never count in the box: the code is gone from the app, so its ledger rows would otherwise keep an invisible stock in the totals. Same list the universe builders filter with.
 export const countedEntries = (L: any) => (L && Array.isArray(L.entries) ? L.entries : []).filter((e: any) => e && e.code && !isRemoved(e.code));
@@ -41,7 +48,7 @@ const T = (n: number) => <bdi dir="ltr">{n.toLocaleString('en-US')}</bdi>;
 const sig = (n: number) => (n === 1 ? 'إشارة واحدة' : n === 2 ? 'إشارتين' : n >= 3 && n <= 10 ? 'إشارات' : 'إشارة');
 
 export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
-  const f = useLedger(); const sg = useSignals(); const [info, setInfo] = useState(false); const [open, setOpen] = useState(!!initialOpen);
+  const f = useLedger(); const RC = useCard(); const [info, setInfo] = useState(false); const [open, setOpen] = useState(!!initialOpen);
   if (f === undefined) return null;
   const allEn = countedEntries(f);
   const en = allEn.filter(e => e.status !== 'excluded_event');
@@ -82,16 +89,15 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   // ---- signals group (same card, its own measurement) ----
   // The ledger's counters leave out fires whose close is still قيد التأكيد (price_unconfirmed); the rows include them.
   // One number per reader: the counters, and the excluded fires are named rather than dropped.
-  const se = sg && Array.isArray(sg.entries) ? sg.entries : [];
-  const sc = sg && sg.counters ? sg.counters : null;
-  const sigUnconf = se.filter(x => (x as any).price_unconfirmed === true).length;
-  const sigWorked = sc && isN(sc.worked) ? sc.worked : se.filter(x => x.status === 'worked').length;
-  const sigFailed = sc && isN(sc.failed) ? sc.failed : se.filter(x => x.status === 'failed').length;
-  const sigPending = sc && isN(sc.pending) ? sc.pending : se.filter(x => x.status === 'pending').length;
-  const sigCounted = sigWorked + sigFailed + sigPending;
-  const sigResolved = sigWorked + sigFailed;
-  const sigMin = 30;
-  const sigBlock = sg === undefined ? null : !se.length
+  const rcOk = !!(RC && isN(RC.total_matured) && isN(RC.total_hits) && RC.total_hits <= RC.total_matured);
+  const sigCounted = rcOk ? (RC!.total_matured as number) : 0;
+  const sigResolved = rcOk ? (RC!.total_hits as number) : 0;
+  const sigWorked = sigResolved;
+  const sigFailed = Math.max(0, sigCounted - sigResolved);
+  const sigPending = RC && isN(RC.total_pending) ? (RC.total_pending as number) : 0;
+  const sigMin = RC && isN(RC.min_for_verdict) && (RC.min_for_verdict as number) > 0 ? (RC.min_for_verdict as number) : 30;
+  const sigMethod = RC && typeof RC.method_note_ar === 'string' && RC.method_note_ar.trim() ? RC.method_note_ar : null;
+  const sigBlock = RC === undefined ? null : !rcOk
     ? <p style={{ fontSize: 13, color: '#b4bac4', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>إشارات شرارة: لسه مفيش إشارات مسجلة.</p>
     : <div style={{ margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>
         <p style={{ fontSize: 13, color: '#e6e9ee', margin: '0 0 6px' }}>إشارات شرارة: <bdi dir="ltr">{T(sigResolved)}</bdi> من <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة اتقيّمت</p>
@@ -101,7 +107,7 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
           <div style={box}><b style={big}>{T(sigPending)}</b><span style={sm}>لسه في المدة</span></div>
         </div>
         <div style={sm}>{sigResolved < sigMin ? <>لسه بدري نحكم: محتاجين حوالي <bdi dir="ltr">{T(sigMin)}</bdi> إشارة خلص وقتها قبل ما نعرض نسبة.</> : null}</div>
-        {sigUnconf > 0 ? <div style={{ ...sm, marginTop: 4 }}>وفيه <bdi dir="ltr">{T(sigUnconf)}</bdi> {sig(sigUnconf)} على إقفال قيد التأكيد، مش داخلة العدّ.</div> : null}
+        {sigMethod ? <div style={{ ...sm, marginTop: 4 }}>{sigMethod}</div> : null}
       </div>;
   const none = !outR.length && !inR.length;
   const nT = en.length, nR = res.length;
@@ -118,7 +124,7 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   const foot2 = <>{startLine}<p style={note}>سعر النطاق من <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(en[0].price_date)}.</p><p style={note}>مش توصية بشراء أو بيع.</p></>;
   const oneLine = <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} style={{ width: '100%', minHeight: 48, display: 'flex', alignItems: 'center', gap: 10, background: 'transparent', border: 0, padding: 0, color: '#e6e9ee', font: 'inherit', cursor: 'pointer', textAlign: 'start' }}>
     <b style={{ fontSize: 17 }}>نتيجتنا</b>
-    <span style={{ flex: 1, fontSize: 13, color: '#b4bac4' }}><bdi dir="ltr">{nT}</bdi> سهم نطاقه اتسجل، {nR === 0 ? 'ولسه ولا نتيجة' : <>واتحسم <bdi dir="ltr">{nR}</bdi></>}{se.length ? <> · <bdi dir="ltr">{T(sigResolved)}</bdi> من <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة اتقيّمت</> : null}</span>
+    <span style={{ flex: 1, fontSize: 13, color: '#b4bac4' }}><bdi dir="ltr">{nT}</bdi> سهم نطاقه اتسجل، {nR === 0 ? 'ولسه ولا نتيجة' : <>واتحسم <bdi dir="ltr">{nR}</bdi></>}{rcOk ? <> · <bdi dir="ltr">{T(sigResolved)}</bdi> من <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة اتقيّمت</> : null}</span>
     <span aria-hidden="true" style={{ color: '#25b896', fontSize: 16 }}>{open ? '⌃' : '⌄'}</span></button>;
   return <section style={{ ...card, padding: open ? card.padding : '4px 14px' }} aria-label="نتيجتنا">
     {!open ? oneLine : <>
@@ -133,7 +139,7 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
         <p style={{ margin: '8px 0 0', color: '#a5aab2' }}>الـ<bdi dir="ltr">{min}</bdi> دي الحد اللي بنحكم عنده في كل مجموعة، عشان الرقم يبقى له معنى.</p>
         <p style={{ margin: '8px 0 0', color: '#a5aab2' }}>الحكم على الإشارة بيتحسب من الإقفال: صح لو السعر قفل على +5% أو أكتر قبل -5%، وغلط لو العكس، خلال 20 جلسة من ظهورها.</p>
         {foot2}
-        <p style={{ margin: '4px 0 0', color: '#a5aab2' }}>آخر تحديث للإشارات: {dmy(sg && sg.updated_at)}{sg && sg.counters && isN(sg.counters.discovered_stocks) ? <> · <bdi dir="ltr">{T(sg.counters.discovered_stocks)}</bdi> سهم طلعت منهم إشارة</> : null}</p>
+        <p style={{ margin: '4px 0 0', color: '#a5aab2' }}>آخر تحديث للنتيجة: {dmy(RC && RC.as_of)}{RC && RC.session_date ? <> · آخر جلسة تداول: {dmy(RC.session_date)}</> : null}</p>
       </div> : null}
       <p style={{ fontSize: 13, color: '#e6e9ee', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>النطاقات: <bdi dir="ltr">{T(nR)}</bdi> من <bdi dir="ltr">{T(nT)}</bdi> نطاق اتقيّم</p>
       {visual}
