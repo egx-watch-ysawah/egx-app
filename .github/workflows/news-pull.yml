@@ -1,10 +1,17 @@
 # Daily official-disclosure refresh for the study pages' news box.
 # One pull of the exchange's disclosure feed for the market, matched to every page by Reuters code,
-# then the three news fields on each page are rewritten. Nothing else on a page is touched: the
+# then the four news fields on each page are rewritten. Nothing else on a page is touched: the
 # guard step fails the run if any other file changed.
 # Times are Cairo. The session closes 14:30 and the exchange keeps posting disclosures into the
 # evening (a treasury-purchase filing landed 16:50 on 09/12), so the first run is 18:30 with a
 # 20:30 retry. Cairo is UTC+2 in winter and UTC+3 in summer, so each time has two UTC crons.
+#
+# The day filter 0-4 is Sunday to Thursday, and that is the exchange's week rather than a gap nobody
+# noticed: over the 30 days to 10 December 2026 the pages hold 880 parsed disclosure dates across 24
+# distinct dates from 9 November, with Friday 0 and Saturday 0 (2 of 882 date lines did not parse). A
+# Friday fire would pull nothing. That is 30 days of evidence, not a law: if the exchange ever files on
+# a Friday, nothing here would notice, and the detector worth having is a Saturday check asking whether
+# any page carries a disclosure dated Friday.
 name: news-pull
 on:
   workflow_dispatch:
@@ -59,4 +66,31 @@ jobs:
           git config user.name "egx-bot"
           git config user.email "egx-bot@users.noreply.github.com"
           git add -A studies_rest/studies_rest/pages
-          git diff --cached --quiet || (git commit -m "news: official disclosures through $(date -u +%F)" && git pull --rebase --autostash -q && git push)
+          if git diff --cached --quiet; then echo 'nothing to commit: the pages already carry this pull'; exit 0; fi
+          # The message names the run and the data separately: the first date is when this ran, the second is the
+          # newest filing actually on the pages, read from the pages rather than from the clock. It used to say
+          # "official disclosures through <today>", which read as a filing date but was the run date: run 14 on
+          # 11 December changed 203 files with no 11 December filing in any of them, only news_as_of_ar moving.
+          newest=$(python3 - <<'EOF'
+          import datetime, glob, json, re
+          MONTHS = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ابريل': 4, 'مايو': 5, 'يونيو': 6,
+                    'يوليو': 7, 'أغسطس': 8, 'اغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'اكتوبر': 10,
+                    'نوفمبر': 11, 'ديسمبر': 12}
+          best = None
+          for path in glob.glob('studies_rest/studies_rest/pages/*.json'):
+              if path.endswith('/index.json'):
+                  continue
+              for page in (json.load(open(path, encoding='utf-8')).get('stocks') or {}).values():
+                  for item in page.get('news_checks_ar') or []:
+                      m = re.match(r'(\d{1,2})\s+(\S+)\s+(\d{4})', item.get('date_ar') or '')
+                      month = MONTHS.get(m.group(2)) if m else None
+                      if not month:
+                          continue
+                      day = datetime.date(int(m.group(3)), month, int(m.group(1)))
+                      best = day if best is None or day > best else best
+          print(best.isoformat() if best else 'no-filing-dates')
+          EOF
+          )
+          echo "newest filing on the pages: $newest"
+          git commit -m "news: pull run $(date -u +%F) (run ${GITHUB_RUN_NUMBER:-?}), pages as of $newest"
+          git pull --rebase --autostash -q && git push
