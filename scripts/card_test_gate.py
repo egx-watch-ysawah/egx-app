@@ -36,6 +36,7 @@ SUITES = [
     'test_v86_finalclose',
     'test_v92_sigdates',
     'test_v99_setupcode',
+    'test_v100_goldoddsband',
     'test_unavail_reasons',
     'test_notnear',
 ]
