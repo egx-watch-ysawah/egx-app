@@ -44,5 +44,7 @@ jobs:
           print('broken on purpose: v84 now skips before its first assertion, the shape that looked green for nine days')
           PY
           head -6 test_v84_closedmatch.mts
+      - name: The decision-card check fails on an empty card (proves the guard fires, not just that it is green)
+        run: python3 test_decision_cards.py .
       - name: Card test gate
         run: python3 scripts/card_test_gate.py
