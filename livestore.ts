@@ -2,7 +2,7 @@
 // Rule per stock (quoteFor): a fresh Starta row that passes the reference check, else the live_prices.json row, else nothing.
 // The two sources are fetched by one loop each (feed.ts, livepx.ts); both are shared singletons, so one fetch serves all screens.
 import { useEffect, useState } from 'react';
-import { useStarta, inSessionNow, baseCloseDate, isTradingDay, SESSION_CLOSE, predatesClose } from './feed';
+import { useStarta, inSessionNow, baseCloseDate, isTradingDay, CLOSE_SETTLED, predatesClose } from './feed';
 import { useLivePrices } from './livepx';
 import { quoteFor, LiveQ } from './ui2026/LivePrice';
 import { tvRef } from './tvclose';
@@ -44,7 +44,7 @@ export const closedSnap = (s: LiveStore, code: string, base: number, baseDate: s
   if (fr && fr.src !== 'tv' && fr.price > 0 && fr.prev > 0 && fr.at) c = { price: fr.price, prev: fr.prev, ts: fr.at, at: ownAt || fr.at, src: 'Starta Markets', vol: Number.isFinite(fr.vol) ? fr.vol : null };
   else if (s.file && !(s.file.held_back && s.file.held_back[code])) { const r = s.file.prices[code]; const ut = Number((r as any) && (r as any).ut); const at = ownAt || (Number.isFinite(ut) && ut > 0 ? new Date(ut * 1000).toISOString() : s.file.fetched_at_utc); if (r && r.price > 0 && r.prev > 0 && r.has_ref !== false) c = { price: r.price, prev: r.prev, ts: s.file.fetched_at_utc, at, src: 'TradingView', vol: Number.isFinite(r.volume) ? r.volume : null }; }
   if (!c) return null;
-  const t = cairoYMD(c.ts); if (!t || t.d <= baseDate || !isTradingDay(t.y, t.mo, t.da) || t.m < SESSION_CLOSE) return null; // dated after the close, a trading day, stamped at or after the session end (14:30); an older stamp falls back to the shipped close
+  const t = cairoYMD(c.ts); if (!t || t.d <= baseDate || !isTradingDay(t.y, t.mo, t.da) || t.m < CLOSE_SETTLED) return null; // dated after the close, a trading day, stamped at or after the day settled (14:25); an older stamp falls back to the shipped close
   if (Math.abs(c.prev / base - 1) > 0.005) return null; // its previous close is not our shipped close: no honest base
   const pr = (v: number) => +(v >= 1 ? v.toFixed(2) : v.toFixed(3)); // the percent is computed from the prices as printed (same decimals as the rows), so price and percent always agree
   const price = pr(c.price), ch = 100 * (price / pr(base) - 1); if (Math.abs(ch) > 20.5) return 'over'; // the exchange's band, not 10.5: the same cap the rows and the rankings use
