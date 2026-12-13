@@ -29,7 +29,7 @@ import { AllStocks } from './unavail';
 
 import { Det, Evidence, FinancialStudy, L, PORTFOLIO_KEY, Plan3, Price, RULE_AR, Short, fmt, invalidCandles, num, pc, reason, records, verdict, w20, why } from './shared';
 import { About, Info, Market } from './screen_info';
-import { BonyFundamentals, DataAge, HoldingComparison, HoldingContext, PartialHistory, Portfolio, PortfolioVisual, averagePosition, calendarAge, consumeSetupFragment, parsePortfolio, setupMessage } from './screen_portfolio';
+import { BonyFundamentals, DataAge, HoldingComparison, HoldingContext, PartialHistory, Portfolio, PortfolioVisual, averagePosition, calendarAge, consumeSetupFragment, parsePortfolio } from './screen_portfolio';
 import { App } from './App';
 export function MyPosition({k}:{k:string}){
     const q0=useLiveQ(k),qc=useClosedQ(k);const lq=inSessionNow()?q0:qc;const lv=lq&&!lq.stale&&!lq.over?lq:null;
