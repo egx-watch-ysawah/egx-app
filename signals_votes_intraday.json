@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T10:50:34+02:00",
+ "generated_at": "2026-12-13T11:00:43+02:00",
  "session_date": "2026-12-13",
  "as_of_close": "2026-12-10",
  "feed": {
@@ -20,19 +20,20 @@
     "rsi": 1,
     "vol": 0
    },
-   "price": 10.53,
-   "chg_pct": -1.13,
+   "price": 10.5,
+   "chg_pct": -1.41,
    "votes": {
     "trend": 0,
-    "mid": 1,
+    "mid": 0,
     "macd": 0,
     "rsi": 1,
     "vol": 0
    },
    "flipped": [
+    "mid",
     "macd"
    ],
-   "vol_ratio": 0.08,
+   "vol_ratio": 0.1,
    "vol_ratio_label_ar": "من متوسط جلسة كاملة"
   }
  ]
