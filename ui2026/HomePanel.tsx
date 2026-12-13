@@ -2,7 +2,7 @@ import { getIndex } from '../sharedidx';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchEgx30Q } from '../egx30';
-import { inSessionNow, marketOpenNow, SESSION_CLOSE, baseCloseDate } from '../feed';
+import { inSessionNow, marketOpenNow, CLOSE_SETTLED, baseCloseDate } from '../feed';
 import { xHome } from './Explain';
 import { PrelimTag } from '../prelim';
 import { MarketClock } from './MarketClock';
@@ -128,7 +128,7 @@ export function HomePanel() {
       const e30Close = !(dt && dt === todayD && inSessionNow());
       const tmS = (iso: any) => { const d = new Date(iso); return typeof iso === 'string' && !isNaN(+d) ? d.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }) : ''; }; // EGX 30 tile is a close unless its stamp is today's and the market is open
       const cmOf = (iso: any) => { const d = new Date(iso); if (typeof iso !== 'string' || isNaN(+d)) return null; const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).map(z => [z.type, z.value])); return +p.hour * 60 + +p.minute; };
-      const isCloseStamp = (iso: any) => { const m = cmOf(iso); return m === null || m >= SESSION_CLOSE + 15; }; // "إغلاق" only for a value stamped at least 15 min after the session end (the stamp is read as fetch time, data delayed 15 min: 14:45) or one with no stamp (the shipped close file)
+      const isCloseStamp = (iso: any) => { const m = cmOf(iso); return m === null || m >= CLOSE_SETTLED + 15; }; // "إغلاق" only for a value stamped at least 15 min after the day settled (14:25 + the feed's 15 minutes = 14:40) or one with no stamp (the shipped close file)
       const isOld = (iso: any) => !!iso && inSessionNow() && !isNaN(+new Date(iso)) && (Date.now() - +new Date(iso) > 30 * 60000 || (!!ixL && !!ixL.asof && +new Date(ixL.asof) - +new Date(iso) > 30 * 60000)); // older than the file-source limit, or older than the app stamp by more than it
       const sh = (d: string) => d.slice(0, 5);
       const iso = (d: string) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; };
