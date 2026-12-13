@@ -98,6 +98,14 @@ jobs:
         run: python3 scripts/check_decision_cards.py .
       - run: pip install pillow && python make_icons.py
       - run: npm install && npm run build
+      # Three suites belong to the build rather than to the card gate: two read generated files and one reads the chunks this
+      # build has just written, so they can only run here, after the build. They are gates and not warnings: a red line that lets
+      # the build publish is decoration (Main, 13 Dec 2026). Each one is green on a clean worktree with a fresh build.
+      - name: "Build-step suites (fail the build): card status wiring, jump events, source chunks"
+        run: |
+          python3 test_card_status_wiring.py
+          python3 test_jump_events.py
+          ./node_modules/.bin/tsx test_v95_srcschunk.mts
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
