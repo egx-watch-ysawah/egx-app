@@ -31,6 +31,12 @@ for code, s in S['rows'].items():
     if not R[code].get('withheld') and isinstance(rb, dict) and isinstance(rb.get('low'), (int, float)) and 'range' in s:
         s['range'] = dict(rb)   # the band comes from the ranges.json row, the same one the card prints (never the card's own copy)
         if 'width_pct' in s and R[code].get('width_pct') is not None: s['width_pct'] = R[code]['width_pct']
+    # A band the row does not carry must not survive in the slim. The branch above only ever overwrites a band, so a
+    # row whose band is withheld left the slim printing the old one: the header and the list drew a band the card and
+    # the page had already dropped (BONY, 13 December 2026, withheld at 3x the market price). The empty
+    # {low:null,base:null,high:null} shape that FIRE, PRCL and RAKT carry is left alone - it draws nothing.
+    elif isinstance(s.get('range'), dict) and (s['range'].get('low') is not None or s['range'].get('high') is not None):
+        s['range'] = None; s.pop('width_pct', None)
     sp = f'{root}/store/{code}.json'
     if os.path.exists(sp):
         bars = (json.load(open(sp, encoding='utf-8')).get('bars') or [])
