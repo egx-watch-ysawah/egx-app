@@ -165,10 +165,6 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   // market price that the number cannot describe the stock. Nothing can be more than 100% below a bound, so the
   // below-side measure has to be a ratio, not a percentage: at 3x the low bound is three times the market price.
   // Do not "fix" the asymmetry by putting both sides on one measure; they answer different questions.
-  // The chip and the method line follow the same rule. A card that says its range is not shown does not wear the
-  // range chip over it, and does not print the method of a range it declines to show: BONY's withdrawn card is the
-  // anatomy (chip "مفيش نطاق", no method line, the reason in words, the price), and a second vocabulary for the same
-  // state is how the card came to announce a status its own body denies.
   const BELOW_RATIO_GUARD = 3;
   const farBelow = !!rg && !hid && price != null && price > 0 && rg.low > 0 && rg.low / price >= BELOW_RATIO_GUARD;
   const show = !!rg && !hid && !farBelow;
@@ -184,11 +180,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   const X = (v: number) => (hi > lo ? ((v - lo) / (hi - lo)) * 100 : 50);
   const tag = String(d.confidence_ar || '').split(':')[0].trim(); // no chip when the card carries no confidence: 'ثقة منخفضة' would be a claim the data never made
   const elsewhere = !rg && typeof d.range_elsewhere_ar === 'string' ? d.range_elsewhere_ar.trim() : ''; // data flag: the range is on another tab (bank pages), so this card says where instead of 'no range'
-  // The reason is the guard's own trigger, the distance, and nothing else. "The multiple rests on unsettled inputs"
-  // was a second reason in the same box and it is not true for all of them: GDWA's books are clean and its peer set
-  // is the problem, ELKA's book value is a stated valuation method. Each stock's own reason is already on the card as
-  // its confidence line, so the shared sentence does not borrow it.
-  const head1 = farBelow ? 'النطاق المحسوب مش معروض: الحد الأدنى بتاعه كان حوالي ' + f2(rg.low / price) + ' مرة سعر السوق (' + f2(rg.low) + ' جنيه مقابل ' + f2(price) + ')، والمضاعف اللي طلع منه مبني على مدخلات مش محسومة، فمقارنة بعيدة كده مش بتوصف السهم.' : holdWhy ? holdWhy : holdFl ? 'إقفال سهم ' + String(d.name_ar || d.code || '') + ' محتاج تأكيد قبل ما نعرض نطاقه، فالنطاق مش معروض دلوقتي.' : holdNo ? 'السعر بعيد عن النطاق المحسوب بأكتر من 100%، فالنطاق مش بنعرضه لسهم ' + String(d.name_ar || d.code || '') + '، ومفيش مقارنة بالشركات المشابهة نقدر نعرضها.' : exHide ? 'النطاق القديم اتشال من تاريخ استحقاق ' + (rights && pb === rights ? 'زيادة رأس المال' : corp && pb === corp ? 'تغيير عدد الأسهم' : 'الأسهم المجانية') + '، بنحدّث الأرقام.' : dropPct != null ? 'السعر نزل حوالي ' + dropPct + '% في جلسة واحدة، فبنخفي النطاق القديم لحد ما نحدّث الأرقام.'
+  const head1 = farBelow ? 'النطاق المحسوب مش معروض: الحد الأدنى بتاعه كان حوالي ' + f2(Math.round((rg.low / price) * 10) / 10) + ' مرة سعر السوق (' + f2(rg.low) + ' جنيه مقابل ' + f2(price) + ')، ومقارنة بعيدة كده مش بتوصف السهم.' : holdWhy ? holdWhy : holdFl ? 'إقفال سهم ' + String(d.name_ar || d.code || '') + ' محتاج تأكيد قبل ما نعرض نطاقه، فالنطاق مش معروض دلوقتي.' : holdNo ? 'السعر بعيد عن النطاق المحسوب بأكتر من 100%، فالنطاق مش بنعرضه لسهم ' + String(d.name_ar || d.code || '') + '، ومفيش مقارنة بالشركات المشابهة نقدر نعرضها.' : exHide ? 'النطاق القديم اتشال من تاريخ استحقاق ' + (rights && pb === rights ? 'زيادة رأس المال' : corp && pb === corp ? 'تغيير عدد الأسهم' : 'الأسهم المجانية') + '، بنحدّث الأرقام.' : dropPct != null ? 'السعر نزل حوالي ' + dropPct + '% في جلسة واحدة، فبنخفي النطاق القديم لحد ما نحدّث الأرقام.'
     : stl ? (stlTr ? 'آخر تداول كان يوم ' + dateAr(stl) : 'آخر إقفال عندنا كان ' + dateAr(stl).split(' ').slice(1).join(' ')) + ' فمش بنقارن.'
     : elsewhere ? elsewhere
     : hlSafe || price == null || cardSays ? hlSafe
@@ -204,14 +196,12 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   const isOfrLine = (t: string) => !!ofr0 && typeof ofr0.low === 'number' && typeof ofr0.high === 'number' && t.indexOf(String(ofr0.low)) >= 0 && t.indexOf(String(ofr0.high)) >= 0;
   const lines: string[] = hid ? [] : (Array.isArray(d.lines_ar) ? d.lines_ar : []).map(String).filter((t: string, i: number) => !(pb && t === pb.pre_bonus_line_ar) && !(rights && pb === rights && (t.indexOf('النطاق قبل زيادة رأس المال') === 0 || t.indexOf('زيادة رأس مال مؤكدة المواعيد') === 0)) && !(pd && i === pdIdx) && !isOfrLine(t));
   const nrTxt = typeof d.no_range_reason_ar === 'string' ? String(d.no_range_reason_ar).trim() : '';
-  // the reason is printed once: when the headline already carries it (a card withheld for sitting three times away
-  // from its own low bound says so at the top), the list does not say it again under the caveats
-  const nrShown = nrTxt && nrTxt !== String((d as any).headline_ar || '').trim() && !lines.some((l: string) => l.trim() === nrTxt || l.indexOf(nrTxt) >= 0) ? nrTxt : '';
+  const nrShown = nrTxt && !lines.some((l: string) => l.trim() === nrTxt || l.indexOf(nrTxt) >= 0) ? nrTxt : '';
   const rs = d.second_line && d.second_line.range ? d.second_line : null;
   const pending = pb ? <div className="dc-v" data-tag={rights && pb === rights ? 'pending_rights_issue' : corp && pb === corp ? 'pending_corporate_action' : 'pending_bonus_shares'}>{T(pb.pre_bonus_line_ar)}{rights && pb === rights || corp && pb === corp ? null : <span>أسهم مجانية معلنة وتاريخها لسه ماتأكدش.</span>}</div> : null;
   return <section className="dc" aria-label="ملخص القرار">{style}{head}
-    <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg && !holdNo && !farBelow ? 'نطاق تقريبي' : elsewhere ? 'النطاق في الخلاصة' : 'مفيش نطاق'}</span>{elsewhere || !tag ? null : <span className="dc-pbt w">{tag}</span>}</div>
-    {holdNo || methodWithdrawn || farBelow ? null : <p className="dc-ft" style={{ marginTop: 8 }}>{T(d.method_ar)}</p>}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.low_label ? <p className="dc-ft">الحد الأدنى: {T(mlab.low_label)}</p> : null}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.high_label ? <p className="dc-ft">الحد الأعلى: {T(mlab.high_label)}</p> : null}
+    <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg && !holdNo ? 'نطاق تقريبي' : elsewhere ? 'النطاق في الخلاصة' : 'مفيش نطاق'}</span>{elsewhere || !tag ? null : <span className="dc-pbt w">{tag}</span>}</div>
+    {holdNo || methodWithdrawn ? null : <p className="dc-ft" style={{ marginTop: 8 }}>{T(d.method_ar)}</p>}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.low_label ? <p className="dc-ft">الحد الأدنى: {T(mlab.low_label)}</p> : null}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.high_label ? <p className="dc-ft">الحد الأعلى: {T(mlab.high_label)}</p> : null}
     {price != null && pdt ? <div className="dc-px"><N v={price} /><small>{cw}{nt ? '، آخر إقفال عندنا ' + dateAr(pdt).split(' ').slice(1).join(' ') + (src ? ' حسب ' + src : '') + '، وتاريخ آخر تداول مش معروف' : '، ' + (prov && !holdFl ? prov.label : pl.word + pl.date)}{holdFl ? ' (قيد التأكيد)' : ''}</small>{d && typeof (d as any).feed_status_ar === 'string' && String((d as any).feed_status_ar).trim() ? <p className="dc-ft" style={{ color: '#f0b429' }}>{String((d as any).feed_status_ar)}</p> : null}</div> : null}
     {show ? <div className="dc-rg">نطاق تقريبي: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b>{U(cw)}.</div> : null}
     {show ? <div className="dc-ft">مقارنة بأقران، مش قيمة عادلة للسهم.</div> : null}
