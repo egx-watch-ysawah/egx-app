@@ -32,6 +32,9 @@ for (const r of man.rows) {
   const b = f.bars; const n = b.length; const last = b[n - 1], prev = b[n - 2];
   const row = { code: r.code, name: f.name || r.code, status: f.status, source: f.source, as_of: f.as_of, date: s.date, close: s.close, prev_date: prev[0], prev_close: prev[4], chg: Math.round((last[4] / prev[4] - 1) * 1e4) / 100, vol: last[5], val: Math.round(last[4] * last[5] * 10) / 10,
     limits: f.limits || [], notes: f.notes || [], historyCount: f.historyCount, bars_count: n, jump: !!s.jump, short: !!s.short, indicators: null,
+    // The series' price basis, carried from the store file: 'splits' on 121 of 216 series. It is not decoration - a reader counting
+    // adjustments from the index finds zero when the field is missing and concludes the series are unadjusted, which is wrong. Keep it.
+    adjustment: f.adjustment ?? null,
     spark: { d: b[Math.max(0, n - 30)][0], c: b.slice(-30).map(x => x[4]) } };
   if (f.status !== 'flagged') {
     row.indicators = { chg5: s.chg5, chg20: s.chg20, chg60: s.chg60, rsi: s.rsi, votes: s.votes, strength: s.plan.strength, strength_partial: !!s.strengthPartial, fire: s.fire, volx: s.volx, hi52: s.hi52, lo52: s.lo52, atr_pct: s.plan.atrpct, vol_not_measured: !!s.storeTvVolNotMeasured };
