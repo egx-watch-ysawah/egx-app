@@ -145,6 +145,7 @@ jobs:
           python3 scripts/csag_close_step.py "$PWD" "$S"   # CSAG is a hold-type row: moves its price, headline and slim row to the session close (warns and leaves it when the price leaves the lowest 15 percent of the band)
           python3 scripts/market_multiple_card.py --root . --out /tmp/mmc_full.json
           python3 scripts/mmc_refresh.py . /tmp/mmc_full.json scripts/v19_strip_dto.py
+          python3 scripts/spark_regen.py "$PWD"   # the 30-session line on the index rows: rebuilt from store/index.json every session, and NOT continue-on-error, because a step that fails quietly and keeps the old file is how the line sat at 18 October for six weeks
       # A line the reprice could not author is stated here, in the run log and in the step summary, instead of being
       # left to a count of a log key that dies with the runner. Reports, never fails the build: a missing log is said
       # out loud as unknown, and no reporting step may take today's close down.
@@ -195,7 +196,7 @@ jobs:
           [ -f comeback_report.json ] && git add comeback_report.json
           # The day's market figures publish with the data: the ranges and the inputs they rest on are what a reader
           # reads every session, so a failing card assertion must not hold them back. Only card text waits for step 7b.
-          git add store peer_compare.json flow_signal.json flow_moves.json 'flow_combo_*.json' data.json egx30_level.json signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json fairvalue/ranges.json fairvalue/ranges_slim.json fairvalue/inputs.json fairvalue/card_status.json fairvalue/ui_inputs.json 2>/dev/null || true
+          git add store peer_compare.json flow_signal.json flow_moves.json 'flow_combo_*.json' data.json egx30_level.json idx/spark.json signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json fairvalue/ranges.json fairvalue/ranges_slim.json fairvalue/inputs.json fairvalue/card_status.json fairvalue/ui_inputs.json 2>/dev/null || true
           git diff --cached --quiet && { echo "nothing changed in the data"; exit 0; }
           git commit -q -m "data: close build $S"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
