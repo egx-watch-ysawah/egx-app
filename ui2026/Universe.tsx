@@ -63,12 +63,18 @@ export function UniSub({ u }: { u: Uni | undefined }) {
   const fmtCairo = (ms: number) => { if (!Number.isFinite(ms) || ms <= 0) return ''; const t = new Date(ms); if (!Number.isFinite(t.getTime())) return ''; try { return t.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + t.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } };
   const newestMs = (() => { const pr = (lf && lf.prices) || {}; const a = Object.keys(pr).map(k => Number((pr as any)[k] && (pr as any)[k].ut)).filter(x => Number.isFinite(x) && x > 0); return a.length ? Math.max.apply(null, a) * 1000 : 0; })();
   const stampMs = (() => { const t = lf && lf.fetched_at_utc ? Date.parse(lf.fetched_at_utc) : NaN; return Number.isFinite(t) ? t : 0; })();
-  const asOfD = fmtCairo(newestMs || stampMs);
+  // Two clocks, two names. «آخر تحديث للأسعار» is when this copy was read (the file's own fetched_at_utc), because that is
+  // the age the stale sentence computes; the freshest price inside it is a different fact and gets its own clause. The first
+  // version of this fix printed the newest quote under that label beside an age taken from the read stamp, so the two numbers
+  // disagreed by twelve minutes on a live page (13 Dec 2026). One label, one clock.
+  const stampD = fmtCairo(stampMs);
+  const quoteD = fmtCairo(newestMs);
+  const asOfD = stampD || quoteD;
   const ageMin = stampMs ? Math.floor((Date.now() - stampMs) / 60000) : 0;
   const oldCopy = stampMs > 0 && ageMin > FILE_STALE_MIN;
   // Inside the data window an old copy means the prices may have moved, and a reload can fix it, so the line says both.
   // Outside it nothing new will arrive until the next session opens, so the line states the age and offers no button it
   // cannot honour: a reload that changes nothing is its own kind of wrong label.
   const btnStyle = { background: 'none', border: 0, padding: 0, font: 'inherit', color: 'inherit', textDecoration: 'underline', cursor: 'pointer' } as React.CSSProperties;
-  return <p className="eg-note" style={{ margin: '4px 0 8px' }}>{n > 0 ? <>من الـ{nf(u.total)}، {n === 1 ? 'سهم واحد' : n === 2 ? 'سهمين' : <>{nf(n)} سهم</>} من غير أي تداول مسجل. </> : null}{asOfD ? <>آخر تحديث للأسعار: <bdi dir="ltr">{asOfD}</bdi>. </> : null}{oldCopy ? (inSessionNow() ? <>النسخة اللي عندك من الملف قديمة: آخر قراءة ليها كانت قبل {nf(ageMin)} دقيقة، فممكن تكون الأسعار اتغيرت. <button type="button" onClick={() => location.reload()} style={btnStyle}>اضغط لتحديث الصفحة</button>.</> : <>آخر قراءة للملف كانت قبل {nf(ageMin)} دقيقة، ومفيش جلسة شغالة دلوقتي.</>) : null}</p>;
+  return <p className="eg-note" style={{ margin: '4px 0 8px' }}>{n > 0 ? <>من الـ{nf(u.total)}، {n === 1 ? 'سهم واحد' : n === 2 ? 'سهمين' : <>{nf(n)} سهم</>} من غير أي تداول مسجل. </> : null}{asOfD ? <>آخر تحديث للأسعار: <bdi dir="ltr">{asOfD}</bdi>{quoteD && stampD && quoteD !== stampD ? <> وأحدث سعر في الملف: <bdi dir="ltr">{quoteD}</bdi></> : null}. </> : null}{oldCopy ? (inSessionNow() ? <>النسخة اللي عندك من الملف قديمة: آخر قراءة ليها كانت قبل {nf(ageMin)} دقيقة، فممكن تكون الأسعار اتغيرت. <button type="button" onClick={() => location.reload()} style={btnStyle}>اضغط لتحديث الصفحة</button>.</> : <>آخر قراءة للملف كانت قبل {nf(ageMin)} دقيقة، ومفيش جلسة شغالة دلوقتي.</>) : null}</p>;
 }
