@@ -43,6 +43,21 @@ SUITES = [
     'test_v102_sessionclock',
     'test_v50h_final',
     'test_v74_nostarta2',
+    'test_decision_cards',
+    'test_missing_policy',
+    'test_negative_mixeddate',
+    'test_v50d_index',
+    'test_v50f_ref',
+    'test_v70_universe',
+    'test_v71_rangecard',
+    'test_v74_tvline',
+    'test_v77_sigwords',
+    'test_v80_flowprov',
+    'test_v87_prelimhide',
+    'test_v89_routecase',
+    'test_v90_timeout',
+    'test_v96_storechain',
+    'test_v97_goldodds',
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the
@@ -90,8 +105,19 @@ def cause(r):
     return (lines[-1][:200] if lines else 'no output at all')
 
 
+def suite_target(cmd, name, root):
+    """Which file to run and with what. Most suites are .mts and run through tsx; a few are .py and run through python3.
+    The suffix is read from the tree instead of assumed, because a suite registered under a name that does not exist is a
+    crash the gate would otherwise report as a suite that proved nothing."""
+    if os.path.exists(os.path.join(root, name + '.mts')):
+        return cmd + [name + '.mts']
+    if os.path.exists(os.path.join(root, name + '.py')):
+        return [sys.executable, name + '.py']
+    return cmd + [name + '.mts']
+
+
 def run_suite(cmd, name, root, timeout):
-    proc = subprocess.run(cmd + [name + '.mts'], cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    proc = subprocess.run(suite_target(cmd, name, root), cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                           text=True, timeout=timeout)
     out = proc.stdout or ''
     counts = {'PASS': 0, 'FAIL': 0, 'SKIP': 0}
