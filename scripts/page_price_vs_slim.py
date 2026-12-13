@@ -19,6 +19,12 @@ session the number belongs to, which is honest at any later close (EGREF, TYCN).
 
 This is the acceptance test for the pilot that moves these sentences to price slots, and the gate that keeps a
 new one from appearing quietly: it counts what a reader can see, not what a renderer would produce.
+
+KNOWN DEFECT, to fix before this gates a build. It is currency-blind. A page that quotes a price in dollars against
+an EGP slim row fails the comparison on a sentence that is correct: EGSA's fin_summary_ar prints a dollar figure
+beside a company that earns in USD, and the gate reads 52.0 against a slim price of 8.94. Found on 13 December 2026
+on the tree that withheld BONY. Until a currency check lands, a failure on a dollar-denominated page is the gate's
+fault, not the page's, and a gate that cries wolf on a correct page teaches everyone to ignore it.
 """
 import glob
 import json
