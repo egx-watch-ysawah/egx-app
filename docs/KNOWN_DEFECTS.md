@@ -4,6 +4,18 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-13 — A share count that reproduces from nothing, in three files
+
+AIH's card carries 1,558,168,698 shares in studies_rest/studies_rest/pb/AIH.json (eps.shares, eps.shares_status, the basis prose) and in both fairvalue rows (ranges.json basis, ranges_slim.json basis). Note 17 of the 9M 2026 consolidated statements states 1,558,128,698 three times: capital 296,044,453 at 19 piastres, and the split-off entity's 171,394,157 at 11 piastres. Both capital lines reproduce on 1,558,128,698 and on no other count, so the file is 40,000 shares high.
+
+The file's BVPS of 0.104768 reproduces from neither count: 163,246,025 / 1,558,168,698 = 0.104770 and / 1,558,128,698 = 0.104771. The book per share was computed somewhere else and pasted in, which is why the wrong share count survived a card that was reviewed three times. Neither number moves the band's endpoints at two or three decimals; what is wrong is the record.
+
+Read from the statements on 13 December, page 4 (balance sheet) and note 17, page 24, of https://foudalens.com/disclosures/AIHC.CA/financial_statement/2026-11-30_298764_1.pdf. The balance sheet also pins the anchor: capital 296,044,453 + split reserve 26,377,872 + legal (1) + fair value reserve 14,737,219 - revaluation deficit 52,207,561 - 9M26 loss 121,705,957 = 163,246,025, and with minority 47,324,416 the total equity is 210,570,441.
+
+Not fixed, and the reason it is not fixed here: the band this BVPS multiplies is Youssef's 2 December instruction and the review is his to decide.
+
+Whether this is one row or a class is open. 124 of the 228 pb files carry a share count, each written into its own file with no single source of truth, and only 4 of them state a share count, a capital and a nominal value in a form a script can test, so a sweep of the tree cannot answer it. The check that caught this one is cheap per card and needs the statements: capital divided by nominal, or parent equity divided by the printed book per share. Until that runs, treat every card's share count as unverified.
+
 ## 2026-12-13 — A card's band decision lives only in its prose
 
 Eleven codes carry a live band in `fairvalue/ranges.json` (`computed: true`, `band_kind: formula`) whose decision card used to print «مفيش نطاق معروض» beside it: AIFI AMES AMII CPME DOMT MENA MMAT MOED SDTI SNFC VERT. Found by a sweep of every `market_multiple` sentence that denies a range against `ranges.json`, after QA photographed six of them on build mxlliozm at 10:53. The cards print the band, so the band stays and the sentence became a caveat on it (`fairvalue/mmc_recorded_reasons.json`, the same change that makes a recorded reason survive the nightly regeneration).
