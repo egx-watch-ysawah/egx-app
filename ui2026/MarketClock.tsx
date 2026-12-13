@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react';
 
-// EGX session: Sunday to Thursday, Cairo time: continuous trading 10:00 to 14:15, closing auction until 14:30 (EFG Hermes trading guide, exchange decision 681/2021, verified by the market-structure expert 2026-11-28).
+// EGX session: Sunday to Thursday, Cairo time: continuous trading 10:00 to 14:15, closing auction 14:15 to 14:25 (the day's price is
+// fixed when the auction stops, at a random moment between 14:23 and 14:25), trade at the closing price 14:25 to 14:30. Source:
+// exchange decision 681/2021 and the exchange's own trading-hours table. The clock names the phase, so it never calls the auction
+// "open" and never disagrees with More.tsx, which shows the session as 10:00 to 14:15 with the auction to 14:30.
 // Holidays: official national holidays 2026 from presidency.eg (read 2026-11-27). Dates after 2026 are NOT known here: no invented dates.
 import HOLS from '../egx_holidays.json';
-import { SESSION_OPEN as OPEN, SESSION_CLOSE as CLOSE, isTradingDay } from '../feed'; // one session constant and one holiday list, shared with the data window
+import { SESSION_OPEN as OPEN, CONTINUOUS_END, CLOSE_SETTLED, DAY_END, isTradingDay } from '../feed'; // the three session ends and one holiday list, shared with the data window
 const H_YEAR = 2026;
 const HOL: Record<string, string> = ((HOLS as any).names || {}) as Record<string, string>; // names and dates come from egx_holidays.json only
 if (typeof console !== 'undefined' && !((HOLS as any).dates || []).length) console.warn('egx_holidays.json has no dates');
@@ -33,8 +36,10 @@ export function marketState(now: Date) {
   if (!(today && c.min < OPEN)) { next = addDay(c.y, c.m, c.d); }
   for (let i = 0; i < 14 && !trading(next.y, next.m, next.d); i++) next = addDay(next.y, next.m, next.d);
   if (next.y > H_YEAR || c.y > H_YEAR) unknown = true;
-  let st: 'open' | 'pre' | 'closed' | 'holiday' | 'weekend';
-  if (today && c.min >= OPEN && c.min < CLOSE) st = 'open';
+  let st: 'continuous' | 'auction' | 'tradeAtClose' | 'pre' | 'closed' | 'holiday' | 'weekend';
+  if (today && c.min >= OPEN && c.min < CONTINUOUS_END) st = 'continuous';
+  else if (today && c.min >= CONTINUOUS_END && c.min < CLOSE_SETTLED) st = 'auction';
+  else if (today && c.min >= CLOSE_SETTLED && c.min < DAY_END) st = 'tradeAtClose';
   else if (today && c.min < OPEN) st = 'pre';
   else if (isHol) st = 'holiday';
   else if (today) st = 'closed';
@@ -48,12 +53,14 @@ export function MarketClock() {
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 30000); return () => clearInterval(t); }, []);
   const s = marketState(now);
   const nxt = fmtD(s.next.y, s.next.m, s.next.d) + ' ' + hm(OPEN);
-  const line = s.st === 'open' ? 'السوق مفتوح الآن، التداول لحد ' + hm(CLOSE)
+  const line = s.st === 'continuous' ? 'السوق مفتوح الآن، التداول المستمر لحد ' + hm(CONTINUOUS_END)
+    : s.st === 'auction' ? 'التداول المستمر قفل ' + hm(CONTINUOUS_END) + '، ومزاد الإغلاق شغال، وسعر الإقفال بيتحدد قبل ' + hm(CLOSE_SETTLED)
+    : s.st === 'tradeAtClose' ? 'سعر الإقفال اتحدد، والتداول بسعر الإقفال لحد ' + hm(DAY_END)
     : s.st === 'pre' ? 'السوق لسه ما فتحش، بيفتح النهاردة ' + hm(OPEN)
     : s.st === 'holiday' ? 'السوق مقفول النهاردة (إجازة: ' + s.hol + ')، الجلسة الجاية ' + nxt
-    : s.st === 'closed' ? 'السوق قفل النهاردة ' + hm(CLOSE) + '، الجلسة الجاية ' + nxt
+    : s.st === 'closed' ? 'السوق قفل النهاردة ' + hm(DAY_END) + '، الجلسة الجاية ' + nxt
     : 'السوق مقفول (الجمعة والسبت إجازة)، الجلسة الجاية ' + nxt;
-  return <div className={'mc ' + (s.st === 'open' ? 'on' : '')} role="status">
+  return <div className={'mc ' + (s.st === 'continuous' || s.st === 'auction' || s.st === 'tradeAtClose' ? 'on' : '')} role="status">
     <span className="mc-d" aria-hidden="true" />
     <div style={{ flex: 1, minWidth: 0 }}>
       <button type="button" aria-expanded={more} onClick={() => setMore(v => !v)} style={{ width: '100%', minHeight: 44, display: 'flex', alignItems: 'center', gap: 8, background: 'transparent', border: 0, padding: 0, color: 'inherit', font: 'inherit', cursor: 'pointer', textAlign: 'start' }}><b style={{ flex: 1 }}>{line}</b><span aria-hidden="true" style={{ color: '#25b896', fontSize: 16 }}>{more ? '⌃' : '⌄'}</span></button>
