@@ -43,17 +43,18 @@ REASON_AR = {
     # BONY, 13 December 2026, by his decision: the arithmetic is on current inputs and the comparison is what fails.
     # The reader is told that, not that an input is unconfirmed, because saying the input is unsure would be false.
     'peer_band_far_below': 'المقارنة بالشركات المشابهة مش بتوصف سهم بيتداول بحوالي نص قيمته الدفترية، والحد الأدنى طالع أكتر من 3 مرات سعر السوق',
-}
     # The rule behind BONY's decision, applied to a row by band_guard_below.py rather than by hand: the low bound is
     # three times the market price or more. No ratio is printed here because the sentence is per code, and the card's
     # own withheld_note on the row carries the number for anyone who needs it.
     'band_far_below_price': 'الحد الأدنى للنطاق كان بعيد عن سعر السوق أكتر من 3 مرات، ومقارنة بعيدة كده مش بتوصف السهم',
+}
 BAND_WORD = re.compile(r'نطاق')
 NOT_THE_BAND = re.compile(r'52\s*أسبوع|٥٢')
 
 
 def ar_date(iso):
     return '%d %s %s' % (int(iso[8:10]), MONTHS[int(iso[5:7]) - 1], iso[:4])
+
 
 # The guard's own sentence, said at the top of the card rather than at item six of the list. The number a reader
 # needs is the distance, and a withheld card that buries it in a numbered list under "ثقة صفر" gives him the shape
@@ -85,7 +86,6 @@ def guard_headline(row, d):
         gp = px
     return ('النطاق المحسوب مش معروض: الحد الأدنى بتاعه كان حوالي %s مرة سعر السوق (%s جنيه مقابل %s)، '
             'ومقارنة بعيدة كده مش بتوصف السهم.' % ('%.2f' % (low / gp), f2(low), f2(px)))
-
 
 
 def plan_band(row):
