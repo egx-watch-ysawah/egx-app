@@ -124,8 +124,13 @@ export function TvDiffNote({ d }: { d: { date: string; tv: number; starta: numbe
   return <p className="eg-note" data-tv-diff="1" role="status" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee', lineHeight: 1.9 }}>إقفال {dmAr(d.date)} اليومي <bdi dir="ltr">{pxTv(d.starta)}</bdi>، وكان على TradingView <bdi dir="ltr">{pxTv(d.tv)}</bdi>. الأرقام تحت على الإقفال اليومي.</p>;
 }
 
-// Youssef: TradingView price is final; cutoff 15:00 per Youssef 20:11. A stamp at or after 15:00 Cairo on a trading day reads "إقفال dd/mm" with the source named. "لقطة" stays for anything stamped earlier.
-export const tvFinalDm = (iso: any): string => { const t = typeof iso === 'string' ? new Date(iso) : null; if (!t || isNaN(+t)) return ''; const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', year: 'numeric', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(t).map(x => [x.type, x.value])); if (!isTradingDay(+p.year, +p.month, +p.day)) return ''; const m = (+p.hour % 24) * 60 + +p.minute; return m >= 15 * 60 ? p.day + '/' + p.month : ''; }; // isTradingDay: weekend and the holiday list (feed.ts)
+// Youssef's source-finality rule, and it is about the SOURCE's claim and not about what to call the price: a TradingView close taken
+// after 15:30 Cairo is the FINAL close. 3:00 pm was the earlier value he set on 30 November (with 3:30 named then as the safe
+// fallback); on 1 December 18:52 he corrected it to 3:30 - "ومن بعد ٣.٣٠ يبقى اقفال نهائي"
+// (/memory/knowledge/preferences/egx-app-preferences.md, "Close wording"). scripts/final_close_rule.py already enforces 15:30 for
+// the same rule, so this is the screen catching up with the library, not a new policy. The word «إقفال» itself comes from the clock
+// (feed.ts CLOSE_SETTLED, 14:25): this cutoff only gates the «من TradingView» final-claim suffix and volume_final, never the noun.
+export const tvFinalDm = (iso: any): string => { const t = typeof iso === 'string' ? new Date(iso) : null; if (!t || isNaN(+t)) return ''; const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', year: 'numeric', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(t).map(x => [x.type, x.value])); if (!isTradingDay(+p.year, +p.month, +p.day)) return ''; const m = (+p.hour % 24) * 60 + +p.minute; return m >= 15 * 60 + 30 ? p.day + '/' + p.month : ''; }; // isTradingDay: weekend and the holiday list (feed.ts)
 export const tvFinalWord = (iso: any): string => { const d = tvFinalDm(iso); return d ? 'إقفال ' + d + ' · من TradingView' : ''; };
 // Whole-line wording only when EVERY snapshot row is TradingView with a final stamp; a mixed list keeps the per-coverage wording.
 export const tvAllFinalWord = (rows: any[], asof: any): string => { const s = (rows || []).filter((r: any) => r && r.snap); return s.length > 0 && s.every((r: any) => r.ssrc === 'TradingView' && !!tvFinalDm(r.sts)) ? tvFinalWord(asof) : ''; };
