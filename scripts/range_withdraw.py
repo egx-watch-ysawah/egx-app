@@ -40,6 +40,9 @@ MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', '�
 REASON_AR = {
     'no base': 'مفيش أساس معتمد في نموذج التقييم نبني عليه النطاق',
     'base_invalid': 'الأساس اللي كان عليه النطاق مش صالح',
+    # BONY, 13 December 2026, by his decision: the arithmetic is on current inputs and the comparison is what fails.
+    # The reader is told that, not that an input is unconfirmed, because saying the input is unsure would be false.
+    'peer_band_far_below': 'المقارنة بالشركات المشابهة مش بتوصف سهم بيتداول بحوالي نص قيمته الدفترية، والحد الأدنى طالع أكتر من 3 مرات سعر السوق',
 }
 BAND_WORD = re.compile(r'نطاق')
 NOT_THE_BAND = re.compile(r'52\s*أسبوع|٥٢')
