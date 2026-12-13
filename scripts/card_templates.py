@@ -98,7 +98,12 @@ def values(c):
     # below_pct is a fraction OF THE LOW, so it is bounded by 100 and can never exceed it.
     # A rule written as "below_pct > 100" (the mirror of the above-side "above_pct > 100") is
     # DEAD on this scale and would silently never fire. The symmetric condition is
-    # low / price - 1 > 1, i.e. price < low / 2. Nothing checks the below side today.
+    # low / price - 1 > 1, i.e. price < low / 2.
+    # The below side IS checked, in the app and not here: ui2026/DecisionCard.tsx holds
+    # BELOW_RATIO_GUARD = 3 and stops drawing a band whose low bound is three times the market price,
+    # with a sentence that names the ratio. This file only computes the measure, and the build does not
+    # withhold a band on it; withholding is a row decision (BONY, 13 December 2026, reason
+    # peer_band_far_below). Do not read the absence of a guard here as an absence of a guard.
     if c['low'] and p < c['low']: out['below_pct'] = (1 - p / c['low']) * 100
     return out
 def marker(c):
