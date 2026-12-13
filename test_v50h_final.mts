@@ -24,7 +24,14 @@ t('H11 one Starta row makes it mixed: no whole-line word', tvAllFinalWord([R('Tr
 t('H12 one TV row stamped before 15:30 makes it mixed', tvAllFinalWord([R('TradingView', '2026-11-30T13:04:00Z'), R('TradingView', '2026-11-30T12:40:00Z')], '2026-11-30T12:40:00Z') === '');
 t('H13 no snapshot rows gives nothing', tvAllFinalWord([{}], '2026-11-30T13:04:00Z') === '');
 const ix = fs.readFileSync('idx.tsx', 'utf8');
-t('H14 idx header keeps the change-base clause on both branches', /\(tvAllFinalWord\(d\.rows, d\.asof\) \|\| tvPhrase\([^]*?\)\) \+ '، والتغيّر من إقفال '/.test(ix));
+// H14 asserts the PROPERTY, not the shape: the change-base clause is concatenated once, OUTSIDE the either/or group, so both
+// branches of the header carry it. It was written on 12 Dec in the same commit as the code it tests and never passed, because it
+// pinned a parenthesis shape that commit never had; the suite is not in the card gate, so nothing noticed. Loosening the pattern
+// would make it decorative again, so this checks where the clause sits instead of what the group contains.
+const hl = (ix.match(/الأسعار: \{!inSessionNow\(\) && d\.snap && snapD \? ([^]*?) : stampNote/) || [])[1] || '';
+const cut = hl.indexOf(" + '، والتغيّر من إقفال '");
+t('H14 the change-base clause is appended once, outside the either/or group, so both branches carry it',
+  cut > 0 && hl.indexOf('||') > 0 && hl.slice(0, cut).trimEnd().endsWith('))') && hl.split('، والتغيّر من إقفال').length === 2, [cut, hl.slice(0, cut).slice(-30)]);
 t('J1 header: all three conditions use the stamp rule without q.snap', (s.match(/src === 'TradingView' && tvFinalDm\(q\.at\)/g) || []).length === 3 && !/q\.snap && src === 'TradingView' && tvFinalDm/.test(s));
 t('J2 stale Peers comment removed', !p.includes('delayed snapshot, never a close'));
 t('K1 14:44 Cairo (last live_prices stamp of the day) is a snapshot', tvFinalDm('2026-11-30T12:44:00Z') === '');
