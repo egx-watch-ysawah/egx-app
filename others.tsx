@@ -14,7 +14,7 @@ import { useLivePrices, wildRow, IDXREF, FILE_STALE_MIN, heldTailAr, noPriceWhyA
 import { useLiveStore, quote, storeStamp, cairoYMD } from './livestore';
 import { loadStoreIndex } from './storeindex';
 import { tvFinalWord } from './tvclose';
-import { inSessionNow, marketOpenNow, isTradingDay, SESSION_CLOSE, baseCloseDate, predatesClose } from './feed';
+import { inSessionNow, marketOpenNow, marketPhaseNow, isTradingDay, CLOSE_SETTLED, baseCloseDate, predatesClose } from './feed';
 import { LivePrice } from './ui2026/LivePrice';
 import { NEW } from './page';
 import { xList } from './ui2026/ExplainLists';
@@ -75,10 +75,10 @@ export function OthersList() {
     // One price rule: in session a row shows the shared store's verified price and change; no verified price means no live number (never the raw feed value).
     const ses = inSessionNow();
     const pr = (v: number) => +(v >= 1 ? v.toFixed(2) : v.toFixed(3));
-    const ff = store.file; const ft = ff && !ses ? cairoYMD(ff.fetched_at_utc) : null; const fOk = !!ft && isTradingDay(ft.y, ft.mo, ft.da) && ft.m >= SESSION_CLOSE; // closed: the file snapshot counts only when it was stamped on a trading day at or after the session end
+    const ff = store.file; const ft = ff && !ses ? cairoYMD(ff.fetched_at_utc) : null; const fOk = !!ft && isTradingDay(ft.y, ft.mo, ft.da) && ft.m >= CLOSE_SETTLED; // closed: the file snapshot counts only when it was stamped on a trading day at or after the day settled (14:25)
     const fsRow = (r: Row): Row => { if (!fOk || !ff || (ff.held_back && ff.held_back[r.symbol])) return r; const v: any = ff.prices[r.symbol]; if (!v || !(v.price > 0)) return r; const price = pr(v.price); const vol = Number.isFinite(v.volume) ? v.volume : 0; const ref = IDXREF[r.symbol];
-      // A closed session's row prints that session's close. The feed's own quote can predate the 14:30 close (the writer snapshots a delayed feed),
-      // so a quote stamped before SESSION_CLOSE is not a close: the row takes the store's close for that session and the store's own previous close
+      // A closed session's row prints that session's close. The feed's own quote can predate the close (the writer snapshots a delayed feed),
+      // so a quote stamped before CLOSE_SETTLED (14:25, when the closing auction fixes the day's price) is not a close: the row takes the store's close for that session and the store's own previous close
       // for the change. No store row for that session means the row is left exactly as it was; nothing is substituted for a missing close.
       const qAtIso = (x: any) => (typeof x.ut === 'number' && x.ut > 0 ? new Date(x.ut * 1000).toISOString() : ff.fetched_at_utc); // the price's own time, the one clock the list names a quote by
       const qt = predatesClose(typeof v.ut === 'number' && v.ut > 0 ? new Date(v.ut * 1000).toISOString() : ff.fetched_at_utc); // the quote's own time, one rule with closedQuote and the card
