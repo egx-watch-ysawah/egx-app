@@ -19,7 +19,7 @@ import { AllStocks } from './unavail';
 
 import { MyPosition, Stock } from './screen_stock';
 import { About, Info, Market } from './screen_info';
-import { BonyFundamentals, DataAge, HoldingComparison, HoldingContext, PartialHistory, Portfolio, PortfolioVisual, averagePosition, calendarAge, consumeSetupFragment, parsePortfolio, setupMessage } from './screen_portfolio';
+import { BonyFundamentals, DataAge, HoldingComparison, HoldingContext, PartialHistory, Portfolio, PortfolioVisual, averagePosition, calendarAge, consumeSetupFragment, parsePortfolio } from './screen_portfolio';
 import { App } from './App';
 export const RULE_AR: Record<string, string> = {
     'RSI<30 (oversold bounce)': 'RSI نزل تحت 30 (احتمال ارتداد)',
