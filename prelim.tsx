@@ -101,7 +101,7 @@ export function IdxDated({ snap }: { snap?: string }) {
   const sd = String(snap || '').slice(0, 10);
   if (blocked && sd && d >= sd) return null;
   const tail = <>{(votesD || sparkD) && ' '}{votesD ? 'الفحوص الفنية (فوق أو تحت متوسط 200 و50، والدايرة من 5) محسوبة على إقفال آخر جلسة عندنا، ' + arD(votesD) + '.' : ''}{sparkD ? ' الخط = إقفال آخر 30 جلسة لحد ' + arD(sparkD) + '.' : ''}</>;
-  return <p className="eg-note" data-idx-dated="1" style={{ margin: '4px 0' }}>{blocked ? <>بيانات الفهرس (القايمة والإقفالات المرجعية) آخر تحديث {arD(d)}: مصدرها Starta اتوقف عن الرد، والأسعار اللي فوق من آخر لقطة.</> : null}{tail}</p>;
+  return <p className="eg-note" data-idx-dated="1" style={{ margin: '4px 0' }}>{blocked ? <>بيانات الفهرس (القايمة والإقفالات المرجعية) آخر تحديث {arD(d)}: مصدرها اليومي اتوقف عن الرد، والأسعار اللي فوق من آخر لقطة.</> : null}{tail}</p>;
 }
 export function IdxBlockedNote({ tv, live, cur, stale, own, storeAsOf }: { tv?: string; live?: boolean; cur?: string; stale?: number; own?: string; storeAsOf?: string }) {
   const [j, setJ] = useState<any>(null);
