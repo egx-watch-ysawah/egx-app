@@ -11,7 +11,7 @@ import { loadStoreIndex } from './storeindex';
 import React, { useEffect, useState } from 'react';
 import { LivePrice, TvSrcNote, storeFinalToday, registerStorePage } from './ui2026/LivePrice';
 import { fetchEgx30Q, fetchLevelQ } from './egx30';
-import { inSessionNow, marketOpenNow, SESSION_CLOSE, baseCloseDate, prevTradingDay } from './feed';
+import { inSessionNow, marketOpenNow, marketPhaseNow, CLOSE_SETTLED, baseCloseDate, prevTradingDay } from './feed';
 import { useLiveStore, overlayRows as overlay } from './livestore';
 import { RefreshBar } from './refresh';
 import { useLivePrices, wildRow, rankMarket, scopeAr, staleMembers, ageMin, priceFileCountAr, noPriceWhyAr } from './livepx';
@@ -126,7 +126,7 @@ function IndexSummary({ which, lvl }: { which: 'egx30' | 'egx70'; lvl?: { ms: nu
   const closed = !inSessionNow();
   const lastSess = (() => { const C = (d: Date) => Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d).map(p => [p.type, p.value])) as any; const n = C(new Date()); const mins = +n.hour * 60 + +n.minute; for (let i = 0; i < 8; i++) { const p = C(new Date(Date.now() - i * 86400000)); if (['Sun', 'Mon', 'Tue', 'Wed', 'Thu'].includes(p.weekday) && (i > 0 ? true : mins >= 890)) return p.day + '/' + p.month; } return ''; })();
   const fm0 = (() => { const t = new Date((x && x.fetched_at_utc) || j.fetched_at_utc || ''); if (isNaN(+t)) return null; const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(t).map(z => [z.type, z.value])); return +p.hour * 60 + +p.minute; })();
-  const beforeClose0 = closed && fm0 !== null && fm0 < SESSION_CLOSE + 15; // same rule as Home and the index card: a stamp before 14:45 is not a close
+  const beforeClose0 = closed && fm0 !== null && fm0 < CLOSE_SETTLED + 15; // same rule as Home and the index card: a stamp before 14:40 is not a close (14:25 settled, 15-minute feed)
   const sg = (v: number, d: number) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const ft = (iso: string, timeOnly?: boolean) => { try { const dt = new Date(iso); const o: any = { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }; const tm = dt.toLocaleTimeString('en-GB', o); const dd = dt.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); const today = new Date().toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); return timeOnly || dd === today ? tm : tm + ' ' + dd; } catch { return ''; } };
   // Stamp: the block's own fetched_at_utc first, then the old top-level field (removed from new indices.json). An unparsable stamp is hidden, never shown as "Invalid Date".
@@ -201,7 +201,7 @@ function IdxCard({ x, title, aria, readAt }: { x: any; title: string; aria: stri
   const rdd = rf && !isNaN(+rf) ? rf.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) : '';
   const rAt = rtm ? (live ? rtm : rtm + ' ' + rdd) : '';
   const fm = fs && !isNaN(+fs) ? (() => { const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(fs).map(z => [z.type, z.value])); return +p.hour * 60 + +p.minute; })() : null;
-  const beforeClose = !x.closeOnly && !live && fm !== null && fm < SESSION_CLOSE + 15; // a stamp before 14:45 is not a close (same rule as Home)
+  const beforeClose = !x.closeOnly && !live && fm !== null && fm < CLOSE_SETTLED + 15; // a stamp before 14:40 is not a close (same rule as Home)
   const sr = typeof x.source === 'string' ? ['TradingView', /delayed 15 min/i.test(x.source) ? 'متأخر 15 دقيقة' : '', /single source/i.test(x.source) ? 'مصدر واحد' : ''].filter(Boolean).join('، ') : '';
   return <section className="hb ixs" aria-label={aria}><div className="hb-top">
     <small>{title}</small>
@@ -319,7 +319,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
       const c = rows.filter((r: any) => !r.live && !wl(r) && !!LD && r.date === LD).length;
       const z = rows.length - n - o - c;
       if (n === 0) return 'مفيش أسعار دلوقتي، والأسعار ' + (d.nLive ? 'لآخر جلسة من غير نسبة' : 'والنسب لآخر جلسة') + (o > 0 ? '، و' + o + ' سهم حركتهم فوق حد التداول فمش بنعرض لهم نسبة' : '') + (m > 0 ? '، و' + m + ' سهم مفيش سعر لقطة ليهم في القايمة دي' : '') + '.';
-      return n + ' من ' + rows.length + ' سهم في القايمة عليهم ' + (marketOpenNow() ? 'سعر لحظي دلوقتي' : 'آخر لقطة سعر (السوق قفل)') + (c > 0 ? '، و' + c + ' سهم بسعر إقفال' + (dt ? ' ' + dt : '') + ' من غير نسبة' : '') + (z > 0 ? '، و' + z + ' سهم ' + (dt ? 'تاريخ إقفالهم مختلف عن ' + dt + ' أو ناقص' : 'من غير نسبة') : '') + (o > 0 ? '، و' + o + ' سهم حركتهم فوق حد التداول فمش بنعرض لهم نسبة' : '') + (m > 0 ? '، و' + m + ' سهم مفيش سعر لقطة ليهم في القايمة دي' : '') + '.';
+      return n + ' من ' + rows.length + ' سهم في القايمة عليهم ' + (marketPhaseNow() === 'continuous' ? 'سعر لحظي دلوقتي' : marketPhaseNow() === 'auction' ? 'آخر سعر في مزاد الإغلاق (السوق قفل على التداول المستمر)' : marketPhaseNow() === 'tradeAtClose' ? 'آخر سعر في التداول بسعر الإقفال' : 'آخر لقطة سعر (السوق قفل)') + (c > 0 ? '، و' + c + ' سهم بسعر إقفال' + (dt ? ' ' + dt : '') + ' من غير نسبة' : '') + (z > 0 ? '، و' + z + ' سهم ' + (dt ? 'تاريخ إقفالهم مختلف عن ' + dt + ' أو ناقص' : 'من غير نسبة') : '') + (o > 0 ? '، و' + o + ' سهم حركتهم فوق حد التداول فمش بنعرض لهم نسبة' : '') + (m > 0 ? '، و' + m + ' سهم مفيش سعر لقطة ليهم في القايمة دي' : '') + '.';
     }
     if (nq) return '';
     const bd = dmC(LD);
@@ -561,4 +561,4 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
       {stx || (isV7(code) && !fairNew && !held) || !(reviewed || pgT || fairNew || held || isV7(code)) ? null : <OnTab id="f"><p className="eg-note">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p></OnTab>}
     </div>
   </div>;
-    }
+      }
