@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNotTraded, arD } from './StockStatus';
-import { useLivePrices } from '../livepx';
+import { useLivePrices, FILE_STALE_MIN } from '../livepx';
+import { inSessionNow } from '../feed';
 import { isRemoved } from '../removedCodes';
 import { TMO_MS, fetchT } from '../net';
 
@@ -54,8 +55,20 @@ export function UniSub({ u }: { u: Uni | undefined }) {
   const lf = useLivePrices();
   if (!u || !u.ok) return null;
   const n = nt ? new Set(nt.map(u.canon).filter(c => u.s30.has(c) || u.s70.has(c) || u.sO.has(c))).size : 0;
-  // The price's own time: the oldest quote in the file, not the writer's stamp. The stamp says when the file was read, which is a build fact.
-  const ownIso = (() => { const pr = (lf && lf.prices) || {}; const a = Object.keys(pr).map(k => Number((pr as any)[k] && (pr as any)[k].ut)).filter(u => Number.isFinite(u) && u > 0); return a.length ? new Date(Math.min.apply(null, a) * 1000).toISOString() : ''; })();
-  const asOfD = (() => { const iso = ownIso || (lf && lf.fetched_at_utc ? lf.fetched_at_utc : ''); if (!iso) return ''; try { const t = new Date(iso); if (!Number.isFinite(t.getTime())) return ''; return t.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + t.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } })();
-  return <p className="eg-note" style={{ margin: '4px 0 8px' }}>{n > 0 ? <>من الـ{nf(u.total)}، {n === 1 ? 'سهم واحد' : n === 2 ? 'سهمين' : <>{nf(n)} سهم</>} من غير أي تداول مسجل. </> : null}{asOfD ? <>آخر تحديث للأسعار: <bdi dir="ltr">{asOfD}</bdi>.</> : null}</p>;
+  // The age of the copy this page holds, which is two facts and not one: the file's own read stamp (when this copy was taken)
+  // and the newest quote inside it (the freshest price a reader can see). The OLDEST quote in the file is not this copy's age:
+  // a single stock that has not traded since the open dragged the label back ten minutes while the feed itself was current
+  // (13 Dec 2026: the label read 09:24 at 11:32 and 11:47 while the file was read at 11:31 and 11:41). So the label prints the
+  // newest quote, and past FILE_STALE_MIN it says in words that the copy is old and offers a reload instead of a quiet date.
+  const fmtCairo = (ms: number) => { if (!Number.isFinite(ms) || ms <= 0) return ''; const t = new Date(ms); if (!Number.isFinite(t.getTime())) return ''; try { return t.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + t.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } };
+  const newestMs = (() => { const pr = (lf && lf.prices) || {}; const a = Object.keys(pr).map(k => Number((pr as any)[k] && (pr as any)[k].ut)).filter(x => Number.isFinite(x) && x > 0); return a.length ? Math.max.apply(null, a) * 1000 : 0; })();
+  const stampMs = (() => { const t = lf && lf.fetched_at_utc ? Date.parse(lf.fetched_at_utc) : NaN; return Number.isFinite(t) ? t : 0; })();
+  const asOfD = fmtCairo(newestMs || stampMs);
+  const ageMin = stampMs ? Math.floor((Date.now() - stampMs) / 60000) : 0;
+  const oldCopy = stampMs > 0 && ageMin > FILE_STALE_MIN;
+  // Inside the data window an old copy means the prices may have moved, and a reload can fix it, so the line says both.
+  // Outside it nothing new will arrive until the next session opens, so the line states the age and offers no button it
+  // cannot honour: a reload that changes nothing is its own kind of wrong label.
+  const btnStyle = { background: 'none', border: 0, padding: 0, font: 'inherit', color: 'inherit', textDecoration: 'underline', cursor: 'pointer' } as React.CSSProperties;
+  return <p className="eg-note" style={{ margin: '4px 0 8px' }}>{n > 0 ? <>من الـ{nf(u.total)}، {n === 1 ? 'سهم واحد' : n === 2 ? 'سهمين' : <>{nf(n)} سهم</>} من غير أي تداول مسجل. </> : null}{asOfD ? <>آخر تحديث للأسعار: <bdi dir="ltr">{asOfD}</bdi>. </> : null}{oldCopy ? (inSessionNow() ? <>النسخة اللي عندك من الملف قديمة: آخر قراءة ليها كانت قبل {nf(ageMin)} دقيقة، فممكن تكون الأسعار اتغيرت. <button type="button" onClick={() => location.reload()} style={btnStyle}>اضغط لتحديث الصفحة</button>.</> : <>آخر قراءة للملف كانت قبل {nf(ageMin)} دقيقة، ومفيش جلسة شغالة دلوقتي.</>) : null}</p>;
 }
