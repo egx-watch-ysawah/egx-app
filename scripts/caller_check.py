@@ -85,7 +85,7 @@ def find_violations():
             continue
         if '/' in p and not p.startswith(('gold/', 'fairvalue/')):
             continue
-        if p in ('package.json', 'tsconfig.json', 'package-lock.json'):
+        if p in ('package.json', 'tsconfig.json', 'tsconfig.check.json', 'package-lock.json'):
             continue
         base = os.path.basename(p)
         if referenced(base) or dynamic_name_read(base):
