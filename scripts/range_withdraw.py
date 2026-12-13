@@ -44,12 +44,48 @@ REASON_AR = {
     # The reader is told that, not that an input is unconfirmed, because saying the input is unsure would be false.
     'peer_band_far_below': 'المقارنة بالشركات المشابهة مش بتوصف سهم بيتداول بحوالي نص قيمته الدفترية، والحد الأدنى طالع أكتر من 3 مرات سعر السوق',
 }
+    # The rule behind BONY's decision, applied to a row by band_guard_below.py rather than by hand: the low bound is
+    # three times the market price or more. No ratio is printed here because the sentence is per code, and the card's
+    # own withheld_note on the row carries the number for anyone who needs it.
+    'band_far_below_price': 'الحد الأدنى للنطاق كان بعيد عن سعر السوق أكتر من 3 مرات، ومقارنة بعيدة كده مش بتوصف السهم',
 BAND_WORD = re.compile(r'نطاق')
 NOT_THE_BAND = re.compile(r'52\s*أسبوع|٥٢')
 
 
 def ar_date(iso):
     return '%d %s %s' % (int(iso[8:10]), MONTHS[int(iso[5:7]) - 1], iso[:4])
+
+# The guard's own sentence, said at the top of the card rather than at item six of the list. The number a reader
+# needs is the distance, and a withheld card that buries it in a numbered list under "ثقة صفر" gives him the shape
+# of a card with no range instead of the reason this one lost its range. The price named here is the card's own, which
+# is the price the header shows, so the sentence and the header cannot disagree about which price it means.
+GUARD_REASON = 'band_far_below_price'
+
+
+def f2(v):
+    """The app's own number format on the card: three decimals below 1, two from 1 up, so the sentence and the
+    header cannot print the same price two ways."""
+    return ('%.3f' % v) if abs(v) < 1 else ('%.2f' % v)
+
+
+def guard_headline(row, d):
+    """The distance sentence for a row withheld by band_guard_below, or None for every other row."""
+    if str((row or {}).get('reason') or '') != GUARD_REASON:
+        return None
+    sr = (row or {}).get('stored_range') or {}
+    low = sr.get('low')
+    px = d.get('price')
+    if not isinstance(low, (int, float)) or low <= 0 or not isinstance(px, (int, float)) or px <= 0:
+        return None
+    # The ratio is read off the price the guard judged, not recomputed from the card's rounded low: the card prints
+    # 4.20 for a low of 4.1997, and dividing that puts a second value for the same fact on the page (8.20 here
+    # against the row's own 8.23).
+    gp = row.get('guard_price')
+    if not isinstance(gp, (int, float)) or gp <= 0:
+        gp = px
+    return ('النطاق المحسوب مش معروض: الحد الأدنى بتاعه كان حوالي %s مرة سعر السوق (%s جنيه مقابل %s)، '
+            'ومقارنة بعيدة كده مش بتوصف السهم.' % ('%.2f' % (low / gp), f2(low), f2(px)))
+
 
 
 def plan_band(row):
@@ -101,7 +137,8 @@ def withdraw(d, row, code):
     if d.pop('band_edge_ar', None) is not None:
         changed.append(['band_edge_ar', 'dropped', None])
     px = fmt_price(price) if isinstance(price, (int, float)) else None
-    head = 'مفيش نطاق لسهم %s.%s' % (code, (' آخر سعر مسجل %s.' % px) if px else '')
+    gh = guard_headline(row, d)
+    head = gh or ('مفيش نطاق لسهم %s.%s' % (code, (' آخر سعر مسجل %s.' % px) if px else ''))
     if d.get('headline_ar') != head:
         changed.append(['headline_ar', d.get('headline_ar'), head])
         d['headline_ar'] = head
@@ -115,6 +152,10 @@ def withdraw(d, row, code):
         why += '.'
     else:
         why += '.'
+    if gh:
+        # the same sentence at the top and in the reason field, so the card says it once: the app drops the reason
+        # line when it already carries the headline
+        why = gh
     if d.get('no_range_reason_ar') != why:
         changed.append(['no_range_reason_ar', d.get('no_range_reason_ar'), why])
         d['no_range_reason_ar'] = why
@@ -134,7 +175,7 @@ def main():
     root = sys.argv[1] if len(sys.argv) > 1 else '.'
     CHECK = '--check' in sys.argv
     R = (json.load(open(os.path.join(root, 'fairvalue/ranges.json'), encoding='utf8'))['rows'] or {})
-    withdrawn, already, norow, unknown = [], [], [], set()
+    withdrawn, already, norow, unknown, realigned = [], [], [], set(), []
     for f in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json'))):
         raw = open(f, 'rb').read()
         d = json.loads(raw.decode('utf8'))
@@ -145,7 +186,18 @@ def main():
             continue
         if plan_band(row) or not card_band(d):
             if not plan_band(row) and not card_band(d):
-                already.append(code)
+                # A card that is already in the no-range shape can still be carrying the generic headline from before
+                # the guard learned to state the distance. Re-align it to the row's own reason, so a card withheld by
+                # band_guard_below says why at the top whether it was withdrawn this session or an earlier one.
+                gh = guard_headline(row, d)
+                if gh and (d.get('headline_ar') != gh or d.get('no_range_reason_ar') != gh):
+                    realigned.append(code)
+                    d['headline_ar'] = gh
+                    d['no_range_reason_ar'] = gh
+                    if not CHECK:
+                        open(f, 'wb').write(dump_like(d, raw, json.loads(raw.decode('utf8'))))
+                else:
+                    already.append(code)
             continue
         if str(row.get('reason') or '') not in REASON_AR and row.get('reason'):
             unknown.add(str(row.get('reason')))
@@ -154,12 +206,15 @@ def main():
         if not CHECK:
             open(f, 'wb').write(dump_like(d, raw, json.loads(raw.decode('utf8'))))
     print(json.dumps({'cards_withdrawn': len(withdrawn), 'cards_already_no_range': len(already),
+                      'cards_realigned_to_the_guard_sentence': len(realigned),
                       'cards_with_no_plan_row': len(norow), 'written': not CHECK}, ensure_ascii=False))
     for code, changed, dropped in withdrawn:
         print('  WITHDRAWN %-6s band %s, %d band sentence(s) dropped, %d field(s) changed'
               % (code, 'printed' if dropped or changed else '?', dropped, len(changed)))
     if norow:
         print('  NO PLAN ROW: ' + ' '.join(norow))
+    if realigned:
+        print('  REALIGNED to the guard sentence: ' + ' '.join(realigned))
     if unknown:
         print('  REASON CODE WITH NO SENTENCE (the card says only that there is no band): ' + ', '.join(sorted(unknown)))
     return 0
