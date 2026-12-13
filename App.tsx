@@ -27,7 +27,7 @@ import { About, Info, Market } from './screen_info';
 import { HomePanel } from './ui2026/HomePanel';
 import { SignalsPage } from './ui2026/HomeSignals';
 import { DisclaimerLine } from './ui2026/More';
-import { BonyFundamentals, DataAge, HoldingComparison, HoldingContext, PartialHistory, Portfolio, PortfolioVisual, averagePosition, calendarAge, consumeSetupFragment, parsePortfolio, setupMessage } from './screen_portfolio';
+import { BonyFundamentals, DataAge, HoldingComparison, HoldingContext, PartialHistory, Portfolio, PortfolioVisual, averagePosition, calendarAge, consumeSetupFragment, parsePortfolio } from './screen_portfolio';
 // Unknown paths get a plain not-found page. The bare root keeps opening the portfolio screen as before.
 function Catch() {
   const loc = useLocation();
