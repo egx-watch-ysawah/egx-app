@@ -4,7 +4,7 @@ import { DATA } from '../data';
 import { useStarta, inSessionNow } from '../feed';
 import { useLivePrices, liveRow, IDXREF, HOLD_OLD_CLOSE, STALE_MIN, FILE_STALE_MIN, ageMin, isLiveCode } from '../livepx';
 import { closedSnap, cairoYMD } from '../livestore';
-import { isTradingDay, SESSION_CLOSE, predatesClose } from '../feed';
+import { isTradingDay, CLOSE_SETTLED, predatesClose } from '../feed';
 import { tvRef, useTvFile, hasTvRow, tvFinalDm } from '../tvclose';
 import type { TvRow } from '../tvclose';
 const hm = (iso: string) => { const d = new Date(iso); return isNaN(+d) ? '' : d.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); };
@@ -73,7 +73,7 @@ export function closedQuote(f: ReturnType<typeof useStarta>, file: ReturnType<ty
   const tb = tvRef(k, lastOf(k)); const x = IDXREF[k]; const base = tb ? tb.close : x ? x[0] : refClose(k); const bd = tb ? tb.date : x ? x[1] : lastDate;
   if (!(base > 0) || !bd) { // no shipped close to compare with: the file's snapshot price only (same price the Others list shows), no change
     const v: any = file && file.prices[k]; const t = file ? cairoYMD(file.fetched_at_utc) : null;
-    if (!v || !(v.price > 0) || !file || (file.held_back && file.held_back[k]) || !t || !isTradingDay(t.y, t.mo, t.da) || t.m < SESSION_CLOSE) return null;
+    if (!v || !(v.price > 0) || !file || (file.held_back && file.held_back[k]) || !t || !isTradingDay(t.y, t.mo, t.da) || t.m < CLOSE_SETTLED) return null;
     const qAt = Number(v.ut) > 0 ? new Date(Number(v.ut) * 1000).toISOString() : file.fetched_at_utc; // the price's own time, not the writer's stamp
     return { snap: true, ts: qAt, snapAt: qAt, preClose: predatesClose(qAt), price: rp(v.price), ch: null, ab: null, src: 'TradingView', at: qAt, hold: false, stale: false, oc: null };
   }
@@ -120,6 +120,6 @@ function LivePriceBlock({ k, official, prev, bsrc }: { bsrc?: string; k: string;
       <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
       {ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
-    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>{lt ? 'آخر سعر تداول (مش بالضرورة النهارده)' : q.snap && q.preClose ? 'لقطة ' + snapDm(q.at) : src === 'TradingView' && tvFinalDm(q.at) ? 'إقفال ' + tvFinalDm(q.at) + ' · من TradingView' : q.snap ? 'لقطة ' + snapDm(q.at) : src === 'TradingView' ? 'متأخر 15 دقيقة' : 'لقطة'}{lt || (src === 'TradingView' && tvFinalDm(q.at)) ? null : at ? <> · آخر تحديث <bdi dir="ltr">{hm(at)}</bdi></> : null}{src === 'TradingView' && tvFinalDm(q.at) ? null : <> · {src}</>}{ch === null ? (mp ? ' · السعر ده ممكن يكون إقفال الجلسة السابقة، فمفيش نسبة تغيير' : np ? ' · إقفال آخر جلسة في لقطة المصدر مختلف عن إقفالنا، فمش بنعرض نسبة التغير' : hold ? ' · التغيير هيظهر بعد مراجعة إقفال السهم' : ' · مفيش إقفال سابق نحسب منه التغيير') : <> · {q.tvb ? 'التغيير عن إقفال TradingView' : 'التغيير من إقفال'} <span style={{ whiteSpace: 'nowrap' }}>{q.bd ? q.bd.slice(8, 10) + '/' + q.bd.slice(5, 7) : liveDate}</span></>}</p>
+    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>{lt ? 'آخر سعر تداول (مش بالضرورة النهارده)' : q.snap && q.preClose ? 'لقطة ' + snapDm(q.at) : src === 'TradingView' && tvFinalDm(q.at) ? 'إقفال ' + tvFinalDm(q.at) + ' · من TradingView' : q.snap ? 'إقفال ' + snapDm(q.at) : src === 'TradingView' ? 'متأخر 15 دقيقة' : 'لقطة'}{lt || (src === 'TradingView' && tvFinalDm(q.at)) ? null : at ? <> · آخر تحديث <bdi dir="ltr">{hm(at)}</bdi></> : null}{src === 'TradingView' && tvFinalDm(q.at) ? null : <> · {src}</>}{ch === null ? (mp ? ' · السعر ده ممكن يكون إقفال الجلسة السابقة، فمفيش نسبة تغيير' : np ? ' · إقفال آخر جلسة في لقطة المصدر مختلف عن إقفالنا، فمش بنعرض نسبة التغير' : hold ? ' · التغيير هيظهر بعد مراجعة إقفال السهم' : ' · مفيش إقفال سابق نحسب منه التغيير') : <> · {q.tvb ? 'التغيير عن إقفال TradingView' : 'التغيير من إقفال'} <span style={{ whiteSpace: 'nowrap' }}>{q.bd ? q.bd.slice(8, 10) + '/' + q.bd.slice(5, 7) : liveDate}</span></>}</p>
   </section>;
 }
