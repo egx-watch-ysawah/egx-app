@@ -42,6 +42,7 @@ SUITES = [
     'test_v101_snapsaysclose',
     'test_v102_sessionclock',
     'test_v50h_final',
+    'test_v74_nostarta2',
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the
