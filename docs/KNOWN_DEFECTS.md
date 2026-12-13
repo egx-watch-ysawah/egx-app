@@ -4,6 +4,12 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-13 — A tool that cannot see a state the repo deliberately contains, and a note checked in the bundle and not on a page
+
+**range_withdraw.py is blind to the six rows 333c3e3 created.** The script withdraws a card whose plan row carries no band, and it decides that with `plan_band(row)`, which tests `row.range.low/high`. Commit 333c3e32 (11 Dec 2026, "the six held bands keep their range pair while computed stays false") put the band back on six rows on purpose — AIH, APSW, CERA, EGTS, SPIN, TWSA — each with `computed: false`, `reason: "no base"`, `band_kind: "none"` and a `range` identical to `stored_range`. Run on the tree of 13 Dec, `python3 scripts/range_withdraw.py . --check` reports `cards_withdrawn: 0`: the tool sees a band on every row it was built to withdraw. Do not "fix" `plan_band()` to honour `computed`/`band_kind` as a maintenance step. The first honest run would withdraw all six cards at once, and AIH's band is the user's own instruction of 2 Dec 2026 («اعرض وراجع حساباته» — show it, and review its figures), which is his to reverse, not ours. Settle the AIH review first, then this state, as a decision.
+
+**A note corrected for two held codes was verified in the bundle, not on a page.** notes.json's AIH and ASPI entries were rewritten on 13 Dec (e362dea5) because the old sentence — no September 2026 statements published at the time of the review, from a 24-25 November search — contradicts what both pages now read. `NoteCard` and `SourcesBar` render only for a code that is not held (`held ? null : <OnTab id="f">…` in `idx.tsx`), and both codes are on the held list, so the corrected text cannot appear on either page yet. What was checked: the deployed notes chunk (`c/UJVAF4O5.js`) carries both new sentences, and the retired sentence survives only on the nine other `no_statements` codes (GDWA PRDC AIFI ISMQ ARAB EGTS KABO SDTI MOED). A bundle check is not a page check: this note stays untested against a real render until one of the two holds lifts, and whoever lifts it should read the note on the page before calling it done.
+
 ## 2026-12-11 — A dispatch that counts, and two reads that were not what they looked like
 
 Two procedures from a day that lost three clicks and one false alarm. Both belong to the publishing trigger, not to the incident that produced them.
