@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T10:30:20+02:00",
+ "generated_at": "2026-12-13T10:40:23+02:00",
  "session_date": "2026-12-13",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,19 +12,50 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 209,
- "entries": [],
+ "checked": 211,
+ "entries": [
+  {
+   "code": "AIFI",
+   "name_ar": "أطلس للاستثمار والصناعات الغذائية",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 2.65,
+   "prev_close": 2.64,
+   "live_price": 2.69,
+   "print_time": "2026-12-13T10:28:42+02:00",
+   "seen_at": "2026-12-13T10:40:12+02:00",
+   "state": "مبدئية"
+  },
+  {
+   "code": "EXPA",
+   "name_ar": "البنك المصري لتنمية الصادرات",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 13.39,
+   "live_price": 13.26,
+   "print_time": "2026-12-13T10:30:13+02:00",
+   "seen_at": "2026-12-13T10:36:11+02:00",
+   "state": "مبدئية",
+   "rsi": 29.7
+  },
+  {
+   "code": "GBCO",
+   "name_ar": "جي بي اوتو",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 20.45,
+   "live_price": 20.38,
+   "print_time": "2026-12-13T10:29:50+02:00",
+   "seen_at": "2026-12-13T10:40:08+02:00",
+   "state": "مبدئية",
+   "rsi": 29.7
+  }
+ ],
  "pending": {
-  "AIFI|breakout60": {
-   "ut": 1797150522,
-   "n": 1
-  },
-  "EXPA|rsi30": {
-   "ut": 1797150613,
-   "n": 1
-  },
-  "GBCO|rsi30": {
-   "ut": 1797150590,
+  "FTNS|rsi30": {
+   "ut": 1797150993,
    "n": 1
   }
  }
