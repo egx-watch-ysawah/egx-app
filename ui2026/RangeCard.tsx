@@ -54,6 +54,28 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   const en = allEn.filter(e => e.status !== 'excluded_event');
   const nExcl = allEn.length - en.length;
   const head = <><div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}><h3 style={{ margin: 0, fontSize: 17, color: '#e6e9ee' }}>نتيجتنا</h3><button type="button" aria-expanded={info} onClick={() => setInfo(v => !v)} style={{ minHeight: 44, padding: '0 12px', borderRadius: 10, border: '1px solid #2b323c', background: 'transparent', color: '#25b896', font: 'inherit', fontSize: 13, cursor: 'pointer' }}>إيه هو النطاق؟</button></div>{info ? <p style={{ margin: '4px 0 8px', fontSize: 13, lineHeight: 1.8, color: '#e6e9ee', background: '#0b0f12', border: '1px solid #1e252f', borderRadius: 10, padding: '8px 10px' }}>النطاق: حد أدنى وحد أعلى لسعر السهم، بنحسبهم من مقارنة السهم بشركات شبهه، أو من أرقامه هو لو مفيش شركات شبهه. مش سعر هيحصل أكيد ومش توصية.</p> : null}</>;
+  // The ledger's counters leave out fires whose close is still قيد التأكيد (price_unconfirmed); the rows include them.
+  // One number per reader: the counters, and the excluded fires are named rather than dropped.
+  const rcOk = !!(RC && isN(RC.total_matured) && isN(RC.total_hits) && RC.total_hits <= RC.total_matured);
+  const sigCounted = rcOk ? (RC!.total_matured as number) : 0;
+  const sigResolved = rcOk ? (RC!.total_hits as number) : 0;
+  const sigWorked = sigResolved;
+  const sigFailed = Math.max(0, sigCounted - sigResolved);
+  const sigPending = RC && isN(RC.total_pending) ? (RC.total_pending as number) : 0;
+  const sigMin = RC && isN(RC.min_for_verdict) && (RC.min_for_verdict as number) > 0 ? (RC.min_for_verdict as number) : 30;
+  const sigMethod = RC && typeof RC.method_note_ar === 'string' && RC.method_note_ar.trim() ? RC.method_note_ar : null;
+  const sigBlock = RC === undefined ? null : !rcOk
+    ? <p style={{ fontSize: 13, color: '#b4bac4', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>إشارات شرارة: لسه مفيش إشارات مسجلة.</p>
+    : <div style={{ margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>
+        <p style={{ fontSize: 13, color: '#e6e9ee', margin: '0 0 6px' }}>إشارات شرارة: <bdi dir="ltr">{T(sigResolved)}</bdi> من <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة اتقيّمت</p>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <div style={box}><b style={{ ...big, color: '#25b896' }}>{T(sigWorked)}</b><span style={sm}>طلعت صح</span></div>
+          <div style={box}><b style={{ ...big, color: '#de575b' }}>{T(sigFailed)}</b><span style={sm}>طلعت غلط</span></div>
+          <div style={box}><b style={big}>{T(sigPending)}</b><span style={sm}>لسه في المدة</span></div>
+        </div>
+        <div style={sm}>{sigResolved < sigMin ? <>لسه بدري نحكم: محتاجين حوالي <bdi dir="ltr">{T(sigMin)}</bdi> إشارة خلص وقتها قبل ما نعرض نسبة.</> : null}</div>
+        {sigMethod ? <div style={{ ...sm, marginTop: 4 }}>{sigMethod}</div> : null}
+      </div>;
   if (!f || !en.length) return <section style={card} aria-label="نتيجتنا">{head}<p style={{ ...note, fontSize: 13, margin: 0 }}>لسه مفيش نطاقات متسجلة للقياس.</p>{sigBlock}<p style={note}>مش توصية بشراء أو بيع.</p></section>;
   const tracked = new Set(en.map(e => e.code)).size;
   const isRes = (e: En) => e.status === 'resolved20' || e.status === 'resolved60' || !!(e.outcome20 && isN(e.outcome20.sessions));
@@ -87,28 +109,6 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
     ? <p style={para}>من الـ{T(nIn)} اللي كانوا جواه النطاق، {T(inKnown.length)} عدّت 20 جلسة، و{T(ih)} منهم (<bdi dir="ltr">{iy}%</bdi>) سعرهم لسه جوّه النطاق.{isN(zc) ? <> نطاق بالعرض ده بيحتوي السعر حوالي <bdi dir="ltr">{Math.round(zc)}%</bdi> من الوقت من غير أي ذكاء (من تاريخ الأسهم لحد {dmy(en[0].price_date)})، فلازم نبقى عند الـ<bdi dir="ltr">{Math.round(zc)}%</bdi> أو أكتر عشان الرقم يبقى له معنى. {Math.abs(iy - zc) <= 5 ? <>إحنا قريبين من مستوى الصدفة{inKnown.length < 100 ? <>، والفرق مش معتبر في {T(inKnown.length)} سهم.</> : '.'}</> : <>إحنا {iy > zc ? 'فوق' : 'تحت'} الـ<bdi dir="ltr">{Math.round(zc)}%</bdi>{inKnown.length < 100 ? <>، بس {T(inKnown.length)} سهم عينة صغيرة، فمش دليل قاطع.</> : '.'}</>}</> : <> معدل المقارنة لسه ماتحسبش.</>}</p>
     : <div style={para}>اللي كان جواه ({T(nIn)} سهم): اتحسم {T(inR.length)} من {T(min)}، لسه بدري على الحكم.{track(inR.length)}</div>;
   // ---- signals group (same card, its own measurement) ----
-  // The ledger's counters leave out fires whose close is still قيد التأكيد (price_unconfirmed); the rows include them.
-  // One number per reader: the counters, and the excluded fires are named rather than dropped.
-  const rcOk = !!(RC && isN(RC.total_matured) && isN(RC.total_hits) && RC.total_hits <= RC.total_matured);
-  const sigCounted = rcOk ? (RC!.total_matured as number) : 0;
-  const sigResolved = rcOk ? (RC!.total_hits as number) : 0;
-  const sigWorked = sigResolved;
-  const sigFailed = Math.max(0, sigCounted - sigResolved);
-  const sigPending = RC && isN(RC.total_pending) ? (RC.total_pending as number) : 0;
-  const sigMin = RC && isN(RC.min_for_verdict) && (RC.min_for_verdict as number) > 0 ? (RC.min_for_verdict as number) : 30;
-  const sigMethod = RC && typeof RC.method_note_ar === 'string' && RC.method_note_ar.trim() ? RC.method_note_ar : null;
-  const sigBlock = RC === undefined ? null : !rcOk
-    ? <p style={{ fontSize: 13, color: '#b4bac4', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>إشارات شرارة: لسه مفيش إشارات مسجلة.</p>
-    : <div style={{ margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>
-        <p style={{ fontSize: 13, color: '#e6e9ee', margin: '0 0 6px' }}>إشارات شرارة: <bdi dir="ltr">{T(sigResolved)}</bdi> من <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة اتقيّمت</p>
-        <div style={{ display: 'flex', gap: 8 }}>
-          <div style={box}><b style={{ ...big, color: '#25b896' }}>{T(sigWorked)}</b><span style={sm}>طلعت صح</span></div>
-          <div style={box}><b style={{ ...big, color: '#de575b' }}>{T(sigFailed)}</b><span style={sm}>طلعت غلط</span></div>
-          <div style={box}><b style={big}>{T(sigPending)}</b><span style={sm}>لسه في المدة</span></div>
-        </div>
-        <div style={sm}>{sigResolved < sigMin ? <>لسه بدري نحكم: محتاجين حوالي <bdi dir="ltr">{T(sigMin)}</bdi> إشارة خلص وقتها قبل ما نعرض نسبة.</> : null}</div>
-        {sigMethod ? <div style={{ ...sm, marginTop: 4 }}>{sigMethod}</div> : null}
-      </div>;
   const none = !outR.length && !inR.length;
   const nT = en.length, nR = res.length;
   const seg = (n: number, c: string) => n > 0 ? <i style={{ display: 'block', height: '100%', width: (n / Math.max(1, nT)) * 100 + '%', background: c }} /> : null;
