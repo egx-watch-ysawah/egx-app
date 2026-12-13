@@ -166,7 +166,9 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
         run: |
-          python3 scripts/pb_skip_report.py /tmp/pb_reprice_log.json | tee /tmp/pb_skip_report.md
+          # The counts are also written into the tree: a count that lives only inside a run cannot be audited on a
+          # day the build did not run, and those are the days the question gets asked.
+          python3 scripts/pb_skip_report.py /tmp/pb_reprice_log.json fairvalue/pb_reprice_skips.json | tee /tmp/pb_skip_report.md
           cat /tmp/pb_skip_report.md >> "$GITHUB_STEP_SUMMARY"
       - name: 5b. Price signals (شرارة), after the unconfirmed flags it reads (ranges.json price_unconfirmed)
         if: steps.gate.outputs.run == 'true'
@@ -209,7 +211,7 @@ jobs:
           [ -f comeback_report.json ] && git add comeback_report.json
           # The day's market figures publish with the data: the ranges and the inputs they rest on are what a reader
           # reads every session, so a failing card assertion must not hold them back. Only card text waits for step 7b.
-          git add store peer_compare.json flow_signal.json flow_moves.json 'flow_combo_*.json' data.json egx30_level.json idx/spark.json signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json fairvalue/ranges.json fairvalue/ranges_slim.json fairvalue/inputs.json fairvalue/card_status.json fairvalue/ui_inputs.json 2>/dev/null || true
+          git add store peer_compare.json flow_signal.json flow_moves.json 'flow_combo_*.json' data.json egx30_level.json idx/spark.json signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json fairvalue/ranges.json fairvalue/ranges_slim.json fairvalue/inputs.json fairvalue/card_status.json fairvalue/ui_inputs.json fairvalue/pb_reprice_skips.json 2>/dev/null || true
           git diff --cached --quiet && { echo "nothing changed in the data"; exit 0; }
           git commit -q -m "data: close build $S"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
