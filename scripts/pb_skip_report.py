@@ -35,10 +35,10 @@ def _add(code, field, index, reason, text, outcome='kept', would_have=''):
 
 for e in log.get('skipped_roundtrip') or []:
     if isinstance(e, dict):
-        _add(e.get('code'), e.get('field'), e.get('index'), e.get('reason') or 'roundtrip_mismatch', e.get('text') or '',
+        _add(e.get('code'), e.get('field'), e.get('index'), e.get('reason') or 'unknown', e.get('text') or '',
              e.get('outcome') or 'kept', e.get('would_have') or '')
     else:   # a log written before the reason and the text were recorded
-        _add(e[0], e[1], e[2] if len(e) > 2 else None, 'roundtrip_mismatch', '')
+        _add(e[0], e[1], e[2] if len(e) > 2 else None, 'unknown', '')
 for e in log.get('field_kept') or []:
     _add(e[0], e[1], None, 'empty_render', e[2] if len(e) > 2 else '')
 
@@ -87,6 +87,13 @@ for field in sorted(by_field, key=lambda f: (FIELD_ORDER.get(f, 9), f)):
 print()
 print('By reason: ' + ', '.join('%s %d' % (k, reasons[k]) for k in sorted(reasons)) + '.')
 print()
+_unk = sorted({c for (c, _, _), r in rows.items() if 'unknown' in r['reasons']})
+if _unk:
+    print('**%d line%s carry no reason at all** (%s). A skip that recorded no reason is not a template mismatch: it is '
+          'a line nobody can account for, and it is listed as unknown so it is never read as the benign case.'
+          % (sum(1 for r in rows.values() if 'unknown' in r['reasons']), '' if len(_unk) == 1 else 's', ', '.join(_unk)))
+    print()
+print()
 
 held = log.get('no_row') or []
 withheld = [x[0] if isinstance(x, list) else x for x in held if (x[1] if isinstance(x, list) and len(x) > 1 else '') == 'withheld']
@@ -111,8 +118,8 @@ for field in sorted(by_field, key=lambda f: (FIELD_ORDER.get(f, 9), f)):
     print('| card | line | outcome | reason | text on the card | template would have written |')
     print('| --- | --- | --- | --- | --- | --- |')
     for code, index, r in sorted(by_field[field], key=lambda x: (x[0], -1 if x[1] is None else x[1])):
-        t = ' '.join((r['text'] or '').split())
-        w = ' '.join((r.get('would_have') or '').split())
+        t = ' '.join(str(r['text'] or '').split())
+        w = ' '.join(str(r.get('would_have') or '').split())
         if len(t) > 140: t = t[:139] + '…'
         if len(w) > 140: w = w[:139] + '…'
         print('| %s | %s | %s | %s | %s | %s |' % (code, 'whole field' if index is None else index + 1,
@@ -132,3 +139,21 @@ if blocked:
         print('  would have written `%s`' % ' '.join((r.get('would_have') or '').split())[:200])
     print()
 print('The whole text of every line above is in the reprice log (%s).' % path)
+
+if len(sys.argv) > 2:
+    import json as _j
+    _doc = {'schema': 1,
+            'contract': 'What the pb reprice could not re-author this session: counts by outcome, field and reason, and '
+                        'every frozen line with the text that stayed. A line whose reason is unknown recorded none - it is '
+                        'not a template mismatch.',
+            'lines': len(rows), 'cards': len(cards),
+            'counts': {o: _oc.get(o, 0) for o in ('written', 'kept', 'blocked')},
+            'by_field': {f: {'lines': len(by_field[f]), 'cards': len({c for (c, _, _) in by_field[f]})} for f in by_field},
+            'by_reason': dict(sorted(reasons.items())),
+            'unknown_reason_codes': sorted({c for (c, _, _), r in rows.items() if 'unknown' in r['reasons']}),
+            'frozen': [{'code': c, 'field': f, 'index': i, 'outcome': r.get('outcome') or 'kept',
+                        'reasons': sorted(r['reasons']), 'text': ' '.join(str(r['text'] or '').split())}
+                       for (c, f, i), r in sorted(rows.items(), key=lambda x: (x[0][0], x[0][1], -1 if x[0][2] is None else x[0][2]))]}
+    open(sys.argv[2], 'w', encoding='utf-8').write(_j.dumps(_doc, ensure_ascii=False, indent=1) + '\n')
+    print()
+    print('counts written to ' + sys.argv[2])
