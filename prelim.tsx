@@ -86,13 +86,22 @@ export function staleTail(n: number): string {
 // are older, so this line is about the index data, not the prices.
 export function IdxDated({ snap }: { snap?: string }) {
   const [j, setJ] = useState<any>(null);
+  const [votesD, setVotesD] = useState<string>('');
+  const [sparkD, setSparkD] = useState<string>('');
   useEffect(() => { let on = true; fetch('idx/source_status.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(x => on && setJ(x)); return () => { on = false; }; }, []);
-  if (!j || j.status !== 'blocked') return null;
-  const d = String(j.last_ok || '').slice(0, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
+  useEffect(() => { let on = true;
+    fetch('store/index.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then((x: any) => { if (!on || !x || !x.rows) return; let m = ''; Object.keys(x.rows).forEach((k: string) => { const dd = String((x.rows[k] || {}).date || ''); if (dd > m) m = dd; }); if (m) setVotesD(m); }).catch(() => null);
+    fetch('idx/spark.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then((x: any) => { if (on && x && typeof x._asof === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x._asof)) setSparkD(x._asof); }).catch(() => null);
+    return () => { on = false; }; }, []);
+  const blocked = !!(j && j.status === 'blocked');
+  const behind = !!(sparkD && votesD && sparkD < votesD);
+  if (!blocked && !behind) return null;
+  const d = blocked ? String(j.last_ok || '').slice(0, 10) : '';
+  if (blocked && !/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
   const sd = String(snap || '').slice(0, 10);
-  if (sd && d >= sd) return null;
-  return <p className="eg-note" data-idx-dated="1" style={{ margin: '4px 0' }}>بيانات الفهرس (القايمة والإقفالات المرجعية) آخر تحديث {arD(d)}: مصدرها Starta اتوقف عن الرد، والأسعار اللي تحت من آخر لقطة.</p>;
+  if (blocked && sd && d >= sd) return null;
+  const tail = <>{(votesD || sparkD) && ' '}{votesD ? 'الفحوص الفنية (فوق أو تحت متوسط 200 و50، والدايرة من 5) محسوبة على إقفال آخر جلسة عندنا، ' + arD(votesD) + '.' : ''}{sparkD ? ' الخط = إقفال آخر 30 جلسة لحد ' + arD(sparkD) + '.' : ''}</>;
+  return <p className="eg-note" data-idx-dated="1" style={{ margin: '4px 0' }}>{blocked ? <>بيانات الفهرس (القايمة والإقفالات المرجعية) آخر تحديث {arD(d)}: مصدرها Starta اتوقف عن الرد، والأسعار اللي فوق من آخر لقطة.</> : null}{tail}</p>;
 }
 export function IdxBlockedNote({ tv, live, cur, stale, own, storeAsOf }: { tv?: string; live?: boolean; cur?: string; stale?: number; own?: string; storeAsOf?: string }) {
   const [j, setJ] = useState<any>(null);
