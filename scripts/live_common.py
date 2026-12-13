@@ -4,7 +4,9 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 CAIRO = ZoneInfo('Africa/Cairo')
-SESSION_OPEN, SESSION_CLOSE = 10 * 60, 14 * 60 + 50   # same window as inSessionNow() in feed.ts (Cairo minutes)
+SESSION_OPEN, DATA_END = 10 * 60, 14 * 60 + 50   # the DATA window, same as inSessionNow() in feed.ts (Cairo minutes): the feed is 15
+# minutes late, so it is still read to 14:50. This is not the session end: continuous trading stops at 14:15 and the day's price is
+# fixed at 14:25 (feed.ts CONTINUOUS_END / CLOSE_SETTLED).
 FINAL_AFTER = 15 * 60 + 5                              # after this the day is settled (close price is final)
 HOLD_OLD_CLOSE = []  # same list as livepx.ts (empty since 3 Dec: the five stocks have two-source-confirmed bars through 2 Dec and update live like the rest)
 SCAN_URL = 'https://scanner.tradingview.com/global/scan'  # the endpoint the app itself uses
@@ -19,7 +21,7 @@ def phase(n, holidays):
     if n.weekday() in (4, 5) or n.strftime('%Y-%m-%d') in holidays:
         return 'off'
     m = n.hour * 60 + n.minute
-    if SESSION_OPEN <= m <= SESSION_CLOSE:
+    if SESSION_OPEN <= m <= DATA_END:
         return 'session'
     return 'after' if m >= FINAL_AFTER else 'off'
 
