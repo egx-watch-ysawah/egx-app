@@ -19,6 +19,9 @@ root = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
 bad = []; n = [0]
 def chk(name, cond):
     n[0] += 1
+    # One line per check, in the shape the card gate counts: a suite that prints only a summary is a suite the gate
+    # cannot see, and an invisible suite is one that cannot fail a build (13 Dec 2026).
+    print(('PASS ' if cond else 'FAIL ') + name)
     if not cond: bad.append(name)
 
 sys.path.insert(0, os.path.join(root, 'scripts'))
@@ -76,5 +79,7 @@ chk('an orphan recorded code is named', any(m.startswith('ZZZZ') for m in missin
 chk('an orphan does not stop the rest', applied4 == len(rec))
 
 shutil.rmtree(tmp, ignore_errors=True); shutil.rmtree(bare, ignore_errors=True); shutil.rmtree(orphan, ignore_errors=True)
-print('FAIL ' + '; '.join(bad) if bad else 'ALL PASS (%d checks)' % n[0])
+# The summary must not start with PASS or FAIL: the gate counts assertion lines, and a summary counted as one would
+# double the total and hide the real count.
+print('ALL PASS (%d checks)' % n[0] if not bad else 'FAILED %d of %d checks' % (len(bad), n[0]))
 sys.exit(1 if bad else 0)
