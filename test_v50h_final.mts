@@ -1,13 +1,17 @@
-// Fails when a TradingView price taken at or after 15:00 Cairo (Youssef 20:11) is labelled a snapshot, or one taken in the session is labelled a close. Run: tsx test_v50h_final.mts
+// Fails when a TradingView price taken at or after 15:30 Cairo (Youssef's 1 Dec correction of his 30 Nov 3:00 value) is labelled a
+// snapshot, or one taken before it is labelled the source's final close. The word «إقفال» comes from the clock (14:25); this cutoff
+// gates only the «من TradingView» final-claim suffix. Run: tsx test_v50h_final.mts
 import fs from 'fs';
 (globalThis as any).window = {};
 const { tvFinalDm, tvFinalWord, tvAllFinalWord } = await import('./tvclose.tsx');
 let bad = 0; const t = (n: string, c: boolean, x: any = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n, c ? '' : x); if (!c) bad++; };
-t('H1 15:04 Cairo Monday is final', tvFinalDm('2026-11-30T13:04:00Z') === '30/11', tvFinalDm('2026-11-30T13:04:00Z'));
+t('H1 15:34 Cairo Monday is final', tvFinalDm('2026-11-30T13:34:00Z') === '30/11', tvFinalDm('2026-11-30T13:34:00Z'));
+t('H1b 15:04 Cairo is not final: his corrected cutoff is 15:30, not the 15:00 he set on 30 Nov', tvFinalDm('2026-11-30T13:04:00Z') === '', tvFinalDm('2026-11-30T13:04:00Z'));
+t('H1c 15:15 Cairo, the window that used to claim the final close, is not final', tvFinalDm('2026-11-30T13:15:00Z') === '', tvFinalDm('2026-11-30T13:15:00Z'));
 t('H2 14:59 Cairo is not final', tvFinalDm('2026-11-30T12:59:00Z') === '');
 t('H3 12:00 Cairo is not final', tvFinalDm('2026-11-30T10:00:00Z') === '');
 t('H4 Friday is not final', tvFinalDm('2026-11-27T13:00:00Z') === '');
-t('H5 word names the source, middle dot like the header', tvFinalWord('2026-11-30T13:04:00Z') === 'إقفال 30/11 · من TradingView');
+t('H5 word names the source, middle dot like the header', tvFinalWord('2026-11-30T13:34:00Z') === 'إقفال 30/11 · من TradingView');
 t('H6 junk is empty', tvFinalDm('x') === '' && tvFinalDm(null) === '');
 const s = fs.readFileSync('ui2026/LivePrice.tsx', 'utf8');
 t('H7 header says إقفال dd/mm · من TradingView for final snap', s.includes("'إقفال ' + tvFinalDm(q.at) + ' · من TradingView'"));
@@ -15,15 +19,21 @@ const p = fs.readFileSync('ui2026/Peers.tsx', 'utf8');
 t('H8 compare snapshot label only in session and only without a final stamp', /const isSnap = \(iso: string, tvD = ''\) => [^;]*&& inSessionNow\(\) && !tvD;/.test(p));
 t('H9 a weekday holiday (2026-10-06, egx_holidays.json) is not final', tvFinalDm('2026-10-06T13:04:00Z') === '');
 const R = (src: string, ts: string) => ({ snap: true, ssrc: src, sts: ts });
-t('H10 all TV rows with final stamps give the whole-line word', tvAllFinalWord([R('TradingView', '2026-11-30T13:04:00Z'), R('TradingView', '2026-11-30T13:20:00Z')], '2026-11-30T13:04:00Z') === 'إقفال 30/11 · من TradingView');
+t('H10 all TV rows with final stamps give the whole-line word', tvAllFinalWord([R('TradingView', '2026-11-30T13:34:00Z'), R('TradingView', '2026-11-30T13:20:00Z')], '2026-11-30T13:04:00Z') === 'إقفال 30/11 · من TradingView');
 t('H11 one Starta row makes it mixed: no whole-line word', tvAllFinalWord([R('TradingView', '2026-11-30T13:04:00Z'), R('Starta Markets', '2026-11-30T13:04:00Z')], '2026-11-30T13:04:00Z') === '');
-t('H12 one TV row stamped before 15:00 makes it mixed', tvAllFinalWord([R('TradingView', '2026-11-30T13:04:00Z'), R('TradingView', '2026-11-30T12:40:00Z')], '2026-11-30T12:40:00Z') === '');
+t('H12 one TV row stamped before 15:30 makes it mixed', tvAllFinalWord([R('TradingView', '2026-11-30T13:04:00Z'), R('TradingView', '2026-11-30T12:40:00Z')], '2026-11-30T12:40:00Z') === '');
 t('H13 no snapshot rows gives nothing', tvAllFinalWord([{}], '2026-11-30T13:04:00Z') === '');
 const ix = fs.readFileSync('idx.tsx', 'utf8');
 t('H14 idx header keeps the change-base clause on both branches', /\(tvAllFinalWord\(d\.rows, d\.asof\) \|\| tvPhrase\([^]*?\)\) \+ '، والتغيّر من إقفال '/.test(ix));
 t('J1 header: all three conditions use the stamp rule without q.snap', (s.match(/src === 'TradingView' && tvFinalDm\(q\.at\)/g) || []).length === 3 && !/q\.snap && src === 'TradingView' && tvFinalDm/.test(s));
 t('J2 stale Peers comment removed', !p.includes('delayed snapshot, never a close'));
 t('K1 14:44 Cairo (last live_prices stamp of the day) is a snapshot', tvFinalDm('2026-11-30T12:44:00Z') === '');
-t('K2 15:00 Cairo sharp is final', tvFinalDm('2026-11-30T13:00:00Z') === '30/11');
+t('K2 15:00 Cairo sharp is NOT final any more: that was the 30 Nov value', tvFinalDm('2026-11-30T13:00:00Z') === '');
+t('K3 15:29 Cairo is still not final', tvFinalDm('2026-11-30T13:29:00Z') === '');
+t('K4 15:30 Cairo sharp is final', tvFinalDm('2026-11-30T13:30:00Z') === '30/11');
+// The word and the source claim are two different things: at 15:15 the price is the day (the clock settled at 14:25) but TradingView
+// has not delivered its final stamp, so the header must name the close with no «من TradingView» suffix.
+const lp = fs.readFileSync('ui2026/LivePrice.tsx', 'utf8');
+t('K5 a 15:15 snapshot is named a close by its own date, with no source-final suffix', tvFinalDm('2026-11-30T13:15:00Z') === '' && lp.includes("q.snap ? 'إقفال ' + snapDm(q.at)") && !lp.includes(": q.snap ? 'لقطة"));
 t('K3 no 14:30 constant left in tvclose', !/14 \* 60 \+ 30/.test(fs.readFileSync('tvclose.tsx', 'utf8')));
 process.exit(bad ? 1 : 0);
