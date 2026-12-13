@@ -8,6 +8,9 @@ J = lambda p: json.load(open(os.path.join(root, p), encoding='utf8'))
 bad = []; n = [0]
 def chk(name, cond):
     n[0] += 1
+    # One line per check, in the shape the card gate counts: a suite that prints only a summary is a suite the gate
+    # cannot see, and an invisible suite is one that cannot fail a build (13 Dec 2026).
+    print(('PASS ' if cond else 'FAIL ') + name)
     if not cond: bad.append(name)
 stamps = J('store/price_stamps.json').get('rows') or {}
 chk('at least one stamp', len(stamps) >= 1)
@@ -25,5 +28,7 @@ for c, st in sorted(stamps.items()):
         bar = [b for b in f['bars'] if b[0] == st['date']]
         chk('%s store confirms the stamp on %s' % (c, st['date']), bool(bar) and abs(bar[0][4] - st['close']) <= 1e-9)
 chk('ASCM stamp present (the case that mandated the guard)', 'ASCM' in stamps)
-print('FAIL ' + '; '.join(bad) if bad else 'ALL PASS (%d checks)' % n[0])
+# The summary must not start with PASS or FAIL: the gate counts assertion lines, and a summary counted as one would
+# double the total and hide the real count.
+print('ALL PASS (%d checks)' % n[0] if not bad else 'FAILED %d of %d checks' % (len(bad), n[0]))
 sys.exit(1 if bad else 0)
