@@ -9,26 +9,39 @@ const subs = new Set<(f: StartaFeed) => void>();
 let timer: any = null;
 let busy = false;
 
-// One session definition for the whole app (Cairo, Sunday to Thursday). The exchange session is 10:00 to 14:30 (continuous trading to 14:15, closing auction to 14:30).
-// Our prices are about 15 minutes late, so the last snapshot is still read until 14:50: inSessionNow() is that data window; marketOpenNow() is the exchange session for labels.
+// One session definition for the whole app (Cairo, Sunday to Thursday), kept as three separate facts because the day has three ends:
+// CONTINUOUS_END 14:15 is when trading stops being continuous (the closing auction starts), CLOSE_SETTLED 14:25 is when the day's
+// price is fixed (the auction stops at a random moment between 14:23 and 14:25, and from 14:25 every trade executes at that closing
+// price), and DAY_END 14:30 is when the trading day is over (trade at the closing price ends). Source: exchange board decision
+// 681/2021 and the exchange's own trading-hours table (continuous 10:00-14:15, closing auction 14:15-14:25, trade at the closing
+// price 14:25-14:30). Our prices are about 15 minutes late, so the last snapshot is still read until DATA_END 14:50: inSessionNow()
+// is that data window and not a session fact, and marketOpenNow() answers only the continuous-trading question.
 // The close date of a set of rows: the date held by the most rows, a tie going to the latest. One outlier row cannot move it. Lists, the bar and the ticker all use this one definition.
 export const baseCloseDate = (dates: any[]): string => { const cnt: Record<string, number> = {}; dates.forEach(x => { if (typeof x === 'string' && x) cnt[x] = (cnt[x] || 0) + 1; }); let best = ''; Object.keys(cnt).forEach(k => { if (!best || cnt[k] > cnt[best] || (cnt[k] === cnt[best] && k > best)) best = k; }); return best; };
-export const SESSION_OPEN = 10 * 60, SESSION_CLOSE = 14 * 60 + 30, SNAPSHOT_END = 14 * 60 + 50;
+export const SESSION_OPEN = 10 * 60, CONTINUOUS_END = 14 * 60 + 15, CLOSE_SETTLED = 14 * 60 + 25, DAY_END = 14 * 60 + 30, DATA_END = 14 * 60 + 50;
 // A price's own clock time in Cairo, in minutes of the day. The writer's file stamp says when the file was read; the row's
 // own time says when that price was taken, and the two differ by the feed's 15-minute delay.
 export const cairoMinOf = (iso: string): number | null => { const t = new Date(iso); if (isNaN(+t)) return null; const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(t).map(x => [x.type, x.value])); return (+p.hour % 24) * 60 + +p.minute; };
-// A delayed snapshot taken before the session close is not that session's close: it is the last trade the feed had seen.
-// One rule for every screen that has to say which of the two it is holding (10 Dec 2026: MLIC's quote was 14:29:56, its
-// file was stamped 14:43, and the decision card called that price the close of 10 December).
-export const predatesClose = (iso: string | null | undefined): boolean => { const m = iso ? cairoMinOf(iso) : null; return m !== null && m < SESSION_CLOSE; };
+// A price taken before the day settled is not that day's close: it is the last trade the feed had seen. The day settles when the
+// closing auction stops, which is a random moment between 14:23 and 14:25, so the boundary is CLOSE_SETTLED 14:25: a print from
+// 14:25 to 14:30 executes at the closing price and IS the day, while a print inside the auction (14:15 to 14:25) is only indicative
+// and stays a snapshot. One rule for every screen that has to say which of the two it is holding (10 Dec 2026: MLIC's quote was
+// 14:29:56, a trade at the closing price, so it was the day's close and the header that called it a snapshot was the wrong surface).
+export const predatesClose = (iso: string | null | undefined): boolean => { const m = iso ? cairoMinOf(iso) : null; return m !== null && m < CLOSE_SETTLED; };
 const HOL_SET = new Set<string>((HOLS as any).dates || []); // one holiday list: egx_holidays.json, also read by live_prices.py
 const pad = (n: number) => String(n).padStart(2, '0');
 export const isTradingDay = (y: number, m: number, d: number) => new Date(Date.UTC(y, m - 1, d)).getUTCDay() <= 4 && !HOL_SET.has(y + '-' + pad(m) + '-' + pad(d));
 // The trading session before a date, on the same rule (Sunday to Thursday, holidays out). This is the close a day change is measured from when the price is a later session.
 export const prevTradingDay = (iso: string): string => { if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return ''; const t = new Date(iso + 'T00:00:00Z'); for (let i = 0; i < 12; i++) { t.setUTCDate(t.getUTCDate() - 1); if (isTradingDay(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate())) return t.toISOString().slice(0, 10); } return ''; };
 const cairoMin = () => { const p: any = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value])); return { day: isTradingDay(+p.year, +p.month, +p.day), m: +p.hour * 60 + +p.minute }; };
-export function inSessionNow(): boolean { const c = cairoMin(); return c.day && c.m >= SESSION_OPEN && c.m <= SNAPSHOT_END; }
-export function marketOpenNow(): boolean { const c = cairoMin(); return c.day && c.m >= SESSION_OPEN && c.m < SESSION_CLOSE; }
+export function inSessionNow(): boolean { const c = cairoMin(); return c.day && c.m >= SESSION_OPEN && c.m <= DATA_END; }
+// Which part of the session a Cairo minute is in, so a label can say what is actually happening instead of calling every minute to
+// 14:30 "open": continuous trading, then the closing auction, then trade at the closing price, then the data window and after.
+export type SessionPhase = 'pre' | 'continuous' | 'auction' | 'tradeAtClose' | 'after';
+export const sessionPhase = (m: number): SessionPhase => m < SESSION_OPEN ? 'pre' : m < CONTINUOUS_END ? 'continuous' : m < CLOSE_SETTLED ? 'auction' : m < DAY_END ? 'tradeAtClose' : 'after';
+export const phaseAr = (p: SessionPhase): string => p === 'auction' ? 'مزاد الإغلاق' : p === 'tradeAtClose' ? 'التداول بسعر الإقفال' : p === 'continuous' ? 'التداول المستمر' : '';
+export function marketPhaseNow(): SessionPhase | 'off' { const c = cairoMin(); return c.day ? sessionPhase(c.m) : 'off'; }
+export function marketOpenNow(): boolean { return marketPhaseNow() === 'continuous'; }
 
 // Wording helper: "today" only while the market is in session, otherwise the last session.
 export const tdA = () => (inSessionNow() ? 'النهارده' : 'آخر جلسة');
