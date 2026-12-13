@@ -28,6 +28,8 @@ The fifth shape is one level up, and it is the same defect: a card can carry the
 
 A check comparing a row's base to its card's base is cheap and would have caught all four: both files are in the tree, both carry the number, and the comparison is one field per code. Not built today. Until it exists, the rule is that a band's base belongs in the row the build computes from, with its date and its source, and the card's base is the cross-check.
 
+**A press number sitting inside a band sentence, unswept.** CERA's band sentence used to carry a 20.41m currency loss that came from جريدة المال, not from a line of the statements: a number inside the sentence that carries the band reads as a disclosure of the accounts, and a press figure is not one. It was re-sourced on 13 Dec to the filing (standalone 9M 2026, printed page 3, row «(خسائر) فروق عملة», (20,407,921) nine months) and kept out of the band sentence. That is one card checked, not a sweep: any card line that carries a news figure and sits inside a sentence about the band has the same exposure, and nobody has listed which cards those are. Named here as unswept so it is not mistaken for done.
+
 **A source that answers plausibly and wrongly.** Right after a merge, `raw.githubusercontent.com` can serve the previous version of a file: seconds after #53 merged it returned the pre-change `fairvalue/ranges.json`, which reads exactly like a merge that did not take. Anything that reads a file straight after a merge reads it through the contents API; raw is evidence only once enough time has passed that we are no longer guessing how much.
 
 ## 2026-12-13 — A card's band decision lives only in its prose
