@@ -19,7 +19,7 @@ Two rules that this check learned the hard way, both worth keeping:
 Run: python3 scripts/caller_check.py .
 Exit 0 when every item has a consumer or sits on the allowlist; exit 1 otherwise.
 """
-import datetime, json, os, re, sys
+import datetime, json, os, re, subprocess, sys
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else '.'
 ALLOW_PATH = os.path.join(ROOT, 'scripts', 'caller_allow.json')
@@ -28,6 +28,24 @@ CODE_EXT = ('.tsx', '.ts', '.mjs', '.mts', '.js', '.py', '.yml', '.yaml')
 ONE_OFF = ('one-off', 'one off', 'ran once')  # header marker for a script that is deliberately not wired
 
 def rel_files():
+    """The repository's own file list, not the working tree's.
+
+    A gate's scope has to be a fact about the repository, not about the machine it happens to run on. Walking
+    the tree counted untracked files, so the same commit reported 665 files on a fresh clone and 670 on a
+    machine where a build had left data.ts behind, and a scratch file left in the tree could either invent an
+    orphan (an unused export in a file nobody tracks) or hide one (a mention of a symbol that has no real
+    reader counted as that reader). git ls-files answers what the repository holds; the walk stays as a
+    fallback for a tree with no git, and test_caller_scope.py holds both directions.
+    """
+    try:
+        raw = subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, check=True).stdout.decode('utf-8', 'replace')
+        tracked = [p for p in raw.split('\0') if p]
+        if tracked:
+            # A skip dir can appear at any depth: scripts/__pycache__ is in the repository, and matching only the
+            # leading segment would have counted two committed .pyc files as files the gate owns.
+            return sorted(p for p in tracked if not any(seg in SKIP_DIRS for seg in p.split('/')[:-1]))
+    except Exception:
+        pass
     out = []
     for base, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
