@@ -10,10 +10,10 @@ import { useLiveQ, useClosedQ } from './ui2026/LivePrice';
 import { SummaryTab } from './ui2026/SummaryTab';
 import { FinancialTab } from './ui2026/FinancialTab';
 import React, { useEffect, useState } from 'react';
-import { SourcedFair, SIX, SummaryWorry } from './fv6';
+import { SIX, SummaryWorry } from './fv6';
 import { FAIR6, FairInline } from './ui2026/FairSix';
 import { jumpWhen } from './idx';
-import { WIDE, WideFair } from './wide';
+import { WIDE } from './wide';
 
 const iso = (t: string) => '\u2066' + t + '\u2069';
 const PER: any = { CLHO: { lab: '6 شهور', until: '30 يونيو 2026', fac: 1, mult: 'ستة شهور' }, EGAL: { lab: 'سنة مالية 2025/26', until: '30 يونيو 2026', fac: 1, mult: 'سنة كاملة', ttl: 'سنة مالية 2025/26' } };
@@ -295,39 +295,6 @@ SWDY: { profit: 13601.758, shares: 2139.356, todo: ['ربح الأم 15,296 مل
   ORHD: { profit: 4345.7, shares: 3650.13, todo: ['أرباح التطوير العقاري بتتسجل على دفعات، فضرب 4/3 تقدير مش مضمون', 'التدفق من التشغيل بعد شراء أصول ومشروعات ناقص 592.9 مليون للفترة، وديون 12.99 مليار إجمالي', 'أي أحداث رأسمالية بعد 7 أكتوبر'], src: <a href="https://foudalens.com/disclosures/ORHD.CA/financial_statement/2026-11-11_297369_2.pdf" target="_blank" rel="noreferrer">قوائم ORHD</a> },
 };
 
-function fairCard(s: any, k: string, r: any) {
-  if (k === 'BONY') {
-    const lo = 6.51, mid = 7.20, hi = 7.89;
-    return <div className="gd-fv"><h4>السعر التقريبي: تقدير دفتري مؤرخ، تقدير تجريبي منا</h4>
-      <p className="gd-sum">السعر الحالي حوالي {(s.close / mid * 100).toFixed(0)}% من القيمة الدفترية التقديرية، يعني السوق مسعّر الأصول بخصم، وممكن يكون لسبب (سيولة، تقييم العقارات).<small>تقدير دفتري، تقدير تجريبي منا.</small></p>
-      <div className="gd-rng"><div><small>عقارات -10%</small><b dir="ltr">{lo}</b></div><div><small>بالقوائم</small><b dir="ltr">{mid}</b></div><div><small>عقارات +10%</small><b dir="ltr">{hi}</b></div></div>
-      <Det>
-      <p className="gd-lead">السعر الحالي <bdi dir="ltr">{f(s.close)}</bdi> يعني حوالي {(s.close / mid * 100).toFixed(0)}% من القيمة الدفترية. يعني السوق بيدفع في السهم أقل من المكتوب في دفاتر الشركة. ده مش معناه إن السعر هيرجع للدفترية: الخصم ممكن يكون له سبب، زي إن السهم صعب يتباع بسهولة (سيولة ضعيفة)، أو إن السوق مش مصدق تقييم العقارات، أو إن بيع العقارات ليه تكلفة.</p>
-      <p className="gd-foot">القسمة على 1,874.84 مليون سهم. عدد الأسهم 1,874,843,549 حسب إفصاح 13 أكتوبر 2026 (موقف 30 سبتمبر، ومفيش أسهم خزينة في النموذج). شراء الخزينة: لسه مش موجود: ما لقيناش إفصاح رسمي بالرقم ده. نموذج 30 سبتمبر مفيهوش أسهم خزينة، ونصوص إفصاحات البورصة الخاصة بالشراء مش موجودة عندنا. عدد الأسهم المستخدم هو اللي في النموذج، وأي شراء بعد 30 سبتمبر مش محسوب. القوائم منفردة (الشركة وحدها، مفيش قوائم مجمعة ولا حقوق أقلية).</p></Det></div>;
-  }
-  const m = FV[k];
-  if (!m) return null;
-  const eps = (m.profit / m.shares) * (4 / 3);
-  const custom = !!m.mult; const mm: number[] = m.mult || [6.67, 10, 17.36]; const fx = (x: number) => (custom ? x : Math.round(x * 10) / 10) + ' في ';
-  const mult: [string, number, string][] = [['محافظ', mm[0], fx(mm[0])], ['متوسط', mm[1], fx(mm[1])], ['متفائل', mm[2], fx(mm[2])]];
-  const rows = mult.map(([n, x, t]) => ({ n, t, v: eps * x }));
-  const pe = s.close / eps;
-  const pos = s.close < rows[0].v ? 'أقل من' : s.close > rows[2].v ? 'أعلى من' : 'جوه';
-  return <div className="gd-fv"><h4>نطاق تقريبي من مقارنة الأقران · على قوائم {per(k).ttl || per(k).lab + ' 2026'}</h4>
-    <p className="gd-sum">{m.nocmp ? <>النطاق ده بالدولار (محافظ {f(rows[0].v)}، متفائل {f(rows[2].v)} دولار). السعر على الصفحة دي بالجنيه، فمفيش مقارنة مباشرة بينهم.<small>تقدير على قوائم 9 شهور 2026 بالدولار، تقدير تجريبي منا.</small></> : <>{pos === 'أقل من' ? 'السعر الحالي تحت أقل رقم في النطاق التقديري' : pos === 'أعلى من' ? 'السعر الحالي فوق أعلى رقم في النطاق التقديري' : 'السعر الحالي جوه النطاق التقديري'} (المحافظ {f(rows[0].v)}، المتفائل {f(rows[2].v)}){pos === 'أقل من' ? '، يعني السوق مسعّر الأرباح بمضاعف أقل من الافتراضات. مش معناه إنه رخيص، ممكن السوق متوقع ربح أقل.' : pos === 'أعلى من' ? '، يعني السوق مسعّر الأرباح بمضاعف أعلى من الافتراضات.' : rows[2].v / rows[0].v > 2 ? '، وهو واسع (الرقم الأعلى أكبر من الأقل بأكتر من 100%)، فمش بيحدد حاجة لوحده.' : '.'}<small>تقدير على قوائم {per(k).ttl || per(k).lab + ' 2026'}، تقدير تجريبي منا.</small></>}</p>
-    <div className="gd-rng">{rows.map(r => <div key={r.n}><small>{r.n} · {r.t}</small><b dir="ltr">{f(r.v)}</b></div>)}</div>
-    <Det>
-    <p className="gd-lead">{custom ? <>الربح المستخدم <bdi dir="ltr">{n1(m.profit)}</bdi> مليون على <bdi dir="ltr">{n1(m.shares)}</bdi> مليون سهم. طريقة تحويله لسنة والمضاعفات المستخدمة مكتوبة في حدود الدراسة تحت</> : <>ربح السهم الحسابي <bdi dir="ltr">{eps.toFixed(eps < 0.1 ? 4 : 2)}</bdi> (ربح الأم 9 شهور <bdi dir="ltr">{n1(m.profit)}</bdi> مليون على <bdi dir="ltr">{n1(m.shares)}</bdi> مليون سهم، مضروب في 4/3 عشان نقدّر سنة كاملة)</>}. {m.nocmp || custom ? '' : <>السعر الحالي <bdi dir="ltr">{f(s.close)}</bdi> يساوي {pe.toFixed(1)} مرة الربح، يعني بتدفع {pe.toFixed(1)} جنيه عشان تاخد جنيه ربح في السنة.</>}</p>
-    {m.nocmp ? null : custom ? <p className="gd-lead">السعر الحالي {pos} النطاق التقديري. النطاق بيعرض تلات سيناريوهات بدل رقم واحد، لأن محدش عارف المضاعف الصح. المضاعفات المستخدمة {mm.join(' / ')} وأساسها مكتوب تحت في حدود الدراسة.</p> : <p className="gd-lead">السعر الحالي {pos} النطاق التقديري. النطاق واسع عن قصد: المحافظ بيفترض إنك عايز عائد أعلى من سعر الإيداع لليلة واحدة عند المركزي 20% (قرار 29 أكتوبر 2026)، فبيدفع أقل في كل جنيه ربح. المتوسط والمتفائل على مضاعف سوق البورصة، وده أعلى. محدش عارف الرقم الصح، عشان كده الأرقام التلاتة.</p>}
-    {!m.nocmp && <div className="gd-it ok"><div className="gd-h"><span>القراءة الحالية</span></div><p>الوسط ({rows[1].t}) = <bdi dir="ltr">{f(rows[1].v)}</bdi>، وده السعر لو السهم اتسعّر بـ{custom ? mm[1] + ' مرة' : 'عشر أمثال'} ربحه السنوي. السعر الحالي {s.close > rows[1].v ? 'فوق' : 'تحت'} الوسط بحوالي {Math.abs((s.close / rows[1].v - 1) * 100).toFixed(0)}%، و{s.close > rows[0].v ? 'فوق' : 'تحت'} الحد المحافظ بحوالي {Math.abs((s.close / rows[0].v - 1) * 100).toFixed(0)}%. {custom ? '' : 'الحد المحافظ مبني على الافتراض ده، ومش بالضرورة الأقرب للواقع. سعر المركزي للبنوك مش عائد الودائع للأفراد.'} دي قراءة بالأرباح، مش توقع سعر، وأي رقم من القايمة تحت لو اتغير بيحرك النطاق.</p></div>}
-    {custom ? <div className="gd-it mid"><div className="gd-h"><span>الطريقة</span></div><p>الفكرة: السعر = ربح السهم في السنة في مضاعف ربح. المضاعفات المستخدمة لهذا السهم {mm.join(' / ')}، وافتراضاتها في حدود الدراسة تحت.</p></div> : <div className="gd-it mid"><div className="gd-h"><span>الطريقة</span></div><p>الفكرة: السعر = ربح السهم في السنة في رقم بيعبّر عن "كام سنة ربح مستعد أدفع تمنها" (اسمه مضاعف الربح). المحافظ = 1 على (سعر الإيداع لليلة واحدة عند المركزي 20% (قرار 29 أكتوبر 2026) + علاوة مخاطرة 7% ناقص نمو بحجم التضخم 12%) = 6.67، يعني رقم صغير لما العائد المرجعي يبقى عالي. المتوسط والمتفائل = مضاعف سوق البورصة المصرية: 10 في أغسطس و17.4 في أكتوبر.</p></div>}
-    {custom ? null : <div className="gd-it mid"><div className="gd-h"><span>الافتراضات (علاوة المخاطرة 7% افتراضنا)</span></div><p>ضرب ربح 9 شهور في 4/3 بيفترض إن الربع الرابع زي متوسط الـ9 شهور، وده مش مضمون. علاوة المخاطرة 7% افتراضنا إحنا مش رقم رسمي. والمضاعف المناسب بيختلف من قطاع لقطاع، فالنطاق ده تقدير تجريبي منا.</p></div>}
-    <div className="gd-it no"><div className="gd-h"><span>حدود الدراسة: مش موجود في مصادر مجانية، هيتحدث لما يتنشر</span></div>{m.todo.map((t: string, i: number) => <p key={i}>• {t}</p>)}</div>
-    {m.extra && <div className="gd-it mid"><div className="gd-h"><span>تقاطع آخر</span></div><p>{m.extra}</p></div>}
-    <p className="gd-foot">مصادر: <a href="https://sis.gov.eg/en/media-center/news/egypt-s-central-bank-raises-key-interest-rates-by-1/" target="_blank" rel="noreferrer">سعر الإيداع لليلة عند المركزي 20% (29 أكتوبر 2026)</a> · <a href="https://economymiddleeast.com/news/egypts-october-inflation-eases-to-12-percent-as-monthly-rate-falls-to-0-6-percent-after-march-peak/" target="_blank" rel="noreferrer">تضخم أكتوبر 12%</a> · <a href="https://enterpriseam.com/egypt/2026/11/05/egx30-sheds-4-43-in-october-to-post-its-first-back-to-back-monthly-loss-of-2026/" target="_blank" rel="noreferrer">مضاعف السوق 17.36</a> · <a href="https://www.agbi.com/analysis/markets/2026/08/foreign-investors-return-as-egypt-stocks-hit-record-highs/" target="_blank" rel="noreferrer">مضاعف 10 في أغسطس</a> · {m.src}.</p>    </Det></div>;
-}
-
-
 const DEC: any = {
 TAQA: { up: ['إيراد +32% وربح مساهمين +65%', 'ربح الربع التالت 577 مليون أعلى من متوسط التسعة شهور', 'نقدية وأذون خزانة 14.8 مليار'], down: ['هامش صافي 4.7% رفيع', 'تسهيلات بنكية 10.0 مليار', 'السعر 3.5 مرة الدفترية'], flip: 'استمرار ربح ربعي قرب 0.58 مليار أو أكتر بيدعم النطاق الأعلى، وهبوط الهامش أو زيادة التسهيلات البنكية بيضغط عليه.' },
 SKPC: { up: ['مبيعات +34.8%', 'ربع 3 ربح 988 مليون', 'توزيع 0.5 جنيه للسهم'], down: ['صافي الربح تقريبًا ثابت', 'مجمل الربح 16% من المبيعات', 'مصروفات تسويق وإدارة أعلى'], flip: 'تحسن هامش مجمل الربح مع استمرار المبيعات.' },
@@ -531,7 +498,7 @@ export function FinCards({ k, r }: { k: string; r: any }) {
 }
 
 
-export function StockGuide({ hdrName, s, k, r, light, fin: finNode, fair: fairNode, chart, fairNew, unNote, topCard }: { hdrName?: string; topCard?: React.ReactNode; unNote?: React.ReactNode; fairNew?: boolean; s: any; k: string; r: any; light?: boolean; fin?: React.ReactNode; fair?: React.ReactNode; chart?: React.ReactNode }) {
+export function StockGuide({ hdrName, s, k, r, light, fin: finNode, chart, unNote, topCard }: { hdrName?: string; topCard?: React.ReactNode; unNote?: React.ReactNode; s: any; k: string; r: any; light?: boolean; fin?: React.ReactNode; chart?: React.ReactNode }) {
   const [tabRaw, setTab0] = useState<'t' | 'f' | 'v' | 'd'>(s.nohist ? 'f' : 't');
   // The card's own state, read from fairvalue/card_status.json: a withheld code is withheld on this page even when
   // its price series is clean and the price rule never fires.
@@ -579,7 +546,7 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, fair: fairNo
           summary did not exist and printed the closed-valuation card underneath it. The card is the reviewed surface -
           the 26 guarded codes that have a ready page draw it with no banner - so the banner stands down when a card draws. */}
       {tab === 'd' && light && !gd ? <p className="gd-sum">الخلاصة مش موجودة للسهم ده لحد ما تتم مراجعته. الأرقام اللي في تبويب المالي من القوائم المنشورة.</p> : null}
-      {gd && tab === 'v' ? <ClosedComparison code={k} name={hdrName||s.name}/> : gd && tab === 'd' ? <><ClosedValuation code={k} price={s.close} date={s.date} name={hdrName||s.name}/>{!light ? summaryEl(true) : null}</> : s.noind && (tab === 't' || tab === 'd') ? null : tab === 'v' ? <FairInline code={k} now={s && typeof s.close === 'number' ? s.close : undefined} nowDate={s && typeof s.date === 'string' ? s.date : undefined} /> : HELD.includes(k) && tab !== 't' ? (unNote || <p className="gd-sum">{heldWhy(k) || HELD_MSG}</p>) : nop && tab === 't' ? <p className="gd-sum">القراءة الفنية مش معروضة للسهم ده.<small>بيانات الشارت للسهم ده لسه ماتراجعتش، فمستويات السعر والمؤشرات مش معروضة. سعر الإقفال وتاريخه فوق هما اللي معروضين للسهم ده.</small></p> : fairNew && tab === 'v' ? null : light && tab === 'f' ? finNode : light && tab === 'v' ? fairNode : !light && tab === 'v' && WIDE.includes(k) && fairNode ? fairNode : tab === 'd' ? (light ? null : summaryNode || <DecisionCard s={s} k={k} />) : tab === 'v' ? (SIX.includes(k) ? <WideFair k={k} fallback={<SourcedFair k={k} />} /> : fairCard(s, k, r)) : <>
+      {gd && tab === 'v' ? <ClosedComparison code={k} name={hdrName||s.name}/> : gd && tab === 'd' ? <><ClosedValuation code={k} price={s.close} date={s.date} name={hdrName||s.name}/>{!light ? summaryEl(true) : null}</> : s.noind && (tab === 't' || tab === 'd') ? null : tab === 'v' ? <FairInline code={k} now={s && typeof s.close === 'number' ? s.close : undefined} nowDate={s && typeof s.date === 'string' ? s.date : undefined} /> : HELD.includes(k) && tab !== 't' ? (unNote || <p className="gd-sum">{heldWhy(k) || HELD_MSG}</p>) : nop && tab === 't' ? <p className="gd-sum">القراءة الفنية مش معروضة للسهم ده.<small>بيانات الشارت للسهم ده لسه ماتراجعتش، فمستويات السعر والمؤشرات مش معروضة. سعر الإقفال وتاريخه فوق هما اللي معروضين للسهم ده.</small></p> : light && tab === 'f' ? finNode : tab === 'd' ? (light ? null : summaryNode || <DecisionCard s={s} k={k} />) : <>
         {tab === 'f' ? <p className="gd-sum">{tab === 'f' ? (NEW(k) && pmS && pmS.fin_summary_ar ? pmS.fin_summary_ar : finSummary(k, r)) : techSummary(s)}<small>{tab === 'f' ? finLineAr : 'وصف للي حصل لحد إقفال ' + s.date + '، مش توقع.'}</small></p> : <details className="gd-det"><summary>وصف السعر بالكلام</summary><p className="gd-sum">{tab === 'f' ? (NEW(k) && pmS && pmS.fin_summary_ar ? pmS.fin_summary_ar : finSummary(k, r)) : techSummary(s)}<small>{tab === 'f' ? finLineAr : 'وصف للي حصل لحد إقفال ' + s.date + '، مش توقع.'}</small></p></details>}
         <Det>{items.map((it, i) => <div key={i} className={'gd-it ' + (it.tone || '')}>
           <div className={'gd-h' + (PVN() ? ' gd-h2' : '')}><span>{it.label}</span>{PVN() && String(it.value).indexOf(' · ') > 0 ? <Val1 v={String(it.value).split(' · ')[0]} /> : <Val v={it.value} />}</div>{PVN() && String(it.value).indexOf(' · ') > 0 ? <p className="gd-sub">{String(it.value).split(' · ').slice(1).join(' · ')}</p> : null}
