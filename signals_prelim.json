@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T13:32:08+02:00",
+ "generated_at": "2026-12-13T13:42:11+02:00",
  "session_date": "2026-12-13",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -23,7 +23,7 @@
    "prev_close": 2.64,
    "live_price": 2.7,
    "print_time": "2026-12-13T10:28:42+02:00",
-   "seen_at": "2026-12-13T13:31:23+02:00",
+   "seen_at": "2026-12-13T13:41:08+02:00",
    "state": "مبدئية"
   },
   {
@@ -33,11 +33,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 11.29,
-   "live_price": 11.12,
+   "live_price": 11.1,
    "print_time": "2026-12-13T10:50:32+02:00",
-   "seen_at": "2026-12-13T13:31:41+02:00",
+   "seen_at": "2026-12-13T13:41:47+02:00",
    "state": "مبدئية",
-   "rsi": 29.3
+   "rsi": 29.1
   },
   {
    "code": "EXPA",
@@ -46,11 +46,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 13.39,
-   "live_price": 13.17,
+   "live_price": 13.18,
    "print_time": "2026-12-13T10:30:13+02:00",
-   "seen_at": "2026-12-13T13:31:47+02:00",
+   "seen_at": "2026-12-13T13:35:10+02:00",
    "state": "مبدئية",
-   "rsi": 28.4
+   "rsi": 28.6
   },
   {
    "code": "FTNS",
@@ -59,11 +59,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 0.874,
-   "live_price": 0.85,
+   "live_price": 0.852,
    "print_time": "2026-12-13T10:36:33+02:00",
    "seen_at": "2026-12-13T13:25:26+02:00",
    "state": "مبدئية",
-   "rsi": 29.6
+   "rsi": 29.8
   },
   {
    "code": "GBCO",
@@ -72,11 +72,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 20.45,
-   "live_price": 20.38,
+   "live_price": 20.27,
    "print_time": "2026-12-13T10:29:50+02:00",
-   "seen_at": "2026-12-13T13:31:54+02:00",
+   "seen_at": "2026-12-13T13:41:39+02:00",
    "state": "مبدئية",
-   "rsi": 29.7
+   "rsi": 29.0
   }
  ],
  "pending": {}
