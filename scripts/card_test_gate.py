@@ -58,6 +58,8 @@ SUITES = [
     'test_v90_timeout',
     'test_v96_storechain',
     'test_v97_goldodds',
+    'test_price_stamp_guard',
+    'test_mmc_recorded_reasons',
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the
