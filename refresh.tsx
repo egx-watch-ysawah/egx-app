@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useStarta, loadStarta, getFeed, sourceState, fileAt, disagree, inSessionNow, marketOpenNow } from './feed';
+import { useStarta, loadStarta, getFeed, sourceState, fileAt, disagree, inSessionNow, marketOpenNow, marketPhaseNow } from './feed';
 import { stampNote } from './scen_core';
 const hm = (iso?: string) => { try { return new Date(iso as string).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' }); } catch { return ''; } };
 const dmS = (iso?: string) => { try { return new Date(iso as string).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } };
@@ -33,7 +33,7 @@ export function RefreshBar({ at, src, none, closeDate, closeOnly, baseText, tvOn
     : st === 'same' ? 'مفيش جديد من المصدر الساعة ' + when + '. ' + snapTxt + '.'
     : closeOnly && !inSessionNow() && closeDate ? 'الأسعار والتغيّر لإقفال ' + closeDate + '، ومفيش لقطة أحدث للأسهم دي.'
     : tvc && f ? (tvAll ? 'الأسعار إقفال ' + tvDm + ' من TradingView' : 'إقفال ' + tvDm + ' من TradingView لـ' + tvc.n + ' من ' + tvc.total + ' سهم، والباقي لقطة ' + snap + ' (' + dmS(f.at) + ')') + (closeDate ? '، والتغيّر من إقفال ' + closeDate : baseText ? '، ' + baseText : '')
-    : f ? (!inSessionNow() && closeDate ? 'آخر لقطة سعر ' : 'آخر لقطة لأسعار الأسهم ') + snap + (inSessionNow() ? (marketOpenNow() ? '' : '، السوق قفل') + ' · ' + stampNote(f.at, viaLp ? 30 : 20) : ' (' + dmS(f.at) + ')' + (closeDate ? '، والتغيّر من إقفال ' + closeDate : baseText ? '، ' + baseText : '، السوق مقفول')) : 'لسه ما اتحملتش لقطة أسعار.';
+    : f ? (!inSessionNow() && closeDate ? 'آخر لقطة سعر ' : 'آخر لقطة لأسعار الأسهم ') + snap + (inSessionNow() ? (marketOpenNow() ? '' : marketPhaseNow() === 'auction' ? '، مزاد الإغلاق' : marketPhaseNow() === 'tradeAtClose' ? '، التداول بسعر الإقفال' : '، السوق قفل') + ' · ' + stampNote(f.at, viaLp ? 30 : 20) : ' (' + dmS(f.at) + ')' + (closeDate ? '، والتغيّر من إقفال ' + closeDate : baseText ? '، ' + baseText : '، السوق مقفول')) : 'لسه ما اتحملتش لقطة أسعار.';
   const srcLine = none ? '' : tvAll ? 'مصدر الأسعار TradingView' : sourceState.tv === 'stale' ? (!inSessionNow() && (tvc || closeDate || !afterCloseCairo(fileAt)) ? '' : !inSessionNow() && afterCloseCairo(fileAt) ? 'آخر لقطة أسعار ' + hm(fileAt) + ' (بعد الإقفال)' : 'آخر لقطة أسعار عندنا الساعة ' + hm(fileAt) + '، وفيه لقطة أحدث لسه ماوصلتش') : viaLp || sourceState.tv === 'ok' ? 'لقطة الأسعار من TradingView (متأخر 15 دقيقة)' : sourceState.tv === 'down' ? 'مصدر الأسعار مش جاهز دلوقتي' : '';
   const dis = disagree.length ? ' المصدرين مختلفين في ' + disagree.length + ' سهم بأكتر من 1.5% (ممكن يكون فرق توقيت)، والمعروض الأحدث.' : '';
   return <div className="rf-bar">
