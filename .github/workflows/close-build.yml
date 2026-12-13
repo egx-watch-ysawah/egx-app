@@ -136,6 +136,7 @@ jobs:
           python3 scripts/pilot_peer_reprice.py "$PWD" > /tmp/pilot_peer.json   # peer multiples from the new close for every enabled stock (fairvalue/peer_reprice_codes.json), before ranges and cards are re-rendered
           rm -rf /tmp/pb_main && cp -r studies_rest/studies_rest/pb /tmp/pb_main
           python3 scripts/ranges_reprice.py --root .
+          python3 scripts/band_guard_below.py "$PWD" --write   # a band whose low bound sits three times the market price is not shown. On the row, not the card, so range_withdraw, slim_regen and page_dec_sync carry it to the card, the slim and the page in this same build; the app has hidden these on the card since 11 Dec (BELOW_RATIO_GUARD), so the row is the thing that disagreed with the screen. Judges the card's price when the row carries none, and records which price it judged and where it came from
           python3 scripts/pb_reprice.py "$PWD"
           python3 scripts/pb_restore_lines.py /tmp/pb_main studies_rest/studies_rest/pb
           python3 scripts/band_text_sync.py "$PWD" /tmp/pb_main   # a sentence that quotes the band the card used to carry follows the ranges.json band the card now prints (one band per card)
@@ -146,6 +147,7 @@ jobs:
           python3 scripts/headline_guard.py "$PWD"   # a card prints no position claim the live price contradicts: the headline is withdrawn, the card keeps its lines, and the log names both numbers and both dates. Reports, never fails the build
           python3 scripts/unconfirmed_flags.py "$PWD" "$S"
           python3 scripts/price_only_sync.py "$PWD"   # a card price follows the store close whatever the range does (withheld, no base, hand reason, no range); ranges_reprice and pb_reprice both skip those rows
+          python3 scripts/range_withdraw.py "$PWD"   # the guard sentence names the card's own price, so it is re-aligned after a price that moved above it; idempotent, and it changes nothing on a card whose price did not move   # a card price follows the store close whatever the range does (withheld, no base, hand reason, no range); ranges_reprice and pb_reprice both skip those rows
           python3 scripts/pages_price_sync.py "$PWD"   # study pages follow the card prices the same build wrote, so a page can never sit on an older close than its card
           python3 scripts/page_dec_sync.py "$PWD"   # a page's price sentence is its card's: a band range_withdraw took off the card above stops printing on the page in the SAME build. The 4z2 gate runs before step 5, so it cannot see a band this step withdraws; without this line APSW, SPIN and TWSA kept printing a withdrawn band for a session
           python3 scripts/slim_regen.py "$PWD"
