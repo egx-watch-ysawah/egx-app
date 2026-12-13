@@ -4,9 +4,12 @@ import json,sys
 def num(x):return isinstance(x,(int,float)) and not isinstance(x,bool)
 def proj(r):
   d=r.get('display')
-  # served-text allowlist: only UTOP's valuation sentence ships. The 22 non-UTOP market_multiple
-  # sentences carry the computed multiple in Arabic prose; the guard never renders them (it returns
-  # the scope sentence first), so they are blanked here. hold_only sentences render, so they stay.
+  # served-text allowlist: only UTOP's valuation sentence ships from the generator. The non-UTOP
+  # market_multiple sentences the generator writes carry the computed multiple in Arabic prose and are
+  # blanked here; hold_only sentences render, so they stay. The guard DOES render a row's own
+  # sentence for these codes (valuationGuard.displayCard: STATUS_LABELS[code] || row sentence ||
+  # generic line), so a sentence a person wrote for a code is re-applied by mmc_refresh from
+  # fairvalue/mmc_recorded_reasons.json after this projection. Do not hand-edit the served JSON.
   sent=r['sentence_ar']
   if r['state']=='market_multiple' and r['code']!='UTOP':sent=''
   o={'code':r['code'],'state':r['state'],'sentence_ar':sent}
