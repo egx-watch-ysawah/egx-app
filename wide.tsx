@@ -1,15 +1,13 @@
 import { FairHero } from './ui2026/FairVisual';
 import { studyPxText } from './ui2026/StudyPx';
 import React, { useEffect, useState } from 'react';
-import { SixScen, FV6CSS, Card, Srcs, noCodes, tidy, SIX } from './fv6';
+import { SixScen, FV6CSS, Card, Srcs, tidy, SIX } from './fv6';
 
 // Wide-range fair-value card (COMI, TMGH first). Data-only: reads studies_rest/studies_rest/fair_value_wide.json and financial_wide.json
 // written by the content agent. Renders text as given; unknown keys are ignored and every field is checked before it is read.
 export const WIDE = ['COMI', 'TMGH', ...SIX];
 const mk = (f: string) => { let c: Promise<any> | null = null; return () => c || (c = fetch('studies_rest/studies_rest/' + f + '?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null)); };
-const loadFair = mk('fair_value_wide.json'), loadFin = mk('financial_wide.json');
-let c6: Promise<any> | null = null;
-const loadSix = () => c6 || (c6 = fetch('studies_rest/studies_rest/fair_value_sourced_six.json?t=' + Math.floor(Date.now() / 300000), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(noCodes).catch(() => null));
+const loadFin = mk('financial_wide.json');
 const num = (v: any) => typeof v === 'number' && isFinite(v);
 const str = (v: any) => (typeof v === 'string' && v.trim() ? v : '');
 const arr = (v: any): any[] => (Array.isArray(v) ? v : []);
@@ -138,59 +136,6 @@ function Outside({ list }: { list: any }) {
   return <div className="mm"><b>خارج منطقة التقاطع:</b><ul>{ls.map((x, i) => <li key={i}>{x}</li>)}</ul></div>;
 }
 
-export function WideFair({ k, fallback }: { k: string; fallback?: React.ReactNode }) {
-  const [d, setD] = useState<any>(undefined);
-  useEffect(() => { let on = true; (SIX.includes(k) ? loadSix : loadFair)().then(x => on && setD(x)); return () => { on = false; }; }, [k]);
-  if (d === undefined) return <p className="gd-sum">بحمّل...</p>;
-  const s = d && d.stocks && d.stocks[k];
-  if (!s) return <>{fallback || <p className="gd-sum">لسه مش موجود: مقدرتش أحمّل بيانات السعر التقريبي دلوقتي. جرب تاني بعد شوية.</p>}</>;
-  const a = s.aggregate || {}, ms = arr(s.methods), cf = s.confidence || {};
-  const ov = a.overlap === true && num(a.conservative) && num(a.optimistic);
-  return <div className="gd-fv wr fv6"><style>{FV6CSS}</style><style>{CSS}</style>
-    <div className="q"><span>نطاق المقارنة (نموذج الدراسة)</span></div>
-    <FairHero k={k} s={s} />
-    {str(s.price_note) ? <p className="hd">سعر الدراسة: {num(s.price) ? <L v={s.price} /> : null} ({studyPxText(s.price_note, s.price_label_ar)})</p> : null}
-    {ov ? <>
-      <div className="hd">{str(a.name_ar) || 'منطقة التقاطع'} {str(a.label) ? <span className="tg">{a.label}</span> : null}</div>
-      <div className="big"><L v={a.conservative} /> إلى <L v={a.optimistic} /></div>
-      {Array.isArray(a.methods_in_overlap_ar) && a.methods_in_overlap_ar.length && !a.methods_in_overlap_ar.every((x: any) => typeof x === 'string' && str(a.name_ar).includes(x)) ? <div className="ex">داخلين في التقاطع: {a.methods_in_overlap_ar.filter((x: any) => typeof x === 'string').join('، ')}</div> : (Array.isArray(a.methods_in_overlap_ar) ? null : <Tx t={a.methods_in_overlap_ar} cls="ex" />)}
-      <Tx t={a.reason_ar} cls="ex" />
-      </>
-      : <><div className="big">مفيش رقم مجمّع</div><Tx t={a.reason_ar || a.reason} cls="ex" /></>}
-    <Tx t={s.basis_line_ar} cls="hd" />
-    <Tx t={a.noncore_warning_ar} cls="ours" />
-    <Marker s={s} ms={ms} />
-    {s.price_marker && str(s.price_marker.text_ar) ? <p className="hd" data-pos={str(s.price_marker.position)}>{s.price_marker.text_ar}</p> : null}
-    {str(cf.level_ar) ? <div><span className="tg conf">الثقة: {cf.level_ar}</span>{str(cf.reason_ar) ? <Fold t="ليه الثقة كده؟"><div className="na">{cf.reason_ar}</div></Fold> : null}</div> : null}
-    <Fold t="الطرق والمصادر">
-      {ms.map((m: any, i: number) => <div className="mm" key={(m.method_key || '') + i}>
-        <h5>{ms.length === 1 ? 'طريقة واحدة بس' : 'طريقة ' + (i + 1)}: {str(m.name_ar)} <Status m={m} /></h5>
-        <Range m={m} lo={m.conservative} hi={m.optimistic} base={m.base} />
-        <Tx t={m.range_text_ar} /><Tx t={m.price_position_ar} cls="ours" />
-        {num(m.conservative) || num(m.optimistic) ? <Tx t={m.midpoint_text_ar} /> : null}<Tx t={m.assumed_multiple_label_ar} />
-        {str(m.range_kind_ar) ? <span className="tg">{m.range_kind_ar}</span> : null}<Tx t={m.note_ar} /><Tx t={m.shares_status_ar ? 'عدد الأسهم: ' + m.shares_status_ar : ''} />
-        {m.card_ar && typeof m.card_ar === 'object' ? <Card c={m.card_ar} /> : null}
-        {str(m.status_reason) ? <Tx t={m.status_reason} /> : null}
-        <Tx t={m.noncore_warning_ar} cls="ours" />{str(m.caveat) && !m.card_ar ? <div className="ours">ملحوظة: {m.caveat}</div> : null}
-        {str(m.basis) && !m.card_ar ? <div>الحساب: {m.basis}</div> : null}
-        {str(m.curriculum_basis) || str(m.source) ? <div className="src">{str(m.curriculum_basis)}{str(m.source) ? <><br /><A u={m.source} /></> : null}</div> : null}
-        <Peers m={m} />
-        <Sens x={m.sensitivity} m={m} /><SensTable x={m.sensitivity_table} /><Cross x={m.cross_check_after_share} />
-      </div>)}
-      <Tx t={s.peers_note} /><Tx t={s.circular_peers_note_ar} /><Tx t={s.share_basis_note} />
-      <Srcs l={s.sources_detail_ar} />
-      {arr(s.unavailable).map((u: any, i: number) => <div className="na" key={'u' + i}><b>لسه مش موجود · {str(u.method_name)}:</b> {str(u.reason)}</div>)}
-      {s.cross_check_news && str(s.cross_check_news.text_ar) ? <div className="na"><span className="tg">من الأخبار</span> {s.cross_check_news.text_ar} {str(s.cross_check_news.source) ? <A u={s.cross_check_news.source} /> : null}</div> : null}
-      <Tx t={d.peer_dates_note_ar} cls="nt" /><Tx t={d.curriculum_note_ar} cls="nt" />
-      {arr(s.provenance).length ? <div className="na"><b>المصادر:</b><ul>{arr(s.provenance).map((p: any, i: number) => <li key={i}>{typeof p === 'string' ? p : [str(p.item_ar) || str(p.text_ar) || str(p.title_ar) || str(p.url), p.kind === 'ours' ? '(من عندنا)' : p.kind === 'sourced' ? '(من مصدر)' : '', str(p.as_of)].filter(Boolean).join(' · ')}</li>)}</ul></div> : null}
-    </Fold>
-    {str(s.backtest_line_ar) ? <p className="nt">{s.backtest_line_ar}</p> : null}
-    {SIX.includes(k) ? <SixScen d={d} s={s} /> : null}
-    <Tx t={d.note_ar} cls="nt" />
-  </div>;
-}
-
-// Financial tab: "how we calculated" block.
 export function WideFin({ k }: { k: string }) {
   const [d, setD] = useState<any>(undefined);
   useEffect(() => { let on = true; loadFin().then(x => on && setD(x)); return () => { on = false; }; }, []);
