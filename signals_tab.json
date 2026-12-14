@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T17:47:22+02:00",
+ "generated_at": "2026-12-14T18:09:58+02:00",
  "as_of_close": "2026-12-13",
  "counters": {
   "discovered": 27976,
@@ -39,7 +39,7 @@
    "signal": "rsi30",
    "signal_ar": "تشبع بيع (RSI تحت 30)",
    "direction": "down",
-   "price": 1229.29,
+   "price": 1230.01,
    "level": null,
    "close_time": "2026-12-14T14:30:00+02:00",
    "status": "tv_close",
@@ -123,6 +123,30 @@
     "down_share_pct": 54.8,
     "base5_pct": 45.7,
     "of": "rsi30_stats"
+   }
+  },
+  {
+   "code": "CPME",
+   "name_ar": "CPME",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 799% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "price": 35.7,
+   "level": null,
+   "close_time": "2026-12-14T14:30:00+02:00",
+   "status": "tv_close",
+   "status_ar": "إقفال TradingView",
+   "vol_ratio": 7.99,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_final",
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
    }
   },
   {
@@ -330,7 +354,7 @@
   "basis_ar": "نفس الاختبار والأساس: 96 سهم، إقفال بس، كل الأيام لنفس الأسهم، على نفس شروط المولّد: بنتخطى يوم الإشارة لو الشمعة مش صالحة أو الحجم صفر أو الحركة فوق 12% عن إقفال اليوم اللي قبله. تشبع بيع: RSI نزل تحت 30 بعد ما كان 30 أو فوق."
  },
  "build": {
-  "built_at_cairo": "2026-12-14T17:47:22+02:00",
+  "built_at_cairo": "2026-12-14T18:09:58+02:00",
   "as_of_close": "2026-12-13",
   "signals_date": "2026-12-14",
   "basis": "tv_close",
