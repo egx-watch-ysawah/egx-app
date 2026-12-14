@@ -2,7 +2,7 @@
   "code": "MASR",
   "name_ar": "مدينة مصر للإسكان والتعمير",
   "status": "range",
-  "price": 6.25,
+  "price": 6.28,
   "basis": "P/B x interpolated peer quartiles (n=11, 11-name statements-matched developers panel)",
   "review_status": "PASS (market reviewer 08:01)",
   "range": {
@@ -15,16 +15,16 @@
   "price_marker": "below",
   "above_range_flag": false,
   "above_range_pct": null,
-  "below_range_pct": -39.8,
+  "below_range_pct": -39.5,
   "no_range_reason_ar": null,
   "reference_only": null,
-  "headline_ar": "السعر 6.25 تحت النطاق التقريبي (10.38 لـ 12.27) بحوالي 39.8%.",
+  "headline_ar": "السعر 6.28 تحت النطاق التقريبي (10.38 لـ 12.27) بحوالي 39.5%.",
   "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.65 لـ 1.95 مرة (الربع الأول لحد الربع التالت لـ لوحة 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم) على القيمة الدفترية للسهم 6.2916.",
   "lines_ar": [
     "القيمة الدفترية للسهم 6.29 = (حقوق الملكية 13,368.5 مليون ناقص 176.9 مليون حقوق أقلية) على 2,096.7 مليون سهم، من قوائم 9 شهور 2026.",
-    "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.42، EMFD 0.89، PHDC 1.59، TMGH 1.81، ELSH 1.71، AMER 1.76، OCDI 1.88، ORHD 1.92، EHDR 1.98، OBRI 2.46 (سعر 9 ديسمبر 2026)، HELI 2.48.",
+    "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.42، EMFD 0.89، PHDC 1.59، TMGH 1.81، ELSH 1.71، AMER 1.76، OCDI 1.88، ORHD 1.92، EHDR 1.98، OBRI 2.46 (سعر 10 ديسمبر 2026)، HELI 2.48.",
     "في 8 شركات تانية في بيانات السوق من غير دفتر مؤرخ (ZMID وCOPR وTANM وUNIT وCCRS وNHPS وMAAL وUTOP)، مذكورين للسياق بس ومش داخلين في الحساب. PRDC وDAPH مستبعدين لتعارض أرقامهم، وROTO مستبعدة بالحكم، وGPIM وMENA وEALR مضاعفاتهم مشوهة، وATLC نشاطها تأجير تمويلي.",
-    "السعر 6.25 يعني 0.99 مرة الدفترية."
+    "السعر 6.28 يعني 1.00 مرة الدفترية."
   ],
   "confidence_ar": "ثقة ضعيفة: 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم، والمضاعفات منتشرة من 0.42 لـ 2.48 مرة.",
   "confidence_level": "weak",
@@ -51,8 +51,8 @@
     "quartile convention: strict interpolation at p x (n-1) for n=11 (q3 1.95), same convention as all other cards"
   ],
   "tier": 2,
-  "as_of": "2026-12-09",
-  "price_date": "2026-12-09",
+  "as_of": "2026-12-10",
+  "price_date": "2026-12-10",
   "eps": null,
   "multiples": {
     "low": 1.65,
@@ -68,7 +68,7 @@
       "name_ar": null,
       "pb": 0.42,
       "price": 1.4,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
@@ -77,7 +77,7 @@
       "name_ar": null,
       "pb": 0.89,
       "price": 12.4,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
@@ -86,7 +86,7 @@
       "name_ar": null,
       "pb": 1.59,
       "price": 11.3,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
@@ -95,7 +95,7 @@
       "name_ar": null,
       "pb": 1.76,
       "price": 3.78,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
@@ -104,7 +104,7 @@
       "name_ar": "مجموعة طلعت مصطفى القابضة",
       "pb": 1.81,
       "price": 88.3,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
@@ -113,7 +113,7 @@
       "name_ar": null,
       "pb": 1.71,
       "price": 10.67,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
@@ -122,7 +122,7 @@
       "name_ar": null,
       "pb": 1.88,
       "price": 24.98,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
@@ -131,7 +131,7 @@
       "name_ar": "أوراسكوم للتنمية مصر",
       "pb": 1.92,
       "price": 10.72,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
@@ -140,7 +140,7 @@
       "name_ar": null,
       "pb": 1.98,
       "price": 2.06,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
@@ -149,7 +149,7 @@
       "name_ar": null,
       "pb": 2.46,
       "price": 22.1,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
@@ -158,7 +158,7 @@
       "name_ar": null,
       "pb": 2.48,
       "price": 6.47,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical developers panel (statements-matched)",
       "applied": true
     },
@@ -243,5 +243,5 @@
     "quartile_method": "strict interpolation at p x (n-1), n=11: q1 1.65, median 1.81, q3 1.95"
   },
   "base_date": "2026-11-26",
-  "mult_date": "2026-12-09"
+  "mult_date": "2026-12-10"
 }

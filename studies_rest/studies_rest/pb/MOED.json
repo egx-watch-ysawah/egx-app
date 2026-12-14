@@ -2,7 +2,7 @@
   "code": "MOED",
   "name_ar": "المصرية لنظم التعليم الحديثة",
   "status": "range",
-  "price": 0.499,
+  "price": 0.495,
   "basis": "peer P/E (3 peers), TTM EPS 0.0073 on 1,005m shares (pre-swap)",
   "review_status": "DRAFT v2 after reviewer challenge",
   "range": {
@@ -14,7 +14,7 @@
   "width_definition": "high/low - 1",
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 197.0,
+  "above_range_pct": 194.6,
   "no_range_reason_ar": null,
   "reference_only": null,
   "eps": {
@@ -40,13 +40,13 @@
     {
       "name": "القاهرة للاستثمار - سيرا (مصر): تعليم",
       "pe": 19.9,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "stockanalysis.com"
     },
     {
       "name": "تعليم لإدارة المدارس (مصر)",
       "pe": 26.18,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "stockanalysis.com"
     }
   ],
@@ -57,7 +57,7 @@
     "q3": 23.04,
     "note": "n=3 تحت الحد الأدنى المعتاد (4-6): استثناء قلة المقارنين، والنطاق من الربع الأول للربع الأعلى. القاهرة للخدمات التعليمية اتشالت لأن مكررها مشوه ببند غير متكرر وهي تابعة لسيرا. TALM feed cross-check 23.88; السهم السعودي بعملة مربوطة بالدولار."
   },
-  "headline_ar": "السعر 0.499 أعلى من النطاق التقريبي (0.115 إلى 0.168) بحوالي 197%.",
+  "headline_ar": "السعر 0.495 أعلى من النطاق التقريبي (0.115 إلى 0.168) بحوالي 194.6%.",
   "method_ar": "الطريقة: مكرر الربحية من 15.69 لـ 23.04 مرة (من الربع الأول للربع الأعلى لـ 3 شركات، وده اجتهاد مش قاعدة) على ربح السهم 0.007 لآخر 12 شهر.",
   "lines_ar": [
     "المقارنة بـ 3 شركات تعليم بس (اتنين في مصر وواحدة في السعودية بعملة مربوطة بالدولار)، فالنطاق استرشادي.",
@@ -112,8 +112,8 @@
     "Q1 figures standalone; consolidated post-swap would differ"
   ],
   "tier": 3,
-  "as_of": "2026-12-09",
-  "price_date": "2026-12-09",
+  "as_of": "2026-12-10",
+  "price_date": "2026-12-10",
   "pending_corporate_action": {
     "type": "combination_new_shares",
     "ex_date": null,
@@ -123,5 +123,5 @@
   },
   "below_range_pct": null,
   "base_date": "2026-11-26",
-  "mult_date": "2026-12-09"
+  "mult_date": "2026-12-10"
 }
