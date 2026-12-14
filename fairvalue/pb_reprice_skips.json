@@ -1,0 +1,3357 @@
+{
+ "schema": 1,
+ "contract": "What the pb reprice could not re-author this session: counts by outcome, field and reason, and every frozen line with the text that stayed. A line whose reason is unknown recorded none - it is not a template mismatch.",
+ "lines": 331,
+ "cards": 142,
+ "counts": {
+  "written": 140,
+  "kept": 191,
+  "blocked": 0
+ },
+ "by_field": {
+  "headline_ar": {
+   "lines": 113,
+   "cards": 113
+  },
+  "lines_ar": {
+   "lines": 184,
+   "cards": 111
+  },
+  "confidence_ar": {
+   "lines": 15,
+   "cards": 15
+  },
+  "method_ar": {
+   "lines": 16,
+   "cards": 16
+  },
+  "band_edge_ar": {
+   "lines": 3,
+   "cards": 3
+  }
+ },
+ "by_reason": {
+  "empty_render": 7,
+  "roundtrip_mismatch": 331
+ },
+ "unknown_reason_codes": [],
+ "frozen": [
+  {
+   "code": "ABUK",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السهم عند 68.79 (14 ديسمبر 2026) جوه النطاق المحسوب (46.62 لـ 77.76) وأعلى من الوسيط بحوالي 27.1%."
+  },
+  {
+   "code": "ABUK",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ربح السهم لسنة كاملة بعد شيل مكسب العملة والشركات الشقيقة 9.35 جنيه (حسابنا)، يعني السعر حوالي 7.4 مرة الربح. من غير الشيل الرقم 11.66 جنيه والسعر حوالي 5.8 مرة."
+  },
+  {
+   "code": "ABUK",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق = 2.20 لـ 3.66 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي) على 21.24 جنيه."
+  },
+  {
+   "code": "ACGC",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 13.69 (14 ديسمبر 2026) أقل من الطرف الأدنى (17.76) بحوالي 22.9%، والفرق أصغر من عرض النطاق 109.6% فمش اتجاه."
+  },
+  {
+   "code": "ACGC",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات اللي قارنّا بيها (القيمة الدفترية، 14 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.647، القاهرة للزيوت والصابون (COSG) 1.808، الدلتا للسكر (SUGR) 2.785، التعمير والاستشارات الهندسية (DAPH) 3.247، الفنار للمقاولات العمومية والإنشاءات (FNAR) 3.129، ركاز القابضة المالية (RKAZ) 3.661، العربية للاستثمارات القابضة (AIH) 5.840، المنصورة للدواجن (MPCO) 9.965، سبأ الدولية للأدوية والصناعات الكيماوية (SIPC) 9.559."
+  },
+  {
+   "code": "ACGC",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السنة المالية بتنتهي 30 يونيو، والقوائم السنوية للسنة المنتهية 30 يونيو 2026 ما اتنشرتش. آخر قوائم عندنا مستقلة 9 شهور لحد 31 مارس 2026، والقوائم المجمعة متأخرة: خطاب الشركة بتاريخ 28 سبتمبر 2026 بيقول إن المجمعة لـ31 ديسمبر 2025 ولـ31 مارس 2026 لسه متأخرة لأن شركة النصر للملابس والمنسوجات (كابو) ما بعتتش قوائمها، ومفيش حاجة بعد 28 سبتمبر 2026. أحدث قوائم مجمعة وصلنا لها هي 30 سبتمبر 2025. عرض النطاق 109.6%."
+  },
+  {
+   "code": "ACTF",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 2.02 (14 ديسمبر 2026) جوه النطاق التقريبي (1.80 إلى 6.47، الوسط 4.53)."
+  },
+  {
+   "code": "ADCI",
+   "field": "confidence_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ثقة ضعيفة: المراجع بتحفظ على 5 أسباب منها فواتير مبيعات غير مسلمة 112.22 مليون، ومجمل الربح نزل 31% في الربع، والديون 571.2 مليون، وأرقام الشركات المقارنة من بيانات السوق مش مؤكدة بقوائم الشركات. بيانات الأقران بتاريخ 10/12/2026."
+  },
+  {
+   "code": "ADCI",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 220.00 (14 ديسمبر 2026) تحت النطاق التقريبي (259.96 إلى 320.37) بحوالي 15.4%."
+  },
+  {
+   "code": "ADCI",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ربح آخر 12 شهر = 264.7 (السنة المالية) زائد 28.2 (ربع سبتمبر 2026) ناقص 62.0 (ربع سبتمبر 2025) = 230.9 مليون جنيه، على 12,000,000 سهم = 19.2417 جنيه للسهم. السعر 220.00 يعني حوالي 11.6 مرة الربح، وحوالي 3.39 مرة القيمة الدفترية 64.89."
+  },
+  {
+   "code": "ADCI",
+   "field": "lines_ar",
+   "index": 6,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "على أساس الربع الأول (28.2 مليون في 4 = 112.8 مليون، ربح السهم 9.40 جنيه) النطاق يبقى 126.99 / 131.88 / 156.51 والسعر 220.00 يبقى فوق الطرف الأعلى بحوالي 31.5%، يعني الأساس بيقلب الموضع. النزول في الربع الأول جه من تكلفة إيرادات زادت 33.5% والهامش نزل من 40.6% لـ26.2%، ومش بند لمرة واحدة نشيله."
+  },
+  {
+   "code": "ADIB",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية للسهم 31.62 جنيه قبل خصم حصة العاملين والمجلس المقدّرة (1,306.3 مليون، تقدير) و30.75 بعد الخصم. السعر حوالي 152.2% من القيمة الدفترية بعد الخصم."
+  },
+  {
+   "code": "ADPC",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 2.90 (14 ديسمبر 2026) جوه النطاق التقريبي (1.89 إلى 4.56، الوسط 2.29)."
+  },
+  {
+   "code": "AFDI",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية 19.2111 جنيه للسهم، والسعر 44.33 بيساوي 2.31 مرة الدفاتر (مكرر الدفتر المحسوب 2.31، واللي في البيانات 2.36)، والشركات المقارنة من 1.03 لـ3.68 مرة."
+  },
+  {
+   "code": "AIDC",
+   "field": "confidence_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ثقة صفر: مفيش نطاق."
+  },
+  {
+   "code": "AIDC",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "kept",
+   "reasons": [
+    "empty_render",
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق المحسوب مش معروض: الحد الأدنى بتاعه كان حوالي 8.23 مرة سعر السوق (4.20 جنيه مقابل 0.510)، ومقارنة بعيدة كده مش بتوصف السهم."
+  },
+  {
+   "code": "AIDC",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ربح الأم في 9 شهور 6.07 مليون وداخله مكاسب مرة واحدة: 7.74 مليون أصول معدة للبيع و0.9 مليون أرباح رأسمالية و3.0 مليون فرق عملة، يعني المتكرر تحت الصفر تقريبا."
+  },
+  {
+   "code": "AIDC",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "تحفظات تانية: خسائر شركة CMC التابعة 448.1 مليون أكتر من نصف حقوقها، وشركة ليبيا التابعة (أصول 147.6 مليون) مراجعة من مراقبين آخرين."
+  },
+  {
+   "code": "AIFI",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السهم عند 2.64 (10 ديسمبر 2026) فوق النطاق المحسوب (0.24 لـ 0.73) بحوالي 261.6%."
+  },
+  {
+   "code": "AIFI",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق ملكية مساهمي الشركة الأم 91.8 مليون جنيه على 1,151.3 مليون سهم = 0.0797 جنيه للسهم، والسعر 2.64 عليها حوالي 32.7 مرة."
+  },
+  {
+   "code": "AIFI",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق = 3.06 لـ 9.18 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي) على 0.0797 جنيه."
+  },
+  {
+   "code": "AIH",
+   "field": "confidence_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ثقة ضعيفة: المراجعة المحدودة متحفظة لأن بنك مصر ما صدّقش على قرض الشركة التابعة يو إي فاينانس (رصيد دفتري 110.6 مليون وحساب جاري 1,073 جنيه، حوالي 67.7% من حقوق مساهمي الأم اللي النطاق بيضربها)، ومجموعة المقارنة ٣ شركات بس، والشركة خسرانة بخسارة آخر 12 شهر حوالي 164.7 مليون. اللي يرفعها درجة: مصادقة بنك مصر، وشركات مقارنة أكتر بقوائم مقروءة."
+  },
+  {
+   "code": "AIH",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 0.799 فوق النطاق (0.13 لـ 0.26) بحوالي 207.3%."
+  },
+  {
+   "code": "AIH",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق ملكية مساهمي الأم 163,246,025 جنيه في 30 سبتمبر 2026 على 1,558,128,698 سهم = 0.104771 جنيه للسهم، من القوائم المجمعة (مراجعة محدودة PKF راشد بدر، إفصاح 30 نوفمبر 2026)، حسب القوائم. الأقلية 47.3 مليون مفصولة."
+  },
+  {
+   "code": "AIH",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "عدد الأسهم 1,558,128,698 من ملحوظة 17: رأس المال 296,044,453 جنيه على قيمة اسمية 19 قرش بالظبط، وخسارة السهم المعلنة ناقص 0.0781 مطابقة للحساب على العدد ده، حسب القوائم."
+  },
+  {
+   "code": "AIH",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "تحفظ المراجع: المراجعة المحدودة بتاريخ 29 نوفمبر 2026 متحفظة لأن مصادقة بنك مصر على أرصدة الشركة التابعة (يو إي فاينانس) ما وصلتش للمراجع: قرض من بنك مصر رصيده الدفتري 110,552,287 جنيه في 30 سبتمبر 2026، وحساب جاري دائن رصيده 1,073 جنيه، حسب تقرير المراجعة. الرصيد ده حوالي 67.7% من حقوق مساهمي الأم اللي النطاق بيضربها."
+  },
+  {
+   "code": "AIH",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق مبني على ٣ شركات مقارنة بس، كل واحدة قيمتها الدفترية من قوائمها المنشورة في 30 سبتمبر 2026 ومضاعفها على قفلة 30 نوفمبر 2026: نعيم القابضة 0.7091 (18.7851 جنيه للسهم)، بي انفستمنتس 1.8182 (29.21 جنيه)، أودين للاستثمارات 3.1003 (0.6967 جنيه). الربع الأول 1.2637 والوسيط 1.8182 والربع الأعلى 2.4592 بالاستكمال الخطي. اللي اتشال: الخير ريفر (تنمية زراعية مش مالية، وكانت بتحدد الحد الأعلى)، فالمور (مفيش لها ملف مضاعف)، السعودية المصرية (قيمتها الدفترية مش من قوائم مؤرخة)."
+  },
+  {
+   "code": "AIH",
+   "field": "lines_ar",
+   "index": 6,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "فحص سعر السهم: السعر 0.799 (قفلة 10 ديسمبر 2026) مكرر القيمة الدفترية للسهم 0.104771 حوالي 7.6، من المخزن المباشر. مفيش تجزئة ولا إجراء على السهم من انقسام يناير 2025 حسب الإفصاحات، وسلسلة السعر طبيعية من غير قفزة توحي بإجراء مش معلن."
+  },
+  {
+   "code": "AIH",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الطريقة: مضاعف القيمة الدفترية 1.2637 إلى 2.4592 (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي لثلاث شركات مقارنة، كل واحدة قيمتها الدفترية من قوائمها المنشورة في 30 سبتمبر 2026 ومضاعفها على قفلة 30 نوفمبر 2026: نعيم القابضة 0.7091، بي انفستمنتس 1.8182، أودين للاستثمارات 3.1003) على القيمة الدفترية للسهم 0.104771 جنيه حسب القوائم. الشركة خسرانة، فالقياس على القيمة الدفترية مش على الأرباح."
+  },
+  {
+   "code": "ALUM",
+   "field": "band_edge_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 19.51 أعلى من الطرف الأعلى 17.11 بنسبة 6.6%، والفرق أصغر من عرض النطاق 109.7%، فمتعامل معاه كسقف النطاق مش كاختراق."
+  },
+  {
+   "code": "ALUM",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق الملكية 124.2 مليون جنيه على 42,390,300 سهم = 2.9299 جنيه للسهم. السعر 19.51 يعني حوالي 6.7 مرة القيمة الدفترية، ومكرر الربحية على الربح المحوّل لسنة (0.36 جنيه) حوالي 55 مرة، فمفيش مكرر ربحية نبنيه عليه."
+  },
+  {
+   "code": "ALUM",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات اللي قارنّا بيها (القيمة الدفترية، 14 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.647، القاهرة للزيوت والصابون (COSG) 1.808، الدلتا للسكر (SUGR) 2.785، التعمير والاستشارات الهندسية (DAPH) 3.247، الفنار للمقاولات العمومية والإنشاءات (FNAR) 3.129، ركاز القابضة المالية (RKAZ) 3.661، العربية للاستثمارات القابضة (AIH) 5.840، المنصورة للدواجن (MPCO) 9.965، سبأ الدولية للأدوية والصناعات الكيماوية (SIPC) 9.559."
+  },
+  {
+   "code": "ALUM",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "عرض النطاق 109.7% من أوله لآخره. الشركة شغالة بسحب على المكشوف 92.3 مليون مقابل نقدية 36.3 مليون (صافي الدين 56.0 مليون)، ومستحق لأطراف ذات علاقة 33.0 مليون، والمراجع متحفظ على 5 نقاط."
+  },
+  {
+   "code": "AMES",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "على العدد القديم 124.6 مليون سهم: ربح السهم المعدل سنويا 0.404 والنطاق 10.05 / 13.6 / 17.15 والسعر لسه أعلى منه بحوالي 101%."
+  },
+  {
+   "code": "AMIA",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السهم عند 15.27 (14 ديسمبر 2026) فوق النطاق المحسوب (3.08 لـ 8.80) بحوالي 73.5%."
+  },
+  {
+   "code": "AMIA",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 15.27 جنيه والقيمة الدفترية للسهم 3.7439 جنيه، قيمة دفترية من قوائم 30 سبتمبر 2026 (حقوق مساهمي الأم 1,911.5 مليون على 510.57 مليون سهم)، يعني مكرر حوالي 3.97."
+  },
+  {
+   "code": "AMIA",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "مكرر الربحية على ربح مساهمي الأم آخر 12 شهر مكرر حوالي 10.51، على سعر 15.27 (ربح مساهمي الأم 722.0 مليون على 510.57 مليون سهم)."
+  },
+  {
+   "code": "AMII",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 9.34 (14 ديسمبر 2026) فوق النطاق التقريبي (0.902 لـ 2.998) بحوالي 187.4%."
+  },
+  {
+   "code": "AMII",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 9.34 يعني 6.6 مرة الدفترية."
+  },
+  {
+   "code": "AMOC",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 11.29 (10 ديسمبر 2026) أقل من النطاق التقريبي (18.70 إلى 42.01) بحوالي 39.6%."
+  },
+  {
+   "code": "AMOC",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية للسهم 5.88 في 30 سبتمبر 2026، والسعر أعلى منها بحوالي 93%."
+  },
+  {
+   "code": "ARAB",
+   "field": "confidence_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ثقة ضعيفة جدا: مفيش قوائم 9 شهور منشورة، والقيمة الدفترية من ميزانية مارس 2026، والأرقام من مصدر آلي واحد."
+  },
+  {
+   "code": "ARAB",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 0.263 (14 ديسمبر 2026) فوق النطاق التقريبي (0.149 إلى 0.217) بحوالي 10.7%."
+  },
+  {
+   "code": "ARAB",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية 0.0950 جنيه للسهم، والسعر 0.263 بيساوي 2.77 مرة الدفاتر، والشركات المقارنة من 1.57 لـ2.28 مرة."
+  },
+  {
+   "code": "ARAB",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "عدد الأسهم 23,903 مليون سهم، والقيمة السوقية 23,903 في 0.263 = 6.26 مليار جنيه، وربح آخر 12 شهر في البيانات الآلية 164.9 مليون."
+  },
+  {
+   "code": "ATLC",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية 3.3492 جنيه للسهم من ميزانية 30 يونيو 2026 (حقوق ملكية 1,339.7 مليون على 400.0 مليون سهم)، والسعر 5.21 بيساوي 1.56 مرة الدفاتر."
+  },
+  {
+   "code": "ATQA",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السهم عند 9.68 (14 ديسمبر 2026) فوق النطاق المحسوب (3.69 لـ 8.48) بحوالي 14.2%."
+  },
+  {
+   "code": "ATQA",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق الملكية 2,548.3 مليون جنيه على 1,200.0 مليون سهم (قيمة اسمية 0.50 جنيه) = 2.1236 جنيه للسهم، والسعر 9.68 عليها حوالي 4.53 مرة."
+  },
+  {
+   "code": "ATQA",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق = 1.737 لـ 3.995 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي) على 2.1236 جنيه."
+  },
+  {
+   "code": "AXPH",
+   "field": "confidence_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ثقة ضعيفة: المراجع برأي متحفظ في 7 نقط، وأرقام الشركات المقارنة من بيانات السوق مش مؤكدة بقوائم الشركات. الأرقام المالية نفسها سنة كاملة مدققة وربح تشغيلي متكرر. بيانات الأقران بتاريخ 10/12/2026."
+  },
+  {
+   "code": "AXPH",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 1285.27 (14 ديسمبر 2026) تحت النطاق التقريبي (1418.01 إلى 1747.58) بحوالي 9.4%."
+  },
+  {
+   "code": "AXPH",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 1285.27 يعني حوالي 12.3 مرة ربح السنة. مفيش بند مش متكرر نشيله: خسائر استثنائية 11.5 مليون وخسائر فروق عملة 2.2 مليون بس."
+  },
+  {
+   "code": "AXPH",
+   "field": "lines_ar",
+   "index": 5,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق 1418.01 لـ 1747.58، والسعر 1285.27 تحت الطرف الأدنى بحوالي 9.4%."
+  },
+  {
+   "code": "BIGP",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السهم عند 0.203 (10 ديسمبر 2026) جوه النطاق المحسوب (0.076 لـ 0.336) وأعلى من الوسيط بحوالي 13.4%."
+  },
+  {
+   "code": "BIGP",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 0.203 جنيه والقيمة الدفترية للسهم 0.0788 جنيه من بيانات السوق (آخر ربع)، يعني حوالي 2.61 مرة."
+  },
+  {
+   "code": "BIGP",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "المقارنة بمجموعة تجار الجملة في بيانات السوق من غير السهم، 4 شركات: جي بي كورب 0.740، صمد مصر 1.032، الدولية للأعمال التجارية 3.506، إم بي للهندسة والمقاولات 6.532 (سعر 10 ديسمبر 2026) مرة."
+  },
+  {
+   "code": "BIGP",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق = 0.959 لـ 4.26 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي) على 0.0788 جنيه."
+  },
+  {
+   "code": "BINV",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 52.01 يعني مكرر دفترية حوالي 1.79 على حقوق الأم (29.21 جنيه للسهم في 30 سبتمبر 2026)؛ في 31 ديسمبر 2025 كانت حقوق الأم 26.84 جنيه للسهم."
+  },
+  {
+   "code": "BINV",
+   "field": "lines_ar",
+   "index": 6,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حساسية: من غير البنود دي، ولو اتسنى الربح على سنة، ربح السهم يبقى 2.19 جنيه والسعر 52.01 يعني مكرر ربحية حوالي 23.3."
+  },
+  {
+   "code": "BTFH",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر يساوي حوالي 0.97 مرة القيمة الدفترية 2.25 جنيه، ومكررات الشركات المالية الخمس بين 0.83 و 3.51 مرة."
+  },
+  {
+   "code": "CAED",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر يساوي حوالي 13.6 مرة القيمة الدفترية 7.11 جنيه (31 أغسطس 2026)."
+  },
+  {
+   "code": "CANA",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السهم عند 32.72 (14 ديسمبر 2026) جوه النطاق المحسوب (22.52 لـ 38.71)."
+  },
+  {
+   "code": "CCAP",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 5.31 (10 ديسمبر 2026) فوق النطاق التقريبي (1.93 إلى 4.35) بحوالي 22.1%."
+  },
+  {
+   "code": "CCRS",
+   "field": "confidence_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ثقة متوسطة: القوائم مقروءة والقيمة الدفترية منها، ومكررات الشركات المقارنة محسوبة على قوائمها هي كمان، لكن الربح مش متكرر. بيانات الأقران بتاريخ 10/12/2026."
+  },
+  {
+   "code": "CCRS",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السهم عند 2.40 (14 ديسمبر 2026) فوق النطاق المحسوب (1.07 لـ 1.27) بحوالي 89.0%."
+  },
+  {
+   "code": "CCRS",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ربح السهم المطبوع 9 شهور 0.191 جنيه، وربح السنة المحسوب عندنا 0.26 جنيه، يعني السعر حوالي 12.6 مرة الربح."
+  },
+  {
+   "code": "CCRS",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق = 1.56 لـ 1.85 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي) على 0.688 جنيه."
+  },
+  {
+   "code": "CCRS",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الطريقة: مكرر القيمة الدفترية لـ 11 شركة تطوير عقاري في نفس مجموعة النشاط من غير السهم (من غير رواد السياحة والتعمير والاستشارات الهندسية)، من 1.562 لـ 1.85 مرة والوسيط 1.72، على القيمة الدفترية للسهم 0.688 جنيه (قوائم 30 سبتمبر 2026). النطاق بالجنيه من 1.07 لـ 1.27 والوسيط 1.19."
+  },
+  {
+   "code": "CEFM",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 119.70 (14 ديسمبر 2026) جوه النطاق التقريبي (87.87 إلى 147.56)."
+  },
+  {
+   "code": "CEFM",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "المقارنة من 9.698 لـ 16.285 مرة، والسعر 119.70 جوه النطاق."
+  },
+  {
+   "code": "CEFM",
+   "field": "lines_ar",
+   "index": 5,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حساسية: على مجموعة التغطية 8.9 لـ 20.0 النطاق يبقى 80.64 لـ 181.22 جنيه."
+  },
+  {
+   "code": "CFGH",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق المساهمين العائدة للأم 47,821,269 دولار في 30 يونيو 2026 على 470,250,000 سهم = 0.1017 دولار للسهم، والسعر 0.107 بيساوي حوالي 1.05 مرة القيمة الدفترية."
+  },
+  {
+   "code": "CFGH",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "مضاعف القيمة الدفترية من 1.325 لـ 3.00 مرة (الربع الأول لحد الربع الأعلى لـ 4 شركات قابضة مالية، والأساس الوسيط 2.115 مرة) على قيمة دفترية 0.1017 دولار للسهم من قوائم 30 يونيو 2026."
+  },
+  {
+   "code": "CIRA",
+   "field": "band_edge_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 38.07 خارج الطرف الأعلى بنسبة 12.8%، والفرق أصغر من عرض النطاق 124.7%، فمتعامل معاه كطرف النطاق مش كاختراق."
+  },
+  {
+   "code": "CIRA",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 38.07 يعني حوالي 22.6 مرة الربح المعدل."
+  },
+  {
+   "code": "CNFN",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 3.84 (14 ديسمبر 2026) تحت النطاق (3.88 لـ 5.33) بحوالي 1.0%."
+  },
+  {
+   "code": "CNFN",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركة بتكسب 0.2126 جنيه للسهم في آخر 12 شهر (ربح عائد للمساهمين 254.5 مليون)، والسعر بيساوي حوالي 18.11 مرة الأرباح."
+  },
+  {
+   "code": "CNFN",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الطريقة: مكرر ربحية من 18.25 لـ 25.065 مرة (الربع الأول والربع الأعلى لـ 4 شركات مالية غير مصرفية، والأساس الوسيط 20.67 مرة) على ربح السهم 0.2126 لآخر 12 شهر."
+  },
+  {
+   "code": "COSG",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 1.34 (14 ديسمبر 2026) تحت النطاق التقريبي (2.24 إلى 5.41) بحوالي 40.2%."
+  },
+  {
+   "code": "COSG",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات اللي قارنّا بيها (القيمة الدفترية، 14 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.647، DAPH 3.247، الفنار للمقاولات العمومية والإنشاءات (FNAR) 3.129، ركاز القابضة المالية (RKAZ) 3.661، العربية للاستثمارات القابضة (AIH) 5.840، المنصورة للدواجن (MPCO) 9.965، سبأ الدولية للأدوية (SIPC) 9.559. الدلتا للسكر (SUGR) مستبعدة: مفيش قيمة دفترية بتاريخ، والرقم اللي في السوق 2.613."
+  },
+  {
+   "code": "COSG",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق 2.24 لـ 5.41، والسعر 1.34 يعني حوالي 1.86 على القيمة الدفترية، وتحت النطاق بفرق كبير."
+  },
+  {
+   "code": "CPCI",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 531.00 (10 ديسمبر 2026) جوه النطاق التقريبي (512.30 إلى 976.70)، أعلى من الحد الأدنى بحوالي 3.7%."
+  },
+  {
+   "code": "CPME",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 35.09 (10 ديسمبر 2026) فوق النطاق (11.26 لـ 15.38) بحوالي 128.2%."
+  },
+  {
+   "code": "CPME",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق المساهمين 3.27 مليار جنيه على 301,901,950 سهم = 10.8313 جنيه للسهم، والسعر بيساوي حوالي 3.31 مرة القيمة الدفترية."
+  },
+  {
+   "code": "CRST",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق الملكية 300.6 مليون جنيه على 1,122,511,488 سهم = 0.2678 جنيه للسهم، والسعر 0.96 عليها حوالي 3.40 مرة."
+  },
+  {
+   "code": "CRST",
+   "field": "lines_ar",
+   "index": 5,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق = 1.524 لـ 3.500 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي) على 0.2678 جنيه."
+  },
+  {
+   "code": "DAPH",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 83.96 (14 ديسمبر 2026) فوق النطاق التقريبي (33.36 إلى 43.44) بحوالي 93.3%."
+  },
+  {
+   "code": "DAPH",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 83.96 يعني حوالي 3.04 مرة الدفترية على دفترية 24.0 جنيه، والمقارنة بـ 12 شركة تطوير عقاري (نفس مجموعة كروت المطورين): من 1.39 مرة (الربع الأول) لـ 1.81 مرة (الربع الأعلى)، والوسيط 1.67 مرة."
+  },
+  {
+   "code": "DAPH",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حالة القيمة الدفترية 27.59 جنيه (المصدر المتأخر): السعر يبقى حوالي 3.27 مرة الدفترية، والنطاق 39.18 لـ 52.01 جنيه، والسعر فوقه برضه، فالنتيجة مش معلّقة على القيمة الدفترية."
+  },
+  {
+   "code": "DAPH",
+   "field": "lines_ar",
+   "index": 5,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "طريقة تانية للمقارنة: الربح المتكرر 9 شهور 58.0 مليون بعد حصة العاملين والمجلس وبدون ربح بيع الأرض، يعني ربح سنة 77.3 مليون وربح سهم 3.29 جنيه؛ على مجموعة التغطية 8.9 لـ 20.0 النطاق يبقى 29.28 لـ 65.80 جنيه والسعر فوقه برضه."
+  },
+  {
+   "code": "DOMT",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 23.72 فوق النطاق التقريبي (10.19 إلى 13.62) بحوالي 74.2%."
+  },
+  {
+   "code": "DOMT",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "سنة 2025 كلها 161.267 مليون جنيه مجمعة ومدققة من إفصاح البورصة (9 أبريل 2026)، والنصف الأول 2026 145.361 مليون."
+  },
+  {
+   "code": "DOMT",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "على العدد التاني (346.77 مليون سهم) ربح السهم 0.8420 والنطاق يبقى 8.30 إلى 11.10."
+  },
+  {
+   "code": "DOMT",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "مكرر جدول الشركات المقارنة لدومتي عند 23.72 جنيه وعلى ربح السهم الجديد يبقى 23.0 مرة، برضه فوق أعلى مكرر في الجدول (13.18)."
+  },
+  {
+   "code": "DOMT",
+   "field": "lines_ar",
+   "index": 6,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "مكرر جدول الشركات المقارنة لدومتي عند 23.72 جنيه وعلى ربح السهم الجديد 1.0331 يبقى 23.0 مرة، برضه فوق أعلى مكرر في الجدول (13.18)."
+  },
+  {
+   "code": "DOMT",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الطريقة: أدنى ووسط وأعلى مكرر ربحية لجدول الأغذية المستخدم (9.86 / 11.95 / 13.18 مرة، 3 شركات) على ربح سهم آخر 12 شهر 1.0331 جنيه."
+  },
+  {
+   "code": "DTPP",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 53.95 (10 ديسمبر 2026) يعني حوالي 7.4 على الربح المحوّل لسنة، وحوالي 4.0 على القيمة الدفترية 13.48."
+  },
+  {
+   "code": "EALR",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 292.80 (14 ديسمبر 2026) فوق النطاق التقريبي (39.14 إلى 82.07) بحوالي 237.3%."
+  },
+  {
+   "code": "EALR",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق ملكية مساهمي الأم 73.08 مليون جنيه على 5.2 مليون سهم = 14.0538 جنيه للسهم. السعر 292.80 يعني حوالي 20.8 مرة القيمة الدفترية، فمفيش مكرر ربحية نبنيه عليه."
+  },
+  {
+   "code": "EALR",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات اللي قارنّا بيها (القيمة الدفترية، 14 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.647، القاهرة للزيوت والصابون (COSG) 1.808، الدلتا للسكر (SUGR) 2.785، التعمير والاستشارات الهندسية (DAPH) 3.247، الفنار للمقاولات العمومية والإنشاءات (FNAR) 3.129، ركاز القابضة المالية (RKAZ) 3.661، العربية للاستثمارات القابضة (AIH) 5.840، المنصورة للدواجن (MPCO) 9.965، سبأ الدولية للأدوية والصناعات الكيماوية (SIPC) 9.559."
+  },
+  {
+   "code": "EALR",
+   "field": "lines_ar",
+   "index": 6,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "عرض النطاق 109.7% من أوله لآخره. الالتزامات المتداولة 181.36 مليون (منها موردين ومقاولين 56.70 مليون)، والنقدية والودائع 11.56 مليون منها 10.20 مليون ودائع مجمدة، والمراجع برأي متحفظ."
+  },
+  {
+   "code": "EASB",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 5.55 (14 ديسمبر 2026) جوه النطاق التقريبي (1.72 إلى 6.87)، والوسط 4.45."
+  },
+  {
+   "code": "EASB",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "على 100.0 مليون سهم القيمة الدفترية 1.8523 جنيه، والسعر 5.55 بيساوي 3.00 مرة الدفاتر (اللي في البيانات 3.51 على حقوق أقدم)، والشركات المقارنة من 0.93 لـ3.71 مرة."
+  },
+  {
+   "code": "EBSC",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 1.74 (14 ديسمبر 2026) فوق النطاق التقريبي (0.374 إلى 1.406) بحوالي 23.7%."
+  },
+  {
+   "code": "EBSC",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية 0.4018 جنيه للسهم، والسعر 1.74 بيساوي 4.33 مرة الدفاتر، والشركات المقارنة من 0.93 لـ3.50 مرة."
+  },
+  {
+   "code": "EBSC",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الطريقة: القيمة الدفترية 0.4018 جنيه في مكرر قيمة دفترية من 0.93 لـ3.50 مرة، من 9 شركات وساطة وخدمات مالية. شركة وساطة، فالمقياس هو القيمة الدفترية. الربح 9 شهور في 4 على 3 حساب مش توقع، لأن قوائم 2025 الكاملة مش معانا."
+  },
+  {
+   "code": "EDFM",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 348.00 (14 ديسمبر 2026) تحت النطاق التقريبي (432.47 إلى 599.90) بحوالي 19.5%."
+  },
+  {
+   "code": "EDFM",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حساسية: على مجموعة التغطية 8.9 لـ 20.0 النطاق يبقى 325.36 لـ 731.14 جنيه."
+  },
+  {
+   "code": "EDFM",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حساسية تانية: لو شيلنا MILS من المقارنة (عدد أسهمها ومراجعتها فيها ملاحظات) النطاق يبقى 356.1 لـ 529.7 جنيه."
+  },
+  {
+   "code": "EDFM",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السنة المالية المنتهية 30 يونيو 2026: ربح 205.236 مليون جنيه مقابل 183.372 مليون."
+  },
+  {
+   "code": "EDFM",
+   "field": "lines_ar",
+   "index": 5,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الربع الأول 2026/2027: ربح 60.162 مليون مقابل 46.055 مليون، فآخر 12 شهر يبقى 219.3 مليون."
+  },
+  {
+   "code": "EDFM",
+   "field": "lines_ar",
+   "index": 6,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "عدد الأسهم 6 ملايين (رأس مال 60 مليون بقيمة اسمية 10 جنيه)، وتقرير الربع مكتوب في عنوانه إنه مجمع لكن أرقامه زي المستقلة، ومفيش حقوق أقلية."
+  },
+  {
+   "code": "EEII",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 2.05 (14 ديسمبر 2026) أقل من النطاق التقريبي (2.61 إلى 6.30) بحوالي 21.5%."
+  },
+  {
+   "code": "EEII",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "لو اتحسب الربح كله زي ما هو مطبوع (ربح سهم سنوي 0.281) على مجموعة التغطية بتاعتنا النطاق يبقى 2.50 إلى 5.63، بس ده بيع مرة واحدة مش شغل الشركة المتكرر."
+  },
+  {
+   "code": "EFIC",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق الملكية 2,398.7 مليون جنيه (رأس مال 1,000.0 مليون، احتياطيات 418.8 مليون، أرباح مرحلة 557.5 مليون، ربح الفترة 422.4 مليون) على 100,000,000 سهم = 23.987 جنيه للسهم، والسعر 152.10 عليها حوالي 6.39 مرة."
+  },
+  {
+   "code": "EFIC",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق = 2.233 لـ 3.460 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي) على 23.987 جنيه."
+  },
+  {
+   "code": "EFID",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 21.30 (10 ديسمبر 2026) جوه النطاق التقريبي (14.76 إلى 33.16)."
+  },
+  {
+   "code": "EGBE",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 0.494 (26 نوفمبر 2026) دولار أقل من النطاق التقريبي (0.51 إلى 0.85) بحوالي 3.1%."
+  },
+  {
+   "code": "EGCH",
+   "field": "confidence_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ثقة صفر: مفيش نطاق."
+  },
+  {
+   "code": "EGCH",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "kept",
+   "reasons": [
+    "empty_render",
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق المحسوب مش معروض: الحد الأدنى بتاعه كان حوالي 4.23 مرة سعر السوق (41.51 جنيه مقابل 9.81)، ومقارنة بعيدة كده مش بتوصف السهم."
+  },
+  {
+   "code": "EGCH",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر يساوي 0.53 مرة الدفترية الكاملة، والشركات التلاتة المقارنة بين 2.22 و 2.66 مرة."
+  },
+  {
+   "code": "EGSA",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر بيساوي حوالي 0.52 مرة القيمة الدفترية، والشركة بتوزع أرباح نقدية."
+  },
+  {
+   "code": "EHDR",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية 1.0406 جنيه للسهم، والسعر 2.05 بيساوي 1.97 مرة الدفاتر، والشركات المقارنة من 1.74 لـ2.41 مرة."
+  },
+  {
+   "code": "EHDR",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ربح السنة المحسوب 0.0945 جنيه بعد شيل المكسبين (ربح 9 شهور في 4 على 3، حساب مش توقع)، والسعر بيساوي 21.8 مرة الربح ده."
+  },
+  {
+   "code": "ELEC",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر يساوي 1.43 مرة القيمة الدفترية 1.08 جنيه، والسويدي إليكتريك 3.53 مرة."
+  },
+  {
+   "code": "ELSH",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية 6.2272 جنيه للسهم، والسعر 10.54 بيساوي 1.69 مرة الدفاتر، والشركات المقارنة من 1.74 لـ2.41 مرة."
+  },
+  {
+   "code": "ELSH",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ربح السنة المحسوب 1.00 جنيه (ربح 9 شهور في 4 على 3، حساب مش توقع)، والسعر بيساوي 10.7 مرة الربح ده."
+  },
+  {
+   "code": "ELWA",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 1.02 (10 ديسمبر 2026) تحت الحد الأدنى للنطاق التقريبي (2.87 إلى 3.19) بحوالي 64.5%."
+  },
+  {
+   "code": "ELWA",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "المقارنة بـ 4 شركات تطوير عقاري كبرى (جدول الشركات المقارنة: حقوق ملكية المساهمين وأسهم بعد استبعاد أسهم الخزينة، 26 نوفمبر 2026): بالم هيلز 1.60 مرة، طلعت مصطفى 1.63، سوديك 1.78، أوراسكوم للتنمية 1.87."
+  },
+  {
+   "code": "ENGC",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 36.93 (10 ديسمبر 2026) جوه النطاق التقريبي (19.199 لـ 126.732)."
+  },
+  {
+   "code": "EOSB",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 1.67 (14 ديسمبر 2026) فوق النطاق التقريبي (0.382 إلى 1.439) بحوالي 16.1%."
+  },
+  {
+   "code": "EOSB",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 1.67 بيساوي 4.06 مرة الدفاتر، والشركات المقارنة من 0.93 لـ3.50 مرة؛ مكرر البيانات 4.77 محسوب على حقوق ملكية أقدم."
+  },
+  {
+   "code": "EOSB",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الطريقة: القيمة الدفترية 0.4110 جنيه في مكرر قيمة دفترية من 0.93 لـ3.50 مرة، من 9 شركات وساطة وخدمات مالية. شركة سمسرة، فالمقياس هو القيمة الدفترية، والربح 9 شهور في 4 على 3 حساب مش توقع."
+  },
+  {
+   "code": "ETEL",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 135.02 (10 ديسمبر 2026) تحت النطاق (156.22 لـ 351.06) بحوالي 13.6%."
+  },
+  {
+   "code": "ETEL",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ربح آخر 12 شهر 29.96 مليار جنيه، والسعر بيساوي حوالي 7.86 مرة الأرباح، وده أقل من أقل حد في المجموعة."
+  },
+  {
+   "code": "ETRS",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 11.61 (10 ديسمبر 2026) تحت النطاق التقريبي (12.62 إلى 13.86) بحوالي 8.0%."
+  },
+  {
+   "code": "FAIT",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 48.20 (10 ديسمبر 2026) فوق نطاق القيمة (27.6 إلى 42.1) بحوالي 15%، والسبب إن النطاق مبني على عائد 19.4% من غير ربح فرق العملة (899 مليون بعد الضريبة) ورد المخصصات (348 مليون بعد الضريبة). لو الاتنين اتكرروا القيمة 63.7 على أعلى حالة، فالنتيجة بتتوقف على تكرارهم."
+  },
+  {
+   "code": "FAIT",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية للسهم 80.25 قبل خصم حصة العاملين والمجلس المقدّرة (300 مليون، ملاحظة 14) و79.78 بعده. عدد الأسهم 637.845 مليون. السعر حوالي 60% من القيمة الدفترية بعد الخصم."
+  },
+  {
+   "code": "FAIT",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "المقارنة بجدول البنوك الموحد (6 بنوك من غير فيصل): من 0.91 لـ 1.66 من القيمة الدفترية، والوسيط 1.29، والسعر حوالي 60% من القيمة الدفترية. مرجعية بس ومش داخلة في النطاق."
+  },
+  {
+   "code": "FAITA",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر أقل من القيمة الدفترية للسهم بالدولار (حوالي 1.38) بحوالي 28%."
+  },
+  {
+   "code": "FIRE",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "مفيش أساس لبناء نطاق: الشركة بتعيد فحص حساباتها منذ التأسيس ومتأخرة عن 4 فترات مالية (سنة 2025 و3 فترات من 2026). السعر المسجل 4.1 في 10 ديسمبر 2026."
+  },
+  {
+   "code": "FIRE",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 4.1 (10 ديسمبر 2026) على قيمة سوقية حوالي 59.5 مليون جنيه (حوالي 13.75 مليون سهم)، من غير أي أساس من القوائم."
+  },
+  {
+   "code": "FNAR",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق الملكية 44.07 مليون جنيه على 16,000,000 سهم = 2.7545 جنيه للسهم. السعر 9.26 يعني حوالي 3.4 مرة القيمة الدفترية، ومكرر الربحية على الربح المحوّل لسنة (0.0567 جنيه) حوالي 169 مرة، فمفيش مكرر ربحية نبنيه عليه."
+  },
+  {
+   "code": "FTNS",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 0.87 (10 ديسمبر 2026) جوه النطاق (0.4538 لـ 1.0275)."
+  },
+  {
+   "code": "FTNS",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "عدد الأسهم مشتق من رأس المال 82.1 مليون جنيه على قيمة اسمية 0.5 = حوالي 164.2 مليون سهم، والقيمة الدفترية 0.3425 جنيه للسهم، والسعر بيساوي حوالي 2.55 مرة القيمة الدفترية."
+  },
+  {
+   "code": "FWRY",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات المقارنة (باج سيجورو 5.5 وستون كو 3.3 وأديين 22.5) واسعة جدا فمبتحددش النطاق."
+  },
+  {
+   "code": "GDWA",
+   "field": "confidence_ar",
+   "index": null,
+   "outcome": "kept",
+   "reasons": [
+    "empty_render",
+    "roundtrip_mismatch"
+   ],
+   "text": "ثقة صفر: مفيش نطاق."
+  },
+  {
+   "code": "GDWA",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "kept",
+   "reasons": [
+    "empty_render",
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق المحسوب مش معروض: الحد الأدنى بتاعه كان حوالي 4.78 مرة سعر السوق (2.46 جنيه مقابل 0.515)، ومقارنة بعيدة كده مش بتوصف السهم."
+  },
+  {
+   "code": "GDWA",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات اللي قارنّا بيها (القيمة الدفترية، 10 ديسمبر 2026): القاهرة للزيوت والصابون (COSG) 1.865، الدلتا للسكر (SUGR) 2.890، DAPH 3.517، الفنار للمقاولات العمومية والإنشاءات (FNAR) 3.380، ركاز القابضة المالية (RKAZ) 4.027، العربية للاستثمارات القابضة (AIH) 6.146، المنصورة للدواجن (MPCO) 9.426، سبأ الدولية للأدوية والصناعات الكيماوية (SIPC) 10.517."
+  },
+  {
+   "code": "GGRN",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 0.96 (10 ديسمبر 2026) جوه النطاق التقريبي (0.59 إلى 1.33)، حوالي 5% فوق الوسط 0.91."
+  },
+  {
+   "code": "GIHD",
+   "field": "confidence_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ثقة ضعيفة: الشركة صغيرة جدا وقليلة التداول، والربح قفز 261% في سنة، والضريبة 2% بس من غير توضيح، والشركات المقارنة 6 بس. بيانات الأقران بتاريخ 10/12/2026."
+  },
+  {
+   "code": "GIHD",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 54.45 (14 ديسمبر 2026) فوق النطاق التقريبي (23.10 إلى 29.91) بحوالي 82.0%."
+  },
+  {
+   "code": "GIHD",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "صافي الربح 15.481901 مليون جنيه مقابل 4.290733 مليون في نفس الفترة من 2025 (زيادة 261%)، من قائمة الدخل في قوائم 9 شهور 2026 (صفحة 2 المطبوعة = صفحة 6 من 29). الضريبة المخصومة 0.3 مليون بس على ربح قبل الضريبة 15.8 مليون (حوالي 2%) من غير توضيح في الملاحظات."
+  },
+  {
+   "code": "GIHD",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ربح آخر 12 شهر = 5.549285 (سنة 2025، من القوائم المدققة) زائد 15.481901 (9 شهور 2026) ناقص 4.290733 (9 شهور 2025) = 16.740453 مليون جنيه، على 5,625,000 سهم = 2.9761 جنيه للسهم. حقوق الملكية 63.4 مليون = 11.27 جنيه للسهم."
+  },
+  {
+   "code": "GIHD",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 54.45 يعني حوالي 16.5 مرة الربح."
+  },
+  {
+   "code": "GIHD",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات اللي قارنّا بيها (مكرر الربحية، 14 ديسمبر 2026): مدينة مصر (MASR) 4.193، سوديك (OCDI) 7.436، زهراء المعادي (ZMID) 8.736، بايونيرز بروبرتيز (PRDC) 9.679، العبور للاستثمار العقاري (OBRI) 10.173 (سعر 14 ديسمبر 2026)، يوتوبيا (UTOP) 19.705 (إقفال 9 ديسمبر 76.0 على ربح السهم 3.8574 محوّل لسنة)."
+  },
+  {
+   "code": "GIHD",
+   "field": "lines_ar",
+   "index": 5,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق 23.10 لـ 29.91، والسعر 54.45 فوق الطرف الأعلى بحوالي 82.0%."
+  },
+  {
+   "code": "GIHD",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الطريقة: مكرر الربحية من 7.761 لـ 10.05 مرة (الربع الأول 7.76 والوسيط 9.21 والربع الأعلى 10.05 من 6 شركات تطوير عقاري) على ربح السهم 2.9761 جنيه لآخر 12 شهر، وده حساب مش توقع."
+  },
+  {
+   "code": "GMCI",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 1.50 (14 ديسمبر 2026) فوق النطاق (0.4706 لـ 0.9160) بحوالي 63.8%."
+  },
+  {
+   "code": "GMCI",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق المساهمين 14.95 مليون جنيه في نهاية 2024 على 41,616,300 سهم = 0.3592 جنيه للسهم، والسعر بيساوي حوالي 4.4 مرة القيمة الدفترية."
+  },
+  {
+   "code": "GOUR",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 13.96 (10 ديسمبر 2026) فوق النطاق التقريبي (8.66 إلى 9.46) بحوالي 47.6%."
+  },
+  {
+   "code": "GOUR",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الأرباح زادت 56.9% في 9 شهور والمبيعات 25.2%، والسعر بيساوي حوالي 19.9 مرة أرباح آخر 12 شهر."
+  },
+  {
+   "code": "GPIM",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 1.63 (10 ديسمبر 2026) أعلى من النطاق التقريبي (0.186 إلى 0.22) بحوالي 640.9%."
+  },
+  {
+   "code": "GPIM",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 1.63 يساوي حوالي 14.3 مرة القيمة الدفترية."
+  },
+  {
+   "code": "GRCA",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 31.22 (14 ديسمبر 2026) فوق النطاق التقريبي (7.35 لـ 27.33) بحوالي 12%."
+  },
+  {
+   "code": "GRCA",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 31.22 بيساوي حوالي 4.04 مرة قيمته الدفترية."
+  },
+  {
+   "code": "HBCO",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 9.26 يعني حوالي 10.9 مرة الربح، وحوالي 4.06 مرة القيمة الدفترية 2.28 جنيه."
+  },
+  {
+   "code": "HELI",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 6.40 (14 ديسمبر 2026) جوه النطاق التقريبي (4.54 إلى 14.59)."
+  },
+  {
+   "code": "HELI",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 6.40 يعني حوالي 2.48 مرة الدفترية، والمقارنة بـ 4 شركات وسيطها 3.08 مرة (من 1.74 لـ 5.59)."
+  },
+  {
+   "code": "HRHO",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 26.40 (14 ديسمبر 2026) أقل من الطرف الأدنى (33.48) بحوالي 21.1%، والفرق أصغر من عرض النطاق 189.9% فمش اتجاه."
+  },
+  {
+   "code": "HRHO",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 26.40 يعني 1.01 مرة الدفترية، من الطرف الأقل في المجموعة (ASPI 0.81 وBTFH 0.93 أقل منه)."
+  },
+  {
+   "code": "IBCT",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ربح 6 شهور بعد حصة العاملين والمجلس 7.30 مليون، محوّل لسنة 14.6 مليون (في 2) على 24.34 مليون سهم = 0.5998 جنيه للسهم، وده حساب مش توقع. السعر 10.20 يعني حوالي 16.8 مرة الربح المحوّل لسنة، وحوالي 3.54 مرة القيمة الدفترية 2.88."
+  },
+  {
+   "code": "ICFC",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 29.31 (10 ديسمبر 2026) جوه النطاق التقريبي (17.30 إلى 38.00)."
+  },
+  {
+   "code": "ICFC",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات المقارنة (أسعار 26 نوفمبر): موبكو 6.7، أبو قير 9.9 (على آخر سنة مالية ليها - سنتها بتنتهي في يونيو)، سيدبك 14.8. كيما خسرانة فمش داخلة الحساب."
+  },
+  {
+   "code": "ICID",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 17.70 (14 ديسمبر 2026) فوق النطاق التقريبي (3.42 إلى 7.17) بحوالي 133.5%."
+  },
+  {
+   "code": "ICID",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق المساهمين 122.8 مليون جنيه على 100 مليون سهم = 1.2280 جنيه للسهم. السعر 17.70 يعني حوالي 14.4 مرة القيمة الدفترية، ومكرر الربحية على الربح المحوّل لسنة (0.046 جنيه) حوالي 383 مرة، فمفيش مكرر ربحية نبنيه عليه."
+  },
+  {
+   "code": "ICID",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات اللي قارنّا بيها (القيمة الدفترية، 14 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.647، القاهرة للزيوت والصابون (COSG) 1.808، الدلتا للسكر (SUGR) 2.785، التعمير والاستشارات الهندسية (DAPH) 3.247، الفنار للمقاولات العمومية والإنشاءات (FNAR) 3.129، ركاز القابضة المالية (RKAZ) 3.661، العربية للاستثمارات القابضة (AIH) 5.840، المنصورة للدواجن (MPCO) 9.965، سبأ الدولية للأدوية والصناعات الكيماوية (SIPC) 9.559."
+  },
+  {
+   "code": "ICID",
+   "field": "lines_ar",
+   "index": 5,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "عرض النطاق 109.6% من أوله لآخره. المراجع (هشام لبيب) خلاصته من غير تحفظ على قوائم 9 شهور."
+  },
+  {
+   "code": "IDRE",
+   "field": "confidence_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ثقة ضعيفة جدا: الشركة خسرانة وإيرادها صغير جدا، والسعر بعيد عن الدفاتر بفرق كبير، وعدد الشركات المقارنة في نفس الحجم صفر. بيانات الأقران بتاريخ 10/12/2026."
+  },
+  {
+   "code": "IDRE",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 40.18 (14 ديسمبر 2026) فوق النطاق التقريبي (6.49 إلى 9.43) بحوالي 288.6%."
+  },
+  {
+   "code": "IDRE",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية 4.1341 جنيه للسهم، والسعر 40.18 بيساوي 9.72 مرة الدفاتر، والشركات المقارنة من 1.57 لـ2.28 مرة."
+  },
+  {
+   "code": "IEEC",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 0.666 (10 ديسمبر 2026) جوه النطاق التقريبي (0.361 لـ 0.905)."
+  },
+  {
+   "code": "IEEC",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 0.666 بيساوي 2.68 مرة قيمته الدفترية 0.25، ووسيط الشركات الأربعة 2.51 مرة، يعني السهم عند الوسيط تقريبا."
+  },
+  {
+   "code": "INEG",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 0.33 (14 ديسمبر 2026) جوه النطاق التقريبي (0.22 إلى 0.47)."
+  },
+  {
+   "code": "INEG",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات اللي قارنّا بيها (القيمة الدفترية، 14 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.647، القاهرة للزيوت والصابون (COSG) 1.808، الدلتا للسكر (SUGR) 2.785، DAPH 3.247، الفنار للمقاولات العمومية والإنشاءات (FNAR) 3.129، ركاز القابضة المالية (RKAZ) 3.661، العربية للاستثمارات القابضة (AIH) 5.840، المنصورة للدواجن (MPCO) 9.965، سبأ الدولية للأدوية والصناعات الكيماوية (SIPC) 9.559."
+  },
+  {
+   "code": "INEG",
+   "field": "lines_ar",
+   "index": 5,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق 0.22 لـ 0.47، والسعر 0.33 جوه النطاق."
+  },
+  {
+   "code": "INEG",
+   "field": "lines_ar",
+   "index": 6,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "زيادة رأس مال تحت التسجيل: جمعية غير عادية 5 أكتوبر 2026 وافقت على زيادة رأس المال من 50 لـ90 مليون جنيه بإصدار 400 مليون سهم جديد بقيمة اسمية 10 قروش (900 مليون سهم بعدها). الإفصاح والقوائم ما بيقولوش سعر الإصدار، و10 قروش هي القيمة الاسمية بس. النطاق الأساسي على 500 مليون سهم قبل الزيادة. ولو الزيادة اتنفذت بسعر 10 قروش للسهم، حقوق الملكية تبقى 79.9 مليون والقيمة الدفترية 0.089 جنيه، والسعر المعدل يبقى 0.248 ((0.366 في 500 + 0.10 في 400) / 900)، والنطاق يبقى 0.22 / 0.33 / 0.55 والسعر جوه النطاق. ولو الإصدار بسعر تاني الأرقام دي تتغير."
+  },
+  {
+   "code": "INEG",
+   "field": "lines_ar",
+   "index": 7,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "عرض النطاق 113.6% من أوله لآخره، والتدفق التشغيلي ناقص 2.3 مليون في 9 شهور."
+  },
+  {
+   "code": "ISMA",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الإقفال 20.19 (10 ديسمبر 2026) جوه النطاق التقريبي (3.91 إلى 20.64) وقريب من سقفه، والفرق عن السقف 4.6%."
+  },
+  {
+   "code": "ISMA",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "عرض النطاق 427.9% من أوله لآخره، وهو عريض لأن مضاعف المنصورة للدواجن 8.39 مقابل 1.59 للقاهرة للدواجن."
+  },
+  {
+   "code": "JUFO",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 21.77 (9 ديسمبر 2026) جوه النطاق التقريبي (13.30 إلى 21.80) وقريب من حده الأعلى."
+  },
+  {
+   "code": "JUFO",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات المقارنة (أسعار 26 نوفمبر): القاهرة للدواجن 6.2 مرة، عبور لاند 8.4، إيسترن كومباني 11.2 (شركة تبغ مش أغذية، دخلت عشان عدد المقارنين يوصل 4)، إيديتا 12.8."
+  },
+  {
+   "code": "KABO",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركة بتكسب 0.352 جنيه للسهم في آخر 12 شهر منتهية 31 مارس 2026، والسعر بيساوي حوالي 20.9 مرة الأرباح."
+  },
+  {
+   "code": "KRDI",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 0.332 (14 ديسمبر 2026) أقل من الطرف الأدنى (0.408) بحوالي 18.7%، والفرق أصغر من عرض النطاق 109.8% فمش اتجاه."
+  },
+  {
+   "code": "KRDI",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات اللي قارنّا بيها (القيمة الدفترية، 14 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.647، القاهرة للزيوت والصابون (COSG) 1.808، الدلتا للسكر (SUGR) 2.785، التعمير والاستشارات الهندسية (DAPH) 3.247، الفنار للمقاولات العمومية والإنشاءات (FNAR) 3.129، ركاز القابضة المالية (RKAZ) 3.661، العربية للاستثمارات القابضة (AIH) 5.840، المنصورة للدواجن (MPCO) 9.965، سبأ الدولية للأدوية والصناعات الكيماوية (SIPC) 9.559."
+  },
+  {
+   "code": "KRDI",
+   "field": "lines_ar",
+   "index": 5,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "عرض النطاق 109.8%."
+  },
+  {
+   "code": "KRDI",
+   "field": "lines_ar",
+   "index": 6,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الرافعة عالية: صافي الدين 227.3 مليون جنيه يعني حوالي 6.8 مرة الربح التشغيلي قبل الإهلاك، والتدفق التشغيلي ناقص 32.5 مليون في 9 شهور، ومستحق لرئيس مجلس الإدارة 105.5 مليون جنيه تمويل. عرض النطاق 109.8% من أوله لآخره."
+  },
+  {
+   "code": "KWIN",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "على 10.5 مليون سهم القيمة الدفترية 18.2857 جنيه، والسعر 66.01 بيساوي 3.61 مرة الدفاتر، والشركات المقارنة من 1.03 لـ3.92 مرة."
+  },
+  {
+   "code": "KZPC",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "كفر الزيات للمبيدات والكيماويات بتصنع مبيدات ومواد كيماوية. حقوق الملكية من القوائم المراجعة 30 سبتمبر 2026 = 2.80 جنيه للسهم، والسعر 10.00 يعني حوالي 3.54 مرة القيمة الدفترية."
+  },
+  {
+   "code": "LCSW",
+   "field": "confidence_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ثقة صفر: مفيش نطاق."
+  },
+  {
+   "code": "LCSW",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "kept",
+   "reasons": [
+    "empty_render",
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق المحسوب مش معروض: الحد الأدنى بتاعه كان حوالي 3.14 مرة سعر السوق (118.12 جنيه مقابل 37.60)، ومقارنة بعيدة كده مش بتوصف السهم."
+  },
+  {
+   "code": "LCSW",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق الملكية المنسوبة لمساهمي الأم 4,144.6 مليون جنيه على 80 مليون سهم = 51.8075 جنيه للسهم (حصة غير المسيطرين 150.3 مليون، وإجمالي حقوق الملكية 4,294.9 مليون)، والسعر 37.60 يعني حوالي 0.74 مرة القيمة الدفترية."
+  },
+  {
+   "code": "LCSW",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات اللي قارنّا بيها (القيمة الدفترية، 10 ديسمبر 2026): العربية للخزف/سيراميكا ريماس (CERA) 2.28، والعربية للصناعات المعدنية (AMII) 6.17. الشركة مستبعدة."
+  },
+  {
+   "code": "LCSW",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "المجموعة شركتين بس (الأقل والوسيط والأعلى)، وفيه تحفظ: AMII شركة صناعات معدنية مش سيراميك، وده أقرب مقارنة مقيدة عندنا. التدفق التشغيلي المجمع ناقص 874.8 مليون في 9 شهور مع زيادة المخزون، والقوائم المجمعة بتعتمد على قوائم غير مراجعة للشركة التابعة في لبنان."
+  },
+  {
+   "code": "MBEG",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 6.25 (10 ديسمبر 2026) فوق الحد الأعلى للنطاق التقريبي (1.90 إلى 4.28) بحوالي 46.0%."
+  },
+  {
+   "code": "MCQE",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 174.10 جوه النطاق التقريبي (149.53 إلى 204.08)."
+  },
+  {
+   "code": "MCRO",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 1.27 فوق النطاق التقريبي (0.946 إلى 0.984) بحوالي 29.6%."
+  },
+  {
+   "code": "MENA",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 6.32 فوق النطاق التقريبي (0.68 إلى 0.80) بحوالي 693.9%."
+  },
+  {
+   "code": "MENA",
+   "field": "lines_ar",
+   "index": 6,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "عرض النطاق 17.6% من أوله لآخره، والعرض الضيق ده لأن مضاعفات الـ6 شركات قريبة من بعضها (1.58 لـ1.85 مرة) مش لأنه تقدير أدق، والفرق الحقيقي هو بين سعر السهم والدفاتر."
+  },
+  {
+   "code": "MENA",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الطريقة: القيمة الدفترية للسهم 0.4303 جنيه مرة مضاعف من 1.58 لـ 1.85. المضاعف من 6 شركات تطوير عقاري مقيدة (جدول الشركات المقارنة، قوائم 30 سبتمبر 2026)، والربع الأول 1.58 والوسيط 1.70 والربع الأعلى 1.85 مرة. مفيش خصم ولا مدى مختار بإيدينا. بيانات الأقران بتاريخ 10/12/2026."
+  },
+  {
+   "code": "MEPA",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 1.28 فوق الطرف الأعلى للنطاق (0.2997 لـ 0.8827) بحوالي 45.0%."
+  },
+  {
+   "code": "MEPA",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 14 ديسمبر 2026 إلا لو متكتب غير كده): DTPP 3.703، MEPA 3.775 والشركة مستبعدة من الحساب، UNIP 1.345، MEGM 0.369 (سعر 26 نوفمبر، والسهم مش بتداول من أبريل 2022). EPPK 0.98 مستبعدة: موقوفة من 10 سبتمبر، آخر تداول 9 سبتمبر."
+  },
+  {
+   "code": "MEPA",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 1.28 (10 ديسمبر 2026) يعني 3.69 على القيمة الدفترية، والسهم ما تداولش تحت 3.46 على القيمة الدفترية الحالية في آخر 250 جلسة (أقل إقفال 1.21)."
+  },
+  {
+   "code": "MFSC",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 33.80 جوه النطاق التقريبي (27.75 إلى 62.36)."
+  },
+  {
+   "code": "MICH",
+   "field": "band_edge_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 44.00 خارج الطرف الأدنى بنسبة 6.3%، والفرق أصغر من عرض النطاق 124.7%، فمتعامل معاه كطرف النطاق مش كاختراق."
+  },
+  {
+   "code": "MICH",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 44.00 يعني حوالي 8.3 مرة الربح، وحوالي 3.59 مرة القيمة الدفترية 12.27. صافي النقدية حوالي 661 مليون (نقدية واستثمارات قصيرة 784.2 مليون مقابل ديون 122.9)."
+  },
+  {
+   "code": "MICH",
+   "field": "lines_ar",
+   "index": 5,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق 46.11 لـ 103.62، والسعر 44.00 عند قاع النطاق: الفرق 3.0% أصغر من عرض النطاق 124.7%، فمش اتجاه."
+  },
+  {
+   "code": "MILS",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 133.77 فوق النطاق التقريبي (54.23 إلى 72.81) بحوالي 83.7%."
+  },
+  {
+   "code": "MILS",
+   "field": "lines_ar",
+   "index": 6,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 133.77 يعني حوالي 22.9 مرة الأرباح، والمقارنة من 9.698 لـ 13.02 مرة."
+  },
+  {
+   "code": "MILS",
+   "field": "lines_ar",
+   "index": 8,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حساسية تانية: على مجموعة التغطية 8.9 لـ 20.0 النطاق يبقى 49.77 لـ 111.84 جنيه والسعر يبقى فوقه."
+  },
+  {
+   "code": "MIPH",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 770.00 فوق النطاق التقريبي (464.94 إلى 547.56) بحوالي 40.6%."
+  },
+  {
+   "code": "MIPH",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 770.00 يعني حوالي 24.9 مرة ربح آخر 12 شهر، والمقارنة من 15.095 لـ 17.778 مرة والوسيط 15.72 مرة، والسعر فوق أعلى النطاق بفرق كبير."
+  },
+  {
+   "code": "MMAT",
+   "field": "confidence_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ثقة ضعيفة جدا: الشركة خسرانة 3.5 مليون في 9 شهور، وحقوق الملكية 24.3 مليون بس مقابل قيمة سوقية حوالي 234 مليون، فالسعر مش مبني على الدفاتر، والمجموعة 4 شركات فنادق، ومضاعفات المقارنة من بيانات السوق. بيانات الأقران بتاريخ 10/12/2026."
+  },
+  {
+   "code": "MMAT",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 4.89 فوق النطاق التقريبي (1.08 إلى 2.33) بحوالي 109.9%."
+  },
+  {
+   "code": "MMAT",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات اللي قارنّا بيها (القيمة الدفترية، 14 ديسمبر 2026): الوادي للاستثمار (ELWA) 0.54، بيراميزا (PHTV) 2.78، مصر للفنادق (MHOT) 3.46، شرم دريمز (SDTI) 8.85 (سعر 14 ديسمبر 2026). الشركة مستبعدة."
+  },
+  {
+   "code": "MMAT",
+   "field": "lines_ar",
+   "index": 5,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة السوقية 50 مليون سهم في 4.89 = حوالي 245 مليون جنيه مقابل حقوق ملكية 24.3 مليون، يعني السوق بيسعّر أرض الشركة ومشروعها مش دفاترها، فالدفاتر مش مقياس كافي هنا."
+  },
+  {
+   "code": "MOED",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 0.495 أعلى من النطاق التقريبي (0.112 إلى 0.163) بحوالي 202.9%."
+  },
+  {
+   "code": "MOIL",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "بالدولار الأمريكي: السعر 0.665 دولار أقل من النطاق التقريبي (1.84 إلى 4.13 دولار) بحوالي 63.9%."
+  },
+  {
+   "code": "MOIL",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الطريقة: مكرر ربحية من مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم آخر 12 شهر، بالدولار."
+  },
+  {
+   "code": "MOIN",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 28.03 جوه النطاق التقريبي (14.60 إلى 32.80)، تحت الحد الأعلى بحوالي 14.5%."
+  },
+  {
+   "code": "MPCO",
+   "field": "confidence_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ثقة ضعيفة: الشركة خسرانة 115.8 مليون في 9 شهور وحقوق الملكية نزلت، والمجموعة 3 شركات بس، ومضاعفات المقارنة من بيانات السوق. بيانات الأقران بتاريخ 10/12/2026."
+  },
+  {
+   "code": "MPCO",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 2.21 أعلى من الطرف الأعلى (1.720) بحوالي 28.5%، والفرق أصغر من عرض النطاق 439.2% فمش اتجاه."
+  },
+  {
+   "code": "MPCO",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات اللي قارنّا بيها (القيمة الدفترية، 14 ديسمبر 2026): القاهرة للدواجن (POUL) 1.43، مصر للدواجن (EPCO) 5.05، الإسماعيلية مصر للدواجن (ISMA) 7.72 (18.67 على 2.4607). الشركة مستبعدة، والمجموعة 3 شركات دواجن بس فبنستخدم الأقل والوسيط والأعلى."
+  },
+  {
+   "code": "MPCO",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "عرض النطاق 439.2% من أوله لآخره."
+  },
+  {
+   "code": "NCCW",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 5.55 فوق النطاق (1.470 لـ 4.071) بحوالي 36.4%."
+  },
+  {
+   "code": "NCCW",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق المساهمين 327.84 مليون جنيه في 30 سبتمبر 2026، والقيمة الدفترية 1.3009 جنيه للسهم، والسعر بيساوي حوالي 4.27 مرة القيمة الدفترية."
+  },
+  {
+   "code": "NCCW",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الطريقة: مضاعف القيمة الدفترية من 1.13 لـ 3.13 مرة (3 شركات مقاولات) على قيمة دفترية 1.3009 جنيه من قوائم 30 سبتمبر 2026."
+  },
+  {
+   "code": "NEDA",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 2.38 جوه النطاق التقريبي (2.05 إلى 3.75)."
+  },
+  {
+   "code": "NEDA",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية للسهم 0.918 جنيه والسعر 2.38 يعني حوالي 2.59 مرة الدفترية."
+  },
+  {
+   "code": "NHPS",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 58.02 فوق النطاق التقريبي (11.97 إلى 15.49) بحوالي 274.6%."
+  },
+  {
+   "code": "NHPS",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ربح 9 شهور 18.5 مليون محوّل لسنة 24.7 مليون (في 4/3) على 16 مليون سهم = 1.5417 جنيه للسهم، وده حساب مش توقع. السعر 58.02 يعني حوالي 37.2 مرة الربح المحوّل لسنة، وحوالي 4.10 مرة القيمة الدفترية 14.15."
+  },
+  {
+   "code": "NHPS",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات اللي قارنّا بيها (مكرر الربحية، 14 ديسمبر 2026): مدينة مصر (MASR) 4.193، السادس من أكتوبر للتنمية/سوديك (OCDI) 7.436، الزهراء المعادي للاستثمار والتعمير (ZMID) 8.736، بايونيرز بروبرتيز للتنمية العمرانية (PRDC) 9.679، العبور للاستثمار العقاري (OBRI) 10.173 (سعر 14 ديسمبر 2026)، يوتوبيا للاستثمار العقاري والسياحي (UTOP) 19.705 (إقفال 9 ديسمبر 76.0 على ربح السهم 3.8574 محوّل لسنة). الشركة مستبعدة من مجموعتها. أرقام بيانات السوق مش مؤكدة بقوائم الشركات."
+  },
+  {
+   "code": "NHPS",
+   "field": "lines_ar",
+   "index": 6,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "على مجموعة التغطية بتاعتنا (8.9 و13.7 و20.0 مرة) النطاق يبقى 13.72 / 21.12 / 30.83 والسعر فوق الطرف الأعلى بحوالي 92.9%. عرض النطاق 29.4% من أوله لآخره. مفيش أي قروض بنكية: أذون خزانة 102.7 مليون وأصول مالية 89.5 مليون ونقدية 1.5 مليون مقابل التزامات 68.3 مليون، والمراجع استنتاجه غير متحفظ."
+  },
+  {
+   "code": "NHPS",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الطريقة: مكرر الربحية من 7.761 لـ 10.05 مرة على ربح السهم 1.5417 جنيه محسوب من 9 شهور 2026 (في 4/3)، وده حساب مش توقع. المضاعف من 6 شركات تطوير عقاري مقيدة (نفس المجموعة اللي على كارت UNIT): الربع الأول 7.76 والوسيط 9.21 والربع الأعلى 10.05 مرة. مبنيناش 12 شهر لأن رقم سنة 2025 على نفس الأساس مش مطبوع في اللي عندنا. مفيش خصم."
+  },
+  {
+   "code": "NINH",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 14.23 تحت النطاق (14.29 لـ 15.90) بحوالي 0.4%."
+  },
+  {
+   "code": "NINH",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق المساهمين 847.6 مليون جنيه في 30 سبتمبر 2026، والقيمة الدفترية 2.8254 جنيه للسهم، والسعر بيساوي حوالي 5.04 مرة القيمة الدفترية."
+  },
+  {
+   "code": "NINH",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "على مكرر الربحية الصورة مختلفة: لو استخدمنا مجموعة التغطية بتاعتنا (8.9 و13.7 و20.0 مرة) على 0.6378 جنيه، النطاق يبقى 5.68 لـ 12.76 جنيه والسعر يبقى فوقه."
+  },
+  {
+   "code": "NIPH",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 242.45 فوق النطاق التقريبي (58.20 إلى 89.50) بحوالي 170.9%."
+  },
+  {
+   "code": "OCDI",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 25.00 جوه النطاق التقريبي (21.52 لـ 26.10)."
+  },
+  {
+   "code": "OCDI",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الطريقة: مضاعف القيمة الدفترية من 1.62 لـ 1.965 مرة (الربع الأول لحد الربع الأعلى لـ لوحة 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم، أسعار 10 ديسمبر 2026، والشركة نفسها خارج حسابها) على قيمة دفترية 13.281 جنيه من قوائم 30 سبتمبر 2026."
+  },
+  {
+   "code": "OFH",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 0.73 تحت النطاق (0.77 لـ 1.94) بحوالي 5.1%."
+  },
+  {
+   "code": "OFH",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية للسهم من القوائم 0.5447 جنيه (حقوق مساهمين 2.52 مليار على 4.63 مليار سهم)، والسعر بيساوي حوالي 1.35 مرة القيمة الدفترية."
+  },
+  {
+   "code": "OLFI",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 19.49 جوه النطاق التقريبي (14.06 إلى 28.96)."
+  },
+  {
+   "code": "OLFI",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 19.49 يعني حوالي 9.2 مرة على أساس الكارت، وحوالي 9.86 مرة على أساس جدول المقارنة. القوائم منفصلة للشركة لوحدها مش مجمعة."
+  },
+  {
+   "code": "OLFI",
+   "field": "lines_ar",
+   "index": 5,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات اللي قارنّا بيها (مكرر الربحية، 14 ديسمبر 2026): القاهرة للدواجن (POUL) 6.54، جهينة (JUFO) 11.58، إيديتا (EFID) 13.47. الشركة مستبعدة، وإسماعيلية مصر للدواجن (ISMA) برة لأن ربحها مش قابل للمقارنة، وDOMT برة لأن قوائمها يونيو 2026. أرقام POUL وEFID غير مؤكدة بقوائم الشركات."
+  },
+  {
+   "code": "OLFI",
+   "field": "lines_ar",
+   "index": 6,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "على أساس جدول المقارنة (ربح السهم 2.06) النطاق يبقى 13.47 / 23.85 / 27.75 والسعر 19.49 برضه جوه النطاق، وفوق الطرف الأدنى بحوالي 38.0%. عرض النطاق 106.0% من أوله لآخره. الديون حوالي 3,159.7 مليون (تسهيلات قصيرة 2,075.8 وقروض مساهمين 550.0 وقروض طويلة 518.6) مقابل نقدية 189.2 مليون."
+  },
+  {
+   "code": "ORAS",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 728.00 أقل من النطاق التقريبي (1136.50 إلى 2554.00) بحوالي 36%."
+  },
+  {
+   "code": "ORWE",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 23.49 تحت النطاق التقريبي (37.38 إلى 84.00) بحوالي 37.2%."
+  },
+  {
+   "code": "PHAR",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 99.20 تحت النطاق التقريبي (146.56 لـ 272.03) بحوالي 32.3%."
+  },
+  {
+   "code": "PHAR",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 99.20 يعني 2.67 مرة الدفترية."
+  },
+  {
+   "code": "PHAR",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الطريقة: مضاعف القيمة الدفترية من 3.945 لـ 7.32 مرة (الربع الأول لحد الربع التالت لـ 10 شركات أدوية من جدول المقارنة) على القيمة الدفترية للسهم 37.15 من غير خصم استثمار الشركة الزميلة، نفس أساس الشركات المقارنة. بيانات الأقران بتاريخ 10/12/2026."
+  },
+  {
+   "code": "PHDC",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 11.19 جوه النطاق التقريبي (8.21 إلى 11.73)."
+  },
+  {
+   "code": "PHDC",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حساسية على بند استهلاك خصم أوراق القبض لوحده: البند 845.0 مليون قبل الضريبة، وبعد ضريبة 22.5% أثره 654.9 مليون (845.0 في 0.775)؛ لو اتشال، ربح الـ12 شهر بينزل من 4,048.7 لـ 3,393.8 مليون وربح السهم من 1.43 لـ 1.20 (3,393.8 على 2,824.5 مليون سهم)، والنطاق هيبقى حوالي 6.9 لـ 9.8 (الوسط 8.4) والسعر 11.19 فوقه. حصة الأقلية مهملة حسب قوائم 9 شهور."
+  },
+  {
+   "code": "PHDC",
+   "field": "lines_ar",
+   "index": 6,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حساب تاني بطريقة العائد على حقوق المساهمين في صفحة السهم بيطلع 9.95 جنيه، قريب من وسط النطاق."
+  },
+  {
+   "code": "PHGC",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 0.081 فوق النطاق (0.0271 لـ 0.0527) بحوالي 53.7%، على حقوق ملكية نهاية 2024."
+  },
+  {
+   "code": "PHGC",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر حوالي 3.91 مرة القيمة الدفترية."
+  },
+  {
+   "code": "PHTV",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ربح 9 شهور لملاك الأم 677.8 مليون محوّل لسنة 903.7 مليون (في 4/3) على 23.7 مليون سهم = 38.1322 جنيه للسهم، وده حساب مش توقع. السعر 343.70 يعني حوالي 8.9 مرة الربح المحوّل لسنة، وحوالي 2.85 مرة القيمة الدفترية 120.40."
+  },
+  {
+   "code": "PHTV",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "مفيش قروض بنكية والنقدية 2,203.5 مليون. الأرباح موسمية: الربع التالت لوحده 343.5 مليون (منها 301.2 لملاك الأم) يعني 44% من ربح 9 شهور مقابل 30% السنة اللي فاتت، وقائمة الدخل اتصححت في 16 نوفمبر بعد خطأ مادي في عمود الربع التالت. الأسهم الحرة 12.2% بس."
+  },
+  {
+   "code": "PHTV",
+   "field": "lines_ar",
+   "index": 5,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "لو شيلنا المخصصات اللي ظهرت في 2026 بس (مخصصات قضايا 30.1 ومخصص التزامات ضريبية 52.0 مليون)، الربح قبل الضريبة يزيد 82.1 مليون وربح السهم المحوّل لسنة يبقى حوالي 42.75، والنطاق 380.48 / 585.69 / 855.02 والسعر 343.70 يبقى تحت الطرف الأدنى بحوالي 10.7%. سيبتهم في الحساب لأنهم مصروف حقيقي اتسجل في الفترة."
+  },
+  {
+   "code": "POUL",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "POUL: النطاق 10.57 إلى 14.14 جنيه على مكررات الأغذية (9.86/11.95/13.18) مضروبة في ربح سهم سنوي محسوب 1.07 (9 شهور في 4 على 3)؛ السعر 6.61 تحت أدنى النطاق بحوالي 38%"
+  },
+  {
+   "code": "PRCL",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 18.38 (10 ديسمبر 2026) على قيمة سوقية حوالي 992.8 مليون جنيه (50.37 مليون سهم بقيمة اسمية 2 جنيه)، مش على أرقام منشورة."
+  },
+  {
+   "code": "PRDC",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 6.43 تحت النطاق التقريبي (11.61 إلى 14.58) بحوالي 44.6%."
+  },
+  {
+   "code": "PRDC",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 6.43 يعني حوالي 0.94 مرة الدفترية (حقيقة، مش تقدير)، والمقارنة بـ 12 شركة تطوير عقاري (نفس مجموعة كروت المطورين): من 1.71 مرة (الربع الأول) لـ 2.15 مرة (الربع الأعلى)، والوسيط 1.94 مرة."
+  },
+  {
+   "code": "QNBE",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 55.60 جوه النطاق (37.6 لـ 63.5)، وبيساوي تقريبا القيمة عند أذون سنة (57.0). نطاق واسع جدا والثقة منخفضة."
+  },
+  {
+   "code": "RACC",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 8.12 تحت النطاق (15.80 لـ 35.51) بحوالي 48.6%."
+  },
+  {
+   "code": "RACC",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية للسهم 7.69 جنيه من قوائم 30 سبتمبر 2026، والسعر بيساوي حوالي 1.06 مرة القيمة الدفترية، وحقوق المساهمين حوالي 1.53 مليار جنيه وربح آخر 12 شهر عليهم عائد حوالي 23%."
+  },
+  {
+   "code": "RAYA",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 6.45 فوق النطاق التقريبي (3.59 إلى 5.45) بحوالي 18.3% على أرباح آخر 12 شهر."
+  },
+  {
+   "code": "RAYA",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر الحالي يفترض إن أمان متقيّمة بحوالي 32 مرة ربحها المقدّر (حوالي 12.2 مليار) عند الوسط، وحوالي 25 مرة عند الأعلى."
+  },
+  {
+   "code": "RAYA",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "لو أمان اتحسبت على مكرر فاليو لوحده (18 لـ 20 مرة) النطاق 4.15 إلى 5.59، والسعر لسه فوقه بحوالي 14%."
+  },
+  {
+   "code": "RKAZ",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 3.84 فوق النطاق التقريبي (1.49 إلى 2.03) بحوالي 89.2%."
+  },
+  {
+   "code": "RKAZ",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية للسهم 0.956 جنيه والسعر 3.84 يعني حوالي 4.02 مرة الدفترية."
+  },
+  {
+   "code": "RUBX",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 12.36 داخل النطاق التقريبي (10.34 إلى 15.78). تحذير: حقوق الملكية زادت 78.7 مليون رغم الخسارة وسببها غير مؤكد، فالقيمة الدفترية للسهم غير مؤكدة (لو استخدمنا قيمة ديسمبر 2025 النطاق 6.97 إلى 10.64)."
+  },
+  {
+   "code": "RUBX",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 10 ديسمبر 2026): UNIP 1.507، MEPA 3.775، DTPP 4.285، RUBX 3.302 والشركة مستبعدة من الحساب. الأهرام للطباعة والتغليف (EPPK) موقوفة من 10 سبتمبر 2026 فمستبعدة."
+  },
+  {
+   "code": "SAUD",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 23.70 فوق أعلى النطاق (16.5) بحوالي 43.6%. نطاق واسع جدا والثقة منخفضة."
+  },
+  {
+   "code": "SAUD",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية للسهم 23.78 جنيه قبل خصم حصة العاملين والمجلس والصندوق المقدّرة (378 مليون، تقدير من ملاحظة 12) و23.26 بعد الخصم. عدد الأسهم 727.14 مليون، قيمة اسمية 7 (ملاحظة 26). السعر حوالي 101.9% من القيمة الدفترية بعد الخصم."
+  },
+  {
+   "code": "SAUD",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "المقارنة بجدول البنوك الموحد (6 بنوك من غير البركة): من 0.65 لـ 1.66 من القيمة الدفترية، والوسيط 1.29، والسعر 23.70 حوالي 99.7% من القيمة الدفترية قبل الخصم. مرجعية بس ومش داخلة في النطاق."
+  },
+  {
+   "code": "SCEM",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 93.00 جوه النطاق التقريبي (36.03 إلى 124.42)."
+  },
+  {
+   "code": "SCEM",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "على كده القيمة الدفترية للسهم 33.8 جنيه، والسعر 93.00 يعني حوالي 2.75 مرة الدفترية."
+  },
+  {
+   "code": "SCFM",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 193.51 تحت النطاق التقريبي (226.25 إلى 312.37) بحوالي 14.5%."
+  },
+  {
+   "code": "SCFM",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حساسية: على مجموعة التغطية 8.9 لـ 20.0 النطاق يبقى 162.91 لـ 366.10 جنيه."
+  },
+  {
+   "code": "SCFM",
+   "field": "lines_ar",
+   "index": 5,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "مكرر الربح على ربح سنة 2025 (6.071 مليون، ربح سهم 1.012) يبقى 206.6 مرة، وده مش داخل في المقارنة."
+  },
+  {
+   "code": "SCFM",
+   "field": "lines_ar",
+   "index": 6,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الربع الأول 2026/2027: ربح 29.499 مليون مقابل 9.138 مليون، فآخر 12 شهر يبقى 109.8 مليون."
+  },
+  {
+   "code": "SDTI",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 87.97 فوق النطاق التقريبي (11.53 إلى 25.90) بحوالي 239.7%."
+  },
+  {
+   "code": "SDTI",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النشاط: فنادق واستثمار سياحي في شرم الشيخ. مفيش شركة فنادق مقارنة بمكرر ربح، فالمقارنة بمجموعة التغطية."
+  },
+  {
+   "code": "SDTI",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حساسية: لو رجعنا خسارة فروق العملة 51.2 مليون، ربح النصف الأول يبقى 85.5 مليون وربح السهم 3.227 جنيه، والنطاق 28.72 لـ 64.55 جنيه، والسعر يبقى فوقه بحوالي 36.9%."
+  },
+  {
+   "code": "SEIG",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 217.88 جوه النطاق التقريبي (82.44 إلى 338.91)."
+  },
+  {
+   "code": "SEIG",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق الملكية 600.88 مليون جنيه على 5 ملايين سهم، يعني القيمة الدفترية للسهم 120.18 جنيه، والسعر 217.88 يعني حوالي 1.81 مرة الدفترية."
+  },
+  {
+   "code": "SIPC",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السهم عند 4.47 فوق النطاق المحسوب (1.67 لـ 2.66) بحوالي 68.0%."
+  },
+  {
+   "code": "SIPC",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حقوق الملكية 106.97 مليون جنيه على 250 مليون سهم = 0.4279 جنيه للسهم، والسعر 4.47 عليها حوالي 10.5 مرة."
+  },
+  {
+   "code": "SIPC",
+   "field": "lines_ar",
+   "index": 5,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق = 3.90 لـ 6.22 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي) على 0.4279 جنيه."
+  },
+  {
+   "code": "SIPC",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الطريقة: مكرر القيمة الدفترية لـ 9 شركات أدوية من جدول بود4 من غير السهم (مكرر السهم نفسه 11.01 مستبعد)، من 3.90 لـ 6.22 مرة والوسيط 4.69، على القيمة الدفترية للسهم 0.4279 جنيه (قوائم 30 سبتمبر 2026). النطاق بالجنيه من 1.67 لـ 2.66 والوسيط 2.01."
+  },
+  {
+   "code": "SMFR",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 222.06 تحت النطاق التقريبي (498.12 إلى 773.59) بحوالي 55.4%."
+  },
+  {
+   "code": "SMFR",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "القيمة الدفترية للسهم 218.14 جنيه بتاريخ 30 سبتمبر 2026، والسعر 222.06 يعني حوالي 1.02 مرة الدفترية."
+  },
+  {
+   "code": "SNFC",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 12.06 فوق النطاق التقريبي (1.07 إلى 1.32) بحوالي 813.6%."
+  },
+  {
+   "code": "SNFC",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 12.06 يعني حوالي 41.1 مرة القيمة الدفترية، فمفيش مكرر ربحية نبنيه عليه."
+  },
+  {
+   "code": "SNFC",
+   "field": "method_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الطريقة: القيمة الدفترية للسهم 0.2885 جنيه مرة مضاعف من 3.71 لـ 4.58. المضاعف من 4 شركات مطاحن مقيدة (جدول الشركات المقارنة، أرقام من stockanalysis مش مؤكدة بقوائم الشركة)، والربع الأول 3.71 والوسيط 4.15 والربع الأعلى 4.58 مرة. استبعدنا SCFM (21.57 مرة) لأنها بتحط السقف لوحدها. مفيش خصم. بيانات الأقران بتاريخ 10/12/2026."
+  },
+  {
+   "code": "SPMD",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 0.326 جوه النطاق التقريبي (0.33 إلى 0.50)، لكن النطاق مبني على دفاتر مارس 2026 قبل خسائر لاحقة."
+  },
+  {
+   "code": "SPMD",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "المرجع الدفتري من قوائم 31 مارس 2026 (حقوق ملكية حوالي 94 مليون حسب بيان الرقابة المالية). لو اتخصمت خسارة الربع الثاني (36.2 مليون) النطاق ينزل حوالي 38% لـ 0.19 إلى 0.33، والسعر يبقى فوقه."
+  },
+  {
+   "code": "SUGR",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "SUGR: النطاق 2.24 إلى 2.99 جنيه على مكررات الأغذية (9.86/11.95/13.18) مضروبة في ربح سهم سنوي محسوب بدون فروق العملة (0.227)؛ السعر 55.33 فوق أعلى النطاق بحوالي 1750.5%"
+  },
+  {
+   "code": "SUGR",
+   "field": "lines_ar",
+   "index": 3,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر يساوي 2.91 مرة القيمة الدفترية 19.00 جنيه."
+  },
+  {
+   "code": "SVCE",
+   "field": "confidence_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ثقة صفر: مفيش نطاق."
+  },
+  {
+   "code": "SVCE",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "kept",
+   "reasons": [
+    "empty_render",
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق المحسوب مش معروض: الحد الأدنى بتاعه كان حوالي 3.16 مرة سعر السوق (27.26 جنيه مقابل 8.63)، ومقارنة بعيدة كده مش بتوصف السهم."
+  },
+  {
+   "code": "SWDY",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 114.00 جوه النطاق التقريبي (101.10 إلى 143.30)."
+  },
+  {
+   "code": "TALM",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 20.01 فوق النطاق التقريبي (6.01 إلى 13.50) بحوالي 48.2%."
+  },
+  {
+   "code": "TALM",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "النشاط: تعليم خاص. مفيش شركة تعليم مقارنة بمكرر ربح، فالمقارنة بمجموعة التغطية."
+  },
+  {
+   "code": "UEFM",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 460.00 جوه النطاق التقريبي (314.24 إلى 484.21)."
+  },
+  {
+   "code": "UEFM",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "المقارنة من 9.698 لـ 14.94 مرة، والسعر 460.00 جوه النطاق."
+  },
+  {
+   "code": "UEFM",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "حساسية: على مجموعة التغطية 8.9 لـ 20.0 النطاق يبقى 288.40 لـ 648.09 جنيه."
+  },
+  {
+   "code": "UNIP",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 0.311 تحت الطرف الأدنى للنطاق (0.4405 لـ 0.833) بحوالي 29.4%."
+  },
+  {
+   "code": "UPMS",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 8.95 أقل من النطاق التقريبي (13.90 إلى 33.49) بحوالي 35.6%."
+  },
+  {
+   "code": "UTOP",
+   "field": "lines_ar",
+   "index": 4,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "الشركات اللي قارنّا بيها (مكرر الربحية، 10 ديسمبر 2026): MASR 4.346، OCDI 8.020، ZMID 9.592، PRDC 10.008، OBRI 10.752 (سعر 10 ديسمبر 2026). الشركة مستبعدة من مجموعتها."
+  },
+  {
+   "code": "UTOP",
+   "field": "lines_ar",
+   "index": 6,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "عرض النطاق 24.8% من أوله لآخره. الشركة من غير قروض بنكية ونقديتها 24.8 مليون، ووزعت 7.33 مليون أرباح في الفترة."
+  },
+  {
+   "code": "VALU",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "kept",
+   "reasons": [
+    "empty_render",
+    "roundtrip_mismatch"
+   ],
+   "text": "النطاق اتشال: ربح سنة 2025 جاي من خبر مش من قوائم، وقوائم 2025 المجمعة مش موجودة."
+  },
+  {
+   "code": "VERT",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 3.06 أعلى من النطاق التقريبي (0.40 إلى 0.56) بحوالي 446.4%."
+  },
+  {
+   "code": "WCDF",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 494.87 تحت النطاق (580.28 لـ 1304.00) بحوالي 14.7%."
+  },
+  {
+   "code": "WKOL",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 165.91 جوه النطاق (92.27 لـ 207.36)."
+  },
+  {
+   "code": "ZEOT",
+   "field": "confidence_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ثقة ضعيفة جدا: الربح قفز من 2.56 مليون لـ 65.06 مليون في سنة واحدة والسعر حوالي 41 مرة ربح آخر 12 شهر."
+  },
+  {
+   "code": "ZEOT",
+   "field": "headline_ar",
+   "index": null,
+   "outcome": "written",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "السعر 13.13 فوق النطاق التقريبي (2.71 إلى 6.09) بحوالي 115.6%."
+  },
+  {
+   "code": "ZEOT",
+   "field": "lines_ar",
+   "index": 0,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "تحفظ المراجع الخارجي على قوائم السنة المالية 2025/2026 (المنتهية 30 يونيو 2026): حوالي 35.7 مليون جنيه تكلفة نقص توريدات اتحملت على الأرباح المحتجزة بدل قائمة الدخل، والضريبة أقل بحوالي 8.63 مليون بسببها، وحوالي 1.37 مليون صيانة اتسجلت مصروف بدل ما ترسمل. يعني ربح 65.06 مليون اللي النطاق محسوب عليه متحفظ عليه."
+  },
+  {
+   "code": "ZEOT",
+   "field": "lines_ar",
+   "index": 1,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ربح الربع الأول 2026/2027 تراجع 28.4% (10.36 مليون)، والشركة عزت ده لارتفاع تكاليف إنتاج الزيت التمويني المتسعر جبريا."
+  },
+  {
+   "code": "ZEOT",
+   "field": "lines_ar",
+   "index": 2,
+   "outcome": "kept",
+   "reasons": [
+    "roundtrip_mismatch"
+   ],
+   "text": "ربح السنة المالية 2025/2026 كان 65.06 مليون بعد 2.56 مليون بس في السنة اللي قبلها، يعني الربح بيتقلب بسرعة."
+  }
+ ]
+}

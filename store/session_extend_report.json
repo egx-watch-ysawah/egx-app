@@ -1,6 +1,6 @@
 {
- "date": "2026-12-10",
- "extended_count": 215,
+ "date": "2026-12-14",
+ "extended_count": 213,
  "extended": {
   "AALR": "TradingView chart fetch",
   "ABUK": "tv_close_hist.json",
@@ -77,7 +77,6 @@
   "EHDR": "tv_close_hist.json",
   "ELEC": "tv_close_hist.json",
   "ELKA": "tv_close_hist.json",
-  "ELNA": "TradingView chart fetch",
   "ELSH": "tv_close_hist.json",
   "ELWA": "TradingView chart fetch",
   "EMFD": "tv_close_hist.json",
@@ -147,7 +146,6 @@
   "MOSC": "TradingView chart fetch",
   "MPCI": "tv_close_hist.json",
   "MPCO": "tv_close_hist.json",
-  "MPRC": "tv_close_hist.json",
   "MTIE": "tv_close_hist.json",
   "NARE": "TradingView chart fetch",
   "NCCW": "tv_close_hist.json",
@@ -218,8 +216,25 @@
   "ZEOT": "tv_close_hist.json",
   "ZMID": "tv_close_hist.json"
  },
- "excluded_count": 1,
+ "created_count": 9,
+ "created": {
+  "AFDI": "200 bars to 2026-12-14",
+  "AJWA": "200 bars to 2026-12-14",
+  "AREH": "200 bars to 2026-12-14",
+  "CFGH": "200 bars to 2026-12-14",
+  "EGBE": "200 bars to 2026-12-14",
+  "EGSA": "200 bars to 2026-12-14",
+  "FAITA": "200 bars to 2026-12-14",
+  "MOIL": "200 bars to 2026-12-14",
+  "NAHO": "200 bars to 2026-12-14"
+ },
+ "excluded_count": 6,
  "excluded": {
-  "ADRI": "fetch disagrees with stored close on 2026-12-06"
+  "ADRI": "fetch disagrees with stored close on 2026-12-06",
+  "BQDC": "source returns 31 bars, under the 60-bar store floor",
+  "ELNA": "no row for 2026-12-14 in the fetch",
+  "HALN": "source returns 40 bars, under the 60-bar store floor",
+  "MLIC": "source returns 8 bars, under the 60-bar store floor",
+  "MPRC": "move -21.3% vs previous close 38.05 (not reconciled)"
  }
 }
