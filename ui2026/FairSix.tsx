@@ -39,7 +39,7 @@ export function FairCard({ code }: { code: string }) {
   if (!FAIR6.includes(code)) return null;
   return <Link to="/fair" className="fs-link"><span><b>تحليل الأسهم دي</b><small>إشارة التجميع ومقارنة بالشركات اللي زيها، للأسهم دي في صفحة واحدة.</small></span><em aria-hidden="true">‹</em></Link>;
 }
-// The fair tab (تجميع ومقارنة) on every stock page: the range line, the flow signal and the peer comparison, each with its own plain unavailable state. Not only for FAIR6 - FAIR6 only decides whether the note under the range is printed - and for the 55 codes outside FAIR6 this is the only fair-value content the tab has (checked on ACGC, 13 Dec 2026).
+// The fair tab (تجميع ومقارنة) on every stock page: the range line, the flow signal and the peer comparison, each with its own plain unavailable state. This has been the tab's only renderer since 28 November (b706d5e9); the guide.tsx chain that also named fairCard, WideFair and the passed-down fairNode sat after this branch and could not run, and was removed on 13 December.
 export function FairInline({ code, now, nowDate }: { code: string; now?: number; nowDate?: string }) {
   if(guarded(code))return <ClosedValuation code={code}/>;
   return <div className="sm fs-in"><RangeLine code={code} now={now} nowDate={nowDate} />{FAIR6.includes(code) ? null : <p className="eg-note">المقارنة هنا بالأرقام اللي عندنا بس: لو مفيش شركات شبهه أو مفيش ربح أو قيمة دفترية منشورة، بنكتب السبب تحتها.</p>}<FlowSignal k={code} /><Peers code={code} /></div>;
