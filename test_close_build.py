@@ -206,6 +206,26 @@ r3 = _pilot_tree(_unc); _pt = [p for p in json.load(open(r3 + '/studies_rest/stu
 def _hi(r):
     j = json.load(open(r + '/fairvalue/ranges.json')); j['rows']['MASR']['price'] = 10.5; json.dump(j, open(r + '/fairvalue/ranges.json', 'w'), separators=(',', ':')); k = json.load(open(r + '/store/index.json')); k['rows']['TMGH']['close'] = 0.01; json.dump(k, open(r + '/store/index.json', 'w'), separators=(',', ':'))
 r4 = _pilot_tree(_hi); _h = _tree_hash(r4); o4 = _pilot(r4); _h2 = _tree_hash(r4); tp('PP9 a card whose marker would change is skipped and its card file is not written', 'skipped' in o4['MASR'] and _h2['studies_rest/studies_rest/pb/MASR.json'] == _h['studies_rest/studies_rest/pb/MASR.json'] and json.load(open(r4 + '/fairvalue/ranges.json'))['rows']['MASR']['mult'] == json.load(open(r1 + '/fairvalue/ranges.json'))['rows']['MASR']['mult'])
+# PP37 mult_dates KeyError regression (14 Dec 2026): the plan record at the end of the pilot's run() read
+# rR['mult_dates'] unconditionally, but the key is written only on the branch that RECOMPUTES the multiples.
+# A row that keeps its stored range - a pe card over a pb ranges row, which is what range_kept_method lists -
+# never gets it, so building the plan raised KeyError: 'mult_dates' and close-build step 5 died three times on
+# 14 December (runs #63, #64 and the 15:00Z cron fire), each time after the gate and the slim check had passed.
+# ADPC is such a row; the fixture drops its mult_dates, which is the state a row reaches the first time it keeps
+# its range. The assertion is that the record is built AND that mult_dates is None, so a row that quietly started
+# recomputing its multiples cannot pass this by accident.
+def _nomd(r):
+    c = json.load(open(r + '/fairvalue/peer_reprice_codes.json')); c['codes'] = ['ADPC']
+    json.dump(c, open(r + '/fairvalue/peer_reprice_codes.json', 'w'), ensure_ascii=False, indent=1)
+    j = json.load(open(r + '/fairvalue/ranges.json')); j['rows']['ADPC'].pop('mult_dates', None)
+    json.dump(j, open(r + '/fairvalue/ranges.json', 'w'), ensure_ascii=False, indent=1)
+r5 = _pilot_tree(_nomd)
+try:
+    o5 = _pilot(r5); _a5 = (o5.get('ADPC') or {}).get('after') or {}
+    t('PP37 the plan record builds for a row that kept its range and never had mult_dates (KeyError regression, 14 Dec)', bool(_a5) and _a5.get('mult_dates') is None and bool(_a5.get('range')), _a5 or o5)
+except Exception as e:
+    t('PP37 the plan record builds for a row that kept its range and never had mult_dates (KeyError regression, 14 Dec)', False, repr(e))
+
 # full step 5 order on the tree: pilot, ranges, pb cards, restore lines
 def _step5(r):
     sc = lambda *a: subprocess.run([sys.executable] + list(a), capture_output=True, text=True, check=True, cwd=r)
