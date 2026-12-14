@@ -786,7 +786,7 @@ def run(root, dry=False, survey=False):
             for p in iR.get('peers') or []:
                 if p.get('code') in byc: p['multiple'] = byc[p['code']][1]; p['date'] = byc[p['code']][2]
             for c, f in Pl['newfac'].items(): bv['rows'].setdefault(code, {})[c] = f
-            out[code] = {'before': before, 'after': {'mult': dict(rR['mult']), 'mult_date': as_of, 'mult_dates': rR['mult_dates'], 'range': dict(pb['range']), 'marker': rR['marker'], 'price': Pl['price'], 'rule': Pl['rule'], 'peers': {x[0]: [x[1], x[2]] for x in newp}, 'text_swaps': len(rep)}, 'swaps': rep}
+            out[code] = {'before': before, 'after': {'mult': dict(rR['mult']), 'mult_date': as_of, 'mult_dates': rR.get('mult_dates'), 'range': dict(pb['range']), 'marker': rR['marker'], 'price': Pl['price'], 'rule': Pl['rule'], 'peers': {x[0]: [x[1], x[2]] for x in newp}, 'text_swaps': len(rep)}, 'swaps': rep}
             if not any(s[1] != s[2] for s in rep) and {'mult': dict((w, pb['multiples'][mk[w]]) for w in ('low', 'base', 'high')), 'range': dict(pb['range']), 'as_of': pb.get('as_of'), 'marker': pb.get('price_marker'), 'peers': {p['code']: [mv(p, Pl['key']), p.get('date')] for p in Pl['app']}} == before:
                 rng['rows'][code] = rR_orig; inp_top['rows'][code] = iR_orig   # card-level row rule: a ranges/inputs row rewrites only when its card actually changed, so gap_pct never refreshes on an unchanged card and never lags a changed one
             if not dry and not survey:
