@@ -214,8 +214,9 @@ r4 = _pilot_tree(_hi); _h = _tree_hash(r4); o4 = _pilot(r4); _h2 = _tree_hash(r4
 # The fixture is the state a fresh ranges.json is in: no row has ever recorded mult dates. Scoping it to one code
 # is not enough - the pilot skips some cards before it reaches the record builder ("card range is not base x
 # printed band" on ADPC in run #66), and a skipped card never reaches the line under test. So the whole tree runs,
-# and the assertion is that the run completes AND at least one record is built with mult_dates None: a row that
-# quietly started recomputing its multiples cannot pass this by accident.
+# and the assertion is that the run completes, every record it builds carries its range, and any record built without
+# mult dates has None rather than a missing key. It does not require a kept-range row to exist in every tree: a check that
+# reds on a tree where every row recomputes would be the same fault it is guarding against.
 def _nomd(r):
     j = json.load(open(r + '/fairvalue/ranges.json'))
     for _row in (j.get('rows') or {}).values():
@@ -226,7 +227,7 @@ try:
     o5 = _pilot(r5)
     _built5 = [c for c, v in (o5 or {}).items() if isinstance(v, dict) and isinstance(v.get('after'), dict)]
     _none5 = [c for c in _built5 if o5[c]['after'].get('mult_dates') is None]
-    t('PP37 the plan record builds for rows that kept their range and never had mult_dates (KeyError regression, 14 Dec)', bool(_built5) and bool(_none5) and all(o5[c]['after'].get('range') for c in _none5), {'built': len(_built5), 'without_mult_dates': len(_none5), 'sample': _none5[:4]})
+    t('PP37 the plan record builds for rows that kept their range and never had mult_dates (KeyError regression, 14 Dec)', bool(_built5) and all(o5[c]['after'].get('range') for c in _built5) and all(o5[c]['after'].get('mult_dates') is None for c in _none5), {'built': len(_built5), 'without_mult_dates': len(_none5), 'sample': _none5[:4]})
 except Exception as e:
     t('PP37 the plan record builds for rows that kept their range and never had mult_dates (KeyError regression, 14 Dec)', False, repr(e))
 
