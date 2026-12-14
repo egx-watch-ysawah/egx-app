@@ -17,11 +17,32 @@ WHAT IT DOES, and only this. For a page whose card carries NO band:
 A page whose card still carries a band is never touched: its price sentence may be worded more recently on the card
 than on the page, and that is drift, not a defect, and it must not stop a build.
 
+ONE EXCEPTION, and it is not about the card: a code in GUARDED_CODES has no valuation at all. The app draws its closed
+card and says so in words, and a page that still prints a band beside that sentence gives the reader a number and a
+denial of the number in the same breath. 14 Dec 2026: AMII, DOMT, VERT, CPME, MMAT and MOED each printed «السعر ... فوق
+النطاق (1.057 لـ3.255) بحوالي 170%» on a page that also said the valuation is not shown. For a guarded code every
+sentence that prints a band's two edges is removed, from dec_ar and from fin_items_ar, and the reason the app already
+prints stands alone. MPCI is the shape that was already right: «النطاق اتشال: ...» names the band without printing its
+edges, so it is kept. The edges are what must not be printed, not the word.
+
 Usage: python3 scripts/page_dec_sync.py <root> [--check]
 """
 import glob, json, os, re, sys
 
 BAND = 'نطاق'
+# The two edges of a band, as the pages print them: «(1.057 لـ3.255)» or «النطاق 1.057 لـ3.255».
+BAND_PAIR = re.compile(r'نطاق[^\d]{0,15}[\d.]+\s*لـ\s*[\d.]+')
+
+
+def guarded_codes(root):
+    """The closed-pilot list, read from the file the app itself reads. A second copy of the list here is how the two
+    drift apart, so there is none."""
+    try:
+        src = open(os.path.join(root, 'valuationGuard.ts'), encoding='utf-8').read()
+    except OSError:
+        return set()
+    m = re.search(r"GUARDED_CODES\s*=\s*new Set\('([^']+)'", src)
+    return set(m.group(1).split()) if m else set()
 PRICE_START = ('السعر', 'السهم عند')
 POS = re.compile(r'(جوه|فوق|تحت|داخل|خارج)\s*النطاق')
 
@@ -39,9 +60,10 @@ def sentences(dec):
 def main():
     root = sys.argv[1]
     check = '--check' in sys.argv
+    GUARDED = guarded_codes(root)
     pages = f'{root}/studies_rest/studies_rest/pages'
     cards = f'{root}/studies_rest/studies_rest/pb'
-    replaced, stale, written, elsewhere = [], [], [], []
+    replaced, stale, written, elsewhere, guarded_dropped = [], [], [], [], []
     for f in sorted(glob.glob(pages + '/*.json')):
         if f.endswith('index.json'):
             continue
@@ -53,6 +75,32 @@ def main():
         if not isinstance(dec, dict) or not os.path.exists(cp):
             continue
         card = json.load(open(cp, encoding='utf-8'))
+        if code in GUARDED:
+            dropped = []
+            for bucket, i, sent in list(sentences(dec)):
+                if 'نطاق' in sent and BAND_PAIR.search(sent):
+                    dropped.append(sent.strip())
+                    if i is None:
+                        dec.pop(bucket, None)
+                    else:
+                        dec[bucket][i] = None
+            for bucket in list(dec):
+                if isinstance(dec[bucket], list):
+                    kept = [x for x in dec[bucket] if x is not None]
+                    if kept:
+                        dec[bucket] = kept
+                    else:
+                        dec.pop(bucket)
+            for item in st.get('fin_items_ar') or []:
+                eff = item.get('effect') if isinstance(item, dict) else None
+                if isinstance(eff, str) and 'نطاق' in eff and BAND_PAIR.search(eff):
+                    item['effect'] = ''
+                    dropped.append(eff.strip())
+            if dropped:
+                guarded_dropped.append((code, dropped))
+                if not check:
+                    open(f, 'w', encoding='utf-8').write(json.dumps(page, ensure_ascii=False, indent=1) + '\n')
+            continue
         band = card.get('range')
         if isinstance(band, dict) and band.get('low') is not None:
             continue
@@ -83,12 +131,16 @@ def main():
     for code, was in replaced:
         print(f'{code}: price sentence replaced with the card headline')
         print(f'   was: {was[:110]}')
+    for code, lines in guarded_dropped:
+        print(f'{code}: a guarded code prints no band; {len(lines)} band sentence(s) removed from its page')
+        for ln in lines[:4]:
+            print(f'   was: {ln[:110]}')
     for code, s in stale:
         print(f'{code}: a no-band card whose page still places the price against a band (reported, not gating) -> {s[:110]}')
     for code, why in elsewhere:
         print(f'{code}: skipped, the card declares its band elsewhere -> {why}')
-    print(f'price sentences replaced: {len(replaced)}; positional band claims reported: {len(stale)}; cards declaring a band elsewhere: {len(elsewhere)}')
-    if check and replaced:
+    print(f'price sentences replaced: {len(replaced)}; positional band claims reported: {len(stale)}; cards declaring a band elsewhere: {len(elsewhere)}; guarded pages with a band removed: {len(guarded_dropped)}')
+    if check and (replaced or guarded_dropped):
         sys.exit(1)
 
 
