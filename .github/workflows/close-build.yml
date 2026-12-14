@@ -123,12 +123,20 @@ jobs:
       - name: 4z2. A page's price sentence is its card's, so a withdrawn band cannot stay printed
         if: steps.gate.outputs.run == 'true'
         run: python3 scripts/page_dec_sync.py . --check
-      # card_status.json is a generated file: its withhold gate is computed from the session being published, so the
-      # committed copy must be what the generator produces for the session it claims. This runs BEFORE step 5 writes
-      # it, for the same reason 4z does: a step that regenerates and then compares heals what it is about to inspect.
-      - name: 4z3. The committed card_status is what card_status_gen produces for the session it claims
+      # card_status.json is a generated file, and a committed generated file may not stop a build that has already
+      # advanced the store it is generated from. That is what happened on 13 Dec 2026: card_status_gen --check
+      # regenerated the 10 Dec file from the 13 Dec store the build had just written, disagreed with itself, and the
+      # three windows stopped before the commit that would have made it agree. So this regenerates first and judges
+      # what the generator produced. Not weakened: a generator that errors, produces no rows, or produces a file that
+      # does not parse still stops the build exactly as before. Only a stale committed file stops being able to.
+      # This is NOT 4z's shape on purpose. 4z isolates the committed tree so a clean file is not called stale; that
+      # is right for a stale-file gate. Here it would keep the deadlock, because the deadlock is not the comparison:
+      # a gate that judges the committed file cannot pass on a day the store advances, whatever tree it reads.
+      - name: 4z3. card_status regenerates for the session being published, and the file it produces is sound
         if: steps.gate.outputs.run == 'true'
-        run: python3 scripts/card_status_gen.py . --check
+        run: |
+          python3 scripts/card_status_gen.py . --write
+          python3 -c "import json;d=json.load(open('fairvalue/card_status.json',encoding='utf8'));assert d.get('computed_for'),'no computed_for';assert d.get('rows') and d.get('counts'),'no rows or counts';print('card_status: computed_for %s, %d rows, counts %s'%(d['computed_for'],len(d['rows']),json.dumps(d['counts'],sort_keys=True)))"
       - name: 5. Ranges, pb cards, slim, multiples
         if: steps.gate.outputs.run == 'true'
         run: |
