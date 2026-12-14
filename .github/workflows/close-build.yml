@@ -265,9 +265,14 @@ jobs:
       - name: 7a2. A missing list cannot state a policy (gating)
         if: steps.gate.outputs.run == 'true'
         run: npx tsx test_missing_policy.mts
-      - name: 7b. Commit and push the card text (only when the card and page checks passed)
+      - name: 7b. Commit and push the card text (whatever the card and page checks decided)
         id: commit_cards
-        if: steps.gate.outputs.run == 'true'
+        # !cancelled(), not success(): the card text is what the build just wrote, and a red text assertion must not
+        # cost the whole card set. On 14 Dec 2026 two assertions (PP21 COSG, PP25 MEPA) failed on a stale price-to-book
+        # multiple inside a sentence, and because this step sat behind them, 221 regenerated cards were never committed
+        # while the data commit had already gone through - the site served 14 December data with 10 December cards.
+        # Same rule as 7c: the record lands, and the run still goes red so the assertion keeps its teeth.
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
           S="${{ steps.gate.outputs.session }}"
           git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
