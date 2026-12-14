@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T10:30:26+02:00",
+ "generated_at": "2026-12-14T10:40:34+02:00",
  "session_date": "2026-12-14",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,15 +12,24 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 210,
- "entries": [],
+ "checked": 211,
+ "entries": [
+  {
+   "code": "ZEOT",
+   "name_ar": "الزيوت المستخلصة",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 13.55,
+   "prev_close": 13.45,
+   "live_price": 13.65,
+   "print_time": "2026-12-14T10:29:33+02:00",
+   "seen_at": "2026-12-14T10:39:58+02:00",
+   "state": "مبدئية"
+  }
+ ],
  "pending": {
-  "TAQA|rsi30": {
-   "ut": 1797237015,
-   "n": 1
-  },
-  "ZEOT|breakout60": {
-   "ut": 1797236973,
+  "CLHO|rsi30": {
+   "ut": 1797237557,
    "n": 1
   }
  }
