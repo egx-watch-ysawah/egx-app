@@ -4,6 +4,28 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-14 — Two frozen card lines that print a price, both low, neither fixed
+
+Found while fixing the UTOP card on 14 December, measured from the renderer's own output, not from a page a reader
+sees: pb_reprice's skipped_roundtrip log on origin/main reports 322 card lines it keeps rather than re-renders, 203 of
+them kept, across 134 cards. 118 of those cards carry a price written into the prose. Checked one by one against each
+card's own price and against the store close, they split: 115 print the card's price and the card is at the close;
+2 print a price that is not the card's own (below); 1 prints the card's price but the card itself is a session behind
+(JUFO, 21.77 on 9 December against a close of 21.98 on 10 December — the next price sync moves both the field and the
+sentence). So the frozen population is a refresh path that has stopped round-tripping, not a hundred and eighteen
+wrong pages, and the number that would actually mislead a reader is one: PHTV, fixed on 14 December by removing a
+band-edge sentence whose condition no longer held at the current price.
+
+The two that are real but left alone, by the parent's decision on 14 December, because neither misleads about the
+session it names:
+
+- FIRE. studies_rest/studies_rest/pb/FIRE.json lines_ar[4] says the price is 4.1 dated 10 December 2026, and the card's
+  price is 4.14 on the same date. One decimal short, same session. It reads as a rounded price, not an old one.
+- JUFO. The card's price is 21.77 on 9 December against a store close of 21.98 on 10 December, so the card and the
+  sentence agree with each other and both are a session behind. That is a price-sync question, not a prose question.
+
+Neither is fixed here. Both leave this file when a build moves them or someone decides the wording.
+
 ## 2026-12-13 — A share count that reproduces from nothing, in three files
 
 AIH's card carries 1,558,168,698 shares in studies_rest/studies_rest/pb/AIH.json (eps.shares, eps.shares_status, the basis prose) and in both fairvalue rows (ranges.json basis, ranges_slim.json basis). Note 17 of the 9M 2026 consolidated statements states 1,558,128,698 three times: capital 296,044,453 at 19 piastres, and the split-off entity's 171,394,157 at 11 piastres. Both capital lines reproduce on 1,558,128,698 and on no other count, so the file is 40,000 shares high.
