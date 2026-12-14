@@ -43,6 +43,7 @@ SUITES = [
     'test_v102_sessionclock',
     'test_v50h_final',
     'test_v74_nostarta2',
+    'test_v74_nostarta',
     'test_decision_cards',
     'test_missing_policy',
     'test_negative_mixeddate',
