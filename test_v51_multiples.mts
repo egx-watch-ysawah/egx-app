@@ -22,8 +22,10 @@ t('P1 the UTOP multiple is the store close over the filing EPS base, and the bas
 t('P2 no inputs row: nothing', M.multipleOf(undefined, sr) === null && M.multipleOf(irow, undefined) === null);
 t('P3 flagged store row: nothing', M.multipleOf(irow, { ...sr, status: 'flagged' }) === null);
 t('P4 base zero or missing: nothing', M.multipleOf({ method: 'pe', eps_base: 0 }, sr) === null && M.multipleOf({ method: 'pb' }, sr) === null);
-const oldPrice = page.market_price.value;
+const multErrs: string[] = []; const origErr = console.error;
+console.error = (...a: any[]) => { multErrs.push(a.map(x => String(x)).join(' ')); };
 const out = await M.applyMultipleFor('UTOP', page); const all = JSON.stringify(out);
+console.error = origErr;
 {
   const pe = all.match(/السعر [^"|]{0,60}?مقابل ربح سنة محسوب (\d+(?:\.\d+)?) \(النسبة (\d+(?:\.\d+)?)\)/g) || [];
   t('P5 every "مقابل ربح سنة محسوب" sentence is at the store close with its date tag and the ratio at that close (' + pe.length + ')', pe.length > 0 && pe.every(s => s.includes('السعر ' + f2(m!.close) + tag) && s.endsWith('(النسبة ' + m!.value.toFixed(1) + ')')), pe.slice(0, 3));
@@ -38,7 +40,8 @@ const out = await M.applyMultipleFor('UTOP', page); const all = JSON.stringify(o
   t('P7 the earnings share of price is recomputed at the store close (' + (100 * m!.base / m!.close).toFixed(1) + '%)', share.length > 0 && share.every(s => s === 'بيمثل حوالي ' + (100 * m!.base / m!.close).toFixed(1) + '% من السعر'), share);
 }
 t('P8 market price and market assumption are the store close, tagged with its date and source', out.market_price.value === m!.close && out.market_price.as_of_ar === 'إقفال ' + dm(m!.closeDate) + ' من ' + m!.src && out.market_assumption.value === m!.close, [out.market_price, out.market_assumption]);
-t('P9 the page\'s own study price is no longer printed as a price (it was ' + oldPrice + ')', !new RegExp('السعر (?<![\\d.])' + String(oldPrice).replace('.', '\\.') + '(?![\\d])').test(all), (all.match(new RegExp('.{25}السعر ' + String(oldPrice).replace('.', '\\.') + '.{15}', 'g')) || []).slice(0, 3));
+{ const cur = out.market_price && out.market_price.value; const printed = [...all.matchAll(/السعر (\d+(?:\.\d+)?)/g)].map(x => +x[1]); t('P9 every price printed in the page text is the current price, the one the rewrite set (' + printed.length + ' printed, current ' + cur + ')', printed.length > 0 && printed.every(v => v === cur) && cur === m!.close, printed); }
+t('P9b the draw-time rewrite did not report a failure (' + multErrs.length + ' console writes)', multErrs.filter(e => e.includes('[multiples]')).length === 0, multErrs.slice(0, 3));
 t('P10 liveMultiple carries the value, the filing base, the dates and the source', out.liveMultiple && out.liveMultiple.value === +m!.value.toFixed(2) && out.liveMultiple.base === irow.eps_base && out.liveMultiple.close_date === sr.date && out.liveMultiple.base_date === irow.base_date && out.liveMultiple.src === 'TradingView', out.liveMultiple);
 const other = await M.applyMultipleFor('ZZZZ', page); t('P11 a code with no row keeps the page unchanged', JSON.stringify(other) === JSON.stringify(page));
 const wrongBase = M.rewriteText('السعر 81.70 مقابل ربح سنة محسوب 5.00 (النسبة 16.3)', m!, null); t('P12 a sentence with a different EPS is not touched', wrongBase === 'السعر 81.70 مقابل ربح سنة محسوب 5.00 (النسبة 16.3)');
