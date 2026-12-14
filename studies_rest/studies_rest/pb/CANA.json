@@ -3,9 +3,9 @@
   "name_ar": "بنك قناة السويس",
   "tier": 3,
   "status": "range",
-  "as_of": "2026-12-09",
-  "price": 32.76,
-  "price_date": "2026-12-09",
+  "as_of": "2026-12-10",
+  "price": 32.72,
+  "price_date": "2026-12-10",
   "basis": "P/B (bank). BVPS 25.30 EGP = equity 25,303.6m EGP (standalone 9M stmt, incl. 5bn retained for the capital increase) / 1,000m shares (paid-up 10bn at par 10, note 31). Peers: canonical QA bank P/B table, 7 banks ex CANA (HDBK/NBKE not in the table), interpolated quartiles.",
   "review_status": "PASS (market reviewer 03:17)",
   "range": {
@@ -19,7 +19,7 @@
   "above_range_flag": false,
   "above_range_pct": null,
   "below_range_pct": null,
-  "headline_ar": "السهم عند 32.76 (9 ديسمبر 2026) جوه النطاق المحسوب (23.28 لـ 39.47).",
+  "headline_ar": "السهم عند 32.72 (10 ديسمبر 2026) جوه النطاق المحسوب (23.28 لـ 39.47).",
   "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.92 لـ 1.56 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي لـ 7 بنوك من جدول المقارنة المستخدم، والأساس هو الوسيط 1.18) على القيمة الدفترية للسهم 25.30 جنيه.",
   "lines_ar": [
     "أرباح 9 شهور 2026: 5,700 مليون جنيه، بنمو 12.9% عن 5,050.6 مليون في نفس الفترة من 2025. الربع التالت لوحده 2,071.1 مليون (قوائم مستقلة مختصرة حتى 30 سبتمبر 2026).",
@@ -50,21 +50,21 @@
       "code": "FAIT",
       "name": "بنك فيصل الإسلامي",
       "pb": 0.67,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical QA bank P/B table v3 (unconfirmed, flagged)"
     },
     {
       "code": "SAUD",
       "name": "البنك السعودي للاستثمار",
       "pb": 0.98,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical QA bank P/B table v3"
     },
     {
       "code": "EXPA",
       "name": "البنك المصري لتنمية الصادرات",
       "pb": 0.85,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical QA bank P/B table v3 (unconfirmed, flagged)"
     },
     {
@@ -78,21 +78,21 @@
       "code": "ADIB",
       "name": "مصرف أبوظبي الإسلامي مصر",
       "pb": 1.46,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical QA bank P/B table v3"
     },
     {
       "code": "COMI",
       "name": "البنك التجاري الدولي",
       "pb": 1.65,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical QA bank P/B table v3"
     },
     {
       "code": "HDBK",
       "name": "بنك التعمير والإسكان",
       "pb": 2.06,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical QA bank P/B table v3 (unconfirmed, flagged)"
     }
   ],
@@ -130,5 +130,5 @@
     "rule": "pre-bonus range kept until exchange confirms effective date, then divide by factor"
   },
   "base_date": "2026-11-26",
-  "mult_date": "2026-12-09"
+  "mult_date": "2026-12-10"
 }
