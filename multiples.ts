@@ -48,7 +48,8 @@ export function applyMultiple(page: any, m: Mult | null): any {
 export const MULT_PILOT = ['UTOP'];
 const piloted = (code: string) => MULT_PILOT.indexOf(code) >= 0 && !(window as any).__egxMultOff;
 export async function applyMultipleFor(code: string, page: any): Promise<any> {
-  try { if (!piloted(code)) return page; const [inp, si] = await Promise.all([loadInputs(), loadStoreIndex()]); const m = multipleOf(inp && inp.rows && inp.rows[code], si && si.rows && si.rows[code]); return applyMultiple(page, m); } catch { return page; }
+  try { if (!piloted(code)) return page; const [inp, si] = await Promise.all([loadInputs(), loadStoreIndex()]); const m = multipleOf(inp && inp.rows && inp.rows[code], si && si.rows && si.rows[code]); return applyMultiple(page, m);
+  } catch (e) { console.error('[multiples] draw-time rewrite failed for ' + code + ' - the page is returned unchanged and its stored price is still printed: ', e); return page; }
 }
 
 // P/B card (studies_rest/pb/<CODE>.json): the card is frozen at its own price. Here its price, its position against the range and the numbers printed next to the price are redone at the store close.
@@ -105,7 +106,8 @@ function repricePb0(d: any, m: Mult | null, bvps: number | null): { card: any; s
 }
 export async function applyMultiplePb(code: string, d: any): Promise<any> {
  if(guarded(code)&&code!=='UTOP')return safeLegacy({...d,code});
-  try { if (!d || typeof d !== 'object' || !piloted(code)) return d; const [inp, si] = await Promise.all([loadInputs(), loadStoreIndex()]); const row = inp && inp.rows && inp.rows[code]; const m = multipleOf(row, si && si.rows && si.rows[code]); if (!m) return d; const bv = row && fin(row.bvps_base) ? row.bvps_base : null; return repricePb(d, m, bv).card; } catch { return d; }
+  try { if (!d || typeof d !== 'object' || !piloted(code)) return d; const [inp, si] = await Promise.all([loadInputs(), loadStoreIndex()]); const row = inp && inp.rows && inp.rows[code]; const m = multipleOf(row, si && si.rows && si.rows[code]); if (!m) return d; const bv = row && fin(row.bvps_base) ? row.bvps_base : null; return repricePb(d, m, bv).card;
+  } catch (e) { console.error('[multiples] pb reprice failed for ' + code + ' - the card is returned unchanged: ', e); return d; }
 }
 
 // Review proposal: a card more than 100% over its high (unrounded close/high) that cannot carry the market-vs-peers headline (n<3, coverage set, hand band, no labels) is never left on the range headline: hold:true and status 'hold_no_headline' keep it off the publish list. 100% or less may keep the range headline.
