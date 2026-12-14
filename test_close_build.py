@@ -353,8 +353,15 @@ if 'CEFM' in _CODES:
     _cf = _pbd('CEFM'); _lo = [p for p in _cf['peers'] if p['code'] != 'MILS']; _lv = sorted(p['value'] for p in _lo); _cb = _cf['eps']['main']
     _cl = [x for x in _cf['lines_ar'] if 'لو شيلنا MILS' in x][0]; _cn = re.findall(r'النطاق يبقى (\d+\.?\d*) لـ (\d+\.?\d*)', _cl)[0]
     t('PP26 CEFM leave-one-out range = EPS x lowest and highest of the other peers (new prices)', abs(_cb * _lv[0] - float(_cn[0])) <= 0.06 and abs(_cb * _lv[-1] - float(_cn[1])) <= 0.06, (_cn, _cb, _lv))
-_ai = _pbd('AIDC'); _am = _ai['multiples']; _al = [x for x in _ai['lines_ar'] if 'قيمة دفترية 2.81' in x][0]; _an = [float(v) for v in re.findall(r'النطاق (\d+\.\d+) / (\d+\.\d+) / (\d+\.\d+)', _al)[0]]
-t('PP27 AIDC alternative-base sentence = 2.81 x the band multiples', all(abs(2.81 * _am[k] - v) <= 0.006 for k, v in zip(('low', 'base', 'high'), _an)), (_an, _am))
+# PP27: the sentence is a fact about the band, so it is checked when the band is printed and its absence is checked when the
+# band is withheld. AIDC's band is withheld by band_guard_below (its low bound sits at 8.2x the market price), and a test that
+# indexes the sentence unconditionally turns that withdrawal into an IndexError instead of an assertion.
+_ai = _pbd('AIDC'); _am = _ai['multiples']; _al = [x for x in _ai['lines_ar'] if 'قيمة دفترية 2.81' in x]
+if _al:
+    _an = [float(v) for v in re.findall(r'النطاق (\d+\.\d+) / (\d+\.\d+) / (\d+\.\d+)', _al[0])[0]]
+    t('PP27 AIDC alternative-base sentence = 2.81 x the band multiples', all(abs(2.81 * _am[k] - v) <= 0.006 for k, v in zip(('low', 'base', 'high'), _an)), (_an, _am))
+else:
+    t('PP27 AIDC prints no alternative-base band sentence, and its card is in the withheld shape', _ai.get('range') is None and _ai.get('status') == 'no_range', (_ai.get('status'), _ai.get('range')))
 # PP34 (the same defect on the threshold path, 10 Dec): a threshold that is an alternative-base edge must be the printed base x the
 # current multiple, the same number as the edge printed beside it - never the printed threshold times the ratio, which carries the
 # printed threshold's rounding into the leg (ADCI printed 169.84 next to its own 169.86 edge, MILS 61.60 next to 61.58).
