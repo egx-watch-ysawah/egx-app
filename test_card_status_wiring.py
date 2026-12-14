@@ -40,19 +40,27 @@ def find_step(prefix):
 
 failures = []
 
-# 1. the check step exists, runs the check, and sits before step 5
+# 1. the card_status step exists, regenerates the file for the session being published, judges what it produced, and
+# sits before step 5. It is a generator-health gate, not a stale-file gate: a committed file from a previous session
+# may not stop a build that has already advanced the store. On 13 Dec 2026 three windows stopped at the old --check
+# form and the store stayed at 10/12, so what this asserts is that the step regenerates and validates, and that it
+# does not go back to judging the committed file.
 name, a, b = find_step('4z3.')
 if a is None:
-    failures.append('no step named "4z3.": the card_status --check gate is not in the build')
+    failures.append('no step named "4z3.": the card_status generator-health gate is not in the build')
 else:
     body = '\n'.join(lines[a:b])
-    if 'card_status_gen.py . --check' not in body:
-        failures.append('4z3. does not run "card_status_gen.py . --check"')
+    if 'card_status_gen.py' not in body or '--write' not in body:
+        failures.append('4z3. does not regenerate card_status for the session being published')
+    if 'card_status.json' not in body or 'json.load' not in body:
+        failures.append('4z3. does not parse the file it produced: a malformed card_status would pass the build')
+    if '--check' in body:
+        failures.append('4z3. judges the committed file again: a stale committed card_status can stop a build that has already advanced the store')
     name5, a5, _ = find_step('5.')
     if a5 is None:
         failures.append('no step named "5." to order against')
     elif a > a5:
-        failures.append('the --check gate (4z3.) runs AFTER step 5, which regenerates the file it inspects: it can only ever heal')
+        failures.append('4z3. runs AFTER step 5, which writes the same file: the gate would inspect step 5 output, not its own')
 
 # 2. inside step 5, the write comes after slim_regen.py
 name5, a5, b5 = find_step('5.')
