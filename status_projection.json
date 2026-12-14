@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-01",
- "contract": "narrow implementation mapping for the UI: names for 7 codes and one sourced status with no DTO row; read-only, deterministic, no values",
+ "contract": "narrow implementation mapping for the UI: names for 7 codes (name_map), 34 codes whose status the DTO owns (dto_codes), and 21 sourced status projections of which 14 have no DTO row; read-only, deterministic, no values. as_of is the newest date the projected rows carry, not the date the file was written.",
  "dto_codes": [
   "AALR",
   "ACAMD",
