@@ -80,8 +80,20 @@ t('the row keeps the arithmetic as the record', row.get('base') == 4.0 and isins
 rc, out = run(R, 'scripts/range_withdraw.py', R)
 c = card(R)
 t('the card loses its band', c.get('range') is None and c.get('status') == 'no_range', c.get('status'))
-t('the card headline stops claiming a band', 'مفيش نطاق' in (c.get('headline_ar') or ''), c.get('headline_ar'))
-t('the card reason names the three-times rule', '3 مرات' in (c.get('no_range_reason_ar') or ''), c.get('no_range_reason_ar'))
+# "stops claiming a band" is a fact about the card, not about a sentence. A band is a pair of edges, so no field may
+# hold both of them, and the row's high edge may appear nowhere at all: a high bound on the page is the band, whatever
+# the headline above it says. Written this way the assertion survives any rewording of the sentence.
+band_fields = [k for k, v in c.items() if isinstance(v, dict) and v.get('low') is not None and v.get('high') is not None]
+text = ' '.join(str(v) for v in c.values() if isinstance(v, str))
+t('the card headline stops claiming a band',
+  not band_fields and '155.80' not in text and '155.8' not in text, (band_fields, text[:200]))
+# The ratio is a fact the row owns: it is the low the guard withheld over the price the guard judged, not a number
+# recomputed from the card's rounded low. This is the assertion that catches a sentence dividing by the wrong price.
+sr = row.get('stored_range') or {}
+want = '%.2f' % (sr.get('low', 0) / row.get('guard_price', 1))
+t('the card reason states the ratio the row judged the price at',
+  want in (c.get('no_range_reason_ar') or '') and want in (c.get('headline_ar') or ''),
+  (want, c.get('no_range_reason_ar')))
 rc, out = run(R, 'scripts/slim_regen.py', R)
 s = json.load(open(os.path.join(R, 'fairvalue/ranges_slim.json')))['rows']['TEST']
 t('the slim loses its band too, so the header and list cannot draw it', s.get('range') is None and s.get('status') == 'no_range', s.get('range'))
@@ -118,6 +130,26 @@ t('and the date that price carries', row.get('guard_price_date') == '2026-12-10'
 os.remove(os.path.join(R, 'studies_rest/studies_rest/pb/TEST.json'))
 rc, out = run(R, 'scripts/band_guard_below.py', R, '--write')
 t('a row with no price anywhere is left alone, not crashed on', rc == 0 and 'WOULD WITHHOLD' not in out and 'WITHHELD' not in out, out)
+shutil.rmtree(R, ignore_errors=True)
+
+# --- the ratio divides by the price the guard judged, not by a price that moved after it --------------------------
+R = tree(8.2)
+run(R, 'scripts/band_guard_below.py', R, '--write')
+p = os.path.join(R, 'fairvalue/ranges.json')
+rows = json.load(open(p))
+rows['rows']['TEST']['price'] = 12.0
+json.dump(rows, open(p, 'w'), ensure_ascii=False)
+cp = os.path.join(R, 'studies_rest/studies_rest/pb/TEST.json')
+d = json.load(open(cp))
+d['price'] = 12.0
+json.dump(d, open(cp, 'w'), ensure_ascii=False)
+run(R, 'scripts/range_withdraw.py', R)
+c = card(R)
+why = c.get('no_range_reason_ar') or ''
+t('the sentence divides by the price the guard judged, not the price that moved after it',
+  '8.20' in why and '6.83' not in why, why)
+t('and the card still shows no band after the price moved',
+  c.get('range') is None and c.get('status') == 'no_range', c.get('status'))
 shutil.rmtree(R, ignore_errors=True)
 
 print('FAILED %d' % bad if bad else 'ALL PASS')
