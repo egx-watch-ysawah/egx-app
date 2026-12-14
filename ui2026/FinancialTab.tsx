@@ -9,14 +9,17 @@ const BAL = ['equity', 'equity_parent', 'cash', 'operating_cash_flow'];
 const EPS = ['eps_printed', 'eps_printed_post_bonus', 'eps_printed_pre_bonus', 'eps_computed', 'eps_computed_by_us'];
 const nums = (v: any) => (v && typeof v === 'object' ? Object.keys(v).filter(x => typeof v[x] === 'number') : []);
 
-// Pilot, one code (Main, 14 Dec 2026): the free-float line and the published-opinion line on the مالي tab, on COMI alone
-// until the user has seen where they sit. The field has had a reader in the legacy surface only, so on the 2026 tabs a
-// page could carry an honest sentence nobody saw. A figure prints with the disclosure date it came from; a code with no
-// figure prints the sentence that says so in the same place, so a reader cannot tell the two apart except by reading it.
+// Pilot, one code (Main, 14 Dec 2026): a page's free-float and published-opinion absence, folded into the small bullets
+// the tab already carries, as one line rather than a titled section of its own. A page that lacks both should not spend a
+// box saying so. If a free-float figure ever lands it earns its own bullet and prints with the disclosure date beside it.
 const PILOT_LIQ = ['COMI'];
 const liqLine = (p: any) => {
-  const t = String(p.liquidity_ar || '').trim() || 'لسه مش موجود: نسبة الأسهم حرة التداول مش معروضة.';
-  return /\d/.test(t) && p.statements_line_date_ar ? t + ' (من ' + String(p.statements_line_date_ar) + ')' : t;
+  const clean = (t: any) => String(t || '').replace(/^\s*لسه مش موجود\s*[:،]?\s*/, '').replace(/\s*\.\s*$/, '').trim();
+  const lq = String(p.liquidity_ar || '').trim();
+  if (/\d/.test(lq)) return [lq + (p.statements_line_date_ar ? ' (من ' + String(p.statements_line_date_ar) + ')' : ''),
+                                clean(p.external_coverage_line_ar)].filter(Boolean);
+  const both = [clean(lq), clean(p.external_coverage_line_ar)].filter(Boolean);
+  return both.length ? ['حرة التداول وآراء منشورة: ' + both.join('، و') + '.'] : [];
 };
 
 function Margin({ label, ft, key1 }: { label: string; ft: any; key1: string }) {
@@ -58,10 +61,6 @@ export function FinancialTab({ p }: { p: any }) {
     {p.statements_line_date_ar ? <p className="sm-u2">{p.statements_line_date_ar}</p> : null}
     {p.cash_assets_line_ar ? <p className="sm-u2">• {p.cash_assets_line_ar}</p> : null}
     {p.financial_tab_bills_ar ? <p className="sm-u2">• {p.financial_tab_bills_ar}</p> : null}
-    {PILOT_LIQ.includes(String(p.code || '')) && <><div className="sm-sec">حرة التداول وآراء منشورة</div>
-      <div className="sm-card">
-        <p className="sm-u2">• {liqLine(p)}</p>
-        <p className="sm-u2">• {String(p.external_coverage_line_ar || 'آراء منشورة: مفيش رأي منشور مجمّع عندنا عن السهم ده.')}</p>
-      </div></>}
+    {PILOT_LIQ.includes(String(p.code || '')) ? liqLine(p).map((t: string, i: number) => <p className="sm-u2" key={i}>• {t}</p>) : null}
   </div>;
 }
