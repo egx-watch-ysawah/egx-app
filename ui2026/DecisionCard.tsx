@@ -154,7 +154,13 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   const holdNo = d.hold_no_headline === true || holdFl || !!holdWhy; // more than 100% over the range and no market-vs-peers headline possible: no range text, no bar
   const hid = dropPct != null || exHide || holdNo;
   // guard: a card whose range was withdrawn never prints a range sentence, whatever the record still carries
-  const dHlRaw = d && typeof d.headline_ar === 'string' ? d.headline_ar.trim() : '';
+  // PILOT, one code only (14 Dec 2026, HDBK): a stored headline carries the price it was written at. HDBK's was
+  // written at the 10 December close, so the card printed "السعر 99.24 فوق أعلى النطاق (62.8) بحوالي 58.0%" under a
+  // price line reading 95.06 at 14/12. For this code the stored sentence is dropped and the distance is computed from
+  // the price on screen, so the number and the price above it cannot disagree. Scoped to HDBK by name on purpose:
+  // no other card changes until this one is reviewed on the live page.
+  const pilotBandGap = String(d.code || '').toUpperCase() === 'HDBK';
+  const dHlRaw = !pilotBandGap && d && typeof d.headline_ar === 'string' ? d.headline_ar.trim() : '';
   const dHlClaim = /(فوق|تحت|جوه|عند سقف|أعلى من|أقل من)\s*النطاق|النطاق التقريبي|نطاق عريض/.test(dHlRaw);
   const hlSafe = d && dHlClaim && (String((d as any).status || '') === 'no_range' || !rg) ? (rg ? '' : 'مفيش نطاق لسهم ' + String(d.code || '') + '.') : dHlRaw;
   // guard: a no_range card never prints a range-method line; only the plain no-method statements (مفيش / من غير نطاق) stay
@@ -214,6 +220,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
     {holdNo || methodWithdrawn || farBelow ? null : <p className="dc-ft" style={{ marginTop: 8 }}>{T(d.method_ar)}</p>}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.low_label ? <p className="dc-ft">الحد الأدنى: {T(mlab.low_label)}</p> : null}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.high_label ? <p className="dc-ft">الحد الأعلى: {T(mlab.high_label)}</p> : null}
     {price != null && pdt ? <div className="dc-px"><N v={price} /><small>{cw}{nt ? '، آخر إقفال عندنا ' + dateAr(pdt).split(' ').slice(1).join(' ') + (src ? ' حسب ' + src : '') + '، وتاريخ آخر تداول مش معروف' : '، ' + (prov && !holdFl ? prov.label : pl.word + pl.date)}{holdFl ? ' (قيد التأكيد)' : ''}</small>{d && typeof (d as any).feed_status_ar === 'string' && String((d as any).feed_status_ar).trim() ? <p className="dc-ft" style={{ color: '#f0b429' }}>{String((d as any).feed_status_ar)}</p> : null}</div> : null}
     {show ? <div className="dc-rg">نطاق تقريبي: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b>{U(cw)}.</div> : null}
+    {pilotBandGap && show && price != null && pos ? <div className="dc-v" data-tag="band_gap" style={{ fontWeight: 600 }}>{pos === 'فوق' ? 'السعر أعلى من أعلى النطاق بحوالي ' + Math.round((price / rg.high - 1) * 100) + '%.' : pos === 'تحت' ? 'السعر أقل من أدنى النطاق بحوالي ' + Math.round((1 - price / rg.low) * 100) + '%.' : 'السعر جوه النطاق.'}</div> : null}
     {show ? <div className="dc-ft">مقارنة بأقران، مش قيمة عادلة للسهم.</div> : null}
     {show && rg.low !== rg.high ? <><div className="dc-bar" role="img" aria-label="السعر مقابل النطاق">
       <div className="dc-ov" style={{ left: X(rg.low) + '%', width: Math.max(1, X(rg.high) - X(rg.low)) + '%' }} />
