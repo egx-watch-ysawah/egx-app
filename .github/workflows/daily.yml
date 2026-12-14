@@ -35,6 +35,8 @@ jobs:
           node-version: "20"
       - name: Ready list and page files must match, first check (fails the build, names the codes)
         run: python3 test_ready_pages.py . ${{ github.event_name == 'push' && '--allow-unlisted' || '' }}
+      - name: A ready page must not lose a section its peers carry (fails the build, names the code and the key)
+        run: python3 test_page_sections.py .
       - name: Refresh data (keeps old data if the free source fails)
         if: github.event_name != 'push' && github.event_name != 'workflow_run'
         run: |
@@ -94,6 +96,8 @@ jobs:
           git diff --cached --quiet || (git commit -m "index data refresh" && git pull --rebase --autostash -q && git push)
       - name: Ready list and page files must match, second check on the tree about to be built (the data refresh and rebases can change it)
         run: python3 test_ready_pages.py . ${{ github.event_name == 'push' && '--allow-unlisted' || '' }}
+      - name: Page sections, second check on the tree about to be built
+        run: python3 test_page_sections.py .
       - name: Every ready code must draw a decision card (fails the build, names the codes)
         run: python3 scripts/check_decision_cards.py .
       - run: pip install pillow && python make_icons.py
