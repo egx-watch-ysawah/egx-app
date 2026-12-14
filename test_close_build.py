@@ -211,20 +211,24 @@ r4 = _pilot_tree(_hi); _h = _tree_hash(r4); o4 = _pilot(r4); _h2 = _tree_hash(r4
 # A row that keeps its stored range - a pe card over a pb ranges row, which is what range_kept_method lists -
 # never gets it, so building the plan raised KeyError: 'mult_dates' and close-build step 5 died three times on
 # 14 December (runs #63, #64 and the 15:00Z cron fire), each time after the gate and the slim check had passed.
-# ADPC is such a row; the fixture drops its mult_dates, which is the state a row reaches the first time it keeps
-# its range. The assertion is that the record is built AND that mult_dates is None, so a row that quietly started
-# recomputing its multiples cannot pass this by accident.
+# The fixture is the state a fresh ranges.json is in: no row has ever recorded mult dates. Scoping it to one code
+# is not enough - the pilot skips some cards before it reaches the record builder ("card range is not base x
+# printed band" on ADPC in run #66), and a skipped card never reaches the line under test. So the whole tree runs,
+# and the assertion is that the run completes AND at least one record is built with mult_dates None: a row that
+# quietly started recomputing its multiples cannot pass this by accident.
 def _nomd(r):
-    c = json.load(open(r + '/fairvalue/peer_reprice_codes.json')); c['codes'] = ['ADPC']
-    json.dump(c, open(r + '/fairvalue/peer_reprice_codes.json', 'w'), ensure_ascii=False, indent=1)
-    j = json.load(open(r + '/fairvalue/ranges.json')); j['rows']['ADPC'].pop('mult_dates', None)
+    j = json.load(open(r + '/fairvalue/ranges.json'))
+    for _row in (j.get('rows') or {}).values():
+        if isinstance(_row, dict): _row.pop('mult_dates', None)
     json.dump(j, open(r + '/fairvalue/ranges.json', 'w'), ensure_ascii=False, indent=1)
 r5 = _pilot_tree(_nomd)
 try:
-    o5 = _pilot(r5); _a5 = (o5.get('ADPC') or {}).get('after') or {}
-    t('PP37 the plan record builds for a row that kept its range and never had mult_dates (KeyError regression, 14 Dec)', bool(_a5) and _a5.get('mult_dates') is None and bool(_a5.get('range')), _a5 or o5)
+    o5 = _pilot(r5)
+    _built5 = [c for c, v in (o5 or {}).items() if isinstance(v, dict) and isinstance(v.get('after'), dict)]
+    _none5 = [c for c in _built5 if o5[c]['after'].get('mult_dates') is None]
+    t('PP37 the plan record builds for rows that kept their range and never had mult_dates (KeyError regression, 14 Dec)', bool(_built5) and bool(_none5) and all(o5[c]['after'].get('range') for c in _none5), {'built': len(_built5), 'without_mult_dates': len(_none5), 'sample': _none5[:4]})
 except Exception as e:
-    t('PP37 the plan record builds for a row that kept its range and never had mult_dates (KeyError regression, 14 Dec)', False, repr(e))
+    t('PP37 the plan record builds for rows that kept their range and never had mult_dates (KeyError regression, 14 Dec)', False, repr(e))
 
 # full step 5 order on the tree: pilot, ranges, pb cards, restore lines
 def _step5(r):
