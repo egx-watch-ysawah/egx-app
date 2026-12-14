@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T12:01:15+02:00",
+ "generated_at": "2026-12-14T12:11:24+02:00",
  "session_date": "2026-12-14",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,11 +21,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 12.83,
-   "live_price": 12.55,
+   "live_price": 12.51,
    "print_time": "2026-12-14T10:39:17+02:00",
-   "seen_at": "2026-12-14T12:00:51+02:00",
+   "seen_at": "2026-12-14T12:10:48+02:00",
    "state": "مبدئية",
-   "rsi": 28.3
+   "rsi": 27.9
   },
   {
    "code": "ZEOT",
@@ -34,16 +34,11 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 13.55,
    "prev_close": 13.45,
-   "live_price": 13.25,
+   "live_price": 13.35,
    "print_time": "2026-12-14T10:29:33+02:00",
-   "seen_at": "2026-12-14T12:00:26+02:00",
+   "seen_at": "2026-12-14T12:10:57+02:00",
    "state": "رجعت تحت المستوى"
   }
  ],
- "pending": {
-  "LCSW|rsi30": {
-   "ut": 1797242400,
-   "n": 1
-  }
- }
+ "pending": {}
 }
