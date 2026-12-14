@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T12:41:44+02:00",
+ "generated_at": "2026-12-14T12:51:46+02:00",
  "session_date": "2026-12-14",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,11 +21,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 1270.0,
-   "live_price": 1256.0,
+   "live_price": 1240.01,
    "print_time": "2026-12-14T12:17:02+02:00",
-   "seen_at": "2026-12-14T12:37:51+02:00",
+   "seen_at": "2026-12-14T12:48:49+02:00",
    "state": "رجع فوق 30",
-   "rsi": 32.2
+   "rsi": 30.1
   },
   {
    "code": "CLHO",
@@ -34,11 +34,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 12.83,
-   "live_price": 12.4,
+   "live_price": 12.36,
    "print_time": "2026-12-14T10:39:17+02:00",
-   "seen_at": "2026-12-14T12:41:09+02:00",
+   "seen_at": "2026-12-14T12:50:52+02:00",
    "state": "مبدئية",
-   "rsi": 27.0
+   "rsi": 26.6
   },
   {
    "code": "LCSW",
@@ -47,11 +47,24 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 34.75,
-   "live_price": 32.7,
+   "live_price": 32.43,
    "print_time": "2026-12-14T12:31:18+02:00",
-   "seen_at": "2026-12-14T12:41:40+02:00",
+   "seen_at": "2026-12-14T12:51:29+02:00",
    "state": "مبدئية",
-   "rsi": 29.7
+   "rsi": 29.2
+  },
+  {
+   "code": "NIPH",
+   "name_ar": "النيل للأدوية",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 231.66,
+   "live_price": 220.3,
+   "print_time": "2026-12-14T12:41:40+02:00",
+   "seen_at": "2026-12-14T12:51:30+02:00",
+   "state": "مبدئية",
+   "rsi": 29.3
   },
   {
    "code": "TAQA",
@@ -62,7 +75,7 @@
    "prev_close": 12.88,
    "live_price": 12.71,
    "print_time": "2026-12-14T12:31:31+02:00",
-   "seen_at": "2026-12-14T12:41:18+02:00",
+   "seen_at": "2026-12-14T12:51:18+02:00",
    "state": "مبدئية",
    "rsi": 29.4
   },
@@ -73,16 +86,11 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 13.55,
    "prev_close": 13.45,
-   "live_price": 13.08,
+   "live_price": 13.07,
    "print_time": "2026-12-14T10:29:33+02:00",
-   "seen_at": "2026-12-14T12:40:56+02:00",
+   "seen_at": "2026-12-14T12:51:11+02:00",
    "state": "رجعت تحت المستوى"
   }
  ],
- "pending": {
-  "NIPH|rsi30": {
-   "ut": 1797244900,
-   "n": 1
-  }
- }
+ "pending": {}
 }
