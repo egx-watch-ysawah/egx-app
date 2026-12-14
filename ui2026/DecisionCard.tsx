@@ -286,8 +286,12 @@ function PBCard({ code, close, date: dt, prev, snap }: { code: string; close?: n
   const neg = !!d && !!rg && !hist && (rg.low <= 0 || (typeof d.own_bvps === 'number' && d.own_bvps <= 0));
   if (!d || !rg || neg) {
     const own = d && typeof d.no_range_reason_ar === 'string' && d.no_range_reason_ar.trim() ? String(d.no_range_reason_ar).trim() : '';
-    const line = neg ? 'القيمة الدفترية للسهم تحت الصفر، فمفيش نطاق P/B ليه معنى.' : !d ? 'مفيش نطاق سعر تقديري للسهم ده.' : d.method === 'none' && d.confidence_ar ? String(d.confidence_ar) : own ? own : 'مفيش نطاق: ' + (d.missing_ar ? String(d.missing_ar).replace(/[.،]$/, '') : NOR(String(d.status || ''), String(d.missing || ''))) + '.';
-    return <section className="dc" aria-label="ملخص القرار">{style}{head}{d && String((d as any).status || '') === 'no_range' ? <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">مفيش نطاق</span></div> : null}{px}{placeholder ? <div className="dc-ft">مفيش تداول في بياناتنا.</div> : null}<div className="dc-v">{line}</div>{d && d.profile && d.profile.last_updated ? <p className="dc-ft">ملف الشركة على موقع arabfinance.com آخر تحديث له: <bdi dir="ltr">{String(d.profile.last_updated)}</bdi>.</p> : null}{foot}</section>;
+    // A recorded_point card has no band either: its range carries three nulls, so it lands here with no reason field.
+    // Its own headline is the account of why there is no band (FIRE restating its accounts, PRCL negative equity,
+    // RAKT in liquidation), and it is what the reader should get rather than a generic line or nothing at all.
+    const ownHead = d && typeof (d as any).headline_ar === 'string' ? String((d as any).headline_ar).trim() : '';
+    const line = neg ? 'القيمة الدفترية للسهم تحت الصفر، فمفيش نطاق P/B ليه معنى.' : !d ? 'مفيش نطاق سعر تقديري للسهم ده.' : d.method === 'none' && d.confidence_ar ? String(d.confidence_ar) : own ? own : ownHead ? ownHead : 'مفيش نطاق: ' + (d.missing_ar ? String(d.missing_ar).replace(/[.،]$/, '') : NOR(String(d.status || ''), String(d.missing || ''))) + '.';
+    return <section className="dc" aria-label="ملخص القرار">{style}{head}{d && ['no_range', 'recorded_point'].indexOf(String((d as any).status || '')) >= 0 ? <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">مفيش نطاق</span></div> : null}{px}{placeholder ? <div className="dc-ft">مفيش تداول في بياناتنا.</div> : null}<div className="dc-v">{line}</div>{d && d.profile && d.profile.last_updated ? <p className="dc-ft">ملف الشركة على موقع arabfinance.com آخر تحديث له: <bdi dir="ltr">{String(d.profile.last_updated)}</bdi>.</p> : null}{foot}</section>;
   }
   const mm = d.multiples || {};
   const tag = String(d.confidence_ar || '').split(':')[0].trim(); // no chip when the card carries no confidence: 'ثقة منخفضة' would be a claim the data never made
