@@ -1,7 +1,7 @@
 {
   "code": "HELI",
   "name_ar": "مصر الجديدة للإسكان والتعمير",
-  "price": 6.47,
+  "price": 6.4,
   "status": "range",
   "basis": "مكرر القيمة الدفترية من 1.83 لـ 5.65 على القيمة الدفترية 2.61 جنيه للسهم",
   "range": {
@@ -16,7 +16,7 @@
   "above_range_pct": null,
   "below_range_flag": false,
   "below_range_pct": null,
-  "headline_ar": "السعر 6.47 (9 ديسمبر 2026) جوه النطاق التقريبي (4.78 إلى 14.75).",
+  "headline_ar": "السعر 6.40 (10 ديسمبر 2026) جوه النطاق التقريبي (4.78 إلى 14.75).",
   "multiples": {
     "low": 1.83,
     "base": 3.15,
@@ -28,28 +28,28 @@
       "code": "IDRE",
       "name": "Ismailia Development & Real Estate Co.",
       "value": 9.49,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "GIHD",
       "name": "Gharbia Islamic Housing Development",
       "value": 4.37,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "ORHD",
       "name": "Orascom Development Egypt (S.A.E)",
       "value": 1.92,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "RREI",
       "name": "Arab Real Estate Investment Co.",
       "value": 1.54,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "feed (TradingView scan)"
     }
   ],
@@ -69,7 +69,7 @@
     "النشاط: أراضي وإسكان. المقارنة بالقيمة الدفترية لأن أصولها أراضي.",
     "حقوق ملكية المساهمين 10,455.8 مليون جنيه على 4,005.3 مليون سهم = 2.61 جنيه للسهم (قوائم 30 سبتمبر 2026).",
     "الربح 9 شهور 2026: 2,138.8 مليون جنيه مقابل 1,065.1 مليون، والمبيعات زادت من 1,274 مليون لـ 3,338 مليون.",
-    "السعر 6.47 يعني حوالي 2.48 مرة الدفترية، والمقارنة بـ 4 شركات وسيطها 3.15 مرة (من 1.83 لـ 5.65)."
+    "السعر 6.40 يعني حوالي 2.48 مرة الدفترية، والمقارنة بـ 4 شركات وسيطها 3.15 مرة (من 1.83 لـ 5.65)."
   ],
   "sources": [
     {
@@ -91,8 +91,8 @@
   ],
   "tier": 3,
   "review_status": "PASS (market reviewer 03:17)",
-  "as_of": "2026-12-09",
-  "price_date": "2026-12-09",
+  "as_of": "2026-12-10",
+  "price_date": "2026-12-10",
   "base_date": "2026-11-26",
-  "mult_date": "2026-12-09"
+  "mult_date": "2026-12-10"
 }
