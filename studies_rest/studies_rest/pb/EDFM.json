@@ -1,7 +1,7 @@
 {
   "code": "EDFM",
   "name_ar": "مطاحن شرق الدلتا",
-  "price": 351,
+  "price": 348.0,
   "status": "range",
   "basis": "مكرر الربحية من 12.28 لـ 16.49 على ربح السهم 36.56 جنيه",
   "range": {
@@ -15,8 +15,8 @@
   "above_range_flag": false,
   "above_range_pct": null,
   "below_range_flag": true,
-  "below_range_pct": -21.8,
-  "headline_ar": "السعر 351.00 (9 ديسمبر 2026) تحت النطاق التقريبي (448.92 إلى 602.82) بحوالي 21.8%.",
+  "below_range_pct": -22.5,
+  "headline_ar": "السعر 348.00 (10 ديسمبر 2026) تحت النطاق التقريبي (448.92 إلى 602.82) بحوالي 22.5%.",
   "multiples": {
     "low": 12.28,
     "base": 13.64,
@@ -28,28 +28,28 @@
       "code": "MILS",
       "name": "North Cairo Mills Co.",
       "value": 22.89,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "UEFM",
       "name": "Upper Egypt Flour Mills Co.",
       "value": 14.36,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "CEFM",
       "name": "Middle Egypt Flour Mills",
       "value": 12.91,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "SCFM",
       "name": "South Cairo & Giza Mills & Bakeries",
       "value": 10.38,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "feed (TradingView scan)"
     }
   ],
@@ -105,8 +105,8 @@
   ],
   "tier": 3,
   "review_status": "PASS (market reviewer 03:17)",
-  "as_of": "2026-12-09",
-  "price_date": "2026-12-09",
+  "as_of": "2026-12-10",
+  "price_date": "2026-12-10",
   "base_date": "2026-11-26",
-  "mult_date": "2026-12-09"
+  "mult_date": "2026-12-10"
 }

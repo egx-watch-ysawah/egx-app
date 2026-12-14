@@ -1,9 +1,9 @@
 {
   "above_range_flag": false,
   "above_range_pct": null,
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "basis": "P/B (bank). BVPS 15.82 EGP = parent equity 28,470.5m EGP (consolidated 9M stmt) / 1,800m shares (count NOT read in statement; 1.8bn inferred: capital 13.6bn issued + 4.4bn paid under increase account at inferred par 10, matches feed). Peers: canonical QA bank P/B table, six banks ex EXPA at 3 December closes (CANA 1.28, COMI 1.65, CIEB 1.22, ADIB 1.46, SAUD 0.98, FAIT 0.67), interpolated quartiles q1 1.04 / median 1.25 / q3 1.415.",
-  "below_range_pct": -18.3,
+  "below_range_pct": -18.6,
   "code": "EXPA",
   "confidence_ar": "ثقة ضعيفة: القوائم مقروءة من الإفصاح الرسمي، لكن عدد الأسهم مستنتج مش مقروء، وفيه زيادة رأس مال مدفوعة لسه مش مصدرة.",
   "confidence_level": "weak",
@@ -15,7 +15,7 @@
     "shares": 1800000000,
     "shares_status": "unconfirmed: not read in statement; 1.8bn inferred from capital 13.6bn issued + 4.4bn paid under capital increase (par 10 inferred) and matches feed; issued-only alternative 1.36bn"
   },
-  "headline_ar": "السهم عند 13.44 تحت أقل نطاق محسوب (16.45) بحوالي 18.3%.",
+  "headline_ar": "السهم عند 13.39 تحت أقل نطاق محسوب (16.45) بحوالي 18.6%.",
   "lines_ar": [
     "أرباح 9 شهور 2026 (نصيب مساهمي البنك): 4,827.8 مليون جنيه، بنمو حوالي 12% عن 4,313.4 مليون إجمالي نفس الفترة من 2025 (قوائم مجمعة حتى 30 سبتمبر 2026). الربع التالت لوحده 934.5 مليون، أقل بحوالي 44% من 1,666.1 مليون في الربع التالت من 2025.",
     "القيمة الدفترية للسهم 15.82 جنيه على عدد 1.8 مليار سهم (العدد مش مقروء من القوائم؛ مستنتج من رأس المال المصدر 13.6 مليار زائد 4.4 مليار مدفوعة تحت حساب زيادة رأس المال بقيمة اسمية مستنتجة 10 جنيه، وهو نفس عدد مورد البيانات)، والسعر عليها حوالي 0.85 مرة.",
@@ -23,7 +23,7 @@
     "الربح السنوي التقريبي (9 شهور في 4 على 3) حوالي 6.44 مليار، يعني ربح سهم سنوي تقريبي 3.58 على 1.8 مليار سهم. الأرباح الموزعة المدفوعة في الفترة 884.3 مليون.",
     "المقارنة بـ 6 بنوك من جدول المقارنة المستخدم (من غير البنك نفسه): فيصل الإسلامي 0.67، السعودي للاستثمار 0.98، كريدي أجريكول 1.22، قناة السويس 1.28، أبوظبي الإسلامي 1.46، التجاري الدولي 1.65. أرقام فيصل معلّمة غير مؤكدة في الجدول، والتعمير والإسكان مستبعد لأن مكرره متعارض بين المصادر في الجدول نفسه."
   ],
-  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.04 لـ 1.415 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي لـ 6 بنوك مقارنة بأسعار إقفال 9 ديسمبر 2026، وبنك التعمير والإسكان مستبعد من الحساب لأن مكرره متعارض بين المصادر في الجدول نفسه، والأساس هو الوسيط 1.25) على القيمة الدفترية للسهم 15.82 جنيه.",
+  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.04 لـ 1.415 مرة (الربع الأول والوسيط والربع الأعلى بالاستكمال الخطي لـ 6 بنوك مقارنة بأسعار إقفال 10 ديسمبر 2026، وبنك التعمير والإسكان مستبعد من الحساب لأن مكرره متعارض بين المصادر في الجدول نفسه، والأساس هو الوسيط 1.25) على القيمة الدفترية للسهم 15.82 جنيه.",
   "multiples": {
     "base": 1.25,
     "high": 1.415,
@@ -49,37 +49,37 @@
     {
       "code": "FAIT",
       "pb": 0.67,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical QA bank P/B table v3 (unconfirmed, flagged)"
     },
     {
       "code": "SAUD",
       "pb": 0.98,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical QA bank P/B table v3"
     },
     {
       "code": "CIEB",
       "pb": 1.22,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical QA bank P/B table v3"
     },
     {
       "code": "CANA",
       "pb": 1.28,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical QA bank P/B table v3"
     },
     {
       "code": "ADIB",
       "pb": 1.46,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical QA bank P/B table v3"
     },
     {
       "code": "COMI",
       "pb": 1.65,
-      "date": "2026-12-09",
+      "date": "2026-12-10",
       "source": "canonical QA bank P/B table v3"
     }
   ],
@@ -88,8 +88,8 @@
     "status": "paid under capital increase account, not yet issued as shares",
     "type": "capital increase"
   },
-  "price": 13.44,
-  "price_date": "2026-12-09",
+  "price": 13.39,
+  "price_date": "2026-12-10",
   "price_marker": "below",
   "range": {
     "low": 16.45,
@@ -114,5 +114,5 @@
   "width_definition": "high/low - 1",
   "width_pct": 36.1,
   "base_date": "2026-11-26",
-  "mult_date": "2026-12-09"
+  "mult_date": "2026-12-10"
 }
