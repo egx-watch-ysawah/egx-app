@@ -1,6 +1,6 @@
 {
  "price_session": "2026-12-14",
- "generated_utc": "2026-12-14T15:23:46Z",
+ "generated_utc": "2026-12-14T16:34:37Z",
  "source": "TradingView scanner egypt/scan (single source, not cross-checked, reuse terms unverified)",
  "expected_session": "2026-12-14",
  "up_to_date": true,
@@ -192,7 +192,7 @@
    "feed_industry": "Pulp & Paper",
    "price_session": "2026-12-14",
    "price": 0.29,
-   "pb": 1.44,
+   "pb": 1.35,
    "pe": null,
    "n_pb": 3,
    "median_pb": 3.72,
@@ -6158,7 +6158,7 @@
    "feed_industry": "Containers/Packaging",
    "price_session": "2026-12-14",
    "price": 1.21,
-   "pb": 3.66,
+   "pb": 3.46,
    "pe": null,
    "n_pb": 3,
    "median_pb": 1.48,
@@ -6192,7 +6192,7 @@
    "feed_industry": "Containers/Packaging",
    "price_session": "2026-12-14",
    "price": 49.92,
-   "pb": 4.0,
+   "pb": 3.7,
    "pe": null,
    "n_pb": 3,
    "median_pb": 1.48,
@@ -6256,5 +6256,5 @@
    "card_price_note": "card price 12.36 on 2026-12-10; this row is the live scan session 2026-12-14"
   }
  },
- "checked_utc": "2026-12-14T16:29:02Z"
+ "checked_utc": "2026-12-14T16:34:37Z"
 }
