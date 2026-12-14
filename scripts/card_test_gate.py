@@ -30,6 +30,7 @@ SUITES = [
     'test_v78_rangewords',
     'test_v79_provwire',
     'test_v81_heldlabel',
+    'test_heldcard',   # written, passed by hand, and outside this list until now: a suite outside the list cannot fail a build
     'test_v83_dates',
     'test_v84_closedmatch',
     'test_v85_datedslot',
