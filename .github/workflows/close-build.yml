@@ -244,7 +244,7 @@ jobs:
       # on its own: on 14 Dec 2026 the full sync took the tree to 0 disagreements, so it can fail a build instead of
       # printing a number nobody has to act on. That is the same defect as the step 8 freshness gate sitting behind a
       # step that could fail first: a guard that shouts and cannot stop anything.
-      - name: 7a3. Page prices against the slim (gating: a page that prints a price the app does not hold fails the build)
+      - name: "7a3. Page prices against the slim (gating: a page that prints a price the app does not hold fails the build)"
         if: steps.gate.outputs.run == 'true'
         run: |
           python3 scripts/page_price_vs_slim.py . | tee /tmp/page_price_vs_slim.txt
