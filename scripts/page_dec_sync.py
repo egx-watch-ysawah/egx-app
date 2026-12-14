@@ -31,7 +31,9 @@ import glob, json, os, re, sys
 
 BAND = 'نطاق'
 # The two edges of a band, as the pages print them: «(1.057 لـ3.255)» or «النطاق 1.057 لـ3.255».
-BAND_PAIR = re.compile(r'نطاق[^\d]{0,15}[\d.]+\s*لـ\s*[\d.]+')
+# The two edges of a band, wherever the word sits in the sentence: «النطاق (1.057 لـ3.255)», «والنطاق 8.30 لـ11.10».
+# A pair followed by «مرة» is a multiple, not a band.
+BAND_PAIR = re.compile(r'نطاق[^\d]{0,25}[\d.]+\s*لـ\s*[\d.]+(?!\s*مرة)')
 
 
 def guarded_codes(root):
@@ -91,11 +93,23 @@ def main():
                         dec[bucket] = kept
                     else:
                         dec.pop(bucket)
+            # fin_summary_ar is one paragraph, not a list: the band sentence comes out of it and the rest stays, so the
+            # page keeps the facts around the claim it is no longer allowed to make.
+            summ = st.get('fin_summary_ar')
+            if isinstance(summ, str) and 'نطاق' in summ and BAND_PAIR.search(summ):
+                parts = re.split(r'(?<=\.)\s+', summ)
+                kept = [x for x in parts if not ('نطاق' in x and BAND_PAIR.search(x))]
+                if len(kept) != len(parts):
+                    dropped.append(summ.strip())
+                    st['fin_summary_ar'] = ' '.join(kept).strip()
             for item in st.get('fin_items_ar') or []:
-                eff = item.get('effect') if isinstance(item, dict) else None
-                if isinstance(eff, str) and 'نطاق' in eff and BAND_PAIR.search(eff):
-                    item['effect'] = ''
-                    dropped.append(eff.strip())
+                if not isinstance(item, dict):
+                    continue
+                for field in ('value', 'effect'):
+                    txt = item.get(field)
+                    if isinstance(txt, str) and 'نطاق' in txt and BAND_PAIR.search(txt):
+                        item[field] = ''
+                        dropped.append(txt.strip())
             if dropped:
                 guarded_dropped.append((code, dropped))
                 if not check:
