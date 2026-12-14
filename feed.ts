@@ -55,23 +55,37 @@ export let fileAt = ''; // stamp of the last live_prices.json read
 export let disagree: string[] = []; // one source only, nothing to compare
 
 // Rows from live_prices.json in the feed shape. src 'tv' rows are read by the shared store through the file itself, so this feed only serves the portfolio board and the refresh bar.
+// One attempt, with its own timeout. A request that never answers (phone resumed from background, weak network) must not
+// keep busy=true forever, so every attempt carries its own abort.
+async function fetchOnce(url: string, ms: number): Promise<Response | null> {
+  const ac = new AbortController(); const to = setTimeout(() => ac.abort(), ms);
+  try { const r = await fetch(url, { cache: 'no-store', signal: ac.signal }); return r.ok ? r : null; } finally { clearTimeout(to); }
+}
+
 async function fetchFile(): Promise<{ at: string; rows: Record<string, StartaRow> } | null> {
-  try {
-    const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 8000); // a request that never answers (phone resumed from background, weak network) must not keep busy=true forever
-    let r: Response; try { r = await fetch(LIVE_PRICES_URL + '?t=' + Date.now(), { cache: 'no-store', signal: ac.signal }); } finally { clearTimeout(to); }
-    if (!r.ok) return null;
-    const j = await r.json();
-    if (!j || !j.prices || typeof j.fetched_at_utc !== 'string') return null;
-    const t0 = Date.parse(j.fetched_at_utc); if (!Number.isFinite(t0)) return null;
-    const stale = (Date.now() - t0) / 60000 > FILE_STALE_MIN;
-    const rows: Record<string, StartaRow> = {};
-    for (const k of Object.keys(j.prices)) {
-      const x = j.prices[k]; if (!x || !(x.price > 0) || x.has_ref === false || !(x.prev > 0) || !Number.isFinite(x.chg)) continue;
-      if (j.held_back && j.held_back[k]) continue;
-      rows[k] = { price: x.price, prev: x.prev, chg: x.chg, vol: Number.isFinite(x.volume) ? x.volume : 0, at: j.fetched_at_utc, stale, src: 'tv', got: Date.now() };
-    }
-    return Object.keys(rows).length > 20 ? { at: j.fetched_at_utc, rows } : null;
-  } catch { return null; }
+  // Three attempts before this gives up. On 14 Dec 2026 the home page died on ONE 8-second attempt with a DOMException and
+  // sat on «بيتحمّل...», so a slow or flaky connection got a page that gave up instead of one that retried.
+  // The first attempt is cache-busted; the retries drop the busting parameter on purpose, so a copy the CDN already holds
+  // can be served — an older file that prints its own fetched_at is better than nothing. 8 s, then 4 s, then 4 s.
+  const tries: [string, number][] = [[LIVE_PRICES_URL + '?t=' + Date.now(), 8000], [LIVE_PRICES_URL, 4000], [LIVE_PRICES_URL, 4000]];
+  for (let i = 0; i < tries.length; i++) {
+    try {
+      const r = await fetchOnce(tries[i][0], tries[i][1]);
+      if (!r) continue;
+      const j = await r.json();
+      if (!j || !j.prices || typeof j.fetched_at_utc !== 'string') continue;   // a bad body is a failed attempt, not a failed file
+      const t0 = Date.parse(j.fetched_at_utc); if (!Number.isFinite(t0)) continue;
+      const stale = (Date.now() - t0) / 60000 > FILE_STALE_MIN;
+      const rows: Record<string, StartaRow> = {};
+      for (const k of Object.keys(j.prices)) {
+        const x = j.prices[k]; if (!x || !(x.price > 0) || x.has_ref === false || !(x.prev > 0) || !Number.isFinite(x.chg)) continue;
+        if (j.held_back && j.held_back[k]) continue;
+        rows[k] = { price: x.price, prev: x.prev, chg: x.chg, vol: Number.isFinite(x.volume) ? x.volume : 0, at: j.fetched_at_utc, stale, src: 'tv', got: Date.now() };
+      }
+      if (Object.keys(rows).length > 20) return { at: j.fetched_at_utc, rows };
+    } catch { /* this attempt failed: try the next one */ }
+  }
+  return null;
 }
 
 export async function loadStarta(force = false): Promise<StartaFeed> {
