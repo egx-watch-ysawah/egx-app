@@ -7,7 +7,23 @@ export const EGX30_STALE_MIN = 20;
 let fileC: { at: number; p: Promise<any> } | null = null;
 const fetchLevelFile = (): Promise<any> => {
   if (fileC && Date.now() - fileC.at < 20000) return fileC.p;
-  const p = fetch(EGX30_URL + '?t=' + Math.floor(Date.now() / 20000), { cache: 'no-store' }).then(r => (r.ok ? r.json() : Promise.reject()));
+  // Three attempts, same rule as live_prices.json in feed.ts: the first is cache-busted, the retries drop the parameter so a
+  // copy the CDN already holds can answer. On 14 Dec 2026 the index card sat on a spinner after one failed read.
+  const urls = [EGX30_URL + '?t=' + Math.floor(Date.now() / 20000), EGX30_URL, EGX30_URL];
+  const p = (async () => {
+    let lastErr: any = null;
+    for (let i = 0; i < urls.length; i++) {
+      try {
+        const r = await fetch(urls[i], { cache: 'no-store' });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return await r.json();
+      } catch (e) {
+        lastErr = e;
+        if (i < urls.length - 1) await new Promise(ok => setTimeout(ok, 400 * (i + 1)));
+      }
+    }
+    throw lastErr || new Error('egx30_level.json unreadable');
+  })();
   fileC = { at: Date.now(), p }; p.catch(() => { if (fileC && fileC.p === p) fileC = null; });
   return p;
 };
