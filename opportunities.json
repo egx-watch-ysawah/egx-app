@@ -1,62 +1,8 @@
 {
- "session_date": "2026-12-10",
- "as_of": "2026-12-10T16:16:13+02:00",
+ "session_date": "2026-12-14",
+ "as_of": "2026-12-14T18:09:34+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
-  {
-   "code": "MPCO",
-   "name_ar": "المنصورة للدواجن",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "close": 2.21,
-   "chg_pct": 5.24,
-   "stop": 2.078,
-   "stop_dist_pct": 6.0,
-   "above_sma20": true,
-   "above_sma50": true,
-   "sma50": 2.026,
-   "vol_ratio": 2.9,
-   "value_m": 318
-  },
-  {
-   "code": "EBSC",
-   "name_ar": "اصول إى إس بى للوساطة في الاوراق المالية",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "close": 1.74,
-   "chg_pct": 0.58,
-   "stop": 1.609,
-   "stop_dist_pct": 7.5,
-   "above_sma20": true,
-   "above_sma50": true,
-   "sma50": 1.567,
-   "vol_ratio": 11.5,
-   "value_m": 38
-  },
-  {
-   "code": "AMII",
-   "name_ar": "العربية للصناعات المعدنية والاستثمارات الصناعية",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "close": 9.34,
-   "chg_pct": 6.26,
-   "stop": 8.686,
-   "stop_dist_pct": 7.0,
-   "above_sma20": true,
-   "above_sma50": true,
-   "sma50": 8.872,
-   "vol_ratio": 3.5,
-   "value_m": 119
-  },
   {
    "code": "SAUD",
    "name_ar": "بنك البركة مصر",
@@ -65,34 +11,60 @@
     5,
     8
    ],
-   "close": 23.7,
-   "chg_pct": 0.85,
-   "stop": 22.528,
-   "stop_dist_pct": 4.9,
+   "close": 23.29,
+   "chg_pct": -1.31,
+   "stop": 22.071,
+   "stop_dist_pct": 5.2,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 21.986,
-   "vol_ratio": 2.4,
-   "value_m": 58
+   "sma50": 21.984,
+   "vol_ratio": 30.5,
+   "value_m": 737
   },
   {
-   "code": "CSAG",
-   "name_ar": "القناة للتوكيلات الملاحية",
+   "code": "CCRS",
+   "name_ar": "الخليجية الكندية للاستثمار العقاري العربي",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 37.5,
-   "chg_pct": 2.29,
-   "stop": 35.286,
-   "stop_dist_pct": 5.9,
+   "close": 2.42,
+   "chg_pct": -5.47,
+   "stop": 2.224,
+   "stop_dist_pct": 8.1,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 35.537,
-   "vol_ratio": 2.2,
-   "value_m": 22
+   "sma50": 2.03,
+   "vol_ratio": 2.0,
+   "value_m": 46
+  },
+  {
+   "code": "ICID",
+   "name_ar": "العالمية للاستثمار والتنمية",
+   "grade": "weak",
+   "size_pct": [
+    2,
+    3
+   ],
+   "close": 18.34,
+   "chg_pct": 0.16,
+   "stop": 17.277,
+   "stop_dist_pct": 5.8,
+   "above_sma20": true,
+   "above_sma50": true,
+   "sma50": 17.358,
+   "vol_ratio": 2.0,
+   "value_m": 6
   }
  ],
- "notes": []
+ "notes": [
+  {
+   "code": "CCRS",
+   "name_ar": "الخليجية الكندية للاستثمار العقاري العربي",
+   "kind": "drop",
+   "chg_pct": -5.47,
+   "vol_ratio": 2.0
+  }
+ ]
 }
