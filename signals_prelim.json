@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T10:10:20+02:00",
+ "generated_at": "2026-12-14T10:30:26+02:00",
  "session_date": "2026-12-14",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,16 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 31,
+ "checked": 210,
  "entries": [],
- "pending": {}
+ "pending": {
+  "TAQA|rsi30": {
+   "ut": 1797237015,
+   "n": 1
+  },
+  "ZEOT|breakout60": {
+   "ut": 1797236973,
+   "n": 1
+  }
+ }
 }
