@@ -1,33 +1,28 @@
 {
   "code": "BONY",
   "name_ar": "بنيان",
-  "status": "range",
+  "status": "no_range",
   "price": 4.04,
-  "basis": "P/B x interpolated peer quartiles (n=11, 11-name statements-matched developers panel)",
+  "basis": "none (recorded point only)",
   "review_status": "PASS (market reviewer 08:01)",
-  "range": {
-    "low": 11.88,
-    "base": 13.03,
-    "high": 14.04
-  },
-  "width_pct": 18.2,
+  "range": null,
+  "width_pct": null,
   "width_definition": "high/low - 1",
-  "price_marker": "below",
+  "price_marker": null,
   "above_range_flag": false,
   "above_range_pct": null,
-  "below_range_pct": -66.0,
-  "no_range_reason_ar": null,
+  "below_range_pct": null,
+  "no_range_reason_ar": "مفيش نطاق للسهم ده دلوقتي: المقارنة بالشركات المشابهة مش بتوصف سهم بيتداول بحوالي نص قيمته الدفترية، والحد الأدنى طالع أكتر من 3 مرات سعر السوق. آخر سعر مسجل 4.04 بتاريخ 9 ديسمبر 2026.",
   "reference_only": null,
-  "headline_ar": "السعر 4.04 تحت النطاق التقريبي (11.88 لـ 14.04) بحوالي 66.0%.",
-  "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.65 لـ 1.95 مرة (الربع الأول لحد الربع التالت لـ لوحة 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم) على القيمة الدفترية للسهم 7.2.",
+  "headline_ar": "مفيش نطاق لسهم BONY. آخر سعر مسجل 4.04.",
   "lines_ar": [
     "القيمة الدفترية للسهم 7.2 من قوائم الشركة نفسها (مفيش شركات تابعة في القوائم؛ الشركة الأم Sky Realty Holding بنسبة 78.71%) حتى 30 سبتمبر 2026. دفتر الشركات التانية في اللوحة مجمع، فالمقارنة فيها اختلاف أساس.",
     "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.42، EMFD 0.89، PHDC 1.59، AMER 1.76، TMGH 1.81، ELSH 1.71، OCDI 1.88، ORHD 1.92، EHDR 1.98، OBRI 2.46 (سعر 9 ديسمبر 2026)، HELI 2.48.",
     "في 8 شركات تانية في بيانات السوق من غير دفتر مؤرخ (ZMID وCOPR وTANM وUNIT وCCRS وNHPS وMAAL وUTOP)، مذكورين للسياق بس ومش داخلين في الحساب. PRDC وDAPH مستبعدين لتعارض أرقامهم، وROTO مستبعدة بالحكم، وGPIM وMENA وEALR مضاعفاتهم مشوهة، وATLC نشاطها تأجير تمويلي.",
     "السعر 4.04 يعني مكرر دفترية حوالي 0.56."
   ],
-  "confidence_ar": "ثقة ضعيفة: 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم، والمضاعفات منتشرة من 0.42 لـ 2.48 مرة.",
-  "confidence_level": "weak",
+  "confidence_ar": "ثقة صفر: مفيش نطاق.",
+  "confidence_level": "none",
   "sources": [
     {
       "label": "قوائم BONY 9 شهور 30 سبتمبر 2026 - صفحة الدراسة",
