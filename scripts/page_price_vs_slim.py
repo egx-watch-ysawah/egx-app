@@ -20,11 +20,13 @@ session the number belongs to, which is honest at any later close (EGREF, TYCN).
 This is the acceptance test for the pilot that moves these sentences to price slots, and the gate that keeps a
 new one from appearing quietly: it counts what a reader can see, not what a renderer would produce.
 
-KNOWN DEFECT, to fix before this gates a build. It is currency-blind. A page that quotes a price in dollars against
-an EGP slim row fails the comparison on a sentence that is correct: EGSA's fin_summary_ar prints a dollar figure
-beside a company that earns in USD, and the gate reads 52.0 against a slim price of 8.94. Found on 13 December 2026
-on the tree that withheld BONY. Until a currency check lands, a failure on a dollar-denominated page is the gate's
-fault, not the page's, and a gate that cries wolf on a correct page teaches everyone to ignore it.
+It used to be currency-blind: EGSA's fin_summary_ar converts a dollar profit into pounds and prints the exchange
+rate after «على سعر» (57.58 مليون دولار, يعني حوالي 2,994 مليون جنيه على سعر 52.0), and the gate read 52.0 as a share
+price against a slim price of 8.94. Proved on 14 December 2026 by reading the sentence: 52.0 is EGP per USD, and the
+share price in the same sentence is 8.94, which agrees. An «على سعر» figure in a sentence that names both currencies
+is a conversion, not a claim about the share price, and is now skipped. With that, the gate reports 0 disagreements
+and gates the build: the pilot it was the acceptance test for was abandoned in favour of running the sync with the
+codes as arguments, so the promise of a pilot is gone from the tree and the gate stands on its own.
 """
 import glob
 import json
@@ -109,6 +111,8 @@ def main(root, quiet=False, wide=False):
                             continue   # "السعر الحالي 101% من القيمة الدفترية" is a ratio, not a price
                         if label == 'at_price' and re.search(r'مشتق|=|القيمة السوقية', sent):
                             continue   # a derivation FROM a price (a share count, a yield on a rounded base), not a claim about it
+                        if label == 'at_price' and 'دولار' in sent and 'جنيه' in sent:
+                            continue   # a currency conversion, not a price: EGSA «2,994 مليون جنيه على سعر 52.0» is EGP per USD
                         if same(price, m.group(1)):
                             continue
                         problems.append((path, label, m.group(1), '%.2f' % price, sent.strip()[:120]))
