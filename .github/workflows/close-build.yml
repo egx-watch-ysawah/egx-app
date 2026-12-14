@@ -229,17 +229,18 @@ jobs:
           python3 scripts/page_dec_sync.py . --check || fail=1   # the same invariant on the tree this build just wrote: a card with no band leaves no page printing one (step 5 now writes it, so a failure here is a page the write could not reach)
           python3 scripts/withdrawal_gate.py . || fail=1   # a withdrawn headline must stay withdrawn; fails, never logs
           [ "$fail" = 0 ]
-      # Report only, and it must not gate until the pilot that moves these sentences to price slots lands: it would
-      # fail every build on the 70-odd pages that already disagree. But a script nobody calls is a guard with no reader,
-      # which this repo has paid for twice today, so it runs every night and its count sits in the run summary.
-      # Flipping it to gating is removing the `|| true` and this step's continue-on-error, nothing else.
-      - name: 7a3. Page prices against the slim (report only, does not gate)
+      # It gates. It was report-only «until the pilot that moves these sentences to price slots lands», and that pilot
+      # never landed: PILOT_CODES was accepted on Friday and does not exist anywhere in this tree, the seven codes were
+      # run as arguments to price_only_sync.py and range_withdraw.py instead, and the promise of a switch in the tree was
+      # a comment about a mechanism nobody had written. The pilot is abandoned, the tree says so here, and the gate stands
+      # on its own: on 14 Dec 2026 the full sync took the tree to 0 disagreements, so it can fail a build instead of
+      # printing a number nobody has to act on. That is the same defect as the step 8 freshness gate sitting behind a
+      # step that could fail first: a guard that shouts and cannot stop anything.
+      - name: 7a3. Page prices against the slim (gating: a page that prints a price the app does not hold fails the build)
         if: steps.gate.outputs.run == 'true'
-        continue-on-error: true
         run: |
-          python3 scripts/page_price_vs_slim.py . > /tmp/page_price_vs_slim.txt || true
-          cat /tmp/page_price_vs_slim.txt
-          { echo '### Page prices against the slim (report only)'; grep -E '^pages ' /tmp/page_price_vs_slim.txt || true; grep -E '^DIFFERS' /tmp/page_price_vs_slim.txt | head -5 || true; } >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/page_price_vs_slim.py . | tee /tmp/page_price_vs_slim.txt
+          { echo '### Page prices against the slim'; grep -E '^pages ' /tmp/page_price_vs_slim.txt || true; grep -E '^DIFFERS' /tmp/page_price_vs_slim.txt | head -5 || true; } >> "$GITHUB_STEP_SUMMARY"
       # The card tests were named in a loop with an empty body, so they never ran; they then ran under
       # continue-on-error, so a red suite could not fail the build; and four of them were pinned to the 2 Dec 2026
       # session and printed SKIP on every later day, exiting 0 with no assertion. All three are gone.
