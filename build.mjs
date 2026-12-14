@@ -48,7 +48,16 @@ try { const { emitSplit } = await import('./scripts/split_card_templates.mjs'); 
 // card_codes.json: codes whose pb file is in the card format (headline_ar + lines_ar + numeric price). Derived at build time so the /all list label follows the page card.
 try { const pbd = 'studies_rest/studies_rest/pb'; const cc = []; if (fs.existsSync(pbd)) for (const f of fs.readdirSync(pbd)) { if (!f.endsWith('.json')) continue; try { const j = JSON.parse(fs.readFileSync(pbd + '/' + f, 'utf8')); const pr = j && j.price; if (j && j.headline_ar && Array.isArray(j.lines_ar) && (pr === null || (typeof pr === 'number' && isFinite(pr)) || (typeof pr === 'string' && pr.trim() !== '' && isFinite(Number(pr))))) cc.push(f.slice(0, -5).toUpperCase()); } catch (e) {} } fs.mkdirSync('dist/studies_rest/studies_rest', { recursive: true }); fs.writeFileSync('dist/studies_rest/studies_rest/card_codes.json', JSON.stringify({ codes: cc.sort() })); } catch (e) {}
 for (const f of ['last_close.json', 'last_close_fallback.json']) if (fs.existsSync(f)) fs.copyFileSync(f, 'dist/' + f);
-fs.writeFileSync('dist/index.html',fs.readFileSync('dist/index.html','utf8').replace('src="app.js"','src="app.js?v='+stamp+'"').replace('href="app.css"','href="app.css?v='+stamp+'"'));
+// The shell's static chunk imports are discovered only after app.js lands, so under a phone connection the big guide chunk
+// waits a whole round trip and then downloads behind everything else. Naming them in the document starts them with app.js.
+// The href is the exact URL app.js imports (no ?v=), or the browser downloads the same file twice.
+{
+  const appjs = fs.readFileSync('dist/app.js', 'utf8');
+  const chunks = [...new Set([...appjs.matchAll(/["'`]\.\/c\/([A-Z0-9]+)\.js["'`]/g)].map(m => m[1]))];
+  const tags = chunks.map(c => '<link rel="modulepreload" href="c/' + c + '.js">').join('');
+  fs.writeFileSync('dist/index.html',fs.readFileSync('dist/index.html','utf8').replace('src="app.js"','src="app.js?v='+stamp+'"').replace('href="app.css"','href="app.css?v='+stamp+'"').replace('</head>', tags + '</head>'));
+  console.log('modulepreload: ' + chunks.length + ' chunks named in index.html');
+}
 fs.writeFileSync('dist/sw.js', fs.readFileSync('sw.js', 'utf8').replace('__V__', stamp));
 if(!fs.existsSync('dist/fairvalue/market_multiple_cards.json'))throw new Error('Build artifact missing: dist/fairvalue/market_multiple_cards.json');
 // card_templates.json and ui_inputs.json are data-engineer releases read at runtime only for non-guarded codes (a missing file already degrades to the old page, which is how the live site runs today). Not fatal here; warn so the release notes it.
