@@ -9,6 +9,16 @@ const BAL = ['equity', 'equity_parent', 'cash', 'operating_cash_flow'];
 const EPS = ['eps_printed', 'eps_printed_post_bonus', 'eps_printed_pre_bonus', 'eps_computed', 'eps_computed_by_us'];
 const nums = (v: any) => (v && typeof v === 'object' ? Object.keys(v).filter(x => typeof v[x] === 'number') : []);
 
+// Pilot, one code (Main, 14 Dec 2026): the free-float line and the published-opinion line on the مالي tab, on COMI alone
+// until the user has seen where they sit. The field has had a reader in the legacy surface only, so on the 2026 tabs a
+// page could carry an honest sentence nobody saw. A figure prints with the disclosure date it came from; a code with no
+// figure prints the sentence that says so in the same place, so a reader cannot tell the two apart except by reading it.
+const PILOT_LIQ = ['COMI'];
+const liqLine = (p: any) => {
+  const t = String(p.liquidity_ar || '').trim() || 'لسه مش موجود: نسبة الأسهم حرة التداول مش معروضة.';
+  return /\d/.test(t) && p.statements_line_date_ar ? t + ' (من ' + String(p.statements_line_date_ar) + ')' : t;
+};
+
 function Margin({ label, ft, key1 }: { label: string; ft: any; key1: string }) {
   const r = ft.revenue, x = ft[key1];
   const ks = nums(r).filter(q => typeof x?.[q] === 'number' && r[q]);
@@ -48,5 +58,10 @@ export function FinancialTab({ p }: { p: any }) {
     {p.statements_line_date_ar ? <p className="sm-u2">{p.statements_line_date_ar}</p> : null}
     {p.cash_assets_line_ar ? <p className="sm-u2">• {p.cash_assets_line_ar}</p> : null}
     {p.financial_tab_bills_ar ? <p className="sm-u2">• {p.financial_tab_bills_ar}</p> : null}
+    {PILOT_LIQ.includes(String(p.code || '')) && <><div className="sm-sec">حرة التداول وآراء منشورة</div>
+      <div className="sm-card">
+        <p className="sm-u2">• {liqLine(p)}</p>
+        <p className="sm-u2">• {String(p.external_coverage_line_ar || 'آراء منشورة: مفيش رأي منشور مجمّع عندنا عن السهم ده.')}</p>
+      </div></>}
   </div>;
 }
