@@ -36,6 +36,23 @@ def ar_date(d):
         return 'التاريخ مش معروف'
 def cairo_time(d, hh=14, mm=30):
     y, m, dd = [int(x) for x in str(d)[:10].split('-')]; return datetime(y, m, dd, hh, mm, tzinfo=ZoneInfo('Africa/Cairo')).isoformat()
+def flow_session_check(flow_last, need):
+    """The flow read-back: a flow_signal.json older than the newest session the signals show is a gap, not a delay.
+
+    The close-build gates (flow_session_guard.py, check_flow_session.py) only cover the build that runs. On 13 December 2026
+    every close-build failed, flow_signal.json stayed on the 10th while prices moved on, and nothing here noticed: the file was
+    read only to stamp the flow status. This is that read-back, and a lag fails the run with both dates named.
+    Returns (message, exit_code); exit_code 1 means the run must fail.
+    """
+    if not need:
+        return (None, 0)
+    if not flow_last:
+        return ('flow_signal.json has no session stamp, but the signals show the %s session' % need, 1)
+    if str(flow_last) < str(need):
+        return ('flow_signal.json session %s is older than the %s session the signals show: the flow signals would be published behind the prices' % (flow_last, need), 1)
+    return (None, 0)
+
+
 MIN_COMPLETE = 0.9     # an official session counts as complete when at least this share of the codes that had a bar the session before also have one
 
 LOOK, VOLX, WIN, MOVE = 60, 3.0, 20, 0.05
@@ -394,7 +411,9 @@ def main():
     miss = [str(pre['date'])] if fresh else []
     fl = load_json('flow_signal.json', {}) or {}
     flow_last = str(fl.get('session') or fl.get('asof') or '') or None
-    flow_fresh = bool(flow_last and flow_last >= (miss[-1] if miss else as_of))   # flow data must reach the newest session we show, the preliminary one included
+    flow_need = miss[-1] if miss else as_of      # the newest session we show, the preliminary one included
+    flow_msg, flow_code = flow_session_check(flow_last, flow_need)
+    flow_fresh = bool(flow_last) and flow_code == 0   # a lag or a missing stamp pauses the flow part, and fails the run at the end
     _nf = sum(1 for v in ((load_json('flow_signal.json', {}) or {}).get('stocks') or {}).values() if isinstance(v, dict) and v.get('volumeFinal') is False)   # codes whose TradingView volume is still not final
     flow = {'status': 'fresh' if flow_fresh else 'paused', 'last_data_date': flow_last, 'source': (('Starta history + stored TradingView closes (volume %s), institutional flow rules' % (('final' if not _nf else 'not final for %d codes' % _nf))) if 'TradingView' in str((load_json('flow_signal.json', {}) or {}).get('source')) else 'Starta (institutional flow rules)'),
             'label_ar': None if flow_fresh else ('إشارات السيولة موقوفة: آخر بيانات %s. بتتحدث لما بيانات البورصة الرسمية توصل.' % ar_date(flow_last)) if flow_last else 'إشارات السيولة موقوفة: آخر بيانات السيولة مش معروفة. بتتحدث لما بيانات البورصة الرسمية توصل.'}
@@ -438,6 +457,10 @@ def main():
         write_json(os.path.join(out_dir, name), obj)
     print('as_of_close %s; ledger %d entries (%d new through %s, %d duplicate ids skipped); provisional %d (%s); flow %s; skipped %s' % (
         as_of, len(en), sum(1 for x in en if x['fired_at'] > done_through), as_of, dup, len(prov), pdate, build['flow']['status'], {d: len(v) for d, v in skipped.items()}))
+    # The files are written first: the flow part is stamped paused, so the reader is told even on the run that fails.
+    if flow_msg:
+        print('::error::' + flow_msg)
+        sys.exit(flow_code)
 
 if __name__ == '__main__':
     main()
