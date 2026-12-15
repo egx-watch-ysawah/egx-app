@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build fairvalue/short_sellable.json from the FRA list, once. Kept as a script so the mapping is reproducible.
+"""one-off: builds fairvalue/short_sellable.json from the FRA list of 13 December 2026; run by hand once, on 15
+December 2026, and not wired to any workflow. Kept as a script so the mapping is reproducible.
 
 The list is 80 securities the FRA approved for lending under the short-selling mechanism from 17 December 2026. The FRA
 release prints issuer NAMES, not tickers, so every code here is a name match and is recorded as one, with the name it
