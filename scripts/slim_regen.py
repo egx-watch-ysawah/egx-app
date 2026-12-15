@@ -46,6 +46,21 @@ for code, s in S['rows'].items():
                 s['price'] = last[4]; s['price_date'] = last[0]      # the store is the authority for the price
             elif isinstance(last, dict) and last.get('close') is not None:
                 s['price'] = last['close']; s['price_date'] = last.get('date')
+    # The price-derived flags follow the price THIS row carries, not the card's. The row takes its price from the store
+    # and its other fields from the card, so a card repriced on 10 December next to a store closed on 14 December left a
+    # 14 December price beside a 10 December percentage (AALR: price 207.99, above_range_pct 156.8, which is 222.64's
+    # number). Same arithmetic as price_sync's own flag pass, deliberately: the slim and the card must not disagree
+    # about what a percentage is measured from.
+    P = s.get('price'); rg = s.get('range') or {}
+    L, H = rg.get('low'), rg.get('high')
+    if isinstance(P, (int, float)) and L and H:
+        mk = 'above' if P > H else 'below' if P < L else 'inside'
+        s['price_marker'] = mk
+        s['above_range_flag'] = (mk == 'above')
+        s['above_range_pct'] = round((P / H - 1) * 100, 1) if mk == 'above' else None
+        s['below_range_pct'] = -round((1 - P / L) * 100, 1) if mk == 'below' else None
+        if mk != 'below' and s.get('below_range_flag'):
+            s['below_range_flag'] = None
     n += before != json.dumps(s, ensure_ascii=False, sort_keys=True)
 open(p, 'w', encoding='utf8').write(json.dumps(S, ensure_ascii=False) + '\n')
 print('rows changed', n)
