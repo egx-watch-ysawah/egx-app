@@ -97,3 +97,13 @@ not a dating bug with a few exceptions: it means «النهارده» was decora
 fix is to find out what the date is, not to pass a parameter and hope. So when a sentence decorates a number with a time
 word, the first question is what date that number actually has, and "we do not know" is a finding rather than a reason to
 fall back to a vaguer word. `آخر جلسة` was exactly that fallback, and it asserted a session relationship the page did not have.
+
+## Rule 22 - two correct checks that never meet (15 Dec 2026)
+On 15 December the 09:08Z build was green, published an unchanged tree and skipped every data step. The publish guard, added
+that morning, passed it and was right to: at 11:08 Cairo the last completed session was 14 December and the store was on
+14 December. The guard answered "is the published data as new as it should be". The run answered "I published nothing new".
+Both answers were true, and nothing in the pipeline put them next to each other, so a run that refreshed nothing looked
+exactly like a run that refreshed everything.
+That is not a missing check. It is two correct checks that never meet, and it is the failure mode to look for before adding
+a third: when a new guard answers its own question correctly, ask which other question, answered correctly elsewhere, would
+make this one's green misleading.
