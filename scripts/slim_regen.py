@@ -46,21 +46,37 @@ for code, s in S['rows'].items():
                 s['price'] = last[4]; s['price_date'] = last[0]      # the store is the authority for the price
             elif isinstance(last, dict) and last.get('close') is not None:
                 s['price'] = last['close']; s['price_date'] = last.get('date')
-    # The price-derived flags follow the price THIS row carries, not the card's. The row takes its price from the store
+    # Status follows THIS row's band, not the card's. The row takes its band from ranges.json and its status from the
+    # card, so a band the guard withdrew (13 December 2026, seven codes) left the card saying "range" beside a row with
+    # range null: a page claiming a band it cannot print, and 4z comparing two identically-produced files would go green
+    # over it. A row with no band cannot be "range". recorded_point claims no band either, so where the card records a
+    # point the label stays (FIRE, PRCL, RAKT: restructuring, negative equity, liquidation) - it cannot contradict a row
+    # that carries no band.
+    rg = s.get('range') if isinstance(s.get('range'), dict) else {}
+    L, H = rg.get('low'), rg.get('high')
+    if isinstance(L, (int, float)) and isinstance(H, (int, float)):
+        s['status'] = 'range'
+    elif d.get('status') == 'recorded_point':
+        s['status'] = 'recorded_point'
+    else:
+        s['status'] = 'no_range'
+    # The band-derived fields follow the price THIS row carries, not the card's. The row takes its price from the store
     # and its other fields from the card, so a card repriced on 10 December next to a store closed on 14 December left a
     # 14 December price beside a 10 December percentage (AALR: price 207.99, above_range_pct 156.8, which is 222.64's
     # number). Same arithmetic as price_sync's own flag pass, deliberately: the slim and the card must not disagree
-    # about what a percentage is measured from.
-    P = s.get('price'); rg = s.get('range') or {}
-    L, H = rg.get('low'), rg.get('high')
-    if isinstance(P, (int, float)) and L and H:
+    # about what a percentage is measured from. No band, no marker and no percentage: a stale one copied from the card
+    # (ELWA: below_range_pct -64.5, measured at 1.02 against a 2.87 low the row no longer carries) is cleared with it.
+    P = s.get('price')
+    if s['status'] == 'range' and isinstance(P, (int, float)):
         mk = 'above' if P > H else 'below' if P < L else 'inside'
-        s['price_marker'] = mk
-        s['above_range_flag'] = (mk == 'above')
-        s['above_range_pct'] = round((P / H - 1) * 100, 1) if mk == 'above' else None
-        s['below_range_pct'] = -round((1 - P / L) * 100, 1) if mk == 'below' else None
-        if mk != 'below' and s.get('below_range_flag'):
-            s['below_range_flag'] = None
+        vals = {'price_marker': mk, 'above_range_flag': (mk == 'above'),
+                'above_range_pct': round((P / H - 1) * 100, 1) if mk == 'above' else None,
+                'below_range_pct': -round((1 - P / L) * 100, 1) if mk == 'below' else None}
+        if mk != 'below': vals['below_range_flag'] = None
+    else:
+        vals = {'price_marker': None, 'above_range_flag': False, 'above_range_pct': None, 'below_range_pct': None, 'below_range_flag': None}
+    for k, v in vals.items():
+        if k in s: s[k] = v   # a key the row does not carry is not added: the file's shape stays what the reader reads
     n += before != json.dumps(s, ensure_ascii=False, sort_keys=True)
 open(p, 'w', encoding='utf8').write(json.dumps(S, ensure_ascii=False) + '\n')
 print('rows changed', n)
