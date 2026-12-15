@@ -5927,8 +5927,8 @@
    "bases": {
     "eps_base": 3.5936,
     "eps_source": "inputs",
-    "bvps_base": null,
-    "bvps_source": null
+    "bvps_base": 22.42,
+    "bvps_source": "equity 4,251,488,519 parent at 2026-09-30 (note 22) over 189,630,000 shares in issue at that date; an increase to 225,000,000 was resolved by the general assembly on 2026-03-30 and registration was still in progress at the balance-sheet date"
    },
    "slots_used": {
     "price": 1,
