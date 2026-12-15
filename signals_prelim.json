@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T11:51:41+02:00",
+ "generated_at": "2026-12-15T12:01:44+02:00",
  "session_date": "2026-12-15",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 221,
+ "checked": 220,
  "entries": [
   {
    "code": "AIFI",
@@ -23,13 +23,30 @@
    "prev_close": 2.7,
    "live_price": 2.71,
    "print_time": "2026-12-15T11:00:24+02:00",
-   "seen_at": "2026-12-15T11:51:08+02:00",
+   "seen_at": "2026-12-15T11:56:30+02:00",
    "state": "مبدئية"
+  },
+  {
+   "code": "EGCH",
+   "name_ar": "كيما",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 9.33,
+   "live_price": 9.17,
+   "print_time": "2026-12-15T11:51:14+02:00",
+   "seen_at": "2026-12-15T12:01:32+02:00",
+   "state": "مبدئية",
+   "rsi": 29.8
   }
  ],
  "pending": {
-  "EGCH|rsi30": {
-   "ut": 1797328274,
+  "FTNS|rsi30": {
+   "ut": 1797328797,
+   "n": 1
+  },
+  "GGRN|rsi30": {
+   "ut": 1797328892,
    "n": 1
   }
  }
