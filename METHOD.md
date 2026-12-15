@@ -61,3 +61,12 @@ numbers in slots has to know which is which, and getting it wrong inflates the c
 version of the card number basis check read every argument as a printed figure and reported 1,766 unsupported literals
 where the honest number was 1,252. A control slot (`{if:...}`) prints nothing at all. MPRC's 21.75 shipped as the
 parameter of a slot, which is why this distinction is a rule and not a footnote.
+
+## Rule 18 - a workflow change is a browser job, not a token job (15 Dec 2026)
+The repo token we hold works for data and code and returns 403 on any tree that contains `.github/workflows`. That is
+not a temporary permission gap: it is the token's scope, and it means every workflow change in this repo goes through the
+browser, which is slower and needs a session. So a workflow change is never the cheap option. When the same outcome can be
+reached inside a script the build already runs, do it in the script. Written down because the next person will try the
+token first, lose an hour, and conclude the repo is broken.
+Corollary, from the same day: a check that reports is safe to wire without a review, because it cannot cost a publish.
+Promote a reporting check to blocking only after it has run clean on five builds, and say when it has.
