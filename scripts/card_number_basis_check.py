@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""Card number basis check.
+
+Every numeric literal printed inside a rendered card sentence must be either a
+slot (``{price:3}``, ``{pe:1}``) or a value the card also carries somewhere it
+can be traced: a structured field (range, multiples, eps.base, price, ...) or a
+basis string (eps.basis, basis). A hardcoded number with no basis anywhere is a
+figure the card cannot account for, which is how MPRC printed a book value per
+share of 21.75 that implied 195.47 million shares, a count that exists in no
+filing.
+
+The unit is the rendered sentence, because that is what a reader sees. Slots are
+skipped, but a slot that carries a hardcoded parameter (``{x_vs:2:21.75}``) is
+not: that parameter is itself a literal that has to be supported.
+
+Usage:
+  python3 scripts/card_number_basis_check.py .                 # report
+  python3 scripts/card_number_basis_check.py . --check         # exit 1 on findings
+  python3 scripts/card_number_basis_check.py . --json          # machine readable
+  python3 scripts/card_number_basis_check.py . --baseline FILE # findings not in baseline
+"""
+
+import json
+import os
+import re
+import sys
+
+SENTENCE_FIELDS = ("headline_ar", "method_ar", "confidence_ar")
+LIST_FIELDS = ("lines_ar",)
+
+SLOT = re.compile(r"\{[^{}]*\}")
+URL = re.compile(r"https?://\S+")
+NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+MONTHS = (
+    "يناير", "فبراير", "مارس", "أبريل", "ابريل", "مايو", "يونيو",
+    "يوليو", "أغسطس", "اغسطس", "سبتمبر", "أكتوبر", "اكتوبر",
+    "نوفمبر", "ديسمبر",
+)
+
+
+def as_number(tok):
+    try:
+        return round(float(tok.replace(",", "")), 6)
+    except ValueError:
+        return None
+
+
+def literal_numbers(text):
+    """Numbers a reader sees: dates and years excluded, slots removed."""
+    text = URL.sub(" ", text)
+    text = SLOT.sub(" ", text)
+    found = {}
+    for m in NUM.finditer(text):
+        tok = m.group(0)
+        value = as_number(tok)
+        if value is None:
+            continue
+        after = text[m.end():m.end() + 14].lstrip()
+        if any(after.startswith(month) for month in MONTHS):
+            continue  # a day of a month, not a figure
+        if 1900 <= value <= 2100 and "." not in tok and "," not in tok:
+            continue  # a year
+        found.setdefault(value, tok)
+    return found
+
+
+def slot_parameters(text):
+    """Numbers carried inside slots, which are literals too."""
+    found = {}
+    for slot in SLOT.findall(text):
+        for tok in re.findall(r":(\d[\d,]*(?:\.\d+)?)", slot):
+            value = as_number(tok)
+            if value is not None:
+                found.setdefault(value, tok)
+    return found
+
+
+def basis_numbers(obj, acc=None):
+    """Every number the card carries outside its rendered sentences."""
+    if acc is None:
+        acc = []
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            if key in SENTENCE_FIELDS or key in LIST_FIELDS:
+                continue
+            basis_numbers(value, acc)
+    elif isinstance(obj, list):
+        for value in obj:
+            basis_numbers(value, acc)
+    elif isinstance(obj, str):
+        for tok in NUM.findall(obj):
+            value = as_number(tok)
+            if value is not None:
+                acc.append(value)
+    elif isinstance(obj, (int, float)) and not isinstance(obj, bool):
+        acc.append(round(float(obj), 6))
+    return acc
+
+
+def decimals(tok):
+    tok = tok.replace(",", "")
+    return len(tok.split(".", 1)[1]) if "." in tok else 0
+
+
+def supported(value, tok, basis):
+    """A printed literal is supported when a carried number rounds to it."""
+    ndp = decimals(tok)
+    for carried in basis:
+        if round(carried, ndp) == value:
+            return True
+    return False
+
+
+def rendered_sentences(fields):
+    out = []
+    for key in SENTENCE_FIELDS:
+        value = fields.get(key)
+        if isinstance(value, str) and value.strip():
+            out.append((key, value))
+    for key in LIST_FIELDS:
+        for i, value in enumerate(fields.get(key) or []):
+            if isinstance(value, str) and value.strip():
+                out.append((f"{key}[{i}]", value))
+    return out
+
+
+def load_json(path):
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def card_files(root):
+    """code -> merged dict of the card's structured data."""
+    cards = {}
+    for rel in ("studies_rest/studies_rest/pb",):
+        base = os.path.join(root, rel)
+        if not os.path.isdir(base):
+            continue
+        for name in sorted(os.listdir(base)):
+            if not name.endswith(".json"):
+                continue
+            code = name[:-5]
+            try:
+                cards[code] = load_json(os.path.join(base, name))
+            except Exception:
+                continue
+    for rel, key in (("fairvalue/ranges.json", "rows"), ("fairvalue/inputs.json", "rows")):
+        path = os.path.join(root, rel)
+        if not os.path.isfile(path):
+            continue
+        try:
+            data = load_json(path)
+        except Exception:
+            continue
+        rows = data.get(key) or {}
+        if isinstance(rows, dict):
+            for code, row in rows.items():
+                if isinstance(row, dict):
+                    cards.setdefault(code, {})
+                    cards[code].setdefault("_plan", row)
+    return cards
+
+
+def run(root):
+    templates_path = os.path.join(root, "fairvalue/card_templates.json")
+    templates = load_json(templates_path)
+    rows = templates.get("rows") or {}
+    cards = card_files(root)
+
+    findings = []
+    checked_sentences = 0
+    checked_literals = 0
+    for code in sorted(rows):
+        row = rows[code] or {}
+        fields = row.get("fields") or {}
+        basis = basis_numbers(cards.get(code) or {})
+        for where, sentence in rendered_sentences(fields):
+            checked_sentences += 1
+            needed = dict(literal_numbers(sentence))
+            needed.update(slot_parameters(sentence))
+            for value, tok in sorted(needed.items()):
+                checked_literals += 1
+                if supported(value, tok, basis):
+                    continue
+                findings.append({
+                    "code": code,
+                    "where": where,
+                    "literal": tok,
+                    "sentence": sentence[:220],
+                })
+    return {
+        "templates": templates_path,
+        "cards_with_sentences": len(rows),
+        "sentences_checked": checked_sentences,
+        "literals_checked": checked_literals,
+        "findings": findings,
+        "codes_with_findings": len({f["code"] for f in findings}),
+    }
+
+
+def main(argv):
+    root = "."
+    mode_check = "--check" in argv
+    mode_json = "--json" in argv
+    baseline_path = None
+    if "--baseline" in argv:
+        baseline_path = argv[argv.index("--baseline") + 1]
+    for arg in argv[1:]:
+        if not arg.startswith("--") and arg not in (baseline_path,):
+            root = arg
+            break
+
+    result = run(root)
+    findings = result["findings"]
+
+    if baseline_path:
+        known = set()
+        if os.path.isfile(baseline_path):
+            for entry in load_json(baseline_path).get("entries") or []:
+                known.add((entry.get("code"), entry.get("where"), str(entry.get("literal"))))
+        findings = [f for f in findings if (f["code"], f["where"], f["literal"]) not in known]
+        result["findings"] = findings
+        result["codes_with_findings"] = len({f["code"] for f in findings})
+
+    if mode_json:
+        print(json.dumps(result, ensure_ascii=False, indent=1))
+    else:
+        print(f"card number basis check: {result['sentences_checked']} sentences, "
+              f"{result['literals_checked']} literals, {len(findings)} without a basis "
+              f"across {result['codes_with_findings']} cards")
+        by_code = {}
+        for f in findings:
+            by_code.setdefault(f["code"], []).append(f)
+        for code in sorted(by_code):
+            items = by_code[code]
+            shown = ", ".join(sorted({f["literal"] for f in items}))[:160]
+            print(f"  {code}: {len(items)} literals without a basis -> {shown}")
+
+    if mode_check and findings:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
