@@ -84,6 +84,28 @@ class PublishGuard(unittest.TestCase):
         self.assertIn("::warning::", out)
         self.assertIn("without running its data steps", out)
 
+    def test_positional_root_is_accepted_the_way_daily_yml_calls_it(self):
+        # The build step runs `python3 scripts/publish_guard.py .` and used to die on argparse before it read the store:
+        # every build after the step landed went red on a usage error, so nothing deployed. The positional root is the
+        # shape the workflow uses, and a stale store passed positionally must still fail.
+        root = build_root("2026-12-14")
+        try:
+            out = subprocess.run([sys.executable, SCRIPT, root, "--now", "2026-12-15T09:08:00Z", "--event", "workflow_run"],
+                                 capture_output=True, text=True)
+        finally:
+            shutil.rmtree(root)
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertIn("store_as_of_max=2026-12-14", out.stdout)
+
+        stale = build_root("2026-12-11")
+        try:
+            out = subprocess.run([sys.executable, SCRIPT, stale, "--now", "2026-12-15T09:08:00Z", "--event", "workflow_run"],
+                                 capture_output=True, text=True)
+        finally:
+            shutil.rmtree(stale)
+        self.assertEqual(out.returncode, 1, out.stdout + out.stderr)
+        self.assertIn("publish guard:", out.stderr or out.stdout)
+
     def test_missing_store_is_its_own_exit(self):
         root = tempfile.mkdtemp(prefix="pubguard-")
         try:
