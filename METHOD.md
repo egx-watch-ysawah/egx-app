@@ -35,3 +35,21 @@ dedupes (no re-fire within five sessions). VLMRA fired on 26 November - its comb
 2026-11-26 - and the 10 December file itself names it with lastFire 2026-11-26 and sessionsSinceLastFire 10. A rebuild that read
 only session files dropped VLMRA, and would drop every other code the snapshot left out. Three sources agree on that fire: the
 per-code combo file, the session file's own row, and the store bar the signal was computed on.
+
+## Card rule 15 - count the column pairs before reading a figure (15 Dec 2026)
+On a scanned statement, count the column pairs on the page and name which pair was taken, beside the figure. MPRC's
+page 6 carries four pairs, 9M 2026, 9M 2025, Q3 2026 and Q3 2025, and the nine-month profit was read off the wrong pair
+and reported as a defect six times the size of the real one. A four-column page read as two is invisible from the numbers
+alone, which is why the count is printed rather than trusted. The same statement distinguishes profit from total
+comprehensive income; both appeared in that filing, and they are not the same line.
+
+## Card rule 16 - open the card's own basis fields first (15 Dec 2026)
+On any question about a card figure, the first thing opened is the card's own account of that figure, before any
+arithmetic of my own: the basis fields it carries (`eps.basis`, `basis`, `multiples`, `open_caveats`) and, for a number
+printed inside a sentence, the template line that prints it, because a slot like `{pe:1}` or `{x_vs:2:21.75}` is computed
+at render and its printed value can be stale while the formula is right.
+Twice on 15 December a correction was reported to main before those fields were read: MPRC's EPS 3.59 was reported as
+3.47 because the FX gain was removed gross rather than after tax as `eps.basis` states, and the band was reported as
+about to move when it was correct all along. Both retractions would have been stopped at source by reading the basis
+first. A figure with no basis field at all is a different finding from a figure whose basis does not reproduce: the first
+is an unsupported number and gets corrected to the statement, the second is a defect in the derivation.
