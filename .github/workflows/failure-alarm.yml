@@ -52,6 +52,9 @@ jobs:
       - name: Name the red run, its failing step, its head and the build the site is still serving
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # gh has no git remote here: this job never checks out, so without GH_REPO every gh issue command dies with
+          # "fatal: not a git repository" and the alarm goes red instead of filing. Proven on run 49486051563, 15 Dec.
+          GH_REPO: ${{ github.repository }}
         run: |
           set -u
           WF="${{ github.event.workflow_run.name }}"
