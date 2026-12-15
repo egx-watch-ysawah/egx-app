@@ -1,6 +1,6 @@
 {
  "price_session": "2026-12-15",
- "generated_utc": "2026-12-15T15:08:39Z",
+ "generated_utc": "2026-12-15T16:33:55Z",
  "source": "TradingView scanner egypt/scan (single source, not cross-checked, reuse terms unverified)",
  "expected_session": "2026-12-15",
  "up_to_date": true,
@@ -138,7 +138,7 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.317348873130662,
+    10.02695233871243,
     25.555555555555554
    ],
    "comparable_pe": false,
@@ -1409,7 +1409,7 @@
    "feed_industry": "Movies/Entertainment",
    "price_session": "2026-12-15",
    "price": 30.49,
-   "pb": 1.4,
+   "pb": 1.66,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -1684,11 +1684,11 @@
    "price": 271.15,
    "pb": 3.3,
    "pe": 7.22,
-   "n_pb": 1,
+   "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    6.316213549473023,
+    5.785772955798861,
     6.316213549473023
    ],
    "range_pb_kind": "min_max",
@@ -2387,7 +2387,7 @@
    "feed_industry": "Hotels/Resorts/Cruise lines",
    "price_session": "2026-12-15",
    "price": 84.93,
-   "pb": 8.82,
+   "pb": 9.18,
    "pe": null,
    "n_pb": 4,
    "median_pb": 3.43,
@@ -2587,7 +2587,7 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.317348873130662,
+    10.02695233871243,
     25.555555555555554
    ],
    "comparable_pe": false,
@@ -2659,8 +2659,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.317348873130662,
-    10.317348873130662
+    10.02695233871243,
+    10.02695233871243
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2819,7 +2819,7 @@
    "feed_industry": "Steel",
    "price_session": "2026-12-15",
    "price": 6.41,
-   "pb": null,
+   "pb": 5.79,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -2829,7 +2829,7 @@
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
    "comparable_pb": false,
    "range_pb_show": false,
-   "reason_pb": "no_own_figure",
+   "reason_pb": "no_peers",
    "n_pe": 0,
    "median_pe": null,
    "vs_pe": null,
@@ -2840,9 +2840,9 @@
    "quality_pb": "none",
    "quality_pe": "none",
    "quality": "none",
-   "quality_reason": "no_own_figure",
+   "quality_reason": "no_peers",
    "pe_secondary": false,
-   "note": "Group is the feed industry (Steel, steel producers) and is not widened. The feed has no own P/B for this stock. The feed has no own P/E for this stock."
+   "note": "Group is the feed industry (Steel, steel producers) and is not widened. Fewer than 3 peers with a P/B in the feed group, so no P/B comparison. The feed has no own P/E for this stock."
   },
   "KABO": {
    "group": "Apparel/Footwear",
@@ -3035,8 +3035,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.395471027899061,
-    12.395471027899061
+    10.561160151324085,
+    10.561160151324085
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3269,7 +3269,7 @@
    "pb": 0.55,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 6.14,
+   "median_pb": 6.31,
    "vs_pb": "cheaper",
    "range_pb": [
     3.4151002006732396,
@@ -3341,7 +3341,7 @@
    "pb": 3.45,
    "pe": 11.69,
    "n_pb": 4,
-   "median_pb": 6.12,
+   "median_pb": 6.3,
    "vs_pb": "cheaper",
    "range_pb": [
     0.5533057072895083,
@@ -3378,7 +3378,7 @@
    "vs_pb": "dearer",
    "range_pb": [
     0.5533057072895083,
-    8.82021223343601
+    9.177533898414977
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4037,7 +4037,7 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.317348873130662,
+    10.02695233871243,
     25.555555555555554
    ],
    "comparable_pe": false,
@@ -4684,10 +4684,13 @@
    "price": 23.42,
    "pb": null,
    "pe": null,
-   "n_pb": 0,
+   "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
-   "range_pb": null,
+   "range_pb": [
+    5.785772955798861,
+    5.785772955798861
+   ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
    "comparable_pb": false,
@@ -4730,7 +4733,7 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.317348873130662,
+    10.02695233871243,
     25.555555555555554
    ],
    "comparable_pe": false,
@@ -4904,7 +4907,7 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.317348873130662,
+    10.02695233871243,
     25.555555555555554
    ],
    "comparable_pe": false,
@@ -5228,7 +5231,7 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.317348873130662,
+    10.02695233871243,
     25.555555555555554
    ],
    "comparable_pe": false,
@@ -5246,8 +5249,8 @@
    "feed_industry": "Real Estate Development",
    "price_session": "2026-12-15",
    "price": 0.269,
-   "pb": 2.15,
-   "pe": 29.24,
+   "pb": 1.98,
+   "pe": 30.22,
    "n_pb": 25,
    "median_pb": 2.47,
    "vs_pb": "cheaper",
@@ -5405,7 +5408,7 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.317348873130662,
+    10.02695233871243,
     25.555555555555554
    ],
    "comparable_pe": false,
@@ -5441,7 +5444,7 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.317348873130662,
+    10.02695233871243,
     25.555555555555554
    ],
    "comparable_pe": false,
@@ -5546,7 +5549,7 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.317348873130662,
+    10.02695233871243,
     25.555555555555554
    ],
    "comparable_pe": false,
@@ -5600,8 +5603,8 @@
    "feed_industry": "Investment Banks/Brokers",
    "price_session": "2026-12-15",
    "price": 29.39,
-   "pb": 3.72,
-   "pe": 10.32,
+   "pb": 3.67,
+   "pe": 10.03,
    "n_pb": 9,
    "median_pb": 2.4,
    "vs_pb": "dearer",
@@ -5687,7 +5690,7 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.317348873130662,
+    10.02695233871243,
     25.555555555555554
    ],
    "comparable_pe": false,
@@ -5897,7 +5900,7 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.317348873130662,
+    10.02695233871243,
     25.555555555555554
    ],
    "comparable_pe": false,
@@ -6259,5 +6262,5 @@
    "card_price_note": "card price 12.36 on 2026-12-10; this row is the live scan session 2026-12-15"
   }
  },
- "checked_utc": "2026-12-15T15:08:39Z"
+ "checked_utc": "2026-12-15T16:33:55Z"
 }
