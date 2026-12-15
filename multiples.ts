@@ -191,9 +191,12 @@ export function unbackedFigures(sentence: string, carried: number[]): string[] {
     if (!FIG_UNIT.test(after)) continue;                                            // not a figure with a unit
     const ndp = tok.indexOf('.') >= 0 ? tok.split('.')[1].length : 0;
     const f = Math.pow(10, ndp);
-    // a carried 15.481901 supports a printed 15.482 (rounded) and a printed 15.481 (truncated): both are the same
-    // figure shown shorter. Anything else is a number the card does not carry.
-    if (!carried.some(c => Math.round(c * f) / f === value || Math.trunc(c * f + 1e-9) / f === value)) bad.push(tok);
+    // A carried 15.481901 supports a printed 15.482 (rounded) and a printed 15.481 (truncated): the same figure shown
+    // shorter. Truncation is allowed only across DECIMAL places, with the integer part identical, so a carried
+    // 12,970,000,000 printed as 12,970 is a mismatch by three orders of magnitude and not a shorter rendering of the
+    // same number. Rounded matching has no such allowance: it has to agree at the printed precision.
+    const same = (c: number) => Math.round(c * f) / f === value || (ndp > 0 && Math.trunc(c) === Math.trunc(value) && Math.trunc(c * f + 1e-9) / f === value);
+    if (!carried.some(same)) bad.push(tok);
   }
   return bad;
 }
