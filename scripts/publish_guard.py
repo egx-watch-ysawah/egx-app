@@ -66,11 +66,16 @@ def store_state(root):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
+    # daily.yml calls this as `publish_guard.py .`, so the root also arrives positionally. Both shapes run the same
+    # check; accepting the positional is what stops the build failing on argparse instead of on stale data.
+    ap.add_argument("root_path", nargs="?", default=None, help="root, when the caller passes it positionally")
     ap.add_argument("--now", default=None, help="UTC instant, e.g. 2026-12-15T09:08:00Z")
     ap.add_argument("--event", default=os.environ.get("GITHUB_EVENT_NAME") or "unknown")
     ap.add_argument("--grace-hours", type=int, default=GRACE_HOURS)
     ap.add_argument("--data-steps", default=os.environ.get("PUBLISH_GUARD_DATA_STEPS") or "", help="outcome of the refresh step, when the workflow passes it")
     args = ap.parse_args(argv)
+    if args.root_path:
+        args.root = args.root_path
 
     if args.now:
         now = datetime.fromisoformat(args.now.replace("Z", "+00:00"))
