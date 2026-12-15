@@ -71,4 +71,23 @@ M.clearBadTemplates();
   assert.equal(M.badTemplates().length, 0, JSON.stringify(M.badTemplates()));
 }
 
-console.log('multiples basis guard: ok (4 cases)');
+// 5. a scale change is not truncation: a carried 12,970,000,000 printed as 12,970 falls back
+M.clearBadTemplates();
+{
+  const d = JSON.parse(JSON.stringify(base));
+  d.lines_ar = ['السطر القديم.'];
+  const r = M.fillTemplatePb(d, { templated: true, fields: { headline_ar: 'السعر {price:2} جوه النطاق.', lines_ar: ['الأرباح 12,970 مليون جنيه.'] }, bases: { profit: 12970000000 } }, sr, irow);
+  assert.equal(r.card.lines_ar[0], 'السطر القديم.', 'a figure three orders of magnitude smaller than the carried one falls back');
+  assert.equal(M.badTemplates().length, 1, JSON.stringify(M.badTemplates()));
+}
+
+// 6. the same figure truncated across decimals still renders
+M.clearBadTemplates();
+{
+  const d = JSON.parse(JSON.stringify(base));
+  const r = M.fillTemplatePb(d, { templated: true, fields: { headline_ar: 'السعر {price:2} جوه النطاق.', lines_ar: ['صافي الربح 15.481 مليون جنيه.'] }, bases: { profit_m: 15.481901 } }, sr, irow);
+  assert.equal(r.card.lines_ar[0], 'صافي الربح 15.481 مليون جنيه.');
+  assert.equal(M.badTemplates().length, 0, JSON.stringify(M.badTemplates()));
+}
+
+console.log('multiples basis guard: ok (6 cases)');
