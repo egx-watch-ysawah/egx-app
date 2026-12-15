@@ -61,6 +61,17 @@ class CardNumberBasisCheck(unittest.TestCase):
             shutil.rmtree(root)
         self.assertIn("21.75", {f["literal"] for f in result["findings"]})
 
+    def test_format_spec_is_not_a_literal(self):
+        # {price:3} prints the card's own price at three decimals; the 3 is a
+        # format spec, not a figure, and must not be flagged.
+        card = {"range": {"low": 32.0, "base": 49.2, "high": 71.9}}
+        root = build_root(card, ["السعر {price:3} والنطاق 32.0 إلى 71.9."])
+        try:
+            result = self.run_check(root)
+        finally:
+            shutil.rmtree(root)
+        self.assertEqual(result["findings"], [], result["findings"])
+
     def test_carried_value_passes_including_a_rounded_one(self):
         card = {"range": {"low": 32.0, "base": 49.2, "high": 71.9}, "eps": {"base": 3.5936},
                 "multiples": {"low": 8.9, "base": 13.7, "high": 20.0}}
