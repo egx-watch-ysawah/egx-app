@@ -70,3 +70,12 @@ reached inside a script the build already runs, do it in the script. Written dow
 token first, lose an hour, and conclude the repo is broken.
 Corollary, from the same day: a check that reports is safe to wire without a review, because it cannot cost a publish.
 Promote a reporting check to blocking only after it has run clean on five builds, and say when it has.
+
+## Rule 19 - a cron is a request, not a promise (15 Dec 2026)
+On 14 December 2026 the close-build workflow's 13:40Z and 14:40Z crons produced no run at all; the only schedule-triggered
+run that day was 15:34Z, and the last one before that was 13 December. The YAML was correct throughout, and the workflow's
+state was active. So any step that assumes "the build will have run by now" is assuming something nobody can guarantee, and
+the only honest answer to "is it scheduled to fire" is the record of what fired, not the file that asks for it.
+Consequence, applied the same day: `scripts/publish_guard.py` in `daily.yml` asks whether the store a build is about to
+publish is as new as the last session that had closed when it ran, instead of trusting that some earlier run refreshed it,
+and the 15:45 Cairo check reads the Actions record for a run rather than the cron.
