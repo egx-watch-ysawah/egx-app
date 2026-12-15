@@ -273,7 +273,9 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
     # The card pass owns every price-derived number and flag: price claims, distance outside the range, book and
     # earnings multiples, book percent, market cap, marker and above/below flags. It runs here, in the same pass that
     # moves the price, for every card with no per-card list, so a repricing cannot update one field and miss another.
-    _ch, _pr, _T = ps.sync_card(d, inp.get(code), code)
+    # old[0] is the price this card carried before this move: the price its printed multiples were computed at, so a
+    # multiple the pass has never rewritten can still be traced to its base exactly instead of by a window.
+    _ch, _pr, _T = ps.sync_card(d, inp.get(code), code, old[0])
     for _c in _ch: log['text_changed'].append([code, '%s:%s' % (_c[0], _c[3])])
     if _pr: log.setdefault('price_sync_hold', []).append([code, _pr])
     if old != (d['price'], d['price_marker'], d['price_date']) or [x for x in log['text_changed'] if x[0] == code]:

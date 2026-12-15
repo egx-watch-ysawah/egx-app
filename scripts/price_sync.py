@@ -9,6 +9,7 @@ The catalogue (every shape, no per-card list):
   price claim        السعر X / السهم عند X / الإقفال X             -> the card's price
   distance outside   بحوالي N% against the high, the low or the middle of the card's own range
   book multiple      N مرة القيمة الدفترية / الدفاتر               -> price / book value per share
+  book multiple      N على القيمة الدفترية / N على الربح المحوّل لسنة (the same ratios, the wording COSG, MEPA and DTPP use)
   book percent       N% من القيمة الدفترية [بعد الخصم]             -> 100 x price / book value per share
   price vs book      السعر أعلى/أقل من القيمة الدفترية (B) بحوالي N%
   earnings multiple  N مرة الأرباح / الربح / الربح المحوّل لسنة    -> price / earnings per share
@@ -50,6 +51,27 @@ def same(x, lit, rel=0.0):
 def same_m(x, lit):
     """a multiple or a ratio: the printed rounding, plus a hair for the base's own rounding"""
     return same(x, lit, rel=0.002)
+# How far the price a printed multiple implies (the multiple x its base) may sit from the card's price when no price
+# the card carries explains the multiple exactly. This is the guard, not the rule. It accepts a multiple written at
+# the previous session's price (COSG: 1.86 x 0.7026 = 1.307 against 1.34, 2.5% away) and refuses a historical claim
+# about a different price (MEPA: 3.46 x 0.3497 = 1.21 against 1.28, 5.5% away), so the historical number keeps its own
+# value instead of being rewritten to today's. pb_reprice passes the previous price, which settles the base exactly;
+# this window is what is left for a run that has no previous price (price_sync.py on its own).
+IMPLIED_WINDOW = 0.05
+# One-stock pilot window, 15 December 2026: the new base rule and the "على" wording shape are applied to these codes
+# only, because a new base rule that changes 28 published numbers belongs behind a pilot that has been read on the live
+# page first. The follow-up commit empties this set; until then every other card behaves exactly as it did before.
+PILOT_CODES = {'MEPA', 'COSG'}
+
+def implied_price(lit, base, kind):
+    """the price a printed figure implies at that base: the multiple x the base, or a book percent of it."""
+    try:
+        v = num(lit)
+    except (TypeError, ValueError):
+        return None
+    if not base or base <= 0:
+        return None
+    return v / 100.0 * base if kind == 'book_pct' else v * base
 def fmt_price(p):
     """the card's price as stored: 2 decimals from 1 up, the real tick decimals (2 to 4) below 1"""
     s = repr(round(float(p), 4)); real = len(s.split('.')[1]) if '.' in s else 0
@@ -142,7 +164,7 @@ def _dir_pct(P, ref, L, B, H):
     if ref == 'base' and B: return (P / B - 1) * 100 if P > B else (1 - P / B) * 100
     return None
 
-def scan(d, inp):
+def scan(d, inp, prev_price=None):
     """every price-derived claim with what it must print at the card's price, and why it can be trusted.
     A claim lives in a clause that names the price. Its base is the one that reproduces the printed figure at the
     price that clause prints (or at the card's text price); a base the clause itself names is trusted outright."""
@@ -151,6 +173,8 @@ def scan(d, inp):
         try: P = float(P.replace(',', ''))
         except ValueError: P = None
     if not isinstance(P, (int, float)): return [], ['no numeric price'], None
+    prev = prev_price if isinstance(prev_price, (int, float)) and prev_price > 0 else None
+    pilot = not PILOT_CODES or str(d.get('code') or '').upper() in PILOT_CODES
     rg = d.get('range') or {}
     L, B, H = rg.get('low'), rg.get('base'), rg.get('high')
     bvps, eps = card_bases(d, inp)
@@ -228,6 +252,33 @@ def scan(d, inp):
                 raw.append(dict(field=fname, lit=m.group(1), kind=kind, expected=None, start=off + m.start(1),
                                 end=off + m.end(1), sent=sent, anchored=False, base=None, ps=ps, cands=cands,
                                 explicit=bool(find_bvps_printed(sent)), f=lambda p, b: p / b))
+            # 3c. the "على" wording: "N على القيمة الدفترية" and "N على الربح المحوّل لسنة". The catalogue covered
+            # "N مرة القيمة الدفترية" and "N مرة الأرباح" but not this wording, so these sentences kept the multiple
+            # computed at an earlier price while the price claim in the same sentence moved: on 14 December COSG
+            # printed "السعر 1.34 يعني حوالي 1.86 على القيمة الدفترية" with 1.34 / 0.7026 = 1.91. Same base rule as
+            # the "مرة" shapes, and a bound ("ما تداولش تحت 3.46") is not this card's multiple, so it is skipped.
+            for m in (re.finditer(NUMRE + r'\s*على\s+القيمة\s+الدفتري(?:ة|ه)', sent) if pilot else ()):
+                cl = _clause(sent, m.start()); ps = _price_in(cl) or _price_in(sent) or (T if re.search(r'السعر|السهم\s+عند', cl) else None)
+                # the sentence, not only the clause: a peer table prints other companies' multiples in its own clauses
+                if PEER.search(sent) or SCEN.search(sent): continue
+                if BOUND.search(sent[max(0, m.start() - 12):m.start()]): continue
+                cands = []
+                if 'بعد الخصم' in cl and after_bvps: cands.append(('after', after_bvps))
+                for b in [num(x) for x in re.findall(r'([\d.,]+)\s*جنيه', sent)] + [find_bvps_printed(sent), plain_bvps, bvps]:
+                    if b and b > 0: cands.append(('printed', b))
+                raw.append(dict(field=fname, lit=m.group(1), kind='book_x', expected=None, start=off + m.start(1),
+                                end=off + m.end(1), sent=sent, anchored=False, base=None, ps=ps, cands=cands,
+                                explicit=bool(find_bvps_printed(sent) or ('بعد الخصم' in cl and after_bvps)),
+                                f=lambda p, b: p / b))
+            for m in (re.finditer(NUMRE + r'\s*على\s+الربح\s+المحوّل\s+لسنة', sent) if pilot else ()):
+                cl = _clause(sent, m.start()); ps = _price_in(cl) or _price_in(sent) or (T if re.search(r'السعر|السهم\s+عند', cl) else None)
+                if PEER.search(sent) or SCEN.search(sent): continue
+                if BOUND.search(sent[max(0, m.start() - 12):m.start()]): continue
+                cands = [('printed', num(x)) for x in re.findall(r'([\d.,]+)\s*جنيه', sent) if num(x) > 0]
+                cands += [(k, b) for k, b in (('printed', find_eps_printed(sent)), ('printed', printed_eps), ('struct', eps)) if b and b > 0]
+                raw.append(dict(field=fname, lit=m.group(1), kind='pe_x', expected=None, start=off + m.start(1),
+                                end=off + m.end(1), sent=sent, anchored=False, base=None, ps=ps, cands=cands,
+                                explicit=bool(find_eps_printed(sent)), f=lambda p, b: p / b))
             for m in re.finditer(NUMRE + r'%\s*من\s+القيمة\s+الدفتري(?:ة|ه)', sent):
                 cl = _clause(sent, m.start()); ps = _price_in(cl) or _price_in(sent) or (T if re.search(r'السعر|السهم\s+عند', cl) else None)
                 if ps is None or PEER.search(cl) or SCEN.search(cl): continue
@@ -288,7 +339,10 @@ def scan(d, inp):
         # base families: pick the base that reproduces the printed figure at the price its clause prints
         chosen = None
         for kind, b in c['cands']:
-            for anchor in (c.get('ps'), T):
+            # ps: the price this clause prints. prev: the price the card carried before this session's move, which is
+            # the price the printed multiple was computed at when the pass missed it last time. T: the price the
+            # card's text was written at. The first one that reproduces the figure exactly settles the base.
+            for anchor in ((c.get('ps'), prev, T) if pilot else (c.get('ps'), T)):
                 if anchor and same_m(c['f'](anchor, b), c['lit']):
                     chosen = (kind, b); break
             if chosen: break
@@ -296,9 +350,20 @@ def scan(d, inp):
             chosen = c['cands'][0]      # the clause names the after-discount base itself
         if chosen is None and c.get('explicit') and c['cands']:
             chosen = c['cands'][0]      # the sentence prints the base itself, so the figure is that price over that base
-        if chosen is None and c['kind'] in ('book_pct', 'book_x') and plain_bvps and 'بعد الخصم' not in c['sent']:
-            # the clause names no discount and the card prints one plain book value per share: that is its base
+        if chosen is None and not pilot and c['kind'] in ('book_pct', 'book_x') and plain_bvps and 'بعد الخصم' not in c['sent']:
+            # the rule as it stood before the pilot: the card's one plain book value per share is its base
             chosen = ('printed', plain_bvps)
+        if chosen is None and pilot:
+            # the guard: no price the card carries reproduces it, so take the base whose implied price is closest to
+            # the card's price, and only inside IMPLIED_WINDOW. A figure that implies a price far from this one is
+            # about a different price (a historical claim), and it is left alone rather than rewritten to today's.
+            best = None
+            for kind, b in c['cands']:
+                imp = implied_price(c['lit'], b, c['kind'])
+                if not imp or imp <= 0: continue
+                dist = abs(imp - P) / P
+                if dist <= IMPLIED_WINDOW and (best is None or dist < best[0]): best = (dist, kind, b)
+            if best: chosen = (best[1], best[2])
         if chosen is None:
             # nothing reproduces it: the card's own basis still decides the figure when the card has one
             if c['cands'] and same_m(c['f'](P, c['cands'][-1][1]), c['lit']):
@@ -319,10 +384,10 @@ def scan(d, inp):
 def unverified(claims):
     return [c for c in claims if c.get('status') == 'unverified']
 
-def sync_card(d, inp, code=''):
+def sync_card(d, inp, code='', prev_price=None):
     """Apply the pass to a card dict in place. Returns (changes, problems). Every price-derived number in the text
     and every price-derived flag is recomputed from this card's own price."""
-    claims, problems, T = scan(d, inp)
+    claims, problems, T = scan(d, inp, prev_price)
     if problems:
         return [], problems, T
     changed = []
@@ -374,10 +439,10 @@ def sync_card(d, inp, code=''):
                     d['confidence_ar'] = ca[:m.start()] + lit_ca + ca[m.end():]
     return changed, [], T
 
-def apply_to_file(path, inp, apply=True, code=''):
+def apply_to_file(path, inp, apply=True, code='', prev_price=None):
     raw = open(path, 'rb').read()
     d = json.loads(raw.decode('utf8'))
-    changed, problems, T = sync_card(d, inp, code)
+    changed, problems, T = sync_card(d, inp, code, prev_price)
     if apply and changed:
         out = None
         for kw, nl in (({'indent': 2}, b'\n'), ({'indent': 1}, b''), ({'indent': 1}, b'\n')):
