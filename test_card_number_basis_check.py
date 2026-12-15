@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Tests for scripts/card_number_basis_check.py.
+
+The case that matters is MPRC's: a book value per share printed inside a sentence
+with no field anywhere in the card carrying it, so the card cannot account for the
+figure a reader sees. The check must flag that, must flag the same number when it
+hides as a slot parameter (`{x_vs:2:21.75}`), and must not flag a number the card
+does carry, including a rounded rendering of it.
+"""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPT = os.path.join(HERE, "scripts", "card_number_basis_check.py")
+
+
+def build_root(card, lines):
+    root = tempfile.mkdtemp(prefix="cardbasis-")
+    os.makedirs(os.path.join(root, "fairvalue"))
+    os.makedirs(os.path.join(root, "studies_rest", "studies_rest", "pb"))
+    templates = {"rows": {"TEST": {"fields": {"lines_ar": lines}}}}
+    with open(os.path.join(root, "fairvalue", "card_templates.json"), "w", encoding="utf-8") as fh:
+        json.dump(templates, fh, ensure_ascii=False)
+    with open(os.path.join(root, "studies_rest", "studies_rest", "pb", "TEST.json"), "w", encoding="utf-8") as fh:
+        json.dump(card, fh, ensure_ascii=False)
+    return root
+
+
+class CardNumberBasisCheck(unittest.TestCase):
+    def run_check(self, root):
+        out = subprocess.run([sys.executable, SCRIPT, root, "--json"],
+                             capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        return json.loads(out.stdout)
+
+    def test_unsupported_literal_is_flagged(self):
+        # MPRC's shape: 21.75 printed, nothing in the card carrying it.
+        card = {"range": {"low": 32.0, "base": 49.2, "high": 71.9}, "eps": {"base": 3.5936}}
+        root = build_root(card, ["السعر حوالي 1.79 مرة القيمة الدفترية للسهم 21.75."])
+        try:
+            result = self.run_check(root)
+        finally:
+            shutil.rmtree(root)
+        flagged = {f["literal"] for f in result["findings"]}
+        self.assertIn("21.75", flagged, result["findings"])
+        self.assertIn("1.79", flagged, result["findings"])
+
+    def test_slot_parameter_is_flagged(self):
+        # The same number hidden as a slot default, which is how it shipped.
+        card = {"range": {"low": 32.0, "base": 49.2, "high": 71.9}}
+        root = build_root(card, ["السعر حوالي {x_vs:2:21.75} مرة القيمة الدفترية للسهم 21.75."])
+        try:
+            result = self.run_check(root)
+        finally:
+            shutil.rmtree(root)
+        self.assertIn("21.75", {f["literal"] for f in result["findings"]})
+
+    def test_carried_value_passes_including_a_rounded_one(self):
+        card = {"range": {"low": 32.0, "base": 49.2, "high": 71.9}, "eps": {"base": 3.5936},
+                "multiples": {"low": 8.9, "base": 13.7, "high": 20.0}}
+        root = build_root(card, [
+            "النطاق 32.0 إلى 71.9 بمكرر 13.7.",
+            "ربح السهم 3.59 محوّل لسنة كاملة.",
+        ])
+        try:
+            result = self.run_check(root)
+        finally:
+            shutil.rmtree(root)
+        self.assertEqual(result["findings"], [], result["findings"])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
