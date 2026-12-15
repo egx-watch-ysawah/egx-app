@@ -1,0 +1,612 @@
+{
+ "schema": 1,
+ "what": "The 80 securities the FRA approved for lending under the short-selling mechanism from Thursday 17 December 2026.",
+ "source": {
+  "publisher": "FRA (الهيئة العامة للرقابة المالية)",
+  "title": "تحديد 80 ورقة مالية من مؤشر EGX100 مسموح بإقراضها.. استعدادًا لإطلاق \"الشورت سيلينج\" رسميًا في 17 ديسمبر",
+  "date": "2026-12-13",
+  "url": "https://fra.gov.eg/fra_news/%d8%aa%d8%ad%d8%af%d9%8a%d8%af-80-%d9%88%d8%b1%d9%82%d8%a9-%d9%85%d8%a7%d9%84%d9%8a%d8%a9-%d9%85%d9%86-%d9%85%d8%a4%d8%b4%d8%b1-egx100-%d9%85%d8%b3%d9%85%d9%88%d8%ad-%d8%a8%d8%a5%d9%82%d8%b1%d8%a7/",
+  "kind": "FRA announcement of the EGX Board decision, not the Board decision itself",
+  "caveat": "This is the FRA publication announcing that it approved the EGX Board's list. The Board decision itself is not the document read here, so the file cites the FRA release and says so."
+ },
+ "segmentation_source": {
+  "url": "https://www.mubasher.info/news/21592639/",
+  "why": "The FRA release prints the 80 names in one dash-separated paragraph, so the boundaries between entries are ambiguous where a company prints both a full name and a short one. This second source prints the same 80 as separate lines, which fixes the boundaries."
+ },
+ "matching": {
+  "how": "Issuer name to ticker, against fairvalue/company_names.json, store/index.json names and the pb cards' name_ar, normalized (hamza, ya, ta-marbuta folded; diacritics and bidi marks stripped).",
+  "caveat": "The list prints issuer names, not tickers. Every code is a name match and records the name it matched on. An entry whose name cannot be tied to a code with confidence keeps a null code rather than a guess, because a wrong code would flag the wrong stock.",
+  "matched": 80,
+  "unresolved": 0,
+  "manual": [
+   "أوراسكوم كونستراكشون بي ال سي",
+   "أوراسكوم للاستثمار القابضة",
+   "إم.إم جروب للصناعة والتجارة العالمية",
+   "القلعة للاستثمارات المالية",
+   "النيل للأدوية والصناعات الكيماوية - النيل",
+   "جى بى كوربوريشن"
+  ]
+ },
+ "duplicate_codes": {
+  "VLMRA": [
+   65,
+   66
+  ]
+ },
+ "holdings": {
+  "ORHD": 15,
+  "PHAR": 29,
+  "HRHO": 43,
+  "BONY": 49,
+  "MASR": 71,
+  "UNIP": 80
+ },
+ "rows": [
+  {
+   "n": 1,
+   "name_printed": "أبو قير للأسمدة والصناعات الكيماوية",
+   "code": "ABUK",
+   "match": "name_alias",
+   "matched_on": "أبوقير للأسمدة"
+  },
+  {
+   "n": 2,
+   "name_printed": "ابن سينا فارما",
+   "code": "ISPH",
+   "match": "name_exact",
+   "matched_on": "ابن سينا فارما"
+  },
+  {
+   "n": 3,
+   "name_printed": "اسباير كابيتال القابضة للاستثمارات المالية",
+   "code": "ASPI",
+   "match": "name_exact",
+   "matched_on": "أسباير كابيتال القابضة للاستثمارات المالية"
+  },
+  {
+   "n": 4,
+   "name_printed": "أسمنت سيناء",
+   "code": "SCEM",
+   "match": "name_exact",
+   "matched_on": "اسمنت سيناء"
+  },
+  {
+   "n": 5,
+   "name_printed": "الإسكندرية لتداول الحاويات والبضائع",
+   "code": "ALCN",
+   "match": "name_exact",
+   "matched_on": "الإسكندرية لتداول الحاويات والبضائع"
+  },
+  {
+   "n": 6,
+   "name_printed": "الإسكندرية للزيوت المعدنية",
+   "code": "AMOC",
+   "match": "name_alias",
+   "matched_on": "الإسكندرية للزيوت المعدنية (أموك)"
+  },
+  {
+   "n": 7,
+   "name_printed": "⁠الإسماعيلية مصر للدواجن",
+   "code": "ISMA",
+   "match": "name_exact",
+   "matched_on": "الإسماعيلية مصر للدواجن"
+  },
+  {
+   "n": 8,
+   "name_printed": "اكت فاينانشال للاستشارات",
+   "code": "ACTF",
+   "match": "name_exact",
+   "matched_on": "أكت فاينانشال للاستشارات"
+  },
+  {
+   "n": 9,
+   "name_printed": "إعمار مصر للتنمية",
+   "code": "EMFD",
+   "match": "name_exact",
+   "matched_on": "إعمار مصر للتنمية"
+  },
+  {
+   "n": 10,
+   "name_printed": "إم.إم جروب للصناعة والتجارة العالمية",
+   "code": "MTIE",
+   "match": "name_alias_manual",
+   "matched_on": "إم تي أي",
+   "note": "the issuer's own consolidated interim statements for the period ended 30 September 2026 print \"MM Group for Industry and International Trade (S.A.E)\" and are filed under MTIE.CA (foudalens.com/disclosures/MTIE.CA/financial_statement/2026-11-16_298015_1.pdf); the FRA line is that legal name and our tree holds the short name"
+  },
+  {
+   "n": 11,
+   "name_printed": "إيديتا للصناعات الغذائية",
+   "code": "EFID",
+   "match": "name_exact",
+   "matched_on": "إيديتا للصناعات الغذائية"
+  },
+  {
+   "n": 12,
+   "name_printed": "إي فاينانس للاستثمارات المالية والرقمية",
+   "code": "EFIH",
+   "match": "name_exact",
+   "matched_on": "اي فاينانس للاستثمارات المالية والرقمية"
+  },
+  {
+   "n": 13,
+   "name_printed": "أو بي المالية القابضة",
+   "code": "OFH",
+   "match": "name_exact",
+   "matched_on": "أو بي المالية القابضة"
+  },
+  {
+   "n": 14,
+   "name_printed": "أوراسكوم للاستثمار القابضة",
+   "code": "OIH",
+   "match": "name_alias_manual",
+   "matched_on": "اوراسكوم للاتصالات والاعلام والتكنولوجيا",
+   "note": "same issuer under its older corporate name; the only Orascom investment vehicle in the tree"
+  },
+  {
+   "n": 15,
+   "name_printed": "أوراسكوم للتنمية مصر",
+   "code": "ORHD",
+   "match": "name_exact",
+   "matched_on": "أوراسكوم للتنمية مصر"
+  },
+  {
+   "n": 16,
+   "name_printed": "أوراسكوم كونستراكشون بي ال سي",
+   "code": "ORAS",
+   "match": "name_alias_manual",
+   "matched_on": "اوراسكوم كونستراكشون ليميتد",
+   "note": "same issuer; \"بي ال سي\" and \"ليميتد\" are both plc"
+  },
+  {
+   "n": 17,
+   "name_printed": "البنك التجاري الدولي - مصر (سى آى بي CIB)",
+   "code": "COMI",
+   "match": "name_alias",
+   "matched_on": "البنك التجاري الدولي"
+  },
+  {
+   "n": 18,
+   "name_printed": "البنك المصري لتنمية الصادرات",
+   "code": "EXPA",
+   "match": "name_exact",
+   "matched_on": "البنك المصري لتنمية الصادرات"
+  },
+  {
+   "n": 19,
+   "name_printed": "الحديد والصلب للمناجم والمحاجر",
+   "code": "ISMQ",
+   "match": "name_exact",
+   "matched_on": "الحديد والصلب للمناجم والمحاجر"
+  },
+  {
+   "n": 20,
+   "name_printed": "الدولية للأسمدة والكيماويات",
+   "code": "ICFC",
+   "match": "name_exact",
+   "matched_on": "الدولية للأسمدة والكيماويات"
+  },
+  {
+   "n": 21,
+   "name_printed": "السادس من اكتوبر للتنمية والاستثمار- سوديك",
+   "code": "OCDI",
+   "match": "name_alias",
+   "matched_on": "سوديك"
+  },
+  {
+   "n": 22,
+   "name_printed": "السويدي إليكتريك",
+   "code": "SWDY",
+   "match": "name_exact",
+   "matched_on": "السويدي اليكتريك"
+  },
+  {
+   "n": 23,
+   "name_printed": "الشرقية - إيسترن كومباني",
+   "code": "EAST",
+   "match": "name_exact",
+   "matched_on": "ايسترن كومباني"
+  },
+  {
+   "n": 24,
+   "name_printed": "الصعيد العامة للمقاولات والاستثمار العقار (SCCD)",
+   "code": "UEGC",
+   "match": "name_alias",
+   "matched_on": "الصعيد العامة للمقاولات"
+  },
+  {
+   "n": 25,
+   "name_printed": "الصناعات الكيماوية المصرية - كيما",
+   "code": "EGCH",
+   "match": "name_exact",
+   "matched_on": "كيما"
+  },
+  {
+   "n": 26,
+   "name_printed": "الصناعات الهندسية المعمارية للإنشاء والتعمير - ايكون",
+   "code": "ENGC",
+   "match": "name_exact",
+   "matched_on": "ايكون"
+  },
+  {
+   "n": 27,
+   "name_printed": "العاشر من رمضان للصناعات الدوائية والمستحضرات تشخيصية - راميدا",
+   "code": "RMDA",
+   "match": "name_exact",
+   "matched_on": "راميدا"
+  },
+  {
+   "n": 28,
+   "name_printed": "العربية للأسمنت",
+   "code": "ARCC",
+   "match": "name_exact",
+   "matched_on": "العربية للأسمنت"
+  },
+  {
+   "n": 29,
+   "name_printed": "المصرية الدولية للصناعات الدوائية - ايبيكو",
+   "code": "PHAR",
+   "match": "name_exact",
+   "matched_on": "إيبيكو"
+  },
+  {
+   "n": 30,
+   "name_printed": "المصرية للاتصالات",
+   "code": "ETEL",
+   "match": "name_exact",
+   "matched_on": "المصرية للاتصالات"
+  },
+  {
+   "n": 31,
+   "name_printed": "المصرية للمنتجعات السياحية",
+   "code": "EGTS",
+   "match": "name_exact",
+   "matched_on": "المصرية للمنتجعات السياحية"
+  },
+  {
+   "n": 32,
+   "name_printed": "المصرية لمدينة الانتاج الإعلامي",
+   "code": "MPRC",
+   "match": "name_alias",
+   "matched_on": "مدينة الانتاج الاعلامى"
+  },
+  {
+   "n": 33,
+   "name_printed": "المطورون العرب القابضة",
+   "code": "ARAB",
+   "match": "name_exact",
+   "matched_on": "المطورون العرب القابضة"
+  },
+  {
+   "n": 34,
+   "name_printed": "الملتقى العربي للاستثمارات",
+   "code": "AMIA",
+   "match": "name_exact",
+   "matched_on": "الملتقى العربي للاستثمارات"
+  },
+  {
+   "n": 35,
+   "name_printed": "المصريين للإسكان والتنمية والتعمير",
+   "code": "EHDR",
+   "match": "name_alias",
+   "matched_on": "المصريين للإسكان والتنمية والتعمير (EGX70)"
+  },
+  {
+   "n": 36,
+   "name_printed": "النساجون الشرقيون للسجاد",
+   "code": "ORWE",
+   "match": "name_exact",
+   "matched_on": "النساجون الشرقيون للسجاد"
+  },
+  {
+   "n": 37,
+   "name_printed": "النيل للأدوية والصناعات الكيماوية - النيل",
+   "code": "NIPH",
+   "match": "name_alias_manual",
+   "matched_on": "النيل للأدوية",
+   "note": "short name on the FRA line matches the repo name"
+  },
+  {
+   "n": 38,
+   "name_printed": "التوفيق للتأجير التمويلي (أيه.تي.ليس A.T.LEASE)",
+   "code": "ATLC",
+   "match": "name_alias",
+   "matched_on": "التوفيق للتأجير التمويلي"
+  },
+  {
+   "n": 39,
+   "name_printed": "القاهرة للإسكان والتعمير",
+   "code": "ELKA",
+   "match": "name_alias",
+   "matched_on": "القاهرة للإسكان والتعمير (EGX70)"
+  },
+  {
+   "n": 40,
+   "name_printed": "القاهرة للدواجن",
+   "code": "POUL",
+   "match": "name_exact",
+   "matched_on": "القاهرة للدواجن"
+  },
+  {
+   "n": 41,
+   "name_printed": "القلعة للاستثمارات المالية",
+   "code": "CCAP",
+   "match": "name_alias_manual",
+   "matched_on": "القلعة القابضة",
+   "note": "Qalaa Holdings; the repo carries the current short name, the FRA the full legal one"
+  },
+  {
+   "n": 42,
+   "name_printed": "القناة للتوكيلات الملاحية",
+   "code": "CSAG",
+   "match": "name_exact",
+   "matched_on": "القناة للتوكيلات الملاحية"
+  },
+  {
+   "n": 43,
+   "name_printed": "⁠إي إف جي القابضة",
+   "code": "HRHO",
+   "match": "name_exact",
+   "matched_on": "إي إف جي القابضة"
+  },
+  {
+   "n": 44,
+   "name_printed": "بايونيرز بروبرتيز للتنمية العمرانية بي ار اي جروب",
+   "code": "PRDC",
+   "match": "name_alias",
+   "matched_on": "بايونيرز بروبرتيز للتنمية العمرانية"
+  },
+  {
+   "n": 45,
+   "name_printed": "بالم هيلز للتعمير",
+   "code": "PHDC",
+   "match": "name_exact",
+   "matched_on": "بالم هيلز للتعمير"
+  },
+  {
+   "n": 46,
+   "name_printed": "بلتون القابضة",
+   "code": "BTFH",
+   "match": "name_exact",
+   "matched_on": "بلتون القابضة"
+  },
+  {
+   "n": 47,
+   "name_printed": "بنك التعمير والاسكان",
+   "code": "HDBK",
+   "match": "name_exact",
+   "matched_on": "بنك التعمير والاسكان"
+  },
+  {
+   "n": 48,
+   "name_printed": "بنك كريدي أجريكول مصر",
+   "code": "CIEB",
+   "match": "name_alias",
+   "matched_on": "كريدي أجريكول مصر"
+  },
+  {
+   "n": 49,
+   "name_printed": "بنيان للتنمية والتجارة",
+   "code": "BONY",
+   "match": "name_alias",
+   "matched_on": "بنيان"
+  },
+  {
+   "n": 50,
+   "name_printed": "جدوى للتنمية الصناعية",
+   "code": "GDWA",
+   "match": "name_exact",
+   "matched_on": "جدوى للتنمية الصناعية"
+  },
+  {
+   "n": 51,
+   "name_printed": "جنوب الوادي للأسمنت",
+   "code": "SVCE",
+   "match": "name_exact",
+   "matched_on": "جنوب الوادي للاسمنت"
+  },
+  {
+   "n": 52,
+   "name_printed": "جهينة للصناعات الغذائية",
+   "code": "JUFO",
+   "match": "name_alias",
+   "matched_on": "جهينة"
+  },
+  {
+   "n": 53,
+   "name_printed": "جورميه ايجيبت دوت كوم للأغذية",
+   "code": "GOUR",
+   "match": "name_exact",
+   "matched_on": "جورميه إيجيبت دوت كوم للأغذية"
+  },
+  {
+   "n": 54,
+   "name_printed": "جى بى اى للنمو العمراني",
+   "code": "GPIM",
+   "match": "name_exact",
+   "matched_on": "جي بي آي للنمو العمراني"
+  },
+  {
+   "n": 55,
+   "name_printed": "جى بى كوربوريشن",
+   "code": "GBCO",
+   "match": "name_alias_manual",
+   "matched_on": "جي بي اوتو",
+   "note": "GB Corp, formerly GB Auto; same ticker"
+  },
+  {
+   "n": 56,
+   "name_printed": "دايس للملابس الجاهزة",
+   "code": "DSCW",
+   "match": "name_alias",
+   "matched_on": "دايس"
+  },
+  {
+   "n": 57,
+   "name_printed": "راية القابضة للاستثمارات المالية",
+   "code": "RAYA",
+   "match": "name_exact",
+   "matched_on": "راية القابضة للاستثمارات المالية"
+  },
+  {
+   "n": 58,
+   "name_printed": "زهراء المعادي للاستثمار والتعمير",
+   "code": "ZMID",
+   "match": "name_exact",
+   "matched_on": "زهراء المعادي للاستثمار والتعمير"
+  },
+  {
+   "n": 59,
+   "name_printed": "سيدى كرير للبتروكيماويات - سيدبك",
+   "code": "SKPC",
+   "match": "name_alias",
+   "matched_on": "سيدي كرير للبتروكيماويات"
+  },
+  {
+   "n": 60,
+   "name_printed": "شارم دريمز للاستثمار السياحي",
+   "code": "SDTI",
+   "match": "name_exact",
+   "matched_on": "شارم دريمز للاستثمار السياحي"
+  },
+  {
+   "n": 61,
+   "name_printed": "شركة مستشفى كليوباترا",
+   "code": "CLHO",
+   "match": "name_alias",
+   "matched_on": "مستشفى كليوباترا"
+  },
+  {
+   "n": 62,
+   "name_printed": "طاقة عربية",
+   "code": "TAQA",
+   "match": "name_exact",
+   "matched_on": "طاقة عربية"
+  },
+  {
+   "n": 63,
+   "name_printed": "⁠طلعت مصطفى القابضة",
+   "code": "TMGH",
+   "match": "name_alias",
+   "matched_on": "مجموعة طلعت مصطفى القابضة"
+  },
+  {
+   "n": 64,
+   "name_printed": "⁠عامر القابضة - عامر جروب",
+   "code": "AMER",
+   "match": "name_exact",
+   "matched_on": "عامر جروب"
+  },
+  {
+   "n": 65,
+   "name_printed": "فالمور القابضة للاستثمار",
+   "code": "VLMRA",
+   "match": "name_exact",
+   "matched_on": "فالمور القابضة للاستثمار"
+  },
+  {
+   "n": 66,
+   "name_printed": "فالمور القابضة للاستثمار بالجنيه",
+   "code": "VLMRA",
+   "match": "name_alias",
+   "matched_on": "فالمور القابضة للاستثمار"
+  },
+  {
+   "n": 67,
+   "name_printed": "فوري لتكنولوجيا البنوك والمدفوعات الالكترونية",
+   "code": "FWRY",
+   "match": "name_exact",
+   "matched_on": "فوري لتكنولوجيا البنوك والمدفوعات الالكترونية"
+  },
+  {
+   "n": 68,
+   "name_printed": "كونتكت المالية القابضة",
+   "code": "CNFN",
+   "match": "name_exact",
+   "matched_on": "كونتكت المالية القابضة"
+  },
+  {
+   "n": 69,
+   "name_printed": "ليسيكو مصر",
+   "code": "LCSW",
+   "match": "name_exact",
+   "matched_on": "ليسيكو مصر"
+  },
+  {
+   "n": 70,
+   "name_printed": "ماكرو جروب للمستحضرات الطبية-ماكرو كابيتال",
+   "code": "MCRO",
+   "match": "name_alias",
+   "matched_on": "ماكرو جروب للمستحضرات الطبية"
+  },
+  {
+   "n": 71,
+   "name_printed": "مدينة مصر للإسكان والتعمير",
+   "code": "MASR",
+   "match": "name_exact",
+   "matched_on": "مدينة مصر للإسكان والتعمير"
+  },
+  {
+   "n": 72,
+   "name_printed": "مصر الجديدة للإسكان والتعمير",
+   "code": "HELI",
+   "match": "name_exact",
+   "matched_on": "مصر الجديدة للإسكان والتعمير"
+  },
+  {
+   "n": 73,
+   "name_printed": "مصر للأسمنت - قنا",
+   "code": "MCQE",
+   "match": "name_exact",
+   "matched_on": "مصر للأسمنت - قنا"
+  },
+  {
+   "n": 74,
+   "name_printed": "مصر لإنتاج الأسمدة - موبكو",
+   "code": "MFPC",
+   "match": "name_exact",
+   "matched_on": "موبكو"
+  },
+  {
+   "n": 75,
+   "name_printed": "مصر الوطنية للصلب - عتاقة",
+   "code": "ATQA",
+   "match": "name_exact",
+   "matched_on": "مصر الوطنية للصلب - عتاقة"
+  },
+  {
+   "n": 76,
+   "name_printed": "مصر للألومنيوم",
+   "code": "EGAL",
+   "match": "name_exact",
+   "matched_on": "مصر للالومنيوم"
+  },
+  {
+   "n": 77,
+   "name_printed": "مصرف أبو ظبي الإسلامي- مصر",
+   "code": "ADIB",
+   "match": "name_alias",
+   "matched_on": "مصرف أبو ظبي الإسلامي"
+  },
+  {
+   "n": 78,
+   "name_printed": "ممفيس للأدوية والصناعات الكيماوية",
+   "code": "MPCI",
+   "match": "name_alias",
+   "matched_on": "ممفيس للأدوية"
+  },
+  {
+   "n": 79,
+   "name_printed": "يو للتمويل الاستهلاكي",
+   "code": "VALU",
+   "match": "name_alias",
+   "matched_on": "ڤاليو للتمويل الاستهلاكي"
+  },
+  {
+   "n": 80,
+   "name_printed": "يونيفرسال لصناعة مواد التعبئة والتغليف والورق - يونيباك",
+   "code": "UNIP",
+   "match": "name_exact",
+   "matched_on": "يونيباك"
+  }
+ ]
+}
