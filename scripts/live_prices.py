@@ -117,6 +117,10 @@ def main():
             tvr, tv_top = (_t.get('rows') or {}), str(_t.get('date') or '')
         except Exception as e:
             print('WARNING: tv_close_rows.json is unreadable (%s); day change uses the Starta close only' % e, file=sys.stderr)
+    CA = corporate_actions()
+    RESTATED = restated_codes()
+    ca_applied = {}
+    rejected_reasons = {}
     prices, missing, rejected, mism, held, stale = {}, [], [], [], {}, 0
     for c in codes:
         d = rows.get(c)
@@ -153,6 +157,14 @@ def main():
             except Exception:
                 may_prev = False
         ref = float(h[-1][4]) if h else None
+        ca = CA.get(c)
+        ca_used = None
+        if ref is not None and ca:
+            f = ca_factor(ca, str(h[-1][0]), RESTATED.get(c))
+            if f != 1.0:
+                ca_used = {'ex_date': ca.get('ex_date'), 'factor': f, 'reference_before': ref}
+                ca_applied[c] = ca_used
+                ref = ref / f
         ref_tv = None
         t = tvr.get(c)
         if h and isinstance(t, dict) and t.get('counted_as_close') and t.get('status') == 'pending_starta' and isinstance(t.get('close'), (int, float)) and t['close'] > 0 and tv_top and str(t.get('session_date')) == tv_top:
@@ -193,7 +205,9 @@ def main():
                 if abs(price - ref) < 1e-9 and stamp.get('date'):
                     stamp['date'] = refd
         if g == 'bad':
-            rejected.append(c); continue
+            rejected.append(c)
+            rejected_reasons[c] = ('price %.4f is %+.1f%% from the reference close %.4f%s' % (price, 100 * (price / ref - 1), ref, (' (reference divided by %g for the corporate action ex %s)' % (ca_used['factor'], ca_used['ex_date'])) if ca_used else ''))
+            continue
         if g == 'noPrev':
             mism.append(c)
         if stamp.get('date') and stamp['date'] != today:
@@ -229,7 +243,7 @@ def main():
         'source': 'https://scanner.tradingview.com/global/scan', 'note': 'delayed 15 minutes, single source, not real-time. has_ref false = no official close in the repo: price only, no day change.',
         'fetched_at_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'session_date': today,
         'count': len(prices), 'may_be_prev_session': sum(1 for v in prices.values() if v.get('may_be_prev_session')), 'with_change': sum(1 for v in prices.values() if v['has_ref']), 'last_trade': sum(1 for v in prices.values() if v.get('last_trade')), 'price_only': sum(1 for v in prices.values() if not v['has_ref']),
-        'held_by_reason': dict(__import__('collections').Counter(held.values())), 'missing': missing, 'rejected': rejected, 'held_back': held, 'prev_mismatch': mism, 'prices': prices})
+        'held_by_reason': dict(__import__('collections').Counter(held.values())), 'missing': missing, 'rejected': rejected, 'rejected_reasons': rejected_reasons, 'corporate_actions_applied': ca_applied, 'held_back': held, 'prev_mismatch': mism, 'prices': prices})
     print('updated: %d priced (%d with change, %d price only), %d held back, %d missing, %d rejected, %d prev mismatch' % (
         len(prices), sum(1 for v in prices.values() if v['has_ref']), sum(1 for v in prices.values() if not v['has_ref']), len(held), len(missing), len(rejected), len(mism)))
 
