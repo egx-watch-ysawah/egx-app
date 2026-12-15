@@ -18,6 +18,9 @@ on:
   schedule:
     - cron: "40 13,14 * * 0-4"   # 16:40 Cairo (summer, winter)
     - cron: "0 15,16 * * 0-4"    # 18:00 Cairo retry (summer, winter)
+    # Re-registered 15 December 2026: the two crons above are removed and re-added in this commit so GitHub re-reads the
+    # schedule. A byte-identical remove and re-add is not a change and does not re-register anything, so this comment is the
+    # change. The crons themselves are unchanged. Last scheduled run before this was #39 on 13 December.
 permissions: { contents: write, issues: write }
 concurrency:
   group: close-build
