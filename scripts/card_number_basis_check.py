@@ -132,7 +132,11 @@ def supported(value, tok, basis):
     for carried in basis:
         if round(carried, ndp) == value:
             return True
-        if math.trunc(carried * factor + 1e-9) / factor == value:
+        # truncation only across decimal places, integer part identical: a carried
+        # 12,970,000,000 printed as 12,970 is a mismatch by three orders of magnitude,
+        # not a shorter rendering of the same number
+        if ndp > 0 and math.trunc(carried) == math.trunc(value) \
+                and math.trunc(carried * factor + 1e-9) / factor == value:
             return True
     return False
 
@@ -246,10 +250,12 @@ def main(argv):
         known = set()
         if os.path.isfile(baseline_path):
             for entry in load_json(baseline_path).get("entries") or []:
-                known.add((entry.get("code"), entry.get("where"), str(entry.get("literal"))))
-        findings = [f for f in findings if (f["code"], f["where"], f["literal"]) not in known]
+                known.add(str(entry))
+        findings = [f for f in findings if "%s|%s|%s" % (f["code"], f["where"], f["literal"]) not in known]
         result["findings"] = findings
         result["codes_with_findings"] = len({f["code"] for f in findings})
+        result["baseline"] = {"path": baseline_path, "entries": len(known),
+                              "empty_by": (load_json(baseline_path).get("empty_by") if os.path.isfile(baseline_path) else None)}
 
     if mode_json:
         print(json.dumps(result, ensure_ascii=False, indent=1))
