@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T10:50:53+02:00",
+ "generated_at": "2026-12-15T11:00:57+02:00",
  "session_date": "2026-12-15",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -14,5 +14,14 @@
  "start_cairo": "10:30",
  "checked": 215,
  "entries": [],
- "pending": {}
+ "pending": {
+  "AIFI|breakout60": {
+   "ut": 1797325224,
+   "n": 1
+  },
+  "RKAZ|rsi30": {
+   "ut": 1797325179,
+   "n": 1
+  }
+ }
 }
