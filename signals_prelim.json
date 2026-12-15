@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T11:11:00+02:00",
+ "generated_at": "2026-12-15T11:21:13+02:00",
  "session_date": "2026-12-15",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 216,
+ "checked": 217,
  "entries": [
   {
    "code": "AIFI",
@@ -21,11 +21,16 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 2.7,
    "prev_close": 2.7,
-   "live_price": 2.71,
+   "live_price": 2.7,
    "print_time": "2026-12-15T11:00:24+02:00",
-   "seen_at": "2026-12-15T11:10:22+02:00",
-   "state": "مبدئية"
+   "seen_at": "2026-12-15T11:21:02+02:00",
+   "state": "رجعت تحت المستوى"
   }
  ],
- "pending": {}
+ "pending": {
+  "EGCH|rsi30": {
+   "ut": 1797326449,
+   "n": 1
+  }
+ }
 }
