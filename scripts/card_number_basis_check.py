@@ -79,7 +79,9 @@ def slot_parameters(text):
         if body.startswith("if:") or body.startswith("/if"):
             continue
         parts = body.split(":")
-        if len(parts) < 2:
+        if len(parts) < 3:
+            # name plus one argument is a field with a format spec ({price:3}),
+            # which prints the field's own value and carries no literal of its own
             continue
         last = parts[-1].strip()
         if not re.fullmatch(r"\d[\d,]*(?:\.\d+)?", last):
