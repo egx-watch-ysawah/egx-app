@@ -89,3 +89,11 @@ That is not three defects, it is one habit. So the next check is written from it
 case that prompted it, write the sentence that says what it does NOT reach, put that sentence in the docstring, and decide
 then whether the boundary is acceptable. A guard whose boundary nobody wrote down is a guard that will be trusted past it,
 which is worse than no guard at all, because it reports a green that nobody re-checks.
+
+## Rule 21 - a time word on a figure is usually a figure whose date nobody tracked (15 Dec 2026)
+When the three wording helpers in `feed.ts` were changed to require the figure's date and the session date, eight of the
+twelve call sites could not supply one and had to be rewritten to say the thing without a time claim. Two thirds. That is
+not a dating bug with a few exceptions: it means «النهارده» was decoration on a figure whose date no one was keeping, and the
+fix is to find out what the date is, not to pass a parameter and hope. So when a sentence decorates a number with a time
+word, the first question is what date that number actually has, and "we do not know" is a finding rather than a reason to
+fall back to a vaguer word. `آخر جلسة` was exactly that fallback, and it asserted a session relationship the page did not have.
