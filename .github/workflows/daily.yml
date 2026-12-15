@@ -38,6 +38,7 @@ jobs:
       - name: A ready page must not lose a section its peers carry (fails the build, names the code and the key)
         run: python3 test_page_sections.py .
       - name: Refresh data (keeps old data if the free source fails)
+        id: refresh
         if: github.event_name != 'push' && github.event_name != 'workflow_run'
         run: |
           pip install pandas numpy
@@ -111,6 +112,17 @@ jobs:
           python3 test_jump_events.py
           python3 test_page_price_vs_slim.py
           ./node_modules/.bin/tsx test_v95_srcschunk.mts
+      # A green run is not a publish. On 15 Dec 2026 the 09:08Z build ran with event workflow_run, so every data step above
+      # was skipped, nothing was committed, the tree it was handed was redeployed and the run recorded success: index.html
+      # got a new Last-Modified, the ready list did not move, and the conclusion said nothing was wrong. A run that skips its
+      # data steps and turns green is the only kind of failure nobody investigates, so it is checked here rather than
+      # assumed: the store this build is about to publish must be as new as the last session that had closed when it ran.
+      # scripts/publish_guard.py allows four hours after the 14:30 Cairo close, because the close build publishes at 16:40
+      # and retries at 18:00 and the 15:30 deploy cannot be asked for data that does not exist yet.
+      - name: A build must not publish data older than the last completed session
+        env:
+          PUBLISH_GUARD_DATA_STEPS: ${{ steps.refresh.outcome }}
+        run: python3 scripts/publish_guard.py .
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
