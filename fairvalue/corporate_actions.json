@@ -1,0 +1,23 @@
+{
+ "schema": 1,
+ "what": "Corporate actions that move a share count, so that a price or a volume from before the ex-date is in different units from one after it. One row per code, written ONLY when the action has a disclosure behind it; a factor is never inferred from a price jump, because a jump is what a rejection looks like and a distribution is what causes it.",
+ "reader_contract": "Prices from bars dated before ex_date divide by factor; volumes from those bars multiply by factor (a free-share distribution multiplies the share count, so a raw pre-ex volume is in old shares and is not comparable with a post-ex volume). The guard in scripts/live_common.py compares a live price against the reference close of the last stored bar, so a pre-ex reference must be divided by factor before it is used.",
+ "rows": {
+  "ADRI": {
+   "ex_date": "2026-12-09",
+   "factor": 1.3,
+   "kind": "free_shares",
+   "free_per_share": 0.3,
+   "last_entitlement": "2026-12-08",
+   "shares_before": 70270336,
+   "shares_after": 91351438,
+   "volume_adjusted": true,
+   "disclosure": "EGX disclosure 8 December 2026: paid capital 35,135,000 to 45,675,000 EGP, 21,081,102 free shares at 0.50 EGP nominal, about 0.3 free per share, last entitlement Tuesday 8 December 2026, reference price from the morning of Wednesday 9 December 2026, total shares after 91,351,438",
+   "why": "The reference close on the store is 8 December at 13.78, which is pre-distribution. 13.78 / 1.3 = 10.60 against the 10.59 the feed prints, which is why the guard rejected ADRI every run for six days: it was comparing a post-distribution price to a pre-distribution close."
+  }
+ },
+ "pending_disclosure": {
+  "what": "Codes whose adjusted series is known to be wrong but whose factor has no disclosure read yet. Listed here so nobody infers a factor from a price jump to fill the gap.",
+  "codes": ["WCDF", "WKOL", "DTPP", "ASPI", "TWSA", "POUL"]
+ }
+}

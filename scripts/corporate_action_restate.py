@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""corporate_action_restate.py: carry a store's bars before a corporate action's ex-date into post-action units.
+
+A free-share distribution multiplies the share count, so a bar from before the ex-date is in different units from one
+after it: its price is too high by the factor and its volume too low. Left alone, the series has a cliff at the ex-date and
+every indicator that crosses it (5, 20 and 60 day changes, RSI, ATR, relative volume) reports a move that never happened.
+ADRI is the case: 8 December closes at 13.78 pre-distribution, 9 December opens around 10.60, and 13.78 / 1.3 = 10.60.
+
+Prices divide by the factor, volumes multiply, and the store file records what was done so a second run is a no-op. The
+factors come from fairvalue/corporate_actions.json and nowhere else: a factor is never inferred from a price jump.
+
+Usage:
+  python3 scripts/corporate_action_restate.py .            # report what would change
+  python3 scripts/corporate_action_restate.py . --write    # restate and write the store files
+"""
+
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+from live_common import ca_factor, corporate_actions, load_json, write_json  # noqa: E402
+
+MARKER = 'restated_for'
+
+
+def restate(root, write=False):
+    actions = corporate_actions(root)
+    report = []
+    for code, row in sorted(actions.items()):
+        path = os.path.join(root, 'store', code + '.json')
+        store = load_json(path)
+        if not isinstance(store, dict) or not isinstance(store.get('bars'), list):
+            report.append({'code': code, 'status': 'no store file'})
+            continue
+        ex = str(row.get('ex_date') or '')
+        done = store.get(MARKER) or {}
+        if isinstance(done, dict) and done.get(ex):
+            report.append({'code': code, 'status': 'already restated for %s' % ex})
+            continue
+        bars = store['bars']
+        changed = 0
+        out = []
+        for bar in bars:
+            if not isinstance(bar, list) or len(bar) < 6:
+                out.append(bar)
+                continue
+            f = ca_factor(row, str(bar[0]))
+            if f == 1.0:
+                out.append(bar)
+                continue
+            date, o, h, l, c, v = bar[:6]
+            rest = bar[6:]
+            out.append([date, round(o / f, 4), round(h / f, 4), round(l / f, 4), round(c / f, 4),
+                        int(round(v * f))] + list(rest))
+            changed += 1
+        if not changed:
+            report.append({'code': code, 'status': 'no bars before the ex-date'})
+            continue
+        report.append({'code': code, 'status': 'restated %d bars' % changed, 'factor': row.get('factor'), 'ex_date': ex,
+                       'first': out[0][:6] if out else None, 'last_before_ex': None})
+        if write:
+            store['bars'] = out
+            store[MARKER] = {**(done if isinstance(done, dict) else {}),
+                             ex: {'factor': row.get('factor'), 'bars': changed,
+                                  'source': 'fairvalue/corporate_actions.json'}}
+            if store.get('adjustment') in (None, 'splits'):
+                store['adjustment'] = 'splits+free_shares'
+            write_json(path, store)
+    return report
+
+
+def main(argv):
+    root = '.'
+    write = '--write' in argv
+    for a in argv[1:]:
+        if not a.startswith('--'):
+            root = a
+            break
+    report = restate(root, write=write)
+    for row in report:
+        print('%-6s %s' % (row['code'], row['status']))
+    if not write:
+        print('(report only; pass --write to restate)')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))
