@@ -66,13 +66,27 @@ def literal_numbers(text):
 
 
 def slot_parameters(text):
-    """Numbers carried inside slots, which are literals too."""
+    """Values carried inside slots, which are literals too.
+
+    A slot is ``{name:arg:arg}``. Only the last argument is a value the reader
+    sees; the arguments before it are formatting (``{price_date:0}`` asks for no
+    decimals and prints no number of its own, ``{x_vs:2:21.75}`` prints 21.75).
+    Control slots (``{if:...}``) print nothing and are skipped.
+    """
     found = {}
     for slot in SLOT.findall(text):
-        for tok in re.findall(r":(\d[\d,]*(?:\.\d+)?)", slot):
-            value = as_number(tok)
-            if value is not None:
-                found.setdefault(value, tok)
+        body = slot.strip("{}")
+        if body.startswith("if:") or body.startswith("/if"):
+            continue
+        parts = body.split(":")
+        if len(parts) < 2:
+            continue
+        last = parts[-1].strip()
+        if not re.fullmatch(r"\d[\d,]*(?:\.\d+)?", last):
+            continue
+        value = as_number(last)
+        if value is not None:
+            found.setdefault(value, last)
     return found
 
 
