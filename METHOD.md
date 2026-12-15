@@ -53,3 +53,11 @@ Twice on 15 December a correction was reported to main before those fields were 
 about to move when it was correct all along. Both retractions would have been stopped at source by reading the basis
 first. A figure with no basis field at all is a different finding from a figure whose basis does not reproduce: the first
 is an unsupported number and gets corrected to the statement, the second is a defect in the derivation.
+
+## Card rule 17 - a slot argument is a formatter or a value, and only its meaning tells you which (15 Dec 2026)
+`{price:3}` prints the card's own price at three decimals; the 3 is a format spec. `{x_vs:2:21.75}` prints 21.75 and
+the 2 is the format spec; the last argument is a value. They look identical inside the braces, so a linter that counts
+numbers in slots has to know which is which, and getting it wrong inflates the count in both directions: the first
+version of the card number basis check read every argument as a printed figure and reported 1,766 unsupported literals
+where the honest number was 1,252. A control slot (`{if:...}`) prints nothing at all. MPRC's 21.75 shipped as the
+parameter of a slot, which is why this distinction is a rule and not a footnote.
