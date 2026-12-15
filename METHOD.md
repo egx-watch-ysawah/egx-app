@@ -79,3 +79,13 @@ the only honest answer to "is it scheduled to fire" is the record of what fired,
 Consequence, applied the same day: `scripts/publish_guard.py` in `daily.yml` asks whether the store a build is about to
 publish is as new as the last session that had closed when it ran, instead of trusting that some earlier run refreshed it,
 and the 15:45 Cairo check reads the Actions record for a run rather than the cron.
+
+## Rule 20 - a guard is written from its boundary backwards (15 Dec 2026)
+Three guards were built on 15 December and all three were right about the case in front of them and silent about where they
+stop. The card-number check catches a number with no basis and cannot catch a word with no date: `النهارده` on a 6 December
+curve passes it. The renderer guard demands a figure it can find and cannot see a relative word at all. The publish guard
+reads `as_of_max`, a maximum, so one refreshed row makes the whole store look current and a ten-code fetch passes.
+That is not three defects, it is one habit. So the next check is written from its boundary backwards: before writing the
+case that prompted it, write the sentence that says what it does NOT reach, put that sentence in the docstring, and decide
+then whether the boundary is acceptable. A guard whose boundary nobody wrote down is a guard that will be trusted past it,
+which is worse than no guard at all, because it reports a green that nobody re-checks.
