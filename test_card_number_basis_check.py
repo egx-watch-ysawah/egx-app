@@ -61,6 +61,26 @@ class CardNumberBasisCheck(unittest.TestCase):
             shutil.rmtree(root)
         self.assertIn("21.75", {f["literal"] for f in result["findings"]})
 
+    def test_a_scale_change_is_not_truncation(self):
+        # main's boundary: a carried 12,970,000,000 printed as 12,970 is a mismatch by
+        # three orders of magnitude, not a shorter rendering of the same figure.
+        card = {"range": {"low": 32.0, "base": 49.2, "high": 71.9}, "profit": 12970000000}
+        root = build_root(card, ["الأرباح 12,970 مليون جنيه."])
+        try:
+            result = self.run_check(root)
+        finally:
+            shutil.rmtree(root)
+        self.assertIn("12,970", {f["literal"] for f in result["findings"]}, result["findings"])
+
+    def test_truncation_across_decimals_is_supported(self):
+        card = {"range": {"low": 32.0, "base": 49.2, "high": 71.9}, "profit_m": 15.481901}
+        root = build_root(card, ["صافي الربح 15.481 مليون جنيه."])
+        try:
+            result = self.run_check(root)
+        finally:
+            shutil.rmtree(root)
+        self.assertEqual(result["findings"], [], result["findings"])
+
     def test_format_spec_is_not_a_literal(self):
         # {price:3} prints the card's own price at three decimals; the 3 is a
         # format spec, not a figure, and must not be flagged.
