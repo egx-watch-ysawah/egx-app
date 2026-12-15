@@ -153,6 +153,50 @@ export function clearBadTemplates(): void { BAD_TEMPLATES.length = 0; }
 // fairvalue/inputs.json): never the price date, never ranges_slim.as_of, never a default. When the card has no
 // date, the sentence says so in exactly the words the sentence path in scripts/market_multiple_card.py uses.
 export const PEER_DATE_NULL_AR = 'تاريخ مضاعفات الأقران مش مسجل عندنا.';
+// ---- a printed figure must be carried by the card --------------------------
+// MPRC printed a book value per share of 21.75 that the card carried nowhere: no field, no basis string, nothing a
+// reader or a script could check it against, and the number implied a share count that exists in no filing (15 Dec
+// 2026). The rule this enforces is main's: a figure printed in a rendered sentence is either a slot or a value the
+// card carries, and a sentence that fails falls back to the card's last published sentence for THAT sentence only and
+// is reported through badTemplates(). Per sentence, never per card: the app does not freeze a stock to protect a check.
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ابريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'اغسطس', 'سبتمبر', 'أكتوبر', 'اكتوبر', 'نوفمبر', 'ديسمبر'];
+const FIG_NUM = /\d[\d,]*(?:\.\d+)?/g;
+const FIG_UNIT = /^(مليون|مليار|ألف|الف|جنيه|ريال|دولار|%|٪|مرة|سهم|أسهم|اسهم)/;
+function carriedNumbers(...objs: any[]): number[] {
+  const out: number[] = [];
+  const walk = (o: any): void => {
+    if (o === null || o === undefined) return;
+    if (Array.isArray(o)) { o.forEach(walk); return; }
+    if (typeof o === 'object') { Object.keys(o).forEach(k => walk(o[k])); return; }
+    if (typeof o === 'number') { if (isFinite(o)) out.push(o); return; }
+    if (typeof o === 'string') { const m = o.match(FIG_NUM); if (m) for (const t of m) { const v = parseFloat(t.replace(/,/g, '')); if (isFinite(v)) out.push(v); } }
+  };
+  objs.forEach(walk);
+  return out;
+}
+// Figures with a unit are the ones a reader takes as fact: money, a percentage, a multiple, a share count. Slots are
+// blanked first, so a value the renderer computed is never checked here - only a number typed into the sentence.
+export function unbackedFigures(sentence: string, carried: number[]): string[] {
+  const text = String(sentence || '').replace(/https?:\/\/\S+/g, ' ').replace(/\{[^{}]*\}/g, ' ');
+  const bad: string[] = [];
+  const re = new RegExp(FIG_NUM.source, 'g');
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text))) {
+    const tok = m[0];
+    const value = parseFloat(tok.replace(/,/g, ''));
+    if (!isFinite(value)) continue;
+    const after = text.slice(m.index + tok.length, m.index + tok.length + 14).replace(/^\s+/, '');
+    if (AR_MONTHS.some(mo => after.startsWith(mo))) continue;                      // a day of a month
+    if (value >= 1900 && value <= 2100 && tok.indexOf('.') < 0 && tok.indexOf(',') < 0) continue;   // a year
+    if (!FIG_UNIT.test(after)) continue;                                            // not a figure with a unit
+    const ndp = tok.indexOf('.') >= 0 ? tok.split('.')[1].length : 0;
+    const f = Math.pow(10, ndp);
+    // a carried 15.481901 supports a printed 15.482 (rounded) and a printed 15.481 (truncated): both are the same
+    // figure shown shorter. Anything else is a number the card does not carry.
+    if (!carried.some(c => Math.round(c * f) / f === value || Math.trunc(c * f + 1e-9) / f === value)) bad.push(tok);
+  }
+  return bad;
+}
 const SLOT = /\{(\w+):(\d)(c?)(?::([\w.]+))?(?::([\w.]+))?\}/g;
 const IFB = /\{\{if:([^}]*)\}\}([\s\S]*?)\{\{\/if\}\}/g;
 let _tpl: Promise<any> | null = null;
@@ -282,10 +326,23 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
   const generic = rg ? 'السعر ' + slot('price', '2', '') + ' ' + (mk === 'above' ? 'فوق' : mk === 'below' ? 'تحت' : 'جوه') + ' النطاق التقريبي (' + f2(rg.low) + ' إلى ' + f2(rg.high) + ').' : '';
   const dirRe = /\{(above_pct|below_pct):\d\}/;
   let hidden = 0;
+  // numbers the card carries, plus every value the renderer itself computes into a slot: a computed number is not a
+  // typed one, and only a typed number can be unsupported. A numeric REF written inside a slot ({x_vs:2:21.75}) is a
+  // typed number too, so it is checked here before it is formatted away.
+  const carried = carriedNumbers(d, trow.bases, irow, sr);
+  const typedBase: string[] = [];
   const one = (s: string): string => {
     let x = s.replace(IFB, (_m, c, body) => { const ok = cond(c); if (!ok) hidden++; return ok ? body : ''; });
     if (mismatch) { const parts = x.split(/(?<=\.)\s+/); const keep = parts.filter(p => !dirRe.test(p)); hidden += parts.length - keep.length; x = keep.join(' '); }
-    x = x.replace(SLOT, (_m, k, dec, c, r, leg) => slot(k, dec, c, r, leg)).replace(/\s{2,}/g, ' ').trim();
+    x = x.replace(SLOT, (_m, k, dec, c, r, leg) => {
+      if (typeof r === 'string' && /^\d+(\.\d+)?$/.test(r)) {
+        const rv = parseFloat(r); const ndp = r.indexOf('.') >= 0 ? r.split('.')[1].length : 0;
+        if (!carried.some(v => Number(v.toFixed(ndp)) === rv)) typedBase.push(r);
+      }
+      const got = slot(k, dec, c, r, leg);
+      const v = parseFloat(String(got).replace(/,/g, '')); if (isFinite(v)) carried.push(v);
+      return got;
+    }).replace(/\s{2,}/g, ' ').trim();
     // a clause that starts with the conjunction "و" and became the first sentence of its line: the "و" goes
     if (/^\s*\{\{if:/.test(s) && /^و[\u0621-\u064A]/.test(x)) x = x.slice(1);
     return x;
@@ -301,6 +358,25 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
       const pd = d.pending_dividend; if (pd && Number.isInteger(pd.line_index_in_lines_ar)) { const im = trow.index_map && Array.isArray(trow.index_map.lines_ar) ? trow.index_map.lines_ar[pd.line_index_in_lines_ar] : pd.line_index_in_lines_ar; const ni = Number.isInteger(im) ? keepIdx.indexOf(im) : -1; card.pending_dividend = { ...pd, line_index_in_lines_ar: ni }; }
     }
   } catch (e) { noteBadTemplate(d && d.code, curKey, String((e && (e as any).message) || e)); return { card: d, status: 'bad_template' }; }
+  // a rendered sentence that prints a figure the card does not carry falls back to that sentence's last published text
+  const fellBack: string[] = [];
+  if (typedBase.length) noteBadTemplate(d && d.code, 'slot-base', typedBase[0]);
+  for (const k of ['headline_ar', 'method_ar', 'confidence_ar', 'band_edge_ar', 'no_range_reason_ar']) {
+    const s = card[k]; if (typeof s !== 'string' || !s) continue;
+    const bad = unbackedFigures(s, carried); if (!bad.length) continue;
+    noteBadTemplate(d && d.code, k, bad[0]); fellBack.push(k);
+    if (typeof d[k] === 'string' && String(d[k]).trim()) card[k] = d[k]; else delete card[k];
+  }
+  if (Array.isArray(card.lines_ar)) {
+    card.lines_ar = card.lines_ar.map((s: any, i: number) => {
+      if (typeof s !== 'string' || !s) return s;
+      const bad = unbackedFigures(s, carried); if (!bad.length) return s;
+      noteBadTemplate(d && d.code, 'lines_ar[' + i + ']', bad[0]); fellBack.push('lines_ar[' + i + ']');
+      const prev = Array.isArray(d.lines_ar) ? d.lines_ar[i] : undefined;
+      return typeof prev === 'string' && prev.trim() ? prev : null;
+    }).filter((s: any) => s !== null);
+  }
+  if (fellBack.length) card.basis_fallback = fellBack;
   if ([card.headline_ar, card.method_ar, card.confidence_ar, card.band_edge_ar, ...(card.lines_ar || [])].some((s: any) => typeof s === 'string' && /\{\{|\{\w+:\d/.test(s))) { noteBadTemplate(d && d.code, 'rendered-text', 'unfilled placeholder'); return { card: d, status: 'bad_template' }; }
   // a template that resolves to no headline cannot speak for this card: keep the card's own headline and lines.
   // without this the template's static lines overwrite a held card's own sentences and the headline empties out,
