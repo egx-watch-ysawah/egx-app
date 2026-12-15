@@ -43,11 +43,22 @@ export const phaseAr = (p: SessionPhase): string => p === 'auction' ? 'مزاد 
 export function marketPhaseNow(): SessionPhase | 'off' { const c = cairoMin(); return c.day ? sessionPhase(c.m) : 'off'; }
 export function marketOpenNow(): boolean { return marketPhaseNow() === 'continuous'; }
 
-// Wording helper: "today" only while the market is in session, otherwise the last session.
-export const tdA = () => (inSessionNow() ? 'النهارده' : 'آخر جلسة');
-export const tdW = () => (inSessionNow() ? 'النهارده' : 'في آخر جلسة');
-export const tdP = () => (inSessionNow() ? 'سعر النهارده' : 'سعر آخر جلسة');
-
+// A relative word may only be used when the figure really is the current session's. Both arguments are required on
+// purpose: a call site that cannot name the date of the figure it decorates must not compile, rather than silently
+// inheriting a guess. 'آخر جلسة' is not a fallback - it asserts a session relationship the page may not have.
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+export const arDate = (d: string) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || ''));
+  return m ? (+m[3]) + ' ' + AR_MONTHS[+m[2] - 1] + ' ' + m[1] : String(d || '');
+};
+export const cairoToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date());
+const isToday = (figDate: string, sessDate: string) => {
+  const f = String(figDate || '').slice(0, 10), x = String(sessDate || '').slice(0, 10);
+  return !!f && f === x && x === cairoToday();
+};
+export const tdA = (figDate: string, sessDate: string) => (isToday(figDate, sessDate) ? 'النهارده' : arDate(figDate));
+export const tdW = (figDate: string, sessDate: string) => (isToday(figDate, sessDate) ? 'النهارده' : 'في ' + arDate(figDate));
+export const tdP = (figDate: string, sessDate: string) => (isToday(figDate, sessDate) ? 'سعر النهارده' : 'سعر إقفال ' + arDate(figDate));
 let lastAt = 0;
 export type SourceState = { starta: 'ok' | 'down' | 'off'; tv: 'ok' | 'stale' | 'down' | 'off' };
 export let sourceState: SourceState = { starta: 'off', tv: 'off' }; // starta stays 'off': the app no longer calls it

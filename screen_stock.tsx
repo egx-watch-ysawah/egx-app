@@ -91,7 +91,7 @@ export function Stock({ k }: { k: string }) {
                 
 
                 
-                {s.fire.length > 0 && <div className="eg-fire">إشارة جديدة {tdW()}: {s.fire.map((f: string) => RULE_AR[f]).join(' + ')}{(s.fire.some((f: string) => /breakout/.test(f)) && s.volx) ? ' (الحجم الفعلي ' + Math.round(s.volx*100) + '% من المعتاد)' : ''}{!s.votes.trend ? '. السعر لسه تحت متوسط 200 جلسة.' : ''}</div>}
+                {s.fire.length > 0 && <div className="eg-fire">إشارة جديدة {tdW(s.date, s.date)}: {s.fire.map((f: string) => RULE_AR[f]).join(' + ')}{(s.fire.some((f: string) => /breakout/.test(f)) && s.volx) ? ' (الحجم الفعلي ' + Math.round(s.volx*100) + '% من المعتاد)' : ''}{!s.votes.trend ? '. السعر لسه تحت متوسط 200 جلسة.' : ''}</div>}
                 <Det title="ليه الحكم ده؟">
                     <div className="eg-why">{why(s).map((w, i) => <div key={i} className="eg-w" style={{ animationDelay: i * 50 + 'ms' }}><span className={w.ok === null ? '' : w.ok ? 'ok' : 'no'}>{w.ok === null ? '•' : w.ok ? '✓' : '✗'}</span>{w.t}</div>)}<div className="eg-legend" style={{ fontSize: 12, opacity: .75, marginTop: 6, lineHeight: 1.8 }}>✓ الشرط متحقق · ✗ الشرط مش متحقق · • محايد: في النص، لا بيأكد ولا بينفي (زي حجم قريب من المعتاد أو RSI بين 30 و70)</div></div>
                 <Ex>{X.why()}</Ex>
@@ -104,8 +104,8 @@ export function Stock({ k }: { k: string }) {
                     <div className="eg-m"><span>التذبذب اليومي</span><b dir="ltr">{s.plan.atrpct}%</b><i>الحركة المعتادة في اليوم (متوسط آخر 14 جلسة). بنحسب منها المستوى الافتراضي.</i></div>
                     <div className="eg-m"><span>قوة الاتجاه ADX</span><b dir="ltr">{s.plan.adx}</b><i>{s.plan.adx > 25 ? 'حركة قوية نسبيًا (ADX بيقيس القوة مش الاتجاه).' : s.plan.adx >= 20 ? 'فوق 25 اتجاه واضح، وحوالي 20 اتجاه بيتكون.' : 'فوق 25 تبقى الحركة قوية. دلوقتي مفيش قوة واضحة.'}</i></div>
                     <div className="eg-m"><span>مكانه في بولينجر</span><b dir="ltr">{s.plan.bbpos}%</b><i>0% عند الحد الأدنى للنطاق المعتاد و100% عند الأعلى. 20% أو أقل يعني الخُمس الأدنى، و80% أو أكتر الخُمس الأعلى، وبينهم منطقة وسطى.</i></div>
-                    <div className="eg-m"><span>أعلى 20 جلسة (شامل {tdA()})</span><b dir="ltr">{fmt(s.plan.res)}</b><i>{w20(s).hp != null ? `قبل ${inSessionNow() ? 'جلسة النهارده' : 'آخر جلسة'}: ${fmt(w20(s).hp)}. إشارة الاختراق بتقارن الإقفال بأعلى إقفال في الـ20 جلسة قبله (${fmt(w20(s).hc)})، فالإشارة ممكن تظهر والسعر لسه تحت أعلى سعر المعروض فوق.` : 'مقاومة محتملة.'}</i></div>
-                    <div className="eg-m"><span>أقل 20 جلسة (شامل {tdA()})</span><b dir="ltr">{fmt(s.plan.sup)}</b><i>{w20(s).lp != null ? `قبل ${inSessionNow() ? 'جلسة النهارده' : 'آخر جلسة'}: ${fmt(w20(s).lp)}. أقل إقفال في الـ20 جلسة قبله: ${fmt(w20(s).lc)}.` : 'دعم محتمل.'}</i></div>
+                    <div className="eg-m"><span>أعلى 20 جلسة (شامل {tdA(s.date, s.date)})</span><b dir="ltr">{fmt(s.plan.res)}</b><i>{w20(s).hp != null ? `قبل ${inSessionNow() ? 'جلسة النهارده' : 'آخر جلسة'}: ${fmt(w20(s).hp)}. إشارة الاختراق بتقارن الإقفال بأعلى إقفال في الـ20 جلسة قبله (${fmt(w20(s).hc)})، فالإشارة ممكن تظهر والسعر لسه تحت أعلى سعر المعروض فوق.` : 'مقاومة محتملة.'}</i></div>
+                    <div className="eg-m"><span>أقل 20 جلسة (شامل {tdA(s.date, s.date)})</span><b dir="ltr">{fmt(s.plan.sup)}</b><i>{w20(s).lp != null ? `قبل ${inSessionNow() ? 'جلسة النهارده' : 'آخر جلسة'}: ${fmt(w20(s).lp)}. أقل إقفال في الـ20 جلسة قبله: ${fmt(w20(s).lc)}.` : 'دعم محتمل.'}</i></div>
                 </div>
                 <Ex label="اشرحلي RSI">{X.rsi(s)}</Ex>
                 <Ex label="اشرحلي التذبذب (ATR)">{X.atr(s)}</Ex>
