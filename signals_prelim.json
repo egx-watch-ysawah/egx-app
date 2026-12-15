@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T13:12:26+02:00",
+ "generated_at": "2026-12-15T13:22:30+02:00",
  "session_date": "2026-12-15",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,8 +12,21 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 222,
+ "checked": 221,
  "entries": [
+  {
+   "code": "ACAMD",
+   "name_ar": "ACAMD",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 1.79,
+   "live_price": 1.68,
+   "print_time": "2026-12-15T13:12:01+02:00",
+   "seen_at": "2026-12-15T13:22:02+02:00",
+   "state": "مبدئية",
+   "rsi": 29.1
+  },
   {
    "code": "AIFI",
    "name_ar": "أطلس للاستثمار والصناعات الغذائية",
@@ -21,9 +34,9 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 2.7,
    "prev_close": 2.7,
-   "live_price": 2.68,
+   "live_price": 2.69,
    "print_time": "2026-12-15T11:00:24+02:00",
-   "seen_at": "2026-12-15T13:11:39+02:00",
+   "seen_at": "2026-12-15T13:20:44+02:00",
    "state": "رجعت تحت المستوى"
   },
   {
@@ -33,11 +46,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 9.33,
-   "live_price": 9.15,
+   "live_price": 9.16,
    "print_time": "2026-12-15T11:51:14+02:00",
-   "seen_at": "2026-12-15T13:10:25+02:00",
+   "seen_at": "2026-12-15T13:22:08+02:00",
    "state": "مبدئية",
-   "rsi": 29.6
+   "rsi": 29.7
   },
   {
    "code": "FTNS",
@@ -46,11 +59,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 0.854,
-   "live_price": 0.853,
+   "live_price": 0.832,
    "print_time": "2026-12-15T11:59:57+02:00",
-   "seen_at": "2026-12-15T12:59:38+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 30.6
+   "seen_at": "2026-12-15T13:14:44+02:00",
+   "state": "مبدئية",
+   "rsi": 28.1
   },
   {
    "code": "ISPH",
@@ -59,11 +72,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 9.15,
-   "live_price": 9.12,
+   "live_price": 9.13,
    "print_time": "2026-12-15T12:41:33+02:00",
-   "seen_at": "2026-12-15T13:11:40+02:00",
+   "seen_at": "2026-12-15T13:21:08+02:00",
    "state": "رجع فوق 30",
-   "rsi": 30.0
+   "rsi": 30.2
   },
   {
    "code": "OLFI",
@@ -72,11 +85,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 19.07,
-   "live_price": 18.85,
+   "live_price": 18.98,
    "print_time": "2026-12-15T12:52:06+02:00",
-   "seen_at": "2026-12-15T13:11:41+02:00",
-   "state": "مبدئية",
-   "rsi": 29.4
+   "seen_at": "2026-12-15T13:21:48+02:00",
+   "state": "رجع فوق 30",
+   "rsi": 30.8
   },
   {
    "code": "SCEM",
@@ -85,24 +98,20 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 83.62,
-   "live_price": 81.0,
+   "live_price": 80.95,
    "print_time": "2026-12-15T12:40:58+02:00",
-   "seen_at": "2026-12-15T13:11:55+02:00",
+   "seen_at": "2026-12-15T13:22:15+02:00",
    "state": "مبدئية",
    "rsi": 29.3
   }
  ],
  "pending": {
-  "ACAMD|rsi30": {
-   "ut": 1797333121,
+  "GGRN|rsi30": {
+   "ut": 1797333713,
    "n": 1
   },
-  "FNAR|rsi30": {
-   "ut": 1797333111,
-   "n": 1
-  },
-  "NINH|rsi30": {
-   "ut": 1797333130,
+  "RMDA|rsi30": {
+   "ut": 1797333733,
    "n": 1
   }
  }
