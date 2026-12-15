@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "contract": "Receipt of the daily post-close peer step: the TradingView scan pull and the peer reprice plan. ok=false means the multiples behind the ranges are NOT from the expected session.",
- "pulled_at": "2026-12-09T15:56:24Z",
+ "pulled_at": "2026-12-15T15:20:36Z",
  "source": "TradingView scan (post-close)",
  "ok": true,
  "peer_compare": {
@@ -10,12 +10,12 @@
   "stderr_tail": "",
   "status": null,
   "up_to_date": true,
-  "expected_session": "2026-12-09",
-  "generated_utc": "2026-12-09T15:11:39Z",
+  "expected_session": "2026-12-15",
+  "generated_utc": "2026-12-15T15:08:39Z",
   "stale_reason": null
  },
- "session": "2026-12-09",
- "build_session": "2026-12-09",
+ "session": "2026-12-15",
+ "build_session": "2026-12-15",
  "fail_reasons": [],
  "reprice": {
   "ran": true,
@@ -25,37 +25,34 @@
   "would_move": [
    "ABUK",
    "ACGC",
-   "ACTF",
    "ADCI",
    "ADPC",
    "ADRI",
-   "AIDC",
+   "AFDI",
    "ALUM",
    "AMIA",
    "AMII",
    "ARAB",
+   "AREH",
    "ATQA",
    "AXPH",
-   "BIGP",
-   "BINV",
-   "BONY",
    "CANA",
    "CCRS",
    "CEFM",
+   "CFGH",
    "CNFN",
-   "COPR",
    "COSG",
    "DAPH",
    "EALR",
    "EASB",
    "EBSC",
+   "ECAP",
    "EDFM",
    "EEII",
-   "EGCH",
-   "ELKA",
+   "EGBE",
    "EOSB",
    "EXPA",
-   "GDWA",
+   "FAITA",
    "GIHD",
    "GMCI",
    "GRCA",
@@ -65,18 +62,16 @@
    "IDRE",
    "INEG",
    "KRDI",
-   "LCSW",
    "MASR",
-   "MCRO",
    "MENA",
    "MEPA",
    "MILS",
    "MMAT",
    "MOED",
    "MPCO",
-   "NARE",
    "NCCW",
    "NHPS",
+   "NINH",
    "OCDI",
    "OLFI",
    "PHAR",
@@ -87,17 +82,14 @@
    "SIPC",
    "SMFR",
    "SNFC",
-   "TANM",
    "TMGH",
    "UBEE",
    "UEFM",
    "UNIT",
    "UPMS",
-   "UTOP",
-   "VALU",
    "ZMID"
   ],
-  "would_move_count": 73,
+  "would_move_count": 65,
   "skipped": [
    {
     "code": "ACAMD",
@@ -105,27 +97,31 @@
    },
    {
     "code": "ACAP",
-    "reason": "no range card"
+    "reason": "withheld or not computed"
+   },
+   {
+    "code": "ACTF",
+    "reason": "SKIP marker would change (below -> inside) with the new band"
    },
    {
     "code": "ADIB",
-    "reason": "card range is not base x printed band"
+    "reason": "not a peer-multiple card (method required_return)"
    },
    {
-    "code": "AFDI",
-    "reason": "no price"
+    "code": "AIDC",
+    "reason": "withheld or not computed"
    },
    {
     "code": "AIFI",
-    "reason": "peer multiple 2.61 in the text without its code"
+    "reason": "peer multiple 39.09 in the text without its code"
    },
    {
     "code": "AJWA",
-    "reason": "no range card"
+    "reason": "withheld or not computed"
    },
    {
     "code": "ALCN",
-    "reason": "printed band does not reproduce from the applied peers (quartile or lowest/median/highest)"
+    "reason": "withheld or not computed"
    },
    {
     "code": "AMER",
@@ -144,16 +140,24 @@
     "reason": "printed band does not reproduce from the applied peers (quartile or lowest/median/highest)"
    },
    {
-    "code": "AREH",
-    "reason": "no price"
-   },
-   {
     "code": "ASPI",
     "reason": "printed band does not reproduce from the applied peers (quartile or lowest/median/highest)"
    },
    {
+    "code": "BIGP",
+    "reason": "a peer date (10 ديسمبر 2026) is written in the text and the peers now carry different dates"
+   },
+   {
+    "code": "BINV",
+    "reason": "SKIP marker would change (inside -> above) with the new band"
+   },
+   {
     "code": "BIOC",
-    "reason": "number 16.2 equals a band value but its context is not a band context"
+    "reason": "withheld or not computed"
+   },
+   {
+    "code": "BONY",
+    "reason": "withheld or not computed"
    },
    {
     "code": "BQDC",
@@ -168,12 +172,8 @@
     "reason": "fewer than 2 peers"
    },
    {
-    "code": "CFGH",
-    "reason": "no price"
-   },
-   {
     "code": "CICH",
-    "reason": "peer multiple 17.72 in the text without its code"
+    "reason": "withheld or not computed"
    },
    {
     "code": "CIEB",
@@ -185,11 +185,15 @@
    },
    {
     "code": "CLHO",
-    "reason": "printed band does not reproduce from the applied peers (quartile or lowest/median/highest)"
+    "reason": "withheld or not computed"
    },
    {
     "code": "COMI",
     "reason": "withheld or not computed"
+   },
+   {
+    "code": "COPR",
+    "reason": "peer multiple 1.77 in the text without its code"
    },
    {
     "code": "CPCI",
@@ -201,15 +205,11 @@
    },
    {
     "code": "CRST",
-    "reason": "number 1.524 equals a band value but its context is not a band context"
+    "reason": "SKIP marker would change (inside -> above) with the new band"
    },
    {
     "code": "DOMT",
     "reason": "printed band does not reproduce from the applied peers (quartile or lowest/median/highest)"
-   },
-   {
-    "code": "ECAP",
-    "reason": "SKIP marker would change (inside -> below) with the new band"
    },
    {
     "code": "EFIC",
@@ -220,8 +220,8 @@
     "reason": "printed band does not reproduce from the applied peers (quartile or lowest/median/highest)"
    },
    {
-    "code": "EGBE",
-    "reason": "no price"
+    "code": "EGCH",
+    "reason": "withheld or not computed"
    },
    {
     "code": "EHDR",
@@ -230,6 +230,10 @@
    {
     "code": "ELEC",
     "reason": "fewer than 2 peers"
+   },
+   {
+    "code": "ELKA",
+    "reason": "withheld or not computed"
    },
    {
     "code": "ELNA",
@@ -241,7 +245,7 @@
    },
    {
     "code": "ELWA",
-    "reason": "fewer than 2 peers can be repriced (0 of 4 have a ticker and store prices)"
+    "reason": "withheld or not computed"
    },
    {
     "code": "EMFD",
@@ -257,11 +261,7 @@
    },
    {
     "code": "FAIT",
-    "reason": "card range is not base x printed band"
-   },
-   {
-    "code": "FAITA",
-    "reason": "no price"
+    "reason": "not a peer-multiple card (method required_return)"
    },
    {
     "code": "FNAR",
@@ -280,6 +280,10 @@
     "reason": "a peer has no pe multiple"
    },
    {
+    "code": "GDWA",
+    "reason": "withheld or not computed"
+   },
+   {
     "code": "GOUR",
     "reason": "printed band does not reproduce from the applied peers (quartile or lowest/median/highest)"
    },
@@ -289,7 +293,7 @@
    },
    {
     "code": "GTWL",
-    "reason": "fewer than 2 peers"
+    "reason": "withheld or not computed"
    },
    {
     "code": "HALN",
@@ -297,7 +301,7 @@
    },
    {
     "code": "HDBK",
-    "reason": "card range is not base x printed band"
+    "reason": "not a peer-multiple card (method required_return)"
    },
    {
     "code": "ICFC",
@@ -309,7 +313,7 @@
    },
    {
     "code": "INFI",
-    "reason": "card range is not base x printed band"
+    "reason": "withheld or not computed"
    },
    {
     "code": "ISMA",
@@ -325,7 +329,7 @@
    },
    {
     "code": "KORA",
-    "reason": "fewer than 2 peers can be repriced (0 of 4 have a ticker and store prices)"
+    "reason": "withheld or not computed"
    },
    {
     "code": "KWIN",
@@ -334,6 +338,10 @@
    {
     "code": "KZPC",
     "reason": "peer EGCH factor cannot be derived within 1% (printed multiple 0.47)"
+   },
+   {
+    "code": "LCSW",
+    "reason": "withheld or not computed"
    },
    {
     "code": "LUTS",
@@ -349,11 +357,15 @@
    },
    {
     "code": "MBSC",
-    "reason": "number 7.8 equals a band value but its context is not a band context"
+    "reason": "SKIP marker would change (inside -> above) with the new band"
    },
    {
     "code": "MCQE",
     "reason": "fewer than 2 peers can be repriced (1 of 4 have a ticker and store prices)"
+   },
+   {
+    "code": "MCRO",
+    "reason": "number 15.87 is both a band value and a peer multiple with different new values"
    },
    {
     "code": "MFPC",
@@ -377,19 +389,19 @@
    },
    {
     "code": "MPCI",
-    "reason": "printed band does not reproduce from the applied peers (quartile or lowest/median/highest)"
+    "reason": "withheld or not computed"
    },
    {
     "code": "NAHO",
-    "reason": "fewer than 2 peers can be repriced (1 of 3 have a ticker and store prices)"
+    "reason": "withheld or not computed"
+   },
+   {
+    "code": "NARE",
+    "reason": "peer multiple 1.71 in the text without its code"
    },
    {
     "code": "NEDA",
     "reason": "number 2.23 equals a band value but its context is not a band context"
-   },
-   {
-    "code": "NINH",
-    "reason": "SKIP marker would change (below -> inside) with the new band"
    },
    {
     "code": "NIPH",
@@ -417,11 +429,11 @@
    },
    {
     "code": "ORHD",
-    "reason": "SKIP marker would change (inside -> above) with the new band"
+    "reason": "peer multiple 1.91 in the text without its code"
    },
    {
     "code": "PHDC",
-    "reason": "card range is not base x printed band"
+    "reason": "fewer than 2 peers can be repriced (0 of 4 have a ticker and store prices)"
    },
    {
     "code": "POUL",
@@ -437,11 +449,11 @@
    },
    {
     "code": "QNBE",
-    "reason": "card range is not base x printed band"
+    "reason": "not a peer-multiple card (method required_return)"
    },
    {
     "code": "RKAZ",
-    "reason": "number 1.82 is both a band value and a peer multiple with different new values"
+    "reason": "number 1.82 equals a band value but its context is not a band context"
    },
    {
     "code": "RMDA",
@@ -453,7 +465,7 @@
    },
    {
     "code": "SAUD",
-    "reason": "a peer has no pe multiple"
+    "reason": "not a peer-multiple card (method required_return)"
    },
    {
     "code": "SCFM",
@@ -477,11 +489,15 @@
    },
    {
     "code": "SVCE",
-    "reason": "number 3.91 equals a band value but its context is not a band context"
+    "reason": "withheld or not computed"
    },
    {
     "code": "SWDY",
     "reason": "printed band does not reproduce from the applied peers (quartile or lowest/median/highest)"
+   },
+   {
+    "code": "TANM",
+    "reason": "peer multiple 1.71 in the text without its code"
    },
    {
     "code": "TAQA",
@@ -489,11 +505,19 @@
    },
    {
     "code": "UEGC",
-    "reason": "no range card"
+    "reason": "withheld or not computed"
    },
    {
     "code": "UNIP",
     "reason": "number 3.718 equals a band value but its context is not a band context"
+   },
+   {
+    "code": "UTOP",
+    "reason": "card range is not base x printed band"
+   },
+   {
+    "code": "VALU",
+    "reason": "no range card"
    },
    {
     "code": "VERT",
@@ -504,7 +528,7 @@
     "reason": "printed band does not reproduce from the applied peers (quartile or lowest/median/highest)"
    }
   ],
-  "skipped_count": 101,
+  "skipped_count": 109,
   "unplanned": []
  }
 }
