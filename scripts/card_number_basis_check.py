@@ -190,7 +190,10 @@ def run(root):
     for code in sorted(rows):
         row = rows[code] or {}
         fields = row.get("fields") or {}
-        basis = basis_numbers(cards.get(code) or {})
+        # the card's structured data, plus the template row's own non-sentence
+        # fields: a figure declared in bases.bvps_base is a figure the card carries
+        row_basis = {k: v for k, v in row.items() if k != "fields"}
+        basis = basis_numbers(cards.get(code) or {}) + basis_numbers(row_basis)
         for where, sentence in rendered_sentences(fields):
             checked_sentences += 1
             needed = dict(literal_numbers(sentence))
