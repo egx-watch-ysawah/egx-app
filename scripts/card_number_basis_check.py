@@ -21,6 +21,7 @@ Usage:
 """
 
 import json
+import math
 import os
 import re
 import sys
@@ -120,10 +121,18 @@ def decimals(tok):
 
 
 def supported(value, tok, basis):
-    """A printed literal is supported when a carried number rounds to it."""
+    """A printed literal is supported when a carried number rounds or truncates to it.
+
+    A carried 15.481901 supports a printed 15.482 (rounded) and a printed 15.481
+    (truncated): both show the same figure shorter. Anything else is a number the
+    card does not carry.
+    """
     ndp = decimals(tok)
+    factor = 10 ** ndp
     for carried in basis:
         if round(carried, ndp) == value:
+            return True
+        if math.trunc(carried * factor + 1e-9) / factor == value:
             return True
     return False
 
