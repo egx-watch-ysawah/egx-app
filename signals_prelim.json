@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T11:31:22+02:00",
+ "generated_at": "2026-12-15T11:41:32+02:00",
  "session_date": "2026-12-15",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 219,
+ "checked": 220,
  "entries": [
   {
    "code": "AIFI",
@@ -21,16 +21,11 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 2.7,
    "prev_close": 2.7,
-   "live_price": 2.69,
+   "live_price": 2.72,
    "print_time": "2026-12-15T11:00:24+02:00",
-   "seen_at": "2026-12-15T11:31:17+02:00",
-   "state": "رجعت تحت المستوى"
+   "seen_at": "2026-12-15T11:40:30+02:00",
+   "state": "مبدئية"
   }
  ],
- "pending": {
-  "FTNS|rsi30": {
-   "ut": 1797326534,
-   "n": 1
-  }
- }
+ "pending": {}
 }
