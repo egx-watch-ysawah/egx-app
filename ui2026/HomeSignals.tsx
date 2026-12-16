@@ -43,11 +43,6 @@ const cnt = (f: Ledger | null | undefined) => { const en = f && Array.isArray(f.
 const tvp = (f: Ledger | null | undefined) => new Set(rowsOf(f).filter(s => s.price_unconfirmed !== true && isTv(s) && (s.status === 'pending' || s.status === 'tv_close')).map(s => s.code)).size; // stocks measured from a TradingView close, counted from the rows
 const rowsOf = (f: Ledger | null | undefined) => (f && Array.isArray(f.entries) ? f.entries.filter(s => s && s.code && s.status !== 'preliminary' && KIND[s.signal] && ok(s.price) && s.fired_at) : []);
 
-function Strip({ f }: { f: Ledger | null | undefined }) {
-  const c = cnt(f); if (!c) return null;
-  return <div className="hs-st" role="group" aria-label="عدد الشرارات"><span>اكتشفنا <b dir="ltr">{f0(c.discovered_stocks)}</b></span><span className="w">نجحت <b dir="ltr">{f0(c.worked)}</b></span><span className="f">فشلت <b dir="ltr">{f0(c.failed)}</b></span><span>لسه بتتقاس <b dir="ltr">{f0(c.pending)}</b>{tvp(f) > 0 ? <small> (منهم <b dir="ltr">{f0(tvp(f))}</b> إقفالهم من TradingView)</small> : null}</span></div>;
-}
-
 const isTv = (s: E) => s.fire_type === 'close_tv' || s.status === 'tv_close'; // close from TradingView after 15:20, waiting for Starta's bar
 const statusChip = (s: E) => isTv(s) ? <span className="hs-s u">إقفال TradingView</span> : s.status === 'preliminary' ? <span className="hs-s u">أولية</span> : s.status === 'confirmed' ? <span className="hs-s c">اتأكدت بالإقفال</span> : s.status === 'worked' ? <span className="hs-s c">نجحت{ok(s.resolved_price) ? ' عند ' + p3(s.resolved_price) : ''}</span> : s.status === 'failed' ? <span className="hs-s f">فشلت{ok(s.resolved_price) ? ' عند ' + p3(s.resolved_price) : ''}</span> : <span className="hs-s u">لسه بتتقاس: جلسة {ok(s.sessions_elapsed) ? s.sessions_elapsed : 0} من 20</span>;
 
@@ -120,17 +115,6 @@ export function SignalList() {
     {ev && ev.rsi30_label_ar ? <p className="hs-rsi"><b>شرح عام، مش على سهم معين.</b> تشبع بيع معناه ضغط بيع زايد عن اللزوم. {String(ev.rsi30_label_ar).replace(/^[^:]*:\s*/, '').replace(/\s*[\u2014\u2013]\s*/g, '، ').replace(/من المرات/g, 'من الحالات').replace(/(في \d+(?:\.\d+)?% من الحالات)/, (m: string, _p: string, _o: number, all: string) => !/أي سهم عادي/.test(all) && (ev as any).rsi30_stats && ok((ev as any).rsi30_stats.base5_pct) ? m + '، وأي سهم عادي ' + (ev as any).rsi30_stats.base5_pct.toFixed(1) + '%' : m)}</p> : null}
     <p className="hs-ft">الشرارات المبدئية (قبل الإقفال) مش في الصفحة دي، هي في صفحة إشارات. بعد 15:20 الإقفال بييجي من TradingView، والشرارة اللي عليها "إقفال TradingView" مبنية عليه. لو الإقفال اليومي اختلف بعدين، بنقولك في صفحة السهم. نجحت وفشلت بتتحدث بعد الإقفال بس.</p>
   </div>;
-}
-
-export function HomeTabs({ children }: { children: React.ReactNode }) {
-  const [t, setT] = useState<'m' | 's'>('m');
-  const f = useLedger(); const n = new Set(rowsOf(f).map(s => s.code)).size;
-  return <><style>{CSS}</style>
-    <div className="hs-tabs" role="tablist">
-      <button type="button" role="tab" className="hs-tab" aria-selected={t === 'm'} onClick={() => setT('m')}><span>السوق</span></button>
-      <button type="button" role="tab" className="hs-tab" aria-selected={t === 's'} onClick={() => setT('s')}><span>شرارات</span>{n > 0 ? <span className="hs-bd" aria-label={n + ' سهم عليه شرارة'}>{n}</span> : null}</button>
-    </div>
-    {t === 'm' ? <><Strip f={f} />{children}</> : <SignalList />}</>;
 }
 
 export const useSignalStocks = () => { const f = useLedger(); return new Set(rowsOf(f).filter(s => s.price_unconfirmed !== true).map(s => s.code)).size; };

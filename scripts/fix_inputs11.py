@@ -1,3 +1,4 @@
+# one-off: rebuilt the inputs.json peers of ADPC/ADRI/EEII/UPMS from the frozen factors and the 1 Dec 2026 close. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 # batch 11: inputs.json peers for ADPC/ADRI/EEII/UPMS still carried the 26 Nov
 # name-only multiples. Rebuild them from the card peer order + the frozen
 # per-card bvps (pilot_peer_bvps.json) + store close of 2026-12-01, same shape

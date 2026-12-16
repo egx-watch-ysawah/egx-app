@@ -74,7 +74,6 @@ export function pickDiff(f: TvFile | null, code: string, lastOfficial?: string |
   const d = Array.isArray(rc.closes_differ) ? rc.closes_differ.find(x => x && x.code === code) : null;
   return d && fin(d.tv_close) && fin(d.starta_close) && d.tv_close > 0 && d.starta_close > 0 ? { date: rc.date, tv: d.tv_close, starta: d.starta_close } : null;
 }
-export function useTvDiff(code: string, lastOfficial?: string | null) { const f = useTvFile(); return pickDiff(f, code, lastOfficial); }
 export const dmAr = (ymd: string) => String(ymd).slice(8, 10) + '/' + String(ymd).slice(5, 7);
 export const pxTv = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
 // Stock s (from idx/CODE.json) plus the TradingView bar, run through the same engine as the file build. Signals (fire) stay as the file has them: the UI never recomputes signals.

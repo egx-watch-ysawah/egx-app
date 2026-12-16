@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: restored pending_dividend on pb/CSAG.json after commit 4a830c6 replaced the file and left the facts in dividend_line. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """Restore pending_dividend on pb/CSAG.json (dropped when commit 4a830c6 replaced the file; the facts survived only as dividend_line).
 Values are the pre-4a830c6 object (4a830c6^), with the line index re-pointed at the dividend line in the new 5-line array (lines_ar[3]).
 Also rewrites headline_ar (reviewer fix) and sets pct_of_price 8.2 (3.1644/38.74 = 8.17%). Effect: DecisionCard hides lines_ar[3] once last_day_with_right (2026-12-01) is past, and test_v55 T13 has its key again.

@@ -1,3 +1,4 @@
+# one-off: recomputed the TTM legs and bases for fourteen cards once; its output is the data in the commit that added it (10 Dec 2026). Run by hand and not wired to any workflow (marked 16 Dec 2026).
 import json, pathlib
 
 PB = pathlib.Path("/tmp/wt-live/studies_rest/studies_rest/pb")

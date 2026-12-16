@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: added four printed peer names to fairvalue/peer_name_map.json, tied to a ticker by the store name and the printed multiple. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """fix_name_map4.py (idempotent). Usage: python3 scripts/fix_name_map4.py <root>
 Four peer names printed (without ticker) on seven cards (ADPC ADRI AJWA AMPI ECAP EEII UPMS) are added to fairvalue/peer_name_map.json.
 Identity: the name matches the store name of the ticker, and the printed multiple on 26 Nov reproduces the same frozen factor as the GDWA card's table within 0.2% (SUGR 18.99, AIH 0.1308, SIPC 0.4279).

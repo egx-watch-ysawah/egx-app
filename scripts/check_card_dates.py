@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: a hand audit of card price dates against the session each printed number came from; no workflow runs it. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """A card must not print a price without saying which session it came from, and must not print a
 date its own number contradicts.
 

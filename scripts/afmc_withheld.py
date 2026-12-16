@@ -1,3 +1,4 @@
+# one-off: withheld AFMC in ranges.json and made its pb card and slim row say the same, in the no-range wording. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """AFMC is withheld in ranges.json (range null, marker null). Make the pb card and its slim row say the same, using the existing no-range wording."""
 import json, sys
 root = sys.argv[1]; pf = f'{root}/studies_rest/studies_rest/pb/AFMC.json'; sf = f'{root}/fairvalue/ranges_slim.json'

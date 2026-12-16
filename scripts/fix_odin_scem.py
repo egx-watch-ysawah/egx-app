@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: ODIN's peer names, numbers and confidence range from its own peer list, and the SCEM caveat on SVCE's book. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """fix_odin_scem.py (idempotent). Usage: python3 scripts/fix_odin_scem.py <root>
 ODIN: the highest/lowest peer names and numbers, the "two groups" sentence and the confidence range are computed from the card's own peers list (1 Dec 2026 multiples), not typed.
       Lowest and highest peer names come from NAMES; two groups = lower half and upper half of the sorted peers.

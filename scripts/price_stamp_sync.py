@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: applied store/price_stamps.json to the already-published store/index.json, the repair rather than the daily derivation. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """price_stamp_sync.py: apply store/price_stamps.json to an existing store/index.json, the same
 derivation store_index.mjs runs on every regeneration (press-confirmed closes are derived, never
 hand-written). A regeneration must never silently revert a confirmed price: while the store

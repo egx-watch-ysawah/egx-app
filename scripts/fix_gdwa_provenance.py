@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: GDWA basis q1/median/q3 at the card's multiples and the DAPH peer source date. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """fix_gdwa_provenance.py (idempotent). Usage: python3 scripts/fix_gdwa_provenance.py <root>
 GDWA: pb.basis q1 / median / q3 follow the card's multiples (3 decimals, half-up); the DAPH peer source "سعر 26 نوفمبر 2026" follows the peer's date."""
 import json, re, sys

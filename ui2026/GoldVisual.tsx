@@ -20,34 +20,6 @@ const f2 = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: 2, 
 const pc = (v: number) => (v > 0 ? '▲ +' : v < 0 ? '▼ ناقص ' : '') + Math.abs(v).toFixed(1) + '%';
 const cl = (v: number) => (v > 0 ? 'up' : v < 0 ? 'dn' : 'gr');
 
-export function goldBase(snap: Snap | null, fallback: number, fallbackIso: string) {
-  return snap ? { price: snap.price, label: 'سعر لحظي وقت اللقطة (17:00 نيويورك) يوم ' + arDate(snap.nyDate), date: snap.nyDate, snap: true }
-    : { price: fallback, label: 'إقفال ' + arDate(fallbackIso), date: fallbackIso, snap: false };
-}
-
-export function GoldHeroCard({ peak, low, fallback, fallbackIso, days }: { peak: { close: number; label: string }; low: { close: number; label: string }; fallback: number; fallbackIso: string; days: number }) {
-  const { snap, ready } = useGoldSnap();
-  const b = goldBase(snap, fallback, fallbackIso);
-  const fromPeak = (b.price / peak.close - 1) * 100;
-  const fromLow = (b.price / low.close - 1) * 100;
-  const lo = Math.min(low.close, b.price), hi = Math.max(peak.close, b.price);
-  const pos = ((b.price - lo) / (hi - lo)) * 100;
-  return <section className="gv" aria-label="ملخص سعر الذهب">
-    <small className="gv-t">الذهب العالمي (دولار للأونصة) · مش مرتبط بالبورصة المصرية</small>
-    <div className="gv-p" dir="ltr">{f2(b.price)}</div>
-    <small className="gv-s">{ready ? b.label : 'بقرا آخر سعر مخزن...'}{b.snap ? '' : ' (آخر رقم مخزن، لقطة اليوم لسه مش جاهزة)'}</small>
-    <div className="gv-3">
-      <span><i>من القمة</i><b className={cl(fromPeak)} dir="ltr">{pc(fromPeak)}</b><em>القمة {f2(peak.close)} يوم {peak.label.replace(/\s\d{4}$/, '')}. لو النزول كبير، قارنه بنزولات قديمة قبل ما تحكم.</em></span>
-      <span><i>من أدنى سعر قريب</i><b className={cl(fromLow)} dir="ltr">{pc(fromLow)}</b><em>أدنى إقفال {f2(low.close)} يوم {low.label.replace(/\s\d{4}$/, '')}. بيوريك لو السعر ارتد منه ولا لسه.</em></span>
-      <span><i>بقاله من القمة</i><b className="gr" dir="ltr">{days}</b><em>يوم من أغلى إقفال. المدة بتوريك طول النزول، مش هيكمل ولا لا.</em></span>
-    </div>
-    <div className="gv-bar" dir="ltr"><u style={{ left: Math.min(100, Math.max(0, pos)) + '%' }} /></div>
-    <div className="gv-rg" dir="ltr"><span>{f2(lo)}</span><span>{f2(hi)}</span></div>
-    <p className="gv-x">الشريط: من أدنى إقفال قريب لأعلى إقفال في السنة. مكان السعر عليه بيوريك هو قريب من القمة ولا من القاع.</p>
-    <p className="gv-f">القمة والقاع: إقفال يومي من GoldPrice.com. السعر: {b.snap ? 'api.gold-api.com' : 'GoldPrice.com'}. وصف للي حصل، مش توصية.</p>
-  </section>;
-}
-
 export const GOLD_SKIN = `
 body.gold-route{background:#0b0f12}
 .gold{color:#edeef0}

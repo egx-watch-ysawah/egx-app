@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: old provenance text on GIHD MAAL NHPS MMAT made to follow the live peer dates, closes and multiples. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """fix_provenance9.py (idempotent). Usage: python3 scripts/fix_provenance9.py <root>
 GIHD MAAL NHPS MMAT: old provenance text (basis, peers[].source, peer_stats.note, sources label, UTOP card line) follows the live peer dates, closes and multiples of the card.
 Numbers come from the card (peers, multiples, store close); only the old date phrases are replaced."""

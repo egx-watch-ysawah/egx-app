@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: replaced KWIN's name in pb/EASB.json with EASB's own name from canonicalNames.ts and the store. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """fix_name_easb.py: pb/EASB.json name_ar carried KWIN's name. The name in canonicalNames.ts and store/EASB.json is used.
 Idempotent. Usage: python3 scripts/fix_name_easb.py <root>"""
 import json, sys

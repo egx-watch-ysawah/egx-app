@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: a hand lint for a range or peer multiple typed as a number into a card template; it reports, it does not rewrite. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """check_template_literals.py: fail when a card template prints a range or a peer multiple as a typed number.
 
 A template that carries a literal keeps the old figure when the range moves (QA 7 Dec 2026: AMER printed 1.15 to 1.62
