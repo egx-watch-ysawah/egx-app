@@ -118,14 +118,6 @@ jobs:
           fi
           echo "slim: the committed file is exactly what slim_regen produces" | tee -a "$GITHUB_STEP_SUMMARY"
           rm -rf "$T"
-      # The card is not the page. dec_ar is written into the page file when the page is built and keeps its own copy
-      # of the card's price sentence, so a band the plan withdrew stays printed on the page while the card and the
-      # three range files all say it is off (MPCI, 11 Dec 2026). This fails only on that: a page whose card has no
-      # band and whose price sentence still states one. Wording drift on a page whose card still carries a band is
-      # not a defect and does not stop anything.
-      - name: 4z2. A page's price sentence is its card's, so a withdrawn band cannot stay printed
-        if: steps.gate.outputs.run == 'true'
-        run: python3 scripts/page_dec_sync.py . --check
       # card_status.json is a generated file, and a committed generated file may not stop a build that has already
       # advanced the store it is generated from. That is what happened on 13 Dec 2026: card_status_gen --check
       # regenerated the 10 Dec file from the 13 Dec store the build had just written, disagreed with itself, and the
@@ -229,6 +221,14 @@ jobs:
           git commit -q -m "data: close build $S"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
           echo "push failed 3 times"; exit 1
+      # The card is not the page. dec_ar is written into the page file when the page is built and keeps its own copy
+      # of the card's price sentence, so a band the plan withdrew stays printed on the page while the card and the
+      # three range files all say it is off (MPCI, 11 Dec 2026). This fails only on that: a page whose card has no
+      # band and whose price sentence still states one. Wording drift on a page whose card still carries a band is
+      # not a defect and does not stop anything.
+      - name: 4z2. A page's price sentence is its card's, so a withdrawn band cannot stay printed
+        if: steps.gate.outputs.run == 'true'
+        run: python3 scripts/page_dec_sync.py . --check
       - name: 7. Card and page checks, after the data is already committed and pushed
         if: steps.gate.outputs.run == 'true'
         run: |
