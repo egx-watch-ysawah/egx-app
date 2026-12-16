@@ -287,7 +287,11 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   // A snapshot is named by the price's own time. The overlay carries it when the list's own rows are snapshots; when they are not (the
   // index file is older than the live file, so closedSnap finds no base for these rows and leaves them alone) the rows still show live
   // file prices, so the price's own time is the oldest quote in that file. The writer's stamp is the last resort, never the first.
-  const ownAtIso = (() => { const pr: any = (lpf && (lpf as any).prices) || {}; const a = Object.keys(pr).map(k => Number(pr[k] && pr[k].ut)).filter(u => Number.isFinite(u) && u > 0); return a.length ? new Date(Math.min.apply(null, a) * 1000).toISOString() : ''; })();
+  // The per-row price times are not a snapshot: they are one last-trade time per stock, of different ages, and the
+  // OLDEST of them describes the least active stock rather than the moment the file was read. Taking the min named the
+  // page's snapshot by that stock and printed a time ~2 hours behind the file it was describing (fixed 16 Dec 2026).
+  // The newest price time is the snapshot's own time, within seconds of the file's fetched_at_utc.
+  const ownAtIso = (() => { const pr: any = (lpf && (lpf as any).prices) || {}; const a = Object.keys(pr).map(k => Number(pr[k] && pr[k].ut)).filter(u => Number.isFinite(u) && u > 0); return a.length ? new Date(Math.max.apply(null, a) * 1000).toISOString() : ''; })();
   const atIso = (!inSessionNow() && d.snap && d.asof ? d.asof : '') || ownAtIso || fileAt || '';
   const atDm = atIso ? (() => { try { return new Date(atIso).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } })() : '';
   // The close the change is measured from: the session before the price's own session (feed.prevTradingDay, same holidays).
