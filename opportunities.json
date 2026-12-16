@@ -1,6 +1,6 @@
 {
- "session_date": "2026-12-15",
- "as_of": "2026-12-15T16:13:07+02:00",
+ "session_date": "2026-12-16",
+ "as_of": "2026-12-16T18:08:01+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
   {
@@ -11,33 +11,33 @@
     5,
     8
    ],
-   "close": 19.2,
-   "chg_pct": 4.69,
-   "stop": 18.035,
-   "stop_dist_pct": 6.1,
+   "close": 19.05,
+   "chg_pct": -0.78,
+   "stop": 17.937,
+   "stop_dist_pct": 5.8,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 17.382,
-   "vol_ratio": 2.7,
-   "value_m": 9
+   "sma50": 17.4,
+   "vol_ratio": 3.7,
+   "value_m": 13
   },
   {
-   "code": "CCRS",
-   "name_ar": "الخليجية الكندية للاستثمار العقاري العربي",
-   "grade": "weak",
+   "code": "SNFC",
+   "name_ar": "الشرقية الوطنية للأمن الغذائي",
+   "grade": "medium",
    "size_pct": [
-    2,
-    3
+    5,
+    8
    ],
-   "close": 2.35,
-   "chg_pct": -2.89,
-   "stop": 2.142,
-   "stop_dist_pct": 8.9,
+   "close": 12.22,
+   "chg_pct": 2.86,
+   "stop": 11.838,
+   "stop_dist_pct": 3.1,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 2.03,
-   "vol_ratio": 1.5,
-   "value_m": 35
+   "sma50": 11.275,
+   "vol_ratio": 3.1,
+   "value_m": 28
   }
  ],
  "notes": []
