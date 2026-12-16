@@ -1,13 +1,13 @@
 {
   "code": "EFID",
   "name_ar": "إيديتا للصناعات الغذائية",
-  "price": 21.3,
+  "price": 21.39,
   "status": "range",
   "basis": "مكرر الربحية من 8.9 لـ 20 على ربح السهم 1.66 جنيه (آخر 12 شهر، بعد حصة العاملين)",
   "range": {
-    "low": 14.76,
-    "base": 22.72,
-    "high": 33.16
+    "low": 14.39,
+    "base": 22.15,
+    "high": 32.33
   },
   "width_pct": 124.7,
   "width_definition": "high/low - 1",
@@ -16,7 +16,7 @@
   "above_range_pct": null,
   "below_range_flag": false,
   "below_range_pct": null,
-  "headline_ar": "السعر 21.30 (10 ديسمبر 2026) جوه النطاق التقريبي (14.76 إلى 33.16).",
+  "headline_ar": "السعر 21.39 (15 ديسمبر 2026) جوه النطاق التقريبي (14.39 إلى 32.33).",
   "multiples": {
     "low": 8.9,
     "base": 13.7,
@@ -84,7 +84,7 @@
   "tier": 3,
   "review_status": "PASS (market reviewer 03:17)",
   "as_of": "2026-11-26",
-  "price_date": "2026-12-10",
+  "price_date": "2026-12-15",
   "statement_read": {
     "basis": "consolidated",
     "filing": "https://foudalens.com/disclosures/EFID.CA/financial_statement/2026-11-16_297989_1.pdf",
