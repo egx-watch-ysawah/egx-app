@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T10:20:52+02:00",
+ "generated_at": "2026-12-16T10:30:55+02:00",
  "session_date": "2026-12-16",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,24 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 202,
+ "checked": 206,
  "entries": [],
- "pending": {}
+ "pending": {
+  "ACAMD|rsi30": {
+   "ut": 1797409737,
+   "n": 1
+  },
+  "CLHO|rsi30": {
+   "ut": 1797409843,
+   "n": 1
+  },
+  "FTNS|rsi30": {
+   "ut": 1797409167,
+   "n": 1
+  },
+  "GGRN|rsi30": {
+   "ut": 1797409777,
+   "n": 1
+  }
+ }
 }
