@@ -4,6 +4,33 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-16 — A deletion justified by a claim nobody checked, and the gate that proved the deletion right
+
+c180ecd emptied the caller allowlist and deleted six data files on one sentence: the derivation behind them is committed
+and rerun every build. For `fairvalue/band_rules.json` that sentence is false, and the file is the proof of both halves of
+this entry. Nothing in the tree at c180ecd^ mentions band_rules in any .py, .mjs, .ts, .tsx or .yml, so there was no
+committed generator to rerun and no second copy anywhere. The file was 156,389 bytes and 7,031 lines with 14 top-level
+keys, four of them assert_ blocks (A2_peer_count, A3_constant_drift, band_has_caption, method_question_move) and the rest
+captions and contract data; it was written once by a review pass in c40bf029 on 1 December and nothing has written it
+since.
+
+The first response was to restore it (91001ee8, +7,031 lines, blob 55aa9f06, byte-identical to the deleted file) on the
+reasoning that a deletion resting on a false reason must be undone. That reasoning was wrong and main went red inside a
+minute: caller-check fails with `FAIL data: fairvalue/band_rules.json (no code reads band_rules.json)`, on the
+push-triggered run 49739366072 at 06:57:31Z and again on the scheduled run 49739510484 at 06:58:33Z. The revert
+(7dd9e676) put main back to green (run 49744087794).
+
+So the correction of record is three statements, not one. The deletion was correct. The sentence justifying it was false.
+And the caller-check is the proof of the first: a gate that fails a data file because no code reads it establishes that
+nothing consumes the file, which is a fact no grep can dispute because the check is the grep. A false reason for a correct
+action is not the same as a wrong action, and treating the two as the same is what made the restore.
+
+The class is open, and it is the reason this entry stays. Nothing in the tree checks a deletion's stated reason, so
+"the derivation is committed and rerun every build" is unverified until a person greps for the derivation. The other two
+files in that sentence, `fairvalue/panel.json` and `fairvalue/peer_multiples.json`, are still deleted on a reason nobody
+has shown true in either direction. Until a check exists, the rule is that a deletion's message names the file that
+rebuilds the deleted thing, and the reviewer greps for that name before the commit is trusted.
+
 ## 2026-12-14 — Two frozen card lines that print a price, both low, neither fixed
 
 Found while fixing the UTOP card on 14 December, measured from the renderer's own output, not from a page a reader
