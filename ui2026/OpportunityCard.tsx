@@ -22,20 +22,20 @@ const okItem = (x: any) => !!x && typeof x.code === 'string' && !isRemoved(x.cod
   && isN(x.close) && x.close > 0 && isN(x.stop) && x.stop > 0 && x.stop < x.close && isN(x.stop_dist_pct) && x.stop_dist_pct > 0 && x.stop_dist_pct <= 10
   && Math.abs(100 * (1 - x.stop / x.close) - x.stop_dist_pct) < 0.15 && isN(x.chg_pct) && isN(x.vol_ratio) && x.vol_ratio > 0 && isN(x.value_m);
 
-const why = (x: any): string => {
+const why = (x: any, sd?: string): string => {
   const a = x.above_sma20 && x.above_sma50 ? 'السعر فوق متوسط 20 يوم وفوق متوسط 50 يوم' : x.above_sma20 ? 'السعر فوق متوسط 20 يوم، لكن لسه تحت متوسط 50 يوم (' + px(x.sma50) + ')' : 'السعر تحت متوسط 20 يوم';
   const v = x.vol_ratio >= 1.5 ? 'التداول ' + x.vol_ratio.toFixed(1) + ' ضعف المعتاد' : 'التداول قريب من المعتاد';
-  return (x.chg_pct >= 0 ? 'طلع ' : 'نزل ') + Math.abs(x.chg_pct).toFixed(1) + '% النهارده. ' + a + '، و' + v + '.';
+  return (x.chg_pct >= 0 ? 'طلع ' : 'نزل ') + Math.abs(x.chg_pct).toFixed(1) + '% ' + (sd ? 'في جلسة ' + arD(sd) : 'في آخر جلسة') + '. ' + a + '، و' + v + '.';
 };
 
-function Item({ x, i }: { x: any; i: number }) {
+function Item({ x, i, sd }: { x: any; i: number; sd?: string }) {
   const g = GRADE[x.grade];
   return <div style={{ borderTop: '1px solid #1e252f', paddingTop: 10, marginTop: 10 }}>
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
       <Link to={'/s/' + x.code} style={{ color: '#e6e9ee', textDecoration: 'none', minWidth: 0 }}><b style={{ fontSize: 15 }}>{x.name_ar}</b> <small dir="ltr" style={{ color: '#a5aab2', marginInlineStart: 6 }}>{x.code}</small></Link>
       <span style={{ fontSize: 12, color: g.c, border: '1px solid ' + g.c, borderRadius: 8, padding: '2px 8px', whiteSpace: 'nowrap' }}>{g.t}</span>
     </div>
-    <p style={{ fontSize: 13, color: '#b4bac4', lineHeight: 1.7, margin: '6px 0 8px' }}>{why(x)}</p>
+    <p style={{ fontSize: 13, color: '#b4bac4', lineHeight: 1.7, margin: '6px 0 8px' }}>{why(x, sd)}</p>
     <div style={{ display: 'flex', gap: 6 }}>
       <div style={box}><b style={{ fontSize: 15 }}>{T(px(x.close))}</b><span style={sm}>الإقفال</span></div>
       <div style={box}><b style={{ fontSize: 15 }}>{T(x.size_pct[0] + '–' + x.size_pct[1] + '%')}</b><span style={sm}>حجم الدخول</span></div>
@@ -76,7 +76,7 @@ export function OpportunityCard() {
   return <section style={card} aria-label="فرص بعد الإقفال">
     {head(<>{oneLine}<small style={{ display: 'block', color: '#a5aab2', fontSize: 12, marginTop: 2 }}>بعد إقفال {arD(sd)} · المسح اتعمل الساعة {hm}</small></>, true)}
     {open ? <>
-      {items.map((x, i) => <Item key={x.code} x={x} i={i} />)}
+      {items.map((x, i) => <Item key={x.code} x={x} i={i} sd={sd} />)}
       {dropped > 0 ? <p style={note}>فيه {T(dropped)} {dropped === 1 ? 'سهم' : 'أسهم'} اتشال من القايمة لأن أرقامه ماعدّتش الفحص.</p> : null}
       {notes.length ? <div style={{ borderTop: '1px solid #1e252f', paddingTop: 10, marginTop: 12 }}>
         <button type="button" aria-expanded={more} onClick={() => setMore(v => !v)} style={{ all: 'unset', cursor: 'pointer', fontSize: 13, color: '#e6e9ee' }}>تحركات تستاهل الانتباه {more ? '▲' : '▼'}</button>
