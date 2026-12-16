@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T11:41:32+02:00",
+ "generated_at": "2026-12-16T11:51:36+02:00",
  "session_date": "2026-12-16",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 217,
+ "checked": 218,
  "entries": [
   {
    "code": "CLHO",
@@ -21,11 +21,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 12.42,
-   "live_price": 12.15,
+   "live_price": 12.19,
    "print_time": "2026-12-16T10:30:43+02:00",
-   "seen_at": "2026-12-16T11:40:52+02:00",
+   "seen_at": "2026-12-16T11:50:26+02:00",
    "state": "مبدئية",
-   "rsi": 27.7
+   "rsi": 28.0
   },
   {
    "code": "FTNS",
@@ -34,11 +34,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 0.852,
-   "live_price": 0.827,
+   "live_price": 0.832,
    "print_time": "2026-12-16T10:19:27+02:00",
-   "seen_at": "2026-12-16T11:30:00+02:00",
+   "seen_at": "2026-12-16T11:50:31+02:00",
    "state": "مبدئية",
-   "rsi": 27.4
+   "rsi": 28.0
   },
   {
    "code": "GGRN",
@@ -47,11 +47,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 0.9,
-   "live_price": 0.899,
+   "live_price": 0.897,
    "print_time": "2026-12-16T10:29:37+02:00",
-   "seen_at": "2026-12-16T11:38:02+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 30.0
+   "seen_at": "2026-12-16T11:50:53+02:00",
+   "state": "مبدئية",
+   "rsi": 29.8
   },
   {
    "code": "SNFC",
@@ -60,9 +60,9 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 12.06,
    "prev_close": 11.88,
-   "live_price": 12.2,
+   "live_price": 12.17,
    "print_time": "2026-12-16T10:40:30+02:00",
-   "seen_at": "2026-12-16T11:40:36+02:00",
+   "seen_at": "2026-12-16T11:50:44+02:00",
    "state": "مبدئية"
   }
  ],
