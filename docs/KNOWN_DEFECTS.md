@@ -4,6 +4,31 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-16 — A session can vanish between two builds, because the store writer never asks what came before
+
+`scripts/store_extend_session.py` appends one session's TradingView close to every store file. It has four guards, and
+none of them is about continuity: an invalid bar (`0 < l <= min(o,c) <= max(o,c) <= h and v > 0`), a move over 12 percent
+against the previous close, an overlap disagreement over 0.5 percent on the last three stored dates, and `already has
+DATE`, which skips a file whose last bar is at or after the date being appended. Nothing asks whether the last bar is the
+session immediately before the one being appended.
+
+So a missed session is not an error, it is an accepted input. On 15 December the 16:40 build died at step 13 (4z) before
+step 6b committed, so the store kept 14 December, and today's gate publishes today's session (`session = d.isoformat()`
+in `scripts/close_build_gate.py`). Today's build would therefore have appended 16 December onto a store whose last bar was
+14 December: the series would have run 14, 16, and 15 December would never have been in it at all, with its 222 scan rows
+sitting unused in `tv_close_hist.json`. No gate would have caught it: `close_build_check.py` compares each code's last
+segment date to the session being published, and 16 December is the session being published.
+
+Caught on 16 December before the build ran, and the session was written by hand from the rows already on main
+(50fb095c: `store_extend_session 2026-12-15` extended 221 codes and excluded 7 with the reasons in
+`store/session_extend_report.json`, then `store_index.mjs`, then `slim_regen`). That is a repair, not a fix.
+
+The guard that should exist: before appending session S to a file, the file's last bar must be the trading session
+immediately before S, or the run stops and says which code and which date. A store with a hole in it is worse than a
+store that refused to build, because the hole is silent and the refusal is not.
+
+Not fixed. The repair of one session is done; the check that would have made it unnecessary does not exist.
+
 ## 2026-12-16 — A deletion justified by a claim nobody checked, and the gate that proved the deletion right
 
 c180ecd emptied the caller allowlist and deleted six data files on one sentence: the derivation behind them is committed
