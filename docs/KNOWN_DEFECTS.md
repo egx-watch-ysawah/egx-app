@@ -4,6 +4,25 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-16 — tv_close_rows.json is empty after the close, and that is the design working, not a failure
+
+Found while asking why the page showed a 16 December close labelled TradingView while the file that should let a reader
+verify it was empty: `tv_close_rows.json` rebuilt at 17:27 with `date: null`, empty `chain`, empty `rows`, empty
+`series`.
+
+It is the designed end state. `signals_gen.py` keeps a TradingView scan bar per session only while the store has no bar
+for that date: "when Starta's bar for a stored date arrives (date <= as_of): compare, record, drop the TV rows of that
+date". At 17:25 the store's `as_of` was 2026-12-16, so both stored days - 15 and 16 December - were compared and dropped
+in the same pass and the chain came out empty. The stand-in was superseded, so it stopped existing.
+
+The check that replaces it is recorded per date in `signals_live_ledger.json` under `tv_reconcile`, not on any page:
+15 December compared 221 with 0 differences; 16 December compared 221 with 51 differences, median 0.90%, largest 7.50%
+(UNIT 15.73 against the store's 16.91), 35 codes over half a percent. Those 51 are the reason the drop exists.
+
+Two gaps this leaves, neither fixed: no page tells a reader that the close was checked against a second source at all,
+and the 15:26 prelim snapshot those scan rows came from is also the input to the preliminary sparks block, so an early
+close in that file has a path to a page that is not this one.
+
 ## 2026-12-16 — A build can publish a tree nobody regenerated, and the guard cannot see the tree
 
 `daily.yml` gates its data steps on the event: `if: github.event_name != 'push' && github.event_name != 'workflow_run'`
