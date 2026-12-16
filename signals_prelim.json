@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T10:30:55+02:00",
+ "generated_at": "2026-12-16T10:41:05+02:00",
  "session_date": "2026-12-16",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,23 +12,42 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 206,
- "entries": [],
+ "checked": 210,
+ "entries": [
+  {
+   "code": "CLHO",
+   "name_ar": "مستشفى كليوباترا",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 12.42,
+   "live_price": 12.1,
+   "print_time": "2026-12-16T10:30:43+02:00",
+   "seen_at": "2026-12-16T10:40:05+02:00",
+   "state": "مبدئية",
+   "rsi": 27.3
+  },
+  {
+   "code": "GGRN",
+   "name_ar": "GGRN",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 0.9,
+   "live_price": 0.89,
+   "print_time": "2026-12-16T10:29:37+02:00",
+   "seen_at": "2026-12-16T10:39:49+02:00",
+   "state": "مبدئية",
+   "rsi": 28.9
+  }
+ ],
  "pending": {
-  "ACAMD|rsi30": {
-   "ut": 1797409737,
-   "n": 1
-  },
-  "CLHO|rsi30": {
-   "ut": 1797409843,
-   "n": 1
-  },
   "FTNS|rsi30": {
    "ut": 1797409167,
    "n": 1
   },
-  "GGRN|rsi30": {
-   "ut": 1797409777,
+  "SNFC|breakout60": {
+   "ut": 1797410430,
    "n": 1
   }
  }
