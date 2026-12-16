@@ -6218,10 +6218,10 @@
    "tier": 2,
    "stored_range": {
     "low": 23.01,
-    "base": 27.42,
-    "high": 29.92
+    "base": 27.44,
+    "high": 29.93
    },
-   "stored_width_pct": 30.0,
+   "stored_width_pct": 30.1,
    "method": "pe",
    "base": 2.976,
    "base_date": "2026-11-26",
@@ -6229,8 +6229,8 @@
    "base_snippet": null,
    "mult": {
     "low": 7.7328,
-    "base": 9.213,
-    "high": 10.0528
+    "base": 9.221,
+    "high": 10.0568
    },
    "mult_source": "الربع الأول 8.37 والوسيط 9.74 والربع الأعلى 10.188 مرة من 6 شركات تطوير عقاري",
    "mult_date": "2026-12-16",
@@ -6255,7 +6255,7 @@
     },
     {
      "code": "PRDC",
-     "multiple": 9.647,
+     "multiple": 9.663,
      "date": "2026-12-16",
      "source": "feed (TradingView scan)"
     },
@@ -8535,20 +8535,20 @@
    "confidence_level": "very_weak_to_weak",
    "tier": 2,
    "stored_range": {
-    "low": 0.3021,
-    "base": 0.4752,
-    "high": 0.8907
+    "low": 0.307,
+    "base": 0.485,
+    "high": 0.8956
    },
-   "stored_width_pct": 194.8,
+   "stored_width_pct": 191.7,
    "method": "pb",
    "base": 0.3497,
    "base_date": "2026-09-30",
    "base_source": "text:foudalens.com/disclosures/MEPA.CA/financial_statement/2026-11-16_297874_1.pdf (9M to 30 September 2026): equity 229.0m / 655m shares = 0.3497",
    "base_snippet": "P/B, BVPS 0.3497 (equity 229.0m at 30 Sep 2026 / 655m shares)",
    "mult": {
-    "low": 0.864,
-    "base": 1.359,
-    "high": 2.5471
+    "low": 0.8779,
+    "base": 1.3868,
+    "high": 2.561
    },
    "mult_source": "الربع الأول 0.91 والوسيط 1.44 والربع الأعلى 2.72 مرة من 3 شركات تغليف (MEGM (سعر 26 نوفمبر 2026) وUNIP وDTPP)؛ EPPK مستبعدة لأن التداول عليها موقوف من 10 سبتمبر 2026 وآخر تداول 9 سبتمبر 2026",
    "mult_date": "2026-12-16",
@@ -8561,7 +8561,7 @@
     },
     {
      "code": "UNIP",
-     "multiple": 1.359,
+     "multiple": 1.3868,
      "date": "2026-12-16",
      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
     }
