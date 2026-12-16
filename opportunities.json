@@ -1,70 +1,44 @@
 {
- "session_date": "2026-12-14",
- "as_of": "2026-12-14T18:09:34+02:00",
+ "session_date": "2026-12-15",
+ "as_of": "2026-12-15T16:13:07+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
   {
-   "code": "SAUD",
-   "name_ar": "بنك البركة مصر",
+   "code": "ICID",
+   "name_ar": "العالمية للاستثمار والتنمية",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 23.29,
-   "chg_pct": -1.31,
-   "stop": 22.071,
-   "stop_dist_pct": 5.2,
+   "close": 19.2,
+   "chg_pct": 4.69,
+   "stop": 18.035,
+   "stop_dist_pct": 6.1,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 21.984,
-   "vol_ratio": 30.5,
-   "value_m": 737
+   "sma50": 17.382,
+   "vol_ratio": 2.7,
+   "value_m": 9
   },
   {
    "code": "CCRS",
    "name_ar": "الخليجية الكندية للاستثمار العقاري العربي",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "close": 2.42,
-   "chg_pct": -5.47,
-   "stop": 2.224,
-   "stop_dist_pct": 8.1,
-   "above_sma20": true,
-   "above_sma50": true,
-   "sma50": 2.03,
-   "vol_ratio": 2.0,
-   "value_m": 46
-  },
-  {
-   "code": "ICID",
-   "name_ar": "العالمية للاستثمار والتنمية",
    "grade": "weak",
    "size_pct": [
     2,
     3
    ],
-   "close": 18.34,
-   "chg_pct": 0.16,
-   "stop": 17.277,
-   "stop_dist_pct": 5.8,
+   "close": 2.35,
+   "chg_pct": -2.89,
+   "stop": 2.142,
+   "stop_dist_pct": 8.9,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 17.358,
-   "vol_ratio": 2.0,
-   "value_m": 6
+   "sma50": 2.03,
+   "vol_ratio": 1.5,
+   "value_m": 35
   }
  ],
- "notes": [
-  {
-   "code": "CCRS",
-   "name_ar": "الخليجية الكندية للاستثمار العقاري العربي",
-   "kind": "drop",
-   "chg_pct": -5.47,
-   "vol_ratio": 2.0
-  }
- ]
+ "notes": []
 }
