@@ -37,7 +37,7 @@ export function ShortListNote({ k }: { k: string }) {
 export function ShortTag({ k }: { k: string }) {
   const f = useShortList(); const r = shortRow(f, k);
   if (!r) return null;
-  return <span data-short-tag={k} style={{ display: 'inline-block', marginInlineStart: 8, padding: '1px 7px', borderRadius: 6, border: '1px solid #3a4350', color: '#b4bac4', fontSize: 11, lineHeight: 1.7, verticalAlign: 'middle', whiteSpace: 'nowrap' }}>مسموح اقتراضه</span>;
+  return <span data-short-tag={k} style={{ display: 'inline-block', flex: '0 0 auto', width: 'max-content', alignSelf: 'center', marginInlineStart: 8, padding: '1px 7px', borderRadius: 6, border: '1px solid #3a4350', color: '#b4bac4', fontSize: 11, lineHeight: 1.7, whiteSpace: 'nowrap' }}>مسموح اقتراضه</span>;
 }
 // The caveat, attached to the list once rather than repeated into 80 stocks' prose.
 export function ShortCaveat() {
