@@ -4,6 +4,7 @@ import { RangeLine } from './RangeCard';
 import React from 'react';
 import { DATA } from '../data';
 import { FlowSignal } from './FlowSignal';
+import { ShortCaveat, ShortTag } from './ShortList';
 import { Peers } from './Peers';
 import { useLiveQ, useClosedQ, lastCloseDate } from './LivePrice';
 import { inSessionNow } from '../feed';
@@ -16,11 +17,13 @@ const lj = (u: string) => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).t
 // Price and its session date come only from the pipeline files: flow_signal.json (close + date), else peer_compare.json (price + price_session).
 function useHeads() {
   const [h, setH] = React.useState<Record<string, { px: number; dt: string }> | undefined>(undefined);
-  React.useEffect(() => { Promise.all([lj('flow_signal.json'), lj('peer_compare.json')]).then(([f, p]) => {
+  React.useEffect(() => { Promise.all([lj('flow_signal.json'), lj('peer_compare.json'), lj('store/index.json')]).then(([f, p, st]) => {
+    const sr = (st && st.rows) || {};
     const o: Record<string, { px: number; dt: string }> = {};
     for (const k of FAIR6) {
-      const a = f && f.stocks && f.stocks[k], b = p && p.stocks && p.stocks[k];
-      if (a && typeof a.close === 'number' && typeof a.date === 'string') o[k] = { px: a.close, dt: a.date };
+      const a = f && f.stocks && f.stocks[k], b = p && p.stocks && p.stocks[k], s0 = sr[k];
+      if (s0 && typeof s0.close === 'number' && typeof (s0.date || s0.as_of) === 'string') o[k] = { px: s0.close, dt: String(s0.date || s0.as_of) };
+      else if (a && typeof a.close === 'number' && typeof a.date === 'string') o[k] = { px: a.close, dt: a.date };
       else if (b && typeof b.price === 'number' && typeof b.price_session === 'string') o[k] = { px: b.price, dt: b.price_session };
       else if (b && typeof b.price === 'number' && p && typeof p.price_session === 'string') o[k] = { px: b.price, dt: p.price_session };
     }
@@ -31,7 +34,7 @@ function useHeads() {
 let NP: Promise<Record<string, string>> | null = null;
 const loadNames = () => NP || (NP = lj('idx/index.json').then((j: any) => { const o: Record<string, string> = {}; if (j && Array.isArray(j.rows)) for (const r of j.rows) if (r && typeof r.code === 'string' && typeof r.name === 'string') o[r.code] = r.name; return o; }));
 function useNames() { const [n, setN] = React.useState<Record<string, string>>({}); React.useEffect(() => { let on = true; loadNames().then(x => on && setN(x)); return () => { on = false; }; }, []); return n; }
-const Head = ({ k, h }: { k: string; h: any }) => { const q0 = useLiveQ(k), qc = useClosedQ(k); const lq = inSessionNow() ? q0 : qc; const sst = useStatus(k); const blk = !!sst && ['not_trading_yet', 'no_trades_in_data', 'halted', 'temporary_listing_sme'].includes(sst.status); /* no confirmed trading: neither the peer file nor a feed price is shown */ const lv = !blk && lq && !lq.stale && !lq.over ? lq : null; const lat = lv && lv.at ? (() => { const x = new Date(lv.at); return x.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + x.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); })() : ''; const nm = useNames(); const cw = useCur(k).word; const dn = (DATA as any).stocks && (DATA as any).stocks[k] ? (DATA as any).stocks[k].name : ''; return <section className="fs-c" aria-label={k}><header><b>{k}</b><span>{dn || nm[k] || ''}</span></header>
+const Head = ({ k, h }: { k: string; h: any }) => { const q0 = useLiveQ(k), qc = useClosedQ(k); const lq = inSessionNow() ? q0 : qc; const sst = useStatus(k); const blk = !!sst && ['not_trading_yet', 'no_trades_in_data', 'halted', 'temporary_listing_sme'].includes(sst.status); /* no confirmed trading: neither the peer file nor a feed price is shown */ const lv = !blk && lq && !lq.stale && !lq.over ? lq : null; const lat = lv && lv.at ? (() => { const x = new Date(lv.at); return x.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + x.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); })() : ''; const nm = useNames(); const cw = useCur(k).word; const dn = (DATA as any).stocks && (DATA as any).stocks[k] ? (DATA as any).stocks[k].name : ''; return <section className="fs-c" aria-label={k}><header><b>{k}</b><span>{dn || nm[k] || ''}</span><ShortTag k={k} /></header>
   <p className="fs-dt">{sst && sst.status === 'new_listing' ? (typeof sst.last_close === 'number' && sst.last_close > 0 ? <>{sst.status_ar}</> : <>سهم مدرج جديد. مفيش سعر مؤكد من مصدر بياناتنا، فمش بنعرض سعر ولا إشارة.</>) : blk ? (typeof sst.last_close === 'number' && sst.last_close > 0 && (sst.last_close_as_of || sst.last_traded) ? <>آخر سعر مؤكد: <bdi dir="ltr">{sst.last_close.toFixed(sst.last_close < 1 ? 3 : 2)}</bdi> {cw}، إقفال {arD(String(sst.last_close_as_of || sst.last_traded))}. {sst.status === 'halted' ? 'السهم مش بيتداول دلوقتي.' : 'مفيش تداول مسجّل عندنا.'}</> : <>مفيش سعر مؤكد من مصدر بياناتنا للسهم ده، فمش بنعرض سعر.</>) : lv ? <>{lv.snap ? 'لقطة السعر' : 'السعر'}: <bdi dir="ltr">{lv.price.toFixed(lv.price < 1 ? 3 : 2)}</bdi> {cw}، <bdi dir="ltr">{lat}</bdi>{lv.src === 'TradingView' ? ' (متأخر 15 دقيقة)' : ''}</> : h ? <>{sst ? 'السعر من المصدر' : 'السعر'}: <bdi dir="ltr">{h.px.toFixed(h.px < 1 ? 3 : 2)}</bdi> {cw}، {lastCloseDate && h.dt.slice(0, 10) > lastCloseDate ? 'لقطة' : 'إقفال'} {arD(h.dt)}</> : 'السعر: لسه مش موجود. السهم مش في مصدر الأسعار عندنا، أو مفيش عليه تداول مسجّل.'}</p></section>; };
 // The fair tab (تجميع ومقارنة) on every stock page: the range line, the flow signal and the peer comparison, each with its own plain unavailable state. This has been the tab's only renderer since 28 November (b706d5e9); the guide.tsx chain that also named fairCard, WideFair and the passed-down fairNode sat after this branch and could not run, and was removed on 13 December.
 export function FairInline({ code, now, nowDate }: { code: string; now?: number; nowDate?: string }) {
@@ -41,6 +44,7 @@ export function FairInline({ code, now, nowDate }: { code: string; now?: number;
 export function FairSix() {
   const h = useHeads();
   return <div className="eg-pad fs"><h1 className="fs-h">تحليل الأسهم دي: إشارة التجميع والمقارنة</h1><span className="fs-tag">تجريبي</span>
+    <ShortCaveat />
     {h === undefined ? null : FAIR6.map(k => <React.Fragment key={k}><Head k={k} h={h[k]} /><FlowSignal k={k} /><Peers code={k} /></React.Fragment>)}
   </div>;
 }
