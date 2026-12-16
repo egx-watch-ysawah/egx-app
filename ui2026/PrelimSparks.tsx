@@ -48,7 +48,7 @@ function Entry({ e }: { e: P }) {
       {ok(e.level) ? <>المستوى: <bdi dir="ltr">{e.level.toFixed(2)}</bdi>{e.rule === 'breakout60' ? ' (أعلى إقفال في آخر 60 جلسة).' : '.'} </> : null}
       {rsi && ok(e.rsi) ? <>RSI عند آخر فحص: <bdi dir="ltr">{e.rsi.toFixed(1)}</bdi>، وكان 30 أو أعلى في إقفال آخر جلسة. </> : null}
       {ok(e.prev_close) ? <>إقفال آخر جلسة: <bdi dir="ltr">{e.prev_close.toFixed(2)}</bdi>. </> : null}
-      {ok(e.vol_ratio) ? <>حجم النهارده لحد دلوقتي: <bdi dir="ltr">{Math.round(e.vol_ratio * 100)}%</bdi> من متوسط آخر 20 جلسة{e.vol_ratio < 1 ? ' (أقل من المتوسط).' : '.'}</> : null}
+      {ok(e.vol_ratio) ? <>حجم الجلسة لحد دلوقتي: <bdi dir="ltr">{Math.round(e.vol_ratio * 100)}%</bdi> من متوسط آخر 20 جلسة{e.vol_ratio < 1 ? ' (أقل من المتوسط).' : '.'}</> : null}
     </p>
     {e.note_ar ? <p style={sub}>{String(e.note_ar).replace(/\s*[—–]\s*/g, '، ')}</p> : null}
     <Link to={'/s/' + e.code} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, color: '#25b896', marginTop: 4 }}>افتح صفحة السهم</Link>

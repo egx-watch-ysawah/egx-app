@@ -67,7 +67,7 @@ export function HomePanel() {
   const lastOkAr = (() => { const st = health.lastStamp; if (!st) return ''; const d = new Date(st); if (isNaN(d.getTime())) return ''; const opt: any = { timeZone: 'Africa/Cairo' }; const day = d.toLocaleDateString('en-GB', { ...opt, day: '2-digit', month: '2-digit' }); const hm = d.toLocaleTimeString('en-GB', { ...opt, hour: '2-digit', minute: '2-digit', hour12: false }); const today = new Date().toLocaleDateString('en-GB', { ...opt, day: '2-digit', month: '2-digit' }); return day === today ? hm : day + ' ' + hm; })();
   // Rendered ahead of every early return below: a feed that stopped loading must say so on the page even when the
   // panel has no rows to show, which is exactly the case a spinner used to cover.
-  const feedDownLine = feedDown ? <p className="eg-note" data-feed-down="1" role="status">{lastOkAr ? 'أسعار الأسهم النهارده مش بتوصل، وآخر أسعار وصلت كانت بتاعة ' + lastOkAr + '.' : 'أسعار الأسهم النهارده مش بتوصل، ولسه مفيش تحميل ناجح.'}</p> : null;
+  const feedDownLine = feedDown ? <p className="eg-note" data-feed-down="1" role="status">{lastOkAr ? 'أسعار الأسهم مش بتوصل دلوقتي، وآخر أسعار وصلت كانت بتاعة ' + lastOkAr + '.' : 'أسعار الأسهم النهارده مش بتوصل، ولسه مفيش تحميل ناجح.'}</p> : null;
   const ixL = React.useMemo(() => overlayRows(ix, st), [ix, st.feed, st.file]);
   if (!ix) return <section className="hp">{feedDownLine}<p className="eg-note">بحمّل...</p></section>;
   const liveMode = !!ixL && ixL.nLive > 0 && Array.isArray(ixL.rows) && ixL.rows.some((r: any) => r.live && fin(r.chg));
@@ -77,7 +77,7 @@ export function HomePanel() {
   const dmH = (iso: any) => { try { return new Date(iso).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } };
   const baseD = (() => { const d = baseCloseDate((ix.rows || []).filter((r: any) => r.code !== 'VLMR').map((r: any) => r.date)); return d ? d.slice(8, 10) + '/' + d.slice(5, 7) : ''; })();
   const tvc = tvCov(tvf, snapMode ? ixL.rows.filter((r: any) => r.live && fin(r.chg)) : []); const tvP = (old: string) => snapMode && tvAllFinalWord(ixL.rows, ixL.asof) ? tvAllFinalWord(ixL.rows, ixL.asof) : tvPhrase(tvc, old); const tvAllH = snapMode && tvc.n > 0 && tvc.n === tvc.total; // after the close, rows with a TradingView close row say "إقفال" like their stock page
-  const todL = snapMode ? tvP('لقطة ' + dmH(ixL.asof)) : 'النهارده';
+  const todL = snapMode ? tvP('لقطة ' + dmH(ixL.asof)) : ixL && ixL.asof ? 'إقفال ' + dmH(ixL.asof) : 'آخر إقفال وصلنا';
   // No live layer: the 6 portfolio rows (full) can carry a newer close date than the other rows (data.json bar after Starta's last). A row whose date is not the majority date is left out of breadth, movers and leaders, so two different days are never mixed.
   const majD = baseCloseDate((ix.rows || []).filter((r: any) => r.code !== 'VLMR').map((r: any) => r.date));
   const srcRows: any[] = liveMode ? ixL.rows.filter((r: any) => r.live) : (ix.rows || []).filter((r: any) => !((r.full === true || r.late === true) && r.date && majD && String(r.date).slice(0, 10) !== String(majD).slice(0, 10)));
