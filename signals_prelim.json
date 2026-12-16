@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T12:11:48+02:00",
+ "generated_at": "2026-12-16T12:21:51+02:00",
  "session_date": "2026-12-16",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,11 +21,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 1.7,
-   "live_price": 1.68,
+   "live_price": 1.7,
    "print_time": "2026-12-16T12:01:12+02:00",
-   "seen_at": "2026-12-16T12:11:37+02:00",
-   "state": "مبدئية",
-   "rsi": 29.0
+   "seen_at": "2026-12-16T12:19:47+02:00",
+   "state": "رجع فوق 30",
+   "rsi": 30.2
   },
   {
    "code": "CLHO",
@@ -34,11 +34,24 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 12.42,
-   "live_price": 12.15,
+   "live_price": 12.14,
    "print_time": "2026-12-16T10:30:43+02:00",
-   "seen_at": "2026-12-16T12:11:12+02:00",
+   "seen_at": "2026-12-16T12:21:23+02:00",
    "state": "مبدئية",
-   "rsi": 27.7
+   "rsi": 27.6
+  },
+  {
+   "code": "EXPA",
+   "name_ar": "البنك المصري لتنمية الصادرات",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 13.0,
+   "live_price": 12.95,
+   "print_time": "2026-12-16T12:04:01+02:00",
+   "seen_at": "2026-12-16T12:20:37+02:00",
+   "state": "مبدئية",
+   "rsi": 29.8
   },
   {
    "code": "FTNS",
@@ -47,11 +60,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 0.852,
-   "live_price": 0.826,
+   "live_price": 0.822,
    "print_time": "2026-12-16T10:19:27+02:00",
-   "seen_at": "2026-12-16T11:56:57+02:00",
+   "seen_at": "2026-12-16T12:20:49+02:00",
    "state": "مبدئية",
-   "rsi": 27.3
+   "rsi": 26.9
   },
   {
    "code": "GGRN",
@@ -62,7 +75,7 @@
    "prev_close": 0.9,
    "live_price": 0.893,
    "print_time": "2026-12-16T10:29:37+02:00",
-   "seen_at": "2026-12-16T12:07:36+02:00",
+   "seen_at": "2026-12-16T12:19:06+02:00",
    "state": "مبدئية",
    "rsi": 29.3
   },
@@ -75,13 +88,13 @@
    "prev_close": 11.88,
    "live_price": 12.2,
    "print_time": "2026-12-16T10:40:30+02:00",
-   "seen_at": "2026-12-16T12:10:55+02:00",
+   "seen_at": "2026-12-16T12:19:22+02:00",
    "state": "مبدئية"
   }
  ],
  "pending": {
-  "EXPA|rsi30": {
-   "ut": 1797415441,
+  "SCFM|rsi30": {
+   "ut": 1797416429,
    "n": 1
   }
  }
