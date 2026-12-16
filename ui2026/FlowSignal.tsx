@@ -2,7 +2,7 @@ import React from 'react';
 import { FlowLive } from './FlowLive';
 import { FlowCombo, useCombo } from './FlowCombo';
 import { BlockNone, useStatus } from './StockStatus';
-import { ShortTag, ShortCaveat } from './ShortList';
+import { ShortTag } from './ShortList';
 // HRHO-only panel: "إشارة تجميع". pound verdicts. Numbers come from flow_signal.json (daily) and flow_stats.json (history test, dated).
 type Cond = { value: { x: number; ok: boolean }; close: { pos: number; ok: boolean }; flow: { share: number; aboveAvg: boolean | null; ok: boolean } };
 type Sig = { asof: string; stocks: Record<string, { date: string; fired: boolean; prov?: boolean; deduped?: boolean; conditions: Cond }> };
@@ -40,7 +40,6 @@ export function FlowSignal({ k }: { k: string }) {
       {stale ? <div className="fx-na"><b>لسه مش موجود</b><span>{me ? 'الإشارة قديمة: آخر جلسة عندنا ' + arD(me.date) + ' وفيه جلسة أحدث' : 'الإشارة اليومية مش بتغطي السهم ده'}</span></div> : me && <>
         <div className={'fx-v ' + (me.fired && !!!(me.conditions && me.conditions.value && (me.conditions.value as any).na) ? 'y' : 'g')}><span className="fx-vi">{me.fired && !!!(me.conditions && me.conditions.value && (me.conditions.value as any).na) ? '▲' : '-'}</span><div><b>{!!(me.conditions && me.conditions.value && (me.conditions.value as any).na) ? 'الإشارة مش بتتحسب على السهم ده دلوقتي' : me.fired ? 'فيه إشارة تجميع على السهم في آخر جلسة' : 'مفيش إشارة تجميع في آخر جلسة'}</b><small>جلسة {arD(me.date)}{me.deduped ? ' · جت بعد إشارة قريبة (أقل من 5 جلسات)، فمش بتتعد مرة تانية في الاختبار' : ''}</small><small style={{display:"block"}}>ده وصف للي حصل، مش توقع.</small></div></div>
         {me.fired && me.prov ? <div className="fx-bn" data-flow-prov="1">الحجم لسه أولي</div> : null}
-        <ShortCaveat />
         <div className="fx-bn"><b>تستفيد منها إزاي:</b> لو الإشارة ظهرت، افتح الشارت وراجع السهم بنفسك قبل أي قرار. مش توقع ولا توصية.</div></>}
       <FlowCombo k={k} />
       <FlowLive k={k} />

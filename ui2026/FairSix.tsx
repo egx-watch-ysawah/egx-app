@@ -4,6 +4,7 @@ import { RangeLine } from './RangeCard';
 import React from 'react';
 import { DATA } from '../data';
 import { FlowSignal } from './FlowSignal';
+import { ShortCaveat } from './ShortList';
 import { Peers } from './Peers';
 import { useLiveQ, useClosedQ, lastCloseDate } from './LivePrice';
 import { inSessionNow } from '../feed';
@@ -41,6 +42,7 @@ export function FairInline({ code, now, nowDate }: { code: string; now?: number;
 export function FairSix() {
   const h = useHeads();
   return <div className="eg-pad fs"><h1 className="fs-h">تحليل الأسهم دي: إشارة التجميع والمقارنة</h1><span className="fs-tag">تجريبي</span>
+    <ShortCaveat />
     {h === undefined ? null : FAIR6.map(k => <React.Fragment key={k}><Head k={k} h={h[k]} /><FlowSignal k={k} /><Peers code={k} /></React.Fragment>)}
   </div>;
 }
