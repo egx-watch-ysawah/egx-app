@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: appended the stored TradingView closes after a Starta-only code's last bar, as a second labelled segment in store/CODE.json. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """store_extend_tv.py: append the stored TradingView closes of the sessions after a Starta-only code's last bar (tv_close_hist.json) as a second,
 labelled source segment in store/CODE.json, then refresh store/manifest.json. OFFLINE. Standard library only. Run before scripts/store_index.mjs.
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: inserted the " (سعر 26 نوفمبر 2026)" marker on cards shipped before the hold-label rule. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 # QA-approved retroactive option-B markers (2 Dec 2026): cards shipped before the hold-label rule
 # carry a printed 26-Nov peer multiple under a 1 Dec heading with no marker. Insert
 # " (سعر 26 نوفمبر 2026)" right after the printed multiple. Text-only; no numbers change.

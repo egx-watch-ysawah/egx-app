@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: removed the "waiting for the final close" clause from the MEPA and UNIP templates. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """template_stale_clause.py: removes the clause "ولسه محتاج تأكيد من الإقفال النهائي" (and the sentence that depends on it) from the MEPA and UNIP templates.
 Reason (parent ruling 1 Dec 2026, from the user's standing rule): a TradingView close taken after 15:30 Cairo is final, and the MEPA close in the store has no flag
 (status normal, volume final, no jump, move -5.7 percent). The dated facts stay: MEPA's price is the TradingView close of its price date, and the 4.032 multiple in UNIP's band

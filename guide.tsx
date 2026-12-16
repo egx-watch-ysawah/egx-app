@@ -486,18 +486,6 @@ function DecSum({ s, k }: { s: any; k: string }) {
 const Val1 = ({ v }: { v: any }) => <b className="gd-vs" dir="rtl"><span dir="rtl">{v}</span></b>;
 const Val = ({ v }: { v: any }) => { const parts = String(v).split(' · '); return parts.length > 1 ? <b className="gd-vs" dir="rtl">{parts.map((x, i) => <span key={i} dir="rtl">{x}</span>)}</b> : <b dir="ltr">{v}</b>; };
 
-export function FinCards({ k, r }: { k: string; r: any }) {
-  const fin = k === 'BONY' ? BONY_ITEMS : finItems(r, k);
-  return <div className="gd gd-inline"><style>{CSS}</style><div className="gd-body">
-    {fin.map((it, i) => <div key={i} className={'gd-it ' + (it.tone || '')}>
-      <div className={'gd-h' + (PVN() ? ' gd-h2' : '')}><span>{it.label}</span>{PVN() && String(it.value).indexOf(' · ') > 0 ? <Val1 v={String(it.value).split(' · ')[0]} /> : <Val v={it.value} />}</div>{PVN() && String(it.value).indexOf(' · ') > 0 ? <p className="gd-sub">{String(it.value).split(' · ').slice(1).join(' · ')}</p> : null}
-      <p><em>يعني إيه: </em>{it.mean}</p>
-      <p><em>تأثيره على السهم: </em>{it.effect}</p>
-    </div>)}
-  </div></div>;
-}
-
-
 export function StockGuide({ hdrName, s, k, r, light, fin: finNode, chart, unNote, topCard }: { hdrName?: string; topCard?: React.ReactNode; unNote?: React.ReactNode; s: any; k: string; r: any; light?: boolean; fin?: React.ReactNode; chart?: React.ReactNode }) {
   const [tabRaw, setTab0] = useState<'t' | 'f' | 'v' | 'd'>(s.nohist ? 'f' : 't');
   // The card's own state, read from fairvalue/card_status.json: a withheld code is withheld on this page even when

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: SVCE and EASB as peers: the frozen feed factor replaced by the peer's own card base. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """fix_peer_basis.py (idempotent). Usage: python3 scripts/fix_peer_basis.py <root>
 SVCE and EASB as peers: the frozen factor (derived from the feed's printed multiple) is replaced by the peer's own card base from inputs.json.
 SVCE: feed book 15.66 = equity after the capital increase over the OLD share count; the card divides by 964.5m shares (7.70).

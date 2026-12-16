@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: EFIC, EOSB, KRDI and EGCH as peers: the frozen feed factor replaced by the peer's own card base. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """fix_peer_basis2.py (idempotent). Usage: python3 scripts/fix_peer_basis2.py <root>
 EFIC, EOSB, KRDI, EGCH as peers: the frozen feed factor is replaced by the peer's own card base from inputs.json (card base is a later period than the feed).
 EFIC 31.045 -> 23.987 (30 Sep 2026); EOSB 0.3396 -> 0.411 (30 Sep 2026); KRDI 0.1157 -> 0.1466 (30 Sep 2026); EGCH 21.6396 -> 18.45."""

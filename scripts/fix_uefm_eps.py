@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: the UEFM coverage-group sentence rewritten on the card base 32.4047 instead of the June annual 32.0367. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """fix_uefm_eps.py: UEFM coverage-group sensitivity sentence was printed on EPS 32.0367 (June annual) while the card base is 32.4047 (12 months).
 Rewrites it on the card base: 8.9 x 32.4047 = 288.40 and 20.0 x 32.4047 = 648.09. Static multiples, so no engine rule is needed. Idempotent.
 Usage: python3 scripts/fix_uefm_eps.py <root>"""

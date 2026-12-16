@@ -1,3 +1,4 @@
+# one-off: peer_stats.set on the four repriced loss-maker cards, where "feed 26 Nov" had gone stale. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 # batch 11: peer_stats.set on the 4 repriced loss-maker cards still said "feed 26 Nov".
 # peers are now repriced to the 1 Dec 2026 close, so the date word goes stale; minimal wording reuse.
 import json, io

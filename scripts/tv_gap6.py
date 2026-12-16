@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: filled the days after Starta's last bar for the six portfolio stocks from TradingView daily bars. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """tv_gap6.py - fill the days after Starta's last bar for the 6 PORTFOLIO stocks only, from TradingView daily bars.
 
 Approved scope (Youssef, relayed 30/11 09:41): the 6 codes below, nothing else. One websocket request per code,

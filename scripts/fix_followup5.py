@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: the CEFM/UEFM factor, the ACGC/FNAR basis wording and the ACGC dropped_clauses, after the peer repricing. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """fix_followup5.py (idempotent). Usage: python3 scripts/fix_followup5.py <root>
 1. CEFM: the UEFM peer factor was derived from TradingView's printed multiple (EPS 32.0323); the UEFM card uses EPS 32.4047. The CEFM factor for UEFM is set to the UEFM card base from inputs.json, so both cards give the same multiple.
 2. ACGC and FNAR pb.basis: English text with old band numbers. Replaced by the same Arabic wording the other peer-multiple cards use (it follows every close afterwards).

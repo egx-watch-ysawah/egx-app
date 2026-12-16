@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: wrote MLIC's first-session price row into live_prices.json on its listing day. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """fix_mlic_live.py: write MLIC's first-session price row into live_prices.json.
 
 MLIC (Misr Life Insurance) took its first trade on 3 Dec 2026 and has no bars, so live_prices.py writes it only

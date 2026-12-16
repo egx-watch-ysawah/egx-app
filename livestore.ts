@@ -18,7 +18,6 @@ export function useStoreReady(): boolean {
   useEffect(() => { if (done) return; const t = setTimeout(() => tick(x => x + 1), Math.max(50, READY_MS - (Date.now() - T0) + 50)); return () => clearTimeout(t); }, [done]);
   return done;
 }
-export const liveOpen = () => inSessionNow();
 // One stamp for the whole app: the median stamp of every live quote the store holds (all stocks, both sources). Every screen shows this same time, so no screen looks fresher than another.
 export const storeStamp = (s: LiveStore): string | undefined => {
   if (!s || !(s.feed || s.file)) return undefined;

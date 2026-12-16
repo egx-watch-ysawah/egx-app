@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: rebased DGTZ on the independent 1 Dec 2026 close 2.00 (stockanalysis.com) over TradingView's preliminary 2.05. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """DGTZ release rebased on the independent 1 Dec 2026 close 2.00 (stockanalysis.com),
 adopted over TradingView's preliminary 2.05 under the owner-approved rule (2 Dec 07:35:
 a TV close contradicted by TV's own next-session open plus an independent close is overridden;

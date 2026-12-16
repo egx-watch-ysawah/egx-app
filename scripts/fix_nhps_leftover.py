@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: NHPS peer_stats.high at the highest peer multiple and the peer source dates in inputs.json. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """fix_nhps_leftover.py (idempotent). Usage: python3 scripts/fix_nhps_leftover.py <root>
 NHPS: pb peer_stats.high = the highest peer multiple of the card (UTOP moved with its close); inputs.json peers[].source follows each peer's date ("إقفال D" instead of "مسح 26 نوفمبر 2026" where the peer date is later)."""
 import json, sys

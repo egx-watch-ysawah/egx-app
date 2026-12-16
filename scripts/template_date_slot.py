@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: turned the printed price-session dates in card_templates.json into {price_date:0} slots so they follow the price date. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """template_date_slot.py: the session date printed next to a price slot in card_templates.json becomes a {price_date:0} slot, so it follows the card's price date (Arabic "1 ديسمبر 2026").
 Only price-session dates change; dates of filings, peer data, dividends and year-ends stay. Usage: python3 scripts/template_date_slot.py <root>"""
 import json, sys

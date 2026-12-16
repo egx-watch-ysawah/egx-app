@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: the GDWA peer_stats note and the GDWA/NHPS/UTOP source dates in fairvalue/inputs.json. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """fix_leftovers10b.py (idempotent). Usage: python3 scripts/fix_leftovers10b.py <root>
 GDWA pb peer_stats.note: the range of the 9-company reference group "من L لـ H مرة" = min / max of the peers and GDWA's own multiple at its current price (price / book), 3 decimals half-up.
 fairvalue/inputs.json: GDWA DAPH source date follows the peer date; NHPS OBRI "مسح 26 نوفمبر 2026" -> "إقفال 26 نوفمبر 2026" (same wording as the card); UTOP source in GIHD MAAL NHPS follows the store close of UTOP and its EPS."""

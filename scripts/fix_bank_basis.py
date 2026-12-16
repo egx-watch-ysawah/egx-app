@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: put the five bank cards (FAIT SAUD ADIB COMI HDBK) on the feed basis in fairvalue/pilot_peer_bvps.json. Run by hand and not wired to any workflow (marked 16 Dec 2026).
 """fix_bank_basis.py (idempotent). Usage: python3 scripts/fix_bank_basis.py <root>
 CIEB: the frozen factors of FAIT SAUD ADIB COMI HDBK CANA came from CIEB's own printed table; the other bank cards (CANA EXPA FAIT HDBK) use the feed basis for the same stocks.
 Feed basis everywhere (option A): CIEB takes the same factors as the CANA / EXPA tables (CANA from EXPA's table, the rest from CANA's).
