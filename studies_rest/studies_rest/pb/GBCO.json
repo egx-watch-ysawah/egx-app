@@ -4,8 +4,8 @@
   "tier": 3,
   "status": "range",
   "as_of": "2026-11-26",
-  "price": 20.45,
-  "price_date": "2026-12-10",
+  "price": 18.73,
+  "price_date": "2026-12-15",
   "basis": "own TTM EPS x labeled EGX non-finance market references",
   "review_status": "PASS (v4)",
   "range": {
@@ -137,7 +137,7 @@
     "release headline 'net profit' treated as attributable after NCI (company convention; FY24 tie-out), NCI split not extracted from the tables",
     "no direct P/E comparables; the range leans on the market-wide labeled references"
   ],
-  "below_range_pct": -1.9,
+  "below_range_pct": -10.2,
   "base_date": "2026-11-26",
   "mult_date": "2026-11-26"
 }

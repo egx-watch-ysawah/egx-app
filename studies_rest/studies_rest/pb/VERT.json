@@ -2,19 +2,19 @@
   "code": "VERT",
   "name_ar": "فرتيكا للصناعة والتجارة",
   "status": "range",
-  "price": 3.06,
+  "price": 3.38,
   "basis": "peer P/E (5 peers), TTM EPS 0.0612 on 25.69m shares (pre-bonus)",
   "review_status": "DRAFT v2 after reviewer challenge",
   "range": {
-    "low": 0.4,
-    "base": 0.48,
-    "high": 0.56
+    "low": 0.399,
+    "base": 0.4767,
+    "high": 0.5575
   },
   "width_pct": 40.0,
   "width_definition": "high/low - 1",
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 446.4,
+  "above_range_pct": 506.3,
   "no_range_reason_ar": null,
   "reference_only": null,
   "eps": {
@@ -69,7 +69,7 @@
     "q3": 9.11,
     "note": "كلهم مقارنة أبعد لأن مفيش أقران مباشرين في نيلكس"
   },
-  "headline_ar": "السعر 3.06 أعلى من النطاق التقريبي (0.40 إلى 0.56) بحوالي 446.4%.",
+  "headline_ar": "السعر 3.38 (15 ديسمبر 2026) أعلى من النطاق التقريبي (0.399 إلى 0.5575) بحوالي 506%.",
   "method_ar": "الطريقة: مكرر الربحية من 6.52 لـ 9.11 مرة (من الربع الأول للربع الأعلى لـ 5 شركات، وده اجتهاد مش قاعدة) على ربح السهم 0.061 لآخر 12 شهر.",
   "lines_ar": [
     "فرتيكا سهم في سوق الشركات الصغيرة (نيلكس)، ومفيش أقران مباشرين، فالنطاق استرشادي جدا.",
@@ -116,7 +116,7 @@
   ],
   "tier": 3,
   "as_of": "2026-11-26",
-  "price_date": "2026-12-10",
+  "price_date": "2026-12-15",
   "below_range_pct": null,
   "base_date": "2026-11-26",
   "mult_date": "2026-11-26"

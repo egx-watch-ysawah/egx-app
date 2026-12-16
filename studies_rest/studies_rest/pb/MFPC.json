@@ -4,14 +4,14 @@
   "tier": 3,
   "status": "range",
   "as_of": "2026-11-26",
-  "price": 37.05,
-  "price_date": "2026-12-10",
+  "price": 35.21,
+  "price_date": "2026-12-15",
   "basis": "peer P/E on TTM EPS from filings",
   "review_status": "pending market review",
   "range": {
-    "low": 32.7,
-    "base": 42.3,
-    "high": 51.8
+    "low": 32.75,
+    "base": 42.31,
+    "high": 51.86
   },
   "width_definition": "high/low - 1",
   "width_pct": 58.4,
