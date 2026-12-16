@@ -1,38 +1,25 @@
 {
- "session_date": "2026-12-14",
- "as_of": "2026-12-14T18:09:34+02:00",
+ "session_date": "2026-12-15",
+ "as_of": "2026-12-15T16:13:07+02:00",
  "picks": [
   {
-   "code": "SAUD",
+   "code": "ICID",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "stop": 22.071
+   "stop": 18.035
   },
   {
    "code": "CCRS",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "stop": 2.224
-  },
-  {
-   "code": "ICID",
    "grade": "weak",
    "size_pct": [
     2,
     3
    ],
-   "stop": 17.277
+   "stop": 2.142
   }
  ],
- "notes": [
-  {
-   "code": "CCRS"
-  }
- ]
+ "notes": []
 }
