@@ -1,7 +1,7 @@
 {
  "status": "complete",
  "partial": false,
- "date": "2026-12-14",
+ "date": "2026-12-16",
  "min_volume": 1000,
  "checked": 45,
  "of": 45,
@@ -9,21 +9,21 @@
  "candidates": [
   {
    "code": "GTEX",
-   "date": "2026-12-14",
-   "close": 0.04,
-   "volume": 60000
+   "date": "2026-12-16",
+   "close": 0.039,
+   "volume": 5346
   },
   {
    "code": "MLIC",
-   "date": "2026-12-14",
-   "close": 11.16,
-   "volume": 9153491
+   "date": "2026-12-16",
+   "close": 10.36,
+   "volume": 11374647
   },
   {
    "code": "RTVC",
-   "date": "2026-12-14",
-   "close": 2.96,
-   "volume": 45391
+   "date": "2026-12-16",
+   "close": 3.11,
+   "volume": 9891
   }
  ],
  "below_threshold": {},

@@ -1,15 +1,15 @@
 {
  "preliminary": true,
  "build": {
-  "built_at_cairo": "2026-12-14T21:14:29+02:00",
-  "as_of_close": "2026-12-14",
-  "signals_date": "2026-12-14",
+  "built_at_cairo": "2026-12-16T17:25:49+02:00",
+  "as_of_close": "2026-12-16",
+  "signals_date": "2026-12-16",
   "basis": "official",
   "official_missing": [],
   "flow": {
    "status": "fresh",
-   "last_data_date": "2026-12-14",
-   "source": "Starta history + stored TradingView closes (volume final), institutional flow rules",
+   "last_data_date": "2026-12-16",
+   "source": "Starta history + stored TradingView closes (volume not final for 94 codes), institutional flow rules",
    "label_ar": null
   },
   "prelim_built_at_cairo": null
