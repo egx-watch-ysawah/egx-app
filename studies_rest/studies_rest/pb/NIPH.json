@@ -4,8 +4,8 @@
   "tier": 3,
   "status": "range",
   "as_of": "2026-11-26",
-  "price": 224,
-  "price_date": "2026-12-15",
+  "price": 219.99,
+  "price_date": "2026-12-16",
   "basis": "peer P/E on TTM EPS from filings (July-June fiscal year)",
   "review_status": "pending market review",
   "range": {
@@ -17,7 +17,7 @@
   "width_pct": 53.8,
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 150.0,
+  "above_range_pct": 145.5,
   "eps": {
     "base": 4.48,
     "ttm_profit_m": 223.8,
@@ -77,7 +77,7 @@
     "q3": 15.87,
     "note": "مينافارم (124.5) اتستبعد كقيمة شاذة بأرباح شبه معدومة"
   },
-  "headline_ar": "السعر 224.00 (15 ديسمبر 2026) فوق النطاق التقريبي (58.24 إلى 89.60) بحوالي 150%.",
+  "headline_ar": "السعر 219.99 (16 ديسمبر 2026) فوق النطاق التقريبي (58.24 إلى 89.60) بحوالي 146%.",
   "method_ar": "الطريقة: مكرر الربحية من 13.0 إلى 20.0 مرة على ربح السهم 4.48 المحسوب من إفصاحات الشركة لآخر 12 شهر، ومقارنة مع 6 شركات أدوية مصرية.",
   "lines_ar": [
     "السوق بيدفع 62 مرة الربح مقابل 9.5 إلى 20.6 مرة عند 6 شركات أدوية شبهها.",
@@ -130,9 +130,9 @@
     "share_factor": 2.0,
     "reference_shares_bn": 0.05,
     "pre_bonus_range": {
-      "low": 58.2,
-      "base": 71.6,
-      "high": 89.5
+      "low": 58.24,
+      "base": 71.68,
+      "high": 89.6
     },
     "post_bonus_range": {
       "low": 34.1,

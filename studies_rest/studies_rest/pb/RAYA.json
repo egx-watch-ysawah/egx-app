@@ -4,8 +4,8 @@
   "tier": 3,
   "status": "range",
   "as_of": "2026-11-26",
-  "price": 5.76,
-  "price_date": "2026-12-15",
+  "price": 5.6,
+  "price_date": "2026-12-16",
   "basis": "sum of the parts on last-12-months core profit (reference range, not a headline value)",
   "review_status": "PASS (RAYA v4 + sensitivity correction)",
   "range": {
@@ -17,7 +17,7 @@
   "width_definition": "high/low - 1",
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 5.7,
+  "above_range_pct": 2.8,
   "second_line": {
     "label_ar": "على أرباح 2025 قبل الانخفاض",
     "range": {
@@ -125,7 +125,7 @@
     "q3": 18.4,
     "note": "median to Q3 is a judgment; Valu alone gives 18 to 20x"
   },
-  "headline_ar": "السعر 5.76 (15 ديسمبر 2026) فوق النطاق التقريبي (3.59 إلى 5.45) بحوالي 6% على أرباح آخر 12 شهر.",
+  "headline_ar": "السعر 5.60 (16 ديسمبر 2026) فوق النطاق التقريبي (3.59 إلى 5.45) بحوالي 3% على أرباح آخر 12 شهر.",
   "method_ar": "الطريقة: قيمة الأجزاء. كل شركة تابعة بمكرر ربحية يناسبها (من 8.9 لـ 13.7 مرة للشركات التشغيلية، ومن 11.6 لـ 18.4 مرة لأمان)، وراية سي إكس بسعرها في البورصة (0.96 مليار).",
   "lines_ar": [
     "على أرباح 2025 قبل الانخفاض: 5.59 إلى 8.56، والسعر جواه.",
