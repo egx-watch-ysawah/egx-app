@@ -4,6 +4,32 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-16 — A build can publish a tree nobody regenerated, and the guard cannot see the tree
+
+`daily.yml` gates its data steps on the event: `if: github.event_name != 'push' && github.event_name != 'workflow_run'`
+on "Refresh data", "Save refreshed data" and "Refresh index data". Every deploy in ordinary operation is a `workflow_run`
+or a `push`, so a deploy regenerates nothing. It builds the tree exactly as committed and publishes it. That is by
+design - the data is written by the workflows that own it, not by the deploy - but it means the deploy is only ever as
+consistent as main happens to be at that moment, and nothing on that path checks.
+
+The publish guard does not close the gap: it reads `store/index.json` and compares its newest session to the last
+completed one. It asks whether the store is current, never whether the files that read the store agree with it.
+
+On 16 December both halves met. The 15 December store was written by hand (50fb095c) because the 16:40 build the day
+before had died at 4z before its data commit. The store said 2026-12-15 and the slim was regenerated with it, while
+`fairvalue/ranges.json` stayed priced at 14 December for 221 rows, the pb cards at 10 December for 211, and
+`card_status` and `signals_tab` at 14 December. `scripts/page_price_vs_slim.py` on that tree reports DIFFERS page after
+page - ADIB printing 46.80 against a slim of 45.50, AFMC 127.82 against 123.98 - and the guard passed the tree anyway,
+because the store was as new as the session. A deploy would have published a 15 December price above a 14 December
+analysis on a page readers open during the session. Caught before it ran, and the store was held back (d7f6f6d8) so the
+guard would fail and nothing could deploy.
+
+The check that would have caught it in the deploy path already exists and already gates the other path:
+`scripts/page_price_vs_slim.py` runs as a gating step in close-build (7a3) and not in daily-build. A build that publishes
+without regenerating should at least assert that the tree it is about to publish agrees with itself. Not built.
+
+Both halves are the defect: a deploy that regenerates nothing, and a guard that checks one file's date instead of the
+tree's agreement. Either one alone would have been survivable; together they publish whatever main holds.
 ## 2026-12-16 — A session can vanish between two builds, because the store writer never asks what came before
 
 `scripts/store_extend_session.py` appends one session's TradingView close to every store file. It has four guards, and
