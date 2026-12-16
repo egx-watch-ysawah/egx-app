@@ -44,7 +44,7 @@ export function ShortCaveat() {
   const f = useShortList();
   if (!f || !f.rows.length) return null;
   return <div data-short-caveat="1" style={{ margin: '10px 0', padding: '10px 12px', borderRadius: 12, background: '#0b0f12', border: '1px solid #1e252f', fontSize: 12.5, lineHeight: 1.8, color: '#b4bac4' }}>
-    <b style={{ display: 'block', color: '#edeef0', fontSize: 13, marginBottom: 2 }}>قائمة الاقتراض: <bdi dir="ltr">{f.rows.length}</bdi> سهم من 17 ديسمبر 2026</b>
+    <b style={{ display: 'block', color: '#edeef0', fontSize: 13, marginBottom: 2 }}>قائمة الاقتراض: <bdi dir="ltr">{f.rows.length}</bdi> سهم، والقائمة تسري من 17 ديسمبر 2026</b>
     <span style={{ display: 'block' }}>{SHORT_CAVEAT_AR}</span>
   </div>;
 }
