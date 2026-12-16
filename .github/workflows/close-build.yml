@@ -248,7 +248,7 @@ jobs:
       # printing a number nobody has to act on. That is the same defect as the step 8 freshness gate sitting behind a
       # step that could fail first: a guard that shouts and cannot stop anything.
       - name: "7a3. Page prices against the slim (gating: a page that prints a price the app does not hold fails the build)"
-        if: steps.gate.outputs.run == 'true'
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
           python3 scripts/page_price_vs_slim.py . | tee /tmp/page_price_vs_slim.txt
           { echo '### Page prices against the slim'; grep -E '^pages ' /tmp/page_price_vs_slim.txt || true; grep -E '^DIFFERS' /tmp/page_price_vs_slim.txt | head -5 || true; } >> "$GITHUB_STEP_SUMMARY"
@@ -261,12 +261,12 @@ jobs:
       # step could not do while v55 was red on the notnear token in multiples.ts. multiples.ts learned the token in
       # 539ccc969e, v55 has been 48 of 48 with no skips since, and test_notnear runs inside the gate with it.
       - name: 7a. Card tests, exit code and assertion count per suite, and a suite that asserts nothing fails the build, and with --verdict a red one does too
-        if: steps.gate.outputs.run == 'true'
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: python3 scripts/card_test_gate.py --verdict
       # Its own step, and it gates: the whole defect was a guard with no reader and a gate that cannot fail, so a
       # narrow check that names codes must not live inside the gate above, which reports a red suite and moves on.
       - name: 7a2. A missing list cannot state a policy (gating)
-        if: steps.gate.outputs.run == 'true'
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: npx tsx test_missing_policy.mts
       - name: 7b. Commit and push the card text (whatever the card and page checks decided)
         id: commit_cards
@@ -323,7 +323,7 @@ jobs:
           gh label create close-build-blocked --color B60205 --description "close-build stopped by a TradingView block; later runs are skipped until this is closed" 2>/dev/null || true
           gh issue create --label close-build-blocked --title "close-build: the TradingView fetch stopped" --body "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Nothing was retried and nothing was committed. Close this issue to let the next scheduled run try again."
       - name: Open an issue when a later step failed (last retry only)
-        if: failure() && steps.fetch.outcome != 'failure' && (github.event_name != 'schedule' || github.event.schedule == '0 15,16 * * 0-4')
+        if: ${{ failure() && steps.fetch.outcome != 'failure' }}
         run: |
           set -u
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
