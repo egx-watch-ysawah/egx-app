@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-15T14:43:10+02:00",
- "session_date": "2026-12-15",
+ "generated_at": "2026-12-16T10:00:34+02:00",
+ "session_date": "2026-12-16",
  "feed": {
   "source": "TradingView scanner, delayed",
   "delay_minutes": 15
@@ -12,136 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 222,
- "entries": [
-  {
-   "code": "ACAMD",
-   "name_ar": "ACAMD",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 1.79,
-   "live_price": 1.7,
-   "print_time": "2026-12-15T13:12:01+02:00",
-   "seen_at": "2026-12-15T14:29:57+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 30.2
-  },
-  {
-   "code": "AIFI",
-   "name_ar": "أطلس للاستثمار والصناعات الغذائية",
-   "rule": "breakout60",
-   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "level": 2.7,
-   "prev_close": 2.7,
-   "live_price": 2.84,
-   "print_time": "2026-12-15T11:00:24+02:00",
-   "seen_at": "2026-12-15T14:29:58+02:00",
-   "state": "مبدئية"
-  },
-  {
-   "code": "EGCH",
-   "name_ar": "كيما",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 9.33,
-   "live_price": 9.51,
-   "print_time": "2026-12-15T11:51:14+02:00",
-   "seen_at": "2026-12-15T14:30:00+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 36.1
-  },
-  {
-   "code": "FTNS",
-   "name_ar": "FTNS",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 0.854,
-   "live_price": 0.834,
-   "print_time": "2026-12-15T11:59:57+02:00",
-   "seen_at": "2026-12-15T14:25:01+02:00",
-   "state": "مبدئية",
-   "rsi": 28.3
-  },
-  {
-   "code": "GGRN",
-   "name_ar": "GGRN",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 0.913,
-   "live_price": 0.9,
-   "print_time": "2026-12-15T13:21:53+02:00",
-   "seen_at": "2026-12-15T14:25:05+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 30.1
-  },
-  {
-   "code": "ICID",
-   "name_ar": "ICID",
-   "rule": "breakout60",
-   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "level": 18.8,
-   "prev_close": 18.34,
-   "live_price": 19.2,
-   "print_time": "2026-12-15T14:12:31+02:00",
-   "seen_at": "2026-12-15T14:29:36+02:00",
-   "state": "مبدئية"
-  },
-  {
-   "code": "ISPH",
-   "name_ar": "ابن سينا فارما",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 9.15,
-   "live_price": 9.4,
-   "print_time": "2026-12-15T12:41:33+02:00",
-   "seen_at": "2026-12-15T14:29:24+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 36.7
-  },
-  {
-   "code": "JUFO",
-   "name_ar": "جهينة",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 21.05,
-   "live_price": 20.3,
-   "print_time": "2026-12-15T13:32:23+02:00",
-   "seen_at": "2026-12-15T14:28:24+02:00",
-   "state": "مبدئية",
-   "rsi": 28.4
-  },
-  {
-   "code": "OLFI",
-   "name_ar": "OLFI",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 19.07,
-   "live_price": 18.94,
-   "print_time": "2026-12-15T12:52:06+02:00",
-   "seen_at": "2026-12-15T14:26:25+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 30.4
-  },
-  {
-   "code": "SCEM",
-   "name_ar": "اسمنت سيناء",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 83.62,
-   "live_price": 84.0,
-   "print_time": "2026-12-15T12:40:58+02:00",
-   "seen_at": "2026-12-15T14:28:50+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 32.8
-  }
- ],
+ "checked": 35,
+ "entries": [],
  "pending": {}
 }

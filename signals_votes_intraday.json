@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-15T14:43:10+02:00",
- "session_date": "2026-12-15",
+ "generated_at": "2026-12-16T10:00:34+02:00",
+ "session_date": "2026-12-16",
  "as_of_close": "2026-12-14",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -20,20 +20,7 @@
     "rsi": 0,
     "vol": 0
    },
-   "price": 10.15,
-   "chg_pct": 1.5,
-   "votes": {
-    "trend": 0,
-    "mid": 0,
-    "macd": 0,
-    "rsi": 1,
-    "vol": 0
-   },
-   "flipped": [
-    "rsi"
-   ],
-   "vol_ratio": 0.67,
-   "vol_ratio_label_ar": "من متوسط جلسة كاملة"
+   "no_live_price": true
   }
  ]
 }
