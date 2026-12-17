@@ -10,7 +10,7 @@ import { OnTab } from './guide_core';
 import { StockGuide } from './guide_lazy';
 import { StockChart, Spark, Ring } from './Chart';
 import { usePrelim } from './prelim';
-import { useTvClose, useTvStock, TvLine, TvVolLine, TvNote, TvDiffNote, TvGapNote, tvSess, dmAr } from './tvclose';
+import { useTvClose, useTvStock, TvLine, TvVolLine, TvNote, TvDiffNote, TvReconNote, TvGapNote, tvSess, dmAr } from './tvclose';
 import { useStatus } from './ui2026/StockStatus';
 import { rows as mkRows, resample, RANGES, TF_AR, TF } from './indic';
 import { Ex, X } from './explain';
@@ -68,7 +68,7 @@ export function Stock({ k }: { k: string }) {
         <div className="eg-in">
             <h2 className="eg-h">{s.name} <span dir="ltr">({k})</span></h2><LivePrice k={k}/>{tvr ? <TvLine tv={tvr} /> : null}<MyPosition k={k}/><TopWarn k={k}/><StatusBanner k={k} /><ShortListNote k={k} />
             {s.qualityChecked&&<p className="eg-note">إقفال <bdi>{((d:string)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?(+m[3])+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+m[2]-1]+' '+m[1]:String(d||'')})(s.date)}</bdi> · <L>{s.historyCount}</L> جلسة{tvr ? <> ({tvSess(s.tvRow)}، وقبلها لحد <bdi>{dmAr(String(s.officialDate))}</bdi> من الإقفال اليومي)</> : null} {tvr ? <span data-tv-close="1">المصدر: TradingView و<a href={s.source} target="_blank" rel="noreferrer"><bdi>{srcAr(s.sourceName)}</bdi></a></span> : <>من <a href={s.source} target="_blank" rel="noreferrer"><bdi>{srcAr(s.sourceName)}</bdi></a></>}</p>}
-            {tvr ? <TvVolLine tv={tvr} /> : null}{tvr ? <TvNote tv={tvr} /> : null}{tvs.gap ? <TvGapNote g={tvs.gap} tv={tvr} /> : null}{tvs.diff ? <TvDiffNote d={tvs.diff} /> : null}
+            {tvr ? <TvVolLine tv={tvr} /> : null}{tvr ? <TvNote tv={tvr} /> : null}{tvs.gap ? <TvGapNote g={tvs.gap} tv={tvr} /> : null}{tvs.diff ? <TvDiffNote d={tvs.diff} /> : null}{tvs.recon && tvs.recon.reconciled === false ? <TvReconNote rc={tvs.recon} /> : null}
             <PartialHistory s={s}/>
             {s.ok&&<StockChips s={s} code={k}/>}{s.ok&&<StockGuide s={s} k={k} r={records[k]} chart={chartNode}/>}{s.partial&&s.bars?.length>1&&<Det title="الشارت المتاح" open><StockChart rows={mkRows(s.bars) as any} n={s.bars.length} t={{sma:true,vol:true,rsi:false,macd:false,plan:false,bb:false}} plan={{entry:0,stop:0,target:0,trail:0}}/></Det>}
             <OnTab id="f"><Det title="دراسة الشركة · الأداء المالي والتقييم">{k==='BONY'?<BonyFundamentals/>:<FinancialStudy symbol={k}/>}</Det></OnTab>

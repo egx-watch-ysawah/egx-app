@@ -7,8 +7,8 @@ import { isTradingDay } from './feed';
 // The UI reads it only: it appends the bar for the indicators while the row exists and Starta lacks that date, and drops it when Starta has it.
 export const TV_CLOSE_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/tv_close_rows.json';
 export type TvRow = { bars?: any[][]; nchain?: number; chain_first?: string; code?: string; session_date: string; open: number; high: number; low: number; close: number; prev_close: number | null; chg_pct: number | null; volume: number | null; stamp_utc?: string; confirmed?: boolean; counted_as_close?: boolean; status?: string; volume_basis?: string };
-export type TvDiff = { code: string; tv_close: number; starta_close: number; diff_pct?: number };
-export type TvFile = { date: string | null; built_at_cairo?: string; rows: Record<string, TvRow>; reconcile?: { date: string; checked_at?: string; closes_differ?: TvDiff[] } | null; chain?: string[]; chain_first?: string | null; gap?: { date: string; reason?: string } | null; series?: Record<string, any[][]> };
+export type TvDiff = { code: string; scan_close?: number; store_close?: number; diff_pct?: number; tv_close?: number; starta_close?: number };
+export type TvFile = { date: string | null; built_at_cairo?: string; rows: Record<string, TvRow>; reconcile?: { date: string | null; reconciled?: boolean; label_ar?: string; checked_at?: string; closes_differ?: TvDiff[]; scan_source?: string; ref_source?: string; last?: { date: string; checked_at?: string; compared?: number; differ?: number; scan_source?: string; store_source?: string; corroborated?: boolean } | null } | null; chain?: string[]; chain_first?: string | null; gap?: { date: string; reason?: string } | null; series?: Record<string, any[][]> };
 let cur: TvFile | null = null; let lastAt = 0; let busy = false; let timer: any = null; const subs = new Set<(f: TvFile | null) => void>();
 const isYmd = (x: any) => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x);
 async function load() {
@@ -69,10 +69,12 @@ export function useTvClose(code: string, lastOfficial?: string | null, off?: boo
   const f = useTvFile(); return off ? null : pickTv(f, code, lastOfficial);
 }
 // The difference notice: only when the reconcile date is the newest official date of this stock and the code is in closes_differ.
-export function pickDiff(f: TvFile | null, code: string, lastOfficial?: string | null): { date: string; tv: number; starta: number } | null {
-  const rc = f && f.reconcile; if (!rc || !isYmd(rc.date) || !lastOfficial || String(lastOfficial).slice(0, 10) !== rc.date) return null;
-  const d = Array.isArray(rc.closes_differ) ? rc.closes_differ.find(x => x && x.code === code) : null;
-  return d && fin(d.tv_close) && fin(d.starta_close) && d.tv_close > 0 && d.starta_close > 0 ? { date: rc.date, tv: d.tv_close, starta: d.starta_close } : null;
+export function pickDiff(f: TvFile | null, code: string, lastOfficial?: string | null): { date: string; scan: number; store: number; scanSource: string; storeSource: string } | null {
+  const rc: any = f && f.reconcile; if (!rc || !isYmd(rc.date) || !lastOfficial || String(lastOfficial).slice(0, 10) !== rc.date) return null;
+  const d: any = Array.isArray(rc.closes_differ) ? rc.closes_differ.find((x: any) => x && x.code === code) : null;
+  const scan = d ? (fin(d.scan_close) ? d.scan_close : d.tv_close) : null;      // scan_close is the stored scan; tv_close is the name it carried before 17 Dec 2026
+  const store = d ? (fin(d.store_close) ? d.store_close : d.starta_close) : null; // store_close is the store's close; starta_close was the name it carried
+  return fin(scan) && fin(store) && scan > 0 && store > 0 ? { date: rc.date, scan, store, scanSource: rc.scan_source || 'TradingView scan', storeSource: rc.ref_source || '' } : null;
 }
 export const dmAr = (ymd: string) => String(ymd).slice(8, 10) + '/' + String(ymd).slice(5, 7);
 export const pxTv = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
@@ -93,7 +95,7 @@ export function useTvStock(s: any, code: string) {
   const f = useTvFile(); const last = s && Array.isArray(s.bars) && s.bars.length ? String(s.bars[s.bars.length - 1][0]) : null;
   const tv = !s || s.nohist ? null : pickTv(f, code, last);
   const s2 = React.useMemo(() => withTv(s, tv, code), [s, tv, code]);
-  return { s: s2, tv: s2 && s2.tv ? (tv as TvRow) : null, row: tv, diff: pickDiff(f, code, last), gap: f && f.gap && last && f.gap.date > last ? f.gap : null };
+  return { s: s2, tv: s2 && s2.tv ? (tv as TvRow) : null, row: tv, diff: pickDiff(f, code, last), recon: f ? f.reconcile : null, gap: f && f.gap && last && f.gap.date > last ? f.gap : null };
 }
 // The one close line, same wording everywhere: "آخر إقفال dd/mm: X من TradingView، متأخر وحجمه مش نهائي".
 export function TvLine({ tv }: { tv: TvRow; compact?: boolean }) {
@@ -119,8 +121,17 @@ export function TvNote({ tv }: { tv: TvRow }) {
   if ((tv.nchain || 0) > 1) return <p className="eg-note" data-tv-close-note="1" style={{ margin: '8px 0', lineHeight: 1.9 }}>شموع {dmAr(String(tv.chain_first))} لحد {dmAr(tv.session_date)} ({tv.nchain} جلسات) في الشارت من TradingView. آخر شمعة {dmAr(tv.session_date)}: فتح <bdi dir="ltr">{pxTv(tv.open)}</bdi>، أعلى <bdi dir="ltr">{pxTv(tv.high)}</bdi>، أقل <bdi dir="ltr">{pxTv(tv.low)}</bdi>، إقفال <bdi dir="ltr">{pxTv(tv.close)}</bdi> جنيه. المؤشرات محسوبة بالشموع دي. الحجم حجم TradingView، وممكن يختلف لما الحجم النهائي يوصل.</p>;
   return <p className="eg-note" data-tv-close-note="1" style={{ margin: '8px 0', lineHeight: 1.9 }}>شمعة {dmAr(tv.session_date)} في الشارت من TradingView. فتح <bdi dir="ltr">{pxTv(tv.open)}</bdi>، أعلى <bdi dir="ltr">{pxTv(tv.high)}</bdi>، أقل <bdi dir="ltr">{pxTv(tv.low)}</bdi>، إقفال <bdi dir="ltr">{pxTv(tv.close)}</bdi> جنيه. المؤشرات محسوبة بالشمعة دي. الحجم حجم TradingView، وممكن يختلف لما الحجم النهائي يوصل.</p>;
 }
-export function TvDiffNote({ d }: { d: { date: string; tv: number; starta: number } }) {
-  return <p className="eg-note" data-tv-diff="1" role="status" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee', lineHeight: 1.9 }}>إقفال {dmAr(d.date)} اليومي <bdi dir="ltr">{pxTv(d.starta)}</bdi>، وكان على TradingView <bdi dir="ltr">{pxTv(d.tv)}</bdi>. الأرقام تحت على الإقفال اليومي.</p>;
+const srcOf = (x?: string) => { const t = String(x || '').split(' (')[0].trim(); return t === 'TradingView scan' ? 'TradingView' : (t || 'غير مسجل'); };   // «TradingView scan (delayed 15 min)» reads as «TradingView»: the delay is said on the close line
+export function TvDiffNote({ d }: { d: { date: string; scan: number; store: number; scanSource?: string; storeSource?: string } }) {
+  return <p className="eg-note" data-tv-diff="1" role="status" style={{ margin: '8px 0', border: '1px solid #e0a030', borderRadius: 10, padding: '8px 10px', color: '#e6e9ee', lineHeight: 1.9 }}>إقفال {dmAr(d.date)} اليومي في المتجر <bdi dir="ltr">{pxTv(d.store)}</bdi> من <bdi dir="ltr">{srcOf(d.storeSource)}</bdi>، وكان على المسح <bdi dir="ltr">{pxTv(d.scan)}</bdi> من <bdi dir="ltr">{srcOf(d.scanSource)}</bdi>. الأرقام تحت على الإقفال اليومي.</p>;
+}
+// A run that reconciled nothing says so, and names the last session it did reconcile with its result. The file used to
+// reprint the newest ledger entry in the shape of a current one, so a reader saw a reconcile block that described no
+// session at all (17 Dec 2026).
+export function TvReconNote({ rc }: { rc: any }) {
+  if (!rc || rc.reconciled !== false) return null;
+  const L = rc.last;
+  return <p className="eg-note" data-tv-recon="1" role="status" style={{ margin: '8px 0', color: '#b4bac4', lineHeight: 1.9 }}>مفيش جلسة اتقارنت في التشغيل ده.{L && isYmd(L.date) ? <> آخر مقارنة: إقفال {dmAr(L.date)}، {L.compared} سهم، {L.differ} فرق{L.store_source ? '، والمتجر على ' + L.store_source : ''}.</> : ' مفيش مقارنة سابقة مسجلة.'}</p>;
 }
 
 // Youssef's source-finality rule, and it is about the SOURCE's claim and not about what to call the price: a TradingView close taken
