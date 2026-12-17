@@ -225,7 +225,7 @@ def has_box(root, code):
 # box too - ELWA, IRON, KWIN, RKAZ - are not here on purpose: they carry 20-21 fields and their news box
 # comes with the rest of the page from the batch that builds them. The run's accounting keeps them named
 # until then.
-EMPTY_BOX_CODES = {'EHDR', 'GOUR', 'OLFI', 'SIPC'}
+EMPTY_BOX_CODES = {'EHDR', 'GOUR', 'OLFI', 'SIPC', 'ELWA', 'IRON', 'KWIN', 'RKAZ', 'OCDI', 'QNBE'}
 
 
 def has_note(root, code):
@@ -386,27 +386,22 @@ def main():
         for code in codes:
             items = by_code.get(code, [])
             empty_ok = False
+            held = ''
             if not items and has_note(a.root, code):
-                # A hand-written note and no box: the page is left exactly as it is. The probe still runs,
-                # read-only, because this is the page shape where the two-code mapping gap used to announce
-                # itself; a fix that quieted it would leave a real defect with no voice.
+                # A page carrying a typed note and no box: the pull owns it now (main, 17 December). The per-code
+                # probe runs first; disclosures it finds become the box, and a window it finds nothing in becomes
+                # the pull's own zero box rather than a sentence somebody typed. Either way the page states what
+                # the pull saw and when it looked, and the typed note stops being the only voice on the page.
                 try:
                     probe = [it for it in fetch_items(code, d_from, d_to) if own(code, it)]
                 except PullError as e:
                     print('FAIL probe %s: %s' % (code, e), file=sys.stderr)
+                    failed.append(code)
                     continue
-                skipped_notes.append((code, len(probe)))
-                skipped.append(('hand-written note, no box', code))
-                line = ('left as it is (hand-written note, no box): %s, %d disclosure(s) found by the '
-                        'per-code probe' % (code, len(probe)))
-                print(line, file=sys.stderr)
-                summary(line)
                 if probe:
-                    w = ('WARN %s: %d disclosure(s) in the window that the wide feed did not map to this '
-                         'code; page left as it is (see KNOWN_DEFECTS)' % (code, len(probe)))
-                    print(w, file=sys.stderr)
-                    summary(w)
-                continue
+                    items = probe
+                else:
+                    empty_ok = True
             if not items and has_box(a.root, code):
                 # The wide feed is matched by the Reuters code printed inside the item, and a company whose
                 # items print two codes never matches (KNOWN_DEFECTS, 2026-12-11). Before a page is told its
@@ -432,7 +427,21 @@ def main():
                 # day it was checked rather than the day of the newest disclosure anywhere, so the sentence
                 # reads the same in a month: checked, nothing inside the window.
                 empty_ok = True
-            res = build(code, items, now, a.max_items, a.days, held_newest(a.root, code), empty_ok)
+            # A page whose window is empty gets its date from a wider search when its own list cannot give one:
+            # "nothing in 30 days" alone leaves a reader unable to tell a quiet company from a quiet month, and a
+            # page that has just been given a box has no list to read the date from (main, 16 December: zero counts
+            # and the newest date named, generated rather than typed).
+            held = held_newest(a.root, code) or held
+            if not items and not held:
+                try:
+                    wide = [it for it in fetch_items(code, (now - timedelta(days=90)).strftime('%Y-%m-%d'), d_to) if own(code, it)]
+                except PullError as e:
+                    print('FAIL wide probe %s: %s' % (code, e), file=sys.stderr)
+                    failed.append(code)
+                    continue
+                if wide:
+                    held = ar_date(newest_stamp(wide))
+            res = build(code, items, now, a.max_items, a.days, held, empty_ok)
             if res is None:
                 reason = ('no box and nothing in the window' if not has_box(a.root, code)
                           else 'empty window, nothing written')
@@ -467,11 +476,25 @@ def main():
             summary(line)
     for code in [c.strip().upper() for c in a.codes.split(',') if c.strip()]:
         try:
-            items = fetch_items(code, d_from, d_to)
+            items = [it for it in fetch_items(code, d_from, d_to) if own(code, it)]
             cand = newest_stamp(items)
             if cand and (feed_newest is None or cand > feed_newest):
                 feed_newest = cand
-            res = build(code, items, now, a.max_items, a.days, held_newest(a.root, code), has_box(a.root, code))
+            # The same two facts the wide run uses, so a single-code run cannot say something the nightly run would
+            # not: a page with no box gets the pull's own zero box when it is on the boxless list, and a page whose
+            # window is empty names the company's newest disclosure from a wider search rather than saying nothing.
+            held = held_newest(a.root, code)
+            empty_ok = has_box(a.root, code)
+            if not items and not has_box(a.root, code) and code in EMPTY_BOX_CODES:
+                empty_ok = True
+            # A page that already has a box loses the date the moment its own list is empty, because the page's
+            # newest held disclosure was the only place the date came from. The wider search answers it for any
+            # page whose window is empty, box or no box (ELWA, KWIN, RKAZ: their newest is in the 90-day tail).
+            if not items and not held:
+                wide = [it for it in fetch_items(code, (now - timedelta(days=90)).strftime('%Y-%m-%d'), d_to) if own(code, it)]
+                if wide:
+                    held = ar_date(newest_stamp(wide))
+            res = build(code, items, now, a.max_items, a.days, held, empty_ok)
         except PullError as e:
             print('FAIL %s: %s' % (code, e), file=sys.stderr)
             failed.append(code)
@@ -523,6 +546,17 @@ def main():
         if code not in page.get('stocks', {}):
             print('FAIL %s: no stocks.%s in %s' % (code, code, path), file=sys.stderr)
             return 2
+        # A zero box says the window was read and held nothing. A typed item left in the page's own list that says
+        # the disclosures were never opened contradicts that sentence, and it is the claim main struck on 17
+        # December: the page would be telling a reader two things at once about the same window. Only that claim is
+        # removed; an older real disclosure stays, because the box already says it is older than the window.
+        if fields.get('news_total') == 0:
+            cur = page['stocks'][code].get('news_checks_ar')
+            if isinstance(cur, list):
+                kept = [c for c in cur if not re.search(r'ما فتحناش', str((c or {}).get('text') or ''))]
+                if len(kept) != len(cur):
+                    fields = dict(fields)
+                    fields['news_checks_ar'] = kept
         before = {k: page['stocks'][code].get(k) for k in fields}
         page['stocks'][code].update(fields)
         with open(path, 'w', encoding='utf-8') as f:
