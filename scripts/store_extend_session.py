@@ -14,9 +14,51 @@ dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'), allow_
 def ok(b):
     d, o, h, l, c, v = b
     return all(isinstance(x, (int, float)) and x == x for x in (o, h, l, c, v)) and 0 < l <= min(o, c) <= max(o, c) <= h and v > 0
+def prev_session(root, date):
+    """The session immediately before `date`: Sundays to Thursdays, skipping egx_holidays.json."""
+    from datetime import date as _d, timedelta as _td
+    try:
+        hol = set(json.load(open(os.path.join(root, 'egx_holidays.json'), encoding='utf8'))['dates'])
+    except Exception:
+        hol = set()
+    y, m, dd = (int(x) for x in str(date).split('-'))
+    cur = _d(y, m, dd) - _td(days=1)
+    for _ in range(14):
+        if cur.weekday() not in (4, 5) and cur.isoformat() not in hol:
+            return cur.isoformat()
+        cur -= _td(days=1)
+    return None
+
+
+def store_as_of_max(root):
+    """The newest bar date the store holds, read from store/index.json (rebuilt from the files)."""
+    try:
+        idx = json.load(open(os.path.join(root, 'store', 'index.json'), encoding='utf8'))
+    except Exception:
+        return None
+    v = idx.get('as_of_max')
+    if isinstance(v, str):
+        return v
+    rows = idx.get('rows') or []
+    ds = [r.get('as_of') for r in rows if isinstance(r, dict) and r.get('as_of')]
+    return max(ds) if ds else None
+
+
 def main(root, date, fetch):
     J = lambda p: json.load(open(os.path.join(root, p), encoding='utf8'))
     hist = J('tv_close_hist.json')['days'].get(date, {}).get('rows', {}); man = J('store/manifest.json')
+    # THE GUARD THAT WAS MISSING: four guards watched the bar being added and none asked whether the session before
+    # it was already in the store. On 16 December this build would have appended 16 December onto a store whose last
+    # bar was 14 December, leaving 15 December out for good while its bars sat in tv_close_hist unused. The run stops
+    # here and names both dates, because a hole appended silently is found weeks later and cannot be dated.
+    want_prev = prev_session(root, date)
+    have_max = store_as_of_max(root)
+    if want_prev and have_max and have_max != want_prev:
+        sys.stderr.write('REFUSED: the store ends at %s and this run appends %s, whose previous session is %s. '
+                         'Appending would leave %s out of the store. Nothing was written.\n'
+                         % (have_max, date, want_prev, want_prev))
+        print(json.dumps({'refused': True, 'date': date, 'store_as_of_max': have_max, 'expected_previous': want_prev}))
+        return 2
     extra = json.load(open(fetch))['rows'] if fetch else {}
     ext, excl, src = {}, {}, {}
     cur, names = {}, {}
