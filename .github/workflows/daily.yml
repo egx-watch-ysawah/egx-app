@@ -164,36 +164,64 @@ jobs:
     #
     # THREE CASES, and the third is the one that bit on 15 December. failure() and 'skipped' cover the first two. The
     # third is a build that ran green and published nothing: neither condition fires, the run concludes success, and the
-    # only thing that notices is a reader. The discriminator is the EVENT NAME, and it is here rather than in the job
-    # condition so the comment sits with the rule: a workflow_run redeploy legitimately skips the data steps several
-    # times a day, so a green run that published nothing is a fault only when a human or the cron asked for it.
+    # only thing that notices is a reader.
+    #
+    # THE DISCRIMINATOR IS THE EVENT NAME, and it separates a WARNING from an ERROR. A workflow_run redeploy legitimately
+    # skips the data steps several times a day, so green-and-empty there is a warning in the run summary and files no
+    # issue; the same state on a dispatch or on the cron is a fault, because a human or the schedule asked for a build
+    # and got nothing, and it files the issue.
     needs: build
-    if: ${{ always() && (needs.build.result == 'failure' || needs.build.result == 'skipped' || (needs.build.result == 'success' && needs.build.outputs.published == 'false' && github.event_name != 'workflow_run')) }}
+    if: ${{ always() && (needs.build.result == 'failure' || needs.build.result == 'skipped' || (needs.build.result == 'success' && needs.build.outputs.published == 'false')) }}
     runs-on: ubuntu-latest
+    env:
+      # gh has no git remote here: this job never checks out, so without GH_REPO every gh issue command dies with
+      # "fatal: not a git repository" and the alarm goes red instead of filing. Proven on run 49486051563, 15 Dec.
+      GH_REPO: ${{ github.repository }}
     steps:
       - name: Open or update the issue for this run
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -u
+          GREEN_EMPTY=false
+          if [ "${{ needs.build.result }}" = "success" ] && [ "${{ needs.build.outputs.published }}" = "false" ]; then GREEN_EMPTY=true; fi
+          if [ "$GREEN_EMPTY" = "true" ] && [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; then
+            echo "::warning::green build, nothing published: expected on a workflow_run redeploy, so no issue is filed (event $GITHUB_EVENT_NAME)"
+            {
+              echo "## Green build, nothing published: warning, not an issue"
+              echo
+              echo "Event: $GITHUB_EVENT_NAME. Build result: success. Published anything: false."
+              echo "A workflow_run redeploy skips the data steps on purpose, so this is the normal path and it files no issue."
+              echo "It is recorded here because the run concludes success while publishing nothing, and that state is invisible otherwise."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           STEP=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" --jq '[.jobs[] | .steps[] | select(.conclusion == "failure") | .name] | first // "unknown"' 2>/dev/null || echo unknown)
           LIVE=$(curl -s "https://egx-watch-ysawah.github.io/egx-app/" | grep -o 'app.js?v=[a-z0-9]*' | head -1 || true)
           {
             echo "Workflow: $GITHUB_WORKFLOW. Run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
             echo "Event: $GITHUB_EVENT_NAME. Head commit: $GITHUB_SHA"
             echo "Build result: ${{ needs.build.result }}. Published anything: ${{ needs.build.outputs.published }}"
-            echo "Failing step: ${STEP:-unknown}"
-            echo "The site is still serving: ${LIVE:-could not read the live page}"
-            echo
-            echo "The deploy job is skipped when the build fails, so nothing published and readers are on the previous build. This issue closes nothing and blocks nothing; it is the alarm that was missing."
+            if [ "$GREEN_EMPTY" = "true" ]; then
+              echo "Failing step: none. The build ran green and published nothing, and the event was $GITHUB_EVENT_NAME, not a workflow_run redeploy."
+              echo "The site is still serving: ${LIVE:-could not read the live page}"
+              echo
+              echo "Nothing was committed, so nothing published and readers are on the previous build. This issue closes nothing and blocks nothing; it is the alarm that was missing."
+            else
+              echo "Failing step: ${STEP:-unknown}"
+              echo "The site is still serving: ${LIVE:-could not read the live page}"
+              echo
+              echo "The deploy job is skipped when the build fails, so nothing published and readers are on the previous build. This issue closes nothing and blocks nothing; it is the alarm that was missing."
+            fi
           } > /tmp/build-failure.md
           cat /tmp/build-failure.md >> "$GITHUB_STEP_SUMMARY"
-          gh label create build-failure --color B60205 --description "A build went red and the site is on the previous one" --force >/dev/null 2>&1 || true
+          if [ "$GREEN_EMPTY" = "true" ]; then TITLE="A build published nothing: the site is on the previous build"; else TITLE="A build went red: the site is on the previous build"; fi
+          gh label create build-failure --color B60205 --description "A build went red or published nothing and the site is on the previous one" --force >/dev/null 2>&1 || true
           EXISTING=$(gh issue list --label build-failure --state open --json number --jq '.[0].number // empty')
           if [ -n "$EXISTING" ]; then
             gh issue comment "$EXISTING" --body-file /tmp/build-failure.md
           else
-            gh issue create --title "A build went red: the site is on the previous build" --label build-failure --body-file /tmp/build-failure.md
+            gh issue create --title "$TITLE" --label build-failure --body-file /tmp/build-failure.md
           fi
   deploy:
     needs: build
