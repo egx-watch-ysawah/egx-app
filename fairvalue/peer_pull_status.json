@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "contract": "Receipt of the daily post-close peer step: the TradingView scan pull and the peer reprice plan. ok=false means the multiples behind the ranges are NOT from the expected session.",
- "pulled_at": "2026-12-16T15:25:46Z",
+ "pulled_at": "2026-12-17T14:54:57Z",
  "source": "TradingView scan (post-close)",
  "ok": true,
  "peer_compare": {
@@ -10,12 +10,12 @@
   "stderr_tail": "",
   "status": null,
   "up_to_date": true,
-  "expected_session": "2026-12-16",
-  "generated_utc": "2026-12-16T15:25:46Z",
+  "expected_session": "2026-12-17",
+  "generated_utc": "2026-12-17T14:15:45Z",
   "stale_reason": null
  },
- "session": "2026-12-16",
- "build_session": "2026-12-16",
+ "session": "2026-12-17",
+ "build_session": "2026-12-17",
  "fail_reasons": [],
  "reprice": {
   "ran": true,
@@ -32,14 +32,11 @@
    "ATQA",
    "AXPH",
    "BIGP",
-   "BINV",
    "CANA",
    "CCRS",
    "CEFM",
    "CFGH",
    "CNFN",
-   "COSG",
-   "DAPH",
    "EASB",
    "EDFM",
    "EEII",
@@ -59,7 +56,6 @@
    "MMAT",
    "MOED",
    "MPCO",
-   "NHPS",
    "NINH",
    "OCDI",
    "OLFI",
@@ -78,7 +74,7 @@
    "UPMS",
    "ZMID"
   ],
-  "would_move_count": 54,
+  "would_move_count": 50,
   "skipped": [
    {
     "code": "ACAMD",
@@ -153,6 +149,10 @@
     "reason": "printed band does not reproduce from the applied peers (quartile or lowest/median/highest)"
    },
    {
+    "code": "BINV",
+    "reason": "SKIP marker would change (inside -> above) with the new band"
+   },
+   {
     "code": "BIOC",
     "reason": "withheld or not computed"
    },
@@ -197,6 +197,10 @@
     "reason": "peer multiple 1.77 in the text without its code"
    },
    {
+    "code": "COSG",
+    "reason": "peer multiple 3.19 in the text without its code"
+   },
+   {
     "code": "CPCI",
     "reason": "fewer than 2 peers can be repriced (0 of 5 have a ticker and store prices)"
    },
@@ -206,7 +210,11 @@
    },
    {
     "code": "CRST",
-    "reason": "SKIP marker would change (inside -> above) with the new band"
+    "reason": "number 1.524 equals a band value but its context is not a band context"
+   },
+   {
+    "code": "DAPH",
+    "reason": "condition threshold 19 is not a range edge"
    },
    {
     "code": "DOMT",
@@ -437,6 +445,10 @@
     "reason": "number 2.23 equals a band value but its context is not a band context"
    },
    {
+    "code": "NHPS",
+    "reason": "condition threshold 30.66 is not a range edge"
+   },
+   {
     "code": "NIPH",
     "reason": "printed band does not reproduce from the applied peers (quartile or lowest/median/highest)"
    },
@@ -486,7 +498,7 @@
    },
    {
     "code": "RKAZ",
-    "reason": "number 1.82 is both a band value and a peer multiple with different new values"
+    "reason": "number 1.82 equals a band value but its context is not a band context"
    },
    {
     "code": "RMDA",
@@ -561,7 +573,7 @@
     "reason": "printed band does not reproduce from the applied peers (quartile or lowest/median/highest)"
    }
   ],
-  "skipped_count": 120,
+  "skipped_count": 124,
   "unplanned": []
  }
 }
