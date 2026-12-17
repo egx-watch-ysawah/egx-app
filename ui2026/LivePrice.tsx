@@ -67,6 +67,9 @@ export function useClosedQ(k: string): LiveQ | null { return closedQuote(useStar
 export const storeFinalToday = (st: any): boolean => { if (!st || !st.storeFetched || !Array.isArray(st.bars) || !st.bars.length) return false; if (!(st.tvBars && st.tvBars.last_bar_from_tv === true) && !(st.storeLastSrc === 'TradingView' && st.storeTvVolFinal === true)) return false; const lb = String(st.bars[st.bars.length - 1][0]); const d = tvFinalDm(st.storeFetched); return !!d && lb.slice(8, 10) + '/' + lb.slice(5, 7) === d; };
 // Stocks outside data.json are store-loaded by the page hook, not in DATA.stocks: the page registers its store stock so closedQuote sees the same final bar.
 const STORE_PAGE: Record<string, any> = {}; export const registerStorePage = (k: string, s: any) => { if (s && s.storeFile) STORE_PAGE[k] = s; };
+// A code whose series does not reach the market's last session carries the store's own record of it (store/<CODE>.json
+// continuity, written by store_extend_session.py). The page reads that record rather than inferring a reason from a gap.
+export const contOf = (k: string): any => { const a = (DATA as any).stocks && (DATA as any).stocks[k]; return (a && a.storeContinuity) || (STORE_PAGE[k] && STORE_PAGE[k].storeContinuity) || null; };
 export function closedQuote(f: ReturnType<typeof useStarta>, file: ReturnType<typeof useLivePrices>, k: string): LiveQ | null {
   if (inSessionNow()) return null;
   { const st = storeFinalToday((DATA as any).stocks[k]) || !STORE_PAGE[k] ? (DATA as any).stocks[k] : STORE_PAGE[k]; const td = file ? cairoYMD(file.fetched_at_utc) : null; if (storeFinalToday(st) && (!td || td.d <= String(st.bars[st.bars.length - 1][0]))) return null; } // only a tick dated after the store bar may still show as a newer snapshot
@@ -90,12 +93,13 @@ export function TvSrcNote({ k }: { k: string }) { const q0 = useLiveQ(k); const 
 function OfficialBlock({ k, base, prev, bsrc }: { bsrc?: string; k: string; base: { date: string; close: number }; prev?: { date: string; close: number } | null }) {
   const tvf = useTvFile(); const d = (x: string) => x.slice(8, 10) + '/' + x.slice(5, 7); const price = base.close; if (!(price > 0)) return null;
   const ok = !!prev && prev.close > 0; const ch = ok ? 100 * (rp(price) / rp(prev!.close) - 1) : null; const ab = ok ? +(rp(price) - rp(prev!.close)).toFixed(3) : null; const up = (ch || 0) >= 0;
-  const newer = tvf && tvf.date && tvf.date > base.date ? tvf.date : null;
+  const newer = tvf && tvf.date && tvf.date > base.date ? tvf.date : null; const cont = contOf(k); const stop = !!cont && !!cont.as_of && cont.as_of === base.date;
   return <section className="lp" data-official-close="1" aria-label="آخر إقفال رسمي" style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}>
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }} dir="ltr">
       <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
-      {ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
+      {stop ? <span style={{ color: '#d5dce5', fontWeight: 600 }}>مفيش تداول</span> : ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
+    {stop ? <p data-continuity="1" style={{ margin: '6px 0 0', color: '#f0c46b', fontSize: 13, fontWeight: 600 }}>السهم مش بيتداول من {d(cont.as_of)}: المصدر مش بيرجع أي شمعة بعده، وآخر الجلسات كلها بنفس الإقفال. السعر اللي فوق آخر إقفال مسجل، مش سعر النهارده.</p> : null}
     <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>إقفال {d(base.date)} {srcAr(bsrc) ? ' · من ' + srcAr(bsrc) : ''}{ch !== null && prev ? <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{d(prev.date)}</span></> : null}. {newer ? 'مفيش إقفال ' + d(newer) + ' من TradingView للسهم ده.' : inSessionNow() ? 'مفيش سعر لحظي للسهم ده دلوقتي.' : ''}</p>
   </section>;
 }

@@ -1,0 +1,16 @@
+{
+ "date": "2026-12-16",
+ "extended_count": 1,
+ "extended": {
+  "TWSA": "TradingView chart fetch"
+ },
+ "created_count": 0,
+ "created": {},
+ "excluded_count": 0,
+ "excluded": {},
+ "backfill": true,
+ "codes": [
+  "TWSA"
+ ],
+ "note": "backfill run: named codes only, market-level adjacency guard skipped, per-code adjacency enforced"
+}
