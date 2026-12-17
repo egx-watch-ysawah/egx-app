@@ -51,6 +51,31 @@ scheduling it would have made the same light daily. If DataCedar is ever wired i
 assertions that can be false - a symbol count, and a newest bar that is not more than one session stale - and then a
 daily cron.
 
+## What a red run does to the site
+
+A red run does not take the site down and does not stop the next deploy. The site goes **stale, not dark**.
+
+daily-build is what publishes, and it fires from three places: its own crons at 13:30 and 17:45 UTC Sun-Thu, a
+dispatch, and the completion of any of fourteen workflows - gold-scenario, peer-compare, signals-gen, close-build,
+opportunities, price-sync, news-pull, prelim-bar, fundamentals, gold-macro, gold-news, gold-snapshot,
+apply-card-templates, remove-template-rows.
+
+Its job condition is `github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'`, so a
+workflow_run from a red close-build is skipped. That is the only place a colour is consulted. Every other trigger
+deploys whatever is on main at that moment:
+
+- signals-gen has no conclusion filter on its own trigger (`workflows: [prelim-bar, flow-signal, close-build]`), so it
+  runs when close-build finishes whatever its colour. On 17 December 2026 it ran on a red close-build, succeeded, and
+  its success is what deployed the session's data at 15:17 UTC.
+- A close build that fails before step 6b, the data commit, leaves the previous session live; the next deploy from any
+  other workflow, or the 17:45 UTC cron, publishes main as it stands. Nothing deploys only if every one of the fourteen
+  fails and both crons are missed.
+
+The same shape explains why a red close-build cannot go green the same evening: close_build_gate.py refuses a second
+build for a session the store already carries ("store already has <date>"). A red card-text check - steps 7 and 7a,
+which run after the data is committed - therefore stays red until the next session's build. That is not a fault. It is
+the same two-commit design that keeps a card assertion from ever holding the data back.
+
 ## Keeping this true
 
 A new workflow gets a row and a class in the same change that adds it. A workflow that cannot go red is either given an
