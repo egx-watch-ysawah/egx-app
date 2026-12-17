@@ -46,7 +46,11 @@ permissions:
 
 jobs:
   alarm:
-    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure'
+    # 'failure' AND 'timed_out'. A run that exhausts its timeout concludes 'timed_out', not 'failure', and it raised
+    # nothing here: the same fault as the ones this file exists for, a run that failed and told nobody. Three workflows
+    # carry real timeouts (close-build 40 minutes, peer-compare 25, live-prices 345), so a run that hangs is a live
+    # possibility rather than a theoretical one. 'cancelled' stays out on purpose: a cancel is usually a person.
+    if: github.event_name == 'workflow_run' && (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out')
     runs-on: ubuntu-latest
     steps:
       - name: Name the red run, its failing step, its head and the build the site is still serving
