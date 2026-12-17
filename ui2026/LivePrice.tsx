@@ -4,6 +4,7 @@ import { DATA } from '../data';
 import { useStarta, inSessionNow } from '../feed';
 import { useLivePrices, liveRow, IDXREF, HOLD_OLD_CLOSE, STALE_MIN, FILE_STALE_MIN, ageMin, isLiveCode } from '../livepx';
 import { closedSnap, cairoYMD } from '../livestore';
+import { CONT } from '../storestock';
 import { isTradingDay, CLOSE_SETTLED, predatesClose } from '../feed';
 import { tvRef, useTvFile, hasTvRow, tvFinalDm } from '../tvclose';
 import type { TvRow } from '../tvclose';
@@ -69,7 +70,7 @@ export const storeFinalToday = (st: any): boolean => { if (!st || !st.storeFetch
 const STORE_PAGE: Record<string, any> = {}; export const registerStorePage = (k: string, s: any) => { if (s && s.storeFile) STORE_PAGE[k] = s; };
 // A code whose series does not reach the market's last session carries the store's own record of it (store/<CODE>.json
 // continuity, written by store_extend_session.py). The page reads that record rather than inferring a reason from a gap.
-export const contOf = (k: string): any => { const a = (DATA as any).stocks && (DATA as any).stocks[k]; return (a && a.storeContinuity) || (STORE_PAGE[k] && STORE_PAGE[k].storeContinuity) || null; };
+export const contOf = (k: string): any => { const a = (DATA as any).stocks && (DATA as any).stocks[k]; return (a && a.storeContinuity) || (STORE_PAGE[k] && STORE_PAGE[k].storeContinuity) || CONT[String(k).toUpperCase()] || null; };
 export function closedQuote(f: ReturnType<typeof useStarta>, file: ReturnType<typeof useLivePrices>, k: string): LiveQ | null {
   if (inSessionNow()) return null;
   { const st = storeFinalToday((DATA as any).stocks[k]) || !STORE_PAGE[k] ? (DATA as any).stocks[k] : STORE_PAGE[k]; const td = file ? cairoYMD(file.fetched_at_utc) : null; if (storeFinalToday(st) && (!td || td.d <= String(st.bars[st.bars.length - 1][0]))) return null; } // only a tick dated after the store bar may still show as a newer snapshot
