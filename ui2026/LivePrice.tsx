@@ -5,6 +5,7 @@ import { useStarta, inSessionNow } from '../feed';
 import { useLivePrices, liveRow, IDXREF, HOLD_OLD_CLOSE, STALE_MIN, FILE_STALE_MIN, ageMin, isLiveCode } from '../livepx';
 import { closedSnap, cairoYMD } from '../livestore';
 import { CONT } from '../storestock';
+import { loadStoreIndex } from '../storeindex';
 import { isTradingDay, CLOSE_SETTLED, predatesClose } from '../feed';
 import { tvRef, useTvFile, hasTvRow, tvFinalDm } from '../tvclose';
 import type { TvRow } from '../tvclose';
@@ -70,6 +71,20 @@ export const storeFinalToday = (st: any): boolean => { if (!st || !st.storeFetch
 const STORE_PAGE: Record<string, any> = {}; export const registerStorePage = (k: string, s: any) => { if (s && s.storeFile) STORE_PAGE[k] = s; };
 // A code whose series does not reach the market's last session carries the store's own record of it (store/<CODE>.json
 // continuity, written by store_extend_session.py). The page reads that record rather than inferring a reason from a gap.
+// FAIL CLOSED (main, 17 December): a lookup that can miss must not mean "fine". The store index carries every code's
+// own last bar and the market's last session; a code whose bar is the market session is trading, one behind it has
+// stopped, and no row at all is UNKNOWN - which withholds the comparison rather than asserting it.
+export function useCont(k: string): { known: boolean; suspended: boolean; as_of: string; cont: any } {
+  const [si, setSi] = React.useState<any>(null);
+  React.useEffect(() => { let on = true; loadStoreIndex().then(x => { if (on) setSi(x); }); return () => { on = false; }; }, []);
+  const cont = contOf(k);
+  const row = si && si.rows && si.rows[String(k).toUpperCase()];
+  const max = si && si.as_of_max;
+  const as_of = row && row.date ? String(row.date) : (cont && cont.as_of ? String(cont.as_of) : '');
+  const known = !!(as_of && max);
+  const suspended = known ? as_of < String(max) : false;
+  return { known, suspended, as_of, cont };
+}
 export const contOf = (k: string): any => { const a = (DATA as any).stocks && (DATA as any).stocks[k]; return (a && a.storeContinuity) || (STORE_PAGE[k] && STORE_PAGE[k].storeContinuity) || CONT[String(k).toUpperCase()] || null; };
 export function closedQuote(f: ReturnType<typeof useStarta>, file: ReturnType<typeof useLivePrices>, k: string): LiveQ | null {
   if (inSessionNow()) return null;
