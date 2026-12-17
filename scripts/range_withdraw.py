@@ -46,7 +46,7 @@ REASON_AR = {
     # The rule behind BONY's decision, applied to a row by band_guard_below.py rather than by hand: the low bound is
     # three times the market price or more. No ratio is printed here because the sentence is per code, and the card's
     # own withheld_note on the row carries the number for anyone who needs it.
-    'band_far_below_price': 'الحد الأدنى للنطاق كان بعيد عن سعر السوق أكتر من 3 مرات، ومقارنة بعيدة كده مش بتوصف السهم',
+    'band_far_below_price': 'الحد الأدنى للنطاق كان بعيد عن سعر السوق بفارق كبير، ومقارنة بعيدة كده مش بتوصف السهم، والنطاق متحفظ عليه مش ناقص',
 }
 BAND_WORD = re.compile(r'نطاق')
 NOT_THE_BAND = re.compile(r'52\s*أسبوع|٥٢')
@@ -84,8 +84,11 @@ def guard_headline(row, d):
     gp = row.get('guard_price')
     if not isinstance(gp, (int, float)) or gp <= 0:
         gp = px
-    return ('النطاق المحسوب مش معروض: الحد الأدنى بتاعه كان حوالي %s مرة سعر السوق (%s جنيه مقابل %s)، '
-            'ومقارنة بعيدة كده مش بتوصف السهم.' % ('%.2f' % (low / gp), f2(low), f2(px)))
+    # Main's ruling of 17 December: print neither the multiple nor stored_range. The sentence says a range
+    # existed, that it is withheld rather than absent, and that the reason is the gap between the computed
+    # low bound and the price - in words, because the number is what made a reader take it as a valuation.
+    return ('فيه نطاق محسوب للسهم ده، بس مش بنعرضه: الحد الأدنى اللي طلع من الحساب بعيد عن سعر السوق '
+            'بفارق كبير، ومقارنة على المسافة دي مش بتوصف السهم. النطاق متحفظ عليه، مش ناقص.')
 
 
 def plan_band(row):
