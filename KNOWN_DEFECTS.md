@@ -33,3 +33,37 @@ REFUSED: the store ends at 2026-12-16 and this run appends 2026-12-18, whose pre
 session. Per-code holes exist that it cannot see (measured 17 December: CRST, TWSA, CPCI and
 CFGH each miss a session the rest of the store holds, and ADRI's 9–14 December hole is the
 documented restatement case). A per-code check is the next step, not part of this one.
+
+## A store row could stop, or skip, and look normal on the page
+
+**Seen:** 17 December 2026. The market-level guard above passes with rows behind it, because it
+reads the store's newest bar as one series. Seven codes are not in the market's shape while the
+store as a whole ends on 16 December: ELNA and MPRC both end on 10 December (four sessions
+behind), TWSA on 14 December, CPCI on 15 December, and CRST, CFGH and ADRI reach 16 December but
+each skip a session inside that span. A chart that stops on 10 December, or a candle series with
+a day missing, says nothing about why.
+
+**What existed:** `scripts/store_staleness_check.py` already named every row more than one session
+behind, with the extend run's own reason, into an issue. It ran; it did not reach a reader, and it
+never stopped an append. A detector that reports to nobody is the shape of fault this file exists
+for.
+
+**The two gaps it left:**
+
+1. `store_extend_session.py` appended any code whose last bar was older than the session being
+   added, so a code at 14 December would take 17 December and skip 15 and 16 for good.
+2. The reason a row stopped lived in `store/session_extend_report.json`, which covers one run and
+   is overwritten the next.
+
+**Now:** the continuity question is asked per code. A code whose last bar is not the session
+immediately before the one being appended is refused with
+`store ends 2026-12-14, not 2026-12-16, so appending 2026-12-17 would skip 2026-12-16`, and one
+stale code does not block the other 220. The per-code record is written into
+`store/manifest.json` under `continuity`: for every code that does not reach the session, its
+`as_of`, the `missing` sessions, a stable `kind` (`store_behind`, `no_source_row`,
+`move_not_reconciled`, `fetch_disagrees`, `invalid_bar`) and the run's own words. It sits in the
+manifest rather than as `store/continuity.json` because four scripts glob that directory as stock
+files and only two of them skip a name they do not recognise.
+
+**Still open:** the page does not yet read it. Until it does, the record is on the store and not
+in front of a reader, which is where this entry started.
