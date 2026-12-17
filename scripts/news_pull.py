@@ -373,6 +373,7 @@ def main():
         feed_newest = newest_stamp(feed)
         print('feed: %d items, %d companies, %d page files' % (len(feed), len(by_code), len(codes)))
         skipped_notes = []
+        skipped = []
         for code in codes:
             items = by_code.get(code, [])
             empty_ok = False
@@ -386,6 +387,7 @@ def main():
                     print('FAIL probe %s: %s' % (code, e), file=sys.stderr)
                     continue
                 skipped_notes.append((code, len(probe)))
+                skipped.append(('hand-written note, no box', code))
                 line = ('left as it is (hand-written note, no box): %s, %d disclosure(s) found by the '
                         'per-code probe' % (code, len(probe)))
                 print(line, file=sys.stderr)
@@ -413,10 +415,14 @@ def main():
                          'code; page left as it is (see KNOWN_DEFECTS)' % (code, len(probe)))
                     print(w, file=sys.stderr)
                     summary(w)
+                    skipped.append(('wide feed did not map its disclosures', code))
                     continue
                 empty_ok = True
             res = build(code, items, now, a.max_items, a.days, held_newest(a.root, code), empty_ok)
             if res is None:
+                reason = ('no box and nothing in the window' if not has_box(a.root, code)
+                          else 'empty window, nothing written')
+                skipped.append((reason, code))
                 continue
             built[code] = res[0]
             counts[code] = res[1]
@@ -424,6 +430,25 @@ def main():
         if skipped_notes:
             line = ('left as they are (hand-written note, no box): %d page(s): %s'
                     % (len(skipped_notes), ', '.join('%s (%d found)' % (c, n) for c, n in skipped_notes)))
+            print(line, file=sys.stderr)
+            summary(line)
+        # Every page file is either written or named with a reason. "215 of 226" on its own was the
+        # fault: a page the run declines silently reads exactly like a page with nothing to say.
+        by_reason = {}
+        for reason, code in skipped:
+            by_reason.setdefault(reason, []).append(code)
+        for reason in sorted(by_reason):
+            names = sorted(by_reason[reason])
+            line = ('not written (%s): %d page(s): %s' % (reason, len(names), ', '.join(names)))
+            print(line, file=sys.stderr)
+            summary(line)
+        line = ('accounting: %d written + %d not written = %d page files'
+                % (len(built), len(skipped), len(codes)))
+        print(line, file=sys.stderr)
+        summary(line)
+        if len(built) + len(skipped) != len(codes):
+            line = ('ACCOUNTING GAP: %d pages are neither written nor named'
+                    % (len(codes) - len(built) - len(skipped)))
             print(line, file=sys.stderr)
             summary(line)
     for code in [c.strip().upper() for c in a.codes.split(',') if c.strip()]:
