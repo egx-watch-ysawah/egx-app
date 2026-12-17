@@ -41,6 +41,14 @@ RE_PASSTHROUGH = re.compile(
     r"""(?:export\s+)?(?:const|let|var)\s+(\w+)\s*=\s*\(\s*(\w+)\s*(?::\s*[^)]*)?\)\s*(?::\s*[^=]+)?=>\s*fetch\(\s*\2\s*[,)]""")
 RE_WRAPPER = re.compile(
     r"""(?:export\s+)?(?:const|let|var)\s+(\w+)\s*=\s*\(\s*(\w+)\s*(?::\s*[^)]*)?\)\s*(?::\s*[^=]+)?=>\s*\{[^}]*?fetch\(\s*\2\b""", re.S)
+# A wrapper written as a function declaration rather than an arrow: `async function fetchOnce(url: string, ms: number) {
+# ... fetch(url, {...}) ... }`. The arrow forms below already resolve; this is the same binding shape written the other
+# way, and feed.ts used it on 17 December 2026, so the check went red on its own extractor while every path it serves
+# was present. One shape per regex, both feeding the same `helpers` map, so a call site carries the path either way.
+RE_FN_PASSTHROUGH = re.compile(
+    r"""(?:export\s+)?(?:async\s+)?function\s+(\w+)\s*\(\s*(\w+)\s*(?::\s*[^)]*)?\)[^{]*\{[^}]*?fetch\(\s*\2\s*[,)]""", re.S)
+RE_FN_HELPER = re.compile(
+    r"""(?:export\s+)?(?:async\s+)?function\s+(\w+)\s*\(\s*(\w+)\s*(?::\s*[^)]*)?\)[^{]*\{[^}]*?fetch\(\s*(['"])([^'"\n]*)\3""", re.S)
 RE_CALL = re.compile(r"""\b(\w+)\(\s*'([^'\n]+)'""")
 RE_ARRAY = re.compile(r"""(?:export\s+)?(?:const|let|var)\s+(\w+)\s*(?::[^=]+)?=\s*\[([^\]]*)\]""")
 RE_STR = re.compile(r"""'([^'\n]+)'""")
@@ -107,6 +115,10 @@ def collect():
             helpers.setdefault(m.group(1), '')
         for m in RE_PASSTHROUGH.finditer(text):
             helpers.setdefault(m.group(1), '')
+        for m in RE_FN_PASSTHROUGH.finditer(text):
+            helpers.setdefault(m.group(1), '')
+        for m in RE_FN_HELPER.finditer(text):
+            helpers.setdefault(m.group(1), norm(m.group(4)))
 
         for m in RE_FETCH.finditer(text):
             lit = m.group(2)
