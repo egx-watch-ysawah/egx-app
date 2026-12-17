@@ -16,6 +16,15 @@ on:
   push:
     branches: [main]
     paths: [scripts/price_sync.py, scripts/pages_price_sync.py]
+  # A HEARTBEAT, added 17 December 2026. Until now this workflow ran only when one of its own two files changed, which
+  # made it an action rather than a check: between changes it never ran, so a card that drifted on a night the close
+  # build did not touch it was never looked at, and its open red-run issue could never close on its own (issue #74 sat
+  # open from 15 December with its state unknown, because nothing re-ran it). A daily run after the evening chain is
+  # cheap and it turns the same gate into one that answers the question every day: does every card still agree with its
+  # own price. 19:00 UTC is 21:00 Cairo in winter, after close-build's 18:00 retry, news-pull's 18:30 and signals-gen's
+  # 18:00, so it reads the day's final state; Sunday to Thursday is the exchange's week, the same as the other data jobs.
+  schedule:
+    - cron: "0 19 * * 0-4"
 
 permissions:
   contents: write
