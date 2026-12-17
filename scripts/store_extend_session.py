@@ -98,6 +98,29 @@ def build_continuity(root, date, excl, man):
     # carried inside manifest.json rather than as a store/*.json file: four scripts glob that directory as stock
     # files and only two of them skip a name they do not recognise, so a new file there is a build risk with no
     # upside. The manifest is skipped by every one of those globs and is committed by the same `git add store`.
+    # and into the code's own store file, because the page loads that file and not the manifest: a record the reader
+    # cannot reach is the fault this entry is about. The field is removed the moment the code is contiguous again.
+    for c, rec in codes.items():
+        fp = os.path.join(root, 'store/%s.json' % c)
+        try:
+            f = json.load(open(fp, encoding='utf8'))
+        except Exception:
+            continue
+        if f.get('continuity') != rec:
+            f['continuity'] = rec
+            open(fp, 'w', encoding='utf8').write(dump(f))
+    for r in man['rows']:
+        c = r['code']
+        if c in codes:
+            continue
+        fp = os.path.join(root, 'store/%s.json' % c)
+        try:
+            f = json.load(open(fp, encoding='utf8'))
+        except Exception:
+            continue
+        if 'continuity' in f:
+            f.pop('continuity')
+            open(fp, 'w', encoding='utf8').write(dump(f))
     return {'market_session': date, 'written_by': 'store_extend_session.py', 'gap_count': len(codes),
             'codes': dict(sorted(codes.items()))}
 
@@ -216,8 +239,18 @@ def main(root, date, fetch, backfill=False, codes=None):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('date'); ap.add_argument('--root', default='.'); ap.add_argument('--fetch')
     ap.add_argument('--backfill', action='store_true', help='repair named codes that fell behind (needs --codes)')
+    ap.add_argument('--continuity-only', action='store_true', help='recompute the per-code continuity record, append nothing')
     ap.add_argument('--codes', default='', help='comma-separated codes for --backfill')
     a = ap.parse_args()
     if a.backfill and not a.codes.strip():
         ap.error('--backfill needs --codes')
+    if a.continuity_only:
+        root = os.path.abspath(a.root)
+        man = json.load(open(os.path.join(root, 'store/manifest.json'), encoding='utf8'))
+        rep = json.load(open(os.path.join(root, 'store/session_extend_report.json'), encoding='utf8')) if os.path.exists(os.path.join(root, 'store/session_extend_report.json')) else {}
+        cont = build_continuity(root, a.date, rep.get('excluded') or {}, man)
+        man['continuity'] = cont
+        open(os.path.join(root, 'store/manifest.json'), 'w', encoding='utf8').write(dump(man))
+        print('continuity recomputed: %d code(s) do not reach %s' % (cont['gap_count'], a.date))
+        sys.exit(0)
     main(os.path.abspath(a.root), a.date, a.fetch, a.backfill, a.codes.split(','))
