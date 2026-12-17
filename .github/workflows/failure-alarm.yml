@@ -71,7 +71,9 @@ jobs:
           # recovered from the record and every reader had to open the log and re-run it. A pointer can go false while
           # the issue around it stays settled; the output is the evidence. Best effort: a token that cannot read the
           # log says so in the body rather than leaving a reader to guess whether the step was silent.
-          LOGTAIL=$(gh run view "$RID" --log-failed 2>/dev/null | tail -40 || true)
+          # The log arrives with ANSI colour codes from the runner; stripped here because the issue is read, not
+          # played back, and the escapes turned the first live block into noise (17 December 2026).
+          LOGTAIL=$(gh run view "$RID" --log-failed 2>/dev/null | sed -e 's/\x1b\[[0-9;]*m//g' | tail -40 || true)
           {
             echo "Workflow: $WF"
             echo "Run: $RUN"
