@@ -80,13 +80,37 @@ def fetch_feed(date_from, date_to):
     return out
 
 
-def reuters_code(it):
+def reuters_codes(it):
+    """Every Reuters code the item prints, with the old first match kept first.
+
+    A heading can carry two codes for the same company, the FAITA/FAIT form, and the single-match
+    read returned neither, so the item was filed under no page at all and the page it belongs to was
+    told its window was empty. The first code is read exactly as before, so no item changes the page
+    it was already on; a parenthesised group that names more than one code adds the codes the old
+    read lost. A group holding a single code adds nothing, because the old read already had it.
+    """
     blob = '%s %s' % (it.get('headingArabic') or '', it.get('content') or '')
+    out = []
     m = re.search(r'Reuters[^A-Z]{0,12}([A-Z0-9]{3,8})\.CA', blob)
     if m:
-        return m.group(1)
-    m = re.search(r'\(([A-Z0-9]{3,8})\.CA\)', blob)
-    return m.group(1) if m else None
+        out.append(m.group(1))
+    else:
+        m = re.search(r'\(([A-Z0-9]{3,8})\.CA\)', blob)
+        if m:
+            out.append(m.group(1))
+    for grp in re.findall(r'\(([^()]*)\)', blob):
+        toks = re.findall(r'(?<![A-Z0-9])([A-Z0-9]{3,8})\.CA(?![A-Z])', grp)
+        if len(toks) < 2:
+            continue
+        for c in toks:
+            if c not in out:
+                out.append(c)
+    return out
+
+
+def reuters_code(it):
+    codes = reuters_codes(it)
+    return codes[0] if codes else None
 
 
 def fetch_items(code, date_from, date_to):
@@ -343,8 +367,7 @@ def main():
             return 2
         by_code = {}
         for it in feed:
-            c = reuters_code(it)
-            if c:
+            for c in reuters_codes(it):
                 by_code.setdefault(c, []).append(it)
         feed_items, feed_codes = len(feed), len(by_code)
         feed_newest = newest_stamp(feed)
