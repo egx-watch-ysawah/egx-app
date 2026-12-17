@@ -8,13 +8,35 @@ close has been read from an outside source (stockanalysis.com, named per row); i
 over those five sessions is positive AND greater than the EGX30's return over the same five sessions. It is not a
 "moved five percent either way" measure.
 
+The session the card names is read from flow_signal.json, never typed in here. A card that names a session no published
+file supports is a card a reader cannot check, and this one did that for a week: it said 10 December while the only flow
+file on the site was for 16 December. The flow file and records.csv are written by the same close build, so the two are
+read together, and a disagreement stops the card instead of shipping it.
+
 Usage: python3 score.py [dir]   (default: this file's directory)
 Writes result_card.json beside records.csv and fails loudly if the numbers move off the ones last reported.
 """
-import csv, json, os, statistics, sys
+import csv, datetime as dt, json, os, re, statistics, sys
 
 root = os.path.dirname(os.path.abspath(__file__)) if len(sys.argv) < 2 else os.path.abspath(sys.argv[1])
 rows = list(csv.DictReader(open(os.path.join(root, 'records.csv'), encoding='utf-8')))
+
+# The session, the stock count and the fire count on the card all come from the published flow file. Missing or shapeless,
+# the card stops: the one thing it may not do is name a session nobody can look up.
+flow_path = os.path.join(root, 'flow_signal.json')
+if not os.path.exists(flow_path):
+    print('STOP: flow_signal.json is missing, so the card has no session to name')
+    sys.exit(1)
+flow = json.load(open(flow_path, encoding='utf-8'))
+session_date = str(flow.get('session') or '').strip()
+if not re.match(r'^\d{4}-\d{2}-\d{2}$', session_date):
+    print('STOP: flow_signal.json carries no session date (session=%r)' % (flow.get('session'),))
+    sys.exit(1)
+flow_stocks = flow.get('stocks') if isinstance(flow.get('stocks'), dict) else {}
+if not flow_stocks:
+    print('STOP: flow_signal.json carries no stocks, so the card cannot say how many the session covered')
+    sys.exit(1)
+events_today = sum(1 for s in flow_stocks.values() if isinstance(s, dict) and s.get('fired'))
 
 scored = [r for r in rows if r['status'] == 'scored']
 pending = [r for r in rows if r['status'] == 'pending']
@@ -36,17 +58,45 @@ if got != EXPECTED:
     print('  a new matured batch is a real change: update EXPECTED in this file with the new numbers and say so in the report')
     sys.exit(1)
 
+MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+day_ar = lambda d: '%d %s' % (int(d[8:10]), MON[int(d[5:7]) - 1])
+
+# A batch that matures at the session the flow file already covers means records.csv has not been rebuilt for it yet.
+# The card may not say no batch matured at that session while one is sitting there unread.
+late = [r for r in pending if re.search(r'matures ' + session_date + r'(\s|$)', r.get('source_h5') or '')]
+if late:
+    print('STOP: %d pending row(s) mature at the %s close the flow file already covers, so records.csv is behind it'
+          % (len(late), session_date))
+    print('  run build_records.py first: the card may not say no batch matured at that session while one is waiting')
+    sys.exit(1)
+
 next_dates = sorted({r['source_h5'].split('matures ')[-1].split(' close')[0] for r in pending if 'matures' in r['source_h5']})
-next_ar = ' و'.join('%d %s' % (int(d.split('-')[2]), {1: 'يناير', 2: 'فبراير', 3: 'مارس', 4: 'أبريل', 5: 'مايو', 6: 'يونيو', 7: 'يوليو', 8: 'أغسطس', 9: 'سبتمبر', 10: 'أكتوبر', 11: 'نوفمبر', 12: 'ديسمبر'}[int(d.split('-')[1])]) for d in next_dates)
+next_ar = ' و'.join(day_ar(d) for d in next_dates)
+
+# as_of is when this card was written, so it is this run's clock, stamped on the offset the flow file was written on.
+try:
+    off = dt.datetime.fromisoformat(str(flow.get('generated_at') or '')).utcoffset()
+except ValueError:
+    off = None
+as_of = dt.datetime.now(dt.timezone(off or dt.timedelta(hours=2))).replace(microsecond=0).isoformat()
+
+# Both claims below are read off the flow file and records.csv, not typed: the session it covers, how many stocks it
+# carried, how many fires it produced, and that nothing matured at that session (guarded above, so it is true here).
+if events_today:
+    events_note_ar = ('ملف الـFlow بتاع جلسة %s منشور وفيه %d سهم و%d إشارة. ومفيش دفعة خلص وقتها في الجلسة دي، '
+                      'فالعد زي ما هو.' % (day_ar(session_date), len(flow_stocks), events_today))
+else:
+    events_note_ar = ('ملف الـFlow بتاع جلسة %s منشور وفيه %d سهم وصفر إشارة، يعني صفر حقيقي مش يوم مجهول. ومفيش '
+                      'دفعة خلص وقتها في الجلسة دي، فالعد زي ما هو.' % (day_ar(session_date), len(flow_stocks)))
 
 MIN = 30
 card = {
     # as_of is when this card was written; session_date is the last trading session whose flow file was read.
-    'as_of': '2026-12-12T10:10:00+02:00',
-    'session_date': '2026-12-10',
-    'events_today': 0,
+    'as_of': as_of,
+    'session_date': session_date,
+    'events_today': events_today,
     'hits_today': 0,
-    'events_today_note_ar': 'ملف الـFlow بتاع جلسة 10 ديسمبر منشور وفيه 95 سهم وصفر إشارة، يعني صفر حقيقي مش يوم مجهول. ومفيش دفعة خلص وقتها في الجلسة دي، فالعد زي ما هو.',
+    'events_today_note_ar': events_note_ar,
     'total_matured': len(scored),
     'total_hits': hits,
     'hit_rate_total': None,
