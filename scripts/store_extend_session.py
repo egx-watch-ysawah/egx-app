@@ -44,6 +44,64 @@ def store_as_of_max(root):
     return max(ds) if ds else None
 
 
+def sessions_between(root, after, upto):
+    """Every session after `after` up to and including `upto`, from the same calendar prev_session uses."""
+    from datetime import date as _d, timedelta as _td
+    try:
+        hol = set(json.load(open(os.path.join(root, 'egx_holidays.json'), encoding='utf8'))['dates'])
+    except Exception:
+        hol = set()
+    y, m, dd = (int(x) for x in str(after).split('-'))
+    cur = _d(y, m, dd) + _td(days=1)
+    y2, m2, d2 = (int(x) for x in str(upto).split('-'))
+    end = _d(y2, m2, d2)
+    out = []
+    while cur <= end and len(out) < 60:
+        if cur.weekday() not in (4, 5) and cur.isoformat() not in hol:
+            out.append(cur.isoformat())
+        cur += _td(days=1)
+    return out
+
+
+def build_continuity(root, date, excl, man):
+    """A per-code record of every series that does not reach this session, and why.
+
+    The market-level guard can pass with a dozen codes behind it, so the store carries the per-code answer here
+    rather than leaving a reader to infer it from a chart that stops. A code that is contiguous has no entry.
+    """
+    codes = {}
+    for r in man['rows']:
+        c = r['code']
+        as_of = r.get('as_of')
+        if not as_of or r.get('status') == 'none':
+            continue
+        if as_of >= date:
+            continue
+        missing = sessions_between(root, as_of, date)
+        if not missing:
+            continue
+        reason = excl.get(c) or 'no bar for %s reached the store' % date
+        # kind is the stable key a page translates; reason is the run's own words for a person reading the file
+        if reason.startswith('store ends'):
+            kind = 'store_behind'
+        elif 'no row' in reason or 'no series' in reason or 'no TradingView' in reason:
+            kind = 'no_source_row'
+        elif reason.startswith('move'):
+            kind = 'move_not_reconciled'
+        elif 'disagrees' in reason:
+            kind = 'fetch_disagrees'
+        elif 'invalid bar' in reason:
+            kind = 'invalid_bar'
+        else:
+            kind = 'other'
+        codes[c] = {'as_of': as_of, 'missing': missing, 'kind': kind, 'reason': reason}
+    # carried inside manifest.json rather than as a store/*.json file: four scripts glob that directory as stock
+    # files and only two of them skip a name they do not recognise, so a new file there is a build risk with no
+    # upside. The manifest is skipped by every one of those globs and is committed by the same `git add store`.
+    return {'market_session': date, 'written_by': 'store_extend_session.py', 'gap_count': len(codes),
+            'codes': dict(sorted(codes.items()))}
+
+
 def main(root, date, fetch):
     J = lambda p: json.load(open(os.path.join(root, p), encoding='utf8'))
     hist = J('tv_close_hist.json')['days'].get(date, {}).get('rows', {}); man = J('store/manifest.json')
@@ -100,6 +158,12 @@ def main(root, date, fetch):
         f = J('store/%s.json' % c); last = f['bars'][-1]
         if c in HELD: excl[c] = HELD[c]; continue
         if last[0] >= date: excl[c] = 'already has %s' % date; continue
+        # PER CODE, not only for the market: a code whose last bar is not the session before this one is a refusal
+        # for that code. Appending over the hole is how a series loses a session it can never get back, and the
+        # reader sees a chart that skips without saying why. One stale code does not block the other 220.
+        if want_prev and last[0] != want_prev:
+            excl[c] = 'store ends %s, not %s, so appending %s would skip %s' % (last[0], want_prev, date, want_prev)
+            continue
         b = None
         if c in hist and c not in extra: b = [date] + list(hist[c][:5]); src[c] = 'tv_close_hist.json'; built = J('tv_close_hist.json')['days'][date]['built']
         elif c in extra:
@@ -121,6 +185,8 @@ def main(root, date, fetch):
         open(os.path.join(root, 'store/%s.json' % c), 'w', encoding='utf8').write(dump(f))
         ext[c] = src[c]
         r.update(as_of=date, bars=len(bars), segments=[{k: v for k, v in s.items() if k in ('source', 'from', 'to', 'bars', 'as_of')} for s in f['segments']])
+    cont = build_continuity(root, date, excl, man)
+    man['continuity'] = cont
     open(os.path.join(root, 'store/manifest.json'), 'w', encoding='utf8').write(dump(man))
     rep = {'date': date, 'extended_count': len(ext), 'extended': ext, 'created_count': len(created), 'created': dict(sorted(created.items())), 'excluded_count': len(excl), 'excluded': dict(sorted(excl.items()))}
     open(os.path.join(root, 'store/session_extend_report.json'), 'w', encoding='utf8').write(json.dumps(rep, ensure_ascii=False, indent=1))
@@ -134,5 +200,6 @@ def main(root, date, fetch):
         except Exception as e:
             print('warning: store/index.json NOT rebuilt (%s); close-build step 2 rebuilds it, a manual run must rerun node scripts/store_index.mjs' % e)
     print(json.dumps({k: rep[k] for k in ('extended_count', 'excluded_count')}), json.dumps(rep['excluded'], ensure_ascii=False))
+    print('store/manifest.json continuity: %d code(s) do not reach %s' % (cont['gap_count'], date))
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('date'); ap.add_argument('--root', default='.'); ap.add_argument('--fetch'); a = ap.parse_args(); main(os.path.abspath(a.root), a.date, a.fetch)
