@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T11:54:14+02:00",
+ "generated_at": "2026-12-17T12:04:24+02:00",
  "session_date": "2026-12-17",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,8 +12,21 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 217,
+ "checked": 218,
  "entries": [
+  {
+   "code": "ACTF",
+   "name_ar": "أكت فاينانشال للاستشارات",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 1.94,
+   "live_price": 1.89,
+   "print_time": "2026-12-17T11:53:21+02:00",
+   "seen_at": "2026-12-17T12:04:06+02:00",
+   "state": "مبدئية",
+   "rsi": 28.8
+  },
   {
    "code": "ADCI",
    "name_ar": "ADCI",
@@ -23,7 +36,7 @@
    "prev_close": 221.5,
    "live_price": 212.0,
    "print_time": "2026-12-17T10:59:12+02:00",
-   "seen_at": "2026-12-17T11:50:39+02:00",
+   "seen_at": "2026-12-17T12:02:26+02:00",
    "state": "مبدئية",
    "rsi": 28.3
   },
@@ -34,11 +47,24 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 14.66,
-   "live_price": 14.25,
+   "live_price": 14.26,
    "print_time": "2026-12-17T11:41:55+02:00",
-   "seen_at": "2026-12-17T11:47:55+02:00",
+   "seen_at": "2026-12-17T11:57:29+02:00",
    "state": "مبدئية",
    "rsi": 28.7
+  },
+  {
+   "code": "BTFH",
+   "name_ar": "بلتون القابضة",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 2.05,
+   "live_price": 2.02,
+   "print_time": "2026-12-17T11:52:42+02:00",
+   "seen_at": "2026-12-17T12:04:07+02:00",
+   "state": "مبدئية",
+   "rsi": 29.2
   },
   {
    "code": "KZPC",
@@ -47,11 +73,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 9.09,
-   "live_price": 8.87,
+   "live_price": 8.9,
    "print_time": "2026-12-17T11:33:33+02:00",
-   "seen_at": "2026-12-17T11:51:53+02:00",
+   "seen_at": "2026-12-17T12:02:29+02:00",
    "state": "مبدئية",
-   "rsi": 29.1
+   "rsi": 29.3
   },
   {
    "code": "MOIN",
@@ -62,7 +88,7 @@
    "prev_close": 26.03,
    "live_price": 25.0,
    "print_time": "2026-12-17T11:41:43+02:00",
-   "seen_at": "2026-12-17T11:53:50+02:00",
+   "seen_at": "2026-12-17T12:00:39+02:00",
    "state": "مبدئية",
    "rsi": 28.8
   },
@@ -73,24 +99,20 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 219.99,
-   "live_price": 211.27,
+   "live_price": 212.0,
    "print_time": "2026-12-17T11:33:28+02:00",
-   "seen_at": "2026-12-17T11:54:05+02:00",
+   "seen_at": "2026-12-17T12:04:04+02:00",
    "state": "مبدئية",
-   "rsi": 28.9
+   "rsi": 29.0
   }
  ],
  "pending": {
-  "ACTF|rsi30": {
-   "ut": 1797501201,
+  "NINH|rsi30": {
+   "ut": 1797501853,
    "n": 1
   },
-  "BTFH|rsi30": {
-   "ut": 1797501162,
-   "n": 1
-  },
-  "LUTS|rsi30": {
-   "ut": 1797501235,
+  "RKAZ|rsi30": {
+   "ut": 1797501755,
    "n": 1
   }
  }
