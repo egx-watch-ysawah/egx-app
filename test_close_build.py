@@ -442,4 +442,42 @@ _r, _d, _s = csag_run(56.0); t('Z3b CSAG above base within NEAR of it: only "ق�
 _r, _d, _s = csag_run(82.0); t('Z4 CSAG above the high: "فوق ... بحوالي 4.9%", flag true', 'فوق النطاق التقريبي (34.8 إلى 78.19) بحوالي 4.9%' in _d['headline_ar'] and _s['above_range_flag'] is True and _s['above_range_pct'] == 4.9, _d['headline_ar'])
 _r, _d, _s = csag_run(None); t('Z5 CSAG no bar for the session: warns, writes nothing, card and slim row stay as they were', '::warning::' in _r.stdout and _d == json.load(open('studies_rest/studies_rest/pb/CSAG.json')) and _s == json.load(open('fairvalue/ranges_slim.json'))['rows']['CSAG'], _r.stdout)   # nothing written: the card and the slim row stay exactly as they were (the committed card may already carry the session date after the build)
 
+
+# The reconcile guard (17 Dec 2026): a stored scan date may only be reconciled when the record would be true. On 16 December
+# the writer compared the 15:26:55 scan with the bar it had itself just written from the same TradingView feed, called it
+# starta_close, recorded 51 differences of 221 and deleted the scan they were measured against, on a session with no chain.
+import tv_reconcile_guard as RG
+t('RG1 16 December 2026 as it happened: no Starta bar since 26 November, so the date is refused and the reason names the last Starta bar',
+  RG.decide('2026-12-16', '2026-11-26', False, True) == (False, "no Starta bar for the session (Starta's last official bar is 2026-11-26)"), RG.decide('2026-12-16', '2026-11-26', False, True))
+t('RG2 a date at or before Starta\'s last official bar is compared', RG.decide('2026-11-26', '2026-11-26', False, True)[0] and RG.decide('2026-11-20', '2026-11-26', False, True)[0], RG.decide('2026-11-26', '2026-11-26', False, True))
+t('RG3 a store segment that says Starta supplied the date is enough without the last-bar test', RG.decide('2026-12-16', '2026-11-26', True, True)[0])
+t('RG4 a date the chain never covered is refused even when Starta has the bar', RG.decide('2026-12-16', '2026-12-16', False, False) == (False, 'no chained row for the session'), RG.decide('2026-12-16', '2026-12-16', False, False))
+def _rg_tree(starta_to, prev_chain):
+    d = tempfile.mkdtemp(); os.makedirs(d + '/store'); os.makedirs(d + '/out')
+    days = []; x = datetime.date(2026, 8, 3)
+    while len(days) < 80:
+        if x.weekday() not in (4, 5): days.append(x.isoformat())
+        x += datetime.timedelta(days=1)
+    codes = ['C%02d' % i for i in range(25)]
+    for i, c in enumerate(codes):
+        bars = [[y, 10 + i, 11 + i, 9 + i, 10.5 + i, 1000 + i] for y in days]
+        json.dump({'code': c, 'source': 'TradingView', 'as_of': '2026-12-16',
+                   'segments': [{'source': 'Starta Markets', 'from': days[0], 'to': starta_to},
+                                {'source': 'TradingView', 'from': '2026-11-29', 'to': '2026-12-16', 'volume_final': True}],
+                   'bars': bars + [['2026-12-16', 10 + i, 11 + i, 9 + i, 10.4 + i, 1200 + i]]}, open(d + '/store/%s.json' % c, 'w'))
+    json.dump({'dates': []}, open(d + '/egx_holidays.json', 'w'))
+    json.dump({'days': {'2026-12-16': {'built': '2026-12-16T15:26:55+02:00', 'rows': {c: [10 + i, 11 + i, 9 + i, 10.5 + i, 1000 + i, 1797427473] for i, c in enumerate(codes)}}}}, open(d + '/tv_close_hist.json', 'w'))
+    json.dump({'built_at_cairo': '2026-12-16T17:10:35+02:00', 'date': '2026-12-16', 'preliminary': True, 'bars': {c: [['2026-12-16', 10 + i, 11 + i, 9 + i, 10.4 + i, 1200 + i, 1797427473]] for i, c in enumerate(codes)}}, open(d + '/prelim_bars.json', 'w'))
+    json.dump({}, open(d + '/signals_live_ledger.json', 'w')); json.dump({}, open(d + '/signals_tab.json', 'w')); json.dump({'rows': {}}, open(d + '/r.json', 'w'))
+    if prev_chain: json.dump({'chain': prev_chain, 'series': {}}, open(d + '/tv_close_rows.json', 'w'))
+    env = dict(os.environ, FAKE_NOW='2026-12-16T19:40:00+02:00', SIG_OUT_DIR=d + '/out', SIG_RANGES=d + '/r.json')
+    r = subprocess.run([sys.executable, cwd0 + '/scripts/signals_gen.py'], capture_output=True, text=True, env=env, cwd=d)
+    return r, json.load(open(d + '/out/tv_close_rows.json')), json.load(open(d + '/out/tv_close_hist.json'))
+_r5, _tv5, _h5 = _rg_tree('2026-11-22', ['2026-12-16'])
+t('RG5 16 December as it happened: the writer refuses it, prints the reason, writes no reconcile entry and keeps the 25 scan rows',
+  "reconcile refused 2026-12-16: no Starta bar for the session (Starta's last official bar is 2026-11-22); the 25 stored scan row(s) are kept" in _r5.stdout
+  and not (_tv5.get('reconcile') or {}).get('date') and list(_h5['days'].keys()) == ['2026-12-16'] and len(_h5['days']['2026-12-16']['rows']) == 25, (_r5.stdout[-300:], _tv5.get('reconcile'), list(_h5['days'].keys())))
+_r6, _tv6, _h6 = _rg_tree('2026-12-16', ['2026-12-16'])
+t('RG6 Starta really supplies the bar: the guard lets the reconcile through, compares against Starta and drops the day',
+  (_tv6.get('reconcile') or {}).get('date') == '2026-12-16' and (_tv6.get('reconcile') or {}).get('compared') == 25 and (_tv6.get('reconcile') or {}).get('compared_sources') == 'TradingView vs Starta Markets' and _h6['days'] == {}, (_tv6.get('reconcile'), list(_h6['days'].keys())))
 print('FAILED %d' % bad if bad else 'ALL PASS'); sys.exit(1 if bad else 0)
