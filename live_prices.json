@@ -1,15 +1,15 @@
 {
  "source": "https://scanner.tradingview.com/global/scan",
  "note": "delayed 15 minutes, single source, not real-time. has_ref false = no official close in the repo: price only, no day change.",
- "fetched_at_utc": "2026-12-17T08:03:19Z",
+ "fetched_at_utc": "2026-12-17T08:13:22Z",
  "session_date": "2026-12-17",
- "count": 35,
- "may_be_prev_session": 34,
- "with_change": 35,
+ "count": 42,
+ "may_be_prev_session": 41,
+ "with_change": 42,
  "last_trade": 0,
  "price_only": 0,
  "held_by_reason": {
-  "stale_feed": 188,
+  "stale_feed": 181,
   "study_close_too_old": 3,
   "no_volume_today": 1
  },
@@ -87,7 +87,6 @@
   "EFIH": "stale_feed",
   "EGAL": "stale_feed",
   "EGAS": "stale_feed",
-  "EGBE": "stale_feed",
   "EGCH": "stale_feed",
   "EGREF": "stale_feed",
   "EGSA": "stale_feed",
@@ -110,7 +109,6 @@
   "GGCC": "stale_feed",
   "GGRN": "stale_feed",
   "GIHD": "stale_feed",
-  "GMCI": "stale_feed",
   "GOUR": "stale_feed",
   "GPIM": "stale_feed",
   "GRCA": "stale_feed",
@@ -133,7 +131,6 @@
   "ISPH": "stale_feed",
   "KORA": "stale_feed",
   "KRDI": "stale_feed",
-  "KWIN": "stale_feed",
   "KZPC": "stale_feed",
   "LCSW": "stale_feed",
   "LUTS": "stale_feed",
@@ -154,7 +151,6 @@
   "MOED": "stale_feed",
   "MOIL": "stale_feed",
   "MOIN": "stale_feed",
-  "MOSC": "stale_feed",
   "MTIE": "stale_feed",
   "NARE": "stale_feed",
   "NCCW": "stale_feed",
@@ -175,7 +171,6 @@
   "PHTV": "stale_feed",
   "POUL": "stale_feed",
   "PRCL": "stale_feed",
-  "PRDC": "stale_feed",
   "PRMH": "stale_feed",
   "QNBE": "stale_feed",
   "RACC": "stale_feed",
@@ -188,8 +183,6 @@
   "RUBX": "stale_feed",
   "SAUD": "stale_feed",
   "SCFM": "stale_feed",
-  "SCTS": "stale_feed",
-  "SDTI": "stale_feed",
   "SEIG": "stale_feed",
   "SIPC": "stale_feed",
   "SKPC": "stale_feed",
@@ -225,7 +218,7 @@
    "volume": 339380,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494403,
+   "ut": 1797495165,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -235,7 +228,7 @@
    "volume": 630226,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494508,
+   "ut": 1797495177,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -265,7 +258,7 @@
    "volume": 574904,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494590,
+   "ut": 1797495193,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -275,7 +268,7 @@
    "volume": 410930,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494586,
+   "ut": 1797495074,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -285,7 +278,7 @@
    "volume": 41274,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494583,
+   "ut": 1797495190,
    "date": "2026-12-17",
    "chg": 12.16,
    "chg_abs": 52.79
@@ -296,7 +289,7 @@
    "volume": 319740120,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494592,
+   "ut": 1797495195,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -306,7 +299,7 @@
    "volume": 41656,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494505,
+   "ut": 1797494806,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -316,7 +309,17 @@
    "volume": 1693301,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494427,
+   "ut": 1797494895,
+   "date": "2026-12-17",
+   "may_be_prev_session": true
+  },
+  "EGBE": {
+   "price": 0.49,
+   "prev": 0.489,
+   "volume": 36917,
+   "has_ref": true,
+   "src": "tv",
+   "ut": 1797495033,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -326,7 +329,7 @@
    "volume": 6128763,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494594,
+   "ut": 1797495185,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -336,7 +339,7 @@
    "volume": 1735851,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494466,
+   "ut": 1797494884,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -346,7 +349,7 @@
    "volume": 246683,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494552,
+   "ut": 1797495102,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -356,7 +359,7 @@
    "volume": 2293338,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494588,
+   "ut": 1797495178,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -366,7 +369,7 @@
    "volume": 400031,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494537,
+   "ut": 1797495117,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -380,13 +383,23 @@
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
+  "GMCI": {
+   "price": 1.46,
+   "prev": 1.46,
+   "volume": 27037,
+   "has_ref": true,
+   "src": "tv",
+   "ut": 1797494967,
+   "date": "2026-12-17",
+   "may_be_prev_session": true
+  },
   "IDRE": {
    "price": 38.32,
    "prev": 38.17,
    "volume": 58111,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494499,
+   "ut": 1797494806,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -396,7 +409,7 @@
    "volume": 82433,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494584,
+   "ut": 1797495185,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -406,7 +419,7 @@
    "volume": 676865,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494577,
+   "ut": 1797495186,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -416,7 +429,17 @@
    "volume": 3377567,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494578,
+   "ut": 1797495150,
+   "date": "2026-12-17",
+   "may_be_prev_session": true
+  },
+  "KWIN": {
+   "price": 62.93,
+   "prev": 63.21,
+   "volume": 11344,
+   "has_ref": true,
+   "src": "tv",
+   "ut": 1797494822,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -426,7 +449,7 @@
    "volume": 106434,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494579,
+   "ut": 1797494633,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -436,7 +459,17 @@
    "volume": 18004,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494402,
+   "ut": 1797495018,
+   "date": "2026-12-17",
+   "may_be_prev_session": true
+  },
+  "MOSC": {
+   "price": 275.0,
+   "prev": 276.36,
+   "volume": 21354,
+   "has_ref": true,
+   "src": "tv",
+   "ut": 1797495017,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -446,7 +479,7 @@
    "volume": 221088,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494560,
+   "ut": 1797495163,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -456,7 +489,7 @@
    "volume": 31050780,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494579,
+   "ut": 1797495187,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -466,7 +499,7 @@
    "volume": 10015,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494403,
+   "ut": 1797495014,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -486,7 +519,7 @@
    "volume": 115555,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494403,
+   "ut": 1797494928,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -496,7 +529,17 @@
    "volume": 315696,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494543,
+   "ut": 1797495146,
+   "date": "2026-12-17",
+   "may_be_prev_session": true
+  },
+  "PRDC": {
+   "price": 6.17,
+   "prev": 6.18,
+   "volume": 619749,
+   "has_ref": true,
+   "src": "tv",
+   "ut": 1797495196,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -506,7 +549,27 @@
    "volume": 450087,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494455,
+   "ut": 1797495165,
+   "date": "2026-12-17",
+   "may_be_prev_session": true
+  },
+  "SCTS": {
+   "price": 480.0,
+   "prev": 482.21,
+   "volume": 4044,
+   "has_ref": true,
+   "src": "tv",
+   "ut": 1797495185,
+   "date": "2026-12-17",
+   "may_be_prev_session": true
+  },
+  "SDTI": {
+   "price": 85.0,
+   "prev": 84.93,
+   "volume": 133293,
+   "has_ref": true,
+   "src": "tv",
+   "ut": 1797494969,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -516,7 +579,7 @@
    "volume": 10339,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494562,
+   "ut": 1797494997,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -526,7 +589,7 @@
    "volume": 25877,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494402,
+   "ut": 1797495192,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -546,7 +609,7 @@
    "volume": 1389,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494496,
+   "ut": 1797494948,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -556,7 +619,7 @@
    "volume": 662904,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494583,
+   "ut": 1797494677,
    "date": "2026-12-17",
    "may_be_prev_session": true
   },
@@ -566,7 +629,7 @@
    "volume": 390519,
    "has_ref": true,
    "src": "tv",
-   "ut": 1797494439,
+   "ut": 1797495169,
    "date": "2026-12-17",
    "may_be_prev_session": true
   }
