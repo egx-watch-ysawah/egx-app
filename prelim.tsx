@@ -45,6 +45,9 @@ export function usePrelim(code: string, lastOfficial: string | null, status: str
   return pickPrelim(usePrelimStore(off), code, lastOfficial, status);
 }
 const pxf = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
+// Day and month only, the form the approved CPCI pilot sentence uses.
+const ARDM = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const dmAr = (x: string) => (+x.slice(8, 10)) + ' ' + (ARDM[+x.slice(5, 7) - 1] || '');
 // Compact line for list rows and the home panel: label, date, preliminary close. Same decimals as the row price. No volume, never the row price.
 // Needs the last official date (otherwise hidden), takes the status from the status file (blocked statuses hidden), hides USD-priced codes, and hides itself when it equals the official last close.
 export function PrelimTag({ code, lastOfficial, lastClose }: { code: string; lastOfficial?: string | null; lastClose?: number | null }) {
@@ -61,7 +64,7 @@ export const PRELIM_TIP = 'شمعة أولية من TradingView';
 const hm = (ut?: number | null) => (ut ? new Date(ut * 1000).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit' }) : '');
 export function PrelimNote({ p, line, code }: { p: PrelimBar; line?: boolean; code?: string }) {
   // CPCI wording pilot only (owner-approved 17 Dec 2026 18:15, go-ahead 19:42): data-not-here wording, no close claim.
-  if (code === 'CPCI' && /^\d{4}-\d{2}-\d{2}$/.test(p.date)) return <p className="eg-note" style={{ margin: '8px 0', lineHeight: 1.9 }} data-prelim="1">دي قراءة من TradingView لجلسة {arD(p.date)}، مش إقفال معتمد في التطبيق.</p>;
+  if (code === 'CPCI' && /^\d{4}-\d{2}-\d{2}$/.test(p.date)) return <p className="eg-note" style={{ margin: '8px 0', lineHeight: 1.9 }} data-prelim="1">دي قراءة من TradingView لجلسة {dmAr(p.date)}، مش إقفال معتمد في التطبيق.</p>;
   if (p.pt || line) return <p className="eg-note" style={{ margin: '8px 0', lineHeight: 1.9 }} data-prelim="1"><span title={PRELIM_TIP} style={{ display: 'inline-block', border: '1px dashed #a5aab2', borderRadius: 8, padding: '0 8px', marginInlineEnd: 6, color: '#e6e9ee' }}>أولي</span>{p.pt ? 'نقطة أولية' : 'خط أولي'} بتاريخ {arD(p.date)} من TradingView: إقفال أولي <bdi dir="ltr">{p.c}</bdi> جنيه{hm(p.ut) ? '، آخر تحديث للمصدر ' + hm(p.ut) : ''}. بتتبدل بإقفال البورصة الرسمي. {p.v == null ? 'الحجم مش معروف دلوقتي.' : 'الحجم أولي، ممكن يتغير.'} السعر في أول الصفحة من آخر لقطة سعر، والرقم ده إقفال أولي لنفس اليوم.</p>;
   return <p className="eg-note" style={{ margin: '8px 0', lineHeight: 1.9 }} data-prelim="1">
     <span title={PRELIM_TIP} style={{ display: 'inline-block', border: '1px dashed #a5aab2', borderRadius: 8, padding: '0 8px', marginInlineEnd: 6, color: '#e6e9ee' }}>أولي</span>
