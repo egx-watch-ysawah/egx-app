@@ -28,6 +28,7 @@ import collections, glob, json, os, re, sys
 from datetime import datetime, timezone, timedelta
 from live_common import *
 from zoneinfo import ZoneInfo
+import tv_reconcile_guard as _rguard   # may this stored scan date be reconciled at all (scripts/tv_reconcile_guard.py)
 AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 def ar_date(d):
     try:
@@ -87,6 +88,26 @@ def _recon_label(srcs):
     lab = ('المرجع إقفال Starta، فالفرق هنا مقارنة بين مصدرين.' if ok
            else 'المرجع إقفال TradingView نفسه، فالفرق صفر معناه نفس المصدر مش مصدرين متطابقين.')
     return {'ref_source': ref, 'compared_sources': 'TradingView vs ' + ref, 'corroborated': ok, 'label_ar': lab}
+def starta_last_bar():
+    """The last date the store's own segment record says Starta supplied a bar for. Read, never assumed."""
+    last = ''
+    for p in glob.glob('store/*.json'):
+        c = os.path.basename(p)[:-5]
+        if not re.fullmatch(r'[A-Z0-9]+', c): continue
+        if c not in _SEG: _SEG[c] = (load_json(p, {}) or {}).get('segments') or []
+        for g in _SEG[c]:
+            if 'TradingView' not in str(g.get('source') or ''):
+                last = max(last, str(g.get('to') or ''))
+    return last
+def chained_dates():
+    """The dates the chain covered in the previous run. A reconcile may only describe a session that was chained."""
+    old = load_json('tv_close_rows.json', {}) or {}
+    out = set(str(x) for x in (old.get('chain') or []))
+    for bl in (old.get('series') or {}).values():
+        for b in (bl or []):
+            try: out.add(str(b[0]))
+            except Exception: pass
+    return out
 def bar_provenance(code, date, k, locked):
     """Where the bar of a confirmed fire comes from: the store segment that covers the date (Starta or TradingView, with its volume_final), else Starta (idx)."""
     if code not in _SEG:
@@ -270,9 +291,19 @@ def main():
             new_rows[c] = [b[1], b[2], b[3], b[4], b[5], b[6]]
         if new_rows and pbuilt_tv >= str((days.get(cand_date) or {}).get('built') or ''):
             days[cand_date] = {'built': pbuilt_tv, 'rows': new_rows}
-    # (b) Starta's bar for a stored date has arrived (date <= as_of): compare, record, drop the TV rows of that date
+    # (b) Starta's bar for a stored date has arrived (date <= as_of): compare, record, drop the TV rows of that date.
+    #     Only when the record would be true: the date has a Starta bar (at or before Starta's last official bar, or a
+    #     store segment saying Starta supplied it) AND it has a chained row. Without that guard the 16 December 2026
+    #     build compared the 15:26:55 scan with the bar it had just written itself from the same TradingView feed,
+    #     called it starta_close, recorded 51 differences of 221, and deleted the scan they were measured against.
     recons = []
+    _starta_last = starta_last_bar(); _chained = chained_dates()
     for rd in sorted(d for d in days if d <= as_of):
+        _srcs = _ref_sources(list(days[rd]['rows'].keys()), rd)
+        _ok, _why = _rguard.decide(rd, _starta_last, bool(_srcs) and not [k for k in _srcs if 'TradingView' in str(k)], rd in _chained)
+        if not _ok:
+            print(_rguard.refusal_line(rd, _why, len(days[rd]['rows'])))
+            continue
         diffs = []; cmp_n = 0; cmp_codes = []
         for c, r in days[rd]['rows'].items():
             ob = next((b for b in (bars.get(c) or []) if str(b[0]) == rd), None)
