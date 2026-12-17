@@ -22,6 +22,6 @@ On the list: gold-scenario, peer-compare, signals-gen, close-build, opportunitie
 
 Every one of them commits a file that `build.mjs` copies into `dist`: `studies_rest/studies_rest/pages` (news-pull), `prelim_bars.json` and `prelim_health.json` (prelim-bar, the first fetched by the app at runtime), `fundamentals.json` (fundamentals), `gold/macro.json`, `gold/news.json`, `gold/history.jsonl` and `gold/scenario.json` (the four gold workflows), `fairvalue/card_templates.json` (apply-card-templates and remove-template-rows, both one-off maintenance runs), and the store, page, peer and signal files the six that were already listed write.
 
-No workflow commits only files no reader sees, so none is left off for that reason. The workflows not on the list do not commit at all (caller-check, served-paths-check, datacedar-check, indices, store-staleness, live-prices, card-templates, price-sync is listed), and daily-build itself is the build.
+No workflow commits only files no reader sees, so none is left off for that reason. The workflows not on the list do not commit at all (caller-check, served-paths-check, indices, store-staleness, live-prices, card-templates, price-sync is listed), and daily-build itself is the build.
 
 **A new workflow that commits reader-facing data must be added to the `workflow_run` list in the same change that adds it.** The list cannot fail; a missing name is silent, and silence looks like a quiet day.
