@@ -334,3 +334,44 @@ jobs:
           LIVE=$(curl -s "https://egx-watch-ysawah.github.io/egx-app/" | grep -o 'app.js?v=[a-z0-9]*' | head -1 || true)
           BODY="Run: $RUN"$'\n'"Failing step: ${STEP:-unknown}"$'\n'"Head commit: ${{ github.sha }}"$'\n'"Data commit: ${{ steps.commit_data.outcome }}. Card commit: ${{ steps.commit_cards.outcome }}. Price freshness gate: ${{ steps.freshness.outcome }}."$'\n'"First BEHIND line: ${BEHIND:-none}"$'\n'"The site is still serving: ${LIVE:-could not read the live page}"$'\n'"If the data commit says success, the night data is live whatever the card commit did: a held card commit leaves yesterday's cards on today's data, and the freshness gate names them. If the data commit says skipped, a step before it failed and nothing was committed."
           gh issue create --title "close-build: ${STEP:-a step} failed" --body "$BODY"
+
+  alarm:
+    # THE BUILD CAN BE SKIPPED ENTIRELY, AND THAT MUST NOT BE SILENT. Everything above is one job, and that job is
+    # gated on the repository variable TV_FETCH_ENABLED being 'true'. Unset it, rename it, or set it to anything else
+    # and the job is skipped: no step runs, the run concludes "skipped", and nothing is raised. failure-alarm watches
+    # for 'failure' only, so a skip is invisible to it as well, and the after-close build stops with no trace beyond a
+    # grey run in the list. That is daily-build's run 5299 of 13 December one workflow over - a build that did not run
+    # and a pipeline that said nothing - and it is worse here, because the switch that causes it is a string
+    # comparison nobody re-reads.
+    #
+    # 'skipped' only, on purpose: a failure is already covered by the two issue steps inside the build job and by
+    # failure-alarm's red-run issue, and a success is a normal night. This job never checks out, so GH_REPO names the
+    # repository: without it every gh issue command dies with "fatal: not a git repository" (run 49486051563, 15 Dec).
+    needs: build
+    if: ${{ always() && needs.build.result == 'skipped' }}
+    runs-on: ubuntu-latest
+    env:
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Open or update the issue that says the after-close build did not run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -u
+          {
+            echo "Workflow: $GITHUB_WORKFLOW. Run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "Event: $GITHUB_EVENT_NAME. Head commit: $GITHUB_SHA"
+            echo "Build result: ${{ needs.build.result }}. TV_FETCH_ENABLED: '${{ vars.TV_FETCH_ENABLED }}'"
+            echo
+            echo "The build job did not run at all, so no close was fetched, nothing was committed and the site is on the previous session."
+            echo "The job is gated on the repository variable TV_FETCH_ENABLED being 'true'; the value this run saw is printed above."
+            echo "Set or repair that variable, or close this issue if the switch is off on purpose. This issue closes nothing and blocks nothing; it is the alarm that was missing."
+          } > /tmp/close-build-skipped.md
+          cat /tmp/close-build-skipped.md >> "$GITHUB_STEP_SUMMARY"
+          gh label create close-build-skipped --color B60205 --description "The after-close build did not run at all" --force >/dev/null 2>&1 || true
+          EXISTING=$(gh issue list --label close-build-skipped --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file /tmp/close-build-skipped.md
+          else
+            gh issue create --title "close-build did not run: TV_FETCH_ENABLED is not 'true'" --label close-build-skipped --body-file /tmp/close-build-skipped.md
+          fi
