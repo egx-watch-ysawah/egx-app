@@ -49,9 +49,16 @@ REASON_AR = {
     'band_far_below_price': 'الحد الأدنى للنطاق كان بعيد عن سعر السوق بفارق كبير، ومقارنة بعيدة كده مش بتوصف السهم، والنطاق متحفظ عليه مش ناقص',
 }
 
-# Withheld is not absent, and the confidence line has to say which one it is. The pilot is GDWA alone (main,
-# 17 December): the card renders "نطاق محتجز" first, and the other seven cards carrying this reason join it only
-# after that render is approved. Everything else keeps the old line, so no card changes by accident.
+# Withheld is not absent, and it is a fact the card carries rather than a phrase a reader parses out of prose. The
+# chip, the confidence line and the date line all read this one field, so they cannot spell the same state two ways.
+# Two kinds of withheld exist in the data today and each gets its own value: the computed low bound sits three times
+# the market price or more, so the arithmetic cannot describe the stock (band_far_below_price, eight cards), and the
+# peer comparison the range rests on does not describe the stock (peer_band_far_below, BONY). A third kind gets a
+# third value here, never a generic 'withheld'. Absent field = the card is not withheld.
+WITHHELD_STATE = {'band_far_below_price': 'withheld_calculation_unusable',
+                  'peer_band_far_below': 'withheld_comparison_unusable'}
+# The pilot is GDWA alone (main, 17 December): the card renders "نطاق محتجز" first, and the other seven cards join it
+# only after that render is approved. Everything else keeps the old shape, so no card changes by accident.
 WITHHELD_CONFIDENCE = 'ثقة صفر: النطاق محتجز، مش ناقص.'
 WITHHELD_PILOT = {'GDWA'}
 BAND_WORD = re.compile(r'نطاق')
@@ -134,10 +141,12 @@ def withdraw(d, row, code):
     price = d.get('price')
     pdate = str(d.get('price_date') or '')
     reason = REASON_AR.get(str((row or {}).get('reason') or ''))
-    withheld = str((row or {}).get('reason') or '') == 'band_far_below_price' and str(code).upper() in WITHHELD_PILOT
+    wstate = WITHHELD_STATE.get(str((row or {}).get('reason') or ''))
+    withheld = bool(wstate) and str(code).upper() in WITHHELD_PILOT
     for k, v in (('status', 'no_range'), ('range', None), ('width_pct', None), ('price_marker', None),
                  ('above_range_flag', False), ('above_range_pct', None), ('below_range_pct', None),
                  ('confidence_ar', WITHHELD_CONFIDENCE if withheld else 'ثقة صفر: مفيش نطاق.'), ('confidence_level', 'none'),
+                 ('range_state', wstate if withheld else None),
                  ('basis', 'none (recorded point only)')):
         if d.get(k) != v:
             changed.append([k, d.get(k), v])

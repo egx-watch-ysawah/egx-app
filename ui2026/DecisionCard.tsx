@@ -190,10 +190,11 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   const X = (v: number) => (hi > lo ? ((v - lo) / (hi - lo)) * 100 : 50);
   const tag = String(d.confidence_ar || '').split(':')[0].trim(); // no chip when the card carries no confidence: 'ثقة منخفضة' would be a claim the data never made
   const elsewhere = !rg && typeof d.range_elsewhere_ar === 'string' ? d.range_elsewhere_ar.trim() : ''; // data flag: the range is on another tab (bank pages), so this card says where instead of 'no range'
-  // Withheld is not absent. A card whose reason line says the range is withheld still says so when it has no
-  // range on the card, and the chip, the peer line and the confidence line all read this one flag instead of
-  // each spelling the state their own way (main, 17 December: one fact, one spelling).
-  const withheld = /^ثقة صفر: النطاق محتجز/.test(String((d as any).confidence_ar || '').trim()); // the card's own withheld state, set by scripts/range_withdraw.py for the pilot
+  // Withheld is not absent, and it is the card's own field, not a phrase read back out of prose: the chip, the
+  // confidence line and the date line all read it here so one fact cannot get two spellings (main, 17 December).
+  // Two kinds exist in the data today - the calculation is unusable, or the comparison it rests on is - and the
+  // reader is told which by the card's own reason sentence, not by the chip.
+  const withheld = /^withheld_/.test(String((d as any).range_state || '').trim());
   // The reason is the guard's own trigger, the distance, and nothing else. "The multiple rests on unsettled inputs"
   // was a second reason in the same box and it is not true for all of them: GDWA's books are clean and its peer set
   // is the problem, ELKA's book value is a stated valuation method. Each stock's own reason is already on the card as
