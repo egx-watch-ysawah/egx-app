@@ -57,15 +57,12 @@ REASON_AR = {
 # third value here, never a generic 'withheld'. Absent field = the card is not withheld.
 WITHHELD_STATE = {'band_far_below_price': 'withheld_calculation_unusable',
                   'peer_band_far_below': 'withheld_comparison_unusable'}
-# The field goes on the cards whose own sentences already say the range is withheld: GDWA (the pilot) and the six
-# whose headline carries the distance sentence. Two cards are held back until main rules, because their own words
-# still say "مفيش نطاق": ELKA (its confidence line) and BONY (headline, reason and confidence line). A field that
-# arrives before the words do would put two answers on one card, which is the defect this work exists to end.
+# Main's ruling of 17 December, second round: no card in the withheld set may carry a string that says the range is
+# absent. So the field is no longer pinned to a pilot list - every card whose reason is a withheld kind gets it - and
+# the three cards whose own confidence line said "مفيش نطاق" (GDWA, ELKA, BONY) get the withheld line instead. The
+# other six keep the confidence sentence they already had; their words were never absent wording.
 WITHHELD_CONFIDENCE = 'ثقة صفر: النطاق محتجز، مش ناقص.'
-# The confidence line is rewritten on GDWA alone. Every other card keeps the sentence it already has; main's rule is
-# that their words stay as they are and the field sits beside them.
-CONFIDENCE_PILOT = {'GDWA'}
-WITHHELD_PILOT = {'GDWA', 'AIDC', 'EGCH', 'ELWA', 'LCSW', 'NAHO', 'SVCE'}
+CONFIDENCE_PILOT = {'GDWA', 'ELKA', 'BONY'}
 BAND_WORD = re.compile(r'نطاق')
 NOT_THE_BAND = re.compile(r'52\s*أسبوع|٥٢')
 
@@ -87,9 +84,21 @@ def f2(v):
     return ('%.3f' % v) if abs(v) < 1 else ('%.2f' % v)
 
 
+PEER_REASON = 'peer_band_far_below'
+
+
 def guard_headline(row, d):
-    """The distance sentence for a row withheld by band_guard_below, or None for every other row."""
-    if str((row or {}).get('reason') or '') != GUARD_REASON:
+    """The distance sentence for a withheld row, or None for every other row."""
+    reason = str((row or {}).get('reason') or '')
+    if reason == PEER_REASON:
+        # The peer sentence carries its own comparison, the way the band sentence carries its distance: the peer
+        # band's lower bound against the price, stated as a bound rather than an exact multiple so the page does not
+        # put a valuation-shaped number on a card whose point is that the comparison cannot describe the stock
+        # (main, 17 December: carry the comparison, and keep the multiple off the band sentence).
+        return ('فيه نطاق محسوب للسهم ده من مضاعفات الشركات المشابهة، بس مش بنعرضه: الحد الأدنى اللي طالع منها '
+                'أكتر من 3 مرات سعر السوق، والمقارنة دي مش بتوصف سهم بيتداول بحوالي نص قيمته الدفترية. '
+                'النطاق متحفظ عليه، مش ناقص.')
+    if reason != GUARD_REASON:
         return None
     sr = (row or {}).get('stored_range') or {}
     low = sr.get('low')
@@ -148,7 +157,7 @@ def withdraw(d, row, code):
     reason = REASON_AR.get(str((row or {}).get('reason') or ''))
     wstate = WITHHELD_STATE.get(str((row or {}).get('reason') or ''))
     up = str(code).upper()
-    withheld = bool(wstate) and up in WITHHELD_PILOT
+    withheld = bool(wstate)
     for k, v in (('status', 'no_range'), ('range', None), ('width_pct', None), ('price_marker', None),
                  ('above_range_flag', False), ('above_range_pct', None), ('below_range_pct', None),
                  ('confidence_level', 'none'),
