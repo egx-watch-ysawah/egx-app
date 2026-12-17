@@ -48,6 +48,12 @@ REASON_AR = {
     # own withheld_note on the row carries the number for anyone who needs it.
     'band_far_below_price': 'الحد الأدنى للنطاق كان بعيد عن سعر السوق بفارق كبير، ومقارنة بعيدة كده مش بتوصف السهم، والنطاق متحفظ عليه مش ناقص',
 }
+
+# Withheld is not absent, and the confidence line has to say which one it is. The pilot is GDWA alone (main,
+# 17 December): the card renders "نطاق محتجز" first, and the other seven cards carrying this reason join it only
+# after that render is approved. Everything else keeps the old line, so no card changes by accident.
+WITHHELD_CONFIDENCE = 'ثقة صفر: النطاق محتجز، مش ناقص.'
+WITHHELD_PILOT = {'GDWA'}
 BAND_WORD = re.compile(r'نطاق')
 NOT_THE_BAND = re.compile(r'52\s*أسبوع|٥٢')
 
@@ -128,9 +134,10 @@ def withdraw(d, row, code):
     price = d.get('price')
     pdate = str(d.get('price_date') or '')
     reason = REASON_AR.get(str((row or {}).get('reason') or ''))
+    withheld = str((row or {}).get('reason') or '') == 'band_far_below_price' and str(code).upper() in WITHHELD_PILOT
     for k, v in (('status', 'no_range'), ('range', None), ('width_pct', None), ('price_marker', None),
                  ('above_range_flag', False), ('above_range_pct', None), ('below_range_pct', None),
-                 ('confidence_ar', 'ثقة صفر: مفيش نطاق.'), ('confidence_level', 'none'),
+                 ('confidence_ar', WITHHELD_CONFIDENCE if withheld else 'ثقة صفر: مفيش نطاق.'), ('confidence_level', 'none'),
                  ('basis', 'none (recorded point only)')):
         if d.get(k) != v:
             changed.append([k, d.get(k), v])
