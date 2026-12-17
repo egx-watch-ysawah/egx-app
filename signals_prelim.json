@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T11:14:02+02:00",
+ "generated_at": "2026-12-17T11:24:05+02:00",
  "session_date": "2026-12-17",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,12 +21,17 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 221.5,
-   "live_price": 215.0,
+   "live_price": 214.99,
    "print_time": "2026-12-17T10:59:12+02:00",
-   "seen_at": "2026-12-17T11:13:00+02:00",
+   "seen_at": "2026-12-17T11:23:18+02:00",
    "state": "مبدئية",
    "rsi": 29.9
   }
  ],
- "pending": {}
+ "pending": {
+  "RKAZ|rsi30": {
+   "ut": 1797499123,
+   "n": 1
+  }
+ }
 }
