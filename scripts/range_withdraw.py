@@ -57,10 +57,15 @@ REASON_AR = {
 # third value here, never a generic 'withheld'. Absent field = the card is not withheld.
 WITHHELD_STATE = {'band_far_below_price': 'withheld_calculation_unusable',
                   'peer_band_far_below': 'withheld_comparison_unusable'}
-# The pilot is GDWA alone (main, 17 December): the card renders "نطاق محتجز" first, and the other seven cards join it
-# only after that render is approved. Everything else keeps the old shape, so no card changes by accident.
+# The field goes on the cards whose own sentences already say the range is withheld: GDWA (the pilot) and the six
+# whose headline carries the distance sentence. Two cards are held back until main rules, because their own words
+# still say "مفيش نطاق": ELKA (its confidence line) and BONY (headline, reason and confidence line). A field that
+# arrives before the words do would put two answers on one card, which is the defect this work exists to end.
 WITHHELD_CONFIDENCE = 'ثقة صفر: النطاق محتجز، مش ناقص.'
-WITHHELD_PILOT = {'GDWA'}
+# The confidence line is rewritten on GDWA alone. Every other card keeps the sentence it already has; main's rule is
+# that their words stay as they are and the field sits beside them.
+CONFIDENCE_PILOT = {'GDWA'}
+WITHHELD_PILOT = {'GDWA', 'AIDC', 'EGCH', 'ELWA', 'LCSW', 'NAHO', 'SVCE'}
 BAND_WORD = re.compile(r'نطاق')
 NOT_THE_BAND = re.compile(r'52\s*أسبوع|٥٢')
 
@@ -142,15 +147,21 @@ def withdraw(d, row, code):
     pdate = str(d.get('price_date') or '')
     reason = REASON_AR.get(str((row or {}).get('reason') or ''))
     wstate = WITHHELD_STATE.get(str((row or {}).get('reason') or ''))
-    withheld = bool(wstate) and str(code).upper() in WITHHELD_PILOT
+    up = str(code).upper()
+    withheld = bool(wstate) and up in WITHHELD_PILOT
     for k, v in (('status', 'no_range'), ('range', None), ('width_pct', None), ('price_marker', None),
                  ('above_range_flag', False), ('above_range_pct', None), ('below_range_pct', None),
-                 ('confidence_ar', WITHHELD_CONFIDENCE if withheld else 'ثقة صفر: مفيش نطاق.'), ('confidence_level', 'none'),
+                 ('confidence_level', 'none'),
                  ('range_state', wstate if withheld else None),
                  ('basis', 'none (recorded point only)')):
         if d.get(k) != v:
             changed.append([k, d.get(k), v])
             d[k] = v
+    # The confidence line is a card's own sentence. It is rewritten on the pilot alone; every other card keeps its
+    # words, and the field sits beside them rather than replacing them.
+    if withheld and up in CONFIDENCE_PILOT and d.get('confidence_ar') != WITHHELD_CONFIDENCE:
+        changed.append(['confidence_ar', d.get('confidence_ar'), WITHHELD_CONFIDENCE])
+        d['confidence_ar'] = WITHHELD_CONFIDENCE
     if d.pop('method_ar', None) is not None:
         changed.append(['method_ar', 'dropped', None])
     if d.pop('band_edge_ar', None) is not None:
