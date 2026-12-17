@@ -67,6 +67,12 @@ jobs:
           HEAD="${{ github.event.workflow_run.head_sha }}"
           STEP=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RID/jobs" --jq '[.jobs[] | .steps[] | select(.conclusion == "failure") | .name] | first // "unknown"' 2>/dev/null || echo unknown)
           LIVE=$(curl -s "https://egx-watch-ysawah.github.io/egx-app/" | grep -o 'app.js?v=[a-z0-9]*' | head -1 || true)
+          # THE CHECK'S OWN OUTPUT, not only a pointer to the run. Until 17 December this issue named the workflow, the
+          # run and the failing step but never what the step said, so the 15 December cause of #71 could not be
+          # recovered from the record and every reader had to open the log and re-run it. A pointer can go false while
+          # the issue around it stays settled; the output is the evidence. Best effort: a token that cannot read the
+          # log says so in the body rather than leaving a reader to guess whether the step was silent.
+          LOGTAIL=$(gh run view "$RID" --log-failed 2>/dev/null | tail -40 || true)
           {
             echo "Workflow: $WF"
             echo "Run: $RUN"
@@ -76,6 +82,15 @@ jobs:
             echo
             echo "A run that commits and then fails leaves its commit on main unbuilt, because the build only fires for a"
             echo "successful run. If this workflow writes data, check whether its commit landed and whether the site is behind it."
+            echo
+            if [ -n "${LOGTAIL:-}" ]; then
+              echo "The last 40 lines of the failing step's own output:"
+              echo '```'
+              printf '%s\n' "$LOGTAIL"
+              echo '```'
+            else
+              echo "The failing step's log could not be read by this token; open the run above for it. That is a limit of the alarm, not a step that printed nothing."
+            fi
           } > /tmp/red.md
           cat /tmp/red.md >> "$GITHUB_STEP_SUMMARY"
           gh label create red-run --color B60205 --description "A workflow run went red" --force >/dev/null 2>&1 || true
@@ -123,3 +138,41 @@ jobs:
           else
             echo "every workflow in the repo is covered"
           fi
+
+  green:
+    # A RED-RUN ISSUE THAT NEVER CLOSES IS NOISE, and noise is what makes a real red unread. On 17 December #71 held 72
+    # comments from served-paths-check going red on every push, while #73, #74 and #75 had been green since the day
+    # before and sat open anyway: the alarm job above only ever runs on a failure, so nothing was watching for the run
+    # that ends a red. This job watches for it and closes the issue, and the closing comment names the run that went
+    # green and when it concluded, because a close with no evidence is the same fault as an alarm with no run named.
+    #
+    # store-staleness already closes its own issue on recovery ("Every row is at most one session behind again.
+    # Closing."); this is the same pattern for the red-run label, which is shared by every workflow in the repo.
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close the open red-run issue for this workflow, naming the run that went green
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -u
+          WF="${{ github.event.workflow_run.name }}"
+          RUN="${{ github.event.workflow_run.html_url }}"
+          WHEN="${{ github.event.workflow_run.updated_at }}"
+          RID="${{ github.event.workflow_run.id }}"
+          EXISTING=$(gh issue list --label red-run --state open --search "\"$WF\" in:title" --json number --jq '.[0].number // empty')
+          if [ -z "$EXISTING" ]; then
+            echo "no open red-run issue for $WF"
+            exit 0
+          fi
+          printf '%s\n' \
+            "Green run: $RUN" \
+            "Concluded green at: $WHEN (workflow_run $RID)" \
+            "" \
+            "The workflow that filed this issue has run green, so the red it recorded is over. Closing." \
+            "" \
+            "A red-run issue now closes itself on the next green run of the same workflow. If this one is open again, the green run that should have closed it did not arrive." \
+            > /tmp/green.md
+          gh issue comment "$EXISTING" --body-file /tmp/green.md
+          gh issue close "$EXISTING" --reason completed
