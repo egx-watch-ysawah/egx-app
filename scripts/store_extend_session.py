@@ -102,7 +102,7 @@ def build_continuity(root, date, excl, man):
             'codes': dict(sorted(codes.items()))}
 
 
-def main(root, date, fetch):
+def main(root, date, fetch, backfill=False, codes=None):
     J = lambda p: json.load(open(os.path.join(root, p), encoding='utf8'))
     hist = J('tv_close_hist.json')['days'].get(date, {}).get('rows', {}); man = J('store/manifest.json')
     # THE GUARD THAT WAS MISSING: four guards watched the bar being added and none asked whether the session before
@@ -111,7 +111,11 @@ def main(root, date, fetch):
     # here and names both dates, because a hole appended silently is found weeks later and cannot be dated.
     want_prev = prev_session(root, date)
     have_max = store_as_of_max(root)
-    if want_prev and have_max and have_max != want_prev:
+    only = set(x.strip().upper() for x in (codes or []) if x.strip()) or None
+    # --backfill DATE --codes A,B: repair named codes that fell behind, one session at a time. The market-level guard
+    # is skipped because a repair is by definition a run against a store that has moved past DATE; the per-code
+    # adjacency check below still holds, so a code two sessions behind refuses and cannot be repaired in a chain.
+    if not backfill and want_prev and have_max and have_max != want_prev:
         sys.stderr.write('REFUSED: the store ends at %s and this run appends %s, whose previous session is %s. '
                          'Appending would leave %s out of the store. Nothing was written.\n'
                          % (have_max, date, want_prev, want_prev))
@@ -128,6 +132,8 @@ def main(root, date, fetch):
     created = {}
     for r in man['rows']:
         c = r['code']
+        if only is not None and c not in only:
+            continue
         if r['status'] == 'none':
             # A code the manifest records as having no series has no store file, so the extend path below can never reach it and no
             # other step creates one: the twelve status-none rows sat on the 26 November card close for ten sessions. The chart fetch
@@ -189,7 +195,13 @@ def main(root, date, fetch):
     man['continuity'] = cont
     open(os.path.join(root, 'store/manifest.json'), 'w', encoding='utf8').write(dump(man))
     rep = {'date': date, 'extended_count': len(ext), 'extended': ext, 'created_count': len(created), 'created': dict(sorted(created.items())), 'excluded_count': len(excl), 'excluded': dict(sorted(excl.items()))}
-    open(os.path.join(root, 'store/session_extend_report.json'), 'w', encoding='utf8').write(json.dumps(rep, ensure_ascii=False, indent=1))
+    if backfill:
+        rep['backfill'] = True
+        rep['codes'] = sorted(only or [])
+        rep['note'] = 'backfill run: named codes only, market-level adjacency guard skipped, per-code adjacency enforced'
+        open(os.path.join(root, 'store/backfill_report.json'), 'w', encoding='utf8').write(json.dumps(rep, ensure_ascii=False, indent=1))
+    else:
+        open(os.path.join(root, 'store/session_extend_report.json'), 'w', encoding='utf8').write(json.dumps(rep, ensure_ascii=False, indent=1))
     if ext or created:
         # store/index.json is built from the store files, so any refresh that moves a bar has to rebuild it here:
         # a single-name refresh run outside the build used to leave that name's index row on an older close
@@ -202,4 +214,10 @@ def main(root, date, fetch):
     print(json.dumps({k: rep[k] for k in ('extended_count', 'excluded_count')}), json.dumps(rep['excluded'], ensure_ascii=False))
     print('store/manifest.json continuity: %d code(s) do not reach %s' % (cont['gap_count'], date))
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('date'); ap.add_argument('--root', default='.'); ap.add_argument('--fetch'); a = ap.parse_args(); main(os.path.abspath(a.root), a.date, a.fetch)
+    ap = argparse.ArgumentParser(); ap.add_argument('date'); ap.add_argument('--root', default='.'); ap.add_argument('--fetch')
+    ap.add_argument('--backfill', action='store_true', help='repair named codes that fell behind (needs --codes)')
+    ap.add_argument('--codes', default='', help='comma-separated codes for --backfill')
+    a = ap.parse_args()
+    if a.backfill and not a.codes.strip():
+        ap.error('--backfill needs --codes')
+    main(os.path.abspath(a.root), a.date, a.fetch, a.backfill, a.codes.split(','))
