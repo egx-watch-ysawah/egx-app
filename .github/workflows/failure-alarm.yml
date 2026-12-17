@@ -72,8 +72,8 @@ jobs:
           # the issue around it stays settled; the output is the evidence. Best effort: a token that cannot read the
           # log says so in the body rather than leaving a reader to guess whether the step was silent.
           # The log arrives with ANSI colour codes from the runner; stripped here because the issue is read, not
-          # played back, and the escapes turned the first live block into noise (17 December 2026).
-          LOGTAIL=$(gh run view "$RID" --log-failed 2>/dev/null | sed -e 's/\x1b\[[0-9;]*m//g' | tail -40 || true)
+          # played back, and the escapes turned the first live block into noise (17 December 2026). gh writes them in two forms depending on whether it thinks it is on a terminal, the raw ESC byte and a literal caret-bracket, and the first live block after the strip still carried the caret form (#85), so both are removed.
+          LOGTAIL=$(gh run view "$RID" --log-failed 2>/dev/null | sed -e 's/\x1b\[[0-9;]*m//g' -e 's/\^\[\[[0-9;]*m//g' | tail -40 || true)
           {
             echo "Workflow: $WF"
             echo "Run: $RUN"
