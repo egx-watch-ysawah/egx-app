@@ -207,6 +207,15 @@ jobs:
               echo "The site is still serving: ${LIVE:-could not read the live page}"
               echo
               echo "Nothing was committed, so nothing published and readers are on the previous build. This issue closes nothing and blocks nothing; it is the alarm that was missing."
+            elif [ "${{ needs.build.result }}" = "skipped" ]; then
+              # A skipped build did not fail: no step ran, because the job's own condition kept it out. The first live
+              # firing of this alarm was exactly this (run 50063864081, 17 December 2026, after signals-gen went red),
+              # and the failure wording below read wrong for it - "the deploy job is skipped when the build fails" when
+              # the build never ran at all.
+              echo "Failing step: none. The build job never ran: the run that triggered it did not conclude success, so the job's own condition skipped it."
+              echo "The site is still serving: ${LIVE:-could not read the live page}"
+              echo
+              echo "Nothing was published and readers are on the previous build. The red that caused this is the upstream run named above, and failure-alarm files it against that workflow separately; this issue exists so the skipped build is not silent as well."
             else
               echo "Failing step: ${STEP:-unknown}"
               echo "The site is still serving: ${LIVE:-could not read the live page}"
@@ -215,7 +224,9 @@ jobs:
             fi
           } > /tmp/build-failure.md
           cat /tmp/build-failure.md >> "$GITHUB_STEP_SUMMARY"
-          if [ "$GREEN_EMPTY" = "true" ]; then TITLE="A build published nothing: the site is on the previous build"; else TITLE="A build went red: the site is on the previous build"; fi
+          if [ "$GREEN_EMPTY" = "true" ]; then TITLE="A build published nothing: the site is on the previous build"
+          elif [ "${{ needs.build.result }}" = "skipped" ]; then TITLE="A build was skipped: the site is on the previous build"
+          else TITLE="A build went red: the site is on the previous build"; fi
           gh label create build-failure --color B60205 --description "A build went red or published nothing and the site is on the previous one" --force >/dev/null 2>&1 || true
           EXISTING=$(gh issue list --label build-failure --state open --json number --jq '.[0].number // empty')
           if [ -n "$EXISTING" ]; then
