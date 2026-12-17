@@ -25,6 +25,8 @@ jobs:
   build:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.pub.outputs.published }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -136,11 +138,30 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-      # A red build used to be silent: no issue, no alert, and the site quietly on the previous build until something
-      # else happened to deploy (11 Dec 2026, #5185, 21 minutes). This names the run, the failing step, the head
-      # commit and the build the site is still serving, because that last one is the consequence a reader cares about.
-      - name: 9. A red build opens an issue (run, failing step, head, and the build the site is still serving)
-        if: failure()
+      # Did this run publish anything? The build job commits the data it refreshed; if HEAD is still the commit the run
+      # started on, nothing was committed and this run published nothing new. That is the third case the alarm below
+      # needs, because a green run that publishes nothing is neither a failure nor a skip (15 December 2026, 09:08Z).
+      - name: Did this run publish anything?
+        id: pub
+        if: always()
+        run: |
+          if [ "$(git rev-parse HEAD)" = "${GITHUB_SHA}" ]; then echo "published=false" >> "$GITHUB_OUTPUT"; else echo "published=true" >> "$GITHUB_OUTPUT"; fi
+  alarm:
+    # A failed build must raise a signal that its own condition cannot skip. This step used to live inside the build job,
+    # so a workflow_run whose upstream concluded failure skipped the job and the alarm with it: no step ran, nothing was
+    # raised, and the site sat on the previous build (13 December 2026, run 5299, one second after the upstream red run).
+    # It is its own job now and runs whatever the build did.
+    #
+    # THREE CASES, and the third is the one that bit on 15 December. failure() and 'skipped' cover the first two. The
+    # third is a build that ran green and published nothing: neither condition fires, the run concludes success, and the
+    # only thing that notices is a reader. The discriminator is the EVENT NAME, and it is here rather than in the job
+    # condition so the comment sits with the rule: a workflow_run redeploy legitimately skips the data steps several
+    # times a day, so a green run that published nothing is a fault only when a human or the cron asked for it.
+    needs: build
+    if: ${{ always() && (needs.build.result == 'failure' || needs.build.result == 'skipped' || (needs.build.result == 'success' && needs.build.outputs.published == 'false' && github.event_name != 'workflow_run')) }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open or update the issue for this run
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -150,6 +171,7 @@ jobs:
           {
             echo "Workflow: $GITHUB_WORKFLOW. Run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
             echo "Event: $GITHUB_EVENT_NAME. Head commit: $GITHUB_SHA"
+            echo "Build result: ${{ needs.build.result }}. Published anything: ${{ needs.build.outputs.published }}"
             echo "Failing step: ${STEP:-unknown}"
             echo "The site is still serving: ${LIVE:-could not read the live page}"
             echo
