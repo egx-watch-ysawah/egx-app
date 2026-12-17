@@ -3,7 +3,7 @@ import {ClosedValuation} from './ClosedValuation';
 import React, { useEffect, useState } from 'react';
 import { applyTemplatePb } from '../multiples';
 import { useStatus, useCur } from './StockStatus';
-import { useLiveQ, contOf } from './LivePrice';
+import { useLiveQ, contOf, useCont } from './LivePrice';
 import { loadSlim, slimOf } from '../rangesSlim';
 import { provisionalView, DIRECTION_WITHHELD_LINE } from '../rangewords';
 import { isLiveCode } from '../livepx';
@@ -165,9 +165,14 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   // A COMPARISON NEEDS TWO LIVE INPUTS (main, 17 December): where the series behind the band has stopped, the card keeps
   // both figures visible and withholds the relationship between them. A percentage that compares a stale close to a
   // price nobody is trading is a conclusion about the market drawn from two dead numbers.
-  const cont = contOf(String(d.code || code || '').toUpperCase()); const suspended = !!cont && !!cont.as_of;
-  const contDateAr = suspended ? (() => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(cont.as_of)); return m ? (+m[3]) + '/' + (+m[2]) : String(cont.as_of); })() : '';
-  const hlSafe = d && dHlClaim && (String((d as any).status || '') === 'no_range' || !rg) ? (rg ? '' : 'مفيش نطاق لسهم ' + String(d.code || '') + '.') : suspended ? '' : dHlRaw;
+  const cs = useCont(String(d.code || code || '').toUpperCase()); const cont = cs.cont;
+  const suspended = cs.suspended; const contUnknown = !cs.known; // unknown is not trading: it withholds too
+  const withholdBand = suspended || contUnknown;
+  const contDateAr = withholdBand ? (() => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(cs.as_of || '')); return m ? (+m[3]) + '/' + (+m[2]) : String(cs.as_of || ''); })() : '';
+  const bandLine = suspended
+    ? 'النطاق ده اتحسب على شموع واقفة عند ' + contDateAr + '، والسعر اللي بنقارن بيه مش سعر تداول، فمفيش مقارنة بينهم.'
+    : 'مش متأكدين إن شموع السهم ده واصلة لآخر جلسة، فمفيش مقارنة بين النطاق والسعر دلوقتي.';
+  const hlSafe = d && dHlClaim && (String((d as any).status || '') === 'no_range' || !rg) ? (rg ? '' : 'مفيش نطاق لسهم ' + String(d.code || '') + '.') : withholdBand ? '' : dHlRaw;
   // guard: a no_range card never prints a range-method line; only the plain no-method statements (مفيش / من غير نطاق) stay
   const methodWithdrawn = (String((d as any).status || '') === 'no_range' || !rg) && !/^(الطريقة: )?(مفيش|من غير نطاق)/.test(String(d.method_ar || '').trim());
   // Two guards, two different measures, and they are not symmetric on purpose. A price ABOVE the range is
@@ -220,7 +225,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   const isOfrLine = (t: string) => !!ofr0 && typeof ofr0.low === 'number' && typeof ofr0.high === 'number' && t.indexOf(String(ofr0.low)) >= 0 && t.indexOf(String(ofr0.high)) >= 0;
   // suspended: the line that says the price is above/below the band is the relationship between the two figures, and
   // with a series that has stopped there is no relationship to state. The figures stay; the verdict goes.
-  const lines: string[] = hid ? [] : (Array.isArray(d.lines_ar) ? d.lines_ar : []).filter((t: any) => !suspended || !/النطاق التقريبي|فوق النطاق|تحت النطاق|جوه النطاق/.test(String(t))).map(String).filter((t: string, i: number) => !(pb && t === pb.pre_bonus_line_ar) && !(rights && pb === rights && (t.indexOf('النطاق قبل زيادة رأس المال') === 0 || t.indexOf('زيادة رأس مال مؤكدة المواعيد') === 0)) && !(pd && i === pdIdx) && !isOfrLine(t));
+  const lines: string[] = hid ? [] : (Array.isArray(d.lines_ar) ? d.lines_ar : []).filter((t: any) => !withholdBand || !/النطاق التقريبي|فوق النطاق|تحت النطاق|جوه النطاق/.test(String(t))).map(String).filter((t: string, i: number) => !(pb && t === pb.pre_bonus_line_ar) && !(rights && pb === rights && (t.indexOf('النطاق قبل زيادة رأس المال') === 0 || t.indexOf('زيادة رأس مال مؤكدة المواعيد') === 0)) && !(pd && i === pdIdx) && !isOfrLine(t));
   const nrTxt = typeof d.no_range_reason_ar === 'string' ? String(d.no_range_reason_ar).trim() : '';
   // the reason is printed once: when the headline already carries it (a card withheld for sitting three times away
   // from its own low bound says so at the top), the list does not say it again under the caveats
@@ -239,7 +244,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
       {pm != null && price != null && <><div className="dc-pt" style={{ left: X(pm) + '%' }} /><div className="dc-pl" style={{ left: Math.min(88, Math.max(12, X(pm))) + '%' }}><bdi dir="ltr">{f2(price)}</bdi></div></>}
     </div>
     <div className="dc-ax" style={{ position: 'relative', height: 20, display: 'block' }}>{X(rg.high) - X(rg.low) < 24 ? <span style={{ position: 'absolute', left: Math.min(90, Math.max(10, (X(rg.low) + X(rg.high)) / 2)) + '%', transform: 'translateX(-50%)' }}>{f2(rg.low)} إلى {f2(rg.high)}</span> : <><span style={{ position: 'absolute', left: Math.min(94, Math.max(6, X(rg.low))) + '%', transform: 'translateX(-50%)' }}>{f2(rg.low)}</span><span style={{ position: 'absolute', left: Math.min(94, Math.max(6, X(rg.high))) + '%', transform: 'translateX(-50%)' }}>{f2(rg.high)}</span></>}</div></> : null}
-    {suspended ? <div className="dc-v" data-continuity-band="1" style={{ color: '#f0c46b' }}>النطاق ده اتحسب على شموع واقفة عند {contDateAr}، والسعر اللي بنقارن بيه مش سعر تداول، فمفيش مقارنة بينهم.</div> : null}
+    {withholdBand ? <div className="dc-v" data-continuity-band="1" style={{ color: '#f0c46b' }}>{bandLine}</div> : null}
     {prov && prov.withheld && show && !stl ? <div className="dc-v">{prov.line}</div> : head1 != null ? <div className="dc-v">{T(liveOn ? String(head1).replace(/^السعر /, 'الإقفال ') : head1)}</div> : pilotBandGap ? null : <div className="dc-v">{liveOn ? 'الإقفال' : 'السعر'} {pos} النطاق التقريبي ({f2(rg.low)} إلى {f2(rg.high)}).<span>ده وصف للأرقام الحالية، مش حكم.</span></div>}
     {cardSays && edgeTxt ? <div className="dc-v" data-tag="band_edge">{T(edgeTxt)}</div> : null}
     {!holdNo && !same && price != null && typeof d.price === 'number' ? <p className="dc-ft">الأرقام والسطور تحت محسوبة على سعر {f2(d.price)} يوم {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}{pdt ? <>، والسعر المعروض فوق <bdi dir="ltr">{f2(price)}</bdi> بتاريخ {dateAr(pdt).split(' ').slice(1).join(' ')}</> : null}.</p> : null}
@@ -360,7 +365,7 @@ function PBCard({ code, close, date: dt, prev, snap }: { code: string; close?: n
       {price != null && same && !stale && <><div className="dc-pt" style={{ left: X(price) + '%' }} /><div className="dc-pl" style={{ left: Math.min(88, Math.max(12, X(price))) + '%' }}><bdi dir="ltr">{f2(price)}</bdi></div></>}
     </div>
     <div className="dc-ax"><span>{f2(lo)}</span><span>{f2(hi)}</span></div></>}
-    {suspended ? null : hist ? <div className="dc-v">{same && !flat ? 'السعر ' + pos + (W52 === 'من أول تداول' ? ' مدى سعر من أول تداول.' : ' مدى آخر 52 أسبوع.') : (W52 === 'من أول تداول' ? 'ده مدى سعر من أول تداول.' : 'ده مدى سعر آخر 52 أسبوع.')}<span>ده مدى سعر حصل فعلا، مش تقدير للسعر العادل ولا حكم.</span></div>
+    {withholdBand ? null : hist ? <div className="dc-v">{same && !flat ? 'السعر ' + pos + (W52 === 'من أول تداول' ? ' مدى سعر من أول تداول.' : ' مدى آخر 52 أسبوع.') : (W52 === 'من أول تداول' ? 'ده مدى سعر من أول تداول.' : 'ده مدى سعر آخر 52 أسبوع.')}<span>ده مدى سعر حصل فعلا، مش تقدير للسعر العادل ولا حكم.</span></div>
       : stale ? <div className="dc-v">آخر تداول كان يوم {dateAr(spd)}، فمش بنقارن السعر القديم بالنطاق.<span>النطاق ده من أرقام 2026، والسعر مش من نفس الفترة.</span></div>
       : weak ? <div className="dc-v">{noConf ? 'مفيش ثقة كفاية' : 'ثقة ضعيفة جدا'}، فمش بنعرض نطاق سعر.<span>الأرقام تحت للاطلاع بس، ومنقارنش بيها السعر ولا بنقول حكم.</span></div>
       : far ? <div className="dc-v">السعر بعيد جدا عن نطاق المقارنة، فمش بنعرض النطاق.<span>الأرقام تحت للاطلاع بس، ومفيش حكم.</span></div>
