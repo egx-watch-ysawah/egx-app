@@ -5,7 +5,10 @@ Why: GitHub's scheduled runs are best effort. On this repo a "*/15" cron has run
 15 minute cadence cannot come from the cron itself. The cron only starts this job; the job keeps the cadence.
 Rules:
  - not a trading day (Fri/Sat or a holiday): exit at once.
- - more than 30 minutes before the open: exit (a later cron start will take over).
+ - more than 90 minutes before the open: exit (nothing holds a runner all morning).
+ - inside 90 minutes of the open: WAIT for it, printing the open time, and then run the session. Being early is not a
+   reason to give up: on 17 December the 08:15, 08:45 and 09:15 starts all exited, the 09:45 slot did not fire on
+   time, and the app showed yesterday for the first half hour of the session. The session must not depend on one slot.
  - during the session: each round runs live_prices.py, egx30_level.py (egx30_level.json), prelim_sparks.py (signals_prelim.json: preliminary intraday sparks, breakout60 and rsi30, from 10:30) and intraday_votes.py (a failure of one does not stop the others),
    then commits and pushes the two files only if they changed.
  - after the session: one more round, then exit.
@@ -18,6 +21,22 @@ from live_common import *
 
 FILES = ['live_prices.json', 'egx30_level.json', 'signals_prelim.json', 'signals_votes_intraday.json', 'indices.json', 'gold/last_price.json']
 STEPS = ['scripts/live_prices.py', 'scripts/egx30_level.py', 'scripts/prelim_sparks.py', 'scripts/intraday_votes.py', 'scripts/indices_live.py', 'scripts/gold_price.py']
+
+WAIT_FLOOR_MIN = int(os.environ.get('LOOP_WAIT_FLOOR_MIN', '90'))   # inside this many minutes of the open, wait rather than exit
+
+def pre_open_action(mins, open_min=None, floor=None):
+    """What a start at `mins` past midnight should do while the session is off: exit, wait, or run.
+
+    Pure on purpose: the guard that decides whether a whole trading day gets a live loop is worth testing at the
+    times it actually sees, without waiting for the clock to reach them.
+    """
+    open_min = SESSION_OPEN if open_min is None else open_min
+    floor = WAIT_FLOOR_MIN if floor is None else floor
+    if mins < open_min - floor:
+        return 'exit'
+    if mins < open_min:
+        return 'wait'
+    return 'run'
 
 STEP_TIMEOUT = int(os.environ.get('LOOP_STEP_TIMEOUT', '240'))   # one hung step (a stuck fetch or git call) must never stall the whole loop
 GIT_TIMEOUT = int(os.environ.get('LOOP_GIT_TIMEOUT', '120'))
@@ -59,7 +78,7 @@ def main():
     sleep_s = int(os.environ.get('LOOP_SLEEP', '600'))
     max_s = int(os.environ.get('LOOP_MAX_SECONDS', '19800'))
     max_rounds = int(os.environ.get('LOOP_MAX_ROUNDS', '1000000'))
-    hol = holidays(); t0 = time.time(); rounds = 0
+    hol = holidays(); t0 = time.time(); rounds = 0; started = False
     while True:
         n = now_cairo(); ph = phase(n, hol)
         mins = n.hour * 60 + n.minute
@@ -67,13 +86,18 @@ def main():
         if not trading_day:
             print('not a trading day'); return
         if ph == 'off':
-            if mins < SESSION_OPEN - 30:
-                print('more than 30 minutes before the open, exiting'); return
-            if mins < SESSION_OPEN:
-                print('waiting for the open'); time.sleep(min(sleep_s, 60)); 
+            act = pre_open_action(mins)
+            if act == 'exit':
+                print('more than %d minutes before the open (%02d:%02d Cairo), exiting' % (WAIT_FLOOR_MIN, SESSION_OPEN // 60, SESSION_OPEN % 60)); return
+            if act == 'wait':
+                print('waiting for the open at %02d:%02d Cairo, now %02d:%02d' % (SESSION_OPEN // 60, SESSION_OPEN % 60, n.hour, n.minute))
+                sys.stdout.flush()
+                time.sleep(min(sleep_s, 60))
                 if time.time() - t0 > max_s: return
                 continue
             print('session is over'); return
+        if not started:
+            started = True; t0 = time.time()   # the 5.5 hour budget counts from the open, not from a start that waited for it
         for s in STEPS:
             r = sh([sys.executable, s], timeout=STEP_TIMEOUT); print('%s exit %d' % (s, r.returncode)); sys.stdout.flush()
         commit(); rounds += 1
