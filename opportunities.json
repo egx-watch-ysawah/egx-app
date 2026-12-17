@@ -1,25 +1,25 @@
 {
- "session_date": "2026-12-16",
- "as_of": "2026-12-16T18:08:01+02:00",
+ "session_date": "2026-12-17",
+ "as_of": "2026-12-17T15:52:59+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
   {
-   "code": "ICID",
-   "name_ar": "العالمية للاستثمار والتنمية",
+   "code": "QNBE",
+   "name_ar": "بنك قطر الوطني الأهلي",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 19.05,
-   "chg_pct": -0.78,
-   "stop": 17.937,
-   "stop_dist_pct": 5.8,
+   "close": 56.37,
+   "chg_pct": 2.86,
+   "stop": 54.576,
+   "stop_dist_pct": 3.2,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 17.4,
+   "sma50": 54.984,
    "vol_ratio": 3.7,
-   "value_m": 13
+   "value_m": 26
   },
   {
    "code": "SNFC",
@@ -29,15 +29,51 @@
     5,
     8
    ],
-   "close": 12.22,
-   "chg_pct": 2.86,
-   "stop": 11.838,
+   "close": 12.36,
+   "chg_pct": 1.15,
+   "stop": 11.972,
    "stop_dist_pct": 3.1,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 11.275,
-   "vol_ratio": 3.1,
-   "value_m": 28
+   "sma50": 11.289,
+   "vol_ratio": 4.2,
+   "value_m": 43
+  },
+  {
+   "code": "FWRY",
+   "name_ar": "فوري لتكنولوجيا البنوك والمدفوعات الالكترونية",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "close": 17.9,
+   "chg_pct": 4.92,
+   "stop": 16.867,
+   "stop_dist_pct": 5.8,
+   "above_sma20": true,
+   "above_sma50": true,
+   "sma50": 17.679,
+   "vol_ratio": 2.0,
+   "value_m": 169
+  },
+  {
+   "code": "COMI",
+   "name_ar": "البنك التجاري الدولي",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "close": 126.47,
+   "chg_pct": 3.11,
+   "stop": 123.398,
+   "stop_dist_pct": 2.4,
+   "above_sma20": true,
+   "above_sma50": true,
+   "sma50": 125.199,
+   "vol_ratio": 1.6,
+   "value_m": 465
   }
  ],
  "notes": []
