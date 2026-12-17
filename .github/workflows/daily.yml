@@ -53,7 +53,17 @@ jobs:
           git config user.name "egx-bot"
           git config user.email "egx-bot@users.noreply.github.com"
           git add data.json
-          git diff --cached --quiet || (git commit -m "daily data refresh" && git pull --rebase --autostash -q && git push)
+          git diff --cached --quiet && exit 0
+          git commit -q -m "daily data refresh"
+          # A RACE FIX, NOT A FAULT FIX. The live loop, the gold jobs, close-build and this build all push to main within
+          # seconds of each other, so the window between this job's rebase and its push is a couple of seconds wide and
+          # one attempt turns that into a red build with a skipped deploy: on 17 December run 49986704730 died at this
+          # step with "! [rejected] main -> main (fetch first)" 43 seconds in, having refreshed the data correctly.
+          # Three attempts absorb the race. A genuine rejection still fails the build on the third, which is the point:
+          # nothing here papers over a real push failure. Same idiom as signals-gen, opportunities and close-build, so
+          # the repo keeps one push pattern instead of two.
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
+          echo "push failed 3 times"; exit 1
       - name: Refresh index data (EGX 30 / EGX 70)
         id: mkidx
         if: (github.event_name != 'push' && github.event_name != 'workflow_run') || hashFiles('idx/index.json') == ''
