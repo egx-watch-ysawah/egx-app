@@ -196,11 +196,19 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          # WHICH RUN SKIPPED THIS ONE. A skipped build is always the downstream half of a workflow_run, and until now
+          # the issue said "the red that caused this is the upstream run named above" when nothing above named it: the
+          # second live firing (17 December 2026, 14:40:23Z, run 50078428924) could not be traced from its own issue.
+          UPSTREAM="not a workflow_run"
+          if [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; then
+            UPSTREAM="${{ github.event.workflow_run.name }} #${{ github.event.workflow_run.run_number }}, conclusion ${{ github.event.workflow_run.conclusion }}: ${{ github.event.workflow_run.html_url }}"
+          fi
           STEP=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" --jq '[.jobs[] | .steps[] | select(.conclusion == "failure") | .name] | first // "unknown"' 2>/dev/null || echo unknown)
           LIVE=$(curl -s "https://egx-watch-ysawah.github.io/egx-app/" | grep -o 'app.js?v=[a-z0-9]*' | head -1 || true)
           {
             echo "Workflow: $GITHUB_WORKFLOW. Run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
             echo "Event: $GITHUB_EVENT_NAME. Head commit: $GITHUB_SHA"
+            echo "Triggering run: $UPSTREAM"
             echo "Build result: ${{ needs.build.result }}. Published anything: ${{ needs.build.outputs.published }}"
             if [ "$GREEN_EMPTY" = "true" ]; then
               echo "Failing step: none. The build ran green and published nothing, and the event was $GITHUB_EVENT_NAME, not a workflow_run redeploy."
