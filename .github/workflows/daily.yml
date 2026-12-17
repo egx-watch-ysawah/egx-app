@@ -18,9 +18,6 @@ permissions:
   pages: write
   id-token: write
   issues: write
-  # The alarm names the failing step by reading this run's jobs through the API, which needs Actions read. Without it
-  # the call answers 403 and the issue says "Failing step: unknown", which is the line that makes a red run unread.
-  actions: read
 concurrency:
   group: pages
   cancel-in-progress: false
