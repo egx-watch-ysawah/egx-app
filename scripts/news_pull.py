@@ -272,8 +272,9 @@ def build(code, items, now, max_items, window_days=30, held='', empty_ok=False):
             return None
         if held:
             head += ' آخر إفصاح عند الشركة قبل كده يوم %s.' % held
-        else:
-            head += ' ومفيش عندنا إفصاح محفوظ بتاريخ.'
+        # With nothing held, the sentence stops at the count. A clause about what we hold rather than
+        # about the company reads as a claim about the company (main, 17 December: EHDR disclosed on
+        # 10 November and «ومفيش عندنا إفصاح محفوظ بتاريخ» would read as us not knowing).
         return {
             'news_as_of_ar': 'آخر تحديث للصندوق: %s، %s' % (ar_date(now), ar_time(now)),
             'news_disclosure_ar': head,
