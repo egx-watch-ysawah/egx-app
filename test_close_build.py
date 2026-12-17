@@ -452,7 +452,7 @@ t('RG1 16 December 2026 as it happened: no Starta bar since 26 November, so the 
 t('RG2 a date at or before Starta\'s last official bar is compared', RG.decide('2026-11-26', '2026-11-26', False, True)[0] and RG.decide('2026-11-20', '2026-11-26', False, True)[0], RG.decide('2026-11-26', '2026-11-26', False, True))
 t('RG3 a store segment that says Starta supplied the date is enough without the last-bar test', RG.decide('2026-12-16', '2026-11-26', True, True)[0])
 t('RG4 a date the chain never covered is refused even when Starta has the bar', RG.decide('2026-12-16', '2026-12-16', False, False) == (False, 'no chained row for the session'), RG.decide('2026-12-16', '2026-12-16', False, False))
-def _rg_tree(starta_to, prev_chain):
+def _rg_tree(starta_to, prev_chain, prev_ledger=None):
     d = tempfile.mkdtemp(); os.makedirs(d + '/store'); os.makedirs(d + '/out')
     days = []; x = datetime.date(2026, 8, 3)
     while len(days) < 80:
@@ -468,7 +468,7 @@ def _rg_tree(starta_to, prev_chain):
     json.dump({'dates': []}, open(d + '/egx_holidays.json', 'w'))
     json.dump({'days': {'2026-12-16': {'built': '2026-12-16T15:26:55+02:00', 'rows': {c: [10 + i, 11 + i, 9 + i, 10.5 + i, 1000 + i, 1797427473] for i, c in enumerate(codes)}}}}, open(d + '/tv_close_hist.json', 'w'))
     json.dump({'built_at_cairo': '2026-12-16T17:10:35+02:00', 'date': '2026-12-16', 'preliminary': True, 'bars': {c: [['2026-12-16', 10 + i, 11 + i, 9 + i, 10.4 + i, 1200 + i, 1797427473]] for i, c in enumerate(codes)}}, open(d + '/prelim_bars.json', 'w'))
-    json.dump({}, open(d + '/signals_live_ledger.json', 'w')); json.dump({}, open(d + '/signals_tab.json', 'w')); json.dump({'rows': {}}, open(d + '/r.json', 'w'))
+    json.dump(prev_ledger or {}, open(d + '/signals_live_ledger.json', 'w')); json.dump({}, open(d + '/signals_tab.json', 'w')); json.dump({'rows': {}}, open(d + '/r.json', 'w'))
     if prev_chain: json.dump({'chain': prev_chain, 'series': {}}, open(d + '/tv_close_rows.json', 'w'))
     env = dict(os.environ, FAKE_NOW='2026-12-16T19:40:00+02:00', SIG_OUT_DIR=d + '/out', SIG_RANGES=d + '/r.json')
     r = subprocess.run([sys.executable, cwd0 + '/scripts/signals_gen.py'], capture_output=True, text=True, env=env, cwd=d)
@@ -480,4 +480,19 @@ t('RG5 16 December as it happened: the writer refuses it, prints the reason, wri
 _r6, _tv6, _h6 = _rg_tree('2026-12-16', ['2026-12-16'])
 t('RG6 Starta really supplies the bar: the guard lets the reconcile through, compares against Starta and drops the day',
   (_tv6.get('reconcile') or {}).get('date') == '2026-12-16' and (_tv6.get('reconcile') or {}).get('compared') == 25 and (_tv6.get('reconcile') or {}).get('compared_sources') == 'TradingView vs Starta Markets' and _h6['days'] == {}, (_tv6.get('reconcile'), list(_h6['days'].keys())))
+
+# The record names the two values it compared and where each came from, and a run that reconciled nothing says so
+# instead of reprinting an old entry in the shape of a current one (17 Dec 2026).
+_r7, _tv7, _h7 = _rg_tree('2026-12-16', ['2026-12-16'])
+_d7 = (_tv7.get('reconcile') or {}).get('closes_differ') or [{}]
+t('RG7 the compared pair reads scan_close and store_close, with the scan and store sources named in the entry',
+  set(_d7[0]) == {'code', 'scan_close', 'store_close', 'diff_pct'} and (_tv7.get('reconcile') or {}).get('scan_source', '').startswith('TradingView') and (_tv7.get('reconcile') or {}).get('ref_source') == 'Starta Markets' and 'إقفال المسح المخزّن' in ((_tv7.get('reconcile') or {}).get('label_ar') or '') and 'إقفال المتجر' in ((_tv7.get('reconcile') or {}).get('label_ar') or ''), (_d7[0], (_tv7.get('reconcile') or {}).get('label_ar')))
+_seed = {'tv_reconcile': [{'date': '2026-12-15', 'checked_at': '2026-12-15T17:20:00+02:00', 'compared': 220, 'closes_differ': [{'code': 'X', 'scan_close': 1.0, 'store_close': 1.1, 'diff_pct': 10.0}], 'ref_source': 'TradingView', 'compared_sources': 'TradingView vs TradingView', 'corroborated': False}]}
+_r8, _tv8, _h8 = _rg_tree('2026-11-22', ['2026-12-16'], prev_ledger=_seed)
+_rc8 = _tv8.get('reconcile') or {}
+t('RG8 a run that reconciled nothing says so and carries the last reconciled session with its result, not the old entry in current shape',
+  _rc8.get('date') is None and _rc8.get('reconciled') is False and (_rc8.get('last') or {}).get('date') == '2026-12-15' and (_rc8.get('last') or {}).get('compared') == 220 and (_rc8.get('last') or {}).get('differ') == 1 and _rc8.get('compared') is None and not _rc8.get('closes_differ'), _rc8)
+_tv9 = open('tvclose.tsx', encoding='utf8').read(); _ss9 = open('screen_stock.tsx', encoding='utf8').read()
+t('RG9 the screen reads scan_close/store_close with the old names as a fallback, names both sources, and renders the nothing-reconciled line',
+  'd.scan_close' in _tv9 and 'd.store_close' in _tv9 and 'd.tv_close' in _tv9 and 'd.starta_close' in _tv9 and 'على المسح' in _tv9 and 'في المتجر' in _tv9 and 'data-tv-recon' in _tv9 and 'TvReconNote' in _ss9 and 'tvs.recon' in _ss9)
 print('FAILED %d' % bad if bad else 'ALL PASS'); sys.exit(1 if bad else 0)

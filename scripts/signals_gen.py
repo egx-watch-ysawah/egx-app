@@ -85,9 +85,24 @@ def _recon_label(srcs):
     keys = sorted(k for k in srcs if k)
     ref = keys[0] if len(keys) == 1 else ('mixed: ' + ', '.join(keys) if keys else 'unknown')
     ok = ref == 'Starta Markets'
-    lab = ('المرجع إقفال Starta، فالفرق هنا مقارنة بين مصدرين.' if ok
-           else 'المرجع إقفال TradingView نفسه، فالفرق صفر معناه نفس المصدر مش مصدرين متطابقين.')
-    return {'ref_source': ref, 'compared_sources': 'TradingView vs ' + ref, 'corroborated': ok, 'label_ar': lab}
+    # The entry names the two values it compared and where each came from, in its own text: the label used to be the only
+    # place a reader could learn that the second value was not Starta's (17 Dec 2026).
+    lab = ('المقارنة: إقفال المسح المخزّن (TradingView) مقابل إقفال المتجر (%s)، فده مقارنة بين مصدرين.' % ref if ok
+           else 'المقارنة: إقفال المسح المخزّن (TradingView) مقابل إقفال المتجر (%s)، فالمصدر واحد والفرق هنا معناه اتفاق قراءتين مش مصدرين متطابقين.' % ref)
+    return {'ref_source': ref, 'scan_source': TV_SRC, 'compared_sources': 'TradingView vs ' + ref, 'corroborated': ok, 'label_ar': lab}
+def _recon_block(recon, ledger, n):
+    """What tv_close_rows.json carries as `reconcile`. A run that reconciled nothing says so and names the last session it
+    did reconcile; it does not reprint an old entry in the shape of a current one (17 Dec 2026: the page carried the
+    17:25:49 entry with date null for hours after that run had finished)."""
+    if recon: return recon
+    last = (ledger.get('tv_reconcile') or [None])[-1]
+    prev = None
+    if isinstance(last, dict) and last.get('date'):
+        prev = {'date': last.get('date'), 'checked_at': last.get('checked_at'), 'compared': last.get('compared'),
+                'differ': len(last.get('closes_differ') or []), 'scan_source': last.get('scan_source') or TV_SRC,
+                'store_source': last.get('ref_source'), 'corroborated': last.get('corroborated')}
+    return {'date': None, 'reconciled': False, 'checked_at': n.isoformat(timespec='seconds'),
+            'label_ar': 'مفيش جلسة اتقارنت في التشغيل ده.', 'last': prev}
 def starta_last_bar():
     """The last date the store's own segment record says Starta supplied a bar for. Read, never assumed."""
     last = ''
@@ -309,7 +324,9 @@ def main():
             ob = next((b for b in (bars.get(c) or []) if str(b[0]) == rd), None)
             if not ob: continue
             cmp_n += 1; cmp_codes.append(c)
-            if abs(ob[4] - r[3]) > 1e-9: diffs.append({'code': c, 'tv_close': r[3], 'starta_close': ob[4], 'diff_pct': round((ob[4] / r[3] - 1) * 100, 2)})
+            # scan_close is the stored scan's close, store_close is the store's close for the same date. Not «Starta»: on a
+            # day Starta really supplies the bar the store close IS Starta's, and ref_source says which one it is here.
+            if abs(ob[4] - r[3]) > 1e-9: diffs.append({'code': c, 'scan_close': r[3], 'store_close': ob[4], 'diff_pct': round((ob[4] / r[3] - 1) * 100, 2)})
         ids = [i for i, e in tv_old.items() if e['fired_at'] == rd]
         kept = sorted(i for i in ids if i in entries and entries[i].get('fire_type') != 'close_tv')
         withdrawn = sorted(i for i in ids if i not in entries)
@@ -482,7 +499,7 @@ def main():
     tab.update({'generated_at': built, 'as_of_close': as_of, 'signals': sig, 'build': build})
     tvf = {'built_at_cairo': built, 'date': tv_date if tv_rows else None, 'chain': chain, 'chain_first': chain[0] if chain else None, 'gap': tv_gap, 'cutoff_cairo': '15:20', 'source': TV_SRC, 'confirmed_by_starta': False, 'volume_basis': (None if not tv_rows else 'tv_final' if all(v.get('volume_basis') == 'tv_final' for v in tv_rows.values()) else 'tv_not_final'),
            'note': 'Closes from the TradingView scan after 15:20 Cairo, one per session, chained right after the last Starta bar. Starta wins per date: its bar replaces the TradingView row and tv_reconcile says what differed. rows = the latest chained session; series = every chained bar per code to append after the Starta bars.',
-           'rows': tv_rows, 'series': tv_series, 'held_for_starta': tv_held, 'reconcile': recon or (ledger.get('tv_reconcile') or [None])[-1]}
+           'rows': tv_rows, 'series': tv_series, 'held_for_starta': tv_held, 'reconcile': _recon_block(recon, ledger, n)}
     for name, obj in (('signals_live_ledger.json', ledger), ('signals_provisional.json', prov_out), ('signals_tab.json', tab), ('tv_close_rows.json', tvf),
                       ('tv_close_hist.json', {'note': 'TradingView post-15:20 scan bar per session date, kept until Starta has the date (then compared and dropped). Rows: [open, high, low, close, volume, update_time_epoch].', 'days': days})):
         write_json(os.path.join(out_dir, name), obj)
