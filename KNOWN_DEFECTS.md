@@ -67,3 +67,19 @@ files and only two of them skip a name they do not recognise.
 
 **Still open:** the page does not yet read it. Until it does, the record is on the store and not
 in front of a reader, which is where this entry started.
+
+## A guard that blocks the repair it made necessary gets bypassed by hand
+
+**Seen:** 17 December 2026, an hour after the per-code guard above landed. The market-level guard
+refused a run for 15 December because the store as a whole ends on 16 December, which is exactly
+the run a code stuck at 14 December needs. Left alone, the first repair would have been made with
+the guard switched off by hand, and after that it is not a guard.
+
+**Now:** `store_extend_session.py DATE --fetch FILE --backfill --codes TWSA` appends the named
+codes only, skips the market-level adjacency check because a repair is by definition a run against
+a store that has moved past DATE, and keeps the per-code check: a named code whose last bar is not
+the session before DATE is refused, so a repair is one step and cannot silently repair a chain. It
+writes `store/backfill_report.json` rather than overwriting the day's `session_extend_report.json`,
+and the report says it was a backfill run.
+
+**Still open:** the page does not read any of it yet.
