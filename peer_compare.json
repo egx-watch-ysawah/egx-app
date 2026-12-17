@@ -1,6 +1,6 @@
 {
  "price_session": "2026-12-17",
- "generated_utc": "2026-12-17T14:15:45Z",
+ "generated_utc": "2026-12-17T15:36:30Z",
  "source": "TradingView scanner egypt/scan (single source, not cross-checked, reuse terms unverified)",
  "expected_session": "2026-12-17",
  "up_to_date": true,
@@ -192,7 +192,7 @@
    "feed_industry": "Pulp & Paper",
    "price_session": "2026-12-17",
    "price": 0.298,
-   "pb": 1.39,
+   "pb": 1.38,
    "pe": null,
    "n_pb": 3,
    "median_pb": 3.72,
@@ -219,7 +219,7 @@
    "quality_reason": null,
    "pe_secondary": false,
    "note": "The feed has no own P/E for this stock.",
-   "card_price_note": "card price 0.299 on 2026-12-16; this row is the live scan session 2026-12-17"
+   "card_price_note": "card price 0.298 on 2026-12-17; this row is the live scan session 2026-12-17"
   },
   "COMI": {
    "group": "Regional Banks",
@@ -6163,10 +6163,10 @@
    "feed_industry": "Containers/Packaging",
    "price_session": "2026-12-17",
    "price": 1.2,
-   "pb": 3.49,
+   "pb": 3.43,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 1.39,
+   "median_pb": 1.38,
    "vs_pb": "dearer",
    "range_pb": [
     0.3689,
@@ -6190,17 +6190,17 @@
    "quality_reason": null,
    "pe_secondary": false,
    "note": "The feed has no own P/E for this stock.",
-   "card_price_note": "card price 1.22 on 2026-12-16; this row is the live scan session 2026-12-17"
+   "card_price_note": "card price 1.2 on 2026-12-17; this row is the live scan session 2026-12-17"
   },
   "DTPP": {
    "group": "Packaging (4-name group)",
    "feed_industry": "Containers/Packaging",
    "price_session": "2026-12-17",
    "price": 49.71,
-   "pb": 3.74,
+   "pb": 3.69,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 1.39,
+   "median_pb": 1.38,
    "vs_pb": "dearer",
    "range_pb": [
     0.3689,
@@ -6224,7 +6224,7 @@
    "quality_reason": null,
    "pe_secondary": false,
    "note": "The feed has no own P/E for this stock.",
-   "card_price_note": "card price 50.35 on 2026-12-16; this row is the live scan session 2026-12-17"
+   "card_price_note": "card price 49.71 on 2026-12-17; this row is the live scan session 2026-12-17"
   },
   "RUBX": {
    "group": "Packaging (4-name group)",
@@ -6261,5 +6261,5 @@
    "card_price_note": "card price 13.55 on 2026-12-16; this row is the live scan session 2026-12-17"
   }
  },
- "checked_utc": "2026-12-17T15:15:04Z"
+ "checked_utc": "2026-12-17T15:36:30Z"
 }
