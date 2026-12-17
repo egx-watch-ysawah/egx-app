@@ -1,15 +1,15 @@
 {
- "session_date": "2026-12-16",
- "as_of": "2026-12-16T18:08:01+02:00",
+ "session_date": "2026-12-17",
+ "as_of": "2026-12-17T15:52:59+02:00",
  "picks": [
   {
-   "code": "ICID",
+   "code": "QNBE",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "stop": 17.937
+   "stop": 54.576
   },
   {
    "code": "SNFC",
@@ -18,7 +18,25 @@
     5,
     8
    ],
-   "stop": 11.838
+   "stop": 11.972
+  },
+  {
+   "code": "FWRY",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "stop": 16.867
+  },
+  {
+   "code": "COMI",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "stop": 123.398
   }
  ],
  "notes": []
