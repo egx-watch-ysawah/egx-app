@@ -6,7 +6,7 @@ import {useHeld,isHeld} from './heldcard';
 import {ClosedValuation,ClosedComparison} from './ui2026/ClosedValuation';
 import { dmy } from './ui2026/RangeCard';
 import { tdP, inSessionNow } from './feed';
-import { useLiveQ, useClosedQ } from './ui2026/LivePrice';
+import { useLiveQ, useClosedQ, contOf } from './ui2026/LivePrice';
 import { SummaryTab } from './ui2026/SummaryTab';
 import { FinancialTab } from './ui2026/FinancialTab';
 import React, { useEffect, useState } from 'react';
@@ -527,6 +527,7 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, chart, unNot
     {tab === 't' && !nop ? (CHART_BLOCKED.has(k)?<p className="gd-sum">الشارت والمؤشرات مش معروضة لحد تأكيد بيانات الجلسات.</p>:chart) : null}
     <div className="gd-body">
       {tab === 't' && pmS && Array.isArray(pmS.news_checks_ar) && pmS.news_checks_ar.length ? <button type="button" className="gd-news" onClick={() => setTab(isReviewed(k) && !nop ? 'd' : 'f')}><span>{newsCountLine(pmS.news_checks_ar)}</span><i>‹</i></button> : null}
+      {tab === 't' && !s.nohist && contOf(k) ? <p className="gd-sum" data-continuity-study="1" style={{ borderColor: '#f0c46b' }}>القراءة الفنية دي محسوبة على شموع واقفة عند {(() => { const c = contOf(k); const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(c && c.as_of || '')); return m ? (+m[3]) + '/' + (+m[2]) : ''; })()}: السهم مش بيتداول من يومها، فالأرقام دي بتوصف آخر جلسة اتداول فيها، مش النهارده.</p> : null}
       {tab === 't' && s.nohist ? <p className="gd-sum">القراءة الفنية مش موجودة لأن مفيش تاريخ أسعار للسهم ده عندنا. الشارت والمؤشرات محتاجة جلسات.</p> : null}
       {tab === 't' && !nop && !s.nohist && s.noind ? <p className="gd-sum">{s.jump ? 'القراءة الفنية مش معروضة لأن تاريخ السعر فيه قفزة أكبر من 25%' + jumpWhen(s) + '.' : 'القراءة الفنية مش معروضة للسهم ده دلوقتي.'}</p> : null}
       {/* The banner and the card come from two different sources: the banner from page readiness (!reviewed && !NEW),

@@ -3,7 +3,7 @@ import {ClosedValuation} from './ClosedValuation';
 import React, { useEffect, useState } from 'react';
 import { applyTemplatePb } from '../multiples';
 import { useStatus, useCur } from './StockStatus';
-import { useLiveQ } from './LivePrice';
+import { useLiveQ, contOf } from './LivePrice';
 import { loadSlim, slimOf } from '../rangesSlim';
 import { provisionalView, DIRECTION_WITHHELD_LINE } from '../rangewords';
 import { isLiveCode } from '../livepx';
@@ -162,7 +162,12 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   const pilotBandGap = String(d.code || '').toUpperCase() === 'HDBK';
   const dHlRaw = !pilotBandGap && d && typeof d.headline_ar === 'string' ? d.headline_ar.trim() : '';
   const dHlClaim = /(فوق|تحت|جوه|عند سقف|أعلى من|أقل من)\s*النطاق|النطاق التقريبي|نطاق عريض/.test(dHlRaw);
-  const hlSafe = d && dHlClaim && (String((d as any).status || '') === 'no_range' || !rg) ? (rg ? '' : 'مفيش نطاق لسهم ' + String(d.code || '') + '.') : dHlRaw;
+  // A COMPARISON NEEDS TWO LIVE INPUTS (main, 17 December): where the series behind the band has stopped, the card keeps
+  // both figures visible and withholds the relationship between them. A percentage that compares a stale close to a
+  // price nobody is trading is a conclusion about the market drawn from two dead numbers.
+  const cont = contOf(String(d.code || code || '').toUpperCase()); const suspended = !!cont && !!cont.as_of;
+  const contDateAr = suspended ? (() => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(cont.as_of)); return m ? (+m[3]) + '/' + (+m[2]) : String(cont.as_of); })() : '';
+  const hlSafe = d && dHlClaim && (String((d as any).status || '') === 'no_range' || !rg) ? (rg ? '' : 'مفيش نطاق لسهم ' + String(d.code || '') + '.') : suspended ? '' : dHlRaw;
   // guard: a no_range card never prints a range-method line; only the plain no-method statements (مفيش / من غير نطاق) stay
   const methodWithdrawn = (String((d as any).status || '') === 'no_range' || !rg) && !/^(الطريقة: )?(مفيش|من غير نطاق)/.test(String(d.method_ar || '').trim());
   // Two guards, two different measures, and they are not symmetric on purpose. A price ABOVE the range is
@@ -232,6 +237,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
       {pm != null && price != null && <><div className="dc-pt" style={{ left: X(pm) + '%' }} /><div className="dc-pl" style={{ left: Math.min(88, Math.max(12, X(pm))) + '%' }}><bdi dir="ltr">{f2(price)}</bdi></div></>}
     </div>
     <div className="dc-ax" style={{ position: 'relative', height: 20, display: 'block' }}>{X(rg.high) - X(rg.low) < 24 ? <span style={{ position: 'absolute', left: Math.min(90, Math.max(10, (X(rg.low) + X(rg.high)) / 2)) + '%', transform: 'translateX(-50%)' }}>{f2(rg.low)} إلى {f2(rg.high)}</span> : <><span style={{ position: 'absolute', left: Math.min(94, Math.max(6, X(rg.low))) + '%', transform: 'translateX(-50%)' }}>{f2(rg.low)}</span><span style={{ position: 'absolute', left: Math.min(94, Math.max(6, X(rg.high))) + '%', transform: 'translateX(-50%)' }}>{f2(rg.high)}</span></>}</div></> : null}
+    {suspended ? <div className="dc-v" data-continuity-band="1" style={{ color: '#f0c46b' }}>النطاق ده اتحسب على شموع واقفة عند {contDateAr}، والسعر اللي بنقارن بيه مش سعر تداول، فمفيش مقارنة بينهم.</div> : null}
     {prov && prov.withheld && show && !stl ? <div className="dc-v">{prov.line}</div> : head1 != null ? <div className="dc-v">{T(liveOn ? String(head1).replace(/^السعر /, 'الإقفال ') : head1)}</div> : pilotBandGap ? null : <div className="dc-v">{liveOn ? 'الإقفال' : 'السعر'} {pos} النطاق التقريبي ({f2(rg.low)} إلى {f2(rg.high)}).<span>ده وصف للأرقام الحالية، مش حكم.</span></div>}
     {cardSays && edgeTxt ? <div className="dc-v" data-tag="band_edge">{T(edgeTxt)}</div> : null}
     {!holdNo && !same && price != null && typeof d.price === 'number' ? <p className="dc-ft">الأرقام والسطور تحت محسوبة على سعر {f2(d.price)} يوم {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}{pdt ? <>، والسعر المعروض فوق <bdi dir="ltr">{f2(price)}</bdi> بتاريخ {dateAr(pdt).split(' ').slice(1).join(' ')}</> : null}.</p> : null}
