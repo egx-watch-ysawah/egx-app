@@ -1,6 +1,6 @@
 {
- "date": "2026-12-16",
- "extended_count": 221,
+ "date": "2026-12-17",
+ "extended_count": 219,
  "extended": {
   "AALR": "TradingView chart fetch",
   "ABUK": "tv_close_hist.json",
@@ -46,7 +46,6 @@
   "CCRS": "TradingView chart fetch",
   "CEFM": "TradingView chart fetch",
   "CERA": "TradingView chart fetch",
-  "CFGH": "TradingView chart fetch",
   "CICH": "TradingView chart fetch",
   "CIEB": "tv_close_hist.json",
   "CIRA": "TradingView chart fetch",
@@ -64,7 +63,6 @@
   "DSCW": "tv_close_hist.json",
   "DTPP": "TradingView chart fetch",
   "EALR": "TradingView chart fetch",
-  "EASB": "TradingView chart fetch",
   "EAST": "tv_close_hist.json",
   "EBSC": "TradingView chart fetch",
   "ECAP": "TradingView chart fetch",
@@ -188,7 +186,6 @@
   "RMDA": "tv_close_hist.json",
   "ROTO": "TradingView chart fetch",
   "RREI": "TradingView chart fetch",
-  "RUBX": "TradingView chart fetch",
   "SAUD": "TradingView chart fetch",
   "SCEM": "tv_close_hist.json",
   "SCFM": "TradingView chart fetch",
@@ -208,6 +205,7 @@
   "TANM": "TradingView chart fetch",
   "TAQA": "tv_close_hist.json",
   "TMGH": "tv_close_hist.json",
+  "TWSA": "TradingView chart fetch",
   "TYCN": "TradingView chart fetch",
   "UBEE": "TradingView chart fetch",
   "UEFM": "TradingView chart fetch",
@@ -226,14 +224,16 @@
  },
  "created_count": 0,
  "created": {},
- "excluded_count": 7,
+ "excluded_count": 9,
  "excluded": {
-  "BQDC": "source returns 33 bars, under the 60-bar store floor",
-  "CPCI": "move +12.2% vs previous close 434.13 (not reconciled)",
-  "ELNA": "no row for 2026-12-16 in the fetch",
-  "HALN": "source returns 42 bars, under the 60-bar store floor",
-  "MLIC": "source returns 10 bars, under the 60-bar store floor",
-  "MPRC": "move -24.9% vs previous close 38.05 (not reconciled)",
-  "TWSA": "move +14.7% vs previous close 6.19 (not reconciled)"
+  "BQDC": "source returns 34 bars, under the 60-bar store floor",
+  "CFGH": "no row for 2026-12-17 in the fetch",
+  "CPCI": "store ends 2026-12-15, not 2026-12-16, so appending 2026-12-17 would skip 2026-12-16",
+  "EASB": "fetch disagrees with stored close on 2026-12-16",
+  "ELNA": "store ends 2026-12-10, not 2026-12-16, so appending 2026-12-17 would skip 2026-12-16",
+  "HALN": "source returns 43 bars, under the 60-bar store floor",
+  "MLIC": "source returns 11 bars, under the 60-bar store floor",
+  "MPRC": "store ends 2026-12-10, not 2026-12-16, so appending 2026-12-17 would skip 2026-12-16",
+  "RUBX": "fetch disagrees with stored close on 2026-12-16"
  }
 }
