@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T14:35:40+02:00",
+ "generated_at": "2026-12-17T14:45:43+02:00",
  "session_date": "2026-12-17",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 220,
+ "checked": 219,
  "entries": [
   {
    "code": "ACTF",
@@ -21,11 +21,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 1.94,
-   "live_price": 1.91,
+   "live_price": 1.9,
    "print_time": "2026-12-17T11:53:21+02:00",
    "seen_at": "2026-12-17T14:28:31+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 30.0
+   "state": "مبدئية",
+   "rsi": 29.4
   },
   {
    "code": "ADCI",
@@ -34,11 +34,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 221.5,
-   "live_price": 211.0,
+   "live_price": 210.49,
    "print_time": "2026-12-17T10:59:12+02:00",
    "seen_at": "2026-12-17T14:25:10+02:00",
    "state": "مبدئية",
-   "rsi": 27.9
+   "rsi": 27.6
   },
   {
    "code": "AMIA",
@@ -60,11 +60,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 2.05,
-   "live_price": 2.03,
+   "live_price": 2.04,
    "print_time": "2026-12-17T11:52:42+02:00",
    "seen_at": "2026-12-17T14:29:41+02:00",
-   "state": "مبدئية",
-   "rsi": 29.8
+   "state": "رجع فوق 30",
+   "rsi": 30.5
   },
   {
    "code": "KZPC",
@@ -73,11 +73,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 9.09,
-   "live_price": 8.9,
+   "live_price": 8.89,
    "print_time": "2026-12-17T11:33:33+02:00",
    "seen_at": "2026-12-17T14:25:06+02:00",
    "state": "مبدئية",
-   "rsi": 29.3
+   "rsi": 29.2
   },
   {
    "code": "LUTS",
@@ -99,11 +99,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 26.03,
-   "live_price": 25.6,
+   "live_price": 25.31,
    "print_time": "2026-12-17T11:41:43+02:00",
    "seen_at": "2026-12-17T14:27:35+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 30.5
+   "state": "مبدئية",
+   "rsi": 29.7
   },
   {
    "code": "NIPH",
@@ -112,11 +112,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 219.99,
-   "live_price": 212.1,
+   "live_price": 212.61,
    "print_time": "2026-12-17T11:33:28+02:00",
    "seen_at": "2026-12-17T14:28:04+02:00",
    "state": "مبدئية",
-   "rsi": 29.1
+   "rsi": 29.2
   },
   {
    "code": "OLFI",
@@ -125,11 +125,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 18.97,
-   "live_price": 18.87,
+   "live_price": 18.9,
    "print_time": "2026-12-17T12:41:16+02:00",
    "seen_at": "2026-12-17T14:29:35+02:00",
-   "state": "مبدئية",
-   "rsi": 29.9
+   "state": "رجع فوق 30",
+   "rsi": 30.3
   },
   {
    "code": "RKAZ",
@@ -138,11 +138,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 3.36,
-   "live_price": 3.35,
+   "live_price": 3.3,
    "print_time": "2026-12-17T12:02:35+02:00",
    "seen_at": "2026-12-17T14:25:10+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 30.4
+   "state": "مبدئية",
+   "rsi": 29.4
   },
   {
    "code": "SCFM",
@@ -151,11 +151,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 180.0,
-   "live_price": 180.0,
+   "live_price": 177.81,
    "print_time": "2026-12-17T13:40:24+02:00",
    "seen_at": "2026-12-17T14:25:10+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 30.3
+   "state": "مبدئية",
+   "rsi": 29.2
   }
  ],
  "pending": {}
