@@ -1,4 +1,4 @@
-import { tdA, tdW } from './feed';
+import { arDate } from './feed';
 import React, { useEffect, useState } from 'react';
 import { Use } from './scen_core';
 import { NEW, PVN, usePage } from './page';
@@ -36,7 +36,7 @@ export function ScenarioBlock({ s }: { s: any }) {
           <Plan3 s={s} />
           <p className="eg-note">{p.mode === 'pullback' ? 'الصندوق بيوصف مستوى تراجع للسعر مش شراء بالسعر الحالي. الوصول للمستوى لوحده مش معناه إن الصورة اتغيرت.' : 'الصندوق بيوصف مستوى اختراق للسعر مش شراء بالسعر الحالي. المستوى ده أعلى سعر خلال اليوم في آخر 20 جلسة (شامل الجلسة الأخيرة في البيانات)، أما إشارة "اختراق" فبتتحقق لما الإقفال يعدي أعلى إقفال في الـ20 جلسة قبله، فممكن تظهر والسعر لسه تحت المستوى المعروض. والاختراق من غير حجم أعلى من المعتاد ضعيف الدلالة.'}</p>
         </Det>
-        {s.fire.length > 0 && <div className="eg-fire">إشارة جديدة {tdW(s.date, s.date)}: {s.fire.map((f: string) => RULE_AR[f] || f).join(' + ')}{(s.fire.some((f: string) => /breakout/.test(f)) && s.volx) ? ' (الحجم الفعلي ' + Math.round(s.volx*100) + '% من المعتاد)' : ''}{!s.votes.trend ? '. السعر لسه تحت متوسط 200 جلسة.' : ''}</div>}
+        {s.fire.length > 0 && <div className="eg-fire">إشارة جديدة يوم {arDate(s.date)}: {s.fire.map((f: string) => RULE_AR[f] || f).join(' + ')}{(s.fire.some((f: string) => /breakout/.test(f)) && s.volx) ? ' (الحجم الفعلي ' + Math.round(s.volx*100) + '% من المعتاد)' : ''}{!s.votes.trend ? '. السعر لسه تحت متوسط 200 جلسة.' : ''}</div>}
         <Det title="طريقة حساب السيناريو والمخاطرة"><Use>تفهم الأرقام جاية منين وتتأكد منها.</Use><Ex>{X.plan(s)}</Ex></Det>
       </>}
     {!thin && has && <p className="eg-note eg-foot">قراءة تاريخية للسعر والتذبذب، مش نصيحة ولا توقع. السعر ممكن يتخطى أي مستوى بفجوة. المؤشرات مشتقة من نفس الأسعار فمش أدلة مستقلة.</p>}

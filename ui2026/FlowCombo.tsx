@@ -57,7 +57,7 @@ function FlowComboBody({ k }: { k: string }) {
   return <>{hd}<div className="sm-card fc"><style>{CSS}</style>
     {c.test ? <div className="fc-test">اختبار فقط: حالة مفروضة ({s}) مش حالة السهم الحقيقية</div> : null}
     <div className="fc-hist">ده تاريخ أيام فاتت كانت فيها نفس الحالة. مش توقع ومش توصية.</div>
-    <div className="fc-td"><b>حالة النهارده ({arD(t.date)}):</b> {cnt === 0 ? 'مفيش شرط اتحقق.' : <>اتحقق {L(cnt)} من {L(3)} شروط: {s.split('').map(x => NAMES[x]).join(' و')}.</>}</div>
+    <div className="fc-td"><b>حالة {arD(t.date)}:</b> {cnt === 0 ? 'مفيش شرط اتحقق.' : <>اتحقق {L(cnt)} من {L(3)} شروط: {s.split('').map(x => NAMES[x]).join(' و')}.</>}</div>
     <div className="fx-cs">{['A', 'B', 'C'].map(x => <span key={x} className={'fx-c ' + (s.includes(x) ? 'y' : 'n')}>{s.includes(x) ? '✓' : '✗'} {NAMES[x]}</span>)}</div>
     {cnt === 0 ? <CondCounts combos={c.combos} /> : null}
     {cnt === 0 || !b ? <div className="fx-na"><b>الصفحة بتستنى</b><span>النهارده مفيش شرط اتحقق، فمفيش حساب. الصفحة بتستنى لحد ما يتحقق شرط.</span></div> : <>
