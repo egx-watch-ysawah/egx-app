@@ -56,7 +56,13 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   const head = <><div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}><h3 style={{ margin: 0, fontSize: 17, color: '#e6e9ee' }}>نتيجتنا</h3><button type="button" aria-expanded={info} onClick={() => setInfo(v => !v)} style={{ minHeight: 44, padding: '0 12px', borderRadius: 10, border: '1px solid #2b323c', background: 'transparent', color: '#25b896', font: 'inherit', fontSize: 13, cursor: 'pointer' }}>إيه هو النطاق؟</button></div>{info ? <p style={{ margin: '4px 0 8px', fontSize: 13, lineHeight: 1.8, color: '#e6e9ee', background: '#0b0f12', border: '1px solid #1e252f', borderRadius: 10, padding: '8px 10px' }}>النطاق: حد أدنى وحد أعلى لسعر السهم، بنحسبهم من مقارنة السهم بشركات شبهه، أو من أرقامه هو لو مفيش شركات شبهه. مش سعر هيحصل أكيد ومش توصية.</p> : null}</>;
   // The ledger's counters leave out fires whose close is still قيد التأكيد (price_unconfirmed); the rows include them.
   // One number per reader: the counters, and the excluded fires are named rather than dropped.
-  const rcOk = !!(RC && isN(RC.total_matured) && isN(RC.total_hits) && RC.total_hits <= RC.total_matured);
+  // A count with no date reads as current, and this card carried one for five days: 5 من 22 with nothing saying the
+  // figures were from 12 December. So the date is part of the count, not an extra: no as_of, no count, and the card says
+  // why instead of printing an undated number. Same form as فرص بعد الإقفال, which dates its own line.
+  const rcHasCounts = !!(RC && isN(RC.total_matured) && isN(RC.total_hits) && RC.total_hits <= RC.total_matured);
+  const rcAsOf = RC ? arD(RC.as_of || '') : '';
+  const rcSession = RC ? arD(RC.session_date || '') : '';
+  const rcOk = rcHasCounts && !!rcAsOf;
   const sigCounted = rcOk ? (RC!.total_matured as number) : 0;
   const sigResolved = rcOk ? (RC!.total_hits as number) : 0;
   const sigWorked = sigResolved;
@@ -64,10 +70,13 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   const sigPending = RC && isN(RC.total_pending) ? (RC.total_pending as number) : 0;
   const sigMin = RC && isN(RC.min_for_verdict) && (RC.min_for_verdict as number) > 0 ? (RC.min_for_verdict as number) : 30;
   const sigMethod = RC && typeof RC.method_note_ar === 'string' && RC.method_note_ar.trim() ? RC.method_note_ar : null;
-  const sigBlock = RC === undefined ? null : !rcOk
+  const sigBlock = RC === undefined ? null : !rcHasCounts
     ? <p style={{ fontSize: 13, color: '#b4bac4', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>إشارات شرارة: لسه مفيش إشارات مسجلة.</p>
+    : !rcOk
+    ? <p style={{ fontSize: 13, color: '#b4bac4', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>إشارات شرارة: الأرقام موجودة بس من غير تاريخ، فمش بنعرضها. رقم من غير تاريخ بيتقري كأنه النهارده.</p>
     : <div style={{ margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>
-        <p style={{ fontSize: 13, color: '#e6e9ee', margin: '0 0 6px' }}>إشارات شرارة: <bdi dir="ltr">{T(sigResolved)}</bdi> من <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة اتقيّمت</p>
+        <p style={{ fontSize: 13, color: '#e6e9ee', margin: '0 0 2px' }}>إشارات شرارة: <bdi dir="ltr">{T(sigResolved)}</bdi> من <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة اتقيّمت</p>
+        <div style={{ ...sm, marginBottom: 6 }}>آخر تحديث للنتيجة {rcAsOf}{rcSession ? <> · آخر جلسة تداول {rcSession}</> : null}</div>
         <div style={{ display: 'flex', gap: 8 }}>
           <div style={box}><b style={{ ...big, color: '#25b896' }}>{T(sigWorked)}</b><span style={sm}>طلعت صح</span></div>
           <div style={box}><b style={{ ...big, color: '#de575b' }}>{T(sigFailed)}</b><span style={sm}>طلعت غلط</span></div>
@@ -124,7 +133,7 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   const foot2 = <>{startLine}<p style={note}>سعر النطاق من <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(en[0].price_date)}.</p><p style={note}>مش توصية بشراء أو بيع.</p></>;
   const oneLine = <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} style={{ width: '100%', minHeight: 48, display: 'flex', alignItems: 'center', gap: 10, background: 'transparent', border: 0, padding: 0, color: '#e6e9ee', font: 'inherit', cursor: 'pointer', textAlign: 'start' }}>
     <b style={{ fontSize: 17 }}>نتيجتنا</b>
-    <span style={{ flex: 1, fontSize: 13, color: '#b4bac4' }}><bdi dir="ltr">{nT}</bdi> سهم نطاقه اتسجل، {nR === 0 ? 'ولسه مفيش ولا سهم منهم عدّى عليه 20 جلسة' : <>واتحسم <bdi dir="ltr">{nR}</bdi> منهم بعد 20 جلسة</>}{rcOk ? <> · <bdi dir="ltr">{T(sigResolved)}</bdi> من <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة اتقيّمت</> : null}</span>
+    <span style={{ flex: 1, fontSize: 13, color: '#b4bac4' }}><bdi dir="ltr">{nT}</bdi> سهم نطاقه اتسجل، {nR === 0 ? 'ولسه مفيش ولا سهم منهم عدّى عليه 20 جلسة' : <>واتحسم <bdi dir="ltr">{nR}</bdi> منهم بعد 20 جلسة</>}{rcOk ? <> · <bdi dir="ltr">{T(sigResolved)}</bdi> من <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة اتقيّمت <span style={{ color: '#a5aab2', whiteSpace: 'nowrap' }}>(آخر تحديث {rcAsOf})</span></> : null}</span>
     <span aria-hidden="true" style={{ color: '#25b896', fontSize: 16 }}>{open ? '⌃' : '⌄'}</span></button>;
   return <section style={{ ...card, padding: open ? card.padding : '4px 14px' }} aria-label="نتيجتنا">
     {!open ? oneLine : <>
@@ -139,7 +148,7 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
         <p style={{ margin: '8px 0 0', color: '#a5aab2' }}>الـ<bdi dir="ltr">{min}</bdi> دي الحد اللي بنحكم عنده في كل مجموعة، عشان الرقم يبقى له معنى.</p>
         <p style={{ margin: '8px 0 0', color: '#a5aab2' }}>الحكم على الإشارة بيتحسب من الإقفال: صح لو السعر قفل على +5% أو أكتر قبل -5%، وغلط لو العكس، خلال 20 جلسة من ظهورها.</p>
         {foot2}
-        <p style={{ margin: '4px 0 0', color: '#a5aab2' }}>آخر تحديث للنتيجة: {dmy(RC && RC.as_of)}{RC && RC.session_date ? <> · آخر جلسة تداول: {dmy(RC.session_date)}</> : null}</p>
+        <p style={{ margin: '4px 0 0', color: '#a5aab2' }}>آخر تحديث للنتيجة: {rcAsOf}{rcSession ? <> · آخر جلسة تداول: {rcSession}</> : null}</p>
       </div> : null}
       <p style={{ fontSize: 13, color: '#e6e9ee', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>النطاقات: <bdi dir="ltr">{T(nR)}</bdi> من <bdi dir="ltr">{T(nT)}</bdi> نطاق اتقيّم</p>
       {visual}
