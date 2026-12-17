@@ -220,6 +220,14 @@ def has_box(root, code):
         return False
 
 
+# Pages that own a news box even when the window is empty: complete study pages (33-40 fields) that
+# never had the news field, so a reader sees a gap where a fact belongs. The four thin pages missing the
+# box too - ELWA, IRON, KWIN, RKAZ - are not here on purpose: they carry 20-21 fields and their news box
+# comes with the rest of the page from the batch that builds them. The run's accounting keeps them named
+# until then.
+EMPTY_BOX_CODES = {'EHDR', 'GOUR', 'OLFI', 'SIPC'}
+
+
 def has_note(root, code):
     """Whether the page carries a hand-written note in the news field and no box. Such a page is skipped and
     named in the run summary: a count would not let anyone check the pages that were skipped."""
@@ -417,6 +425,11 @@ def main():
                     summary(w)
                     skipped.append(('wide feed did not map its disclosures', code))
                     continue
+                empty_ok = True
+            if not items and not has_box(a.root, code) and code in EMPTY_BOX_CODES:
+                # A complete page with no news field at all: the pull gives it the box, and the box states the
+                # day it was checked rather than the day of the newest disclosure anywhere, so the sentence
+                # reads the same in a month: checked, nothing inside the window.
                 empty_ok = True
             res = build(code, items, now, a.max_items, a.days, held_newest(a.root, code), empty_ok)
             if res is None:
