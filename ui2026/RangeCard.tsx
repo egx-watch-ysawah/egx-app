@@ -159,10 +159,19 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
 }
 
 // One line on a stock page: where the range was set, the price then, and the price now (last confirmed close).
-function LegacyRangeLine({ code }: { code: string; now?: number; nowDate?: string }) {
+function LegacyRangeLine({ code, nowDate }: { code: string; now?: number; nowDate?: string }) {
   const f = useLedger(); const stx = useStatus(code);
   const [slim, setSlim] = useState<any>(null); useEffect(() => { let on = true; loadSlim().then(x => on && setSlim(x)); return () => { on = false; }; }, []);
-  const conf = slimOf(slim, code); const confTxt = conf && typeof conf.confidence_ar === 'string' ? conf.confidence_ar.trim() : '';
+  const conf = slimOf(slim, code); const confRaw = conf && typeof conf.confidence_ar === 'string' ? conf.confidence_ar.trim() : '';
+  // A served slim can be a session behind the page (a derived file held back by the data commit). This patch touches
+  // ONE thing: a stale or undated row no longer prints a confidence claim. The withholding decision below (noRangeNow)
+  // is deliberately unchanged, because relaxing a hold on a missing or different date is the unsafe direction; using a
+  // verified current range to release it is a separate change with its own approval (18 Dec 2026).
+  const confDate = conf ? String((conf as any).price_date || (conf as any).as_of || '') : '';
+  const confFresh = !!(confDate && nowDate && confDate === String(nowDate));
+  // Suppressed, not dated: a stale or undated row may not put a confidence claim in front of a reader. Three call
+  // sites pass no date at all, and an unknown date is treated as unverified rather than as today's.
+  const confTxt = confFresh ? confRaw : '';
   if (!f || !Array.isArray(f.entries)) return null;
   const es = f.entries.filter(e => e && e.code === code).sort((a, b) => (a.published_at < b.published_at ? 1 : -1));
   const e = es[0]; if (!e || e.status === 'excluded_event' || !e.range || !isN(e.price_at_publish)) return null;
