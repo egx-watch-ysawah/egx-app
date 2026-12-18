@@ -63,6 +63,139 @@ def store_state(root):
     return {"rows": len(rows), "as_of_max": max(dates) if dates else None}
 
 
+def _iter_rows(rows):
+    """Both files carry `rows` as an object keyed by code; accept a list too so a shape change reports instead of crashing."""
+    if isinstance(rows, dict):
+        return [(code, row) for code, row in rows.items() if isinstance(row, dict)]
+    if isinstance(rows, list):
+        return [(str((row or {}).get("code") or i), row) for i, row in enumerate(rows) if isinstance(row, dict)]
+    return []
+
+
+def _read_json(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except Exception:
+        return None
+
+
+def _row_date(value):
+    return value if isinstance(value, str) and len(value) == 10 else None
+
+
+def store_row_dates(root):
+    """Each code's own store row date. This is the price date the page prints (`t.date`, "الأسعار إقفال ...")."""
+    data = _read_json(os.path.join(root, "store", "index.json")) or {}
+    dates = {}
+    for code, row in _iter_rows(data.get("rows") or {}):
+        dates[code] = _row_date(row.get("date")) or _row_date(row.get("as_of"))
+    return dates
+
+
+def _compare(dates, store_dates, verbose=False, limit=8):
+    """Compare every row to its OWN code's store row, never to the market maximum.
+
+    The market maximum is a context metric: it says what the newest session in the store is, not whether any single
+    card is behind the store row it reads. A card sitting on an older session because its own store row is older is a
+    match, not a lag.
+    """
+    out = {"rows": len(dates), "dated": 0, "match": 0, "lagging": [], "ahead": [], "no_row_date": [], "no_store_row": []}
+    for code, date in dates:
+        if not date:
+            out["no_row_date"].append(code)
+            continue
+        out["dated"] += 1
+        own = store_dates.get(code)
+        if not own:
+            out["no_store_row"].append(code)
+        elif date < own:
+            out["lagging"].append((code, date, own))
+        elif date > own:
+            out["ahead"].append((code, date, own))
+        else:
+            out["match"] += 1
+    if not verbose:
+        out["lagging"] = [(code, date, own) for code, date, own in out["lagging"]]
+    out["lagging"].sort(key=lambda item: item[1])
+    out["ahead"].sort(key=lambda item: item[1], reverse=True)
+    out["limit"] = limit
+    return out
+
+
+def _line(name, tally, file_date, file_key, store_as_of, verbose):
+    text = ("%s: file_date=%s%s rows=%d dated=%d matches_own_store_row=%d lags_own_store_row=%d "
+            "ahead_of_own_store_row=%d no_row_date=%d no_store_row=%d"
+            % (name, file_date or "none", (" (%s)" % file_key) if file_date else "", tally["rows"], tally["dated"],
+               tally["match"], len(tally["lagging"]), len(tally["ahead"]),
+               len(tally["no_row_date"]), len(tally["no_store_row"])))
+    if verbose:
+        if tally["lagging"]:
+            text += " | lagging: " + ", ".join("%s card=%s store=%s" % item for item in tally["lagging"][:tally["limit"]])
+        if tally["ahead"]:
+            text += " | ahead: " + ", ".join("%s card=%s store=%s" % item for item in tally["ahead"][:tally["limit"]])
+        if tally["no_store_row"]:
+            text += " | no store row: " + ", ".join(sorted(tally["no_store_row"])[:tally["limit"]])
+    return text
+
+
+def reverse_staleness(root, store_as_of, stream=sys.stdout, verbose=False, summary_path=None):
+    """Report-only: is any card behind the store row it reads?
+
+    publish_guard answers one direction: a store older than the last completed session fails the build. A store NEWER
+    than the analysis that reads it is the same silence the other way round - on 15 December a store dated 15 December
+    was nearly published over cards computed for 14 December, and nothing in the file would have said so.
+
+    Scope is per code and per field. card_status.json dates its rows with `close_date` and its file with
+    `computed_for`; ranges_slim.json has no file-level date and row dates that legitimately differ from the market
+    maximum (a row keeps its own price date until it is repriced). Each card row is therefore compared to ITS OWN
+    code's store row date - the date the page prints next to the price - and the market maximum is printed as context
+    only. Rows that carry no date and rows whose code has no store row are counted separately, never dropped.
+
+    Nothing here changes the exit code. Output is counts by default: this runs in a public repository, so naming the
+    lagging codes is behind verbose and writing to the step summary is off unless a path is passed explicitly.
+    """
+    store_dates = store_row_dates(root)
+    lines = []
+    context = ("context only, not a lag: market store_as_of_max=%s, store rows older than it=%d, store rows with no date=%d"
+               % (store_as_of, sum(1 for d in store_dates.values() if d and store_as_of and d < store_as_of),
+                  sum(1 for d in store_dates.values() if not d)))
+    if not store_as_of:
+        lines.append("store carries no session date, so no comparison is possible; rows were not counted")
+        lines.append(context)
+    else:
+        cs = _read_json(os.path.join(root, "fairvalue", "card_status.json"))
+        if isinstance(cs, dict):
+            file_date = _row_date(cs.get("computed_for")) or _row_date(cs.get("as_of"))
+            file_key = "computed_for" if _row_date(cs.get("computed_for")) else "as_of"
+            tally = _compare([(code, _row_date(row.get("close_date"))) for code, row in _iter_rows(cs.get("rows") or {})],
+                             store_dates, verbose)
+            lines.append(_line("card_status", tally, file_date, file_key, store_as_of, verbose))
+        else:
+            lines.append("card_status: unreadable at %s" % os.path.join(root, "fairvalue", "card_status.json"))
+        rs = _read_json(os.path.join(root, "fairvalue", "ranges_slim.json"))
+        if isinstance(rs, dict):
+            tally = _compare([(code, _row_date(row.get("price_date"))) for code, row in _iter_rows(rs.get("rows") or {})],
+                             store_dates, verbose)
+            lines.append(_line("ranges_slim", tally, None, None, store_as_of, verbose))
+        else:
+            lines.append("ranges_slim: unreadable at %s" % os.path.join(root, "fairvalue", "ranges_slim.json"))
+        lines.append(context)
+
+    for line in lines:
+        print("publish guard (report only, store_as_of_max=%s): %s" % (store_as_of, line), file=stream)
+    if summary_path:
+        try:
+            with open(summary_path, "a", encoding="utf-8") as fh:
+                fh.write("\n**publish guard - store ahead of analysis (report only, store_as_of_max=%s)**\n\n" % store_as_of)
+                for line in lines:
+                    fh.write("- %s\n" % line)
+        except Exception:
+            pass
+    return lines
+
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
@@ -73,6 +206,10 @@ def main(argv=None):
     ap.add_argument("--event", default=os.environ.get("GITHUB_EVENT_NAME") or "unknown")
     ap.add_argument("--grace-hours", type=int, default=GRACE_HOURS)
     ap.add_argument("--data-steps", default=os.environ.get("PUBLISH_GUARD_DATA_STEPS") or "", help="outcome of the refresh step, when the workflow passes it")
+    # The reverse check is report-only and its output lands in a public repository's Actions log. Counts are the
+    # default; naming the codes, and writing to the step summary, are opt-in so nobody widens the audience by accident.
+    ap.add_argument("--reverse-verbose", action="store_true", help="name the lagging codes (public log) instead of counts only")
+    ap.add_argument("--reverse-summary", default=None, help="path to append the reverse report to, e.g. $GITHUB_STEP_SUMMARY; off by default")
     args = ap.parse_args(argv)
     if args.root_path:
         args.root = args.root_path
@@ -90,6 +227,7 @@ def main(argv=None):
         return 2
 
     as_of = state["as_of_max"]
+    reverse_staleness(args.root, as_of, verbose=args.reverse_verbose, summary_path=args.reverse_summary)
     print("publish guard: event=%s now=%s expected_session=%s store_as_of_max=%s rows=%d data_steps=%s"
           % (args.event, now.strftime("%Y-%m-%dT%H:%M:%SZ"), expected, as_of, state["rows"],
              args.data_steps or "not reported"))
