@@ -35,10 +35,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Ready list and page files must match, first check (fails the build, names the codes)
-        run: python3 test_ready_pages.py . ${{ github.event_name == 'push' && '--allow-unlisted' || '' }}
-      - name: A ready page must not lose a section its peers carry (fails the build, names the code and the key)
-        run: python3 test_page_sections.py .
       - name: Refresh data (keeps old data if the free source fails)
         id: refresh
         if: github.event_name != 'push' && github.event_name != 'workflow_run'
@@ -64,6 +60,13 @@ jobs:
           # the repo keeps one push pattern instead of two.
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
           echo "push failed 3 times"; exit 1
+      - name: Ready list and page files must match, first check (fails the build, names the codes)
+        run: python3 test_ready_pages.py . ${{ github.event_name == 'push' && '--allow-unlisted' || '' }}
+      - name: A ready page must not lose a section its peers carry (fails the build, names the code and the key)
+        run: python3 test_page_sections.py .
+      # The two shape checks that used to sit above the refresh now sit below the data commit: a ready-list mismatch
+      # or a missing section is a shape fault, and on 18 Dec 2026 they could still stop the refresh commit. They run
+      # again below on the tree about to be built, which is the check that matters for the build itself.
       - name: Refresh index data (EGX 30 / EGX 70)
         id: mkidx
         if: (github.event_name != 'push' && github.event_name != 'workflow_run') || hashFiles('idx/index.json') == ''
