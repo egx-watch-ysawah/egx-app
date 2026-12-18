@@ -94,8 +94,9 @@ jobs:
       # regenerates it: a step that regenerates and then compares heals what it is about to inspect. 11 Dec 2026 was
       # one write: a commit changed ranges.json's GIHD row and did not regenerate the slim, and nothing noticed until
       # the next close build had already healed it.
-      - name: 4z. The committed slim is what slim_regen produces (a stale generated file fails the build)
+      - name: 4z. The committed slim against slim_regen, classified none / wording / numeric (reports; the gate is 4zg, after the data commit)
         if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
         run: |
           # Compared against the tree AS COMMITTED, not the working tree. Steps 2 and 4a-4c run before this one and
           # legitimately move the inputs slim_regen reads - the store gains the session's bars, the peer reprice moves
@@ -111,12 +112,52 @@ jobs:
           git archive HEAD studies_rest/studies_rest/pb | tar -x -C "$T"
           git archive HEAD store | tar -x -C "$T"
           python3 scripts/slim_regen.py "$T" > /dev/null
+          # 18 Dec 2026: this used to fail the build here, before the data commit, and on 17 December that cost the
+          # night's closes. It now classifies the difference and leaves the decision to 6b (which file to carry) and
+          # 4zg (which turns the run red after the data is safe). A numeric difference keeps the slim out of the data
+          # commit, because a stale derived price must not reach the site; the store and the verified numbers land
+          # either way. A wording-only difference carries the slim and still turns the run red.
+          rm -f /tmp/slim_class.txt
           if ! cmp -s "$T/committed_slim.json" "$T/fairvalue/ranges_slim.json"; then
-            echo "::error::fairvalue/ranges_slim.json is stale against slim_regen. Run python3 scripts/slim_regen.py . and commit fairvalue/ranges_slim.json in its own commit."
-            python3 -c "import json,sys;a=json.load(open(sys.argv[2]))['rows'];b=json.load(open(sys.argv[1]))['rows'];d=[c for c in b if json.dumps(a.get(c),sort_keys=True)!=json.dumps(b[c],sort_keys=True)];print('rows that differ (%d of %d): %s'%(len(d),len(b),' '.join(d[:30])))" "$T/fairvalue/ranges_slim.json" "$T/committed_slim.json" | tee -a "$GITHUB_STEP_SUMMARY"
-            rm -rf "$T"; exit 1
+            # A TEXT-ONLY ALLOWLIST, not a list of numeric keys: a slim row carries nested objects (range.low/base/high,
+            # mult.*), so a flat key list classifies the most numeric change there is as wording. Only the confidence
+            # keys may change without a number changing; anything else, nested or not, is numeric. A row that exists in
+            # one file and not the other is numeric. If this script fails, no verdict is written and 6b holds the slim:
+            # the failure direction is always "do not publish the derived file".
+            python3 - "$T/fairvalue/ranges_slim.json" "$T/committed_slim.json" > /tmp/slim_class.txt 2>/tmp/slim_diff_rows.txt <<'PY'
+          import json, sys
+          TEXT_ONLY = ('confidence_ar', 'confidence_level')
+          regen = json.load(open(sys.argv[1]))['rows']
+          committed = json.load(open(sys.argv[2]))['rows']
+          def flat(row):
+              out = {}
+              for k, v in row.items():
+                  if isinstance(v, dict):
+                      for kk, vv in v.items():
+                          out[k + '.' + kk] = vv
+                  else:
+                      out[k] = v
+              return out
+          diff = [c for c in set(list(regen) + list(committed))
+                  if json.dumps(regen.get(c), sort_keys=True) != json.dumps(committed.get(c), sort_keys=True)]
+          kinds = set()
+          for c in diff:
+              if (c in regen) != (c in committed):
+                  kinds.add('numeric')
+                  continue
+              a, b = flat(committed.get(c) or {}), flat(regen.get(c) or {})
+              for k in set(list(a) + list(b)):
+                  if json.dumps(a.get(k), sort_keys=True) != json.dumps(b.get(k), sort_keys=True):
+                      text = k in TEXT_ONLY and isinstance(a.get(k, b.get(k)), str) and isinstance(b.get(k, a.get(k)), str)
+                      kinds.add('wording' if text else 'numeric')
+          print('numeric' if 'numeric' in kinds else 'wording')
+          sys.stderr.write('rows that differ (%d of %d): %s\n' % (len(diff), len(committed), ' '.join(diff[:30])))
+          PY
+            echo "::error::fairvalue/ranges_slim.json is stale against slim_regen ($(cat /tmp/slim_class.txt) difference). 4zg fails this run after the data commit; a numeric difference keeps the slim out of the data commit."
+          else
+            echo none > /tmp/slim_class.txt
+            echo "slim: the committed file is exactly what slim_regen produces" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
-          echo "slim: the committed file is exactly what slim_regen produces" | tee -a "$GITHUB_STEP_SUMMARY"
           rm -rf "$T"
       # card_status.json is a generated file, and a committed generated file may not stop a build that has already
       # advanced the store it is generated from. That is what happened on 13 Dec 2026: card_status_gen --check
@@ -127,11 +168,18 @@ jobs:
       # This is NOT 4z's shape on purpose. 4z isolates the committed tree so a clean file is not called stale; that
       # is right for a stale-file gate. Here it would keep the deadlock, because the deadlock is not the comparison:
       # a gate that judges the committed file cannot pass on a day the store advances, whatever tree it reads.
-      - name: 4z3. card_status regenerates for the session being published, and the file it produces is sound
+      - name: 4z3. card_status regenerates for the session being published; an unsound file is flagged and kept out of the data commit (gate 4z3g)
         if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
         run: |
+          # Fail-safe: the flag is written BEFORE the generator runs and removed only when the file passes, so a crash
+          # in the generator keeps card_status out of the data commit instead of carrying an unsound file.
+          S="${{ steps.gate.outputs.session }}"
+          echo unsound > /tmp/card_status_unsound
           python3 scripts/card_status_gen.py . --write
-          python3 -c "import json;d=json.load(open('fairvalue/card_status.json',encoding='utf8'));assert d.get('computed_for'),'no computed_for';assert d.get('rows') and d.get('counts'),'no rows or counts';print('card_status: computed_for %s, %d rows, counts %s'%(d['computed_for'],len(d['rows']),json.dumps(d['counts'],sort_keys=True)))"
+          # computed_for must EQUAL the session being published, not merely be present: a card_status dated to another
+          # session is the stale-gate fault the equality existed to catch (independent review, 18 Dec 2026).
+          python3 -c "import json,sys;d=json.load(open('fairvalue/card_status.json',encoding='utf8'));assert d.get('computed_for')=='$S','computed_for %r is not the session %r'%(d.get('computed_for'),'$S');assert d.get('rows') and d.get('counts'),'no rows or counts';print('card_status: computed_for %s, %d rows, counts %s'%(d['computed_for'],len(d['rows']),json.dumps(d['counts'],sort_keys=True)))" && rm -f /tmp/card_status_unsound || echo "::error::card_status.json is not sound for session $S; it is kept out of the data commit and 4z3g fails the run"
       - name: 5. Ranges, pb cards, slim, multiples
         if: steps.gate.outputs.run == 'true'
         run: |
@@ -176,7 +224,9 @@ jobs:
           python3 scripts/pb_skip_report.py /tmp/pb_reprice_log.json fairvalue/pb_reprice_skips.json | tee /tmp/pb_skip_report.md
           cat /tmp/pb_skip_report.md >> "$GITHUB_STEP_SUMMARY"
       - name: 5b. Price signals (شرارة), after the unconfirmed flags it reads (ranges.json price_unconfirmed)
+        id: signals
         if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
         run: python3 scripts/signals_gen.py
       # Before the data commit, not after it: comeback_check.py writes comeback_report.json, and the data commit is what
       # carries that file. Run after the commit it would be written into no commit at all and would vanish with the runner.
@@ -198,7 +248,10 @@ jobs:
         run: |
           S="${{ steps.gate.outputs.session }}"
           python3 scripts/close_build_check.py "$S"
-          python3 -c "import json,sys;d=json.load(open('fairvalue/card_status.json'));u=json.load(open('fairvalue/ui_inputs.json'));bad=[(n,x.get('computed_for')) for n,x in (('card_status.json',d),('ui_inputs.json',u)) if x.get('computed_for')!='$S'];print('card_status computed_for: '+str(d.get('computed_for')));sys.exit('::error::a file in this build does not claim the session being published: '+repr(bad) if bad else 0)"   # a build that skips the write must fail here instead of serving an old gate
+          # ui_inputs carries the ranges a reader sees, so it still blocks. card_status is a derived index that 4z3
+          # flags and 6b keeps out when it is unsound, and 4z3g turns the run red for it: a derived file must not be
+          # able to withhold independently verified closes (18 Dec 2026).
+          python3 -c "import json,sys;u=json.load(open('fairvalue/ui_inputs.json'));sys.exit('::error::ui_inputs.json does not claim the session being published: '+str(u.get('computed_for')) if u.get('computed_for')!='$S' else 0)"
           node -e "require('fs').writeFileSync('data.ts','export const DATA: any = '+require('fs').readFileSync('data.json','utf8')+';\n')"
           fail=0
           npx tsx test_v92_sigdates.mts > /tmp/test_v92_sigdates.out 2>&1 || { echo "FAILED: test_v92_sigdates"; grep '^FAIL' /tmp/test_v92_sigdates.out | head -5; fail=1; }
@@ -216,11 +269,65 @@ jobs:
           [ -f comeback_report.json ] && git add comeback_report.json
           # The day's market figures publish with the data: the ranges and the inputs they rest on are what a reader
           # reads every session, so a failing card assertion must not hold them back. Only card text waits for step 7b.
-          git add store peer_compare.json flow_signal.json flow_moves.json 'flow_combo_*.json' data.json egx30_level.json idx/spark.json signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json fairvalue/ranges.json fairvalue/ranges_slim.json fairvalue/inputs.json fairvalue/card_status.json fairvalue/ui_inputs.json fairvalue/pb_reprice_skips.json 2>/dev/null || true
+          # What lands here is the store and the numbers verified above. Three derived files are held back when this
+          # run could not verify them, and each has its own gate after this commit (4zg, 4z3g, 5bg) that turns the
+          # run red. Holding a derived file back is the safe direction: the site keeps yesterday's derived file
+          # rather than a wrong one, while the independently verified closes still publish.
+          # Fail closed: only an exact `none` or `wording` verdict stages the slim. Empty, malformed, missing or any
+          # other word holds it back, so a classifier that crashed cannot publish a derived file.
+          SLIM_CLASS=$(tr -d '[:space:]' < /tmp/slim_class.txt 2>/dev/null || true)
+          # REQUIRED versus OPTIONAL, from the contract rather than from taste: a publish is meaningless without the
+          # store, data.json (build.mjs refuses to run without it) and the three files the pages read their numbers
+          # from. A missing required file stops this step BEFORE anything is staged, so a partial data set cannot be
+          # committed by a per-path loop that silently skips what is absent (independent review, 18 Dec 2026).
+          for p in store data.json fairvalue/ranges.json fairvalue/inputs.json fairvalue/ui_inputs.json; do
+            [ -e "$p" ] || { echo "::error::required file missing from the data set: $p"; exit 1; }
+          done
+          # EXPECTED STORE MEMBERS come from store/manifest.json, the store's own contract: every row whose status is
+          # not 'none' must have a file. The codes with no price series are 'none' in that manifest, so they are
+          # excluded by the contract and not by a hardcoded list of three.
+          python3 - <<'PY'
+          import json, os, sys
+          man = json.load(open('store/manifest.json', encoding='utf8'))
+          missing = [r['code'] for r in man['rows'] if r.get('status') != 'none' and not os.path.exists('store/%s.json' % r['code'])]
+          if missing:
+              sys.exit('::error::%d expected store member(s) missing: %s' % (len(missing), ' '.join(sorted(missing)[:30])))
+          print('store members: every non-none manifest row has a file')
+          PY
+          # Paths are added one at a time and only when they exist: a single absent path makes `git add a b c` fail
+          # with "pathspec did not match" and stage NOTHING, which is how a night can commit no data while the log says
+          # "nothing changed in the data" (independent review, 18 Dec 2026).
+          for p in store peer_compare.json flow_signal.json flow_moves.json data.json egx30_level.json idx/spark.json \
+                   tv_close_rows.json tv_close_hist.json fairvalue/ranges.json fairvalue/inputs.json \
+                   fairvalue/ui_inputs.json fairvalue/pb_reprice_skips.json; do
+            [ -e "$p" ] && git add "$p"
+          done
+          for p in flow_combo_*.json; do [ -e "$p" ] && git add "$p"; done
+          case "$SLIM_CLASS" in
+            none|wording) git add fairvalue/ranges_slim.json 2>/dev/null || true ;;
+            *) echo "ranges_slim.json held out of the data commit (verdict: '${SLIM_CLASS:-missing}')" ;;
+          esac
+          if [ -f /tmp/card_status_unsound ]; then echo "card_status held out of the data commit (unsound)"; else git add fairvalue/card_status.json 2>/dev/null || true; fi
+          if [ "${{ steps.signals.outcome }}" = success ]; then git add signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json 2>/dev/null || true; else echo "signals held out of the data commit (signals_gen did not succeed)"; fi
           git diff --cached --quiet && { echo "nothing changed in the data"; exit 0; }
           git commit -q -m "data: close build $S"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
           echo "push failed 3 times"; exit 1
+      # Three gates for the three derived files 6b may have held back. They run after the data commit on purpose:
+      # the run still goes red, and the verified closes are already on their way.
+      - name: 4zg. The slim difference fails this run after the data is committed (a numeric difference kept the slim out of the commit)
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        run: |
+          C=$(cat /tmp/slim_class.txt 2>/dev/null || echo numeric)
+          if [ "$C" != none ]; then echo "::error::fairvalue/ranges_slim.json is stale against slim_regen ($C). Regenerate it and commit it in its own commit; the data commit went out without it."; exit 1; fi
+      - name: 4z3g. An unsound card_status fails this run after the data is committed (it was kept out of the commit)
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        run: |
+          if [ -f /tmp/card_status_unsound ]; then echo "::error::card_status.json was not sound for this session and was kept out of the data commit"; exit 1; fi
+      - name: 5bg. A failed signals write fails this run after the data is committed (the signals files were kept out of the commit)
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        run: |
+          if [ "${{ steps.signals.outcome }}" != success ]; then echo "::error::signals_gen did not succeed; the signals files were kept out of the data commit"; exit 1; fi
       # The card is not the page. dec_ar is written into the page file when the page is built and keeps its own copy
       # of the card's price sentence, so a band the plan withdrew stays printed on the page while the card and the
       # three range files all say it is off (MPCI, 11 Dec 2026). This fails only on that: a page whose card has no
@@ -279,9 +386,18 @@ jobs:
         run: |
           S="${{ steps.gate.outputs.session }}"
           git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
-          # Card text only. fairvalue/ranges.json, ranges_slim.json and inputs.json already went in the data commit
-          # above, and studies_rest holds the pb cards and the study pages these assertions are about.
-          git add fairvalue studies_rest
+          # Card text only, by POSITIVE ALLOWLIST. A broad `git add fairvalue` puts back whatever the data commit held
+          # out (ranges_slim.json, card_status.json, the signals files) and defeats the hold, so every path that may be
+          # staged here is named. Anything added to the card-text set has to be added to this list deliberately.
+          git add studies_rest 2>/dev/null || true
+          for f in fairvalue/card_templates.json fairvalue/market_multiple_cards.json fairvalue/headline_withdrawn.json \
+                   fairvalue/mmc_recorded_reasons.json fairvalue/peer_name_map.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          # Belt and braces: the files the data commit decides are never staged from here, whatever the allowlist grows to.
+          git reset -q -- fairvalue/ranges_slim.json fairvalue/card_status.json fairvalue/ranges.json \
+            fairvalue/inputs.json fairvalue/ui_inputs.json signals_live_ledger.json signals_prelim.json \
+            signals_votes_intraday.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json 2>/dev/null || true
           git diff --cached --quiet && { echo "nothing changed in the card text"; exit 0; }
           git commit -q -m "cards: close build $S"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
