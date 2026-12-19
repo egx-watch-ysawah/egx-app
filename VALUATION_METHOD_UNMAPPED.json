@@ -1,0 +1,1089 @@
+{
+ "what": "Every ready study page whose pb card names no known valuation method. The page therefore carries no valuation_method, and this list is the inventory: each entry quotes the card basis that could not be mapped.",
+ "generated": "2026-12-19",
+ "rule": "valuation_method is derived from the pb card basis. Three bank phrases map (نموذج العائد المطلوب للبنوك -> bank_required_return, P/B (bank) -> bank_pb, جدول البنوك المستخدم من المراجعة -> bank_book_table). Everything else is refused rather than guessed; each entry waits on a ruling.",
+ "mapped_pages": 10,
+ "refused_pages": 216,
+ "refusals": [
+  {
+   "code": "AALR",
+   "reason": "basis does not map to a named method",
+   "basis": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 4.049 (سنة مالية كاملة منتهية 30 يونيو 2026: صافي ربح 26.347 مليون على حوالي 6.51 مليون سهم)"
+  },
+  {
+   "code": "ABUK",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B (peers)"
+  },
+  {
+   "code": "ACAMD",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B من مجموعة إدارة الأصول بالاستيفاء (4 شركات: عضو غير مسمى 0.687 وSEIG 1.82 وBINV 1.92 وODIN 2.92 → q1 1.5368 / وسيط 1.87 / q3 2.17) على قيمة دفترية 0.030 جنيه للسهم (حقوق ملكية 39.91 مليون على 1,324.08 مليون سهم، بيانات الربع التاني 2026، رقم الدفترية غير مستقر)"
+  },
+  {
+   "code": "ACAP",
+   "reason": "basis does not map to a named method",
+   "basis": "none (trailing figure withdrawn; statement rows only)"
+  },
+  {
+   "code": "ACGC",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر القيمة الدفترية من 2.70 لـ 5.82 على القيمة الدفترية 6.3755 جنيه للسهم"
+  },
+  {
+   "code": "ACTF",
+   "reason": "basis does not map to a named method",
+   "basis": "سعر على قيمة دفترية من الربع الأدنى للربع الأعلى لجدول السمسرة والخدمات المالية المستخدم من المراجعة (10 شركات: 1.1175 / 2.63 / 3.6575 مرة)، الوسط اجتهاد مش قاعدة، في القيمة الدفترية للسهم 1.77 (حقوق المساهمين 2.02 مليار في 30 سبتمبر 2026 على 1,142.57 مليون سهم)"
+  },
+  {
+   "code": "ADCI",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E, TTM EPS 19.2417 (FY 2025/26 net 264.7m + Q1 2026/27 28.2m - Q1 2025/26 62.0m = 230.9m on 12,000,000 shares); fiscal year ends 30 June; 5 listed pharma names from QA table 5 (MIPH, OCPH, NIPH excluded, ADCI itself excluded), q1 12.86 / median 13.35 / q3 16.22; run-rate case: Q1 28.2m x 4 = 112.8m, EPS 9.40, band 139.97/150.49/167.23, price 41.3% above"
+  },
+  {
+   "code": "ADPC",
+   "reason": "basis does not map to a named method",
+   "basis": "سعر على قيمة دفترية من الربع الأدنى للربع الأعلى لمجموعة الشركات المقيدة الخسيرة (2.79 / 3.42 / 6.90 مرة)، الوسط اجتهاد مش قاعدة، في القيمة الدفترية للسهم 0.673 (حقوق المساهمين 526 مليون في نهاية 2024 ناقص خسارة النصف الأول 2026 البالغة 195 مليون = حوالي 331 مليون على 491.87 مليون سهم، حسابنا من أرقام منشورة)"
+  },
+  {
+   "code": "ADRI",
+   "reason": "basis does not map to a named method",
+   "basis": "سعر على قيمة دفترية من الربع الأدنى والوسط والربع الأعلى لمكرر القيمة الدفترية لـ 8 شركات مقيدة خسيرة (2.79 / 3.42 / 6.90 مرة)، بيانات سوق 15 ديسمبر 2026 غير مؤكدة من القوائم، الوسط اجتهاد مش قاعدة، في القيمة الدفترية للسهم 0.5436 (حقوق المساهمين 38.2 مليون في نهاية 2024 على 70.27 مليون سهم قبل التوزيع المجاني)"
+  },
+  {
+   "code": "AFMC",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "AIDC",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "AIFI",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B (peers)"
+  },
+  {
+   "code": "AIH",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B x interpolated peer quartiles (n=3 statement-verified peers: NARE 0.7091, BINV 1.8182, ODIN 3.1003, each book from that peer's own statements at 30 Sep 2026 and its 30 Nov 2026 close) on parent BVPS 0.104771 = parent equity 163,246,025 EGP (consolidated 30 Sep 2026, PKF Rashed Badr limited review, QUALIFIED conclusion: Banque Misr did not confirm a 110,552,287 loan balance and a 1,073 credit current account at the subsidiary UE Finance, together 67.7% of parent equity) / 1,558,128,698 shares (note 17, post-split). Price 0.799 (10 Dec 2026 close, live store). Loss-making: 9M26 parent loss 121,705,957; TTM parent loss 164,692,987."
+  },
+  {
+   "code": "AJWA",
+   "reason": "basis does not map to a named method",
+   "basis": "none: مفيش نطاق سعر على القيمة الدفترية (خسارة سنة 2025، ومعظم حقوق الملكية فرق ترجمة عملة، وتحفظ المراجع على الاستمرارية)"
+  },
+  {
+   "code": "ALCN",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E (port operators) 12.2/15.3/18.4 on trailing printed EPS 2.217 (1.9872 - 1.49 + 1.72); the annualised run-rate (2.2933) sits on the sensitivity line, not in the band"
+  },
+  {
+   "code": "ALUM",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 2.9299 (124.2m equity / 42,390,300 shares), reference set = 9 listed companies whose earnings do not give a usable P/E (loss or near-zero profit), one universe, q1 2.741 / median 3.249 / q3 5.894"
+  },
+  {
+   "code": "AMER",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر ربحية على ربح آخر 12 شهر مجمع، ساقين منه من القوائم المجمعة وسنة 2025 من ملخص منشور"
+  },
+  {
+   "code": "AMES",
+   "reason": "basis does not map to a named method",
+   "basis": "أدنى ووسط وأعلى مكرر ربحية لشركتي مستشفيات (24.9 / 33.7 / 42.5 مرة)، عدد قليل فالنطاق من الأدنى للأعلى على ربح سهم 0.2056 (معدل سنوي: ربح 9 شهور 37.7 مليون في 4 على 3 = 50.3 مليون على 244.6 مليون سهم بعد زيادة رأس المال)"
+  },
+  {
+   "code": "AMIA",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B (peers)"
+  },
+  {
+   "code": "AMII",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B x peer min/median/max (n=3, building products; loss-making with positive equity)"
+  },
+  {
+   "code": "AMOC",
+   "reason": "basis does not map to a named method",
+   "basis": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 2.10 (آخر 12 شهر حتى 30 سبتمبر 2026: 625.9 + 3,411.1 - 1,323.9 = 2,713.1 مليون لمساهمي الشركة بعد خصم حصة العاملين والمجلس على نفس الأساس، على 1,291.5 مليون سهم)"
+  },
+  {
+   "code": "AMPI",
+   "reason": "basis does not map to a named method",
+   "basis": "سعر على قيمة دفترية من الربع الأدنى والوسط والربع الأعلى لمكرر القيمة الدفترية لـ 8 شركات مقيدة خسيرة (2.86 / 3.79 / 6.58 مرة)، بيانات سوق 26 نوفمبر 2026 غير مؤكدة من القوائم، الوسط اجتهاد مش قاعدة، في القيمة الدفترية للسهم 0.1047 (حقوق المساهمين 6.98 مليون في نهاية 2025 ناقص خسارة 9 شهور 2026 (3.88 مليون) = حوالي 3.1 مليون، على حوالي 29.6 مليون سهم مشتقة من القيمة السوقية (حسابنا من أرقام منشورة))"
+  },
+  {
+   "code": "APSW",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 0.2455 (22.97m / 93.57m) (stockanalysis, 30 Sep 2026), 3 textile/apparel/home names (thin-peer exception), Q1/median/Q3"
+  },
+  {
+   "code": "ARAB",
+   "reason": "basis does not map to a named method",
+   "basis": "القيمة الدفترية 0.0950 جنيه في مكرر قيمة دفترية 1.61 لـ2.36 مرة (13 شركة تطوير عقاري)"
+  },
+  {
+   "code": "ARCC",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E on TTM EPS from filings"
+  },
+  {
+   "code": "AREH",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B (peers)"
+  },
+  {
+   "code": "ASCM",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E (coverage set)"
+  },
+  {
+   "code": "ASPI",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E on own TTM attributable EPS"
+  },
+  {
+   "code": "ATLC",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر الربحية 8.9 لـ20.0 مرة على ربح سنة 2025 0.5669 جنيه"
+  },
+  {
+   "code": "ATQA",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B (sector peers)"
+  },
+  {
+   "code": "AXPH",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E, FY 2025/26 EPS 104.96 (net profit 524.8m on 5,000,000 shares, year ended 30 June 2026), 5 listed pharma names from QA table 5 (MIPH excluded because its TTM adds back a 220.4m H1 2025 loss, OCPH dropped, NIPH dropped at more than three times the median (53.8 vs 16.0), AXPH itself excluded), q1 15.00 / median 16.00 / q3 18.50"
+  },
+  {
+   "code": "BIGP",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B (peers)"
+  },
+  {
+   "code": "BINV",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر القيمة الدفترية من 0.67 لـ 1.69 على القيمة الدفترية 29.21 جنيه للسهم"
+  },
+  {
+   "code": "BIOC",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E (3 EGX pharma names), own TTM EPS from filings and news"
+  },
+  {
+   "code": "BONY",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "BTFH",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B من 5 شركات مالية على قيمة دفترية 2.25 جنيه للسهم (حقوق ملكية مساهمي الأم حوالي 24.1 مليار على 10,718 مليون سهم بعد زيادة 2026، 30 سبتمبر 2026)"
+  },
+  {
+   "code": "CAED",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E من مجموعة التغطية على ربح سهم سنة 2025/2026 الفعلية (المنتهية 31 أغسطس 2026) بدون رد المخصص = 0.275 (ربح السنة 12.6 مليون ناقص رد مخصصات 9.3 مليون = 3.3 مليون، على 12 مليون سهم)"
+  },
+  {
+   "code": "CCAP",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E من مجموعة التغطية على ربح سهم سنة 2025 بعد حقوق الأقلية وبدون بند المخصص = 0.22 (918.8 مليون على 4,226.5 مليون سهم). الأساس سنة مالية كاملة 2025 مقارنة بسعر نوفمبر 2026"
+  },
+  {
+   "code": "CCRS",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B (peers)"
+  },
+  {
+   "code": "CEFM",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر الربحية من 9.76 لـ 15.77 على ربح السهم 9.06 جنيه"
+  },
+  {
+   "code": "CERA",
+   "reason": "basis does not map to a named method",
+   "basis": "reference-set P/E (app coverage set 8.9 / 13.7 / 20.0; no ceramic name in our coverage carries a P/E), TTM EPS 0.01419 on 1,078.125m shares"
+  },
+  {
+   "code": "CFGH",
+   "reason": "basis does not map to a named method",
+   "basis": "مضاعف القيمة الدفترية 1.308 لـ 2.94 مرة (الربع الأول والربع الأعلى لـ 4 شركات قابضة مالية) على قيمة دفترية 0.1017 دولار من قوائم 30 يونيو 2026"
+  },
+  {
+   "code": "CICH",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر ربحية 17.77 لـ 20.01 مرة (الربع الأول والربع الأعلى لـ 5 شركات مالية غير مصرفية) على ربح السهم 1.6460"
+  },
+  {
+   "code": "CIEB",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "CIRA",
+   "reason": "basis does not map to a named method",
+   "basis": "coverage-set P/E 8.9/13.7/20.0, adjusted FY EPS 1.7001 (reported 1,123.1m less the 132.3m pre-tax bargain-purchase gain, 582.79m shares)"
+  },
+  {
+   "code": "CLHO",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E (3 hospital peers), reported EPS TTM to Jun 2026"
+  },
+  {
+   "code": "CNFN",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر ربحية 18.32 لـ 24.87 مرة (الربع الأول والربع الأعلى لـ 4 شركات مالية غير مصرفية) على ربح السهم 0.2126 لآخر 12 شهر"
+  },
+  {
+   "code": "COMI",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "COPR",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 0.1584 (249.7m equity / 1,576,642,320 shares), 6 listed developers at 3 December 2026 closes, q1 1.725 / median 1.845 / q3 1.965"
+  },
+  {
+   "code": "COSG",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 0.7026 (438.4m parent equity / 624.0m shares), reference set = 8 listed loss-makers (one 9-company universe, this stock excluded), q1 3.188 / median 3.795 / q3 6.576"
+  },
+  {
+   "code": "CPCI",
+   "reason": "basis does not map to a named method",
+   "basis": "نطاق مكرر ربحية من 5 شركات أدوية مقيدة (مضاعفات من بيانات السوق) على ربح السهم 36.26 لآخر 12 شهر (12 شهر حتى سبتمبر 2026)"
+  },
+  {
+   "code": "CPME",
+   "reason": "basis does not map to a named method",
+   "basis": "مضاعف القيمة الدفترية 1.04 لـ 1.42 مرة على 10.8313 جنيه للسهم"
+  },
+  {
+   "code": "CRST",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B (peers)"
+  },
+  {
+   "code": "CSAG",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E (app reference set 8.9/13.7/20.0), TTM EPS 3.9096 on 300m shares"
+  },
+  {
+   "code": "DAPH",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر القيمة الدفترية من 1.37 لـ 1.783 على القيمة الدفترية 24 جنيه للسهم"
+  },
+  {
+   "code": "DGTZ",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "DOMT",
+   "reason": "basis does not map to a named method",
+   "basis": "أدنى ووسط وأعلى مكرر ربحية لجدول الأغذية المستخدم (أولمبيك 9.86 غير مؤكد، جهينة 11.95 من القوائم، إديتا 13.18 محسوب على آخر 12 شهر و9 شهور 2025 فيه مشتقة من ربح السهم)، 3 شركات فالنطاق من الأدنى للأعلى، على ربح سهم آخر 12 شهر مبني من إفصاحات البورصة: سنة 2025 المدققة 161.267 مليون ناقص النصف الأول 2025 (14.666) زائد النصف الأول 2026 (145.361) = 291.963 مليون على 282.61 مليون سهم عدد مارس = 1.0331 جنيه. عدد الأسهم غير محسوم (282.61 أو 346.77 مليون)، وقوائم 9 شهور مش جاهزة: خطاب الشركة 18 نوفمبر 2026 بيقول إن قوائم 9 شهور المنفصلة ومراجعتها مش مخلصة، متوقعة ديسمبر 2026"
+  },
+  {
+   "code": "DSCW",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E app set 8.9/13.7/20.0 on TTM EPS 0.1045 (280.179m / 2,680m shares to 30 Sep 2026)"
+  },
+  {
+   "code": "DTPP",
+   "reason": "basis does not map to a named method",
+   "basis": "coverage-set P/E 8.9 / 13.7 / 20.0, run-rate EPS 7.2388 (9M26 profit 147.611m less 26.0m staff and board share = 121.611m, x 4/3, on 22.4m shares); no listed packaging peer has a usable P/E in the feed"
+  },
+  {
+   "code": "EALR",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 14.0538 (73.08m parent equity / 5.2m shares), reference set = 9 listed companies whose earnings do not give a usable P/E (loss or near-zero profit), one universe, q1 2.741 / median 3.249 / q3 5.894"
+  },
+  {
+   "code": "EASB",
+   "reason": "basis does not map to a named method",
+   "basis": "القيمة الدفترية 1.8523 جنيه في مكرر قيمة دفترية 0.95 لـ3.68 مرة (9 شركات وساطة وخدمات مالية)"
+  },
+  {
+   "code": "EAST",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر الربحية من 8.9 لـ 20 على ربح السهم 4.24 جنيه"
+  },
+  {
+   "code": "EBSC",
+   "reason": "basis does not map to a named method",
+   "basis": "القيمة الدفترية 0.4018 جنيه في مكرر قيمة دفترية 0.96 لـ3.46 مرة (9 شركات وساطة وخدمات مالية)"
+  },
+  {
+   "code": "ECAP",
+   "reason": "basis does not map to a named method",
+   "basis": "سعر على قيمة دفترية من الربع الأدنى والوسط والربع الأعلى لمكرر القيمة الدفترية لـ 8 شركات مقيدة خسيرة (2.79 / 3.42 / 6.90 مرة)، بيانات سوق 15 ديسمبر 2026 غير مؤكدة من القوائم، الوسط اجتهاد مش قاعدة، في القيمة الدفترية للسهم 9.3215 (حقوق المساهمين 563 مليون في نهاية 2025 ناقص خسارة 9 شهور 2026 (65.79 مليون) = حوالي 497.2 مليون، على 53.34 مليون سهم (حسابنا من أرقام منشورة))"
+  },
+  {
+   "code": "EDFM",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر الربحية من 11.75 لـ 15.89 على ربح السهم 36.56 جنيه"
+  },
+  {
+   "code": "EEII",
+   "reason": "basis does not map to a named method",
+   "basis": "سعر على قيمة دفترية: ربح السهم المتكرر طالع تحت الصفر تقريبا (صافي ربح 9 شهور للمساهمين 56.6 مليون ناقص مكسب بيع الأصول بعد الضريبة حوالي 63 مليون = حوالي 6 مليون خسارة متكررة)، فمكرر الربحية مش صالح، واستخدمنا مكرر القيمة الدفترية لمجموعة الشركات الخسيرة (2.69 / 3.36 / 6.78 مرة) على القيمة الدفترية للسهم 0.93 جنيه"
+  },
+  {
+   "code": "EFIC",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B (peers)"
+  },
+  {
+   "code": "EFID",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر الربحية من 8.9 لـ 20 على ربح السهم 1.66 جنيه (آخر 12 شهر، بعد حصة العاملين)"
+  },
+  {
+   "code": "EFIH",
+   "reason": "basis does not map to a named method",
+   "basis": "forward P/E on 2026E (one broker), payment-peer multiples; DCF as reference only"
+  },
+  {
+   "code": "EGAL",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر الربحية من 8.9 لـ 20 على ربح السهم 35.03 جنيه"
+  },
+  {
+   "code": "EGAS",
+   "reason": "basis does not map to a named method",
+   "basis": "app EGX non-financial coverage reference (p25 8.9 / median 13.7 / q3 20.0, n=36) on TTM EPS 2.551 (audited FY25 version)"
+  },
+  {
+   "code": "EGCH",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "EGREF",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "EGSA",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر ربحية مرجعي 8.9 لـ 20.0 مرة على ربح السهم 1.4216 لآخر 12 شهر"
+  },
+  {
+   "code": "EGTS",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 0.4731 (feed, Q1 2026), reference set 18 real-estate and hotel names, Q1/median/Q3"
+  },
+  {
+   "code": "EHDR",
+   "reason": "basis does not map to a named method",
+   "basis": "القيمة الدفترية 1.0406 جنيه في مكرر قيمة دفترية 1.61 لـ2.37 مرة (12 شركة تطوير عقاري)"
+  },
+  {
+   "code": "ELEC",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B: من 1 مرة القيمة الدفترية (1.08 جنيه، حقوق مساهمي الأم 3,577.7 مليون على 3,313.5 مليون سهم) لحد مضاعف السويدي إليكتريك 3.53 مرة، نقطتين مرجع من عندنا مش مجموعة شركات مقارنة"
+  },
+  {
+   "code": "ELKA",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "ELNA",
+   "reason": "basis does not map to a named method",
+   "basis": "نطاق مضاعف قيمة دفترية من 5 شركات أغذية مقيدة (جدول الشركات المقارنة؛ جهينة بس المقروءة من قوائمها والباقي غير مؤكد) على القيمة الدفترية للسهم 2.9313 (حقوق الملكية 23.054 مليون / 7.865 مليون سهم، 30 يونيو 2026). الشركة بدون مبيعات وبتحقق خسائر"
+  },
+  {
+   "code": "ELSH",
+   "reason": "basis does not map to a named method",
+   "basis": "القيمة الدفترية 6.2272 جنيه في مكرر قيمة دفترية 1.61 لـ2.37 مرة (12 شركة تطوير عقاري)"
+  },
+  {
+   "code": "ELWA",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "EMFD",
+   "reason": "basis does not map to a named method",
+   "basis": "none (trailing figure withdrawn pending the FY2025 consolidated income statement)"
+  },
+  {
+   "code": "ENGC",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B x peer min/median/max (n=3, labelled; feed)"
+  },
+  {
+   "code": "EOSB",
+   "reason": "basis does not map to a named method",
+   "basis": "القيمة الدفترية 0.4110 جنيه في مكرر قيمة دفترية 0.95 لـ3.36 مرة (9 شركات وساطة وخدمات مالية)"
+  },
+  {
+   "code": "EPCO",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 1.71 (equity 72.94m / 42.57m shares, 30 Jun 2026), 7 food and agri names, Q1/median/Q3"
+  },
+  {
+   "code": "ETEL",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر ربحية مرجعي 8.9 لـ 20.0 مرة على ربح السهم 17.553 لآخر 12 شهر"
+  },
+  {
+   "code": "ETRS",
+   "reason": "basis does not map to a named method",
+   "basis": "references-only P/E band (ALCN 14.27, Pipavav 15.67; n=2) on attributable TTM EPS 0.885"
+  },
+  {
+   "code": "FIRE",
+   "reason": "basis does not map to a named method",
+   "basis": "recorded point only: company is restating its accounts since inception and has filed no statements for FY2025 or any 2026 quarter, so no earnings or book basis exists at any confidence"
+  },
+  {
+   "code": "FNAR",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر القيمة الدفترية من 2.4865 لـ 6.854 على القيمة الدفترية 2.7545 جنيه للسهم"
+  },
+  {
+   "code": "FTNS",
+   "reason": "basis does not map to a named method",
+   "basis": "مضاعف القيمة الدفترية 1.325 لـ 3.00 مرة (الربع الأول والربع الأعلى لـ 4 شركات قابضة مالية) على قيمة دفترية 0.3425 جنيه، لأن الشركة خسرانة ومفيش مكرر ربحية ينفع"
+  },
+  {
+   "code": "FWRY",
+   "reason": "basis does not map to a named method",
+   "basis": "own recent P/E band (9 quarter ends, Sep 2024 to Sep 2026)"
+  },
+  {
+   "code": "GBCO",
+   "reason": "basis does not map to a named method",
+   "basis": "own TTM EPS x labeled EGX non-finance market references"
+  },
+  {
+   "code": "GDWA",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "GGCC",
+   "reason": "basis does not map to a named method",
+   "basis": "none (trailing figure withdrawn; statement rows only)"
+  },
+  {
+   "code": "GGRN",
+   "reason": "basis does not map to a named method",
+   "basis": "app EGX non-financial coverage reference (p25 8.9 / median 13.7 / q3 20.0, n=36) on TTM EPS 0.066"
+  },
+  {
+   "code": "GIHD",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E q1 7.6585 / median 9.28 / q3 9.8965 (6 listed developers, feed 1 Dec, OBRI 26 Nov), TTM EPS 2.9761 (FY25 5.549285m + 9M26 15.481901m - 9M25 4.290733m = 16.740453m on 5.625m shares)"
+  },
+  {
+   "code": "GMCI",
+   "reason": "basis does not map to a named method",
+   "basis": "مضاعف القيمة الدفترية 1.31 لـ 2.51 مرة (الربع الأول والربع الأعلى لـ 4 شركات قابضة مالية) على قيمة دفترية 0.3592 للسهم"
+  },
+  {
+   "code": "GOUR",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E (4 peers), TTM EPS 0.666 on 400m shares"
+  },
+  {
+   "code": "GPIM",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B من 11 شركة تطوير عقاري على قيمة دفترية 0.1156 جنيه للسهم (حقوق ملكية 189.1 مليون على 1,636.4 مليون سهم، 30 سبتمبر 2026)"
+  },
+  {
+   "code": "GRCA",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B x interpolated peer quartiles (n=9, canonical brokers table) on feed-implied group BVPS"
+  },
+  {
+   "code": "GSSC",
+   "reason": "basis does not map to a named method",
+   "basis": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 20.51 (سنة مالية كاملة منتهية 30 يونيو 2026: صافي ربح 359 مليون على حوالي 17.50 مليون سهم)"
+  },
+  {
+   "code": "GTWL",
+   "reason": "basis does not map to a named method",
+   "basis": "post-rights share count not registered yet: 14,283,363 shares registered, 35.72m rights shares not issued; no range is shown until the count is confirmed"
+  },
+  {
+   "code": "HALN",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E band (4 EGX non-bank financials, attributable TTM) on ex-one-off TTM EPS 0.925"
+  },
+  {
+   "code": "HBCO",
+   "reason": "basis does not map to a named method",
+   "basis": "coverage-set P/E 8.9 / 13.7 / 20.0, TTM EPS 0.8357 (FY25 38.25m + H1 26 41.259m - H1 25 19.337m = 60.172m, on 72.0m shares); latest filing is H1 2026, no 4 listed contractors with a usable P/E"
+  },
+  {
+   "code": "HELI",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر القيمة الدفترية من 1.76 لـ 5.80 على القيمة الدفترية 2.61 جنيه للسهم"
+  },
+  {
+   "code": "HRHO",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B x interpolated peer quartiles (n=9, canonical brokers table)"
+  },
+  {
+   "code": "IBCT",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E, run-rate EPS 0.5998 (6M26 net 7.30m after staff and board x 2 = 14.6m on 24,340,000 shares); no listed cooling or agency peer set with a usable P/E, so coverage set 8.9 / 13.7 / 20.0"
+  },
+  {
+   "code": "ICFC",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E, own TTM EPS"
+  },
+  {
+   "code": "ICID",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 1.2280 (122.8m equity / 100.0m shares), reference set = 9 listed companies whose earnings do not give a usable P/E (loss or near-zero profit), one universe, q1 2.741 / median 3.249 / q3 5.894"
+  },
+  {
+   "code": "IDRE",
+   "reason": "basis does not map to a named method",
+   "basis": "القيمة الدفترية 4.1341 جنيه في مكرر قيمة دفترية 1.61 لـ2.36 مرة (13 شركة تطوير عقاري)"
+  },
+  {
+   "code": "IEEC",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B x interpolated peer quartiles (n=4, feed; AREH excluded as real estate, CRST excluded: related-party creditors and negative operating cash flow)"
+  },
+  {
+   "code": "IFAP",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E app set 8.9/13.7/20.0 on TTM EPS 1.1136 (466.59m / 419m shares to 31 Mar 2026)"
+  },
+  {
+   "code": "INEG",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 0.0798 (39.9m standalone equity / 500m shares), reference set = 9 listed companies whose earnings do not give a usable P/E (loss or near-zero profit), one universe, q1 2.698 / median 3.209 / q3 5.817; pending rights issue not in the share count; issue price not disclosed (10 piastres is nominal)"
+  },
+  {
+   "code": "INFI",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E (4 EGX food names), own TTM EPS from filings"
+  },
+  {
+   "code": "IRON",
+   "reason": "basis does not map to a named method",
+   "basis": "own 52-week price history (company under liquidation; P/E not meaningful)"
+  },
+  {
+   "code": "ISMA",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 2.4607 (standalone equity 221.1m at 30 Sep 2026 / 89.9m shares), 3 listed poultry names (POUL 1.59, EPCO 4.95, MPCO 8.39), ISMA excluded, min/median/max (n=3)"
+  },
+  {
+   "code": "ISMQ",
+   "reason": "basis does not map to a named method",
+   "basis": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 0.4097 (سنة مالية كاملة منتهية 30 يونيو 2026: صافي ربح 400.2 مليون على 976.87 مليون سهم)"
+  },
+  {
+   "code": "ISPH",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E, EPS 0.97 (9M26 0.73 after staff and board, annualised; parent profit 908.8m on 1,008.0m shares), 6 listed pharma names as the closest listed activity (ISPH itself excluded, no listed pharma distributor with a usable P/E), q1 14.925 / median 15.50 / q3 17.875"
+  },
+  {
+   "code": "JUFO",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E (Egyptian food/staples), own attributable TTM EPS"
+  },
+  {
+   "code": "KABO",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر ربحية مرجعي 8.9 لـ 20.0 مرة على ربح السهم 0.3520 لآخر 12 شهر"
+  },
+  {
+   "code": "KORA",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E (4 peers, wide spread), TTM EPS 0.1076 on 4,275m post-increase shares"
+  },
+  {
+   "code": "KRDI",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 0.1466 (571.6m standalone equity / 3,900m shares), reference set = 9 listed companies whose earnings do not give a usable P/E (loss or near-zero profit), one universe, q1 2.698 / median 3.209 / q3 5.817"
+  },
+  {
+   "code": "KWIN",
+   "reason": "basis does not map to a named method",
+   "basis": "القيمة الدفترية 18.2857 جنيه في مكرر قيمة دفترية 1.03 لـ3.92 مرة (9 شركات وساطة وخدمات مالية)"
+  },
+  {
+   "code": "KZPC",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 2.80 (reviewed statements at 30 Sep 2026), 5 listed chemicals and fertiliser names (EGCH 0.47, MFPC 2.21, SKPC 2.45, ICFC 2.51, ABUK 3.46), KZPC excluded, interpolated q1 2.21 / median 2.45 / q3 2.51"
+  },
+  {
+   "code": "LCSW",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "LUTS",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E من مجموعة التغطية (8.9/13.7/20.0) على ربح سهم سنوي محسوب 0.00642 (9 شهور في 4 على 3)، مفيش مقارنين حقيقيين (مش في بيانات المقارنة)"
+  },
+  {
+   "code": "MAAL",
+   "reason": "basis does not map to a named method",
+   "basis": "none (band withheld)"
+  },
+  {
+   "code": "MASR",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B x interpolated peer quartiles (n=11, 11-name statements-matched developers panel)"
+  },
+  {
+   "code": "MBEG",
+   "reason": "basis does not map to a named method",
+   "basis": "نطاق من مجموعة التغطية بتاعتنا للشركات غير المالية (36 شركة) على ربح السهم المجمع العائد لمساهمي الأم 0.214 لآخر 12 شهر (حتى يونيو 2026)"
+  },
+  {
+   "code": "MBSC",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر الربحية من 6.4 لـ 7.8 على ربح السهم 44.07 جنيه"
+  },
+  {
+   "code": "MCQE",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E (4 cement names, TTM attributable EPS = FY2025 + 9M26 - 9M25, 26 Nov close), own TTM EPS from filings"
+  },
+  {
+   "code": "MCRO",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E, EPS 0.07015 (9M26 profit 180.0m on 3,421.24m shares = 0.0526, annualised x 4/3); 5 listed pharma names, the same universe as the ISPH card (AXPH 12.25, MPCI 15.04, ADCI 14.01, CPCI 15.87, RMDA 30.44), MCRO excluded, interpolated q1 14.01 / median 15.04 / q3 15.87"
+  },
+  {
+   "code": "MENA",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 0.4303 (104.1m parent equity / 241,921,635 shares), 6 listed developers on 30 Sep 2026 statements (QA canonical P/B), q1 1.625 / median 1.770 / q3 1.915"
+  },
+  {
+   "code": "MEPA",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B n=3 quartile midpoints (MEGM 0.3689 on 26 Nov, UNIP, DTPP on 1 Dec) x BVPS 0.3497; EPPK excluded: suspended"
+  },
+  {
+   "code": "MFPC",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E on TTM EPS from filings"
+  },
+  {
+   "code": "MFSC",
+   "reason": "basis does not map to a named method",
+   "basis": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 3.118 (TTM: ربح مساهمي الأم في السنة المالية 2025/2026 الفعلية 317.0 مليون زائد ربع سبتمبر 2026 (102.5) ناقص الربع المناظر (87.4) = 332.1 مليون، ناقص حصة العاملين 39.9 مليون = 292.3 مليون على 93.75 مليون سهم)"
+  },
+  {
+   "code": "MHOT",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 4.346 (equity 3,442.3m at 30 Sep 2026 / 792m shares, 3-month statements filed 15 Nov 2026, limited review Crowe), 4 listed hotels and tourism names (ELWA 0.67, PHTV 2.80, SDTI 8.72, MMAT 9.96), MHOT excluded, interpolated q1 2.27 / median 5.76 / q3 9.03"
+  },
+  {
+   "code": "MICH",
+   "reason": "basis does not map to a named method",
+   "basis": "coverage-set P/E 8.9 / 13.7 / 20.0, TTM EPS 5.1811 (FY 2025/26 actual 521.1m + Q1 2026/27 182.1m - Q1 2025/26 134.9m = 568.3m, on 109.6875m shares); fiscal year ends 30 June"
+  },
+  {
+   "code": "MILS",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر الربحية من 9.76 لـ 12.763 على ربح السهم 5.59 جنيه"
+  },
+  {
+   "code": "MIPH",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر الربحية من 15.095 لـ 17.778 على ربح السهم 30.801 جنيه (آخر 12 شهر)، من 6 شركات أدوية بنفس مجموعة كارت ابن سينا، والشركة مستبعدة، والنيل للأدوية مستبعدة (53.8 مرة، أكتر من تلات مرات الوسيط 16.0)"
+  },
+  {
+   "code": "MLIC",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "MMAT",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 0.485 (equity 24,256,019 at 30 Sep 2026 / 50m shares), loss-making so no P/E, 4 listed hotels and tourism names (ELWA 0.57, PHTV 2.78, MHOT 3.48, SDTI 8.77), MMAT excluded, interpolated q1 2.23 / median 3.13 / q3 4.8"
+  },
+  {
+   "code": "MOED",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E (3 peers), TTM EPS 0.0073 on 1,005m shares (pre-swap)"
+  },
+  {
+   "code": "MOIL",
+   "reason": "basis does not map to a named method",
+   "basis": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 0.2063 (TTM حتى 30 يونيو 2026: سنة 2025 (59.3 مليون دولار) ناقص النصف الأول 2025 (10.89) زائد النصف الأول 2026 (48.61) = 97.02 مليون دولار على 470.26 مليون سهم. قوائم مجمعة بالدولار)"
+  },
+  {
+   "code": "MOIN",
+   "reason": "basis does not map to a named method",
+   "basis": "نطاق من مجموعة التغطية بتاعتنا للشركات غير المالية (الربع الأدنى/الوسط/الربع الأعلى، 36 شركة) على ربح السهم المجمع العائد للمساهمين 1.64 لآخر 12 شهر. مفيش شركة تأمين مقيدة بمكرر نظيف"
+  },
+  {
+   "code": "MOSC",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E app set 8.9/13.7/20.0 on TTM EPS 1.8739 (11.243m / 6m shares, twelve months Oct 2025 - Sep 2026: 9M 2026 20.721 + 6M Jul-Dec 2025 0.029 - 3M Jul-Sep 2025 9.507)"
+  },
+  {
+   "code": "MPCI",
+   "reason": "basis does not map to a named method",
+   "basis": "none (trailing figure withdrawn; statement rows only)"
+  },
+  {
+   "code": "MPCO",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 0.2228 (parent equity 222.8m at 30 Sep 2026 / 1,000,000,000 shares; NCI 3.7m, total equity 226.5m), loss-making so no P/E, 3 listed poultry names (POUL 1.40, EPCO 4.88, ISMA 7.53), MPCO excluded, min/median/max (n=3)"
+  },
+  {
+   "code": "MPRC",
+   "reason": "basis does not map to a named method",
+   "basis": "market multiples (EGX non-finance fallback) x own run-rate EPS ex FX gain and staff share"
+  },
+  {
+   "code": "MTIE",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر ربحية من مجموعة التغطية بتاعتنا (8.9 و13.7 و20.0 مرة) على ربح السهم 0.5761 لآخر 12 شهر"
+  },
+  {
+   "code": "NAHO",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "NARE",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 18.7851 (2,399.7m parent equity / 127,745,048 shares), 6 listed developers on 30 Sep 2026 statements (QA canonical P/B), q1 1.7225 / median 1.84 / q3 1.965"
+  },
+  {
+   "code": "NCCW",
+   "reason": "basis does not map to a named method",
+   "basis": "مضاعف القيمة الدفترية من 1.13 لـ 3.50 مرة (3 شركات مقاولات) على قيمة دفترية 1.3009 جنيه من قوائم 30 سبتمبر 2026"
+  },
+  {
+   "code": "NEDA",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر القيمة الدفترية من 2.233 لـ 4.0901 على القيمة الدفترية 0.918 جنيه للسهم"
+  },
+  {
+   "code": "NHPS",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E, run-rate EPS 1.5417 (9M26 net 18.5m x 4/3 = 24.7m on 16,000,000 shares), 6 listed developers from the 1 Dec 2026 scan, OBRI 26 Nov (same set as UNIT, NHPS itself excluded), q1 7.7328 / median 9.213 / q3 10.0528"
+  },
+  {
+   "code": "NINH",
+   "reason": "basis does not map to a named method",
+   "basis": "مضاعف القيمة الدفترية من 4.674 لـ 5.307 مرة (شركتين مستشفيات) على قيمة دفترية 2.8254 جنيه من قوائم 30 سبتمبر 2026"
+  },
+  {
+   "code": "NIPH",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E on TTM EPS from filings (July-June fiscal year)"
+  },
+  {
+   "code": "OBRI",
+   "reason": "basis does not map to a named method",
+   "basis": "القيمة الدفترية 8.9800 جنيه في مكرر قيمة دفترية 1.7125 لـ2.1500 مرة (12 شركة تطوير عقاري)"
+  },
+  {
+   "code": "OCDI",
+   "reason": "basis does not map to a named method",
+   "basis": "مضاعف القيمة الدفترية من 1.54 لـ 1.798 مرة (10 شركات تطوير عقاري) على قيمة دفترية 13.281 جنيه من قوائم 30 سبتمبر 2026"
+  },
+  {
+   "code": "OCPH",
+   "reason": "basis does not map to a named method",
+   "basis": "none (band withheld)"
+  },
+  {
+   "code": "ODIN",
+   "reason": "basis does not map to a named method",
+   "basis": "مضاعف القيمة الدفترية من 1.12 لـ 3.79 مرة (10 شركات سمسرة وخدمات مالية) على قيمة دفترية 0.6967 جنيه من قوائم 30 سبتمبر 2026"
+  },
+  {
+   "code": "OFH",
+   "reason": "basis does not map to a named method",
+   "basis": "مضاعف القيمة الدفترية 1.42 لـ 3.57 مرة (أقل ووسيط وأعلى 3 شركات قابضة مالية) على قيمة دفترية للسهم 0.5447 جنيه من القوائم"
+  },
+  {
+   "code": "OIH",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 0.2657 (parent equity 1,394m / 5.246bn shares, 30 June 2026, stockanalysis), 8 holding and investment names, Q1/median/Q3"
+  },
+  {
+   "code": "OLFI",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E, run-rate EPS 2.1500 (9M26 net profit 758.8m less staff share 75.9m and board share 37.9m = 645.0m, x 4/3 = 860.0m on 400,000,000 shares), 3 listed food names (ISMA out: profit not comparable; DOMT out: June-2026 accounts; OLFI itself excluded), min 6.38 / median 10.92 / max 13.72"
+  },
+  {
+   "code": "ORAS",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E, own EPS ex one-off (USD profits converted at ~54.7)"
+  },
+  {
+   "code": "ORHD",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B x interpolated peer quartiles (n=10, 11-name statements-matched developers panel; self excluded)"
+  },
+  {
+   "code": "ORWE",
+   "reason": "basis does not map to a named method",
+   "basis": "market multiples (EGX non-finance fallback) x own TTM EPS ex 9M26 one-offs"
+  },
+  {
+   "code": "PHAR",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B x interpolated peer quartiles (n=10, dated pharma table); book without the associate deduction, same basis as peers"
+  },
+  {
+   "code": "PHDC",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E (4 EGX developers, TTM attributable EPS = FY2025 + 9M26 - 9M25, 26 Nov close), own TTM EPS from filings"
+  },
+  {
+   "code": "PHGC",
+   "reason": "basis does not map to a named method",
+   "basis": "مضاعف القيمة الدفترية 1.31 لـ 2.51 مرة (الربع الأول والربع الأعلى لـ 4 شركات قابضة مالية) على قيمة دفترية 0.0207 للسهم"
+  },
+  {
+   "code": "PHTV",
+   "reason": "basis does not map to a named method",
+   "basis": "coverage-set P/E 8.9 / 13.7 / 20.0, run-rate EPS 38.1322 (9M26 attributable 677.8m x 4/3 = 903.7m on 23.7m shares); no listed hotel peer set with a usable P/E"
+  },
+  {
+   "code": "POUL",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E من 3 شركات أغذية (OLFI 9.86 وJUFO 11.95 من القوائم وEFID 13.18، جدول الشركات المقارنة غير المؤكد عدا جهينة) على ربح سهم run-rate 1.07 (ربح 9 شهور 2026 لمساهمي الشركة 1,439,383,998 مضروب في 4 ومتقسم على 3، على 1,789,351,397 سهم بعد زيادة رأس المال، مشتقة من رأس المال لو القيمة الاسمية جنيه). الـ TTM غير مؤكد: ربح سنة 2025 الكاملة مش وصلنا له. السعر بعد تاريخ استحقاق التوزيع 16 نوفمبر 2026"
+  },
+  {
+   "code": "PRCL",
+   "reason": "basis does not map to a named method",
+   "basis": "recorded point only: negative equity (-303.3m EGP) blocks any P/B, continuing losses block P/E, and there are no 4 statement-verified ceramics peers for a sales multiple"
+  },
+  {
+   "code": "PRDC",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر القيمة الدفترية من 1.6075 لـ 2.04 على القيمة الدفترية 6.78 جنيه للسهم"
+  },
+  {
+   "code": "PRMH",
+   "reason": "basis does not map to a named method",
+   "basis": "مضاعف القيمة الدفترية من 1.03 لـ 3.74 مرة (9 شركات سمسرة وخدمات مالية) على قيمة دفترية 1.52 جنيه من قوائم 30 سبتمبر 2026"
+  },
+  {
+   "code": "RACC",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر ربحية من مجموعة التغطية بتاعتنا (8.9 و13.7 و20.0 مرة) على ربح السهم 1.7756 لآخر 12 شهر"
+  },
+  {
+   "code": "RAKT",
+   "reason": "basis does not map to a named method",
+   "basis": "recorded point only: company under liquidation since 21 Feb 2024, so no going-concern earnings or book basis; value depends on auction proceeds versus holding-company debt"
+  },
+  {
+   "code": "RAYA",
+   "reason": "basis does not map to a named method",
+   "basis": "sum of the parts on last-12-months core profit (reference range, not a headline value)"
+  },
+  {
+   "code": "RKAZ",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر القيمة الدفترية من 1.555 لـ 2.12 على القيمة الدفترية 0.96 جنيه للسهم"
+  },
+  {
+   "code": "RMDA",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E on recurring TTM EPS (reported ex one-off provision)"
+  },
+  {
+   "code": "ROTO",
+   "reason": "basis does not map to a named method",
+   "basis": "none (trailing figure withdrawn pending the consolidated income statement)"
+  },
+  {
+   "code": "RREI",
+   "reason": "basis does not map to a named method",
+   "basis": "مضاعف القيمة الدفترية من 1.55 لـ 1.80 مرة (11 شركة تطوير عقاري) على قيمة دفترية 1.86 جنيه من قوائم 30 سبتمبر 2026"
+  },
+  {
+   "code": "RUBX",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 3.9163 (equity 240.93m / 61.52m shares, 30 Sep 2026), 3 packaging names, Q1/median/Q3"
+  },
+  {
+   "code": "SCEM",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر القيمة الدفترية من 1.06 لـ 3.686 على القيمة الدفترية 33.8 جنيه للسهم"
+  },
+  {
+   "code": "SCFM",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر الربحية من 12.36 لـ 17.065 على ربح السهم 18.3 جنيه"
+  },
+  {
+   "code": "SCTS",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E (4 peers), TTM EPS 24.46 on 90.9m shares"
+  },
+  {
+   "code": "SDTI",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر الربحية من 8.9 لـ 20 على ربح السهم 1.295 جنيه"
+  },
+  {
+   "code": "SEIG",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر القيمة الدفترية من 0.65 لـ 2.82 على القيمة الدفترية 120.18 جنيه للسهم"
+  },
+  {
+   "code": "SIPC",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B (peers)"
+  },
+  {
+   "code": "SKPC",
+   "reason": "basis does not map to a named method",
+   "basis": "mid-cycle P/E on normalized EPS (avg of FY2024 and TTM)"
+  },
+  {
+   "code": "SMFR",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر القيمة الدفترية من 2.24 لـ 3.44 على القيمة الدفترية 218.14 جنيه للسهم"
+  },
+  {
+   "code": "SNFC",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 0.2885 (47.3m equity / 163,927,120 shares), 4 listed mills (QA table, feed-sourced and unconfirmed; SCFM excluded as a lone q3 outlier), q1 3.788 / median 4.230 / q3 4.755"
+  },
+  {
+   "code": "SPIN",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 2.08 (stockanalysis, 31 Dec 2025), 3 textile/apparel/home names (thin-peer exception), Q1/median/Q3"
+  },
+  {
+   "code": "SPMD",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/B (3 hospital peers), BVPS 0.057 per FRA statement (FS 31/3/2026)"
+  },
+  {
+   "code": "SUGR",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E من 3 شركات أغذية (جدول الشركات المقارنة) على ربح سهم سنوي محسوب بدون فروق العملة 0.23 (ربح 9 شهور 2026 = 185.2 مليون ناقص صافي فروق عملة حوالي 161 مليون = 24.2 مليون، محوّل لسنة على 142.2 مليون سهم)"
+  },
+  {
+   "code": "SVCE",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "SWDY",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E, own EPS ex one-off"
+  },
+  {
+   "code": "TALM",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر الربحية من 8.9 لـ 20 على ربح السهم 0.6748 جنيه"
+  },
+  {
+   "code": "TANM",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 1.8572 (269.3m parent equity / 145.0m shares), 6 listed developers on 30 Sep 2026 statements (QA canonical P/B), q1 1.625 / median 1.770 / q3 1.915"
+  },
+  {
+   "code": "TAQA",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E (4 peers), TTM EPS 1.115 on 1,352.35m shares"
+  },
+  {
+   "code": "TMGH",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B x interpolated peer quartiles (n=10, 11-name statements-matched developers panel; self excluded)"
+  },
+  {
+   "code": "TWSA",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B, BVPS 1.17597 (equity 135.24m / 115m shares, 30 Sep 2026, 9M filing 17 Nov 2026), 7 non-bank finance and investment names, Q1/median/Q3"
+  },
+  {
+   "code": "TYCN",
+   "reason": "basis does not map to a named method",
+   "basis": "none (recorded point only)"
+  },
+  {
+   "code": "UEFM",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر الربحية من 9.76 لـ 14.77 على ربح السهم 32.4 جنيه"
+  },
+  {
+   "code": "UEGC",
+   "reason": "basis does not map to a named method",
+   "basis": "none (trailing figure withdrawn; statement rows only)"
+  },
+  {
+   "code": "UNIP",
+   "reason": "basis does not map to a named method",
+   "basis": "P/B n=3 quartile midpoints (MEGM, MEPA, DTPP) x BVPS 0.2156; EPPK excluded: suspended"
+  },
+  {
+   "code": "UNIT",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر القيمة الدفترية من 1.55 لـ 1.80 على القيمة الدفترية 5.1805 جنيه للسهم"
+  },
+  {
+   "code": "UPMS",
+   "reason": "basis does not map to a named method",
+   "basis": "سعر على قيمة دفترية من مجموعة الشركات المقيدة الخسيرة (2.69 / 3.36 / 6.78 مرة)، الوسط اجتهاد مش قاعدة، في القيمة الدفترية للسهم 4.95 (حقوق الملكية 67,582,422 في 30 سبتمبر 2026 على حوالي 13.66 مليون سهم غير مؤكدة العدد)"
+  },
+  {
+   "code": "UTOP",
+   "reason": "basis does not map to a named method",
+   "basis": "P/E, run-rate EPS 3.8574 (9M26 net 8,679,131 x 4/3 = 11,572,175 on 3,000,000 shares), 5 listed developers from the feed (UTOP itself excluded), q1 8.02 / median 9.592 / q3 10.008"
+  },
+  {
+   "code": "VALU",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر ربحية 17.72 لـ 19.23 مرة (الربع الأول والربع الأعلى لـ 4 شركات مالية غير مصرفية) على ربح السهم 0.4527"
+  },
+  {
+   "code": "VERT",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E (5 peers), TTM EPS 0.0612 on 25.69m shares (pre-bonus)"
+  },
+  {
+   "code": "VLMRA",
+   "reason": "basis does not map to a named method",
+   "basis": "peer P/E (5 EGX fertilizer/chemical/energy names = its main activities) x own USD EPS ex one-off, 15% holding discount on both ends"
+  },
+  {
+   "code": "WCDF",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر ربحية من مجموعة التغطية بتاعتنا (8.9 و13.7 و20.0 مرة) على ربح السهم 65.20"
+  },
+  {
+   "code": "WKOL",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر ربحية من مجموعة التغطية بتاعتنا (8.9 و13.7 و20.0 مرة) على ربح السهم 10.3679"
+  },
+  {
+   "code": "ZEOT",
+   "reason": "basis does not map to a named method",
+   "basis": "مجموعة التغطية بتاعتنا (8.9 / 13.7 / 20.0 مرة) على ربح سهم 0.3047 (TTM حتى 30 سبتمبر 2026: السنة المالية 2025/2026 (65.059 مليون) ناقص الربع الأول منها (14.470) زائد الربع الأول 2026/2027 (10.355) = 60.944 مليون على 200 مليون سهم)"
+  },
+  {
+   "code": "ZMID",
+   "reason": "basis does not map to a named method",
+   "basis": "مكرر القيمة الدفترية من 1.55 لـ 1.80 على القيمة الدفترية 2.5515 جنيه للسهم"
+  }
+ ]
+}
