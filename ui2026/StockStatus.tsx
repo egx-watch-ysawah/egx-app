@@ -61,10 +61,10 @@ export function StatusBanner({ k }: { k: string }) {
   const dormant = s.status === 'dormant'; const tls = s.status === 'temporary_listing_sme';
   const bd = lag ? '#3a424e' : '#e0a030';
   return <section dir="rtl" role="status" aria-label="حالة السهم" className="ss-b" style={{ boxSizing: 'border-box', width: '100%', margin: '10px 0 14px', padding: '12px 14px', borderRadius: 12, border: '1px solid ' + bd, borderRightWidth: 4, background: '#111822', color: '#e6e9ee', textAlign: 'right', lineHeight: 1.8, fontSize: 14, overflowWrap: 'anywhere' }}>
-    <b>{label(s, m.session)}</b>
+    <b>{s.status === 'thin' ? 'المصدر ماسجلش تداول في آخر لقطة' : label(s, m.session)}</b>
     {tls ? null : s.status === 'new_listing' ? null : lag ? <>{d ? <> - السعر لحد {d}{px != null ? <> (<bdi dir="ltr">{px}</bdi> {un})</> : null}</> : null}{s.starta_last_bar ? <>، والتحليل لحد {arD(s.starta_last_bar)}</> : null}</> : dormant ? (px != null ? <> - آخر سعر <bdi dir="ltr">{px}</bdi> {un}</> : null)
       : <>{d ? <> - آخر تداول {d}</> : null}{px != null ? <>{sp ? <> · {s.last_close_note ? 'آخر إقفال' : 'إقفال رسمي'} </> : <> بسعر </>}<bdi dir="ltr">{px}</bdi> {un}{unconf ? ' (العملة حسب المصدر)' : ''}</> : null}</>}
-    {gapOn(s) ? <div style={{ fontSize: 13, color: '#b4bac4', marginTop: 2 }}>آخر سعر تداول <bdi dir="ltr">{px}</bdi> {un}، وسعر المصدر <bdi dir="ltr">{s.tv_reference_price}</bdi> والفرق بينهم سببه مش معروف عندنا</div> : null}
+    {gapOn(s) ? <div style={{ fontSize: 13, color: '#b4bac4', marginTop: 2 }}>آخر سعر تداول <bdi dir="ltr">{px}</bdi> {un}، وسعر المصدر <bdi dir="ltr">{s.tv_reference_price}</bdi>{s.source_timestamp ? ' (لقطة ' + arD(s.source_timestamp) + ')' : ''} والفرق بينهم سببه مش معروف عندنا</div> : null}
   </section>;
 }
 // Inside the combo / signal blocks: no second banner, one short line.
