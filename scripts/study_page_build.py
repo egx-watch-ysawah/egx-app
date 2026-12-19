@@ -31,6 +31,24 @@ FOOTER = "دي قراءة تحليلية مش توصية بشراء أو بيع�
 FOOTER_NOTE = "الأرقام افتراضات \"لو\" مش توقعات."
 NO_COVERAGE = "لسه مش موجود: ما بننقلش أرقام جهات تانية في الصفحة."
 
+# Which valuation method a card's basis names, in the card's own words. The page carries the answer as
+# valuation_method so the app and an audit can tell what a page is without reading its prose. The three
+# bank phrases are matched anywhere in the basis string: the book-table basis opens with the price-on-book
+# wording, so a prefix test missed it. A basis that names none of them derives nothing, and the page must
+# then declare the method in its spec; the builder refuses rather than inventing one.
+METHOD_RULES = (
+    ("bank_required_return", "نموذج العائد المطلوب للبنوك"),
+    ("bank_pb", "P/B (bank)"),
+    ("bank_book_table", "جدول البنوك المستخدم من المراجعة"),
+)
+
+def derive_valuation_method(basis):
+    b = (basis or "").strip()
+    for name, phrase in METHOD_RULES:
+        if phrase in b:
+            return name
+    return None
+
 AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 SCALE = {"مليار": 1000.0, "مليون": 1.0, "ألف": 0.001, "الف": 0.001}
 
@@ -234,8 +252,12 @@ def build_page(spec, root):
         parts = [pair_sentence(pairs[k]) for k in spec.get("summary_pairs", [])]
         summary = "؛ ".join(parts) + ("." if parts else "")
 
+    method = derive_valuation_method(pb.get("basis")) or spec.get("valuation_method")
+    if not method:
+        raise ValueError("%s: the card's basis names no known valuation method and the spec declares none" % code)
     body = {
         "code": code,
+        "valuation_method": method,
         "name_ar": spec.get("name_ar") or pb.get("name_ar"),
         "tag_ar": spec.get("tag_ar", "مراجعة أولية"),
         "title_ar_short": spec["title_ar_short"],
