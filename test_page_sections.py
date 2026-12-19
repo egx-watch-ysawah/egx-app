@@ -19,7 +19,7 @@ What this test does
 
 Files are read as utf-8-sig, like a browser does, so a BOM does not fail the build.
 Stdlib only. Usage: python3 test_page_sections.py [root]   (exit 0 pass, 1 fail)"""
-import json, os, sys, collections
+import json, os, sys, collections, importlib.util
 
 ROOT = ([a for a in sys.argv[1:] if not a.startswith('--')] or [os.path.dirname(os.path.abspath(__file__))])[0]
 P = os.path.join(ROOT, 'studies_rest/studies_rest/pages')
@@ -79,11 +79,40 @@ for k in sections:
             errs.append('%s has no %s (%d of %d ready pages carry it) and no sentence on the page says why'
                         % (c, k, carried[k], n))
 
+# --- valuation_method: every ready page names the method that built it, or sits on the refusal list ---
+# Added 19 December 2026, after a day spent trying to work out from the served pages which stocks carry the
+# bank method. The page cannot answer that from its prose, and book_value and the treasury sentence both
+# misfire (EAST carries T-bill income; 34 pages carry a bills block, most of them not banks). The method is
+# recorded where it is decided - the pb card's basis - and the page now says it in one key. A page whose
+# card names no known method is not guessed at: it is listed in VALUATION_METHOD_UNMAPPED.json with its
+# basis quoted, and that list is the inventory waiting on a ruling.
+_spec = importlib.util.spec_from_file_location('study_page_build', os.path.join(ROOT, 'scripts/study_page_build.py'))
+_spb = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_spb)
+_unmapped_path = os.path.join(ROOT, 'VALUATION_METHOD_UNMAPPED.json')
+_unmapped = set()
+if os.path.exists(_unmapped_path):
+    _unmapped = {r['code'] for r in load(_unmapped_path).get('refusals', [])}
+method_errs = []
+for c in sorted(ready):
+    card = os.path.join(ROOT, 'studies_rest/studies_rest/pb', c + '.json')
+    basis = str(load(card).get('basis') or '') if os.path.exists(card) else ''
+    want = _spb.derive_valuation_method(basis)
+    got = pages[c].get('valuation_method')
+    if want is None:
+        if c not in _unmapped:
+            method_errs.append('%s: its card names no known method and the page is not on the refusal list' % c)
+    elif got != want:
+        method_errs.append('%s: the card says %s, the page says %r' % (c, want, got))
+if method_errs:
+    errs += method_errs
+
 for w in warns:
     print('WARN ' + w)
 if errs:
     print('FAIL ' + '\nFAIL '.join(errs))
     print('FAIL page sections: %d missing section key(s) that peers carry with no note on the page' % len(errs))
     sys.exit(1)
-print('PASS page sections: %d ready pages, %d derived section keys (%s), no unexplained gap'
-      % (n, len(sections), ', '.join(sections)))
+print('PASS page sections: %d ready pages, %d derived section keys (%s), no unexplained gap; '
+      'valuation_method: %d pages name a method, %d on the refusal list'
+      % (n, len(sections), ', '.join(sections),
+         sum(1 for c in ready if pages[c].get('valuation_method')), len(_unmapped)))
