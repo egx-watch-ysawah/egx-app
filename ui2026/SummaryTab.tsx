@@ -2,6 +2,7 @@ import React from 'react';
 import { PairBars, Gauge, Num, Unavail, nf, pct, Delta, Tip } from './SummaryBits';
 import { T, tipFor } from './tips';
 import { StaleClose } from './StaleClose';
+import { useCur } from './StockStatus';
 import NOTES from '../notes.json';
 import './summary.css';
 
@@ -43,6 +44,10 @@ function newsLine(line: string, cov: CovRow[] = []): string {
 
 export function SummaryTab({ s, k, p, legacy, cov, hidePrice }: { s: any; k: string; p: any; legacy?: React.ReactNode; cov?: CovRow[]; hidePrice?: boolean }) {
   const noHist = !!(s && s.nohist);
+  // The unit beside the price comes from the currency file, never a default: a dollar price labelled جنيه is a
+  // factor of fifty on the first number a reader reads (NAHO, 19 December). The code prints beside the number so
+  // a reader can see which currency the app used, and a code with no currency record prints no unit at all.
+  const cur = useCur(k); const pxUnit = cur.ready && cur.word ? (cur.word + ' (' + (cur.usd ? 'USD' : 'EGP') + ')') : '';
   const d0: any = p && p.dec_ar;
   // A nohist stock still shows its خلاصة when the page carries dec_ar: the nohist card stays on top and every
   // history-dependent block (price card, 52-week range, trading gauges) is skipped. No dec_ar, no change.
@@ -81,7 +86,7 @@ export function SummaryTab({ s, k, p, legacy, cov, hidePrice }: { s: any; k: str
     {noHist && <div className="sm-card sm-miss"><Unavail>مفيش تاريخ أسعار كفاية عند المصدر (أقل من 60 جلسة)، فالمؤشرات والتغيرات مش معروضة.</Unavail></div>}
     {!noHist && unconf && <div className="sm-card sm-miss"><b style={{ fontSize: 13, color: '#e6e9ee' }}>درجة التأكد</b><p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.8, color: '#9aa2ad' }}>{unconf}</p></div>}
     {!noHist && <div className="sm-card">
-      {!hidePrice && <div className="sm-ph"><b>السعر</b><span className="sm-gv"><Num v={c} /> جنيه</span></div>}
+      {!hidePrice && <div className="sm-ph"><b>السعر</b><span className="sm-gv"><Num v={c} /> {pxUnit}</span></div>}
       {!hidePrice && <StaleClose date={s && s.date} />}
       {pos != null && <div className="sm-range"><span><Num v={lo} /></span><div className="sm-rt"><em style={{ insetInlineStart: pos + '%' }} /></div><span><Num v={hi} /></span></div>}
       <small className="sm-u">مدى 52 أسبوع (أقل إقفال → أعلى إقفال){fromHi != null && <> · عن أعلى إقفال في سنة <Delta p={fromHi} /></>}</small>
