@@ -5,6 +5,7 @@
   "stocks": {
     "FAIT": {
       "code": "FAIT",
+      "valuation_method": "bank_required_return",
       "name_ar": "بنك فيصل الإسلامي المصري",
       "tag_ar": "تجريبي",
       "title_ar_short": "بنك فيصل الإسلامي",

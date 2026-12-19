@@ -4,6 +4,7 @@
   "stocks": {
     "HDBK": {
       "code": "HDBK",
+      "valuation_method": "bank_required_return",
       "name_ar": "بنك التعمير والإسكان",
       "tag_ar": "تجريبي",
       "title_en": "Housing and Development Bank",

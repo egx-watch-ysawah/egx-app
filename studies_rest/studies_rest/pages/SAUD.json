@@ -5,6 +5,7 @@
   "stocks": {
     "SAUD": {
       "code": "SAUD",
+      "valuation_method": "bank_required_return",
       "name_ar": "بنك البركة مصر",
       "tag_ar": "تجريبي",
       "title_ar_short": "بنك البركة مصر",
