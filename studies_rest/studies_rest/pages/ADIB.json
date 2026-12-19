@@ -4,6 +4,7 @@
   "stocks": {
     "ADIB": {
       "code": "ADIB",
+      "valuation_method": "bank_required_return",
       "name_ar": "مصرف أبو ظبي الإسلامي",
       "tag_ar": "تجريبي",
       "title_en": "ADIB Egypt",
