@@ -1,9 +1,14 @@
 import React from 'react';
 import { usePage } from './page';
+import { useUnit } from './ui2026/StockStatus';
 
 export function TopWarn({ k }: { k: string }) {
   const p = usePage(k);
-  const w = p && typeof p.top_warning_ar === 'string' ? p.top_warning_ar.trim() : '';
+  // A sentence that asserts the currency goes when the map cannot confirm it (main, 19 Dec 2026): the same rule as
+  // the unit, applied to prose. Sentence by sentence, so the rest of the warning survives.
+  const u = useUnit(k);
+  const raw = p && typeof p.top_warning_ar === 'string' ? p.top_warning_ar.trim() : '';
+  const w = !u.ready || u.verified ? raw : raw.split(/(?<=[.؟])\s+/).filter(x => !/دولار|جنيه/.test(x)).join(' ').trim();
   if (!w) return null;
   return (
     <section
