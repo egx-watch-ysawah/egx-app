@@ -42,13 +42,13 @@ class PullError(Exception):
     pass
 
 
-def post(body, tries=3):
+def post(body, tries=2):
     data = json.dumps(body).encode()
     err = None
     for i in range(tries):
         try:
             rq = urllib.request.Request(BFF, data=data, headers=HEADERS, method='POST')
-            with urllib.request.urlopen(rq, timeout=30) as r:
+            with urllib.request.urlopen(rq, timeout=10) as r:
                 raw = r.read().decode('utf-8', 'replace')
             if raw.lstrip().startswith('<'):
                 raise PullError('the exchange answered with an HTML block page, not JSON')
@@ -59,7 +59,7 @@ def post(body, tries=3):
         except Exception as e:  # network, block page, bad JSON
             err = e
             time.sleep(3 * (i + 1))
-    raise PullError('news-search failed: %s' % err)
+    raise PullError('news-search failed: %s: %s' % (type(err).__name__, err))
 
 
 def fetch_feed(date_from, date_to):
@@ -568,4 +568,3 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
-
