@@ -1,6 +1,7 @@
 import React from 'react';
 import { PairBars, Num, Unavail, pct, Delta, Tip } from './SummaryBits';
 import { T, tipFor } from './tips';
+import { useCur } from './StockStatus';
 import './summary.css';
 const LBL: Record<string, string> = { revenue: 'الإيراد', gross: 'مجمل الربح', operating: 'الربح التشغيلي', pretax: 'الربح قبل الضريبة', net_profit: 'صافي الربح', parent_profit: 'ربح مساهمي الأم', net_activity_revenue: 'إيراد النشاط الصافي', equity: 'حقوق الملكية', equity_parent: 'حقوق مساهمي الأم', cash: 'النقدية', operating_cash_flow: 'التدفق النقدي التشغيلي', eps_printed: 'ربح السهم المطبوع', eps_printed_post_bonus: 'ربح السهم المطبوع (بعد الأسهم المجانية)', eps_printed_pre_bonus: 'ربح السهم المطبوع (قبل الأسهم المجانية)', eps_computed: 'ربح السهم (حسابنا)', eps_computed_by_us: 'ربح السهم (حسابنا)' };
 const PER: Record<string, string> = { '9MFY26': '9 شهور من السنة المالية 2025/2026', '9MFY25': '9 شهور من السنة المالية 2024/2025', '31_5_26': '31 مايو 2026', '31_8_25': '31 أغسطس 2025', '9M26': '9 شهور 2026', '9M25': '9 شهور 2025', '9M24': '9 شهور 2024', '6M26': '6 شهور 2026', '6M25': '6 شهور 2025', FY26: 'سنة 2026', FY25: 'سنة 2025', '3M26': '3 شهور 2026', '3M25': '3 شهور 2025', Q1FY27: 'ربع 1 (2027)', Q1FY26: 'ربع 1 (2026)', M9_26: '9 شهور 2026', M9_25: '9 شهور 2025', '30_9_26': '30 سبتمبر 2026', '31_12_25': '31 ديسمبر 2025', '30_9_25': '30 سبتمبر 2025', '31_12_24': '31 ديسمبر 2024', '30_6_26': '30 يونيو 2026', '30_6_25': '30 يونيو 2025', '31_3_26': '31 مارس 2026', '31_8_26': '31 أغسطس 2026', '9MJ26': '9 شهور (يوليو–مارس) 2026', '9MJ25': '9 شهور (يوليو–مارس) 2025' };
@@ -34,6 +35,7 @@ function Margin({ label, ft, key1 }: { label: string; ft: any; key1: string }) {
 }
 
 export function FinancialTab({ p }: { p: any }) {
+  const epsUnit = useCur(String(p.code || '')).word; // statement currency, from the one unit function
   const ft = p.financial_tab;
   if (!ft) return null;
   const present = (keys: string[]) => keys.filter(x => ft[x] != null);
@@ -56,7 +58,7 @@ export function FinancialTab({ p }: { p: any }) {
     {ft.revenue && !bankish && <><div className="sm-sec">الهوامش</div>
       <div className="sm-card"><Margin label="مجمل الربح" ft={ft} key1="gross" /><Margin label="الربح قبل الضريبة" ft={ft} key1="pretax" /><Margin label="ربح مساهمي الأم" ft={ft} key1="parent_profit" /><Margin label="صافي الربح" ft={ft} key1="net_profit" /></div></>}
     {present(BAL).some(x => typeof ft[x] === 'object') && <><div className="sm-sec">الميزانية والنقدية</div><div className="sm-card">{pairBlock(BAL)}</div></>}
-    {epsRows.length > 0 && <><div className="sm-sec">ربح السهم (جنيه)</div><div className="sm-card sm-chips">{epsRows.map(x => { const v = ft[x]; return typeof v === 'number' ? <div className="sm-chip" key={x}><small>{LBL[x] || x}</small><Num v={v} /></div> : nums(v).map(q => <div className="sm-chip" key={x + q}><small>{LBL[x] || x} · {PER[q] || q}</small><Num v={v[q]} /></div>); })}<Tip t={T.eps} /></div></>}
+    {epsRows.length > 0 && <><div className="sm-sec">{'ربح السهم (' + epsUnit + ')'}</div><div className="sm-card sm-chips">{epsRows.map(x => { const v = ft[x]; return typeof v === 'number' ? <div className="sm-chip" key={x}><small>{LBL[x] || x}</small><Num v={v} /></div> : nums(v).map(q => <div className="sm-chip" key={x + q}><small>{LBL[x] || x} · {PER[q] || q}</small><Num v={v[q]} /></div>); })}<Tip t={T.eps} /></div></>}
     {strs.length > 0 && <div className="sm-card sm-miss">{strs.map(x => <div className="sm-un" key={x}><span>لسه مش موجود</span><p><b>{LBL[x] || x}: </b>{String(ft[x]).replace(/^(?:غير متوفر|لسه مش موجود)[:،]?\s*/, '')}</p></div>)}<Tip t={T.miss} /></div>}
     {p.statements_line_date_ar ? <p className="sm-u2">{p.statements_line_date_ar}</p> : null}
     {p.cash_assets_line_ar ? <p className="sm-u2">• {p.cash_assets_line_ar}</p> : null}
