@@ -197,6 +197,56 @@ def strip_band_refs(text):
     return ' '.join(x for x in out_sents if x.strip()), dropped
 
 
+# The page prose is the third surface. ranges.json is the plan, pb/<CODE>.json is the card, and
+# studies_rest/studies_rest/pages/<CODE>.json is the text the page actually renders: on 20 December 2026 SPIN's
+# top_warning_ar printed the withheld band with both bounds and a 449.8% distance while the card beside it said the
+# range was withheld, and the guard that counted twenty cards had never looked here. The rule is the card's rule:
+# the clause that names the band goes, every other clause stays exactly as written, and a 52-week range is not a band.
+def strip_page_prose(node, path='', log=None):
+    """Apply the clause rule to every string in one page's stock object. Returns the number of clauses dropped.
+
+    A string that would become empty is left alone and reported instead: an empty field on a page is a worse
+    state than a sentence that needs a decision, and the pilot exists to surface those, not to guess at them."""
+    dropped = 0
+    if isinstance(node, dict):
+        for k in list(node.keys()):
+            v = node[k]
+            if isinstance(v, str):
+                kept, n = strip_band_refs(v)
+                if n:
+                    if not kept.strip():
+                        if log is not None:
+                            log.append(['PAGE-EMPTY', path + '/' + k, v])
+                        continue
+                    if kept != v:
+                        node[k] = kept
+                        dropped += n
+                        if log is not None:
+                            log.append([path + '/' + k, v, kept])
+            else:
+                dropped += strip_page_prose(v, path + '/' + k, log)
+    elif isinstance(node, list):
+        keep = []
+        for i, v in enumerate(node):
+            if isinstance(v, str):
+                kept, n = strip_band_refs(v)
+                if n and not kept.strip():
+                    if log is not None:
+                        log.append(['PAGE-EMPTY', '%s[%d]' % (path, i), v])
+                    keep.append(v)
+                    continue
+                if n and kept != v:
+                    dropped += n
+                    if log is not None:
+                        log.append(['%s[%d]' % (path, i), v, kept])
+                keep.append(kept if n else v)
+            else:
+                dropped += strip_page_prose(v, '%s[%d]' % (path, i), log)
+                keep.append(v)
+        node[:] = keep
+    return dropped
+
+
 def withdraw(d, row, code):
     """Move one card to the no-range shape. Returns the list of what changed, for the log."""
     changed = []
@@ -269,12 +319,17 @@ def withdraw(d, row, code):
 def main():
     root = sys.argv[1] if len(sys.argv) > 1 else '.'
     CHECK = '--check' in sys.argv
+    ONLY = set()
+    if '--codes' in sys.argv:
+        ONLY = {c.strip().upper() for c in sys.argv[sys.argv.index('--codes') + 1].split(',') if c.strip()}
     R = (json.load(open(os.path.join(root, 'fairvalue/ranges.json'), encoding='utf8'))['rows'] or {})
     withdrawn, already, norow, unknown, realigned = [], [], [], set(), []
     for f in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json'))):
         raw = open(f, 'rb').read()
         d = json.loads(raw.decode('utf8'))
         code = d.get('code') or os.path.basename(f)[:-5]
+        if ONLY and str(code).upper() not in ONLY:
+            continue
         row = R.get(code)
         if row is None:
             norow.append(code)
@@ -300,9 +355,39 @@ def main():
         withdrawn.append((code, changed, dropped))
         if not CHECK:
             open(f, 'wb').write(dump_like(d, raw, json.loads(raw.decode('utf8'))))
+    pages_dropped, pages_touched, page_log = 0, [], []
+    if not CHECK:
+        for f in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pages/*.json'))):
+            raw = open(f, 'rb').read()
+            j = json.loads(raw.decode('utf8'))
+            stocks = j.get('stocks') or {}
+            hit = False
+            for code, st in stocks.items():
+                up = str(code).upper()
+                if ONLY and up not in ONLY:
+                    continue
+                row = R.get(up)
+                if not row or plan_band(row) or not WITHHELD_STATE.get(str(row.get('reason') or '')):
+                    continue
+                log = []
+                n = strip_page_prose(st, '%s:%s' % (up, os.path.basename(f)), log)
+                if n:
+                    pages_dropped += n
+                    hit = True
+                    page_log.extend(log)
+            if hit:
+                pages_touched.append(os.path.basename(f))
+                open(f, 'wb').write(dump_like(j, raw, json.loads(raw.decode('utf8'))))
     print(json.dumps({'cards_withdrawn': len(withdrawn), 'cards_already_no_range': len(already),
                       'cards_realigned_to_the_guard_sentence': len(realigned),
-                      'cards_with_no_plan_row': len(norow), 'written': not CHECK}, ensure_ascii=False))
+                      'cards_with_no_plan_row': len(norow),
+                      'page_band_clauses_dropped': pages_dropped, 'pages_touched': len(pages_touched),
+                      'written': not CHECK}, ensure_ascii=False))
+    for entry in page_log:
+        print('  PAGE %-34s %s' % (entry[0], 'EMPTY, left alone' if entry[0] == 'PAGE-EMPTY' else 'dropped clause'))
+        if len(entry) == 3:
+            print('    was: %s' % entry[1])
+            print('    now: %s' % entry[2])
     for code, changed, dropped in withdrawn:
         print('  WITHDRAWN %-6s band %s, %d band sentence(s) dropped, %d field(s) changed'
               % (code, 'printed' if dropped or changed else '?', dropped, len(changed)))
