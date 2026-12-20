@@ -2,7 +2,7 @@ import {guarded} from '../valuationGuard';
 import {ClosedValuation} from './ClosedValuation';
 import React, { useEffect, useState } from 'react';
 import { applyTemplatePb } from '../multiples';
-import { useStatus, useCur } from './StockStatus';
+import { useStatus, useCur, useUnit } from './StockStatus';
 import { useLiveQ, contOf, useCont } from './LivePrice';
 import { loadSlim, slimOf } from '../rangesSlim';
 import { provisionalView, DIRECTION_WITHHELD_LINE } from '../rangewords';
@@ -105,7 +105,7 @@ const U = (w: string) => (w ? ' ' + w : ''); // a currency word only when a data
 // the six individually studied stocks (file carries its own Arabic lines); the card only lays them out
 function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, src, snap }: { d: any; price: number | null; pdt: string; prev?: number; style: any; head: any; foot: any; stl?: string; stlTr?: boolean; nt?: boolean; src?: string; snap?: Snap }) {
   const pl = priceLine(pdt, snap);
-  const cw = useCur(String(d.code || '')).word; // no currency word when the status file has none for this code; never a default of جنيه
+  const cw = useUnit(String(d.code || '')).txt; // unit and its ISO code, from the one unit function // no currency word when the status file has none for this code; never a default of جنيه
   const [slimR, setSlimR] = useState<any>(null); useEffect(() => { let on = true; Promise.resolve(loadSlim()).then((x: any) => on && setSlimR(x)).catch(() => {}); return () => { on = false; }; }, []);
   const prov = provisionalView(slimOf(slimR, String(d.code || ''))); // data flags price_provisional / direction_withheld, null on old data
   const lq = useLiveQ(isLiveCode(String(d.code || '')) ? String(d.code) : ''); const liveOn = !!lq && !lq.stale && !lq.over; // live block above: this card speaks of the close, so 'السعر' never carries two numbers
@@ -251,7 +251,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
     {show ? pending : null}
     {pdLine ? <div className="dc-v" data-tag="cash_dividend_in_price">{T(pdLine)}<span>{liveOn ? 'الإقفال' : 'السعر'} ده قبل التوزيع.</span></div> : null}
     {ofr ? <div className="dc-v" data-tag="offer_band_reference">{T(ofr.line_ar)}</div> : null}
-    {!hid && rs ? <div className="dc-v">{T(rs.label_ar)}: من <N v={rs.range.low} /> لـ <N v={rs.range.high} /> جنيه.</div> : null}
+    {!hid && rs ? <div className="dc-v">{T(rs.label_ar)}: من <N v={rs.range.low} /> لـ <N v={rs.range.high} />{U(cw)}.</div> : null}
     {holdNo ? null : <ol>
       {lines.filter((t: string) => !(rs && t === rs.line_ar)).map((t: string, i: number) => <li key={'l' + i}>{T((liveOn ? t.replace(/^السعر /, 'الإقفال ') : t) + (stl && t.indexOf('مرة') >= 0 && d.price != null && new RegExp('(^|[^0-9.])' + String(d.price).replace(/\./g, '\\.') + '(?![0-9])').test(t) ? ' (سعر ' + dateAr(price != null && Math.abs(price - d.price) < 0.005 ? stl : String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ') + ')' : ''))}</li>)}
       <li>{T(d.confidence_ar)}</li>
@@ -267,7 +267,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
 function PBCard({ code, close, date: dt, prev, snap }: { code: string; close?: number; date?: string; prev?: number; snap?: Snap }) {
   const [d0, setD] = useState<any>(undefined); const [rt, setRt] = useState(0);
   const d = d0 && typeof d0.price === 'string' && d0.price.trim() !== '' && isFinite(Number(d0.price)) ? { ...d0, price: Number(d0.price) } : d0;
-  const stx = useStatus(code);
+  const stx = useStatus(code); const uu = useUnit(code);
   // status stocks: price is the last real close with its own date (none for stocks that never traded)
   const sp = stx && stx.status !== 'not_trading_yet' && typeof stx.last_close === 'number' && stx.last_close > 0 && (stx.last_close_as_of || stx.last_traded) ? stx : null;
   const spd = sp ? String(sp.last_close_as_of || sp.last_traded) : '';
@@ -292,8 +292,11 @@ function PBCard({ code, close, date: dt, prev, snap }: { code: string; close?: n
     return <Final6 d={d} price={bpx} pdt={bdt} snap={snap} prev={blk ? undefined : prev} stl={fst} stlTr={!!(sp && sp.last_traded)} nt={!!(blk && sp && !sp.last_traded)} src={stx && typeof stx.status_ar === 'string' && stx.status_ar.indexOf('African Markets') >= 0 && sp && !sp.last_traded ? 'African Markets' : ''} style={style} head={<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>} foot={<p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>} />;
   }
   const method = d && d.method ? String(d.method) : 'pb_peers';
-  const hist = method === 'price_history_52w', usd = !!d && (d.currency === 'USD' || method === 'usd_pb_peers');
-  const unit = usd ? 'دولار' : d && d.currency === 'EGP' ? 'جنيه' : ''; // only what the card's own data says
+  const hist = method === 'price_history_52w';
+  // The unit and its code come from the currency map, never from the card's own data: ranges_slim carries no currency
+  // field at all, so the old line returned '' on most cards and the price printed bare (main, 19 Dec 2026).
+  const unit = uu.ready ? uu.txt : '';
+  const usd = uu.ready ? (uu.verified && uu.usd) : !!d && (d.currency === 'USD' || method === 'usd_pb_peers');
   // USD stocks: no currency conversion, compare in USD only, with the file's own price
   // pages that pass no live close (status pages): use the file price with the file's own date
   const fpx = !stx && !usd && !(typeof close === 'number' && close > 0) && d && typeof d.price === 'number' && d.price > 0 ? d.price : null;
