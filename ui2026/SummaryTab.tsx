@@ -2,7 +2,7 @@ import React from 'react';
 import { PairBars, Gauge, Num, Unavail, nf, pct, Delta, Tip } from './SummaryBits';
 import { T, tipFor } from './tips';
 import { StaleClose } from './StaleClose';
-import { useCur } from './StockStatus';
+import { useUnit } from './StockStatus';
 import NOTES from '../notes.json';
 import './summary.css';
 
@@ -47,13 +47,18 @@ export function SummaryTab({ s, k, p, legacy, cov, hidePrice }: { s: any; k: str
   // The unit beside the price comes from the currency file, never a default: a dollar price labelled جنيه is a
   // factor of fifty on the first number a reader reads (NAHO, 19 December). The code prints beside the number so
   // a reader can see which currency the app used, and a code with no currency record prints no unit at all.
-  const cur = useCur(k); const pxUnit = cur.ready && cur.word ? (cur.word + ' (' + (cur.usd ? 'USD' : 'EGP') + ')') : '';
+  const cur = useUnit(k); const pxUnit = cur.ready && cur.txt ? cur.txt : '';
   const d0: any = p && p.dec_ar;
   // A nohist stock still shows its خلاصة when the page carries dec_ar: the nohist card stays on top and every
   // history-dependent block (price card, 52-week range, trading gauges) is skipped. No dec_ar, no change.
   const hasDec = !!(d0 && ((Array.isArray(d0.up) && d0.up.length) || (Array.isArray(d0.down) && d0.down.length) || d0.flip));
   if (noHist && !hasDec) return <div className="sm"><div className="sm-card sm-miss"><Unavail>مفيش تاريخ أسعار كفاية عند المصدر (أقل من 60 جلسة)، فالمؤشرات والتغيرات مش معروضة.</Unavail></div></div>;
-  const d = p.dec_ar || { up: [], down: [], flip: '' };
+  // Where the map cannot confirm the currency, no sentence on the page may assert it (main, 19 Dec 2026): the same
+  // rule as the unit, applied to prose. The claim is dropped whole, sentence by sentence, rather than reworded here.
+  const CURCLAIM = /دولار|جنيه/;
+  const noClaim = (t: string) => !cur.verified ? String(t).split(/(?<=[.؟])\s+/).filter(x => !CURCLAIM.test(x)).join(' ') : String(t);
+  const d0c: any = p.dec_ar || { up: [], down: [], flip: '' };
+  const d = { up: (d0c.up || []).map(noClaim).filter(Boolean), down: (d0c.down || []).map(noClaim).filter(Boolean), flip: noClaim(d0c.flip || '') };
   const pl = s.plan || {};
   const hi = s.hi52, lo = s.lo52, c = s.close;
   const fromHi = hi ? (c / hi - 1) * 100 : null;
@@ -105,7 +110,7 @@ export function SummaryTab({ s, k, p, legacy, cov, hidePrice }: { s: any; k: str
       </div></>}
     {earn.length > 0 && <><div className="sm-sec">مقارنة الفترتين</div>
       <div className="sm-card">{earn.map(e => <PairBars key={e.label} label={e.label} a={e.a} b={e.b} la={PER[e.ka] || e.ka} lb={PER[e.kb] || e.kb} tip={tipFor(e.key, pct(e.pa ?? e.a, e.pb ?? e.b), revG)} pa={e.pa} pb={e.pb} />)}{ft.unit_ar && <small className="sm-u">بال{ft.unit_ar}</small>}</div></>}
-    {eps.length > 0 && <><div className="sm-sec">ربح السهم (جنيه)</div>
+    {eps.length > 0 && <><div className="sm-sec">{'ربح السهم (' + cur.word + ')'}</div>
       <div className="sm-card">{eps.map((e, i) => <div key={i} className="sm-eps"><div className="sm-br"><u><i className={i === 0 ? 'up' : 'gr2'} style={{ width: Math.max(2, e.value / (epsMax || 1) * 100) + '%' }} /></u><bdi dir="ltr" className="sm-n">{epsFmt(e.value, epsD)}</bdi></div><small className="sm-u">{fixLbl(e.label)}</small></div>)}
         <small className="sm-u">الأعمدة أرقام القوائم أو حسابنا للمقارنة بس، مش توقع.</small><Tip t={T.eps} /></div></>}
     {(hasCov || noCardLine) && <><div className="sm-sec">آراء جهات تانية</div>
