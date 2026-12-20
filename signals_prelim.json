@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T12:42:05+02:00",
+ "generated_at": "2026-12-20T12:52:14+02:00",
  "session_date": "2026-12-20",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 214,
+ "checked": 215,
  "entries": [
   {
    "code": "AXPH",
@@ -21,11 +21,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 1231.98,
-   "live_price": 1226.9,
+   "live_price": 1224.0,
    "print_time": "2026-12-20T12:15:18+02:00",
-   "seen_at": "2026-12-20T12:38:11+02:00",
+   "seen_at": "2026-12-20T12:46:22+02:00",
    "state": "مبدئية",
-   "rsi": 29.9
+   "rsi": 29.5
   },
   {
    "code": "ETRS",
@@ -34,10 +34,10 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 11.61,
    "prev_close": 11.14,
-   "live_price": 11.62,
+   "live_price": 11.61,
    "print_time": "2026-12-20T12:10:28+02:00",
-   "seen_at": "2026-12-20T12:41:54+02:00",
-   "state": "مبدئية"
+   "seen_at": "2026-12-20T12:51:43+02:00",
+   "state": "رجعت تحت المستوى"
   },
   {
    "code": "RKAZ",
@@ -46,11 +46,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 3.35,
-   "live_price": 3.25,
+   "live_price": 3.19,
    "print_time": "2026-12-20T10:24:18+02:00",
-   "seen_at": "2026-12-20T12:27:06+02:00",
+   "seen_at": "2026-12-20T12:52:00+02:00",
    "state": "مبدئية",
-   "rsi": 28.4
+   "rsi": 27.3
   }
  ],
  "pending": {
