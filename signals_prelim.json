@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T14:32:55+02:00",
+ "generated_at": "2026-12-20T14:41:14+02:00",
  "session_date": "2026-12-20",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,11 +21,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 1231.98,
-   "live_price": 1221.0,
+   "live_price": 1217.0,
    "print_time": "2026-12-20T12:15:18+02:00",
    "seen_at": "2026-12-20T14:25:05+02:00",
    "state": "مبدئية",
-   "rsi": 29.1
+   "rsi": 28.6
   },
   {
    "code": "ETRS",
@@ -46,17 +46,12 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 3.35,
-   "live_price": 3.29,
+   "live_price": 3.19,
    "print_time": "2026-12-20T10:24:18+02:00",
    "seen_at": "2026-12-20T14:25:06+02:00",
    "state": "مبدئية",
-   "rsi": 29.2
+   "rsi": 27.3
   }
  ],
- "pending": {
-  "ICID|breakout60": {
-   "ut": 1797769505,
-   "n": 1
-  }
- }
+ "pending": {}
 }
