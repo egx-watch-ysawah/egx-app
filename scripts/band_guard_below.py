@@ -42,6 +42,13 @@ import sys
 
 GUARD_RATIO = 3.0
 REASON = 'band_far_below_price'
+# The mirror, 20 December 2026: the same guard on the other bound. A band whose high sits a third of the
+# market price is the same broken calculation seen from above, and the same sentence says so with the
+# bound named - the low side's sentence says «الحد الأدنى» and printing that on an upper-side card would
+# be false about which bound failed. Same shape, same vocabulary, no new number.
+REASON_ABOVE = 'band_far_above_price'
+NOTE_ABOVE = ('the band is arithmetic on its own inputs and it is withheld because its high bound sits at '
+              'a %s of the market price (%s against %s)')
 NOTE = ('the band is arithmetic on its own inputs and it is withheld because its low bound sits at %sx the market '
         'price (%s against %s): a reader would be told the stock is worth three times what the market pays, and at '
         'that distance the comparison describes the peer set rather than this stock')
@@ -95,22 +102,33 @@ def main(root, write=False, only=None):
         if not px or px <= 0:
             continue
         ratio = lo / px
-        if ratio < GUARD_RATIO:
+        hi = rg.get('high')
+        ratio_hi = (px / hi) if isinstance(hi, (int, float)) and hi > 0 else None
+        side = None
+        if ratio >= GUARD_RATIO:
+            side = 'below'
+        elif ratio_hi is not None and ratio_hi >= GUARD_RATIO:
+            side = 'above'
+        if side is None:
             if ratio > 1.5:
                 kept.append((ratio, code))
             continue
         if only and code not in only:
             continue
-        hit.append((ratio, code, px, lo, rg.get('high'), src))
+        hit.append(((ratio if side == 'below' else ratio_hi), code, px, lo, hi, src, side))
         if write:
-            row['stored_range'] = {'low': lo, 'base': rg.get('base'), 'high': rg.get('high')}
+            row['stored_range'] = {'low': lo, 'base': rg.get('base'), 'high': hi}
             row['range'] = None
             row['computed'] = False
             row['band_kind'] = 'none'
             row['marker'] = None
             row['gap_pct'] = None
-            row['reason'] = REASON
-            row['withheld_note'] = NOTE % ('%.2f' % ratio, ('%.2f' % lo).rstrip('0').rstrip('.'), ('%.2f' % px).rstrip('0').rstrip('.'))
+            if side == 'below':
+                row['reason'] = REASON
+                row['withheld_note'] = NOTE % ('%.2f' % ratio, ('%.2f' % lo).rstrip('0').rstrip('.'), ('%.2f' % px).rstrip('0').rstrip('.'))
+            else:
+                row['reason'] = REASON_ABOVE
+                row['withheld_note'] = NOTE_ABOVE % ('%.2fx' % ratio_hi, ('%.2f' % px).rstrip('0').rstrip('.'), ('%.2f' % hi).rstrip('0').rstrip('.'))
             row['guard_price'] = px
             row['guard_price_source'] = src
             row['guard_price_date'] = pdt
@@ -118,8 +136,8 @@ def main(root, write=False, only=None):
             row.pop('width_pct', None)
     if write and hit:
         open(path, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')))
-    for ratio, code, px, lo, hi, src in sorted(hit, reverse=True):
-        print('  %s %-6s low/price %.2f  price %.2f (%s)  low %.2f  high %.2f' % ('WITHHELD' if write else 'WOULD WITHHOLD', code, ratio, px, src, lo, hi))
+    for ratio, code, px, lo, hi, src, side in sorted(hit, reverse=True):
+        print('  %s %-6s %s %.2f  price %.2f (%s)  low %.2f  high %.2f' % ('WITHHELD' if write else 'WOULD WITHHOLD', code, ('low/price' if side == 'below' else 'price/high'), ratio, px, src, lo, hi))
     print(json.dumps({'guard_ratio': GUARD_RATIO, 'rows_past_guard': len(hit), 'written': bool(write and hit),
                       'largest_kept_ratio': round(max(kept)[0], 2) if kept else None}, ensure_ascii=False))
     return 0
