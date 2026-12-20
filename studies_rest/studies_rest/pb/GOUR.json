@@ -2,7 +2,7 @@
   "code": "GOUR",
   "name_ar": "جورميه إيجيبت دوت كوم للأغذية",
   "status": "range",
-  "price": 12.79,
+  "price": 12.8,
   "basis": "peer P/E (4 peers), TTM EPS 0.666 on 400m shares",
   "review_status": "PASS with fixes applied (GOUR v2)",
   "range": {
@@ -14,7 +14,7 @@
   "width_definition": "high/low - 1",
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 35.2,
+  "above_range_pct": 35.3,
   "eps": {
     "main": 0.666,
     "basis": "TTM profit 266.28m (FY2025 189.74 - 9M 2025 134.60 + 9M 2026 211.13) over 400m shares; P/E 20.2",
@@ -60,7 +60,7 @@
     "q3": 14.2,
     "note": "4 peers = the minimum of the 4 to 6 standard."
   },
-  "headline_ar": "السعر 12.79 (17 ديسمبر 2026) فوق النطاق التقريبي (8.66 إلى 9.46) بحوالي 35%.",
+  "headline_ar": "السعر 12.80 (20 ديسمبر 2026) فوق النطاق التقريبي (8.66 إلى 9.46) بحوالي 35%.",
   "method_ar": "الطريقة: مكرر الربحية من 13.0 لـ 14.2 مرة (من الوسيط لحد الربع الأعلى لـ 4 شركات، وده اجتهاد مش قاعدة) على ربح السهم 0.666 لآخر 12 شهر.",
   "lines_ar": [
     "المقارنة بـ 4 شركات أغذية وتجزئة (مصر وتركيا والسعودية)، بدون خصم. المراعي شركة ألبان ومقارنتها بالتجزئة ضعيفة.",
@@ -94,7 +94,7 @@
   ],
   "tier": 3,
   "as_of": "2026-11-26",
-  "price_date": "2026-12-17",
+  "price_date": "2026-12-20",
   "below_range_pct": null,
   "base_date": "2026-11-26",
   "mult_date": "2026-11-26"

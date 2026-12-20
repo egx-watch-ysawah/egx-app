@@ -1,12 +1,23 @@
 {
  "withdrawn": [
   {
+   "code": "ELSH",
+   "reason": "the card says below and the live price makes it inside",
+   "card_price": 9.7,
+   "card_date": "2026-12-17",
+   "live_price": 10.88,
+   "live_date": "2026-12-20",
+   "low": 10.84,
+   "high": 15.01,
+   "withdrawn_text": "السعر 9.70 (17 ديسمبر 2026) أقل من النطاق التقريبي (10.84 إلى 15.01) بحوالي 10.5%."
+  },
+  {
    "code": "GGRN",
    "reason": "renders empty at the card price",
-   "card_price": 0.875,
-   "card_date": "2026-12-17",
-   "live_price": 0.875,
-   "live_date": "2026-12-17",
+   "card_price": 0.88,
+   "card_date": "2026-12-20",
+   "live_price": 0.88,
+   "live_date": "2026-12-20",
    "low": 0.5874,
    "high": 1.32,
    "withdrawn_text": ""
