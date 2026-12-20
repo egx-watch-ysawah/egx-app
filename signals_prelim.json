@@ -1,57 +1,18 @@
 {
- "generated_at": "2026-12-20T14:41:14+02:00",
+ "generated_at": "2026-12-20T19:03:31+02:00",
  "session_date": "2026-12-20",
  "feed": {
   "source": "TradingView scanner, delayed",
   "delay_minutes": 15
  },
- "state_label_ar": "شرارة مبدئية، مش مؤكدة لحد الإقفال",
- "settled": false,
+ "state_label_ar": null,
+ "settled": true,
  "rules": [
   "breakout60",
   "rsi30"
  ],
  "start_cairo": "10:30",
  "checked": 216,
- "entries": [
-  {
-   "code": "AXPH",
-   "name_ar": "AXPH",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 1231.98,
-   "live_price": 1217.0,
-   "print_time": "2026-12-20T12:15:18+02:00",
-   "seen_at": "2026-12-20T14:25:05+02:00",
-   "state": "مبدئية",
-   "rsi": 28.6
-  },
-  {
-   "code": "ETRS",
-   "name_ar": "إيجيترانس",
-   "rule": "breakout60",
-   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "level": 11.61,
-   "prev_close": 11.14,
-   "live_price": 11.55,
-   "print_time": "2026-12-20T12:10:28+02:00",
-   "seen_at": "2026-12-20T14:29:50+02:00",
-   "state": "رجعت تحت المستوى"
-  },
-  {
-   "code": "RKAZ",
-   "name_ar": "RKAZ",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 3.35,
-   "live_price": 3.19,
-   "print_time": "2026-12-20T10:24:18+02:00",
-   "seen_at": "2026-12-20T14:25:06+02:00",
-   "state": "مبدئية",
-   "rsi": 27.3
-  }
- ],
+ "entries": [],
  "pending": {}
 }
