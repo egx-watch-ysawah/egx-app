@@ -41,6 +41,75 @@ BAND = 'نطاق'
 # A pair followed by «مرة» is a multiple, not a band.
 BAND_PAIR = re.compile(r'نطاق[^\d]{0,25}[\d.]+\s*لـ\s*[\d.]+(?!\s*مرة)')
 
+# THE PILOT, 20 December 2026, one code. A page whose card carries NO band is the case this script was written for.
+# The other case is the mirror image and it was never covered: the card prints its own band, and the page prints a
+# second one from the day the page was built, so the reader sees one stock inside two ranges on one screen. EASB on
+# الخلاصة: the card said «(1.76 إلى 6.74)، والوسط 4.52» and the page printed «(1.89 إلى 7.34)، والوسط 4.28» above it.
+# The stored sentence is NOT deleted: it moves to dec_ar_suppressed, out of the lists the page draws from, with the
+# reason and the card's own band. Reverting the pilot is emptying this set - nothing else in the rule changes.
+CARD_BAND_PILOT = {'EASB'}
+# The card's own band, however its sentence writes the pair: «(1.76 إلى 6.74)» or «(1.057 لـ3.255)».
+BAND_EDGES = re.compile(r'[\d.]+\s*(?:إلى|لـ|-|–)\s*[\d.]+')
+
+
+def suppress_page_band(st, dec, card):
+    """Take a page sentence that prints a band out of the printed lists when the card prints its own band.
+
+    Returns the moved entries. The sentence keeps its text and says which list it came from, so putting it back is a
+    data edit, not a rewrite. A band pair followed by «مرة» is a multiple, not a band, and is left alone."""
+    band = card.get('range') or {}
+    low, high = band.get('low'), band.get('high')
+    moved = []
+    for bucket, i, sent in list(sentences(dec)):
+        if not (BAND_PAIR.search(sent) or POS.search(sent)):
+            continue
+        moved.append({'from': ('%s[%d]' % (bucket, i)) if i is not None else bucket,
+                      'text': sent,
+                      'reason': 'the card prints its own band (%s to %s); a page sentence printing a second one gives the reader two ranges for one stock' % (low, high)})
+        if i is None:
+            dec.pop(bucket, None)
+        else:
+            dec[bucket][i] = None
+    for bucket in list(dec):
+        if isinstance(dec[bucket], list):
+            kept = [x for x in dec[bucket] if x is not None]
+            if kept:
+                dec[bucket] = kept
+            else:
+                dec.pop(bucket)
+    if moved:
+        prev = st.get('dec_ar_suppressed')
+        st['dec_ar_suppressed'] = (prev if isinstance(prev, list) else []) + moved
+    return moved
+
+
+def selftest():
+    """The state is constructed, never waited for: a card that prints a band beside a page that prints a different one.
+    A test that needs the live world to reproduce the fault is not a test (main, 20 December 2026)."""
+    card = {'range': {'low': 1.76, 'base': 4.52, 'high': 6.74},
+            'headline_ar': 'السعر 5.47 (16 ديسمبر 2026) جوه النطاق التقريبي (1.76 إلى 6.74)، والوسط 4.52.'}
+    st = {'dec_ar': {'up': ['ربح 9 شهور 2026 زاد 77.4%', 'السعر 5.47 (إقفال 16 ديسمبر 2026) جوه النطاق (1.89 إلى 7.34)، والوسط 4.28'],
+                     'down': ['السعر 5.47 على 2.97 مرة الدفاتر'], 'flip': 'لو الربح كبر.'}}
+    dec = st['dec_ar']
+    moved = suppress_page_band(st, dec, card)
+    ok = []
+    ok.append(('the second band sentence leaves the printed list',
+               moved and len(moved) == 1 and all('1.89' not in x for x in dec['up'])))
+    ok.append(('the fact beside it stays printed', dec['up'] == ['ربح 9 شهور 2026 زاد 77.4%']))
+    ok.append(('a multiple sentence is not a band and is kept', dec['down'] == ['السعر 5.47 على 2.97 مرة الدفاتر']))
+    ok.append(('the text is kept, not deleted', st['dec_ar_suppressed'][0]['text'].startswith('السعر 5.47 (إقفال 16 ديسمبر 2026) جوه النطاق (1.89')))
+    ok.append(('it says where it came from', st['dec_ar_suppressed'][0]['from'] == 'up[1]'))
+    card2 = {'range': {'low': 1.76, 'base': 4.52, 'high': 6.74}, 'headline_ar': 'السعر 5.47 جوه النطاق.'}
+    st2 = {'dec_ar': {'up': ['السعر 5.47 جوه النطاق (1.76 إلى 6.74)، والوسط 4.52']}}
+    moved2 = suppress_page_band(st2, st2['dec_ar'], card2)
+    ok.append(('a page sentence printing the card\'s own band is moved too, so the card is the only copy', len(moved2) == 1))
+    bad = [n for n, v in ok if not v]
+    for n, v in ok:
+        print(('PASS ' if v else 'FAIL ') + n)
+    print('selftest: %d cases, %d failed' % (len(ok), len(bad)))
+    return 1 if bad else 0
+
+
 
 def guarded_codes(root):
     """The closed-pilot list, read from the file the app itself reads. A second copy of the list here is how the two
@@ -118,6 +187,8 @@ def sentences(dec):
 
 
 def main():
+    if '--selftest' in sys.argv:
+        sys.exit(selftest())
     root = sys.argv[1]
     check = '--check' in sys.argv
     GUARDED = guarded_codes(root)
@@ -133,6 +204,7 @@ def main():
     cards = f'{root}/studies_rest/studies_rest/pb'
     replaced, stale, written, elsewhere, guarded_dropped = [], [], [], [], []
     clause_dropped = []
+    band_moved = []
     for f in sorted(glob.glob(pages + '/*.json')):
         if f.endswith('index.json'):
             continue
@@ -153,6 +225,14 @@ def main():
             continue
         band = card.get('range')
         if isinstance(band, dict) and band.get('low') is not None:
+            # The pilot: the card prints its own band, so a page sentence printing a second one comes out of the
+            # printed lists. Only the codes in CARD_BAND_PILOT are touched; every other page is untouched.
+            if code.upper() in CARD_BAND_PILOT and BAND_EDGES.search(str(card.get('headline_ar') or '')):
+                moved = suppress_page_band(st, dec, card)
+                if moved:
+                    band_moved.append((code, moved))
+                    if not check:
+                        open(f, 'w', encoding='utf-8').write(json.dumps(page, ensure_ascii=False, indent=1) + '\n')
             continue
         head = (card.get('headline_ar') or '').strip()
         if not head:
@@ -197,12 +277,16 @@ def main():
         print(f'{code}: a guarded code prints no band; {len(lines)} band sentence(s) removed from its page')
         for ln in lines[:4]:
             print(f'   was: {ln[:110]}')
+    for code, moved in band_moved:
+        print(f'{code}: the card prints its own band; {len(moved)} page sentence(s) moved out of the printed lists')
+        for m in moved:
+            print(f'   from {m["from"]}: {m["text"][:110]}')
     for code, s in stale:
         print(f'{code}: a no-band card whose page still places the price against a band (reported, not gating) -> {s[:110]}')
     for code, why in elsewhere:
         print(f'{code}: skipped, the card declares its band elsewhere -> {why}')
-    print(f'pages with band clauses removed: {len(clause_dropped)}; price sentences replaced: {len(replaced)}; positional band claims reported: {len(stale)}; cards declaring a band elsewhere: {len(elsewhere)}; guarded pages with a band removed: {len(guarded_dropped)}')
-    if check and (replaced or guarded_dropped or clause_dropped):
+    print(f'pages with band clauses removed: {len(clause_dropped)}; price sentences replaced: {len(replaced)}; positional band claims reported: {len(stale)}; cards declaring a band elsewhere: {len(elsewhere)}; guarded pages with a band removed: {len(guarded_dropped)}; pilot pages with a second band moved: {len(band_moved)}')
+    if check and (replaced or guarded_dropped or clause_dropped or band_moved):
         sys.exit(1)
 
 
