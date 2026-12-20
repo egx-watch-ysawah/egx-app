@@ -13,7 +13,14 @@ Every code on the range-hold list gets a record, plus the pilot codes. Two state
 Facts only: close and date from the store row, base from the inputs store, band from the study's own peer set. No Arabic
 wording is generated here; sentence_ar stays null until the native reviewer supplies it.
 """
-import argparse, glob, json, os, re
+import argparse, glob, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# One implementation of the band rule, shared with range_withdraw and page_dec_sync. A held record must not hand a
+# reader the ingredients of a band it does not print: MOIN's sentence named the peer multiples and the per-share
+# figure, and 1.64 x 8.9 = 14.6 while 1.64 x 20.0 = 32.8 - the withheld band, both bounds, one multiplication away
+# (main, 20 December 2026).
+from range_withdraw import strip_band_refs
 from decimal import Decimal, ROUND_HALF_UP
 
 COVERAGE = 'التغطية'
@@ -622,8 +629,11 @@ def split_dto(r):
             if isinstance(blk, dict) and 'display' not in blk:
                 blk['display'] = False
                 blk.setdefault('display_note', 'context for review only: not rendered on the card')
+    sent = sentence_ar(r)
+    if r.get('state') == 'hold_only' and sent:
+        sent, _ = strip_band_refs(sent)
     out = {'code': r['code'], 'state': r['state'], 'method': r.get('method'),
-           'sentence_ar': sentence_ar(r), 'display': d, 'research': res}
+           'sentence_ar': sent, 'display': d, 'research': res}
     return out
 
 
