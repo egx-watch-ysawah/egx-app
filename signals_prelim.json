@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T11:41:39+02:00",
+ "generated_at": "2026-12-20T11:51:48+02:00",
  "session_date": "2026-12-20",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 214,
+ "checked": 216,
  "entries": [
   {
    "code": "RKAZ",
@@ -21,16 +21,16 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 3.35,
-   "live_price": 3.1,
+   "live_price": 3.25,
    "print_time": "2026-12-20T10:24:18+02:00",
-   "seen_at": "2026-12-20T11:32:10+02:00",
+   "seen_at": "2026-12-20T11:50:30+02:00",
    "state": "مبدئية",
-   "rsi": 25.9
+   "rsi": 28.4
   }
  ],
  "pending": {
-  "ETRS|breakout60": {
-   "ut": 1797759661,
+  "AXPH|rsi30": {
+   "ut": 1797759669,
    "n": 1
   }
  }
