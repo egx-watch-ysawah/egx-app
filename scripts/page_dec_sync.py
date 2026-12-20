@@ -121,6 +121,14 @@ def main():
     root = sys.argv[1]
     check = '--check' in sys.argv
     GUARDED = guarded_codes(root)
+    # A held code is stopped for a reason of its own (card_status.json: the close is unconfirmed, the valuation is on
+    # hold), and its page must not print a band either. KWIN printed «والنطاق 6.94 لـ26.40» on a page whose card said
+    # «التقييم موقوف» and it is on neither list the app keeps for that (main, 20 December 2026).
+    try:
+        _cs = json.load(open(os.path.join(root, 'fairvalue/card_status.json'), encoding='utf8'))
+        HELD = {str(k).upper() for k, v in (_cs.get('rows') or {}).items() if (v or {}).get('status') == 'withhold'}
+    except Exception:
+        HELD = set()
     pages = f'{root}/studies_rest/studies_rest/pages'
     cards = f'{root}/studies_rest/studies_rest/pb'
     replaced, stale, written, elsewhere, guarded_dropped = [], [], [], [], []
@@ -136,7 +144,7 @@ def main():
         if not isinstance(dec, dict) or not os.path.exists(cp):
             continue
         card = json.load(open(cp, encoding='utf-8'))
-        if code in GUARDED:
+        if code in GUARDED or code.upper() in HELD:
             dropped = []
             if strip_page_band(st, dec, dropped):
                 guarded_dropped.append((code, dropped))

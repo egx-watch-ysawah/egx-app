@@ -573,7 +573,7 @@ DISPLAY_KEYS = ('name_ar', 'figure', 'market_multiple', 'range_multipliers', 'pe
                 'hold_reason', 'hold_reason_ar', 'label_ar', 'retraction', 'settles')
 
 
-def split_dto(r):
+def split_dto(r, root='.'):
     """One explicit display object and one research object. The card may render `display` and `sentence_ar` and nothing
     else; anything not on the allowlist goes to research, so a new field can never leak by accident."""
     d = {'close': r.get('store_close'), 'close_date': r.get('store_date'), 'price_date': r.get('price_date'),
@@ -630,11 +630,23 @@ def split_dto(r):
                 blk['display'] = False
                 blk.setdefault('display_note', 'context for review only: not rendered on the card')
     sent = sentence_ar(r)
-    if r.get('state') == 'hold_only' and sent:
+    if sent and (r.get('state') == 'hold_only' or card_withholds_band(root, r.get('code'))):
         sent, _ = strip_band_refs(sent)
     out = {'code': r['code'], 'state': r['state'], 'method': r.get('method'),
            'sentence_ar': sent, 'display': d, 'research': res}
     return out
+
+
+def card_withholds_band(root, code):
+    """The card is what the reader sees. When it withholds its band, no sentence here may describe one - not only on
+    a hold_only record: AIFI, AMES, MENA, SDTI and VERT all carry a market multiple and a withheld band, and their
+    sentences said «النطاق المعروض اتحسب على أرقام ناقصة» on a page that displays none (main, 20 December 2026)."""
+    try:
+        d = json.load(open(os.path.join(root, 'studies_rest/studies_rest/pb/%s.json' % code), encoding='utf8'))
+    except Exception:
+        return False
+    rng = d.get('range') or {}
+    return str(d.get('range_state') or '').startswith('withheld') or rng.get('low') is None
 
 
 def main():
@@ -651,7 +663,7 @@ def main():
     for c in codes:
         if c not in I and c not in S:
             continue
-        rows[c] = split_dto(record(R, c, I, S, hold, C))
+        rows[c] = split_dto(record(R, c, I, S, hold, C), R)
     out = {'name_fixes': NAME_FIX, 'schema': 3,
            'contract': ('One record per range-hold or pilot code. state market_multiple = close / a per-share figure, with the '
                         'figure and its period and provenance; a filing-gap code uses its labelled best figure, never the legacy '
