@@ -1,6 +1,9 @@
 """Re-price pb/CODE.json from fairvalue/ranges.json (price, date, marker, flags) and re-render templated text at that price."""
 import json, glob, os, re, sys, importlib.util
-root = os.path.abspath(sys.argv[1]); sys.path.insert(0, f'{root}/scripts')
+# --selftest runs the hold_only fixture and exits before this script touches the tree; the root is the first argument
+# that is not a flag, so `pb_reprice.py . --selftest` and `pb_reprice.py --selftest .` both work.
+_SELFTEST = '--selftest' in sys.argv
+root = os.path.abspath(next((a for a in sys.argv[1:] if not a.startswith('-')), '.')); sys.path.insert(0, f'{root}/scripts')
 import card_templates as ct
 import price_sync as ps   # the price-derived pass: same pass as the price move, one rule for every card
 from price_only_sync import dump_like as _dump_like   # keep a band-only card in the JSON style it already has
@@ -52,10 +55,13 @@ def _slot_bridge(root):
     if raw != before:
         json.loads(raw)   # never write a broken file
         open(p, 'w', encoding='utf-8').write(raw)
-_slot_bridge(root)
-R = json.load(open(f'{root}/fairvalue/ranges.json'))['rows']
-inp = json.load(open(f'{root}/fairvalue/inputs.json'))['rows']
-T = json.load(open(f'{root}/fairvalue/card_templates.json'))['rows']
+if _SELFTEST:
+    R, inp, T = {}, {}, {}
+else:
+    _slot_bridge(root)
+    R = json.load(open(f'{root}/fairvalue/ranges.json'))['rows']
+    inp = json.load(open(f'{root}/fairvalue/inputs.json'))['rows']
+    T = json.load(open(f'{root}/fairvalue/card_templates.json'))['rows']
 HOLD_ONLY_FIX = ('AALR', 'AMPI', 'AFMC', 'LUTS')
 PRICE_TEXT_FIX = ('MASR', 'COPR', 'ELKA', 'TANM', 'OBRI', 'BONY', 'ZMID', 'ORHD', 'UNIT', 'NARE', 'SAUD', 'PHDC', 'UEGC', 'RMDA', 'SKPC', 'ASPI', 'LUTS', 'MHOT', 'AMER')   # BRIDGE, deleted in pass 2
 
@@ -104,6 +110,66 @@ def _quotes_range(text):
     if not text: return False
     return bool(_RANGE_CLAIM.search(text) and _RANGE_PAIR.search(text)) or bool(
         re.search(r'(?:جوه|تحت|فوق)\s*النطاق|النطاق\s*التقريبي', text))
+
+
+def hold_only_headline(d, code, p, v, log):
+    """A hold_only card's headline: its price and its one distance claim, recomputed from the card's own numbers.
+
+    A hold_only card can legitimately carry a headline with no price in it. AMPI and LUTS say «مفيش نطاق لسهم ...» since
+    the withheld-band pass on 20 December 2026, and AFMC was created that way by the same day's data refresh. There is
+    nothing to reprice then, and throwing on it stopped the whole close-build at step 5 that evening, which kept the
+    store on 17 December. The skip is logged where every other kept line is logged: a card that cannot be repriced is a
+    fact about the card, not an absence."""
+    h = d.get('headline_ar') or ''
+    m = re.search(r'السعر ([\d.]+)', h)
+    if not m:
+        _skip(log, code, 'headline_ar', None, 'no_price_in_headline', h, h, 'kept')
+        return h
+    po = m.group(1); dec = len(po.split('.')[1]) if '.' in po else 0
+    h = re.sub(r'السعر [\d.]+', 'السعر ' + format(p, '.%df' % dec).rstrip('0').rstrip('.') if dec == 0 else 'السعر ' + format(p, '.%df' % dec), h, count=1)
+    # One distance claim in the headline: rewrite it wherever it sits, not only the first match.
+    # count=1 here left a second percentage frozen beside a live price if a headline ever carried
+    # two, which is the same fault as the page sentences. A headline with more than one is now
+    # reported instead of half-rewritten.
+    _pcts = re.findall(r'بحوالي ([\d.]+)%', h)
+    if len(_pcts) == 1:
+        h = re.sub(r'(بحوالي )[\d.]+%', lambda mm: mm.group(1) + '%.1f%%' % v['above_pct'], h)
+    elif _pcts:
+        log.setdefault('headline_pcts_unresolved', []).append([code, _pcts])
+    return h
+
+
+def _selftest():
+    """The state is constructed, never waited for: a no_range card sitting in HOLD_ONLY_FIX, which is the shape that
+    stopped the build on 20 December 2026, and a card that does carry a price, which must still be repriced. Three of
+    the four codes in HOLD_ONLY_FIX are no_range in the tree today, so the fixture is the live state and not an
+    invented one."""
+    ok = []
+    for code in HOLD_ONLY_FIX:
+        log = {'skipped_roundtrip': []}
+        d = {'headline_ar': 'مفيش نطاق لسهم %s دلوقتي: الحد الأعلى للنطاق كان بعيد عن سعر السوق بفارق كبير.' % code}
+        try:
+            h = hold_only_headline(d, code, 12.5, {'above_pct': 10.0}, log); threw = None
+        except Exception as e:
+            h = None; threw = e
+        ok.append(('a no_range card in HOLD_ONLY_FIX does not throw (%s)' % code, threw is None))
+        ok.append(('  it keeps its own sentence (%s)' % code, threw is None and h == d['headline_ar']))
+        ok.append(('  and the skip is logged with its reason (%s)' % code,
+                   any(e.get('reason') == 'no_price_in_headline' and e.get('code') == code for e in log['skipped_roundtrip'])))
+    log = {'skipped_roundtrip': []}
+    d = {'headline_ar': 'السعر 0.761 فوق النطاق التقريبي (0.153 لـ 0.230) بحوالي 192.7%.'}
+    h = hold_only_headline(d, 'AMPI', 2.72, {'above_pct': 294.8}, log)
+    ok.append(('a card that carries a price is still repriced', h.startswith('السعر 2.72')))
+    ok.append(('  and nothing is logged as skipped', log['skipped_roundtrip'] == []))
+    bad = [n for n, v in ok if not v]
+    for n, v in ok:
+        print(('PASS ' if v else 'FAIL ') + n)
+    print('selftest: %d cases, %d failed' % (len(ok), len(bad)))
+    return 1 if bad else 0
+
+
+if '--selftest' in sys.argv:
+    sys.exit(_selftest())
 
 
 log = {'changed': [], 'marker_mismatch_vs_pb_range': [], 'text_changed': [], 'no_row': [], 'skipped_roundtrip': []}
@@ -186,18 +252,7 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
                     log.setdefault('field_kept', []).append([code, k, d[k]])   # an empty render never deletes text either (ROTO and GTWL lost their headline this way)
                 elif outcome == 'written': log['text_changed'].append([code, k]); d[k] = n
     if code in HOLD_ONLY_FIX:   # hold_only cards carry no template: headline numbers recomputed by formula, price-multiple clauses removed
-        import re
-        h = d['headline_ar']; po = re.search(r'السعر ([\d.]+)', h).group(1); dec = len(po.split('.')[1]) if '.' in po else 0
-        h = re.sub(r'السعر [\d.]+', 'السعر ' + format(p, '.%df' % dec).rstrip('0').rstrip('.') if dec == 0 else 'السعر ' + format(p, '.%df' % dec), h, count=1)
-        # One distance claim in the headline: rewrite it wherever it sits, not only the first match.
-        # count=1 here left a second percentage frozen beside a live price if a headline ever carried
-        # two, which is the same fault as the page sentences. A headline with more than one is now
-        # reported instead of half-rewritten.
-        _pcts = re.findall(r'بحوالي ([\d.]+)%', h)
-        if len(_pcts) == 1:
-            h = re.sub(r'(بحوالي )[\d.]+%', lambda mm: mm.group(1) + '%.1f%%' % v['above_pct'], h)
-        elif _pcts:
-            log.setdefault('headline_pcts_unresolved', []).append([code, _pcts])
+        h = hold_only_headline(d, code, p, v, log)
         if h != d['headline_ar']: log['text_changed'].append([code, 'headline_ar']); d['headline_ar'] = h
         new = []
         for x in d.get('lines_ar', []):
