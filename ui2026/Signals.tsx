@@ -12,6 +12,7 @@ import { baseCloseDate } from '../feed';
 import { useLiveStore, overlayRows, useStoreReady } from '../livestore';
 import { useTvFile, tvCov, tvPhrase } from '../tvclose';
 import { PriceStale } from './PriceStale';
+import { loadEvidence } from './HomeSignals';
 // Signals screen. Only data that exists:
 //  - fired signals + their own backtest sample (n, win %, avg %) for the 6 held stocks (data.json: fire, bt)
 //  - technical score = count of positive indicators out of 5 (votes) for EGX30/EGX70 rows in idx/index.json
@@ -29,6 +30,8 @@ function Dots({ votes }: { votes: any }) {
 
 export function Signals() {
   const [d0, setD] = useState<any>(null); const [err, setErr] = useState(false);
+  const [evClose, setEvClose] = useState(''); // the close the signals were evaluated on, from signals_tab.json - never the price row's date
+  useEffect(() => { loadEvidence().then((x: any) => setEvClose(String((x && x.as_of_close) || ''))); }, []);
   const tvf = useTvFile(); const st = useLiveStore(); const ready = useStoreReady(); const d = React.useMemo(() => (d0 ? overlayRows(d0, st) : d0), [d0, st.feed, st.file]); // same price layer as the lists and the ticker: live in session, the closed-market snapshot after, else the shipped close
   useEffect(() => { getIndex().then(j => { if (j) setD(j); else setErr(true); }); }, []);
   const fired: any[] = [];
@@ -61,7 +64,7 @@ export function Signals() {
       <p className="sg-note">باقي الصفحة: وصف للي حصل لحد الإقفال، مش توصية. الأرقام من نفس بيانات صفحات الأسهم.</p>
       <PriceStale live={st.file} ready={ready} />
       <h3 className="sg-h">إشارات آخر إقفال</h3>
-      {fired.length === 0 ? <div className="sg-na">{noFireLine(String((DATA as any).stocks.HRHO?.date || ''))}</div> :
+      {fired.length === 0 ? <div className="sg-na">{noFireLine(evClose || String((DATA as any).stocks.HRHO?.date || ''), String((DATA as any).stocks.HRHO?.date || ''))}</div> :
         fired.map(x => (
           <div key={x.k + x.f} className="sg-c">
             <Link to={to(x.k)} className="sg-n"><b>{x.s.name}</b><small dir="ltr">{x.k}</small></Link>
