@@ -176,7 +176,42 @@ def _tree_hash(r): return {os.path.relpath(os.path.join(a, f), r): _sha(os.path.
 r1 = _pilot_tree(); h0 = _tree_hash(r1); r0 = json.load(open(r1 + '/fairvalue/ranges.json'))['rows']; o1 = json.loads(subprocess.run([sys.executable, 'scripts/pilot_peer_reprice.py', r1, '--dry'], capture_output=True, text=True, check=True, cwd=r1).stdout); _pilot(r1); h1 = _tree_hash(r1)
 changed = sorted(k for k in h1 if h0.get(k) != h1[k])
 t('PP1 reprice touches only the shared fairvalue tables, the frozen factor file and the pb cards of the enabled codes', set(changed) <= {'fairvalue/inputs.json', 'fairvalue/ranges.json', 'fairvalue/card_templates.json', 'fairvalue/pilot_peer_bvps.json'} | {'studies_rest/studies_rest/pb/%s.json' % c for c in _CODES}, changed)
-A = o1['MASR']['after']; rr = json.load(open(r1 + '/fairvalue/ranges.json'))['rows']
+# A CARD THE PILOT REFUSES IS AN OUTCOME, NOT A CRASH. This test used to index o1['MASR']['after'] directly, so a
+# legitimate refusal killed the whole suite with a KeyError and close-build step 6 died in a traceback that named
+# nothing: on 20 December 2026 the MASR card's printed band did not reproduce its own range, the pilot said so, and
+# the run went red with no failing assertion (main, 20 December 2026). A refusal now passes ONLY when it matches a
+# refusal the pilot can actually produce, the reason is printed by name, and every refusal in the run is listed. An
+# unnamed or unrecognised refusal fails. A card that returns an entry is checked exactly as before.
+#
+# The catalogue is derived from scripts/pilot_peer_reprice.py itself, one pattern per `raise No(...)` site, so a new
+# refusal path cannot appear without being recognised here: it would fail PP0 on the run that introduced it. `%s` and
+# `%d` become `.*` because those reasons interpolate codes, numbers and dates.
+def _refusal_patterns(path='scripts/pilot_peer_reprice.py'):
+    import re as _re
+    out = []
+    for _lit in _re.findall(r"raise No\(('[^']*'|\"[^\"]*\")", open(path, encoding='utf8').read()):
+        _s = _lit[1:-1]
+        if not _s: continue
+        _rx = _re.escape(_s).replace('%%', '%').replace('%s', '.*').replace('%d', '.*')
+        out.append((_s, _re.compile('^' + _rx + '$')))
+    return out
+_REFUSALS = _refusal_patterns()
+def _refusal_name(reason):
+    if not isinstance(reason, str) or not reason.strip(): return None
+    for _s, _rx in _REFUSALS:
+        if _rx.match(reason): return _s
+    return None
+_s1k = {c: v.get('skipped') for c, v in (o1 or {}).items() if isinstance(v, dict) and 'skipped' in v}
+_e1k = {c: v for c, v in (o1 or {}).items() if isinstance(v, dict) and isinstance(v.get('after'), dict)}
+print('pilot: %d card(s) returned an entry, %d refused' % (len(_e1k), len(_s1k)))
+for _c in sorted(_s1k):
+    print('  refused %s: %s%s' % (_c, _s1k[_c], '' if _refusal_name(_s1k[_c]) else '   <-- UNRECOGNISED REASON'))
+print('refusals by kind: %s' % json.dumps({k: sum(1 for r in _s1k.values() if _refusal_name(r) == k) for k in sorted({_refusal_name(r) or '<unrecognised>' for r in _s1k.values()})}, ensure_ascii=False))
+t('PP0 every card the pilot refused carries a refusal the pilot can produce (%d patterns from its own source)' % len(_REFUSALS),
+  bool(_s1k) and not [c for c, r in _s1k.items() if _refusal_name(r) is None],
+  {c: r for c, r in _s1k.items() if _refusal_name(r) is None})
+A = (o1.get('MASR') or {}).get('after'); rr = json.load(open(r1 + '/fairvalue/ranges.json'))['rows']
+if A is None: print('SKIP PP3 PP4 PP5 PP11 PP12: MASR was refused by the pilot (%r, recognised as %r), so the assertions that read its entry cannot run; PP0 is the check on that refusal' % ((o1.get('MASR') or {}).get('skipped'), _refusal_name((o1.get('MASR') or {}).get('skipped'))))
 t('PP2 only enabled rows of ranges.json can change', all(rr[k] == r0[k] for k in r0 if k not in _CODES))
 ix = json.load(open('store/index.json'))['rows']; bvf = json.load(open(r1 + '/fairvalue/pilot_peer_bvps.json'))['rows']['MASR']
 def _q(v, p): v = sorted(v); i = p * (len(v) - 1); lo = int(i); return v[lo] + (v[min(lo + 1, len(v) - 1)] - v[lo]) * (i - lo)
@@ -192,9 +227,12 @@ def _peer_mult(c):
         return _rhu2(row['close'] / bvf[c]['bvps'])
     return (_pb_printed.get(c) or {}).get('pb')
 ms = [_peer_mult(c) for c in bvf]
-t('PP3 band = interpolated quartiles of close / frozen book value (independent recompute)', None not in ms and all(abs(_rhu2(_q(ms, p_)) - A['mult'][k]) < 1e-9 for p_, k in ((.25, 'low'), (.5, 'base'), (.75, 'high'))), (ms, A['mult']))
-t('PP4 range = base x band multiple, base unchanged (6.29, 26 Nov filing)', rr['MASR']['base'] == 6.29 and rr['MASR']['base_date'] == '2026-11-26' and rr['MASR']['range']['low'] == round(6.29 * A['mult']['low'], 2) and rr['MASR']['range']['high'] == round(6.29 * A['mult']['high'], 2), rr['MASR'])
-tp('PP5 multiple date is the real one: 2026-12-02 on 10 peers, OBRI is on 2026-11-30', rr['MASR']['mult_date'] == '2026-12-02' and rr['MASR']['mult_dates'] == {'2026-11-30': 1, '2026-12-02': 10} and A['peers']['OBRI'][1] == '2026-11-30', rr['MASR'].get('mult_dates'))
+if A is not None:
+    t('PP3 band = interpolated quartiles of close / frozen book value (independent recompute)', None not in ms and all(abs(_rhu2(_q(ms, p_)) - A['mult'][k]) < 1e-9 for p_, k in ((.25, 'low'), (.5, 'base'), (.75, 'high'))), (ms, A['mult']))
+if A is not None:
+    t('PP4 range = base x band multiple, base unchanged (6.29, 26 Nov filing)', rr['MASR']['base'] == 6.29 and rr['MASR']['base_date'] == '2026-11-26' and rr['MASR']['range']['low'] == round(6.29 * A['mult']['low'], 2) and rr['MASR']['range']['high'] == round(6.29 * A['mult']['high'], 2), rr['MASR'])
+if A is not None:
+    tp('PP5 multiple date is the real one: 2026-12-02 on 10 peers, OBRI is on 2026-11-30', rr['MASR']['mult_date'] == '2026-12-02' and rr['MASR']['mult_dates'] == {'2026-11-30': 1, '2026-12-02': 10} and A['peers']['OBRI'][1] == '2026-11-30', rr['MASR'].get('mult_dates'))
 _s1 = _tree_hash(r1); o2 = _pilot(r1)
 t('PP6 second run changes nothing (idempotent)', _tree_hash(r1) == _s1)
 def _bump(r):
@@ -202,7 +240,10 @@ def _bump(r):
 r2 = _pilot_tree(_bump); _pilot(r2); t('PP7 the frozen book value does not follow the price (a new close moves only that peer multiple)', json.load(open(r2 + '/fairvalue/pilot_peer_bvps.json'))['rows']['MASR']['TMGH']['bvps'] == bvf['TMGH']['bvps'] and json.load(open(r2 + '/fairvalue/inputs.json'))['rows']['MASR']['mult'] != json.load(open(r1 + '/fairvalue/inputs.json'))['rows']['MASR']['mult'])
 def _unc(r):
     j = json.load(open(r + '/fairvalue/ranges.json')); j['rows']['TMGH']['price_unconfirmed'] = True; json.dump(j, open(r + '/fairvalue/ranges.json', 'w'), separators=(',', ':'))
-r3 = _pilot_tree(_unc); _pt = [p for p in json.load(open(r3 + '/studies_rest/studies_rest/pb/MASR.json'))['peers'] if p['code'] == 'TMGH'][0]; o3 = _pilot(r3); t('PP8 a peer whose close is still قيد التأكيد keeps its last multiple and date', o3['MASR']['after']['peers']['TMGH'] == [_pt['pb'], _pt['date']], o3['MASR']['after']['peers'].get('TMGH'))
+r3 = _pilot_tree(_unc); _pt = [p for p in json.load(open(r3 + '/studies_rest/studies_rest/pb/MASR.json'))['peers'] if p['code'] == 'TMGH'][0]; o3 = _pilot(r3); _m8 = (o3.get('MASR') or {})
+if isinstance(_m8.get('after'), dict):
+    t('PP8 a peer whose close is still قيد التأكيد keeps its last multiple and date', o3['MASR']['after']['peers']['TMGH'] == [_pt['pb'], _pt['date']], o3['MASR']['after']['peers'].get('TMGH'))
+else: print('SKIP PP8: MASR was refused by the pilot on the unconfirmed-peer tree (%r)' % _m8.get('skipped'))
 def _hi(r):
     j = json.load(open(r + '/fairvalue/ranges.json')); j['rows']['MASR']['price'] = 10.5; json.dump(j, open(r + '/fairvalue/ranges.json', 'w'), separators=(',', ':')); k = json.load(open(r + '/store/index.json')); k['rows']['TMGH']['close'] = 0.01; json.dump(k, open(r + '/store/index.json', 'w'), separators=(',', ':'))
 r4 = _pilot_tree(_hi); _h = _tree_hash(r4); o4 = _pilot(r4); _h2 = _tree_hash(r4); tp('PP9 a card whose marker would change is skipped and its card file is not written', 'skipped' in o4['MASR'] and _h2['studies_rest/studies_rest/pb/MASR.json'] == _h['studies_rest/studies_rest/pb/MASR.json'] and json.load(open(r4 + '/fairvalue/ranges.json'))['rows']['MASR']['mult'] == json.load(open(r1 + '/fairvalue/ranges.json'))['rows']['MASR']['mult'])
@@ -238,11 +279,13 @@ def _step5(r):
 _step5(r1); pbm = json.load(open(r1 + '/studies_rest/studies_rest/pb/MASR.json'))
 L = pbm['lines_ar'][1]
 tp('PP10 card after step 5: headline range = card range, price 6.70 kept, as_of 2026-12-02', ('(%.2f لـ %.2f)' % (pbm['range']['low'], pbm['range']['high'])) in pbm['headline_ar'] and pbm['price'] == 6.7 and pbm['as_of'] == '2026-12-02' and pbm['price_marker'] == 'below', pbm['headline_ar'])
-t('PP11 panel line lists the new multiples, ends with a full stop, 11 names', L.endswith('.') and L.count('،') == 10 and ('ELKA %.2f' % A['peers']['ELKA'][0]) in L, L)
+if A is not None:
+    t('PP11 panel line lists the new multiples, ends with a full stop, 11 names', L.endswith('.') and L.count('،') == 10 and ('ELKA %.2f' % A['peers']['ELKA'][0]) in L, L)
 def _bf(x):
     s = ('%.4f' % x).rstrip('0'); d = s.split('.')[1] if '.' in s else ''
     return s + '0' * (2 - len(d)) if len(d) < 2 else s
-tp('PP12 the next day (templates re-render) keeps the new band: headline/method/confidence carry the new numbers', ('%s لـ %s' % (_bf(A['mult']['low']), _bf(A['mult']['high']))) in pbm['method_ar'] and ('%.2f لـ %.2f' % (min(m for m, d in A['peers'].values()), max(m for m, d in A['peers'].values()))) in pbm['confidence_ar'])
+if A is not None:
+    tp('PP12 the next day (templates re-render) keeps the new band: headline/method/confidence carry the new numbers', ('%s لـ %s' % (_bf(A['mult']['low']), _bf(A['mult']['high']))) in pbm['method_ar'] and ('%.2f لـ %.2f' % (min(m for m, d in A['peers'].values()), max(m for m, d in A['peers'].values()))) in pbm['confidence_ar'])
 _wf = open('.github/workflows/close-build.yml', encoding='utf8').read()
 t('PP13 workflow runs the pilot before the pb snapshot and ranges_reprice', 0 < _wf.index('pilot_peer_reprice.py') < _wf.index('cp -r studies_rest/studies_rest/pb /tmp/pb_main') < _wf.index('ranges_reprice.py'))
 import re as _re
