@@ -29,6 +29,12 @@ Usage: python3 scripts/page_dec_sync.py <root> [--check]
 """
 import glob, json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# One implementation of the band rule, shared with the by-hand pass: a clause that names the band goes, and an
+# element that cannot stand without it goes whole. Two copies of this test in two files is how a page ends up
+# with two answers (main, 20 December 2026).
+from range_withdraw import strip_band_refs
+
 BAND = 'نطاق'
 # The two edges of a band, as the pages print them: «(1.057 لـ3.255)» or «النطاق 1.057 لـ3.255».
 # The two edges of a band, wherever the word sits in the sentence: «النطاق (1.057 لـ3.255)», «والنطاق 8.30 لـ11.10».
@@ -49,6 +55,58 @@ PRICE_START = ('السعر', 'السهم عند')
 POS = re.compile(r'(جوه|فوق|تحت|داخل|خارج)\s*النطاق')
 
 
+def strip_page_band(st, dec, dropped):
+    """Apply the clause-and-referent rule to one page's prose. Returns the number of clauses dropped.
+
+    This replaces the older sentence-level strip, which deleted every sentence that printed a band's two edges.
+    That rule could only remove a clause that named the band by word; it could not remove one whose subject was
+    the band, so «فوقه» survived with nothing above it. The clause rule removes the band wherever it sits, and
+    drops the whole element when what remains cannot stand alone."""
+    n = 0
+    for bucket, i, sent in list(sentences(dec)):
+        kept, k = strip_band_refs(sent)
+        if not k:
+            continue
+        n += k
+        dropped.append(sent.strip())
+        if not kept.strip():
+            if i is None:
+                dec.pop(bucket, None)
+            else:
+                dec[bucket][i] = None
+        else:
+            if i is None:
+                dec[bucket] = kept
+            else:
+                dec[bucket][i] = kept
+    for bucket in list(dec):
+        if isinstance(dec[bucket], list):
+            kept = [x for x in dec[bucket] if x is not None]
+            if kept:
+                dec[bucket] = kept
+            else:
+                dec.pop(bucket)
+    summ = st.get('fin_summary_ar')
+    if isinstance(summ, str):
+        kept, k = strip_band_refs(summ)
+        if k:
+            n += k
+            dropped.append(summ.strip())
+            st['fin_summary_ar'] = kept
+    for item in st.get('fin_items_ar') or []:
+        if not isinstance(item, dict):
+            continue
+        for field in ('value', 'effect'):
+            txt = item.get(field)
+            if isinstance(txt, str):
+                kept, k = strip_band_refs(txt)
+                if k:
+                    n += k
+                    dropped.append(txt.strip())
+                    item[field] = kept
+    return n
+
+
 def sentences(dec):
     for bucket, lines in dec.items():
         if isinstance(lines, list):
@@ -66,6 +124,7 @@ def main():
     pages = f'{root}/studies_rest/studies_rest/pages'
     cards = f'{root}/studies_rest/studies_rest/pb'
     replaced, stale, written, elsewhere, guarded_dropped = [], [], [], [], []
+    clause_dropped = []
     for f in sorted(glob.glob(pages + '/*.json')):
         if f.endswith('index.json'):
             continue
@@ -79,38 +138,7 @@ def main():
         card = json.load(open(cp, encoding='utf-8'))
         if code in GUARDED:
             dropped = []
-            for bucket, i, sent in list(sentences(dec)):
-                if 'نطاق' in sent and BAND_PAIR.search(sent):
-                    dropped.append(sent.strip())
-                    if i is None:
-                        dec.pop(bucket, None)
-                    else:
-                        dec[bucket][i] = None
-            for bucket in list(dec):
-                if isinstance(dec[bucket], list):
-                    kept = [x for x in dec[bucket] if x is not None]
-                    if kept:
-                        dec[bucket] = kept
-                    else:
-                        dec.pop(bucket)
-            # fin_summary_ar is one paragraph, not a list: the band sentence comes out of it and the rest stays, so the
-            # page keeps the facts around the claim it is no longer allowed to make.
-            summ = st.get('fin_summary_ar')
-            if isinstance(summ, str) and 'نطاق' in summ and BAND_PAIR.search(summ):
-                parts = re.split(r'(?<=\.)\s+', summ)
-                kept = [x for x in parts if not ('نطاق' in x and BAND_PAIR.search(x))]
-                if len(kept) != len(parts):
-                    dropped.append(summ.strip())
-                    st['fin_summary_ar'] = ' '.join(kept).strip()
-            for item in st.get('fin_items_ar') or []:
-                if not isinstance(item, dict):
-                    continue
-                for field in ('value', 'effect'):
-                    txt = item.get(field)
-                    if isinstance(txt, str) and 'نطاق' in txt and BAND_PAIR.search(txt):
-                        item[field] = ''
-                        dropped.append(txt.strip())
-            if dropped:
+            if strip_page_band(st, dec, dropped):
                 guarded_dropped.append((code, dropped))
                 if not check:
                     open(f, 'w', encoding='utf-8').write(json.dumps(page, ensure_ascii=False, indent=1) + '\n')
@@ -127,6 +155,14 @@ def main():
         if (card.get('range_elsewhere_ar') or '').strip():
             elsewhere.append((code, card['range_elsewhere_ar'].strip()[:100]))
             continue
+        # The band rule runs first, on every page whose card carries no band, before the price sentence is
+        # replaced: the clause rule takes the band out of the line it sits in and leaves the facts beside it, and
+        # only what it cannot fix (a price sentence that states the band as its subject) falls through to the
+        # replacement below. One order of operations, so the two rules cannot both act on the same sentence.
+        dropped = []
+        if strip_page_band(st, dec, dropped):
+            clause_dropped.append((code, dropped))
+            written.append(code)
         for bucket, i, s in list(sentences(dec)):
             t = s.strip()
             if t.startswith(PRICE_START) and BAND in t and t != head:
@@ -145,6 +181,10 @@ def main():
     for code, was in replaced:
         print(f'{code}: price sentence replaced with the card headline')
         print(f'   was: {was[:110]}')
+    for code, lines in clause_dropped:
+        print(f'{code}: {len(lines)} band clause(s) removed from a page whose card has no band')
+        for ln in lines[:4]:
+            print(f'   was: {ln[:110]}')
     for code, lines in guarded_dropped:
         print(f'{code}: a guarded code prints no band; {len(lines)} band sentence(s) removed from its page')
         for ln in lines[:4]:
@@ -153,8 +193,8 @@ def main():
         print(f'{code}: a no-band card whose page still places the price against a band (reported, not gating) -> {s[:110]}')
     for code, why in elsewhere:
         print(f'{code}: skipped, the card declares its band elsewhere -> {why}')
-    print(f'price sentences replaced: {len(replaced)}; positional band claims reported: {len(stale)}; cards declaring a band elsewhere: {len(elsewhere)}; guarded pages with a band removed: {len(guarded_dropped)}')
-    if check and (replaced or guarded_dropped):
+    print(f'pages with band clauses removed: {len(clause_dropped)}; price sentences replaced: {len(replaced)}; positional band claims reported: {len(stale)}; cards declaring a band elsewhere: {len(elsewhere)}; guarded pages with a band removed: {len(guarded_dropped)}')
+    if check and (replaced or guarded_dropped or clause_dropped):
         sys.exit(1)
 
 
