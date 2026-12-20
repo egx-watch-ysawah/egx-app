@@ -342,4 +342,11 @@ for _e in log['skipped_roundtrip']: _oc[_e.get('outcome') or 'kept'] = _oc.get(_
 print('pb reprice: %d card line(s) the template does not reproduce: %d written, %d kept, %d blocked, across %d card(s)'
       % (len(log['skipped_roundtrip']), _oc.get('written', 0), _oc.get('kept', 0), _oc.get('blocked', 0),
          len({e['code'] for e in log['skipped_roundtrip']})))
+_rc = {}
+for _e in log['skipped_roundtrip']: _rc[_e.get('reason') or 'unknown'] = _rc.get(_e.get('reason') or 'unknown', 0) + 1
+if _rc:
+    print('   by reason: ' + ', '.join('%s %d' % (k, v) for k, v in sorted(_rc.items(), key=lambda kv: (-kv[1], kv[0]))))
+_np = sorted({e['code'] for e in log['skipped_roundtrip'] if e.get('reason') == 'no_price_in_headline'})
+if _np:
+    print('   no price in the headline, kept exactly as the card has it: ' + ' '.join(_np))
 json.dump(log, open('/tmp/pb_reprice_log.json', 'w'), ensure_ascii=False, indent=1)
