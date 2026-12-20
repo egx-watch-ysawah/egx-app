@@ -488,13 +488,18 @@ def main():
             line = ('not written (%s): %d page(s): %s' % (reason, len(names), ', '.join(names)))
             print(line, file=sys.stderr)
             summary(line)
+        if failed:
+            line = ('not written (probe failed): %d page(s): %s'
+                    % (len(failed), ', '.join(sorted(failed))))
+            print(line, file=sys.stderr)
+            summary(line)
         line = ('accounting: %d written + %d not written = %d page files'
-                % (len(built), len(skipped), len(codes)))
+                % (len(built), len(skipped) + len(failed), len(codes)))
         print(line, file=sys.stderr)
         summary(line)
-        if len(built) + len(skipped) != len(codes):
+        if len(built) + len(skipped) + len(failed) != len(codes):
             line = ('ACCOUNTING GAP: %d pages are neither written nor named'
-                    % (len(codes) - len(built) - len(skipped)))
+                    % (len(codes) - len(built) - len(skipped) - len(failed)))
             print(line, file=sys.stderr)
             summary(line)
     for code in [c.strip().upper() for c in a.codes.split(',') if c.strip()]:
@@ -551,7 +556,12 @@ def main():
             print('FAIL: newest disclosure in the feed is %s, older than three sessions (cutoff %s)'
                   % (feed_newest.date().isoformat(), cutoff.isoformat()), file=sys.stderr)
             return 4
-    if failed:
+    # A probe that fails costs its own page and nothing else. Until 20 December 2026 this returned here,
+    # before the writer, so two timed-out probes out of 226 pages threw away 224 pages that had already been
+    # built and every page went stale for as long as the egress kept flaking. The guard's promise is that no
+    # page is dropped without being said; it is not that a page must be dropped. The failed pages are named in
+    # the accounting line below, are never written, and the run still ends red.
+    if failed and not built:
         print('nothing written: %s failed' % ','.join(failed), file=sys.stderr)
         return 2
     if feed_items and not built:
@@ -561,7 +571,7 @@ def main():
         return 0
     if a.dry_run:
         print(json.dumps(built, ensure_ascii=False, indent=1))
-        return 0
+        return 2 if failed else 0
     for code, fields in built.items():
         path = '%s/studies_rest/studies_rest/pages/%s.json' % (a.root, code)
         with open(path, encoding='utf-8') as f:
@@ -594,6 +604,10 @@ def main():
             json.dump(page, f, ensure_ascii=False, indent=2)
             f.write('\n')
         print('wrote %s (%d of %d fields changed)' % (path, sum(1 for k in fields if before[k] != fields[k]), len(fields)))
+    if failed:
+        print('FAIL: %d page(s) written, %d not written because their probe failed: %s'
+              % (len(built), len(failed), ', '.join(sorted(failed))), file=sys.stderr)
+        return 2
     return 0
 
 
