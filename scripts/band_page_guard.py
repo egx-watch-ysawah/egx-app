@@ -97,8 +97,38 @@ def main():
                 hits.append({'code': up, 'reason': withheld.get(up) or 'held (التقييم موقوف)', 'file': os.path.basename(f),
                              'field': path, 'text': s[:400]})
 
+    # A fourth surface: the market-multiple sentence the peers tab prints, from fairvalue/market_multiple_cards.json.
+    # MOIN's sentence carried «(8.9 لـ 20.0 مرة) مطبقة على ربحية السهم 1.64», and 1.64 x 8.9 is 14.6 and 1.64 x 20
+    # is 32.8: the withheld band, both bounds, one multiplication away, on a code whose card the app hides.
+    try:
+        mm = json.load(open(os.path.join(root, 'fairvalue/market_multiple_cards.json'), encoding='utf8'))
+        rows = mm.get('rows') or mm
+        for code, v in rows.items():
+            up = str(code).upper()
+            if up not in withheld and up not in held:
+                continue
+            s_ = str((v or {}).get('sentence_ar') or '')
+            if BAND_WORD.search(s_) and not NOT_THE_BAND.search(s_) and not STATE_WORDS.search(s_):
+                hits.append({'code': up, 'reason': withheld.get(up) or 'held (التقييم موقوف)',
+                             'file': 'market_multiple_cards.json', 'field': 'sentence_ar', 'text': s_[:400]})
+    except Exception:
+        pass
+
+    # A code on the held list whose card still carries a band is fine only while it is on that list: the day it
+    # leaves, the chip goes and the band appears, and nobody connects the two. Say it out loud so removing a code
+    # from that list is a decision rather than a drift.
+    held_with_a_band = []
+    for f in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json'))):
+        d = json.load(open(f, encoding='utf8'))
+        up = str(d.get('code') or os.path.basename(f)[:-5]).upper()
+        if up in held:
+            r = d.get('range') or {}
+            if isinstance(r, dict) and r.get('low') is not None:
+                held_with_a_band.append(up)
+
     codes = sorted({h['code'] for h in hits})
     print(json.dumps({'withheld_cards': len(withheld), 'held_cards': len(held),
+                      'held_codes_whose_card_still_carries_a_band': held_with_a_band,
                       'codes_judged': len(set(withheld) | set(held)), 'pages_carrying_a_band': len(codes),
                       'pages': codes, 'hits': len(hits)}, ensure_ascii=False))
     for h in hits:
