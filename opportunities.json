@@ -1,79 +1,43 @@
 {
- "session_date": "2026-12-17",
- "as_of": "2026-12-17T15:52:59+02:00",
+ "session_date": "2026-12-20",
+ "as_of": "2026-12-20T16:18:53+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
   {
-   "code": "QNBE",
-   "name_ar": "بنك قطر الوطني الأهلي",
+   "code": "ETRS",
+   "name_ar": "إيجيترانس",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 56.37,
-   "chg_pct": 2.86,
-   "stop": 54.576,
-   "stop_dist_pct": 3.2,
+   "close": 11.55,
+   "chg_pct": 3.68,
+   "stop": 10.995,
+   "stop_dist_pct": 4.8,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 54.984,
-   "vol_ratio": 3.7,
-   "value_m": 26
+   "sma50": 10.826,
+   "vol_ratio": 7.1,
+   "value_m": 114
   },
   {
    "code": "SNFC",
    "name_ar": "الشرقية الوطنية للأمن الغذائي",
-   "grade": "medium",
+   "grade": "weak",
    "size_pct": [
-    5,
-    8
+    2,
+    3
    ],
-   "close": 12.36,
-   "chg_pct": 1.15,
-   "stop": 11.972,
-   "stop_dist_pct": 3.1,
+   "close": 12.32,
+   "chg_pct": -0.32,
+   "stop": 11.918,
+   "stop_dist_pct": 3.3,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 11.289,
-   "vol_ratio": 4.2,
-   "value_m": 43
-  },
-  {
-   "code": "FWRY",
-   "name_ar": "فوري لتكنولوجيا البنوك والمدفوعات الالكترونية",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "close": 17.9,
-   "chg_pct": 4.92,
-   "stop": 16.867,
-   "stop_dist_pct": 5.8,
-   "above_sma20": true,
-   "above_sma50": true,
-   "sma50": 17.679,
-   "vol_ratio": 2.0,
-   "value_m": 169
-  },
-  {
-   "code": "COMI",
-   "name_ar": "البنك التجاري الدولي",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "close": 126.47,
-   "chg_pct": 3.11,
-   "stop": 123.398,
-   "stop_dist_pct": 2.4,
-   "above_sma20": true,
-   "above_sma50": true,
-   "sma50": 125.199,
-   "vol_ratio": 1.6,
-   "value_m": 465
+   "sma50": 11.307,
+   "vol_ratio": 1.1,
+   "value_m": 13
   }
  ],
  "notes": []
