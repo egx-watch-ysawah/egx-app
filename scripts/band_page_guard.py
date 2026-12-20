@@ -73,17 +73,6 @@ def main():
                     if (v or {}).get('status') == 'withhold')
     except Exception:
         pass
-    for src in ('canonicalNames.ts', 'heldcard.ts'):
-        try:
-            txt = open(os.path.join(root, src), encoding='utf8').read()
-        except Exception:
-            continue
-        for m in re.finditer(r'"([A-Z]{3,6})"\s*:\s*"([^"]*)"', txt):
-            if 'التقييم موقوف' in m.group(2):
-                held.add(m.group(1))
-        for m in re.finditer(r'HELD\s*=\s*\[([^\]]*)\]', txt):
-            held.update(re.findall(r'[A-Z]{3,6}', m.group(1)))
-
     hits = []
     for f in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pages/*.json'))):
         j = json.load(open(f, encoding='utf8'))
