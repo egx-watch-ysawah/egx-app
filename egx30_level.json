@@ -2,8 +2,8 @@
  "source": "https://scanner.tradingview.com/global/scan",
  "note": "delayed 15 minutes, single source, level only (no history)",
  "times_note": "fetched_at_utc = the last read of the scanner; ut = our read time of the last level change (kept while the level does not move); scanner_update_time = the market tick the scanner reports, 14:30 Cairo for the close",
- "fetched_at_utc": "2026-12-17T15:15:04Z",
- "session_date": "2026-12-17",
+ "fetched_at_utc": "2026-12-20T08:00:47Z",
+ "session_date": "2026-12-20",
  "indices": {
   "EGX30": {
    "level": 50029.4,
@@ -24,10 +24,10 @@
    "high": 16152,
    "low": 15871.3,
    "ut": 1797511543,
-   "scanner_update_time": 1797510597,
+   "scanner_update_time": 1797753636,
    "mode": "delayed_streaming_900",
    "src": "tv",
-   "date": "2026-12-17"
+   "date": "2026-12-20"
   },
   "EGX100EWI": {
    "level": 21518.4,
@@ -36,10 +36,10 @@
    "high": 21637.1,
    "low": 21310.5,
    "ut": 1797511543,
-   "scanner_update_time": 1797510599,
+   "scanner_update_time": 1797753636,
    "mode": "delayed_streaming_900",
    "src": "tv",
-   "date": "2026-12-17"
+   "date": "2026-12-20"
   }
  }
 }
