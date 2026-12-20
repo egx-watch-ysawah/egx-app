@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useProv } from './sigprov';
 import { heldEqualLine } from '../sigwords';
+import { useUnit } from './StockStatus';
 import { PrelimLink } from './PrelimSparks';
 
 // Home tab "إشارات": live ledger (signals_live_ledger.json) + past-evidence file (signals_tab.json). Nothing is computed here beyond layout.
@@ -47,13 +48,13 @@ const isTv = (s: E) => s.fire_type === 'close_tv' || s.status === 'tv_close'; //
 const statusChip = (s: E) => isTv(s) ? <span className="hs-s u">إقفال TradingView</span> : s.status === 'preliminary' ? <span className="hs-s u">أولية</span> : s.status === 'confirmed' ? <span className="hs-s c">اتأكدت بالإقفال</span> : s.status === 'worked' ? <span className="hs-s c">نجحت{ok(s.resolved_price) ? ' عند ' + p3(s.resolved_price) : ''}</span> : s.status === 'failed' ? <span className="hs-s f">فشلت{ok(s.resolved_price) ? ' عند ' + p3(s.resolved_price) : ''}</span> : <span className="hs-s u">لسه بتتقاس: جلسة {ok(s.sessions_elapsed) ? s.sessions_elapsed : 0} من 20</span>;
 
 function Card({ list, ev, prov }: { list: E[]; ev: Ev | null; prov?: boolean }) {
-  const a = list[0]; const combo = !!ev && !!ev.locked_rule && list.some(x => x.locked_combo) && ['breakout60', 'volspike'].every(k => list.some(x => x.signal === k));
+  const a = list[0]; const uu = useUnit(a.code); const combo = !!ev && !!ev.locked_rule && list.some(x => x.locked_combo) && ['breakout60', 'volspike'].every(k => list.some(x => x.signal === k));
   const bt = (k: string) => { const r = ev && ev.signals ? ev.signals.find(x => x.signal === k && x.backtest) : null; return r && r.backtest && ok(r.backtest.n) && ok(r.backtest.worked_pct) ? r.backtest : null; };
   const nw = ev && ev.signals ? ev.signals.find(x => x.code === a.code && x.news_ar) : null;
   const lr = ev && ev.locked_rule; const t0 = list.find(x => ok(x.target_up) && ok(x.target_down) && x.status === 'pending');
   return <section className="hs-card" aria-label={'شرارات ' + (a.name_ar || a.code)}>
     <p className="hs-nm">{a.name_ar || a.code}<small>{a.code}</small></p>
-    <div className="hs-px"><b dir="ltr">{p3(a.price)}</b>{list.some(x => x.price_unconfirmed === true) ? ' (قيد التأكيد) ' : ''}{prov ? 'جنيه، سعر أولي ' : 'جنيه، إقفال '}{dmy(a.fired_at)}{isTv(a) ? ' من TradingView' : ''}</div>
+    <div className="hs-px"><b dir="ltr">{p3(a.price)}</b>{list.some(x => x.price_unconfirmed === true) ? ' (قيد التأكيد) ' : ''}{uu.word + '، '}{prov ? 'سعر أولي ' : 'إقفال '}{dmy(a.fired_at)}{isTv(a) ? ' من TradingView' : ''}</div>
     {list.map((s, i) => { const k = KIND[s.signal]; const b = bt(s.signal); return <div className="hs-sg" key={s.signal + i}>
       <span className={'hs-kind' + (k.warn ? ' w' : '')}>{k.t}</span>{statusChip(s)}
       <p className="hs-d">{s.signal === 'volspike' ? (prov ? 'الحجم لسه أولي' : 'حجم التداول يوم الشرارة (' + dm(s.fired_at) + ')' + (ok(s.vol_ratio) ? ' كان ' + Math.round(s.vol_ratio * 100) + '% من متوسط آخر 20 جلسة' : ' عدّى المتوسط')) + (prov ? '، والشرط 300% أو أكتر، والسهم طالع في الشمعة الأولية.' : '، والشرط 300% أو أكتر، والسهم قفل طالع.') : prov ? k.d.replace(/^الإقفال/, 'الإقفال الأولي') : k.d}{s.signal === 'breakout60' && ok(s.level) ? ' المستوى اللي اتعدّى: ' + p3(s.level) + '.' : ''}{isTv(s) && (s.vol_basis === 'tv_not_final' || s.signal === 'volspike' || (s.signal === 'breakout60' && ok(s.vol_ratio))) ? ' الحجم حجم TradingView وممكن يختلف لما الحجم النهائي يوصل.' : ''}{s.signal === 'breakout60' && !s.locked_combo && ok(s.vol_ratio) ? (prov ? ' الحجم لسه أولي، فدي اختراق لوحده لحد ما الإقفال الرسمي يوصل.' : ' حجم يوم الشرارة ' + Math.round(s.vol_ratio * 100) + '% من المتوسط، أقل من 300%، فدي اختراق لوحده مش القاعدة المجمعة.') : ''}</p>
