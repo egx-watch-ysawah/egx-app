@@ -1,42 +1,24 @@
 {
- "session_date": "2026-12-17",
- "as_of": "2026-12-17T15:52:59+02:00",
+ "session_date": "2026-12-20",
+ "as_of": "2026-12-20T16:18:53+02:00",
  "picks": [
   {
-   "code": "QNBE",
+   "code": "ETRS",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "stop": 54.576
+   "stop": 10.995
   },
   {
    "code": "SNFC",
-   "grade": "medium",
+   "grade": "weak",
    "size_pct": [
-    5,
-    8
+    2,
+    3
    ],
-   "stop": 11.972
-  },
-  {
-   "code": "FWRY",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "stop": 16.867
-  },
-  {
-   "code": "COMI",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "stop": 123.398
+   "stop": 11.918
   }
  ],
  "notes": []
