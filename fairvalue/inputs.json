@@ -2807,58 +2807,58 @@
   },
   "CCRS": {
    "code": "CCRS",
-   "as_of": "2026-12-17",
+   "as_of": "2026-12-20",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "medium",
    "tier": 1,
    "stored_range": {
-    "low": 1.06,
-    "base": 1.17,
-    "high": 1.25
+    "low": 1.08,
+    "base": 1.19,
+    "high": 1.27
    },
-   "stored_width_pct": 17.9,
+   "stored_width_pct": 17.6,
    "method": "pb",
    "base": 0.688,
    "base_date": "2026-09-30",
    "base_source": "field:own_bvps",
    "base_snippet": null,
    "mult": {
-    "low": 1.5435,
-    "base": 1.702,
-    "high": 1.813
+    "low": 1.565,
+    "base": 1.736,
+    "high": 1.8455
    },
    "mult_source": "P/B (peers)",
-   "mult_date": "2026-12-17",
+   "mult_date": "2026-12-20",
    "peers": [
     {
      "code": "HELI",
-     "multiple": 2.299,
-     "date": "2026-12-17",
+     "multiple": 2.318,
+     "date": "2026-12-20",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "OBRI",
-     "multiple": 2.281,
-     "date": "2026-12-17",
+     "multiple": 2.366,
+     "date": "2026-12-20",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "EHDR",
-     "multiple": 1.798,
-     "date": "2026-12-17",
+     "multiple": 1.827,
+     "date": "2026-12-20",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "ORHD",
-     "multiple": 1.828,
-     "date": "2026-12-17",
+     "multiple": 1.864,
+     "date": "2026-12-20",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "OCDI",
-     "multiple": 1.702,
-     "date": "2026-12-17",
+     "multiple": 1.736,
+     "date": "2026-12-20",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
@@ -2869,32 +2869,32 @@
     },
     {
      "code": "TMGH",
-     "multiple": 1.719,
-     "date": "2026-12-17",
+     "multiple": 1.754,
+     "date": "2026-12-20",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "AMER",
-     "multiple": 1.598,
-     "date": "2026-12-17",
+     "multiple": 1.659,
+     "date": "2026-12-20",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "PHDC",
-     "multiple": 1.529,
-     "date": "2026-12-17",
+     "multiple": 1.572,
+     "date": "2026-12-20",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "EMFD",
-     "multiple": 0.859,
-     "date": "2026-12-17",
+     "multiple": 0.873,
+     "date": "2026-12-20",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "ELKA",
-     "multiple": 0.394,
-     "date": "2026-12-17",
+     "multiple": 0.403,
+     "date": "2026-12-20",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     }
    ],
@@ -2979,29 +2979,29 @@
   },
   "CFGH": {
    "code": "CFGH",
-   "as_of": "2026-12-17",
+   "as_of": "2026-12-20",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 3,
    "stored_range": {
     "low": 0.133,
-    "base": 0.211,
-    "high": 0.299
+    "base": 0.214,
+    "high": 0.303
    },
-   "stored_width_pct": 124.8,
+   "stored_width_pct": 127.8,
    "method": "pb",
    "base": 0.1017,
    "base_date": "2026-11-26",
    "base_source": "field:eps.bvps",
    "base_snippet": null,
    "mult": {
-    "low": 1.3075,
-    "base": 2.075,
-    "high": 2.94
+    "low": 1.31,
+    "base": 2.1,
+    "high": 2.9775
    },
    "mult_source": "الربع الأول 1.308 مرة، الوسيط 2.08 مرة، الربع الأعلى 2.94 مرة (4 شركات قابضة: OFH 0.97، ڤالمور 1.42، كردي 2.73، كاتليست 3.57؛ استيفاء خطي)",
-   "mult_date": "2026-12-17",
+   "mult_date": "2026-12-20",
    "peers": [
     {
      "code": null,
@@ -8965,29 +8965,29 @@
   },
   "MOED": {
    "code": "MOED",
-   "as_of": "2026-12-17",
+   "as_of": "2026-12-20",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 3,
    "stored_range": {
-    "low": 0.11,
-    "base": 0.1362,
-    "high": 0.1589
+    "low": 0.1124,
+    "base": 0.141,
+    "high": 0.1615
    },
-   "stored_width_pct": 44.5,
+   "stored_width_pct": 43.7,
    "method": "pe",
    "base": 0.0073,
    "base_date": "2026-11-26",
    "base_source": "field:eps.main",
    "base_snippet": null,
    "mult": {
-    "low": 15.07,
-    "base": 18.66,
-    "high": 21.77
+    "low": 15.4,
+    "base": 19.32,
+    "high": 22.12
    },
    "mult_source": "median (19.33) to Q3 (22.79) of 3 peers, standard percentile position 0.75 x (n-1); Q1 not used, range is median to Q3; median to Q3 is a judgment; no discount on either end",
-   "mult_date": "2026-12-17",
+   "mult_date": "2026-12-20",
    "peers": [
     {
      "code": null,
