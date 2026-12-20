@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T12:52:14+02:00",
+ "generated_at": "2026-12-20T13:02:18+02:00",
  "session_date": "2026-12-20",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 215,
+ "checked": 214,
  "entries": [
   {
    "code": "AXPH",
@@ -21,11 +21,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 1231.98,
-   "live_price": 1224.0,
+   "live_price": 1213.58,
    "print_time": "2026-12-20T12:15:18+02:00",
-   "seen_at": "2026-12-20T12:46:22+02:00",
+   "seen_at": "2026-12-20T13:01:23+02:00",
    "state": "مبدئية",
-   "rsi": 29.5
+   "rsi": 28.2
   },
   {
    "code": "ETRS",
@@ -34,9 +34,9 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 11.61,
    "prev_close": 11.14,
-   "live_price": 11.61,
+   "live_price": 11.6,
    "print_time": "2026-12-20T12:10:28+02:00",
-   "seen_at": "2026-12-20T12:51:43+02:00",
+   "seen_at": "2026-12-20T13:01:57+02:00",
    "state": "رجعت تحت المستوى"
   },
   {
@@ -48,15 +48,10 @@
    "prev_close": 3.35,
    "live_price": 3.19,
    "print_time": "2026-12-20T10:24:18+02:00",
-   "seen_at": "2026-12-20T12:52:00+02:00",
+   "seen_at": "2026-12-20T13:01:41+02:00",
    "state": "مبدئية",
    "rsi": 27.3
   }
  ],
- "pending": {
-  "AMPI|breakout60": {
-   "ut": 1797763096,
-   "n": 1
-  }
- }
+ "pending": {}
 }
