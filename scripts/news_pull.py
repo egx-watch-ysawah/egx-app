@@ -239,6 +239,29 @@ def has_note(root, code):
         return False
 
 
+NOT_COLLECTED = 'الإفصاحات الرسمية آخر 30 يوم ما اتجمعتش'
+
+
+def drop_not_collected(root, code):
+    """The page's missing_ar with the hand-written not-collected clause removed, or None when it is not there.
+
+    The clause predates the pull and says the official disclosures for the last 30 days were not collected.
+    Once this run has written a disclosure sentence for the code the clause is false, and an empty window
+    counts: "we read them and there were none" contradicts "not collected" just as plainly as a list does.
+    It is dropped in the same write that sets the sentence, for both branches, because a clause left behind
+    is a false sentence on a live page rather than a gap."""
+    try:
+        with open('%s/studies_rest/studies_rest/pages/%s.json' % (root, code), encoding='utf-8') as f:
+            p = json.load(f).get('stocks', {}).get(code, {})
+    except Exception:
+        return None
+    text = p.get('missing_ar') or ''
+    if NOT_COLLECTED not in text:
+        return None
+    kept = [s for s in re.split(r'(?<=\.)\s+', text) if NOT_COLLECTED not in s]
+    return ' '.join(s.strip() for s in kept if s.strip())
+
+
 def build(code, items, now, max_items, window_days=30, held='', empty_ok=False):
     rows = []
     for it in items:
@@ -504,6 +527,9 @@ def main():
             continue
         built[code] = res[0]
         counts[code] = res[1]
+        cleared = drop_not_collected(a.root, code)
+        if cleared is not None:
+            built[code]['missing_ar'] = cleared
         print('ok %s: %d disclosure(s), %d listed' % (code, res[1], len(res[0].get('news_checks_ar') or [])))
 
     # The line every run leaves behind, including a run that wrote nothing. A mechanism that passes without
