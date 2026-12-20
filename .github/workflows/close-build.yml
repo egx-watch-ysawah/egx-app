@@ -188,6 +188,7 @@ jobs:
           rm -rf /tmp/pb_main && cp -r studies_rest/studies_rest/pb /tmp/pb_main
           python3 scripts/ranges_reprice.py --root .
           python3 scripts/band_guard_below.py "$PWD" --write   # a band whose low bound sits three times the market price is not shown. On the row, not the card, so range_withdraw, slim_regen and page_dec_sync carry it to the card, the slim and the page in this same build; the app has hidden these on the card since 11 Dec (BELOW_RATIO_GUARD), so the row is the thing that disagreed with the screen. Judges the card's price when the row carries none, and records which price it judged and where it came from
+          python3 scripts/pb_reprice.py "$PWD" --selftest   # the hold_only fixture, before the reprice it protects: a no_range card in HOLD_ONLY_FIX must not throw, must keep its sentence and must log the skip. It constructs the state instead of waiting for a build to reproduce it, and 20 December 2026 is why - AMPI and LUTS carried «مفيش نطاق لسهم ...» headlines after the withheld-band pass, line 190 assumed «السعر <number>», and step 5 stopped with AttributeError, which kept the store on 17 December for a whole session
           python3 scripts/pb_reprice.py "$PWD"
           python3 scripts/pb_restore_lines.py /tmp/pb_main studies_rest/studies_rest/pb
           python3 scripts/band_text_sync.py "$PWD" /tmp/pb_main   # a sentence that quotes the band the card used to carry follows the ranges.json band the card now prints (one band per card)
