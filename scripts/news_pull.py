@@ -527,9 +527,6 @@ def main():
             continue
         built[code] = res[0]
         counts[code] = res[1]
-        cleared = drop_not_collected(a.root, code)
-        if cleared is not None:
-            built[code]['missing_ar'] = cleared
         print('ok %s: %d disclosure(s), %d listed' % (code, res[1], len(res[0].get('news_checks_ar') or [])))
 
     # The line every run leaves behind, including a run that wrote nothing. A mechanism that passes without
@@ -583,6 +580,14 @@ def main():
                 if len(kept) != len(cur):
                     fields = dict(fields)
                     fields['news_checks_ar'] = kept
+        # The clause is dropped here, in the writer, because every path that writes a page passes through this
+        # loop: the --codes loop and the wide --all loop both end up as a dict in built, and a call placed inside
+        # either build loop misses the other. 20 December 2026: the first version of this fix sat in the --codes
+        # loop, the nightly --all run never entered it, and the log still read "1 of 4 fields changed".
+        cleared = drop_not_collected(a.root, code)
+        if cleared is not None:
+            fields = dict(fields)
+            fields['missing_ar'] = cleared
         before = {k: page['stocks'][code].get(k) for k in fields}
         page['stocks'][code].update(fields)
         with open(path, 'w', encoding='utf-8') as f:
