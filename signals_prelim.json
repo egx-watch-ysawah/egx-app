@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T11:11:29+02:00",
+ "generated_at": "2026-12-20T11:21:32+02:00",
  "session_date": "2026-12-20",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,21 +21,12 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 3.35,
-   "live_price": 3.15,
+   "live_price": 3.11,
    "print_time": "2026-12-20T10:24:18+02:00",
    "seen_at": "2026-12-20T11:10:07+02:00",
    "state": "مبدئية",
-   "rsi": 26.7
+   "rsi": 26.1
   }
  ],
- "pending": {
-  "AXPH|rsi30": {
-   "ut": 1797757803,
-   "n": 1
-  },
-  "ETRS|breakout60": {
-   "ut": 1797757870,
-   "n": 1
-  }
- }
+ "pending": {}
 }
