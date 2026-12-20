@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T13:02:18+02:00",
+ "generated_at": "2026-12-20T13:12:22+02:00",
  "session_date": "2026-12-20",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,11 +21,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 1231.98,
-   "live_price": 1213.58,
+   "live_price": 1215.01,
    "print_time": "2026-12-20T12:15:18+02:00",
-   "seen_at": "2026-12-20T13:01:23+02:00",
+   "seen_at": "2026-12-20T13:07:17+02:00",
    "state": "مبدئية",
-   "rsi": 28.2
+   "rsi": 28.3
   },
   {
    "code": "ETRS",
@@ -34,10 +34,10 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 11.61,
    "prev_close": 11.14,
-   "live_price": 11.6,
+   "live_price": 11.62,
    "print_time": "2026-12-20T12:10:28+02:00",
-   "seen_at": "2026-12-20T13:01:57+02:00",
-   "state": "رجعت تحت المستوى"
+   "seen_at": "2026-12-20T13:12:17+02:00",
+   "state": "مبدئية"
   },
   {
    "code": "RKAZ",
@@ -46,11 +46,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 3.35,
-   "live_price": 3.19,
+   "live_price": 3.21,
    "print_time": "2026-12-20T10:24:18+02:00",
-   "seen_at": "2026-12-20T13:01:41+02:00",
+   "seen_at": "2026-12-20T13:06:03+02:00",
    "state": "مبدئية",
-   "rsi": 27.3
+   "rsi": 27.7
   }
  ],
  "pending": {}
