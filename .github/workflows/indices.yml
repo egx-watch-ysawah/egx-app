@@ -3,6 +3,12 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "*/15 8-12 * * 0-4"
+    # The close is 14:30 Cairo. In winter that is 12:30 UTC and the last fire above is 12:00Z, thirty minutes
+    # short of it, so the close was never captured on the day it happened: the next capture was the following
+    # morning and it reported the previous close, which left the card showing the prior session from 14:00
+    # until 10:00 the next day on every trading day (main, 20 December 2026). 12:45Z is 14:45 Cairo in winter
+    # and 15:45 in summer, after the close in both seasons, so this fire always lands on the completed session.
+    - cron: "45 12 * * 0-4"
 permissions:
   contents: write
 concurrency:
