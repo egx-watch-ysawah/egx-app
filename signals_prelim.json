@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T12:01:52+02:00",
+ "generated_at": "2026-12-20T12:11:55+02:00",
  "session_date": "2026-12-20",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 216,
+ "checked": 215,
  "entries": [
   {
    "code": "RKAZ",
@@ -23,10 +23,15 @@
    "prev_close": 3.35,
    "live_price": 3.25,
    "print_time": "2026-12-20T10:24:18+02:00",
-   "seen_at": "2026-12-20T11:58:18+02:00",
+   "seen_at": "2026-12-20T12:09:27+02:00",
    "state": "مبدئية",
    "rsi": 28.4
   }
  ],
- "pending": {}
+ "pending": {
+  "ETRS|breakout60": {
+   "ut": 1797761428,
+   "n": 1
+  }
+ }
 }
