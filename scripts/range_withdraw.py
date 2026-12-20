@@ -46,7 +46,16 @@ REASON_AR = {
     # The rule behind BONY's decision, applied to a row by band_guard_below.py rather than by hand: the low bound is
     # three times the market price or more. No ratio is printed here because the sentence is per code, and the card's
     # own withheld_note on the row carries the number for anyone who needs it.
-    'band_far_below_price': 'الحد الأدنى للنطاق كان بعيد عن سعر السوق بفارق كبير، ومقارنة بعيدة كده مش بتوصف السهم، والنطاق متحفظ عليه مش ناقص',
+    # EGSA, 20 December 2026, by main's decision: the share count is not reconciled. 2,106,248,826 comes from
+    # market cap over price in the store, 37,324,984 from the filing, and a factor of 56.4 is as likely a
+    # corporate action the filing predates as a derivation error. Every per-share figure rests on it, so the
+    # band goes with it. The two numbers and the factor are printed because a reader must be able to see what
+    # is unresolved, not just that something is.
+    # The mirror of band_far_below_price, 20 December 2026: the same guard on the high bound. The sentence keeps the
+    # low side's words and names the other bound, because the low side's sentence on an upper-side card would be
+    # false about which bound failed.
+    'band_far_above_price': 'الحد الأعلى للنطاق كان بعيد عن سعر السوق بفارق كبير، ومقارنة بعيدة كده مش بتوصف السهم، والنطاق متحفظ عليه مش ناقص',
+    'shares_count_unresolved': 'عدد الأسهم مش محسوم: 2,106,248,826 سهم محسوبين من القيمة السوقية على السعر في بيانات السوق، مقابل 37,324,984 سهم في الإفصاح، والفارق بينهم 56.4 مرة. مش عارفين إذا كان الفارق ده تجزئة أو أسهم مجانية حصلت بعد تاريخ الإفصاح ولا خطأ في الاشتقاق، فالنطاق وأي رقم للسهم متحفظ عليهم لحد ما يتحسم من الإفصاح وسجل إجراءات الشركة.',
 }
 
 # Withheld is not absent, and it is a fact the card carries rather than a phrase a reader parses out of prose. The
@@ -56,7 +65,9 @@ REASON_AR = {
 # peer comparison the range rests on does not describe the stock (peer_band_far_below, BONY). A third kind gets a
 # third value here, never a generic 'withheld'. Absent field = the card is not withheld.
 WITHHELD_STATE = {'band_far_below_price': 'withheld_calculation_unusable',
-                  'peer_band_far_below': 'withheld_comparison_unusable'}
+                  'peer_band_far_below': 'withheld_comparison_unusable',
+                  'shares_count_unresolved': 'withheld_shares_count_unresolved',
+                  'band_far_above_price': 'withheld_calculation_unusable'}
 # Main's ruling of 17 December, second round: no card in the withheld set may carry a string that says the range is
 # absent. So the field is no longer pinned to a pilot list - every card whose reason is a withheld kind gets it - and
 # the three cards whose own confidence line said "مفيش نطاق" (GDWA, ELKA, BONY) get the withheld line instead. The
@@ -162,7 +173,7 @@ def withdraw(d, row, code):
                  ('above_range_flag', False), ('above_range_pct', None), ('below_range_pct', None),
                  ('confidence_level', 'none'),
                  ('range_state', wstate if withheld else None),
-                 ('basis', 'none (recorded point only)')):
+                 ('basis', 'none (band withheld)' if withheld else 'none (recorded point only)')):
         if d.get(k) != v:
             changed.append([k, d.get(k), v])
             d[k] = v
@@ -177,7 +188,9 @@ def withdraw(d, row, code):
         changed.append(['band_edge_ar', 'dropped', None])
     px = fmt_price(price) if isinstance(price, (int, float)) else None
     gh = guard_headline(row, d)
-    head = gh or ('مفيش نطاق لسهم %s.%s' % (code, (' آخر سعر مسجل %s.' % px) if px else ''))
+    nm = str(d.get('name_ar') or '').strip()
+    head = gh or (('مفيش نطاق لسهم %s (%s) دلوقتي%s' % (nm, up, (': ' + reason) if reason else '.'))
+                  if nm else ('مفيش نطاق لسهم %s.%s' % (code, (' آخر سعر مسجل %s.' % px) if px else '')))
     if d.get('headline_ar') != head:
         changed.append(['headline_ar', d.get('headline_ar'), head])
         d['headline_ar'] = head
