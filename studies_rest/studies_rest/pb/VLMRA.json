@@ -4,8 +4,8 @@
   "tier": 3,
   "status": "range",
   "as_of": "2026-11-26",
-  "price": 23.7,
-  "price_date": "2026-12-17",
+  "price": 24.07,
+  "price_date": "2026-12-20",
   "basis": "peer P/E (5 EGX fertilizer/chemical/energy names = its main activities) x own USD EPS ex one-off, 15% holding discount on both ends",
   "review_status": "pending market review",
   "range": {
@@ -15,7 +15,7 @@
   },
   "width_pct": 33.75,
   "width_definition": "high/low - 1",
-  "price_marker": "below",
+  "price_marker": "inside",
   "above_range_flag": false,
   "above_range_pct": null,
   "eps": {
@@ -119,7 +119,7 @@
     "gas price decision for Alexandria Fertilizers (75.33% sub) not yet received by the company; size unknown",
     "EPS without deposit/financial-asset interest (43.8m USD) would be about 2.39 EGP (stress in dossier)"
   ],
-  "below_range_pct": -1.2,
+  "below_range_pct": null,
   "base_date": "2026-11-26",
   "mult_date": "2026-11-26"
 }
