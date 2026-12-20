@@ -160,6 +160,43 @@ def band_sentences(text):
     return sum(is_band), ' '.join(keep)
 
 
+def strip_band_refs(text):
+    """Drop what a sentence says about the band, and only that.
+
+    A withheld card must not carry a sentence about a band it no longer prints, but the rest of the line is the
+    card's own judgement and stays. The unit is the clause, not the sentence: a line that ends «والسعر فوق النطاق
+    بكتير» loses that clause and keeps the four before it, and a line that opens «السعر بعيد جدا عن النطاق» loses
+    that clause and keeps the label and everything after it. Nothing is reworded and nothing is added; the line
+    reads shorter (main, 20 December 2026, after APSW printed «النطاق واسع بقصد» under a headline saying the
+    range was withheld)."""
+    if not isinstance(text, str) or not BAND_WORD.search(text):
+        return text, 0
+    dropped = 0
+    out_sents = []
+    for sent in re.split(r'(?<=[.!؟])\s+', text):
+        if not BAND_WORD.search(sent) or NOT_THE_BAND.search(sent):
+            out_sents.append(sent)
+            continue
+        label, rest = '', sent
+        if ':' in sent:
+            label, rest = sent.split(':', 1)
+            label += ':'
+        clauses = [c for c in re.split(r'،', rest)]
+        kept = []
+        for i, c in enumerate(clauses):
+            if BAND_WORD.search(c) and not NOT_THE_BAND.search(c):
+                dropped += 1
+                continue
+            kept.append(c.strip())
+        body = '، '.join(x for x in kept if x)
+        if body and not body.rstrip().endswith(('.', '!', '؟')):
+            body = body.rstrip() + '.'
+        joined = (label + ' ' + body).strip() if label else body
+        if joined and joined != ':':
+            out_sents.append(joined)
+    return ' '.join(x for x in out_sents if x.strip()), dropped
+
+
 def withdraw(d, row, code):
     """Move one card to the no-range shape. Returns the list of what changed, for the log."""
     changed = []
@@ -179,6 +216,12 @@ def withdraw(d, row, code):
             d[k] = v
     # The confidence line is a card's own sentence. It is rewritten on the pilot alone; every other card keeps its
     # words, and the field sits beside them rather than replacing them.
+    if withheld and up not in CONFIDENCE_PILOT:
+        conf = d.get('confidence_ar')
+        kept_conf, n_band = strip_band_refs(conf)
+        if n_band and kept_conf != conf:
+            changed.append(['confidence_ar', conf, kept_conf])
+            d['confidence_ar'] = kept_conf
     if withheld and up in CONFIDENCE_PILOT and d.get('confidence_ar') != WITHHELD_CONFIDENCE:
         changed.append(['confidence_ar', d.get('confidence_ar'), WITHHELD_CONFIDENCE])
         d['confidence_ar'] = WITHHELD_CONFIDENCE
