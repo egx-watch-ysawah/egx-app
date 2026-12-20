@@ -26,7 +26,17 @@ jobs:
           ref: main
       - name: Build the signals
         run: python3 scripts/signals_gen.py
+      # `if: always()` IS LOAD-BEARING HERE, NOT TIDINESS. The loop it closes, written down because it gets rebuilt by
+      # accident otherwise: close_build_gate.py will not start a build until tv_close_hist.json holds today's post-15:20
+      # scan (20 rows or more), and this script is the only writer of that file. But the same `fresh` test that stores
+      # today's scan rows also sets flow_need to the preliminary session, and only a close-build writes flow_signal.json,
+      # so the run that writes the scan is the run that exits 1. Under the default `if: success()` the commit was skipped
+      # exactly when the run failed: the scan died in the runner, the gate read 0 rows, no build ran, flow_signal stayed a
+      # session behind, and the next run failed the same way. That ran from 15 December 2026 and was broken by hand twice,
+      # on 16 and 17 December (e5333ac, f0bd39d), by committing this one file. The run stays red so the alarm keeps its
+      # teeth; only the files land. An alarm and its remedy on one switch can report or act, never both.
       - name: Commit the signals files when they changed
+        if: always()
         run: |
           git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
           for f in signals_live_ledger.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json; do
