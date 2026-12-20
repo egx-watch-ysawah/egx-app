@@ -183,11 +183,20 @@ def strip_band_refs(text):
             label += ':'
         clauses = [c for c in re.split(r'،', rest)]
         kept = []
+        first_dropped = False
         for i, c in enumerate(clauses):
             if BAND_WORD.search(c) and not NOT_THE_BAND.search(c):
                 dropped += 1
+                if not kept:
+                    first_dropped = True
                 continue
             kept.append(c.strip())
+        if first_dropped and kept:
+            # Main's rule of 20 December 2026, the one narrow exception to "do not reword": when the clause that
+            # opened the element is the one removed, the conjunction it left behind has no antecedent. The
+            # conjunction goes and nothing else is touched, so «وحوالي 7.5 مرة الدفاتر» reads «حوالي 7.5 مرة
+            # الدفاتر» and the fact survives. A leading conjunction in any other position keeps its antecedent.
+            kept[0] = re.sub(r'^[وف]\s*', '', kept[0])
         body = '، '.join(x for x in kept if x)
         if body and not body.rstrip().endswith(('.', '!', '؟')):
             body = body.rstrip() + '.'
