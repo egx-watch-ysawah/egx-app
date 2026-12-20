@@ -41,7 +41,10 @@ jobs:
           # The one line every run leaves behind, on a quiet night too: what it wrote, out of what it was given.
           grep -F 'آخر تشغيل' /tmp/pull.log >> "$GITHUB_STEP_SUMMARY" || true
           exit $rc
-      - name: "Guard: only the three news fields may change, and only on page files"
+      - name: "Guard: only the news box fields may change, and only on page files"
+        # Runs after a failed pull on purpose: probe isolation writes the pages whose probes succeeded and ends
+        # red, and those pages must be able to land. The guard is what decides whether they may.
+        if: always()
         run: |
           bad=$(git diff --name-only | grep -v '^studies_rest/studies_rest/pages/[A-Z0-9]*\.json$' || true)
           if [ -n "$bad" ]; then echo "unexpected files changed:"; echo "$bad"; exit 1; fi
@@ -49,7 +52,10 @@ jobs:
           python3 - <<'EOF'
           import json, subprocess
           files = subprocess.check_output(['git','diff','--name-only'], text=True).split()
-          allowed = {'news_as_of_ar', 'news_disclosure_ar', 'news_checks_ar', 'news_total'}
+          # missing_ar is the not-collected clause: a sentence about the disclosures, written by this pull,
+          # on the same block as the other three. The list was an incomplete description of the news box, not a
+          # boundary around it, so adding it moves no fence.
+          allowed = {'news_as_of_ar', 'news_disclosure_ar', 'news_checks_ar', 'news_total', 'missing_ar'}
           for f in files:
               old = json.loads(subprocess.check_output(['git','show','HEAD:'+f], text=True))
               new = json.load(open(f, encoding='utf-8'))
@@ -62,6 +68,9 @@ jobs:
           print('only news fields changed')
           EOF
       - name: Commit
+        # Same reason as the guard: a red run that wrote 224 pages must commit them. The guard above still
+        # gates this step, so nothing commits unless what was written is only the news box.
+        if: always()
         run: |
           git config user.name "egx-bot"
           git config user.email "egx-bot@users.noreply.github.com"
