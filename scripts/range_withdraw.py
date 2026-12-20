@@ -75,6 +75,10 @@ WITHHELD_STATE = {'band_far_below_price': 'withheld_calculation_unusable',
 WITHHELD_CONFIDENCE = 'ثقة صفر: النطاق محتجز، مش ناقص.'
 CONFIDENCE_PILOT = {'GDWA', 'ELKA', 'BONY'}
 BAND_WORD = re.compile(r'نطاق')
+# A clause can name the band without the word: «فوقه»، «تحته»، «فيه»، or a pronoun subject whose antecedent was
+# the band. Once the clause carrying the band is gone, those point at nothing, and a comparison to a thing that
+# does not exist is worse than the sentence it replaced (main, 20 December 2026).
+BAND_REFERENT = re.compile(r'^(فوقه|تحته|فيه|منه|عليه|حوله|هو|هي|ده|دي|حتى|وبالتالي)\b|\b(فوقه|تحته)\b')
 NOT_THE_BAND = re.compile(r'52\s*أسبوع|٥٢')
 
 
@@ -201,9 +205,16 @@ def strip_band_refs(text):
         if body and not body.rstrip().endswith(('.', '!', '؟')):
             body = body.rstrip() + '.'
         joined = (label + ' ' + body).strip() if label else body
+        if dropped and joined and BAND_REFERENT.search(joined.split(':', 1)[-1].strip()):
+            # The element cannot stand without the clause that was removed: it goes whole and is logged.
+            dropped += 1
+            continue
         if joined and joined != ':':
             out_sents.append(joined)
-    return ' '.join(x for x in out_sents if x.strip()), dropped
+    final = [x for x in out_sents if x.strip()]
+    if dropped and len(final) < len(out_sents) + dropped and final:
+        final[0] = re.sub(r'^[وف]\s*', '', final[0])
+    return ' '.join(final), dropped
 
 
 # The page prose is the third surface. ranges.json is the plan, pb/<CODE>.json is the card, and
@@ -224,8 +235,10 @@ def strip_page_prose(node, path='', log=None):
                 kept, n = strip_band_refs(v)
                 if n:
                     if not kept.strip():
+                        node[k] = ''
+                        dropped += n
                         if log is not None:
-                            log.append(['PAGE-EMPTY', path + '/' + k, v])
+                            log.append(['DROPPED-ELEMENT', path + '/' + k, v])
                         continue
                     if kept != v:
                         node[k] = kept
@@ -240,9 +253,9 @@ def strip_page_prose(node, path='', log=None):
             if isinstance(v, str):
                 kept, n = strip_band_refs(v)
                 if n and not kept.strip():
+                    dropped += n
                     if log is not None:
-                        log.append(['PAGE-EMPTY', '%s[%d]' % (path, i), v])
-                    keep.append(v)
+                        log.append(['DROPPED-ELEMENT', '%s[%d]' % (path, i), v])
                     continue
                 if n and kept != v:
                     dropped += n
