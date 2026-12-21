@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T10:31:14+02:00",
+ "generated_at": "2026-12-21T10:41:18+02:00",
  "session_date": "2026-12-21",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,19 +12,25 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 204,
- "entries": [],
+ "checked": 206,
+ "entries": [
+  {
+   "code": "ARCC",
+   "name_ar": "العربية للأسمنت",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 59.81,
+   "live_price": 56.7,
+   "print_time": "2026-12-21T10:31:00+02:00",
+   "seen_at": "2026-12-21T10:41:14+02:00",
+   "state": "مبدئية",
+   "rsi": 27.0
+  }
+ ],
  "pending": {
-  "AMPI|breakout60": {
-   "ut": 1797841777,
-   "n": 1
-  },
-  "ARCC|rsi30": {
-   "ut": 1797841860,
-   "n": 1
-  },
-  "OLFI|rsi30": {
-   "ut": 1797841780,
+  "ACAMD|rsi30": {
+   "ut": 1797842465,
    "n": 1
   }
  }
