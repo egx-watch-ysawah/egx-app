@@ -42,24 +42,50 @@ class PullError(Exception):
     pass
 
 
-def post(body, tries=2):
+# One attempt's socket budget, and the waits between attempts.
+#
+# Both were learned on 20-21 December 2026, when the nightly run died three times at the same place:
+# news-pull #55, #56 and #57 all ended at `_ssl.c:1001: The handshake operation timed out` and wrote
+# nothing, so every page kept the previous night's box. The timeout that mattered was the ten-second
+# one on the TLS handshake to beta.egx.com.eg, not the search itself: the same request from another
+# network answered in 3.0s (connect 0.22s, handshake 0.83s), so the exchange was up and the path from
+# the runner to it was the slow part. A handshake that slow deserves more than ten seconds and more
+# than two tries. Each attempt now prints its own line, because a single error line cannot say
+# whether the retries ran or the run never got that far.
+ATTEMPT_TIMEOUT = 30
+ATTEMPT_WAITS = (5, 20)
+
+
+def post(body, tries=3, timeout=ATTEMPT_TIMEOUT):
     data = json.dumps(body).encode()
     err = None
     for i in range(tries):
+        t0 = time.time()
         try:
             rq = urllib.request.Request(BFF, data=data, headers=HEADERS, method='POST')
-            with urllib.request.urlopen(rq, timeout=10) as r:
+            with urllib.request.urlopen(rq, timeout=timeout) as r:
                 raw = r.read().decode('utf-8', 'replace')
             if raw.lstrip().startswith('<'):
                 raise PullError('the exchange answered with an HTML block page, not JSON')
             j = json.loads(raw)
             if not j.get('success', True) and not j.get('data'):
                 raise PullError('BFF said: %s' % j.get('message'))
+            if i:
+                print('attempt %d of %d succeeded after %.1fs (%d earlier failed)'
+                      % (i + 1, tries, time.time() - t0, i), file=sys.stderr)
             return j
         except Exception as e:  # network, block page, bad JSON
             err = e
-            time.sleep(3 * (i + 1))
-    raise PullError('news-search failed: %s: %s' % (type(err).__name__, err))
+            print('attempt %d of %d failed after %.1fs: %s: %s'
+                  % (i + 1, tries, time.time() - t0, type(e).__name__, e), file=sys.stderr)
+            # No wait after the last attempt: the run has already lost, and a sleep there only delays
+            # the honest FAIL line.
+            if i + 1 < tries:
+                wait = ATTEMPT_WAITS[min(i, len(ATTEMPT_WAITS) - 1)]
+                print('waiting %ds before attempt %d' % (wait, i + 2), file=sys.stderr)
+                time.sleep(wait)
+    raise PullError('news-search failed after %d attempt(s): %s: %s'
+                    % (tries, type(err).__name__, err))
 
 
 def fetch_feed(date_from, date_to):
