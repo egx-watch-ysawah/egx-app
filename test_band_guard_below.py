@@ -10,6 +10,7 @@ which is the half that proves the multiple is a threshold and not an always-on r
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -89,11 +90,19 @@ t('the card headline stops claiming a band',
   not band_fields and '155.80' not in text and '155.8' not in text, (band_fields, text[:200]))
 # The ratio is a fact the row owns: it is the low the guard withheld over the price the guard judged, not a number
 # recomputed from the card's rounded low. This is the assertion that catches a sentence dividing by the wrong price.
+# Main's ruling of 17 December: print neither the multiple nor stored_range. This assertion used to require the ratio
+# '8.20' on the card - the opposite of the rule the sentence was written under - which is why it was red from the day
+# it was written (QA ran it at c4e4c73, the commit that created the test and the sentence together). What the card must
+# now be checked for is the ruling: no number in the sentence at all, and the arithmetic kept on the row where a reader
+# does not meet it.
 sr = row.get('stored_range') or {}
-want = '%.2f' % (sr.get('low', 0) / row.get('guard_price', 1))
-t('the card reason states the ratio the row judged the price at',
-  want in (c.get('no_range_reason_ar') or '') and want in (c.get('headline_ar') or ''),
-  (want, c.get('no_range_reason_ar')))
+why = c.get('no_range_reason_ar') or ''
+t('the card sentence carries no number: no ratio and no withheld range',
+  bool(why) and not re.search(r'\d', why) and not re.search(r'\d', c.get('headline_ar') or ''),
+  (why, c.get('headline_ar')))
+t('and the row keeps the ratio it judged the price at, as its own record',
+  ('%.2f' % (sr.get('low', 0) / row.get('guard_price', 1))) in str(row.get('withheld_note') or ''),
+  row.get('withheld_note'))
 rc, out = run(R, 'scripts/slim_regen.py', R)
 s = json.load(open(os.path.join(R, 'fairvalue/ranges_slim.json')))['rows']['TEST']
 t('the slim loses its band too, so the header and list cannot draw it', s.get('range') is None and s.get('status') == 'no_range', s.get('range'))
@@ -146,10 +155,51 @@ json.dump(d, open(cp, 'w'), ensure_ascii=False)
 run(R, 'scripts/range_withdraw.py', R)
 c = card(R)
 why = c.get('no_range_reason_ar') or ''
-t('the sentence divides by the price the guard judged, not the price that moved after it',
-  '8.20' in why and '6.83' not in why, why)
+row2 = json.load(open(p))['rows']['TEST']
+t('the card sentence carries no number, so no ratio can be divided by a price that moved after the guard',
+  bool(why) and not re.search(r'\d', why), why)
+t('the row records the ratio at the price the guard judged, not the price that moved after it',
+  '8.20' in str(row2.get('withheld_note') or '') and '6.83' not in str(row2.get('withheld_note') or ''),
+  row2.get('withheld_note'))
 t('and the card still shows no band after the price moved',
   c.get('range') is None and c.get('status') == 'no_range', c.get('status'))
+shutil.rmtree(R, ignore_errors=True)
+
+# --- the mirror: a band whose high sits far ABOVE the price prints Arabic, without the multiple --------------------
+# The above side writes its own English note into the row (band_guard_below's NOTE_ABOVE) and, until 21 December, that
+# note was what reached the card: QA ran AIH's real row through range_withdraw.py at HEAD and got an English sentence
+# with a 3.03x in it, on an Arabic card, against the 17 December ruling. This builds the same fault - a band at a third
+# of the price - and asserts the row keeps its English record while the card says the Arabic sentence and no number.
+R = tree(1.0)
+rp = os.path.join(R, 'fairvalue/ranges.json')
+r = json.load(open(rp))
+r['rows']['TEST']['range'] = {'low': 2.0, 'base': 2.5, 'high': 3.0}
+r['rows']['TEST']['marker'] = 'above'
+json.dump(r, open(rp, 'w'), ensure_ascii=False)
+sp = os.path.join(R, 'fairvalue/ranges_slim.json')
+sl = json.load(open(sp))
+sl['rows']['TEST']['range'] = {'low': 2.0, 'base': 2.5, 'high': 3.0}
+sl['rows']['TEST']['price_marker'] = 'above'
+json.dump(sl, open(sp, 'w'), ensure_ascii=False)
+cp = os.path.join(R, 'studies_rest/studies_rest/pb/TEST.json')
+d = json.load(open(cp))
+d['range'] = {'low': 2.0, 'base': 2.5, 'high': 3.0}
+d['price_marker'] = 'above'
+json.dump(d, open(cp, 'w'), ensure_ascii=False)
+run(R, 'scripts/band_guard_below.py', R, '--write')
+row = json.load(open(rp))['rows']['TEST']
+t('an upper-side band at a third of the price is withheld as band_far_above_price',
+  row.get('reason') == 'band_far_above_price', row.get('reason'))
+t('and the row keeps the arithmetic in the guard\'s own English note',
+  'of the market price' in str(row.get('withheld_note') or ''), row.get('withheld_note'))
+run(R, 'scripts/range_withdraw.py', R)
+c = card(R)
+h = c.get('headline_ar') or ''
+w = c.get('no_range_reason_ar') or ''
+t('the card says it in Arabic, not in the row\'s English note',
+  bool(re.search(r'[\u0600-\u06FF]', h)) and not re.search(r'[A-Za-z]{3,}', h), h)
+t('with no multiple and no number at all', bool(h) and not re.search(r'\d', h) and '3.33' not in h, h)
+t('and the reason field says the same sentence once', w == h, (h, w))
 shutil.rmtree(R, ignore_errors=True)
 
 print('FAILED %d' % bad if bad else 'ALL PASS')
