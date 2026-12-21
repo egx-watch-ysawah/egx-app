@@ -6,9 +6,9 @@
   "basis": "P/B x interpolated peer quartiles (n=9, canonical brokers table)",
   "review_status": "PASS (market reviewer 08:01)",
   "range": {
-    "low": 35.32,
-    "base": 87.11,
-    "high": 95.22
+    "low": 36.36,
+    "base": 91.82,
+    "high": 105.69
   },
   "width_pct": 190.7,
   "width_definition": "high/low - 1",
@@ -151,5 +151,5 @@
     "quartile_method": "interpolated at p x (n-1)"
   },
   "base_date": "2026-11-26",
-  "mult_date": "2026-12-17"
+  "mult_date": "2026-12-20"
 }

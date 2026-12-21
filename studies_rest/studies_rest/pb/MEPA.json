@@ -6,19 +6,19 @@
   "basis": "P/B n=3 quartile midpoints (MEGM 0.3689 on 26 Nov, UNIP, DTPP on 1 Dec) x BVPS 0.3497; EPPK excluded: suspended",
   "review_status": "PILOT, not reviewed, not published",
   "range": {
-    "low": 0.3062,
-    "base": 0.4834,
-    "high": 0.8865
+    "low": 0.3078,
+    "base": 0.4866,
+    "high": 0.9201
   },
   "width_pct": 198.9,
   "width_definition": "high/low - 1",
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 38.7,
+  "above_range_pct": 33.7,
   "below_range_pct": null,
   "no_range_reason_ar": null,
   "reference_only": null,
-  "headline_ar": "السعر 1.23 (20 ديسمبر 2026) فوق الطرف الأعلى للنطاق (0.3062 لـ 0.8865) بحوالي 38.7%.",
+  "headline_ar": "السعر 1.23 (20 ديسمبر 2026) فوق الطرف الأعلى للنطاق (0.3078 لـ 0.9201) بحوالي 33.7%.",
   "method_ar": "الطريقة: مضاعف القيمة الدفترية من 0.88 لـ 2.63 (ربع أول وربع تالت لـ 3 شركات تغليف بنقط المنتصف) على القيمة الدفترية للسهم 0.3497.",
   "lines_ar": [
     "القيمة الدفترية للسهم 0.3497 = حقوق الملكية 229.0 مليون على 655 مليون سهم، من قوائم 30 سبتمبر 2026.",
@@ -122,5 +122,5 @@
   ],
   "n_peers": 3,
   "base_date": "2026-09-30",
-  "mult_date": "2026-12-17"
+  "mult_date": "2026-12-20"
 }

@@ -6,9 +6,9 @@
   "basis": "P/B, BVPS 0.2228 (parent equity 222.8m at 30 Sep 2026 / 1,000,000,000 shares; NCI 3.7m, total equity 226.5m), loss-making so no P/E, 3 listed poultry names (POUL 1.42, EPCO 4.97, ISMA 7.79), MPCO excluded, min/median/max (n=3)",
   "review_status": "PASS (market reviewer 07:24)",
   "range": {
-    "low": 0.3119,
-    "base": 1.0873,
-    "high": 1.6777
+    "low": 0.3164,
+    "base": 1.1073,
+    "high": 1.7356
   },
   "width_pct": 448.5,
   "width_definition": "high/low - 1",
@@ -102,5 +102,5 @@
     "note": "3 شركات دواجن مقيدة بس، فبنستخدم الأقل والوسيط والأعلى مش الأرباع. الشركة مستبعدة. مضاعف ISMA محسوب من قوائمه (18.67 على 2.4607)، والباقي من بيانات السوق."
   },
   "base_date": "2026-11-26",
-  "mult_date": "2026-12-17"
+  "mult_date": "2026-12-20"
 }
