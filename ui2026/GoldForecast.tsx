@@ -49,6 +49,19 @@ const loadMacro = (): Promise<Macro | null> => MAC_P || (MAC_P = fetch(MACRO_URL
   && j.levels && j.levels.lo5 > 0 && j.levels.lo5 <= j.levels.hi5 && j.levels.hi5 <= j.levels.hi20 && j.levels.lo20 <= j.levels.lo5 && j.levels.hi20 < 20000
   && (j.fedWatch === null || (j.fedWatch && j.fedWatch.hikeProb >= 0 && j.fedWatch.hikeProb <= 100 && /^\d{4}-\d{2}-\d{2}$/.test(j.fedWatch.meeting)))
   ? j as Macro : null));
+// The macro job runs twice a day, at 00:50 and 14:50 Cairo (22:50Z and 12:50Z). A file built on an earlier Cairo day
+// means today's run did not land, and the numbers under it belong to the earlier day. Saying so is the page's job: the
+// price at the top of the tab carries today's stamp, so an unrefreshed macro figure beside it reads as this morning's
+// unless the page names its own date. Returns the Cairo date the file belongs to when it is stale, otherwise null.
+const MACRO_STALE_H = 3; // a file built an hour or two ago is last night's run, not a missed one
+export const macroStaleDay = (m: Macro | null | undefined, now = Date.now()): string | null => {
+  if (!m) return null;
+  const t = Number(m.builtAtTs) || Date.parse(String(m.builtAt || '').replace(' ', 'T') + ':00+02:00');
+  if (!isFinite(t) || now - t <= MACRO_STALE_H * 3600e3) return null;
+  const day = (x: number) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date(x));
+  const built = day(t);
+  return built === day(now) ? null : built;
+};
 export function useMacro(): Macro | null | undefined {
   const [m, setM] = React.useState<Macro | null | undefined>(undefined);
   React.useEffect(() => { let on = true; loadMacro().then(x => on && setM(x)); return () => { on = false; }; }, []);
@@ -141,9 +154,11 @@ export function VerdictVisual() {
   const ldec = m && (m as any).lastDecision && /^\d{4}-\d{2}-\d{2}$/.test(String((m as any).lastDecision.date)) && (m as any).lastDecision.date <= cairoToday ? (m as any).lastDecision : null;
   const meetD = fw ? fw.meeting : ldec ? ldec.date : null; // no meeting date when the macro file is missing: an absent date is honest, a fixed one is not
   const wdLine = (d: string) => new Intl.DateTimeFormat('ar-EG', { weekday: 'long', timeZone: 'Africa/Cairo' }).format(new Date(d + 'T12:00:00Z')) + ' ' + arD(d);
+  const staleDay = macroStaleDay(m);
   const macroStamp = (b: string) => { const m = /^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})/.exec(b || ''); return m ? arD(m[1]) + ' ' + m[2] : ''; };
 const decWord = (d: any) => { const bp = Number(d.changeBp) || 0; const band = Number(d.lower).toFixed(2) + '–' + Number(d.upper).toFixed(2) + '%'; return (bp > 0 ? 'رفع ' + bp + ' نقطة أساس' : bp < 0 ? 'خفض ' + Math.abs(bp) + ' نقطة أساس' : 'تثبيت') + ' · ' + band; };
   return <section className="gd-card gf" id="gld-verdict"><h3>الذهب بالأرقام</h3>
+    {staleDay ? <p className="gld-stale">أرقام الفايدة والدولار مش اتحدثت النهارده · الأرقام اللي تحت من {arD(staleDay)}.</p> : null}
     <div className="gf-t3 two">
       <span><i>سعر الأونصة دلوقتي</i><b className="gr" dir="ltr">{g.p == null ? 'مش متاح' : g.p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b><em>{g.p == null ? reasonNoPx(g) : 'دولار · ' + (g.live ? 'gold-api لايف' : g.src)}</em></span>
       <span><i>الفايدة الأمريكية</i><b className="gr" dir="ltr">{m ? m.fedRate.lower.toFixed(2) + '–' + m.fedRate.upper.toFixed(2) + '%' : 'مش متاحة'}</b><em>{m ? asOfAr(m.fedRate.through, cairoToday) : 'قراءة الفايدة مش متاحة دلوقتي'}</em></span>
