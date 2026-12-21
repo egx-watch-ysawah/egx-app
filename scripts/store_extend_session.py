@@ -7,7 +7,7 @@ more than 12 percent against the previous close, or the overlapping stored dates
 Bars: [date, o, h, l, c, v]; the segment is final (volume_final true) when the fetch time is after 15:30 Cairo of DATE (final_close_rule.py), else not final. Refreshes store/manifest.json and writes store/session_extend_report.json."""
 import argparse, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from final_close_rule import is_final
+from final_close_rule import is_final, settlement
 HELD = {}
 TV = 'TradingView'; KEEP = 420; MAXMOVE = 0.12; OVL = 0.005
 dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
@@ -128,6 +128,32 @@ def build_continuity(root, date, excl, man):
 def main(root, date, fetch, backfill=False, codes=None):
     J = lambda p: json.load(open(os.path.join(root, p), encoding='utf8'))
     hist = J('tv_close_hist.json')['days'].get(date, {}).get('rows', {}); man = J('store/manifest.json')
+    # THE SETTLEMENT GATE. A scan bar is not a close. On 16 December the scan was built at 15:26:55 and its rows carried
+    # 15:24 prices, so appending them stored wherever each stock was trading at 15:24 as that day's close: 51 of 221
+    # codes differed from the settled close, median 0.90 per cent, largest 7.50 (UNIT 15.73 against 16.91). The fix is
+    # not a field index - the prelim row is [date, open, high, low, last, volume, ut] and index 4 is right - it is a
+    # time: a scan built before 15:30 Cairo on the session it carries has no close in it to store.
+    # REFUSAL rather than a re-read. This run writes nothing, so the site shows a store one session behind, which it
+    # says, instead of a session of wrong closes, which nothing said. The evening runs are the retry. The refusal is
+    # the whole file and not a per-code exclusion: every code in a pre-settlement scan is equally not a close, and a
+    # store half extended from a 15:24 scan is harder to reason about than a store that did not move.
+    day = J('tv_close_hist.json')['days'].get(date) or {}
+    scan_built = day.get('built')
+    if not day: why = 'no_scan_for_session'
+    elif not scan_built: why = 'scan_build_time_missing'
+    elif not is_final(scan_built, date): why = 'scan_built_before_settlement'
+    else: why = None
+    if why:
+        # the source's own words, not a summary of them: the next reader sees the build time the scan recorded
+        if why == 'no_scan_for_session':
+            sys.stderr.write('REFUSED: tv_close_hist.json holds no scan for %s, so there is no close to store. Nothing was written.\n' % date)
+        elif why == 'scan_build_time_missing':
+            sys.stderr.write('REFUSED: the scan for %s records no build time, so whether it was taken after the 15:30 Cairo settlement cannot be established. Nothing was written.\n' % date)
+        else:
+            sys.stderr.write('REFUSED: the scan for %s was built at %s, before the 15:30 Cairo settlement, so its rows are the last price traded and not the close. Nothing was written.\n' % (date, scan_built))
+        print(json.dumps({'refused': True, 'reason': why, 'date': date, 'scan_built': scan_built,
+                          'settlement': settlement(date).isoformat()}))
+        return 3
     # THE GUARD THAT WAS MISSING: four guards watched the bar being added and none asked whether the session before
     # it was already in the store. On 16 December this build would have appended 16 December onto a store whose last
     # bar was 14 December, leaving 15 December out for good while its bars sat in tv_close_hist unused. The run stops
@@ -253,4 +279,7 @@ if __name__ == '__main__':
         open(os.path.join(root, 'store/manifest.json'), 'w', encoding='utf8').write(dump(man))
         print('continuity recomputed: %d code(s) do not reach %s' % (cont['gap_count'], a.date))
         sys.exit(0)
-    main(os.path.abspath(a.root), a.date, a.fetch, a.backfill, a.codes.split(','))
+    # a refusal is an exit code, not a line in the log: step 2 of close-build runs this file unguarded, so a refusal
+    # that exited 0 would let the run carry on and go green having written nothing (the 21 Dec lesson: a job whose
+    # steps all skipped reports success). 2 is the adjacency refusal, 3 the settlement refusal.
+    sys.exit(main(os.path.abspath(a.root), a.date, a.fetch, a.backfill, a.codes.split(',')))
