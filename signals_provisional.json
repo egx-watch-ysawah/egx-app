@@ -1,16 +1,30 @@
 {
  "preliminary": true,
  "build": {
-  "built_at_cairo": "2026-12-20T20:39:10+02:00",
+  "built_at_cairo": "2026-12-21T15:30:41+02:00",
   "as_of_close": "2026-12-20",
-  "signals_date": "2026-12-20",
-  "basis": "official",
-  "official_missing": [],
+  "signals_date": "2026-12-21",
+  "basis": "tv_close",
+  "official_missing": [
+   "2026-12-21"
+  ],
   "flow": {
-   "status": "fresh",
+   "status": "paused",
    "last_data_date": "2026-12-20",
    "source": "Starta history + stored TradingView closes (volume final), institutional flow rules",
-   "label_ar": null
+   "label_ar": "إشارات السيولة موقوفة: آخر بيانات 20 ديسمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
+  },
+  "tv_close": {
+   "date": "2026-12-21",
+   "chain": [
+    "2026-12-21"
+   ],
+   "gap": null,
+   "source": "TradingView scan (delayed 15 min)",
+   "cutoff_cairo": "15:20",
+   "rows": 216,
+   "volume_rules": true,
+   "held_for_starta": []
   },
   "prelim_built_at_cairo": null
  },
