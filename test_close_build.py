@@ -538,4 +538,99 @@ t('RG8 a run that reconciled nothing says so and carries the last reconciled ses
 _tv9 = open('tvclose.tsx', encoding='utf8').read(); _ss9 = open('screen_stock.tsx', encoding='utf8').read()
 t('RG9 the screen reads scan_close/store_close with the old names as a fallback, names both sources, and renders the nothing-reconciled line',
   'd.scan_close' in _tv9 and 'd.store_close' in _tv9 and 'd.tv_close' in _tv9 and 'd.starta_close' in _tv9 and 'على المسح' in _tv9 and 'في المتجر' in _tv9 and 'data-tv-recon' in _tv9 and 'TvReconNote' in _ss9 and 'tvs.recon' in _ss9)
+# ---- the settlement gate: a scan bar is not a close (16 December 2026) --------------------------------------
+# The 16 December scan was built at 15:26:55 with 15:24 rows and its last price was stored as the close: 51 of 221
+# codes wrong, median 0.90 per cent. The rule is a time, so the tests are about times: the boundary in both Cairo
+# offsets, the Z stamp that used to be unreadable, the refusal at the writer, and the store left exactly as it was.
+import hashlib as _hl, store_extend_session as SE, store_extend_tv as STV
+def _hash_store(d):
+    h = {}
+    for base, _, fs in os.walk(d + '/store'):
+        for f in sorted(fs):
+            pth = os.path.join(base, f); h[pth] = _hl.sha256(open(pth, 'rb').read()).hexdigest()
+    return h
+def _settle_tree(scan_built, code='ZZZ'):
+    d = tempfile.mkdtemp(); os.makedirs(d + '/store')
+    prev = SE.prev_session(d, '2026-12-01')          # egx_holidays.json absent: Sunday-Thursday, so 30 November
+    json.dump({'dates': []}, open(d + '/egx_holidays.json', 'w'))
+    json.dump({'rows': [{'code': code, 'status': 'ok', 'as_of': prev, 'source': 'TradingView',
+                         'segments': [{'source': 'TradingView', 'from': prev, 'to': prev, 'bars': 1, 'as_of': prev}]}]},
+              open(d + '/store/manifest.json', 'w'))
+    day = {} if scan_built == 'absent' else {'built': scan_built, 'rows': {code: [1.0, 1.05, 0.99, 1.02, 100]}}
+    if scan_built == 'nobuilt': day = {'rows': {code: [1.0, 1.05, 0.99, 1.02, 100]}}
+    json.dump({'days': {'2026-12-01': day}}, open(d + '/tv_close_hist.json', 'w'))
+    json.dump({'code': code, 'status': 'normal', 'source': 'TradingView', 'as_of': prev, 'fetched_at': prev + 'T17:00:00+02:00',
+               'segments': [{'source': 'TradingView', 'from': prev, 'to': prev, 'bars': 1, 'as_of': prev,
+                             'via': 'tv_close_hist.json', 'fetched_at': prev + 'T17:00:00+02:00', 'volume_final': True}],
+               'bars': [[prev, 1.0, 1.2, 0.9, 1.0, 50]], 'bars_count': 1},
+              open(d + '/store/%s.json' % code, 'w'))
+    return d, prev
+def _run_session(d, date='2026-12-01'):
+    return subprocess.run([sys.executable, 'scripts/store_extend_session.py', date, '--root', d], capture_output=True, text=True)
+_d1, _p1 = _settle_tree('2026-12-01T15:26:55+02:00')      # the 16 December scan: built 15:26:55, rows 15:24
+_h1 = _hash_store(_d1); _r1 = _run_session(_d1); _h2 = _hash_store(_d1)
+try: _j1 = json.loads(_r1.stdout.strip().splitlines()[-1])
+except Exception: _j1 = {}
+t('ST1 a scan built before the settlement refuses the whole run: exit 3, and the reason is named', _r1.returncode == 3 and _j1.get('refused') is True and _j1.get('reason') == 'scan_built_before_settlement', (_r1.returncode, _r1.stdout[-300:], _r1.stderr[-300:]))
+t('ST2 the refusal leaves every store file byte-identical', _h1 == _h2, [k for k in _h1 if _h1.get(k) != _h2.get(k)])
+t("ST3 the refusal carries the scan's own build time, not a summary of it", _j1.get('scan_built') == '2026-12-01T15:26:55+02:00' and '2026-12-01T15:26:55+02:00' in _r1.stderr, (_j1, _r1.stderr[-200:]))
+t('ST4 a refusal prints one JSON object and nothing else, so a caller reads it without parsing prose', len([l for l in _r1.stdout.strip().splitlines() if l.strip()]) == 1, _r1.stdout[-300:])
+_d5, _ = _settle_tree('absent'); _r5 = _run_session(_d5); _j5 = json.loads(_r5.stdout.strip().splitlines()[-1]) if _r5.stdout.strip() else {}
+_d6, _ = _settle_tree('nobuilt'); _r6 = _run_session(_d6); _j6 = json.loads(_r6.stdout.strip().splitlines()[-1]) if _r6.stdout.strip() else {}
+t('ST5 no scan for the date, and a scan that records no build time, each refuse with their own reason and write nothing',
+  _r5.returncode == 3 and _j5.get('reason') == 'no_scan_for_session' and _r6.returncode == 3 and _j6.get('reason') == 'scan_build_time_missing' and not os.path.exists(_d6 + '/store/session_extend_report.json'),
+  ((_r5.returncode, _j5), (_r6.returncode, _j6)))
+_d4, _p4 = _settle_tree('2026-12-01T17:05:00+02:00'); _r4 = _run_session(_d4)
+_f4 = json.load(open(_d4 + '/store/ZZZ.json')) if os.path.exists(_d4 + '/store/ZZZ.json') else {}
+t('ST6 a scan built after the settlement extends the code and the bar lands on the session', _r4.returncode == 0 and _f4.get('as_of') == '2026-12-01' and _f4['bars'][-1][0] == '2026-12-01' and _f4['segments'][-1].get('volume_final') is True, (_r4.returncode, _f4.get('as_of'), _r4.stderr[-200:]))
+t('ST7 a Z-stamped fetch is read as UTC: 13:40Z is 15:40 Cairo in winter, so it is final', F.is_final('2026-12-01T13:40:00Z', '2026-12-01'))
+t('ST8 13:29:59Z is 15:29:59 Cairo and is not final', not F.is_final('2026-12-01T13:29:59Z', '2026-12-01'))
+t('ST9 a Z stamp and the same instant written as +00:00 give the same answer at three instants',
+  all(F.is_final(a, '2026-12-01') == F.is_final(b, '2026-12-01') for a, b in
+      [('2026-12-01T13:29:59Z', '2026-12-01T13:29:59+00:00'), ('2026-12-01T13:30:00Z', '2026-12-01T13:30:00+00:00'), ('2026-12-01T16:00:00Z', '2026-12-01T16:00:00+00:00')]))
+t('ST10 a summer session is judged in +03:00: 12:29Z is 15:29 EEST and not final, 12:30Z is 15:30 and final',
+  (not F.is_final('2026-07-01T12:29:00Z', '2026-07-01')) and F.is_final('2026-07-01T12:30:00Z', '2026-07-01'))
+t('ST11 the boundary in +03:00: 15:29:59 is not final, 15:30:00 is',
+  (not F.is_final('2026-07-01T15:29:59+03:00', '2026-07-01')) and F.is_final('2026-07-01T15:30:00+03:00', '2026-07-01'))
+t('ST12 the boundary in +02:00: 15:29:59 is not final, 15:30:00 is',
+  (not F.is_final('2026-12-01T15:29:59+02:00', '2026-12-01')) and F.is_final('2026-12-01T15:30:00+02:00', '2026-12-01'))
+t('ST13 settlement() is 15:30 Cairo on the date in both offsets',
+  F.settlement('2026-12-01').isoformat() == '2026-12-01T15:30:00+02:00' and F.settlement('2026-07-01').isoformat() == '2026-07-01T15:30:00+03:00',
+  (F.settlement('2026-12-01').isoformat(), F.settlement('2026-07-01').isoformat()))
+# through the CLI the workflow actually runs (close-build step 2, `python3 scripts/final_close_rule.py .`): a Z-stamped
+# segment taken after the settlement becomes final, and one taken before it stays not final
+_d14 = tempfile.mkdtemp(); os.makedirs(_d14 + '/store')
+json.dump({'segments': [
+    {'source': 'TradingView', 'to': '2026-12-01', 'fetched_at': '2026-12-01T13:40:00Z', 'volume_final': False},
+    {'source': 'TradingView', 'to': '2026-12-01', 'fetched_at': '2026-12-01T13:20:00Z', 'volume_final': False},
+    {'source': 'Starta Markets', 'to': '2026-12-01', 'fetched_at': '2026-12-01T17:00:00+02:00', 'volume_final': False}]},
+    open(_d14 + '/store/AAA.json', 'w'))
+json.dump({'stocks': {}}, open(_d14 + '/data.json', 'w'))
+_c14 = subprocess.run([sys.executable, 'scripts/final_close_rule.py', _d14], capture_output=True, text=True)
+_s14 = json.load(open(_d14 + '/store/AAA.json'))['segments']
+t('ST14 the CLI marks the post-settlement Z-stamped segment final, leaves the pre-settlement one alone and never touches a non-TradingView segment',
+  _c14.returncode == 0 and [x['volume_final'] for x in _s14] == [True, False, False], (_c14.stdout[-200:], [x['volume_final'] for x in _s14]))
+def _tv_tree(built):
+    d = tempfile.mkdtemp(); os.makedirs(d + '/store')
+    json.dump({'rows': [{'code': 'ZZZ', 'status': 'ok', 'as_of': '2026-11-30',
+                         'segments': [{'source': 'Starta Markets', 'from': '2026-11-01', 'to': '2026-11-30', 'bars': 1, 'as_of': '2026-11-30'}]}]},
+              open(d + '/store/manifest.json', 'w'))
+    json.dump({'days': {'2026-12-01': {'built': built, 'rows': {'ZZZ': [1.0, 1.05, 0.99, 1.02, 100]}}}}, open(d + '/tv_close_hist.json', 'w'))
+    json.dump({'code': 'ZZZ', 'status': 'normal', 'source': 'Starta Markets', 'as_of': '2026-11-30',
+               'segments': [{'source': 'Starta Markets', 'from': '2026-11-01', 'to': '2026-11-30', 'bars': 1, 'as_of': '2026-11-30'}],
+               'bars': [['2026-11-30', 1.0, 1.2, 0.9, 1.0, 50]], 'bars_count': 1}, open(d + '/store/ZZZ.json', 'w'))
+    return d
+_d17 = _tv_tree('2026-12-01T15:24:00+02:00'); _h17 = _hl.sha256(open(_d17 + '/store/ZZZ.json', 'rb').read()).hexdigest()
+_c17 = subprocess.run([sys.executable, 'scripts/store_extend_tv.py', '--root', _d17], capture_output=True, text=True)
+_rep17 = json.load(open(_d17 + '/store/tv_extend_report.json'))
+t('ST15 the second-segment writer excludes a code by name when its date was scanned before the settlement, and the reason names the date and the build time',
+  _rep17.get('extended_count') == 0 and 'ZZZ' in _rep17.get('excluded', {}) and '2026-12-01' in _rep17['excluded']['ZZZ'] and '2026-12-01T15:24:00+02:00' in _rep17['excluded']['ZZZ'],
+  (_rep17.get('extended_count'), _rep17.get('excluded')))
+t('ST16 that excluded code is left byte-identical', _hl.sha256(open(_d17 + '/store/ZZZ.json', 'rb').read()).hexdigest() == _h17)
+_d19 = _tv_tree('2026-12-01T17:05:00+02:00')
+subprocess.run([sys.executable, 'scripts/store_extend_tv.py', '--root', _d19], capture_output=True, text=True)
+_f19 = json.load(open(_d19 + '/store/ZZZ.json'))
+t('ST17 with the scan after the settlement the same code extends, as a second labelled segment marked final',
+  _f19['as_of'] == '2026-12-01' and len(_f19['segments']) == 2 and _f19['segments'][-1]['source'] == 'TradingView' and _f19['segments'][-1]['volume_final'] is True,
+  (_f19.get('as_of'), [(x['source'], x.get('volume_final')) for x in _f19['segments']]))
 print('FAILED %d' % bad if bad else 'ALL PASS'); sys.exit(1 if bad else 0)
