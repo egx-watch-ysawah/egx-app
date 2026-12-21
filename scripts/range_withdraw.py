@@ -274,7 +274,9 @@ def withdraw(d, row, code):
     changed = []
     price = d.get('price')
     pdate = str(d.get('price_date') or '')
-    reason = REASON_AR.get(str((row or {}).get('reason') or ''))
+    # A row may carry its own sentence in withheld_note: the reason code names the class of fault, the note carries the
+    # numbers for THIS card (PHGC's share count and book value are not EGSA's). Without a note the table's sentence is used.
+    reason = str((row or {}).get('withheld_note') or '') or REASON_AR.get(str((row or {}).get('reason') or ''))
     wstate = WITHHELD_STATE.get(str((row or {}).get('reason') or ''))
     up = str(code).upper()
     withheld = bool(wstate)
