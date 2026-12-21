@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T11:11:27+02:00",
+ "generated_at": "2026-12-21T11:21:36+02:00",
  "session_date": "2026-12-21",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,11 +21,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 1.64,
-   "live_price": 1.63,
+   "live_price": 1.62,
    "print_time": "2026-12-21T10:41:05+02:00",
-   "seen_at": "2026-12-21T11:10:55+02:00",
+   "seen_at": "2026-12-21T11:21:06+02:00",
    "state": "مبدئية",
-   "rsi": 29.8
+   "rsi": 29.2
   },
   {
    "code": "ARCC",
@@ -34,11 +34,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 59.81,
-   "live_price": 56.65,
+   "live_price": 56.7,
    "print_time": "2026-12-21T10:31:00+02:00",
-   "seen_at": "2026-12-21T11:11:16+02:00",
+   "seen_at": "2026-12-21T11:21:20+02:00",
    "state": "مبدئية",
-   "rsi": 26.9
+   "rsi": 27.0
   },
   {
    "code": "SNFC",
@@ -47,11 +47,20 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 12.36,
    "prev_close": 12.32,
-   "live_price": 12.39,
+   "live_price": 12.4,
    "print_time": "2026-12-21T11:01:09+02:00",
-   "seen_at": "2026-12-21T11:10:54+02:00",
+   "seen_at": "2026-12-21T11:21:24+02:00",
    "state": "مبدئية"
   }
  ],
- "pending": {}
+ "pending": {
+  "ETRS|breakout60": {
+   "ut": 1797844866,
+   "n": 1
+  },
+  "OLFI|rsi30": {
+   "ut": 1797844852,
+   "n": 1
+  }
+ }
 }
