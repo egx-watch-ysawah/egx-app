@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Builds gold/macro.json: the gold tab's macro numbers, refreshed from free keyless sources.
-- Fed target rate: FRED DFEDTARL / DFEDTARU (fredgraph CSV, no key)
-- Real 10y yield: FRED DFII10
-- Dollar index (broad): FRED DTWEXBGS
+- Fed target band + effective rate: the New York Fed's markets API (keyless), targetRateFrom/targetRateTo/percentRate
+  on the EFFR entry. Moved off FRED's DFEDTARL/DFEDTARU/DFF on 21 Dec 2026: fred.stlouisfed.org sits behind an edge
+  (Akamai) that refuses this client on any request that is not already cached there, which is what the HTTP 403s were.
+  The band is the same band, from the desk that publishes it, with its own statement date (effectiveDate).
+- Real 10y yield: FRED DFII10 (still served; see the block note above)
+- Dollar index (broad): the Fed's own H.10 weekly release (keyless), BROAD row = the series FRED calls DTWEXBGS
+  (checked 21 Dec 2026: H.10 BROAD 11 Dec 125.1602 = FRED DTWEXBGS 125.16 through 2026-12-11), with the release's own
+  observation dates.
 - Fed-meeting hike odds: derived from the CME 30-day fed funds futures contract OF THE MEETING MONTH
   (Yahoo explicit symbol, e.g. ZQZ26.CBT for December 2026; the front contract ZQ=F rolls early and was
   observed pointing at the NEXT month, so it must not be used) + FRED DFF effective rate,
@@ -11,7 +16,7 @@
 - Short-term key levels: 20d high/low + week high/low from COMEX GC=F daily (Yahoo), same as scenario.
 Fail-safe: any fetch/sanity failure exits non-zero WITHOUT touching the existing file.
 WGC central-bank buying and bank targets stay hand-maintained in the page (per approved plan)."""
-import calendar, csv, datetime, io, json, math, sys, time, urllib.request
+import calendar, csv, datetime, io, json, math, re, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
 CAIRO = ZoneInfo('Africa/Cairo')
@@ -32,6 +37,55 @@ def fred(series):
     if not data: raise SystemExit('no rows: ' + series)
     d = max(data)
     return {'value': data[d], 'through': d}
+
+def nyfed_band():
+    """Target band in force + effective rate, keyless, from the New York Fed's markets API.
+    One call gives all three: targetRateFrom/targetRateTo are the band, percentRate is the effective rate, and
+    effectiveDate is the date the desk published them. No key, no sign-up, and it answers where FRED's edge does not."""
+    j = json.loads(get('https://markets.newyorkfed.org/api/rates/unsecured/all/latest.json', ua='curl/8.5.0'))
+    for r in (j.get('refRates') or []):
+        if r.get('type') == 'EFFR':
+            lo, hi, eff, d = r.get('targetRateFrom'), r.get('targetRateTo'), r.get('percentRate'), str(r.get('effectiveDate') or '')
+            if lo is None or hi is None or eff is None or not re.match(r'^\d{4}-\d{2}-\d{2}$', d):
+                raise SystemExit('nyfed: EFFR row without a band, a rate or a date: %r' % (r,))
+            return ({'value': float(lo), 'through': d}, {'value': float(hi), 'through': d}, {'value': float(eff), 'through': d})
+    raise SystemExit('nyfed: no EFFR row in the response')
+
+MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+def h10_broad():
+    """Nominal broad dollar index, keyless, from the Fed's H.10 weekly release.
+    The page's one table is COUNTRY / CURRENCY then one column per business day; the BROAD row is the index FRED calls
+    DTWEXBGS. The year comes from the page's own 'Release Date', and a column month later than the release month belongs
+    to the previous year, so a release straddling New Year still dates its columns correctly."""
+    html = get('https://www.federalreserve.gov/releases/h10/current/', ua='curl/8.5.0')
+    rel = re.search(r'Release Date:\s*([A-Z][a-z]+)\s+(\d{1,2}),\s*(\d{4})', html)
+    if not rel or rel.group(1)[:3] not in MONTHS:
+        raise SystemExit('h10: no release date on the page')
+    rel_m, rel_y = MONTHS.index(rel.group(1)[:3]) + 1, int(rel.group(3))
+    rows = re.findall(r'<tr[^>]*>(.*?)</tr>', html, re.S)
+    dates, broad = None, None
+    for r in rows:
+        cells = [re.sub(r'<[^>]+>', '', c).replace('&nbsp;', ' ').strip() for c in re.findall(r'<t[hd][^>]*>(.*?)</t[hd]>', r, re.S)]
+        if not cells: continue
+        if cells[0].upper() == 'COUNTRY':
+            dates = cells[2:]
+        elif 'BROAD' in cells[0].upper() and dates:
+            broad = cells[2:]
+    if not dates or not broad:
+        raise SystemExit('h10: BROAD row or its date header not found')
+    pairs = []
+    for d, v in zip(dates, broad):
+        m = re.match(r'^([A-Z][a-z]{2})\.?\s*(\d{1,2})$', d)
+        if not m or m.group(1) not in MONTHS: continue
+        mo, day = MONTHS.index(m.group(1)) + 1, int(m.group(2))
+        year = rel_y - 1 if mo > rel_m else rel_y
+        try: pairs.append((datetime.date(year, mo, day).isoformat(), float(v)))
+        except ValueError: pass
+    if not pairs:
+        raise SystemExit('h10: no usable BROAD observations')
+    d, v = max(pairs)
+    return {'value': v, 'through': d}
 
 def yahoo_last(sym):
     # Live quote from chart meta (the daily close series for ZQ=F has been observed frozen for weeks).
@@ -72,8 +126,9 @@ def last_business_day(y, m):
 
 def main():
     today = datetime.date.today()
-    fed_l = fred('DFEDTARL'); fed_u = fred('DFEDTARU'); ry = fred('DFII10'); dxy = fred('DTWEXBGS'); dff = fred('DFF')
-    for name, x in [('DFEDTARL', fed_l), ('DFEDTARU', fed_u), ('DFII10', ry), ('DTWEXBGS', dxy), ('DFF', dff)]:
+    fed_l, fed_u, dff = nyfed_band()   # band in force + effective rate, one keyless call (see the note in the docstring)
+    ry = fred('DFII10'); dxy = h10_broad()
+    for name, x in [('nyfed band', fed_l), ('nyfed band', fed_u), ('DFII10', ry), ('H.10 broad', dxy), ('nyfed effr', dff)]:
         age = (today - datetime.date.fromisoformat(x['through'])).days
         if age > 12: raise SystemExit('%s stale: %s' % (name, x['through']))
     if not (0 < fed_l['value'] <= fed_u['value'] < 15): raise SystemExit('fed rate insane')
@@ -150,10 +205,16 @@ def main():
         'fedWatch': fw,
         'levels': {'hi20': hi20, 'lo20': lo20, 'hi5': hi5, 'lo5': lo5, 'through': ds[-1]},
         'sources': {
-            'fedRate': 'https://fred.stlouisfed.org/series/DFEDTARU',
+            'fedRate': 'https://markets.newyorkfed.org/api/rates/unsecured/all/latest.json',
             'realYield': 'https://fred.stlouisfed.org/series/DFII10',
-            'dollarIndex': 'https://fred.stlouisfed.org/series/DTWEXBGS',
-            'fedWatch': 'CME 30-day fed funds futures, meeting-month contract (Yahoo) + FRED DFF',
+            'dollarIndex': 'https://www.federalreserve.gov/releases/h10/current/',
+            'fedWatch': 'CME 30-day fed funds futures, meeting-month contract (Yahoo) + NY Fed effective rate',
+            'levels': 'COMEX GC=F daily (Yahoo Finance)'},
+        'sourceNames': {
+            'fedRate': 'NY Fed markets API (targetRateFrom/targetRateTo)',
+            'realYield': 'FRED DFII10',
+            'dollarIndex': 'Fed H.10, BROAD (JAN06=100)',
+            'effRate': 'NY Fed markets API (EFFR)',
             'levels': 'COMEX GC=F daily (Yahoo Finance)'}
     }
     if last_decision: doc['lastDecision'] = last_decision
