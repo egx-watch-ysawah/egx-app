@@ -8,9 +8,9 @@
   "price_date": "2026-12-20",
   "basis": "مكرر القيمة الدفترية من 1.08 لـ 3.722 على القيمة الدفترية 33.8 جنيه للسهم",
   "range": {
-    "low": 35.76,
-    "base": 116.2,
-    "high": 124.59
+    "low": 36.64,
+    "base": 120.67,
+    "high": 125.8
   },
   "width_pct": 243.3,
   "width_definition": "high/low - 1",
@@ -19,7 +19,7 @@
   "above_range_pct": null,
   "below_range_flag": false,
   "below_range_pct": null,
-  "headline_ar": "السعر 84.40 (20 ديسمبر 2026) جوه النطاق التقريبي (35.76 إلى 124.59).",
+  "headline_ar": "السعر 84.40 (20 ديسمبر 2026) جوه النطاق التقريبي (36.64 إلى 125.80).",
   "multiples": {
     "low": 1.084,
     "base": 3.57,
@@ -116,6 +116,6 @@
   ],
   "review_status": "PASS (market reviewer 07:21)",
   "app_batch": "B3",
-  "base_date": null,
-  "mult_date": "2026-12-17"
+  "base_date": "بتاريخ 30 سبتمبر 2026",
+  "mult_date": "2026-12-20"
 }
