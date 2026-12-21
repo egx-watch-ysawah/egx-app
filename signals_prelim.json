@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T12:42:25+02:00",
+ "generated_at": "2026-12-21T12:52:28+02:00",
  "session_date": "2026-12-21",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 212,
+ "checked": 213,
  "entries": [
   {
    "code": "ACAMD",
@@ -21,11 +21,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 1.64,
-   "live_price": 1.62,
+   "live_price": 1.61,
    "print_time": "2026-12-21T10:41:05+02:00",
-   "seen_at": "2026-12-21T12:41:38+02:00",
+   "seen_at": "2026-12-21T12:52:15+02:00",
    "state": "مبدئية",
-   "rsi": 29.2
+   "rsi": 28.7
   },
   {
    "code": "ARAB",
@@ -34,9 +34,9 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 0.289,
    "prev_close": 0.279,
-   "live_price": 0.296,
+   "live_price": 0.292,
    "print_time": "2026-12-21T11:31:31+02:00",
-   "seen_at": "2026-12-21T12:42:08+02:00",
+   "seen_at": "2026-12-21T12:52:16+02:00",
    "state": "مبدئية"
   },
   {
@@ -46,11 +46,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 59.81,
-   "live_price": 56.78,
+   "live_price": 56.81,
    "print_time": "2026-12-21T10:31:00+02:00",
-   "seen_at": "2026-12-21T12:42:15+02:00",
+   "seen_at": "2026-12-21T12:52:25+02:00",
    "state": "مبدئية",
-   "rsi": 27.1
+   "rsi": 27.2
   },
   {
    "code": "OLFI",
@@ -59,11 +59,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 18.91,
-   "live_price": 18.8,
+   "live_price": 18.81,
    "print_time": "2026-12-21T11:20:52+02:00",
    "seen_at": "2026-12-21T12:37:17+02:00",
    "state": "مبدئية",
-   "rsi": 29.1
+   "rsi": 29.2
   },
   {
    "code": "SNFC",
@@ -72,11 +72,16 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 12.36,
    "prev_close": 12.32,
-   "live_price": 12.4,
+   "live_price": 12.36,
    "print_time": "2026-12-21T11:01:09+02:00",
-   "seen_at": "2026-12-21T12:37:51+02:00",
-   "state": "مبدئية"
+   "seen_at": "2026-12-21T12:51:56+02:00",
+   "state": "رجعت تحت المستوى"
   }
  ],
- "pending": {}
+ "pending": {
+  "AMPI|breakout60": {
+   "ut": 1797848906,
+   "n": 1
+  }
+ }
 }
