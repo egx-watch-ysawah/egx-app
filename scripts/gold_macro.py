@@ -4,7 +4,10 @@
   on the EFFR entry. Moved off FRED's DFEDTARL/DFEDTARU/DFF on 21 Dec 2026: fred.stlouisfed.org sits behind an edge
   (Akamai) that refuses this client on any request that is not already cached there, which is what the HTTP 403s were.
   The band is the same band, from the desk that publishes it, with its own statement date (effectiveDate).
-- Real 10y yield: FRED DFII10 (still served; see the block note above)
+- Real 10y yield: the US Treasury's own daily real yield curve (keyless CSV), 10 YR column. Moved off FRED DFII10 on
+  21 Dec 2026 for the same reason: that fetch returned 403 from a runner on the first manual run after the band
+  moved (run #44). Checked on the same dates: Treasury 10 YR 2.81 on 16 Dec and 2.86 on 17 Dec are exactly the
+  values FRED DFII10 carried, so the measure is the same constant-maturity 10-year real yield.
 - Dollar index (broad): the Fed's own H.10 weekly release (keyless), BROAD row = the series FRED calls DTWEXBGS
   (checked 21 Dec 2026: H.10 BROAD 11 Dec 125.1602 = FRED DTWEXBGS 125.16 through 2026-12-11), with the release's own
   observation dates.
@@ -31,12 +34,25 @@ def get(url, ua='Mozilla/5.0', tries=3):
             err = e; time.sleep(3 * (i + 1))
     raise SystemExit('fetch failed: %s %s' % (url, err))
 
-def fred(series):
-    rows = list(csv.reader(io.StringIO(get('https://fred.stlouisfed.org/graph/fredgraph.csv?id=' + series, ua='curl/8.5.0'))))
-    data = {r[0]: float(r[1]) for r in rows[1:] if len(r) > 1 and r[1] not in ('', '.')}
-    if not data: raise SystemExit('no rows: ' + series)
-    d = max(data)
-    return {'value': data[d], 'through': d}
+def treasury_real10():
+    """10-year constant-maturity real yield, keyless, from the US Treasury's daily real yield curve file.
+    Same measure FRED carries as DFII10 (checked 21 Dec 2026: 2.81 on 16 Dec, 2.86 on 17 Dec on both), read from the
+    publisher instead of a mirror that refuses this client. Early January the current year's file can be empty, so the
+    previous year's file is the fallback rather than a failure."""
+    for year in (datetime.date.today().year, datetime.date.today().year - 1):
+        url = ('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/%d/all'
+               '?type=daily_treasury_real_yield_curve&field_tdr_date_value=%d&page&_format=csv' % (year, year))
+        rows = list(csv.DictReader(io.StringIO(get(url, ua='curl/8.5.0'))))
+        data = {}
+        for r in rows:
+            d, v = (r.get('Date') or '').strip(), (r.get('10 YR') or '').strip()
+            if not d or not v: continue
+            try: data[datetime.datetime.strptime(d, '%m/%d/%Y').date().isoformat()] = float(v)
+            except ValueError: pass
+        if data:
+            d = max(data)
+            return {'value': data[d], 'through': d}
+    raise SystemExit('treasury: no real yield rows for this year or last')
 
 def nyfed_band():
     """Target band in force + effective rate, keyless, from the New York Fed's markets API.
@@ -127,8 +143,8 @@ def last_business_day(y, m):
 def main():
     today = datetime.date.today()
     fed_l, fed_u, dff = nyfed_band()   # band in force + effective rate, one keyless call (see the note in the docstring)
-    ry = fred('DFII10'); dxy = h10_broad()
-    for name, x in [('nyfed band', fed_l), ('nyfed band', fed_u), ('DFII10', ry), ('H.10 broad', dxy), ('nyfed effr', dff)]:
+    ry = treasury_real10(); dxy = h10_broad()
+    for name, x in [('nyfed band', fed_l), ('nyfed band', fed_u), ('treasury real 10y', ry), ('H.10 broad', dxy), ('nyfed effr', dff)]:
         age = (today - datetime.date.fromisoformat(x['through'])).days
         if age > 12: raise SystemExit('%s stale: %s' % (name, x['through']))
     if not (0 < fed_l['value'] <= fed_u['value'] < 15): raise SystemExit('fed rate insane')
@@ -206,13 +222,13 @@ def main():
         'levels': {'hi20': hi20, 'lo20': lo20, 'hi5': hi5, 'lo5': lo5, 'through': ds[-1]},
         'sources': {
             'fedRate': 'https://markets.newyorkfed.org/api/rates/unsecured/all/latest.json',
-            'realYield': 'https://fred.stlouisfed.org/series/DFII10',
+            'realYield': 'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve',
             'dollarIndex': 'https://www.federalreserve.gov/releases/h10/current/',
             'fedWatch': 'CME 30-day fed funds futures, meeting-month contract (Yahoo) + NY Fed effective rate',
             'levels': 'COMEX GC=F daily (Yahoo Finance)'},
         'sourceNames': {
             'fedRate': 'NY Fed markets API (targetRateFrom/targetRateTo)',
-            'realYield': 'FRED DFII10',
+            'realYield': 'US Treasury real yield curve, 10 YR',
             'dollarIndex': 'Fed H.10, BROAD (JAN06=100)',
             'effRate': 'NY Fed markets API (EFFR)',
             'levels': 'COMEX GC=F daily (Yahoo Finance)'}
