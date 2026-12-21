@@ -9,8 +9,8 @@ const dAr = (iso: string, year: boolean) => { const m = /^(\d{4})-(\d{2})-(\d{2}
 export const noFireLine = (evaluatedIso: string, priceIso?: string): string => {
   const d = dAr(evaluatedIso, false), p = dAr(String(priceIso || ''), false);
   const ev = String(evaluatedIso || '').slice(0, 10), px = String(priceIso || '').slice(0, 10);
-  if (d && p && ev && px && ev !== px) return 'آخر إقفال اتقيّم للإشارات ' + d + '. إقفال ' + p + ' لسه ما اتقيّمش، والنتيجة دي مش معناها إن مفيش إشارة.';
-  return d ? 'مفيش إشارة اتفعلت على أي سهم بإقفال ' + d + '.' : 'مفيش إشارة اتفعلت على أي سهم بآخر إقفال.';
+  if (d && p && ev && px && ev !== px) return 'آخر إقفال اتقيّم لإشارات الأسهم الستة اللي بيتابعها القسم ده ' + d + '. إقفال ' + p + ' لسه ما اتقيّمش، والنتيجة دي مش معناها إن مفيش إشارة.';
+  return d ? 'مفيش إشارة اتفعلت على أي من الأسهم الستة اللي بيتابعها القسم ده بإقفال ' + d + '.' : 'مفيش إشارة اتفعلت على أي من الأسهم الستة اللي بيتابعها القسم ده بآخر إقفال.';
 };
 // #/spark: a held session whose counts are equal (n of n) says what it waits for instead of "محتجزة ... 6 من 6".
 export const heldEqualLine = (dateIso: string): string => { const d = dAr(dateIso, true); return (d ? 'جلسة ' + d : 'جلسة') + ' لسه ما اتحسبتش في الدفتر، مستنية باقي الأسهم.'; };
