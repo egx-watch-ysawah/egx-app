@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T16:44:29+02:00",
+ "generated_at": "2026-12-21T17:13:40+02:00",
  "as_of_close": "2026-12-20",
  "counters": {
   "discovered": 27976,
@@ -158,7 +158,7 @@
    "signal": "volspike",
    "signal_ar": "حجم التداول 352% من متوسط 20 جلسة في يوم صاعد",
    "direction": "up",
-   "price": 0.5,
+   "price": 0.495,
    "level": null,
    "close_time": "2026-12-21T14:30:00+02:00",
    "status": "tv_close",
@@ -206,7 +206,7 @@
    "signal": "volspike",
    "signal_ar": "حجم التداول 637% من متوسط 20 جلسة في يوم صاعد",
    "direction": "up",
-   "price": 9.61,
+   "price": 9.63,
    "level": null,
    "close_time": "2026-12-21T14:30:00+02:00",
    "status": "tv_close",
@@ -249,12 +249,36 @@
    }
   },
   {
+   "code": "MENA",
+   "name_ar": "MENA",
+   "signal": "volspike",
+   "signal_ar": "حجم التداول 801% من متوسط 20 جلسة في يوم صاعد",
+   "direction": "up",
+   "price": 6.24,
+   "level": null,
+   "close_time": "2026-12-21T14:30:00+02:00",
+   "status": "tv_close",
+   "status_ar": "إقفال TradingView",
+   "vol_ratio": 8.01,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": "tv_not_final",
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
+  },
+  {
    "code": "MHOT",
    "name_ar": "MHOT",
    "signal": "volspike",
    "signal_ar": "حجم التداول 323% من متوسط 20 جلسة في يوم صاعد",
    "direction": "up",
-   "price": 15.38,
+   "price": 15.27,
    "level": null,
    "close_time": "2026-12-21T14:30:00+02:00",
    "status": "tv_close",
@@ -278,7 +302,7 @@
    "signal": "rsi30",
    "signal_ar": "تشبع بيع (RSI تحت 30)",
    "direction": "down",
-   "price": 18.8,
+   "price": 18.76,
    "level": null,
    "close_time": "2026-12-21T14:30:00+02:00",
    "status": "tv_close",
@@ -362,7 +386,7 @@
   "basis_ar": "نفس الاختبار والأساس: 96 سهم، إقفال بس، كل الأيام لنفس الأسهم، على نفس شروط المولّد: بنتخطى يوم الإشارة لو الشمعة مش صالحة أو الحجم صفر أو الحركة فوق 12% عن إقفال اليوم اللي قبله. تشبع بيع: RSI نزل تحت 30 بعد ما كان 30 أو فوق."
  },
  "build": {
-  "built_at_cairo": "2026-12-21T16:44:29+02:00",
+  "built_at_cairo": "2026-12-21T17:13:40+02:00",
   "as_of_close": "2026-12-20",
   "signals_date": "2026-12-21",
   "basis": "tv_close",

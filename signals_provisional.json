@@ -1,7 +1,7 @@
 {
  "preliminary": true,
  "build": {
-  "built_at_cairo": "2026-12-21T16:44:29+02:00",
+  "built_at_cairo": "2026-12-21T17:13:40+02:00",
   "as_of_close": "2026-12-20",
   "signals_date": "2026-12-21",
   "basis": "tv_close",
@@ -31,5 +31,17 @@
  "note_ar": "شرارات أولية من شمعة أولية مش إقفال رسمي، واختراق 60 جلسة وتشبع البيع بس لأن حجم التداول لسه أولي. مش بتتحسب في العداد. بتتأكد أو بتتلغي لما إقفال البورصة الرسمي يوصل.",
  "entries": [],
  "info": {},
- "skipped": {}
+ "skipped": {
+  "2026-12-21": {
+   "CFGH": "not_in_chain_captured",
+   "CPCI": "not_in_chain_captured",
+   "EASB": "not_in_chain_captured",
+   "EGREF": "not_in_chain_captured",
+   "ELNA": "not_in_chain_no_capture_bar",
+   "ELSH": "not_in_chain_captured",
+   "MPRC": "not_in_chain_captured",
+   "RUBX": "not_in_chain_captured",
+   "TYCN": "not_in_chain_captured"
+  }
+ }
 }
