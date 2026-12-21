@@ -4701,22 +4701,22 @@
    "base_source": "text:lines_ar[0]",
    "base_date": "2026-11-26",
    "mult": {
-    "low": 1.55,
-    "base": 1.7,
-    "high": 1.8
+    "low": 1.57,
+    "base": 1.74,
+    "high": 1.83
    },
-   "mult_date": "2026-12-17",
+   "mult_date": "2026-12-20",
    "dp": 2,
    "range": {
-    "low": 9.75,
-    "base": 10.69,
-    "high": 11.32
+    "low": 9.88,
+    "base": 10.94,
+    "high": 11.51
    },
-   "width_pct": 16.1,
+   "width_pct": 16.5,
    "price": 5.97,
    "price_date": "2026-12-20",
    "marker": "below",
-   "gap_pct": -38.77,
+   "gap_pct": -39.57,
    "panel": {
     "mult": {
      "low": 1.6125,
@@ -4738,9 +4738,25 @@
    "price_provisional": false,
    "direction_withheld": false,
    "mult_dates": {
-    "2026-12-17": 11
+    "2026-12-17": 1,
+    "2026-12-20": 10
    },
-   "band_kind": "formula"
+   "band_kind": "formula",
+   "band_adopted": {
+    "band": {
+     "low": 1.57,
+     "base": 1.74,
+     "high": 1.83
+    },
+    "base": 6.29,
+    "printed_range": {
+     "low": 9.75,
+     "base": 10.69,
+     "high": 11.32
+    },
+    "why": "the stored range did not equal base x printed band, so the printed band was adopted",
+    "date": "2026-12-20"
+   }
   },
   "MBEG": {
    "code": "MBEG",

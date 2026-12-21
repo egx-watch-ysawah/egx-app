@@ -6,19 +6,19 @@
   "basis": "P/B x interpolated peer quartiles (n=11, 11-name statements-matched developers panel)",
   "review_status": "PASS (market reviewer 08:01)",
   "range": {
-    "low": 9.75,
-    "base": 10.69,
-    "high": 11.32
+    "low": 9.88,
+    "base": 10.94,
+    "high": 11.51
   },
   "width_pct": 16.5,
   "width_definition": "high/low - 1",
   "price_marker": "below",
   "above_range_flag": false,
   "above_range_pct": null,
-  "below_range_pct": -38.8,
+  "below_range_pct": -39.6,
   "no_range_reason_ar": null,
   "reference_only": null,
-  "headline_ar": "السعر 5.97 تحت النطاق التقريبي (9.75 لـ 11.32) بحوالي 38.8%.",
+  "headline_ar": "السعر 5.97 تحت النطاق التقريبي (9.88 لـ 11.51) بحوالي 39.6%.",
   "method_ar": "الطريقة: مضاعف القيمة الدفترية من 1.57 لـ 1.83 مرة (الربع الأول لحد الربع التالت لـ لوحة 11 شركة تطوير عقاري بدفاتر متطابقة مع القوائم) على القيمة الدفترية للسهم 6.2916.",
   "lines_ar": [
     "القيمة الدفترية للسهم 6.29 = (حقوق الملكية 13,368.5 مليون ناقص 176.9 مليون حقوق أقلية) على 2,096.7 مليون سهم، من قوائم 9 شهور 2026.",
@@ -243,5 +243,5 @@
     "quartile_method": "strict interpolation at p x (n-1), n=11: q1 1.57, median 1.74, q3 1.83"
   },
   "base_date": "2026-11-26",
-  "mult_date": "2026-12-17"
+  "mult_date": "2026-12-20"
 }
