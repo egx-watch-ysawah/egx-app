@@ -36,6 +36,13 @@ def main(root):
         for d in nxt:
             row = days[d]['rows'].get(c)
             if not row: excl[c] = 'no TradingView row on %s' % d if not add else 'gap on %s (kept %s only)' % (d, ','.join(x[0] for x in add)); break
+            # PER CODE here, where the times are per code's own date: a scan built before the 15:30 Cairo settlement
+            # carries the last price traded, not the close, so this code is left exactly as it is rather than given a
+            # price the market had not settled on. The reason names the date and the build time the scan recorded.
+            db = days[d].get('built')
+            if not db or not is_final(db, d):
+                excl[c] = 'scan for %s was built %s, before the 15:30 Cairo settlement' % (d, db or 'at no recorded time')
+                add = []; break
             b = [d] + list(row[:5])
             if not ok(b): excl[c] = 'invalid bar %s' % d; add = []; break
             prev = (add[-1] if add else last)[4]
