@@ -347,6 +347,13 @@ def main():
         prev_n = cnt.get(as_of, 0); d = next_session(as_of)
         while d and d in days:
             rows_d = days[d]['rows']; c_rows, c_ent, c_held, c_ext, c_alive = {}, [], [], {}, set()
+            # A code the capture can see but that is not in `alive` is outside the chain, and until 21 December 2026 the
+            # file said nothing about it: tv_close_rows.json carried 216 of 228 rows and no record of the other 12, so a
+            # file with twelve gaps read like a complete market (main, 21 December: eight codes traded and nothing said
+            # so). Recorded, never given a row or a bar - this changes what the file SAYS, not what the chain does.
+            for c in sorted(set(bars) - alive):
+                if c in HELD_TV: continue
+                skipped[d][c] = 'not_in_chain_captured' if c in rows_d else 'not_in_chain_no_capture_bar'
             for c in sorted(alive):
                 if c in HELD_TV: continue                                  # deliberately held: never counted, never given a row or a bar
                 r = rows_d.get(c)
@@ -499,7 +506,8 @@ def main():
     tab.update({'generated_at': built, 'as_of_close': as_of, 'signals': sig, 'build': build})
     tvf = {'built_at_cairo': built, 'date': tv_date if tv_rows else None, 'chain': chain, 'chain_first': chain[0] if chain else None, 'gap': tv_gap, 'cutoff_cairo': '15:20', 'source': TV_SRC, 'confirmed_by_starta': False, 'volume_basis': (None if not tv_rows else 'tv_final' if all(v.get('volume_basis') == 'tv_final' for v in tv_rows.values()) else 'tv_not_final'),
            'note': 'Closes from the TradingView scan after 15:20 Cairo, one per session, chained right after the last Starta bar. Starta wins per date: its bar replaces the TradingView row and tv_reconcile says what differed. rows = the latest chained session; series = every chained bar per code to append after the Starta bars.',
-           'rows': tv_rows, 'series': tv_series, 'held_for_starta': tv_held, 'reconcile': _recon_block(recon, ledger, n)}
+           'rows': tv_rows, 'series': tv_series, 'held_for_starta': tv_held, 'reconcile': _recon_block(recon, ledger, n),
+           'skipped': {d: dict(v) for d, v in skipped.items()}}
     for name, obj in (('signals_live_ledger.json', ledger), ('signals_provisional.json', prov_out), ('signals_tab.json', tab), ('tv_close_rows.json', tvf),
                       ('tv_close_hist.json', {'note': 'TradingView post-15:20 scan bar per session date, kept until Starta has the date (then compared and dropped). Rows: [open, high, low, close, volume, update_time_epoch].', 'days': days})):
         write_json(os.path.join(out_dir, name), obj)
