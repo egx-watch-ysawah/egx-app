@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T12:22:07+02:00",
+ "generated_at": "2026-12-21T12:32:16+02:00",
  "session_date": "2026-12-21",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,11 +21,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 1.64,
-   "live_price": 1.61,
+   "live_price": 1.63,
    "print_time": "2026-12-21T10:41:05+02:00",
-   "seen_at": "2026-12-21T12:21:41+02:00",
+   "seen_at": "2026-12-21T12:29:49+02:00",
    "state": "مبدئية",
-   "rsi": 28.7
+   "rsi": 29.8
   },
   {
    "code": "ARAB",
@@ -36,7 +36,7 @@
    "prev_close": 0.279,
    "live_price": 0.293,
    "print_time": "2026-12-21T11:31:31+02:00",
-   "seen_at": "2026-12-21T12:22:03+02:00",
+   "seen_at": "2026-12-21T12:32:06+02:00",
    "state": "مبدئية"
   },
   {
@@ -46,11 +46,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 59.81,
-   "live_price": 56.74,
+   "live_price": 56.71,
    "print_time": "2026-12-21T10:31:00+02:00",
-   "seen_at": "2026-12-21T12:22:04+02:00",
+   "seen_at": "2026-12-21T12:32:08+02:00",
    "state": "مبدئية",
-   "rsi": 27.1
+   "rsi": 27.0
   },
   {
    "code": "OLFI",
@@ -59,11 +59,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 18.91,
-   "live_price": 18.9,
+   "live_price": 18.89,
    "print_time": "2026-12-21T11:20:52+02:00",
-   "seen_at": "2026-12-21T12:21:59+02:00",
+   "seen_at": "2026-12-21T12:25:20+02:00",
    "state": "رجع فوق 30",
-   "rsi": 30.5
+   "rsi": 30.3
   },
   {
    "code": "SNFC",
@@ -72,11 +72,16 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 12.36,
    "prev_close": 12.32,
-   "live_price": 12.37,
+   "live_price": 12.39,
    "print_time": "2026-12-21T11:01:09+02:00",
-   "seen_at": "2026-12-21T12:21:47+02:00",
+   "seen_at": "2026-12-21T12:26:00+02:00",
    "state": "مبدئية"
   }
  ],
- "pending": {}
+ "pending": {
+  "AMPI|breakout60": {
+   "ut": 1797848906,
+   "n": 1
+  }
+ }
 }
