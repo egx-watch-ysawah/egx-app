@@ -34,6 +34,17 @@ Each label states the limitation in the data only. None of them claims anything 
 | SUGR | الربح بعد شيل فروق العملة قريب من الصفر فمكرر الربحية مش بيقول حاجة | Stripping about 161m of FX gains leaves 24.2m of nine-month profit, so the P/E built on it says nothing; on the printed profit the price is still above the band | A P/E on profit excluding FX gains, or a method that does not lean on one year's currency move |
 | OCPH | النطاق متشال لحد إعادة بنائه على أساس واحد؛ أرقام المقارنة أقدم من السعر والطرف الأعلى مش محسوم | The published band was withdrawn on 7 December 2026: peer multiples dated 26 November against a 6 December close, the top edge moving between 199 and 238 on one peer's unresolved basis, and a headline claim that the price sat at the band floor when it is 8.7% above the median | A single-basis rebuild of the band, every peer multiple checked against that peer's own filing on the same date |
 
+## Two labels added 21 December 2026
+
+The table above is the 7 December snapshot and is left as it was. Two more codes went on a label on 21 December 2026 and are not in it:
+
+| Code | Short label | Why there is no valuation | What would flip it |
+|---|---|---|---|
+| MOIN | أساس عدد الأسهم متغيّر: فيه تعديلين جوه الفترة (29/4/2025 و6/1/2026) | The share-count basis changed twice inside the period, so the figures are not on one basis | A share count that holds across the period, or the figures restated on one basis |
+| NIPH | شمعة غلط جوه الفترة: شمعة 6/8/2025 طالعة 26.04 بين 40.60 و39.92 | The candle series is not sound: the 6/8/2025 candle prints 26.04 between 40.60 and 39.92 | A corrected candle series for 6/8/2025 |
+
+Both carry the full sentence in `status_projection.json` (`label_ar`) and the short form in `status_short.json` (`short_ar`); `gen_names.mjs` carries them into `STATUS_LABELS` and `STATUS_SHORT` at build time.
+
 ## Two that are not on this list, and why
 
 - **EALR** renders a `hold_only` card with its own close-confirmation sentence: the close needs a second source before any valuation is shown. That sentence is specific and true, and it is about the price, not the method. The peer-set limitation is real too, but replacing one specific sentence with another is a change nobody asked for. It keeps its own wording.
