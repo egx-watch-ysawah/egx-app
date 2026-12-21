@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T10:11:07+02:00",
+ "generated_at": "2026-12-21T10:31:14+02:00",
  "session_date": "2026-12-21",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,20 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 25,
+ "checked": 204,
  "entries": [],
- "pending": {}
+ "pending": {
+  "AMPI|breakout60": {
+   "ut": 1797841777,
+   "n": 1
+  },
+  "ARCC|rsi30": {
+   "ut": 1797841860,
+   "n": 1
+  },
+  "OLFI|rsi30": {
+   "ut": 1797841780,
+   "n": 1
+  }
+ }
 }
