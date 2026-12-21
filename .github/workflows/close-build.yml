@@ -383,7 +383,13 @@ jobs:
         # multiple inside a sentence, and because this step sat behind them, 221 regenerated cards were never committed
         # while the data commit had already gone through - the site served 14 December data with 10 December cards.
         # Same rule as 7c: the record lands, and the run still goes red so the assertion keeps its teeth.
-        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        # ...but only when the data commit happened (21 Dec 2026, after run #83). On 20 December the data checks failed,
+        # 6b was skipped, and this step still committed card text rendered from the ranges.json that was never committed:
+        # the card landed with the new band and the previous session's range. MASR printed «من 1.57 لـ 1.83 مرة» against
+        # a base of 6.2916 beside a range of 9.75-11.32 - the old band times the base, four sessions apart from its own
+        # band. Text rendered from data that did not land is not text this build can stand behind, so when 6b is skipped
+        # the card text waits with it. A text-assertion failure still lands, which is what the paragraph above protects.
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' && steps.commit_data.outcome == 'success' }}
         run: |
           S="${{ steps.gate.outputs.session }}"
           git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
