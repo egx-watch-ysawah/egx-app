@@ -4,6 +4,30 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-21 — The news box's closed line is undated on the 10 pages that hold no items, and «في آخر 30 يوم» ages without saying so
+
+Found while answering whether a failed nightly pull can leave a page reading as current. Two separate things, both
+open, both waiting on a copy decision from the owner. Nothing here is fixed.
+
+1. **The closed line.** `news.tsx` builds the line a reader sees without opening the box from the items' own `date_ar`,
+   and that is right: MASR reads «آخر الأخبار — 8 إفصاحات، آخرها 15 ديسمبر 2026» and COMI «آخر الأخبار — 4 إفصاحات،
+   آخرها 10 نوفمبر 2026», each dated by the newest filing and never by the build or by the pull stamp, so a failed pull
+   leaves a box that reads as old. The exception is the 10 pages whose box holds no items at all (EHDR, ELWA, GOUR,
+   IRON, KWIN, OCDI, OLFI, QNBE, RKAZ, SIPC): `!pmItems.length` returns a bare «آخر الأخبار» with no date. Rendered
+   proof, 2026-12-21, EHDR on the المالي tab: closed line «آخر الأخبار»; opened, «مفيش عندنا ملف أخبار للسهم ده. قرأنا
+   الإفصاحات الرسمية من البورصة في آخر 30 يوم: مفيش ولا إفصاح. آخر إفصاح عند الشركة قبل كده يوم 8 نوفمبر 2026.» The
+   date is inside, not on the line a reader sees. Proposed shape, not built: «آخر الأخبار — مفيش إفصاحات حديثة، آخر
+   تحديث 20 ديسمبر 2026», from `news_as_of_ar`'s date.
+
+2. **The window sentence.** `scripts/news_pull.py` writes «قرأنا الإفصاحات الرسمية من البورصة في آخر 30 يوم» into
+   `news_disclosure_ar`. The count and the item dates inside it are real, but the window is relative and ages
+   silently: a page whose pull stopped in November still says «في آخر 30 يوم» in December. The pull's own stamp
+   («آخر تحديث للصندوق: ...») sits in the same paragraph and is the only thing dating it. Naming the window by its two
+   dates instead is a copy decision, not a defect fix, and it is the owner's call.
+
+Counts here measured the page a reader sees: 226 pages with a news box, 216 carrying items, 10 carrying none, read off
+the deployed site on 2026-12-21 and cross-checked against `studies_rest/studies_rest/pages/*.json`.
+
 ## 2026-12-16 — tv_close_rows.json is empty after the close, and that is the design working, not a failure
 
 Found while asking why the page showed a 16 December close labelled TradingView while the file that should let a reader
