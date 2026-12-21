@@ -346,7 +346,7 @@ export function GoldFacts() {
         <span><i>العائد الحقيقي</i><b dir="ltr">{m.realYield.value.toFixed(2) + '%'}</b><em>{asOfAr(m.realYield.through, today)}</em></span>
         <span><i>مؤشر الدولار الواسع (مش DXY)</i><b dir="ltr">{m.dollarIndex.value.toFixed(2)}</b><em>{asOfAr(m.dollarIndex.through, today)}</em></span>
       </div>}
-      {m ? <p className="gf-e gf-lk"><span>الفايدة: آخر رفع 9 ديسمبر</span>{F('https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm', 'الفيدرالي')}<span>العائد الحقيقي</span>{F('https://fred.stlouisfed.org/series/DFII10', 'FRED DFII10')}<span>الدولار</span>{F('https://fred.stlouisfed.org/series/DTWEXBGS', 'FRED DTWEXBGS')}</p> : null}
+      {m ? <p className="gf-e gf-lk"><span>الفايدة: آخر رفع 9 ديسمبر</span>{F('https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm', 'الفيدرالي')}<span>العائد الحقيقي</span>{F('https://fred.stlouisfed.org/series/DFII10', 'FRED DFII10')}<span>الدولار</span>{F('https://www.federalreserve.gov/releases/h10/current/', 'Fed H.10')}</p> : null}
     </section>
     <GoldScenario />
     <section className="gd-card"><h3>شراء البنوك المركزية</h3>
