@@ -12,6 +12,17 @@ Enabled cards: fairvalue/peer_reprice_codes.json {"codes": [...]}.   Usage: pyth
 import json, os, re, sys
 
 CODES_FILE = 'fairvalue/peer_reprice_codes.json'
+_ADOPT_CACHE = {}
+def band_adopt_codes(root):
+    """The codes whose printed band the pilot may ADOPT, from the `band_adopt` list in CODES_FILE. Deliberately not the
+    `codes` list: that is the pilot's ordinary scope (174 codes), and the named-band branch must move one card because one
+    code was named, not fifty because they happened to be enabled. A code absent from `band_adopt` is refused exactly as
+    before, and adding one is a deliberate edit to a file under review."""
+    p = os.path.join(root, CODES_FILE)
+    if p not in _ADOPT_CACHE:
+        try: _ADOPT_CACHE[p] = set(json.load(open(p, encoding='utf-8')).get('band_adopt') or [])
+        except Exception: _ADOPT_CACHE[p] = set()
+    return _ADOPT_CACHE[p]
 SBASE = {}
 GUARD_EXEMPT = set()
 BVPS_FILE = 'fairvalue/pilot_peer_bvps.json'
@@ -134,6 +145,22 @@ def plan(root, code, ctx):
         if all(abs(rnd(cb * mu[mk[w]], 2 if dp < 3 else dp) - pb['range'][w]) < 0.0051 for w in ('low', 'high')): base = cb; break
     if base is None and isinstance(iR, dict) and isinstance(iR.get('base'), (int, float)) and iR['base'] > 0 and iR.get('method') == key:   # range was built from unrounded peer multiples: accept the inputs base when every range edge is within 0.15% of base x printed band
         if all(abs(iR['base'] * mu[mk[w]] - pb['range'][w]) <= max(0.0051, 0.0015 * pb['range'][w]) for w in ('low', 'base', 'high')): base = iR['base']
+    adopted = None
+    if base is None and code in band_adopt_codes(root):
+        # THE NAMED-BAND BRANCH (main, 21 Dec 2026; issue #107). Every card whose stored range does not equal base x the
+        # band it prints fails the gate above, and that gate is the only writer of ranges.json's mult - so the rows that
+        # need repricing are exactly the rows the writer refuses, and 51 of them have sat still while their bands moved.
+        # For a code NAMED in fairvalue/peer_reprice_codes.json, and only those, the row's own base is taken and the
+        # printed band is adopted, so the range is recomputed as base x band and the row records that it was.
+        # This is not a general "trust the card" door: a printed band that does not reproduce from its peers is refused
+        # above, before this line, and stays refused. A code that is not named never reaches this branch at all.
+        cand_b = [c for c in cands if isinstance(c, (int, float)) and c > 0]
+        if not cand_b:
+            raise No('card range is not base x printed band and the row carries no base to adopt the band with')
+        base = cand_b[0]
+        adopted = {'band': {k: mu[mk[k]] for k in ('low', 'base', 'high')}, 'base': base,
+                   'printed_range': dict(pb['range']),
+                   'why': 'the stored range did not equal base x printed band, so the printed band was adopted'}
     if base is None: raise No('card range is not base x printed band')
     pdp = min(max(2, max(dec(mv(p, key)) for p in app)), 4)   # QA ruling (2 Dec): peers stored at the card's own old precision (4dp for the packaging group), never reduced to the 3dp print precision; the band is computed from these stored values and the prints keep their own precision
     facs = bv['rows'].setdefault(code, {}); newfac = {}; frozen = set()
@@ -175,7 +202,7 @@ def plan(root, code, ctx):
     _ogd = max(_od) if _od else None; _obars = bars_of(root, code) if _ogd else {}
     _own_old = (_obars[_ogd] / base) if (_ogd and _ogd in _obars and isinstance(base, (int, float)) and base > 0) else None   # the card's own multiple printed in the peer list (QA defect 2, 2 Dec)
     _own_new = (price / base) if isinstance(base, (int, float)) and base > 0 else None
-    return dict(names={x['code']: x.get('name') for x in app}, labelled=set(), old_dates=_od, mixed=len(_nd) > 1, as_of=max(_nd), own_old=_own_old, own_new=_own_new, pb=pb, pbp=pbp, key=key, app=app, newp=newp, newfac=newfac, rule=rule, code=code, mk=mk, nb=nb, nr=nr, base=base, ms=ms, mu=mu, price=price, rR=rR, iR=iR, tri_old=rules(vals)[rule], tri_new=list(tri))
+    return dict(names={x['code']: x.get('name') for x in app}, labelled=set(), old_dates=_od, mixed=len(_nd) > 1, as_of=max(_nd), own_old=_own_old, own_new=_own_new, pb=pb, pbp=pbp, key=key, app=app, newp=newp, newfac=newfac, rule=rule, code=code, mk=mk, nb=nb, nr=nr, base=base, ms=ms, mu=mu, price=price, rR=rR, iR=iR, adopted=adopted, tri_old=rules(vals)[rule], tri_new=list(tri))
 
 
 def hup(v, d):
@@ -730,6 +757,8 @@ def run(root, dry=False, survey=False):
             if _cm == 'bank_model' or (_cm in ('pe', 'pb') and _cm != rR.get('method')):
                 RANGE_KEPT.append([code, _cm, rR.get('method')])
             else:
+                if Pl.get('adopted'):   # the row carries where its band came from, so the next reader does not have to guess
+                    rR['band_adopted'] = dict(Pl['adopted'], date=as_of)
                 rR['mult'] = {'low': nb[mk['low']], 'base': nb[mk['base']], 'high': nb[mk['high']]}; rR['mult_date'] = as_of; rR['mult_dates'] = dict(sorted(dates.items()))
                 rR['range'] = {'low': rnd(rR['base'] * nb[mk['low']], rR.get('dp', 2)), 'base': rnd(rR['base'] * nb[mk['base']], rR.get('dp', 2)), 'high': rnd(rR['base'] * nb[mk['high']], rR.get('dp', 2))}
             rR['width_pct'] = round((rR['range']['high'] / rR['range']['low'] - 1) * 100, 2)
