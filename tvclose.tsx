@@ -131,7 +131,14 @@ export function TvDiffNote({ d }: { d: { date: string; scan: number; store: numb
 export function TvReconNote({ rc }: { rc: any }) {
   if (!rc || rc.reconciled !== false) return null;
   const L = rc.last;
-  return <p className="eg-note" data-tv-recon="1" role="status" style={{ margin: '8px 0', color: '#b4bac4', lineHeight: 1.9 }}>مفيش جلسة اتقارنت في التشغيل ده.{L && isYmd(L.date) ? <> آخر مقارنة: إقفال {dmAr(L.date)}، {L.compared} سهم، {L.differ} فرق{L.store_source ? '، والمتجر على ' + L.store_source : ''}.</> : ' مفيش مقارنة سابقة مسجلة.'}</p>;
+  // A comparison between the store and its own source is not a comparison, and its difference count is not a number a
+  // reader should carry. On 16 December 2026 the build compared the 15:26:55 scan with the bar it had itself written
+  // from the same TradingView feed, and the page printed "51 فرق" as if it were a disagreement between two sources
+  // (main, 21 December: a true number in the wrong slot). The record stays in the file with its uncorroborated flag;
+  // the page prints the counts only for a comparison that actually had two sources, and otherwise says there has not
+  // been one yet.
+  const two = !!L && L.corroborated === true;
+  return <p className="eg-note" data-tv-recon="1" role="status" style={{ margin: '8px 0', color: '#b4bac4', lineHeight: 1.9 }}>مفيش جلسة اتقارنت في التشغيل ده.{L && isYmd(L.date) ? (two ? <> آخر مقارنة بين مصدرين: إقفال {dmAr(L.date)}، {L.compared} سهم، {L.differ} فرق{L.store_source ? '، والمتجر على ' + L.store_source : ''}.</> : <> آخر مقارنة اتسجلت: إقفال {dmAr(L.date)}{L.store_source ? '، والمتجر على ' + L.store_source : ''}، فالمصدر واحد، ومفيش مقارنة بين مصدرين لسه.</>) : ' مفيش مقارنة سابقة مسجلة.'}</p>;
 }
 
 // Youssef's source-finality rule, and it is about the SOURCE's claim and not about what to call the price: a TradingView close taken
