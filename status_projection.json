@@ -438,6 +438,22 @@
    ],
    "state": "sourced_status_no_dto_row",
    "verification": "written 11 Dec 2026 from the code's own study card and its card_status row; Arabic wording proposed, needs a native review"
+  },
+  "MOIN": {
+   "display": "label_only",
+   "dto_row": false,
+   "label_ar": "التقييم موقوف لحد ما يتأكد أساس عدد الأسهم. فيه تعديلين جوه الفترة (29/4/2025 و6/1/2026)، فالأرقام مش على أساس واحد.",
+   "label_short_ar": "أساس عدد الأسهم متغيّر: فيه تعديلين جوه الفترة (29/4/2025 و6/1/2026)",
+   "state": "sourced_status_no_dto_row",
+   "verification": "written 21 Dec 2026 from main's 20 Dec approved wording; label_short_ar carries the same approved sentence as status_short.json; not yet read natively on a page"
+  },
+  "NIPH": {
+   "display": "label_only",
+   "dto_row": false,
+   "label_ar": "التقييم موقوف لحد ما تتأكد سلسلة الشموع. شمعة 6/8/2025 طالعة 26.04 بين 40.60 و39.92، فالسلسلة مش سليمة.",
+   "label_short_ar": "شمعة غلط جوه الفترة: شمعة 6/8/2025 طالعة 26.04 بين 40.60 و39.92",
+   "state": "sourced_status_no_dto_row",
+   "verification": "written 21 Dec 2026 from main's 20 Dec approved wording; label_short_ar carries the same approved sentence as status_short.json; not yet read natively on a page"
   }
  }
 }
