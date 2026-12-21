@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T15:30:41+02:00",
+ "generated_at": "2026-12-21T16:27:29+02:00",
  "as_of_close": "2026-12-20",
  "counters": {
   "discovered": 27976,
@@ -47,7 +47,15 @@
    "vol_ratio": 1.11,
    "source": "TradingView scan (delayed 15 min)",
    "confirmed_by_starta": false,
-   "vol_basis": null
+   "vol_basis": null,
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
   },
   {
    "code": "ARAB",
@@ -182,7 +190,15 @@
    "vol_ratio": 6.75,
    "source": "TradingView scan (delayed 15 min)",
    "confirmed_by_starta": false,
-   "vol_basis": null
+   "vol_basis": null,
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
   },
   {
    "code": "FNAR",
@@ -293,7 +309,15 @@
    "vol_ratio": 1.59,
    "source": "TradingView scan (delayed 15 min)",
    "confirmed_by_starta": false,
-   "vol_basis": null
+   "vol_basis": null,
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
   },
   {
    "code": "UNIT",
@@ -338,7 +362,7 @@
   "basis_ar": "نفس الاختبار والأساس: 96 سهم، إقفال بس، كل الأيام لنفس الأسهم، على نفس شروط المولّد: بنتخطى يوم الإشارة لو الشمعة مش صالحة أو الحجم صفر أو الحركة فوق 12% عن إقفال اليوم اللي قبله. تشبع بيع: RSI نزل تحت 30 بعد ما كان 30 أو فوق."
  },
  "build": {
-  "built_at_cairo": "2026-12-21T15:30:41+02:00",
+  "built_at_cairo": "2026-12-21T16:27:29+02:00",
   "as_of_close": "2026-12-20",
   "signals_date": "2026-12-21",
   "basis": "tv_close",
