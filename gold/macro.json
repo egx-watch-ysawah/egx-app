@@ -1,15 +1,15 @@
 {
  "kind": "gold-macro",
- "builtAt": "2026-12-18 15:37",
- "builtAtTs": 1797601054568,
+ "builtAt": "2026-12-21 16:07",
+ "builtAtTs": 1797862021559,
  "fedRate": {
   "lower": 4.0,
   "upper": 4.25,
   "through": "2026-12-18"
  },
  "realYield": {
-  "value": 2.81,
-  "through": "2026-12-16"
+  "value": 2.84,
+  "through": "2026-12-18"
  },
  "dollarIndex": {
   "value": 125.16,
@@ -20,25 +20,32 @@
   "hikeProb": 74,
   "impliedMonthRate": 4.17,
   "effRate": 4.14,
-  "effThrough": "2026-12-16",
+  "effThrough": "2026-12-18",
   "contract": "ZQF27.CBT",
   "contractPrice": 95.83,
-  "contractThrough": "2026-12-18",
+  "contractThrough": "2026-12-21",
   "derived": true,
   "method": "month-blend: 26d before / 5d after the meeting, 25bp step"
  },
  "levels": {
   "hi20": 3881.2,
   "lo20": 3425.2,
-  "hi5": 3770.5,
+  "hi5": 3748.2,
   "lo5": 3632.7,
-  "through": "2026-12-18"
+  "through": "2026-12-21"
  },
  "sources": {
-  "fedRate": "https://fred.stlouisfed.org/series/DFEDTARU",
-  "realYield": "https://fred.stlouisfed.org/series/DFII10",
-  "dollarIndex": "https://fred.stlouisfed.org/series/DTWEXBGS",
-  "fedWatch": "CME 30-day fed funds futures, meeting-month contract (Yahoo) + FRED DFF",
+  "fedRate": "https://markets.newyorkfed.org/api/rates/unsecured/all/latest.json",
+  "realYield": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve",
+  "dollarIndex": "https://www.federalreserve.gov/releases/h10/current/",
+  "fedWatch": "CME 30-day fed funds futures, meeting-month contract (Yahoo) + NY Fed effective rate",
+  "levels": "COMEX GC=F daily (Yahoo Finance)"
+ },
+ "sourceNames": {
+  "fedRate": "NY Fed markets API (targetRateFrom/targetRateTo)",
+  "realYield": "US Treasury real yield curve, 10 YR",
+  "dollarIndex": "Fed H.10, BROAD (JAN06=100)",
+  "effRate": "NY Fed markets API (EFFR)",
   "levels": "COMEX GC=F daily (Yahoo Finance)"
  },
  "lastDecision": {
