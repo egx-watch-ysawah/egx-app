@@ -54,7 +54,13 @@ def main(root, date):
     for fn, key, val in (('signals_prelim.json', 'settled', True), ('signals_votes_intraday.json', 'as_of_close', date)):   # no intraday reading left after the close
         o = J(fn)
         if o.get('session_date') == date and o.get(key) != val: bad.append('%s is still the intraday file (%s is %s)' % (fn, key, o.get(key)))
-    if J('signals_prelim.json').get('entries'): bad.append('signals_prelim.json still lists preliminary sparks after the close')
+    # The same file, the same rule as the loop above: only the session being closed is judged. Without the date condition
+    # this line failed any late close of an older session once signals_prelim.json had moved on to the next one - the
+    # entries it found were the NEW session's, not leftovers (21 Dec 2026, C1: a close of 2026-12-20 failed while the
+    # file already carried 2026-12-21). Entries for the session being closed are still a failure; entries for a later
+    # session are that session's business.
+    _p = J('signals_prelim.json')
+    if _p.get('session_date') == date and _p.get('entries'): bad.append('signals_prelim.json still lists preliminary sparks after the close')
     if J('signals_tab.json').get('build', {}).get('flow', {}).get('source', '').find('volume not final') >= 0 and not any(((J('flow_signal.json').get('stocks') or {}).get(c) or {}).get('volumeFinal') is False for c in (J('flow_signal.json').get('stocks') or {})): bad.append('signals_tab says flow volume is not final but flow_signal marks it final')
     try:   # 8. the index level was read after 15:30 Cairo on DATE (a warning only: one failed read of the index must not stop the whole close build)
         e = J('egx30_level.json'); from final_close_rule import is_final as _f
