@@ -7,13 +7,25 @@ data.json stocks[*].tvBars (only false -> true; never the other way), keeps each
 import datetime, json, os, sys
 from zoneinfo import ZoneInfo
 CAIRO = ZoneInfo('Africa/Cairo'); FINAL_FROM = datetime.time(15, 30)
+def parse_time(s):
+    """An ISO timestamp as a datetime, with a trailing Z read as UTC.
+
+    fromisoformat refused a trailing Z before Python 3.11, so the same file gave different answers on the runner
+    (3.11) and on a machine with 3.10: a Z-stamped fetch was read as unreadable there and came out not final even
+    when it was taken hours after the close. A rule that depends on which interpreter runs it is not a rule."""
+    s = str(s).strip()
+    if s[-1:] in ('Z', 'z'): s = s[:-1] + '+00:00'
+    return datetime.datetime.fromisoformat(s)
+def settlement(date):
+    """15:30 Cairo on the session date: the moment a TradingView close becomes the final close."""
+    return datetime.datetime.combine(datetime.date.fromisoformat(str(date)[:10]), FINAL_FROM, tzinfo=CAIRO)
 def is_final(fetched_at, date):
     try:
-        t = datetime.datetime.fromisoformat(str(fetched_at))
+        t = parse_time(fetched_at)
         if t.tzinfo is None: t = t.replace(tzinfo=CAIRO)
-        d = datetime.date.fromisoformat(str(date)[:10])
+        s = settlement(date)
     except Exception: return False
-    return t.astimezone(CAIRO) >= datetime.datetime.combine(d, FINAL_FROM, tzinfo=CAIRO)
+    return t.astimezone(CAIRO) >= s
 def main(root):
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     sd = os.path.join(root, 'store'); n_seg = n_files = 0
