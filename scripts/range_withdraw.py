@@ -100,6 +100,8 @@ def f2(v):
 
 
 PEER_REASON = 'peer_band_far_below'
+ABOVE_REASON = 'band_far_above_price'
+ARABIC = re.compile(r'[\u0600-\u06FF]')
 
 
 def guard_headline(row, d):
@@ -113,6 +115,15 @@ def guard_headline(row, d):
         return ('فيه نطاق محسوب للسهم ده من مضاعفات الشركات المشابهة، بس مش بنعرضه: الحد الأدنى اللي طالع منها '
                 'أكتر من 3 مرات سعر السوق، والمقارنة دي مش بتوصف سهم بيتداول بحوالي نص قيمته الدفترية. '
                 'النطاق متحفظ عليه، مش ناقص.')
+    if reason == ABOVE_REASON:
+        # The mirror of the below sentence, for the rows band_guard_below writes with its English NOTE_ABOVE. Until
+        # 21 December this reason fell through to the row's own note, so the first above-side row withheld in a build
+        # would have printed an English sentence on an Arabic card - and the multiple with it, which the 17 December
+        # ruling keeps off the card. QA ran AIH's real row through this file at HEAD and got exactly that sentence.
+        # Same rule as the below path: no multiple, no stored range - a range existed, its high bound sits far from
+        # the market price, and the band is withheld rather than absent.
+        return ('فيه نطاق محسوب للسهم ده، بس مش بنعرضه: النطاق طالع من حسابات على مدخلاته، والحد الأعلى اللي طلع منها '
+                'بعيد عن سعر السوق بفارق كبير، والمقارنة دي مش بتوصف السهم. النطاق متحفظ عليه، مش ناقص.')
     if reason != GUARD_REASON:
         return None
     sr = (row or {}).get('stored_range') or {}
@@ -269,6 +280,19 @@ def strip_page_prose(node, path='', log=None):
     return dropped
 
 
+def arabic_note(note):
+    """The row's own sentence, but only when it can be printed on an Arabic card.
+
+    Two guards write their own note into the row and both write it in English (band_guard_below's NOTE and
+    NOTE_ABOVE), because it is the record of the arithmetic for whoever reads the row. It must never become the
+    sentence a reader sees: on 21 December an AIH card printed "the band is arithmetic on its own inputs ... at a
+    3.03x of the market price" - English, carrying the multiple the 17 December ruling keeps off the card. A card
+    that falls back to the class's Arabic sentence is better than a card that says English, and a card that says
+    nothing is better than that. PHGC's own note is Arabic and still reaches the card unchanged."""
+    s = str(note or '').strip()
+    return s if s and ARABIC.search(s) else ''
+
+
 def withdraw(d, row, code):
     """Move one card to the no-range shape. Returns the list of what changed, for the log."""
     changed = []
@@ -276,7 +300,7 @@ def withdraw(d, row, code):
     pdate = str(d.get('price_date') or '')
     # A row may carry its own sentence in withheld_note: the reason code names the class of fault, the note carries the
     # numbers for THIS card (PHGC's share count and book value are not EGSA's). Without a note the table's sentence is used.
-    reason = str((row or {}).get('withheld_note') or '') or REASON_AR.get(str((row or {}).get('reason') or ''))
+    reason = arabic_note((row or {}).get('withheld_note')) or REASON_AR.get(str((row or {}).get('reason') or ''))
     wstate = WITHHELD_STATE.get(str((row or {}).get('reason') or ''))
     up = str(code).upper()
     withheld = bool(wstate)
