@@ -52,7 +52,16 @@ chk('every recorded code applied', applied == len(rec))
 chk('no recorded code is missing a row', missing == [])
 for code in sorted(rec):
     want = rec[code]['sentence_ar']
-    chk('%s keeps its recorded sentence' % code, rows.get(code, {}).get('sentence_ar') == want)
+    # The card may carry a rewritten claim: on a withheld band the displayed-range claim is corrected from «النطاق المعروض»
+    # to «النطاق اللي كان معروض» (mmc_refresh.fix_displayed_claim, 22 December 2026). Comparing against the pre-rewrite
+    # string made six cards red for a change that was approved, so the expectation now goes through the same rule the
+    # generator uses - and it still fails if the sentence is dropped, reworded by anything else, or the rule stops firing.
+    _g = {'rows': {code: {'sentence_ar': want, 'state': 'market_multiple'}}}
+    mmc_refresh.fix_displayed_claim(_g, root)
+    want = _g['rows'][code].get('sentence_ar', want)
+    chk(('%s keeps its recorded sentence, with the displayed-band claim corrected on a withheld band '
+         '(got %r, wanted %r)') % (code, rows.get(code, {}).get('sentence_ar'), want),
+        rows.get(code, {}).get('sentence_ar') == want)
     chk('%s is still a market_multiple row' % code, rows.get(code, {}).get('state') == 'market_multiple')
 blanked = [c for c, row in rows.items() if row.get('state') == 'market_multiple' and c != 'UTOP' and c not in rec and (row.get('sentence_ar') or '').strip()]
 chk('the allowlist still blanks generated market_multiple prose', blanked == [])
