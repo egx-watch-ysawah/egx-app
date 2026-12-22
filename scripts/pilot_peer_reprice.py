@@ -281,7 +281,7 @@ def mapper(P):
         _px = P['price']
         if isinstance(_px, (int, float)):
             for m in list(re.finditer(r'السعر (تحت|فوق) النطاق بحوالي (\d+(?:\.\d+)?)%', src)):
-                _e = nr['low'] if m.group(1) == 'تحت' else nr['high']
+                _e = rnd(nr['low'], CDP) if m.group(1) == 'تحت' else rnd(nr['high'], CDP)   # the edge the card prints (PP6, 22 Dec): the unrounded product is not a number the reader can see, and it moves the printed percentage across a tenth between two runs of the same card
                 _v = (1 - _px / _e) * 100 if m.group(1) == 'تحت' else (_px / _e - 1) * 100
                 if _v <= 0: raise No('"%s النطاق" is written but the price is not on that side of the new range' % m.group(1))
                 _nv = hup(_v, 1); edits.append((m.start(2), m.end(2), _nv)); pspans.append((m.start(2), m.end(2))); rep.append((field, m.group(2), _nv, 'price vs range edge'))
@@ -387,6 +387,7 @@ def mapper(P):
             tok = m.group(0); v = float(tok); dt = len(tok.split('.')[1])
             pre = src[max(0, m.start() - 12):m.start()]; ctxw = src[max(0, m.start() - 25):m.end() + 25]
             if re.match(r'\s*(مليون|مليار|ألف|جنيه|دولار)', src[m.end():m.end() + 8]): continue   # an amount, not a multiple
+            if src[m.end():m.end() + 1] == '%' and band_new(v, dt)[1] != ['width']: continue   # a percentage is not a band value (PP6, 22 Dec): ATQA's 'بحوالي 8.4%' sat within half a printed unit of the 8.45 high, so the band pass rewrote a correct percentage to the new high at one decimal and the card printed 8.5% on its second run. The width percentage is the one percentage that IS a tracked value and still moves.
             hit, kinds, exact = band_new(v, dt)
             if hit is not None and dt >= 2 and pb.get('code') not in GUARD_EXEMPT:   # the same printed number is a band value and a peer's value: they must move to the same new number, else the card is skipped
                 _pn = {round(n_, dt) for o_, n_ in oldp.values() if round(o_, dt) == v}
@@ -503,7 +504,10 @@ def mapper(P):
             nonlocal out
             v = float(t); _dp = len(t.split('.')[1]) if '.' in t else 0
             for w in ('low', 'base', 'high'):
-                if abs(orr[w] - v) < 1e-9: return lit(nr[w])
+                # The threshold is printed at its own precision, the range is stored at the card's: a 259.0 threshold against a 258.95 edge IS that
+                # edge, and the exact test missed it on the second run and sent a threshold that had not moved into the alternative-base branch, which
+                # printed 258.9 (PP6, 22 Dec). Match at the threshold's printed precision and print the new edge at the same precision.
+                if abs(orr[w] - v) < 1e-9 or abs(orr[w] - v) <= 0.5 * 10 ** -_dp + 1e-9: return hup(nr[w], _dp)
             _om = {w: P['pb']['multiples'].get(mk[w]) for w in ('low', 'base', 'high')}
             _nums = [float(q) for q in re.findall(r'(?<![\d.])(\d+\.\d+)(?![\d.])', src)]
             _anums = [(float(q.group(1)), len(q.group(1).split('.')[1])) for q in re.finditer(r'(?<![\d.])(\d+\.\d+)(?![\d.])', P.get('_alltext') or src)]
@@ -514,43 +518,76 @@ def mapper(P):
                     return hup(P['nb'][mk[w]], _dp)
             # a threshold that is alt-base x an old band edge moves with the band. Anchor: the alt range legs or a matching printed base appear in the card. A printed leg owned by a peer aborts the move (QA ruling 2); owned legs move together.
             # The new leg is the base x the new edge, the same arithmetic the alternative-base sentence uses since PP27. The quotient threshold / old edge this replaces (QA ruling 1) carries the printed threshold's rounding into every leg it moves: OLFI prints 2.06 x 6.93 / 11.98 / 13.53 = 14.28 / 24.68 / 27.87, while 14.28 / 6.93 = 2.0606 and 2.0606 x 11.98 = 24.69, which is not the number the card prints next to it.
-            for w in ('low', 'base', 'high'):
-                if not _om[w]: continue
-                alt = v / _om[w]
-                _legs = {w2: alt * _om[w2] for w2 in ('low', 'base', 'high') if w2 != w and _om[w2]}
-                _range_printed = bool(_legs) and all(any(abs(num - lv) <= 0.5 * 10 ** -nd + 1e-9 for num, nd in _anums) for lv in _legs.values())   # tight: half a printed unit of a number actually printed
-                _base_printed = any(abs(num - alt) <= 0.5 * 10 ** -nd + 1e-9 for num, nd in _anums)
-                if not (_range_printed or _base_printed): continue
-                _leghits = []
-                _abort = False
-                for w2, lv in _legs.items():
-                    for mm_ in re.finditer(r'(?<![\d.,])(\d+\.\d+)(?![\d])', src):
-                        tv = float(mm_.group(1)); dt2 = len(mm_.group(1).split('.')[1])
-                        if abs(tv - lv) > 0.5 * 10 ** -dt2 + 1e-9: continue
-                        if any(a <= mm_.start(1) < b for a, b in pspans): continue   # owned by an earlier rule
-                        if any(round(o_, dt2) == tv for o_, n_ in oldp.values()): _abort = True   # the leg prints as a peer's multiple: not ours (QA ruling 2)
-                        elif not any(h[0] == mm_.group(1) for h in _leghits): _leghits.append((mm_.group(1), w2, dt2))
-                if _abort:
-                    rep.append((field, t, t, 'alt-base move aborted: a printed leg is a peer multiple'))
+            # Pick the edge by how much of the card the fit explains, not by loop order (PP34, 22 Dec): ADCI's threshold 159.14 is the
+            # HIGH edge of its alternative base (9.40 x 16.93) with both legs printed beside it, but the BASE edge was tried first, where
+            # 159.14 / 13.71 = 11.6076 lands within a printed unit of a number elsewhere in the card: the card was repriced to
+            # 9.40 x 14.55 = 168.89 and the reader got a threshold that is not the edge printed next to it. A fit that explains the
+            # printed legs outranks one that only finds a lookalike base, and a fit anchored on a number the card labels as a base
+            # (ربح السهم / قيمة دفترية) outranks one that is not. Two fits of the same rank that disagree -> skip the card.
+            def _cands_for(val, om=None):
+                """Every alternative base this threshold could be read against, with what each fit explains. No side effects."""
+                _out = []
+                _omv = om or _om
+                for _i2, w in enumerate(('low', 'base', 'high')):
+                    if not _omv[w]: continue
+                    alt = val / _omv[w]
+                    _legs = {w2: alt * _omv[w2] for w2 in ('low', 'base', 'high') if w2 != w and _omv[w2]}
+                    _range_printed = bool(_legs) and all(any(abs(num - lv) <= 0.5 * 10 ** -nd + 1e-9 for num, nd in _anums) for lv in _legs.values())   # tight: half a printed unit of a number actually printed
+                    _base_printed = any(abs(num - alt) <= 0.5 * 10 ** -nd + 1e-9 for num, nd in _anums)
+                    if not (_range_printed or _base_printed): continue
+                    _leghits = []
+                    _abort = False
+                    for w2, lv in _legs.items():
+                        for mm_ in re.finditer(r'(?<![\d.,])(\d+\.\d+)(?![\d])', src):
+                            tv = float(mm_.group(1)); dt2 = len(mm_.group(1).split('.')[1])
+                            if abs(tv - lv) > 0.5 * 10 ** -dt2 + 1e-9: continue
+                            if any(a <= mm_.start(1) < b for a, b in pspans): continue   # owned by an earlier rule
+                            if any(round(o_, dt2) == tv for o_, n_ in oldp.values()): _abort = True   # the leg prints as a peer's multiple: not ours (QA ruling 2)
+                            elif not any(h[0] == mm_.group(1) for h in _leghits): _leghits.append((mm_.group(1), w2, dt2))
+                    _btxt = P.get('_alltext') or src
+                    _bcan = []
+                    for _m in re.finditer(r'(?:ربح السهم|ربح سهم|قيمة دفترية|القيمة الدفترية|للسهم)\s*\(?\s*(\d+(?:\.\d+)?)', _btxt):
+                        _tk = _m.group(1); _bcan.append((float(_tk), len(_tk.split('.')[1]) if '.' in _tk else 0))
+                    _bc = [(num, nd) for num, nd in _bcan if abs(num - alt) <= 0.5 * 10 ** -nd + 1e-9]
+                    _bs = min(_bc, key=lambda c: abs(c[0] - alt))[0] if _bc else alt
+                    _out.append({'i': _i2, 'w': w, 'alt': alt, 'hits': _leghits, 'abort': _abort, 'bs': _bs, 'dp': _dp,
+                                 'rank': (1 if _range_printed else 0, 1 if _bc else 0), 'res': hup(_bs * P['nb'][mk[w]], _dp)})
+                return _out
+            def _pick(val):
+                _ok = [c for c in _cands_for(val) if not c['abort']]
+                if not _ok: return None
+                _b = max(_ok, key=lambda c: (c['rank'], -c['i']))
+                if len({c['res'] for c in _ok if c['rank'] == _b['rank']}) > 1:
+                    raise No('threshold %s fits two alternative bases of the same rank' % (val,))
+                return _b
+            # A threshold may only move to a value that does not move again (PP6, 22 Dec). EDFM's 274.0 is not an edge of the range printed in its
+            # own sentence (210.4 .. 280.7): read as base x the median it becomes 259.0, and 259.0 read against the high edge becomes 258.9, so the
+            # card printed a different number on every run. A move that is not a fixed point of the same arithmetic is refused and the number is left
+            # as it was, which is the same outcome on every run. ADCI's 159.14 is already the printed high edge, so it is a fixed point and stands.
+            _p1 = _pick(v)
+            if _p1 is not None:
+                # The next run reads the card this one writes: the multiples are then the NEW ones, so the same number is read against them. A move
+                # that would read as a different number there is not a move, it is a drift, and the card would print something else every night.
+                _om_next = {w: P['nb'][mk[w]] for w in ('low', 'base', 'high')}
+                _ok2 = [c for c in _cands_for(float(_p1['res']), om=_om_next) if not c['abort']]
+                _p2 = None
+                if _ok2:
+                    _b2 = max(_ok2, key=lambda c: (c['rank'], -c['i']))
+                    if len({c['res'] for c in _ok2 if c['rank'] == _b2['rank']}) > 1: raise No('threshold %s fits two alternative bases of the same rank on the next run' % (_p1['res'],))
+                    _p2 = _b2
+                if _p2 is not None and _p2['res'] != _p1['res']:
+                    rep.append((field, t, t, 'threshold left alone: %s would read as %s on the next run' % (_p1['res'], _p2['res'])))
                     return t
-                # the base the legs are built from: a number the card prints AS a base (ربح السهم / ربح سهم / قيمة دفترية / للسهم) and that
-                # equals the quotient within its own rounding. PP27's arithmetic: base x the new edge. No printed base -> the quotient
-                # stands alone, so a number that only looks like one (DAPH's 26.45 against a 13.7 multiple) is left exactly as it was.
-                _btxt = P.get('_alltext') or src
-                _bcan = []
-                for _m in re.finditer(r'(?:ربح السهم|ربح سهم|قيمة دفترية|القيمة الدفترية|للسهم)\s*\(?\s*(\d+(?:\.\d+)?)', _btxt):
-                    _tk = _m.group(1); _bcan.append((float(_tk), len(_tk.split('.')[1]) if '.' in _tk else 0))
-                _bc = [(num, nd) for num, nd in _bcan if abs(num - alt) <= 0.5 * 10 ** -nd + 1e-9]
-                _bs = min(_bc, key=lambda c: abs(c[0] - alt))[0] if _bc else alt
-                for tok2, w2, dt2 in _leghits:
+                w = _p1['w']; _bs = _p1['bs']
+                for tok2, w2, dt2 in _p1['hits']:
                     nv2 = hup(_bs * P['nb'][mk[w2]], dt2)
                     if tok2 == nv2: continue
                     _pat = r'(?<![\d.,])' + re.escape(tok2) + r'(?![\d])'
                     if len(re.findall(_pat, out)) != 1: raise No('alt-base leg %s is not unique in its field' % tok2)
                     out = re.sub(_pat, lambda _: nv2, out, count=1)
                     rep.append((field, tok2, nv2, 'alt-base leg ' + w2 + ' (moves with threshold ' + t + ')'))
-                rep.append((field, t, hup(_bs * P['nb'][mk[w]], _dp), 'threshold = alt-base x band ' + w + (' (base %s)' % _bs if _bs != alt else ' (quotient)')))
-                return hup(_bs * P['nb'][mk[w]], _dp)
+                rep.append((field, t, _p1['res'], 'threshold = alt-base x band ' + w + (' (base %s)' % _bs if _bs != _p1['alt'] else ' (quotient)')))
+                return _p1['res']
             # a threshold that is the high edge of a coverage-sensitivity range (base x a multiple printed in the same text, not from the repriced peers) does not move
             if any(abs(P['base'] * float(m_) - v) <= 0.006 + 0.0005 * v for m_ in re.findall(r'(?<![\d.])(\d+\.\d)(?![\d.])', src)): return t
             # a threshold tied to a non-reprinted reference set (coverage group or an independently described panel) does not move
