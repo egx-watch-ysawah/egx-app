@@ -36,6 +36,21 @@ export const fetchLevelQ = (key: 'EGX30' | 'EGX70EWI'): Promise<any> => fetchLev
   const ms = Number.isFinite(tick) && tick > 1e9 ? tick * 1000 : (Number.isFinite(ut) && ut > 1e9 ? (ut > 1e12 ? ut : ut * 1000) : Date.parse(String(j.fetched_at_utc || '')));
   if (!Number.isFinite(ms) || (Date.now() - ms) / 60000 > EGX30_STALE_MIN) return Promise.reject();
   // file_at: the level file's own read stamp, so a card showing the scanner's tick can also print when we last read the file.
-  return { quote: { value: k.level, changePercent: k.chg, timestamp: new Date(ms).toISOString() }, delaySeconds: 900, file_at: typeof j.fetched_at_utc === 'string' ? j.fetched_at_utc : '' };
+  // as_of and kind are the writer's own per-entry facts (see egx30_level.py): as_of is the scanner's tick in Cairo time,
+  // kind is 'close' when that tick is at or after the 14:30 close and 'live' inside the session. phase is the writer's own
+  // run phase, so a card can tell a level that never reached its close from one read while the session was still open.
+  return { quote: { value: k.level, changePercent: k.chg, timestamp: new Date(ms).toISOString() }, delaySeconds: 900,
+    file_at: typeof j.fetched_at_utc === 'string' ? j.fetched_at_utc : '',
+    as_of: typeof k.as_of === 'string' ? k.as_of : '',
+    kind: k.kind === 'close' ? 'close' : k.kind === 'live' ? 'live' : '',
+    phase: typeof j.phase === 'string' ? j.phase : '' };
 });
+// A level whose last tick never reached the 14:30 close, on a file written after the close, is not a close: the card says
+// so in one line rather than letting a mid-session level stand as the session's close (21 Dec 2026, EGX30 stopped at 14:15).
+export const levelNotAClose = (q: any): string => {
+  if (!q || q.kind !== 'live' || q.phase !== 'after' || !q.as_of) return '';
+  const t = new Date(q.as_of); if (isNaN(+t)) return '';
+  const hm = t.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false });
+  return 'آخر تيك للمؤشر الساعة ' + hm + '، قبل إقفال 14:30، فمفيش إقفال للجلسة دي من المصدر. الرقم اللي فوق آخر قيمة وصلتنا، مش إقفال.';
+};
 export const fetchEgx30Q = (): Promise<any> => fetchLevelQ('EGX30');
