@@ -114,23 +114,41 @@ def main():
     # A code on the held list whose card still carries a band is fine only while it is on that list: the day it
     # leaves, the chip goes and the band appears, and nobody connects the two. Say it out loud so removing a code
     # from that list is a decision rather than a drift.
+    #
+    # NONE OF THE FIVE PRINTS ITS BAND TODAY, and that is both why this list exists and why it will read like a false
+    # positive to whoever meets it next. The app's held branch runs for every one of these codes, so the card prints the
+    # hold sentence and the band sits unread in the file. The fault is invisible until a hold lifts, and then the band is
+    # already there with nothing connecting the lifting to it. A check that is quiet today and right on the day it fires
+    # is worth keeping.
+    #
+    # Each code is printed with the condition that releases it, read from card_status.json's own `settles` field. A
+    # latent risk named beside its repair is a plan; the same risk named alone is a note nobody acts on.
     held_with_a_band = []
+    settles = {}
+    try:
+        _cs = json.load(open(os.path.join(root, 'fairvalue/card_status.json'), encoding='utf8')).get('rows') or {}
+        settles = {str(k).upper(): (v or {}).get('settles') for k, v in _cs.items()}
+    except Exception:
+        pass
     for f in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json'))):
         d = json.load(open(f, encoding='utf8'))
         up = str(d.get('code') or os.path.basename(f)[:-5]).upper()
         if up in held:
             r = d.get('range') or {}
             if isinstance(r, dict) and r.get('low') is not None:
-                held_with_a_band.append(up)
+                held_with_a_band.append({'code': up, 'settles': settles.get(up)})
 
     codes = sorted({h['code'] for h in hits})
     print(json.dumps({'withheld_cards': len(withheld), 'held_cards': len(held),
-                      'held_codes_whose_card_still_carries_a_band': held_with_a_band,
+                      'held_codes_whose_card_still_carries_a_band': [h['code'] for h in held_with_a_band],
+                      'held_settles': {h['code']: h['settles'] for h in held_with_a_band},
                       'codes_judged': len(set(withheld) | set(held)), 'pages_carrying_a_band': len(codes),
                       'pages': codes, 'hits': len(hits),
                       'keys': [hit_key(h) for h in hits]}, ensure_ascii=False))
     for h in hits:
         print('  %-6s %-42s %s' % (h['code'], h['field'], h['text'][:180]))
+    for h in held_with_a_band:
+        print('  HELD %-6s band on the card, not printed today; released by: %s' % (h['code'], h['settles'] or 'no settle condition recorded'))
     if not check:
         return 0
     return check_baseline(root, hits)
