@@ -24,10 +24,46 @@ def decide(root, now, trigger=''):
     if len(rows) < MIN_SCAN_ROWS: return False, d.isoformat(), 'the post-close scan for %s is not in tv_close_hist.json yet (%d rows)' % (d.isoformat(), len(rows))
     skipped = [w for w, hit in (('16:40 earliest', now.time() < EARLIEST), ('21:00 cutoff', now.time() >= LATEST)) if manual and hit]
     return True, d.isoformat(), ('ok (trigger=workflow_dispatch, a person ran it deliberately: %s skipped; the window guards the scheduled build)' % ' and '.join(skipped) if skipped else 'ok')
+def decide_backfill(root, session, now):
+    """A session the store skipped, appended by hand. Not a bypass: the same conditions the adjacency guard applies,
+    stated as an entry point. On 21 December 2026 the store's 21st never landed (the data commit was held behind the
+    analysis), and the next day's run then refused because appending the 22nd would skip the 21st - the 15 December
+    hole the adjacency guard exists to prevent, arriving from the other side. This mode fills that hole and only that
+    hole: the session must be a past trading day, the store must end on the session immediately before it, and the
+    scan for it must exist and must have been built at or after the 15:30 Cairo settlement (final_close_rule.py).
+    """
+    import datetime as _dt
+    try: d = _dt.date.fromisoformat(str(session))
+    except Exception: return False, str(session), 'not a date: %r' % (session,)
+    try: hol = set(json.load(open(os.path.join(root, 'egx_holidays.json')))['dates'])
+    except Exception: hol = set()
+    if d.weekday() in (4, 5) or d.isoformat() in hol: return False, d.isoformat(), 'not a trading day'
+    if d >= now.date(): return False, d.isoformat(), 'not a completed session (today is %s)' % now.date().isoformat()
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from store_extend_session import prev_session
+    from final_close_rule import is_final
+    man = json.load(open(os.path.join(root, 'store/manifest.json')))
+    top = max((r.get('as_of') or '' for r in man['rows'] if r.get('status') != 'none'), default='')
+    want_prev = prev_session(root, d.isoformat())
+    if top != want_prev:
+        return False, d.isoformat(), ('the store ends at %s and the session before %s is %s: a backfill fills the hole '
+                                      'immediately after the store and nothing else' % (top, d.isoformat(), want_prev))
+    day = (json.load(open(os.path.join(root, 'tv_close_hist.json')))['days'].get(d.isoformat()) or {})
+    rows = day.get('rows') or {}
+    if len(rows) < MIN_SCAN_ROWS:
+        return False, d.isoformat(), 'the scan for %s is not in tv_close_hist.json (%d rows)' % (d.isoformat(), len(rows))
+    if not is_final(day.get('built'), d.isoformat()):
+        return False, d.isoformat(), ('the scan for %s was built %s, before the 15:30 Cairo settlement: its rows are '
+                                      'the last price traded and not the close' % (d.isoformat(), day.get('built')))
+    return True, d.isoformat(), ('backfill: the store ends at %s, which is the session before %s, and the scan was built '
+                                 '%s with %d rows' % (top, d.isoformat(), day.get('built'), len(rows)))
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--root', default='.'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--root', default='.')
+    ap.add_argument('--backfill', default='', help='append one skipped session; validated against the store, the scan and the settlement rule')
+    a = ap.parse_args()
     now = datetime.datetime.fromisoformat(os.environ['FAKE_NOW']).replace(tzinfo=CAIRO) if os.environ.get('FAKE_NOW') else datetime.datetime.now(CAIRO)
-    run, session, reason = decide(os.path.abspath(a.root), now, os.environ.get('GITHUB_EVENT_NAME', ''))
+    run, session, reason = (decide_backfill(os.path.abspath(a.root), a.backfill, now) if a.backfill
+                            else decide(os.path.abspath(a.root), now, os.environ.get('GITHUB_EVENT_NAME', '')))
     out = 'run=%s\nsession=%s\nreason=%s' % (str(run).lower(), session, reason); print(out)
     if os.environ.get('GITHUB_OUTPUT'): open(os.environ['GITHUB_OUTPUT'], 'a').write(out + '\n')
 if __name__ == '__main__': main()
