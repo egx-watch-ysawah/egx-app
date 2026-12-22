@@ -14,7 +14,7 @@ import { fetchEgx30Q, fetchLevelQ, levelNotAClose } from './egx30';
 import { inSessionNow, marketOpenNow, marketPhaseNow, CLOSE_SETTLED, baseCloseDate, prevTradingDay } from './feed';
 import { useLiveStore, overlayRows as overlay } from './livestore';
 import { RefreshBar } from './refresh';
-import { useLivePrices, wildRow, rankMarket, scopeAr, staleMembers, ageMin, priceFileCountAr, noPriceWhyAr } from './livepx';
+import { useLivePrices, wildRow, rankMarket, scopeAr, staleMembers, ageMin, priceFileCountAr, noPriceWhyAr, outOfRankingAr } from './livepx';
 import { getLc } from './ui2026/HomePanel';
 import { Link, useParams } from './shim';
 import { StockChart } from './Chart';
@@ -381,6 +381,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
     </ListNote>
     <div className="eg-chips">{chip('val', 'الأعلى تداولًا')}{chip('up', 'الأكثر ارتفاعًا')}{chip('down', 'الأكثر هبوطًا')}</div>
     {SCOPE_ON ? <p className="eg-note" style={{ margin: '4px 0' }}>{scopeAr(U && U.ok ? U.total : undefined)}</p> : null}
+    {outOfRankingAr(lpf) ? <p className="eg-note" style={{ margin: '4px 0' }}>{outOfRankingAr(lpf)}</p> : null}
     <p className="eg-note ix-lg"><b>الحجم:</b> عدد الأسهم اللي اتداولت. <b>القيمة:</b> فلوس التداول بالمليون جنيه.</p>
     <p className="chp-x">{xHome.value} {xList.score}</p>
     {!inSessionNow() && tvcL.n > 0 && tvcL.date && LD && tvcL.date > LD ? <p className="eg-note">{'العلامات (فوق وتحت 200 و50) والقراءة الفنية هنا محسوبة على إقفال ' + dmAr(LD) + '، وصفحة السهم محسوبة على إقفال ' + dmAr(tvcL.date)}.</p> : null}
