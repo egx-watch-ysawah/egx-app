@@ -143,6 +143,12 @@ jobs:
       - name: 4a. Settle the intraday files (no preliminary sparks or in-session votes after the close)
         if: steps.gate.outputs.run == 'true'
         run: python3 scripts/intraday_settle.py "${{ steps.gate.outputs.session }}"
+      # Before the writer, not after: the rule this asserts is the one 4b applies to every entry (a tick at or after
+      # 14:30 is the close, a tick before it is live), and a writer that broke it would write the wrong kind into the
+      # file that 4b's soft failure cannot see. Offline and instant, so it blocks.
+      - name: "4b0. The index writer's own rule, tested before it writes (blocking): 14:15 is live, 14:30 is close"
+        if: steps.gate.outputs.run == 'true'
+        run: python3 test_egx30_kind.py
       - name: 4b. Index level after the close (one TradingView scan read; a failure only warns, the check below says so)
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
