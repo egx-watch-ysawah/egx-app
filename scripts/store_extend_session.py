@@ -94,7 +94,10 @@ def build_continuity(root, date, excl, man):
             kind = 'invalid_bar'
         else:
             kind = 'other'
-        codes[c] = {'as_of': as_of, 'missing': missing, 'kind': kind, 'reason': reason}
+        # computed_for dates the verdict to the run that wrote it. Without it a block inherited from an earlier run
+        # reads exactly like one evaluated today, and a reader cannot tell whether the guard looked at this session
+        # or the file simply carried the old answer forward. (main, 22 December 2026)
+        codes[c] = {'as_of': as_of, 'missing': missing, 'kind': kind, 'reason': reason, 'computed_for': date}
     # carried inside manifest.json rather than as a store/*.json file: four scripts glob that directory as stock
     # files and only two of them skip a name they do not recognise, so a new file there is a build risk with no
     # upside. The manifest is skipped by every one of those globs and is committed by the same `git add store`.
