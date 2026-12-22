@@ -41,10 +41,25 @@ def load_cards(root):
     return cards
 
 
+# What lifts a withhold, where the reason itself settles it. A reason not listed here records nothing rather than a
+# sentence that guesses: an empty returns_when prints the generic clause, which asserts no return the record does not
+# hold (main, 22 Dec 2026 - the entries written so far all carried an empty one, so the reader was told nothing about
+# what would bring the band back).
+RETURN_BY_REASON = {
+    'shares_count_unresolved': 'عدد الأسهم يتحسم من إفصاح الشركة وسجل إجراءاتها، ويبقى الأساس واحد على كل رقم للسهم',
+    'band_far_above_price': 'الحد الأعلى للنطاق يرجع جوه مدى معقول من سعر السوق',
+    'band_far_below_price': 'الحد الأدنى للنطاق يرجع جوه مدى معقول من سعر السوق',
+    'peer_band_far_below': 'المقارنة ترجع لشركات بتوصف السهم',
+}
+
+
 def return_sentence(doc):
-    """The card's own sentence for what brings the range back, if it prints one."""
+    """What brings the range back: the card's own sentence when it prints one, else the reason's own."""
     m = RETURN_RE.search(json.dumps(doc, ensure_ascii=False))
-    return m.group(0).strip() if m else ''
+    if m:
+        return m.group(0).strip()
+    reason = str(doc.get('reason') or doc.get('no_range_reason') or '').strip()
+    return RETURN_BY_REASON.get(reason, '')
 
 
 def load_log(root):

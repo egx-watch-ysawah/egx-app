@@ -320,7 +320,10 @@ def withdrawal_dates(root):
         date = str(e.get('date') or '')
         if code not in out or date >= out[code]['date']:
             out[code] = {'date': date, 'event': e.get('event') or 'withdrawn',
-                         'returns_when': (e.get('returns_when') or '').strip()}
+                         'returns_when': (e.get('returns_when') or '').strip(),
+                         # the entry's own sentence for why the band went, in the card's own Arabic. The card badge
+                         # reads this rather than the newest disclosure line for the stock (main, 22 Dec 2026).
+                         'headline': (e.get('headline') or '').strip()}
     return {c: w for c, w in out.items() if w['event'] == 'withdrawn'}
 
 
