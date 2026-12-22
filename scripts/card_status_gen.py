@@ -344,6 +344,39 @@ def c_single_source_and_multiple(f):
     return False, 'both halves have to be answered; here ' + ' and '.join(half)
 
 
+WITHDRAWAL_LOG = 'fairvalue/withdrawal_log.json'
+
+
+def withdrawal_state(root):
+    """code -> {'date', 'resolved', 'returns_when'} from fairvalue/withdrawal_log.json, latest event per code.
+
+    The log is the record of the decision; the card file is rewritten every build and cannot hold it. Nothing read the
+    log before 22 December 2026, which is how PHGC came back as `release`/`released` on the night of 20-21 December
+    while its band was still withdrawn for an unresolved share count: the release condition keyed on ranges.json
+    carrying a band again, a condition that satisfies itself without the reason ever being answered. (main, 22 Dec 2026)
+    """
+    path = os.path.join(root, WITHDRAWAL_LOG)
+    if not os.path.exists(path):
+        return {}
+    out = {}
+    try:
+        entries = json.load(open(path, encoding='utf8')).get('entries') or []
+    except Exception:
+        return {}
+    for e in entries:
+        code = str(e.get('code') or '').upper()
+        if not code:
+            continue
+        date = str(e.get('date') or '')
+        cur = out.get(code)
+        if cur is None or date >= cur['date']:
+            out[code] = {'date': date, 'event': e.get('event') or 'withdrawn',
+                         'returns_when': (e.get('returns_when') or '').strip()}
+    for code, w in out.items():
+        w['resolved'] = w['event'] != 'withdrawn'
+    return out
+
+
 CONDITIONS = {
     'OCPH': {'name': 'band_withdrawn_pending_single_basis_rebuild', 'kind': 'stock', 'level': 'band',
              'check': c_ocph},
@@ -436,9 +469,40 @@ def build_row(f):
 
 def generate(root, session, base):
     rows = {}
+    facts = {}
     for code, rec in (base.get('rows') or {}).items():
         f = facts_for(root, code, session, rec)
+        facts[code] = f
         rows[code] = build_row(f)
+    # THE WITHDRAWAL LOG IS AN INPUT TO THE RELEASE DECISION, not a diary of one. A card may read `release` only when
+    # the record says the reason was resolved AND ranges.json carries a band again; either half alone is a badge telling
+    # a reader something the data does not say. Applied here rather than as a condition in CONDITIONS because the
+    # condition table names codes and this rule names none: every code in the log is covered the day it is written.
+    log_state = withdrawal_state(root)
+    log_applied = []
+    for code, w in sorted(log_state.items()):
+        row = rows.get(code)
+        if row is None:
+            continue
+        band = (facts[code].get('ranges') or {}).get('range')
+        has_band = isinstance(band, dict) and band.get('low') is not None
+        if w['resolved'] and has_band:
+            continue
+        reason = (facts[code].get('ranges') or {}).get('reason')
+        returns = w['returns_when'] or (('the reason %r is answered' % reason) if reason else 'no condition recorded')
+        if w['resolved']:
+            because = ('the withdrawal log records the band withdrawn on %s as resolved, and ranges.json carries no band '
+                       'for this row, so there is nothing to release' % w['date'])
+        else:
+            because = ('the withdrawal log records the band withdrawn on %s and nothing records it resolved; it '
+                       'returns when: %s' % (w['date'], returns))
+        row['status'] = 'withhold'
+        row['card_release'] = 'withheld'
+        row['condition'] = {'name': 'band_withdrawn', 'kind': 'stock', 'level': 'band', 'holds': True,
+                            'because': because}
+        if not row.get('settles'):
+            row['settles'] = w['returns_when'] or (('the reason %r is answered' % reason) if reason else None)
+        log_applied.append(code)
     counts = {
         'flagged': sum(1 for r in rows.values() if r['status'] == 'withhold'),
         'release': sum(1 for r in rows.values() if r['status'] == 'release'),
@@ -516,6 +580,12 @@ def main(argv):
                                  [l['date'] for l in f['legs']]))
 
     print('session being published: %s' % session)
+    ws = withdrawal_state(root)
+    applied = [c for c, r in new['rows'].items()
+               if (r.get('condition') or {}).get('name') == 'band_withdrawn']
+    print('withdrawal log: %d code(s) recorded, %d unresolved; %d row(s) withheld on it%s' % (
+        len(ws), sum(1 for w in ws.values() if not w['resolved']), len(applied),
+        (' (%s)' % ' '.join(sorted(applied))) if applied else ''))
     print('rows: %d | withhold %d -> %d | release %d -> %d' % (
         len(new['rows']), base['counts'].get('withhold'), new['counts']['withhold'],
         base['counts'].get('release'), new['counts']['release']))
