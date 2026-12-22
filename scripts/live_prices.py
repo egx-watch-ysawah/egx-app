@@ -121,6 +121,11 @@ def main():
     RESTATED = restated_codes()
     ca_applied = {}
     rejected_reasons = {}
+    # A FLAG WITH NUMBERS IS A DIAGNOSTIC; A FLAG WITHOUT ONE IS A MOOD (main, 22 Dec 2026). rejected_reasons already
+    # stated both closes and the distance for a rejected row; prev_mismatch stated nothing, so a code whose reference
+    # close disagreed with the feed looked like a display quirk. On 22 December six of the nine store-behind codes were
+    # on this list - the flag was announcing a frozen store every day and nothing read it that way.
+    mism_reasons = {}
     prices, missing, rejected, mism, held, stale = {}, [], [], [], {}, 0
     for c in codes:
         d = rows.get(c)
@@ -192,6 +197,7 @@ def main():
                 prices[c]['last_trade'] = True   # a price from a handful of shares is a last trade, not a market price
             continue
         prev = price / (1 + chg / 100)
+        feed_prev = prev
         g = guard(price, prev, ref)
         refd = ref_tv or (str(h[-1][0])[:10] if h else None)
         if g == 'noPrev' and ref is not None and h and refd and sessions_between(refd, today, hol) == 1:
@@ -210,6 +216,9 @@ def main():
             continue
         if g == 'noPrev':
             mism.append(c)
+            last = ('%.4f on %s' % (float(h[-1][4]), str(h[-1][0])[:10])) if h else 'none stored'
+            mism_reasons[c] = ('the feed\'s previous close %.4f is %+.1f%% from our reference close %.4f; '
+                               'store last close %s' % (feed_prev, 100 * (feed_prev / ref - 1), ref, last))
         if stamp.get('date') and stamp['date'] != today:
             # freshness gate, judged on the change the card prints, not the feed's raw change: the feed measures its change
             # from the session BEFORE our reference, so a row still on the previous session's close carries a nonzero raw
@@ -243,7 +252,7 @@ def main():
         'source': 'https://scanner.tradingview.com/global/scan', 'note': 'delayed 15 minutes, single source, not real-time. has_ref false = no official close in the repo: price only, no day change.',
         'fetched_at_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'session_date': today,
         'count': len(prices), 'may_be_prev_session': sum(1 for v in prices.values() if v.get('may_be_prev_session')), 'with_change': sum(1 for v in prices.values() if v['has_ref']), 'last_trade': sum(1 for v in prices.values() if v.get('last_trade')), 'price_only': sum(1 for v in prices.values() if not v['has_ref']),
-        'held_by_reason': dict(__import__('collections').Counter(held.values())), 'missing': missing, 'rejected': rejected, 'rejected_reasons': rejected_reasons, 'corporate_actions_applied': ca_applied, 'held_back': held, 'prev_mismatch': mism, 'prices': prices})
+        'held_by_reason': dict(__import__('collections').Counter(held.values())), 'missing': missing, 'rejected': rejected, 'rejected_reasons': rejected_reasons, 'corporate_actions_applied': ca_applied, 'held_back': held, 'prev_mismatch': mism, 'prev_mismatch_reasons': mism_reasons, 'prices': prices})
     print('updated: %d priced (%d with change, %d price only), %d held back, %d missing, %d rejected, %d prev mismatch' % (
         len(prices), sum(1 for v in prices.values() if v['has_ref']), sum(1 for v in prices.values() if not v['has_ref']), len(held), len(missing), len(rejected), len(mism)))
 
