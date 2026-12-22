@@ -1,0 +1,19 @@
+{
+ "landed": "2026-12-22",
+ "empty_by": "2026-12-29",
+ "baseline_hits": 11,
+ "note": "The 11 hits band_page_guard.py found on 22 December 2026, the day it was given a caller and an exit code. Four are the sentence_ar hits on AIFI, AMES, MENA and SDTI: the next close build runs mmc_refresh.py, which applies the fix landed in 66d30b5e and rewrites «النطاق المعروض» to «النطاق اللي كان معروض» on a card whose pb record withholds its band, so those four clear on that run without an edit here. The other seven are page prose that quotes or points at a band the card withholds - MOIN's data_basis_ar prints the withheld band's own bounds - and they belong to the band-guard item (todo-01M9FTWNS00XXBWWK1FC6G3XHV); main clears them or moves the date. Growth past these 11 fails caller-check, so the list cannot become the thing it prevents.",
+ "keys": [
+  "KWIN|KWIN.json|/top_warning_ar",
+  "MOIN|MOIN.json|/data_basis_ar",
+  "MOIN|MOIN.json|/top_warning_ar",
+  "NIPH|NIPH.json|/unavailable[1]/reason_ar",
+  "NIPH|NIPH.json|/fin_items_ar[3]/label",
+  "NIPH|NIPH.json|/fin_items_ar[3]/mean",
+  "NIPH|NIPH.json|/fin_items_ar[5]/mean",
+  "AIFI|market_multiple_cards.json|sentence_ar",
+  "AMES|market_multiple_cards.json|sentence_ar",
+  "MENA|market_multiple_cards.json|sentence_ar",
+  "SDTI|market_multiple_cards.json|sentence_ar"
+ ]
+}
