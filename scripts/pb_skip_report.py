@@ -43,10 +43,15 @@ for e in log.get('field_kept') or []:
     _add(e[0], e[1], None, 'empty_render', e[2] if len(e) > 2 else '')
 
 FIELD_ORDER = {'lines_ar': 0, 'headline_ar': 1}
+# A whole-card row is not a line: it says the reprice never reached this card's text at all. Kept out of the line tables
+# and counted on its own, so 'nothing was attempted' never inflates a count of lines that failed. (main, 21 Dec 2026)
+NOT_ATTEMPTED = {k: r for k, r in rows.items() if (r.get('outcome') or 'kept') == 'nothing_attempted'}
 by_field = {}
 for (code, field, index), r in rows.items():
+    if (code, field, index) in NOT_ATTEMPTED: continue
     by_field.setdefault(field, []).append((code, index, r))
-cards = sorted({c for (c, _, _) in rows})
+cards = sorted({c for (c, f, _) in rows if (c, f, _) not in NOT_ATTEMPTED})
+na_cards = sorted({c for (c, _, _) in NOT_ATTEMPTED})
 reasons = {}
 for r in rows.values():
     for x in r['reasons']:
@@ -56,7 +61,7 @@ outcomes = {}
 for r in rows.values():
     for x in r['reasons']:
         pass
-_oc = {'written': 0, 'kept': 0, 'blocked': 0}
+_oc = {'written': 0, 'kept': 0, 'blocked': 0, 'nothing_attempted': 0}
 for e in log.get('skipped_roundtrip') or []:
     if isinstance(e, dict):
         o = e.get('outcome') or 'kept'
@@ -67,15 +72,33 @@ print('**%d line%s across %d card%s** did not reproduce from their template. The
       'counted apart: **%d written** (the template\'s text replaced the card\'s text, nothing is frozen), **%d kept** '
       '(the card\'s text is still on the card), **%d blocked** (a guard stopped a write that would have printed a range '
       'on a card whose range was withdrawn).'
-      % (len(rows), '' if len(rows) == 1 else 's', len(cards), '' if len(cards) == 1 else 's',
+      % (len(rows) - len(NOT_ATTEMPTED), '' if len(rows) - len(NOT_ATTEMPTED) == 1 else 's',
+         len(cards), '' if len(cards) == 1 else 's',
          _oc.get('written', 0), _oc.get('kept', 0), _oc.get('blocked', 0)))
 print()
+if NOT_ATTEMPTED:
+    _na_why = {}
+    for r in NOT_ATTEMPTED.values():
+        for x in r['reasons']:
+            _na_why[x] = _na_why.get(x, 0) + 1
+    print('**%d card%s where nothing was attempted at all** (%s). These are not frozen lines: the reprice never reached '
+          'their text, so before this they appeared nowhere in this report and a card that can never be listed read '
+          'like a card with nothing to report. `hold_only` is deliberate; `no_fields_in_template` is a template row that '
+          'carries no fields; `no_template_row` is a card with no row at all.'
+          % (len(NOT_ATTEMPTED), '' if len(NOT_ATTEMPTED) == 1 else 's',
+             ', '.join('%s %d' % (k, _na_why[k]) for k in sorted(_na_why))))
+    print()
+    print('| card | why nothing was attempted |')
+    print('| --- | --- |')
+    for (c, _, _), r in sorted(NOT_ATTEMPTED.items()):
+        print('| %s | %s |' % (c, ' + '.join(sorted(r['reasons']))))
+    print()
 print('A kept line keeps whatever numbers it was written with, so it can carry an older close than its own card. This '
       'counts lines the template does not author; it does not yet say how many of them print a number that has moved.')
 print()
 print('| outcome | lines |')
 print('| --- | --- |')
-for o in ('written', 'kept', 'blocked'):
+for o in ('written', 'kept', 'blocked', 'nothing_attempted'):
     print('| %s | %d |' % (o, _oc.get(o, 0)))
 print()
 print()
@@ -145,15 +168,20 @@ if len(sys.argv) > 2:
     _doc = {'schema': 1,
             'contract': 'What the pb reprice could not re-author this session: counts by outcome, field and reason, and '
                         'every frozen line with the text that stayed. A line whose reason is unknown recorded none - it is '
-                        'not a template mismatch.',
-            'lines': len(rows), 'cards': len(cards),
-            'counts': {o: _oc.get(o, 0) for o in ('written', 'kept', 'blocked')},
+                        'not a template mismatch. not_attempted lists the cards the reprice never reached, with why: they '
+                        'are not frozen lines, and before this they appeared nowhere. held_whole lists the cards held on '
+                        'purpose (withheld) and the ones the session gave no price, which the run log already knew.',
+            'lines': len(rows) - len(NOT_ATTEMPTED), 'cards': len(cards),
+            'counts': {o: _oc.get(o, 0) for o in ('written', 'kept', 'blocked', 'nothing_attempted')},
+            'not_attempted': [{'code': c, 'reasons': sorted(r['reasons'])} for (c, _, _), r in sorted(NOT_ATTEMPTED.items())],
+            'held_whole': {'withheld': sorted(withheld), 'no_price': sorted(no_price)},
             'by_field': {f: {'lines': len(by_field[f]), 'cards': len({c for (c, _, _) in by_field[f]})} for f in by_field},
             'by_reason': dict(sorted(reasons.items())),
             'unknown_reason_codes': sorted({c for (c, _, _), r in rows.items() if 'unknown' in r['reasons']}),
             'frozen': [{'code': c, 'field': f, 'index': i, 'outcome': r.get('outcome') or 'kept',
                         'reasons': sorted(r['reasons']), 'text': ' '.join(str(r['text'] or '').split())}
-                       for (c, f, i), r in sorted(rows.items(), key=lambda x: (x[0][0], x[0][1], -1 if x[0][2] is None else x[0][2]))]}
+                       for (c, f, i), r in sorted(rows.items(), key=lambda x: (x[0][0], x[0][1], -1 if x[0][2] is None else x[0][2]))
+                       if (c, f, i) not in NOT_ATTEMPTED]}
     open(sys.argv[2], 'w', encoding='utf-8').write(_j.dumps(_doc, ensure_ascii=False, indent=1) + '\n')
     print()
     print('counts written to ' + sys.argv[2])
