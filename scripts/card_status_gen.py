@@ -357,7 +357,11 @@ CONDITIONS = {
              'check': c_basis_break},
     'KWIN': {'name': 'volume_spike_without_corporate_action', 'kind': 'stock', 'level': 'card',
              'check': c_volume_spike},
-    'MOIN': {'name': 'mixed_free_share_bases', 'kind': 'stock', 'level': 'card', 'check': c_mixed_bases},
+    # base_hold marks a condition about the study base itself rather than about the price series. It is a property of
+    # the condition, so a second base-level condition inherits the behaviour by declaring it, and no rule below has
+    # to name a stock. (main, 22 December 2026)
+    'MOIN': {'name': 'mixed_free_share_bases', 'kind': 'stock', 'level': 'card', 'base_hold': True,
+             'check': c_mixed_bases},
     'NIPH': {'name': 'bad_bar_inside_window', 'kind': 'stock', 'level': 'card', 'check': c_bad_bar},
     'NARE': {'name': 'single_source_close_and_unresolved_multiple', 'kind': 'stock', 'level': 'card',
              'check': c_single_source_and_multiple},
@@ -381,13 +385,16 @@ def build_row(f):
         name, kind, level = cond['name'], cond['kind'], cond['level']
     f['condition_holds'] = holds
     if holds:
-        f['valuation_hold'], f['route_hold'] = ('hold', True) if name == 'mixed_free_share_bases' else (
+        f['valuation_hold'], f['route_hold'] = ('hold', True) if cond.get('base_hold') else (
             f['valuation_hold'], f['route_hold'])
-        if name == 'mixed_free_share_bases':
+        if cond.get('base_hold'):
             f['valuation_reason'] = ('the study base is unverified: %s' % because)
 
     status = 'withhold' if holds else 'release'
-    if holds and level == 'band':
+    # A hold about the study base withdraws the card's band the same way a band-level hold does: the band is built on the
+    # base the hold says is unverified, so printing it publishes the number the hold exists to withhold. The test is the
+    # condition's own base_hold property, not its name, so a second base-level condition inherits it. (main, 22 Dec 2026)
+    if holds and (level == 'band' or cond.get('base_hold')):
         card_release = 'withheld'
     elif holds:
         card_release = 'pending'
