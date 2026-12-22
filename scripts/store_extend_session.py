@@ -278,14 +278,87 @@ def main(root, date, fetch, backfill=False, codes=None):
             print('warning: store/index.json NOT rebuilt (%s); close-build step 2 rebuilds it, a manual run must rerun node scripts/store_index.mjs' % e)
     print(json.dumps({k: rep[k] for k in ('extended_count', 'excluded_count')}), json.dumps(rep['excluded'], ensure_ascii=False))
     print('store/manifest.json continuity: %d code(s) do not reach %s' % (cont['gap_count'], date))
+def repair_codes(root, codes, fetch, dry=False):
+    """Fill the holes inside one code's own series, oldest session first.
+
+    The market-level --backfill entry point cannot reach these: close_build_gate validates the store's TOP row, so a hole
+    inside a code's series while the market is ahead of it is invisible to it - and nine files sat frozen behind exactly
+    that gap while every run reported healthy. This walks the code's own missing sessions and applies the two guards the
+    extend step already uses for the session being appended: the bar must agree with the stored close on the last three
+    sessions to 0.5%, and it must not move more than 12% against the previous close. A code stops at the FIRST bar that
+    does not reconcile and its continuity block records which session stayed empty - a series that stops early and says
+    so is honest, one that skips a session to catch up is not. (main, 22 December 2026)
+    """
+    extra = json.load(open(fetch, encoding='utf8'))['rows'] if fetch else {}
+    man = json.load(open(os.path.join(root, 'store/manifest.json'), encoding='utf8'))
+    top = max((r.get('as_of') or '' for r in man['rows'] if r.get('status') != 'none'), default='')
+    out = {}
+    for c in codes:
+        fp = os.path.join(root, 'store/%s.json' % c)
+        if not os.path.exists(fp):
+            out[c] = {'filled': [], 'blocked': 'no store file', 'as_of_after': None}
+            continue
+        f = json.load(open(fp, encoding='utf8'))
+        rows = {x['date']: x for x in (extra.get(c) or [])}
+        filled, blocked = [], None
+        for sess in sessions_between(root, f['bars'][-1][0], top):
+            x = rows.get(sess)
+            if not x:
+                blocked = 'no_fetch_row_for_%s' % sess
+                break
+            b = [sess, x['open'], x['high'], x['low'], x['close'], x['volume']]
+            if not ok(b):
+                blocked = 'invalid_bar_%s' % sess
+                break
+            mv = b[4] / f['bars'][-1][4] - 1
+            if abs(mv) > MAXMOVE:
+                blocked = 'move_%+.1f%%_vs_%s_on_%s' % (mv * 100, f['bars'][-1][4], sess)
+                break
+            bad = None
+            for d0 in [y[0] for y in f['bars'][-3:]]:
+                if d0 in rows and abs(rows[d0]['close'] / [y for y in f['bars'] if y[0] == d0][0][4] - 1) > OVL:
+                    bad = d0
+                    break
+            if bad:
+                blocked = 'fetch_disagrees_on_%s' % bad
+                break
+            f['bars'] = (f['bars'] + [b])[-KEEP:]
+            f['as_of'] = sess
+            f['bars_count'] = len(f['bars'])
+            seg = f['segments'][-1]
+            seg['to'] = sess; seg['as_of'] = sess; seg['bars'] = seg.get('bars', 0) + 1
+            seg['via'] = seg.get('via', '') + ' + repair from the chart fetch'
+            filled.append({'session': sess, 'close': b[4], 'move_pct': round(mv * 100, 2)})
+        if filled and not dry:
+            open(fp, 'w', encoding='utf8').write(dump(f))
+        out[c] = {'filled': filled, 'blocked': blocked, 'as_of_after': f['bars'][-1][0]}
+    return out
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('date'); ap.add_argument('--root', default='.'); ap.add_argument('--fetch')
     ap.add_argument('--backfill', action='store_true', help='repair named codes that fell behind (needs --codes)')
     ap.add_argument('--continuity-only', action='store_true', help='recompute the per-code continuity record, append nothing')
-    ap.add_argument('--codes', default='', help='comma-separated codes for --backfill')
+    ap.add_argument('--codes', default='', help='comma-separated codes for --backfill or --repair')
+    ap.add_argument('--repair', action='store_true', help='fill holes inside named codes own series, oldest first (needs --codes and --fetch)')
+    ap.add_argument('--dry', action='store_true', help='with --repair: report what would be appended, write nothing')
     a = ap.parse_args()
     if a.backfill and not a.codes.strip():
         ap.error('--backfill needs --codes')
+    if a.repair:
+        if not a.codes.strip():
+            ap.error('--repair needs --codes')
+        root = os.path.abspath(a.root)
+        res = repair_codes(root, [c.strip().upper() for c in a.codes.split(',') if c.strip()], a.fetch, a.dry)
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        if not a.dry:
+            try:
+                subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'store_index.mjs'), '--root', root],
+                               cwd=root, check=True, stdout=subprocess.DEVNULL)
+                print('store/index.json rebuilt')
+            except Exception as e:
+                print('warning: store/index.json NOT rebuilt (%s)' % e)
+        sys.exit(0)
     if a.continuity_only:
         root = os.path.abspath(a.root)
         man = json.load(open(os.path.join(root, 'store/manifest.json'), encoding='utf8'))
