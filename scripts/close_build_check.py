@@ -12,7 +12,7 @@ import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from final_close_rule import is_final
 from store_extend_session import HELD
-def main(root, date):
+def main(root, date, store_only=False):
     J = lambda p: json.load(open(os.path.join(root, p), encoding='utf8')); bad = []
     rep = J('store/session_extend_report.json'); I = J('store/index.json')['rows']; man = J('store/manifest.json')['rows']; R = J('fairvalue/ranges.json')
     if rep.get('date') != date: bad.append('session_extend_report is for %s, not %s' % (rep.get('date'), date))
@@ -38,8 +38,8 @@ def main(root, date):
     for c, r in R['rows'].items():
         if r.get('price_unconfirmed') is True and r.get('computed') and not r.get('withheld') and r.get('direction_withheld') is not True: bad.append('%s unconfirmed without direction_withheld' % c)
     fs = J('flow_signal.json')
-    if fs.get('session') != date: bad.append('flow_signal session %s != %s' % (fs.get('session'), date))
-    S = J('fairvalue/ranges_slim.json')['rows']
+    if not store_only and fs.get('session') != date: bad.append('flow_signal session %s != %s' % (fs.get('session'), date))
+    S = J('fairvalue/ranges_slim.json')['rows'] if not store_only else {}
     for c, s in S.items():
         for k in ('price_provisional', 'price_unconfirmed'):
             if (c in R['rows']) and (s.get(k) or False) != (R['rows'][c].get(k) or False): bad.append('slim %s %s differs from ranges.json' % (c, k)); break
@@ -47,6 +47,15 @@ def main(root, date):
         u = J('studies_rest/studies_rest/pb/UTOP.json'); f = J('store/UTOP.json'); bar = [b for b in f['bars'] if b[0] == u['price_date']]
         if not bar or abs(bar[0][4] - u['price']) > 1e-9: bad.append('UTOP pb price %s is not the store close on %s' % (u.get('price'), u.get('price_date')))
     except FileNotFoundError: pass
+    # STORE-ONLY: the closes commit on their own gate. What this mode did NOT look at is printed rather than dropped,
+    # and step 6 runs the whole file after the store is committed, so nothing is unchecked - it is only ordered after
+    # the closes. A derived artifact being a session behind must not hold the closes a reader can already see
+    # (main, 21 Dec 2026: the store commits on its own gate and is not held by a derived artifact).
+    if store_only:
+        if bad: print('FAIL', len(bad), bad[:12]); sys.exit(1)
+        print('store-only checks ok: the store rows, the session report, the volume_final rule and the UTOP pb price. '
+              'NOT checked here: the flow session, the slim agreement, the signals block and the card files - step 6 runs them.')
+        return
     sg = J('signals_tab.json'); lg = J('signals_live_ledger.json')   # 7. the spark (شرارة) tab and ledger are built on the same session, with no partial or held-back session left over
     if (sg.get('build') or {}).get('as_of_close') != date: bad.append('signals_tab as_of_close %s != %s' % ((sg.get('build') or {}).get('as_of_close'), date))
     if lg.get('processed_through') != date or lg.get('official_through') != date: bad.append('signals ledger processed_through %s / official_through %s != %s' % (lg.get('processed_through'), lg.get('official_through'), date))
@@ -97,4 +106,6 @@ def main(root, date):
     if bad: print('FAIL', len(bad), bad[:12]); sys.exit(1)
     print('close-build checks ok')
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('date'); ap.add_argument('--root', default='.'); a = ap.parse_args(); main(os.path.abspath(a.root), a.date)
+    ap = argparse.ArgumentParser(); ap.add_argument('date'); ap.add_argument('--root', default='.')
+    ap.add_argument('--store-only', action='store_true', help='the store gate only: the analysis checks run after the store commit')
+    a = ap.parse_args(); main(os.path.abspath(a.root), a.date, a.store_only)
