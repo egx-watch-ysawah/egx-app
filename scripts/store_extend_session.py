@@ -380,6 +380,26 @@ if __name__ == '__main__':
             print('repair cannot run: no fetch file at %r - that is a build fault, not a per-code outcome' % (a.fetch,))
             sys.exit(4)
         res = repair_codes(root, [c.strip().upper() for c in a.codes.split(',') if c.strip()], a.fetch, a.dry)
+        # THE SET IT DERIVED, WHAT IT DID WITH EACH, AND THAT IT RAN - on every run, filled or not (main, 22 Dec 2026).
+        # A soft failure must not be silent: QA read nine byte-identical stores and could not tell a repair that found
+        # nothing from a repair that never ran, because both printed the same nothing. A step that cannot block the
+        # build must be able to say what it did, or it becomes invisible by design.
+        filled_codes = sum(1 for v in res.values() if v.get('filled'))
+        blocked = [(c, v['blocked']) for c, v in sorted(res.items()) if v.get('blocked')]
+        if res:
+            line = 'repair: %d code(s) in the derived set, %d filled, %d blocked%s' % (
+                len(res), filled_codes, len(blocked),
+                (' (' + ', '.join('%s %s' % (c, b) for c, b in blocked) + ')') if blocked else '')
+        else:
+            line = 'repair: 0 codes in the derived set, nothing to repair'
+        print(line)
+        summary = os.environ.get('GITHUB_STEP_SUMMARY')
+        if summary:
+            try:
+                with open(summary, 'a', encoding='utf8') as f:
+                    f.write('- %s\n' % line)
+            except Exception as e:
+                print('warning: the repair line did not reach the step summary (%s)' % e)
         print(json.dumps(res, ensure_ascii=False, indent=1))
         if not a.dry:
             try:
