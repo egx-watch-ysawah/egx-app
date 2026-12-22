@@ -16,7 +16,14 @@ t('F1 every store file on the session whose last segment is a TradingView close 
 t('F2 no ranges.json row and no slim row carries price_provisional true', Object.values(R.rows).every((r: any) => r.price_provisional !== true) && Object.values(S).every((r: any) => r.price_provisional !== true) && R.counts.price_provisional === 0);
 { const rU = Object.keys(R.rows).filter(k => R.rows[k].price_unconfirmed === true).sort(), sU = Object.keys(S).filter(k => S[k].price_unconfirmed === true).sort();
   t('F3 price_unconfirmed is the same set in ranges.json and slim, and the counts say how many (' + sU.join(' ') + ')', JSON.stringify(rU) === JSON.stringify(sU) && R.counts.price_unconfirmed === sU.length && Object.keys(S).filter(k => S[k].price_provisional === true).length === R.counts.price_provisional, [rU, sU, R.counts.price_unconfirmed]); }
-t('F4 direction_withheld only on price_unconfirmed rows (no near-the-edge withholding left)', Object.keys(R.rows).filter(k => R.rows[k].direction_withheld === true).every(k => R.rows[k].price_unconfirmed === true), Object.keys(R.rows).filter(k => R.rows[k].direction_withheld === true && R.rows[k].price_unconfirmed !== true));
+// F4 protects one property: a direction is never withheld without a named ground, and the row itself names it. There are two
+// grounds and only two - the price is unconfirmed, or the band is withheld - so a row that withholds direction on a confirmed
+// price with a live band still fails here, and so does a row that withholds it and says nothing about why.
+const dw = Object.keys(R.rows).filter(k => R.rows[k].direction_withheld === true);
+const f4bad = dw.filter(k => { const r = R.rows[k], g = r.direction_ground;
+  return !((g === 'price_unconfirmed' && r.price_unconfirmed === true)
+        || (g === 'band_withdrawn' && r.band_withdrawn === true)); });
+t('F4 direction is withheld only for one of two grounds the row carries, each tied to its own evidence - price_unconfirmed with the price flag set, band_withdrawn with the withdrawal flag the band guard writes (got %j)', f4bad.length === 0, f4bad.map(k => [k, R.rows[k].direction_ground, !!R.rows[k].price_unconfirmed, !!R.rows[k].band_withdrawn]));
 { const tv = Object.values(flow).filter((s: any) => s.lastBarSource === 'TradingView');
   t('F5 every TradingView-based stock has volumeFinal true (the tag "الحجم لسه أولي" needs false) (' + tv.length + ' stocks)', tv.length > 0 && tv.every((s: any) => s.volumeFinal === true), tv.filter((s: any) => s.volumeFinal !== true).length); }
 { // A row's date and close must be its own series' last bar: an index that disagrees with its series is a stale close presented as the session's.
