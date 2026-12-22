@@ -15,6 +15,16 @@
 name: close-build
 on:
   workflow_dispatch:
+    # A session the store skipped can be filled by hand, and only in the shape close_build_gate.py --backfill allows:
+    # a past trading day, the store ending on the session immediately before it, and a scan for it built at or after the
+    # 15:30 Cairo settlement. Empty means the gate decides, which is every scheduled run. On 21 December 2026 the store's
+    # 21st was held behind the analysis and never landed, and the next day's run then refused because appending the 22nd
+    # would skip the 21st: this input is how that hole is filled without bridging anything.
+    inputs:
+      session:
+        description: 'Backfill one skipped session (YYYY-MM-DD). Empty: the gate decides.'
+        required: false
+        default: ''
   schedule:
     - cron: "40 13,14 * * 0-4"   # 16:40 Cairo (summer, winter)
     - cron: "0 15,16 * * 0-4"    # 18:00 Cairo retry (summer, winter)
@@ -42,7 +52,11 @@ jobs:
       - name: Gate (trading day, 16:40 Cairo or later, not built yet, scan present, no open block issue)
         id: gate
         run: |
-          python3 scripts/close_build_gate.py
+          if [ -n "${{ inputs.session }}" ]; then
+            python3 scripts/close_build_gate.py --backfill "${{ inputs.session }}"
+          else
+            python3 scripts/close_build_gate.py
+          fi
           n=$(gh issue list --label close-build-blocked --state open --json number --jq length 2>/dev/null || echo 0)
           if [ "$n" != "0" ]; then echo "run=false" >> "$GITHUB_OUTPUT"; echo "an open close-build-blocked issue stops the run"; fi
       - uses: actions/setup-node@v4
