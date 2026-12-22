@@ -26,12 +26,12 @@ def band_withheld(root, code):
 def fix_displayed_claim(g, root):
   """A recorded sentence that opens by saying a band is displayed, on a card whose pb record
   withholds that band, contradicts the line the card prints under it: ClosedValuation prints
-  sentence_ar and then pb.no_range_reason_ar, so the reader reads the claim and the withholding in
-  one paragraph (SNFC, MENA, VERT, AIFI, 22 December 2026).
+  sentence_ar and then pb.no_range_reason_ar, so the reader reads «النطاق المعروض …» followed by
+  «مفيش نطاق … متحفظ عليه» in one paragraph (SNFC, MENA, VERT, AIFI, 22 December 2026).
 
   The reason after the claim is kept word for word - it is why the multiple is unusable, and that
-  is worth keeping. Only the claim moves to the past tense, and only on a card whose own record says
-  the band is withheld. A card that carries its band keeps the sentence exactly as written."""
+  is worth keeping. Only the claim is moved to the past tense, and only on a card whose own record
+  says the band is withheld. A card that carries its band keeps the sentence exactly as written."""
   fixed, kept = [], []
   for code in sorted(g['rows']):
     row = g['rows'][code]
