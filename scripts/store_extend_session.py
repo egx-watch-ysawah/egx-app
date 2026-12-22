@@ -292,6 +292,11 @@ def repair_codes(root, codes, fetch, dry=False):
     extra = json.load(open(fetch, encoding='utf8'))['rows'] if fetch else {}
     man = json.load(open(os.path.join(root, 'store/manifest.json'), encoding='utf8'))
     top = max((r.get('as_of') or '' for r in man['rows'] if r.get('status') != 'none'), default='')
+    # No --codes: derive the set from the manifest, so a code that falls behind tomorrow is repaired without anyone
+    # remembering to add it here. A list of nine would be the same fault as a list of three codes.
+    if not codes:
+        codes = [r['code'] for r in man['rows']
+                 if r.get('status') != 'none' and (r.get('as_of') or '') and (r.get('as_of') or '') < top]
     out = {}
     for c in codes:
         fp = os.path.join(root, 'store/%s.json' % c)
@@ -325,6 +330,11 @@ def repair_codes(root, codes, fetch, dry=False):
             f['bars'] = (f['bars'] + [b])[-KEEP:]
             f['as_of'] = sess
             f['bars_count'] = len(f['bars'])
+            # A reconstructed bar must never read like an observed one: the store is a record of what was seen, and a
+            # repair that looks identical to a scan is how the next person loses the distinction. (main, 22 Dec 2026)
+            f['backfilled'] = sorted(set((f.get('backfilled') or []) + [sess]))
+            if isinstance(f.get('continuity'), dict):
+                f['continuity']['backfilled'] = f['backfilled']
             seg = f['segments'][-1]
             seg['to'] = sess; seg['as_of'] = sess; seg['bars'] = seg.get('bars', 0) + 1
             seg['via'] = seg.get('via', '') + ' + repair from the chart fetch'
@@ -332,6 +342,12 @@ def repair_codes(root, codes, fetch, dry=False):
         if filled and not dry:
             open(fp, 'w', encoding='utf8').write(dump(f))
         out[c] = {'filled': filled, 'blocked': blocked, 'as_of_after': f['bars'][-1][0]}
+        # One line per code, always: a code that filled nothing says so with the session and the guard that stopped it,
+        # so an empty result cannot read like a success.
+        print('repair %-6s filled %d%s%s' % (
+            c, len(filled),
+            (' (' + ' '.join(x['session'] for x in filled) + ')') if filled else '',
+            (', blocked: ' + blocked) if blocked else ', now at %s' % f['bars'][-1][0]))
     return out
 
 
@@ -346,8 +362,7 @@ if __name__ == '__main__':
     if a.backfill and not a.codes.strip():
         ap.error('--backfill needs --codes')
     if a.repair:
-        if not a.codes.strip():
-            ap.error('--repair needs --codes')
+        pass
         root = os.path.abspath(a.root)
         res = repair_codes(root, [c.strip().upper() for c in a.codes.split(',') if c.strip()], a.fetch, a.dry)
         print(json.dumps(res, ensure_ascii=False, indent=1))
