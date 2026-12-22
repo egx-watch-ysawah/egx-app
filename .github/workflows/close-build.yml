@@ -87,6 +87,17 @@ jobs:
         run: |
           S="${{ steps.gate.outputs.session }}"
           python3 scripts/store_extend_session.py "$S" --fetch /tmp/tv_fetch.json
+          # A HOLE INSIDE ONE SERIES, FILLED FROM THE SAME FETCH (main, 22 December 2026). The extend above refuses to
+          # append over a hole, which is right, and until today it left no path for a code whose own series has one: on
+          # 22 December nine store files sat frozen while the market advanced to the 21st, because the only repair entry
+          # point - close_build_gate --backfill - validates the store's TOP row and so cannot see a per-code hole at all.
+          # --repair walks each code's own missing sessions oldest first, takes the bar from the fetch this run just
+          # wrote, applies the same two neighbour guards (0.5% agreement with the stored close on the last three
+          # sessions, no more than 12% against the previous close), appends what reconciles and STOPS that code at the
+          # first bar that does not. No --codes: the set is derived from the manifest, so a code that falls behind
+          # tomorrow is repaired without anyone remembering it exists. A filled bar is recorded in the file's
+          # `backfilled` list, so a reconstructed bar never reads as an observed one. The step prints one line per code.
+          python3 scripts/store_extend_session.py "$S" --repair --fetch /tmp/tv_fetch.json
           python3 scripts/final_close_rule.py .
           python3 scripts/store_name_fill.py .   # a store row named with its own ticker takes the Arabic name from company_names.json, so the opportunity scan is not short a name
           node scripts/store_index.mjs
