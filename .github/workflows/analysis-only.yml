@@ -1,0 +1,210 @@
+# Analysis-only: run the after-close analysis for a session the store already holds but the analysis never ran on.
+#
+# The after-close build publishes a session in two halves: the store (steps 1-4, committed by 2b) and the analysis
+# rendered from it (4z3 onwards, committed by 7b/7c). When the first half lands and the second does not, the store
+# carries a session whose cards, ranges and card_status were never rendered from it - 21-22 December 2026 is that
+# state: the store on 2026-12-22, card_status computed_for 2026-12-20. Running close-build again does not repair it,
+# because its gate declines on a store that already holds the session. This workflow is that repair, and it exists as
+# its own file so the publishing workflow is not touched to add it.
+#
+# WHAT DECIDES IT: not a dispatch input. scripts/analysis_only_guard.py reads store/index.json as_of_max and
+# fairvalue/card_status.json computed_for, prints both dates, and allows this run only when the store is AHEAD of the
+# analysis. Equal dates mean the build already ran and the workflow stops; a card_status ahead of the store is refused,
+# because rendering an analysis for a session the store does not hold is the same fault from the other end.
+#
+# WHAT IT RUNS: 4z3, 5, 5a, 7a, 7a2, 7b, 7c and nothing else. No store step, no flow or signals step, no index or peer
+# pull (the peer scan is a live read and this run has no session to pull it for), no data commit (6/6b): the store is
+# already published, so the only thing this run may commit is the analysis rendered from it.
+#
+# KEEPING IT HONEST: the step bodies below are copied from close-build.yml verbatim apart from the `if:` line and the
+# session reference. When a step changes there it has to change here, or the two paths drift and the repair stops
+# producing what the build produces. The only structural differences are the guard, and 7b no longer waiting on
+# steps.commit_data (this run has no data commit to wait for).
+name: analysis-only
+on:
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency:
+  group: analysis-only
+  cancel-in-progress: false
+jobs:
+  analysis:
+    if: vars.TV_FETCH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      # The guard is the first thing that runs and the only thing that decides. It prints both dates on one line in the
+      # run log and in the step summary, so a run that does the analysis says which session it did and which store it
+      # read. Exit 0 = due (session=DATE on the last line), 1 = nothing to do, 2 = refused.
+      - name: Guard (store top ahead of card_status computed_for, both dates printed)
+        id: guard
+        run: python3 scripts/analysis_only_guard.py
+      - name: Install
+        if: steps.guard.outputs.analysis_only == 'true'
+        run: |
+          pip install pandas==2.3.3 numpy==2.2.6
+          npm install --no-audit --no-fund --silent
+          npm install --no-save --no-audit --no-fund --silent tsx
+
+      - name: 4z3. card_status regenerates for the session being published; an unsound file is flagged and kept out of the data commit (gate 4z3g)
+        if: ${{ !cancelled() && steps.guard.outputs.analysis_only == 'true' }}
+        continue-on-error: true
+        run: |
+          # Fail-safe: the flag is written BEFORE the generator runs and removed only when the file passes, so a crash
+          # in the generator keeps card_status out of the data commit instead of carrying an unsound file.
+          S="${{ steps.guard.outputs.session }}"
+          echo unsound > /tmp/card_status_unsound
+          python3 scripts/card_status_gen.py . --write
+          # computed_for must EQUAL the session being published, not merely be present: a card_status dated to another
+          # session is the stale-gate fault the equality existed to catch (independent review, 18 Dec 2026).
+          python3 -c "import json,sys;d=json.load(open('fairvalue/card_status.json',encoding='utf8'));assert d.get('computed_for')=='$S','computed_for %r is not the session %r'%(d.get('computed_for'),'$S');assert d.get('rows') and d.get('counts'),'no rows or counts';print('card_status: computed_for %s, %d rows, counts %s'%(d['computed_for'],len(d['rows']),json.dumps(d['counts'],sort_keys=True)))" && rm -f /tmp/card_status_unsound || echo "::error::card_status.json is not sound for session $S; it is kept out of the data commit and 4z3g fails the run"
+
+      - name: 5. Ranges, pb cards, slim, multiples
+        if: ${{ !cancelled() && steps.guard.outputs.analysis_only == 'true' }}
+        run: |
+          S="${{ steps.guard.outputs.session }}"
+          python3 scripts/pilot_peer_reprice.py "$PWD" > /tmp/pilot_peer.json   # peer multiples from the new close for every enabled stock (fairvalue/peer_reprice_codes.json), before ranges and cards are re-rendered
+          rm -rf /tmp/pb_main && cp -r studies_rest/studies_rest/pb /tmp/pb_main
+          python3 scripts/ranges_reprice.py --root .
+          python3 scripts/band_guard_below.py "$PWD" --write   # a band whose low bound sits three times the market price is not shown. On the row, not the card, so range_withdraw, slim_regen and page_dec_sync carry it to the card, the slim and the page in this same build; the app has hidden these on the card since 11 Dec (BELOW_RATIO_GUARD), so the row is the thing that disagreed with the screen. Judges the card's price when the row carries none, and records which price it judged and where it came from
+          python3 scripts/pb_reprice.py "$PWD" --selftest   # the hold_only fixture, before the reprice it protects: a no_range card in HOLD_ONLY_FIX must not throw, must keep its sentence and must log the skip. It constructs the state instead of waiting for a build to reproduce it, and 20 December 2026 is why - AMPI and LUTS carried «مفيش نطاق لسهم ...» headlines after the withheld-band pass, line 190 assumed «السعر <number>», and step 5 stopped with AttributeError, which kept the store on 17 December for a whole session
+          python3 scripts/pb_reprice.py "$PWD"
+          python3 scripts/pb_restore_lines.py /tmp/pb_main studies_rest/studies_rest/pb
+          python3 scripts/band_text_sync.py "$PWD" /tmp/pb_main   # a sentence that quotes the band the card used to carry follows the ranges.json band the card now prints (one band per card)
+          python3 scripts/rights_range_sync.py "$PWD"   # pre_bonus_range and post_bonus_range of a pending rights issue are derived from the band the card prints, never stored
+          python3 scripts/range_withdraw.py "$PWD"   # a card prints no band the plan row no longer carries: ranges.json's stored_range is the memory of a withdrawn band, not the band, and six cards were printing it as live
+          python3 scripts/sensitivity_price_sync.py "$PWD"   # "والسعر عليها X مرة" in pb sensitivity.label_ar follows the repriced price (pilot_peer_reprice runs before the price moves)
+          python3 scripts/headline_price_sync.py "$PWD"   # headline "السعر X" = pb price (2 decimals from stored, real tick decimals below 1); cards whose template is not rendered by pb_reprice kept the old close price
+          python3 scripts/headline_guard.py "$PWD"   # a card prints no position claim the live price contradicts: the headline is withdrawn, the card keeps its lines, and the log names both numbers and both dates. Reports, never fails the build
+          python3 scripts/unconfirmed_flags.py "$PWD" "$S"
+          python3 scripts/price_only_sync.py "$PWD"   # a card price follows the store close whatever the range does (withheld, no base, hand reason, no range); ranges_reprice and pb_reprice both skip those rows
+          python3 scripts/range_withdraw.py "$PWD"   # the guard sentence names the card's own price, so it is re-aligned after a price that moved above it; idempotent, and it changes nothing on a card whose price did not move
+          python3 scripts/pages_price_sync.py "$PWD"   # study pages follow the card prices the same build wrote, so a page can never sit on an older close than its card
+          python3 scripts/page_dec_sync.py "$PWD"   # a page's price sentence is its card's: a band range_withdraw took off the card above stops printing on the page in the SAME build. The 4z2 gate runs before step 5, so it cannot see a band this step withdraws; without this line APSW, SPIN and TWSA kept printing a withdrawn band for a session
+          python3 scripts/slim_regen.py "$PWD"
+          python3 scripts/card_status_gen.py "$PWD" --session "$S" --write   # the withhold gate is computed from the session being published, not read from a hand-maintained file: card_status.json carried close_date 2026-11-30 on every row and nine stocks were withheld on decisions eight sessions old
+          python3 scripts/csag_close_step.py "$PWD" "$S"   # CSAG is a hold-type row: moves its price, headline and slim row to the session close (warns and leaves it when the price leaves the lowest 15 percent of the band)
+          python3 scripts/market_multiple_card.py --root . --out /tmp/mmc_full.json
+          python3 scripts/mmc_refresh.py . /tmp/mmc_full.json scripts/v19_strip_dto.py
+          # The 30-session line on the index rows, rebuilt from store/index.json every session. It does not halt the build:
+          # Youssef's rule is that the nightly build keeps, flags, logs and never halts. A failure here is recorded as an
+          # error annotation and in the run summary, and the page gate is the real protection: a row draws no line when the
+          # spark file is older than that row's own close, so a failed regen shows an absent line and a dated sentence, not
+          # a six-week-old line drawn as if it were today.
+          python3 scripts/spark_regen.py "$PWD" || { echo "::error title=spark regen::idx/spark.json was not rebuilt for this session; index rows will draw no line where the file is behind their close"; echo "- **idx/spark.json not rebuilt this session**: spark_regen failed, so the index rows draw no line where the spark file is behind the row close. The failure is logged above." >> "$GITHUB_STEP_SUMMARY"; }
+      # A line the reprice could not author is stated here, in the run log and in the step summary, instead of being
+      # left to a count of a log key that dies with the runner. Reports, never fails the build: a missing log is said
+      # out loud as unknown, and no reporting step may take today's close down.
+
+      - name: 5a. Frozen card lines (every line the reprice kept instead of re-rendering it, with the text that stayed)
+        if: ${{ !cancelled() && steps.guard.outputs.analysis_only == 'true' }}
+        continue-on-error: true
+        run: |
+          # The counts are also written into the tree: a count that lives only inside a run cannot be audited on a
+          # day the build did not run, and those are the days the question gets asked.
+          python3 scripts/pb_skip_report.py /tmp/pb_reprice_log.json fairvalue/pb_reprice_skips.json | tee /tmp/pb_skip_report.md
+          cat /tmp/pb_skip_report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 7a. Card tests, exit code and assertion count per suite, and a suite that asserts nothing fails the build, and with --verdict a red one does too
+        if: ${{ !cancelled() && steps.guard.outputs.analysis_only == 'true' }}
+        run: python3 scripts/card_test_gate.py --verdict
+      # Its own step, and it gates: the whole defect was a guard with no reader and a gate that cannot fail, so a
+      # narrow check that names codes must not live inside the gate above, which reports a red suite and moves on.
+
+      - name: 7a2. A missing list cannot state a policy (gating)
+        if: ${{ !cancelled() && steps.guard.outputs.analysis_only == 'true' }}
+        run: npx tsx test_missing_policy.mts
+
+      # The half that is missing. In close-build this is 6b; here there is no store to publish, so what this commit
+      # carries is exactly the analysis rendered from the store session the guard named: the ranges and the inputs the
+      # cards are built from, the slim, card_status, and the frozen-line record. It runs BEFORE 7b on purpose: 7b
+      # resets these paths out of the index because in close-build the data commit decides them, and here nothing else
+      # will. Same hold as 6b on an unsound card_status, and the same push-retry shape.
+      - name: 6b'. Commit the analysis outputs (the store is already published; this is the half that never landed)
+        id: commit_analysis
+        if: ${{ !cancelled() && steps.guard.outputs.analysis_only == 'true' }}
+        run: |
+          S="${{ steps.guard.outputs.session }}"
+          git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
+          for p in fairvalue/ranges.json fairvalue/inputs.json fairvalue/ui_inputs.json fairvalue/pb_reprice_skips.json \
+                   fairvalue/ranges_slim.json; do
+            [ -e "$p" ] && git add "$p"
+          done
+          if [ -f /tmp/card_status_unsound ]; then echo "card_status held out of the analysis commit (unsound)"; else git add fairvalue/card_status.json 2>/dev/null || true; fi
+          git diff --cached --quiet && { echo "nothing changed in the analysis"; exit 0; }
+          git commit -q -m "analysis: close build $S (store already published; analysis-only)"
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
+          echo "push failed 3 times"; exit 1
+
+      - name: 7b. Commit and push the card text (whatever the card and page checks decided)
+        if: ${{ !cancelled() && steps.guard.outputs.analysis_only == 'true' }}
+        id: commit_cards
+        # !cancelled(), not success(): the card text is what the build just wrote, and a red text assertion must not
+        # cost the whole card set. On 14 Dec 2026 two assertions (PP21 COSG, PP25 MEPA) failed on a stale price-to-book
+        # multiple inside a sentence, and because this step sat behind them, 221 regenerated cards were never committed
+        # while the data commit had already gone through - the site served 14 December data with 10 December cards.
+        # Same rule as 7c: the record lands, and the run still goes red so the assertion keeps its teeth.
+        # ...but only when the data commit happened (21 Dec 2026, after run #83). On 20 December the data checks failed,
+        # 6b was skipped, and this step still committed card text rendered from the ranges.json that was never committed:
+        # the card landed with the new band and the previous session's range. MASR printed «من 1.57 لـ 1.83 مرة» against
+        # a base of 6.2916 beside a range of 9.75-11.32 - the old band times the base, four sessions apart from its own
+        # band. Text rendered from data that did not land is not text this build can stand behind, so when 6b is skipped
+        # the card text waits with it. A text-assertion failure still lands, which is what the paragraph above protects.
+        run: |
+          S="${{ steps.guard.outputs.session }}"
+          git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
+          # Card text only, by POSITIVE ALLOWLIST. A broad `git add fairvalue` puts back whatever the data commit held
+          # out (ranges_slim.json, card_status.json, the signals files) and defeats the hold, so every path that may be
+          # staged here is named. Anything added to the card-text set has to be added to this list deliberately.
+          git add studies_rest 2>/dev/null || true
+          for f in fairvalue/card_templates.json fairvalue/market_multiple_cards.json fairvalue/headline_withdrawn.json \
+                   fairvalue/mmc_recorded_reasons.json fairvalue/peer_name_map.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          # Belt and braces: the files the data commit decides are never staged from here, whatever the allowlist grows to.
+          git reset -q -- fairvalue/ranges_slim.json fairvalue/card_status.json fairvalue/ranges.json \
+            fairvalue/inputs.json fairvalue/ui_inputs.json signals_live_ledger.json signals_prelim.json \
+            signals_votes_intraday.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json 2>/dev/null || true
+          git diff --cached --quiet && { echo "nothing changed in the card text"; exit 0; }
+          git commit -q -m "cards: close build $S"
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
+          echo "push failed 3 times"; exit 1
+      # The withdrawal record must not depend on a stage that can fail. It runs after the data commit and after 7b,
+      # whatever step 7 decided (!cancelled(), not success()), reads the cards as the build left them in the working
+      # tree, and commits ONLY fairvalue/withdrawal_log.json in a commit of its own. A night the card checks refuse the
+      # card text still lands the record. It is not continue-on-error: a crash in it turns the run red, and nothing
+      # after it is held (step 8 and the issue steps use !cancelled() / failure()). Caveat, on purpose: on a night 7b
+      # is held, the log says a card was withdrawn that the site has not yet published; the log records what the
+      # build computed, and the run summary of step 7 says whether the card text went out.
+
+      - name: 7c. The withdrawal log, its own commit, whatever the card checks did
+        if: ${{ !cancelled() && steps.guard.outputs.analysis_only == 'true' }}
+        id: wwatch
+        run: |
+          S="${{ steps.guard.outputs.session }}"
+          python3 scripts/withdrawal_watch.py .
+          git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
+          git add fairvalue/withdrawal_log.json
+          git diff --cached --quiet && { echo "withdrawal log unchanged"; exit 0; }
+          git commit -q -m "withdrawals: close build $S" -- fairvalue/withdrawal_log.json
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
+          echo "push failed 3 times"; exit 1
+      # A gate whose job is to shout about stale cards must run whether or not the card checks passed. It used to
+      # sit behind step 7 with the same condition as everything else, so on 10 Dec 2026 the card checks refused two
+      # card texts and skipped the gate that exists to report exactly that: the data went live with yesterday's cards
+      # and nothing shouted. Its condition now names the data commit, not the card steps: if the data published, the
+      # cards are checked against it whatever step 7 decided, and if the data did not publish there is nothing live to
+      # shout about. The card commit below step 7 still waits for the card checks, on purpose: refused card text is not
+      # published. Fails the run visibly when a card with store bars is not on the latest store close (cards with no
+      # store bars never fail it).
