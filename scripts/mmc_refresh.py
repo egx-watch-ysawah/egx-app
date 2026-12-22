@@ -6,6 +6,47 @@ Usage: python3 scripts/mmc_refresh.py <root> <full_json> <strip_script>"""
 import json, sys, os, importlib.util
 
 RECORDED = 'fairvalue/mmc_recorded_reasons.json'
+PB_DIR = 'studies_rest/studies_rest/pb'
+DISPLAYED_CLAIM = 'النطاق المعروض'
+DISPLAYED_PAST = 'النطاق اللي كان معروض'
+
+
+def band_withheld(root, code):
+  """True when the card's own pb record says the band is not shown."""
+  path = os.path.join(root, PB_DIR, code + '.json')
+  if not os.path.exists(path):
+    return False
+  try:
+    d = json.load(open(path, encoding='utf8'))
+  except Exception:
+    return False
+  return d.get('status') == 'no_range' or str(d.get('range_state') or '').startswith('withheld_')
+
+
+def fix_displayed_claim(g, root):
+  """A recorded sentence that opens by saying a band is displayed, on a card whose pb record
+  withholds that band, contradicts the line the card prints under it: ClosedValuation prints
+  sentence_ar and then pb.no_range_reason_ar, so the reader reads the claim and the withholding in
+  one paragraph (SNFC, MENA, VERT, AIFI, 22 December 2026).
+
+  The reason after the claim is kept word for word - it is why the multiple is unusable, and that
+  is worth keeping. Only the claim moves to the past tense, and only on a card whose own record says
+  the band is withheld. A card that carries its band keeps the sentence exactly as written."""
+  fixed, kept = [], []
+  for code in sorted(g['rows']):
+    row = g['rows'][code]
+    sent = row.get('sentence_ar') or ''
+    if DISPLAYED_CLAIM not in sent:
+      continue
+    if band_withheld(root, code):
+      row['sentence_ar'] = sent.replace(DISPLAYED_CLAIM, DISPLAYED_PAST, 1)
+      fixed.append(code)
+    else:
+      kept.append(code)
+  print('displayed-band claim: %d rewritten on a withheld card (%s); %d left as written on a card that carries its band (%s)'
+        % (len(fixed), ' '.join(fixed) or '-', len(kept), ' '.join(kept) or '-'))
+  return fixed, kept
+
 
 
 def apply_recorded(g, root):
@@ -42,6 +83,7 @@ def build(root, full, stripp):
   s = importlib.util.module_from_spec(sp); sp.loader.exec_module(s)
   g = s.strip(full); g['rows'].pop('MEPA', None)
   applied, missing = apply_recorded(g, root)
+  fix_displayed_claim(g, root)
   mm = [c for c, r in g['rows'].items() if r.get('state') == 'market_multiple' and (r.get('sentence_ar') or '').strip()]
   print('served: %d rows, %d market_multiple carrying a sentence (%s)' % (len(g['rows']), len(mm), ' '.join(sorted(mm))))
   return g, applied, missing
