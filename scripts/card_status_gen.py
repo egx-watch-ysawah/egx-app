@@ -91,6 +91,11 @@ BIG_LEG = 1.0             # a leg that at least doubles the price
 PRICE_OVER_HIGH = 2.0     # the recorded valuation hold: more than twice the computed high
 
 
+# The two state words a held card can print. What was withheld is named, not generalised: a band that was withdrawn
+# is not a stopped valuation, and a reader who sees the first asks why while the second is not a why (main, 22 Dec 2026).
+WORD_BAND = 'النطاق موقوف'
+WORD_VALUATION = 'التقييم موقوف'
+
 def load(path):
     with open(path, encoding='utf8') as f:
         return json.load(f)
@@ -371,7 +376,8 @@ def withdrawal_state(root):
         cur = out.get(code)
         if cur is None or date >= cur['date']:
             out[code] = {'date': date, 'event': e.get('event') or 'withdrawn',
-                         'returns_when': (e.get('returns_when') or '').strip()}
+                         'returns_when': (e.get('returns_when') or '').strip(),
+                         'headline': (e.get('headline') or '').strip()}
     for code, w in out.items():
         w['resolved'] = w['event'] != 'withdrawn'
     return out
@@ -499,7 +505,12 @@ def generate(root, session, base):
         row['status'] = 'withhold'
         row['card_release'] = 'withheld'
         row['condition'] = {'name': 'band_withdrawn', 'kind': 'stock', 'level': 'band', 'holds': True,
-                            'because': because}
+                            'because': because,
+                            # the badge is generated from this condition, not from the stock's newest disclosure line
+                            # (main, 22 Dec 2026): a band that was withdrawn is not a stopped valuation, and the reason
+                            # is the one the withdrawal log recorded for this code, not whatever else is on the stock.
+                            'word_ar': WORD_BAND,
+                            'why_ar': w.get('headline') or None}
         if not row.get('settles'):
             row['settles'] = w['returns_when'] or (('the reason %r is answered' % reason) if reason else None)
         log_applied.append(code)
