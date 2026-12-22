@@ -97,6 +97,11 @@ jobs:
           # first bar that does not. No --codes: the set is derived from the manifest, so a code that falls behind
           # tomorrow is repaired without anyone remembering it exists. A filled bar is recorded in the file's
           # `backfilled` list, so a reconstructed bar never reads as an observed one. The step prints one line per code.
+          # IT FAILS SOFT AND LOUD, BY DESIGN (main, 22 Dec 2026): a code that throws becomes that code's blocked line and
+          # the loop carries on, because by this point the store is already as good as the run made it, and a repair that
+          # can block the thing it is recovering would cost 228 cards their publish to protect nine holes. The run fails
+          # only if the repair cannot run at all - a missing fetch file, the mode erroring - because that is a build
+          # fault rather than a per-code outcome. One code failing is data; the step failing is a bug.
           python3 scripts/store_extend_session.py "$S" --repair --fetch /tmp/tv_fetch.json
           python3 scripts/final_close_rule.py .
           python3 scripts/store_name_fill.py .   # a store row named with its own ticker takes the Arabic name from company_names.json, so the opportunity scan is not short a name
