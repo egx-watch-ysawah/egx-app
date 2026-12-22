@@ -186,6 +186,15 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
             open(f, 'wb').write(_dump_like(d2, raw0, d)); log.setdefault('band_only_no_price', []).append(code)
         continue
     t = T.get(code) or {}
+    # A card the reprice cannot attempt at all used to leave no trace: it was neither written nor kept, so it appeared
+    # nowhere and the report read like a card set with nothing to say about it. A log that carries only failures cannot
+    # be told apart from a system with no failures, so the cards that were never attempted are recorded with their own
+    # outcome and their own reason - never repaired here, only said. (main, 21-22 Dec 2026)
+    if not t:
+        _skip(log, code, 'whole_card', None, 'no_template_row', '', '', 'nothing_attempted')
+    elif not (t.get('fields') or {}):
+        _skip(log, code, 'whole_card', None, 'hold_only' if t.get('state') == 'hold_only' else 'no_fields_in_template',
+              '', '', 'nothing_attempted')
     d2 = dict(d); d2['range'] = ct.aligned_range(root, inp, code, d)
     if d2['range'] and d2['range'] != d.get('range'): d['range'] = dict(d2['range'])   # the card prints the ranges.json band, never its own copy
     p = r['price']; c = ct.ctx_of(d2, inp.get(code), p, r['price_date'])
@@ -339,9 +348,14 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
 print({k: len(v) for k, v in log.items()})
 _oc = {}
 for _e in log['skipped_roundtrip']: _oc[_e.get('outcome') or 'kept'] = _oc.get(_e.get('outcome') or 'kept', 0) + 1
+_na = [e for e in log['skipped_roundtrip'] if (e.get('outcome') or 'kept') == 'nothing_attempted']
+_fr = [e for e in log['skipped_roundtrip'] if (e.get('outcome') or 'kept') != 'nothing_attempted']
 print('pb reprice: %d card line(s) the template does not reproduce: %d written, %d kept, %d blocked, across %d card(s)'
-      % (len(log['skipped_roundtrip']), _oc.get('written', 0), _oc.get('kept', 0), _oc.get('blocked', 0),
-         len({e['code'] for e in log['skipped_roundtrip']})))
+      % (len(_fr), _oc.get('written', 0), _oc.get('kept', 0), _oc.get('blocked', 0),
+         len({e['code'] for e in _fr})))
+if _na:
+    print('   and %d card(s) the reprice never reached, so no line could be written or kept: %s'
+          % (len({e['code'] for e in _na}), ' '.join(sorted({e['code'] for e in _na}))))
 _rc = {}
 for _e in log['skipped_roundtrip']: _rc[_e.get('reason') or 'unknown'] = _rc.get(_e.get('reason') or 'unknown', 0) + 1
 if _rc:
