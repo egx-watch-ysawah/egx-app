@@ -51,11 +51,30 @@ const useStoreRows = (): Record<string, any> | null => {
   useEffect(() => { let on = true; loadStoreIndex().then((si: any) => { if (on && si && si.rows && typeof si.rows === 'object') setM(si.rows); }); return () => { on = false; }; }, []);
   return m;
 };
+// A row with no price carries its own date. The reason «آخر إقفال مرجعي عندنا أقدم من 5 جلسات» names no date, so a reader
+// has to open the card to learn when that close was. The date is the card's own price_date, the same number the stock page
+// prints, fetched only for the codes whose reason is about an old close - so the row and the card cannot disagree.
+// (main, 22 Dec 2026: a statement carries its own date; a row that borrows one is one refactor away from carrying none.)
+const dmShort = (iso: string) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? m[3] + '/' + m[2] : ''; };
+const DATE_REASONS = new Set(['study_close_too_old', 'old_close', 'no_study_close']);
+const useHeldDates = (lpf: any): Record<string, string> => {
+  const codes = useMemo(() => { const hb = (lpf && lpf.held_back) || {}; return Object.keys(hb).filter((c) => DATE_REASONS.has(hb[c])).sort(); }, [lpf]);
+  const [m, setM] = useState<Record<string, string>>({});
+  const key = codes.join(',');
+  useEffect(() => {
+    if (!codes.length) return; let on = true;
+    Promise.all(codes.map((c) => fetch('studies_rest/studies_rest/pb/' + c + '.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)))
+      .then((list) => { if (!on) return; const o: Record<string, string> = {}; list.forEach((d: any) => { const k = d && d.code ? String(d.code).toUpperCase() : ''; if (k && typeof d.price_date === 'string' && d.price_date) o[k] = d.price_date; }); setM(o); });
+    return () => { on = false; };
+  }, [key]);
+  return m;
+};
 export function OthersList() {
   const lpf = useLivePrices(); const store = useLiveStore();
   const nty = useNty();
   const sv = useSV();
   const sIdx = useStoreRows();
+  const hd = useHeldDates(lpf);
   const d0: Data | null = null; const err = true; // rows come from the shared live_prices.json store only
   const [q, setQ] = useState('');
   const U = useUni();
@@ -135,7 +154,7 @@ export function OthersList() {
     {rows.length === 0 && <p className="eg-note">مفيش سهم بالاسم ده في الأسهم الباقية. جرب EGX 30 أو EGX 70.</p>}
     {rows.slice(0, cap).map(r => { const sr = sv && sv.rows[r.symbol]; const nt = !!(nty && nty[r.symbol]); const lag = !nt && sr && sr.status === 'feed_lag'; const sx = !nt && !lag && sr && typeof sr.last_close === 'number'; const npx = !nt && !lag && !sx && !(r.last_price > 0); const nl = !!(sr && sr.status === 'new_listing'); const st = (r as any)._q && (r as any)._q.lt && !nt && !sx ? 'آخر سعر تداول (مش بالضرورة النهارده)' : nt ? (nl ? 'إدراج جديد' : '') : npx ? '' : lag ? 'بيانات متأخرة' : sx ? (sr.status === 'temporary_listing_sme' ? 'مقيد مؤقتًا (SME)' : sv.lab(r.symbol)) : status(r); const unv = !nt && !sx && !npx && !!(r as any)._nq; const wild = !nt && !sx && !npx && (!!(r as any)._over || wildRow(lpf, r.symbol, r.change_percent)); const hid = nt || sx || npx || wild || unv; const rq = (r as any)._q; return <ListRow key={r.symbol} to={'/s/' + r.symbol} name={NMO[r.symbol] || r.name_ar || r.name_en} code={/^EGS/i.test(r.symbol) ? '' : r.symbol} /* The day-range bar needs an intraday low and high from the same source as the price in the same row. The prices here come from live_prices.json (TradingView), which carries price, change, chg_abs, prev and volume and no low/high; the row's low/high are the Starta snapshot, so drawing the bar would put a Starta range beside a TradingView price. To fill the gap the live file itself has to carry the day's low and high from the same read, not a second source.
        The status badge prints only when there is a status: an empty status used to fall back to a fixed phrase on every healthy row. */
-      badge={st ? { t: st, tone: 'gr' } : null} spark={hid || (r as any)._fs || (rq && rq.src !== 'Starta Markets') ? undefined : <DayRange lo={r.low} hi={r.high} last={r.last_price} />} price={nt || wild || unv ? undefined : sx ? <>{unitPx(sv, r.symbol, sr.last_close)}</> : r.last_price != null ? unitPx(sv, r.symbol, fmt(r.last_price)) : fmt(r.last_price)} chg={hid ? null : pctOf(r)} na={nt ? (nl ? 'إدراج جديد، مفيش سعر عندنا' : 'مقيد مؤقتًا ولسه ماتداولش') : npx ? (noPriceWhyAr(lpf, r.symbol) ? 'مفيش سعر: ' + noPriceWhyAr(lpf, r.symbol) : 'مفيش سعر عندنا دلوقتي') : wild ? 'حركة اليوم أكبر من حد التداول، فمش بنعرض السعر ولا النسبة' : unv ? 'مفيش سعر متأكد منه دلوقتي' : undefined} volLine={hid ? (sx && sr.status === 'temporary_listing_sme' && sr.last_close_as_of ? <span style={{ fontSize: 11, color: '#a5aab2', whiteSpace: 'normal' }}>بيانات المصدر <bdi style={{ whiteSpace: 'nowrap' }}>{arD(sr.last_close_as_of)}</bdi></span> : undefined) : <span className="ls-c1"><bdi dir="ltr">{(r as any)._vn ? '-' : big(r.volume || 0)}</bdi> <bdi>سهم</bdi></span>} extra={!hid && pctOf(r) == null && r.last_price > 0 && prevMismatch(r.symbol) ? <em className="eg-note" style={{ fontStyle: 'normal', fontSize: 12 }}>من غير نسبة، لأن إقفال المصدر مش مطابق لآخر إقفال عندنا</em> : undefined} />; })}
+      badge={st ? { t: st, tone: 'gr' } : null} spark={hid || (r as any)._fs || (rq && rq.src !== 'Starta Markets') ? undefined : <DayRange lo={r.low} hi={r.high} last={r.last_price} />} price={nt || wild || unv ? undefined : sx ? <>{unitPx(sv, r.symbol, sr.last_close)}</> : r.last_price != null ? unitPx(sv, r.symbol, fmt(r.last_price)) : fmt(r.last_price)} chg={hid ? null : pctOf(r)} na={nt ? (nl ? 'إدراج جديد، مفيش سعر عندنا' : 'مقيد مؤقتًا ولسه ماتداولش') : npx ? (hd[r.symbol] ? 'مفيش سعر: آخر إقفال ' + dmShort(hd[r.symbol]) : noPriceWhyAr(lpf, r.symbol) ? 'مفيش سعر: ' + noPriceWhyAr(lpf, r.symbol) : 'مفيش سعر عندنا دلوقتي') : wild ? 'حركة اليوم أكبر من حد التداول، فمش بنعرض السعر ولا النسبة' : unv ? 'مفيش سعر متأكد منه دلوقتي' : undefined} volLine={hid ? (sx && sr.status === 'temporary_listing_sme' && sr.last_close_as_of ? <span style={{ fontSize: 11, color: '#a5aab2', whiteSpace: 'normal' }}>بيانات المصدر <bdi style={{ whiteSpace: 'nowrap' }}>{arD(sr.last_close_as_of)}</bdi></span> : undefined) : <span className="ls-c1"><bdi dir="ltr">{(r as any)._vn ? '-' : big(r.volume || 0)}</bdi> <bdi>سهم</bdi></span>} extra={!hid && pctOf(r) == null && r.last_price > 0 && prevMismatch(r.symbol) ? <em className="eg-note" style={{ fontStyle: 'normal', fontSize: 12 }}>من غير نسبة، لأن إقفال المصدر مش مطابق لآخر إقفال عندنا</em> : undefined} />; })}
     {rows.length > cap && <p className="eg-note">معروض أول {cap} سهم. اكتب في البحث عشان توصل لباقي الأسهم.</p>}
   </div>;
 }
