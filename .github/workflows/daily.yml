@@ -144,7 +144,11 @@ jobs:
           python3 scripts/card_number_basis_check.py . --baseline fairvalue/card_number_baseline.json || true
           python3 scripts/card_number_basis_check.py . --baseline fairvalue/card_number_baseline.json --json > /tmp/cardbasis.json || true
           python3 -c "import json;d=json.load(open('/tmp/cardbasis.json'));b=d.get('baseline') or {};print('card number basis: %d sentences, %d literals, %d beyond the baseline (%d entries, empty_by %s)' % (d['sentences_checked'], d['literals_checked'], len(d['findings']), b.get('entries',0), b.get('empty_by')))" >> "$GITHUB_STEP_SUMMARY" || true
+      # ALWAYS, because the night the build breaks is the night this line is needed: without it the step is skipped
+      # whenever an earlier step failed, so the one run that would have said "the store you are about to publish is
+      # older than the last session" is the run that does not reach it. (main, 22 December 2026)
       - name: A build must not publish data older than the last completed session
+        if: always()
         env:
           PUBLISH_GUARD_DATA_STEPS: ${{ steps.refresh.outcome }}
         run: python3 scripts/publish_guard.py .
