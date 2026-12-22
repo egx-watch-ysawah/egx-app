@@ -27,6 +27,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      # The check below is only worth a step if it can still fail: this asserts that the extractor returns paths at
+      # all, that a tree built from its own extraction passes, and that deleting one extracted file makes it exit 1
+      # and name that file. Offline and about a second, so it blocks: a check whose extractor silently stopped
+      # recognising the app's shapes would otherwise pass every night with nothing to check.
+      - name: "The check itself can fail (blocking): extraction non-empty, clean tree passes, a removed file is named"
+        run: python3 test_served_paths.py
       - name: Every runtime fetch must resolve on the published site
         run: |
           BASE="https://egx-watch-ysawah.github.io/egx-app/"
