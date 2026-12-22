@@ -28,6 +28,15 @@ on:
   schedule:
     - cron: "40 13,14 * * 0-4"   # 16:40 Cairo (summer, winter)
     - cron: "0 15,16 * * 0-4"    # 18:00 Cairo retry (summer, winter)
+    # 21 December 2026: A SCHEDULE THAT ENDS BEFORE THE DATA ARRIVES IS A SCHEDULE THAT DEPENDS ON A PERSON. Starta
+    # publishes the session around 19:00 Cairo, and until tonight the last cron was 18:00 - so the store could only
+    # advance if somebody dispatched the workflow by hand. That is exactly what happened on 20 December: the run that
+    # committed the 20 December session (#86, store committed 19:04 Cairo) has event workflow_dispatch, created
+    # 18:59:47 Cairo, not schedule. On 21 December nothing was dispatched, both crons ran early or not at all, and the
+    # app stayed a day behind with no run left to catch it. Two evening crons, not one, because Starta's publication
+    # time is not fixed and a single 19:15 that lands before the bar fails with nothing behind it.
+    - cron: "15 17 * * 0-4"      # 19:15 Cairo (summer, winter): first chance after Starta's evening publication
+    - cron: "30 18 * * 0-4"      # 20:30 Cairo (summer, winter): second evening chance
     # Re-registered 15 December 2026: the two crons above are removed and re-added in this commit so GitHub re-reads the
     # schedule. A byte-identical remove and re-add is not a change and does not re-register anything, so this comment is the
     # change. The crons themselves are unchanged. Last scheduled run before this was #39 on 13 December.
