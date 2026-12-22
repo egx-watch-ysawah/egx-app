@@ -16,7 +16,13 @@ carries the state: withheld, removed, not absent, suspended, waiting for an inpu
 state word is the page asserting or quoting a band it does not print.
 
 The list this prints is the count. Nothing else is.
-Usage: python3 scripts/band_page_guard.py [ROOT]
+Usage: python3 scripts/band_page_guard.py [ROOT] [--check]
+
+--check turns the report into a gate: exit 1 when a hit is not on scripts/band_page_baseline.json,
+or when the count grows past the baseline it records. The baseline may not grow (same rule as
+scripts/caller_allow.json), it names who clears each entry and by when, and a missing baseline file
+fails the check rather than passing it in silence. Without --check the script stays the report it was
+and exits 0, so a person reading the list is not confused by an exit code.
 """
 import glob
 import json
@@ -47,7 +53,9 @@ def strings(node, path=''):
 
 
 def main():
-    root = sys.argv[1] if len(sys.argv) > 1 else '.'
+    check = '--check' in sys.argv[1:]
+    rest = [a for a in sys.argv[1:] if a != '--check']
+    root = rest[0] if rest else '.'
     rows = (json.load(open(os.path.join(root, 'fairvalue/ranges.json'), encoding='utf8')).get('rows') or {})
     withheld = {}
     for code, row in rows.items():
@@ -119,9 +127,44 @@ def main():
     print(json.dumps({'withheld_cards': len(withheld), 'held_cards': len(held),
                       'held_codes_whose_card_still_carries_a_band': held_with_a_band,
                       'codes_judged': len(set(withheld) | set(held)), 'pages_carrying_a_band': len(codes),
-                      'pages': codes, 'hits': len(hits)}, ensure_ascii=False))
+                      'pages': codes, 'hits': len(hits),
+                      'keys': [hit_key(h) for h in hits]}, ensure_ascii=False))
     for h in hits:
         print('  %-6s %-42s %s' % (h['code'], h['field'], h['text'][:180]))
+    if not check:
+        return 0
+    return check_baseline(root, hits)
+
+
+def hit_key(h):
+    return '%s|%s|%s' % (h['code'], h['file'], h['field'])
+
+
+def check_baseline(root, hits):
+    """A gate, not a count. Three ways to fail, and each names what it saw:
+
+    a hit the baseline does not carry (a new page quoting a band its card withholds),
+    a total larger than the baseline's, even if every key is known (a page that gained a second mention),
+    and no baseline file at all - a check that cannot compare is not a check that passed."""
+    path = os.path.join(root, 'scripts', 'band_page_baseline.json')
+    try:
+        base = json.load(open(path, encoding='utf8'))
+    except Exception as e:
+        print('BAND PAGE GUARD: no baseline at scripts/band_page_baseline.json (%s)' % e)
+        return 1
+    known = set(base.get('keys') or [])
+    new = [h for h in hits if hit_key(h) not in known]
+    if new:
+        print('BAND PAGE GUARD FAILED: %d hit(s) not on the baseline' % len(new))
+        for h in new:
+            print('  NEW  %-6s %-42s %s' % (h['code'], h['field'], h['text'][:180]))
+        return 1
+    cap = int(base.get('baseline_hits') or 0)
+    if len(hits) > cap:
+        print('BAND PAGE GUARD FAILED: %d hits against a baseline of %d - the list grew' % (len(hits), cap))
+        return 1
+    print('band page guard: %d hits, every one on the baseline (%d recorded, empty by %s)'
+          % (len(hits), cap, base.get('empty_by') or 'no date'))
     return 0
 
 
