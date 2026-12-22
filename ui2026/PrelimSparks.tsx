@@ -83,7 +83,7 @@ export function PrelimBlock() {
   return <section style={bx} aria-label="شرارة مبدئية">
     <p style={{ margin: 0, fontSize: 17, fontWeight: 700 }}>شرارة مبدئية، مش مؤكدة لحد الإقفال</p>
     <p style={sub}>السهم دخل الشرط أثناء الجلسة: اختراق أعلى إقفال في 60 جلسة، أو RSI نزل تحت 30. الأسعار متأخرة من 15 لـ25 دقيقة (15 دقيقة من المصدر، وبعدها لحد ما الملف يتحدّث)، من مصدر واحد. التأكيد بيتم عند الإقفال، ودي مش شرارة مؤكدة ومش داخلة في العدّاد.</p>
-    <p style={sub}>آخر تحديث للملف: {hm(f.generated_at) ? <bdi dir="ltr">{hm(f.generated_at)}</bdi> : 'مش معروف'}{f.session_date ? <> · جلسة <bdi dir="ltr">{dmy(f.session_date)}</bdi></> : null} · الملف بيتحدّث كل 10 دقايق تقريبًا</p>
+    <p style={sub}>آخر تحديث للملف: {hm(f.generated_at) ? <bdi dir="ltr">{hm(f.generated_at)}</bdi> : 'مش معروف'}{f.session_date ? <> · جلسة <bdi dir="ltr">{dmy(f.session_date)}</bdi></> : null}</p>
     {stale ? <p style={{ ...sub, color: '#fff' }}>الملف قديم (آخر تحديث من أكتر من {STALE_MIN} دقيقة)، فمش بنعرض شرارات مبدئية دلوقتي.</p>
       : !today ? <p style={sub}>الملف ده بتاريخ جلسة تانية، فمش بنعرض منه شرارات.</p>
       : es.length ? es.map(e => <Entry key={e.code + e.rule} e={e} />)
