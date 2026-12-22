@@ -70,15 +70,18 @@ const AR_NAMES: Record<string, string> = {
 const arName = (code: string, name: string) => (/[A-Za-z]{3}/.test(String(name || '')) && AR_NAMES[code]) || name;
 // One read of one file: a missing file (hasFile false or a 404) is a miss and is never retried; a timeout or a network error gets one more try.
 const oneJson = (p: string) => (/^idx\/[A-Z0-9]+\.json$/.test(p) && p !== 'idx/index.json' ? hasFile('idx', p.slice(4, -5)) : Promise.resolve(true)).then(h => { if (!h) throw miss(p); return fetchT(p); }).then(r => { if (!r.ok) throw miss(p); return r.json(); });
-const getJson = (p: string) => p === 'idx/index.json' ? getIndex().then(x => { if (!x) throw new Error(p); return x; }) : cache[p] || (cache[p] = retryOnce(() => oneJson(p)).catch(e => { delete cache[p]; throw e; }));
+const getJson = (p: string, force = false) => p === 'idx/index.json' ? getIndex(force).then(x => { if (!x) throw new Error(p); return x; }) : cache[p] || (cache[p] = retryOnce(() => oneJson(p)).catch(e => { delete cache[p]; throw e; }));
 // slow: the request is still running past the first timeout, so the page says it is retrying instead of showing an empty loading line.
 // net: the last error was a timeout or a network error, not a file that is missing.
-function useJson(p: string) {
+function useJson(p: string, nonce = 0) {
   const [d, setD] = useState<any>(null); const [e, setE] = useState(false); const [sl, setSl] = useState(false); const [nt, setNt] = useState(false);
-  useEffect(() => { let on = true; setSl(false); setNt(false); const t: any = setTimeout(() => { if (on) setSl(true); }, TMO_MS); const end = () => { clearTimeout(t); if (on) setSl(false); };
-    getJson(p).then(x => { if (x && Array.isArray(x.rows)) x.rows.forEach((r: any) => { r.name = arName(r.code, r.name); }); else { const mm = /idx\/([A-Z0-9]+)\.json$/.exec(p); if (x && mm) x.name = arName(mm[1], x.name); } on && setD(x); }).catch((err: any) => { delete cache[p]; if (on) { setE(true); setNt(!(err && err.miss)); } }).then(end);
-    return () => { on = false; clearTimeout(t); }; }, [p]);
-  return [d, e, sl, nt] as const;
+  // sq counts settled attempts. A retry button needs to know when ITS attempt is over, and err alone cannot say that:
+  // err is already true when the retry starts, so a flag cleared on err would clear on the very render that set it.
+  const [sq, setSq] = useState(0);
+  useEffect(() => { let on = true; setSl(false); setNt(false); setE(false); const t: any = setTimeout(() => { if (on) setSl(true); }, TMO_MS); const end = () => { clearTimeout(t); if (on) { setSl(false); setSq(x => x + 1); } };
+    getJson(p, nonce > 0).then(x => { if (x && Array.isArray(x.rows)) x.rows.forEach((r: any) => { r.name = arName(r.code, r.name); }); else { const mm = /idx\/([A-Z0-9]+)\.json$/.exec(p); if (x && mm) x.name = arName(mm[1], x.name); } on && setD(x); }).catch((err: any) => { delete cache[p]; if (on) { setE(true); setNt(!(err && err.miss)); } }).then(end);
+    return () => { on = false; clearTimeout(t); }; }, [p, nonce]);
+  return [d, e, sl, nt, sq] as const;
 }
 // Loading copy for a request that is slow or has failed. One place, so a wording review changes nothing else.
 const SLOW_AR = 'التحميل واخد وقت أطول من المعتاد، وبيحاول تاني...';
@@ -279,13 +282,19 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const cmap = useCurMap();
   const nty = useNty();
   const sv = useSV();
-  const [d0, err, slowL] = useJson('idx/index.json');
+  // «جرب تاني» on the failure line. One press asks for a fresh read rather than the cached failure, and the button
+  // says it is trying again until the read settles either way. Before this the only way out was reopening the app.
+  const [rn, setRn] = useState(0); const [rb, setRb] = useState(false); const sqAt = React.useRef(0);
+  const [d0, err, slowL, , sq] = useJson('idx/index.json', rn);
   const st = useLiveStore(); const lpf = useLivePrices();
   const U = useUni();
   const UNL = useUN();
   const d = React.useMemo(() => overlay(d0, st), [d0, st.feed, st.file]);
   const [sort, setSort] = useState<'val' | 'up' | 'down'>('val');
   const [q, setQ] = useState('');
+  const retryIndex = () => { if (rb) return; setRb(true); sqAt.current = sq; setRn(x => x + 1); };
+  // the button stops saying «بيحاول تاني...» when the attempt it started has settled, not before it starts
+  React.useEffect(() => { if (rb && sq !== sqAt.current) setRb(false); }, [sq, rb]);
   const spk = useSpark(); const tvfL = useTvFile();
   // The store's own row for every listed code. The badge and the dimming read this, not membership in idx/index.json,
   // which only ever held the 30 EGX30 and 69 EGX70 members; without it the other 129 rows borrowed the nearest wording
@@ -294,7 +303,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   React.useEffect(() => { let on = true; loadStoreIndex().then(si => { const r = si && (si as any).rows; if (on && r && typeof r === 'object' && !Array.isArray(r)) setSiRows(r); }).catch(() => {}); return () => { on = false; }; }, []);
   const UN = useUN();
   const title = which === 'egx30' ? 'EGX 30' : 'EGX 70';
-  if (err) return <div className="eg-pad"><h2 className="eg-h">{title}</h2>{which === 'egx30' ? <Ix30 /> : null}<p className="eg-note">مقدرتش أحمل القايمة. جرب تفتح التطبيق تاني.</p></div>;
+  if (err || rb) return <div className="eg-pad"><h2 className="eg-h">{title}</h2>{which === 'egx30' ? <Ix30 /> : null}<p className="eg-note">مقدرتش أحمل القايمة.</p><button type="button" onClick={retryIndex} disabled={rb} style={{ minHeight: 44, minWidth: 44, padding: '0 18px', fontSize: 15, borderRadius: 10, border: '1px solid #2a3442', background: 'transparent', color: 'inherit', cursor: rb ? 'default' : 'pointer', opacity: rb ? 0.6 : 1 }}>{rb ? 'بيحاول تاني...' : 'جرب تاني'}</button></div>;
   if (!d) return <div className="eg-pad"><h2 className="eg-h">{title}</h2>{which === 'egx30' ? <Ix30 /> : null}<p className="eg-note">{slowL ? SLOW_AR : 'بحمّل القايمة...'}</p></div>;
   const nq = normQ(q); const tvcL = tvCov(tvfL, (d.rows || []).filter((r: any) => r.lists && r.lists.includes(which) && r.live && !r.over && r.code !== 'VLMR')); // after the close, rows with a TradingView close row use the stock page wording
   // One rule for the percent a row shows, used by the row and by the count lines so their numbers match: none for restricted or USD rows, rows over the trade limit, rows with no close date outside live, and a single-source zero (it cannot be told from no data).
