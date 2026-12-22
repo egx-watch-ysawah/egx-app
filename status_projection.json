@@ -289,12 +289,10 @@
    "verification": "written 7 Dec 2026 from the withdrawn band's own figures and the rebuild note; Arabic wording proposed, needs a native review"
   },
   "EOSB": {
-   "display": "label_only",
+   "display": "released",
    "dto_row": false,
-   "label_ar": "التقييم مش معروض لحد ما نأكد إقفال السهم من مصدر تاني غير تريدينج فيو. والنطاق جاهز على القيمة الدفترية من قوائم 9 شهور، بس حقوق الملكية صغيرة جدا (12.12 مليون جنيه) وفيها فقرة لفت نظر عن الاستمرارية، فالأساس نفسه محتاج قراية.",
-   "label_short_ar": "التقييم موقوف لحد ما يتأكد إقفال السهم من مصدر تاني.",
-   "state": "sourced_status_no_dto_row",
-   "verification": "written 10 Dec 2026 from the code's own card_status row, study file and the live page; needs a native Arabic read before it ships"
+   "state": "released_by_card_status",
+   "verification": "released by the 20 Dec 2026 close build, so no label is projected: fairvalue/card_status.json carries status release, card_release released and valuation_hold clear, cause historical - the only jump is 2022-03-03, before the window that starts at the first stored bar 2025-03-04 - and store/index.json carries the derived valuation_clear true. The label_only projection written 10 Dec 2026 said the valuation was suspended until the close was confirmed from a second source, which stopped being true when the card was released; both sentences are in git history. The served page prints the study card and its own band sentence, not a label."
   },
   "KWIN": {
    "display": "label_only",
