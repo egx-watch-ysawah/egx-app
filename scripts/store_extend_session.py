@@ -299,10 +299,29 @@ def repair_codes(root, codes, fetch, dry=False):
                  if r.get('status') != 'none' and (r.get('as_of') or '') and (r.get('as_of') or '') < top]
     out = {}
     for c in codes:
+        # ONE CODE FAILING IS DATA, THE STEP FAILING IS A BUG (main, 22 Dec 2026). The repair runs after the extend, so
+        # by the time it is reached the store is already as good as the run made it. A code that throws - a shape it
+        # does not expect, a missing field - becomes that code's blocked line and the loop carries on, because a
+        # recovery that can block the thing it is recovering would cost 228 cards their publish to protect nine holes.
+        try:
+            res = _repair_one(root, c, extra, top, dry)
+        except Exception as e:
+            res = {'filled': [], 'blocked': 'error: %s' % e, 'as_of_after': None}
+        out[c] = res
+        filled, blocked = res['filled'], res['blocked']
+        print('repair %-6s filled %d%s%s' % (
+            c, len(filled),
+            (' (' + ' '.join(x['session'] for x in filled) + ')') if filled else '',
+            (', blocked: ' + blocked) if blocked else ', now at %s' % res['as_of_after']))
+    return out
+
+
+def _repair_one(root, c, extra, top, dry):
+    """One code's repair. Raises only on something the caller turns into that code's blocked line."""
+    if True:
         fp = os.path.join(root, 'store/%s.json' % c)
         if not os.path.exists(fp):
-            out[c] = {'filled': [], 'blocked': 'no store file', 'as_of_after': None}
-            continue
+            return {'filled': [], 'blocked': 'no store file', 'as_of_after': None}
         f = json.load(open(fp, encoding='utf8'))
         rows = {x['date']: x for x in (extra.get(c) or [])}
         filled, blocked = [], None
@@ -341,14 +360,7 @@ def repair_codes(root, codes, fetch, dry=False):
             filled.append({'session': sess, 'close': b[4], 'move_pct': round(mv * 100, 2)})
         if filled and not dry:
             open(fp, 'w', encoding='utf8').write(dump(f))
-        out[c] = {'filled': filled, 'blocked': blocked, 'as_of_after': f['bars'][-1][0]}
-        # One line per code, always: a code that filled nothing says so with the session and the guard that stopped it,
-        # so an empty result cannot read like a success.
-        print('repair %-6s filled %d%s%s' % (
-            c, len(filled),
-            (' (' + ' '.join(x['session'] for x in filled) + ')') if filled else '',
-            (', blocked: ' + blocked) if blocked else ', now at %s' % f['bars'][-1][0]))
-    return out
+        return {'filled': filled, 'blocked': blocked, 'as_of_after': f['bars'][-1][0]}
 
 
 if __name__ == '__main__':
@@ -364,6 +376,9 @@ if __name__ == '__main__':
     if a.repair:
         pass
         root = os.path.abspath(a.root)
+        if not a.fetch or not os.path.exists(a.fetch):
+            print('repair cannot run: no fetch file at %r - that is a build fault, not a per-code outcome' % (a.fetch,))
+            sys.exit(4)
         res = repair_codes(root, [c.strip().upper() for c in a.codes.split(',') if c.strip()], a.fetch, a.dry)
         print(json.dumps(res, ensure_ascii=False, indent=1))
         if not a.dry:
