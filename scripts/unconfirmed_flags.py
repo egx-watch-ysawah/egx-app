@@ -20,7 +20,18 @@ except Exception: _prev = {}
 codes = sorted(set(codes) | {k for k, r in _prev.items() if r.get('price_unconfirmed') and k in I and (I[k].get('date') or '') < SESS and k in R['rows']})
 for k in codes:
     r = R['rows'][k]; r['price_unconfirmed'] = True
-    if r.get('computed') and not r.get('withheld'): r['direction_withheld'] = True
+    # the ground travels with the flag (parent ruling 22 Dec 2026): a withheld direction must say which of the two grounds it
+    # used - a doubtful price here, a withheld band elsewhere - so a reader and a test never infer it from the reason string.
+    if r.get('computed') and not r.get('withheld'):
+        r['direction_withheld'] = True; r['direction_ground'] = 'price_unconfirmed'
+# the other two grounds are named here too, from the row's own evidence, so a withheld direction never travels without
+# saying which one it stands on (parent ruling 22 Dec 2026): a band that was computed and then withdrawn is not the same
+# record as a row that never had a band to point at, and a reader who sees the first will ask why, the second is not a why.
+for k, r in R['rows'].items():
+    if r.get('direction_withheld') is not True or r.get('direction_ground'): continue
+    if r.get('price_unconfirmed') is True: r['direction_ground'] = 'price_unconfirmed'
+    elif r.get('band_withdrawn') is True: r['direction_ground'] = 'band_withdrawn'
+    else: r['direction_ground'] = None
 R['counts']['price_provisional'] = sum(1 for r in R['rows'].values() if r.get('price_provisional')); R['counts']['direction_withheld'] = sum(1 for r in R['rows'].values() if r.get('direction_withheld')); R['counts']['price_unconfirmed'] = len(codes)
 open(p, 'w', encoding='utf8').write(json.dumps(R, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + ('\n' if raw.endswith('\n') else ''))
 print(codes, R['counts']['price_provisional'], R['counts']['direction_withheld'])
