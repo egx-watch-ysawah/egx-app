@@ -293,6 +293,62 @@ def arabic_note(note):
     return s if s and ARABIC.search(s) else ''
 
 
+WITHDRAWAL_LOG = os.path.join('fairvalue', 'withdrawal_log.json')
+
+# «اتسحب النطاق في <date>، ومش بيرجع غير لما السبب يتحل.» - the act the log records, on its own sentence under the
+# reason the card already states. The date is read from the log at render time and never typed into a card: the log is
+# the only place the date exists (main, 22 Dec 2026). The second clause is generic because every entry written so far
+# carries an empty returns_when; when one is recorded it replaces the clause, so the sentence never asserts a return
+# condition the record does not hold.
+WITHDRAWN_LEAD = 'اتسحب النطاق في %s، ومش بيرجع غير لما %s.'
+
+
+def withdrawal_dates(root):
+    """code -> {'date': 'YYYY-MM-DD', 'returns_when': str} for the codes whose latest logged event is a withdrawal."""
+    path = os.path.join(root, WITHDRAWAL_LOG)
+    if not os.path.exists(path):
+        return {}
+    try:
+        entries = json.load(open(path, encoding='utf8')).get('entries') or []
+    except Exception:
+        return {}
+    out = {}
+    for e in entries:
+        code = str(e.get('code') or '').upper()
+        if not code:
+            continue
+        date = str(e.get('date') or '')
+        if code not in out or date >= out[code]['date']:
+            out[code] = {'date': date, 'event': e.get('event') or 'withdrawn',
+                         'returns_when': (e.get('returns_when') or '').strip()}
+    return {c: w for c, w in out.items() if w['event'] == 'withdrawn'}
+
+
+def dated_withdrawal_line(w):
+    """The sentence for one log entry, in the card's own date style (dd/mm/yyyy)."""
+    iso = w.get('date') or ''
+    if len(iso) != 10:
+        return None
+    when = '%s/%s/%s' % (iso[8:10], iso[5:7], iso[:4])
+    return WITHDRAWN_LEAD % (when, w['returns_when'] or 'السبب يتحل')
+
+
+def add_withdrawal_date(d, w):
+    """Append the dated sentence to the card's no-range reason, once. Returns True when it wrote."""
+    line = dated_withdrawal_line(w)
+    if not line:
+        return False
+    why = d.get('no_range_reason_ar')
+    if not isinstance(why, str) or not why.strip():
+        return False
+    if line in why:
+        return False
+    d['no_range_reason_ar'] = why.rstrip() + ' ' + line
+    if d.get('headline_ar') == why:
+        d['headline_ar'] = d['no_range_reason_ar']
+    return True
+
+
 def withdraw(d, row, code):
     """Move one card to the no-range shape. Returns the list of what changed, for the log."""
     changed = []
@@ -371,7 +427,7 @@ def main():
     if '--codes' in sys.argv:
         ONLY = {c.strip().upper() for c in sys.argv[sys.argv.index('--codes') + 1].split(',') if c.strip()}
     R = (json.load(open(os.path.join(root, 'fairvalue/ranges.json'), encoding='utf8'))['rows'] or {})
-    withdrawn, already, norow, unknown, realigned = [], [], [], set(), []
+    withdrawn, already, norow, unknown, realigned, dated = [], [], [], set(), [], []
     for f in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json'))):
         raw = open(f, 'rb').read()
         d = json.loads(raw.decode('utf8'))
@@ -426,7 +482,8 @@ def main():
             if hit:
                 pages_touched.append(os.path.basename(f))
                 open(f, 'wb').write(dump_like(j, raw, json.loads(raw.decode('utf8'))))
-    print(json.dumps({'cards_withdrawn': len(withdrawn), 'cards_already_no_range': len(already),
+    print(json.dumps({'cards_dated_with_the_withdrawal': len(dated),
+                      'cards_withdrawn': len(withdrawn), 'cards_already_no_range': len(already),
                       'cards_realigned_to_the_guard_sentence': len(realigned),
                       'cards_with_no_plan_row': len(norow),
                       'page_band_clauses_dropped': pages_dropped, 'pages_touched': len(pages_touched),
@@ -436,6 +493,23 @@ def main():
         if len(entry) == 3:
             print('    was: %s' % entry[1])
             print('    now: %s' % entry[2])
+    # A withdrawn band states the date the log records, on the cards that carry no range. Idempotent: the sentence is
+    # added once and a re-render finds it already there.
+    W = withdrawal_dates(root)
+    for f in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json'))):
+        d = json.load(open(f, encoding='utf8'))
+        code = str(d.get('code') or os.path.basename(f)[:-5]).upper()
+        if ONLY and code not in ONLY:
+            continue
+        w = W.get(code)
+        if not w:
+            continue
+        raw = open(f, 'rb').read()
+        if add_withdrawal_date(d, w):
+            dated.append(code)
+            if not CHECK:
+                open(f, 'wb').write(dump_like(d, raw, json.loads(raw.decode('utf8'))))
+
     for code, changed, dropped in withdrawn:
         print('  WITHDRAWN %-6s band %s, %d band sentence(s) dropped, %d field(s) changed'
               % (code, 'printed' if dropped or changed else '?', dropped, len(changed)))
