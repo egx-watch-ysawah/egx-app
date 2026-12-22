@@ -1,5 +1,5 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "extended_count": 216,
  "extended": {
   "AALR": "TradingView chart fetch",
@@ -223,17 +223,17 @@
  "created": {},
  "excluded_count": 12,
  "excluded": {
-  "BQDC": "source returns 35 bars, under the 60-bar store floor",
-  "CFGH": "store ends 2026-12-16, not 2026-12-17, so appending 2026-12-20 would skip 2026-12-17",
-  "CPCI": "store ends 2026-12-15, not 2026-12-17, so appending 2026-12-20 would skip 2026-12-17",
-  "EASB": "store ends 2026-12-16, not 2026-12-17, so appending 2026-12-20 would skip 2026-12-17",
-  "EGREF": "move +20.0% vs previous close 20.08 (not reconciled)",
-  "ELNA": "store ends 2026-12-10, not 2026-12-17, so appending 2026-12-20 would skip 2026-12-17",
-  "ELSH": "no TradingView row for 2026-12-20",
-  "HALN": "source returns 44 bars, under the 60-bar store floor",
-  "MLIC": "source returns 12 bars, under the 60-bar store floor",
-  "MPRC": "store ends 2026-12-10, not 2026-12-17, so appending 2026-12-20 would skip 2026-12-17",
-  "RUBX": "store ends 2026-12-16, not 2026-12-17, so appending 2026-12-20 would skip 2026-12-17",
-  "TYCN": "move +13.5% vs previous close 10.97 (not reconciled)"
+  "BQDC": "source returns 36 bars, under the 60-bar store floor",
+  "CFGH": "store ends 2026-12-16, not 2026-12-20, so appending 2026-12-21 would skip 2026-12-20",
+  "CPCI": "store ends 2026-12-15, not 2026-12-20, so appending 2026-12-21 would skip 2026-12-20",
+  "EASB": "store ends 2026-12-16, not 2026-12-20, so appending 2026-12-21 would skip 2026-12-20",
+  "EGREF": "store ends 2026-12-17, not 2026-12-20, so appending 2026-12-21 would skip 2026-12-20",
+  "ELNA": "store ends 2026-12-10, not 2026-12-20, so appending 2026-12-21 would skip 2026-12-20",
+  "ELSH": "store ends 2026-12-17, not 2026-12-20, so appending 2026-12-21 would skip 2026-12-20",
+  "HALN": "source returns 45 bars, under the 60-bar store floor",
+  "MLIC": "source returns 13 bars, under the 60-bar store floor",
+  "MPRC": "store ends 2026-12-10, not 2026-12-20, so appending 2026-12-21 would skip 2026-12-20",
+  "RUBX": "store ends 2026-12-16, not 2026-12-20, so appending 2026-12-21 would skip 2026-12-20",
+  "TYCN": "store ends 2026-12-17, not 2026-12-20, so appending 2026-12-21 would skip 2026-12-20"
  }
 }
