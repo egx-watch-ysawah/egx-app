@@ -24,7 +24,10 @@ const NC = ({ t, src }: { t: any; src?: any[] }) => {
 const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const arDay = (iso: string) => { const t = Date.parse(iso); if (!isFinite(t)) return ''; const g = new Date(t); return g.getDate() + ' ' + AR_MONTHS[g.getMonth()] + ' ' + g.getFullYear(); };
 const itemAr = (n: number) => n === 1 ? 'بند واحد' : n === 2 ? 'بندين' : n + ' بنود';
-const boxLine = (n: number, dateAr: string, words: (n: number) => string, none: string) => 'آخر الأخبار — ' + (n === 0 ? none : words(n) + (dateAr ? '، آخرها ' + dateAr : ''));
+// A box that shows eight of fourteen disclosures stated two counts on one box: the title counted what it SHOWS
+// and the sentence inside counted what the pull READ. The title now says both - «8 إفصاحات من 14» - so a reader
+// stopping at the collapsed title meets the same fact the sentence carries. (main, 22 December 2026)
+const boxLine = (n: number, dateAr: string, words: (n: number) => string, none: string, total = 0) => 'آخر الأخبار — ' + (n === 0 ? none : words(n) + (total > n ? ' من ' + total : '') + (dateAr ? '، آخرها ' + dateAr : ''));
 
 export function NewsBlock({ code }: { code: string }) {
   const pm = usePage(code);
@@ -35,7 +38,7 @@ export function NewsBlock({ code }: { code: string }) {
   const newestAr: string = pmItems.length && pmItems[0] && typeof pmItems[0].date_ar === 'string' ? pmItems[0].date_ar : '';
   const discTot = newsTotal(pm);
   const discLine = pm && Array.isArray(pm.news_checks_ar)
-    ? (pmItems.length ? boxLine(pmItems.length, newestAr, discWords, 'مفيش إفصاحات حديثة')
+    ? (pmItems.length ? boxLine(pmItems.length, newestAr, discWords, 'مفيش إفصاحات حديثة', discTot)
       : discTot > 0 ? 'آخر الأخبار' : boxLine(0, '', discWords, 'مفيش إفصاحات حديثة'))
     : 'آخر الأخبار';
   const NO_NEWS = 'مفيش عندنا ملف أخبار للسهم ده.';
