@@ -167,7 +167,7 @@ function IndexSummary({ which, lvl }: { which: 'egx30' | 'egx70'; lvl?: { ms: nu
       {closed && lastSess ? <p className="ixs-t">{beforeClose0 ? 'آخر قيمة قبل الإقفال، مش إقفال الجلسة' : 'إقفال آخر جلسة'} (<bdi dir="ltr">{lastSess}</bdi>)</p> : j.live ? <><p className="ixs-t">{hasLv ? <>آخر تحديث من المصدر <bdi dir="ltr">{ft(j.loaded_at, true)}</bdi>{lvRd ? <>، آخر قراءة <bdi dir="ltr">{lvRd}</bdi></> : null}</> : <>آخر قراءة <bdi dir="ltr">{ft(j.loaded_at, true)}</bdi></>}. المصدر بيعلن إن الرقم متأخر حوالي {Math.round((j.delay_s || 900) / 60)} دقيقة، مش لحظي.</p><p className="ixs-t">TradingView، متأخر {Math.round((j.delay_s || 900) / 60)} دقيقة</p></>
         : <><p className="ixs-t">{at && <>آخر تغيير <bdi dir="ltr">{at}</bdi>{rAt0 ? <>، آخر قراءة <bdi dir="ltr">{rAt0}</bdi></> : null} · </>}{stampNote(fa)}</p>{!closed && fa && !isTodayCairo(fa) ? <p className="ixs-t">المؤشر لسه ماجالهوش تيك من مصدره النهاردة، فالرقم اللي فوق إقفال سابق مش حركة النهاردة.</p> : null}</>}
       {hasLv && lvl && lvl.q ? (() => { const ln = levelNotAClose(lvl.q); return ln ? <p className="ixs-t" data-level-not-close="1">{ln}</p> : null; })() : null}
-      {srcBlocked ? <p className="ixs-t" data-source-blocked="1">بيانات البورصة (Starta Markets) واقفة{srcBlocked.since ? ' من ' + srcBlocked.since : ''}{srcBlocked.reason ? ': ' + srcBlocked.reason : ''}. المؤشر بيتقرأ من TradingView بس.</p> : null}
+      {srcBlocked ? <p className="ixs-t" data-source-blocked="1">بيانات البورصة واقفة{srcBlocked.since ? ' من ' + srcBlocked.since : ''}{srcBlocked.reason ? ': ' + srcBlocked.reason : ''}. المؤشر بيتقرأ من TradingView بس.</p> : null}
     </div>
   </section>;
 }
