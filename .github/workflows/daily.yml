@@ -7,7 +7,7 @@ on:
     # reader-facing data means adding it here in the same change.
     workflows: [gold-scenario, peer-compare, signals-gen, close-build, opportunities, price-sync,
                 news-pull, prelim-bar, fundamentals, gold-macro, gold-news, gold-snapshot,
-                apply-card-templates, remove-template-rows]
+                apply-card-templates, remove-template-rows, analysis-only]
     types: [completed]
     branches: [main]
   schedule:
@@ -23,15 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    # signals-gen's non-zero exit means "the flow file is a session behind", which is a true statement about one derived
-    # file, not a statement that the site should not publish the card text it just committed (main, 22 December 2026).
-    # signals_gen.py writes the scan and the signals and then exits 1 by design, because only a close-build writes
-    # flow_signal.json - its own workflow says so, and the scan it commits is exactly what the next build needs. Treating
-    # that as a failed upstream skipped build AND deploy on every signals-gen run: on 22 December that was runs #5841 and
-    # #5844, green with nothing published. The flow guard itself is untouched: flow data still cannot be published ahead
-    # of prices, and if that ever stops being true the guard should stop the publish. It is only the deploy-skip that was
-    # wrong, because it treated one file's lag as a reason to withhold everything else.
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.name == 'signals-gen'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     outputs:
       published: ${{ steps.pub.outputs.published }}
