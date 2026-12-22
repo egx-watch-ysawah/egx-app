@@ -76,8 +76,13 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: |
           pip install pandas==2.3.3 numpy==2.2.6
-          npm install --no-audit --no-fund --silent
-          npm install --no-save --no-audit --no-fund --silent tsx
+          # NO --silent (main, 22 December 2026). On 22 December six card suites died with "Cannot find package 'react'"
+          # and this step could not say whether react had been installed, because both commands printed nothing at all:
+          # a step that hides its own output is a step that cannot report a fault. npm ls names what is there and exits
+          # non-zero when something the code imports is missing, so the next build answers the question this one could not.
+          npm install --no-audit --no-fund
+          npm install --no-save --no-audit --no-fund tsx
+          npm ls react --depth=0
       - name: 1. TradingView chart fetch for the codes with no second source (stops at the first block)
         id: fetch
         if: steps.gate.outputs.run == 'true'
