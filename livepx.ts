@@ -89,6 +89,38 @@ export function rankMarket(f: LiveFile, sort: 'val' | 'up' | 'down', base: Recor
   });
   return out.filter(r => sort === 'val' ? r.val != null : r.chg != null).sort((a, b) => sort === 'val' ? (b.val as number) - (a.val as number) : sort === 'up' ? (b.chg as number) - (a.chg as number) : (a.chg as number) - (b.chg as number));
 }
+// The three ranking tabs drop the writer's rejected, prev_mismatch and held_back rows. A reader who sees a percentage on
+// a stock page and no row in the ranking reads that as a fault, so the page names the codes it left out and the class of
+// reason - the same treatment the withheld bands got. The words are the app's own, never the writer's English reason
+// strings, because those name a formula and this line names a fact about the row (main, 22 December 2026, option 3).
+const OUT_WHY: Record<string, string> = {
+  prev_mismatch: 'إقفال المصدر اللي قبله مختلف عن الإقفال المرجعي عندنا',
+  rejected: 'السعر بعيد عن الإقفال المرجعي أكتر من الحد',
+  study_close_too_old: 'إقفاله أقدم من الجلسة اللي بنحسب عليها',
+  no_volume_today: 'مفيش تداول عليه النهاردة',
+  dormant: 'مش بيتداول',
+  over_cap: 'حركته فوق حد التداول',
+};
+export function outOfRanking(f: LiveFile): { code: string; why: string }[] {
+  const out: { code: string; why: string }[] = [];
+  const up = (c: any) => String(c || '').toUpperCase();
+  const hb = (f as any).held_back || {};
+  ((f as any).prev_mismatch || []).forEach((c: any) => out.push({ code: up(c), why: OUT_WHY.prev_mismatch }));
+  ((f as any).rejected || []).forEach((c: any) => out.push({ code: up(c), why: OUT_WHY.rejected }));
+  Object.keys(hb).forEach(c => {
+    const k = String(hb[c] || '');
+    out.push({ code: up(c), why: OUT_WHY[k] || (k.indexOf('chg_over_') === 0 ? OUT_WHY.over_cap : 'متوقف') });
+  });
+  return out;
+}
+// One line, grouped by reason, so twelve missing codes cost four clauses instead of twelve lines.
+export function outOfRankingAr(f: LiveFile): string {
+  const g: Record<string, string[]> = {};
+  outOfRanking(f).forEach(x => { (g[x.why] = g[x.why] || []).push(x.code); });
+  const parts = Object.keys(g).map(w => g[w].join('، ') + ' — ' + w);
+  return parts.length ? 'مش في الترتيب: ' + parts.join(' · ') + '.' : '';
+}
+
 // The one line under the three ranking tabs: the ranking covers every app stock. The count is the universe's own total, never a literal.
 // Wording approved by Youssef (3 Dec 2026).
 // A member of the list with no live row today stays on the page: its last close, the close date, and no % change (chg null).
