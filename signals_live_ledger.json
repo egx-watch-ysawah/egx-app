@@ -1,7 +1,7 @@
 {
  "version": 1,
  "launched_at": "2026-11-26",
- "updated_at": "2026-12-22T15:29:48+02:00",
+ "updated_at": "2026-12-22T16:20:28+02:00",
  "rules": {
   "entry": "one entry per stock per signal event, first fire only (edge): breakout60 = first close above the highest close of the prior 60 sessions after a close still below it; volspike = first day volume >= 3x the 20-day average on an up day after a non-spike day; rsi30 = RSI14 crossing below 30 (direction down, falling-knife label)",
   "locked_combo": "breakout60 + volspike same day + avg daily traded value >= 1m EGP over 20 sessions",
@@ -13,8 +13,8 @@
   "discovered_stocks": 101,
   "worked": 19,
   "failed": 50,
-  "pending": 76,
-  "close_tv_pending": 6
+  "pending": 75,
+  "close_tv_pending": 5
  },
  "entries": [
   {
@@ -3539,31 +3539,6 @@
    "vol_basis": "tv_final"
   },
   {
-   "id": "ELWA-2026-12-22-rsi30",
-   "code": "ELWA",
-   "name_ar": "ELWA",
-   "signal": "rsi30",
-   "signal_ar": "تشبع بيع (RSI تحت 30)",
-   "direction": "down",
-   "fired_at": "2026-12-22",
-   "fire_type": "close_tv",
-   "price": 0.97,
-   "fire_close": 0.97,
-   "level": null,
-   "vol_ratio": 0.16,
-   "locked_combo": false,
-   "status": "pending",
-   "sessions_elapsed": 0,
-   "target_up": 1.018,
-   "target_down": 0.921,
-   "resolved_at": null,
-   "resolved_price": null,
-   "source": "TradingView scan (delayed 15 min)",
-   "confirmed_by_starta": false,
-   "vol_basis": null,
-   "label_ar": "إقفال TradingView"
-  },
-  {
    "id": "MIPH-2026-12-22-volspike",
    "code": "MIPH",
    "name_ar": "MIPH",
@@ -3647,15 +3622,15 @@
    "direction": "up",
    "fired_at": "2026-12-22",
    "fire_type": "close_tv",
-   "price": 0.125,
-   "fire_close": 0.125,
+   "price": 0.124,
+   "fire_close": 0.124,
    "level": null,
    "vol_ratio": 53.13,
    "locked_combo": false,
    "status": "pending",
    "sessions_elapsed": 0,
-   "target_up": 0.131,
-   "target_down": 0.119,
+   "target_up": 0.13,
+   "target_down": 0.118,
    "resolved_at": null,
    "resolved_price": null,
    "source": "TradingView scan (delayed 15 min)",

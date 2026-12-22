@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T15:29:48+02:00",
+ "generated_at": "2026-12-22T16:20:28+02:00",
  "as_of_close": "2026-12-21",
  "counters": {
   "discovered": 27976,
@@ -10,29 +10,6 @@
   "counter_note_ar": "اختبار تاريخي على 96 سهم من 2002 (أول اختراق بس). مش إشارات حية، والتطبيق بيحسب العدادات من الدفتر."
  },
  "signals": [
-  {
-   "code": "ELWA",
-   "name_ar": "ELWA",
-   "signal": "rsi30",
-   "signal_ar": "تشبع بيع (RSI تحت 30)",
-   "direction": "down",
-   "price": 0.97,
-   "level": null,
-   "close_time": "2026-12-22T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
-   "vol_ratio": 0.16,
-   "source": "TradingView scan (delayed 15 min)",
-   "confirmed_by_starta": false,
-   "vol_basis": null,
-   "backtest": {
-    "n": 4841,
-    "move5_pct": 56.8,
-    "down_share_pct": 54.8,
-    "base5_pct": 45.7,
-    "of": "rsi30_stats"
-   }
-  },
   {
    "code": "MIPH",
    "name_ar": "MIPH",
@@ -111,7 +88,7 @@
    "signal": "volspike",
    "signal_ar": "حجم التداول 5313% من متوسط 20 جلسة في يوم صاعد",
    "direction": "up",
-   "price": 0.125,
+   "price": 0.124,
    "level": null,
    "close_time": "2026-12-22T14:30:00+02:00",
    "status": "tv_close",
@@ -172,7 +149,7 @@
   "basis_ar": "نفس الاختبار والأساس: 96 سهم، إقفال بس، كل الأيام لنفس الأسهم، على نفس شروط المولّد: بنتخطى يوم الإشارة لو الشمعة مش صالحة أو الحجم صفر أو الحركة فوق 12% عن إقفال اليوم اللي قبله. تشبع بيع: RSI نزل تحت 30 بعد ما كان 30 أو فوق."
  },
  "build": {
-  "built_at_cairo": "2026-12-22T15:29:48+02:00",
+  "built_at_cairo": "2026-12-22T16:20:28+02:00",
   "as_of_close": "2026-12-21",
   "signals_date": "2026-12-22",
   "basis": "tv_close",
