@@ -288,7 +288,18 @@ function PBCard({ code, close, date: dt, prev, snap }: { code: string; close?: n
     const blk0 = !!stx && ['not_trading_yet', 'no_trades_in_data', 'temporary_listing_sme', 'halted'].includes(stx.status);
     const fst = sp && (blk0 || ['dormant', 'thin'].includes(stx.status)) && ddiff(spd, sess) > 14 ? spd : '';
     const blk = blk0 || !!fst;
-    const bpx = blk ? (sp ? sp.last_close : null) : live ? close! : d.price; const bdt = blk ? (sp ? spd : '') : live ? date : String(d.price_date || d.as_of || '');
+    const bpx = blk ? (sp ? sp.last_close : null) : live ? close! : d.price;
+    // THE PRICE LINE NAMES THE DATE OF THE NUMBER IT PRINTS, AND TWO EQUAL NUMBERS ARE ONE NUMBER. Nine cards on
+    // 22 December printed the live session on the price line and the card's own session in the footer directly
+    // beneath it - «إقفال 21 ديسمبر 2026» above «السعر على إقفال 20 ديسمبر 2026، ومفيش نطاق» - because the price line
+    // took the live date whenever a live close existed, and the price happened to be unchanged so the two numbers
+    // were the same number with two dates. An unchanged price is not evidence that a card is current. Cards that
+    // carry a range are left alone: their footer names the price date and the range date separately and reads
+    // consistently. A card whose price moved is left alone too: there the two lines name two different numbers.
+    const _ownD = String(d.price_date || d.as_of || '').slice(0, 10), _sessD = String(date || '').slice(0, 10);
+    const _cardRange = !!(d.range && typeof d.range.low === 'number' && typeof d.range.high === 'number');
+    const _flatLag = !!_ownD && !!_sessD && _ownD !== _sessD && !_cardRange && typeof close === 'number' && typeof d.price === 'number' && Math.abs(close - d.price) < 0.005;
+    const bdt = blk ? (sp ? spd : '') : _flatLag ? _ownD : live ? date : String(d.price_date || d.as_of || '');
     return <Final6 d={d} price={bpx} pdt={bdt} snap={snap} prev={blk ? undefined : prev} stl={fst} stlTr={!!(sp && sp.last_traded)} nt={!!(blk && sp && !sp.last_traded)} src={stx && typeof stx.status_ar === 'string' && stx.status_ar.indexOf('African Markets') >= 0 && sp && !sp.last_traded ? 'African Markets' : ''} style={style} head={<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>} foot={<p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>} />;
   }
   const method = d && d.method ? String(d.method) : 'pb_peers';
