@@ -63,7 +63,7 @@ def sessions_between(root, after, upto):
     return out
 
 
-def build_continuity(root, date, excl, man):
+def build_continuity(root, date, excl, man, blocked=None):
     """A per-code record of every series that does not reach this session, and why.
 
     The market-level guard can pass with a dozen codes behind it, so the store carries the per-code answer here
@@ -97,7 +97,13 @@ def build_continuity(root, date, excl, man):
         # computed_for dates the verdict to the run that wrote it. Without it a block inherited from an earlier run
         # reads exactly like one evaluated today, and a reader cannot tell whether the guard looked at this session
         # or the file simply carried the old answer forward. (main, 22 December 2026)
-        codes[c] = {'as_of': as_of, 'missing': missing, 'kind': kind, 'reason': reason, 'computed_for': date}
+        # blocked names the one thing standing in the way, when there is one, so a refusal carries its own repair:
+        # 'no_scan_for_2026-12-16' says the session that would unfreeze the series has no scan day, which is a
+        # different problem from a fetch that returned nothing. (main, 22 December 2026)
+        rec = {'as_of': as_of, 'missing': missing, 'kind': kind, 'reason': reason, 'computed_for': date}
+        if blocked and blocked.get(c):
+            rec['blocked'] = blocked[c]
+        codes[c] = rec
     # carried inside manifest.json rather than as a store/*.json file: four scripts glob that directory as stock
     # files and only two of them skip a name they do not recognise, so a new file there is a build risk with no
     # upside. The manifest is skipped by every one of those globs and is committed by the same `git add store`.
@@ -174,7 +180,7 @@ def main(root, date, fetch, backfill=False, codes=None):
         print(json.dumps({'refused': True, 'date': date, 'store_as_of_max': have_max, 'expected_previous': want_prev}))
         return 2
     extra = json.load(open(fetch))['rows'] if fetch else {}
-    ext, excl, src = {}, {}, {}
+    ext, excl, src, blocked = {}, {}, {}, {}
     cur, names = {}, {}
     try:
         for x in J('stock_currency.json').get('stocks', []): cur[x.get('code')] = x.get('currency')
@@ -221,6 +227,13 @@ def main(root, date, fetch, backfill=False, codes=None):
         # reader sees a chart that skips without saying why. One stale code does not block the other 220.
         if want_prev and last[0] != want_prev:
             excl[c] = 'store ends %s, not %s, so appending %s would skip %s' % (last[0], want_prev, date, want_prev)
+            # A refusal that carries no repair is how nine series froze while 216 moved. Say which session is the hole
+            # and what is missing for it: the scan day, or the previous session itself. (main, 22 December 2026)
+            try:
+                _has_scan = bool((J('tv_close_hist.json')['days'].get(want_prev) or {}).get('rows'))
+            except Exception:
+                _has_scan = False
+            blocked[c] = ('no_scan_for_%s' % want_prev) if not _has_scan else 'previous_session_not_stored'
             continue
         b = None
         if c in hist and c not in extra: b = [date] + list(hist[c][:5]); src[c] = 'tv_close_hist.json'; built = J('tv_close_hist.json')['days'][date]['built']
@@ -243,7 +256,7 @@ def main(root, date, fetch, backfill=False, codes=None):
         open(os.path.join(root, 'store/%s.json' % c), 'w', encoding='utf8').write(dump(f))
         ext[c] = src[c]
         r.update(as_of=date, bars=len(bars), segments=[{k: v for k, v in s.items() if k in ('source', 'from', 'to', 'bars', 'as_of')} for s in f['segments']])
-    cont = build_continuity(root, date, excl, man)
+    cont = build_continuity(root, date, excl, man, blocked)
     man['continuity'] = cont
     open(os.path.join(root, 'store/manifest.json'), 'w', encoding='utf8').write(dump(man))
     rep = {'date': date, 'extended_count': len(ext), 'extended': ext, 'created_count': len(created), 'created': dict(sorted(created.items())), 'excluded_count': len(excl), 'excluded': dict(sorted(excl.items()))}
@@ -277,7 +290,21 @@ if __name__ == '__main__':
         root = os.path.abspath(a.root)
         man = json.load(open(os.path.join(root, 'store/manifest.json'), encoding='utf8'))
         rep = json.load(open(os.path.join(root, 'store/session_extend_report.json'), encoding='utf8')) if os.path.exists(os.path.join(root, 'store/session_extend_report.json')) else {}
-        cont = build_continuity(root, a.date, rep.get('excluded') or {}, man)
+        # The continuity-only path writes the same record the full run does, so it must carry the same blocked field:
+        # a record that says 'store_behind' and nothing about what is missing is the half that froze nine series.
+        blk = {}
+        try:
+            days = json.load(open(os.path.join(root, 'tv_close_hist.json'), encoding='utf8')).get('days') or {}
+        except Exception:
+            days = {}
+        for r in man['rows']:
+            as_of = r.get('as_of')
+            if not as_of or r.get('status') == 'none' or as_of >= a.date:
+                continue
+            miss = sessions_between(root, as_of, a.date)
+            if miss:
+                blk[r['code']] = ('no_scan_for_%s' % miss[0]) if not (days.get(miss[0]) or {}).get('rows') else 'previous_session_not_stored'
+        cont = build_continuity(root, a.date, rep.get('excluded') or {}, man, blk)
         man['continuity'] = cont
         open(os.path.join(root, 'store/manifest.json'), 'w', encoding='utf8').write(dump(man))
         print('continuity recomputed: %d code(s) do not reach %s' % (cont['gap_count'], a.date))
