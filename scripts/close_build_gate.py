@@ -51,7 +51,16 @@ def decide_backfill(root, session, now):
     day = (json.load(open(os.path.join(root, 'tv_close_hist.json')))['days'].get(d.isoformat()) or {})
     rows = day.get('rows') or {}
     if len(rows) < MIN_SCAN_ROWS:
-        return False, d.isoformat(), 'the scan for %s is not in tv_close_hist.json (%d rows)' % (d.isoformat(), len(rows))
+        # ONE DOCUMENTED EXCEPTION, added 22 December 2026 by main. A session whose scan day was never written cannot be
+        # filled from tv_close_hist.json, and nine store files froze behind exactly that: CPCI has no 2026-12-16 day at
+        # all, so the one session that would unfreeze it is the one this gate refused to run for. The chart fetch is the
+        # same source the extend step already trusts for the session being appended, so a scan-less session may be
+        # backfilled from it - and the bar still has to clear the extend step's own neighbours: it must agree with the
+        # stored close on the last three sessions (0.5%) and move no more than 12% against the previous close. A bar
+        # that does not reconcile is not written, and the code's continuity block says which session stayed empty.
+        return True, d.isoformat(), ('backfill from the chart fetch: no scan day for %s in tv_close_hist.json (%d rows), '
+                                     'so the bar must come from the fetch and reconcile against both neighbours under the '
+                                     'same 12%% guard' % (d.isoformat(), len(rows)))
     if not is_final(day.get('built'), d.isoformat()):
         return False, d.isoformat(), ('the scan for %s was built %s, before the 15:30 Cairo settlement: its rows are '
                                       'the last price traded and not the close' % (d.isoformat(), day.get('built')))
