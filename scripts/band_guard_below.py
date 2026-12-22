@@ -132,6 +132,10 @@ def main(root, write=False, only=None):
             row['guard_price'] = px
             row['guard_price_source'] = src
             row['guard_price_date'] = pdt
+            # the ground travels with the withdrawal (parent ruling 22 Dec 2026): a band that was computed and then held back is
+            # not the same record as one that never existed, and the card already tells the reader which it is. This flag is the
+            # field that says it, beside the price date and the stored_range the row keeps, so a withheld direction can name its ground.
+            row['band_withdrawn'] = True
             row.pop('panel', None)
             row.pop('width_pct', None)
     if write and hit:
