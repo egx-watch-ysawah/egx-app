@@ -56,6 +56,9 @@ const useStoreRows = (): Record<string, any> | null => {
 // prints, fetched only for the codes whose reason is about an old close - so the row and the card cannot disagree.
 // (main, 22 Dec 2026: a statement carries its own date; a row that borrows one is one refactor away from carrying none.)
 const dmShort = (iso: string) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? m[3] + '/' + m[2] : ''; };
+// The key is the reason, and it is the same reason livepx.noPriceWhyAr turns into the sentence being replaced:
+// a row is dated here because the reason that made it generic is the reason that says its close is old. That is
+// agreement by construction, not by coincidence - a list of three codes would agree today and drift tomorrow.
 const DATE_REASONS = new Set(['study_close_too_old', 'old_close', 'no_study_close']);
 const useHeldDates = (lpf: any): Record<string, string> => {
   const codes = useMemo(() => { const hb = (lpf && lpf.held_back) || {}; return Object.keys(hb).filter((c) => DATE_REASONS.has(hb[c])).sort(); }, [lpf]);
