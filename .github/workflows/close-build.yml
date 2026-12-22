@@ -67,6 +67,27 @@ jobs:
           python3 scripts/final_close_rule.py .
           python3 scripts/store_name_fill.py .   # a store row named with its own ticker takes the Arabic name from company_names.json, so the opportunity scan is not short a name
           node scripts/store_index.mjs
+      # THE STORE COMMITS ON ITS OWN GATE (main, 21 Dec 2026). Every close-build run on 21 December failed at step 6
+      # because the flow and the signals files were a session behind - and step 6 sits in front of the data commit, so
+      # the store's 21 December closes never landed at all: four runs, four reds, "Data commit: skipped" each time, and
+      # then eight daily builds refused to publish the 20th as current, which was that guard doing its job on a store
+      # the pipeline would not advance. The closes a reader can see are not held behind the analysis any more. This
+      # step commits the store and nothing else; steps 3 to 6 still run in order, the signals block still turns the run
+      # red, and what it no longer does is keep the closes off main while it is red.
+      - name: 2b. The store commits on its own gate (closes only, before the analysis)
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          S="${{ steps.gate.outputs.session }}"
+          python3 scripts/close_build_check.py "$S" --store-only
+          # the store's own contract before anything is staged: without these two files a reader has no index and no
+          # manifest, and a commit of the rest would be a store half published
+          [ -e store/manifest.json ] && [ -e store/index.json ] || { echo "::error::the store is incomplete: store/manifest.json or store/index.json is missing"; exit 1; }
+          git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
+          git add store
+          git diff --cached --quiet && { echo "the store did not change for $S"; exit 0; }
+          git commit -q -m "data: store $S (closes; the analysis follows in this run)"
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
+          echo "push failed 3 times"; exit 1
       - name: 3. Flow signal and flow combo (TradingView rows added to a work copy of the history, never saved to the cache)
         if: steps.gate.outputs.run == 'true'
         run: |
