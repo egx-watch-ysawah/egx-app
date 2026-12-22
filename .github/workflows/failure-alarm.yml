@@ -141,18 +141,19 @@ jobs:
           fi
 
   green:
-    # A RED-RUN ISSUE THAT NEVER CLOSES IS NOISE, and noise is what makes a real red unread. On 17 December #71 held 72
-    # comments from served-paths-check going red on every push, while #73, #74 and #75 had been green since the day
-    # before and sat open anyway: the alarm job above only ever runs on a failure, so nothing was watching for the run
-    # that ends a red. This job watches for it and closes the issue, and the closing comment names the run that went
-    # green and when it concluded, because a close with no evidence is the same fault as an alarm with no run named.
-    #
-    # store-staleness already closes its own issue on recovery ("Every row is at most one session behind again.
-    # Closing."); this is the same pattern for the red-run label, which is shared by every workflow in the repo.
+    # Close red-run issues only after this workflow's own work succeeds. The failure-alarm run itself is excluded from workflow_run to avoid a self-trigger loop; if it fails, it cannot alert on itself.
+    # Publish steps checked below (GitHub jobs API step names):
+    # close-build: 6b. Commit and push the data (only when the data checks passed); 7b. Commit and push the card text (whatever the card and page checks decided).
+    # daily-build: Run npm install && npm run build; Run actions/upload-pages-artifact@v3; Run actions/deploy-pages@v4.
+    # apply-card-templates: Commit the result. fundamentals: Commit if changed. gold-macro: Commit if changed. gold-news: Commit if changed.
+    # gold-scenario: Commit if changed. gold-snapshot: Append snapshot (append-only). live-prices: Live loop (live_prices -> prelim sparks -> intraday votes, commit on change).
+    # news-pull: Commit. opportunities: Commit and push. peer-compare: Commit if changed. prelim-bar: Commit prelim_bars.json and prelim_health.json when they changed.
+    # price-sync: Commit the result. remove-template-rows: Commit the result. signals-gen: Commit the signals files when they changed.
+    # Check-only workflows with no publish step: caller-check, card-tests, indices, served-paths-check, store-staleness. For these, overall success is enough.
     if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
-      - name: Close the open red-run issue for this workflow, naming the run that went green
+      - name: Close the open red-run issue only after the same workflow's publish succeeds
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
@@ -167,13 +168,91 @@ jobs:
             echo "no open red-run issue for $WF"
             exit 0
           fi
+
+          BAD=""
+          CHECK_PUBLISH=true
+          case "$WF" in
+            caller-check|card-tests|indices|served-paths-check|store-staleness)
+              CHECK_PUBLISH=false
+              ;;
+          esac
+
+          require_step() {
+            local expected="$1"
+            local outcome
+            outcome=$(jq -r --arg expected "$expected" '
+              [.jobs[]?.steps[]? | select(.name == $expected) | .conclusion]
+              | if length == 0 then "absent"
+                elif length == 1 then (.[0] // "absent")
+                else "multiple matches"
+                end
+            ' <<< "$JOBS" 2>/dev/null) || outcome="unreadable"
+            if [ "$outcome" != "success" ]; then
+              BAD="${BAD}${BAD:+; }${expected}: ${outcome}"
+            fi
+          }
+
+          if [ "$CHECK_PUBLISH" = true ]; then
+            if JOBS=$(gh api "repos/$GH_REPO/actions/runs/$RID/jobs" 2>/dev/null); then
+              case "$WF" in
+                close-build)
+                  require_step "6b. Commit and push the data (only when the data checks passed)"
+                  require_step "7b. Commit and push the card text (whatever the card and page checks decided)"
+                  ;;
+                daily-build)
+                  require_step "Run npm install && npm run build"
+                  require_step "Run actions/upload-pages-artifact@v3"
+                  require_step "Run actions/deploy-pages@v4"
+                  ;;
+                apply-card-templates) require_step "Commit the result" ;;
+                fundamentals) require_step "Commit if changed" ;;
+                gold-macro) require_step "Commit if changed" ;;
+                gold-news) require_step "Commit if changed" ;;
+                gold-scenario) require_step "Commit if changed" ;;
+                gold-snapshot) require_step "Append snapshot (append-only)" ;;
+                live-prices) require_step "Live loop (live_prices -> prelim sparks -> intraday votes, commit on change)" ;;
+                news-pull) require_step "Commit" ;;
+                opportunities) require_step "Commit and push" ;;
+                peer-compare) require_step "Commit if changed" ;;
+                prelim-bar) require_step "Commit prelim_bars.json and prelim_health.json when they changed" ;;
+                price-sync) require_step "Commit the result" ;;
+                remove-template-rows) require_step "Commit the result" ;;
+                signals-gen) require_step "Commit the signals files when they changed" ;;
+                *) BAD="no publish-step map for workflow: $WF" ;;
+              esac
+            else
+              BAD="the jobs API did not return publish status"
+            fi
+          fi
+
+          if [ -n "$BAD" ]; then
+            if [[ "$BAD" == *"skipped"* ]]; then
+              REASON="The run concluded green but the publish step was skipped ($BAD), so the site did not move and this red is not over. The issue remains open."
+            elif [[ "$BAD" == *"absent"* ]]; then
+              REASON="The run concluded green but the publish step was absent from the run's jobs output ($BAD), so this red is not over. The issue remains open because the publish was not proven."
+            else
+              REASON="The run concluded green but its publish step did not prove success ($BAD), so this red is not over. The issue remains open."
+            fi
+            printf '%s\n' \
+              "Green run: $RUN" \
+              "Concluded green at: $WHEN (workflow_run $RID)" \
+              "" \
+              "$REASON" \
+              > /tmp/green.md
+            gh issue comment "$EXISTING" --body-file /tmp/green.md
+            exit 0
+          fi
+
+          if [ "$CHECK_PUBLISH" = false ]; then
+            RESULT="This check-only workflow has no publish step; its successful conclusion is the close condition."
+          else
+            RESULT="Every publish step for this workflow succeeded in this run."
+          fi
           printf '%s\n' \
             "Green run: $RUN" \
             "Concluded green at: $WHEN (workflow_run $RID)" \
             "" \
-            "The workflow that filed this issue has run green, so the red it recorded is over. Closing." \
-            "" \
-            "A red-run issue now closes itself on the next green run of the same workflow. If this one is open again, the green run that should have closed it did not arrive." \
+            "$RESULT The red it recorded is over. Closing." \
             > /tmp/green.md
           gh issue comment "$EXISTING" --body-file /tmp/green.md
           gh issue close "$EXISTING" --reason completed
