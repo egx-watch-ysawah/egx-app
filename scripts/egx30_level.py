@@ -28,6 +28,26 @@ def fetch():
             last = e; time.sleep(3 * (attempt + 1))
     raise SystemExit('scanner failed: %s' % last)
 
+def level_entry(d, read, tz):
+    """One entry from one scanner row. None when the row is not usable, never a guess.
+
+    date, as_of and kind all come from the scanner's own tick, never from the time the level last moved: "a new tick at
+    the same level" and "no new tick" are different facts (QA 7 Dec 2026). as_of is that tick in Cairo time; kind is
+    'close' when it is at or after the 14:30 close and 'live' inside the session. ONE RULE FOR EVERY ENTRY, so a level
+    whose last tick never reached the close cannot be read as a close: on 21 December 2026 EGX30's tick stopped at 14:15
+    while EGX70EWI and EGX100EWI reached 14:30, and nothing in the file said so."""
+    num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
+    stamp = next((x for x in ((d[8] if len(d) > 8 else None), d[7] if len(d) > 7 else None) if num(x) and x >= 1e9), None)
+    if not num(d[0]) or d[0] <= 0 or d[6] not in ('delayed_streaming_900', 'streaming') or stamp is None:
+        return None
+    tick = datetime.fromtimestamp(int(d[7]) if len(d) > 7 and num(d[7]) and d[7] >= 1e9 else stamp, timezone.utc).astimezone(tz)
+    close_at = tick.replace(hour=14, minute=30, second=0, microsecond=0)
+    return {'level': round(float(d[0]), 2), 'chg': round(float(d[1]), 4) if num(d[1]) else None, 'open': d[2], 'high': d[3], 'low': d[4],
+            'ut': read, 'scanner_update_time': int(d[7]) if len(d) > 7 and num(d[7]) and d[7] >= 1e9 else None, 'mode': d[6], 'src': 'tv',
+            'date': tick.strftime('%Y-%m-%d'), 'as_of': tick.isoformat(timespec='seconds'),
+            'kind': 'close' if tick >= close_at else 'live'}
+
+
 def main():
     n = now_cairo()
     ph = phase(n, holidays())
@@ -40,14 +60,12 @@ def main():
         if not d: continue
         # Neither scanner stamp is a read time for EGX30 (30/11: update_time frozen at 10:08:09 while the level moved; last_bar_update_time ran 22 min behind at 10:50 after being current at 10:38).
         # So ut is OUR read time (the run's clock), taken only when a value moved; the scanner stamps are only a validity check (a valid epoch must be present).
-        stamp = next((x for x in ((d[8] if len(d) > 8 else None), d[7] if len(d) > 7 else None) if num(x) and x >= 1e9), None)
-        if not num(d[0]) or d[0] <= 0 or d[6] not in ('delayed_streaming_900', 'streaming') or stamp is None: continue
         read = int(n.timestamp())
-        out[k] = {'level': round(float(d[0]), 2), 'chg': round(float(d[1]), 4) if num(d[1]) else None, 'open': d[2], 'high': d[3], 'low': d[4],
-                  'ut': read, 'scanner_update_time': int(d[7]) if len(d) > 7 and num(d[7]) and d[7] >= 1e9 else None, 'mode': d[6], 'src': 'tv',
-                                    # date follows the scanner's own tick, never the time the level last moved: "a new tick at the same level" and
-                  # "no new tick" are different facts, and a date taken from the change cannot tell them apart (QA 7 Dec 2026).
-                  'date': datetime.fromtimestamp(int(d[7]) if len(d) > 7 and num(d[7]) and d[7] >= 1e9 else stamp, timezone.utc).astimezone(n.tzinfo).strftime('%Y-%m-%d')}
+        e = level_entry(d, read, n.tzinfo)
+        if e is None: continue
+        out[k] = e
+        continue
+
     if 'EGX30' not in out: raise SystemExit('no EGX30 row, keeping the old file')
     p = os.environ.get('EGX30_OUT', 'egx30_level.json'); old = load_json(p, {}) or {}
     prev = ((old.get('indices') or {}).get('EGX30') or {}).get('level')
@@ -75,7 +93,7 @@ def main():
     lv = lambda o: {k: v.get('level') for k, v in (o or {}).items()}
     if lv(old.get('indices')) == lv(out) and age < 12 and 'times_note' in old: print('unchanged'); return
     write_json(p, {'source': 'https://scanner.tradingview.com/global/scan', 'note': 'delayed 15 minutes, single source, level only (no history)', 'times_note': 'fetched_at_utc = the last read of the scanner; ut = our read time of the last level change (kept while the level does not move); scanner_update_time = the market tick the scanner reports, 14:30 Cairo for the close',
-                   'fetched_at_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'session_date': n.strftime('%Y-%m-%d'), 'indices': out})
+                   'fetched_at_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'session_date': n.strftime('%Y-%m-%d'), 'phase': ph, 'indices': out})
     print('updated: ' + ', '.join('%s %s' % (k, v['level']) for k, v in out.items()))
 
 if __name__ == '__main__':
