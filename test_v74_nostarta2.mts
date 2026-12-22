@@ -2,8 +2,16 @@
 import fs from 'fs';
 const { srcAr } = await import('./srcname.ts');
 let bad = 0; const t = (n: string, c: boolean, x: any = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n, c ? '' : x); if (!c) bad++; };
-t('U1 srcAr hides the vendor name', srcAr('Starta Markets + TradingView') === 'المصدر اليومي + TradingView' && srcAr('Starta Markets') === 'المصدر اليومي' && srcAr(undefined) === '');
-const skip = new Set(['guide.tsx', 'data.ts', 'v7.tsx', 'clientidx.ts', 'feed.ts', 'refresh.tsx', 'homeboard.tsx', 'livestore.ts', 'livepx.ts', 'ticker.tsx']);
+// U1 protects one property: a reader never sees the vendor name. The label it maps to is the app's own wording, and it
+// moved on 22 December 2026 (srcname.ts, added in 3131ffa) from «المصدر اليومي» to a dated historical label, because the
+// feed stopped on 26 November and the old label claimed a daily source that no longer answers. The expectation follows
+// the wording; what must not change is that the output never contains the vendor name.
+const VENDOR = /Starta/i;
+t('U1 srcAr hides the vendor name, mapping it to the app own dated label (got %r)',
+  srcAr('Starta Markets + TradingView') === 'مصدر تاريخي لحد 26 نوفمبر 2026' && srcAr('Starta Markets') === 'مصدر تاريخي لحد 26 نوفمبر 2026' && srcAr(undefined) === '' && !VENDOR.test(srcAr('Starta Markets + TradingView')));
+// srcname.ts is exempt BY PATH, not by pattern or directory: it is the one file whose job is to contain the vendor name in
+// order to remove it, so its own replace() rules necessarily name it. Nothing else is added here without the same argument.
+const skip = new Set(['guide.tsx', 'data.ts', 'v7.tsx', 'clientidx.ts', 'feed.ts', 'refresh.tsx', 'homeboard.tsx', 'livestore.ts', 'livepx.ts', 'ticker.tsx', 'srcname.ts']);
 const files = fs.readdirSync('.').filter(f => /\.tsx?$/.test(f) && !f.startsWith('test_') && !skip.has(f)).concat(fs.readdirSync('ui2026').filter(f => /\.tsx?$/.test(f)).map(f => 'ui2026/' + f));
 const hits: string[] = [];
 for (const f of files) { const whole = fs.readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''); const src = whole.split('\n'); src.forEach((l, i) => {
