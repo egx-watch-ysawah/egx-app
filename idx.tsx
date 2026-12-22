@@ -10,7 +10,7 @@ import { ListHead, ListRow, ListNote, ListSpark, useSpark, statusBadge, voteScor
 import { loadStoreIndex } from './storeindex';
 import React, { useEffect, useState } from 'react';
 import { LivePrice, TvSrcNote, storeFinalToday, registerStorePage } from './ui2026/LivePrice';
-import { fetchEgx30Q, fetchLevelQ } from './egx30';
+import { fetchEgx30Q, fetchLevelQ, levelNotAClose } from './egx30';
 import { inSessionNow, marketOpenNow, marketPhaseNow, CLOSE_SETTLED, baseCloseDate, prevTradingDay } from './feed';
 import { useLiveStore, overlayRows as overlay } from './livestore';
 import { RefreshBar } from './refresh';
@@ -100,9 +100,25 @@ function status(r: any) {
 }
 
 const INDICES_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/indices.json';
+// Starta Markets' own status file, written by the index feed. When the source is blocked the index levels come from
+// TradingView alone, and the card says so with the date it stopped instead of leaving a reader to wonder why a level is old.
+function useSourceBlocked(): { since: string; reason: string } | null {
+  const [st, setSt] = useState<any>(null);
+  useEffect(() => {
+    let dead = false;
+    fetch('idx/source_status.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null)
+      .then(x => { if (!dead && x && x.status === 'blocked') setSt(x); });
+    return () => { dead = true; };
+  }, []);
+  if (!st) return null;
+  const d = String(st.last_ok || '').slice(0, 10);
+  return { since: /^\d{4}-\d{2}-\d{2}$/.test(d) ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '', reason: String(st.reason || '').split(',')[0] };
+}
+
 // A caller-supplied level quote (lvl) drives the card: the card's own fetching and cache stay off, and the parent hook keeps it fresh.
 function IndexSummary({ which, lvl }: { which: 'egx30' | 'egx70'; lvl?: { ms: number; q: any; at: string } | null }) {
   const [j0, setJ] = useState<any>(() => { try { return JSON.parse(localStorage.getItem('egx-indices-v1') || 'null'); } catch { return null; } });
+  const srcBlocked = useSourceBlocked();
   const hasLv = !!(lvl && lvl.q && lvl.q.quote);
   useEffect(() => {
     if (hasLv) return;
@@ -147,6 +163,8 @@ function IndexSummary({ which, lvl }: { which: 'egx30' | 'egx70'; lvl?: { ms: nu
       <p className="ixs-s">{closed && lastSess ? (up ? 'المؤشر طالع ' : 'المؤشر نازل ') + (beforeClose0 ? 'في آخر قيمة وصلتنا ' : 'في آخر جلسة ') + '(' + lastSess + ')' : up ? 'المؤشر طالع النهارده' : 'المؤشر نازل النهارده'}</p>
       {closed && lastSess ? <p className="ixs-t">{beforeClose0 ? 'آخر قيمة قبل الإقفال، مش إقفال الجلسة' : 'إقفال آخر جلسة'} (<bdi dir="ltr">{lastSess}</bdi>)</p> : j.live ? <><p className="ixs-t">{hasLv ? <>آخر تحديث من المصدر <bdi dir="ltr">{ft(j.loaded_at, true)}</bdi>{lvRd ? <>، آخر قراءة <bdi dir="ltr">{lvRd}</bdi></> : null}</> : <>آخر قراءة <bdi dir="ltr">{ft(j.loaded_at, true)}</bdi></>}. المصدر بيعلن إن الرقم متأخر حوالي {Math.round((j.delay_s || 900) / 60)} دقيقة، مش لحظي.</p><p className="ixs-t">TradingView، متأخر {Math.round((j.delay_s || 900) / 60)} دقيقة</p></>
         : <><p className="ixs-t">{at && <>آخر تغيير <bdi dir="ltr">{at}</bdi>{rAt0 ? <>، آخر قراءة <bdi dir="ltr">{rAt0}</bdi></> : null} · </>}{stampNote(fa)}</p>{!closed && fa && !isTodayCairo(fa) ? <p className="ixs-t">المؤشر لسه ماجالهوش تيك من مصدره النهاردة، فالرقم اللي فوق إقفال سابق مش حركة النهاردة.</p> : null}</>}
+      {hasLv && lvl && lvl.q ? (() => { const ln = levelNotAClose(lvl.q); return ln ? <p className="ixs-t" data-level-not-close="1">{ln}</p> : null; })() : null}
+      {srcBlocked ? <p className="ixs-t" data-source-blocked="1">بيانات البورصة (Starta Markets) واقفة{srcBlocked.since ? ' من ' + srcBlocked.since : ''}{srcBlocked.reason ? ': ' + srcBlocked.reason : ''}. المؤشر بيتقرأ من TradingView بس.</p> : null}
     </div>
   </section>;
 }
