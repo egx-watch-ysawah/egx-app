@@ -229,7 +229,7 @@ jobs:
             if [[ "$BAD" == *"skipped"* ]]; then
               REASON="The run concluded green but the publish step was skipped ($BAD), so the site did not move and this red is not over. The issue remains open."
             elif [[ "$BAD" == *"absent"* ]]; then
-              REASON="The run concluded green but the publish step was absent from the run's jobs output ($BAD), so this red is not over. The issue remains open because the publish was not proven."
+              REASON="The expected publish step ($BAD) was not found in the run's jobs output; workflow step names may have changed since this map was written, so check the map at the top of this job first, and this red is not over because the publish was not proven, so the issue remains open."
             else
               REASON="The run concluded green but its publish step did not prove success ($BAD), so this red is not over. The issue remains open."
             fi
