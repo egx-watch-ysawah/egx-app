@@ -39,6 +39,18 @@ t('G3 Friday never runs', G.decide(d, now('2026-12-04T17:00:00'))[0] is False)
 t('G4 a holiday never runs', G.decide(d, now('2026-12-03T17:00:00'))[0] is False)
 w('store/manifest.json', {'rows': [{'code': 'AAA', 'status': 'ok', 'as_of': '2026-12-01'}]})
 t('G5 store already has the day: no second run', G.decide(d, now('2026-12-01T18:05:00'))[0] is False)
+# THE SECOND QUESTION (22 December 2026). The store can hold the session while the analysis does not: that night the
+# store committed 2026-12-22 in step 2b, the run died at the card tests, and every later run declined on 'store already
+# has 2026-12-22', so 7b could never run. The guard keeps its job - nothing is appended twice - and says which of the two
+# states it is in, naming both dates, so a run that is only the missing analysis is allowed and a duplicate still is not.
+os.makedirs(d + '/fairvalue', exist_ok=True)
+w('fairvalue/card_status.json', {'computed_for': '2026-12-01'})
+t('G8 store has the day and the analysis has it too: still no second run', G.decide(d, now('2026-12-01T18:05:00'))[0] is False)
+w('fairvalue/card_status.json', {'computed_for': '2026-11-30'})
+_g9 = G.decide(d, now('2026-12-01T18:05:00'))
+t('G9 store has the day and the analysis does not: this run is the analysis, and the reason names both dates',
+  _g9[0] is True and '2026-12-01' in _g9[2] and '2026-11-30' in _g9[2])
+w('fairvalue/card_status.json', {'computed_for': '2026-12-01'})
 w('store/manifest.json', {'rows': [{'code': 'AAA', 'status': 'ok', 'as_of': '2026-11-30'}]}); w('tv_close_hist.json', {'days': {}})
 t('G6 scan not stored yet: waits for the retry', G.decide(d, now('2026-12-01T16:45:00'))[0] is False)
 t('G7 21:00 or later: too late', G.decide(d, now('2026-12-01T21:00:00'))[0] is False)
