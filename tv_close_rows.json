@@ -1,21 +1,6017 @@
 {
- "built_at_cairo": "2026-12-22T02:41:09+02:00",
- "date": null,
- "chain": [],
- "chain_first": null,
+ "built_at_cairo": "2026-12-22T15:29:48+02:00",
+ "date": "2026-12-22",
+ "chain": [
+  "2026-12-22"
+ ],
+ "chain_first": "2026-12-22",
  "gap": null,
  "cutoff_cairo": "15:20",
  "source": "TradingView scan (delayed 15 min)",
  "confirmed_by_starta": false,
- "volume_basis": null,
+ "volume_basis": "tv_not_final",
  "note": "Closes from the TradingView scan after 15:20 Cairo, one per session, chained right after the last Starta bar. Starta wins per date: its bar replaces the TradingView row and tv_reconcile says what differed. rows = the latest chained session; series = every chained bar per code to append after the Starta bars.",
- "rows": {},
- "series": {},
+ "rows": {
+  "AALR": {
+   "code": "AALR",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:33Z",
+   "open": 209.72,
+   "high": 211.68,
+   "low": 207.43,
+   "close": 209.14,
+   "volume": 4212,
+   "prev_close": 209.72,
+   "chg_pct": -0.28,
+   "ut": 1797945873,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ABUK": {
+   "code": "ABUK",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:40Z",
+   "open": 69.0,
+   "high": 69.31,
+   "low": 68.6,
+   "close": 69.29,
+   "volume": 212930,
+   "prev_close": 69.0,
+   "chg_pct": 0.42,
+   "ut": 1797942580,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ACAMD": {
+   "code": "ACAMD",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:56Z",
+   "open": 1.61,
+   "high": 1.61,
+   "low": 1.57,
+   "close": 1.59,
+   "volume": 45225640,
+   "prev_close": 1.61,
+   "chg_pct": -1.24,
+   "ut": 1797942596,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ACAP": {
+   "code": "ACAP",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:05Z",
+   "open": 6.42,
+   "high": 6.65,
+   "low": 6.42,
+   "close": 6.46,
+   "volume": 404651,
+   "prev_close": 6.4,
+   "chg_pct": 0.94,
+   "ut": 1797942425,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ACGC": {
+   "code": "ACGC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:26Z",
+   "open": 13.21,
+   "high": 13.38,
+   "low": 13.17,
+   "close": 13.21,
+   "volume": 333793,
+   "prev_close": 13.21,
+   "chg_pct": 0.0,
+   "ut": 1797942566,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ACTF": {
+   "code": "ACTF",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:26Z",
+   "open": 1.94,
+   "high": 1.95,
+   "low": 1.93,
+   "close": 1.94,
+   "volume": 1994496,
+   "prev_close": 1.94,
+   "chg_pct": 0.0,
+   "ut": 1797942566,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ADCI": {
+   "code": "ADCI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 205.59,
+   "high": 210.0,
+   "low": 204.67,
+   "close": 206.85,
+   "volume": 2576,
+   "prev_close": 205.59,
+   "chg_pct": 0.61,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ADIB": {
+   "code": "ADIB",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:24Z",
+   "open": 45.77,
+   "high": 46.0,
+   "low": 45.6,
+   "close": 45.6,
+   "volume": 428033,
+   "prev_close": 45.77,
+   "chg_pct": -0.37,
+   "ut": 1797942504,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ADPC": {
+   "code": "ADPC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:05Z",
+   "open": 2.78,
+   "high": 2.81,
+   "low": 2.76,
+   "close": 2.78,
+   "volume": 744729,
+   "prev_close": 2.78,
+   "chg_pct": 0.0,
+   "ut": 1797942485,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ADRI": {
+   "code": "ADRI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:15:00Z",
+   "open": 10.28,
+   "high": 10.3,
+   "low": 10.16,
+   "close": 10.16,
+   "volume": 610505,
+   "prev_close": 10.28,
+   "chg_pct": -1.17,
+   "ut": 1797941700,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "AFDI": {
+   "code": "AFDI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:33Z",
+   "open": 48.0,
+   "high": 48.5,
+   "low": 47.3,
+   "close": 48.1,
+   "volume": 36440,
+   "prev_close": 48.0,
+   "chg_pct": 0.21,
+   "ut": 1797945873,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "AFMC": {
+   "code": "AFMC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:48Z",
+   "open": 120.91,
+   "high": 122.5,
+   "low": 120.91,
+   "close": 121.18,
+   "volume": 30583,
+   "prev_close": 120.91,
+   "chg_pct": 0.22,
+   "ut": 1797942348,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "AIDC": {
+   "code": "AIDC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:07Z",
+   "open": 0.5,
+   "high": 0.514,
+   "low": 0.498,
+   "close": 0.509,
+   "volume": 17373500,
+   "prev_close": 0.5,
+   "chg_pct": 1.8,
+   "ut": 1797942487,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "AIFI": {
+   "code": "AIFI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:51Z",
+   "open": 2.8,
+   "high": 2.83,
+   "low": 2.75,
+   "close": 2.75,
+   "volume": 4615712,
+   "prev_close": 2.8,
+   "chg_pct": -1.79,
+   "ut": 1797942471,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "AIH": {
+   "code": "AIH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:42Z",
+   "open": 0.786,
+   "high": 0.798,
+   "low": 0.78,
+   "close": 0.793,
+   "volume": 35951513,
+   "prev_close": 0.787,
+   "chg_pct": 0.76,
+   "ut": 1797942522,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "AJWA": {
+   "code": "AJWA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 303.5,
+   "high": 306.5,
+   "low": 302.45,
+   "close": 304.4,
+   "volume": 22479,
+   "prev_close": 303.5,
+   "chg_pct": 0.3,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ALCN": {
+   "code": "ALCN",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:07Z",
+   "open": 29.34,
+   "high": 29.36,
+   "low": 29.01,
+   "close": 29.16,
+   "volume": 76757,
+   "prev_close": 29.24,
+   "chg_pct": -0.27,
+   "ut": 1797942427,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ALUM": {
+   "code": "ALUM",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 18.83,
+   "high": 19.0,
+   "low": 18.83,
+   "close": 18.91,
+   "volume": 36645,
+   "prev_close": 18.83,
+   "chg_pct": 0.42,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "AMER": {
+   "code": "AMER",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:21Z",
+   "open": 3.47,
+   "high": 3.56,
+   "low": 3.47,
+   "close": 3.52,
+   "volume": 12387095,
+   "prev_close": 3.47,
+   "chg_pct": 1.44,
+   "ut": 1797942561,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "AMES": {
+   "code": "AMES",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:25Z",
+   "open": 32.9,
+   "high": 33.1,
+   "low": 32.37,
+   "close": 32.5,
+   "volume": 754600,
+   "prev_close": 32.9,
+   "chg_pct": -1.22,
+   "ut": 1797942505,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "AMIA": {
+   "code": "AMIA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:54Z",
+   "open": 14.33,
+   "high": 14.54,
+   "low": 14.11,
+   "close": 14.29,
+   "volume": 76236,
+   "prev_close": 14.33,
+   "chg_pct": -0.28,
+   "ut": 1797942474,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "AMII": {
+   "code": "AMII",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:54Z",
+   "open": 8.19,
+   "high": 8.45,
+   "low": 8.18,
+   "close": 8.25,
+   "volume": 3313703,
+   "prev_close": 8.19,
+   "chg_pct": 0.73,
+   "ut": 1797942594,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "AMOC": {
+   "code": "AMOC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:45Z",
+   "open": 10.87,
+   "high": 11.05,
+   "low": 10.85,
+   "close": 11.04,
+   "volume": 2145266,
+   "prev_close": 10.87,
+   "chg_pct": 1.56,
+   "ut": 1797942585,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "AMPI": {
+   "code": "AMPI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 2.81,
+   "high": 2.81,
+   "low": 2.75,
+   "close": 2.81,
+   "volume": 45531,
+   "prev_close": 2.81,
+   "chg_pct": 0.0,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "APSW": {
+   "code": "APSW",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 7.33,
+   "high": 7.47,
+   "low": 7.33,
+   "close": 7.33,
+   "volume": 17179,
+   "prev_close": 7.47,
+   "chg_pct": -1.87,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ARAB": {
+   "code": "ARAB",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 0.294,
+   "high": 0.318,
+   "low": 0.291,
+   "close": 0.3,
+   "volume": 2309069469,
+   "prev_close": 0.294,
+   "chg_pct": 2.04,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ARCC": {
+   "code": "ARCC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:51Z",
+   "open": 56.1,
+   "high": 56.87,
+   "low": 56.01,
+   "close": 56.4,
+   "volume": 594879,
+   "prev_close": 56.1,
+   "chg_pct": 0.53,
+   "ut": 1797942471,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "AREH": {
+   "code": "AREH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:02Z",
+   "open": 1.01,
+   "high": 1.08,
+   "low": 1.01,
+   "close": 1.05,
+   "volume": 16881461,
+   "prev_close": 1.01,
+   "chg_pct": 3.96,
+   "ut": 1797942542,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ASCM": {
+   "code": "ASCM",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:41Z",
+   "open": 48.6,
+   "high": 49.9,
+   "low": 47.64,
+   "close": 48.0,
+   "volume": 382900,
+   "prev_close": 48.6,
+   "chg_pct": -1.23,
+   "ut": 1797942341,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ASPI": {
+   "code": "ASPI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:46Z",
+   "open": 0.308,
+   "high": 0.314,
+   "low": 0.307,
+   "close": 0.314,
+   "volume": 31766638,
+   "prev_close": 0.308,
+   "chg_pct": 1.95,
+   "ut": 1797942466,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ATLC": {
+   "code": "ATLC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:08Z",
+   "open": 4.92,
+   "high": 5.0,
+   "low": 4.92,
+   "close": 4.98,
+   "volume": 583375,
+   "prev_close": 4.92,
+   "chg_pct": 1.22,
+   "ut": 1797942488,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ATQA": {
+   "code": "ATQA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:38Z",
+   "open": 9.05,
+   "high": 9.16,
+   "low": 9.05,
+   "close": 9.1,
+   "volume": 402030,
+   "prev_close": 9.05,
+   "chg_pct": 0.55,
+   "ut": 1797942398,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "AXPH": {
+   "code": "AXPH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 1215.82,
+   "high": 1223.0,
+   "low": 1205.0,
+   "close": 1217.56,
+   "volume": 940,
+   "prev_close": 1212.5,
+   "chg_pct": 0.42,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "BIGP": {
+   "code": "BIGP",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:08Z",
+   "open": 0.2,
+   "high": 0.202,
+   "low": 0.198,
+   "close": 0.198,
+   "volume": 1521667,
+   "prev_close": 0.198,
+   "chg_pct": 0.0,
+   "ut": 1797942308,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "BINV": {
+   "code": "BINV",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 48.09,
+   "high": 49.0,
+   "low": 48.09,
+   "close": 48.42,
+   "volume": 15627,
+   "prev_close": 48.09,
+   "chg_pct": 0.69,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "BIOC": {
+   "code": "BIOC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:44Z",
+   "open": 324.36,
+   "high": 328.9,
+   "low": 310.01,
+   "close": 317.8,
+   "volume": 87796,
+   "prev_close": 324.36,
+   "chg_pct": -2.02,
+   "ut": 1797942584,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "BONY": {
+   "code": "BONY",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:52Z",
+   "open": 3.68,
+   "high": 3.72,
+   "low": 3.67,
+   "close": 3.69,
+   "volume": 819937,
+   "prev_close": 3.68,
+   "chg_pct": 0.27,
+   "ut": 1797942532,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "BTFH": {
+   "code": "BTFH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:58Z",
+   "open": 2.07,
+   "high": 2.08,
+   "low": 2.05,
+   "close": 2.05,
+   "volume": 28178260,
+   "prev_close": 2.07,
+   "chg_pct": -0.97,
+   "ut": 1797942598,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "CAED": {
+   "code": "CAED",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:08Z",
+   "open": 91.95,
+   "high": 92.6,
+   "low": 90.88,
+   "close": 91.06,
+   "volume": 38108,
+   "prev_close": 91.95,
+   "chg_pct": -0.97,
+   "ut": 1797942308,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "CANA": {
+   "code": "CANA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:07Z",
+   "open": 30.5,
+   "high": 30.68,
+   "low": 30.3,
+   "close": 30.31,
+   "volume": 487426,
+   "prev_close": 30.5,
+   "chg_pct": -0.62,
+   "ut": 1797942307,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "CCAP": {
+   "code": "CCAP",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:44Z",
+   "open": 5.78,
+   "high": 5.88,
+   "low": 5.76,
+   "close": 5.8,
+   "volume": 85741491,
+   "prev_close": 5.78,
+   "chg_pct": 0.35,
+   "ut": 1797942584,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "CCRS": {
+   "code": "CCRS",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:05Z",
+   "open": 2.27,
+   "high": 2.29,
+   "low": 2.23,
+   "close": 2.23,
+   "volume": 6738682,
+   "prev_close": 2.27,
+   "chg_pct": -1.76,
+   "ut": 1797942425,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "CEFM": {
+   "code": "CEFM",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:37Z",
+   "open": 113.8,
+   "high": 115.87,
+   "low": 112.52,
+   "close": 113.8,
+   "volume": 1424,
+   "prev_close": 115.0,
+   "chg_pct": -1.04,
+   "ut": 1797942577,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "CERA": {
+   "code": "CERA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:09Z",
+   "open": 0.9,
+   "high": 0.923,
+   "low": 0.9,
+   "close": 0.915,
+   "volume": 10097654,
+   "prev_close": 0.9,
+   "chg_pct": 1.67,
+   "ut": 1797942489,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "CICH": {
+   "code": "CICH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:07Z",
+   "open": 9.81,
+   "high": 10.0,
+   "low": 9.76,
+   "close": 9.92,
+   "volume": 74880,
+   "prev_close": 9.8,
+   "chg_pct": 1.22,
+   "ut": 1797942307,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "CIEB": {
+   "code": "CIEB",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:48Z",
+   "open": 22.91,
+   "high": 23.18,
+   "low": 22.91,
+   "close": 23.06,
+   "volume": 79043,
+   "prev_close": 22.91,
+   "chg_pct": 0.65,
+   "ut": 1797942408,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "CIRA": {
+   "code": "CIRA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 36.95,
+   "high": 36.95,
+   "low": 36.0,
+   "close": 36.12,
+   "volume": 105616,
+   "prev_close": 36.95,
+   "chg_pct": -2.25,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "CLHO": {
+   "code": "CLHO",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:36Z",
+   "open": 12.28,
+   "high": 12.83,
+   "low": 12.2,
+   "close": 12.7,
+   "volume": 1449739,
+   "prev_close": 12.28,
+   "chg_pct": 3.42,
+   "ut": 1797942576,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "CNFN": {
+   "code": "CNFN",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:52Z",
+   "open": 3.82,
+   "high": 3.97,
+   "low": 3.82,
+   "close": 3.95,
+   "volume": 1343490,
+   "prev_close": 3.82,
+   "chg_pct": 3.4,
+   "ut": 1797942532,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "COMI": {
+   "code": "COMI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:51Z",
+   "open": 126.49,
+   "high": 128.51,
+   "low": 125.65,
+   "close": 127.99,
+   "volume": 3942478,
+   "prev_close": 126.49,
+   "chg_pct": 1.19,
+   "ut": 1797942471,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "COPR": {
+   "code": "COPR",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:35Z",
+   "open": 0.444,
+   "high": 0.451,
+   "low": 0.433,
+   "close": 0.435,
+   "volume": 30353152,
+   "prev_close": 0.444,
+   "chg_pct": -2.03,
+   "ut": 1797942575,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "CPME": {
+   "code": "CPME",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 36.0,
+   "high": 36.0,
+   "low": 35.36,
+   "close": 35.99,
+   "volume": 101815,
+   "prev_close": 36.0,
+   "chg_pct": -0.03,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "CRST": {
+   "code": "CRST",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:35Z",
+   "open": 0.926,
+   "high": 0.936,
+   "low": 0.823,
+   "close": 0.853,
+   "volume": 165304057,
+   "prev_close": 0.926,
+   "chg_pct": -7.88,
+   "ut": 1797942515,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "CSAG": {
+   "code": "CSAG",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 33.68,
+   "high": 34.85,
+   "low": 33.68,
+   "close": 34.26,
+   "volume": 31484,
+   "prev_close": 33.68,
+   "chg_pct": 1.72,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "DAPH": {
+   "code": "DAPH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:50Z",
+   "open": 78.11,
+   "high": 79.92,
+   "low": 77.78,
+   "close": 78.05,
+   "volume": 164229,
+   "prev_close": 78.11,
+   "chg_pct": -0.08,
+   "ut": 1797942410,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "DGTZ": {
+   "code": "DGTZ",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:33Z",
+   "open": 1.78,
+   "high": 1.78,
+   "low": 1.7,
+   "close": 1.78,
+   "volume": 52424,
+   "prev_close": 1.7,
+   "chg_pct": 4.71,
+   "ut": 1797945873,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "DOMT": {
+   "code": "DOMT",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 22.14,
+   "high": 22.3,
+   "low": 21.83,
+   "close": 22.14,
+   "volume": 4883,
+   "prev_close": 22.29,
+   "chg_pct": -0.67,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "DSCW": {
+   "code": "DSCW",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:02Z",
+   "open": 1.34,
+   "high": 1.36,
+   "low": 1.33,
+   "close": 1.34,
+   "volume": 4813718,
+   "prev_close": 1.34,
+   "chg_pct": 0.0,
+   "ut": 1797942482,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "DTPP": {
+   "code": "DTPP",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:02Z",
+   "open": 52.33,
+   "high": 52.99,
+   "low": 51.54,
+   "close": 52.1,
+   "volume": 113763,
+   "prev_close": 52.33,
+   "chg_pct": -0.44,
+   "ut": 1797942482,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EALR": {
+   "code": "EALR",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:33Z",
+   "open": 280.14,
+   "high": 284.9,
+   "low": 278.15,
+   "close": 278.99,
+   "volume": 3039,
+   "prev_close": 282.0,
+   "chg_pct": -1.07,
+   "ut": 1797945873,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EAST": {
+   "code": "EAST",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:06Z",
+   "open": 33.5,
+   "high": 33.7,
+   "low": 33.16,
+   "close": 33.53,
+   "volume": 618492,
+   "prev_close": 33.5,
+   "chg_pct": 0.09,
+   "ut": 1797942306,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EBSC": {
+   "code": "EBSC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:59Z",
+   "open": 1.61,
+   "high": 1.66,
+   "low": 1.61,
+   "close": 1.62,
+   "volume": 999535,
+   "prev_close": 1.61,
+   "chg_pct": 0.62,
+   "ut": 1797942599,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ECAP": {
+   "code": "ECAP",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 26.32,
+   "high": 26.32,
+   "low": 25.9,
+   "close": 26.32,
+   "volume": 3275,
+   "prev_close": 26.04,
+   "chg_pct": 1.08,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EDFM": {
+   "code": "EDFM",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:06Z",
+   "open": 356.54,
+   "high": 361.0,
+   "low": 350.1,
+   "close": 358.96,
+   "volume": 2326,
+   "prev_close": 355.0,
+   "chg_pct": 1.12,
+   "ut": 1797942306,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EEII": {
+   "code": "EEII",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:48Z",
+   "open": 1.92,
+   "high": 1.94,
+   "low": 1.91,
+   "close": 1.91,
+   "volume": 1690521,
+   "prev_close": 1.92,
+   "chg_pct": -0.52,
+   "ut": 1797942408,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EFIC": {
+   "code": "EFIC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:17Z",
+   "open": 141.34,
+   "high": 143.5,
+   "low": 141.01,
+   "close": 141.52,
+   "volume": 40849,
+   "prev_close": 141.34,
+   "chg_pct": 0.13,
+   "ut": 1797942377,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EFID": {
+   "code": "EFID",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:33Z",
+   "open": 21.29,
+   "high": 21.6,
+   "low": 21.29,
+   "close": 21.56,
+   "volume": 678077,
+   "prev_close": 21.29,
+   "chg_pct": 1.27,
+   "ut": 1797945873,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EFIH": {
+   "code": "EFIH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:42Z",
+   "open": 24.01,
+   "high": 24.3,
+   "low": 23.88,
+   "close": 24.25,
+   "volume": 461581,
+   "prev_close": 24.01,
+   "chg_pct": 1.0,
+   "ut": 1797942402,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EGAL": {
+   "code": "EGAL",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:32Z",
+   "open": 279.0,
+   "high": 280.6,
+   "low": 278.02,
+   "close": 278.2,
+   "volume": 46091,
+   "prev_close": 279.0,
+   "chg_pct": -0.29,
+   "ut": 1797942572,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EGAS": {
+   "code": "EGAS",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 46.04,
+   "high": 46.5,
+   "low": 45.56,
+   "close": 45.67,
+   "volume": 43365,
+   "prev_close": 46.04,
+   "chg_pct": -0.8,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EGBE": {
+   "code": "EGBE",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 0.5,
+   "high": 0.5,
+   "low": 0.49,
+   "close": 0.493,
+   "volume": 25900,
+   "prev_close": 0.495,
+   "chg_pct": -0.4,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EGCH": {
+   "code": "EGCH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:30Z",
+   "open": 9.42,
+   "high": 9.59,
+   "low": 9.32,
+   "close": 9.59,
+   "volume": 974135,
+   "prev_close": 9.42,
+   "chg_pct": 1.8,
+   "ut": 1797942570,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EGTS": {
+   "code": "EGTS",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:56Z",
+   "open": 12.02,
+   "high": 13.4,
+   "low": 11.95,
+   "close": 12.67,
+   "volume": 2689734,
+   "prev_close": 12.02,
+   "chg_pct": 5.41,
+   "ut": 1797942596,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EHDR": {
+   "code": "EHDR",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:24Z",
+   "open": 1.92,
+   "high": 1.95,
+   "low": 1.92,
+   "close": 1.94,
+   "volume": 1207279,
+   "prev_close": 1.92,
+   "chg_pct": 1.04,
+   "ut": 1797942564,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ELEC": {
+   "code": "ELEC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:35Z",
+   "open": 1.51,
+   "high": 1.53,
+   "low": 1.5,
+   "close": 1.51,
+   "volume": 13059192,
+   "prev_close": 1.51,
+   "chg_pct": 0.0,
+   "ut": 1797942575,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ELKA": {
+   "code": "ELKA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:45Z",
+   "open": 1.33,
+   "high": 1.39,
+   "low": 1.33,
+   "close": 1.36,
+   "volume": 7586373,
+   "prev_close": 1.33,
+   "chg_pct": 2.26,
+   "ut": 1797942465,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ELWA": {
+   "code": "ELWA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 0.97,
+   "high": 0.999,
+   "low": 0.97,
+   "close": 0.97,
+   "volume": 111356,
+   "prev_close": 0.99,
+   "chg_pct": -2.02,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EMFD": {
+   "code": "EMFD",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:29Z",
+   "open": 12.05,
+   "high": 12.16,
+   "low": 11.9,
+   "close": 12.06,
+   "volume": 265454,
+   "prev_close": 12.05,
+   "chg_pct": 0.08,
+   "ut": 1797942389,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ENGC": {
+   "code": "ENGC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:42Z",
+   "open": 34.24,
+   "high": 35.72,
+   "low": 34.24,
+   "close": 35.3,
+   "volume": 124045,
+   "prev_close": 34.24,
+   "chg_pct": 3.1,
+   "ut": 1797942522,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EOSB": {
+   "code": "EOSB",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:33Z",
+   "open": 1.61,
+   "high": 1.61,
+   "low": 1.58,
+   "close": 1.61,
+   "volume": 4410,
+   "prev_close": 1.58,
+   "chg_pct": 1.9,
+   "ut": 1797945873,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EPCO": {
+   "code": "EPCO",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 8.11,
+   "high": 8.48,
+   "low": 8.11,
+   "close": 8.35,
+   "volume": 383896,
+   "prev_close": 8.1,
+   "chg_pct": 3.09,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ETEL": {
+   "code": "ETEL",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:48Z",
+   "open": 145.85,
+   "high": 146.99,
+   "low": 145.3,
+   "close": 146.22,
+   "volume": 1886342,
+   "prev_close": 145.85,
+   "chg_pct": 0.25,
+   "ut": 1797942588,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ETRS": {
+   "code": "ETRS",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:50Z",
+   "open": 11.64,
+   "high": 11.67,
+   "low": 11.49,
+   "close": 11.53,
+   "volume": 1302959,
+   "prev_close": 11.64,
+   "chg_pct": -0.95,
+   "ut": 1797942590,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "EXPA": {
+   "code": "EXPA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 12.9,
+   "high": 13.14,
+   "low": 12.85,
+   "close": 13.11,
+   "volume": 795000,
+   "prev_close": 12.9,
+   "chg_pct": 1.63,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "FAIT": {
+   "code": "FAIT",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:43Z",
+   "open": 46.62,
+   "high": 47.36,
+   "low": 46.6,
+   "close": 46.9,
+   "volume": 9130,
+   "prev_close": 46.62,
+   "chg_pct": 0.6,
+   "ut": 1797942403,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "FAITA": {
+   "code": "FAITA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:07Z",
+   "open": 1.01,
+   "high": 1.02,
+   "low": 1.01,
+   "close": 1.02,
+   "volume": 7657,
+   "prev_close": 1.01,
+   "chg_pct": 0.99,
+   "ut": 1797942307,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "FIRE": {
+   "code": "FIRE",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:11Z",
+   "open": 3.94,
+   "high": 3.98,
+   "low": 3.75,
+   "close": 3.78,
+   "volume": 63427,
+   "prev_close": 3.95,
+   "chg_pct": -4.3,
+   "ut": 1797942551,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "FNAR": {
+   "code": "FNAR",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 9.61,
+   "high": 9.63,
+   "low": 9.16,
+   "close": 9.47,
+   "volume": 114540,
+   "prev_close": 9.63,
+   "chg_pct": -1.66,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "FTNS": {
+   "code": "FTNS",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:10:57Z",
+   "open": 0.793,
+   "high": 0.804,
+   "low": 0.793,
+   "close": 0.793,
+   "volume": 183098,
+   "prev_close": 0.795,
+   "chg_pct": -0.25,
+   "ut": 1797941457,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "FWRY": {
+   "code": "FWRY",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:22Z",
+   "open": 17.92,
+   "high": 17.99,
+   "low": 17.86,
+   "close": 17.86,
+   "volume": 421838,
+   "prev_close": 17.92,
+   "chg_pct": -0.33,
+   "ut": 1797942562,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "GBCO": {
+   "code": "GBCO",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:10Z",
+   "open": 18.51,
+   "high": 18.7,
+   "low": 18.32,
+   "close": 18.7,
+   "volume": 1111103,
+   "prev_close": 18.51,
+   "chg_pct": 1.03,
+   "ut": 1797942490,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "GDWA": {
+   "code": "GDWA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:07Z",
+   "open": 0.491,
+   "high": 0.5,
+   "low": 0.49,
+   "close": 0.495,
+   "volume": 5131821,
+   "prev_close": 0.491,
+   "chg_pct": 0.81,
+   "ut": 1797942307,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "GGCC": {
+   "code": "GGCC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:44Z",
+   "open": 0.49,
+   "high": 0.51,
+   "low": 0.48,
+   "close": 0.503,
+   "volume": 19141935,
+   "prev_close": 0.49,
+   "chg_pct": 2.65,
+   "ut": 1797942584,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "GGRN": {
+   "code": "GGRN",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:01Z",
+   "open": 0.889,
+   "high": 0.911,
+   "low": 0.881,
+   "close": 0.904,
+   "volume": 5755487,
+   "prev_close": 0.886,
+   "chg_pct": 2.03,
+   "ut": 1797942541,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "GIHD": {
+   "code": "GIHD",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:51Z",
+   "open": 49.4,
+   "high": 51.99,
+   "low": 49.4,
+   "close": 50.79,
+   "volume": 127443,
+   "prev_close": 49.4,
+   "chg_pct": 2.81,
+   "ut": 1797942591,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "GMCI": {
+   "code": "GMCI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 1.49,
+   "high": 1.56,
+   "low": 1.44,
+   "close": 1.54,
+   "volume": 204637,
+   "prev_close": 1.45,
+   "chg_pct": 6.21,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "GOUR": {
+   "code": "GOUR",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:32Z",
+   "open": 12.75,
+   "high": 12.83,
+   "low": 12.62,
+   "close": 12.65,
+   "volume": 247373,
+   "prev_close": 12.72,
+   "chg_pct": -0.55,
+   "ut": 1797942512,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "GPIM": {
+   "code": "GPIM",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:40Z",
+   "open": 1.6,
+   "high": 1.64,
+   "low": 1.6,
+   "close": 1.62,
+   "volume": 4241405,
+   "prev_close": 1.6,
+   "chg_pct": 1.25,
+   "ut": 1797942400,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "GRCA": {
+   "code": "GRCA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:13Z",
+   "open": 31.0,
+   "high": 32.2,
+   "low": 30.95,
+   "close": 31.36,
+   "volume": 272550,
+   "prev_close": 31.0,
+   "chg_pct": 1.16,
+   "ut": 1797942553,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "GSSC": {
+   "code": "GSSC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 226.13,
+   "high": 230.0,
+   "low": 225.0,
+   "close": 229.54,
+   "volume": 1699,
+   "prev_close": 227.76,
+   "chg_pct": 0.78,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "GTWL": {
+   "code": "GTWL",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:52Z",
+   "open": 41.56,
+   "high": 42.8,
+   "low": 41.0,
+   "close": 41.0,
+   "volume": 801065,
+   "prev_close": 41.56,
+   "chg_pct": -1.35,
+   "ut": 1797942472,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "HBCO": {
+   "code": "HBCO",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:26Z",
+   "open": 8.38,
+   "high": 9.08,
+   "low": 8.38,
+   "close": 8.8,
+   "volume": 479727,
+   "prev_close": 8.38,
+   "chg_pct": 5.01,
+   "ut": 1797942566,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "HDBK": {
+   "code": "HDBK",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:07Z",
+   "open": 94.05,
+   "high": 94.58,
+   "low": 93.51,
+   "close": 94.39,
+   "volume": 30744,
+   "prev_close": 94.05,
+   "chg_pct": 0.36,
+   "ut": 1797942307,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "HELI": {
+   "code": "HELI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:45Z",
+   "open": 6.01,
+   "high": 6.1,
+   "low": 6.01,
+   "close": 6.05,
+   "volume": 2352847,
+   "prev_close": 6.01,
+   "chg_pct": 0.67,
+   "ut": 1797942585,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "HRHO": {
+   "code": "HRHO",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:19Z",
+   "open": 24.9,
+   "high": 25.38,
+   "low": 24.76,
+   "close": 24.92,
+   "volume": 2005427,
+   "prev_close": 24.9,
+   "chg_pct": 0.08,
+   "ut": 1797942559,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "IBCT": {
+   "code": "IBCT",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 10.25,
+   "high": 10.25,
+   "low": 9.93,
+   "close": 10.25,
+   "volume": 2743,
+   "prev_close": 10.26,
+   "chg_pct": -0.1,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ICFC": {
+   "code": "ICFC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:27Z",
+   "open": 28.02,
+   "high": 28.88,
+   "low": 27.87,
+   "close": 28.5,
+   "volume": 625751,
+   "prev_close": 28.02,
+   "chg_pct": 1.71,
+   "ut": 1797942507,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ICID": {
+   "code": "ICID",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:07Z",
+   "open": 19.15,
+   "high": 19.15,
+   "low": 18.63,
+   "close": 19.0,
+   "volume": 83115,
+   "prev_close": 19.15,
+   "chg_pct": -0.78,
+   "ut": 1797942307,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "IDRE": {
+   "code": "IDRE",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:06Z",
+   "open": 38.1,
+   "high": 38.89,
+   "low": 38.1,
+   "close": 38.53,
+   "volume": 15914,
+   "prev_close": 38.1,
+   "chg_pct": 1.13,
+   "ut": 1797942306,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "IEEC": {
+   "code": "IEEC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:40Z",
+   "open": 0.614,
+   "high": 0.634,
+   "low": 0.614,
+   "close": 0.62,
+   "volume": 25976730,
+   "prev_close": 0.614,
+   "chg_pct": 0.98,
+   "ut": 1797942580,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "IFAP": {
+   "code": "IFAP",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:13Z",
+   "open": 15.71,
+   "high": 15.93,
+   "low": 15.7,
+   "close": 15.87,
+   "volume": 68611,
+   "prev_close": 15.71,
+   "chg_pct": 1.02,
+   "ut": 1797942553,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "INEG": {
+   "code": "INEG",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:06Z",
+   "open": 0.313,
+   "high": 0.316,
+   "low": 0.312,
+   "close": 0.312,
+   "volume": 4121240,
+   "prev_close": 0.313,
+   "chg_pct": -0.32,
+   "ut": 1797942546,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "INFI": {
+   "code": "INFI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:16Z",
+   "open": 142.72,
+   "high": 143.99,
+   "low": 141.16,
+   "close": 141.53,
+   "volume": 107582,
+   "prev_close": 142.72,
+   "chg_pct": -0.83,
+   "ut": 1797942556,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "IRON": {
+   "code": "IRON",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:58Z",
+   "open": 23.35,
+   "high": 23.49,
+   "low": 23.1,
+   "close": 23.31,
+   "volume": 81002,
+   "prev_close": 23.35,
+   "chg_pct": -0.17,
+   "ut": 1797942478,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ISMA": {
+   "code": "ISMA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:08Z",
+   "open": 19.03,
+   "high": 19.59,
+   "low": 18.84,
+   "close": 19.45,
+   "volume": 129058,
+   "prev_close": 19.03,
+   "chg_pct": 2.21,
+   "ut": 1797942428,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ISMQ": {
+   "code": "ISMQ",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:28Z",
+   "open": 6.32,
+   "high": 6.41,
+   "low": 6.32,
+   "close": 6.38,
+   "volume": 355165,
+   "prev_close": 6.32,
+   "chg_pct": 0.95,
+   "ut": 1797942568,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ISPH": {
+   "code": "ISPH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:24Z",
+   "open": 9.4,
+   "high": 9.51,
+   "low": 9.38,
+   "close": 9.49,
+   "volume": 1434153,
+   "prev_close": 9.4,
+   "chg_pct": 0.96,
+   "ut": 1797942564,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "JUFO": {
+   "code": "JUFO",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 19.71,
+   "high": 19.81,
+   "low": 19.6,
+   "close": 19.75,
+   "volume": 625058,
+   "prev_close": 19.77,
+   "chg_pct": -0.1,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "KABO": {
+   "code": "KABO",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:52Z",
+   "open": 7.54,
+   "high": 8.03,
+   "low": 7.53,
+   "close": 7.98,
+   "volume": 7766438,
+   "prev_close": 7.54,
+   "chg_pct": 5.84,
+   "ut": 1797942592,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "KORA": {
+   "code": "KORA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:21Z",
+   "open": 1.67,
+   "high": 1.7,
+   "low": 1.67,
+   "close": 1.68,
+   "volume": 17974198,
+   "prev_close": 1.67,
+   "chg_pct": 0.6,
+   "ut": 1797942561,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "KRDI": {
+   "code": "KRDI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:20Z",
+   "open": 0.32,
+   "high": 0.323,
+   "low": 0.318,
+   "close": 0.323,
+   "volume": 55608202,
+   "prev_close": 0.321,
+   "chg_pct": 0.62,
+   "ut": 1797942380,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "KWIN": {
+   "code": "KWIN",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:24Z",
+   "open": 65.28,
+   "high": 68.88,
+   "low": 65.28,
+   "close": 65.4,
+   "volume": 136727,
+   "prev_close": 65.28,
+   "chg_pct": 0.18,
+   "ut": 1797942564,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "KZPC": {
+   "code": "KZPC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:30Z",
+   "open": 9.15,
+   "high": 9.7,
+   "low": 9.15,
+   "close": 9.46,
+   "volume": 1596638,
+   "prev_close": 9.15,
+   "chg_pct": 3.39,
+   "ut": 1797942450,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "LCSW": {
+   "code": "LCSW",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:58Z",
+   "open": 32.27,
+   "high": 32.34,
+   "low": 31.4,
+   "close": 31.85,
+   "volume": 597027,
+   "prev_close": 32.27,
+   "chg_pct": -1.3,
+   "ut": 1797942598,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "LUTS": {
+   "code": "LUTS",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:40Z",
+   "open": 0.51,
+   "high": 0.521,
+   "low": 0.507,
+   "close": 0.508,
+   "volume": 60911933,
+   "prev_close": 0.51,
+   "chg_pct": -0.39,
+   "ut": 1797942460,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MAAL": {
+   "code": "MAAL",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:07Z",
+   "open": 5.77,
+   "high": 5.88,
+   "low": 5.74,
+   "close": 5.8,
+   "volume": 2456435,
+   "prev_close": 5.77,
+   "chg_pct": 0.52,
+   "ut": 1797942547,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MASR": {
+   "code": "MASR",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:18Z",
+   "open": 6.09,
+   "high": 6.1,
+   "low": 6.02,
+   "close": 6.02,
+   "volume": 1968999,
+   "prev_close": 6.09,
+   "chg_pct": -1.15,
+   "ut": 1797942498,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MBEG": {
+   "code": "MBEG",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:55Z",
+   "open": 5.72,
+   "high": 5.75,
+   "low": 5.62,
+   "close": 5.65,
+   "volume": 2224749,
+   "prev_close": 5.72,
+   "chg_pct": -1.22,
+   "ut": 1797942595,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MBSC": {
+   "code": "MBSC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:51Z",
+   "open": 315.01,
+   "high": 330.0,
+   "low": 315.01,
+   "close": 320.0,
+   "volume": 75103,
+   "prev_close": 315.01,
+   "chg_pct": 1.58,
+   "ut": 1797942531,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MCQE": {
+   "code": "MCQE",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:33Z",
+   "open": 165.0,
+   "high": 168.99,
+   "low": 164.5,
+   "close": 165.5,
+   "volume": 59508,
+   "prev_close": 165.0,
+   "chg_pct": 0.3,
+   "ut": 1797945873,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MCRO": {
+   "code": "MCRO",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:59Z",
+   "open": 1.2,
+   "high": 1.21,
+   "low": 1.19,
+   "close": 1.19,
+   "volume": 15438469,
+   "prev_close": 1.2,
+   "chg_pct": -0.83,
+   "ut": 1797942479,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MENA": {
+   "code": "MENA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:07Z",
+   "open": 6.15,
+   "high": 6.44,
+   "low": 6.12,
+   "close": 6.2,
+   "volume": 684980,
+   "prev_close": 6.24,
+   "chg_pct": -0.64,
+   "ut": 1797942307,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MEPA": {
+   "code": "MEPA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:33Z",
+   "open": 1.22,
+   "high": 1.25,
+   "low": 1.22,
+   "close": 1.23,
+   "volume": 3268303,
+   "prev_close": 1.22,
+   "chg_pct": 0.82,
+   "ut": 1797942453,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MFPC": {
+   "code": "MFPC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:57Z",
+   "open": 35.3,
+   "high": 35.5,
+   "low": 35.17,
+   "close": 35.27,
+   "volume": 417553,
+   "prev_close": 35.3,
+   "chg_pct": -0.08,
+   "ut": 1797942597,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MFSC": {
+   "code": "MFSC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 32.46,
+   "high": 32.77,
+   "low": 31.81,
+   "close": 32.09,
+   "volume": 16747,
+   "prev_close": 32.46,
+   "chg_pct": -1.14,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MHOT": {
+   "code": "MHOT",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:34Z",
+   "open": 15.38,
+   "high": 16.1,
+   "low": 15.26,
+   "close": 15.46,
+   "volume": 170157,
+   "prev_close": 15.27,
+   "chg_pct": 1.24,
+   "ut": 1797942514,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MICH": {
+   "code": "MICH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 41.49,
+   "high": 42.46,
+   "low": 40.5,
+   "close": 40.65,
+   "volume": 367105,
+   "prev_close": 41.49,
+   "chg_pct": -2.02,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MILS": {
+   "code": "MILS",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:10Z",
+   "open": 124.94,
+   "high": 128.86,
+   "low": 124.94,
+   "close": 127.7,
+   "volume": 16047,
+   "prev_close": 124.94,
+   "chg_pct": 2.21,
+   "ut": 1797942370,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MIPH": {
+   "code": "MIPH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:06Z",
+   "open": 741.15,
+   "high": 752.0,
+   "low": 741.15,
+   "close": 750.0,
+   "volume": 1480,
+   "prev_close": 743.0,
+   "chg_pct": 0.94,
+   "ut": 1797942306,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MMAT": {
+   "code": "MMAT",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T11:37:35Z",
+   "open": 5.56,
+   "high": 5.83,
+   "low": 5.56,
+   "close": 5.83,
+   "volume": 526410,
+   "prev_close": 5.56,
+   "chg_pct": 4.86,
+   "ut": 1797939455,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MOED": {
+   "code": "MOED",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:59Z",
+   "open": 0.441,
+   "high": 0.472,
+   "low": 0.439,
+   "close": 0.451,
+   "volume": 31674074,
+   "prev_close": 0.441,
+   "chg_pct": 2.27,
+   "ut": 1797942419,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MOIL": {
+   "code": "MOIL",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:07Z",
+   "open": 0.673,
+   "high": 0.676,
+   "low": 0.673,
+   "close": 0.675,
+   "volume": 86701,
+   "prev_close": 0.673,
+   "chg_pct": 0.3,
+   "ut": 1797942307,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MOIN": {
+   "code": "MOIN",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:07Z",
+   "open": 25.36,
+   "high": 26.12,
+   "low": 25.33,
+   "close": 25.42,
+   "volume": 132160,
+   "prev_close": 25.25,
+   "chg_pct": 0.67,
+   "ut": 1797942307,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MOSC": {
+   "code": "MOSC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:11Z",
+   "open": 278.23,
+   "high": 292.99,
+   "low": 272.2,
+   "close": 272.91,
+   "volume": 51748,
+   "prev_close": 275.0,
+   "chg_pct": -0.76,
+   "ut": 1797942371,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MPCI": {
+   "code": "MPCI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:52Z",
+   "open": 304.0,
+   "high": 312.69,
+   "low": 304.0,
+   "close": 307.0,
+   "volume": 283567,
+   "prev_close": 304.0,
+   "chg_pct": 0.99,
+   "ut": 1797942592,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MPCO": {
+   "code": "MPCO",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:45Z",
+   "open": 2.11,
+   "high": 2.22,
+   "low": 2.09,
+   "close": 2.2,
+   "volume": 55922661,
+   "prev_close": 2.11,
+   "chg_pct": 4.27,
+   "ut": 1797942585,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "MTIE": {
+   "code": "MTIE",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:34Z",
+   "open": 6.45,
+   "high": 6.51,
+   "low": 6.42,
+   "close": 6.47,
+   "volume": 715599,
+   "prev_close": 6.45,
+   "chg_pct": 0.31,
+   "ut": 1797942394,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "NAHO": {
+   "code": "NAHO",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:33Z",
+   "open": 0.121,
+   "high": 0.127,
+   "low": 0.121,
+   "close": 0.125,
+   "volume": 2746729,
+   "prev_close": 0.12,
+   "chg_pct": 4.17,
+   "ut": 1797945873,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "NARE": {
+   "code": "NARE",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:11Z",
+   "open": 12.74,
+   "high": 13.35,
+   "low": 12.7,
+   "close": 13.13,
+   "volume": 961449,
+   "prev_close": 12.81,
+   "chg_pct": 2.5,
+   "ut": 1797942551,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "NCCW": {
+   "code": "NCCW",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:29Z",
+   "open": 5.27,
+   "high": 5.57,
+   "low": 5.27,
+   "close": 5.47,
+   "volume": 7313079,
+   "prev_close": 5.27,
+   "chg_pct": 3.8,
+   "ut": 1797942389,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "NEDA": {
+   "code": "NEDA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 2.46,
+   "high": 2.46,
+   "low": 2.34,
+   "close": 2.46,
+   "volume": 51285,
+   "prev_close": 2.34,
+   "chg_pct": 5.13,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "NHPS": {
+   "code": "NHPS",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:07Z",
+   "open": 55.67,
+   "high": 56.5,
+   "low": 55.67,
+   "close": 56.0,
+   "volume": 26525,
+   "prev_close": 55.67,
+   "chg_pct": 0.59,
+   "ut": 1797942307,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "NINH": {
+   "code": "NINH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:02Z",
+   "open": 13.1,
+   "high": 13.3,
+   "low": 13.1,
+   "close": 13.24,
+   "volume": 395276,
+   "prev_close": 13.1,
+   "chg_pct": 1.07,
+   "ut": 1797942482,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "NIPH": {
+   "code": "NIPH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:53Z",
+   "open": 224.9,
+   "high": 229.49,
+   "low": 219.0,
+   "close": 219.25,
+   "volume": 591904,
+   "prev_close": 224.9,
+   "chg_pct": -2.51,
+   "ut": 1797942473,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "OBRI": {
+   "code": "OBRI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:53Z",
+   "open": 21.93,
+   "high": 22.32,
+   "low": 21.7,
+   "close": 21.84,
+   "volume": 205470,
+   "prev_close": 21.93,
+   "chg_pct": -0.41,
+   "ut": 1797942473,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "OCDI": {
+   "code": "OCDI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:02Z",
+   "open": 23.06,
+   "high": 23.36,
+   "low": 22.88,
+   "close": 23.08,
+   "volume": 485596,
+   "prev_close": 23.06,
+   "chg_pct": 0.09,
+   "ut": 1797942482,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "OCPH": {
+   "code": "OCPH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:41Z",
+   "open": 178.7,
+   "high": 182.0,
+   "low": 177.06,
+   "close": 178.84,
+   "volume": 4894,
+   "prev_close": 178.7,
+   "chg_pct": 0.08,
+   "ut": 1797942401,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ODIN": {
+   "code": "ODIN",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:28Z",
+   "open": 1.94,
+   "high": 1.98,
+   "low": 1.94,
+   "close": 1.97,
+   "volume": 531087,
+   "prev_close": 1.97,
+   "chg_pct": 0.0,
+   "ut": 1797942568,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "OFH": {
+   "code": "OFH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:19Z",
+   "open": 0.645,
+   "high": 0.653,
+   "low": 0.64,
+   "close": 0.64,
+   "volume": 23733969,
+   "prev_close": 0.645,
+   "chg_pct": -0.78,
+   "ut": 1797942319,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "OIH": {
+   "code": "OIH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:58Z",
+   "open": 1.49,
+   "high": 1.52,
+   "low": 1.48,
+   "close": 1.51,
+   "volume": 20796837,
+   "prev_close": 1.49,
+   "chg_pct": 1.34,
+   "ut": 1797942598,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "OLFI": {
+   "code": "OLFI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 18.8,
+   "high": 19.07,
+   "low": 18.77,
+   "close": 18.84,
+   "volume": 49218,
+   "prev_close": 18.76,
+   "chg_pct": 0.43,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ORAS": {
+   "code": "ORAS",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:48Z",
+   "open": 717.99,
+   "high": 720.01,
+   "low": 709.06,
+   "close": 710.5,
+   "volume": 234162,
+   "prev_close": 717.99,
+   "chg_pct": -1.04,
+   "ut": 1797942588,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ORHD": {
+   "code": "ORHD",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:02Z",
+   "open": 10.03,
+   "high": 10.13,
+   "low": 10.0,
+   "close": 10.1,
+   "volume": 2646835,
+   "prev_close": 10.03,
+   "chg_pct": 0.7,
+   "ut": 1797942542,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ORWE": {
+   "code": "ORWE",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:06Z",
+   "open": 22.72,
+   "high": 22.95,
+   "low": 22.72,
+   "close": 22.86,
+   "volume": 174273,
+   "prev_close": 22.72,
+   "chg_pct": 0.62,
+   "ut": 1797942306,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "PHAR": {
+   "code": "PHAR",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:54Z",
+   "open": 94.64,
+   "high": 95.2,
+   "low": 94.0,
+   "close": 94.72,
+   "volume": 109569,
+   "prev_close": 94.64,
+   "chg_pct": 0.08,
+   "ut": 1797942594,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "PHDC": {
+   "code": "PHDC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:35Z",
+   "open": 11.08,
+   "high": 11.21,
+   "low": 11.0,
+   "close": 11.05,
+   "volume": 9101697,
+   "prev_close": 11.08,
+   "chg_pct": -0.27,
+   "ut": 1797942455,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "PHGC": {
+   "code": "PHGC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:08Z",
+   "open": 0.078,
+   "high": 0.079,
+   "low": 0.076,
+   "close": 0.077,
+   "volume": 127808228,
+   "prev_close": 0.078,
+   "chg_pct": -1.28,
+   "ut": 1797942308,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "PHTV": {
+   "code": "PHTV",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:09:50Z",
+   "open": 335.0,
+   "high": 346.89,
+   "low": 335.0,
+   "close": 335.0,
+   "volume": 711,
+   "prev_close": 335.0,
+   "chg_pct": 0.0,
+   "ut": 1797941390,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "POUL": {
+   "code": "POUL",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:23Z",
+   "open": 6.11,
+   "high": 6.14,
+   "low": 6.08,
+   "close": 6.1,
+   "volume": 2523167,
+   "prev_close": 6.11,
+   "chg_pct": -0.16,
+   "ut": 1797942563,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "PRCL": {
+   "code": "PRCL",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:19Z",
+   "open": 17.09,
+   "high": 17.4,
+   "low": 16.9,
+   "close": 17.0,
+   "volume": 448740,
+   "prev_close": 17.09,
+   "chg_pct": -0.53,
+   "ut": 1797942499,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "PRDC": {
+   "code": "PRDC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:06Z",
+   "open": 6.31,
+   "high": 6.44,
+   "low": 6.23,
+   "close": 6.44,
+   "volume": 3617582,
+   "prev_close": 6.31,
+   "chg_pct": 2.06,
+   "ut": 1797942306,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "PRMH": {
+   "code": "PRMH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:43Z",
+   "open": 2.04,
+   "high": 2.07,
+   "low": 2.03,
+   "close": 2.05,
+   "volume": 451375,
+   "prev_close": 2.04,
+   "chg_pct": 0.49,
+   "ut": 1797942523,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "QNBE": {
+   "code": "QNBE",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:11:46Z",
+   "open": 55.3,
+   "high": 56.5,
+   "low": 55.25,
+   "close": 56.5,
+   "volume": 82787,
+   "prev_close": 55.3,
+   "chg_pct": 2.17,
+   "ut": 1797941506,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "RACC": {
+   "code": "RACC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:12:12Z",
+   "open": 7.89,
+   "high": 8.08,
+   "low": 7.85,
+   "close": 8.08,
+   "volume": 369497,
+   "prev_close": 7.9,
+   "chg_pct": 2.28,
+   "ut": 1797941532,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "RAKT": {
+   "code": "RAKT",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 22.35,
+   "high": 22.35,
+   "low": 21.3,
+   "close": 22.35,
+   "volume": 1711,
+   "prev_close": 21.94,
+   "chg_pct": 1.87,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "RAYA": {
+   "code": "RAYA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:46Z",
+   "open": 5.75,
+   "high": 5.9,
+   "low": 5.72,
+   "close": 5.82,
+   "volume": 2273945,
+   "prev_close": 5.75,
+   "chg_pct": 1.22,
+   "ut": 1797942586,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "RKAZ": {
+   "code": "RKAZ",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 3.49,
+   "high": 3.76,
+   "low": 3.38,
+   "close": 3.58,
+   "volume": 77862,
+   "prev_close": 3.5,
+   "chg_pct": 2.29,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "RMDA": {
+   "code": "RMDA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:17Z",
+   "open": 4.93,
+   "high": 4.94,
+   "low": 4.88,
+   "close": 4.88,
+   "volume": 2010051,
+   "prev_close": 4.93,
+   "chg_pct": -1.01,
+   "ut": 1797942377,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ROTO": {
+   "code": "ROTO",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:18Z",
+   "open": 29.99,
+   "high": 31.25,
+   "low": 29.85,
+   "close": 29.94,
+   "volume": 112515,
+   "prev_close": 29.99,
+   "chg_pct": -0.17,
+   "ut": 1797942438,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "RREI": {
+   "code": "RREI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:11Z",
+   "open": 2.46,
+   "high": 2.53,
+   "low": 2.46,
+   "close": 2.5,
+   "volume": 1441778,
+   "prev_close": 2.46,
+   "chg_pct": 1.63,
+   "ut": 1797942371,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "SAUD": {
+   "code": "SAUD",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:13Z",
+   "open": 23.0,
+   "high": 23.25,
+   "low": 22.96,
+   "close": 23.0,
+   "volume": 1262011,
+   "prev_close": 23.0,
+   "chg_pct": 0.0,
+   "ut": 1797942433,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "SCEM": {
+   "code": "SCEM",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:47Z",
+   "open": 83.27,
+   "high": 84.47,
+   "low": 82.4,
+   "close": 82.55,
+   "volume": 366574,
+   "prev_close": 83.27,
+   "chg_pct": -0.86,
+   "ut": 1797942587,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "SCFM": {
+   "code": "SCFM",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 181.79,
+   "high": 184.98,
+   "low": 181.79,
+   "close": 184.08,
+   "volume": 3272,
+   "prev_close": 181.79,
+   "chg_pct": 1.26,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "SCTS": {
+   "code": "SCTS",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:33Z",
+   "open": 483.25,
+   "high": 486.0,
+   "low": 477.15,
+   "close": 478.51,
+   "volume": 1597,
+   "prev_close": 478.0,
+   "chg_pct": 0.11,
+   "ut": 1797945873,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "SDTI": {
+   "code": "SDTI",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:14Z",
+   "open": 85.2,
+   "high": 86.5,
+   "low": 84.71,
+   "close": 85.18,
+   "volume": 158644,
+   "prev_close": 85.2,
+   "chg_pct": -0.02,
+   "ut": 1797942494,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "SEIG": {
+   "code": "SEIG",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 208.93,
+   "high": 213.0,
+   "low": 203.3,
+   "close": 207.09,
+   "volume": 4602,
+   "prev_close": 208.93,
+   "chg_pct": -0.88,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "SIPC": {
+   "code": "SIPC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:10Z",
+   "open": 4.2,
+   "high": 4.4,
+   "low": 4.18,
+   "close": 4.27,
+   "volume": 4545968,
+   "prev_close": 4.2,
+   "chg_pct": 1.67,
+   "ut": 1797942430,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "SKPC": {
+   "code": "SKPC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:26:30Z",
+   "open": 14.46,
+   "high": 14.56,
+   "low": 14.35,
+   "close": 14.42,
+   "volume": 696527,
+   "prev_close": 14.5,
+   "chg_pct": -0.55,
+   "ut": 1797942390,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "SMFR": {
+   "code": "SMFR",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 207.66,
+   "high": 209.98,
+   "low": 205.05,
+   "close": 208.39,
+   "volume": 4367,
+   "prev_close": 207.66,
+   "chg_pct": 0.35,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "SNFC": {
+   "code": "SNFC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:15:00Z",
+   "open": 12.41,
+   "high": 12.44,
+   "low": 12.2,
+   "close": 12.3,
+   "volume": 643891,
+   "prev_close": 12.41,
+   "chg_pct": -0.89,
+   "ut": 1797941700,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "SPIN": {
+   "code": "SPIN",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:06Z",
+   "open": 14.18,
+   "high": 14.79,
+   "low": 14.18,
+   "close": 14.71,
+   "volume": 99017,
+   "prev_close": 14.32,
+   "chg_pct": 2.72,
+   "ut": 1797942306,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "SPMD": {
+   "code": "SPMD",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:45Z",
+   "open": 0.307,
+   "high": 0.313,
+   "low": 0.307,
+   "close": 0.307,
+   "volume": 12534115,
+   "prev_close": 0.308,
+   "chg_pct": -0.32,
+   "ut": 1797942465,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "SUGR": {
+   "code": "SUGR",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:52Z",
+   "open": 53.0,
+   "high": 58.0,
+   "low": 50.0,
+   "close": 56.63,
+   "volume": 1155226,
+   "prev_close": 53.0,
+   "chg_pct": 6.85,
+   "ut": 1797942472,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "SVCE": {
+   "code": "SVCE",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:16Z",
+   "open": 8.33,
+   "high": 8.55,
+   "low": 8.33,
+   "close": 8.49,
+   "volume": 2342690,
+   "prev_close": 8.33,
+   "chg_pct": 1.92,
+   "ut": 1797942496,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "SWDY": {
+   "code": "SWDY",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:53Z",
+   "open": 110.0,
+   "high": 112.0,
+   "low": 110.0,
+   "close": 111.0,
+   "volume": 271461,
+   "prev_close": 110.0,
+   "chg_pct": 0.91,
+   "ut": 1797942593,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "TALM": {
+   "code": "TALM",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:28:07Z",
+   "open": 19.23,
+   "high": 19.55,
+   "low": 19.23,
+   "close": 19.51,
+   "volume": 211305,
+   "prev_close": 19.2,
+   "chg_pct": 1.61,
+   "ut": 1797942487,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "TANM": {
+   "code": "TANM",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:37Z",
+   "open": 5.68,
+   "high": 6.1,
+   "low": 5.68,
+   "close": 6.09,
+   "volume": 3144043,
+   "prev_close": 5.68,
+   "chg_pct": 7.22,
+   "ut": 1797942457,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "TAQA": {
+   "code": "TAQA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:21Z",
+   "open": 12.91,
+   "high": 13.05,
+   "low": 12.91,
+   "close": 12.95,
+   "volume": 515517,
+   "prev_close": 12.91,
+   "chg_pct": 0.31,
+   "ut": 1797942561,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "TMGH": {
+   "code": "TMGH",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:57Z",
+   "open": 84.99,
+   "high": 85.7,
+   "low": 84.15,
+   "close": 84.34,
+   "volume": 2340763,
+   "prev_close": 84.99,
+   "chg_pct": -0.76,
+   "ut": 1797942597,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "TWSA": {
+   "code": "TWSA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:45Z",
+   "open": 8.0,
+   "high": 8.44,
+   "low": 7.99,
+   "close": 8.09,
+   "volume": 3232070,
+   "prev_close": 8.0,
+   "chg_pct": 1.12,
+   "ut": 1797942585,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "UBEE": {
+   "code": "UBEE",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:33Z",
+   "open": 14.18,
+   "high": 14.77,
+   "low": 14.14,
+   "close": 14.52,
+   "volume": 65329,
+   "prev_close": 14.38,
+   "chg_pct": 0.97,
+   "ut": 1797945873,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "UEFM": {
+   "code": "UEFM",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:39Z",
+   "open": 436.76,
+   "high": 437.0,
+   "low": 428.0,
+   "close": 428.28,
+   "volume": 5783,
+   "prev_close": 436.76,
+   "chg_pct": -1.94,
+   "ut": 1797942579,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "UEGC": {
+   "code": "UEGC",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:21Z",
+   "open": 1.34,
+   "high": 1.42,
+   "low": 1.33,
+   "close": 1.41,
+   "volume": 17628801,
+   "prev_close": 1.34,
+   "chg_pct": 5.22,
+   "ut": 1797942561,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "UNIP": {
+   "code": "UNIP",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:46Z",
+   "open": 0.302,
+   "high": 0.313,
+   "low": 0.302,
+   "close": 0.31,
+   "volume": 21483507,
+   "prev_close": 0.302,
+   "chg_pct": 2.65,
+   "ut": 1797942466,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "UNIT": {
+   "code": "UNIT",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 16.75,
+   "high": 17.09,
+   "low": 16.3,
+   "close": 16.88,
+   "volume": 42673,
+   "prev_close": 16.75,
+   "chg_pct": 0.78,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "UPMS": {
+   "code": "UPMS",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T11:06:15Z",
+   "open": 9.0,
+   "high": 9.0,
+   "low": 8.87,
+   "close": 9.0,
+   "volume": 669,
+   "prev_close": 9.0,
+   "chg_pct": 0.0,
+   "ut": 1797937575,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "UTOP": {
+   "code": "UTOP",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:25:08Z",
+   "open": 77.46,
+   "high": 82.0,
+   "low": 77.46,
+   "close": 81.47,
+   "volume": 2527,
+   "prev_close": 77.51,
+   "chg_pct": 5.11,
+   "ut": 1797942308,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "VALU": {
+   "code": "VALU",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:29Z",
+   "open": 8.52,
+   "high": 8.64,
+   "low": 8.41,
+   "close": 8.55,
+   "volume": 393153,
+   "prev_close": 8.52,
+   "chg_pct": 0.35,
+   "ut": 1797942569,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "VERT": {
+   "code": "VERT",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 3.78,
+   "high": 3.78,
+   "low": 3.48,
+   "close": 3.63,
+   "volume": 327244,
+   "prev_close": 3.78,
+   "chg_pct": -3.97,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "VLMRA": {
+   "code": "VLMRA",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:27:24Z",
+   "open": 24.2,
+   "high": 24.42,
+   "low": 24.08,
+   "close": 24.2,
+   "volume": 256925,
+   "prev_close": 24.2,
+   "chg_pct": 0.0,
+   "ut": 1797942444,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "WCDF": {
+   "code": "WCDF",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:34Z",
+   "open": 495.2,
+   "high": 495.2,
+   "low": 490.0,
+   "close": 495.2,
+   "volume": 267,
+   "prev_close": 492.0,
+   "chg_pct": 0.65,
+   "ut": 1797945874,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "WKOL": {
+   "code": "WKOL",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T13:24:33Z",
+   "open": 159.8,
+   "high": 162.45,
+   "low": 159.5,
+   "close": 159.58,
+   "volume": 8133,
+   "prev_close": 159.8,
+   "chg_pct": -0.14,
+   "ut": 1797945873,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ZEOT": {
+   "code": "ZEOT",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:37Z",
+   "open": 12.84,
+   "high": 13.67,
+   "low": 12.84,
+   "close": 13.22,
+   "volume": 2912632,
+   "prev_close": 12.84,
+   "chg_pct": 2.96,
+   "ut": 1797942577,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  },
+  "ZMID": {
+   "code": "ZMID",
+   "session_date": "2026-12-22",
+   "stamp_utc": "2026-12-22T12:29:36Z",
+   "open": 6.11,
+   "high": 6.2,
+   "low": 6.1,
+   "close": 6.15,
+   "volume": 6043540,
+   "prev_close": 6.11,
+   "chg_pct": 0.65,
+   "ut": 1797942576,
+   "counted_as_close": true,
+   "source": "TradingView scan (delayed 15 min)",
+   "status": "pending_starta",
+   "volume_basis": "tv_not_final",
+   "chain_first": "2026-12-22"
+  }
+ },
+ "series": {
+  "AALR": [
+   [
+    "2026-12-22",
+    209.72,
+    211.68,
+    207.43,
+    209.14,
+    4212
+   ]
+  ],
+  "ABUK": [
+   [
+    "2026-12-22",
+    69.0,
+    69.31,
+    68.6,
+    69.29,
+    212930
+   ]
+  ],
+  "ACAMD": [
+   [
+    "2026-12-22",
+    1.61,
+    1.61,
+    1.57,
+    1.59,
+    45225640
+   ]
+  ],
+  "ACAP": [
+   [
+    "2026-12-22",
+    6.42,
+    6.65,
+    6.42,
+    6.46,
+    404651
+   ]
+  ],
+  "ACGC": [
+   [
+    "2026-12-22",
+    13.21,
+    13.38,
+    13.17,
+    13.21,
+    333793
+   ]
+  ],
+  "ACTF": [
+   [
+    "2026-12-22",
+    1.94,
+    1.95,
+    1.93,
+    1.94,
+    1994496
+   ]
+  ],
+  "ADCI": [
+   [
+    "2026-12-22",
+    205.59,
+    210.0,
+    204.67,
+    206.85,
+    2576
+   ]
+  ],
+  "ADIB": [
+   [
+    "2026-12-22",
+    45.77,
+    46.0,
+    45.6,
+    45.6,
+    428033
+   ]
+  ],
+  "ADPC": [
+   [
+    "2026-12-22",
+    2.78,
+    2.81,
+    2.76,
+    2.78,
+    744729
+   ]
+  ],
+  "ADRI": [
+   [
+    "2026-12-22",
+    10.28,
+    10.3,
+    10.16,
+    10.16,
+    610505
+   ]
+  ],
+  "AFDI": [
+   [
+    "2026-12-22",
+    48.0,
+    48.5,
+    47.3,
+    48.1,
+    36440
+   ]
+  ],
+  "AFMC": [
+   [
+    "2026-12-22",
+    120.91,
+    122.5,
+    120.91,
+    121.18,
+    30583
+   ]
+  ],
+  "AIDC": [
+   [
+    "2026-12-22",
+    0.5,
+    0.514,
+    0.498,
+    0.509,
+    17373500
+   ]
+  ],
+  "AIFI": [
+   [
+    "2026-12-22",
+    2.8,
+    2.83,
+    2.75,
+    2.75,
+    4615712
+   ]
+  ],
+  "AIH": [
+   [
+    "2026-12-22",
+    0.786,
+    0.798,
+    0.78,
+    0.793,
+    35951513
+   ]
+  ],
+  "AJWA": [
+   [
+    "2026-12-22",
+    303.5,
+    306.5,
+    302.45,
+    304.4,
+    22479
+   ]
+  ],
+  "ALCN": [
+   [
+    "2026-12-22",
+    29.34,
+    29.36,
+    29.01,
+    29.16,
+    76757
+   ]
+  ],
+  "ALUM": [
+   [
+    "2026-12-22",
+    18.83,
+    19.0,
+    18.83,
+    18.91,
+    36645
+   ]
+  ],
+  "AMER": [
+   [
+    "2026-12-22",
+    3.47,
+    3.56,
+    3.47,
+    3.52,
+    12387095
+   ]
+  ],
+  "AMES": [
+   [
+    "2026-12-22",
+    32.9,
+    33.1,
+    32.37,
+    32.5,
+    754600
+   ]
+  ],
+  "AMIA": [
+   [
+    "2026-12-22",
+    14.33,
+    14.54,
+    14.11,
+    14.29,
+    76236
+   ]
+  ],
+  "AMII": [
+   [
+    "2026-12-22",
+    8.19,
+    8.45,
+    8.18,
+    8.25,
+    3313703
+   ]
+  ],
+  "AMOC": [
+   [
+    "2026-12-22",
+    10.87,
+    11.05,
+    10.85,
+    11.04,
+    2145266
+   ]
+  ],
+  "AMPI": [
+   [
+    "2026-12-22",
+    2.81,
+    2.81,
+    2.75,
+    2.81,
+    45531
+   ]
+  ],
+  "APSW": [
+   [
+    "2026-12-22",
+    7.33,
+    7.47,
+    7.33,
+    7.33,
+    17179
+   ]
+  ],
+  "ARAB": [
+   [
+    "2026-12-22",
+    0.294,
+    0.318,
+    0.291,
+    0.3,
+    2309069469
+   ]
+  ],
+  "ARCC": [
+   [
+    "2026-12-22",
+    56.1,
+    56.87,
+    56.01,
+    56.4,
+    594879
+   ]
+  ],
+  "AREH": [
+   [
+    "2026-12-22",
+    1.01,
+    1.08,
+    1.01,
+    1.05,
+    16881461
+   ]
+  ],
+  "ASCM": [
+   [
+    "2026-12-22",
+    48.6,
+    49.9,
+    47.64,
+    48.0,
+    382900
+   ]
+  ],
+  "ASPI": [
+   [
+    "2026-12-22",
+    0.308,
+    0.314,
+    0.307,
+    0.314,
+    31766638
+   ]
+  ],
+  "ATLC": [
+   [
+    "2026-12-22",
+    4.92,
+    5.0,
+    4.92,
+    4.98,
+    583375
+   ]
+  ],
+  "ATQA": [
+   [
+    "2026-12-22",
+    9.05,
+    9.16,
+    9.05,
+    9.1,
+    402030
+   ]
+  ],
+  "AXPH": [
+   [
+    "2026-12-22",
+    1215.82,
+    1223.0,
+    1205.0,
+    1217.56,
+    940
+   ]
+  ],
+  "BIGP": [
+   [
+    "2026-12-22",
+    0.2,
+    0.202,
+    0.198,
+    0.198,
+    1521667
+   ]
+  ],
+  "BINV": [
+   [
+    "2026-12-22",
+    48.09,
+    49.0,
+    48.09,
+    48.42,
+    15627
+   ]
+  ],
+  "BIOC": [
+   [
+    "2026-12-22",
+    324.36,
+    328.9,
+    310.01,
+    317.8,
+    87796
+   ]
+  ],
+  "BONY": [
+   [
+    "2026-12-22",
+    3.68,
+    3.72,
+    3.67,
+    3.69,
+    819937
+   ]
+  ],
+  "BTFH": [
+   [
+    "2026-12-22",
+    2.07,
+    2.08,
+    2.05,
+    2.05,
+    28178260
+   ]
+  ],
+  "CAED": [
+   [
+    "2026-12-22",
+    91.95,
+    92.6,
+    90.88,
+    91.06,
+    38108
+   ]
+  ],
+  "CANA": [
+   [
+    "2026-12-22",
+    30.5,
+    30.68,
+    30.3,
+    30.31,
+    487426
+   ]
+  ],
+  "CCAP": [
+   [
+    "2026-12-22",
+    5.78,
+    5.88,
+    5.76,
+    5.8,
+    85741491
+   ]
+  ],
+  "CCRS": [
+   [
+    "2026-12-22",
+    2.27,
+    2.29,
+    2.23,
+    2.23,
+    6738682
+   ]
+  ],
+  "CEFM": [
+   [
+    "2026-12-22",
+    113.8,
+    115.87,
+    112.52,
+    113.8,
+    1424
+   ]
+  ],
+  "CERA": [
+   [
+    "2026-12-22",
+    0.9,
+    0.923,
+    0.9,
+    0.915,
+    10097654
+   ]
+  ],
+  "CICH": [
+   [
+    "2026-12-22",
+    9.81,
+    10.0,
+    9.76,
+    9.92,
+    74880
+   ]
+  ],
+  "CIEB": [
+   [
+    "2026-12-22",
+    22.91,
+    23.18,
+    22.91,
+    23.06,
+    79043
+   ]
+  ],
+  "CIRA": [
+   [
+    "2026-12-22",
+    36.95,
+    36.95,
+    36.0,
+    36.12,
+    105616
+   ]
+  ],
+  "CLHO": [
+   [
+    "2026-12-22",
+    12.28,
+    12.83,
+    12.2,
+    12.7,
+    1449739
+   ]
+  ],
+  "CNFN": [
+   [
+    "2026-12-22",
+    3.82,
+    3.97,
+    3.82,
+    3.95,
+    1343490
+   ]
+  ],
+  "COMI": [
+   [
+    "2026-12-22",
+    126.49,
+    128.51,
+    125.65,
+    127.99,
+    3942478
+   ]
+  ],
+  "COPR": [
+   [
+    "2026-12-22",
+    0.444,
+    0.451,
+    0.433,
+    0.435,
+    30353152
+   ]
+  ],
+  "CPME": [
+   [
+    "2026-12-22",
+    36.0,
+    36.0,
+    35.36,
+    35.99,
+    101815
+   ]
+  ],
+  "CRST": [
+   [
+    "2026-12-22",
+    0.926,
+    0.936,
+    0.823,
+    0.853,
+    165304057
+   ]
+  ],
+  "CSAG": [
+   [
+    "2026-12-22",
+    33.68,
+    34.85,
+    33.68,
+    34.26,
+    31484
+   ]
+  ],
+  "DAPH": [
+   [
+    "2026-12-22",
+    78.11,
+    79.92,
+    77.78,
+    78.05,
+    164229
+   ]
+  ],
+  "DGTZ": [
+   [
+    "2026-12-22",
+    1.78,
+    1.78,
+    1.7,
+    1.78,
+    52424
+   ]
+  ],
+  "DOMT": [
+   [
+    "2026-12-22",
+    22.14,
+    22.3,
+    21.83,
+    22.14,
+    4883
+   ]
+  ],
+  "DSCW": [
+   [
+    "2026-12-22",
+    1.34,
+    1.36,
+    1.33,
+    1.34,
+    4813718
+   ]
+  ],
+  "DTPP": [
+   [
+    "2026-12-22",
+    52.33,
+    52.99,
+    51.54,
+    52.1,
+    113763
+   ]
+  ],
+  "EALR": [
+   [
+    "2026-12-22",
+    280.14,
+    284.9,
+    278.15,
+    278.99,
+    3039
+   ]
+  ],
+  "EAST": [
+   [
+    "2026-12-22",
+    33.5,
+    33.7,
+    33.16,
+    33.53,
+    618492
+   ]
+  ],
+  "EBSC": [
+   [
+    "2026-12-22",
+    1.61,
+    1.66,
+    1.61,
+    1.62,
+    999535
+   ]
+  ],
+  "ECAP": [
+   [
+    "2026-12-22",
+    26.32,
+    26.32,
+    25.9,
+    26.32,
+    3275
+   ]
+  ],
+  "EDFM": [
+   [
+    "2026-12-22",
+    356.54,
+    361.0,
+    350.1,
+    358.96,
+    2326
+   ]
+  ],
+  "EEII": [
+   [
+    "2026-12-22",
+    1.92,
+    1.94,
+    1.91,
+    1.91,
+    1690521
+   ]
+  ],
+  "EFIC": [
+   [
+    "2026-12-22",
+    141.34,
+    143.5,
+    141.01,
+    141.52,
+    40849
+   ]
+  ],
+  "EFID": [
+   [
+    "2026-12-22",
+    21.29,
+    21.6,
+    21.29,
+    21.56,
+    678077
+   ]
+  ],
+  "EFIH": [
+   [
+    "2026-12-22",
+    24.01,
+    24.3,
+    23.88,
+    24.25,
+    461581
+   ]
+  ],
+  "EGAL": [
+   [
+    "2026-12-22",
+    279.0,
+    280.6,
+    278.02,
+    278.2,
+    46091
+   ]
+  ],
+  "EGAS": [
+   [
+    "2026-12-22",
+    46.04,
+    46.5,
+    45.56,
+    45.67,
+    43365
+   ]
+  ],
+  "EGBE": [
+   [
+    "2026-12-22",
+    0.5,
+    0.5,
+    0.49,
+    0.493,
+    25900
+   ]
+  ],
+  "EGCH": [
+   [
+    "2026-12-22",
+    9.42,
+    9.59,
+    9.32,
+    9.59,
+    974135
+   ]
+  ],
+  "EGTS": [
+   [
+    "2026-12-22",
+    12.02,
+    13.4,
+    11.95,
+    12.67,
+    2689734
+   ]
+  ],
+  "EHDR": [
+   [
+    "2026-12-22",
+    1.92,
+    1.95,
+    1.92,
+    1.94,
+    1207279
+   ]
+  ],
+  "ELEC": [
+   [
+    "2026-12-22",
+    1.51,
+    1.53,
+    1.5,
+    1.51,
+    13059192
+   ]
+  ],
+  "ELKA": [
+   [
+    "2026-12-22",
+    1.33,
+    1.39,
+    1.33,
+    1.36,
+    7586373
+   ]
+  ],
+  "ELWA": [
+   [
+    "2026-12-22",
+    0.97,
+    0.999,
+    0.97,
+    0.97,
+    111356
+   ]
+  ],
+  "EMFD": [
+   [
+    "2026-12-22",
+    12.05,
+    12.16,
+    11.9,
+    12.06,
+    265454
+   ]
+  ],
+  "ENGC": [
+   [
+    "2026-12-22",
+    34.24,
+    35.72,
+    34.24,
+    35.3,
+    124045
+   ]
+  ],
+  "EOSB": [
+   [
+    "2026-12-22",
+    1.61,
+    1.61,
+    1.58,
+    1.61,
+    4410
+   ]
+  ],
+  "EPCO": [
+   [
+    "2026-12-22",
+    8.11,
+    8.48,
+    8.11,
+    8.35,
+    383896
+   ]
+  ],
+  "ETEL": [
+   [
+    "2026-12-22",
+    145.85,
+    146.99,
+    145.3,
+    146.22,
+    1886342
+   ]
+  ],
+  "ETRS": [
+   [
+    "2026-12-22",
+    11.64,
+    11.67,
+    11.49,
+    11.53,
+    1302959
+   ]
+  ],
+  "EXPA": [
+   [
+    "2026-12-22",
+    12.9,
+    13.14,
+    12.85,
+    13.11,
+    795000
+   ]
+  ],
+  "FAIT": [
+   [
+    "2026-12-22",
+    46.62,
+    47.36,
+    46.6,
+    46.9,
+    9130
+   ]
+  ],
+  "FAITA": [
+   [
+    "2026-12-22",
+    1.01,
+    1.02,
+    1.01,
+    1.02,
+    7657
+   ]
+  ],
+  "FIRE": [
+   [
+    "2026-12-22",
+    3.94,
+    3.98,
+    3.75,
+    3.78,
+    63427
+   ]
+  ],
+  "FNAR": [
+   [
+    "2026-12-22",
+    9.61,
+    9.63,
+    9.16,
+    9.47,
+    114540
+   ]
+  ],
+  "FTNS": [
+   [
+    "2026-12-22",
+    0.793,
+    0.804,
+    0.793,
+    0.793,
+    183098
+   ]
+  ],
+  "FWRY": [
+   [
+    "2026-12-22",
+    17.92,
+    17.99,
+    17.86,
+    17.86,
+    421838
+   ]
+  ],
+  "GBCO": [
+   [
+    "2026-12-22",
+    18.51,
+    18.7,
+    18.32,
+    18.7,
+    1111103
+   ]
+  ],
+  "GDWA": [
+   [
+    "2026-12-22",
+    0.491,
+    0.5,
+    0.49,
+    0.495,
+    5131821
+   ]
+  ],
+  "GGCC": [
+   [
+    "2026-12-22",
+    0.49,
+    0.51,
+    0.48,
+    0.503,
+    19141935
+   ]
+  ],
+  "GGRN": [
+   [
+    "2026-12-22",
+    0.889,
+    0.911,
+    0.881,
+    0.904,
+    5755487
+   ]
+  ],
+  "GIHD": [
+   [
+    "2026-12-22",
+    49.4,
+    51.99,
+    49.4,
+    50.79,
+    127443
+   ]
+  ],
+  "GMCI": [
+   [
+    "2026-12-22",
+    1.49,
+    1.56,
+    1.44,
+    1.54,
+    204637
+   ]
+  ],
+  "GOUR": [
+   [
+    "2026-12-22",
+    12.75,
+    12.83,
+    12.62,
+    12.65,
+    247373
+   ]
+  ],
+  "GPIM": [
+   [
+    "2026-12-22",
+    1.6,
+    1.64,
+    1.6,
+    1.62,
+    4241405
+   ]
+  ],
+  "GRCA": [
+   [
+    "2026-12-22",
+    31.0,
+    32.2,
+    30.95,
+    31.36,
+    272550
+   ]
+  ],
+  "GSSC": [
+   [
+    "2026-12-22",
+    226.13,
+    230.0,
+    225.0,
+    229.54,
+    1699
+   ]
+  ],
+  "GTWL": [
+   [
+    "2026-12-22",
+    41.56,
+    42.8,
+    41.0,
+    41.0,
+    801065
+   ]
+  ],
+  "HBCO": [
+   [
+    "2026-12-22",
+    8.38,
+    9.08,
+    8.38,
+    8.8,
+    479727
+   ]
+  ],
+  "HDBK": [
+   [
+    "2026-12-22",
+    94.05,
+    94.58,
+    93.51,
+    94.39,
+    30744
+   ]
+  ],
+  "HELI": [
+   [
+    "2026-12-22",
+    6.01,
+    6.1,
+    6.01,
+    6.05,
+    2352847
+   ]
+  ],
+  "HRHO": [
+   [
+    "2026-12-22",
+    24.9,
+    25.38,
+    24.76,
+    24.92,
+    2005427
+   ]
+  ],
+  "IBCT": [
+   [
+    "2026-12-22",
+    10.25,
+    10.25,
+    9.93,
+    10.25,
+    2743
+   ]
+  ],
+  "ICFC": [
+   [
+    "2026-12-22",
+    28.02,
+    28.88,
+    27.87,
+    28.5,
+    625751
+   ]
+  ],
+  "ICID": [
+   [
+    "2026-12-22",
+    19.15,
+    19.15,
+    18.63,
+    19.0,
+    83115
+   ]
+  ],
+  "IDRE": [
+   [
+    "2026-12-22",
+    38.1,
+    38.89,
+    38.1,
+    38.53,
+    15914
+   ]
+  ],
+  "IEEC": [
+   [
+    "2026-12-22",
+    0.614,
+    0.634,
+    0.614,
+    0.62,
+    25976730
+   ]
+  ],
+  "IFAP": [
+   [
+    "2026-12-22",
+    15.71,
+    15.93,
+    15.7,
+    15.87,
+    68611
+   ]
+  ],
+  "INEG": [
+   [
+    "2026-12-22",
+    0.313,
+    0.316,
+    0.312,
+    0.312,
+    4121240
+   ]
+  ],
+  "INFI": [
+   [
+    "2026-12-22",
+    142.72,
+    143.99,
+    141.16,
+    141.53,
+    107582
+   ]
+  ],
+  "IRON": [
+   [
+    "2026-12-22",
+    23.35,
+    23.49,
+    23.1,
+    23.31,
+    81002
+   ]
+  ],
+  "ISMA": [
+   [
+    "2026-12-22",
+    19.03,
+    19.59,
+    18.84,
+    19.45,
+    129058
+   ]
+  ],
+  "ISMQ": [
+   [
+    "2026-12-22",
+    6.32,
+    6.41,
+    6.32,
+    6.38,
+    355165
+   ]
+  ],
+  "ISPH": [
+   [
+    "2026-12-22",
+    9.4,
+    9.51,
+    9.38,
+    9.49,
+    1434153
+   ]
+  ],
+  "JUFO": [
+   [
+    "2026-12-22",
+    19.71,
+    19.81,
+    19.6,
+    19.75,
+    625058
+   ]
+  ],
+  "KABO": [
+   [
+    "2026-12-22",
+    7.54,
+    8.03,
+    7.53,
+    7.98,
+    7766438
+   ]
+  ],
+  "KORA": [
+   [
+    "2026-12-22",
+    1.67,
+    1.7,
+    1.67,
+    1.68,
+    17974198
+   ]
+  ],
+  "KRDI": [
+   [
+    "2026-12-22",
+    0.32,
+    0.323,
+    0.318,
+    0.323,
+    55608202
+   ]
+  ],
+  "KWIN": [
+   [
+    "2026-12-22",
+    65.28,
+    68.88,
+    65.28,
+    65.4,
+    136727
+   ]
+  ],
+  "KZPC": [
+   [
+    "2026-12-22",
+    9.15,
+    9.7,
+    9.15,
+    9.46,
+    1596638
+   ]
+  ],
+  "LCSW": [
+   [
+    "2026-12-22",
+    32.27,
+    32.34,
+    31.4,
+    31.85,
+    597027
+   ]
+  ],
+  "LUTS": [
+   [
+    "2026-12-22",
+    0.51,
+    0.521,
+    0.507,
+    0.508,
+    60911933
+   ]
+  ],
+  "MAAL": [
+   [
+    "2026-12-22",
+    5.77,
+    5.88,
+    5.74,
+    5.8,
+    2456435
+   ]
+  ],
+  "MASR": [
+   [
+    "2026-12-22",
+    6.09,
+    6.1,
+    6.02,
+    6.02,
+    1968999
+   ]
+  ],
+  "MBEG": [
+   [
+    "2026-12-22",
+    5.72,
+    5.75,
+    5.62,
+    5.65,
+    2224749
+   ]
+  ],
+  "MBSC": [
+   [
+    "2026-12-22",
+    315.01,
+    330.0,
+    315.01,
+    320.0,
+    75103
+   ]
+  ],
+  "MCQE": [
+   [
+    "2026-12-22",
+    165.0,
+    168.99,
+    164.5,
+    165.5,
+    59508
+   ]
+  ],
+  "MCRO": [
+   [
+    "2026-12-22",
+    1.2,
+    1.21,
+    1.19,
+    1.19,
+    15438469
+   ]
+  ],
+  "MENA": [
+   [
+    "2026-12-22",
+    6.15,
+    6.44,
+    6.12,
+    6.2,
+    684980
+   ]
+  ],
+  "MEPA": [
+   [
+    "2026-12-22",
+    1.22,
+    1.25,
+    1.22,
+    1.23,
+    3268303
+   ]
+  ],
+  "MFPC": [
+   [
+    "2026-12-22",
+    35.3,
+    35.5,
+    35.17,
+    35.27,
+    417553
+   ]
+  ],
+  "MFSC": [
+   [
+    "2026-12-22",
+    32.46,
+    32.77,
+    31.81,
+    32.09,
+    16747
+   ]
+  ],
+  "MHOT": [
+   [
+    "2026-12-22",
+    15.38,
+    16.1,
+    15.26,
+    15.46,
+    170157
+   ]
+  ],
+  "MICH": [
+   [
+    "2026-12-22",
+    41.49,
+    42.46,
+    40.5,
+    40.65,
+    367105
+   ]
+  ],
+  "MILS": [
+   [
+    "2026-12-22",
+    124.94,
+    128.86,
+    124.94,
+    127.7,
+    16047
+   ]
+  ],
+  "MIPH": [
+   [
+    "2026-12-22",
+    741.15,
+    752.0,
+    741.15,
+    750.0,
+    1480
+   ]
+  ],
+  "MMAT": [
+   [
+    "2026-12-22",
+    5.56,
+    5.83,
+    5.56,
+    5.83,
+    526410
+   ]
+  ],
+  "MOED": [
+   [
+    "2026-12-22",
+    0.441,
+    0.472,
+    0.439,
+    0.451,
+    31674074
+   ]
+  ],
+  "MOIL": [
+   [
+    "2026-12-22",
+    0.673,
+    0.676,
+    0.673,
+    0.675,
+    86701
+   ]
+  ],
+  "MOIN": [
+   [
+    "2026-12-22",
+    25.36,
+    26.12,
+    25.33,
+    25.42,
+    132160
+   ]
+  ],
+  "MOSC": [
+   [
+    "2026-12-22",
+    278.23,
+    292.99,
+    272.2,
+    272.91,
+    51748
+   ]
+  ],
+  "MPCI": [
+   [
+    "2026-12-22",
+    304.0,
+    312.69,
+    304.0,
+    307.0,
+    283567
+   ]
+  ],
+  "MPCO": [
+   [
+    "2026-12-22",
+    2.11,
+    2.22,
+    2.09,
+    2.2,
+    55922661
+   ]
+  ],
+  "MTIE": [
+   [
+    "2026-12-22",
+    6.45,
+    6.51,
+    6.42,
+    6.47,
+    715599
+   ]
+  ],
+  "NAHO": [
+   [
+    "2026-12-22",
+    0.121,
+    0.127,
+    0.121,
+    0.125,
+    2746729
+   ]
+  ],
+  "NARE": [
+   [
+    "2026-12-22",
+    12.74,
+    13.35,
+    12.7,
+    13.13,
+    961449
+   ]
+  ],
+  "NCCW": [
+   [
+    "2026-12-22",
+    5.27,
+    5.57,
+    5.27,
+    5.47,
+    7313079
+   ]
+  ],
+  "NEDA": [
+   [
+    "2026-12-22",
+    2.46,
+    2.46,
+    2.34,
+    2.46,
+    51285
+   ]
+  ],
+  "NHPS": [
+   [
+    "2026-12-22",
+    55.67,
+    56.5,
+    55.67,
+    56.0,
+    26525
+   ]
+  ],
+  "NINH": [
+   [
+    "2026-12-22",
+    13.1,
+    13.3,
+    13.1,
+    13.24,
+    395276
+   ]
+  ],
+  "NIPH": [
+   [
+    "2026-12-22",
+    224.9,
+    229.49,
+    219.0,
+    219.25,
+    591904
+   ]
+  ],
+  "OBRI": [
+   [
+    "2026-12-22",
+    21.93,
+    22.32,
+    21.7,
+    21.84,
+    205470
+   ]
+  ],
+  "OCDI": [
+   [
+    "2026-12-22",
+    23.06,
+    23.36,
+    22.88,
+    23.08,
+    485596
+   ]
+  ],
+  "OCPH": [
+   [
+    "2026-12-22",
+    178.7,
+    182.0,
+    177.06,
+    178.84,
+    4894
+   ]
+  ],
+  "ODIN": [
+   [
+    "2026-12-22",
+    1.94,
+    1.98,
+    1.94,
+    1.97,
+    531087
+   ]
+  ],
+  "OFH": [
+   [
+    "2026-12-22",
+    0.645,
+    0.653,
+    0.64,
+    0.64,
+    23733969
+   ]
+  ],
+  "OIH": [
+   [
+    "2026-12-22",
+    1.49,
+    1.52,
+    1.48,
+    1.51,
+    20796837
+   ]
+  ],
+  "OLFI": [
+   [
+    "2026-12-22",
+    18.8,
+    19.07,
+    18.77,
+    18.84,
+    49218
+   ]
+  ],
+  "ORAS": [
+   [
+    "2026-12-22",
+    717.99,
+    720.01,
+    709.06,
+    710.5,
+    234162
+   ]
+  ],
+  "ORHD": [
+   [
+    "2026-12-22",
+    10.03,
+    10.13,
+    10.0,
+    10.1,
+    2646835
+   ]
+  ],
+  "ORWE": [
+   [
+    "2026-12-22",
+    22.72,
+    22.95,
+    22.72,
+    22.86,
+    174273
+   ]
+  ],
+  "PHAR": [
+   [
+    "2026-12-22",
+    94.64,
+    95.2,
+    94.0,
+    94.72,
+    109569
+   ]
+  ],
+  "PHDC": [
+   [
+    "2026-12-22",
+    11.08,
+    11.21,
+    11.0,
+    11.05,
+    9101697
+   ]
+  ],
+  "PHGC": [
+   [
+    "2026-12-22",
+    0.078,
+    0.079,
+    0.076,
+    0.077,
+    127808228
+   ]
+  ],
+  "PHTV": [
+   [
+    "2026-12-22",
+    335.0,
+    346.89,
+    335.0,
+    335.0,
+    711
+   ]
+  ],
+  "POUL": [
+   [
+    "2026-12-22",
+    6.11,
+    6.14,
+    6.08,
+    6.1,
+    2523167
+   ]
+  ],
+  "PRCL": [
+   [
+    "2026-12-22",
+    17.09,
+    17.4,
+    16.9,
+    17.0,
+    448740
+   ]
+  ],
+  "PRDC": [
+   [
+    "2026-12-22",
+    6.31,
+    6.44,
+    6.23,
+    6.44,
+    3617582
+   ]
+  ],
+  "PRMH": [
+   [
+    "2026-12-22",
+    2.04,
+    2.07,
+    2.03,
+    2.05,
+    451375
+   ]
+  ],
+  "QNBE": [
+   [
+    "2026-12-22",
+    55.3,
+    56.5,
+    55.25,
+    56.5,
+    82787
+   ]
+  ],
+  "RACC": [
+   [
+    "2026-12-22",
+    7.89,
+    8.08,
+    7.85,
+    8.08,
+    369497
+   ]
+  ],
+  "RAKT": [
+   [
+    "2026-12-22",
+    22.35,
+    22.35,
+    21.3,
+    22.35,
+    1711
+   ]
+  ],
+  "RAYA": [
+   [
+    "2026-12-22",
+    5.75,
+    5.9,
+    5.72,
+    5.82,
+    2273945
+   ]
+  ],
+  "RKAZ": [
+   [
+    "2026-12-22",
+    3.49,
+    3.76,
+    3.38,
+    3.58,
+    77862
+   ]
+  ],
+  "RMDA": [
+   [
+    "2026-12-22",
+    4.93,
+    4.94,
+    4.88,
+    4.88,
+    2010051
+   ]
+  ],
+  "ROTO": [
+   [
+    "2026-12-22",
+    29.99,
+    31.25,
+    29.85,
+    29.94,
+    112515
+   ]
+  ],
+  "RREI": [
+   [
+    "2026-12-22",
+    2.46,
+    2.53,
+    2.46,
+    2.5,
+    1441778
+   ]
+  ],
+  "SAUD": [
+   [
+    "2026-12-22",
+    23.0,
+    23.25,
+    22.96,
+    23.0,
+    1262011
+   ]
+  ],
+  "SCEM": [
+   [
+    "2026-12-22",
+    83.27,
+    84.47,
+    82.4,
+    82.55,
+    366574
+   ]
+  ],
+  "SCFM": [
+   [
+    "2026-12-22",
+    181.79,
+    184.98,
+    181.79,
+    184.08,
+    3272
+   ]
+  ],
+  "SCTS": [
+   [
+    "2026-12-22",
+    483.25,
+    486.0,
+    477.15,
+    478.51,
+    1597
+   ]
+  ],
+  "SDTI": [
+   [
+    "2026-12-22",
+    85.2,
+    86.5,
+    84.71,
+    85.18,
+    158644
+   ]
+  ],
+  "SEIG": [
+   [
+    "2026-12-22",
+    208.93,
+    213.0,
+    203.3,
+    207.09,
+    4602
+   ]
+  ],
+  "SIPC": [
+   [
+    "2026-12-22",
+    4.2,
+    4.4,
+    4.18,
+    4.27,
+    4545968
+   ]
+  ],
+  "SKPC": [
+   [
+    "2026-12-22",
+    14.46,
+    14.56,
+    14.35,
+    14.42,
+    696527
+   ]
+  ],
+  "SMFR": [
+   [
+    "2026-12-22",
+    207.66,
+    209.98,
+    205.05,
+    208.39,
+    4367
+   ]
+  ],
+  "SNFC": [
+   [
+    "2026-12-22",
+    12.41,
+    12.44,
+    12.2,
+    12.3,
+    643891
+   ]
+  ],
+  "SPIN": [
+   [
+    "2026-12-22",
+    14.18,
+    14.79,
+    14.18,
+    14.71,
+    99017
+   ]
+  ],
+  "SPMD": [
+   [
+    "2026-12-22",
+    0.307,
+    0.313,
+    0.307,
+    0.307,
+    12534115
+   ]
+  ],
+  "SUGR": [
+   [
+    "2026-12-22",
+    53.0,
+    58.0,
+    50.0,
+    56.63,
+    1155226
+   ]
+  ],
+  "SVCE": [
+   [
+    "2026-12-22",
+    8.33,
+    8.55,
+    8.33,
+    8.49,
+    2342690
+   ]
+  ],
+  "SWDY": [
+   [
+    "2026-12-22",
+    110.0,
+    112.0,
+    110.0,
+    111.0,
+    271461
+   ]
+  ],
+  "TALM": [
+   [
+    "2026-12-22",
+    19.23,
+    19.55,
+    19.23,
+    19.51,
+    211305
+   ]
+  ],
+  "TANM": [
+   [
+    "2026-12-22",
+    5.68,
+    6.1,
+    5.68,
+    6.09,
+    3144043
+   ]
+  ],
+  "TAQA": [
+   [
+    "2026-12-22",
+    12.91,
+    13.05,
+    12.91,
+    12.95,
+    515517
+   ]
+  ],
+  "TMGH": [
+   [
+    "2026-12-22",
+    84.99,
+    85.7,
+    84.15,
+    84.34,
+    2340763
+   ]
+  ],
+  "TWSA": [
+   [
+    "2026-12-22",
+    8.0,
+    8.44,
+    7.99,
+    8.09,
+    3232070
+   ]
+  ],
+  "UBEE": [
+   [
+    "2026-12-22",
+    14.18,
+    14.77,
+    14.14,
+    14.52,
+    65329
+   ]
+  ],
+  "UEFM": [
+   [
+    "2026-12-22",
+    436.76,
+    437.0,
+    428.0,
+    428.28,
+    5783
+   ]
+  ],
+  "UEGC": [
+   [
+    "2026-12-22",
+    1.34,
+    1.42,
+    1.33,
+    1.41,
+    17628801
+   ]
+  ],
+  "UNIP": [
+   [
+    "2026-12-22",
+    0.302,
+    0.313,
+    0.302,
+    0.31,
+    21483507
+   ]
+  ],
+  "UNIT": [
+   [
+    "2026-12-22",
+    16.75,
+    17.09,
+    16.3,
+    16.88,
+    42673
+   ]
+  ],
+  "UPMS": [
+   [
+    "2026-12-22",
+    9.0,
+    9.0,
+    8.87,
+    9.0,
+    669
+   ]
+  ],
+  "UTOP": [
+   [
+    "2026-12-22",
+    77.46,
+    82.0,
+    77.46,
+    81.47,
+    2527
+   ]
+  ],
+  "VALU": [
+   [
+    "2026-12-22",
+    8.52,
+    8.64,
+    8.41,
+    8.55,
+    393153
+   ]
+  ],
+  "VERT": [
+   [
+    "2026-12-22",
+    3.78,
+    3.78,
+    3.48,
+    3.63,
+    327244
+   ]
+  ],
+  "VLMRA": [
+   [
+    "2026-12-22",
+    24.2,
+    24.42,
+    24.08,
+    24.2,
+    256925
+   ]
+  ],
+  "WCDF": [
+   [
+    "2026-12-22",
+    495.2,
+    495.2,
+    490.0,
+    495.2,
+    267
+   ]
+  ],
+  "WKOL": [
+   [
+    "2026-12-22",
+    159.8,
+    162.45,
+    159.5,
+    159.58,
+    8133
+   ]
+  ],
+  "ZEOT": [
+   [
+    "2026-12-22",
+    12.84,
+    13.67,
+    12.84,
+    13.22,
+    2912632
+   ]
+  ],
+  "ZMID": [
+   [
+    "2026-12-22",
+    6.11,
+    6.2,
+    6.1,
+    6.15,
+    6043540
+   ]
+  ]
+ },
  "held_for_starta": [],
  "reconcile": {
   "date": null,
   "reconciled": false,
-  "checked_at": "2026-12-22T02:41:09+02:00",
+  "checked_at": "2026-12-22T15:29:48+02:00",
   "label_ar": "مفيش جلسة اتقارنت في التشغيل ده.",
   "last": {
    "date": "2026-12-16",
@@ -27,5 +6023,19 @@
    "corroborated": false
   }
  },
- "skipped": {}
+ "skipped": {
+  "2026-12-22": {
+   "CFGH": "not_in_chain_captured",
+   "CPCI": "not_in_chain_captured",
+   "EASB": "not_in_chain_captured",
+   "EGREF": "not_in_chain_captured",
+   "ELNA": "not_in_chain_no_capture_bar",
+   "ELSH": "not_in_chain_captured",
+   "MPRC": "not_in_chain_captured",
+   "RUBX": "not_in_chain_captured",
+   "TYCN": "not_in_chain_captured",
+   "COSG": "tv_no_bar",
+   "EGSA": "tv_no_bar"
+  }
+ }
 }
