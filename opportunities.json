@@ -1,61 +1,61 @@
 {
- "session_date": "2026-12-21",
- "as_of": "2026-12-21T17:13:11+02:00",
+ "session_date": "2026-12-22",
+ "as_of": "2026-12-22T16:20:03+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
   {
-   "code": "ETRS",
-   "name_ar": "إيجيترانس",
+   "code": "SUGR",
+   "name_ar": "الدلتا للسكر",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 11.64,
-   "chg_pct": 0.78,
-   "stop": 11.073,
-   "stop_dist_pct": 4.9,
+   "close": 56.63,
+   "chg_pct": 6.85,
+   "stop": 52.882,
+   "stop_dist_pct": 6.6,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 10.858,
-   "vol_ratio": 6.8,
-   "value_m": 144
+   "sma50": 51.717,
+   "vol_ratio": 3.1,
+   "value_m": 65
   },
   {
-   "code": "COMI",
-   "name_ar": "البنك التجاري الدولي",
+   "code": "KABO",
+   "name_ar": "كابو",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "close": 7.98,
+   "chg_pct": 5.84,
+   "stop": 7.479,
+   "stop_dist_pct": 6.3,
+   "above_sma20": true,
+   "above_sma50": true,
+   "sma50": 7.238,
+   "vol_ratio": 2.0,
+   "value_m": 62
+  },
+  {
+   "code": "NCCW",
+   "name_ar": "النصر للأعمال المدنية",
    "grade": "weak",
    "size_pct": [
     2,
     3
    ],
-   "close": 126.49,
-   "chg_pct": 0.79,
-   "stop": 123.452,
-   "stop_dist_pct": 2.4,
+   "close": 5.47,
+   "chg_pct": 3.8,
+   "stop": 5.091,
+   "stop_dist_pct": 6.9,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 125.335,
-   "vol_ratio": 1.9,
-   "value_m": 549
-  },
-  {
-   "code": "SNFC",
-   "name_ar": "الشرقية الوطنية للأمن الغذائي",
-   "grade": "weak",
-   "size_pct": [
-    2,
-    3
-   ],
-   "close": 12.41,
-   "chg_pct": 0.73,
-   "stop": 12.01,
-   "stop_dist_pct": 3.2,
-   "above_sma20": true,
-   "above_sma50": true,
-   "sma50": 11.329,
-   "vol_ratio": 1.6,
-   "value_m": 19
+   "sma50": 5.413,
+   "vol_ratio": 2.4,
+   "value_m": 40
   }
  ],
  "notes": []
