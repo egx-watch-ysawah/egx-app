@@ -38,5 +38,9 @@ jobs:
         continue-on-error: true
         run: python3 scripts/caller_check.py .
       - name: The run is red when either check failed
-        if: steps.bandguard.outcome != "success" || steps.callercheck.outcome != "success"
+        # SINGLE QUOTES, because GitHub's expression grammar accepts no other kind: a double-quoted string literal
+        # here makes the whole file invalid and GitHub then registers the workflow under its path instead of its name
+        # and runs nothing. That is what happened on the first push of this shape (23 December 2026, 14:51): a run with
+        # zero jobs, named ".github/workflows/caller-check.yml". Single quotes are not style, they are the only syntax.
+        if: steps.bandguard.outcome != 'success' || steps.callercheck.outcome != 'success'
         run: exit 1
