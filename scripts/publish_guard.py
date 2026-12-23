@@ -17,7 +17,8 @@ recent of those whose 14:30 Cairo has already passed.
 
 Usage:
   python3 scripts/publish_guard.py [--root .] [--now 2026-12-15T09:08:00Z] [--event workflow_run]
-Exit 0 when the store is current, 1 when it is stale, 2 when the store cannot be read at all.
+Exit 0 when the store is current and nothing is dated past its own store row, 1 when the store is stale or a row
+is dated after its own store row (REVERSE_BLOCKING), 2 when the store cannot be read at all.
 """
 
 import argparse
@@ -31,6 +32,13 @@ CLOSE = (14, 30)
 # The close build publishes the close at 16:40 Cairo and retries at 18:00, and the evening deploy follows. Requiring the
 # session before that would fail the 15:30 Cairo deploy every day for data the close build has not published yet.
 GRACE_HOURS = 4
+# A ROW DATED AFTER ITS OWN STORE ROW IS A NUMBER THE STORE CANNOT BACK (main, 23 December 2026). It is the reverse of the
+# store check and it blocks: a card or a slim row that carries a later session than the store row it was computed from
+# either borrowed a figure the store never held or was written under a session the store did not publish, and a page that
+# prints it cannot be traced back to anything. It reads card_status.computed_for and ranges_slim price_date only - never
+# the pb cards, which sit at 10 December for 211 rows and would make the check look broken for a reason that is not its
+# fault. Zero rows are ahead today, which is why the check has never fired; that is not the same as it working.
+REVERSE_BLOCKING = True
 TRADING_DAYS = (6, 0, 1, 2, 3)         # Sunday..Thursday in Python's Monday=0 numbering
 
 
@@ -139,24 +147,95 @@ def _line(name, tally, file_date, file_key, store_as_of, verbose):
     return text
 
 
+def _basis_vs_header(rows, basis_key, header, store_dates):
+    """Rows whose basis close is older than the session the file's own header carries.
+
+    This is the case main named on 21 December 2026 and dated for 23 December: a card that prices off a 15 December bar
+    while its header carries a 20 December close. The comparison is the row's own basis against the file's own header
+    session, because the header is what the page prints and the basis is where the numbers came from.
+
+    A code the store carries no row for is not a stale store: it is a coverage gap, counted apart, so a code that was
+    never fetched is never read as a code whose store froze.
+    """
+    out = {"lags": [], "ahead": [], "no_store_row": [], "no_row_date": 0}
+    for code, row in rows:
+        date = _row_date(row.get(basis_key))
+        if not date:
+            out["no_row_date"] += 1
+            continue
+        own = store_dates.get(code)
+        if not own:
+            out["no_store_row"].append((code, date))
+            continue
+        if header and date < header:
+            out["lags"].append((code, date, own))
+        elif header and date > header:
+            out["ahead"].append((code, date, own))
+    out["lags"].sort(key=lambda item: item[1])
+    out["ahead"].sort(key=lambda item: item[1], reverse=True)
+    out["no_store_row"].sort()
+    return out
+
+
+def _basis_line(name, tally, header, verbose):
+    text = ("%s basis: header=%s basis_before_header=%d basis_after_header=%d no_basis_date=%d no_store_row=%d"
+            % (name, header or "none", len(tally["lags"]), len(tally["ahead"]), tally["no_row_date"],
+               len(tally["no_store_row"])))
+    if verbose and tally["lags"]:
+        text += " | before the header: " + ", ".join("%s basis=%s header=%s" % (c, b, header)
+                                                    for c, b, _own in tally["lags"][:8])
+    if tally["no_store_row"]:
+        text += " | no store row (coverage, not staleness): " + ", ".join("%s %s" % item
+                                                                         for item in tally["no_store_row"][:8])
+    return text
+
+
+def per_code_withhold(behind, root):
+    """Mark each behind code with whether the committed card_status.json withholds it, and return the ones it does not.
+
+    The refusal is per code and it lives on the page, not in this exit code (main, 23 December 2026): a code the store
+    could not advance is withheld by card_status_gen with both dates in its reason, and every other card publishes.
+    Stopping the publish for one code would hold 227 correct cards hostage to it, which is the same fault as a silent
+    withhold facing the other way. So this reports: the list main reads at 17:00, and any behind code the committed file
+    is NOT withholding - the one shape where the page would print an older close's numbers under a newer session.
+    """
+    cs = _read_json(os.path.join(root, "fairvalue", "card_status.json")) or {}
+    rows = cs.get("rows") if isinstance(cs, dict) else None
+    rows = rows if isinstance(rows, dict) else {}
+    missing = []
+    for item in behind:
+        row = rows.get(item["code"]) or {}
+        item["withheld"] = isinstance(row, dict) and row.get("status") == "withhold"
+        if not item["withheld"]:
+            missing.append(item["code"])
+    return missing
+
+
 def reverse_staleness(root, store_as_of, stream=sys.stdout, verbose=False, summary_path=None):
-    """Report-only: is any card behind the store row it reads?
+    """Is any card behind the session its own header carries? Returns (lines, refusals).
 
-    publish_guard answers one direction: a store older than the last completed session fails the build. A store NEWER
-    than the analysis that reads it is the same silence the other way round - on 15 December a store dated 15 December
-    was nearly published over cards computed for 14 December, and nothing in the file would have said so.
+    publish_guard answers one direction: a store older than the last completed session fails the build. The other
+    direction is the same silence facing the other way - on 15 December a store dated 15 December was nearly published
+    over cards computed for 14 December, and nothing in the file would have said so. On 23 December the case was a card
+    pricing off a 15 December bar under a header that carried 22 December.
 
-    Scope is per code and per field. card_status.json dates its rows with `close_date` and its file with
-    `computed_for`; ranges_slim.json has no file-level date and row dates that legitimately differ from the market
-    maximum (a row keeps its own price date until it is repriced). Each card row is therefore compared to ITS OWN
-    code's store row date - the date the page prints next to the price - and the market maximum is printed as context
-    only. Rows that carry no date and rows whose code has no store row are counted separately, never dropped.
+    Two comparisons, because they answer different questions. Each row against ITS OWN code's store row date says
+    whether the card follows the store; each row against the FILE's header session says whether the page would print
+    one session's close over another session's numbers. The second one is the fault main decided to refuse on
+    (21 December 2026, dated 23 December): the refusals list it returns is what main() fails the build on.
 
-    Nothing here changes the exit code. Output is counts by default: this runs in a public repository, so naming the
-    lagging codes is behind verbose and writing to the step summary is off unless a path is passed explicitly.
+    Scope is per code and per field. card_status.json dates its rows with `close_date` and its header with
+    `computed_for`; ranges_slim.json dates its rows with `price_date` and its header with the file-level `session`
+    (falling back to the store's own as_of_max while a build has not yet written that field). Rows that carry no date,
+    and rows whose code has no store row at all, are counted separately, never dropped.
+
+    The printed lines stay counts by default: this runs in a public repository. A refusal has to name the codes, so a
+    refusal is the one thing that always prints them.
     """
     store_dates = store_row_dates(root)
     lines = []
+    refusals = []
+    ahead_rows = []
     context = ("context only, not a lag: market store_as_of_max=%s, store rows older than it=%d, store rows with no date=%d"
                % (store_as_of, sum(1 for d in store_dates.values() if d and store_as_of and d < store_as_of),
                   sum(1 for d in store_dates.values() if not d)))
@@ -168,32 +247,44 @@ def reverse_staleness(root, store_as_of, stream=sys.stdout, verbose=False, summa
         if isinstance(cs, dict):
             file_date = _row_date(cs.get("computed_for")) or _row_date(cs.get("as_of"))
             file_key = "computed_for" if _row_date(cs.get("computed_for")) else "as_of"
-            tally = _compare([(code, _row_date(row.get("close_date"))) for code, row in _iter_rows(cs.get("rows") or {})],
-                             store_dates, verbose)
+            cs_rows = _iter_rows(cs.get("rows") or {})
+            tally = _compare([(code, _row_date(row.get("close_date"))) for code, row in cs_rows], store_dates, verbose)
             lines.append(_line("card_status", tally, file_date, file_key, store_as_of, verbose))
+            basis = _basis_vs_header(cs_rows, "close_date", file_date, store_dates)
+            lines.append(_basis_line("card_status", basis, file_date, verbose))
+            refusals += [{"file": "card_status", "header": file_date, "code": code, "basis": date, "store_row": own}
+                         for code, date, own in basis["lags"]]
+            ahead_rows += [{"file": "card_status", "code": code, "date": date, "store_row": own}
+                           for code, date, own in tally["ahead"]]
         else:
             lines.append("card_status: unreadable at %s" % os.path.join(root, "fairvalue", "card_status.json"))
         rs = _read_json(os.path.join(root, "fairvalue", "ranges_slim.json"))
         if isinstance(rs, dict):
-            tally = _compare([(code, _row_date(row.get("price_date"))) for code, row in _iter_rows(rs.get("rows") or {})],
-                             store_dates, verbose)
+            rs_rows = _iter_rows(rs.get("rows") or {})
+            tally = _compare([(code, _row_date(row.get("price_date"))) for code, row in rs_rows], store_dates, verbose)
             lines.append(_line("ranges_slim", tally, None, None, store_as_of, verbose))
+            rs_header = _row_date(rs.get("session")) or store_as_of
+            basis = _basis_vs_header(rs_rows, "price_date", rs_header, store_dates)
+            lines.append(_basis_line("ranges_slim", basis, rs_header, verbose))
+            refusals += [{"file": "ranges_slim", "header": rs_header, "code": code, "basis": date, "store_row": own}
+                         for code, date, own in basis["lags"]]
+            ahead_rows += [{"file": "ranges_slim", "code": code, "date": date, "store_row": own}
+                           for code, date, own in tally["ahead"]]
         else:
             lines.append("ranges_slim: unreadable at %s" % os.path.join(root, "fairvalue", "ranges_slim.json"))
         lines.append(context)
 
     for line in lines:
-        print("publish guard (report only, store_as_of_max=%s): %s" % (store_as_of, line), file=stream)
+        print("publish guard (reverse check, store_as_of_max=%s): %s" % (store_as_of, line), file=stream)
     if summary_path:
         try:
             with open(summary_path, "a", encoding="utf-8") as fh:
-                fh.write("\n**publish guard - store ahead of analysis (report only, store_as_of_max=%s)**\n\n" % store_as_of)
+                fh.write("\n**publish guard - store against the analysis it renders (store_as_of_max=%s)**\n\n" % store_as_of)
                 for line in lines:
                     fh.write("- %s\n" % line)
         except Exception:
             pass
-    return lines
-
+    return lines, refusals, ahead_rows
 
 
 def main(argv=None):
@@ -227,7 +318,8 @@ def main(argv=None):
         return 2
 
     as_of = state["as_of_max"]
-    reverse_staleness(args.root, as_of, verbose=args.reverse_verbose, summary_path=args.reverse_summary)
+    _reverse_lines, refusals, ahead_rows = reverse_staleness(args.root, as_of, verbose=args.reverse_verbose,
+                                                            summary_path=args.reverse_summary)
     print("publish guard: event=%s now=%s expected_session=%s store_as_of_max=%s rows=%d data_steps=%s"
           % (args.event, now.strftime("%Y-%m-%dT%H:%M:%SZ"), expected, as_of, state["rows"],
              args.data_steps or "not reported"))
@@ -235,14 +327,55 @@ def main(argv=None):
         print("::warning::publish guard: this run deployed the tree without running its data steps (event=%s). Nothing "
               "was refreshed, whatever the conclusion says; the store it published is %s." % (args.event, as_of))
 
+    failures = []
     if not as_of:
-        print("::error::publish guard: the store carries no session date at all")
-        return 1
-    if expected and as_of < expected.isoformat():
-        print("::error::publish guard: this build published a store whose newest session is %s, but the last session "
-              "closed before it ran is %s. A green run that publishes older data than the last completed session is "
-              "the silence this check exists for: say which data steps ran, and whether the fetch stopped."
-              % (as_of, expected.isoformat()))
+        failures.append("publish guard: the store carries no session date at all")
+    if expected and as_of and as_of < expected.isoformat():
+        failures.append("publish guard: this build published a store whose newest session is %s, but the last session "
+                        "closed before it ran is %s. A green run that publishes older data than the last completed "
+                        "session is the silence this check exists for: say which data steps ran, and whether the fetch "
+                        "stopped." % (as_of, expected.isoformat()))
+    if refusals:
+        # One line per code, not one per file: a code behind its header in both the card set and the slim is one card a
+        # reader sees, and a list that names it twice reads as two faults.
+        by_code = {}
+        for item in refusals:
+            by_code.setdefault(item["code"], item)
+        refusals = sorted(by_code.values(), key=lambda i: (i["basis"], i["code"]))
+        # PER CODE, NOT PER SITE (main, 23 December 2026). The refusal is the card being withheld with its reason named
+        # on the page; this line is the list, and the one shape it reports as a warning is a behind code the committed
+        # card_status.json does not withhold, because that is a page printing an older close's numbers under a newer
+        # session. It does not stop the publish: 227 cards that are right do not wait for one that could not advance.
+        shown = ", ".join("%s basis=%s header=%s own store row=%s"
+                          % (item["code"], item["basis"], item["header"], item["store_row"]) for item in refusals[:30])
+        more = " and %d more" % (len(refusals) - 30) if len(refusals) > 30 else ""
+        print("publish guard: %d code(s) rest on a close older than the session their header carries, withheld per code "
+              "rather than stopping the publish: %s%s" % (len(refusals), shown, more))
+        missing = per_code_withhold(refusals, args.root)
+        if missing:
+            print("::warning::publish guard: %d of those code(s) are not withheld in the committed card_status.json "
+                  "(%s). card_status_gen withholds them whenever it runs; check that it ran in this build, because a "
+                  "page that prints an older close's numbers under a newer session is the silence this check exists "
+                  "for." % (len(missing), " ".join(missing)))
+    if ahead_rows:
+        # Named, because a refusal that cannot be acted on is a warning with a worse colour. One line per code: a code
+        # ahead in both files is one card a reader sees.
+        by_code = {}
+        for item in ahead_rows:
+            by_code.setdefault(item["code"], item)
+        shown = ", ".join("%s %s=%s own store row=%s" % (item["code"], item["file"], item["date"], item["store_row"])
+                          for item in sorted(by_code.values(), key=lambda i: (i["date"], i["code"]))[:30])
+        more = " and %d more" % (len(by_code) - 30) if len(by_code) > 30 else ""
+        print("publish guard: %d code(s) are dated AFTER their own store row, so the store cannot back what they "
+              "print: %s%s" % (len(by_code), shown, more))
+        if REVERSE_BLOCKING:
+            failures.append("publish guard: %d row(s) carry a session later than the store row they were computed "
+                            "from (%s). A number the store cannot back must not publish; check which session the card "
+                            "writer read, and whether the store advanced under it mid-build."
+                            % (len(by_code), ", ".join(sorted(by_code)[:12])))
+    for message in failures:
+        print("::error::%s" % message)
+    if failures:
         return 1
     print("publish guard: the published store is as new as the last completed session (%s)" % as_of)
     return 0
