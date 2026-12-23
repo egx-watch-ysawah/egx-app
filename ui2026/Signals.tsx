@@ -30,8 +30,13 @@ function Dots({ votes }: { votes: any }) {
 
 export function Signals() {
   const [d0, setD] = useState<any>(null); const [err, setErr] = useState(false);
-  const [evClose, setEvClose] = useState(''); // the close the signals were evaluated on, from signals_tab.json - never the price row's date
-  useEffect(() => { loadEvidence().then((x: any) => setEvClose(String((x && x.as_of_close) || ''))); }, []);
+  // the whole evidence payload, not only its close date. signals_tab.json carries build.flow, and the pause sentence in it
+  // was rendered only by the /spark screen (HomeSignals BuildLine): this page, the one at /signals, said nothing while the
+  // flow half was three sessions behind (pod10, 23 December 2026 - the file said paused, the page printed nothing).
+  const [evTab, setEvTab] = useState<any>(null);
+  useEffect(() => { loadEvidence().then((x: any) => setEvTab(x || null)); }, []);
+  const evClose = String((evTab && evTab.as_of_close) || ''); // the close the signals were evaluated on, from signals_tab.json - never the price row's date
+  const flowPause = evTab && evTab.build && evTab.build.flow && evTab.build.flow.status === 'paused' ? String(evTab.build.flow.label_ar || '').trim() : '';
   const tvf = useTvFile(); const st = useLiveStore(); const ready = useStoreReady(); const d = React.useMemo(() => (d0 ? overlayRows(d0, st) : d0), [d0, st.feed, st.file]); // same price layer as the lists and the ticker: live in session, the closed-market snapshot after, else the shipped close
   useEffect(() => { getIndex().then(j => { if (j) setD(j); else setErr(true); }); }, []);
   const fired: any[] = [];
@@ -63,6 +68,7 @@ export function Signals() {
       <IntradayBlock />
       <p className="sg-note">باقي الصفحة: وصف للي حصل لحد الإقفال، مش توصية. الأرقام من نفس بيانات صفحات الأسهم.</p>
       <PriceStale live={st.file} ready={ready} />
+      {flowPause ? <p className="sg-note" data-flow-paused="1">{flowPause}</p> : null}
       <h3 className="sg-h">إشارات آخر إقفال</h3>
       {fired.length === 0 ? <div className="sg-na">{noFireLine(evClose || String((DATA as any).stocks.HRHO?.date || ''), String((DATA as any).stocks.HRHO?.date || ''))}</div> :
         fired.map(x => (
