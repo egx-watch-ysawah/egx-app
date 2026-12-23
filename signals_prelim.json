@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T13:52:28+02:00",
+ "generated_at": "2026-12-23T14:02:37+02:00",
  "session_date": "2026-12-23",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 213,
+ "checked": 214,
  "entries": [
   {
    "code": "ADCI",
@@ -36,7 +36,7 @@
    "prev_close": 14.29,
    "live_price": 14.2,
    "print_time": "2026-12-23T11:40:18+02:00",
-   "seen_at": "2026-12-23T13:22:34+02:00",
+   "seen_at": "2026-12-23T13:45:54+02:00",
    "state": "رجع فوق 30",
    "rsi": 31.0
   },
@@ -47,7 +47,7 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 2.81,
    "prev_close": 2.78,
-   "live_price": 2.8,
+   "live_price": 2.78,
    "print_time": "2026-12-23T12:13:01+02:00",
    "seen_at": "2026-12-23T13:21:31+02:00",
    "state": "رجعت تحت المستوى"
@@ -59,11 +59,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 0.995,
-   "live_price": 0.957,
+   "live_price": 0.952,
    "print_time": "2026-12-23T12:08:52+02:00",
    "seen_at": "2026-12-23T13:19:05+02:00",
    "state": "مبدئية",
-   "rsi": 28.8
+   "rsi": 28.4
   },
   {
    "code": "ZEOT",
@@ -74,7 +74,7 @@
    "prev_close": 13.22,
    "live_price": 13.46,
    "print_time": "2026-12-23T10:19:40+02:00",
-   "seen_at": "2026-12-23T13:19:54+02:00",
+   "seen_at": "2026-12-23T13:39:34+02:00",
    "state": "مبدئية"
   }
  ],
