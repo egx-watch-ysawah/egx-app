@@ -39,7 +39,9 @@ jobs:
         if: always()
         run: |
           git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
-          for f in signals_live_ledger.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json; do
+          # tv_close_rows_*.json is a scan's own record, kept under its own name by signals_gen.py when a later run
+          # chained nothing. It has to land with the run that keeps it, or the record is back to being destroyed.
+          for f in signals_live_ledger.json signals_provisional.json signals_tab.json tv_close_rows.json tv_close_hist.json tv_close_rows_*.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           git diff --cached --quiet && exit 0
