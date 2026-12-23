@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# one-off: run by hand when a template row's marker_at_template no longer matches the card, and only rewrites a label whose sentences reproduce at the current marker. Not wired to a workflow (marked 23 Dec 2026); direction_check reports the rows, this rebuilds the labels.
 """marker_rebuild.py ROOT [--check]
 
 A TEMPLATE ROW BUILT AT A MARKER THE CARD NO LONGER CARRIES. A row's `marker_at_template` records the position the
