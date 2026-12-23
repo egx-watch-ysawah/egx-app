@@ -18,7 +18,7 @@ type Ev = { signals?: { code: string; signal: string; backtest?: Bt; news_ar?: s
   // (pod10, 23 December 2026: on the served page «السيولة» appeared zero times while the file said paused). A page that
   // says paused when it is not is an annoyance; a page that says nothing when it is paused is a reader trusting a number
   // that has not moved since Sunday.
-  build?: { built_at_cairo?: string; as_of_close?: string; signals_date?: string; basis?: string; flow?: { status?: string; last_data_date?: string; label_ar?: string } } };
+  build?: { built_at_cairo?: string; as_of_close?: string; signals_date?: string; basis?: string; official_missing?: string[]; flow?: { status?: string; last_data_date?: string; label_ar?: string } } };
 const ok = (x: any): x is number => typeof x === 'number' && isFinite(x);
 const f0 = (n: number) => n.toLocaleString('en-US');
 const KIND: Record<string, { t: string; d: string; warn?: boolean }> = {
@@ -85,11 +85,19 @@ function BuildLine({ ev, f }: { ev: Ev | null; f: Ledger | null | undefined }) {
   // the tab's own pause sentence wins when the two payloads disagree: the tab is what the reader is looking at
   const tf = ev && (ev as any).build && (ev as any).build.flow;
   const tabFlowLabel = tf && tf.status === 'paused' ? String(tf.label_ar || '') : '';
+  // TWO DATES ON ONE PAGE, EXPLAINED (main, 23 December 2026). When the official close for the signals' own session has
+  // not arrived, the technical readings are computed on the TradingView close of that session while the confirmed
+  // signals stay on the last official close - so the page prints two dates. Printing both without a reason is the shape
+  // complained about with the MASR box; the file already carries official_missing, so the page can say why.
+  const tvS = ev && (ev as any).build ? String((ev as any).build.signals_date || '') : '';
+  const om = (ev && (ev as any).build && Array.isArray((ev as any).build.official_missing) ? (ev as any).build.official_missing : []) as string[];
+  const omSaid = !!tvS && om.indexOf(tvS) >= 0;
   if (!asOf && !live) return null;
   return <div className="hs-note" role="group" aria-label="تاريخ الإشارات" style={{ marginBottom: 8 }}>
     {asOf ? <div>إشارات مؤكدة بإقفال {dl(asOf)}{!live && tm(gen) ? ' · اتحدثت الساعة ' + tm(gen) : ''}</div> : null}
     {!live && b && b.basis === 'tv_close' && String(b.signals_date || '') > String(b.as_of_close || '') ? <div>إشارات بإقفال {dl(String(b.signals_date))} من TradingView{tm(String(b.built_at_cairo || '')) ? ' · اتحدثت الساعة ' + tm(String(b.built_at_cairo)) : ''}</div> : null}
     {live ? <div>إشارات أولية من شمعة أولية {dl(String(b.signals_date || ''))}{tm(String(b.built_at_cairo || '')) ? ' · اتحدثت الساعة ' + tm(String(b.built_at_cairo)) : ''}</div> : null}
+    {omSaid ? <div>إقفال {dl(tvS)} الرسمي لسه ما وصلش، فالإشارات التقنية محسوبة على إقفال TradingView في نفس اليوم{asOf && asOf !== tvS ? '، والمؤكدة على آخر إقفال رسمي ' + dl(asOf) : ''}.</div> : null}
     {tabFlowLabel ? <div style={{ marginTop: 4 }}>{tabFlowLabel}</div> : pv && pv.flowPaused && pv.flowLabel ? <div style={{ marginTop: 4 }}>{pv.flowLabel}</div> : null}
   </div>;
 }
