@@ -20,7 +20,10 @@ const getF = (u: string): Promise<any> => fetch('fairvalue/' + u + '?t=' + bust(
 const pipelineName = (c: string) => (!NAME_UNRESOLVED.has(c) && NAMES[c]) || '';
 let cache: Promise<St> | null = null;
 const load = (): Promise<St> => cache || (cache = Promise.all([getJ('unavailable.json'), getJ('pages/index.json'), getJ('ready_names.json'), getJ('card_codes.json'), getF('ranges_slim.json'), getF('card_status.json')]).then(([u, ix, nm, cc, sl, cst]) => {
-  const rows: UnRow[] = Array.isArray(u) ? u.filter((r: any) => r && r.code && r.reason_ar) : [];
+  // unavailable.json is {session, rows} since 23 December 2026 (it was a bare list); both shapes are read so a page never goes empty
+  // because a file changed shape underneath it.
+  const uRows: any[] = Array.isArray(u) ? u : (u && Array.isArray((u as any).rows) ? (u as any).rows : []);
+  const rows: UnRow[] = uRows.filter((r: any) => r && r.code && r.reason_ar);
   const map: Record<string, UnRow> = {}; rows.forEach(r => { map[String(r.code).toUpperCase()] = r; });
   const ready: string[] = ix && Array.isArray(ix.ready) ? ix.ready.map((c: any) => String(c).toUpperCase()) : [];
   const cards: string[] = cc && Array.isArray(cc.codes) ? cc.codes.map((c: any) => String(c).toUpperCase()).filter((c: string) => CARD_ON.has(c)) : [];

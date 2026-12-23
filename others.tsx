@@ -41,7 +41,7 @@ let UNP: Promise<Record<string, string>> | null = null;
 // Arabic names for codes the feed does not carry, from the study files (names only).
 const useUnNames = (): Record<string, string> | undefined => {
   const [m, setM] = useState<Record<string, string> | undefined>(undefined);
-  useEffect(() => { let on = true; (UNP || (UNP = fetch('studies_rest/studies_rest/unavailable.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []).then((a: any) => { const o: Record<string, string> = {}; if (Array.isArray(a)) a.forEach((r: any) => { if (r && r.code && r.name_ar) o[String(r.code).toUpperCase()] = r.name_ar; }); return o; }))).then(x => on && setM(x)); return () => { on = false; }; }, []);
+  useEffect(() => { let on = true; (UNP || (UNP = fetch('studies_rest/studies_rest/unavailable.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : [])).catch(() => []).then((a: any) => { const o: Record<string, string> = {}; const arr: any[] = Array.isArray(a) ? a : (a && Array.isArray(a.rows) ? a.rows : []); if (arr.length) arr.forEach((r: any) => { if (r && r.code && r.name_ar) o[String(r.code).toUpperCase()] = r.name_ar; }); return o; }))).then(x => on && setM(x)); return () => { on = false; }; }, []);
   return m;
 };
 // The store index (store/index.json): each code's close, previous close and session date from the store bars. Read here so a
