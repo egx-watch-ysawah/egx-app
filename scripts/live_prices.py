@@ -140,9 +140,13 @@ def main():
         ut = d[4] if len(d) > 4 and isinstance(d[4], (int, float)) and d[4] > 1e9 else None
         stamp = {'src': 'tv'}   # per-row stamps (display only): src = TradingView scan; ut = the row's update time (epoch s); date = its Cairo date
         if ut: stamp.update(ut=int(ut), date=datetime.fromtimestamp(ut, timezone.utc).astimezone(now_cairo().tzinfo).strftime('%Y-%m-%d'))
-        if stamp.get('date') and stamp['date'] != today:
-            # freshness gate: the feed's own update time is before today and the change is zero, which is the previous
-            # session's close being served as if it were today's print. Held back, never printed as current.
+        if stamp.get('date') and stamp['date'] != today and abs(chg) < 1e-9:
+            # THE EARLY GATE IS THE ONE THAT HOLDS (main, 23 December 2026). It held on the stamp's date alone while its
+            # comment said "before today and the change is zero", and that disagreement is what kept 166 of 228 codes
+            # off the page at 10:21: TradingView's update_time lags the data and moves backwards, so MASR was held with
+            # 52,512 shares traded. The cheap early hold now needs BOTH: a stale stamp and no move on the feed's own
+            # change. A row that moved goes on to the real judgement below, where the change is recomputed against OUR
+            # reference close and a row still sitting on yesterday's close is held there.
             held[c] = 'stale_feed'; stale += 1; continue
         if vol <= 0:
             held[c] = 'no_volume_today'; continue
@@ -220,13 +224,31 @@ def main():
             mism_reasons[c] = ('the feed\'s previous close %.4f is %+.1f%% from our reference close %.4f; '
                                'store last close %s' % (feed_prev, 100 * (feed_prev / ref - 1), ref, last))
         if stamp.get('date') and stamp['date'] != today:
-            # freshness gate, judged on the change the card prints, not the feed's raw change: the feed measures its change
-            # from the session BEFORE our reference, so a row still on the previous session's close carries a nonzero raw
-            # change while its printed change recomputes to zero. Date before today + printed change zero = the previous
-            # session's close served as today's print. Held back, never printed as current. A row stamped today is always
-            # fresh, so a genuinely flat tape still publishes.
-            held[c] = 'stale_feed'; stale += 1; continue
+            # A STALE STAMP IS NOT EVIDENCE OF A STALE PRICE (main, 23 December 2026). This gate held on the stamp's date
+            # alone while its own comment said date AND zero change, and the two disagreed for a whole session: on 23
+            # December 166 of 228 codes were held at 10:21, including MASR with 52,512 shares traded, because
+            # TradingView's update_time column still carried 22 December - the stamp even moves backwards (AALR printed
+            # at 10:01 was stamped 22 December 15:24 an hour later). The stamp is not a freshness signal for this feed;
+            # the price is. So the row publishes when the change the card prints is not zero - recomputed against our
+            # reference close, never the feed's raw change - and only when our reference close IS the previous session:
+            # if our store is older than that, a nonzero change cannot tell today's trade from an older close, and the
+            # row is held. A row stamped today is always fresh, so a genuinely flat tape still publishes.
+            same_session_ref = bool(refd) and sessions_between(refd, today, hol) == 1
+            moved = (not may_prev) and abs(chg) >= 1e-9
+            if not (same_session_ref and moved):
+                held[c] = 'stale_feed'; stale += 1; continue
+            # THE DATE IS TODAY AND THE TIME IS UNKNOWN (main, 23 December 2026). Three independent facts put this print
+            # after yesterday's close: our reference close is the previous session's, the price differs from it, and the
+            # row carries volume. The feed's stamp is not one of them - it lags and moves backwards - so the date becomes
+            # today and the time goes, because an unknown time does not make the date wrong and a stamp we cannot stand
+            # behind is worse than no stamp. The row carries the facts that justify it, so the claim can be checked
+            # without rerunning this logic: prev (the reference close), ref_date (that close's session), chg and volume.
+            stamp.pop('ut', None)
+            stamp['date'] = today
+            stamp['date_derived'] = 'stale_stamp'
         row = {'price': round(price, 4), 'prev': round(prev, 4), 'volume': int(vol), 'has_ref': True, **stamp}
+        if row.get('date_derived') and refd:
+            row['ref_date'] = refd
         if may_prev:
             row['may_be_prev_session'] = True   # no chg, no chg_abs: this price may be the previous session's, so there is no day change to print
         else:
