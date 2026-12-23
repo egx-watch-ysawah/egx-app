@@ -3,7 +3,12 @@
 // fifteen identical strings stand: nothing in the tree was checking.
 import fs from 'fs'; (globalThis as any).window = {}; (globalThis as any).localStorage = { getItem: () => null };
 const { KIND_LABEL } = await import('./unavail');
-const rows: any[] = JSON.parse(fs.readFileSync('studies_rest/studies_rest/unavailable.json', 'utf8'));
+// THE FILE CARRIES A SESSION WRAPPER NOW (page-files patch, 23 December 2026): {"session": "YYYY-MM-DD", "rows": [...]}
+// instead of a bare list. The two app readers were updated with it and accept both shapes; this suite was not, so it
+// crashed with "rows.filter is not a function" and took analysis-only #2 down with it. The suite's subject is the
+// reasons, not the wrapper, so it unwraps rather than asserting a shape it was never about.
+const _raw: any = JSON.parse(fs.readFileSync('studies_rest/studies_rest/unavailable.json', 'utf8'));
+const rows: any[] = Array.isArray(_raw) ? _raw : (_raw && Array.isArray(_raw.rows) ? _raw.rows : []);
 const norm = (s: any) => String(s || '').replace(/[\u064B-\u0652]/g, '').replace(/خسران/g, 'خسارة').replace(/\s+/g, ' ').trim();
 let bad = 0, n = 0; const t = (m: string, c: boolean) => { n++; console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad++; };
 // Category phrases that only ever appear in the reason field. A phrase that exists nowhere else is exactly what a test can enumerate,
