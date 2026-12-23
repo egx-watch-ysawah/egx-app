@@ -25,14 +25,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+        # BOTH CHECKS REPORT, THEN THE RUN GOES RED (main, 23 December 2026). The guard used to run first so a
+        # failing guard could not hide the caller check - and then the guard went red on main with 27 hits, and
+        # the caller check behind it stopped running: its own orphan finding sat behind a failure that had nothing
+        # to do with it. Two checks, each reporting its own outcome, and one step that fails the run if either did.
       - name: A page must not quote a band its own card withholds
-        # band_page_guard.py asked this question from 20 December 2026 and nothing ran it: it was one of the two
-        # orphans the caller check named at 07:15 on 22 December, which is how a real check can sit in the repo
-        # looking like one. It runs here, not in daily.yml, for the reason this workflow's own header gives: a new
-        # test must not sit on the path that publishes the close, least of all on its first live runs. --check
-        # fails on a hit scripts/band_page_baseline.json does not carry, and on any growth past the 11 it records.
-        # It runs before the caller check on purpose: that step is red on main today for two named orphans, and a
-        # step after a failing step never runs.
+        id: bandguard
+        continue-on-error: true
         run: python3 scripts/band_page_guard.py . --check
       - name: Every script, data file and export must have a consumer
+        id: callercheck
+        continue-on-error: true
         run: python3 scripts/caller_check.py .
+      - name: The run is red when either check failed
+        if: steps.bandguard.outcome != "success" || steps.callercheck.outcome != "success"
+        run: exit 1
