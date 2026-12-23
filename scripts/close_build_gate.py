@@ -101,6 +101,16 @@ def main():
     now = datetime.datetime.fromisoformat(os.environ['FAKE_NOW']).replace(tzinfo=CAIRO) if os.environ.get('FAKE_NOW') else datetime.datetime.now(CAIRO)
     run, session, reason = (decide_backfill(os.path.abspath(a.root), a.backfill, now) if a.backfill
                             else decide(os.path.abspath(a.root), now, os.environ.get('GITHUB_EVENT_NAME', '')))
-    out = 'run=%s\nsession=%s\nreason=%s' % (str(run).lower(), session, reason); print(out)
+    # TIMEOK IS SEPARATE FROM RUN, and the difference cost the 23 December build (main, 23 December 2026). `run` answers
+    # "do the whole build now", and it is false for several reasons: too early, too late, not a trading day, or already
+    # built. The per-code repair (2c) and its contract check (2c2) exist for the already-built case, so they cannot use
+    # `run` - but they were written to fire whenever a session existed, so on 23 December at 16:28 Cairo, twelve minutes
+    # before the window opened, the gate said "before 16:40 Cairo", the store steps were skipped, 2c repaired codes out of
+    # a store that had not been extended, and 2c2 failed the whole run on a contract that could not hold yet. timeok is
+    # true only inside the window on a trading day, so the repair runs when the store work could legitimately have run.
+    try: _hol = set(json.load(open(os.path.join(a.root, 'egx_holidays.json')))['dates'])
+    except Exception: _hol = set()
+    timeok = now.date().weekday() not in (4, 5) and now.date().isoformat() not in _hol and EARLIEST <= now.time() < LATEST
+    out = 'run=%s\nsession=%s\nreason=%s\ntimeok=%s' % (str(run).lower(), session, reason, str(timeok).lower()); print(out)
     if os.environ.get('GITHUB_OUTPUT'): open(os.environ['GITHUB_OUTPUT'], 'a').write(out + '\n')
 if __name__ == '__main__': main()
