@@ -67,32 +67,22 @@ jobs:
           HEAD="${{ github.event.workflow_run.head_sha }}"
           STEP=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RID/jobs" --jq '[.jobs[] | .steps[] | select(.conclusion == "failure") | .name] | first // "unknown"' 2>/dev/null || echo unknown)
           LIVE=$(curl -s "https://egx-watch-ysawah.github.io/egx-app/" | grep -o 'app.js?v=[a-z0-9]*' | head -1 || true)
-          # THE CHECK'S OWN OUTPUT, not only a pointer to the run. Until 17 December this issue named the workflow, the
-          # run and the failing step but never what the step said, so the 15 December cause of #71 could not be
-          # recovered from the record and every reader had to open the log and re-run it. A pointer can go false while
-          # the issue around it stays settled; the output is the evidence. Best effort: a token that cannot read the
-          # log says so in the body rather than leaving a reader to guess whether the step was silent.
-          # The log arrives with ANSI colour codes from the runner; stripped here because the issue is read, not
-          # played back, and the escapes turned the first live block into noise (17 December 2026). gh writes them in two forms depending on whether it thinks it is on a terminal, the raw ESC byte and a literal caret-bracket, and the first live block after the strip still carried the caret form (#85), so both are removed.
-          LOGTAIL=$(gh run view "$RID" --log-failed 2>/dev/null | sed -e 's/\x1b\[[0-9;]*m//g' -e 's/\^\[\[[0-9;]*m//g' | tail -40 || true)
+          # THE ALARM POINTS AT THE LOG; IT DOES NOT COPY IT (main, 23 December 2026). Until today this block fetched
+          # the failing step's output, stripped the runner's ANSI codes, and pasted the last 40 lines into a PUBLIC
+          # issue. A public workflow does not take arbitrary upstream text and republish it on its own authority, and
+          # the tail was never what made the alarm work: the workflow, the run link and the failing step are. Existing
+          # issues are not edited - this changes what future runs copy, and the answer is nothing.
           {
             echo "Workflow: $WF"
             echo "Run: $RUN"
             echo "Failing step: ${STEP:-unknown}"
             echo "Head commit: $HEAD"
-            echo "The site is still serving: ${LIVE:-could not read the live page }}"
+            echo "The site is still serving: ${LIVE:-could not read the live page}"
             echo
             echo "A run that commits and then fails leaves its commit on main unbuilt, because the build only fires for a"
             echo "successful run. If this workflow writes data, check whether its commit landed and whether the site is behind it."
             echo
-            if [ -n "${LOGTAIL:-}" ]; then
-              echo "The last 40 lines of the failing step's own output:"
-              echo '```'
-              printf '%s\n' "$LOGTAIL"
-              echo '```'
-            else
-              echo "The failing step's log could not be read by this token; open the run above for it. That is a limit of the alarm, not a step that printed nothing."
-            fi
+            echo "The failing step's own output is in the run above (open the run, then the step). This issue does not copy it."
           } > /tmp/red.md
           cat /tmp/red.md >> "$GITHUB_STEP_SUMMARY"
           gh label create red-run --color B60205 --description "A workflow run went red" --force >/dev/null 2>&1 || true
