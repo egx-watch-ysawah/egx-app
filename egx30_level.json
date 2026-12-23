@@ -2,8 +2,9 @@
  "source": "https://scanner.tradingview.com/global/scan",
  "note": "delayed 15 minutes, single source, level only (no history)",
  "times_note": "fetched_at_utc = the last read of the scanner; ut = our read time of the last level change (kept while the level does not move); scanner_update_time = the market tick the scanner reports, 14:30 Cairo for the close",
- "fetched_at_utc": "2026-12-22T12:43:36Z",
- "session_date": "2026-12-22",
+ "fetched_at_utc": "2026-12-23T08:00:48Z",
+ "session_date": "2026-12-23",
+ "phase": "session",
  "indices": {
   "EGX30": {
    "level": 50609.3,
@@ -12,10 +13,12 @@
    "high": 50675.4,
    "low": 50364,
    "ut": 1797943416,
-   "scanner_update_time": 1797941701,
+   "scanner_update_time": 1797942598,
    "mode": "delayed_streaming_900",
    "src": "tv",
-   "date": "2026-12-22"
+   "date": "2026-12-22",
+   "as_of": "2026-12-22T14:29:58+02:00",
+   "kind": "live"
   },
   "EGX70EWI": {
    "level": 16503.0,
@@ -27,7 +30,9 @@
    "scanner_update_time": 1797942302,
    "mode": "delayed_streaming_900",
    "src": "tv",
-   "date": "2026-12-22"
+   "date": "2026-12-22",
+   "as_of": "2026-12-22T14:25:02+02:00",
+   "kind": "live"
   },
   "EGX100EWI": {
    "level": 22094.8,
@@ -39,7 +44,9 @@
    "scanner_update_time": 1797942302,
    "mode": "delayed_streaming_900",
    "src": "tv",
-   "date": "2026-12-22"
+   "date": "2026-12-22",
+   "as_of": "2026-12-22T14:25:02+02:00",
+   "kind": "live"
   }
  }
 }
