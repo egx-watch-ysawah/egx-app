@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T15:29:36+02:00",
+ "generated_at": "2026-12-23T16:22:33+02:00",
  "as_of_close": "2026-12-22",
  "counters": {
   "discovered": 27976,
@@ -16,7 +16,7 @@
    "signal": "rsi30",
    "signal_ar": "تشبع بيع (RSI تحت 30)",
    "direction": "down",
-   "price": 207.52,
+   "price": 207.51,
    "level": null,
    "close_time": "2026-12-23T14:30:00+02:00",
    "status": "tv_close",
@@ -39,7 +39,7 @@
    "signal": "volspike",
    "signal_ar": "حجم التداول 448% من متوسط 20 جلسة في يوم صاعد",
    "direction": "up",
-   "price": 7.49,
+   "price": 7.4,
    "level": null,
    "close_time": "2026-12-23T14:30:00+02:00",
    "status": "tv_close",
@@ -111,7 +111,7 @@
    "signal": "volspike",
    "signal_ar": "حجم التداول 955% من متوسط 20 جلسة في يوم صاعد",
    "direction": "up",
-   "price": 26.55,
+   "price": 26.41,
    "level": null,
    "close_time": "2026-12-23T14:30:00+02:00",
    "status": "tv_close",
@@ -135,7 +135,7 @@
    "signal": "volspike",
    "signal_ar": "حجم التداول 347% من متوسط 20 جلسة في يوم صاعد",
    "direction": "up",
-   "price": 0.492,
+   "price": 0.499,
    "level": null,
    "close_time": "2026-12-23T14:30:00+02:00",
    "status": "tv_close",
@@ -151,29 +151,6 @@
     "worked20_pct": 55.0,
     "worked_base20_pct": 46.3,
     "of": "locked_rule"
-   }
-  },
-  {
-   "code": "ELWA",
-   "name_ar": "ELWA",
-   "signal": "rsi30",
-   "signal_ar": "تشبع بيع (RSI تحت 30)",
-   "direction": "down",
-   "price": 0.961,
-   "level": null,
-   "close_time": "2026-12-23T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
-   "vol_ratio": 0.72,
-   "source": "TradingView scan (delayed 15 min)",
-   "confirmed_by_starta": false,
-   "vol_basis": null,
-   "backtest": {
-    "n": 4841,
-    "move5_pct": 56.8,
-    "down_share_pct": 54.8,
-    "base5_pct": 45.7,
-    "of": "rsi30_stats"
    }
   },
   {
@@ -219,7 +196,7 @@
   "basis_ar": "نفس الاختبار والأساس: 96 سهم، إقفال بس، كل الأيام لنفس الأسهم، على نفس شروط المولّد: بنتخطى يوم الإشارة لو الشمعة مش صالحة أو الحجم صفر أو الحركة فوق 12% عن إقفال اليوم اللي قبله. تشبع بيع: RSI نزل تحت 30 بعد ما كان 30 أو فوق."
  },
  "build": {
-  "built_at_cairo": "2026-12-23T15:29:36+02:00",
+  "built_at_cairo": "2026-12-23T16:22:33+02:00",
   "as_of_close": "2026-12-22",
   "signals_date": "2026-12-23",
   "basis": "tv_close",
