@@ -152,6 +152,16 @@ jobs:
           python3 scripts/card_number_basis_check.py . --baseline fairvalue/card_number_baseline.json || true
           python3 scripts/card_number_basis_check.py . --baseline fairvalue/card_number_baseline.json --json > /tmp/cardbasis.json || true
           python3 -c "import json;d=json.load(open('/tmp/cardbasis.json'));b=d.get('baseline') or {};print('card number basis: %d sentences, %d literals, %d beyond the baseline (%d entries, empty_by %s)' % (d['sentences_checked'], d['literals_checked'], len(d['findings']), b.get('entries',0), b.get('empty_by')))" >> "$GITHUB_STEP_SUMMARY" || true
+      # THE DIRECTION WORD AGAINST THE MARKER, on every build that can publish (main, 23 December 2026). This is the
+      # deploy path, and a publishing build is exactly when a bad card reaches a reader; the same step exists in
+      # close-build.yml, where the cards are rebuilt. Reports only: it prints its count and does not fail the build,
+      # because the block belongs on the card that disagrees, not on the 227 that do not.
+      - name: "Direction word against the marker (reports only: prints its count, does not fail the build)"
+        if: ${{ !cancelled() }}
+        run: |
+          python3 test_direction_check.py | tail -3
+          python3 scripts/direction_check.py . | tee /tmp/direction_check.txt || true
+          { echo '### Direction word against the marker'; grep -E '^direction check|^  ' /tmp/direction_check.txt | head -8; grep -E '^FAIL' /tmp/direction_check.txt | head -5; } >> "$GITHUB_STEP_SUMMARY"
       # THE GUARD'S OWN TESTS, BLOCKING (main, 23 December 2026). test_publish_guard.py was green at 16/16 on 22
       # December and no workflow ran it: the tests sat directly above the guard they exist to protect, which is the
       # shape that let three faults through today - a file present and nothing exercising it. A guard whose tests
