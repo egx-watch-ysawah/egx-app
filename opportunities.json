@@ -1,61 +1,61 @@
 {
- "session_date": "2026-12-22",
- "as_of": "2026-12-22T16:20:03+02:00",
+ "session_date": "2026-12-23",
+ "as_of": "2026-12-23T16:22:06+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
   {
-   "code": "SUGR",
-   "name_ar": "الدلتا للسكر",
+   "code": "ADRI",
+   "name_ar": "أراب للتنمية والاستثمار العقاري",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 56.63,
-   "chg_pct": 6.85,
-   "stop": 52.882,
-   "stop_dist_pct": 6.6,
+   "close": 10.31,
+   "chg_pct": 1.48,
+   "stop": 9.849,
+   "stop_dist_pct": 4.5,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 51.717,
-   "vol_ratio": 3.1,
-   "value_m": 65
+   "sma50": 10.141,
+   "vol_ratio": 2.5,
+   "value_m": 61
   },
   {
-   "code": "KABO",
-   "name_ar": "كابو",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "close": 7.98,
-   "chg_pct": 5.84,
-   "stop": 7.479,
-   "stop_dist_pct": 6.3,
-   "above_sma20": true,
-   "above_sma50": true,
-   "sma50": 7.238,
-   "vol_ratio": 2.0,
-   "value_m": 62
-  },
-  {
-   "code": "NCCW",
-   "name_ar": "النصر للأعمال المدنية",
+   "code": "ZEOT",
+   "name_ar": "الزيوت المستخلصة",
    "grade": "weak",
    "size_pct": [
     2,
     3
    ],
-   "close": 5.47,
-   "chg_pct": 3.8,
-   "stop": 5.091,
-   "stop_dist_pct": 6.9,
+   "close": 13.45,
+   "chg_pct": 1.74,
+   "stop": 12.455,
+   "stop_dist_pct": 7.4,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 5.413,
-   "vol_ratio": 2.4,
+   "sma50": 11.931,
+   "vol_ratio": 2.5,
    "value_m": 40
+  },
+  {
+   "code": "KABO",
+   "name_ar": "كابو",
+   "grade": "weak",
+   "size_pct": [
+    2,
+    3
+   ],
+   "close": 8.33,
+   "chg_pct": 4.39,
+   "stop": 7.809,
+   "stop_dist_pct": 6.3,
+   "above_sma20": true,
+   "above_sma50": true,
+   "sma50": 7.253,
+   "vol_ratio": 1.4,
+   "value_m": 47
   }
  ],
  "notes": []
