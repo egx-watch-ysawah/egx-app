@@ -7,8 +7,9 @@
 4. ranges.json has no price_provisional true on a final close; price_unconfirmed rows carry direction_withheld when computed and not withheld.
 5. flow_signal.json session is DATE; slim rows agree with ranges.json on price_provisional / price_unconfirmed.
 6. UTOP pb price equals the store close on its own price_date.
+7. docs/GATE_SORT.md still matches the gates: gate_sort_gen.py --check exits 0 (23 December 2026).
 Counts printed: official (Starta bar for DATE) / TradingView final / TradingView not final / held / no bars / total."""
-import argparse, json, os, sys
+import argparse, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from final_close_rule import is_final
 from store_extend_session import HELD
@@ -102,6 +103,16 @@ def main(root, date, store_only=False):
             has_conf = bool((c.get('confidence_ar') or '').strip())
             if has_lines or has_conf:
                 bad.append('%s is no_range with an empty headline but lines/confidence the card drops' % fn[:-5])
+
+    # 7. The gate table is generated from the gates, and --check fails on drift. The doc is what a person reads to
+    # decide whether a gate blocks the build, so a table that has drifted is a wrong instruction rather than a stale
+    # note: it would say "blocks" about a gate that only reports, which is the shape that cost us three faults today.
+    gs = subprocess.run([sys.executable, os.path.join(root, 'scripts/gate_sort_gen.py'), '--check'],
+                        cwd=root, capture_output=True, text=True)
+    if gs.returncode != 0:
+        tail = (gs.stdout or gs.stderr or '').strip().splitlines()
+        bad.append('docs/GATE_SORT.md has drifted from the gates: %s' %
+                   (tail[-1][:200] if tail else 'gate_sort_gen --check exited %d' % gs.returncode))
 
     if bad: print('FAIL', len(bad), bad[:12]); sys.exit(1)
     print('close-build checks ok')
