@@ -11,7 +11,14 @@ type E = { price_unconfirmed?: boolean; vol_basis?: string; status_ar?: string; 
 type Ledger = { launched_at?: string; updated_at?: string; counters?: { discovered_stocks: number; worked: number; failed: number; pending: number; close_tv_pending?: number }; entries?: E[] };
 type Bt = { n: number; worked_pct: number; move5_pct?: number; base5_pct?: number; worked_base20_pct?: number };
 type Lr = { n: number; move5_pct: number; base5_pct: number; worked20_pct: number; worked_base20_pct?: number };
-type Ev = { signals?: { code: string; signal: string; backtest?: Bt; news_ar?: string; news_url?: string }[]; locked_rule?: Lr; rsi30_label_ar?: string };
+type Ev = { signals?: { code: string; signal: string; backtest?: Bt; news_ar?: string; news_url?: string }[]; locked_rule?: Lr; rsi30_label_ar?: string;
+  // THE TAB'S OWN BUILD BLOCK. signals_tab.json has carried build.flow - status, last_data_date and label_ar - since the
+  // flow half went stale, and the page never read it: the pause sentence was rendered only from the provisional payload
+  // (pv.flowPaused), so a tab whose flow half was three sessions behind looked exactly like one whose flow was current
+  // (pod10, 23 December 2026: on the served page «السيولة» appeared zero times while the file said paused). A page that
+  // says paused when it is not is an annoyance; a page that says nothing when it is paused is a reader trusting a number
+  // that has not moved since Sunday.
+  build?: { built_at_cairo?: string; as_of_close?: string; signals_date?: string; basis?: string; flow?: { status?: string; last_data_date?: string; label_ar?: string } } };
 const ok = (x: any): x is number => typeof x === 'number' && isFinite(x);
 const f0 = (n: number) => n.toLocaleString('en-US');
 const KIND: Record<string, { t: string; d: string; warn?: boolean }> = {
@@ -75,12 +82,15 @@ function BuildLine({ ev, f }: { ev: Ev | null; f: Ledger | null | undefined }) {
   const asOf = ev && (ev as any).as_of_close ? String((ev as any).as_of_close) : b ? String(b.as_of_close || '') : '';
   const gen = ev && (ev as any).generated_at ? String((ev as any).generated_at) : f && f.updated_at ? String(f.updated_at) : '';
   const live = !!pv && pv.entries.length > 0 && !!b;
+  // the tab's own pause sentence wins when the two payloads disagree: the tab is what the reader is looking at
+  const tf = ev && (ev as any).build && (ev as any).build.flow;
+  const tabFlowLabel = tf && tf.status === 'paused' ? String(tf.label_ar || '') : '';
   if (!asOf && !live) return null;
   return <div className="hs-note" role="group" aria-label="تاريخ الإشارات" style={{ marginBottom: 8 }}>
     {asOf ? <div>إشارات مؤكدة بإقفال {dl(asOf)}{!live && tm(gen) ? ' · اتحدثت الساعة ' + tm(gen) : ''}</div> : null}
     {!live && b && b.basis === 'tv_close' && String(b.signals_date || '') > String(b.as_of_close || '') ? <div>إشارات بإقفال {dl(String(b.signals_date))} من TradingView{tm(String(b.built_at_cairo || '')) ? ' · اتحدثت الساعة ' + tm(String(b.built_at_cairo)) : ''}</div> : null}
     {live ? <div>إشارات أولية من شمعة أولية {dl(String(b.signals_date || ''))}{tm(String(b.built_at_cairo || '')) ? ' · اتحدثت الساعة ' + tm(String(b.built_at_cairo)) : ''}</div> : null}
-    {pv && pv.flowPaused && pv.flowLabel ? <div style={{ marginTop: 4 }}>{pv.flowLabel}</div> : null}
+    {tabFlowLabel ? <div style={{ marginTop: 4 }}>{tabFlowLabel}</div> : pv && pv.flowPaused && pv.flowLabel ? <div style={{ marginTop: 4 }}>{pv.flowLabel}</div> : null}
   </div>;
 }
 function ProvBlock({ ev }: { ev: Ev | null }) {
