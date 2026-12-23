@@ -5606,20 +5606,20 @@
    "confidence_level": "weak",
    "tier": 3,
    "stored_range": {
-    "low": 16.26,
-    "base": 18.98,
-    "high": 21.59
+    "low": 15.86,
+    "base": 18.51,
+    "high": 21.06
    },
    "stored_width_pct": 32.8,
    "method": "pb",
-   "base": 15.82,
+   "base": 15.43,
    "base_date": "2026-11-26",
    "base_source": "text:basis",
-   "base_snippet": "P/B (bank). BVPS 15.82 EGP = parent equity 28,470.5m EGP (consolida",
+   "base_snippet": "P/B (bank). BVPS 15.43 EGP = parent equity 27,779.3m EGP (consolida",
    "mult": {
-    "low": 1.0275,
-    "base": 1.2,
-    "high": 1.365
+    "low": 1.0278,
+    "base": 1.1997,
+    "high": 1.3647
    },
    "mult_source": "P/B x (canonical bank table, interpolated quartiles)",
    "mult_date": "2026-12-15",
