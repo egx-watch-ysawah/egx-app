@@ -132,6 +132,33 @@ jobs:
           git commit -q -m "data: store $S (closes; the analysis follows in this run)"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
           echo "push failed 3 times"; exit 1
+      # THE REPAIR IS CODE-LEVEL AND THE GATE IS MARKET-LEVEL (main, 23 December 2026). store_extend_session --repair
+      # sat inside step 2, behind a gate that asks whether the STORE is stale - and a code can be eleven sessions stale
+      # while the store's top row is current, which has been the state every day since 21 December. The gate that stops a
+      # duplicate session was stopping the repair that exists to fix a hole inside one code's series. It now runs
+      # whenever any code in store/index.json is behind the store's own as_of_max, whether or not the gate ran the
+      # analysis, and it commits what it writes: on a declined run nothing else would carry it.
+      - name: 2c. Per-code repair, for a code behind the store's top row even when the store is current
+        id: repair
+        if: ${{ !cancelled() && steps.gate.outputs.session != '' }}
+        run: |
+          S="${{ steps.gate.outputs.session }}"
+          BEHIND=$(python3 -c "import json;d=json.load(open('store/index.json'));m=d.get('as_of_max') or '';print(sum(1 for k,v in (d.get('rows') or {}).items() if (v.get('date') or '') < m))")
+          echo "$BEHIND code(s) behind the store top $S"
+          if [ "$BEHIND" = "0" ]; then echo "every code is current; the repair does not run"; exit 0; fi
+          # THE FETCH IS THIS RUN'S OWN. Step 1 only runs when the gate does, so a declined run takes its own fetch here
+          # rather than borrowing a file an earlier run left behind - a figure carried across runs is the same fault as
+          # a figure carried across documents. A code with no row in this fetch reports no_fetch and does not borrow.
+          if [ "${{ steps.fetch.outcome }}" != "success" ] || [ ! -s /tmp/tv_fetch.json ]; then
+            python3 scripts/tv_close_fetch.py "$S" /tmp/tv_fetch.json || echo "::warning::the repair's own fetch failed; every behind code reports no_fetch"
+          fi
+          python3 scripts/store_extend_session.py "$S" --repair --fetch /tmp/tv_fetch.json
+          git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
+          git add store
+          git diff --cached --quiet && { echo "the repair changed nothing"; exit 0; }
+          git commit -q -m "data: per-code repair at $S (a code behind the store top, not a new session)"
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
+          echo "push failed 3 times"; exit 1
       - name: 3. Flow signal and flow combo (TradingView rows added to a work copy of the history, never saved to the cache)
         if: steps.gate.outputs.run == 'true'
         run: |
