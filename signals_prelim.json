@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T12:31:57+02:00",
+ "generated_at": "2026-12-23T12:42:00+02:00",
  "session_date": "2026-12-23",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,11 +21,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 209.9,
-   "live_price": 207.51,
+   "live_price": 209.99,
    "print_time": "2026-12-23T11:08:55+02:00",
-   "seen_at": "2026-12-23T11:57:39+02:00",
-   "state": "مبدئية",
-   "rsi": 29.6
+   "seen_at": "2026-12-23T12:09:59+02:00",
+   "state": "رجع فوق 30",
+   "rsi": 31.0
   },
   {
    "code": "AMIA",
@@ -34,11 +34,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 14.29,
-   "live_price": 14.12,
+   "live_price": 14.11,
    "print_time": "2026-12-23T11:40:18+02:00",
-   "seen_at": "2026-12-23T12:01:39+02:00",
+   "seen_at": "2026-12-23T12:25:31+02:00",
    "state": "رجع فوق 30",
-   "rsi": 30.3
+   "rsi": 30.2
   },
   {
    "code": "ZEOT",
@@ -47,11 +47,20 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 13.45,
    "prev_close": 13.22,
-   "live_price": 13.4,
+   "live_price": 13.5,
    "print_time": "2026-12-23T10:19:40+02:00",
-   "seen_at": "2026-12-23T12:01:33+02:00",
-   "state": "رجعت تحت المستوى"
+   "seen_at": "2026-12-23T12:20:03+02:00",
+   "state": "مبدئية"
   }
  ],
- "pending": {}
+ "pending": {
+  "AMPI|breakout60": {
+   "ut": 1798020781,
+   "n": 1
+  },
+  "ELWA|rsi30": {
+   "ut": 1798020532,
+   "n": 1
+  }
+ }
 }
