@@ -478,6 +478,17 @@ jobs:
         run: |
           python3 scripts/page_price_vs_slim.py . | tee /tmp/page_price_vs_slim.txt
           { echo '### Page prices against the slim'; grep -E '^pages ' /tmp/page_price_vs_slim.txt || true; grep -E '^DIFFERS' /tmp/page_price_vs_slim.txt | head -5 || true; } >> "$GITHUB_STEP_SUMMARY"
+      # REPORTS ONLY, on purpose, and the count is in the build output so a green build states it: no check in this
+      # tree has ever compared the direction word a card prints with the marker its own price and range give, and
+      # VLMRA printed «أقل من النطاق» over a price sitting inside the range with every numeric check green. It reports
+      # before it gates - the threshold that would make it a gate (any disagreement at all, or only one that moves a
+      # reader's number) is a decision, not something to assume on its first night.
+      - name: "7a4. Direction word against the marker (reports only: prints its count, does not fail the build)"
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        run: |
+          python3 test_direction_check.py | tail -3
+          python3 scripts/direction_check.py . | tee /tmp/direction_check.txt || true
+          { echo '### Direction word against the marker'; grep -E '^direction check|^  ' /tmp/direction_check.txt | head -8; grep -E '^FAIL' /tmp/direction_check.txt | head -5; } >> "$GITHUB_STEP_SUMMARY"
       # The card tests were named in a loop with an empty body, so they never ran; they then ran under
       # continue-on-error, so a red suite could not fail the build; and four of them were pinned to the 2 Dec 2026
       # session and printed SKIP on every later day, exiting 0 with no assertion. All three are gone.
