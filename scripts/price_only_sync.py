@@ -184,6 +184,21 @@ def main():
                             continue
                         if n:
                             rerendered.append([code, k]); d2[k] = n
+        if not has_range:
+            # THE PRICE MOVED AND THE CARD'S DERIVED NUMBERS HAVE TO MOVE WITH IT. The block above re-renders only the
+            # lines a template covers, and a no-range card's body sentence often prints a book or an earnings multiple
+            # the template never carried: that figure keeps the price it was written at. Six cards did exactly that on
+            # 23 December 2026 - ELKA printed 0.41 at 1.35 (1.35 / 3.3529 = 0.40), IDRE 9.32, MOSC 145.64, NHPS 3.96,
+            # SNFC 42.6, SUGR 2.98 - and price_check found all six. sync_card is the same pass pb_reprice runs on every
+            # card whether or not it has a range, so it runs here too, at the price this pass just moved the card to.
+            try:
+                ch, probs, _ = ps.sync_card(d2, inp.get(code), code, old_price)
+                if probs:
+                    refused.append((code, 'sync: ' + '; '.join(probs[:2])))
+                    continue
+            except Exception as e:
+                refused.append((code, 'sync error: %s' % e))
+                continue
         blob = json.dumps(d2, ensure_ascii=False)
         # the old figure may still be printed when it rounds to the same string as the new one (126.11 -> "126"),
         # so only a figure whose printed form actually changed counts as surviving
