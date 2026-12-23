@@ -12,6 +12,7 @@ name: failure-alarm
 on:
   workflow_run:
     workflows:
+      - analysis-only
       - apply-card-templates
       - caller-check
       - card-tests
