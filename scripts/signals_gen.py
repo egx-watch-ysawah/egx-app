@@ -508,6 +508,21 @@ def main():
            'note': 'Closes from the TradingView scan after 15:20 Cairo, one per session, chained right after the last Starta bar. Starta wins per date: its bar replaces the TradingView row and tv_reconcile says what differed. rows = the latest chained session; series = every chained bar per code to append after the Starta bars.',
            'rows': tv_rows, 'series': tv_series, 'held_for_starta': tv_held, 'reconcile': _recon_block(recon, ledger, n),
            'skipped': {d: dict(v) for d, v in skipped.items()}}
+    # A SCAN'S OWN RECORD IS NOT THE NEXT RUN'S TO OVERWRITE. tv_close_rows.json is written by the post-15:20 scan and
+    # then rewritten by every signals run, and a run with nothing new to chain writes an empty chain - so by 21:23 on
+    # 23 December 2026 four runs had written over the 16:32 scan that produced the session's closes, and the only
+    # record that a successful scan had happened was gone. Reading the last writer, pod10 correctly concluded the scan
+    # had produced nothing. So: before an empty run overwrites a record that carried a chain, that record is kept
+    # under its own name (tv_close_rows_<built_at>.json), and the new file names the scan it did not replace.
+    _prev = load_json('tv_close_rows.json', {}) or {}
+    if not chain and (_prev.get('chain') or _prev.get('series')):
+        _stamp = re.sub(r'[^0-9A-Za-z]', '', str(_prev.get('built_at_cairo') or ''))[:13]
+        if _stamp:
+            _keep = os.path.join(out_dir, 'tv_close_rows_%s.json' % _stamp)
+            if not os.path.exists(_keep):
+                write_json(_keep, _prev)
+            tvf['last_scan_record'] = os.path.basename(_keep)
+            tvf['last_scan_note'] = 'this run chained nothing, so it did not replace the scan above: that scan is kept under its own name'
     for name, obj in (('signals_live_ledger.json', ledger), ('signals_provisional.json', prov_out), ('signals_tab.json', tab), ('tv_close_rows.json', tvf),
                       ('tv_close_hist.json', {'note': 'TradingView post-15:20 scan bar per session date, kept until Starta has the date (then compared and dropped). Rows: [open, high, low, close, volume, update_time_epoch].', 'days': days})):
         write_json(os.path.join(out_dir, name), obj)
