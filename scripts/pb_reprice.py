@@ -196,6 +196,18 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
         _skip(log, code, 'whole_card', None, 'hold_only' if t.get('state') == 'hold_only' else 'no_fields_in_template',
               '', '', 'nothing_attempted')
     d2 = dict(d); d2['range'] = ct.aligned_range(root, inp, code, d)
+    # A CARD THAT AGREES WITH ITS OWN INPUTS ROW IS NOT OVERWRITTEN BY A ranges.json BAND THAT DISAGREES WITH IT
+    # (23 December 2026). EXPA's card carried 15.86 / 18.51 / 21.06 straight from its inputs row - base 15.43 times
+    # 1.0278 / 1.1997 / 1.3647 - while ranges.json still carried 16.26 / 18.98 / 21.59, because pilot_peer_reprice skips
+    # the code (its text parser cannot reproduce that band). This step then pushed the stale band onto a correct card,
+    # and the card ended up naming the new low with the old low's percentage in one sentence. The band below is kept and
+    # the disagreement is recorded with both bands, so the fault is visible instead of being written over.
+    _inp_rng = (inp.get(code) or {}).get('stored_range') if isinstance(inp.get(code), dict) else None
+    _own_rng = d.get('range')
+    if (_inp_rng and _own_rng and d2['range'] and dict(d2['range']) != dict(_own_rng)
+            and all(abs(float(_own_rng.get(k, 0)) - float(_inp_rng.get(k, 0))) < 1e-9 for k in ('low', 'base', 'high'))):
+        log.setdefault('band_kept_card_agrees_with_inputs', []).append([code, dict(_own_rng), dict(d2['range'])])
+        d2['range'] = dict(_own_rng)
     if d2['range'] and d2['range'] != d.get('range'): d['range'] = dict(d2['range'])   # the card prints the ranges.json band, never its own copy
     p = r['price']; c = ct.ctx_of(d2, inp.get(code), p, r['price_date'])
     old = (d['price'], d['price_marker'], d['price_date'])
