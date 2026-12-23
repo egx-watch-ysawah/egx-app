@@ -14,6 +14,15 @@ A push to main publishes nothing. Commits to page files, data files, workflows o
 
 Until then `daily.yml` also ran on `push`, so every commit to main was a publish. That is a side effect nobody asked for, and it produced a workaround: disable daily-build, commit, re-enable. The workaround was worse than the defect it avoided. A disabled workflow does not fire on a push, so a push made inside the window silently lost its build (the guard commit 5531fd7f at 23:48Z on 10 December is the instance), and a dispatch made inside the window fails with `422 workflow is disabled`, an error that reads like a permissions problem and cost an hour of diagnosis on the gold-macro run at 23:55Z. Removing the push trigger removes both, because a push that publishes nothing needs no window.
 
+## What each path does to the data, 23 December 2026
+
+The two paths are not the same, and the difference runs opposite to the obvious guess:
+
+- **An explicit dispatch runs the data steps.** The publish guard prints `event=workflow_dispatch ... data_steps=success` and "the published store is as new as the last completed session". The dispatch that published build my0mw4s5 on 23 December 2026 refreshed and committed `b48f8c7` "daily data refresh" and `7bb8a27` "index data refresh" of its own.
+- **A `workflow_run` deploy skips them.** The same guard prints `data_steps=skipped` and a warning that the run deployed the tree without running its data steps, "whatever the conclusion says". Build my0jty63 at 21:51 on 23 December was that case: green, published, and it refreshed nothing.
+
+So the automatic deploy - the path that fires most often - is the one that can publish a store older than the commit it is publishing, and the manual path is a full build. Read the guard line in the run log before treating a green deploy as a refresh: the conclusion says nothing about it.
+
 ## What starts a build
 
 A build runs on the two crons, on an explicit dispatch, and when any workflow in the `workflow_run` list in `daily.yml` finishes successfully. That list is the set of workflows that commit a file the site serves: `build.mjs` copies those files into `dist`, so a commit to one of them changes nothing a reader sees until a build runs.
