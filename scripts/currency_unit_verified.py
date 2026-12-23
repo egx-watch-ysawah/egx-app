@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Set unit_verified / unit_source / unit_unverified_reason_ar on stock_currency.json.
+"""One-off migration (ran 19 December 2026): set unit_verified / unit_source / unit_unverified_reason_ar on
+stock_currency.json. Idempotent, so it is safe to re-run, but no build calls it and none should.
 
 The rule (agreed with main, 19 December 2026): a currency is verified when a source
 outside our own store states it. The issuer and the exchange count as outside; our
