@@ -370,7 +370,10 @@ jobs:
           python3 -c "import json,sys;u=json.load(open('fairvalue/ui_inputs.json'));sys.exit('::error::ui_inputs.json does not claim the session being published: '+str(u.get('computed_for')) if u.get('computed_for')!='$S' else 0)"
           node -e "require('fs').writeFileSync('data.ts','export const DATA: any = '+require('fs').readFileSync('data.json','utf8')+';\n')"
           fail=0
-          npx tsx test_v92_sigdates.mts > /tmp/test_v92_sigdates.out 2>&1 || { echo "FAILED: test_v92_sigdates"; grep '^FAIL' /tmp/test_v92_sigdates.out | head -5; fail=1; }
+          # THE WHOLE TAIL, NOT JUST THE FAIL LINES (23 December 2026). On run #100 this test failed and printed no line
+          # beginning FAIL - so the step said "FAILED: test_v92_sigdates" and nothing else, and the same test passes in a
+          # clean tree at the same commit. A red step that cannot say why is the fault this repo spent the day removing.
+          npx tsx test_v92_sigdates.mts > /tmp/test_v92_sigdates.out 2>&1 || { echo "FAILED: test_v92_sigdates"; tail -30 /tmp/test_v92_sigdates.out; fail=1; }
           python3 test_close_build.py --side data || fail=1
           # Reports only, never fails this job: a failed close build leaves the site on yesterday's data,
           # and no check may take today's close down. The loud failure lives in the caller-check workflow.
