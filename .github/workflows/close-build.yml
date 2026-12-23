@@ -318,6 +318,7 @@ jobs:
           python3 scripts/page_dec_sync.py "$PWD"   # a page's price sentence is its card's: a band range_withdraw took off the card above stops printing on the page in the SAME build. The 4z2 gate runs before step 5, so it cannot see a band this step withdraws; without this line APSW, SPIN and TWSA kept printing a withdrawn band for a session
           python3 scripts/slim_regen.py "$PWD"
           python3 scripts/card_status_gen.py "$PWD" --session "$S" --write   # the withhold gate is computed from the session being published, not read from a hand-maintained file: card_status.json carried close_date 2026-11-30 on every row and nine stocks were withheld on decisions eight sessions old
+          python3 scripts/stamp_page_files.py "$PWD"   # unavailable.json and pages/index.json declare the session they were written for, from store/index.json as_of_max (main, 23 Dec 2026)
           python3 scripts/csag_close_step.py "$PWD" "$S"   # CSAG is a hold-type row: moves its price, headline and slim row to the session close (warns and leaves it when the price leaves the lowest 15 percent of the band)
           python3 scripts/market_multiple_card.py --root . --out /tmp/mmc_full.json
           python3 scripts/mmc_refresh.py . /tmp/mmc_full.json scripts/v19_strip_dto.py
