@@ -82,7 +82,24 @@ CONTRACT_NOTE = (
     ' computed_for and as_of: the session these rows were computed for, written by scripts/card_status_gen.py; '
     'no row\'s status is carried forward from the file it replaces. condition: the named predicate that decides '
     'the row (name, kind session|stock, level card|band, holds, because) - status is withhold when it holds and '
-    'release otherwise.')
+    'release otherwise. basis_before_session: a code whose published numbers rest on a close older than the session '
+    'being published is withheld, with both dates named in its why, and releases when the store advances for that '
+    'code; it is the only condition a row can carry without being recorded in the file it replaces, because it is a '
+    'property of the session and not a decision about a stock.')
+
+# The month names the why sentence prints. A date in ISO inside an Arabic sentence reads as a code, not a date, and the
+# card this line sits on is the one a reader takes the numbers from.
+MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر',
+             'ديسمبر']
+
+
+def ar_date(iso):
+    if not isinstance(iso, str) or len(iso) != 10:
+        return iso or ''
+    try:
+        return '%d %s %s' % (int(iso[8:10]), MONTHS_AR[int(iso[5:7]) - 1], iso[0:4])
+    except Exception:
+        return iso
 
 UNRESOLVED = ('unknown', 'unresolved_partial_reversal', 'one_bar_basis_break_unresolved')
 BAD_BAR_OUTSIDE = 0.25    # a bar this far outside BOTH neighbours is a print nothing around it supports
@@ -473,10 +490,63 @@ def build_row(f):
     return {k: row[k] for k in ROW_ORDER}
 
 
+def _withdrawn_sentence(w):
+    """The reason and the date it was withdrawn, in one sentence. No date in the log, no date in the sentence."""
+    headline = (w.get('headline') or '').strip()
+    date = w.get('date') or ''
+    if not headline:
+        return None
+    if not date:
+        return headline
+    return '%s. اتشال في %s.' % (headline.rstrip(' .'), ar_date(date))
+
+
+def published_basis(root):
+    """The close each code's published numbers rest on: the slim row's own price_date, else its store row date.
+
+    The slim is the file the card's range and its price marker are printed from, and slim_regen runs before this script
+    in the close build, so its price_date is final here. A code the slim does not carry falls back to its store row date,
+    which is the close the page's own header prints.
+    """
+    basis = {}
+    try:
+        rs = load(os.path.join(root, 'fairvalue/ranges_slim.json'))
+    except Exception:
+        rs = {}
+    for code, row in ((rs.get('rows') or {}) if isinstance(rs, dict) else {}).items():
+        d = row.get('price_date') if isinstance(row, dict) else None
+        if isinstance(d, str) and len(d) == 10:
+            basis[code] = d
+    try:
+        idx = load(os.path.join(root, 'store/index.json'))
+    except Exception:
+        idx = {}
+    for code, row in ((idx.get('rows') or {}) if isinstance(idx, dict) else {}).items():
+        d = row.get('date') if isinstance(row, dict) else None
+        if isinstance(d, str) and len(d) == 10:
+            basis.setdefault(code, d)
+    return basis
+
+
 def generate(root, session, base):
+    # A CARD MAY NOT PUBLISH NUMBERS FROM A CLOSE OLDER THAN THE SESSION IT IS PUBLISHED UNDER (main, 23 December 2026).
+    # The fault this closes is the eleven codes whose store file froze while the market advanced: the page carried the
+    # session, the range and the price marker were computed on a bar ten days older, and nothing on the page said so. It
+    # is a SESSION property in this file's own vocabulary, so it evaluates false on a fresh session and releases on its
+    # own. It withholds the card and nothing else: the price is still the store's close with its own date printed beside
+    # it, every other card publishes, and a run does not stop for one code that could not advance.
+    basis = published_basis(root)
+    behind = {code: date for code, date in basis.items() if session and date and date < session}
+    # A row this rule added is listed at the file's own top level, so the next run can tell it from a recorded row: it
+    # leaves when the code catches up, and a card_status file that grew one permanent row per repair would turn a
+    # session property into a stock property.
+    prior_added = set(base.get('basis_hold') or [])
+    original = set(base.get('rows') or {}) - prior_added
     rows = {}
     facts = {}
     for code, rec in (base.get('rows') or {}).items():
+        if code in prior_added and code not in behind:
+            continue
         f = facts_for(root, code, session, rec)
         facts[code] = f
         rows[code] = build_row(f)
@@ -484,6 +554,19 @@ def generate(root, session, base):
     # the record says the reason was resolved AND ranges.json carries a band again; either half alone is a badge telling
     # a reader something the data does not say. Applied here rather than as a condition in CONDITIONS because the
     # condition table names codes and this rule names none: every code in the log is covered the day it is written.
+    # The rows this rule adds are created BEFORE the withdrawal log is applied, so a code that is both behind its
+    # session and carrying a recorded withdrawal gets the log's reason in its first run and in every run after it. A row
+    # created after the log block would be withheld on the basis in run one and on the band in run two, and a generated
+    # file that differs from its own generator is the fault the --check gate exists to catch.
+    for code in sorted(behind):
+        if code in rows:
+            continue
+        try:
+            f = facts_for(root, code, session, {})
+        except Exception:
+            continue                      # the store carries no row for this code: a coverage gap, not a stale store
+        facts[code] = f
+        rows[code] = build_row(f)
     log_state = withdrawal_state(root)
     log_applied = []
     for code, w in sorted(log_state.items()):
@@ -510,10 +593,45 @@ def generate(root, session, base):
                             # (main, 22 Dec 2026): a band that was withdrawn is not a stopped valuation, and the reason
                             # is the one the withdrawal log recorded for this code, not whatever else is on the stock.
                             'word_ar': WORD_BAND,
-                            'why_ar': w.get('headline') or None}
+                            # THE DATE BESIDE A STATE WORD IS THE DATE OF THAT STATE (main, 23 December 2026). The
+                            # page used to print the file's as_of next to the word, so a band withdrawn on 14 December
+                            # read as withdrawn on the session's date; PHGC only looked right because its two dates
+                            # were the same day. The withdrawal date is the log's, and it travels in the reason's own
+                            # sentence. A log entry with no date prints no date: a state word with no date is honest,
+                            # and a state word with the wrong date is a fact a reader acts on.
+                            'why_ar': _withdrawn_sentence(w)}
         if not row.get('settles'):
             row['settles'] = w['returns_when'] or (('the reason %r is answered' % reason) if reason else None)
         log_applied.append(code)
+
+    # The basis hold is applied AFTER the withdrawal log, because a code with a recorded withdrawal already has a reason
+    # a reader can act on, and a hold that explains itself with a second hold's sentence is the fault that block exists
+    # to avoid. A row the log withheld keeps its own condition; every other behind code is withheld on the basis itself.
+    basis_held = []
+    for code in sorted(behind):
+        date = behind[code]
+        row = rows.get(code)
+        if row is None:
+            continue
+        if row['status'] == 'withhold':
+            continue
+        row['status'] = 'withhold'
+        row['card_release'] = 'withheld'
+        row['valuation_hold'] = 'hold'
+        row['valuation_reason'] = ('the published numbers rest on the close of %s, older than the session being '
+                                   'published (%s)' % (date, session))
+        row['condition'] = {
+            'name': 'basis_before_session', 'kind': 'session', 'level': 'card', 'holds': True,
+            'because': ('the card rests on the close of %s while the session being published is %s: this code\'s store '
+                        'row has not advanced, so its price and range would be printed under a newer session than the '
+                        'numbers came from' % (date, session)),
+            'word_ar': WORD_VALUATION,
+            'why_ar': ('الأرقام محسوبة على إقفال %s، والصفحة بتعلن جلسة %s؛ مخزن السهم لسه ما اتحدّثش، '
+                       'فالسعر والنطاق مش منشورين لحد ما يتحدّث.' % (ar_date(date), ar_date(session))),
+        }
+        row['settles'] = 'the store advances for this code to %s or later' % session
+        basis_held.append(code)
+    basis_added = sorted(c for c in behind if c not in original and c in rows)
     counts = {
         'flagged': sum(1 for r in rows.values() if r['status'] == 'withhold'),
         'release': sum(1 for r in rows.values() if r['status'] == 'release'),
@@ -534,6 +652,7 @@ def generate(root, session, base):
         'release': sorted(c for c, r in rows.items() if r['status'] == 'release'),
         'withhold': sorted(c for c, r in rows.items() if r['status'] == 'withhold'),
         'range_hold': base.get('range_hold'),
+        'basis_hold': basis_added,
         'rows': rows,
     }
     return out
@@ -597,6 +716,8 @@ def main(argv):
     print('withdrawal log: %d code(s) recorded, %d unresolved; %d row(s) withheld on it%s' % (
         len(ws), sum(1 for w in ws.values() if not w['resolved']), len(applied),
         (' (%s)' % ' '.join(sorted(applied))) if applied else ''))
+    bh = sorted(c for c, r in new['rows'].items() if (r.get('condition') or {}).get('name') == 'basis_before_session')
+    print('basis before session: %d code(s) withheld on it%s' % (len(bh), (' (%s)' % ' '.join(bh)) if bh else ''))
     print('rows: %d | withhold %d -> %d | release %d -> %d' % (
         len(new['rows']), base['counts'].get('withhold'), new['counts']['withhold'],
         base['counts'].get('release'), new['counts']['release']))
