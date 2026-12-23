@@ -258,6 +258,14 @@ def main(root, date, fetch, backfill=False, codes=None):
         r.update(as_of=date, bars=len(bars), segments=[{k: v for k, v in s.items() if k in ('source', 'from', 'to', 'bars', 'as_of')} for s in f['segments']])
     cont = build_continuity(root, date, excl, man, blocked)
     man['continuity'] = cont
+    man["counts"]={k: sum(1 for r in man["rows"] if r.get("status")==k) for k in ("normal","short","flagged","none")}
+    man["with_bars"]=sum(1 for r in man["rows"] if (r.get("bars") or 0)>0)
+    _nr={}
+    for r in man["rows"]:
+        if r.get("status")=="none":
+            k=r.get("reason") or "unknown"
+            _nr[k]=_nr.get(k,0)+1
+    man["none_reasons"]=_nr
     open(os.path.join(root, 'store/manifest.json'), 'w', encoding='utf8').write(dump(man))
     rep = {'date': date, 'extended_count': len(ext), 'extended': ext, 'created_count': len(created), 'created': dict(sorted(created.items())), 'excluded_count': len(excl), 'excluded': dict(sorted(excl.items()))}
     if backfill:
