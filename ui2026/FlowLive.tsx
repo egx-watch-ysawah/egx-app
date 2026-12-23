@@ -19,7 +19,17 @@ export function FlowLive({ k }: { k: string }) {
   // One price: the block reads only when the shared store holds the same verified Starta price the stock page shows; if the store rejects or differs, the block is hidden, never a second number.
   const sq = quote(st, k); if (!sq || sq.stale || sq.over || sq.src !== 'Starta Markets' || sq.price !== row.price) return null;
   if (hol === undefined) return null; const t = feedWin(row.at, hol); if (!t) return null;
-  const last = b[b.length - 1][0]; if (!(t.date > last)) return null; if (!nn(row.price) || Math.abs(row.price / b[b.length - 1][4] - 1) > 0.25) return null; // sanity bound // only while the shipped bars do not yet hold this session
+  const last = b[b.length - 1][0]; if (!(t.date > last)) return null; // only while the shipped bars do not yet hold this session
+  // A price more than 25% away from the last stored close is either a big real move or a bad print. It is never dropped silently (main, 23 Dec 2026:
+  // a real move is kept and flagged, never hidden), so the price is shown and the divergence named beside it; what is withheld is the condition
+  // calculation, because that would be arithmetic on a number we cannot vouch for.
+  const lastClose = b[b.length - 1][4]; const div = nn(row.price) && nn(lastClose) && lastClose > 0 ? (row.price as number) / lastClose - 1 : null;
+  if (div === null || Math.abs(div) > 0.25) return <div className="fl"><style>{LIVE_CSS}</style>
+    <div className="fh">قراءة أولية للجلسة دي <span className="tg">أولية</span></div>
+    {div === null
+      ? <div>السعر اللي وصل من المصدر مش رقم صالح، فمش بنحسب شروط الإشارة عليه. آخر إقفال مسجّل {N(lastClose)}.</div>
+      : <div>السعر اللي وصل من المصدر {N((row.price as number).toFixed(2))} بعيد {N(Math.abs(div * 100).toFixed(0) + '%')} {div > 0 ? 'فوق' : 'تحت'} آخر إقفال مسجّل {N(lastClose)}. الفرق كبير، وممكن يكون تحرك حقيقي في الجلسة أو قراءة غلط من المصدر، فمش بنحسب شروط الإشارة على الرقم ده.</div>}
+    <div className="bn"><b>يعني إيه:</b> السعر متعرض زي ما وصل والفرق مكتوب جنبه، والحساب النهائي بعد الإقفال هو اللي يتحسب عليه. مش توقع ولا توصية.</div></div>;
   if (!nn(row.price) || !nn(row.prev) || !(row.vol > 0)) return null;
   const h = b.slice(-60); const m60 = med(h.map((r: any) => r[4] * r[5])); if (!(m60 > 0)) return null;
   const x = row.price * row.vol / m60, A = x > 2;
