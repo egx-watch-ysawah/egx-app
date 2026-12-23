@@ -653,7 +653,8 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--root', default='.'); ap.add_argument('--out', default='fairvalue/market_multiple_cards.json')
     a = ap.parse_args(); R = a.root
     I = jload(os.path.join(R, 'fairvalue/inputs.json'))['rows']
-    S = jload(os.path.join(R, 'store/index.json'))['rows']
+    _IDX = jload(os.path.join(R, 'store/index.json'))
+    S = _IDX['rows']
     C = jload(os.path.join(R, 'fairvalue/card_status.json'))
     hold = C.get('range_hold', {}).get('rows', {})
     pilot = ['UTOP', 'CAED', 'SUGR', 'MENA', 'IDRE', 'NHPS', 'NIPH', 'INFI']
@@ -664,7 +665,10 @@ def main():
         if c not in I and c not in S:
             continue
         rows[c] = split_dto(record(R, c, I, S, hold, C), R)
-    out = {'name_fixes': NAME_FIX, 'schema': 3,
+    # THE FILE NAMES ITS OWN SESSION (main, 23 December 2026): a row carries its own period, and this is the
+    # file-level fact, the store session the card set was written for. Without it a stale card set and a fresh
+    # one look identical.
+    out = {'name_fixes': NAME_FIX, 'schema': 3, 'session': _IDX.get('as_of_max') or '',
            'contract': ('One record per range-hold or pilot code. state market_multiple = close / a per-share figure, with the '
                         'figure and its period and provenance; a filing-gap code uses its labelled best figure, never the legacy '
                         'base. state hold_only = no supported figure, so no multiple: price facts, the reason and what would '
