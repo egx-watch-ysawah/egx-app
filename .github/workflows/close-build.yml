@@ -483,8 +483,12 @@ jobs:
       # VLMRA printed «أقل من النطاق» over a price sitting inside the range with every numeric check green. It reports
       # before it gates - the threshold that would make it a gate (any disagreement at all, or only one that moves a
       # reader's number) is a decision, not something to assume on its first night.
+      # NO GATE CONDITION ON THIS ONE (23 December 2026, parent ruling): a publishing build is exactly when a bad card
+      # reaches a reader, so this runs on every build that can publish, not only on a close session. The close-build
+      # gate's `run` output is false on a dispatch or a workflow_run deploy, which is how the first version of this
+      # step came to be absent from the build that published the fixes it was meant to watch.
       - name: "7a4. Direction word against the marker (reports only: prints its count, does not fail the build)"
-        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        if: ${{ !cancelled() }}
         run: |
           python3 test_direction_check.py | tail -3
           python3 scripts/direction_check.py . | tee /tmp/direction_check.txt || true

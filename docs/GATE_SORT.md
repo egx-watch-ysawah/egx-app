@@ -35,9 +35,9 @@ workflows, and `--check` fails when it has drifted. A line typed by hand is a li
 | `.github/workflows/close-build.yml` | 455 | 4z2. a page price sentence is its card's | numbers | a page printing a price the card does not hold: a figure proved wrong |
 | `.github/workflows/close-build.yml` | 458 | 7. card and page checks after the commit | numbers | the card tests and page checks: a figure or an assertion on the data |
 | `.github/workflows/close-build.yml` | 476 | 7a3. page prices against the slim | numbers | a page prints a price the app does not hold |
-| `.github/workflows/close-build.yml` | 500 | 7a. card tests, exit code and assertion count per suite | numbers | a suite that asserts nothing fails; a red verdict is a number |
-| `.github/workflows/close-build.yml` | 505 | 7a2. a missing list cannot state a policy | numbers | a policy line over a missing list: a claim about the data |
-| `.github/workflows/close-build.yml` | 568 | 8. price freshness gate | numbers | the price a reader gets is the session just closed |
+| `.github/workflows/close-build.yml` | 504 | 7a. card tests, exit code and assertion count per suite | numbers | a suite that asserts nothing fails; a red verdict is a number |
+| `.github/workflows/close-build.yml` | 509 | 7a2. a missing list cannot state a policy | numbers | a policy line over a missing list: a claim about the data |
+| `.github/workflows/close-build.yml` | 572 | 8. price freshness gate | numbers | the price a reader gets is the session just closed |
 
 **Not a gate, and it used to be in no column at all: step 2c.** The per-code repair writes, commits and pushes, and it
 carries `continue-on-error: true` since 23 December 2026. It is a data step, so it is not sorted here: its failure is a
