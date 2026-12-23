@@ -39,9 +39,20 @@ export function expectedPriceSession(now: Date = new Date()): string {
 
 const dm = (d: string) => d.slice(8, 10) + '/' + d.slice(5, 7);
 
-// One sentence, the same everywhere it appears. Null when the close is the expected session.
-export function staleCloseLine(closeDate?: string, expected?: string): string | null {
-  if (!closeDate || !expected || !ISO.test(closeDate) || !ISO.test(expected)) return null;
-  if (closeDate >= expected) return null;
-  return 'الإقفال اللي فوق من يوم ' + dm(closeDate) + '، وإقفال يوم ' + dm(expected) + ' لسه ما نزلش.';
+// THE SENTENCE IS DRIVEN BY TWO DATES, NEVER BY WHETHER A PRICE MOVED (main, 23 December 2026).
+// The old rule compared the card's date to the last expected session, so on a day the store had not advanced every card
+// printed a sentence and on a day it had, none did - and on a flat price the card printed nothing at all, which a reader
+// fills in with the most flattering assumption. The two dates that matter are the card's own price date and the store's
+// row date for the same code: equal means the card is on the session its header already carries and there is nothing to
+// say; the card older means say its date, whether or not the price moved; no card date at all is the missing-date fault
+// and is not rendered as a date - the block records it.
+export function cardDateLine(cardDate?: string, storeDate?: string): string | null {
+  if (!cardDate || !storeDate || !ISO.test(cardDate) || !ISO.test(storeDate)) return null;
+  if (cardDate >= storeDate) return null;
+  return 'الإقفال اللي فوق من يوم ' + dm(cardDate) + '، ومخزننا وصل لإقفال ' + dm(storeDate) + '.';
 }
+
+// staleCloseLine is gone with the rule it served: it compared the card's date to the last expected session, and its only
+// caller now compares the card's date to the store row's date for the same code. Leaving it exported made caller_check
+// name it as an orphan, which is the check doing its job - a replaced rule should not survive as dead code beside its
+// replacement.

@@ -92,7 +92,7 @@ export function SummaryTab({ s, k, p, legacy, cov, hidePrice }: { s: any; k: str
     {!noHist && unconf && <div className="sm-card sm-miss"><b style={{ fontSize: 13, color: '#e6e9ee' }}>درجة التأكد</b><p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.8, color: '#9aa2ad' }}>{unconf}</p></div>}
     {!noHist && <div className="sm-card">
       {!hidePrice && <div className="sm-ph"><b>السعر</b><span className="sm-gv"><Num v={c} /> {pxUnit}</span></div>}
-      {!hidePrice && <StaleClose date={s && s.date} />}
+      {!hidePrice && <StaleClose date={s && s.date} code={k} />}
       {pos != null && <div className="sm-range"><span><Num v={lo} /></span><div className="sm-rt"><em style={{ insetInlineStart: pos + '%' }} /></div><span><Num v={hi} /></span></div>}
       <small className="sm-u">مدى 52 أسبوع (أقل إقفال → أعلى إقفال){fromHi != null && <> · عن أعلى إقفال في سنة <Delta p={fromHi} /></>}</small>
     <Tip t={T.range(pos)} /></div>}
