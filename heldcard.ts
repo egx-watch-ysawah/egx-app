@@ -13,15 +13,18 @@ export const HELD_BAND = 'النطاق موقوف';
 // unrelated sentence is the same fault as a number printed where it was not computed.
 export type HeldInfo = { word: string; why?: string };
 export type HeldState = { codes: Set<string>; asOf: string; info: Map<string, HeldInfo> };
-const dm = (iso: string) => (/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(iso) ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : '');
 // One sentence, two places: the list badge and the page banner print this exact string. A cause that already opens
 // with the state word is the sentence and stays as written; any other cause follows the state word; a code with no
 // Arabic cause yet prints the state word alone rather than a cause nobody wrote.
-export const heldText = (short: string | undefined, asOf: string) => {
+//
+// NO DATE IS ADDED HERE (main, 23 December 2026). This used to append the file's as_of, and a reader takes a date
+// sitting beside a state word as the date of that state: a band withdrawn on 14 December read as withdrawn on the
+// session's date, and PHGC only looked right because its two dates were the same day. A wrong date is a fact a reader
+// acts on, so the date now travels inside the reason's own sentence, written by card_status_gen from the withdrawal
+// log - and a state with no date in the log prints no date at all. The session date belongs in the file's header.
+export const heldText = (short: string | undefined) => {
   const c = String(short || '').trim();
-  const d = dm(String(asOf || ''));
-  const head = c ? (c.indexOf(HELD_WORD) === 0 ? c : HELD_WORD + ' — ' + c) : HELD_WORD;
-  return head + (d ? ' · ' + d : '');
+  return c ? (c.indexOf(HELD_WORD) === 0 ? c : HELD_WORD + ' — ' + c) : HELD_WORD;
 };
 // The withheld set is the file's own list of rows whose status is withhold. Parsed once, here, so the page and the
 // list badge cannot disagree about which codes are held.
@@ -60,6 +63,6 @@ export const heldLine = (h: HeldState | null, code: string) => {
   const i = h ? h.info.get(k) : undefined;
   const word = (i && i.word) || HELD_WORD;
   const why = i && i.why;
-  const d = dm(String((h && h.asOf) || ''));
-  return (why ? word + ' — ' + why : word) + (d ? ' · ' + d : '');
+  // No date appended: see heldText above. The row's own why carries the withdrawal date when the log has one.
+  return why ? word + ' — ' + why : word;
 };

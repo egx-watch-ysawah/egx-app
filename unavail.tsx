@@ -10,7 +10,7 @@ import { CARD_ON } from './ui2026/DecisionCard';
 // No numbers, no valuation, no opinion. Data: studies_rest/studies_rest/unavailable.json ([{code,name_ar,reason_ar,extra?}]).
 // ready_names.json maps the published study codes to names; pages/index.json says which studies are live.
 export type UnRow = { code: string; name_ar: string; reason_ar: string; extra?: boolean; kind?: string };
-type St = { map: Record<string, UnRow>; rows: UnRow[]; ready: string[]; names: Record<string, string>; cards: string[]; slim: Record<string, any>; held: Set<string>; heldAsOf: string } | null;
+type St = { map: Record<string, UnRow>; rows: UnRow[]; ready: string[]; names: Record<string, string>; cards: string[]; slim: Record<string, any>; held: Set<string>; heldWhy: Record<string, string> } | null;
 const bust = () => Math.floor(Date.now() / 300000);
 const getJ = (u: string): Promise<any> => fetch('studies_rest/studies_rest/' + u + '?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 const getF = (u: string): Promise<any> => fetch('fairvalue/' + u + '?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
@@ -27,11 +27,17 @@ const load = (): Promise<St> => cache || (cache = Promise.all([getJ('unavailable
   // The list badge reads the card's own state: the slim range file says whether a band is shown, card_status says whether the card is held. Nothing here is a second mapping of the same fact.
   const slim: Record<string, any> = sl && sl.rows && typeof sl.rows === 'object' ? sl.rows : {};
   const held = new Set<string>(Object.keys((cst && cst.rows) || {}).filter(k => cst.rows[k] && cst.rows[k].status === 'withhold').map(k => k.toUpperCase()));
-  // The date the held states were decided on. A badge with no date reads as today's judgement even when it is ten days old.
-  const heldAsOf = String((cst && cst.as_of) || '');
+  // The reason each held card carries, from the row's own condition: it is the sentence the page banner prints, and it
+  // carries the date the band was withdrawn. A badge must not print the session date instead - a date beside a state
+  // word reads as the date of that state (main, 23 December 2026).
+  const heldWhy: Record<string, string> = {};
+  Object.keys((cst && cst.rows) || {}).forEach(k => {
+    const row = cst.rows[k] || {}; const cond = row.condition || {};
+    if (row.status === 'withhold' && typeof cond.why_ar === 'string' && cond.why_ar.trim()) heldWhy[k.toUpperCase()] = cond.why_ar.trim();
+  });
   // files_index.json used to decide this and it was the wrong file: it lists store rows, not published cards. A card
   // that exists is on its page whether or not a store row gives it a fresh price, so the list no longer asks it.
-  return { map, rows, ready, names: nm && typeof nm === 'object' ? nm : {}, cards, slim, held, heldAsOf };
+  return { map, rows, ready, names: nm && typeof nm === 'object' ? nm : {}, cards, slim, held, heldWhy };
 }));
 export function useUN(): St {
   const [s, setS] = useState<St>(null);
@@ -85,7 +91,7 @@ export function AllStocks() {
   // AREH and AJWA. files_index.json lists store rows, not published cards, and was the wrong file for this question.
   const cardBadge = (code: string) => {
     const sl0 = st.slim[code];
-    if (st.held.has(code)) return <span className="un-badge un-wip">{heldText(heldCause(code), st.heldAsOf)}</span>; // same sentence as the page banner
+    if (st.held.has(code)) return <span className="un-badge un-wip">{heldText(st.heldWhy[code] || heldCause(code))}</span>; // same sentence as the page banner
     if (sl0 && sl0.status === 'range') return <span className="un-badge un-ok">دراسة متوافرة</span>;
     return sl0 ? <span className="un-badge">تقييم من غير نطاق</span> : <span className="un-badge">{unCat(null)}</span>;
   };
@@ -96,6 +102,6 @@ export function AllStocks() {
     <p className="eg-note">كل سهم بيفتح على صفحته. اللي مالوش دراسة متوافرة دلوقتي مكتوب جنبه حالته والسبب.</p>
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث في كل الأسهم" /></label>
     {rows.length === 0 && <p className="eg-note">مفيش سهم بالاسم ده.</p>}
-    {rows.map(x => <Link key={x.code} to={'/s/' + x.code} className="ix-r"><div className="un-top">{x.name && x.name !== x.code ? <b>{x.name}</b> : null}<small dir="ltr">{/^EGS/i.test(x.code) ? '' : x.code}</small></div>{x.un ? <UnNote r={x.un} heldSentence={st.held.has(x.code) ? heldText(heldCause(x.code) || unWhy(x.un), st.heldAsOf) : ''} /> : x.ok ? <span className="un-badge un-ok">دراسة متوافرة</span> : cardBadge(x.code)}{feedWhy(x.code) ? <p className="un-why">{feedWhy(x.code)}</p> : null}</Link>)}
+    {rows.map(x => <Link key={x.code} to={'/s/' + x.code} className="ix-r"><div className="un-top">{x.name && x.name !== x.code ? <b>{x.name}</b> : null}<small dir="ltr">{/^EGS/i.test(x.code) ? '' : x.code}</small></div>{x.un ? <UnNote r={x.un} heldSentence={st.held.has(x.code) ? heldText(st.heldWhy[x.code] || heldCause(x.code) || unWhy(x.un)) : ''} /> : x.ok ? <span className="un-badge un-ok">دراسة متوافرة</span> : cardBadge(x.code)}{feedWhy(x.code) ? <p className="un-why">{feedWhy(x.code)}</p> : null}</Link>)}
   </div>;
 }
