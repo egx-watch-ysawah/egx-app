@@ -78,5 +78,15 @@ for code, s in S['rows'].items():
     for k, v in vals.items():
         if k in s: s[k] = v   # a key the row does not carry is not added: the file's shape stays what the reader reads
     n += before != json.dumps(s, ensure_ascii=False, sort_keys=True)
+# THE FILE NAMES ITS OWN SESSION (main, 23 December 2026). A state file with no date of its own cannot be told from a
+# stale one - the reader, the guard and the next engineer all have to infer it from the rows. The row keeps its own
+# price_date where it has one; this is the file-level fact, the store session the file was written for.
+# A tree without a store index cannot be stamped: the field is left as the file already carries it, because a session
+# written from nothing is the same lie as a session written over stale rows.
+try:
+    _sess = (json.load(open(f'{root}/store/index.json', encoding='utf8')).get('as_of_max') or '')
+except Exception:
+    _sess = ''
+if _sess: S['session'] = _sess
 open(p, 'w', encoding='utf8').write(json.dumps(S, ensure_ascii=False) + '\n')
 print('rows changed', n)
