@@ -140,7 +140,7 @@ jobs:
       # analysis, and it commits what it writes: on a declined run nothing else would carry it.
       - name: 2c. Per-code repair, for a code behind the store's top row even when the store is current
         id: repair
-        if: ${{ !cancelled() && steps.gate.outputs.session != '' }}
+        if: ${{ !cancelled() && steps.gate.outputs.timeok == 'true' && steps.gate.outputs.session != '' }}
         # A CRASH IS NOT A VERDICT ON THE DATA (main, 23 December 2026). This step writes, commits and pushes, and it is
         # the newest step in the build; without the flag a program falling over here takes the run down with no list,
         # which is the 20 December shape gate_run.py exists to prevent and which no workflow yet runs through it. Its
@@ -170,7 +170,7 @@ jobs:
       # step that rewrites it, and this one is not continue-on-error: a store that cannot pass its contract stops the
       # build before anything reads it. Crash: named, run continues. Broken store: run stops.
       - name: 2c2. The store's contract again, after the repair that rewrites it
-        if: ${{ !cancelled() && steps.gate.outputs.session != '' }}
+        if: ${{ !cancelled() && steps.gate.outputs.timeok == 'true' && steps.gate.outputs.session != '' }}
         run: |
           S="${{ steps.gate.outputs.session }}"
           python3 scripts/close_build_check.py "$S" --store-only
