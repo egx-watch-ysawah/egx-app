@@ -57,7 +57,14 @@ export function Ticker() {
     const qs = SYMS.map(k => ({ k, q: quote(st, k) })).filter(x => x.q && !x.q.stale && !x.q.over) as { k: string; q: any }[];
     if (!qs.length) return null;
     items = qs.map(x => ({ k: x.k, close: x.q.price, d: x.q.ch }));
-    f = { at: storeStamp(st) || qs.map(x => x.q.ts || '').filter(Boolean).sort()[0] || (f0 ? f0.at : ''), rows: {} } as any;
+    // ONE READ, ONE TIME, AND IT IS A READ (main, 23 December 2026). The strip shows several rows that came from a single
+    // read of the source, so the read's own time is the one fact true of every row in it - the inverse of the stock page,
+    // where a per-row time is the only honest stamp. It is labelled «قراءة» and not «آخر تحديث» because a read is a thing
+    // we did and an update is a thing the source claims: TradingView's update_time lags the price it accompanies by 15 to
+    // 30 minutes and moves in bursts, so a per-row time here would print a lagging stamp as if it were the price's own.
+    // Do not "fix" this back to per-row: one read, one time, and the word for it is قراءة.
+    const readAt = (st as any).file && (st as any).file.fetched_at_utc ? String((st as any).file.fetched_at_utc) : '';
+    f = { at: readAt, rows: {} } as any;
   } else {
     if (!f0) return null;
     // Closed: the strip shows the last session's close and change from the shipped official close (same basis as the lists and Home breadth), with that session's date. Until that file loads, price only, no percent.
@@ -74,6 +81,11 @@ export function Ticker() {
   if (!items.length || !f) return null;
   const hm = (() => { try { return new Date(f.at).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } })();
   const dm = (() => { try { return new Date(f.at).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } })();
+  const atTxt = f.at ? dm + ' ' + hm : 'من غير وقت معلن';
+  // The total a reader faces: the source's own fifteen plus how long ago we read it. It moves with the writer's cycle,
+  // which is the truth of it; the title says so rather than hiding it.
+  const readAge = f.at ? Math.round((Date.now() - Date.parse(f.at)) / 60000) : null;
+  const delayTxt = readAge === null ? '' : 'المصدر متأخر 15 دقيقة وقريناه من ' + readAge + ' دقيقة، فالمجموع حوالي ' + (15 + readAge) + ' دقيقة';
   const row = (suffix: string) => items.map(i => (
     <Link key={i.k + suffix} to={'/' + i.k.toLowerCase()} className="tk-i" tabIndex={suffix ? -1 : 0} aria-hidden={suffix ? true : undefined}>
       <b dir="ltr">{i.k}</b>
@@ -82,9 +94,9 @@ export function Ticker() {
     </Link>
   ));
   return (
-    <div className="tk" role="region" aria-label={'شريط الأسهم، ' + (closeLbl || 'آخر لقطة ' + dm + ' ' + hm + (snapBase ? '، التغيّر ' + snapBase : ''))} title={closeLbl ? closeLbl + '، مش لحظي' : snapBase ? 'لقطة ' + dm + ' ' + hm + '، ' + 'التغيّر ' + snapBase + '، مش لحظي' : 'آخر لقطة من المصدر ' + dm + ' ' + hm + '، ' + stampNote(f.at)}>
+    <div className="tk" role="region" aria-label={'شريط الأسهم، ' + (closeLbl || (f.at ? 'قراءة ' : 'أسعار ') + atTxt + (snapBase ? '، التغيّر ' + snapBase : ''))} title={closeLbl ? closeLbl + '، مش لحظي' : snapBase ? 'لقطة ' + atTxt + '، ' + 'التغيّر ' + snapBase + '، مش لحظي' : f.at ? 'قراءة ' + atTxt + ' من المصدر. ' + delayTxt + '. مش لحظي' : 'أسعار الجلسة، من غير وقت معلن لكل سهم'}>
       <div className="tk-vp" ref={vpRef}><div className={'tk-track' + (anim ? ' tk-run' : '')}><div className="tk-cp" ref={cpRef}>{row('')}</div>{anim ? <div className="tk-cp" aria-hidden="true">{row('-b')}</div> : null}</div></div>
-      <span className="tk-at" dir="ltr">{closeLbl || dm + ' ' + hm + (snapBase ? ' · ' + snapBase : '')}</span>
+      <span className="tk-at" dir="ltr">{closeLbl || (f.at ? 'قراءة ' + atTxt : atTxt) + (snapBase ? ' · ' + snapBase : '')}</span>
     </div>
   );
 }
