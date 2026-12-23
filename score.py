@@ -90,6 +90,16 @@ else:
                       'دفعة خلص وقتها في الجلسة دي، فالعد زي ما هو.' % (day_ar(session_date), len(flow_stocks)))
 
 MIN = 30
+# THE GATE DECIDES THE SENTENCE, NOT THE OTHER WAY ROUND (main, 23 December 2026). `state` was hard-coded 'early' and the
+# sentence always ended «لسه بدري نحكم: الحد اللي بنحكم عنده 30 إشارة», so a card with 33 scored against a threshold of 30
+# would print "too early to judge, we need 30" directly above a count of 33 - two numbers on one box that disagree, on the
+# card whose whole job is to be trusted. One comparison now feeds the state, the rate and the sentence.
+_verdict = len(scored) >= MIN
+_rate = round(100 * hits / len(scored), 2) if scored else None
+# scored_through is the last exit session actually scored, read from records.csv. The column does not exist in the file
+# today, so the key is omitted rather than filled with a date nothing supports: a card that names a session no row
+# carries is the fault this generator was written to stop.
+_exits = sorted({str(r.get('exit_session') or '').strip() for r in scored if re.match(r'^[0-9]{4}-[0-9]{2}-[0-9]{2}$', str(r.get('exit_session') or '').strip())})
 card = {
     # as_of is when this card was written; session_date is the last trading session whose flow file was read.
     'as_of': as_of,
@@ -99,7 +109,7 @@ card = {
     'events_today_note_ar': events_note_ar,
     'total_matured': len(scored),
     'total_hits': hits,
-    'hit_rate_total': None,
+    'hit_rate_total': _rate,
     'mean_excess_pct': mean_excess,
     'median_excess_pct': median_excess,
     'total_pending': len(pending),
@@ -107,8 +117,8 @@ card = {
     'total_unscorable': len(unscorable),
     'unscorable_note_ar': 'يوم 29 نوفمبر مفيش ملف Flow منشور، فمتسجل «مجهول» مش صفر، ومش داخل في العد.',
     'min_for_verdict': MIN,
-    'state': 'early',
-    'sentence_ar': 'اتقيّم %d إشارة، %d طلعت صح. لسه بدري نحكم: الحد اللي بنحكم عنده %d إشارة.' % (len(scored), hits, MIN),
+    'state': 'verdict' if _verdict else 'early',
+    'sentence_ar': ('اتقيّم %d إشارة، %d طلعت صح (%.2f%%). العدد عدّى الحد اللي بنحكم عنده (%d إشارة)، ومتوسط فرق السهم عن المؤشر %.2f%%: النتيجة ضعيفة.' % (len(scored), hits, _rate, MIN, mean_excess)) if _verdict else ('اتقيّم %d إشارة، %d طلعت صح. لسه بدري نحكم: الحد اللي بنحكم عنده %d إشارة.' % (len(scored), hits, MIN)),
     'method_note_ar': 'الإشارة بتتحسب صح لو السهم زاد وكسب مؤشر EGX30 بعد 5 جلسات تداول. على الـ%d إشارة اللي خلص وقتها، متوسط فرق السهم عن المؤشر %.2f%% والوسيط %.2f%%، والخسارة واسعة على كل الإشارات مش راجعة لإشارة واحدة. باقي %d %s بتستحق %s.' % (len(scored), mean_excess, median_excess, len(pending), 'إشارات' if 3 <= len(pending) <= 10 else 'إشارة', next_ar),
     'excess_note_ar': 'متوسط ووسيط الفرق عن المؤشر على الـ%d إشارة المحسوبة، والاتنين بيتحركوا مع كل دفعة جديدة.' % len(scored),
     'scored_rows': len(scored),
@@ -116,6 +126,10 @@ card = {
     'generator': 'egx-scoring/score.py from records.csv',
     'sources_note_ar': 'الإقفالات من stockanalysis.com، ومكتوب على كل صف في السجل.',
 }
+
+# written only when a scored row carries its exit session, so the card cannot name a session nothing in the file supports
+if _exits:
+    card['scored_through'] = _exits[-1]
 
 out = os.path.join(root, 'result_card.json')
 open(out, 'w', encoding='utf-8').write(json.dumps(card, ensure_ascii=False, indent=1) + '\n')
