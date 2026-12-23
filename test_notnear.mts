@@ -60,7 +60,15 @@ const recorded: any[] = typeof (M as any).badTemplates === 'function' ? (M as an
 for (const b of recorded) console.log('BAD_TEMPLATE code=' + b.code + ' key=' + b.key + ' token=' + b.token);
 console.log('STORED_SENTENCES_SERVED=' + seen.length + (typeof (M as any).badTemplates === 'function' ? '' : ' (badTemplates() missing: the fallback is not recorded)'));
 t('N7 the four token cards are not among the cards served from storage (' + seen.length + ' total)', FOUR.every(c => seen.indexOf(c) < 0), seen.filter((c: string) => FOUR.indexOf(c) >= 0));
-t('N8 every fallback is recorded with its code, key and token', typeof (M as any).badTemplates === 'function' && recorded.length === seen.length, [typeof (M as any).badTemplates, recorded.length, seen.length]);
+// REPINNED 23 December 2026. The record stopped being only "a token threw": noteBadTemplate is now also called for a
+// typed base (key 'slot-base') and for a sentence that printed a figure the card does not carry (key = the field). So
+// recorded.length === seen.length compared two different populations and read 3 against 0 (BINV, DAPH, NINH, all
+// slot-base). Old: counts equal. New: the property the suite is named for - every card served from a bad template is in
+// the record, and every record names its code, key and token. Nothing was loosened about the fallback itself.
+const n8ok = typeof (M as any).badTemplates === 'function'
+  && seen.every((c: string) => recorded.some((b: any) => b.code === c))
+  && recorded.every((b: any) => b && b.code && b.key && b.token);
+t('N8 every fallback is recorded with its code, key and token', n8ok, [recorded.length, seen.length, recorded.slice(0, 3)]);
 
 console.log(bad ? ('FAILED ' + bad + ' assertion(s)') : 'all ' + 5 + ' + ' + (FOUR.length + 2) + ' assertions passed');
 process.exit(bad ? 1 : 0);

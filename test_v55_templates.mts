@@ -63,7 +63,13 @@ const FILES: Record<string, string> = { 'fairvalue/card_templates.json': 'fairva
   t('T6e gate: an unknown code with no store row and no template is untouched', g5.price === 7 && g5.headline_ar === 'x');
 }
 const eg = (c: string) => String(detail[c].card.headline_ar);
-t('T7 edge: HRHO 27% below the floor and CIRA 9.6% over the cap no longer read "عند"; plain تحت/فوق line printed', ['HRHO', 'CIRA', 'ALUM'].every(c => !eg(c).includes('عند ') && /(تحت|فوق|أقل من الطرف|أعلى من الطرف)/.test(eg(c))), ['HRHO', 'CIRA', 'ALUM'].map(eg));
+// REPINNED 23 December 2026 (was: ['HRHO','CIRA','ALUM'] with 27% and 9.6% in the name). The rule is unchanged - a row
+// more than EDGE_PCT (5%) outside its band prints the plain تحت/فوق line and never "عند" - but ALUM is now 4.9% over its
+// cap, which is inside the 5% edge band, so it correctly reads "عند سقف النطاق" and is covered by T8's edge case instead.
+// The trio is now three rows outside the band by more than 5% on today's data: HRHO 30.4% below its floor,
+// CIRA 6.8% over its cap, DAPH 79.6% over its cap. Old third value ALUM 4.9% -> new DAPH 79.6%; old HRHO 27% -> 30.4%;
+// old CIRA 9.6% -> 6.8%. Nothing in the renderer changed.
+t('T7 edge: HRHO 30.4% below the floor, CIRA 6.8% and DAPH 79.6% over the cap no longer read "عند"; plain تحت/فوق line printed', ['HRHO', 'CIRA', 'DAPH'].every(c => !eg(c).includes('عند ') && /(تحت|فوق|أقل من الطرف|أعلى من الطرف)/.test(eg(c))), ['HRHO', 'CIRA', 'DAPH'].map(eg));
 t('T8 edge sentence stays when within 5%: synthetic card at 0.5% over the cap', (() => { const r: any = M.fillTemplatePb({ range: { low: 15.13, base: 20, high: 34 }, price: 1 }, { templated: true, conditioned_sentences: 1, marker_at_template: 'above', bases: {}, fields: { headline_ar: '{{if:marker=above,edge=high}}السعر {price:2} عند سقف النطاق.{{/if}} {{if:marker=above}}السعر {price:2} فوق النطاق بحوالي {above_pct:1}%.{{/if}}' } }, { status: 'normal', close: 34.17, date: '2026-11-30' }, null, 10); return r.card.headline_ar === 'السعر 34.17 عند سقف النطاق. السعر 34.17 فوق النطاق بحوالي 0.5%.'; })());
 t('T9 x_vs, pct_vs, mcap, gt and near: synthetic', (() => { const r: any = M.fillTemplatePb({ range: { low: 10, base: 15, high: 20 }, price: 1 }, { templated: true, conditioned_sentences: 4, marker_at_template: 'inside', bases: { eps_base: 2 }, fields: { headline_ar: 'a {x_vs:1:16.67} b {pct_vs:1:base} c {mcap:0:50} d {{if:gt:low}}G{{/if}}{{if:lt:low}}L{{/if}}{{if:near=base}}N{{/if}}{{if:near=high}}H{{/if}}' } }, { status: 'normal', close: 15.5, date: '2026-11-30' }, null, 10); return r.card.headline_ar === 'a 0.9 b 3.3 c 775 d GN'; })());
 { // every code, price moved to each position: nothing empty, nothing broken

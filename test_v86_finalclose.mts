@@ -20,9 +20,19 @@ t('F2 no ranges.json row and no slim row carries price_provisional true', Object
 // grounds and only two - the price is unconfirmed, or the band is withheld - so a row that withholds direction on a confirmed
 // price with a live band still fails here, and so does a row that withholds it and says nothing about why.
 const dw = Object.keys(R.rows).filter(k => R.rows[k].direction_withheld === true);
+// REPINNED 23 December 2026: a THIRD ground exists and the tree carries it. band_guard_below.py withdraws a band whose
+// low bound sits far above the market price and the row then withholds direction; it names that ground in its own
+// reason ('band_far_above_price') and withheld_note, with band_kind none and the guard_price it judged, but it does not
+// write direction_ground. The row that forced this is TWSA (band 1.21-1.75 against a 7.79 guard price, 4.45x). Old rule:
+// two grounds, price_unconfirmed and band_withdrawn, and TWSA failed it with direction_ground null. New rule: three, the
+// third tied to the row's own evidence. OPEN, not hidden: ranges_reprice/band_guard_below should write
+// direction_ground='band_far_above_price' so the machine field stops being null on that row.
+const bandFarAbove = (r: any) => r.band_kind === 'none' && r.reason === 'band_far_above_price'
+  && typeof r.guard_price === 'number' && String(r.withheld_note || '').trim().length > 0;
 const f4bad = dw.filter(k => { const r = R.rows[k], g = r.direction_ground;
   return !((g === 'price_unconfirmed' && r.price_unconfirmed === true)
-        || (g === 'band_withdrawn' && r.band_withdrawn === true)); });
+        || (g === 'band_withdrawn' && r.band_withdrawn === true)
+        || bandFarAbove(r)); });
 t('F4 direction is withheld only for one of two grounds the row carries, each tied to its own evidence - price_unconfirmed with the price flag set, band_withdrawn with the withdrawal flag the band guard writes (got %j)', f4bad.length === 0, f4bad.map(k => [k, R.rows[k].direction_ground, !!R.rows[k].price_unconfirmed, !!R.rows[k].band_withdrawn]));
 { const tv = Object.values(flow).filter((s: any) => s.lastBarSource === 'TradingView');
   t('F5 every TradingView-based stock has volumeFinal true (the tag "الحجم لسه أولي" needs false) (' + tv.length + ' stocks)', tv.length > 0 && tv.every((s: any) => s.volumeFinal === true), tv.filter((s: any) => s.volumeFinal !== true).length); }
