@@ -22,7 +22,7 @@ const useSignals = () => { const [f, setF] = useState<SigLedger | null | undefin
 // The result card (result_card.json) is the only file that knows how many signals have matured and how many of those were right.
 // The home card reads its numbers from here, so the number a reader sees and the number in the file cannot differ. If the file is
 // missing or carries no counts, the signal line is not shown at all rather than falling back to a second, hand-kept count.
-type ResultCard = { as_of?: string; session_date?: string; total_matured?: number; total_hits?: number; total_pending?: number; min_for_verdict?: number; state?: string; method_note_ar?: string };
+type ResultCard = { as_of?: string; session_date?: string; scored_through?: string; total_matured?: number; total_hits?: number; total_pending?: number; min_for_verdict?: number; state?: string; method_note_ar?: string };
 let PC: Promise<ResultCard | null> | null = null;
 const loadCard = (): Promise<ResultCard | null> => PC || (PC = fetch('result_card.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
 const useCard = () => { const [f, setF] = useState<ResultCard | null | undefined>(undefined); useEffect(() => { let on = true; loadCard().then(x => on && setF(x)); return () => { on = false; }; }, []); return f; };
@@ -61,7 +61,7 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   // why instead of printing an undated number. Same form as فرص بعد الإقفال, which dates its own line.
   const rcHasCounts = !!(RC && isN(RC.total_matured) && isN(RC.total_hits) && RC.total_hits <= RC.total_matured);
   const rcAsOf = RC ? arD(RC.as_of || '') : '';
-  const rcSession = RC ? arD(RC.session_date || '') : '';
+  const rcSession = RC ? arD(RC.scored_through || RC.session_date || '') : '';
   const rcOk = rcHasCounts && !!rcAsOf;
   const sigCounted = rcOk ? (RC!.total_matured as number) : 0;
   const sigResolved = rcOk ? (RC!.total_hits as number) : 0;
@@ -82,7 +82,7 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
           <div style={box}><b style={{ ...big, color: '#de575b' }}>{T(sigFailed)}</b><span style={sm}>طلعت غلط</span></div>
           <div style={box}><b style={big}>{T(sigPending)}</b><span style={sm}>لسه في المدة</span></div>
         </div>
-        <div style={sm}>{sigResolved < sigMin ? <>لسه بدري نحكم: محتاجين حوالي <bdi dir="ltr">{T(sigMin)}</bdi> إشارة خلص وقتها قبل ما نعرض نسبة.</> : null}</div>
+        <div style={sm}>{sigCounted < sigMin ? <>لسه بدري نحكم: محتاجين حوالي <bdi dir="ltr">{T(sigMin)}</bdi> إشارة خلص وقتها قبل ما نعرض نسبة.</> : null}</div>
         {sigMethod ? <div style={{ ...sm, marginTop: 4 }}>{sigMethod}</div> : null}
       </div>;
   if (!f || !en.length) return <section style={card} aria-label="نتيجتنا">{head}<p style={{ ...note, fontSize: 13, margin: 0 }}>لسه مفيش نطاقات متسجلة للقياس.</p>{sigBlock}<p style={note}>مش توصية بشراء أو بيع.</p></section>;
