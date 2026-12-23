@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-23T12:01:41+02:00",
+ "generated_at": "2026-12-23T12:11:51+02:00",
  "session_date": "2026-12-23",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -34,11 +34,16 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 13.45,
    "prev_close": 13.22,
-   "live_price": 13.6,
+   "live_price": 13.49,
    "print_time": "2026-12-23T10:19:40+02:00",
    "seen_at": "2026-12-23T11:41:10+02:00",
    "state": "مبدئية"
   }
  ],
- "pending": {}
+ "pending": {
+  "AMIA|rsi30": {
+   "ut": 1798018818,
+   "n": 1
+  }
+ }
 }
