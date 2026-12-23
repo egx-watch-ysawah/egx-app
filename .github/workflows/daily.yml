@@ -152,6 +152,16 @@ jobs:
           python3 scripts/card_number_basis_check.py . --baseline fairvalue/card_number_baseline.json || true
           python3 scripts/card_number_basis_check.py . --baseline fairvalue/card_number_baseline.json --json > /tmp/cardbasis.json || true
           python3 -c "import json;d=json.load(open('/tmp/cardbasis.json'));b=d.get('baseline') or {};print('card number basis: %d sentences, %d literals, %d beyond the baseline (%d entries, empty_by %s)' % (d['sentences_checked'], d['literals_checked'], len(d['findings']), b.get('entries',0), b.get('empty_by')))" >> "$GITHUB_STEP_SUMMARY" || true
+      # THE GUARD'S OWN TESTS, BLOCKING (main, 23 December 2026). test_publish_guard.py was green at 16/16 on 22
+      # December and no workflow ran it: the tests sat directly above the guard they exist to protect, which is the
+      # shape that let three faults through today - a file present and nothing exercising it. A guard whose tests
+      # nothing runs is a guard on trust. This step fails the build on purpose, and if it goes red that is the
+      # correct outcome: a green build that skipped its own guard's tests is the thing this line exists to prevent.
+      # ALWAYS, for the same reason the guard below is always: a step after a failed step never runs, and the run
+      # where an earlier step broke is exactly the run whose tree most needs the guard checked.
+      - name: The publish guard's own tests (fail the build)
+        if: always()
+        run: python3 test_publish_guard.py
       # ALWAYS, because the night the build breaks is the night this line is needed: without it the step is skipped
       # whenever an earlier step failed, so the one run that would have said "the store you are about to publish is
       # older than the last session" is the run that does not reach it. (main, 22 December 2026)
