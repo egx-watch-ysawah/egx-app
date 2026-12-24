@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T13:23:10+02:00",
+ "generated_at": "2026-12-24T13:33:13+02:00",
  "session_date": "2026-12-24",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -15,17 +15,29 @@
  "checked": 214,
  "entries": [
   {
+   "code": "AMPI",
+   "name_ar": "AMPI",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 2.81,
+   "prev_close": 2.78,
+   "live_price": 2.86,
+   "print_time": "2026-12-24T12:44:31+02:00",
+   "seen_at": "2026-12-24T13:06:32+02:00",
+   "state": "مبدئية"
+  },
+  {
    "code": "AXPH",
    "name_ar": "AXPH",
    "rule": "rsi30",
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 1218.0,
-   "live_price": 1215.0,
+   "live_price": 1217.99,
    "print_time": "2026-12-24T12:01:27+02:00",
-   "seen_at": "2026-12-24T12:33:57+02:00",
-   "state": "مبدئية",
-   "rsi": 29.6
+   "seen_at": "2026-12-24T13:07:11+02:00",
+   "state": "رجع فوق 30",
+   "rsi": 30.2
   },
   {
    "code": "ELWA",
@@ -36,7 +48,7 @@
    "prev_close": 0.98,
    "live_price": 0.94,
    "print_time": "2026-12-24T10:01:30+02:00",
-   "seen_at": "2026-12-24T12:33:14+02:00",
+   "seen_at": "2026-12-24T13:02:06+02:00",
    "state": "مبدئية",
    "rsi": 27.1
   },
@@ -47,11 +59,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 0.81,
-   "live_price": 0.8,
+   "live_price": 0.781,
    "print_time": "2026-12-24T10:22:27+02:00",
-   "seen_at": "2026-12-24T12:32:36+02:00",
+   "seen_at": "2026-12-24T12:55:02+02:00",
    "state": "مبدئية",
-   "rsi": 29.4
+   "rsi": 27.1
   },
   {
    "code": "GBCO",
@@ -60,11 +72,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 18.79,
-   "live_price": 18.7,
+   "live_price": 18.79,
    "print_time": "2026-12-24T11:29:55+02:00",
-   "seen_at": "2026-12-24T12:50:50+02:00",
-   "state": "مبدئية",
-   "rsi": 29.6
+   "seen_at": "2026-12-24T13:03:23+02:00",
+   "state": "رجع فوق 30",
+   "rsi": 30.2
   },
   {
    "code": "LUTS",
@@ -73,11 +85,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 0.505,
-   "live_price": 0.508,
+   "live_price": 0.506,
    "print_time": "2026-12-24T11:03:45+02:00",
-   "seen_at": "2026-12-24T12:56:01+02:00",
+   "seen_at": "2026-12-24T13:16:01+02:00",
    "state": "رجع فوق 30",
-   "rsi": 31.3
+   "rsi": 30.7
   },
   {
    "code": "SCEM",
@@ -86,17 +98,12 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 82.19,
-   "live_price": 81.71,
+   "live_price": 81.99,
    "print_time": "2026-12-24T11:43:12+02:00",
    "seen_at": "2026-12-24T12:59:59+02:00",
    "state": "رجع فوق 30",
-   "rsi": 30.1
+   "rsi": 30.5
   }
  ],
- "pending": {
-  "AMPI|breakout60": {
-   "ut": 1798109071,
-   "n": 1
-  }
- }
+ "pending": {}
 }
