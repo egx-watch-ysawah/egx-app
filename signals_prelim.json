@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T12:02:34+02:00",
+ "generated_at": "2026-12-24T12:12:43+02:00",
  "session_date": "2026-12-24",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -36,7 +36,7 @@
    "prev_close": 0.81,
    "live_price": 0.781,
    "print_time": "2026-12-24T10:22:27+02:00",
-   "seen_at": "2026-12-24T11:41:25+02:00",
+   "seen_at": "2026-12-24T11:44:22+02:00",
    "state": "مبدئية",
    "rsi": 27.1
   },
@@ -47,11 +47,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 18.79,
-   "live_price": 18.7,
+   "live_price": 18.8,
    "print_time": "2026-12-24T11:29:55+02:00",
-   "seen_at": "2026-12-24T11:43:28+02:00",
-   "state": "مبدئية",
-   "rsi": 29.6
+   "seen_at": "2026-12-24T11:50:25+02:00",
+   "state": "رجع فوق 30",
+   "rsi": 30.3
   },
   {
    "code": "LUTS",
@@ -60,12 +60,21 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 0.505,
-   "live_price": 0.501,
+   "live_price": 0.502,
    "print_time": "2026-12-24T11:03:45+02:00",
-   "seen_at": "2026-12-24T11:43:34+02:00",
+   "seen_at": "2026-12-24T11:55:36+02:00",
    "state": "مبدئية",
-   "rsi": 29.8
+   "rsi": 29.9
   }
  ],
- "pending": {}
+ "pending": {
+  "AXPH|rsi30": {
+   "ut": 1798104913,
+   "n": 1
+  },
+  "SCEM|rsi30": {
+   "ut": 1798105392,
+   "n": 1
+  }
+ }
 }
