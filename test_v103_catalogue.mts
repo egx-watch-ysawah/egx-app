@@ -94,4 +94,15 @@ const text = (s: string) => M.rewriteText(s, m, BV);
     all.includes('حوالي ' + r1(inp.eps_base) + ' على الربح المحوّل لسنة') && all.includes('حوالي ' + r1(BV) + ' على القيمة الدفترية ' + BV) && all.includes('السعر ' + si.close.toFixed(2)), all);
   t('C3 no sentence in the card still prints the old price or the old ratios', !/\b52\.10\b/.test(all) && !all.includes('7.4 على') && !all.includes('4.0 على'), all);
 }
+// A whole-number close must not double the decimals of the price the card already prints: with the bare integer ahead of
+// the two-decimal form in the price alternation, AMOC's own card came out «السعر 11.00.00» (also ARCC and TANM). Pinned on
+// the real card, because the pilot's own close (52.88) cannot show it.
+{
+  const pb = JSON.parse(fs.readFileSync('studies_rest/studies_rest/pb/AMOC.json', 'utf8'));
+  const si = JSON.parse(fs.readFileSync('store/index.json', 'utf8')).rows.AMOC;
+  const inp = JSON.parse(fs.readFileSync('fairvalue/ui_inputs.json', 'utf8')).rows.AMOC;
+  const out = M.repricePb(pb, M.multipleOf(inp, si), inp && inp.bvps_base != null ? inp.bvps_base : null);
+  const all = [out.card.headline_ar, ...(out.card.lines_ar || [])].join(' | ');
+  t('D1 a whole-number close keeps the printed price at its own precision, never 11.00.00', !/(\d+\.\d+)\.\d+/.test(all), all.slice(0, 300));
+}
 process.exit(bad ? 1 : 0);
