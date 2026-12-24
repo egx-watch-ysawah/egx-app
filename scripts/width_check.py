@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""width_check.py ROOT [--fix]: a card's width_pct must be the width of its own range, computed by the one function.
+"""width_check.py ROOT [--fix]: one number, one value - width, base and band, on every surface that carries them.
+
+EVERY COMPARISON HERE IS INTERNAL TO ONE READ. A card's width is measured against the range in the same object, and a
+ranges row's against the range in its own row; the base is compared to inputs.json, which is a different file but a
+different question. Nothing compares two reads taken a second apart, which is why the width comparison can be exact
+rather than tolerant and why a band that moves mid-write cannot make this cry wolf. Do not "improve" it into two reads
+of one surface: that would reintroduce the race and force a tolerance, and a tolerant gate is one somebody loosens.
 
 THE PUBLISH-PATH GATE for the defect found on 24 December 2026. 23 cards printed a band width their own range
 contradicted - AMII 254.8 where its own range gives 200.93, ADPC 146.8 against 129.27, ECAP 147.3 against 130.08,
@@ -25,7 +31,7 @@ TOL = 0.0
 
 
 def main(root, fix=False):
-    bad, changed, files = [], [], 0
+    bad, changed, files, warn = [], [], 0, []
     cards = sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json')))
     for p in cards:
         try:
@@ -43,6 +49,30 @@ def main(root, fix=False):
                 new, n = re.subn(r'("width_pct":\s*)(-?[\d.]+)', lambda m: m.group(1) + repr(float(want)), raw, count=1)
                 if n:
                     open(p, 'w', encoding='utf-8').write(new); changed.append(d.get('code')); files += 1
+    # A BASE IS NOT A BAR, SO THE STORE CANNOT SEE IT (24 December 2026). store/CODE.json holds bars and nothing else:
+    # no BVPS, no EPS, no base. So a base lives in two files - fairvalue/inputs.json and fairvalue/ranges.json - and
+    # until now nothing compared them. EXPA carried 15.82 in the row against 15.43 in inputs, the same equity over an
+    # older share count, and its band was 2.5% high for as long as nobody read the two side by side. One row in 228 is
+    # a history, not a promise: the check is cheap and it is here, in the publish path, next to the width.
+    ip = os.path.join(root, 'fairvalue/inputs.json')
+    if os.path.exists(ip):
+        I = json.load(open(ip, encoding='utf-8')).get('rows') or {}
+        _rp = os.path.join(root, 'fairvalue/ranges.json')
+        _R = (json.load(open(_rp, encoding='utf-8')).get('rows') or {}) if os.path.exists(_rp) else {}
+        for code, row in _R.items():
+            i = I.get(code) or {}
+            rb, ib = row.get('base'), i.get('base')
+            if isinstance(rb, (int, float)) and isinstance(ib, (int, float)) and abs(float(rb) - float(ib)) > 0.005:
+                warn.append('ranges.json %s base %s, inputs.json says %s' % (code, rb, ib))
+            m = row.get('mult') or {}
+            rng = row.get('range') or {}
+            if all(isinstance(x, (int, float)) for x in (rb, m.get('low'), m.get('high'))) and isinstance(rng.get('low'), (int, float)):
+                dp = row.get('dp', 2)
+                for k in ('low', 'high'):
+                    want_k = round(float(rb) * float(m[k]), dp)
+                    if abs(float(rng[k]) - want_k) > 10 ** -dp:
+                        warn.append('ranges.json %s range.%s %s is not base x mult (%s)' % (code, k, rng[k], want_k))
+                        break
     rp = os.path.join(root, 'fairvalue/ranges.json')
     if os.path.exists(rp):
         raw = open(rp, encoding='utf-8').read(); R = json.loads(raw); rows = R.get('rows') or {}
@@ -64,6 +94,13 @@ def main(root, fix=False):
             open(rp, 'w', encoding='utf-8').write(raw); files += 1
     if fix and files:
         print('fixed %d card(s) and the ranges rows that disagreed: %s' % (len(changed), ', '.join(changed[:30])))
+    # A BAND ITS OWN INPUTS DO NOT REPRODUCE IS REPORTED, NOT GATED, WHILE ANY ROW IS IN THAT STATE (24 December 2026).
+    # Two are open - ASPI and TAQA - and neither can be closed by a guess about which side moved. A red that cannot go
+    # green stops meaning broken, so this warns and names them until they are resolved, and then it becomes a failure.
+    for w in warn[:30]:
+        print('WARN ' + w)
+    if warn:
+        print('WARN %d band(s) its own inputs do not reproduce: reported, not gating yet' % len(warn))
     if bad:
         print('FAIL %d value(s) disagree with their own range' % len(bad))
         for b in bad[:30]: print('  ' + b)
