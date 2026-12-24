@@ -147,7 +147,7 @@ def plan(root, code, ctx):
         if all(abs(rnd(cb * mu[mk[w]], 2 if dp < 3 else dp) - pb['range'][w]) < 0.0051 for w in ('low', 'high')): base = cb; break
     if base is None and isinstance(iR, dict) and isinstance(iR.get('base'), (int, float)) and iR['base'] > 0 and iR.get('method') == key:   # range was built from unrounded peer multiples: accept the inputs base when every range edge is within 0.15% of base x printed band
         if all(abs(iR['base'] * mu[mk[w]] - pb['range'][w]) <= max(0.0051, 0.0015 * pb['range'][w]) for w in ('low', 'base', 'high')): base = iR['base']
-    adopted = None
+    adopted = None; _stale_band = False
     if base is None and code in band_adopt_codes(root):
         # THE NAMED-BAND BRANCH (main, 21 Dec 2026; issue #107). Every card whose stored range does not equal base x the
         # band it prints fails the gate above, and that gate is the only writer of ranges.json's mult - so the rows that
@@ -163,6 +163,19 @@ def plan(root, code, ctx):
         adopted = {'band': {k: mu[mk[k]] for k in ('low', 'base', 'high')}, 'base': base,
                    'printed_range': dict(pb['range']),
                    'why': 'the stored range did not equal base x printed band, so the printed band was adopted'}
+    # THE BAND IS STALE, THE BASE IS NOT (main, 24 December 2026). The card's printed band reproduces from the row's own
+    # stored multiples - base, band and mult were one consistent computation - and it is the card's printed multiples
+    # that moved since, because a peer set was re-chosen without any peer price moving, so the pass above refused the
+    # row every time and left the old band on the page. Eight cards carried a band built on multiples their card no
+    # longer prints. Recompute instead: the base is not in question here, only the band is. A row whose band does not
+    # reproduce from its own multiples keeps the refusal below, because there the base is what is in question and a
+    # recompute would make a wrong number permanent (ADIB, FAIT, QNBE and SAUD are that shape).
+    if base is None:
+        _rm = rR.get('mult') or {}
+        _rb = iR.get('base') if isinstance(iR.get('base'), (int, float)) else rR.get('base')
+        if isinstance(_rb, (int, float)) and _rb > 0 and all(isinstance(_rm.get(mk[w]), (int, float)) for w in ('low', 'high')):
+            if all(abs(rnd(float(_rb) * float(_rm[mk[w]]), 2 if dp < 3 else dp) - pb['range'][w]) < 0.0051 for w in ('low', 'high')):
+                base = float(_rb); _stale_band = True
     if base is None: raise No('card range is not base x printed band')
     pdp = min(max(2, max(dec(mv(p, key)) for p in app)), 4)   # QA ruling (2 Dec): peers stored at the card's own old precision (4dp for the packaging group), never reduced to the 3dp print precision; the band is computed from these stored values and the prints keep their own precision
     facs = bv['rows'].setdefault(code, {}); newfac = {}; frozen = set()
@@ -199,12 +212,15 @@ def plan(root, code, ctx):
     nr = {w: rhu(base * nb[mk[w]], cdp) for w in ('low', 'base', 'high')}
     price = rR.get('price')
     if price is None: raise No('no price')
-    if mark(price, pb['range']['low'], pb['range']['high']) != mark(price, nr['low'], nr['high']): raise No('SKIP marker would change (%s -> %s) with the new band' % (mark(price, pb['range']['low'], pb['range']['high']), mark(price, nr['low'], nr['high'])))
+    # A marker change is refused only when the band was already right. When the band itself was stale, the marker moves
+    # because the old band was the wrong statement: ECAP told a reader it sits below a range that its own peers put it
+    # inside. Correcting a wrong statement is the job, so the guard does not preserve it (main, 24 December 2026).
+    if not _stale_band and mark(price, pb['range']['low'], pb['range']['high']) != mark(price, nr['low'], nr['high']): raise No('SKIP marker would change (%s -> %s) with the new band' % (mark(price, pb['range']['low'], pb['range']['high']), mark(price, nr['low'], nr['high'])))
     _nd = {x[2] for x in newp}; _od = {p.get('date') for p in app if p.get('date')}
     _ogd = max(_od) if _od else None; _obars = bars_of(root, code) if _ogd else {}
     _own_old = (_obars[_ogd] / base) if (_ogd and _ogd in _obars and isinstance(base, (int, float)) and base > 0) else None   # the card's own multiple printed in the peer list (QA defect 2, 2 Dec)
     _own_new = (price / base) if isinstance(base, (int, float)) and base > 0 else None
-    return dict(names={x['code']: x.get('name') for x in app}, labelled=set(), old_dates=_od, mixed=len(_nd) > 1, as_of=max(_nd), own_old=_own_old, own_new=_own_new, pb=pb, pbp=pbp, key=key, app=app, newp=newp, newfac=newfac, rule=rule, code=code, mk=mk, nb=nb, nr=nr, base=base, ms=ms, mu=mu, price=price, rR=rR, iR=iR, adopted=adopted, tri_old=rules(vals)[rule], tri_new=list(tri))
+    return dict(names={x['code']: x.get('name') for x in app}, labelled=set(), old_dates=_od, mixed=len(_nd) > 1, as_of=max(_nd), own_old=_own_old, own_new=_own_new, pb=pb, pbp=pbp, key=key, app=app, newp=newp, newfac=newfac, rule=rule, code=code, mk=mk, nb=nb, nr=nr, base=base, ms=ms, mu=mu, price=price, rR=rR, iR=iR, adopted=adopted, stale_band=_stale_band, tri_old=rules(vals)[rule], tri_new=list(tri))
 
 
 def hup(v, d):
