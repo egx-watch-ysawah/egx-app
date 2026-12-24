@@ -70,12 +70,18 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   const sigPending = RC && isN(RC.total_pending) ? (RC.total_pending as number) : 0;
   const sigMin = RC && isN(RC.min_for_verdict) && (RC.min_for_verdict as number) > 0 ? (RC.min_for_verdict as number) : 30;
   const sigMethod = RC && typeof RC.method_note_ar === 'string' && RC.method_note_ar.trim() ? RC.method_note_ar : null;
+  // THE LINE STATES A RESULT, NOT PROGRESS (24 December 2026). «7 من 33 إشارة اتقيّمت» reads as "7 of 33 have been
+  // evaluated" - a fifth of the way through - when the truth is that all 33 are scored and 7 of them were right. The one
+  // number that is bad news was the one the wording buried, so the sentence now leads with how many were scored and
+  // states the hit rate, and the percentage is computed from the same two counts rather than read from a third field.
+  const sigRate = sigCounted > 0 ? Math.round((sigResolved / sigCounted) * 1000) / 10 : null;
+  const sigRateTxt = sigRate == null ? '' : String(sigRate).replace(/\.0$/, '') + '%';
   const sigBlock = RC === undefined ? null : !rcHasCounts
     ? <p style={{ fontSize: 13, color: '#b4bac4', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>إشارات شرارة: لسه مفيش إشارات مسجلة.</p>
     : !rcOk
     ? <p style={{ fontSize: 13, color: '#b4bac4', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>إشارات شرارة: الأرقام موجودة بس من غير تاريخ، فمش بنعرضها. رقم من غير تاريخ بيتقري كأنه النهارده.</p>
     : <div style={{ margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>
-        <p style={{ fontSize: 13, color: '#e6e9ee', margin: '0 0 2px' }}>إشارات شرارة: <bdi dir="ltr">{T(sigResolved)}</bdi> من <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة اتقيّمت</p>
+        <p style={{ fontSize: 13, color: '#e6e9ee', margin: '0 0 2px' }}>إشارات شرارة: اتقيّمنا <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة، <bdi dir="ltr">{T(sigResolved)}</bdi> منهم طلعت صح ({sigRateTxt})</p>
         <div style={{ ...sm, marginBottom: 6 }}>آخر تحديث للنتيجة {rcAsOf}{rcSession ? <> · آخر جلسة تداول {rcSession}</> : null}</div>
         <div style={{ display: 'flex', gap: 8 }}>
           <div style={box}><b style={{ ...big, color: '#25b896' }}>{T(sigWorked)}</b><span style={sm}>طلعت صح</span></div>
@@ -133,7 +139,7 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   const foot2 = <>{startLine}<p style={note}>سعر النطاق من <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(en[0].price_date)}.</p><p style={note}>مش توصية بشراء أو بيع.</p></>;
   const oneLine = <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} style={{ width: '100%', minHeight: 48, display: 'flex', alignItems: 'center', gap: 10, background: 'transparent', border: 0, padding: 0, color: '#e6e9ee', font: 'inherit', cursor: 'pointer', textAlign: 'start' }}>
     <b style={{ fontSize: 17 }}>نتيجتنا</b>
-    <span style={{ flex: 1, fontSize: 13, color: '#b4bac4' }}><bdi dir="ltr">{nT}</bdi> سهم نطاقه اتسجل، {nR === 0 ? 'ولسه مفيش ولا سهم منهم عدّى عليه 20 جلسة' : <>واتحسم <bdi dir="ltr">{nR}</bdi> منهم بعد 20 جلسة</>}{rcOk ? <> · <bdi dir="ltr">{T(sigResolved)}</bdi> من <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة اتقيّمت <span style={{ color: '#a5aab2', whiteSpace: 'nowrap' }}>(آخر تحديث {rcAsOf})</span></> : null}</span>
+    <span style={{ flex: 1, fontSize: 13, color: '#b4bac4' }}><bdi dir="ltr">{nT}</bdi> سهم نطاقه اتسجل، {nR === 0 ? 'ولسه مفيش ولا سهم منهم عدّى عليه 20 جلسة' : <>واتحسم <bdi dir="ltr">{nR}</bdi> منهم بعد 20 جلسة</>}{rcOk ? <> · اتقيّمنا <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة، <bdi dir="ltr">{T(sigResolved)}</bdi> منهم طلعت صح ({sigRateTxt}) <span style={{ color: '#a5aab2', whiteSpace: 'nowrap' }}>({rcSession ? 'آخر جلسة ' + rcSession + ' · ' : ''}آخر تحديث {rcAsOf})</span></> : null}</span>
     <span aria-hidden="true" style={{ color: '#25b896', fontSize: 16 }}>{open ? '⌃' : '⌄'}</span></button>;
   return <section style={{ ...card, padding: open ? card.padding : '4px 14px' }} aria-label="نتيجتنا">
     {!open ? oneLine : <>
