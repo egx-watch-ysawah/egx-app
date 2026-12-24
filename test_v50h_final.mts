@@ -29,9 +29,20 @@ const ix = fs.readFileSync('idx.tsx', 'utf8');
 // pinned a parenthesis shape that commit never had; the suite is not in the card gate, so nothing noticed. Loosening the pattern
 // would make it decorative again, so this checks where the clause sits instead of what the group contains.
 const hl = (ix.match(/الأسعار: \{!inSessionNow\(\) && d\.snap && snapD \? ([^]*?) : stampNote/) || [])[1] || '';
-const cut = hl.indexOf(" + '، والتغيّر من إقفال '");
+// H14 WAS PINNING A SHAPE AGAIN (24 December 2026). It searched for ` + '، والتغيّر من إقفال '` - the clause concatenated
+// directly after a string literal - and the clause is now written `(bdL ? '، والتغيّر من إقفال ' + bdL : '')`, guarded on the
+// base actually existing, because the no-fallback rule says a card with no resolved base prints no date at all. The
+// property H14 exists for is unchanged and is what it now asserts: the clause is written ONCE, after the either/or group
+// closes, so both branches of the header carry it, and it is guarded rather than assumed.
+const cut = hl.indexOf('، والتغيّر من إقفال');
+const head = cut > 0 ? hl.slice(0, cut) : '';
+const guardAt = head.lastIndexOf('(bdL ?');
+const beforeGuard = guardAt > 0 ? head.slice(0, guardAt) : '';
 t('H14 the change-base clause is appended once, outside the either/or group, so both branches carry it',
-  cut > 0 && hl.indexOf('||') > 0 && hl.slice(0, cut).trimEnd().endsWith('))') && hl.split('، والتغيّر من إقفال').length === 2, [cut, hl.slice(0, cut).slice(-30)]);
+  cut > 0 && hl.indexOf('||') > 0 && hl.indexOf('||') < cut && guardAt > 0
+  && beforeGuard.replace(/[\s+]+$/, '').endsWith(')')
+  && hl.split('، والتغيّر من إقفال').length === 2,
+  [cut, guardAt, beforeGuard.slice(-40)]);
 t('J1 header: all three conditions use the stamp rule without q.snap', (s.match(/src === 'TradingView' && tvFinalDm\(q\.at\)/g) || []).length === 3 && !/q\.snap && src === 'TradingView' && tvFinalDm/.test(s));
 t('J2 stale Peers comment removed', !p.includes('delayed snapshot, never a close'));
 t('K1 14:44 Cairo (last live_prices stamp of the day) is a snapshot', tvFinalDm('2026-11-30T12:44:00Z') === '');
