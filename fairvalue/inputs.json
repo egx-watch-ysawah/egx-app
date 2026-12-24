@@ -9661,7 +9661,9 @@
    ],
    "panel_group": null,
    "base_candidates": 1,
-   "base_field_choice": "only candidate"
+   "base_field_choice": "only candidate",
+   "eps_base": 0.6378,
+   "eps_source": "card sentence: last twelve months profit 191.3m on 300,000,000 shares = 0.6378 EGP (30 Sep 2026 statements)"
   },
   "NIPH": {
    "code": "NIPH",
