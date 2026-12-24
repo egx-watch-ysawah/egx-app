@@ -15,8 +15,36 @@ import argparse, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from final_close_rule import is_final
 from store_extend_session import HELD
-def main(root, date, store_only=False):
+def settle_failures(J, date):
+    """The intraday files must not carry an in-session reading for the session being closed. Step 4a settles them; this
+    is the same assertion the full check makes, in a form the settle step can run on its own straight after it writes."""
+    b = []
+    for fn, key, val in (('signals_prelim.json', 'settled', True), ('signals_votes_intraday.json', 'as_of_close', date)):   # no intraday reading left after the close
+        o = J(fn)
+        if o.get('session_date') == date and o.get(key) != val: b.append('%s is still the intraday file (%s is %s)' % (fn, key, o.get(key)))
+    # The same file, the same rule as the loop above: only the session being closed is judged. Without the date condition
+    # this line failed any late close of an older session once signals_prelim.json had moved on to the next one - the
+    # entries it found were the NEW session's, not leftovers (21 Dec 2026, C1: a close of 2026-12-20 failed while the
+    # file already carried 2026-12-21). Entries for the session being closed are still a failure; entries for a later
+    # session are that session's business.
+    _p = J('signals_prelim.json')
+    if _p.get('session_date') == date and _p.get('entries'): b.append('signals_prelim.json still lists preliminary sparks after the close')
+    return b
+
+
+def main(root, date, store_only=False, settle_only=False):
     J = lambda p: json.load(open(os.path.join(root, p), encoding='utf8')); bad = []
+    if settle_only:
+        # STEP 4a RUNS THIS IMMEDIATELY AFTER IT SETTLES (24 December 2026, main). A settle that is called and does not
+        # take is the failure the 23 December close hid for seventeen hours: the step never ran, and the files still
+        # carried in-session readings the next morning. So the settle reports what it wrote, not that it was asked to.
+        b = settle_failures(J, date)
+        for fn in ('signals_prelim.json', 'signals_votes_intraday.json'):
+            sd = J(fn).get('session_date')
+            if sd != date: print('NOTE %s is on session %s, not %s: nothing of this session was there to settle' % (fn, sd, date))
+        if b: print('FAIL', len(b), b); sys.exit(1)
+        print('settle-only ok: the intraday files carry no in-session reading for %s' % date)
+        return
     rep = J('store/session_extend_report.json'); I = J('store/index.json')['rows']; man = J('store/manifest.json')['rows']; R = J('fairvalue/ranges.json')
     if rep.get('date') != date: bad.append('session_extend_report is for %s, not %s' % (rep.get('date'), date))
     ext, exc = rep.get('extended', {}), rep.get('excluded', {})
@@ -74,16 +102,7 @@ def main(root, date, store_only=False):
     if (sg.get('build') or {}).get('as_of_close') != date: bad.append('signals_tab as_of_close %s != %s' % ((sg.get('build') or {}).get('as_of_close'), date))
     if lg.get('processed_through') != date or lg.get('official_through') != date: bad.append('signals ledger processed_through %s / official_through %s != %s' % (lg.get('processed_through'), lg.get('official_through'), date))
     if lg.get('held_back') or lg.get('partial_sessions'): bad.append('signals ledger still has a held-back or partial session')
-    for fn, key, val in (('signals_prelim.json', 'settled', True), ('signals_votes_intraday.json', 'as_of_close', date)):   # no intraday reading left after the close
-        o = J(fn)
-        if o.get('session_date') == date and o.get(key) != val: bad.append('%s is still the intraday file (%s is %s)' % (fn, key, o.get(key)))
-    # The same file, the same rule as the loop above: only the session being closed is judged. Without the date condition
-    # this line failed any late close of an older session once signals_prelim.json had moved on to the next one - the
-    # entries it found were the NEW session's, not leftovers (21 Dec 2026, C1: a close of 2026-12-20 failed while the
-    # file already carried 2026-12-21). Entries for the session being closed are still a failure; entries for a later
-    # session are that session's business.
-    _p = J('signals_prelim.json')
-    if _p.get('session_date') == date and _p.get('entries'): bad.append('signals_prelim.json still lists preliminary sparks after the close')
+    bad.extend(settle_failures(J, date))
     if J('signals_tab.json').get('build', {}).get('flow', {}).get('source', '').find('volume not final') >= 0 and not any(((J('flow_signal.json').get('stocks') or {}).get(c) or {}).get('volumeFinal') is False for c in (J('flow_signal.json').get('stocks') or {})): bad.append('signals_tab says flow volume is not final but flow_signal marks it final')
     try:   # 8. the index level was read after 15:30 Cairo on DATE (a warning only: one failed read of the index must not stop the whole close build)
         e = J('egx30_level.json'); from final_close_rule import is_final as _f
@@ -132,4 +151,5 @@ def main(root, date, store_only=False):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('date'); ap.add_argument('--root', default='.')
     ap.add_argument('--store-only', action='store_true', help='the store gate only: the analysis checks run after the store commit')
-    a = ap.parse_args(); main(os.path.abspath(a.root), a.date, a.store_only)
+    ap.add_argument('--settle-only', action='store_true', help='the intraday settle assertions only: step 4a runs this straight after it settles')
+    a = ap.parse_args(); main(os.path.abspath(a.root), a.date, a.store_only, a.settle_only)
