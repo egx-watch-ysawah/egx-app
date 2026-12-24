@@ -20,7 +20,11 @@ t('B4 the list footer keeps its note and no longer repeats the stamp', !IDX.incl
 
 // C. The change is measured from the previous session, not from the session of the price itself.
 t('C1 the base is the session before the session of the price on screen, with no fallback to the mode', IDX.includes('const prevLD = changeBase(priceSess)') && !IDX.includes('prevTradingDay(LD) || LD'));
-t('C2 the sentence and the note name that base, and the bar names the list close', IDX.includes("' وتغيّر من إقفال ' + bdL") && IDX.includes("'، والتغيّر من إقفال ' + bdL") && IDX.includes('closeDate={dmC(LD)}'));
+// C2 used to assert that the bar names the LIST close, and on 24 December 2026 the page proved that wrong: in the
+// shipped-close state the list sentence printed 23/12 and the bar printed 24/12, because the bar was handed LD while the
+// sentence was handed the base resolved from the session of the price. The assertion pinned the defect, so it now
+// asserts the rule - every place that prints a base prints the same one.
+t('C2 the sentence, the note and the bar all name the resolved base', IDX.includes("' وتغيّر من إقفال ' + bdL") && IDX.includes("'، والتغيّر من إقفال ' + bdL") && IDX.includes('closeDate={dmC(prevLD)}') && !IDX.includes('closeDate={dmC(LD)}'));
 t('C3 the list close is the newest priced row date, not the date most rows carry', IDX.includes('const LD = lastPricedDate(') && !IDX.includes('const LD = baseCloseDate('));
 t('C4 a base the calendar cannot resolve prints the price source and no date', IDX.includes("(bdL ? ' وتغيّر من إقفال ' + bdL : '')") && IDX.includes("+ (bdL ? ' وتغيّر إقفال ' + bdL : '')"));
 t('C5 the price session is the snapshot when one is shown, the list close otherwise', IDX.includes("(!inSessionNow() && d.snap && d.asof ? String(d.asof).slice(0, 10) : '') || LD") && !IDX.includes('prevTradingDay(LD)'));
@@ -50,5 +54,15 @@ t('H5 three stale rows do not outvote the newest priced one', lastPricedDate([{ 
 t('I1 a snapshot on 24 Dec is measured from the 23 Dec close, not from the 22 Dec one', changeBase('2026-12-24') === '2026-12-23', changeBase('2026-12-24'));
 t('I2 the list own closes on 23 Dec are measured from the 22 Dec session', changeBase('2026-12-23') === '2026-12-22', changeBase('2026-12-23'));
 t('I3 a session the calendar cannot resolve gives no base, not a guessed one', changeBase('') === '' && changeBase('bad') === '');
+// J. Every site that prints a base takes the one resolved from the session of the price. A third caller that resolves
+// its own base is how the refresh bar printed 24/12 above a list sentence that printed 23/12 on 24 December 2026.
+const SRC = ['idx.tsx', 'refresh.tsx', 'others.tsx', 'guide.tsx', 'screen_stock.tsx', 'extras.tsx', 'App.tsx', 'home.tsx', 'ui2026/DecisionCard.tsx']
+  .filter(f => { try { fs.statSync(f); return true; } catch { return false; } })
+  .map(f => [f, fs.readFileSync(f, 'utf8')] as [string, string]);
+const noComments = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:])\/\/[^\n]*/g, '$1 ');
+const resolvesItsOwn = SRC.filter(([f, src]) => /\bprevTradingDay\s*\(/.test(noComments(src)) || /\bbaseCloseDate\s*\(/.test(noComments(src))).map(([f]) => f);
+t('J1 the refresh bar prints the resolved base, not the list close', IDX.includes('closeDate={dmC(prevLD)}') && !IDX.includes('closeDate={dmC(LD)}'));
+t('J2 no file resolves a base of its own outside feed.ts', resolvesItsOwn.length === 0, resolvesItsOwn);
+t('J3 the page resolves the base in one place', (IDX.match(/\bchangeBase\s*\(/g) || []).length === 1, (IDX.match(/\bchangeBase\s*\(/g) || []).length);
 console.log(bad ? 'FAILED ' + bad : 'ALL PASS');
 process.exit(bad ? 1 : 0);

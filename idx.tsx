@@ -381,7 +381,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
     <h2 className="eg-h">{title} <span className="ix-n">{nq ? '· نتايج البحث (' + rows.length + ')' : U && U.ok ? (which === 'egx30' ? '(' + U.n30 + ' سهم)' : '(' + U.n70 + ' من 70)') : ''}</span></h2>
     <UniSub u={U} />
     {which === 'egx30' ? <Ix30 sess={((d.rows || []).find((r: any) => r.date) || {}).date} /> : <Ix70 sess={((d.rows || []).find((r: any) => r.date) || {}).date} />}
-    <RefreshBar tvClose={tvcL} none={inSessionNow() && !nShown} at={nShown ? atIso : undefined} src={nShown ? d.src : undefined} closeDate={dmC(LD)} closeOnly={!inSessionNow() && !nShown} />
+    <RefreshBar tvClose={tvcL} none={inSessionNow() && !nShown} at={nShown ? atIso : undefined} src={nShown ? d.src : undefined} closeDate={dmC(prevLD)} closeOnly={!inSessionNow() && !nShown} />
     {COV ? <p className="eg-note" style={{ margin: '4px 0' }}>{COV}</p> : null}
     <IdxDated snap={!inSessionNow() && d.snap && d.asof ? d.asof : fileAt} />
 
