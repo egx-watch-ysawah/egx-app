@@ -149,3 +149,18 @@ it is no guard at all, and it is worse than none because it reads as coverage on
 `scripts/card_test_gate.py`'s SUITES and is not named by a workflow is a defect in its own right. The audit of the 29 that
 were in that state is why the gate now runs 46 suites and 589 assertions, and why nine of them were green and never run:
 the most expensive kind of asset, because it looks like coverage and delivers none.
+
+## Rule 25 - a refusal is a decision, and a decision nobody can count is a decision nobody can audit (24 Dec 2026)
+The reprice pass refuses a row when its printed band does not reproduce from the multiples it stores, and a refused row
+keeps the band it already had. That is the right call row by row. What it is not is visible: a run that wrote 12 rows
+and refused 40 printed the same shape as one that wrote 12 and refused none, so the refusal that left eight bands on a
+peer set their cards no longer print looked exactly like a row that was never due. Nothing failed, because nothing was
+counted.
+
+Every refusal path in the build is a place where the correct action is to do nothing, and doing nothing is the only
+action that leaves no trace. So a pass reports three numbers beside its work - changed, read and left alone, refused -
+with the reasons counted. Not a gate: visible first, because a refusal count tells you which refusals are right only
+once you can see them.
+
+Same family as the unwired suite (rule 24) and the calendar that carried a date its own rows disproved: a mechanism that
+works correctly and leaves no evidence that it ran.
