@@ -81,17 +81,17 @@
   },
   "ABUK": {
    "code": "ABUK",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "medium",
    "tier": 1,
    "stored_range": {
-    "low": 45.41,
-    "base": 54.14,
-    "high": 78.42
+    "low": 46.79,
+    "base": 54.84,
+    "high": 77.76
    },
-   "stored_width_pct": 72.7,
+   "stored_width_pct": 66.2,
    "method": "pb",
    "base": 21.24,
    "base_date": "2026-09-30",
@@ -103,36 +103,36 @@
     "high": 3.692
    },
    "mult_source": "P/B (peers)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "EGCH",
      "multiple": 0.446,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "MFPC",
-     "multiple": 2.138,
-     "date": "2026-12-23",
+     "multiple": 2.203,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "NEDA",
-     "multiple": 2.549,
-     "date": "2026-12-23",
+     "multiple": 2.582,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "RKAZ",
-     "multiple": 3.692,
-     "date": "2026-12-23",
+     "multiple": 3.661,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "EFIC",
-     "multiple": 4.566,
-     "date": "2026-12-23",
+     "multiple": 4.586,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     }
    ],
@@ -405,17 +405,17 @@
   },
   "ACTF": {
    "code": "ACTF",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 3,
    "stored_range": {
-    "low": 1.9,
+    "low": 1.92,
     "base": 4.66,
     "high": 6.66
    },
-   "stored_width_pct": 250.5,
+   "stored_width_pct": 246.9,
    "method": "pb",
    "base": 1.77,
    "base_date": "2026-11-26",
@@ -427,7 +427,7 @@
     "high": 3.765
    },
    "mult_source": "جدول السمسرة والخدمات المالية المستخدم من المراجعة (10 شركات: الربع الأدنى 1.1175 والوسط 2.63 والربع الأعلى 3.6575 مرة)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": null,
@@ -496,17 +496,17 @@
   },
   "ADCI": {
    "code": "ADCI",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
     "low": 247.45,
-    "base": 273.42,
-    "high": 328.65
+    "base": 275.93,
+    "high": 331.34
    },
-   "stored_width_pct": 32.8,
+   "stored_width_pct": 33.9,
    "method": "pe",
    "base": 19.2417,
    "base_date": "2026-11-26",
@@ -518,18 +518,18 @@
     "high": 17.08
    },
    "mult_source": "الربع الأول 15.03 والوسيط 15.73 والربع الأعلى 16.22 مرة من 5 شركات أدوية",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "MCRO",
-     "multiple": 17.08,
-     "date": "2026-12-23",
+     "multiple": 17.22,
+     "date": "2026-12-24",
      "source": "من كارت ماكرو نفسه (1.30 على 0.07015 ربح محوّل لسنة)"
     },
     {
      "code": "RMDA",
      "multiple": 29.54,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "مكرر ربحية من جدول شركات الأدوية المقارنة (بيانات السوق، مش مؤكد بقوائم الشركة)"
     },
     {
@@ -540,14 +540,14 @@
     },
     {
      "code": "MPCI",
-     "multiple": 14.21,
-     "date": "2026-12-23",
+     "multiple": 14.34,
+     "date": "2026-12-24",
      "source": "مكرر ربحية من جدول شركات الأدوية المقارنة (بيانات السوق، مش مؤكد بقوائم الشركة)"
     },
     {
      "code": "AXPH",
-     "multiple": 11.6,
-     "date": "2026-12-23",
+     "multiple": 11.57,
+     "date": "2026-12-24",
      "source": "مكرر ربحية من جدول شركات الأدوية المقارنة (بيانات السوق، مش مؤكد بقوائم الشركة)"
     }
    ],
@@ -624,17 +624,17 @@
   },
   "ADPC": {
    "code": "ADPC",
-   "as_of": "2026-12-15",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 3,
    "stored_range": {
-    "low": 1.88,
-    "base": 2.3,
-    "high": 4.64
+    "low": 2.03,
+    "base": 2.37,
+    "high": 4.71
    },
-   "stored_width_pct": 146.8,
+   "stored_width_pct": 132.0,
    "method": "pb",
    "base": 0.6729,
    "base_date": "2026-11-26",
@@ -646,62 +646,62 @@
     "high": 6.99
    },
    "mult_source": "الربع الأدنى والوسط والربع الأعلى لمكرر القيمة الدفترية لـ 8 شركات مقيدة خسيرة (3.01 / 3.69 / 7.06 مرة)، بيانات سوق 10 ديسمبر 2026 غير مؤكدة من القوائم",
-   "mult_date": "2026-12-15",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "COSG",
      "name": null,
-     "multiple": 1.81,
-     "date": "2026-12-15",
+     "multiple": 1.92,
+     "date": "2026-12-21",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "SUGR",
      "name": null,
-     "multiple": 2.74,
-     "date": "2026-12-15",
+     "multiple": 3.08,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "DAPH",
      "name": null,
-     "multiple": 2.81,
-     "date": "2026-12-15",
+     "multiple": 2.83,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan); book value on the feed basis (dispute open)"
     },
     {
      "code": "FNAR",
      "name": null,
-     "multiple": 3.25,
-     "date": "2026-12-15",
+     "multiple": 3.37,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "RKAZ",
      "name": null,
-     "multiple": 3.59,
-     "date": "2026-12-15",
+     "multiple": 3.66,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "AIH",
      "name": null,
-     "multiple": 5.89,
-     "date": "2026-12-15",
+     "multiple": 6.08,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "MPCO",
      "name": null,
-     "multiple": 9.92,
-     "date": "2026-12-15",
+     "multiple": 9.74,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "SIPC",
      "name": null,
-     "multiple": 10.19,
-     "date": "2026-12-15",
+     "multiple": 9.96,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     }
    ],
@@ -711,17 +711,17 @@
   },
   "ADRI": {
    "code": "ADRI",
-   "as_of": "2026-12-15",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 3,
    "stored_range": {
-    "low": 1.52,
-    "base": 1.86,
-    "high": 3.75
+    "low": 1.64,
+    "base": 1.91,
+    "high": 3.81
    },
-   "stored_width_pct": 146.7,
+   "stored_width_pct": 132.3,
    "method": "pb",
    "base": 0.5436,
    "base_date": "2026-11-26",
@@ -733,7 +733,7 @@
     "high": 6.99
    },
    "mult_source": "الربع الأدنى والوسط والربع الأعلى لمكرر القيمة الدفترية لـ 8 شركات مقيدة خسيرة (3.01 / 3.69 / 7.06 مرة)، بيانات سوق 10 ديسمبر 2026 غير مؤكدة من القوائم",
-   "mult_date": "2026-12-15",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": null,
@@ -797,17 +797,17 @@
   },
   "AFDI": {
    "code": "AFDI",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 3,
    "stored_range": {
-    "low": 18.63,
+    "low": 18.83,
     "base": 56.67,
-    "high": 73.77
+    "high": 73.96
    },
-   "stored_width_pct": 296.0,
+   "stored_width_pct": 292.8,
    "method": "pb",
    "base": 19.2111,
    "base_date": "2026-11-26",
@@ -818,31 +818,31 @@
     "base": 2.95,
     "high": 3.84
    },
-   "mult_source": "أقل شركة 0.97، الوسيط 2.95، أعلى شركة 3.64 لمكرر القيمة الدفترية لـ9 شركة وساطة وخدمات مالية (بدون الأهلي للتنمية)",
-   "mult_date": "2026-12-23",
+   "mult_source": "أقل شركة 0.98، الوسيط 2.95، أعلى شركة 3.64 لمكرر القيمة الدفترية لـ9 شركة وساطة وخدمات مالية (بدون الأهلي للتنمية)",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "ASPI",
-     "multiple": 0.84,
-     "date": "2026-12-23",
+     "multiple": 0.85,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - مؤشر قديم من يونيو 2026، مش مؤكد"
     },
     {
      "code": "BTFH",
-     "multiple": 0.92,
-     "date": "2026-12-23",
+     "multiple": 0.91,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8)"
     },
     {
      "code": "HRHO",
-     "multiple": 0.97,
-     "date": "2026-12-23",
+     "multiple": 0.98,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8)"
     },
     {
      "code": "PRMH",
      "multiple": 1.39,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - مؤشر قديم من يونيو 2026، مش مؤكد"
     },
     {
@@ -853,26 +853,26 @@
     },
     {
      "code": "KWIN",
-     "multiple": 3.54,
-     "date": "2026-12-23",
+     "multiple": 3.5,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - من قوائم 9 شهور 2026"
     },
     {
      "code": "EBSC",
-     "multiple": 3.86,
-     "date": "2026-12-23",
+     "multiple": 3.91,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - من قوائم 9 شهور 2026"
     },
     {
      "code": "EOSB",
-     "multiple": 3.84,
-     "date": "2026-12-23",
+     "multiple": 3.89,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - من قوائم 9 شهور 2026"
     },
     {
      "code": "GRCA",
-     "multiple": 3.87,
-     "date": "2026-12-23",
+     "multiple": 3.85,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - مؤشر قديم من يونيو 2026، مش مؤكد"
     }
    ],
@@ -1292,17 +1292,17 @@
   },
   "ALUM": {
    "code": "ALUM",
-   "as_of": "2026-12-15",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
-    "low": 8.03,
-    "base": 9.52,
-    "high": 17.27
+    "low": 9.02,
+    "base": 9.88,
+    "high": 17.83
    },
-   "stored_width_pct": 115.1,
+   "stored_width_pct": 97.7,
    "method": "pb",
    "base": 2.9299,
    "base_date": "2026-11-26",
@@ -1314,60 +1314,60 @@
     "high": 6.176
    },
    "mult_source": "الربع الأول 2.91 والوسيط 3.50 والربع الأعلى 6.11 مرة من 9 شركات أرباحها مش بتدي مكرر ربحية قابل للاستخدام",
-   "mult_date": "2026-12-15",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "GDWA",
-     "multiple": 0.651,
-     "date": "2026-12-15",
+     "multiple": 0.659,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "COSG",
-     "multiple": 1.808,
-     "date": "2026-12-15",
+     "multiple": 1.921,
+     "date": "2026-12-21",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "SUGR",
-     "multiple": 2.741,
-     "date": "2026-12-15",
+     "multiple": 3.08,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "DAPH",
-     "multiple": 3.227,
-     "date": "2026-12-15",
+     "multiple": 3.248,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "FNAR",
-     "multiple": 3.249,
-     "date": "2026-12-15",
+     "multiple": 3.373,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "RKAZ",
-     "multiple": 3.588,
-     "date": "2026-12-15",
+     "multiple": 3.661,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "AIH",
-     "multiple": 5.894,
-     "date": "2026-12-15",
+     "multiple": 6.085,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "MPCO",
-     "multiple": 9.92,
-     "date": "2026-12-15",
+     "multiple": 9.741,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "SIPC",
-     "multiple": 10.19,
-     "date": "2026-12-15",
+     "multiple": 9.956,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     }
    ],
@@ -1494,17 +1494,17 @@
   },
   "AMIA": {
    "code": "AMIA",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
-    "low": 3.21,
-    "base": 3.43,
-    "high": 8.87
+    "low": 3.22,
+    "base": 3.42,
+    "high": 8.91
    },
-   "stored_width_pct": 176.3,
+   "stored_width_pct": 176.7,
    "method": "pb",
    "base": 3.7439,
    "base_date": "قوائم 30 سبتمبر 2026",
@@ -1516,42 +1516,42 @@
     "high": 2.3693
    },
    "mult_source": "P/B (peers)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "NARE",
-     "multiple": 0.695,
-     "date": "2026-12-23",
+     "multiple": 0.688,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "ASPI",
-     "multiple": 0.841,
-     "date": "2026-12-23",
+     "multiple": 0.847,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "VLMRA",
-     "multiple": 0.903,
-     "date": "2026-12-23",
+     "multiple": 0.904,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "BTFH",
-     "multiple": 0.927,
-     "date": "2026-12-23",
+     "multiple": 0.923,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "ODIN",
-     "multiple": 2.85,
-     "date": "2026-12-23",
+     "multiple": 2.864,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "AIH",
-     "multiple": 6.092,
-     "date": "2026-12-23",
+     "multiple": 6.085,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     }
    ],
@@ -1769,17 +1769,17 @@
   },
   "ARAB": {
    "code": "ARAB",
-   "as_of": "2026-12-15",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 3,
    "stored_range": {
-    "low": 0.149,
-    "base": 0.165,
-    "high": 0.224
+    "low": 0.1501,
+    "base": 0.1672,
+    "high": 0.2271
    },
-   "stored_width_pct": 50.3,
+   "stored_width_pct": 51.3,
    "method": "pb",
    "base": 0.095,
    "base_date": "2026-11-26",
@@ -1791,84 +1791,84 @@
     "high": 2.5
    },
    "mult_source": "الربع الواطي 1.61، الوسيط 1.69، الربع الأعلى 2.43 لمكرر القيمة الدفترية لـ13 شركة تطوير عقاري (بدون الشركة نفسها)",
-   "mult_date": "2026-12-15",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "ELKA",
-     "multiple": 0.4,
-     "date": "2026-12-15",
+     "multiple": 0.41,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للمطورين (مراجعة pod8)، سعر إقفال 26 نوفمبر 2026"
     },
     {
      "code": "EMFD",
      "multiple": 0.86,
-     "date": "2026-12-15",
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للمطورين (مراجعة pod8)، سعر إقفال 26 نوفمبر 2026"
     },
     {
      "code": "PHDC",
-     "multiple": 1.55,
-     "date": "2026-12-15",
+     "multiple": 1.58,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للمطورين (مراجعة pod8)، سعر إقفال 26 نوفمبر 2026"
     },
     {
      "code": "AMER",
-     "multiple": 1.71,
-     "date": "2026-12-15",
+     "multiple": 1.76,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للمطورين (مراجعة pod8)، سعر إقفال 26 نوفمبر 2026"
     },
     {
      "code": "TMGH",
      "multiple": 1.74,
-     "date": "2026-12-15",
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للمطورين (مراجعة pod8)، سعر إقفال 26 نوفمبر 2026"
     },
     {
      "code": "ELSH",
-     "multiple": 1.57,
-     "date": "2026-12-15",
+     "multiple": 1.56,
+     "date": "2026-12-17",
      "source": "القايمة الموحدة للمطورين (مراجعة pod8)، سعر إقفال 26 نوفمبر 2026"
     },
     {
      "code": "OCDI",
-     "multiple": 1.72,
-     "date": "2026-12-15",
+     "multiple": 1.75,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للمطورين (مراجعة pod8)، سعر إقفال 26 نوفمبر 2026"
     },
     {
      "code": "ORHD",
-     "multiple": 1.82,
-     "date": "2026-12-15",
+     "multiple": 1.83,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للمطورين (مراجعة pod8)، سعر إقفال 26 نوفمبر 2026"
     },
     {
      "code": "EHDR",
-     "multiple": 1.85,
-     "date": "2026-12-15",
+     "multiple": 1.89,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للمطورين (مراجعة pod8)، سعر إقفال 26 نوفمبر 2026"
     },
     {
      "code": "OBRI",
-     "multiple": 2.4,
-     "date": "2026-12-15",
+     "multiple": 2.5,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للمطورين (مراجعة pod8)، سعر إقفال 26 نوفمبر 2026"
     },
     {
      "code": "ZMID",
      "multiple": 2.39,
-     "date": "2026-12-15",
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للمطورين (مراجعة pod8)، سعر إقفال 26 نوفمبر 2026"
     },
     {
      "code": "HELI",
-     "multiple": 2.36,
-     "date": "2026-12-15",
+     "multiple": 2.43,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للمطورين (مراجعة pod8)، سعر إقفال 26 نوفمبر 2026"
     },
     {
      "code": "ROTO",
-     "multiple": 3.21,
-     "date": "2026-12-15",
+     "multiple": 3.24,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للمطورين (مراجعة pod8)، سعر إقفال 26 نوفمبر 2026"
     }
    ],
@@ -1927,17 +1927,17 @@
   },
   "AREH": {
    "code": "AREH",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "medium",
    "tier": 1,
    "stored_range": {
-    "low": 0.5043,
-    "base": 0.8951,
-    "high": 1.029
+    "low": 0.5152,
+    "base": 0.8852,
+    "high": 1.019
    },
-   "stored_width_pct": 104.0,
+   "stored_width_pct": 97.8,
    "method": "pb",
    "base": 0.3045,
    "base_date": "2026-09-30",
@@ -1949,42 +1949,42 @@
     "high": 3.3793
    },
    "mult_source": "P/B (peers)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "GGCC",
-     "multiple": 1.132,
-     "date": "2026-12-23",
+     "multiple": 1.128,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "ORAS",
-     "multiple": 1.37,
-     "date": "2026-12-23",
+     "multiple": 1.407,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "IEEC",
-     "multiple": 2.514,
-     "date": "2026-12-23",
+     "multiple": 2.547,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "FNAR",
-     "multiple": 3.365,
-     "date": "2026-12-23",
+     "multiple": 3.373,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "NCCW",
-     "multiple": 4.151,
-     "date": "2026-12-23",
+     "multiple": 4.189,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "CRST",
-     "multiple": 3.384,
-     "date": "2026-12-23",
+     "multiple": 3.267,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     }
    ],
@@ -2121,17 +2121,17 @@
   },
   "ATQA": {
    "code": "ATQA",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 3,
    "stored_range": {
-    "low": 3.68,
-    "base": 5.81,
-    "high": 8.44
+    "low": 3.69,
+    "base": 5.83,
+    "high": 8.45
    },
-   "stored_width_pct": 129.3,
+   "stored_width_pct": 129.0,
    "method": "pb",
    "base": 2.1236,
    "base_date": "2026-09-30",
@@ -2143,30 +2143,30 @@
     "high": 3.9738
    },
    "mult_source": "P/B (sector peers)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "LCSW",
      "multiple": 0.596,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "CERA",
-     "multiple": 2.112,
-     "date": "2026-12-23",
+     "multiple": 2.116,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "SWDY",
-     "multiple": 3.364,
-     "date": "2026-12-23",
+     "multiple": 3.376,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     },
     {
      "code": "AMII",
-     "multiple": 5.803,
-     "date": "2026-12-23",
+     "multiple": 5.789,
+     "date": "2026-12-24",
      "source": "TradingView scanner egypt/scan (26 Nov bar)"
     }
    ],
@@ -2176,17 +2176,17 @@
   },
   "AXPH": {
    "code": "AXPH",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
-    "low": 1366.58,
-    "base": 1491.48,
-    "high": 1792.72
+    "low": 1389.67,
+    "base": 1505.13,
+    "high": 1807.41
    },
-   "stored_width_pct": 31.2,
+   "stored_width_pct": 30.1,
    "method": "pe",
    "base": 104.96,
    "base_date": "2026-11-26",
@@ -2198,18 +2198,18 @@
     "high": 17.08
    },
    "mult_source": "الربع الأول 15.00 والوسيط 16.00 والربع الأعلى 18.50 مرة من 5 شركات أدوية",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "MCRO",
-     "multiple": 17.08,
-     "date": "2026-12-23",
+     "multiple": 17.22,
+     "date": "2026-12-24",
      "source": "من كارت ماكرو نفسه (1.30 على 0.07015 ربح محوّل لسنة)"
     },
     {
      "code": "RMDA",
      "multiple": 29.54,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "مكرر ربحية من جدول شركات الأدوية المقارنة (بيانات السوق، مش مؤكد بقوائم الشركة)"
     },
     {
@@ -2220,14 +2220,14 @@
     },
     {
      "code": "ADCI",
-     "multiple": 13.02,
-     "date": "2026-12-23",
+     "multiple": 13.24,
+     "date": "2026-12-24",
      "source": "مكرر ربحية من جدول شركات الأدوية المقارنة (بيانات السوق، مش مؤكد بقوائم الشركة)"
     },
     {
      "code": "MPCI",
-     "multiple": 14.21,
-     "date": "2026-12-23",
+     "multiple": 14.34,
+     "date": "2026-12-24",
      "source": "مكرر ربحية من جدول شركات الأدوية المقارنة (بيانات السوق، مش مؤكد بقوائم الشركة)"
     }
    ],
@@ -2292,17 +2292,17 @@
   },
   "BINV": {
    "code": "BINV",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 3,
    "stored_range": {
     "low": 20.15,
-    "base": 35.34,
-    "high": 50.24
+    "base": 35.05,
+    "high": 49.95
    },
-   "stored_width_pct": 149.3,
+   "stored_width_pct": 147.9,
    "method": "pb",
    "base": 29.21,
    "base_date": "2026-11-26",
@@ -2314,18 +2314,18 @@
     "high": 1.72
    },
    "mult_source": "مكرر القيمة الدفترية من 0.69 (أقل رقم) لـ 1.69 (أعلى رقم) في شركتين، والوسيط 1.18 هو الرقم الأوسط في النطاق",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "SEIG",
-     "multiple": 1.72,
-     "date": "2026-12-23",
+     "multiple": 1.71,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "NARE",
      "multiple": 0.69,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     }
    ],
@@ -2705,7 +2705,7 @@
   },
   "CANA": {
    "code": "CANA",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
@@ -2713,9 +2713,9 @@
    "stored_range": {
     "low": 22.77,
     "base": 29.85,
-    "high": 39.72
+    "high": 39.22
    },
-   "stored_width_pct": 74.4,
+   "stored_width_pct": 72.2,
    "method": "pb",
    "base": 25.3,
    "base_date": "2026-11-26",
@@ -2727,24 +2727,24 @@
     "high": 1.57
    },
    "mult_source": "P/B x (canonical bank table, interpolated quartiles)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "FAIT",
-     "multiple": 0.65,
-     "date": "2026-12-23",
+     "multiple": 0.66,
+     "date": "2026-12-24",
      "source": "canonical QA bank P/B table v3 (unconfirmed, flagged)"
     },
     {
      "code": "SAUD",
      "multiple": 0.96,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "canonical QA bank P/B table v3"
     },
     {
      "code": "EXPA",
      "multiple": 0.84,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "canonical QA bank P/B table v3 (unconfirmed, flagged)"
     },
     {
@@ -2756,19 +2756,19 @@
     {
      "code": "ADIB",
      "multiple": 1.43,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "canonical QA bank P/B table v3"
     },
     {
      "code": "COMI",
-     "multiple": 1.7,
-     "date": "2026-12-23",
+     "multiple": 1.67,
+     "date": "2026-12-24",
      "source": "canonical QA bank P/B table v3"
     },
     {
      "code": "HDBK",
-     "multiple": 2.02,
-     "date": "2026-12-23",
+     "multiple": 2.0,
+     "date": "2026-12-24",
      "source": "canonical QA bank P/B table v3 (unconfirmed, flagged)"
     }
    ],
@@ -2807,7 +2807,7 @@
   },
   "CCRS": {
    "code": "CCRS",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "medium",
@@ -2815,9 +2815,9 @@
    "stored_range": {
     "low": 1.08,
     "base": 1.2,
-    "high": 1.28
+    "high": 1.3
    },
-   "stored_width_pct": 18.5,
+   "stored_width_pct": 20.4,
    "method": "pb",
    "base": 0.688,
    "base_date": "2026-09-30",
@@ -2829,36 +2829,36 @@
     "high": 1.858
    },
    "mult_source": "P/B (peers)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "HELI",
-     "multiple": 2.364,
-     "date": "2026-12-23",
+     "multiple": 2.429,
+     "date": "2026-12-24",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "OBRI",
-     "multiple": 2.448,
-     "date": "2026-12-23",
+     "multiple": 2.501,
+     "date": "2026-12-24",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "EHDR",
-     "multiple": 1.875,
-     "date": "2026-12-23",
+     "multiple": 1.895,
+     "date": "2026-12-24",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "ORHD",
-     "multiple": 1.841,
-     "date": "2026-12-23",
+     "multiple": 1.87,
+     "date": "2026-12-24",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "OCDI",
-     "multiple": 1.742,
-     "date": "2026-12-23",
+     "multiple": 1.748,
+     "date": "2026-12-24",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
@@ -2869,32 +2869,32 @@
     },
     {
      "code": "TMGH",
-     "multiple": 1.742,
-     "date": "2026-12-23",
+     "multiple": 1.745,
+     "date": "2026-12-24",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "AMER",
-     "multiple": 1.649,
-     "date": "2026-12-23",
+     "multiple": 1.762,
+     "date": "2026-12-24",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "PHDC",
-     "multiple": 1.569,
-     "date": "2026-12-23",
+     "multiple": 1.574,
+     "date": "2026-12-24",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "EMFD",
-     "multiple": 0.852,
-     "date": "2026-12-23",
+     "multiple": 0.856,
+     "date": "2026-12-24",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     },
     {
      "code": "ELKA",
-     "multiple": 0.403,
-     "date": "2026-12-23",
+     "multiple": 0.409,
+     "date": "2026-12-24",
      "source": "close / القيمة الدفترية من قوائم كل شركة (30 سبتمبر 2026)، والسعر من ماسح TradingView 26 نوفمبر"
     }
    ],
@@ -2904,17 +2904,17 @@
   },
   "CEFM": {
    "code": "CEFM",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 3,
    "stored_range": {
-    "low": 90.52,
-    "base": 104.25,
-    "high": 138.68
+    "low": 90.04,
+    "base": 103.25,
+    "high": 137.3
    },
-   "stored_width_pct": 53.2,
+   "stored_width_pct": 52.5,
    "method": "pe",
    "base": 9.061,
    "base_date": "2026-11-26",
@@ -2926,30 +2926,30 @@
     "high": 15.305
    },
    "mult_source": "مكرر الربحية من 10.308 (الربع الأول) لـ 16.63 (الربع الأعلى) في 4 شركات، والوسيط 12.39 هو الرقم الأوسط في النطاق",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "MILS",
-     "multiple": 22.34,
-     "date": "2026-12-23",
+     "multiple": 22.36,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "UEFM",
-     "multiple": 12.96,
-     "date": "2026-12-23",
+     "multiple": 12.75,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "SCFM",
-     "multiple": 10.05,
-     "date": "2026-12-23",
+     "multiple": 10.04,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "EDFM",
-     "multiple": 9.81,
-     "date": "2026-12-23",
+     "multiple": 9.63,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     }
    ],
@@ -2979,17 +2979,17 @@
   },
   "CFGH": {
    "code": "CFGH",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 3,
    "stored_range": {
-    "low": 0.134,
-    "base": 0.2136,
-    "high": 0.3041
+    "low": 0.1345,
+    "base": 0.2156,
+    "high": 0.3061
    },
-   "stored_width_pct": 126.9,
+   "stored_width_pct": 127.6,
    "method": "pb",
    "base": 0.1017,
    "base_date": "2026-11-26",
@@ -3000,8 +3000,8 @@
     "base": 2.1,
     "high": 2.99
    },
-   "mult_source": "الربع الأول 1.308 مرة، الوسيط 2.08 مرة، الربع الأعلى 2.94 مرة (4 شركات قابضة: OFH 0.97، ڤالمور 1.42، كردي 2.73، كاتليست 3.62؛ استيفاء خطي)",
-   "mult_date": "2026-12-23",
+   "mult_source": "الربع الأول 1.308 مرة، الوسيط 2.08 مرة، الربع الأعلى 2.94 مرة (4 شركات قابضة: OFH 0.97، ڤالمور 1.42، كردي 2.73، كاتليست 3.58؛ استيفاء خطي)",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": null,
@@ -4028,17 +4028,17 @@
   },
   "EASB": {
    "code": "EASB",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 3,
    "stored_range": {
-    "low": 1.8,
-    "base": 4.56,
-    "high": 7.11
+    "low": 1.82,
+    "base": 4.63,
+    "high": 7.13
    },
-   "stored_width_pct": 295.0,
+   "stored_width_pct": 291.8,
    "method": "pb",
    "base": 1.8523,
    "base_date": "2026-11-26",
@@ -4050,60 +4050,60 @@
     "high": 3.84
    },
    "mult_source": "أقل شركة 1.01، الوسيط 2.44، أعلى شركة 3.68 لمكرر القيمة الدفترية لـ9 شركة وساطة وخدمات مالية (بدون المصرية العربية (ثمار))",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "ASPI",
-     "multiple": 0.84,
-     "date": "2026-12-23",
+     "multiple": 0.85,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - مؤشر قديم من يونيو 2026، مش مؤكد"
     },
     {
      "code": "BTFH",
-     "multiple": 0.92,
-     "date": "2026-12-23",
+     "multiple": 0.91,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8)"
     },
     {
      "code": "HRHO",
-     "multiple": 0.97,
-     "date": "2026-12-23",
+     "multiple": 0.98,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8)"
     },
     {
      "code": "PRMH",
      "multiple": 1.39,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - مؤشر قديم من يونيو 2026، مش مؤكد"
     },
     {
      "code": "AFDI",
-     "multiple": 2.46,
-     "date": "2026-12-23",
+     "multiple": 2.5,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - من قوائم 9 شهور 2026"
     },
     {
      "code": "KWIN",
-     "multiple": 3.54,
-     "date": "2026-12-23",
+     "multiple": 3.5,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - من قوائم 9 شهور 2026"
     },
     {
      "code": "EBSC",
-     "multiple": 3.86,
-     "date": "2026-12-23",
+     "multiple": 3.91,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - من قوائم 9 شهور 2026"
     },
     {
      "code": "EOSB",
-     "multiple": 3.84,
-     "date": "2026-12-23",
+     "multiple": 3.89,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - من قوائم 9 شهور 2026"
     },
     {
      "code": "GRCA",
-     "multiple": 3.87,
-     "date": "2026-12-23",
+     "multiple": 3.85,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - مؤشر قديم من يونيو 2026، مش مؤكد"
     }
    ],
@@ -4307,17 +4307,17 @@
   },
   "EDFM": {
    "code": "EDFM",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 3,
    "stored_range": {
     "low": 433.93,
-    "base": 467.56,
-    "high": 563.71
+    "base": 463.91,
+    "high": 557.86
    },
-   "stored_width_pct": 29.9,
+   "stored_width_pct": 28.6,
    "method": "pe",
    "base": 36.557,
    "base_date": "2026-11-26",
@@ -4329,30 +4329,30 @@
     "high": 15.42
    },
    "mult_source": "مكرر الربحية من 12.55 (الربع الأول) لـ 16.75 (الربع الأعلى) في 4 شركات، والوسيط 13.79 هو الرقم الأوسط في النطاق",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "MILS",
-     "multiple": 22.34,
-     "date": "2026-12-23",
+     "multiple": 22.36,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "UEFM",
-     "multiple": 13.11,
-     "date": "2026-12-23",
+     "multiple": 12.89,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "CEFM",
-     "multiple": 12.47,
-     "date": "2026-12-23",
+     "multiple": 12.48,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "SCFM",
-     "multiple": 10.05,
-     "date": "2026-12-23",
+     "multiple": 10.04,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     }
    ],
@@ -4661,7 +4661,7 @@
   },
   "EGBE": {
    "code": "EGBE",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
@@ -4669,9 +4669,9 @@
    "stored_range": {
     "low": 0.5103,
     "base": 0.651,
-    "high": 0.8744
+    "high": 0.8662
    },
-   "stored_width_pct": 71.4,
+   "stored_width_pct": 69.7,
    "method": "pb",
    "base": 0.5517,
    "base_date": "2026-11-26",
@@ -4683,7 +4683,7 @@
     "high": 1.585
    },
    "mult_source": "جدول البنوك المستخدم من المراجعة (7 بنوك)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": null,
@@ -5422,17 +5422,17 @@
   },
   "EOSB": {
    "code": "EOSB",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 3,
    "stored_range": {
-    "low": 0.3987,
-    "base": 1.0111,
-    "high": 1.4549
+    "low": 0.4028,
+    "base": 1.0275,
+    "high": 1.4385
    },
-   "stored_width_pct": 264.9,
+   "stored_width_pct": 257.1,
    "method": "pb",
    "base": 0.411,
    "base_date": "2026-11-26",
@@ -5443,37 +5443,37 @@
     "base": 2.46,
     "high": 3.54
    },
-   "mult_source": "أقل شركة 1.01، الوسيط 2.44، أعلى شركة 3.61 لمكرر القيمة الدفترية لـ9 شركة وساطة وخدمات مالية (بدون العروبة)",
-   "mult_date": "2026-12-23",
+   "mult_source": "أقل شركة 1.03، الوسيط 2.44، أعلى شركة 3.61 لمكرر القيمة الدفترية لـ9 شركة وساطة وخدمات مالية (بدون العروبة)",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "ASPI",
-     "multiple": 0.84,
-     "date": "2026-12-23",
+     "multiple": 0.85,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - مؤشر قديم من يونيو 2026، مش مؤكد"
     },
     {
      "code": "BTFH",
-     "multiple": 0.92,
-     "date": "2026-12-23",
+     "multiple": 0.91,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8)"
     },
     {
      "code": "HRHO",
-     "multiple": 0.97,
-     "date": "2026-12-23",
+     "multiple": 0.98,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8)"
     },
     {
      "code": "PRMH",
      "multiple": 1.39,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - مؤشر قديم من يونيو 2026، مش مؤكد"
     },
     {
      "code": "AFDI",
-     "multiple": 2.46,
-     "date": "2026-12-23",
+     "multiple": 2.5,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - من قوائم 9 شهور 2026"
     },
     {
@@ -5484,20 +5484,20 @@
     },
     {
      "code": "KWIN",
-     "multiple": 3.54,
-     "date": "2026-12-23",
+     "multiple": 3.5,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - من قوائم 9 شهور 2026"
     },
     {
      "code": "EBSC",
-     "multiple": 3.86,
-     "date": "2026-12-23",
+     "multiple": 3.91,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - من قوائم 9 شهور 2026"
     },
     {
      "code": "GRCA",
-     "multiple": 3.87,
-     "date": "2026-12-23",
+     "multiple": 3.85,
+     "date": "2026-12-24",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - مؤشر قديم من يونيو 2026، مش مؤكد"
     }
    ],
@@ -5744,7 +5744,7 @@
   },
   "FAITA": {
    "code": "FAITA",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
@@ -5752,9 +5752,9 @@
    "stored_range": {
     "low": 1.37,
     "base": 1.81,
-    "high": 2.28
+    "high": 2.25
    },
-   "stored_width_pct": 66.4,
+   "stored_width_pct": 64.2,
    "method": "pb",
    "base": 1.379,
    "base_date": "2026-11-26",
@@ -5766,7 +5766,7 @@
     "high": 1.6525
    },
    "mult_source": "جدول البنوك المستخدم من المراجعة (6 بنوك بعد شيل البنك نفسه)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": null,
@@ -6211,17 +6211,17 @@
   },
   "GIHD": {
    "code": "GIHD",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
-    "low": 23.17,
-    "base": 28.09,
-    "high": 31.33
+    "low": 23.44,
+    "base": 28.5,
+    "high": 31.84
    },
-   "stored_width_pct": 35.2,
+   "stored_width_pct": 35.8,
    "method": "pe",
    "base": 2.976,
    "base_date": "2026-11-26",
@@ -6233,42 +6233,42 @@
     "high": 10.5263
    },
    "mult_source": "الربع الأول 8.37 والوسيط 9.74 والربع الأعلى 9.964 مرة من 6 شركات تطوير عقاري",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "MASR",
-     "multiple": 4.18,
-     "date": "2026-12-23",
+     "multiple": 4.249,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "OCDI",
-     "multiple": 7.429,
-     "date": "2026-12-23",
+     "multiple": 7.452,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "ZMID",
-     "multiple": 8.852,
-     "date": "2026-12-23",
+     "multiple": 9.142,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "PRDC",
-     "multiple": 10.023,
-     "date": "2026-12-23",
+     "multiple": 10.008,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "OBRI",
-     "multiple": 10.694,
-     "date": "2026-12-23",
+     "multiple": 10.927,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "UTOP",
-     "multiple": 21.12,
-     "date": "2026-12-23",
+     "multiple": 21.063,
+     "date": "2026-12-24",
      "source": "UTOP card close 80.6 (1 Dec) / statements run-rate EPS 3.8574 = 20.895"
     }
    ],
@@ -6291,14 +6291,14 @@
   },
   "GMCI": {
    "code": "GMCI",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 3,
    "stored_range": {
     "low": 0.4741,
-    "base": 0.6502,
+    "base": 0.6537,
     "high": 0.9196
    },
    "stored_width_pct": 94.0,
@@ -6313,7 +6313,7 @@
     "high": 2.56
    },
    "mult_source": "الربع الأول 1.32 مرة، الوسيط 1.84 مرة، الربع الأعلى 2.57 مرة (4 شركات قابضة: OFH 1.09، ڤالمور 1.42، كردي 2.26، كاتليست 3.48؛ استيفاء خطي)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": null,
@@ -6444,17 +6444,17 @@
   },
   "GRCA": {
    "code": "GRCA",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 1,
    "stored_range": {
-    "low": 7.66,
-    "base": 19.83,
-    "high": 27.65
+    "low": 7.74,
+    "base": 20.22,
+    "high": 27.41
    },
-   "stored_width_pct": 261.0,
+   "stored_width_pct": 254.1,
    "method": "pb",
    "base": 7.9,
    "base_date": "2026-11-26",
@@ -6466,36 +6466,36 @@
     "high": 3.5
    },
    "mult_source": "interpolated quartiles of 9 brokers-table peers (GRCA excluded from its own set)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "ASPI",
-     "multiple": 0.84,
-     "date": "2026-12-23",
+     "multiple": 0.85,
+     "date": "2026-12-24",
      "source": "جدول مقارنة شركات السمسرة"
     },
     {
      "code": "BTFH",
-     "multiple": 0.92,
-     "date": "2026-12-23",
+     "multiple": 0.91,
+     "date": "2026-12-24",
      "source": "جدول مقارنة شركات السمسرة"
     },
     {
      "code": "HRHO",
-     "multiple": 0.97,
-     "date": "2026-12-23",
+     "multiple": 0.98,
+     "date": "2026-12-24",
      "source": "جدول مقارنة شركات السمسرة"
     },
     {
      "code": "PRMH",
      "multiple": 1.39,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "جدول مقارنة شركات السمسرة"
     },
     {
      "code": "AFDI",
-     "multiple": 2.51,
-     "date": "2026-12-23",
+     "multiple": 2.56,
+     "date": "2026-12-24",
      "source": "جدول مقارنة شركات السمسرة"
     },
     {
@@ -6506,20 +6506,20 @@
     },
     {
      "code": "KWIN",
-     "multiple": 3.5,
-     "date": "2026-12-23",
+     "multiple": 3.47,
+     "date": "2026-12-24",
      "source": "جدول مقارنة شركات السمسرة"
     },
     {
      "code": "EBSC",
-     "multiple": 3.92,
-     "date": "2026-12-23",
+     "multiple": 3.97,
+     "date": "2026-12-24",
      "source": "جدول مقارنة شركات السمسرة"
     },
     {
      "code": "EOSB",
-     "multiple": 3.84,
-     "date": "2026-12-23",
+     "multiple": 3.89,
+     "date": "2026-12-24",
      "source": "جدول مقارنة شركات السمسرة"
     }
    ],
@@ -6807,17 +6807,17 @@
   },
   "HRHO": {
    "code": "HRHO",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
     "low": 36.36,
-    "base": 91.56,
-    "high": 101.24
+    "base": 90.78,
+    "high": 100.72
    },
-   "stored_width_pct": 178.4,
+   "stored_width_pct": 177.0,
    "method": "pb",
    "base": 26.16,
    "base_date": "2026-11-26",
@@ -6829,30 +6829,30 @@
     "high": 3.87
    },
    "mult_source": "interpolated quartiles of 9 canonical brokers-table peers (HRHO excluded)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "ASPI",
-     "multiple": 0.84,
-     "date": "2026-12-23",
+     "multiple": 0.85,
+     "date": "2026-12-24",
      "source": "canonical brokers table"
     },
     {
      "code": "BTFH",
-     "multiple": 0.92,
-     "date": "2026-12-23",
+     "multiple": 0.91,
+     "date": "2026-12-24",
      "source": "canonical brokers table"
     },
     {
      "code": "PRMH",
      "multiple": 1.39,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "canonical brokers table"
     },
     {
      "code": "AFDI",
-     "multiple": 2.51,
-     "date": "2026-12-23",
+     "multiple": 2.56,
+     "date": "2026-12-24",
      "source": "canonical brokers table"
     },
     {
@@ -6863,26 +6863,26 @@
     },
     {
      "code": "KWIN",
-     "multiple": 3.5,
-     "date": "2026-12-23",
+     "multiple": 3.47,
+     "date": "2026-12-24",
      "source": "canonical brokers table"
     },
     {
      "code": "EBSC",
-     "multiple": 3.92,
-     "date": "2026-12-23",
+     "multiple": 3.97,
+     "date": "2026-12-24",
      "source": "canonical brokers table"
     },
     {
      "code": "GRCA",
-     "multiple": 3.87,
-     "date": "2026-12-23",
+     "multiple": 3.85,
+     "date": "2026-12-24",
      "source": "canonical brokers table"
     },
     {
      "code": "EOSB",
-     "multiple": 4.65,
-     "date": "2026-12-23",
+     "multiple": 4.71,
+     "date": "2026-12-24",
      "source": "canonical brokers table"
     }
    ],
@@ -6976,17 +6976,17 @@
   },
   "ICID": {
    "code": "ICID",
-   "as_of": "2026-12-15",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 2,
    "stored_range": {
-    "low": 3.37,
-    "base": 3.99,
-    "high": 7.24
+    "low": 3.78,
+    "base": 4.14,
+    "high": 7.47
    },
-   "stored_width_pct": 114.8,
+   "stored_width_pct": 97.6,
    "method": "pb",
    "base": 1.228,
    "base_date": "2026-11-26",
@@ -6998,60 +6998,60 @@
     "high": 6.176
    },
    "mult_source": "الربع الأول 2.91 والوسيط 3.50 والربع الأعلى 6.11 مرة من 9 شركات أرباحها مش بتدي مكرر ربحية قابل للاستخدام",
-   "mult_date": "2026-12-15",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "GDWA",
-     "multiple": 0.651,
-     "date": "2026-12-15",
+     "multiple": 0.659,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "COSG",
-     "multiple": 1.808,
-     "date": "2026-12-15",
+     "multiple": 1.921,
+     "date": "2026-12-21",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "SUGR",
-     "multiple": 2.741,
-     "date": "2026-12-15",
+     "multiple": 3.08,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "DAPH",
-     "multiple": 3.227,
-     "date": "2026-12-15",
+     "multiple": 3.248,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "FNAR",
-     "multiple": 3.249,
-     "date": "2026-12-15",
+     "multiple": 3.373,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "RKAZ",
-     "multiple": 3.588,
-     "date": "2026-12-15",
+     "multiple": 3.661,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "AIH",
-     "multiple": 5.894,
-     "date": "2026-12-15",
+     "multiple": 6.085,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "MPCO",
-     "multiple": 9.92,
-     "date": "2026-12-15",
+     "multiple": 9.741,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     },
     {
      "code": "SIPC",
-     "multiple": 10.19,
-     "date": "2026-12-15",
+     "multiple": 9.956,
+     "date": "2026-12-24",
      "source": "مضاعف الدفاتر من مسح 26 نوفمبر 2026 (جدول الشركات المقارنة)"
     }
    ],
@@ -8123,17 +8123,17 @@
   },
   "MASR": {
    "code": "MASR",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
     "low": 9.88,
-    "base": 10.94,
-    "high": 11.57
+    "base": 11.01,
+    "high": 11.7
    },
-   "stored_width_pct": 17.1,
+   "stored_width_pct": 18.4,
    "method": "pb",
    "base": 6.29,
    "base_date": "2026-11-26",
@@ -8145,36 +8145,36 @@
     "high": 1.84
    },
    "mult_source": "interpolated quartiles of the 11-name statements-matched developers panel (self excluded where applicable)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "ELKA",
-     "multiple": 0.4,
-     "date": "2026-12-23",
+     "multiple": 0.41,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "EMFD",
-     "multiple": 0.85,
-     "date": "2026-12-23",
+     "multiple": 0.86,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "PHDC",
-     "multiple": 1.57,
-     "date": "2026-12-23",
+     "multiple": 1.58,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "AMER",
-     "multiple": 1.65,
-     "date": "2026-12-23",
+     "multiple": 1.76,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "TMGH",
      "multiple": 1.74,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
@@ -8185,32 +8185,32 @@
     },
     {
      "code": "OCDI",
-     "multiple": 1.74,
-     "date": "2026-12-23",
+     "multiple": 1.75,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "ORHD",
-     "multiple": 1.8,
-     "date": "2026-12-23",
+     "multiple": 1.83,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "EHDR",
-     "multiple": 1.87,
-     "date": "2026-12-23",
+     "multiple": 1.89,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "OBRI",
-     "multiple": 2.45,
-     "date": "2026-12-23",
+     "multiple": 2.5,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "HELI",
-     "multiple": 2.36,
-     "date": "2026-12-23",
+     "multiple": 2.43,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
@@ -8529,17 +8529,17 @@
   },
   "MEPA": {
    "code": "MEPA",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 2,
    "stored_range": {
-    "low": 0.3151,
-    "base": 0.5012,
-    "high": 0.9264
+    "low": 0.3159,
+    "base": 0.5028,
+    "high": 0.9373
    },
-   "stored_width_pct": 194.0,
+   "stored_width_pct": 196.7,
    "method": "pb",
    "base": 0.3497,
    "base_date": "2026-09-30",
@@ -8550,8 +8550,8 @@
     "base": 1.4332,
     "high": 2.6491
    },
-   "mult_source": "الربع الأول 0.91 والوسيط 1.43 والربع الأعلى 2.72 مرة من 3 شركات تغليف (MEGM (سعر 26 نوفمبر 2026) وUNIP وDTPP)؛ EPPK مستبعدة لأن التداول عليها موقوف من 10 سبتمبر 2026 وآخر تداول 9 سبتمبر 2026",
-   "mult_date": "2026-12-23",
+   "mult_source": "الربع الأول 0.91 والوسيط 1.44 والربع الأعلى 2.72 مرة من 3 شركات تغليف (MEGM (سعر 26 نوفمبر 2026) وUNIP وDTPP)؛ EPPK مستبعدة لأن التداول عليها موقوف من 10 سبتمبر 2026 وآخر تداول 9 سبتمبر 2026",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "MEGM",
@@ -8561,8 +8561,8 @@
     },
     {
      "code": "UNIP",
-     "multiple": 1.4332,
-     "date": "2026-12-23",
+     "multiple": 1.4378,
+     "date": "2026-12-24",
      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
     }
    ],
@@ -8782,17 +8782,17 @@
   },
   "MILS": {
    "code": "MILS",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 3,
    "stored_range": {
-    "low": 55.86,
+    "low": 55.58,
     "base": 62.97,
-    "high": 70.63
+    "high": 70.35
    },
-   "stored_width_pct": 26.4,
+   "stored_width_pct": 26.6,
    "method": "pe",
    "base": 5.592,
    "base_date": "2026-11-26",
@@ -8804,30 +8804,30 @@
     "high": 12.63
    },
    "mult_source": "مكرر الربحية من 10.308 (الربع الأول) لـ 13.498 (الربع الأعلى) في 4 شركات، والوسيط 11.89 هو الرقم الأوسط في النطاق",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "UEFM",
-     "multiple": 13.11,
-     "date": "2026-12-23",
+     "multiple": 12.89,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "CEFM",
-     "multiple": 12.47,
-     "date": "2026-12-23",
+     "multiple": 12.48,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "SCFM",
-     "multiple": 10.05,
-     "date": "2026-12-23",
+     "multiple": 10.04,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "EDFM",
-     "multiple": 9.81,
-     "date": "2026-12-23",
+     "multiple": 9.63,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     }
    ],
@@ -8904,17 +8904,17 @@
   },
   "MMAT": {
    "code": "MMAT",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 2,
    "stored_range": {
     "low": 1.08,
-    "base": 1.54,
-    "high": 2.37
+    "base": 1.53,
+    "high": 2.36
    },
-   "stored_width_pct": 119.4,
+   "stored_width_pct": 118.5,
    "method": "pb",
    "base": 0.485,
    "base_date": "2026-11-26",
@@ -8926,30 +8926,30 @@
     "high": 4.88
    },
    "mult_source": "الربع الأول 2.29 والوسيط 3.22 والربع الأعلى 4.98 مرة من 4 شركات فنادق",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "ELWA",
-     "multiple": 0.57,
-     "date": "2026-12-23",
+     "multiple": 0.56,
+     "date": "2026-12-24",
      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
     },
     {
      "code": "PHTV",
      "multiple": 2.78,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
     },
     {
      "code": "MHOT",
-     "multiple": 3.55,
-     "date": "2026-12-23",
+     "multiple": 3.51,
+     "date": "2026-12-24",
      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
     },
     {
      "code": "SDTI",
-     "multiple": 8.86,
-     "date": "2026-12-23",
+     "multiple": 8.9,
+     "date": "2026-12-24",
      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
     }
    ],
@@ -8965,17 +8965,17 @@
   },
   "MOED": {
    "code": "MOED",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 3,
    "stored_range": {
-    "low": 0.1107,
-    "base": 0.1375,
-    "high": 0.1624
+    "low": 0.1115,
+    "base": 0.1393,
+    "high": 0.1648
    },
-   "stored_width_pct": 46.7,
+   "stored_width_pct": 47.8,
    "method": "pe",
    "base": 0.0073,
    "base_date": "2026-11-26",
@@ -8987,7 +8987,7 @@
     "high": 22.25
    },
    "mult_source": "median (19.33) to Q3 (22.79) of 3 peers, standard percentile position 0.75 x (n-1); Q1 not used, range is median to Q3; median to Q3 is a judgment; no discount on either end",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": null,
@@ -9203,17 +9203,17 @@
   },
   "MPCO": {
    "code": "MPCO",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
-    "low": 0.3231,
-    "base": 1.1162,
-    "high": 1.798
+    "low": 0.3275,
+    "base": 1.1318,
+    "high": 1.7779
    },
-   "stored_width_pct": 456.5,
+   "stored_width_pct": 442.9,
    "method": "pb",
    "base": 0.2228,
    "base_date": "2026-11-26",
@@ -9225,24 +9225,24 @@
     "high": 8.07
    },
    "mult_source": "الأقل 1.54 والوسيط 5.27 والأعلى 8.20 مرة من 3 شركات دواجن",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "POUL",
-     "multiple": 1.45,
-     "date": "2026-12-23",
+     "multiple": 1.47,
+     "date": "2026-12-24",
      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
     },
     {
      "code": "EPCO",
-     "multiple": 5.01,
-     "date": "2026-12-23",
+     "multiple": 5.08,
+     "date": "2026-12-24",
      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
     },
     {
      "code": "ISMA",
-     "multiple": 8.07,
-     "date": "2026-12-23",
+     "multiple": 7.98,
+     "date": "2026-12-24",
      "source": "مسح 28 نوفمبر 2026 (شمعة 26 نوفمبر)، مضاعف دفتري من بيانات السوق مش مؤكد بقوائم الشركة"
     }
    ],
@@ -9622,17 +9622,17 @@
   },
   "NINH": {
    "code": "NINH",
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak",
    "tier": 3,
    "stored_range": {
-    "low": 13.21,
-    "base": 14.43,
-    "high": 15.64
+    "low": 13.95,
+    "base": 14.82,
+    "high": 15.7
    },
-   "stored_width_pct": 18.4,
+   "stored_width_pct": 12.5,
    "method": "pb",
    "base": 2.8254,
    "base_date": "2026-11-26",
@@ -9643,8 +9643,8 @@
     "base": 5.1055,
     "high": 5.537
    },
-   "mult_source": "أقل 4.674 مرة، الوسيط 4.99 مرة، أعلى 5.307 مرة (شركتين مستشفيات) على قيمة دفترية 2.8254 جنيه",
-   "mult_date": "2026-12-20",
+   "mult_source": "أقل 4.938 مرة، الوسيط 4.99 مرة، أعلى 5.307 مرة (شركتين مستشفيات) على قيمة دفترية 2.8254 جنيه",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": null,
@@ -9837,17 +9837,17 @@
   },
   "OCDI": {
    "code": "OCDI",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak_to_medium",
    "tier": 3,
    "stored_range": {
-    "low": 20.75,
-    "base": 22.51,
-    "high": 24.6
+    "low": 20.78,
+    "base": 23.24,
+    "high": 24.9
    },
-   "stored_width_pct": 18.6,
+   "stored_width_pct": 19.8,
    "method": "pb",
    "base": 13.281,
    "base_date": "2026-11-26",
@@ -9859,7 +9859,7 @@
     "high": 1.8525
    },
    "mult_source": "أقل 1.60 مرة، الوسيط 1.60 مرة، أعلى 1.91 مرة (11 شركة تطوير عقاري) على قيمة دفترية 13.281 جنيه",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": null,
@@ -10270,17 +10270,17 @@
   },
   "ORHD": {
    "code": "ORHD",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
-    "low": 8.73,
-    "base": 9.47,
-    "high": 10.26
+    "low": 8.74,
+    "base": 9.75,
+    "high": 10.38
    },
-   "stored_width_pct": 17.5,
+   "stored_width_pct": 18.8,
    "method": "pb",
    "base": 5.586,
    "base_date": "2026-11-26",
@@ -10292,36 +10292,36 @@
     "high": 1.8375
    },
    "mult_source": "interpolated quartiles of the 11-name statements-matched developers panel (self excluded where applicable)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "ELKA",
-     "multiple": 0.4,
-     "date": "2026-12-23",
+     "multiple": 0.41,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "EMFD",
      "multiple": 0.86,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "PHDC",
-     "multiple": 1.57,
-     "date": "2026-12-23",
+     "multiple": 1.58,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "AMER",
-     "multiple": 1.65,
-     "date": "2026-12-23",
+     "multiple": 1.76,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "TMGH",
      "multiple": 1.74,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
@@ -10332,26 +10332,26 @@
     },
     {
      "code": "OCDI",
-     "multiple": 1.74,
-     "date": "2026-12-23",
+     "multiple": 1.75,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "EHDR",
-     "multiple": 1.87,
-     "date": "2026-12-23",
+     "multiple": 1.89,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "OBRI",
-     "multiple": 2.45,
-     "date": "2026-12-23",
+     "multiple": 2.5,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "HELI",
-     "multiple": 2.36,
-     "date": "2026-12-23",
+     "multiple": 2.43,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
@@ -10438,17 +10438,17 @@
   },
   "PHAR": {
    "code": "PHAR",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
-    "low": 149.71,
-    "base": 189.84,
-    "high": 284.29
+    "low": 150.09,
+    "base": 189.65,
+    "high": 286.52
    },
-   "stored_width_pct": 89.9,
+   "stored_width_pct": 90.9,
    "method": "pb",
    "base": 37.15,
    "base_date": "2026-11-26",
@@ -10460,42 +10460,42 @@
     "high": 7.6525
    },
    "mult_source": "interpolated quartiles of 10 pharma-table peers (PHAR excluded)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "MIPH",
-     "multiple": 1.39,
-     "date": "2026-12-23",
+     "multiple": 1.41,
+     "date": "2026-12-24",
      "source": "canonical pharma table"
     },
     {
      "code": "RMDA",
      "multiple": 3.98,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "canonical pharma table"
     },
     {
      "code": "ADCI",
-     "multiple": 3.59,
-     "date": "2026-12-23",
+     "multiple": 3.65,
+     "date": "2026-12-24",
      "source": "canonical pharma table"
     },
     {
      "code": "MCRO",
-     "multiple": 4.18,
-     "date": "2026-12-23",
+     "multiple": 4.22,
+     "date": "2026-12-24",
      "source": "canonical pharma table"
     },
     {
      "code": "AXPH",
-     "multiple": 4.64,
-     "date": "2026-12-23",
+     "multiple": 4.63,
+     "date": "2026-12-24",
      "source": "canonical pharma table"
     },
     {
      "code": "OCPH",
-     "multiple": 6.34,
-     "date": "2026-12-23",
+     "multiple": 6.37,
+     "date": "2026-12-24",
      "source": "canonical pharma table"
     },
     {
@@ -10506,20 +10506,20 @@
     },
     {
      "code": "MPCI",
-     "multiple": 8.09,
-     "date": "2026-12-23",
+     "multiple": 8.16,
+     "date": "2026-12-24",
      "source": "canonical pharma table"
     },
     {
      "code": "SIPC",
      "multiple": 9.96,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "canonical pharma table"
     },
     {
      "code": "NIPH",
-     "multiple": 10.17,
-     "date": "2026-12-23",
+     "multiple": 10.18,
+     "date": "2026-12-24",
      "source": "canonical pharma table"
     }
    ],
@@ -11217,17 +11217,17 @@
   },
   "RREI": {
    "code": "RREI",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 3,
    "stored_range": {
     "low": 2.92,
-    "base": 3.24,
-    "high": 3.42
+    "base": 3.26,
+    "high": 3.46
    },
-   "stored_width_pct": 17.1,
+   "stored_width_pct": 18.5,
    "method": "pb",
    "base": 1.86,
    "base_date": "2026-11-26",
@@ -11238,8 +11238,8 @@
     "base": 1.74,
     "high": 1.84
    },
-   "mult_source": "أقل 1.65 مرة، الوسيط 1.80 مرة، أعلى 1.94 مرة (11 شركة تطوير عقاري) على قيمة دفترية 1.86 جنيه",
-   "mult_date": "2026-12-23",
+   "mult_source": "أقل 1.76 مرة، الوسيط 1.83 مرة، أعلى 1.94 مرة (11 شركة تطوير عقاري) على قيمة دفترية 1.86 جنيه",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": null,
@@ -11424,17 +11424,17 @@
   },
   "SCEM": {
    "code": "SCEM",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
-    "low": 36.91,
-    "base": 118.13,
-    "high": 125.26
+    "low": 37.21,
+    "base": 117.05,
+    "high": 125.57
    },
-   "stored_width_pct": 239.4,
+   "stored_width_pct": 237.5,
    "method": "pb",
    "base": 33.8,
    "base_date": "بتاريخ 30 سبتمبر 2026",
@@ -11446,24 +11446,24 @@
     "high": 3.706
    },
    "mult_source": "مكرر القيمة الدفترية من 1.07 (أقل رقم) لـ 3.923 (أعلى رقم) في 3 شركات، والوسيط 3.521 هو الرقم الأوسط في النطاق",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "MCQE",
-     "multiple": 3.706,
-     "date": "2026-12-23",
+     "multiple": 3.715,
+     "date": "2026-12-24",
      "source": "TradingView market data"
     },
     {
      "code": "MBSC",
-     "multiple": 3.495,
-     "date": "2026-12-23",
+     "multiple": 3.463,
+     "date": "2026-12-24",
      "source": "TradingView market data"
     },
     {
      "code": "SVCE",
-     "multiple": 1.092,
-     "date": "2026-12-23",
+     "multiple": 1.101,
+     "date": "2026-12-24",
      "source": "TradingView market data"
     }
    ],
@@ -11620,17 +11620,17 @@
   },
   "SEIG": {
    "code": "SEIG",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
    "tier": 2,
    "stored_range": {
-    "low": 83.53,
-    "base": 220.65,
-    "high": 342.39
+    "low": 82.68,
+    "base": 218.25,
+    "high": 344.2
    },
-   "stored_width_pct": 309.9,
+   "stored_width_pct": 316.3,
    "method": "pb",
    "base": 120.18,
    "base_date": "آخر ربع في بيانات السوق، تاريخه مش معروف",
@@ -11642,24 +11642,24 @@
     "high": 2.849
    },
    "mult_source": "مكرر القيمة الدفترية من 0.65 (أقل رقم) لـ 2.99 (أعلى رقم) في 3 شركات، والوسيط 1.915 هو الرقم الأوسط في النطاق",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "NARE",
-     "multiple": 0.695,
-     "date": "2026-12-23",
+     "multiple": 0.688,
+     "date": "2026-12-24",
      "source": "TradingView market data"
     },
     {
      "code": "BINV",
-     "multiple": 1.836,
-     "date": "2026-12-23",
+     "multiple": 1.816,
+     "date": "2026-12-24",
      "source": "TradingView market data"
     },
     {
      "code": "ODIN",
-     "multiple": 2.849,
-     "date": "2026-12-23",
+     "multiple": 2.864,
+     "date": "2026-12-24",
      "source": "TradingView market data"
     }
    ],
@@ -11669,17 +11669,17 @@
   },
   "SIPC": {
    "code": "SIPC",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "medium",
    "tier": 3,
    "stored_range": {
     "low": 1.7,
-    "base": 1.99,
-    "high": 2.71
+    "base": 1.98,
+    "high": 2.73
    },
-   "stored_width_pct": 59.4,
+   "stored_width_pct": 60.6,
    "method": "pb",
    "base": 0.4279,
    "base_date": "2026-09-30",
@@ -11691,42 +11691,42 @@
     "high": 6.34
    },
    "mult_source": "P/B (peers)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "MIPH",
-     "multiple": 1.39,
-     "date": "2026-12-23",
+     "multiple": 1.41,
+     "date": "2026-12-24",
      "source": "جدول مكررات الأدوية في بود4 (مؤرخ)"
     },
     {
      "code": "RMDA",
      "multiple": 3.98,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "جدول مكررات الأدوية في بود4 (مؤرخ)"
     },
     {
      "code": "ADCI",
-     "multiple": 3.59,
-     "date": "2026-12-23",
+     "multiple": 3.65,
+     "date": "2026-12-24",
      "source": "جدول مكررات الأدوية في بود4 (مؤرخ)"
     },
     {
      "code": "MCRO",
-     "multiple": 4.18,
-     "date": "2026-12-23",
+     "multiple": 4.22,
+     "date": "2026-12-24",
      "source": "جدول مكررات الأدوية في بود4 (مؤرخ)"
     },
     {
      "code": "AXPH",
-     "multiple": 4.64,
-     "date": "2026-12-23",
+     "multiple": 4.63,
+     "date": "2026-12-24",
      "source": "جدول مكررات الأدوية في بود4 (مؤرخ)"
     },
     {
      "code": "OCPH",
-     "multiple": 6.34,
-     "date": "2026-12-23",
+     "multiple": 6.37,
+     "date": "2026-12-24",
      "source": "جدول مكررات الأدوية في بود4 (مؤرخ)"
     },
     {
@@ -11737,14 +11737,14 @@
     },
     {
      "code": "MPCI",
-     "multiple": 8.09,
-     "date": "2026-12-23",
+     "multiple": 8.16,
+     "date": "2026-12-24",
      "source": "جدول مكررات الأدوية في بود4 (مؤرخ)"
     },
     {
      "code": "NIPH",
-     "multiple": 10.17,
-     "date": "2026-12-23",
+     "multiple": 10.18,
+     "date": "2026-12-24",
      "source": "جدول مكررات الأدوية في بود4 (مؤرخ)"
     }
    ],
@@ -11809,17 +11809,17 @@
   },
   "SMFR": {
    "code": "SMFR",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
-    "low": 488.81,
-    "base": 633.04,
-    "high": 781.7
+    "low": 501.24,
+    "base": 646.24,
+    "high": 781.27
    },
-   "stored_width_pct": 59.9,
+   "stored_width_pct": 55.9,
    "method": "pb",
    "base": 218.14,
    "base_date": "بتاريخ 30 سبتمبر 2026",
@@ -11831,42 +11831,42 @@
     "high": 3.5835
    },
    "mult_source": "مكرر القيمة الدفترية من 2.335 (الربع الأول) لـ 3.55 (الربع الأعلى) بالاستكمال في 6 شركات، والوسيط 2.916 هو الرقم الأوسط في النطاق",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "ABUK",
-     "multiple": 3.255,
-     "date": "2026-12-23",
+     "multiple": 3.343,
+     "date": "2026-12-24",
      "source": "TradingView market data"
     },
     {
      "code": "EFIC",
-     "multiple": 5.91,
-     "date": "2026-12-23",
+     "multiple": 5.936,
+     "date": "2026-12-24",
      "source": "TradingView market data"
     },
     {
      "code": "EGCH",
      "multiple": 0.523,
-     "date": "2026-12-23",
+     "date": "2026-12-24",
      "source": "TradingView market data"
     },
     {
      "code": "MFPC",
-     "multiple": 2.138,
-     "date": "2026-12-23",
+     "multiple": 2.203,
+     "date": "2026-12-24",
      "source": "TradingView market data"
     },
     {
      "code": "NEDA",
-     "multiple": 2.549,
-     "date": "2026-12-23",
+     "multiple": 2.582,
+     "date": "2026-12-24",
      "source": "TradingView market data"
     },
     {
      "code": "RKAZ",
-     "multiple": 3.693,
-     "date": "2026-12-23",
+     "multiple": 3.661,
+     "date": "2026-12-24",
      "source": "TradingView market data"
     }
    ],
@@ -12321,17 +12321,17 @@
   },
   "TMGH": {
    "code": "TMGH",
-   "as_of": "2026-12-17",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 2,
    "stored_range": {
-    "low": 74.94,
-    "base": 80.43,
-    "high": 87.62
+    "low": 76.28,
+    "base": 85.55,
+    "high": 91.4
    },
-   "stored_width_pct": 16.9,
+   "stored_width_pct": 19.8,
    "method": "pb",
    "base": 48.744,
    "base_date": "2026-11-26",
@@ -12343,30 +12343,30 @@
     "high": 1.7975
    },
    "mult_source": "interpolated quartiles of the 11-name statements-matched developers panel (self excluded where applicable)",
-   "mult_date": "2026-12-17",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "ELKA",
-     "multiple": 0.39,
-     "date": "2026-12-17",
+     "multiple": 0.41,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "EMFD",
      "multiple": 0.86,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "PHDC",
-     "multiple": 1.53,
-     "date": "2026-12-17",
+     "multiple": 1.58,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "AMER",
-     "multiple": 1.6,
-     "date": "2026-12-17",
+     "multiple": 1.76,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
@@ -12377,32 +12377,32 @@
     },
     {
      "code": "OCDI",
-     "multiple": 1.7,
-     "date": "2026-12-17",
+     "multiple": 1.75,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "ORHD",
-     "multiple": 1.79,
-     "date": "2026-12-17",
+     "multiple": 1.83,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "EHDR",
-     "multiple": 1.8,
-     "date": "2026-12-17",
+     "multiple": 1.89,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "OBRI",
-     "multiple": 2.28,
-     "date": "2026-12-17",
+     "multiple": 2.5,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
      "code": "HELI",
-     "multiple": 2.3,
-     "date": "2026-12-17",
+     "multiple": 2.43,
+     "date": "2026-12-24",
      "source": "canonical developers panel (statements-matched)"
     },
     {
@@ -12499,7 +12499,7 @@
   },
   "UBEE": {
    "code": "UBEE",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "very_weak_to_weak",
@@ -12507,9 +12507,9 @@
    "stored_range": {
     "low": 15.39,
     "base": 19.64,
-    "high": 26.37
+    "high": 26.12
    },
-   "stored_width_pct": 71.3,
+   "stored_width_pct": 69.7,
    "method": "pb",
    "base": 16.64,
    "base_date": "2026-11-26",
@@ -12521,7 +12521,7 @@
     "high": 1.585
    },
    "mult_source": "جدول البنوك المستخدم من المراجعة (7 بنوك)",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": null,
@@ -12572,17 +12572,17 @@
   },
   "UEFM": {
    "code": "UEFM",
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 3,
    "stored_range": {
-    "low": 323.72,
+    "low": 322.02,
     "base": 364.88,
-    "high": 484.05
+    "high": 484.45
    },
-   "stored_width_pct": 49.5,
+   "stored_width_pct": 50.4,
    "method": "pe",
    "base": 32.4047,
    "base_date": "2026-11-26",
@@ -12594,30 +12594,30 @@
     "high": 14.9375
    },
    "mult_source": "مكرر الربحية من 10.308 (الربع الأول) لـ 15.89 (الربع الأعلى) في 4 شركات، والوسيط 11.89 هو الرقم الأوسط في النطاق",
-   "mult_date": "2026-12-23",
+   "mult_date": "2026-12-24",
    "peers": [
     {
      "code": "MILS",
-     "multiple": 22.34,
-     "date": "2026-12-23",
+     "multiple": 22.36,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "CEFM",
-     "multiple": 12.47,
-     "date": "2026-12-23",
+     "multiple": 12.48,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "SCFM",
-     "multiple": 10.05,
-     "date": "2026-12-23",
+     "multiple": 10.04,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "EDFM",
-     "multiple": 9.81,
-     "date": "2026-12-23",
+     "multiple": 9.63,
+     "date": "2026-12-24",
      "source": "feed (TradingView scan)"
     }
    ],
