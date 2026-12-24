@@ -50,7 +50,13 @@ def flow_session_check(flow_last, need):
     if not flow_last:
         return ('flow_signal.json has no session stamp, but the signals show the %s session' % need, 1)
     if str(flow_last) < str(need):
-        return ('flow_signal.json session %s is older than the %s session the signals show: the flow signals would be published behind the prices' % (flow_last, need), 1)
+        # PAUSED, NOT BROKEN (main's ruling, 24 December 2026). The flow file is readable and says which session it
+        # holds; it is behind because the source behind it stopped answering (Starta's last official bar is
+        # 2026-11-26). A pause that keeps a workflow permanently red stops meaning "something is broken" - the red
+        # has to stay available for a genuine break. So a lag returns 2: reported with its date, the page says
+        # «موقوفة», and the run does not fail. A missing stamp still returns 1 and still fails, because that is the
+        # file saying nothing rather than saying "20 December".
+        return ('flow_signal.json session %s is older than the %s session the signals show: the flow signals are paused, not published behind the prices' % (flow_last, need), 2)
     return (None, 0)
 
 
@@ -470,9 +476,11 @@ def main():
     flow_last = str(fl.get('session') or fl.get('asof') or '') or None
     flow_need = miss[-1] if miss else as_of      # the newest session we show, the preliminary one included
     flow_msg, flow_code = flow_session_check(flow_last, flow_need)
-    flow_fresh = bool(flow_last) and flow_code == 0   # a lag or a missing stamp pauses the flow part, and fails the run at the end
+    flow_fresh = bool(flow_last) and flow_code == 0
+    flow_paused = flow_code == 2   # behind with a readable stamp: visible, not red. flow_code 1 (no stamp) still fails.
     _nf = sum(1 for v in ((load_json('flow_signal.json', {}) or {}).get('stocks') or {}).values() if isinstance(v, dict) and v.get('volumeFinal') is False)   # codes whose TradingView volume is still not final
-    flow = {'status': 'fresh' if flow_fresh else 'paused', 'last_data_date': flow_last, 'source': (('Starta history + stored TradingView closes (volume %s), institutional flow rules' % (('final' if not _nf else 'not final for %d codes' % _nf))) if 'TradingView' in str((load_json('flow_signal.json', {}) or {}).get('source')) else 'Starta (institutional flow rules)'),
+    flow = {'status': 'fresh' if flow_fresh else 'paused', 'last_data_date': flow_last,
+            'paused_since': (flow_last if flow_paused else None), 'reason': (flow_msg if flow_paused else None), 'source': (('Starta history + stored TradingView closes (volume %s), institutional flow rules' % (('final' if not _nf else 'not final for %d codes' % _nf))) if 'TradingView' in str((load_json('flow_signal.json', {}) or {}).get('source')) else 'Starta (institutional flow rules)'),
             'label_ar': None if flow_fresh else ('إشارات السيولة موقوفة: آخر بيانات %s. بتتحدث لما بيانات البورصة الرسمية توصل.' % ar_date(flow_last)) if flow_last else 'إشارات السيولة موقوفة: آخر بيانات السيولة مش معروفة. بتتحدث لما بيانات البورصة الرسمية توصل.'}
     sdate = tv_date if tv_rows else as_of
     build = {'built_at_cairo': built, 'as_of_close': as_of, 'signals_date': sdate, 'basis': 'tv_close' if tv_rows else 'official', 'official_missing': miss, 'flow': flow}
@@ -539,7 +547,10 @@ def main():
     print('as_of_close %s; ledger %d entries (%d new through %s, %d duplicate ids skipped); provisional %d (%s); flow %s; skipped %s' % (
         as_of, len(en), sum(1 for x in en if x['fired_at'] > done_through), as_of, dup, len(prov), pdate, build['flow']['status'], {d: len(v) for d, v in skipped.items()}))
     # The files are written first: the flow part is stamped paused, so the reader is told even on the run that fails.
-    if flow_msg:
+    if flow_msg and flow_paused:
+        print('FLOW PAUSED: ' + flow_msg + ' | paused_since %s | the signals tab says «موقوفة» and names that date; '
+              'this run does not fail on a pause, only on a flow file that carries no stamp' % flow_last)
+    elif flow_msg:
         print('::error::' + flow_msg)
         sys.exit(flow_code)
 
