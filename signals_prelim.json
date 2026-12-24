@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T10:21:16+02:00",
+ "generated_at": "2026-12-24T10:31:26+02:00",
  "session_date": "2026-12-24",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,12 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 37,
+ "checked": 150,
  "entries": [],
- "pending": {}
+ "pending": {
+  "ELWA|rsi30": {
+   "ut": 1798099290,
+   "n": 1
+  }
+ }
 }
