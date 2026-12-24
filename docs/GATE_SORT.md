@@ -13,14 +13,14 @@ workflows, and `--check` fails when it has drifted. A line typed by hand is a li
 
 | file | line | gate | class | why |
 | --- | --- | --- | --- | --- |
-| `.github/workflows/daily.yml` | 72 | test_ready_pages.py (first check) | reports | ready list vs page files: shape/hygiene |
-| `.github/workflows/daily.yml` | 74 | test_page_sections.py (first check) | reports | a page lost a section its peers carry: shape |
-| `.github/workflows/daily.yml` | 122 | test_ready_pages.py (second check) | reports | same gate, on the tree about to be built |
-| `.github/workflows/daily.yml` | 124 | test_page_sections.py (second check) | reports | same gate, on the tree about to be built |
-| `.github/workflows/daily.yml` | 126 | scripts/check_decision_cards.py | reports | a ready code draws no card: coverage, not a number |
-| `.github/workflows/daily.yml` | 132 | build-step suites (card status wiring, jump events, source chunks) | reports | wiring/assertions about shape, not a figure on a page |
+| `.github/workflows/daily.yml` | 91 | test_ready_pages.py (first check) | reports | ready list vs page files: shape/hygiene |
+| `.github/workflows/daily.yml` | 93 | test_page_sections.py (first check) | reports | a page lost a section its peers carry: shape |
+| `.github/workflows/daily.yml` | 153 | test_ready_pages.py (second check) | reports | same gate, on the tree about to be built |
+| `.github/workflows/daily.yml` | 155 | test_page_sections.py (second check) | reports | same gate, on the tree about to be built |
+| `.github/workflows/daily.yml` | 157 | scripts/check_decision_cards.py | reports | a ready code draws no card: coverage, not a number |
+| `.github/workflows/daily.yml` | 163 | build-step suites (card status wiring, jump events, source chunks) | reports | wiring/assertions about shape, not a figure on a page |
 | `.github/workflows/daily.yml` | 141 | scripts/card_number_basis_check.py | reports | a sentence prints a figure its card does not carry: wording; already reports (|| true) |
-| `.github/workflows/daily.yml` | 174 | scripts/publish_guard.py | numbers | the published data must not be older than the last completed session: a claim about the data itself |
+| `.github/workflows/daily.yml` | 205 | scripts/publish_guard.py | numbers | the published data must not be older than the last completed session: a claim about the data itself |
 | `.github/workflows/close-build.yml` | 61 | close_build_gate.py | precondition | decides whether the run may start: trading day, time, not built yet, scan present, no open block issue. Not a statement about data and not a report; it stops the run before anything exists to publish, which is the correct behaviour and stays as it is |
 | `.github/workflows/close-build.yml` | 121 | 2b. store closes only, before the analysis | numbers | the store commit gate: closes only, and it is the one that must not be wrong |
 | `.github/workflows/close-build.yml` | 172 | 2c2. the store's contract again, after the repair that rewrites it | numbers | the same contract as 2b, run again after the only step that rewrites the store: `store_extend_session` writes with `open(...,'w')`, so a crash in 2c can leave a truncated file on disk, steps 3-6 read it and 6b never commits `store/`. A half-written store stops the build here, before anything reads it |
