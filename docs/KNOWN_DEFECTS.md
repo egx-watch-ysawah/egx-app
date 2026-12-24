@@ -4,6 +4,32 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-24 — Two paths write the card analysis, and the after-close gate reads a date as proof that one of them ran
+
+The site has been in two states at once and both were presented as the same session: the cards are current to 23 December
+and `flow_signal.json` is at 20 December, because the only writer of the flow signal is close-build step 3 and
+close-build's body has not executed in three scheduled runs.
+
+What proves it, from the runs themselves and not from a summary:
+
+- Run 104 (2026-12-23T16:42:11Z) logged `session=2026-12-23`, `reason=store already has 2026-12-23 and the analysis is at
+  2026-12-23`, `timeok=true`. Nine steps succeeded, thirty-two were skipped. Runs 102 and 105 have the same shape. Run 106
+  declined at 21:22 Cairo, after the 21:00 cutoff, and that decline is honest.
+- The analysis for 23 December was written at 14:57 Cairo by commit df5cc74, which moved `computed_for` from 2026-12-22 to
+  2026-12-23 and rewrote `inputs.json`, `ranges.json` and `pb_reprice_skips.json` with it. No workflow run exists between
+  12:00Z and 13:30Z that day, so that commit came from a run outside Actions. Which local run it was is not recorded
+  anywhere in this repository, and this entry does not guess.
+- `signals_prelim.json` said `session_date 2026-12-23, settled false` in that commit and in every later commit that day.
+
+So a full analysis was computed on a close that had not settled, and the gate then read the date stamp it left as proof
+the after-close pass had run, and declined every later run. The guard locked the door behind work it should have refused.
+
+Partly fixed the same day: 4034d8d makes the gate run when the settle files say the session was never settled, and 45efe6c
+judges the decline so a run whose every build step was skipped cannot report success.
+
+Still open: nothing stops an analysis run outside the scheduled build from writing `computed_for` for an unsettled
+session, and the flow signal still has exactly one writer, in the build body that was not executing.
+
 ## 2026-12-21 — The news box's closed line is undated on the 10 pages that hold no items, and «في آخر 30 يوم» ages without saying so
 
 Found while answering whether a failed nightly pull can leave a page reading as current. Two separate things, both
