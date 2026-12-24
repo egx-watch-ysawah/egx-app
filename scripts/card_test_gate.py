@@ -73,6 +73,11 @@ SUITES = [
     'test_pb_ratio_on_wording',
     'test_pilot_named_band',
     'test_short_list',
+    # WIRED ON 24 DECEMBER 2026, the tenth of the ten: it needed its rewrite first. The old version named eleven codes
+    # and their dates, so it could only prove yesterday's answer was still yesterday's answer; the rewritten suite
+    # derives released and held from fairvalue/card_status.json at run time and asserts the invariants instead, so it
+    # follows the decision file rather than a list somebody has to remember to update.
+    'test_valuation_clear',
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the
