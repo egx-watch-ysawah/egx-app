@@ -3,7 +3,7 @@
   "above_range_pct": null,
   "as_of": "2026-12-15",
   "basis": "P/B (bank). BVPS 15.43 EGP = parent equity 27,779.3m EGP (consolidated 9M stmt) / 1,800m shares (count NOT read in statement; 1.8bn inferred: capital 13.6bn issued + 4.4bn paid under increase account at inferred par 10, matches feed). Peers: canonical QA bank P/B table, six banks ex EXPA at 3 December closes (CANA 1.20, COMI 1.62, CIEB 1.20, ADIB 1.42, SAUD 0.97, FAIT 0.65), interpolated quartiles q1 1.0278 / median 1.1997 / q3 1.3647.",
-  "below_range_pct": -16.5,
+  "below_range_pct": -16.7,
   "code": "EXPA",
   "confidence_ar": "ثقة ضعيفة: القوائم مقروءة من الإفصاح الرسمي، لكن عدد الأسهم مستنتج مش مقروء، وفيه زيادة رأس مال مدفوعة لسه مش مصدرة.",
   "confidence_level": "weak",
@@ -15,7 +15,7 @@
     "shares": 1800000000,
     "shares_status": "unconfirmed: not read in statement; 1.8bn inferred from capital 13.6bn issued + 4.4bn paid under capital increase (par 10 inferred) and matches feed; issued-only alternative 1.36bn"
   },
-  "headline_ar": "السهم عند 13.24 تحت أقل نطاق محسوب (15.86) بحوالي 16.5%.",
+  "headline_ar": "السهم عند 13.21 تحت أقل نطاق محسوب (15.86) بحوالي 16.7%.",
   "lines_ar": [
     "أرباح 9 شهور 2026 (نصيب مساهمي البنك): 4,827.8 مليون جنيه، بنمو حوالي 12% عن 4,313.4 مليون إجمالي نفس الفترة من 2025 (قوائم مجمعة حتى 30 سبتمبر 2026). الربع التالت لوحده 934.5 مليون، أقل بحوالي 44% من 1,666.1 مليون في الربع التالت من 2025.",
     "القيمة الدفترية للسهم 15.43 جنيه على عدد 1.8 مليار سهم (العدد مش مقروء من القوائم؛ مستنتج من رأس المال المصدر 13.6 مليار زائد 4.4 مليار مدفوعة تحت حساب زيادة رأس المال بقيمة اسمية مستنتجة 10 جنيه، وهو نفس عدد مورد البيانات)، والسعر عليها حوالي 0.86 مرة.",
@@ -88,8 +88,8 @@
     "status": "paid under capital increase account, not yet issued as shares",
     "type": "capital increase"
   },
-  "price": 13.24,
-  "price_date": "2026-12-23",
+  "price": 13.21,
+  "price_date": "2026-12-24",
   "price_marker": "below",
   "range": {
     "low": 15.86,
