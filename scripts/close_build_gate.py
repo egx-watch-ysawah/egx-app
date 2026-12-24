@@ -6,7 +6,7 @@ does nothing, while a run that is only the missing analysis is allowed); tv_clos
 Cron is UTC and Cairo changes offset, so the workflow fires at both possible UTC times and this gate keeps only the right one. Env FAKE_NOW (ISO, Cairo) is for tests.
 A workflow_dispatch (a person choosing to run it) is exempt from both bounds of the window: the 16:40 EARLIEST and the 21:00 LATEST. That window stops an automatic build from firing at the wrong hour, not a person from running one deliberately. The trading day, the store and the scan conditions still apply, and the final-close rule still decides whether the data may publish. When a bound is skipped the reason says so, and by which trigger.
 Usage: python3 scripts/close_build_gate.py [--root .]"""
-import argparse, datetime, json, os, sys
+import argparse, datetime, json, os, re, sys
 from zoneinfo import ZoneInfo
 CAIRO = ZoneInfo('Africa/Cairo'); EARLIEST = datetime.time(16, 40); LATEST = datetime.time(21, 0); MIN_SCAN_ROWS = 20
 def analysis_date(root):
@@ -118,10 +118,55 @@ def decide_backfill(root, session, now):
                                       'the last price traded and not the close' % (d.isoformat(), day.get('built')))
     return True, d.isoformat(), ('backfill: the store ends at %s, which is the session before %s, and the scan was built '
                                  '%s with %d rows' % (top, d.isoformat(), day.get('built'), len(rows)))
+def decline_verdict(root, reason, session):
+    """What a DECLINED gate means, and whether the run may call itself a pass.
+
+    A run whose every build step is skipped reports success, and a person reads that as "nothing is wrong" (main,
+    24 December 2026: four sessions of that, 22 and 23 December among them). A decline is honest only when the gate was
+    right not to build: a non-trading day, outside the window, or a session the settle files PROVE was already built -
+    proved, not inferred from two dates matching, because two dates matching is what produced the silent days. Every
+    other decline means work that should have happened did not, and the run must go red and name it.
+
+    Returns (honest, text).
+    """
+    r = (reason or '').strip()
+    if not r:
+        return True, 'the gate produced no reason: nothing to judge here, and the gate step itself decides that run'
+    for honest in ('not a trading day', 'before 16:40 Cairo', 'after 21:00 Cairo'):
+        if r.startswith(honest):
+            return True, 'honest decline: %s' % r
+    if r.startswith('store already has'):
+        m = re.search(r'store already has (\d{4}-\d{2}-\d{2}) and the analysis is at (\d{4}-\d{2}-\d{2})', r)
+        if m:
+            top, analysis = m.group(1), m.group(2)
+            if top == analysis:
+                try:
+                    p = json.load(open(os.path.join(root, 'signals_prelim.json'), encoding='utf8'))
+                except Exception:
+                    p = {}
+                if p.get('session_date') == top and p.get('settled') is True:
+                    return True, ('honest decline: %s, and the settle files name %s as settled - the after-close pass '
+                                  'for that session ran' % (r, top))
+                return False, ('the store and the analysis both claim %s but the settle files do not record that session '
+                               'as settled: the pass that should have settled it did not run (%s)' % (top, r))
+        return False, 'a decline this check cannot account for: %s' % r
+    return False, 'the gate declined on a trading day inside the window: %s' % r
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--root', default='.')
     ap.add_argument('--backfill', default='', help='append one skipped session; validated against the store, the scan and the settlement rule')
+    ap.add_argument('--decline', action='store_true',
+                    help='judge a declined gate from GATE_RUN/GATE_SESSION/GATE_REASON and exit 1 when the decline was not honest')
     a = ap.parse_args()
+    if a.decline:
+        gate_run = (os.environ.get('GATE_RUN') or '').strip().lower()
+        if gate_run != 'false':
+            print('the gate did not decline (run=%r): nothing to judge' % gate_run)
+            return 0
+        honest, text = decline_verdict(os.path.abspath(a.root), os.environ.get('GATE_REASON', ''), os.environ.get('GATE_SESSION', ''))
+        print(('OK: ' if honest else 'FAIL: ') + text)
+        return 0 if honest else 1
     now = datetime.datetime.fromisoformat(os.environ['FAKE_NOW']).replace(tzinfo=CAIRO) if os.environ.get('FAKE_NOW') else datetime.datetime.now(CAIRO)
     run, session, reason = (decide_backfill(os.path.abspath(a.root), a.backfill, now) if a.backfill
                             else decide(os.path.abspath(a.root), now, os.environ.get('GITHUB_EVENT_NAME', '')))
@@ -137,4 +182,4 @@ def main():
     timeok = now.date().weekday() not in (4, 5) and now.date().isoformat() not in _hol and EARLIEST <= now.time() < LATEST
     out = 'run=%s\nsession=%s\nreason=%s\ntimeok=%s' % (str(run).lower(), session, reason, str(timeok).lower()); print(out)
     if os.environ.get('GITHUB_OUTPUT'): open(os.environ['GITHUB_OUTPUT'], 'a').write(out + '\n')
-if __name__ == '__main__': main()
+if __name__ == '__main__': sys.exit(main())

@@ -603,6 +603,20 @@ jobs:
           LIVE=$(curl -s "https://egx-watch-ysawah.github.io/egx-app/" | grep -o 'app.js?v=[a-z0-9]*' | head -1 || true)
           BODY="Run: $RUN"$'\n'"Failing step: ${STEP:-unknown}"$'\n'"Head commit: ${{ github.sha }}"$'\n'"Data commit: ${{ steps.commit_data.outcome }}. Card commit: ${{ steps.commit_cards.outcome }}. Price freshness gate: ${{ steps.freshness.outcome }}."$'\n'"First BEHIND line: ${BEHIND:-none}"$'\n'"The site is still serving: ${LIVE:-could not read the live page}"$'\n'"If the data commit says success, the night data is live whatever the card commit did: a held card commit leaves yesterday's cards on today's data, and the freshness gate names them. If the data commit says skipped, a step before it failed and nothing was committed."
           gh issue create --title "close-build: ${STEP:-a step} failed" --body "$BODY"
+      # A SKIP IS NOT A PASS (main, 24 December 2026). On 22 and 23 December every after-close run declined at the gate,
+      # every build step after it was skipped, and each run reported success - four sessions of a green run that built
+      # nothing, which is the one kind of failure nobody investigates. This judges the decline from the gate's own reason
+      # and goes red when the decline means work that should have happened did not: a missing post-close scan, or a
+      # session the settle files cannot prove was built. It passes only on the declines that are honest - a non-trading
+      # day, outside the window, or a session the settle files name as settled - and the honest case names that session,
+      # because two dates matching is what produced the silent days.
+      - name: A declined gate must not read as a pass
+        if: always()
+        env:
+          GATE_RUN: ${{ steps.gate.outputs.run }}
+          GATE_SESSION: ${{ steps.gate.outputs.session }}
+          GATE_REASON: ${{ steps.gate.outputs.reason }}
+        run: python3 scripts/close_build_gate.py --decline
 
   alarm:
     # THE BUILD CAN BE SKIPPED ENTIRELY, AND THAT MUST NOT BE SILENT. Everything above is one job, and that job is
