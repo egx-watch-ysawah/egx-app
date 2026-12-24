@@ -79,7 +79,13 @@ def sentences(text):
 
 
 def check_text(text, price, pdate, code=None):
-    """Every price-derived claim in one string. Returns [(what, printed, expected_or_None, kind)]."""
+    """Every price-derived claim in one string. Returns [(what, printed, expected_or_None, kind)].
+
+    `expected` is the VALUE, not the value pre-formatted to the printed precision. It used to be the formatted
+    string, and main compared the printed figure with it: EDFM's card price is 358.5, the page prints 359 (half up),
+    '%.0f' % 358.5 is '358' (half to even), and the gate failed a page that was right - on every run, which blocked
+    price-sync's commit step. A comparison belongs against the number, with the printed precision deciding the
+    tolerance; only the display formats it."""
     out = []
     for dm in re.finditer(r'(?:\u0625\u063a\u0644\u0627\u0642|\u0625\u0642\u0641\u0627\u0644)\s+(\d{1,2})\s+(\S+)\s+(\d{4})', text):
         mon = MONTHS.get(dm.group(2).strip('\u060c).'))
@@ -98,37 +104,37 @@ def check_text(text, price, pdate, code=None):
         if not m:
             continue
         lit = m.group(1)
-        out.append(('price', lit, fmt(price, lit), 'value'))
+        out.append(('price', lit, price, 'value'))
         # percent of book value, when the sentence prints the base
         for bm in re.finditer(r'\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%\s*\u0645\u0646\s+' + BOOK + r'(?:\s+' + NUM + r')?', s):
             base = num(bm.group(2)) if bm.lastindex and bm.group(2) else None
             if base:
-                out.append(('book_pct', bm.group(1), fmt(price / base * 100, bm.group(1)), 'value'))
+                out.append(('book_pct', bm.group(1), price / base * 100, 'value'))
         # a multiple of book value
         for bm in re.finditer(r'\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'\s*\u0645\u0631\u0629\s+\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629(?:\s+' + NUM + r')?', s):
             base = num(bm.group(2)) if bm.lastindex and bm.group(2) else None
             if base:
-                out.append(('book_x', bm.group(1), fmt(price / base, bm.group(1)), 'value'))
+                out.append(('book_x', bm.group(1), price / base, 'value'))
         # distance above a scenario the sentence prints as the base
         for sm in re.finditer(r'\u0645\u0646\s+\u0627\u0644\u062d\u0627\u0644\u0629\s+\u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629\s*\(' + NUM + r'[^)]*\)\s*\u0628\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%', s):
             base = num(sm.group(1))
             if base:
-                out.append(('scenario_pct', sm.group(2), fmt((price - base) / base * 100, sm.group(2)), 'value'))
+                out.append(('scenario_pct', sm.group(2), (price - base) / base * 100, 'value'))
         # The two claims the "السعر <n>" pattern cannot see, checked here with the same shape and the same
         # exemptions the sync uses (AFMC's last recorded price, ATLC's multiple beside its own price).
         if code not in EXEMPT_PRICE_CLAIM and not DATED_IN_SENTENCE.search(s):
             for pm in re.finditer(LAST_PRICE + NUM, s):
-                out.append(('last_price', pm.group(1), fmt(price, pm.group(1)), 'value'))
+                out.append(('last_price', pm.group(1), price, 'value'))
             for mm in re.finditer(MULT_AT_PRICE, s):
                 mv, pv = num(mm.group(1)), num(mm.group(2))
                 if mv and pv:
-                    out.append(('mult_at_price', mm.group(1), fmt(mv * price / pv, mm.group(1)), 'value'))
-                    out.append(('price_at_mult', mm.group(2), fmt(price, mm.group(2)), 'value'))
+                    out.append(('mult_at_price', mm.group(1), mv * price / pv, 'value'))
+                    out.append(('price_at_mult', mm.group(2), price, 'value'))
         # distance above the top of a fair-value range the sentence prints
         for rm in re.finditer(r'\(' + NUM + r'\s*\u0625\u0644\u0649\s+' + NUM + r'\)\s*\u0628\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%', s):
             high = num(rm.group(2))
             if high:
-                out.append(('range_pct', rm.group(3), fmt((price - high) / high * 100, rm.group(3)), 'value'))
+                out.append(('range_pct', rm.group(3), (price - high) / high * 100, 'value'))
     return out
 
 
@@ -206,7 +212,8 @@ def main(root, quiet=False):
         for code, price, problems in bad:
             print('FAIL %s (card price %s)' % (code, price))
             for path, what, printed, expected in problems[:6]:
-                print('   %-34s %-13s printed %-12s expected %s' % (path.replace('.stocks.' + code, ''), what, printed, expected))
+                print('   %-34s %-13s printed %-12s expected %s' % (path.replace('.stocks.' + code, ''), what, printed,
+                      ('%.6f' % expected).rstrip('0').rstrip('.') if isinstance(expected, float) else expected))
         for code in noprice:
             print('INFO %s: no price sentence in the page' % code)
     n_bad_fig = sum(len(p[2]) for p in bad)
