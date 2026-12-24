@@ -402,3 +402,22 @@ reason, and does not go red for it; the repair gets a bounded backfill (sixty se
 own last session with the guards still applied at every bar; and a gap bigger than the bound is marked STALE IN THE STORE
 with its reason and date rather than left looking like a code that was simply not extended. A reports-only gate reads the
 state file and prints the count and the names after the commit, so the number cannot go green and be forgotten.
+
+## 2026-12-24 — A search that keys on a prefix reports the object as missing
+
+Three instances in one day of the same fault: a check that cannot find the object it is looking for reports the object as
+missing, and the report is indistinguishable from a real gap.
+
+1. AJWA's method sentence was filed as an unexplained gap for six hours because the search looked for the «الطريقة:»
+   prefix. The card renders perfectly; its sentence begins «من غير نطاق:», which the component's own regex already
+   allows. The gap was in the search, not the card. «الطريقة:» looked like the name of the thing and was one of two ways
+   the sentence can begin.
+2. The served-store check whose first version passed on strings and crashed on its first live run, because its test
+   population was not its production population.
+3. The counterfactual sample drawn from a gate's own passes, so the population it measured was the population that had
+   already succeeded.
+
+The habit that fixes all three: check the OBJECT, not a label for the object. Compare each card's own `method_ar` to the
+page text rather than searching the page for a word that usually introduces it. Where a prefix is unavoidable, the check
+must name the set of prefixes it accepts, and where that set is a guess it must say the guess rather than presenting one
+prefix as the rule.
