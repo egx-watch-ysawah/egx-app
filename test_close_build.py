@@ -162,7 +162,14 @@ t('U1 a fire on a flagged price carries price_unconfirmed', rc1 == 0 and {x['cod
 t('U2 flagged fires are left out of every counter', L1['counters']['discovered_stocks'] == len({x['code'] for x in L1['entries'] if not x.get('price_unconfirmed')}) and sum(L1['counters'][k] for k in ('worked', 'failed', 'pending')) == len([x for x in L1['entries'] if not x.get('price_unconfirmed')]), L1['counters'])
 tf = [s for s in T1['signals'] if s.get('price_unconfirmed') and s['code'] in flagged]
 t('U3 their tab status_ar has قيد التأكيد and not مؤكدة', len(tf) == len(fl1) and all('قيد التأكيد' in s['status_ar'] and 'مؤكدة' not in s['status_ar'] for s in tf), [s['status_ar'] for s in tf])
-t('U4 when the flag clears the same fires count and are called confirmed', rc2 == 0 and not fl2 and L2['counters']['discovered_stocks'] > L1['counters']['discovered_stocks'] and all('مؤكدة' in s['status_ar'] for s in T2['signals'] if s['code'] in {x['code'] for x in fl1}), (L1['counters'], L2['counters']))
+# U4 counted discovered_stocks, which is a set of distinct unflagged CODES: a code that was already in the ledger
+# from an older fire adds no code when its flag clears, so the clause could never pass on a tree where the flag
+# worked. On 24 December 2026 the run's own payload printed discovered 108 on both sides while pending moved
+# 80 -> 82, and the build was red on a clause that was measuring the wrong quantity. What the assertion means is
+# that the same FIRES are counted again, so it counts entries, not codes, and requires the rise to equal the
+# fires that were left out - which also means it cannot pass when no flag was stamped at all (len(fl1) == 0).
+_counted = lambda L: sum(L['counters'][k] for k in ('worked', 'failed', 'pending'))
+t('U4 when the flag clears the same fires count and are called confirmed', rc2 == 0 and not fl2 and len(fl1) >= 1 and _counted(L2) - _counted(L1) == len(fl1) and all('مؤكدة' in s['status_ar'] for s in T2['signals'] if s['code'] in {x['code'] for x in fl1}), (_counted(L1), _counted(L2), len(fl1), L1['counters'], L2['counters']))
 hs = open('ui2026/HomeSignals.tsx', encoding='utf8').read()
 t('U5 the Home cards: counts skip flagged fires, the price shows (قيد التأكيد)', "x.price_unconfirmed !== true) : []" in hs and "' (قيد التأكيد) '" in hs)
 cb2 = open('.github/workflows/close-build.yml').read()
