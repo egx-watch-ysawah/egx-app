@@ -270,9 +270,19 @@ def main():
     strip = lambda pp: {c: {k: v for k, v in r.items() if k not in ('ut', 'date', 'src')} for c, r in (pp or {}).items()}   # stamps alone never cause a rewrite
     if strip(old.get('prices')) == strip(prices) and age < 12:
         print('unchanged'); return
+    # THE FILE CARRIES ITS OWN EVIDENCE FOR ITS DATE (main, 24 December 2026). session_date was a claim whose proof lived
+    # in the gate that wrote it, not in the file: a reader had to trust the round rather than read it. These four numbers
+    # are that proof, computed from the rows actually published - how many the round read, how many carried the feed's own
+    # stamp for today, how many passed without one (the gate judged them today's print on the move, and the row says so
+    # with date_derived 'stale_stamp'), and the session date those rows support. A round that writes nothing leaves the
+    # previous file with its own evidence intact, honestly dated. A file written before this field existed simply does not
+    # have it, and a reader must say that rather than read a zero: absent is not zero.
+    _moved = sum(1 for v in prices.values() if v.get('date_derived') == 'stale_stamp')
+    _stamped = sum(1 for v in prices.values() if (v.get('date') or '') == today) - _moved
     write_json(os.environ.get('LIVE_OUT', 'live_prices.json'), {
         'source': 'https://scanner.tradingview.com/global/scan', 'note': 'delayed 15 minutes, single source, not real-time. has_ref false = no official close in the repo: price only, no day change.',
         'fetched_at_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'session_date': today,
+        'session_evidence': {'rows_read': len(codes), 'rows_stamped_today': _stamped, 'rows_passed_on_move': _moved, 'session_date': today},
         'count': len(prices), 'may_be_prev_session': sum(1 for v in prices.values() if v.get('may_be_prev_session')), 'with_change': sum(1 for v in prices.values() if v['has_ref']), 'last_trade': sum(1 for v in prices.values() if v.get('last_trade')), 'price_only': sum(1 for v in prices.values() if not v['has_ref']),
         'held_by_reason': dict(__import__('collections').Counter(held.values())), 'missing': missing, 'rejected': rejected, 'rejected_reasons': rejected_reasons, 'corporate_actions_applied': ca_applied, 'held_back': held, 'prev_mismatch': mism, 'prev_mismatch_reasons': mism_reasons, 'prices': prices})
     print('updated: %d priced (%d with change, %d price only), %d held back, %d missing, %d rejected, %d prev mismatch' % (
