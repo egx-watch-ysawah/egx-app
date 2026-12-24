@@ -1,0 +1,91 @@
+// The catalogue pins: every shape this app rewrites carries its ratio at the store close and its percentage computed in
+// one step. Run from the repo root: npx tsx test_v103_catalogue.mts
+// A shape that is removed from the catalogue stops being rewritten, so its assertion below fails on the untouched text.
+// The scenario guard is pinned twice: a sentence whose printed percentage is the double-rounded value of its own price
+// (the DTPP 287 that its pair gives 286) must still be repaired, and one whose percentage disagrees by more must be left
+// exactly as it is.
+import fs from 'fs';
+(globalThis as any).window = {};
+(globalThis as any).fetch = async (u: string) => { const p = String(u).split('?')[0]; return fs.existsSync(p) ? { ok: true, json: async () => JSON.parse(fs.readFileSync(p, 'utf8')) } : { ok: false }; };
+const M = await import('./multiples.ts');
+let bad = 0; const t = (n: string, c: boolean, x: any = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n, c ? '' : JSON.stringify(x)); if (!c) bad++; };
+const EPS = 7.2388, BV = 13.48, CLOSE = 52.88, DATE = '2026-12-24', SRC = 'TradingView';
+const r1 = (b: number) => (Math.round(CLOSE / b * 10) / 10).toFixed(1);
+const p0 = (b: number) => String(Math.round(Math.abs(100 * (CLOSE / b - 1))));
+const B = { eps: EPS, bvps: BV };
+const rw = (s: string) => M.rewriteSentenceAt(s, B, CLOSE, DATE, SRC, [57.32, 52.1]).text;
+const m: any = { method: 'pe', value: CLOSE / EPS, base: EPS, baseDate: '2026-11-26', close: CLOSE, closeDate: DATE, src: SRC };
+const text = (s: string) => M.rewriteText(s, m, BV);
+
+// 1. the legacy shapes, each carrying its own base
+{
+  const a = text('السعر 57.32 مقابل ربح سنة محسوب 7.2388 (النسبة 7.9)');
+  t('S1 «مقابل ربح سنة محسوب … (النسبة N)» prints close/EPS at the close', a.includes('السعر ' + CLOSE.toFixed(2)) && a.endsWith('(النسبة ' + r1(EPS) + ')'), a);
+  const b = text('السعر 57.32 مقابل قيمة دفترية 13.48 (النسبة 4.3)');
+  t('S2 «مقابل قيمة دفترية … (النسبة N)» prints close/BV at the close', b.endsWith('(النسبة ' + r1(BV) + ')'), b);
+  const c = text('(7.2388 جنيه للسهم) بيمثل حوالي 12.6% من السعر');
+  t('S3 the earnings share of price is base/close in one step', c.includes('حوالي ' + (100 * EPS / CLOSE).toFixed(1) + '% من السعر'), c);
+  const d = text('القيمة السوقية للشركة عند السعر ده حوالي 1284.0 مليون جنيه (57.32 على 22,400,000 سهم المطبوعين)');
+  t('S4 the market cap is close x shares', d.includes('حوالي ' + (CLOSE * 22400000 / 1e6).toFixed(1) + ' مليون') && d.includes(CLOSE.toFixed(2) + ' على 22,400,000'), d);
+}
+// 2. the three shapes that carried the frozen numbers, with the base printed in the sentence
+{
+  const a = rw('السعر حوالي 4.3 مرة القيمة الدفترية 13.48.');
+  t('S5 «حوالي N مرة القيمة الدفترية B» = round(close/B, 1)', a.includes('حوالي ' + r1(BV) + ' مرة القيمة الدفترية 13.48') && !a.includes('4.3 مرة'), a);
+  const b = rw('السعر حوالي 4.3 على القيمة الدفترية 13.48.');
+  t('S6 «حوالي N على القيمة الدفترية B» = round(close/B, 1)', b.includes('حوالي ' + r1(BV) + ' على القيمة الدفترية 13.48'), b);
+  const c = rw('السعر حوالي 7.9 مرة ربح السنة المحسوب 7.24.');
+  t('S7 «حوالي N مرة ربح السنة المحسوب B» = round(close/EPS, 1)', c.includes('حوالي ' + r1(EPS) + ' مرة ربح السنة المحسوب 7.24'), c);
+  const d = rw('السعر حوالي 7.9 مرة ربح السنة (7.24).');
+  t('S8 the same shape with the base in parentheses', d.includes('حوالي ' + r1(EPS) + ' مرة ربح السنة (7.24)'), d);
+}
+// 3. the card line that printed 7.4 and 4.0 at 52.10, frozen at a third price
+{
+  const s = 'السعر 52.10 (10 ديسمبر 2026) يعني حوالي 7.4 على الربح المحوّل لسنة، وحوالي 4.0 على القيمة الدفترية 13.48.';
+  const a = rw(s);
+  t('S9 the card line prints close/EPS and close/BV, and the close with its own date',
+    a.includes('السعر ' + CLOSE.toFixed(2) + ' (24 ديسمبر 2026)') && a.includes('حوالي ' + r1(EPS) + ' على الربح المحوّل لسنة') && a.includes('حوالي ' + r1(BV) + ' على القيمة الدفترية 13.48'), a);
+  t('S9b the card line is repaired although its ratios do not reproduce at its printed price (they agree with each other)', a !== s && !a.includes('7.4'), a);
+}
+// 4. the scenario guard: a drifted percentage is repaired, a disagreeing one is left alone
+{
+  const s = 'السعر 52.10 أقل من الحالة الأساسية (58.34) بحوالي -11%، وأعلى من الحالة الأصعب (44.51) بحوالي 17%، وأقل من الحالة الأحسن (77.42) بحوالي 33%، وأعلى من حالة مستوى ربح 2025 (19.21) بحوالي 171%، وأعلى من القيمة الدفترية (13.48) بحوالي 287%.';
+  const a = rw(s);
+  const want = (base: number) => 'حوالي ' + p0(base) + '%';
+  t('S10 every scenario percentage is one step from the close (' + [58.34, 44.51, 77.42, 19.21, 13.48].map(b => p0(b)).join(', ') + ')',
+    a.includes('السعر ' + CLOSE.toFixed(2)) && [58.34, 44.51, 77.42, 19.21, 13.48].every(b => a.includes(want(b))), a);
+  t('S10b the printed 287 was the double-rounded value of 286 at the printed price, and the sentence is repaired rather than skipped', a !== s && !a.includes('287%'), a);
+  t('S10c the direction words follow the close (52.88 is above the low case and below the high case)',
+    a.includes('أقل من الحالة الأساسية (58.34)') && a.includes('أعلى من الحالة الأصعب (44.51)') && a.includes('أقل من الحالة الأحسن (77.42)') && !a.includes('-11%') && a.includes('السعر 52.88'), a);
+  const wrong = 'السعر 81.70 أعلى من الحالة الأساسية (24.52) بحوالي 99%، وأعلى من حالة x (10.05، للمقارنة بس) بحوالي 713%، وأعلى من القيمة الدفترية (16.67) بحوالي 390%.';
+  t('S11 a percentage that disagrees with its own price leaves the sentence exactly as it is', M.rewriteSentenceAt(wrong, B, CLOSE, DATE, SRC, [57.32, 52.1]).text === wrong);
+}
+// 5. nothing is touched when the base in the sentence is not the stored base
+{
+  const s = 'السعر حوالي 4.3 مرة القيمة الدفترية 21.24.';
+  t('S12 a sentence whose printed base is a different book value is not relabelled', rw(s) === s, rw(s));
+}
+// 5b. the shape that names its base before the ratio, and the model clause beside it that must not move
+{
+  const a = M.rewriteSentenceAt('سعر السهم على القيمة الدفترية (15.43): السعر حوالي 0.92 مرة الدفترية، وحسابنا الأساسي حوالي 0.35 مرة.', B, CLOSE, DATE, SRC, [14.2]).text;
+  t('S13 the base-before shape prints close/printed-base, and the model clause beside it is untouched', a.includes('حوالي ' + r1(15.43) + ' مرة الدفترية') && a.includes('وحسابنا الأساسي حوالي 0.35 مرة'), a);
+  const b = M.rewriteSentenceAt('سعر السهم على القيمة الدفترية 7.20 حوالي 0.57 مرة.', B, CLOSE, DATE, SRC, [4.1]).text;
+  t('S14 the same shape with the base outside parentheses and no noun after مرة', b.includes('حوالي ' + r1(7.2) + ' مرة'), b);
+  const c = M.rewriteSentenceAt('سعر السهم على القيمة الدفترية (26.16) حوالي 1.03 مرة.', B, CLOSE, DATE, SRC, [1.0]).text;
+  t('S15 a ratio with no price and no named price to check it against is left alone', c === 'سعر السهم على القيمة الدفترية (26.16) حوالي 1.03 مرة.', c);
+}
+
+// 6. the whole card through the path the page uses
+{
+  const pb = JSON.parse(fs.readFileSync('studies_rest/studies_rest/pb/DTPP.json', 'utf8'));
+  const si = JSON.parse(fs.readFileSync('store/index.json', 'utf8')).rows.DTPP;
+  const inp = JSON.parse(fs.readFileSync('fairvalue/ui_inputs.json', 'utf8')).rows.DTPP;
+  const mm = M.multipleOf(inp, si);
+  const out = M.repricePb(pb, mm, null);
+  const all = [out.card.headline_ar, ...(out.card.lines_ar || [])].join(' | ');
+  t('C1 the pilot card reprices at the store close and nothing is left unreconciled', out.status === 'ok' && out.left.length === 0 && out.card.price === si.close && out.card.price_date === si.date, [out.status, out.left]);
+  t('C2 the card prints round(close/EPS, 1) and round(close/BV, 1) beside the close',
+    all.includes('حوالي ' + r1(inp.eps_base) + ' على الربح المحوّل لسنة') && all.includes('حوالي ' + r1(BV) + ' على القيمة الدفترية ' + BV) && all.includes('السعر ' + si.close.toFixed(2)), all);
+  t('C3 no sentence in the card still prints the old price or the old ratios', !/\b52\.10\b/.test(all) && !all.includes('7.4 على') && !all.includes('4.0 على'), all);
+}
+process.exit(bad ? 1 : 0);
