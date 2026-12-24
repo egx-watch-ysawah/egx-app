@@ -173,7 +173,12 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
     ? 'النطاق ده اتحسب على شموع واقفة عند ' + contDateAr + '، والسعر اللي بنقارن بيه مش سعر تداول، فمفيش مقارنة بينهم.'
     : 'مش متأكدين إن شموع السهم ده واصلة لآخر جلسة، فمفيش مقارنة بين النطاق والسعر دلوقتي.';
   const hlSafe = d && dHlClaim && (String((d as any).status || '') === 'no_range' || !rg) ? (rg ? '' : 'مفيش نطاق لسهم ' + String(d.code || '') + '.') : withholdBand ? '' : dHlRaw;
-  // guard: a no_range card never prints a range-method line; only the plain no-method statements (مفيش / من غير نطاق) stay
+  // guard: a no_range card never prints a range-method line; only the plain no-method statements (مفيش / من غير نطاق) stay.
+  // THE GATE IS THE BAND, NOT THE PRICE (24 December 2026). holdNo and farBelow used to suppress the method line as
+  // well, so a card with a computed band printed a reason for hiding the band and no statement of how the band was
+  // computed - AMII, UTOP, ZEOT over-range and SCFM far-below on the served page. A reader who is told why a band is
+  // not shown is owed the method of the band that was computed; a price doing something strange is a fact about the
+  // price, not about the method.
   const methodWithdrawn = (String((d as any).status || '') === 'no_range' || !rg) && !/^(الطريقة: )?(مفيش|من غير نطاق)/.test(String(d.method_ar || '').trim());
   // Two guards, two different measures, and they are not symmetric on purpose. A price ABOVE the range is
   // expensive, and the percentage guard below withholds it. A price BELOW the range is the whole reason a range
@@ -234,7 +239,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   const pending = pb ? <div className="dc-v" data-tag={rights && pb === rights ? 'pending_rights_issue' : corp && pb === corp ? 'pending_corporate_action' : 'pending_bonus_shares'}>{T(pb.pre_bonus_line_ar)}{rights && pb === rights || corp && pb === corp ? null : <span>أسهم مجانية معلنة وتاريخها لسه ماتأكدش.</span>}</div> : null;
   return <section className="dc" aria-label="ملخص القرار">{style}{head}
     <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg && !holdNo && !farBelow ? 'نطاق تقريبي' : elsewhere ? 'النطاق في الخلاصة' : withheld ? 'نطاق محتجز' : 'مفيش نطاق'}</span>{elsewhere || !tag ? null : <span className="dc-pbt w">{tag}</span>}</div>
-    {holdNo || methodWithdrawn || farBelow ? null : <p className="dc-ft" style={{ marginTop: 8 }}>{T(d.method_ar)}</p>}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.low_label ? <p className="dc-ft">الحد الأدنى: {T(mlab.low_label)}</p> : null}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.high_label ? <p className="dc-ft">الحد الأعلى: {T(mlab.high_label)}</p> : null}
+    {methodWithdrawn ? null : <p className="dc-ft" style={{ marginTop: 8 }}>{T(d.method_ar)}</p>}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.low_label ? <p className="dc-ft">الحد الأدنى: {T(mlab.low_label)}</p> : null}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.high_label ? <p className="dc-ft">الحد الأعلى: {T(mlab.high_label)}</p> : null}
     {price != null && pdt ? <div className="dc-px"><N v={price} /><small>{cw}{nt ? '، آخر إقفال عندنا ' + dateAr(pdt).split(' ').slice(1).join(' ') + (src ? ' حسب ' + src : '') + '، وتاريخ آخر تداول مش معروف' : '، ' + (prov && !holdFl ? prov.label : pl.word + pl.date)}{holdFl ? ' (قيد التأكيد)' : ''}</small>{d && typeof (d as any).feed_status_ar === 'string' && String((d as any).feed_status_ar).trim() ? <p className="dc-ft" style={{ color: '#f0b429' }}>{String((d as any).feed_status_ar)}</p> : null}</div> : null}
     {show ? <div className="dc-rg">نطاق تقريبي: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b>{U(cw)}.</div> : null}
     {pilotBandGap && show && price != null && pos ? <div className="dc-v" data-tag="band_gap" style={{ fontWeight: 600 }}>{pos === 'فوق' ? 'السعر أعلى من أعلى النطاق بحوالي ' + Math.round((price / rg.high - 1) * 100) + '%.' : pos === 'تحت' ? 'السعر أقل من أدنى النطاق بحوالي ' + Math.round((1 - price / rg.low) * 100) + '%.' : 'السعر جوه النطاق.'}</div> : null}
