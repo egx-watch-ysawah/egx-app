@@ -2,7 +2,7 @@ import { getIndex } from '../sharedidx';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { fetchEgx30Q } from '../egx30';
-import { inSessionNow, marketOpenNow, CLOSE_SETTLED, baseCloseDate } from '../feed';
+import { inSessionNow, marketOpenNow, CLOSE_SETTLED, baseCloseDate, lastPricedDate } from '../feed';
 import { xHome } from './Explain';
 import { PrelimTag } from '../prelim';
 import { MarketClock } from './MarketClock';
@@ -75,7 +75,10 @@ export function HomePanel() {
   const snapMode = liveMode && !!ixL.snap; // market closed, rows are the last snapshot against the shipped close
   const hmH = (iso: any) => { try { return new Date(iso).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } };
   const dmH = (iso: any) => { try { return new Date(iso).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } };
-  const baseD = (() => { const d = baseCloseDate((ix.rows || []).filter((r: any) => r.code !== 'VLMR').map((r: any) => r.date)); return d ? d.slice(8, 10) + '/' + d.slice(5, 7) : ''; })();
+  // The close the snapshot's change is measured from: the newest date among the index rows that carry a price (feed.lastPricedDate), not
+  // the date most rows carry. majD below stays the mode on purpose: it is a mixing guard over which rows count in breadth, not a date the
+  // reader is shown.
+  const baseD = (() => { const d = lastPricedDate((ix.rows || []).filter((r: any) => r.code !== 'VLMR')); return d ? d.slice(8, 10) + '/' + d.slice(5, 7) : ''; })();
   const tvc = tvCov(tvf, snapMode ? ixL.rows.filter((r: any) => r.live && fin(r.chg)) : []); const tvP = (old: string) => snapMode && tvAllFinalWord(ixL.rows, ixL.asof) ? tvAllFinalWord(ixL.rows, ixL.asof) : tvPhrase(tvc, old); const tvAllH = snapMode && tvc.n > 0 && tvc.n === tvc.total; // after the close, rows with a TradingView close row say "إقفال" like their stock page
   const todL = snapMode ? tvP('لقطة ' + dmH(ixL.asof)) : ixL && ixL.asof ? 'إقفال ' + dmH(ixL.asof) : 'آخر إقفال وصلنا';
   // No live layer: the 6 portfolio rows (full) can carry a newer close date than the other rows (data.json bar after Starta's last). A row whose date is not the majority date is left out of breadth, movers and leaders, so two different days are never mixed.
