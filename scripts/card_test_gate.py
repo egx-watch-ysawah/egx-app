@@ -25,6 +25,8 @@ import sys
 # The card suites. test_unavail_reasons.mts is here because it was written, passed by hand, and was never in the list:
 # a suite that is not in the list is a suite that cannot fail the build.
 SUITES = [
+    'test_engine_date_guard',   # picks its subject at run time from peer_reprice_codes.json and fails naming what each candidate said
+    'test_if_condition_numbers',   # classifies every condition number in every templated card and fails when it finds none to classify
     'test_v51_multiples',
     'test_v55_templates',
     'test_v78_rangewords',
