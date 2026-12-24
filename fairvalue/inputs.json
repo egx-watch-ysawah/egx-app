@@ -1393,9 +1393,9 @@
    "base_source": "field:eps.base",
    "base_snippet": null,
    "mult": {
-    "low": 6.3,
-    "base": 7.6,
-    "high": 8.9
+    "low": 6.6,
+    "base": 7.5,
+    "high": 7.9
    },
    "mult_source": "peer P/E on TTM EPS from filings",
    "mult_date": "2026-11-26",
@@ -3112,9 +3112,9 @@
    "base_source": "derived: equity of the bank shareholders 24,099.6m less employee share 536m, fund share 54m and the estimated 2025 employee share 696m (10% of 2025 profit 6.96bn, an estimate not printed in the statements), over 1,250m shares = 18.25 (page text QA-passed, relayed by the parent 5 Dec 22:11; not re-read from the statements here)",
    "base_snippet": null,
    "mult": {
-    "low": 0.895,
-    "base": 1.32,
-    "high": 1.57
+    "low": 0.915,
+    "base": 1.135,
+    "high": 1.4675
    },
    "mult_source": "P/B (bank table)",
    "mult_date": "2026-12-03",
@@ -3961,9 +3961,9 @@
    "base_source": "text:basis",
    "base_snippet": "P/B, BVPS 14.0538 (73.08m parent equity / 5.2m shares), refere",
    "mult": {
-    "low": 2.903,
-    "base": 3.548,
-    "high": 6.176
+    "low": 2.741,
+    "base": 3.249,
+    "high": 5.894
    },
    "mult_source": "الربع الأول 2.91 والوسيط 3.50 والربع الأعلى 6.11 مرة من 9 شركات أرباحها مش بتدي مكرر ربحية قابل للاستخدام",
    "mult_date": "2026-12-15",
@@ -7077,9 +7077,9 @@
    "base_source": "field:bvps.main",
    "base_snippet": null,
    "mult": {
-    "low": 1.69,
-    "base": 1.91,
-    "high": 2.5
+    "low": 1.57,
+    "base": 1.74,
+    "high": 2.36
    },
    "mult_source": "الربع الواطي 1.61، الوسيط 1.69، الربع الأعلى 2.43 لمكرر القيمة الدفترية لـ13 شركة تطوير عقاري (الشركة مش في المجموعة، فمفيش استبعاد)",
    "mult_date": "2026-12-15",
@@ -7957,8 +7957,8 @@
    "base_snippet": "P/B, BVPS 51.8075 (consolidated equity attributable to shareho",
    "mult": {
     "low": 2.28,
-    "base": 4.42,
-    "high": 6.55
+    "base": 4.23,
+    "high": 6.17
    },
    "mult_source": "الأقل 2.28 والوسيط 3.93 والأعلى 5.52 مرة من شركتين",
    "mult_date": "2026-12-10",
@@ -9111,9 +9111,9 @@
    "base_source": "derived:147292198 / 6000000",
    "base_snippet": "حقوق الملكية 147,292,198 جنيه على 6,000,000 سهم (قيمة اسمية 10 جنيهات) = 24.549 جنيه للسهم، بتاريخ 30 يونيو 2026",
    "mult": {
-    "low": 1.88,
-    "base": 2.61,
-    "high": 13.38
+    "low": 8.9,
+    "base": 13.7,
+    "high": 20.0
    },
    "mult_source": "الأقل 1.88 والوسيط 2.61 والأعلى 13.38 مرة من 3 شركات",
    "mult_date": "2026-11-26",
