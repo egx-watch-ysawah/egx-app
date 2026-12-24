@@ -13,6 +13,11 @@ export const noRowSentence=(c:string)=>STATUS_LABELS[c]?STATUS_LABELS[c]:NOROW_R
 export const unShort=(c:string):{short:string;full:string}|null=>guarded(c)&&STATUS_LABELS[c]&&STATUS_SHORT[c]?{short:STATUS_SHORT[c],full:STATUS_LABELS[c]}:null;
 export const unReason=(c:string,raw:string)=>guarded(c)&&STATUS_LABELS[c]?(STATUS_SHORT[c]||STATUS_LABELS[c]):raw;
 export const scopeReason='تقييم السهم ده لسه تحت المراجعة، ومش بنعرضه لحد ما يتأكد.';
+// The period label is a caption for the sentence, not a second sentence. It prints only when the sentence does not
+// already carry it, and the card prints it as its own block so it cannot run into the footer that follows. UTOP's
+// sentence already says «لفترة 9 شهور 2026 معدل سنوي», and the card printed the same words again as a bare inline
+// <small>: the served text read «معدل سنوي» then «دي قراءة تحليلية...» with nothing between them (24 December 2026).
+export const periodLine=(sentence:any,period:any)=>{const s=typeof sentence==='string'?sentence:'';const p=typeof period==='string'?period.trim():'';return p&&!s.includes(p)?p:'';};
 export function safeLegacy(d:any){return {code:d?.code,name_ar:resolveName(d?.code),price:null,price_date:'',headline_ar:scopeReason,lines_ar:[],method_ar:'',confidence_ar:'',hold_valuation:true,range:null};}
 const n=(v:any)=>typeof v==='number'&&Number.isFinite(v)&&v>0;const str=(v:any)=>typeof v==='string'?v:'';
 export const nameOf=(c:string,h?:string)=>resolveName(c,h);

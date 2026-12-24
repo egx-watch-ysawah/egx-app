@@ -52,6 +52,9 @@ for(const c of ['ACAMD','AALR','AMPI','LUTS','AFMC']){const x=G.displayCard(c,j)
  t('null-m fallback '+c+': legacy path returns safeLegacy, no price/range/headline',leg.price===null&&leg.lines_ar.length===0&&!/99|نطاق/.test(JSON.stringify(leg)));
  t('null-m fallback '+c+': card sentence has no legacy leak',!LEAK.some(l=>new RegExp('(?<![\\d.])'+l.replace(/\./g,'\\.')+'(?![\\d])').test(x.sentence)));}
 t('served DTO has no study_value/study_value_note anywhere',!/study_value|value_full|"provenance"|"derivation"|"caveats"|"filing"/.test(JSON.stringify(j)));
+t('UTOP period label is not printed twice: its sentence already carries it',G.periodLine(G.displayCard('UTOP',j).sentence,G.displayCard('UTOP',j).period)===''&&G.displayCard('UTOP',j).sentence.includes(G.displayCard('UTOP',j).period));
+t('the period label still prints for a card whose sentence does not carry it',G.periodLine('السعر 3.86 جنيه، والقيمة الدفترية 16.67.','لفترة 9 شهور 2026 معدل سنوي')==='لفترة 9 شهور 2026 معدل سنوي'&&G.periodLine('x','  ')=== ''&&G.periodLine(undefined,'لفترة 9 شهور 2026 معدل سنوي')==='لفترة 9 شهور 2026 معدل سنوي');
+t('the period label renders as its own block, never as a bare inline <small> that can run into the footer',(function(){const src=fs.readFileSync('ui2026/ClosedValuation.tsx','utf8');return src.includes('<p><small>{_pl}</small></p>')&&!src.includes('<small>{d.period}</small>')})());
 t('served UTOP figure has only value+period_display_ar',Object.keys(j.rows.UTOP.display.figure).sort().join()==='period_display_ar,value');
 t('PHGC no-row: sourced date-bound label, label only, no figure',/25 نوفمبر 2026/.test(G.noRowSentence('PHGC'))&&!/legacy|مفيش قوائم 9 شهور/.test(G.noRowSentence('PHGC'))&&G.displayCard('PHGC',j).sentence===G.noRowSentence('PHGC')&&G.displayCard('PHGC',j).state==='pending'&&!G.displayCard('PHGC',j).close);
 
