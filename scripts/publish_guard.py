@@ -297,8 +297,11 @@ def main(argv=None):
     ap.add_argument("--event", default=os.environ.get("GITHUB_EVENT_NAME") or "unknown")
     ap.add_argument("--grace-hours", type=int, default=GRACE_HOURS)
     ap.add_argument("--data-steps", default=os.environ.get("PUBLISH_GUARD_DATA_STEPS") or "", help="outcome of the refresh step, when the workflow passes it")
-    # The reverse check is report-only and its output lands in a public repository's Actions log. Counts are the
-    # default; naming the codes, and writing to the step summary, are opt-in so nobody widens the audience by accident.
+    # The reverse check BLOCKS (REVERSE_BLOCKING, line 41, used at the exit path) and its output lands in a public
+    # repository's Actions log. Counts are the default; naming the codes, and writing to the step summary, are opt-in so
+    # nobody widens the audience by accident. This comment said "report-only" for the eight days after the check started
+    # blocking: a file's own account of itself is read as true, so a comment that states the opposite of the code is
+    # worse than no comment.
     ap.add_argument("--reverse-verbose", action="store_true", help="name the lagging codes (public log) instead of counts only")
     ap.add_argument("--reverse-summary", default=None, help="path to append the reverse report to, e.g. $GITHUB_STEP_SUMMARY; off by default")
     args = ap.parse_args(argv)
