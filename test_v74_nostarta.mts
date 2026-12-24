@@ -5,7 +5,12 @@
 // The list stops mentioning Starta and the old 26/11 when live TradingView prices are current. Run from repo root: tsx test_v74_nostarta.mts
 import fs from 'fs';
 const P = fs.readFileSync('prelim.tsx', 'utf8'), I = fs.readFileSync('idx.tsx', 'utf8');
-const blk = P.slice(P.indexOf('export function IdxBlockedNote'), P.indexOf('export function IdxBlockedNote') + 1600);
+// THE WINDOW IS THE FUNCTION, NOT 1600 CHARACTERS (24 December 2026). A fixed slice ends wherever it happens to, so a
+// comment added to the function pushed the return statement out of the window and two assertions failed on a change
+// that altered no behaviour. The slice now runs to the next top-level export, which is what these assertions mean.
+const _b0 = P.indexOf('export function IdxBlockedNote');
+const _b1 = P.indexOf('\nexport function', _b0 + 10);
+const blk = P.slice(_b0, _b1 > 0 ? _b1 : P.length);
 let bad = 0; const t = (n: string, c: boolean) => { console.log((c ? 'PASS ' : 'FAIL ') + n); if (!c) bad++; };
 t('S1 IdxBlockedNote renders nothing when live prices are shown', /j\.status !== 'blocked' \|\| live\) return null/.test(blk));
 t('S2 the list passes live plus the current store date and stale count', I.includes('<IdxBlockedNote live={nShown > 0} cur={LD || undefined} stale={LD ? rows.filter'));
