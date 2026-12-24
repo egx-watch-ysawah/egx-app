@@ -40,10 +40,34 @@ SKIPK = {'code', 'name_ar', 'review_status', 'url', 'peers', 'price_date', 'as_o
 RANGE_KEPT = []
 
 def card_method(pb):
+    """The card's own multiple label decides the family; prose never does.
+
+    THE CLASSIFIER WAS READING A SENTENCE THAT SAID "NO P/E HERE" AS EVIDENCE OF A P/E (main, 24 December 2026). It took
+    the first phrase it found in method_ar and returned pe on مكرر الربحية - and a P/B card explains itself by saying
+    these companies' earnings give no P/E multiple: «9 شركات أرباحها مش بتدي مكرر ربحية». Six P/B cards were measured as
+    P/E that way, which is how their bands came to be refused as "card range is not base x printed band".
+
+    So: the label decides, and a label is present on 44 cards. Prose is read only when there is no label, and a mention
+    inside a negation is not evidence - a sentence saying there is no P/E cannot make a card a P/E card. Where both
+    families survive negation, the one named first is the basis of the band.
+    """
+    lab = str((pb.get('multiples') or {}).get('labels') or '').strip()
+    if lab:
+        if 'دفترية' in lab or 'P/B' in lab or 'BVPS' in lab: return 'pb'
+        if 'ربحية' in lab or 'P/E' in lab or 'EPS' in lab: return 'pe'
     s = pb.get('method_ar') or ''
     if 'العائد المطلوب' in s: return 'bank_model'
-    if 'مكرر ربحية' in s or 'مكرر الربحية' in s: return 'pe'
-    if 'قيمة دفترية' in s or 'مكرر الدفتر' in s: return 'pb'
+    NEG = ('مش بتدي', 'مش بيدي', 'مفيش', 'مش', 'من غير', 'بدون', 'لا ', 'غير ')
+    def live(pat):
+        return [m.start() for m in re.finditer(pat, s) if not any(n in s[max(0, m.start() - 28):m.start()] for n in NEG)]
+    pe, bk = live(r'مكرر (?:ال)?ربحية'), live(r'دفترية')
+    if pe and not bk: return 'pe'
+    if bk and not pe: return 'pb'
+    # BOTH FAMILIES SURVIVE NEGATION AND THERE IS NO LABEL: that is a decision, not a string match (main, 24 December
+    # 2026). A card that genuinely uses two multiples is a different thing from one that mentions a multiple to dismiss
+    # it, and no substring rule can tell them apart. Named 'ambiguous' so the caller refuses with a reason instead of
+    # picking whichever phrase came first in the sentence.
+    if pe and bk: return 'ambiguous'
     return None
 
 
@@ -809,6 +833,8 @@ def run(root, dry=False, survey=False):
                     if 'ومضاعفات' in (sc.get('label') or '') or ar_old in (sc.get('label') or ''):
                         sc['label'] = (sc.get('label') or '').replace(ar_old, ar_new); sc['date'] = as_of
             _cm = card_method(pb)
+            if _cm == 'ambiguous':
+                raise No('card names both a P/E and a book multiple in its prose and carries no label: the family is a decision')
             if _cm == 'bank_model' or (_cm in ('pe', 'pb') and _cm != rR.get('method') and not Pl.get('stale_band')):
                 RANGE_KEPT.append([code, _cm, rR.get('method')])
             elif Pl.get('stale_band') and _cm in ('pe', 'pb') and _cm != rR.get('method'):
