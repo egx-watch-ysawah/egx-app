@@ -4,25 +4,28 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
-## 2026-12-24 — Two paths write the card analysis, and the after-close gate reads a date as proof that one of them ran
+## 2026-12-24 — A build that died before the settle left its date stamp behind, and the gate read the stamp as proof it had finished
 
 The site has been in two states at once and both were presented as the same session: the cards are current to 23 December
-and `flow_signal.json` is at 20 December, because the only writer of the flow signal is close-build step 3 and
-close-build's body has not executed in three scheduled runs.
+and `flow_signal.json` is at 20 December, because the only writer of the flow signal is close-build step 3, and every
+scheduled run since has declined at the gate before reaching it. The cause is not two writers disagreeing. It is one
+build that wrote half its output, failed, and left a date stamp that made every later run think the work was done.
 
 What proves it, from the runs themselves and not from a summary:
 
 - Run 104 (2026-12-23T16:42:11Z) logged `session=2026-12-23`, `reason=store already has 2026-12-23 and the analysis is at
   2026-12-23`, `timeok=true`. Nine steps succeeded, thirty-two were skipped. Runs 102 and 105 have the same shape. Run 106
   declined at 21:22 Cairo, after the 21:00 cutoff, and that decline is honest.
-- The analysis for 23 December was written at 14:57 Cairo by commit df5cc74, which moved `computed_for` from 2026-12-22 to
-  2026-12-23 and rewrote `inputs.json`, `ranges.json` and `pb_reprice_skips.json` with it. No workflow run exists between
-  12:00Z and 13:30Z that day, so that commit came from a run outside Actions. Which local run it was is not recorded
-  anywhere in this repository, and this entry does not guess.
+- The analysis for 23 December was written at 2026-12-23T14:57:45Z by commit df5cc74, and the card templates six seconds
+  later by 489927b8 - the last commit in this repository whose message is the generator's own. Both came from run 101, a
+  close-build dispatched at 16:51 Cairo, which committed them and then went red at 2, 4zg, 5bg and 7a. Run 100, dispatched
+  at 16:42, did the same and failed at 6, 4zg and 7a. So the build did execute that afternoon; it died before the settle
+  step and left the analysis committed behind it.
 - `signals_prelim.json` said `session_date 2026-12-23, settled false` in that commit and in every later commit that day.
 
-So a full analysis was computed on a close that had not settled, and the gate then read the date stamp it left as proof
-the after-close pass had run, and declined every later run. The guard locked the door behind work it should have refused.
+So a full analysis was committed by a run that failed before it settled the session, and the gate then read the date
+stamp it left as proof the after-close pass had run, and declined every later run. The guard locked the door behind work
+that had not finished - and the settle, the step that makes a close final, never ran at all that day.
 
 Partly fixed the same day: 4034d8d makes the gate run when the settle files say the session was never settled, and 45efe6c
 judges the decline so a run whose every build step was skipped cannot report success.
