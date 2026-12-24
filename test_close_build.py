@@ -123,6 +123,21 @@ t('L8 the freshness gate still follows the card commit, and the card commit stil
 import pages_price_sync as _PPS, pages_price_check as _PPC
 _probes = [(14.49, '15'), (320.3, '321'), (48.2, '48.20'), (60.42, '61'), (79.19, '79.23'), (11.29, '11.37'), (99.2, '99.01')]
 _rule = [(a, b) for a, b in _probes if _PPS.same(a, b) != _PPC.same(a, b)]
+# A gate whose exit code is piped into tee is not a gate: the shell reports tee's status. On 24 December 2026 step 7a3
+# ran `page_price_vs_slim.py | tee` with no pipefail, CSAG's page printed 34.42 against a slim of 34.98, the script
+# exited 1, the step reported success, and 7b then committed the page the check had just refused.
+_cbs = open('.github/workflows/close-build.yml', encoding='utf8').read().split('\n')
+_steps, _cur = [], None
+for _l in _cbs:
+    if re.match(r'^      - name:', _l): _cur = [_l]; _steps.append(_cur)
+    elif _cur is not None: _cur.append(_l)
+_leaky = []
+for _s in _steps:
+    _blk = '\n'.join(_s)
+    if '| tee' not in _blk or 'continue-on-error: true' in _blk or 'set -o pipefail' in _blk: continue
+    for _l in _s:
+        if re.search(r'python3 .*\|\s*tee', _l) and '|| true' not in _l: _leaky.append(_s[0].strip()[:60] + ' :: ' + _l.strip()[:80])
+t('L10 a gating command piped into tee carries pipefail (a gate whose exit code is swallowed is not a gate)', not _leaky, _leaky)
 t('L9 the page sync and the page check use one rounding rule (the check reports what the sync refuses to keep)',
   not _rule and not _PPS.same(79.19, '79.23') and not _PPS.same(320.3, '321') and _PPS.same(48.2, '48.20'), _rule)
 # provenance, final volume, settle

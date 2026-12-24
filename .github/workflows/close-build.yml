@@ -522,6 +522,7 @@ jobs:
       - name: "7a3. Page prices against the slim (gating: a page that prints a price the app does not hold fails the build)"
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
+          set -o pipefail   # the default shell has no pipefail: without it this gate's exit 1 is swallowed by tee. On 24 December 2026 CSAG's page printed 34.42 against a slim of 34.98, this script exited 1, the step reported success, and 7b committed the page the check had just refused
           python3 scripts/page_price_vs_slim.py . | tee /tmp/page_price_vs_slim.txt
           { echo '### Page prices against the slim'; grep -E '^pages ' /tmp/page_price_vs_slim.txt || true; grep -E '^DIFFERS' /tmp/page_price_vs_slim.txt | head -5 || true; } >> "$GITHUB_STEP_SUMMARY"
       # REPORTS ONLY, on purpose, and the count is in the build output so a green build states it: no check in this
