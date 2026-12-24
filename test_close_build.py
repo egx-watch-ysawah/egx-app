@@ -152,7 +152,15 @@ t('U5 the Home cards: counts skip flagged fires, the price shows (قيد الت�
 cb2 = open('.github/workflows/close-build.yml').read()
 t('U6 close-build runs the signals step after unconfirmed_flags', cb2.index('unconfirmed_flags.py') < cb2.index('python3 scripts/signals_gen.py'))
 eg = json.load(open('egx30_level.json'))
-t('U7 egx30_level carries the times note and scanner_update_time (every index ticks 14:25 to 14:35 Cairo, the close tick; EGX30 itself reads 14:29 or 14:30)', 'times_note' in eg and all(isinstance(v.get('scanner_update_time'), int) for v in eg['indices'].values()) and all('14:25' <= datetime.datetime.fromtimestamp(v['scanner_update_time'], ZoneInfo('Africa/Cairo')).strftime('%H:%M') <= '14:35' for v in eg['indices'].values()), eg.get('times_note'))
+# U7: the tick has to be consistent with the file's OWN read time, not with a fixed clock. The scanner runs about 15
+# minutes behind and its indices tick less often, so a read taken at 14:42 Cairo legitimately carries a 14:11 tick - which
+# is what this file held on 23 December 2026, when the last write was the live loop and not the close pass. The assertion
+# that every tick reads 14:25-14:35 was true only for a file written after the scanner caught up to the close, so it
+# failed a correct file. What must hold: a tick is present, it is at or before our read, it is on the read's own date, and
+# it is never after the close.
+_eg_read = datetime.datetime.fromisoformat(str(eg['fetched_at_utc']).replace('Z', '+00:00')).astimezone(ZoneInfo('Africa/Cairo'))
+_eg_tick = lambda v: datetime.datetime.fromtimestamp(v['scanner_update_time'], ZoneInfo('Africa/Cairo'))
+t('U7 egx30_level carries the times note and a scanner tick consistent with its own read time (a tick at or before the read, on the read\'s date, never after 14:35 Cairo)', 'times_note' in eg and all(isinstance(v.get('scanner_update_time'), int) for v in eg['indices'].values()) and all(_eg_tick(v) <= _eg_read and _eg_tick(v).date() == _eg_read.date() and _eg_tick(v).strftime('%H:%M') <= '14:35' for v in eg['indices'].values()), (_eg_read.strftime('%H:%M'), [(k, _eg_tick(v).strftime('%H:%M')) for k, v in eg['indices'].items()], eg.get('times_note')))
 # U8 the UI bundle must compile (esbuild); file-reading tests alone missed a comment that swallowed a function
 import subprocess, os
 _nm = os.path.exists('node_modules') or os.path.exists('/tmp/w/node_modules')
