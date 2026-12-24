@@ -103,13 +103,75 @@ def main(root, fix=False):
                 sm = (float(mm['low']), float(mm['base']), float(mm['high']))
             except Exception:
                 continue
-            if max(abs(a - b) for a, b in zip(cm, sm)) / max(1e-9, abs(cm[1])) > 0.01:
+            # A multiple is printed to two decimals, so two surfaces that agree differ in the third: 0.9925 against
+            # 0.99 is 0.25% and 0.3689 against 0.36 is 2.4%. Compared at 2%, which is display scale for every multiple
+            # in the file and still an order of magnitude below a different peer set (SAUD's was 4.2x).
+            if max(abs(a - b) for a, b in zip(cm, sm)) / max(1e-9, abs(cm[1])) > 0.02:
                 _mc.append('%s %s mult %s is not the card\'s multiples %s' % (c_, name, sm, tuple(round(x, 3) for x in cm)))
                 break
     if _mc:
         print('WARN %d row(s) carry multiples the card does not print: %s' % (len(_mc), ', '.join(sorted({x.split()[0] for x in _mc}))))
         for x in _mc[:40]:
             print('  WARN ' + x)
+    # NO MULTIPLE MAY BE FITTED TO THE PRICE (main, 24 December 2026). SAUD's row carries base 5.5 (its EPS) and a low
+    # multiple of 4.19: 5.5 x 4.19 = 23.05 against a close of 23.09, to 0.2%. A multiple chosen so that the band lands on
+    # today's price is not a reading from peers, it is a mirror of the price, and it is indistinguishable from a real
+    # peer multiple until someone multiplies it. Named here so it cannot be written again unnoticed; not fixed here,
+    # because SAUD's row is a different valuation family and that is a rebuild, not a correction.
+    _fit = []
+    for p_ in cards:
+        try:
+            d_ = json.load(open(p_, encoding='utf-8'))
+        except Exception:
+            continue
+        c_ = d_.get('code') or os.path.basename(p_)[:-5]
+        row_ = (_R2.get(c_) or {})
+        i_ = (_I.get(c_) or {}) if os.path.exists(ip) else {}
+        base_ = row_.get('base') if isinstance(row_.get('base'), (int, float)) else i_.get('base')
+        mm_ = row_.get('mult') or i_.get('mult') or {}
+        price_ = d_.get('price') if isinstance(d_.get('price'), (int, float)) else row_.get('price')
+        try:
+            for k_ in ('low', 'base', 'high'):
+                b_, m_, pr_ = float(base_), float(mm_[k_]), float(price_)
+                if pr_ > 0 and abs(b_ * m_ - pr_) / pr_ < 0.003:
+                    _fit.append('%s mult.%s %s x base %s = %s, today\'s close %s (%.2f%% away)'
+                                % (c_, k_, m_, b_, round(b_ * m_, 4), pr_, 100 * abs(b_ * m_ - pr_) / pr_))
+                    break
+        except Exception:
+            continue
+    if _fit:
+        print('WARN %d row(s) carry a multiple that lands on today\'s price: %s' % (len(_fit), ', '.join(x.split()[0] for x in _fit)))
+        for x in _fit[:20]:
+            print('  WARN fitted-to-price ' + x)
+
+    # A BAND COMPUTED BEFORE ITS CARD'S PEER SET CHANGED (main, 24 December 2026). A card shows its peers, its peers give
+    # its multiples, and the band must be those multiples times the base. When the peer set is re-chosen the band is left
+    # on the old one and the reader gets a band built from multiples his card no longer prints - eight of the 29 today,
+    # band mult_date 8 Dec against card as_of 15 Dec. WARN until the band is derived from the card in the card build, then
+    # this becomes a FAIL in the same commit; a bare date comparison before that would fail every card rebuilt after its
+    # band, which is a red that means nothing and someone would loosen it.
+    _stale = []
+    for p_ in cards:
+        try:
+            d_ = json.load(open(p_, encoding='utf-8'))
+        except Exception:
+            continue
+        c_ = d_.get('code') or os.path.basename(p_)[:-5]
+        if not isinstance((_R2.get(c_) or {}).get('range'), dict):
+            continue  # no band printed: nothing to be stale, the card is the only surface there is
+        a_, md_ = str(d_.get('as_of') or ''), str((_R2.get(c_) or {}).get('mult_date') or '')
+        if not a_ or not md_ or md_ >= a_:
+            continue
+        cm_, sm_ = (d_.get('multiples') or {}), ((_R2.get(c_) or {}).get('mult') or {})
+        try:
+            differ = max(abs(float(cm_[k]) - float(sm_[k])) / max(1e-9, abs(float(cm_[k]))) for k in ('low', 'base', 'high')) > 0.02
+        except Exception:
+            differ = False
+        if differ:
+            _stale.append('%s band mult_date %s, card as_of %s' % (c_, md_, a_))
+    if _stale:
+        print('WARN %d band(s) were computed before the card\'s peer set changed: %s' % (len(_stale), ', '.join(x.split()[0] for x in _stale)))
+
     rp = os.path.join(root, 'fairvalue/ranges.json')
     if os.path.exists(rp):
         raw = open(rp, encoding='utf-8').read(); R = json.loads(raw); rows = R.get('rows') or {}
