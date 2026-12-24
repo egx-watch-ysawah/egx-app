@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T12:42:52+02:00",
+ "generated_at": "2026-12-24T12:52:55+02:00",
  "session_date": "2026-12-24",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -15,17 +15,30 @@
  "checked": 214,
  "entries": [
   {
+   "code": "AXPH",
+   "name_ar": "AXPH",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 1218.0,
+   "live_price": 1213.51,
+   "print_time": "2026-12-24T12:01:27+02:00",
+   "seen_at": "2026-12-24T12:26:06+02:00",
+   "state": "مبدئية",
+   "rsi": 29.4
+  },
+  {
    "code": "ELWA",
    "name_ar": "ELWA",
    "rule": "rsi30",
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 0.98,
-   "live_price": 0.97,
+   "live_price": 0.96,
    "print_time": "2026-12-24T10:01:30+02:00",
-   "seen_at": "2026-12-24T12:09:32+02:00",
+   "seen_at": "2026-12-24T12:26:49+02:00",
    "state": "مبدئية",
-   "rsi": 29.9
+   "rsi": 28.9
   },
   {
    "code": "FTNS",
@@ -36,7 +49,7 @@
    "prev_close": 0.81,
    "live_price": 0.781,
    "print_time": "2026-12-24T10:22:27+02:00",
-   "seen_at": "2026-12-24T11:44:22+02:00",
+   "seen_at": "2026-12-24T12:16:20+02:00",
    "state": "مبدئية",
    "rsi": 27.1
   },
@@ -47,11 +60,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 18.79,
-   "live_price": 18.74,
+   "live_price": 18.72,
    "print_time": "2026-12-24T11:29:55+02:00",
-   "seen_at": "2026-12-24T12:10:28+02:00",
+   "seen_at": "2026-12-24T12:30:55+02:00",
    "state": "مبدئية",
-   "rsi": 29.8
+   "rsi": 29.7
   },
   {
    "code": "LUTS",
@@ -62,7 +75,7 @@
    "prev_close": 0.505,
    "live_price": 0.501,
    "print_time": "2026-12-24T11:03:45+02:00",
-   "seen_at": "2026-12-24T12:16:03+02:00",
+   "seen_at": "2026-12-24T12:23:36+02:00",
    "state": "مبدئية",
    "rsi": 29.8
   },
@@ -73,17 +86,12 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 82.19,
-   "live_price": 81.66,
+   "live_price": 81.65,
    "print_time": "2026-12-24T11:43:12+02:00",
-   "seen_at": "2026-12-24T12:23:23+02:00",
+   "seen_at": "2026-12-24T12:31:07+02:00",
    "state": "مبدئية",
    "rsi": 30.0
   }
  ],
- "pending": {
-  "AXPH|rsi30": {
-   "ut": 1798106487,
-   "n": 1
-  }
- }
+ "pending": {}
 }
