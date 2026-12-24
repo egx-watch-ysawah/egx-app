@@ -13,18 +13,22 @@ const f: any = {
     HLD: { price: 7, chg: 6, volume: 10, has_ref: true },
     NOREF: { price: 8, volume: 10, has_ref: false },
     CAP: { price: 9, chg: 12, chg_abs: 1, prev: 8, volume: 1000, has_ref: true },
+    WILD: { price: 4, chg: 25, chg_abs: 0.8, prev: 3.2, volume: 500, has_ref: true },
   },
   rejected: ['REJ'], prev_mismatch: ['PMM'], held_back: { HLD: 'old_close_hold' },
 };
 const up = rankMarket(f, 'up').map((r: any) => r.code);
 const dn = rankMarket(f, 'down').map((r: any) => r.code);
 const val = rankMarket(f, 'val').map((r: any) => r.code);
-t('M1 gainers: highest first, cap and writer-excluded rows out', up.join(',') === 'AAA,BBB', up);
-t('M2 losers: lowest first', dn.join(',') === 'BBB,AAA', dn);
+// THE CAP IS 20%, NOT 10.5% (10 December 2026, QA): livepx.ts records that the old band held back 1,248 days of our own
+// history, so a 12% move is a ranking row now and only a move past 20% loses its percentage. The shape these assertions
+// hold - order, the cap, the writer-excluded rows - has not changed.
+t('M1 gainers: highest first, and the writer-excluded rows out', up.join(',') === 'CAP,AAA,BBB', up);
+t('M2 losers: lowest first', dn.join(',') === 'BBB,AAA,CAP', dn);
 t('M3 rejected, prev_mismatch and held_back are out of both % rankings', !up.concat(dn).some((c: string) => ['REJ', 'PMM', 'HLD'].includes(c)));
 t('M4 a row with no reference has no % and is out of the % rankings', !up.concat(dn).includes('NOREF'));
-t('M5 a move over the 10.5% cap keeps its price but drops its %', !up.includes('CAP') && val.includes('CAP'));
-t('M6 most traded = price x volume, largest first', val.join(',') === 'CAP,BBB,AAA,NOREF', val);
+t('M5 a move over the 20% cap keeps its price but drops its %', !up.includes('WILD') && val.includes('WILD') && up.includes('CAP'));
+t('M6 most traded = price x volume, largest first', val.join(',') === 'CAP,WILD,BBB,AAA,NOREF', val);
 t('M7 most traded keeps a row the % ranking drops', val.includes('NOREF'));
 const real: any = JSON.parse(fs.readFileSync('live_prices.json', 'utf8'));
 const off = new Set([...(real.rejected || []), ...(real.prev_mismatch || []), ...Object.keys(real.held_back || {})].map((c: any) => String(c).toUpperCase()));
@@ -36,7 +40,7 @@ t('M11 the ranking is sorted, not filtered by list', rankMarket(real, 'up').ever
 const idx = fs.readFileSync('idx.tsx', 'utf8');
 t('M12 the list screen takes its rows from rankMarket', idx.includes('rankMarket(lpf, sort, byCode)') && !idx.includes("r.lists.includes(which)))).slice()"));
 t('M13 the three chips still drive one sort state', idx.includes("chip('val', 'الأعلى تداولًا')") && idx.includes("chip('up', 'الأكثر ارتفاعًا')") && idx.includes("chip('down', 'الأكثر هبوطًا')"));
-t('M14 the 10.5% cap and the 12% guard are untouched', idx.includes('wildRow(lpf, r.code, r.chg)') && fs.readFileSync('livepx.ts', 'utf8').includes('Math.abs(chg || 0) > 10.5'));
+t('M14 the 20% cap and the writer-exclusion guard are untouched', idx.includes('wildRow(lpf, r.code, r.chg)') && fs.readFileSync('livepx.ts', 'utf8').includes('Math.abs(chg || 0) > 20'));
 const S = fs.readFileSync('idx.tsx', 'utf8');
 const mk = (L as any).scopeAr as (n?: number) => string;
 t('M15 the scope line is on with the approved wording', S.includes('const SCOPE_ON = true;') && S.includes('{SCOPE_ON ?'));
