@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T10:31:26+02:00",
+ "generated_at": "2026-12-24T10:41:34+02:00",
  "session_date": "2026-12-24",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,11 +12,29 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 150,
- "entries": [],
+ "checked": 200,
+ "entries": [
+  {
+   "code": "ELWA",
+   "name_ar": "ELWA",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 0.98,
+   "live_price": 0.938,
+   "print_time": "2026-12-24T10:01:30+02:00",
+   "seen_at": "2026-12-24T10:08:53+02:00",
+   "state": "مبدئية",
+   "rsi": 26.9
+  }
+ ],
  "pending": {
-  "ELWA|rsi30": {
-   "ut": 1798099290,
+  "FTNS|rsi30": {
+   "ut": 1798100547,
+   "n": 1
+  },
+  "ZEOT|breakout60": {
+   "ut": 1798100389,
    "n": 1
   }
  }
