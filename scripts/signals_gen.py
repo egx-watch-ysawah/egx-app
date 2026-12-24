@@ -312,12 +312,14 @@ def main():
     #     build compared the 15:26:55 scan with the bar it had just written itself from the same TradingView feed,
     #     called it starta_close, recorded 51 differences of 221, and deleted the scan they were measured against.
     recons = []
+    _unreconciled = []   # (date, why): sessions with no independent source. Kept and named, never silently passed.
     _starta_last = starta_last_bar(); _chained = chained_dates()
     for rd in sorted(d for d in days if d <= as_of):
         _srcs = _ref_sources(list(days[rd]['rows'].keys()), rd)
         _ok, _why = _rguard.decide(rd, _starta_last, bool(_srcs) and not [k for k in _srcs if 'TradingView' in str(k)], rd in _chained)
         if not _ok:
             print(_rguard.refusal_line(rd, _why, len(days[rd]['rows'])))
+            _unreconciled.append({'date': rd, 'why': _why})
             continue
         diffs = []; cmp_n = 0; cmp_codes = []
         for c, r in days[rd]['rows'].items():
@@ -507,6 +509,14 @@ def main():
     tvf = {'built_at_cairo': built, 'date': tv_date if tv_rows else None, 'chain': chain, 'chain_first': chain[0] if chain else None, 'gap': tv_gap, 'cutoff_cairo': '15:20', 'source': TV_SRC, 'confirmed_by_starta': False, 'volume_basis': (None if not tv_rows else 'tv_final' if all(v.get('volume_basis') == 'tv_final' for v in tv_rows.values()) else 'tv_not_final'),
            'note': 'Closes from the TradingView scan after 15:20 Cairo, one per session, chained right after the last Starta bar. Starta wins per date: its bar replaces the TradingView row and tv_reconcile says what differed. rows = the latest chained session; series = every chained bar per code to append after the Starta bars.',
            'rows': tv_rows, 'series': tv_series, 'held_for_starta': tv_held, 'reconcile': _recon_block(recon, ledger, n),
+           # A SESSION WE COULD NOT RECONCILE IS NAMED, NOT LEFT AS A MISSING NUMBER (24 December 2026). Since Starta
+           # stopped answering (its last official bar is 2026-11-26) every chained TradingView session is refused by the
+           # guard, correctly: comparing a scan with a bar written from the same feed is one chain, not corroboration.
+           # The record said only "reconciled: false", which cannot be told from a run that simply had nothing to do.
+           'reconcile_unreconciled': ({'dates': [x['date'] for x in _unreconciled],
+                                       'why': _unreconciled[0]['why'] if len({x['why'] for x in _unreconciled}) == 1 else 'several reasons, per date',
+                                       'note': 'no independent source for these sessions, so no reconciliation is claimed. The stored scan rows are kept.'}
+                                      if _unreconciled else None),
            'skipped': {d: dict(v) for d, v in skipped.items()}}
     # A SCAN'S OWN RECORD IS NOT THE NEXT RUN'S TO OVERWRITE. tv_close_rows.json is written by the post-15:20 scan and
     # then rewritten by every signals run, and a run with nothing new to chain writes an empty chain - so by 21:23 on
