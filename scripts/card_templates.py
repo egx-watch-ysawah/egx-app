@@ -762,6 +762,26 @@ def verify(root):
     return False, [c for c in sorted(set(a) | set(b)) if a.get(c) != b.get(c)]
 
 
+def _states_a_band(text):
+    """Does this headline put two numbers in a range at all?
+
+    A WITHDRAWN CARD PRINTS ITS REASON WHERE THE BAND USED TO BE and carries no band slots, because there is no band to
+    print (main, 24 December 2026). The guard could only name an EMPTY headline, so rows that lost band slots for the
+    right reason sat in the refusal list as unexplained. The test is the property - two numbers joined by «إلى», «لـ» or
+    «/» - not a list of withdrawal wordings: three of the first twenty-four withdrawal sentences written on 24 December
+    already fell outside a prefix list, and a list of phrases goes stale the next time somebody writes a new sentence.
+    """
+    for sep in ('إلى', 'لـ', '/'):
+        i = text.find(sep)
+        while i != -1:
+            left = text[:i].rstrip()
+            right = text[i + len(sep):].lstrip()
+            if left and right and left[-1].isdigit() and right[:1].isdigit():
+                return True
+            i = text.find(sep, i + 1)
+    return False
+
+
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument('--root', default=ROOT); ap.add_argument('--out')
@@ -826,6 +846,8 @@ if __name__ == '__main__':
                     pr = cd.get('price')
                     if not str(cd.get('headline_ar') or '').strip():
                         cause = 'the card headline_ar is empty (a withdrawn sentence has no slots)'
+                    elif not _states_a_band(str(cd.get('headline_ar') or '')):
+                        cause = 'the card states no band (a withdrawal sentence carries no band slots)'
                     elif isinstance(pr, (int, float)) and format(pr, '.2f') not in txt and format(pr, 'g') not in txt:
                         cause = 'the card prints no number equal to its own price, so no price slot can exist'
                 except Exception:
