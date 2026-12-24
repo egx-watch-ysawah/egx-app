@@ -1,5 +1,5 @@
 {
- "built_at_cairo": "2026-12-24T17:14:53+02:00",
+ "built_at_cairo": "2026-12-24T17:15:30+02:00",
  "date": null,
  "chain": [],
  "chain_first": null,
@@ -15,7 +15,7 @@
  "reconcile": {
   "date": null,
   "reconciled": false,
-  "checked_at": "2026-12-24T17:14:53+02:00",
+  "checked_at": "2026-12-24T17:15:30+02:00",
   "label_ar": "مفيش جلسة اتقارنت في التشغيل ده.",
   "last": {
    "date": "2026-12-16",
@@ -39,7 +39,5 @@
   "why": "no Starta bar for the session (Starta's last official bar is 2026-11-26)",
   "note": "no independent source for these sessions, so no reconciliation is claimed. The stored scan rows are kept."
  },
- "skipped": {},
- "last_scan_record": "tv_close_rows_20261224T1641.json",
- "last_scan_note": "this run chained nothing, so it did not replace the scan above: that scan is kept under its own name"
+ "skipped": {}
 }
