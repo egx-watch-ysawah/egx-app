@@ -1,7 +1,7 @@
 {
  "preliminary": true,
  "build": {
-  "built_at_cairo": "2026-12-24T07:07:24+02:00",
+  "built_at_cairo": "2026-12-24T07:09:20+02:00",
   "as_of_close": "2026-12-23",
   "signals_date": "2026-12-23",
   "basis": "official",
@@ -9,6 +9,8 @@
   "flow": {
    "status": "paused",
    "last_data_date": "2026-12-20",
+   "paused_since": "2026-12-20",
+   "reason": "flow_signal.json session 2026-12-20 is older than the 2026-12-23 session the signals show: the flow signals are paused, not published behind the prices",
    "source": "Starta history + stored TradingView closes (volume final), institutional flow rules",
    "label_ar": "إشارات السيولة موقوفة: آخر بيانات 20 ديسمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
   },
