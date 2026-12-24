@@ -190,3 +190,18 @@ load have each rendered; re-reading the same URL is a coin flip, not evidence.
 
 The deploy that carried the crash was mine, and what it carried was a tooltip. A cosmetic defect did not justify a deploy
 during an open session: the reason to deploy has to be bigger than the thing being fixed.
+
+## Rule 28 - a test that matches source text is testing a spelling, not a behaviour (24 Dec 2026)
+Four red suites were read as four behaviour failures. Three of them were matching strings in files: `test_v98` looked for
+`const PD = prevTradingDay(LD) || LD;` where the code now says `const LD = baseCloseDate(...)`, `test_v65_visual` read
+`Chart.tsx` for a policy that moved to `ChartFull.tsx`, and `test_v66_build` copied `build.mjs` alone into a temp
+directory, so it died on a missing import before reaching any of the validation it exists to check. The rule each guards
+was live in all three cases; only the spelling had moved.
+
+The cost is not the red. It is that a spelling failure reads exactly like a behaviour failure, so the suite that would
+catch a real regression is indistinguishable from one that has been wrong for weeks - and the first instinct on reading
+it is to doubt the build rather than the test.
+
+So: a suite asserts what the code does, through the code's own surface, or it names the text it matches and why that text
+is the contract. And before reading a red as a defect, check that the test can still reach the thing it is testing: the
+right file, the right module, the right dependency.
