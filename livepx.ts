@@ -103,6 +103,11 @@ const OUT_WHY: Record<string, string> = {
 };
 export function outOfRanking(f: LiveFile): { code: string; why: string }[] {
   const out: { code: string; why: string }[] = [];
+  // f IS NULL UNTIL live_prices.json ARRIVES (main, 24 December 2026). LiveFile is `... | null`, and this function read
+  // f.held_back without asking - so on a cold load, when the first paint happens before the file lands, it threw
+  // "Cannot read properties of null (reading 'held_back')", React unmounted the tree, and the page stayed blank for the
+  // life of the tab. Every other reader of held_back in this file guards f first; this one did not.
+  if (!f) return out;
   const up = (c: any) => String(c || '').toUpperCase();
   const hb = (f as any).held_back || {};
   ((f as any).prev_mismatch || []).forEach((c: any) => out.push({ code: up(c), why: OUT_WHY.prev_mismatch }));
