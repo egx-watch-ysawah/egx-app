@@ -59,11 +59,18 @@ try:
             if sel(pct(usd[days[i - N]], usd[days[i]])): r.append(pct(gold[days[i - N]], gold[days[i]]))
         if len(r) < 300: raise SystemExit('sample too small')
         return {'n': len(r), 'upOf10': round(sum(1 for v in r if v > 0) / len(r) * 10, 1), 'median': round(statistics.median(r), 1), 'p10': round(q(r, .1), 1), 'p90': round(q(r, .9), 1)}
-    ulist = sorted(usd)
-    mv = pct(usd[ulist[-1 - N]], usd[ulist[-1]])
-    dol = {'kind': 'same-window', 'windowDays': N, 'from': days[0], 'goldThrough': gd, 'dollarThrough': ud,
-           'goldSource': 'COMEX GC=F daily closes (Yahoo Finance)', 'dollarSource': 'FRED DTWEXBGS',
-           'dollarMove20d': round(mv, 2), 'dollarMoveFrom': ulist[-1 - N], 'dollarUp': scen(lambda v: 1 <= v <= 4), 'dollarDown': scen(lambda v: v < -1)}
+    # THE CURRENT READING RUNS ON THE SAME WINDOW AS THE HISTORICAL SETS (24 December 2026). It used to take the dollar's
+    # own last N observations (ending 18 December, the weekly H.10 lag) and print them beside a gold price from a later
+    # close (23 December), so the two ends of one comparison sat five days apart. Now both legs come off `days`, the
+    # intersection the scenarios already use, whose last element is the dollar's last observation: the window's first and
+    # last date are the same date for gold and for the dollar by construction, not by a check that fires when they differ.
+    w_from, w_to = days[-1 - N], days[-1]
+    mv = pct(usd[w_from], usd[w_to]); gmv = pct(gold[w_from], gold[w_to])
+    dol = {'kind': 'same-window', 'windowDays': N, 'from': days[0], 'goldThrough': w_to, 'dollarThrough': w_to,
+           'goldLiveThrough': gd, 'windowFrom': w_from, 'windowTo': w_to,
+           'goldSource': 'COMEX GC=F daily closes (Yahoo Finance)', 'dollarSource': 'Fed H.10 (DTWEXBGS)',
+           'dollarMove20d': round(mv, 2), 'goldMove20d': round(gmv, 2), 'dollarMoveFrom': w_from,
+           'dollarUp': scen(lambda v: 1 <= v <= 4), 'dollarDown': scen(lambda v: v < -1)}
 except BaseException as e:
     print('dollar part failed, keeping previous:', e)
     try: dol = {k: v for k, v in json.load(open('gold/scenario.json')).items() if k not in ('range', 'computedAt')}
