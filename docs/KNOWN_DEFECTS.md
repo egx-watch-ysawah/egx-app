@@ -346,3 +346,21 @@ are recorded here so the next reader does not rediscover them as gaps.
 - `test_v94_scenchunk.mts` - it asserts that no stale chunk files are left behind, and after a clean `rm -rf dist && npm
   run build` it names twelve files that the build has just written. The sweep it expected no longer happens; restoring it
   would mean a build step whose only job is to satisfy a test.
+
+## 2026-12-24 — A hand-run gate reports on the tree it was run in, not on origin
+
+`close_build_gate.py` reads its scan condition with `json.load(open(os.path.join(root, 'tv_close_hist.json')))`, which
+opens whatever is checked out. On a runner that is a fresh checkout of the commit under test, so the read is honest. On
+a hand-run it is the local tree, and a tree older than origin answers a question about an older file.
+
+That happened on 24 December. Two agents read the same file ten minutes apart and disagreed by 225 rows to zero. Neither
+read was wrong: `tv_close_hist.json` only carries the `2026-12-24` key from commit `dec88ef` (16:19 Cairo), so a tree
+checked out before that commit returns `{}` and prints `0`, while origin/main carried 225 rows for the session, built
+`2026-12-24T16:18:49+02:00`. The hand-run verdict was a true statement about a stale file.
+
+Two habits follow, and neither needs a code change:
+
+- A hand-run gate verdict is only as good as the checkout it ran in. State the SHA with the verdict, or fetch and reset
+  to origin/main before running it by hand.
+- The window test runs before the scan test, so an early run says nothing about the scan in either direction. Run #107
+  declined on `before 16:40 Cairo` and never reached the scan check; its silence about rows is not evidence of zero rows.
