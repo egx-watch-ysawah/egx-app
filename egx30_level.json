@@ -1,9 +1,9 @@
 {
  "source": "https://scanner.tradingview.com/global/scan",
  "note": "delayed 15 minutes, single source, level only (no history)",
- "times_note": "fetched_at_utc = the last read of the scanner; ut = our read time of the last level change (kept while the level does not move); scanner_update_time = the market tick the scanner reports, 14:30 Cairo for the close",
- "fetched_at_utc": "2026-12-23T12:42:49Z",
- "session_date": "2026-12-23",
+ "times_note": "fetched_at_utc = the last read of the scanner; ut = our read time of the last level change (kept while the level does not move); scanner_update_time = the tick the scanner reports for that index; the scanner runs about 15 minutes behind and its indices tick less often than that, so the tick sits at or before our read and never after the close (14:30 Cairo). A read taken mid-session carries that earlier tick",
+ "fetched_at_utc": "2026-12-24T08:00:55Z",
+ "session_date": "2026-12-24",
  "phase": "session",
  "indices": {
   "EGX30": {
@@ -13,11 +13,11 @@
    "high": 50818.2,
    "low": 50603.1,
    "ut": 1798029769,
-   "scanner_update_time": 1798027898,
+   "scanner_update_time": 1798028995,
    "mode": "delayed_streaming_900",
    "src": "tv",
    "date": "2026-12-23",
-   "as_of": "2026-12-23T14:11:38+02:00",
+   "as_of": "2026-12-23T14:29:55+02:00",
    "kind": "live"
   },
   "EGX70EWI": {
@@ -27,12 +27,12 @@
    "high": 16660.1,
    "low": 16503,
    "ut": 1798029769,
-   "scanner_update_time": 1798028099,
+   "scanner_update_time": 1798029000,
    "mode": "delayed_streaming_900",
    "src": "tv",
    "date": "2026-12-23",
-   "as_of": "2026-12-23T14:14:59+02:00",
-   "kind": "live"
+   "as_of": "2026-12-23T14:30:00+02:00",
+   "kind": "close"
   },
   "EGX100EWI": {
    "level": 22149.7,
@@ -41,11 +41,11 @@
    "high": 22273,
    "low": 22094.8,
    "ut": 1798029769,
-   "scanner_update_time": 1798027868,
+   "scanner_update_time": 1798028998,
    "mode": "delayed_streaming_900",
    "src": "tv",
    "date": "2026-12-23",
-   "as_of": "2026-12-23T14:11:08+02:00",
+   "as_of": "2026-12-23T14:29:58+02:00",
    "kind": "live"
   }
  }
