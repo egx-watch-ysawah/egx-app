@@ -90,4 +90,6 @@ M.clearBadTemplates();
   assert.equal(M.badTemplates().length, 0, JSON.stringify(M.badTemplates()));
 }
 
-console.log('multiples basis guard: ok (6 cases)');
+// The gate counts a suite by its PASS lines: reaching this line means every assert above held, so it is the verdict
+// stated in the form the gate can read (24 December 2026, the day a green-by-hand suite outside the list proved nothing).
+console.log('PASS multiples basis guard: 6 cases, every assert held');
