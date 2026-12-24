@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T12:32:49+02:00",
+ "generated_at": "2026-12-24T12:42:52+02:00",
  "session_date": "2026-12-24",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -47,11 +47,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 18.79,
-   "live_price": 18.8,
+   "live_price": 18.74,
    "print_time": "2026-12-24T11:29:55+02:00",
    "seen_at": "2026-12-24T12:10:28+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 30.3
+   "state": "مبدئية",
+   "rsi": 29.8
   },
   {
    "code": "LUTS",
@@ -60,11 +60,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 0.505,
-   "live_price": 0.5,
+   "live_price": 0.501,
    "print_time": "2026-12-24T11:03:45+02:00",
-   "seen_at": "2026-12-24T12:03:45+02:00",
+   "seen_at": "2026-12-24T12:16:03+02:00",
    "state": "مبدئية",
-   "rsi": 29.6
+   "rsi": 29.8
   },
   {
    "code": "SCEM",
@@ -75,7 +75,7 @@
    "prev_close": 82.19,
    "live_price": 81.66,
    "print_time": "2026-12-24T11:43:12+02:00",
-   "seen_at": "2026-12-24T12:11:04+02:00",
+   "seen_at": "2026-12-24T12:23:23+02:00",
    "state": "مبدئية",
    "rsi": 30.0
   }
