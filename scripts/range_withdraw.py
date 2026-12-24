@@ -300,7 +300,18 @@ WITHDRAWAL_LOG = os.path.join('fairvalue', 'withdrawal_log.json')
 # the only place the date exists (main, 22 Dec 2026). The second clause is generic because every entry written so far
 # carries an empty returns_when; when one is recorded it replaces the clause, so the sentence never asserts a return
 # condition the record does not hold.
-WITHDRAWN_LEAD = 'اتسحب النطاق في %s، ومش بيرجع غير لما %s.'
+# «اتسحب النطاق في <date>.» AND NOTHING ABOUT RETURNING, unless the log entry records a condition (main, 24 December
+# 2026). The clause used to print for every entry - "does not come back until the reason is resolved" - which a reader
+# takes as "coming back", and nobody has promised that: no date, no owner, no commitment. Exactly one of the 33 entries
+# records a returns_when, so 32 sentences lose the clause and get shorter and truer. The recorded condition is printed
+# verbatim after a lead-in that says what it is; the template stops supplying words that repeat the record.
+WITHDRAWN_LEAD = 'اتسحب النطاق في %s.'
+WITHDRAWN_RETURN = ' شرط الرجوع: %s'
+# The sentence this writer owns, from its marker to the end of the field. It is always the last sentence, because this
+# writer is the only thing that appends it. Removing it before writing is what makes the field rebuilt rather than
+# appended to: two of the 33 carried two sentences because the first came from a different date source and the old
+# guard only asked whether its own exact sentence was already there.
+WITHDRAWN_SENTENCE = re.compile(r'\s*اتسحب النطاق في \d{2}/\d{2}/\d{4}[،.].*$', re.S)
 
 
 def withdrawal_dates(root):
@@ -328,12 +339,20 @@ def withdrawal_dates(root):
 
 
 def dated_withdrawal_line(w):
-    """The sentence for one log entry, in the card's own date style (dd/mm/yyyy)."""
+    """The sentence for one log entry, in the card's own date style (dd/mm/yyyy).
+
+    The date comes from the log entry and from nowhere else - not the card's price date, not the build date, not the row
+    note. One card carried 21/12 over a log entry dated 20/12 because an earlier build wrote the price date, and nothing
+    removed it (main, 24 December 2026)."""
     iso = w.get('date') or ''
     if len(iso) != 10:
         return None
     when = '%s/%s/%s' % (iso[8:10], iso[5:7], iso[:4])
-    return WITHDRAWN_LEAD % (when, w['returns_when'] or 'السبب يتحل')
+    line = WITHDRAWN_LEAD % when
+    cond = (w.get('returns_when') or '').strip()
+    if cond:
+        line += WITHDRAWN_RETURN % (cond if cond.endswith('.') else cond + '.')
+    return line
 
 
 def add_withdrawal_date(d, w):
@@ -344,11 +363,13 @@ def add_withdrawal_date(d, w):
     why = d.get('no_range_reason_ar')
     if not isinstance(why, str) or not why.strip():
         return False
-    if line in why:
+    base = WITHDRAWN_SENTENCE.sub('', why).rstrip()
+    new = (base + ' ' + line) if base else line
+    if new == why:
         return False
-    d['no_range_reason_ar'] = why.rstrip() + ' ' + line
+    d['no_range_reason_ar'] = new
     if d.get('headline_ar') == why:
-        d['headline_ar'] = d['no_range_reason_ar']
+        d['headline_ar'] = new
     return True
 
 
@@ -398,6 +419,10 @@ def withdraw(d, row, code):
     if reason:
         why += ': ' + reason
     if px:
+        # A REASON THAT ALREADY ENDS IN A FULL STOP GETS ONE, NOT TWO (main, 24 December 2026). The row note for EGSA and
+        # PHGC ends with a period, so the join produced ".." before the price sentence - and those are the same two cards
+        # that carried the doubled withdrawal sentence, which is why two of 228 was not a rounding.
+        why = why.rstrip().rstrip('.')
         why += '. آخر سعر مسجل %s' % px
         if pdate:
             why += ' بتاريخ %s' % ar_date(pdate)
