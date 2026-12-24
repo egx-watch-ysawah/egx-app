@@ -298,3 +298,22 @@ A study page is drawn from the card, so the page and the card can disagree in tw
 3. `#/s/CODE` on a code with no store row at all — «اللينك ده قديم أو الصفحة اتشالت». SIDC and EEPM answer this. CME joined them on 2026-12-10: its list badge reads ready while the page says the page is gone.
 
 Read a missing page off the bare route and it looks like state 3, which is how three existing pages were reported as absent on 2026-12-10. The check, every time: open `#/s/CODE`, quote the sentence the page gives, and name the route in the report. A bare code and a code under `/s/` are different addresses.
+
+## Deleted suites (24 December 2026)
+
+Four test files were deleted rather than repaired, each because it describes a shape the repo no longer produces. They
+are recorded here so the next reader does not rediscover them as gaps.
+
+- `test_amia_swdy_lift.py` - a data-presence regression for the AMIA/SWDY price-hold lift of 2 December, pinned to the
+  settled 30 November closes and that day's TradingView segment. The lift is history; the assertions can only be kept
+  green by freezing the store at a session it has moved past. Delete-with-a-note was the decision taken earlier.
+- `test_band_threshold_batch.py` - the 2 December band/threshold batch (MIPH rounding, the moved `{pct_vs}` thresholds,
+  no old threshold surviving). Its T4 - every number inside an `{{if}}` condition is a current edge or a documented value
+  - is superseded by `test_if_condition_numbers`, which does that for every templated card instead of for one batch.
+- `test_v93_guidechunk.mts` - it looks for a dynamic-import entry in the built bundle and finds an empty list. The split
+  it was written for still happens and is still measured: C9 recorded the first load at 1542 KB raw against 2841 KB
+  before the split. The entry no longer reaches its chunks the way the test expects, and nothing in the build intends to
+  restore that shape.
+- `test_v94_scenchunk.mts` - it asserts that no stale chunk files are left behind, and after a clean `rm -rf dist && npm
+  run build` it names twelve files that the build has just written. The sweep it expected no longer happens; restoring it
+  would mean a build step whose only job is to satisfy a test.
