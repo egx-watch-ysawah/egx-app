@@ -105,4 +105,23 @@ const text = (s: string) => M.rewriteText(s, m, BV);
   const all = [out.card.headline_ar, ...(out.card.lines_ar || [])].join(' | ');
   t('D1 a whole-number close keeps the printed price at its own precision, never 11.00.00', !/(\d+\.\d+)\.\d+/.test(all), all.slice(0, 300));
 }
+// The two shapes whose base the sentence names itself. GSSC's sentence is already true at tonight's close and must be
+// left exactly as it is, and must move when the close moves; SCFM's names its base and prints no price, so the old ratio
+// is the only thing that can be checked, and it is repaired at the close against that named base.
+{
+  const B: any = { eps: 20.51, bvps: 51 };
+  const g = 'يعني القيمة الدفترية للسهم حوالي 51 جنيه والسعر أعلى منها بحوالي 4.4 مرة.';
+  const same = M.rewriteSentenceAt(g, B, 226.21, '2026-12-24', 'TradingView');
+  const up = M.rewriteSentenceAt(g, B, 250, '2026-12-24', 'TradingView');
+  t('D2 GSSC: a true ratio is left alone, and recomputed at a moved close', !same.changed && up.changed && up.text.includes('4.9 مرة'), [same, up.text]);
+  const s2 = 'مكرر الربح على ربح سنة 2025 (6.071 مليون، ربح سهم 1.012) يبقى 206.6 مرة، وده مش داخل في المقارنة.';
+  const r2 = M.rewriteSentenceAt(s2, { eps: 18.305, bvps: null } as any, 183.7, '2026-12-24', 'TradingView');
+  t('D3 SCFM: a ratio with its base named and no price of its own is recomputed at the close', r2.changed && r2.text.includes('يبقى 181.5 مرة') && !r2.text.includes('206.6'), r2.text);
+  const pb = JSON.parse(fs.readFileSync('studies_rest/studies_rest/pb/SCFM.json', 'utf8'));
+  const si = JSON.parse(fs.readFileSync('store/index.json', 'utf8')).rows.SCFM;
+  const inp = JSON.parse(fs.readFileSync('fairvalue/ui_inputs.json', 'utf8')).rows.SCFM;
+  const out = M.repricePb(pb, M.multipleOf(inp, si), inp && inp.bvps_base != null ? inp.bvps_base : null);
+  const all = [out.card.headline_ar, ...(out.card.lines_ar || [])].join(' | ');
+  t('D4 SCFM card: repaired whole, nothing left unreconciled, no 206.6 anywhere on it', out.status === 'ok' && out.left.length === 0 && !all.includes('206.6'), [out.status, out.left]);
+}
 process.exit(bad ? 1 : 0);
