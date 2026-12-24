@@ -23,7 +23,12 @@ Prints both dates on one line every time it runs, so a run that does the analysi
 store it read, in the run log and in the step summary, not only in an output variable.
 
 Usage: python3 scripts/analysis_only_guard.py [--root .]
-Exit: 0 analysis-only is due (prints session=DATE on the last line), 1 nothing to do, 2 refuse.
+Exit: 0 analysis-only is due (prints session=DATE on the last line) OR there is nothing to do (prints why), 2 refuse.
+
+A correct "nothing to do" used to exit 1, so a dispatch on a session the build had already rendered went red and
+filed a red-run issue for a run that had done exactly the right thing - the same shape as a paused flow keeping
+signals-gen permanently red (24 December 2026). Red is for a break and for a refusal that means something is wrong;
+the downstream steps gate on the `analysis_only` output, not on this exit code, so nothing skips differently.
 """
 import json
 import os
@@ -76,7 +81,7 @@ def main(argv):
         return 2
     print('nothing to do: the store and the analysis are both on %s' % store_top)
     _emit('analysis_only=false')
-    return 1
+    return 0
 
 
 def _emit(*pairs):
