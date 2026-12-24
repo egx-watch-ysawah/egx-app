@@ -145,7 +145,14 @@ jobs:
           # manifest, and a commit of the rest would be a store half published
           [ -e store/manifest.json ] && [ -e store/index.json ] || { echo "::error::the store is incomplete: store/manifest.json or store/index.json is missing"; exit 1; }
           git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
-          git add store
+          # THIS COMMIT CARRIES THE MARKER TOO, AS NOT CHECKED (24 December 2026). The deploy gate publishes only a store
+          # whose marker names its session AND says the data checks passed, and this step commits the store before step 6
+          # runs them. So the marker names the session here and says unchecked; 6b upgrades it in the data commit. Without
+          # this line a store committed here and never blessed would leave the gate reading a marker for the previous
+          # session while the tree holds a newer one - a disagreement between the tree and its own record, which is the
+          # shape main refused to land. With it, "committed and not yet checked" is a state the deploy can read.
+          python3 scripts/publish_marker.py --write "$S" --store-only
+          git add store fairvalue/data_publish.json
           git diff --cached --quiet && { echo "the store did not change for $S"; exit 0; }
           git commit -q -m "data: store $S (closes; the analysis follows in this run)"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
@@ -433,6 +440,14 @@ jobs:
           for p in store data.json fairvalue/ranges.json fairvalue/inputs.json fairvalue/ui_inputs.json; do
             [ -e "$p" ] || { echo "::error::required file missing from the data set: $p"; exit 1; }
           done
+          # THE DATA SET NAMES ITSELF AS PUBLISHABLE, IN ITS OWN COMMIT (24 December 2026). daily-build's deploy was
+          # decided by this run's conclusion, which is red whenever the CARD side fails and cannot tell that from a data
+          # side that failed; and 2b commits the store before step 6 checks it, so a deploy of main after a failed
+          # analysis carried a store no check had blessed. This line runs only because step 6 passed, and it lands in the
+          # same commit as the store it describes, so the deploy can ask the tree instead of the run:
+          # scripts/publish_marker.py --check. The bytes depend only on the session, so a night whose data does not move
+          # writes an identical file and still commits nothing.
+          python3 scripts/publish_marker.py --write "$S"
           # EXPECTED STORE MEMBERS come from store/manifest.json, the store's own contract: every row whose status is
           # not 'none' must have a file. The codes with no price series are 'none' in that manifest, so they are
           # excluded by the contract and not by a hardcoded list of three.
@@ -449,7 +464,7 @@ jobs:
           # "nothing changed in the data" (independent review, 18 Dec 2026).
           for p in store peer_compare.json flow_signal.json flow_moves.json data.json egx30_level.json idx/spark.json \
                    tv_close_rows.json tv_close_hist.json fairvalue/ranges.json fairvalue/inputs.json \
-                   fairvalue/ui_inputs.json fairvalue/pb_reprice_skips.json; do
+                   fairvalue/ui_inputs.json fairvalue/pb_reprice_skips.json fairvalue/data_publish.json; do
             [ -e "$p" ] && git add "$p"
           done
           for p in flow_combo_*.json; do [ -e "$p" ] && git add "$p"; done

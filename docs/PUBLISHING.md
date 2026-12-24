@@ -33,4 +33,29 @@ Every one of them commits a file that `build.mjs` copies into `dist`: `studies_r
 
 No workflow commits only files no reader sees, so none is left off for that reason. The workflows not on the list do not commit at all (caller-check, served-paths-check, indices, store-staleness, live-prices, card-templates, price-sync is listed), and daily-build itself is the build.
 
+## The deploy asks the tree, not the run, 24 December 2026
+
+Point 2 above was the whole rule until this change: a `workflow_run` deploy ran only when the workflow that finished
+succeeded. That is wrong for close-build in one direction and silent in another. Wrong: its red is almost always the
+CARD side, committed after the data at 6b, so a correct data layer was withheld - on 24 December the session was
+committed at 17:55:18Z and the site served 23 December until an unrelated push carried it. Silent: `GITHUB_TOKEN` commits
+fire no push, so that `workflow_run` was the data commit's only route. And the conclusion cannot tell a red card side
+from a red data side, which is the distinction the site depends on.
+
+So the deploy now reads a fact in the tree. close-build's step 2b commits the store with `fairvalue/data_publish.json`
+naming the session and `checked: false`; step 6b, which runs only when step 6's data checks passed, upgrades the same
+session to `checked: true` in the data commit; and `daily.yml`'s first step publishes only a marker that names the store's
+newest session AND says checked (`scripts/publish_marker.py --check`, with its own tests run on every deploy). close-build
+is a named exception to point 2 because the gate, not the conclusion, now decides.
+
+The marker has two jobs, and the second is not about deploys. It blesses a publish, and it remembers which store session
+was ever checked. Step 2b commits the store before step 6 checks it, so a store can sit on main that no data check
+passed - on 24 December `data: store 2026-12-24` landed at 15:12:54Z on the run whose step 6 then failed, and
+`publish_guard` saw a current session and called it current. Now that store reads as `checked: false`, and every route to
+the site refuses it - the crons and the other workflows' deploys included, which a dispatch from close-build would have
+left open. A run that cannot publish therefore leaves a store the site will not publish, which is the intended cost: on a
+night whose data checks fail, the site stays on the last blessed session until the retry commits a checked one (up to
+about two and a half hours, the 18:00 Cairo retry against the 15:12Z store commit). Step 2c's per-code repair writes
+nothing to the marker: it fills holes only up to the store's own top row, so it cannot move the session the marker names.
+
 **A new workflow that commits reader-facing data must be added to the `workflow_run` list in the same change that adds it.** The list cannot fail; a missing name is silent, and silence looks like a quiet day.

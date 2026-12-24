@@ -31,13 +31,33 @@ jobs:
     # #5844, #169 and #170, green with nothing published. The flow guard itself is untouched: flow data still cannot be
     # published ahead of prices, and if that ever stops being true the guard should stop the publish. It is only the
     # deploy-skip that was wrong, because it treated one file's lag as a reason to withhold everything else.
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.name == 'signals-gen'
+    # CLOSE-BUILD IS THE SECOND NAMED EXCEPTION, AND FOR THE SAME KIND OF REASON (main, 24 December 2026). Its red is
+    # almost always the CARD side: the data is committed at 6b, then the card and page checks at 7 and 7a fail the run.
+    # Gating this build on that conclusion withheld a correct data layer - on 24 December the close-build committed the
+    # session at 17:55:18Z and the site served 23 December until an unrelated push carried it, because the only route a
+    # GITHUB_TOKEN commit has to the site is this workflow_run and it was refused. The conclusion cannot tell a red card
+    # side from a red data side, so it no longer decides: the step below asks the tree, through the marker close-build's
+    # 6b writes into the data commit. That is what keeps the other half true - a store committed at 2b before step 6
+    # refused it has no marker for its session, and nothing publishes it, on this route or on a cron.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.name == 'signals-gen' || github.event.workflow_run.name == 'close-build'
     runs-on: ubuntu-latest
     outputs:
       published: ${{ steps.pub.outputs.published }}
       store_as_of: ${{ steps.storeasof.outputs.as_of }}
     steps:
       - uses: actions/checkout@v4
+      # ONLY A DATA SET COMMITTED AS PUBLISHABLE MAY PUBLISH (main, 24 December 2026). First, before anything is built or
+      # refreshed: a deploy that publishes a store no data check blessed is worse than a site a day stale, and the
+      # reverse is the hole this closes - a correct data layer withheld because the card side was red. The gate reads the
+      # tree, not the run: fairvalue/data_publish.json is committed with the store it names - step 2b writes the session
+      # as committed and unchecked, 6b upgrades the same session to checked once step 6 has passed - and only the checked
+      # state publishes. So the marker also remembers which store session was ever checked, which is the record that was
+      # missing when 2b's store sat on main through a failed analysis. Its own tests run here on every deploy, for the
+      # reason the publish guard's do: a guard whose tests nothing runs is a guard on trust.
+      - name: Only a data set committed as publishable may publish
+        run: |
+          python3 test_publish_marker.py
+          python3 scripts/publish_marker.py --check
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

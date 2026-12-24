@@ -1,0 +1,6 @@
+{
+  "checked": true,
+  "session": "2026-12-24",
+  "why": "the data checks in step 6 passed for this session, and the store was committed with this marker, so a deploy may publish a store at this session",
+  "writer": "close-build step 6b"
+}
