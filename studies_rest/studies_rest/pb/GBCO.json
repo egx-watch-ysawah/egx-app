@@ -4,8 +4,8 @@
   "tier": 3,
   "status": "range",
   "as_of": "2026-11-26",
-  "price": 18.79,
-  "price_date": "2026-12-23",
+  "price": 18.75,
+  "price_date": "2026-12-24",
   "basis": "own TTM EPS x labeled EGX non-finance market references",
   "review_status": "PASS (v4)",
   "range": {
@@ -18,7 +18,7 @@
   "price_marker": "below",
   "above_range_flag": false,
   "above_range_pct": null,
-  "headline_ar": "السعر 18.79 (23 ديسمبر 2026) أقل من النطاق التقريبي (20.85 إلى 32.10) بحوالي 9.9%.",
+  "headline_ar": "السعر 18.75 (24 ديسمبر 2026) أقل من النطاق التقريبي (20.85 إلى 32.10) بحوالي 10.1%.",
   "method_ar": "الطريقة: مكرر الربحية (السعر على ربح السهم) من 8.9 لـ 13.7 مرة على ربح السهم 2.3431، باستخدام مكررات البورصة غير المالية المرجعية.",
   "lines_ar": [
     "أرباح 9 شهور 2026: 2.09 مليار (انخفاض 13.9%)، وحسب إفصاح الشركة السبب تكاليف تمويل أعلى ومخصصات أكبر وضغط نشاط السيارات الإقليمي؛ الربع الثالث لوحده نما 9.9%.",
@@ -137,7 +137,7 @@
     "release headline 'net profit' treated as attributable after NCI (company convention; FY24 tie-out), NCI split not extracted from the tables",
     "no direct P/E comparables; the range leans on the market-wide labeled references"
   ],
-  "below_range_pct": -9.9,
+  "below_range_pct": -10.1,
   "base_date": "2026-11-26",
   "mult_date": "2026-11-26"
 }
