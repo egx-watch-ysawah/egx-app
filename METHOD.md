@@ -107,3 +107,29 @@ exactly like a run that refreshed everything.
 That is not a missing check. It is two correct checks that never meet, and it is the failure mode to look for before adding
 a third: when a new guard answers its own question correctly, ask which other question, answered correctly elsewhere, would
 make this one's green misleading.
+
+## Rule 23 - a stamp written by one producer is not evidence of another producer's work (24 Dec 2026)
+On 23 December the after-close build ran six times between 15:25Z and 19:22Z and every run was green. Not one of them built
+the close. Each printed `session=2026-12-23` and then `reason=store already has 2026-12-23 and the analysis is at
+2026-12-23`, so `run=false` and every step was skipped. The store and `fairvalue/card_status.json` both did say the 23rd, and
+the stamp the gate trusted for "the analysis has this session" had been written by the live loop at 14:42 Cairo, twelve
+minutes after the close. The pass never ran. At 07:54 the next morning `signals_prelim.json` still said `settled: false` and
+`signals_votes_intraday.json` still named 2026-12-22 as its close, which are two of the things that pass writes.
+
+The gate was not wrong about what it read. It was asked "has this session been stamped" and answered as if the question were
+"did the after-close pass run", and a date cannot tell those apart, because the loop stamps the same date for its own
+reasons. The fix is not a better stamp: the gate now reads the settle files, which only the pass itself writes, so an
+unsettled session means the pass did not run and the run is that pass rather than a second build (`close_build_gate.py`,
+`intraday_unsettled`). Step 4a also stopped reporting itself by having been called: it settles and then runs
+`close_build_check.py "$S" --settle-only`, which fails the run when the settle did not take, on the day it ran.
+
+This is the sixth instance this week of one shape, so name the shape rather than the six fixes: a check or a label answering
+a question about someone else's work from a field its author was free to write. `60fe703` compared a printed figure with the
+value already rounded to its own precision. `fc56551` printed a card sentence authored at another marker. `5892eae` found a
+guard named in a report that had never been written. `dea7798` let an empty run overwrite a scan record that carried a chain.
+`bd2c430` and `1c7b785` kept a red that could never go green, so red stopped meaning broken. Each one is the same mistake
+wearing a different field: the thing that proves the work was written by something other than the work.
+
+So the question to ask of any new check before it is trusted: who writes each field it reads, and is that the same thing that
+does the work? When the writer and the doer differ, the check is answering the writer's question, and it will be green for
+every state the writer can reach, including the one where nothing happened.
