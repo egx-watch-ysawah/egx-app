@@ -4,22 +4,22 @@
  "indices": {
   "egx30": {
    "name": "EGX 30",
-   "close": 50762.7,
-   "chg": -0.09,
-   "chg_abs": -43.4,
+   "close": 50753.7,
+   "chg": -0.1,
+   "chg_abs": -52.4,
    "date": "2026-12-24",
    "source": "TradingView EGX:EGX30 (delayed 15 min, single source)",
-   "fetched_at_utc": "2026-12-24T09:52:31Z"
+   "fetched_at_utc": "2026-12-24T10:02:35Z"
   },
   "egx70": {
    "name": "EGX 70 EWI",
-   "close": 16596,
-   "chg": 0.25,
-   "chg_abs": 40.8,
+   "close": 16605.2,
+   "chg": 0.3,
+   "chg_abs": 50.0,
    "date": "2026-12-24",
    "source": "TradingView EGX:EGX70EWI (delayed 15 min, single source)",
-   "fetched_at_utc": "2026-12-24T09:52:31Z"
+   "fetched_at_utc": "2026-12-24T10:02:35Z"
   }
  },
- "written_at_utc": "2026-12-24T09:52:31Z"
+ "written_at_utc": "2026-12-24T10:02:35Z"
 }
