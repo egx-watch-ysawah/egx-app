@@ -168,7 +168,9 @@ t('U5 the Home cards: counts skip flagged fires, the price shows (قيد الت�
 cb2 = open('.github/workflows/close-build.yml').read()
 t('U6 close-build runs the signals step after unconfirmed_flags', cb2.index('unconfirmed_flags.py') < cb2.index('python3 scripts/signals_gen.py'))
 eg = json.load(open('egx30_level.json'))
-# U7: the tick has to be consistent with the file's OWN read time, not with a fixed clock. The scanner runs about 15
+# U7: the tick has to be consistent with the file's OWN values, not with a fixed clock and not with the read's date. The
+# file's date comes from the data in it (24 December 2026): at 10:00 on the 24th the loop legitimately wrote a file whose
+# session_date is the 23rd, because the scanner had not printed the 24th yet, and a tick dated the 24th would be a lie. The scanner runs about 15
 # minutes behind and its indices tick less often, so a read taken at 14:42 Cairo legitimately carries a 14:11 tick - which
 # is what this file held on 23 December 2026, when the last write was the live loop and not the close pass. The assertion
 # that every tick reads 14:25-14:35 was true only for a file written after the scanner caught up to the close, so it
@@ -176,7 +178,7 @@ eg = json.load(open('egx30_level.json'))
 # it is never after the close.
 _eg_read = datetime.datetime.fromisoformat(str(eg['fetched_at_utc']).replace('Z', '+00:00')).astimezone(ZoneInfo('Africa/Cairo'))
 _eg_tick = lambda v: datetime.datetime.fromtimestamp(v['scanner_update_time'], ZoneInfo('Africa/Cairo'))
-t('U7 egx30_level carries the times note and a scanner tick consistent with its own read time (a tick at or before the read, on the read\'s date, never after 14:35 Cairo)', 'times_note' in eg and all(isinstance(v.get('scanner_update_time'), int) for v in eg['indices'].values()) and all(_eg_tick(v) <= _eg_read and _eg_tick(v).date() == _eg_read.date() and _eg_tick(v).strftime('%H:%M') <= '14:35' for v in eg['indices'].values()), (_eg_read.strftime('%H:%M'), [(k, _eg_tick(v).strftime('%H:%M')) for k, v in eg['indices'].items()], eg.get('times_note')))
+t('U7 egx30_level carries the times note and a scanner tick consistent with its own values (a tick at or before the read, on the file\'s own session date, never after 14:35 Cairo)', 'times_note' in eg and all(isinstance(v.get('scanner_update_time'), int) for v in eg['indices'].values()) and all(_eg_tick(v) <= _eg_read and _eg_tick(v).strftime('%Y-%m-%d') == str(eg.get('session_date')) and _eg_tick(v).strftime('%H:%M') <= '14:35' for v in eg['indices'].values()), (_eg_read.strftime('%H:%M'), [(k, _eg_tick(v).strftime('%Y-%m-%d %H:%M')) for k, v in eg['indices'].items()], eg.get('session_date'), eg.get('times_note')))
 # U8 the UI bundle must compile (esbuild); file-reading tests alone missed a comment that swallowed a function
 import subprocess, os
 _nm = os.path.exists('node_modules') or os.path.exists('/tmp/w/node_modules')

@@ -92,8 +92,17 @@ def main():
     except Exception: pass
     lv = lambda o: {k: v.get('level') for k, v in (o or {}).items()}
     if lv(old.get('indices')) == lv(out) and age < 12 and 'times_note' in old: print('unchanged'); return
+    # THE FILE'S DATE COMES FROM THE VALUES IN IT, NOT FROM THE CLOCK THAT WROTE IT (main, 24 December 2026). Until now
+    # session_date was n.strftime(today): at 10:00 on the 24th the loop wrote session_date 2026-12-24 over three indices
+    # whose own date still said 2026-12-23 and whose ut was yesterday's tick. The reader was saved only because the page
+    # dates the level from the index's own date - a coincidence of rendering, not a guarantee. So the session is the
+    # newest date the indices carry: while the scanner has not printed today, this file says the 23rd and means it, and
+    # when today's values arrive it says the 24th. `phase` still speaks for the clock, because the session being open is
+    # a fact about the clock and not about these numbers.
+    _dates = [str((v or {}).get('date') or '') for v in out.values()]
+    _vdate = max([d for d in _dates if len(d) == 10 and d[4] == '-' and d[7] == '-'] or [today])
     write_json(p, {'source': 'https://scanner.tradingview.com/global/scan', 'note': 'delayed 15 minutes, single source, level only (no history)', 'times_note': 'fetched_at_utc = the last read of the scanner; ut = our read time of the last level change (kept while the level does not move); scanner_update_time = the tick the scanner reports for that index; the scanner runs about 15 minutes behind and its indices tick less often than that, so the tick sits at or before our read and never after the close (14:30 Cairo). A read taken mid-session carries that earlier tick',
-                   'fetched_at_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'session_date': n.strftime('%Y-%m-%d'), 'phase': ph, 'indices': out})
+                   'fetched_at_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'session_date': _vdate, 'phase': ph, 'indices': out})
     print('updated: ' + ', '.join('%s %s' % (k, v['level']) for k, v in out.items()))
 
 if __name__ == '__main__':
