@@ -14,7 +14,7 @@ import { useLivePrices, wildRow, IDXREF, FILE_STALE_MIN, heldTailAr, noPriceWhyA
 import { useLiveStore, quote, storeStamp, cairoYMD } from './livestore';
 import { loadStoreIndex } from './storeindex';
 import { tvFinalWord } from './tvclose';
-import { inSessionNow, marketOpenNow, marketPhaseNow, isTradingDay, CLOSE_SETTLED, predatesClose } from './feed';
+import { inSessionNow, marketOpenNow, marketPhaseNow, isTradingDay, CLOSE_SETTLED, baseCloseDate, predatesClose } from './feed';
 import { LivePrice } from './ui2026/LivePrice';
 import { NEW } from './page';
 import { xList } from './ui2026/ExplainLists';

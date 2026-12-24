@@ -8,7 +8,7 @@ import { RULE_AR } from '../shared';
 import { xSig } from './Explain';
 import { IntradayBlock } from './IntradayVotes';
 import { PrelimBlock } from './PrelimSparks';
-import { lastPricedDate, prevTradingDay } from '../feed';
+import { baseCloseDate } from '../feed';
 import { useLiveStore, overlayRows, useStoreReady } from '../livestore';
 import { useTvFile, tvCov, tvPhrase } from '../tvclose';
 import { PriceStale } from './PriceStale';
@@ -46,14 +46,10 @@ export function Signals() {
   const strong = rows.filter(r => score(r) >= 4).sort((a, b) => score(b) - score(a));
   const weak = rows.filter(r => score(r) <= 1).sort((a, b) => score(a) - score(b));
   const missing = d ? d.rows.length - rows.length : 0;
-  const LD = d ? lastPricedDate(d.rows.filter((r: any) => r.code !== 'VLMR')) : ''; // the confirmed readings are computed on the shipped close: price and change here are that close's, named below; a row on another date or single-source shows price only
+  const LD = d ? baseCloseDate(d.rows.filter((r: any) => r.code !== 'VLMR').map((r: any) => r.date)) : ''; // the confirmed readings are computed on the shipped close: price and change here are that close's, named below; a row on another date or single-source shows price only
   const nShown = strong.length + weak.length, nSnap = [...strong, ...weak].filter(r => r.live === true).length;
   const tvcS = tvCov(tvf, [...strong, ...weak].filter(r => r.live === true)); // rows with a TradingView close row use the stock page wording
   const LDs = LD ? LD.slice(8, 10) + '/' + LD.slice(5, 7) : '';
-  // The percent is measured from the session BEFORE the shipped close, not from the close itself: naming the close as the base is the
-  // same wrong end the index list had. When the calendar cannot resolve it, the clause prints no date at all.
-  const baseS = LD ? prevTradingDay(LD) : '';
-  const baseDs = baseS ? baseS.slice(8, 10) + '/' + baseS.slice(5, 7) : '';
   const chgOf = (r: any) => (typeof r.chg === 'number' && LD && r.date === LD && r.single_source !== true ? r.chg : null);
   const hm = (iso: string) => { const x = new Date(iso); return isNaN(+x) ? '' : x.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) + ' ' + x.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); };
   const Row = ({ r }: { r: any }) => (
@@ -89,7 +85,7 @@ export function Signals() {
             <div className="sg-f">إقفال {x.s.date} · {srcAr(x.s.sourceName)}</div>
           </div>))}
       <p className="sg-note">باقي الأسهم (EGX 30 و70 غير الأسهم دي): الإشارات المفعّلة لسه مش موجودة هنا حاليًا، لأن بيانات الإشارة مش متضمنة في القايمة العامة.</p>
-      {LDs && d && d.nLive ? <p className="sg-note">السعر والتغيّر في القايمتين دول على {d.snap && tvcS.n > 0 ? tvPhrase(tvcS, 'لقطة ' + hm(d.asof)) : <>{d.snap ? (d.tsMixed ? 'أقدم لقطة' : 'لقطة') : 'سعر'} <bdi dir="ltr">{hm(d.asof)}</bdi>{d.src === 'tv' ? ' (متأخر 15 دقيقة)' : ''}</>} ({nSnap} من {nShown} سهم){baseDs ? <>، والنسبة عن إقفال <bdi dir="ltr">{baseDs}</bdi>.</> : '.'} السهم اللي من غير {tvcS.n > 0 ? 'إقفال TradingView' : 'لقطة'} سعره وتغيّره إقفال <bdi dir="ltr">{LDs}</bdi>. القراءة (النقاط) محسوبة على إقفال <bdi dir="ltr">{LDs}</bdi>. السهم اللي من غير نسبة بياناته ناقصة أو من مصدر واحد.</p> : LDs ? <p className="sg-note">السعر والتغيّر في القايمتين دول إقفال <bdi dir="ltr">{LDs}</bdi>، والقراءة محسوبة عليه. السهم اللي من غير نسبة بياناته ناقصة أو من مصدر واحد.</p> : null}
+      {LDs && d && d.nLive ? <p className="sg-note">السعر والتغيّر في القايمتين دول على {d.snap && tvcS.n > 0 ? tvPhrase(tvcS, 'لقطة ' + hm(d.asof)) : <>{d.snap ? (d.tsMixed ? 'أقدم لقطة' : 'لقطة') : 'سعر'} <bdi dir="ltr">{hm(d.asof)}</bdi>{d.src === 'tv' ? ' (متأخر 15 دقيقة)' : ''}</>} ({nSnap} من {nShown} سهم)، والنسبة عن إقفال <bdi dir="ltr">{LDs}</bdi>. السهم اللي من غير {tvcS.n > 0 ? 'إقفال TradingView' : 'لقطة'} سعره وتغيّره إقفال <bdi dir="ltr">{LDs}</bdi>. القراءة (النقاط) محسوبة على إقفال <bdi dir="ltr">{LDs}</bdi>. السهم اللي من غير نسبة بياناته ناقصة أو من مصدر واحد.</p> : LDs ? <p className="sg-note">السعر والتغيّر في القايمتين دول إقفال <bdi dir="ltr">{LDs}</bdi>، والقراءة محسوبة عليه. السهم اللي من غير نسبة بياناته ناقصة أو من مصدر واحد.</p> : null}
       <h3 className="sg-h">أقوى قراءة فنية (4 من 5 مؤشرات إيجابية أو أكتر)</h3>
       {err ? <div className="sg-na">مقدرتش أحمل القايمة</div> : !d ? <div className="sg-na">بحمّل...</div> : strong.length ? <><Head />{strong.map(r => <Row key={r.code} r={r} />)}</> : <div className="sg-na">مفيش</div>}
       <h3 className="sg-h">الأقل إيجابية في القراءة الفنية (مؤشر واحد إيجابي أو أقل)</h3>
