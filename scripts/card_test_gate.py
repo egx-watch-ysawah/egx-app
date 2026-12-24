@@ -44,6 +44,11 @@ SUITES = [
     'test_v86_finalclose',
     'test_v92_sigdates',
     'test_v99_setupcode',
+    # The close-state base: which session the change is measured from. Written by the crypto desk on 24 December and
+    # run by hand only, which is why the base could be generalised wrongly for an hour that afternoon: I1 pins the
+    # snapshot case (a 24 Dec snapshot measured from the 23 Dec close) and I2 the list's own closes (23 Dec measured
+    # from 22 Dec), so a change that collapses the two states into one expression fails here instead of shipping.
+    'test_v98_idxstamp',
     'test_v100_goldoddsband',
     'test_unavail_reasons',
     'test_notnear',

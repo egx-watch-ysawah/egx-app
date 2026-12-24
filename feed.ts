@@ -18,6 +18,24 @@ let busy = false;
 // is that data window and not a session fact, and marketOpenNow() answers only the continuous-trading question.
 // The close date of a set of rows: the date held by the most rows, a tie going to the latest. One outlier row cannot move it. Lists, the bar and the ticker all use this one definition.
 export const baseCloseDate = (dates: any[]): string => { const cnt: Record<string, number> = {}; dates.forEach(x => { if (typeof x === 'string' && x) cnt[x] = (cnt[x] || 0) + 1; }); let best = ''; Object.keys(cnt).forEach(k => { if (!best || cnt[k] > cnt[best] || (cnt[k] === cnt[best] && k > best)) best = k; }); return best; };
+// The close date a set of rows supports: the newest date among the rows that carry a price. A row without a price cannot set a close in
+// either direction - it cannot pull the close forward to a date nothing is priced at, and a stale unpriced row cannot drag it back. This
+// is the one definition of a list's close date, and it is not the date most rows carry: a majority is not a date, and where most rows are
+// stale the mode names a stale date as the close. (The mode, baseCloseDate above, is kept only for the breadth mixing guard in HomePanel.)
+export const lastPricedDate = (rows: any[]): string => {
+  let best = '';
+  (rows || []).forEach((r: any) => {
+    const d = r && typeof r.date === 'string' ? r.date : '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !(Number(r && r.price) > 0)) return;
+    if (d > best) best = d;
+  });
+  return best;
+};
+// One rule, one function: a change is measured from the trading session BEFORE the session of the price being displayed. The price
+// session is the live snapshot's own date when a snapshot is on screen, and the list's close date when the list's own closes are on
+// screen; either way the base is the session before it. Kept as a function so no caller can fix one state and leave the other - on
+// 24 Dec 2026 a base resolved from the list close alone printed the wrong session whenever a later snapshot was displayed.
+export const changeBase = (priceSession: string): string => (priceSession && /^\d{4}-\d{2}-\d{2}$/.test(priceSession) ? prevTradingDay(priceSession) : '');
 export const SESSION_OPEN = 10 * 60, CONTINUOUS_END = 14 * 60 + 15, CLOSE_SETTLED = 14 * 60 + 25, DAY_END = 14 * 60 + 30, DATA_END = 14 * 60 + 50;
 // A price's own clock time in Cairo, in minutes of the day. The writer's file stamp says when the file was read; the row's
 // own time says when that price was taken, and the two differ by the feed's 15-minute delay.
