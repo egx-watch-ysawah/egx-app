@@ -239,7 +239,10 @@ function repricePb0(d: any, m: Mult | null, bvps: number | null): { card: any; s
   const nPct = rg ? (mk === 'above' ? pct(100 * (nP / rg.high - 1)) : mk === 'below' ? pct(100 * (nP / rg.low - 1)) : null) : null;
   // the price as the card prints it, at every precision it prints it at: a sub-1 close keeps three decimals (INEG 0.308),
   // and a pattern built only from toFixed(2) cannot see it, so the headline kept its old price while the card said ok.
-  const priceRe = new RegExp('(?<![\\d.])(' + [String(oP), oP.toFixed(2), pdl(oP)].filter((v, i, a) => a.indexOf(v) === i).map(v => v.replace('.', '\\.')).join('|') + ')(?![\\d])', 'g');
+  // Longest form first. With the bare integer ahead of the two-decimal form, the pattern matched "11" inside the card's
+  // own "11.00" and left the ".00" behind, so the rewritten sentence printed «السعر 11.00.00» - a wrong price on the face
+  // of a card, on every code whose close is a whole number. Sorting by length makes the exact form win.
+  const priceRe = new RegExp('(?<![\\d.])(' + [String(oP), oP.toFixed(2), pdl(oP)].filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => b.length - a.length).map(v => v.replace('.', '\\.')).join('|') + ')(?![\\d])', 'g');
   const unrec: string[] = [];
   const dd = (x: string) => x.split('.')[1] ? x.split('.')[1].length : 0;
   // The catalogue runs first on each clause: a ratio the sentence attributes to the price is recomputed at the close with
