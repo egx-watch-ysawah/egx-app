@@ -56,6 +56,12 @@ the site refuses it - the crons and the other workflows' deploys included, which
 left open. A run that cannot publish therefore leaves a store the site will not publish, which is the intended cost: on a
 night whose data checks fail, the site stays on the last blessed session until the retry commits a checked one (up to
 about two and a half hours, the 18:00 Cairo retry against the 15:12Z store commit). Step 2c's per-code repair writes
-nothing to the marker: it fills holes only up to the store's own top row, so it cannot move the session the marker names.
+nothing to the marker, and the reason is a property of the code rather than a promise about it: `repair_codes` takes
+`top = max(as_of)` over the manifest's non-none rows and `_repair_one` fills `sessions_between(the code's last bar, top)`,
+so a repair fills holes only up to the store's own top row and cannot move the session the marker names. Only two steps
+can move it - 2b, which commits the store's new top and writes the marker in the same commit, and 6b, which blesses that
+same session - so the marker's subject cannot change without one of them writing it. Every other writer of store data is
+a hole-filler, and the next person to touch this should start from that sentence rather than from a list of steps to
+watch.
 
 **A new workflow that commits reader-facing data must be added to the `workflow_run` list in the same change that adds it.** The list cannot fail; a missing name is silent, and silence looks like a quiet day.
