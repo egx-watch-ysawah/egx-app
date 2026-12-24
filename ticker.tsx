@@ -1,7 +1,7 @@
 import { getIndex } from './sharedidx';
 import React, { useEffect, useState } from 'react';
 import { Link } from './shim';
-import { useStarta, inSessionNow, baseCloseDate } from './feed';
+import { useStarta, inSessionNow, lastPricedDate } from './feed';
 import { useLiveStore, quote, storeStamp, overlayRows } from './livestore';
 import { stampNote } from './scen_core';
 import { useTvFile, tvCov } from './tvclose';
@@ -15,7 +15,7 @@ const fmt = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
 export function closedStrip(ir: any[], syms: string[]): { items: { k: string; close: number; d: number | null }[]; label: string; date: string } | null {
   const byK: any = {}; (ir || []).forEach((r: any) => { byK[r.code] = r; });
   const ok = syms.filter(k => byK[k] && byK[k].price > 0 && typeof byK[k].date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(byK[k].date));
-  const date = baseCloseDate(ok.map(k => byK[k].date)); if (!date) return null;
+  const date = lastPricedDate(ok.map(k => byK[k])); if (!date) return null;
   const same = ok.filter(k => byK[k].date === date);
   return { items: same.map(k => ({ k, close: byK[k].price, d: Number.isFinite(byK[k].chg) ? byK[k].chg : null })), label: 'إقفال ' + date.slice(8, 10) + '/' + date.slice(5, 7), date };
 }
@@ -69,7 +69,7 @@ export function Ticker() {
     if (!f0) return null;
     // Closed: the strip shows the last session's close and change from the shipped official close (same basis as the lists and Home breadth), with that session's date. Until that file loads, price only, no percent.
     const ir: any[] = ix && Array.isArray(ix.rows) ? ix.rows : [];
-    const sd = baseCloseDate(ir.filter((r: any) => r.code !== 'VLMR').map((r: any) => r.date));
+    const sd = lastPricedDate(ir.filter((r: any) => r.code !== 'VLMR'));
     const byK: any = {}; ir.forEach((r: any) => { byK[r.code] = r; });
     const ok = SYMS.filter(k => byK[k] && byK[k].price > 0);
     const ov: any = ok.length && sd ? overlayRows({ rows: ir }, st) : null; const ovr: any = {}; if (ov && ov.snap) ov.rows.forEach((r: any) => { ovr[r.code] = r; });

@@ -11,7 +11,7 @@ import { loadStoreIndex } from './storeindex';
 import React, { useEffect, useState } from 'react';
 import { LivePrice, TvSrcNote, storeFinalToday, registerStorePage } from './ui2026/LivePrice';
 import { fetchEgx30Q, fetchLevelQ, levelNotAClose } from './egx30';
-import { inSessionNow, marketOpenNow, marketPhaseNow, CLOSE_SETTLED, baseCloseDate, prevTradingDay } from './feed';
+import { inSessionNow, marketOpenNow, marketPhaseNow, CLOSE_SETTLED, changeBase, lastPricedDate } from './feed';
 import { useLiveStore, overlayRows as overlay } from './livestore';
 import { RefreshBar } from './refresh';
 import { useLivePrices, wildRow, rankMarket, scopeAr, staleMembers, ageMin, priceFileCountAr, noPriceWhyAr, outOfRankingAr } from './livepx';
@@ -307,8 +307,10 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   if (!d) return <div className="eg-pad"><h2 className="eg-h">{title}</h2>{which === 'egx30' ? <Ix30 /> : null}<p className="eg-note">{slowL ? SLOW_AR : 'بحمّل القايمة...'}</p></div>;
   const nq = normQ(q); const tvcL = tvCov(tvfL, (d.rows || []).filter((r: any) => r.lists && r.lists.includes(which) && r.live && !r.over && r.code !== 'VLMR')); // after the close, rows with a TradingView close row use the stock page wording
   // One rule for the percent a row shows, used by the row and by the count lines so their numbers match: none for restricted or USD rows, rows over the trade limit, rows with no close date outside live, and a single-source zero (it cannot be told from no data).
-  // The list's close date: the date held by the most rows of this list (same rows as the list, VLMR left out); a tie goes to the latest. One outlier row cannot move it.
-  const LD = baseCloseDate(d.rows.filter((r: any) => r.code !== 'VLMR' && r.lists && r.lists.includes(which)).map((r: any) => r.date));
+  // The list's close date: the newest date among the list's own rows that carry a price (same rows as the list, VLMR left out), by
+  // feed.lastPricedDate. A row without a price cannot set a close in either direction, which is what keeps one stale unpriced row from
+  // dragging the close back and one forward-dated row from stripping the percent off every other row.
+  const LD = lastPricedDate((d.rows || []).filter((r: any) => r.code !== 'VLMR' && r.lists && r.lists.includes(which)));
   // The stamp the list is actually showing: the live price file's own read time. The shipped index file's asof froze on 26/11 when Starta stopped, so it is only the fallback.
   const fileAt = lpf && typeof (lpf as any).fetched_at_utc === 'string' ? (lpf as any).fetched_at_utc : '';
   // A snapshot is named by the price's own time. The overlay carries it when the list's own rows are snapshots; when they are not (the
@@ -321,11 +323,22 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
   const ownAtIso = (() => { const pr: any = (lpf && (lpf as any).prices) || {}; const a = Object.keys(pr).map(k => Number(pr[k] && pr[k].ut)).filter(u => Number.isFinite(u) && u > 0); return a.length ? new Date(Math.max.apply(null, a) * 1000).toISOString() : ''; })();
   const atIso = (!inSessionNow() && d.snap && d.asof ? d.asof : '') || ownAtIso || fileAt || '';
   const atDm = atIso ? (() => { try { return new Date(atIso).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } })() : '';
-  // The close the change is measured from: the session before the price's own session (feed.prevTradingDay, same holidays).
+  // Date formatters. The close the change is measured from is prevLD, defined below, resolved from the session of the price on screen.
   const dmC = (x: string) => (x ? x.slice(5).split('-').reverse().join('/') : '');
   const hmC = (iso: string) => { try { return new Date(iso).toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } };
   const hmCd = (iso: string) => { try { return new Date(iso).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } };
   const snapD = d.snap && d.asof ? (() => { try { return new Date(d.asof).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } })() : '';
+  // The base the change is measured from: the trading session before the session of the price actually on screen, from the calendar
+  // (feed.prevTradingDay, the same holiday list the rest of the app uses), so a holiday is not a session and a Thursday close is measured
+  // from Wednesday. The session of the price is the live snapshot's own date when one is displayed, and the list's close date when the
+  // list's own closes are displayed - a change belongs to the session it is measured TO, and its base is the session before that one.
+  // This is why the base is not simply prevTradingDay(list close): with a snapshot newer than the shipped close, the shipped close IS the
+  // base (24 Dec 2026: a 24/12 snapshot is measured from the 23/12 close, not from the 22/12 one). When the calendar cannot resolve the
+  // base it stays empty and every sentence that would name it prints the price source and stops: no date is printed that cannot be stood
+  // behind, and the date most rows carry is never used as a fallback.
+  const priceSess = (!inSessionNow() && d.snap && d.asof ? String(d.asof).slice(0, 10) : '') || LD;
+  const prevLD = changeBase(priceSess);
+  const bdL = dmC(prevLD);
   const showPct = (r: any): number | null => ((nty && nty[r.code]) || (cmap && cmap[r.code] === 'USD') || r.over || wildRow(lpf, r.code, r.chg) || (!r.live && !r.date) || (!r.live && r.single_source === true) || (!r.live && !!LD && r.date !== LD) || (!r.live && !!d.snap) || !Number.isFinite(r.chg)) ? null : r.chg;
   // A row the writer flagged as prev_mismatch prints its price with no change; the clause says why, so the reader is not left guessing.
   // The three tabs rank every app stock from live_prices.json, not only this list. Rows the writer excludes (rejected, prev_mismatch, held_back) are out of all three tabs.
@@ -354,14 +367,13 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
       return n + ' من ' + rows.length + ' سهم في القايمة عليهم ' + (marketPhaseNow() === 'continuous' ? 'سعر لحظي دلوقتي' : marketPhaseNow() === 'auction' ? 'آخر سعر في مزاد الإغلاق (السوق قفل على التداول المستمر)' : marketPhaseNow() === 'tradeAtClose' ? 'آخر سعر في التداول بسعر الإقفال' : 'آخر لقطة سعر (السوق قفل)') + (c > 0 ? '، و' + c + ' سهم بسعر إقفال' + (dt ? ' ' + dt : '') + ' من غير نسبة' : '') + (z > 0 ? '، و' + z + ' سهم ' + (dt ? 'تاريخ إقفالهم مختلف عن ' + dt + ' أو ناقص' : 'من غير نسبة') : '') + (o > 0 ? '، و' + o + ' سهم حركتهم فوق حد التداول فمش بنعرض لهم نسبة' : '') + (m > 0 ? '، و' + m + ' سهم مفيش سعر لقطة ليهم في القايمة دي' : '') + '.';
     }
     if (nq) return '';
-    const bd = dmC(LD);
     const pxOn = (r: any) => !wl(r) && r.price != null;
     const nA = allRows.filter((r: any) => pxOn(r) && showPct(r) !== null).length;
     const nPO = allRows.filter((r: any) => pxOn(r) && showPct(r) === null).length;
     const nO = allRows.filter(wl).length;
     const nMiss = allRows.filter((r: any) => !wl(r) && r.price == null).length;
     const nX = Math.max(0, TOT - allRows.length);
-    return (nA > 0 ? nA + ' من ' + allRows.length + ' سهم في القايمة عليهم ' + tvPhrase(tvcL, 'سعر لقطة ' + atDm + ' الساعة ' + hmC(atIso)) + ' وتغيّر من إقفال ' + bd : nPO + ' من ' + allRows.length + ' سهم في القايمة عليهم سعر وتغيّر إقفال ' + bd) + (nPO > 0 ? '، و' + nPO + ' سهم بسعر من غير نسبة' : '') + (nO > 0 ? '، و' + nO + ' سهم حركتهم فوق حد التداول فمش بنعرض لهم نسبة' : '') + (nMiss > 0 ? '، و' + nMiss + ' سهم مفيش سعر لقطة ليهم في القايمة دي' : '') + (nX > 0 ? '، و' + nX + ' سهم من ' + TOT + ' مش في القايمة دي' : '') + '.';
+    return (nA > 0 ? nA + ' من ' + allRows.length + ' سهم في القايمة عليهم ' + tvPhrase(tvcL, 'سعر لقطة ' + atDm + ' الساعة ' + hmC(atIso)) + (bdL ? ' وتغيّر من إقفال ' + bdL : '') : nPO + ' من ' + allRows.length + ' سهم في القايمة عليهم سعر' + (bdL ? ' وتغيّر إقفال ' + bdL : '')) + (nPO > 0 ? '، و' + nPO + ' سهم بسعر من غير نسبة' : '') + (nO > 0 ? '، و' + nO + ' سهم حركتهم فوق حد التداول فمش بنعرض لهم نسبة' : '') + (nMiss > 0 ? '، و' + nMiss + ' سهم مفيش سعر لقطة ليهم في القايمة دي' : '') + (nX > 0 ? '، و' + nX + ' سهم من ' + TOT + ' مش في القايمة دي' : '') + '.';
   })();
   const MKF = priceFileCountAr(lpf, U && U.ok ? (U as any).total : undefined); // the price file's own count, for the note
   const chip = (id: 'val' | 'up' | 'down', n: string) => <button type="button" className={'eg-chip' + (sort === id ? ' on' : '')} onClick={() => setSort(id)}>{n}</button>;
@@ -375,7 +387,7 @@ export function IndexList({ which }: { which: 'egx30' | 'egx70' }) {
 
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث عن سهم" autoComplete="off" /></label>
     <ListNote line="الحالة وصف للسعر من المتوسطات، مش توصية." date={nShown > 0 && atDm ? atDm : !inSessionNow() && d.snap && snapD ? snapD : LD ? LD.slice(5).split('-').reverse().join('/') : ''}>
-      <p>الأسعار: {!inSessionNow() && d.snap && snapD ? ((!d.rows.some((r: any) => r.snapPre) && tvAllFinalWord(d.rows, d.asof)) || tvPhrase(tvcL, 'لقطة ' + snapD + ' الساعة ' + hmC(d.asof) + ' (مش إقفال، ومش لحظي)')) + '، والتغيّر من إقفال ' + dmC(LD) : stampNote(atIso, d.src === 'tv' ? 30 : 20)}. التغيّر يومي. الحالة وصف للسعر من متوسط 200 و50 جلسة، مش توصية.{which === 'egx70' ? ' ' + d.note70 : ''}</p>
+      <p>الأسعار: {!inSessionNow() && d.snap && snapD ? ((!d.rows.some((r: any) => r.snapPre) && tvAllFinalWord(d.rows, d.asof)) || tvPhrase(tvcL, 'لقطة ' + snapD + ' الساعة ' + hmC(d.asof) + ' (مش إقفال، ومش لحظي)')) + (bdL ? '، والتغيّر من إقفال ' + bdL : '') : stampNote(atIso, d.src === 'tv' ? 30 : 20)}. التغيّر يومي. الحالة وصف للسعر من متوسط 200 و50 جلسة، مش توصية.{which === 'egx70' ? ' ' + d.note70 : ''}</p>
       {MKF ? <p>{MKF}</p> : null}
       <p>الدايرة = عدد الفحوص الفنية الإيجابية من 5 (اتجاه طويل، متوسط، ماكد، RSI، حجم). الخط = إقفال آخر 30 جلسة.</p>
     </ListNote>
