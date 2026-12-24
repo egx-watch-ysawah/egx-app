@@ -1,82 +1,18 @@
 {
- "generated_at": "2026-12-23T14:42:49+02:00",
+ "generated_at": "2026-12-24T07:55:53+02:00",
  "session_date": "2026-12-23",
  "feed": {
   "source": "TradingView scanner, delayed",
   "delay_minutes": 15
  },
- "state_label_ar": "شرارة مبدئية، مش مؤكدة لحد الإقفال",
- "settled": false,
+ "state_label_ar": null,
+ "settled": true,
  "rules": [
   "breakout60",
   "rsi30"
  ],
  "start_cairo": "10:30",
  "checked": 214,
- "entries": [
-  {
-   "code": "ADCI",
-   "name_ar": "ADCI",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 209.9,
-   "live_price": 207.52,
-   "print_time": "2026-12-23T11:08:55+02:00",
-   "seen_at": "2026-12-23T14:12:54+02:00",
-   "state": "مبدئية",
-   "rsi": 29.6
-  },
-  {
-   "code": "AMIA",
-   "name_ar": "الملتقى العربي للاستثمارات",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 14.29,
-   "live_price": 14.24,
-   "print_time": "2026-12-23T11:40:18+02:00",
-   "seen_at": "2026-12-23T14:25:02+02:00",
-   "state": "رجع فوق 30",
-   "rsi": 31.4
-  },
-  {
-   "code": "AMPI",
-   "name_ar": "AMPI",
-   "rule": "breakout60",
-   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "level": 2.81,
-   "prev_close": 2.78,
-   "live_price": 2.81,
-   "print_time": "2026-12-23T12:13:01+02:00",
-   "seen_at": "2026-12-23T13:37:26+02:00",
-   "state": "رجعت تحت المستوى"
-  },
-  {
-   "code": "ELWA",
-   "name_ar": "ELWA",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 0.995,
-   "live_price": 0.961,
-   "print_time": "2026-12-23T12:08:52+02:00",
-   "seen_at": "2026-12-23T13:50:33+02:00",
-   "state": "مبدئية",
-   "rsi": 29.2
-  },
-  {
-   "code": "ZEOT",
-   "name_ar": "الزيوت المستخلصة",
-   "rule": "breakout60",
-   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "level": 13.45,
-   "prev_close": 13.22,
-   "live_price": 13.45,
-   "print_time": "2026-12-23T10:19:40+02:00",
-   "seen_at": "2026-12-23T14:14:38+02:00",
-   "state": "رجعت تحت المستوى"
-  }
- ],
+ "entries": [],
  "pending": {}
 }
