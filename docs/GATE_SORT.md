@@ -22,22 +22,22 @@ workflows, and `--check` fails when it has drifted. A line typed by hand is a li
 | `.github/workflows/daily.yml` | 141 | scripts/card_number_basis_check.py | reports | a sentence prints a figure its card does not carry: wording; already reports (|| true) |
 | `.github/workflows/daily.yml` | 205 | scripts/publish_guard.py | numbers | the published data must not be older than the last completed session: a claim about the data itself |
 | `.github/workflows/close-build.yml` | 61 | close_build_gate.py | precondition | decides whether the run may start: trading day, time, not built yet, scan present, no open block issue. Not a statement about data and not a report; it stops the run before anything exists to publish, which is the correct behaviour and stays as it is |
-| `.github/workflows/close-build.yml` | 121 | 2b. store closes only, before the analysis | numbers | the store commit gate: closes only, and it is the one that must not be wrong |
-| `.github/workflows/close-build.yml` | 172 | 2c2. the store's contract again, after the repair that rewrites it | numbers | the same contract as 2b, run again after the only step that rewrites the store: `store_extend_session` writes with `open(...,'w')`, so a crash in 2c can leave a truncated file on disk, steps 3-6 read it and 6b never commits `store/`. A half-written store stops the build here, before anything reads it |
-| `.github/workflows/close-build.yml` | 219 | 4z. committed slim against slim_regen (classified none/wording/numeric) | reports | its own numeric half is 4zg, after the data commit; 4z reports |
-| `.github/workflows/close-build.yml` | 293 | 4z3. card_status regenerates; an unsound file is kept out of the data commit | reports | soundness of a derived file, gate 4z3g after the commit |
-| `.github/workflows/close-build.yml` | 357 | 5c. comeback check for the 45 removed codes | reports | report only by its own text: writes comeback_report.json, touches no stock file, a failure only warns |
-| `.github/workflows/close-build.yml` | 364 | 5d. the two range files agree | numbers | ranges vs ranges_baseline: a disagreement is a figure proved wrong |
-| `.github/workflows/close-build.yml` | 370 | 6. data checks before the data commit | numbers | the store, the session, the flags and the rule tests: the numbers side of the line |
-| `.github/workflows/close-build.yml` | 450 | 4zg. slim difference fails the run after the commit | numbers | a numeric difference between the committed slim and slim_regen |
-| `.github/workflows/close-build.yml` | 455 | 4z3g. unsound card_status fails the run after the commit | reports | a derived file was kept out: report by name |
-| `.github/workflows/close-build.yml` | 459 | 5bg. a failed signals write fails the run after the commit | reports | a write failed: report by name |
-| `.github/workflows/close-build.yml` | 468 | 4z2. a page price sentence is its card's | numbers | a page printing a price the card does not hold: a figure proved wrong |
-| `.github/workflows/close-build.yml` | 471 | 7. card and page checks after the commit | numbers | the card tests and page checks: a figure or an assertion on the data |
-| `.github/workflows/close-build.yml` | 489 | 7a3. page prices against the slim | numbers | a page prints a price the app does not hold |
-| `.github/workflows/close-build.yml` | 517 | 7a. card tests, exit code and assertion count per suite | numbers | a suite that asserts nothing fails; a red verdict is a number |
-| `.github/workflows/close-build.yml` | 522 | 7a2. a missing list cannot state a policy | numbers | a policy line over a missing list: a claim about the data |
-| `.github/workflows/close-build.yml` | 585 | 8. price freshness gate | numbers | the price a reader gets is the session just closed |
+| `.github/workflows/close-build.yml` | 139 | 2b. store closes only, before the analysis | numbers | the store commit gate: closes only, and it is the one that must not be wrong |
+| `.github/workflows/close-build.yml` | 190 | 2c2. the store's contract again, after the repair that rewrites it | numbers | the same contract as 2b, run again after the only step that rewrites the store: `store_extend_session` writes with `open(...,'w')`, so a crash in 2c can leave a truncated file on disk, steps 3-6 read it and 6b never commits `store/`. A half-written store stops the build here, before anything reads it |
+| `.github/workflows/close-build.yml` | 237 | 4z. committed slim against slim_regen (classified none/wording/numeric) | reports | its own numeric half is 4zg, after the data commit; 4z reports |
+| `.github/workflows/close-build.yml` | 311 | 4z3. card_status regenerates; an unsound file is kept out of the data commit | reports | soundness of a derived file, gate 4z3g after the commit |
+| `.github/workflows/close-build.yml` | 375 | 5c. comeback check for the 45 removed codes | reports | report only by its own text: writes comeback_report.json, touches no stock file, a failure only warns |
+| `.github/workflows/close-build.yml` | 382 | 5d. the two range files agree | numbers | ranges vs ranges_baseline: a disagreement is a figure proved wrong |
+| `.github/workflows/close-build.yml` | 388 | 6. data checks before the data commit | numbers | the store, the session, the flags and the rule tests: the numbers side of the line |
+| `.github/workflows/close-build.yml` | 468 | 4zg. slim difference fails the run after the commit | numbers | a numeric difference between the committed slim and slim_regen |
+| `.github/workflows/close-build.yml` | 473 | 4z3g. unsound card_status fails the run after the commit | reports | a derived file was kept out: report by name |
+| `.github/workflows/close-build.yml` | 477 | 5bg. a failed signals write fails the run after the commit | reports | a write failed: report by name |
+| `.github/workflows/close-build.yml` | 486 | 4z2. a page price sentence is its card's | numbers | a page printing a price the card does not hold: a figure proved wrong |
+| `.github/workflows/close-build.yml` | 489 | 7. card and page checks after the commit | numbers | the card tests and page checks: a figure or an assertion on the data |
+| `.github/workflows/close-build.yml` | 507 | 7a3. page prices against the slim | numbers | a page prints a price the app does not hold |
+| `.github/workflows/close-build.yml` | 535 | 7a. card tests, exit code and assertion count per suite | numbers | a suite that asserts nothing fails; a red verdict is a number |
+| `.github/workflows/close-build.yml` | 540 | 7a2. a missing list cannot state a policy | numbers | a policy line over a missing list: a claim about the data |
+| `.github/workflows/close-build.yml` | 603 | 8. price freshness gate | numbers | the price a reader gets is the session just closed |
 
 **Not a gate, and it used to be in no column at all: step 2c.** The per-code repair writes, commits and pushes, and it
 carries `continue-on-error: true` since 23 December 2026. It is a data step, so it is not sorted here: its failure is a

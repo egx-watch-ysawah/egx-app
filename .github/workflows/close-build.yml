@@ -91,7 +91,25 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: |
           S="${{ steps.gate.outputs.session }}"
-          python3 scripts/store_extend_session.py "$S" --fetch /tmp/tv_fetch.json
+          # THE ANALYSIS PASS DOES NOT APPEND THE SESSION IT WAS ADMITTED FOR (24 December 2026). Run #109's gate said
+          # "store already has 2026-12-24 but the analysis is at 2026-12-23: this run is the analysis, not a second
+          # build", and this step then tried to append 2026-12-24 anyway: the adjacency guard refused with exit 2, and
+          # steps 2b, 3, 4a, 5, 6 and 6b were all skipped. The run that exists to publish the analysis could never
+          # reach it.
+          # THE SKIP IS KEYED ON THE GATE'S OWN VERDICT, NOT ON THE STORE HOLDING THE SESSION. A run that is meant to
+          # append a session the store holds but never analysed still reaches the extend below, and the adjacency guard
+          # keeps its full force - which is the case that guard exists for. Keyed on the gate's verdict, the skip cannot
+          # fire except in the one state the gate has already characterised and printed.
+          REASON="${{ steps.gate.outputs.reason }}"
+          case "$REASON" in
+            "store already has $S but the analysis is at"*"this run is the analysis, not a second build")
+              echo "store already holds $S and the gate named this run the analysis pass: nothing to append"
+              echo "gate reason: $REASON"
+              ;;
+            *)
+              python3 scripts/store_extend_session.py "$S" --fetch /tmp/tv_fetch.json
+              ;;
+          esac
           # A HOLE INSIDE ONE SERIES, FILLED FROM THE SAME FETCH (main, 22 December 2026). The extend above refuses to
           # append over a hole, which is right, and until today it left no path for a code whose own series has one: on
           # 22 December nine store files sat frozen while the market advanced to the 21st, because the only repair entry
