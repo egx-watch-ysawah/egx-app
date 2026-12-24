@@ -845,6 +845,18 @@ if __name__ == '__main__':
         print('verify: assembling from this split would revert every change made to the monolith since the split was taken.')
         raise SystemExit(1)
     out = build(root)
+    # A SECOND RUN MUST BE BYTE-IDENTICAL (main, 24 December 2026: the generator comes before the sentence edits). A
+    # writer whose output moves between two runs of the same inputs cannot be told apart from one whose inputs moved, so
+    # every question asked of this file afterwards - did a row change, did a slot fall, is the committed copy stale -
+    # would be answered against noise. Built twice, compared as bytes, and refused if they differ.
+    _again = build(root)
+    _a, _b = json.dumps(out, ensure_ascii=False, indent=1), json.dumps(_again, ensure_ascii=False, indent=1)
+    if _a != _b:
+        import difflib
+        diff = [l for l in difflib.unified_diff(_a.splitlines(), _b.splitlines(), lineterm='', n=0)][:12]
+        print('refusing to write %s: two runs over the same tree are not byte-identical' % (a.out or 'fairvalue/card_templates.json'))
+        print('\n'.join(diff))
+        raise SystemExit(1)
     # THE FILE IS NOT THE SCRIPT'S TO OVERWRITE WHEN IT KNOWS LESS. A row whose slots_used falls is a price-derived figure
     # that stops following the price, which is the defect this tree spent 11 December removing. So the write is refused,
     # not logged, unless every fall has a named cause the script can point at in the card itself. The one cause known today
