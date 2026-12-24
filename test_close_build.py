@@ -50,6 +50,22 @@ w('fairvalue/card_status.json', {'computed_for': '2026-11-30'})
 _g9 = G.decide(d, now('2026-12-01T18:05:00'))
 t('G9 store has the day and the analysis does not: this run is the analysis, and the reason names both dates',
   _g9[0] is True and '2026-12-01' in _g9[2] and '2026-11-30' in _g9[2])
+# THE THIRD QUESTION (24 December 2026). Store and analysis can both claim the session while the after-close pass never
+# ran: on 23 December both said 2026-12-23, all six runs declined, and the intraday files were still unsettled at 07:54
+# the next morning. The settle files are written by the pass itself, so they are the state a declined run cannot fake.
+w('fairvalue/card_status.json', {'computed_for': '2026-12-01'})
+w('signals_prelim.json', {'session_date': '2026-12-01', 'settled': False, 'entries': [{'code': 'AAA'}]})
+w('signals_votes_intraday.json', {'session_date': '2026-12-01', 'as_of_close': '2026-11-30'})
+_g10 = G.decide(d, now('2026-12-01T18:05:00'))
+t('G10 store and analysis claim the day but the intraday files were never settled: this run is the after-close pass',
+  _g10[0] is True and 'settled' in _g10[2], _g10)
+w('signals_prelim.json', {'session_date': '2026-12-01', 'settled': True, 'entries': []})
+w('signals_votes_intraday.json', {'session_date': '2026-12-01', 'as_of_close': '2026-12-01'})
+t('G11 both settled for the day: still no second run', G.decide(d, now('2026-12-01T18:05:00'))[0] is False)
+w('signals_prelim.json', {'session_date': '2026-12-02', 'settled': False, 'entries': [{'code': 'BBB'}]})
+t('G12 a later session unsettled file is that session business, not a reason to rebuild this one',
+  G.decide(d, now('2026-12-01T18:05:00'))[0] is False)
+os.remove(d + '/signals_prelim.json'); os.remove(d + '/signals_votes_intraday.json')
 w('fairvalue/card_status.json', {'computed_for': '2026-12-01'})
 w('store/manifest.json', {'rows': [{'code': 'AAA', 'status': 'ok', 'as_of': '2026-11-30'}]}); w('tv_close_hist.json', {'days': {}})
 t('G6 scan not stored yet: waits for the retry', G.decide(d, now('2026-12-01T16:45:00'))[0] is False)

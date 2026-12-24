@@ -188,9 +188,17 @@ jobs:
           python3 scripts/check_flow_session.py /tmp/flow_signal_new.json egx_holidays.json
           cp /tmp/flow_signal_new.json flow_signal.json
           python3 scripts/build_flow_combo.py flow_hist . "$S"
-      - name: 4a. Settle the intraday files (no preliminary sparks or in-session votes after the close)
+      # THE SETTLE IS FOLLOWED BY ITS OWN CHECK, IN THE SAME STEP (24 December 2026, main: the thing that proves it runs
+      # after the thing that does it, on the same day). On 23 December the settle never ran at all: every after-close run
+      # declined as already built on a stamp the live loop wrote at 14:42, and the intraday files still carried
+      # in-session readings at 07:54 the next morning. A step that was called is not a step that took, so this one is
+      # reported by the check that reads what it wrote.
+      - name: 4a. Settle the intraday files, then check the settle took on this session
         if: steps.gate.outputs.run == 'true'
-        run: python3 scripts/intraday_settle.py "${{ steps.gate.outputs.session }}"
+        run: |
+          S="${{ steps.gate.outputs.session }}"
+          python3 scripts/intraday_settle.py "$S"
+          python3 scripts/close_build_check.py "$S" --settle-only
       # Before the writer, not after: the rule this asserts is the one 4b applies to every entry (a tick at or after
       # 14:30 is the close, a tick before it is live), and a writer that broke it would write the wrong kind into the
       # file that 4b's soft failure cannot see. Offline and instant, so it blocks.

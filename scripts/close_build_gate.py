@@ -25,6 +25,26 @@ def analysis_date(root):
             return v[:10]
     return ''
 
+def intraday_unsettled(root, session):
+    """True when the intraday files still carry an in-session reading for `session`, so the after-close pass never settled it.
+
+    THE QUESTION A DATE STAMP CANNOT ANSWER (24 December 2026). On 23 December the store and fairvalue/card_status.json
+    both said 2026-12-23, so all six after-close runs declined on "store already has 2026-12-23 and the analysis is at
+    2026-12-23" - while signals_prelim.json still said settled false and signals_votes_intraday.json still named
+    2026-12-22 as its close at 07:54 the next morning. The stamp was written by the live loop at 14:42, twelve minutes
+    after the close, not by an after-close pass. The settle files are written by the pass itself, so they are the one
+    state a declined run cannot fake; when they say the session is unsettled, the pass did not run and this run is it.
+
+    Only the session being closed is judged: a file already moved on to a later session is that session's business.
+    """
+    try:
+        p = json.load(open(os.path.join(root, 'signals_prelim.json'), encoding='utf8'))
+        v = json.load(open(os.path.join(root, 'signals_votes_intraday.json'), encoding='utf8'))
+    except Exception:
+        return False
+    return bool((p.get('session_date') == session and p.get('settled') is not True) or
+                (v.get('session_date') == session and v.get('as_of_close') != session))
+
 def decide(root, now, trigger=''):
     d = now.date()
     try: hol = set(json.load(open(os.path.join(root, 'egx_holidays.json')))['dates'])
@@ -44,6 +64,10 @@ def decide(root, now, trigger=''):
         # and asks the second question in the same breath. When the analysis has the session too, the answer is unchanged.
         an = analysis_date(root)
         if not (an and an < top):
+            if intraday_unsettled(root, top):
+                return True, d.isoformat(), ('store and analysis both claim %s, but the intraday files were never settled '
+                                             'for it: the after-close pass did not run, so this run is that pass and not a '
+                                             'second build' % top)
             return False, d.isoformat(), 'store already has %s and the analysis is at %s' % (top, an or 'unknown')
         return True, d.isoformat(), ('store already has %s but the analysis is at %s: this run is the analysis, not a '
                                      'second build' % (top, an))
