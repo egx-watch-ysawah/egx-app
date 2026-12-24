@@ -782,6 +782,52 @@ def _states_a_band(text):
     return False
 
 
+def _printed_as_literal(prev_row, row, key):
+    """Did this row lose a {key:N} slot while still printing, as a literal, the number that slot would have rendered?
+
+    THE REGRESSION CLASS (main, 24 December 2026). When a sentence keeps its words and swaps a slot for a typed number,
+    the page still reads correctly and the machinery has stopped: nothing a reader sees is wrong, so nothing complains.
+    ABUK's «النطاق = {mlow:2} لـ {mhigh:2} مرة» became «النطاق = 2.14 لـ 3.69 مرة» and lost two slots that way. The test
+    needs no judgement about which number is right: take the committed sentence, put a number where each slot was, and ask
+    whether the new sentence is that. If it is, the slot stopped being computed and the row is refused and counted. If the
+    sentence itself changed or went, that is the card and the row passes.
+    """
+    import re as _re
+    token = '{' + key + ':'
+    NUM = r'(?:\d[\d.,]*|\{[^}]*\})'
+    for field in ('headline_ar', 'lines_ar', 'confidence_ar', 'method_ar'):
+        old = (prev_row.get('fields') or {}).get(field)
+        new = (row.get('fields') or {}).get(field)
+        olds = old if isinstance(old, list) else [old]
+        news = new if isinstance(new, list) else [new]
+        for o, n in zip(olds, news):
+            if not isinstance(o, str) or not isinstance(n, str) or o == n:
+                continue
+            if token not in o or token in n:
+                continue
+            # ONLY UP TO THE LAST SLOT: a sentence can keep its words, print the numbers, and then add or change a
+            # clause after them (MPRC appended «، وربح السهم المستخدم محوّل…»). Comparing past the last slot would call
+            # that a different sentence when the slot had plainly stopped being computed.
+            cut = len(o)
+            slots = list(_re.finditer(r'\{[a-z_]+:\d+\}', o))
+            if slots:
+                cut = slots[-1].end()
+            o = o[:cut]
+            pattern, i = '', 0
+            while i < len(o):
+                if o[i] == '{' and o.find('}', i) > i:
+                    pattern += NUM
+                    i = o.find('}', i) + 1
+                else:
+                    pattern += _re.escape(o[i])
+                    i += 1
+            # A PREFIX, NOT THE WHOLE SENTENCE: MPRC kept its sentence and appended a clause, and a full match would
+            # call that a different sentence when the slot had plainly stopped being computed.
+            if _re.match(pattern, n):
+                return field
+    return None
+
+
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser(); ap.add_argument('--root', default=ROOT); ap.add_argument('--out')
@@ -823,7 +869,7 @@ if __name__ == '__main__':
         h = str((row.get('fields') or {}).get('headline_ar') or '')
         return h.count('{{if:')
 
-    falls, explained, unresolved, unexplained = [], [], [], []
+    falls, explained, unresolved, unexplained, regressed = [], [], [], [], []
     if os.path.exists(ref):
         try:
             prev = (json.load(open(ref, encoding='utf8')) or {}).get('rows') or {}
@@ -852,9 +898,21 @@ if __name__ == '__main__':
                         cause = 'the card prints no number equal to its own price, so no price slot can exist'
                 except Exception:
                     cause = None
+            # CAUSE (b), THE SLOT-LOSS REGRESSION (main, 24 December 2026). The row lost a slot and the sentence in
+            # front of the reader still prints that slot's number, typed in. Nothing a reader sees is wrong, so nothing
+            # else complains, and that is exactly why it is refused and counted here under its own name instead of
+            # disappearing into the unexplained pile.
+            if not cause:
+                for k in sorted(lost):
+                    where = _printed_as_literal(prev[code], row, k)
+                    if where:
+                        cause = 'the {:%s} slot\'s number is typed into %s, so it stopped being computed' % (k, where)
+                        break
             rec = (code, sum(was.values()), sum(now.values()), lost, cause)
             falls.append(rec)
-            if cause:
+            if cause and 'stopped being computed' in cause:
+                regressed.append(rec)
+            elif cause:
                 explained.append(rec)
             elif _branches(prev[code]) > _branches(row):
                 # The row knows branches this script cannot derive from the card in front of it. It stays exactly as
@@ -864,15 +922,21 @@ if __name__ == '__main__':
             else:
                 unexplained.append(rec)
     for code, a, b, lost, cause in falls:
-        tag = 'explained' if (code, a, b, lost, cause) in explained else ('UNRESOLVED' if (code, a, b, lost, cause) in unresolved else 'UNEXPLAINED')
+        tag = ('REGRESSED' if (code, a, b, lost, cause) in regressed else
+               'explained' if (code, a, b, lost, cause) in explained else
+               'UNRESOLVED' if (code, a, b, lost, cause) in unresolved else 'UNEXPLAINED')
         print('slot fall %-5s %d -> %d  %s%s' % (code, a, b, tag, (' - ' + cause) if cause else ' - missing ' + json.dumps(lost)))
-    print('slot guard (template measure): %d row(s) lose slots - %d explained, %d UNRESOLVED, %d UNEXPLAINED'
-          % (len(falls), len(explained), len(unresolved), len(unexplained)))
+    print('slot guard (template measure): %d row(s) lose slots - %d explained, %d REGRESSED, %d UNRESOLVED, %d UNEXPLAINED'
+          % (len(falls), len(explained), len(regressed), len(unresolved), len(unexplained)))
+    if regressed:
+        print('refused as a regression (the number is still printed, typed into the sentence): %s'
+              % ' '.join(r[0] for r in regressed))
     if unresolved:
         print('unresolved rows stay as committed and do not block: %s' % ' '.join(r[0] for r in unresolved))
-    if unexplained:
-        print('refusing to write %s: %d row(s) lose slots with no cause and no missing branch (%s)'
-              % (tgt, len(unexplained), ' '.join(r[0] for r in unexplained)))
+    if regressed or unexplained:
+        print('refusing to write %s: %d row(s) lose slots with no cause and no missing branch, %d of them regressions (%s)'
+              % (tgt, len(unexplained) + len(regressed), len(regressed),
+                 ' '.join(r[0] for r in regressed + unexplained)))
         raise SystemExit(1)
     json.dump(out, open(tgt, 'w'), ensure_ascii=False, indent=1)
     r = out['rows']; sl = {}
