@@ -73,7 +73,7 @@ def main():
     assert '3.69 على القيمة الدفترية' not in cur, 'the stale multiple survived: %s' % cur
     assert '3.46 على القيمة الدفترية' in hist, 'the historical claim must keep its own number: %s' % hist
 
-    print('ratio on wording: ok')
+    print('PASS ratio on wording: every case held')
 
 
 if __name__ == '__main__':

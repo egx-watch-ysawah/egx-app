@@ -62,12 +62,26 @@ SUITES = [
     'test_v97_goldodds',
     'test_price_stamp_guard',
     'test_mmc_recorded_reasons',
+    # WIRED ON 24 DECEMBER 2026, all nine green when run by hand and none of them in any workflow: a suite outside this
+    # list cannot fail a build, which is how test_pages_price_check sat red on main from 07:05 with a green build over it.
+    'test_band_guard_below',
+    'test_card_number_basis_check',
+    'test_corporate_actions',
+    'test_multiples_basis',      # .mjs, run through node by suite_target
+    'test_news_pull_retry',
+    'test_pages_price_check',
+    'test_pb_ratio_on_wording',
+    'test_pilot_named_band',
+    'test_short_list',
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the
 # start of a line, and the older ones print "  ok   name" / "  FAIL name" (test_v99_setupcode). Both are counted, because
 # a suite that asserts in a shape this gate cannot see is a suite this gate would wrongly call empty.
 COUNT = re.compile(r'^\s*(PASS|FAIL|SKIP|ok)\b')
+# A unittest suite states its own count: 'Ran 6 tests in 0.07s'. Without this the gate read two suites that assert
+# six and eight times as hollow, because their output is unittest's and not our PASS lines (24 December 2026).
+RAN = re.compile(r'^Ran (\d+) tests? in ')
 
 
 def runner(root):
@@ -117,6 +131,8 @@ def suite_target(cmd, name, root):
         return cmd + [name + '.mts']
     if os.path.exists(os.path.join(root, name + '.py')):
         return [sys.executable, name + '.py']
+    if os.path.exists(os.path.join(root, name + '.mjs')):
+        return ['node', name + '.mjs']
     return cmd + [name + '.mts']
 
 
@@ -135,6 +151,15 @@ def run_suite(cmd, name, root, timeout):
         if kind == 'FAIL':
             fails.append(line.strip()[:300])
     assertions = counts['PASS'] + counts['FAIL']
+    if assertions == 0:
+        # unittest says how many it ran; the exit code says whether they held. Both are the suite's own statement.
+        for line in out.splitlines():
+            m = RAN.match(line)
+            if m:
+                n = int(m.group(1))
+                counts['PASS' if proc.returncode == 0 else 'FAIL'] += n
+                assertions = n
+                break
     return {'suite': name, 'rc': proc.returncode, 'pass': counts['PASS'], 'fail': counts['FAIL'],
             'skip': counts['SKIP'], 'assertions': assertions, 'fails': fails, 'output': out}
 
