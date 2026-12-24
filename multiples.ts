@@ -9,7 +9,8 @@ export type Mult = { method: 'pe' | 'pb'; value: number; base: number; baseDate:
 export function multipleOf(row: any, sr: any): Mult | null {
   if (!row || !sr || !['pe', 'pb'].includes(row.method)) return null;
   const base = row.method === 'pe' ? row.eps_base : row.bvps_base; if (!fin(base) || !(base > 0)) return null;
-  if (!['normal', 'short'].includes(sr.status) || !fin(sr.close) || !(sr.close > 0) || typeof sr.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(sr.date)) return null;
+  const usable = ['normal', 'short'].includes(sr.status) || (sr.status === 'flagged' && sr.valuation_clear === true);
+  if (!usable || !fin(sr.close) || !(sr.close > 0) || typeof sr.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(sr.date)) return null;
   const src = sr.source === 'TradingView' ? 'TradingView' : typeof sr.source === 'string' ? sr.source : '';
   return { method: row.method, value: sr.close / base, base, baseDate: String(row.base_date || ''), close: sr.close, closeDate: sr.date, src };
 }
@@ -20,7 +21,125 @@ const f2 = (v: number) => (v >= 1 ? v.toFixed(2) : v.toFixed(3));
 // a peer multiple keeps the value's own decimals with a floor of 1.
 const rfmt = (v: number, floor: number) => { const nat = (String(+v.toFixed(6)).split('.')[1] || '').length; const d = Math.max(floor, nat); return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: false }); };
 // Rewrites the price-dependent sentences of one study page. Each rule fires only when the sentence's own printed base equals the stored base to 2 decimals, so a different base is never relabelled.
-export function rewriteText(s: string, m: Mult, bvps: number | null): string {
+// ---- price-derived figures: one catalogue, checked against the sentence's own numbers -------------------------
+// A figure this module rewrites is a ratio or a percentage the sentence attributes to the price. The sentence is
+// rewritten whole or not at all: if one figure in it cannot be tied to the sentence's own price and base, the sentence
+// keeps its text and says so, because a half-repaired sentence (a new price beside an old ratio) is worse than a frozen
+// one. That is the fault that let 4.3 and 7.9 survive on DTPP while the price under them moved.
+export type Bases = { eps: number | null; bvps: number | null };
+const pos = (v: any): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0;
+export const ratio1 = (close: number, base: number) => (Math.round(close / base * 10) / 10).toFixed(1);
+export const pctOne = (close: number, base: number) => Math.round(Math.abs(100 * (close / base - 1)));
+// the same figure at the precision the sentence printed it with (19.1% stays one decimal, 292% stays whole)
+const pctAt = (close: number, base: number, dec: number) => dec > 0 ? +(Math.abs(100 * (close / base - 1))).toFixed(dec) : pctOne(close, base);
+const pctTwo = (close: number, base: number) => Math.round(Math.abs(Math.round(100 * (close / base - 1) * 10) / 10));
+// A printed percentage agrees when it is what its own price gives in one step, or what a double rounding made of that
+// value (the writer rounded 286.4985 to 286.5 and then to 287 on DTPP). Nothing else is accepted, and the sign is not
+// compared: the house prints the magnitude with either sign (NARE 31 after "أقل من", DTPP -11 after the same words).
+export const pctAgrees = (printed: number, price: number, base: number, dec: number = 0) => { const mag = Math.abs(printed); return mag === pctAt(price, base, dec) || mag === pctTwo(price, base); };
+const AR_MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const arDate = (iso: string) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return m ? Number(m[3]) + ' ' + AR_MON[Number(m[2]) - 1] + ' ' + m[1] : ''; };
+const RATIO = /(\d+(?:\.\d+)?) (مرة|على) (القيمة الدفترية|الدفترية|ربح السنة المحسوب|ربح السنة|الربح المحوّل لسنة)(?:\s*\(?(?:على\s+)?(\d+(?:\.\d+)?)\)?)?/g;
+const SCEN = /(أعلى من|أقل من|فوق|تحت)(\s+[^()،]{1,40}?)\s*\((\d+(?:\.\d+)?)[^()]{0,40}\)\s*بحوالي\s*(-?\d[\d,]*(?:\.\d+)?)%/g;
+// The base named before the ratio: «سعر السهم على القيمة الدفترية (1.23 جنيه): السعر حوالي 13.5 مرة الدفترية», and the
+// same sentence with no noun after «مرة» («... 7.20 حوالي 0.57 مرة.»). A fifth of the claims in the tree are this shape,
+// and until it was catalogued they were counted and unreachable.
+const BEFORE = /(?:سعر السهم|السعر)\s+على\s+(القيمة الدفترية|الدفترية|ربح السنة(?:\s+بحسابنا)?)(?:\s*\(?\s*(\d+(?:\.\d+)?)[^)]{0,20}?\)?)?\s*[::]?\s*(?:السعر\s+)?(?:حوالي\s+)?(\d+(?:\.\d+)?)\s+مرة/g;
+const PRICE = /(السعر|والسعر) (\d+(?:\.\d+)?)/;
+const PRICE_DATE = /\((\d{1,2}) (يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر) (\d{4})\)/;
+type Fig = { a: number; b: number; kind: 'ratio' | 'pct'; base: number; dec: number; word?: string; wA?: number; wB?: number; val: number };
+// One sentence at the store close. named: prices the page itself declares (its market price and market assumption),
+// used only to recognise a sentence whose ratios were computed at a price the sentence does not print.
+export function rewriteSentenceAt(sen: string, b: Bases, close: number, closeDate: string, src: string, named: number[] = []): { text: string; changed: boolean; refused?: string } {
+  const figs: Fig[] = []; let m: RegExpExecArray | null;
+  const br = new RegExp(BEFORE.source, 'g');
+  while ((m = br.exec(sen))) {
+    const earn = m[1].indexOf('ربح السنة') === 0;
+    const printed = m[2] ? +m[2] : null;
+    const stored = earn ? b.eps : b.bvps;
+    const base = printed !== null ? printed : stored;
+    if (!pos(base)) continue;
+    const a = m.index + m[0].lastIndexOf(m[3]);
+    figs.push({ a, b: a + m[3].length, kind: 'ratio', base, dec: (m[3].split('.')[1] || '').length, val: +m[3] });
+  }
+  const taken = (a: number, z: number) => figs.some(f => a < f.b && z > f.a);
+  const rr = new RegExp(RATIO.source, 'g');
+  while ((m = rr.exec(sen))) {
+    if (taken(m.index, m.index + m[1].length)) continue;
+    const val = +m[1], noun = m[3];
+    const earn = noun === 'الربح المحوّل لسنة' || noun.indexOf('ربح السنة') === 0;
+    const stored = earn ? b.eps : b.bvps;
+    // "(73.49 على 21.24)" prints the price and the base inside one parenthesis: the base is the second number, and reading
+    // the first would divide the close by the price. ABUK's book multiple is 71.01/21.24 = 3.3, not 71.01/73.49.
+    // what follows the number decides what the number is: "(24.61 على 2.75)" prints the price and the base, and
+    // "(26 نوفمبر 2026)" is a date, not a base at all. Reading a date as a book value is how a stale-price count
+    // grows a tail of numbers no sentence ever claimed.
+    const after = m[4] ? sen.slice(m.index + m[0].length) : '';
+    const pair = /^\s*\)?\s*على\s+(\d+(?:\.\d+)?)\)/.exec(after);
+    // a date, a profit in millions, a ratio of periods: none of them is a per-share base
+    const isDate = /^\s*\)?\s*(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر|مليون|مليار)/.test(after) || /^[^)]{0,40}(في \d| = |مليون|مليار)/.test(after);
+    const printed = m[4] && !isDate ? (pair ? +pair[1] : +m[4]) : null;
+    let base: number | null = stored;
+    if (printed !== null) { if (pos(stored)) { if (Math.abs(printed - stored) > 0.005) continue; base = stored; } else base = printed; }
+    if (!pos(base)) continue;
+    figs.push({ a: m.index, b: m.index + m[1].length, kind: 'ratio', base, dec: (m[1].split('.')[1] || '').length, val });
+  }
+  const sr = new RegExp(SCEN.source, 'g');
+  while ((m = sr.exec(sen))) {
+    // a parenthesised range ("28.58 إلى 38.91") is not a single base: the percentage beside it belongs to the range, and
+    // another rule owns that shape. Reading 28.58 as the base here would refuse every card whose price is over its band.
+    if (/إلى/.test(m[0].slice(0, m[0].length - m[4].length - 1))) continue;
+    const printed = +m[4].replace(/,/g, '');
+    const pB = m.index + m[0].length - 1, pA = pB - m[4].length;   // the number itself, not the whole clause
+    figs.push({ a: pA, b: pB, kind: 'pct', base: +m[3], dec: (m[4].split('.')[1] || '').length, val: printed, word: m[1], wA: m.index, wB: m.index + m[1].length });
+  }
+  if (!figs.length) return { text: sen, changed: false };
+  const pm = PRICE.exec(sen); const P = pm ? +pm[2] : null;
+  const near = (val: number, price: number, base: number, dec: number) => Math.abs(val - price / base) <= 0.5 * Math.pow(10, -dec) + 1e-9;
+  // the price this sentence's ratios were computed at, when it does not print one: every ratio must imply the same price
+  const implied = figs.filter(f => f.kind === 'ratio').map(f => f.val * f.base);
+  const coherent = implied.length >= 2 && implied.every(x => Math.abs(x - implied[0]) / implied[0] <= 0.01);
+  for (const f of figs) {
+    if (f.kind === 'ratio') {
+      const atPrice = P !== null && near(f.val, P, f.base, f.dec);
+      const atNamed = named.some(n => pos(n) && near(f.val, n, f.base, f.dec));
+      if (!atPrice && !atNamed && !coherent) return { text: sen, changed: false, refused: 'ratio ' + f.val + ' x ' + f.base + ' is not this sentence\'s price' };
+      if (!atPrice && P === null && !atNamed && !coherent) return { text: sen, changed: false, refused: 'no price to check ratio ' + f.val };
+    } else {
+      if (P === null) return { text: sen, changed: false, refused: 'percentage with no price in its sentence' };
+      if (!pctAgrees(f.val, P, f.base, f.dec)) return { text: sen, changed: false, refused: 'percentage ' + f.val + ' disagrees with price ' + P };
+    }
+  }
+  // rewrite: figures first (back to front, so earlier offsets stay valid), then the price and its date
+  let out = sen;
+  const sorted = figs.slice().sort((x, y) => y.a - x.a);
+  for (const f of sorted) {
+    if (f.kind === 'ratio') out = out.slice(0, f.a) + ratio1(close, f.base) + out.slice(f.b);
+    else {
+      const mag = pctAt(close, f.base, f.dec);
+      const dir = close > f.base ? 'أعلى من' : close < f.base ? 'أقل من' : null;
+      const word = dir || (f.word === 'فوق' ? 'فوق' : f.word === 'تحت' ? 'تحت' : f.word!);
+      out = out.slice(0, f.wA!) + word + out.slice(f.wB!) ;
+      const shift = word.length - (f.wB! - f.wA!);
+      const a2 = f.a + shift, b2 = f.b + shift;
+      out = out.slice(0, a2) + String(mag) + out.slice(b2);
+    }
+  }
+  const pm2 = PRICE.exec(out);
+  if (pm2) {
+    const at = pm2.index + pm2[1].length + 1, endAt = at + pm2[2].length;
+    const tag = ' (إقفال ' + dm(closeDate) + (src ? ' من ' + src : '') + ')';
+    let rest = out.slice(endAt);
+    const d = PRICE_DATE.exec(rest.replace(/^\s+/, ''));
+    if (d && d.index === 0) rest = ' (' + arDate(closeDate) + ')' + rest.replace(/^\s+/, '').slice(d[0].length);
+    else if (!/^ \(إقفال \d\d\/\d\d/.test(rest)) rest = tag + rest;
+    out = out.slice(0, at) + f2(close) + rest;
+  }
+  return { text: out, changed: out !== sen };
+}
+// The shapes written before the catalogue: each carries its own base inside the match and recomputes its own ratio, so it
+// is repaired whole. They run only on a sentence the catalogue above refused, and never on one it repaired.
+function legacySentence(s: string, m: Mult, bvps: number | null): string {
   const tag = ' (إقفال ' + dm(m.closeDate) + (m.src ? ' من ' + m.src : '') + ')';
   let o = s;
   if (m.method === 'pe') {
@@ -28,10 +147,59 @@ export function rewriteText(s: string, m: Mult, bvps: number | null): string {
     o = o.replace(/\((\d+(?:\.\d+)?) جنيه للسهم\) بيمثل حوالي (\d+(?:\.\d+)?)% من السعر/g, (a, e) => Math.abs(+e - m.base) <= 0.005 ? '(' + e + ' جنيه للسهم) بيمثل حوالي ' + (100 * m.base / m.close).toFixed(1) + '% من السعر' : a);
   }
   if (bvps && bvps > 0) o = o.replace(/السعر (\d+(?:\.\d+)?) مقابل قيمة دفترية (\d+(?:\.\d+)?) \(النسبة (\d+(?:\.\d+)?)\)/g, (a, p, b) => Math.abs(+b - bvps) <= 0.005 ? 'السعر ' + f2(m.close) + tag + ' مقابل قيمة دفترية ' + b + ' (النسبة ' + (m.close / bvps).toFixed(1) + ')' : a);
-  // Sentences that compare the price with the page's own scenario numbers: each percent is recomputed only when the printed percent matches the printed price (so a different relation is never touched).
-  o = o.replace(/السعر (\d+(?:\.\d+)?) أعلى من الحالة الأساسية \((\d+(?:\.\d+)?)\) بحوالي (\d+)%، وأعلى من (.{1,80}?) \((\d+(?:\.\d+)?)، للمقارنة بس\) بحوالي (\d+)%، وأعلى من القيمة الدفترية \((\d+(?:\.\d+)?)\) بحوالي (\d+)%/g, (a, P, A, pa, lab, B, pb, C, pc) => { const pr = (x: number) => Math.round(100 * (+P / x - 1)); if (pr(+A) !== +pa || pr(+B) !== +pb || pr(+C) !== +pc) return a; const n = (x: number) => String(Math.round(100 * (m.close / x - 1))); return 'السعر ' + f2(m.close) + tag + ' أعلى من الحالة الأساسية (' + A + ') بحوالي ' + n(+A) + '%، وأعلى من ' + lab + ' (' + B + '، للمقارنة بس) بحوالي ' + n(+B) + '%، وأعلى من القيمة الدفترية (' + C + ') بحوالي ' + n(+C) + '%'; });
   o = o.replace(/القيمة السوقية للشركة عند السعر ده حوالي (\d+(?:\.\d+)?) مليون جنيه \((\d+(?:\.\d+)?) على ([\d,]+) سهم المطبوعين\)/g, (a, cap, P, sh) => { const n = +sh.replace(/,/g, ''); return Math.abs(+P * n / 1e6 - +cap) <= 0.06 ? 'القيمة السوقية للشركة عند السعر ده حوالي ' + (m.close * n / 1e6).toFixed(1) + ' مليون جنيه (' + f2(m.close) + ' على ' + sh + ' سهم المطبوعين)' : a; });
   return o;
+}
+// The same parse, exposed for measurement: every ratio in a sentence with the base it is on (the one printed in the
+// sentence when it prints one, the stored base otherwise). A counting script that re-implements this regex is how the
+// population got 128 "at neither" of which a tail was its own mis-reads.
+export type RatioFig = { val: number; base: number; printedBase: number | null; noun: string; earn: boolean };
+export function ratioFigures(sen: string, b: Bases): RatioFig[] {
+  const out: RatioFig[] = []; const rr = new RegExp(RATIO.source, 'g'); let m: RegExpExecArray | null;
+  const br = new RegExp(BEFORE.source, 'g');
+  const spans: [number, number][] = [];
+  while ((m = br.exec(String(sen || '')))) {
+    const earn = m[1].indexOf('ربح السنة') === 0;
+    const printedBase = m[2] ? +m[2] : null;
+    const base = printedBase !== null ? printedBase : (earn ? b.eps : b.bvps);
+    if (!pos(base)) continue;
+    const a = m.index + m[0].lastIndexOf(m[3]);
+    spans.push([a, a + m[3].length]);
+    out.push({ val: +m[3], base, printedBase, noun: m[1], earn });
+  }
+  // the same ratio must not be counted twice: the base-before shape and the noun-after shape overlap on the number
+  const takenB = (a: number, z: number) => spans.some(([x, y]) => a < y && z > x);
+  while ((m = rr.exec(String(sen || '')))) {
+    if (takenB(m.index, m.index + m[1].length)) continue;
+    const val = +m[1], noun = m[3];
+    const earn = noun === 'الربح المحوّل لسنة' || noun.indexOf('ربح السنة') === 0;
+    const stored = earn ? b.eps : b.bvps;
+    const after = m[4] ? String(sen).slice(m.index + m[0].length) : '';
+    const pair = /^\s*\)?\s*على\s+(\d+(?:\.\d+)?)\)/.exec(after);
+    // a date, a profit in millions, a ratio of periods: none of them is a per-share base
+    const isDate = /^\s*\)?\s*(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر|مليون|مليار)/.test(after) || /^[^)]{0,40}(في \d| = |مليون|مليار)/.test(after);
+    const printedBase = m[4] && !isDate ? (pair ? +pair[1] : +m[4]) : null;
+    const base = printedBase !== null ? printedBase : stored;
+    if (!pos(base)) continue;
+    out.push({ val, base, printedBase, noun, earn });
+  }
+  return out;
+}
+// A sentence that names a ratio but yields no figure: its base is printed somewhere this parser cannot tie to it (the
+// shape «سعر السهم على القيمة الدفترية (B) حوالي N مرة» prints the base before the ratio). Counted, never guessed at.
+export const RATIO_WORD = /(مرة|على) (القيمة الدفترية|الدفترية|ربح السنة المحسوب|ربح السنة|الربح المحوّل لسنة)/;
+// One field of a page or a card: sentence by sentence, so a sentence the catalogue cannot read keeps its text and its
+// neighbours are still repaired.
+export function rewriteTextAt(s: string, b: Bases, close: number, closeDate: string, src: string, named: number[] = [], legacy?: Mult, legacyBv?: number | null): { text: string; refused: string[] } {
+  const refused: string[] = [];
+  const parts = String(s || '').split(/(?<=\.)\s+/);
+  const out = parts.map(p => { const r = rewriteSentenceAt(p, b, close, closeDate, src, named); if (!r.changed && legacy) { const L = legacySentence(p, legacy, legacyBv ?? null); if (L !== p) return L; } if (r.refused) refused.push(r.refused + ' | ' + p.slice(0, 80)); return r.text; });
+  return { text: out.join(' '), refused };
+}
+export function rewriteText(s: string, m: Mult, bvps: number | null): string {
+  const b: Bases = { eps: m.method === 'pe' ? m.base : null, bvps };
+  const r = rewriteTextAt(s, b, m.close, m.closeDate, m.src, [], m, bvps);
+  return r.text;
 }
 const walk = (o: any, m: Mult, bv: number | null): any => typeof o === 'string' ? rewriteText(o, m, bv) : Array.isArray(o) ? o.map(x => walk(x, m, bv)) : o && typeof o === 'object' ? Object.fromEntries(Object.keys(o).map(k => [k, walk(o[k], m, bv)])) : o;
 // Applies to a loaded study page (a copy). The price shown on the page becomes the store close, with its date and source named.
@@ -45,7 +213,7 @@ export function applyMultiple(page: any, m: Mult | null): any {
   return p;
 }
 // Pilot allowlist: only these codes are redrawn until the string slots are templated for every code (one price per page, no string surgery on the rest).
-export const MULT_PILOT = ['UTOP'];
+export const MULT_PILOT = ['UTOP', 'DTPP'];
 const piloted = (code: string) => MULT_PILOT.indexOf(code) >= 0 && !(window as any).__egxMultOff;
 export async function applyMultipleFor(code: string, page: any): Promise<any> {
   try { if (!piloted(code)) return page; const [inp, si] = await Promise.all([loadInputs(), loadStoreIndex()]); const m = multipleOf(inp && inp.rows && inp.rows[code], si && si.rows && si.rows[code]); return applyMultiple(page, m);
@@ -67,7 +235,14 @@ function repricePb0(d: any, m: Mult | null, bvps: number | null): { card: any; s
   const priceRe = new RegExp('(?<![\\d.])(' + [oP.toFixed(2), pdl(oP)].filter((v, i, a) => a.indexOf(v) === i).map(v => v.replace('.', '\\.')).join('|') + ')(?![\\d])', 'g');
   const unrec: string[] = [];
   const dd = (x: string) => x.split('.')[1] ? x.split('.')[1].length : 0;
+  // The catalogue runs first on each clause: a ratio the sentence attributes to the price is recomputed at the close with
+  // the price and its date, so a clause that drifted at a third price is repaired instead of skipped. A clause the
+  // catalogue refuses is left whole and marks the card unreconciled, never half-repaired.
+  const bases: Bases = { eps: m.method === 'pe' ? m.base : null, bvps: bvps && bvps > 0 ? bvps : (d && d.book_value && fin(d.book_value.value) ? d.book_value.value : null) };
   const fixS = (s: string): string => {
+    const whole = rewriteTextAt(s, bases, nP, m.closeDate, m.src, [oP]);
+    if (whole.refused.length) { unrec.push(whole.refused[0].slice(0, 120)); return s; }
+    if (whole.text !== s) return whole.text;
     const parts = s.split(/(?<=[.،])\s+/);
     return parts.map(p => {
       if (!priceRe.test(p)) { priceRe.lastIndex = 0; return p; } priceRe.lastIndex = 0;
@@ -78,7 +253,10 @@ function repricePb0(d: any, m: Mult | null, bvps: number | null): { card: any; s
       const okM = toks.every(n => mults.some(([o]) => o.toFixed(dd(n)) === n));
       const okP = pts.every(n => oPct.some(o => Math.abs(o).toFixed(dd(n)) === n) && nPct !== null);
       if (!okM || !okP) { unrec.push(p.slice(0, 90)); return p; }
-      let q = p.replace(priceRe, f2(nP));
+      // the date written beside the price moves with it, or the card would print the new close under the old day
+      const dated = new RegExp('(' + priceRe.source + ')\\s*\\((\\d{1,2}) (' + AR_MON.join('|') + ') (\\d{4})\\)');
+      let q = p.replace(dated, (_a: string) => f2(nP) + ' (' + arDate(m.closeDate) + ')');
+      if (q === p) q = p.replace(priceRe, f2(nP));
       q = q.replace(/(\d+(?:\.\d+)?) مرة/g, (_a, n) => { const hit = mults.find(([o]) => o.toFixed(dd(n)) === n)!; return hit[1].toFixed(dd(n)) + ' مرة'; });
       q = q.replace(/(\d+(?:\.\d+)?)%/g, (_a, n) => String(Math.abs(nPct as number)) + '%');
       return q;
@@ -105,14 +283,14 @@ function repricePb0(d: any, m: Mult | null, bvps: number | null): { card: any; s
   return { card, status: 'ok', left: [], hold };
 }
 export async function applyMultiplePb(code: string, d: any): Promise<any> {
- if(guarded(code)&&code!=='UTOP')return safeLegacy({...d,code});
+ if(guarded(code)&&!piloted(code))return safeLegacy({...d,code});
   try { if (!d || typeof d !== 'object' || !piloted(code)) return d; const [inp, si] = await Promise.all([loadInputs(), loadStoreIndex()]); const row = inp && inp.rows && inp.rows[code]; const m = multipleOf(row, si && si.rows && si.rows[code]); if (!m) return d; const bv = row && fin(row.bvps_base) ? row.bvps_base : null; return repricePb(d, m, bv).card;
   } catch (e) { console.error('[multiples] pb reprice failed for ' + code + ' - the card is returned unchanged: ', e); return d; }
 }
 
 // Review proposal: a card more than 100% over its high (unrounded close/high) that cannot carry the market-vs-peers headline (n<3, coverage set, hand band, no labels) is never left on the range headline: hold:true and status 'hold_no_headline' keep it off the publish list. 100% or less may keep the range headline.
 export function repricePb(d: any, m: Mult | null, bvps: number | null): { card: any; status: 'ok' | 'none' | 'edge' | 'unreconciled' | 'hold_no_headline'; left: string[]; hold?: boolean } {
-  if(guarded(d?.code)&&d.code!=='UTOP')return {card:safeLegacy(d),status:'ok',left:[]};
+  if(guarded(d?.code)&&!piloted(d?.code))return {card:safeLegacy(d),status:'ok',left:[]};
   const r = repricePb0(d, m, bvps);
   const rg = d && d.range && fin(d.range.low) && fin(d.range.high) ? d.range : null;
   const px = m && fin(m.close) ? m.close : d && fin(d.price) ? d.price : null;
@@ -222,7 +400,7 @@ export function loadTemplates(code?: string): Promise<any> {
 // {band:D:BASE:LEG} = BASE (a number written in the sentence, or a REF) x the card's multiples[LEG] - a band drawn on an alternative book value.
 // REF = low|base|high (card range), eps|bvps (bases) or a number. Conditions {{if:C1,C2}}text{{/if}}: marker=above|below|inside, gt:REF, lt:REF, edge=high|low (abs(close/limit - 1) x 100 <= edge_pct), mid=high|low (edge_pct < gap < card width_pct), far=high|low (gap >= width_pct), noedge=high|low (not past the limit by more than edge_pct), near:NUM (abs(close/NUM - 1) x 100 <= near_pct), near=high|low|base (abs(close/ref - 1) x 100 <= near_pct and that ref is the nearest of low, base, high). Unknown tokens fail closed (bad_template).
 export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: number = 10, uncovered: boolean = false, edgePct: number = EDGE_PCT): { card: any; status: 'ok' | 'none' | 'hold_no_headline' | 'bad_template'; hold?: boolean; hidden?: number } {
-  if(guarded(d?.code)&&d.code!=='UTOP')return {card:safeLegacy(d),status:'ok'};
+  if(guarded(d?.code)&&!piloted(d?.code))return {card:safeLegacy(d),status:'ok'};
   if (!d || !trow || !trow.templated || !trow.fields || !sr) return { card: d, status: 'none' };
   // A held card is not templated. The template's method, confidence and band-edge sentences are built
   // from a trailing figure and a range the card has just disowned, so filling them prints a computed
@@ -401,7 +579,7 @@ export function fillTemplatePb(d: any, trow: any, sr: any, irow: any, nearPct: n
   return { card, status: 'ok', hold: false, hidden };
 }
 export async function applyTemplatePb(code: string, d: any): Promise<any> {
- if(guarded(code)&&code!=='UTOP'){const si=await loadStoreIndex().catch(()=>null);const rw0=si&&si.rows&&si.rows[code];const f=rw0&&rw0.status==='flagged'&&rw0.valuation_clear!==true;return {...safeLegacy({...d,code}),...(f?{hold_flagged:true}:{})};}
+ if(guarded(code)&&!piloted(code)){const si=await loadStoreIndex().catch(()=>null);const rw0=si&&si.rows&&si.rows[code];const f=rw0&&rw0.status==='flagged'&&rw0.valuation_clear!==true;return {...safeLegacy({...d,code}),...(f?{hold_flagged:true}:{})};}
   try {
     if (!d || typeof d !== 'object') return d;
     const si0 = await loadStoreIndex(); const sr0 = si0 && si0.rows && si0.rows[code]; if (sr0 && sr0.status === 'flagged' && sr0.valuation_clear !== true) return flaggedCard(d, sr0);
