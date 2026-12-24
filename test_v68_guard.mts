@@ -46,10 +46,19 @@ const cmp=renderToStaticMarkup(React.createElement(ClosedComparison,{code:'AFMC'
 const poison=JSON.parse(JSON.stringify(j));Object.defineProperty(poison.rows.UTOP,'research',{get(){throw Error('research read')}});t('research never read',G.displayCard('UTOP',poison).state==='market_multiple');
 poison.rows.UTOP.display.figure.display=false;t('display:false blocks UTOP valuation',G.displayCard('UTOP',poison).state==='pending');
 
-for(const c of ['ACAMD','AALR','AMPI','LUTS','AFMC']){const x=G.displayCard(c,j);const leg=await M.applyMultiplePb(c,{code:c,price:12.3,headline_ar:'السعر العادل 99',lines_ar:['نطاق تقريبي 1-2'],fair_low:1,fair_high:2});
+// This assertion used to pin safeLegacy for the legacy path. The pilot showed that path is what ClosedValuation
+// renders published cards through, so a guarded non-pilot code now keeps the served card it was handed - blanking it
+// there withdrew nine released valuations on the live site for about twenty minutes on 24 December 2026. The guard
+// still stops the draw-time computation on the template surface, and that half is asserted too: a rewrite that dropped
+// it would be a loosening, not a fix.
+for(const c of ['ACAMD','AALR','AMPI','LUTS','AFMC']){const x=G.displayCard(c,j);
+ const inp={code:c,price:12.3,headline_ar:'السعر العادل 99',lines_ar:['نطاق تقريبي 1-2'],fair_low:1,fair_high:2};
+ const leg=await M.applyMultiplePb(c,inp);
+ const tpl=await M.applyTemplatePb(c,{code:c,price:12.3,headline_ar:'السعر العادل 99',lines_ar:['نطاق تقريبي 1-2'],fair_low:1,fair_high:2});
  t('null-m fallback '+c+': served row is display-only (no study/provenance/_full payload)',!/study_value|value_full|provenance|derivation|caveats|research/.test(JSON.stringify(j.rows[c])));
  t('null-m fallback '+c+': never state market_multiple',x.state!=='market_multiple');
- t('null-m fallback '+c+': legacy path returns safeLegacy, no price/range/headline',leg.price===null&&leg.lines_ar.length===0&&!/99|نطاق/.test(JSON.stringify(leg)));
+ t('null-m fallback '+c+': the card path returns the served object unchanged, nothing added',leg===inp||JSON.stringify(leg)===JSON.stringify(inp));
+ t('null-m fallback '+c+': the template surface still returns safeLegacy, no price/range/headline',!!tpl&&tpl.price===null&&(tpl.lines_ar||[]).length===0&&tpl.hold_valuation===true&&!/99|نطاق/.test(JSON.stringify(tpl)));
  t('null-m fallback '+c+': card sentence has no legacy leak',!LEAK.some(l=>new RegExp('(?<![\\d.])'+l.replace(/\./g,'\\.')+'(?![\\d])').test(x.sentence)));}
 t('served DTO has no study_value/study_value_note anywhere',!/study_value|value_full|"provenance"|"derivation"|"caveats"|"filing"/.test(JSON.stringify(j)));
 t('UTOP period label is not printed twice: its sentence already carries it',G.periodLine(G.displayCard('UTOP',j).sentence,G.displayCard('UTOP',j).period)===''&&G.displayCard('UTOP',j).sentence.includes(G.displayCard('UTOP',j).period));
