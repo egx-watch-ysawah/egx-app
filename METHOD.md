@@ -164,3 +164,15 @@ once you can see them.
 
 Same family as the unwired suite (rule 24) and the calendar that carried a date its own rows disproved: a mechanism that
 works correctly and leaves no evidence that it ran.
+
+## Rule 26 - before you trust a check, ask what it thinks it is looking at, and make it print that (24 Dec 2026)
+Five times in one morning a check was right and its population was wrong. The calendar was compared against a date
+nobody had written. The unwired suite was coverage that ran nowhere. The reprice pass refused forty rows a run and said
+so only in a JSON field. The date gate demanded a `mult_date` of five codes on a required-return model that has no such
+thing. And then it demanded one of twenty-six rows that turned out to be the coverage-set multiple - one standing
+fallback, 8.9 / 13.7 / 20.0, worn by forty-two rows as if each had read its own peers.
+
+In every case the check did what it was written to do, on a set it had never been asked to describe. So every check
+prints what it measured before it complains: 130 peer-multiple, 20 coverage-set, 5 required-return, 8 not computed is a
+sentence that says what the gate is blind to without anyone having to ask. A number without its population is a number
+that can be right about the wrong thing for four weeks.
