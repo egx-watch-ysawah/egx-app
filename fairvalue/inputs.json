@@ -2041,9 +2041,9 @@
    "base_source": "field:eps.base",
    "base_snippet": null,
    "mult": {
-    "low": 7.6,
-    "base": 11.13,
-    "high": 18.68
+    "low": 8.9,
+    "base": 11.15,
+    "high": 15.4
    },
    "mult_source": "{'low': 'ربع المقارنين الأدنى', 'base': 'وسط المقارنين', 'high': 'ربع المقارنين الأعلى'}",
    "mult_date": "2026-11-26",
@@ -12281,9 +12281,9 @@
    "base_source": "field:eps.main",
    "base_snippet": null,
    "mult": {
-    "low": 14.4,
-    "base": 15.0,
-    "high": 15.7
+    "low": 13.215,
+    "base": 14.415,
+    "high": 15.675
    },
    "mult_source": "median (14.415) to Q3 (15.675) of 4 peers, standard percentile position 0.75 x (n-1); Q1 not used, range is median to Q3; median to Q3 is a judgment; no discount on either end",
    "mult_date": "2026-11-26",

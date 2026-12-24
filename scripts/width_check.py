@@ -57,6 +57,7 @@ def main(root, fix=False):
     ip = os.path.join(root, 'fairvalue/inputs.json')
     if os.path.exists(ip):
         I = json.load(open(ip, encoding='utf-8')).get('rows') or {}
+        _I = I
         _rp = os.path.join(root, 'fairvalue/ranges.json')
         _R = (json.load(open(_rp, encoding='utf-8')).get('rows') or {}) if os.path.exists(_rp) else {}
         for code, row in _R.items():
@@ -69,10 +70,46 @@ def main(root, fix=False):
             if all(isinstance(x, (int, float)) for x in (rb, m.get('low'), m.get('high'))) and isinstance(rng.get('low'), (int, float)):
                 dp = row.get('dp', 2)
                 for k in ('low', 'high'):
+                    # THE BASE IS COMPARED AS STORED, WHICH MAY BE ROUNDED FOR DISPLAY (main, 24 December 2026). ASPI's
+                    # EPS is 0.02944 and inputs.json stores 0.029, so base x mult gives 0.2581 where the band says 0.262 -
+                    # a 1.5% gap that is the rounding, not a different peer set. The tolerance is 3%, wide enough for a
+                    # display-rounded base and far narrower than a band from another peer set (ASPI's own was 15% off).
                     want_k = round(float(rb) * float(m[k]), dp)
-                    if abs(float(rng[k]) - want_k) > 10 ** -dp:
+                    if abs(float(rng[k]) - want_k) > max(10 ** -dp, 0.03 * abs(want_k)):
                         warn.append('ranges.json %s range.%s %s is not base x mult (%s)' % (code, k, rng[k], want_k))
                         break
+    # THE MULTIPLES MUST BE THE CARD'S OWN (main, 24 December 2026). A card shows its peers and then shows multiples; a
+    # reader who multiplies the peers he can see must get the multiples he can see, or the card asks him to trust a number
+    # he cannot check against anything on the page. ASPI and TAQA stored a mult from a peer set the card does not carry.
+    # Compared against the card's own `multiples`, not recomputed from its peer list: a card may curate its peers (FWRY
+    # drops outliers, EFIH takes the median as its floor) and a check that recomputed quartiles would fail those correct
+    # cards forever. WARN while rows are open, naming every code, because 31 are and that is a number, not a two-code fix.
+    _mc = []
+    for p_ in cards:
+        try:
+            d_ = json.load(open(p_, encoding='utf-8'))
+        except Exception:
+            continue
+        c_ = d_.get('code') or os.path.basename(p_)[:-5]
+        m_ = d_.get('multiples') or {}
+        try:
+            cm = (float(m_['low']), float(m_['base']), float(m_['high']))
+        except Exception:
+            continue
+        _R2 = (json.load(open(os.path.join(root, 'fairvalue/ranges.json'), encoding='utf-8')).get('rows') or {}) if os.path.exists(os.path.join(root, 'fairvalue/ranges.json')) else {}
+        for src, name in ((_I if os.path.exists(ip) else {}, 'inputs'), (_R2, 'ranges')):
+            mm = (src.get(c_) or {}).get('mult') or {}
+            try:
+                sm = (float(mm['low']), float(mm['base']), float(mm['high']))
+            except Exception:
+                continue
+            if max(abs(a - b) for a, b in zip(cm, sm)) / max(1e-9, abs(cm[1])) > 0.01:
+                _mc.append('%s %s mult %s is not the card\'s multiples %s' % (c_, name, sm, tuple(round(x, 3) for x in cm)))
+                break
+    if _mc:
+        print('WARN %d row(s) carry multiples the card does not print: %s' % (len(_mc), ', '.join(sorted({x.split()[0] for x in _mc}))))
+        for x in _mc[:40]:
+            print('  WARN ' + x)
     rp = os.path.join(root, 'fairvalue/ranges.json')
     if os.path.exists(rp):
         raw = open(rp, encoding='utf-8').read(); R = json.loads(raw); rows = R.get('rows') or {}

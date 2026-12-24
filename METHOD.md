@@ -133,3 +133,19 @@ wearing a different field: the thing that proves the work was written by somethi
 So the question to ask of any new check before it is trusted: who writes each field it reads, and is that the same thing that
 does the work? When the writer and the doer differ, the check is answering the writer's question, and it will be green for
 every state the writer can reach, including the one where nothing happened.
+
+## Rule 24 - a suite that cannot run protects nothing, and the defect it was written for ships (24 Dec 2026)
+On 24 December a stock page printed «التاريخ الرسمي عندنا لحد 26 نوفمبر 2026» above a close dated 30 November. The tv
+branch of `IdxBlockedNote` ignored the `own` prop that `idx.tsx` handed it, so every stock whose own close was newer than
+the blocked index chain - 226 of 228 pages - carried a date claim its own content disproved, for four weeks. The suite
+written for exactly that, `test_v88_banner.mts`, asserted the right sentence and had never been wired to a workflow.
+
+The same morning, the same sentence in different clothes: 23 cards printed a band width their own range contradicted
+(AMII 254.8 against 200.93), and the suite that compares those two surfaces, `test_v76_slim.mts`, was in no workflow
+either. The day before, an index panel merged two datasets into one date and read as a month dead.
+
+Three defects, one cause: coverage that exists in the tree and runs nowhere. A suite nobody runs is not a weaker guard,
+it is no guard at all, and it is worse than none because it reads as coverage on a listing. So a test file that is not in
+`scripts/card_test_gate.py`'s SUITES and is not named by a workflow is a defect in its own right. The audit of the 29 that
+were in that state is why the gate now runs 46 suites and 589 assertions, and why nine of them were green and never run:
+the most expensive kind of asset, because it looks like coverage and delivers none.
