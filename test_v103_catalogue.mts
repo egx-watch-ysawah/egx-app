@@ -124,4 +124,15 @@ const text = (s: string) => M.rewriteText(s, m, BV);
   const all = [out.card.headline_ar, ...(out.card.lines_ar || [])].join(' | ');
   t('D4 SCFM card: repaired whole, nothing left unreconciled, no 206.6 anywhere on it', out.status === 'ok' && out.left.length === 0 && !all.includes('206.6'), [out.status, out.left]);
 }
+// R2: a sentence that prints the close it was computed at must move that close AND its date with the ratio. The test
+// moves the close and asserts all three follow - a pattern that matches is not the same as a pair that cannot separate.
+{
+  const B: any = { eps: 18.305, bvps: null };
+  const sen = 'مكرر الربح على ربح سنة 2025 (6.071 مليون، ربح سهم 1.012) على إقفال 183.70 جنيه في 24 ديسمبر 2026 يبقى 181.5 مرة، وده مش داخل في المقارنة.';
+  const same = M.rewriteSentenceAt(sen, B, 183.7, '2026-12-24', 'TradingView');
+  const moved = M.rewriteSentenceAt(sen, B, 200, '2026-12-28', 'TradingView');
+  t('D5 R2: the price, its date and the ratio move together and none stays behind',
+    !same.changed && moved.changed && moved.text.includes('إقفال 200.00 جنيه') && moved.text.includes('28 ديسمبر 2026') && moved.text.includes('يبقى 197.6 مرة') && !moved.text.includes('183.70') && !moved.text.includes('181.5'),
+    [same.changed, moved.text]);
+}
 process.exit(bad ? 1 : 0);

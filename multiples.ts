@@ -105,7 +105,7 @@ export function rewriteSentenceAt(sen: string, b: Bases, close: number, closeDat
   // and nothing else in the sentence moves. Both shapes were counted and unreachable before this.
   const OWN: RegExp[] = [
     /القيمة الدفترية للسهم حوالي (\d+(?:\.\d+)?)[^.]{0,60}?(?:أعلى|فوق) منها بحوالي (\d+(?:\.\d+)?) مرة/g,
-    /ربح سهم (\d+(?:\.\d+)?)\)?\s*(?:المكرر\s*)?يبقى (\d+(?:\.\d+)?) مرة/g,
+    /ربح سهم (\d+(?:\.\d+)?)\)?\s*(?:على إقفال \d+(?:\.\d+)? جنيه(?:\s*(?:في|يوم)\s*\d{1,2}\s+[^\s،.]+\s+\d{4})?\s*)?(?:المكرر\s*)?يبقى (\d+(?:\.\d+)?) مرة/g,
   ];
   for (const re0 of OWN) {
     const g = new RegExp(re0.source, 'g');
@@ -169,6 +169,22 @@ export function rewriteSentenceAt(sen: string, b: Bases, close: number, closeDat
     else if (!/^ \(إقفال \d\d\/\d\d/.test(rest)) rest = tag + rest;
     out = out.slice(0, at) + priceTxt + rest;
   }
+  // The second price form, the one R2 needs: «على إقفال 183.70 جنيه في 24 ديسمبر 2026 يبقى 181.5 مرة». A sentence that
+  // names the close its multiple was computed at must move that close AND its date with the ratio, or it would wear a
+  // fresh date over a stale price - worse than naming none. Both move here, in one place, so they cannot separate.
+  const pdm = /(إقفال\s+)(\d+(?:\.\d+)?)(\s*جنيه)(\s*(?:في|يوم)\s+)(\d{1,2})(\s+)([^\s،.]+)(\s+)(\d{4})/.exec(out);
+  const pOnly = pdm || /(إقفال\s+)(\d+(?:\.\d+)?)(\s*جنيه)/.exec(out);
+  if (pOnly) {
+    const dec = Math.max((pOnly[2].split('.')[1] || '').length, 2);
+    const priceTxt = (Math.round(close * Math.pow(10, dec)) / Math.pow(10, dec)).toFixed(dec);
+    if (pdm) {
+      const dateTxt = arDate(closeDate);
+      const head = out.slice(0, pdm.index) + pdm[1] + priceTxt + pdm[3] + pdm[4] + dateTxt;
+      out = head + out.slice(pdm.index + pdm[0].length);
+    } else {
+      out = out.slice(0, pOnly.index + pOnly[1].length) + priceTxt + out.slice(pOnly.index + pOnly[1].length + pOnly[2].length);
+    }
+  }
   return { text: out, changed: out !== sen, seen };
 }
 // The shapes written before the catalogue: each carries its own base inside the match and recomputes its own ratio, so it
@@ -206,7 +222,7 @@ export function ratioFigures(sen: string, b: Bases): RatioFig[] {
   // path holds the whole card as unreachable, which is exactly what it did to GSSC while they were uncatalogued.
   const OWN2: Array<[RegExp, boolean]> = [
     [/القيمة الدفترية للسهم حوالي (\d+(?:\.\d+)?)[^.]{0,60}?(?:أعلى|فوق) منها بحوالي (\d+(?:\.\d+)?) مرة/g, false],
-    [/ربح سهم (\d+(?:\.\d+)?)\)?\s*(?:المكرر\s*)?يبقى (\d+(?:\.\d+)?) مرة/g, true],
+    [/ربح سهم (\d+(?:\.\d+)?)\)?\s*(?:على إقفال \d+(?:\.\d+)? جنيه(?:\s*(?:في|يوم)\s*\d{1,2}\s+[^\s،.]+\s+\d{4})?\s*)?(?:المكرر\s*)?يبقى (\d+(?:\.\d+)?) مرة/g, true],
   ];
   for (const [re, earn] of OWN2) {
     const g = new RegExp(re.source, 'g');
