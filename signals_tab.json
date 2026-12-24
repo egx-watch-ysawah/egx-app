@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T19:39:51+02:00",
+ "generated_at": "2026-12-24T19:54:07+02:00",
  "as_of_close": "2026-12-24",
  "counters": {
   "discovered": 27976,
@@ -249,18 +249,18 @@
   "basis_ar": "نفس الاختبار والأساس: 96 سهم، إقفال بس، كل الأيام لنفس الأسهم، على نفس شروط المولّد: بنتخطى يوم الإشارة لو الشمعة مش صالحة أو الحجم صفر أو الحركة فوق 12% عن إقفال اليوم اللي قبله. تشبع بيع: RSI نزل تحت 30 بعد ما كان 30 أو فوق."
  },
  "build": {
-  "built_at_cairo": "2026-12-24T19:39:51+02:00",
+  "built_at_cairo": "2026-12-24T19:54:07+02:00",
   "as_of_close": "2026-12-24",
   "signals_date": "2026-12-24",
   "basis": "official",
   "official_missing": [],
   "flow": {
-   "status": "paused",
-   "last_data_date": "2026-12-20",
-   "paused_since": "2026-12-20",
-   "reason": "flow_signal.json session 2026-12-20 is older than the 2026-12-24 session the signals show: the flow signals are paused, not published behind the prices",
+   "status": "fresh",
+   "last_data_date": "2026-12-24",
+   "paused_since": null,
+   "reason": null,
    "source": "Starta history + stored TradingView closes (volume final), institutional flow rules",
-   "label_ar": "إشارات السيولة موقوفة: آخر بيانات 20 ديسمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
+   "label_ar": null
   }
  }
 }
