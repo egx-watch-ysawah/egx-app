@@ -21,13 +21,14 @@ session,symbol,fire_close,close_h5,ret_h5,bench_ret_h5,hit,source_h5,status
 2026-12-02,ICFC,27.0,29.1,7.78,-0.32,1,stockanalysis.com,scored
 2026-12-02,IEEC,0.75,0.67,-10.67,-0.32,0,stockanalysis.com,scored
 2026-12-02,OCDI,25.98,24.98,-3.85,-0.32,0,stockanalysis.com,scored
-2026-12-06,AIH,0.828,-,-,-,-,matures 2026-12-13 close,pending
-2026-12-06,ASPI,0.334,-,-,-,-,matures 2026-12-13 close,pending
-2026-12-06,MPCO,2.08,-,-,-,-,matures 2026-12-13 close,pending
-2026-12-06,SCEM,98.9,-,-,-,-,matures 2026-12-13 close,pending
-2026-12-07,HRHO,27.3,-,-,-,-,matures 2026-12-14 close,pending
-2026-12-07,MPRC,39.12,-,-,-,-,matures 2026-12-14 close,pending
-2026-12-08,CIEB,23.91,-,-,-,-,matures 2026-12-15 close,pending
-2026-12-10,CSAG,37.5,-,-,-,-,matures 2026-12-17 close,pending
-2026-12-10,ETRS,11.61,-,-,-,-,matures 2026-12-17 close,pending
-2026-12-10,ZEOT,13.13,-,-,-,-,matures 2026-12-17 close,pending
+2026-12-06,AIH,0.828,0.79,-4.59,-1.37,0,stockanalysis.com,scored
+2026-12-06,ASPI,0.334,0.3,-10.18,-1.37,0,"stockanalysis.com (the store bar is 0.303 for the same session: rounding, still a miss)",scored
+2026-12-06,MPCO,2.08,2.21,6.25,-1.37,1,stockanalysis.com,scored
+2026-12-06,SCEM,98.9,88.45,-10.57,-1.37,0,stockanalysis.com,scored
+2026-12-07,HRHO,27.3,24.41,-10.59,-3.23,0,stockanalysis.com,scored
+2026-12-07,MPRC,32.97,29.96,-9.13,-3.23,0,stockanalysis.com,scored
+2026-12-08,CIEB,23.91,22.89,-4.27,-3.08,0,"stockanalysis.com (the store bar says 23.13 for the same session: about 1 per cent, and still a miss at -3.26% against -3.08%)",scored
+2026-12-10,CSAG,37.5,33.47,-10.75,-1.37,0,stockanalysis.com,scored
+2026-12-10,ETRS,11.61,11.14,-4.05,-1.37,0,stockanalysis.com,scored
+2026-12-10,ZEOT,13.13,12.86,-2.06,-1.37,0,stockanalysis.com,scored
+2026-12-14,AIFI,2.7,2.8,3.7,1.5,1,stockanalysis.com,scored

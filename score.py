@@ -49,7 +49,9 @@ median_excess = round(statistics.median(excess), 2)
 
 # The numbers last reported to main on 11 December 2026. A change here is a change to a published figure, so it fails
 # loudly instead of quietly rewriting the card.
-EXPECTED = {'matured': 22, 'hits': 5, 'mean': -3.19, 'median': -3.56}
+EXPECTED = {'matured': 33, 'hits': 7, 'mean': -3.29, 'median': -3.53}   # moved 24 December 2026: the eleven
+# December fires matured and the ledger was given the outside closes it had never been given. 22/5 was the last
+# reported set; 33/7 is the reviewer's own count, arrived at by the writer rather than by appending rows.
 got = {'matured': len(scored), 'hits': hits, 'mean': mean_excess, 'median': median_excess}
 if got != EXPECTED:
     print('STOP: the scored set moved off the last reported figures')
