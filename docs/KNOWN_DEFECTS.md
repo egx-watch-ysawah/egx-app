@@ -364,3 +364,11 @@ Two habits follow, and neither needs a code change:
   to origin/main before running it by hand.
 - The window test runs before the scan test, so an early run says nothing about the scan in either direction. Run #107
   declined on `before 16:40 Cairo` and never reached the scan check; its silence about rows is not evidence of zero rows.
+
+## 2026-12-24 — The gate wrapper slipped to Friday, and it is not the only object nothing calls
+
+`scripts/gate_run.py` was to be wired into `daily.yml` and `close-build.yml` on 24 December, with that day's close build as its proof. It was not wired. The file landed alone in `6e25e1e`; `daily.yml` does not mention it, and `close-build.yml` mentions it once, in a comment that says "no workflow yet runs through it". So the sentence in `GATE_SORT.md` describes an enforcement that does not exist. The date slipped; Friday 25 December is a new date, not an extension of the old one.
+
+Friday is three things in one commit, in this order: regenerate the sort table, confirm `gate_sort_gen.py --check` exits 0, then wire the two callers, then put that check where a red stops the build. The table check fails today - seven drifted lines in `daily.yml`, `publish_guard.py` at 174 in the table against 205 in the workflow - so the table is the entry condition, not a detail.
+
+Four objects on this day exist and are called by nothing: `gate_run.py`, `gate_sort_gen.py --check`, `card_templates.py` (wired only into a manual workflow, which is why the templates were last written by hand), and `score.py`. That is one property of the repo, not four accidents: a thing can be written, committed, documented and never invoked, and nothing fails. The repair is a check in the shape of `caller_check.py`, pointed at `scripts/`: fail when a file is named by no workflow and by no other script, with an allowlist and a reason per entry. It lands after Friday's three, as its own commit, and it does not get to share a commit with the wrapper.
