@@ -22,6 +22,10 @@ IDX = {
     '2026-11-26': 50311.78, '2026-11-29': 50747.00, '2026-11-30': 51151.77, '2026-12-01': 51439.54,
     '2026-12-02': 51108.51, '2026-12-03': 50909.88, '2026-12-06': 50810.82, '2026-12-07': 51325.31,
     '2026-12-08': 51230.14, '2026-12-09': 50947.51, '2026-12-10': 50725.20,
+    # The five sessions the December fires mature at. Without them a row that has its outside close still cannot get a
+    # benchmark, so it would stay pending for want of the index rather than for want of the price.
+    '2026-12-13': 50116.52, '2026-12-14': 49667.14, '2026-12-15': 49651.46, '2026-12-17': 50029.36,
+    '2026-12-21': 50414.01,
 }
 # the fifth session after each fire session, and the outside close read for it: (close, source, note)
 H5 = {
@@ -60,10 +64,52 @@ H5 = {
 }
 PENDING_H5 = {
     '2026-12-06': '2026-12-13', '2026-12-07': '2026-12-14', '2026-12-08': '2026-12-15', '2026-12-10': '2026-12-17',
+    '2026-12-14': '2026-12-21',
 }
 # One fire the app's own files disagree about: VLMRA's flow_combo lists 2026-11-26 as an A+B+C day, and the publisher's
 # rebuild from the same files does not carry it. Kept, flagged, and reported as a dispute rather than silently dropped.
 DISPUTED = {('2026-11-26', 'VLMRA')}
+
+# FIVE SESSIONS THE LEDGER WAS NEVER GIVEN AN OUTSIDE CLOSE FOR (24 December 2026). The eleven rows below were produced
+# by this writer from the flow files the whole time and marked pending, not missing: H5 had no entry for their fire
+# session, so there was no fifth-session close it could name a source for. The closes are the reviewer's, scored from
+# stockanalysis.com like every entry above, and the two notes carried in the source string are the two disagreements
+# that were reported with them: ASPI's store bar is 0.303 against 0.30 printed (rounding, still a miss), and CIEB's
+# store bar says 23.13 for the session stockanalysis prints 22.89 for (about 1 per cent, still a miss either way).
+H5.update({
+    '2026-12-06': ('2026-12-13', {
+        'AIH': (0.79, 'stockanalysis.com'),
+        'ASPI': (0.30, 'stockanalysis.com (the store bar is 0.303 for the same session: rounding, still a miss)'),
+        'MPCO': (2.21, 'stockanalysis.com'),
+        'SCEM': (88.45, 'stockanalysis.com'),
+    }),
+    '2026-12-07': ('2026-12-14', {
+        'HRHO': (24.41, 'stockanalysis.com'),
+        'MPRC': (29.96, 'stockanalysis.com'),
+    }),
+    '2026-12-08': ('2026-12-15', {
+        'CIEB': (22.89, 'stockanalysis.com (the store bar says 23.13 for the same session: about 1 per cent, and still a '
+                        'miss at -3.26% against -3.08%)'),
+    }),
+    '2026-12-10': ('2026-12-17', {
+        'CSAG': (33.47, 'stockanalysis.com'),
+        'ETRS': (11.14, 'stockanalysis.com'),
+        'ZEOT': (12.86, 'stockanalysis.com'),
+    }),
+    '2026-12-14': ('2026-12-21', {
+        'AIFI': (2.80, 'stockanalysis.com'),
+    }),
+})
+
+# A FIRE CLOSE THE STORE CANNOT SUPPORT. MPRC's store series stops at 10 December and its 7 December bar is the
+# double-adjusted print (39.12), so a return computed off it would be about -23 per cent where the reviewer's -9.13 is
+# right. The override carries its close, the date it was added, and its reason, and it is checked for liveness below:
+# an override naming a fire the ledger does not carry is a stale row pretending to be a decision.
+FIRE_OVERRIDE = {
+    ('2026-12-07', 'MPRC'): (32.97, '2026-12-24',
+                             "store series stops at 10 December; fire close from the outside source at 32.97; the "
+                             "store's 7 December bar 39.12 is the double-adjusted print"),
+}
 
 # ---- the session calendar, from the app's store ----
 sess = set()
@@ -78,6 +124,9 @@ pos = {d: i for i, d in enumerate(sess)}
 
 
 def fire_close(code, day):
+    ov = FIRE_OVERRIDE.get((day, code))
+    if ov:
+        return ov[0]
     d = json.load(open(os.path.join(repo, 'store', code + '.json'), encoding='utf-8'))
     for b in d['bars']:
         if b[0] == day:
@@ -124,6 +173,12 @@ for day in sorted(fires):
         else:
             mat = PENDING_H5.get(day)
             rows.append([day, code, fc, '-', '-', '-', '-', 'matures %s close' % mat, 'pending'])
+
+_seen = {(r[0], r[1]) for r in rows}
+_stale = sorted(k for k in FIRE_OVERRIDE if k not in _seen)
+if _stale:
+    raise SystemExit('stale fire override(s) name no row in the ledger: %s'
+                     % ' '.join('%s %s' % k for k in _stale))
 
 path = os.path.join(out, 'records.csv')
 with open(path, 'w', encoding='utf-8', newline='') as f:
