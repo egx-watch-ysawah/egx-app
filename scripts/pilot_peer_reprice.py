@@ -10,6 +10,8 @@ known value in a known context (see eligibility); otherwise it is listed, with t
 Runs BEFORE ranges_reprice / pb_reprice in close-build step 5, so those re-render price, marker and templated text from the new band.
 Enabled cards: fairvalue/peer_reprice_codes.json {"codes": [...]}.   Usage: python3 scripts/pilot_peer_reprice.py [root] [--dry] [--survey]  (stdout: one JSON summary)"""
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # the module sits beside this file, and a harness that execs a copy of it has not put that directory on the path
+import range_width as RW
 
 CODES_FILE = 'fairvalue/peer_reprice_codes.json'
 _ADOPT_CACHE = {}
@@ -776,7 +778,7 @@ def run(root, dry=False, survey=False):
             if 'min' in (pb.get('peer_stats') or {}): pb['peer_stats']['min'] = min(Pl['ms'])
             if 'max' in (pb.get('peer_stats') or {}): pb['peer_stats']['max'] = max(Pl['ms'])
             pb['range'] = {'low': nr['low'], 'base': nr['base'], 'high': nr['high']}
-            if isinstance(pb.get('width_pct'), (int, float)): pb['width_pct'] = round((nr['high'] / nr['low'] - 1) * 100, 1)
+            if isinstance(pb.get('width_pct'), (int, float)): pb['width_pct'] = RW.width_pct(nr)   # one computation, one rounding (range_width.py)
             pb['as_of'] = as_of; pb['mult_date'] = as_of; pb['base_date'] = rR.get('base_date') or pb.get('base_date')
             for p in pb['peers']:
                 if p.get('code') in byc and p.get('applied') is not False:
@@ -798,7 +800,7 @@ def run(root, dry=False, survey=False):
                     rR['band_adopted'] = dict(Pl['adopted'], date=as_of)
                 rR['mult'] = {'low': nb[mk['low']], 'base': nb[mk['base']], 'high': nb[mk['high']]}; rR['mult_date'] = as_of; rR['mult_dates'] = dict(sorted(dates.items()))
                 rR['range'] = {'low': rnd(rR['base'] * nb[mk['low']], rR.get('dp', 2)), 'base': rnd(rR['base'] * nb[mk['base']], rR.get('dp', 2)), 'high': rnd(rR['base'] * nb[mk['high']], rR.get('dp', 2))}
-            rR['width_pct'] = round((rR['range']['high'] / rR['range']['low'] - 1) * 100, 2)
+            rR['width_pct'] = RW.width_pct(rR['range'])   # the same function the card reads: a 2-decimal form here was a second rounding
             rR['marker'] = mark(Pl['price'], rR['range']['low'], rR['range']['high'])
             if rR['marker'] == 'below': rR['gap_pct'] = round((Pl['price'] / rR['range']['low'] - 1) * 100, 2)
             elif rR['marker'] == 'above': rR['gap_pct'] = round((Pl['price'] / rR['range']['high'] - 1) * 100, 2)

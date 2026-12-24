@@ -375,6 +375,11 @@ jobs:
           # ui_inputs carries the ranges a reader sees, so it still blocks. card_status is a derived index that 4z3
           # flags and 6b keeps out when it is unsound, and 4z3g turns the run red for it: a derived file must not be
           # able to withhold independently verified closes (18 Dec 2026).
+          # A CARD'S BAND WIDTH AGAINST ITS OWN RANGE, in the publish path (24 December 2026). 23 cards printed a width
+          # their own range contradicted - AMII 254.8 against 200.93 - because the number was computed twice with two
+          # roundings and neither was recomputed when another writer moved the range. A suite caught it and no workflow
+          # ran that suite; this is the same check where the data is committed, so it cannot be skipped by forgetting.
+          python3 scripts/width_check.py .
           python3 -c "import json,sys;u=json.load(open('fairvalue/ui_inputs.json'));sys.exit('::error::ui_inputs.json does not claim the session being published: '+str(u.get('computed_for')) if u.get('computed_for')!='$S' else 0)"
           node -e "require('fs').writeFileSync('data.ts','export const DATA: any = '+require('fs').readFileSync('data.json','utf8')+';\n')"
           fail=0
