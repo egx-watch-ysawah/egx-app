@@ -20,6 +20,8 @@ from range_width import width_pct, DP
 # EXACT: the stored value must BE the function's output, not merely close to it. A two-decimal form that rounds to
 # the same one-decimal number is still a second rounding, and two roundings of one number is the defect.
 TOL = 0.0
+# The stored form is a float (repr), so `296` and `296.0` cannot differ as JSON text and be read as a disagreement by
+# a check that compares serialised values: that is what left 22 fields looking different after the first rewrite.
 
 
 def main(root, fix=False):
@@ -38,7 +40,7 @@ def main(root, fix=False):
             bad.append('%s width_pct %s, its own range gives %s' % (d.get('code') or os.path.basename(p), have, want))
             if fix:
                 raw = open(p, encoding='utf-8').read()
-                new, n = re.subn(r'("width_pct":\s*)(-?[\d.]+)', lambda m: m.group(1) + ('%g' % want), raw, count=1)
+                new, n = re.subn(r'("width_pct":\s*)(-?[\d.]+)', lambda m: m.group(1) + repr(float(want)), raw, count=1)
                 if n:
                     open(p, 'w', encoding='utf-8').write(new); changed.append(d.get('code')); files += 1
     rp = os.path.join(root, 'fairvalue/ranges.json')
@@ -57,7 +59,7 @@ def main(root, fix=False):
                 if want is None or have is None or float(have) == want:
                     continue
                 pat = re.compile(r'("%s":\s*\{.*?"width_pct":\s*)(-?[\d.]+)' % re.escape(code), re.S)
-                raw, n = pat.subn(lambda m: m.group(1) + ('%g' % want), raw, count=1)
+                raw, n = pat.subn(lambda m: m.group(1) + repr(float(want)), raw, count=1)
                 if n: changed.append(code + ' (ranges)')
             open(rp, 'w', encoding='utf-8').write(raw); files += 1
     if fix and files:
