@@ -70,7 +70,22 @@ jobs:
           # Three attempts absorb the race. A genuine rejection still fails the build on the third, which is the point:
           # nothing here papers over a real push failure. Same idiom as signals-gen, opportunities and close-build, so
           # the repo keeps one push pattern instead of two.
-          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
+          for i in 1 2 3; do
+            git pull --rebase --autostash -q && git push -q && exit 0
+            # A REBASE ONTO THE OTHER RUN'S REFRESH CONFLICTS, and that is not a fault (24 December 2026). Two runs of
+            # this workflow can now both refresh data.json, because the data steps run on the deploy path too. When the
+            # second rebases its own "daily data refresh" onto the first one's, the two commits touch the same rows, the
+            # rebase stops with unmerged files, and every later attempt dies on "Pulling is not possible because you have
+            # unmerged files" - run 5988 went red exactly that way at 13:31, 30 seconds after run 5986 had refreshed the
+            # same file. A rejected push is a different thing and still retries: `git rebase --abort` succeeds ONLY when
+            # a rebase is actually in progress, so the conflict case is the only one that takes this branch.
+            if git rebase --abort 2>/dev/null; then
+              git reset --hard origin/main -q
+              echo "another run refreshed data.json first: keeping its commit, dropping this run's refresh"
+              exit 0
+            fi
+            sleep 5
+          done
           echo "push failed 3 times"; exit 1
       - name: Ready list and page files must match, first check (fails the build, names the codes)
         run: python3 test_ready_pages.py . ${{ github.event_name == 'push' && '--allow-unlisted' || '' }}
@@ -120,7 +135,20 @@ jobs:
           git config user.name "egx-bot"
           git config user.email "egx-bot@users.noreply.github.com"
           git add idx
-          git diff --cached --quiet || (git commit -m "index data refresh" && git pull --rebase --autostash -q && git push)
+          git diff --cached --quiet && exit 0
+          git commit -q -m "index data refresh"
+          for i in 1 2 3; do
+            git pull --rebase --autostash -q && git push -q && exit 0
+            # Same collision as the data refresh above, same answer, same test: a rebase in progress means the other
+            # run's index commit and ours touch the same rows, and theirs is at least as new.
+            if git rebase --abort 2>/dev/null; then
+              git reset --hard origin/main -q
+              echo "another run refreshed idx first: keeping its commit, dropping this run's refresh"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "index push failed 3 times"; exit 1
       - name: Ready list and page files must match, second check on the tree about to be built (the data refresh and rebases can change it)
         run: python3 test_ready_pages.py . ${{ github.event_name == 'push' && '--allow-unlisted' || '' }}
       - name: Page sections, second check on the tree about to be built
