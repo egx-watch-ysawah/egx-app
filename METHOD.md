@@ -176,3 +176,17 @@ In every case the check did what it was written to do, on a set it had never bee
 prints what it measured before it complains: 130 peer-multiple, 20 coverage-set, 5 required-return, 8 not computed is a
 sentence that says what the gate is blind to without anyone having to ask. A number without its population is a number
 that can be right about the wrong thing for four weeks.
+
+## Rule 27 - a second read that renders does not clear a crash that depends on which page you are on (24 Dec 2026)
+At 10:41 the served app returned an empty dark page on the home route. I read the same URL again four minutes later, got
+2,421 characters of text, and told main it had been a mid-deploy moment. It was not. A live update commit had left
+`store.file!.fetched_at_utc` unguarded in the TradingView snapshot note on the list page, so the tree threw and unmounted
+whenever that file was null: on some pages, at some moments, and never on the one I happened to re-read. The site was
+down and I reported it as fine.
+
+A retry answers "is it working now", which is not the question. The question is "which pages, under which conditions",
+and one page cannot answer it for another. So a blank or broken read is a defect until a different route and a fresh
+load have each rendered; re-reading the same URL is a coin flip, not evidence.
+
+The deploy that carried the crash was mine, and what it carried was a tooltip. A cosmetic defect did not justify a deploy
+during an open session: the reason to deploy has to be bigger than the thing being fixed.
