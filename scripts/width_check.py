@@ -150,27 +150,51 @@ def main(root, fix=False):
     # band mult_date 8 Dec against card as_of 15 Dec. WARN until the band is derived from the card in the card build, then
     # this becomes a FAIL in the same commit; a bare date comparison before that would fail every card rebuilt after its
     # band, which is a red that means nothing and someone would loosen it.
-    _stale = []
+    # THE GATE KNOWS WHICH METHOD IT IS MEASURING (main, 24 December 2026). Five codes sit on a required-return model -
+    # base, a required yield and a spread - and have no mult date to carry; a gate built for peer multiples was silent
+    # about them and that silence read as health. So each row is classified by its method before anything is asked of it:
+    # a peer-multiple row must carry a mult_date, a required-return row must not be expected to, a row the pipeline did
+    # not compute is counted rather than judged, and a computed row whose method is not recognised is a named failure -
+    # because a gate that skips what it does not recognise always looks green about the population it cannot see.
+    _stale, _nomd, _unrec = [], [], []
+    _rr, _ret, _hand = 0, 0, 0
     for p_ in cards:
         try:
             d_ = json.load(open(p_, encoding='utf-8'))
         except Exception:
             continue
         c_ = d_.get('code') or os.path.basename(p_)[:-5]
-        if not isinstance((_R2.get(c_) or {}).get('range'), dict):
+        row_ = _R2.get(c_) or {}
+        if not isinstance(row_.get('range'), dict):
             continue  # no band printed: nothing to be stale, the card is the only surface there is
-        a_, md_ = str(d_.get('as_of') or ''), str((_R2.get(c_) or {}).get('mult_date') or '')
-        if not a_ or not md_ or md_ >= a_:
+        meth_, comp_ = row_.get('method'), row_.get('computed')
+        if comp_ is False:
+            _hand += 1; continue
+        if meth_ == 'required_return':
+            _ret += 1; continue
+        if meth_ not in ('pb', 'pe'):
+            _unrec.append('%s method %r' % (c_, meth_)); continue
+        _rr += 1
+        a_, md_ = str(d_.get('as_of') or ''), str(row_.get('mult_date') or '')
+        if not md_:
+            _nomd.append(c_); continue
+        if not a_ or md_ >= a_:
             continue
-        cm_, sm_ = (d_.get('multiples') or {}), ((_R2.get(c_) or {}).get('mult') or {})
+        cm_, sm_ = (d_.get('multiples') or {}), (row_.get('mult') or {})
         try:
-            differ = max(abs(float(cm_[k]) - float(sm_[k])) / max(1e-9, abs(float(cm_[k]))) for k in ('low', 'base', 'high')) > 0.02
+            differ = max(abs(float(cm_[x]) - float(sm_[x])) / max(1e-9, abs(float(cm_[x]))) for x in ('low', 'base', 'high')) > 0.02
         except Exception:
             differ = False
         if differ:
             _stale.append('%s band mult_date %s, card as_of %s' % (c_, md_, a_))
     if _stale:
         print('WARN %d band(s) were computed before the card\'s peer set changed: %s' % (len(_stale), ', '.join(x.split()[0] for x in _stale)))
+    if _nomd:
+        print('WARN %d peer-multiple row(s) print a band and carry no mult_date: %s' % (len(_nomd), ', '.join(_nomd)))
+    if _unrec:
+        print('WARN %d computed row(s) carry a method this gate does not recognise: %s' % (len(_unrec), ', '.join(_unrec)))
+    print('width check methods: %d peer-multiple, %d required-return (no mult date expected), %d not computed (not judged)'
+          % (_rr, _ret, _hand))
 
     rp = os.path.join(root, 'fairvalue/ranges.json')
     if os.path.exists(rp):
