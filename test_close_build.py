@@ -154,7 +154,11 @@ def run_sig(rj, out):
     env = dict(os.environ, FAKE_NOW=datetime.datetime.fromisoformat(SESSION + 'T19:40:00').replace(tzinfo=ZoneInfo('Africa/Cairo')).isoformat(), SIG_OUT_DIR=out, SIG_RANGES=out + '/r.json')
     r = subprocess.run([sys.executable, 'scripts/signals_gen.py'], capture_output=True, text=True, env=env); return r.returncode, json.load(open(out + '/signals_live_ledger.json')), json.load(open(out + '/signals_tab.json'))
 rc0, L0, T0 = run_sig(RJ, e3 + '/z'); flagged = sorted({x['code'] for x in L0['entries'] if x['fired_at'] == SESSION and x['code'] in RJ['rows']})[:2]
-RJ = json.loads(json.dumps(RJ)); [RJ['rows'][c].__setitem__('price_unconfirmed', True) for c in flagged]
+# the flag only reaches an entry whose fired_at equals its ranges row's price_date (signals_gen.py, the loop over
+# entries), so the fixture writes that date itself: otherwise this test asks whether step 5 regenerated ranges.json in
+# this tree, not whether the flag works - on a tree whose ranges still name an older close the flag lands on nothing
+# and U1 fails in place of U4 (24 December 2026, found reading run #110's red)
+RJ = json.loads(json.dumps(RJ)); [RJ['rows'][c].update({'price_date': SESSION, 'price_unconfirmed': True}) for c in flagged]
 rc1, L1, T1 = run_sig(RJ, e3 + '/a'); fl1 = [x for x in L1['entries'] if x.get('price_unconfirmed') and x['code'] in flagged]   # only the flags this test set: older ledger entries keep the flag they were stored with
 RJ2 = json.loads(json.dumps(RJ)); [RJ2['rows'][c].pop('price_unconfirmed', None) for c in flagged]
 rc2, L2, T2 = run_sig(RJ2, e3 + '/b'); fl2 = [x for x in L2['entries'] if x.get('price_unconfirmed') and x['code'] in flagged]
