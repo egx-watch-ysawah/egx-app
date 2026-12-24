@@ -35,6 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       published: ${{ steps.pub.outputs.published }}
+      store_as_of: ${{ steps.storeasof.outputs.as_of }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,16 +44,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      # THE DEPLOY PATH REFRESHES (main, 24 December 2026). This step and the two below were gated off for push and
+      # workflow_run, which is every ordinary deploy, so a deploy regenerated nothing and published whatever main
+      # happened to hold (docs/KNOWN_DEFECTS.md, 16 December). The loop a refresh here could start is bounded by
+      # construction, not by luck: "Save refreshed data" exits 0 at `git diff --cached --quiet`, so the build it
+      # triggers finds no diff and stops. Two dispatches prove it - the first commits, the second reaches that check.
       - name: Refresh data (keeps old data if the free source fails)
         id: refresh
-        if: github.event_name != 'push' && github.event_name != 'workflow_run'
         run: |
           pip install pandas numpy
           touch data.old.json; [ -f data.json ] && cp data.json data.old.json || true
           if python mkdata.py && python3 scripts/guard_refresh.py data.json && python -c "import json;d=json.load(open('data.json'));assert set(d['stocks'])=={'MASR','BONY','HRHO','UNIP','PHAR','ORHD'};assert all(s.get('date') and s.get('bars') and s['close']>0 for s in d['stocks'].values())"; then echo refreshed; else [ -s data.old.json ] && cp data.old.json data.json; echo kept-old; fi
           rm data.old.json
       - name: Save refreshed data
-        if: github.event_name != 'push' && github.event_name != 'workflow_run'
         run: |
           git config user.name "egx-bot"
           git config user.email "egx-bot@users.noreply.github.com"
@@ -77,7 +81,6 @@ jobs:
       # again below on the tree about to be built, which is the check that matters for the build itself.
       - name: Refresh index data (EGX 30 / EGX 70)
         id: mkidx
-        if: (github.event_name != 'push' && github.event_name != 'workflow_run') || hashFiles('idx/index.json') == ''
         timeout-minutes: 8          # hard stop; mkindex.py has its own 300 s cap and stops after 3 failing symbols in a row
         continue-on-error: true     # a blocked source must not stop the build: the old idx stays, dated, and the shared price layer still ships
         run: |
@@ -112,7 +115,7 @@ jobs:
           json.dump(dict(source='Starta Markets',status='blocked',checked_at=datetime.datetime.now(ZoneInfo('Africa/Cairo')).isoformat(timespec='seconds'),last_ok=sys.argv[1] or None,reason='index refresh failed, was rejected or timed out; committed data kept'),open('idx/source_status.json','w'),ensure_ascii=False)
           PY
       - name: Commit index refresh
-        if: always() && (github.event_name != 'push' && github.event_name != 'workflow_run' || hashFiles('idx/index.json') == '')
+        if: always()
         run: |
           git config user.name "egx-bot"
           git config user.email "egx-bot@users.noreply.github.com"
@@ -191,6 +194,13 @@ jobs:
         if: always()
         run: |
           if [ "$(git rev-parse HEAD)" = "${GITHUB_SHA}" ]; then echo "published=false" >> "$GITHUB_OUTPUT"; else echo "published=true" >> "$GITHUB_OUTPUT"; fi
+      # The store this run BUILT, for the deploy job to compare against what the site serves. It has to come from here
+      # and not from a checkout in the deploy job: a fresh checkout there is the trigger commit, which is not the tree
+      # this build produced once the data steps have committed (24 December 2026).
+      - name: The store this run built
+        id: storeasof
+        if: always()
+        run: python3 -c "import json;print('as_of='+str((json.load(open('store/index.json')).get('as_of_max') or '')))" >> "$GITHUB_OUTPUT"
   alarm:
     # A failed build must raise a signal that its own condition cannot skip. This step used to live inside the build job,
     # so a workflow_run whose upstream concluded failure skipped the job and the alarm with it: no step ran, nothing was
@@ -286,3 +296,35 @@ jobs:
     steps:
       - id: d
         uses: actions/deploy-pages@v4
+      # THE STORE THE SITE IS SERVING IS AS NEW AS THE SESSION THE BUILD WAS FOR (main, 24 December 2026). Until this
+      # step existed, telling a fresh bundle from fresh data was a person reading Last-Modified: a green build, a
+      # successful deploy and a page serving yesterday's store all looked the same. It asks the URL a reader opens, not
+      # the tree, and it names which of the two faults it found - the deploy did not land, or the tree was stale -
+      # because those need different fixes and a check that says "stale" without saying which has moved the work.
+      - uses: actions/checkout@v4
+      - name: The served store is as new as the session the build was for
+        if: always()
+        run: |
+          python3 scripts/served_store_check.py --self-test
+          for i in 1 2 3; do
+            if python3 scripts/served_store_check.py --local "${{ needs.build.outputs.store_as_of }}"; then exit 0; fi
+            echo "attempt $i did not pass: a Pages deploy takes about a minute, retrying"
+            sleep 90
+          done
+          exit 1
+      # A 200 IS NOT A RENDER (main, 24 December 2026). On 24 December the site served a build whose every resource
+      # returned 200 and whose app.js was byte-identical to the previous build's, and a cold load of /#/egx30 painted
+      # nothing - while the same page rendered on a warm load. served-paths-check asks whether files resolve; nothing
+      # asked whether anything paints. This loads each route a reader reaches in a fresh Chrome profile (empty cache)
+      # and requires visible text. Every deploy gets it, data-only or not, because data files are what the first paint
+      # waits on - which is exactly the race that shipped a blank page.
+      - name: Every route paints text on a cold load
+        if: always()
+        run: |
+          python3 scripts/served_render_check.py --self-test
+          for i in 1 2 3; do
+            if python3 scripts/served_render_check.py; then exit 0; fi
+            echo "attempt $i did not paint: a Pages deploy takes about a minute, retrying"
+            sleep 90
+          done
+          exit 1
