@@ -311,7 +311,11 @@ function repricePb0(d: any, m: Mult | null, bvps: number | null): { card: any; s
   return { card, status: 'ok', left: [], hold };
 }
 export async function applyMultiplePb(code: string, d: any): Promise<any> {
- if(guarded(code)&&!piloted(code))return safeLegacy({...d,code});
+ // A code outside the pilot keeps the card it was served, unchanged - NOT safeLegacy. ClosedValuation calls this to
+ // render a card the release path has already published (flagged + valuation_clear), so blanking it here withheld nine
+ // released valuations on the live site the moment the pilot shipped. The guard's job is to stop the draw-time
+ // computation, not to withdraw a published card; the template path keeps its own safeLegacy for the other surface.
+ if(guarded(code)&&!piloted(code))return d;
   try { if (!d || typeof d !== 'object' || !piloted(code)) return d; const [inp, si] = await Promise.all([loadInputs(), loadStoreIndex()]); const row = inp && inp.rows && inp.rows[code]; const m = multipleOf(row, si && si.rows && si.rows[code]); if (!m) return d; const bv = row && fin(row.bvps_base) ? row.bvps_base : null; return repricePb(d, m, bv).card;
   } catch (e) { console.error('[multiples] pb reprice failed for ' + code + ' - the card is returned unchanged: ', e); return d; }
 }
