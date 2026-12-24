@@ -42,10 +42,20 @@ for code, s in S['rows'].items():
         bars = (json.load(open(sp, encoding='utf-8')).get('bars') or [])
         if bars:
             last = bars[-1]
+            # THE STORE IS THE AUTHORITY FOR THE PRICE, AND THE CARD'S OWN SERIALISATION IS THE AUTHORITY FOR HOW IT IS
+            # WRITTEN (24 December 2026). The store keeps a close as a float, the card writes a whole one as an int, and a
+            # check that compares the two surfaces as serialised JSON read 12 identical prices as disagreements. A number
+            # serialised two ways is a comparison that lies in both directions: it also reads a real difference as
+            # agreement whenever the strings happen to match. So the integral case is written the way the card writes it.
+            # When the card carries the same number, the slim takes the card's own representation, so the two surfaces
+            # serialise one price one way; otherwise (a card a session behind) the store's value and the card's own rule
+            # for a whole number stand.
+            _num = lambda v: (d['price'] if isinstance(d.get('price'), (int, float)) and float(d['price']) == float(v)
+                              else (int(v) if isinstance(v, (int, float)) and float(v) == int(v) else v))
             if isinstance(last, list) and len(last) >= 5:
-                s['price'] = last[4]; s['price_date'] = last[0]      # the store is the authority for the price
+                s['price'] = _num(last[4]); s['price_date'] = last[0]
             elif isinstance(last, dict) and last.get('close') is not None:
-                s['price'] = last['close']; s['price_date'] = last.get('date')
+                s['price'] = _num(last['close']); s['price_date'] = last.get('date')
     # Status follows THIS row's band, not the card's. The row takes its band from ranges.json and its status from the
     # card, so a band the guard withdrew (13 December 2026, seven codes) left the card saying "range" beside a row with
     # range null: a page claiming a band it cannot print, and 4z comparing two identically-produced files would go green
