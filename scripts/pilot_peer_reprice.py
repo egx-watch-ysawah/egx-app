@@ -855,7 +855,9 @@ def run(root, dry=False, survey=False):
                 if p.get('code') in byc: p['multiple'] = byc[p['code']][1]; p['date'] = byc[p['code']][2]
             for c, f in Pl['newfac'].items(): bv['rows'].setdefault(code, {})[c] = f
             out[code] = {'before': before, 'after': {'mult': dict(rR['mult']), 'mult_date': as_of, 'mult_dates': rR.get('mult_dates'), 'range': dict(pb['range']), 'marker': rR['marker'], 'price': Pl['price'], 'rule': Pl['rule'], 'peers': {x[0]: [x[1], x[2]] for x in newp}, 'text_swaps': len(rep)}, 'swaps': rep}
-            if not any(s[1] != s[2] for s in rep) and {'mult': dict((w, pb['multiples'][mk[w]]) for w in ('low', 'base', 'high')), 'range': dict(pb['range']), 'as_of': pb.get('as_of'), 'marker': pb.get('price_marker'), 'peers': {p['code']: [mv(p, Pl['key']), p.get('date')] for p in Pl['app']}} == before:
+            _same = (not any(s[1] != s[2] for s in rep)) and {'mult': dict((w, pb['multiples'][mk[w]]) for w in ('low', 'base', 'high')), 'range': dict(pb['range']), 'as_of': pb.get('as_of'), 'marker': pb.get('price_marker'), 'peers': {p['code']: [mv(p, Pl['key']), p.get('date')] for p in Pl['app']}} == before
+            out[code]['changed'] = not _same   # a row this run would rewrite, as against one it read and left alone
+            if _same:
                 rng['rows'][code] = rR_orig; inp_top['rows'][code] = iR_orig   # card-level row rule: a ranges/inputs row rewrites only when its card actually changed, so gap_pct never refreshes on an unchanged card and never lags a changed one
             if not dry and not survey:
                 for _p in pb.get('peers') or []:
@@ -883,5 +885,18 @@ if __name__ == '__main__':
         import collections
         ok = [c for c, v in r.items() if 'skipped' not in v]; why = collections.Counter(re.sub(r'peer \w+', 'peer X', re.sub(r'[\d.]+', 'N', v['skipped']))[:90] for v in r.values() if 'skipped' in v)
         print(json.dumps({'eligible': ok, 'n': len(ok), 'reasons': why.most_common()}, ensure_ascii=False, indent=1))
-    else: print(json.dumps({c: {k: v for k, v in x.items() if k != 'swaps'} for c, x in r.items()}, ensure_ascii=False, indent=1))
+    else:
+        # REFUSALS ARE COUNTED BESIDE THE ROWS WRITTEN (main, 24 December 2026). Every `No(...)` is a decision to do
+        # nothing, and doing nothing is the one action that leaves no trace: a pass that wrote 12 rows and refused 40 is
+        # a different pass from one that wrote 12 and refused none, and before this line the log could not tell them
+        # apart. Not a gate - visible first, so the refusals that are right can be told from the ones that are a dead end.
+        import collections
+        _ok = {c: v for c, v in r.items() if 'skipped' not in v}
+        _chg = [c for c, v in _ok.items() if v.get('changed')]
+        _ref = {c: v['skipped'] for c, v in r.items() if 'skipped' in v}
+        _why = collections.Counter(re.sub(r'[\d.]+', 'N', x)[:80] for x in _ref.values())
+        print('reprice: %d changed, %d read and left alone, %d refused%s'
+              % (len(_chg), len(_ok) - len(_chg), len(_ref),
+                 (' | ' + '; '.join('%s (%d)' % (k, n) for k, n in _why.most_common(6))) if _why else ''), file=sys.stderr)
+        print(json.dumps({c: {k: v for k, v in x.items() if k != 'swaps'} for c, x in r.items()}, ensure_ascii=False, indent=1))
     if RANGE_KEPT: print(json.dumps({'range_kept_method': RANGE_KEPT}, ensure_ascii=False), file=sys.stderr)
