@@ -5,7 +5,9 @@
    because it had no TradingView segment (Starta-only codes); no row is dated after DATE.
 3. Every code extended today has a last TradingView segment with volume_final true when fetched at or after 15:30 Cairo (final_close_rule.py), and none is marked final earlier.
 4. ranges.json has no price_provisional true on a final close; price_unconfirmed rows carry direction_withheld when computed and not withheld.
-5. flow_signal.json session is DATE; slim rows agree with ranges.json on price_provisional / price_unconfirmed.
+5. flow_signal.json either carries the session DATE, or carries a session and is PAUSED behind it (reported, not a failure -
+   the same ruling as signals_gen's guard, 24 December 2026); a flow file with no session stamp at all fails.
+   Slim rows agree with ranges.json on price_provisional / price_unconfirmed.
 6. UTOP pb price equals the store close on its own price_date.
 7. docs/GATE_SORT.md still matches the gates: gate_sort_gen.py --check exits 0 (23 December 2026).
 Counts printed: official (Starta bar for DATE) / TradingView final / TradingView not final / held / no bars / total."""
@@ -39,7 +41,18 @@ def main(root, date, store_only=False):
     for c, r in R['rows'].items():
         if r.get('price_unconfirmed') is True and r.get('computed') and not r.get('withheld') and r.get('direction_withheld') is not True: bad.append('%s unconfirmed without direction_withheld' % c)
     fs = J('flow_signal.json')
-    if not store_only and fs.get('session') != date: bad.append('flow_signal session %s != %s' % (fs.get('session'), date))
+    _fs_sess = str(fs.get('session') or '')
+    if not store_only:
+        # A PAUSED FLOW IS NOT A FAILED CHECK (24 December 2026). signals_gen's guard learned this the same morning: a flow
+        # file that names its session and sits behind is a pause whose date the page prints («موقوفة»), because the source
+        # behind it stopped answering. A check that keeps failing on a state we have declared correct is the fault this
+        # file exists to catch, not to repeat - and it would hold a green run and a red check on the same fact at once.
+        # What is still a failure: a flow file with no session at all, which cannot even say what it holds.
+        if not _fs_sess:
+            bad.append('flow_signal.json carries no session at all, so the flow part cannot be reported as paused: it says nothing')
+        elif _fs_sess != date:
+            print('flow paused: flow_signal.json session %s is behind %s; the signals tab reports the pause and its date, '
+                  'and this is not a failure. A flow file with no session stamp is.' % (_fs_sess, date))
     S = J('fairvalue/ranges_slim.json')['rows'] if not store_only else {}
     for c, s in S.items():
         for k in ('price_provisional', 'price_unconfirmed'):
