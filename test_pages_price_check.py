@@ -21,6 +21,10 @@ def t(name, ok, x=None):
         fails.append(name)
 
 
+# THE THIRD ELEMENT IS THE VALUE, NOT A STRING (24 December 2026). Until 60fe703 the check compared a printed figure
+# with the value pre-rounded to that figure's own precision, which failed a correct page forever: '%.0f' % 358.5 is
+# 358 half-to-even while the page prints 359. The comparison is now printed literal against the value, so these
+# expectations carry floats. A test that expects the formatted string again would restore the defect.
 def claims(text, price, pdate=(2026, 12, 9)):
     return [(w, p, e) for w, p, e, _k in check_text(text, price, pdate)]
 
@@ -30,15 +34,15 @@ t('«السعر 4.4 مرة الدفاتر» makes no price claim', c == [], c)
 
 # 2. the price and the multiple in one sentence: the price is the claim
 c = claims('السعر 1.48 يعني حوالي 4.4 مرة الدفاتر.', 1.48)
-t('the price beside its multiple is the claim, and it passes', c == [('price', '1.48', '1.48')], c)
+t('the price beside its multiple is the claim, and it passes', c == [('price', '1.48', 1.48)], c)
 
 # 3. and the same sentence with a stale price still fails
 c = claims('السعر 1.68 يعني حوالي 4.09 مرة الدفاتر.', 1.67)
-t('a stale price beside its multiple is still caught', ('price', '1.68', '1.67') in c, c)
+t('a stale price beside its multiple is still caught', ('price', '1.68', 1.67) in c, c)
 
 # 4. a plain price sentence is untouched
 c = claims('السعر 231.00 جوه النطاق (182.54 لـ410.20).', 231.0)
-t('a plain price sentence still compares', ('price', '231.00', '231.00') in c, c)
+t('a plain price sentence still compares', ('price', '231.00', 231.0) in c, c)
 
 # 5. the dated sentence still owns its figures, multiple or not
 c = claims('السعر 8.94 (إقفال 9 ديسمبر 2026) حوالي 0.52 مرة القيمة الدفترية.', 8.94, (2026, 11, 26))
