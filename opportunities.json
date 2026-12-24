@@ -1,61 +1,61 @@
 {
- "session_date": "2026-12-23",
- "as_of": "2026-12-23T16:22:06+02:00",
+ "session_date": "2026-12-24",
+ "as_of": "2026-12-24T16:18:49+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
   {
-   "code": "ADRI",
-   "name_ar": "أراب للتنمية والاستثمار العقاري",
+   "code": "SUGR",
+   "name_ar": "الدلتا للسكر",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 10.31,
-   "chg_pct": 1.48,
-   "stop": 9.849,
-   "stop_dist_pct": 4.5,
+   "close": 58.5,
+   "chg_pct": 3.54,
+   "stop": 54.776,
+   "stop_dist_pct": 6.4,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 10.141,
-   "vol_ratio": 2.5,
-   "value_m": 61
+   "sma50": 51.754,
+   "vol_ratio": 2.1,
+   "value_m": 54
   },
   {
-   "code": "ZEOT",
-   "name_ar": "الزيوت المستخلصة",
+   "code": "SNFC",
+   "name_ar": "الشرقية الوطنية للأمن الغذائي",
    "grade": "weak",
    "size_pct": [
     2,
     3
    ],
-   "close": 13.45,
-   "chg_pct": 1.74,
-   "stop": 12.455,
-   "stop_dist_pct": 7.4,
+   "close": 12.33,
+   "chg_pct": 0.16,
+   "stop": 11.945,
+   "stop_dist_pct": 3.1,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 11.931,
-   "vol_ratio": 2.5,
+   "sma50": 11.396,
+   "vol_ratio": 3.1,
    "value_m": 40
   },
   {
-   "code": "KABO",
-   "name_ar": "كابو",
+   "code": "MEPA",
+   "name_ar": "العبوات الطبية",
    "grade": "weak",
    "size_pct": [
     2,
     3
    ],
-   "close": 8.33,
-   "chg_pct": 4.39,
-   "stop": 7.809,
-   "stop_dist_pct": 6.3,
+   "close": 1.33,
+   "chg_pct": 2.31,
+   "stop": 1.268,
+   "stop_dist_pct": 4.7,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 7.253,
-   "vol_ratio": 1.4,
-   "value_m": 47
+   "sma50": 1.325,
+   "vol_ratio": 3.1,
+   "value_m": 20
   }
  ],
  "notes": []
