@@ -157,7 +157,7 @@ def main(root, fix=False):
     # not compute is counted rather than judged, and a computed row whose method is not recognised is a named failure -
     # because a gate that skips what it does not recognise always looks green about the population it cannot see.
     _stale, _nomd, _unrec = [], [], []
-    _rr, _ret, _hand = 0, 0, 0
+    _rr, _ret, _hand, _cov, _covund = 0, 0, 0, 0, []
     for p_ in cards:
         try:
             d_ = json.load(open(p_, encoding='utf-8'))
@@ -172,6 +172,30 @@ def main(root, fix=False):
             _hand += 1; continue
         if meth_ == 'required_return':
             _ret += 1; continue
+        # THE COVERAGE SET IS A THIRD CATEGORY, NOT A PEER READING (main, 24 December 2026). 42 rows carry the same
+        # multiples - 8.9 / 13.7 / 20.0 - and they have no mult_date because there is nothing to date: it is the
+        # coverage-set multiple used when a card has no comparable listed company, not a reading of peers on a session.
+        # A gate that demanded a date there would either stay red forever or push someone into stamping a date on a
+        # number that was never read, which is how the calendar defect happened. So the category is named, and the only
+        # thing asked of it is that its card says so. A row whose mult_source disagrees with what its card prints is the
+        # failure that would have caught this in the first place - a row wearing a method it does not have.
+        _pst = d_.get('peer_stats') or {}
+        _ps = ' '.join(str(_pst.get(x) or '') for x in ('set', 'note', 'mode'))
+        _ml = str((d_.get('multiples') or {}).get('labels') or '')
+        # The disclosure is not always in the label: EFID prints "8.9 (the first quartile), 13.7 (the median)" and says
+        # what those are only in its peer_stats note, while AALR says it in the label. Both are disclosed; neither is a
+        # peer reading. Detection looks at all of it, and `n: 0` with `mode: default` is the same statement again.
+        cov_ = ('coverage' in _ps.lower()) or ('التغطية' in _ps) or ('التغطية' in _ml) or (_pst.get('n') == 0) or (_pst.get('mode') == 'default')
+        ms_ = row_.get('mult_source')
+        if ms_ == 'coverage' and not cov_:
+            _unrec.append('%s mult_source says coverage but its card prints its own multiples' % c_); continue
+        if cov_:
+            if ms_ and ms_ != 'coverage':
+                _unrec.append('%s mult_source %r but its card prints the coverage set' % (c_, ms_)); continue
+            _cov += 1
+            if 'التغطية' not in _ml and 'التغطية' not in _ps:
+                _covund.append(c_)
+            continue
         if meth_ not in ('pb', 'pe'):
             _unrec.append('%s method %r' % (c_, meth_)); continue
         _rr += 1
@@ -193,8 +217,10 @@ def main(root, fix=False):
         print('WARN %d peer-multiple row(s) print a band and carry no mult_date: %s' % (len(_nomd), ', '.join(_nomd)))
     if _unrec:
         print('WARN %d computed row(s) carry a method this gate does not recognise: %s' % (len(_unrec), ', '.join(_unrec)))
-    print('width check methods: %d peer-multiple, %d required-return (no mult date expected), %d not computed (not judged)'
-          % (_rr, _ret, _hand))
+    if _covund:
+        print('WARN %d coverage-set band(s) whose card does not disclose it: %s' % (len(_covund), ', '.join(_covund)))
+    print('width check methods: %d peer-multiple, %d coverage-set (no mult date expected), %d required-return (no mult date expected), %d not computed (not judged)'
+          % (_rr, _cov, _ret, _hand))
 
     rp = os.path.join(root, 'fairvalue/ranges.json')
     if os.path.exists(rp):
