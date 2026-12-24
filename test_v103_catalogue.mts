@@ -68,11 +68,17 @@ const text = (s: string) => M.rewriteText(s, m, BV);
 // 5b. the shape that names its base before the ratio, and the model clause beside it that must not move
 {
   const a = M.rewriteSentenceAt('سعر السهم على القيمة الدفترية (15.43): السعر حوالي 0.92 مرة الدفترية، وحسابنا الأساسي حوالي 0.35 مرة.', B, CLOSE, DATE, SRC, [14.2]).text;
-  t('S13 the base-before shape prints close/printed-base, and the model clause beside it is untouched', a.includes('حوالي ' + r1(15.43) + ' مرة الدفترية') && a.includes('وحسابنا الأساسي حوالي 0.35 مرة'), a);
+  t('S13 the base-before shape prints close/printed-base at the printed precision, and the model clause beside it is untouched', a.includes('حوالي ' + (Math.round(CLOSE / 15.43 * 100) / 100).toFixed(2) + ' مرة الدفترية') && a.includes('وحسابنا الأساسي حوالي 0.35 مرة'), a);
   const b = M.rewriteSentenceAt('سعر السهم على القيمة الدفترية 7.20 حوالي 0.57 مرة.', B, CLOSE, DATE, SRC, [4.1]).text;
-  t('S14 the same shape with the base outside parentheses and no noun after مرة', b.includes('حوالي ' + r1(7.2) + ' مرة'), b);
+  t('S14 the same shape with the base outside parentheses and no noun after مرة', b.includes('حوالي ' + (Math.round(CLOSE / 7.2 * 100) / 100).toFixed(2) + ' مرة'), b);
   const c = M.rewriteSentenceAt('سعر السهم على القيمة الدفترية (26.16) حوالي 1.03 مرة.', B, CLOSE, DATE, SRC, [1.0]).text;
   t('S15 a ratio with no price and no named price to check it against is left alone', c === 'سعر السهم على القيمة الدفترية (26.16) حوالي 1.03 مرة.', c);
+}
+
+// 5c. the parse itself, exposed for the batch tests and used inside the card guard
+{
+  const f = M.ratioFigures('السعر 52.10 (10 ديسمبر 2026) يعني حوالي 7.4 على الربح المحوّل لسنة، وحوالي 4.0 على القيمة الدفترية 13.48.', B);
+  t('S16 ratioFigures parses the card line into two ratios on the two stored bases', f.length === 2 && f[0].base === EPS && f[0].earn === true && f[1].base === BV && f[1].earn === false, f);
 }
 
 // 6. the whole card through the path the page uses

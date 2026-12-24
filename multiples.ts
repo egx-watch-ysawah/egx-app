@@ -29,6 +29,9 @@ const rfmt = (v: number, floor: number) => { const nat = (String(+v.toFixed(6)).
 export type Bases = { eps: number | null; bvps: number | null };
 const pos = (v: any): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0;
 export const ratio1 = (close: number, base: number) => (Math.round(close / base * 10) / 10).toFixed(1);
+// the same ratio at the precision the sentence printed it with: a card that says 3.04 keeps two decimals, one that says
+// 7.3 keeps one. Printing every ratio at one decimal turned ARAB's 3.04 into 3.0, a number that says less than it did.
+const ratioAt = (close: number, base: number, dec: number) => dec > 1 ? (Math.round(close / base * Math.pow(10, dec)) / Math.pow(10, dec)).toFixed(dec) : ratio1(close, base);
 export const pctOne = (close: number, base: number) => Math.round(Math.abs(100 * (close / base - 1)));
 // the same figure at the precision the sentence printed it with (19.1% stays one decimal, 292% stays whole)
 const pctAt = (close: number, base: number, dec: number) => dec > 0 ? +(Math.abs(100 * (close / base - 1))).toFixed(dec) : pctOne(close, base);
@@ -39,7 +42,7 @@ const pctTwo = (close: number, base: number) => Math.round(Math.abs(Math.round(1
 export const pctAgrees = (printed: number, price: number, base: number, dec: number = 0) => { const mag = Math.abs(printed); return mag === pctAt(price, base, dec) || mag === pctTwo(price, base); };
 const AR_MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const arDate = (iso: string) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return m ? Number(m[3]) + ' ' + AR_MON[Number(m[2]) - 1] + ' ' + m[1] : ''; };
-const RATIO = /(\d+(?:\.\d+)?) (مرة|على) (القيمة الدفترية|الدفترية|ربح السنة المحسوب|ربح السنة|الربح المحوّل لسنة)(?:\s*\(?(?:على\s+)?(\d+(?:\.\d+)?)\)?)?/g;
+const RATIO = /(\d+(?:\.\d+)?) (مرة|على) (القيمة الدفترية|الدفترية|الدفاتر|ربح السنة المحسوب|ربح السنة|الربح المحوّل لسنة|الربح)(?:\s*\(?(?:على\s+)?(\d+(?:\.\d+)?)\)?)?/g;
 const SCEN = /(أعلى من|أقل من|فوق|تحت)(\s+[^()،]{1,40}?)\s*\((\d+(?:\.\d+)?)[^()]{0,40}\)\s*بحوالي\s*(-?\d[\d,]*(?:\.\d+)?)%/g;
 // The base named before the ratio: «سعر السهم على القيمة الدفترية (1.23 جنيه): السعر حوالي 13.5 مرة الدفترية», and the
 // same sentence with no noun after «مرة» («... 7.20 حوالي 0.57 مرة.»). A fifth of the claims in the tree are this shape,
@@ -67,7 +70,7 @@ export function rewriteSentenceAt(sen: string, b: Bases, close: number, closeDat
   while ((m = rr.exec(sen))) {
     if (taken(m.index, m.index + m[1].length)) continue;
     const val = +m[1], noun = m[3];
-    const earn = noun === 'الربح المحوّل لسنة' || noun.indexOf('ربح السنة') === 0;
+    const earn = noun === 'الربح المحوّل لسنة' || noun.indexOf('ربح السنة') === 0 || noun === 'الربح';
     const stored = earn ? b.eps : b.bvps;
     // "(73.49 على 21.24)" prints the price and the base inside one parenthesis: the base is the second number, and reading
     // the first would divide the close by the price. ABUK's book multiple is 71.01/21.24 = 3.3, not 71.01/73.49.
@@ -88,7 +91,9 @@ export function rewriteSentenceAt(sen: string, b: Bases, close: number, closeDat
   while ((m = sr.exec(sen))) {
     // a parenthesised range ("28.58 إلى 38.91") is not a single base: the percentage beside it belongs to the range, and
     // another rule owns that shape. Reading 28.58 as the base here would refuse every card whose price is over its band.
-    if (/إلى/.test(m[0].slice(0, m[0].length - m[4].length - 1))) continue;
+    // "28.58 إلى 38.91" and "7.66 لـ 27.65" are both a range, not a single base: the percentage beside a range is
+    // measured against its far end, and another rule owns that shape.
+    if (/إلى|لـ/.test(m[0].slice(0, m[0].length - m[4].length - 1))) continue;
     const printed = +m[4].replace(/,/g, '');
     const pB = m.index + m[0].length - 1, pA = pB - m[4].length;   // the number itself, not the whole clause
     figs.push({ a: pA, b: pB, kind: 'pct', base: +m[3], dec: (m[4].split('.')[1] || '').length, val: printed, word: m[1], wA: m.index, wB: m.index + m[1].length });
@@ -114,7 +119,7 @@ export function rewriteSentenceAt(sen: string, b: Bases, close: number, closeDat
   let out = sen;
   const sorted = figs.slice().sort((x, y) => y.a - x.a);
   for (const f of sorted) {
-    if (f.kind === 'ratio') out = out.slice(0, f.a) + ratio1(close, f.base) + out.slice(f.b);
+    if (f.kind === 'ratio') out = out.slice(0, f.a) + ratioAt(close, f.base, f.dec) + out.slice(f.b);
     else {
       const mag = pctAt(close, f.base, f.dec);
       const dir = close > f.base ? 'أعلى من' : close < f.base ? 'أقل من' : null;
@@ -128,12 +133,15 @@ export function rewriteSentenceAt(sen: string, b: Bases, close: number, closeDat
   const pm2 = PRICE.exec(out);
   if (pm2) {
     const at = pm2.index + pm2[1].length + 1, endAt = at + pm2[2].length;
+    // the close prints at the decimals the sentence used for its price (INEG's 0.33 stays two, not 0.330)
+    const pdec = (pm2[2].split('.')[1] || '').length;
+    const priceTxt = pdec >= 2 ? (Math.round(close * Math.pow(10, pdec)) / Math.pow(10, pdec)).toFixed(pdec) : f2(close);
     const tag = ' (إقفال ' + dm(closeDate) + (src ? ' من ' + src : '') + ')';
     let rest = out.slice(endAt);
     const d = PRICE_DATE.exec(rest.replace(/^\s+/, ''));
     if (d && d.index === 0) rest = ' (' + arDate(closeDate) + ')' + rest.replace(/^\s+/, '').slice(d[0].length);
     else if (!/^ \(إقفال \d\d\/\d\d/.test(rest)) rest = tag + rest;
-    out = out.slice(0, at) + f2(close) + rest;
+    out = out.slice(0, at) + priceTxt + rest;
   }
   return { text: out, changed: out !== sen };
 }
@@ -172,7 +180,7 @@ export function ratioFigures(sen: string, b: Bases): RatioFig[] {
   while ((m = rr.exec(String(sen || '')))) {
     if (takenB(m.index, m.index + m[1].length)) continue;
     const val = +m[1], noun = m[3];
-    const earn = noun === 'الربح المحوّل لسنة' || noun.indexOf('ربح السنة') === 0;
+    const earn = noun === 'الربح المحوّل لسنة' || noun.indexOf('ربح السنة') === 0 || noun === 'الربح';
     const stored = earn ? b.eps : b.bvps;
     const after = m[4] ? String(sen).slice(m.index + m[0].length) : '';
     const pair = /^\s*\)?\s*على\s+(\d+(?:\.\d+)?)\)/.exec(after);
@@ -185,9 +193,6 @@ export function ratioFigures(sen: string, b: Bases): RatioFig[] {
   }
   return out;
 }
-// A sentence that names a ratio but yields no figure: its base is printed somewhere this parser cannot tie to it (the
-// shape «سعر السهم على القيمة الدفترية (B) حوالي N مرة» prints the base before the ratio). Counted, never guessed at.
-export const RATIO_WORD = /(مرة|على) (القيمة الدفترية|الدفترية|ربح السنة المحسوب|ربح السنة|الربح المحوّل لسنة)/;
 // One field of a page or a card: sentence by sentence, so a sentence the catalogue cannot read keeps its text and its
 // neighbours are still repaired.
 export function rewriteTextAt(s: string, b: Bases, close: number, closeDate: string, src: string, named: number[] = [], legacy?: Mult, legacyBv?: number | null): { text: string; refused: string[] } {
@@ -213,7 +218,7 @@ export function applyMultiple(page: any, m: Mult | null): any {
   return p;
 }
 // Pilot allowlist: only these codes are redrawn until the string slots are templated for every code (one price per page, no string surgery on the rest).
-export const MULT_PILOT = ['UTOP', 'DTPP'];
+export const MULT_PILOT = ['UTOP', 'DTPP', 'ARAB', 'EOSB', 'HBCO', 'INEG', 'MAAL'];
 const piloted = (code: string) => MULT_PILOT.indexOf(code) >= 0 && !(window as any).__egxMultOff;
 export async function applyMultipleFor(code: string, page: any): Promise<any> {
   try { if (!piloted(code)) return page; const [inp, si] = await Promise.all([loadInputs(), loadStoreIndex()]); const m = multipleOf(inp && inp.rows && inp.rows[code], si && si.rows && si.rows[code]); return applyMultiple(page, m);
@@ -232,7 +237,9 @@ function repricePb0(d: any, m: Mult | null, bvps: number | null): { card: any; s
   const pct = (v: number) => +v.toFixed(1);
   const oPct = [d.above_range_pct, d.below_range_pct].filter(fin) as number[];
   const nPct = rg ? (mk === 'above' ? pct(100 * (nP / rg.high - 1)) : mk === 'below' ? pct(100 * (nP / rg.low - 1)) : null) : null;
-  const priceRe = new RegExp('(?<![\\d.])(' + [oP.toFixed(2), pdl(oP)].filter((v, i, a) => a.indexOf(v) === i).map(v => v.replace('.', '\\.')).join('|') + ')(?![\\d])', 'g');
+  // the price as the card prints it, at every precision it prints it at: a sub-1 close keeps three decimals (INEG 0.308),
+  // and a pattern built only from toFixed(2) cannot see it, so the headline kept its old price while the card said ok.
+  const priceRe = new RegExp('(?<![\\d.])(' + [String(oP), oP.toFixed(2), pdl(oP)].filter((v, i, a) => a.indexOf(v) === i).map(v => v.replace('.', '\\.')).join('|') + ')(?![\\d])', 'g');
   const unrec: string[] = [];
   const dd = (x: string) => x.split('.')[1] ? x.split('.')[1].length : 0;
   // The catalogue runs first on each clause: a ratio the sentence attributes to the price is recomputed at the close with
@@ -255,8 +262,9 @@ function repricePb0(d: any, m: Mult | null, bvps: number | null): { card: any; s
       if (!okM || !okP) { unrec.push(p.slice(0, 90)); return p; }
       // the date written beside the price moves with it, or the card would print the new close under the old day
       const dated = new RegExp('(' + priceRe.source + ')\\s*\\((\\d{1,2}) (' + AR_MON.join('|') + ') (\\d{4})\\)');
-      let q = p.replace(dated, (_a: string) => f2(nP) + ' (' + arDate(m.closeDate) + ')');
-      if (q === p) q = p.replace(priceRe, f2(nP));
+      const pfmt = (t: string) => (t.indexOf('.') >= 0 ? nP.toFixed(t.split('.')[1].length) : f2(nP));
+      let q = p.replace(dated, (_a: string, t: string) => pfmt(t) + ' (' + arDate(m.closeDate) + ')');
+      if (q === p) q = p.replace(priceRe, pfmt);
       q = q.replace(/(\d+(?:\.\d+)?) مرة/g, (_a, n) => { const hit = mults.find(([o]) => o.toFixed(dd(n)) === n)!; return hit[1].toFixed(dd(n)) + ' مرة'; });
       q = q.replace(/(\d+(?:\.\d+)?)%/g, (_a, n) => String(Math.abs(nPct as number)) + '%');
       return q;
@@ -277,6 +285,26 @@ function repricePb0(d: any, m: Mult | null, bvps: number | null): { card: any; s
     const peers = qkind === 'q' ? ': الربع الأول ' + r1(q1) + ' والوسيط ' + r1(md) + ' والربع الأعلى ' + r1(q3) + ' مرة' : ' من ' + r1(mp.low) + ' لـ ' + r1(mp.high) + ' مرة والوسيط ' + r1(md) + ' مرة';
     card.headline_ar = 'السعر ' + f2(nP) + ' (إقفال ' + m.closeDate.slice(8, 10) + '/' + m.closeDate.slice(5, 7) + ' من ' + (m.src || 'TradingView') + ') يعني ' + mv.toFixed(1) + ' مرة ' + what + '، والشركات المقارنة' + peers + '. السعر حوالي ' + (mv / pbase).toFixed(2) + ' مرة الوسيط.';
     card.hold_headline = 'market_vs_peers';
+  }
+  // A card is repriced whole or not at all. A clause that names the price beside a multiple this catalogue cannot read
+  // (GSSC: «والسعر أعلى منها بحوالي 4.5 مرة» with the book value named earlier in the sentence) would otherwise keep its
+  // old ratio under a new price - the half-repair this whole change exists to prevent. Counted per clause and the card is
+  // held: a peer band («الشركات المقارنة من 1.57 لـ2.36 مرة») and a coverage set are not the stock's own multiple.
+  const unreachable = (txt: string): string[] => {
+    const out: string[] = [];
+    for (const cl of String(txt || '').split(/(?<=[.،])\s+/)) {   // a decimal point inside 4.5 is not a clause break
+      if (!/السعر|بيساوي/.test(cl)) continue;
+      const words = (cl.match(/مرة/g) || []).length;
+      if (!words) continue;
+      if (ratioFigures(cl, bases).length < words) out.push(cl.trim().slice(0, 100));
+    }
+    return out;
+  };
+  // the source text, not the card built above: the hold headline is composed here and is correct by construction, and a
+  // clause the catalogue did repair parses the same before and after, so this catches only what it cannot read.
+  for (const txt of [d.headline_ar, ...(Array.isArray(d.lines_ar) ? d.lines_ar : [])]) {
+    if (typeof txt !== 'string') continue;
+    unrec.push(...unreachable(txt));
   }
   // a sentence that cannot be reconciled keeps the whole card as it is: old price, old sentences and the card's own 'calculated at' line stay together
   if (unrec.length) return { card: d, status: 'unreconciled', left: unrec, hold: false };
