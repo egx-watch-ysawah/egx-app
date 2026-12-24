@@ -183,6 +183,24 @@ jobs:
             fi
           }
 
+          require_step_ok_or_skipped() {
+            # success or skipped is fine here; failure, cancelled and absent are not. "absent" means the step name moved
+            # and the map needs reading, which is not the same as a publish that did not happen.
+            local expected="$1"
+            local outcome
+            outcome=$(jq -r --arg expected "$expected" '
+              [.jobs[]?.steps[]? | select(.name == $expected) | .conclusion]
+              | if length == 0 then "absent"
+                elif length == 1 then (.[0] // "absent")
+                else "multiple matches"
+                end
+            ' <<< "$JOBS" 2>/dev/null) || outcome="unreadable"
+            case "$outcome" in
+              success|skipped) : ;;
+              *) BAD="${BAD}${BAD:+; }${expected}: ${outcome}" ;;
+            esac
+          }
+
           if [ "$CHECK_PUBLISH" = true ]; then
             if JOBS=$(gh api "repos/$GH_REPO/actions/runs/$RID/jobs" 2>/dev/null); then
               case "$WF" in
@@ -209,6 +227,17 @@ jobs:
                 price-sync) require_step "Commit the result" ;;
                 remove-template-rows) require_step "Commit the result" ;;
                 signals-gen) require_step "Commit the signals files when they changed" ;;
+                analysis-only)
+                  # ANALYSIS-ONLY'S GREEN IS TWO DIFFERENT RUNS (main, 24 December 2026). It runs the analysis when the
+                  # store is ahead of card_status, and it does nothing at all when they are equal - the guard says so and
+                  # every later step is skipped. Both are the right outcome, so the close condition is the guard, and the
+                  # commit step is allowed to be skipped: a skipped commit on this workflow means there was nothing to
+                  # commit, not that the publish was skipped. A commit step that actually FAILED still keeps the issue
+                  # open, which is the case this exists to catch. Without this the workflow fell to "no publish-step map"
+                  # and #128 sat open through a green run.
+                  require_step "Guard (store top ahead of card_status computed_for, both dates printed)"
+                  require_step_ok_or_skipped "6b'. Commit the analysis outputs (the store is already published; this is the half that never landed)"
+                  ;;
                 *) BAD="no publish-step map for workflow: $WF" ;;
               esac
             else
