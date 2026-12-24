@@ -809,13 +809,16 @@ def run(root, dry=False, survey=False):
                     if 'ومضاعفات' in (sc.get('label') or '') or ar_old in (sc.get('label') or ''):
                         sc['label'] = (sc.get('label') or '').replace(ar_old, ar_new); sc['date'] = as_of
             _cm = card_method(pb)
-            if _cm == 'bank_model' or (_cm in ('pe', 'pb') and _cm != rR.get('method')):
+            if _cm == 'bank_model' or (_cm in ('pe', 'pb') and _cm != rR.get('method') and not Pl.get('stale_band')):
                 RANGE_KEPT.append([code, _cm, rR.get('method')])
-            else:
-                if Pl.get('adopted'):   # the row carries where its band came from, so the next reader does not have to guess
-                    rR['band_adopted'] = dict(Pl['adopted'], date=as_of)
-                rR['mult'] = {'low': nb[mk['low']], 'base': nb[mk['base']], 'high': nb[mk['high']]}; rR['mult_date'] = as_of; rR['mult_dates'] = dict(sorted(dates.items()))
-                rR['range'] = {'low': rnd(rR['base'] * nb[mk['low']], rR.get('dp', 2)), 'base': rnd(rR['base'] * nb[mk['base']], rR.get('dp', 2)), 'high': rnd(rR['base'] * nb[mk['high']], rR.get('dp', 2))}
+            elif Pl.get('stale_band') and _cm in ('pe', 'pb') and _cm != rR.get('method'):
+                # A HALF WRITE IS WORSE THAN A REFUSAL (main, 24 December 2026). The card's method and the row's method
+                # disagree - ADPC and five neighbours are cards whose multiples are read as pe while the row that carries
+                # their band says pb - so the pass below keeps the row's band and writes the card's. That is how a card
+                # and its row come apart, and it is the one thing this whole change exists to stop. Refuse instead, and
+                # say which two methods disagree: the fix is a decision about the row's method, not a recompute.
+                raise No('card method %s, row method %s: the row and its card disagree about what this band is' % (_cm, rR.get('method')))
+
             rR['width_pct'] = RW.width_pct(rR['range'])   # the same function the card reads: a 2-decimal form here was a second rounding
             rR['marker'] = mark(Pl['price'], rR['range']['low'], rR['range']['high'])
             if rR['marker'] == 'below': rR['gap_pct'] = round((Pl['price'] / rR['range']['low'] - 1) * 100, 2)
