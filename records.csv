@@ -1,34 +1,34 @@
-session,symbol,fire_close,close_h5,ret_h5,bench_ret_h5,hit,source_h5,status
-2026-11-26,ACGC,14.1,13.54,-3.97,1.19,0,stockanalysis.com,scored
-2026-11-26,HRHO,26.98,26.7,-1.04,1.19,0,stockanalysis.com,scored
-2026-11-26,LCSW,43.34,40.0,-7.71,1.19,0,stockanalysis.com + egyptgazette citing EGX,scored
-2026-11-26,VLMRA,25.9,24.85,-4.05,1.19,0,stockanalysis.com,scored
-2026-11-29,ELKA,1.5,1.42,-5.33,0.13,0,stockanalysis.com,scored
-2026-11-29,ORHD,10.88,11.0,1.1,0.13,1,stockanalysis.com,scored
-2026-11-30,ADIB,48.47,47.7,-1.59,0.34,0,stockanalysis.com + firstbankeg.com,scored
-2026-11-30,ASCM,55.0,55.0,0.0,0.34,0,stockanalysis.com,scored
-2026-11-30,DAPH,92.46,86.51,-6.44,0.34,0,stockanalysis.com,scored
-2026-11-30,EFID,21.5,20.8,-3.26,0.34,0,stockanalysis.com,scored
-2026-11-30,FWRY,18.0,18.5,2.78,0.34,1,stockanalysis.com,scored
-2026-11-30,HDBK,104.94,100.39,-4.34,0.34,0,stockanalysis.com,scored
-2026-11-30,ISMA,22.12,20.61,-6.83,0.34,0,stockanalysis.com,scored
-2026-11-30,MOED,0.524,0.516,-1.53,0.34,0,stockanalysis.com statistics page,scored
-2026-11-30,OBRI,24.68,22.63,-8.31,0.34,0,stockanalysis.com,scored
-2026-11-30,RAYA,6.48,6.41,-1.08,0.34,0,stockanalysis.com,scored
-2026-11-30,TMGH,86.0,89.89,4.52,0.34,1,"stockanalysis.com (investing.com prints 88.30, still a hit)",scored
-2026-12-01,AIFI,2.6,2.61,0.38,-0.41,1,stockanalysis.com as ALRA,scored
-2026-12-01,CSAG,38.74,35.0,-9.65,-0.41,0,stockanalysis.com quote page,scored
-2026-12-02,ICFC,27.0,29.1,7.78,-0.32,1,stockanalysis.com,scored
-2026-12-02,IEEC,0.75,0.67,-10.67,-0.32,0,stockanalysis.com,scored
-2026-12-02,OCDI,25.98,24.98,-3.85,-0.32,0,stockanalysis.com,scored
-2026-12-06,AIH,0.828,0.79,-4.59,-1.37,0,stockanalysis.com,scored
-2026-12-06,ASPI,0.334,0.3,-10.18,-1.37,0,"stockanalysis.com (the store bar is 0.303 for the same session: rounding, still a miss)",scored
-2026-12-06,MPCO,2.08,2.21,6.25,-1.37,1,stockanalysis.com,scored
-2026-12-06,SCEM,98.9,88.45,-10.57,-1.37,0,stockanalysis.com,scored
-2026-12-07,HRHO,27.3,24.41,-10.59,-3.23,0,stockanalysis.com,scored
-2026-12-07,MPRC,32.97,29.96,-9.13,-3.23,0,stockanalysis.com,scored
-2026-12-08,CIEB,23.91,22.89,-4.27,-3.08,0,"stockanalysis.com (the store bar says 23.13 for the same session: about 1 per cent, and still a miss at -3.26% against -3.08%)",scored
-2026-12-10,CSAG,37.5,33.47,-10.75,-1.37,0,stockanalysis.com,scored
-2026-12-10,ETRS,11.61,11.14,-4.05,-1.37,0,stockanalysis.com,scored
-2026-12-10,ZEOT,13.13,12.86,-2.06,-1.37,0,stockanalysis.com,scored
-2026-12-14,AIFI,2.7,2.8,3.7,1.5,1,stockanalysis.com,scored
+session,symbol,exit_session,fire_close,close_h5,ret_h5,bench_ret_h5,hit,source_h5,status
+2026-11-26,ACGC,2026-12-03,14.1,13.54,-3.97,1.19,0,stockanalysis.com,scored
+2026-11-26,HRHO,2026-12-03,26.98,26.7,-1.04,1.19,0,stockanalysis.com,scored
+2026-11-26,LCSW,2026-12-03,43.34,40.0,-7.71,1.19,0,stockanalysis.com + egyptgazette citing EGX,scored
+2026-11-26,VLMRA,2026-12-03,25.9,24.85,-4.05,1.19,0,stockanalysis.com,scored
+2026-11-29,ELKA,2026-12-06,1.5,1.42,-5.33,0.13,0,stockanalysis.com,scored
+2026-11-29,ORHD,2026-12-06,10.88,11.0,1.1,0.13,1,stockanalysis.com,scored
+2026-11-30,ADIB,2026-12-07,48.47,47.7,-1.59,0.34,0,stockanalysis.com + firstbankeg.com,scored
+2026-11-30,ASCM,2026-12-07,55.0,55.0,0.0,0.34,0,stockanalysis.com,scored
+2026-11-30,DAPH,2026-12-07,92.46,86.51,-6.44,0.34,0,stockanalysis.com,scored
+2026-11-30,EFID,2026-12-07,21.5,20.8,-3.26,0.34,0,stockanalysis.com,scored
+2026-11-30,FWRY,2026-12-07,18.0,18.5,2.78,0.34,1,stockanalysis.com,scored
+2026-11-30,HDBK,2026-12-07,104.94,100.39,-4.34,0.34,0,stockanalysis.com,scored
+2026-11-30,ISMA,2026-12-07,22.12,20.61,-6.83,0.34,0,stockanalysis.com,scored
+2026-11-30,MOED,2026-12-07,0.524,0.516,-1.53,0.34,0,stockanalysis.com statistics page,scored
+2026-11-30,OBRI,2026-12-07,24.68,22.63,-8.31,0.34,0,stockanalysis.com,scored
+2026-11-30,RAYA,2026-12-07,6.48,6.41,-1.08,0.34,0,stockanalysis.com,scored
+2026-11-30,TMGH,2026-12-07,86.0,89.89,4.52,0.34,1,"stockanalysis.com (investing.com prints 88.30, still a hit)",scored
+2026-12-01,AIFI,2026-12-08,2.6,2.61,0.38,-0.41,1,stockanalysis.com as ALRA,scored
+2026-12-01,CSAG,2026-12-08,38.74,35.0,-9.65,-0.41,0,stockanalysis.com quote page,scored
+2026-12-02,ICFC,2026-12-09,27.0,29.1,7.78,-0.32,1,stockanalysis.com,scored
+2026-12-02,IEEC,2026-12-09,0.75,0.67,-10.67,-0.32,0,stockanalysis.com,scored
+2026-12-02,OCDI,2026-12-09,25.98,24.98,-3.85,-0.32,0,stockanalysis.com,scored
+2026-12-06,AIH,2026-12-13,0.828,0.79,-4.59,-1.37,0,stockanalysis.com,scored
+2026-12-06,ASPI,2026-12-13,0.334,0.3,-10.18,-1.37,0,"stockanalysis.com (the store bar is 0.303 for the same session: rounding, still a miss)",scored
+2026-12-06,MPCO,2026-12-13,2.08,2.21,6.25,-1.37,1,stockanalysis.com,scored
+2026-12-06,SCEM,2026-12-13,98.9,88.45,-10.57,-1.37,0,stockanalysis.com,scored
+2026-12-07,HRHO,2026-12-14,27.3,24.41,-10.59,-3.23,0,stockanalysis.com,scored
+2026-12-07,MPRC,2026-12-14,32.97,29.96,-9.13,-3.23,0,stockanalysis.com,scored
+2026-12-08,CIEB,2026-12-15,23.91,22.89,-4.27,-3.08,0,"stockanalysis.com (the store bar says 23.13 for the same session: about 1 per cent, and still a miss at -3.26% against -3.08%)",scored
+2026-12-10,CSAG,2026-12-17,37.5,33.47,-10.75,-1.37,0,stockanalysis.com,scored
+2026-12-10,ETRS,2026-12-17,11.61,11.14,-4.05,-1.37,0,stockanalysis.com,scored
+2026-12-10,ZEOT,2026-12-17,13.13,12.86,-2.06,-1.37,0,stockanalysis.com,scored
+2026-12-14,AIFI,2026-12-21,2.7,2.8,3.7,1.5,1,stockanalysis.com,scored

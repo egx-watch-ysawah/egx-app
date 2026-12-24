@@ -169,10 +169,10 @@ for day in sorted(fires):
             ret = (close / fc - 1) * 100 if fc else None
             bench = (IDX[h5date] / IDX[day] - 1) * 100
             hit = 1 if (ret is not None and ret > 0 and ret > bench) else 0
-            rows.append([day, code, fc, close, round(ret, 2), round(bench, 2), hit, src, 'scored'])
+            rows.append([day, code, h5date, fc, close, round(ret, 2), round(bench, 2), hit, src, 'scored'])
         else:
             mat = PENDING_H5.get(day)
-            rows.append([day, code, fc, '-', '-', '-', '-', 'matures %s close' % mat, 'pending'])
+            rows.append([day, code, mat or '', fc, '-', '-', '-', '-', 'matures %s close' % mat, 'pending'])
 
 _seen = {(r[0], r[1]) for r in rows}
 _stale = sorted(k for k in FIRE_OVERRIDE if k not in _seen)
@@ -183,11 +183,16 @@ if _stale:
 path = os.path.join(out, 'records.csv')
 with open(path, 'w', encoding='utf-8', newline='') as f:
     w = csv.writer(f, lineterminator='\n')
-    w.writerow(['session', 'symbol', 'fire_close', 'close_h5', 'ret_h5', 'bench_ret_h5', 'hit', 'source_h5', 'status'])
+    # EXIT_SESSION IS THE COLUMN THE CARD'S DATE WAS MISSING (24 December 2026). score.py already reads it and
+    # omits scored_through when no row carries it, so the home card printed the flow file's session beside a
+    # score whose last scored exit was a session later. The writer knows the date - it is the h5 date it takes
+    # the outside close from - so it writes it, and the card's date becomes the last session actually scored.
+    w.writerow(['session', 'symbol', 'exit_session', 'fire_close', 'close_h5', 'ret_h5', 'bench_ret_h5', 'hit',
+                'source_h5', 'status'])
     w.writerows(rows)
 
-scored = [r for r in rows if r[8] == 'scored']
-hits = sum(1 for r in scored if r[6] == 1)
+scored = [r for r in rows if r[9] == 'scored']
+hits = sum(1 for r in scored if r[7] == 1)
 print('fires:', len(rows), '| scored:', len(scored), '| hits:', hits, '| pending:', len(rows) - len(scored))
 for day in sorted(fires):
     print(' ', day, len(fires[day]), ' '.join(sorted(fires[day])))
