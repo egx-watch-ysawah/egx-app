@@ -1,0 +1,5 @@
+{
+ "schema": 1,
+ "purpose": "Condition numbers inside card templates that are neither a current edge of the card nor that edge rounded. Each entry must say how the number was arrived at, so a reader of this file can check it against the card. Two shapes: {\"value\": N, \"why\": ...} for a literal with a recorded reason, and {\"base_field\": ..., \"ratio\": R, \"tolerance\": T, \"why\": ...} for a derived threshold, where base_field names the card field the ratio is applied to. A literal-only file becomes a list of exceptions and stops meaning anything within a month, which is why the derived shape exists.",
+ "entries": {}
+}
