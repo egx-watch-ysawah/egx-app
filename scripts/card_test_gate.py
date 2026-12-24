@@ -25,6 +25,7 @@ import sys
 # The card suites. test_unavail_reasons.mts is here because it was written, passed by hand, and was never in the list:
 # a suite that is not in the list is a suite that cannot fail the build.
 SUITES = [
+    'test_flow_session_lag',   # re-anchored to the three-code contract: a pause is 2 and does not fail the run, a missing stamp is 1 and does
     'test_caller_scope',
     'test_v75_notlisted',
     'test_v88_banner',
