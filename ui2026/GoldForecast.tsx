@@ -248,7 +248,9 @@ export function GoldFooter() { return <p className="gf-ex gf-foot">ده رأي �
 
 // Same-window scenario panel. Reads gold/scenario.json (daily Action). Past co-movement only, never a forecast.
 type ScnSet = { n: number; upOf10: number; median: number; p10: number; p90: number };
-type Scn = { goldThrough: string; dollarThrough: string; windowDays: number; from: string; dollarMove20d: number; dollarMoveFrom: string; dollarUp: ScnSet; dollarDown: ScnSet };
+type Scn = { goldThrough: string; dollarThrough: string; windowDays: number; from: string; dollarMove20d: number; dollarMoveFrom: string; dollarUp: ScnSet; dollarDown: ScnSet;
+  // the same-window current reading (24 December 2026): both legs on one window, and the gold's own last close kept apart from it
+  goldMove20d?: number; windowFrom?: string; windowTo?: string; goldLiveThrough?: string };
 let SCN_P: Promise<Scn | null> | null = null;
 const okSet = (x: any) => x && [x.n, x.upOf10, x.median, x.p10, x.p90].every((v: any) => typeof v === 'number' && isFinite(v)) && x.n >= 300 && x.p10 <= x.median && x.median <= x.p90;
 const loadScn = (): Promise<Scn | null> => SCN_P || (SCN_P = fetch('gold/scenario.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then((j: any) =>
@@ -268,20 +270,35 @@ function ScnBlock({ title, s, px }: { title: string; s: ScnSet; px: number }) {
     <div className="sc-t" dir="ltr"><span>{sp(s.p10)}</span><b style={{ color: col }}>{sp(s.median)}</b><span>{sp(s.p90)}</span></div>
   </div>;
 }
+// What the panel can honestly say, decided in one place so a test can read it without a DOM. Two questions, kept apart:
+// is the file current at all (the old 10-day test), and is the dollar leg current RELATIVE to the gold (the H.10 weekly
+// lag is five days; a gap of more than a week means the dollar series stopped, not that it is a week behind). The second
+// question exists because a failed dollar fetch keeps the previous dollar part on purpose, and a number that is a week
+// older than the gold beside it must print an absence, not itself.
+export function scnView(s: Scn | null): { state: 'none' | 'old' | 'behind' | 'ok'; lagDays: number; why: string } {
+  if (!s) return { state: 'none', lagDays: 0, why: 'الحساب مش جاهز دلوقتي (ملف الأرقام ما اتحملش)' };
+  const wTo = s.windowTo || s.dollarThrough;
+  const lag = s.goldLiveThrough && /^\d{4}-\d{2}-\d{2}$/.test(s.goldLiveThrough) ? Math.max(0, dAge(wTo) - dAge(s.goldLiveThrough)) : 0;
+  if (dAge(s.goldThrough) > 10 || dAge(s.dollarThrough) > 10) return { state: 'old', lagDays: lag, why: 'البيانات قديمة: الذهب لحد ' + arD(s.goldThrough) + '، الدولار لحد ' + arD(s.dollarThrough) };
+  if (lag > 7) return { state: 'behind', lagDays: lag, why: 'الدولار مش متاح للفترة الحالية: آخر قراءة للدولار ' + arD(wTo) + ' والذهب لحد ' + arD(s.goldLiveThrough || '') + '، فرق ' + lag + ' يوم، أكتر من تأخير النشر الأسبوعي.' };
+  return { state: 'ok', lagDays: lag, why: '' };
+}
 export function GoldScenario() {
   const [s, setS] = React.useState<Scn | null | undefined>(undefined);
   const g = useGoldPx();
   React.useEffect(() => { let on = true; loadScn().then(x => on && setS(x)); return () => { on = false; }; }, []);
   if (s === undefined) return null;
-  const stale = !s || dAge(s.goldThrough) > 10 || dAge(s.dollarThrough) > 10;
+  const v = scnView(s); const wTo = s ? (s.windowTo || s.dollarThrough) : '';
+  const stale = v.state !== 'ok';
   return <section className="gd-card sc"><style>{SCN_CSS}</style><h3>الدولار والذهب في نفس الشهر</h3>
-    {stale ? <div className="sc-na"><b>لسه مش موجود</b><span>{s ? 'البيانات قديمة: الذهب لحد ' + arD(s.goldThrough) + '، الدولار لحد ' + arD(s.dollarThrough) : 'الحساب مش جاهز دلوقتي (ملف الأرقام ما اتحملش)'}</span></div> : s && <>
+    {stale ? <div className="sc-na"><b>لسه مش موجود</b><span>{v.why}</span></div> : s && <>
       <p className="gf-e">اللي حصل فعلًا في شهور (20 يوم تداول) الدولار اتحرك فيها، مش توقع. كل خانة شهر، والشريط من أقل 10% لأعلى 10%، والنقطة الوسيط.</p>
-      <div className="sc-t2"><span className="sc-i"><i>الدولار آخر 20 يوم تداول</i><b dir="ltr">{(s.dollarMove20d > 0 ? '▲ +' : s.dollarMove20d < 0 ? '▼ ناقص ' : '') + Math.abs(s.dollarMove20d).toFixed(2)}%</b><em>لحد {arD(s.dollarThrough)}</em></span>
-        {g.p != null ? <span className="sc-i"><i>الذهب الآن</i><b dir="ltr">{n0(g.p)}</b><em>{g.live ? 'لايف' : g.src}</em></span> : <span className="sc-i"><i>الذهب الآن</i><b>مش متاح</b><em>{reasonNoPx(g)}</em></span>}</div>
+      <div className="sc-t2"><span className="sc-i"><i>الدولار في نفس الـ20 يوم</i><b dir="ltr">{(s.dollarMove20d > 0 ? '▲ +' : s.dollarMove20d < 0 ? '▼ ناقص ' : '') + Math.abs(s.dollarMove20d).toFixed(2)}%</b><em>لحد {arD(wTo)}</em></span>
+        {typeof s.goldMove20d === 'number' ? <span className="sc-i"><i>الذهب في نفس الـ20 يوم</i><b dir="ltr">{(s.goldMove20d > 0 ? '▲ +' : s.goldMove20d < 0 ? '▼ ناقص ' : '') + Math.abs(s.goldMove20d).toFixed(2)}%</b><em>لحد {arD(wTo)}</em></span>
+          : g.p != null ? <span className="sc-i"><i>الذهب الآن</i><b dir="ltr">{n0(g.p)}</b><em>{g.live ? 'لايف' : g.src}</em></span> : <span className="sc-i"><i>الذهب الآن</i><b>مش متاح</b><em>{reasonNoPx(g)}</em></span>}</div>
       {g.p != null ? <><ScnBlock title="الدولار طلع من 1% لـ 4%" s={s.dollarUp} px={g.p} />
       <ScnBlock title="الدولار نزل أكتر من 1%" s={s.dollarDown} px={g.p} /></> : null}
-      <p className="gf-e">ذهب: عقود كوميكس الآجلة (Yahoo) لحد {arD(s.goldThrough)} · دولار: FRED لحد {arD(s.dollarThrough)} · {s.dollarUp.n} و{s.dollarDown.n} فترة من {s.from.slice(0, 4)}. مش نصيحة.</p></>}
+      <p className="gf-e">ذهب: عقود كوميكس الآجلة (Yahoo) · دولار: Fed H.10 (DTWEXBGS) · الفترة من {arD(s.windowFrom || s.dollarMoveFrom)} لـ {arD(wTo)} على الطرفين · {s.dollarUp.n} و{s.dollarDown.n} فترة من {s.from.slice(0, 4)}. مش نصيحة.</p></>}
   </section>;
 }
 const arD = (iso: string) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso); const M = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']; return m ? Number(m[3]) + ' ' + M[Number(m[2]) - 1] + ' ' + m[1] : iso; };
@@ -346,7 +363,7 @@ export function GoldFacts() {
         <span><i>العائد الحقيقي</i><b dir="ltr">{m.realYield.value.toFixed(2) + '%'}</b><em>{asOfAr(m.realYield.through, today)}</em></span>
         <span><i>مؤشر الدولار الواسع (مش DXY)</i><b dir="ltr">{m.dollarIndex.value.toFixed(2)}</b><em>{asOfAr(m.dollarIndex.through, today)}</em></span>
       </div>}
-      {m ? <p className="gf-e gf-lk"><span>الفايدة: آخر رفع 9 ديسمبر</span>{F('https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm', 'الفيدرالي')}<span>العائد الحقيقي</span>{F('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve', 'Treasury')}<span>الدولار</span>{F('https://www.federalreserve.gov/releases/h10/current/', 'Fed H.10')}</p> : null}
+      {m ? <p className="gf-e gf-lk"><span>الفايدة: آخر رفع 9 ديسمبر</span>{F('https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm', 'الفيدرالي')}<span>العائد الحقيقي</span>{F('https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_real_yield_curve', 'Treasury')}<span>الدولار</span>{F('https://www.federalreserve.gov/releases/h10/current/', 'Fed H.10 (DTWEXBGS)')}</p> : null}
     </section>
     <GoldScenario />
     <section className="gd-card"><h3>شراء البنوك المركزية</h3>

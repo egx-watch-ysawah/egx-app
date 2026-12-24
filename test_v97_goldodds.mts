@@ -9,4 +9,16 @@ t('G1 source has no hardcoded Fed-odds literal (~98%, width 98%)', !/~98%/.test(
 const h = renderToStaticMarkup(React.createElement(G.VerdictVisual));
 t('G2 macro file not loaded: no percentage figure and no bar on the Fed card, the "no figure now" line shows', !/~\d+%/.test(h) && !h.includes('gf-bf') && h.includes('مفيش نسبة دلوقتي'), h.slice(h.indexOf('قرار الفيدرالي'), h.indexOf('قرار الفيدرالي') + 400));
 t('G3 the "from the macro file" branch still prints the file number (source check)', src.includes("'~' + fw.hikeProb + '%'") && src.includes("width: fw.hikeProb + '%'"));
+// The dollar/gold panel's current reading (24 December 2026): both legs on ONE window, and an absence when the dollar
+// leg is older than the gold by more than the H.10 weekly lag.
+const scn = JSON.parse(fs.readFileSync('gold/scenario.json', 'utf8'));
+t('G4 the current reading puts gold and the dollar on one window by construction', /^\d{4}-\d{2}-\d{2}$/.test(scn.windowFrom) && scn.windowTo === scn.dollarThrough && scn.windowTo === scn.goldThrough && typeof scn.goldMove20d === 'number' && scn.windowFrom < scn.windowTo, [scn.windowFrom, scn.windowTo, scn.goldThrough, scn.goldMove20d]);
+t('G5 the scores are the same-window intersection\'s, untouched', scn.dollarUp.upOf10 === 3.3 && scn.dollarDown.upOf10 === 8.2, [scn.dollarUp.upOf10, scn.dollarDown.upOf10]);
+const v = (G as any).scnView(scn);
+t('G6 the live file reads ok, and its lag is the weekly lag, not a mismatch', v.state === 'ok' && v.lagDays >= 0 && v.lagDays <= 7, v);
+const behind = (G as any).scnView({ ...scn, goldLiveThrough: '2026-12-30' });
+t('G7 a dollar leg more than a week older than the gold prints an ABSENCE, not the number', behind.state === 'behind' && /مش متاح/.test(behind.why) && behind.lagDays === 12, behind);
+const nofile = (G as any).scnView(null);
+t('G8 no file at all prints an absence and no number', nofile.state === 'none' && !/\d/.test(nofile.why.replace(/[^0-9]/g, '') || ''), nofile);
+t('G9 one label for one series, in the tile above and in the panel', src.includes("'Fed H.10 (DTWEXBGS)'") && src.includes('دولار: Fed H.10 (DTWEXBGS)') && !src.includes("دولار: FRED لحد"));
 process.exit(bad ? 1 : 0);
