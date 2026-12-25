@@ -95,8 +95,9 @@ def tree(built=POST, seg_fetched='2026-12-23T16:00:00+02:00', ca=None, market_ah
     return root
 
 
-def fetch_file(root, fetched_at=None, times=None):
-    doc = {'rows': {'TSTA': [{'date': SESSION, 'open': 10.2, 'high': 10.3, 'low': 10.15, 'close': 10.25, 'volume': 1300}]}}
+def fetch_file(root, fetched_at=None, times=None, close=10.25):
+    doc = {'rows': {'TSTA': [{'date': SESSION, 'open': 10.2, 'high': max(10.3, close), 'low': min(10.15, close),
+                              'close': close, 'volume': 1300}]}}
     if fetched_at is not None:
         doc['fetched_at'] = fetched_at
     if times is not None:
@@ -211,6 +212,26 @@ def case_repair_writes_post_settlement():
     check(f['segments'][-1]['fetched_at'] == FETCH_POST, 'repair: the repaired bar is stamped with the fetch time')
     check(f['segments'][-1]['volume_final'] is True, 'repair: volume_final is recomputed for the bar it landed')
     check('2026-12-24' in (f.get('backfilled') or []), 'repair: the bar is recorded as backfilled')
+    shutil.rmtree(root, ignore_errors=True)
+
+
+def case_repair_allows_only_a_recorded_move():
+    # A GUARD THAT CANNOT BE SATISFIED IS AN OFF SWITCH (main, 25 December 2026). A move over 12 per cent is refused unless a
+    # person has written the allowance down with its evidence, and when it is allowed the store records which move, who
+    # allowed it and on what, beside the bar - so a bar that crossed the guard never reads like one that did not.
+    root = tree(built=POST, market_ahead=True)
+    p = fetch_file(root, fetched_at=FETCH_POST, close=10.2 * 1.148)
+    rc, out = run([S, SESSION, '--root', root, '--repair', '--codes', 'TSTA', '--fetch', p])
+    check(store(root)['as_of'] == '2026-12-23' and 'move_' in out, 'repair: a 14.8% move is refused while no allowance is recorded')
+    json.dump({'rows': {'TSTA': {SESSION: {'move_pct': 14.8, 'volume_ratio': 6.2, 'evidence': 'six times the volume',
+                                          'approved': 'test'}}}},
+              open(os.path.join(root, 'fairvalue', 'move_allowances.json'), 'w', encoding='utf8'))
+    rc, out = run([S, SESSION, '--root', root, '--repair', '--codes', 'TSTA', '--fetch', p])
+    f = store(root)
+    check(f['as_of'] == SESSION, 'repair: the same bar lands once the move is allowed in writing')
+    am = (f.get('allowed_moves') or [{}])[0]
+    check(am.get('session') == SESSION and am.get('approved') == 'test' and 'volume' in str(am.get('evidence')),
+          'repair: the allowance is recorded beside the bar, with who allowed it and the evidence')
     shutil.rmtree(root, ignore_errors=True)
 
 
@@ -331,7 +352,7 @@ def main():
     for fn in (case_extend_scan_refuses, case_extend_scan_writes, case_extend_fetch_uses_the_fetch_clock,
                case_extend_fetch_refuses_pre_settlement, case_extend_fetch_refuses_no_time,
                case_extend_uses_a_per_code_time, case_repair_refuses_pre_settlement,
-               case_repair_writes_post_settlement, case_restater_refuses_pre_settlement,
+               case_repair_writes_post_settlement, case_repair_allows_only_a_recorded_move, case_restater_refuses_pre_settlement,
                case_restater_restates_settled, case_created_series_is_labelled, case_live_file_marks_its_capture,
                case_held_five_refuses):
         fn()
