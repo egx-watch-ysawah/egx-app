@@ -19,7 +19,7 @@ Usage:
   python3 scripts/backfill_behind.py 2026-12-24 [--root .] [--codes A,B] [--json OUT]
 Exit: 0 always. This is a report; the append is the repair's job and it keeps its own guards.
 """
-import argparse, json, os, sys, urllib.request
+import argparse, json, os, statistics, sys, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from store_extend_session import sessions_between  # noqa: E402
@@ -43,9 +43,39 @@ def disclosures(code, date_from, date_to, timeout=20):
     return [it for it in (j.get('data') or []) if isinstance(it, dict)]
 
 
+def units_change(root, code, fetch_rows, min_shared=5, flat=0.005):
+    """The factor between the store's series and the source's, when the two are the SAME series in different units.
+
+    A constant ratio across every shared date is not a move: a price that moves cannot keep one ratio to another series on
+    every session. It is a re-basing - a split or a free-share distribution the source has applied to its whole history
+    and the store has not - and no move detector should ever be asked to explain it. RUBX (1.5723) and MPRC (1.1866) on
+    25 December 2026 were found this way after a backfill refused both as -35.0% and -15.3% moves. Returns the factor when
+    the ratio is flat to `flat` and away from 1, else None. (main, 25 December 2026)"""
+    try:
+        store = json.load(open(os.path.join(root, 'store', '%s.json' % code), encoding='utf8')).get('bars') or []
+    except Exception:
+        return None
+    sb = {b[0]: b[4] for b in store[-60:] if isinstance(b, list) and len(b) > 4 and b[4]}
+    fb = {x['date']: x['close'] for x in (fetch_rows or []) if isinstance(x, dict) and x.get('close')}
+    shared = [d for d in sb if d in fb]
+    if len(shared) < min_shared:
+        return None
+    ratios = [fb[d] / sb[d] for d in shared]
+    med = statistics.median(ratios)
+    if abs(med - 1) <= flat:
+        return None
+    # A SINGLE OUTLIER DOES NOT BREAK THE TEST: MPRC holds 39 of its 40 shared dates on one ratio and one at a different
+    # one, which is a bad print inside a re-based series, not a series that moves. The rule is that at least 90 per cent
+    # of the shared dates sit on the same ratio, so one bar cannot hide a units change and a real move still cannot pass.
+    if sum(1 for r in ratios if abs(r / med - 1) <= flat) < 0.9 * len(ratios):
+        return None
+    return med
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('session')
+    ap.add_argument('--fetch', default='', help='a fetch document ({"rows": {CODE: [{date, close, ...}]}}): when given, each behind code is also tested for a units change against its own series')
     ap.add_argument('--root', default='.')
     ap.add_argument('--codes', default='')
     ap.add_argument('--json', default='')
@@ -57,6 +87,12 @@ def main():
         ca = (json.load(open(os.path.join(root, 'fairvalue/corporate_actions.json'), encoding='utf8')).get('rows') or {})
     except Exception:
         ca = {}
+    fetch = {}
+    if a.fetch and os.path.exists(a.fetch):
+        try:
+            fetch = (json.load(open(a.fetch, encoding='utf8')) or {}).get('rows') or {}
+        except Exception:
+            fetch = {}
     only = {c.strip().upper() for c in a.codes.split(',') if c.strip()}
     out = []
     for r in man.get('rows', []):
@@ -73,6 +109,10 @@ def main():
         row = ca.get(c)
         if row and str(row.get('ex_date') or '') in gap:
             rec.update(verdict='stop', why='adjustment_recorded_on_%s_factor_%s' % (row.get('ex_date'), row.get('factor')))
+        elif c in fetch and units_change(root, c, fetch[c]) is not None:
+            # BEFORE the disclosure probe and before the walk: a code whose series is in different units from the source
+            # cannot be appended to at all, and calling it a move sends a person to look at the wrong thing.
+            rec.update(verdict='stop', why='units_change_x%.4f_vs_the_source' % units_change(root, c, fetch[c]))
         elif len(gap) > MAX_GAP:
             rec.update(verdict='stop', why='gap_longer_than_%d_sessions' % MAX_GAP)
         elif not a.no_network:

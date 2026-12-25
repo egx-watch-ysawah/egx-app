@@ -25,5 +25,23 @@ t('B3 a gap that begins at a recorded corporate action stops the code and names 
 t('B4 no walkable code asks for more bars than the source will give, and no gap over the bound is walked',
   all(r['fetch_bars'] <= 200 for r in recs) and all(r['verdict'] != 'walk' for r in recs if r['gap_sessions'] > 60), [r['fetch_bars'] for r in recs])
 t('B5 the walk verdicts carry no reason (a stop always does)', all((r['why'] == '') == (r['verdict'] == 'walk') for r in recs), [r for r in recs if r['why'] and r['verdict'] == 'walk'])
+# 25 December 2026: a constant ratio across the shared dates is a units change, not a move, and the classifier must say so
+# by arithmetic before a person is sent to look at a "move" that never happened. RUBX and MPRC are the two live cases.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scripts'))
+import backfill_behind as BB
+_store = tempfile.mkdtemp(); os.makedirs(os.path.join(_store, 'store'))
+_days = ['2026-12-%02d' % d for d in (10, 13, 14, 15, 16, 17, 20, 21, 22, 23)]
+_closes = [12.14, 12.24, 12.14, 13.03, 13.55, 13.10, 12.80, 13.20, 13.40, 13.55]
+json.dump({'bars': [[d, c, c, c, c, 1] for d, c in zip(_days, _closes)]}, open(os.path.join(_store, 'store', 'TSTA.json'), 'w'))
+_flat = [{'date': d, 'close': c * 0.636} for d, c in zip(_days, _closes)]
+_moved = [{'date': d, 'close': c * (1 + (i - 5) * 0.02)} for i, (d, c) in enumerate(zip(_days, _closes))]
+_one_bad = [dict(x) for x in _flat]; _one_bad[3] = {'date': _days[3], 'close': _closes[3] * 0.75}
+t('B6 a constant ratio across every shared date is reported as a units change, with the factor',
+  abs((BB.units_change(_store, 'TSTA', _flat) or 0) - 0.636) < 1e-9, BB.units_change(_store, 'TSTA', _flat))
+t('B7 a series that moves is not called a units change, and too few shared dates is not evidence',
+  BB.units_change(_store, 'TSTA', _moved) is None and BB.units_change(_store, 'TSTA', _flat[:3]) is None,
+  (BB.units_change(_store, 'TSTA', _moved), BB.units_change(_store, 'TSTA', _flat[:3])))
+t('B8 one bad print inside a re-based series does not hide it (MPRC: 39 of 40 dates on one ratio)',
+  abs((BB.units_change(_store, 'TSTA', _one_bad) or 0) - 0.636) < 1e-9, BB.units_change(_store, 'TSTA', _one_bad))
 print('ALL PASS' if bad == 0 else 'FAILED %d' % bad)
 sys.exit(1 if bad else 0)
