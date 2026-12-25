@@ -256,6 +256,26 @@ def main(argv):
         result["codes_with_findings"] = len({f["code"] for f in findings})
         result["baseline"] = {"path": baseline_path, "entries": len(known),
                               "empty_by": (load_json(baseline_path).get("empty_by") if os.path.isfile(baseline_path) else None)}
+        # THE DATE IS A PROMISE, NOT A NOTE (main, 25 December 2026). empty_by was copied into this result and printed in
+        # the build summary and compared to nothing. It is compared now, and the state prints on every run so the deadline
+        # is visible every day rather than only on the day it breaks.
+        import datetime as _dt
+        _eb = result["baseline"].get("empty_by")
+        _days = None
+        if _eb:
+            try:
+                _days = (_dt.date.fromisoformat(str(_eb)) - _dt.date.today()).days
+            except Exception:
+                _days = None
+        result["baseline"]["days_remaining"] = _days
+        result["baseline"]["overdue"] = bool(_days is not None and _days < 0 and known)
+        if not mode_json:
+            print("card number baseline: %d entries, empty by %s%s"
+                  % (len(known), _eb or "no date",
+                     (" (%d day(s) remaining)" % _days) if _days is not None else " (the date is unreadable, so it is not a deadline)"))
+        if result["baseline"]["overdue"]:
+            print("CARD NUMBER BASELINE OVERDUE: it was due empty on %s and %d entr(ies) remain" % (_eb, len(known)))
+            result["baseline"]["overdue_failure"] = True
 
     if mode_json:
         print(json.dumps(result, ensure_ascii=False, indent=1))
@@ -272,6 +292,8 @@ def main(argv):
             print(f"  {code}: {len(items)} literals without a basis -> {shown}")
 
     if mode_check and findings:
+        return 1
+    if (result.get("baseline") or {}).get("overdue"):
         return 1
     return 0
 
