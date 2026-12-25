@@ -144,6 +144,7 @@ jobs:
     if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Close the open red-run issue only after the same workflow's publish succeeds
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -276,3 +277,20 @@ jobs:
             > /tmp/green.md
           gh issue comment "$EXISTING" --body-file /tmp/green.md
           gh issue close "$EXISTING" --reason completed
+      # THE SAME RULE FOR THE PER-RUN REPORTS (main, 25 December 2026). The red-run issue above closes on green; the
+      # per-run step reports carry no label and never closed, so on 25 December four of them (#133, #135, #136, #138)
+      # named runs that #112-#115 had already superseded. A report that outlives its run turns the issue list into a
+      # list of things that were once true, and then nobody reads it. The script closes only a report that names a
+      # strictly older run of this same workflow, and never a red-run issue: #134 recorded a run that declined
+      # CORRECTLY, so its closeout has to say that rather than carry a generic line, and it waits for Youssef.
+      - name: Close the per-run reports a later green run has superseded
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          bash scripts/close_superseded_reports.sh \
+            "${{ github.event.workflow_run.name }}" \
+            "${{ github.event.workflow_run.id }}" \
+            "${{ github.event.workflow_run.html_url }}" \
+            "${{ github.event.workflow_run.updated_at }}"
