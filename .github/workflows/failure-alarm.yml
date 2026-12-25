@@ -19,6 +19,7 @@ on:
       - close-build
       - daily-build
       - fundamentals
+      - gate-sort-guard
       - gold-macro
       - gold-news
       - gold-scenario
