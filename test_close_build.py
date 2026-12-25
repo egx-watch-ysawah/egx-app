@@ -245,14 +245,19 @@ if _nm:
     _r = subprocess.run(['node', '-e', "const e=require('esbuild');for(const f of ['ui2026/HomeSignals.tsx','appbar.tsx','refresh.tsx','homeboard.tsx'])e.transformSync(require('fs').readFileSync(f,'utf8'),{loader:'tsx'})"], capture_output=True, text=True, env=dict(os.environ, NODE_PATH='/tmp/w/node_modules'))
     t('U8 HomeSignals.tsx and appbar.tsx compile (esbuild transform)', _r.returncode == 0, _r.stderr[:300])
     _src = open('ui2026/HomeSignals.tsx', encoding='utf8').read()
-    t('U8b badge count (useSignalStocks) skips flagged fires', 'useSignalStocks = () => { const f = useLedger(); return new Set(rowsOf(f).filter(s => s.price_unconfirmed !== true)' in _src)
+    # the guarantee, not the shape: the badge counts distinct codes over rows that are neither flagged nor resolved. Pinning the
+    # whole expression made a legitimate change (live-only) fail a test that was still true of the behaviour (25 Dec 2026).
+    import re as _re
+    _m = _re.search(r'useSignalStocks\s*=\s*\(\)\s*=>\s*\{(.*?)\};', _src, _re.S)
+    _b = _m.group(1) if _m else ''
+    t('U8b badge count (useSignalStocks) counts distinct codes, skips flagged fires and resolved sparks', bool(_b) and 'price_unconfirmed !== true' in _b and 'LIVE_ST(s)' in _b and '.code' in _b and 'size' in _b, _b[:200])
 else:
     print('SKIP U8 (no node_modules)')
 
 # U9 closed-market source line and spark count sentence (source checks; no browser render)
 _rf = open('refresh.tsx', encoding='utf8').read(); _hs = open('ui2026/HomeSignals.tsx', encoding='utf8').read()
 t('U9 refresh srcLine: no "newer snapshot to come" line when the market is closed and a close date or TradingView close is known', "sourceState.tv === 'stale' ? (!inSessionNow() && (tvc || closeDate || !afterCloseCairo(fileAt)) ? ''" in _rf)
-t('U9b spark count sentence uses the unflagged rows (same rule as the counters)', "Object.keys(byc).length" in _hs and "crows.length" in _hs and "rows.filter(r => r.price_unconfirmed !== true)" in _hs)
+t('U9b spark count sentence uses the same rows as the counter: live and unflagged', "Object.keys(byc).length" in _hs and "crows.length" in _hs and "crows = liveRows" in _hs and "rows.filter(s => LIVE_ST(s) && s.price_unconfirmed !== true)" in _hs)
 
 # U10 portfolio page: closed-market base sentence names both dates; stale line silent unless the file is after the close
 _hb = open('homeboard.tsx', encoding='utf8').read()

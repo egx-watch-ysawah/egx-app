@@ -125,7 +125,8 @@ export function SignalList() {
   const f = useLedger(); const ev = useEv();
   if (f === undefined) return null;
   const rows = rowsOf(f);
-  const liveRows = rows.filter(LIVE_ST); const lb: Record<string, E[]> = {}; liveRows.forEach(s => { (lb[s.code] = lb[s.code] || []).push(s); });
+  // flagged fires are shown on their card but never counted or grouped: the same population as the counter, so the two can never disagree
+  const liveRows = rows.filter(s => LIVE_ST(s) && s.price_unconfirmed !== true); const lb: Record<string, E[]> = {}; liveRows.forEach(s => { (lb[s.code] = lb[s.code] || []).push(s); });
   const lbCodes = Object.keys(lb); const topC = lbCodes.filter(k => lb[k].some(s => KEPT.includes(s.signal))); const botC = lbCodes.filter(k => !topC.includes(k)); const sk = skCnt(f);
   const hbv: any = f && (f as any).held_back; const hbl: any[] = Array.isArray(hbv) ? hbv : hbv && typeof hbv === 'object' && hbv.date ? [hbv] : hbv && typeof hbv === 'object' ? Object.keys(hbv).map(k => (hbv[k] && typeof hbv[k] === 'object' ? { date: k, ...hbv[k] } : { date: k, n: hbv[k] })) : typeof hbv === 'number' ? [{ n: hbv }] : [];
   const hbT = hbl.map((e: any) => { const o = e && typeof e === 'object' ? e : { date: e }; if (typeof o.label_ar === 'string' && o.label_ar.trim()) return o.label_ar.trim(); const d = dmy(String(o.date || o.session || o.session_date || '')); const n = [o.codes_with_bar, o.held, o.n, o.count].find(ok); const m = [o.codes_previous_session, o.of, o.total, o.m].find(ok); if (ok(n) && ok(m) && n === m) return heldEqualLine(String(o.date || o.session || o.session_date || '').slice(0, 10)); return (d ? 'جلسة ' + d : 'جلسة') + ' محتجزة لحد ما بياناتها تكمل' + (ok(n) && ok(m) ? ' (وصلنا ' + n + (n >= 3 && n <= 10 ? ' أسهم' : ' سهم') + ' من ' + m + ')' : ''); });
