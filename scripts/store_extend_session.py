@@ -333,6 +333,7 @@ def repair_codes(root, codes, fetch, dry=False):
         codes = [r['code'] for r in man['rows']
                  if r.get('status') != 'none' and (r.get('as_of') or '') and (r.get('as_of') or '') < top]
     out = {}
+    _MANIFEST_CHANGED = [False]
     for c in codes:
         # ONE CODE FAILING IS DATA, THE STEP FAILING IS A BUG (main, 22 Dec 2026). The repair runs after the extend, so
         # by the time it is reached the store is already as good as the run made it. A code that throws - a shape it
@@ -344,11 +345,41 @@ def repair_codes(root, codes, fetch, dry=False):
             res = {'filled': [], 'blocked': 'error: %s' % e, 'as_of_after': None}
         out[c] = res
         filled, blocked = res['filled'], res['blocked']
+        # THE MANIFEST FOLLOWS THE STORE, for every code this run touched and not only the ones it filled. A repair that
+        # moves the series and leaves the manifest row on the old session is a store that has advanced and a record that
+        # says it has not: on 25 December COSG was repaired to 2026-12-24 and backfill_behind still reported it behind,
+        # so the count could never go down. The row is rebuilt from the file, which is the authority.
+        if not dry:
+            try:
+                _f = json.load(open(os.path.join(root, 'store', '%s.json' % c), encoding='utf8'))
+                for _r in man['rows']:
+                    if _r.get('code') != c:
+                        continue
+                    _new = {'as_of': _f.get('as_of'), 'bars': _f.get('bars_count') or len(_f.get('bars') or []),
+                            'segments': [{k: v for k, v in _s.items() if k in ('source', 'from', 'to', 'bars', 'as_of')}
+                                         for _s in (_f.get('segments') or [])]}
+                    if any(_r.get(k) != v for k, v in _new.items()):
+                        _r.update(_new); _MANIFEST_CHANGED[0] = True
+                    break
+            except Exception:
+                pass
         print('repair %-6s filled %d%s%s' % (
             c, len(filled),
             (' (' + ' '.join(x['session'] for x in filled) + ')') if filled else '',
             (', blocked: ' + blocked) if blocked else ', now at %s' % res['as_of_after']))
+    if _MANIFEST_CHANGED[0] and not dry:
+        open(os.path.join(root, 'store', 'manifest.json'), 'w', encoding='utf8').write(dump(man))
     return out
+
+
+def _allowances(root):
+    """{CODE: {session: entry}} from fairvalue/move_allowances.json: the moves a person has allowed past the 12 per cent
+    guard, with the evidence. A guard that cannot be satisfied is an off switch, so the way past it is a written decision
+    recorded beside the bar - never a wider threshold. (main, 25 December 2026)"""
+    try:
+        return ((json.load(open(os.path.join(root, 'fairvalue', 'move_allowances.json'), encoding='utf8')) or {}).get('rows') or {})
+    except Exception:
+        return {}
 
 
 def _repair_one(root, c, fdoc, top, dry):
@@ -379,8 +410,14 @@ def _repair_one(root, c, fdoc, top, dry):
                 break
             mv = b[4] / f['bars'][-1][4] - 1
             if abs(mv) > MAXMOVE:
-                blocked = 'move_%+.1f%%_vs_%s_on_%s' % (mv * 100, f['bars'][-1][4], sess)
-                break
+                _allow = (_allowances(root).get(c) or {}).get(sess)
+                if not (_allow and abs(abs(mv) * 100 - float(_allow.get('move_pct') or 0)) <= 0.5):
+                    blocked = 'move_%+.1f%%_vs_%s_on_%s' % (mv * 100, f['bars'][-1][4], sess)
+                    break
+                # ALLOWED, AND THE STORE SAYS SO: which move, on which session, who allowed it and on what evidence, so a
+                # bar that crossed the guard never reads like one that did not.
+                f.setdefault('allowed_moves', []).append({'session': sess, 'move_pct': round(mv * 100, 1),
+                                                          'approved': _allow.get('approved'), 'evidence': _allow.get('evidence')})
             bad = None
             for d0 in [y[0] for y in f['bars'][-3:]]:
                 if d0 in rows and abs(rows[d0]['close'] / [y for y in f['bars'] if y[0] == d0][0][4] - 1) > OVL:
