@@ -39,10 +39,10 @@ workflows, and `--check` fails when it has drifted. A line typed by hand is a li
 | `.github/workflows/close-build.yml` | 508 | 5bg. a failed signals write fails the run after the commit | reports | a write failed: report by name |
 | `.github/workflows/close-build.yml` | 517 | 4z2. a page price sentence is its card's | numbers | a page printing a price the card does not hold: a figure proved wrong |
 | `.github/workflows/close-build.yml` | 520 | 7. card and page checks after the commit | numbers | the card tests and page checks: a figure or an assertion on the data |
-| `.github/workflows/close-build.yml` | 539 | 7a3. page prices against the slim | numbers | a page prints a price the app does not hold |
-| `.github/workflows/close-build.yml` | 568 | 7a. card tests, exit code and assertion count per suite | numbers | a suite that asserts nothing fails; a red verdict is a number |
-| `.github/workflows/close-build.yml` | 573 | 7a2. a missing list cannot state a policy | numbers | a policy line over a missing list: a claim about the data |
-| `.github/workflows/close-build.yml` | 636 | 8. price freshness gate | numbers | the price a reader gets is the session just closed |
+| `.github/workflows/close-build.yml` | 540 | 7a3. page prices against the slim | numbers | a page prints a price the app does not hold |
+| `.github/workflows/close-build.yml` | 569 | 7a. card tests, exit code and assertion count per suite | numbers | a suite that asserts nothing fails; a red verdict is a number |
+| `.github/workflows/close-build.yml` | 574 | 7a2. a missing list cannot state a policy | numbers | a policy line over a missing list: a claim about the data |
+| `.github/workflows/close-build.yml` | 637 | 8. price freshness gate | numbers | the price a reader gets is the session just closed |
 
 **How many of these run through the wrapper: two, on 25 December 2026.** `daily.yml`'s publish guard and
 `close-build.yml`'s price freshness gate are invoked as `gate_run.py --class numbers --name ... -- <command>`, so their

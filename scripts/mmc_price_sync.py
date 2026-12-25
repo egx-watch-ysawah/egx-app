@@ -59,3 +59,8 @@ for code, old, new, od, nd in moved:
     print('  %-6s %s -> %s   (%s -> %s)' % (code, old, new, od, nd))
 for code, why in skipped:
     print('  LEFT %-6s %s' % (code, why))
+# --check is the GATE, not a dry run: a closed card whose price disagrees with its card fails, so the surface cannot go
+# quiet again. The sync repairs; this reports. A repair that hides a disagreement is better than a stale field and worse
+# than a check that fails, because the next surface somebody adds will need somebody to notice it exists.
+if CHECK and moved:
+    sys.exit(1)
