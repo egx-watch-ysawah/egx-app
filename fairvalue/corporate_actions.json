@@ -28,12 +28,15 @@
  "pending_disclosure": {
   "what": "Codes whose adjusted series is known to be wrong but whose factor has no disclosure read yet. Listed here so nobody infers a factor from a price jump to fill the gap.",
   "codes": [
-   "WCDF",
-   "WKOL",
-   "DTPP",
    "ASPI",
+   "DTPP",
+   "MPRC",
+   "POUL",
+   "RUBX",
    "TWSA",
-   "POUL"
+   "WCDF",
+   "WKOL"
   ]
- }
+ },
+ "units_test": "A constant ratio between a store series and the source across every shared date is a UNITS change, not a move: a price that moves cannot hold one ratio to another series on every session. scripts/backfill_behind.py units_change() computes it - at least 90 per cent of the shared dates within 0.5 per cent of the median ratio, with the median away from 1 - and the classifier stops that code with units_change_x<factor> before anyone is sent to look at a move. Found this way on 25 December 2026: RUBX 0.6360 (the two series 1.5723 apart) and MPRC 0.8428 (1.1866 apart), both refused by the repair as a -35.0% and a -15.3% move before the test existed. NEITHER IS RECORDED AS AN ACTION HERE: a factor is never inferred from a price, the disclosure is the evidence, and until it arrives the band is withheld with that reason on the ranges row."
 }
