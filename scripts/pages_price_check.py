@@ -18,6 +18,9 @@ import re
 import sys
 
 NUM = r'([\d][\d.,]*[\d]|[\d])'
+# the same number, but as one capture of its own: NUM already contains a group, so embedding it inside another
+# pattern shifts every index after it and a two-number bracket read the first number twice (ABUK, 25 December 2026).
+NNC = r'([\d][\d.,]*[\d]|[\d])'
 SAL = '\u0627\u0644\u0633\u0639\u0631'                      # السعر
 # kept identical to pages_price_sync: the sync rewrites these two shapes and this check must be able to see them,
 # or a figure the sync moves would never be verified.
@@ -101,10 +104,14 @@ def check_text(text, price, pdate, code=None):
                 continue
             m = cand
             break
-        if not m:
-            continue
-        lit = m.group(1)
-        out.append(('price', lit, price, 'value'))
+        # NO PRICE CLAIM DOES NOT MEAN NO CLAIM (main, 25 December 2026). This used to `continue`, so a sentence whose
+        # price phrase the pattern could not read left the population entirely - including the book multiple inside it.
+        # GMCI's «القيمة الدفترية 0.09 جنيه والسعر حوالي 16 مرة الدفاتر» printed a ratio 1.3 turns out and the check
+        # never saw it, because «السعر حوالي» is not «السعر <n>». The price claim is now conditional; the rest of the
+        # sentence is read either way, and what cannot be read is reported rather than dropped.
+        if m:
+            lit = m.group(1)
+            out.append(('price', lit, price, 'value'))
         # percent of book value, when the sentence prints the base
         for bm in re.finditer(r'\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%\s*\u0645\u0646\s+' + BOOK + r'(?:\s+' + NUM + r')?', s):
             base = num(bm.group(2)) if bm.lastindex and bm.group(2) else None
@@ -121,6 +128,27 @@ def check_text(text, price, pdate, code=None):
         # page clean while the page printed a ratio computed at a close the price had left. Whatever this check cannot
         # read it now reports: the population is the page, and a sentence that leaves the population is unchecked.
         for bm in re.finditer(NUM + r'\s*\u0645\u0631\u0629\s+(?:\u0627\u0644\u062f\u0641\u0627\u062a\u0631|\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629|\u0627\u0644\u0642\u064a\u0645\u0629\s+\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629)', s):
+            # A BASE IN PARENTHESES AFTER THE BOOK WORD IS STILL A BASE (25 December 2026), and so is the price the
+            # sentence says it computed at. These sentences print «(73.49 \u0639\u0644\u0649 21.24)»: the first number is the
+            # price the multiple was computed at, the second is the base. The check read neither, called them
+            # unreadable, and 100+ sentences left the population. Two claims come out of one bracket, and both are
+            # printed in the sentence itself: the multiple must equal that price over that base, and that price must
+            # be the price the card carries now, because a sentence that computes at a price the stock has left is
+            # stale however tidy its arithmetic is.
+            par = re.match(r'\s*\(\s*' + NNC + r'\s*\u0639\u0644\u0649\s*' + NNC + r'\s*\)', s[bm.end():bm.end() + 40])
+            if par:
+                pv, bv = num(par.group(1)), num(par.group(2))
+                if pv and bv:
+                    out.append(('book_x', bm.group(1), pv / bv, 'value'))
+                    if not DATED_IN_SENTENCE.search(s):
+                        out.append(('book_x_price', par.group(1), price, 'value'))
+                    continue
+            par = re.match(r'\s*\(\s*(?:\u0639\u0644\u0649\s+)?' + NNC + r'\s*\)', s[bm.end():bm.end() + 30])
+            if par and not DATED_IN_SENTENCE.search(s[bm.end():bm.end() + 40]):
+                bv = num(par.group(1))
+                if bv:
+                    out.append(('book_x', bm.group(1), price / bv, 'value'))
+                    continue
             if re.match(r'\s+' + NUM, s[bm.end():bm.end() + 24]):
                 continue          # the base follows the book word: the loop above had this one
             # THE BASE NAMED EARLIER IN THE SAME SENTENCE IS STILL THE BASE (EASB, 25 December 2026). Its sentence reads

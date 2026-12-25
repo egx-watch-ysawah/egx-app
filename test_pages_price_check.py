@@ -30,7 +30,12 @@ def claims(text, price, pdate=(2026, 12, 9)):
 
 # 1. the multiple on its own: not a price claim
 c = claims('السعر 4.4 مرة الدفاتر، وأعلى من أعلى مضاعف في المجموعة (2.60).', 1.48)
-t('«السعر 4.4 مرة الدفاتر» makes no price claim', c == [], c)
+t('«السعر 4.4 مرة الدفاتر» makes no price claim', not any(x[0] == 'price' for x in c), c)
+# and the multiple inside it is not skipped: 25 December 2026, this sentence is GMCI's, and the check used to drop the
+# whole sentence because its price phrase read «السعر حوالي» rather than «السعر <n>». The figure a page prints and this
+# check cannot compute is now reported, which is the only way it ever gets fixed.
+t('«السعر 4.4 مرة الدفاتر» reports the multiple it cannot compute as unread',
+  ('book_x_unread', '4.4', None) in c, c)
 
 # 2. the price and the multiple in one sentence: the price is the claim
 c = claims('السعر 1.48 يعني حوالي 4.4 مرة الدفاتر.', 1.48)
