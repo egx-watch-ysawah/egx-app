@@ -34,7 +34,8 @@ t('«السعر 4.4 مرة الدفاتر» makes no price claim', c == [], c)
 
 # 2. the price and the multiple in one sentence: the price is the claim
 c = claims('السعر 1.48 يعني حوالي 4.4 مرة الدفاتر.', 1.48)
-t('the price beside its multiple is the claim, and it passes', c == [('price', '1.48', 1.48)], c)
+t('the price beside its multiple is the claim, and it passes', ('price', '1.48', 1.48) in c and not any(x[0] == 'book_x' for x in c), c)
+t('a multiple of book with no base in its sentence is reported unread, not skipped', ('book_x_unread', '4.4', None) in c, c)
 
 # 3. and the same sentence with a stale price still fails
 c = claims('السعر 1.68 يعني حوالي 4.09 مرة الدفاتر.', 1.67)
