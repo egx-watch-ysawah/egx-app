@@ -137,6 +137,30 @@ for _s in _steps:
     if '| tee' not in _blk or 'continue-on-error: true' in _blk or 'set -o pipefail' in _blk: continue
     for _l in _s:
         if re.search(r'python3 .*\|\s*tee', _l) and '|| true' not in _l: _leaky.append(_s[0].strip()[:60] + ' :: ' + _l.strip()[:80])
+# The extend report's excluded entries: a code, the store date it ends at, the class, and the run's own words. The
+# served file was already keyed by code, but each value was a bare sentence, so the date and the class existed only
+# inside prose (main, 25 December 2026).
+import store_extend_session as _SE
+_g = _SE.excl_entry('store ends 2026-12-16, not 2026-12-23, so appending 2026-12-24 would skip 2026-12-23')
+_f = _SE.excl_entry('source returns 39 bars, under the 60-bar store floor')
+_o = _SE.excl_entry('move -23.6% vs previous close 5.47 (not reconciled)')
+t('L11 an excluded code carries its class, the store date it ends at, and the reason unchanged',
+  _g == {'class': 'gap', 'store_ends': '2026-12-16', 'reason': 'store ends 2026-12-16, not 2026-12-23, so appending 2026-12-24 would skip 2026-12-23'}
+  and _f['class'] == 'under_floor' and _f['store_ends'] is None and _o['class'] == 'other' and _o['reason'].startswith('move'), (_g, _f, _o))
+_rep = json.load(open('store/session_extend_report.json'))
+# The reader still understands an older report, whose values are bare sentences: the same code must land on the same
+# kind from either shape, or a report written before today and a continuity record written after it would disagree.
+_man = {'rows': [{'code': 'CFGH', 'as_of': '2026-12-16', 'status': 'normal'}]}
+_orig = _SE.sessions_between
+_SE.sessions_between = lambda root, a, b: ['2026-12-23']
+try:
+    _k1 = _SE.build_continuity('.', '2026-12-24', {'CFGH': 'store ends 2026-12-16, not 2026-12-23, so appending 2026-12-24 would skip 2026-12-23'}, _man, {})['codes']['CFGH']['kind']
+    _k2 = _SE.build_continuity('.', '2026-12-24', {'CFGH': _SE.excl_entry('store ends 2026-12-16, not 2026-12-23, so appending 2026-12-24 would skip 2026-12-23')}, _man, {})['codes']['CFGH']['kind']
+finally:
+    _SE.sessions_between = _orig
+t('L13 the continuity reader gives the same kind for an old sentence and the new object', _k1 == _k2 == 'store_behind', (_k1, _k2))
+t('L12 the report keys every exclusion by code (the class and date are the new fields, the key is not)',
+  isinstance(_rep.get('excluded'), dict) and len(_rep['excluded']) == _rep['excluded_count'] and all(len(c) <= 5 for c in _rep['excluded']), list(_rep.get('excluded', {}))[:5])
 t('L10 a gating command piped into tee carries pipefail (a gate whose exit code is swallowed is not a gate)', not _leaky, _leaky)
 t('L9 the page sync and the page check use one rounding rule (the check reports what the sync refuses to keep)',
   not _rule and not _PPS.same(79.19, '79.23') and not _PPS.same(320.3, '321') and _PPS.same(48.2, '48.20'), _rule)
