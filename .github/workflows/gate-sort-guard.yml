@@ -1,0 +1,33 @@
+# THE GATE TABLE IS CHECKED WHERE IT IS EDITED, NOT AT STEP 24 OF A CLOSE BUILD.
+#
+# Three times on 24-25 December 2026 an edit to close-build.yml shifted the line numbers docs/GATE_SORT.md records, the
+# doc was not regenerated, and the drift surfaced as a red at close-build step 24 - after the gate had passed, after the
+# store commit, with the analysis commit still ahead. A documentation fact cost a run each time.
+#
+#   A CHECK THAT EXISTS BUT DOES NOT RUN WHERE THE DECISION IS MADE IS NOT A CHECK.
+#
+# This workflow runs in seconds on the edit that invalidates the table, and on a pull before it can reach main. It is
+# deliberately separate from the build: a guard that only runs inside the thing it guards is the fault it is fixing.
+name: gate-sort-guard
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/**'
+      - 'docs/GATE_SORT.md'
+      - 'scripts/gate_sort_gen.py'
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+      - 'docs/GATE_SORT.md'
+      - 'scripts/gate_sort_gen.py'
+jobs:
+  gate-sort:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: docs/GATE_SORT.md must match the workflows it is generated from
+        run: python3 scripts/gate_sort_guard.py
