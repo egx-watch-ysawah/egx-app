@@ -5,7 +5,7 @@ TradingView-only codes, an extra fetch file (--fetch FILE: {"rows": {CODE: [{dat
 Per code, no bar is added (and the code is listed with the reason) when: it is on the hold list, no row for DATE, the bar is invalid, the close moves
 more than 12 percent against the previous close, or the overlapping stored dates (last 3) disagree with the fetch by more than 0.5 percent.
 Bars: [date, o, h, l, c, v]; the segment is final (volume_final true) when the fetch time is after 15:30 Cairo of DATE (final_close_rule.py), else not final. Refreshes store/manifest.json and writes store/session_extend_report.json."""
-import argparse, json, os, subprocess, sys
+import argparse, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from final_close_rule import is_final, settlement
 HELD = {}
@@ -63,6 +63,23 @@ def sessions_between(root, after, upto):
     return out
 
 
+def excl_entry(reason):
+    """One excluded code's record: the class, the store date it ends at, and the run's own words unchanged.
+
+    A list of bare sentences says fourteen codes were held back and cannot say which. The dict the report writes is keyed
+    by code, and this makes each value carry the two things a reader needs next to it: WHY in one word - a gap the append
+    would bridge, or a series too short to extend - and the date the store actually ends at, which was only ever inside
+    the sentence (main, 25 December 2026). The reason text is the same string it was, so nothing that reads it changes.
+    """
+    m = re.match(r'store ends (\d{4}-\d{2}-\d{2})', reason)
+    if m:
+        return {'class': 'gap', 'store_ends': m.group(1), 'reason': reason}
+    m = re.search(r'under the (\d+)-bar store floor', reason)
+    if m:
+        return {'class': 'under_floor', 'store_ends': None, 'reason': reason}
+    return {'class': 'other', 'store_ends': None, 'reason': reason}
+
+
 def build_continuity(root, date, excl, man, blocked=None):
     """A per-code record of every series that does not reach this session, and why.
 
@@ -80,7 +97,9 @@ def build_continuity(root, date, excl, man, blocked=None):
         missing = sessions_between(root, as_of, date)
         if not missing:
             continue
-        reason = excl.get(c) or 'no bar for %s reached the store' % date
+        _v = excl.get(c)
+        # the report writes an object per code since 25 December 2026; an older report still holds the bare sentence
+        reason = (_v.get('reason') if isinstance(_v, dict) else _v) or 'no bar for %s reached the store' % date
         # kind is the stable key a page translates; reason is the run's own words for a person reading the file
         if reason.startswith('store ends'):
             kind = 'store_behind'
@@ -267,7 +286,7 @@ def main(root, date, fetch, backfill=False, codes=None):
             _nr[k]=_nr.get(k,0)+1
     man["none_reasons"]=_nr
     open(os.path.join(root, 'store/manifest.json'), 'w', encoding='utf8').write(dump(man))
-    rep = {'date': date, 'extended_count': len(ext), 'extended': ext, 'created_count': len(created), 'created': dict(sorted(created.items())), 'excluded_count': len(excl), 'excluded': dict(sorted(excl.items()))}
+    rep = {'date': date, 'extended_count': len(ext), 'extended': ext, 'created_count': len(created), 'created': dict(sorted(created.items())), 'excluded_count': len(excl), 'excluded': {c: excl_entry(r) for c, r in sorted(excl.items())}}
     if backfill:
         rep['backfill'] = True
         rep['codes'] = sorted(only or [])
