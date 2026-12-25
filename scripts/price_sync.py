@@ -105,6 +105,14 @@ def find_eps_printed(text):
             v = num(m.group(1))
             if v and not re.match(r'^\s*(?:شهر|سنة)', text[m.end():]): return v
     return None
+def find_annual_eps(text):
+    """the annualised EPS where a sentence prints it as its own figure: "ربح السهم 0.093 في 9 شهور، والمحوّل لسنة
+    0.124 والسعر عليه 17.4 مرة" (BTFH, 25 December 2026). It is a second base on the same sentence, not a replacement
+    for the printed nine-month one: the multiple in that sentence was computed on this figure, and a pass that only
+    knew the nine-month base called a stale multiple unexplainable. find_eps_printed returns its first match and so
+    never reaches a second shape; this is the shape that needed its own reader."""
+    m = re.search(r'المحوّل\s+لسنة\s*(?:حوالي\s*)?' + NUMRE, text)
+    return num(m.group(1)) if m and num(m.group(1)) > 0 else None
 def shares_millions(d):
     for s in [str(d.get('headline_ar') or '')] + [str(x) for x in (d.get('lines_ar') or [])]:
         m = re.search(r'عدد\s+الأسهم\s*' + NUMRE + r'\s*مليون', s)
@@ -248,7 +256,7 @@ def scan(d, inp, prev_price=None):
                 if 'الدفترية' not in sent and 'ربح' in sent:
                     kind = 'pe_x'
                     cands += [('printed', num(x)) for x in re.findall(r'([\d.,]+)\s*(?:جنيه|للسهم)', sent) if num(x) > 0]
-                    cands += [(k, b) for k, b in (('printed', find_eps_printed(sent)), ('printed', printed_eps), ('struct', eps)) if b and b > 0]
+                    cands += [(k, b) for k, b in (('printed', find_annual_eps(sent)), ('printed', find_eps_printed(sent)), ('printed', printed_eps), ('struct', eps)) if b and b > 0]
                 else:
                     kind = 'book_x'
                     for b in [num(x) for x in re.findall(r'([\d.,]+)\s*(?:جنيه|للسهم)', sent)] + [find_bvps_printed(sent), plain_bvps, bvps]:
@@ -306,7 +314,7 @@ def scan(d, inp, prev_price=None):
                 if ps is None or PEER.search(cl) or SCEN.search(cl): continue
                 if BOUND.search(sent[max(0, m.start() - 12):m.start()]): continue
                 cands = [('printed', num(x)) for x in re.findall(r'([\d.,]+)\s*جنيه', sent) if num(x) > 0]
-                cands += [(k, b) for k, b in (('printed', find_eps_printed(sent)), ('printed', printed_eps), ('struct', eps)) if b and b > 0]
+                cands += [(k, b) for k, b in (('printed', find_annual_eps(sent)), ('printed', find_eps_printed(sent)), ('printed', printed_eps), ('struct', eps)) if b and b > 0]
                 raw.append(dict(field=fname, lit=m.group(1), kind='pe_x', expected=None, start=off + m.start(1),
                                 end=off + m.end(1), sent=sent, anchored=False, base=None, ps=ps, cands=cands,
                                 explicit=bool(find_eps_printed(sent)), f=lambda p, b: p / b))
