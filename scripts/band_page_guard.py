@@ -181,8 +181,23 @@ def check_baseline(root, hits):
     if len(hits) > cap:
         print('BAND PAGE GUARD FAILED: %d hits against a baseline of %d - the list grew' % (len(hits), cap))
         return 1
-    print('band page guard: %d hits, every one on the baseline (%d recorded, empty by %s)'
-          % (len(hits), cap, base.get('empty_by') or 'no date'))
+    # THE DATE IS A PROMISE, NOT A NOTE (main, 25 December 2026). empty_by was printed inside a sentence and compared to
+    # nothing, so the deadline could pass with the list still full and no run would say so. It is compared now, and the
+    # state prints on every run - a deadline that speaks only when it fails is the same as one nobody wrote.
+    import datetime as _dt
+    empty_by = str(base.get('empty_by') or '')
+    days = None
+    if empty_by:
+        try:
+            days = (_dt.date.fromisoformat(empty_by) - _dt.date.today()).days
+        except Exception:
+            days = None
+    print('band baseline: %d hit(s), empty by %s%s'
+          % (len(hits), empty_by or 'no date', (' (%d day(s) remaining)' % days) if days is not None else ' (the date is unreadable, so it is not a deadline)'))
+    if days is not None and days < 0 and (len(hits) or cap):
+        print('BAND PAGE GUARD FAILED: the baseline was due empty on %s and %d hit(s) remain' % (empty_by, len(hits)))
+        return 1
+    print('band page guard: %d hits, every one on the baseline (%d recorded)' % (len(hits), cap))
     return 0
 
 
