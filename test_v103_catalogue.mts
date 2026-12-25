@@ -135,4 +135,16 @@ const text = (s: string) => M.rewriteText(s, m, BV);
     !same.changed && moved.changed && moved.text.includes('إقفال 200.00 جنيه') && moved.text.includes('28 ديسمبر 2026') && moved.text.includes('يبقى 197.6 مرة') && !moved.text.includes('183.70') && !moved.text.includes('181.5'),
     [same.changed, moved.text]);
 }
+// The date beside a price is written either «(24 ديسمبر 2026)» or «(إقفال 24 ديسمبر 2026)». A pattern that knew only the
+// first appended its own tag to the second and printed two dates in one sentence, and the first version of this fix then
+// stripped the word «إقفال» instead. Both are pinned here on GRCA's real sentence.
+{
+  const B: any = { eps: null, bvps: 7.74 };
+  const sen = 'السعر 30.43 (إقفال 24 ديسمبر 2026) بيساوي حوالي 3.93 مرة القيمة الدفترية 7.74.';
+  const same = M.rewriteSentenceAt(sen, B, 30.43, '2026-12-24', 'TradingView');
+  const moved = M.rewriteSentenceAt(sen, B, 32, '2026-12-28', 'TradingView');
+  t('D6 a date that already carries «إقفال» is refreshed in place, never duplicated and never stripped',
+    !same.changed && moved.changed && moved.text.includes('(إقفال 28 ديسمبر 2026)') && moved.text.includes('32.00') && moved.text.includes('4.13 مرة') && (moved.text.match(/ديسمبر/g) || []).length === 1,
+    [same.changed, moved.text]);
+}
 process.exit(bad ? 1 : 0);

@@ -49,7 +49,9 @@ const SCEN = /(أعلى من|أقل من|فوق|تحت)(\s+[^()،]{1,40}?)\s*\((
 // and until it was catalogued they were counted and unreachable.
 const BEFORE = /(?:سعر السهم|السعر)\s+على\s+(القيمة الدفترية|الدفترية|ربح السنة(?:\s+بحسابنا)?)(?:\s*\(?\s*(\d+(?:\.\d+)?)[^)]{0,20}?\)?)?\s*[::]?\s*(?:السعر\s+)?(?:حوالي\s+)?(\d+(?:\.\d+)?)\s+مرة/g;
 const PRICE = /(السعر|والسعر) (\d+(?:\.\d+)?)/;
-const PRICE_DATE = /\((\d{1,2}) (يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر) (\d{4})\)/;
+// The date beside a price is written either «(24 ديسمبر 2026)» or «(إقفال 24 ديسمبر 2026)». Both are the same field, and a
+// pattern that knew only the first appended its own tag to the second, printing two dates in one sentence (GRCA).
+const PRICE_DATE = /\((?:إقفال\s+)?(\d{1,2}) (يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر) (\d{4})\)/;
 type Fig = { a: number; b: number; kind: 'ratio' | 'pct'; base: number; dec: number; word?: string; wA?: number; wB?: number; val: number; own?: boolean };
 // One sentence at the store close. named: prices the page itself declares (its market price and market assumption),
 // used only to recognise a sentence whose ratios were computed at a price the sentence does not print.
@@ -165,7 +167,7 @@ export function rewriteSentenceAt(sen: string, b: Bases, close: number, closeDat
     const tag = ' (إقفال ' + dm(closeDate) + (src ? ' من ' + src : '') + ')';
     let rest = out.slice(endAt);
     const d = PRICE_DATE.exec(rest.replace(/^\s+/, ''));
-    if (d && d.index === 0) rest = ' (' + arDate(closeDate) + ')' + rest.replace(/^\s+/, '').slice(d[0].length);
+    if (d && d.index === 0) rest = ' (' + (/^\(\s*إقفال/.test(d[0]) ? 'إقفال ' : '') + arDate(closeDate) + ')' + rest.replace(/^\s+/, '').slice(d[0].length);
     else if (!/^ \(إقفال \d\d\/\d\d/.test(rest)) rest = tag + rest;
     out = out.slice(0, at) + priceTxt + rest;
   }
@@ -285,6 +287,11 @@ export async function applyMultipleFor(code: string, page: any): Promise<any> {
   } catch (e) { console.error('[multiples] draw-time rewrite failed for ' + code + ' - the page is returned unchanged and its stored price is still printed: ', e); return page; }
 }
 
+// A multiple is a price divided by a base, and both have a date. Dividing TODAY'S price by a multiple computed at ANOTHER
+// day's price manufactures a base figure that never existed: GRCA's card carried «السعر 30.43 على مضاعف 4.346», where 4.346
+// was the brokers' P/B struck at 34.33 (4.346 x 7.90), and 30.43 / 4.346 = 7.0016 was read as a book value for weeks.
+// A card that prints a multiple must print the base it used and the date of both inputs, or it can only be checked by
+// arithmetic that is wrong for exactly this reason.
 // P/B card (studies_rest/pb/<CODE>.json): the card is frozen at its own price. Here its price, its position against the range and the numbers printed next to the price are redone at the store close.
 // Safe by construction: a sentence is touched only if it holds the old price, and a multiple or percent is replaced only if it equals the value the old price gives. If the price moves across a range edge (the card's sentence would be a different sentence) nothing is changed and the caller keeps the card's own disclosure line.
 const pdl = (x: number) => String(+x.toFixed(2));
