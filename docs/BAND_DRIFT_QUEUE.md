@@ -122,3 +122,12 @@ place, the same rule the check and the rewriter use.
    CCRS SIPC) and `دولار أقل` (EGBE FAITA).
 4. Last, one card at a time: the three third-place cards (ACTF ADPC ORHD) and ADRI. Two numbers being wrong is not a
    batch problem, and ADRI's repair is the stale data behind the notice, not the sentence.
+
+## A matcher finds its shape in things that are not sentences
+
+The refusal's first version looked for `N%` in every string on the card and refused a percent-encoded URL, printing
+eighty "percentages" it had read out of one address. A rule that matches a shape will match that shape wherever it
+appears, including in data that is not prose, so the first version of any such rule is tested against the real tree
+rather than against a sample - the sample is the one place the URL is not. The refusal now skips locator fields, and it
+fires only on a sentence it was about to change, which is the narrower and truer condition: the danger is a band moved
+under a percentage, not a percentage existing.
