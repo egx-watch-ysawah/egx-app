@@ -15,7 +15,11 @@ THE CLASSES, decided from the sentence alone:
               are wrong, not one, and which source the sentence was written from is unknown - read the card.
   SINGLE      the sentence prints one endpoint (a floor or a ceiling) and a percentage off it. No pair to substitute.
   NO-BAND     the sentence prints no band number at all; the field is the only place the band lives.
-A card in PAIR-ONLY whose percentage is zero... does not exist: the class is decided by the sentence, not by a guess.
+
+and, separately, one class for cards whose FIELD is right:
+  STALE-SENTENCE  the field agrees with ranges.json and the sentence prints a band the field does not carry.
+              band_drift_check reads the field only and calls these clean, and since band_text_sync refuses to rewrite a
+              sentence that prints a percentage, a band move leaves some of them behind. This is where they are listed.
 
 Templates are the sentence with every number replaced by N, so two cards printed from the same generator land in the same
 bucket. That is the unit the regeneration job works in: the biggest bucket is the one most readers see.
@@ -52,6 +56,7 @@ def template(s):
 def main():
     rows = json.load(open(os.path.join(ROOT, 'fairvalue/ranges.json'), encoding='utf8')).get('rows') or {}
     groups = collections.defaultdict(list)
+    disagree = 0
     for p in sorted(glob.glob(os.path.join(ROOT, 'studies_rest/studies_rest/pb/*.json'))):
         d = json.load(open(p, encoding='utf8'))
         code = d.get('code') or os.path.basename(p)[:-5]
@@ -60,27 +65,48 @@ def main():
         if want is None or rng.get('low') is None:
             continue
         have = (float(rng['low']), float(rng['base']), float(rng['high']))
-        if max(abs(have[i] - want[i]) for i in range(3)) <= TOL:
-            continue                                    # agrees: not this report's population
+        agrees = max(abs(have[i] - want[i]) for i in range(3)) <= TOL
         hl = d.get('headline_ar') or ''
         pct = '%' in hl or '٪' in hl
         m = PAIR.search(hl)
-        if m:
-            s = (num(m.group(1)), num(m.group(2)))
-            if close(s[0], have[0]) and close(s[1], have[2]):
+        pair = (num(m.group(1)), num(m.group(2))) if m else None
+        single = None
+        if pair is None:
+            sm = SINGLE.search(hl)
+            single = num(sm.group(1)) if sm else None
+        if pair:
+            on_field = close(pair[0], have[0]) and close(pair[1], have[2])
+            on_want = close(pair[0], want[0]) and close(pair[1], want[2])
+        else:
+            on_field = on_want = False
+        if single is not None:
+            on_field = close(single, have[0]) or close(single, have[2])
+            on_want = close(single, want[0]) or close(single, want[2])
+
+        if agrees:
+            # THE OTHER POPULATION, and the one a refusal creates: the field is right and the sentence prints a band the
+            # field does not carry. band_drift_check reads the field only, so it calls such a card clean, and since
+            # band_text_sync now refuses to touch a sentence that prints a percentage, a band move leaves some of these
+            # behind. A sentence that prints no band at all is not in here: there is nothing to compare.
+            if (pair or single is not None) and not on_field:
+                groups['STALE-SENTENCE'].append((code, template(hl)))
+            continue
+        disagree += 1
+        if pair:
+            if on_field or on_want:
                 kind = 'PAIR+PCT' if pct else 'PAIR-ONLY'
-            elif close(s[0], want[0]) and close(s[1], want[2]):
-                kind = 'PAIR+PCT' if pct else 'PAIR-ONLY'      # sentence already on ranges.json, field is not
             else:
                 kind = 'THIRD'
-        elif SINGLE.search(hl):
+        elif single is not None:
             kind = 'SINGLE'
         else:
             kind = 'NO-BAND'
         groups[kind].append((code, template(hl)))
-    total = sum(len(v) for v in groups.values())
-    print('shape census: %d cards disagree with ranges.json' % total)
-    for kind in ('PAIR+PCT', 'THIRD', 'SINGLE', 'NO-BAND', 'PAIR-ONLY'):
+
+    stale = groups.get('STALE-SENTENCE') or []
+    print('shape census: %d cards disagree with ranges.json; %d more print a band their own field does not carry'
+          % (disagree, len(stale)))
+    for kind in ('PAIR+PCT', 'THIRD', 'SINGLE', 'NO-BAND', 'PAIR-ONLY', 'STALE-SENTENCE'):
         items = groups.get(kind) or []
         if not items:
             continue
