@@ -4,6 +4,16 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-25 — The check and the thing checked shared a blind spot: price_only_sync compared dates and never prices
+
+A card whose `price_date` already matched the store's bar date was treated as synchronised and skipped. A restatement
+changes the price AT a date the card already carries, so `corporate_action_restate` rewrote EASB's 2026-12-16 close from
+5.47 to 4.376 and `price_only_sync` could not see it: the card kept printing 5.47 at that same date for a day and nothing
+was red. Fixed in e6499eb5 (same date with a different close is a card that has to move). **This is not the two-records
+class — it is one record compared on the wrong field**, which is why both sides agreed: the sync asked "is the date
+current?" and the restater changed everything except the date. The question to ask of a comparison is which field proves
+the two sides agree, not which field is convenient.
+
 ## 2026-12-25 — Two records of one fact, one updated: the store advanced and its manifest row stayed behind
 
 The per-code repair wrote `store/COSG.json` to 2026-12-24 and left COSG's row in `store/manifest.json` on 2026-12-21, so
