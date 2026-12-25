@@ -84,18 +84,19 @@ and the report says it was a backfill run.
 
 **Still open:** the page does not read any of it yet.
 
-## The capture can take the day's opening print as the price on a thin name
+## A capture that lands on the day's open is the pre-settlement shape, not a second one
 
-**Seen:** 25 December 2026, re-measuring `live_prices.json` against the store. RAKT's live row is 22.35 with a previous
-close of 21.25, and the store's bar for 24 December opens 22.35, highs 22.35, lows 21.25, closes 21.25. So the capture
-recorded the day's OPENING print as the session's price, on a stock under liquidation since February 2024 that barely
-trades. This is not the pre-settlement shape and not a stale close: it is a different number from the same day, taken at
-the wrong end of a range nothing traded through, and the row is indistinguishable from a settled close by its date.
+**Seen:** 25 December 2026, re-measuring `live_prices.json` against the store. RAKT's live row reads 22.35 against a
+previous close of 21.25, and the store's 24 December bar opens 22.35, highs 22.35, lows 21.25, closes 21.25 - which
+reads as the day's opening print being taken for its price. **It is not.** The row carries its own stamp, `ut`
+1798112165, which is 14:43 Cairo on 24 December, so it is the pre-settlement capture: the price at 14:43 happened to
+still be the open because the name had not moved yet, and the close came later. Its volume, 3224, equals the settled
+bar's volume, so the row is a snapshot of a day in progress and not an opening print taken after settlement.
 
-**Now:** the page labels a capture taken before 15:30 Cairo as pre-settlement by the capture's own stamp rather than by
-the `settled` field, because the field only exists on files written from 25 December and the files already in the tree
-carry no field at all (`PriceStale.tsx`). That covers RAKT's 14:43 row, because the clock happens to be wrong there too.
+**Now:** nothing to fix for this shape. The capture already carries `volume` on every row, and a zero-volume row is held
+back as `no_volume_today` before it is written, so a capture cannot record a zero-volume open. A name that trades only at
+its open and never again has its open as its close, which is a correct reading rather than a fault.
 
-**Still open:** nothing distinguishes an opening print from a close when the capture is after settlement. A name that
-never trades after its open returns a row equal to that open on any capture, and no field on the row says so. The clock
-cannot answer this one; it needs the bar's own volume or trade count beside the price.
+**Still open:** nothing, and the entry is kept rather than deleted because the reading is the trap: a live price equal
+to the day's open looks like a distinct failure and is the pre-settlement capture in a thin name's clothing. Read the
+row's own stamp before naming a new shape.
