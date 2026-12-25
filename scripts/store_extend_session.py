@@ -4,10 +4,10 @@ segment is TradingView. OFFLINE except it reads two files already in the repo/wo
 TradingView-only codes, an extra fetch file (--fetch FILE: {"rows": {CODE: [{date,open,high,low,close,volume}...]}}).
 Per code, no bar is added (and the code is listed with the reason) when: it is on the hold list, no row for DATE, the bar is invalid, the close moves
 more than 12 percent against the previous close, or the overlapping stored dates (last 3) disagree with the fetch by more than 0.5 percent.
-Bars: [date, o, h, l, c, v]; the segment is final (volume_final true) when the fetch time is after 15:30 Cairo of DATE (final_close_rule.py), else not final. Refreshes store/manifest.json and writes store/session_extend_report.json."""
+Bars: [date, o, h, l, c, v]; the segment is final (volume_final true) when the bar's OWN recorded time is after 15:30 Cairo of DATE (final_close_rule.py), else not final. A bar from --fetch is stamped with the time the fetch records for it ("times": {CODE: iso}, else "fetched_at"), and refused when that time is missing or before the settlement; the scan path is judged on the scan's own built time, which is the whole-run refusal above. Refreshes store/manifest.json and writes store/session_extend_report.json."""
 import argparse, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from final_close_rule import is_final, settlement
+from final_close_rule import is_final, settlement, bar_clock
 HELD = {}
 TV = 'TradingView'; KEEP = 420; MAXMOVE = 0.12; OVL = 0.005
 dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
@@ -198,7 +198,8 @@ def main(root, date, fetch, backfill=False, codes=None):
                          % (have_max, date, want_prev, want_prev))
         print(json.dumps({'refused': True, 'date': date, 'store_as_of_max': have_max, 'expected_previous': want_prev}))
         return 2
-    extra = json.load(open(fetch))['rows'] if fetch else {}
+    fdoc = json.load(open(fetch, encoding='utf8')) if fetch else {}
+    extra = fdoc.get('rows') or {}
     ext, excl, src, blocked = {}, {}, {}, {}
     cur, names = {}, {}
     try:
@@ -259,10 +260,16 @@ def main(root, date, fetch, backfill=False, codes=None):
         elif c in extra:
             rows = {x['date']: x for x in extra[c]}
             if date not in rows: excl[c] = 'no row for %s in the fetch' % date; continue
+            # THE BAR'S OWN CLOCK, not the scan's. A bar this run takes from the chart fetch is stamped with the time the
+            # fetch records, and refused when that time is missing or before the settlement - the scan's build time used
+            # to be stamped on it instead, so a fetch taken at 15:10 was stored as a close because the scan for that date
+            # happened to be built at 16:18. (main, 25 December 2026)
+            t, why_bar = bar_clock(fdoc, c, date)
+            if not t: excl[c] = why_bar; continue
             for d0 in [x[0] for x in f['bars'][-3:]]:
                 if d0 in rows and abs(rows[d0]['close'] / [x for x in f['bars'] if x[0] == d0][0][4] - 1) > OVL: excl[c] = 'fetch disagrees with stored close on %s' % d0; b = 'x'; break
             if b == 'x': continue
-            x = rows[date]; b = [date, x['open'], x['high'], x['low'], x['close'], x['volume']]; src[c] = 'TradingView chart fetch'; built = J('tv_close_hist.json')['days'][date]['built']
+            x = rows[date]; b = [date, x['open'], x['high'], x['low'], x['close'], x['volume']]; src[c] = 'TradingView chart fetch'; built = t
         else: excl[c] = 'no TradingView row for %s' % date; continue
         if not ok(b): excl[c] = 'invalid bar'; continue
         mv = b[4] / last[4] - 1
@@ -316,7 +323,8 @@ def repair_codes(root, codes, fetch, dry=False):
     does not reconcile and its continuity block records which session stayed empty - a series that stops early and says
     so is honest, one that skips a session to catch up is not. (main, 22 December 2026)
     """
-    extra = json.load(open(fetch, encoding='utf8'))['rows'] if fetch else {}
+    fdoc = json.load(open(fetch, encoding='utf8')) if fetch else {}
+    extra = fdoc.get('rows') or {}
     man = json.load(open(os.path.join(root, 'store/manifest.json'), encoding='utf8'))
     top = max((r.get('as_of') or '' for r in man['rows'] if r.get('status') != 'none'), default='')
     # No --codes: derive the set from the manifest, so a code that falls behind tomorrow is repaired without anyone
@@ -331,7 +339,7 @@ def repair_codes(root, codes, fetch, dry=False):
         # does not expect, a missing field - becomes that code's blocked line and the loop carries on, because a
         # recovery that can block the thing it is recovering would cost 228 cards their publish to protect nine holes.
         try:
-            res = _repair_one(root, c, extra, top, dry)
+            res = _repair_one(root, c, fdoc, top, dry)
         except Exception as e:
             res = {'filled': [], 'blocked': 'error: %s' % e, 'as_of_after': None}
         out[c] = res
@@ -343,19 +351,27 @@ def repair_codes(root, codes, fetch, dry=False):
     return out
 
 
-def _repair_one(root, c, extra, top, dry):
-    """One code's repair. Raises only on something the caller turns into that code's blocked line."""
+def _repair_one(root, c, fdoc, top, dry):
+    """One code's repair. Raises only on something the caller turns into that code's blocked line.
+
+    fdoc is the fetch document, not its rows: a bar may only be stored as a close when the time the fetch records for it
+    is after 15:30 Cairo on that session. This path used to have no time test at all - it wrote a bar from a fetch taken
+    at any hour, and the bar joined a segment a settled session had already marked final. (main, 25 December 2026)"""
     if True:
         fp = os.path.join(root, 'store/%s.json' % c)
         if not os.path.exists(fp):
             return {'filled': [], 'blocked': 'no store file', 'as_of_after': None}
         f = json.load(open(fp, encoding='utf8'))
-        rows = {x['date']: x for x in (extra.get(c) or [])}
+        rows = {x['date']: x for x in ((fdoc.get('rows') or {}).get(c) or [])}
         filled, blocked = [], None
         for sess in sessions_between(root, f['bars'][-1][0], top):
             x = rows.get(sess)
             if not x:
                 blocked = 'no_fetch_row_for_%s' % sess
+                break
+            t, why_bar = bar_clock(fdoc, c, sess)
+            if not t:
+                blocked = 'not_settled_%s: %s' % (sess, why_bar)
                 break
             b = [sess, x['open'], x['high'], x['low'], x['close'], x['volume']]
             if not ok(b):
@@ -384,6 +400,10 @@ def _repair_one(root, c, extra, top, dry):
             seg = f['segments'][-1]
             seg['to'] = sess; seg['as_of'] = sess; seg['bars'] = seg.get('bars', 0) + 1
             seg['via'] = seg.get('via', '') + ' + repair from the chart fetch'
+            # THE FLAG FOLLOWS THE BAR THAT WAS LANDED, from the same recorded time the refusal above was judged on.
+            # Left alone it kept describing the segment's previous last bar, so a repaired bar carried a flag that
+            # belonged to a different session.
+            seg['fetched_at'] = t; seg['volume_final'] = is_final(t, sess)
             filled.append({'session': sess, 'close': b[4], 'move_pct': round(mv * 100, 2)})
         if filled and not dry:
             open(fp, 'w', encoding='utf8').write(dump(f))

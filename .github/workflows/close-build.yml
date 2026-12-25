@@ -424,6 +424,11 @@ jobs:
           # clean tree at the same commit. A red step that cannot say why is the fault this repo spent the day removing.
           npx tsx test_v92_sigdates.mts > /tmp/test_v92_sigdates.out 2>&1 || { echo "FAILED: test_v92_sigdates"; tail -30 /tmp/test_v92_sigdates.out; fail=1; }
           python3 test_close_build.py --side data || fail=1
+          # THE SETTLEMENT RULE AT THE BAR (25 December 2026). Every writer that can land a bar in store/CODE.json refuses
+          # a bar whose own recorded time is before 15:30 Cairo on its session. It was proved once by hand in a scratch
+          # tree and that is not a rule, it is an afternoon: this suite is the proof in the repo, it builds its own trees,
+          # and it asserts on store/CODE.json only - a green line here says the writers refuse, not that the site is well.
+          python3 scripts/test_settlement_rule.py || fail=1
           # Reports only, never fails this job: a failed close build leaves the site on yesterday's data,
           # and no check may take today's close down. The loud failure lives in the caller-check workflow.
           python3 scripts/caller_check.py . || echo "::warning::caller check reported orphans; see the caller-check workflow"
