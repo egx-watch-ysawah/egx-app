@@ -30,15 +30,15 @@ workflows, and `--check` fails when it has drifted. A line typed by hand is a li
 | `.github/workflows/close-build.yml` | 393 | 5c. comeback check for the 45 removed codes | reports | report only by its own text: writes comeback_report.json, touches no stock file, a failure only warns |
 | `.github/workflows/close-build.yml` | 400 | 5d. the two range files agree | numbers | ranges vs ranges_baseline: a disagreement is a figure proved wrong |
 | `.github/workflows/close-build.yml` | 406 | 6. data checks before the data commit | numbers | the store, the session, the flags and the rule tests: the numbers side of the line |
-| `.github/workflows/close-build.yml` | 494 | 4zg. slim difference fails the run after the commit | numbers | a numeric difference between the committed slim and slim_regen |
-| `.github/workflows/close-build.yml` | 499 | 4z3g. unsound card_status fails the run after the commit | reports | a derived file was kept out: report by name |
-| `.github/workflows/close-build.yml` | 503 | 5bg. a failed signals write fails the run after the commit | reports | a write failed: report by name |
-| `.github/workflows/close-build.yml` | 512 | 4z2. a page price sentence is its card's | numbers | a page printing a price the card does not hold: a figure proved wrong |
-| `.github/workflows/close-build.yml` | 515 | 7. card and page checks after the commit | numbers | the card tests and page checks: a figure or an assertion on the data |
-| `.github/workflows/close-build.yml` | 533 | 7a3. page prices against the slim | numbers | a page prints a price the app does not hold |
-| `.github/workflows/close-build.yml` | 562 | 7a. card tests, exit code and assertion count per suite | numbers | a suite that asserts nothing fails; a red verdict is a number |
-| `.github/workflows/close-build.yml` | 567 | 7a2. a missing list cannot state a policy | numbers | a policy line over a missing list: a claim about the data |
-| `.github/workflows/close-build.yml` | 630 | 8. price freshness gate | numbers | the price a reader gets is the session just closed |
+| `.github/workflows/close-build.yml` | 499 | 4zg. slim difference fails the run after the commit | numbers | a numeric difference between the committed slim and slim_regen |
+| `.github/workflows/close-build.yml` | 504 | 4z3g. unsound card_status fails the run after the commit | reports | a derived file was kept out: report by name |
+| `.github/workflows/close-build.yml` | 508 | 5bg. a failed signals write fails the run after the commit | reports | a write failed: report by name |
+| `.github/workflows/close-build.yml` | 517 | 4z2. a page price sentence is its card's | numbers | a page printing a price the card does not hold: a figure proved wrong |
+| `.github/workflows/close-build.yml` | 520 | 7. card and page checks after the commit | numbers | the card tests and page checks: a figure or an assertion on the data |
+| `.github/workflows/close-build.yml` | 538 | 7a3. page prices against the slim | numbers | a page prints a price the app does not hold |
+| `.github/workflows/close-build.yml` | 567 | 7a. card tests, exit code and assertion count per suite | numbers | a suite that asserts nothing fails; a red verdict is a number |
+| `.github/workflows/close-build.yml` | 572 | 7a2. a missing list cannot state a policy | numbers | a policy line over a missing list: a claim about the data |
+| `.github/workflows/close-build.yml` | 635 | 8. price freshness gate | numbers | the price a reader gets is the session just closed |
 
 **How many of these run through the wrapper: two, on 25 December 2026.** `daily.yml`'s publish guard and
 `close-build.yml`'s price freshness gate are invoked as `gate_run.py --class numbers --name ... -- <command>`, so their

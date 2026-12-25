@@ -26,6 +26,31 @@ def is_final(fetched_at, date):
         s = settlement(date)
     except Exception: return False
     return t.astimezone(CAIRO) >= s
+def bar_time(fetch, code):
+    """When the source's own bars for CODE were taken, from a fetch document.
+
+    The per-code time when the fetch records one (tv_close_fetch.py writes `times`), else the run's own fetched_at, else
+    None. None means the fetch does not say when its bars were taken. A writer that lands a bar refuses that rather than
+    assume the session had settled: that assumption is the fault of 16 December 2026, when a scan built at 15:26:55 was
+    stored as the close."""
+    if not isinstance(fetch, dict): return None
+    t = (fetch.get('times') or {}).get(code) or fetch.get('fetched_at')
+    t = str(t).strip() if t else ''
+    return t or None
+
+
+def bar_clock(fetch, code, date):
+    """(time, None) when a bar for DATE taken by this fetch may be stored as a close, else (None, reason).
+
+    The test is the BAR's own recorded time, not the run's: a fetch taken before 15:30 Cairo on the session it carries
+    holds the last price traded, not the close. Two writers used to read the scan's build time here instead, which made
+    every fetch look settled whatever time it was taken."""
+    t = bar_time(fetch, code)
+    if not t: return None, 'the fetch records no time for this bar, so whether it was taken after the 15:30 Cairo settlement cannot be established'
+    if not is_final(t, date): return None, 'fetched at %s, before the 15:30 Cairo settlement of %s, so it is the last price traded and not the close' % (t, date)
+    return t, None
+
+
 def main(root):
     dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
     sd = os.path.join(root, 'store'); n_seg = n_files = 0

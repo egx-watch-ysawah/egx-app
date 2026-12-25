@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""held_five_segment.py [--root .]: one-off store completion for ISPH, ARCC, TAQA, OBRI, CIEB. Their store files stopped at 2026-11-26 because the five were on HOLD_OLD_CLOSE (nothing extended them), not because of a source fault.
-Appends one TradingView segment per code with only the sessions whose close is confirmed by two sources: TradingView public chart (tv_gap6.tv_rows, fetched 2026-12-03 11:47 Cairo) and the stockanalysis.com history page (read 2026-12-03 11:47 Cairo). 27 Nov was a Friday (no session).
+"""held_five_segment.py [--root .] --fetched ISO: one-off store completion for ISPH, ARCC, TAQA, OBRI, CIEB. Their store files stopped at 2026-11-26 because the five were on HOLD_OLD_CLOSE (nothing extended them), not because of a source fault.
+Appends one TradingView segment per code with only the sessions whose close is confirmed by two sources: TradingView public chart (tv_gap6.tv_rows) and the stockanalysis.com history page, both read at the time given to --fetched (required: the tool refuses without it, and refuses a time before the 15:30 Cairo settlement of the last session it would append). 27 Nov was a Friday (no session).
 Not stored (unconfirmed, flagged): OBRI 2026-12-01 and 2026-12-02 (stockanalysis not yet updated), CIEB 2026-11-29, 2026-12-01, 2026-12-02 (the two sources differ on the close). Bars are copied unchanged from TradingView; a bar is refused if its close differs from the second source.
 Refreshes store/manifest.json for the five codes only. Then regenerate only these five index rows (node scripts/store_index.mjs, copy the five rows)."""
 import json, os, sys
@@ -21,8 +21,10 @@ SA_CLOSE = {  # stockanalysis.com history closes, same dates
  'CIEB': {'2026-11-30':23.28},
 }
 SA_VOL = {'ISPH':{'2026-12-02':2731169},'ARCC':{'2026-12-02':402262},'TAQA':{'2026-12-02':714852},'OBRI':{'2026-11-30':883679},'CIEB':{'2026-11-30':1223054}}
-TV = 'TradingView'; FETCHED = '2026-12-03T11:47:00+02:00'; MAXMOVE = 0.12
-VIA = 'TradingView chart fetch (tv_gap6.tv_rows, 2026-12-03 11:47 Cairo), close confirmed by stockanalysis.com history page'
+TV = 'TradingView'; MAXMOVE = 0.12
+# FETCHED is no longer a literal. It is the time the source's bars were taken, given on the command line, and the run
+# refuses without it: a constant records when somebody typed the file, and a bar taken before 15:30 Cairo is not a close.
+VIA = 'TradingView chart fetch (tv_gap6.tv_rows), close confirmed by stockanalysis.com history page'
 NOTES = ['dividends_not_adjusted', 'adjustment_unverified_against_disclosure', 'closes_two_source_confirmed']
 GAPS = {  # sessions left out because no second source confirms the close: explicit in the segment notes and in the extend report the close gate reads
  'OBRI': ('2026-12-01', '2026-12-02', 'unconfirmed sessions 2026-12-01 and 2026-12-02: TradingView only, stockanalysis not updated'),
@@ -32,7 +34,19 @@ dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'), allow_
 def ok(b):
     d, o, h, l, c, v = b
     return all(isinstance(x, (int, float)) and x == x for x in (o, h, l, c, v)) and 0 < l <= min(o, c) <= max(o, c) <= h and v > 0
-def main(root):
+def main(root, fetched=None):
+    # THE TIME TEST COMES BEFORE ANY STORE FILE IS READ. A run that appends first and checks afterwards has already
+    # written the bar it means to refuse.
+    if not fetched:
+        print('REFUSED: no --fetched time given. This tool appends source bars as a segment and must record when they were '
+              'taken; a literal in the file is a guess about the settlement. Nothing was written.')
+        return 2
+    last_added = max(add[-1][0] for add in TV_BARS.values())
+    if not is_final(fetched, last_added):
+        print('REFUSED: --fetched %s is before the 15:30 Cairo settlement of %s, the last session this tool would append, '
+              'so those bars are the last price traded and not closes. Nothing was written.' % (fetched, last_added))
+        return 3
+    FETCHED = fetched
     mp = os.path.join(root, 'store/manifest.json'); mraw = open(mp, encoding='utf8').read(); m = json.loads(mraw); assert dump(m) == mraw
     for c, add in TV_BARS.items():
         p = os.path.join(root, 'store/%s.json' % c); raw = open(p, encoding='utf8').read(); f = json.loads(raw)
@@ -59,4 +73,7 @@ def main(root):
     rep['excluded'] = dict(sorted(rep['excluded'].items())); rep['excluded_count'] = len(rep['excluded'])
     open(rp, 'w', encoding='utf8').write(json.dumps(rep, ensure_ascii=False, indent=1))
 if __name__ == '__main__':
-    main(os.path.abspath(sys.argv[sys.argv.index('--root') + 1]) if '--root' in sys.argv else os.getcwd())
+    args = sys.argv[1:]
+    root = os.path.abspath(args[args.index('--root') + 1]) if '--root' in args else os.getcwd()
+    fetched = args[args.index('--fetched') + 1] if '--fetched' in args else None
+    sys.exit(main(root, fetched) or 0)
