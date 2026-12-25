@@ -167,7 +167,7 @@ def check_text(text, price, pdate, code=None):
             # ELEC read 1.55/26 and TANM 6.0/26, so the gap excludes a month name and the number must not be a
             # multiple, a percentage or a date itself.
             base_m = None
-            for _bm in re.finditer(r'(?:\u0642\u064a\u0645\u0629\s+\u062f\u0641\u062a\u0631\u064a\u0629|\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629)(?![\d])(?:\s*\(\s*|\s+\u0644\u0644\u0633\u0647\u0645\s+|\s+)' + NNC, s):
+            for _bm in re.finditer(r'(?:\u0642\u064a\u0645\u0629\s+\u062f\u0641\u062a\u0631\u064a\u0629|\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629)(?![\d])(?:\s*\(\s*|\s*\u0644\u0640\s*|\s+\u0644\u0644\u0633\u0647\u0645\s+|\s+)' + NNC, s):
                 if re.match(r'\s*(?:\u0645\u0631\u0629|%)', s[_bm.end():_bm.end() + 12]):
                     continue
                 if DATED_IN_SENTENCE.search(s[_bm.end():_bm.end() + 14]):
