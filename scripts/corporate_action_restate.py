@@ -78,8 +78,18 @@ def main(argv):
             root = a
             break
     report = restate(root, write=write)
+    # A store rewritten silently is a store whose next diff nobody can explain, so every line says what moved: which
+    # code, which ex-date, which factor, and how many bars. A no-op says that too, so a reader can tell "nothing to do"
+    # from "the step did not run". (main, 25 December 2026)
+    moved = 0
     for row in report:
-        print('%-6s %s' % (row['code'], row['status']))
+        if row.get('factor') is not None and str(row.get('status', '')).startswith('restated'):
+            moved += 1
+            print('%-6s %s: ex-date %s, factor %s, %s bars carried into post-action units'
+                  % (row['code'], row['status'], row.get('ex_date'), row.get('factor'), row['status'].split()[1]))
+        else:
+            print('%-6s %s' % (row['code'], row['status']))
+    print('corporate actions: %d code(s) restated this run, %d row(s) checked' % (moved, len(report)))
     if not write:
         print('(report only; pass --write to restate)')
     return 0

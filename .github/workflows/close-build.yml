@@ -163,6 +163,17 @@ jobs:
       # duplicate session was stopping the repair that exists to fix a hole inside one code's series. It now runs
       # whenever any code in store/index.json is behind the store's own as_of_max, whether or not the gate ran the
       # analysis, and it commits what it writes: on a declined run nothing else would carry it.
+      # A ROW THAT RECORDS "THIS STORE IS IN OLD UNITS" AND NO BUILD THAT ACTS ON IT IS THE THIRD ORPHAN OF THE WEEK
+      # (main, 25 December 2026). ADRI's row existed for six days while the guard rejected ADRI's own store, because
+      # nothing ran the restater - the row said the series was in old units and no step ever carried it into new ones.
+      # It runs here: after 2b has committed the closes, before 2c repairs anything, so a row added for a new ex-date
+      # takes effect in the same build that reads it. Every line says what moved - code, ex-date, factor, bars - because
+      # a store rewritten silently is a store whose next diff nobody can explain.
+      - name: 2b2. Corporate actions - carry a store dated before an ex-date into post-action units
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          set -o pipefail
+          python3 scripts/corporate_action_restate.py "$PWD" --write | tee /tmp/restate.txt
       - name: 2c. Per-code repair, for a code behind the store's top row even when the store is current
         id: repair
         if: ${{ !cancelled() && steps.gate.outputs.timeok == 'true' && steps.gate.outputs.session != '' }}
