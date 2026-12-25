@@ -9,7 +9,8 @@ below rather than from a memory of the conversation that produced them.
 
     python3 scripts/band_drift_check.py .        # 228 cards, 116 agree, 32 disagree, 80 carry no band to compare
     python3 scripts/pages_price_check.py .       # 227 pages, 126 pass, 0 fail, 81 unread, 0 disagreeing figures
-    python3 scripts/band_shape_census.py .       # the 32, grouped by the shape of the sentence
+    python3 scripts/band_shape_census.py .       # the 32 grouped by shape, plus the 4 whose field is right and whose
+                                                 # sentence is not
     python3 scripts/band_rewrite_test.py .       # what the rewriter does to a band it is asked to move
 
 `band_drift_check` exits 2 while anything drifts and does not block the build; its flip condition is written beside its
@@ -66,6 +67,11 @@ ADRI, HRHO, MPCO. There is no pair to substitute, and the percentage is derived,
 as a shape of their own. ADRI is the one card here whose headline carries no band at all: it is a stale-data notice with
 a 0.5% caveat, so its repair is the data, not the sentence.
 
+### 4. STALE-SENTENCE, 4 cards: the field is right and the sentence is not
+
+HALN NARE SKPC TANM. These are the tail of the third-place class: the field agrees with ranges.json, the headline prints
+a band it does not carry. Nothing reports them but `band_shape_census.py`, because `band_drift_check` reads the field.
+
 ### Named, not queued
 
 - **CFGH**: a rounding step on one card, inside the agreeing population, unwritten and named in the report rather than
@@ -73,16 +79,32 @@ a 0.5% caveat, so its repair is the data, not the sentence.
 - **GGRN**: no headline, excluded and noted.
 - **CIEB**: a class of one, left alone.
 
-## The rewriter's blast radius, measured
+## The standing guard: the writer refuses a sentence that prints a percentage
 
-`band_rewrite_test.py` moves every card's band to a wrong value and runs the shipping rewriter on copies. On this tree:
-**152 fields changed, 89 of them quote a percentage the substitution does not recompute, 0 fail to print the new band.**
-So the rewriter is correct where it is safe and unsafe exactly where a percentage exists, and 89 is how many sentences it
-would publish with a band that agrees and a figure that does not, every time a band moves. The 26 above are the ones
-already stale; 89 is what the mechanism will produce again.
+`band_rewrite_test.py` moves every card's band to a wrong value and runs the shipping rewriter on copies. Before the
+guard landed it measured: **152 fields changed, 89 of them quoting a percentage the substitution does not recompute, 0
+failing to print the new band.** The rewriter was correct where it was safe and unsafe exactly where a percentage
+exists.
 
-The next change to the writer, when it is approved, is to make it refuse a sentence that carries a percentage, so the
-sentence stays visibly stale instead of becoming confidently wrong. Then those cards join the regeneration job.
+That number is the reason for the rule that now sits in `band_text_sync.py`: **a band move produces up to 89 sentences
+that would be confidently wrong if the writer rewrote them**, so the writer does not rewrite them. It refuses, and the
+refusal names the card and the figures:
+
+    REFUSED ABUK: headline_ar prints a percentage (29.5%) - its band is left as it was; the card goes to the
+    sentence-regeneration list, not to this rewriter
+
+On a simulated move of every band: 65 cards still get their safe sentences rewritten, 92 cards have a sentence refused
+(102 field-level refusals). A sentence left alone is a defect a reader can see; a sentence rewritten to agree with itself
+while its percentage does not is a defect nobody can see. Refusing is the honest failure.
+
+After the guard, `band_rewrite_test.py` reads 63 fields changed, 0 quoting a percentage, 0 failed - the assertion is now
+satisfied by the guard rather than by the cards being right.
+
+**The population this creates, and where it is listed.** A refused sentence keeps the band it had, and
+`band_drift_check` reads the field only, so it calls that card clean. `band_shape_census.py` therefore reports a second
+population beside the drift: cards whose field is right and whose sentence prints a band the field does not carry. Today
+that is four: **HALN NARE SKPC TANM**. It will grow as band moves are refused, and it is the list the regeneration job
+works from.
 
 ## The test that was wrong, recorded so it is not repeated
 
@@ -90,3 +112,13 @@ The first version of `band_rewrite_test.py` compared strings and reported six wr
 spot: the writer prints 36.17 as 36.2 in a sentence whose numbers carry one decimal, which is the literal's own
 precision, not a lost value. It now parses the pair back out and compares numbers with half a unit of the last printed
 place, the same rule the check and the rewriter use.
+
+## The order to work in (main, 25 December 2026)
+
+1. The writer's refusal. **Landed.**
+2. The two shapes that cover 18 of the 26: `فوق النطاق التقريبي` (ALUM ARAB AREH EOSB GIHD ICID MILS MMAT) and
+   `تحت النطاق التقريبي` (ADCI AXPH EDFM SMFR). Biggest group first, so a partial landing is the part most readers see.
+3. The singles: ABUK MASR MEPA NINH PHAR RREI TAQA UBEE, plus the `السهم عند ... فوق النطاق المحسوب` shape (AMIA ATQA
+   CCRS SIPC) and `دولار أقل` (EGBE FAITA).
+4. Last, one card at a time: the three third-place cards (ACTF ADPC ORHD) and ADRI. Two numbers being wrong is not a
+   batch problem, and ADRI's repair is the stale data behind the notice, not the sentence.
