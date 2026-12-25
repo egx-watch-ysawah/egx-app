@@ -178,6 +178,26 @@ def check_text(text, price, pdate, code=None):
                 out.append(('book_x', bm.group(1), price / num(base_m.group(1)), 'value'))
             else:
                 out.append(('book_x_unread', bm.group(1), None, 'unread'))
+        # A MULTIPLE OF EARNINGS IS A CLAIM TOO (main, 25 December 2026). Every page prints «حوالي 24.7 مرة ربح السنة
+        # المحسوب» and nothing checked one of them: the book multiple had a pattern and the earnings multiple had
+        # none, so the figure a reader divides by the company's profit was the least guarded number on the page. The
+        # base is the EPS the sentence states - «(ربح السنة 3.29 جنيه للسهم)» or a bare «(0.050 جنيه للسهم)» - and a
+        # sentence that names no EPS is reported unread rather than skipped, which is why this pattern raises the
+        # unread count: it is reading a population nobody was counting.
+        for pm in re.finditer(NUM + r'\s*\u0645\u0631(?:\u0629|\u0627\u062a)\s+(?:\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629|\u0631\u0628\u062d\s+\u0627\u0644\u0640?12|\u0627\u0644\u0631\u0628\u062d\u064a\u0629\s+\u0627\u0644\u0633\u0646\u0648\u064a\u0629|\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0647\u0645)', s):
+            if re.search(r'(?:\u062d\u0633\u0627\u0628\u0646\u0627|\u0627\u0644\u062d\u0633\u0627\u0628\s+\u0627\u0644\u0623\u0633\u0627\u0633\u064a)\s*$', s[:pm.start()]):
+                continue
+            eps_vals = set()
+            for em in re.finditer(r'(?:\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629|\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0647\u0645)[^\d]{0,28}' + NNC + r'\s*\u062c\u0646\u064a\u0647\s+\u0644\u0644\u0633\u0647\u0645', s):
+                v = num(em.group(1))
+                if v: eps_vals.add(round(v, 8))
+            for em in re.finditer(r'\(\s*' + NNC + r'\s*\u062c\u0646\u064a\u0647\s+\u0644\u0644\u0633\u0647\u0645\s*\)', s):
+                v = num(em.group(1))
+                if v: eps_vals.add(round(v, 8))
+            if len(eps_vals) == 1:
+                out.append(('pe_x', pm.group(1), price / sorted(eps_vals)[0], 'value'))
+            else:
+                out.append(('pe_x_unread', pm.group(1), None, 'unread'))
         # distance above a scenario the sentence prints as the base
         for sm in re.finditer(r'\u0645\u0646\s+\u0627\u0644\u062d\u0627\u0644\u0629\s+\u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629\s*\(' + NUM + r'[^)]*\)\s*\u0628\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%', s):
             base = num(sm.group(1))
