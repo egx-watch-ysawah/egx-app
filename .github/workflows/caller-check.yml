@@ -33,6 +33,14 @@ jobs:
         id: bandguard
         continue-on-error: true
         run: python3 scripts/band_page_guard.py . --check
+      - name: The band rewriter must not rewrite a sentence that prints a percentage
+        id: rewritetest
+        continue-on-error: true
+        # It moves every card's band to a wrong value on COPIES and runs the shipping rewriter: a sentence that prints a
+        # percentage must come back untouched, and one that prints the band must come back carrying the NEW band. It sits
+        # here, not in the close, for the reason this workflow exists: a new test must not be the thing that freezes the
+        # site, and it is cheap enough to run on every push.
+        run: python3 scripts/band_rewrite_test.py .
       - name: Every script, data file and export must have a consumer
         id: callercheck
         continue-on-error: true
@@ -42,5 +50,5 @@ jobs:
         # here makes the whole file invalid and GitHub then registers the workflow under its path instead of its name
         # and runs nothing. That is what happened on the first push of this shape (23 December 2026, 14:51): a run with
         # zero jobs, named ".github/workflows/caller-check.yml". Single quotes are not style, they are the only syntax.
-        if: steps.bandguard.outcome != 'success' || steps.callercheck.outcome != 'success'
+        if: steps.bandguard.outcome != 'success' || steps.rewritetest.outcome != 'success' || steps.callercheck.outcome != 'success'
         run: exit 1
