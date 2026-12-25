@@ -115,6 +115,23 @@ def check_text(text, price, pdate, code=None):
             base = num(bm.group(2)) if bm.lastindex and bm.group(2) else None
             if base:
                 out.append(('book_x', bm.group(1), price / base, 'value'))
+        # A MULTIPLE OF BOOK THE CHECK CANNOT COMPUTE IS UNREAD, NOT ABSENT (main, 25 December 2026). The pattern above
+        # only fires when the base is a numeral after the book word. EASB's «والسعر 4.38 يعني حوالي 2.97 مرة الدفاتر»
+        # names its base earlier in the sentence, so it matched nothing, left the population, and the check called the
+        # page clean while the page printed a ratio computed at a close the price had left. Whatever this check cannot
+        # read it now reports: the population is the page, and a sentence that leaves the population is unchecked.
+        for bm in re.finditer(NUM + r'\s*\u0645\u0631\u0629\s+(?:\u0627\u0644\u062f\u0641\u0627\u062a\u0631|\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629|\u0627\u0644\u0642\u064a\u0645\u0629\s+\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629)', s):
+            if re.match(r'\s+' + NUM, s[bm.end():bm.end() + 24]):
+                continue          # the base follows the book word: the loop above had this one
+            # THE BASE NAMED EARLIER IN THE SAME SENTENCE IS STILL THE BASE (EASB, 25 December 2026). Its sentence reads
+            # «يعني قيمة دفترية 1.8523 جنيه، والسعر 4.38 يعني حوالي 2.97 مرة الدفاتر» - the base is there, one clause
+            # earlier, and the check could not see it, so 2.97 at a close the price had left was reported clean. Read the
+            # book value from anywhere in the sentence before calling the claim unread.
+            base_m = re.search(r'(?:\u0642\u064a\u0645\u0629\s+\u062f\u0641\u062a\u0631\u064a\u0629|\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629)\s+' + NUM, s)
+            if base_m and num(base_m.group(1)):
+                out.append(('book_x', bm.group(1), price / num(base_m.group(1)), 'value'))
+            else:
+                out.append(('book_x_unread', bm.group(1), None, 'unread'))
         # distance above a scenario the sentence prints as the base
         for sm in re.finditer(r'\u0645\u0646\s+\u0627\u0644\u062d\u0627\u0644\u0629\s+\u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629\s*\(' + NUM + r'[^)]*\)\s*\u0628\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%', s):
             base = num(sm.group(1))
@@ -144,7 +161,7 @@ def main(root, quiet=False):
     for p in glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json')):
         d = json.load(open(p))
         cards[d.get('code') or os.path.basename(p)[:-5]] = d
-    ok, bad, noprice, unchecked = [], [], [], 0
+    ok, bad, noprice, unchecked, unreadp = [], [], [], 0, []
     for p in pages:
         code = os.path.basename(p)[:-5]
         d = json.load(open(p))
@@ -155,6 +172,7 @@ def main(root, quiet=False):
             continue
         pdate = card_price_date(card)
         problems = []
+        unread = []
         seen = 0
 
         def structured(o, path):
@@ -196,7 +214,9 @@ def main(root, quiet=False):
             elif isinstance(o, str) and (SAL in o or '\u0633\u0639\u0631 \u0645\u0633\u062c\u0644' in o or '\u0639\u0644\u0649 \u0633\u0639\u0631' in o):   # the two shapes below do not say السعر
                 for what, printed, expected, kind in check_text(o, price, pdate, code):
                     seen += 1
-                    if kind == 'date':
+                    if kind == 'unread':
+                        unread.append((path, what, printed, o[:160]))
+                    elif kind == 'date':
                         problems.append((path, what, printed, expected))
                     elif not same(num(expected), printed):
                         problems.append((path, what, printed, expected))
@@ -206,6 +226,8 @@ def main(root, quiet=False):
             continue
         if problems:
             bad.append((code, price, problems))
+        elif unread:
+            unreadp.append((code, price, unread))
         else:
             ok.append(code)
     if not quiet:
@@ -214,16 +236,27 @@ def main(root, quiet=False):
             for path, what, printed, expected in problems[:6]:
                 print('   %-34s %-13s printed %-12s expected %s' % (path.replace('.stocks.' + code, ''), what, printed,
                       ('%.6f' % expected).rstrip('0').rstrip('.') if isinstance(expected, float) else expected))
+        for code, price, unread in unreadp:
+            print('UNREAD %s (card price %s): %d sentence(s) the check could not read, so it cannot vouch for them' % (code, price, len(unread)))
+            for path, what, printed, text in unread[:3]:
+                print('   %-34s %-13s printed %-12s  %s' % (path.replace('.stocks.' + code, ''), what, printed, text[:90]))
         for code in noprice:
             print('INFO %s: no price sentence in the page' % code)
     n_bad_fig = sum(len(p[2]) for p in bad)
-    print('pages %d, with a price sentence %d, pass %d, fail %d, no price sentence %d, disagreeing figures %d'
-          % (len(pages), len(pages) - len(noprice), len(ok), len(bad), len(noprice), n_bad_fig))
+    print('pages %d, with a price sentence %d, pass %d, fail %d, unread %d, no price sentence %d, disagreeing figures %d'
+          % (len(pages), len(pages) - len(noprice), len(ok), len(bad), len(unreadp), len(noprice), n_bad_fig))
     if bad:
         worst = sorted(bad, key=lambda x: -len(x[2]))[:3]
         for code, price, problems in worst:
             print('WORST %s: %d disagreeing figures, card price %s' % (code, len(problems), price))
-    return 1 if bad else 0
+    # A page whose sentence this check could not read is not clean: the population is the page, and a sentence that
+    # leaves the population is a sentence nobody checked. It fails beside the disagreeing figures rather than instead
+    # of them, and it is counted separately so the two cannot be confused for each other.
+    # 1 = a figure disagrees with its card and the page is wrong. 2 = nothing disagrees but some sentence could not be
+    # read, so the check cannot vouch for it. Two codes, because they call for different actions: a disagreement is a
+    # repair, an unread sentence is a parser to widen, and collapsing them into one exit code makes the second look like
+    # the first and blocks a data path over a limitation of this file.
+    return 1 if bad else (2 if unreadp else 0)
 
 
 if __name__ == '__main__':
