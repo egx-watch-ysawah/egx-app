@@ -117,7 +117,13 @@ def main():
             continue
         bdate, bclose = str(bars[-1][0]), float(bars[-1][4])
         cdate = str(d.get('price_date') or '')
-        if cdate == bdate:
+        # A RESTATEMENT CHANGES THE PRICE AT A DATE THE CARD ALREADY CARRIES (main, 25 December 2026). The skip below
+        # compared dates only, so when corporate_action_restate rewrote EASB's 2026-12-16 close from 5.47 to 4.376 the
+        # card kept 5.47 at that same date and nothing re-synced it: the correction reached the store and stopped there,
+        # and a released card printed the pre-action price for a day with nothing red. Same date, different close is a
+        # card that has to move.
+        _cp = d.get('price')
+        if cdate == bdate and not (isinstance(_cp, (int, float)) and abs(float(_cp) - bclose) > 1e-9):
             continue
         old_price, old_date = d.get('price'), cdate or None
         raw = open(f, 'rb').read()

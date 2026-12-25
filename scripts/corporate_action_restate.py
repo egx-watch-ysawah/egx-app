@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """corporate_action_restate.py: carry a store's bars before a corporate action's ex-date into post-action units.
 
+A RESTATEMENT IS NOT DONE WHEN THE STORE IS RESTATED (main, 25 December 2026). It is done when every surface that printed
+the old units prints the new ones. EASB on 24 December is the case: the store was restated 5.47 -> 4.376 on 2026-12-16 and
+its card kept printing 5.47 at that same date for a day, because price_only_sync skipped a card whose price_date matched
+the store's bar date and never compared the prices. Nothing was red. The restater's own record says what it moved; what
+carries it to the cards is price_only_sync's same-date case, and a restatement that changes a close is not finished until
+that has run.
+
 A free-share distribution multiplies the share count, so a bar from before the ex-date is in different units from one
 after it: its price is too high by the factor and its volume too low. Left alone, the series has a cliff at the ex-date and
 every indicator that crosses it (5, 20 and 60 day changes, RSI, ATR, relative volume) reports a move that never happened.
