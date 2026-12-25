@@ -4,6 +4,17 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-25 — Two records of one fact, one updated: the store advanced and its manifest row stayed behind
+
+The per-code repair wrote `store/COSG.json` to 2026-12-24 and left COSG's row in `store/manifest.json` on 2026-12-21, so
+`backfill_behind` still reported the code behind and the count could never go down — a store that had advanced and a
+record that said it had not. Fixed in ed2d674f (the manifest row is rebuilt from the store file for every code the repair
+touches). The same shape appeared twice more the same day: EASB's store was restated 5.47 -> 4.376 and its card kept
+printing 5.47 for a day because `price_only_sync` compared dates and never prices (fixed in e6499eb5), and MPRC's card
+printed a band on an EPS base dated before a re-basing the source had already applied. **The class is the one to watch:
+one fact, two records, one of them written by a different code path.** Any writer that updates a value must be asked
+which other file already holds it.
+
 ## 2026-12-24 — A build that died before the settle left its date stamp behind, and the gate read the stamp as proof it had finished
 
 The site has been in two states at once and both were presented as the same session: the cards are current to 23 December
