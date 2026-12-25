@@ -87,12 +87,26 @@ def main():
         ca = (json.load(open(os.path.join(root, 'fairvalue/corporate_actions.json'), encoding='utf8')).get('rows') or {})
     except Exception:
         ca = {}
+    holes = set()
+    try:
+        for h in (json.load(open(os.path.join(root, 'fairvalue/source_holes.json'), encoding='utf8')).get('rows') or []):
+            if h.get('code') and h.get('session'):
+                holes.add((h['code'], h['session']))
+    except Exception:
+        holes = set()
     fetch = {}
     if a.fetch and os.path.exists(a.fetch):
         try:
             fetch = (json.load(open(a.fetch, encoding='utf8')) or {}).get('rows') or {}
         except Exception:
-            fetch = {}
+            holes = set()
+    try:
+        for h in (json.load(open(os.path.join(root, 'fairvalue/source_holes.json'), encoding='utf8')).get('rows') or []):
+            if h.get('code') and h.get('session'):
+                holes.add((h['code'], h['session']))
+    except Exception:
+        holes = set()
+    fetch = {}
     only = {c.strip().upper() for c in a.codes.split(',') if c.strip()}
     out = []
     for r in man.get('rows', []):
@@ -107,7 +121,12 @@ def main():
         rec = {'code': c, 'store_ends': as_of, 'gap_sessions': len(gap), 'gap_from': gap[0], 'gap_to': gap[-1],
                'verdict': 'walk', 'why': '', 'fetch_bars': min(200, len(gap) + 6)}
         row = ca.get(c)
-        if row and str(row.get('ex_date') or '') in gap:
+        if (c, gap[0]) in holes:
+            # A NAMED HOLE IS NOT WALKED TOWARD (main, 25 December 2026). Both sources were asked for this session and
+            # neither holds a bar, so retrying it every run is a loop that cannot terminate. The count of these lives in
+            # fairvalue/source_holes.json, where it is a number rather than a silence.
+            rec.update(verdict='stop', why='no_source_holds_%s' % gap[0])
+        elif row and str(row.get('ex_date') or '') in gap:
             rec.update(verdict='stop', why='adjustment_recorded_on_%s_factor_%s' % (row.get('ex_date'), row.get('factor')))
         elif c in fetch and units_change(root, c, fetch[c]) is not None:
             # BEFORE the disclosure probe and before the walk: a code whose series is in different units from the source
