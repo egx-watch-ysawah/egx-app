@@ -86,6 +86,20 @@ class CorporateActions(unittest.TestCase):
         finally:
             shutil.rmtree(root)
 
+    def test_easb_is_the_free_share_disclosure_of_2_december(self):
+        # EASB's gap begins at its ex-date: the store ends 16 December and the 17th is the ex-date of a 1-for-4
+        # free-share distribution. The row exists because the disclosure exists (EGX news-search, secId 4, 2 Dec 2026),
+        # not because the price fell, and the factor is the ratio the disclosure prints.
+        row = L.corporate_actions(HERE)["EASB"]
+        self.assertEqual(row["ex_date"], "2026-12-17")
+        self.assertEqual(row["factor"], 1.25)
+        self.assertEqual(row["kind"], "free_shares")
+        self.assertEqual(row["last_entitlement"], "2026-12-16")
+        self.assertEqual(L.ca_factor(row, "2026-12-16"), 1.25)   # a bar before the ex-date is in old shares
+        self.assertEqual(L.ca_factor(row, "2026-12-17"), 1.0)    # on the ex-date it is already post-action
+        # 5.47 pre-ex / 1.25 = 4.376, against the 4.18 the fetch returned: -4.5%, not the -23.6% the repair refused
+        self.assertLess(abs(4.18 / (5.47 / 1.25) - 1), 0.12)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
