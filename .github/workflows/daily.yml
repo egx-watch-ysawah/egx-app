@@ -45,6 +45,7 @@ jobs:
       published: ${{ steps.pub.outputs.published }}
       store_as_of: ${{ steps.storeasof.outputs.as_of }}
       reports_failed: ${{ steps.reports.outputs.failed }}
+      gate_crashes: ${{ steps.reports.outputs.crashes }}
     steps:
       - uses: actions/checkout@v4
       # ONLY A DATA SET COMMITTED AS PUBLISHABLE MAY PUBLISH (main, 24 December 2026). First, before anything is built or
@@ -209,8 +210,19 @@ jobs:
           python3 test_jump_events.py || fail=1
           ./node_modules/.bin/tsx test_v95_srcschunk.mts || fail=1
           [ "$fail" = 0 ]
-      - name: "A page's price must be one the app holds (blocks the publish: a figure proved wrong)"
-        run: python3 test_page_price_vs_slim.py
+      # A VERDICT BLOCKS, A CRASH REPORTS (main, 25 December 2026). If the price checker crashes we do not know whether
+      # the page text agrees with the app - but we DO know the store is today's, because publish_guard compares as_of_max
+      # against the last completed session and the settlement rule refuses a pre-settlement bar on all five writers. So a
+      # crash here means unchecked page text over checked prices, and holding the site would trade a certain harm (a
+      # reader on yesterday's prices) for an uncertain one. The wrapper keeps the two apart; the verdict step below is
+      # what makes a verdict block, and the collector counts the crashes so a broken checker is loud rather than silent.
+      - name: "A page's price must be one the app holds (a verdict blocks the publish; a crash reports)"
+        id: pricegate
+        continue-on-error: true
+        run: python3 scripts/gate_run.py --class numbers --name "page price against the app" -- python3 test_page_price_vs_slim.py
+      - name: The page-price gate's verdict (a verdict holds the publish; a crash does not)
+        if: always()
+        run: python3 scripts/gate_run.py --verdict numbers
       # A green run is not a publish. On 15 Dec 2026 the 09:08Z build ran with event workflow_run, so every data step above
       # was skipped, nothing was committed, the tree it was handed was redeployed and the run recorded success: index.html
       # got a new Last-Modified, the ready list did not move, and the conclusion said nothing was wrong. A run that skips its
@@ -280,9 +292,14 @@ jobs:
               printf -- '- %s: %s\n' "$nm" "$oc" >> /tmp/reports_rows.txt
             fi
           done
-          { echo '### Reports-class gates (they report; they do not hold the publish)'; cat /tmp/reports_rows.txt; echo "failed: $fail of 6"; } >> "$GITHUB_STEP_SUMMARY"
-          echo "reports-class gates: 6 ran, $fail failed, 0 held the publish"
+          crashes=0
+          if [ -f gate_ledger.jsonl ]; then
+            crashes=$(python3 -c "import json;print(sum(1 for l in open('gate_ledger.jsonl') if l.strip() and json.loads(l).get('verdict')=='crash'))")
+          fi
+          { echo '### Reports-class gates (they report; they do not hold the publish)'; cat /tmp/reports_rows.txt; echo "failed: $fail of 6"; echo "gates that crashed (reported, publish not held): $crashes"; } >> "$GITHUB_STEP_SUMMARY"
+          echo "reports-class gates: 6 ran, $fail failed, 0 held the publish; gates that crashed: $crashes"
           echo "failed=$fail" >> "$GITHUB_OUTPUT"
+          echo "crashes=$crashes" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -319,7 +336,7 @@ jobs:
     # THE FOURTH CASE, and it is the one the split creates (25 December 2026): a build that published and whose
     # reports-class gates failed. The job is green on purpose - the publish was not held - so neither failure() nor the
     # published-nothing case fires, and without this clause a shape fault would reach nobody.
-    if: ${{ always() && (needs.build.result == 'failure' || needs.build.result == 'skipped' || (needs.build.result == 'success' && (needs.build.outputs.published == 'false' || (needs.build.outputs.reports_failed != '' && needs.build.outputs.reports_failed != '0')))) }}
+    if: ${{ always() && (needs.build.result == 'failure' || needs.build.result == 'skipped' || (needs.build.result == 'success' && (needs.build.outputs.published == 'false' || (needs.build.outputs.reports_failed != '' && needs.build.outputs.reports_failed != '0') || (needs.build.outputs.gate_crashes != '' && needs.build.outputs.gate_crashes != '0')))) }}
     runs-on: ubuntu-latest
     env:
       # gh has no git remote here: this job never checks out, so without GH_REPO every gh issue command dies with
@@ -372,11 +389,11 @@ jobs:
               echo "The site is still serving: ${LIVE:-could not read the live page}"
               echo
               echo "Nothing was published and readers are on the previous build. The red that caused this is the upstream run named above, and failure-alarm files it against that workflow separately; this issue exists so the skipped build is not silent as well."
-            elif [ "${{ needs.build.result }}" = "success" ] && [ "${{ needs.build.outputs.reports_failed }}" != "" ] && [ "${{ needs.build.outputs.reports_failed }}" != "0" ]; then
+            elif [ "${{ needs.build.result }}" = "success" ] && { { [ "${{ needs.build.outputs.reports_failed }}" != "" ] && [ "${{ needs.build.outputs.reports_failed }}" != "0" ]; } || { [ "${{ needs.build.outputs.gate_crashes }}" != "" ] && [ "${{ needs.build.outputs.gate_crashes }}" != "0" ]; }; }; then
               # THE SPLIT'S OWN OUTCOME (25 December 2026): the publish happened and a shape gate failed. The wording
               # below would be wrong for it - the site IS on the new build - so it gets its own branch rather than
               # reading as a withheld publish.
-              echo "Failing steps: ${{ needs.build.outputs.reports_failed }} reports-class gate(s) failed and the publish was not held. The run's step summary names them."
+              echo "Failing steps: ${{ needs.build.outputs.reports_failed }} reports-class gate(s) failed and ${{ needs.build.outputs.gate_crashes }} gate(s) crashed; the publish was not held. The run's step summary names them."
               echo "The site is serving the build this run made: ${LIVE:-could not read the live page}"
               echo
               echo "This is the split working: a wording or shape fault is red in the run, the data still publishes, and it is reported here so nobody has to find it in a log. Nothing is withheld and nothing is blocked."
@@ -390,7 +407,7 @@ jobs:
           cat /tmp/build-failure.md >> "$GITHUB_STEP_SUMMARY"
           if [ "$GREEN_EMPTY" = "true" ]; then TITLE="A build published nothing: the site is on the previous build"
           elif [ "${{ needs.build.result }}" = "skipped" ]; then TITLE="A build was skipped: the site is on the previous build"
-          elif [ "${{ needs.build.result }}" = "success" ] && [ "${{ needs.build.outputs.reports_failed }}" != "" ] && [ "${{ needs.build.outputs.reports_failed }}" != "0" ]; then TITLE="A shape gate failed and the build published: the fault is reported, the site moved"
+          elif [ "${{ needs.build.result }}" = "success" ] && { { [ "${{ needs.build.outputs.reports_failed }}" != "" ] && [ "${{ needs.build.outputs.reports_failed }}" != "0" ]; } || { [ "${{ needs.build.outputs.gate_crashes }}" != "" ] && [ "${{ needs.build.outputs.gate_crashes }}" != "0" ]; }; }; then TITLE="A shape gate failed and the build published: the fault is reported, the site moved"
           else TITLE="A build went red: the site is on the previous build"; fi
           gh label create build-failure --color B60205 --description "A build went red or published nothing and the site is on the previous one" --force >/dev/null 2>&1 || true
           EXISTING=$(gh issue list --label build-failure --state open --json number --jq '.[0].number // empty')

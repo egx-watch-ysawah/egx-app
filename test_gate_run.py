@@ -82,8 +82,22 @@ for w in wired:
     if not hit: mismatch.append((w['name'], 'no table row names ' + os.path.basename(w['script'])))
     elif hit[0]['class'] != w['class']: mismatch.append((w['name'], 'table says ' + hit[0]['class'] + ', wrapper runs ' + w['class']))
 t('G13 every wired gate has a table row with the same class and the script it ran', not mismatch, mismatch)
-unwired = [r for r in rows if r['class'] in ('numbers', 'reports') and not any(w['file'] == r['file'] and (os.path.basename(w['script']) in r['gate'] or w['name'].lower() in r['gate'].lower()) for w in wired)]
-print('unwired: %d of %d numbers/reports rows do not run through the wrapper yet' % (len(unwired), len([r for r in rows if r['class'] in ('numbers', 'reports')])))
+# A ROW THAT GROWS WITHOUT A STEP IS A MISMATCH, NOT A BIGGER DENOMINATOR (main, 25 December 2026). The count used to be
+# taken over every row in the table, so a row naming a gate no workflow runs would have made the unwired fraction look
+# better rather than worse. Each row is now resolved to a line in its own workflow through the same locator that writes
+# the line column, a row that does not resolve fails, and the count is taken over the rows that do.
+import importlib.util
+_spec = importlib.util.spec_from_file_location('gate_sort_gen', os.path.join(HERE, 'scripts', 'gate_sort_gen.py'))
+GS = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(GS)
+_cache = {}
+_unresolved = []
+for r in rows:
+    if r['file'] not in _cache: _cache[r['file']] = GS.workflow_lines(r['file'])
+    if GS.locate(r['gate'], _cache[r['file']]) is None: _unresolved.append((r['file'], r['gate']))
+t('G14 every table row resolves to a step in its workflow', not _unresolved, _unresolved)
+live = [r for r in rows if r['class'] in ('numbers', 'reports') and GS.locate(r['gate'], _cache[r['file']]) is not None]
+unwired = [r for r in live if not any(w['file'] == r['file'] and (os.path.basename(w['script']) in r['gate'] or w['name'].lower() in r['gate'].lower()) for w in wired)]
+print('unwired: %d of %d numbers/reports rows do not run through the wrapper yet' % (len(unwired), len(live)))
 
 print('%d PASS / %d FAIL' % (13 - bad, bad) if False else ('ALL PASS' if bad == 0 else 'FAILED %d' % bad))
 sys.exit(1 if bad else 0)
