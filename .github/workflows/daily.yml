@@ -44,6 +44,7 @@ jobs:
     outputs:
       published: ${{ steps.pub.outputs.published }}
       store_as_of: ${{ steps.storeasof.outputs.as_of }}
+      reports_failed: ${{ steps.reports.outputs.failed }}
     steps:
       - uses: actions/checkout@v4
       # ONLY A DATA SET COMMITTED AS PUBLISHABLE MAY PUBLISH (main, 24 December 2026). First, before anything is built or
@@ -107,9 +108,18 @@ jobs:
             sleep 5
           done
           echo "push failed 3 times"; exit 1
-      - name: Ready list and page files must match, first check (fails the build, names the codes)
+      # REPORTS-CLASS GATES DO NOT HOLD THE PUBLISH (main, 25 December 2026). The split's whole point is that a wording
+      # or shape fault fails loudly and the data still publishes. These steps used to fail the JOB, and a failed job is
+      # a skipped deploy: the data sat on main and the reader got the previous build, which is the mixed state the split
+      # exists to prevent, seen from the other side. They still run, still fail, and are still red in the run; they no
+      # longer decide whether the site moves. The collector below says which failed and the alarm reads its count.
+      - name: Ready list and page files must match, first check (reports; does not hold the publish)
+        id: ready1
+        continue-on-error: true
         run: python3 test_ready_pages.py . ${{ github.event_name == 'push' && '--allow-unlisted' || '' }}
-      - name: A ready page must not lose a section its peers carry (fails the build, names the code and the key)
+      - name: A ready page must not lose a section its peers carry (reports; does not hold the publish)
+        id: sections1
+        continue-on-error: true
         run: python3 test_page_sections.py .
       # The two shape checks that used to sit above the refresh now sit below the data commit: a ready-list mismatch
       # or a missing section is a shape fault, and on 18 Dec 2026 they could still stop the refresh commit. They run
@@ -169,23 +179,38 @@ jobs:
             sleep 5
           done
           echo "index push failed 3 times"; exit 1
-      - name: Ready list and page files must match, second check on the tree about to be built (the data refresh and rebases can change it)
+      - name: Ready list and page files must match, second check on the tree about to be built (reports; does not hold the publish)
+        id: ready2
+        continue-on-error: true
         run: python3 test_ready_pages.py . ${{ github.event_name == 'push' && '--allow-unlisted' || '' }}
-      - name: Page sections, second check on the tree about to be built
+      - name: Page sections, second check on the tree about to be built (reports; does not hold the publish)
+        id: sections2
+        continue-on-error: true
         run: python3 test_page_sections.py .
-      - name: Every ready code must draw a decision card (fails the build, names the codes)
+      - name: Every ready code must draw a decision card (reports; does not hold the publish)
+        id: cards
+        continue-on-error: true
         run: python3 scripts/check_decision_cards.py .
       - run: pip install pillow && python make_icons.py
       - run: npm install && npm run build
       # Three suites belong to the build rather than to the card gate: two read generated files and one reads the chunks this
       # build has just written, so they can only run here, after the build. They are gates and not warnings: a red line that lets
       # the build publish is decoration (Main, 13 Dec 2026). Each one is green on a clean worktree with a fresh build.
-      - name: "Build-step suites (fail the build): card status wiring, jump events, source chunks"
+      # A NUMBERS GATE WAS RIDING INSIDE A REPORTS STEP (main, 25 December 2026). This step ran four suites and the gate
+      # table named three: test_page_price_vs_slim asserts a page's price against the app's, which is a figure proved
+      # wrong - the same invariant close-build 7a3 carries as numbers - and it was being carried by a step classed
+      # reports. It now has its own step and keeps blocking the publish. The three shape suites report.
+      - name: "Build-step shape suites (report: wiring and chunks, not a figure on a page)"
+        id: buildsuites
+        continue-on-error: true
         run: |
-          python3 test_card_status_wiring.py
-          python3 test_jump_events.py
-          python3 test_page_price_vs_slim.py
-          ./node_modules/.bin/tsx test_v95_srcschunk.mts
+          fail=0
+          python3 test_card_status_wiring.py || fail=1
+          python3 test_jump_events.py || fail=1
+          ./node_modules/.bin/tsx test_v95_srcschunk.mts || fail=1
+          [ "$fail" = 0 ]
+      - name: "A page's price must be one the app holds (blocks the publish: a figure proved wrong)"
+        run: python3 test_page_price_vs_slim.py
       # A green run is not a publish. On 15 Dec 2026 the 09:08Z build ran with event workflow_run, so every data step above
       # was skipped, nothing was committed, the tree it was handed was redeployed and the run recorded success: index.html
       # got a new Last-Modified, the ready list did not move, and the conclusion said nothing was wrong. A run that skips its
@@ -231,6 +256,33 @@ jobs:
         env:
           PUBLISH_GUARD_DATA_STEPS: ${{ steps.refresh.outcome }}
         run: python3 scripts/gate_run.py --class numbers --name "publish guard" -- python3 scripts/publish_guard.py .
+      # THE COUNT, SAID IN THE RUN RATHER THAN REMEMBERED HERE (main, 25 December 2026): how many reports-class gates
+      # ran, how many failed, and that none of them held the publish. The alarm reads this output, because a report
+      # nobody is told about is the decoration the split was written against.
+      - name: Reports that did not block this publish
+        id: reports
+        if: always()
+        env:
+          READY1: ${{ steps.ready1.outcome }}
+          SECTIONS1: ${{ steps.sections1.outcome }}
+          READY2: ${{ steps.ready2.outcome }}
+          SECTIONS2: ${{ steps.sections2.outcome }}
+          CARDS: ${{ steps.cards.outcome }}
+          SUITES: ${{ steps.buildsuites.outcome }}
+        run: |
+          fail=0
+          : > /tmp/reports_rows.txt
+          for pair in "ready list, first check:$READY1" "page sections, first check:$SECTIONS1" "ready list, second check:$READY2" "page sections, second check:$SECTIONS2" "decision cards:$CARDS" "build-step shape suites:$SUITES"; do
+            nm="${pair%%:*}"; oc="${pair##*:}"
+            if [ "$oc" = "failure" ]; then
+              fail=$((fail+1)); printf -- '- %s: FAILED, reported, publish not held\n' "$nm" >> /tmp/reports_rows.txt
+            else
+              printf -- '- %s: %s\n' "$nm" "$oc" >> /tmp/reports_rows.txt
+            fi
+          done
+          { echo '### Reports-class gates (they report; they do not hold the publish)'; cat /tmp/reports_rows.txt; echo "failed: $fail of 6"; } >> "$GITHUB_STEP_SUMMARY"
+          echo "reports-class gates: 6 ran, $fail failed, 0 held the publish"
+          echo "failed=$fail" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -264,7 +316,10 @@ jobs:
     # issue; the same state on a dispatch or on the cron is a fault, because a human or the schedule asked for a build
     # and got nothing, and it files the issue.
     needs: build
-    if: ${{ always() && (needs.build.result == 'failure' || needs.build.result == 'skipped' || (needs.build.result == 'success' && needs.build.outputs.published == 'false')) }}
+    # THE FOURTH CASE, and it is the one the split creates (25 December 2026): a build that published and whose
+    # reports-class gates failed. The job is green on purpose - the publish was not held - so neither failure() nor the
+    # published-nothing case fires, and without this clause a shape fault would reach nobody.
+    if: ${{ always() && (needs.build.result == 'failure' || needs.build.result == 'skipped' || (needs.build.result == 'success' && (needs.build.outputs.published == 'false' || (needs.build.outputs.reports_failed != '' && needs.build.outputs.reports_failed != '0')))) }}
     runs-on: ubuntu-latest
     env:
       # gh has no git remote here: this job never checks out, so without GH_REPO every gh issue command dies with
@@ -317,6 +372,14 @@ jobs:
               echo "The site is still serving: ${LIVE:-could not read the live page}"
               echo
               echo "Nothing was published and readers are on the previous build. The red that caused this is the upstream run named above, and failure-alarm files it against that workflow separately; this issue exists so the skipped build is not silent as well."
+            elif [ "${{ needs.build.result }}" = "success" ] && [ "${{ needs.build.outputs.reports_failed }}" != "" ] && [ "${{ needs.build.outputs.reports_failed }}" != "0" ]; then
+              # THE SPLIT'S OWN OUTCOME (25 December 2026): the publish happened and a shape gate failed. The wording
+              # below would be wrong for it - the site IS on the new build - so it gets its own branch rather than
+              # reading as a withheld publish.
+              echo "Failing steps: ${{ needs.build.outputs.reports_failed }} reports-class gate(s) failed and the publish was not held. The run's step summary names them."
+              echo "The site is serving the build this run made: ${LIVE:-could not read the live page}"
+              echo
+              echo "This is the split working: a wording or shape fault is red in the run, the data still publishes, and it is reported here so nobody has to find it in a log. Nothing is withheld and nothing is blocked."
             else
               echo "Failing step: ${STEP:-unknown}"
               echo "The site is still serving: ${LIVE:-could not read the live page}"
@@ -327,6 +390,7 @@ jobs:
           cat /tmp/build-failure.md >> "$GITHUB_STEP_SUMMARY"
           if [ "$GREEN_EMPTY" = "true" ]; then TITLE="A build published nothing: the site is on the previous build"
           elif [ "${{ needs.build.result }}" = "skipped" ]; then TITLE="A build was skipped: the site is on the previous build"
+          elif [ "${{ needs.build.result }}" = "success" ] && [ "${{ needs.build.outputs.reports_failed }}" != "" ] && [ "${{ needs.build.outputs.reports_failed }}" != "0" ]; then TITLE="A shape gate failed and the build published: the fault is reported, the site moved"
           else TITLE="A build went red: the site is on the previous build"; fi
           gh label create build-failure --color B60205 --description "A build went red or published nothing and the site is on the previous one" --force >/dev/null 2>&1 || true
           EXISTING=$(gh issue list --label build-failure --state open --json number --jq '.[0].number // empty')

@@ -8,20 +8,24 @@ behaves like reports; **precondition** decides whether the run may start, stops 
 is therefore never a statement about data. `scripts/gate_run.py` is the wrapper that keeps numbers, reports and crashes
 apart; a precondition runs before the wrapper's ledger exists at all.
 
-26 gates: 12 numbers, 12 reports, 2 preconditions. The line column is generated: `python3 scripts/gate_sort_gen.py` rewrites it from the
+27 gates: 13 numbers, 12 reports, 2 preconditions. **Reports-class gates that can currently hold a deploy: 0 of 12.** Every
+one of them is `continue-on-error` and reports into the run summary, and the deploy alarm reads the count - a shape fault
+is red in the run and the data still publishes, which is the rule (main, 25 December 2026). Until that date six of them
+failed the daily build outright, so a wording fault left the data on main and the reader on the previous build. The line column is generated: `python3 scripts/gate_sort_gen.py` rewrites it from the
 workflows, and `--check` fails when it has drifted. A line typed by hand is a line that is wrong by the next insertion.
 
 | file | line | gate | class | why |
 | --- | --- | --- | --- | --- |
-| `.github/workflows/daily.yml` | 57 | scripts/publish_marker.py (with its own tests) | precondition | a deploy may publish only a data set its own commit blessed, and the marker also remembers which store session was ever checked (2b writes committed-and-unchecked, 6b upgrades to checked): a claim about the tree's provenance, decided before anything is built, and the one gate that separates a red card side from a red data side |
-| `.github/workflows/daily.yml` | 111 | test_ready_pages.py (first check) | reports | ready list vs page files: shape/hygiene |
-| `.github/workflows/daily.yml` | 113 | test_page_sections.py (first check) | reports | a page lost a section its peers carry: shape |
-| `.github/workflows/daily.yml` | 173 | test_ready_pages.py (second check) | reports | same gate, on the tree about to be built |
-| `.github/workflows/daily.yml` | 175 | test_page_sections.py (second check) | reports | same gate, on the tree about to be built |
-| `.github/workflows/daily.yml` | 177 | scripts/check_decision_cards.py | reports | a ready code draws no card: coverage, not a number |
-| `.github/workflows/daily.yml` | 183 | build-step suites (card status wiring, jump events, source chunks) | reports | wiring/assertions about shape, not a figure on a page |
+| `.github/workflows/daily.yml` | 58 | scripts/publish_marker.py (with its own tests) | precondition | a deploy may publish only a data set its own commit blessed, and the marker also remembers which store session was ever checked (2b writes committed-and-unchecked, 6b upgrades to checked): a claim about the tree's provenance, decided before anything is built, and the one gate that separates a red card side from a red data side |
+| `.github/workflows/daily.yml` | 119 | test_ready_pages.py (first check) | reports | ready list vs page files: shape/hygiene; continue-on-error, does not hold the publish |
+| `.github/workflows/daily.yml` | 123 | test_page_sections.py (first check) | reports | a page lost a section its peers carry: shape; continue-on-error, does not hold the publish |
+| `.github/workflows/daily.yml` | 185 | test_ready_pages.py (second check) | reports | same gate, on the tree about to be built; continue-on-error, does not hold the publish |
+| `.github/workflows/daily.yml` | 189 | test_page_sections.py (second check) | reports | same gate, on the tree about to be built; continue-on-error, does not hold the publish |
+| `.github/workflows/daily.yml` | 193 | scripts/check_decision_cards.py | reports | a ready code draws no card: coverage, not a number; continue-on-error, does not hold the publish |
+| `.github/workflows/daily.yml` | 203 | build-step suites (card status wiring, jump events, source chunks) | reports | wiring/assertions about shape, not a figure on a page; continue-on-error, does not hold the publish. It ran FOUR suites and this row named three: the fourth was the price suite below, a numbers gate riding inside a reports step until 25 December 2026 |
+| `.github/workflows/daily.yml` | 213 | test_page_price_vs_slim.py (a page's price must be one the app holds) | numbers | a page prints a price the app does not hold: a figure proved wrong, the same invariant close-build 7a3 carries as numbers. It blocked the publish inside a reports step before 25 December 2026, and the table did not name it |
 | `.github/workflows/daily.yml` | 141 | scripts/card_number_basis_check.py | reports | a sentence prints a figure its card does not carry: wording; already reports (|| true) |
-| `.github/workflows/daily.yml` | 225 | scripts/publish_guard.py | numbers | the published data must not be older than the last completed session: a claim about the data itself |
+| `.github/workflows/daily.yml` | 250 | scripts/publish_guard.py | numbers | the published data must not be older than the last completed session: a claim about the data itself |
 | `.github/workflows/close-build.yml` | 61 | close_build_gate.py | precondition | decides whether the run may start: trading day, time, not built yet, scan present, no open block issue. Not a statement about data and not a report; it stops the run before anything exists to publish, which is the correct behaviour and stays as it is |
 | `.github/workflows/close-build.yml` | 139 | 2b. store closes only, before the analysis | numbers | the store commit gate: closes only, and it is the one that must not be wrong |
 | `.github/workflows/close-build.yml` | 208 | 2c2. the store's contract again, after the repair that rewrites it | numbers | the same contract as 2b, run again after the only step that rewrites the store: `store_extend_session` writes with `open(...,'w')`, so a crash in 2c can leave a truncated file on disk, steps 3-6 read it and 6b never commits `store/`. A half-written store stops the build here, before anything reads it |
