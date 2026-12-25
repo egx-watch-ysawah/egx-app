@@ -65,3 +65,5 @@ a hole-filler, and the next person to touch this should start from that sentence
 watch.
 
 **A new workflow that commits reader-facing data must be added to the `workflow_run` list in the same change that adds it.** The list cannot fail; a missing name is silent, and silence looks like a quiet day.
+
+**A change to `.github/workflows/**` or to `scripts/gate_sort_gen.py` regenerates `docs/GATE_SORT.md` in the same commit.** The table carries each gate's line number, so inserting one line above a gate moves every row below it. A workflow cannot close this half: the check has to see main, and a push reaches main before anything can run on it. The edit is the only place the two can be one act, so whoever edits a workflow runs `python3 scripts/gate_sort_gen.py` before committing. On 25 December the census line added to close-build step 7 shifted four rows, and the drift was found by the next check rather than by the edit.
