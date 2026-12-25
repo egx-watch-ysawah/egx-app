@@ -10,5 +10,39 @@
     "approved": "main, 25 December 2026"
    }
   }
- }
+ },
+ "checked_no_allowance": [
+  {
+   "code": "CPCI",
+   "session": "2026-12-16",
+   "move_pct": 12.2,
+   "volume_ratio": 4.0,
+   "disclosure_check": "EGX BFF news-search, 2026-12-13 to 2026-12-22: no item for CPCI",
+   "decision": "left on the guard - a 12.2 per cent move with no disclosure is unexplained, and an unexplained move is a finding rather than an inconvenience (main, 25 December 2026)"
+  },
+  {
+   "code": "EGREF",
+   "session": "2026-12-20",
+   "move_pct": 20.0,
+   "volume_ratio": 31.0,
+   "disclosure_check": "EGX BFF news-search, 2026-12-13 to 2026-12-22: no item for EGREF",
+   "decision": "left on the guard - 20 per cent on 31 times volume is what a disclosure looks like, and there is none, so it is either a data error or an event we cannot explain"
+  },
+  {
+   "code": "ELSH",
+   "session": "2026-12-20",
+   "move_pct": 12.2,
+   "volume_ratio": 2.8,
+   "disclosure_check": "EGX BFF news-search, 2026-12-13 to 2026-12-22: one item, 2026-12-21, «قرارات مجلس إدارة الشركة» - the day AFTER the move, and it names no distribution or entitlement",
+   "decision": "left on the guard - a board-resolutions notice dated after the move does not state the cause of it, and an allowance needs the disclosure to be the evidence"
+  },
+  {
+   "code": "TYCN",
+   "session": "2026-12-20",
+   "move_pct": 13.5,
+   "volume_ratio": 24.6,
+   "disclosure_check": "EGX BFF news-search, 2026-12-13 to 2026-12-22: no item for TYCN",
+   "decision": "left on the guard - see EGREF"
+  }
+ ]
 }
