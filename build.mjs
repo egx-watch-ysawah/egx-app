@@ -40,6 +40,23 @@ try {
   if (ahead.length) console.log('WARNING: store index row ahead of its store file, left as it is: ' + ahead.join(', '));
   if (!behind.length && !ahead.length) console.log('store index guard: every row matches its store file');
 } catch (e) { console.warn('WARNING: store index guard could not run: ' + e.message); }
+// THE SLIM IS DERIVED AT BUILD, NOT REMEMBERED (25 December 2026). GRCA's band was corrected in fairvalue/ranges.json and
+// the file the card actually reads - ranges_slim.json - kept the old one, so the correction landed in a file no reader
+// opens and the page drew 7.66 / 19.83 / 27.65 beside a corrected 7.51 / 19.43 / 27.09. A consistency check that notices
+// this a day later is the right shape in the wrong order: whatever serves the card now derives the slim in the same run,
+// and the two are compared after the regen, so a disagreement stops the build instead of shipping.
+{
+  const { execFileSync } = await import('child_process');
+  try { execFileSync('python3', ['scripts/slim_regen.py', '.'], { stdio: 'inherit' }); }
+  catch (e) { throw new Error('ranges_slim regen failed, refusing to serve a slim that may disagree with ranges.json: ' + e.message); }
+  const _R = JSON.parse(fs.readFileSync('fairvalue/ranges.json', 'utf8')).rows || {};
+  const _S = JSON.parse(fs.readFileSync('fairvalue/ranges_slim.json', 'utf8')).rows || {};
+  // an all-null band draws nothing and is not a band: FIRE, PRCL and RAKT carry that shape by design
+  const _b = (x) => { const r = x && x.range; return r && (r.low != null || r.base != null || r.high != null) ? [r.low, r.base, r.high].join('/') : 'none'; };
+  const _bad = Object.keys(_S).filter(c => _R[c] && _b(_R[c]) !== _b(_S[c]));
+  if (_bad.length) throw new Error('ranges_slim disagrees with ranges.json on the band for ' + _bad.length + ' code(s): ' + _bad.slice(0, 8).join(', ') + ' - refusing to build a page that would print one and read the other');
+  console.log('ranges_slim: regenerated from ranges.json, bands agree on ' + Object.keys(_S).length + ' rows');
+}
 if(fs.existsSync('idx'))fs.cpSync('idx','dist/idx',{recursive:true}); if(fs.existsSync('store'))fs.cpSync('store','dist/store',{recursive:true}); for(const f of ['ui_inputs.json','card_templates.json','market_multiple_cards.json','ranges_slim.json','card_status.json','short_sellable.json'])if(fs.existsSync('fairvalue/'+f)){fs.mkdirSync('dist/fairvalue',{recursive:true});fs.copyFileSync('fairvalue/'+f,'dist/fairvalue/'+f);} if(fs.existsSync('fundamentals.json'))fs.copyFileSync('fundamentals.json','dist/fundamentals.json'); if(fs.existsSync('fundamentals_rest.json'))fs.copyFileSync('fundamentals_rest.json','dist/fundamentals_rest.json'); if(fs.existsSync('studies_rest'))fs.cpSync('studies_rest','dist/studies_rest',{recursive:true});
 // card_templates split for the page: index.json (shared grammar and slots) plus rows/<CODE>.json (one card's row), byte-exact from the monolith the engineer ships.
 try { const { emitSplit } = await import('./scripts/split_card_templates.mjs'); const sp = emitSplit('fairvalue/card_templates.json', 'dist/fairvalue/card_templates'); console.log('card_templates split: ' + sp.codes + ' rows · index ' + sp.indexBytes + ' B · rows ' + sp.rowBytes + ' B'); } catch (e) { console.warn('WARNING: card_templates split not emitted: ' + e.message); }
