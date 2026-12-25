@@ -43,5 +43,13 @@ t('B7 a series that moves is not called a units change, and too few shared dates
   (BB.units_change(_store, 'TSTA', _moved), BB.units_change(_store, 'TSTA', _flat[:3])))
 t('B8 one bad print inside a re-based series does not hide it (MPRC: 39 of 40 dates on one ratio)',
   abs((BB.units_change(_store, 'TSTA', _one_bad) or 0) - 0.636) < 1e-9, BB.units_change(_store, 'TSTA', _one_bad))
+# 25 December 2026: a session both sources were asked for and neither holds is a NAMED HOLE, and the classifier stops the
+# code there instead of walking it toward a bar that does not exist. The count lives in fairvalue/source_holes.json.
+holes = json.load(open('fairvalue/source_holes.json'))['rows'] if os.path.exists('fairvalue/source_holes.json') else []
+_by = {h['code']: h['session'] for h in holes}
+t('B9 every recorded hole is named with a date and the sources that were asked', len(holes) >= 1 and all(h.get('session') and h.get('checked') for h in holes), holes[:1])
+_hit = [r for r in recs if _by.get(r['code'])]
+t('B10 a recorded hole stops the code with the session named, and is not walked',
+  bool(_hit) and all(r['verdict'] == 'stop' and r['why'] == 'no_source_holds_' + _by[r['code']] for r in _hit), [(r['code'], r['why']) for r in _hit])
 print('ALL PASS' if bad == 0 else 'FAILED %d' % bad)
 sys.exit(1 if bad else 0)
