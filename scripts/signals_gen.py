@@ -63,6 +63,13 @@ def flow_session_check(flow_last, need):
 MIN_COMPLETE = 0.9     # an official session counts as complete when at least this share of the codes that had a bar the session before also have one
 
 LOOK, VOLX, WIN, MOVE = 60, 3.0, 20, 0.05
+# THE VOLUME RULE NO LONGER OPENS AN ENTRY (Youssef, 25 December 2026, chatevent-01MAPGGXZD0000000000000000, on the study
+# in spark_threshold_test.py: 225 codes, 88,740 stock-sessions, baseline 48.6%, volume 51.5% and flat from 2.0x to 4.0x
+# against breakout's 55.9%). A spike on its own no longer puts a stock in the tab. It still counts where it always did
+# something: the combined rule needs the spike AND the breakout AND the traded value, and that rule is untouched. Sparks
+# already in the ledger under 'volspike' stay there and keep resolving - they are the evidence for the decision and the tab
+# shows them in their own group until they settle. 1 = the old behaviour, for a comparison run, never for a deploy.
+ENTRY_VOLSPIKE = os.environ.get('ENTRY_VOLSPIKE', '0') == '1'
 MIN_VALUE = 1_000_000
 MAX_MOVE = 0.12
 KIND_AR = {'breakout60': 'اختراق أعلى إقفال في 60 جلسة', 'rsi30': 'تشبع بيع (RSI تحت 30)'}
@@ -172,12 +179,13 @@ def events_at(bars, i):
     val20 = sum(c[j] * v[j] for j in range(i - WIN + 1, i + 1)) / WIN
     if c[i] > lvl and not (c[i - 1] > lvl_prev):
         out['breakout60'] = {'level': round(lvl, 4), 'vol_ratio': round(ratio, 2)}
-    if ratio >= VOLX and c[i] > c[i - 1] and ratio_prev < VOLX:
+    spike = ratio >= VOLX and c[i] > c[i - 1] and ratio_prev < VOLX
+    if spike and ENTRY_VOLSPIKE:
         out['volspike'] = {'level': None, 'vol_ratio': round(ratio, 2)}
     r = rsi_series(c)
     if r[i - 1] >= 30 and r[i] < 30:
         out['rsi30'] = {'level': None, 'vol_ratio': round(ratio, 2), 'rsi': round(r[i], 1)}
-    combo = 'breakout60' in out and 'volspike' in out and val20 >= MIN_VALUE
+    combo = 'breakout60' in out and spike and val20 >= MIN_VALUE   # the spike still decides the combined rule, whether or not it opens an entry of its own
     for k, e in out.items():
         e['price'] = c[i]; e['locked_combo'] = combo; e['avg_value20'] = round(val20)
     return out, None
