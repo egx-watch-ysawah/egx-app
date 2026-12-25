@@ -155,6 +155,11 @@ def check_text(text, price, pdate, code=None):
     return out
 
 
+# Exit-code switch, temporary by the owner's instruction (25 December 2026). See the condition beside the return at
+# the end of main(): flip this to True once a full pass reports unread 0.
+UNREAD_IS_FAILURE = False
+
+
 def main(root, quiet=False):
     pages = sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pages/*.json')))
     cards = {}
@@ -256,6 +261,17 @@ def main(root, quiet=False):
     # read, so the check cannot vouch for it. Two codes, because they call for different actions: a disagreement is a
     # repair, an unread sentence is a parser to widen, and collapsing them into one exit code makes the second look like
     # the first and blocks a data path over a limitation of this file.
+    # THE EXIT-2 BRANCH IS TEMPORARY. Condition for ending it, written here on 25 December 2026 at the owner's
+    # instruction so the trigger lives in the code and not in a message: on the first full pass over every page that
+    # reports unread 0, set UNREAD_IS_FAILURE = True (or delete the branch). After that an unread sentence exits 1
+    # exactly like a disagreement. The trigger is the unread count reaching zero on a full pass, nothing else, and
+    # there is no date at which it lapses on its own. Until then exit 2 stands, because a parser that cannot read a
+    # sentence must not stop the price writer.
+    if not unreadp and not UNREAD_IS_FAILURE and pages:
+        print('UNREAD 0 on a full pass: the exit-2 branch is now dead. Set UNREAD_IS_FAILURE = True in this file and '
+              'delete this notice (condition written 2026-12-25).')
+    if UNREAD_IS_FAILURE and unreadp:
+        return 1
     return 1 if bad else (2 if unreadp else 0)
 
 
