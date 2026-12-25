@@ -4,6 +4,8 @@ import { useProv } from './sigprov';
 import { heldEqualLine } from '../sigwords';
 import { useUnit } from './StockStatus';
 import { PrelimLink } from './PrelimSparks';
+import { inSessionNow } from '../feed';
+import { loadStoreIndex } from '../storeindex';
 
 // Home tab "إشارات": live ledger (signals_live_ledger.json) + past-evidence file (signals_tab.json). Nothing is computed here beyond layout.
 // Ledger: one entry per stock per signal event (first fire only). Counter = distinct stocks, worked, failed, pending: live only, starts at zero on launch.
@@ -32,6 +34,11 @@ const dm = (iso: string) => { const d = day(iso); return isNaN(+d) ? '' : d.toLo
 const dmy = (iso: string) => { const d = day(iso); return isNaN(+d) ? '' : d.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'numeric', year: 'numeric' }); };
 const news = (t: string) => { const x = String(t).replace(/اتعلنت/g, 'أعلنت'); const m = x.match(/\s*\(([^)]+)\)\s*$/); return m ? { txt: x.slice(0, m.index).trim(), src: m[1] } : { txt: x, src: '' }; };
 const Hit = ({ n, m5, b5, w20, b20, lead }: { n: number; m5?: number; b5?: number; w20: number; b20?: number; lead?: string }) => <div className="hs-hit">{lead ? <b>{lead} </b> : null}حصلت قبل كده في <b dir="ltr">{f0(n)}</b> حالة. {ok(m5) && ok(b5) ? <>السهم قفل 5% فوق أو تحت في أي إقفال خلال 5 جلسات في <b dir="ltr">{m5.toFixed(1)}%</b> من الحالات، وأي سهم عادي النسبة عنده <b dir="ltr">{b5.toFixed(1)}%</b>. </> : null}وخلال 20 جلسة: قفل عند 5% فوق قبل ما يقفل عند 5% تحت في <b dir="ltr">{w20.toFixed(1)}%</b> من الحالات{ok(b20) ? <>، وأي سهم عادي النسبة عنده <b dir="ltr">{b20.toFixed(1)}%</b></> : null}، وما نجحش في حوالي <b dir="ltr">{Math.round(100 - w20)}%</b>. ده وصف للماضي مش وعد.</div>;
+// The store index is the one file that carries every stock's own close and the date of that close, built from the same
+// store files and the same engine as the stock page (storeindex.ts). One fetch, shared by all 64 rows.
+let PS: Promise<any | null> | null = null;
+const loadSI = () => PS || (PS = loadStoreIndex());
+const useSI = () => { const [f, setF] = React.useState<any>(null); React.useEffect(() => { let on = true; loadSI().then(x => on && setF(x)); return () => { on = false; }; }, []); return f; };
 const get = (u: string) => fetch(u + '?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 let PL: Promise<Ledger | null> | null = null, PE: Promise<Ev | null> | null = null;
 export const loadLedger = (): Promise<Ledger | null> => PL || (PL = get('signals_live_ledger.json'));
@@ -134,13 +141,13 @@ function BuildLine({ ev, f }: { ev: Ev | null; f: Ledger | null | undefined }) {
     {tabFlowLabel ? <div style={{ marginTop: 4 }}>{tabFlowLabel}</div> : pv && pv.flowPaused && pv.flowLabel ? <div style={{ marginTop: 4 }}>{pv.flowLabel}</div> : null}
   </div>;
 }
-function ProvBlock({ ev }: { ev: Ev | null }) {
+function ProvBlock({ ev, srow }: { ev: Ev | null; srow: (c: string) => any }) {
   const pv = useProv(); if (!pv || !pv.entries.length) return null;
   const by: Record<string, E[]> = {}; pv.entries.filter(s => KIND[s.signal]).forEach((s: E) => { (by[s.code] = by[s.code] || []).push(s); });
   const ks = Object.keys(by); if (!ks.length) return null;
   return <section aria-label="شرارات أولية" data-prov="1" style={{ border: '1px dashed #3b4654', borderRadius: 14, padding: '10px 10px 2px', margin: '0 0 12px' }}>
     <p className="hs-note" style={{ marginBottom: 8 }}><b style={{ color: '#fff' }}>أولية من شمعة أولية، وبتتثبت بإقفال البورصة الرسمي</b>. مش داخلة في العداد.</p>
-    {ks.map(k => <Row key={k} list={by[k]} ev={ev} prov />)}
+    {ks.map(k => <Row key={k} list={by[k]} ev={ev} prov srow={srow(k)} />)}
   </section>;
 }
 
@@ -163,13 +170,22 @@ const DEC: Record<string, { t: string; c: string }> = {
 // mirrored rule (oversold, which counts a 5% fall as its success) never earns an entry label at all.
 const decOf = (list: E[]) => { const kept = list.some(x => KEPT.includes(x.signal)); const only = list.every(x => x.signal === 'volspike'); return kept ? 'go' : only ? 'skip' : 'wait'; };
 
-function Row({ list, ev, prov }: { list: E[]; ev: Ev | null; prov?: boolean }) {
-  const a = list[0]; const uu = useUnit(a.code); const d = DEC[decOf(list)];
+// THE PRICE ON THE ROW IS THE PRICE NOW (main, 25 December 2026). The row answers "what do I do about this stock now",
+// so the price in it must be the price now; the spark's own price answers "what happened", so it moved into the expanded
+// body beside the rule that fired. The current price comes from the store through the same hook the closed card uses, so
+// the tab cannot show a number no other screen shows. No current price means the row says so - «مفيش سعر متاح» - and
+// never falls back to the fire price, because a fallback is the silent substitution this whole day has been about.
+const PRICE_WORD = (pdt: string): string => (inSessionNow() && String(pdt || '').slice(0, 10) === new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) ? 'آخر سعر ' : 'إقفال '); // the same two words DecisionCard uses, so a price reads the same on both screens
+function Row({ list, ev, prov, srow }: { list: E[]; ev: Ev | null; prov?: boolean; srow?: any }) {
+  const a = list[0]; const d = DEC[decOf(list)];
+  // the same gate overlayStoreIndex applies: a row counts only when its status is one the app prices and its date is a real date
+  const cur = srow && typeof srow.close === 'number' && Number.isFinite(srow.close) && /^\d{4}-\d{2}-\d{2}$/.test(String(srow.date || '')) && ['normal', 'short', 'flagged'].includes(srow.status) ? srow.close as number : null;
+  const pdt = String((srow && srow.date) || '');
   return <details className="hs-row">
     <summary>
       <span className="hs-rc" dir="ltr">{a.code}</span>
       <span className="hs-rn">{a.name_ar || ''}</span>
-      <span className="hs-rp" dir="ltr">{p3(a.price)}<small>{uu.word + ' · '}{prov ? 'أولي ' : ''}{dmy(a.fired_at)}</small></span>
+      <span className="hs-rp" dir="ltr">{cur != null && pdt ? <>{p3(cur)}<small>{PRICE_WORD(pdt) + dm(pdt)}</small></> : <small>مفيش سعر متاح</small>}</span>
       <span className={'hs-dec' + (d.c ? ' ' + d.c : '')}>{d.t}</span>
       <span className="hs-rx" aria-hidden="true">▾</span>
     </summary>
@@ -178,7 +194,8 @@ function Row({ list, ev, prov }: { list: E[]; ev: Ev | null; prov?: boolean }) {
 }
 
 export function SignalList() {
-  const f = useLedger(); const ev = useEv();
+  const f = useLedger(); const ev = useEv(); const si = useSI();
+  const srow = (code: string) => (si && si.rows ? si.rows[code] : undefined);
   if (f === undefined) return null;
   const rows = rowsOf(f);
   const liveRows = rows.filter(s => LIVE_ST(s) && s.price_unconfirmed !== true); const lb: Record<string, E[]> = {}; liveRows.forEach(s => { (lb[s.code] = lb[s.code] || []).push(s); });
@@ -191,9 +208,9 @@ export function SignalList() {
   return <div>
     {lbCodes.length ? <>
       <p className="hs-grp" data-grp="kept"><b dir="ltr">{f0(topC.length)}</b><span>شغال</span></p>
-      {topC.map(k => <Row key={k} list={lb[k]} ev={ev} />)}
+      {topC.map(k => <Row key={k} list={lb[k]} ev={ev} srow={srow(k)} />)}
       {botC.length ? <p className="hs-grp r" data-grp="retired"><b dir="ltr">{f0(botC.length)}</b><span>بيتقفل</span></p> : null}
-      {botC.map(k => <Row key={k} list={lb[k]} ev={ev} />)}
+      {botC.map(k => <Row key={k} list={lb[k]} ev={ev} srow={srow(k)} />)}
     </> : <div className="hs-em">مفيش شرارة لسه بتتقاس في القايمة دي. الشرارة اللي حسمت خرجت من الصفحة وفضلت في العداد والسجل، والمبدئية قبل الإقفال في صفحة إشارات.</div>}
     {lbCodes.length ? <p className="hs-note" style={{ marginTop: 10, marginBottom: 4 }} data-taphint="1">دوس على أي سهم تشوف قاعدة إيه وراه، والنتيجة بتتحدد إمتى.</p> : null}
     {crows.length ? <p className="hs-note" style={{ marginTop: 0, marginBottom: 0 }}>{Object.keys(byc).length === 1 ? 'سهم واحد' : Object.keys(byc).length === 2 ? 'سهمين' : Object.keys(byc).length + ' أسهم'} {Object.keys(byc).length === 1 ? 'عليه' : 'عليهم'} {crows.length === 1 ? 'شرارة واحدة' : crows.length === 2 ? 'شرارتين' : crows.length + ' شرارات'}، أحدث شرارة بتاريخ {dm(crows.map(r => r.fired_at).sort().slice(-1)[0])}</p> : null}
@@ -222,7 +239,7 @@ export function SignalList() {
       {ev && ev.rsi30_label_ar ? <p className="hs-rsi"><b>شرح عام، مش على سهم معين.</b> تشبع بيع معناه ضغط بيع زايد عن اللزوم. {String(ev.rsi30_label_ar).replace(/^[^:]*:\s*/, '').replace(/\s*[\u2014\u2013]\s*/g, '، ').replace(/من المرات/g, 'من الحالات').replace(/(في \d+(?:\.\d+)?% من الحالات)/, (m: string, _p: string, _o: number, all: string) => !/أي سهم عادي/.test(all) && (ev as any).rsi30_stats && ok((ev as any).rsi30_stats.base5_pct) ? m + '، وأي سهم عادي ' + (ev as any).rsi30_stats.base5_pct.toFixed(1) + '%' : m)}</p> : null}
       <p className="hs-ft">الصفحة دي بتعرض الشرارات اللي لسه بتتقاس بس: الشرارة اللي حسمت بتخرج منها وتفضل في العداد والسجل. الشرارات المبدئية (قبل الإقفال) مش في الصفحة دي، هي في صفحة إشارات. بعد 15:20 الإقفال بييجي من TradingView، والشرارة اللي عليها "إقفال TradingView" مبنية عليه. لو الإقفال اليومي اختلف بعدين، بنقولك في صفحة السهم. نجحت وفشلت بتتحدث بعد الإقفال بس.</p>
     </details>
-    <ProvBlock ev={ev} />
+    <ProvBlock ev={ev} srow={srow} />
     <BuildLine ev={ev} f={f} />
     <PrelimLink />
   </div>;
