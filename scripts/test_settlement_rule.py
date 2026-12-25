@@ -27,6 +27,8 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+from final_close_rule import is_final  # noqa: E402
 S = os.path.join(HERE, 'store_extend_session.py')
 RESTATE = os.path.join(HERE, 'corporate_action_restate.py')
 HELD_FIVE = os.path.join(HERE, 'held_five_segment.py')
@@ -232,6 +234,38 @@ def case_restater_restates_settled():
     shutil.rmtree(root, ignore_errors=True)
 
 
+def _series(last='2027-06-30', n=60):
+    import datetime
+    d = datetime.date.fromisoformat(last)
+    return [{'date': (d - datetime.timedelta(days=n - 1 - i)).isoformat(), 'open': 10.0, 'high': 10.2,
+             'low': 9.9, 'close': 10.1, 'volume': 1000} for i in range(n)]
+
+
+def case_created_series_is_labelled():
+    # A code the manifest records as status none has no series, and the extend's creation path is how it gets one. That
+    # path cannot refuse - a series that is never created never exists - so the bar is stored and the FLAG says what it
+    # is. Asserted rather than assumed, because a label nobody asserts is a label that drifts. (main, 25 December 2026)
+    root = tree(built=POST)
+    mp = os.path.join(root, 'store', 'manifest.json')
+    man = json.load(open(mp, encoding='utf8'))
+    man['rows'].append({'code': 'TSTN', 'status': 'none'})
+    open(mp, 'w', encoding='utf8').write(dump(man))
+    p = os.path.join(root, 'fetch_none.json')
+    open(p, 'w', encoding='utf8').write(dump({'rows': {'TSTN': _series('2027-06-30')}, 'fetched_at': FETCH_POST}))
+    rc, out = run([S, SESSION, '--root', root, '--backfill', '--codes', 'TSTN', '--fetch', p])
+    fp = os.path.join(root, 'store', 'TSTN.json')
+    check(os.path.exists(fp), 'creation: a status-none code gets a series from the fetch')
+    f = json.load(open(fp, encoding='utf8'))
+    seg = f['segments'][-1]
+    check(len(f['bars']) >= 60, 'creation: the series clears the 60-bar store floor')
+    check(seg['volume_final'] is is_final(seg['fetched_at'], f['bars'][-1][0]),
+          'creation: volume_final agrees with the file\'s own recorded time and its own last bar')
+    # the fixture's last bar is dated after the fetch on purpose, so the false branch is decided by the arithmetic and
+    # not by what time the suite happens to run at
+    check(seg['volume_final'] is False, 'creation: a bar dated after the fetch is stored NOT final on the first write')
+    shutil.rmtree(root, ignore_errors=True)
+
+
 def case_held_five_refuses():
     root = tree()
     rc, out = run([HELD_FIVE, '--root', root])
@@ -248,7 +282,7 @@ def main():
                case_extend_fetch_refuses_pre_settlement, case_extend_fetch_refuses_no_time,
                case_extend_uses_a_per_code_time, case_repair_refuses_pre_settlement,
                case_repair_writes_post_settlement, case_restater_refuses_pre_settlement,
-               case_restater_restates_settled, case_held_five_refuses):
+               case_restater_restates_settled, case_created_series_is_labelled, case_held_five_refuses):
         fn()
     print('settlement rule: %d assertions, 5 writers asserted (extend scan path, extend fetch path, repair, restater, '
           'held_five_segment)' % N)
