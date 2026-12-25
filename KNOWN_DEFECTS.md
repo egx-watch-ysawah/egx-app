@@ -83,3 +83,19 @@ writes `store/backfill_report.json` rather than overwriting the day's `session_e
 and the report says it was a backfill run.
 
 **Still open:** the page does not read any of it yet.
+
+## The capture can take the day's opening print as the price on a thin name
+
+**Seen:** 25 December 2026, re-measuring `live_prices.json` against the store. RAKT's live row is 22.35 with a previous
+close of 21.25, and the store's bar for 24 December opens 22.35, highs 22.35, lows 21.25, closes 21.25. So the capture
+recorded the day's OPENING print as the session's price, on a stock under liquidation since February 2024 that barely
+trades. This is not the pre-settlement shape and not a stale close: it is a different number from the same day, taken at
+the wrong end of a range nothing traded through, and the row is indistinguishable from a settled close by its date.
+
+**Now:** the page labels a capture taken before 15:30 Cairo as pre-settlement by the capture's own stamp rather than by
+the `settled` field, because the field only exists on files written from 25 December and the files already in the tree
+carry no field at all (`PriceStale.tsx`). That covers RAKT's 14:43 row, because the clock happens to be wrong there too.
+
+**Still open:** nothing distinguishes an opening print from a close when the capture is after settlement. A name that
+never trades after its open returns a row equal to that open on any capture, and no field on the row says so. The clock
+cannot answer this one; it needs the bar's own volume or trade count beside the price.
