@@ -523,6 +523,7 @@ jobs:
           fail=0
           python3 test_close_build.py --side card || fail=1
           python3 scripts/price_check.py . || fail=1
+          python3 scripts/derived_ratio_check.py . || fail=1   # a multiple or a book percent must equal this card's price over its own base; price_check passes an unattributable one as a note, and on 25 Dec 2026 twenty-two of them were sentences frozen at a close the stock had weeks earlier
           python3 scripts/pages_price_check.py . || fail=1
           python3 scripts/page_pct_check.py . || fail=1   # a scenario sentence that prints a price must agree with it; reports, never rewrites
           python3 scripts/page_dec_sync.py . --check || fail=1   # the same invariant on the tree this build just wrote: a card with no band leaves no page printing one (step 5 now writes it, so a failure here is a page the write could not reach)
