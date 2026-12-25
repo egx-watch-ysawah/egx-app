@@ -13,6 +13,11 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "15,45 6-11 * * 0-4"
+    # THE SETTLE ROUND (25 December 2026). The last round of the session is at 14:43 Cairo and the feed is delayed 15
+    # minutes, so without this the file's last capture of the day is a pre-settlement price presented as the session's
+    # price: 23 of 224 rows sat 1.5 to 5.2 per cent from the settled close on 24 December. This start lands at 15:50
+    # Cairo, after the 15:30 settlement, and live_prices.py takes exactly one round when the file is not yet settled.
+    - cron: "50 13 * * 0-4"
 permissions:
   contents: write
 concurrency:

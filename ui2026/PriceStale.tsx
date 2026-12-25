@@ -59,6 +59,14 @@ export function priceFeedNote(f: FeedFacts, exp: string = expectedPriceSession()
   }
   // The file carries the expected session: prices are arriving. What is still old, or still loading, is the story.
   if (f.ready === false) return 'الأسعار لسه بتتحمّل النهارده' + (n ? ': ' + n + ' سهم بس وصلوا لحد دلوقتي' : '') + '.' + idxClause;
+  // A CAPTURE TAKEN BEFORE THE SETTLEMENT IS NOT THE CLOSE (main, 25 December 2026). live_prices.json now says which kind of
+  // capture it is, and on 24 December the last round of the session was 14:43 - 23 of 224 rows between 1.5 and 5.2 per cent
+  // from the settled close, presented as the session's price. The number is still the best price there is; the label was
+  // what was wrong, so the label says it.
+  if (live && live.settled === false) {
+    return 'أسعار جلسة ' + dm(ps || exp) + ' لسه قبل الإقفال' + (time ? ' (آخر قراءة ' + time + ')' : '') +
+      ': دي آخر أسعار اتداولت قبل تسوية 15:30، مش إقفال الجلسة. الإقفال بيتحسب بعد التسوية.' + idxClause;
+  }
   if (!idx.length) return null; // prices current and the index box is current: nothing to say
   return 'أسعار النهارده ' + (n ? n + ' سهم بس' : 'لسه بتوصل') + '،' + idxClause.replace(/^ /, ' ') + ' فالأرقام دي مش من نفس اليوم.';
 }

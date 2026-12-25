@@ -17,10 +17,17 @@ Rules:
  - reference close: the last bar in idx/CODE.json before today; when Starta's bar for the previous session is missing and tv_close_rows.json holds that session for the code, its close is the reference and the row carries ref_src 'tv' and ref_date.
  - incomplete run (fewer than 90% of codes priced, or the request fails): exit 1, the old file stays.
  - the file is rewritten only when a price changed or the old stamp is older than 12 minutes (the app calls a stamp over 20 minutes old stale).
+ - THE SETTLEMENT MARK (main, 25 December 2026). A capture taken before 15:30 Cairo holds the last price traded, not the close:
+   on 24 December the 14:43 round left 23 of 224 rows between 1.5 and 5.2 per cent away from the settled close, and the app
+   printed them as the session's price while the store held the close. The rows stay - in session they are the only price
+   there is - but the file now says which kind of capture it is: `settled` from final_close_rule.is_final on its own stamp,
+   and every row carrying `pre_settlement: true` when it does not. One settle round is allowed after the close (15:45 Cairo,
+   because the feed is 15 minutes delayed), and it is the only round whose prices may be called the session's close.
 """
 import json, sys, time, os, re, glob, urllib.request
 from datetime import datetime, timezone
 from live_common import *
+from final_close_rule import is_final
 
 def fetch(codes):
     rows = {}
@@ -99,11 +106,22 @@ def sessions_between(ref_date, today, hol):
         d += timedelta(days=1)
     return n
 
+SETTLE_FROM = 15 * 60 + 45   # 15:45 Cairo: the feed is 15 minutes delayed, so this capture carries the 15:30 settlement
+
+
 def main():
     n = now_cairo()
-    if phase(n, holidays()) != 'session':
-        print('outside the session, nothing to do'); return
+    ph = phase(n, holidays())
     today = n.strftime('%Y-%m-%d')
+    if ph != 'session':
+        # ONE ROUND AFTER THE CLOSE, and only one: a capture taken before the 15:30 settlement may not present its prices as
+        # the session's close. The round is allowed from 15:45 because the feed is delayed 15 minutes, and it is skipped
+        # when the file already carries a settled capture for today, so a late start cannot rewrite a settled file.
+        if not (ph == 'after' and (n.hour * 60 + n.minute) >= SETTLE_FROM):
+            print('outside the session, nothing to do'); return
+        old0 = load_json(os.environ.get('LIVE_OUT', 'live_prices.json'), {}) or {}
+        if old0.get('settled') is True and str(old0.get('session_date') or '') == today:
+            print('already settled for %s, nothing to do' % today); return
     bars = bars_by_code()
     codes = sorted(app_codes() | set(bars))
     hol = holidays()
@@ -261,7 +279,7 @@ def main():
     need = len([c for c in codes if c not in held])
     if len(prices) < 0.9 * need:
         raise SystemExit('incomplete (%d of %d priced), keeping the old file' % (len(prices), need))
-    old = load_json('live_prices.json', {}) or {}
+    old = load_json(os.environ.get('LIVE_OUT', 'live_prices.json'), {}) or {}
     age = 1e9
     try:
         age = (datetime.now(timezone.utc) - datetime.fromisoformat(old['fetched_at_utc'].replace('Z', '+00:00'))).total_seconds() / 60
@@ -279,11 +297,21 @@ def main():
     # have it, and a reader must say that rather than read a zero: absent is not zero.
     _moved = sum(1 for v in prices.values() if v.get('date_derived') == 'stale_stamp')
     _stamped = sum(1 for v in prices.values() if (v.get('date') or '') == today) - _moved
+    # THE MARK GOES ON BEFORE THE WRITE, from the capture's own stamp against the session it carries.
+    # THE ROUND'S OWN CLOCK, not the wall clock: the settlement mark is only as good as the time it is judged at, and a
+    # test that fakes the clock must move the mark with it (FAKE_NOW drives now_cairo()).
+    _stamp = n.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    _settled = is_final(_stamp, today)
+    if not _settled:
+        for _c in prices:
+            prices[_c]['pre_settlement'] = True
     write_json(os.environ.get('LIVE_OUT', 'live_prices.json'), {
         'source': 'https://scanner.tradingview.com/global/scan', 'note': 'delayed 15 minutes, single source, not real-time. has_ref false = no official close in the repo: price only, no day change.',
-        'fetched_at_utc': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'session_date': today,
+        'settled': _settled, 'settlement_rule': '15:30 Cairo (final_close_rule.py)',
+        'fetched_at_utc': _stamp, 'session_date': today,
         'session_evidence': {'rows_read': len(codes), 'rows_stamped_today': _stamped, 'rows_passed_on_move': _moved, 'session_date': today},
-        'count': len(prices), 'may_be_prev_session': sum(1 for v in prices.values() if v.get('may_be_prev_session')), 'with_change': sum(1 for v in prices.values() if v['has_ref']), 'last_trade': sum(1 for v in prices.values() if v.get('last_trade')), 'price_only': sum(1 for v in prices.values() if not v['has_ref']),
+        'count': len(prices), 'pre_settlement_rows': sum(1 for v in prices.values() if v.get('pre_settlement')),
+        'may_be_prev_session': sum(1 for v in prices.values() if v.get('may_be_prev_session')), 'with_change': sum(1 for v in prices.values() if v['has_ref']), 'last_trade': sum(1 for v in prices.values() if v.get('last_trade')), 'price_only': sum(1 for v in prices.values() if not v['has_ref']),
         'held_by_reason': dict(__import__('collections').Counter(held.values())), 'missing': missing, 'rejected': rejected, 'rejected_reasons': rejected_reasons, 'corporate_actions_applied': ca_applied, 'held_back': held, 'prev_mismatch': mism, 'prev_mismatch_reasons': mism_reasons, 'prices': prices})
     print('updated: %d priced (%d with change, %d price only), %d held back, %d missing, %d rejected, %d prev mismatch' % (
         len(prices), sum(1 for v in prices.values() if v['has_ref']), sum(1 for v in prices.values() if not v['has_ref']), len(held), len(missing), len(rejected), len(mism)))
