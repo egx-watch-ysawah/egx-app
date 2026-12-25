@@ -34,7 +34,7 @@ def workflow_lines(path):
 # A few table cells name a step without naming a script, or name a step whose title carries a quote. Both are written
 # here once rather than guessed at: a locator that guesses is how the line column drifted in the first place.
 ALIASES = {
-    'build-step suites (card status wiring, jump events, source chunks)': 'Build-step suites (fail the build)',
+    'build-step suites (card status wiring, jump events, source chunks)': 'Build-step shape suites (report:',
 }
 
 
