@@ -266,6 +266,56 @@ def case_created_series_is_labelled():
     shutil.rmtree(root, ignore_errors=True)
 
 
+def case_live_file_marks_its_capture():
+    # THE SIXTH WRITER (main, 25 December 2026). live_prices.json was outside the rule: its 24 December capture at 14:43
+    # left 23 of 224 rows between 1.5 and 5.2 per cent from the settled close and the app printed them as the session's
+    # price. The rows stay - in session they are the only price there is - and the file says which kind of capture it is.
+    import glob
+    import datetime
+    codes = {os.path.basename(q)[:-5] for q in glob.glob(os.path.join(REPO, 'idx', '*.json'))}
+    codes |= {os.path.basename(q)[:-5] for q in glob.glob(os.path.join(REPO, 'studies_rest', 'studies_rest', 'pb', '*.json'))}
+    rows = {}
+    for c in sorted(codes):
+        if not c.isupper():
+            continue
+        close = None
+        for q in (os.path.join(REPO, 'idx', '%s.json' % c), os.path.join(REPO, 'store', '%s.json' % c)):
+            try:
+                b = json.load(open(q, encoding='utf8')).get('bars') or []
+                if b:
+                    close = b[-1][4]
+                    break
+            except Exception:
+                pass
+        if close:
+            rows[c] = close
+
+    def live(now, out):
+        ut = int(datetime.datetime.fromisoformat(now).timestamp())
+        scan = os.path.join(root, 'scan.json')
+        open(scan, 'w', encoding='utf8').write(dump({'rows': {c: [p, 0.0, 5000, 'delayed_streaming_900', ut] for c, p in rows.items()}}))
+        env = dict(os.environ, FAKE_NOW=now, LIVE_SCAN_FILE=scan, LIVE_OUT=out)
+        return subprocess.run([sys.executable, os.path.join(HERE, 'live_prices.py')], cwd=REPO, capture_output=True, text=True, env=env)
+
+    root = tempfile.mkdtemp(prefix='live-')
+    pre, post, early = (os.path.join(root, n) for n in ('pre.json', 'post.json', 'early.json'))
+    r1 = live('2026-12-24T14:43:00+02:00', pre)
+    f1 = json.load(open(pre, encoding='utf8')) if os.path.exists(pre) else {}
+    check(f1.get('settled') is False, 'live file: a 14:43 capture is marked NOT settled')
+    check(f1.get('prices') and all(r.get('pre_settlement') is True for r in f1['prices'].values()),
+          'live file: every row of a pre-settlement capture says so, and no row is dropped')
+    check(f1.get('settlement_rule') == '15:30 Cairo (final_close_rule.py)', 'live file: the rule that judged it is named in the file')
+    r2 = live('2026-12-24T15:50:00+02:00', post)
+    f2 = json.load(open(post, encoding='utf8')) if os.path.exists(post) else {}
+    check(f2.get('settled') is True, 'live file: the 15:50 settle round is marked settled')
+    check(not any(r.get('pre_settlement') for r in (f2.get('prices') or {}).values()),
+          'live file: a settled capture carries no pre-settlement mark')
+    r3 = live('2026-12-24T15:10:00+02:00', early)
+    check(not os.path.exists(early) and 'outside the session' in (r3.stdout + r3.stderr),
+          'live file: a capture after the close but before the settlement is refused, not written')
+    shutil.rmtree(root, ignore_errors=True)
+
+
 def case_held_five_refuses():
     root = tree()
     rc, out = run([HELD_FIVE, '--root', root])
@@ -282,12 +332,13 @@ def main():
                case_extend_fetch_refuses_pre_settlement, case_extend_fetch_refuses_no_time,
                case_extend_uses_a_per_code_time, case_repair_refuses_pre_settlement,
                case_repair_writes_post_settlement, case_restater_refuses_pre_settlement,
-               case_restater_restates_settled, case_created_series_is_labelled, case_held_five_refuses):
+               case_restater_restates_settled, case_created_series_is_labelled, case_live_file_marks_its_capture,
+               case_held_five_refuses):
         fn()
-    print('settlement rule: %d assertions, 5 writers asserted (extend scan path, extend fetch path, repair, restater, '
-          'held_five_segment)' % N)
-    print('asserted on store/CODE.json only: these trees have no node_modules, so no store/index.json was rebuilt and '
-          'this run is not a build')
+    print('settlement rule: %d assertions, 6 writers asserted (extend scan path, extend fetch path, repair, restater, '
+          'live_prices.json, held_five_segment)' % N)
+    print('asserted on store/CODE.json and on the live file\'s own fields only: these trees have no node_modules, so no '
+          'store/index.json was rebuilt and this run is not a build')
     return 0
 
 
