@@ -155,7 +155,25 @@ def check_text(text, price, pdate, code=None):
             # «يعني قيمة دفترية 1.8523 جنيه، والسعر 4.38 يعني حوالي 2.97 مرة الدفاتر» - the base is there, one clause
             # earlier, and the check could not see it, so 2.97 at a close the price had left was reported clean. Read the
             # book value from anywhere in the sentence before calling the claim unread.
-            base_m = re.search(r'(?:\u0642\u064a\u0645\u0629\s+\u062f\u0641\u062a\u0631\u064a\u0629|\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629)\s+' + NUM, s)
+            # A VALUATION MULTIPLE IS NOT A PRICE MULTIPLE. «\u062d\u0633\u0627\u0628\u0646\u0627 \u0627\u0644\u0623\u0633\u0627\u0633\u064a \u062d\u0648\u0627\u0644\u064a 4.0 \u0645\u0631\u0629 \u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629» says what our own
+            # number is worth in books, not what the market charges for one, so it has no card price to agree with.
+            if re.search(r'(?:\u062d\u0633\u0627\u0628\u0646\u0627(?:\s+\u0627\u0644\u0623\u0633\u0627\u0633\u064a)?|\u0627\u0644\u062d\u0633\u0627\u0628\s+\u0627\u0644\u0623\u0633\u0627\u0633\u064a)\s+(?:\u062d\u0648\u0627\u0644\u064a\s+)?$', s[:bm.start()]):
+                continue
+            # The base may sit a few words from the book word and inside a bracket: «\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629 \u0644\u0644\u0633\u0647\u0645 0.0788»,
+            # «\u0633\u0639\u0631 \u0627\u0644\u0633\u0647\u0645 \u0639\u0644\u0649 \u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629 (6.49)». Requiring the number to follow the book word with nothing but a
+            # space between them left 20+ sentences unread with their base printed in front of them.
+            # ...but a number near the book word is not automatically the base: the gap may hold a date («(26 \u0646\u0648\u0641\u0645\u0628\u0631 2026»),
+            # a percentage, or the next multiple in the same sentence («\u0648\u062d\u0648\u0627\u0644\u064a 29.5 \u0645\u0631\u0629 \u0631\u0628\u062d»). Those are the numbers that made
+            # ELEC read 1.55/26 and TANM 6.0/26, so the gap excludes a month name and the number must not be a
+            # multiple, a percentage or a date itself.
+            base_m = None
+            for _bm in re.finditer(r'(?:\u0642\u064a\u0645\u0629\s+\u062f\u0641\u062a\u0631\u064a\u0629|\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629)(?![\d])(?:\s*\(\s*|\s+\u0644\u0644\u0633\u0647\u0645\s+|\s+)' + NNC, s):
+                if re.match(r'\s*(?:\u0645\u0631\u0629|%)', s[_bm.end():_bm.end() + 12]):
+                    continue
+                if DATED_IN_SENTENCE.search(s[_bm.end():_bm.end() + 14]):
+                    continue          # «(26 \u0646\u0648\u0641\u0645\u0628\u0631 2026» is a date, not a base
+                base_m = _bm
+                break
             if base_m and num(base_m.group(1)):
                 out.append(('book_x', bm.group(1), price / num(base_m.group(1)), 'value'))
             else:
