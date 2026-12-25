@@ -234,7 +234,11 @@ def scan(d, inp, prev_price=None):
                 raw.append(dict(field=fname, lit=m.group(1), kind='range_pct:' + ref, expected=exp,
                                 start=off + m.start(1), end=off + m.end(1), sent=sent, anchored=True, base=None))
             # 3-6. a claim must sit in a clause that names this card's price
-            for m in re.finditer(NUMRE + r'\s*مرة\s+(?:القيمة\s+)?(?:الدفترية|الدفاتر)', sent):
+            # "مرة قيمته الدفترية" - the possessive shape, which GRCA prints: «السعر 30.43 بيساوي حوالي 3.97 مرة قيمته
+            # الدفترية» (25 December 2026). The catalogue knew "مرة القيمة الدفترية" and not this, so the sentence
+            # produced no claim at all and every check that counts claims called the card clean. A shape the reader
+            # sees and the catalogue does not know is worse than a wrong number, because nothing reports it.
+            for m in re.finditer(NUMRE + r'\s*مرة\s+(?:القيمة\s+|قيمته\s+|قيمتها\s+|قيمتهم\s+)?(?:الدفترية|الدفاتر)', sent):
                 cl = _clause(sent, m.start()); ps = _price_in(cl) or _price_in(sent) or (T if re.search(r'السعر|السهم\s+عند', cl) else None)
                 if ps is None or PEER.search(cl) or SCEN.search(cl): continue
                 if BOUND.search(sent[max(0, m.start() - 12):m.start()]): continue

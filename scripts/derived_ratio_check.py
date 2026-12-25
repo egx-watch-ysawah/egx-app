@@ -23,7 +23,7 @@ THE RULE, in two halves, because the two halves have different owners.
 
 The population is printed every run, pass or fail, so "0 stale" is a statement about a counted set.
 Exit 1 when any card carries a stale figure. Usage: python3 scripts/derived_ratio_check.py <root> [-v]"""
-import glob, json, os, sys
+import glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import price_sync as ps
 import card_templates as ct
@@ -84,7 +84,32 @@ for p in sorted(glob.glob(os.path.join(ROOT, 'studies_rest/studies_rest/pb/*.jso
                 imp = v * b / 100.0 if k == 'book_pct' else v * b
             near = min(closes, key=lambda x: abs(x[1] - imp)) if (closes and imp) else None
             unexplained.append((code, c['field'], k, lit, imp, near))
-print('ratio sentences: %d across %d cards; %d stale, %d unexplained by any close' % (checked, cards, len(stale), len(unexplained)))
+# COVERAGE: a ratio the catalogue does not know produces no claim, and a check that counts claims reports it clean.
+# GRCA printed «السعر 30.43 بيساوي حوالي 3.97 مرة قيمته الدفترية» on 25 December 2026 - the possessive shape - and this
+# check said 0 stale, because there was nothing to count. So every ratio-looking phrase is looked for directly, and one
+# that no claim covers is UNREAD: a failure when the sentence names this card's own price, because then it is this card's
+# multiple and nothing has held it to anything; a note otherwise, because a peer table prints other companies' multiples.
+RATIO_PHRASE = re.compile(r'([\d][\d,]*(?:\.\d+)?)\s*مرة\s+[^.]{0,40}?(?:دفتر|ربح)')
+unread, noted = [], []
+for p in sorted(glob.glob(os.path.join(ROOT, 'studies_rest/studies_rest/pb/*.json'))):
+    code = os.path.basename(p)[:-5]
+    d = json.load(open(p, encoding='utf8'))
+    P = d.get('price')
+    if not isinstance(P, (int, float)):
+        continue
+    claims, problems, T = ps.scan(d, INP.get(code))
+    covered = {c['field'] for c in claims if c['kind'] in KINDS}
+    for fname in ['headline_ar'] + ['lines_ar[%d]' % i for i in range(len(d.get('lines_ar') or []))]:
+        txt = d.get('headline_ar') if fname == 'headline_ar' else (d.get('lines_ar') or [])[int(fname[9:-1])]
+        if not isinstance(txt, str):
+            continue
+        for m in RATIO_PHRASE.finditer(txt):
+            if fname in covered:
+                continue
+            cl = ps._clause(txt, m.start())
+            own = any(ps.same(P, x) for x in re.findall(r'(?:السعر|الإقفال|السهم\s+عند)\s+([\d.,]+)', cl))
+            (unread if own else noted).append((code, fname, m.group(0)[:70]))
+print('ratio sentences: %d across %d cards; %d stale, %d unexplained by any close, %d unread' % (checked, cards, len(stale), len(unexplained), len(unread)))
 for code, field, k, lit, want, imp, near, dev, band, base in stale:
     if want is not None:
         print('  FAIL %-5s %s %s prints %s, this price gives %.3f' % (code, field, k, lit, want))
@@ -98,4 +123,12 @@ if not QUIET:
               % (code, field, k, lit, ('%.4f' % imp) if imp else '-', near[0] if near else '-', near[1] if near else 0.0))
 if VERBOSE:
     print('  kinds held: %s; cards with a numeric price: %d' % (', '.join(KINDS), cards))
+for code, fname, phrase in unread:
+    print('  UNREAD %-5s %s: the catalogue does not know the shape, so nothing held it to anything: %s' % (code, fname, phrase))
+for code, fname, phrase in noted:
+    print('  unread (not this card\'s multiple) %-5s %s: %s' % (code, fname, phrase))
+# UNREAD is reported and counted, and it does not fail YET: three cards carry a shape the catalogue does not know and
+# each needs a person to say whether it is this card's multiple. The flip to failing happens in the commit that takes the
+# count to zero, for the same reason the band guard's baseline works that way - a gate that is red on its landing day is
+# a gate the next person disables.
 sys.exit(1 if stale else 0)
