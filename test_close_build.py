@@ -151,14 +151,23 @@ _rep = json.load(open('store/session_extend_report.json'))
 # The reader still understands an older report, whose values are bare sentences: the same code must land on the same
 # kind from either shape, or a report written before today and a continuity record written after it would disagree.
 _man = {'rows': [{'code': 'CFGH', 'as_of': '2026-12-16', 'status': 'normal'}]}
+# A SCRATCH ROOT, NOT '.'. build_continuity writes the record into the code's own store file, so calling it on the repo
+# rewrote the committed store/CFGH.json in the working tree every time this suite ran - and a test that mutates the
+# committed store can put a stray store change into any commit made after it. (main, 25 December 2026)
+_croot = tempfile.mkdtemp(); os.makedirs(_croot + '/store')
+json.dump({'code': 'CFGH', 'bars': []}, open(_croot + '/store/CFGH.json', 'w'))
 _orig = _SE.sessions_between
 _SE.sessions_between = lambda root, a, b: ['2026-12-23']
 try:
-    _k1 = _SE.build_continuity('.', '2026-12-24', {'CFGH': 'store ends 2026-12-16, not 2026-12-23, so appending 2026-12-24 would skip 2026-12-23'}, _man, {})['codes']['CFGH']['kind']
-    _k2 = _SE.build_continuity('.', '2026-12-24', {'CFGH': _SE.excl_entry('store ends 2026-12-16, not 2026-12-23, so appending 2026-12-24 would skip 2026-12-23')}, _man, {})['codes']['CFGH']['kind']
+    _k1 = _SE.build_continuity(_croot, '2026-12-24', {'CFGH': 'store ends 2026-12-16, not 2026-12-23, so appending 2026-12-24 would skip 2026-12-23'}, _man, {})['codes']['CFGH']['kind']
+    _k2 = _SE.build_continuity(_croot, '2026-12-24', {'CFGH': _SE.excl_entry('store ends 2026-12-16, not 2026-12-23, so appending 2026-12-24 would skip 2026-12-23')}, _man, {})['codes']['CFGH']['kind']
+    # the record has to REACH the code's own file, which is why the root is not free: assert it landed in the scratch
+    # tree, so pointing this at a temp dir cannot quietly turn the test into a call that writes nowhere.
+    _k3 = json.load(open(_croot + '/store/CFGH.json')).get('continuity', {}).get('kind')
 finally:
     _SE.sessions_between = _orig
 t('L13 the continuity reader gives the same kind for an old sentence and the new object', _k1 == _k2 == 'store_behind', (_k1, _k2))
+t('L13b the continuity record is written into the code\'s own store file, and this suite writes it in a scratch root', _k3 == 'store_behind', _k3)
 t('L12 the report keys every exclusion by code (the class and date are the new fields, the key is not)',
   isinstance(_rep.get('excluded'), dict) and len(_rep['excluded']) == _rep['excluded_count'] and all(len(c) <= 5 for c in _rep['excluded']), list(_rep.get('excluded', {}))[:5])
 t('L10 a gating command piped into tee carries pipefail (a gate whose exit code is swallowed is not a gate)', not _leaky, _leaky)
