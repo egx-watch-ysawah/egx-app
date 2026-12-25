@@ -138,8 +138,15 @@ def main():
             d2['above_range_flag'] = d2['price_marker'] == 'above'
             d2['above_range_pct'] = round((bclose / H - 1) * 100, 1) if d2['price_marker'] == 'above' else None
             d2['below_range_pct'] = -round((1 - bclose / L) * 100, 1) if d2['price_marker'] == 'below' else None
+            # THE PRICE THE TEXT WAS WRITTEN AT GOES INTO THE RE-RENDER, and this branch is where it was missing. The
+            # swap above is a string edit: it moves a figure that QUOTES the price and cannot reach a figure DERIVED
+            # from it, so a ratio computed at the old close survives the swap and the card then contradicts itself on
+            # its own line (COSG, 24 December 2026: price moved 1.35 -> 1.62, the ratio stayed 1.92 = 1.35 / 0.7026,
+            # and the scan called it unverified rather than wrong because no price the card carried explained it).
+            # sync_card takes the price the text was written at as prev_price and re-derives every figure from it; the
+            # no-range branch below has passed it since it was written and this one never did.
             try:
-                ch, probs, _ = ps.sync_card(d2, inp.get(code), code)
+                ch, probs, _ = ps.sync_card(d2, inp.get(code), code, old_price)
                 if probs:
                     refused.append((code, 'sync: ' + '; '.join(probs[:2])))
                     continue

@@ -58,9 +58,13 @@ def same_m(x, lit):
 # value instead of being rewritten to today's. pb_reprice passes the previous price, which settles the base exactly;
 # this window is what is left for a run that has no previous price (price_sync.py on its own).
 IMPLIED_WINDOW = 0.05
-# One-stock pilot window, 15 December 2026: the new base rule and the "على" wording shape are applied to these codes
-# only, because a new base rule that changes 28 published numbers belongs behind a pilot that has been read on the live
-# page first. The follow-up commit empties this set; until then every other card behaves exactly as it did before.
+# One-stock pilot window, 15 December 2026, OPENED OUT ON 25 DECEMBER 2026. What was behind it: the "على" wordings and
+# the previous price as an anchor. Both are exact - the wording is the same sentence shape as "مرة" and the previous
+# price is a figure the card carried - so they are now the catalogue for every card, and the pilot list no longer
+# gates them. What stays behind PILOT_CODES is the one guess in the pass: when no price the card carries reproduces a
+# figure, take the base whose implied price is closest inside IMPLIED_WINDOW. That one can rewrite a historical claim
+# to today's price, so it is still the two cards a person has read on the live page, and it is the only thing left in
+# this set. Emptying it entirely is the follow-up, after the window rule is read rather than widened.
 PILOT_CODES = {'MEPA', 'COSG'}
 
 def implied_price(lit, base, kind):
@@ -257,7 +261,7 @@ def scan(d, inp, prev_price=None):
             # computed at an earlier price while the price claim in the same sentence moved: on 14 December COSG
             # printed "السعر 1.34 يعني حوالي 1.86 على القيمة الدفترية" with 1.34 / 0.7026 = 1.91. Same base rule as
             # the "مرة" shapes, and a bound ("ما تداولش تحت 3.46") is not this card's multiple, so it is skipped.
-            for m in (re.finditer(NUMRE + r'\s*على\s+القيمة\s+الدفتري(?:ة|ه)', sent) if pilot else ()):
+            for m in re.finditer(NUMRE + r'\s*على\s+القيمة\s+الدفتري(?:ة|ه)', sent):
                 cl = _clause(sent, m.start()); ps = _price_in(cl) or _price_in(sent) or (T if re.search(r'السعر|السهم\s+عند', cl) else None)
                 # the sentence, not only the clause: a peer table prints other companies' multiples in its own clauses
                 if PEER.search(sent) or SCEN.search(sent): continue
@@ -270,7 +274,7 @@ def scan(d, inp, prev_price=None):
                                 end=off + m.end(1), sent=sent, anchored=False, base=None, ps=ps, cands=cands,
                                 explicit=bool(find_bvps_printed(sent) or ('بعد الخصم' in cl and after_bvps)),
                                 f=lambda p, b: p / b))
-            for m in (re.finditer(NUMRE + r'\s*على\s+الربح\s+المحوّل\s+لسنة', sent) if pilot else ()):
+            for m in re.finditer(NUMRE + r'\s*على\s+الربح\s+المحوّل\s+لسنة', sent):
                 cl = _clause(sent, m.start()); ps = _price_in(cl) or _price_in(sent) or (T if re.search(r'السعر|السهم\s+عند', cl) else None)
                 if PEER.search(sent) or SCEN.search(sent): continue
                 if BOUND.search(sent[max(0, m.start() - 12):m.start()]): continue
@@ -342,7 +346,7 @@ def scan(d, inp, prev_price=None):
             # ps: the price this clause prints. prev: the price the card carried before this session's move, which is
             # the price the printed multiple was computed at when the pass missed it last time. T: the price the
             # card's text was written at. The first one that reproduces the figure exactly settles the base.
-            for anchor in ((c.get('ps'), prev, T) if pilot else (c.get('ps'), T)):
+            for anchor in (c.get('ps'), prev, T):
                 if anchor and same_m(c['f'](anchor, b), c['lit']):
                     chosen = (kind, b); break
             if chosen: break
@@ -455,14 +459,24 @@ def main():
     root = sys.argv[1]
     CHECK = '--check' in sys.argv
     only = set()
+    prev = {}
     for a in sys.argv:
         if a.startswith('--only='): only = set(x.strip().upper() for x in a.split('=', 1)[1].split(','))
+        # --prev=CODE:PRICE states the price a card's text was written at, for a card a writer already moved without
+        # re-rendering it. A repair needs it because the swap overwrote the old figure, so the card no longer carries
+        # the only number that explains its own stale sentence; the price is a fact from the card's history, and it is
+        # given here rather than inferred. --check lists what it would do.
+        if a.startswith('--prev='):
+            for part in a.split('=', 1)[1].split(','):
+                if ':' in part:
+                    c, v = part.split(':', 1)
+                    prev[c.strip().upper()] = float(v)
     inp_all = (json.load(open(os.path.join(root, 'fairvalue/inputs.json')))['rows'] or {})
     res = {'changed': {}, 'hold': {}}
     for p in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json'))):
         code = os.path.basename(p)[:-5]
         if only and code not in only: continue
-        r = apply_to_file(p, inp_all.get(code), apply=not CHECK, code=code)
+        r = apply_to_file(p, inp_all.get(code), apply=not CHECK, code=code, prev_price=prev.get(code))
         if r['problems']: res['hold'][code] = {'text_price': r['text_price'], 'problems': r['problems']}
         if r['changed']: res['changed'][code] = r['changed']
     print(json.dumps({'cards_changed': len(res['changed']), 'numbers_changed': sum(len(v) for v in res['changed'].values()),
