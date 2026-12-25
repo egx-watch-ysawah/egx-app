@@ -619,7 +619,7 @@ jobs:
       - name: 8. Price freshness gate, after the data commit and whatever the card checks did
         id: freshness
         if: ${{ !cancelled() && steps.commit_data.outcome == 'success' }}
-        run: python3 scripts/price_freshness_report.py .
+        run: python3 scripts/gate_run.py --class numbers --name "price freshness gate" -- python3 scripts/price_freshness_report.py .
       - name: Open the blocked issue when the TradingView fetch stopped
         if: failure() && steps.fetch.outcome == 'failure'
         run: |

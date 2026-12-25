@@ -40,6 +40,14 @@ workflows, and `--check` fails when it has drifted. A line typed by hand is a li
 | `.github/workflows/close-build.yml` | 556 | 7a2. a missing list cannot state a policy | numbers | a policy line over a missing list: a claim about the data |
 | `.github/workflows/close-build.yml` | 619 | 8. price freshness gate | numbers | the price a reader gets is the session just closed |
 
+**How many of these run through the wrapper: two, on 25 December 2026.** `daily.yml`'s publish guard and
+`close-build.yml`'s price freshness gate are invoked as `gate_run.py --class numbers --name ... -- <command>`, so their
+exit code is read as a class rather than as a bare 1. The other 22 numbers/reports gates are still plain steps. The
+wiring is a migration done one gate at a time, and `test_gate_run.py` prints how many remain ("unwired: N of 24") so the
+count is visible in the run instead of being remembered. It also fails when a wired gate has no row here, or when the
+row's class disagrees with the class the wrapper ran it as: a table that describes an enforcement nothing runs is the
+defect this wrapper was written for, and the description drifting from the wiring is the same defect one step later.
+
 **Not a gate, and it used to be in no column at all: step 2c.** The per-code repair writes, commits and pushes, and it
 carries `continue-on-error: true` since 23 December 2026. It is a data step, so it is not sorted here: its failure is a
 repair that did not happen, not a number proved wrong, and without the flag a crash in it took the run down with no
