@@ -63,7 +63,19 @@ export function priceFeedNote(f: FeedFacts, exp: string = expectedPriceSession()
   // capture it is, and on 24 December the last round of the session was 14:43 - 23 of 224 rows between 1.5 and 5.2 per cent
   // from the settled close, presented as the session's price. The number is still the best price there is; the label was
   // what was wrong, so the label says it.
-  if (live && live.settled === false) {
+  // THE STAMP DECIDES IT, NOT THE FIELD (main, 25 December 2026). live_prices.json began carrying `settled` on 25 December,
+  // so every file written before that carries no field at all - and a rule that reads the field says nothing about the files
+  // already in the tree, which is exactly the state the live file was in when this was found. A capture stamped on the
+  // session's own day at a Cairo time before the 15:30 settlement is a pre-settlement capture whatever the field says, and
+  // a file with no stamp is left to the field rather than assumed either way.
+  const settledStamp = ((): boolean | null => {
+    if (!st) return null;
+    if (cairoDay(st) !== (ps || exp)) return null;
+    const hm = /^(\d{1,2}):(\d{2})$/.exec(cairoTime(st));
+    if (!hm) return null;
+    return Number(hm[1]) * 60 + Number(hm[2]) >= 15 * 60 + 30;
+  })();
+  if (settledStamp === false || (live && live.settled === false)) {
     return 'أسعار جلسة ' + dm(ps || exp) + ' لسه قبل الإقفال' + (time ? ' (آخر قراءة ' + time + ')' : '') +
       ': دي آخر أسعار اتداولت قبل تسوية 15:30، مش إقفال الجلسة. الإقفال بيتحسب بعد التسوية.' + idxClause;
   }
