@@ -230,7 +230,7 @@ jobs:
         if: always()
         env:
           PUBLISH_GUARD_DATA_STEPS: ${{ steps.refresh.outcome }}
-        run: python3 scripts/publish_guard.py .
+        run: python3 scripts/gate_run.py --class numbers --name "publish guard" -- python3 scripts/publish_guard.py .
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
