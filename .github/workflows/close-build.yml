@@ -562,6 +562,18 @@ jobs:
           python3 test_direction_check.py | tail -3
           python3 scripts/direction_check.py . | tee /tmp/direction_check.txt || true
           { echo '### Direction word against the marker'; grep -E '^direction check|^  ' /tmp/direction_check.txt | head -8; grep -E '^FAIL' /tmp/direction_check.txt | head -5; } >> "$GITHUB_STEP_SUMMARY"
+      # REPORTS ONLY, AND IT WAS AN ORPHAN FOR EIGHTY MINUTES (main, 26 December 2026). This check was written this morning to
+      # find the fourteen cards whose own multiples do not reproduce their own range, and then called by nothing - a check
+      # with no caller, built to find checks with no caller. It is wired here rather than left to a wake, because a check
+      # that depends on someone remembering is the fault the check itself is about.
+      # Its population today is 14, of which the next build's band writes fix four; it becomes blocks-publish in the same
+      # commit that takes the population to zero, and not before. Until then it prints its count into the run summary, where
+      # a reader can find it without knowing it exists.
+      - name: "7a5. A card's own multiples against its own range (reports only: prints its count, does not fail the build)"
+        if: ${{ !cancelled() }}
+        run: |
+          python3 scripts/card_band_identity_check.py . | tee /tmp/card_band_identity.txt || true
+          { echo '### A card band against its own range'; grep -E '^card band identity' /tmp/card_band_identity.txt || true; grep -E '^  ARGUES' /tmp/card_band_identity.txt | head -5 || true; grep -E '^FLIP CONDITION' -A2 /tmp/card_band_identity.txt || true; } >> "$GITHUB_STEP_SUMMARY"
       # The card tests were named in a loop with an empty body, so they never ran; they then ran under
       # continue-on-error, so a red suite could not fail the build; and four of them were pinned to the 2 Dec 2026
       # session and printed SKIP on every later day, exiting 0 with no assertion. All three are gone.
