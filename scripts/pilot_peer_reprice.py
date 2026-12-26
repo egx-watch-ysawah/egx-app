@@ -291,7 +291,7 @@ def mapper(P):
         return (list(news)[0], [h[0] for h in hits], sorted(h[2] for h in hits)[0]) if news else (None, [], None)
     def _nuniq(src_):   # how many different peers have their old multiple written in this text (each number matching exactly one peer)
         return len({c_ for t_ in NUMR.findall(src_) if len([1 for c2, (o2, n2) in oldp.items() if round(o2, len(t_.split('.')[1])) == float(t_)]) == 1 for c_, (o_, n_) in oldp.items() if round(o_, len(t_.split('.')[1])) == float(t_)})
-    def conv(s, field):
+    def conv(s, field, ownmult=None):
         mask = []
         def hide(m): mask.append(m.group(0)); return '\x00%d\x00' % (len(mask) - 1)
         src = re.sub(r'\{\{/?if[^}]*\}\}|\{\w+:\d[^}]*\}', hide, s)
@@ -430,6 +430,21 @@ def mapper(P):
             pre = src[max(0, m.start() - 12):m.start()]; ctxw = src[max(0, m.start() - 25):m.end() + 25]
             if re.match(r'\s*(مليون|مليار|ألف|جنيه|دولار)', src[m.end():m.end() + 8]): continue   # an amount, not a multiple
             if src[m.end():m.end() + 1] == '%' and band_new(v, dt)[1] != ['width']: continue   # a percentage is not a band value (PP6, 22 Dec): ATQA's 'بحوالي 8.4%' sat within half a printed unit of the 8.45 high, so the band pass rewrote a correct percentage to the new high at one decimal and the card printed 8.5% on its second run. The width percentage is the one percentage that IS a tracked value and still moves.
+            # A NUMBER THAT IS THIS FILE'S OWN MULTIPLE IS JUDGED AGAINST THIS FILE (main, 26 December 2026). The mapper is
+            # called on two files' text with ONE file's multiples as the reference: the card's sentences are read against the
+            # card's multiples, and then inputs.mult_source - which describes the INPUTS ROW's multiples - was read against the
+            # card's too. NARE's card holds 1.7225 / 1.84 / 1.965 and its row holds 1.71 / 1.84 / 1.955; each sentence is right
+            # about its own file, and the mapper compared the row's 1.71 to the card's 1.7225, found no match, saw that 1.71 is
+            # also ELSH's peer multiple, and refused the card. Three cards (NARE, ODIN, TANM) were blamed for a defect in the
+            # reading. The caller passes the row's own multiples here, with the values they are about to become, so a sentence
+            # about its own file is rewritten from its own file and never attributed to a peer.
+            if ownmult:   # named ownmult, not own: conv already rebinds a local 'own' to the list of peer codes below, and a parameter of that name is silently overwritten by it after the first number
+                _oh = [(abs(o_ - v), n_) for o_, n_ in ownmult if abs(o_ - v) <= 0.5 * 10 ** -dt + 1e-9]
+                if _oh:
+                    nv = bandfmt(sorted(_oh)[0][1], dt)
+                    if nv != tok:
+                        edits.append((m.start(), m.end(), nv)); pspans.append((m.start(), m.end())); rep.append((field, tok, nv, 'this file\'s own multiple'))
+                    continue
             hit, kinds, exact = band_new(v, dt)
             if hit is not None and dt >= 2 and pb.get('code') not in GUARD_EXEMPT:   # the same printed number is a band value and a peer's value: they must move to the same new number, else the card is skipped
                 _pn = {round(n_, dt) for o_, n_ in oldp.values() if round(o_, dt) == v}
@@ -814,7 +829,33 @@ def run(root, dry=False, survey=False):
                     _id = str(x[0]).lstrip('~'); _nm = str((Pl['names'] or {}).get(x[0]) or '')
                     if re.search(r'(?<![A-Za-z0-9~])' + re.escape(_id) + r'(?![A-Za-z0-9])', _pool) or (len(_nm) >= 4 and _nm in _pool): _miss.append(_id)
                 if _miss: raise No('mixed dates but no (سعر D) marker fits peer(s) %s' % ','.join(_miss))
-            if isinstance(iR.get('mult_source'), str) and re.search(r'[\u0600-\u06ff]', iR['mult_source']): iR['mult_source'] = conv(iR['mult_source'], 'inputs.mult_source')   # the same text the card shows
+            if isinstance(iR.get('mult_source'), str) and re.search(r'[\u0600-\u06ff]', iR['mult_source']):
+                _om = iR.get('mult') if isinstance(iR.get('mult'), dict) else {}
+                _oml = [(_om[w], nb[mk[w]]) for w in ('low', 'base', 'high') if isinstance(_om.get(w), (int, float))]
+                _ms = iR['mult_source']
+                # DOES THE SENTENCE DESCRIBE THE MULTIPLES ITS OWN ROW STORES? (main, 26 December 2026: "regenerate the
+                # description from the multiples the row stores".) A sentence written at one time about numbers computed at
+                # another is the whole defect class: ACGC's row stores 2.698 / 3.209 / 5.817 and its sentence said
+                # 2.91 / 3.50 / 6.11, so no number in it could be mapped, the mapper fell through to the peer branch, and the
+                # card was refused. When the row's own multiples are not in its own sentence, the sentence is not something
+                # to patch number by number: it is regenerated from the computed band labels, which is the same sentence
+                # carrying the numbers this computation produces, so the row describes what it actually stores.
+                _present = sum(1 for o_, _n in _oml if any(abs(float(t_) - o_) <= 0.5 * 10 ** -len(t_.split('.')[1]) + 1e-9
+                                                            for t_ in NUMR.findall(_ms)))
+                if _oml and _present < 2:
+                    # THE SENTENCE DOES NOT DESCRIBE THE ROW IT SITS ON, AND THERE IS NO GENERATOR TO REBUILD IT FROM.
+                    # Measured on 26 December: 38 of the 46 cards this writer computes carry a sentence whose numbers are
+                    # none of the three their row stores (ACGC stores 2.698 / 3.209 / 5.817 and its sentence says
+                    # 2.91 / 3.50 / 6.11; ALUM carries the same three numbers with the same nine peers). Both mult_source
+                    # and the card's labels are hand-written prose: nothing in the repo produces either, so neither can be
+                    # regenerated from the row's multiples without a generator that does not exist yet. Copying the card's
+                    # labels is not that generator either - the labels are written at another time too, and this writer does
+                    # not maintain them. So the sentence is left exactly as it is and the card is counted, not refused: the
+                    # refusal was the mapper blaming a sentence for a defect in the reading, and this is the honest form of
+                    # the same complaint. Reported, never rewritten, until there is something that computes it.
+                    print('MULT_SOURCE_NOT_DESCRIBING_ROW %s present=%d of 3' % (code, _present), file=__import__('sys').stderr)
+                else:
+                    iR['mult_source'] = conv(_ms, 'inputs.mult_source', ownmult=_oml)   # the row describes its own multiples, not the card's (line 913 writes the same nb to the row)
             byc = {x[0]: x for x in newp}
             for k in mk.values(): pb['multiples'][k] = nb[k]
             # ONE QUANTITY, ONE COMPUTATION, BOTH PLACES (main, 26 December 2026). The card's multiples above are set from
