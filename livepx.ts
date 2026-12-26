@@ -223,10 +223,13 @@ export function liveRow(f: LiveFile, k: string, lastClose?: number): { r: LivePx
   if (r.has_ref !== false && !r.may_be_prev_session && (!(r.prev > 0) || !Number.isFinite(r.chg) || !Number.isFinite(r.chg_abs))) return null;   // a flagged row has no change on purpose: it still carries its price
   const tb = r.ref_src === 'tv' ? tvRef(k, null) : null; // prev is the TradingView close: compare it with that close, not the shipped Starta one
   if (r.has_ref !== false && lastClose && lastClose > 0 && !(tb && Math.abs(r.prev / tb.close - 1) <= 0.005) && Math.abs(r.prev / lastClose - 1) > 0.005) return null;
-  // ONE BAD STAMP MUST NOT CONDEMN EVERY ROW (main, 26 December 2026). This marked every row stale when the file's
-  // read time could not be parsed, so one malformed field made all 224 pages say «اللقطة قديمة» and none of them said
-  // why. A row whose file read time cannot be read is not a row we can call fresh OR stale: it is no live row, and the
-  // page's own no-price path says so in words. The staleness test stays where the age is readable.
+  // AN UNREADABLE FILE READ TIME REMOVES THE LIVE BLOCK FOR EVERY CODE, AND THE PAGE SAYS WHY (main, 26 December 2026).
+  // To be exact about what this does, because the commit that introduced it was titled the other way round: the stamp
+  // is FILE-level, so returning null here costs every code its live row at once - 224 pages, not one. That is the
+  // intended shape: one malformed field must not look like 224 quiet pages with no explanation, so the block stays and
+  // noQuoteReason names the case and the last read time we could parse. What it must never do is print a number from a
+  // stamp nobody can read, and it must never let an empty block and a broken block look the same. The staleness test
+  // below stays where the age is readable, so a readable-but-old file still marks rows stale individually.
   const _age = ageMin(f.fetched_at_utc);
   if (_age === null) return null;
   return { r, stale: _age > FILE_STALE_MIN };
