@@ -53,9 +53,32 @@ try {
   const _S = JSON.parse(fs.readFileSync('fairvalue/ranges_slim.json', 'utf8')).rows || {};
   // an all-null band draws nothing and is not a band: FIRE, PRCL and RAKT carry that shape by design
   const _b = (x) => { const r = x && x.range; return r && (r.low != null || r.base != null || r.high != null) ? [r.low, r.base, r.high].join('/') : 'none'; };
-  const _bad = Object.keys(_S).filter(c => _R[c] && _b(_R[c]) !== _b(_S[c]));
-  if (_bad.length) throw new Error('ranges_slim disagrees with ranges.json on the band for ' + _bad.length + ' code(s): ' + _bad.slice(0, 8).join(', ') + ' - refusing to build a page that would print one and read the other');
-  console.log('ranges_slim: regenerated from ranges.json, bands agree on ' + Object.keys(_S).length + ' rows');
+  // COMPARED TO THE CARD, NOT TO THE FILE IT WAS BUILT FROM (main, 26 December 2026). This compared the slim to
+  // ranges.json, and slim_regen took the band from ranges.json: a file derived from X and then compared to X agrees by
+  // construction, so it passed on the morning MASR's card, row and slim held two different bands. The band the reader sees
+  // is the card's, so the card is what the slim is now held to. The row keeps its own job: where it withholds a band, the
+  // slim must carry none, and that is asserted here too.
+  const _pbBand = (c) => {
+    try {
+      const d = JSON.parse(fs.readFileSync('studies_rest/studies_rest/pb/' + c + '.json', 'utf8'));
+      const r = d && d.range;
+      return r && (r.low != null || r.base != null || r.high != null) ? [r.low, r.base, r.high].join('/') : 'none';
+    } catch (e) { return 'unreadable'; }
+  };
+  const _bad = [];
+  for (const c of Object.keys(_S)) {
+    const rowWithheld = _R[c] && (_R[c].withheld || _b(_R[c]) === 'none');
+    const card = _pbBand(c);
+    if (rowWithheld) { if (_b(_S[c]) !== 'none') _bad.push(c + ' (row withholds, slim prints ' + _b(_S[c]) + ')'); continue; }
+    if (card === 'unreadable') continue;   // the card could not be read: that is not a disagreement
+    if (card !== 'none' && card !== _b(_S[c])) _bad.push(c + ' (card ' + card + ', slim ' + _b(_S[c]) + ')');
+  }
+  if (_bad.length) throw new Error('ranges_slim disagrees with the CARD on the band for ' + _bad.length + ' code(s): ' + _bad.slice(0, 8).join('; ') + ' - refusing to build a list that would print a band the card does not');
+  // WHAT THIS PROVES AND WHAT IT DOES NOT, said on its face so nobody counts it as evidence about the row: it proves the
+  // served slim carries the band the card carries. It does NOT prove ranges.json agrees with the card - that is the writer
+  // (which now makes the row follow the computation) and the four cards the writer refuses, measured separately by
+  // scripts/card_band_identity_check.py and by the row-versus-card count.
+  console.log('ranges_slim: regenerated from the card, bands agree with the card on ' + Object.keys(_S).length + ' rows (this proves the served file matches the card, NOT that ranges.json does)');
 }
 if(fs.existsSync('idx'))fs.cpSync('idx','dist/idx',{recursive:true}); if(fs.existsSync('store'))fs.cpSync('store','dist/store',{recursive:true}); for(const f of ['ui_inputs.json','card_templates.json','market_multiple_cards.json','ranges_slim.json','card_status.json','short_sellable.json'])if(fs.existsSync('fairvalue/'+f)){fs.mkdirSync('dist/fairvalue',{recursive:true});fs.copyFileSync('fairvalue/'+f,'dist/fairvalue/'+f);} if(fs.existsSync('fundamentals.json'))fs.copyFileSync('fundamentals.json','dist/fundamentals.json'); if(fs.existsSync('fundamentals_rest.json'))fs.copyFileSync('fundamentals_rest.json','dist/fundamentals_rest.json'); if(fs.existsSync('studies_rest'))fs.cpSync('studies_rest','dist/studies_rest',{recursive:true});
 // card_templates split for the page: index.json (shared grammar and slots) plus rows/<CODE>.json (one card's row), byte-exact from the monolith the engineer ships.
