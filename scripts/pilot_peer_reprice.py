@@ -456,6 +456,14 @@ def mapper(P):
                             edits.append((m.start(), m.end(), nv)); pspans.append((m.start(), m.end())); rep.append((field, tok, nv, 'low-precision peer print resolved to peer ' + str(_named[0]) + ' (peer code/name printed nearby), not the band edge'))
                         continue
             if hit is None:
+                # A NUMBER THAT IS THE ROW'S OWN MULTIPLE IS A BAND MULTIPLE, WHATEVER PEER HAPPENS TO SHARE ITS VALUE (main,
+                # 26 December 2026). Without this, a quartile that coincides with one peer's own multiple was read as "a peer
+                # multiple in the text without its code" - NARE's q1 1.71 is also ELSH's multiple, and the message sent a
+                # careful person to fix eighteen sentences that were fine. The row's own multiples are checked first because
+                # they are the row's subject; a peer is the fallback, not the default.
+                if any(isinstance(mu.get(mk[w]), (int, float)) and abs(v - float(mu[mk[w]])) <= 0.5 * 10 ** -dt + 1e-9
+                       for w in ('low', 'base', 'high')):
+                    continue
                 if dt >= 2 and any(round(o, dt) == v for o, _ in oldp.values()) and re.search(r'[\u0600-\u06ff]', ctxw) and (CUE.search(ctxw) or _nuniq(src) >= 2):
                     # a peer multiple written without its code: it is that peer's only if exactly one peer has that old value AND the text reads as a list of peer
                     # multiples (the number is followed by مرة, or at least two numbers in the text each match a different peer). Anything else: skip the card.
@@ -463,7 +471,7 @@ def mapper(P):
                     if len(own) != 1 and not CUE.search(ctxw): continue   # no cue and no single owner: not a peer-multiple context we can tell
                     def _uniq(t_): return len([c_ for c_, (o_, n_) in oldp.items() if round(o_, len(t_.split('.')[1])) == float(t_)]) == 1
                     listy = re.match(r'\s*مرة', src[m.end():m.end() + 6]) or len({c_ for t_ in NUMR.findall(src) if _uniq(t_) for c_, (o_, n_) in oldp.items() if round(o_, len(t_.split('.')[1])) == float(t_)}) >= 2
-                    if len(own) != 1 or not listy or re.search(r'(السعر|سعر|بسعر|الإقفال|إقفال|للسهم|جنيه للسهم|بيساوي|يساوي|يعني)\s*$', pre): raise No('peer multiple %s in the text without its code' % tok)
+                    if len(own) != 1 or not listy or re.search(r'(السعر|سعر|بسعر|الإقفال|إقفال|للسهم|جنيه للسهم|بيساوي|يساوي|يعني)\s*$', pre): raise No('number %s matches one peer and the sentence does not read as a list of peer multiples, so it cannot be attributed to exactly one peer' % tok)
                     nvv = oldp[own[0]][1]; d_ = dt if round(nvv, dt) == nvv else max(dt, min(dec(nvv), 4)); nv = '%.*f' % (d_, nvv)
                     edits.append((m.start(), m.end(), nv)); rep.append((field, tok, nv, 'peer value ' + own[0]))
                 continue
