@@ -51,12 +51,16 @@ def _num(role):
 SHAPES = [
     ('quartile_triple',
      r'^(?P<pre>.*?)الربع الأول ' + _num('low') + ' والوسيط ' + _num('base') + ' والربع الأعلى ' + _num('high') +
-     r' مرة(?P<post>.*)$',
-     'الربع الأول {low} والوسيط {base} والربع الأعلى {high} مرة [+ a prefix naming the set and a suffix naming the sector]'),
+     r'(?: مرة)?(?P<post>.*)$',
+     'الربع الأول {low} والوسيط {base} والربع الأعلى {high} [مرة] [+ a prefix naming the set and a suffix naming the sector]'),
     ('quartile_triple_lowest',
      r'^(?P<pre>.*?)الأقل ' + _num('low') + ' والوسيط ' + _num('base') + ' والأعلى ' + _num('high') +
      r' مرة(?P<post>.*)$',
      'الأقل {low} والوسيط {base} والأعلى {high} مرة من {n} شركات [sector]'),
+    ('quartile_triple_marker',
+     r'^الربع الأول مكرر ' + _num('low') + ' والوسيط ' + _num('base') + ' والربع الأعلى ' + _num('high') +
+     r'(?: مرة)? من (?P<n>\d+) شرك(?:ة|ات) (?P<sector>.*)$',
+     'الربع الأول مكرر {low} والوسيط {base} والربع الأعلى {high} من {n} شركات {sector}'),
     ('wati_triple',
      r'^الربع الواطي ' + _num('low') + '، الوسيط ' + _num('base') + '، الربع الأعلى ' + _num('high') +
      r' لمكرر القيمة الدفترية لـ(?P<n>\d+) شركة (?P<sector>.*)$',
@@ -68,7 +72,7 @@ SHAPES = [
      'مكرر X من {low} ({l1}) لـ {high} ({l2}) [في|بالاستكمال في] {n} شركة، والوسيط {base} هو الرقم الأوسط في النطاق'),
     ('less_median_more_bv',
      r'^أقل ' + _num('low') + ' مرة، الوسيط ' + _num('base') + ' مرة، أعلى ' + _num('high') +
-     r' مرة \((?:(?P<n>\d+) شركة |شركتين )(?P<sector>[^)]*)\) على قيمة دفترية ' + _num('bv') + ' جنيه$',
+     r' مرة \((?:(?P<n>\d+) شرك(?:ة|ات) |شركتين )(?P<sector>[^)]*)\) على قيمة دفترية ' + _num('bv') + ' جنيه$',
      'أقل {low} مرة، الوسيط {base} مرة، أعلى {high} مرة ({n} شركة {sector}) على قيمة دفترية {bv} جنيه'),
     ('lowest_company_triple',
      r'^أقل شركة ' + _num('low') + '، الوسيط ' + _num('base') + '، أعلى شركة ' + _num('high') +
@@ -211,6 +215,31 @@ def main(root):
             bad.append((code, sid, text, back))
         # a stale sentence in a shape we know is the writer's to regenerate, which is the point of the shape: nothing
         # to assert here. What is asserted is the other direction - a stale sentence with no shape fails below.
+    # the card's labels is the same sentence in a second place, so it is held to the same proof
+    import glob
+    lab_n = lab_bad = 0
+    lab_unshaped = []
+    for f in glob.glob(os.path.join(root, 'studies_rest', '**', 'pb', '*.json'), recursive=True):
+        code = os.path.basename(f)[:-5]
+        try:
+            card = json.load(open(f, encoding='utf-8'))
+        except Exception:
+            continue
+        lbl = (card.get('multiples') or {}).get('labels')
+        if not isinstance(lbl, str) or not re.search(r'[\u0600-\u06ff]', lbl):
+            continue
+        got = classify(lbl)
+        if got is None:
+            lab_unshaped.append(code)
+            continue
+        sid, segs = got
+        lab_n += 1
+        if render(segs, roles_of(segs)) != lbl.strip():
+            lab_bad += 1
+            bad.append((code + ' (labels)', sid, lbl, render(segs, roles_of(segs))))
+    print('card labels: %d shaped, %d round-trip failures, %d without a shape' % (lab_n, lab_bad, len(lab_unshaped)))
+    if lab_unshaped:
+        print('  labels without a shape: %s' % ', '.join(lab_unshaped[:20]))
     print('shapes: ' + ', '.join('%s=%d' % kv for kv in sorted(counts.items())))
     print('excluded with a reason: %d (%s)' % (len(EXCLUDED), ', '.join(sorted(EXCLUDED))))
     print('classified and round-tripped exactly: %d' % sum(counts.values()))
