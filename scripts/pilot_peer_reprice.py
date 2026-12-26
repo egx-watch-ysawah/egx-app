@@ -809,6 +809,14 @@ def run(root, dry=False, survey=False):
             if isinstance(iR.get('mult_source'), str) and re.search(r'[\u0600-\u06ff]', iR['mult_source']): iR['mult_source'] = conv(iR['mult_source'], 'inputs.mult_source')   # the same text the card shows
             byc = {x[0]: x for x in newp}
             for k in mk.values(): pb['multiples'][k] = nb[k]
+            # ONE QUANTITY, ONE COMPUTATION, BOTH PLACES (main, 26 December 2026). The card's multiples above are set from
+            # nb and this row's were left as loaded, so the two files held different multiples under the same mult_date -
+            # and measured on 26 December, ranges.json's set reproduced for ZERO of the 91 cards this script computes,
+            # while the card's reproduced for 39. A field no computation produces is not a reference, it is a rumour, and
+            # the drift check had been pointed at it. From here the same nb writes both, in one operation, so they cannot
+            # diverge: the card keeps its own decimals, the row keeps the printed band's.
+            rR['mult'] = {'low': nb[mk['low']], 'base': nb[mk['base']], 'high': nb[mk['high']]}   # the row's keys are low/base/high whatever the card calls its middle
+            rR['mult_date'] = as_of
             pb['multiples']['min'] = min(Pl['ms']) if 'min' in pb['multiples'] else pb['multiples'].get('min')
             if 'min' not in pb['multiples'] or pb['multiples']['min'] is None: pb['multiples'].pop('min', None)
             if 'max' in pb['multiples']: pb['multiples']['max'] = max(Pl['ms'])
@@ -899,7 +907,7 @@ def run(root, dry=False, survey=False):
             for p in iR.get('peers') or []:
                 if p.get('code') in byc: p['multiple'] = byc[p['code']][1]; p['date'] = byc[p['code']][2]
             for c, f in Pl['newfac'].items(): bv['rows'].setdefault(code, {})[c] = f
-            out[code] = {'before': before, 'after': {'mult': dict(rR['mult']), 'mult_date': as_of, 'mult_dates': rR.get('mult_dates'), 'range': dict(pb['range']), 'marker': rR['marker'], 'price': Pl['price'], 'rule': Pl['rule'], 'peers': {x[0]: [x[1], x[2]] for x in newp}, 'text_swaps': len(rep)}, 'swaps': rep}
+            out[code] = {'before': before, 'after': {'mult': dict(rR['mult']), 'mult_date': as_of, 'mult_dates': rR.get('mult_dates'), 'range': dict(pb['range']), 'marker': rR['marker'], 'price': Pl['price'], 'rule': Pl['rule'], 'peers': {x[0]: [x[1], x[2]] for x in newp}, 'text_swaps': len(rep), 'nb': {'low': nb[mk['low']], 'base': nb[mk['base']], 'high': nb[mk['high']]}}, 'swaps': rep}
             _same = (not any(s[1] != s[2] for s in rep)) and {'mult': dict((w, pb['multiples'][mk[w]]) for w in ('low', 'base', 'high')), 'range': dict(pb['range']), 'as_of': pb.get('as_of'), 'marker': pb.get('price_marker'), 'peers': {p['code']: [mv(p, Pl['key']), p.get('date')] for p in Pl['app']}} == before
             out[code]['changed'] = not _same   # a row this run would rewrite, as against one it read and left alone
             if _same:
