@@ -28,6 +28,10 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='repla
 rep = m.run(TMP, dry=True)
 sk = rep.get('UNIP', {})
 assert 'skipped' in sk, 'UNIP converted despite the unlabelled mixed-date peer - GUARD HOLE'
-assert ('different dates' in str(sk['skipped'])) or ('without its code' in str(sk['skipped'])), 'unexpected skip reason: %s' % sk['skipped']
+# A CHECK'S MESSAGE IS PART OF ITS TEST, so changing the message changed this test: the refusal used to say "without its
+# code" and now says what it measures - "matches one peer and the sentence does not read as a list of peer multiples".
+# The assertion accepts both and matches the words that carry the meaning rather than the whole sentence, so the next
+# rewording does not have to come back here.
+assert ('different dates' in str(sk['skipped'])) or ('without its code' in str(sk['skipped'])) or ('does not read as a list of peer multiples' in str(sk['skipped'])), 'unexpected skip reason: %s' % sk['skipped']
 assert 'before' in rep.get('MEPA', {}), 'control failed: MEPA should still convert'
 print('PASS negative mixed-date guard: engine refuses (skip with "different dates") when a peer has no label in the field and none card-level; MEPA control converts')
