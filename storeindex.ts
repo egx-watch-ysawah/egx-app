@@ -15,11 +15,18 @@ export function overlayStoreIndex(old: any, si: any): any {
   });
   return n ? { ...old, rows, storeIndexAsOf: si.as_of_max, storeRows: n } : old;
 }
-let siP: Promise<any | null> | null = null; // callers that overlap in time share one fetch; nothing is kept after it settles (live data stays no-store)
+let siP: Promise<any | null> | null = null; // callers that overlap in time share one fetch
+// ONE MINUTE, ONE FETCH (main, 26 December 2026). The in-flight share above only helped callers that overlapped in time;
+// once the promise settled it was dropped, so a second component mounting a moment later - or a route change within the
+// same minute - downloaded store/index.json again, and 11 files call this. The URL already carries a minute bucket, so the
+// file cannot change inside a minute: keep the settled promise for that bucket and drop it at the next one. Live data
+// stays no-store; what is cached is the minute's answer, not the data.
+let siMinute = -1;
 export function loadStoreIndex(): Promise<any | null> {
   if (!STORE_FIRST) return Promise.resolve(null);
-  if (siP) return siP;
-  const p = loadStoreIndex0(); siP = p; const clr = () => { if (siP === p) siP = null; }; p.then(clr, clr); return p;
+  const m = Math.floor(Date.now() / 60000);
+  if (siP && siMinute === m) return siP;
+  const p = loadStoreIndex0(); siP = p; siMinute = m; return p;
 }
 async function loadStoreIndex0(): Promise<any | null> {
   try { const r = await fetchT('store/index.json?t=' + Math.floor(Date.now() / 60000)); if (!r.ok) return null; const j = await r.json(); return j && (j.schema === 1 || j.schema === 2 || j.schema === 3) && j.rows && typeof j.rows === 'object' ? j : null; } catch (e) { return null; }

@@ -150,6 +150,16 @@ def rewrite_text(text, price, pdate, code=None):
                 want_m = mv * want_p / pv      # the sentence's own ratio: mult = price / EPS, so it moves as price does
                 if same(want_p, plit) and same(want_m, mlit):
                     continue
+                # THE REWRITE MUST RECORD ITSELF (main, 26 December 2026). This block changed the sentence and appended
+                # nothing to `changes`, and sync_page returns the page untouched when the list is empty - so a page in
+                # this shape was rewritten in memory and then dropped, a repair that reported success and did nothing.
+                # ATLC is the only page that carries the shape today and it is currently in sync, which is exactly why
+                # it went unnoticed: the no-op has nothing to do until the page drifts. Record both halves the block can
+                # move, so the change list and the text never disagree.
+                if not same(want_p, plit):
+                    changes.append(('price_at_multiple', plit, fmt(want_p, plit)))
+                if not same(want_m, mlit):
+                    changes.append(('multiple_at_price', mlit, fmt(want_m, mlit)))
                 new = new[:mm.start(2)] + fmt(want_p, plit) + new[mm.end(2):]
                 if not same(want_m, mlit):
                     new = new[:mm.start(1)] + fmt(want_m, mlit) + new[mm.end(1):]

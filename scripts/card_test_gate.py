@@ -83,6 +83,7 @@ SUITES = [
     'test_v103_readtime',       # 26 Dec 2026: no minute count from a stamp nothing can parse, and a no-price row that says so
     'test_news_age',            # 26 Dec 2026: the BONY age line, counted Sun-Thu off the closure list
     'test_v104_newsage',        # 26 Dec 2026: the sentence BONY's page actually prints, from its own numbers
+    'test_v105_storeindex',     # 26 Dec 2026: one minute, one fetch of store/index.json
     'test_news_pull_retry',
     'test_pages_price_check',
     'test_pb_ratio_on_wording',
