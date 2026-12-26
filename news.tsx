@@ -29,6 +29,12 @@ const itemAr = (n: number) => n === 1 ? 'بند واحد' : n === 2 ? 'بندي�
 // stopping at the collapsed title meets the same fact the sentence carries. (main, 22 December 2026)
 const boxLine = (n: number, dateAr: string, words: (n: number) => string, none: string, total = 0) => 'آخر الأخبار — ' + (n === 0 ? none : words(n) + (total > n ? ' من ' + total : '') + (dateAr ? '، آخرها ' + dateAr : ''));
 
+// The sentence itself, exported so a test can pin it against a real page's numbers rather than describing it. Arabic
+// agreement matters here because the number is the whole point of the line: 1 and 2 take their own forms, 3-10 the
+// plural, 11 and up the singular again.
+export const ageWords = (n: number): string => n === 1 ? 'جلسة واحدة' : n === 2 ? 'جلستين' : n <= 10 ? n + ' جلسات' : n + ' جلسة';
+export const ageSentence = (n: number | null, untilAr: string): string => n == null || !untilAr ? ''
+  : 'آخر إفصاح عند الشركة من ' + ageWords(n) + ' تداول، محسوبة على إقفال ' + untilAr + '.';
 export function NewsBlock({ code }: { code: string }) {
   const pm = usePage(code);
   const readyList = READY();
@@ -48,10 +54,8 @@ export function NewsBlock({ code }: { code: string }) {
   // newest disclosure is. ONE-STOCK PILOT (main, 26 December 2026): BONY alone until Youssef has seen the page;
   // the rollout is deleting this list, not editing the sentence.
   const AGE_PILOT = ['BONY'];
-  const ageWords = (n: number) => n === 1 ? 'جلسة واحدة' : n === 2 ? 'جلستين' : n <= 10 ? n + ' جلسات' : n + ' جلسة';
   const ageN = pm && AGE_PILOT.includes(code) && typeof (pm as any).news_age_sessions === 'number' ? (pm as any).news_age_sessions : null;
-  const ageUntil = ageN == null ? '' : arDay(String((pm as any).news_age_until || ''));
-  const ageLine = ageN == null || !ageUntil ? '' : 'آخر إفصاح عند الشركة من ' + ageWords(ageN) + ' تداول، محسوبة على إقفال ' + ageUntil + '.';
+  const ageLine = ageSentence(ageN, ageN == null ? '' : arDay(String((pm as any).news_age_until || '')));
   if (waiting) return <details className="eg-ex"><summary>آخر الأخبار</summary><div className="eg-exb"><p className="eg-note">بحمّل الأخبار...</p></div></details>;
   // No rows is one state, whatever else the file carries: the box says we have no news file, and a page that does carry a
   // disclosure line says it under that sentence instead of replacing it (QNBE is the only page in that shape).
