@@ -87,7 +87,15 @@ def main(root):
     if '-v' in sys.argv or '--verbose' in sys.argv:
         for code, why in not_a_band:
             print('  not a band card %-6s %s' % (code, why))
-    print('reports only: this check exits 0 whatever it finds, until its population has been measured and agreed')
+    # THE FLIP CONDITION, SAID IN ITS OWN OUTPUT (main, 26 December 2026). A reader who finds this line in a build log needs
+    # to know what turns it on, or the next person flips it by feel. It flips in the same commit that takes the population to
+    # zero, and not before: a check that stops a good deploy for a reason it cannot yet repair is the guard-weakening fault
+    # wearing the other coat.
+    print('FLIP CONDITION: reports only, exits 0 whatever it finds. It becomes blocks-publish in the same commit that takes')
+    print('  the arguing population to zero, and not before. Measured 26 December 2026: 14 arguing, of which 4 are fixed by')
+    print('  the band writes and 10 are not (ADIB AMII CNFN FAIT FWRY GRCA HDBK MCRO QNBE SAUD).')
+    print("  A tolerance finer than the data's own precision reports the check's own rounding: at half a step in the last")
+    print('  printed place this reported 70 cards, and the difference was one hundredth on most of them.')
     return 0
 
 
