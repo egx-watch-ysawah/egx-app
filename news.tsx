@@ -42,9 +42,19 @@ export function NewsBlock({ code }: { code: string }) {
       : discTot > 0 ? 'آخر الأخبار' : boxLine(0, '', discWords, 'مفيش إفصاحات حديثة'))
     : 'آخر الأخبار';
   const NO_NEWS = 'مفيش عندنا ملف أخبار للسهم ده.';
+  // The age of the newest disclosure, in trading sessions, written by the news pull and counted to the close the
+  // page is priced on. It is a fact about the company, always printed and never only past a threshold: a company
+  // that has gone quiet and a company with nothing to say look identical on a page that does not say how old its
+  // newest disclosure is. ONE-STOCK PILOT (main, 26 December 2026): BONY alone until Youssef has seen the page;
+  // the rollout is deleting this list, not editing the sentence.
+  const AGE_PILOT = ['BONY'];
+  const ageWords = (n: number) => n === 1 ? 'جلسة واحدة' : n === 2 ? 'جلستين' : n <= 10 ? n + ' جلسات' : n + ' جلسة';
+  const ageN = pm && AGE_PILOT.includes(code) && typeof (pm as any).news_age_sessions === 'number' ? (pm as any).news_age_sessions : null;
+  const ageUntil = ageN == null ? '' : arDay(String((pm as any).news_age_until || ''));
+  const ageLine = ageN == null || !ageUntil ? '' : 'آخر إفصاح عند الشركة من ' + ageWords(ageN) + ' تداول، محسوبة على إقفال ' + ageUntil + '.';
   if (waiting) return <details className="eg-ex"><summary>آخر الأخبار</summary><div className="eg-exb"><p className="eg-note">بحمّل الأخبار...</p></div></details>;
   // No rows is one state, whatever else the file carries: the box says we have no news file, and a page that does carry a
   // disclosure line says it under that sentence instead of replacing it (QNBE is the only page in that shape).
-  if (!pmItems.length) return <details className="eg-ex"><summary>آخر الأخبار</summary><div className="eg-exb"><p className="eg-note">{NO_NEWS}</p>{pm && pm.news_disclosure_ar ? <p className="eg-note">{pm.news_disclosure_ar}</p> : null}</div></details>;
-  return <details className="eg-ex"><summary>{discLine}</summary><div className="eg-exb"><p className="eg-note">{pm && pm.news_as_of_ar ? <>{pm.news_as_of_ar}. {pm && pm.news_disclosure_ar}</> : pm && pm.news_disclosure_ar ? <>{pm.news_disclosure_ar}</> : NO_NEWS}</p>{pmItems.length ? pmItems.map((t: any, j: number) => <NC key={'nc' + j} t={t} src={pm.sources_ar} />) : null}</div></details>;
+  if (!pmItems.length) return <details className="eg-ex"><summary>آخر الأخبار</summary><div className="eg-exb"><p className="eg-note">{NO_NEWS}</p>{pm && pm.news_disclosure_ar ? <p className="eg-note">{pm.news_disclosure_ar}</p> : null}{ageLine ? <p className="eg-note" data-news-age="1">{ageLine}</p> : null}</div></details>;
+  return <details className="eg-ex"><summary>{discLine}</summary><div className="eg-exb"><p className="eg-note">{pm && pm.news_as_of_ar ? <>{pm.news_as_of_ar}. {pm && pm.news_disclosure_ar}</> : pm && pm.news_disclosure_ar ? <>{pm.news_disclosure_ar}</> : NO_NEWS}</p>{ageLine ? <p className="eg-note" data-news-age="1">{ageLine}</p> : null}{pmItems.length ? pmItems.map((t: any, j: number) => <NC key={'nc' + j} t={t} src={pm.sources_ar} />) : null}</div></details>;
 }
