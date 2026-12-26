@@ -8,7 +8,7 @@ behaves like reports; **precondition** decides whether the run may start, stops 
 is therefore never a statement about data. `scripts/gate_run.py` is the wrapper that keeps numbers, reports and crashes
 apart; a precondition runs before the wrapper's ledger exists at all.
 
-27 gates: 13 numbers, 12 reports, 2 preconditions. **Reports-class gates that can currently hold a deploy: 0 of 12.** Every
+28 gates: 13 numbers, 13 reports, 2 preconditions. **Reports-class gates that can currently hold a deploy: 0 of 13.** Every
 one of them is `continue-on-error` and reports into the run summary, and the deploy alarm reads the count - a shape fault
 is red in the run and the data still publishes, which is the rule (main, 25 December 2026). Until that date six of them
 failed the daily build outright, so a wording fault left the data on main and the reader on the previous build. The line column is generated: `python3 scripts/gate_sort_gen.py` rewrites it from the
@@ -40,9 +40,10 @@ workflows, and `--check` fails when it has drifted. A line typed by hand is a li
 | `.github/workflows/close-build.yml` | 517 | 4z2. a page price sentence is its card's | numbers | a page printing a price the card does not hold: a figure proved wrong |
 | `.github/workflows/close-build.yml` | 520 | 7. card and page checks after the commit | numbers | the card tests and page checks: a figure or an assertion on the data |
 | `.github/workflows/close-build.yml` | 544 | 7a3. page prices against the slim | numbers | a page prints a price the app does not hold |
-| `.github/workflows/close-build.yml` | 573 | 7a. card tests, exit code and assertion count per suite | numbers | a suite that asserts nothing fails; a red verdict is a number |
-| `.github/workflows/close-build.yml` | 578 | 7a2. a missing list cannot state a policy | numbers | a policy line over a missing list: a claim about the data |
-| `.github/workflows/close-build.yml` | 641 | 8. price freshness gate | numbers | the price a reader gets is the session just closed |
+| `.github/workflows/close-build.yml` | 585 | 7a. card tests, exit code and assertion count per suite | numbers | a suite that asserts nothing fails; a red verdict is a number |
+| `.github/workflows/close-build.yml` | 590 | 7a2. a missing list cannot state a policy | numbers | a policy line over a missing list: a claim about the data |
+| `.github/workflows/close-build.yml` | 653 | 8. price freshness gate | numbers | the price a reader gets is the session just closed |
+| `.github/workflows/close-build.yml` | 575 | scripts/card_band_identity_check.py | reports | a card's own multiples do not reproduce its own range from its own base: the card argues with itself, which every other check skips because each compares a card to a different file. Reports only until its population is zero - 14 on 26 December, ten after the band writes - and the flip condition is printed in its own output |
 
 **How many of these run through the wrapper: two, on 25 December 2026.** `daily.yml`'s publish guard and
 `close-build.yml`'s price freshness gate are invoked as `gate_run.py --class numbers --name ... -- <command>`, so their
