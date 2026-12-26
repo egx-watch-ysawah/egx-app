@@ -335,8 +335,32 @@ if A is not None:
     t('PP4 range = base x band multiple, base unchanged (6.29, 26 Nov filing)', rr['MASR']['base'] == 6.29 and rr['MASR']['base_date'] == '2026-11-26' and rr['MASR']['range']['low'] == round(6.29 * A['mult']['low'], 2) and rr['MASR']['range']['high'] == round(6.29 * A['mult']['high'], 2), rr['MASR'])
 if A is not None:
     tp('PP5 multiple date is the real one: 2026-12-02 on 10 peers, OBRI is on 2026-11-30', rr['MASR']['mult_date'] == '2026-12-02' and rr['MASR']['mult_dates'] == {'2026-11-30': 1, '2026-12-02': 10} and A['peers']['OBRI'][1] == '2026-11-30', rr['MASR'].get('mult_dates'))
-_s1 = _tree_hash(r1); o2 = _pilot(r1)
-t('PP6 second run changes nothing (idempotent)', _tree_hash(r1) == _s1)
+# PP6's payload used to be None: on a failure it printed "FAIL PP6 ... None", which says something moved and not what -
+# the third red today that could not say what it measured. A second run that changes something is a bug in a writer, and the
+# person reading the red needs the field, the before and the after, not a hash that differs.
+_s1 = _tree_hash(r1)
+_SNAP = {}
+for _f6 in ('fairvalue/inputs.json', 'fairvalue/ranges.json', 'fairvalue/card_templates.json', 'fairvalue/pilot_peer_bvps.json'):
+    if os.path.exists(os.path.join(r1, _f6)): _SNAP[_f6] = json.load(open(os.path.join(r1, _f6)))
+for _c6 in _CODES:
+    _p6 = 'studies_rest/studies_rest/pb/%s.json' % _c6
+    if os.path.exists(os.path.join(r1, _p6)): _SNAP[_p6] = json.load(open(os.path.join(r1, _p6)))
+def _delta6():
+    out = []
+    for _f6, _old in _SNAP.items():
+        _new = json.load(open(os.path.join(r1, _f6)))
+        if _old == _new: continue
+        if isinstance(_old, dict) and isinstance(_new, dict):
+            for _k6 in sorted(k for k in set(_old) | set(_new) if _old.get(k) != _new.get(k))[:4]:
+                out.append('%s.%s: %s -> %s' % (_f6, _k6, json.dumps(_old.get(_k6), ensure_ascii=False)[:200], json.dumps(_new.get(_k6), ensure_ascii=False)[:200]))
+        else:
+            out.append('%s: rewritten' % _f6)
+    if not out:
+        _h6 = _tree_hash(r1)
+        out = ['a file changed that this test does not snapshot: %s' % [k for k in _h6 if _s1.get(k) != _h6[k]]]
+    return out[:12]
+o2 = _pilot(r1)
+t('PP6 second run changes nothing (idempotent)', _tree_hash(r1) == _s1, _delta6())
 def _bump(r):
     j = json.load(open(r + '/store/index.json')); j['rows']['TMGH']['close'] = 100.0; json.dump(j, open(r + '/store/index.json', 'w'))
 r2 = _pilot_tree(_bump); _pilot(r2); t('PP7 the frozen book value does not follow the price (a new close moves only that peer multiple)', json.load(open(r2 + '/fairvalue/pilot_peer_bvps.json'))['rows']['MASR']['TMGH']['bvps'] == bvf['TMGH']['bvps'] and json.load(open(r2 + '/fairvalue/inputs.json'))['rows']['MASR']['mult'] != json.load(open(r1 + '/fairvalue/inputs.json'))['rows']['MASR']['mult'])
