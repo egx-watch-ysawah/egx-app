@@ -12,6 +12,7 @@ Enabled cards: fairvalue/peer_reprice_codes.json {"codes": [...]}.   Usage: pyth
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # the module sits beside this file, and a harness that execs a copy of it has not put that directory on the path
 import range_width as RW
+import mult_sentence as MULTS
 
 CODES_FILE = 'fairvalue/peer_reprice_codes.json'
 _ADOPT_CACHE = {}
@@ -830,32 +831,33 @@ def run(root, dry=False, survey=False):
                     if re.search(r'(?<![A-Za-z0-9~])' + re.escape(_id) + r'(?![A-Za-z0-9])', _pool) or (len(_nm) >= 4 and _nm in _pool): _miss.append(_id)
                 if _miss: raise No('mixed dates but no (سعر D) marker fits peer(s) %s' % ','.join(_miss))
             if isinstance(iR.get('mult_source'), str) and re.search(r'[\u0600-\u06ff]', iR['mult_source']):
-                _om = iR.get('mult') if isinstance(iR.get('mult'), dict) else {}
-                _oml = [(_om[w], nb[mk[w]]) for w in ('low', 'base', 'high') if isinstance(_om.get(w), (int, float))]
+                # THE SENTENCE ABOUT THE MULTIPLES IS GENERATED, NOT PATCHED (main, 26 December 2026). It used to be mapped
+                # number by number against the card's multiples, which is how 43 of 46 sentences came to describe multiples
+                # their row no longer stored - and how three cards came to be refused for a defect in the reading. It is now
+                # regenerated from the same nb that goes into the card's multiples and the row's mult, through the shape
+                # that says which number is which (mult_sentence.py). The prose - the sector phrase, the inline peer list,
+                # the coverage note - is kept byte for byte; only the roles the computation owns move.
                 _ms = iR['mult_source']
-                # DOES THE SENTENCE DESCRIBE THE MULTIPLES ITS OWN ROW STORES? (main, 26 December 2026: "regenerate the
-                # description from the multiples the row stores".) A sentence written at one time about numbers computed at
-                # another is the whole defect class: ACGC's row stores 2.698 / 3.209 / 5.817 and its sentence said
-                # 2.91 / 3.50 / 6.11, so no number in it could be mapped, the mapper fell through to the peer branch, and the
-                # card was refused. When the row's own multiples are not in its own sentence, the sentence is not something
-                # to patch number by number: it is regenerated from the computed band labels, which is the same sentence
-                # carrying the numbers this computation produces, so the row describes what it actually stores.
-                _present = sum(1 for o_, _n in _oml if any(abs(float(t_) - o_) <= 0.5 * 10 ** -len(t_.split('.')[1]) + 1e-9
-                                                            for t_ in NUMR.findall(_ms)))
-                if _oml and _present < 2:
-                    # THE SENTENCE DOES NOT DESCRIBE THE ROW IT SITS ON, AND THERE IS NO GENERATOR TO REBUILD IT FROM.
-                    # Measured on 26 December: 38 of the 46 cards this writer computes carry a sentence whose numbers are
-                    # none of the three their row stores (ACGC stores 2.698 / 3.209 / 5.817 and its sentence says
-                    # 2.91 / 3.50 / 6.11; ALUM carries the same three numbers with the same nine peers). Both mult_source
-                    # and the card's labels are hand-written prose: nothing in the repo produces either, so neither can be
-                    # regenerated from the row's multiples without a generator that does not exist yet. Copying the card's
-                    # labels is not that generator either - the labels are written at another time too, and this writer does
-                    # not maintain them. So the sentence is left exactly as it is and the card is counted, not refused: the
-                    # refusal was the mapper blaming a sentence for a defect in the reading, and this is the honest form of
-                    # the same complaint. Reported, never rewritten, until there is something that computes it.
-                    print('MULT_SOURCE_NOT_DESCRIBING_ROW %s present=%d of 3' % (code, _present), file=__import__('sys').stderr)
+                _got = MULTS.classify(_ms)
+                if _got:
+                    _sid, _segs = _got
+                    _vals = {'low': nb[mk['low']], 'base': nb[mk['base']], 'high': nb[mk['high']]}
+                    if any(sg[0] == 'n' for sg in _segs) and Pl['app']:
+                        _vals['n'] = len(Pl['app'])   # the peer count the sentence names is the set it is applied to
+                    if any(sg[0] == 'bv' for sg in _segs) and isinstance(Pl.get('base'), (int, float)):
+                        _vals['bv'] = Pl['base']
+                    _new = MULTS.render(_segs, _vals)
+                    if _new != _ms:
+                        iR['mult_source'] = _new
+                        rep.append(('inputs.mult_source', _ms, _new, 'generated from the computed multiples, shape ' + _sid))
                 else:
-                    iR['mult_source'] = conv(_ms, 'inputs.mult_source', ownmult=_oml)   # the row describes its own multiples, not the card's (line 913 writes the same nb to the row)
+                    # No shape: this sentence is prose this writer cannot generate. It is counted, never guessed at, and the
+                    # line says whether the sentence even describes the row it sits on.
+                    _om = iR.get('mult') if isinstance(iR.get('mult'), dict) else {}
+                    _oml = [(_om[w], nb[mk[w]]) for w in ('low', 'base', 'high') if isinstance(_om.get(w), (int, float))]
+                    _present = sum(1 for o_, _n in _oml if any(abs(float(t_) - o_) <= 0.5 * 10 ** -len(t_.split('.')[1]) + 1e-9
+                                                                for t_ in NUMR.findall(_ms)))
+                    print('MULT_SOURCE_NO_SHAPE %s present=%d of 3' % (code, _present), file=sys.stderr)
             byc = {x[0]: x for x in newp}
             for k in mk.values(): pb['multiples'][k] = nb[k]
             # ONE QUANTITY, ONE COMPUTATION, BOTH PLACES (main, 26 December 2026). The card's multiples above are set from
