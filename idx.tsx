@@ -14,7 +14,7 @@ import { fetchEgx30Q, fetchLevelQ, levelNotAClose } from './egx30';
 import { inSessionNow, marketOpenNow, marketPhaseNow, CLOSE_SETTLED, changeBase, lastPricedDate } from './feed';
 import { useLiveStore, overlayRows as overlay } from './livestore';
 import { RefreshBar } from './refresh';
-import { useLivePrices, wildRow, rankMarket, scopeAr, staleMembers, ageMin, priceFileCountAr, noPriceWhyAr, outOfRankingAr } from './livepx';
+import { useLivePrices, wildRow, rankMarket, scopeAr, staleMembers, olderThan, priceFileCountAr, noPriceWhyAr, outOfRankingAr } from './livepx';
 import { getLc } from './ui2026/HomePanel';
 import { Link, useParams } from './shim';
 import { StockChart } from './Chart';
@@ -212,7 +212,7 @@ function IdxCard({ x, title, aria, readAt }: { x: any; title: string; aria: stri
   const sg = (v: number, d: number) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const todayIso = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
   const live = !x.closeOnly && inSessionNow() && String(x.date).slice(0, 10) === todayIso;
-  const staleStamp = live && typeof x.fetched_at_utc === 'string' && ageMin(x.fetched_at_utc) > 30;
+  const staleStamp = live && typeof x.fetched_at_utc === 'string' && olderThan(x.fetched_at_utc, 30);
   const fs = typeof x.fetched_at_utc === 'string' ? new Date(x.fetched_at_utc) : null;
   const tm = fs && !isNaN(+fs) ? fs.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }) : '';
   const dd = fs && !isNaN(+fs) ? fs.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }) : '';

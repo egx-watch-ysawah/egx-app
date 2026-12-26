@@ -80,6 +80,7 @@ SUITES = [
     'test_card_number_basis_check',
     'test_corporate_actions',
     'test_multiples_basis',      # .mjs, run through node by suite_target
+    'test_v103_readtime',       # 26 Dec 2026: no minute count from a stamp nothing can parse, and a no-price row that says so
     'test_news_pull_retry',
     'test_pages_price_check',
     'test_pb_ratio_on_wording',

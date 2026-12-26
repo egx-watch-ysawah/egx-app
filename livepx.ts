@@ -204,7 +204,13 @@ export function noPriceWhyAr(f: LiveFile, code: string): string {
   return (r && HELD_ROW_AR[r]) || '';
 }
 
-export const ageMin = (iso: string) => { const t = Date.parse(iso); return isNaN(t) ? Infinity : (Date.now() - t) / 60000; };
+// A READ TIME WE CANNOT PARSE IS NOT A READ TIME (main, 26 December 2026). This returned Infinity, and Infinity is a number
+// a page will print: the hover on a detail page read «وقريناه من Infinity دقيقة». null is the absence; every caller now says
+// what an unknown age means instead of inheriting a number from it.
+export const ageMin = (iso: string): number | null => { const t = Date.parse(String(iso || '')); return isNaN(t) ? null : (Date.now() - t) / 60000; };
+// An age nobody can read is not a young age: a staleness test on an unreadable stamp says stale, which hides a price rather
+// than printing a time we do not have.
+export const olderThan = (iso: string, minutes: number): boolean => { const a = ageMin(iso); return a === null ? true : a > minutes; };
 // A usable live row: in session, listed, not held back, numbers valid. lastClose is the shipped close; a prev that is far from it means the feed and our close disagree, so keep the old close.
 export function liveRow(f: LiveFile, k: string, lastClose?: number): { r: LivePx; stale: boolean } | null {
   if (!f || !inSessionNow() || HOLD_OLD_CLOSE.includes(k)) return null; if (f.held_back && f.held_back[k]) return null; const r = f.prices[k];
@@ -213,5 +219,5 @@ export function liveRow(f: LiveFile, k: string, lastClose?: number): { r: LivePx
   if (r.has_ref !== false && !r.may_be_prev_session && (!(r.prev > 0) || !Number.isFinite(r.chg) || !Number.isFinite(r.chg_abs))) return null;   // a flagged row has no change on purpose: it still carries its price
   const tb = r.ref_src === 'tv' ? tvRef(k, null) : null; // prev is the TradingView close: compare it with that close, not the shipped Starta one
   if (r.has_ref !== false && lastClose && lastClose > 0 && !(tb && Math.abs(r.prev / tb.close - 1) <= 0.005) && Math.abs(r.prev / lastClose - 1) > 0.005) return null;
-  return { r, stale: ageMin(f.fetched_at_utc) > FILE_STALE_MIN };
+  return { r, stale: olderThan(f.fetched_at_utc, FILE_STALE_MIN) };
 }
