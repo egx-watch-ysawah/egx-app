@@ -76,8 +76,13 @@ export function priceFeedNote(f: FeedFacts, exp: string = expectedPriceSession()
     return Number(hm[1]) * 60 + Number(hm[2]) >= 15 * 60 + 30;
   })();
   if (settledStamp === false || (live && live.settled === false)) {
-    return 'أسعار جلسة ' + dm(ps || exp) + ' لسه قبل الإقفال' + (time ? ' (آخر قراءة ' + time + ')' : '') +
-      ': دي آخر أسعار اتداولت قبل تسوية 15:30، مش إقفال الجلسة. الإقفال بيتحسب بعد التسوية.' + idxClause;
+    // A BODY MUST NOT TALK ABOUT THE CLOSE ITS OWN FILE DOES NOT CARRY (main, 26 December 2026). This sentence used to say
+    // the session's prices were "before the close", and a header above it could truthfully name a settled close from
+    // another file - two correct sentences making one unreadable card, which is the contradiction he has blown up over
+    // twice. It now says what it has and where it came from: the live read, its time, and that it is a trading price and
+    // not a close. The close is the header's to name, and this sentence no longer competes with it.
+    return 'آخر أسعار تداول وصلتنا' + (time ? ' من قراءة ' + time : '') + ' يوم ' + dm(ps || exp) +
+      ' (ملف الأسعار اللحظية، مش سعر إقفال).' + idxClause;
   }
   if (!idx.length) return null; // prices current and the index box is current: nothing to say
   return 'أسعار النهارده ' + (n ? n + ' سهم بس' : 'لسه بتوصل') + '،' + idxClause.replace(/^ /, ' ') + ' فالأرقام دي مش من نفس اليوم.';
