@@ -17,7 +17,7 @@ Usage:
   python3 scripts/news_pull.py --codes MASR [--days 30] [--max-items 15] [--dry-run] [--root .]
 """
 import argparse, html, json, os, re, sys, time, urllib.error, urllib.request
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 CAIRO = ZoneInfo('Africa/Cairo')
@@ -288,7 +288,8 @@ def drop_not_collected(root, code):
     return ' '.join(s.strip() for s in kept if s.strip())
 
 
-def build(code, items, now, max_items, window_days=30, held='', empty_ok=False):
+def build(code, items, now, max_items, window_days=30, held='', empty_ok=False, hol=None):
+    hol = set() if hol is None else hol
     rows = []
     for it in items:
         if not own(code, it):
@@ -309,6 +310,9 @@ def build(code, items, now, max_items, window_days=30, held='', empty_ok=False):
             url = 'https://beta.egx.com.eg/en/news/%s' % it['code']
         rows.append({'dt': dt, 'subject': subj, 'url': url, 'doc': doc, 'id': it['code']})
     rows.sort(key=lambda r: r['dt'], reverse=True)
+    # The newest disclosure this box knows: from the window's own rows, or, when the window is empty, from
+    # the date the page already carries. One age for the box, whichever shape it takes.
+    age = age_fields(rows[0]['dt'] if rows else parse_ar_date(held), now, hol)
     if not rows:
         # Checked and empty is a fact, and a better fact than an old date. The box states the day it was
         # checked and says in words that nothing falls inside the window, so a page a run skips can no
@@ -328,6 +332,7 @@ def build(code, items, now, max_items, window_days=30, held='', empty_ok=False):
             'news_as_of_ar': 'آخر تحديث للصندوق: %s، %s' % (ar_date(now), ar_time(now)),
             'news_disclosure_ar': head,
             'news_total': 0,
+            **age,
         }, 0
     shown = rows[:max_items]
     # Each item carries its own date, so a page can name the newest disclosure's date without parsing
@@ -362,6 +367,7 @@ def build(code, items, now, max_items, window_days=30, held='', empty_ok=False):
         # disclosures there are instead of quoting the length of its own shortened list.
         'news_total': len(rows),
         'news_checks_ar': checks,
+        **age,
     }, len(rows)
 
 
@@ -399,6 +405,55 @@ def session_before(day, n, hol):
     return cur
 
 
+def last_session_on_or_before(day, hol):
+    """The close a page is priced on when the pull runs on a weekend or a closure day. The age line is
+    counted to this date and names it, so a Saturday run never claims a Saturday close."""
+    cur = day
+    while cur.weekday() in (4, 5) or cur.isoformat() in hol:
+        cur -= timedelta(days=1)
+    return cur
+
+
+def sessions_since(day, upto, hol):
+    """EGX sessions strictly after `day` up to and including `upto`: Friday and Saturday are not sessions
+    and neither is a date in egx_holidays.json. Same convention as live_prices.sessions_between and
+    fetch_flow_hist.sessions_between, so a page and a guard never count one gap two ways."""
+    n, d = 0, day + timedelta(days=1)
+    while d <= upto:
+        if d.weekday() not in (4, 5) and d.isoformat() not in hol:
+            n += 1
+        d += timedelta(days=1)
+    return n
+
+
+def parse_ar_date(text):
+    """A date in the shape ar_date writes it ('16 نوفمبر 2026'), read back. None when it is not one: the
+    page carries these as text, and a number built on a guessed date is worse than no number at all."""
+    # [0-9] rather than \d: \d matches Arabic-Indic digits and int() reads them, so a date that did not come
+    # from ar_date would silently become a number. The shape this reads is the shape ar_date writes.
+    m = re.match(r'^\s*([0-9]{1,2})\s+(\S+)\s+([0-9]{4})\s*$', str(text or ''))
+    if not m:
+        return None
+    try:
+        return date(int(m.group(3)), AR_MONTHS.index(m.group(2)) + 1, int(m.group(1)))
+    except (ValueError, IndexError):
+        return None
+
+
+def age_fields(newest, now, hol):
+    """How old the newest disclosure is, in trading sessions, counted to the last session on or before
+    today and naming that session. Always written, not only past a threshold: whether a quiet company
+    has become a stale page is not an editorial judgement (todo 01M9FY1AR8125JRXWKYD70E8ZQ). Empty when
+    there is no date to count from, which is a page that has nothing to age rather than a zero."""
+    if not newest:
+        return {}
+    upto = last_session_on_or_before(now.date() if hasattr(now, 'date') else now, hol)
+    day = newest.date() if hasattr(newest, 'date') else newest
+    if day > upto:
+        return {}
+    return {'news_age_sessions': sessions_since(day, upto, hol), 'news_age_until': upto.isoformat()}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--codes', default='', help='comma-separated tickers, e.g. MASR')
@@ -409,6 +464,7 @@ def main():
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
     now = datetime.now(CAIRO)
+    hol = load_holidays(a.root)
     d_to = now.strftime('%Y-%m-%d')
     d_from = (now - timedelta(days=a.days)).strftime('%Y-%m-%d')
 
@@ -490,7 +546,7 @@ def main():
                     continue
                 if wide:
                     held = ar_date(newest_stamp(wide))
-            res = build(code, items, now, a.max_items, a.days, held, empty_ok)
+            res = build(code, items, now, a.max_items, a.days, held, empty_ok, hol)
             if res is None:
                 reason = ('no box and nothing in the window' if not has_box(a.root, code)
                           else 'empty window, nothing written')
@@ -548,7 +604,7 @@ def main():
                 wide = [it for it in fetch_items(code, (now - timedelta(days=90)).strftime('%Y-%m-%d'), d_to) if own(code, it)]
                 if wide:
                     held = ar_date(newest_stamp(wide))
-            res = build(code, items, now, a.max_items, a.days, held, empty_ok)
+            res = build(code, items, now, a.max_items, a.days, held, empty_ok, hol)
         except PullError as e:
             print('FAIL %s: %s' % (code, e), file=sys.stderr)
             failed.append(code)
