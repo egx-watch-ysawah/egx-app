@@ -15,6 +15,14 @@ to reconcile against the one before it. This script answers, per code, three que
   3. WHAT WOULD BE APPENDED. The fetch depth each code needs, so the caller asks the source once per code for the right
      number of bars instead of guessing.
 
+WHAT IT DOES NOT SEE, and it says so on every run (main, 26 December 2026): it measures how far a series ENDS behind
+SESSION. A series that reaches SESSION but SKIPS sessions in the middle is reported as "behind 0" and looks healthy -
+ADRI did exactly that on 26 December, with 9, 10, 13 and 14 December missing between an 8 December and a 15 December
+bar, and this script called it up to date. A check that validates the end of a series and calls the middle clean is the
+same fault as a guard that reads one field and calls the whole card clean. THE CONDITION THAT WOULD CHANGE IT: the walk
+below already knows the session calendar, so a hole test is one comparison per code - consecutive bar dates against
+`sessions_between` - and the day it is added this notice goes and the count includes holes.
+
 Usage:
   python3 scripts/backfill_behind.py 2026-12-24 [--root .] [--codes A,B] [--json OUT]
 Exit: 0 always. This is a report; the append is the repair's job and it keeps its own guards.
@@ -146,6 +154,8 @@ def main():
     walk = [r for r in out if r['verdict'] == 'walk']
     stop = [r for r in out if r['verdict'] != 'walk']
     print('behind %d code(s): %d can be walked, %d need a person first' % (len(out), len(walk), len(stop)))
+    print('  what this does not see: a series that reaches the session but SKIPS sessions inside it is counted as up to date.\n'
+          '  A mid-series hole is invisible here - ADRI, 26 December 2026, four sessions missing and reported behind 0.')
     for r in out:
         print('  %-6s ends %s, %2d session(s) to %s: %s%s' % (r['code'], r['store_ends'], r['gap_sessions'], a.session,
               'WALK' if r['verdict'] == 'walk' else 'STOP', '' if not r['why'] else ' - ' + r['why']))
