@@ -830,34 +830,50 @@ def run(root, dry=False, survey=False):
                     _id = str(x[0]).lstrip('~'); _nm = str((Pl['names'] or {}).get(x[0]) or '')
                     if re.search(r'(?<![A-Za-z0-9~])' + re.escape(_id) + r'(?![A-Za-z0-9])', _pool) or (len(_nm) >= 4 and _nm in _pool): _miss.append(_id)
                 if _miss: raise No('mixed dates but no (سعر D) marker fits peer(s) %s' % ','.join(_miss))
-            if isinstance(iR.get('mult_source'), str) and re.search(r'[\u0600-\u06ff]', iR['mult_source']):
-                # THE SENTENCE ABOUT THE MULTIPLES IS GENERATED, NOT PATCHED (main, 26 December 2026). It used to be mapped
-                # number by number against the card's multiples, which is how 43 of 46 sentences came to describe multiples
-                # their row no longer stored - and how three cards came to be refused for a defect in the reading. It is now
-                # regenerated from the same nb that goes into the card's multiples and the row's mult, through the shape
-                # that says which number is which (mult_sentence.py). The prose - the sector phrase, the inline peer list,
-                # the coverage note - is kept byte for byte; only the roles the computation owns move.
-                _ms = iR['mult_source']
-                _got = MULTS.classify(_ms)
-                if _got:
-                    _sid, _segs = _got
-                    _vals = {'low': nb[mk['low']], 'base': nb[mk['base']], 'high': nb[mk['high']]}
-                    if any(sg[0] == 'n' for sg in _segs) and Pl['app']:
-                        _vals['n'] = len(Pl['app'])   # the peer count the sentence names is the set it is applied to
-                    if any(sg[0] == 'bv' for sg in _segs) and isinstance(Pl.get('base'), (int, float)):
-                        _vals['bv'] = Pl['base']
-                    _new = MULTS.render(_segs, _vals)
-                    if _new != _ms:
-                        iR['mult_source'] = _new
-                        rep.append(('inputs.mult_source', _ms, _new, 'generated from the computed multiples, shape ' + _sid))
-                else:
-                    # No shape: this sentence is prose this writer cannot generate. It is counted, never guessed at, and the
-                    # line says whether the sentence even describes the row it sits on.
-                    _om = iR.get('mult') if isinstance(iR.get('mult'), dict) else {}
-                    _oml = [(_om[w], nb[mk[w]]) for w in ('low', 'base', 'high') if isinstance(_om.get(w), (int, float))]
-                    _present = sum(1 for o_, _n in _oml if any(abs(float(t_) - o_) <= 0.5 * 10 ** -len(t_.split('.')[1]) + 1e-9
-                                                                for t_ in NUMR.findall(_ms)))
-                    print('MULT_SOURCE_NO_SHAPE %s present=%d of 3' % (code, _present), file=sys.stderr)
+            def _regen_sentence(text):
+                """The sentence rebuilt from the numbers this run computed, or None when it has no shape."""
+                got = MULTS.classify(text)
+                if not got:
+                    return None, None
+                sid, segs = got
+                vals = {'low': nb[mk['low']], 'base': nb[mk['base']], 'high': nb[mk['high']]}
+                if any(sg[0] == 'n' for sg in segs) and Pl['app']:
+                    vals['n'] = len(Pl['app'])   # the peer count the sentence names is the set it is applied to
+                if any(sg[0] == 'bv' for sg in segs) and isinstance(Pl.get('base'), (int, float)):
+                    vals['bv'] = Pl['base']
+                return MULTS.render(segs, vals), sid
+
+            def _count_present(text):
+                _om = iR.get('mult') if isinstance(iR.get('mult'), dict) else {}
+                _oml = [(_om[w], nb[mk[w]]) for w in ('low', 'base', 'high') if isinstance(_om.get(w), (int, float))]
+                return sum(1 for o_, _n in _oml if any(abs(float(t_) - o_) <= 0.5 * 10 ** -len(t_.split('.')[1]) + 1e-9
+                                                       for t_ in NUMR.findall(text)))
+
+            # THE SENTENCE ABOUT THE MULTIPLES IS GENERATED, NOT PATCHED (main, 26 December 2026). It used to be mapped
+            # number by number against the card's multiples, which is how 43 of 46 sentences came to describe multiples
+            # their row no longer stored - and how three cards came to be refused for a defect in the reading. It is now
+            # regenerated from the same nb that goes into the card's multiples and the row's mult, through the shape that
+            # says which number is which (mult_sentence.py). The prose - the sector phrase, the inline peer list, the
+            # coverage note - is kept byte for byte; only the roles the computation owns move.
+            # It is written to EVERY place that prints it: the row's mult_source and the card's labels are the same
+            # sentence, and a generator that fills one of them leaves the card printing the other.
+            _ms = iR.get('mult_source')
+            if isinstance(_ms, str) and re.search(r'[\u0600-\u06ff]', _ms):
+                _new, _sid = _regen_sentence(_ms)
+                if _new is None:
+                    # No shape: prose this writer cannot generate. Counted, never guessed at.
+                    print('MULT_SOURCE_NO_SHAPE %s present=%d of 3' % (code, _count_present(_ms)), file=sys.stderr)
+                elif _new != _ms:
+                    iR['mult_source'] = _new
+                    rep.append(('inputs.mult_source', _ms, _new, 'generated from the computed multiples, shape ' + _sid))
+            _lb = (pb.get('multiples') or {}).get('labels')
+            if isinstance(_lb, str) and re.search(r'[\u0600-\u06ff]', _lb):
+                _new, _sid = _regen_sentence(_lb)
+                if _new is None:
+                    print('MULT_LABELS_NO_SHAPE %s' % code, file=sys.stderr)
+                elif _new != _lb:
+                    pb['multiples']['labels'] = _new
+                    rep.append(('multiples.labels', _lb, _new, 'generated from the computed multiples, shape ' + _sid))
             byc = {x[0]: x for x in newp}
             for k in mk.values(): pb['multiples'][k] = nb[k]
             # ONE QUANTITY, ONE COMPUTATION, BOTH PLACES (main, 26 December 2026). The card's multiples above are set from
