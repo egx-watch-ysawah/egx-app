@@ -28,9 +28,20 @@ for code, s in S['rows'].items():
     if isinstance(d.get('feed_status_ar'), str) and d['feed_status_ar'].strip(): s['feed_status_ar'] = d['feed_status_ar']
     else: s.pop('feed_status_ar', None)
     rb = R[code].get('range')
+    cb = d.get('range') if isinstance(d.get('range'), dict) else None
+    # THE BAND COMES FROM THE CARD, WHICH IS WHAT THE READER SEES (main, 26 December 2026). It used to come from the
+    # ranges.json row, on the assumption that the row and the card print the same band. They do not always: on 26 December
+    # MASR's card carried 9.88 / 11.01 / 11.70 at 18.4% and the row and the slim carried 9.88 / 10.94 / 11.57 at 17.1%, so the
+    # list and the card drew two different bands for one stock. The row is a generation behind whenever the writer has not
+    # repriced since, and the card is the side the writer reproduces, so the slim follows the card and the row keeps its own
+    # job: it says whether the stock has a band at all.
     if not R[code].get('withheld') and isinstance(rb, dict) and isinstance(rb.get('low'), (int, float)) and 'range' in s:
-        s['range'] = dict(rb)   # the band comes from the ranges.json row, the same one the card prints (never the card's own copy)
-        if 'width_pct' in s and R[code].get('width_pct') is not None: s['width_pct'] = R[code]['width_pct']
+        if isinstance(cb, dict) and isinstance(cb.get('low'), (int, float)) and isinstance(cb.get('high'), (int, float)):
+            s['range'] = dict(cb)   # the band the card prints, because that is the band the reader is looking at
+            if 'width_pct' in s and isinstance(d.get('width_pct'), (int, float)): s['width_pct'] = d['width_pct']
+        else:
+            s['range'] = dict(rb)   # a card with no band of its own: the row's is the only one there is
+            if 'width_pct' in s and R[code].get('width_pct') is not None: s['width_pct'] = R[code]['width_pct']
     # A band the row does not carry must not survive in the slim. The branch above only ever overwrites a band, so a
     # row whose band is withheld left the slim printing the old one: the header and the list drew a band the card and
     # the page had already dropped (BONY, 13 December 2026, withheld at 3x the market price). The empty
