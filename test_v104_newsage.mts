@@ -1,0 +1,17 @@
+// The BONY age sentence, rendered from the real page's own numbers. Written 26 December 2026 with the pilot.
+// The line exists to stop a stale company reading as a quiet one, so the number and its reference date are the whole
+// content: a sentence that renders but names the wrong close is worse than no sentence.
+import fs from 'fs';
+(globalThis as any).window = {};
+const N: any = await import('./news.tsx');
+let bad = 0; const t = (n: string, c: boolean, x: any = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n, c ? '' : x); if (!c) bad++; };
+
+const page = JSON.parse(fs.readFileSync('studies_rest/studies_rest/pages/BONY.json', 'utf8')).stocks.BONY;
+t('N1 the BONY page carries the field the sentence needs', typeof page.news_age_sessions === 'number' && /^\d{4}-\d{2}-\d{2}$/.test(String(page.news_age_until)), [page.news_age_sessions, page.news_age_until]);
+t('N2 the sentence reads with its own reference date', N.ageSentence(page.news_age_sessions, '24 ديسمبر 2026') === 'آخر إفصاح عند الشركة من 28 جلسة تداول، محسوبة على إقفال 24 ديسمبر 2026.', N.ageSentence(page.news_age_sessions, '24 ديسمبر 2026'));
+t('N3 the number is the page\'s, not a literal', N.ageSentence(31, '24 ديسمبر 2026').indexOf('31 جلسة') > 0);
+t('N4 1 and 2 take their own forms', N.ageSentence(1, 'x') === 'آخر إفصاح عند الشركة من جلسة واحدة تداول، محسوبة على إقفال x.' && N.ageSentence(2, 'x') === 'آخر إفصاح عند الشركة من جلستين تداول، محسوبة على إقفال x.', [N.ageSentence(1, 'x'), N.ageSentence(2, 'x')]);
+t('N5 3 to 10 take the plural', N.ageSentence(4, 'x').indexOf('4 جلسات') > 0 && N.ageSentence(10, 'x').indexOf('10 جلسات') > 0);
+t('N6 no number or no date prints nothing', N.ageSentence(null, 'x') === '' && N.ageSentence(5, '') === '');
+t('N7 no warning wording: it reads as a fact', !/قديم|تحذير|خطر|انتبه/.test(N.ageSentence(28, '24 ديسمبر 2026')));
+process.exit(bad ? 1 : 0);
