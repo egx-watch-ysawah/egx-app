@@ -41,6 +41,14 @@ t('R13 with no feed and no file the reason names the missing row', why === 'ال
 t('R14 the tv row takes the file read time, as the ticker does', lp.indexOf("at = row.src === 'tv' ? String((file && file.fetched_at_utc) || '') : row.at;") > 0);
 t('R15 the ticker keeps a row it cannot price', fs.readFileSync('ticker.tsx', 'utf8').indexOf('<span className="tk-np">مفيش سعر متاح</span>') > 0);
 
+// R17. ONE BAD STAMP MUST NOT CONDEMN EVERY ROW (main, 26 December 2026). liveRow used to mark every row stale when the
+// file's read time could not be parsed: 224 pages said «اللقطة قديمة» and none said why. It now returns no live row, and
+// the page's no-price path speaks. These are source assertions because liveRow is gated on the session being open.
+const lpx = fs.readFileSync('livepx.ts', 'utf8');
+t('R17 an unreadable file stamp yields no live row, not 224 stale rows', lpx.indexOf('const _age = ageMin(f.fetched_at_utc);') > 0 && lpx.indexOf('if (_age === null) return null;') > 0 && lpx.indexOf('return { r, stale: _age > FILE_STALE_MIN };') > 0);
+t('R18 the page says it could not read the time, and since when', lp.indexOf('مقدرناش نقرا وقت قراءة الأسعار الحية') > 0 && lp.indexOf('آخر قراءة نعرفها كانت') > 0 && lp.indexOf('lastGoodStamp()') > 0);
+t('R19 and an empty block is never the answer', /if \(!q\) return official \? <OfficialBlock[^;]*: <NoPriceBlock k=\{k\} \/>;/.test(lp));
+
 // R16. THE GUARD ON THE CLASS: no surface may compute a minute count from an age that can be null without saying what it does.
 const files = ['ui2026/LivePrice.tsx', 'idx.tsx', 'livepx.ts', 'guide.tsx', 'screen_stock.tsx', 'ui2026/FairSix.tsx', 'ui2026/DecisionCard.tsx', 'ticker.tsx', 'homeboard.tsx', 'livestore.ts'];
 const bare = files.filter(f => /ageMin\([^)]*\)\s*[><]/.test(fs.readFileSync(f, 'utf8')) || /Math\.round\(ageMin\(/.test(fs.readFileSync(f, 'utf8')));

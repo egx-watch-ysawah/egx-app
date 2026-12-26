@@ -2,7 +2,7 @@ import React from 'react';
 import { srcAr } from '../srcname';
 import { DATA } from '../data';
 import { useStarta, inSessionNow } from '../feed';
-import { useLivePrices, liveRow, IDXREF, HOLD_OLD_CLOSE, STALE_MIN, FILE_STALE_MIN, ageMin, olderThan, isLiveCode } from '../livepx';
+import { useLivePrices, liveRow, IDXREF, HOLD_OLD_CLOSE, STALE_MIN, FILE_STALE_MIN, ageMin, olderThan, isLiveCode, lastGoodStamp } from '../livepx';
 import { closedSnap, cairoYMD } from '../livestore';
 import { CONT } from '../storestock';
 import { loadStoreIndex } from '../storeindex';
@@ -170,6 +170,11 @@ export function DelayNote({ src, at }: { src: string; at: string }) {
 // where the number would be, and the reason in the small print from a fixed set - never a number derived from a missing input.
 export function noQuoteReason(f: ReturnType<typeof useStarta>, file: ReturnType<typeof useLivePrices>, k: string): string {
   if (!inSessionNow()) return 'السوق قافل ومفيش لقطة لآخر جلسة عندنا.';
+  // A FILE WE CANNOT DATE IS NOT A FILE WITH NO PRICES (main, 26 December 2026): say which it is, and since when.
+  if (file && ageMin(file.fetched_at_utc) === null) {
+    const _lg = String(lastGoodStamp() || '');
+    return 'مقدرناش نقرا وقت قراءة الأسعار الحية، فمفيش سعر لحظي على الصفحة دي' + (_lg ? '، وآخر قراءة نعرفها كانت ' + _lg.slice(11, 16) + ' يوم ' + _lg.slice(8, 10) + '/' + _lg.slice(5, 7) : '، ومفيش عندنا قراءة سابقة نعرف وقتها') + '.';
+  }
   if (file && file.held_back && file.held_back[k]) return 'المصدر حاجب السهم ده، فمفيش سعر معلن.';
   const row: any = f && (f as any).rows ? (f as any).rows[k] : null;
   if (!row) return 'مفيش صف سعر للسهم ده في ملف الأسعار.';

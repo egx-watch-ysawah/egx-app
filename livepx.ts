@@ -59,6 +59,10 @@ async function load() {
   } finally { busy = false; }
 }
 // Health as the page sees it: how many loads failed in a row, and when a good file last landed.
+// The last read time we could actually parse, for a surface that has to say since when it cannot read one. A plain
+// getter rather than the hook: the sentence that needs it is built inside a render, not at the top of a component,
+// and a hook called from a branch is a hook-order crash waiting for the second render.
+export const lastGoodStamp = (): string => lastStamp;
 export function useFeedHealth(): { fails: number; lastOkAt: number; lastStamp: string; stalled: boolean } {
   const [, tick] = useState(0);
   useEffect(() => { const f = () => tick(x => x + 1); healthSubs.add(f); return () => { healthSubs.delete(f); }; }, []);
@@ -219,5 +223,11 @@ export function liveRow(f: LiveFile, k: string, lastClose?: number): { r: LivePx
   if (r.has_ref !== false && !r.may_be_prev_session && (!(r.prev > 0) || !Number.isFinite(r.chg) || !Number.isFinite(r.chg_abs))) return null;   // a flagged row has no change on purpose: it still carries its price
   const tb = r.ref_src === 'tv' ? tvRef(k, null) : null; // prev is the TradingView close: compare it with that close, not the shipped Starta one
   if (r.has_ref !== false && lastClose && lastClose > 0 && !(tb && Math.abs(r.prev / tb.close - 1) <= 0.005) && Math.abs(r.prev / lastClose - 1) > 0.005) return null;
-  return { r, stale: olderThan(f.fetched_at_utc, FILE_STALE_MIN) };
+  // ONE BAD STAMP MUST NOT CONDEMN EVERY ROW (main, 26 December 2026). This marked every row stale when the file's
+  // read time could not be parsed, so one malformed field made all 224 pages say «اللقطة قديمة» and none of them said
+  // why. A row whose file read time cannot be read is not a row we can call fresh OR stale: it is no live row, and the
+  // page's own no-price path says so in words. The staleness test stays where the age is readable.
+  const _age = ageMin(f.fetched_at_utc);
+  if (_age === null) return null;
+  return { r, stale: _age > FILE_STALE_MIN };
 }
