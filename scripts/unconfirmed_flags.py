@@ -29,8 +29,26 @@ for k in codes:
 # record as a row that never had a band to point at, and a reader who sees the first will ask why, the second is not a why.
 for k, r in R['rows'].items():
     if r.get('direction_withheld') is not True or r.get('direction_ground'): continue
+    # A WITHHELD ROW WITH NO BAND IS STANDING ON A WITHDRAWN BAND, WHATEVER PATH WITHDREW IT (26 December 2026). The flag
+    # used to be written only by band_guard_below.py, so it existed only for the withdrawals that went through the guard.
+    # EASB (the corporate-action restatement) and MPRC / RUBX (series and source in different units) were withheld by hand,
+    # carried direction_withheld with no ground at all, and F4 in test_v86_finalclose was red on those three codes: a
+    # withheld direction that says nothing about why. The ground now follows from the row's own state, so the next
+    # withdrawal by any path carries it too.
+    # Deliberately only where a ground is actually needed: spraying band_withdrawn across all 27 withheld rows would assert a
+    # withdrawal for rows that may never have had a band, and every other reader of the flag would start treating them as
+    # withdrawn. band_guard_below.py keeps writing it on the paths that withdraw a band itself.
     if r.get('price_unconfirmed') is True: r['direction_ground'] = 'price_unconfirmed'
     elif r.get('band_withdrawn') is True: r['direction_ground'] = 'band_withdrawn'
+    elif r.get('withheld') is True and not isinstance(r.get('range'), dict):
+        r['band_withdrawn'] = True; r['direction_ground'] = 'band_withdrawn'
+    elif (r.get('band_kind') == 'none' and r.get('reason') == 'band_far_above_price'
+          and isinstance(r.get('guard_price'), (int, float)) and str(r.get('withheld_note') or '').strip()):
+        # THE THIRD GROUND, WHICH THE TEST HAS CARRIED AS AN OPEN ITEM SINCE 23 DECEMBER 2026, closed here: TWSA's band was
+        # withdrawn because its low bound sat 4.45x above the market price, and the row said so in its own reason and
+        # withheld_note while direction_ground stayed null. The test special-cased it; now the row names the ground in the
+        # machine field too, from the same evidence the test reads.
+        r['direction_ground'] = 'band_far_above_price'
     else: r['direction_ground'] = None
 R['counts']['price_provisional'] = sum(1 for r in R['rows'].values() if r.get('price_provisional')); R['counts']['direction_withheld'] = sum(1 for r in R['rows'].values() if r.get('direction_withheld')); R['counts']['price_unconfirmed'] = len(codes)
 open(p, 'w', encoding='utf8').write(json.dumps(R, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + ('\n' if raw.endswith('\n') else ''))
