@@ -992,7 +992,26 @@ def run(root, dry=False, survey=False):
             _same = (not any(s[1] != s[2] for s in rep)) and {'mult': dict((w, pb['multiples'][mk[w]]) for w in ('low', 'base', 'high')), 'range': dict(pb['range']), 'as_of': pb.get('as_of'), 'marker': pb.get('price_marker'), 'peers': {p['code']: [mv(p, Pl['key']), p.get('date')] for p in Pl['app']}} == before
             out[code]['changed'] = not _same   # a row this run would rewrite, as against one it read and left alone
             if _same:
-                rng['rows'][code] = rR_orig; inp_top['rows'][code] = iR_orig   # card-level row rule: a ranges/inputs row rewrites only when its card actually changed, so gap_pct never refreshes on an unchanged card and never lags a changed one
+                # THE ROW'S NUMBERS FOLLOW THE COMPUTATION ALWAYS; ONLY THE CARD'S OWN GAP KEEPS THE CARD-CHANGED RULE
+                # (main, 26 December 2026). This used to restore the whole row, so a row whose mult and range were stale -
+                # ABUK carried mult 2.138 and range 45.41 while the card carried 2.203 and 46.79, both from the same
+                # computation on the same base - stayed stale on every run, and PP4 failed on it for that reason. The rule
+                # existed so gap_pct would not refresh on an unchanged card, and that reason applies to gap_pct and to
+                # nothing else: mult, mult_date, range, width_pct and marker are the band, not the card's gap.
+                _rkeep = json.loads(json.dumps(rR_orig)) if isinstance(rR_orig, dict) else {}
+                for _f in ('mult', 'mult_date', 'range', 'width_pct', 'marker'):
+                    if _f in rR: _rkeep[_f] = json.loads(json.dumps(rR[_f]))
+                    else: _rkeep.pop(_f, None)
+                # gap_pct is the card's price against its own band: it follows the band when the band moved (a corrected
+                # range with an old gap would contradict itself), and otherwise keeps the card-changed rule exactly.
+                _rmoved = json.dumps(_rkeep.get('range'), sort_keys=True) != json.dumps((rR_orig or {}).get('range'), sort_keys=True)
+                if not _rmoved and isinstance(rR_orig, dict) and 'gap_pct' in rR_orig:
+                    _rkeep['gap_pct'] = rR_orig['gap_pct']
+                rng['rows'][code] = _rkeep
+                _ikeep = json.loads(json.dumps(iR_orig)) if isinstance(iR_orig, dict) else {}
+                for _f in ('mult', 'mult_date', 'as_of', 'stored_range', 'stored_width_pct'):
+                    if _f in iR: _ikeep[_f] = json.loads(json.dumps(iR[_f]))
+                inp_top['rows'][code] = _ikeep
             if not dry and not survey:
                 for _p in pb.get('peers') or []:
                     if _p.pop('_attached', None): _p.pop('code', None)
