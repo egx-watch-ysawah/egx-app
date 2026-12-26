@@ -10,6 +10,7 @@ known value in a known context (see eligibility); otherwise it is listed, with t
 Runs BEFORE ranges_reprice / pb_reprice in close-build step 5, so those re-render price, marker and templated text from the new band.
 Enabled cards: fairvalue/peer_reprice_codes.json {"codes": [...]}.   Usage: python3 scripts/pilot_peer_reprice.py [root] [--dry] [--survey]  (stdout: one JSON summary)"""
 import json, os, re, sys
+from decimal import Decimal, ROUND_HALF_UP
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # the module sits beside this file, and a harness that execs a copy of it has not put that directory on the path
 import range_width as RW
 import mult_sentence as MULTS
@@ -884,6 +885,19 @@ def run(root, dry=False, survey=False):
             # diverge: the card keeps its own decimals, the row keeps the printed band's.
             rR['mult'] = {'low': nb[mk['low']], 'base': nb[mk['base']], 'high': nb[mk['high']]}   # the row's keys are low/base/high whatever the card calls its middle
             rR['mult_date'] = as_of
+            # AND THE ROW'S OWN RANGE, WHICH NOTHING WROTE (main, 26 December 2026). The row's mult moved to nb above and its
+            # range stayed at the previous multiples, so ranges.json carried a range that was not its own base times its own
+            # band - PP16c's identity - and it fails on every formula row this writer touches. That is the fifth field that
+            # quotes the band, and the only one a reader never sees directly but every check reads. It is set here from the
+            # row's own base and the same nb, at the ROW's own decimals, because that is the precision PP16c asserts the
+            # identity at: the card keeps the decimals it prints, the row keeps its own, and both come from one computation.
+            _rdp = rR.get('dp') if isinstance(rR.get('dp'), int) else (
+                4 if any(isinstance((rR.get('range') or {}).get(k), (int, float)) and abs(rR['range'][k]) < 1 for k in ('low', 'base', 'high')) else 2)
+            _rb = rR.get('base') if isinstance(rR.get('base'), (int, float)) else Pl.get('base')
+            if isinstance(_rb, (int, float)):
+                _q = Decimal(1).scaleb(-_rdp)
+                rR['range'] = {k: float((Decimal(str(_rb)) * Decimal(str(nb[mk[k]]))).quantize(_q, rounding=ROUND_HALF_UP))
+                               for k in ('low', 'base', 'high')}
             pb['multiples']['min'] = min(Pl['ms']) if 'min' in pb['multiples'] else pb['multiples'].get('min')
             if 'min' not in pb['multiples'] or pb['multiples']['min'] is None: pb['multiples'].pop('min', None)
             if 'max' in pb['multiples']: pb['multiples']['max'] = max(Pl['ms'])
