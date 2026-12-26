@@ -2,7 +2,7 @@ import React from 'react';
 import { srcAr } from '../srcname';
 import { DATA } from '../data';
 import { useStarta, inSessionNow } from '../feed';
-import { useLivePrices, liveRow, IDXREF, HOLD_OLD_CLOSE, STALE_MIN, FILE_STALE_MIN, ageMin, isLiveCode } from '../livepx';
+import { useLivePrices, liveRow, IDXREF, HOLD_OLD_CLOSE, STALE_MIN, FILE_STALE_MIN, ageMin, olderThan, isLiveCode } from '../livepx';
 import { closedSnap, cairoYMD } from '../livestore';
 import { CONT } from '../storestock';
 import { loadStoreIndex } from '../storeindex';
@@ -54,7 +54,11 @@ export function quoteFor(f: ReturnType<typeof useStarta>, file: ReturnType<typeo
   if (file && file.held_back && file.held_back[k]) return null; // the writer holds this code back (over the limit, no trades, not trading): no block
   let price = 0, at = '', src = '', got = 0; let noRefRow = false; let lastTr = false; let mpRow = false; let nt = false;
   const row = f && f.rows[k];
-  if (row && !row.stale && row.price > 0 && oc) { price = row.price; src = row.src === 'tv' ? 'TradingView' : 'Starta Markets'; at = row.src === 'tv' ? '' : row.at; got = row.got || 0; fprev = row.prev; }
+  if (row && !row.stale && row.price > 0 && oc) { price = row.price; src = row.src === 'tv' ? 'TradingView' : 'Starta Markets'; // THE DETAIL PATH READ THE SAME FILE DIFFERENTLY FROM THE TICKER (main, 24 December 2026, reverted the same morning when it
+    // went out attached to an unrelated crash; landed alone 26 December). A tv row left `at` empty here, so the read-time branch
+    // never fired and the delay was computed from nothing. The file's fetched_at is what we did - we read the source then - and
+    // it is the field the ticker path already uses. Not the source's own stamp, which lags and moves backwards.
+    at = row.src === 'tv' ? String((file && file.fetched_at_utc) || '') : row.at; got = row.got || 0; fprev = row.prev; }
   else { const lv = liveRow(file, k, undefined); if (lv && !lv.stale) { price = lv.r.price; src = 'TradingView'; const raw: any = lv.r as any;
     // A PRICE WITH NO ANNOUNCED TIME SAYS SO (main, 23 December 2026). The writer dates a row today when three facts put the print after
     // yesterday's close and drops the feed's stamp with it, because that stamp lags and moves backwards. Falling back to the file's
@@ -69,15 +73,15 @@ export function quoteFor(f: ReturnType<typeof useStarta>, file: ReturnType<typeo
     // the source then. The render calls it a read and the delay label adds the source's own fifteen to its age, so the reader gets the total.
     at = nt ? '' : file!.fetched_at_utc; fprev = lv.r.prev; noRefRow = lv.r.has_ref === false; lastTr = lv.r.last_trade === true || lv.r.volume === 0; mpRow = lv.r.may_be_prev_session === true; } }
   if (!(price > 0)) return null;
-  if (noRefRow) { const rc = refClose(k); if (rc && Math.abs(price / rc - 1) > 0.205) return null; return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: null, ab: null, src, at, hold: false, stale: nt ? false : ageMin(at) > FILE_STALE_MIN, oc: null, lt: lastTr, nt }; } // no official close at the writer: price only
+  if (noRefRow) { const rc = refClose(k); if (rc && Math.abs(price / rc - 1) > 0.205) return null; return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: null, ab: null, src, at, hold: false, stale: nt ? false : olderThan(at, FILE_STALE_MIN), oc: null, lt: lastTr, nt }; } // no official close at the writer: price only
   const g = guard(k, price, fprev, oc);
   // No reference close in the app for this code (its last official bar is older than the feed's prev, e.g. Starta stale since 26/11 and no TradingView base yet): the live price is still a real, dated TradingView price, so show it alone with no change and no verdict, exactly like a row the writer has no close for. The feed's own prev is the only sanity check left (12%, the same bound the guard uses). Without a usable prev it stays hidden.
   if (g === 'noRef') { if (!(typeof fprev === 'number' && fprev > 0) || Math.abs(price / fprev - 1) > 0.205) return null;
     // The app has no reference close of its own for this code (not in the bundled bars, and idx/index.json has no usable row):
     // the feed row's own previous close is a real, dated base - the writer marks has_ref false when it has none - so the change
     // is measured from it rather than dropped. Where refClose resolves above it still wins, so one code cannot show two changes.
-    return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: 100 * (rp(price) / rp(fprev) - 1), ab: +(rp(price) - rp(fprev)).toFixed(3), src, at, hold: false, stale: nt ? false : ageMin(at) > FILE_STALE_MIN, oc: rp(fprev), lt: lastTr, nt }; }
-  const hold = HOLD_OLD_CLOSE.includes(k); const stale = nt ? false : src === 'TradingView' && !at ? (!got || Date.now() - got > STALE_MIN * 60000) : ageMin(at) > (src === 'TradingView' ? FILE_STALE_MIN : STALE_MIN);
+    return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: 100 * (rp(price) / rp(fprev) - 1), ab: +(rp(price) - rp(fprev)).toFixed(3), src, at, hold: false, stale: nt ? false : olderThan(at, FILE_STALE_MIN), oc: rp(fprev), lt: lastTr, nt }; }
+  const hold = HOLD_OLD_CLOSE.includes(k); const stale = nt ? false : src === 'TradingView' && !at ? (!got || Date.now() - got > STALE_MIN * 60000) : olderThan(at, src === 'TradingView' ? FILE_STALE_MIN : STALE_MIN);
   return { tvb: !!tvr, bd: bdTv, ts: at || (got ? new Date(got).toISOString() : ''), nt, price, ch: !hold && !mpRow && oc && g === 'ok' ? 100 * (rp(price) / rp(oc) - 1) : null, ab: !hold && !mpRow && oc && g === 'ok' ? +(rp(price) - rp(oc)).toFixed(3) : null, src, at, hold, stale, oc, over: g === 'bad', np: g === 'noPrev', lt: lastTr, mp: mpRow || undefined };
 }
 export const liveDate = refDateAr();
@@ -149,8 +153,38 @@ function TvPriceBlock({ tv, base }: { tv: TvRow; base?: { date: string; close: n
     <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>آخر إقفال {d(tv.session_date)} من TradingView، متأخر وحجمه مش نهائي{ch !== null && base ? <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{d(base.date)}</span></> : ' · مفيش إقفال سابق نحسب منه التغيير'}</p>
   </section>;
 }
+// THE DELAY A READER ACTUALLY FACES, and what to say when we cannot compute it (main, 26 December 2026). The source's own
+// fifteen plus how long ago we read it; when the read time cannot be read, the total is unknown, and the sentence says the one
+// thing we do know - the source is at least fifteen minutes behind - instead of printing a number derived from nothing.
+export const delayLabel = (delayMin: number | null): string => delayMin === null ? 'متأخر 15 دقيقة على الأقل' : 'متأخر حوالي ' + delayMin + ' دقيقة';
+export const delayTitle = (readAge: number | null, delayMin: number | null): string => delayMin === null || readAge === null
+  ? 'المصدر نفسه متأخر 15 دقيقة، ووقت القراءة مش متاح'
+  : 'المصدر نفسه متأخر 15 دقيقة، وقريناه من ' + Math.round(readAge) + ' دقيقة، فالمجموع حوالي ' + delayMin + ' دقيقة';
+export function DelayNote({ src, at }: { src: string; at: string }) {
+  if (src !== 'TradingView') return null;
+  const readAge = ageMin(at); const delayMin = readAge === null ? null : 15 + Math.round(readAge);
+  return <span data-delay="1" title={delayTitle(readAge, delayMin)}>{delayLabel(delayMin)}</span>;
+}
+// NO PRICE IS A STATE A READER HAS TO BE ABLE TO SEE (main, 26 December 2026). This path returned null, so a holding with no
+// usable price vanished from the page and a reader could not tell "no price today" from "we do not cover this". One sentence
+// where the number would be, and the reason in the small print from a fixed set - never a number derived from a missing input.
+export function noQuoteReason(f: ReturnType<typeof useStarta>, file: ReturnType<typeof useLivePrices>, k: string): string {
+  if (!inSessionNow()) return 'السوق قافل ومفيش لقطة لآخر جلسة عندنا.';
+  if (file && file.held_back && file.held_back[k]) return 'المصدر حاجب السهم ده، فمفيش سعر معلن.';
+  const row: any = f && (f as any).rows ? (f as any).rows[k] : null;
+  if (!row) return 'مفيش صف سعر للسهم ده في ملف الأسعار.';
+  if (!(row.price > 0) || row.stale) return 'السعر اللي وصلنا مش صالح للعرض.';
+  return 'السعر اللي وصلنا مش متطابق مع إقفالنا، فمش بنعرضه.';
+}
+export function NoPriceBlock({ k }: { k: string }) {
+  const why = noQuoteReason(useStarta(), useLivePrices(), k);
+  return <section className="lp" data-no-price="1" aria-label="مفيش سعر متاح" style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}>
+    <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }} dir="rtl"><b style={{ fontSize: 18, color: '#d5dce5' }}>مفيش سعر متاح</b></div>
+    <p className="chp-x" style={{ margin: '4px 0 0', color: '#a5aab2', fontSize: 12.5 }}>{why}</p>
+  </section>;
+}
 function LivePriceBlock({ k, official, prev, bsrc }: { bsrc?: string; k: string; official?: { date: string; close: number }; prev?: { date: string; close: number } | null }) {
-  const q0 = useLiveQ(k); const qc = useClosedQ(k); const q = inSessionNow() ? q0 : qc; if (!q) return official ? <OfficialBlock k={k} base={official} prev={prev} bsrc={bsrc} /> : null; const { price, ch, ab, src, at, hold, stale, over, np, lt, mp } = q;
+  const q0 = useLiveQ(k); const qc = useClosedQ(k); const q = inSessionNow() ? q0 : qc; if (!q) return official ? <OfficialBlock k={k} base={official} prev={prev} bsrc={bsrc} /> : <NoPriceBlock k={k} />; const { price, ch, ab, src, at, hold, stale, over, np, lt, mp } = q;
   if (stale) return <section className="lp" style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}><p className="chp-x" style={{ margin: 0, color: '#d5dce5' }}>اللقطة قديمة. السعر تحت هو آخر إقفال.</p></section>;
   if (over) return <section className="lp" style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}><p className="chp-x" style={{ margin: 0, color: '#d5dce5' }}>السعر لسه مش متأكد منه. حركة السهم النهارده عن إقفال {liveDate} أكبر من حد التداول، فمش بنعرض نسبة التغير ومش بنحسبها في المحفظة.</p></section>;
   const up = (ch || 0) >= 0;
@@ -158,12 +192,12 @@ function LivePriceBlock({ k, official, prev, bsrc }: { bsrc?: string; k: string;
   // «متأخر 15 دقيقة» over a file written ten minutes earlier, so the number on the page was 25 minutes old under a label claiming 15. The total
   // is recomputed from the read every render, so it moves by about ten minutes with the writer's cycle; that oscillation is the truth of it and
   // the title spells it out rather than hiding it. The source's own claim stays in the small print, where a fact about the source belongs.
-  const delayMin = src === 'TradingView' && at ? 15 + Math.round(ageMin(at)) : null;
+  const readAge = src === 'TradingView' ? ageMin(at) : null; const delayMin = readAge === null ? null : 15 + Math.round(readAge);
   return <section className="lp" aria-label={delayMin ? 'السعر متأخر حوالي ' + delayMin + ' دقيقة' : 'السعر'} style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}>
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }} dir="ltr">
       <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
       {ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
-    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>{lt ? 'آخر سعر تداول (مش بالضرورة النهارده)' : q.snap && q.preClose ? 'لقطة ' + snapDm(q.at) : src === 'TradingView' && tvFinalDm(q.at) ? 'إقفال ' + tvFinalDm(q.at) + ' · من TradingView' : q.snap ? 'إقفال ' + snapDm(q.at) : src === 'TradingView' ? <span title={'المصدر نفسه متأخر 15 دقيقة، وقريناه من ' + Math.round(ageMin(at)) + ' دقيقة، فالمجموع حوالي ' + (delayMin || 15) + ' دقيقة'}>متأخر حوالي {delayMin || 15} دقيقة</span> : 'لقطة'}{lt || (src === 'TradingView' && tvFinalDm(q.at)) ? null : <>{at ? <> · قراءة <bdi dir="ltr">{hm(at)}</bdi></> : null}{q.nt ? <> · سعر من جلسة النهاردة، من غير وقت معلن</> : null}</>}{src === 'TradingView' && tvFinalDm(q.at) ? null : <> · {src}{src === 'TradingView' ? '، متأخر 15 دقيقة' : ''}</>}{ch === null ? (mp ? ' · السعر ده ممكن يكون إقفال الجلسة السابقة، فمفيش نسبة تغيير' : np ? ' · إقفال آخر جلسة في لقطة المصدر مختلف عن إقفالنا، فمش بنعرض نسبة التغير' : hold ? ' · التغيير هيظهر بعد مراجعة إقفال السهم' : ' · مفيش إقفال سابق نحسب منه التغيير') : <> · {q.tvb ? 'التغيير عن إقفال TradingView' : 'التغيير من إقفال'} <span style={{ whiteSpace: 'nowrap' }}>{q.bd ? q.bd.slice(8, 10) + '/' + q.bd.slice(5, 7) : liveDate}</span></>}</p>
+    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>{lt ? 'آخر سعر تداول (مش بالضرورة النهارده)' : q.snap && q.preClose ? 'لقطة ' + snapDm(q.at) : src === 'TradingView' && tvFinalDm(q.at) ? 'إقفال ' + tvFinalDm(q.at) + ' · من TradingView' : q.snap ? 'إقفال ' + snapDm(q.at) : src === 'TradingView' ? <DelayNote src={src} at={at} /> : 'لقطة'}{lt || (src === 'TradingView' && tvFinalDm(q.at)) ? null : <>{at ? <> · قراءة <bdi dir="ltr">{hm(at)}</bdi></> : null}{q.nt ? <> · سعر من جلسة النهاردة، من غير وقت معلن</> : null}</>}{src === 'TradingView' && tvFinalDm(q.at) ? null : <> · {src}{src === 'TradingView' ? '، متأخر 15 دقيقة' : ''}</>}{ch === null ? (mp ? ' · السعر ده ممكن يكون إقفال الجلسة السابقة، فمفيش نسبة تغيير' : np ? ' · إقفال آخر جلسة في لقطة المصدر مختلف عن إقفالنا، فمش بنعرض نسبة التغير' : hold ? ' · التغيير هيظهر بعد مراجعة إقفال السهم' : ' · مفيش إقفال سابق نحسب منه التغيير') : <> · {q.tvb ? 'التغيير عن إقفال TradingView' : 'التغيير من إقفال'} <span style={{ whiteSpace: 'nowrap' }}>{q.bd ? q.bd.slice(8, 10) + '/' + q.bd.slice(5, 7) : liveDate}</span></>}</p>
   </section>;
 }

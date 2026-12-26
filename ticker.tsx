@@ -52,11 +52,14 @@ export function Ticker() {
   if (!SYMS.length) return null; // every hook above has run; the strip itself is the reader's own holdings, so nothing to show without them
   let closeLbl = ''; let snapBase = '';
   // In session the strip reads the shared price layer (same number as the stock page and the portfolio); a stock with no verified price is left out. Outside the session it shows the last Starta snapshot with its own date.
-  let f = f0; let items: { k: string; close: number; d: number | null }[];
+  let f = f0; let items: { k: string; close: number | null; d: number | null }[];
   if (inSessionNow()) {
-    const qs = SYMS.map(k => ({ k, q: quote(st, k) })).filter(x => x.q && !x.q.stale && !x.q.over) as { k: string; q: any }[];
+    // A HOLDING WITH NO PRICE KEEPS ITS ROW (main, 26 December 2026). The strip used to drop it, so the reader's own holding
+    // disappeared from their own strip and "no price today" was indistinguishable from "we do not cover it". The row stays and
+    // says «مفيش سعر متاح» where the number would be.
+    const qs = SYMS.map(k => ({ k, q: quote(st, k) }));
     if (!qs.length) return null;
-    items = qs.map(x => ({ k: x.k, close: x.q.price, d: x.q.ch }));
+    items = qs.map(x => x.q && !x.q.stale && !x.q.over ? { k: x.k, close: x.q.price, d: x.q.ch } : { k: x.k, close: null, d: null });
     // ONE READ, ONE TIME, AND IT IS A READ (main, 23 December 2026). The strip shows several rows that came from a single
     // read of the source, so the read's own time is the one fact true of every row in it - the inverse of the stock page,
     // where a per-row time is the only honest stamp. It is labelled «قراءة» and not «آخر تحديث» because a read is a thing
@@ -89,7 +92,7 @@ export function Ticker() {
   const row = (suffix: string) => items.map(i => (
     <Link key={i.k + suffix} to={'/' + i.k.toLowerCase()} className="tk-i" tabIndex={suffix ? -1 : 0} aria-hidden={suffix ? true : undefined}>
       <b dir="ltr">{i.k}</b>
-      <span dir="ltr">{fmt(i.close)}</span>
+      {i.close === null ? <span className="tk-np">مفيش سعر متاح</span> : <span dir="ltr">{fmt(i.close)}</span>}
       {i.d === null ? null : <em dir="ltr" className={Math.abs(i.d) < 0.005 ? 'f' : i.d >= 0 ? 'u' : 'd'}>{Math.abs(i.d) < 0.005 ? '' : i.d >= 0 ? '▲ ' : '▼ '}{(Math.abs(i.d) < 0.005 ? '' : i.d >= 0 ? '+' : '') + (Math.abs(i.d) < 0.005 ? '0.00' : i.d.toFixed(2))}%</em>}
     </Link>
   ));
