@@ -22,6 +22,13 @@ t('S4 and it is a different promise', c !== a);
 // A failure inside the minute is not cached as success: loadStoreIndex0 returns null on error and the minute keeps it,
 // which is the same one-minute answer the URL promises. The next minute tries again.
 t('S5 the memo is keyed on the minute, not on the promise', fs.readFileSync('storeindex.ts', 'utf8').indexOf('if (siP && siMinute === m) return siP;') > 0);
+// S5b. NO CALLER READS THE FILE BEHIND THE MEMO (main, 26 December 2026). prelim.tsx fetched store/index.json itself with
+// no minute bucket and FairSix went through lj(), which appends Date.now() - two callers the memo did not cover, and the
+// day the memo's answer changes they would be the pages showing the old one with nobody knowing why. A caller either uses
+// loadStoreIndex or it is a defect; this fails if one comes back.
+const direct = ['prelim.tsx', 'ui2026/FairSix.tsx', 'ui2026/Lists.tsx', 'others.tsx', 'idx.tsx', 'homeboard.tsx', 'livestore.ts', 'ui2026/Signals.tsx']
+  .filter(f => { try { const t0 = fs.readFileSync(f, 'utf8'); return t0.indexOf("fetch('store/index.json'") >= 0 || t0.indexOf("lj('store/index.json'") >= 0; } catch { return false; } });
+t('S5b no caller fetches store/index.json outside the memo', direct.length === 0, direct);
 t('S6 the URL still carries the minute bucket, so the cache cannot outlive the file', fs.readFileSync('storeindex.ts', 'utf8').indexOf("Math.floor(Date.now() / 60000)") > 0);
 (Date as any).now = realNow;
 process.exit(bad ? 1 : 0);

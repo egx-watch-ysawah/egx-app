@@ -4,6 +4,7 @@ import { RangeLine } from './RangeCard';
 import React from 'react';
 import { DATA } from '../data';
 import { FlowSignal } from './FlowSignal';
+import { loadStoreIndex } from '../storeindex';
 import { ShortCaveat, ShortTag } from './ShortList';
 import { Peers } from './Peers';
 import { useLiveQ, useClosedQ, lastCloseDate } from './LivePrice';
@@ -17,7 +18,9 @@ const lj = (u: string) => fetch(u + '?t=' + Date.now(), { cache: 'no-store' }).t
 // Price and its session date come only from the pipeline files: flow_signal.json (close + date), else peer_compare.json (price + price_session).
 function useHeads() {
   const [h, setH] = React.useState<Record<string, { px: number; dt: string }> | undefined>(undefined);
-  React.useEffect(() => { Promise.all([lj('flow_signal.json'), lj('peer_compare.json'), lj('store/index.json')]).then(([f, p, st]) => {
+  // store/index.json comes from the shared minute memo, not from lj(): lj appends Date.now(), which is a new request per
+// mount and defeats the bucket the loader keeps (main, 26 December 2026).
+  React.useEffect(() => { Promise.all([lj('flow_signal.json'), lj('peer_compare.json'), loadStoreIndex()]).then(([f, p, st]) => {
     const sr = (st && st.rows) || {};
     const o: Record<string, { px: number; dt: string }> = {};
     for (const k of FAIR6) {

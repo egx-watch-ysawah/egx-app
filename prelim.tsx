@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { arD, useSV } from './ui2026/StockStatus';
+import { loadStoreIndex } from './storeindex';
 import { useTvClose, TvLine } from './tvclose';
 
 // Preliminary (unofficial) daily bar from prelim_bars.json. Display only: it never enters rows()/resample(), indicators, flow or ledgers.
@@ -95,7 +96,10 @@ export function IdxDated({ snap }: { snap?: string }) {
   const [sparkD, setSparkD] = useState<string>('');
   useEffect(() => { let on = true; fetch('idx/source_status.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(x => on && setJ(x)); return () => { on = false; }; }, []);
   useEffect(() => { let on = true;
-    fetch('store/index.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then((x: any) => { if (!on || !x || !x.rows) return; let m = ''; Object.keys(x.rows).forEach((k: string) => { const dd = String((x.rows[k] || {}).date || ''); if (dd > m) m = dd; }); if (m) setVotesD(m); }).catch(() => null);
+    // ONE CALLER THE MEMO DID NOT COVER (main, 26 December 2026): this fetched store/index.json itself, without the
+    // minute bucket, so it was the extra request QA counted and the one page that would keep reading the file behind the
+    // cache's back the day the memo's answer changed. It reads the shared loader now, like the other eleven callers.
+    loadStoreIndex().then((x: any) => { if (!on || !x || !x.rows) return; let m = ''; Object.keys(x.rows).forEach((k: string) => { const dd = String((x.rows[k] || {}).date || ''); if (dd > m) m = dd; }); if (m) setVotesD(m); }).catch(() => null);
     fetch('idx/spark.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then((x: any) => { if (on && x && typeof x._asof === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x._asof)) setSparkD(x._asof); }).catch(() => null);
     return () => { on = false; }; }, []);
   const blocked = !!(j && j.status === 'blocked');

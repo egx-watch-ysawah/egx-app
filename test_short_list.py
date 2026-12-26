@@ -41,7 +41,12 @@ t('the membership line names the publisher and the date', 'قائمة هيئة' 
 flow = read('ui2026/FlowSignal.tsx')
 fair = read('ui2026/FairSix.tsx')
 t('the tag sits on the stock row, not inside the signal panel', '<ShortTag k={k} />' in fair and 'ShortTag' not in flow)
-t('the list page takes its price from the store first', "lj('store/index.json')" in fair and 'sr[k]' in fair)
+# THE PROPERTY IS WHERE THE PRICE COMES FROM, NOT WHICH CALL FETCHED IT (26 December 2026). This used to pin
+# lj('store/index.json') - the very bypass that gave the store index a second, unbucketed reader. The page still takes its
+# price from the store index first; what changed is that it now reads it through the shared minute memo, so the assertion
+# names the loader and refuses the bypass.
+t('the list page takes its price from the store first', 'loadStoreIndex()' in fair and 'sr[k]' in fair
+  and "lj('store/index.json')" not in fair)
 t('the caveat sits on the list page once, not in the panel', '<ShortCaveat />' in fair and 'ShortCaveat' not in flow)
 t('the caveat is rendered once, not mapped per row', fair.count('<ShortCaveat />') == 1)
 t('the tag never says «مسموح» on its own', 'مسموح اقتراضه' in UI)
