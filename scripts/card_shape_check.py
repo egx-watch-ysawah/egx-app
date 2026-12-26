@@ -40,14 +40,24 @@ print('  exactly three decimals (computed medians, counted separately and not fa
       % (len(median), len({r[0] for r in median})))
 for code, f, lit, dec, ex in raw:
     print('  FAIL %-6s %s prints %s (%d decimals): ...%s...' % (code, f, lit, dec, ex))
+if raw:
+    print('  THE RULE: a peer multiple prints two decimals; a longer one is noise dressed as precision beside the')
+    print('  two-decimal median in the same sentence. FIX BELONGS TO THE METHOD COMPOSER, not to these cards -')
+    print('  editing the card text breaks the slot it came from (ENGC and IEEC, 26 December, reverted the same hour).')
 if VERBOSE:
     for code, f, lit, dec, ex in median:
         print('  median %-6s %s prints %s: ...%s...' % (code, f, lit, ex))
-# WHY THIS EXITS 2 AND NOT 1 UNTIL THE CARDS ARE FORMATTED (25 December 2026). Fifteen cards print a peer-band
-# endpoint at four or six decimals, and every one of them is a card the study station wrote, not a card this repo
-# composes: the fix belongs to the writer, and a build that refuses to publish until a station regeneration lands
-# is a build that freezes the site over a display defect. So the finding is reported on every run and counted,
-# and it does not stop the close - the same temporary design as pages_price_check, with the same condition:
+# THE RULE AND WHERE THE FIX BELONGS (main, 26 December 2026). A peer multiple prints TWO decimals. A four-decimal
+# quartile beside a two-decimal median in the same sentence is two precisions for one kind of quantity, and a reader
+# takes the longer one as the more certain when it is only noise dressed as precision. THE FIX BELONGS TO THE METHOD
+# COMPOSER, NOT TO THESE CARDS: editing the card text was tried on ENGC and IEEC on 26 December and reverted the same
+# hour, because a rounded literal no longer matches the slot it came from - the row lost {:mhigh}, was refused as a
+# regression, and a frozen figure is worse than an ugly one. So this keeps flagging the class and says why, and it
+# does not block the close, because the served text is wrong in its precision rather than in its value:
+#
+# WHY THIS EXITS 2 AND NOT 1 UNTIL THE COMPOSER IS FIXED. A build that refuses to publish until a station or composer
+# change lands is a build that freezes the site over a display defect. Reported on every run and counted, the same
+# temporary design as pages_price_check, with the same condition:
 #   WHEN THE COUNT OF MULTIPLES AT MORE THAN THREE DECIMALS REACHES ZERO, set CARD_SHAPE_IS_FAILURE = True below
 #   (or delete the constant) and this exits 1 like any other break. The trigger is the count reaching zero,
 #   nothing else, and there is no date at which it lapses on its own.
