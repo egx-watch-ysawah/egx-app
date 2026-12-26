@@ -7,6 +7,15 @@ for ZERO of the 91 cards the peer computation can compute, while the cards' own 
 compares one file to another can only say they disagree; it cannot say which is right, and this morning it pointed 36
 cards at the wrong one.
 
+A CHECK'S MESSAGE IS PART OF ITS TEST (26 December 2026). The branch that refuses an unattributable number said "peer
+multiple N in the text without its code", and its test never looked for a code: it asked whether the number could be
+attributed to exactly one peer, and whether the sentence reads as a list of peer multiples. On NARE the number was the
+row's own first quartile and the code printed beside it was another peer's, so the message sent a careful person to fix
+eighteen sentences that were fine - and the eighteen were three different faults, none of them the one it named. A message
+that states an absence must look for that absence; a message that states a comparison must name the two things compared.
+The next person reads it under time pressure, at the moment they are deciding whether to edit a card, and a wrong message
+is worse than a terse one.
+
 So this asks the computation, not a file. It runs scripts/pilot_peer_reprice.py in survey mode (which writes nothing) and
 classifies every card into three outcomes, counted apart:
 
