@@ -74,6 +74,17 @@ def main():
             out['CONSISTENT'].append((code, None))
     print('multiples: %d consistent, %d behind the computation, %d inconsistent, %d uncomputed'
           % (len(out['CONSISTENT']), len(out['BEHIND']), len(out['INCONSISTENT']), len(out['UNCOMPUTED'])))
+    # UNCOMPUTED IS NOT ONE THING (main, 26 December 2026): a hundred withheld cards are the pipeline working, sixty with
+    # no peers is a data gap that would never surface while it is folded into a total. So the reasons are counted apart,
+    # with the numbers in each reason masked so one template is one line.
+    if out['UNCOMPUTED']:
+        import collections, re
+        why = collections.Counter()
+        for code, reason in out['UNCOMPUTED']:
+            why[re.sub(r'\d+', 'N', str(reason or 'no reason given'))[:70]] += 1
+        print('  uncomputed, by reason:')
+        for reason, n in why.most_common():
+            print('    %3d  %s' % (n, reason))
     for code, d in out['INCONSISTENT']:
         print('  INCONSISTENT %-6s card range %s is not base x its printed multiples %s' % (code, d['card_range'], d['base_x_printed_mult']))
     for code, d in out['BEHIND']:
