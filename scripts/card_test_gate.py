@@ -87,6 +87,10 @@ SUITES = [
     'test_v106_stalelabel',     # 26 Dec 2026: a body does not talk about the close its file does not carry
     'test_news_pull_retry',
     'test_pages_price_check',
+    # 27 December 2026: close-build #117 died at step 2b because store_extend_session began writing objects where
+    # close_build_check expected strings. The reader now reads both shapes and this suite pins both, with a mutation
+    # check that the old expression still raises on the real report.
+    'test_close_build_report_shape',
     'test_pb_ratio_on_wording',
     'test_pilot_named_band',
     'test_short_list',

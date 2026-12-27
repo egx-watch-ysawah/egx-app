@@ -32,6 +32,36 @@ def settle_failures(J, date):
     return b
 
 
+def _why_reason(v):
+    """The reason text of one exclusion, whichever shape the report carries.
+
+    store_extend_session writes each excluded value as {"class", "store_ends", "reason"} since 8752465e9 (25 December
+    2026). Every report before that wrote a bare string. Both are read here, because a report written yesterday is still
+    on disk and the reader that assumed one shape is what took close-build #117 down on 27 December.
+    """
+    return str(v.get('reason') or '') if isinstance(v, dict) else str(v or '')
+
+
+def _why_class(v):
+    """The one-word class of one exclusion, or '' for the string-shaped reports written before 25 December 2026."""
+    return str(v.get('class') or '') if isinstance(v, dict) else ''
+
+
+def exclusion_pool(ext, exc, held):
+    """How many codes the extension was meant to cover: the extended ones plus the excluded ones whose exclusion is not
+    "there was nothing to extend from". A code held out deliberately is not in the pool; a code with no row in the fetch
+    or no TradingView row is not either, because no extension was possible for it.
+
+    This is a function so the two report shapes can be tested rather than assumed: the dict shape that arrived on
+    25 December and the string shape every earlier report carries.
+    """
+    return len(ext) + len([c for c, why in exc.items()
+                           if c not in held
+                           and not _why_reason(why).startswith('no row')
+                           and not _why_reason(why).startswith('no TradingView row')
+                           and not _why_reason(why).startswith('already has')])
+
+
 def main(root, date, store_only=False, settle_only=False):
     J = lambda p: json.load(open(os.path.join(root, p), encoding='utf8')); bad = []
     if settle_only:
@@ -48,8 +78,14 @@ def main(root, date, store_only=False, settle_only=False):
     rep = J('store/session_extend_report.json'); I = J('store/index.json')['rows']; man = J('store/manifest.json')['rows']; R = J('fairvalue/ranges.json')
     if rep.get('date') != date: bad.append('session_extend_report is for %s, not %s' % (rep.get('date'), date))
     ext, exc = rep.get('extended', {}), rep.get('excluded', {})
-    held = sorted(set(c for c, why in exc.items() if why in ('old_close_hold', 'close_unconfirmed')) | {c for c in HELD if c in I and (I[c].get('date') or '') < date})
-    pool = len(ext) + len([c for c, why in exc.items() if c not in held and not why.startswith('no row') and not why.startswith('no TradingView row') and not why.startswith('already has')])
+    # THE EXCLUSION MAP HAS TWO SHAPES AND THIS CHECK READS BOTH (27 December 2026, close-build #117). store_extend_session
+    # began writing each excluded value as an object - {"class": "gap"|"under_floor"|"other", "store_ends": ..., "reason": ...}
+    # (8752465e9, 25 December) - and said in its own docstring that nothing reading it changes. That was true of the reason
+    # text and false of the value: this line called .startswith on the value, so the first build to reach it after the change
+    # died with AttributeError: 'dict' object has no attribute 'startswith', and took the store commit and everything after it
+    # with it. Both shapes are read here, because reports written before 25 December are still strings.
+    held = sorted(set(c for c, why in exc.items() if _why_reason(why) in ('old_close_hold', 'close_unconfirmed') or _why_class(why) in ('old_close_hold', 'close_unconfirmed')) | {c for c in HELD if c in I and (I[c].get('date') or '') < date})
+    pool = exclusion_pool(ext, exc, held)
     if len(ext) < 100 or (pool and len(ext) / pool < 0.9): bad.append('only %d of %d codes extended' % (len(ext), pool))
     nofin = nonfin = starta = 0
     for r in man:
