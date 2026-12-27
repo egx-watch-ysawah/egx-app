@@ -13,7 +13,7 @@ bad = 0
 SIDE = 'all'
 for _i, _a in enumerate(sys.argv):
     if _a == '--side' and _i + 1 < len(sys.argv): SIDE = sys.argv[_i + 1]
-_CARD = set(('PP1 PP2 PP3 PP4 PP5 PP6 PP7 PP8 PP9 PP10 PP11 PP12 PP15 PP16 PP17 PP19 PP20 PP21 PP22 PP24 PP25 '
+_CARD = set(('PS1 PS2 PS3 PS4 PS5 PP1 PP2 PP3 PP4 PP5 PP6 PP7 PP8 PP9 PP10 PP11 PP12 PP15 PP16 PP17 PP19 PP20 PP21 PP22 PP24 PP25 '
              'PP26 PP27 PP28 PP29 PP30 PP31 PP32 PP33 PP34 PP35 U5 U8 U8b U9 U9b U10 Z1 Z2 Z3 Z3b Z4 Z5').split())
 def _side(name): return 'card' if name.split(' ')[0].rstrip(':') in _CARD else 'data'
 def t(name, ok, x=None):
@@ -777,4 +777,51 @@ _f19 = json.load(open(_d19 + '/store/ZZZ.json'))
 t('ST17 with the scan after the settlement the same code extends, as a second labelled segment marked final',
   _f19['as_of'] == '2026-12-01' and len(_f19['segments']) == 2 and _f19['segments'][-1]['source'] == 'TradingView' and _f19['segments'][-1]['volume_final'] is True,
   (_f19.get('as_of'), [(x['source'], x.get('volume_final')) for x in _f19['segments']]))
+# PRICE_ONLY_SYNC'S REFUSAL ASKS THE RIGHT QUESTION (main, 28 December 2026). AMPI's price 2.86 was also its own peer
+# multiple - peer_stats.q1 = 2.86, multiples.low = 2.86, and a label printing «(2.86 / 3.79 / 6.58 مرة)» about eight
+# loss-making peers. The pass swapped the price in every string in the card, so it was one step from printing that peer
+# quartile as the new close, and then refused the card because the peer quartile was still there. The refusal now
+# refuses a survivor outside a multiples or peer block and names every survivor with its JSON path. Both directions are
+# asserted here: a second field holding the price still refuses, and a multiple that happens to equal the price does not.
+def _po_tree(**extra):
+    d = tempfile.mkdtemp(prefix='po-')
+    for sub in ('fairvalue', 'studies_rest/studies_rest/pb', 'store'):
+        os.makedirs(d + '/' + sub)
+    json.dump({'rows': {'TSTX': {'code': 'TSTX', 'price': 2.86, 'price_date': '2026-12-24', 'marker': None,
+                                 'computed': False, 'range': None}}}, open(d + '/fairvalue/ranges.json', 'w'))
+    json.dump({'rows': {}}, open(d + '/fairvalue/inputs.json', 'w'))
+    json.dump({'rows': {}}, open(d + '/fairvalue/card_templates.json', 'w'))
+    json.dump({'code': 'TSTX', 'bars': [['2026-12-24', 2.81, 2.88, 2.76, 2.86, 410527],
+                                        ['2026-12-27', 2.86, 2.87, 2.80, 2.87, 53495]]}, open(d + '/store/TSTX.json', 'w'))
+    card = {'code': 'TSTX', 'price': 2.86, 'price_date': '2026-12-24', 'status': 'no_range', 'range': None,
+            'headline_ar': 'السعر 2.86 جنيه للسهم، والقيمة الدفترية 0.10 جنيه', 'lines_ar': ['سطر تاني'],
+            'multiples': {'low': 2.86, 'base': 3.79, 'high': 6.58, 'labels': ['(2.86 / 3.79 / 6.58 مرة)']},
+            'peer_stats': {'q1': 2.86, 'median': 3.79, 'q3': 6.58}}
+    card.update(extra)
+    json.dump(card, open(d + '/studies_rest/studies_rest/pb/TSTX.json', 'w'), ensure_ascii=False)
+    return d
+
+
+def _po_run(d):
+    r = subprocess.run([sys.executable, 'scripts/price_only_sync.py', d], capture_output=True, text=True)
+    return r.stdout, json.load(open(d + '/studies_rest/studies_rest/pb/TSTX.json', encoding='utf8'))
+
+
+_d21 = _po_tree(price_market=2.86)   # a second field holding the price: a string swap can never reach a number
+_raw21 = open(_d21 + '/studies_rest/studies_rest/pb/TSTX.json', 'rb').read()
+_o21, _c21 = _po_run(_d21)
+t('PS1 a card whose price also stands in a numeric field outside the peer blocks still refuses',
+  '"refused": 1' in _o21 and '"moved": 0' in _o21 and 'price_market' in _o21, _o21.strip()[:300])
+t('PS2 the refused card is left byte-identical', open(_d21 + '/studies_rest/studies_rest/pb/TSTX.json', 'rb').read() == _raw21)
+_d22 = _po_tree()                    # the only survivors are the multiple and the peer quartile
+_o22, _c22 = _po_run(_d22)
+t('PS3 a card whose only survivor is a multiple does not refuse, and its price and sentence move',
+  '"refused": 0' in _o22 and '"moved": 1' in _o22 and _c22['price'] == 2.87 and _c22['price_date'] == '2026-12-27'
+  and '2.87' in _c22['headline_ar'], (_o22.strip()[:300], _c22.get('price'), _c22.get('price_date')))
+t('PS4 and the peer multiple it collided with is untouched, never rewritten to the new close',
+  _c22['multiples']['low'] == 2.86 and _c22['peer_stats']['q1'] == 2.86 and '2.86' in _c22['multiples']['labels'][0],
+  (_c22['multiples']['low'], _c22['peer_stats']['q1'], _c22['multiples']['labels'][0]))
+t('PS5 the plan row moves with the card, so the card, the plan row and the gate cannot disagree',
+  json.load(open(_d22 + '/fairvalue/ranges.json'))['rows']['TSTX']['price'] == 2.87
+  and json.load(open(_d22 + '/fairvalue/ranges.json'))['rows']['TSTX']['price_date'] == '2026-12-27')
 print('FAILED %d' % bad if bad else 'ALL PASS'); sys.exit(1 if bad else 0)

@@ -89,6 +89,67 @@ def walk(node, fn):
     return fn(node)
 
 
+# A NUMBER IN A MULTIPLES OR PEER BLOCK IS NOT THE SHARE PRICE, EVEN WHEN THE DIGITS ARE THE SAME (main, 28 December 2026).
+# AMPI's price 2.86 was also its own peer-multiple quartile: peer_stats.q1 = 2.86, multiples.low = 2.86, and the label
+# prints «(2.86 / 3.79 / 6.58 مرة)» about eight loss-making peers, frozen at 26 November. Two faults met on that card.
+# The swap rewrote every string in the card, so it was one step from printing that peer quartile as the new close; and
+# the refusal searched the whole serialised card for the old figure, so it refused the card it had already fixed, and
+# would have refused every price-sync from then on while AMPI fell a session further behind each day.
+# Both now stop at the same boundary: a multiples or peer block is not the price, whatever digits it holds. A survivor
+# anywhere else still refuses, and every survivor is named with its JSON path, so the next collision explains itself
+# instead of costing an hour.
+NON_PRICE_SUBTREES = ('multiples', 'peer_stats', 'peers', 'peer_compare', 'peer_overrides')
+
+
+def _non_price_path(path):
+    """is this JSON path inside a block whose numbers are peer statistics or multiples, never the share price"""
+    return any(seg in NON_PRICE_SUBTREES for seg in path)
+
+
+def swap_tree(node, old_price, new_price, old_date, new_date, path=()):
+    """swap_text over every string outside a multiples or peer block, so the peer statistics keep their own figures"""
+    if isinstance(node, dict):
+        return {k: swap_tree(v, old_price, new_price, old_date, new_date, path + (str(k),)) for k, v in node.items()}
+    if isinstance(node, list):
+        return [swap_tree(v, old_price, new_price, old_date, new_date, path) for v in node]
+    if isinstance(node, str) and not _non_price_path(path):
+        return swap_text(node, old_price, new_price, old_date, new_date)
+    return node
+
+
+def survivors(node, old_price, path=()):
+    """[(json path, 'text' or 'number', value)] for every place the old price figure still stands, so a refusal can
+    say where it looked instead of only that the card is wrong.
+
+    A sentence outside a peer block cannot survive the swap - swap_tree rewrites every one of them - so the survivors
+    that matter are the numbers: a second field that holds the share price and that a string swap can never reach."""
+    out = []
+    if isinstance(node, dict):
+        for k, v in node.items():
+            out += survivors(v, old_price, path + (str(k),))
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            out += survivors(v, old_price, path + ('[%d]' % i,))
+    elif isinstance(node, str):
+        if re.search(r'(?<![0-9.])' + re.escape(str(old_price)) + r'(?![0-9])', node):
+            out.append((_join_path(path), 'text', node))
+    elif isinstance(node, (int, float)) and not isinstance(node, bool):
+        try:
+            if abs(float(node) - float(old_price)) < 1e-9:
+                out.append((_join_path(path), 'number', node))
+        except (TypeError, ValueError):
+            pass
+    return out
+
+
+def _join_path(path):
+    """'multiples.labels[2]' from ('multiples', 'labels', '[2]')"""
+    s = ''
+    for p in path:
+        s = (s + p) if p.startswith('[') else (p if not s else s + '.' + p)
+    return s
+
+
 def main():
     root = sys.argv[1] if len(sys.argv) > 1 else '.'
     CHECK = '--check' in sys.argv
@@ -107,6 +168,7 @@ def main():
     P = json.loads(plan_raw.decode('utf8'))
     moved, refused, nobars = [], [], []
     rerendered, rerendered_kept = [], []
+    nonprice_survivors = []
     for f in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json'))):
         code = os.path.basename(f)[:-5]
         d = json.load(open(f, encoding='utf8'))
@@ -127,7 +189,7 @@ def main():
             continue
         old_price, old_date = d.get('price'), cdate or None
         raw = open(f, 'rb').read()
-        d2 = walk(d, lambda s: swap_text(s, old_price, bclose, old_date, bdate)) if old_price is not None else d
+        d2 = swap_tree(d, old_price, bclose, old_date, bdate) if old_price is not None else d
         d2['price'] = bclose
         d2['price_date'] = bdate
         rg = d2.get('range') or {}
@@ -212,12 +274,19 @@ def main():
             except Exception as e:
                 refused.append((code, 'sync error: %s' % e))
                 continue
-        blob = json.dumps(d2, ensure_ascii=False)
         # the old figure may still be printed when it rounds to the same string as the new one (126.11 -> "126"),
         # so only a figure whose printed form actually changed counts as surviving
+        surv = survivors(d2, old_price) if old_price is not None else []
+        nonprice = [s for s in surv if _non_price_path(s[0].split('.'))]
+        printed = [s for s in surv if not _non_price_path(s[0].split('.'))]
+        if nonprice:
+            # named, never silent: a figure that stands in a peer block is expected to stay, and a run that says so
+            # is what tells the next reader this was looked at rather than missed
+            nonprice_survivors.append([code, [[p, t] for p, t, _ in nonprice]])
         if old_price is not None and fmt_like(bclose, str(old_price)) != str(old_price) and abs(old_price - bclose) > 1e-9 \
-                and re.search(r'(?<![0-9.])' + re.escape(str(old_price)) + r'(?![0-9.])', blob):
-            refused.append((code, 'old price %s still printed after the swap' % old_price))
+                and printed:
+            refused.append((code, 'old price %s still printed after the swap at %s' % (
+                old_price, ', '.join('%s (%s)' % (p, t) for p, t, _ in printed[:4]))))
             continue
         # a sentence that explains the card-vs-market gap names two closes with two prices; once the card
         # moves to the latest close, that sentence claims a newer close than the market's and needs a hand
@@ -279,7 +348,10 @@ def main():
         plan_changed = True
     if plan_changed and not CHECK:
         open(plan_path, 'wb').write(dump_like(P, plan_raw, json.loads(plan_raw.decode('utf8'))))
-    print(json.dumps({'moved': len(moved), 'refused': len(refused), 'no_store_bars': len(nobars), 'text_rerendered': len(rerendered), 'text_kept': len(rerendered_kept), 'written': not CHECK}, ensure_ascii=False))
+    print(json.dumps({'moved': len(moved), 'refused': len(refused), 'no_store_bars': len(nobars), 'text_rerendered': len(rerendered), 'text_kept': len(rerendered_kept), 'non_price_survivors': len(nonprice_survivors), 'written': not CHECK}, ensure_ascii=False))
+    for code, where in nonprice_survivors:
+        print('  KEPT %-6s the old figure stands in a peer or multiple block, which is not the price: %s' % (
+            code, ', '.join(p for p, _ in where[:4])))
     for row in rerendered_kept:
         print('  KEPT %s %s%s: the template does not reproduce the stored line, so it is carried through untouched' % (row[0], row[1], ('[%d]' % row[2]) if len(row) > 2 else ''))
     for m in moved:
