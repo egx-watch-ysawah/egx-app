@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T14:12:01+02:00",
+ "generated_at": "2026-12-27T14:22:04+02:00",
  "session_date": "2026-12-27",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,8 +12,20 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 215,
+ "checked": 214,
  "entries": [
+  {
+   "code": "AIFI",
+   "name_ar": "أطلس للاستثمار والصناعات الغذائية",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 2.84,
+   "prev_close": 2.72,
+   "live_price": 2.87,
+   "print_time": "2026-12-27T13:41:31+02:00",
+   "seen_at": "2026-12-27T14:01:32+02:00",
+   "state": "مبدئية"
+  },
   {
    "code": "COSG",
    "name_ar": "القاهرة للزيوت والصابون",
@@ -21,7 +33,7 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 1.65,
    "prev_close": 1.62,
-   "live_price": 1.71,
+   "live_price": 1.72,
    "print_time": "2026-12-27T11:15:12+02:00",
    "seen_at": "2026-12-27T13:55:28+02:00",
    "state": "مبدئية"
@@ -35,7 +47,7 @@
    "prev_close": 0.809,
    "live_price": 0.8,
    "print_time": "2026-12-27T10:34:17+02:00",
-   "seen_at": "2026-12-27T13:42:10+02:00",
+   "seen_at": "2026-12-27T14:03:26+02:00",
    "state": "مبدئية",
    "rsi": 29.3
   },
@@ -58,7 +70,7 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 12.41,
    "prev_close": 12.33,
-   "live_price": 12.56,
+   "live_price": 12.6,
    "print_time": "2026-12-27T10:16:19+02:00",
    "seen_at": "2026-12-27T13:54:55+02:00",
    "state": "مبدئية"
@@ -70,17 +82,12 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 413.05,
-   "live_price": 408.0,
+   "live_price": 405.05,
    "print_time": "2026-12-27T13:35:32+02:00",
    "seen_at": "2026-12-27T13:54:48+02:00",
    "state": "مبدئية",
-   "rsi": 29.2
+   "rsi": 28.5
   }
  ],
- "pending": {
-  "AIFI|breakout60": {
-   "ut": 1798371691,
-   "n": 1
-  }
- }
+ "pending": {}
 }
