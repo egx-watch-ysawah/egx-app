@@ -1,9 +1,20 @@
 #!/usr/bin/env python3
 """Refuse to publish when ranges.json and ranges_slim.json disagree in a way the baseline does not cover.
 
-Two files carry the same band for every code: fairvalue/ranges.json is the row the build computes from,
+Two files carry the band for every code: fairvalue/ranges.json is the row the build computes from,
 fairvalue/ranges_slim.json is what the page reads. When one is written and the other is not, a page can
 publish a withdrawn row beside a live range, which is the state this script exists to stop.
+
+THE BAND IS COMPARED AGAINST THE CARD (27 December 2026). Since 26 December slim_regen.py builds the slim's
+band from the pb card, "because that is the band the reader is looking at", and leaves the row to say only
+whether the stock has a band at all. A row a generation behind its card is therefore the normal state and not
+a disagreement, and this check refusing on it was a lock on a contract that no longer exists: it held the
+close at 5d for 43 codes whose slim already matched their card exactly. So where the card carries a band the
+slim is measured against the card; where it does not, against the row, as before. What is still caught, and
+is the failure this check exists for, is a slim that matches neither side: drift from both.
+A row that is a generation behind its card is printed as a count with its codes on every run, because making
+those rows invisible to the gate is how they get forgotten; they stay open items for the audit, and they are
+never baselined.
 
 The baseline is the list of disagreements that already existed when this check went in. It is allowed to
 shrink. It is not allowed to grow, and it is not allowed to change silently: every entry names the class of
@@ -20,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RANGES = ROOT / "fairvalue" / "ranges.json"
 SLIM = ROOT / "fairvalue" / "ranges_slim.json"
 BASELINE = ROOT / "fairvalue" / "ranges_baseline.json"
+CARDS = ROOT / "studies_rest" / "studies_rest" / "pb"
 BANKS = {"ADIB", "FAIT", "HDBK", "QNBE", "SAUD"}
 
 
@@ -44,6 +56,18 @@ def band(row):
         out.append(None if v is None else round(float(v), 6))
     # A range object with three null edges is another encoding of no band.
     return None if all(v is None for v in out) else tuple(out)
+
+
+def card_band(code):
+    """The band the pb card prints, which is what the reader sees. None when the card is missing or carries none."""
+    p = CARDS / f"{code}.json"
+    if not p.exists():
+        return None
+    try:
+        d = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return band(d)
 
 
 def status_of(row, slim_row):
@@ -71,8 +95,13 @@ def dp_of(row, slim_row):
     return 2
 
 
-def divergence(code, rr, ss):
-    """Return None when the two files agree, else a dict describing the disagreement."""
+def divergence(code, rr, ss, cb=None):
+    """Return None when the two files agree, else a dict describing the disagreement.
+
+    cb is the card's band when the card carries one. The slim's band is then measured against the card, and the
+    row is not a reference for it: the row being a generation behind its card is the normal state since 26 December.
+    A slim that matches neither the card nor the row is the drift this check exists for and is still a disagreement.
+    """
     a = rr.get(code)
     b = ss.get(code)
     ba = band(a)
@@ -80,8 +109,12 @@ def divergence(code, rr, ss):
     sa = absence_word(status_of(a, None), ba)
     sb = absence_word(status_of(a, b), bb)
     dp = dp_of(a, b)
-    if sa == sb and same(ba, bb, dp):
-        return None
+    if sa == sb:
+        if cb is not None:
+            if same(bb, cb, dp):
+                return None
+        elif same(ba, bb, dp):
+            return None
     return {
         "ranges_status": sa,
         "slim_status": sb,
@@ -117,8 +150,12 @@ def main(argv):
     ss = rows(SLIM)
     codes = sorted(set(rr) | set(ss))
     found = {}
+    behind = []
     for c in codes:
-        d = divergence(c, rr, ss)
+        cb = card_band(c)
+        if cb is not None and not same(band(rr.get(c)), cb, dp_of(rr.get(c), ss.get(c))):
+            behind.append(c)
+        d = divergence(c, rr, ss, cb)
         if d is not None:
             found[c] = d
 
@@ -170,6 +207,10 @@ def main(argv):
         by_class[e.get("class") or classify(c, found[c])] = by_class.get(e.get("class") or classify(c, found[c]), 0) + 1
 
     print(f"ranges_consistency: {len(codes)} codes compared, {len(found)} disagree, baseline holds {len(entries)}")
+    if behind:
+        # Not a failure, and not silence either: the slim follows the card, so these rows cannot fail the gate, and a
+        # row a generation behind its card is exactly the thing an audit list is for. Printed every run until they go.
+        print(f"BEHIND ({len(behind)}): ranges.json row is a generation behind the card the page prints, so the gate cannot see it. Open audit items, not baselined: {', '.join(sorted(behind))}")
     if healed:
         # A heal is not a failure. Blocking the close because something got better is the same outage as
         # blocking it for something new, and this check exists to keep the door shut on regressions, not on fixes.
