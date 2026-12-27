@@ -208,6 +208,14 @@ jobs:
         continue-on-error: true
         run: python3 scripts/check_decision_cards.py .
       - run: npm install && npm run build
+      # EVERY FILE THE APP ASKS FOR AT RUNTIME MUST EXIST WHERE THE APP RUNS (main, 28 December 2026). build.mjs copies a
+      # fixed list of fairvalue files into dist, and a fetch added to a component without that list gaining its file is a
+      # 404 that renders as nothing - which looks exactly like "no data for this code". served_paths_check.py already
+      # extracts every fetch from the source and already has a --dist mode; nothing ran it before the publish, so the
+      # question it answers was only ever asked of the site, after the fact, at 17:25. This is where the answer decides
+      # something. It blocks: a build that publishes a page whose data file is missing is worse than a build that stops.
+      - name: Every runtime fetch resolves in the built tree
+        run: python3 scripts/served_paths_check.py --dist dist
       # Three suites belong to the build rather than to the card gate: two read generated files and one reads the chunks this
       # build has just written, so they can only run here, after the build. They are gates and not warnings: a red line that lets
       # the build publish is decoration (Main, 13 Dec 2026). Each one is green on a clean worktree with a fresh build.

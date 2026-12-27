@@ -17,6 +17,13 @@ Two modes, one list:
                repository but that the build never copies into dist.
   --base URL   the published site. Run after a deploy: catches a copy that did not land.
 
+THE PATHS HERE ARE DATA FILES, NOT PAGES (main, 28 December 2026). The app is hash-routed (HashRouter), so a page is
+/egx-app/#/o/adci and a bare /egx-app/o/adci is a GitHub Pages 404 that looks like a missing page and is really the
+wrong URL. Nothing in this file builds a page URL: --base prepends the site root to a data path and asks whether that
+file resolves. A page is checked by served_render_check.py, which takes its routes in the '#/home,#/egx30' form for
+exactly this reason. Anyone checking a URL by hand should carry that too, or they will report a 404 for a page that is
+serving correctly.
+
 Exit 1 and name every missing path. Silence is not success.
 """
 import argparse

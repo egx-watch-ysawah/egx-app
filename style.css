@@ -179,3 +179,34 @@ button,input { font-family:inherit; }
 
 /* The bottom bar is fixed and 59px tall: give the document room so the last line of a page is not covered at maximum scroll (28 Dec 2026). */
 body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
+
+/* العائد على رأس المال المستخدم والتدفق النقدي الحر: a chip and a muted prior chip for the ratio, and a bar whose
+   full length is the free-cash-flow figure, zero marked at the right edge, growing leftwards (main, 28 December 2026). */
+.cr { margin-top: 12px; padding-top: 10px; border-top: 1px solid #1e252f; }
+.cr-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 0; }
+.cr-lab { flex: 1 1 auto; text-align: right; }
+.cr-val { flex: 0 1 auto; }
+.cr-lab { font-size: 13px; color: #cfd8e8; white-space: nowrap; }
+.cr-val { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: flex-end; }
+.cr-chip { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 10px; border: 1px solid #3a4654; color: #e6e9ee; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cr-chip.cr-bad { border-color: #b4453f; color: #ff8b84; }
+.cr-chip.cr-muted { border-color: #3a4654; color: #98a3b3; }
+.cr-refused { font-size: 12px; line-height: 1.8; color: #98a3b3; border: 1px dashed #3a4654; border-radius: 10px; padding: 6px 10px; }
+.cr-cap { flex-basis: 100%; text-align: left; font-size: 11px; color: #8b95a5; }
+.cr-bar { flex-basis: 100%; margin-top: 6px; }
+.cr-track { position: relative; display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #1b2432; }
+.cr-seg { display: block; height: 100%; }
+.cr-seg-capex { background: #7c2f2b; }
+.cr-seg-ocf { background: #c0392f; }
+.cr-zero { position: absolute; top: -2px; width: 2px; height: 16px; background: #e6e9ee; }
+.cr-track.cr-neg .cr-zero { right: 0; }
+.cr-track.cr-pos .cr-zero { left: 0; }
+.cr-seg-nums { display: flex; margin-top: 4px; font-size: 11px; color: #8b95a5; font-variant-numeric: tabular-nums; }
+.cr-seg-nums small { text-align: center; white-space: nowrap; }
+.cr-zero-lab { display: block; font-size: 10px; color: #8b95a5; margin-top: 2px; }
+.cr-zero-lab.cr-zr { text-align: right; }
+.cr-zero-lab.cr-zl { text-align: left; }
+.cr-warn { margin: 8px 0; padding: 10px 12px; border: 1px solid #8a6d1f; border-radius: 10px; color: #e3c46b; font-size: 12px; line-height: 1.9; }
+.cr-why { margin-top: 8px; border-top: 1px solid #1e252f; padding-top: 8px; }
+.cr-why summary { cursor: pointer; font-size: 13px; color: #b5d2f5; min-height: 24px; }
+.cr-why-b p { font-size: 12px; line-height: 1.9; color: #aebdd0; margin: 6px 0; }

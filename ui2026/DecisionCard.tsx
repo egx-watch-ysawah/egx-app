@@ -9,6 +9,7 @@ import { provisionalView, DIRECTION_WITHHELD_LINE } from '../rangewords';
 import { isLiveCode } from '../livepx';
 import { inSessionNow } from '../feed';
 import { loadPbCard, PB_FAILED } from '../pbcard';
+import { CapitalReturns, useCapitalReturns } from './CapitalReturns';
 // A price dated today while the session is open can only be a live price (a stored close never carries today's date before the close), so it is not called a close.
 const priceWord = (pdt: any): string => (inSessionNow() && String(pdt || '').slice(0, 10) === new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) ? 'آخر سعر ' : 'إقفال ');
 // A price handed to the card can be a snapshot taken before the session close (a delayed feed's last trade, or a price-only
@@ -312,6 +313,7 @@ function PBCard({ code, close, date: dt, prev, snap }: { code: string; close?: n
   // The unit and its code come from the currency map, never from the card's own data: ranges_slim carries no currency
   // field at all, so the old line returned '' on most cards and the price printed bare (main, 19 Dec 2026).
   const unit = uu.ready ? uu.txt : '';
+  const capRec = useCapitalReturns(String((d && (d as any).code) || ''));
   const usd = uu.ready ? (uu.verified && uu.usd) : !!d && (d.currency === 'USD' || method === 'usd_pb_peers');
   // USD stocks: no currency conversion, compare in USD only, with the file's own price
   // pages that pass no live close (status pages): use the file price with the file's own date
@@ -376,6 +378,9 @@ function PBCard({ code, close, date: dt, prev, snap }: { code: string; close?: n
     <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{hist ? 'مدى سعر تاريخي' : usd ? 'P/B بالدولار' : 'مقارنة P/B بس، مش زي بطاقة الطريقتين'}</span>{tag ? <span className={'dc-pbt' + (weak ? ' w' : '')}>{tag}</span> : null}</div>
     {mline ? <p className="dc-ft" style={{ marginTop: 8 }}>الطريقة: {mline}</p> : null}
     {px}
+    {/* العائد على رأس المال المستخدم والتدفق النقدي الحر: drawn only when the reader's file carries a record for this
+        code, and the component draws nothing when it does not (main, 28 December 2026). */}
+    <CapitalReturns code={String(d && (d as any).code || '')} rec={capRec} />
     {hist ? (flat ? <div className="dc-rg">أدنى وأعلى سعر {W52} متساويين: <b><N v={rg.low} /></b>{U(unit)}، يعني مفيش مدى.</div> : <div className="dc-rg">أدنى وأعلى سعر {W52}: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b>{U(unit)}.</div>)
       : noRg ? null : <div className="dc-rg">نطاق تقديري {usd ? 'بالدولار ' : ''}من مقارنة السعر بالقيمة الدفترية (P/B) بس: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b>{U(unit)}.</div>}
     {!hist && !flat && !noRg ? <div className="dc-ft">مقارنة بأقران، مش قيمة عادلة للسهم.</div> : null}

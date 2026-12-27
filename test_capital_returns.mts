@@ -1,0 +1,126 @@
+// The ROCE and FCF renderer, asserted on the markup it produces. Not a pixel check: this proves the numbers, the
+// words, the units and the refusals reach the page, and that a refusal never becomes a dash or a zero.
+//
+// Run: npx tsx test_capital_returns.mts
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { CapitalReturns, periodEnd, periodAr, unitLabel, unitAr } from './ui2026/CapitalReturns';
+
+let fails = 0;
+const t = (name: string, ok: any, detail?: any) => { if (ok) console.log('PASS ' + name); else { fails++; console.log('FAIL ' + name + (detail !== undefined ? ' :: ' + JSON.stringify(detail).slice(0, 300) : '')); } };
+
+// the records are the reader's own, from batch2_data: ADCI has both limbs, AMPI is the negative case with the
+// going-concern line, APSW is the refusal, and ORAS is the one code whose statements are in dollars.
+const ADCI = {
+  code: 'ADCI', basis: 'standalone', period: '9M to 30 Sep 2026 (FY ends 30 June)',
+  roce: { value: 9.0, prior: 9.3, operating_profit: 86060838, capital_employed: 951769280 },
+  fcf: { value: -91813773, ocf: -56583215, capex: 35230607, prior: -401000 },
+};
+const AMPI = {
+  code: 'AMPI', basis: 'standalone', period: '9M to 30 Sep 2026',
+  roce: { value: -33.4, prior: -33.7, operating_profit: -3877675, capital_employed: 11617440, line: '(خسائر) النشاط' },
+  fcf: { value: -2471693, ocf: -477965, capex: 1993728, note: 'capital spending is 360,900 of property, plant and equipment plus 1,632,828 of intangibles' },
+  warning: 'auditor\'s report carries a going-concern qualification: accumulated losses of 27,022,165 exceed half of share capital',
+  warning_ar: 'تحفظ على استمرارية الشركة كمنشأة عاملة: خسائر متراكمة 27,022,165 جنيه تعدّت نصف رأس المال',
+};
+const APSW = {
+  code: 'APSW', basis: 'standalone', period: '9M to 30 Sep 2026',
+  roce: { refused: true, reason: 'the income statement prints no operating-profit line: sales, cost, gross loss, then investment and other income' },
+  fcf: { pending: true },
+};
+// the same record with an Arabic reason, which is what the reader is adding: the refusal must print then
+const APSW_AR = { ...APSW, roce: { ...APSW.roce, reason_ar: 'قائمة الدخل مش بنت طبع سطر ربح التشغيل: مبيعات، تكلفة، خسارة إجمالية، وبعدها إيراد استثمارات وإيرادات تانية' } };
+const ORAS = {
+  code: 'ORAS', basis: 'standalone', period: '9M to 30 Sep 2026', unit: 'US$ million', language: 'en',
+  roce: { value: 12.5, prior: 11.9 },
+  fcf: { value: 140.0, ocf: 320.0, capex: 180.0 },
+};
+
+const html = (rec: any) => renderToStaticMarkup(React.createElement(CapitalReturns, { code: rec.code, rec }));
+
+// 1. a code with both limbs: the numbers, the prior chip, the period end date, the unit rule
+const a = html(ADCI);
+t('ADCI ROCE chip prints one decimal', a.includes('+9.0%'), a.slice(0, 200));
+t('ADCI prior chip is the prior value', a.includes('قبل ') && a.includes('+9.3%'), a.slice(0, 200));
+// the bidi defect seen on 28 December: the sign and the percent must stay on the digits inside an Arabic line
+const mPrior = a.match(/قبل <bdi dir="ltr"[^>]*>([^<]+)<\/bdi>/);
+t('the prior number is an isolated LTR run beside the Arabic word', !!mPrior && mPrior[1] === '+9.3%', a.match(/قبل.{0,120}/)?.[0]);
+t('ADCI period end date on the face, in Arabic', a.includes('30 سبتمبر 2026'), a.slice(0, 400));
+t('ADCI FCF chip prints the total', a.includes('-91,813,773'), a.slice(0, 400));
+t('ADCI bar carries both segments', a.includes('data-seg="capex"') && a.includes('data-seg="ocf"'), a.slice(0, 600));
+t('ADCI bar caption states the full length', a.includes('91,813,773'), a.slice(0, 600));
+t('ADCI has no unit in the file, so none is printed', !a.includes(' EGP'), a.slice(0, 300));
+
+// 2. the negative case: the bar reads correctly when the total is negative, zero at the right edge, capex left of ocf
+const m = html(AMPI);
+t('AMPI ROCE prints -33.4%', m.includes('-33.4%'), m.slice(0, 200));
+t('AMPI ROCE is drawn as a chip and not as a bar', !m.includes('data-row="roce" data-bar'), '');
+const segs = [...m.matchAll(/<span[^>]*data-seg="(capex|ocf)"[^>]*>/g)].map(x => [x[1], +(x[0].match(/flex:\s*0\s+0\s+([\d.]+)%/) || [0, '0'])[1]]);
+t('AMPI segments are the operating outflow against zero, then capex, and they sum to 100', segs.length === 2 && segs[0][0] === 'ocf' && segs[1][0] === 'capex' && Math.abs(segs[0][1] + segs[1][1] - 100) < 0.02, segs);
+// THE WIDTHS THE TRACK ACTUALLY DRAWS, not only the percentages computed in code: the two bases must cover the track
+// exactly, so no segment can be drawn at a share its own figure does not give (main, 28 December 2026). The pixel
+// measurement is scripts/measure_bar.py, run against the same markup in Chrome.
+t('AMPI the two rendered widths cover the whole track', Math.abs(segs.reduce((a, x) => a + x[1], 0) - 100) < 0.02, segs);
+t('AMPI capex is 80.66 percent of the bar and the operating outflow 19.34, within a rounding of the printed figures', segs.length === 2 && Math.abs(segs[1][1] - 80.66) < 0.05 && Math.abs(segs[0][1] - 19.34) < 0.05, segs);
+// ADCI is the case with the smaller segment first, and the case whose record rounds by 49
+const adciSegs = [...html(ADCI).matchAll(/<span[^>]*data-seg="(capex|ocf)"[^>]*>/g)].map(x => [x[1], +(x[0].match(/flex:\s*0\s+0\s+([\d.]+)%/) || [0, '0'])[1]]);
+t('ADCI the operating segment is 61.63 percent against zero and capex 38.37', adciSegs.length === 2 && adciSegs[0][0] === 'ocf' && Math.abs(adciSegs[0][1] - 61.63) < 0.05 && Math.abs(adciSegs[1][1] - 38.37) < 0.05, adciSegs);
+t('ADCI the two rendered widths cover the whole track', Math.abs(adciSegs.reduce((a, x) => a + x[1], 0) - 100) < 0.02, adciSegs);
+// the zero end flips with the sign, and the face carries no sentence about the bar
+t('zero sits on the left when the free cash flow is positive', html(ORAS).includes('data-zero="left"'), '');
+t('zero sits on the right when it is negative', m.includes('data-zero="right"'), '');
+const face = m.split('<details')[0];   // everything above the drawer is the face
+t('the face carries no caption sentence about the bar', !face.includes('والطول كله') && !face.includes('والصافي') && !face.includes('التشغيل + الرأسمالي'), face.match(/cr-cap[^<]*/)?.[0]);
+t('the only caption left on the face is the period date', (m.match(/cr-cap/g) || []).length === 2 && !m.includes('التشغيل + الرأسمالي'), (m.match(/cr-cap[^<]*/g) || []).slice(0, 3));
+t('the explanation is in the drawer instead', m.includes('الشريط:') && m.includes('الشريط بيحط التشغيل'), m.slice(-500));
+t('the zero end carries a short marker on the face', m.includes('cr-zero-lab') && m.includes('صفر'), '');
+t('AMPI each segment carries its own number', m.includes('1,993,728') && m.includes('-477,965'), m.slice(0, 900));
+t('AMPI the total is on the chip and in the caption', m.includes('-2,471,693') && m.includes('2,471,693'), '');
+t('AMPI the going-concern line is on the card, in Arabic', m.includes('data-warning="1"') && m.includes('تحفظ على استمرارية'), m.slice(0, 300));
+t('AMPI the English warning is not printed on the Arabic card', !m.includes('auditor&#x27;s report carries'), m.slice(0, 300));
+
+// 3. a refusal is a decision: the reason in words, no number, no dash, no zero
+const p = html(APSW);
+t('an English-only reason renders nothing on the Arabic card', !p.includes('prints no operating-profit line'), p.slice(0, 300));
+// main, 28 December 2026: a refused limb is never nothing. With no Arabic reason the face carries the sentence that
+// says what is missing, and the English is still not printed.
+t('a refusal with no Arabic reason still renders, with the sentence naming what is missing', p.includes('data-refused="1"') && p.includes('القوائم مش بتطبع سطر ربح التشغيل'), p.slice(0, 400));
+const apswFcf = renderToStaticMarkup(React.createElement(CapitalReturns, { code: 'X', rec: { code: 'X', period: '9M to 30 Sep 2026', fcf: { refused: true, reason: 'cash-flow page not readable' } } }));
+t('a refused FCF with no Arabic reason names the unread page', apswFcf.includes('صفحة التدفق النقدي مش مقروءة') && !apswFcf.includes('not readable'), apswFcf.slice(0, 300));
+const par = html(APSW_AR);
+t('an Arabic reason prints as a dashed refusal chip', par.includes('data-refused="1"') && par.includes('مش بنت طبع سطر ربح التشغيل'), par.slice(0, 300));
+t('APSW prints no dash and no zero for the refused limb', !/\b0\b|—|-–/.test(p.replace(/[^\d\s.,%-]/g, ' ')) || !p.includes('cr-chip'), p.slice(0, 400));
+t('APSW pending FCF says it is not read yet, and is not a zero', p.includes('data-pending="1"') && !p.includes('cr-chip'), p.slice(0, 400));
+
+// 4. no unit conversion and no annualising: the dollar code says dollars, and 140.0 stays 140.0
+const o = html(ORAS);
+t('ORAS prints its unit on the face in Arabic', /<bdi dir="ltr"[^>]*>140 مليون دولار<\/bdi>/.test(o) || o.includes('مليون دولار'), o.slice(0, 400));
+t('ORAS prints the value as the file carries it', o.includes('140'), o.slice(0, 300));
+t('ORAS is not converted to pounds', !o.includes('EGP') && !o.includes('جنيه'), o.slice(0, 300));
+
+// 4b. the unit is on the face whenever it is not plain pounds, and plain pounds stay unlabelled
+const ALCN = { code: 'ALCN', period: '9M to 30 Sep 2026', unit: 'thousands EGP', roce: { value: 12.8, prior: 12.9 }, fcf: { value: 4306381, ocf: 5000000, capex: 693619 } };
+const al = html(ALCN);
+t('a unit that is not plain pounds is printed beside the figure, in Arabic', al.includes('بالآلاف جنيه'), al.slice(0, 400));
+t('the unit is inside the same isolated numeric run as the figure', /<bdi dir="ltr"[^>]*>4,306,381 بالآلاف جنيه<\/bdi>/.test(al), al.match(/<bdi[^>]*>4,306,381[^<]*/)?.[0]);
+t('the drawer keeps the statement\'s own wording of the unit', al.includes('thousands EGP في القوائم'), al.slice(0, 600));
+t('the Latin unit is not printed on the face', !/<bdi dir="ltr"[^>]*>[^<]*thousands EGP/.test(al), al.match(/<bdi[^>]*>[^<]*thousands[^<]*/)?.[0]);
+t('unitAr writes the units in Arabic and leaves EGP empty', unitAr('US$ million') === 'مليون دولار' && unitAr('thousands EGP') === 'بالآلاف جنيه' && unitAr('EGP') === '' && unitAr('thousand EGP') === 'بالآلاف جنيه', [unitAr('US$ million'), unitAr('thousands EGP')]);
+const EGP_ONLY = { code: 'X', period: '9M to 30 Sep 2026', unit: 'EGP', roce: { value: 5.0 }, fcf: { value: 1000, ocf: 1500, capex: 500 } };
+t('plain EGP is not printed on the face', !html(EGP_ONLY).includes('EGP'), html(EGP_ONLY).slice(0, 300));
+t('a refusal about the unit says so, which is not the same refusal as a missing line', html({ code: 'X', period: '9M to 30 Sep 2026', fcf: { refused: true, unit_refused: true } }).includes('الوحدة في القوائم مش مقروءة'), '');
+t('unitLabel leaves plain EGP empty and keeps everything else', unitLabel('EGP') === '' && unitLabel('egp') === '' && unitLabel('thousands EGP') === 'thousands EGP' && unitLabel(undefined) === '', [unitLabel('EGP'), unitLabel('thousands EGP')]);
+
+// 5. nothing to draw means nothing drawn
+t('an empty record draws nothing', renderToStaticMarkup(React.createElement(CapitalReturns, { code: 'X', rec: null })) === '', '');
+t('a record with no limbs draws nothing', renderToStaticMarkup(React.createElement(CapitalReturns, { code: 'X', rec: { unit: 'EGP' } })) === '', '');
+
+// 6. the period end date is read out of the period string, not guessed
+t('periodEnd reads the date out of the period string and writes it in Arabic', periodEnd('9M to 30 Sep 2026 (FY ends 30 June)') === '30 سبتمبر 2026', periodEnd('9M to 30 Sep 2026 (FY ends 30 June)'));
+// the header is Arabic too: the period string is read into Arabic, and period_ar wins when the reader supplies it
+t('periodAr turns the record period into Arabic, with no English left', periodAr('9M to 30 Sep 2026 (FY ends 30 June)') === '9 شهور منتهية 30 سبتمبر 2026 (السنة المالية تنتهي 30 يونيو)', periodAr('9M to 30 Sep 2026 (FY ends 30 June)'));
+t('periodAr prefers the record\'s own Arabic period', periodAr('9M to 30 Sep 2026', '9 شهور منتهية 30 سبتمبر 2026') === '9 شهور منتهية 30 سبتمبر 2026', periodAr('9M to 30 Sep 2026', '9 شهور منتهية 30 سبتمبر 2026'));
+t('the rendered card carries no English month or period token', !/\b(Sep|June|FY|9M)\b/.test(a) && !/\b(Sep|June|FY|9M)\b/.test(m), (a + m).match(/\b(Sep|June|FY|9M)\b/)?.[0]);
+
+console.log(fails ? 'FAILURES: ' + fails : 'ALL PASS');
+process.exit(fails ? 1 : 0);
