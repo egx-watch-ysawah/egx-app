@@ -7,6 +7,7 @@ root = os.path.abspath(next((a for a in sys.argv[1:] if not a.startswith('-')), 
 import card_templates as ct
 import price_sync as ps   # the price-derived pass: same pass as the price move, one rule for every card
 from price_only_sync import dump_like as _dump_like   # keep a band-only card in the JSON style it already has
+import range_width as RW   # the ONE computation of a band's width, shared with pilot_peer_reprice (27 December 2026)
 
 # A withdrawn headline is a decision, not a card state. fairvalue/headline_withdrawn.json is the record, and the render
 # must not put a sentence back on a code whose sentence was withdrawn: that is exactly how the 10 December upload restored
@@ -208,7 +209,12 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
             and all(abs(float(_own_rng.get(k, 0)) - float(_inp_rng.get(k, 0))) < 1e-9 for k in ('low', 'base', 'high'))):
         log.setdefault('band_kept_card_agrees_with_inputs', []).append([code, dict(_own_rng), dict(d2['range'])])
         d2['range'] = dict(_own_rng)
-    if d2['range'] and d2['range'] != d.get('range'): d['range'] = dict(d2['range'])   # the card prints the ranges.json band, never its own copy
+    if d2['range'] and d2['range'] != d.get('range'):
+        d['range'] = dict(d2['range'])   # the card prints the ranges.json band, never its own copy
+        # AND ITS WIDTH WITH IT (main, 27 December 2026). Copying the band onto the card and leaving the card's width where it
+        # was is the same fault one surface further out: the card then prints a band its own percentage contradicts, which is
+        # the state width_check refuses at step 6. One function, range_width.width_pct, so the two cannot be computed twice.
+        d['width_pct'] = RW.width_pct(d['range'])
     p = r['price']; c = ct.ctx_of(d2, inp.get(code), p, r['price_date'])
     old = (d['price'], d['price_marker'], d['price_date'])
     # The card's own price against its own range decides the marker; ranges.json's marker is the fallback for a card
