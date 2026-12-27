@@ -53,6 +53,8 @@ html, body, #root { margin: 0; min-height: 100%; background: #0a0e17; color: #e8
 .eg-pick { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
 .eg-chip { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid #2a3750; background: #121826; color: #cfd8e8; font: inherit; font-size: 13px; text-decoration: none; cursor: pointer; transition: all .2s; white-space: nowrap; }
 .eg-chip.on { background: #2457b8; border-color: #2f6fe0; color: #fff; }
+/* a figure whose basis the sentence does not print: the number stays, the chip says why it is not recomputed */
+.eg-chip.basis-unstated { border-style: dashed; border-color: #3a4654; background: transparent; color: #8b95a5; min-height: 30px; padding: 0 10px; font-size: 12px; }
 .eg-chart { background: #0d1320; border: 1px solid #1f2a3d; border-radius: 16px; padding: 8px 4px; overflow: hidden; }
 .eg-sub { font-size: 11px; color: #6f7b92; padding: 4px 8px 0; }
 .eg-svg { width: 100%; height: auto; display: block; }

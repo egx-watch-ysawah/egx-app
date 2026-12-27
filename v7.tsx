@@ -22,6 +22,7 @@ export function V7Card({ k, fair }: { k: string; fair?: boolean }) {
     : <React.Fragment key={key}><p className="eg-note v7-s"><b>{n.label_ar}:</b> <bdi>{n.value}</bdi> {n.unit_ar}{n.as_of_ar ? ' (' + n.as_of_ar + ')' : ''}</p>{n.caveat_line_ar ? <p className="eg-note v7-s"><b>تنبيه:</b> {n.caveat_line_ar}</p> : null}{n.tap_ar ? <p className="eg-note">{n.tap_ar}</p> : null}</React.Fragment>;
   const sc: any[] = d.scenarios || [];
   const v15Node = d.market_assumption ? <div className="eg-exb v7-in">
+      {d.basis_unstated_ar ? <span className="eg-chip basis-unstated" data-basis-unstated="1">{d.basis_unstated_ar}</span> : null}
       {d.period_ar && d.period_ar !== 'لسه مش موجود' ? <p className="eg-note">الفترة: {d.period_ar}</p> : null}
       {d.study_card_date_ar ? <p className="eg-note v7-s">{d.study_card_date_ar}</p> : null}
       {d.market_price ? <p className="eg-note v7-s"><b>{d.market_price.label_ar}:</b> <bdi>{d.market_price.value}</bdi> {d.market_price.unit_ar}{d.market_price.as_of_ar ? ' · ' + d.market_price.as_of_ar : ''}</p> : null}

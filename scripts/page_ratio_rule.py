@@ -42,6 +42,7 @@ SAL = '\u0627\u0644\u0633\u0639\u0631'                                   # ال�
 PRICE_GATE = (SAL, '\u0633\u0639\u0631 \u0645\u0633\u062c\u0644', '\u0639\u0644\u0649 \u0633\u0639\u0631')
 RATIO = ('book_x', 'pe_x', 'book_pct', 'book_x_price')
 UNDERIVABLE = ('book_x_unread', 'pe_x_unread')
+MARKER = '\u0623\u0631\u0642\u0627\u0645 \u0645\u0646 \u063a\u064a\u0631 \u0623\u0633\u0627\u0633 \u0645\u0630\u0643\u0648\u0631'   # أرقام من غير أساس مذكور
 
 
 def rewrite_field(text, price, pdate, code):
@@ -128,6 +129,19 @@ def main():
         if could_not:
             cannot_pages.append(code)
             cannot[code] = could_not
+        # THE PAGE SAYS WHAT IS TRUE OF IT (main, 28 December 2026): a figure whose sentence prints no basis keeps its
+        # number and the page carries a marker saying the basis is not stated. A shape, not a sentence, and it sits at
+        # the top of the valuation block on every page that has such a figure and nowhere else. Written here, in the
+        # same pass that decides which figures those are, so the marker and the figures cannot disagree.
+        node = new.get('stocks', {}).get(code) if isinstance(new, dict) else None
+        if isinstance(node, dict):
+            if could_not:
+                if node.get('basis_unstated_ar') != MARKER:
+                    node['basis_unstated_ar'] = MARKER
+                    changed = list(changed) + [('basis_unstated_ar', '', MARKER)]
+            elif 'basis_unstated_ar' in node:
+                node.pop('basis_unstated_ar')
+                changed = list(changed) + [('basis_unstated_ar', MARKER, '')]
         if changed:
             pages_changed += 1
             figures += len(changed)

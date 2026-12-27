@@ -44,6 +44,8 @@ BRACKET = 'السعر حوالي 4.2 مرة القيمة الدفترية (71.01
 # the same fault in a different spelling: a bare bracket after the noun is the EPS, and the parser used to accept
 # only «جنيه للسهم». ABUK prints 7.6 where 70.15 / 9.35 = 7.5, and 7.6 is 71.06 / 9.35 - the close before.
 EPS_BARE = 'السعر حوالي 7.6 مرة ربح السنة (9.35) وحوالي 3.3 مرة القيمة الدفترية (على 21.24).'
+# a figure whose sentence prints no basis at all: the number stays, and the page carries the marker
+NO_BASIS = 'السعر حوالي 9.3 مرة ربح السنة، من غير رقم أساس على السطر.'
 
 
 def build():
@@ -52,7 +54,7 @@ def build():
     pb = os.path.join(tmp, 'studies_rest', 'studies_rest', 'pb')
     os.makedirs(pages)
     os.makedirs(pb)
-    cards = {'GMCI': 1.50, 'GOUR': 12.78, 'CPME': 35.41, 'ABUK': 70.15}
+    cards = {'GMCI': 1.50, 'GOUR': 12.78, 'CPME': 35.41, 'ABUK': 70.15, 'EAST': 32.38}
     for code, price in cards.items():
         json.dump({'code': code, 'price': price, 'price_date': '2026-12-27'},
                   open(os.path.join(pb, code + '.json'), 'w'), ensure_ascii=False)
@@ -64,6 +66,8 @@ def build():
               open(os.path.join(pages, 'GOUR.json'), 'w'), ensure_ascii=False, indent=1)
     json.dump({'stocks': {'CPME': {'fin_summary_ar': CPME}}},
               open(os.path.join(pages, 'CPME.json'), 'w'), ensure_ascii=False, indent=1)
+    json.dump({'stocks': {'EAST': {'price_to_book_ar': NO_BASIS}}},
+              open(os.path.join(pages, 'EAST.json'), 'w'), ensure_ascii=False, indent=1)
     json.dump({'stocks': {'ABUK': {'market_assumption': {'assumptions_ar': [None, None, BRACKET]},
                                    'risks_ar': [EPS_BARE]}}},
               open(os.path.join(pages, 'ABUK.json'), 'w'), ensure_ascii=False, indent=1)
@@ -134,6 +138,14 @@ def main():
         assert 'بالكامل' in c, 'the word beside the figure was overwritten: %s' % c
         assert 'با3.27ل' not in c, 'the span was applied to the field instead of the sentence: %s' % c
         assert 'حوالي 3.27 مرة الدفاتر' in c, c
+
+        # 6b. the page says what is true of it: a figure with no basis keeps its number and the page carries the
+        # marker, and a page whose figures all have a basis carries none
+        east = json.load(open(os.path.join(t, 'studies_rest', 'studies_rest', 'pages', 'EAST.json'), encoding='utf-8'))['stocks']['EAST']
+        assert east.get('basis_unstated_ar') == '\u0623\u0631\u0642\u0627\u0645 \u0645\u0646 \u063a\u064a\u0631 \u0623\u0633\u0627\u0633 \u0645\u0630\u0643\u0648\u0631', east.get('basis_unstated_ar')
+        assert '9.3' in east['price_to_book_ar'], 'the figure stays, only the marker is added: %s' % east['price_to_book_ar']
+        gmci = json.load(open(os.path.join(t, 'studies_rest', 'studies_rest', 'pages', 'GMCI.json'), encoding='utf-8'))['stocks']['GMCI']
+        assert 'basis_unstated_ar' not in gmci, 'a page whose figures all have a basis must not carry the marker'
 
         # 7. idempotent, and the independent check agrees
         second = run(t)
