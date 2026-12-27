@@ -8,7 +8,7 @@ behaves like reports; **precondition** decides whether the run may start, stops 
 is therefore never a statement about data. `scripts/gate_run.py` is the wrapper that keeps numbers, reports and crashes
 apart; a precondition runs before the wrapper's ledger exists at all.
 
-28 gates: 13 numbers, 13 reports, 2 preconditions. **Reports-class gates that can currently hold a deploy: 0 of 13.** Every
+29 gates: 14 numbers, 13 reports, 2 preconditions. **Reports-class gates that can currently hold a deploy: 0 of 13.** Every
 one of them is `continue-on-error` and reports into the run summary, and the deploy alarm reads the count - a shape fault
 is red in the run and the data still publishes, which is the rule (main, 25 December 2026). Until that date six of them
 failed the daily build outright, so a wording fault left the data on main and the reader on the previous build. The line column is generated: `python3 scripts/gate_sort_gen.py` rewrites it from the
@@ -24,7 +24,7 @@ workflows, and `--check` fails when it has drifted. A line typed by hand is a li
 | `.github/workflows/daily.yml` | 194 | scripts/check_decision_cards.py | reports | a ready code draws no card: coverage, not a number; continue-on-error, does not hold the publish |
 | `.github/workflows/daily.yml` | 204 | build-step suites (card status wiring, jump events, source chunks) | reports | wiring/assertions about shape, not a figure on a page; continue-on-error, does not hold the publish. It ran FOUR suites and this row named three: the fourth was the price suite below, a numbers gate riding inside a reports step until 25 December 2026 |
 | `.github/workflows/daily.yml` | 222 | test_page_price_vs_slim.py (a page's price must be one the app holds) | numbers | a page prints a price the app does not hold: a figure proved wrong, the same invariant close-build 7a3 carries as numbers. It blocked the publish inside a reports step before 25 December 2026, and the table did not name it. Runs through gate_run since the same day: a verdict (exit 2) holds the publish, a crash (exit 3) reports, because the store is today's by publish_guard and by the settlement rule, so a crash means unchecked page text over checked prices |
-| `.github/workflows/daily.yml` | 141 | scripts/card_number_basis_check.py | reports | a sentence prints a figure its card does not carry: wording; already reports (|| true) |
+| `.github/workflows/daily.yml` | 240 | scripts/card_number_basis_check.py | reports | a sentence prints a figure its card does not carry: wording; already reports (reports only, never blocks) |
 | `.github/workflows/daily.yml` | 262 | scripts/publish_guard.py | numbers | the published data must not be older than the last completed session: a claim about the data itself |
 | `.github/workflows/close-build.yml` | 61 | close_build_gate.py | precondition | decides whether the run may start: trading day, time, not built yet, scan present, no open block issue. Not a statement about data and not a report; it stops the run before anything exists to publish, which is the correct behaviour and stays as it is |
 | `.github/workflows/close-build.yml` | 139 | 2b. store closes only, before the analysis | numbers | the store commit gate: closes only, and it is the one that must not be wrong |
@@ -39,11 +39,12 @@ workflows, and `--check` fails when it has drifted. A line typed by hand is a li
 | `.github/workflows/close-build.yml` | 508 | 5bg. a failed signals write fails the run after the commit | reports | a write failed: report by name |
 | `.github/workflows/close-build.yml` | 517 | 4z2. a page price sentence is its card's | numbers | a page printing a price the card does not hold: a figure proved wrong |
 | `.github/workflows/close-build.yml` | 520 | 7. card and page checks after the commit | numbers | the card tests and page checks: a figure or an assertion on the data |
-| `.github/workflows/close-build.yml` | 544 | 7a3. page prices against the slim | numbers | a page prints a price the app does not hold |
-| `.github/workflows/close-build.yml` | 585 | 7a. card tests, exit code and assertion count per suite | numbers | a suite that asserts nothing fails; a red verdict is a number |
-| `.github/workflows/close-build.yml` | 590 | 7a2. a missing list cannot state a policy | numbers | a policy line over a missing list: a claim about the data |
-| `.github/workflows/close-build.yml` | 653 | 8. price freshness gate | numbers | the price a reader gets is the session just closed |
-| `.github/workflows/close-build.yml` | 575 | scripts/card_band_identity_check.py | reports | a card's own multiples do not reproduce its own range from its own base: the card argues with itself, which every other check skips because each compares a card to a different file. Reports only until its population is zero - 14 on 26 December, ten after the band writes - and the flip condition is printed in its own output |
+| `.github/workflows/close-build.yml` | 545 | 7a3. page prices against the slim | numbers | a page prints a price the app does not hold |
+| `.github/workflows/close-build.yml` | 586 | 7a. card tests, exit code and assertion count per suite | numbers | a suite that asserts nothing fails; a red verdict is a number |
+| `.github/workflows/close-build.yml` | 591 | 7a2. a missing list cannot state a policy | numbers | a policy line over a missing list: a claim about the data |
+| `.github/workflows/close-build.yml` | 654 | 8. price freshness gate | numbers | the price a reader gets is the session just closed |
+| `.github/workflows/close-build.yml` | 575 | scripts/card_band_identity_check.py | reports | a card's own multiples do not reproduce its own range from its own base: the card argues with itself, which every other check skips because each compares a card to a different file. Reports only until its population is zero - 14 on 26 December, ten after the band writes - and the flip condition is printed
+| `.github/workflows/close-build.yml` | 536 | scripts/news_age_check.py | numbers | a page's news age must be the settled sessions since its own disclosure date, and may not name a session that has not settled. 27 December 2026: run 82 printed 29 where 28 belonged on all 226 pages, the first correction would have repeated it from the 10:00 open to the 15:30 settlement, and no check read the field, so six green checks passed through it twice in one morning | in its own output |
 
 **How many of these run through the wrapper: two, on 25 December 2026.** `daily.yml`'s publish guard and
 `close-build.yml`'s price freshness gate are invoked as `gate_run.py --class numbers --name ... -- <command>`, so their
