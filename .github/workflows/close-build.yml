@@ -685,6 +685,7 @@ jobs:
           GATE_RUN: ${{ steps.gate.outputs.run }}
           GATE_SESSION: ${{ steps.gate.outputs.session }}
           GATE_REASON: ${{ steps.gate.outputs.reason }}
+          GATE_TIMEOK: ${{ steps.gate.outputs.timeok }}
         run: python3 scripts/close_build_gate.py --decline
 
   alarm:

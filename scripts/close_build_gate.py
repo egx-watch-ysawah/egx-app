@@ -118,7 +118,7 @@ def decide_backfill(root, session, now):
                                       'the last price traded and not the close' % (d.isoformat(), day.get('built')))
     return True, d.isoformat(), ('backfill: the store ends at %s, which is the session before %s, and the scan was built '
                                  '%s with %d rows' % (top, d.isoformat(), day.get('built'), len(rows)))
-def decline_verdict(root, reason, session):
+def decline_verdict(root, reason, session, timeok=None):
     """What a DECLINED gate means, and whether the run may call itself a pass.
 
     A run whose every build step is skipped reports success, and a person reads that as "nothing is wrong" (main,
@@ -126,6 +126,12 @@ def decline_verdict(root, reason, session):
     right not to build: a non-trading day, outside the window, or a session the settle files PROVE was already built -
     proved, not inferred from two dates matching, because two dates matching is what produced the silent days. Every
     other decline means work that should have happened did not, and the run must go red and name it.
+
+    timeok is the gate's own separate answer to "was this run inside the 16:40-21:00 window", and it is passed in
+    rather than assumed: on 27 December 2026 a manual dispatch at 08:50 was declined on the scan, and this function
+    reported it as "the gate declined on a trading day inside the window" - a sentence about a population the run was
+    not in, teaching the next reader something false about the gate. The reason is now quoted as the gate wrote it,
+    and the window is named only when timeok says the run was outside it.
 
     Returns (honest, text).
     """
@@ -150,7 +156,9 @@ def decline_verdict(root, reason, session):
                 return False, ('the store and the analysis both claim %s but the settle files do not record that session '
                                'as settled: the pass that should have settled it did not run (%s)' % (top, r))
         return False, 'a decline this check cannot account for: %s' % r
-    return False, 'the gate declined on a trading day inside the window: %s' % r
+    outside = '' if timeok is not False else (' - and this run was outside the 16:40-21:00 window, where a manual '
+                                              'dispatch is exempt from both bounds')
+    return False, 'the gate declined: %s%s' % (r, outside)
 
 
 def main():
@@ -164,7 +172,9 @@ def main():
         if gate_run != 'false':
             print('the gate did not decline (run=%r): nothing to judge' % gate_run)
             return 0
-        honest, text = decline_verdict(os.path.abspath(a.root), os.environ.get('GATE_REASON', ''), os.environ.get('GATE_SESSION', ''))
+        _t = (os.environ.get('GATE_TIMEOK') or '').strip().lower()
+        timeok = {'true': True, 'false': False}.get(_t)
+        honest, text = decline_verdict(os.path.abspath(a.root), os.environ.get('GATE_REASON', ''), os.environ.get('GATE_SESSION', ''), timeok)
         print(('OK: ' if honest else 'FAIL: ') + text)
         return 0 if honest else 1
     now = datetime.datetime.fromisoformat(os.environ['FAKE_NOW']).replace(tzinfo=CAIRO) if os.environ.get('FAKE_NOW') else datetime.datetime.now(CAIRO)
