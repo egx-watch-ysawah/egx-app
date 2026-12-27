@@ -41,6 +41,9 @@ CPME = ('الشركة كسبت 150 مليون جنيه في 9 شهور 2026 مق
         'بالكامل. حقوق المساهمين 3.27 مليار على 301,901,950 سهم، يعني قيمة دفترية 10.8313 جنيه، والسعر 35.41 '
         'يعني حوالي 3.33 مرة الدفاتر.')
 BRACKET = 'السعر حوالي 4.2 مرة القيمة الدفترية (71.01 على 16.9).'
+# the same fault in a different spelling: a bare bracket after the noun is the EPS, and the parser used to accept
+# only «جنيه للسهم». ABUK prints 7.6 where 70.15 / 9.35 = 7.5, and 7.6 is 71.06 / 9.35 - the close before.
+EPS_BARE = 'السعر حوالي 7.6 مرة ربح السنة (9.35) وحوالي 3.3 مرة القيمة الدفترية (على 21.24).'
 
 
 def build():
@@ -61,7 +64,8 @@ def build():
               open(os.path.join(pages, 'GOUR.json'), 'w'), ensure_ascii=False, indent=1)
     json.dump({'stocks': {'CPME': {'fin_summary_ar': CPME}}},
               open(os.path.join(pages, 'CPME.json'), 'w'), ensure_ascii=False, indent=1)
-    json.dump({'stocks': {'ABUK': {'market_assumption': {'assumptions_ar': [None, None, BRACKET]}}}},
+    json.dump({'stocks': {'ABUK': {'market_assumption': {'assumptions_ar': [None, None, BRACKET]},
+                                   'risks_ar': [EPS_BARE]}}},
               open(os.path.join(pages, 'ABUK.json'), 'w'), ensure_ascii=False, indent=1)
     return tmp
 
@@ -109,7 +113,7 @@ def main():
         assert '13.75' not in a and '13.31' not in b, (a, b)
 
         # 4. no base printed, no guess, and it is reported
-        nb = 'السعر حوالي 19.1 مرة ربح السنة (0.7038).'
+        nb = 'السعر حوالي 9.3 مرة ربح السنة، من غير رقم أساس على السطر.'
         new, changed, cannot = G.rewrite_field(nb, 12.78, None, 'GOUR')
         assert changed == [] and new == nb, 'a figure with no base must not be touched: %s' % (changed,)
         assert cannot, 'a figure with no base must be reported, not silently kept'
@@ -119,6 +123,11 @@ def main():
         assert '70.15' in ab, 'the bracket price must be the card\'s: %s' % ab
         assert '71.01' not in ab, ab
         assert 'حوالي 4.15 مرة القيمة الدفترية' in ab or 'حوالي 4.2 مرة القيمة الدفترية' in ab, ab
+
+        # 5b. the bare bracket after the noun is the EPS: 70.15 / 9.35 = 7.5, and the page printed 7.6
+        r = text(t, 'ABUK', 'risks_ar[0]')
+        assert 'حوالي 7.5 مرة ربح السنة (9.35)' in r, 'the earnings multiple must follow its own bracket: %s' % r
+        assert '7.6 مرة' not in r, r
 
         # 6. the right sentence, and only the right characters
         c = text(t, 'CPME', 'fin_summary_ar')

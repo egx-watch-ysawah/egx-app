@@ -230,6 +230,15 @@ def check_text(text, price, pdate, code=None):
             for em in re.finditer(r'\(\s*' + NNC + r'\s*\u062c\u0646\u064a\u0647\s+\u0644\u0644\u0633\u0647\u0645\s*\)', s):
                 v = num(em.group(1))
                 if v: eps_vals.add(round(v, 8))
+            if not eps_vals:
+                # A BARE BRACKET RIGHT AFTER THE NOUN IS THE EPS (main, 28 December 2026). The house prints «السعر
+                # حوالي 7.6 مرة ربح السنة (9.35)» and the parser only accepted an EPS labelled «جنيه للسهم», so the
+                # figure left the population and 39 of the 52 sentences that print this shape disagree with their own
+                # card: ABUK's 7.6 is 70.15 / 9.35 = 7.5, and 7.6 is 71.06 / 9.35, the close before. The bracket has
+                # to follow the noun directly, so a bracket about something else is not read as the base.
+                bm2 = re.match(r'\s*\(\s*' + NNC + r'\s*\)', s[pm.end():pm.end() + 18])
+                if bm2 and num(bm2.group(1)):
+                    eps_vals.add(round(num(bm2.group(1)), 8))
             if len(eps_vals) == 1:
                 out.append(('pe_x', pm.group(1), price / sorted(eps_vals)[0], 'value', pm.start(1) + off, pm.end(1) + off))
             else:
