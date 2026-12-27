@@ -49,6 +49,15 @@ jobs:
         run: |
           python3 scripts/price_check.py .
           python3 scripts/check_headlines.py .
+      # AT THE MOMENT OF COMMIT, page date == card date == store last bar date, for every code (main, 27 December 2026,
+      # spec from pod10). The writer below takes its price from the store and the cards it consults are only as fresh as the
+      # last reprice, so between a close and the build that reprices them the two disagree: on 27 December 2026 the store held
+      # a completed session for the 27th while every card printed the 24th, and this step would have rewritten 202 of 226
+      # pages to a close no card carried. Both gates below would have passed it - one compares a page to the store, the other
+      # a card to its own price - and nothing in the chain compared a page to its card. This is that comparison, and it runs
+      # before the writer, not after it.
+      - name: Gate, page date == card date == store last bar date, for every code
+        run: python3 scripts/page_invariant_gate.py .
       - name: Recompute every price-derived figure on the study pages from each card's price
         run: python3 scripts/pages_price_sync.py .
       - name: Gate, no page may print a figure that disagrees with its own card
