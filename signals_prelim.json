@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T11:41:16+02:00",
+ "generated_at": "2026-12-27T11:51:19+02:00",
  "session_date": "2026-12-27",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -14,6 +14,18 @@
  "start_cairo": "10:30",
  "checked": 212,
  "entries": [
+  {
+   "code": "COSG",
+   "name_ar": "القاهرة للزيوت والصابون",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 1.65,
+   "prev_close": 1.62,
+   "live_price": 1.69,
+   "print_time": "2026-12-27T11:15:12+02:00",
+   "seen_at": "2026-12-27T11:35:43+02:00",
+   "state": "مبدئية"
+  },
   {
    "code": "FTNS",
    "name_ar": "FTNS",
@@ -34,15 +46,15 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 12.41,
    "prev_close": 12.33,
-   "live_price": 12.55,
+   "live_price": 12.5,
    "print_time": "2026-12-27T10:16:19+02:00",
    "seen_at": "2026-12-27T11:16:18+02:00",
    "state": "مبدئية"
   }
  ],
  "pending": {
-  "COSG|breakout60": {
-   "ut": 1798362912,
+  "ICID|breakout60": {
+   "ut": 1798364144,
    "n": 1
   }
  }
