@@ -1,33 +1,33 @@
 {
- "session_date": "2026-12-24",
- "as_of": "2026-12-24T16:18:49+02:00",
+ "session_date": "2026-12-27",
+ "as_of": "2026-12-27T16:52:34+02:00",
  "picks": [
   {
-   "code": "SUGR",
+   "code": "SVCE",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "stop": 54.776
+   "stop": 8.342
   },
   {
-   "code": "SNFC",
+   "code": "ELEC",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "stop": 1.549
+  },
+  {
+   "code": "OLFI",
    "grade": "weak",
    "size_pct": [
     2,
     3
    ],
-   "stop": 11.945
-  },
-  {
-   "code": "MEPA",
-   "grade": "weak",
-   "size_pct": [
-    2,
-    3
-   ],
-   "stop": 1.268
+   "stop": 19.121
   }
  ],
  "notes": []

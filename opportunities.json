@@ -1,60 +1,60 @@
 {
- "session_date": "2026-12-24",
- "as_of": "2026-12-24T16:18:49+02:00",
+ "session_date": "2026-12-27",
+ "as_of": "2026-12-27T16:52:34+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
   {
-   "code": "SUGR",
-   "name_ar": "الدلتا للسكر",
+   "code": "SVCE",
+   "name_ar": "جنوب الوادي للاسمنت",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 58.5,
-   "chg_pct": 3.54,
-   "stop": 54.776,
-   "stop_dist_pct": 6.4,
+   "close": 8.77,
+   "chg_pct": 3.42,
+   "stop": 8.342,
+   "stop_dist_pct": 4.9,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 51.754,
-   "vol_ratio": 2.1,
-   "value_m": 54
+   "sma50": 8.744,
+   "vol_ratio": 5.9,
+   "value_m": 183
   },
   {
-   "code": "SNFC",
-   "name_ar": "الشرقية الوطنية للأمن الغذائي",
+   "code": "ELEC",
+   "name_ar": "الكابلات الكهربائية المصرية",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "close": 1.62,
+   "chg_pct": 4.52,
+   "stop": 1.549,
+   "stop_dist_pct": 4.4,
+   "above_sma20": true,
+   "above_sma50": true,
+   "sma50": 1.584,
+   "vol_ratio": 4.0,
+   "value_m": 69
+  },
+  {
+   "code": "OLFI",
+   "name_ar": "عبور لاند للصناعات الغذائية",
    "grade": "weak",
    "size_pct": [
     2,
     3
    ],
-   "close": 12.33,
-   "chg_pct": 0.16,
-   "stop": 11.945,
-   "stop_dist_pct": 3.1,
+   "close": 19.85,
+   "chg_pct": 5.03,
+   "stop": 19.121,
+   "stop_dist_pct": 3.7,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 11.396,
-   "vol_ratio": 3.1,
-   "value_m": 40
-  },
-  {
-   "code": "MEPA",
-   "name_ar": "العبوات الطبية",
-   "grade": "weak",
-   "size_pct": [
-    2,
-    3
-   ],
-   "close": 1.33,
-   "chg_pct": 2.31,
-   "stop": 1.268,
-   "stop_dist_pct": 4.7,
-   "above_sma20": true,
-   "above_sma50": true,
-   "sma50": 1.325,
-   "vol_ratio": 3.1,
+   "sma50": 19.748,
+   "vol_ratio": 6.5,
    "value_m": 20
   }
  ],
