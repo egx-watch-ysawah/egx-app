@@ -8,19 +8,25 @@ the exchange's own Arabic heading, its timestamp, and the link to the primary do
 the exchange publishes (a /downloads/Bulletins/*.pdf). Search is full-text, so every item
 is matched back to the company by its Reuters code (CODE.CA) before it is used.
 
-Writes exactly three fields on studies_rest/studies_rest/pages/<CODE>.json:
-  news_as_of_ar, news_disclosure_ar, news_checks_ar
-and nothing else. Fail-safe: any fetch or parse failure exits non-zero before a single
+Writes the news box and nothing else on studies_rest/studies_rest/pages/<CODE>.json:
+  news_as_of_ar, news_disclosure_ar, news_total, news_checks_ar, missing_ar,
+  news_age_sessions, news_age_until
+The workflow's guard holds the same list; a field added here belongs there in the same
+commit, or this script's own correct output is refused (run 81, 27 December). Fail-safe: any fetch or parse failure exits non-zero before a single
 file is written, so the page keeps its last good news instead of going blank.
 
 Usage:
   python3 scripts/news_pull.py --codes MASR [--days 30] [--max-items 15] [--dry-run] [--root .]
 """
 import argparse, html, json, os, re, sys, time, urllib.error, urllib.request
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time as dtime, timedelta
 from zoneinfo import ZoneInfo
 
 CAIRO = ZoneInfo('Africa/Cairo')
+# The exchange opens at 10:00 Cairo. Before that, today's session has not happened and is not one of the
+# sessions a disclosure has survived; the age counts elapsed sessions, so a pre-open run counts to the
+# session before today (run 82, 27 December 07:19: the page printed 29 for a disclosure that had survived 28).
+EGX_OPEN = dtime(10, 0)
 BFF = 'https://beta.egx.com.eg/api/bff/egx/news-search'
 # The Corporate Disclosures tab's security-type ids, read off the EGX site's own request.
 DISCLOSURE_SEC_IDS = [3, 4, 5, 6, 7, 8, 16]
@@ -441,15 +447,23 @@ def parse_ar_date(text):
 
 
 def age_fields(newest, now, hol):
-    """How old the newest disclosure is, in trading sessions, counted to the last session on or before
-    today and naming that session. Always written, not only past a threshold: whether a quiet company
-    has become a stale page is not an editorial judgement (todo 01M9FY1AR8125JRXWKYD70E8ZQ). Empty when
-    there is no date to count from, which is a page that has nothing to age rather than a zero."""
+    """How old the newest disclosure is, in trading sessions that have happened, counted to the last elapsed
+    session and naming that session. Always written, not only past a threshold: whether a quiet company has
+    become a stale page is not an editorial judgement (todo 01M9FY1AR8125JRXWKYD70E8ZQ). Empty when there is
+    no date to count from, which is a page that has nothing to age rather than a zero, and when the date is in
+    the future, which is a parse to distrust rather than an age of zero.
+
+    An age counts what has happened, so a run before the 10:00 open counts to the session before today: at
+    07:19 on Sunday 27 December 2026 run 82 wrote 29 sessions for a page whose newest disclosure had survived
+    28, because `upto` was today's own unfinished session."""
     if not newest:
         return {}
-    upto = last_session_on_or_before(now.date() if hasattr(now, 'date') else now, hol)
-    day = newest.date() if hasattr(newest, 'date') else newest
-    if day > upto:
+    today = now.date() if isinstance(now, datetime) else now
+    upto = last_session_on_or_before(today, hol)
+    if upto == today and isinstance(now, datetime) and now.time() < EGX_OPEN:
+        upto = last_session_on_or_before(today - timedelta(days=1), hol)
+    day = newest.date() if isinstance(newest, datetime) else newest
+    if day > today:
         return {}
     return {'news_age_sessions': sessions_since(day, upto, hol), 'news_age_until': upto.isoformat()}
 
