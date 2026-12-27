@@ -192,7 +192,6 @@ jobs:
         id: cards
         continue-on-error: true
         run: python3 scripts/check_decision_cards.py .
-      - run: pip install pillow && python make_icons.py
       - run: npm install && npm run build
       # Three suites belong to the build rather than to the card gate: two read generated files and one reads the chunks this
       # build has just written, so they can only run here, after the build. They are gates and not warnings: a red line that lets
