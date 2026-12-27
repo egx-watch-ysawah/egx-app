@@ -81,8 +81,30 @@ def sentences(text):
     return [s for s in re.split(r'(?<=[.!؟])\s+|\n', text) if s.strip()]
 
 
+def sentence_spans(text):
+    """[(sentence, offset)] - the sentences check_text reads, each with its start inside the field.
+
+    check_text reads sentence by sentence (a multiple and its base must be in one sentence), so the span of a
+    literal is sentence-relative unless the offset is added back. A writer that replaced the span without it
+    edited whatever sat at that offset in the whole field: CPME's «بالمقابل» became «با3.27ل» on 28 December
+    2026 because 3.27's span inside its sentence landed mid-word in the field."""
+    out = []
+    cur = 0
+    for part in re.split(r'(?<=\.)\s+', text):
+        i = text.find(part, cur)
+        if i < 0:
+            i = cur
+        out.append((part, i))
+        cur = i + len(part)
+    return out
+
+
 def check_text(text, price, pdate, code=None):
-    """Every price-derived claim in one string. Returns [(what, printed, expected_or_None, kind)].
+    """Every price-derived claim in one string. Returns [(what, printed, expected_or_None, kind, start, end)].
+
+    start/end are the span of the printed literal inside this string, so a writer can replace exactly the figure
+    this check measures instead of re-finding it by shape (page_ratio_rule.py does that; one parser serving both the
+    writer and the check is the point, because two vocabularies confirming each other confirm nothing).
 
     `expected` is the VALUE, not the value pre-formatted to the printed precision. It used to be the formatted
     string, and main compared the printed figure with it: EDFM's card price is 358.5, the page prints 359 (half up),
@@ -93,8 +115,8 @@ def check_text(text, price, pdate, code=None):
     for dm in re.finditer(r'(?:\u0625\u063a\u0644\u0627\u0642|\u0625\u0642\u0641\u0627\u0644)\s+(\d{1,2})\s+(\S+)\s+(\d{4})', text):
         mon = MONTHS.get(dm.group(2).strip('\u060c).'))
         if mon and pdate and (int(dm.group(3)), mon, int(dm.group(1))) != pdate:
-            out.append(('close_date', dm.group(0), '%04d-%02d-%02d' % pdate, 'date'))
-    for s in sentences(text):
+            out.append(('close_date', dm.group(0), '%04d-%02d-%02d' % pdate, 'date', dm.start(), dm.end()))
+    for s, off in sentence_spans(text):
         # The first «السعر <n>» is the price claim, unless the number is followed by «مرة»: «السعر 4.4 مرة
         # الدفاتر» says the price is 4.4 times book, and the number is a multiple, not a price. Two pages
         # (GMCI, GSSC, 11 Dec 2026) were failed by that pattern on sentences that were right.
@@ -111,17 +133,17 @@ def check_text(text, price, pdate, code=None):
         # sentence is read either way, and what cannot be read is reported rather than dropped.
         if m:
             lit = m.group(1)
-            out.append(('price', lit, price, 'value'))
+            out.append(('price', lit, price, 'value', m.start(1) + off, m.end(1) + off))
         # percent of book value, when the sentence prints the base
         for bm in re.finditer(r'\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%\s*\u0645\u0646\s+' + BOOK + r'(?:\s+' + NUM + r')?', s):
             base = num(bm.group(2)) if bm.lastindex and bm.group(2) else None
             if base:
-                out.append(('book_pct', bm.group(1), price / base * 100, 'value'))
+                out.append(('book_pct', bm.group(1), price / base * 100, 'value', bm.start(1) + off, bm.end(1) + off))
         # a multiple of book value
         for bm in re.finditer(r'\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'\s*\u0645\u0631\u0629\s+\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629(?:\s+' + NUM + r')?', s):
             base = num(bm.group(2)) if bm.lastindex and bm.group(2) else None
             if base:
-                out.append(('book_x', bm.group(1), price / base, 'value'))
+                out.append(('book_x', bm.group(1), price / base, 'value', bm.start(1) + off, bm.end(1) + off))
         # A MULTIPLE OF BOOK THE CHECK CANNOT COMPUTE IS UNREAD, NOT ABSENT (main, 25 December 2026). The pattern above
         # only fires when the base is a numeral after the book word. EASB's «والسعر 4.38 يعني حوالي 2.97 مرة الدفاتر»
         # names its base earlier in the sentence, so it matched nothing, left the population, and the check called the
@@ -139,18 +161,32 @@ def check_text(text, price, pdate, code=None):
             if par:
                 pv, bv = num(par.group(1)), num(par.group(2))
                 if pv and bv:
-                    out.append(('book_x', bm.group(1), pv / bv, 'value'))
+                    out.append(('book_x', bm.group(1), pv / bv, 'value', bm.start(1) + off, bm.end(1) + off))
                     if not DATED_IN_SENTENCE.search(s):
-                        out.append(('book_x_price', par.group(1), price, 'value'))
+                        out.append(('book_x_price', par.group(1), price, 'value', bm.end() + par.start(1) + off, bm.end() + par.end(1) + off))
                     continue
             par = re.match(r'\s*\(\s*(?:\u0639\u0644\u0649\s+)?' + NNC + r'\s*\)', s[bm.end():bm.end() + 30])
             if par and not DATED_IN_SENTENCE.search(s[bm.end():bm.end() + 40]):
                 bv = num(par.group(1))
                 if bv:
-                    out.append(('book_x', bm.group(1), price / bv, 'value'))
+                    out.append(('book_x', bm.group(1), price / bv, 'value', bm.start(1) + off, bm.end(1) + off))
                     continue
-            if re.match(r'\s+' + NUM, s[bm.end():bm.end() + 24]):
-                continue          # the base follows the book word: the loop above had this one
+            nxt = re.match(r'\s+' + NUM, s[bm.end():bm.end() + 24])
+            if nxt:
+                # THE BASE THAT FOLLOWS THE BOOK WORD IS THE BASE (28 December 2026). This used to `continue` on the
+                # reasoning that the loop above had this shape, but that loop reads «مرة الدفترية» and this one also
+                # reads «مرة القيمة الدفترية»: GOUR prints «السعر حوالي 13.75 مرة القيمة الدفترية 0.9762» and the
+                # claim left the population here, so 13.75 against 12.78 / 0.9762 = 13.09 was never checked while
+                # the page said it. The span is the same one the loop above emits for its wording, so the dedupe
+                # below keeps one claim per printed figure.
+                _b = num(nxt.group(1))
+                _head = s[:bm.start()]
+                if _b and not re.search(r'(?:\u0641\u0648\u0642|\u0623\u0643\u062b\u0631\s+\u0645\u0646|\u0623\u0643\u0628\u0631\s+\u0645\u0646|\u0623\u0642\u0644\s+\u0645\u0646|\u062a\u062d\u062a)\s*$', _head) \
+                        and not re.search(r'(?:\u064a\u0628\u0642\u0649|\u0644\u0648\s+\u0627\u062d\u062a\u0633\u0628\u0646\u0627|\u0644\u0648\s+\u062d\u0633\u0628\u0646\u0627|\u062d\u0633\u0627\u0633\u064a\u0629|\u0633\u064a\u0646\u0627\u0631\u064a\u0648)', s):
+                    # a bound («ما تداولش تحت 3.46 مرة») and a scenario («لو ... يبقى») are claims about another
+                    # price, not this card's: they keep their own number, exactly as price_sync.py excludes them.
+                    out.append(('book_x', bm.group(1), price / _b, 'value', bm.start(1) + off, bm.end(1) + off))
+                continue
             # THE BASE NAMED EARLIER IN THE SAME SENTENCE IS STILL THE BASE (EASB, 25 December 2026). Its sentence reads
             # «يعني قيمة دفترية 1.8523 جنيه، والسعر 4.38 يعني حوالي 2.97 مرة الدفاتر» - the base is there, one clause
             # earlier, and the check could not see it, so 2.97 at a close the price had left was reported clean. Read the
@@ -175,9 +211,9 @@ def check_text(text, price, pdate, code=None):
                 base_m = _bm
                 break
             if base_m and num(base_m.group(1)):
-                out.append(('book_x', bm.group(1), price / num(base_m.group(1)), 'value'))
+                out.append(('book_x', bm.group(1), price / num(base_m.group(1)), 'value', bm.start(1) + off, bm.end(1) + off))
             else:
-                out.append(('book_x_unread', bm.group(1), None, 'unread'))
+                out.append(('book_x_unread', bm.group(1), None, 'unread', bm.start(1) + off, bm.end(1) + off))
         # A MULTIPLE OF EARNINGS IS A CLAIM TOO (main, 25 December 2026). Every page prints «حوالي 24.7 مرة ربح السنة
         # المحسوب» and nothing checked one of them: the book multiple had a pattern and the earnings multiple had
         # none, so the figure a reader divides by the company's profit was the least guarded number on the page. The
@@ -195,30 +231,40 @@ def check_text(text, price, pdate, code=None):
                 v = num(em.group(1))
                 if v: eps_vals.add(round(v, 8))
             if len(eps_vals) == 1:
-                out.append(('pe_x', pm.group(1), price / sorted(eps_vals)[0], 'value'))
+                out.append(('pe_x', pm.group(1), price / sorted(eps_vals)[0], 'value', pm.start(1) + off, pm.end(1) + off))
             else:
-                out.append(('pe_x_unread', pm.group(1), None, 'unread'))
+                out.append(('pe_x_unread', pm.group(1), None, 'unread', pm.start(1) + off, pm.end(1) + off))
         # distance above a scenario the sentence prints as the base
         for sm in re.finditer(r'\u0645\u0646\s+\u0627\u0644\u062d\u0627\u0644\u0629\s+\u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629\s*\(' + NUM + r'[^)]*\)\s*\u0628\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%', s):
             base = num(sm.group(1))
             if base:
-                out.append(('scenario_pct', sm.group(2), (price - base) / base * 100, 'value'))
+                out.append(('scenario_pct', sm.group(2), (price - base) / base * 100, 'value', sm.start(2) + off, sm.end(2) + off))
         # The two claims the "السعر <n>" pattern cannot see, checked here with the same shape and the same
         # exemptions the sync uses (AFMC's last recorded price, ATLC's multiple beside its own price).
         if code not in EXEMPT_PRICE_CLAIM and not DATED_IN_SENTENCE.search(s):
             for pm in re.finditer(LAST_PRICE + NUM, s):
-                out.append(('last_price', pm.group(1), price, 'value'))
+                out.append(('last_price', pm.group(1), price, 'value', pm.start(1) + off, pm.end(1) + off))
             for mm in re.finditer(MULT_AT_PRICE, s):
                 mv, pv = num(mm.group(1)), num(mm.group(2))
                 if mv and pv:
-                    out.append(('mult_at_price', mm.group(1), mv * price / pv, 'value'))
-                    out.append(('price_at_mult', mm.group(2), price, 'value'))
+                    out.append(('mult_at_price', mm.group(1), mv * price / pv, 'value', mm.start(1) + off, mm.end(1) + off))
+                    out.append(('price_at_mult', mm.group(2), price, 'value', mm.start(2) + off, mm.end(2) + off))
         # distance above the top of a fair-value range the sentence prints
         for rm in re.finditer(r'\(' + NUM + r'\s*\u0625\u0644\u0649\s+' + NUM + r'\)\s*\u0628\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'%', s):
             high = num(rm.group(2))
             if high:
-                out.append(('range_pct', rm.group(3), (price - high) / high * 100, 'value'))
-    return out
+                out.append(('range_pct', rm.group(3), (price - high) / high * 100, 'value', rm.start(3) + off, rm.end(3) + off))
+    # one claim per printed figure: two patterns that both read «حوالي 4.3 مرة الدفترية 0.3592» must not count, or
+    # rewrite, the same number twice
+    seen = set()
+    uniq = []
+    for c in out:
+        key = (c[0], c[4], c[5])
+        if key in seen:
+            continue
+        seen.add(key)
+        uniq.append(c)
+    return uniq
 
 
 # Exit-code switch, temporary by the owner's instruction (25 December 2026). See the condition beside the return at
@@ -283,7 +329,7 @@ def main(root, quiet=False):
                 for i, v in enumerate(o):
                     walk(v, path + '[%d]' % i)
             elif isinstance(o, str) and (SAL in o or '\u0633\u0639\u0631 \u0645\u0633\u062c\u0644' in o or '\u0639\u0644\u0649 \u0633\u0639\u0631' in o):   # the two shapes below do not say السعر
-                for what, printed, expected, kind in check_text(o, price, pdate, code):
+                for what, printed, expected, kind, a0, b0 in check_text(o, price, pdate, code):
                     seen += 1
                     if kind == 'unread':
                         unread.append((path, what, printed, o[:160]))

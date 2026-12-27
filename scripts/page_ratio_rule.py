@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""page_ratio_rule.py ROOT [--check] [-v]
+
+ONE rule for every study page, run after the build has moved the price: a multiple or a book percent printed in
+a sentence is computed from the base that same sentence prints, at the price the card carries. A figure that
+disagrees with its own sentence is rewritten to what its sentence now says. A figure whose sentence prints no
+base is not guessed at: it is reported as underivable, so the page can be made to say why instead of printing a
+number that was true at an earlier close.
+
+Why a rule and not a list of pages (main, 27 December 2026): the close build of 27 December moved GMCI's price
+in its own sentence from 1.56 to 1.50 and left the multiple at 4.3, which was 1.56 / 0.3592; the same page
+printed 4.4 for the same pair one line later. Repairing those figures by hand means the next close recreates
+them with a different count. The value has to be derived where it is printed.
+
+The parser is pages_price_check's own (check_text), and the check is the proof: this script only replaces the
+span the check measures, with the value the check computes, so the two cannot drift apart.
+
+    python3 scripts/page_ratio_rule.py .            # rewrite
+    python3 scripts/page_ratio_rule.py . --check    # report only, writes nothing
+    python3 scripts/page_ratio_rule.py . -v         # name every figure
+
+Idempotent; the page keeps the JSON style it already uses.
+"""
+import glob
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pages_price_check import check_text, num, fmt, same, card_price_date
+from price_only_sync import dump_like
+
+SAL = '\u0627\u0644\u0633\u0639\u0631'                                   # السعر
+PRICE_GATE = (SAL, '\u0633\u0639\u0631 \u0645\u0633\u062c\u0644', '\u0639\u0644\u0649 \u0633\u0639\u0631')
+RATIO = ('book_x', 'pe_x', 'book_pct', 'book_x_price')
+UNDERIVABLE = ('book_x_unread', 'pe_x_unread')
+
+
+def rewrite_field(text, price, pdate, code):
+    """returns (new_text, [(what, printed, new)], [(what, printed, context)])"""
+    new = text
+    done = []
+    could_not = []
+    # to a fixed point: the bracket shape prints the price the multiple was computed at, so repairing that price
+    # changes the multiple that belongs beside it. Three passes is more than the shapes need; the loop stops as soon
+    # as a pass changes nothing, which is also what makes the write idempotent by construction.
+    for _ in range(3):
+        new2, done2, cannot2 = _pass(new, price, pdate, code)
+        could_not.extend(cannot2)
+        done.extend(done2)
+        if not done2:
+            break
+        new = new2
+    return new, done, could_not
+
+
+def _pass(text, price, pdate, code):
+    """one rewrite of every ratio figure in the field"""
+    claims = check_text(text, price, pdate, code)
+    edits, could_not = [], []
+    # check_text returns (what, printed, expected, status, start, end): `what` is the claim's shape, `status` is
+    # value / date / unread. The rule is about the shapes that are ratios; a ratio shape with no base printed in
+    # its sentence is the case it must not guess at.
+    for what, printed, expected, status, a, b in claims:
+        if what in UNDERIVABLE:
+            could_not.append((what, printed, text[:140]))
+            continue
+        if what not in RATIO or expected is None or status != 'value':
+            continue
+        if same(num(expected), printed):
+            continue
+        if not (0 <= a < b <= len(text)):
+            could_not.append((what, printed, text[:140]))
+            continue
+        edits.append((a, b, fmt(expected, printed), what, printed))
+    new = text
+    done = []
+    for a, b, lit, what, printed in sorted(edits, key=lambda e: -e[0]):
+        new = new[:a] + lit + new[b:]
+        done.append((what, printed, lit))
+    return new, done, could_not
+
+
+def guard_page(page, price, pdate, code):
+    changed, could_not = [], []
+
+    def walk(o, path=''):
+        if isinstance(o, dict):
+            return {k: walk(v, path + '.' + k) for k, v in o.items()}
+        if isinstance(o, list):
+            return [walk(v, path + '[%d]' % i) for i, v in enumerate(o)]
+        if isinstance(o, str) and any(g in o for g in PRICE_GATE):
+            t, done, cn = rewrite_field(o, price, pdate, code)
+            for what, printed, lit in done:
+                changed.append((path, what, printed, lit))
+            for what, printed, ctx in cn:
+                could_not.append((path, what, printed, ctx))
+            return t
+        return o
+
+    return walk(page), changed, could_not
+
+
+def main():
+    root = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else '.'
+    CHECK = '--check' in sys.argv
+    cards = {}
+    for p in glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json')):
+        d = json.load(open(p))
+        cards[d.get('code') or os.path.basename(p)[:-5]] = d
+    pages_changed, figures, cannot_pages, details, cannot = 0, 0, [], {}, {}
+    for p in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pages/*.json'))):
+        code = os.path.basename(p)[:-5]
+        card = cards.get(code)
+        price = num(card.get('price')) if card else None
+        if not price:
+            continue
+        d = json.load(open(p))
+        new, changed, could_not = guard_page(d, price, card_price_date(card), code)
+        if could_not:
+            cannot_pages.append(code)
+            cannot[code] = could_not
+        if changed:
+            pages_changed += 1
+            figures += len(changed)
+            details[code] = changed
+            if not CHECK:
+                raw = open(p, 'rb').read()
+                open(p, 'wb').write(dump_like(new, raw, raw))
+    print(json.dumps({'pages_changed': pages_changed, 'figures_changed': figures,
+                      'pages_with_underivable_multiple': len(cannot_pages)}, ensure_ascii=False))
+    if '-v' in sys.argv:
+        for c, v in details.items():
+            print('FIX', c, v[:10])
+        for c, v in cannot.items():
+            print('CANNOT', c, v[:3])
+    else:
+        for c, v in list(details.items())[:20]:
+            print('FIX', c, v[:4])
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

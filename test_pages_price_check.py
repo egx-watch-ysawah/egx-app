@@ -26,7 +26,7 @@ def t(name, ok, x=None):
 # 358 half-to-even while the page prints 359. The comparison is now printed literal against the value, so these
 # expectations carry floats. A test that expects the formatted string again would restore the defect.
 def claims(text, price, pdate=(2026, 12, 9)):
-    return [(w, p, e) for w, p, e, _k in check_text(text, price, pdate)]
+    return [(w, p, e) for w, p, e, _k, _a, _b in check_text(text, price, pdate)]
 
 # 1. the multiple on its own: not a price claim
 c = claims('السعر 4.4 مرة الدفاتر، وأعلى من أعلى مضاعف في المجموعة (2.60).', 1.48)

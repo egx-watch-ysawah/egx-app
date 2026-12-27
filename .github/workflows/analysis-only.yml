@@ -91,6 +91,7 @@ jobs:
           python3 scripts/price_only_sync.py "$PWD"   # a card price follows the store close whatever the range does (withheld, no base, hand reason, no range); ranges_reprice and pb_reprice both skip those rows
           python3 scripts/range_withdraw.py "$PWD"   # the guard sentence names the card's own price, so it is re-aligned after a price that moved above it; idempotent, and it changes nothing on a card whose price did not move
           python3 scripts/pages_price_sync.py "$PWD"   # study pages follow the card prices the same build wrote, so a page can never sit on an older close than its card
+          python3 scripts/page_ratio_rule.py "$PWD"   # and every multiple on those pages is recomputed from the base its own sentence prints, in the same pass: the price moved and the multiple beside it did not (main, 27 Dec 2026)
           python3 scripts/page_dec_sync.py "$PWD"   # a page's price sentence is its card's: a band range_withdraw took off the card above stops printing on the page in the SAME build. The 4z2 gate runs before step 5, so it cannot see a band this step withdraws; without this line APSW, SPIN and TWSA kept printing a withdrawn band for a session
           python3 scripts/slim_regen.py "$PWD"
           python3 scripts/card_status_gen.py "$PWD" --session "$S" --write   # the withhold gate is computed from the session being published, not read from a hand-maintained file: card_status.json carried close_date 2026-11-30 on every row and nine stocks were withheld on decisions eight sessions old
