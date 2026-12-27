@@ -55,7 +55,12 @@ jobs:
           # missing_ar is the not-collected clause: a sentence about the disclosures, written by this pull,
           # on the same block as the other three. The list was an incomplete description of the news box, not a
           # boundary around it, so adding it moves no fence.
-          allowed = {'news_as_of_ar', 'news_disclosure_ar', 'news_checks_ar', 'news_total', 'missing_ar'}
+          # news_age_sessions and news_age_until are the age of the newest disclosure in trading sessions, written by
+          # this same pull onto the same block (26 December 2026). Leaving them out did not fence the box, it broke the
+          # pull: run #81 on 27 December wrote both and this guard refused every page it had written, so the whole pull
+          # went red on a change it had made correctly. A field this pull writes about the news box belongs on this list.
+          allowed = {'news_as_of_ar', 'news_disclosure_ar', 'news_checks_ar', 'news_total', 'missing_ar',
+                     'news_age_sessions', 'news_age_until'}
           for f in files:
               old = json.loads(subprocess.check_output(['git','show','HEAD:'+f], text=True))
               new = json.load(open(f, encoding='utf-8'))
