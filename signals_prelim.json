@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T11:51:19+02:00",
+ "generated_at": "2026-12-27T12:01:22+02:00",
  "session_date": "2026-12-27",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 212,
+ "checked": 213,
  "entries": [
   {
    "code": "COSG",
@@ -21,7 +21,7 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 1.65,
    "prev_close": 1.62,
-   "live_price": 1.69,
+   "live_price": 1.74,
    "print_time": "2026-12-27T11:15:12+02:00",
    "seen_at": "2026-12-27T11:35:43+02:00",
    "state": "مبدئية"
@@ -33,11 +33,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 0.809,
-   "live_price": 0.8,
+   "live_price": 0.806,
    "print_time": "2026-12-27T10:34:17+02:00",
-   "seen_at": "2026-12-27T10:59:59+02:00",
-   "state": "مبدئية",
-   "rsi": 29.3
+   "seen_at": "2026-12-27T11:40:18+02:00",
+   "state": "رجع فوق 30",
+   "rsi": 30.2
   },
   {
    "code": "SNFC",
@@ -46,9 +46,9 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 12.41,
    "prev_close": 12.33,
-   "live_price": 12.5,
+   "live_price": 12.49,
    "print_time": "2026-12-27T10:16:19+02:00",
-   "seen_at": "2026-12-27T11:16:18+02:00",
+   "seen_at": "2026-12-27T11:35:47+02:00",
    "state": "مبدئية"
   }
  ],
