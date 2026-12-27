@@ -898,6 +898,14 @@ def run(root, dry=False, survey=False):
                 _q = Decimal(1).scaleb(-_rdp)
                 rR['range'] = {k: float((Decimal(str(_rb)) * Decimal(str(nb[mk[k]]))).quantize(_q, rounding=ROUND_HALF_UP))
                                for k in ('low', 'base', 'high')}
+                # THE WIDTH MOVES WITH THE BAND, IN THE SAME BREATH (main, 27 December 2026). It used to be set further down,
+                # after the peer loop and the two method refusals, and either of those can raise: AMII raised there on the
+                # night of 27 December, so the row kept the band written here and the width of the band before it - 0.86 /
+                # 2.13 / 3.03 with width_pct 200.9, which width_check refuses at step 6 and which a hand-set value cannot
+                # cure because the next reprice moves the band again. A band and its width are one number's two surfaces:
+                # nothing may be able to write the first without the second, and no refusal below may be able to leave them
+                # apart. The line further down stays as the same computation of the same value.
+                rR['width_pct'] = RW.width_pct(rR['range'])
             pb['multiples']['min'] = min(Pl['ms']) if 'min' in pb['multiples'] else pb['multiples'].get('min')
             if 'min' not in pb['multiples'] or pb['multiples']['min'] is None: pb['multiples'].pop('min', None)
             if 'max' in pb['multiples']: pb['multiples']['max'] = max(Pl['ms'])
