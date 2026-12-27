@@ -25,6 +25,24 @@ def analysis_date(root):
             return v[:10]
     return ''
 
+def blessed(root, session):
+    """True when fairvalue/data_publish.json names `session` as checked: the record close-build step 6b writes.
+
+    Added 27 December 2026. The gate asked two questions - may this run append a session, and has the analysis got it -
+    and both can be yes while the session was never blessed: close-build's step 2b commits the store with the marker
+    UNCHECKED, step 6 checks it and 6b upgrades the same session to checked, and a run that dies between 2b and 6b
+    leaves a store no deploy may publish (scripts/publish_marker.py). On 27 December that is exactly what happened: run
+    #117 died at 2b, the marker stayed unchecked for 2026-12-27, and every later run declined on 'store already has
+    2026-12-27 and the analysis is at 2026-12-27' - so the one run that could have blessed it could never start, and
+    twenty daily-build runs then refused to deploy. A missing or unreadable marker reads as not blessed, because a
+    blessing nobody can find is not a blessing.
+    """
+    try:
+        j = json.load(open(os.path.join(root, 'fairvalue/data_publish.json')))
+    except Exception:
+        return False
+    return j.get('checked') is True and str(j.get('session') or '')[:10] == session
+
 def intraday_unsettled(root, session):
     """True when the intraday files still carry an in-session reading for `session`, so the after-close pass never settled it.
 
@@ -68,6 +86,10 @@ def decide(root, now, trigger=''):
                 return True, d.isoformat(), ('store and analysis both claim %s, but the intraday files were never settled '
                                              'for it: the after-close pass did not run, so this run is that pass and not a '
                                              'second build' % top)
+            if not blessed(root, top):
+                return True, d.isoformat(), ('store and analysis both claim %s, but fairvalue/data_publish.json does not '
+                                             'name it checked: no run has blessed this session, so this run is the one '
+                                             'that can, not a second build' % top)
             return False, d.isoformat(), 'store already has %s and the analysis is at %s' % (top, an or 'unknown')
         return True, d.isoformat(), ('store already has %s but the analysis is at %s: this run is the analysis, not a '
                                      'second build' % (top, an))
