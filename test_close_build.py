@@ -38,6 +38,15 @@ t('G2 16:39 waits', G.decide(d, now('2026-12-01T16:39:00'))[0] is False)
 t('G3 Friday never runs', G.decide(d, now('2026-12-04T17:00:00'))[0] is False)
 t('G4 a holiday never runs', G.decide(d, now('2026-12-03T17:00:00'))[0] is False)
 w('store/manifest.json', {'rows': [{'code': 'AAA', 'status': 'ok', 'as_of': '2026-12-01'}]})
+# THE FOURTH QUESTION (27 December 2026), and it changes what "nothing left to do" means in every case below: the store
+# holding the day is only half of it. Step 2b commits the store with fairvalue/data_publish.json UNCHECKED, step 6 checks
+# it and 6b upgrades it, so a store can hold the session with no run having blessed it. On 27 December run 117 died at 2b,
+# the marker stayed unchecked, and every later run declined on 'store already has the day' - the one run that could have
+# blessed it could never start, and twenty daily-build runs then refused to deploy a store no deploy may publish. So the
+# cases that assert a second run is refused now say the marker names the session checked, and the cases below it say what
+# an unblessed marker must do instead.
+os.makedirs(d + '/fairvalue', exist_ok=True)
+w('fairvalue/data_publish.json', {'checked': True, 'session': '2026-12-01'})
 t('G5 store already has the day: no second run', G.decide(d, now('2026-12-01T18:05:00'))[0] is False)
 # THE SECOND QUESTION (22 December 2026). The store can hold the session while the analysis does not: that night the
 # store committed 2026-12-22 in step 2b, the run died at the card tests, and every later run declined on 'store already
@@ -62,6 +71,15 @@ t('G10 store and analysis claim the day but the intraday files were never settle
 w('signals_prelim.json', {'session_date': '2026-12-01', 'settled': True, 'entries': []})
 w('signals_votes_intraday.json', {'session_date': '2026-12-01', 'as_of_close': '2026-12-01'})
 t('G11 both settled for the day: still no second run', G.decide(d, now('2026-12-01T18:05:00'))[0] is False)
+w('fairvalue/data_publish.json', {'checked': False, 'session': '2026-12-01'})
+_g11b = G.decide(d, now('2026-12-01T18:05:00'))
+t('G11b store, analysis and settle all claim the day but the marker never blessed it: this run is the one that can',
+  _g11b[0] is True and 'checked' in _g11b[2], _g11b)
+w('fairvalue/data_publish.json', {'checked': True, 'session': '2026-11-30'})
+_g11c = G.decide(d, now('2026-12-01T18:05:00'))
+t('G11c the marker names a different session: this run is the one that can bless this one',
+  _g11c[0] is True and 'checked' in _g11c[2], _g11c)
+w('fairvalue/data_publish.json', {'checked': True, 'session': '2026-12-01'})
 w('signals_prelim.json', {'session_date': '2026-12-02', 'settled': False, 'entries': [{'code': 'BBB'}]})
 t('G12 a later session unsettled file is that session business, not a reason to rebuild this one',
   G.decide(d, now('2026-12-01T18:05:00'))[0] is False)
