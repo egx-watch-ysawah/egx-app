@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T12:51:37+02:00",
+ "generated_at": "2026-12-27T13:01:40+02:00",
  "session_date": "2026-12-27",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -33,11 +33,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 0.809,
-   "live_price": 0.784,
+   "live_price": 0.805,
    "print_time": "2026-12-27T10:34:17+02:00",
    "seen_at": "2026-12-27T12:17:02+02:00",
-   "state": "مبدئية",
-   "rsi": 27.2
+   "state": "رجع فوق 30",
+   "rsi": 30.1
   },
   {
    "code": "ICID",
@@ -46,7 +46,7 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 19.29,
    "prev_close": 18.81,
-   "live_price": 20.99,
+   "live_price": 21.02,
    "print_time": "2026-12-27T11:35:44+02:00",
    "seen_at": "2026-12-27T12:35:37+02:00",
    "state": "مبدئية"
@@ -58,9 +58,9 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 12.41,
    "prev_close": 12.33,
-   "live_price": 12.5,
+   "live_price": 12.56,
    "print_time": "2026-12-27T10:16:19+02:00",
-   "seen_at": "2026-12-27T12:10:47+02:00",
+   "seen_at": "2026-12-27T12:36:11+02:00",
    "state": "مبدئية"
   }
  ],
