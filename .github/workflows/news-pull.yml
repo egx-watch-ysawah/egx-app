@@ -42,8 +42,11 @@ jobs:
           grep -F 'آخر تشغيل' /tmp/pull.log >> "$GITHUB_STEP_SUMMARY" || true
           exit $rc
       - name: "Guard: only the news box fields may change, and only on page files"
+        id: guard
         # Runs after a failed pull on purpose: probe isolation writes the pages whose probes succeeded and ends
-        # red, and those pages must be able to land. The guard is what decides whether they may.
+        # red, and those pages must be able to land. The guard is what decides whether they may, and it is the
+        # Commit step's condition that enforces the answer (run 81 on 27 December: this step failed at 05:17:16Z
+        # and the commit, then `if: always()`, published all 226 pages at 05:17:22Z anyway).
         if: always()
         run: |
           bad=$(git diff --name-only | grep -v '^studies_rest/studies_rest/pages/[A-Z0-9]*\.json$' || true)
@@ -73,9 +76,11 @@ jobs:
           print('only news fields changed')
           EOF
       - name: Commit
-        # Same reason as the guard: a red run that wrote 224 pages must commit them. The guard above still
-        # gates this step, so nothing commits unless what was written is only the news box.
-        if: always()
+        # A red pull that wrote pages must still commit them, which is why this is not `success()`. But the
+        # guard decides whether they may land: `always()` here published everything the guard had just refused
+        # (run 81, 27 December). Now a failed pull commits when the guard passed, and a failed guard commits
+        # nothing at all.
+        if: ${{ always() && steps.guard.outcome == 'success' }}
         run: |
           git config user.name "egx-bot"
           git config user.email "egx-bot@users.noreply.github.com"
