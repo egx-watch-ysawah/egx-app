@@ -65,7 +65,7 @@
   "DSCW": "range",
   "DTPP": "range",
   "EALR": "no_range",
-  "EASB": "range",
+  "EASB": "no_range",
   "EAST": "no_range",
   "EBSC": "range",
   "ECAP": "range",
@@ -158,7 +158,7 @@
   "MOSC": "no_range",
   "MPCI": "no_range",
   "MPCO": "range",
-  "MPRC": "range",
+  "MPRC": "no_range",
   "MTIE": "no_range",
   "NAHO": "no_range",
   "NARE": "range",
@@ -193,7 +193,7 @@
   "RMDA": "range",
   "ROTO": "no_range",
   "RREI": "range",
-  "RUBX": "range",
+  "RUBX": "no_range",
   "SAUD": "range",
   "SCEM": "range",
   "SCFM": "range",
@@ -527,7 +527,34 @@
    "to": "no_range",
    "headline": "مفيش نطاق لسهم فرتيكا للصناعة والتجارة (VERT) دلوقتي: الحد الأعلى للنطاق كان بعيد عن سعر السوق بفارق كبير، ومقارنة بعيدة كده مش بتوصف السهم، والنطاق متحفظ عليه مش ناقص",
    "returns_when": ""
+  },
+  {
+   "event": "withdrawn",
+   "code": "EASB",
+   "date": "2026-12-27",
+   "from": "range",
+   "to": "no_range",
+   "headline": "مفيش نطاق لسهم المصرية العربية (ثمار) للأوراق المالية (EASB) دلوقتي.",
+   "returns_when": ""
+  },
+  {
+   "event": "withdrawn",
+   "code": "MPRC",
+   "date": "2026-12-27",
+   "from": "range",
+   "to": "no_range",
+   "headline": "مفيش نطاق لسهم مدينة الإنتاج الإعلامي (MPRC) دلوقتي: الأساس اللي كان عليه النطاق مش صالح",
+   "returns_when": ""
+  },
+  {
+   "event": "withdrawn",
+   "code": "RUBX",
+   "date": "2026-12-27",
+   "from": "range",
+   "to": "no_range",
+   "headline": "مفيش نطاق لسهم روبكس العالمية لتصنيع البلاستيك والأكريلك (RUBX) دلوقتي: مفيش أساس معتمد في نموذج التقييم نبني عليه النطاق",
+   "returns_when": ""
   }
  ],
- "updated": "2026-12-24"
+ "updated": "2026-12-27"
 }
