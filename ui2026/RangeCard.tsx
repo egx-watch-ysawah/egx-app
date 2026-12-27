@@ -196,15 +196,44 @@ function LegacyRangeLine({ code, nowDate }: { code: string; now?: number; nowDat
   // A range that is not published now takes its verdict with it: the dated record stays (it is honest history), but
   // nothing on this page may tell a reader the price was above or below a range that is not published.
   const noRangeNow = !!conf && (conf.status === 'no_range' || !conf.range);
-  const pz = !supAt && !noRangeNow && e.marker_at_publish ? ' يعني ' + POS[e.marker_at_publish].replace('النطاق', 'النطاق') : '';
+  const pzFull = !supAt && !noRangeNow && e.marker_at_publish ? String(POS[e.marker_at_publish]).trim() : '';
+  const pz = pzFull;
+  const tie = /فوق/.test(pzFull) ? 'فوق النطاق' : /تحت/.test(pzFull) ? 'تحت النطاق' : /داخل|جوه|بين/.test(pzFull) ? 'داخل النطاق' : '';
+  const lo = e.range.q1, hi = e.range.q3, px0 = isN(e.price_at_publish) ? e.price_at_publish : null;
+  const pts = [lo, hi, px0].filter((x: any) => typeof x === 'number') as number[];
+  const mn = Math.min(...pts), mx = Math.max(...pts), sp = (mx - mn) || 1;
+  const P = (x: number) => Math.min(100, Math.max(0, ((x - mn) / sp) * 100));
+  const bpc = PLACED_BEFORE_CLOSE[e.id];
+  const pxPos = px0 != null ? P(px0) : 50;
+  const anchor = pxPos < 18 ? 'left' : pxPos > 82 ? 'right' : 'center';
+  const endStyle = (x: number): React.CSSProperties => ({ left: x + '%', transform: x < 8 ? 'none' : x > 92 ? 'translateX(-100%)' : 'translateX(-50%)' });
+  const tip = <details className="sm-tip sm-tipd"><summary>إزاي تستفيد</summary><div className="rl-tp">
+      <span><b>معناها</b>النطاق اللي قيّمنا عليه السهم يوم ما نزل، من <bdi dir="ltr">{fxr(lo)}</bdi> لـ <bdi dir="ltr">{fxr(hi)}</bdi></span>
+      <span><b>بتأثر على</b>إن السعر طلع فوق النطاق ولا نزل تحته، والتقييم بعد 20 جلسة</span>
+      <span><b>مقارنة بـ</b>إقفال <bdi dir="ltr">{dmy(e.price_date)}</bdi>{bpc && e.status === 'open' ? '، والعد من جلسة ' + dlong(bpc) : ''}</span>
+      {confTxt && !supAt && confTxt.indexOf(':') > 0 ? <span><b>السبب</b>{confTxt.slice(confTxt.indexOf(':') + 1).trim()}</span> : null}
+    </div></details>;
   return <div className="rl-line" style={{ background: '#111822', border: '1px solid #1e252f', borderRadius: 12, padding: '10px 12px', margin: '8px 0', fontSize: 13, lineHeight: 1.8, color: '#b4bac4' }}>
-    {supAt ? <p style={{ margin: 0 }}>النطاق اتحط في {dmy(e.published_at)} على إقفال {dmy(e.price_date)} (من <bdi dir="ltr">{fxr(e.range.q1)}</bdi> لـ <bdi dir="ltr">{fxr(e.range.q3)}</bdi>). <b>متجاوَز من {dmy(supAt)}</b>{supWhy ? ': ' + supWhy : '.'}</p>
-      : PLACED_BEFORE_CLOSE[e.id] && e.status === 'open'
-      ? <p style={{ margin: 0 }}>النطاق اتحط في {dlong(e.published_at)} قبل إقفال الجلسة (من <bdi dir="ltr">{fx3(e.range.q1)}</bdi> لـ <bdi dir="ltr">{fx3(e.range.q3)}</bdi>)، وكان مبني على إقفال {dlong(e.price_date)} وهو <bdi dir="ltr">{fxr(e.price_at_publish)}</bdi>. بنقيّمه بعد 20 جلسة بداية من جلسة {dlong(PLACED_BEFORE_CLOSE[e.id])}.</p>
-      : <p style={{ margin: 0 }}>النطاق اتحط في {dmy(e.published_at)} على إقفال {dmy(e.price_date)} (من <bdi dir="ltr">{fxr(e.range.q1)}</bdi> لـ <bdi dir="ltr">{fxr(e.range.q3)}</bdi>). سعر إقفال النطاق (TradingView) <bdi dir="ltr">{fxr(e.price_at_publish)}</bdi>،{pz ? pz + '. ' : ' '}{e.status === 'open' ? 'هنقيّمه بعد 20 جلسة.' : ''}</p>}
-    {confTxt && !supAt ? <p data-range-conf="1" style={{ margin: '4px 0 0' }}>{confTxt}</p> : null}
-    <p style={{ margin: '2px 0 0', fontSize: 12, color: '#a5aab2' }}>سعر النطاق من <a href={'https://www.tradingview.com/symbols/EGX-' + code + '/'} target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(e.price_date)}.</p></div>;
+    <style>{RL_CSS}</style>
+    <div className="rl-k">
+      <span className="rl-c">اتحط <bdi dir="ltr">{dmy(e.published_at)}</bdi></span>
+      {supAt ? <span className="rl-c n">متجاوَز من <bdi dir="ltr">{dmy(supAt)}</bdi></span> : <span className="rl-c">على إقفال <bdi dir="ltr">{dmy(e.price_date)}</bdi></span>}
+      {!supAt && e.status === 'open' ? <span className="rl-c g">هنقيّمه بعد 20 جلسة</span> : null}
+      {pz ? <span className="rl-c g">{pz}</span> : null}
+      {confTxt && !supAt ? <span className="rl-c gr">{confTxt.split('،')[0].split(':')[0]}</span> : null}
+    </div>
+    <div className="rl-b" dir="ltr">
+      <i className="rl-rg" style={{ left: P(lo) + '%', width: Math.max(1, P(hi) - P(lo)) + '%' }} />
+      {px0 != null ? <i className="rl-px" style={{ left: P(px0) + '%' }}><s style={anchor === 'left' ? { left: 0, transform: 'none' } : anchor === 'right' ? { left: 'auto', right: 0, transform: 'none' } : undefined}><bdi dir="ltr">{fxr(px0)}</bdi>{tie ? ' · ' + tie : ''}</s></i> : null}
+    </div>
+    <div className="rl-ends" dir="ltr"><span style={endStyle(P(lo))}>{fxr(lo)}</span><span style={endStyle(P(hi))}>{fxr(hi)}</span></div>
+    {supWhy ? <p className="rl-w">متجاوَز: {supWhy}</p> : null}
+    {tip}
+    <p className="rl-s">سعر النطاق من <a href={'https://www.tradingview.com/symbols/EGX-' + code + '/'} target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(e.price_date)}.</p>
+  </div>;
 }
+
+const RL_CSS = `.rl-k{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.rl-c{display:inline-flex;align-items:baseline;gap:4px;padding:4px 9px;border-radius:10px;background:#0b0f12;font-size:12px;line-height:1.4;color:#b4bac4}.rl-c b{color:#edeef0}.rl-c.g{color:#25b896;background:#25b8961f}.rl-c.n{color:#de575b;background:#de575b1f}.rl-c.gr{color:#a5aab2}.rl-b{position:relative;height:16px;border-radius:8px;background:#1e252f;margin:10px 0 30px}.rl-b .rl-rg{position:absolute;top:2px;height:12px;border-radius:6px;background:rgba(37,184,150,.45)}.rl-b .rl-px{position:absolute;top:-5px;width:2px;height:26px;background:#edeef0}.rl-b .rl-px s{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;color:#edeef0;text-decoration:none;white-space:nowrap;background:#25b89626;border:1px solid #25b89666;border-radius:8px;padding:2px 7px}.rl-ends{position:relative;height:18px;font-size:13px;color:#25b896;font-variant-numeric:tabular-nums}.rl-ends span{position:absolute;top:0;white-space:nowrap}.rl-ends{margin-top:4px}.rl-w{margin:8px 0 0;font-size:12.5px;color:#f0b429;line-height:1.7}.rl-line details{margin:6px 0 0;padding:0;border:0;background:none}.rl-line summary{cursor:pointer;color:#25b896;font-size:12.5px;font-weight:600;padding:4px 0;list-style:none}.rl-line summary::-webkit-details-marker{display:none}.rl-line summary::before{content:'›';display:inline-block;margin-inline-end:4px}.rl-tp{display:grid;gap:6px;font-size:12.5px;line-height:1.7;color:#b4bac4}.rl-tp b{color:#25b896;display:inline-block;min-width:66px}.rl-tp bdi{color:#edeef0}.rl-s{margin:8px 0 0;font-size:12px;color:#a5aab2}`;
 
 // One page, held on purpose: SEIG prints a range whose own block disowns it
 // AJWA is here for the same reason by the same route: fairvalue/inputs.json still carries a stored range
@@ -217,4 +246,5 @@ function LegacyRangeLine({ code, nowDate }: { code: string; now?: number; nowDat
 // erase what was published and leave an unscored obligation. This is not a class rule: the gate for peer sets
 // under five is still an open question.
 const HELD_LINE = ['SEIG', 'AJWA', 'SWDY', 'FWRY', 'EFIH', 'ORWE', 'GBCO', 'ENGC', 'ASCM', 'PRDC', 'MCQE', 'JUFO', 'TANM', 'ETEL', 'ELEC'];
+
 export function RangeLine(props:any){return HELD_LINE.indexOf(String((props&&props.code)||'').toUpperCase())>=0||guarded(props.code)||isRemoved(props.code)?null:<LegacyRangeLine {...props}/>;}

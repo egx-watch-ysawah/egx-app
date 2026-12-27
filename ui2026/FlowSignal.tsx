@@ -39,7 +39,11 @@ export function FlowSignal({ k }: { k: string }) {
       {stale ? <div className="fx-na"><b>لسه مش موجود</b><span>{me ? 'الإشارة قديمة: آخر جلسة عندنا ' + arD(me.date) + ' وفيه جلسة أحدث' : 'الإشارة اليومية مش بتغطي السهم ده'}</span></div> : me && <>
         <div className={'fx-v ' + (me.fired && !!!(me.conditions && me.conditions.value && (me.conditions.value as any).na) ? 'y' : 'g')}><span className="fx-vi">{me.fired && !!!(me.conditions && me.conditions.value && (me.conditions.value as any).na) ? '▲' : '-'}</span><div><b>{!!(me.conditions && me.conditions.value && (me.conditions.value as any).na) ? 'الإشارة مش بتتحسب على السهم ده دلوقتي' : me.fired ? 'فيه إشارة تجميع على السهم في آخر جلسة' : 'مفيش إشارة تجميع في آخر جلسة'}</b><small>جلسة {arD(me.date)}{me.deduped ? ' · جت بعد إشارة قريبة (أقل من 5 جلسات)، فمش بتتعد مرة تانية في الاختبار' : ''}</small><small style={{display:"block"}}>ده وصف للي حصل، مش توقع.</small></div></div>
         {me.fired && me.prov ? <div className="fx-bn" data-flow-prov="1">الحجم لسه أولي</div> : null}
-        <div className="fx-bn"><b>تستفيد منها إزاي:</b> لو الإشارة ظهرت، افتح الشارت وراجع السهم بنفسك قبل أي قرار. مش توقع ولا توصية.</div></>}
+        <details className="sm-tip sm-tipd"><summary>إزاي تستفيد</summary><div className="fx-tp">
+          <span><b>معناها</b>السهم اتحرك لفوق بحجم أعلى من المعتاد في الجلسة دي</span>
+          <span><b>بتأثر على</b>إنك تفتح الشارت وتراجع السهم بنفسك، مش قرار شراء</span>
+          <span><b>مقارنة بـ</b>حجم الجلسة مقابل متوسط آخر <bdi dir="ltr">20</bdi> جلسة، وإقفالها مقابل مداها</span>
+        </div></details></>}
       <FlowCombo k={k} />
       <FlowLive k={k} />
       <details className="sm-tip sm-tipd"><summary>التفاصيل والاختبار التاريخي</summary>
@@ -55,7 +59,7 @@ export function FlowSignal({ k }: { k: string }) {
     </div></>;
   return stale ? <ComboGate k={k} one={<><div className="sm-sec">إشارة تجميع (سعر وحجم)</div><div className="sm-card fx"><style>{FX_CSS}</style><div className="fx-na"><b>مفيش مقارنة للسهم ده</b><span>{me ? 'الإشارة قديمة: آخر جلسة عندنا ' + arD(me.date) + ' وفيه جلسة أحدث' : 'الإشارة اليومية مش بتغطي السهم ده'}، والتاريخ لسه ما اتحسبش.</span></div></div></>}>{main}</ComboGate> : main;
 }
-const FX_CSS = `.fx-bn{margin-top:8px;font-size:13.5px;line-height:1.8;color:#b4bac4}.fx-bn b{color:#25b896}.fx-hn{margin-top:12px;padding:10px 12px;border-radius:12px;background:#0b0f12;font-size:12.5px;line-height:1.8;color:#b4bac4}.fx-hn b{display:block;color:#edeef0;font-size:13px}.fx-hn span{display:block}.fx-v{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;margin-bottom:10px}.fx-v.y{background:#25b89622}.fx-v.g{background:#1e252f}.fx-vi{font-size:22px;font-weight:700;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}.fx-v.y .fx-vi{background:#25b896;color:#0b0f12}.fx-v.g .fx-vi{background:#3a4350;color:#edeef0}
+const FX_CSS = `.fx-tp{display:grid;gap:6px;font-size:12.5px;line-height:1.7;color:#b4bac4;padding:4px 0 2px}.fx-tp b{color:#25b896;display:inline-block;min-width:66px}.fx-tp bdi{color:#edeef0}.fx-bn{margin-top:8px;font-size:13.5px;line-height:1.8;color:#b4bac4}.fx-bn b{color:#25b896}.fx-hn{margin-top:12px;padding:10px 12px;border-radius:12px;background:#0b0f12;font-size:12.5px;line-height:1.8;color:#b4bac4}.fx-hn b{display:block;color:#edeef0;font-size:13px}.fx-hn span{display:block}.fx-v{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;margin-bottom:10px}.fx-v.y{background:#25b89622}.fx-v.g{background:#1e252f}.fx-vi{font-size:22px;font-weight:700;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}.fx-v.y .fx-vi{background:#25b896;color:#0b0f12}.fx-v.g .fx-vi{background:#3a4350;color:#edeef0}
 .fx-v b{display:block;font-size:16px;color:#edeef0;line-height:1.4}.fx-v small{color:#b4bac4;font-size:12px}
 .fx-cs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.fx-c{font-size:12px;padding:5px 9px;border-radius:999px;min-height:28px;display:inline-flex;align-items:center}.fx-c.y{background:#25b89622;color:#25b896}.fx-c.n{background:#de575b22;color:#de575b}.fx-c.g{background:#1e252f;color:#b4bac4}
 .fx-t{font-size:14px;font-weight:600;color:#edeef0;margin:16px 0 4px;line-height:1.5;border-top:1px solid #1e252f;padding-top:14px}
