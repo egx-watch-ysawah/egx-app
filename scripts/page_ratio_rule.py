@@ -15,6 +15,14 @@ them with a different count. The value has to be derived where it is printed.
 The parser is pages_price_check's own (check_text), and the check is the proof: this script only replaces the
 span the check measures, with the value the check computes, so the two cannot drift apart.
 
+THREE PARSER FAULTS THIS FILE WAS BUILT ON, all invisible to a check that only reads (28 December 2026):
+  1. the span of a figure was sentence-relative, so a writer that replaced it edited the field at that offset and
+     CPME's «بالكامل» became «با3.27ل»;
+  2. «X مرة القيمة الدفترية B» was dropped from the population on the reasoning that another pattern already had it -
+     103 figures that nothing counted;
+  3. a bare bracket after the noun was not read as the EPS - 39 figures that nothing counted.
+A checker that only reads finds none of these. Every one was found by building the writer.
+
     python3 scripts/page_ratio_rule.py .            # rewrite
     python3 scripts/page_ratio_rule.py . --check    # report only, writes nothing
     python3 scripts/page_ratio_rule.py . -v         # name every figure
