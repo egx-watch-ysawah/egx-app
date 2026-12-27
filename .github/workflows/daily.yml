@@ -10,6 +10,17 @@ on:
                 apply-card-templates, remove-template-rows, analysis-only]
     types: [completed]
     branches: [main]
+  # A UI-ONLY COMMIT MUST DEPLOY (main, 28 December 2026). Nothing in this workflow fired on a push, so a commit that
+  # touched only .tsx or .css reached main and sat there until the next cron or data job - tab-v waited with no deploy
+  # run at all, and would have waited until 13:30 UTC the next day. The paths are narrow on purpose: a data commit is
+  # already carried here by the workflow_run that wrote it, and a second trigger on the same push would queue two builds
+  # for one change. The gates are unchanged - this changes when the build is asked for, never what it has to pass - and
+  # the two data steps below are skipped for a push, so a UI deploy builds the tree it was given and commits nothing.
+  push:
+    branches: [main]
+    paths:
+      - '**.tsx'
+      - '**.css'
   schedule:
     - cron: "30 13 * * 0-4"
     - cron: "45 17 * * 0-4"   # safety net: deploy whatever the evening data jobs committed (19:45 Cairo winter)
@@ -73,12 +84,14 @@ jobs:
       # triggers finds no diff and stops. Two dispatches prove it - the first commits, the second reaches that check.
       - name: Refresh data (keeps old data if the free source fails)
         id: refresh
+        if: github.event_name != 'push'
         run: |
           pip install pandas numpy
           touch data.old.json; [ -f data.json ] && cp data.json data.old.json || true
           if python mkdata.py && python3 scripts/guard_refresh.py data.json && python -c "import json;d=json.load(open('data.json'));assert set(d['stocks'])=={''};assert all(s.get('date') and s.get('bars') and s['close']>0 for s in d['stocks'].values())"; then echo refreshed; else [ -s data.old.json ] && cp data.old.json data.json; echo kept-old; fi
           rm data.old.json
       - name: Save refreshed data
+        if: github.event_name != 'push'
         run: |
           git config user.name "egx-bot"
           git config user.email "egx-bot@users.noreply.github.com"
