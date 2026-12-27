@@ -1,7 +1,7 @@
 {
  "status": "complete",
  "partial": false,
- "date": "2026-12-24",
+ "date": "2026-12-27",
  "min_volume": 1000,
  "checked": 45,
  "of": 45,
@@ -9,30 +9,31 @@
  "candidates": [
   {
    "code": "GTEX",
-   "date": "2026-12-24",
-   "close": 0.039,
-   "volume": 1980
+   "date": "2026-12-27",
+   "close": 0.04,
+   "volume": 15254
   },
   {
    "code": "MLIC",
-   "date": "2026-12-24",
-   "close": 11.2,
-   "volume": 7141462
+   "date": "2026-12-27",
+   "close": 11.27,
+   "volume": 2799663
   },
   {
    "code": "RTVC",
-   "date": "2026-12-24",
-   "close": 2.68,
-   "volume": 112760
-  },
-  {
-   "code": "SAIB",
-   "date": "2026-12-24",
-   "close": 3.03,
-   "volume": 368341
+   "date": "2026-12-27",
+   "close": 2.55,
+   "volume": 152971
   }
  ],
- "below_threshold": {},
+ "below_threshold": {
+  "SAIB": {
+   "code": "SAIB",
+   "date": "2026-12-27",
+   "close": 3.63,
+   "volume": 355
+  }
+ },
  "no_bar_today": [
   "BIDI",
   "DEIN",
