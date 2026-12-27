@@ -19,14 +19,12 @@ Usage:
   python3 scripts/news_pull.py --codes MASR [--days 30] [--max-items 15] [--dry-run] [--root .]
 """
 import argparse, html, json, os, re, sys, time, urllib.error, urllib.request
-from datetime import date, datetime, time as dtime, timedelta
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from final_close_rule import settlement   # 15:30 Cairo: the moment a session has settled
 
 CAIRO = ZoneInfo('Africa/Cairo')
-# The exchange opens at 10:00 Cairo. Before that, today's session has not happened and is not one of the
-# sessions a disclosure has survived; the age counts elapsed sessions, so a pre-open run counts to the
-# session before today (run 82, 27 December 07:19: the page printed 29 for a disclosure that had survived 28).
-EGX_OPEN = dtime(10, 0)
 BFF = 'https://beta.egx.com.eg/api/bff/egx/news-search'
 # The Corporate Disclosures tab's security-type ids, read off the EGX site's own request.
 DISCLOSURE_SEC_IDS = [3, 4, 5, 6, 7, 8, 16]
@@ -453,15 +451,19 @@ def age_fields(newest, now, hol):
     no date to count from, which is a page that has nothing to age rather than a zero, and when the date is in
     the future, which is a parse to distrust rather than an age of zero.
 
-    An age counts what has happened, so a run before the 10:00 open counts to the session before today: at
-    07:19 on Sunday 27 December 2026 run 82 wrote 29 sessions for a page whose newest disclosure had survived
-    28, because `upto` was today's own unfinished session."""
+    An age counts settled sessions, and a session settles at 15:30 Cairo (final_close_rule.settlement, the rule
+    the close pipeline already uses; not a second boundary written here). Before that, the last elapsed session is
+    the one before today. Two runs on 27 December 2026 taught this the hard way: run 82 at 07:19 wrote 29 for a
+    page whose newest disclosure had survived 28, and the first correction stopped at the 10:00 open, which would
+    have written 29 again from 10:00 to 15:30, under a sentence naming a close that did not exist yet."""
     if not newest:
         return {}
     today = now.date() if isinstance(now, datetime) else now
     upto = last_session_on_or_before(today, hol)
-    if upto == today and isinstance(now, datetime) and now.time() < EGX_OPEN:
-        upto = last_session_on_or_before(today - timedelta(days=1), hol)
+    if isinstance(now, datetime):
+        at = now if now.tzinfo else now.replace(tzinfo=CAIRO)
+        if upto == today and at.astimezone(CAIRO) < settlement(today):
+            upto = last_session_on_or_before(today - timedelta(days=1), hol)
     day = newest.date() if isinstance(newest, datetime) else newest
     if day > today:
         return {}
