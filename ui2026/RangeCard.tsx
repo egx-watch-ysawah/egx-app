@@ -198,7 +198,6 @@ function LegacyRangeLine({ code, nowDate }: { code: string; now?: number; nowDat
   const noRangeNow = !!conf && (conf.status === 'no_range' || !conf.range);
   const pzFull = !supAt && !noRangeNow && e.marker_at_publish ? String(POS[e.marker_at_publish]).trim() : '';
   const pz = pzFull;
-  const tie = /فوق/.test(pzFull) ? 'فوق النطاق' : /تحت/.test(pzFull) ? 'تحت النطاق' : /داخل|جوه|بين/.test(pzFull) ? 'داخل النطاق' : '';
   const lo = e.range.q1, hi = e.range.q3, px0 = isN(e.price_at_publish) ? e.price_at_publish : null;
   const pts = [lo, hi, px0].filter((x: any) => typeof x === 'number') as number[];
   const mn = Math.min(...pts), mx = Math.max(...pts), sp = (mx - mn) || 1;
@@ -216,6 +215,11 @@ function LegacyRangeLine({ code, nowDate }: { code: string; now?: number; nowDat
   return <div className="rl-line" style={{ background: '#111822', border: '1px solid #1e252f', borderRadius: 12, padding: '10px 12px', margin: '8px 0', fontSize: 13, lineHeight: 1.8, color: '#b4bac4' }}>
     <style>{RL_CSS}</style>
     <div className="rl-k">
+      {/* A PUBLISHED RECORD, NOT THE CURRENT PRICE (main, 28 December 2026). This block reads range_score_ledger.json,
+          whose entries are frozen at the 2026-11-26 close, and it can print a scroll away from a card showing today's
+          price and today's band. Both were labelled correctly and the page still read as a contradiction, because
+          nothing said which of the two was the record. The chip says it, and the price says whose price it is. */}
+      <span className="rl-c gr">سجل منشور</span>
       <span className="rl-c">اتحط <bdi dir="ltr">{dmy(e.published_at)}</bdi></span>
       {supAt ? <span className="rl-c n">متجاوَز من <bdi dir="ltr">{dmy(supAt)}</bdi></span> : <span className="rl-c">على إقفال <bdi dir="ltr">{dmy(e.price_date)}</bdi></span>}
       {!supAt && e.status === 'open' ? <span className="rl-c g">هنقيّمه بعد 20 جلسة</span> : null}
@@ -224,7 +228,7 @@ function LegacyRangeLine({ code, nowDate }: { code: string; now?: number; nowDat
     </div>
     <div className="rl-b" dir="ltr">
       <i className="rl-rg" style={{ left: P(lo) + '%', width: Math.max(1, P(hi) - P(lo)) + '%' }} />
-      {px0 != null ? <i className="rl-px" style={{ left: P(px0) + '%' }}><s style={anchor === 'left' ? { left: 0, transform: 'none' } : anchor === 'right' ? { left: 'auto', right: 0, transform: 'none' } : undefined}><bdi dir="ltr">{fxr(px0)}</bdi>{tie ? ' · ' + tie : ''}</s></i> : null}
+      {px0 != null ? <i className="rl-px" style={{ left: P(px0) + '%' }}><s style={anchor === 'left' ? { left: 0, transform: 'none' } : anchor === 'right' ? { left: 'auto', right: 0, transform: 'none' } : undefined}>سعر وقت النشر <bdi dir="ltr">{fxr(px0)}</bdi></s></i> : null}
     </div>
     <div className="rl-ends" dir="ltr"><span style={endStyle(P(lo))}>{fxr(lo)}</span><span style={endStyle(P(hi))}>{fxr(hi)}</span></div>
     {supWhy ? <p className="rl-w">متجاوَز: {supWhy}</p> : null}
