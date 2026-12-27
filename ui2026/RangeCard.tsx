@@ -203,6 +203,11 @@ function LegacyRangeLine({ code, nowDate }: { code: string; now?: number; nowDat
   const mn = Math.min(...pts), mx = Math.max(...pts), sp = (mx - mn) || 1;
   const P = (x: number) => Math.min(100, Math.max(0, ((x - mn) / sp) * 100));
   const bpc = PLACED_BEFORE_CLOSE[e.id];
+  // The card band and the published band are two records, and the page printed both under one word. When they
+  // disagree the block says which is which in one line, rather than leaving two numbers for the reader to pick from.
+  const cardR = conf && (conf as any).range && typeof (conf as any).range.low === 'number' && typeof (conf as any).range.high === 'number' ? (conf as any).range : null;
+  const sameBand = cardR ? Math.abs(cardR.low - e.range.q1) < 0.005 && Math.abs(cardR.high - e.range.q3) < 0.005 : true;
+  const bandDiff = cardR && !sameBand ? { nums: fxr(cardR.low) + ' – ' + fxr(cardR.high), date: confDate ? dmy(confDate) : '' } : null;
   const pxPos = px0 != null ? P(px0) : 50;
   const anchor = pxPos < 18 ? 'left' : pxPos > 82 ? 'right' : 'center';
   const endStyle = (x: number): React.CSSProperties => ({ left: x + '%', transform: x < 8 ? 'none' : x > 92 ? 'translateX(-100%)' : 'translateX(-50%)' });
@@ -231,6 +236,7 @@ function LegacyRangeLine({ code, nowDate }: { code: string; now?: number; nowDat
       {px0 != null ? <i className="rl-px" style={{ left: P(px0) + '%' }}><s style={anchor === 'left' ? { left: 0, transform: 'none' } : anchor === 'right' ? { left: 'auto', right: 0, transform: 'none' } : undefined}>سعر وقت النشر <bdi dir="ltr">{fxr(px0)}</bdi></s></i> : null}
     </div>
     <div className="rl-ends" dir="ltr"><span style={endStyle(P(lo))}>{fxr(lo)}</span><span style={endStyle(P(hi))}>{fxr(hi)}</span></div>
+    {bandDiff ? <p className="rl-w">الكارت دلوقتي على <bdi dir="ltr">{bandDiff.nums}</bdi> (إقفال <bdi dir="ltr">{bandDiff.date}</bdi>)، والمنشور فوق هو اللي بيتقيّم.</p> : null}
     {supWhy ? <p className="rl-w">متجاوَز: {supWhy}</p> : null}
     {tip}
     <p className="rl-s">سعر النطاق من <a href={'https://www.tradingview.com/symbols/EGX-' + code + '/'} target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(e.price_date)}.</p>

@@ -466,6 +466,19 @@ const gdBoxTip = (what: string, affects: string) => <details className="sm-tip s
   <span><b style={{ color: '#25b896', display: 'inline-block', minWidth: 66 }}>بتأثر على</b>{affects}</span>
   <span><b style={{ color: '#25b896', display: 'inline-block', minWidth: 66 }}>مقارنة بـ</b>أرقام القوائم المنشورة، مقابل الفترة اللي قبلها</span>
 </div></details>;
+
+// The trigger of a flip sentence is its first clause, eight words at most. The whole sentence stays in the drawer.
+const gdCond = (t: string) => {
+  const first = String(t || '').split('،')[0].trim();
+  const w = first.split(/\s+/).filter(Boolean);
+  return (w.length > 8 ? w.slice(0, 8).join(' ') + '…' : first) || 'شرط واحد في الأرقام';
+};
+const GD_CHIP: React.CSSProperties = { padding: '4px 10px', borderRadius: 10, background: '#0b0f12', color: '#edeef0', fontSize: 12, lineHeight: 1.5 };
+const GD_DASH: React.CSSProperties = { padding: '4px 10px', borderRadius: 999, border: '1px dashed #4b5563', color: '#b4bac4', fontSize: 12, lineHeight: 1.5 };
+const gdChips = (items: React.ReactNode[]) => <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, margin: '6px 0 2px' }}>{items}</div>;
+const gdTip = (rows: [string, React.ReactNode][]) => <details className="sm-tip sm-tipd"><summary>إزاي تستفيد</summary><div style={{ display: 'grid', gap: 6, fontSize: 12.5, lineHeight: 1.7, color: '#b4bac4', padding: '4px 0 2px' }}>
+  {rows.map(([k, v], i) => <span key={i}><b style={{ color: '#25b896', display: 'inline-block', minWidth: 66 }}>{k}</b>{v}</span>)}
+</div></details>;
 function DecisionCard({ s, k }: { s: any; k: string }) {
   const d = pvDec(k); const p = s.plan || {};
   const a = (s.close / s.hi52 - 1) * 100;
@@ -473,15 +486,37 @@ function DecisionCard({ s, k }: { s: any; k: string }) {
     <p className="gd-lead">ملخص من الأرقام، القرار يرجعلك.</p>
     {d.up.length ? <div className="gd-it ok"><div className="gd-h"><span>نقاط إيجابية في الأرقام</span></div>{d.up.map((t: string, i: number) => gdRow(t, i))}{gdBoxTip('أرقام اتحسنت في القوائم الأخيرة', 'إن الصورة الفنية تلاقي دعم من الأرقام، مش إن السهم رخيص')}</div> : null}
     <div className="gd-it no"><div className="gd-h"><span>نقاط محتاجة انتباه</span></div>{d.down.map((t: string, i: number) => gdRow(t, i))}{gdBoxTip('أرقام محتاجة انتباه في القوائم الأخيرة', 'إن العائد أو الهامش يضعف، وده اللي بيقلل ثقة الأرقام')}<SummaryWorry k={k} /></div>
-    <div className="gd-it mid"><div className="gd-h"><span>إيه اللي يغير الصورة</span></div><p>{d.flip}</p></div>
+    <div className="gd-it mid"><div className="gd-h"><span>إيه اللي يغير الصورة</span></div>
+      {gdChips([<span key="h" style={GD_DASH}>⇄</span>, <span key="t" style={GD_CHIP}>{gdCond(String(d.flip || ''))}</span>, ...(String(d.flip || '').match(/[+\-\u2212]?\d[\d,\.]*\s*(?:%|مليار|مليون|جنيه|مرة|مرات|نقطة)/g) || []).slice(0, 2).map((x, i) => <span key={i} dir="ltr" style={GD_CHIP}>{x}</span>)])}
+      {gdTip([['معناها', 'الشرط اللي لو حصل تتغير قراءة الأرقام اللي فوق'], ['بتأثر على', 'إن الصورة تتحول من ناحية للي ضدها'], ['مقارنة بـ', 'أرقام القوائم المنشورة، مقابل الفترة اللي قبلها'], ['النص', String(d.flip || '')]])}
+    </div>
     <div className="gd-it mid"><div className="gd-h"><span>أرقام السعر دلوقتي</span></div>
-      {PVN() && NEW(k) ? <p>السعر {f(s.close)} ويبعد {p1(a)} عن أعلى إقفال في سنة. بيتحرك السعر يوميًا حوالي {p.atrpct}% من سعره في العادة (آخر 14 جلسة، مش خسارة متوقعة). السيولة المعتادة (الرقم الأوسط لقيمة التداول اليومي في آخر 60 جلسة) حوالي {p.tv} مليون جنيه في اليوم، ممكن تكون قليلة لو مبلغك كبير: الشراء أو البيع بكمية كبيرة ممكن يحرك السعر.</p> : <p>السعر {f(s.close)} ويبعد {p1(a)} عن أعلى إقفال في سنة. المدى اليومي المعتاد (ATR، متوسط حركة السعر في آخر 14 جلسة، وبيدي وزن أكبر للأيام الأخيرة) حوالي {p.atrpct}% من السعر (مش خسارة متوقعة). السيولة: الرقم الأوسط لقيمة التداول اليومي (كام جنيه اتداول في اليوم العادي) (تقريبًا سعر الإقفال في حجم التداول) في آخر 60 جلسة حوالي {p.tv} مليون جنيه{p.tv < 5 ? '، وده قليل: الدخول والخروج بكميات كبيرة صعب.' : '.'}</p>}</div>
+      {gdChips([
+        <span key="p" style={GD_CHIP}>السعر <bdi dir="ltr">{f(s.close)}</bdi></span>,
+        <span key="h" style={GD_CHIP}>عن أعلى إقفال في سنة <bdi dir="ltr">{p1(a)}</bdi></span>,
+        <span key="v" style={GD_CHIP}>تذبذب يومي <bdi dir="ltr">{p.atrpct}%</bdi></span>,
+        <span key="t" style={GD_CHIP}>سيولة يومية <bdi dir="ltr">{p.tv}</bdi> مليون</span>,
+      ])}
+      {gdTip([
+        ['السعر', <>إقفال آخر جلسة، وبعده عن أعلى إقفال في سنة <bdi dir="ltr">{p1(a)}</bdi></>],
+        ['التذبذب', <>حركة السعر المعتادة في اليوم، آخر 14 جلسة، مش خسارة متوقعة</>],
+        ['السيولة', p.tv < 5 ? <>قليلة: الشراء أو البيع بكمية كبيرة ممكن يحرك السعر</> : <>الشراء والبيع بكمية كبيرة مش بيحركوا السعر لوحدهم</>],
+        ['النص', PVN() && NEW(k)
+          ? <>السعر {f(s.close)} ويبعد {p1(a)} عن أعلى إقفال في سنة. بيتحرك السعر يوميًا حوالي {p.atrpct}% من سعره في العادة (آخر 14 جلسة، مش خسارة متوقعة). السيولة المعتادة (الرقم الأوسط لقيمة التداول اليومي في آخر 60 جلسة) حوالي {p.tv} مليون جنيه في اليوم، ممكن تكون قليلة لو مبلغك كبير: الشراء أو البيع بكمية كبيرة ممكن يحرك السعر.</>
+          : <>السعر {f(s.close)} ويبعد {p1(a)} عن أعلى إقفال في سنة. المدى اليومي المعتاد (ATR، متوسط حركة السعر في آخر 14 جلسة، وبيدي وزن أكبر للأيام الأخيرة) حوالي {p.atrpct}% من السعر (مش خسارة متوقعة). السيولة: الرقم الأوسط لقيمة التداول اليومي (كام جنيه اتداول في اليوم العادي) (تقريبًا سعر الإقفال في حجم التداول) في آخر 60 جلسة حوالي {p.tv} مليون جنيه{p.tv < 5 ? '، وده قليل: الدخول والخروج بكميات كبيرة صعب.' : '.'}</>],
+      ])}
+    </div>
     {PVN() && NEW(k) && pageOf(k).eps_block_ar ? <div className="gd-it mid"><div className="gd-h"><span>ربح السهم والربح</span></div>{pageOf(k).eps_block_ar.map((t: any, i: number) => <p key={i}>{typeof t === 'string' ? t : t.label + ': ' + t.value}</p>)}</div> : null}
     <CoverageBox k={k} />
     <div className="gd-it mid"><div className="gd-h"><span>اسأل نفسك قبل أي قرار</span></div>
-      <p>• المدة: هتتابع السهم كام يوم أو أسبوع؟ الشارت مبني على أيام وأسابيع.</p>
-      <p>• أقصى تذبذب تقدر تستحمله في السهم ده كام %؟ قارنه بالتذبذب اليومي اللي فوق.</p>
-      <p>• السهم ده بيخلي أغلب فلوسك في نفس القطاع؟ فكر في الأسهم اللي عندك من نفس القطاع.</p></div>
+      {gdChips([<span key="a" style={GD_DASH}>المدة</span>, <span key="b" style={GD_DASH}>أقصى تذبذب</span>, <span key="c" style={GD_DASH}>القطاع</span>])}
+      {gdTip([
+        ['المدة', 'هتتابع السهم كام يوم أو أسبوع؟ الشارت مبني على أيام وأسابيع'],
+        ['أقصى تذبذب', 'تقدر تستحمل حركة كام % في اليوم؟ قارنه بالتذبذب اليومي اللي فوق'],
+        ['القطاع', 'السهم ده بيخلي أغلب فلوسك في قطاع واحد؟ بص على باقي اللي عندك'],
+        ['بتأثر على', 'حجم المركز ومدة المتابعة، مش على اختيار السهم'],
+      ])}
+    </div>
 
   </div>;
 }
