@@ -434,13 +434,45 @@ function CoverageBox({ k }: { k: string }) {
     {PVN() && NEW(k) ? <p className="gd-foot">دي آراء جهات تانية، مش رأي التطبيق ومش توصية.</p> : <p className="gd-foot">{'دي آراء جهات تانية، مش رأي التطبيق ومش توصية. أهداف شركات سمسرة، والمصادر ممكن تختلف في العدد. أسماء الجهات مع توصية كل واحد مش موجودة مجانًا. الأهداف ممكن تكون محسوبة على أسعار أقدم من ' + 'السعر الحالي' + ' (صفحات stockanalysis بتتحدث متأخرة)، فنسبة الفرق عن السعر الحالي مش دقيقة.'}</p>}</div>;
 }
 
+
+// A decision bullet is read as a row: the thing, its number, and a caption of eight words or fewer.
+// A bullet with no number is a fact with a source, so it keeps one line and gets no row and no drawer.
+const GD_NUM = /^([^\d]*?)([+\-\u2212]?\d[\d,\.]*)\s*(%|مليار|مليون|جنيه|مرة|مرات|نقطة|مرات)?\s*([\s\S]*)$/;
+function gdRow(t: string, i: number) {
+  const line = { margin: '4px 0', fontSize: 13, lineHeight: 1.8, color: '#cfd4db' } as React.CSSProperties;
+  const raw = String(t || '');
+  const m = GD_NUM.exec(raw);
+  // A bullet carrying more than one figure is a comparison, not a figure: splitting it by position produced
+  // fragments like «غير الفوائد» and «رأس مال» (COMI, 28 Dec). Those keep their sentence until the bullet is
+  // rewritten as a comparison shape in the per-stock pass.
+  const numbers = raw.match(/[+\-\u2212]?\d[\d,\.]*\s*(?:%|مليار|مليون|جنيه|مرة|مرات|نقطة)/g) || [];
+  if (!m || numbers.length !== 1) return <p key={i} style={line}>• {t}</p>;
+  const label = m[1].replace(/[\s:،]+$/, '').trim();
+  const chips = [m[2] + (m[3] ? ' ' + m[3] : '')];
+  let rest = m[4] || '';
+  // any further numbers in the tail become chips too, so no figure stays inside a caption
+  rest = rest.replace(/([+\-\u2212]?\d[\d,\.]*)\s*(%|مليار|مليون|جنيه|مرة|مرات|نقطة)/g, (_x, n, u) => { chips.push(n + ' ' + u); return ''; });
+  let cap = rest.replace(/^[\s،:و.\-]+/, '').replace(/[\s،:و.\-]+$/, '').trim();
+  const w = cap.split(/\s+/).filter(Boolean);
+  if (w.length > 8) cap = w.slice(0, 8).join(' ') + '…';
+  return <div key={i} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: 6, margin: '6px 0' }}>
+    {label ? <b style={{ fontSize: 13, color: '#edeef0', fontWeight: 600 }}>{label}</b> : null}
+    {chips.map((c, j) => <span key={j} dir="ltr" style={{ fontSize: 12.5, fontWeight: 700, color: '#edeef0', background: '#0b0f12', borderRadius: 8, padding: '2px 8px', whiteSpace: 'nowrap' }}>{c}</span>)}
+    {cap ? <small style={{ flex: '1 0 100%', fontSize: 12, color: '#a5aab2', lineHeight: 1.6 }}>{cap}</small> : null}
+  </div>;
+}
+const gdBoxTip = (what: string, affects: string) => <details className="sm-tip sm-tipd"><summary>إزاي تستفيد</summary><div style={{ display: 'grid', gap: 6, fontSize: 12.5, lineHeight: 1.7, color: '#b4bac4', padding: '4px 0 2px' }}>
+  <span><b style={{ color: '#25b896', display: 'inline-block', minWidth: 66 }}>معناها</b>{what}</span>
+  <span><b style={{ color: '#25b896', display: 'inline-block', minWidth: 66 }}>بتأثر على</b>{affects}</span>
+  <span><b style={{ color: '#25b896', display: 'inline-block', minWidth: 66 }}>مقارنة بـ</b>أرقام القوائم المنشورة، مقابل الفترة اللي قبلها</span>
+</div></details>;
 function DecisionCard({ s, k }: { s: any; k: string }) {
   const d = pvDec(k); const p = s.plan || {};
   const a = (s.close / s.hi52 - 1) * 100;
   return <div>
     <p className="gd-lead">ملخص من الأرقام، القرار يرجعلك.</p>
-    {d.up.length ? <div className="gd-it ok"><div className="gd-h"><span>نقاط إيجابية في الأرقام</span></div>{d.up.map((t: string, i: number) => <p key={i}>• {t}</p>)}</div> : null}
-    <div className="gd-it no"><div className="gd-h"><span>نقاط محتاجة انتباه</span></div>{d.down.map((t: string, i: number) => <p key={i}>• {t}</p>)}<SummaryWorry k={k} /></div>
+    {d.up.length ? <div className="gd-it ok"><div className="gd-h"><span>نقاط إيجابية في الأرقام</span></div>{d.up.map((t: string, i: number) => gdRow(t, i))}{gdBoxTip('أرقام اتحسنت في القوائم الأخيرة', 'إن الصورة الفنية تلاقي دعم من الأرقام، مش إن السهم رخيص')}</div> : null}
+    <div className="gd-it no"><div className="gd-h"><span>نقاط محتاجة انتباه</span></div>{d.down.map((t: string, i: number) => gdRow(t, i))}{gdBoxTip('أرقام محتاجة انتباه في القوائم الأخيرة', 'إن العائد أو الهامش يضعف، وده اللي بيقلل ثقة الأرقام')}<SummaryWorry k={k} /></div>
     <div className="gd-it mid"><div className="gd-h"><span>إيه اللي يغير الصورة</span></div><p>{d.flip}</p></div>
     <div className="gd-it mid"><div className="gd-h"><span>أرقام السعر دلوقتي</span></div>
       {PVN() && NEW(k) ? <p>السعر {f(s.close)} ويبعد {p1(a)} عن أعلى إقفال في سنة. بيتحرك السعر يوميًا حوالي {p.atrpct}% من سعره في العادة (آخر 14 جلسة، مش خسارة متوقعة). السيولة المعتادة (الرقم الأوسط لقيمة التداول اليومي في آخر 60 جلسة) حوالي {p.tv} مليون جنيه في اليوم، ممكن تكون قليلة لو مبلغك كبير: الشراء أو البيع بكمية كبيرة ممكن يحرك السعر.</p> : <p>السعر {f(s.close)} ويبعد {p1(a)} عن أعلى إقفال في سنة. المدى اليومي المعتاد (ATR، متوسط حركة السعر في آخر 14 جلسة، وبيدي وزن أكبر للأيام الأخيرة) حوالي {p.atrpct}% من السعر (مش خسارة متوقعة). السيولة: الرقم الأوسط لقيمة التداول اليومي (كام جنيه اتداول في اليوم العادي) (تقريبًا سعر الإقفال في حجم التداول) في آخر 60 جلسة حوالي {p.tv} مليون جنيه{p.tv < 5 ? '، وده قليل: الدخول والخروج بكميات كبيرة صعب.' : '.'}</p>}</div>

@@ -42,7 +42,16 @@ const Head = ({ k, h }: { k: string; h: any }) => { const q0 = useLiveQ(k), qc =
 // The fair tab (تجميع ومقارنة) on every stock page: the range line, the flow signal and the peer comparison, each with its own plain unavailable state. This has been the tab's only renderer since 28 November (b706d5e9); the guide.tsx chain that also named fairCard, WideFair and the passed-down fairNode sat after this branch and could not run, and was removed on 13 December.
 export function FairInline({ code, now, nowDate }: { code: string; now?: number; nowDate?: string }) {
   if(guarded(code))return <ClosedValuation code={code}/>;
-  return <div className="sm fs-in"><RangeLine code={code} now={now} nowDate={nowDate} />{FAIR6.includes(code) ? null : <p className="eg-note">المقارنة هنا بالأرقام اللي عندنا بس: لو مفيش شركات شبهه أو مفيش ربح أو قيمة دفترية منشورة، بنكتب السبب تحتها.</p>}<FlowSignal k={code} /><Peers code={code} /></div>;
+  return <div className="sm fs-in"><RangeLine code={code} now={now} nowDate={nowDate} />{FAIR6.includes(code) ? null : <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6, margin: '2px 0 4px' }}>
+      <span style={{ padding: '4px 10px', borderRadius: 999, border: '1px dashed #4b5563', color: '#b4bac4', fontSize: 12 }}>المقارنة بأرقامنا بس</span>
+      <span style={{ padding: '4px 10px', borderRadius: 10, background: '#0b0f12', color: '#edeef0', fontSize: 12 }}>السبب مكتوب تحت كل رقم</span>
+      <details className="sm-tip sm-tipd"><summary>إزاي تستفيد</summary><div style={{ display: 'grid', gap: 6, fontSize: 12.5, lineHeight: 1.7, color: '#b4bac4', padding: '4px 0 2px' }}>
+        <span><b style={{ color: '#25b896', display: 'inline-block', minWidth: 66 }}>معناها</b>بنقارن بأرقام إحنا حسبناها، مش بأرقام جهات تانية</span>
+        <span><b style={{ color: '#25b896', display: 'inline-block', minWidth: 66 }}>بتأثر على</b>لو مفيش شركة شبهه أو مفيش رقم منشور، مفيش مقارنة أصلاً</span>
+        <span><b style={{ color: '#25b896', display: 'inline-block', minWidth: 66 }}>مقارنة بـ</b>أرقام الشركة نفسها من القوائم المنشورة</span>
+        <span style={{ color: '#a5aab2' }}>المقارنة هنا بالأرقام اللي عندنا بس: لو مفيش شركات شبهه أو مفيش ربح أو قيمة دفترية منشورة، بنكتب السبب تحتها.</span>
+      </div></details>
+    </div>}<FlowSignal k={code} /><Peers code={code} /></div>;
 }
 export function FairSix() {
   const h = useHeads();
