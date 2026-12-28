@@ -21,7 +21,12 @@ t('H8 compare snapshot label only in session and only without a final stamp', /c
 // that date, so the market traded. The test asserted a false premise and would have had a real session treated as
 // a holiday. It now uses a date the list actually carries (2026-01-07), and keeps the rule: a weekday holiday
 // must not stamp a final close, while a weekday session at 16:04 Cairo must.
+// The assertion reads the list the code reads, not a string that happens to appear in the file: the date it uses
+// must be in egx_holidays.json's dates array, and that is checked here rather than assumed (main, 28 Dec 2026).
+const HOL_DATES: string[] = (JSON.parse(fs.readFileSync('egx_holidays.json', 'utf8')).dates || []);
+t('H9a the holiday date the rule is tested on is in the dates list', HOL_DATES.includes('2026-01-07'), HOL_DATES.slice(0, 4));
 t('H9 a weekday holiday in the list (2026-01-07) is not final', tvFinalDm('2026-01-07T13:04:00Z') === '');
+t('H9c a date that is not in the list is not treated as a holiday', !HOL_DATES.includes('2026-10-06') && tvFinalDm('2026-10-06T13:04:00Z') === '06/10');
 t('H9b a weekday session at 16:04 Cairo is final', tvFinalDm('2026-10-06T13:04:00Z') === '06/10');
 const R = (src: string, ts: string) => ({ snap: true, ssrc: src, sts: ts });
 t('H10 all TV rows with final stamps give the whole-line word', tvAllFinalWord([R('TradingView', '2026-11-30T13:34:00Z'), R('TradingView', '2026-11-30T13:35:00Z')], '2026-11-30T13:35:00Z') === 'إقفال 30/11 · من TradingView');
