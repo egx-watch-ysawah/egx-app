@@ -23,3 +23,34 @@ Known readers of `sector` in the tree at the time of writing, and what to do wit
 
 Anything else that derives a reader-facing word from `sector` alone is a defect of this class: a field nobody checked,
 driving a sentence a reader believes.
+
+## What may be written when
+
+Two rules from 28 December 2026, both about a write rather than a computation, and both from a mechanism that was
+quietly doing the wrong thing until someone read it.
+
+### A dispatcher may ask whether a job is absent or has failed. It may not ask whether a job completed recently.
+
+The session fallback wake asked GitHub "has a price-sync or live-prices run completed in the last 15 minutes" and
+dispatched when the answer was no. live-prices is one long-lived loop job with a ten-minute cadence, so a completed run
+is the one state it is never in while it is working: the probe measured liveness with a completion test, and the
+fallback would have dispatched on a twenty-minute timer forever, or (as it did) fired into the wrong window and done
+nothing at all.
+
+A completion probe is only a liveness test for a job that is supposed to end. For a loop: absent or failed is the
+signal. Same family as "a check that can find nothing must say what it looked for" - the probe has to know what kind of
+thing it is watching.
+
+### price-sync is never dispatched inside the session.
+
+Its cron is 19:00 UTC, after the close, and `scripts/price_sync.py` has no session guard of its own. A hand dispatch at
+10:15 writes an intraday print into the store as a close, and no downstream check catches it, because every check
+compares the store to itself and they would all agree. During the session the live price lives in `live_prices.json`,
+written by the live loop; the store's closes are written after the close or on main's explicit word.
+
+### The general shape of both
+
+A branch that looks correct is not a branch that has an input. The seven render paths for `no_range_reason_ar` were each
+correct in the diff and two of them never ran, because the field they read was not the field that reached the screen; the
+strip's last-close fallback was correct and did nothing, because the index it reads was only loaded when the session was
+closed. When a change does not show up, ask what it read before asking what it said.
