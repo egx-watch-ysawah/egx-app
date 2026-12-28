@@ -270,7 +270,11 @@ html[data-theme=light] body .eg-chip.basis-unstated,
   font-size: 12px !important;
   border-radius: 8px !important;
 }
-html[data-theme=light] body .eg-chip.basis-unstated { border-color: #9aa3b0 !important; color: #5b6472 !important; }
+/* THE LIGHT THEME FLIPS A NEUTRAL'S LIGHTNESS (theme.ts, mapColor: for s<0.28, nl = 1 - l), so a mid grey authored for
+   dark mode comes back as a mid grey on a light background - readable but weak. A neutral authored LIGHT lands dark after
+   the flip, which is how every other neutral on the page gets its light-theme value. So the chip's light-theme source is
+   light and its result is dark. Verified by pixel in both themes, not by reading the rule. */
+html[data-theme=light] body .eg-chip.basis-unstated { border-color: #c9ced6 !important; color: #d7dbe2 !important; }
 /* The row it sits in: full width is right for a line of text above the figures, but it must not read as a row of the
    page's drawer list, so it has no background, no border of its own, and it sits tight under the block's top edge. */
 .basis-row { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
