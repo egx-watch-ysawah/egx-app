@@ -1,6 +1,6 @@
 {
  "price_session": "2026-12-28",
- "generated_utc": "2026-12-28T16:22:05Z",
+ "generated_utc": "2026-12-28T23:27:51Z",
  "source": "TradingView scanner egypt/scan (single source, not cross-checked, reuse terms unverified)",
  "expected_session": "2026-12-28",
  "up_to_date": true,
@@ -222,7 +222,7 @@
    "quality_reason": null,
    "pe_secondary": false,
    "note": "The feed has no own P/E for this stock.",
-   "card_price_note": "card price 0.308 on 2026-12-27; this row is the live scan session 2026-12-28"
+   "card_price_note": "card price 0.309 on 2026-12-28; this row is the live scan session 2026-12-28"
   },
   "COMI": {
    "group": "Regional Banks",
@@ -6195,14 +6195,14 @@
    "quality_reason": null,
    "pe_secondary": false,
    "note": "The feed has no own P/E for this stock.",
-   "card_price_note": "card price 1.32 on 2026-12-27; this row is the live scan session 2026-12-28"
+   "card_price_note": "card price 1.32 on 2026-12-28; this row is the live scan session 2026-12-28"
   },
   "DTPP": {
    "group": "Packaging (4-name group)",
    "feed_industry": "Containers/Packaging",
    "price_session": "2026-12-28",
    "price": 53.37,
-   "pb": 3.99,
+   "pb": 3.96,
    "pe": null,
    "n_pb": 3,
    "median_pb": 1.43,
@@ -6232,7 +6232,7 @@
    "quality_reason": null,
    "pe_secondary": false,
    "note": "The feed has no own P/E for this stock.",
-   "card_price_note": "card price 53.82 on 2026-12-27; this row is the live scan session 2026-12-28"
+   "card_price_note": "card price 53.37 on 2026-12-28; this row is the live scan session 2026-12-28"
   },
   "RUBX": {
    "group": "Packaging (4-name group)",
@@ -6270,5 +6270,5 @@
    "card_price_note": "card price 13.55 on 2026-12-16; this row is the live scan session 2026-12-28"
   }
  },
- "checked_utc": "2026-12-28T16:22:05Z"
+ "checked_utc": "2026-12-28T23:27:51Z"
 }
