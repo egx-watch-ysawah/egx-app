@@ -51,6 +51,10 @@ export type CapRec = {
 };
 
 const one = (v: number) => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
+// ONE NUMBER, ONE STRING (main, 28 December 2026): the face and the card's own drawer printed 13.1 beside ١٣٫٠٧,
+// two strings for one figure, and the reader was left to do the rounding. A record that says how many decimals its
+// ratios carry gets them on the face; every other card keeps the single decimal until the shape is agreed and this
+// goes across all of them. The precision rule was already in this file - it just sat on the other formatter.
 // the figure keeps the precision the record carries: 91.1 US$ million is not 91
 const num = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2 });
 
@@ -287,6 +291,9 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
   // numerator and say what it is in numerator_ar. Reading only the old name refused a record that carried the number.
   const roceNum = (r: any): number | null => typeof r?.operating_profit === 'number' ? r.operating_profit
     : typeof r?.numerator === 'number' ? r.numerator : null;
+  const pilot = (rec as any).shape_pilot === true;
+  const dp = (rec as any).ratio_precision === 2 ? 2 : 1;
+  const pct = (v: number) => (v > 0 ? '+' : '') + v.toFixed(dp) + '%';
   const roceRepro = (r: any): boolean => { const n = roceNum(r); return !!r && typeof r.value === 'number'
     && n !== null && typeof r.capital_employed === 'number' && r.capital_employed !== 0
     && Math.abs((n / r.capital_employed) * 100 - r.value) <= 0.06; };
@@ -303,41 +310,55 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
   const fcfPending = !!fcf && (fcf.pending === true || (!fcfRefused && fcf.value == null && !!fcfReason));
   const fcfValue = fcf && !fcfRefused && !fcfPending && typeof fcf.value === 'number' && Number.isFinite(fcf.value) ? fcf.value : null;
   return (
-    <section className="cr" data-capital-returns={code} aria-label="العائد على رأس المال المستخدم والتدفق النقدي الحر">
+    <section className="cr" data-capital-returns={code} data-shape={pilot ? 'pilot' : undefined} aria-label="العائد على رأس المال المستخدم والتدفق النقدي الحر">
       <VerdictChip rec={rec} />
       {arOnly((rec as any).warning_ar) ? <div className="cr-warn" data-warning="1"><b>تحفظ المراجع:</b> {arOnly((rec as any).warning_ar)}</div> : null}
       {capital ? (
         <div className="cr-row" data-row={capitalLimb}>
+          {/* THE PILOT SHAPE IS GATED BY THE RECORD (main, 28 December 2026: "ADCI only. The other 226 wait for me to tell
+              you."). shape_pilot is what makes this card the pilot; a record without it renders the row exactly as it did
+              before - value first, label after, the prior chip and the caption inside the value cell. Take the flag off
+              and the new shape goes across every ratio card. */}
+          {pilot ? <div className="cr-lab">{capitalLabel}</div> : null}
           <div className="cr-val">
             {roceRefused ? <Refusal reason={roceReason} limb={capitalLimb} /> : (
               <>
-                <Chip bad={typeof capital.value === 'number' && capital.value < 0}><Num>{one(capital.value as number)}</Num></Chip>
-                {typeof capital.prior === 'number' && Number.isFinite(capital.prior) ? <Chip muted>قبل <Num>{one(capital.prior)}</Num></Chip> : null}
-                {pend ? <small className="cr-cap">الفترة المقارنة: {pend}.</small> : null}
+                <Chip bad={typeof capital.value === 'number' && capital.value < 0}><Num>{pct(capital.value as number)}</Num></Chip>
+                {/* THE PRIOR COMES OFF THE FACE (Youssef, 28 December 2026, through main: «ماشي»). It is not lost: the
+                    drawer's مقارنة row carries ١٣٫٠٧٪ نفس الفترة السنة اللي فاتت, and the record keeps roce.prior. The
+                    face is label + figure + arrow on one line, the same shape as the FCF line. */}
+                {!pilot && typeof capital.prior === 'number' && Number.isFinite(capital.prior) ? <Chip muted>قبل <Num>{pct(capital.prior)}</Num></Chip> : null}
+                {!pilot && pend ? <small className="cr-cap">الفترة المقارنة: {pend}.</small> : null}
               </>
             )}
           </div>
-          <div className="cr-lab">{capitalLabel}</div>
-          {/* The arrow is a child of the ROW, not of the value cell: an open drawer then takes a full line of the row
-              and pushes everything under it down. Inside the cell it could only push the cell's own width. */}
+          {/* THE ARROW SITS BESIDE THE NUMBER, ON THE SAME LINE. It is still a child of the ROW so an open drawer takes a
+              full line and pushes the page down; the caption no longer sits between the figure and the arrow and shoves
+              it onto a line of its own. On the pilot the row is a grid with a fixed last column, so the two arrows line
+              up with each other instead of following their figures. */}
           {roceRefused ? null : <Arrow rec={rec} limb={capitalLimb} />}
+          {pilot && !roceRefused && pend ? <small className="cr-cap">الفترة المقارنة: {pend}.</small> : null}
+          {pilot ? null : <div className="cr-lab">{capitalLabel}</div>}
         </div>
       ) : null}
       {fcf ? (
         <div className="cr-row" data-row="fcf">
+          {pilot ? <div className="cr-lab">التدفق النقدي الحر</div> : null}
           <div className="cr-val">
             {fcfRefused ? <Refusal reason={fcfReason} limb="fcf" unitRefused={(fcf as any).unit_refused === true} /> : fcfPending ? <Pending reason={fcfReason} /> : (
               <>
                 <Chip bad={fcfValue != null && fcfValue < 0}>
                   <Num>{fcfValue != null ? num(fcfValue) : ''}{unitAr(unit) ? ' ' + unitAr(unit) : ''}</Num>
                 </Chip>
-                {pend ? <small className="cr-cap">منتهية {pend}.</small> : null}
-                <FcfBar value={fcfValue as number} ocf={fcf.ocf} capex={fcf.capex} />
+                {!pilot && pend ? <small className="cr-cap">منتهية {pend}.</small> : null}
+                {!pilot ? <FcfBar value={fcfValue as number} ocf={fcf.ocf} capex={fcf.capex} /> : null}
               </>
             )}
           </div>
-          <div className="cr-lab">التدفق النقدي الحر</div>
           {fcfRefused || fcfPending ? null : <Arrow rec={rec} limb="fcf" />}
+          {pilot && !fcfRefused && !fcfPending && pend ? <small className="cr-cap">منتهية {pend}.</small> : null}
+          {pilot && !fcfRefused && !fcfPending ? <FcfBar value={fcfValue as number} ocf={fcf.ocf} capex={fcf.capex} /> : null}
+          {pilot ? null : <div className="cr-lab">التدفق النقدي الحر</div>}
         </div>
       ) : null}
       {/* THE PROSE DRAWER IS GONE (28 December 2026). It was one arrow over a block of paragraphs: the number repeated

@@ -71,12 +71,20 @@ def verdict(rec, missing):
 def arrow(rec, missing):
     """Every number the record carries needs its three one-line answers, tagged with which number it belongs to."""
     notes = [str(x) for x in (rec.get('drawer_notes') or [])]
+    why = rec.get('why') if isinstance(rec.get('why'), dict) else {}
     for k in NUMBERS:
         b = rec.get(k) or {}
         if not (isinstance(b.get('value'), (int, float)) or b.get('refused')):
             continue
+        # THE STRUCTURED BLOCK IS THE ONE WRITER (main, 28 December 2026: "do not leave two writers of one record's
+        # numbers"). Where a record carries why[limb].short, that is what the card draws and therefore what this check
+        # must read; the tagged prose stays as the fallback for the records that predate it. Reading the frozen copy
+        # let a stale line pass a check while the page drew something else.
+        entry = why.get(k) if isinstance(why.get(k), dict) else {}
+        short = [str(x) for x in (entry.get('short') or [])]
+        src = short if short else notes
         for p in ARROW_PREFIX:
-            if not any(n.strip().startswith(p) for n in notes):
+            if not any(n.strip().startswith(p) for n in src):
                 missing.append('arrow: %s has no «%s» line' % (k, p))
 
 

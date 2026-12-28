@@ -183,6 +183,26 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 /* العائد على رأس المال المستخدم والتدفق النقدي الحر: a chip and a muted prior chip for the ratio, and a bar whose
    full length is the free-cash-flow figure, zero marked at the right edge, growing leftwards (main, 28 December 2026). */
 .cr { margin-top: 12px; padding-top: 10px; border-top: 1px solid #1e252f; }
+/* NO INNER BOXES ON THIS CARD (main, 28 December 2026) - AND ONLY THIS CARD: every rule below is scoped to the pilot
+   record (shape_pilot), because main's instruction is "ADCI only, the other 226 wait". A record without the flag keeps
+   the old row, the old chips and the old 12px track exactly as they are.: "The FCF -91,813,822 is currently a red box. Colour yes, box no.
+   It is a figure, set as a figure." The figure loses its border and fill and keeps its colour; the arrow control loses
+   its box and keeps its 44px tap target; the drawer panel loses its box so the surface behind it is the only surface. */
+.cr[data-shape="pilot"] .cr-row { display: grid; grid-template-columns: minmax(0,1fr) auto 44px; align-items: center; column-gap: 8px; row-gap: 2px; }
+/* THE LABEL IS THE THING THAT GIVES WAY, AND ONLY IT (main, 28 December 2026: one line per row, the arrow beside it,
+   nothing silently reflowed). Its own nowrap made it overrun the figure and print «المستخدم+5.88%» - a label that
+   overflows its column is worse than a label that wraps. The figure and the arrow never move. */
+.cr[data-shape="pilot"] .cr-row > .cr-lab { white-space: normal; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+.cr[data-shape="pilot"] .cr-row > .cr-cap, .cr[data-shape="pilot"] .cr-row > .cr-bar { grid-column: 1 / -1; }
+.cr[data-shape="pilot"] .cr-arrow[open] { grid-column: 1 / -1; }
+.cr[data-shape="pilot"] .cr-chip { border: 0; background: transparent; padding: 0; min-height: 0; border-radius: 0; font-size: 15px; font-weight: 700; }
+.cr[data-shape="pilot"] .cr-chip.cr-muted { font-size: 13px; font-weight: 600; }
+.cr[data-shape="pilot"] .cr-arrow > summary, .cr[data-shape="pilot"] .cr-arrow2 > summary { border: 0; background: transparent; }
+.cr[data-shape="pilot"] .cr-arrow2 > summary { padding: 0; min-height: 32px; }
+.cr[data-shape="pilot"] .cr-arrow-b { border: 0; background: transparent; padding: 0; }
+.cr[data-shape="pilot"] .cr-track { height: 8px; border-radius: 4px; }
+.cr[data-shape="pilot"] .cr-seg { border-radius: 0; }
+.cr[data-shape="pilot"] .cr-zero { top: -1px; height: 10px; }
 .cr-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 0; }
 .cr-lab { flex: 1 1 auto; text-align: right; }
 .cr-val { flex: 0 1 auto; }
@@ -241,18 +261,44 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 .cr-arrow[open] { flex-basis: 100%; display: block; }
 .cr-arrow[open] > .cr-arrow-b { margin-top: 6px; max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 420px) { .cr-arrow-l { font-size: 12px; line-height: 1.55; } }
-/* THE FACE: THREE ROWS OF FIGURES (Youssef, 28 December 2026: «حلو بس الشكل بدائي اوي», and his rule that everything
-   becomes figures rather than piled-up prose). One row per question, a coloured edge and a mark so the eye sorts them
-   before reading, and the figures set in their own weight so a number can be taken without its sentence. */
+/* THE CARD'S ROWS ARE THE HOME PAGE'S ROWS (main, 28 December 2026: «بتكلم ع الشكل مش الكلام»). Same three-column
+   grid as .hp-r, same surface (#111822, 1px #1e252f, 12px radius, 9px 12px), same type scale as .hp-n and .hp-v, same
+   8px track at 4px radius. The measure column is empty where a row has nothing to measure: a bar drawn to fill a column
+   would be decoration, and the home page's bar means something on every row that carries one. */
 .why-grid { display: grid; gap: 6px; }
-.why-row { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: start; padding: 7px 9px; border-radius: 9px; background: #0e161e; border: 1px solid #1b2530; border-inline-start-width: 3px; }
-.why-row.why-m { border-inline-start-color: #4a8fd6; }
-.why-row.why-a { border-inline-start-color: #d6a44a; }
-.why-row.why-c { border-inline-start-color: #57b98a; }
-.why-mark { font-size: 10px; line-height: 17px; text-align: center; color: #8d97a5; }
-.why-body { font-size: 12.5px; line-height: 1.55; color: #b9c2ce; }
-.why-num { font-size: 15px; font-weight: 700; color: #eef2f7; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.why-num.why-num-1 { font-size: 17px; color: #ffffff; }
+/* ONE SURFACE, NO INNER BOXES (main, 28 December 2026: "the home page has NO BOXES. Flat rows on one surface, a
+   hairline between them, a label, a figure"). The three face lines are no longer three cards with gaps: the group is a
+   single #111822 surface at 12px radius, and a row inside it is a flat block with a 1px hairline between rows, full
+   bleed to the padding edge. Nothing else boxes. */
+.why-grid-face { display: block !important; gap: 0; background: #111822; border: 1px solid #1e252f; border-radius: 12px; padding: 2px 12px; }
+.why-row.hp-r { display: flex !important; align-items: baseline; padding: 9px 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; white-space: nowrap; }
+.why-grid-face .why-row + .why-row { border-top: 1px solid #1e252f !important; }
+/* ONE LINE PER ROW (main, 28 December 2026): the label and its sentence read as one line, right to left in one flow,
+   instead of the label alone at the right with the sentence starting further in below it. Nothing wraps and nothing
+   shrinks to fit: a row that does not fit is measured and reported, not silently reflowed. */
+.why-n { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; white-space: nowrap; }
+.why-n b { font-size: 12.5px; color: #edeef0; white-space: nowrap; }
+.why-n small { font-size: 12px; color: #cfd6e0; line-height: 1.5; display: inline; margin: 0; white-space: nowrap; }
+/* THE FIGURE, IN THE HOME PAGE'S TREATMENT: tabular numerals, one step larger, the weight of .hp-v - set inside its own
+   sentence, so no number moves and none changes. */
+.why-num { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 13px; color: #edeef0; }
+.why-b { display: block; width: 100%; min-width: 40px; height: 8px; background: #0b0f12; border-radius: 4px; }
+.why-v { font-size: 13px; font-weight: 700; text-align: end; color: #edeef0; white-space: nowrap; }
+.why-num { font-variant-numeric: tabular-nums; }
+.why-num.why-num-1 { color: #ffffff; }
+.why-detail { padding: 6px 2px; font-size: 12px; line-height: 1.6; color: #b9c2ce; }
+.why-detail b { color: #edeef0; margin-inline-end: 4px; }
+/* THE MEASURE BAR, IN THE HOME PAGE'S OWN LANGUAGE (main, 28 December 2026): the same 8px track and 4px radius as the
+   home page's .hp-b, a fill whose LENGTH is the value, and the threshold marked as a line on the track - so the reader
+   sees where the figure sits against the bar before reading it. A track that reads half full beside 5.88 against 11.25
+   would say the opposite of what it means, which is why the threshold is drawn and not implied. */
+.cr-thr { position: relative; margin: 2px 0 10px; padding-inline-end: 84px; }
+.cr-thr-t { display: block; height: 8px; background: #0b0f12; border-radius: 4px; overflow: hidden; }
+.cr-thr-f { display: block; height: 100%; border-radius: 4px; }
+.cr-thr-k { position: absolute; top: -3px; width: 2px; height: 14px; background: #e6e9ee; border-radius: 1px; }
+.cr-thr-l { position: absolute; inset-inline-end: 0; top: -4px; font-size: 11px; color: #a5aab2; white-space: nowrap; }
+/* The weight line: the one sentence that says what the verdict rests on, in the home page's own note type. */
+.cr-wt { margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: #a5aab2; }
 /* One line per row at phone width: the face is three glances, not three paragraphs. A line past the budget is cut here
    and refused by the coverage gate, so it goes back to the writer rather than stretching the card. */
 @media (max-width: 420px) {

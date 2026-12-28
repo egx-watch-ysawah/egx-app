@@ -91,33 +91,70 @@ function bodyOf(line: string): string {
   t = t.replace(/^\([^)]*\)\s*[:：]?\s*/, '');
   return t.trim();
 }
-function figures(t: string): React.ReactNode[] {
-  const out: React.ReactNode[] = [];
-  let rest = t; let n = 0;
+function split(t: string): { text: string; nums: string[] } {
+  const nums: string[] = [];
+  let rest = t; let text = '';
   for (;;) {
     const m = NUM.exec(rest);
-    if (!m || m.index === undefined) { if (rest) out.push(<span key={'t' + n}>{rest}</span>); break; }
-    const before = rest.slice(0, m.index);
-    if (before) out.push(<span key={'t' + n}>{before}</span>);
-    out.push(<bdi key={'n' + n} className={'why-num' + (n === 0 ? ' why-num-1' : '')}>{m[1] + (m[2] ? m[2].trim() : '')}</bdi>);
-    n++;
+    if (!m || m.index === undefined) { text += rest; break; }
+    text += rest.slice(0, m.index);
+    nums.push(m[1] + (m[2] ? m[2].trim() : ''));
     rest = rest.slice(m.index + m[0].length);
     if (!rest) break;
   }
+  return { text: text.replace(/\s+/g, ' ').trim(), nums };
+}
+const NUMG = new RegExp(NUM.source, 'g');
+// THE FIGURE STAYS WHERE THE SENTENCE PUT IT (main, 28 December 2026): the number is set in the home page's figure
+// treatment - tabular numerals, one step up, the weight of .hp-v - without moving out of the words that explain it.
+// Pulling it into a column reordered it and broke the sentence; this only changes how it is set.
+function markNums(s: string) {
+  const out: Array<string | JSX.Element> = [];
+  let last = 0; let m: RegExpExecArray | null;
+  NUMG.lastIndex = 0;
+  while ((m = NUMG.exec(s)) !== null) {
+    if (!m[0]) { NUMG.lastIndex++; continue; }
+    if (m.index > last) out.push(s.slice(last, m.index));
+    out.push(<span key={m.index} className="why-num">{m[0]}</span>);
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) out.push(s.slice(last));
   return out;
 }
 function Rows({ lines, face }: { lines: string[]; face?: boolean }) {
   return (
     <div className={'why-grid' + (face ? ' why-grid-face' : '')}>
-      {lines.map((l, i) => { const k = kindOf(l); return (
-        <div key={i} className={'why-row ' + k.cls} data-why-row={k.key} data-why-len={bodyOf(l).length}>
-          <span className="why-mark" aria-hidden="true">{k.mark}</span>
-          <span className="why-body">{figures(bodyOf(l))}</span>
-        </div>
-      ); })}
+      {lines.map((l, i) => {
+        const k = kindOf(l);
+        // THE FACE IS THE GRID; التفصيل IS NOT. A detail line carries many figures, and a 72px figure column turns them
+        // into a stack of one number per line - three detail rows measured 1102, 1516 and 1372 pixels tall. The grid is
+        // the shape of a glance, not of a paragraph: the detail keeps its sentence.
+        if (!face) {
+          return (
+            <div key={i} className="why-detail" data-why-row={k.key}>
+              <b>{k.prefix}</b> <span>{bodyOf(l)}</span>
+            </div>
+          );
+        }
+        // THE SENTENCE STAYS A SENTENCE. Pulling the figures out of it and setting them in the last column reordered
+        // them and broke the words («٩٠٫٥٥٫٨٨٪» and «على مليون رأس مال»), because an Arabic sentence's figures sit where
+        // the sentence puts them and bidi does not survive being moved. So the face takes the home page's SURFACE and
+        // type scale and keeps the line intact; the figure column is empty on these rows for the same reason the bar is
+        // - there is nothing there that a column can carry without cutting the words.
+        const { text } = split(bodyOf(l));
+        // THE HOME PAGE'S ROW, SHAPE ONLY (main, 28 December 2026): name and its small line, an empty measure column
+        // where there is nothing to measure, and the figure at the end. Same words, same numbers, new positions - no
+        // bar invented for a row that has nothing to measure.
+        return (
+          <div key={i} className="hp-r why-row" data-why-row={k.key} data-why-len={bodyOf(l).length}>
+            <span className="why-n"><b>{k.prefix}</b><small><bdi>{markNums(bodyOf(l))}</bdi></small></span>
+          </div>
+        );
+      })}
     </div>
   );
 }
+
 
 export function Arrow({ rec, limb }: { rec: WhyRec; limb: string }) {
   const { short, full, optedIn } = whyLines(rec, limb);
