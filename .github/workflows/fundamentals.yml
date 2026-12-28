@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Pull scanner fundamentals
         run: python3 scripts/fundamentals.py 100 fundamentals.json scripts/symbols.txt
+      - name: Apply the recorded corrections over the fetched mirror
+        run: python3 scripts/apply_corrections.py fundamentals.json fairvalue/mirror_corrections.json
       - name: Commit if changed
         id: push
         run: |

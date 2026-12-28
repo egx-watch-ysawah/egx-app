@@ -695,12 +695,22 @@
    "label": "مراجَع",
    "market_cap": 7515497633,
    "name": "Bonyan for Development and Trade",
+   "overrides": {
+    "shares": {
+     "applied_at": "2026-12-28",
+     "source": "EGX board/shareholder structure form, 14 October 2026: current 1,874,843,549 against previous 1,704,403,226; 1-for-10 bonus registered 13 July 2026 (1,704,403,226 + 170,440,323)",
+     "source_date": "2026-10-14",
+     "value": 1874843549,
+     "vendor_value": 1912340500,
+     "why": "The vendor figure 1,912,340,500 matches no date: Q2 (30 June) was 1,704,403,226 and the post-bonus count from 13 July is 1,874,843,549. See docs/KNOWN_DEFECTS.md."
+    }
+   },
    "period": "2026-Q2",
    "price": 4.15,
    "release_date": null,
    "reviewed": true,
    "sector": "Finance",
-   "shares": 1912340500,
+   "shares": 1874843549,
    "source": "TradingView scanner (غير رسمي)",
    "template": "real_estate"
   },
