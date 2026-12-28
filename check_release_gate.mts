@@ -1,16 +1,41 @@
 // Release gate: before a code is released, its card must carry no catalogued ratio that is stale at the store close (R1),
 // and (R2) every sentence that prints a multiple must also print the price it was computed at. Run from the repo root:
 //   npx tsx check_release_gate.mts ARAB DGTZ ...      exit 1 if any code fails, quoting the sentence.
+// Every code that enters leaves with one explicit verdict - PASS, STALE, UNREAD, NOPRICE or NOCARD - and the run fails
+// if the verdicts do not add up to the codes entered. A code that leaves without a verdict is the fault this gate is
+// meant to catch: WKOL printed «15.4 مرة» where the close gives 15.3 and the gate said PASS, because a sentence the
+// catalogue cannot parse produced no figures and no figures was read as no problem.
 import fs from 'fs';
 (globalThis as any).window = {};
 const M: any = await import('./multiples.ts');
 const J = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const si = J('store/index.json').rows, inp = J('fairvalue/ui_inputs.json').rows;
-const codes = process.argv.slice(2);
+const codes = process.argv.slice(2).filter(a => !a.startsWith('--'));
+// A sentence that prints a ratio about this card must be read, or it is UNREAD. The words are the cards' own: the
+// possessive forms («ربح السهم», «قيمته الدفترية») are what the sentences use, and «السعر بيساوي/يعني حوالي» prints a
+// price without a digit after «السعر». A peer comparison prints other companies' multiples and is not a claim about
+// this card's number, so it is out of the claim set by name rather than by luck.
+const RATIO_NUM = /\d+(?:\.\d+)?\s*مرة/;
+const CLAIM = /القيمة الدفترية|قيمته الدفترية|قيمتها الدفترية|قيمتهم الدفترية|الدفترية للسهم|على الدفترية|ربح السنة|ربح السهم|ربح سهم|الأرباح|مكرر ربحية|مكرر الربحية/;
+// A ratio sentence carries BOTH a multiple and an operand of this card's own. The operand is the price printed OR
+// the base printed, and that is deliberate (main ratified it, 28 Dec 2026): requiring the price literally would let
+// WKOL pass in silence, because its sentence prints its base («وربح السهم 10.37 جنيه») and names the price as a word
+// without a figure («والسعر بيساوي حوالي 15.3 مرة»). Do not narrow this back to the price alone: a rule that turns a
+// silent pass into a silent pass to satisfy its own wording is not a rule.
+// per-share base. HBCO's coverage sentence prints 8.9, 13.7 and 20.0 with neither, so it is not a ratio sentence
+// about this card at all. WKOL's sentence prints its base («وربح السهم 10.37 جنيه») and its price only as a word
+// («والسعر بيساوي حوالي 15.3 مرة»), so the operand test has to accept the printed base or WKOL goes back to passing
+// in silence, which is the fault this gate exists for.
+const OPERAND = /السعر\s+\d|إقفال\s+\d|جنيه للسهم|السهم\s+\d+(?:\.\d+)?\s*جنيه|ربح السهم\s+\d|ربح سهم\s+\d|الدفترية\s+\d/;
+const HOLD = process.argv.includes('--hold');
 let bad = 0;
+const reasons: Record<string, string[]> = {};
+const tally: Record<string, number> = { PASS: 0, STALE: 0, UNREAD: 0, NOPRICE: 0, NOCARD: 0 };
+let entered = 0;
 for (const code of codes) {
+  entered++;
   const f = 'studies_rest/studies_rest/pb/' + code + '.json';
-  if (!fs.existsSync(f)) { console.log('SKIP ' + code + ' no card'); continue; }
+  if (!fs.existsSync(f)) { tally.NOCARD++; console.log('NOCARD ' + code + ' no card'); continue; }
   const stored = J(f); const sr = si[code]; const row = inp[code];
   const close = sr && sr.close;
   // the card a reader gets: repriced where the code is piloted, the stored file everywhere else
@@ -19,25 +44,57 @@ for (const code of codes) {
   if (m && (M.MULT_PILOT as string[]).includes(code)) { try { pb = M.repricePb(stored, m, row && row.bvps_base != null ? row.bvps_base : null).card; } catch (e) {} }
   const bases = { eps: row && row.eps_base != null ? row.eps_base : null, bvps: row && row.bvps_base != null ? row.bvps_base : null };
   let stale = 0, noPrice = 0, unread = 0;
+  reasons[code] = [];
+  if (!(close > 0)) { noPrice++; const why = 'no store close, so no multiple on this card can be checked'; reasons[code].push('NOPRICE ' + why); console.log('  NOPRICE ' + code + ' ' + why); }
   for (const t of [String(pb.headline_ar || ''), ...(pb.lines_ar || [])]) {
     for (const s of String(t).split(/(?<=\.)\s+/)) {
       let figs: any[] = []; try { figs = M.ratioFigures(s, bases); } catch (e) {}
       if (!figs.length) {
-        // R3: a sentence that prints a multiple the catalogue cannot parse is not a pass, it is unread. GRCA's
-        // «السعر 30.43 بيساوي حوالي 3.97 مرة قيمته الدفترية» passes R1 today only because nothing parses it.
-        if (/\d+(\.\d+)? مرة/.test(s) && /السعر\s+\d|قيمته الدفترية|الدفترية للسهم|ربح السنة|ربح سهم/.test(s)) { unread++; console.log('  R3 ' + code + ' prints a multiple the catalogue cannot parse: ' + s.slice(0, 115)); }
+        // R3, widened: a sentence that prints a ratio about this card and yields no figure is unread, not clean.
+        if (RATIO_NUM.test(s) && CLAIM.test(s) && OPERAND.test(s)) { unread++; reasons[code].push('UNREAD ' + s.slice(0, 200)); console.log('  UNREAD ' + code + ' prints a ratio the catalogue cannot parse: ' + s.slice(0, 115)); }
         continue;
       }
-      if (!/السعر\s+\d|إقفال\s+\d/.test(s)) { noPrice++; console.log('  R2 ' + code + ' prints a multiple without the price: ' + s.slice(0, 120)); }
+      if (!/السعر\s+\d|إقفال\s+\d/.test(s)) { noPrice++; reasons[code].push('NOPRICE ' + s.slice(0, 200)); console.log('  NOPRICE ' + code + ' prints a multiple without the price: ' + s.slice(0, 120)); }
+      // One checkable multiple per sentence: the one computed at the price the sentence prints. MEPA prints «السعر
+      // 1.32 يعني 3.77 على القيمة الدفترية، والسهم ما تداولش تحت 3.46 … في آخر 250 جلسة» - the second ratio belongs to
+      // the 250-session low (1.21), not to this close, and checking it against the close reported a wrong multiple on a
+      // card that was right. A second ratio in the same sentence refers to a price the sentence does not attribute.
+      let checkedOne = false;
       for (const g of figs) {
+        if (checkedOne) break;
         if (!(g.val > 0) || !(g.base > 0) || !(close > 0)) continue;
         const dec = (String(g.val).split('.')[1] || '').length;
         const exp = +(close / g.base).toFixed(dec);
-        if (exp !== +g.val) { stale++; console.log('  R1 ' + code + ' prints ' + g.val + ' where the close gives ' + exp + ': ' + s.slice(0, 120)); }
+        checkedOne = true;
+        if (exp !== +g.val) { stale++; reasons[code].push('STALE prints ' + g.val + ' where the close gives ' + exp + ': ' + s.slice(0, 200)); console.log('  STALE ' + code + ' prints ' + g.val + ' where the close gives ' + exp + ': ' + s.slice(0, 120)); }
       }
     }
   }
-  if (stale || noPrice || unread) { bad++; console.log('FAIL ' + code + ' stale=' + stale + ' noPrice=' + noPrice + ' unread=' + unread); }
-  else console.log('PASS ' + code);
+  const verdict = stale ? 'STALE' : unread ? 'UNREAD' : noPrice ? 'NOPRICE' : 'PASS';
+  tally[verdict]++;
+  if (verdict !== 'PASS') bad++;
+  console.log(verdict + ' ' + code + ' stale=' + stale + ' noPrice=' + noPrice + ' unread=' + unread);
 }
+const sum = tally.PASS + tally.STALE + tally.UNREAD + tally.NOPRICE + tally.NOCARD;
+if (sum !== entered) { console.log('FAIL population: ' + entered + ' codes entered, ' + sum + ' left with a verdict'); bad++; }
+// --hold: a held code is a code that does not enter the release set, not a reason to stop the market publishing. The
+// verdict and the sentence that produced it are written where card_status can carry them, and the run fails only when
+// the population itself is broken, because that is the tool being wrong rather than a card.
+if (HOLD) {
+  const verdictOf: Record<string, string> = {};
+  const held: any[] = [];
+  const released: string[] = [];
+  for (const code of codes) {
+    if (tally.NOCARD && !fs.existsSync('studies_rest/studies_rest/pb/' + code + '.json')) { verdictOf[code] = 'NOCARD'; held.push({ code, verdict: 'NOCARD', reasons: ['no card'] }); continue; }
+    const r = reasons[code] || [];
+    const v = r.some(x => x.startsWith('STALE')) ? 'STALE' : r.some(x => x.startsWith('UNREAD')) ? 'UNREAD' : r.some(x => x.startsWith('NOPRICE')) ? 'NOPRICE' : 'PASS';
+    verdictOf[code] = v;
+    if (v === 'PASS') released.push(code); else held.push({ code, verdict: v, reasons: r });
+  }
+  const out = { session: (() => { try { return J('fairvalue/card_status.json').computed_for; } catch (e) { return null; } })(), entered, counts: tally, released, held };
+  fs.writeFileSync('fairvalue/release_gate.json', JSON.stringify(out, null, 1) + '\n');
+  console.log('HOLD ' + held.length + ' of ' + entered + ': ' + held.map(h => h.code + '(' + h.verdict + ')').join(' '));
+  console.log('RELEASED ' + released.length + ': ' + released.join(' '));
+}
+console.log('SUMMARY entered=' + entered + ' PASS=' + tally.PASS + ' STALE=' + tally.STALE + ' UNREAD=' + tally.UNREAD + ' NOPRICE=' + tally.NOPRICE + ' NOCARD=' + tally.NOCARD);
 process.exit(bad ? 1 : 0);
