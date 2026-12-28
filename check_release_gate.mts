@@ -27,6 +27,16 @@ const CLAIM = /القيمة الدفترية|قيمته الدفترية|قيم�
 // («والسعر بيساوي حوالي 15.3 مرة»), so the operand test has to accept the printed base or WKOL goes back to passing
 // in silence, which is the fault this gate exists for.
 const OPERAND = /السعر\s+\d|إقفال\s+\d|جنيه للسهم|السهم\s+\d+(?:\.\d+)?\s*جنيه|ربح السهم\s+\d|ربح سهم\s+\d|الدفترية\s+\d/;
+// A MULTIPLE BELONGS TO THIS CARD ONLY WHEN ITS OPERAND IS THIS CARD'S. ABUK was failed on «المقارنة بمجموعة النشاط
+// في بيانات السوق … المالية والصناعية المصرية 4.60 مرة القيمة الدفترية»: the sentence is right, 4.60 is another
+// company's multiple, and the gate read it as ABUK's and reported STALE against ABUK's own 3.3 - a false accusation,
+// which is worse than a miss because it names a card that is correct. The same fault appeared this morning in the
+// page parser and will appear in the next tool that reads sentences: a figure in a sentence is not a figure about the
+// subject until something in the sentence says it is. So a sentence that names a peer set, the market or another
+// company's list, and prints no price of this card's own, is not a claim about this card and is left out entirely -
+// not failed, not counted as unread, not counted as NOPRICE.
+const PEER_SENTENCE = /مقارنة بمجموعة|مجموعة النشاط|الشركات المقارنة|بيانات السوق|من غير السهم نفسه|شركات\s*:|الأقران/;
+const OWN_PRICE = /السعر\s+\d|إقفال\s+\d/;
 const HOLD = process.argv.includes('--hold');
 let bad = 0;
 const reasons: Record<string, string[]> = {};
@@ -48,6 +58,7 @@ for (const code of codes) {
   if (!(close > 0)) { noPrice++; const why = 'no store close, so no multiple on this card can be checked'; reasons[code].push('NOPRICE ' + why); console.log('  NOPRICE ' + code + ' ' + why); }
   for (const t of [String(pb.headline_ar || ''), ...(pb.lines_ar || [])]) {
     for (const s of String(t).split(/(?<=\.)\s+/)) {
+      if (PEER_SENTENCE.test(s) && !OWN_PRICE.test(s)) continue;  // a peer list, not this card's claim
       let figs: any[] = []; try { figs = M.ratioFigures(s, bases); } catch (e) {}
       if (!figs.length) {
         // R3, widened: a sentence that prints a ratio about this card and yields no figure is unread, not clean.
