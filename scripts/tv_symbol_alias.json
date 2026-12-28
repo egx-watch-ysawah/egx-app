@@ -1,0 +1,10 @@
+{
+ "note": "The feed symbol for a code when the code is not the symbol the feed carries. A lookup, not a merge: one entry per code, each with the date it was verified, and a code with no entry is its own symbol. A caller that uses an entry prints that it did, so a rename shows up in the run log instead of being absorbed.",
+ "aliases": {
+  "AIH": {
+   "symbol": "AIHC",
+   "verified": "2026-12-28",
+   "evidence": "the feed returns symbol error for EGX:AIH and carries EGX:AIHC with a 2026-12-28 bar (close 0.801); the code's own disclosures are filed under AIHC - studies_rest/studies_rest/pb/AIH.json cites foudalens /disclosures/AIHC.CA/ for its financial statement and board minutes"
+  }
+ }
+}
