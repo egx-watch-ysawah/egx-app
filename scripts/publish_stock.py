@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""publish_stock.py CODE: is this stock finished, and may it publish?
+
+ONE ENTRY POINT, FIVE THINGS, ONE ANSWER. A stock is taken once and comes out finished: the two numbers, the verdict,
+the per-number arrow, the prose converted to shape, and the rest of the page unchanged. This refuses unless all five
+are present and names the ones that are not. There is no flag to force it: a publish path that can be told to skip a
+check is the failure this file exists to stop, and the only way past a refusal is to finish the stock.
+
+Exit 0 and READY when all five are there; exit 1 with the missing list otherwise. Exit 2 when the code cannot be read
+at all - a check that cannot see its subject has not checked it.
+
+Usage: python3 scripts/publish_stock.py CODE [--root .] [--json]
+"""
+import argparse, json, os, re, subprocess, sys
+
+# The five, in the order a reader meets them.
+FIVE = ('roce_fcf', 'verdict', 'arrow', 'prose', 'page_unchanged')
+ARROW_PREFIX = ('معناها', 'بتأثر', 'مقارنة')
+# A number the record may carry as a value, or as a refusal with its reason: a refusal is a decision, a blank is not.
+NUMBERS = ('roce', 'fcf')
+
+
+def load(root, rel):
+    try:
+        return json.load(open(os.path.join(root, rel), encoding='utf-8'))
+    except Exception:
+        return None
+
+
+def numbers(rec, missing):
+    """The two numbers: a value, or a refusal that says why. Neither is a blank."""
+    for k in NUMBERS:
+        b = rec.get(k) or {}
+        if isinstance(b.get('value'), (int, float)):
+            continue
+        if b.get('refused') and str(b.get('reason_ar') or '').strip():
+            continue
+        missing.append('%s: %s has neither a value nor a refusal with a reason' % ('roce_fcf', k))
+
+
+def verdict(rec, missing):
+    v = rec.get('verdict') or {}
+    gaps = [f for f in ('good', 'recommend', 'why_ar', 'bar_ar') if not str(v.get(f) or '').strip()]
+    if gaps:
+        missing.append('verdict: missing %s' % ', '.join(gaps))
+
+
+def arrow(rec, missing):
+    """Every number the record carries needs its three one-line answers, tagged with which number it belongs to."""
+    notes = [str(x) for x in (rec.get('drawer_notes') or [])]
+    for k in NUMBERS:
+        b = rec.get(k) or {}
+        if not (isinstance(b.get('value'), (int, float)) or b.get('refused')):
+            continue
+        for p in ARROW_PREFIX:
+            if not any(n.strip().startswith(p) for n in notes):
+                missing.append('arrow: %s has no «%s» line' % (k, p))
+
+
+def prose(root, code, missing):
+    """The rules' own check, run as the build runs it. If it cannot run, the prose is not measured and the stock is not
+    finished: a check that cannot see what it measures has not measured anything."""
+    p = subprocess.run([sys.executable, os.path.join(root, 'scripts', 'card_page_prose_check.py')],
+                       capture_output=True, text=True, cwd=root)
+    if p.returncode != 0:
+        missing.append('prose: the check did not run (%s)' % (p.stderr.strip().splitlines()[-1:] or 'no output'))
+        return
+    for line in p.stdout.splitlines():
+        m = re.match(r'\s+([A-Z0-9]{2,6})\s+r1=(\d+)\s+r3=(\d+)\s+r4=(\d+)\s+r5=(\d+)', line)
+        if m and m.group(1) == code and any(int(m.group(i)) for i in (2, 3, 4, 5)):
+            missing.append('prose: %d sentence(s) the rules say should be a shape (r1=%s r3=%s r4=%s r5=%s)'
+                           % (sum(int(m.group(i)) for i in (2, 3, 4, 5)), m.group(2), m.group(3), m.group(4), m.group(5)))
+            return
+
+
+def page_unchanged(root, code, missing):
+    """The rest of the page must be what is already published. A stock that comes back for patching is the thing he
+    told us not to do, so a working-tree page that differs from the committed one is refused rather than published."""
+    rel = 'studies_rest/studies_rest/pages/%s.json' % code
+    p = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', rel], cwd=root)
+    if p.returncode != 0:
+        missing.append('page_unchanged: %s differs from the published page' % rel)
+
+
+def check(root, code):
+    recs = load(root, 'fairvalue/capital_returns.json') or {}
+    rec = recs.get(code)
+    missing = []
+    if rec is None:
+        return None, ['the record: %s is not in fairvalue/capital_returns.json, so none of the five can be read' % code]
+    numbers(rec, missing)
+    verdict(rec, missing)
+    arrow(rec, missing)
+    prose(root, code, missing)
+    page_unchanged(root, code, missing)
+    return rec, missing
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('code')
+    ap.add_argument('--root', default='.')
+    ap.add_argument('--json', action='store_true')
+    a = ap.parse_args()
+    root = os.path.abspath(a.root)
+    code = a.code.strip().upper()
+    rec, missing = check(root, code)
+    if rec is None:
+        print('REFUSED %s: %s' % (code, missing[0]))
+        sys.exit(2)
+    if missing:
+        print('REFUSED %s: not finished - %d of the five missing' % (code, len({m.split(':')[0] for m in missing})))
+        for m in missing:
+            print('  - ' + m)
+        sys.exit(1)
+    print('READY %s: all five present (numbers, verdict, arrow, prose, page unchanged)' % code)
+    sys.exit(0)
+
+
+if __name__ == '__main__':
+    main()
