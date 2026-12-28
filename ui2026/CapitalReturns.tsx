@@ -1,4 +1,5 @@
 import React from 'react';
+import { Arrow } from './Why';
 
 // العائد على رأس المال المستخدم and التدفق النقدي الحر, drawn from the record the reader's data file carries for one code.
 //
@@ -184,68 +185,7 @@ function FcfBar({ value, ocf, capex }: { value: number; ocf?: number | null; cap
 }
 
 
-// THE ARROW IS A CONTROL, NOT A DECORATION (Youssef, 28 December 2026): the number shows alone on the face, the arrow
-// sits beside it, and pressing it opens that number's three one-line answers - what it means, what it affects, what it
-// is compared with. Collapsed by default, nothing else open, and never a paragraph: a paragraph behind a tap is still a
-// paragraph. The three lines come from the record's own drawer_notes, tagged per number, so the component invents no
-// wording and a number with no notes gets no arrow rather than an empty one.
-const LIMB_TAG: Record<string, string> = { roce: 'العائد', roe: 'العائد', fcf: 'التدفق الحر' };
-const LINE_PREFIX: [string, string][] = [['معناها', 'means'], ['بتأثر', 'affects'], ['مقارنة', 'compared']];
-
-function threeLines(rec: CapRec, limb: 'roce' | 'roe' | 'fcf'): string[] {
-  const raw = (Array.isArray((rec as any).drawer_notes) ? (rec as any).drawer_notes : []).map((x: unknown) => arOnly(x)).filter((x: string) => !!x);
-  const tag = LIMB_TAG[limb];
-  const mine = raw.filter((n: string) => n.indexOf('(' + tag + ')') >= 0 || (limb === 'fcf' && n.indexOf('(' + tag + ')') >= 0));
-  const out: string[] = [];
-  for (const [prefix] of LINE_PREFIX) {
-    const hit = mine.find((n: string) => n.trim().startsWith(prefix)) || (limb === 'roe' ? raw.find((n: string) => n.trim().startsWith(prefix)) : undefined);
-    if (hit) out.push(hit.trim());
-  }
-  return out.length === 3 ? out : [];
-}
-
-// THE THREE ANSWERS ARE ONE LINE EACH (Youssef, 28 December 2026, relayed by main: "three one-line answers", and a
-// drawer whose lines run to four is a paragraph he had to tap for). The record can carry drawer_notes_short beside
-// drawer_notes: the short set is what the drawer shows, one line each, and the full notes sit behind a second level
-// inside it. The component still invents no wording - a stock with no short set shows its full notes as before, which
-// is the old behaviour rather than a broken one. On a phone the line has to survive at 12.5px, so the short set is
-// written to about fifty characters.
-function shortLines(rec: CapRec, limb: 'roce' | 'roe' | 'fcf'): string[] {
-  const raw = (Array.isArray((rec as any).drawer_notes_short) ? (rec as any).drawer_notes_short : []).map((x: unknown) => arOnly(x)).filter((x: string) => !!x);
-  const tag = LIMB_TAG[limb];
-  const mine = raw.filter((n: string) => n.indexOf('(' + tag + ')') >= 0);
-  const out: string[] = [];
-  for (const [prefix] of LINE_PREFIX) {
-    const hit = mine.find((n: string) => n.trim().startsWith(prefix));
-    if (hit) out.push(hit.trim());
-  }
-  return out.length === 3 ? out : [];
-}
-
-function Arrow({ rec, limb }: { rec: CapRec; limb: 'roce' | 'roe' | 'fcf' }) {
-  const full = threeLines(rec, limb);
-  const short = shortLines(rec, limb);
-  const lines = short.length === 3 ? short : full;
-  if (lines.length !== 3) return null;
-  const detail = short.length === 3 && full.length === 3 ? full : [];
-  return (
-    <details className="cr-arrow" data-arrow={limb}>
-      <summary aria-label="اشرحلي"><i className="cr-chev" aria-hidden="true" /></summary>
-      <div className="cr-arrow-b">
-        {lines.map((l, i) => <p key={i} className="cr-arrow-l">{l}</p>)}
-        {detail.length ? (
-          <details className="cr-arrow cr-arrow2" data-arrow-detail={limb}>
-            <summary aria-label="التفصيل"><span className="cr-arrow2-l">التفصيل</span><i className="cr-chev" aria-hidden="true" /></summary>
-            <div className="cr-arrow-b">
-              {detail.map((l, i) => <p key={i} className="cr-arrow-l">{l}</p>)}
-            </div>
-          </details>
-        ) : null}
-      </div>
-    </details>
-  );
-}
-
+// The arrow lives in ui2026/Why.tsx now: one implementation, every card mounts it.
 
 // THE VERDICT: exactly one of three words, always visible, and nothing under it. The record carries the word and the
 // reason; the two booleans it may also carry (good / recommend) are how it reached the decision, not what a reader is
