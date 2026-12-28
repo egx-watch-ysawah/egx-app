@@ -2,3 +2,5 @@ gate_ledger.jsonl
 node_modules/
 /dist/
 /data.ts
+__pycache__/
+*.pyc

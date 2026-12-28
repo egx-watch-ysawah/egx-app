@@ -515,6 +515,15 @@ jobs:
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
           if [ "${{ steps.signals.outcome }}" != success ]; then echo "::error::signals_gen did not succeed; the signals files were kept out of the data commit"; exit 1; fi
+      # GATE: reports. It checks our closes against a free second vendor and prints the disagreement; it holds nothing.
+      # THE SECOND VENDOR IS CHECKED WHERE THE CLOSES ARE WRITTEN (28 December 2026). The script landed with no caller -
+      # caller-check went red on the very next push, which is the rule working: a check nobody runs is not a check.
+      # GATE: reports. It exits 0 whatever it finds: a vendor disagreement is evidence for a human, not a publish blocker.
+      - name: 5c3. Our closes against a free second vendor (reports only)
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          set -o pipefail
+          python3 scripts/close_second_source.py "$PWD" | tee -a "$GITHUB_STEP_SUMMARY"
       # GATE: reports. Its counts are the numbers the prose sweep is measured against; it exits 0 whatever it finds,
       # so it reports and never holds the publish.
       # THE PROSE CHECK RUNS WHERE THE SWEEP RUNS (main, 28 December 2026). It landed with no caller, so caller-check
