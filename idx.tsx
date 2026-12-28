@@ -593,7 +593,13 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
       {code === 'VLMRA' || s.noind ? null : <StockChips s={s} code={code} />}
       {isWh ? <p className="gd-sum" data-held={code}>{heldLine(hsHeld, code)}</p> : null}
       <StockGuide hdrName={hdrNameOf(code,(unr && unr.name_ar ? unr.name_ar : NEW(code) && pgT && pgT.title_ar_short ? pgT.title_ar_short : s.name))} topCard={CARD_ON.has(code) ? <><DecisionCard code={code} close={s.close} date={s.date} snap={s.snap ? { at: s.snapAt, preClose: s.snapPreClose } : undefined} prev={(() => { const b = s && s.bars; if (!Array.isArray(b) || b.length < 2) return undefined; const a = b[b.length - 2][4], z = b[b.length - 1][4]; return Number.isFinite(a) && a > 0 && Number.isFinite(z) && Math.abs(z - s.close) < 1e-9 ? a : undefined; })()} />{s.tv ? <p className="eg-note" data-tv-close="1">سعر الإقفال في الكارت ده من TradingView، إقفال {dmAr(String(s.date))}.</p> : null}</> : null} s={s} k={code} r={reviewed ? reviewedRec(code) : null} light={!reviewed && !NEW(code)} fin={unNode ? unNode : v7NR ? <div className="gd-sum">{NO_DATA}</div> : WIDE.includes(code) ? <>{(code === 'COMI' || code === 'TMGH') && CARD_ON.has(code) ? null : <WideFin k={code} />}{reviewed || finNew ? null : study ? <StudyFin st={study} /> : <AutoFin f={f} code={code} />}</> : finNew ? null : study ? <StudyFin st={study} /> : <AutoFin f={f} code={code} />} chart={chartNode} unNote={unNode} />
-      {pgT && pgT.basis_unstated_ar && !isV7(code) ? <OnTab id="f"><span className="eg-chip basis-unstated" data-basis-unstated="1">{pgT.basis_unstated_ar}</span></OnTab> : null}
+      {/* THE CHIP RENDERS (main, 28 December 2026, from QA's pixel read). This was guarded by `!isV7(code)`, and pgT
+          only exists when usePage loaded the page, which it does only for codes in ready - the same list isV7 tests. So the
+          guard was false in every case where it was read, and the marker rendered on no page at all: 42 pages carry
+          basis_unstated_ar and a reader saw it on none of them. A condition that cannot be true is not a guard.
+          v7.tsx:25 is the other path and reads egx14_v7.json, which carries this field on zero stocks today; if that file
+          ever carries it, the two must not both render and one of them goes. */}
+      {pgT && pgT.basis_unstated_ar ? <OnTab id="f"><span className="eg-chip basis-unstated" data-basis-unstated="1">{pgT.basis_unstated_ar}</span></OnTab> : null}
       {fairNew || held ? null : <OnTab id="f"><V7Card k={code} /></OnTab>}
       {held ? null : <OnTab id="f">{cl.s && cl.row ? <OtherFacts row={cl.row} code={code} /> : null}</OnTab>}
       {held ? null : <OnTab id="f">{reviewed ? null : <NoteCard code={code} />}</OnTab>}
