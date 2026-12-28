@@ -42,6 +42,7 @@ SUITES = [
     'test_v84_closedmatch',
     'test_v85_datedslot',
     'test_v86_finalclose',
+    'test_continuity_follows_store',   # 28 Dec 2026: a code's continuity block says what that code's own store says - a healed code carries none, and the repair recomputes in the run that fills, because the block used to be built before the thing that changed the answer (EASB's page said its last close was the 27th and that it was seven sessions short of the 27th)
     'test_v92_sigdates',
     'test_v99_setupcode',
     # The close-state base: which session the change is measured from. Written by the crypto desk on 24 December and

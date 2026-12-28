@@ -312,6 +312,47 @@ def main(root, date, fetch, backfill=False, codes=None):
             print('warning: store/index.json NOT rebuilt (%s); close-build step 2 rebuilds it, a manual run must rerun node scripts/store_index.mjs' % e)
     print(json.dumps({k: rep[k] for k in ('extended_count', 'excluded_count')}), json.dumps(rep['excluded'], ensure_ascii=False))
     print('store/manifest.json continuity: %d code(s) do not reach %s' % (cont['gap_count'], date))
+def recompute_continuity(root, date, man=None, rep=None, blocked=None):
+    """Rebuild the continuity block from the stores as they stand, and write it where both readers read it.
+
+    ONE WRITER FOR THE BLOCK, CALLED BY EVERY PATH THAT CAN CHANGE THE ANSWER. It used to be built only inside the extend
+    pass, which runs BEFORE the per-code repair: a code the repair filled kept the label it earned an hour earlier. On 27
+    December EASB was backfilled across all seven missing sessions to the 27th and its page still read «آخرها إقفال 27
+    ديسمبر 2026، وناقصها 7 جلسات من 17 ديسمبر 2026 لـ 27 ديسمبر 2026» - a sentence that contradicts itself on a page a
+    reader sees, written by a block that had not looked at the store since before it was healed. The property this
+    function protects: what the block says about a code is what that code's own store says. (main, 28 December 2026)
+    """
+    if man is None:
+        man = json.load(open(os.path.join(root, 'store', 'manifest.json'), encoding='utf8'))
+    if rep is None:
+        _p = os.path.join(root, 'store', 'session_extend_report.json')
+        rep = json.load(open(_p, encoding='utf8')) if os.path.exists(_p) else {}
+    # The continuity-only path writes the same record the full run does, so it must carry the same blocked field:
+    # a record that says 'store_behind' and nothing about what is missing is the half that froze nine series.
+    blk = {}
+    try:
+        days = json.load(open(os.path.join(root, 'tv_close_hist.json'), encoding='utf8')).get('days') or {}
+    except Exception:
+        days = {}
+    for r in man['rows']:
+        as_of = r.get('as_of')
+        if not as_of or r.get('status') == 'none' or as_of >= date:
+            continue
+        miss = sessions_between(root, as_of, date)
+        if miss:
+            blk[r['code']] = ('no_scan_for_%s' % miss[0]) if not (days.get(miss[0]) or {}).get('rows') else 'previous_session_not_stored'
+    # WHAT THE RUN ITSELF FOUND OUTRANKS WHAT THE SCAN WINDOW SUGGESTS. The rule above infers the blocker from whether a
+    # scan day exists, which says what the pipeline was missing and not what stopped the code: CPCI was stopped by a 12.2
+    # per cent move, and the guess wrote 'no_scan_for_2026-12-16' once the seven-day scan had rolled past that session. The
+    # repair knows the real line per code, so it hands it in and it wins. (main, 28 December 2026)
+    for _c, _b in (blocked or {}).items():
+        if _b:
+            blk[_c] = _b
+    cont = build_continuity(root, date, rep.get('excluded') or {}, man, blk)
+    man['continuity'] = cont
+    return cont
+
+
 def repair_codes(root, codes, fetch, dry=False):
     """Fill the holes inside one code's own series, oldest session first.
 
@@ -367,7 +408,18 @@ def repair_codes(root, codes, fetch, dry=False):
             c, len(filled),
             (' (' + ' '.join(x['session'] for x in filled) + ')') if filled else '',
             (', blocked: ' + blocked) if blocked else ', now at %s' % res['as_of_after']))
-    if _MANIFEST_CHANGED[0] and not dry:
+    # THE BLOCK FOLLOWS THE STORE, AFTER THE THING THAT CHANGES IT. The extend pass built the continuity record before
+    # this repair ran, so a code filled here kept its old label - EASB's page said its last close was the 27th and that
+    # it was seven sessions short of the 27th, both at once. Recomputing from the stores as this run leaves them is the
+    # same call --continuity-only makes; the difference is the moment. It fails soft and loud for the same reason the
+    # repair does: a repair that can cost 215 good rows their publish to correct a label is a worse fault than the
+    # label. A stale label is caught by the check that asserts the block agrees with the store, not by this step.
+    if not dry:
+        try:
+            cont = recompute_continuity(root, top, man, None, {c: v.get('blocked') for c, v in out.items()})
+            print('continuity after repair: %d code(s) do not reach %s' % (cont['gap_count'], top))
+        except Exception as e:
+            print('CONTINUITY NOT RECOMPUTED AFTER THE REPAIR (%s): a healed code may still carry its old label' % e)
         open(os.path.join(root, 'store', 'manifest.json'), 'w', encoding='utf8').write(dump(man))
     return out
 
@@ -496,23 +548,7 @@ if __name__ == '__main__':
     if a.continuity_only:
         root = os.path.abspath(a.root)
         man = json.load(open(os.path.join(root, 'store/manifest.json'), encoding='utf8'))
-        rep = json.load(open(os.path.join(root, 'store/session_extend_report.json'), encoding='utf8')) if os.path.exists(os.path.join(root, 'store/session_extend_report.json')) else {}
-        # The continuity-only path writes the same record the full run does, so it must carry the same blocked field:
-        # a record that says 'store_behind' and nothing about what is missing is the half that froze nine series.
-        blk = {}
-        try:
-            days = json.load(open(os.path.join(root, 'tv_close_hist.json'), encoding='utf8')).get('days') or {}
-        except Exception:
-            days = {}
-        for r in man['rows']:
-            as_of = r.get('as_of')
-            if not as_of or r.get('status') == 'none' or as_of >= a.date:
-                continue
-            miss = sessions_between(root, as_of, a.date)
-            if miss:
-                blk[r['code']] = ('no_scan_for_%s' % miss[0]) if not (days.get(miss[0]) or {}).get('rows') else 'previous_session_not_stored'
-        cont = build_continuity(root, a.date, rep.get('excluded') or {}, man, blk)
-        man['continuity'] = cont
+        cont = recompute_continuity(root, a.date, man)
         open(os.path.join(root, 'store/manifest.json'), 'w', encoding='utf8').write(dump(man))
         print('continuity recomputed: %d code(s) do not reach %s' % (cont['gap_count'], a.date))
         sys.exit(0)
