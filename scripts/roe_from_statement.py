@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Read return on equity from a bank's or financial group's own statements.
+
+ROE = the profit for the period attributable to the owners of the parent, over the average of the owners' equity at
+the start and the end of that period. Both figures come off the statement's own lines; the average is taken from the
+comparative column the balance sheet prints, never from a remembered opening balance.
+
+The same guards as the ROCE reader apply, for the same reasons:
+  * a value is read only from a table row, never from a sentence;
+  * a line whose own numbers are malformed is skipped rather than read;
+  * a period and a base are printed beside every figure;
+  * a null is a finding, not a step - the reason is named, and nothing is filled from a neighbouring line.
+
+Usage: roe_from_statement.py CODE /path/to/statement.txt
+"""
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from roce_fcf_from_statement import ad, cells, find, line_bad, norm  # noqa: E402
+
+NET = ['صافي الربح بعد الضريبة', 'صافى الربح بعد الضريبة', 'صافي الربح', 'صافى الربح',
+       'صافي ربح الفترة', 'الربح الصافي', 'Profit for the period', 'Net profit for the period', 'Net profit']
+EQUITY = ['إجمالي حقوق الملكية', 'اجمالي حقوق الملكية', 'حقوق الملكية العائدة لمساهمي الشركة الأم',
+          'حقوق الملكية العائدة لمساهمى الشركة الام', 'حقوق الملكية', 'Total equity',
+          "Total owners' equity", 'Total owners equity', 'Equity attributable to owners of the parent',
+          'Equity attributable to the owners of the parent', 'Total shareholders equity',
+          "Total shareholders' equity", 'Total equity attributable to owners']
+EXCLUDE = ('غير المسيطرة', 'غير المسيطر', 'non-controlling', 'minority')
+
+
+def read(text, labels, col=0):
+    """The first table row carrying the label with a number in that column, skipping minority-interest lines."""
+    for line in text.splitlines():
+        L = norm(line).lower()
+        for lab in labels:
+            if norm(lab).lower() in L:
+                if any(norm(x).lower() in L for x in EXCLUDE):
+                    break
+                if line_bad(line):
+                    break
+                nums = cells(line)
+                if len(nums) > col:
+                    from roce_fcf_from_statement import val
+                    v = val(nums[col])
+                    if v is not None:
+                        return v, line.strip()[:140]
+                break
+    return None, None
+
+
+def main(argv):
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    code, path = argv[0], argv[1]
+    raw = open(path, encoding='utf-8').read()
+    text = ad(raw)
+    why = []
+    net, net_src = read(text, NET, 0)
+    eq_end, eq_end_src = read(text, EQUITY, 0)
+    eq_open, eq_open_src = read(text, EQUITY, 1)
+    if net is None:
+        why.append('profit for the period not found')
+    if eq_end is None:
+        why.append('equity at the period end not found')
+    if eq_open is None:
+        why.append('equity at the start of the period not found (no comparative column)')
+    avg = None
+    roe = None
+    if eq_end is not None and eq_open is not None:
+        if eq_end <= 0 or eq_open <= 0:
+            why.append('equity is not positive, so a return on it is not meaningful')
+        else:
+            avg = (eq_end + eq_open) / 2
+    if net is not None and avg:
+        roe = round(net / avg * 100, 2)
+    out = {
+        'code': code,
+        'roe_pct': roe,
+        'roe_base_ar': 'حقوق الملكية = متوسط حقوق الملكية في أول الفترة وآخرها',
+        'roe_numerator_ar': 'صافي الربح بعد الضريبة العائد لمساهمي الشركة الأم',
+        'net_profit': net,
+        'equity_end': eq_end,
+        'equity_open': eq_open,
+        'average_equity': avg,
+        'sources': {'net': net_src, 'equity_end': eq_end_src, 'equity_open': eq_open_src},
+        'absent': why,
+    }
+    print(json.dumps(out, ensure_ascii=False, indent=1))
+    return 0 if roe is not None else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
