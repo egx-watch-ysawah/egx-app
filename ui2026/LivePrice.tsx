@@ -1,4 +1,6 @@
 import React from 'react';
+import { Arrow } from './Why';
+import { useCapitalReturns } from './CapitalReturns';
 import { srcAr } from '../srcname';
 import { DATA } from '../data';
 import { useStarta, inSessionNow } from '../feed';
@@ -124,11 +126,12 @@ export function closedQuote(f: ReturnType<typeof useStarta>, file: ReturnType<ty
   return { tvb: !!tb, snap: true, bd, ts: cs.at, snapAt: cs.at, preClose: cs.preClose, price: cs.price, ch: cs.ch, ab: +(cs.price - rp(base)).toFixed(3), src: cs.src, at: cs.at, hold: false, stale: false, oc: base };
 }
 // After the close the TradingView close row (tv_close_rows.json) is the price and change. base = the last official Starta close the change is measured from.
-export function LivePrice({ k, tv, base, prev, bsrc }: { bsrc?: string; k: string; tv?: TvRow | null; base?: { date: string; close: number }; prev?: { date: string; close: number } | null }) { return !isLiveCode(k) ? null : <><style>{`html[data-theme=light] body section.lp p.chp-x,html[data-theme=light] body section.lp p.chp-x *{color:gainsboro !important;opacity:1 !important}html[data-theme=light] body section.lp span[style*='a5aab2'],html[data-theme=light] body section.lp span[style*='165, 170, 178']{color:lightgray !important}`}</style>{ tv && !inSessionNow() ? <TvPriceBlock tv={tv} base={base} /> : <LivePriceBlock k={k} official={tv ? undefined : base} prev={prev} bsrc={bsrc} />}</>; }
+export function LivePrice({ k, tv, base, prev, bsrc }: { bsrc?: string; k: string; tv?: TvRow | null; base?: { date: string; close: number }; prev?: { date: string; close: number } | null }) { return !isLiveCode(k) ? null : <><style>{`html[data-theme=light] body section.lp p.chp-x,html[data-theme=light] body section.lp p.chp-x *{color:gainsboro !important;opacity:1 !important}html[data-theme=light] body section.lp span[style*='a5aab2'],html[data-theme=light] body section.lp span[style*='165, 170, 178']{color:lightgray !important}`}</style>{ tv && !inSessionNow() ? <TvPriceBlock k={k}  tv={tv} base={base} /> : <LivePriceBlock k={k} official={tv ? undefined : base} prev={prev} bsrc={bsrc} />}</>; }
 // The source line under the stock header names TradingView only when this page really shows a TradingView price.
 export function TvSrcNote({ k }: { k: string }) { const q0 = useLiveQ(k); const qc = useClosedQ(k); const q = inSessionNow() ? q0 : qc; const tvf = useTvFile(); const post = !inSessionNow() && hasTvRow(tvf, k); const ra = q ? ageMin(q.at) : null; const dm = ra === null ? null : 15 + Math.round(ra); return q ? <span>{post ? '· السعر والشمعة من TradingView' : '· السعر والشمعة من TradingView (' + delayLabel(dm) + ')'}</span> : null; }
 // No live row and no TradingView close for this stock: show the last official close with its date and say plainly why there is no newer price.
 function OfficialBlock({ k, base, prev, bsrc }: { bsrc?: string; k: string; base: { date: string; close: number }; prev?: { date: string; close: number } | null }) {
+  const whyRec = useCapitalReturns(k);
   const tvf = useTvFile(); const d = (x: string) => x.slice(8, 10) + '/' + x.slice(5, 7); const price = base.close; if (!(price > 0)) return null;
   const ok = !!prev && prev.close > 0; const ch = ok ? 100 * (rp(price) / rp(prev!.close) - 1) : null; const ab = ok ? +(rp(price) - rp(prev!.close)).toFixed(3) : null; const up = (ch || 0) >= 0;
   const newer = tvf && tvf.date && tvf.date > base.date ? tvf.date : null; const cont = contOf(k); const stop = !!cont && !!cont.as_of && cont.as_of === base.date;
@@ -136,18 +139,21 @@ function OfficialBlock({ k, base, prev, bsrc }: { bsrc?: string; k: string; base
   return <section className="lp" data-official-close="1" aria-label="آخر إقفال رسمي" style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}>
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }} dir="ltr">
       <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
+      <Arrow rec={whyRec} limb="price" />
       {stop ? (pilot ? null : <span style={{ color: '#d5dce5', fontWeight: 600 }}>بياناتنا واقفة عند {d(cont.as_of)}</span>) : ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
     {stop ? (pilot ? <p data-continuity="1" style={{ margin: '6px 0 0', color: '#f0c46b', fontSize: 13, fontWeight: 600 }}>آخر إقفال محفوظ في التطبيق: {price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} جنيه يوم {arDM(String(base.date))}. إقفال {missAr((cont as any).missing)} لسه مش محفوظ عندنا.</p> : <p data-continuity="1" style={{ margin: '6px 0 0', color: '#f0c46b', fontSize: 13, fontWeight: 600 }}>السعر اللي فوق آخر إقفال محفوظ عندنا يوم {arDM(String(base.date))}. {cont.kind === 'no_source_row' ? 'جلسة ' + missList((cont as any).missing) + ' مجابتش سطر للسهم من المصدر' : cont.kind === 'fetch_disagrees' ? 'إقفال ' + missList((cont as any).missing) + ' مش محفوظ عندنا لأن لقطة المصدر اختلفت عن إقفالنا' : 'بياناتنا واقفة عند اليوم ده والسوق قفل بعده، وناقص عندنا ' + (((cont as any).missing || []).length) + ' جلسات'}، فالسعر اللي فوق مش سعر النهارده.</p>) : null}
     <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>إقفال {d(base.date)} {srcAr(bsrc) ? ' · من ' + srcAr(bsrc) : ''}{!stop && ch !== null && prev ? <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{d(prev.date)}</span></> : null}. {newer ? 'مفيش إقفال ' + d(newer) + ' من TradingView للسهم ده.' : inSessionNow() ? 'مفيش سعر لحظي للسهم ده دلوقتي.' : ''}</p>
   </section>;
 }
-function TvPriceBlock({ tv, base }: { tv: TvRow; base?: { date: string; close: number } }) {
+function TvPriceBlock({ k, tv, base }: { k?: string; tv: TvRow; base?: { date: string; close: number } }) {
+  const whyRec = useCapitalReturns(k || '');
   const price = tv.close; const prev = tv.prev_close as number; const okBase = !!base && base.close > 0 && prev > 0 && Math.abs(prev / base.close - 1) < 0.005;
   const ch = okBase ? 100 * (rp(price) / rp(prev) - 1) : null; const ab = okBase ? +(rp(price) - rp(prev)).toFixed(3) : null; const up = (ch || 0) >= 0; const d = (x: string) => x.slice(8, 10) + '/' + x.slice(5, 7);
   return <section className="lp" data-tv-close="1" aria-label="إقفال من TradingView" style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}>
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }} dir="ltr">
       <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
+      <Arrow rec={whyRec} limb="price" />
       {ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
     <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>آخر إقفال {d(tv.session_date)} من TradingView، متأخر وحجمه مش نهائي{ch !== null && base ? <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{d(base.date)}</span></> : ' · مفيش إقفال سابق نحسب منه التغيير'}</p>
@@ -204,7 +210,7 @@ function LivePriceBlock({ k, official, prev, bsrc }: { bsrc?: string; k: string;
   // applied per branch rather than per surface leaves the surface as right as its least-updated branch.
   return <section className="lp" aria-label={delayMin ? 'السعر متأخر حوالي ' + delayMin + ' دقيقة' : 'السعر'} style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}>
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }} dir="ltr">
-      <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
+
       {ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
     <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>{lt ? 'آخر سعر تداول (مش بالضرورة النهارده)' : q.snap && q.preClose ? 'لقطة ' + snapDm(q.at) : src === 'TradingView' && tvFinalDm(q.at) ? 'إقفال ' + tvFinalDm(q.at) + ' · من TradingView' : q.snap ? 'إقفال ' + snapDm(q.at) : src === 'TradingView' ? <DelayNote src={src} at={at} /> : 'لقطة'}{lt || (src === 'TradingView' && tvFinalDm(q.at)) ? null : <>{at ? <> · قراءة <bdi dir="ltr">{hm(at)}</bdi></> : null}{q.nt ? <> · سعر من جلسة النهاردة، من غير وقت معلن</> : null}</>}{src === 'TradingView' && tvFinalDm(q.at) ? null : <> · {src}{src === 'TradingView' ? '، ' + delayLabel(delayMin) : ''}</>}{ch === null ? (mp ? ' · السعر ده ممكن يكون إقفال الجلسة السابقة، فمفيش نسبة تغيير' : np ? ' · إقفال آخر جلسة في لقطة المصدر مختلف عن إقفالنا، فمش بنعرض نسبة التغير' : hold ? ' · التغيير هيظهر بعد مراجعة إقفال السهم' : ' · مفيش إقفال سابق نحسب منه التغيير') : <> · {q.tvb ? 'التغيير عن إقفال TradingView' : 'التغيير من إقفال'} <span style={{ whiteSpace: 'nowrap' }}>{q.bd ? q.bd.slice(8, 10) + '/' + q.bd.slice(5, 7) : liveDate}</span></>}</p>
