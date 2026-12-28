@@ -33,7 +33,10 @@ const boxLine = (n: number, dateAr: string, words: (n: number) => string, none: 
 // agreement matters here because the number is the whole point of the line: 1 and 2 take their own forms, 3-10 the
 // plural, 11 and up the singular again.
 export const ageWords = (n: number): string => n === 1 ? 'جلسة واحدة' : n === 2 ? 'جلستين' : n <= 10 ? n + ' جلسات' : n + ' جلسة';
+// n === 0 is its own sentence: a disclosure filed in the session the page is priced on is not "0 sessions old",
+// it is this session's disclosure, and a reader who sees a zero reads it as missing data (main, 28 December 2026).
 export const ageSentence = (n: number | null, untilAr: string): string => n == null || !untilAr ? ''
+  : n === 0 ? 'آخر إفصاح عند الشركة في جلسة إقفال ' + untilAr + ' نفسها، فمفيش جلسات فاصلة.'
   : 'آخر إفصاح عند الشركة من ' + ageWords(n) + ' تداول، محسوبة على إقفال ' + untilAr + '.';
 export function NewsBlock({ code }: { code: string }) {
   const pm = usePage(code);
@@ -51,10 +54,10 @@ export function NewsBlock({ code }: { code: string }) {
   // The age of the newest disclosure, in trading sessions, written by the news pull and counted to the close the
   // page is priced on. It is a fact about the company, always printed and never only past a threshold: a company
   // that has gone quiet and a company with nothing to say look identical on a page that does not say how old its
-  // newest disclosure is. ONE-STOCK PILOT (main, 26 December 2026): BONY alone until Youssef has seen the page;
-  // the rollout is deleting this list, not editing the sentence.
-  const AGE_PILOT = ['BONY'];
-  const ageN = pm && AGE_PILOT.includes(code) && typeof (pm as any).news_age_sessions === 'number' ? (pm as any).news_age_sessions : null;
+  // newest disclosure is. ROLLED OUT TO EVERY PAGE (main, 28 December 2026): the pilot condition was that Youssef had
+  // seen the sentence, and he has - it has been live and read by pixel and by DOM since 26 December - so the gate is
+  // gone and the sentence shows wherever the page file carries the number.
+  const ageN = pm && typeof (pm as any).news_age_sessions === 'number' ? (pm as any).news_age_sessions : null;
   const ageLine = ageSentence(ageN, ageN == null ? '' : arDay(String((pm as any).news_age_until || '')));
   if (waiting) return <details className="eg-ex"><summary>آخر الأخبار</summary><div className="eg-exb"><p className="eg-note">بحمّل الأخبار...</p></div></details>;
   // No rows is one state, whatever else the file carries: the box says we have no news file, and a page that does carry a
