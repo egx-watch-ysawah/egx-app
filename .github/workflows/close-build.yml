@@ -392,6 +392,17 @@ jobs:
           print('release gate held %d: %s' % (len(held), ' '.join('%s(%s)' % (c, h['verdict']) for c, h in held.items())))
           print('released %d' % len(cs['release']))
           PYEOF
+      - name: 4z3d. The index follows the decision file (valuation_clear), after card_status has decided
+        # ORDERING, NOT AGREEMENT (main, 28 December 2026). store/index.json carried valuation_clear for EASB while
+        # fairvalue/card_status.json withheld it, and 7a failed on the pair. The two files were not disagreeing about
+        # the same session: the index is written in step 2 and again in 4b, card_status regenerates in 4z3 and the
+        # hold lands in 4z3c, all after the index. So the index described yesterday's decisions and the decision file
+        # described today's, for one code, and the suite read it as a disagreement.
+        # scripts/valuation_clear_sync.py already does exactly this and was called by no workflow - another writer
+        # that existed and ran nowhere. It is wired here, after the release set is final and before 6b commits the
+        # data, so the index a reader's page reads carries the session's own decision.
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        run: python3 scripts/valuation_clear_sync.py "$PWD" --apply
       - name: 5. Ranges, pb cards, slim, multiples
         if: steps.gate.outputs.run == 'true'
         run: |
