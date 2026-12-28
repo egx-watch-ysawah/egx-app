@@ -545,6 +545,17 @@ try:
     else:
         data=post({'symbols':{'query':{'types':[]},'tickers':[]},'columns':COLS,'range':[0,600]})['data']
         rows={x['d'][0]:dict(zip(COLS,x['d'])) for x in data}
+    # FEED RENAME, verified 28 December 2026 against the scan itself: TradingView's Egypt scan carries this stock
+    # as AIHC and no longer as AIH (EGX:AIH returns 0 rows, EGX:AIHC returns 1, and the 299-row scan contains AIHC
+    # and not AIH). The app publishes AIH, so the lookup falls back to the feed's symbol and prints that it did.
+    # A lookup, never a merge: when the feed carries the published code itself that row wins untouched, and when it
+    # carries neither the stock stays missing and the pull still fails - the alias cannot turn a missing stock into a
+    # pass. This decides whether AIH's peer row refreshes; it is not a basis for restating AIH's own price.
+    ALIAS={'AIH':'AIHC'}
+    for _pub,_feed in ALIAS.items():
+        if _pub not in rows and _feed in rows:
+            rows[_pub]=rows[_feed]
+            print('ALIAS: %s read from feed symbol %s (feed rename, verified 2026-12-28); published code stays %s'%(_pub,_feed,_pub))
     missing=[c for c in list(G)+list(MANUAL) if c not in rows and c not in NOFEED]
     if len(rows)<200: raise AssertionError('feed returned only %d stocks'%len(rows))
     if missing: raise AssertionError('stocks missing from feed: '+', '.join(missing))
