@@ -36,7 +36,7 @@ import { WIDE, WideFin } from './wide';
 import { V7Card, isV7, useFairNew } from './v7';
 import { FAIR6 } from './ui2026/FairSix';
 import { FlowCombo } from './ui2026/FlowCombo';
-import { NEW, PVN, READY, routeCode, usePage, usePageGate } from './page';
+import { PAGED, PVN, READY, routeCode, usePage, usePageGate } from './page';
 import { TMO_MS, fetchT, miss, retryOnce } from './net';
 import { TopWarn } from './topwarn';
 import { ShortListNote } from './ui2026/ShortList';
@@ -503,7 +503,7 @@ function NotTradedYet({ code, st }: { code: string; st: any }) {
 export function PageSwitch({ k, old }: { k: string; old: React.ReactElement }) {
   const ok = usePageGate(k); usePage(k);
   if (!ok) return <p className="eg-note">بحمّل...</p>;
-  return NEW(k) ? <IdxStockInner key={k} code={k} /> : old;
+  return PAGED(k) ? <IdxStockInner key={k} code={k} /> : old;
 }
 function IdxStockInner({ code: codeP }: { code?: string }) {
   const prm = useParams();
@@ -532,17 +532,17 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const st = useLiveStore();
   const ix = React.useMemo(() => overlay(ix0, st), [ix0, st.feed, st.file]);
   const reviewed = isReviewed(code);
-  const v7NR = isV7(code) && !reviewed && !NEW(code);
+  const v7NR = isV7(code) && !reviewed && !PAGED(code);
   const fairNew = useFairNew(code);
   const cur = useCur(code);
   const stx = useStatus(code);
   const pgT = usePage(code);
   const UNS = useUN();
-  const unr = UNS && !NEW(code) ? UNS.map[String(code).toUpperCase()] || null : null;
+  const unr = UNS && !PAGED(code) ? UNS.map[String(code).toUpperCase()] || null : null;
   const hasCard = !!UNS && UNS.cards.includes(String(code).toUpperCase());
   const unNode = unr && !hasCard ? <div className="gd-sum">{unWhy(unr) ? <><b>{unCat(unr)}:</b> {unWhy(unr)}</> : <b>{unCat(unr)}</b>}</div> : null;
   const held = HELD.includes(code);
-  const finNew = !!(NEW(code) && pgT && pgT.fin_items_ar);
+  const finNew = !!(PAGED(code) && pgT && pgT.fin_items_ar);
   const [tf, setTf] = useState<TF>('D'); const [n, setN] = useState(130);
   const [t, setT] = useState({ sma: true, vol: false, rsi: false, macd: false, plan: false, bb: false });
   const trows = React.useMemo(() => s && !s.nohist ? mkRows(resample(s.bars, tf)) : [], [s, tf]);
@@ -588,7 +588,7 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
     <Link className="eg-back" to={back}>← {back === '/others' ? 'باقي الأسهم' : back === '/egx70' ? 'EGX 70' : 'EGX 30'}</Link>
     {isOther || dOk || s.storeTvOnly || storeFinalToday(s) ? null : <IdxBlockedNote tv={tvr ? tvr.session_date : (s && s.storeLastSrc === 'TradingView' && /^\d{4}-\d{2}-\d{2}$/.test(String(s.storeAsOf || '')) ? String(s.storeAsOf) : undefined)} own={s && s.date ? String(s.date).slice(0, 10) : undefined} storeAsOf={s && s.storeAsOf ? String(s.storeAsOf).slice(0, 10) : undefined} />}
     <style>{`.lp .chp-x{color:#b4bac4!important;opacity:1!important}[data-theme=light] .lp{color:#eef2f7!important}[data-theme=light] .lp .chp-x{color:#d5dce5!important;opacity:1!important}`}</style><div className="eg-in">
-      <h2 className="eg-h ix-top">{hdrNameOf(code,(unr && unr.name_ar ? unr.name_ar : NEW(code) && pgT && pgT.title_ar_short ? pgT.title_ar_short : s.name))} {/^EGS/.test(code) ? null : <span dir="ltr">({code})</span>}</h2><LivePrice k={code} tv={tvRow} bsrc={s.storeLastSrc} base={s && !s.nohist && Array.isArray(s.bars) ? (s.officialDate ? { date: String(s.officialDate), close: s.officialClose } : { date: String(s.bars[s.bars.length - 1][0]), close: s.close }) : undefined} prev={s && !s.nohist && !tvr && Array.isArray(s.bars) && s.bars.length > 1 ? { date: String(s.bars[s.bars.length - 2][0]), close: s.bars[s.bars.length - 2][4] } : null}/>{tvRow && !tvr ? <TvLine tv={tvRow} /> : null}{tvs.diff ? <TvDiffNote d={tvs.diff} /> : null}{tvs.recon && tvs.recon.reconciled === false ? <TvReconNote rc={tvs.recon} /> : null}<TopWarn k={code}/><StatusBanner k={code} /><ShortListNote k={code} />{unr ? <UnNote r={unr} hideWhy={isWh} /> : null}
+      <h2 className="eg-h ix-top">{hdrNameOf(code,(unr && unr.name_ar ? unr.name_ar : PAGED(code) && pgT && pgT.title_ar_short ? pgT.title_ar_short : s.name))} {/^EGS/.test(code) ? null : <span dir="ltr">({code})</span>}</h2><LivePrice k={code} tv={tvRow} bsrc={s.storeLastSrc} base={s && !s.nohist && Array.isArray(s.bars) ? (s.officialDate ? { date: String(s.officialDate), close: s.officialClose } : { date: String(s.bars[s.bars.length - 1][0]), close: s.close }) : undefined} prev={s && !s.nohist && !tvr && Array.isArray(s.bars) && s.bars.length > 1 ? { date: String(s.bars[s.bars.length - 2][0]), close: s.bars[s.bars.length - 2][4] } : null}/>{tvRow && !tvr ? <TvLine tv={tvRow} /> : null}{tvs.diff ? <TvDiffNote d={tvs.diff} /> : null}{tvs.recon && tvs.recon.reconciled === false ? <TvReconNote rc={tvs.recon} /> : null}<TopWarn k={code}/><StatusBanner k={code} /><ShortListNote k={code} />{unr ? <UnNote r={unr} hideWhy={isWh} /> : null}
       <p className="eg-note">{stx || s.nohist ? null : <>إقفال <bdi>{((d:string)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?(+m[3])+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+m[2]-1]+' '+m[1]:String(d||'')})(s.date)}</bdi> <>· <L>{s.bars.length}</L> جلسة هي اللي التحليل اتحسب عليها{tvr ? <> ({tvSess(s.tvRow)}، وقبلها لحد <bdi>{dmAr(String(s.officialDate))}</bdi> من الإقفال اليومي)</> : null}</></>} {s.nohist ? <span>مفيش تاريخ أسعار للسهم ده عندنا</span> : tvr ? <span data-tv-close="1">المصدر: TradingView و<a href={s.source} target="_blank" rel="noreferrer"><bdi>{srcAr(s.sourceName)}</bdi></a> · تحليل آلي</span> : <span style={{ whiteSpace: 'nowrap' }}>الإقفال والتاريخ من {s.source ? <a href={s.source} target="_blank" rel="noreferrer"><bdi>{srcAr(s.sourceName)}</bdi></a> : <bdi>{srcAr(s.sourceName)}</bdi>} · تحليل آلي</span>} {tvr ? null : <TvSrcNote k={code} />}</p>
       {(() => { const rw = ix0 && Array.isArray(ix0.rows) ? ix0.rows.find((r: any) => r.code === code) : null; const iso = String((s && s.date) || (rw && rw.date) || '').slice(0, 10); const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return m && !stx && !s.nohist ? <p className="eg-note">التحليل على إقفال <bdi dir="ltr">{m[3] + '/' + m[2] + '/' + m[1]}</bdi>{tvr ? ' (TradingView)' : ''}</p> : null; })()}
       {s.nohist ? <p className="eg-note"><b>تنبيه:</b> مفيش تاريخ أسعار حديث عند المصدر، فالقراءة الفنية والشارت والسيناريوهات المبنية على السعر لسه مش موجودة. {stx ? '' : <>آخر سعر عند المصدر: <bdi>{s.close}</bdi> {cur.short}. </>}{fairLine}</p> : null}
@@ -596,7 +596,7 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
       {CHART_BLOCKED.has(code)?null:<StoreFlagBanner s={s} />}
       {code === 'VLMRA' || s.noind ? null : <StockChips s={s} code={code} />}
       {isWh ? <p className="gd-sum" data-held={code}>{heldLine(hsHeld, code)}</p> : null}
-      <StockGuide hdrName={hdrNameOf(code,(unr && unr.name_ar ? unr.name_ar : NEW(code) && pgT && pgT.title_ar_short ? pgT.title_ar_short : s.name))} topCard={CARD_ON.has(code) ? <><DecisionCard code={code} close={s.close} date={s.date} snap={s.snap ? { at: s.snapAt, preClose: s.snapPreClose } : undefined} prev={(() => { const b = s && s.bars; if (!Array.isArray(b) || b.length < 2) return undefined; const a = b[b.length - 2][4], z = b[b.length - 1][4]; return Number.isFinite(a) && a > 0 && Number.isFinite(z) && Math.abs(z - s.close) < 1e-9 ? a : undefined; })()} />{s.tv ? <p className="eg-note" data-tv-close="1">سعر الإقفال في الكارت ده من TradingView، إقفال {dmAr(String(s.date))}.</p> : null}</> : null} s={s} k={code} r={reviewed ? reviewedRec(code) : null} light={!reviewed && !NEW(code)} finChip={pgT && pgT.basis_unstated_ar ? <div className="basis-row"><span className="eg-chip basis-unstated" data-basis-unstated="1">{pgT.basis_unstated_ar}</span></div> : null} fin={unNode ? unNode : v7NR ? <div className="gd-sum">{NO_DATA}</div> : WIDE.includes(code) ? <>{(code === 'COMI' || code === 'TMGH') && CARD_ON.has(code) ? null : <WideFin k={code} />}{reviewed || finNew ? null : study ? <StudyFin st={study} /> : <AutoFin f={f} code={code} />}</> : finNew ? null : study ? <StudyFin st={study} /> : <AutoFin f={f} code={code} />} chart={chartNode} unNote={unNode} />
+      <StockGuide hdrName={hdrNameOf(code,(unr && unr.name_ar ? unr.name_ar : PAGED(code) && pgT && pgT.title_ar_short ? pgT.title_ar_short : s.name))} topCard={CARD_ON.has(code) ? <><DecisionCard code={code} close={s.close} date={s.date} snap={s.snap ? { at: s.snapAt, preClose: s.snapPreClose } : undefined} prev={(() => { const b = s && s.bars; if (!Array.isArray(b) || b.length < 2) return undefined; const a = b[b.length - 2][4], z = b[b.length - 1][4]; return Number.isFinite(a) && a > 0 && Number.isFinite(z) && Math.abs(z - s.close) < 1e-9 ? a : undefined; })()} />{s.tv ? <p className="eg-note" data-tv-close="1">سعر الإقفال في الكارت ده من TradingView، إقفال {dmAr(String(s.date))}.</p> : null}</> : null} s={s} k={code} r={reviewed ? reviewedRec(code) : null} light={!reviewed && !PAGED(code)} finChip={pgT && pgT.basis_unstated_ar ? <div className="basis-row"><span className="eg-chip basis-unstated" data-basis-unstated="1">{pgT.basis_unstated_ar}</span></div> : null} fin={unNode ? unNode : v7NR ? <div className="gd-sum">{NO_DATA}</div> : WIDE.includes(code) ? <>{(code === 'COMI' || code === 'TMGH') && CARD_ON.has(code) ? null : <WideFin k={code} />}{reviewed || finNew ? null : study ? <StudyFin st={study} /> : <AutoFin f={f} code={code} />}</> : finNew ? null : study ? <StudyFin st={study} /> : <AutoFin f={f} code={code} />} chart={chartNode} unNote={unNode} />
       {/* THE CHIP RENDERS (main, 28 December 2026, from QA's pixel read). This was guarded by `!isV7(code)`, and pgT
           only exists when usePage loaded the page, which it does only for codes in ready - the same list isV7 tests. So the
           guard was false in every case where it was read, and the marker rendered on no page at all: 42 pages carry

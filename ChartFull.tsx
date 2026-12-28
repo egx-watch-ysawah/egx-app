@@ -1,8 +1,8 @@
-import { NEW, hashCode } from './page';
+import { PAGED, hashCode } from './page';
 import { PrelimNote } from './prelim';
 import React from 'react';
 import { createChart, CandlestickSeries, LineSeries, HistogramSeries, ColorType, CrosshairMode } from 'lightweight-charts';
-const hideOpen = () => NEW(hashCode());
+const hideOpen = () => PAGED(hashCode());
 
 type Row = [string, number, number, number, number, number, number | null, number | null, number, number, number, number | null, number | null];
 export type Toggles = { sma: boolean; vol: boolean; rsi: boolean; macd: boolean; plan: boolean; bb: boolean };

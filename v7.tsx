@@ -9,7 +9,14 @@ export const isV7 = (k: string) => V7_CODES.includes(k) || READY().includes(k);
 const wd = (x: any): any => typeof x === 'string' ? x.replace(/[\u0660-\u0669]/g, (c: string) => String(c.charCodeAt(0) - 0x660)).replace(/(\s*،)?\s*آخر تحديث \d{1,2}:\d{2} (?:صباحًا|مساءً)(،)?\s*/g, ' ').replace(/\( +/g, '(').replace(/ +\)/g, ')') : Array.isArray(x) ? x.map(wd) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, y]) => [k, wd(y)])) : x;
 export function V7Card({ k, fair }: { k: string; fair?: boolean }) {
   const [d, setD] = useState<any>(null);
-  useEffect(() => { if (!isV7(k)) return; const ok = (x: any) => x && x.stocks && x.stocks[k] ? { ...x.stocks[k], footer: x.footer_ar } : null; (fair ? loadPage(k).then(p => p || load().then(ok)) : load().then(ok)).then(x => setD(x ? wd(x) : x)); }, [k, fair]);
+  // TWO SOURCES, AND ONLY ONE OF THEM WAS EVER READ (main, 28 December 2026). The card is mounted with no `fair` prop
+  // anywhere, so every page took the bundle branch: egx14_v7.json. That bundle carries 34 of the 49 V7 codes. The other
+  // 14 - COMI, ADIB, AMER, EGAS, ELSH, HDBK, ENGC, ARCC, UEGC, ALCN, MCRO, DSCW, CCAP, ELEC - keep their study text in
+  // their own page JSON (studies_rest/pages/<code>.json), which this card only asked for on a branch nothing took. COMI's
+  // cash sentence was served and unreadable for that reason. The bundle still answers first, so the 34 cost no extra
+  // request, and the page JSON answers when the bundle has no entry. The old fair branch also handed the whole page
+  // object to setD instead of stocks[k]; loadPage already resolves to the stock object, so it is taken as it comes.
+  useEffect(() => { if (!isV7(k)) return; const pick = (x: any) => x && x.stocks && x.stocks[k] ? { ...x.stocks[k], footer: x.footer_ar } : null; const src = fair ? loadPage(k) : load().then(pick).then(x => x || loadPage(k)); src.then(x => setD(x ? wd(x) : x)); }, [k, fair]);
   if (!isV7(k) || !d) return null;
   const scs: any[] = (d.scenarios || []).filter((n: any) => n.note_ar || n.note2_ar);
   const shared = scs.length > 1 && scs.every((n: any) => n.note_ar === scs[0].note_ar && n.note2_ar === scs[0].note2_ar);
@@ -67,6 +74,12 @@ export function V7Card({ k, fair }: { k: string; fair?: boolean }) {
       {(d.extra || []).map((n: any, i: number) => small(n, 'x' + i))}
       {d.unavailable && d.unavailable.length && !(fair && (d.scenarios || []).some((n: any) => n.text_ar)) ? <div className="v7-u"><b>بنود لسه مش موجودة (السبب جنب كل بند)</b>{d.unavailable.map((u: any, i: number) => <p key={i} className="eg-note">{u.item_ar}: {u.reason_ar}</p>)}</div> : null}
       {d.risks_ar && d.risks_ar.length ? (fair ? <div className="v7-u"><b>نقاط محتاجة انتباه</b>{d.risks_ar.map((r: string, i: number) => <p key={i} className="eg-note">{r}</p>)}</div> : d.risks_ar.map((r: string, i: number) => <p key={i} className="eg-note">{r}</p>)) : null}
+      {/* THE CASH SENTENCE HAD NO DOOR (main, 28 December 2026). cash_treatment_ar was written once, inside v15Node, and
+          v15Node only renders on the `fair` branch - and no mount passes fair, so that branch is dead and the sentence was
+          served to nobody. COMI's page JSON carries it and the reader saw it on no page. It belongs beside the reviewed
+          numbers whatever the card variant, so it renders here too; the v15Node copy stays where it was for the branch
+          that one day takes it. */}
+      {d.cash_treatment_ar ? <p className="eg-note">{d.cash_treatment_ar}</p> : null}
     </div>;
   if (fair) return <div className="v7-fair"><div className="v7-fh"><b>السعر التقريبي</b></div><PageFairHero d={d} /><details className="v7-fold"><summary>التفاصيل المكتوبة</summary>{v15Node || bodyNode}</details></div>;
   return <details className="eg-ex v7"><summary>الأرقام المراجَعة ({d.tag_ar})</summary>

@@ -1,7 +1,7 @@
 import { arDate } from './feed';
 import React, { useEffect, useState } from 'react';
 import { Use } from './scen_core';
-import { NEW, PVN, usePage } from './page';
+import { PAGED, PVN, usePage } from './page';
 import { Ex, X } from './explain';
 import TEAM from './team.json';
 import META from './study_meta.json';
@@ -60,7 +60,7 @@ const Src = ({ list }: { list?: { label: string; url: string | null }[] }) => li
 export function TeamBlock({ code }: { code: string }) {
   const t: any = (TEAM as any).stocks[code];
   const pgT = usePage(code);
-  if (NEW(code) && pgT && pgT.team_missing_ar) return <Det title="الفريق وفترة المتابعة"><p className="eg-note">{pgT.team_missing_ar}</p></Det>;
+  if (PAGED(code) && pgT && pgT.team_missing_ar) return <Det title="الفريق وفترة المتابعة"><p className="eg-note">{pgT.team_missing_ar}</p></Det>;
   if (!t) return <Det title="الفريق وفترة المتابعة"><p className="eg-note">لسه مش موجود: بيانات الفريق ومواعيد المتابعة للسهم ده لسه ما اتجمعتش ولا اتراجعت من مصادرها.</p></Det>;
   return <Det title="الفريق وفترة المتابعة">
     <Use>تعرف مين بيدير الشركة ومين ماسك نسبة كبيرة منها. التغيير المفاجئ في ده ممكن يكون سبب تدقق فيه.</Use>
@@ -76,11 +76,11 @@ export function StudyMeta({ code }: { code: string }) {
   const m: any = (META as any).studies[code];
   const [pm, setPm] = useState<any>(null);
   const pgS = usePage(code);
-  useEffect(() => { setPm(NEW(code) ? pgS : null); }, [pgS, code]);
+  useEffect(() => { setPm(PAGED(code) ? pgS : null); }, [pgS, code]);
   if (!m) return null;
   return <Det title="بطاقة الدراسة"><Use>تعرف تاريخ الدراسة وفترتها، وإن القيمة تقدير تجريبي منا.</Use>
     <ul>
-      {NEW(code) && pm && pm.study_card_date_ar ? <li>{pm.study_card_date_ar}</li> : <li>تاريخ الدراسة: <bdi dir="ltr">{m.study_date}</bdi></li>}
+      {PAGED(code) && pm && pm.study_card_date_ar ? <li>{pm.study_card_date_ar}</li> : <li>تاريخ الدراسة: <bdi dir="ltr">{m.study_date}</bdi></li>}
       {m.period_ar ? <li>الفترة: {m.period_ar}</li> : null}
       {m.fv_label_ar ? <li>تقدير تجريبي منا</li> : null}
       {m.price_label_ar ? <li>{m.price_label_ar}</li> : null}

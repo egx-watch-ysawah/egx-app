@@ -31,7 +31,12 @@ export const loadPage = (code: string): Promise<any> => {
   return fetch('studies_rest/studies_rest/pages/' + code + '.json?t=' + bust(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null))  .then(p => { if (p && p.stocks && p.stocks[code]) { const pg = wd({ ...p.stocks[code], footer: p.footer_ar, footer_ar: p.footer_ar, top_warning_ar: p.stocks[code].top_warning_ar || p.top_warning_ar }); return applyMultipleFor(code, pg).then(x => { const rn = readyNames[code]; if (rn && typeof x.title_ar_short === 'string' && x.title_ar_short && rn !== x.title_ar_short && rn.indexOf(x.title_ar_short) === 0) x = { ...x, title_ar_short: rn }; pages[code] = x; }); } }).catch(() => {}).then(() => { done[code] = true; bump(); return pages[code] || null; });
 };
 export const pageOf = (code: string) => pages[code] || null;
-export const NEW = (code: string): boolean => !!pages[code] && (preview() || ready.includes(code));
+// A NAME THAT SAYS WHAT IT DECIDES (main, 28 December 2026). This function was called NEW and returned "this code has a
+// loaded page and is in the ready list" - so every ready code was NEW, every caller that asked "is this new?" got "is
+// this published?", and useFairNew turned that into the flag that suppresses the study card on every stock page. The
+// predicate keeps its behaviour under the name that describes it, and NEW becomes the small question its name asks.
+export const PAGED = (code: string): boolean => !!pages[code] && (preview() || ready.includes(code));
+export const NEW = (code: string): boolean => preview() && PAGED(code);
 export const loadPilotM = (code: string): Promise<any> => loadPage(code);
 const want = (code: string) => idxDone && !!code && (preview() || ready.includes(code)) && !asked[code];
 export function usePage(code: string) {

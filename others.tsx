@@ -16,7 +16,7 @@ import { loadStoreIndex } from './storeindex';
 import { tvFinalWord } from './tvclose';
 import { inSessionNow, marketOpenNow, marketPhaseNow, isTradingDay, CLOSE_SETTLED, predatesClose } from './feed';
 import { LivePrice } from './ui2026/LivePrice';
-import { NEW } from './page';
+import { PAGED } from './page';
 import { xList } from './ui2026/ExplainLists';
 import { ListHead, ListRow, ListNote, DayRange } from './ui2026/Lists';
 import { useUni, UniSub } from './ui2026/Universe';
@@ -185,7 +185,7 @@ function HistChart({ code }: { code: string }) {
 const NA = (why: string) => <span className="na">لسه مش موجود <small>({why})</small></span>;
 export function OtherFacts({ row: r, code }: { row: any; code?: string }) {
   const cur = useCur(String(code || (r && r.code) || ''));
-  const own = !!(r && r.symbol && NEW(r.symbol));
+  const own = !!(r && r.symbol && PAGED(r.symbol));
   const m = (k: string, v: React.ReactNode, i?: React.ReactNode) => <div className="eg-m"><span>{k}</span><b>{v}</b>{i ? <i>{i}</i> : null}</div>;
   const in52 = r.high_52w && r.low_52w && r.high_52w > r.low_52w ? Math.round(100 * (r.last_price - r.low_52w) / (r.high_52w - r.low_52w)) : null;
   return <details className="eg-ex" open={false}><summary>أرقام السوق من المصدر · آلي، مش مراجَع</summary><div className="eg-exb">
