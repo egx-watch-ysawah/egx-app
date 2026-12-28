@@ -1,26 +1,26 @@
 {
  "kind": "gold-macro",
- "builtAt": "2026-12-28 04:26",
- "builtAtTs": 1798424776407,
+ "builtAt": "2026-12-29 01:03",
+ "builtAtTs": 1798498989737,
  "fedRate": {
   "lower": 4.0,
   "upper": 4.25,
-  "through": "2026-12-23"
+  "through": "2026-12-24"
  },
  "realYield": {
   "value": 2.87,
-  "through": "2026-12-24"
+  "through": "2026-12-28"
  },
  "dollarIndex": {
-  "value": 125.88,
-  "through": "2026-12-18"
+  "value": 125.37,
+  "through": "2026-12-24"
  },
  "fedWatch": {
   "meeting": "2027-01-27",
   "hikeProb": 62,
   "impliedMonthRate": 4.165,
   "effRate": 4.14,
-  "effThrough": "2026-12-23",
+  "effThrough": "2026-12-24",
   "contract": "ZQF27.CBT",
   "contractPrice": 95.835,
   "contractThrough": "2026-12-28",
