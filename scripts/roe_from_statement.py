@@ -40,6 +40,10 @@ def read(text, labels, col=0):
                     break
                 if line_bad(line):
                     break
+                # A TABLE ROW, NOT A SENTENCE. ACTF matched "total equity" inside a note and read the equity as 4;
+                # ASPI read 6. A row carries the figure in a cell, a sentence carries it in a clause.
+                if '|' not in line and not L.strip().startswith(norm(lab).lower()):
+                    break
                 nums = cells(line)
                 if len(nums) > col:
                     from roce_fcf_from_statement import val
@@ -72,10 +76,16 @@ def main(argv):
     if eq_end is not None and eq_open is not None:
         if eq_end <= 0 or eq_open <= 0:
             why.append('equity is not positive, so a return on it is not meaningful')
+        elif not (0.25 <= eq_end / eq_open <= 4):
+            why.append('the two equity figures are too far apart to be the same line (%s and %s)' % (eq_end, eq_open))
         else:
             avg = (eq_end + eq_open) / 2
     if net is not None and avg:
         roe = round(net / avg * 100, 2)
+    if roe is None:
+        # A REFUSED CODE CARRIES NO FIGURES EITHER. ACTF read an equity of 4 out of a note and ASPI read 6; a null
+        # ratio beside a four-pound equity is a number waiting to be published by someone who reads only the fields.
+        net = eq_end = eq_open = avg = None
     out = {
         'code': code,
         'roe_pct': roe,

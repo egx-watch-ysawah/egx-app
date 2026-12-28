@@ -129,6 +129,7 @@ def norm(s):
     s = ad(s)
     s = re.sub(r'[\(\[][^\)\]]*[\)\]]', ' ', s)          # a parenthetical inside a label: «(المستخدمة في)»
     s = re.sub(r'[\u064B-\u0652\u0670\u0640]', '', s)      # diacritics and tatweel
+    s = s.replace('**', ' ').replace('__', ' ')               # markdown emphasis around a label or a figure
     for a, b in (('أ', 'ا'), ('إ', 'ا'), ('آ', 'ا'), ('ٱ', 'ا'), ('ة', 'ه'), ('ى', 'ي'), ('ئ', 'ي'), ('ؤ', 'و')):
         s = s.replace(a, b)
     # THE ARTICLE «ال» IS NOT PART OF THE NAME. «المصروفات العمومية والإدارية» and «مصروفات عمومية وإدارية» are the
@@ -173,6 +174,16 @@ def find(text, labels, col=0, key=None, last=False, scope=None):
 
 
 def line_bad(line):
+    # RAW GROUPS FIRST. ad() joins space-separated thousands, which is exactly what a scrambled cell exploits: ARAB's
+    # total assets print as three groups where the last is one digit, and after the join that reads as a number that
+    # parses, balances, and is wrong. The grouping is checked before the join, on the digits as printed.
+    raw = line
+    for a, b in zip(AR, '0123456789'):
+        raw = raw.replace(a, b)
+    for m in re.finditer(r'(?<![\d,])(\d+(?: \d+)+)', raw):
+        groups = m.group(1).split(' ')
+        if len(groups) > 1 and any(len(g) != 3 for g in groups[1:]):
+            return True
     L = ad(line)
     for m in re.finditer(r'\d[\d,\.]*\d', L):
         tok = m.group(0)
