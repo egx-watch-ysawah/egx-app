@@ -232,6 +232,13 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 .cr-arrow-b { margin-top: 6px; padding: 8px 10px; border: 1px solid #24303c; border-radius: 10px; background: #0d141a; }
 .cr-arrow-l { margin: 0 0 6px; font-size: 12.5px; line-height: 1.6; color: #cfd6e0; }
 .cr-arrow-l:last-child { margin-bottom: 0; }
+/* THE PANEL TAKES THE ROW, NOT THE SPACE BESIDE THE NUMBER (main, 28 December 2026). The first draft sat inside the
+   price row and pushed it on a narrow screen. Capping the line length in the record would have fixed this record and
+   left the next one to whoever wrote it; the layout belongs here instead. An open arrow takes a full line of its own
+   row, and the text wraps inside whatever width that row has - 360px as much as 1180px. */
+.cr-arrow[open] { flex-basis: 100%; display: block; }
+.cr-arrow-b { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 420px) { .cr-arrow-l { font-size: 12px; line-height: 1.55; } }
 /* THE VERDICT CHIP: one of three words, always visible, with its one-line reason under it. */
 .cr-verdict { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border-radius: 10px; border: 1px solid #3a4654; font-size: 13px; font-weight: 700; }
 .cr-verdict.v-in { border-color: #2f7d5b; color: #63d6a3; }
