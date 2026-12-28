@@ -1,25 +1,25 @@
 {
- "price_session": "2026-12-27",
- "generated_utc": "2026-12-27T19:30:26Z",
+ "price_session": "2026-12-28",
+ "generated_utc": "2026-12-28T16:22:05Z",
  "source": "TradingView scanner egypt/scan (single source, not cross-checked, reuse terms unverified)",
- "expected_session": "2026-12-27",
+ "expected_session": "2026-12-28",
  "up_to_date": true,
  "note": "Peer groups are the feed's own labels, not EGX official sectors. Medians exclude the stock itself. Hint only, not fair value.",
  "stocks": {
   "ORHD": {
    "group": "Real Estate Development (wider group; feed label is Homebuilding)",
    "feed_industry": "Homebuilding",
-   "price_session": "2026-12-27",
-   "price": 10.2,
-   "pb": 1.83,
-   "pe": 6.4,
+   "price_session": "2026-12-28",
+   "price": 10.15,
+   "pb": 1.82,
+   "pe": 6.37,
    "pe_src": "feed:earnings_per_share_basic_ttm",
    "n_pb": 26,
    "median_pb": 2.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -27,11 +27,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 11,
-   "median_pe": 11.47,
+   "median_pe": 11.4,
    "vs_pe": "cheaper",
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -46,16 +46,16 @@
   "MASR": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 6.1,
+   "price_session": "2026-12-28",
+   "price": 6.12,
    "pb": 0.97,
-   "pe": 4.63,
+   "pe": 4.64,
    "n_pb": 25,
-   "median_pb": 2.48,
+   "median_pb": 2.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -63,11 +63,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 10,
-   "median_pe": 11.55,
+   "median_pe": 11.54,
    "vs_pe": "cheaper",
    "range_pe": [
-    7.805390269513476,
-    196.58488298097998
+    7.714385719285963,
+    194.4424803789861
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -82,16 +82,16 @@
   "BONY": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 4.15,
+   "price_session": "2026-12-28",
+   "price": 4.09,
    "pb": null,
    "pe": null,
    "n_pb": 26,
    "median_pb": 2.47,
    "vs_pb": null,
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -99,11 +99,11 @@
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
    "n_pe": 11,
-   "median_pe": 11.47,
+   "median_pe": 11.4,
    "vs_pe": null,
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -118,15 +118,15 @@
   "HRHO": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-12-27",
-   "price": 25,
-   "pb": 0.99,
+   "price_session": "2026-12-28",
+   "price": 24.77,
+   "pb": 0.98,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 3.53,
+   "median_pb": 3.46,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.9109451166676293,
+    0.9065014819521776,
     3.872312962319416
    ],
    "range_pb_kind": "min_max",
@@ -138,8 +138,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.484118590290336,
-    25.30864197530864
+    10.36129780628433,
+    25.185185185185183
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -154,16 +154,16 @@
   "PHAR": {
    "group": "Pharmaceuticals (Health Technology sector)",
    "feed_industry": "Pharmaceuticals: Other",
-   "price_session": "2026-12-27",
-   "price": 94.4,
-   "pb": 2.54,
-   "pe": 14.62,
+   "price_session": "2026-12-28",
+   "price": 96,
+   "pb": 2.58,
+   "pe": 14.87,
    "n_pb": 10,
-   "median_pb": 4.81,
+   "median_pb": 4.8,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.3136931881119662,
-    10.003038306027532
+    1.3145689835707077,
+    10.0264098908547
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -171,11 +171,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 6,
-   "median_pe": 19.82,
+   "median_pe": 19.8,
    "vs_pe": "cheaper",
    "range_pe": [
-    12.368514360004728,
-    120.21542604346989
+    12.465429618248434,
+    120.2955696608322
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -190,9 +190,9 @@
   "UNIP": {
    "group": "Packaging (4-name group)",
    "feed_industry": "Pulp & Paper",
-   "price_session": "2026-12-27",
-   "price": 0.308,
-   "pb": 1.44,
+   "price_session": "2026-12-28",
+   "price": 0.309,
+   "pb": 1.43,
    "pe": null,
    "n_pb": 3,
    "median_pb": 3.72,
@@ -222,21 +222,21 @@
    "quality_reason": null,
    "pe_secondary": false,
    "note": "The feed has no own P/E for this stock.",
-   "card_price_note": "card price 0.31 on 2026-12-24; this row is the live scan session 2026-12-27"
+   "card_price_note": "card price 0.308 on 2026-12-27; this row is the live scan session 2026-12-28"
   },
   "COMI": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-12-27",
-   "price": 127.61,
-   "pb": 1.68,
-   "pe": 6.46,
+   "price_session": "2026-12-28",
+   "price": 126.5,
+   "pb": 1.67,
+   "pe": 6.41,
    "n_pb": 7,
-   "median_pb": 1.03,
+   "median_pb": 1.04,
    "vs_pb": "dearer",
    "range_pb": [
     0.5539139067906261,
-    2.212039204995888
+    2.2261590887300327
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -244,11 +244,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.24,
+   "median_pe": 4.16,
    "vs_pe": "dearer",
    "range_pe": [
     2.5976208848719144,
-    7.38855996476978
+    7.483975143122768
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -263,10 +263,10 @@
   "ETEL": {
    "group": "Major Telecommunications",
    "feed_industry": "Major Telecommunications",
-   "price_session": "2026-12-27",
-   "price": 143.02,
-   "pb": 2.95,
-   "pe": 8.15,
+   "price_session": "2026-12-28",
+   "price": 143.51,
+   "pb": 2.96,
+   "pe": 8.17,
    "n_pb": 0,
    "median_pb": null,
    "vs_pb": null,
@@ -293,16 +293,16 @@
   "TMGH": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 85.8,
+   "price_session": "2026-12-28",
+   "price": 85.62,
    "pb": 1.76,
-   "pe": 11.32,
+   "pe": 11.29,
    "n_pb": 25,
-   "median_pb": 2.48,
+   "median_pb": 2.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -310,11 +310,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 10,
-   "median_pe": 11.55,
+   "median_pe": 11.54,
    "vs_pe": "cheaper",
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -329,16 +329,16 @@
   "SWDY": {
    "group": "Electrical Products",
    "feed_industry": "Electrical Products",
-   "price_session": "2026-12-27",
-   "price": 111,
-   "pb": 3.16,
-   "pe": 13.27,
+   "price_session": "2026-12-28",
+   "price": 110.37,
+   "pb": 3.14,
+   "pe": 13.2,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    1.500402885960119,
-    1.500402885960119
+    1.4633559011215975,
+    1.4633559011215975
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -362,10 +362,10 @@
   "EAST": {
    "group": "Tobacco",
    "feed_industry": "Tobacco",
-   "price_session": "2026-12-27",
-   "price": 32.38,
+   "price_session": "2026-12-28",
+   "price": 32.41,
    "pb": 4.99,
-   "pe": 8.22,
+   "pe": 8.23,
    "n_pb": 0,
    "median_pb": null,
    "vs_pb": null,
@@ -392,16 +392,16 @@
   "TAQA": {
    "group": "Electric Utilities",
    "feed_industry": "Electric Utilities",
-   "price_session": "2026-12-27",
-   "price": 13.11,
-   "pb": 3.32,
+   "price_session": "2026-12-28",
+   "price": 13.25,
+   "pb": 3.36,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    26.915420778450727,
-    26.915420778450727
+    26.47071280335437,
+    26.47071280335437
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -425,16 +425,16 @@
   "SKPC": {
    "group": "Chemicals: Specialty + Agricultural",
    "feed_industry": "Chemicals: Specialty",
-   "price_session": "2026-12-27",
-   "price": 14.7,
-   "pb": 2.14,
-   "pe": 18.94,
+   "price_session": "2026-12-28",
+   "price": 14.59,
+   "pb": 2.13,
+   "pe": 18.79,
    "n_pb": 7,
-   "median_pb": 2.74,
+   "median_pb": 2.73,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.5197569986987106,
-    3.981876213646408
+    0.5154211738920477,
+    3.9673682565899604
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -445,8 +445,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.5840831210716315,
-    8.400675799458547
+    6.556595994209379,
+    8.374213772467279
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -461,16 +461,16 @@
   "ABUK": {
    "group": "Chemicals: Agricultural",
    "feed_industry": "Chemicals: Agricultural",
-   "price_session": "2026-12-27",
-   "price": 70.15,
-   "pb": 2.74,
+   "price_session": "2026-12-28",
+   "price": 69.81,
+   "pb": 2.73,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 2.59,
+   "median_pb": 2.56,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5197569986987106,
-    3.981876213646408
+    0.5154211738920477,
+    3.9673682565899604
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -481,8 +481,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.5840831210716315,
-    6.5840831210716315
+    6.556595994209379,
+    6.556595994209379
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -497,16 +497,16 @@
   "ORAS": {
    "group": "Engineering & Construction",
    "feed_industry": "Engineering & Construction",
-   "price_session": "2026-12-27",
-   "price": 738,
-   "pb": 1.42,
-   "pe": 5.49,
+   "price_session": "2026-12-28",
+   "price": 740.8,
+   "pb": 1.43,
+   "pe": 5.51,
    "n_pb": 8,
-   "median_pb": 2.88,
+   "median_pb": 2.84,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.7705898865581603,
-    4.135503063193254
+    0.7650856730827448,
+    4.097069019855027
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -517,8 +517,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    7.854838709677419,
-    43.87323943661971
+    7.790322580645161,
+    44.436619718309856
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -533,16 +533,16 @@
   "PHDC": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 11.15,
-   "pb": 1.57,
-   "pe": 7.81,
+   "price_session": "2026-12-28",
+   "price": 11.02,
+   "pb": 1.55,
+   "pe": 7.71,
    "n_pb": 25,
-   "median_pb": 2.48,
+   "median_pb": 2.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -550,11 +550,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 10,
-   "median_pe": 11.55,
+   "median_pe": 11.54,
    "vs_pe": "cheaper",
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -569,16 +569,16 @@
   "ADIB": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-12-27",
-   "price": 45.68,
-   "pb": 1.45,
-   "pe": 4.17,
+   "price_session": "2026-12-28",
+   "price": 45.56,
+   "pb": 1.44,
+   "pe": 4.16,
    "n_pb": 7,
-   "median_pb": 1.03,
+   "median_pb": 1.04,
    "vs_pb": "dearer",
    "range_pb": [
     0.5539139067906261,
-    2.212039204995888
+    2.2261590887300327
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -586,11 +586,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.98,
+   "median_pe": 4.99,
    "vs_pe": "cheaper",
    "range_pe": [
     2.5976208848719144,
-    7.38855996476978
+    7.483975143122768
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -605,16 +605,16 @@
   "FWRY": {
    "group": "Technology Services",
    "feed_industry": "Packaged Software",
-   "price_session": "2026-12-27",
-   "price": 17.74,
-   "pb": 5.96,
-   "pe": 17.05,
+   "price_session": "2026-12-28",
+   "price": 17.8,
+   "pb": 5.98,
+   "pe": 17.11,
    "n_pb": 5,
-   "median_pb": 8.18,
+   "median_pb": 8.33,
    "vs_pb": "cheaper",
    "range_pb": [
-    3.494387621917938,
-    21.271864808775568
+    3.456427723127255,
+    21.197746812926177
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -622,11 +622,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 35.49,
+   "median_pe": 36.14,
    "vs_pe": "cheaper",
    "range_pe": [
-    12.13932399010717,
-    60.947712418300654
+    12.65457543281121,
+    61.60130718954249
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -641,16 +641,16 @@
   "RMDA": {
    "group": "Pharmaceuticals: Major",
    "feed_industry": "Pharmaceuticals: Major",
-   "price_session": "2026-12-27",
-   "price": 4.95,
-   "pb": 3.98,
-   "pe": 26.61,
+   "price_session": "2026-12-28",
+   "price": 4.96,
+   "pb": 3.99,
+   "pe": 26.67,
    "n_pb": 9,
-   "median_pb": 4.87,
+   "median_pb": 4.85,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.3136931881119662,
-    10.003038306027532
+    1.3145689835707077,
+    10.0264098908547
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -658,11 +658,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 5,
-   "median_pe": 13.04,
+   "median_pe": 12.94,
    "vs_pe": "dearer",
    "range_pe": [
-    12.368514360004728,
-    120.21542604346989
+    12.465429618248434,
+    120.2955696608322
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -677,16 +677,16 @@
   "RAYA": {
    "group": "Technology Services",
    "feed_industry": "Information Technology Services",
-   "price_session": "2026-12-27",
-   "price": 5.89,
-   "pb": 3.49,
-   "pe": 12.14,
+   "price_session": "2026-12-28",
+   "price": 6.14,
+   "pb": 3.64,
+   "pe": 12.65,
    "n_pb": 5,
-   "median_pb": 8.18,
+   "median_pb": 8.33,
    "vs_pb": "cheaper",
    "range_pb": [
-    3.5834061592010817,
-    21.271864808775568
+    3.456427723127255,
+    21.197746812926177
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -694,11 +694,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 35.49,
+   "median_pe": 36.14,
    "vs_pe": "cheaper",
    "range_pe": [
-    17.052773238488896,
-    60.947712418300654
+    17.110448908968568,
+    61.60130718954249
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -713,16 +713,16 @@
   "ORWE": {
    "group": "Home Furnishings",
    "feed_industry": "Home Furnishings",
-   "price_session": "2026-12-27",
-   "price": 23.32,
-   "pb": 0.72,
-   "pe": 4.89,
+   "price_session": "2026-12-28",
+   "price": 23.12,
+   "pb": 0.71,
+   "pe": 4.85,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    2.796780684104628,
-    2.796780684104628
+    2.921529175050302,
+    2.921529175050302
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -746,16 +746,16 @@
   "MFPC": {
    "group": "Chemicals: Agricultural",
    "feed_industry": "Chemicals: Agricultural",
-   "price_session": "2026-12-27",
-   "price": 35.93,
-   "pb": 2.18,
-   "pe": 6.58,
+   "price_session": "2026-12-28",
+   "price": 35.78,
+   "pb": 2.17,
+   "pe": 6.56,
    "n_pb": 5,
-   "median_pb": 2.74,
+   "median_pb": 2.73,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.5197569986987106,
-    3.981876213646408
+    0.5154211738920477,
+    3.9673682565899604
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -779,28 +779,28 @@
   "MCQE": {
    "group": "Construction Materials",
    "feed_industry": "Construction Materials",
-   "price_session": "2026-12-27",
-   "price": 166.47,
-   "pb": 3.75,
-   "pe": 6.26,
+   "price_session": "2026-12-28",
+   "price": 168.79,
+   "pb": 3.8,
+   "pe": 6.34,
    "n_pb": 5,
-   "median_pb": 2.79,
+   "median_pb": 2.75,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5599004054010916,
-    3.6334772854664883
+    0.5490471478277523,
+    3.675881104990532
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
    "comparable_pb": true,
-   "range_pb_show": true,
+   "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 1,
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.8317366989372665,
-    6.8317366989372665
+    6.750637808978322,
+    6.750637808978322
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -815,16 +815,16 @@
   "LCSW": {
    "group": "Producer Manufacturing",
    "feed_industry": "Building Products",
-   "price_session": "2026-12-27",
-   "price": 31.1,
-   "pb": 0.6,
-   "pe": 31.06,
+   "price_session": "2026-12-28",
+   "price": 30.15,
+   "pb": 0.58,
+   "pe": 30.11,
    "n_pb": 7,
-   "median_pb": 2.12,
+   "median_pb": 2.15,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.8528551619692952,
-    5.753659186909724
+    0.8456992452784774,
+    5.7115592416396535
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -832,11 +832,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 13.27,
+   "median_pe": 13.2,
    "vs_pe": "dearer",
    "range_pe": [
-    5.055608750092068,
-    28.930817610062892
+    5.004050968549753,
+    29.339622641509433
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -851,16 +851,16 @@
   "JUFO": {
    "group": "Food: Meat/Fish/Dairy",
    "feed_industry": "Food: Meat/Fish/Dairy",
-   "price_session": "2026-12-27",
-   "price": 20.8,
-   "pb": 3.26,
-   "pe": 11.44,
+   "price_session": "2026-12-28",
+   "price": 20.45,
+   "pb": 3.2,
+   "pe": 11.25,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    2.6474799412871795,
-    5.0657268488627
+    2.6564849751010815,
+    4.996822755704366
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -884,16 +884,16 @@
   "ISPH": {
    "group": "Medical Distributors",
    "feed_industry": "Medical Distributors",
-   "price_session": "2026-12-27",
-   "price": 9.61,
-   "pb": 2.87,
-   "pe": 9.96,
+   "price_session": "2026-12-28",
+   "price": 9.55,
+   "pb": 2.85,
+   "pe": 9.9,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    11.403729006170964,
-    12.04893083446599
+    11.23194629808264,
+    11.869364626605662
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -917,16 +917,16 @@
   "ISMA": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-12-27",
-   "price": 19.36,
+   "price_session": "2026-12-28",
+   "price": 19.34,
    "pb": 8.29,
    "pe": null,
    "n_pb": 14,
-   "median_pb": 5.36,
+   "median_pb": 5.35,
    "vs_pb": "dearer",
    "range_pb": [
-    1.3554058604146426,
-    47.02987454079157
+    1.3468273423107524,
+    45.36632702571567
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -950,17 +950,17 @@
   "ICFC": {
    "group": "Chemicals: Agricultural",
    "feed_industry": "Chemicals: Agricultural",
-   "price_session": "2026-12-27",
-   "price": 28.68,
-   "pb": 2.4,
+   "price_session": "2026-12-28",
+   "price": 28.9,
+   "pb": 2.41,
    "pe": null,
    "pb_src": "reviewed-study:book value per share (9M 2026 statements, as of 30 Sep 2026)",
    "n_pb": 6,
-   "median_pb": 2.67,
+   "median_pb": 2.65,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.5197569986987106,
-    3.981876213646408
+    0.5154211738920477,
+    3.9673682565899604
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -971,8 +971,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.5840831210716315,
-    6.5840831210716315
+    6.556595994209379,
+    6.556595994209379
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -987,16 +987,16 @@
   "HDBK": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-12-27",
-   "price": 97.13,
-   "pb": 2.21,
-   "pe": 5.19,
+   "price_session": "2026-12-28",
+   "price": 97.75,
+   "pb": 2.23,
+   "pe": 5.22,
    "n_pb": 7,
-   "median_pb": 1.03,
+   "median_pb": 1.04,
    "vs_pb": "dearer",
    "range_pb": [
     0.5539139067906261,
-    1.9557951440585597
+    1.981052101216932
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1004,11 +1004,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.24,
+   "median_pe": 4.16,
    "vs_pe": "dearer",
    "range_pe": [
     2.5976208848719144,
-    7.38855996476978
+    7.483975143122768
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -1023,16 +1023,16 @@
   "ELKA": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 1.36,
-   "pb": 0.41,
+   "price_session": "2026-12-28",
+   "price": 1.35,
+   "pb": 0.4,
    "pe": null,
    "n_pb": 25,
-   "median_pb": 2.48,
+   "median_pb": 2.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.8531665936608005,
-    19.78191018558837
+    0.8503036185142877,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1040,11 +1040,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 11,
-   "median_pe": 11.47,
+   "median_pe": 11.4,
    "vs_pe": null,
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1059,16 +1059,16 @@
   "EFIH": {
    "group": "Technology Services",
    "feed_industry": "Packaged Software",
-   "price_session": "2026-12-27",
-   "price": 24.49,
-   "pb": 8.18,
-   "pe": 35.49,
+   "price_session": "2026-12-28",
+   "price": 24.94,
+   "pb": 8.33,
+   "pe": 36.14,
    "n_pb": 5,
-   "median_pb": 5.96,
+   "median_pb": 5.98,
    "vs_pb": "dearer",
    "range_pb": [
-    3.494387621917938,
-    21.271864808775568
+    3.456427723127255,
+    21.197746812926177
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1076,11 +1076,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 17.05,
+   "median_pe": 17.11,
    "vs_pe": "dearer",
    "range_pe": [
-    12.13932399010717,
-    60.947712418300654
+    12.65457543281121,
+    61.60130718954249
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -1095,16 +1095,16 @@
   "EFID": {
    "group": "Food: Specialty/Candy",
    "feed_industry": "Food: Specialty/Candy",
-   "price_session": "2026-12-27",
-   "price": 22.15,
-   "pb": 6.67,
-   "pe": 13.33,
+   "price_session": "2026-12-28",
+   "price": 22.75,
+   "pb": 6.85,
+   "pe": 13.69,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    3.560829063551412,
-    10.34672537149147
+    3.593025902306313,
+    10.308567235369656
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1128,17 +1128,17 @@
   "DSCW": {
    "group": "Apparel/Footwear",
    "feed_industry": "Apparel/Footwear",
-   "price_session": "2026-12-27",
-   "price": 1.37,
-   "pb": 2.02,
+   "price_session": "2026-12-28",
+   "price": 1.38,
+   "pb": 2.04,
    "pe": null,
    "pb_src": "reviewed-study:book value per share (9M 2026 statements, as of 30 Sep 2026)",
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    7.258385785993147,
-    7.258385785993147
+    7.003426021830928,
+    7.003426021830928
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1162,28 +1162,28 @@
   "ARCC": {
    "group": "Construction Materials",
    "feed_industry": "Construction Materials",
-   "price_session": "2026-12-27",
-   "price": 54.84,
-   "pb": 3.63,
+   "price_session": "2026-12-28",
+   "price": 55.48,
+   "pb": 3.68,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 2.79,
+   "median_pb": 2.75,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5599004054010916,
-    3.751002137442559
+    0.5490471478277523,
+    3.803277772445062
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
    "comparable_pb": true,
-   "range_pb_show": true,
+   "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 2,
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.256412569199373,
-    6.8317366989372665
+    6.3436047188992735,
+    6.750637808978322
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1198,10 +1198,10 @@
   "AMOC": {
    "group": "Oil Refining/Marketing",
    "feed_industry": "Oil Refining/Marketing",
-   "price_session": "2026-12-27",
-   "price": 11.27,
-   "pb": 1.92,
-   "pe": 4.22,
+   "price_session": "2026-12-28",
+   "price": 11.23,
+   "pb": 1.91,
+   "pe": 4.21,
    "n_pb": 0,
    "median_pb": null,
    "vs_pb": null,
@@ -1228,16 +1228,16 @@
   "UEGC": {
    "group": "Engineering & Construction",
    "feed_industry": "Engineering & Construction",
-   "price_session": "2026-12-27",
-   "price": 1.4,
+   "price_session": "2026-12-28",
+   "price": 1.39,
    "pb": 0.77,
    "pe": null,
    "n_pb": 8,
-   "median_pb": 2.88,
+   "median_pb": 2.84,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.1090362543268355,
-    4.135503063193254
+    1.0999271269812352,
+    4.097069019855027
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1245,11 +1245,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 7.85,
+   "median_pe": 7.79,
    "vs_pe": null,
    "range_pe": [
-    5.493959869124825,
-    43.87323943661971
+    5.514804161311206,
+    44.436619718309856
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1264,16 +1264,16 @@
   "ETRS": {
    "group": "Other Transportation",
    "feed_industry": "Other Transportation",
-   "price_session": "2026-12-27",
-   "price": 11.52,
-   "pb": 2.15,
-   "pe": 14.25,
+   "price_session": "2026-12-28",
+   "price": 11.56,
+   "pb": 2.16,
+   "pe": 14.3,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    4.5542974930303455,
-    10.699984924419866
+    4.558246305885574,
+    10.688954012126649
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1284,8 +1284,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    13.451671058105672,
-    13.451671058105672
+    13.437803355983913,
+    13.437803355983913
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1300,16 +1300,16 @@
   "AMER": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 3.81,
-   "pb": 1.78,
+   "price_session": "2026-12-28",
+   "price": 3.79,
+   "pb": 1.77,
    "pe": null,
    "n_pb": 25,
-   "median_pb": 2.48,
+   "median_pb": 2.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1317,11 +1317,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 11,
-   "median_pe": 11.47,
+   "median_pe": 11.4,
    "vs_pe": null,
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1336,16 +1336,16 @@
   "MCRO": {
    "group": "Pharmaceuticals: Major",
    "feed_industry": "Pharmaceuticals: Major",
-   "price_session": "2026-12-27",
-   "price": 1.21,
-   "pb": 4.51,
+   "price_session": "2026-12-28",
+   "price": 1.22,
+   "pb": 4.55,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 4.87,
+   "median_pb": 4.85,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.3136931881119662,
-    10.003038306027532
+    1.3145689835707077,
+    10.0264098908547
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1353,11 +1353,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 6,
-   "median_pe": 19.82,
+   "median_pe": 19.8,
    "vs_pe": null,
    "range_pe": [
-    12.368514360004728,
-    120.21542604346989
+    12.465429618248434,
+    120.2955696608322
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1372,16 +1372,16 @@
   "ENGC": {
    "group": "Building Products",
    "feed_industry": "Building Products",
-   "price_session": "2026-12-27",
-   "price": 34.32,
-   "pb": 1.5,
-   "pe": 5.06,
+   "price_session": "2026-12-28",
+   "price": 33.97,
+   "pb": 1.48,
+   "pe": 5.0,
    "n_pb": 4,
-   "median_pb": 1.49,
-   "vs_pb": "dearer",
+   "median_pb": 1.5,
+   "vs_pb": "cheaper",
    "range_pb": [
-    0.6002987209969823,
-    5.753659186909724
+    0.5819616218025406,
+    5.7115592416396535
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1392,8 +1392,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    28.930817610062892,
-    31.06272473032361
+    29.339622641509433,
+    30.11386336396324
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1408,9 +1408,9 @@
   "MPRC": {
    "group": "Movies/Entertainment",
    "feed_industry": "Movies/Entertainment",
-   "price_session": "2026-12-27",
-   "price": 29.73,
-   "pb": 1.62,
+   "price_session": "2026-12-28",
+   "price": 29.61,
+   "pb": 1.61,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -1438,16 +1438,16 @@
   "ATQA": {
    "group": "Producer Manufacturing",
    "feed_industry": "Metal Fabrication",
-   "price_session": "2026-12-27",
-   "price": 9.34,
-   "pb": 4.54,
+   "price_session": "2026-12-28",
+   "price": 9.21,
+   "pb": 4.48,
    "pe": null,
    "n_pb": 7,
-   "median_pb": 1.5,
+   "median_pb": 1.48,
    "vs_pb": "dearer",
    "range_pb": [
-    0.6002987209969823,
-    5.753659186909724
+    0.5819616218025406,
+    5.7115592416396535
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1455,11 +1455,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 4,
-   "median_pe": 21.1,
+   "median_pe": 21.27,
    "vs_pe": null,
    "range_pe": [
-    5.055608750092068,
-    31.06272473032361
+    5.004050968549753,
+    30.11386336396324
    ],
    "comparable_pe": false,
    "range_pe_show": true,
@@ -1474,16 +1474,16 @@
   "POUL": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-12-27",
-   "price": 6.32,
-   "pb": 1.36,
+   "price_session": "2026-12-28",
+   "price": 6.28,
+   "pb": 1.35,
    "pe": null,
    "n_pb": 14,
    "median_pb": 6.98,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.9409327588550627,
-    47.02987454079157
+    1.9586635696850418,
+    45.36632702571567
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1507,9 +1507,9 @@
   "MTIE": {
    "group": "Electronics Distributors",
    "feed_industry": "Electronics Distributors",
-   "price_session": "2026-12-27",
-   "price": 6.48,
-   "pb": 2.9,
+   "price_session": "2026-12-28",
+   "price": 6.46,
+   "pb": 2.89,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -1537,28 +1537,28 @@
   "MBSC": {
    "group": "Construction Materials",
    "feed_industry": "Construction Materials",
-   "price_session": "2026-12-27",
-   "price": 314.95,
-   "pb": 3.46,
+   "price_session": "2026-12-28",
+   "price": 315.54,
+   "pb": 3.47,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 2.79,
+   "median_pb": 2.75,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5599004054010916,
-    3.751002137442559
+    0.5490471478277523,
+    3.803277772445062
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
    "comparable_pb": true,
-   "range_pb_show": true,
+   "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 2,
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.256412569199373,
-    6.8317366989372665
+    6.3436047188992735,
+    6.750637808978322
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1573,16 +1573,16 @@
   "SCEM": {
    "group": "Construction Materials",
    "feed_industry": "Construction Materials",
-   "price_session": "2026-12-27",
-   "price": 80.87,
-   "pb": 2.79,
-   "pe": 6.83,
+   "price_session": "2026-12-28",
+   "price": 79.91,
+   "pb": 2.75,
+   "pe": 6.75,
    "n_pb": 5,
-   "median_pb": 3.46,
+   "median_pb": 3.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.5599004054010916,
-    3.751002137442559
+    0.5490471478277523,
+    3.803277772445062
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1593,8 +1593,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.256412569199373,
-    6.256412569199373
+    6.3436047188992735,
+    6.3436047188992735
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1609,16 +1609,16 @@
   "EXPA": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-12-27",
-   "price": 13.21,
+   "price_session": "2026-12-28",
+   "price": 13.22,
    "pb": 0.84,
    "pe": 3.63,
    "n_pb": 7,
-   "median_pb": 1.45,
+   "median_pb": 1.44,
    "vs_pb": "cheaper",
    "range_pb": [
     0.5539139067906261,
-    2.212039204995888
+    2.2261590887300327
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1626,11 +1626,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.98,
+   "median_pe": 4.99,
    "vs_pe": "cheaper",
    "range_pe": [
     2.5976208848719144,
-    7.38855996476978
+    7.483975143122768
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -1645,16 +1645,16 @@
   "OCDI": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 23.1,
+   "price_session": "2026-12-28",
+   "price": 23.12,
    "pb": 1.74,
    "pe": 8.71,
    "n_pb": 25,
-   "median_pb": 2.48,
+   "median_pb": 2.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1662,11 +1662,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 10,
-   "median_pe": 11.55,
+   "median_pe": 11.54,
    "vs_pe": "cheaper",
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -1681,16 +1681,16 @@
   "EGAL": {
    "group": "Aluminum + Steel",
    "feed_industry": "Aluminum",
-   "price_session": "2026-12-27",
-   "price": 279.07,
+   "price_session": "2026-12-28",
+   "price": 279.52,
    "pb": 3.4,
-   "pe": 7.43,
+   "pe": 7.44,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    5.93921779238011,
-    6.452780328921087
+    5.921165458664668,
+    6.418638634059072
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1714,16 +1714,16 @@
   "CLHO": {
    "group": "Hospital/Nursing Management",
    "feed_industry": "Hospital/Nursing Management",
-   "price_session": "2026-12-27",
-   "price": 13.02,
-   "pb": 4.66,
-   "pe": 39.93,
+   "price_session": "2026-12-28",
+   "price": 13.38,
+   "pb": 4.79,
+   "pe": 41.03,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    4.8382358666529806,
-    4.8382358666529806
+    4.852393104009684,
+    4.852393104009684
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1734,8 +1734,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    23.11855234229663,
-    23.11855234229663
+    23.186199898528667,
+    23.186199898528667
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1750,16 +1750,16 @@
   "CCAP": {
    "group": "Investment Managers",
    "feed_industry": "Investment Managers",
-   "price_session": "2026-12-27",
-   "price": 5.88,
+   "price_session": "2026-12-28",
+   "price": 5.82,
    "pb": null,
-   "pe": 8.93,
+   "pe": 8.84,
    "n_pb": 4,
-   "median_pb": 1.78,
+   "median_pb": 1.77,
    "vs_pb": null,
    "range_pb": [
-    0.685651621901459,
-    2.892723354402002
+    0.6760695340177428,
+    2.878259737629992
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1770,8 +1770,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    11.938098747236554,
-    23.971059049248158
+    12.232866617538688,
+    23.73874550687116
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1786,16 +1786,16 @@
   "AIFI": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-12-27",
-   "price": 2.82,
-   "pb": 19.82,
+   "price_session": "2026-12-28",
+   "price": 2.83,
+   "pb": 19.89,
    "pe": null,
    "n_pb": 14,
-   "median_pb": 5.36,
+   "median_pb": 5.35,
    "vs_pb": "dearer",
    "range_pb": [
-    1.3554058604146426,
-    47.02987454079157
+    1.3468273423107524,
+    45.36632702571567
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1819,16 +1819,16 @@
   "ALCN": {
    "group": "Other Transportation",
    "feed_industry": "Other Transportation",
-   "price_session": "2026-12-27",
-   "price": 29.1,
-   "pb": 10.7,
-   "pe": 13.45,
+   "price_session": "2026-12-28",
+   "price": 29.07,
+   "pb": 10.69,
+   "pe": 13.44,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    2.149510389300215,
-    4.5542974930303455
+    2.156973967040841,
+    4.558246305885574
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1839,8 +1839,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    14.246846401187238,
-    14.246846401187238
+    14.296314617858027,
+    14.296314617858027
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1855,16 +1855,16 @@
   "ASCM": {
    "group": "Construction Materials",
    "feed_industry": "Construction Materials",
-   "price_session": "2026-12-27",
-   "price": 48.47,
-   "pb": 0.87,
+   "price_session": "2026-12-28",
+   "price": 47.82,
+   "pb": 0.85,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 3.46,
+   "median_pb": 3.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.5599004054010916,
-    3.751002137442559
+    0.5490471478277523,
+    3.803277772445062
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1875,8 +1875,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.256412569199373,
-    6.8317366989372665
+    6.3436047188992735,
+    6.750637808978322
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1891,16 +1891,16 @@
   "DAPH": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 77.78,
-   "pb": 2.51,
+   "price_session": "2026-12-28",
+   "price": 77.49,
+   "pb": 2.5,
    "pe": null,
    "n_pb": 25,
-   "median_pb": 2.46,
+   "median_pb": 2.47,
    "vs_pb": "dearer",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1908,11 +1908,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 11,
-   "median_pe": 11.47,
+   "median_pe": 11.4,
    "vs_pe": null,
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1927,16 +1927,16 @@
   "EGCH": {
    "group": "Chemicals: Agricultural",
    "feed_industry": "Chemicals: Agricultural",
-   "price_session": "2026-12-27",
-   "price": 9.59,
+   "price_session": "2026-12-28",
+   "price": 9.51,
    "pb": 0.52,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 2.74,
+   "median_pb": 2.73,
    "vs_pb": "cheaper",
    "range_pb": [
-    2.1807993755618154,
-    3.981876213646408
+    2.17169500856114,
+    3.9673682565899604
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1947,8 +1947,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.5840831210716315,
-    6.5840831210716315
+    6.556595994209379,
+    6.556595994209379
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1963,16 +1963,16 @@
   "EHDR": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
+   "price_session": "2026-12-28",
    "price": 1.96,
    "pb": 1.88,
    "pe": null,
    "n_pb": 25,
-   "median_pb": 2.48,
+   "median_pb": 2.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -1980,11 +1980,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 11,
-   "median_pe": 11.47,
+   "median_pe": 11.4,
    "vs_pe": null,
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -1999,16 +1999,16 @@
   "ELSH": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 10.44,
-   "pb": 1.68,
+   "price_session": "2026-12-28",
+   "price": 10.5,
+   "pb": 1.69,
    "pe": null,
    "n_pb": 25,
-   "median_pb": 2.48,
+   "median_pb": 2.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2016,11 +2016,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 11,
-   "median_pe": 11.47,
+   "median_pe": 11.4,
    "vs_pe": null,
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2035,16 +2035,16 @@
   "EMFD": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 11.92,
+   "price_session": "2026-12-28",
+   "price": 11.88,
    "pb": 0.85,
    "pe": null,
    "n_pb": 25,
-   "median_pb": 2.48,
+   "median_pb": 2.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2052,11 +2052,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 11,
-   "median_pe": 11.47,
+   "median_pe": 11.4,
    "vs_pe": null,
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2071,16 +2071,16 @@
   "GBCO": {
    "group": "Wholesale Distributors",
    "feed_industry": "Wholesale Distributors",
-   "price_session": "2026-12-27",
-   "price": 18.96,
-   "pb": 0.59,
-   "pe": 8.15,
+   "price_session": "2026-12-28",
+   "price": 19.15,
+   "pb": 0.6,
+   "pe": 8.24,
    "n_pb": 5,
-   "median_pb": 3.02,
+   "median_pb": 2.98,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.9535346682054638,
-    118.76484560570071
+    0.9270832497653411,
+    114.01425178147268
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2091,8 +2091,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    9.838571019199543,
-    9.838571019199543
+    9.704842869424015,
+    9.704842869424015
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2107,16 +2107,16 @@
   "GPIM": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 1.65,
-   "pb": 14.28,
+   "price_session": "2026-12-28",
+   "price": 1.66,
+   "pb": 14.36,
    "pe": null,
    "n_pb": 25,
-   "median_pb": 2.46,
+   "median_pb": 2.47,
    "vs_pb": "dearer",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2124,11 +2124,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 11,
-   "median_pe": 11.47,
+   "median_pe": 11.4,
    "vs_pe": null,
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2143,16 +2143,16 @@
   "HELI": {
    "group": "Homebuilding",
    "feed_industry": "Homebuilding",
-   "price_session": "2026-12-27",
-   "price": 6.27,
-   "pb": 2.4,
+   "price_session": "2026-12-28",
+   "price": 6.44,
+   "pb": 2.47,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 3.16,
+   "median_pb": 3.25,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.3848176566945425,
-    9.200421696069329
+    1.36326407448918,
+    9.21976555246054
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2176,16 +2176,16 @@
   "IDRE": {
    "group": "Homebuilding",
    "feed_industry": "Homebuilding",
-   "price_session": "2026-12-27",
-   "price": 38.05,
-   "pb": 9.2,
+   "price_session": "2026-12-28",
+   "price": 38.13,
+   "pb": 9.22,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 2.11,
+   "median_pb": 2.14,
    "vs_pb": "dearer",
    "range_pb": [
-    1.3848176566945425,
-    4.489487250495281
+    1.36326407448918,
+    4.690972739989633
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2209,16 +2209,16 @@
   "IEEC": {
    "group": "Engineering & Construction",
    "feed_industry": "Engineering & Construction",
-   "price_session": "2026-12-27",
-   "price": 0.623,
-   "pb": 2.53,
-   "pe": 43.87,
+   "price_session": "2026-12-28",
+   "price": 0.631,
+   "pb": 2.56,
+   "pe": 44.44,
    "n_pb": 8,
-   "median_pb": 2.6,
-   "vs_pb": "cheaper",
+   "median_pb": 2.55,
+   "vs_pb": "dearer",
    "range_pb": [
-    0.7705898865581603,
-    4.135503063193254
+    0.7650856730827448,
+    4.097069019855027
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2229,8 +2229,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    5.493959869124825,
-    7.854838709677419
+    5.514804161311206,
+    7.790322580645161
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2245,16 +2245,16 @@
   "MPCO": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-12-27",
-   "price": 2.17,
-   "pb": 9.74,
+   "price_session": "2026-12-28",
+   "price": 2.14,
+   "pb": 9.61,
    "pe": null,
    "n_pb": 14,
-   "median_pb": 5.36,
+   "median_pb": 5.35,
    "vs_pb": "dearer",
    "range_pb": [
-    1.3554058604146426,
-    47.02987454079157
+    1.3468273423107524,
+    45.36632702571567
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2278,15 +2278,15 @@
   "NCCW": {
    "group": "Engineering & Construction",
    "feed_industry": "Engineering & Construction",
-   "price_session": "2026-12-27",
-   "price": 5.38,
-   "pb": 4.14,
+   "price_session": "2026-12-28",
+   "price": 5.33,
+   "pb": 4.1,
    "pe": null,
    "n_pb": 8,
-   "median_pb": 2.25,
+   "median_pb": 2.26,
    "vs_pb": "dearer",
    "range_pb": [
-    0.7705898865581603,
+    0.7650856730827448,
     3.744826226923329
    ],
    "range_pb_kind": "min_max",
@@ -2295,11 +2295,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 7.85,
+   "median_pe": 7.79,
    "vs_pe": null,
    "range_pe": [
-    5.493959869124825,
-    43.87323943661971
+    5.514804161311206,
+    44.436619718309856
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2314,16 +2314,16 @@
   "OBRI": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 22.31,
-   "pb": 2.48,
-   "pe": 11.47,
+   "price_session": "2026-12-28",
+   "price": 22.16,
+   "pb": 2.47,
+   "pe": 11.4,
    "n_pb": 25,
-   "median_pb": 2.46,
-   "vs_pb": "dearer",
+   "median_pb": 2.47,
+   "vs_pb": "same",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2331,11 +2331,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 10,
-   "median_pe": 11.47,
-   "vs_pe": "same",
+   "median_pe": 11.49,
+   "vs_pe": "cheaper",
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -2350,16 +2350,16 @@
   "PRDC": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 6.43,
+   "price_session": "2026-12-28",
+   "price": 6.37,
    "pb": 0.93,
-   "pe": 10.93,
+   "pe": 10.83,
    "n_pb": 25,
-   "median_pb": 2.48,
+   "median_pb": 2.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2367,11 +2367,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 10,
-   "median_pe": 11.55,
+   "median_pe": 11.54,
    "vs_pe": "cheaper",
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -2386,16 +2386,16 @@
   "SDTI": {
    "group": "Hotels/Resorts/Cruise lines",
    "feed_industry": "Hotels/Resorts/Cruise lines",
-   "price_session": "2026-12-27",
-   "price": 85.51,
-   "pb": 9.24,
+   "price_session": "2026-12-28",
+   "price": 86.18,
+   "pb": 9.31,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 3.11,
+   "median_pb": 3.19,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5786165002825391,
-    13.089544854881266
+    0.5886230928611792,
+    12.409300791556728
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2406,8 +2406,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    11.76149649259548,
-    11.76149649259548
+    12.49415432579891,
+    12.49415432579891
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2422,16 +2422,16 @@
   "SIPC": {
    "group": "Pharmaceuticals: Major",
    "feed_industry": "Pharmaceuticals: Major",
-   "price_session": "2026-12-27",
-   "price": 4.28,
-   "pb": 10.0,
+   "price_session": "2026-12-28",
+   "price": 4.29,
+   "pb": 10.03,
    "pe": null,
    "n_pb": 9,
    "median_pb": 4.75,
    "vs_pb": "dearer",
    "range_pb": [
-    1.3136931881119662,
-    9.443237010622546
+    1.3145689835707077,
+    9.255370720622683
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2439,11 +2439,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 6,
-   "median_pe": 19.82,
+   "median_pe": 19.8,
    "vs_pe": null,
    "range_pe": [
-    12.368514360004728,
-    120.21542604346989
+    12.465429618248434,
+    120.2955696608322
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2458,16 +2458,16 @@
   "ZMID": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 6.27,
-   "pb": 2.46,
-   "pe": 11.63,
+   "price_session": "2026-12-28",
+   "price": 6.3,
+   "pb": 2.47,
+   "pe": 11.68,
    "n_pb": 25,
-   "median_pb": 2.48,
-   "vs_pb": "cheaper",
+   "median_pb": 2.47,
+   "vs_pb": "same",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2475,11 +2475,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 10,
-   "median_pe": 11.4,
+   "median_pe": 11.34,
    "vs_pe": "dearer",
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -2494,27 +2494,27 @@
   "AIH": {
    "group": "Financial Conglomerates",
    "feed_industry": "Financial Conglomerates",
-   "price_session": "2026-12-27",
-   "price": 0.809,
-   "pb": 7.72,
+   "price_session": "2026-12-28",
+   "price": 0.801,
+   "pb": 7.65,
    "pe": null,
-   "n_pb": 3,
-   "median_pb": 2.12,
+   "n_pb": 4,
+   "median_pb": 4.88,
    "vs_pb": "dearer",
    "range_pb": [
-    1.1144029170464904,
-    15.090804660576556
+    1.1075660893345487,
+    14.564301734040807
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
    "comparable_pb": true,
-   "range_pb_show": false,
+   "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 2,
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.1125,
+    6.075,
     154.7619047619048
    ],
    "comparable_pe": false,
@@ -2530,18 +2530,18 @@
   "AMIA": {
    "group": "Investment holdings (manual group)",
    "feed_industry": "Finance/Rental/Leasing",
-   "price_session": "2026-12-27",
-   "price": 14.2,
-   "pb": 3.79,
-   "pe": 10.04,
+   "price_session": "2026-12-28",
+   "price": 14.14,
+   "pb": 3.78,
+   "pe": 10.0,
    "pb_src": "override: حقوق مساهمي الأم 1,911,525,328 جنيه على 510,570,561 سهم، قوائم مجمعة 30 سبتمبر 2026 (as of 2026-09-30)",
    "pe_src": "override: ربح مساهمي الأم آخر 12 شهر: 353,990,189 (سنة 2025) + 631,418,833 (9 شهور 2026) - 263,365,759 (9 شهور 2025) = 722,043,263 على 510,570,561 سهم (as of 2026-09-30)",
    "n_pb": 6,
    "median_pb": 0.98,
    "vs_pb": "dearer",
    "range_pb": [
-    0.685651621901459,
-    7.72167605230505
+    0.6760695340177428,
+    7.645318316311922
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2552,8 +2552,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.1125,
-    25.30864197530864
+    6.075,
+    25.185185185185183
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2568,15 +2568,15 @@
   "ASPI": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-12-27",
+   "price_session": "2026-12-28",
    "price": 0.312,
    "pb": 1.0,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 3.53,
+   "median_pb": 3.46,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.9109451166676293,
+    0.9065014819521776,
     3.872312962319416
    ],
    "range_pb_kind": "min_max",
@@ -2588,8 +2588,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.484118590290336,
-    25.30864197530864
+    10.36129780628433,
+    25.185185185185183
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2604,16 +2604,16 @@
   "ATLC": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 5.02,
-   "pb": 1.5,
+   "price_session": "2026-12-28",
+   "price": 4.95,
+   "pb": 1.48,
    "pe": null,
    "n_pb": 25,
-   "median_pb": 2.48,
+   "median_pb": 2.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2621,11 +2621,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 11,
-   "median_pe": 11.47,
+   "median_pe": 11.4,
    "vs_pe": null,
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2640,15 +2640,15 @@
   "BTFH": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-12-27",
-   "price": 2.05,
+   "price_session": "2026-12-28",
+   "price": 2.04,
    "pb": 0.91,
-   "pe": 25.31,
+   "pe": 25.19,
    "n_pb": 9,
-   "median_pb": 3.53,
+   "median_pb": 3.46,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.9937718331671747,
+    0.9846291323020366,
     3.872312962319416
    ],
    "range_pb_kind": "min_max",
@@ -2660,8 +2660,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.484118590290336,
-    10.484118590290336
+    10.36129780628433,
+    10.36129780628433
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2676,10 +2676,10 @@
   "CIEB": {
    "group": "Bank P/B table (manual group)",
    "feed_industry": "Major Banks",
-   "price_session": "2026-12-27",
-   "price": 22.89,
+   "price_session": "2026-12-28",
+   "price": 22.95,
    "pb": 1.19,
-   "pe": 4.48,
+   "pe": 4.49,
    "n_pb": 7,
    "median_pb": 1.27,
    "vs_pb": "cheaper",
@@ -2693,11 +2693,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.98,
+   "median_pe": 4.99,
    "vs_pe": "cheaper",
    "range_pe": [
-    3.626928779309209,
-    7.38855996476978
+    3.6296743726319263,
+    7.483975143122768
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -2712,17 +2712,17 @@
   "CNFN": {
    "group": "Finance/Rental/Leasing",
    "feed_industry": "Finance/Rental/Leasing",
-   "price_session": "2026-12-27",
-   "price": 3.98,
-   "pb": 1.08,
+   "price_session": "2026-12-28",
+   "price": 4.02,
+   "pb": 1.09,
    "pe": null,
    "pb_src": "reviewed-study:book value per share (9M 2026 statements, as of 30 Sep 2026)",
    "n_pb": 3,
-   "median_pb": 4.17,
+   "median_pb": 4.15,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.2342092027325953,
-    6.056330157310906
+    1.2329884221166383,
+    6.09125709016737
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2730,11 +2730,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 17.33,
+   "median_pe": 17.25,
    "vs_pe": null,
    "range_pe": [
-    6.046650717703349,
-    20.836337418889688
+    6.04066985645933,
+    20.956500841143956
    ],
    "comparable_pe": false,
    "range_pe_show": true,
@@ -2749,16 +2749,16 @@
   "CSAG": {
    "group": "Other Transportation",
    "feed_industry": "Other Transportation",
-   "price_session": "2026-12-27",
-   "price": 34.6,
-   "pb": 4.55,
+   "price_session": "2026-12-28",
+   "price": 34.63,
+   "pb": 4.56,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    2.149510389300215,
-    10.699984924419866
+    2.156973967040841,
+    10.688954012126649
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2769,8 +2769,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    13.451671058105672,
-    14.246846401187238
+    13.437803355983913,
+    14.296314617858027
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -2785,16 +2785,16 @@
   "EGTS": {
    "group": "Electric Utilities",
    "feed_industry": "Electric Utilities",
-   "price_session": "2026-12-27",
-   "price": 12.71,
-   "pb": 26.92,
+   "price_session": "2026-12-28",
+   "price": 12.5,
+   "pb": 26.47,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    3.3220065831984003,
-    3.3220065831984003
+    3.3574818632630667,
+    3.3574818632630667
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2818,9 +2818,9 @@
   "ISMQ": {
    "group": "Steel",
    "feed_industry": "Steel",
-   "price_session": "2026-12-27",
-   "price": 6.58,
-   "pb": 5.94,
+   "price_session": "2026-12-28",
+   "price": 6.56,
+   "pb": 5.92,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -2848,9 +2848,9 @@
   "KABO": {
    "group": "Apparel/Footwear",
    "feed_industry": "Apparel/Footwear",
-   "price_session": "2026-12-27",
-   "price": 9.11,
-   "pb": 7.26,
+   "price_session": "2026-12-28",
+   "price": 8.79,
+   "pb": 7.0,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -2878,16 +2878,16 @@
   "MOED": {
    "group": "Miscellaneous Commercial Services",
    "feed_industry": "Miscellaneous Commercial Services",
-   "price_session": "2026-12-27",
-   "price": 0.448,
+   "price_session": "2026-12-28",
+   "price": 0.445,
    "pb": 0.11,
    "pe": null,
    "n_pb": 3,
    "median_pb": 2.77,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.0778916491352162,
-    10.861563112990625
+    1.0687900308674882,
+    10.691512759191417
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2914,16 +2914,16 @@
   "MPCI": {
    "group": "Pharmaceuticals: Major",
    "feed_industry": "Pharmaceuticals: Major",
-   "price_session": "2026-12-27",
-   "price": 297,
-   "pb": 6.81,
-   "pe": 13.04,
+   "price_session": "2026-12-28",
+   "price": 294.8,
+   "pb": 6.76,
+   "pe": 12.94,
    "n_pb": 9,
    "median_pb": 4.75,
    "vs_pb": "dearer",
    "range_pb": [
-    1.3136931881119662,
-    10.003038306027532
+    1.3145689835707077,
+    10.0264098908547
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -2931,11 +2931,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 5,
-   "median_pe": 26.61,
+   "median_pe": 26.67,
    "vs_pe": "cheaper",
    "range_pe": [
-    12.368514360004728,
-    120.21542604346989
+    12.465429618248434,
+    120.2955696608322
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -2950,33 +2950,33 @@
   "OFH": {
    "group": "Financial Conglomerates",
    "feed_industry": "Financial Conglomerates",
-   "price_session": "2026-12-27",
-   "price": 0.71,
+   "price_session": "2026-12-28",
+   "price": 0.731,
    "pb": null,
    "pe": null,
-   "n_pb": 4,
-   "median_pb": 4.92,
+   "n_pb": 5,
+   "median_pb": 7.65,
    "vs_pb": null,
    "range_pb": [
-    1.1144029170464904,
-    15.090804660576556
+    1.1075660893345487,
+    14.564301734040807
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
    "comparable_pb": false,
-   "range_pb_show": true,
+   "range_pb_show": false,
    "reason_pb": "no_own_figure",
    "n_pe": 2,
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.1125,
+    6.075,
     154.7619047619048
    ],
    "comparable_pe": false,
    "range_pe_show": false,
    "reason_pe": "no_own_figure",
-   "quality_pb": "weak",
+   "quality_pb": "ok",
    "quality_pe": "none",
    "quality": "none",
    "quality_reason": "no_own_figure",
@@ -2986,9 +2986,9 @@
   "OIH": {
    "group": "Wireless Telecommunications",
    "feed_industry": "Wireless Telecommunications",
-   "price_session": "2026-12-27",
-   "price": 1.52,
-   "pb": 6.76,
+   "price_session": "2026-12-28",
+   "price": 1.56,
+   "pb": 6.93,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -3016,16 +3016,16 @@
   "PRCL": {
    "group": "Specialty Stores",
    "feed_industry": "Specialty Stores",
-   "price_session": "2026-12-27",
-   "price": 17.25,
+   "price_session": "2026-12-28",
+   "price": 17.21,
    "pb": null,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    8.5395139086933,
-    8.5395139086933
+    8.52885284264,
+    8.52885284264
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3036,8 +3036,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.100882723833543,
-    10.100882723833543
+    10.08827238335435,
+    10.08827238335435
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3052,16 +3052,16 @@
   "SVCE": {
    "group": "Construction Materials",
    "feed_industry": "Construction Materials",
-   "price_session": "2026-12-27",
-   "price": 8.77,
-   "pb": 0.56,
+   "price_session": "2026-12-28",
+   "price": 8.6,
+   "pb": 0.55,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 3.46,
+   "median_pb": 3.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.8651643116062319,
-    3.751002137442559
+    0.8535621493915826,
+    3.803277772445062
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3072,8 +3072,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.256412569199373,
-    6.8317366989372665
+    6.3436047188992735,
+    6.750637808978322
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3088,16 +3088,16 @@
   "VALU": {
    "group": "Finance/Rental/Leasing",
    "feed_industry": "Finance/Rental/Leasing",
-   "price_session": "2026-12-27",
-   "price": 8.67,
-   "pb": 6.06,
-   "pe": 20.84,
+   "price_session": "2026-12-28",
+   "price": 8.72,
+   "pb": 6.09,
+   "pe": 20.96,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    1.2342092027325953,
-    4.172604792618603
+    1.2329884221166383,
+    4.15497406814275
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3108,8 +3108,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.046650717703349,
-    17.325524646168862
+    6.04066985645933,
+    17.252318204001952
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3124,16 +3124,16 @@
   "ZEOT": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-12-27",
-   "price": 13.06,
+   "price_session": "2026-12-28",
+   "price": 12.92,
    "pb": null,
    "pe": null,
    "n_pb": 15,
-   "median_pb": 5.66,
+   "median_pb": 5.67,
    "vs_pb": null,
    "range_pb": [
-    1.3554058604146426,
-    47.02987454079157
+    1.3468273423107524,
+    45.36632702571567
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3157,16 +3157,16 @@
   "ACAMD": {
    "group": "Investment Managers",
    "feed_industry": "Investment Managers",
-   "price_session": "2026-12-27",
-   "price": 1.62,
+   "price_session": "2026-12-28",
+   "price": 1.66,
    "pb": null,
-   "pe": 11.94,
+   "pe": 12.23,
    "n_pb": 4,
-   "median_pb": 1.78,
+   "median_pb": 1.77,
    "vs_pb": null,
    "range_pb": [
-    0.685651621901459,
-    2.892723354402002
+    0.6760695340177428,
+    2.878259737629992
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3177,8 +3177,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    8.930741190765492,
-    23.971059049248158
+    8.839611178614824,
+    23.73874550687116
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3193,16 +3193,16 @@
   "BIGP": {
    "group": "Wholesale Distributors",
    "feed_industry": "Wholesale Distributors",
-   "price_session": "2026-12-27",
-   "price": 0.2,
-   "pb": 2.54,
+   "price_session": "2026-12-28",
+   "price": 0.201,
+   "pb": 2.55,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 3.02,
+   "median_pb": 2.98,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.5935033916715446,
-    118.76484560570071
+    0.5994509467568607,
+    114.01425178147268
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3213,8 +3213,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    8.154137278513677,
-    9.838571019199543
+    8.235850679511438,
+    9.704842869424015
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3229,16 +3229,16 @@
   "BINV": {
    "group": "Investment Managers",
    "feed_industry": "Investment Managers",
-   "price_session": "2026-12-27",
-   "price": 49.55,
-   "pb": 1.82,
+   "price_session": "2026-12-28",
+   "price": 49.79,
+   "pb": 1.83,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 1.73,
+   "median_pb": 1.71,
    "vs_pb": "dearer",
    "range_pb": [
-    0.685651621901459,
-    2.892723354402002
+    0.6760695340177428,
+    2.878259737629992
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3246,11 +3246,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 11.94,
+   "median_pe": 12.23,
    "vs_pe": null,
    "range_pe": [
-    8.930741190765492,
-    23.971059049248158
+    8.839611178614824,
+    23.73874550687116
    ],
    "comparable_pe": false,
    "range_pe_show": true,
@@ -3265,16 +3265,16 @@
   "ELWA": {
    "group": "Hotels/Resorts/Cruise lines",
    "feed_industry": "Hotels/Resorts/Cruise lines",
-   "price_session": "2026-12-27",
-   "price": 0.983,
-   "pb": 0.58,
+   "price_session": "2026-12-28",
+   "price": 1,
+   "pb": 0.59,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 6.36,
+   "median_pb": 6.5,
    "vs_pb": "cheaper",
    "range_pb": [
-    2.740987822077074,
-    13.089544854881266
+    2.69987425061172,
+    12.409300791556728
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3285,8 +3285,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    11.76149649259548,
-    11.76149649259548
+    12.49415432579891,
+    12.49415432579891
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3301,16 +3301,16 @@
   "MBEG": {
    "group": "Wholesale Distributors",
    "feed_industry": "Wholesale Distributors",
-   "price_session": "2026-12-27",
-   "price": 5.66,
-   "pb": 5.65,
+   "price_session": "2026-12-28",
+   "price": 5.59,
+   "pb": 5.58,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 2.54,
+   "median_pb": 2.55,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5935033916715446,
-    118.76484560570071
+    0.5994509467568607,
+    114.01425178147268
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3321,8 +3321,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    8.154137278513677,
-    9.838571019199543
+    8.235850679511438,
+    9.704842869424015
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3337,16 +3337,16 @@
   "MHOT": {
    "group": "Hotels/Resorts/Cruise lines",
    "feed_industry": "Hotels/Resorts/Cruise lines",
-   "price_session": "2026-12-27",
-   "price": 15.09,
-   "pb": 3.47,
-   "pe": 11.76,
+   "price_session": "2026-12-28",
+   "price": 16.03,
+   "pb": 3.69,
+   "pe": 12.49,
    "n_pb": 4,
-   "median_pb": 5.99,
+   "median_pb": 6.01,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.5786165002825391,
-    13.089544854881266
+    0.5886230928611792,
+    12.409300791556728
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3370,16 +3370,16 @@
   "MMAT": {
    "group": "Hotels/Resorts/Cruise lines",
    "feed_industry": "Hotels/Resorts/Cruise lines",
-   "price_session": "2026-12-27",
-   "price": 6.35,
-   "pb": 13.09,
+   "price_session": "2026-12-28",
+   "price": 6.02,
+   "pb": 12.41,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 3.11,
+   "median_pb": 3.19,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5786165002825391,
-    9.24020868542876
+    0.5886230928611792,
+    9.312608870427443
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3390,8 +3390,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    11.76149649259548,
-    11.76149649259548
+    12.49415432579891,
+    12.49415432579891
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3406,16 +3406,16 @@
   "ODIN": {
    "group": "Investment Managers",
    "feed_industry": "Investment Managers",
-   "price_session": "2026-12-27",
-   "price": 2,
-   "pb": 2.89,
+   "price_session": "2026-12-28",
+   "price": 1.99,
+   "pb": 2.88,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 1.73,
+   "median_pb": 1.71,
    "vs_pb": "dearer",
    "range_pb": [
-    0.685651621901459,
-    1.8248034055140365
+    0.6760695340177428,
+    1.8336420092945283
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3423,11 +3423,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 11.94,
+   "median_pe": 12.23,
    "vs_pe": null,
    "range_pe": [
-    8.930741190765492,
-    23.971059049248158
+    8.839611178614824,
+    23.73874550687116
    ],
    "comparable_pe": false,
    "range_pe_show": true,
@@ -3442,15 +3442,15 @@
   "SCTS": {
    "group": "Miscellaneous Commercial Services",
    "feed_industry": "Miscellaneous Commercial Services",
-   "price_session": "2026-12-27",
-   "price": 471.38,
-   "pb": 10.86,
+   "price_session": "2026-12-28",
+   "price": 464,
+   "pb": 10.69,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 1.08,
+   "median_pb": 1.07,
    "vs_pb": "dearer",
    "range_pb": [
-    0.11487945350202834,
+    0.11411017144732725,
     2.768496420047733
    ],
    "range_pb_kind": "min_max",
@@ -3478,16 +3478,16 @@
   "SEIG": {
    "group": "Investment Managers",
    "feed_industry": "Investment Managers",
-   "price_session": "2026-12-27",
-   "price": 207.4,
-   "pb": 1.73,
-   "pe": 23.97,
+   "price_session": "2026-12-28",
+   "price": 205.39,
+   "pb": 1.71,
+   "pe": 23.74,
    "n_pb": 3,
-   "median_pb": 1.82,
+   "median_pb": 1.83,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.685651621901459,
-    2.892723354402002
+    0.6760695340177428,
+    2.878259737629992
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3498,8 +3498,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    8.930741190765492,
-    11.938098747236554
+    8.839611178614824,
+    12.232866617538688
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3514,16 +3514,16 @@
   "AFMC": {
    "group": "Food Retail",
    "feed_industry": "Food Retail",
-   "price_session": "2026-12-27",
-   "price": 120.02,
-   "pb": 15.73,
+   "price_session": "2026-12-28",
+   "price": 118.8,
+   "pb": 15.57,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    7.691312070074291,
-    7.691312070074291
+    7.562897652692874,
+    7.562897652692874
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3547,16 +3547,16 @@
   "AMII": {
    "group": "Producer Manufacturing",
    "feed_industry": "Building Products",
-   "price_session": "2026-12-27",
-   "price": 8.2,
-   "pb": 5.75,
+   "price_session": "2026-12-28",
+   "price": 8.14,
+   "pb": 5.71,
    "pe": null,
    "n_pb": 7,
-   "median_pb": 1.5,
+   "median_pb": 1.48,
    "vs_pb": "dearer",
    "range_pb": [
-    0.6002987209969823,
-    4.540571022989679
+    0.5819616218025406,
+    4.477372496973763
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3564,11 +3564,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 4,
-   "median_pe": 21.1,
+   "median_pe": 21.27,
    "vs_pe": null,
    "range_pe": [
-    5.055608750092068,
-    31.06272473032361
+    5.004050968549753,
+    30.11386336396324
    ],
    "comparable_pe": false,
    "range_pe_show": true,
@@ -3583,16 +3583,16 @@
   "APSW": {
    "group": "Textiles",
    "feed_industry": "Textiles",
-   "price_session": "2026-12-27",
-   "price": 7.41,
-   "pb": 30.22,
+   "price_session": "2026-12-28",
+   "price": 7.55,
+   "pb": 30.79,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    1.6254921200328767,
-    6.460206743638739
+    1.6004717179800365,
+    6.6134132276776025
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3616,16 +3616,16 @@
   "BIOC": {
    "group": "Medical Distributors",
    "feed_industry": "Medical Distributors",
-   "price_session": "2026-12-27",
-   "price": 314.7,
-   "pb": 12.05,
+   "price_session": "2026-12-28",
+   "price": 310.01,
+   "pb": 11.87,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    2.8686738428289122,
-    11.403729006170964
+    2.850763288139034,
+    11.23194629808264
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3636,8 +3636,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    9.957517355714433,
-    9.957517355714433
+    9.895347632369704,
+    9.895347632369704
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3652,16 +3652,16 @@
   "EDFM": {
    "group": "Food: Specialty/Candy",
    "feed_industry": "Food: Specialty/Candy",
-   "price_session": "2026-12-27",
-   "price": 352.8,
-   "pb": 3.56,
+   "price_session": "2026-12-28",
+   "price": 355.99,
+   "pb": 3.59,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    6.66730881529598,
-    10.34672537149147
+    6.847913117290454,
+    10.308567235369656
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3672,8 +3672,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    13.32972257326834,
-    13.32972257326834
+    13.690798579767709,
+    13.690798579767709
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3688,8 +3688,8 @@
   "EGREF": {
    "group": "Investment Trusts/Mutual Funds",
    "feed_industry": "Investment Trusts/Mutual Funds",
-   "price_session": "2026-12-27",
-   "price": 22.17,
+   "price_session": "2026-12-28",
+   "price": 22.14,
    "pb": 1.14,
    "pe": null,
    "n_pb": 0,
@@ -3718,16 +3718,16 @@
   "GTWL": {
    "group": "Textiles",
    "feed_industry": "Textiles",
-   "price_session": "2026-12-27",
-   "price": 38.98,
-   "pb": 1.63,
+   "price_session": "2026-12-28",
+   "price": 38.38,
+   "pb": 1.6,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    6.460206743638739,
-    30.217763640812333
+    6.6134132276776025,
+    30.7886795530544
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3751,10 +3751,10 @@
   "MOIL": {
    "group": "Oilfield Services/Equipment",
    "feed_industry": "Oilfield Services/Equipment",
-   "price_session": "2026-12-27",
-   "price": 0.679,
+   "price_session": "2026-12-28",
+   "price": 0.683,
    "pb": 1.0,
-   "pe": 3.4,
+   "pe": 3.42,
    "n_pb": 0,
    "median_pb": null,
    "vs_pb": null,
@@ -3781,9 +3781,9 @@
   "MOIN": {
    "group": "Multi-Line Insurance",
    "feed_industry": "Multi-Line Insurance",
-   "price_session": "2026-12-27",
-   "price": 26.52,
-   "pb": 3.22,
+   "price_session": "2026-12-28",
+   "price": 26.13,
+   "pb": 3.17,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -3811,16 +3811,16 @@
   "SPIN": {
    "group": "Textiles",
    "feed_industry": "Textiles",
-   "price_session": "2026-12-27",
-   "price": 15.18,
-   "pb": 6.46,
+   "price_session": "2026-12-28",
+   "price": 15.54,
+   "pb": 6.61,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    1.6254921200328767,
-    30.217763640812333
+    1.6004717179800365,
+    30.7886795530544
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3844,9 +3844,9 @@
   "SPMD": {
    "group": "Medical/Nursing Services",
    "feed_industry": "Medical/Nursing Services",
-   "price_session": "2026-12-27",
-   "price": 0.313,
-   "pb": 5.54,
+   "price_session": "2026-12-28",
+   "price": 0.312,
+   "pb": 5.52,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -3874,16 +3874,16 @@
   "TALM": {
    "group": "Other Consumer Services",
    "feed_industry": "Other Consumer Services",
-   "price_session": "2026-12-27",
-   "price": 19.5,
-   "pb": 6.35,
-   "pe": 23.34,
+   "price_session": "2026-12-28",
+   "price": 19.6,
+   "pb": 6.38,
+   "pe": 23.46,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    9.121987253268284,
-    12.759663941155962
+    9.38703288774581,
+    12.64860031716397
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3894,8 +3894,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    20.23628048780488,
-    104.27389705882354
+    20.824259581881535,
+    103.36626838235294
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3910,16 +3910,16 @@
   "VERT": {
    "group": "Technology Services",
    "feed_industry": "Packaged Software",
-   "price_session": "2026-12-27",
-   "price": 3.73,
-   "pb": 12.45,
-   "pe": 60.95,
+   "price_session": "2026-12-28",
+   "price": 3.77,
+   "pb": 12.59,
+   "pe": 61.6,
    "n_pb": 5,
-   "median_pb": 5.96,
+   "median_pb": 5.98,
    "vs_pb": "dearer",
    "range_pb": [
-    3.494387621917938,
-    21.271864808775568
+    3.456427723127255,
+    21.197746812926177
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3927,11 +3927,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 17.05,
+   "median_pe": 17.11,
    "vs_pe": "dearer",
    "range_pe": [
-    12.13932399010717,
-    35.48761049123315
+    12.65457543281121,
+    36.13968990001449
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -3946,16 +3946,16 @@
   "AALR": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 206.38,
+   "price_session": "2026-12-28",
+   "price": 201.73,
    "pb": null,
    "pe": null,
    "n_pb": 26,
    "median_pb": 2.47,
    "vs_pb": null,
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3963,11 +3963,11 @@
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
    "n_pe": 11,
-   "median_pe": 11.47,
+   "median_pe": 11.4,
    "vs_pe": null,
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -3982,16 +3982,16 @@
   "ACAP": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 6.5,
+   "price_session": "2026-12-28",
+   "price": 6.49,
    "pb": null,
    "pe": null,
    "n_pb": 26,
    "median_pb": 2.47,
    "vs_pb": null,
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -3999,11 +3999,11 @@
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
    "n_pe": 11,
-   "median_pe": 11.47,
+   "median_pe": 11.4,
    "vs_pe": null,
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4018,15 +4018,15 @@
   "ACTF": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-12-27",
-   "price": 1.94,
+   "price_session": "2026-12-28",
+   "price": 1.93,
    "pb": null,
    "pe": null,
    "n_pb": 10,
-   "median_pb": 3.0,
+   "median_pb": 2.94,
    "vs_pb": null,
    "range_pb": [
-    0.9109451166676293,
+    0.9065014819521776,
     3.872312962319416
    ],
    "range_pb_kind": "min_max",
@@ -4038,8 +4038,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.484118590290336,
-    25.30864197530864
+    10.36129780628433,
+    25.185185185185183
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4054,16 +4054,16 @@
   "ADPC": {
    "group": "Food: Meat/Fish/Dairy",
    "feed_industry": "Food: Meat/Fish/Dairy",
-   "price_session": "2026-12-27",
-   "price": 2.94,
-   "pb": 2.65,
+   "price_session": "2026-12-28",
+   "price": 2.95,
+   "pb": 2.66,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    3.257854483543919,
-    5.0657268488627
+    3.2030348167535165,
+    4.996822755704366
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4074,8 +4074,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    11.444291609353508,
-    11.444291609353508
+    11.25171939477304,
+    11.25171939477304
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4090,16 +4090,16 @@
   "ADRI": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 10.33,
+   "price_session": "2026-12-28",
+   "price": 10.24,
    "pb": null,
    "pe": null,
    "n_pb": 26,
    "median_pb": 2.47,
    "vs_pb": null,
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4107,11 +4107,11 @@
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
    "n_pe": 11,
-   "median_pe": 11.47,
+   "median_pe": 11.4,
    "vs_pe": null,
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4126,8 +4126,8 @@
   "AIDC": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-12-27",
-   "price": 0.519,
+   "price_session": "2026-12-28",
+   "price": 0.515,
    "pb": null,
    "pe": null,
    "n_pb": 8,
@@ -4135,7 +4135,7 @@
    "vs_pb": null,
    "range_pb": [
     0.5539139067906261,
-    2.212039204995888
+    2.2261590887300327
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4143,11 +4143,11 @@
    "range_pb_show": true,
    "reason_pb": "no_own_figure",
    "n_pe": 8,
-   "median_pe": 4.61,
+   "median_pe": 4.58,
    "vs_pe": null,
    "range_pe": [
     2.5976208848719144,
-    7.38855996476978
+    7.483975143122768
    ],
    "comparable_pe": false,
    "range_pe_show": true,
@@ -4162,16 +4162,16 @@
   "AJWA": {
    "group": "Food: Specialty/Candy",
    "feed_industry": "Food: Specialty/Candy",
-   "price_session": "2026-12-27",
-   "price": 310,
+   "price_session": "2026-12-28",
+   "price": 307.01,
    "pb": null,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 6.67,
+   "median_pb": 6.85,
    "vs_pb": null,
    "range_pb": [
-    3.560829063551412,
-    10.34672537149147
+    3.593025902306313,
+    10.308567235369656
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4182,8 +4182,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    13.32972257326834,
-    13.32972257326834
+    13.690798579767709,
+    13.690798579767709
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4198,16 +4198,16 @@
   "AMES": {
    "group": "Hospital/Nursing Management",
    "feed_industry": "Hospital/Nursing Management",
-   "price_session": "2026-12-27",
-   "price": 32.4,
+   "price_session": "2026-12-28",
+   "price": 32.21,
    "pb": null,
    "pe": null,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    4.659468706049078,
-    4.8382358666529806
+    4.788301942161035,
+    4.852393104009684
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4218,8 +4218,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    23.11855234229663,
-    39.926402943882245
+    23.186199898528667,
+    41.03035878564857
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4234,16 +4234,16 @@
   "AMPI": {
    "group": "Packaged Software",
    "feed_industry": "Packaged Software",
-   "price_session": "2026-12-27",
-   "price": 2.87,
-   "pb": 21.27,
+   "price_session": "2026-12-28",
+   "price": 2.86,
+   "pb": 21.2,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 7.07,
+   "median_pb": 7.15,
    "vs_pb": "dearer",
    "range_pb": [
-    3.5834061592010817,
-    12.452011350358871
+    3.456427723127255,
+    12.585544984142881
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4251,11 +4251,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 35.49,
+   "median_pe": 36.14,
    "vs_pe": null,
    "range_pe": [
-    17.052773238488896,
-    60.947712418300654
+    17.110448908968568,
+    61.60130718954249
    ],
    "comparable_pe": false,
    "range_pe_show": true,
@@ -4270,16 +4270,16 @@
   "BQDC": {
    "group": "Major Banks",
    "feed_industry": "Major Banks",
-   "price_session": "2026-12-27",
-   "price": 5.24,
+   "price_session": "2026-12-28",
+   "price": 5.28,
    "pb": null,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    1.1872597536578648,
-    1.1872597536578648
+    1.1903718368915683,
+    1.1903718368915683
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4290,8 +4290,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    4.477349190204209,
-    4.477349190204209
+    4.489085361082857,
+    4.489085361082857
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4306,9 +4306,9 @@
   "CFGH": {
    "group": "Apparel/Footwear Retail",
    "feed_industry": "Apparel/Footwear Retail",
-   "price_session": "2026-12-27",
-   "price": 0.102,
-   "pb": 1.0,
+   "price_session": "2026-12-28",
+   "price": 0.106,
+   "pb": 1.04,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -4336,16 +4336,16 @@
   "CICH": {
    "group": "Finance/Rental/Leasing",
    "feed_industry": "Finance/Rental/Leasing",
-   "price_session": "2026-12-27",
-   "price": 10.11,
+   "price_session": "2026-12-28",
+   "price": 10.1,
    "pb": 1.23,
-   "pe": 6.05,
+   "pe": 6.04,
    "n_pb": 2,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    4.172604792618603,
-    6.056330157310906
+    4.15497406814275,
+    6.09125709016737
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4356,8 +4356,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    17.325524646168862,
-    20.836337418889688
+    17.252318204001952,
+    20.956500841143956
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4372,33 +4372,33 @@
   "CPME": {
    "group": "Financial Conglomerates",
    "feed_industry": "Financial Conglomerates",
-   "price_session": "2026-12-27",
-   "price": 35.41,
+   "price_session": "2026-12-28",
+   "price": 35.15,
    "pb": null,
    "pe": null,
-   "n_pb": 4,
-   "median_pb": 4.92,
+   "n_pb": 5,
+   "median_pb": 7.65,
    "vs_pb": null,
    "range_pb": [
-    1.1144029170464904,
-    15.090804660576556
+    1.1075660893345487,
+    14.564301734040807
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
    "comparable_pb": false,
-   "range_pb_show": true,
+   "range_pb_show": false,
    "reason_pb": "no_own_figure",
    "n_pe": 2,
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.1125,
+    6.075,
     154.7619047619048
    ],
    "comparable_pe": false,
    "range_pe_show": false,
    "reason_pe": "no_own_figure",
-   "quality_pb": "weak",
+   "quality_pb": "ok",
    "quality_pe": "none",
    "quality": "none",
    "quality_reason": "no_own_figure",
@@ -4408,7 +4408,7 @@
   "DGTZ": {
    "group": "Information Technology Services",
    "feed_industry": "Information Technology Services",
-   "price_session": "2026-12-27",
+   "price_session": "2026-12-28",
    "price": 1.7,
    "pb": null,
    "pe": null,
@@ -4416,8 +4416,8 @@
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    3.494387621917938,
-    3.494387621917938
+    3.6427062815918743,
+    3.6427062815918743
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4428,8 +4428,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    12.13932399010717,
-    12.13932399010717
+    12.65457543281121,
+    12.65457543281121
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4444,16 +4444,16 @@
   "DOMT": {
    "group": "Food: Meat/Fish/Dairy",
    "feed_industry": "Food: Meat/Fish/Dairy",
-   "price_session": "2026-12-27",
-   "price": 23.5,
+   "price_session": "2026-12-28",
+   "price": 23.1,
    "pb": null,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 3.26,
+   "median_pb": 3.2,
    "vs_pb": null,
    "range_pb": [
-    2.6474799412871795,
-    5.0657268488627
+    2.6564849751010815,
+    4.996822755704366
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4464,8 +4464,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    11.444291609353508,
-    11.444291609353508
+    11.25171939477304,
+    11.25171939477304
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4480,16 +4480,16 @@
   "ECAP": {
    "group": "Building Products",
    "feed_industry": "Building Products",
-   "price_session": "2026-12-27",
-   "price": 26.22,
+   "price_session": "2026-12-28",
+   "price": 26,
    "pb": 0.85,
    "pe": null,
    "n_pb": 4,
-   "median_pb": 1.81,
+   "median_pb": 1.82,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.6002987209969823,
-    5.753659186909724
+    0.5819616218025406,
+    5.7115592416396535
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4497,11 +4497,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 28.93,
+   "median_pe": 29.34,
    "vs_pe": null,
    "range_pe": [
-    5.055608750092068,
-    31.06272473032361
+    5.004050968549753,
+    30.11386336396324
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4516,9 +4516,9 @@
   "EGSA": {
    "group": "Broadcasting",
    "feed_industry": "Broadcasting",
-   "price_session": "2026-12-27",
-   "price": 8.94,
-   "pb": 0.5,
+   "price_session": "2026-12-28",
+   "price": 8.92,
+   "pb": 0.48,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -4546,16 +4546,16 @@
   "FIRE": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 3.94,
+   "price_session": "2026-12-28",
+   "price": 4.07,
    "pb": null,
    "pe": null,
    "n_pb": 26,
    "median_pb": 2.47,
    "vs_pb": null,
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4563,11 +4563,11 @@
    "range_pb_show": false,
    "reason_pb": "no_own_figure",
    "n_pe": 11,
-   "median_pe": 11.47,
+   "median_pe": 11.4,
    "vs_pe": null,
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4582,8 +4582,8 @@
   "FTNS": {
    "group": "Internet Software/Services",
    "feed_industry": "Internet Software/Services",
-   "price_session": "2026-12-27",
-   "price": 0.8,
+   "price_session": "2026-12-28",
+   "price": 0.796,
    "pb": null,
    "pe": null,
    "n_pb": 0,
@@ -4612,16 +4612,16 @@
   "GMCI": {
    "group": "Wholesale Distributors",
    "feed_industry": "Wholesale Distributors",
-   "price_session": "2026-12-27",
-   "price": 1.5,
-   "pb": 118.76,
+   "price_session": "2026-12-28",
+   "price": 1.44,
+   "pb": 114.01,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 2.54,
+   "median_pb": 2.55,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5935033916715446,
-    5.6512405771054866
+    0.5994509467568607,
+    5.581348909190755
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4632,8 +4632,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    8.154137278513677,
-    9.838571019199543
+    8.235850679511438,
+    9.704842869424015
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4648,16 +4648,16 @@
   "GSSC": {
    "group": "Food Retail",
    "feed_industry": "Food Retail",
-   "price_session": "2026-12-27",
-   "price": 227,
-   "pb": 7.69,
+   "price_session": "2026-12-28",
+   "price": 223.21,
+   "pb": 7.56,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    15.725087423467615,
-    15.725087423467615
+    15.56524234217591,
+    15.56524234217591
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4681,16 +4681,16 @@
   "IRON": {
    "group": "Steel",
    "feed_industry": "Steel",
-   "price_session": "2026-12-27",
-   "price": 23.36,
+   "price_session": "2026-12-28",
+   "price": 24.13,
    "pb": null,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    5.93921779238011,
-    5.93921779238011
+    5.921165458664668,
+    5.921165458664668
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4714,15 +4714,15 @@
   "NAHO": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-12-27",
+   "price_session": "2026-12-28",
    "price": 0.125,
    "pb": null,
    "pe": null,
    "n_pb": 10,
-   "median_pb": 3.0,
+   "median_pb": 2.94,
    "vs_pb": null,
    "range_pb": [
-    0.9109451166676293,
+    0.9065014819521776,
     3.872312962319416
    ],
    "range_pb_kind": "min_max",
@@ -4734,8 +4734,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.484118590290336,
-    25.30864197530864
+    10.36129780628433,
+    25.185185185185183
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4750,16 +4750,16 @@
   "PHGC": {
    "group": "Medical/Nursing Services",
    "feed_industry": "Medical/Nursing Services",
-   "price_session": "2026-12-27",
-   "price": 0.077,
+   "price_session": "2026-12-28",
+   "price": 0.08,
    "pb": null,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    5.536883070935787,
-    5.536883070935787
+    5.519193348664427,
+    5.519193348664427
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4783,8 +4783,8 @@
   "QNBE": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-12-27",
-   "price": 56,
+   "price_session": "2026-12-28",
+   "price": 55.61,
    "pb": null,
    "pe": null,
    "n_pb": 8,
@@ -4792,7 +4792,7 @@
    "vs_pb": null,
    "range_pb": [
     0.5539139067906261,
-    2.212039204995888
+    2.2261590887300327
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4800,11 +4800,11 @@
    "range_pb_show": true,
    "reason_pb": "no_own_figure",
    "n_pe": 8,
-   "median_pe": 4.61,
+   "median_pe": 4.58,
    "vs_pe": null,
    "range_pe": [
     2.5976208848719144,
-    7.38855996476978
+    7.483975143122768
    ],
    "comparable_pe": false,
    "range_pe_show": true,
@@ -4819,16 +4819,16 @@
   "RAKT": {
    "group": "Pulp & Paper",
    "feed_industry": "Pulp & Paper",
-   "price_session": "2026-12-27",
-   "price": 21.25,
+   "price_session": "2026-12-28",
+   "price": 22.35,
    "pb": null,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    1.428306436653682,
-    1.428306436653682
+    1.4329437952142459,
+    1.4329437952142459
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4852,16 +4852,16 @@
   "TWSA": {
    "group": "Finance/Rental/Leasing",
    "feed_industry": "Finance/Rental/Leasing",
-   "price_session": "2026-12-27",
-   "price": 8.44,
+   "price_session": "2026-12-28",
+   "price": 8.69,
    "pb": null,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 4.17,
+   "median_pb": 4.15,
    "vs_pb": null,
    "range_pb": [
-    1.2342092027325953,
-    6.056330157310906
+    1.2329884221166383,
+    6.09125709016737
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4869,11 +4869,11 @@
    "range_pb_show": true,
    "reason_pb": "no_own_figure",
    "n_pe": 3,
-   "median_pe": 17.33,
+   "median_pe": 17.25,
    "vs_pe": null,
    "range_pe": [
-    6.046650717703349,
-    20.836337418889688
+    6.04066985645933,
+    20.956500841143956
    ],
    "comparable_pe": false,
    "range_pe_show": true,
@@ -4888,15 +4888,15 @@
   "TYCN": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-12-27",
-   "price": 12.24,
+   "price_session": "2026-12-28",
+   "price": 11.93,
    "pb": null,
    "pe": null,
    "n_pb": 10,
-   "median_pb": 3.0,
+   "median_pb": 2.94,
    "vs_pb": null,
    "range_pb": [
-    0.9109451166676293,
+    0.9065014819521776,
     3.872312962319416
    ],
    "range_pb_kind": "min_max",
@@ -4908,8 +4908,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.484118590290336,
-    25.30864197530864
+    10.36129780628433,
+    25.185185185185183
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4924,16 +4924,16 @@
   "UBEE": {
    "group": "Major Banks",
    "feed_industry": "Major Banks",
-   "price_session": "2026-12-27",
-   "price": 14.36,
+   "price_session": "2026-12-28",
+   "price": 14.33,
    "pb": null,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    1.1872597536578648,
-    1.1872597536578648
+    1.1903718368915683,
+    1.1903718368915683
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4944,8 +4944,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    4.477349190204209,
-    4.477349190204209
+    4.489085361082857,
+    4.489085361082857
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -4960,16 +4960,16 @@
   "UPMS": {
    "group": "Medical/Nursing Services",
    "feed_industry": "Medical/Nursing Services",
-   "price_session": "2026-12-27",
-   "price": 9,
+   "price_session": "2026-12-28",
+   "price": 8.9,
    "pb": null,
    "pe": null,
    "n_pb": 1,
    "median_pb": null,
    "vs_pb": null,
    "range_pb": [
-    5.536883070935787,
-    5.536883070935787
+    5.519193348664427,
+    5.519193348664427
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -4993,16 +4993,16 @@
   "WCDF": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-12-27",
-   "price": 491.8,
-   "pb": 3.38,
+   "price_session": "2026-12-28",
+   "price": 491,
+   "pb": 3.37,
    "pe": null,
    "n_pb": 14,
    "median_pb": 6.98,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.3554058604146426,
-    47.02987454079157
+    1.3468273423107524,
+    45.36632702571567
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5026,16 +5026,16 @@
   "WKOL": {
    "group": "Engineering & Construction",
    "feed_industry": "Engineering & Construction",
-   "price_session": "2026-12-27",
-   "price": 158.6,
-   "pb": 1.96,
+   "price_session": "2026-12-28",
+   "price": 159.11,
+   "pb": 1.97,
    "pe": null,
    "n_pb": 8,
-   "median_pb": 2.88,
+   "median_pb": 2.84,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.7705898865581603,
-    4.135503063193254
+    0.7650856730827448,
+    4.097069019855027
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5043,11 +5043,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 7.85,
+   "median_pe": 7.79,
    "vs_pe": null,
    "range_pe": [
-    5.493959869124825,
-    43.87323943661971
+    5.514804161311206,
+    44.436619718309856
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5061,10 +5061,10 @@
   },
   "AIHC": {
    "group": "Not in the feed",
-   "feed_industry": null,
-   "price_session": null,
-   "price": null,
-   "pb": null,
+   "feed_industry": "Financial Conglomerates",
+   "price_session": "2026-12-28",
+   "price": 0.801,
+   "pb": 7.65,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -5074,7 +5074,7 @@
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
    "comparable_pb": false,
    "range_pb_show": false,
-   "reason_pb": "no_own_figure",
+   "reason_pb": "no_peers",
    "n_pe": 0,
    "median_pe": null,
    "vs_pe": null,
@@ -5085,9 +5085,9 @@
    "quality_pb": "none",
    "quality_pe": "none",
    "quality": "none",
-   "quality_reason": "no_own_figure",
+   "quality_reason": "no_peers",
    "pe_secondary": false,
-   "note": "The feed does not carry this stock, so there are no figures and no comparison. The feed has no own P/B for this stock. The feed has no own P/E for this stock."
+   "note": "The feed does not carry this stock, so there are no figures and no comparison. Fewer than 3 peers with a P/B in the feed group, so no P/B comparison. The feed has no own P/E for this stock."
   },
   "EEPM": {
    "group": "Not in the feed",
@@ -5152,9 +5152,9 @@
   "HALN": {
    "group": "Not in the feed",
    "feed_industry": "Packaged Software",
-   "price_session": "2026-12-27",
-   "price": 19.19,
-   "pb": 3.58,
+   "price_session": "2026-12-28",
+   "price": 18.51,
+   "pb": 3.46,
    "pe": null,
    "n_pb": 0,
    "median_pb": null,
@@ -5212,15 +5212,15 @@
   "AFDI": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-12-27",
-   "price": 47.26,
-   "pb": 2.46,
+   "price_session": "2026-12-28",
+   "price": 46.65,
+   "pb": 2.43,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 3.53,
+   "median_pb": 3.46,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.9109451166676293,
+    0.9065014819521776,
     3.872312962319416
    ],
    "range_pb_kind": "min_max",
@@ -5232,8 +5232,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.484118590290336,
-    25.30864197530864
+    10.36129780628433,
+    25.185185185185183
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5248,16 +5248,16 @@
   "ARAB": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 0.283,
-   "pb": 2.08,
-   "pe": 31.8,
+   "price_session": "2026-12-28",
+   "price": 0.284,
+   "pb": 2.09,
+   "pe": 31.91,
    "n_pb": 25,
-   "median_pb": 2.48,
+   "median_pb": 2.47,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5265,11 +5265,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 10,
-   "median_pe": 11.4,
+   "median_pe": 11.34,
    "vs_pe": "dearer",
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -5284,16 +5284,16 @@
   "CANA": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-12-27",
-   "price": 30.2,
-   "pb": 1.96,
-   "pe": 7.39,
+   "price_session": "2026-12-28",
+   "price": 30.59,
+   "pb": 1.98,
+   "pe": 7.48,
    "n_pb": 7,
-   "median_pb": 1.03,
+   "median_pb": 1.04,
    "vs_pb": "dearer",
    "range_pb": [
     0.5539139067906261,
-    2.212039204995888
+    2.2261590887300327
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5301,11 +5301,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.24,
+   "median_pe": 4.16,
    "vs_pe": "dearer",
    "range_pe": [
     2.5976208848719144,
-    6.463065663855757
+    6.406847476512447
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -5320,16 +5320,16 @@
   "CEFM": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-12-27",
-   "price": 114,
-   "pb": 3.05,
+   "price_session": "2026-12-28",
+   "price": 112.16,
+   "pb": 3.0,
    "pe": null,
    "n_pb": 14,
    "median_pb": 6.98,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.3554058604146426,
-    47.02987454079157
+    1.3468273423107524,
+    45.36632702571567
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5353,16 +5353,16 @@
   "CPCI": {
    "group": "Pharmaceuticals: Major",
    "feed_industry": "Pharmaceuticals: Major",
-   "price_session": "2026-12-27",
-   "price": 464.65,
-   "pb": 4.87,
-   "pe": 12.82,
+   "price_session": "2026-12-28",
+   "price": 463.18,
+   "pb": 4.85,
+   "pe": 12.78,
    "n_pb": 9,
    "median_pb": 4.75,
    "vs_pb": "dearer",
    "range_pb": [
-    1.3136931881119662,
-    10.003038306027532
+    1.3145689835707077,
+    10.0264098908547
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5370,11 +5370,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 5,
-   "median_pe": 26.61,
+   "median_pe": 26.67,
    "vs_pe": "cheaper",
    "range_pe": [
-    12.368514360004728,
-    120.21542604346989
+    12.465429618248434,
+    120.2955696608322
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -5389,15 +5389,15 @@
   "EASB": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-12-27",
-   "price": 4.61,
-   "pb": 3.53,
+   "price_session": "2026-12-28",
+   "price": 4.51,
+   "pb": 3.46,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 2.46,
+   "median_pb": 2.43,
    "vs_pb": "dearer",
    "range_pb": [
-    0.9109451166676293,
+    0.9065014819521776,
     3.872312962319416
    ],
    "range_pb_kind": "min_max",
@@ -5409,8 +5409,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.484118590290336,
-    25.30864197530864
+    10.36129780628433,
+    25.185185185185183
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5425,15 +5425,15 @@
   "EBSC": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-12-27",
+   "price_session": "2026-12-28",
    "price": 1.56,
    "pb": 3.87,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 2.46,
+   "median_pb": 2.43,
    "vs_pb": "dearer",
    "range_pb": [
-    0.9109451166676293,
+    0.9065014819521776,
     3.8442822384428226
    ],
    "range_pb_kind": "min_max",
@@ -5445,8 +5445,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.484118590290336,
-    25.30864197530864
+    10.36129780628433,
+    25.185185185185183
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5461,16 +5461,16 @@
   "EGBE": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-12-27",
-   "price": 0.5,
+   "price_session": "2026-12-28",
+   "price": 0.501,
    "pb": 0.86,
-   "pe": 3.34,
+   "pe": 3.35,
    "n_pb": 8,
    "median_pb": 1.24,
    "vs_pb": "cheaper",
    "range_pb": [
     0.5539139067906261,
-    2.212039204995888
+    2.2261590887300327
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5478,11 +5478,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 8,
-   "median_pe": 4.61,
+   "median_pe": 4.58,
    "vs_pe": "cheaper",
    "range_pe": [
     2.5976208848719144,
-    7.38855996476978
+    7.483975143122768
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -5497,16 +5497,16 @@
   "ELNA": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-12-27",
-   "price": 39.22,
-   "pb": 13.38,
+   "price_session": "2026-12-28",
+   "price": 41.28,
+   "pb": 14.08,
    "pe": null,
    "n_pb": 14,
-   "median_pb": 5.36,
+   "median_pb": 5.35,
    "vs_pb": "dearer",
    "range_pb": [
-    1.3554058604146426,
-    47.02987454079157
+    1.3468273423107524,
+    45.36632702571567
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5530,15 +5530,15 @@
   "EOSB": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-12-27",
+   "price_session": "2026-12-28",
    "price": 1.58,
    "pb": 3.84,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 2.46,
+   "median_pb": 2.43,
    "vs_pb": "dearer",
    "range_pb": [
-    0.9109451166676293,
+    0.9065014819521776,
     3.872312962319416
    ],
    "range_pb_kind": "min_max",
@@ -5550,8 +5550,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.484118590290336,
-    25.30864197530864
+    10.36129780628433,
+    25.185185185185183
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5566,16 +5566,16 @@
   "FAIT": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-12-27",
-   "price": 48.09,
-   "pb": 0.66,
-   "pe": 4.24,
+   "price_session": "2026-12-28",
+   "price": 46.7,
+   "pb": 0.64,
+   "pe": 4.12,
    "n_pb": 7,
-   "median_pb": 1.45,
+   "median_pb": 1.44,
    "vs_pb": "cheaper",
    "range_pb": [
     0.5539139067906261,
-    2.212039204995888
+    2.2261590887300327
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5583,11 +5583,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.98,
+   "median_pe": 4.99,
    "vs_pe": "cheaper",
    "range_pe": [
     2.5976208848719144,
-    7.38855996476978
+    7.483975143122768
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -5602,15 +5602,15 @@
   "GRCA": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-12-27",
-   "price": 30.73,
-   "pb": 3.84,
-   "pe": 10.48,
+   "price_session": "2026-12-28",
+   "price": 30.37,
+   "pb": 3.79,
+   "pe": 10.36,
    "n_pb": 9,
-   "median_pb": 2.46,
+   "median_pb": 2.43,
    "vs_pb": "dearer",
    "range_pb": [
-    0.9109451166676293,
+    0.9065014819521776,
     3.872312962319416
    ],
    "range_pb_kind": "min_max",
@@ -5622,8 +5622,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    25.30864197530864,
-    25.30864197530864
+    25.185185185185183,
+    25.185185185185183
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5638,16 +5638,16 @@
   "IFAP": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-12-27",
-   "price": 16.42,
-   "pb": 1.94,
+   "price_session": "2026-12-28",
+   "price": 16.57,
+   "pb": 1.96,
    "pe": null,
    "n_pb": 14,
    "median_pb": 6.98,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.3554058604146426,
-    47.02987454079157
+    1.3468273423107524,
+    45.36632702571567
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5671,15 +5671,15 @@
   "KWIN": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-12-27",
-   "price": 64.89,
-   "pb": 3.55,
+   "price_session": "2026-12-28",
+   "price": 63.75,
+   "pb": 3.48,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 2.46,
+   "median_pb": 2.43,
    "vs_pb": "dearer",
    "range_pb": [
-    0.9109451166676293,
+    0.9065014819521776,
     3.872312962319416
    ],
    "range_pb_kind": "min_max",
@@ -5691,8 +5691,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.484118590290336,
-    25.30864197530864
+    10.36129780628433,
+    25.185185185185183
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5707,16 +5707,16 @@
   "MILS": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-12-27",
-   "price": 126.75,
-   "pb": 5.66,
+   "price_session": "2026-12-28",
+   "price": 126.93,
+   "pb": 5.67,
    "pe": null,
    "n_pb": 14,
-   "median_pb": 6.68,
+   "median_pb": 6.66,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.3554058604146426,
-    47.02987454079157
+    1.3468273423107524,
+    45.36632702571567
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5740,16 +5740,16 @@
   "MIPH": {
    "group": "Pharmaceuticals: Major",
    "feed_industry": "Pharmaceuticals: Major",
-   "price_session": "2026-12-27",
-   "price": 750,
+   "price_session": "2026-12-28",
+   "price": 750.5,
    "pb": 1.31,
-   "pe": 120.22,
+   "pe": 120.3,
    "n_pb": 9,
-   "median_pb": 4.87,
+   "median_pb": 4.85,
    "vs_pb": "cheaper",
    "range_pb": [
-    3.2252377861647314,
-    10.003038306027532
+    3.250509596815998,
+    10.0264098908547
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5757,11 +5757,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 5,
-   "median_pe": 13.04,
+   "median_pe": 12.94,
    "vs_pe": "dearer",
    "range_pe": [
-    12.368514360004728,
-    34.63929449183172
+    12.465429618248434,
+    33.950171076092715
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -5776,16 +5776,16 @@
   "MOSC": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-12-27",
-   "price": 267.62,
-   "pb": 10.65,
+   "price_session": "2026-12-28",
+   "price": 255.87,
+   "pb": 10.19,
    "pe": null,
    "n_pb": 14,
-   "median_pb": 5.36,
+   "median_pb": 5.35,
    "vs_pb": "dearer",
    "range_pb": [
-    1.3554058604146426,
-    47.02987454079157
+    1.3468273423107524,
+    45.36632702571567
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5809,16 +5809,16 @@
   "NEDA": {
    "group": "Chemicals: Agricultural",
    "feed_industry": "Chemicals: Agricultural",
-   "price_session": "2026-12-27",
-   "price": 2.38,
-   "pb": 2.59,
+   "price_session": "2026-12-28",
+   "price": 2.35,
+   "pb": 2.56,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 2.74,
+   "median_pb": 2.73,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.5197569986987106,
-    3.981876213646408
+    0.5154211738920477,
+    3.9673682565899604
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5829,8 +5829,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.5840831210716315,
-    6.5840831210716315
+    6.556595994209379,
+    6.556595994209379
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5845,16 +5845,16 @@
   "NIPH": {
    "group": "Pharmaceuticals: Major",
    "feed_industry": "Pharmaceuticals: Major",
-   "price_session": "2026-12-27",
-   "price": 215.64,
-   "pb": 9.44,
-   "pe": 34.64,
+   "price_session": "2026-12-28",
+   "price": 211.35,
+   "pb": 9.26,
+   "pe": 33.95,
    "n_pb": 9,
    "median_pb": 4.75,
    "vs_pb": "dearer",
    "range_pb": [
-    1.3136931881119662,
-    10.003038306027532
+    1.3145689835707077,
+    10.0264098908547
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5862,11 +5862,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 5,
-   "median_pe": 13.04,
+   "median_pe": 12.94,
    "vs_pe": "dearer",
    "range_pe": [
-    12.368514360004728,
-    120.21542604346989
+    12.465429618248434,
+    120.2955696608322
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -5881,15 +5881,15 @@
   "PRMH": {
    "group": "Investment Banks/Brokers",
    "feed_industry": "Investment Banks/Brokers",
-   "price_session": "2026-12-27",
-   "price": 2.05,
-   "pb": 1.35,
+   "price_session": "2026-12-28",
+   "price": 2.06,
+   "pb": 1.36,
    "pe": null,
    "n_pb": 9,
-   "median_pb": 3.53,
+   "median_pb": 3.46,
    "vs_pb": "cheaper",
    "range_pb": [
-    0.9109451166676293,
+    0.9065014819521776,
     3.872312962319416
    ],
    "range_pb_kind": "min_max",
@@ -5901,8 +5901,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    10.484118590290336,
-    25.30864197530864
+    10.36129780628433,
+    25.185185185185183
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5917,16 +5917,16 @@
   "RKAZ": {
    "group": "Chemicals: Agricultural",
    "feed_industry": "Chemicals: Agricultural",
-   "price_session": "2026-12-27",
-   "price": 3.51,
-   "pb": 3.67,
+   "price_session": "2026-12-28",
+   "price": 3.62,
+   "pb": 3.79,
    "pe": null,
    "n_pb": 5,
-   "median_pb": 2.59,
+   "median_pb": 2.56,
    "vs_pb": "dearer",
    "range_pb": [
-    0.5197569986987106,
-    3.981876213646408
+    0.5154211738920477,
+    3.9673682565899604
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5937,8 +5937,8 @@
    "median_pe": null,
    "vs_pe": null,
    "range_pe": [
-    6.5840831210716315,
-    6.5840831210716315
+    6.556595994209379,
+    6.556595994209379
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -5953,16 +5953,16 @@
   "ROTO": {
    "group": "Real Estate Development",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
-   "price": 30.09,
-   "pb": 3.43,
-   "pe": 17.21,
+   "price_session": "2026-12-28",
+   "price": 29.9,
+   "pb": 3.41,
+   "pe": 17.1,
    "n_pb": 25,
-   "median_pb": 2.46,
+   "median_pb": 2.47,
    "vs_pb": "dearer",
    "range_pb": [
-    0.4070186779674206,
-    19.78191018558837
+    0.4040258935706013,
+    19.566324860758918
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -5970,11 +5970,11 @@
    "range_pb_show": false,
    "reason_pb": null,
    "n_pe": 10,
-   "median_pe": 11.4,
+   "median_pe": 11.34,
    "vs_pe": "dearer",
    "range_pe": [
-    4.625066343164758,
-    196.58488298097998
+    4.640230495109561,
+    194.4424803789861
    ],
    "comparable_pe": true,
    "range_pe_show": false,
@@ -5989,16 +5989,16 @@
   "SAUD": {
    "group": "Regional Banks",
    "feed_industry": "Regional Banks",
-   "price_session": "2026-12-27",
-   "price": 23,
-   "pb": 1.03,
-   "pe": 4.98,
+   "price_session": "2026-12-28",
+   "price": 23.08,
+   "pb": 1.04,
+   "pe": 4.99,
    "n_pb": 7,
-   "median_pb": 1.45,
+   "median_pb": 1.44,
    "vs_pb": "cheaper",
    "range_pb": [
     0.5539139067906261,
-    2.212039204995888
+    2.2261590887300327
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -6006,11 +6006,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 7,
-   "median_pe": 4.24,
+   "median_pe": 4.16,
    "vs_pe": "dearer",
    "range_pe": [
     2.5976208848719144,
-    7.38855996476978
+    7.483975143122768
    ],
    "comparable_pe": true,
    "range_pe_show": true,
@@ -6025,16 +6025,16 @@
   "SCFM": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-12-27",
-   "price": 183.5,
-   "pb": 10.06,
+   "price_session": "2026-12-28",
+   "price": 182.75,
+   "pb": 10.02,
    "pe": null,
    "n_pb": 14,
-   "median_pb": 5.36,
+   "median_pb": 5.35,
    "vs_pb": "dearer",
    "range_pb": [
-    1.3554058604146426,
-    47.02987454079157
+    1.3468273423107524,
+    45.36632702571567
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -6058,16 +6058,16 @@
   "UEFM": {
    "group": "Agricultural Commodities/Milling",
    "feed_industry": "Agricultural Commodities/Milling",
-   "price_session": "2026-12-27",
-   "price": 407.26,
-   "pb": 4.3,
+   "price_session": "2026-12-28",
+   "price": 393,
+   "pb": 4.15,
    "pe": null,
    "n_pb": 14,
    "median_pb": 6.98,
    "vs_pb": "cheaper",
    "range_pb": [
-    1.3554058604146426,
-    47.02987454079157
+    1.3468273423107524,
+    45.36632702571567
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -6091,16 +6091,16 @@
   "AREH": {
    "group": "Engineering & Construction",
    "feed_industry": "Engineering & Construction",
-   "price_session": "2026-12-27",
+   "price_session": "2026-12-28",
    "price": 1.14,
    "pb": 3.74,
    "pe": null,
    "n_pb": 6,
-   "median_pb": 2.88,
+   "median_pb": 2.84,
    "vs_pb": "dearer",
    "range_pb": [
-    1.1090362543268355,
-    4.135503063193254
+    1.0999271269812352,
+    4.097069019855027
    ],
    "range_pb_kind": "min_max",
    "range_pb_label_ar": "أقل رقم وأعلى رقم في الشركات المقارنة (مش أرباع النطاق اللي في الكارت)",
@@ -6108,11 +6108,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 3,
-   "median_pe": 7.85,
+   "median_pe": 7.79,
    "vs_pe": null,
    "range_pe": [
-    5.493959869124825,
-    43.87323943661971
+    5.514804161311206,
+    44.436619718309856
    ],
    "comparable_pe": false,
    "range_pe_show": false,
@@ -6127,7 +6127,7 @@
   "CCRS": {
    "group": "Real Estate Development (11 developers)",
    "feed_industry": "Real Estate Development",
-   "price_session": "2026-12-27",
+   "price_session": "2026-12-28",
    "price": 2.22,
    "pb": 3.23,
    "pe": null,
@@ -6144,11 +6144,11 @@
    "range_pb_show": true,
    "reason_pb": null,
    "n_pe": 4,
-   "median_pe": 10.01,
+   "median_pe": 10.0,
    "vs_pe": null,
    "range_pe": [
-    7.805390269513476,
-    11.472206510001541
+    7.714385719285963,
+    11.395073790301845
    ],
    "comparable_pe": false,
    "range_pe_show": true,
@@ -6163,12 +6163,12 @@
   "MEPA": {
    "group": "Packaging (4-name group)",
    "feed_industry": "Containers/Packaging",
-   "price_session": "2026-12-27",
+   "price_session": "2026-12-28",
    "price": 1.32,
-   "pb": 3.8,
+   "pb": 3.77,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 1.44,
+   "median_pb": 1.43,
    "vs_pb": "dearer",
    "range_pb": [
     0.3689,
@@ -6195,17 +6195,17 @@
    "quality_reason": null,
    "pe_secondary": false,
    "note": "The feed has no own P/E for this stock.",
-   "card_price_note": "card price 1.33 on 2026-12-24; this row is the live scan session 2026-12-27"
+   "card_price_note": "card price 1.32 on 2026-12-27; this row is the live scan session 2026-12-28"
   },
   "DTPP": {
    "group": "Packaging (4-name group)",
    "feed_industry": "Containers/Packaging",
-   "price_session": "2026-12-27",
-   "price": 53.82,
-   "pb": 3.92,
+   "price_session": "2026-12-28",
+   "price": 53.37,
+   "pb": 3.99,
    "pe": null,
    "n_pb": 3,
-   "median_pb": 1.44,
+   "median_pb": 1.43,
    "vs_pb": "dearer",
    "range_pb": [
     0.3689,
@@ -6232,13 +6232,13 @@
    "quality_reason": null,
    "pe_secondary": false,
    "note": "The feed has no own P/E for this stock.",
-   "card_price_note": "card price 52.88 on 2026-12-24; this row is the live scan session 2026-12-27"
+   "card_price_note": "card price 53.82 on 2026-12-27; this row is the live scan session 2026-12-28"
   },
   "RUBX": {
    "group": "Packaging (4-name group)",
    "feed_industry": "Home Furnishings",
-   "price_session": "2026-12-27",
-   "price": 6.95,
+   "price_session": "2026-12-28",
+   "price": 7.26,
    "pb": null,
    "pe": null,
    "n_pb": 3,
@@ -6267,8 +6267,8 @@
    "quality_reason": "no_own_figure",
    "pe_secondary": false,
    "note": "Manual group: the card's reference pair (MEGM and MEPA), not the feed's Home Furnishings group, which holds one other name (ORWE). The pair's multiples are the card's own (scan session 2026-11-26), so the tab and the card agree; the tab does not follow their daily ratio while the card stays frozen there. The feed has no own P/E for this stock.",
-   "card_price_note": "card price 13.55 on 2026-12-16; this row is the live scan session 2026-12-27"
+   "card_price_note": "card price 13.55 on 2026-12-16; this row is the live scan session 2026-12-28"
   }
  },
- "checked_utc": "2026-12-27T21:26:36Z"
+ "checked_utc": "2026-12-28T16:22:05Z"
 }
