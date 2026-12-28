@@ -512,6 +512,9 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const code = U0 && U0.ok && /^EGS/i.test(code0) ? U0.canon(code0) : code0; // an alias ISIN opens the canonical stock
   const [s1, err1, slow1, net1] = useJson('idx/' + code + '.json');
   const [ixN] = useJson('idx/index.json');
+  // A corrected figure says so where the reader is: the corrections note is its own tiny file (build.mjs writes it from
+  // fairvalue/mirror_corrections.json), so this line does not depend on which tab or disclosure the study note sits in.
+  const [corrN] = useJson('studies_rest/studies_rest/corrections_note.json');
   const six = !!((DATA as any).stocks || {})[code]; // the six keep data.json first: that path carries the labelled TradingView close bars
   const stName = (ixN && Array.isArray(ixN.rows) && (ixN.rows.find((r: any) => r.code === code) || {}).name) || (s1 && s1.name) || code;
   const stS = useStoreStock(code, arName(code, stName), STORE_FIRST && !six); // s, done, slow, fail: a stalled or failed store read is shown, not swallowed // store/CODE.json first, the old sources stay as fallbacks
@@ -589,6 +592,7 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
       <p className="eg-note">{stx || s.nohist ? null : <>إقفال <bdi>{((d:string)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?(+m[3])+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+m[2]-1]+' '+m[1]:String(d||'')})(s.date)}</bdi> <>· <L>{s.bars.length}</L> جلسة هي اللي التحليل اتحسب عليها{tvr ? <> ({tvSess(s.tvRow)}، وقبلها لحد <bdi>{dmAr(String(s.officialDate))}</bdi> من الإقفال اليومي)</> : null}</></>} {s.nohist ? <span>مفيش تاريخ أسعار للسهم ده عندنا</span> : tvr ? <span data-tv-close="1">المصدر: TradingView و<a href={s.source} target="_blank" rel="noreferrer"><bdi>{srcAr(s.sourceName)}</bdi></a> · تحليل آلي</span> : <span style={{ whiteSpace: 'nowrap' }}>الإقفال والتاريخ من {s.source ? <a href={s.source} target="_blank" rel="noreferrer"><bdi>{srcAr(s.sourceName)}</bdi></a> : <bdi>{srcAr(s.sourceName)}</bdi>} · تحليل آلي</span>} {tvr ? null : <TvSrcNote k={code} />}</p>
       {(() => { const rw = ix0 && Array.isArray(ix0.rows) ? ix0.rows.find((r: any) => r.code === code) : null; const iso = String((s && s.date) || (rw && rw.date) || '').slice(0, 10); const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return m && !stx && !s.nohist ? <p className="eg-note">التحليل على إقفال <bdi dir="ltr">{m[3] + '/' + m[2] + '/' + m[1]}</bdi>{tvr ? ' (TradingView)' : ''}</p> : null; })()}
       {s.nohist ? <p className="eg-note"><b>تنبيه:</b> مفيش تاريخ أسعار حديث عند المصدر، فالقراءة الفنية والشارت والسيناريوهات المبنية على السعر لسه مش موجودة. {stx ? '' : <>آخر سعر عند المصدر: <bdi>{s.close}</bdi> {cur.short}. </>}{fairLine}</p> : null}
+      {corrN && corrN[code] ? <p className="eg-note" data-correction="1">{String(corrN[code])}</p> : null}
       {CHART_BLOCKED.has(code)?null:<StoreFlagBanner s={s} />}
       {code === 'VLMRA' || s.noind ? null : <StockChips s={s} code={code} />}
       {isWh ? <p className="gd-sum" data-held={code}>{heldLine(hsHeld, code)}</p> : null}

@@ -158,6 +158,18 @@ try {
         if (bmarked) { fs.writeFileSync(bp, JSON.stringify(bdoc)); marked += bmarked; }
       } catch (e) {}
     }
+    // The card face needs the sentence too, and it cannot read it out of a page file: this is the small map the stock page
+    // fetches once. Short by design - it sits under the price - and the full sentence stays in the study note.
+    try {
+      const short = {};
+      for (const c of (corr.corrections || [])) {
+        const fld = c.field === 'shares' ? 'عدد الأسهم' : c.field;
+        short[c.code] = 'رقم ' + fld + ' مصحح مقابل مزود البيانات: ' + fmt(c.value) + ' بدل ' + fmt(c.vendor_value) +
+          ' (تصحيح ' + (c.applied_at || c.source_date) + ').';
+      }
+      fs.writeFileSync('dist/studies_rest/studies_rest/corrections_note.json', JSON.stringify(short));
+      console.log('corrections note: ' + Object.keys(short).length + ' code(s)');
+    } catch (e) {}
     if (marked) console.log('corrections marked on the page: ' + marked);
   }
 } catch (e) {}
