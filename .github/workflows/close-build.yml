@@ -384,7 +384,11 @@ jobs:
               if c not in wh: wh.append(c)
           cs['withhold'] = sorted(wh)
           cs['release_gate'] = {c: {'verdict': h['verdict'], 'reasons': h.get('reasons', [])[:3]} for c, h in held.items()}
-          json.dump(cs, open('fairvalue/card_status.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)  # indent 1: the format card_status_gen asserts on the next run
+          # indent 1 AND the trailing newline: card_status_gen asserts its own dump equals the file byte for byte,
+          # and json.dump writes no final newline, so indent alone still failed the round-trip (run #3, 28 Dec 2026).
+          with open('fairvalue/card_status.json', 'w', encoding='utf-8') as _fh:
+              json.dump(cs, _fh, ensure_ascii=False, indent=1)
+              _fh.write('\n')
           print('release gate held %d: %s' % (len(held), ' '.join('%s(%s)' % (c, h['verdict']) for c, h in held.items())))
           print('released %d' % len(cs['release']))
           PYEOF
