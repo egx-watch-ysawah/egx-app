@@ -61,7 +61,14 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   // why instead of printing an undated number. Same form as فرص بعد الإقفال, which dates its own line.
   const rcHasCounts = !!(RC && isN(RC.total_matured) && isN(RC.total_hits) && RC.total_hits <= RC.total_matured);
   const rcAsOf = RC ? arD(RC.as_of || '') : '';
-  const rcSession = RC ? arD(RC.scored_through || RC.session_date || '') : '';
+  // TWO DATES, NAMED SEPARATELY (main, 28 December 2026). This line read scored_through || session_date, so the last
+  // session SCORED (21 December) printed under the label آخر جلسة تداول while the real session (27 December) never
+  // appeared anywhere on the card: it looked current on prices and said nothing about the scorecard being six sessions
+  // behind. Each date now says what it measures, and the two are never one standing in for the other. A scored date
+  // LATER than the session is a contradiction - scoring cannot run ahead of the session it scores - so that clause is
+  // refused rather than printed.
+  const rcSession = RC ? arD(RC.session_date || '') : '';
+  const rcScored = RC && RC.scored_through && RC.session_date && String(RC.scored_through) !== String(RC.session_date) && String(RC.scored_through) < String(RC.session_date) ? arD(RC.scored_through) : '';
   const rcOk = rcHasCounts && !!rcAsOf;
   const sigCounted = rcOk ? (RC!.total_matured as number) : 0;
   const sigResolved = rcOk ? (RC!.total_hits as number) : 0;
@@ -82,7 +89,7 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
     ? <p style={{ fontSize: 13, color: '#b4bac4', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>إشارات شرارة: الأرقام موجودة بس من غير تاريخ، فمش بنعرضها. رقم من غير تاريخ بيتقري كأنه النهارده.</p>
     : <div style={{ margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>
         <p style={{ fontSize: 13, color: '#e6e9ee', margin: '0 0 2px' }}>إشارات شرارة: اتقيّمنا <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة، <bdi dir="ltr">{T(sigResolved)}</bdi> منهم طلعت صح ({sigRateTxt})</p>
-        <div style={{ ...sm, marginBottom: 6 }}>آخر تحديث للنتيجة {rcAsOf}{rcSession ? <> · آخر جلسة تداول {rcSession}</> : null}</div>
+        <div style={{ ...sm, marginBottom: 6 }}>آخر تحديث للنتيجة {rcAsOf}{rcSession ? <> · آخر جلسة تداول {rcSession}</> : null}{rcScored ? <> · آخر جلسة اتقيمت {rcScored}</> : null}</div>
         <div style={{ display: 'flex', gap: 8 }}>
           <div style={box}><b style={{ ...big, color: '#25b896' }}>{T(sigWorked)}</b><span style={sm}>طلعت صح</span></div>
           <div style={box}><b style={{ ...big, color: '#de575b' }}>{T(sigFailed)}</b><span style={sm}>طلعت غلط</span></div>
@@ -154,7 +161,7 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
         <p style={{ margin: '8px 0 0', color: '#a5aab2' }}>الـ<bdi dir="ltr">{min}</bdi> دي الحد اللي بنحكم عنده في كل مجموعة، عشان الرقم يبقى له معنى.</p>
         <p style={{ margin: '8px 0 0', color: '#a5aab2' }}>الحكم على الإشارة بيتحسب من الإقفال: صح لو السعر قفل على +5% أو أكتر قبل -5%، وغلط لو العكس، خلال 20 جلسة من ظهورها.</p>
         {foot2}
-        <p style={{ margin: '4px 0 0', color: '#a5aab2' }}>آخر تحديث للنتيجة: {rcAsOf}{rcSession ? <> · آخر جلسة تداول: {rcSession}</> : null}</p>
+        <p style={{ margin: '4px 0 0', color: '#a5aab2' }}>آخر تحديث للنتيجة: {rcAsOf}{rcSession ? <> · آخر جلسة تداول: {rcSession}</> : null}{rcScored ? <> · آخر جلسة اتقيمت: {rcScored}</> : null}</p>
       </div> : null}
       <p style={{ fontSize: 13, color: '#e6e9ee', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>النطاقات: <bdi dir="ltr">{T(nR)}</bdi> من <bdi dir="ltr">{T(nT)}</bdi> نطاق اتقيّم</p>
       {visual}

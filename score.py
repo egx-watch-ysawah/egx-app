@@ -75,10 +75,35 @@ if late:
 next_dates = sorted({r['source_h5'].split('matures ')[-1].split(' close')[0] for r in pending if 'matures' in r['source_h5']})
 next_ar = ' و'.join(day_ar(d) for d in next_dates)
 
+# A DUE DATE PAST THE CALENDAR WE HAVE (main, 28 December 2026). next_dates is read off records.csv, and records.csv
+# counts five sessions forward on weekday arithmetic. EGX has not published the 2027 calendar - egx_holidays.json says
+# so in its own coverage line - so a signal whose fifth session falls after 2026-12-31 was printed as «3 يناير», a
+# session nobody has announced, on the card whose job is to be trusted. The date is not printed for a maturity past
+# coverage: the count is split, the dated part keeps its dates, and the rest is counted as not yet five sessions in.
+_COV = '2026-12-31'
+try:
+    _covf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'egx_holidays.json')
+    _COV = str((json.load(open(_covf, encoding='utf8')) or {}).get('coverage_until') or _COV)
+except Exception:
+    pass  # a calendar that cannot be read keeps the last coverage this file knew, and the sentence stays dated
+_due_of = lambda r: (r['source_h5'].split('matures ')[-1].split(' close')[0] if 'matures' in (r.get('source_h5') or '') else '')
+_dated = [d for d in next_dates if d and d <= _COV]
+_undated = len([r for r in pending if _due_of(r) > _COV])
+next_ar_dated = ' و'.join(day_ar(d) for d in _dated)
+
 # A DATE SLOT WITH NOTHING IN IT (todo-01MAW0K2AVKRM0ZZ8AAATB3Z1E, 28 December 2026). With nothing pending the sentence
 # read «باقي 0 إشارة، بتستحق .» - a clause that promises a date and then stops. Zero pending is a real state and it gets
 # its own words; the clause is dropped rather than left holding an empty slot, and the guard below refuses to write one.
-_pending_clause_ar = ('باقي %d %s، بتستحق %s' % (len(pending), 'إشارات' if 3 <= len(pending) <= 10 else 'إشارة', next_ar)) if pending else 'مفيش إشارة مستنية دلوقتي'
+_pl = 'إشارات' if 3 <= len(pending) <= 10 else 'إشارة'
+if not pending:
+    _pending_clause_ar = 'مفيش إشارة مستنية دلوقتي'
+elif not _undated:
+    _pending_clause_ar = 'باقي %d %s، بتستحق %s' % (len(pending), _pl, next_ar)
+elif not _dated:
+    _pending_clause_ar = 'باقي %d %s، ولسه ما كملش خمس جلسات بعد إشارته' % (len(pending), _pl)
+else:
+    _pending_clause_ar = ('باقي %d %s: %d بتستحق %s، والباقي لسه ما كملش خمس جلسات بعد إشارته'
+                          % (len(pending), _pl, len(pending) - _undated, next_ar_dated))
 _pending_tail_ar = (' ' + _pending_clause_ar + '.') if pending else ' ومفيش إشارة مستنية دلوقتي.'
 
 # as_of is when this card was written, so it is this run's clock, stamped on the offset the flow file was written on.
