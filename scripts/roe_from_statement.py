@@ -27,7 +27,10 @@ EQUITY = ['إجمالي حقوق الملكية', 'اجمالي حقوق الم�
           "Total owners' equity", 'Total owners equity', 'Equity attributable to owners of the parent',
           'Equity attributable to the owners of the parent', 'Total shareholders equity',
           "Total shareholders' equity", 'Total equity attributable to owners']
-EXCLUDE = ('غير المسيطرة', 'غير المسيطر', 'non-controlling', 'minority')
+EXCLUDE = ('غير المسيطرة', 'غير المسيطر', 'non-controlling', 'minority',
+           # "Total equity AND LIABILITIES" is the other side of the balance sheet, not the equity. CCAP's 21,583,622
+           # is that line, and reading it as equity produced a return of -4.31% on a base three times too large.
+           'and liabilities', 'liabilities and equity', 'والالتزامات', 'والخصوم')
 
 
 def read(text, labels, col=0):

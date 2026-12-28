@@ -88,7 +88,7 @@ LINES = {
     # exist and disagree, both are refused - a disagreement means one of the two reads is wrong and there is no way
     # to tell which from the text.
     'op_profit': ['الربح التشغيلي', 'أرباح التشغيل', 'الربح من التشغيل', 'صافي الربح التشغيلي',
-                  'Operating profit', 'Operating income'],
+                  'Operating profit', 'Operating income', 'Net operating profit', 'Net operating income'],
     'selling': ['مصروفات البيع والتوزيع', 'المصروفات البيعية والتسويقية', 'مصروفات بيع وتوزيع',
                 'مصروفات البيع', 'Selling and distribution', 'Selling and marketing'],
     'admin': ['مصروفات عمومية وادارية', 'مصروفات عمومية وإدارية', 'General and administrative'],
@@ -117,6 +117,9 @@ LINES = {
 
 
 NOT_THIS = {
+    # A SHARE OF AN ASSOCIATE'S OPERATING PROFIT IS NOT THE COMPANY'S OPERATING PROFIT. ROTO matched a one-line
+    # associate's share («نصيب الشركة في ارباح تشغيل ...») and published a return of 0.99%.
+    'op_profit': ('نصيب الشركة', 'نصيب الشركه', 'حصة الشركة', 'share of', 'Share of', 'associate', 'associates'),
     'total_assets': ('غير المتداولة', 'غير متداوله', 'المتداولة', 'Non-current', 'Current'),
     'cur_liab': ('غير المتداولة', 'غير متداوله', 'Non-current'),
 }
@@ -153,8 +156,10 @@ def find(text, labels, col=0, key=None, last=False, scope=None):
                     continue
                 # THE CASH-FLOW RECONCILIATION REPEATS THE INCOME STATEMENT'S WORDS. «أرباح التشغيل قبل التغيرات في
                 # رأس المال العامل» is not operating profit; it has taken ACAMD, GDWA, HDBK, ISMA, MASR.
-                if key == 'op_profit' and any(x in L for x in ('قبل التغيرات في راس المال العامل',
-                                                               'before changes in working capital')):
+                if key == 'op_profit' and any(norm(x).lower() in L for x in (
+                        'قبل التغيرات في رأس المال العامل', 'قبل التغيرات فى رأس المال العامل',
+                        'قبل التغير في رأس المال العامل', 'قبل التغييرات في رأس المال العامل',
+                        'before changes in working capital')):
                     continue
                 # A TABLE ROW, NOT A SENTENCE. LCSW matched a line of the directors' commentary and produced an
                 # operating profit of two pounds. A row carries the figure in a cell; prose carries it in a clause.
@@ -164,6 +169,15 @@ def find(text, labels, col=0, key=None, last=False, scope=None):
                 nums = cells(line)
                 if len(nums) > col:
                     v = val(nums[col])
+                    # A BARE ONE- OR TWO-DIGIT CELL IS A NOTE REFERENCE, NOT AN AMOUNT. TALM's administrative row is
+                    # «| General and administrative expenses | 25 | (609,533,155) |» and 25 is a note number; reading
+                    # it as the expense threw away a clean statement.
+                    if v is not None and 0 < abs(v) < 100:
+                        for nxt in nums[col + 1:]:
+                            w = val(nxt)
+                            if w is not None and abs(w) >= 1000:
+                                v = w
+                                break
                     if v is not None:
                         hits.append((v, line.strip()[:120]))
         if hits and not last:
@@ -224,23 +238,21 @@ BLOCK_END = ('قائمة المركز المالي', 'قائمه المركز ا
              'بيان التغير في حقوق الملكية')
 
 
-def income_block(text):
+def income_blocks(text):
+    """Every candidate income statement block, in document order, plus the whole text as a last resort."""
     lines = text.splitlines()
-    start = None
-    for i, line in enumerate(lines):
-        L = norm(line).lower()
-        if any(h in L for h in INCOME_HEAD):
-            start = i
-            break
-    if start is None:
-        return text
-    end = len(lines)
-    for j in range(start + 1, len(lines)):
-        L = norm(lines[j]).lower()
-        if any(b in L for b in BLOCK_END):
-            end = j
-            break
-    return '\n'.join(lines[start:end])
+    heads = [i for i, line in enumerate(lines) if any(h in norm(line).lower() for h in INCOME_HEAD)]
+    out = []
+    for start in heads:
+        end = len(lines)
+        for j in range(start + 1, len(lines)):
+            L = norm(lines[j]).lower()
+            if any(b in L for b in BLOCK_END):
+                end = j
+                break
+        out.append('\n'.join(lines[start:end]))
+    out.append(text)
+    return out
 
 
 def main(argv):
@@ -255,12 +267,18 @@ def main(argv):
         return 2
     text = ad(raw)
     got, why = {}, []
-    ib = income_block(text)
+    blocks = income_blocks(text)
     INCOME_KEYS = ('gross', 'op_profit', 'selling', 'admin', 'board', 'other_exp', 'other_prov', 'other_inc',
                    'prov_released', 'fx', 'finance_inc', 'finance_cost')
     for key, labels in LINES.items():
-        v, src = find(text, labels, key=key, scope=(ib if key in INCOME_KEYS else None),
-                      last=(key == 'ocf'))
+        v, src = None, None
+        if key in INCOME_KEYS:
+            for blk in blocks:
+                v, src = find(blk, labels, key=key)
+                if v is not None:
+                    break
+        else:
+            v, src = find(text, labels, key=key, last=(key == 'ocf'))
         if v is None:
             why.append(key)
         got[key] = v
