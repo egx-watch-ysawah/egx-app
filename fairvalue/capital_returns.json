@@ -8,7 +8,7 @@
   "unit_source": "read from the statement header",
   "language": "ar",
  "ratio_precision": 2,
- "shape_pilot": true,
+ "prior_off_face": true,
   "roce": {
    "value": 5.88,
    "prior": 13.07,

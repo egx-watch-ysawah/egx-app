@@ -183,26 +183,32 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 /* العائد على رأس المال المستخدم والتدفق النقدي الحر: a chip and a muted prior chip for the ratio, and a bar whose
    full length is the free-cash-flow figure, zero marked at the right edge, growing leftwards (main, 28 December 2026). */
 .cr { margin-top: 12px; padding-top: 10px; border-top: 1px solid #1e252f; }
-/* NO INNER BOXES ON THIS CARD (main, 28 December 2026) - AND ONLY THIS CARD: every rule below is scoped to the pilot
-   record (shape_pilot), because main's instruction is "ADCI only, the other 226 wait". A record without the flag keeps
-   the old row, the old chips and the old 12px track exactly as they are.: "The FCF -91,813,822 is currently a red box. Colour yes, box no.
+/* NO INNER BOXES ON THIS CARD, NOW ON EVERY CARD (Youssef, 28 December 2026: «ماشي طبق ع الباقي»). The pilot gate is
+   gone: the row, the chips, the arrow and the track are the same on every ratio card. Only prior_off_face, a per-record
+   word, still decides whether a prior chip prints.: "The FCF -91,813,822 is currently a red box. Colour yes, box no.
    It is a figure, set as a figure." The figure loses its border and fill and keeps its colour; the arrow control loses
    its box and keeps its 44px tap target; the drawer panel loses its box so the surface behind it is the only surface. */
-.cr[data-shape="pilot"] .cr-row { display: grid; grid-template-columns: minmax(0,1fr) auto 44px; align-items: center; column-gap: 8px; row-gap: 2px; }
+.cr .cr-row { display: grid; grid-template-columns: minmax(0,1fr) auto 44px; align-items: center; column-gap: 8px; row-gap: 2px; }
 /* THE LABEL IS THE THING THAT GIVES WAY, AND ONLY IT (main, 28 December 2026: one line per row, the arrow beside it,
    nothing silently reflowed). Its own nowrap made it overrun the figure and print «المستخدم+5.88%» - a label that
    overflows its column is worse than a label that wraps. The figure and the arrow never move. */
-.cr[data-shape="pilot"] .cr-row > .cr-lab { white-space: normal; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
-.cr[data-shape="pilot"] .cr-row > .cr-cap, .cr[data-shape="pilot"] .cr-row > .cr-bar { grid-column: 1 / -1; }
-.cr[data-shape="pilot"] .cr-arrow[open] { grid-column: 1 / -1; }
-.cr[data-shape="pilot"] .cr-chip { border: 0; background: transparent; padding: 0; min-height: 0; border-radius: 0; font-size: 15px; font-weight: 700; }
-.cr[data-shape="pilot"] .cr-chip.cr-muted { font-size: 13px; font-weight: 600; }
-.cr[data-shape="pilot"] .cr-arrow > summary, .cr[data-shape="pilot"] .cr-arrow2 > summary { border: 0; background: transparent; }
-.cr[data-shape="pilot"] .cr-arrow2 > summary { padding: 0; min-height: 32px; }
-.cr[data-shape="pilot"] .cr-arrow-b { border: 0; background: transparent; padding: 0; }
-.cr[data-shape="pilot"] .cr-track { height: 8px; border-radius: 4px; }
-.cr[data-shape="pilot"] .cr-seg { border-radius: 0; }
-.cr[data-shape="pilot"] .cr-zero { top: -1px; height: 10px; }
+.cr .cr-row > .cr-lab { white-space: normal; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+.cr .cr-row > .cr-cap, .cr .cr-row > .cr-bar { grid-column: 1 / -1; }
+/* A REFUSAL IS A PARAGRAPH, NOT A FIGURE, AND IT DOES NOT SQUEEZE THE LABEL (28 December 2026, found by measuring the
+   rollout on 28 of the 78 cards: the auto column took its max-content width, starved the 1fr label column, and the label
+   wrapped one word per line to 439px). When the value cell holds a refusal or a pending reason, the label keeps the first
+   line to itself and the reason spans the row underneath. */
+.cr .cr-row.cr-refused-row { grid-template-columns: minmax(0,1fr) 44px; }
+.cr .cr-row.cr-refused-row > .cr-val { grid-column: 1 / -1; }
+.cr .cr-arrow[open] { grid-column: 1 / -1; }
+.cr .cr-chip { border: 0; background: transparent; padding: 0; min-height: 0; border-radius: 0; font-size: 15px; font-weight: 700; }
+.cr .cr-chip.cr-muted { font-size: 13px; font-weight: 600; }
+.cr .cr-arrow > summary, .cr .cr-arrow2 > summary { border: 0; background: transparent; }
+.cr .cr-arrow2 > summary { padding: 0; min-height: 32px; }
+.cr .cr-arrow-b { border: 0; background: transparent; padding: 0; }
+.cr .cr-track { height: 8px; border-radius: 4px; }
+.cr .cr-seg { border-radius: 0; }
+.cr .cr-zero { top: -1px; height: 10px; }
 .cr-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 0; }
 .cr-lab { flex: 1 1 auto; text-align: right; }
 .cr-val { flex: 0 1 auto; }
