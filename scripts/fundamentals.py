@@ -5,7 +5,7 @@ COLS = ["name","description","close","market_cap_basic","sector","industry",
  "total_revenue_fq","net_income_fq","total_revenue_fy","net_income_fy","total_revenue_ttm","net_income_ttm",
  "earnings_per_share_basic_ttm","total_equity_fq","total_debt_fq","book_value_per_share_fq",
  "cash_f_operating_activities_ttm","free_cash_flow_ttm","gross_margin_ttm","operating_margin_ttm","net_margin_ttm","price_earnings_ttm"]
-REVIEWED = {"EXPA","CIEB","OCDI","EGAL","CLHO","CCAP","VLMRA","ASCM","ELKA","BTFH","ALCN","CNFN","GBCO","MCQE","AMOC","JUFO","EFID","MFPC","EAST","ORAS","DSCW","LCSW","ORWE","HDBK","RAYA","ISPH","RMDA","SKPC","HELI","EFIH","PHDC","ADIB","EMFD","ABUK","FWRY","TMGH","ETEL","SWDY","COMI",""}
+REVIEWED = {"ABUK","ADIB","ALCN","AMOC","ASCM","BONY","BTFH","CCAP","CIEB","CLHO","CNFN","COMI","DSCW","EAST","EFID","EFIH","EGAL","ELKA","EMFD","ETEL","EXPA","FWRY","GBCO","HDBK","HELI","HRHO","ISPH","JUFO","LCSW","MASR","MCQE","MFPC","OCDI","ORAS","ORHD","ORWE","PHAR","PHDC","RAYA","RMDA","SKPC","SWDY","TMGH","UNIP","VLMRA"}
 LABEL = "آلي، غير مراجَع"
 # Derived figures from the reviewed study when the feed's figures contradict it. VLMRA (Valmore Holding, reviewed 2026-11-25, 9M2026
 # consolidated statements in USD, EY limited review unqualified, as of 30 Sep 2026): BVPS 21.94 EGP (parent equity $496.7m / 1,177.1m

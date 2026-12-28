@@ -23,7 +23,7 @@ def starta_gate(path='idx/source_status.json',hours=6):
     except Exception:pass
     return None
 _gate=starta_gate()
-if _gate:print('Starta skipped, no request made:',_gate)   # no Starta request this run; the TradingView scanner part and the 6 portfolio rows still run (blocked path below)
+if _gate:print('Starta skipped, no request made:',_gate)   # no Starta request this run; the TradingView scanner part and the 6 full-page rows still run (blocked path below)
 def is_net_error(e):
     # counts toward the breaker: our time cap, timeouts, connection errors, URLError (no answer), HTTP 429, 403 and 5xx. Not 404, 400 or other 4xx (one stock missing is not a blocked source).
     if isinstance(e,SourceBlocked):return True
@@ -31,7 +31,10 @@ def is_net_error(e):
     return isinstance(e,(urllib.error.URLError,TimeoutError,ConnectionError))
 STAGE=Path(os.environ.get('MKINDEX_STAGE','idx_stage'))   # per-stock files are written here and moved into idx/ only after a full run without a block
 TV='https://scanner.tradingview.com/egypt/scan'
-PORT=[]
+import full_pages
+PAGES=full_pages.codes()   # the rows with a full analysis page: the only rows the gated scan and the patch touch
+if not PAGES:print('full_pages.json names no codes: nothing is refreshed this run')
+FULL_PAGES=set(PAGES)   # the same fact drives the flag: one list, one meaning
 def post(body):
     req=urllib.request.Request(TV,data=json.dumps(body).encode(),headers={'Content-Type':'application/json'})
     return json.loads(urllib.request.urlopen(req,timeout=req_timeout()).read())
@@ -39,7 +42,7 @@ def cols(lang,symset=None,tickers=None):
     b={'symbols':{'query':{'types':[]},'tickers':tickers or []},'columns':['name','description','close','change','volume'],'range':[0,400],'options':{'lang':lang}}
     if symset:b['symbols']={'symbolset':[symset]}
     return {x['d'][0]:x['d'] for x in post(b)['data']}
-e30=[] if _gate else list(cols('en','SYML:EGX;EGX30'))   # gate on: no whole-market scan, only the 6 portfolio tickers below
+e30=[] if _gate else list(cols('en','SYML:EGX;EGX30'))   # gate on: no whole-market scan, only the 6 full-page tickers below
 e70=[] if _gate else json.loads(Path('index70.json').read_text())['codes']
 # One company, two lines: VLMR is Valmore's USD line, VLMRA its EGP line (https://ir.valmore.com/en/share-and-corporate-information).
 # The feed lists both in EGX30, so the list had 31. Keep the EGP line (the app's prices and turnover are in pounds).
@@ -47,9 +50,10 @@ NAME_AR=json.loads(Path('names_ar.json').read_text(encoding='utf-8'))  # officia
 TWIN={'VLMR':'VLMRA'}
 e30=[c for c in e30 if not (c in TWIN and TWIN[c] in e30)]
 e70=[c for c in e70 if not (c in TWIN and TWIN[c] in e70)]
-allc=list(PORT) if _gate else list(dict.fromkeys(e30+e70))
+allc=list(PAGES) if _gate else list(dict.fromkeys(e30+e70))
 tick=['EGX:'+c for c in allc]
-if _gate:en=cols('en',tickers=tick);ar=en   # one TradingView scanner request for the 6 portfolio tickers
+if _gate and tick:en=cols('en',tickers=tick);ar=en   # one TradingView scanner request for the full-page tickers
+elif _gate:en={};ar={}   # no codes in full_pages.json: no request at all, because an empty tickers list is not a request for the whole market
 else:ar=cols('ar',tickers=tick);en=cols('en',tickers=tick)
 BACKOFF_S=(2,8,20)
 def fetch_json(url,opener=None,sleep=time.sleep):
@@ -107,13 +111,13 @@ def session_date(now):
         d-=datetime.timedelta(1)
         while off(d):d-=datetime.timedelta(1)
     return d.isoformat()
-def stamp_row(k,row,RS,PORT,DJL,errors):
+def stamp_row(k,row,RS,PAGES,DJL,errors):
     # One date source for the rows this function stamps: the run's session date RS (computed once before the loop, so a run cannot cross 15:00 mid-way).
     # A row is stamped only when its price is that session's close.
     if RS is None or row.get('price') is None:return
-    if k in PORT:
+    if k in PAGES:
         b=DJL.get(k)
-        # portfolio rows: the data.json bar must be the RS bar and agree with the TradingView price (within 0.5%); otherwise the row stays undated
+        # full-page rows: the data.json bar must be the RS bar and agree with the TradingView price (within 0.5%); otherwise the row stays undated
         if b and b[0]==RS and abs(b[1]/row['price']-1)<0.005:row['date']=b[0];row['close']=b[1]
     elif not row.get('ok'):
         e=errors.get(k,'')
@@ -142,17 +146,17 @@ def write_atomic(path,text):
     t=Path(str(path)+'.tmp');t.write_text(text);os.replace(t,path)
 summary=[];errors={};warnings={};FETCHED_AT=datetime.datetime.now(ZoneInfo('Africa/Cairo')).isoformat(timespec='seconds')
 RUN_NOW=datetime.datetime.fromisoformat(FETCHED_AT);RS=session_date(RUN_NOW)   # one clock reading and one session date for the whole run
-# Portfolio rows: record how many sessions data.json holds inside the 3-year window the stock page uses.
+# Full-page rows: record how many sessions data.json holds inside the 3-year window the stock page uses.
 try:
     _dj=json.loads(Path('data.json').read_text())
     # data.json is built by mkdata.py with the same 3-year window the stock page shows, so its historyCount is the page's session count
     if str(_dj['asof'])[:10]<'2000':raise ValueError('bad asof')
     DJ={c:v['historyCount'] for c,v in _dj['stocks'].items() if v.get('historyCount')}
-    # last bar of each portfolio stock (date, close): the portfolio rows are not built from idx/CODE.json, so they get their date and close here
+    # last bar of each full-page stock (date, close): those rows are not built from idx/CODE.json, so they get their date and close here
     DJL={c:(str(v['bars'][-1][0])[:10],float(v['bars'][-1][4])) for c,v in _dj['stocks'].items() if isinstance(v.get('bars'),list) and v['bars']}
 except Exception as _e:
     DJL={}
-    DJ={};print('WARNING: data.json session counts unavailable, portfolio rows get no historyCount:',_e)
+    DJ={};print('WARNING: data.json session counts unavailable, full-page rows get no historyCount:',_e)
 # Sanity log (does not fail the job): after the twin drop EGX30 must have 30 codes.
 if not _gate and len(e30)!=30:errors['_egx30_count']='expected 30 got %d'%len(e30)
 def build(k,row,final=False):
@@ -180,9 +184,9 @@ def build(k,row,final=False):
 flagged=[];blocked=('gate, no Starta request: '+_gate) if _gate else None;net_streak=0
 for k in allc:
     t=ar.get(k) or en.get(k)
-    row=dict(code=k,name={'MASR':'مدينة مصر للإسكان والتعمير'}.get(k) or NAME_AR.get(k) or (ar.get(k) or ['',k])[1],price=(ar.get(k) or [0,0,None])[2],chg=(ar.get(k) or [0,0,0,None])[3],vol=(ar.get(k) or [0,0,0,0,None])[4],lists=[x for x,l in (('egx30',e30),('egx70',e70)) if k in l],full=k in PORT,ok=False)
+    row=dict(code=k,name={'MASR':'مدينة مصر للإسكان والتعمير'}.get(k) or NAME_AR.get(k) or (ar.get(k) or ['',k])[1],price=(ar.get(k) or [0,0,None])[2],chg=(ar.get(k) or [0,0,0,None])[3],vol=(ar.get(k) or [0,0,0,0,None])[4],lists=[x for x,l in (('egx30',e30),('egx70',e70)) if k in l],full=k in FULL_PAGES,ok=False)
     if row['price'] is not None and row['vol'] is not None:row['val']=row['price']*row['vol']
-    if k not in PORT and blocked is None:
+    if k not in PAGES and blocked is None:
         try:
             build(k,row);net_streak=0
         except Exception as e:
@@ -190,22 +194,22 @@ for k in allc:
             net_streak=net_streak+1 if is_net_error(e) else 0
             if isinstance(e,SourceBlocked) or net_streak>=BREAKER_N or (isinstance(e,urllib.error.HTTPError) and e.code in (429,403)):
                 blocked='%s after %s symbols (%s)'%('time cap' if isinstance(e,SourceBlocked) else ('HTTP %s, no retry'%e.code if isinstance(e,urllib.error.HTTPError) and e.code in (429,403) else '%d network failures in a row'%net_streak),len(summary)+1,errors[k]);print('STARTA BLOCKED:',blocked)
-    elif k not in PORT:errors[k]='SourceBlocked:skipped'
+    elif k not in PAGES:errors[k]='SourceBlocked:skipped'
     row['historyWindowYears']=3
-    if k in PORT and k in DJ:row['historyCount']=DJ[k]
-    stamp_row(k,row,RS,PORT,DJL,errors)
+    if k in PAGES and k in DJ:row['historyCount']=DJ[k]
+    stamp_row(k,row,RS,PAGES,DJL,errors)
     summary.append(row);time.sleep(0.15)
-def patch_portfolio():
-    # Starta blocked: replace ONLY the 6 portfolio rows of the committed idx/index.json, and only rows stamped with a date by stamp_row
+def patch_pages():
+    # Starta blocked: replace ONLY the 6 full-page rows of the committed idx/index.json, and only rows stamped with a date by stamp_row
     # (data.json bar = the run's session and within 0.5% of the TradingView price; data.json holds Starta bars plus TradingView after the last one).
-    # asof, lists and every other row stay as committed. Marked in 'holdings_block'.
+    # asof, lists and every other row stay as committed. Marked in 'refresh_patch'.
     try:old=json.loads(Path('idx/index.json').read_text())
     except Exception:return
     try:DJS=json.loads(Path('data.json').read_text())['stocks']
     except Exception:DJS={}
     got=[]
     for r in summary:
-        if RS is not None and r['code'] in PORT and r.get('date')==RS and r.get('close') is not None:   # explicit guard: RS is None 10:00-15:00 on a trading day (no final close), so nothing is patched mid-session
+        if RS is not None and r['code'] in PAGES and r.get('date')==RS and r.get('close') is not None:   # explicit guard: RS is None 10:00-15:00 on a trading day (no final close), so nothing is patched mid-session
             for i,o in enumerate(old.get('rows',[])):
                 if o.get('code')==r['code'] and str(r['date'])>=str(o.get('date') or ''):
                     n=dict(o,**{f:r[f] for f in ('price','chg','vol','val','date','close','historyCount') if f in r})   # committed row kept, only these fields replaced
@@ -216,9 +220,10 @@ def patch_portfolio():
                     if 'atr_pct' in n:n['atr_pct']=(ds.get('plan') or {}).get('atrpct') if ds.get('date')==r['date'] else None
                     old['rows'][i]=n;got.append(r['code'])
     if got:
-        old['holdings_block']=dict(codes=got,generated_at=FETCHED_AT,reason='starta_blocked',source='TradingView scanner price, bar from data.json (Starta to its last date, TradingView after)',scope='6 portfolio stocks only; asof and all other rows unchanged')
+        # A count and a time tell a reader that some rows were refreshed; a list of codes tells them whose they are.
+        old['refresh_patch']=dict(count=len(got),generated_at=FETCHED_AT,reason='starta_blocked',source='TradingView scanner price, bar from data.json (Starta to its last date, TradingView after)',scope='rows with a full page refreshed; asof and all other rows unchanged')
         write_atomic(Path('idx/index.json'),json.dumps(old,ensure_ascii=False,separators=(',',':'),allow_nan=False))
-        print('portfolio rows patched:',got)
+        print('full-page rows patched:',got)
 def finish_blocked():
     # Starta did not answer: idx/ is untouched (the fresh per-stock files only exist in the stage folder, which is deleted here), write only the status file.
     shutil.rmtree(STAGE,ignore_errors=True)
@@ -231,7 +236,7 @@ def finish_blocked():
     except Exception:pass
     last_ok=(prevst or {}).get('last_ok') if (prevst or {}).get('status')=='blocked' else prev
     if not _gate:write_atomic(Path('idx/source_status.json'),json.dumps(dict(source='Starta Markets',status='blocked',checked_at=FETCHED_AT,last_ok=last_ok,reason=blocked,seconds=round(time.monotonic()-T0)),ensure_ascii=False))
-    patch_portfolio()
+    patch_pages()
     print('index refresh skipped, source blocked; last good data:',last_ok);sys.exit(3)
 if blocked or (flagged and remaining()<45):
     if not blocked:blocked='time cap before the close re-check'

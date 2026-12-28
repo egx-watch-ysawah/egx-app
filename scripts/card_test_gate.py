@@ -58,6 +58,7 @@ SUITES = [
     'test_v74_nostarta2',
     'test_v74_nostarta',
     'test_decision_cards',
+    'test_portfolio_privacy',   # the holdings must not be in the published tree: ordered run, named key, separating flag
     'test_missing_policy',
     'test_negative_mixeddate',
     'test_v50d_index',

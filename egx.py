@@ -1,8 +1,14 @@
-import json,re,subprocess,warnings,datetime
+import json,os,re,subprocess,warnings,datetime
 import pandas as pd,numpy as np
 warnings.filterwarnings("ignore")
 UA="Mozilla/5.0"
-SYM={}
+import full_pages
+def page_symbols():
+    """Yahoo symbol per code in full_pages.json, for the manual diagnostic below. FULL_PAGE_SYMBOLS (JSON
+    {"CODE":"SYMBOL"}) supplies the few that do not follow CODE.CA."""
+    try:syms=json.loads(os.environ.get('FULL_PAGE_SYMBOLS','{}') or '{}')
+    except Exception:syms={}
+    return {c:(syms.get(c) or c+'.CA') for c in full_pages.codes()}
 def curl(u): return subprocess.run(["curl","-s","-m","30","-A",UA,u],capture_output=True,text=True).stdout
 def load(sym):
     r=json.loads(curl(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=5y&interval=1d&events=splits"))['chart']['result'][0]
@@ -56,7 +62,7 @@ def flows():
     return dict(egy=m.group(1),arab=m.group(2),foreign=m.group(3),stocks_val=tv.group(2) if tv else None) if m else None
 if __name__=="__main__":
     out={}
-    for k,s in SYM.items():
+    for k,s in page_symbols().items():
         raw=load(s);df,q=quality(raw)
         if len(df)<250: out[k]=dict(q=q,skip=True);print(k,q,'SKIP');continue
         df=ind(df);last=df.iloc[-1]

@@ -27,10 +27,9 @@ src = D.get('source') or {}
 t('the source names the FRA', 'FRA' in str(src.get('publisher')) and 'المالية' in str(src.get('publisher')), str(src.get('publisher'))[:60])
 t('the source carries the publication date', src.get('date') == '2026-12-13', str(src.get('date')))
 t('the source carries a URL on fra.gov.eg', str(src.get('url', '')).startswith('https://fra.gov.eg/'), str(src.get('url'))[:60])
-hold = D.get('holdings') or {}
-t('the six holdings are recorded with their row numbers', len(hold) == 6 and all(1 <= v <= 80 for v in hold.values()), str(hold))
+t('the file records no one as a holder (a named holdings key here is a public list of what he owns)', 'holdings' not in D and not any('portfolio' in k.lower() or 'holding' in k.lower() for k in D), str([k for k in D if 'holding' in k.lower() or 'portfolio' in k.lower()]))
 codes = {r['code'] for r in rows}
-t('every recorded holding is on the list', all(c in codes for c in hold), str([c for c in hold if c not in codes]))
+t('the rows still resolve to 79 distinct codes, VLMRA printed twice and recorded as such', len(codes) == 79 and (D.get('duplicate_codes') or {}).get('VLMRA') == [65, 66], str(sorted(codes)[:3]) + ' n=' + str(len(codes)))
 
 UI = read('ui2026/ShortList.tsx')
 t('the caveat says what we do not hold', 'مفيش في بياناتنا حاجة تقول مين باع' in UI)

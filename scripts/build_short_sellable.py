@@ -148,8 +148,6 @@ def main():
         },
         'duplicate_codes': {c: [r['n'] for r in rows if r['code'] == c] for c in
                             {r['code'] for r in rows if r['code'] and [x['code'] for x in rows].count(r['code']) > 1}},
-        'holdings': {r['code']: r['n'] for r in rows if r['code'] in
-                     ('HRHO', 'UNIP', 'BONY', 'PHAR', 'ORHD', 'MASR')},
         'rows': rows,
     }
     out = os.path.join(ROOT, 'fairvalue/short_sellable.json')
@@ -157,7 +155,6 @@ def main():
         json.dump(doc, fh, ensure_ascii=False, indent=1)
         fh.write('\n')
     print('wrote %s: %d rows, %d matched, %d unresolved' % (out, len(rows), len(codes), len(unresolved)))
-    print('holdings:', doc['holdings'])
     for r in unresolved:
         print('  unresolved:', r['n'], r['name_printed'])
 

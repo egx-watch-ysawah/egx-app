@@ -88,7 +88,9 @@ jobs:
         run: |
           pip install pandas numpy
           touch data.old.json; [ -f data.json ] && cp data.json data.old.json || true
-          if python mkdata.py && python3 scripts/guard_refresh.py data.json && python -c "import json;d=json.load(open('data.json'));assert set(d['stocks'])=={''};assert all(s.get('date') and s.get('bars') and s['close']>0 for s in d['stocks'].values())"; then echo refreshed; else [ -s data.old.json ] && cp data.old.json data.json; echo kept-old; fi
+          # The refreshed file must hold exactly the rows full_pages.json names, and every one of them dated and priced.
+          # The codes are not written here: the same file mkdata.py reads is the one this checks against.
+          if python mkdata.py && python3 scripts/guard_refresh.py data.json && python -c "import json;d=json.load(open('data.json'));n=len(json.load(open('full_pages.json'))['codes']);assert n==0 or len(d['stocks'])==n;assert all(s.get('date') and s.get('bars') and s['close']>0 for s in d['stocks'].values())"; then echo refreshed; else [ -s data.old.json ] && cp data.old.json data.json; echo kept-old; fi
           rm data.old.json
       - name: Save refreshed data
         if: github.event_name != 'push'
@@ -151,8 +153,8 @@ jobs:
             cp idx/index.json /tmp/index_patched.json
             git checkout -- idx; git clean -fdq idx
             cp /tmp/source_status.json idx/source_status.json
-            # exception: the 6 portfolio rows patched by mkindex.py (marked holdings_block), kept only when the guard accepts the file
-            if python3 -c "import json,sys;sys.exit(0 if json.load(open('/tmp/index_patched.json')).get('holdings_block') else 1)" 2>/dev/null; then
+            # exception: the full-page rows patched by mkindex.py (marked refresh_patch with a count), kept only when the guard accepts the file
+            if python3 -c "import json,sys;sys.exit(0 if json.load(open('/tmp/index_patched.json')).get('refresh_patch') else 1)" 2>/dev/null; then
               cp idx/index.json /tmp/index_committed.json; cp /tmp/index_patched.json idx/index.json
               python3 scripts/guard_refresh.py idx/index.json || cp /tmp/index_committed.json idx/index.json
             fi

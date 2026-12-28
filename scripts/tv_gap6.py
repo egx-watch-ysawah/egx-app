@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# one-off: filled the days after Starta's last bar for the six portfolio stocks from TradingView daily bars. Run by hand and not wired to any workflow (marked 16 Dec 2026).
-"""tv_gap6.py - fill the days after Starta's last bar for the 6 PORTFOLIO stocks only, from TradingView daily bars.
+# one-off: filled the days after Starta's last bar for the six codes in full_pages.json from TradingView daily bars. Run by hand and not wired to any workflow (marked 16 Dec 2026).
+"""tv_gap6.py - fill the days after Starta's last bar for the 6 codes in full_pages.json only, from TradingView daily bars.
 
-Approved scope (Youssef, relayed 30/11 09:41): the 6 codes below, nothing else. One websocket request per code,
+Approved scope (Youssef, relayed 30/11 09:41): those codes, nothing else. They are read from a private input, not from this file. One websocket request per code,
 last N_BARS daily bars only, paced, no retry (any error stops the run and mkdata keeps the old data.json).
 Starta bars always win per date: TradingView supplies only dates AFTER the last Starta bar (earlier TradingView
 dates are kept or replaced by a fresher fetch), a TradingView day counts as finished only before today or from
@@ -14,7 +14,12 @@ import base64, json, os, random, re, socket, ssl, string, struct, time
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-PORTFOLIO = ('')
+import sys as _sys
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent.parent))
+import full_pages
+_codes = full_pages.codes()
+if not _codes: raise SystemExit('full_pages.json names no codes: nothing to fill')
+CODES = tuple(_codes)   # the rows with a full analysis page, from full_pages.json; this file holds no code list
 N_BARS = 30       # daily bars requested per code
 PACE_S = 1.0
 VOL_BAND = (0.8, 1.25)  # median TradingView/Starta volume ratio on the overlapping dates; outside it TradingView volume is not trusted
@@ -127,8 +132,8 @@ def tv_frame_rows(code, prev_bars, prev_tv_dates=(), now=None):
     TradingView on an earlier run (stocks[code].tvBars.dates). Returns merged rows (same shape, sorted) and records
     INFO[code] with ALL TradingView dates now in the bars. Starta rows are never replaced; earlier TradingView rows
     are replaced when the new fetch has the same date. Raises when TradingView disagrees with Starta or no overlap."""
-    if code not in PORTFOLIO:
-        raise ValueError('tv_gap6: %s is not one of the 6 portfolio codes' % code)
+    if code not in CODES:
+        raise ValueError('tv_gap6: %s is not one of the 6 codes in full_pages.json' % code)
     if not prev_bars:
         raise ValueError('no stored bars to anchor on')
     ptv = set(prev_tv_dates)

@@ -1,6 +1,6 @@
 import json,numpy as np,pandas as pd,datetime
 from egx import *
-NAMES={'MASR':'مدينة مصر','BONY':'بنيان','HRHO':'إي إف جي هيرميس','UNIP':'يونيفرسال للورق','PHAR':'إيبيكو (فارما)','ORHD':'أوراسكوم للتنمية'}
+import full_pages
 def votes(d):
     v=pd.DataFrame(index=d.index)
     v['trend']=(d.close>d.sma200).astype(int)
@@ -12,14 +12,11 @@ def votes(d):
 import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
-SOURCES={
-'MASR':'https://startamarkets.com/ar/symbol/MASR-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D9%85%D8%B5%D8%B1/history',
-'BONY':'https://startamarkets.com/ar/symbol/BONY-%D8%A8%D9%86%D9%8A%D8%A7%D9%86-%D9%84%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9/history',
-'HRHO':'https://startamarkets.com/symbol/HRHO/history',
-'UNIP':'https://startamarkets.com/symbol/UNIP/history',
-'PHAR':'https://startamarkets.com/symbol/PHAR/history',
-'ORHD':'https://startamarkets.com/symbol/ORHD/history'}
-NAMES={'MASR':'مدينة مصر','BONY':'بنيان','HRHO':'إي إف جي القابضة','UNIP':'يونيباك','PHAR':'إيبيكو','ORHD':'أوراسكوم للتنمية مصر'}
+# The source link is built from the code: the same Starta symbol page the map used to name, without a code list in this file.
+SOURCES=lambda k:'https://startamarkets.com/symbol/%s/history'%k
+# Names come from the canonical file, which carries his corrections, for the rows this run writes.
+CN=json.loads(Path('company_names.json').read_text(encoding='utf-8'))
+NAMES={k:CN.get(k,k) for k in full_pages.codes()}
 def completed_date(day,now=None):
     now=now or datetime.datetime.now(ZoneInfo('Africa/Cairo'))
     if now.tzinfo is None:raise ValueError('Timezone required')
@@ -28,7 +25,7 @@ def completed_date(day,now=None):
 BLOCKED=[False]
 import sys;sys.path.insert(0,'scripts')
 import final_close_rule  # TradingView close taken after 15:30 Cairo is final (standing rule)
-import tv_gap6  # TradingView daily bars after Starta's last bar, the 6 portfolio codes only (approved 30/11)
+import tv_gap6  # TradingView daily bars after Starta's last bar, the 6 full-page codes only (approved 30/11)
 def tv_frame(k):
     ps=json.loads(Path('data.json').read_text())['stocks'][k]
     rows=tv_gap6.tv_frame_rows(k,ps['bars'],(ps.get('tvBars') or {}).get('dates',[]))
@@ -79,7 +76,7 @@ if _g:
 try:previous=json.loads(Path('data.json').read_text())
 except Exception:previous={'stocks':{}}
 out={'asof':datetime.datetime.now(ZoneInfo('Africa/Cairo')).date().isoformat(),'generated_at':datetime.datetime.now(ZoneInfo('Africa/Cairo')).isoformat(),'stocks':{},'refresh_errors':{}}
-for k,s in SYM.items():
+for k in full_pages.codes():   # the rows with a full analysis page, from full_pages.json; this file holds no code list
     try:
         raw=source_frame(k);df,q=quality(raw)
         if len(df)<250:
@@ -127,7 +124,7 @@ for k,s in SYM.items():
           hi52=round(float(df.close.tail(250).max()),3),lo52=round(float(df.close.tail(250).min()),3),jumps=q['jumps'],dropped=q['dropped'])
         print(k,out['stocks'][k]['score'],bk)
         if previous.get('stocks',{}).get(k,{}).get('date','')>out['stocks'][k]['date']:raise ValueError('Date regressed')
-        out['stocks'][k]['source']=SOURCES[k]
+        out['stocks'][k]['source']=SOURCES(k)
         out['stocks'][k]['sourceName']='Starta Markets'
         _ti=tv_gap6.INFO.get(k)
         if _ti and _ti['tv_dates']:
@@ -141,10 +138,10 @@ for k,s in SYM.items():
         if not (old.get('qualityChecked') or old.get('windowOnly')):raise
         out['stocks'][k]=old;out['refresh_errors'][k]=type(error).__name__
 out['flows']=None
-_tvu=[k for k,x in out['stocks'].items() if k in tv_gap6.PORTFOLIO and (x.get('tvBars') or {}).get('dates')]
+_tvu=[k for k,x in out['stocks'].items() if k in tv_gap6.CODES and (x.get('tvBars') or {}).get('dates')]
 if _tvu:   # asof = last bar date all 6 share, not the generation day, when TradingView bars are in: the UI must read stocks[k].date for the last bar
-    out['asof']=min(str(x.get('date') or out['asof']) for k,x in out['stocks'].items() if k in tv_gap6.PORTFOLIO and x.get('ok'))
-    out['asof_basis']='last_bar_min';out['source_note']=dict(reason='starta_blocked',tv_scope='6 portfolio stocks only, from TradingView after the last Starta bar',not_in_scope='all other stocks keep their own files')
+    out['asof']=min(str(x.get('date') or out['asof']) for k,x in out['stocks'].items() if k in tv_gap6.CODES and x.get('ok'))
+    out['asof_basis']='last_bar_min';out['source_note']=dict(reason='starta_blocked',tv_scope='6 full-page stocks only, from TradingView after the last Starta bar',not_in_scope='all other stocks keep their own files')
 if previous.get('patch_note'):out['patch_note']=previous['patch_note']  # carry the manual patch note forward; a refresh must not silently drop it
 payload=json.dumps(out,ensure_ascii=False,separators=(',',':'),allow_nan=False)
 Path('data.next.json').write_text(payload);Path('data.next.json').replace('data.json')
