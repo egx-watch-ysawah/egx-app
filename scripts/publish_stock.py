@@ -13,8 +13,32 @@ Usage: python3 scripts/publish_stock.py CODE [--root .] [--json]
 """
 import argparse, json, os, re, subprocess, sys
 
-# The five, in the order a reader meets them.
-FIVE = ('roce_fcf', 'verdict', 'arrow', 'prose', 'page_unchanged')
+# THE ELEVEN, IN THE ORDER HE WROTE THEM (main, 28 December 2026). A runner that checks five and reports eleven is the
+# same fault as a prose check with no caller, so every one of the eleven is printed on every run with what happened to
+# it: checked and present, checked and missing, or NOT CHECKED YET with the reason. Silence is not an option.
+ELEVEN = (
+    ('1_price', 'a real close with its date and the source on the record'),
+    ('2_statements', 'the latest published statements with source and statement date'),
+    ('3_shares', 'the share count after rights and splits, checked against the statements'),
+    ('4_numbers', 'earnings, book value, ROCE or ROE, FCF, multiples'),
+    ('5_peers_range', 'the range when the peers are enough, a written reason when they are not'),
+    ('6_verdict', 'one of ادخل / استنى / متدخلش with one reason sentence'),
+    ('7_arrow', 'three one-line answers beside every number'),
+    ('8_prose', 'a number written once, an absence as a chip'),
+    ('9_reference', 'the whole page against the COMI/TMGH reference'),
+    ('10_qa', 'the المجلس الدولي review and QA'),
+    ('11_page_unchanged', 'the page unchanged under the record'),
+)
+# A CHECK THAT IS NOT WIRED SAYS SO BY NAME. An empty tuple here would have printed "ok" for a check this file never
+# runs, which is the exact fault the gate exists to stop: a report that says ok where nothing looked.
+NOT_YET = {
+    '1_price': 'not checked yet: the price and its date are read from the card, but the source is not on the record',
+    '2_statements': 'not checked yet: the statement period and date are prose on the page, not a checked field',
+    '5_peers_range': 'not checked yet: the one-or-the-other rule for a range and a withholding reason is not implemented',
+    '3_shares': 'not checked yet: the share count is prose on the page, not a field',
+    '9_reference': 'not checked yet: the COMI/TMGH reference is not a record in the tree',
+    '10_qa': 'not checked yet: the QA record has not been identified as data',
+}
 ARROW_PREFIX = ('معناها', 'بتأثر', 'مقارنة')
 # A number the record may carry as a value, or as a refusal with its reason: a refusal is a decision, a blank is not.
 NUMBERS = ('roce', 'fcf')
@@ -87,13 +111,36 @@ def check(root, code):
     rec = recs.get(code)
     missing = []
     if rec is None:
-        return None, ['the record: %s is not in fairvalue/capital_returns.json, so none of the five can be read' % code]
+        return None, ['the record: %s is not in fairvalue/capital_returns.json, so none of the eleven can be read' % code]
     numbers(rec, missing)
     verdict(rec, missing)
     arrow(rec, missing)
     prose(root, code, missing)
     page_unchanged(root, code, missing)
     return rec, missing
+
+
+# What each of the eleven maps to in this file today. A check that is not wired says so by name.
+WIRED = {
+    '1_price': ('NOT_YET',), '2_statements': ('NOT_YET',), '3_shares': ('NOT_YET',),
+    '4_numbers': ('roce_fcf',), '5_peers_range': ('NOT_YET',), '6_verdict': ('verdict',),
+    '7_arrow': ('arrow',), '8_prose': ('prose',), '9_reference': ('NOT_YET',), '10_qa': ('NOT_YET',),
+    '11_page_unchanged': ('page_unchanged',),
+}
+
+
+def statuses(missing):
+    have = {m.split(':')[0] for m in missing}
+    out = []
+    for key, what in ELEVEN:
+        w = WIRED.get(key, ('NOT_YET',))
+        if 'NOT_YET' in w:
+            out.append((key, what, NOT_YET[key]))
+        elif [x for x in w if x in have]:
+            out.append((key, what, 'MISSING'))
+        else:
+            out.append((key, what, 'ok'))
+    return out
 
 
 def main():
@@ -108,13 +155,19 @@ def main():
     if rec is None:
         print('REFUSED %s: %s' % (code, missing[0]))
         sys.exit(2)
+    st = statuses(missing)
+    checked = [k for k, _, v in st if v in ('ok', 'MISSING')]
+    unchecked = [k for k, _, v in st if v not in ('ok', 'MISSING')]
     if missing:
-        print('REFUSED %s: not finished - %d of the five missing' % (code, len({m.split(':')[0] for m in missing})))
+        print('REFUSED %s: not finished - %d of the five checks that are wired say no' % (code, len({m.split(':')[0] for m in missing})))
         for m in missing:
             print('  - ' + m)
-        sys.exit(1)
-    print('READY %s: all five present (numbers, verdict, arrow, prose, page unchanged)' % code)
-    sys.exit(0)
+    else:
+        print('READY %s: every wired check present' % code)
+    print('  the eleven, as this run sees them (%d checked, %d not checked yet):' % (len(checked), len(unchecked)))
+    for k, what, v in st:
+        print('    %-18s %s' % (k, v if v not in ('ok',) else 'ok'))
+    sys.exit(0 if not missing else 1)
 
 
 if __name__ == '__main__':
