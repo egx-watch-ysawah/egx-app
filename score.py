@@ -75,6 +75,12 @@ if late:
 next_dates = sorted({r['source_h5'].split('matures ')[-1].split(' close')[0] for r in pending if 'matures' in r['source_h5']})
 next_ar = ' و'.join(day_ar(d) for d in next_dates)
 
+# A DATE SLOT WITH NOTHING IN IT (todo-01MAW0K2AVKRM0ZZ8AAATB3Z1E, 28 December 2026). With nothing pending the sentence
+# read «باقي 0 إشارة، بتستحق .» - a clause that promises a date and then stops. Zero pending is a real state and it gets
+# its own words; the clause is dropped rather than left holding an empty slot, and the guard below refuses to write one.
+_pending_clause_ar = ('باقي %d %s، بتستحق %s' % (len(pending), 'إشارات' if 3 <= len(pending) <= 10 else 'إشارة', next_ar)) if pending else 'مفيش إشارة مستنية دلوقتي'
+_pending_tail_ar = (' ' + _pending_clause_ar + '.') if pending else ' ومفيش إشارة مستنية دلوقتي.'
+
 # as_of is when this card was written, so it is this run's clock, stamped on the offset the flow file was written on.
 try:
     off = dt.datetime.fromisoformat(str(flow.get('generated_at') or '')).utcoffset()
@@ -115,13 +121,13 @@ card = {
     'mean_excess_pct': mean_excess,
     'median_excess_pct': median_excess,
     'total_pending': len(pending),
-    'pending_note_ar': 'باقي %d %s، بتستحق %s.' % (len(pending), 'إشارات' if 3 <= len(pending) <= 10 else 'إشارة', next_ar),
+    'pending_note_ar': _pending_clause_ar + '.',
     'total_unscorable': len(unscorable),
     'unscorable_note_ar': 'يوم 29 نوفمبر مفيش ملف Flow منشور، فمتسجل «مجهول» مش صفر، ومش داخل في العد.',
     'min_for_verdict': MIN,
     'state': 'verdict' if _verdict else 'early',
     'sentence_ar': ('اتقيّم %d إشارة، %d طلعت صح (%.2f%%). العدد عدّى الحد اللي بنحكم عنده (%d إشارة)، ومتوسط فرق السهم عن المؤشر %.2f%%: النتيجة ضعيفة.' % (len(scored), hits, _rate, MIN, mean_excess)) if _verdict else ('اتقيّم %d إشارة، %d طلعت صح. لسه بدري نحكم: الحد اللي بنحكم عنده %d إشارة.' % (len(scored), hits, MIN)),
-    'method_note_ar': 'الإشارة بتتحسب صح لو السهم زاد وكسب مؤشر EGX30 بعد 5 جلسات تداول. على الـ%d إشارة اللي خلص وقتها، متوسط فرق السهم عن المؤشر %.2f%% والوسيط %.2f%%، والخسارة واسعة على كل الإشارات مش راجعة لإشارة واحدة. باقي %d %s بتستحق %s.' % (len(scored), mean_excess, median_excess, len(pending), 'إشارات' if 3 <= len(pending) <= 10 else 'إشارة', next_ar),
+    'method_note_ar': 'الإشارة بتتحسب صح لو السهم زاد وكسب مؤشر EGX30 بعد 5 جلسات تداول. على الـ%d إشارة اللي خلص وقتها، متوسط فرق السهم عن المؤشر %.2f%% والوسيط %.2f%%، والخسارة واسعة على كل الإشارات مش راجعة لإشارة واحدة.%s' % (len(scored), mean_excess, median_excess, _pending_tail_ar),
     'excess_note_ar': 'متوسط ووسيط الفرق عن المؤشر على الـ%d إشارة المحسوبة، والاتنين بيتحركوا مع كل دفعة جديدة.' % len(scored),
     'scored_rows': len(scored),
     'scored_note_ar': 'كل إقفال في السجل ده مقروء من stockanalysis.com كمان مصدر غير التطبيق، والمصدر مكتوب على كل صف في records.csv.',
@@ -132,6 +138,12 @@ card = {
 # written only when a scored row carries its exit session, so the card cannot name a session nothing in the file supports
 if _exits:
     card['scored_through'] = _exits[-1]
+
+# THE GUARD, BECAUSE THIS DEFECT IS A SILENT ONE: a sentence that ends «بتستحق .» looks like a sentence.
+for _k in ('pending_note_ar', 'method_note_ar'):
+    if 'بتستحق .' in card[_k] or 'بتستحق  .' in card[_k]:
+        print('STOP: %s promises a due date and carries none; a clause with no date is dropped, not left empty' % _k)
+        sys.exit(1)
 
 out = os.path.join(root, 'result_card.json')
 open(out, 'w', encoding='utf-8').write(json.dumps(card, ensure_ascii=False, indent=1) + '\n')
