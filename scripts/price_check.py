@@ -35,7 +35,7 @@ for p in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.jso
     bad = []
     for c in claims:
         if c.get('status') == 'ok': continue
-        if c.get('status') == 'unverified':
+        if c.get('status') == 'unverified':  # ps.scan's word for it; printed as unread, which is what it means
             notes.append('%s %s %s (no base on the card)' % (c['field'], c['kind'], c['lit'])); continue
         bad.append('%s %s prints %s, this price gives %s' % (c['field'], c['kind'], c['lit'],
                    ('%.4g' % c['expected']) if c.get('expected') is not None else '?'))
@@ -74,6 +74,6 @@ for p in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.jso
         print('FAIL', code, '; '.join(bad[:6]))
     elif VERBOSE:
         print('ok  ', code, len(claims), 'price-derived numbers')
-for n in notes: print('INFO unverified:', n)
-print('checked %d cards, %d price-derived numbers, FAIL %d, unverified %d' % (checked, claims_n, len(fails), len(notes)))
+for n in notes: print('INFO unread:', n)
+print('checked %d cards, %d price-derived numbers, FAIL %d, unread %d' % (checked, claims_n, len(fails), len(notes)))
 sys.exit(1 if fails else 0)

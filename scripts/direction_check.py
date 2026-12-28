@@ -68,6 +68,12 @@ def marker_of(d):
     return 'above' if p > hi else 'below' if p < lo else 'inside'
 
 
+# Only phrases that place the price against a RANGE count as a direction claim. Bare فوق/تحت/أعلى/أقل appear in
+# "أعلى سعر" and "فوق المتوسط" and would have made this counter 210 sentences wide on the first run - a number
+# that large is not a finding, it is the wrong question.
+DIRECTION_WORDS = ['فوق النطاق', 'تحت النطاق', 'جوه النطاق', 'داخل النطاق', 'أعلى من النطاق', 'أقل من النطاق']
+
+
 def claims(sentence):
     """Every direction the sentence asserts about the share price, in the order the phrases appear, without
     double-counting a longer phrase's shorter tail and without reading a negated or multiple-attached phrase as a
@@ -91,6 +97,7 @@ def claims(sentence):
 
 def run(root):
     findings, excluded, no_range = [], [], []
+    unread = []   # a sentence that names a direction and yielded no claim: in neither figure until now
     read = [0, 0]   # sentences with a direction claim, claims read: a clean report has to show it looked
     cards = 0
     for p in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json'))):
@@ -104,11 +111,11 @@ def run(root):
         for f in FIELDS:
             s = d.get(f)
             if isinstance(s, str) and s:
-                _read(code, f, None, s, m, findings, excluded, read)
+                _read(code, f, None, s, m, findings, excluded, read, unread)
         for f in LIST_FIELDS:
             for i, s in enumerate(d.get(f) or []):
                 if isinstance(s, str) and s:
-                    _read(code, f, i, s, m, findings, excluded, read)
+                    _read(code, f, i, s, m, findings, excluded, read, unread)
     # Part 2: the marker branches in the templates.
     T = json.load(open(os.path.join(root, 'fairvalue/card_templates.json'), encoding='utf-8'))
     branch_rows, other_marker, branch_sentences = 0, [], 0
@@ -129,17 +136,23 @@ def run(root):
             if cur is not None and row.get('marker_at_template') not in (None, cur):
                 other_marker.append({'code': code, 'built_at': row.get('marker_at_template'), 'now': cur})
     return {'cards': cards, 'findings': findings, 'excluded': excluded, 'no_range': no_range,
-            'claim_sentences': read[0], 'claims': read[1],
+            'claim_sentences': read[0], 'claims': read[1], 'unread': unread,
             'branch_rows': branch_rows, 'branch_sentences': branch_sentences,
             'built_at_other_marker': other_marker}
 
 
-def _read(code, field, index, sentence, marker, findings, excluded, read):
+def _read(code, field, index, sentence, marker, findings, excluded, read, unread):
     if any(c in sentence for c in COUNTERFACTUAL):
         excluded.append({'code': code, 'field': field, 'index': index})
         return
     got = claims(sentence)
     if not got:
+        # A DIRECTION WORD WITH NO CLAIM IS UNREAD, NOT CLEAN (main, 28 December 2026). This sentence used to be in
+        # neither figure: not a claim read, not a finding - so a check that reported its population was reporting one
+        # it had not examined. It is counted by name now, with the words it used.
+        hit = [w for w in DIRECTION_WORDS if w in sentence]
+        if hit:
+            unread.append({'code': code, 'field': field, 'index': index, 'words': hit, 'sentence': sentence[:200]})
         return
     read[0] += 1
     read[1] += len(got)
@@ -163,6 +176,8 @@ def main():
           % (len(r['built_at_other_marker']),
              ' '.join('%s(%s->%s)' % (x['code'], x['built_at'], x['now']) for x in r['built_at_other_marker'][:12])))
     print('  direction claims read: %d in %d sentences' % (r['claims'], r['claim_sentences']))
+    print('  UNREAD: %d sentence(s) name a direction and yielded no claim %s'
+          % (len(r['unread']), ' '.join('%s:%s' % (x['code'], x['field']) for x in r['unread'][:12])))
     print('  direction words that disagree with the card\'s own marker: %d' % len(r['findings']))
     for f in r['findings']:
         print('FAIL %s %s%s marker %s, says %s -> %s'

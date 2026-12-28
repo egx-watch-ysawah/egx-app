@@ -53,6 +53,7 @@ def strings(node, path=''):
 
 
 def main():
+    unread = []   # an input this guard could not read: a failure, never a smaller clean population
     check = '--check' in sys.argv[1:]
     rest = [a for a in sys.argv[1:] if a != '--check']
     root = rest[0] if rest else '.'
@@ -79,8 +80,11 @@ def main():
         cs = json.load(open(os.path.join(root, 'fairvalue/card_status.json'), encoding='utf8'))
         held.update(str(k).upper() for k, v in (cs.get('rows') or {}).items()
                     if (v or {}).get('status') == 'withhold')
-    except Exception:
-        pass
+    except Exception as e:
+        # AN UNREADABLE INPUT IS A FAILURE, NOT A SMALLER POPULATION (main, 28 December 2026). This used to swallow:
+        # card_status.json is the authority on which codes are suspended, so failing to read it silently removed every
+        # held code from the population and the guard then reported a smaller clean number.
+        unread.append('fairvalue/card_status.json (%s) - the held set is unknown, so the population is unknown' % type(e).__name__)
     hits = []
     for f in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pages/*.json'))):
         j = json.load(open(f, encoding='utf8'))
@@ -108,8 +112,8 @@ def main():
             if BAND_WORD.search(s_) and not NOT_THE_BAND.search(s_) and not STATE_WORDS.search(s_):
                 hits.append({'code': up, 'reason': withheld.get(up) or 'held (التقييم موقوف)',
                              'file': 'market_multiple_cards.json', 'field': 'sentence_ar', 'text': s_[:400]})
-    except Exception:
-        pass
+    except Exception as e:
+        unread.append('fairvalue/market_multiple_cards.json (%s) - its band sentences were not examined' % type(e).__name__)
 
     # A code on the held list whose card still carries a band is fine only while it is on that list: the day it
     # leaves, the chip goes and the band appears, and nobody connects the two. Say it out loud so removing a code
@@ -128,8 +132,8 @@ def main():
     try:
         _cs = json.load(open(os.path.join(root, 'fairvalue/card_status.json'), encoding='utf8')).get('rows') or {}
         settles = {str(k).upper(): (v or {}).get('settles') for k, v in _cs.items()}
-    except Exception:
-        pass
+    except Exception as e:
+        unread.append('fairvalue/card_status.json settles (%s) - the settle dates were not examined' % type(e).__name__)
     for f in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json'))):
         d = json.load(open(f, encoding='utf8'))
         up = str(d.get('code') or os.path.basename(f)[:-5]).upper()
@@ -149,6 +153,14 @@ def main():
         print('  %-6s %-42s %s' % (h['code'], h['field'], h['text'][:180]))
     for h in held_with_a_band:
         print('  HELD %-6s band on the card, not printed today; released by: %s' % (h['code'], h['settles'] or 'no settle condition recorded'))
+    # AN UNREADABLE INPUT IS A FAILURE, NEVER A SMALLER CLEAN NUMBER (main, 28 December 2026). Checked before any
+    # early return, because the point of it is that a run which could not read its inputs does not report success.
+    if unread:
+        for u in unread:
+            print('UNREAD %s' % u)
+        print('BAND PAGE GUARD: %d input(s) could not be read, so this run examined a smaller population than the'
+              ' repository holds. That is a failure, not a clean number.' % len(unread))
+        return 1
     if not check:
         return 0
     return check_baseline(root, hits)
