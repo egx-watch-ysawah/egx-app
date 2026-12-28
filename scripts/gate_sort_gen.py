@@ -80,6 +80,35 @@ def main(argv=None):
     args = ap.parse_args(argv)
     with open(TABLE, encoding='utf8') as fh:
         text = fh.read()
+    # A CONFLICT LEFT IN THE TABLE IS NOT A DRIFT, AND THE GUARD COULD NOT SEE IT (28 December 2026). a485977a0
+    # committed docs/GATE_SORT.md with `<<<<<<< HEAD`, `=======` and `>>>>>>>` around nine rows that both sides carried
+    # identically, so the table held 39 rows where its own header says 30 and gate-sort-guard still printed "matches the
+    # workflows": it compares line numbers, and a marker is not a row. Two checks now refuse the file instead of
+    # regenerating around the damage - a marker, and a row that appears twice.
+    markers = [(i, ln[:7]) for i, ln in enumerate(text.splitlines(), 1)
+               if ln.startswith('<<<<<<<') or ln.startswith('>>>>>>>') or ln.rstrip() == '=======']
+    if markers:
+        for i, tag in markers:
+            print('conflict marker at line %d: %s' % (i, tag), file=sys.stderr)
+        print('gate_sort_gen: docs/GATE_SORT.md carries %d merge-conflict marker(s); resolve the file and keep one '
+              'copy of each row, then run python3 scripts/gate_sort_gen.py' % len(markers), file=sys.stderr)
+        return 1
+    seen, dupes = {}, []
+    for i, line in enumerate(text.splitlines(), 1):
+        dm = ROW.match(line)
+        if not dm:
+            continue
+        key = (dm.group(1), dm.group(3))
+        if key in seen:
+            dupes.append((i, key, seen[key]))
+        else:
+            seen[key] = i
+    if dupes:
+        for i, (rel, gate), first in dupes:
+            print('duplicate row at line %d (first at line %d): %s :: %s' % (i, first, rel, gate), file=sys.stderr)
+        print('gate_sort_gen: docs/GATE_SORT.md lists %d gate(s) more than once; the table is one line per gate, so the '
+              'file was not written' % len(dupes), file=sys.stderr)
+        return 1
     out, moved, unlocated, cache = [], [], [], {}
     for line in text.splitlines():
         m = ROW.match(line)
