@@ -10,6 +10,7 @@ import { useLiveQ, useClosedQ, contOf } from './ui2026/LivePrice';
 import { SummaryTab } from './ui2026/SummaryTab';
 import { FinancialTab } from './ui2026/FinancialTab';
 import React, { useEffect, useState } from 'react';
+import { CapitalReturns, useCapitalReturns } from './ui2026/CapitalReturns';
 import { SIX, SummaryWorry } from './fv6';
 import { FAIR6, FairInline } from './ui2026/FairSix';
 import { jumpWhen } from './idx';
@@ -578,6 +579,10 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, finChip, cha
   const [pmOwn, setPmOwn] = useState<{ k: string; p: any } | null>(null);
   // Rule 2: one number's three answers open at a time, and nothing else on this list open beside it.
   const [finOpen, setFinOpen] = useState<number | null>(null);
+  // ROCE and free cash flow, drawn from fairvalue/capital_returns.json for the codes it carries a record for.
+  // The component owns its own rules (a refusal is a chip with a reason, no annualising, the unit on the face);
+  // this line is only the mount, because until now the card page drew neither number on any code.
+  const capRec = useCapitalReturns(k);
   const pmS = pmOwn && pmOwn.k === k ? pmOwn.p : null;
   const pgNow = pageOf(k); // the page can land after this component mounts (slow first visit): pmS has to follow the page, not the mount
   useEffect(() => { let on = true; if (!NEW(k)) setPmOwn({ k, p: null }); else if (pgNow) setPmOwn({ k, p: pgNow }); else { setPmOwn({ k, p: null }); loadPilotM(k).then(x => on && setPmOwn({ k, p: x })); } return () => { on = false; }; }, [k, !!pgNow]);
@@ -645,6 +650,7 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, finChip, cha
           return tab === 'f' ? <div className="gd-finlist">{list}</div> : <Det>{list}</Det>;
         })()}</>
       </>}
+      {tab === 'f' && !held ? <CapitalReturns code={k} rec={capRec} /> : null}
       {tab === 'f' && !held ? finChip : null}
       {!light && !held && tab === 'f' && WIDE.includes(k) ? finNode : null}
       {tab === 'f' && !held ? (NEW(k) && pmS && pmS.financial_tab ? <FinancialTab p={pmS} /> : <FinTabBlock k={k} />) : null}
