@@ -24,6 +24,36 @@ const fixLbl = (t: string) => FIXLBL.reduce((a, [x, y]) => a.split(x).join(y), S
 const PCTLBL: Record<string, string[]> = { revenue: ['الإيراد'], pretax: ['الربح قبل الضريبة'], parent_profit: ['ربح مساهمي الأم', 'ربح الأم'], net_profit: ['صافي الربح'] };
 const reconcile = (t: string, earn: any[]) => earn.reduce((a: string, e: any) => { const c = pct(e.pa ?? e.a, e.pb ?? e.b); if (c == null) return a; return (PCTLBL[e.key] || []).reduce((z: string, l: string) => z.replace(new RegExp('(' + l + '\\s*)([+\\-−]?\\d+(?:\\.\\d+)?)%', 'g'), (m: string, pre: string, num: string) => Math.abs(parseFloat(num.replace('−', '-')) - c) <= 0.15 ? pre + (c > 0 ? '+' : '') + c.toFixed(1) + '%' : m), a); }, String(t));
 
+// Prose that is doing a chip's job (28 Dec 2026). A bullet becomes chips only when every piece of it carries a
+// figure AND that figure's own piece names what the figure is; otherwise it stays prose, because a chip whose
+// caption was invented is a wrong number and a reader cannot tell it from a right one. The sentence stays one
+// tap down under «النص»: nothing is deleted, the reading is.
+const FIGRE = /[+\-−]?\d[\d,]*(?:\.\d+)?/;
+const DATEISH = /\d{1,2}\s*\/\s*\d{1,2}\s*\/\s*\d{2,4}|\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)(?:\s+\d{4})?|(?:19|20)\d{2}/g;
+const SUBJRE = /(?:إيراد|ربح|خسار|كاش|هامش|كفاءة|دين|أصول|حقوق|سيولة|تذبذب|سعر|قيمة|مضاعف|فائدة|نمو|عميل|فرع|طن|قرض|تسهيل|رصيد|مصروف|تكلفة|ضريبة|إنتاج|مبيعات|مخصص|احتياطي|نقد|مخزون|ذمم|استثمار|محفظة|ودائع|تمويل|رأس مال|عائد|فرق|تغير|حصة|وحدة|سهم|مساهم|إجمالي|متوسط|نطاق|نسبة|معدل|شهر|سنة|فترة|ربع)/;
+function chipsOf(t: string): string[] | null {
+  const parts = String(t).split(/[،؛]|\s+(?:و|لكن)(?=[\u0621-\u064A])/).map(x => x.trim()).filter(Boolean);
+  if (parts.length < 2) return null;
+  const out: string[] = [];
+  for (const pc of parts) {
+    const bare = pc.replace(DATEISH, ' ');
+    const m = FIGRE.exec(bare);
+    if (!m) return null;
+    if (!SUBJRE.test(bare.slice(0, m.index))) return null;
+    out.push(pc.replace(/\s+/g, ' ').replace(/^[،؛:\s]+/, '').trim());
+  }
+  return out.length >= 2 ? out : null;
+}
+const CHIPST: React.CSSProperties = { display: 'inline-block', background: '#1b2431', border: '1px solid #2b3949', borderRadius: 999, padding: '4px 11px', fontSize: 12.5, lineHeight: 1.7, color: '#dbe3ee' };
+const ChipLine = ({ t }: { t: string }) => {
+  const ch = chipsOf(t);
+  if (!ch) return <p><Hi t={t} /></p>;
+  return <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'flex-start' }}>
+    {ch.map((c, i) => <span key={i} style={CHIPST}><Hi t={c} /></span>)}
+    <details style={{ width: '100%', marginTop: 2 }}><summary style={{ cursor: 'pointer', fontSize: 12, color: '#8ba0bd', minHeight: 20 }}>النص</summary><div style={{ fontSize: 12.5, lineHeight: 1.9, color: '#aebdd0' }}><Hi t={t} /></div></details>
+  </div>;
+};
+
 function splitSentences(t: string): string[] {
   return String(t).split(/(?<=[.؟])\s+/).map(x => x.trim()).filter(Boolean);
 }
@@ -104,9 +134,9 @@ export function SummaryTab({ s, k, p, legacy, cov, hidePrice }: { s: any; k: str
     </div></>}
     {(d.up.length > 0 || d.down.length > 0) && <><div className="sm-sec">إيه اللي في الأرقام</div>
       <div className="sm-card">
-        {d.up.length > 0 && <div className="sm-grp up"><div className="sm-gh"><span className="sm-b up">▲ إيجابي · <bdi dir="ltr">{d.up.length}</bdi></span></div>{d.up.map((t: string, i: number) => <p key={i}><Hi t={reconcile(t, earn)} /></p>)}<Tip t={T.up} /></div>}
-        {d.down.length > 0 && <div className="sm-grp dn"><div className="sm-gh"><span className="sm-b dn">▼ محتاج انتباه · <bdi dir="ltr">{d.down.length}</bdi></span></div>{d.down.map((t: string, i: number) => <p key={i}><Hi t={reconcile(t, earn)} /></p>)}<Tip t={T.down} /></div>}
-        {d.flip && <div className="sm-grp gr"><div className="sm-gh"><span className="sm-b gr">⇄ اللي يغير الصورة</span></div><p><Hi t={reconcile(d.flip, earn)} /></p><Tip t={T.flip} /></div>}
+        {d.up.length > 0 && <div className="sm-grp up"><div className="sm-gh"><span className="sm-b up">▲ إيجابي · <bdi dir="ltr">{d.up.length}</bdi></span></div>{d.up.map((t: string, i: number) => <ChipLine key={i} t={reconcile(t, earn)} />)}<Tip t={T.up} /></div>}
+        {d.down.length > 0 && <div className="sm-grp dn"><div className="sm-gh"><span className="sm-b dn">▼ محتاج انتباه · <bdi dir="ltr">{d.down.length}</bdi></span></div>{d.down.map((t: string, i: number) => <ChipLine key={i} t={reconcile(t, earn)} />)}<Tip t={T.down} /></div>}
+        {d.flip && <div className="sm-grp gr"><div className="sm-gh"><span className="sm-b gr">⇄ اللي يغير الصورة</span></div><ChipLine t={reconcile(d.flip, earn)} /><Tip t={T.flip} /></div>}
       </div></>}
     {earn.length > 0 && <><div className="sm-sec">مقارنة الفترتين</div>
       <div className="sm-card">{earn.map(e => <PairBars key={e.label} label={e.label} a={e.a} b={e.b} la={PER[e.ka] || e.ka} lb={PER[e.kb] || e.kb} tip={tipFor(e.key, pct(e.pa ?? e.a, e.pb ?? e.b), revG)} pa={e.pa} pb={e.pb} />)}{ft.unit_ar && <small className="sm-u">بال{ft.unit_ar}</small>}</div></>}
