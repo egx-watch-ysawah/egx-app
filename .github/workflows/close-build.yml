@@ -384,7 +384,7 @@ jobs:
               if c not in wh: wh.append(c)
           cs['withhold'] = sorted(wh)
           cs['release_gate'] = {c: {'verdict': h['verdict'], 'reasons': h.get('reasons', [])[:3]} for c, h in held.items()}
-          json.dump(cs, open('fairvalue/card_status.json', 'w', encoding='utf-8'), ensure_ascii=False)
+          json.dump(cs, open('fairvalue/card_status.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)  # indent 1: the format card_status_gen asserts on the next run
           print('release gate held %d: %s' % (len(held), ' '.join('%s(%s)' % (c, h['verdict']) for c, h in held.items())))
           print('released %d' % len(cs['release']))
           PYEOF
