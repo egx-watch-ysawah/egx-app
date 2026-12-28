@@ -1,3 +1,4 @@
+import { fixBookRatio } from './cardtext';
 import { tdP } from './feed';
 import { DATA } from './data';
 import { studyPxText } from './ui2026/StudyPx';
@@ -20,7 +21,7 @@ const Vals = ({ c, b, o, m }: { c: any; b: any; o: any; m?: any }) => (num(c) ||
 const Caveat = ({ m }: { m: any }) => <>{m.caveat ? <div className="ours">ملحوظة: {m.caveat}</div> : null}{m.number_caveat && !String(m.caveat || '').includes(m.number_caveat) ? <div className="ours">{m.number_caveat}</div> : null}</>;
 export const Card = ({ c }: { c: any }) => <>
   {c.headline_ar ? <div className="ch"><b>{tidy(c.headline_ar)}</b></div> : null}
-  {(c.lines_ar || []).map((l: string, i: number) => <div className="cl" key={i}>{tidy(l)}</div>)}
+  {(c.lines_ar || []).map((l: string, i: number) => <div className="cl" key={i}>{fixBookRatio(tidy(l))}</div>)}
   {c.caveat_line_ar ? <div className="ours">{tidy(c.caveat_line_ar)}</div> : null}
   {(c.details_ar || []).length ? <Fold t="تفاصيل أكتر">{(c.details_ar || []).map((l: string, i: number) => <div className="na" key={i}>{tidy(l)}</div>)}</Fold> : null}
 </>;
