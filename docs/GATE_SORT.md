@@ -14,6 +14,19 @@ is red in the run and the data still publishes, which is the rule (main, 25 Dece
 failed the daily build outright, so a wording fault left the data on main and the reader on the previous build. The line column is generated: `python3 scripts/gate_sort_gen.py` rewrites it from the
 workflows, and `--check` fails when it has drifted. A line typed by hand is a line that is wrong by the next insertion.
 
+**Reports-only means «cannot hold the data», not «cannot fail the run»** (main, 28 December 2026). Four of the nine
+reports-class steps in close-build are deliberately not `continue-on-error`, for three different reasons: 4z3g and 5bg
+fail the run *on purpose* after the data is committed, because they hold the green rather than the data; 5c3 and 5c2
+cannot fail at all, because their scripts exit 0 whatever they find; and the 7 and 7a5 rows sit inside steps that hold
+the card-text commit, not the data commit. A reader who takes «reports-only» to mean «cannot fail the run» will think
+this table is wrong the first time 4z3g goes red.
+
+**The ordering this table exists to prove** (read off the step positions, not inferred): in close-build the store commit
+is step 2b at line 155 and every reports-class gate comes after it, the first being 4z at line 271; the only thing before
+it is the precondition, which decides whether the run may start and says nothing about data. In daily.yml there is no
+store commit - the store is close-build's - and its own data-refresh commit at line 102 precedes all seven of its
+reports-class gates, which are all `continue-on-error`, so none of them can hold the deploy at line 449.
+
 | file | line | gate | class | why |
 | --- | --- | --- | --- | --- |
 | `.github/workflows/daily.yml` | 70 | scripts/publish_marker.py (with its own tests) | precondition | a deploy may publish only a data set its own commit blessed, and the marker also remembers which store session was ever checked (2b writes committed-and-unchecked, 6b upgrades to checked): a claim about the tree's provenance, decided before anything is built, and the one gate that separates a red card side from a red data side |
