@@ -1,0 +1,18 @@
+# SCHEDULE PROBE (28 December 2026, temporary). The recreated repo has 24 active workflows with valid `on: schedule`
+# blocks on the default branch and zero event=schedule runs since it was created at 06:20 UTC. Push-triggered runs work.
+# This file answers one question the config cannot: does GitHub's scheduler fire anything at all on this repo? It does
+# nothing but print the time. Delete it the moment it answers.
+name: schedule-probe
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: say when
+        run: |
+          date -u
+          echo "schedule probe fired"
