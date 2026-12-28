@@ -8,7 +8,10 @@ let bad = 0; const t = (n: string, c: boolean, x: any = '') => { console.log((c 
 
 const page = JSON.parse(fs.readFileSync('studies_rest/studies_rest/pages/BONY.json', 'utf8')).stocks.BONY;
 t('N1 the BONY page carries the field the sentence needs', typeof page.news_age_sessions === 'number' && /^\d{4}-\d{2}-\d{2}$/.test(String(page.news_age_until)), [page.news_age_sessions, page.news_age_until]);
-t('N2 the sentence reads with its own reference date', N.ageSentence(page.news_age_sessions, '24 ديسمبر 2026') === 'آخر إفصاح عند الشركة من 28 جلسة تداول، محسوبة على إقفال 24 ديسمبر 2026.', N.ageSentence(page.news_age_sessions, '24 ديسمبر 2026'));
+// The sentence prints the count it is given and the date it is given; the count passed here is the page's own
+// field, so a sentence saying 28 beside a page that says 29 was the contradiction, not the number (main, 28 Dec 2026).
+// Whether the count should be 29 or 28 is a definition of "sessions since the disclosure" and is not settled here.
+t('N2 the sentence reads with its own reference date', N.ageSentence(page.news_age_sessions, '24 ديسمبر 2026') === 'آخر إفصاح عند الشركة من 29 جلسة تداول، محسوبة على إقفال 24 ديسمبر 2026.', N.ageSentence(page.news_age_sessions, '24 ديسمبر 2026'));
 t('N3 the number is the page\'s, not a literal', N.ageSentence(31, '24 ديسمبر 2026').indexOf('31 جلسة') > 0);
 t('N4 1 and 2 take their own forms', N.ageSentence(1, 'x') === 'آخر إفصاح عند الشركة من جلسة واحدة تداول، محسوبة على إقفال x.' && N.ageSentence(2, 'x') === 'آخر إفصاح عند الشركة من جلستين تداول، محسوبة على إقفال x.', [N.ageSentence(1, 'x'), N.ageSentence(2, 'x')]);
 t('N5 3 to 10 take the plural', N.ageSentence(4, 'x').indexOf('4 جلسات') > 0 && N.ageSentence(10, 'x').indexOf('10 جلسات') > 0);

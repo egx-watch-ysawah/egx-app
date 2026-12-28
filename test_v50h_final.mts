@@ -17,7 +17,12 @@ const s = fs.readFileSync('ui2026/LivePrice.tsx', 'utf8');
 t('H7 header says إقفال dd/mm · من TradingView for final snap', s.includes("'إقفال ' + tvFinalDm(q.at) + ' · من TradingView'"));
 const p = fs.readFileSync('ui2026/Peers.tsx', 'utf8');
 t('H8 compare snapshot label only in session and only without a final stamp', /const isSnap = \(iso: string, tvD = ''\) => [^;]*&& inSessionNow\(\) && !tvD;/.test(p));
-t('H9 a weekday holiday (2026-10-06, egx_holidays.json) is not final', tvFinalDm('2026-10-06T13:04:00Z') === '');
+// 2026-10-06 is NOT a holiday: egx_holidays.json does not carry it and the store has bars for COMI and AIH on
+// that date, so the market traded. The test asserted a false premise and would have had a real session treated as
+// a holiday. It now uses a date the list actually carries (2026-01-07), and keeps the rule: a weekday holiday
+// must not stamp a final close, while a weekday session at 16:04 Cairo must.
+t('H9 a weekday holiday in the list (2026-01-07) is not final', tvFinalDm('2026-01-07T13:04:00Z') === '');
+t('H9b a weekday session at 16:04 Cairo is final', tvFinalDm('2026-10-06T13:04:00Z') === '06/10');
 const R = (src: string, ts: string) => ({ snap: true, ssrc: src, sts: ts });
 t('H10 all TV rows with final stamps give the whole-line word', tvAllFinalWord([R('TradingView', '2026-11-30T13:34:00Z'), R('TradingView', '2026-11-30T13:35:00Z')], '2026-11-30T13:35:00Z') === 'إقفال 30/11 · من TradingView');
 t('H11 one Starta row makes it mixed: no whole-line word', tvAllFinalWord([R('TradingView', '2026-11-30T13:04:00Z'), R('Starta Markets', '2026-11-30T13:04:00Z')], '2026-11-30T13:04:00Z') === '');
