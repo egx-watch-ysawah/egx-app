@@ -2596,12 +2596,22 @@
    "label": "مراجَع",
    "market_cap": 2573333342,
    "name": "Lecico Egypt SAE",
+   "overrides": {
+    "shares": {
+     "applied_at": "2026-12-28",
+     "source": "Note 24-2 of the consolidated 9M 2026 statements: issued and paid-up capital EGP 200,000,000 over 80,000,000 shares at EGP 2.5 nominal, after the merger amended capital from EGP 400m at EGP 5, recorded in the Commercial Register on 31 March 2026. The shareholder-structure table in the same note sums to 80,000,000 (Intage 40,037,486; Al Oayan 15,915,058; others 24,047,456). Treasury shares are 8,913, still inside the 80 million, pending cancellation (note 24-3).",
+     "source_date": "2026-09-30",
+     "value": 80000000,
+     "vendor_value": 83333300,
+     "why": "The vendor's 83,333,300 implies capital of EGP 208,333,250 at the EGP 2.5 nominal; no capital of that size appears in the filing, before or after the merger, and the structure table closes on 80,000,000 to the share."
+    }
+   },
    "period": "2026-Q3",
    "price": 31.1,
    "release_date": 1716724800,
    "reviewed": true,
    "sector": "Producer Manufacturing",
-   "shares": 83333300,
+   "shares": 80000000,
    "source": "TradingView scanner (غير رسمي)",
    "template": "standard"
   },
