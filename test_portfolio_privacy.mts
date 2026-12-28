@@ -5,16 +5,38 @@ import fs from 'fs';
 // names them. A flag that separates them is not a failure by itself - six rows have full pages today and say so - only a
 // name or a payload that claims they are his.
 let bad=0,n=0;const t=(m:string,c:boolean)=>{n++;console.log((c?'PASS ':'FAIL ')+m);if(!c)bad++};
-const HOLD=[];
+// THE FIXTURE IS NOT A LITERAL IN THIS FILE (main, 28 December 2026). A guard that names the thing it guards is
+// checking the wrong object - it passes while the codes sit beside it in the same file, and it has to be edited by
+// hand whenever the set changes. The codes come from full_pages.json, the one file that legitimately carries them in
+// alphabetical order. If that file cannot be read, this suite FAILS LOUDLY rather than sweeping for nothing: a guard
+// that goes quiet when its own input is missing is the fault it exists to prevent, with a worse consequence.
+const HOLD=(()=>{let d:any;try{d=JSON.parse(fs.readFileSync('full_pages.json','utf8'));}catch(e:any){console.log('FAIL full_pages.json cannot be read, so this suite has no codes to look for: '+e.message);process.exit(1);}
+  const c=Array.isArray(d)?d:d&&d.codes;
+  if(!Array.isArray(c)||c.length<2){console.log('FAIL full_pages.json carries no code list, so this suite has no codes to look for');process.exit(1);}
+  return c.map((x:any)=>String(x).toUpperCase());})();
 const run=(s:string)=>{let i=-1;for(const c of HOLD){const j=s.indexOf(c,i+1);if(j<0)return false;if(i>=0&&j-i>400)return false;i=j;}return true;};
 const SKIP=new Set(['.git','node_modules','dist','.cache']);
 const EXT=new Set(['.py','.ts','.tsx','.mts','.mjs','.json','.md','.yml','.yaml','.txt','.css','.html','.pyc']);   // .pyc: this repo tracks a few, and one carried the old tuple
 const walk=(d:string,out:string[]=[])=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){if(SKIP.has(e.name))continue;const p=d+'/'+e.name;
   if(e.isDirectory())walk(p,out);else if(EXT.has(p.slice(p.lastIndexOf('.')))&&fs.statSync(p).size<3_000_000)out.push(p);}return out;};
-const files=walk('.').filter(f=>f!=='./test_portfolio_privacy.mts');   // this suite holds the codes to look for them
+const files=walk('.').filter(f=>f!=='./test_portfolio_privacy.mts'&&f!=='./full_pages.json');   // the suite no longer holds the codes, and full_pages.json is where they legitimately live
 t('sweep covers the tree ('+files.length+' files, this suite excluded)',files.length>400);
-const hits=files.filter(f=>run(fs.readFileSync(f,'utf8')));
-t('no file carries the six codes as an ordered run ('+(hits.join(', ')||'none')+')',hits.length===0);
+
+// THE SHORT LITERAL (main, 28 December 2026). A universe array that happens to hold four of these codes is data; a
+// short literal that holds every one of them is the list, whatever it is called and whatever brackets it wears. The
+// ordered-run sweep above needs the codes within 400 characters of each other and in one order; this one catches the
+// same list re-ordered, renamed, or spread across a dict. Proved against the tree at 0abf6b75b^, where it finds nine:
+// mkdata.py three times, mkindex.py, egx.py, idx/index.json, fairvalue/short_sellable.json, daily.yml, test_v68_guard.
+const LIT=/[\[{]([^\[\]{}]{0,600})[\]}]/g;
+const litHits:string[]=[];
+for(const f of files){
+  const s=fs.readFileSync(f,'utf8');let m:RegExpExecArray|null;LIT.lastIndex=0;
+  while((m=LIT.exec(s))){
+    const toks=(m[1].match(/\b[A-Z]{4}\b/g)||[]);
+    if(toks.length<=16&&HOLD.every(c=>toks.includes(c))){litHits.push(f);break;}
+  }
+}
+t('no short literal holds every full-page code ('+(litHits.slice(0,4).join(', ')||'none')+')',litHits.length===0);
 
 // A key or label that asserts ownership next to codes is the thing itself, whatever the payload counts.
 const named:string[]=[];
