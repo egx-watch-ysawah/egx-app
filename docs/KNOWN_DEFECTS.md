@@ -442,3 +442,20 @@ The habit that fixes all three: check the OBJECT, not a label for the object. Co
 page text rather than searching the page for a word that usually introduces it. Where a prefix is unavoidable, the check
 must name the set of prefixes it accepts, and where that set is a guess it must say the guess rather than presenting one
 prefix as the rule.
+
+## 2026-12-28 — A renamed feed symbol stopped a close, twice, and nothing looked for it before the build
+
+The feed stopped carrying AIH and started carrying AIHC. peer_compare.py looked for AIH, did not find it, called the
+whole feed failed and exited 1. close-build's step 4c refused the session, the data commit was skipped, and the site
+stayed on the previous session. The alias that fixed it (AIH read as AIHC, printed when it fires) is a patch on the
+symptom. Two things are owed and neither was done tonight:
+
+1. A pre-close check that reads the feed's symbol set and the app's own code list and names every code whose feed
+   symbol is absent, BEFORE the build rather than inside it. A delisted code and a renamed one look identical to that
+   check, and that is fine: both need a human or a rule to say which. The build should not be where it is discovered,
+   and it should not be discovered at step 4c after twenty minutes of work.
+2. A feed that cannot resolve one symbol should name that symbol and carry on with the rest, the way the page-level
+   guards already do. One ticker cost a close, two re-runs and an hour tonight.
+
+The desk's pre-close check does not cover this: it reads the desk's own files - its tools, manifests and digests - and
+this was a source-side rename. A check that reads only what we wrote cannot see what the vendor changed.
