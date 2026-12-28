@@ -53,6 +53,8 @@ let bad = 0;
 const reasons: Record<string, string[]> = {};
 const tally: Record<string, number> = { PASS: 0, STALE: 0, UNREAD: 0, NOPRICE: 0, NOCARD: 0 };
 let entered = 0;
+let whatIfSeen = 0, whatIfChecked = 0;
+const waSents: Record<string, string[]> = {};
 for (const code of codes) {
   entered++;
   const f = 'studies_rest/studies_rest/pb/' + code + '.json';
@@ -66,10 +68,13 @@ for (const code of codes) {
   const bases = { eps: row && row.eps_base != null ? row.eps_base : null, bvps: row && row.bvps_base != null ? row.bvps_base : null };
   let stale = 0, noPrice = 0, unread = 0;
   reasons[code] = [];
+  waSents[code] = [];
   if (!(close > 0)) { noPrice++; const why = 'no store close, so no multiple on this card can be checked'; reasons[code].push('NOPRICE ' + why); console.log('  NOPRICE ' + code + ' ' + why); }
+  const cardText = [String(pb.headline_ar || ''), ...(pb.lines_ar || [])].join(' ');
   for (const t of [String(pb.headline_ar || ''), ...(pb.lines_ar || [])]) {
     for (const raw of String(t).split(/(?<=\.)\s+/)) {
       let s = raw;
+      if (/^\s*لو\s/.test(s)) waSents[code].push(s);
       const mark = PEER_MARK.exec(s);
       if (mark && !OWN_PRICE.test(s.slice(0, mark.index))) s = s.slice(0, mark.index);  // the rest is somebody else's claim
       let figs: any[] = []; try { figs = M.ratioFigures(s, bases); } catch (e) {}
@@ -94,6 +99,25 @@ for (const code of codes) {
         const exp = +(close / base).toFixed(dec);
         checkedOne = true;
         if (exp !== +g.val) { stale++; reasons[code].push('STALE prints ' + g.val + ' where the close gives ' + exp + ': ' + s.slice(0, 200)); console.log('  STALE ' + code + ' prints ' + g.val + ' where the close gives ' + exp + ': ' + s.slice(0, 120)); }
+      }
+    }
+  }
+  // A WHAT-IF MUST SHARE EVERY INPUT WITH ITS BASE CASE EXCEPT THE ONE IT VARIES, and the sentence must name that
+  // one. DAPH printed a sensitivity on a second book whose range implied multiples 1.4201 and 1.8851 while the base
+  // case stated 1.37 and 1.783 - the sentence answered a different question from the one it asked, and every check
+  // passed it because both numbers were plausible. So a what-if that prints a range is recomputed from the base
+  // case's own stated multiples and the book the what-if names.
+  for (const WA of (waSents[code] || [])) {
+    whatIfSeen++;
+    const wb = BOOK_NAMED.exec(WA);
+    const wr = /النطاق\s*(\d+(?:\.\d+)?)\s*لـ\s*(\d+(?:\.\d+)?)/.exec(WA);
+    if (wb && wr) {
+      const base = cardText.match(/من\s*(\d+(?:\.\d+)?)\s*مرة[^.]{0,40}?لـ\s*(\d+(?:\.\d+)?)\s*مرة/);
+      if (base) {
+        whatIfChecked++;
+        const lo = +( +base[1] * +wb[1]).toFixed(2), hi = +( +base[2] * +wb[1]).toFixed(2);
+        const okLo = Math.abs(lo - +wr[1]) <= 0.02, okHi = Math.abs(hi - +wr[2]) <= 0.02;
+        if (!okLo || !okHi) { stale++; reasons[code].push('STALE what-if range ' + wr[1] + '-' + wr[2] + ' but the base multiples give ' + lo + '-' + hi + ': ' + WA.slice(0, 200)); console.log('  STALE ' + code + ' what-if range ' + wr[1] + '-' + wr[2] + ' where the base multiples give ' + lo + '-' + hi); }
       }
     }
   }
@@ -129,5 +153,9 @@ if (HOLD) {
 // printed beside every run so nobody reads PASS as "this code is clean".
 console.log('SCOPE checked: pb card lines only (studies_rest/studies_rest/pb/<CODE>.json). The study page data, ' +
   'studies_rest/studies_rest/pages/<CODE>.json, is NOT examined by this gate.');
+// Printed as a fraction of what it looked at, in the words main asked for, because 1 of 23 is not coverage: it is one
+// check with twenty-two named gaps beside it. The gaps are sentences whose what-if names inputs the sentence does not
+// carry, so nothing but a card generated from structured inputs can check them - no writer, no maintenance.
+console.log('WHATIF checked ' + whatIfChecked + ' من ' + whatIfSeen + ' (a what-if range recomputed from the base case multiples and the book it names; the rest print inputs the sentence does not carry)');
 console.log('SUMMARY entered=' + entered + ' PASS=' + tally.PASS + ' STALE=' + tally.STALE + ' UNREAD=' + tally.UNREAD + ' NOPRICE=' + tally.NOPRICE + ' NOCARD=' + tally.NOCARD);
 process.exit(bad ? 1 : 0);
