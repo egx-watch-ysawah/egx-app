@@ -210,3 +210,6 @@ jobs:
       # shout about. The card commit below step 7 still waits for the card checks, on purpose: refused card text is not
       # published. Fails the run visibly when a card with store bars is not on the latest store close (cards with no
       # store bars never fail it).
+# SCHEDULE RE-REGISTRATION, 28 December 2026. The recreated repo never fired a single event=schedule run in two hours:
+# 24 workflows active on main, crons intact, push runs working, and event=schedule total_count zero. Touching every
+# workflow file makes GitHub re-read and re-register them. See docs/FIELD_RULES.md, 'What may be written when'.

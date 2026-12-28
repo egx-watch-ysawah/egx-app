@@ -295,3 +295,6 @@ jobs:
             "${{ github.event.workflow_run.id }}" \
             "${{ github.event.workflow_run.html_url }}" \
             "${{ github.event.workflow_run.updated_at }}"
+# SCHEDULE RE-REGISTRATION, 28 December 2026. The recreated repo never fired a single event=schedule run in two hours:
+# 24 workflows active on main, crons intact, push runs working, and event=schedule total_count zero. Touching every
+# workflow file makes GitHub re-read and re-register them. See docs/FIELD_RULES.md, 'What may be written when'.
