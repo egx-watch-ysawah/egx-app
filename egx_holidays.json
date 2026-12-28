@@ -1,9 +1,11 @@
 {
  "year": 2026,
- "source": "presidency.eg official national holidays 2026",
- "fetchedAt": "2026-11-28",
- "coverage": "No EGX closures remain after 28 Nov 2026; the 2027 list is pending and must be added before year end.",
+ "source": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+ "fetchedAt": "2026-12-28",
+ "coverage": "2026-01-01 to 2026-12-31. The 2027 list is NOT published by EGX yet: the trading calendar page shows 2026 only, and nothing is added here on convention.",
+ "coverage_until": "2026-12-31",
  "dates": [
+  "2026-01-01",
   "2026-01-07",
   "2026-01-29",
   "2026-03-19",
@@ -11,6 +13,7 @@
   "2026-03-21",
   "2026-03-22",
   "2026-03-23",
+  "2026-04-12",
   "2026-04-13",
   "2026-04-25",
   "2026-05-07",
@@ -24,9 +27,10 @@
   "2026-07-02",
   "2026-07-23",
   "2026-08-27",
-  "2026-10-06"
+  "2026-10-08"
  ],
  "names": {
+  "2026-01-01": "رأس السنة الميلادية (إجازة البنوك)",
   "2026-01-07": "عيد الميلاد المجيد",
   "2026-01-29": "ثورة 25 يناير وعيد الشرطة",
   "2026-03-19": "عيد الفطر",
@@ -34,6 +38,7 @@
   "2026-03-21": "عيد الفطر",
   "2026-03-22": "عيد الفطر",
   "2026-03-23": "عيد الفطر",
+  "2026-04-12": "عيد القيامة وشم النسيم",
   "2026-04-13": "شم النسيم",
   "2026-04-25": "عيد تحرير سيناء",
   "2026-05-07": "عيد العمال",
@@ -47,6 +52,36 @@
   "2026-07-02": "ثورة 30 يونيو",
   "2026-07-23": "ثورة 23 يوليو",
   "2026-08-27": "المولد النبوي",
-  "2026-10-06": "عيد القوات المسلحة"
+  "2026-10-08": "عيد القوات المسلحة (اتحرك من 6 أكتوبر)"
+ },
+ "date_sources": {
+  "2026-01-01": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28 (\"Banks Holiday\", per the Central Bank of Egypt; the store has no bar that day)",
+  "2026-01-07": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-01-29": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-03-19": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-03-20": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-03-21": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-03-22": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-03-23": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-04-12": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28 (\"Easter & Sham El Nessim, April 12-13\"; the store has no bar on the 12th)",
+  "2026-04-13": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-04-25": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-05-07": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-05-26": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-05-27": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-05-28": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-05-29": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-05-30": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-05-31": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-06-18": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-07-02": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-07-23": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-08-27": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28",
+  "2026-10-08": "EGX trading calendar 2026, https://egx.com.eg/en/Trading_calendar.aspx, read 2026-12-28 (\"Armed Force Day, October 06\" with the footnote \"Thursday, 08th of October instead of it\"; the store has no bar on the 8th and 224 on the 6th)"
+ },
+ "verified_against": "the store's own bars: every date below has no bar in 229 store files, and 2026-10-06 has 224 bars, which is why it is not in the list",
+ "late_announcements": "EGX announces some closures weeks ahead and some days ahead, and a closure that is real but not yet in this file makes every session count that spans it one short, silently. There is no honest way to count a day that has not been announced: the file cannot guess. What protects a count is that the day is named the moment it is known and the count is regenerated - news_pull.py writes news_age_sessions on every run, so a corrected calendar corrects every page on the next pull, and any page whose number moves without a disclosure moving moved for a calendar reason.",
+ "next_year": {
+  "2027": "not published as of 2026-12-28. Coptic Christmas on 7 January 2027 is a near-certainty and is NOT added here, because a near-certainty is not a circular. Check https://egx.com.eg/en/Trading_calendar.aspx and the EGX disclosures feed for the 2027 calendar and add it with the same per-date source."
  }
 }
