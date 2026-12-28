@@ -232,14 +232,14 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 .cr-arrow-b { margin-top: 6px; padding: 8px 10px; border: 1px solid #24303c; border-radius: 10px; background: #0d141a; }
 .cr-arrow-l { margin: 0 0 6px; font-size: 12.5px; line-height: 1.6; color: #cfd6e0; }
 .cr-arrow-l:last-child { margin-bottom: 0; }
-/* THE DRAWER GOES UNDER ITS ROW, NOT OVER IT (main, 28 December 2026). The first two attempts re-flowed the row to
-   give the panel width: the cell took the whole row, the row wrapped, and the number the reader had just tapped
-   disappeared above its own explanation. A drawer that hides the number it explains is worse than no drawer. So the
-   row keeps its exact shape - label and value on one line, closed or open - and the panel is taken out of the flow and
-   placed on the line below, at the row's full width. The number never moves, and the label cannot end up under it. */
-.cr-row { position: relative; }
-.cr-row:has(.cr-arrow[open]) { z-index: 3; }
-.cr-arrow[open] > .cr-arrow-b { position: absolute; top: 100%; inset-inline: 0; margin-top: 4px; z-index: 6; max-width: 100%; overflow-wrap: anywhere; }
+/* THE DRAWER PUSHES THE PAGE DOWN, EVERY TIME (main, 28 December 2026, from a screenshot with two drawers open: the
+   second panel was drawn on top of the first row because the panel was taken out of the flow). The arrow is a child of
+   the row now, the row wraps, and an open drawer takes a full line of its own - so opening one pushes everything below
+   it down, whether or not another drawer is already open. No absolute positioning: a panel that occupies no space is a
+   panel that overlaps, and two open drawers is a state a reader reaches. */
+.cr-row { flex-wrap: wrap; }
+.cr-arrow[open] { flex-basis: 100%; display: block; }
+.cr-arrow[open] > .cr-arrow-b { margin-top: 6px; max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 420px) { .cr-arrow-l { font-size: 12px; line-height: 1.55; } }
 /* THE FACE: THREE ROWS OF FIGURES (Youssef, 28 December 2026: «حلو بس الشكل بدائي اوي», and his rule that everything
    becomes figures rather than piled-up prose). One row per question, a coloured edge and a mark so the eye sorts them

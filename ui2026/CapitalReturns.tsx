@@ -316,10 +316,11 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
                 {pend ? <small className="cr-cap">الفترة المقارنة: {pend}.</small> : null}
               </>
             )}
-            {/* An arrow explains a figure. Where the card prints a refusal there is nothing to explain. */}
-            {roceRefused ? null : <Arrow rec={rec} limb={capitalLimb} />}
           </div>
           <div className="cr-lab">{capitalLabel}</div>
+          {/* The arrow is a child of the ROW, not of the value cell: an open drawer then takes a full line of the row
+              and pushes everything under it down. Inside the cell it could only push the cell's own width. */}
+          {roceRefused ? null : <Arrow rec={rec} limb={capitalLimb} />}
         </div>
       ) : null}
       {fcf ? (
@@ -334,9 +335,9 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
                 <FcfBar value={fcfValue as number} ocf={fcf.ocf} capex={fcf.capex} />
               </>
             )}
-            {fcfRefused || fcfPending ? null : <Arrow rec={rec} limb="fcf" />}
           </div>
           <div className="cr-lab">التدفق النقدي الحر</div>
+          {fcfRefused || fcfPending ? null : <Arrow rec={rec} limb="fcf" />}
         </div>
       ) : null}
       {/* THE PROSE DRAWER IS GONE (28 December 2026). It was one arrow over a block of paragraphs: the number repeated
