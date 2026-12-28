@@ -345,7 +345,13 @@ function PBCard({ code, close, date: dt, prev, snap }: { code: string; close?: n
     // RAKT in liquidation), and it is what the reader should get rather than a generic line or nothing at all.
     const ownHead = d && typeof (d as any).headline_ar === 'string' ? String((d as any).headline_ar).trim() : '';
     const line = neg ? 'القيمة الدفترية للسهم تحت الصفر، فمفيش نطاق P/B ليه معنى.' : !d ? 'مفيش نطاق سعر تقديري للسهم ده.' : d.method === 'none' && d.confidence_ar ? String(d.confidence_ar) : own ? own : ownHead ? ownHead : 'مفيش نطاق: ' + (d.missing_ar ? String(d.missing_ar).replace(/[.،]$/, '') : NOR(String(d.status || ''), String(d.missing || ''))) + '.';
-    return <section className="dc" aria-label="ملخص القرار">{style}{head}{d && ['no_range', 'recorded_point'].indexOf(String((d as any).status || '')) >= 0 ? <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">مفيش نطاق</span></div> : null}{px}{placeholder ? <div className="dc-ft">مفيش تداول في بياناتنا.</div> : null}<div className="dc-v">{line}</div>{d && d.profile && d.profile.last_updated ? <p className="dc-ft">ملف الشركة على موقع arabfinance.com آخر تحديث له: <bdi dir="ltr">{String(d.profile.last_updated)}</bdi>.</p> : null}{foot}</section>;
+    // A WITHHELD RANGE IS A CHIP, NOT A PARAGRAPH (main, 28 December 2026, twice). This branch is the second render path
+    // for no_range_reason_ar and the one most cards take: 63 of the 65 no_range records carry a reason longer than 90
+    // characters, and each of those was printing the record's own four-line account on the face. BONY and EALR are the
+    // same fault on the same line of this file, which is why the first fix looked like it worked and did not. The chip
+    // is the face and the reason goes behind the chip's own arrow; a short line stays a line.
+    const lineLong = line.length > 90;
+    return <section className="dc" aria-label="ملخص القرار">{style}{head}{(d && ['no_range', 'recorded_point'].indexOf(String((d as any).status || '')) >= 0) || lineLong ? <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{lineLong ? 'النطاق مسحوب' : 'مفيش نطاق'}</span>{lineLong ? <details className="cr-arrow" data-arrow="withheld"><summary aria-label="اشرحلي"><i className="cr-chev" aria-hidden="true"/></summary><div className="cr-arrow-b"><p className="cr-arrow-l">{line}</p></div></details> : null}</div> : null}{px}{placeholder ? <div className="dc-ft">مفيش تداول في بياناتنا.</div> : null}{lineLong ? null : <div className="dc-v">{line}</div>}{d && d.profile && d.profile.last_updated ? <p className="dc-ft">ملف الشركة على موقع arabfinance.com آخر تحديث له: <bdi dir="ltr">{String(d.profile.last_updated)}</bdi>.</p> : null}{foot}</section>;
   }
   const mm = d.multiples || {};
   const tag = String(d.confidence_ar || '').split(':')[0].trim(); // no chip when the card carries no confidence: 'ثقة منخفضة' would be a claim the data never made
