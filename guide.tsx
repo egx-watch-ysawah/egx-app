@@ -36,7 +36,7 @@ const MT_LIM = 'فحص محدود من غير تحفظات: المراجع فح�
 const EMPTY_DEC = { up: [] as string[], down: [] as string[], flip: '' };
 const pvDec = (k: string) => { const d = DEC[k] || EMPTY_DEC; const pg = pageOf(k); return PVN() && NEW(k) && pg && pg.dec_ar ? { ...d, up: pg.dec_ar.up, down: pg.dec_ar.down, flip: pg.dec_ar.flip } : d; };
 
-type Item = { label: string; value: string; mean: string; effect: string; tone?: 'ok' | 'no' | 'mid' };
+type Item = { label: string; value: string; mean: string; effect: string; tone?: 'ok' | 'no' | 'mid'; tap_ar?: { mean_ar: string; effect_ar: string; cmp_ar: string; cmp_src?: string } };
 
 // The disclosures box lives at the bottom of the المالي tab, where a reader who never switches tabs
 // never sees it. This line carries its two facts (how many, how recent) into the default view and
@@ -63,6 +63,14 @@ const CSS = `
 .gd-h span{color:#edeef0;font-weight:700;font-size:15px}.gd-h b{color:#babec4;font-size:16px}
 .gd-it p{margin:6px 0 0;color:#a5aab2;font-size:13.5px;line-height:1.75}
 .gd-it p em{font-style:normal;color:#edeef0;font-weight:700}
+.gd-hv{display:inline-flex;align-items:center;gap:8px;min-width:0;font-weight:400;font-size:inherit}
+.gd-h .gd-hv{flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+.gd-h .gd-hv b{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.gd-arw{flex:0 0 auto;width:30px;height:30px;border:1px solid #2a333f;border-radius:8px;background:#0b0f12;color:#a5aab2;font:inherit;font-size:12px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.gd-arw.on{background:#42464d;color:#fff;border-color:#6a717c}
+.gd-tap{list-style:none;margin:8px 0 0;padding:0}
+.gd-tap li{margin:4px 0 0;color:#a5aab2;font-size:13.5px;line-height:1.6}
+.gd-tap li b{color:#edeef0;font-weight:700}
 .gd-fv{border:1px dashed #6a717c;border-radius:12px;padding:12px;margin:0 0 10px;background:#111822}
 .gd-fv h4{margin:0 0 6px;color:#edeef0;font-size:15px}
 .gd-rng{display:flex;gap:6px;margin:8px 0}.gd-rng div{flex:1;text-align:center;border:1px solid #1e252f;border-radius:10px;padding:8px 2px;background:#0b0f12}
@@ -551,7 +559,11 @@ function DecSum({ s, k }: { s: any; k: string }) {
 }
 
 const Val1 = ({ v }: { v: any }) => <b className="gd-vs" dir="rtl"><span dir="rtl">{v}</span></b>;
-const Val = ({ v }: { v: any }) => { const parts = String(v).split(' · '); return parts.length > 1 ? <b className="gd-vs" dir="rtl">{parts.map((x, i) => <span key={i} dir="rtl">{x}</span>)}</b> : <b dir="ltr">{v}</b>; };
+// The value chip: dir=auto, not dir=ltr. A long mixed value ("1,808.3 مليون ج.م (حوالي 421.5 من غير
+// إعادة التقييم)") laid out as one left-to-right run measured 376px inside a 337px slot on a 430px screen and
+// pushed the row's arrow to x=-37, off the page: the arrow was there and unreachable, which is the same as
+// absent. polish.css draws .gd-h b as a nowrap chip, so the chip also has to be allowed to wrap (see .gd-hv b).
+const Val = ({ v }: { v: any }) => { const parts = String(v).split(' · '); return parts.length > 1 ? <b className="gd-vs" dir="rtl">{parts.map((x, i) => <span key={i} dir="rtl">{x}</span>)}</b> : <b dir="auto">{v}</b>; };
 
 export function StockGuide({ hdrName, s, k, r, light, fin: finNode, finChip, chart, unNote, topCard }: { hdrName?: string; topCard?: React.ReactNode; unNote?: React.ReactNode; s: any; k: string; r: any; light?: boolean; fin?: React.ReactNode; finChip?: React.ReactNode; chart?: React.ReactNode }) {
   const [tabRaw, setTab0] = useState<'t' | 'f' | 'v' | 'd'>(s.nohist ? 'f' : 't');
@@ -564,6 +576,8 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, finChip, cha
   // The page summary belongs to one stock. Keep the code with the value and read it through k, so a value that
   // arrives for one stock can never render under another one's name, even for a single frame.
   const [pmOwn, setPmOwn] = useState<{ k: string; p: any } | null>(null);
+  // Rule 2: one number's three answers open at a time, and nothing else on this list open beside it.
+  const [finOpen, setFinOpen] = useState<number | null>(null);
   const pmS = pmOwn && pmOwn.k === k ? pmOwn.p : null;
   const pgNow = pageOf(k); // the page can land after this component mounts (slow first visit): pmS has to follow the page, not the mount
   useEffect(() => { let on = true; if (!NEW(k)) setPmOwn({ k, p: null }); else if (pgNow) setPmOwn({ k, p: pgNow }); else { setPmOwn({ k, p: null }); loadPilotM(k).then(x => on && setPmOwn({ k, p: x })); } return () => { on = false; }; }, [k, !!pgNow]);
@@ -604,11 +618,32 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, finChip, cha
       {tab === 'd' && light && !gd ? <p className="gd-sum">الخلاصة مش موجودة للسهم ده لحد ما تتم مراجعته. الأرقام اللي في تبويب المالي من القوائم المنشورة.</p> : null}
       {gd && tab === 'v' ? <ClosedComparison code={k} name={hdrName||s.name}/> : gd && tab === 'd' ? <><ClosedValuation code={k} price={s.close} date={s.date} name={hdrName||s.name}/>{!light ? summaryEl(true) : null}</> : s.noind && (tab === 't' || tab === 'd') ? null : tab === 'v' ? <FairInline code={k} now={s && typeof s.close === 'number' ? s.close : undefined} nowDate={s && typeof s.date === 'string' ? s.date : undefined} /> : HELD.includes(k) && tab !== 't' ? (unNote || <p className="gd-sum">{heldWhy(k) || HELD_MSG}</p>) : nop && tab === 't' ? <p className="gd-sum">القراءة الفنية مش معروضة للسهم ده.<small>بيانات الشارت للسهم ده لسه ماتراجعتش، فمستويات السعر والمؤشرات مش معروضة. سعر الإقفال وتاريخه فوق هما اللي معروضين للسهم ده.</small></p> : light && tab === 'f' ? finNode : tab === 'd' ? (light ? null : summaryNode || <DecisionCard s={s} k={k} />) : <>
         {tab === 'f' ? <p className="gd-sum">{tab === 'f' ? (NEW(k) && pmS && pmS.fin_summary_ar ? pmS.fin_summary_ar : finSummary(k, r)) : techSummary(s)}<small>{tab === 'f' ? finLineAr : 'وصف للي حصل لحد إقفال ' + s.date + '، مش توقع.'}</small></p> : <details className="gd-det"><summary>وصف السعر بالكلام</summary><p className="gd-sum">{tab === 'f' ? (NEW(k) && pmS && pmS.fin_summary_ar ? pmS.fin_summary_ar : finSummary(k, r)) : techSummary(s)}<small>{tab === 'f' ? finLineAr : 'وصف للي حصل لحد إقفال ' + s.date + '، مش توقع.'}</small></p></details>}
-        <Det>{items.map((it, i) => <div key={i} className={'gd-it ' + (it.tone || '')}>
-          <div className={'gd-h' + (PVN() ? ' gd-h2' : '')}><span>{it.label}</span>{PVN() && String(it.value).indexOf(' · ') > 0 ? <Val1 v={String(it.value).split(' · ')[0]} /> : <Val v={it.value} />}</div>{PVN() && String(it.value).indexOf(' · ') > 0 ? <p className="gd-sub">{String(it.value).split(' · ').slice(1).join(' · ')}</p> : null}
-          <p><em>يعني إيه: </em>{it.mean}</p>
-          <p><em>تأثيره على السهم: </em>{it.effect}</p>
-        </div>)}</Det>
+        <>{(() => { const list = items.map((it, i) => {
+          // Rule 2 (docs/CONVERSION_RULES.md): the number shows alone, a small arrow sits beside it, and the
+          // arrow opens that number's three one-line answers - what it means, what it affects, what it is
+          // compared with. One open at a time, and no paragraph under the number whether it is open or closed.
+          // The three lines are cut from the page's own text by scripts/apply_fin_arrows.py, which writes
+          // tap_ar; a page that carries none draws the number with no arrow rather than with a paragraph, and
+          // that script's count names any page in that state.
+          const tap = it.tap_ar; const open = finOpen === i;
+          const vparts = String(it.value).split(' · ');
+          // The ` · ` tail is the arrow's comparison line when the arrow carries it (cmp_src value or
+          // value_detail); when it is not a figure the arrow carries, it stays under the number rather than
+          // leaving the page. Nothing is drawn twice.
+          const tailStays = vparts.length > 1 && !(tap && (tap.cmp_src === 'value' || tap.cmp_src === 'value_detail'));
+          return <div key={i} className={'gd-it ' + (it.tone || '')}>
+            <div className={'gd-h' + (PVN() ? ' gd-h2' : '')}><span>{it.label}</span><span className="gd-hv">{PVN() ? <Val1 v={vparts[0]} /> : <Val v={vparts[0]} />}{tap ? <button type="button" className={'gd-arw' + (open ? ' on' : '')} aria-expanded={open} aria-label="اشرحلي الرقم ده" onClick={() => setFinOpen(open ? null : i)}>{open ? '▴' : '▾'}</button> : null}</span></div>
+            {tailStays ? <p className="gd-sub">{vparts.slice(1).join(' · ')}</p> : null}
+            {open && tap ? <ul className="gd-tap" data-fin-tap="1"><li><b>يعني إيه:</b> {tap.mean_ar}</li><li><b>بيأثر على إيه:</b> {tap.effect_ar}</li><li><b>بيتقارن بإيه:</b> {tap.cmp_ar}</li></ul> : null}
+            {/* A page this pass has not reached yet keeps the two lines it always had, marked, so the state is
+                countable instead of silent: the sweep is finished when no page carries data-fin-fallback. */}
+            {!tap ? <div data-fin-fallback="1"><p><em>يعني إيه: </em>{it.mean}</p><p><em>تأثيره على السهم: </em>{it.effect}</p></div> : null}
+          </div>; });
+          // The financial numbers draw open: rule 2 says the number shows alone with its arrow beside it, and a
+          // list behind a «التفاصيل» disclosure is a list the reader has to open before a single number exists
+          // to tap. The technical items keep the disclosure they have always had.
+          return tab === 'f' ? <div className="gd-finlist">{list}</div> : <Det>{list}</Det>;
+        })()}</>
       </>}
       {tab === 'f' && !held ? finChip : null}
       {!light && !held && tab === 'f' && WIDE.includes(k) ? finNode : null}
