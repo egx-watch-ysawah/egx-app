@@ -235,7 +235,12 @@ def plan(root, code, ctx):
     if rule == 'minmedmax': pass
     cdp = max(dec(pb['range'][w]) for w in ('low', 'base', 'high'))   # the card prints its range with the decimals it already has
     cdp = max(cdp, 2)
-    nr = {w: rhu(base * nb[mk[w]], cdp) for w in ('low', 'base', 'high')}
+    # THE PRINTED BAND WINS ON AN ADOPTED ROW (main, 28 December 2026). A named code's printed band was chosen
+    # deliberately, and the row records that it was adopted; the peer reprice must not then walk the range away from it.
+    # Before this line the row said "the printed band was adopted" and wrote base x the RECOMPUTED band, so the record and
+    # the number disagreed and a reader who multiplied could catch it (MASR: low 9.81 against 9.88). An adopted row's
+    # range now moves only with its base.
+    nr = {w: rhu(base * (adopted['band'][w] if adopted else nb[mk[w]]), cdp) for w in ('low', 'base', 'high')}
     price = rR.get('price')
     if price is None: raise No('no price')
     # A marker change is refused only when the band was already right. When the band itself was stale, the marker moves
