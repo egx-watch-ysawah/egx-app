@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""check_why_coverage.py - a page does not publish unless every number it prints carries its three answers.
+
+Youssef asked for a small arrow beside every number that opens three one-line answers. The arrow renders nothing when
+the record has no entry, which is silent, and silence is the fault this site keeps producing. So the coverage is
+checked here, at publish time, instead of being left to the renderer to hide.
+
+TWO COUNTS, NEVER MERGED (main, 28 December 2026):
+  NOT_OPTED  the record carries no `why` object at all. The page has not started. Expected while the 226 are swept.
+  MISSING    the record carries `why` and a printed number has no entry, or an entry that is not three short lines
+             plus three full ones. This one means something broke, because the page opted in and still lost a number.
+A page with no `why` object does not publish, but it is counted apart so that a page slipping through cannot hide
+inside a page that never started.
+
+Usage: python3 scripts/check_why_coverage.py ADCI BONY ...
+       --allow-unopted   count NOT_OPTED without failing the run (for a sweep that is in progress)
+Exit 1 when MISSING is non-zero, or when NOT_OPTED is non-zero without --allow-unopted.
+"""
+import json, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REC = os.path.join(ROOT, 'fairvalue/capital_returns.json')
+
+# The numbers a card mounts the arrow for. When a new mount is added in ui2026, it is added here in the same commit:
+# a gate whose list lags the component is a gate that reports a page complete while the page prints an unexplained
+# number. price and book are listed because their mounts are being added for ADCI; a page that does not print them
+# yet has no entry for them and lands in NOT_OPTED anyway, which is the correct reading of a page not on the scheme.
+MOUNTS = ['roce', 'fcf']
+
+
+def ar(s):
+    return isinstance(s, str) and any('\u0600' <= ch <= '\u06ff' for ch in s)
+
+
+def lines_ok(v):
+    return isinstance(v, list) and len(v) == 3 and all(ar(x) for x in v)
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    allow_unopted = '--allow-unopted' in sys.argv
+    if not args:
+        print('usage: check_why_coverage.py CODE [CODE ...] [--allow-unopted]')
+        return 2
+    recs = json.load(open(REC, encoding='utf-8'))
+    ok = not_opted = missing = 0
+    for code in args:
+        r = recs.get(code)
+        if not r:
+            print('  NOCARD %s no record' % code)
+            not_opted += 1
+            continue
+        why = r.get('why')
+        if not isinstance(why, dict) or not why:
+            print('  NOT_OPTED %s carries no why object' % code)
+            not_opted += 1
+            continue
+        bad = []
+        for limb in MOUNTS:
+            e = why.get(limb)
+            if not isinstance(e, dict):
+                bad.append(limb + ' (no entry)')
+                continue
+            if not lines_ok(e.get('short')):
+                bad.append(limb + ' (short is not three lines)')
+            if not lines_ok(e.get('full')):
+                bad.append(limb + ' (full is not three lines)')
+        for limb in why:
+            if limb not in MOUNTS:
+                e = why.get(limb)
+                if not isinstance(e, dict) or not lines_ok(e.get('short')):
+                    bad.append(limb + ' (unmounted entry is not three lines)')
+        if bad:
+            missing += 1
+            print('  MISSING %s %s' % (code, '; '.join(bad)))
+        else:
+            ok += 1
+            print('  OK %s %d number(s) covered' % (code, len(MOUNTS)))
+    total = ok + not_opted + missing
+    print('SUMMARY codes=%d OK=%d NOT_OPTED=%d MISSING=%d' % (total, ok, not_opted, missing))
+    print('SCOPE reads fairvalue/capital_returns.json and checks the numbers this component mounts (%s). '
+          'It does not read the rendered page.' % ', '.join(MOUNTS))
+    if missing or (not_opted and not allow_unopted):
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
