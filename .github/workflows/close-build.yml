@@ -621,10 +621,21 @@ jobs:
           except Exception as e:
               print('::error title=continuity check::the check could not read its own record (%s), so it has not shown that every store reaches %s' % (e.__class__.__name__, s))
               sys.exit(1)
-          if codes:
-              print('::error title=continuity::%d code(s) do not reach %s: %s. Each line above names the session the series ends on and what stops it; the pages say the same, and this run is red until the store does.' % (len(codes), s, ' '.join('%s(%s)' % (c['code'], c['store_ends']) for c in codes)))
+          # A CODE BEHIND THE STORE IS EXCUSED ONLY WHEN ITS OWN RECORD SAYS WHY AND THE PAGE PRINTS IT (main, 28 December
+          # 2026). The reason lives in store/<CODE>.json's continuity block, written by the extend and the repair; the
+          # reader sees it because feed_status_gen renders that same block onto the card and the list. Both conditions
+          # are required, so an excuse is never a silence, and a code behind the store with nothing recorded still fails
+          # this step exactly as it did. The excused codes are named with their reasons on every run.
+          # The price-freshness gate reads the same module, so the two cannot drift apart and leave one switched off.
+          sys.path.insert(0, 'scripts')
+          import continuity_excuse as CE
+          exc, ref = CE.split('.', [c['code'] for c in codes])
+          CE.report(exc, ref)
+          if ref:
+              print('::error title=continuity::%d code(s) do not reach %s with nothing to excuse them: %s. Each line above says what is missing - a recorded reason, or a sentence printed for it. The pages must say why, and this run is red until they do.' % (len(ref), s, ', '.join('%s(%s)' % (c, why.split(';')[0]) for c, why in ref)))
               sys.exit(1)
-          print('every store reaches %s' % s)
+          if exc:
+              print('%d code(s) behind %s, every one excused with a reason printed on its page: %s' % (len(exc), s, ', '.join(sorted(exc))))
           PY
       # The card is not the page. dec_ar is written into the page file when the page is built and keeps its own copy
       # of the card's price sentence, so a band the plan withdrew stays printed on the page while the card and the

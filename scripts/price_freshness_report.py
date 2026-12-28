@@ -41,7 +41,15 @@ if nodata:
 # store files with each other, not only with their card
 newest = max([d for _, d in storelag], default='')
 lag = sorted([x for x in storelag if x[1] < newest])
+# A LAGGING STORE IS EXCUSED ONLY WHEN ITS OWN RECORD SAYS WHY AND THE PAGE PRINTS IT (main, 28 December 2026). The
+# rule and the module are the same ones close-build's 6c uses, so the two gates cannot drift apart and leave one of
+# them switched off later. No record, no excuse: a code behind the newest session with nothing recorded fails this
+# gate now, where until today it was only printed. That is the half of the rule that makes it a gate.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+import continuity_excuse as CE
+excused, unexplained = CE.split(root, [c for c, _ in lag])
 if lag:
     print('  STORE LAGGING the newest session, not a card fault: ' + ', '.join("%s's store ends %s" % (c, d) for c, d in lag))
-# hard gate: only a card behind its own store fails; no-store-bars and store lag are printed, not failed
-sys.exit(1 if behind else 0)
+    CE.report(excused, unexplained)
+# hard gate: a card behind its own store fails, and so does a store behind the newest session with nothing recorded
+sys.exit(1 if (behind or unexplained) else 0)

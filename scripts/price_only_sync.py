@@ -102,8 +102,15 @@ NON_PRICE_SUBTREES = ('multiples', 'peer_stats', 'peers', 'peer_compare', 'peer_
 
 
 def _non_price_path(path):
-    """is this JSON path inside a block whose numbers are peer statistics or multiples, never the share price"""
-    return any(seg in NON_PRICE_SUBTREES for seg in path)
+    """is this JSON path inside a block whose numbers are peer statistics or multiples, never the share price
+
+    The index has to come off the segment before the comparison: _join_path writes a list index onto the end of the
+    key before the dot, so a figure inside peers[17] arrives here as the segment 'peers[17]', which matched none of
+    NON_PRICE_SUBTREES and was therefore counted as a surviving share price. On 28 December 2026 that refused BONY -
+    its price moved 4.15 to 4.09 and a peer row happened to print 4.15, so the card was left a session behind by a
+    figure that was never the share price. The figure is still named in nonprice_survivors, so it is reported, not
+    hidden; it just no longer blocks the move."""
+    return any(re.sub(r'\[[0-9]+\]$', '', str(seg)) in NON_PRICE_SUBTREES for seg in path)
 
 
 def swap_tree(node, old_price, new_price, old_date, new_date, path=()):
