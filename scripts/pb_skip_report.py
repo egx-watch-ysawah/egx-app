@@ -102,11 +102,16 @@ for o in ('written', 'kept', 'blocked', 'nothing_attempted'):
     print('| %s | %d |' % (o, _oc.get(o, 0)))
 print()
 print()
-print('| field | lines | cards |')
-print('| --- | --- | --- |')
+# THE CROSS-TAB IS THE NUMBER THAT MATTERS (main, 28 December 2026). This table split lines by field and the counts above
+# split them by outcome, and nothing crossed the two - so «how many KEPT lines are lines_ar», the question the body-line
+# item exists for, could not be read out of the file. It is one column.
+_keptf = lambda f: [(c, i, r) for (c, i, r) in by_field[f] if (r.get('outcome') or 'kept') == 'kept']
+print('| field | lines | cards | kept | kept cards |')
+print('| --- | --- | --- | --- | --- |')
 for field in sorted(by_field, key=lambda f: (FIELD_ORDER.get(f, 9), f)):
-    fs = by_field[field]
-    print('| %s | %d | %d |' % (field, len(fs), len({c for (c, _, _) in fs})))
+    fs = by_field[field]; kf = _keptf(field)
+    print('| %s | %d | %d | %d | %d |' % (field, len(fs), len({c for (c, _, _) in fs}), len(kf),
+                                          len({c for (c, _, _) in kf})))
 print()
 print('By reason: ' + ', '.join('%s %d' % (k, reasons[k]) for k in sorted(reasons)) + '.')
 print()
@@ -176,6 +181,8 @@ if len(sys.argv) > 2:
             'not_attempted': [{'code': c, 'reasons': sorted(r['reasons'])} for (c, _, _), r in sorted(NOT_ATTEMPTED.items())],
             'held_whole': {'withheld': sorted(withheld), 'no_price': sorted(no_price)},
             'by_field': {f: {'lines': len(by_field[f]), 'cards': len({c for (c, _, _) in by_field[f]})} for f in by_field},
+            # the intersection the field split and the outcome counts could not express: kept lines, by field
+            'kept_by_field': {f: {'lines': len(_keptf(f)), 'cards': len({c for (c, _, _) in _keptf(f)})} for f in by_field},
             'by_reason': dict(sorted(reasons.items())),
             'unknown_reason_codes': sorted({c for (c, _, _), r in rows.items() if 'unknown' in r['reasons']}),
             'frozen': [{'code': c, 'field': f, 'index': i, 'outcome': r.get('outcome') or 'kept',
