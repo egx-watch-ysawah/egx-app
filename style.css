@@ -232,16 +232,15 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 .cr-arrow-b { margin-top: 6px; padding: 8px 10px; border: 1px solid #24303c; border-radius: 10px; background: #0d141a; }
 .cr-arrow-l { margin: 0 0 6px; font-size: 12.5px; line-height: 1.6; color: #cfd6e0; }
 .cr-arrow-l:last-child { margin-bottom: 0; }
-/* THE PANEL TAKES THE ROW, NOT THE SPACE BESIDE THE NUMBER (main, 28 December 2026). The first draft sat inside the
-   price row and pushed it on a narrow screen. Capping the line length in the record would have fixed this record and
-   left the next one to whoever wrote it; the layout belongs here instead. An open arrow takes a full line of its own
-   row, and the text wraps inside whatever width that row has - 360px as much as 1180px. */
-.cr-arrow[open] { flex-basis: 100%; display: block; }
-/* The value cell shrinks to its content, so an open drawer inside it is as wide as the chips beside it - 135px at
-   360px, which is a column of one word per line. While a drawer is open the cell takes the whole row and the row
-   wraps, so the answers get the page's width and the figures keep their place when it closes. */
-.cr-row:has(.cr-arrow[open]) { flex-wrap: wrap; }
-.cr-val:has(.cr-arrow[open]) { flex: 1 1 100%; justify-content: flex-start; }
+/* THE DRAWER GOES UNDER ITS ROW, NOT OVER IT (main, 28 December 2026). The first two attempts re-flowed the row to
+   give the panel width: the cell took the whole row, the row wrapped, and the number the reader had just tapped
+   disappeared above its own explanation. A drawer that hides the number it explains is worse than no drawer. So the
+   row keeps its exact shape - label and value on one line, closed or open - and the panel is taken out of the flow and
+   placed on the line below, at the row's full width. The number never moves, and the label cannot end up under it. */
+.cr-row { position: relative; }
+.cr-row:has(.cr-arrow[open]) { z-index: 3; }
+.cr-arrow[open] > .cr-arrow-b { position: absolute; top: 100%; inset-inline: 0; margin-top: 4px; z-index: 6; max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 420px) { .cr-arrow-l { font-size: 12px; line-height: 1.55; } }
 .cr-arrow-b { max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 420px) { .cr-arrow-l { font-size: 12px; line-height: 1.55; } }
 /* THE VERDICT CHIP: one of three words, always visible, with its one-line reason under it. */
