@@ -262,7 +262,11 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
     {holdNo ? null : <ol>
       {lines.filter((t: string) => !(rs && t === rs.line_ar)).map((t: string, i: number) => <li key={'l' + i}>{T((liveOn ? t.replace(/^السعر /, 'الإقفال ') : t) + (stl && t.indexOf('مرة') >= 0 && d.price != null && new RegExp('(^|[^0-9.])' + String(d.price).replace(/\./g, '\\.') + '(?![0-9])').test(t) ? ' (سعر ' + dateAr(price != null && Math.abs(price - d.price) < 0.005 ? stl : String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ') + ')' : ''))}</li>)}
       <li>{T(d.confidence_ar)}</li>
-      {nrShown && <li>{nrShown}</li>}
+      {/* A WITHHELD RANGE IS A CHIP, NOT A PARAGRAPH (main, 28 December 2026, after Youssef read the card). This <li>
+          was where BONY's four-line «فيه نطاق محسوب للسهم ده ... بس مش بنعرضه» actually rendered - not the two elements
+          in ClosedValuation that carry the same field name. The chip is the face; the reason the record already
+          carried sits behind the chip's own arrow, one tap, because it is longer than a line. */}
+      {nrShown && <li className="dc-wd" data-withheld-reason="1"><span className="dc-pbt w">النطاق مسحوب</span><details className="cr-arrow" data-arrow="withheld"><summary aria-label="اشرحلي"><i className="cr-chev" aria-hidden="true"/></summary><div className="cr-arrow-b"><p className="cr-arrow-l">{nrShown}</p></div></details></li>}
     </ol>}
     {!holdNo && <PeerList peers={d.peers} metric={peerMetricOf(d.peers)} />}
     {holdNo || (price != null && stl && !show) ? null : price != null && stl ? <p className="dc-ft">النطاق محسوب على أرقام {dateAr(String(d.as_of || d.price_date || '')).split(' ').slice(1).join(' ')}، والسعر اللي فوق من {dateAr(stl).split(' ').slice(1).join(' ')}.</p> : price != null ? (function () { const cut = (x: any) => dateAr(String(x || '')).split(' ').slice(1).join(' '); const pick = (...xs: any[]) => { for (const x of xs) { const v = cut(x); if (v) return v; } return ''; }; const pD = pick(d.price_date, d.as_of); const mD = pick(d.mult_date, d.as_of, d.price_date); const bD = pick(d.base_date, d.mult_date, d.as_of, d.price_date); // Comparison-only multiples (the yield-model bank cards): the peer table is not an input to the range, so the range's date is the model's own base date and the peer table's date is named as the comparison it is. Never print 'النطاق على مضاعفات' on these cards.
