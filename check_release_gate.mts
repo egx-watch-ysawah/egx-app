@@ -42,6 +42,12 @@ const OPERAND = /السعر\s+\d|إقفال\s+\d|جنيه للسهم|السهم\
 // correct reading of those sentences rather than a pass.
 const PEER_MARK = /مقابل|بتتداول بين|بنقارن بيها|شركات أدوية شبهها|غير النزهة|غير السهم نفسه|بيانات السوق|الشركات المقارنة|مجموعة النشاط|مقارنة بمجموعة|عند \d+ شركات|الأقران|شركات\s*:/;
 const OWN_PRICE = /السعر\s+\d|إقفال\s+\d/;
+// A SENTENCE MAY NAME A BASE OF ITS OWN, and that base wins for that sentence. DAPH prints «حالة القيمة الدفترية 27.59
+// جنيه (المصدر المتأخر): السعر يبقى حوالي 3.27 مرة الدفترية» - a sensitivity case on a second book - and the gate
+// compared it against the record's 24.0 and reported «where the close gives 3.24», a third base that appears nowhere on
+// the card. A check that invents a base reports a wrong number with the authority of a check, so the sentence's own
+// named book is used when it has one. It only overrides a figure that is already a book multiple, never a P/E.
+const BOOK_NAMED = /(?:القيمة\s+)?الدفترية\s*(?:للسهم\s*)?(?:حالة\s*)?\(?\s*(\d+(?:\.\d+)?)/;
 const HOLD = process.argv.includes('--hold');
 let bad = 0;
 const reasons: Record<string, string[]> = {};
@@ -77,12 +83,15 @@ for (const code of codes) {
       // 1.32 يعني 3.77 على القيمة الدفترية، والسهم ما تداولش تحت 3.46 … في آخر 250 جلسة» - the second ratio belongs to
       // the 250-session low (1.21), not to this close, and checking it against the close reported a wrong multiple on a
       // card that was right. A second ratio in the same sentence refers to a price the sentence does not attribute.
+      const nb = BOOK_NAMED.exec(s);
       let checkedOne = false;
       for (const g of figs) {
         if (checkedOne) break;
         if (!(g.val > 0) || !(g.base > 0) || !(close > 0)) continue;
+        let base = g.base;
+        if (nb && bases.bvps && Math.abs(g.base - bases.bvps) < 1e-9) base = +nb[1];
         const dec = (String(g.val).split('.')[1] || '').length;
-        const exp = +(close / g.base).toFixed(dec);
+        const exp = +(close / base).toFixed(dec);
         checkedOne = true;
         if (exp !== +g.val) { stale++; reasons[code].push('STALE prints ' + g.val + ' where the close gives ' + exp + ': ' + s.slice(0, 200)); console.log('  STALE ' + code + ' prints ' + g.val + ' where the close gives ' + exp + ': ' + s.slice(0, 120)); }
       }
