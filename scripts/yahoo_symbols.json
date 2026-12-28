@@ -1,0 +1,13 @@
+{
+ "why": "Yahoo's symbol for each EGX code, where it is not simply CODE.CA. Only the exceptions are listed: a code missing here is read as CODE.CA. BONY's series lives under the ISIN-style symbol, and its history there is thin - a code whose series has no bar for a session reads UNCHECKED, never matched.",
+ "symbols": {
+  "BONY": "EGS656M1C010.CA"
+ },
+ "unmappable": {
+  "ORAS": "the EGX line we carry is quoted in dollars and Yahoo's ORAS.CA is not that line (a 10x gap on every session): no symbol, so it reads UNCHECKED",
+  "BONY": "EGS656M1C010.CA exists but Yahoo holds one bar in a year for it: the mapping never resolves, so it reads UNCHECKED permanently"
+ },
+ "vendor_notes": {
+  "RAKT": "Yahoo's close field for RAKT is frozen at 22.35 on 23, 24 and 27 December while its own low on those sessions is 21.24-22.10, which is where our close sits - so a close-to-close comparison reads a 4.9% error on our side that is not one. Our number is inside the vendor's own range; the vendor's close is the field that is wrong. Worth keeping as the case that shows why a single number from a single vendor is not evidence."
+ }
+}

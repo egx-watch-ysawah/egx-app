@@ -28,7 +28,8 @@ import collections, glob, json, os, re, sys
 from datetime import datetime, timezone, timedelta
 from live_common import *
 from zoneinfo import ZoneInfo
-import tv_reconcile_guard as _rguard   # may this stored scan date be reconciled at all (scripts/tv_reconcile_guard.py)
+import tv_reconcile_guard as _rguard
+import tv_reconcile_labels as _rlabels   # the wording of the reconcile block, with its own test   # may this stored scan date be reconciled at all (scripts/tv_reconcile_guard.py)
 AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 def ar_date(d):
     try:
@@ -93,29 +94,17 @@ def _ref_sources(codes, date):
         if seg: out[seg.get('source') or 'unknown'] += 1
     return out
 def _recon_label(srcs):
-    """The sources a reconciliation actually compared (owner, 8 Dec 2026). A date whose reference bar is the TradingView
-    bar is not corroboration: the entry says so instead of reading as two sources agreeing. `compared` stays the count."""
-    keys = sorted(k for k in srcs if k)
-    ref = keys[0] if len(keys) == 1 else ('mixed: ' + ', '.join(keys) if keys else 'unknown')
-    ok = ref == 'Starta Markets'
-    # The entry names the two values it compared and where each came from, in its own text: the label used to be the only
-    # place a reader could learn that the second value was not Starta's (17 Dec 2026).
-    lab = ('المقارنة: إقفال المسح المخزّن (TradingView) مقابل إقفال المتجر (%s)، فده مقارنة بين مصدرين.' % ref if ok
-           else 'المقارنة: إقفال المسح المخزّن (TradingView) مقابل إقفال المتجر (%s)، فالمصدر واحد والفرق هنا معناه اتفاق قراءتين مش مصدرين متطابقين.' % ref)
-    return {'ref_source': ref, 'scan_source': TV_SRC, 'compared_sources': 'TradingView vs ' + ref, 'corroborated': ok, 'label_ar': lab}
+    """The sources a reconciliation compared, and whether it was corroboration at all. Kept as a wrapper so the one
+    place that decides the wording is scripts/tv_reconcile_labels.py, which has its own test."""
+    return _rlabels.recon_label(srcs, TV_SRC)
+
+
 def _recon_block(recon, ledger, n):
-    """What tv_close_rows.json carries as `reconcile`. A run that reconciled nothing says so and names the last session it
-    did reconcile; it does not reprint an old entry in the shape of a current one (17 Dec 2026: the page carried the
-    17:25:49 entry with date null for hours after that run had finished)."""
-    if recon: return recon
-    last = (ledger.get('tv_reconcile') or [None])[-1]
-    prev = None
-    if isinstance(last, dict) and last.get('date'):
-        prev = {'date': last.get('date'), 'checked_at': last.get('checked_at'), 'compared': last.get('compared'),
-                'differ': len(last.get('closes_differ') or []), 'scan_source': last.get('scan_source') or TV_SRC,
-                'store_source': last.get('ref_source'), 'corroborated': last.get('corroborated')}
-    return {'date': None, 'reconciled': False, 'checked_at': n.isoformat(timespec='seconds'),
-            'label_ar': 'مفيش جلسة اتقارنت في التشغيل ده.', 'last': prev}
+    """What tv_close_rows.json carries as `reconcile`. A run that reconciled nothing says why, names the single source
+    and the last independent reference, and does not reprint an old entry in the shape of a current one."""
+    return _rlabels.recon_block(recon, ledger, n, TV_SRC, starta_last_bar())
+
+
 def starta_last_bar():
     """The last date the store's own segment record says Starta supplied a bar for. Read, never assumed."""
     last = ''

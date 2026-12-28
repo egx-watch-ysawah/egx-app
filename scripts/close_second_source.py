@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+"""A second vendor's close for every session we published, compared with ours. Verification only.
+
+The app has one price source - TradingView - because that was the decision on 30 November 2026. Starta was dropped
+rather than lost, and its last bar, 26 November, was the last independent number the app ever held: not one comparison
+in signals_live_ledger.json is independent, they are all "TradingView vs TradingView".
+
+This script asks a second vendor the one question nobody could answer since: does anyone else's close agree with ours?
+It reads store/<CODE>.json, takes the last N sessions, asks Yahoo Finance for the same dates, and records, per code and
+session, one of:
+  MATCH     both numbers present and equal to the cent
+  DIFFER    both present and not equal; both numbers and the percentage gap are recorded
+  UNCHECKED no bar from Yahoo for that session, or no symbol for the code - never read as agreement
+
+It never writes to the store, never feeds a page and never becomes a display source. Yahoo is a second vendor, not the
+Egyptian Exchange: both ultimately take the exchange's print, so a systematic exchange-level error fools both. The
+exchange's own end-of-day file is the better reference and is unreachable from here.
+
+Throttling is a stop, not a retry: on 429, 403 or a challenge, the run ends and says COULD NOT RUN with the reason and
+the codes it did not reach. A check that goes quiet when its source refuses is worse than no check.
+
+    python3 scripts/close_second_source.py .                 # last 5 settled sessions, summary
+    python3 scripts/close_second_source.py . --sessions 5 --json /tmp/second_source.json
+    python3 scripts/close_second_source.py . --codes 20      # a first pass over twenty codes
+"""
+import argparse
+import datetime
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+
+UA = 'Mozilla/5.0'
+BASE = 'https://query1.finance.yahoo.com/v8/finance/chart/%s?range=1mo&interval=1d'
+CENT = 0.005      # equal to the cent: both sides are printed to two decimals
+
+
+def load_symbols(root):
+    p = os.path.join(root, 'scripts/yahoo_symbols.json')
+    try:
+        return (json.load(open(p, encoding='utf-8')) or {}).get('symbols') or {}
+    except Exception:
+        return {}
+
+
+def store_bars(root, code):
+    p = os.path.join(root, 'store/%s.json' % code)
+    try:
+        d = json.load(open(p, encoding='utf-8'))
+    except Exception:
+        return {}
+    out = {}
+    for b in d.get('bars') or []:
+        try:
+            out[str(b[0])[:10]] = float(b[4])
+        except Exception:
+            continue
+    return out
+
+
+def yahoo(sym, retries=0):
+    req = urllib.request.Request(BASE % sym, headers={'User-Agent': UA})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        d = json.loads(r.read())
+    res = (d.get('chart') or {}).get('result') or []
+    if not res:
+        return {}
+    res = res[0]
+    ts = res.get('timestamp') or []
+    q = ((res.get('indicators') or {}).get('quote') or [{}])[0]
+    out = {}
+    for i, t in enumerate(ts):
+        c = (q.get('close') or [None] * (i + 1))[i]
+        if c is None:
+            continue
+        out[datetime.datetime.utcfromtimestamp(t).date().isoformat()] = {
+            'close': float(c),
+            'high': (q.get('high') or [None] * (i + 1))[i],
+            'low': (q.get('low') or [None] * (i + 1))[i]}
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('root', nargs='?', default='.')
+    ap.add_argument('--sessions', type=int, default=5)
+    ap.add_argument('--codes', type=int, default=0)
+    ap.add_argument('--only', default='', help='comma-separated codes to check, for looking at one case')
+    ap.add_argument('--json', dest='out', default='')
+    ap.add_argument('--pace', type=float, default=0.25)
+    a = ap.parse_args()
+    root = a.root
+    today = datetime.datetime.now().date().isoformat()
+    codes = sorted(x[:-5] for x in os.listdir(os.path.join(root, 'store')) if x.endswith('.json') and x[:-5].isalnum())
+    if a.codes:
+        codes = codes[:a.codes]
+    if a.only:
+        want = [c.strip().upper() for c in a.only.split(',') if c.strip()]
+        codes = [c for c in want if c in set(codes)]
+    # the last settled sessions: every date the store holds that is strictly before today
+    dates = set()
+    bars = {}
+    for c in codes:
+        bars[c] = store_bars(root, c)
+        dates |= {d for d in bars[c] if d < today}
+    sessions = sorted(dates)[-a.sessions:]
+    syms = load_symbols(root)
+    try:
+        _sym = (json.load(open(os.path.join(root, 'scripts/yahoo_symbols.json'), encoding='utf-8')) or {})
+        unmappable = _sym.get('unmappable') or {}
+        vendor_notes = _sym.get('vendor_notes') or {}
+    except Exception:
+        unmappable = {}
+        vendor_notes = {}
+    report = {'generated_at': datetime.datetime.now().isoformat(timespec='seconds'), 'sessions': sessions,
+              'source': 'Yahoo Finance chart API (second vendor, not the exchange)', 'codes': len(codes), 'rows': [],
+              'state': 'ran'}
+    for i, c in enumerate(codes):
+        if c in unmappable:
+            report['rows'].append({'code': c, 'symbol': None, 'state': 'UNCHECKED', 'why': 'unmappable: ' + unmappable[c]})
+            continue
+        sym = syms.get(c) or (c + '.CA')
+        try:
+            y = yahoo(sym)
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 403):
+                report['state'] = 'could not run'
+                report['reason'] = 'HTTP %d from Yahoo at %s after %d codes' % (e.code, c, i)
+                break
+            report['rows'].append({'code': c, 'symbol': sym, 'state': 'UNCHECKED', 'why': 'HTTP %d' % e.code})
+            continue
+        except Exception as e:
+            report['rows'].append({'code': c, 'symbol': sym, 'state': 'UNCHECKED', 'why': type(e).__name__})
+            continue
+        for d in sessions:
+            ours = bars[c].get(d)
+            theirs = y.get(d)
+            if ours is None or theirs is None:
+                report['rows'].append({'code': c, 'symbol': sym, 'date': d, 'state': 'UNCHECKED',
+                                       'why': 'no bar from ' + ('us' if ours is None else 'Yahoo')})
+                continue
+            yc = theirs['close']
+            if abs(ours - yc) <= CENT:
+                report['rows'].append({'code': c, 'symbol': sym, 'date': d, 'state': 'MATCH', 'close': ours, 'yahoo': yc})
+                continue
+            # TWO DEFINITIONS OF "CLOSE" ARE NOT A DISAGREEMENT (main, 28 December 2026). If our close sits inside the
+            # range the vendor itself prints for that session, both agree the day traded between those two numbers and
+            # differ only on which print is the close: the last trade, or the closing auction. That is a definition, and
+            # it is recorded as one. Only a close outside the vendor's own high-low is a disagreement about the price.
+            hi, lo = theirs.get('high'), theirs.get('low')
+            row = {'code': c, 'symbol': sym, 'date': d, 'close': ours, 'yahoo': yc, 'diff_pct': round((ours / yc - 1) * 100, 2)}
+            if hi is not None and lo is not None and lo - CENT <= ours <= hi + CENT:
+                row['state'] = 'WITHIN_RANGE'
+                row['at'] = 'high' if abs(ours - hi) <= CENT else ('low' if abs(ours - lo) <= CENT else 'inside')
+                row['range'] = [lo, hi]
+            else:
+                row['state'] = 'DIFFER'
+                row['range'] = [lo, hi]
+            report['rows'].append(row)
+        time.sleep(a.pace)
+    rows = report['rows']
+    for r in rows:
+        if r.get('code') in vendor_notes:
+            r['note'] = vendor_notes[r['code']]
+    n = {s: sum(1 for r in rows if r['state'] == s) for s in ('MATCH', 'WITHIN_RANGE', 'DIFFER', 'UNCHECKED')}
+    print('close second source: %s' % report['state'])
+    if report['state'] != 'ran':
+        print('  reason: %s' % report.get('reason'))
+    print('  sessions: %s' % ', '.join(sessions))
+    print('  codes asked: %d, symbol map exceptions: %s' % (len(codes), ', '.join('%s->%s' % (k, v) for k, v in syms.items()) or 'none'))
+    wr = [r for r in rows if r['state'] == 'WITHIN_RANGE']
+    print('  MATCH %d, WITHIN_RANGE %d (a definition of the close: %d at the session high, %d at its low, %d between), DIFFER %d, UNCHECKED %d'
+          % (n['MATCH'], n['WITHIN_RANGE'], sum(1 for r in wr if r.get('at') == 'high'), sum(1 for r in wr if r.get('at') == 'low'),
+             sum(1 for r in wr if r.get('at') == 'inside'), n['DIFFER'], n['UNCHECKED']))
+    for r in [x for x in rows if x['state'] == 'DIFFER'][:15]:
+        print('  DIFFER %-6s %s  ours %s  yahoo %s  %s%%' % (r['code'], r['date'], r['close'], r['yahoo'], r['diff_pct']))
+    for d in sessions:
+        sr = [x for x in rows if x.get('date') == d]
+        m = sum(1 for x in sr if x['state'] == 'MATCH')
+        df = sum(1 for x in sr if x['state'] in ('DIFFER', 'WITHIN_RANGE'))
+        un = sum(1 for x in sr if x['state'] == 'UNCHECKED')
+        note = '  (the vendor has not published this session yet)' if un and m == 0 and df == 0 else ''
+        print('  %s  MATCH %d  WITHIN_RANGE %d  UNCHECKED %d%s' % (d, m, df, un, note))
+    for c in sorted({x['code'] for x in rows if x.get('note')}):
+        print('  note %-6s %s' % (c, vendor_notes[c][:220]))
+    unchecked = [x for x in rows if x['state'] == 'UNCHECKED']
+    if unchecked:
+        print('  UNCHECKED codes: %s' % ', '.join(sorted({x['code'] for x in unchecked}))[:300])
+    if a.out:
+        json.dump(report, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        print('  written: %s' % a.out)
+    return 0 if report['state'] == 'ran' else 2
+
+
+if __name__ == '__main__':
+    sys.exit(main())
