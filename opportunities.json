@@ -1,61 +1,61 @@
 {
- "session_date": "2026-12-27",
- "as_of": "2026-12-27T16:52:34+02:00",
+ "session_date": "2026-12-28",
+ "as_of": "2026-12-28T16:44:11+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
   {
-   "code": "SVCE",
-   "name_ar": "جنوب الوادي للاسمنت",
+   "code": "RAYA",
+   "name_ar": "راية",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 8.77,
-   "chg_pct": 3.42,
-   "stop": 8.342,
-   "stop_dist_pct": 4.9,
+   "close": 6.14,
+   "chg_pct": 4.07,
+   "stop": 5.752,
+   "stop_dist_pct": 6.3,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 8.744,
-   "vol_ratio": 5.9,
-   "value_m": 183
+   "sma50": 5.905,
+   "vol_ratio": 2.2,
+   "value_m": 83
   },
   {
-   "code": "ELEC",
-   "name_ar": "الكابلات الكهربائية المصرية",
-   "grade": "medium",
-   "size_pct": [
-    5,
-    8
-   ],
-   "close": 1.62,
-   "chg_pct": 4.52,
-   "stop": 1.549,
-   "stop_dist_pct": 4.4,
-   "above_sma20": true,
-   "above_sma50": true,
-   "sma50": 1.584,
-   "vol_ratio": 4.0,
-   "value_m": 69
-  },
-  {
-   "code": "OLFI",
-   "name_ar": "عبور لاند للصناعات الغذائية",
+   "code": "MHOT",
+   "name_ar": "مصر للفنادق",
    "grade": "weak",
    "size_pct": [
     2,
     3
    ],
-   "close": 19.85,
-   "chg_pct": 5.03,
-   "stop": 19.121,
-   "stop_dist_pct": 3.7,
+   "close": 16.03,
+   "chg_pct": 6.23,
+   "stop": 15.251,
+   "stop_dist_pct": 4.9,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 19.748,
-   "vol_ratio": 6.5,
-   "value_m": 20
+   "sma50": 15.383,
+   "vol_ratio": 5.1,
+   "value_m": 23
+  },
+  {
+   "code": "GIHD",
+   "name_ar": "الغربية الإسلامية للتنمية العمرانية (تعمير)",
+   "grade": "weak",
+   "size_pct": [
+    2,
+    3
+   ],
+   "close": 52.85,
+   "chg_pct": 4.49,
+   "stop": 48.077,
+   "stop_dist_pct": 9.0,
+   "above_sma20": true,
+   "above_sma50": true,
+   "sma50": 48.175,
+   "vol_ratio": 1.8,
+   "value_m": 27
   }
  ],
  "notes": []
