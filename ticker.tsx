@@ -52,14 +52,21 @@ export function Ticker() {
   if (!SYMS.length) return null; // every hook above has run; the strip itself is the reader's own holdings, so nothing to show without them
   let closeLbl = ''; let snapBase = '';
   // In session the strip reads the shared price layer (same number as the stock page and the portfolio); a stock with no verified price is left out. Outside the session it shows the last Starta snapshot with its own date.
-  let f = f0; let items: { k: string; close: number | null; d: number | null }[];
+  let f = f0; let items: { k: string; close: number | null; d: number | null; fd?: string }[];
   if (inSessionNow()) {
     // A HOLDING WITH NO PRICE KEEPS ITS ROW (main, 26 December 2026). The strip used to drop it, so the reader's own holding
     // disappeared from their own strip and "no price today" was indistinguishable from "we do not cover it". The row stays and
     // says «مفيش سعر متاح» where the number would be.
     const qs = SYMS.map(k => ({ k, q: quote(st, k) }));
     if (!qs.length) return null;
-    items = qs.map(x => x.q && !x.q.stale && !x.q.over ? { k: x.k, close: x.q.price, d: x.q.ch } : { k: x.k, close: null, d: null });
+    // A ROW WITH NO LIVE PRINT FALLS BACK TO ITS LAST CLOSE (main, 28 December 2026). During a session the strip said
+    // «مفيش سعر متاح» for every holding until the vendor's first refresh - worse than the session-old close it replaced,
+    // because a reader saw a broken app rather than a price that is a session old. The last close and its date are what
+    // the card below the strip already shows, so the row shows the same number with its own date and says nothing at all
+    // about live. Only a holding with no close anywhere keeps «مفيش سعر متاح».
+    const fbRow: any = {}; ((ix && Array.isArray(ix.rows)) ? ix.rows : []).forEach((r: any) => { if (r && r.code) fbRow[r.code] = r; });
+    items = qs.map(x => x.q && !x.q.stale && !x.q.over ? { k: x.k, close: x.q.price, d: x.q.ch }
+      : (fbRow[x.k] && Number(fbRow[x.k].price) > 0 ? { k: x.k, close: Number(fbRow[x.k].price), d: null, fd: String(fbRow[x.k].date || '') } : { k: x.k, close: null, d: null }));
     // ONE READ, ONE TIME, AND IT IS A READ (main, 23 December 2026). The strip shows several rows that came from a single
     // read of the source, so the read's own time is the one fact true of every row in it - the inverse of the stock page,
     // where a per-row time is the only honest stamp. It is labelled «قراءة» and not «آخر تحديث» because a read is a thing
@@ -93,6 +100,7 @@ export function Ticker() {
     <Link key={i.k + suffix} to={'/' + i.k.toLowerCase()} className="tk-i" tabIndex={suffix ? -1 : 0} aria-hidden={suffix ? true : undefined}>
       <b dir="ltr">{i.k}</b>
       {i.close === null ? <span className="tk-np">مفيش سعر متاح</span> : <span dir="ltr">{fmt(i.close)}</span>}
+      {i.fd ? <span className="tk-fd" dir="ltr">{i.fd.slice(8, 10) + '/' + i.fd.slice(5, 7)}</span> : null}
       {i.d === null ? null : <em dir="ltr" className={Math.abs(i.d) < 0.005 ? 'f' : i.d >= 0 ? 'u' : 'd'}>{Math.abs(i.d) < 0.005 ? '' : i.d >= 0 ? '▲ ' : '▼ '}{(Math.abs(i.d) < 0.005 ? '' : i.d >= 0 ? '+' : '') + (Math.abs(i.d) < 0.005 ? '0.00' : i.d.toFixed(2))}%</em>}
     </Link>
   ));

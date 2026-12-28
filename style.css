@@ -246,3 +246,7 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 .dc-wd .cr-arrow { margin-inline-start: 0; }
 .dc-wd .cr-arrow > summary { min-height: 32px; min-width: 32px; padding: 0 10px; }
 .dc-wd .cr-arrow-b { flex: 1 0 100%; }
+
+/* THE LAST CLOSE FALLBACK CARRIES ITS DATE (main, 28 December 2026). A row showing a number with no date during a session
+   would claim to be live; the date is what makes it the close it is. */
+.tk-fd { font-size: 10.5px; color: #8b95a3; margin-inline-start: 4px; }
