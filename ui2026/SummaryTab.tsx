@@ -24,13 +24,45 @@ const fixLbl = (t: string) => FIXLBL.reduce((a, [x, y]) => a.split(x).join(y), S
 const PCTLBL: Record<string, string[]> = { revenue: ['الإيراد'], pretax: ['الربح قبل الضريبة'], parent_profit: ['ربح مساهمي الأم', 'ربح الأم'], net_profit: ['صافي الربح'] };
 const reconcile = (t: string, earn: any[]) => earn.reduce((a: string, e: any) => { const c = pct(e.pa ?? e.a, e.pb ?? e.b); if (c == null) return a; return (PCTLBL[e.key] || []).reduce((z: string, l: string) => z.replace(new RegExp('(' + l + '\\s*)([+\\-−]?\\d+(?:\\.\\d+)?)%', 'g'), (m: string, pre: string, num: string) => Math.abs(parseFloat(num.replace('−', '-')) - c) <= 0.15 ? pre + (c > 0 ? '+' : '') + c.toFixed(1) + '%' : m), a); }, String(t));
 
-// Prose that is doing a chip's job (28 Dec 2026). A bullet becomes chips only when every piece of it carries a
-// figure AND that figure's own piece names what the figure is; otherwise it stays prose, because a chip whose
-// caption was invented is a wrong number and a reader cannot tell it from a right one. The sentence stays one
-// tap down under «النص»: nothing is deleted, the reading is.
+// Prose that is doing a chip's job (28 Dec 2026). A bullet becomes chips only when every figure in it ends up in
+// a chip; the leftover prose carries no figure at all and goes one tap down under «النص», never onto the surface.
+// A piece names its figure when a naming word appears in that piece, before or after the figure: «و153.4 لو ثابتة
+// 27.8%» names its own figure, and so does «مقابل 53.6 مليون في نفس الفترة من السنة اللي فاتت». A piece with no
+// naming word at all keeps its whole bullet as prose, because a chip whose caption was invented is a wrong number
+// and a reader cannot tell it from a right one.
 const FIGRE = /[+\-−]?\d[\d,]*(?:\.\d+)?/;
 const DATEISH = /\d{1,2}\s*\/\s*\d{1,2}\s*\/\s*\d{2,4}|\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)(?:\s+\d{4})?|(?:19|20)\d{2}/g;
 const SUBJRE = /(?:إيراد|ربح|خسار|كاش|هامش|كفاءة|دين|أصول|حقوق|سيولة|تذبذب|سعر|قيمة|مضاعف|فائدة|نمو|عميل|فرع|طن|قرض|تسهيل|رصيد|مصروف|تكلفة|ضريبة|إنتاج|مبيعات|مخصص|احتياطي|نقد|مخزون|ذمم|استثمار|محفظة|ودائع|تمويل|رأس مال|عائد|فرق|تغير|حصة|وحدة|سهم|مساهم|إجمالي|متوسط|نطاق|نسبة|معدل|شهر|سنة|فترة|ربع)/;
+// The words the core list missed, each with what it names. Adding a word here puts that figure on the surface as a
+// chip, so every line says what the word names and nothing goes in without one. Reviewed 28 Dec 2026 against the
+// 84 bullets these words unlock; the plural forms are separate entries because «أرباح» does not contain «ربح».
+const SUBJ_EXTRA: [string, string][] = [
+  ['أرباح', 'أرباح التشغيل أو أرباح النشاط'],
+  ['خسائر', 'بنود الخسارة (خسائر ائتمان، فروق عملة، متراكمة)'],
+  ['فوايد', 'الفوايد المدينة أو الدائنة'],
+  ['توزيعات', 'التوزيعات المعلنة أو المدفوعة'],
+  ['كفالات', 'الكفالات البنكية'],
+  ['مكاسب', 'المكاسب غير المتكررة'],
+  ['مصروفات', 'المصروفات التشغيلية'],
+  ['موجودات', 'الموجودات'],
+  ['التزامات', 'الالتزامات'],
+  ['مستحق', 'المستحق لطرف ذي علاقة أو لجهة'],
+  ['مدينون', 'المدينون وأوراق القبض'],
+  ['دائنون', 'الدائنون'],
+  ['تكاليف', 'التكاليف'],
+  ['أسهم', 'عدد الأسهم'],
+  ['قروض', 'القروض'],
+  ['عمولات', 'العمولات'],
+  ['أتعاب', 'الأتعاب'],
+  ['هوامش', 'الهوامش'],
+  ['مجلس', 'حصة مجلس الإدارة'],
+  ['أوراق', 'أوراق القبض'],
+  ['الوسط', 'وسط النطاق'],
+  ['مكرر', 'المكرر السعري'],
+  ['بنوك', 'عدد البنوك أو بنود البنوك'],
+  ['بنك', 'البنك'],
+];
+const SUBJALL = new RegExp('(?:' + SUBJRE.source + '|' + SUBJ_EXTRA.map(([w]) => w).join('|') + ')');
 function chipsOf(t: string): { chips: string[]; rest: string } | null {
   const parts = String(t).split(/[،؛]|\s+(?:و|لكن)(?=[\u0621-\u064A])/).map(x => x.trim()).filter(Boolean);
   if (parts.length < 2) return null;
@@ -40,9 +72,16 @@ function chipsOf(t: string): { chips: string[]; rest: string } | null {
     const clean = pc.replace(/\s+/g, ' ').replace(/^[،؛:\s]+/, '').trim();
     const bare = pc.replace(DATEISH, ' ');
     const m = FIGRE.exec(bare);
-    // A piece with no figure never becomes a chip, and a figure whose own piece does not name it is not chipped
-    // either: it goes to the prose line under the chips, where its sentence still explains it.
-    if (!m || !SUBJRE.test(bare.slice(0, m.index))) { restParts.push(clean); continue; }
+    // A piece with no figure never becomes a chip: it is the sentence's condition, and it belongs in the drawer.
+    // A piece whose figure no word in it names stays out too, and it takes the whole bullet back to prose.
+    // Two pieces are never chips either: one cut inside a parenthesis (a chip reading «(53 مليون ريال» is a
+    // fragment, not a caption) and one cut mid-word by the «و» split («مرة واحدة» -> «مرة» + «احدة»).
+    const balanced = pc.split('(').length === pc.split(')').length && pc.split('«').length === pc.split('»').length;
+    // A conditional loses its meaning when the condition is cut off: «لو الدخل التاني وقف، الربح ينزل بحوالي 78%»
+    // chipped without «لو الدخل التاني وقف» reads as a fact. In a sentence that carries «لو», only the piece that
+    // opens with it can be a chip; every other piece keeps the bullet as prose.
+    const condition = /لو/.test(String(t)) && !/^\s*لو/.test(clean);
+    if (!m || !SUBJALL.test(bare) || !balanced || /^احدة/.test(clean) || condition) { restParts.push(clean); continue; }
     chips.push(clean);
   }
   if (chips.length < 2) return null;
@@ -58,7 +97,6 @@ const ChipLine = ({ t }: { t: string }) => {
   if (!ch) return <p><Hi t={t} /></p>;
   return <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'flex-start' }}>
     {ch.chips.map((c, i) => <span key={i} style={CHIPST}><Hi t={c} /></span>)}
-    {ch.rest ? <div style={{ width: '100%', fontSize: 12.5, lineHeight: 1.9, color: '#b9c6d6', marginTop: 2 }}><Hi t={ch.rest} /></div> : null}
     <details style={{ width: '100%', marginTop: 2 }}><summary style={{ cursor: 'pointer', fontSize: 12, color: '#8ba0bd', minHeight: 20 }}>النص</summary><div style={{ fontSize: 12.5, lineHeight: 1.9, color: '#aebdd0' }}><Hi t={t} /></div></details>
   </div>;
 };
