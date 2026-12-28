@@ -43,7 +43,8 @@ SUITES = [
     'test_v85_datedslot',
     'test_v86_finalclose',
     'test_continuity_follows_store',
-    'test_backfill_behind',   # 28 Dec 2026: the per-code verdict before anything is appended - a gap that begins at a recorded action or at a units change stops the code and names it, and the CLI honours --fetch (it did not: main() loaded the fetch document and reset it four lines later)   # 28 Dec 2026: a code's continuity block says what that code's own store says - a healed code carries none, and the repair recomputes in the run that fills, because the block used to be built before the thing that changed the answer (EASB's page said its last close was the 27th and that it was seven sessions short of the 27th)
+    'test_backfill_behind',
+    'test_spark_split',   # 28 Dec 2026: the شرارة thresholds chosen on the first half and reported on the second - a mutant that reports the fitted half must fail, or the split is decorative   # 28 Dec 2026: the per-code verdict before anything is appended - a gap that begins at a recorded action or at a units change stops the code and names it, and the CLI honours --fetch (it did not: main() loaded the fetch document and reset it four lines later)   # 28 Dec 2026: a code's continuity block says what that code's own store says - a healed code carries none, and the repair recomputes in the run that fills, because the block used to be built before the thing that changed the answer (EASB's page said its last close was the 27th and that it was seven sessions short of the 27th)
     'test_v92_sigdates',
     'test_v99_setupcode',
     # The close-state base: which session the change is measured from. Written by the crypto desk on 24 December and
