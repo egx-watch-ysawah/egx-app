@@ -553,7 +553,7 @@ function DecSum({ s, k }: { s: any; k: string }) {
 const Val1 = ({ v }: { v: any }) => <b className="gd-vs" dir="rtl"><span dir="rtl">{v}</span></b>;
 const Val = ({ v }: { v: any }) => { const parts = String(v).split(' · '); return parts.length > 1 ? <b className="gd-vs" dir="rtl">{parts.map((x, i) => <span key={i} dir="rtl">{x}</span>)}</b> : <b dir="ltr">{v}</b>; };
 
-export function StockGuide({ hdrName, s, k, r, light, fin: finNode, chart, unNote, topCard }: { hdrName?: string; topCard?: React.ReactNode; unNote?: React.ReactNode; s: any; k: string; r: any; light?: boolean; fin?: React.ReactNode; chart?: React.ReactNode }) {
+export function StockGuide({ hdrName, s, k, r, light, fin: finNode, finChip, chart, unNote, topCard }: { hdrName?: string; topCard?: React.ReactNode; unNote?: React.ReactNode; s: any; k: string; r: any; light?: boolean; fin?: React.ReactNode; finChip?: React.ReactNode; chart?: React.ReactNode }) {
   const [tabRaw, setTab0] = useState<'t' | 'f' | 'v' | 'd'>(s.nohist ? 'f' : 't');
   // The card's own state, read from fairvalue/card_status.json: a withheld code is withheld on this page even when
   // its price series is clean and the price rule never fires.
@@ -610,6 +610,7 @@ export function StockGuide({ hdrName, s, k, r, light, fin: finNode, chart, unNot
           <p><em>تأثيره على السهم: </em>{it.effect}</p>
         </div>)}</Det>
       </>}
+      {tab === 'f' && !held ? finChip : null}
       {!light && !held && tab === 'f' && WIDE.includes(k) ? finNode : null}
       {tab === 'f' && !held ? (NEW(k) && pmS && pmS.financial_tab ? <FinancialTab p={pmS} /> : <FinTabBlock k={k} />) : null}
       <p className="gd-foot">مش نصيحة استثمار، ومفيش أمر بيع أو شراء.</p>
