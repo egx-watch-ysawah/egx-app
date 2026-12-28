@@ -369,7 +369,7 @@ def main(root, quiet=False):
         for code in noprice:
             print('INFO %s: no price sentence in the page' % code)
     n_bad_fig = sum(len(p[2]) for p in bad)
-    print('pages %d, with a price sentence %d, pass %d, fail %d, unread %d, no price sentence %d, disagreeing figures %d'
+    print('pages %d, with a price sentence %d, consistent with the base the sentence prints %d, fail %d, unread %d, no price sentence %d, disagreeing figures %d'
           % (len(pages), len(pages) - len(noprice), len(ok), len(bad), len(unreadp), len(noprice), n_bad_fig))
     if bad:
         worst = sorted(bad, key=lambda x: -len(x[2]))[:3]
