@@ -54,3 +54,22 @@ A branch that looks correct is not a branch that has an input. The seven render 
 correct in the diff and two of them never ran, because the field they read was not the field that reached the screen; the
 strip's last-close fallback was correct and did nothing, because the index it reads was only loaded when the session was
 closed. When a change does not show up, ask what it read before asking what it said.
+
+## A second share class changes the denominator only when it carries a dividend preference
+
+CCAP, 28 December 2026. Qalaa's paid-up capital is EGP 21.1bn across 4,226,464,000 shares, split 3,216,472,781 ordinary
+and 1,009,991,219 preferred. It looks like the textbook case where per-ordinary-share figures must divide by the ordinary
+count alone, and it is not: note 8(a) says the preferred carries «the advantage of triple voting right compared with
+ordinary shares» and nothing about dividends, and those shares are wholly owned by the controlling shareholder. With no
+dividend preference the two classes share the profit rate, so profit per share is the same for a holder of either class -
+and the company's own note 10(b) computes basic EPS of 0.679 as 2,871,870 / 4,226,464, calling the 4,226,464 the weighted
+average number of ordinary shares in issue.
+
+So the rule is not «preferred shares come out of the denominator». It is: a second class changes the denominator only if
+it carries a dividend preference, and the note says which. A preference takes its coupon off the profit before the
+ordinary holders are counted; a control instrument with extra votes does not. The answer is in the capital and EPS notes
+of that company and nowhere else, so it is read per code and never inferred from the class's name.
+
+The failure this prevents in both directions: dividing by the ordinary count alone where the preferred shares the profit
+overstates per-share earnings by the ratio of the two counts, and dividing by the total where the preferred has a coupon
+understates them. CCAP would have printed 0.893 instead of the company's 0.679.
