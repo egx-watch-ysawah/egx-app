@@ -515,6 +515,14 @@ jobs:
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
           if [ "${{ steps.signals.outcome }}" != success ]; then echo "::error::signals_gen did not succeed; the signals files were kept out of the data commit"; exit 1; fi
+      # THE PROSE CHECK RUNS WHERE THE SWEEP RUNS (main, 28 December 2026). It landed with no caller, so caller-check
+      # went red on every push and the automation opened an issue about it: a check with no consumer is the gap, not a
+      # false alarm. It is reports-only - it never fails this run - and its counts are the numbers the sweep is measured
+      # against, so they belong in the summary beside the other reports rather than in somebody's terminal.
+      - name: 5c2. The card page's prose, counted against the five conversion rules (reports only)
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          python3 scripts/card_page_prose_check.py | tee -a "$GITHUB_STEP_SUMMARY"
       # THE COMPANION CHECK, AND IT IS THE ONE THAT MATTERS (main, 28 December 2026). page_invariant_gate compares a card
       # to its OWN store, so a code whose store stops early passes it cleanly: on 27 December ten series were frozen and
       # every one of their cards sat "on its store's last final session". This asks the question that gate cannot - is the
