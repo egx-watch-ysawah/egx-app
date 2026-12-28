@@ -210,3 +210,18 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 .cr-why { margin-top: 8px; border-top: 1px solid #1e252f; padding-top: 8px; }
 .cr-why summary { cursor: pointer; font-size: 13px; color: #b5d2f5; min-height: 24px; }
 .cr-why-b p { font-size: 12px; line-height: 1.9; color: #aebdd0; margin: 6px 0; }
+
+/* THE PER-NUMBER ARROW: a control beside the number, collapsed by default, thumb-sized on a phone. */
+.cr-arrow { display: inline-block; margin-inline-start: 6px; vertical-align: middle; }
+.cr-arrow > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid #3a4654; color: #b9c2cf; font-size: 12px; }
+.cr-arrow > summary::-webkit-details-marker { display: none; }
+.cr-arrow[open] > summary { border-color: #6a717c; color: #e6e9ee; }
+.cr-arrow-b { margin-top: 6px; padding: 8px 10px; border: 1px solid #24303c; border-radius: 10px; background: #0d141a; }
+.cr-arrow-l { margin: 0 0 6px; font-size: 12.5px; line-height: 1.6; color: #cfd6e0; }
+.cr-arrow-l:last-child { margin-bottom: 0; }
+/* THE VERDICT CHIP: one of three words, always visible, with its one-line reason under it. */
+.cr-verdict { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 12px; border-radius: 10px; border: 1px solid #3a4654; font-size: 13px; font-weight: 700; }
+.cr-verdict.v-in { border-color: #2f7d5b; color: #63d6a3; }
+.cr-verdict.v-wait { border-color: #7d6a2f; color: #e2c268; }
+.cr-verdict.v-out { border-color: #b4453f; color: #ff8b84; }
+.cr-verdict-why { margin: 6px 0 0; font-size: 12.5px; line-height: 1.6; color: #b9c2cf; }

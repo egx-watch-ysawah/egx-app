@@ -179,6 +179,59 @@ function FcfBar({ value, ocf, capex }: { value: number; ocf?: number | null; cap
   );
 }
 
+
+// THE ARROW IS A CONTROL, NOT A DECORATION (Youssef, 28 December 2026): the number shows alone on the face, the arrow
+// sits beside it, and pressing it opens that number's three one-line answers - what it means, what it affects, what it
+// is compared with. Collapsed by default, nothing else open, and never a paragraph: a paragraph behind a tap is still a
+// paragraph. The three lines come from the record's own drawer_notes, tagged per number, so the component invents no
+// wording and a number with no notes gets no arrow rather than an empty one.
+const LIMB_TAG: Record<string, string> = { roce: 'العائد', roe: 'العائد', fcf: 'التدفق الحر' };
+const LINE_PREFIX: [string, string][] = [['معناها', 'means'], ['بتأثر', 'affects'], ['مقارنة', 'compared']];
+
+function threeLines(rec: CapRec, limb: 'roce' | 'roe' | 'fcf'): string[] {
+  const raw = (Array.isArray((rec as any).drawer_notes) ? (rec as any).drawer_notes : []).map((x: unknown) => arOnly(x)).filter((x: string) => !!x);
+  const tag = LIMB_TAG[limb];
+  const mine = raw.filter((n: string) => n.indexOf('(' + tag + ')') >= 0 || (limb === 'fcf' && n.indexOf('(' + tag + ')') >= 0));
+  const out: string[] = [];
+  for (const [prefix] of LINE_PREFIX) {
+    const hit = mine.find((n: string) => n.trim().startsWith(prefix)) || (limb === 'roe' ? raw.find((n: string) => n.trim().startsWith(prefix)) : undefined);
+    if (hit) out.push(hit.trim());
+  }
+  return out.length === 3 ? out : [];
+}
+
+function Arrow({ rec, limb }: { rec: CapRec; limb: 'roce' | 'roe' | 'fcf' }) {
+  const lines = threeLines(rec, limb);
+  if (lines.length !== 3) return null;
+  return (
+    <details className="cr-arrow" data-arrow={limb}>
+      <summary aria-label="اشرحلي">اشرحلي</summary>
+      <div className="cr-arrow-b">
+        {lines.map((l, i) => <p key={i} className="cr-arrow-l">{l}</p>)}
+      </div>
+    </details>
+  );
+}
+
+
+// THE VERDICT: exactly one of three words, always visible, with one line of why. The record carries the word and the
+// reason; the two booleans it may also carry (good / recommend) are how it reached the decision, not what a reader is
+// shown - two refusals side by side is not a verdict. (Youssef, 25 December 2026: ادخل / استنى / متدخلش)
+const DECISIONS: Record<string, string> = { 'ادخل': 'v-in', 'استنى': 'v-wait', 'متدخلش': 'v-out' };
+
+function VerdictChip({ rec }: { rec: CapRec }) {
+  const v: any = (rec as any).verdict || {};
+  const word = String(v.decision || '').trim();
+  const why = arOnly(v.why_ar);
+  if (!DECISIONS[word]) return null;
+  return (
+    <div className="cr-verdict-wrap" data-verdict={word}>
+      <span className={'cr-verdict ' + DECISIONS[word]}>{word}</span>
+      {why ? <p className="cr-verdict-why">{why}</p> : null}
+    </div>
+  );
+}
+
 // «إزاي تستفيد»: three parts, and each part prints the file's own words. A part the file does not carry is not
 // rendered - the drawer does not fill itself with prose this component made up.
 function Why({ rec, period, srcName, barNote }: { rec: CapRec; period: string; srcName: string; barNote: string }) {
@@ -242,28 +295,36 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
   })();
   const srcName = (() => { const p = String((rec as any).source || ''); const b = p.split('/').filter(Boolean).pop() || ''; return b; })();
   const roce = rec.roce;
+  // THE LABEL FOLLOWS THE RECORD, NOT THE OTHER WAY ROUND: a record carrying `roe` is a company whose capital return is
+  // measured on equity, and it must never print an ROE number under a ROCE label. (main, 28 December 2026)
+  const roe = (rec as any).roe;
+  const capital = roe && typeof roe.value === 'number' ? roe : roce;
+  const capitalLimb: 'roce' | 'roe' = roe && typeof roe.value === 'number' ? 'roe' : 'roce';
+  const capitalLabel = capitalLimb === 'roe' ? 'العائد على حقوق الملكية' : 'العائد على رأس المال المستخدم';
   const fcf = rec.fcf;
-  const roceRefused = !!roce && (roce.refused === true || roce.value == null);
-  const roceReason = arOnly((roce as any)?.reason_ar) || arOnly(roce?.reason);
+  const roceRefused = !!capital && (capital.refused === true || capital.value == null);
+  const roceReason = arOnly((capital as any)?.reason_ar) || arOnly(capital?.reason);
   const fcfReason = arOnly((fcf as any)?.reason_ar) || arOnly((fcf as any)?.reason);
   const fcfRefused = !!fcf && fcf.refused === true;
   const fcfPending = !!fcf && (fcf.pending === true || (!fcfRefused && fcf.value == null && !!fcfReason));
   const fcfValue = fcf && !fcfRefused && !fcfPending && typeof fcf.value === 'number' && Number.isFinite(fcf.value) ? fcf.value : null;
   return (
     <section className="cr" data-capital-returns={code} aria-label="العائد على رأس المال المستخدم والتدفق النقدي الحر">
+      <VerdictChip rec={rec} />
       {arOnly((rec as any).warning_ar) ? <div className="cr-warn" data-warning="1"><b>تحفظ المراجع:</b> {arOnly((rec as any).warning_ar)}</div> : null}
-      {roce ? (
-        <div className="cr-row" data-row="roce">
+      {capital ? (
+        <div className="cr-row" data-row={capitalLimb}>
           <div className="cr-val">
-            {roceRefused ? <Refusal reason={roceReason} limb="roce" /> : (
+            {roceRefused ? <Refusal reason={roceReason} limb={capitalLimb} /> : (
               <>
-                <Chip bad={typeof roce.value === 'number' && roce.value < 0}><Num>{one(roce.value as number)}</Num></Chip>
-                {typeof roce.prior === 'number' && Number.isFinite(roce.prior) ? <Chip muted>قبل <Num>{one(roce.prior)}</Num></Chip> : null}
+                <Chip bad={typeof capital.value === 'number' && capital.value < 0}><Num>{one(capital.value as number)}</Num></Chip>
+                {typeof capital.prior === 'number' && Number.isFinite(capital.prior) ? <Chip muted>قبل <Num>{one(capital.prior)}</Num></Chip> : null}
                 {pend ? <small className="cr-cap">الفترة المقارنة: {pend}.</small> : null}
               </>
             )}
+            <Arrow rec={rec} limb={capitalLimb} />
           </div>
-          <div className="cr-lab">العائد على رأس المال المستخدم</div>
+          <div className="cr-lab">{capitalLabel}</div>
         </div>
       ) : null}
       {fcf ? (
@@ -278,11 +339,14 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
                 <FcfBar value={fcfValue as number} ocf={fcf.ocf} capex={fcf.capex} />
               </>
             )}
+            <Arrow rec={rec} limb="fcf" />
           </div>
           <div className="cr-lab">التدفق النقدي الحر</div>
         </div>
       ) : null}
-      <Why rec={rec} period={pend} srcName={srcName} barNote={barNote} />
+      {/* THE PROSE DRAWER IS GONE (28 December 2026). It was one arrow over a block of paragraphs: the number repeated
+          inside its own explanation, the period and the unit as sentences. What replaces it is one arrow per number,
+          three one-line answers each, and the number written once on the face. */}
     </section>
   );
 }
