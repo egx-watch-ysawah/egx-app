@@ -96,5 +96,11 @@ if (HOLD) {
   console.log('HOLD ' + held.length + ' of ' + entered + ': ' + held.map(h => h.code + '(' + h.verdict + ')').join(' '));
   console.log('RELEASED ' + released.length + ': ' + released.join(' '));
 }
+// THE POPULATION IS PART OF THE RESULT (main, 28 December 2026). A PASS on the pb card is not a clean code:
+// COMI's stale multiple lives in studies_rest/pages/COMI.json, which no repricer and no gate reads, and the card
+// carries no ratio sentence at all - so the gate returned PASS on a code whose live surface was wrong. The scope is
+// printed beside every run so nobody reads PASS as "this code is clean".
+console.log('SCOPE checked: pb card lines only (studies_rest/studies_rest/pb/<CODE>.json). The study page data, ' +
+  'studies_rest/studies_rest/pages/<CODE>.json, is NOT examined by this gate.');
 console.log('SUMMARY entered=' + entered + ' PASS=' + tally.PASS + ' STALE=' + tally.STALE + ' UNREAD=' + tally.UNREAD + ' NOPRICE=' + tally.NOPRICE + ' NOCARD=' + tally.NOCARD);
 process.exit(bad ? 1 : 0);
