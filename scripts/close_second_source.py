@@ -93,7 +93,18 @@ def main():
     a = ap.parse_args()
     root = a.root
     today = datetime.datetime.now().date().isoformat()
-    codes = sorted(x[:-5] for x in os.listdir(os.path.join(root, 'store')) if x.endswith('.json') and x[:-5].isalnum())
+    # THE UNIVERSE IS THE MANIFEST'S LIST, NOT THE DIRECTORY'S (28 December 2026). A directory listing is not a code
+    # list: it carries store/index.json and store/manifest.json, which read as two stocks that never match, and it
+    # silently drops a code the manifest still holds. The denominator has to be the universe the site publishes.
+    codes = []
+    try:
+        _man = json.load(open(os.path.join(root, 'store/manifest.json'), encoding='utf-8'))
+        codes = sorted({r['code'] for r in _man.get('rows') or [] if r.get('code')})
+    except Exception:
+        codes = []
+    if not codes:
+        codes = sorted(x[:-5] for x in os.listdir(os.path.join(root, 'store'))
+                       if x.endswith('.json') and x[:-5].isalnum() and x[:-5] not in ('index', 'manifest'))
     if a.codes:
         codes = codes[:a.codes]
     if a.only:
@@ -117,7 +128,11 @@ def main():
     report = {'generated_at': datetime.datetime.now().isoformat(timespec='seconds'), 'sessions': sessions,
               'source': 'Yahoo Finance chart API (second vendor, not the exchange)', 'codes': len(codes), 'rows': [],
               'state': 'ran'}
+    no_store = {c for c in codes if not bars[c]}
     for i, c in enumerate(codes):
+        if c in no_store:
+            report['rows'].append({'code': c, 'state': 'UNCHECKED', 'why': 'no store file for this code'})
+            continue
         if c in unmappable:
             report['rows'].append({'code': c, 'symbol': None, 'state': 'UNCHECKED', 'why': 'unmappable: ' + unmappable[c]})
             continue
