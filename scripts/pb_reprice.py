@@ -385,8 +385,10 @@ if _np:
 # runs after the cards are written so a witness typed once is data from then on. A count that no longer matches its
 # witness is printed and left alone: a silent overwrite would hide a reprice that moved a denominator.
 try:
-    import apply_shares_witnesses as _SW
-    _SW.apply(root)
+    import subprocess as _sp
+    _wrc = _sp.run([sys.executable, os.path.join(root, 'scripts/apply_shares_witnesses.py'), root]).returncode
+    if _wrc:
+        print('shares witnesses: exit %d - a witness has no card to sit on, or the pass failed; see the lines above' % _wrc)
 except Exception as _e:
     print('shares witnesses: could not run: %s' % _e)
 json.dump(log, open('/tmp/pb_reprice_log.json', 'w'), ensure_ascii=False, indent=1)
