@@ -205,7 +205,7 @@ function Arrow({ rec, limb }: { rec: CapRec; limb: 'roce' | 'roe' | 'fcf' }) {
   if (lines.length !== 3) return null;
   return (
     <details className="cr-arrow" data-arrow={limb}>
-      <summary aria-label="اشرحلي">اشرحلي</summary>
+      <summary aria-label="اشرحلي">{'اشرحلي'}<i className="cr-chev" aria-hidden="true" /></summary>
       <div className="cr-arrow-b">
         {lines.map((l, i) => <p key={i} className="cr-arrow-l">{l}</p>)}
       </div>
@@ -214,9 +214,14 @@ function Arrow({ rec, limb }: { rec: CapRec; limb: 'roce' | 'roe' | 'fcf' }) {
 }
 
 
-// THE VERDICT: exactly one of three words, always visible, with one line of why. The record carries the word and the
+// THE VERDICT: exactly one of three words, always visible, and nothing under it. The record carries the word and the
 // reason; the two booleans it may also carry (good / recommend) are how it reached the decision, not what a reader is
 // shown - two refusals side by side is not a verdict. (Youssef, 25 December 2026: ادخل / استنى / متدخلش)
+// NO PARAGRAPH ON THE FACE (Youssef, 28 December 2026, relayed by main: "nothing else open; no paragraph anywhere").
+// The why_ar line under the chip was a paragraph, and it said in one breath what the ROCE arrow says in its three
+// lines: the same content, one tap away, where every other number keeps its reasoning. So the chip is the word alone
+// and the reason rides on it as a tooltip and an aria-label - present for a reader who wants it, not a paragraph on
+// the card. The face keeps one decision per stock, which is what he asked the tab to hold.
 const DECISIONS: Record<string, string> = { 'ادخل': 'v-in', 'استنى': 'v-wait', 'متدخلش': 'v-out' };
 
 function VerdictChip({ rec }: { rec: CapRec }) {
@@ -226,8 +231,7 @@ function VerdictChip({ rec }: { rec: CapRec }) {
   if (!DECISIONS[word]) return null;
   return (
     <div className="cr-verdict-wrap" data-verdict={word}>
-      <span className={'cr-verdict ' + DECISIONS[word]}>{word}</span>
-      {why ? <p className="cr-verdict-why">{why}</p> : null}
+      <span className={'cr-verdict ' + DECISIONS[word]} title={why || undefined} aria-label={why ? word + ' - ' + why : word}>{word}</span>
     </div>
   );
 }

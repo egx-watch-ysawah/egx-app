@@ -215,6 +215,11 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 .cr-arrow { display: inline-block; margin-inline-start: 6px; vertical-align: middle; }
 .cr-arrow > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid #3a4654; color: #b9c2cf; font-size: 12px; }
 .cr-arrow > summary::-webkit-details-marker { display: none; }
+/* THE CONTROL IS AN ARROW (Youssef, 28 December 2026). It was a pill that said اشرحلي, which reads as a button; he
+   asked for an arrow beside the number. The glyph is CSS, so it costs the markup nothing, and it turns when the
+   drawer opens so the state is visible without reading the label. The 44px tap target on .cr-arrow > summary stands. */
+.cr-chev { display: inline-block; width: 0; height: 0; margin-inline-start: 6px; border-inline: 5px solid transparent; border-top: 6px solid currentColor; transition: transform .15s ease; }
+.cr-arrow[open] > summary .cr-chev { transform: rotate(180deg); }
 .cr-arrow[open] > summary { border-color: #6a717c; color: #e6e9ee; }
 .cr-arrow-b { margin-top: 6px; padding: 8px 10px; border: 1px solid #24303c; border-radius: 10px; background: #0d141a; }
 .cr-arrow-l { margin: 0 0 6px; font-size: 12.5px; line-height: 1.6; color: #cfd6e0; }
@@ -224,4 +229,3 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 .cr-verdict.v-in { border-color: #2f7d5b; color: #63d6a3; }
 .cr-verdict.v-wait { border-color: #7d6a2f; color: #e2c268; }
 .cr-verdict.v-out { border-color: #b4453f; color: #ff8b84; }
-.cr-verdict-why { margin: 6px 0 0; font-size: 12.5px; line-height: 1.6; color: #b9c2cf; }
