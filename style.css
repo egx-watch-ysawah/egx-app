@@ -241,6 +241,18 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 .cr-row:has(.cr-arrow[open]) { z-index: 3; }
 .cr-arrow[open] > .cr-arrow-b { position: absolute; top: 100%; inset-inline: 0; margin-top: 4px; z-index: 6; max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 420px) { .cr-arrow-l { font-size: 12px; line-height: 1.55; } }
+/* THE FACE: THREE ROWS OF FIGURES (Youssef, 28 December 2026: «حلو بس الشكل بدائي اوي», and his rule that everything
+   becomes figures rather than piled-up prose). One row per question, a coloured edge and a mark so the eye sorts them
+   before reading, and the figures set in their own weight so a number can be taken without its sentence. */
+.why-grid { display: grid; gap: 6px; }
+.why-row { display: grid; grid-template-columns: 16px 1fr; gap: 8px; align-items: start; padding: 7px 9px; border-radius: 9px; background: #0e161e; border: 1px solid #1b2530; border-inline-start-width: 3px; }
+.why-row.why-m { border-inline-start-color: #4a8fd6; }
+.why-row.why-a { border-inline-start-color: #d6a44a; }
+.why-row.why-c { border-inline-start-color: #57b98a; }
+.why-mark { font-size: 10px; line-height: 17px; text-align: center; color: #8d97a5; }
+.why-body { font-size: 12.5px; line-height: 1.55; color: #b9c2ce; }
+.why-num { font-size: 15px; font-weight: 700; color: #eef2f7; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.why-num.why-num-1 { font-size: 17px; color: #ffffff; }
 .cr-arrow-b { max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 420px) { .cr-arrow-l { font-size: 12px; line-height: 1.55; } }
 /* THE VERDICT CHIP: one of three words, always visible, with its one-line reason under it. */

@@ -60,6 +60,59 @@ export function whyLines(rec: WhyRec, limb: string): { short: string[]; full: st
   return { short: [], full: [], optedIn };
 }
 
+// THE FACE IS THREE ROWS OF FIGURES, NOT THREE SENTENCES IN A BOX (Youssef, 28 December 2026: «حلو بس الشكل بدائي اوي»,
+// and his standing rule since the redesign: «كل حاجه محولها لشارتات وارقام افضل بكتير من كلام مرصوص»). The content is
+// untouched - the record's three short lines and three full ones, word for word. What changes is the face: one row per
+// question, a coloured edge and a mark so the eye sorts the three before reading a word, and every figure lifted out of
+// its sentence and set in its own weight so a reader can take the number without the line around it. The label the card
+// already printed is stripped from the row, because a row that repeats it adds nothing.
+type Kind = { key: string; mark: string; cls: string; prefix: string };
+const KINDS: Kind[] = [
+  { key: 'means', mark: '◼', cls: 'why-m', prefix: 'معناها' },
+  { key: 'affects', mark: '▲', cls: 'why-a', prefix: 'بتأثر' },
+  { key: 'compared', mark: '⇄', cls: 'why-c', prefix: 'مقارنة' },
+];
+const NUM = /([\u0660-\u0669\u06F0-\u06F9\d][\u0660-\u0669\u06F0-\u06F9\d\u066B\u066C\u060C.,]*)(\s*[\u066A%])?/;
+function kindOf(line: string): Kind {
+  const t = line.trim();
+  return KINDS.find(k => t.startsWith(k.prefix)) || KINDS[0];
+}
+function bodyOf(line: string): string {
+  const k = kindOf(line);
+  let t = line.trim();
+  if (t.startsWith(k.prefix)) t = t.slice(k.prefix.length).trim();
+  t = t.replace(/^(بـ|ب|على|عن)\s*/, '');
+  t = t.replace(/^\([^)]*\)\s*[:：]?\s*/, '');
+  return t.trim();
+}
+function figures(t: string): React.ReactNode[] {
+  const out: React.ReactNode[] = [];
+  let rest = t; let n = 0;
+  for (;;) {
+    const m = NUM.exec(rest);
+    if (!m || m.index === undefined) { if (rest) out.push(<span key={'t' + n}>{rest}</span>); break; }
+    const before = rest.slice(0, m.index);
+    if (before) out.push(<span key={'t' + n}>{before}</span>);
+    out.push(<bdi key={'n' + n} className={'why-num' + (n === 0 ? ' why-num-1' : '')}>{m[1] + (m[2] ? m[2].trim() : '')}</bdi>);
+    n++;
+    rest = rest.slice(m.index + m[0].length);
+    if (!rest) break;
+  }
+  return out;
+}
+function Rows({ lines }: { lines: string[] }) {
+  return (
+    <div className="why-grid">
+      {lines.map((l, i) => { const k = kindOf(l); return (
+        <div key={i} className={'why-row ' + k.cls} data-why-row={k.key}>
+          <span className="why-mark" aria-hidden="true">{k.mark}</span>
+          <span className="why-body">{figures(bodyOf(l))}</span>
+        </div>
+      ); })}
+    </div>
+  );
+}
+
 export function Arrow({ rec, limb }: { rec: WhyRec; limb: string }) {
   const { short, full, optedIn } = whyLines(rec, limb);
   if (short.length !== 3) {
@@ -75,12 +128,12 @@ export function Arrow({ rec, limb }: { rec: WhyRec; limb: string }) {
     <details className="cr-arrow" data-arrow={limb}>
       <summary aria-label="اشرحلي"><i className="cr-chev" aria-hidden="true" /></summary>
       <div className="cr-arrow-b">
-        {short.map((l, i) => <p key={i} className="cr-arrow-l">{l}</p>)}
+        <Rows lines={short} />
         {full.length ? (
           <details className="cr-arrow cr-arrow2" data-arrow-detail={limb}>
             <summary aria-label="التفصيل"><span className="cr-arrow2-l">التفصيل</span><i className="cr-chev" aria-hidden="true" /></summary>
             <div className="cr-arrow-b">
-              {full.map((l, i) => <p key={i} className="cr-arrow-l">{l}</p>)}
+              <Rows lines={full} />
             </div>
           </details>
         ) : null}
