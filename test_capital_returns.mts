@@ -117,7 +117,7 @@ t('unitLabel leaves plain EGP empty and keeps everything else', unitLabel('EGP')
 // is what a null means here; a refusal stays a refusal, because that is the reader withdrawing a figure it had.
 const rowOf = (h: string, k: string) => { const i = h.indexOf('data-row="' + k + '"'); return i < 0 ? '' : h.slice(i, i + 900); };
 const ETRS = { code: 'ETRS', period: '9M to 30 Sep 2026', unit: 'EGP',
-  roce: { value: 13.0, prior: null, reason_ar: 'مفيش مقارنة لأن رأس المال المستخدم في ١ يناير ٢٠٢٥ مش موجود في القوائم' },
+  roce: { value: 13.0, prior: null, operating_profit: 130, capital_employed: 1000, reason_ar: 'مفيش مقارنة لأن رأس المال المستخدم في ١ يناير ٢٠٢٥ مش موجود في القوائم' },
   fcf: { value: null, reason_ar: 'التدفق الحر لسه مش محسوب: صفحة التدفقات النقدية محتاجة قراءة بدقة أعلى' } };
 const et = html(ETRS);
 t('a null FCF with a reason and no flag draws pending', rowOf(et, 'fcf').includes('data-pending="1"'), rowOf(et, 'fcf'));
@@ -125,6 +125,16 @@ t('the pending row prints no number chip and no zero', !rowOf(et, 'fcf').include
 t('the pending face carries the record\'s own reason', rowOf(et, 'fcf').includes('محتاجة قراءة بدقة أعلى'), rowOf(et, 'fcf'));
 t('a null with a reason is not drawn as a refusal', !rowOf(et, 'fcf').includes('data-refused="1"'), rowOf(et, 'fcf'));
 t('the ROCE limb beside it still draws its chip', et.includes('+13.0%'), et.slice(0, 300));
+// PUBLISH ONLY WHAT REPRODUCES (main, 28 December 2026): a value whose own inputs are not in the record is not a
+// figure this page may print. The chip becomes a refusal carrying the reason, and the number appears nowhere.
+const noWork = html({ code: 'X', period: '9M to 30 Sep 2026', unit: 'EGP', roce: { value: 12.8 }, fcf: { value: -91813773 } });
+t('a ROCE value with no recorded inputs draws a refusal, not a chip', rowOf(noWork, 'roce').includes('data-refused="1"') && !rowOf(noWork, 'roce').includes('+12.8%'), rowOf(noWork, 'roce'));
+t('the refusal names what is missing', rowOf(noWork, 'roce').includes('مدخلات حسابه'), rowOf(noWork, 'roce'));
+t('an FCF value with no recorded inputs draws a refusal, not a chip', rowOf(noWork, 'fcf').includes('data-refused="1"') && !rowOf(noWork, 'fcf').includes('-91'), rowOf(noWork, 'fcf'));
+const badWork = html({ code: 'Y', period: '9M to 30 Sep 2026', unit: 'EGP', roce: { value: 12.8, operating_profit: 100, capital_employed: 1000 }, fcf: { value: 500, ocf: 900, capex: 100 } });
+t('a value whose inputs do not reproduce is refused too', rowOf(badWork, 'roce').includes('data-refused="1"') && rowOf(badWork, 'fcf').includes('data-refused="1"'), rowOf(badWork, 'roce'));
+const goodWork = html({ code: 'Z', period: '9M to 30 Sep 2026', unit: 'EGP', roce: { value: 12.8, operating_profit: 128, capital_employed: 1000 }, fcf: { value: 800, ocf: 900, capex: 100 } });
+t('a value whose inputs reproduce still draws its chip', goodWork.includes('+12.8%') && rowOf(goodWork, 'roce').includes('cr-chip'), rowOf(goodWork, 'roce'));
 t('an explicit refusal still draws the refusal, with its reason', rowOf(apswFcf, 'fcf').includes('data-refused="1"') && !rowOf(apswFcf, 'fcf').includes('data-pending="1"'), rowOf(apswFcf, 'fcf'));
 t('an explicit pending flag still draws pending', rowOf(p, 'fcf').includes('data-pending="1"'), rowOf(p, 'fcf'));
 t('a numeric FCF still draws its chip', rowOf(a, 'fcf').includes('cr-chip') && !rowOf(a, 'fcf').includes('data-pending="1"'), rowOf(a, 'fcf'));

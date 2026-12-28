@@ -335,10 +335,23 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
   const capitalLimb: 'roce' | 'roe' = roe && typeof roe.value === 'number' ? 'roe' : 'roce';
   const capitalLabel = capitalLimb === 'roe' ? 'العائد على حقوق الملكية' : 'العائد على رأس المال المستخدم';
   const fcf = rec.fcf;
-  const roceRefused = !!capital && (capital.refused === true || capital.value == null);
-  const roceReason = arOnly((capital as any)?.reason_ar) || arOnly(capital?.reason);
+  // PUBLISH ONLY WHAT REPRODUCES (main, 28 December 2026). A value whose own arithmetic is not in the record does
+  // not print as a figure: it prints the refusal chip with the reason, because a number nobody can show the working
+  // for is the thing this page is not allowed to say. The tolerance is rounding, not slack: a tenth of a point for
+  // the ratio, and the unit's own precision for the difference.
+  const roceRepro = (r: any): boolean => !!r && typeof r.value === 'number'
+    && typeof r.operating_profit === 'number' && typeof r.capital_employed === 'number' && r.capital_employed !== 0
+    && Math.abs((r.operating_profit / r.capital_employed) * 100 - r.value) <= 0.06;
+  const fcfRepro = (f: any): boolean => !!f && typeof f.value === 'number'
+    && typeof f.ocf === 'number' && typeof f.capex === 'number'
+    && Math.abs(f.ocf - f.capex - f.value) <= Math.max(0.11, Math.abs(f.value) * 1e-6);
+  const NO_WORK_ROCE = 'الرقم ده مش مطبوع: مدخلات حسابه (أرباح التشغيل ورأس المال المستخدم) مش مسجلة في السجل، فمش نقدر نوريه بيتحسب من إيه.';
+  const NO_WORK_FCF = 'الرقم ده مش مطبوع: مدخلات حسابه (كاش التشغيل والإنفاق الرأسمالي) مش مسجلة في السجل، فمش نقدر نوريه بيتحسب من إيه.';
+  const roceRefused = !!capital && (capital.refused === true || capital.value == null || !roceRepro(capital));
+  const roceReason = arOnly((capital as any)?.reason_ar) || arOnly(capital?.reason)
+    || (!!capital && capital.refused !== true && capital.value != null && !roceRepro(capital) ? NO_WORK_ROCE : '');
   const fcfReason = arOnly((fcf as any)?.reason_ar) || arOnly((fcf as any)?.reason);
-  const fcfRefused = !!fcf && fcf.refused === true;
+  const fcfRefused = !!fcf && (fcf.refused === true || (typeof fcf.value === 'number' && !fcfRepro(fcf)));
   const fcfPending = !!fcf && (fcf.pending === true || (!fcfRefused && fcf.value == null && !!fcfReason));
   const fcfValue = fcf && !fcfRefused && !fcfPending && typeof fcf.value === 'number' && Number.isFinite(fcf.value) ? fcf.value : null;
   return (
