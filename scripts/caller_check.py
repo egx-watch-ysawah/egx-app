@@ -152,7 +152,22 @@ def main():
         for p in problems:
             print('FAIL ' + p)
         return 1
-    print('caller check: %d files, %d allowlisted entries, 0 orphans' % (len(FILES), len(entries)))
+    # THE DEADLINE PRINTS EVERY RUN, NOT ONLY ON THE DAY IT BREAKS (main, 28 December 2026). band_page_guard and
+    # card_number_basis_check both state their empty_by and the days remaining; this one was enforced but silent about its
+    # own state, so a reader had to open the json to see whether the promise was close. All three now read the same way.
+    _eb = empty_by or 'no date'
+    _days = None
+    if empty_by:
+        try:
+            _days = (datetime.date.fromisoformat(empty_by) - datetime.date.today()).days
+        except Exception:
+            _days = None
+    if not entries:
+        state = 'met on %s' % _eb if empty_by else 'nothing allowlisted'
+    else:
+        state = ('empty by %s%s' % (_eb, (' (%d day(s) remaining)' % _days) if _days is not None
+                                    else ' (the date is unreadable, so it is not a deadline)'))
+    print('caller check: %d files, %d allowlisted entries, 0 orphans, allowlist %s' % (len(FILES), len(entries), state))
     return 0
 
 if __name__ == '__main__':

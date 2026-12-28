@@ -262,6 +262,12 @@ jobs:
           python3 scripts/card_number_basis_check.py . --baseline fairvalue/card_number_baseline.json || true
           python3 scripts/card_number_basis_check.py . --baseline fairvalue/card_number_baseline.json --json > /tmp/cardbasis.json || true
           python3 -c "import json;d=json.load(open('/tmp/cardbasis.json'));b=d.get('baseline') or {};print('card number basis: %d sentences, %d literals, %d beyond the baseline (%d entries, empty_by %s)' % (d['sentences_checked'], d['literals_checked'], len(d['findings']), b.get('entries',0), b.get('empty_by')))" >> "$GITHUB_STEP_SUMMARY" || true
+          # THE DATE IS A PROMISE HERE TOO (main, 28 December 2026). The script computes baseline.overdue and the two calls
+          # above are piped through || true, so the one consequence this check could have had was removed by the workflow:
+          # it printed «empty by 2027-01-31 (34 day(s) remaining)» and could not fail on any day, including the day after.
+          # New entries still do not fail - that is deliberate until the check has run clean on five builds - but a list
+          # still populated after its own empty_by now fails the run, which is the comparison the deadline exists for.
+          python3 -c "import json,sys;d=json.load(open('/tmp/cardbasis.json'));b=d.get('baseline') or {};o=b.get('overdue');sys.stderr.write('card number basis deadline: empty_by=%s days_remaining=%s overdue=%s\n'%(b.get('empty_by'),b.get('days_remaining'),o));sys.exit(1 if o else 0)"
       # THE DIRECTION WORD AGAINST THE MARKER, on every build that can publish (main, 23 December 2026). This is the
       # deploy path, and a publishing build is exactly when a bad card reaches a reader; the same step exists in
       # close-build.yml, where the cards are rebuilt. Reports only: it prints its count and does not fail the build,
