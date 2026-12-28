@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+// check_why_page.mjs - the page-side half of the explanation coverage gate.
+//
+// The record-side half (check_why_coverage.py) proves the answers exist. It cannot prove the arrow is drawn: a record
+// can carry a perfect `why` and a component can fail to mount the arrow beside the number, and the record-side check
+// would still say OK. That is the release gate that covered the pb card lines and nothing else, in a new place. So
+// this half opens the built page and asserts, for every number in scripts/why_mounts.json, that the arrow is actually
+// there.
+//
+// THREE STATES, and the third is a refusal, not a pass (main, 28 December 2026):
+//   PAGE OK         every mounted number has its arrow on the page.
+//   PAGE MISSING    the page loaded and a mounted number has no arrow and no missing marker.
+//   PAGE UNREADABLE the page could not be read at all - no navigation, no card, a timeout. That is a refusal.
+//
+// Needs a server in front of dist/ (the site is a hash router and file:// breaks the relative fetches):
+//   python3 -m http.server 8099 --directory dist &
+//   node scripts/check_why_page.mjs ADCI [--base http://127.0.0.1:8099]
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const cfg = JSON.parse(fs.readFileSync(path.join(here, 'why_mounts.json'), 'utf8'));
+const mounts = cfg.mounts;
+const labels = cfg.labels || {};
+const argv = process.argv.slice(2);
+const bi = argv.indexOf('--base');
+const base = bi >= 0 ? argv[bi + 1] : 'http://127.0.0.1:8099';
+const codes = argv.filter((a, i) => !a.startsWith('--') && (bi < 0 || i !== bi + 1));
+if (!codes.length) { console.log('usage: check_why_page.mjs CODE [CODE ...] [--base URL]'); process.exit(2); }
+
+const puppeteer = (await import('puppeteer-core')).default;
+const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox', '--disable-gpu'] });
+let ok = 0, missing = 0, unreadable = 0, na = 0;
+for (const code of codes) {
+  const page = await browser.newPage();
+  let state = 'PAGE UNREADABLE', why = '';
+  try {
+    await page.goto(base + '/#/s/' + code, { waitUntil: 'networkidle2', timeout: 45000 });
+    await new Promise(r => setTimeout(r, 3500));
+    const got = await page.evaluate((limbs, labs) => {
+      const arrows = Array.from(document.querySelectorAll('[data-arrow]')).map(e => e.getAttribute('data-arrow'));
+      const miss = Array.from(document.querySelectorAll('[data-why-missing]')).map(e => e.getAttribute('data-why-missing'));
+      const body = String(document.body.textContent || '').length;
+      const text = String(document.body.textContent || '');
+      const printed = limbs.filter(l => !labs[l] || text.indexOf(labs[l]) >= 0);
+      return { arrows, miss, body, printed };
+    }, mounts, labels);
+    if (got.body < 500) { why = 'page did not render (' + got.body + ' chars)'; }
+    else {
+      // A number the page does not print at all cannot be missing its arrow: only a printed number is checked.
+      const absent = got.printed.filter(l => !got.arrows.includes(l) && !got.miss.includes(l));
+      if (!got.printed.length) { state = 'PAGE N/A'; why = 'prints none of these numbers'; }
+      else if (absent.length) { state = 'PAGE MISSING'; why = absent.join(', '); }
+      else { state = 'PAGE OK'; why = got.printed.join(', '); }
+    }
+  } catch (e) { why = String(e && e.message || e).slice(0, 120); }
+  if (state === 'PAGE OK') ok++; else if (state === 'PAGE MISSING') missing++; else if (state === 'PAGE N/A') na++; else unreadable++;
+  console.log('  ' + state + ' ' + code + ' ' + why);
+  await page.close();
+}
+await browser.close();
+console.log('SUMMARY codes=' + codes.length + ' PAGE_OK=' + ok + ' PAGE_MISSING=' + missing + ' PAGE_NA=' + na + ' PAGE_UNREADABLE=' + unreadable);
+console.log('SCOPE reads the built page at ' + base + ' and looks only for the arrows this component mounts (' + mounts.join(', ') + '). The answers themselves are checked by check_why_coverage.py.');
+process.exit(missing || unreadable ? 1 : 0);

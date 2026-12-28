@@ -21,11 +21,10 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REC = os.path.join(ROOT, 'fairvalue/capital_returns.json')
 
-# The numbers a card mounts the arrow for. When a new mount is added in ui2026, it is added here in the same commit:
-# a gate whose list lags the component is a gate that reports a page complete while the page prints an unexplained
-# number. price and book are listed because their mounts are being added for ADCI; a page that does not print them
-# yet has no entry for them and lands in NOT_OPTED anyway, which is the correct reading of a page not on the scheme.
-MOUNTS = ['roce', 'fcf']
+# The numbers a card mounts the arrow for, in one list that the page-side half (check_why_page.mjs) reads too. When a
+# new mount is added in ui2026, it is added to scripts/why_mounts.json in the same commit: a gate whose list lags the
+# component reports a page complete while the page prints an unexplained number.
+MOUNTS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'why_mounts.json'), encoding='utf-8'))['mounts']
 
 
 def ar(s):

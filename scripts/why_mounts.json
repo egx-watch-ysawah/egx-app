@@ -1,0 +1,11 @@
+{
+ "note": "The numbers a card mounts the explanation arrow for. One list, read by both halves of the coverage gate (check_why_coverage.py reads the record, check_why_page.mjs reads the built page). When ui2026 mounts a new arrow, it is added here in the same commit: a gate whose list lags the component reports a page complete while the page prints an unexplained number.",
+ "mounts": [
+  "roce",
+  "fcf"
+ ],
+ "labels": {
+  "roce": "العائد على رأس المال المستخدم",
+  "fcf": "التدفق النقدي الحر"
+ }
+}
