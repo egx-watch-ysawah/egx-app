@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T10:20:41+02:00",
+ "generated_at": "2026-12-28T10:30:50+02:00",
  "session_date": "2026-12-28",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,12 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 58,
+ "checked": 137,
  "entries": [],
- "pending": {}
+ "pending": {
+  "TWSA|breakout60": {
+   "ut": 1798445496,
+   "n": 1
+  }
+ }
 }
