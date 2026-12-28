@@ -24,6 +24,7 @@ REC = os.path.join(ROOT, 'fairvalue/capital_returns.json')
 # The numbers a card mounts the arrow for, in one list that the page-side half (check_why_page.mjs) reads too. When a
 # new mount is added in ui2026, it is added to scripts/why_mounts.json in the same commit: a gate whose list lags the
 # component reports a page complete while the page prints an unexplained number.
+BUDGET = 42  # characters a face line may hold at 360px; the component clamps here and ui2026/Why.tsx says why
 MOUNTS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'why_mounts.json'), encoding='utf-8'))['mounts']
 
 
@@ -75,6 +76,21 @@ def main():
                 e = why.get(limb)
                 if not isinstance(e, dict) or not lines_ok(e.get('short')):
                     bad.append(limb + ' (unmounted entry is not three lines)')
+        # THE FACE IS ONE LINE PER ROW (main, 28 December 2026): a line past the budget is cut on a phone, so it is
+        # refused here rather than truncated on the card. التفصيل is not measured.
+        for limb in MOUNTS:
+            e = why.get(limb) or {}
+            for line in (e.get('short') or []):
+                body = line.strip()
+                for w in ('معناها', 'بتأثر', 'مقارنة'):
+                    if body.startswith(w):
+                        body = body[len(w):].lstrip(); break
+                for pre in ('بـ', 'ب', 'على', 'عن'):
+                    if body.startswith(pre): body = body[len(pre):].lstrip(); break
+                if body.startswith('('):
+                    body = body.split(')', 1)[-1].lstrip(' :：')
+                if len(body) > BUDGET:
+                    bad.append('%s face line %d chars > %d: %s' % (limb, len(body), BUDGET, body[:40]))
         if bad:
             missing += 1
             print('  MISSING %s %s' % (code, '; '.join(bad)))

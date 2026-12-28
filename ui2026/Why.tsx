@@ -66,6 +66,12 @@ export function whyLines(rec: WhyRec, limb: string): { short: string[]; full: st
 // question, a coloured edge and a mark so the eye sorts the three before reading a word, and every figure lifted out of
 // its sentence and set in its own weight so a reader can take the number without the line around it. The label the card
 // already printed is stripped from the row, because a row that repeats it adds nothing.
+// ONE LINE PER ROW, AND THE BUDGET IS THE COMPONENT'S (main, 28 December 2026). A row that grows to fit whatever the
+// record gives it turns the face back into prose on the next stock. The face clamps to one line at phone width and the
+// coverage gate refuses a record whose face line runs past the budget, so an over-long line goes back to the writer
+// instead of stretching the card. Forty-two characters is what a 360px row holds after the mark, the gap and the
+// padding; التفصيل carries the rest.
+export const WHY_BUDGET = 42;
 type Kind = { key: string; mark: string; cls: string; prefix: string };
 const KINDS: Kind[] = [
   { key: 'means', mark: '◼', cls: 'why-m', prefix: 'معناها' },
@@ -100,11 +106,11 @@ function figures(t: string): React.ReactNode[] {
   }
   return out;
 }
-function Rows({ lines }: { lines: string[] }) {
+function Rows({ lines, face }: { lines: string[]; face?: boolean }) {
   return (
-    <div className="why-grid">
+    <div className={'why-grid' + (face ? ' why-grid-face' : '')}>
       {lines.map((l, i) => { const k = kindOf(l); return (
-        <div key={i} className={'why-row ' + k.cls} data-why-row={k.key}>
+        <div key={i} className={'why-row ' + k.cls} data-why-row={k.key} data-why-len={bodyOf(l).length}>
           <span className="why-mark" aria-hidden="true">{k.mark}</span>
           <span className="why-body">{figures(bodyOf(l))}</span>
         </div>
@@ -128,7 +134,7 @@ export function Arrow({ rec, limb }: { rec: WhyRec; limb: string }) {
     <details className="cr-arrow" data-arrow={limb}>
       <summary aria-label="اشرحلي"><i className="cr-chev" aria-hidden="true" /></summary>
       <div className="cr-arrow-b">
-        <Rows lines={short} />
+        <Rows lines={short} face />
         {full.length ? (
           <details className="cr-arrow cr-arrow2" data-arrow-detail={limb}>
             <summary aria-label="التفصيل"><span className="cr-arrow2-l">التفصيل</span><i className="cr-chev" aria-hidden="true" /></summary>

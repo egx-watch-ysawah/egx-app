@@ -253,6 +253,11 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 .why-body { font-size: 12.5px; line-height: 1.55; color: #b9c2ce; }
 .why-num { font-size: 15px; font-weight: 700; color: #eef2f7; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .why-num.why-num-1 { font-size: 17px; color: #ffffff; }
+/* One line per row at phone width: the face is three glances, not three paragraphs. A line past the budget is cut here
+   and refused by the coverage gate, so it goes back to the writer rather than stretching the card. */
+@media (max-width: 420px) {
+  .why-grid-face .why-body { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
 .cr-arrow-b { max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 420px) { .cr-arrow-l { font-size: 12px; line-height: 1.55; } }
 /* THE VERDICT CHIP: one of three words, always visible, with its one-line reason under it. */
