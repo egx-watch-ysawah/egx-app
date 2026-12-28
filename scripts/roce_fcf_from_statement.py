@@ -170,6 +170,21 @@ def find(text, labels, col=0, key=None, last=False, scope=None):
                 if key in ('op_profit', 'gross', 'ocf', 'capex', 'total_assets', 'cur_liab'):
                     if '|' not in line and not L.strip().startswith(NL):
                         continue
+                # A DASH IN THE CURRENT-PERIOD CELL IS AN ABSENT FIGURE, NOT A SIGNAL TO READ THE NEXT CELL. ACAMD's
+                # capex row prints a dash for this period and the prior-year figure sits in the cell beside it;
+                # falling through produced a free cash flow of 139,075,656 that mixed two periods.
+                if '|' in line:
+                    parts = [x.strip() for x in line.split('|')]
+                    li = None
+                    for pi, part in enumerate(parts):
+                        if NL in norm(part).lower():
+                            li = pi
+                            break
+                    if li is not None:
+                        rest = [x for x in parts[li + 1:] if x.strip() != '']
+                        r0 = norm(rest[0]).strip() if rest else ''
+                        if r0 and set(r0) <= set('-\u2013\u2014\u2212'):
+                            continue
                 nums = cells(line)
                 if len(nums) > col:
                     v = val(nums[col])
