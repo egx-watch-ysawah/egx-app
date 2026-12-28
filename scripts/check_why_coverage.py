@@ -35,6 +35,12 @@ def lines_ok(v):
     return isinstance(v, list) and len(v) == 3 and all(ar(x) for x in v)
 
 
+def full_ok(v):
+    # THE FACE IS THREE LINES; THE DRAWER UNDER IT MAY CARRY MORE (main, 28 December 2026). التفصيل is where the
+    # history of a correction belongs, and a correction history is a fourth line, not a fourth question.
+    return isinstance(v, list) and len(v) >= 3 and all(ar(x) for x in v)
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     allow_unopted = '--allow-unopted' in sys.argv
@@ -62,8 +68,8 @@ def main():
                 continue
             if not lines_ok(e.get('short')):
                 bad.append(limb + ' (short is not three lines)')
-            if not lines_ok(e.get('full')):
-                bad.append(limb + ' (full is not three lines)')
+            if not full_ok(e.get('full')):
+                bad.append(limb + ' (full is not at least three lines)')
         for limb in why:
             if limb not in MOUNTS:
                 e = why.get(limb)
