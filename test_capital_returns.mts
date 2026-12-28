@@ -111,6 +111,24 @@ t('plain EGP is not printed on the face', !html(EGP_ONLY).includes('EGP'), html(
 t('a refusal about the unit says so, which is not the same refusal as a missing line', html({ code: 'X', period: '9M to 30 Sep 2026', fcf: { refused: true, unit_refused: true } }).includes('الوحدة في القوائم مش مقروءة'), '');
 t('unitLabel leaves plain EGP empty and keeps everything else', unitLabel('EGP') === '' && unitLabel('egp') === '' && unitLabel('thousands EGP') === 'thousands EGP' && unitLabel(undefined) === '', [unitLabel('EGP'), unitLabel('thousands EGP')]);
 
+// 4c. A NULL WITH A REASON AND NO FLAG IS PENDING (main, 28 December 2026). ETRS and EGSA both arrived from the
+// reader as {value: null, reason_ar: '...'} with neither `refused` nor `pending` set. The chip printed an empty
+// string, so the face showed a gap where a figure belongs and the reason was one click away in the drawer. Pending
+// is what a null means here; a refusal stays a refusal, because that is the reader withdrawing a figure it had.
+const rowOf = (h: string, k: string) => { const i = h.indexOf('data-row="' + k + '"'); return i < 0 ? '' : h.slice(i, i + 900); };
+const ETRS = { code: 'ETRS', period: '9M to 30 Sep 2026', unit: 'EGP',
+  roce: { value: 13.0, prior: null, reason_ar: 'مفيش مقارنة لأن رأس المال المستخدم في ١ يناير ٢٠٢٥ مش موجود في القوائم' },
+  fcf: { value: null, reason_ar: 'التدفق الحر لسه مش محسوب: صفحة التدفقات النقدية محتاجة قراءة بدقة أعلى' } };
+const et = html(ETRS);
+t('a null FCF with a reason and no flag draws pending', rowOf(et, 'fcf').includes('data-pending="1"'), rowOf(et, 'fcf'));
+t('the pending row prints no number chip and no zero', !rowOf(et, 'fcf').includes('cr-chip') && !rowOf(et, 'fcf').includes('>0<'), rowOf(et, 'fcf'));
+t('the pending face carries the record\'s own reason', rowOf(et, 'fcf').includes('محتاجة قراءة بدقة أعلى'), rowOf(et, 'fcf'));
+t('a null with a reason is not drawn as a refusal', !rowOf(et, 'fcf').includes('data-refused="1"'), rowOf(et, 'fcf'));
+t('the ROCE limb beside it still draws its chip', et.includes('+13.0%'), et.slice(0, 300));
+t('an explicit refusal still draws the refusal, with its reason', rowOf(apswFcf, 'fcf').includes('data-refused="1"') && !rowOf(apswFcf, 'fcf').includes('data-pending="1"'), rowOf(apswFcf, 'fcf'));
+t('an explicit pending flag still draws pending', rowOf(p, 'fcf').includes('data-pending="1"'), rowOf(p, 'fcf'));
+t('a numeric FCF still draws its chip', rowOf(a, 'fcf').includes('cr-chip') && !rowOf(a, 'fcf').includes('data-pending="1"'), rowOf(a, 'fcf'));
+
 // 5. nothing to draw means nothing drawn
 t('an empty record draws nothing', renderToStaticMarkup(React.createElement(CapitalReturns, { code: 'X', rec: null })) === '', '');
 t('a record with no limbs draws nothing', renderToStaticMarkup(React.createElement(CapitalReturns, { code: 'X', rec: { unit: 'EGP' } })) === '', '');
@@ -135,6 +153,10 @@ const REC_ADCI = { code: 'ADCI', unit: 'EGP', period: '9M to 30 Sep 2026', basis
 const _card = (rec: any) => renderToStaticMarkup(React.createElement(Final6 as any,
   { d: CARD_ADCI, price: 209.3, pdt: '2026-12-27', capRec: rec, style: null, head: null, foot: null }));
 const _with = _card(REC_ADCI), _without = _card(null);
+const REC_ETRS = { code: 'ETRS', unit: 'EGP', period: '9M to 30 Sep 2026',
+  roce: { value: 13.0, prior: null }, fcf: { value: null, reason_ar: 'التدفق الحر لسه مش محسوب' } };
+const _etrsCard = _card(REC_ETRS);
+t('the card renders a null-with-a-reason FCF as pending, not as a blank', rowOf(_etrsCard, 'fcf').includes('data-pending="1"') && !rowOf(_etrsCard, 'fcf').includes('cr-chip'), rowOf(_etrsCard, 'fcf'));
 t('the card that carries a headline renders the block', _with.includes('data-capital-returns') && _with.includes('cr-chip'), _with.slice(0, 300));
 t('a card with no record still draws nothing - no element, no empty chip', !_without.includes('data-capital-returns') && !_without.includes('cr-chip'));
 // THE REFACTOR GUARD: the hook has to stay above every early return in PBCard, or the block disappears again and every

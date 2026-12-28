@@ -137,8 +137,13 @@ export function unitAr(unit?: string): string {
   return u;                                   // an unmapped unit is printed as it came rather than guessed at
 }
 
-function Pending() {
-  return <span className="cr-refused" data-pending="1">لسه مقروءش: السطور اللي بيحتاجها مش متقروءة من القوائم</span>;
+// A NULL WITH A REASON AND NO FLAG IS PENDING, NOT A BLANK (main, 28 December 2026). ETRS and EGSA both arrived as
+// {value: null, reason_ar: '...'} with neither `refused` nor `pending` set, and the chip printed an empty string: the
+// reason sat in the drawer and the face showed a gap where a figure belongs. Pending is what a null means here - the
+// limb is not computed yet - while a refusal stays what the file says it is, because that is a reader withdrawing a
+// figure it had. The reason, when the record carries one, is what the face prints.
+function Pending({ reason }: { reason?: string }) {
+  return <span className="cr-refused" data-pending="1">لسه مقروءش: {reason || 'السطور اللي بيحتاجها مش متقروءة من القوائم'}</span>;
 }
 
 function FcfBar({ value, ocf, capex }: { value: number; ocf?: number | null; capex?: number | null }) {
@@ -242,7 +247,7 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
   const roceReason = arOnly((roce as any)?.reason_ar) || arOnly(roce?.reason);
   const fcfReason = arOnly((fcf as any)?.reason_ar) || arOnly((fcf as any)?.reason);
   const fcfRefused = !!fcf && fcf.refused === true;
-  const fcfPending = !!fcf && fcf.pending === true;
+  const fcfPending = !!fcf && (fcf.pending === true || (!fcfRefused && fcf.value == null && !!fcfReason));
   const fcfValue = fcf && !fcfRefused && !fcfPending && typeof fcf.value === 'number' && Number.isFinite(fcf.value) ? fcf.value : null;
   return (
     <section className="cr" data-capital-returns={code} aria-label="العائد على رأس المال المستخدم والتدفق النقدي الحر">
@@ -264,7 +269,7 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
       {fcf ? (
         <div className="cr-row" data-row="fcf">
           <div className="cr-val">
-            {fcfRefused ? <Refusal reason={fcfReason} limb="fcf" unitRefused={(fcf as any).unit_refused === true} /> : fcfPending ? <Pending /> : (
+            {fcfRefused ? <Refusal reason={fcfReason} limb="fcf" unitRefused={(fcf as any).unit_refused === true} /> : fcfPending ? <Pending reason={fcfReason} /> : (
               <>
                 <Chip bad={fcfValue != null && fcfValue < 0}>
                   <Num>{fcfValue != null ? num(fcfValue) : ''}{unitAr(unit) ? ' ' + unitAr(unit) : ''}</Num>
