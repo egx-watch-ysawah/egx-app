@@ -25,7 +25,11 @@ export function Ticker() {
   useEffect(() => { const u = () => setSYMS(portfolioSymbols()); window.addEventListener('egx-portfolio-imported', u); window.addEventListener('storage', u); return () => { window.removeEventListener('egx-portfolio-imported', u); window.removeEventListener('storage', u); }; }, []);
   const f0 = useStarta(); const st = useLiveStore(); const tvf = useTvFile();
   const [ix, setIx] = useState<any>(null);
-  useEffect(() => { let on = true; if (!inSessionNow()) getIndex().then(x => on && x && setIx(x)); return () => { on = false; }; }, []);
+  // THE INDEX LOADS IN SESSION TOO (28 December 2026, and it is why the first attempt at the fallback did nothing): this
+  // read was gated on !inSessionNow(), so during a session ix was null and a row with no live print had nothing to fall
+  // back to - the code was right and its data was never there. The last close and its date live in this file, and the
+  // strip now shows them while the vendor has not refreshed yet.
+  useEffect(() => { let on = true; getIndex().then(x => on && x && setIx(x)); return () => { on = false; }; }, []);
   // The strip only animates when one copy of the rows is at least as wide as the frame it scrolls in. A copy
   // narrower than the frame cannot fill it, so the loop would clip the last row at the seam and leave the right
   // side blank at the end of every cycle; in that case the rows render once and sit still. Widths are measured at
