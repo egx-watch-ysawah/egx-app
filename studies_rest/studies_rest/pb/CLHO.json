@@ -15,10 +15,10 @@
     "main": 0.34,
     "basis": "reported EPS: FY2025 0.46 minus H1 2025 0.31 plus H1 2026 0.19 (company EPS lines). Matches feed EPS 0.3389",
     "shares": 1467810000,
-    "shares_status": "capital 733.906m / 0.50; 18.36m employee-scheme shares listed 20 Oct 2026; no other bonus or split found",
+    "shares_status": "1,467,810,000 from 2026-10-20 (current count, the field): capital 733,905,000 / 0.50 = 1,467,810,000. That is 1,449,450,084 at 30 September 2026 - note 19 nine-month weighted average, shareholder-structure form, capital 724,725,042 / 0.50 - plus 18,359,916 employee-scheme shares listed 20 October 2026 (724,725,042 + 18,359,916 x 0.50 = 733,905,000). No other bonus or split found.",
     "sensitivity_before_employee_share": {
       "eps": 0.438,
-      "basis": "parent profit TTM 823.88 - 450.99 + 270.72 = 643.6m over 1,467.81m shares (my derivation)",
+      "basis": "parent profit TTM 823.88 - 450.99 + 270.72 = 643.6m over 1,467.81m shares. That divisor is the count AFTER the employee-share bonus, so this block is not 'before the employee share' as its key says: on 1,449.45m the same profit gives 0.4440 and 6.39 / 8.73 / 11.06. Both bases kept so the name cannot be read as the basis.",
       "range": {
         "low": 6.31,
         "base": 8.62,
