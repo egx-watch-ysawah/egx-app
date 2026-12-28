@@ -44,7 +44,9 @@ jobs:
         with:
           python-version: "3.11"
       - name: Recompute the price-derived numbers from each card's own price
-        run: python3 scripts/price_sync.py .
+        run: |
+          python3 scripts/session_guard.py .   # refuses inside the session: a print before the 15:30 settlement is not a close (main, 28 Dec 2026)
+          python3 scripts/price_sync.py .
       - name: Gate, no card may print a number that disagrees with its own price
         run: |
           python3 scripts/price_check.py .
