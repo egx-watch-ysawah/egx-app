@@ -394,9 +394,29 @@ export async function applyMultiplePb(code: string, d: any): Promise<any> {
 }
 
 // Review proposal: a card more than 100% over its high (unrounded close/high) that cannot carry the market-vs-peers headline (n<3, coverage set, hand band, no labels) is never left on the range headline: hold:true and status 'hold_no_headline' keep it off the publish list. 100% or less may keep the range headline.
+// A REFUSAL IS COUNTED, NOT ONLY NAMED (main, 28 December 2026). repricePb marks a card 'unreconciled' and records
+// why, so nothing is silent - but nothing totalled it either, and a number nobody adds up is a note rather than a
+// check. Every refusal is kept here by code and reason, the card carries its own count as reprice_refusals, and the
+// session prints one line: 'reprice refusals: N on M cards'. The total is readable at runtime as
+// window.__repriceRefusals for a served-page check.
+const REFUSED: { code: string; reason: string }[] = [];
+export const repriceRefusals = () => REFUSED.slice();
+export const repriceRefusalTotal = () => REFUSED.length;
+function noteRefusal(code: string, left: string[]) {
+  const c = String(code || '?');
+  const reason = String((left && left[0]) || 'unreconciled').slice(0, 160);
+  if (REFUSED.some(r => r.code === c && r.reason === reason)) return;
+  REFUSED.push({ code: c, reason });
+  try {
+    const g: any = typeof window !== 'undefined' ? window : null;
+    if (g) g.__repriceRefusals = { total: REFUSED.length, cards: Array.from(new Set(REFUSED.map(r => r.code))).length, rows: REFUSED };
+  } catch (e) { /* a counter must never break a render */ }
+}
+
 export function repricePb(d: any, m: Mult | null, bvps: number | null): { card: any; status: 'ok' | 'none' | 'edge' | 'unreconciled' | 'hold_no_headline'; left: string[]; hold?: boolean } {
   if(guarded(d?.code)&&!piloted(d?.code))return {card:safeLegacy(d),status:'ok',left:[]};
   const r = repricePb0(d, m, bvps);
+  if (r.status === 'unreconciled') { noteRefusal(d && d.code, r.left); (r.card as any).reprice_refusals = (r.card && (r.card as any).reprice_refusals ? (r.card as any).reprice_refusals : 0) + 1; }
   const rg = d && d.range && fin(d.range.low) && fin(d.range.high) ? d.range : null;
   const px = m && fin(m.close) ? m.close : d && fin(d.price) ? d.price : null;
   if (rg && px !== null && rg.high > 0 && px / rg.high - 1 > 1 && !(r.hold && r.status === 'ok')) return { ...r, card: { ...r.card, hold_no_headline: true }, status: 'hold_no_headline', hold: true };
