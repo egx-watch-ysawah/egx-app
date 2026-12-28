@@ -70,7 +70,13 @@ def decide(root, now, trigger=''):
     if d.weekday() in (4, 5) or d.isoformat() in hol: return False, d.isoformat(), 'not a trading day'
     manual = trigger == 'workflow_dispatch'
     if not manual and now.time() < EARLIEST: return False, d.isoformat(), 'before 16:40 Cairo'
-    if not manual and now.time() >= LATEST: return False, d.isoformat(), 'after 21:00 Cairo (too late for the same-day build)'
+    # THE CUTOFF STOPS A SECOND BUILD, NOT THE ONLY ONE (main's ruling, 28 December 2026). Until today an automatic fire at
+    # or after 21:00 returned run=false and every build step was skipped - an empty green that looks like work, and the
+    # fate of close-build #120 on 27 December, which fired at 21:28 Cairo after the scheduler had already dropped four
+    # evening slots. The cutoff now falls through to the conditions a normal run faces: a store that already holds the
+    # session and an analysis that holds it too still refuses below, so this can only add a build where there was none,
+    # never overwrite a blessed session with a second one. The reason line says it is a late catch-up.
+    late = (not manual) and now.time() >= LATEST
     man = json.load(open(os.path.join(root, 'store/manifest.json')))
     top = max((r.get('as_of') or '' for r in man['rows'] if r.get('status') != 'none'), default='')
     if top >= d.isoformat():
@@ -91,7 +97,8 @@ def decide(root, now, trigger=''):
                                              'name it checked: no run has blessed this session, so this run is the one '
                                              'that can, not a second build' % top)
             return False, d.isoformat(), 'store already has %s and the analysis is at %s' % (top, an or 'unknown')
-        return True, d.isoformat(), ('store already has %s but the analysis is at %s: this run is the analysis, not a '
+        return True, d.isoformat(), (('late catch-up after 21:00 Cairo: ' if late else '') +
+                                     'store already has %s but the analysis is at %s: this run is the analysis, not a '
                                      'second build' % (top, an))
     try: rows = json.load(open(os.path.join(root, 'tv_close_hist.json')))['days'].get(d.isoformat(), {}).get('rows', {})
     except Exception: rows = {}
