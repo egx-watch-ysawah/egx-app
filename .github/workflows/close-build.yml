@@ -515,6 +515,31 @@ jobs:
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
           if [ "${{ steps.signals.outcome }}" != success ]; then echo "::error::signals_gen did not succeed; the signals files were kept out of the data commit"; exit 1; fi
+      # THE COMPANION CHECK, AND IT IS THE ONE THAT MATTERS (main, 28 December 2026). page_invariant_gate compares a card
+      # to its OWN store, so a code whose store stops early passes it cleanly: on 27 December ten series were frozen and
+      # every one of their cards sat "on its store's last final session". This asks the question that gate cannot - is the
+      # store where the market is - and names every code that is not, with the line that stops it.
+      # IT FAILS THE RUN, NOT THE PUBLISH. It sits after the data commit for the same reason 4zg and 4z3g do: a ten-code
+      # gap must not cost 215 good rows their session. And it cannot pass by failing: a missing or unreadable record fails
+      # the step, because a check that cannot see what it measures has not measured anything.
+      - name: 6c. Every code whose store ends before the session is named, and a silent one fails this run after the data is committed
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        run: |
+          S="${{ steps.gate.outputs.session }}"
+          python3 scripts/backfill_behind.py "$S" --fetch /tmp/tv_fetch.json --json /tmp/behind.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 - "$S" <<'PY'
+          import json, sys
+          s = sys.argv[1]
+          try:
+              codes = json.load(open('/tmp/behind.json'))['codes']
+          except Exception as e:
+              print('::error title=continuity check::the check could not read its own record (%s), so it has not shown that every store reaches %s' % (e.__class__.__name__, s))
+              sys.exit(1)
+          if codes:
+              print('::error title=continuity::%d code(s) do not reach %s: %s. Each line above names the session the series ends on and what stops it; the pages say the same, and this run is red until the store does.' % (len(codes), s, ' '.join('%s(%s)' % (c['code'], c['store_ends']) for c in codes)))
+              sys.exit(1)
+          print('every store reaches %s' % s)
+          PY
       # The card is not the page. dec_ar is written into the page file when the page is built and keeps its own copy
       # of the card's price sentence, so a band the plan withdrew stays printed on the page while the card and the
       # three range files all say it is off (MPCI, 11 Dec 2026). This fails only on that: a page whose card has no

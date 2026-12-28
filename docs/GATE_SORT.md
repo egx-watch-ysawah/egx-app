@@ -37,15 +37,15 @@ workflows, and `--check` fails when it has drifted. A line typed by hand is a li
 | `.github/workflows/close-build.yml` | 505 | 4zg. slim difference fails the run after the commit | numbers | a numeric difference between the committed slim and slim_regen |
 | `.github/workflows/close-build.yml` | 510 | 4z3g. unsound card_status fails the run after the commit | reports | a derived file was kept out: report by name |
 | `.github/workflows/close-build.yml` | 514 | 5bg. a failed signals write fails the run after the commit | reports | a write failed: report by name |
-| `.github/workflows/close-build.yml` | 523 | 4z2. a page price sentence is its card's | numbers | a page printing a price the card does not hold: a figure proved wrong |
-| `.github/workflows/close-build.yml` | 526 | 7. card and page checks after the commit | numbers | the card tests and page checks: a figure or an assertion on the data |
-| `.github/workflows/close-build.yml` | 552 | 7a3. page prices against the slim | numbers | a page prints a price the app does not hold |
-| `.github/workflows/close-build.yml` | 593 | 7a. card tests, exit code and assertion count per suite | numbers | a suite that asserts nothing fails; a red verdict is a number |
-| `.github/workflows/close-build.yml` | 598 | 7a2. a missing list cannot state a policy | numbers | a policy line over a missing list: a claim about the data |
-| `.github/workflows/close-build.yml` | 661 | 8. price freshness gate | numbers | the price a reader gets is the session just closed |
+| `.github/workflows/close-build.yml` | 548 | 4z2. a page price sentence is its card's | numbers | a page printing a price the card does not hold: a figure proved wrong |
+| `.github/workflows/close-build.yml` | 551 | 7. card and page checks after the commit | numbers | the card tests and page checks: a figure or an assertion on the data |
+| `.github/workflows/close-build.yml` | 577 | 7a3. page prices against the slim | numbers | a page prints a price the app does not hold |
+| `.github/workflows/close-build.yml` | 618 | 7a. card tests, exit code and assertion count per suite | numbers | a suite that asserts nothing fails; a red verdict is a number |
+| `.github/workflows/close-build.yml` | 623 | 7a2. a missing list cannot state a policy | numbers | a policy line over a missing list: a claim about the data |
+| `.github/workflows/close-build.yml` | 686 | 8. price freshness gate | numbers | the price a reader gets is the session just closed |
 | `.github/workflows/close-build.yml` | 575 | scripts/card_band_identity_check.py | reports | a card's own multiples do not reproduce its own range from its own base: the card argues with itself, which every other check skips because each compares a card to a different file. Reports only until its population is zero - 14 on 26 December, ten after the band writes - and the flip condition is printed
 | `.github/workflows/close-build.yml` | 536 | scripts/news_age_check.py | numbers | a page's news age must be the settled sessions since its own disclosure date, and may not name a session that has not settled. 27 December 2026: run 82 printed 29 where 28 belonged on all 226 pages, the first correction would have repeated it from the 10:00 open to the 15:30 settlement, and no check read the field, so six green checks passed through it twice in one morning | in its own output |
-| `.github/workflows/close-build.yml` | 543 | scripts/input_freshness_check.py | reports | six inputs under fairvalue/ are kept by a person and five carry no date, so a stale copy cannot be told from a current one: it dates what can be dated, fails a mapping that points at a code which no longer exists, and reports the undated files and unresolved peer names. Reports, because a file with no date is a fact about the file, not a fault in today's numbers |
+| `.github/workflows/close-build.yml` | 568 | scripts/input_freshness_check.py | reports | six inputs under fairvalue/ are kept by a person and five carry no date, so a stale copy cannot be told from a current one: it dates what can be dated, fails a mapping that points at a code which no longer exists, and reports the undated files and unresolved peer names. Reports, because a file with no date is a fact about the file, not a fault in today's numbers |
 
 **How many of these run through the wrapper: two, on 25 December 2026.** `daily.yml`'s publish guard and
 `close-build.yml`'s price freshness gate are invoked as `gate_run.py --class numbers --name ... -- <command>`, so their

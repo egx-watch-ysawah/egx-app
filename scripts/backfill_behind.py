@@ -108,13 +108,6 @@ def main():
             fetch = (json.load(open(a.fetch, encoding='utf8')) or {}).get('rows') or {}
         except Exception:
             holes = set()
-    try:
-        for h in (json.load(open(os.path.join(root, 'fairvalue/source_holes.json'), encoding='utf8')).get('rows') or []):
-            if h.get('code') and h.get('session'):
-                holes.add((h['code'], h['session']))
-    except Exception:
-        holes = set()
-    fetch = {}
     only = {c.strip().upper() for c in a.codes.split(',') if c.strip()}
     out = []
     for r in man.get('rows', []):
@@ -153,6 +146,11 @@ def main():
         out.append(rec)
     walk = [r for r in out if r['verdict'] == 'walk']
     stop = [r for r in out if r['verdict'] != 'walk']
+    # THE PROPERTY THIS PROTECTS, IN WORDS, BEFORE ANY NUMBER (main, 28 December 2026). The number below is the output;
+    # this line is what the check is for, so the next person cannot wire it to a count of something else and call it the
+    # same thing: a series that stops early is never silent.
+    print('PROPERTY: no code\'s store stops before %s without being named here, with how far behind it is and what stops it.'
+          % a.session)
     print('behind %d code(s): %d can be walked, %d need a person first' % (len(out), len(walk), len(stop)))
     print('  what this does not see: a series that reaches the session but SKIPS sessions inside it is counted as up to date.\n'
           '  A mid-series hole is invisible here - ADRI, 26 December 2026, four sessions missing and reported behind 0.')
