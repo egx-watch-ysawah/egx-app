@@ -250,3 +250,27 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 /* THE LAST CLOSE FALLBACK CARRIES ITS DATE (main, 28 December 2026). A row showing a number with no date during a session
    would claim to be live; the date is what makes it the close it is. */
 .tk-fd { font-size: 10.5px; color: #8b95a3; margin-inline-start: 4px; }
+
+/* THE BASIS CHIP'S OWN RULE HAS TO WIN (main, 28 December 2026, after QA read the shipped CSS). .eg-chip.basis-unstated
+   said dashed, 30px and small, and two later !important rules overwrote all of it: the dark-theme .eg-chip rule forced a
+   solid border and a background, and .eg-chip{min-height:44px!important} turned a 30px note into a button. A rule that is
+   written and always overwritten is the CSS form of a dead branch - it exists, it is correct, and nothing reaches it.
+   This one is written after both, at higher specificity, and says the same thing with !important on every property it
+   needs. It is a note beside the figures, not a control: small, dashed, and it never becomes a tap target. */
+html:not([data-theme=light]) body .eg-chip.basis-unstated,
+html[data-theme=light] body .eg-chip.basis-unstated,
+.eg-chip.basis-unstated {
+  border: 1px dashed #3a4654 !important;
+  background: transparent !important;
+  color: #8b95a5 !important;
+  min-height: 26px !important;
+  height: auto !important;
+  min-width: 0 !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+  border-radius: 8px !important;
+}
+html[data-theme=light] body .eg-chip.basis-unstated { border-color: #9aa3b0 !important; color: #5b6472 !important; }
+/* The row it sits in: full width is right for a line of text above the figures, but it must not read as a row of the
+   page's drawer list, so it has no background, no border of its own, and it sits tight under the block's top edge. */
+.basis-row { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }

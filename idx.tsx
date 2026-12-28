@@ -599,8 +599,16 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
           basis_unstated_ar and a reader saw it on none of them. A condition that cannot be true is not a guard.
           v7.tsx:25 is the other path and reads egx14_v7.json, which carries this field on zero stocks today; if that file
           ever carries it, the two must not both render and one of them goes. */}
-      {pgT && pgT.basis_unstated_ar ? <OnTab id="f"><span className="eg-chip basis-unstated" data-basis-unstated="1">{pgT.basis_unstated_ar}</span></OnTab> : null}
-      {fairNew || held ? null : <OnTab id="f"><V7Card k={code} /></OnTab>}
+
+      {/* THE BASIS CHIP SITS WITH THE FIGURES IT QUALIFIES (main, 28 December 2026, from QA's second pixel read). As its
+          own OnTab it was a fragment in the .eg-in grid with grid-column 1/-1: full width, and landing after the valuation
+          block and the disclaimer, directly above الفريق وفترة المتابعة and المصادر - which made a note about the numbers
+          read as one more tap row. It is the first thing in the financial block now, above the figures, where the
+          sentence it replaces used to sit. When there is no V7 card (fairNew or held) it keeps its own tab so it is
+          never lost. */}
+      {fairNew || held
+        ? (pgT && pgT.basis_unstated_ar ? <OnTab id="f"><div className="basis-row"><span className="eg-chip basis-unstated" data-basis-unstated="1">{pgT.basis_unstated_ar}</span></div></OnTab> : null)
+        : <OnTab id="f">{pgT && pgT.basis_unstated_ar ? <div className="basis-row"><span className="eg-chip basis-unstated" data-basis-unstated="1">{pgT.basis_unstated_ar}</span></div> : null}<V7Card k={code} /></OnTab>}
       {held ? null : <OnTab id="f">{cl.s && cl.row ? <OtherFacts row={cl.row} code={code} /> : null}</OnTab>}
       {held ? null : <OnTab id="f">{reviewed ? null : <NoteCard code={code} />}</OnTab>}
       
