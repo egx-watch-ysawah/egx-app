@@ -65,6 +65,13 @@ H5 = {
 PENDING_H5 = {
     '2026-12-06': '2026-12-13', '2026-12-07': '2026-12-14', '2026-12-08': '2026-12-15', '2026-12-10': '2026-12-17',
     '2026-12-14': '2026-12-21',
+    # THE SIX FIRES AFTER 14 DECEMBER (28 December 2026). Without an entry here the writer marks the row pending and
+    # writes 'matures None close', and the card then prints a maturity date of None: a sentence that says nothing, on the
+    # one line whose job is to say when the count will move. Each date is the fifth trading session after its fire, from
+    # the same calendar the store uses (egx_holidays.json, Sunday to Thursday).
+    '2026-12-21': '2026-12-28',   # ETRS, matures at today's close
+    '2026-12-22': '2026-12-29',   # COSG, KABO, NCCW
+    '2026-12-27': '2027-01-03',   # BONY, ELEC
 }
 # One fire the app's own files disagree about: VLMRA's flow_combo lists 2026-11-26 as an A+B+C day, and the publisher's
 # rebuild from the same files does not carry it. Kept, flagged, and reported as a dispute rather than silently dropped.
