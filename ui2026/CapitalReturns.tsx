@@ -122,7 +122,11 @@ function Refusal({ reason, limb, unitRefused }: { reason?: string; limb: 'roce' 
 // «thousands EGP» and «US$ million» are not pounds and must be on the face; plain EGP is not, so the card stays quiet.
 export function unitLabel(unit?: string): string {
   const u = String(unit || '').trim();
-  if (!u || /^egp$/i.test(u)) return '';
+  if (!u) return '';
+  // A BARE EGP IS POUNDS AND MUST SHOW (main, 28 December 2026). It used to print nothing, on the reasoning that
+  // pounds are the default; the effect was ADCI's free cash flow reading «-91,813,773» with no unit and no scale on a
+  // card whose own band line underneath says «جنيه (EGP)». A nine-digit number with no unit is worse than no number.
+  if (/^egp$/i.test(u)) return 'جنيه';
   return u;
 }
 // THE FACE IS ARABIC, THE UNIT INCLUDED (main, 28 December 2026): «US$ million» and «thousands EGP» are Latin strings on

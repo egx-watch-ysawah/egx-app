@@ -12,7 +12,7 @@ const t = (name: string, ok: any, detail?: any) => { if (ok) console.log('PASS '
 // the records are the reader's own, from batch2_data: ADCI has both limbs, AMPI is the negative case with the
 // going-concern line, APSW is the refusal, and ORAS is the one code whose statements are in dollars.
 const ADCI = {
-  code: 'ADCI', basis: 'standalone', period: '9M to 30 Sep 2026 (FY ends 30 June)',
+  code: 'ADCI', basis: 'standalone', period: '9M to 30 Sep 2026 (FY ends 30 June)', unit: 'EGP',
   roce: { value: 9.0, prior: 9.3, operating_profit: 86060838, capital_employed: 951769280 },
   fcf: { value: -91813773, ocf: -56583215, capex: 35230607, prior: -401000 },
 };
@@ -49,7 +49,8 @@ t('ADCI period end date on the face, in Arabic', a.includes('30 سبتمبر 202
 t('ADCI FCF chip prints the total', a.includes('-91,813,773'), a.slice(0, 400));
 t('ADCI bar carries both segments', a.includes('data-seg="capex"') && a.includes('data-seg="ocf"'), a.slice(0, 600));
 t('ADCI bar caption states the full length', a.includes('91,813,773'), a.slice(0, 600));
-t('ADCI has no unit in the file, so none is printed', !a.includes(' EGP'), a.slice(0, 300));
+// A bare EGP is pounds and prints as جنيه (main, 28 December 2026): the chip used to read «-91,813,773» with no unit.
+t('ADCI\'s chip carries its unit, in Arabic, never as EGP', a.includes('جنيه') && !a.includes(' EGP'), a.slice(0, 300));
 
 // 2. the negative case: the bar reads correctly when the total is negative, zero at the right edge, capex left of ocf
 const m = html(AMPI);
@@ -105,11 +106,11 @@ t('a unit that is not plain pounds is printed beside the figure, in Arabic', al.
 t('the unit is inside the same isolated numeric run as the figure', /<bdi dir="ltr"[^>]*>4,306,381 بالآلاف جنيه<\/bdi>/.test(al), al.match(/<bdi[^>]*>4,306,381[^<]*/)?.[0]);
 t('the drawer keeps the statement\'s own wording of the unit', al.includes('thousands EGP في القوائم'), al.slice(0, 600));
 t('the Latin unit is not printed on the face', !/<bdi dir="ltr"[^>]*>[^<]*thousands EGP/.test(al), al.match(/<bdi[^>]*>[^<]*thousands[^<]*/)?.[0]);
-t('unitAr writes the units in Arabic and leaves EGP empty', unitAr('US$ million') === 'مليون دولار' && unitAr('thousands EGP') === 'بالآلاف جنيه' && unitAr('EGP') === '' && unitAr('thousand EGP') === 'بالآلاف جنيه', [unitAr('US$ million'), unitAr('thousands EGP')]);
+t('unitAr writes the units in Arabic, a bare EGP included', unitAr('US$ million') === 'مليون دولار' && unitAr('thousands EGP') === 'بالآلاف جنيه' && unitAr('EGP') === 'جنيه' && unitAr('thousand EGP') === 'بالآلاف جنيه', [unitAr('US$ million'), unitAr('thousands EGP'), unitAr('EGP')]);
 const EGP_ONLY = { code: 'X', period: '9M to 30 Sep 2026', unit: 'EGP', roce: { value: 5.0 }, fcf: { value: 1000, ocf: 1500, capex: 500 } };
-t('plain EGP is not printed on the face', !html(EGP_ONLY).includes('EGP'), html(EGP_ONLY).slice(0, 300));
+t('plain EGP prints as جنيه on the face, never as EGP', html(EGP_ONLY).includes('جنيه') && !html(EGP_ONLY).includes('EGP'), html(EGP_ONLY).slice(0, 300));
 t('a refusal about the unit says so, which is not the same refusal as a missing line', html({ code: 'X', period: '9M to 30 Sep 2026', fcf: { refused: true, unit_refused: true } }).includes('الوحدة في القوائم مش مقروءة'), '');
-t('unitLabel leaves plain EGP empty and keeps everything else', unitLabel('EGP') === '' && unitLabel('egp') === '' && unitLabel('thousands EGP') === 'thousands EGP' && unitLabel(undefined) === '', [unitLabel('EGP'), unitLabel('thousands EGP')]);
+t('unitLabel reads plain EGP as جنيه and keeps everything else', unitLabel('EGP') === 'جنيه' && unitLabel('egp') === 'جنيه' && unitLabel('thousands EGP') === 'thousands EGP' && unitLabel(undefined) === '', [unitLabel('EGP'), unitLabel('thousands EGP')]);
 
 // 4c. A NULL WITH A REASON AND NO FLAG IS PENDING (main, 28 December 2026). ETRS and EGSA both arrived from the
 // reader as {value: null, reason_ar: '...'} with neither `refused` nor `pending` set. The chip printed an empty
