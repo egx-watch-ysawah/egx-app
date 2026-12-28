@@ -111,3 +111,53 @@ if(fs.existsSync('gold/macro.json')){fs.mkdirSync('dist/gold',{recursive:true});
 if(fs.existsSync('gold/news.json')){fs.mkdirSync('dist/gold',{recursive:true});fs.copyFileSync('gold/news.json','dist/gold/news.json');}
 // Per-stock files that exist, so the app does not request ones that would 404.
 { const ls = (d, re) => (fs.existsSync(d) ? fs.readdirSync(d).map(f => (re.exec(f) || [])[1]).filter(Boolean) : []); fs.writeFileSync('dist/files_index.json', JSON.stringify({ idx: ls('idx', /^([A-Z0-9]+)\.json$/).filter(c => c !== 'INDEX'), studies: ls('studies_rest/studies_rest', /^([A-Z0-9]+)\.json$/), combo: ls('.', /^flow_combo_([A-Z0-9]+)\.json$/), store: ls('store', /^([A-Z0-9]+)\.json$/).filter(c => c !== 'MANIFEST') })); }
+// A corrected figure says so on the page it appears on. Driven by fairvalue/mirror_corrections.json and applied to the
+// COPY that is served, never to the source card: a reprice cannot lose it, and the mirror keeps its own record of what
+// the vendor said. One sentence, in the page's own scope note, naming the field, the two numbers and the date.
+try {
+  const cp = 'fairvalue/mirror_corrections.json';
+  if (fs.existsSync(cp)) {
+    const corr = JSON.parse(fs.readFileSync(cp, 'utf8'));
+    const fmt = n => (typeof n === 'number' ? n.toLocaleString('en-US') : String(n));
+    let marked = 0;
+    for (const c of (corr.corrections || [])) {
+      const pp = 'dist/studies_rest/studies_rest/pages/' + c.code + '.json';
+      if (!fs.existsSync(pp)) continue;
+      try {
+        const doc = JSON.parse(fs.readFileSync(pp, 'utf8'));
+        const st = doc.stocks && doc.stocks[c.code];
+        if (!st) continue;
+        const fieldAr = c.field === 'shares' ? 'عدد الأسهم' : c.field;
+        const note = 'رقم ' + fieldAr + ' مصحح مقابل مزود البيانات: ' + fmt(c.value) + ' بدل ' + fmt(c.vendor_value) +
+          '، والتصحيح مسجل بتاريخ ' + (c.applied_at || c.source_date) + '.';
+        if (String(st.scope_note_ar || '').indexOf(note) === -1) {
+          st.scope_note_ar = (st.scope_note_ar ? String(st.scope_note_ar).trim() + ' ' : '') + note;
+          fs.writeFileSync(pp, JSON.stringify(doc, null, 1));
+          marked++;
+        }
+      } catch (e) {}
+    }
+    // The card page renders a code from the bundled egx14_v7.json on one path and from its own page file on the other,
+    // so the same sentence goes into both. One path marked and the other not is how a marker becomes invisible.
+    const bp = 'dist/studies_rest/studies_rest/egx14_v7.json';
+    if (fs.existsSync(bp)) {
+      try {
+        const bdoc = JSON.parse(fs.readFileSync(bp, 'utf8'));
+        let bmarked = 0;
+        for (const c of (corr.corrections || [])) {
+          const st = bdoc.stocks && bdoc.stocks[c.code];
+          if (!st) continue;
+          const fieldAr = c.field === 'shares' ? 'عدد الأسهم' : c.field;
+          const note = 'رقم ' + fieldAr + ' مصحح مقابل مزود البيانات: ' + fmt(c.value) + ' بدل ' + fmt(c.vendor_value) +
+            '، والتصحيح مسجل بتاريخ ' + (c.applied_at || c.source_date) + '.';
+          if (String(st.scope_note_ar || '').indexOf(note) === -1) {
+            st.scope_note_ar = (st.scope_note_ar ? String(st.scope_note_ar).trim() + ' ' : '') + note;
+            bmarked++;
+          }
+        }
+        if (bmarked) { fs.writeFileSync(bp, JSON.stringify(bdoc)); marked += bmarked; }
+      } catch (e) {}
+    }
+    if (marked) console.log('corrections marked on the page: ' + marked);
+  }
+} catch (e) {}

@@ -381,4 +381,12 @@ if _rc:
 _np = sorted({e['code'] for e in log['skipped_roundtrip'] if e.get('reason') == 'no_price_in_headline'})
 if _np:
     print('   no price in the headline, kept exactly as the card has it: ' + ' '.join(_np))
+# The sentence beside a share count survives the reprice. fairvalue/shares_witnesses.json is where it lives, and this
+# runs after the cards are written so a witness typed once is data from then on. A count that no longer matches its
+# witness is printed and left alone: a silent overwrite would hide a reprice that moved a denominator.
+try:
+    import apply_shares_witnesses as _SW
+    _SW.apply(root)
+except Exception as _e:
+    print('shares witnesses: could not run: %s' % _e)
 json.dump(log, open('/tmp/pb_reprice_log.json', 'w'), ensure_ascii=False, indent=1)
