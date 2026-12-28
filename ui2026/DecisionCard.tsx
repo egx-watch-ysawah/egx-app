@@ -221,6 +221,12 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
     : hlSafe || price == null || cardSays ? hlSafe
     : !rg ? 'مفيش نطاق لسهم ' + String(d.name_ar || '') + '.'
     : null;
+  // SEVENTH PATH, AND THE ONE MOST CARDS TAKE (main, 28 December 2026, from EALR and BONY pixels). On a no_range card the
+  // record's own account is often its headline as well as its no_range_reason_ar, and the headline is what head1 becomes
+  // and what the card prints in a dc-v. BONY's headline_ar is byte-identical to its reason, so every fix aimed at the
+  // reason left this line untouched. When head1 is that account it is a chip with its reason behind the chip's arrow,
+  // like every other path; when it is a real headline it stays a headline.
+  const head1Withheld = !!head1 && (/^فيه نطاق محسوب/.test(String(head1)) || String(head1) === String((d as any).no_range_reason_ar || '').trim());
   const pd = d.pending_dividend && d.pending_dividend.tag === 'cash_dividend_in_price' ? d.pending_dividend : null;
   const pdAlive = !!pd && (!pd.last_day_with_right || String(pd.last_day_with_right) >= today);
   const pdIdx = pd && Number.isInteger(pd.line_index_in_lines_ar) ? pd.line_index_in_lines_ar : -1;
@@ -252,7 +258,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
     </div>
     <div className="dc-ax" style={{ position: 'relative', height: 20, display: 'block' }}>{X(rg.high) - X(rg.low) < 24 ? <span style={{ position: 'absolute', left: Math.min(90, Math.max(10, (X(rg.low) + X(rg.high)) / 2)) + '%', transform: 'translateX(-50%)' }}>{f2(rg.low)} إلى {f2(rg.high)}</span> : <><span style={{ position: 'absolute', left: Math.min(94, Math.max(6, X(rg.low))) + '%', transform: 'translateX(-50%)' }}>{f2(rg.low)}</span><span style={{ position: 'absolute', left: Math.min(94, Math.max(6, X(rg.high))) + '%', transform: 'translateX(-50%)' }}>{f2(rg.high)}</span></>}</div></> : null}
     {withholdBand ? <div className="dc-v" data-continuity-band="1" style={{ color: '#f0c46b' }}>{bandLine}</div> : null}
-    {prov && prov.withheld && show && !stl ? <div className="dc-wd" data-withheld-reason="1"><span className="dc-pbt w">النطاق مسحوب</span><details className="cr-arrow" data-arrow="withheld"><summary aria-label="اشرحلي"><i className="cr-chev" aria-hidden="true"/></summary><div className="cr-arrow-b"><p className="cr-arrow-l">{prov.line}</p></div></details></div> : head1 != null ? <div className="dc-v">{T(liveOn ? String(head1).replace(/^السعر /, 'الإقفال ') : head1)}</div> : (pilotBandGap || withholdBand) ? null : <div className="dc-v">{liveOn ? 'الإقفال' : 'السعر'} {pos} النطاق التقريبي ({f2(rg.low)} إلى {f2(rg.high)}).<span>ده وصف للأرقام الحالية، مش حكم.</span></div>}
+    {prov && prov.withheld && show && !stl ? <div className="dc-wd" data-withheld-reason="1"><span className="dc-pbt w">النطاق مسحوب</span><details className="cr-arrow" data-arrow="withheld"><summary aria-label="اشرحلي"><i className="cr-chev" aria-hidden="true"/></summary><div className="cr-arrow-b"><p className="cr-arrow-l">{prov.line}</p></div></details></div> : head1 != null ? (head1Withheld ? <div className="dc-wd" data-withheld-reason="1"><span className="dc-pbt w">النطاق مسحوب</span><details className="cr-arrow" data-arrow="withheld"><summary aria-label="اشرحلي"><i className="cr-chev" aria-hidden="true"/></summary><div className="cr-arrow-b"><p className="cr-arrow-l">{T(String(head1))}</p></div></details></div> : <div className="dc-v">{T(liveOn ? String(head1).replace(/^السعر /, 'الإقفال ') : head1)}</div>) : (pilotBandGap || withholdBand) ? null : <div className="dc-v">{liveOn ? 'الإقفال' : 'السعر'} {pos} النطاق التقريبي ({f2(rg.low)} إلى {f2(rg.high)}).<span>ده وصف للأرقام الحالية، مش حكم.</span></div>}
     {cardSays && edgeTxt ? <div className="dc-v" data-tag="band_edge">{T(edgeTxt)}</div> : null}
     {!holdNo && !same && price != null && typeof d.price === 'number' ? <p className="dc-ft">الأرقام والسطور تحت محسوبة على سعر {f2(d.price)} يوم {dateAr(String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ')}{pdt ? <>، والسعر المعروض فوق <bdi dir="ltr">{f2(price)}</bdi> بتاريخ {dateAr(pdt).split(' ').slice(1).join(' ')}</> : null}.</p> : null}
     {show ? pending : null}
