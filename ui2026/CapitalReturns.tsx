@@ -294,16 +294,29 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
   const priorOffFace = (rec as any).prior_off_face === true;
   const dp = (rec as any).ratio_precision === 2 ? 2 : 1;
   const pct = (v: number) => (v > 0 ? '+' : '') + v.toFixed(dp) + '%';
-  const roceRepro = (r: any): boolean => { const n = roceNum(r); return !!r && typeof r.value === 'number'
-    && n !== null && typeof r.capital_employed === 'number' && r.capital_employed !== 0
-    && Math.abs((n / r.capital_employed) * 100 - r.value) <= 0.06; };
+  // THE DENOMINATOR HAS THREE NAMES, and the record is the authority on which one it used: capital_employed on the old
+  // records, base on the reader's batches, average_equity where the return is measured on the average of the opening and
+  // closing equity. Reading only the first name refused 31 records that carry the number and its work under a name this
+  // file did not know. Nothing is estimated: a record with none of the three still refuses.
+  const roceBase = (r: any): number | null =>
+    typeof r?.base === 'number' && r.base !== 0 ? r.base
+    : typeof r?.capital_employed === 'number' && r.capital_employed !== 0 ? r.capital_employed
+    : typeof r?.average_equity === 'number' && r.average_equity !== 0 ? r.average_equity
+    : null;
+  const roceRepro = (r: any): boolean => { const n = roceNum(r); const d = roceBase(r); return !!r && typeof r.value === 'number'
+    && n !== null && d !== null
+    && Math.abs((n / d) * 100 - r.value) <= 0.06; };
   const fcfRepro = (f: any): boolean => !!f && typeof f.value === 'number'
     && typeof f.ocf === 'number' && typeof f.capex === 'number'
     && Math.abs(f.ocf - f.capex - f.value) <= Math.max(0.11, Math.abs(f.value) * 1e-6);
   const NO_WORK_ROCE = 'الرقم ده مش مطبوع: مدخلات حسابه (أرباح التشغيل ورأس المال المستخدم) مش مسجلة في السجل، فمش نقدر نوريه بيتحسب من إيه.';
   const NO_WORK_FCF = 'الرقم ده مش مطبوع: مدخلات حسابه (كاش التشغيل والإنفاق الرأسمالي) مش مسجلة في السجل، فمش نقدر نوريه بيتحسب من إيه.';
-  const roceRefused = !!capital && (capital.refused === true || capital.value == null || !roceRepro(capital));
-  const roceReason = arOnly((capital as any)?.reason_ar) || arOnly(capital?.reason)
+  // HELD IS A STATE OF THE RECORD, NOT A VALUE (main, 28 December 2026): QNBE's ROE is sound but the assets read beside
+  // it cannot be defended, so its card must not print. The status travels with the record; the card reads it.
+  const heldStatus = String((rec as any).status || '') === 'held_assets_unverified';
+  const roceRefused = heldStatus || (!!capital && (capital.refused === true || capital.value == null || !roceRepro(capital)));
+  const roceReason = heldStatus ? (arOnly((rec as any).hold_ar) || 'الأرقام محجوزة لحد ما الفرق يتفسّر على الصفحة')
+    : arOnly((capital as any)?.reason_ar) || arOnly(capital?.reason)
     || (!!capital && capital.refused !== true && capital.value != null && !roceRepro(capital) ? NO_WORK_ROCE : '');
   const fcfReason = arOnly((fcf as any)?.reason_ar) || arOnly((fcf as any)?.reason);
   const fcfRefused = !!fcf && (fcf.refused === true || (typeof fcf.value === 'number' && !fcfRepro(fcf)));
