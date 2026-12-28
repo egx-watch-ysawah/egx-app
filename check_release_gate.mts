@@ -157,5 +157,13 @@ console.log('SCOPE checked: pb card lines only (studies_rest/studies_rest/pb/<CO
 // check with twenty-two named gaps beside it. The gaps are sentences whose what-if names inputs the sentence does not
 // carry, so nothing but a card generated from structured inputs can check them - no writer, no maintenance.
 console.log('WHATIF checked ' + whatIfChecked + ' من ' + whatIfSeen + ' (a what-if range recomputed from the base case multiples and the book it names; the rest print inputs the sentence does not carry)');
+// A REFUSAL IS COUNTED AND THE COUNT IS READ (caller check, 28 December 2026). noteRefusal() kept every refused card
+// with its reason and nothing ever added them up, so the caller check named repriceRefusals and repriceRefusalTotal as
+// dead weight - correctly: a total nobody reads is a note, not a check. The gate is where a refused reprice matters, so
+// it prints the line on every run rather than leaving the counter for a reader who does not exist.
+const refRows: any[] = M.repriceRefusals();
+const refCards = new Set(refRows.map((r: any) => r.code)).size;
+console.log('REFUSED reprice refusals: ' + M.repriceRefusalTotal() + ' on ' + refCards + ' cards' +
+  (refRows.length ? ' (' + refRows.slice(0, 6).map((r: any) => r.code).join(' ') + ')' : ''));
 console.log('SUMMARY entered=' + entered + ' PASS=' + tally.PASS + ' STALE=' + tally.STALE + ' UNREAD=' + tally.UNREAD + ' NOPRICE=' + tally.NOPRICE + ' NOCARD=' + tally.NOCARD);
 process.exit(bad ? 1 : 0);
