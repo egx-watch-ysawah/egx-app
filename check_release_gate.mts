@@ -35,7 +35,12 @@ const OPERAND = /السعر\s+\d|إقفال\s+\d|جنيه للسهم|السهم\
 // subject until something in the sentence says it is. So a sentence that names a peer set, the market or another
 // company's list, and prints no price of this card's own, is not a claim about this card and is left out entirely -
 // not failed, not counted as unread, not counted as NOPRICE.
-const PEER_SENTENCE = /مقارنة بمجموعة|مجموعة النشاط|الشركات المقارنة|بيانات السوق|من غير السهم نفسه|شركات\s*:|الأقران/;
+// The marker is where THIS CARD'S CLAIM ENDS, not where the sentence ends: NIPH prints its own multiple and then the
+// peers' in one sentence («السوق بيدفع 62 مرة الربح مقابل 9.5 إلى 20.6 مرة عند 6 شركات أدوية شبهها»), so the prefix
+// up to the marker is checked and everything after it belongs to somebody else. CPME, NAHO and OFH print only peers
+// («الشركات القابضة اللي بنقارن بيها بتتداول بين 1.04 و1.42 مرة») and have no prefix figure at all, which is the
+// correct reading of those sentences rather than a pass.
+const PEER_MARK = /مقابل|بتتداول بين|بنقارن بيها|شركات أدوية شبهها|غير النزهة|غير السهم نفسه|بيانات السوق|الشركات المقارنة|مجموعة النشاط|مقارنة بمجموعة|عند \d+ شركات|الأقران|شركات\s*:/;
 const OWN_PRICE = /السعر\s+\d|إقفال\s+\d/;
 const HOLD = process.argv.includes('--hold');
 let bad = 0;
@@ -57,8 +62,10 @@ for (const code of codes) {
   reasons[code] = [];
   if (!(close > 0)) { noPrice++; const why = 'no store close, so no multiple on this card can be checked'; reasons[code].push('NOPRICE ' + why); console.log('  NOPRICE ' + code + ' ' + why); }
   for (const t of [String(pb.headline_ar || ''), ...(pb.lines_ar || [])]) {
-    for (const s of String(t).split(/(?<=\.)\s+/)) {
-      if (PEER_SENTENCE.test(s) && !OWN_PRICE.test(s)) continue;  // a peer list, not this card's claim
+    for (const raw of String(t).split(/(?<=\.)\s+/)) {
+      let s = raw;
+      const mark = PEER_MARK.exec(s);
+      if (mark && !OWN_PRICE.test(s.slice(0, mark.index))) s = s.slice(0, mark.index);  // the rest is somebody else's claim
       let figs: any[] = []; try { figs = M.ratioFigures(s, bases); } catch (e) {}
       if (!figs.length) {
         // R3, widened: a sentence that prints a ratio about this card and yields no figure is unread, not clean.
