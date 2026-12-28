@@ -31,25 +31,34 @@ const reconcile = (t: string, earn: any[]) => earn.reduce((a: string, e: any) =>
 const FIGRE = /[+\-−]?\d[\d,]*(?:\.\d+)?/;
 const DATEISH = /\d{1,2}\s*\/\s*\d{1,2}\s*\/\s*\d{2,4}|\d{1,2}\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر)(?:\s+\d{4})?|(?:19|20)\d{2}/g;
 const SUBJRE = /(?:إيراد|ربح|خسار|كاش|هامش|كفاءة|دين|أصول|حقوق|سيولة|تذبذب|سعر|قيمة|مضاعف|فائدة|نمو|عميل|فرع|طن|قرض|تسهيل|رصيد|مصروف|تكلفة|ضريبة|إنتاج|مبيعات|مخصص|احتياطي|نقد|مخزون|ذمم|استثمار|محفظة|ودائع|تمويل|رأس مال|عائد|فرق|تغير|حصة|وحدة|سهم|مساهم|إجمالي|متوسط|نطاق|نسبة|معدل|شهر|سنة|فترة|ربع)/;
-function chipsOf(t: string): string[] | null {
+function chipsOf(t: string): { chips: string[]; rest: string } | null {
   const parts = String(t).split(/[،؛]|\s+(?:و|لكن)(?=[\u0621-\u064A])/).map(x => x.trim()).filter(Boolean);
   if (parts.length < 2) return null;
-  const out: string[] = [];
+  const chips: string[] = [];
+  const restParts: string[] = [];
   for (const pc of parts) {
+    const clean = pc.replace(/\s+/g, ' ').replace(/^[،؛:\s]+/, '').trim();
     const bare = pc.replace(DATEISH, ' ');
     const m = FIGRE.exec(bare);
-    if (!m) return null;
-    if (!SUBJRE.test(bare.slice(0, m.index))) return null;
-    out.push(pc.replace(/\s+/g, ' ').replace(/^[،؛:\s]+/, '').trim());
+    // A piece with no figure never becomes a chip, and a figure whose own piece does not name it is not chipped
+    // either: it goes to the prose line under the chips, where its sentence still explains it.
+    if (!m || !SUBJRE.test(bare.slice(0, m.index))) { restParts.push(clean); continue; }
+    chips.push(clean);
   }
-  return out.length >= 2 ? out : null;
+  if (chips.length < 2) return null;
+  const rest = restParts.join('، ');
+  // If the leftover prose still carries a figure, the block is a chip lifted out of a paragraph that keeps its own
+  // numbers: the reader gets one number separated from its sentence and no gain. Leave the whole bullet as prose.
+  if (FIGRE.test(rest.replace(DATEISH, ' '))) return null;
+  return { chips, rest };
 }
 const CHIPST: React.CSSProperties = { display: 'inline-block', background: '#1b2431', border: '1px solid #2b3949', borderRadius: 999, padding: '4px 11px', fontSize: 12.5, lineHeight: 1.7, color: '#dbe3ee' };
 const ChipLine = ({ t }: { t: string }) => {
   const ch = chipsOf(t);
   if (!ch) return <p><Hi t={t} /></p>;
   return <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'flex-start' }}>
-    {ch.map((c, i) => <span key={i} style={CHIPST}><Hi t={c} /></span>)}
+    {ch.chips.map((c, i) => <span key={i} style={CHIPST}><Hi t={c} /></span>)}
+    {ch.rest ? <div style={{ width: '100%', fontSize: 12.5, lineHeight: 1.9, color: '#b9c6d6', marginTop: 2 }}><Hi t={ch.rest} /></div> : null}
     <details style={{ width: '100%', marginTop: 2 }}><summary style={{ cursor: 'pointer', fontSize: 12, color: '#8ba0bd', minHeight: 20 }}>النص</summary><div style={{ fontSize: 12.5, lineHeight: 1.9, color: '#aebdd0' }}><Hi t={t} /></div></details>
   </div>;
 };
