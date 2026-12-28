@@ -25,8 +25,9 @@ def tree(record):
     for f in ('card_page_prose_check.py', 'publish_stock.py'):
         shutil.copy(os.path.join(ROOT, 'scripts', f), os.path.join(d, 'scripts'))
     json.dump({CODE: record}, open(os.path.join(d, 'fairvalue', 'capital_returns.json'), 'w'), ensure_ascii=False)
+    # exactly one of the two: a fixture with neither is refused by the one-or-the-other rule, which is what P9 pins.
     json.dump({'code': CODE, 'name_ar': 'شركة اختبار', 'price': 10.0, 'price_date': '2026-12-27', 'status': 'range',
-               'confidence_ar': 'ثقة ضعيفة.'},
+               'range': {'low': 9.0, 'high': 12.0}, 'confidence_ar': 'ثقة ضعيفة.'},
               open(os.path.join(d, 'studies_rest/studies_rest/pb/%s.json' % CODE), 'w'), ensure_ascii=False)
     json.dump({'version': 1, 'stocks': {CODE: {'code': CODE, 'name_ar': 'شركة اختبار'}}},
               open(os.path.join(d, 'studies_rest/studies_rest/pages/%s.json' % CODE), 'w'), ensure_ascii=False)
@@ -107,6 +108,16 @@ p8 = subprocess.run([sys.executable, os.path.join(d8, 'scripts', 'publish_stock.
                     capture_output=True, text=True)
 t('P8 a code with no record is refused with exit 2, never READY',
   p8.returncode == 2 and p8.stdout.startswith('REFUSED'), (p8.returncode, p8.stdout[:200]))
+
+# P9: the range and its withholding reason are one or the other. A card carrying both tells two readers two things.
+d9 = tree(dict(COMPLETE))
+pb = json.load(open(os.path.join(d9, 'studies_rest/studies_rest/pb/%s.json' % CODE)))
+pb['range'] = {'low': 9.0, 'high': 12.0}
+pb['no_range_reason_ar'] = 'الشركات المقارنة مش كفاية.'
+json.dump(pb, open(os.path.join(d9, 'studies_rest/studies_rest/pb/%s.json' % CODE), 'w'), ensure_ascii=False)
+p9 = run(d9)
+t('P9 a range and a withholding reason at once is refused, naming peers_range',
+  p9.returncode == 1 and 'peers_range' in p9.stdout, (p9.returncode, p9.stdout[:400]))
 
 print('bad=%d' % bad)
 sys.exit(1 if bad else 0)

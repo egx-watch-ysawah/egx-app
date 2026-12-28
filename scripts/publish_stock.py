@@ -34,7 +34,6 @@ ELEVEN = (
 NOT_YET = {
     '1_price': 'not checked yet: the price and its date are read from the card, but the source is not on the record',
     '2_statements': 'not checked yet: the statement period and date are prose on the page, not a checked field',
-    '5_peers_range': 'not checked yet: the one-or-the-other rule for a range and a withholding reason is not implemented',
     '3_shares': 'not checked yet: the share count is prose on the page, not a field',
     '9_reference': 'not checked yet: the COMI/TMGH reference is not a record in the tree',
     '10_qa': 'not checked yet: the QA record has not been identified as data',
@@ -97,6 +96,19 @@ def prose(root, code, missing):
             return
 
 
+def peers_range(root, code, missing):
+    """ONE OR THE OTHER, NEVER BOTH AND NEVER NEITHER. A card that carries a range and a written reason for withholding
+    it tells two readers two different things, and a card that carries neither tells nobody anything. BONY carried both
+    on 28 December while this was being written. (main, 28 December 2026)"""
+    pb = load(root, 'studies_rest/studies_rest/pb/%s.json' % code) or {}
+    has_range = bool(pb.get('range'))
+    has_reason = bool(str(pb.get('no_range_reason_ar') or '').strip())
+    if has_range and has_reason:
+        missing.append('peers_range: the card carries a range AND a written reason for withholding it')
+    elif not has_range and not has_reason:
+        missing.append('peers_range: neither a range nor a written reason for not showing one')
+
+
 def page_unchanged(root, code, missing):
     """The rest of the page must be what is already published. A stock that comes back for patching is the thing he
     told us not to do, so a working-tree page that differs from the committed one is refused rather than published."""
@@ -116,6 +128,7 @@ def check(root, code):
     verdict(rec, missing)
     arrow(rec, missing)
     prose(root, code, missing)
+    peers_range(root, code, missing)
     page_unchanged(root, code, missing)
     return rec, missing
 
@@ -123,7 +136,7 @@ def check(root, code):
 # What each of the eleven maps to in this file today. A check that is not wired says so by name.
 WIRED = {
     '1_price': ('NOT_YET',), '2_statements': ('NOT_YET',), '3_shares': ('NOT_YET',),
-    '4_numbers': ('roce_fcf',), '5_peers_range': ('NOT_YET',), '6_verdict': ('verdict',),
+    '4_numbers': ('roce_fcf',), '5_peers_range': ('peers_range',), '6_verdict': ('verdict',),
     '7_arrow': ('arrow',), '8_prose': ('prose',), '9_reference': ('NOT_YET',), '10_qa': ('NOT_YET',),
     '11_page_unchanged': ('page_unchanged',),
 }
