@@ -18,7 +18,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from roce_fcf_from_statement import ad, cells, find, line_bad, norm  # noqa: E402
+from roce_fcf_from_statement import ad, cells, find, income_blocks, line_bad, norm  # noqa: E402
 
 NET = ['صافي الربح بعد الضريبة', 'صافى الربح بعد الضريبة', 'صافي الربح', 'صافى الربح',
        'صافي ربح الفترة', 'الربح الصافي', 'Profit for the period', 'Net profit for the period', 'Net profit']
@@ -26,8 +26,14 @@ EQUITY = ['إجمالي حقوق الملكية', 'اجمالي حقوق الم�
           'حقوق الملكية العائدة لمساهمى الشركة الام', 'حقوق الملكية', 'Total equity',
           "Total owners' equity", 'Total owners equity', 'Equity attributable to owners of the parent',
           'Equity attributable to the owners of the parent', 'Total shareholders equity',
-          "Total shareholders' equity", 'Total equity attributable to owners']
+          "Total shareholders' equity", 'Total equity attributable to owners',
+          'Net Equity', 'Net equity', 'صافي حقوق الملكية', 'حقوق الملكية الصافية']
 EXCLUDE = ('غير المسيطرة', 'غير المسيطر', 'non-controlling', 'minority',
+           # A PRE-TAX FIGURE OVER EQUITY IS NOT ROE. SAUD returned 26.33% on «Net profit for the period before tax».
+           'before tax', 'قبل الضريبة', 'قبل الضريبه',
+           # A ROW OF THE STATEMENT OF CHANGES IN EQUITY IS NOT THE PROFIT FOR THE PERIOD. QNBE returned 38.94% on
+           # «Profit for the Period / Year and retained earnings», an opening balance plus the profit.
+           'retained earnings', 'أرباح مرحلة', 'ارباح مرحله',
            # "Total equity AND LIABILITIES" is the other side of the balance sheet, not the equity. CCAP's 21,583,622
            # is that line, and reading it as equity produced a return of -4.31% on a base three times too large.
            'and liabilities', 'liabilities and equity', 'والالتزامات', 'والخصوم')
