@@ -60,6 +60,7 @@ function Metric({ code, s, k, cw, pw, usdIn, tvD }: { code: string; s: any; k: '
       <span><b>مقارنة بـ</b>وسط <bdi dir="ltr">{peerN}</bdi> {co(peerN)} في مجموعة {grAr(s.group)}{dm ? '، على ' + baseLab(s.price_session, dm, tvD) : ''}</span>
     </div></details>;
   const head = <>{title}
+    {px && dm ? <span className="pstamp" style={{ display: 'block', fontSize: 12, opacity: .72, margin: '2px 0 0' }}>{baseLab(s.price_session, dm, tvD)}</span> : null}
     <div className="k">
       {vsKind ? <span className={'vs ' + vsKind}>{vsKind === 'c' ? '▼ أقل من وسط ' : vsKind === 'd' ? '▲ أعلى من وسط ' : '= قريب من وسط '}<bdi dir="ltr">{peerN}</bdi> {co(peerN)}</span> : null}
       {px ? <span><small>سعر السهم</small><b dir="ltr">{px}</b><i>{cw}</i></span> : null}
