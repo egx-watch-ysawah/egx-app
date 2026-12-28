@@ -29,7 +29,12 @@ import json, os, re, sys, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import card_templates as ct
 
-NUMRE = r'(\d[\d,]*(?:\.\d+)?)'
+# Arabic-Indic digits ٠-٩ are \d in Python, but the decimal separator «٫» (U+066B) and the thousands «٬»
+# (U+066C) are not in [\d,.], so a run like «٢٫٨٦» matched as «٢» alone: the pass read a 2.86 price as 2.0
+# and rewrote it as «السعر 2.87٫٨٦ جنيه», half converted (28 December 2026). A run is one number now, read
+# and replaced whole, and every other run in the sentence is left exactly as it was.
+NUMBODY = r'\d[\d,٬]*(?:[.٫]\d+)?'
+NUMRE = r'(' + NUMBODY + r')'
 MONTHS = r'يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر'
 DATE_TAIL = re.compile(r'^\s*\(\s*(?:' + MONTHS + r'|\d{1,2}\s+' + MONTHS + r'|\d{4}-\d{2}-\d{2}|إقفال|آخر إقفال)')
 # not this card's own price figure: peer tables, sensitivity bands, scenario ranges, growth rates, bounds
@@ -37,10 +42,15 @@ PEER = re.compile(r'بتتداول|المقارنة|قارنّا|قارنا|وس
 SCEN = re.compile(r'يبقى|لو\s+احتسبنا|لو\s+حسبنا|مجموعة\s+التغطية|حساسية|بيطلع\s+من|سيناريو|لو\s+اتطبق|لو\s+الزيادة|حسب\s+مكرر|بمكرر')
 BOUND = re.compile(r'(?:فوق|أكثر\s+من|أكبر\s+من|أقل\s+من|تحت)\s*$')
 
+AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩٫٬', '0123456789.,')
+def norm(s):
+    """the same figure in ASCII digits: «٢٫٨٦» -> '2.86'. Nothing else about the run changes."""
+    return str(s).translate(AR_DIGITS)
 def num(s):
-    return float(str(s).replace(',', ''))
+    return float(norm(s).replace(',', ''))
 def dp(lit):
-    return len(lit.split('.')[1]) if '.' in lit else 0
+    s = norm(lit)
+    return len(s.split('.')[1]) if '.' in s else 0
 def tol(lit):
     return 0.5 * 10 ** (-dp(lit)) * 1.02 + 1e-9
 def same(x, lit, rel=0.0):
@@ -244,7 +254,7 @@ def scan(d, inp, prev_price=None):
                 if BOUND.search(sent[max(0, m.start() - 12):m.start()]): continue
                 cands = []
                 if 'بعد الخصم' in cl and after_bvps: cands.append(('after', after_bvps))
-                for b in [num(x) for x in re.findall(r'([\d.,]+)\s*جنيه', sent)] + [find_bvps_printed(sent), plain_bvps, bvps]:
+                for b in [num(x) for x in re.findall(r'(\d[\d,٬]*(?:[.٫]\d+)?)\s*جنيه', sent)] + [find_bvps_printed(sent), plain_bvps, bvps]:
                     if b and b > 0: cands.append(('printed', b))
                 raw.append(dict(field=fname, lit=m.group(1), kind='book_x', expected=None, start=off + m.start(1),
                                 end=off + m.end(1), sent=sent, anchored=False, base=None, ps=ps, cands=cands,
@@ -259,11 +269,11 @@ def scan(d, inp, prev_price=None):
                 cands = []
                 if 'الدفترية' not in sent and 'ربح' in sent:
                     kind = 'pe_x'
-                    cands += [('printed', num(x)) for x in re.findall(r'([\d.,]+)\s*(?:جنيه|للسهم)', sent) if num(x) > 0]
+                    cands += [('printed', num(x)) for x in re.findall(r'(\d[\d,٬]*(?:[.٫]\d+)?)\s*(?:جنيه|للسهم)', sent) if num(x) > 0]
                     cands += [(k, b) for k, b in (('printed', find_annual_eps(sent)), ('printed', find_eps_printed(sent)), ('printed', printed_eps), ('struct', eps)) if b and b > 0]
                 else:
                     kind = 'book_x'
-                    for b in [num(x) for x in re.findall(r'([\d.,]+)\s*(?:جنيه|للسهم)', sent)] + [find_bvps_printed(sent), plain_bvps, bvps]:
+                    for b in [num(x) for x in re.findall(r'(\d[\d,٬]*(?:[.٫]\d+)?)\s*(?:جنيه|للسهم)', sent)] + [find_bvps_printed(sent), plain_bvps, bvps]:
                         if b and b > 0: cands.append(('printed', b))
                 raw.append(dict(field=fname, lit=m.group(1), kind=kind, expected=None, start=off + m.start(1),
                                 end=off + m.end(1), sent=sent, anchored=False, base=None, ps=ps, cands=cands,
@@ -280,7 +290,7 @@ def scan(d, inp, prev_price=None):
                 if BOUND.search(sent[max(0, m.start() - 12):m.start()]): continue
                 cands = []
                 if 'بعد الخصم' in cl and after_bvps: cands.append(('after', after_bvps))
-                for b in [num(x) for x in re.findall(r'([\d.,]+)\s*جنيه', sent)] + [find_bvps_printed(sent), plain_bvps, bvps]:
+                for b in [num(x) for x in re.findall(r'(\d[\d,٬]*(?:[.٫]\d+)?)\s*جنيه', sent)] + [find_bvps_printed(sent), plain_bvps, bvps]:
                     if b and b > 0: cands.append(('printed', b))
                 raw.append(dict(field=fname, lit=m.group(1), kind='book_x', expected=None, start=off + m.start(1),
                                 end=off + m.end(1), sent=sent, anchored=False, base=None, ps=ps, cands=cands,
@@ -290,7 +300,7 @@ def scan(d, inp, prev_price=None):
                 cl = _clause(sent, m.start()); ps = _price_in(cl) or _price_in(sent) or (T if re.search(r'السعر|السهم\s+عند', cl) else None)
                 if PEER.search(sent) or SCEN.search(sent): continue
                 if BOUND.search(sent[max(0, m.start() - 12):m.start()]): continue
-                cands = [('printed', num(x)) for x in re.findall(r'([\d.,]+)\s*جنيه', sent) if num(x) > 0]
+                cands = [('printed', num(x)) for x in re.findall(r'(\d[\d,٬]*(?:[.٫]\d+)?)\s*جنيه', sent) if num(x) > 0]
                 cands += [(k, b) for k, b in (('printed', find_eps_printed(sent)), ('printed', printed_eps), ('struct', eps)) if b and b > 0]
                 raw.append(dict(field=fname, lit=m.group(1), kind='pe_x', expected=None, start=off + m.start(1),
                                 end=off + m.end(1), sent=sent, anchored=False, base=None, ps=ps, cands=cands,
@@ -300,7 +310,7 @@ def scan(d, inp, prev_price=None):
                 if ps is None or PEER.search(cl) or SCEN.search(cl): continue
                 cands = []
                 if 'بعد الخصم' in cl and after_bvps: cands.append(('after', after_bvps))
-                for b in [num(x) for x in re.findall(r'([\d.,]+)\s*جنيه', sent)] + [find_bvps_printed(sent), plain_bvps, bvps]:
+                for b in [num(x) for x in re.findall(r'(\d[\d,٬]*(?:[.٫]\d+)?)\s*جنيه', sent)] + [find_bvps_printed(sent), plain_bvps, bvps]:
                     if b and b > 0: cands.append(('printed', b))
                 raw.append(dict(field=fname, lit=m.group(1), kind='book_pct', expected=None, start=off + m.start(1),
                                 end=off + m.end(1), sent=sent, anchored=False, base=None, ps=ps, cands=cands,
@@ -317,7 +327,7 @@ def scan(d, inp, prev_price=None):
                 cl = _clause(sent, m.start()); ps = _price_in(cl) or _price_in(sent) or (T if re.search(r'السعر|السهم\s+عند', cl) else None)
                 if ps is None or PEER.search(cl) or SCEN.search(cl): continue
                 if BOUND.search(sent[max(0, m.start() - 12):m.start()]): continue
-                cands = [('printed', num(x)) for x in re.findall(r'([\d.,]+)\s*جنيه', sent) if num(x) > 0]
+                cands = [('printed', num(x)) for x in re.findall(r'(\d[\d,٬]*(?:[.٫]\d+)?)\s*جنيه', sent) if num(x) > 0]
                 cands += [(k, b) for k, b in (('printed', find_annual_eps(sent)), ('printed', find_eps_printed(sent)), ('printed', printed_eps), ('struct', eps)) if b and b > 0]
                 raw.append(dict(field=fname, lit=m.group(1), kind='pe_x', expected=None, start=off + m.start(1),
                                 end=off + m.end(1), sent=sent, anchored=False, base=None, ps=ps, cands=cands,
@@ -325,7 +335,7 @@ def scan(d, inp, prev_price=None):
             for m in re.finditer(r'مكرر\s+الربحية[^.\d]{0,60}?(?:حوالي\s+)' + NUMRE + r'\s*مرة', sent):
                 cl = _clause(sent, m.start()); ps = _price_in(cl) or _price_in(sent) or (T if re.search(r'السعر|السهم\s+عند', cl) else None)
                 if ps is None or PEER.search(cl) or SCEN.search(cl): continue
-                cands = [('printed', num(x)) for x in re.findall(r'([\d.,]+)\s*جنيه', sent) if num(x) > 0]
+                cands = [('printed', num(x)) for x in re.findall(r'(\d[\d,٬]*(?:[.٫]\d+)?)\s*جنيه', sent) if num(x) > 0]
                 cands += [(k, b) for k, b in (('printed', find_eps_printed(sent)), ('printed', printed_eps), ('struct', eps)) if b and b > 0]
                 raw.append(dict(field=fname, lit=m.group(1), kind='pe_x', expected=None, start=off + m.start(1),
                                 end=off + m.end(1), sent=sent, anchored=False, base=None, ps=ps, cands=cands,
