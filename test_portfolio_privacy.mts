@@ -27,7 +27,7 @@ t('sweep covers the tree ('+files.length+' files, this suite excluded)',files.le
 // ordered-run sweep above needs the codes within 400 characters of each other and in one order; this one catches the
 // same list re-ordered, renamed, or spread across a dict. Proved against the tree at 0abf6b75b^, where it finds nine:
 // mkdata.py three times, mkindex.py, egx.py, idx/index.json, fairvalue/short_sellable.json, daily.yml, test_v68_guard.
-const LIT=/[\[{]([^\[\]{}]{0,600})[\]}]/g;
+const LIT=/[\[{]([^\[\]{}]{0,20000})[\]}]/g;   // 600 was the first cap and it was too small: the live leak was a 193-code literal of ~1,500 characters, so the rule never saw it
 const litHits:string[]=[];
 for(const f of files){
   const s=fs.readFileSync(f,'utf8');let m:RegExpExecArray|null;LIT.lastIndex=0;
@@ -37,6 +37,23 @@ for(const f of files){
   }
 }
 t('no short literal holds every full-page code ('+(litHits.slice(0,4).join(', ')||'none')+')',litHits.length===0);
+// THE HEAD OF A LONG LITERAL (main, 28 December 2026, from pod10's finding). The short-literal rule above only sees
+// literals of 16 codes or fewer, and the live leak was a 193-code list whose FIRST SIX were his holdings, in his order,
+// under a comment that called the page a six-stock page. Same disclosure, longer list, and the rule walked past it.
+// The property is not "a short list"; it is "the six must not be identifiable as a set". So: the first six or the last
+// six code tokens of ANY literal, of any length, must not be exactly the full-page set.
+const headHits:string[]=[];
+for(const f of files){
+  const s=fs.readFileSync(f,'utf8');let m:RegExpExecArray|null;LIT.lastIndex=0;
+  while((m=LIT.exec(s))){
+    const toks=(m[1].match(/\b[A-Z0-9]{4,10}\b/g)||[]);
+    if(toks.length<HOLD.length)continue;
+    const head=toks.slice(0,HOLD.length),tail=toks.slice(-HOLD.length);
+    const isSet=(a:string[])=>HOLD.every(c=>a.includes(c))&&new Set(a).size===HOLD.length;
+    if(isSet(head)||isSet(tail)){headHits.push(f+(isSet(head)?' (head)':' (tail)'));break;}
+  }
+}
+t('no literal starts or ends with exactly the full-page codes ('+(headHits.slice(0,4).join(', ')||'none')+')',headHits.length===0);
 
 // A key or label that asserts ownership next to codes is the thing itself, whatever the payload counts.
 const named:string[]=[];
