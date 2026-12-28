@@ -141,6 +141,10 @@ def norm(s):
     return re.sub(r'\s+', ' ', s)
 
 
+# THE RULE FOR TWO CANDIDATES: where two candidate rows give DIFFERENT numbers, the code is refused rather than the
+# first one taken; where they agree there is nothing to choose. A label legitimately appears in a note and again in the
+# statement - the block and the printed-versus-built check exist to choose between them - but two rows that disagree
+# mean one of the two reads is wrong and the document does not say which.
 def find(text, labels, col=0, key=None, last=False, scope=None):
     """(value, the line it came from). With last=True the LAST match wins, which is what a total printed twice needs:
     DSCW's operating cash total appears once before tax and interest paid and once after, and the convention names the

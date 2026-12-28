@@ -43,16 +43,19 @@ for (const code of codes) {
       const miss = Array.from(document.querySelectorAll('[data-why-missing]')).map(e => e.getAttribute('data-why-missing'));
       const body = String(document.body.textContent || '').length;
       const text = String(document.body.textContent || '');
-      const printed = limbs.filter(l => !labs[l] || text.indexOf(labs[l]) >= 0);
-      return { arrows, miss, body, printed };
+      // A REFUSAL IS THE OPPOSITE OF A NUMBER (main, 28 December 2026): a limb whose refusal is on the page is not
+      // printed, so it is neither missing nor expected, and no arrow belongs there.
+      const refused = Array.from(document.querySelectorAll('[data-refused-limb]')).map(e => e.getAttribute('data-refused-limb'));
+      const printed = limbs.filter(l => (!labs[l] || text.indexOf(labs[l]) >= 0) && !refused.includes(l));
+      return { arrows, miss, body, printed, refused };
     }, mounts, labels);
     if (got.body < 500) { why = 'page did not render (' + got.body + ' chars)'; }
     else {
       // A number the page does not print at all cannot be missing its arrow: only a printed number is checked.
       const absent = got.printed.filter(l => !got.arrows.includes(l) && !got.miss.includes(l));
-      if (!got.printed.length) { state = 'PAGE N/A'; why = 'prints none of these numbers'; }
+      if (!got.printed.length) { state = 'PAGE N/A'; why = 'prints none of these numbers' + (got.refused.length ? ' (refused: ' + got.refused.join(', ') + ')' : ''); }
       else if (absent.length) { state = 'PAGE MISSING'; why = absent.join(', '); }
-      else { state = 'PAGE OK'; why = got.printed.join(', '); }
+      else { state = 'PAGE OK'; why = got.printed.join(', ') + (got.refused.length ? ' (refused, no arrow: ' + got.refused.join(', ') + ')' : ''); }
     }
   } catch (e) { why = String(e && e.message || e).slice(0, 120); }
   if (state === 'PAGE OK') ok++; else if (state === 'PAGE MISSING') missing++; else if (state === 'PAGE N/A') na++; else unreadable++;

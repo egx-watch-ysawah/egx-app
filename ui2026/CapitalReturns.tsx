@@ -117,7 +117,7 @@ const UNIT_REFUSED_AR = 'الوحدة في القوائم مش مقروءة';
 function Refusal({ reason, limb, unitRefused }: { reason?: string; limb: 'roce' | 'fcf'; unitRefused?: boolean }) {
   const ar = arOnly(reason);
   const generic = unitRefused || /وحدة/.test(ar) ? UNIT_REFUSED_AR : MISSING_AR[limb];
-  return <span className="cr-refused" data-refused="1" data-unit-refused={unitRefused ? '1' : undefined}>{ar || generic}</span>;
+  return <span className="cr-refused" data-refused="1" data-refused-limb={limb} data-unit-refused={unitRefused ? '1' : undefined}>{ar || generic}</span>;
 }
 
 // «thousands EGP» and «US$ million» are not pounds and must be on the face; plain EGP is not, so the card stays quiet.
@@ -283,9 +283,13 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
   // not print as a figure: it prints the refusal chip with the reason, because a number nobody can show the working
   // for is the thing this page is not allowed to say. The tolerance is rounding, not slack: a tenth of a point for
   // the ratio, and the unit's own precision for the difference.
-  const roceRepro = (r: any): boolean => !!r && typeof r.value === 'number'
-    && typeof r.operating_profit === 'number' && typeof r.capital_employed === 'number' && r.capital_employed !== 0
-    && Math.abs((r.operating_profit / r.capital_employed) * 100 - r.value) <= 0.06;
+  // THE NUMERATOR HAS TWO NAMES. The card's contract called it operating_profit; the records pod10 writes call it
+  // numerator and say what it is in numerator_ar. Reading only the old name refused a record that carried the number.
+  const roceNum = (r: any): number | null => typeof r?.operating_profit === 'number' ? r.operating_profit
+    : typeof r?.numerator === 'number' ? r.numerator : null;
+  const roceRepro = (r: any): boolean => { const n = roceNum(r); return !!r && typeof r.value === 'number'
+    && n !== null && typeof r.capital_employed === 'number' && r.capital_employed !== 0
+    && Math.abs((n / r.capital_employed) * 100 - r.value) <= 0.06; };
   const fcfRepro = (f: any): boolean => !!f && typeof f.value === 'number'
     && typeof f.ocf === 'number' && typeof f.capex === 'number'
     && Math.abs(f.ocf - f.capex - f.value) <= Math.max(0.11, Math.abs(f.value) * 1e-6);
@@ -312,7 +316,8 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
                 {pend ? <small className="cr-cap">الفترة المقارنة: {pend}.</small> : null}
               </>
             )}
-            <Arrow rec={rec} limb={capitalLimb} />
+            {/* An arrow explains a figure. Where the card prints a refusal there is nothing to explain. */}
+            {roceRefused ? null : <Arrow rec={rec} limb={capitalLimb} />}
           </div>
           <div className="cr-lab">{capitalLabel}</div>
         </div>
@@ -329,7 +334,7 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
                 <FcfBar value={fcfValue as number} ocf={fcf.ocf} capex={fcf.capex} />
               </>
             )}
-            <Arrow rec={rec} limb="fcf" />
+            {fcfRefused || fcfPending ? null : <Arrow rec={rec} limb="fcf" />}
           </div>
           <div className="cr-lab">التدفق النقدي الحر</div>
         </div>
