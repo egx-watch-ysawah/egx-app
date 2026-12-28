@@ -274,6 +274,29 @@ def income_blocks(text):
     return out
 
 
+def bs_corrupt(text):
+    """Balance-sheet keys whose own labelled lines are malformed. A document that corrupts the digits on its balance
+    sheet cannot be trusted to hand back a clean figure from its cash-flow page. Restricted to the three totals on
+    purpose: a malformed note line elsewhere is not a reason to throw away a statement.
+    """
+    bad = []
+    groups = {
+        'total_assets': LINES['total_assets'],
+        'nca': ['اجمالي الاصول الغير متداوله', 'إجمالي الأصول الغير متداوله', 'مجموع الأصول غير المتداولة',
+                'إجمالي الأصول غير المتداولة', 'اجمالي الاصول غير المتداولة', 'Total non-current assets'],
+        'ca': ['اجمالي الاصول المتداولة', 'إجمالي الأصول المتداولة', 'مجموع الأصول المتداولة',
+               'Total current assets'],
+    }
+    for key in ('total_assets', 'nca', 'ca'):
+        for lab in groups[key]:
+            NL = norm(lab).lower()
+            for line in text.splitlines():
+                if NL in norm(line).lower() and line_bad(line):
+                    bad.append(key)
+                    break
+    return bad
+
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
@@ -372,6 +395,14 @@ def main(argv):
     fcf = None
     if got.get('ocf') is not None and got.get('capex') is not None:
         fcf = got['ocf'] - abs(got['capex'])
+    if not got.get('hard_refuse'):
+        # A TOTAL THAT COULD ONLY BE READ FROM A MALFORMED LINE REFUSES THE CODE. Where the same label also had a clean
+        # row and that is the one used, the statement is readable and the code computes - the difference between ARCC,
+        # whose only total-assets row is scrambled, and AMER, whose scrambled rows are elsewhere.
+        bad = [k for k in bs_corrupt(text) if k == 'total_assets' and got.get('total_assets') is None]
+        if bad:
+            got['hard_refuse'] = 'balance sheet digits are corrupted (%s)' % ', '.join(bad)
+            why.append(got['hard_refuse'])
     if got.get('hard_refuse'):
         fcf = None
     # A REFUSED CODE CARRIES NO RATIO AT ALL. The check above runs after capital employed has been computed from the
