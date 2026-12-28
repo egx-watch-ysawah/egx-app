@@ -74,6 +74,52 @@ def step_header_of(cache, line_no):
     return None
 
 
+# A MARKED GATE WITH NO ROW IS THE GAP THIS TABLE EXISTS TO CLOSE (main, 28 December 2026). The generator validated the line
+# numbers of the rows it was given and never asked whether a step existed with no row at all, so close-build.yml ran 45
+# steps against 23 rows and every check said the table matched. Steps now carry an explicit "# GATE: <class>." marker, and
+# this refuses when a marked step has no row - the flip promised in fc7cbc4, landed once every marked step was tabled.
+MARKED = re.compile(r'#\s*GATE:\s*(numbers|reports|crash|precondition)\b')
+STEP_TOKEN = re.compile(r'^(\d+[a-z0-9]*)\.')
+
+
+def marked_steps(path):
+    """(line, step name, class) for every step carrying a # GATE: marker above its - name: line."""
+    lines = workflow_lines(path)
+    out = []
+    for i, line in enumerate(lines):
+        m = MARKED.search(line)
+        if not m:
+            continue
+        for j in range(i + 1, min(i + 40, len(lines))):
+            head = lines[j].strip()
+            if head.startswith('- name:'):
+                out.append((j + 1, head[len('- name:'):].strip().strip('"').strip("'"), m.group(1)))
+                break
+    return out
+
+
+def row_matches_step(gate_cell, step_name):
+    """A row names a step by its token ("5c3.") or by its full title, and the case differs between the two."""
+    tok = STEP_TOKEN.match(step_name.strip())
+    if tok:
+        return gate_cell.strip().lower().startswith(tok.group(1).lower() + '.')
+    return gate_cell.strip().lower() == step_name.strip().lower()
+
+
+def regenerate_headline(text, rows):
+    """The count line above the table is a fact about the table, so it is derived like the line column is."""
+    counts = {'numbers': 0, 'reports': 0, 'crash': 0, 'precondition': 0}
+    for _rel, _old, _gate, klass, _why in rows:
+        if klass in counts:
+            counts[klass] += 1
+    total = sum(counts.values())
+    head = '%d gates: %d numbers, %d reports, %d preconditions.' % (total, counts['numbers'], counts['reports'],
+                                                                   counts['precondition'])
+    new, n = re.subn(r'^\d+ gates: \d+ numbers, \d+ reports, \d+ preconditions\.', head, text, count=1, flags=re.M)
+    return new, n, head
+
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
@@ -110,12 +156,14 @@ def main(argv=None):
               'file was not written' % len(dupes), file=sys.stderr)
         return 1
     out, moved, unlocated, cache = [], [], [], {}
+    parsed = []
     for line in text.splitlines():
         m = ROW.match(line)
         if not m:
             out.append(line)
             continue
         rel, old, gate, klass, why = m.groups()
+        parsed.append((rel, old, gate, klass, why))
         path = os.path.join(ROOT, rel)
         if not os.path.exists(path):
             unlocated.append((rel, gate, 'no such workflow file'))
@@ -136,6 +184,25 @@ def main(argv=None):
             moved.append((rel, gate, old, new))
         out.append('| `%s` | %d | %s | %s | %s |' % (rel, new, gate, klass, why))
     body = '\n'.join(out) + ('\n' if text.endswith('\n') else '')
+    # the headline is regenerated from the rows, so a table that grew cannot keep announcing the old count
+    body, head_n, head = regenerate_headline(body, parsed)
+    if head_n:
+        print('gate_sort_gen: headline regenerated: %s' % head)
+    # the flip: a marked gate with no row is refused, in --check and in generate mode alike
+    missing = []
+    for rel in sorted({r[0] for r in parsed}):
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        for line_no, name, klass in marked_steps(path):
+            if not any(row_matches_step(r[2], name) for r in parsed if r[0] == rel):
+                missing.append((rel, line_no, name, klass))
+    if missing:
+        for rel, line_no, name, klass in missing:
+            print('marked gate with no row: %s:%d %s (%s)' % (rel, line_no, name, klass), file=sys.stderr)
+        print('gate_sort_gen: %d marked gate(s) have no row in docs/GATE_SORT.md; a step that says it is a gate and is '
+              'not in the table is the gap the table exists to close' % len(missing), file=sys.stderr)
+        return 1
     for rel, gate, why in unlocated:
         print('cannot locate: %s :: %s (%s)' % (rel, gate, why), file=sys.stderr)
     if unlocated:
