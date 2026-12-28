@@ -11,6 +11,16 @@
    "source_date": "2026-10-14",
    "applied_at": "2026-12-28",
    "why": "The vendor figure 1,912,340,500 matches no date: Q2 (30 June) was 1,704,403,226 and the post-bonus count from 13 July is 1,874,843,549. See docs/KNOWN_DEFECTS.md."
+  },
+  {
+   "code": "ASCM",
+   "field": "shares",
+   "value": 48702431,
+   "vendor_value": 55000000,
+   "source": "Issued capital reduced to EGP 487,024,310 on cancellation of treasury shares (extraordinary general assembly 6 July 2026, minutes filed 13 July 2026) at EGP 10 par = 48,702,431 shares; the same figure is note 17's weighted average number of ordinary shares for the nine months to 30 September 2026, against 50,000,000 for the prior period.",
+   "source_date": "2026-07-13",
+   "applied_at": "2026-12-28",
+   "why": "The vendor's 55,000,000 is impossible: it exceeds the 50,000,000 issued before the cancellation as well as the 48,702,431 after it. Nothing in the filings produces 55,000,000 and it is not a later-dated count - no capital increase was filed between 30 September and 17 November 2026."
   }
  ]
 }
