@@ -522,6 +522,10 @@ jobs:
       - name: 5c2. The card page's prose, counted against the five conversion rules (reports only)
         if: steps.gate.outputs.run == 'true'
         run: |
+          # PIPEFAIL, BECAUSE A PIPE IS WHERE AN EXIT CODE GOES TO DIE (pod10's L10, 28 December 2026). Without it the
+          # step's status is tee's, which is always 0. This check exits 0 whatever it finds, so nothing was being
+          # swallowed here - but a step that cannot fail must still not be wired so that it could hide one.
+          set -o pipefail
           python3 scripts/card_page_prose_check.py | tee -a "$GITHUB_STEP_SUMMARY"
       # THE COMPANION CHECK, AND IT IS THE ONE THAT MATTERS (main, 28 December 2026). page_invariant_gate compares a card
       # to its OWN store, so a code whose store stops early passes it cleanly: on 27 December ten series were frozen and
@@ -534,6 +538,12 @@ jobs:
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
           S="${{ steps.gate.outputs.session }}"
+          # THE SAME PIPE, AND ONE MORE HAZARD BESIDE IT. The gate in this step is the python block below, which is not
+          # piped and keeps its own exit code; what the pipe could hide is the report crashing and leaving yesterday's
+          # record on disk for the gate to read. So the record is removed first: a gate that reads a stale file and
+          # passes has measured a different day. (pod10's L10, main, 28 December 2026)
+          set -o pipefail
+          rm -f /tmp/behind.json
           python3 scripts/backfill_behind.py "$S" --fetch /tmp/tv_fetch.json --json /tmp/behind.json | tee -a "$GITHUB_STEP_SUMMARY"
           python3 - "$S" <<'PY'
           import json, sys
