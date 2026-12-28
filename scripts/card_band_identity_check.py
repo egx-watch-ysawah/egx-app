@@ -91,9 +91,13 @@ def main(root):
     # to know what turns it on, or the next person flips it by feel. It flips in the same commit that takes the population to
     # zero, and not before: a check that stops a good deploy for a reason it cannot yet repair is the guard-weakening fault
     # wearing the other coat.
+    # THE POPULATION IN THE CONDITION IS THIS RUN'S, NOT A MEASUREMENT FROM THE DAY IT WAS WRITTEN (main, 28 December 2026).
+    # It printed «Measured 26 December 2026: 14 arguing» while the run above it counted 10, so the one sentence whose job is
+    # to say when this gate flips carried a count that had already stopped being true. A rule describing itself with a stale
+    # number is the same fault as a card describing itself with a stale multiple.
     print('FLIP CONDITION: reports only, exits 0 whatever it finds. It becomes blocks-publish in the same commit that takes')
-    print('  the arguing population to zero, and not before. Measured 26 December 2026: 14 arguing, of which 4 are fixed by')
-    print('  the band writes and 10 are not (ADIB AMII CNFN FAIT FWRY GRCA HDBK MCRO QNBE SAUD).')
+    print('  the arguing population to zero, and not before. This run: %d arguing of %d cards (%s).'
+          % (len(argues), len(cards), ' '.join(c for c, _ in argues) if argues else 'none - the flip is due'))
     print("  A tolerance finer than the data's own precision reports the check's own rounding: at half a step in the last")
     print('  printed place this reported 70 cards, and the difference was one hundredth on most of them.')
     return 0
