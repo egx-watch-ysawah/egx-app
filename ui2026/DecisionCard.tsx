@@ -104,7 +104,7 @@ const NOR = (st: string, ms: string) => (st === 'non_egp' ? 'النطاق بال
 const T = (t: any) => String(t == null ? '' : t).split(/(\d[\d.,]*%)/).map((x, i) => (i % 2 ? <bdi key={i} dir="ltr">{x}</bdi> : x));
 const U = (w: string) => (w ? ' ' + w : ''); // a currency word only when a data source states it, so no stray space when there is none
 // the six individually studied stocks (file carries its own Arabic lines); the card only lays them out
-function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, src, snap }: { d: any; price: number | null; pdt: string; prev?: number; style: any; head: any; foot: any; stl?: string; stlTr?: boolean; nt?: boolean; src?: string; snap?: Snap }) {
+function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, src, snap, capRec }: { d: any; price: number | null; pdt: string; prev?: number; style: any; head: any; foot: any; stl?: string; stlTr?: boolean; nt?: boolean; src?: string; snap?: Snap }) {
   const pl = priceLine(pdt, snap);
   const cw = useUnit(String(d.code || '')).txt; // unit and its ISO code, from the one unit function // no currency word when the status file has none for this code; never a default of جنيه
   const [slimR, setSlimR] = useState<any>(null); useEffect(() => { let on = true; Promise.resolve(loadSlim()).then((x: any) => on && setSlimR(x)).catch(() => {}); return () => { on = false; }; }, []);
@@ -242,6 +242,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
     <div className="dc-top" style={{ marginTop: 8 }}><span className="dc-pbt">{rg && !holdNo && !farBelow ? 'نطاق تقريبي' : elsewhere ? 'النطاق في الخلاصة' : withheld ? 'نطاق محتجز' : 'مفيش نطاق'}</span>{elsewhere || !tag ? null : <span className="dc-pbt w">{tag}</span>}</div>
     {methodWithdrawn ? null : <p className="dc-ft" style={{ marginTop: 8 }}>{T(d.method_ar)}</p>}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.low_label ? <p className="dc-ft">الحد الأدنى: {T(mlab.low_label)}</p> : null}{!holdNo && show && mlab && mlab.show_high_label === true && mlab.high_label ? <p className="dc-ft">الحد الأعلى: {T(mlab.high_label)}</p> : null}
     {price != null && pdt ? <div className="dc-px"><N v={price} /><small>{cw}{nt ? '، آخر إقفال عندنا ' + dateAr(pdt).split(' ').slice(1).join(' ') + (src ? ' حسب ' + src : '') + '، وتاريخ آخر تداول مش معروف' : '، ' + (prov && !holdFl ? prov.label : pl.word + pl.date)}{holdFl ? ' (قيد التأكيد)' : ''}</small>{d && typeof (d as any).feed_status_ar === 'string' && String((d as any).feed_status_ar).trim() ? <p className="dc-ft" style={{ color: '#f0b429' }}>{String((d as any).feed_status_ar)}</p> : null}</div> : null}
+    <CapitalReturns code={String(d && d.code || '')} rec={capRec} />
     {show ? <div className="dc-rg">نطاق تقريبي: من <b><N v={rg.low} /></b> لـ <b><N v={rg.high} /></b>{U(cw)}.</div> : null}
     {pilotBandGap && show && price != null && pos ? <div className="dc-v" data-tag="band_gap" style={{ fontWeight: 600 }}>{pos === 'فوق' ? 'السعر أعلى من أعلى النطاق بحوالي ' + Math.round((price / rg.high - 1) * 100) + '%.' : pos === 'تحت' ? 'السعر أقل من أدنى النطاق بحوالي ' + Math.round((1 - price / rg.low) * 100) + '%.' : 'السعر جوه النطاق.'}</div> : null}
     {show ? <div className="dc-ft">مقارنة بأقران، مش قيمة عادلة للسهم.</div> : null}
@@ -286,6 +287,10 @@ function PBCard({ code, close, date: dt, prev, snap }: { code: string; close?: n
   const ddiff = (a: string, b: string) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
   const stale = !!sp && ['halted', 'dormant', 'thin'].includes(stx.status) && ddiff(spd, sess) > 14;
   const date = dt ? String(dt).slice(0, 10) : '';
+  // THE HOOK IS CALLED HERE, ABOVE THE EARLY RETURN, BECAUSE HOOKS CANNOT BE CONDITIONAL AND EVERY CARD WITH A
+  // HEADLINE LEAVES THIS FUNCTION AT THE FINAL6 RETURN BELOW (main, 28 December 2026). It sat after that return, so it
+  // never ran on any card that has a record: all 60 codes with a capital-returns record rendered nothing.
+  const capRec = useCapitalReturns(String((d && (d as any).code) || ''));
   if (d === undefined) return <section className="dc" aria-label="ملخص القرار">{style}{<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>}{slow ? <div className="dc-v">مقدرتش أحمّل النطاق في الوقت المتوقع. ده مش معناه إن مفيش نطاق للسهم.<button type="button" className="eg-chip" style={{ minHeight: 44, marginTop: 8 }} onClick={() => setRt(x => x + 1)}>جرب تاني</button></div> : <p className="dc-ft">بيتحمّل النطاق...</p>}</section>;
   if (d === FAILED) return <section className="dc" aria-label="ملخص القرار">{style}{<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>}<div className="dc-v">مقدرتش أحمّل النطاق دلوقتي. ده مش معناه إن مفيش نطاق للسهم.</div><button type="button" className="eg-chip" style={{ minHeight: 44, marginTop: 8 }} onClick={() => setRt(x => x + 1)}>جرب تاني</button>{foot0}</section>;
   if (d && d.headline_ar && Array.isArray(d.lines_ar) && (typeof d.price === 'number' || d.price === null)) {
@@ -306,14 +311,13 @@ function PBCard({ code, close, date: dt, prev, snap }: { code: string; close?: n
     const _cardRange = !!(d.range && typeof d.range.low === 'number' && typeof d.range.high === 'number');
     const _flatLag = !!_ownD && !!_sessD && _ownD !== _sessD && !_cardRange && typeof close === 'number' && typeof d.price === 'number' && Math.abs(close - d.price) < 0.005;
     const bdt = blk ? (sp ? spd : '') : _flatLag ? _ownD : live ? date : String(d.price_date || d.as_of || '');
-    return <Final6 d={d} price={bpx} pdt={bdt} snap={snap} prev={blk ? undefined : prev} stl={fst} stlTr={!!(sp && sp.last_traded)} nt={!!(blk && sp && !sp.last_traded)} src={stx && typeof stx.status_ar === 'string' && stx.status_ar.indexOf('African Markets') >= 0 && sp && !sp.last_traded ? 'African Markets' : ''} style={style} head={<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>} foot={<p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>} />;
+    return <Final6 d={d} price={bpx} pdt={bdt} snap={snap} prev={blk ? undefined : prev} stl={fst} stlTr={!!(sp && sp.last_traded)} nt={!!(blk && sp && !sp.last_traded)} src={stx && typeof stx.status_ar === 'string' && stx.status_ar.indexOf('African Markets') >= 0 && sp && !sp.last_traded ? 'African Markets' : ''} capRec={capRec} style={style} head={<div className="dc-top"><span className="dc-t">ملخص القرار</span><span className="dc-tag">تجريبي</span></div>} foot={<p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>} />;
   }
   const method = d && d.method ? String(d.method) : 'pb_peers';
   const hist = method === 'price_history_52w';
   // The unit and its code come from the currency map, never from the card's own data: ranges_slim carries no currency
   // field at all, so the old line returned '' on most cards and the price printed bare (main, 19 Dec 2026).
   const unit = uu.ready ? uu.txt : '';
-  const capRec = useCapitalReturns(String((d && (d as any).code) || ''));
   const usd = uu.ready ? (uu.verified && uu.usd) : !!d && (d.currency === 'USD' || method === 'usd_pb_peers');
   // USD stocks: no currency conversion, compare in USD only, with the file's own price
   // pages that pass no live close (status pages): use the file price with the file's own date

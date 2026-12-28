@@ -122,5 +122,28 @@ t('periodAr turns the record period into Arabic, with no English left', periodAr
 t('periodAr prefers the record\'s own Arabic period', periodAr('9M to 30 Sep 2026', '9 شهور منتهية 30 سبتمبر 2026') === '9 شهور منتهية 30 سبتمبر 2026', periodAr('9M to 30 Sep 2026', '9 شهور منتهية 30 سبتمبر 2026'));
 t('the rendered card carries no English month or period token', !/\b(Sep|June|FY|9M)\b/.test(a) && !/\b(Sep|June|FY|9M)\b/.test(m), (a + m).match(/\b(Sep|June|FY|9M)\b/)?.[0]);
 
+// THE CARD MUST CALL IT, NOT JUST THE COMPONENT (main, 28 December 2026). Every case above mounts CapitalReturns
+// directly, and that is exactly why 60 of 60 records rendered nothing on the served page: PBCard returns Final6 early
+// for every card that carries a headline, and the hook sat below that return. These cases render the CARD.
+const { Final6 } = await import('./ui2026/DecisionCard');
+const fs = await import('node:fs');
+const CARD_ADCI = { code: 'ADCI', headline_ar: 'السعر 209.30 جنيه، والقيمة الدفترية 75.1 جنيه', lines_ar: ['سطر أول'],
+  price: 209.3, price_date: '2026-12-27', as_of: '2026-12-27', confidence_ar: 'ثقة ضعيفة', method_ar: 'مكرر الربحية',
+  range: { low: 180, base: 209, high: 240 }, peers: [] };
+const REC_ADCI = { code: 'ADCI', unit: 'EGP', period: '9M to 30 Sep 2026', basis: 'standalone',
+  roce: { value: 9.0, prior: 9.3 }, fcf: { value: -91813773, ocf: -56583215, capex: 35230607 } };
+const _card = (rec: any) => renderToStaticMarkup(React.createElement(Final6 as any,
+  { d: CARD_ADCI, price: 209.3, pdt: '2026-12-27', capRec: rec, style: null, head: null, foot: null }));
+const _with = _card(REC_ADCI), _without = _card(null);
+t('the card that carries a headline renders the block', _with.includes('data-capital-returns') && _with.includes('cr-chip'), _with.slice(0, 300));
+t('a card with no record still draws nothing - no element, no empty chip', !_without.includes('data-capital-returns') && !_without.includes('cr-chip'));
+// THE REFACTOR GUARD: the hook has to stay above every early return in PBCard, or the block disappears again and every
+// other case in this file still passes.
+const _src = fs.readFileSync('ui2026/DecisionCard.tsx', 'utf8');
+const _pb = _src.slice(_src.indexOf('function PBCard('));
+const _hook = _pb.indexOf('useCapitalReturns(');
+const _ret = _pb.search(/\n\s*(if \([^\n]*\) )?return /);
+t('the hook is called before the first return in PBCard', _hook > 0 && (_ret < 0 || _hook < _ret), { hook: _hook, firstReturn: _ret });
+
 console.log(fails ? 'FAILURES: ' + fails : 'ALL PASS');
 process.exit(fails ? 1 : 0);
