@@ -220,6 +220,14 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
    drawer opens so the state is visible without reading the label. The 44px tap target on .cr-arrow > summary stands. */
 .cr-chev { display: inline-block; width: 0; height: 0; margin-inline-start: 6px; border-inline: 5px solid transparent; border-top: 6px solid currentColor; transition: transform .15s ease; }
 .cr-arrow[open] > summary .cr-chev { transform: rotate(180deg); }
+/* A BARE CHEVRON, NO LABEL (main, 28 December 2026: "strip the text: a bare chevron, no label, still 44px of tap
+   target"). The label was the pill; the meaning now lives in the summary's aria-label, which is what it is for. The
+   second level inside the drawer carries the word التفصيل, because there two controls sit one above the other and an
+   unlabelled one would be ambiguous. */
+.cr-arrow > summary { padding: 0 14px; }
+.cr-arrow2 { margin-top: 2px; }
+.cr-arrow2 > summary { min-height: 36px; font-size: 11.5px; color: #9aa4b2; }
+.cr-arrow2-l { margin-inline-end: 6px; }
 .cr-arrow[open] > summary { border-color: #6a717c; color: #e6e9ee; }
 .cr-arrow-b { margin-top: 6px; padding: 8px 10px; border: 1px solid #24303c; border-radius: 10px; background: #0d141a; }
 .cr-arrow-l { margin: 0 0 6px; font-size: 12.5px; line-height: 1.6; color: #cfd6e0; }
@@ -229,3 +237,12 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 .cr-verdict.v-in { border-color: #2f7d5b; color: #63d6a3; }
 .cr-verdict.v-wait { border-color: #7d6a2f; color: #e2c268; }
 .cr-verdict.v-out { border-color: #b4453f; color: #ff8b84; }
+
+/* A WITHHELD RANGE IS A CHIP, NOT A PARAGRAPH (main, 28 December 2026, after Youssef read the card). The four-line box
+   under the cash-flow block explaining why the range is not shown was the exact shape he objected to; the rule we
+   already have covers it - an absence is a cut chip with one line. The chip is the face and the reason it already
+   carried sits behind the chip's own arrow, one tap, where the reason is longer than a line. */
+.dc-wd { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0 0; }
+.dc-wd .cr-arrow { margin-inline-start: 0; }
+.dc-wd .cr-arrow > summary { min-height: 32px; min-width: 32px; padding: 0 10px; }
+.dc-wd .cr-arrow-b { flex: 1 0 100%; }
