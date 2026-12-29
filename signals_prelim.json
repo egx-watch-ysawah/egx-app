@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T12:59:17+02:00",
+ "generated_at": "2026-12-29T13:09:20+02:00",
  "session_date": "2026-12-29",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,8 +12,20 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 213,
+ "checked": 211,
  "entries": [
+  {
+   "code": "ICFC",
+   "name_ar": "الدولية للأسمدة",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 29.98,
+   "prev_close": 28.9,
+   "live_price": 30.2,
+   "print_time": "2026-12-29T12:30:08+02:00",
+   "seen_at": "2026-12-29T12:38:52+02:00",
+   "state": "مبدئية"
+  },
   {
    "code": "KABO",
    "name_ar": "كابو",
@@ -21,9 +33,9 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 9.11,
    "prev_close": 8.79,
-   "live_price": 9.2,
+   "live_price": 9.16,
    "print_time": "2026-12-29T11:39:01+02:00",
-   "seen_at": "2026-12-29T12:39:21+02:00",
+   "seen_at": "2026-12-29T12:47:54+02:00",
    "state": "مبدئية"
   },
   {
@@ -33,15 +45,19 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 58.5,
    "prev_close": 58.5,
-   "live_price": 58.78,
+   "live_price": 58.85,
    "print_time": "2026-12-29T11:43:28+02:00",
-   "seen_at": "2026-12-29T12:22:40+02:00",
+   "seen_at": "2026-12-29T12:43:44+02:00",
    "state": "مبدئية"
   }
  ],
  "pending": {
-  "ICFC|breakout60": {
-   "ut": 1798540208,
+  "AIFI|breakout60": {
+   "ut": 1798541325,
+   "n": 1
+  },
+  "AMIA|rsi30": {
+   "ut": 1798540158,
    "n": 1
   }
  }
