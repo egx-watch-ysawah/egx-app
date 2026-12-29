@@ -252,16 +252,32 @@ function LegacyRangeLine({ code, nowDate }: { code: string; now?: number; nowDat
 
 const RL_CSS = `.rl-k{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.rl-c{display:inline-flex;align-items:baseline;gap:4px;padding:4px 9px;border-radius:10px;background:#0b0f12;font-size:12px;line-height:1.4;color:#b4bac4}.rl-c b{color:#edeef0}.rl-c.g{color:#25b896;background:#25b8961f}.rl-c.n{color:#de575b;background:#de575b1f}.rl-c.gr{color:#a5aab2}.rl-b{position:relative;height:16px;border-radius:8px;background:#1e252f;margin:10px 0 30px}.rl-b .rl-rg{position:absolute;top:2px;height:12px;border-radius:6px;background:rgba(37,184,150,.45)}.rl-b .rl-px{position:absolute;top:-5px;width:2px;height:26px;background:#edeef0}.rl-b .rl-px s{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;color:#edeef0;text-decoration:none;white-space:nowrap;background:#25b89626;border:1px solid #25b89666;border-radius:8px;padding:2px 7px}.rl-ends{position:relative;height:18px;font-size:13px;color:#25b896;font-variant-numeric:tabular-nums}.rl-ends span{position:absolute;top:0;white-space:nowrap}.rl-ends{margin-top:4px}.rl-w{margin:8px 0 0;font-size:12.5px;color:#f0b429;line-height:1.7}.rl-line details{margin:6px 0 0;padding:0;border:0;background:none}.rl-line summary{cursor:pointer;color:#25b896;font-size:12.5px;font-weight:600;padding:4px 0;list-style:none}.rl-line summary::-webkit-details-marker{display:none}.rl-line summary::before{content:'›';display:inline-block;margin-inline-end:4px}.rl-tp{display:grid;gap:6px;font-size:12.5px;line-height:1.7;color:#b4bac4}.rl-tp b{color:#25b896;display:inline-block;min-width:66px}.rl-tp bdi{color:#edeef0}.rl-s{margin:8px 0 0;font-size:12px;color:#a5aab2}`;
 
-// One page, held on purpose: SEIG prints a range whose own block disowns it
-// AJWA is here for the same reason by the same route: fairvalue/inputs.json still carries a stored range
-// (98.02 to 225.51, 26 November 2026) while pb/AJWA.json says no_range on a 2025 loss of 89.63 million, parent
-// equity that is mostly a currency translation difference, and a going-concern qualification. Two records disagree,
-// and the page printed the older one beside the newer one's no-range line. inputs.json is rewritten by the
-// pipeline, so the durable place for this decision is here, not there. (the book has no date, the share
-// count is 2.5m against 5m, and the same block says the comparison is not there), so the printed line comes off
-// that page only. The ledger entry keeps its date, its status and its 20-session scoring: deleting it would
-// erase what was published and leave an unscored obligation. This is not a class rule: the gate for peer sets
-// under five is still an open question.
-const HELD_LINE = ['SEIG', 'AJWA', 'SWDY', 'FWRY', 'EFIH', 'ORWE', 'GBCO', 'ENGC', 'ASCM', 'PRDC', 'MCQE', 'JUFO', 'TANM', 'ETEL', 'ELEC'];
+// ONE PAGE IS HELD, AND IT IS HELD BY A RULE RATHER THAN BY BEING ON A LIST (29 December 2026).
+// AJWA: fairvalue/inputs.json still carries a stored range (98.02 to 225.51, 26 November 2026) while
+// pb/AJWA.json says no_range on a 2025 loss of 89.63 million, parent equity that is mostly a currency
+// translation difference, and a going-concern qualification. Two records disagree and the page printed the
+// older one beside the newer one's no-range line. inputs.json is rewritten by the pipeline, so the durable
+// place for this decision is here, not there. The ledger entry keeps its date, its status and its
+// 20-session scoring: deleting it would erase what was published and leave an unscored obligation.
+//
+// THE OTHER FOURTEEN CAME OFF THIS LIST ON 29 DECEMBER 2026: ASCM EFIH ELEC ENGC ETEL FWRY GBCO JUFO MCQE
+// ORWE PRDC SEIG SWDY TANM. Every one carries a stored range AND a card that is itself on range, so there is
+// no disagreement between those records to key on; every one has a page and a live 28 December close. A
+// hidden block with a reason can stay hidden; a hidden block with no reason is the fault, and these had none
+// written down. They render now. The test for anything added back: a reader either sees a range block or
+// sees a reason with a date.
+//
+// THE COUNTS, EACH WITH ITS FILTER NAMED, so the next person does not have to re-derive them. RangeLine
+// returns null on three filters: HELD_LINE, guarded(code) (valuationGuard.ts GUARDED_CODES), and
+// isRemoved(code). A page renders a block only when its fairvalue/ranges_slim.json row carries status
+// "range" AND it passes those three AND it has a studies_rest/studies_rest/pages/<CODE>.json page. Of the
+// 228 rows, 160 carry status "range". Before / after the fourteen came off:
+//   122 / 136   guard filter and page filter        <- what a reader can actually reach
+//   124 / 138   guard filter, no page filter        (2 higher: AFDI and BQDC carry a range and have no page)
+//   144 / 158   page filter, no guard filter        (22 higher: the guarded codes whose row still says "range")
+//   146 / 160   neither filter                      (the raw status-"range" population)
+// The 22 the guard filter removes, named once so they stop being an anonymous difference: AALR ADRI AMII
+// ARAB CPME CRST DOMT DTPP EOSB GRCA GSSC HBCO ICID INEG KWIN MMAT MOED MOIN NARE NIPH SCFM UTOP.
+const HELD_LINE = ['AJWA'];
 
 export function RangeLine(props:any){return HELD_LINE.indexOf(String((props&&props.code)||'').toUpperCase())>=0||guarded(props.code)||isRemoved(props.code)?null:<LegacyRangeLine {...props}/>;}
