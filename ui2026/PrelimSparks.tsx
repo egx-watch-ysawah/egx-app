@@ -31,6 +31,13 @@ export function usePrelim() {
   return f;
 }
 
+// A UNIT IS A CLAIM ABOUT THE DATA, SO IT WAITS FOR THE DATA (main, 29 December 2026). unitOf() returns «عملة غير
+// مؤكدة» both when the currency map has no verified unit for a code AND when the map has not loaded at all. The
+// card printed the word unconditionally, so a page still fetching stock_currency.json - or that failed to - told the
+// reader the currency was unconfirmed: the card describing its own load as a fact about the stock. On 29 December at
+// 12:59 both prelim cards read «عملة غير مؤكدة» with no data change and were back to «جنيه» on the same file minutes
+// later. uu.ready is false until the map answers, so nothing is printed until then; a map that HAS answered and has
+// no verified unit for the code still says «عملة غير مؤكدة», because that is true.
 function Entry({ e }: { e: P }) {
   const st = useLiveStore(); const q = quote(st, e.code); const useQ = !!q && !q.stale && !q.over; const qt = useQ && q!.ts ? hm(q!.ts) : ''; // the shared store's price and stamp: the scanner snapshot time, never a trade time
   const px = useQ ? q!.price : e.live_price; const seen = hm(e.seen_at); const first = hm(e.print_time); const uu = useUnit(e.code);
@@ -42,7 +49,7 @@ function Entry({ e }: { e: P }) {
       <span style={{ border: '1px solid #b4bac4', borderRadius: 999, padding: '2px 10px', fontSize: 13, color: '#fff' }}>{shown}</span>
       <span style={{ fontSize: 14, color: '#b4bac4' }}>{e.rule_ar || e.rule}</span>
     </div>
-    {ok(px) ? <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}><b dir="ltr" style={{ fontSize: 24 }}>{px >= 1 ? px.toFixed(2) : px.toFixed(3)}</b><span style={{ color: '#b4bac4', fontSize: 13 }}>{uu.word}، {useQ && qt ? <>لقطة <bdi dir="ltr">{qt}</bdi></> : seen ? <>من الملف، آخر قراءة <bdi dir="ltr">{seen}</bdi></> : <>من الملف</>}، والسعر متأخر 15 دقيقة</span></div> : null}
+    {ok(px) ? <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}><b dir="ltr" style={{ fontSize: 24 }}>{px >= 1 ? px.toFixed(2) : px.toFixed(3)}</b><span style={{ color: '#b4bac4', fontSize: 13 }}>{uu.ready ? <>{uu.word}، </> : null}{useQ && qt ? <>لقطة <bdi dir="ltr">{qt}</bdi></> : seen ? <>من الملف، آخر قراءة <bdi dir="ltr">{seen}</bdi></> : <>من الملف</>}، والسعر متأخر 15 دقيقة</span></div> : null}
     <p style={sub}>
       {shown === 'رجعت تحت المستوى' ? 'السعر رجع تحت المستوى. ' : shown === 'رجع فوق 30' ? 'RSI رجع 30 أو أعلى. ' : null}
       {first ? <>أول لقطة شافت الشرط الساعة <bdi dir="ltr">{first}</bdi>. </> : null}
