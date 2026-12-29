@@ -61,10 +61,32 @@ const SUBJ_EXTRA: [string, string][] = [
   ['مكرر', 'المكرر السعري'],
   ['بنوك', 'عدد البنوك أو بنود البنوك'],
   ['بنك', 'البنك'],
+  ['خاسر', 'الخسارة (فعل: الشركة خاسرة)'],
+  ['زيادة', 'الزيادة في الربح أو في البند'],
 ];
 const SUBJALL = new RegExp('(?:' + SUBJRE.source + '|' + SUBJ_EXTRA.map(([w]) => w).join('|') + ')');
+// The split runs on «،», «؛», a «و» that starts a new clause and «لكن», but never inside a parenthesis or a
+// quotation: a piece cut inside «(...)» is a fragment («(53 مليون ريال»), not a caption, and the bracket guard
+// below would refuse it anyway - so the split was producing unusable pieces and the guard was hiding them.
+function splitPieces(t: string): string[] {
+  const s = String(t);
+  const out: string[] = [];
+  let depth = 0, start = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === '(' || c === '«') { depth++; continue; }
+    if (c === ')' || c === '»') { depth = Math.max(0, depth - 1); continue; }
+    if (depth > 0) continue;
+    // Only «،» and «؛» split a bullet. A «و» was tried and retired on 29 December: it cannot tell a conjunction
+    // from the first letter of a word («وقف», «واحدة»), and the failure mode is a word deleted from his sentence
+    // inside a chip on the surface. Fewer chips is a cost that can be counted; a vanished word cannot.
+    if (c === '،' || c === '؛') { out.push(s.slice(start, i)); start = i + 1; }
+  }
+  out.push(s.slice(start));
+  return out.map(x => x.trim()).filter(Boolean);
+}
 function chipsOf(t: string): { chips: string[]; rest: string } | null {
-  const parts = String(t).split(/[،؛]|\s+(?:و|لكن)(?=[\u0621-\u064A])/).map(x => x.trim()).filter(Boolean);
+  const parts = splitPieces(t);
   if (parts.length < 2) return null;
   const chips: string[] = [];
   const restParts: string[] = [];
