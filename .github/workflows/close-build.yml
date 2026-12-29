@@ -697,6 +697,78 @@ jobs:
           set -o pipefail   # the default shell has no pipefail: without it this gate's exit 1 is swallowed by tee. On 24 December 2026 CSAG's page printed 34.42 against a slim of 34.98, this script exited 1, the step reported success, and 7b committed the page the check had just refused
           python3 scripts/page_price_vs_slim.py . | tee /tmp/page_price_vs_slim.txt
           { echo '### Page prices against the slim'; grep -E '^pages ' /tmp/page_price_vs_slim.txt || true; grep -E '^DIFFERS' /tmp/page_price_vs_slim.txt | head -5 || true; } >> "$GITHUB_STEP_SUMMARY"
+      # THE EXPLANATION GATE'S TWO HALVES, WIRED 29 December 2026 (QA). scripts/check_why_coverage.py and
+      # scripts/check_why_page.mjs were written on 28 December, each proving half of one claim: the record carries three
+      # answers for every number a card mounts, and the built page draws the arrow beside it. Neither ran in any
+      # workflow, and caller_check reported "0 orphans" over them because each names the other in its header and a
+      # mention counted as a wiring - the pair was self-certifying. On the morning of 29 December ADCI's price limb left
+      # its record and the served page drew the arrow's fallback for about seven hours. The record half refuses that
+      # record (MISSING ADCI price (no entry), exit 1) and nothing was asking it.
+      # Record side first: offline and cheap, and it is the half that catches a limb missing from the record. Page side
+      # second: it needs a server in front of dist/ and reads the numbers in scripts/why_mounts.json.
+      - name: "7a3b. Every number a card mounts carries its three answers (record side), and its arrow is on the page (page side)"
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        run: |
+          set -o pipefail
+          CODES=$(python3 -c "import json;d=json.load(open('fairvalue/capital_returns.json',encoding='utf-8'));r=d.get('rows') if isinstance(d,dict) and isinstance(d.get('rows'),dict) else d;print(' '.join(sorted(r)))")
+          echo "codes with a capital-returns record: $(echo $CODES | wc -w)"
+          python3 scripts/check_why_coverage.py $CODES --allow-unopted | tee /tmp/why_coverage.txt
+          # THE FLOOR IS ZERO AND IT IS NOT A THRESHOLD (main, 29 December 2026). A coverage check that passes while
+          # covering nothing keeps passing while the one becomes zero, so OK=0 fails whatever the baseline says.
+          # Otherwise the baseline is a line that must not go backwards. No minimum like "OK < 20": that is a number
+          # chosen to be passed, not a measure of anything.
+          python3 - <<'PYEOF'
+          import json, re, sys
+          txt = open('/tmp/why_coverage.txt', encoding='utf-8').read()
+          m = re.search(r'^SUMMARY codes=(\d+) OK=(\d+) NOT_OPTED=(\d+) MISSING=(\d+)', txt, re.M)
+          if not m:
+              print('::error::the record half printed no SUMMARY line: it did not run, and a check that cannot run is not a pass')
+              sys.exit(2)
+          codes, ok, not_opted, missing = (int(x) for x in m.groups())
+          base = json.load(open('scripts/why_coverage_baseline.json', encoding='utf-8'))
+          floor = int(base.get('ok', 0))
+          line = 'codes %d | OK %d | NOT_OPTED %d | MISSING %d | baseline OK %d (%s)' % (codes, ok, not_opted, missing, floor, base.get('date'))
+          print('coverage: ' + line)
+          open('/tmp/why_summary.txt', 'w', encoding='utf-8').write(line + '\n')
+          if missing:
+              print('::error::%d record(s) carry a why and a printed number without three answers' % missing)
+              sys.exit(1)
+          if ok == 0:
+              print('::error::the explanation gate covers no code at all (OK=0): a coverage check that covers nothing is not a pass')
+              sys.exit(1)
+          if ok < floor:
+              print('::error::coverage went backwards: OK=%d is below the recorded baseline of %d' % (ok, floor))
+              sys.exit(1)
+          PYEOF
+          { echo '### Explanation coverage (record side)'; cat /tmp/why_summary.txt || true; } >> "$GITHUB_STEP_SUMMARY"
+          # THE PAGE HALF IS REPORT-ONLY FOR ITS FIRST RUN (main, 29 December 2026). It has never opened a browser in
+          # CI and puppeteer-core is new here, so the first real run is the first evidence - and a failure would land
+          # inside close-build on a trading day, which is the one build we cannot afford to lose. It prints its verdict
+          # and its exit code into the summary and does not fail the step. AFTER ONE GREEN RUN IN CI IT BECOMES
+          # BLOCKING: change the `exit 0` below to `exit $RC`. The record half above is already blocking, needs no
+          # dependency, and is the half that would have caught ADCI this morning.
+          if node -e "require.resolve('puppeteer-core')" 2>/dev/null; then
+            PC="resolved ($(node -p "require('puppeteer-core/package.json').version" 2>/dev/null || echo version unknown))"
+          else
+            PC="NOT INSTALLED - the page half did not run"
+          fi
+          echo "puppeteer-core: $PC" | tee /tmp/why_page_pc.txt
+          RC=0
+          if [ "${PC#resolved}" != "$PC" ]; then
+            python3 -m http.server 8099 --directory dist &
+            SRV=$!
+            sleep 2
+            node scripts/check_why_page.mjs $CODES --base http://127.0.0.1:8099 | tee /tmp/why_page.txt
+            RC=${PIPESTATUS[0]}
+            kill $SRV 2>/dev/null || true
+          else
+            echo "PAGE SKIPPED puppeteer-core not installed" > /tmp/why_page.txt
+          fi
+          { echo '### Explanation coverage (page side, report-only until its first green CI run)';
+            cat /tmp/why_page_pc.txt || true;
+            grep -E 'PAGE (MISSING|UNREADABLE)' /tmp/why_page.txt | head -5 || true;
+            echo "page half exit: $RC"; } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
       # REPORTS ONLY, on purpose, and the count is in the build output so a green build states it: no check in this
       # tree has ever compared the direction word a card prints with the marker its own price and range give, and
       # VLMRA printed «أقل من النطاق» over a price sitting inside the range with every numeric check green. It reports

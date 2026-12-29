@@ -64,11 +64,31 @@ def text(p):
     return _CACHE[p]
 
 CODE = [p for p in FILES if p.endswith(CODE_EXT)]
+# A MENTION BY ANOTHER CHECK IS NOT A WIRING (main, 29 December 2026). This function used to count a name found in any
+# code file, so two checks that name each other in their headers were each other's caller: scripts/check_why_coverage.py
+# and scripts/check_why_page.mjs cited one another, both counted as referenced, neither ran in any workflow, and this
+# check reported "0 orphans" over a pair of unrun gates. The page-side half is the check that says PAGE MISSING for a
+# stock that draws a number with no arrow. A workflow file, or a script that is not itself a check or a test, can be a
+# caller; a check cannot certify another check.
+# STILL OPEN, and the next person should know which shape escapes it: a check whose filename does not start with check_
+# or test_ is still read as a caller. card_missing_marker_check.py is one, and it is why check_why_coverage.py stayed
+# "covered" under this fix until it was wired into close-build. The root is reachability from the workflows, not a name
+# prefix; that version flags 73 and its false positives have to be sorted before it can land.
+NOT_A_CALLER = ('check_', 'test_')
+def run_lines(p):
+    """A workflow's own comments are not a wiring either: card-marker-check.yml names check_why_coverage in a paragraph
+    explaining why it exists, and that mention must not count as a caller."""
+    if not p.startswith('.github/'):
+        return text(p)
+    return '\n'.join(l for l in text(p).splitlines() if not l.lstrip().startswith('#'))
 def referenced(name, self_path=None):
     for p in CODE:
         if p == self_path:
             continue
-        if name in text(p):
+        base = os.path.basename(p)
+        if base.startswith(NOT_A_CALLER) and not p.startswith('.github/'):
+            continue
+        if name in run_lines(p):
             return True
     return False
 
