@@ -253,7 +253,13 @@ def main(argv=None):
                 ma['note_built_from'] = price_date(ma)
                 dirty = True
         if dirty and write:
-            json.dump(doc, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            # THE PAGE'S OWN FORMATTING (29 December 2026). These pages are written with indent=2 and a trailing
+            # newline; indent=1 here re-indented every page it touched, so 36 real changes arrived as 114 files and
+            # 32,439 insertions against 32,211 deletions, and no reader could see which page changed. The writer
+            # changes a note, not a file's shape.
+            with open(p, 'w', encoding='utf-8') as f:
+                json.dump(doc, f, ensure_ascii=False, indent=2)
+                f.write('\n')
     num_moved = [r for r in records if r[1] is not None and r[2] is not None and abs(r[1] - r[2]) > 0.005]
     print('market_assumption notes: %d already right, %d rewritten, %d refused (%d pages left untouched)'
           % (stamped, len(moved), len(refused), refused_pages))

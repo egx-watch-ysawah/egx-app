@@ -138,6 +138,7 @@ def main(argv=None):
                 holder['top_warning_ar'] = new
                 with open(page_p, 'w', encoding='utf-8') as fh:
                     json.dump(page, fh, ensure_ascii=False, indent=2)
+                    fh.write('\n')   # these pages end with a newline; a writer that drops it shows a diff on a page it did not change
                 written.append(code)
     print('series step detect: %d code(s) carry a down step beyond %.0f%% that persists and has no recorded action'
           % (len(found), BAND))
