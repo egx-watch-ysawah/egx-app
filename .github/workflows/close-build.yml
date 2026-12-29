@@ -956,7 +956,19 @@ jobs:
           GATE_SESSION: ${{ steps.gate.outputs.session }}
           GATE_REASON: ${{ steps.gate.outputs.reason }}
           GATE_TIMEOK: ${{ steps.gate.outputs.timeok }}
-        run: python3 scripts/close_build_gate.py --decline
+        run: |
+          # THE RUN'S OWN PAGE MUST SAY WHY IT BUILT NOTHING (main, 29 December 2026). Run 52607847893 concluded
+          # success in 8 seconds with every build step skipped, and the only place that said so was step 5's log: the
+          # run list showed a green tick over a run that built nothing, which is 7a3b's fault wearing its other face -
+          # a green that has to be opened to be disproved. The line is written BEFORE the verdict below runs, so it is
+          # on the summary even when the verdict goes red for a decline that was not honest.
+          if [ "${GATE_RUN:-}" != "true" ]; then
+            {
+              echo "DECLINED - not built: ${GATE_REASON:-the gate produced no reason}"
+              echo "Session the gate considered: ${GATE_SESSION:-none}. Inside the 16:40-21:00 window: ${GATE_TIMEOK:-unknown}. Nothing below this line was built, committed or published by this run."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          python3 scripts/close_build_gate.py --decline
 
   alarm:
     # THE BUILD CAN BE SKIPPED ENTIRELY, AND THAT MUST NOT BE SILENT. Everything above is one job, and that job is
