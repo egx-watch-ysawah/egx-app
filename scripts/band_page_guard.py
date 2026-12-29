@@ -37,6 +37,15 @@ NOT_THE_BAND = re.compile(r'52\s*أسبوع|٥٢')
 # telling the reader the state, which is the point of the withheld card and not a leak.
 STATE_WORDS = re.compile(r'محتجز|متحفظ|مش ناقص|مفيش نطاق|اتشال|اتشالت|متشال|موقوف|مستني|مستنية|مش بنعرضه|مش منشور|مش معروض|لسه ما|لسه مش|لما يتحسب|ملغي|اتأجل|مش متاح|تحت المراجعة|قيد المراجعة|مش محسوب|مش جاهز|بيتحسب لما')
 
+# THE RETROSPECTIVE IS NOT A LICENCE (29 December 2026). A sentence saying «النطاق اللي كان معروض» is telling the
+# reader the band is history, which is the state the withheld card is trying to state. But the same phrase in front of
+# the withheld band's own numbers («النطاق اللي كان معروض من 12.5 لـ 30.0») prints the band the card withholds, and a
+# state word must never buy that. So the retrospective excuses a mention only when the sentence does not reproduce a
+# bound from that code's own band, and it is NOT simply added to STATE_WORDS. A code with no band recorded anywhere has
+# nothing to leak, which is the case the four market-multiple sentences are in: they describe how a withdrawn range was
+# computed, with no number from it.
+RETRO = re.compile(r'كان\s+معروض|اللي\s+كان\s+معروض')
+
 WITHHELD_REASONS = {'band_far_below_price', 'band_far_above_price', 'peer_band_far_below',
                     'shares_count_unresolved'}
 
@@ -52,6 +61,33 @@ def strings(node, path=''):
         yield path, node
 
 
+def band_mention_is_clean(s, nums):
+    """One predicate for both surfaces that carry band text: the page prose and the market-multiple sentence.
+
+    A mention is clean when the sentence carries no band word, when it is the 52-week range, when it names the band's
+    STATE, or when it is a RETROSPECTIVE that does not reproduce a bound from the code's own band. The last clause is
+    the 29 December addition: the four market-multiple sentences say «النطاق اللي كان معروض اتحسب على ...» and were
+    never a leak, but the same words in front of the band's own numbers are, so the phrase is not in STATE_WORDS.
+    """
+    if not BAND_WORD.search(s) or NOT_THE_BAND.search(s):
+        return True
+    if STATE_WORDS.search(s):
+        return True
+    if RETRO.search(s) and not _reproduces_a_bound(s, nums):
+        return True
+    return False
+
+
+def _reproduces_a_bound(s, nums):
+    """True when the sentence prints a number from the code's own band. The retrospective is excused only when this
+    is False, so a state word can never launder the band's own bounds onto the page."""
+    for b in nums:
+        for v in {('%g' % b), ('%g' % b).replace('.', ','), str(b)}:
+            if v and re.search(r'(?<![\d.])' + re.escape(v) + r'(?![\d])', s):
+                return True
+    return False
+
+
 def main():
     unread = []   # an input this guard could not read: a failure, never a smaller clean population
     check = '--check' in sys.argv[1:]
@@ -64,11 +100,21 @@ def main():
             withheld[str(code).upper()] = str(row.get('reason'))
     # A card that withholds says so on its own field. Take that too: the plan row and the card can disagree,
     # and the card is what the reader sees.
+    band_nums = {}
+    def _add_band(code, obj):
+        if not isinstance(obj, dict):
+            return
+        nums = [obj.get(k) for k in ('low', 'base', 'high') if isinstance(obj.get(k), (int, float))]
+        if nums:
+            band_nums.setdefault(code, set()).update(nums)
+    for _c, _r in rows.items():
+        _add_band(str(_c).upper(), (_r or {}).get('range'))
     for f in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json'))):
         d = json.load(open(f, encoding='utf8'))
         code = str(d.get('code') or os.path.basename(f)[:-5]).upper()
         if str(d.get('range_state') or '').startswith('withheld'):
             withheld.setdefault(code, str(d.get('range_state')))
+        _add_band(code, d.get('range'))
 
     # The held state is a fourth input: a card whose valuation is suspended prints no band to a reader, whatever
     # its own range field still says. MOIN and NIPH carried a full range on the card while the page said
@@ -93,7 +139,7 @@ def main():
             if up not in withheld and up not in held:
                 continue
             for path, s in strings(st):
-                if not BAND_WORD.search(s) or NOT_THE_BAND.search(s) or STATE_WORDS.search(s):
+                if band_mention_is_clean(s, band_nums.get(up, ())):
                     continue
                 hits.append({'code': up, 'reason': withheld.get(up) or 'held (التقييم موقوف)', 'file': os.path.basename(f),
                              'field': path, 'text': s[:400]})
@@ -109,7 +155,7 @@ def main():
             if up not in withheld and up not in held:
                 continue
             s_ = str((v or {}).get('sentence_ar') or '')
-            if BAND_WORD.search(s_) and not NOT_THE_BAND.search(s_) and not STATE_WORDS.search(s_):
+            if not band_mention_is_clean(s_, band_nums.get(up, ())):
                 hits.append({'code': up, 'reason': withheld.get(up) or 'held (التقييم موقوف)',
                              'file': 'market_multiple_cards.json', 'field': 'sentence_ar', 'text': s_[:400]})
     except Exception as e:
