@@ -171,6 +171,42 @@ def derive(it):
     }
 
 
+# CODES WHOSE CARD WITHHOLDS ITS BAND (29 December 2026). This writer cuts an arrow's three answers out of the entry's
+# own prose, and on a card that withholds its band a line quoting the band is exactly what scripts/band_page_guard.py
+# exists to catch: the writer was creating a second copy of a mention the card is withholding. NIPH proved it - the two
+# mean lines were already on the guard's baseline, and the arrows copied from them arrived as two new hits nobody wrote
+# by hand. So an entry on a withholding card carries no tap_ar at all. It is the blunt of the two fixes and the right
+# one: a rule about which sentences quote a band would be a second vocabulary to keep in step with the guard's.
+WITHHOLDING = {}
+
+
+def load_withholding(root):
+    """The codes whose card withholds its band, from the two records that say so: card_status.json's withhold rows
+    (the authority the held chip reads) and each card's own range_state."""
+    out = {}
+    try:
+        cs = json.load(open(os.path.join(root, 'fairvalue/card_status.json'), encoding='utf8'))
+        for k, v in (cs.get('rows') or {}).items():
+            if (v or {}).get('status') == 'withhold':
+                out.setdefault(str(k).upper(), ())
+    except Exception:
+        pass
+    pbd = os.path.join(root, 'studies_rest/studies_rest/pb')
+    if os.path.isdir(pbd):
+        for name in os.listdir(pbd):
+            if not name.endswith('.json'):
+                continue
+            try:
+                d = json.load(open(os.path.join(pbd, name), encoding='utf8'))
+            except Exception:
+                continue
+            if str(d.get('range_state') or '').startswith('withheld'):
+                out[str(d.get('code') or name[:-5]).upper()] = tuple(
+                    v for v in ((d.get('range') or {}).get(k) for k in ('low', 'base', 'high'))
+                    if isinstance(v, (int, float)))
+    return out
+
+
 def stamp_page(path, codes, write):
     """Stamp every fin_items_ar entry on one page. Returns (items, with_answers, written, stats)."""
     with open(path, encoding='utf-8') as fh:
@@ -181,7 +217,7 @@ def stamp_page(path, codes, write):
         return 0, 0, 0, {}
     items = have = written = 0
     stats = {'value': 0, 'value_detail': 0, 'effect': 0, 'mean': 0, 'none': 0, 'no_period': 0,
-             'no_mean': 0, 'no_effect': 0, 'cut': 0}
+             'no_mean': 0, 'no_effect': 0, 'cut': 0, 'skipped': 0}
     changed = False
     for code, stock in stocks.items():
         if codes and code not in codes:
@@ -193,6 +229,17 @@ def stamp_page(path, codes, write):
             if not isinstance(it, dict):
                 continue
             items += 1
+            if str(code).upper() in WITHHOLDING:
+                _nums = WITHHOLDING[str(code).upper()]
+                _tap = derive(it)
+                _bad = [k for k in ('mean_ar', 'effect_ar', 'cmp_ar')
+                        if not band_mention_is_clean(_tap.get(k) or '', _nums)]
+                if _bad:
+                    stats['skipped'] += 1
+                    if write and it.pop('tap_ar', None) is not None:
+                        written += 1
+                        changed = True
+                    continue
             if not write:
                 tap = it.get('tap_ar')
                 if isinstance(tap, dict) and all(tap.get(k) for k in ('mean_ar', 'effect_ar', 'cmp_ar')):
@@ -236,7 +283,12 @@ def main(argv):
         print('apply_fin_arrows: no pages dir at %s' % pages_dir)
         return 1
     tot_pages = tot_items = tot_have = tot_written = 0
-    agg = {k: 0 for k in ('value', 'value_detail', 'effect', 'mean', 'none', 'no_period', 'no_mean', 'no_effect', 'cut')}
+    agg = {k: 0 for k in ('value', 'value_detail', 'effect', 'mean', 'none', 'no_period', 'no_mean', 'no_effect', 'cut', 'skipped')}
+    WITHHOLDING.clear()
+    WITHHOLDING.update(load_withholding(root))
+    sys.path.insert(0, os.path.join(root, 'scripts'))
+    import band_page_guard
+    globals()['band_mention_is_clean'] = band_page_guard.band_mention_is_clean
     missing = []
     for name in sorted(os.listdir(pages_dir)):
         if not name.endswith('.json') or name == 'index.json':
@@ -249,7 +301,7 @@ def main(argv):
         tot_items += items
         tot_have += have
         tot_written += written
-        if have < items:
+        if have + stats.get('skipped', 0) < items:
             missing.append(name[:-5])
         for k in agg:
             agg[k] += stats.get(k, 0)
@@ -262,6 +314,7 @@ def main(argv):
     print('  comparisons naming no period in words (rule 4): %d' % agg['no_period'])
     print('  entries with no published meaning: %d, no published effect: %d, a line cut at the cap: %d'
           % (agg['no_mean'], agg['no_effect'], agg['cut']))
+    print('  entries left without an arrow because their card withholds its band: %d' % agg['skipped'])
     if missing:
         print('  FAIL: %d page(s) carry an item without the three answers: %s'
               % (len(missing), ', '.join(missing[:10])))
