@@ -1,0 +1,12 @@
+{
+ "paths": [
+  "fairvalue/card_templates.json",
+  "fundamentals.json",
+  "gold/macro.json",
+  "gold/news.json",
+  "gold/scenario.json",
+  "opportunities.json",
+  "peer_compare.json"
+ ],
+ "note": "Every path a workflow commits that this check judged NOT reader-visible. A new path here fails the build so somebody decides: reader path, or baseline with a reason. Written 29 December 2026 from the tree at that date."
+}

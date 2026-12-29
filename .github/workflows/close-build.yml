@@ -66,7 +66,11 @@ jobs:
       # because a working-tree change here would be lost when this job's later steps commit the store.
       - name: Prelim self-check (rebuild a bar the cron did not deliver)
         run: |
-          python3 scripts/prelim_selfheal.py --heal || true
+          # THE HEAL MUST BE ABLE TO FAIL THE BUILD (main, 29 December 2026). `|| true` discarded the exit 1 that
+          # means "STILL not today's bar after the heal": a heal that fails and says nothing is worse than no heal,
+          # because the bar then looks handled. If the heal cannot produce today's bar, this job does not proceed on
+          # a bar it does not have. The builder still decides whether a bar should exist - a holiday exits 0.
+          python3 scripts/prelim_selfheal.py --heal
           if ! git diff --quiet -- prelim_bars.json prelim_health.json; then
             git config user.name "egx-close-build"; git config user.email "close-build@users.noreply.github.com"
             git add prelim_bars.json prelim_health.json

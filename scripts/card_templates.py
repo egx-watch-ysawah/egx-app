@@ -329,28 +329,52 @@ def templ_sentence(sent, c, vals, prev=''):
             o2.append(text[q:]); return finish(''.join(o2), conds, c, used)
     return finish(''.join(out) + sent[last:], conds, c, used)
 
-RANGE_SLOT = ('AMER', 'MOED', 'VERT', 'RKAZ', 'MFPC', 'GBCO')   # codes whose range and multiples literals print as slots; a code joins this list only after its card is proved
+def has_band(c):
+    """Does this card print a band at all? The same question the page asks before it prints one, and the only question that
+    decides whether a literal may become a slot: a card with a low and a high has a band, so a literal that is that band can
+    be resolved from the card's own data at render; a card with no band has nothing to resolve a slot from and its numbers
+    stay text. A tuple of proved codes was the same object as the fifteen-code range list it replaced - a population kept by
+    hand, which cannot grow when a band arrives and cannot shrink when one goes (main, 29 December 2026)."""
+    mp = c.get('multiples') or {}
+    return ((c.get('low') is not None and c.get('high') is not None)
+            or (mp.get('low') is not None and mp.get('high') is not None))
 CUR_CODE = None
 RANGE_PAREN = re.compile(r'\(([\d.,]+)\s*(?:إلى|لـ)\s*([\d.,]+)\)')
 MULT_PICK = re.compile(r'(النطاق المختار\s*(?:من\s*)?)([\d.,]+)\s*(?:إلى|لـ)\s*([\d.,]+)')
 MULT_PE = re.compile(r'(مكرر[^.]{0,30}?من\s+)([\d.,]+)(\s+إلى\s+)([\d.,]+)(\s+مرة)')
 # A guard that reads a module global nobody sets is always true: CUR_CODE was never assigned anywhere, so every code
-# fell out of RANGE_SLOT and the placeholders below were never written - every range on every card stayed literal text
-# wearing a template. build() now sets CUR_CODE per card (9 Dec 2026).
+# fell out of the hand-kept list and the placeholders below were never written - every range on every card stayed literal
+# text wearing a template. build() now sets CUR_CODE per card (9 Dec 2026). The list itself is gone: has_band() asks the
+# card the question the page asks before printing a band (29 Dec 2026).
 def range_slots(t, c, code=None):
     """A sentence that prints the card's own range or peer multiples as a literal keeps the old number when the range
     moves (QA 7 Dec 2026: AMER printed 1.15 to 1.62 against a 1.2 to 1.44 range). In a listed code the literal becomes
     a slot resolved from the card's own data at render: {low}/{high} for the range, {mlow}/{mhigh} for the multiples.
     The peers' own full range in the same sentence is left alone: only the picked band and the method's multiple move."""
     code = code if code is not None else CUR_CODE
-    if code not in RANGE_SLOT: return t
+    if not has_band(c): return t
     mp = c.get('multiples') or {}
     if mp.get('low') is not None and mp.get('high') is not None:
-        t = MULT_PE.sub(lambda m: m.group(1) + '{mlow:1}' + m.group(3) + '{mhigh:1}' + m.group(5), t)
-        t = MULT_PICK.sub(lambda m: m.group(1) + '{mlow:1} إلى {mhigh:1}', t)
+        t = MULT_PE.sub(lambda m: (m.group(1) + '{mlow:1}' + m.group(3) + '{mhigh:1}' + m.group(5))
+                        if pair_is_band(m, 2, 4, mp['low'], mp['high']) else m.group(0), t)
+        t = MULT_PICK.sub(lambda m: (m.group(1) + '{mlow:1} إلى {mhigh:1}')
+                          if pair_is_band(m, 2, 3, mp['low'], mp['high']) else m.group(0), t)
     if c.get('low') is not None and c.get('high') is not None:
-        t = RANGE_PAREN.sub(lambda m: '({low:2} إلى {high:2})', t)
+        t = RANGE_PAREN.sub(lambda m: ('({low:2} إلى {high:2})')
+                            if pair_is_band(m, 1, 2, c['low'], c['high']) else m.group(0), t)
     return t
+def _num(x):
+    try: return float(str(x).replace(',', ''))
+    except Exception: return None
+def _near(a, b):
+    return a is not None and b is not None and abs(a - b) <= max(0.011, abs(float(b)) * 0.006)
+def pair_is_band(m, i, j, lo, hi):
+    """The literal must BE the card's own band before it may become a slot. has_band() says a card has a band; this says
+    the number the sentence printed is that band. Three cards print somebody else's range in parentheses - NARE prints
+    32.36 to 36.91 against a 30.29 to 35.46 band, ORHD 9.15 to 11.17 against 8.67 to 10.47, TANM 3.20 to 3.65 against
+    2.99 to 3.51 - and rewriting those would print the card's band in place of a number the sentence chose. A rewrite-site
+    log of all 288 printed pairs found exactly those three and nothing else (29 December 2026)."""
+    return _near(_num(m.group(i)), lo) and _near(_num(m.group(j)), hi)
 UNRES = []
 STATIC_PRICE = re.compile(r'(?:السعر|والسعر|فالسعر)[^.؛،]{0,40}?(?<![\d.])\d+(?:\.\d+)?\s*(?:مرة|مرات|%)')
 EXCL = re.compile(r'أسبوع|أسابيع|اسمي|نظري|معدل|الموزع|كوبون|توزيع|عائد|حد أدنى|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر|مليار|المقدّر')
@@ -534,7 +558,7 @@ def build(root=ROOT):
     for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
         d = json.load(open(f)); code = d['code']
         global CUR_CODE
-        CUR_CODE = code   # range_slots() reads this; it was never assigned, so the RANGE_SLOT rewrite never fired
+        CUR_CODE = code   # range_slots() reads this; it was never assigned, so the hand-kept list's rewrite never fired
         if (inp.get(code) or {}).get('card_route') == 'market_multiples':
             # QA 23:32: a code routed to the market-multiple record must not keep a template built on the legacy base.
             # The whole card goes, slots and static figures with it, so no forced fallback can reach 0.03, 4.049, 0.1047,

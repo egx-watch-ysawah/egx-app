@@ -107,6 +107,11 @@ SUITES = [
     # derives released and held from fairvalue/card_status.json at run time and asserts the invariants instead, so it
     # follows the decision file rather than a list somebody has to remember to update.
     'test_valuation_clear',
+    # WIRED ON 29 DECEMBER 2026: the enumerator was a script nobody called - the check for unwired things was itself
+    # unwired, and that is what happens to a control a person has to remember to run. It asserts its own ENUMERATION
+    # (every committing workflow is placed), not the guard call sites, because a check that is red from the day it is
+    # wired teaches everyone to ignore red; the 0-of-N stays a named red in its output.
+    'scripts/reader_path_writers',
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the

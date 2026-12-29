@@ -23,6 +23,7 @@ Usage: python3 scripts/reader_path_writers.py [ROOT] [--check]
 Exit: 0 report (or --check with every writer calling the guard), 1 --check with a writer that does not.
 """
 import glob
+import json
 import os
 import re
 import sys
@@ -117,8 +118,39 @@ def main():
         if check:
             return 1
         print('  (report only; pass --check to make this a gate)')
-        return 0
-    print('reader_path_writers: every writer calls the guard')
+    else:
+        print('reader_path_writers: every writer calls the guard')
+    # ---- THE ENUMERATION ASSERTS ITSELF (main, 29 December 2026) ----
+    # Wired into card_test_gate.py, so a build fails on this. What it asserts is what it can honestly assert today: every
+    # workflow file that can commit is PLACED - named as a writer, named as outside this check, or carrying no git add and
+    # no git commit at all. The day a workflow appears that this script cannot place, the build goes red rather than the
+    # report going unread. The 0-of-N calling the guard above stays a NAMED RED and does not fail the build: a check that
+    # is red from the day it is wired teaches everyone to ignore red.
+    named = {n for n, _ in writers} | {n for n, _ in outside}
+    print('')
+    print('reader_path_writers: %d workflow file(s); %d placed (%d writer, %d outside the check)'
+          % (len(files), len(named), len(writers), len(outside)))
+    # The population that can hide a mistake is `outside`: a path the script judged not reader-visible. If a new path
+    # appears there it may be a reader path READER_PATHS has not learned, which is how a check stops knowing anything.
+    # So the outside paths are a baseline: a new one fails the build and names itself, and somebody decides - reader
+    # path, or added to the baseline with a reason (main, 29 December 2026).
+    seen = sorted({p for _, ps in outside for p in ps})
+    base_path = os.path.join(root, 'scripts', 'reader_path_outside_baseline.json')
+    try:
+        base = set(json.load(open(base_path, encoding='utf8')).get('paths') or [])
+    except Exception:
+        base = set()
+    new = [p for p in seen if p not in base]
+    gone = sorted(base - set(seen))
+    if gone:
+        print('  no longer staged anywhere (the baseline keeps them; information only): %s' % ', '.join(gone))
+    if new:
+        for p in new:
+            print('  NEW OUTSIDE PATH %s - not reader-visible, or a reader path this check has not learned?' % p)
+        print('FAIL reader_path_writers_outside_baseline: %d new path(s) outside the check' % len(new))
+        return 1
+    print('PASS reader_path_writers_outside_baseline: %d path(s) outside the check, every one on the baseline (%s)'
+          % (len(seen), os.path.basename(base_path)))
     return 0
 
 
