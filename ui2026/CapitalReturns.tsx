@@ -262,7 +262,10 @@ export function useCapitalReturns(code: string): CapRec | null {
 }
 
 export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null | undefined }) {
-  if (!rec || (!rec.roce && !rec.fcf)) return null;
+  // THE MOUNT READ TWO OF THE THREE LIMBS (29 December 2026). A record whose capital return is `roe` - the banks - and
+  // which carries no `fcf` satisfied neither test, so the whole card vanished: SAUD printed nothing on the live site
+  // while its record held 17.91 on average equity with the statement named. The guard now asks for any of the three.
+  if (!rec || (!rec.roce && !(rec as any).roe && !rec.fcf)) return null;
   const unit = typeof rec.unit === 'string' ? rec.unit : '';
   // the captions name the period end date; the header carries the whole period, in Arabic
   const pend = periodEnd(rec.period);
