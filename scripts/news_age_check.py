@@ -162,6 +162,9 @@ def main(argv=None):
             unread.append((code, detail))
     print('news age: %d page(s), %d agree, %d disagree, %d unread (last settled session %s, judged at %s)'
           % (len(pages), len(ok), len(disagree), len(unread), settled, now.strftime('%Y-%m-%dT%H:%M%z')))
+    print('news age rule: the age names the last SETTLED session, and a session settles at 15:30 Cairo - so before '
+          '15:30 it counts to yesterday\'s session, not today\'s. A morning pair is (sessions through %s) / %s, '
+          'never (through today) / today.' % (settled, settled))
     for code, detail in disagree:
         print('FAIL %s: %s' % (code, detail))
     for code, detail in unread:
