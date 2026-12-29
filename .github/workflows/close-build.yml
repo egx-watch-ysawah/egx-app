@@ -408,8 +408,14 @@ jobs:
         # data, so the index a reader's page reads carries the session's own decision.
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: python3 scripts/valuation_clear_sync.py "$PWD" --apply
+      # THE WRITERS RUN WHATEVER AN EARLIER GATE DECIDED (29 December 2026). A step whose `if:` does not name a
+      # status function implicitly requires success(), so run #13 failed at 4z3b (the release gate) and steps 5 to
+      # 6b were SKIPPED - the pb cards, the pages and the slim were never repriced, and the gates that do run under
+      # !cancelled() (7a3, 7a3b, 7a, 6c) then measured a tree nobody had built for the session and reported it as a
+      # data fault. The writers are not the gate: they run on !cancelled(), the gates still fail the run on their own
+      # terms, and 6b keeps its own condition so the data commit still waits for the release gate.
       - name: 5. Ranges, pb cards, slim, multiples
-        if: steps.gate.outputs.run == 'true'
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
           S="${{ steps.gate.outputs.session }}"
           python3 scripts/pilot_peer_reprice.py "$PWD" > /tmp/pilot_peer.json   # peer multiples from the new close for every enabled stock (fairvalue/peer_reprice_codes.json), before ranges and cards are re-rendered
@@ -450,7 +456,7 @@ jobs:
       # left to a count of a log key that dies with the runner. Reports, never fails the build: a missing log is said
       # out loud as unknown, and no reporting step may take today's close down.
       - name: 5a. Frozen card lines (every line the reprice kept instead of re-rendering it, with the text that stayed)
-        if: steps.gate.outputs.run == 'true'
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         continue-on-error: true
         run: |
           # The counts are also written into the tree: a count that lives only inside a run cannot be audited on a
@@ -459,29 +465,29 @@ jobs:
           cat /tmp/pb_skip_report.md >> "$GITHUB_STEP_SUMMARY"
       - name: 5b. Price signals (شرارة), after the unconfirmed flags it reads (ranges.json price_unconfirmed)
         id: signals
-        if: steps.gate.outputs.run == 'true'
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         continue-on-error: true
         run: python3 scripts/signals_gen.py
       # Before the data commit, not after it: comeback_check.py writes comeback_report.json, and the data commit is what
       # carries that file. Run after the commit it would be written into no commit at all and would vanish with the runner.
       - name: 5c. Comeback check for the 45 removed codes (report only, writes comeback_report.json, never touches the universe or any stock file, a failure only warns)
-        if: steps.gate.outputs.run == 'true'
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         continue-on-error: true
         run: python3 scripts/comeback_check.py "${{ steps.gate.outputs.session }}" --out comeback_report.json
       # Before the data commit, for the same reason 5c is: this check exists to stop the push, so it has to run
       # while the push is still ahead of it. It is not continue-on-error. A disagreement that is not in the
       # baseline fails the run and the site stays on yesterday's data, which is the lesser harm.
       - name: 5d. The two range files agree, or the run stops (baseline in fairvalue/ranges_baseline.json)
-        if: steps.gate.outputs.run == 'true'
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
           set -o pipefail   # the default shell has no pipefail: without it the gate's exit 1 was swallowed by tee and the run went on to the data commit
           python3 scripts/ranges_consistency.py | tee /tmp/ranges_consistency.out
           cat /tmp/ranges_consistency.out >> "$GITHUB_STEP_SUMMARY"
       - name: "5e. Market assumption notes: the numbers in the note come from the page's own cases (refuses rather than guesses)"
-        if: steps.gate.outputs.run == 'true'
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: python3 scripts/market_assumption_note.py "$PWD" --write --record /tmp/note_changes.txt
       - name: 5f. A price series carrying a step no recorded action explains says so on the page
-        if: steps.gate.outputs.run == 'true'
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
           # exit 1 is this script's "found a step and wrote the sentence", not a failure; only 2 is a failure to read the store.
           # The rc is captured with ||, not with `; rc=$?`, because this shell runs under -e: the earlier form let the exit 1
@@ -490,7 +496,7 @@ jobs:
           python3 scripts/series_step_detect.py "$PWD" --write || rc=$?
           if [ "$rc" -gt 1 ]; then echo "::error::series_step_detect failed (exit $rc)"; exit "$rc"; fi
       - name: 6. Data checks before the data commit (the store, the session, the flags, the rule tests)
-        if: steps.gate.outputs.run == 'true'
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
           S="${{ steps.gate.outputs.session }}"
           python3 scripts/close_build_check.py "$S"
