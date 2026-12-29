@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T12:18:53+02:00",
+ "generated_at": "2026-12-29T12:29:07+02:00",
  "session_date": "2026-12-29",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -21,16 +21,23 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 9.11,
    "prev_close": 8.79,
-   "live_price": 9.19,
+   "live_price": 9.1,
    "print_time": "2026-12-29T11:39:01+02:00",
    "seen_at": "2026-12-29T11:58:49+02:00",
+   "state": "رجعت تحت المستوى"
+  },
+  {
+   "code": "SUGR",
+   "name_ar": "SUGR",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 58.5,
+   "prev_close": 58.5,
+   "live_price": 58.6,
+   "print_time": "2026-12-29T11:43:28+02:00",
+   "seen_at": "2026-12-29T12:03:21+02:00",
    "state": "مبدئية"
   }
  ],
- "pending": {
-  "SUGR|breakout60": {
-   "ut": 1798537408,
-   "n": 1
-  }
- }
+ "pending": {}
 }
