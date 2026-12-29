@@ -578,7 +578,7 @@ jobs:
             *) echo "ranges_slim.json held out of the data commit (verdict: '${SLIM_CLASS:-missing}')" ;;
           esac
           if [ -f /tmp/card_status_unsound ]; then echo "card_status held out of the data commit (unsound)"; else git add fairvalue/card_status.json 2>/dev/null || true; fi
-          if [ "${{ steps.signals.outcome }}" = success ]; then git add signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json 2>/dev/null || true; else echo "signals held out of the data commit (signals_gen did not succeed)"; fi
+          if [ "${{ steps.signals.outcome }}" = success ]; then git add signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json 2>/dev/null || true; else echo "signals held out of the data commit (signals_gen outcome: ${{ steps.signals.outcome }})"; fi
           git diff --cached --quiet && { echo "nothing changed in the data"; exit 0; }
           git commit -q -m "data: close build $S"
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
@@ -597,7 +597,17 @@ jobs:
       - name: 5bg. A failed signals write fails this run after the data is committed (the signals files were kept out of the commit)
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
-          if [ "${{ steps.signals.outcome }}" != success ]; then echo "::error::signals_gen did not succeed; the signals files were kept out of the data commit"; exit 1; fi
+          OUT="${{ steps.signals.outcome }}"
+          # SKIPPED IS NOT FAILURE (29 December 2026). The step is skipped when this run has no signals work to do, and
+          # `!= success` turned that into a red build: run #13 went red here with the signals step never having run, and
+          # the report read "signals_gen did not succeed" about a step that did not fail. The three outcomes now get three
+          # sentences, and only failure and cancellation fail the run - a gate that cannot tell "not needed" from
+          # "did not happen" is the same fault as a check that cannot fire.
+          case "$OUT" in
+            success) echo "signals_gen ran and succeeded" ;;
+            skipped) echo "::warning::signals_gen was SKIPPED this run: it did not fail and it wrote nothing, so the signals files keep what main holds" ;;
+            *) echo "::error::signals_gen did not succeed (outcome: $OUT); the signals files were kept out of the data commit"; exit 1 ;;
+          esac
       # GATE: reports. It checks our closes against a free second vendor and prints the disagreement; it holds nothing.
       # THE SECOND VENDOR IS CHECKED WHERE THE CLOSES ARE WRITTEN (28 December 2026). The script landed with no caller -
       # caller-check went red on the very next push, which is the rule working: a check nobody runs is not a check.
