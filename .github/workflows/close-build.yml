@@ -472,6 +472,15 @@ jobs:
           set -o pipefail   # the default shell has no pipefail: without it the gate's exit 1 was swallowed by tee and the run went on to the data commit
           python3 scripts/ranges_consistency.py | tee /tmp/ranges_consistency.out
           cat /tmp/ranges_consistency.out >> "$GITHUB_STEP_SUMMARY"
+      - name: "5e. Market assumption notes: the numbers in the note come from the page's own cases (refuses rather than guesses)"
+        if: steps.gate.outputs.run == 'true'
+        run: python3 scripts/market_assumption_note.py "$PWD" --write --record /tmp/note_changes.txt
+      - name: 5f. A price series carrying a step no recorded action explains says so on the page
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          # exit 1 is this script's "found a step and wrote the sentence", not a failure; only 2 is a failure to read the store
+          python3 scripts/series_step_detect.py "$PWD" --write; rc=$?
+          if [ "$rc" -gt 1 ]; then echo "::error::series_step_detect failed (exit $rc)"; exit "$rc"; fi
       - name: 6. Data checks before the data commit (the store, the session, the flags, the rule tests)
         if: steps.gate.outputs.run == 'true'
         run: |
