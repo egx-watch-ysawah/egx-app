@@ -83,7 +83,8 @@ SUITES = [
     # list cannot fail a build, which is how test_pages_price_check sat red on main from 07:05 with a green build over it.
     'test_band_guard_below',
     'test_band_page_guard_control',
-    'test_close_build_gate_outcome',   # a red release gate must stop the commits it gates: every committing step in close-build names steps.release_gate.outcome (29 December 2026)   # the negative controls for the band guard: a present-tense band on a withholding card, and the retrospective carrying the band's own bounds, must both still be refused (29 December 2026)
+    'test_close_build_gate_outcome',
+    'test_blessed_session_guard',   # the guard that refuses to publish a session nothing blessed: six cases, three of them refusals (29 December 2026)   # a red release gate must stop the commits it gates: every committing step in close-build names steps.release_gate.outcome (29 December 2026)   # the negative controls for the band guard: a present-tense band on a withholding card, and the retrospective carrying the band's own bounds, must both still be refused (29 December 2026)
     'test_card_number_basis_check',
     'test_corporate_actions',
     'test_multiples_basis',      # .mjs, run through node by suite_target

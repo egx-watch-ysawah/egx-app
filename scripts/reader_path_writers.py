@@ -69,7 +69,7 @@ def main():
         print('reader_path_writers: no workflows found under %s - that is a failure, not an empty population'
               % os.path.join(root, '.github', 'workflows'))
         return 1
-    literal, conservative, silent = [], [], []
+    literal, conservative, silent, outside = [], [], [], []
     for f in files:
         name = os.path.basename(f)
         text = open(f, encoding='utf8').read()
@@ -84,6 +84,9 @@ def main():
                 if any(p == rp or p.startswith(rp) for rp in READER_PATHS):
                     why = why or p
         if not why:
+            other = [p for line in text.splitlines() for p in (staged(line) or []) if p]
+            if other:
+                outside.append((name, sorted(set(other))[:3]))
             continue
         (conservative if why.startswith('a git add') else literal).append((name, why))
         if not calls:
@@ -97,6 +100,15 @@ def main():
     for n, w in conservative:
         print('    %-28s %s' % (n, w))
     print('  calling %s: %d of %d' % (GUARD, len(writers) - len(silent), len(writers)))
+    if outside:
+        print('  OUTSIDE THIS CHECK, and named so the count is not mistaken for the whole population: %d workflow(s)'
+              ' commit data the app reads that is not a session path (gold, fundamentals, opportunities, peers,'
+              ' card templates). THEY ARE NOT OUTSIDE EVERY CHECK: they are the population of the datability item -'
+              ' every state file a reader sees declares its own date, and a row date that differs from the file date'
+              ' wins. That check is about datability, not blessing, and it is the right promise for a file that'
+              ' carries content rather than a session. IT IS NOT BUILT YET (main, 29 December 2026).' % len(outside))
+        for n, ps in outside:
+            print('    %-28s %s' % (n, ', '.join(ps)))
     if silent:
         print('')
         print('READER_PATH_WRITERS FAILED: %d workflow(s) can publish and do not call the guard:' % len(silent))
