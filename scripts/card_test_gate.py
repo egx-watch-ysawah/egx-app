@@ -39,6 +39,7 @@ SUITES = [
     'test_v81_heldlabel',
     'test_heldcard',   # written, passed by hand, and outside this list until now: a suite outside the list cannot fail a build
     'test_provenance_source',   # every card page hands the close to the source the row names for it (29 December 2026)
+    'test_note_stale',   # a refused market-assumption note says so on the page, and blames the note not the page (29 December 2026)
     'test_v83_dates',
     'test_v84_closedmatch',
     'test_v85_datedslot',

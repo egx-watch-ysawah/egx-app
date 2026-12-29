@@ -103,6 +103,27 @@ def price_date(ma):
     return m.group(0) if m else ''
 
 
+# WHAT THE PAGE SAYS WHEN THE NOTE CANNOT BE REFRESHED (main, 29 December 2026). A refused note used to be a fact in
+# the build log and nothing on the page, so a reader met a sentence with numbers nobody could recompute and no word about
+# it. The sentence says the NOTE IS OLD, never that the page is broken: a reader who reads "not updated" learns to
+# distrust the number, a reader who reads "error" learns to distrust the page.
+STALE_BASE_AR = ('الملاحظة دي مش متجددة: الحالة الأساسية %s جنيه، فالنسبة عليها مالهاش معنى. '
+                 'الرقم اللي في النص من يوم كتابته.')
+STALE_BEST_AR = ('الملاحظة دي مش متجددة: بتشير لحالة أحسن مش محسوبة على الصفحة، '
+                 'فمفيش رقم تاني على الصفحة تشاور عليه.')
+
+
+def stale_sentence(reasons):
+    """The sentence the page carries for a note this writer refuses, chosen by the reason it refused on."""
+    for r in reasons or []:
+        m = re.match(r'the base case is (-?[\d.]+), so a percentage', str(r))
+        if m:
+            return STALE_BASE_AR % m.group(1)
+        if 'no second case to point at' in str(r):
+            return STALE_BEST_AR
+    return STALE_BEST_AR
+
+
 def refresh(note, s, ma):
     """(new_note, reasons). Replaces the numbers in the sentence the page already carries; authors nothing."""
     price = ma.get('value')
@@ -207,7 +228,7 @@ def main(argv=None):
     rec = argv[argv.index('--record') + 1] if '--record' in argv else ''
     pages = sorted(glob.glob(os.path.join(root, 'studies_rest', 'studies_rest', 'pages', '*.json')))
     now = datetime.datetime.now().isoformat(timespec='seconds')
-    moved, stamped, refused, records, refused_pages = [], 0, [], [], 0
+    moved, stamped, refused, records, refused_pages, stale_marked = [], 0, [], [], 0, 0
     for p in pages:
         try:
             doc = json.load(open(p, encoding='utf-8'))
@@ -235,7 +256,15 @@ def main(argv=None):
             if reasons:
                 refused.append((code, reasons[:2]))
                 refused_pages += 1
+                want = stale_sentence(reasons)
+                if ma.get('note_stale_ar') != want:
+                    ma['note_stale_ar'] = want
+                    stale_marked += 1
+                    dirty = True
                 continue
+            # a note that refreshes again must not keep the warning: the field follows the note, it is not a scar
+            if ma.pop('note_stale_ar', None) is not None:
+                dirty = True
             if new != old:
                 ob = re.search(r'الأحسن\s*(' + NUM + r')', ad(old))
                 nb = re.search(r'الأحسن\s*(' + NUM + r')', ad(new))
@@ -263,6 +292,7 @@ def main(argv=None):
     num_moved = [r for r in records if r[1] is not None and r[2] is not None and abs(r[1] - r[2]) > 0.005]
     print('market_assumption notes: %d already right, %d rewritten, %d refused (%d pages left untouched)'
           % (stamped, len(moved), len(refused), refused_pages))
+    print('  marked on the page as an old note: %d (refused with a reason, sentence written where the note is)' % stale_marked)
     print('  rewrites that moved the best-case number: %d %s'
           % (len(num_moved), ', '.join('%s %s->%s' % (c, a, b) for c, a, b, _, _ in num_moved[:20])))
     for code, why in refused[:12]:
