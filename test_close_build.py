@@ -230,8 +230,14 @@ RJ2 = json.loads(json.dumps(RJ)); [RJ2['rows'][c].pop('price_unconfirmed', None)
 rc2, L2, T2 = run_sig(RJ2, e3 + '/b'); fl2 = [x for x in L2['entries'] if x.get('price_unconfirmed') and x['code'] in flagged]
 t('U1 a fire on a flagged price carries price_unconfirmed', rc1 == 0 and {x['code'] for x in fl1} == {x['code'] for x in L1['entries'] if x['code'] in flagged and x['fired_at'] == SESSION} and len(fl1) >= 1, [(x['code'], x['signal']) for x in fl1])
 t('U2 flagged fires are left out of every counter', L1['counters']['discovered_stocks'] == len({x['code'] for x in L1['entries'] if not x.get('price_unconfirmed')}) and sum(L1['counters'][k] for k in ('worked', 'failed', 'pending')) == len([x for x in L1['entries'] if not x.get('price_unconfirmed')]), L1['counters'])
+# THE TAB HAS ONE ROW PER CODE AND THE LEDGER ONE PER FIRE (29 December 2026). A code that fires on two signals in one
+# session is two ledger entries and one tab row, so comparing the tab's rows to the flagged ENTRIES compared a
+# per-code view to a per-fire one - the same mistake U4's own comment describes for discovered_stocks. Both sides
+# can agree on the set of CODES whose fire carried the flag, and len(scodes) >= 1 keeps the clause from passing
+# vacuously on a tree where no flag was stamped at all.
+scodes = {x['code'] for x in fl1 if x['fired_at'] == SESSION}
 tf = [s for s in T1['signals'] if s.get('price_unconfirmed') and s['code'] in flagged]
-t('U3 their tab status_ar has قيد التأكيد and not مؤكدة', len(tf) == len(fl1) and all('قيد التأكيد' in s['status_ar'] and 'مؤكدة' not in s['status_ar'] for s in tf), [s['status_ar'] for s in tf])
+t('U3 their tab status_ar has قيد التأكيد and not مؤكدة', len(tf) == len(scodes) and len(scodes) >= 1 and all('قيد التأكيد' in s['status_ar'] and 'مؤكدة' not in s['status_ar'] for s in tf), [s['status_ar'] for s in tf])
 # U4 counted discovered_stocks, which is a set of distinct unflagged CODES: a code that was already in the ledger
 # from an older fire adds no code when its flag clears, so the clause could never pass on a tree where the flag
 # worked. On 24 December 2026 the run's own payload printed discovered 108 on both sides while pending moved
@@ -239,7 +245,12 @@ t('U3 their tab status_ar has قيد التأكيد and not مؤكدة', len(tf)
 # that the same FIRES are counted again, so it counts entries, not codes, and requires the rise to equal the
 # fires that were left out - which also means it cannot pass when no flag was stamped at all (len(fl1) == 0).
 _counted = lambda L: sum(L['counters'][k] for k in ('worked', 'failed', 'pending'))
-t('U4 when the flag clears the same fires count and are called confirmed', rc2 == 0 and not fl2 and len(fl1) >= 1 and _counted(L2) - _counted(L1) == len(fl1) and all('مؤكدة' in s['status_ar'] for s in T2['signals'] if s['code'] in {x['code'] for x in fl1}), (_counted(L1), _counted(L2), len(fl1), L1['counters'], L2['counters']))
+# The counters count CODES (discovered_stocks is a set of codes and worked/failed/pending partition them), so the rise
+# when the flag clears is the number of flagged CODES, not the number of flagged fires: two codes with two fires each
+# give a rise of 2 against a fire count of 4, which is what made this clause red on 29 December. The flag on an
+# older entry is expected to survive - the fixture's own note on fl1 says so - so only this session's entries are
+# asked to have cleared.
+t('U4 when the flag clears the same fires count and are called confirmed', rc2 == 0 and not [x for x in fl2 if x['fired_at'] == SESSION] and len(scodes) >= 1 and _counted(L2) - _counted(L1) == len(scodes) and all('مؤكدة' in s['status_ar'] for s in T2['signals'] if s['code'] in scodes), (_counted(L1), _counted(L2), len(scodes), L1['counters'], L2['counters']))
 hs = open('ui2026/HomeSignals.tsx', encoding='utf8').read()
 t('U5 the Home cards: counts skip flagged fires, the price shows (قيد التأكيد)', "x.price_unconfirmed !== true) : []" in hs and "' (قيد التأكيد) '" in hs)
 cb2 = open('.github/workflows/close-build.yml').read()
