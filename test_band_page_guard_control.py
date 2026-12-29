@@ -76,6 +76,8 @@ def main():
                     "ctl_present_ar": "النطاق من %s لـ %s جنيه، والسعر فوقه دلوقتي." % (lo, hi),
                     # B. the retrospective in front of the band's own bounds: the phrase must not buy this
                     "ctl_retro_bounds_ar": "النطاق اللي كان معروض كان من %s لـ %s جنيه." % (lo, hi),
+                    # D. a band mention carrying no number at all: a label, not an assertion
+                    "ctl_label_ar": "حساسية النطاق",
                 },
                 "AIFI": {
                     "code": "AIFI",
@@ -98,13 +100,15 @@ def main():
               'MOIN|ZZBANDCTL.json|/ctl_retro_bounds_ar' in keys)
         check('C. the retrospective with no band number is not a hit',
               'AIFI|ZZBANDCTL.json|/ctl_retro_noband_ar' not in keys)
+        check('D. a band mention carrying no digit at all is not a hit',
+              'MOIN|ZZBANDCTL.json|/ctl_label_ar' not in keys)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print('')
     if FAILS:
         print('FAILED: %d control(s) did not hold: %s' % (len(FAILS), ', '.join(FAILS)))
         return 1
-    print('band page guard controls: 3 held')
+    print('band page guard controls: 4 held')
     return 0
 
 

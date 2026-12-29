@@ -45,6 +45,7 @@ STATE_WORDS = re.compile(r'محتجز|متحفظ|مش ناقص|مفيش نطاق
 # nothing to leak, which is the case the four market-multiple sentences are in: they describe how a withdrawn range was
 # computed, with no number from it.
 RETRO = re.compile(r'كان\s+معروض|اللي\s+كان\s+معروض')
+DIGIT = re.compile(r'[0-9\u0660-\u0669]')
 
 WITHHELD_REASONS = {'band_far_below_price', 'band_far_above_price', 'peer_band_far_below',
                     'shares_count_unresolved'}
@@ -65,15 +66,22 @@ def band_mention_is_clean(s, nums):
     """One predicate for both surfaces that carry band text: the page prose and the market-multiple sentence.
 
     A mention is clean when the sentence carries no band word, when it is the 52-week range, when it names the band's
-    STATE, or when it is a RETROSPECTIVE that does not reproduce a bound from the code's own band. The last clause is
-    the 29 December addition: the four market-multiple sentences say «النطاق اللي كان معروض اتحسب على ...» and were
-    never a leak, but the same words in front of the band's own numbers are, so the phrase is not in STATE_WORDS.
+    STATE, when it is a RETROSPECTIVE that does not reproduce a bound from the code's own band, or when it carries no
+    digit at all. The last two are the 29 December additions. The retrospective is not in STATE_WORDS because the same
+    words in front of the band's own numbers print exactly what the card withholds; and a mention with no number in it
+    cannot print a band, so flagging it only teaches the reader of this list to ignore it.
     """
     if not BAND_WORD.search(s) or NOT_THE_BAND.search(s):
         return True
     if STATE_WORDS.search(s):
         return True
     if RETRO.search(s) and not _reproduces_a_bound(s, nums):
+        return True
+    # A MENTION WITH NO NUMBER CANNOT PRINT A BAND (29 December 2026). NIPH's label «حساسية النطاق» and its two mean
+    # lines name the band and carry no figure at all; a guard that flags them teaches whoever reads its list to ignore
+    # it, which is the opposite fault from missing a leak and just as expensive. The three real hits on this tree all
+    # carry numbers (KWIN's bounds, MOIN's multiples), so this rule clears the vocabulary hits and keeps the leaks.
+    if not DIGIT.search(s):
         return True
     return False
 
