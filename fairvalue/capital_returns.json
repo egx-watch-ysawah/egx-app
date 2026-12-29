@@ -75,7 +75,9 @@
   },
   "notes_rule_ar": "السطر الأوسط بيسمّي اللي بيحرّك الرقم، مش تاريخ التصحيح ومش القرار. لو سطر ينفع يتمسح من غير ما القارئ يخسر معرفة إيه اللي يطلّع الرقم وينزّله، يبقى السطر غلط.",
   "status": "computed",
-  "read_by": "text layer"
+  "read_by": "text layer",
+  "ratio_precision": 2,
+  "prior_off_face": true
  },
  "ABUK": {
   "name": "Abu Qir Fertilizers",
@@ -2523,18 +2525,24 @@
   "period_months": 9,
   "statement_date": "2026-11-30",
   "statement_source": "https://foudalens.com/disclosures/ROTO.CA/financial_statement/2026-11-30_298773_1.pdf",
-  "status": "computed",
+  "status": "fcf_only",
   "read_by": "text layer",
   "roce": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "مفيش سطر ربح تشغيلي في القوائم، فالنسبة مش محسوبة"
+  },
+  "fcf": {
    "value": 4244654,
    "prior": null,
-   "numerator": 15655138,
-   "numerator_label": "صافي التدفقات النقدية الناتجة من أنشطة التشغيل",
-   "base": 11410484,
-   "base_label": "مدفوعات لشراء أصول ثابتة",
+   "ocf": 15655138,
+   "capex": 11410484,
+   "ocf_ar": "كاش التشغيل ١٥٬٦٥٥٬١٣٨",
+   "capex_ar": "إنفاق على أصول ثابتة ١١٬٤١٠٬٤٨٤ (خارج)",
    "statement_date": "2026-11-30",
    "statement_source": "https://foudalens.com/disclosures/ROTO.CA/financial_statement/2026-11-30_298773_1.pdf",
-   "definition_note_ar": "التدفق الحر = التدفقات من التشغيل ١٥,٦٥٥,١٣٨ − مدفوعات أصول ثابتة ١١,٤١٠,٤٨٤ = +٤,٢٤٤,٦٥٤. العائد على رأس المال متوقف: مفيش سطر ربح تشغيلي في القوائم."
+   "definition_note_ar": "التدفق الحر = التدفقات من التشغيل ١٥٬٦٥٥٬١٣٨ − مدفوعات أصول ثابتة ١١٬٤١٠٬٤٨٤ = +٤٬٢٤٤٬٦٥٤",
+   "reason_ar": ""
   }
  },
  "SAUD": {

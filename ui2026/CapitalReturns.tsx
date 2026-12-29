@@ -309,9 +309,14 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
   const roceRepro = (r: any): boolean => { const n = roceNum(r); const d = roceBase(r); return !!r && typeof r.value === 'number'
     && n !== null && d !== null
     && Math.abs((n / d) * 100 - r.value) <= 0.06; };
+  // CAPEX HAS TWO SIGNS IN THE RECORDS (29 December 2026). The old records carry it as the positive amount spent and
+  // the value is ocf - capex; pod10's batches carry it negative, as the cash that left, and the value is ocf + capex.
+  // Reading only the first convention refused ADCI's free cash flow on the live site - the figure was right and the
+  // arithmetic that proves it was the other one. Both are accepted, and only the one that reproduces the value passes.
   const fcfRepro = (f: any): boolean => !!f && typeof f.value === 'number'
     && typeof f.ocf === 'number' && typeof f.capex === 'number'
-    && Math.abs(f.ocf - f.capex - f.value) <= Math.max(0.11, Math.abs(f.value) * 1e-6);
+    && (Math.abs(f.ocf - f.capex - f.value) <= Math.max(0.11, Math.abs(f.value) * 1e-6)
+        || Math.abs(f.ocf + f.capex - f.value) <= Math.max(0.11, Math.abs(f.value) * 1e-6));
   const NO_WORK_ROCE = 'الرقم ده مش مطبوع: مدخلات حسابه (أرباح التشغيل ورأس المال المستخدم) مش مسجلة في السجل، فمش نقدر نوريه بيتحسب من إيه.';
   const NO_WORK_FCF = 'الرقم ده مش مطبوع: مدخلات حسابه (كاش التشغيل والإنفاق الرأسمالي) مش مسجلة في السجل، فمش نقدر نوريه بيتحسب من إيه.';
   // HELD IS A STATE OF THE RECORD, NOT A VALUE (main, 28 December 2026): QNBE's ROE is sound but the assets read beside
