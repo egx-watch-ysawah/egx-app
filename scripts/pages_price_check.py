@@ -288,6 +288,11 @@ def main(root, quiet=False):
         d = json.load(open(p))
         cards[d.get('code') or os.path.basename(p)[:-5]] = d
     ok, bad, noprice, unchecked, unreadp = [], [], [], 0, []
+    # HOW MANY FIGURES WERE ACTUALLY COMPARED (main, 29 December 2026). This line used to print
+    # 'disagreeing figures 0' with no denominator, and a zero from a comparison that never ran on a shape is
+    # indistinguishable from a zero from a comparison that passed - which is how COMI shipped a sentence whose
+    # own two halves disagree. A zero has to say what it counted.
+    tot_seen = 0
     for p in pages:
         code = os.path.basename(p)[:-5]
         d = json.load(open(p))
@@ -347,6 +352,7 @@ def main(root, quiet=False):
                     elif not same(num(expected), printed):
                         problems.append((path, what, printed, expected))
         walk(d)
+        tot_seen += seen
         if not seen:
             noprice.append(code)
             continue
@@ -369,8 +375,8 @@ def main(root, quiet=False):
         for code in noprice:
             print('INFO %s: no price sentence in the page' % code)
     n_bad_fig = sum(len(p[2]) for p in bad)
-    print('pages %d, with a price sentence %d, consistent with the base the sentence prints %d, fail %d, unread %d, no price sentence %d, disagreeing figures %d'
-          % (len(pages), len(pages) - len(noprice), len(ok), len(bad), len(unreadp), len(noprice), n_bad_fig))
+    print('pages %d, with a price sentence %d, consistent with the base the sentence prints %d, fail %d, unread %d, no price sentence %d, disagreeing figures %d of %d examined'
+          % (len(pages), len(pages) - len(noprice), len(ok), len(bad), len(unreadp), len(noprice), n_bad_fig, tot_seen))
     if bad:
         worst = sorted(bad, key=lambda x: -len(x[2]))[:3]
         for code, price, problems in worst:
@@ -393,6 +399,38 @@ def main(root, quiet=False):
               'delete this notice (condition written 2026-12-25).')
     if UNREAD_IS_FAILURE and unreadp:
         return 1
+    if '--baseline-check' in sys.argv[1:]:
+        # A BASELINE THAT CAN ONLY SHRINK (main, 29 December 2026). The unread population used to be a warning, so a
+        # sentence the check could not read reached a reader while the build stayed green. It cannot block on day one -
+        # 42 codes - so it is a list with three ways to fail: a code that is not on it, a sentence count that grows, and
+        # a listed code that stopped being unread without being removed. The third is what stops the list becoming a
+        # permanent permission.
+        bp = os.path.join(root, 'scripts', 'pages_price_baseline.json')
+        try:
+            base = json.load(open(bp, encoding='utf8'))
+        except Exception as e:
+            print('PAGES PRICE CHECK FAILED: no baseline at scripts/pages_price_baseline.json (%s)' % e)
+            return 1
+        known = set(base.get('unread_codes') or [])
+        now = {c for c, _, _ in unreadp}
+        n_now = sum(len(u[2]) for u in unreadp)
+        new_codes = sorted(now - known)
+        stale = sorted(known - now)
+        if new_codes:
+            print('PAGES PRICE CHECK FAILED: %d code(s) the check cannot read that are not on the baseline: %s'
+                  % (len(new_codes), ' '.join(new_codes)))
+            return 1
+        if n_now > int(base.get('unread_sentences') or 0):
+            print('PAGES PRICE CHECK FAILED: %d unread sentence(s) against a baseline of %d - the list grew'
+                  % (n_now, int(base.get('unread_sentences') or 0)))
+            return 1
+        if stale:
+            print('PAGES PRICE CHECK FAILED: %d code(s) on the baseline are no longer unread and must come off it: %s'
+                  % (len(stale), ' '.join(stale)))
+            return 1
+        print('pages price check: %d unread code(s), %d sentence(s), every one on the baseline of %d (%s)'
+              % (len(now), n_now, len(known), base.get('date')))
+        return 1 if bad else 0
     return 1 if bad else (2 if unreadp else 0)
 
 
