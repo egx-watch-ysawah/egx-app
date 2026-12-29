@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-29T17:11:29+02:00",
- "as_of_close": "2026-12-28",
+ "generated_at": "2026-12-29T17:30:18+02:00",
+ "as_of_close": "2026-12-29",
  "counters": {
   "discovered": 27976,
   "worked": 14624,
@@ -19,10 +19,10 @@
    "price": 2.87,
    "level": 2.84,
    "close_time": "2026-12-29T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 29 ديسمبر 2026",
    "vol_ratio": 2.08,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
    "vol_basis": null
   },
@@ -35,10 +35,10 @@
    "price": 30.49,
    "level": 29.98,
    "close_time": "2026-12-29T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 29 ديسمبر 2026",
    "vol_ratio": 2.72,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
    "vol_basis": null
   },
@@ -51,10 +51,10 @@
    "price": 9.29,
    "level": 9.11,
    "close_time": "2026-12-29T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 29 ديسمبر 2026",
    "vol_ratio": 1.64,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
    "vol_basis": null
   }
@@ -77,13 +77,11 @@
   "basis_ar": "نفس الاختبار والأساس: 96 سهم، إقفال بس، كل الأيام لنفس الأسهم، على نفس شروط المولّد: بنتخطى يوم الإشارة لو الشمعة مش صالحة أو الحجم صفر أو الحركة فوق 12% عن إقفال اليوم اللي قبله. تشبع بيع: RSI نزل تحت 30 بعد ما كان 30 أو فوق."
  },
  "build": {
-  "built_at_cairo": "2026-12-29T17:11:29+02:00",
-  "as_of_close": "2026-12-28",
+  "built_at_cairo": "2026-12-29T17:30:18+02:00",
+  "as_of_close": "2026-12-29",
   "signals_date": "2026-12-29",
-  "basis": "tv_close",
-  "official_missing": [
-   "2026-12-29"
-  ],
+  "basis": "official",
+  "official_missing": [],
   "flow": {
    "status": "paused",
    "last_data_date": "2026-12-28",
@@ -91,18 +89,6 @@
    "reason": "flow_signal.json session 2026-12-28 is older than the 2026-12-29 session the signals show: the flow signals are paused, not published behind the prices",
    "source": "Starta history + stored TradingView closes (volume final), institutional flow rules",
    "label_ar": "إشارات السيولة موقوفة: آخر بيانات 28 ديسمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
-  },
-  "tv_close": {
-   "date": "2026-12-29",
-   "chain": [
-    "2026-12-29"
-   ],
-   "gap": null,
-   "source": "TradingView scan (delayed 15 min)",
-   "cutoff_cairo": "15:20",
-   "rows": 213,
-   "volume_rules": true,
-   "held_for_starta": []
   }
  }
 }
