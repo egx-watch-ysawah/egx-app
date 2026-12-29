@@ -358,62 +358,6 @@ jobs:
           # computed_for must EQUAL the session being published, not merely be present: a card_status dated to another
           # session is the stale-gate fault the equality existed to catch (independent review, 18 Dec 2026).
           python3 -c "import json,sys;d=json.load(open('fairvalue/card_status.json',encoding='utf8'));assert d.get('computed_for')=='$S','computed_for %r is not the session %r'%(d.get('computed_for'),'$S');assert d.get('rows') and d.get('counts'),'no rows or counts';print('card_status: computed_for %s, %d rows, counts %s'%(d['computed_for'],len(d['rows']),json.dumps(d['counts'],sort_keys=True)))" && rm -f /tmp/card_status_unsound || echo "::error::card_status.json is not sound for session $S; it is kept out of the data commit and 4z3g fails the run"
-      - name: 4z3b. The release gate runs on the session's release set and holds what it cannot check (holds a code, not the build)
-        id: release_gate
-        # WIRED 28 Dec 2026 on main's instruction (QA). check_release_gate.mts was present, correct and called by nothing,
-        # and it also passed in silence on a sentence it could not parse: WKOL printed 15.4 where the close gives 15.3
-        # and the gate said PASS. Patch 0004 makes every code leave with one verdict, makes an unread sentence fail, and
-        # adds --hold, which writes fairvalue/release_gate.json instead of failing the run.
-        # A held code does not enter the release set; it does not stop the other 226 publishing. His ruling of 6-7 Dec:
-        # one bad page must never hold the whole market.
-        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
-        run: |
-          CODES=$(python3 -c "import json;print(' '.join(json.load(open('fairvalue/card_status.json')).get('release') or []))")
-          echo "release gate: $(echo $CODES | wc -w) code(s) in the release set"
-          npx tsx check_release_gate.mts --hold $CODES
-      - name: 4z3c. A held code leaves the release set and carries its verdict into card_status (before the data commit)
-        # The hold has to be in the file the reader's page reads, and it has to be there before step 6b commits the data.
-        # A hold that only prints is the silent hold he objected to on 3 Dec.
-        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' && steps.release_gate.outcome == 'success' }}
-        run: |
-          python3 - <<'PYEOF'
-          import json, os
-          if not os.path.exists('fairvalue/release_gate.json'):
-              print('::error::release_gate.json missing: the gate step did not run'); raise SystemExit(1)
-          rg = json.load(open('fairvalue/release_gate.json', encoding='utf-8'))
-          cs = json.load(open('fairvalue/card_status.json', encoding='utf-8'))
-          held = {h['code']: h for h in rg.get('held', [])}
-          cs['release'] = [c for c in cs.get('release', []) if c not in held]
-          wh = list(cs.get('withhold', []))
-          for c in held:
-              if c not in wh: wh.append(c)
-          cs['withhold'] = sorted(wh)
-          cs['release_gate'] = {c: {'verdict': h['verdict'], 'reasons': h.get('reasons', [])[:3]} for c, h in held.items()}
-          # indent 1 AND the trailing newline: card_status_gen asserts its own dump equals the file byte for byte,
-          # and json.dump writes no final newline, so indent alone still failed the round-trip (run #3, 28 Dec 2026).
-          with open('fairvalue/card_status.json', 'w', encoding='utf-8') as _fh:
-              json.dump(cs, _fh, ensure_ascii=False, indent=1)
-              _fh.write('\n')
-          print('release gate held %d: %s' % (len(held), ' '.join('%s(%s)' % (c, h['verdict']) for c, h in held.items())))
-          print('released %d' % len(cs['release']))
-          PYEOF
-      - name: 4z3d. The index follows the decision file (valuation_clear), after card_status has decided
-        # ORDERING, NOT AGREEMENT (main, 28 December 2026). store/index.json carried valuation_clear for EASB while
-        # fairvalue/card_status.json withheld it, and 7a failed on the pair. The two files were not disagreeing about
-        # the same session: the index is written in step 2 and again in 4b, card_status regenerates in 4z3 and the
-        # hold lands in 4z3c, all after the index. So the index described yesterday's decisions and the decision file
-        # described today's, for one code, and the suite read it as a disagreement.
-        # scripts/valuation_clear_sync.py already does exactly this and was called by no workflow - another writer
-        # that existed and ran nowhere. It is wired here, after the release set is final and before 6b commits the
-        # data, so the index a reader's page reads carries the session's own decision.
-        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
-        run: python3 scripts/valuation_clear_sync.py "$PWD" --apply
-      # THE WRITERS RUN WHATEVER AN EARLIER GATE DECIDED (29 December 2026). A step whose `if:` does not name a
-      # status function implicitly requires success(), so run #13 failed at 4z3b (the release gate) and steps 5 to
-      # 6b were SKIPPED - the pb cards, the pages and the slim were never repriced, and the gates that do run under
-      # !cancelled() (7a3, 7a3b, 7a, 6c) then measured a tree nobody had built for the session and reported it as a
-      # data fault. The writers are not the gate: they run on !cancelled(), the gates still fail the run on their own
-      # terms, and 6b keeps its own condition so the data commit still waits for the release gate.
       - name: 5. Ranges, pb cards, slim, multiples
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
@@ -495,6 +439,68 @@ jobs:
           rc=0
           python3 scripts/series_step_detect.py "$PWD" --write || rc=$?
           if [ "$rc" -gt 1 ]; then echo "::error::series_step_detect failed (exit $rc)"; exit "$rc"; fi
+      # THE RELEASE GATE RUNS AFTER ITS WRITER (main, 29 December 2026). 4z3b sat before step 5, so it judged the
+      # cards the run had checked out - always the previous session's - and held on them; 6b was skipped, 7b was
+      # skipped with it, the fresh cards never landed, and the next run held on the same stale cards. Three runs went
+      # round that loop. What the gate checks is unchanged: the same release set, the same holds, the same sentences.
+      # Only the tree it reads moved - it now reads the tree step 5 just repriced, and 4z3c and 4z3d still run after
+      # it and still see the decision it produces, before 6b commits the data.
+      - name: 4z3b. The release gate runs on the session's release set and holds what it cannot check (holds a code, not the build)
+        id: release_gate
+        # WIRED 28 Dec 2026 on main's instruction (QA). check_release_gate.mts was present, correct and called by nothing,
+        # and it also passed in silence on a sentence it could not parse: WKOL printed 15.4 where the close gives 15.3
+        # and the gate said PASS. Patch 0004 makes every code leave with one verdict, makes an unread sentence fail, and
+        # adds --hold, which writes fairvalue/release_gate.json instead of failing the run.
+        # A held code does not enter the release set; it does not stop the other 226 publishing. His ruling of 6-7 Dec:
+        # one bad page must never hold the whole market.
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        run: |
+          CODES=$(python3 -c "import json;print(' '.join(json.load(open('fairvalue/card_status.json')).get('release') or []))")
+          echo "release gate: $(echo $CODES | wc -w) code(s) in the release set"
+          npx tsx check_release_gate.mts --hold $CODES
+      - name: 4z3c. A held code leaves the release set and carries its verdict into card_status (before the data commit)
+        # The hold has to be in the file the reader's page reads, and it has to be there before step 6b commits the data.
+        # A hold that only prints is the silent hold he objected to on 3 Dec.
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' && steps.release_gate.outcome == 'success' }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os
+          if not os.path.exists('fairvalue/release_gate.json'):
+              print('::error::release_gate.json missing: the gate step did not run'); raise SystemExit(1)
+          rg = json.load(open('fairvalue/release_gate.json', encoding='utf-8'))
+          cs = json.load(open('fairvalue/card_status.json', encoding='utf-8'))
+          held = {h['code']: h for h in rg.get('held', [])}
+          cs['release'] = [c for c in cs.get('release', []) if c not in held]
+          wh = list(cs.get('withhold', []))
+          for c in held:
+              if c not in wh: wh.append(c)
+          cs['withhold'] = sorted(wh)
+          cs['release_gate'] = {c: {'verdict': h['verdict'], 'reasons': h.get('reasons', [])[:3]} for c, h in held.items()}
+          # indent 1 AND the trailing newline: card_status_gen asserts its own dump equals the file byte for byte,
+          # and json.dump writes no final newline, so indent alone still failed the round-trip (run #3, 28 Dec 2026).
+          with open('fairvalue/card_status.json', 'w', encoding='utf-8') as _fh:
+              json.dump(cs, _fh, ensure_ascii=False, indent=1)
+              _fh.write('\n')
+          print('release gate held %d: %s' % (len(held), ' '.join('%s(%s)' % (c, h['verdict']) for c, h in held.items())))
+          print('released %d' % len(cs['release']))
+          PYEOF
+      - name: 4z3d. The index follows the decision file (valuation_clear), after card_status has decided
+        # ORDERING, NOT AGREEMENT (main, 28 December 2026). store/index.json carried valuation_clear for EASB while
+        # fairvalue/card_status.json withheld it, and 7a failed on the pair. The two files were not disagreeing about
+        # the same session: the index is written in step 2 and again in 4b, card_status regenerates in 4z3 and the
+        # hold lands in 4z3c, all after the index. So the index described yesterday's decisions and the decision file
+        # described today's, for one code, and the suite read it as a disagreement.
+        # scripts/valuation_clear_sync.py already does exactly this and was called by no workflow - another writer
+        # that existed and ran nowhere. It is wired here, after the release set is final and before 6b commits the
+        # data, so the index a reader's page reads carries the session's own decision.
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        run: python3 scripts/valuation_clear_sync.py "$PWD" --apply
+      # THE WRITERS RUN WHATEVER AN EARLIER GATE DECIDED (29 December 2026). A step whose `if:` does not name a
+      # status function implicitly requires success(), so run #13 failed at 4z3b (the release gate) and steps 5 to
+      # 6b were SKIPPED - the pb cards, the pages and the slim were never repriced, and the gates that do run under
+      # !cancelled() (7a3, 7a3b, 7a, 6c) then measured a tree nobody had built for the session and reported it as a
+      # data fault. The writers are not the gate: they run on !cancelled(), the gates still fail the run on their own
+      # terms, and 6b keeps its own condition so the data commit still waits for the release gate.
       - name: 6. Data checks before the data commit (the store, the session, the flags, the rule tests)
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
