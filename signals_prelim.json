@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T13:39:35+02:00",
+ "generated_at": "2026-12-29T13:49:38+02:00",
  "session_date": "2026-12-29",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 213,
+ "checked": 212,
  "entries": [
   {
    "code": "AIFI",
@@ -33,11 +33,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 14.14,
-   "live_price": 14.11,
+   "live_price": 14.04,
    "print_time": "2026-12-29T12:29:18+02:00",
-   "seen_at": "2026-12-29T13:13:06+02:00",
+   "seen_at": "2026-12-29T13:33:11+02:00",
    "state": "مبدئية",
-   "rsi": 30.0
+   "rsi": 29.2
   },
   {
    "code": "ICFC",
@@ -46,10 +46,10 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 29.98,
    "prev_close": 28.9,
-   "live_price": 29.86,
+   "live_price": 30.11,
    "print_time": "2026-12-29T12:30:08+02:00",
    "seen_at": "2026-12-29T13:19:14+02:00",
-   "state": "رجعت تحت المستوى"
+   "state": "مبدئية"
   },
   {
    "code": "KABO",
@@ -58,9 +58,9 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 9.11,
    "prev_close": 8.79,
-   "live_price": 9.22,
+   "live_price": 9.2,
    "print_time": "2026-12-29T11:39:01+02:00",
-   "seen_at": "2026-12-29T13:04:28+02:00",
+   "seen_at": "2026-12-29T13:28:07+02:00",
    "state": "مبدئية"
   },
   {
@@ -70,11 +70,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 30.15,
-   "live_price": 29.3,
+   "live_price": 29.15,
    "print_time": "2026-12-29T13:08:44+02:00",
    "seen_at": "2026-12-29T13:16:24+02:00",
    "state": "مبدئية",
-   "rsi": 29.7
+   "rsi": 29.4
   },
   {
    "code": "SUGR",
@@ -83,7 +83,7 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 58.5,
    "prev_close": 58.5,
-   "live_price": 58.63,
+   "live_price": 58.78,
    "print_time": "2026-12-29T11:43:28+02:00",
    "seen_at": "2026-12-29T13:17:05+02:00",
    "state": "مبدئية"
