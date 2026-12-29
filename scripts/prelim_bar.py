@@ -5,7 +5,7 @@ Why: when the official Starta bar has not arrived (Starta 429, nightly refresh d
 This file holds a clearly labelled stand-in. It never touches idx/*.json or data.json, so official data is never overwritten.
 A wrong candle is worse than none, so every check below skips a row instead of guessing.
 Rules:
- - build only on a trading day (Sun-Thu, not a holiday) at or after 15:20 Cairo. The exchange session ends 14:30 (feed.ts) and the scan is
+ - build only on a trading day (Sun-Thu, not a holiday) at or after 15:30 Cairo, the settlement. The exchange session ends 14:30 (feed.ts) and the scan is
    15 minutes late, so the final values are in by about 14:45; 15:20 leaves margin. Earlier it only does the cleanup below.
  - cleanup (always, FIRST, before any scan or guard, so an exit 1 never leaves stale bars): record prelim-vs-official close differences in
    prelim_health.json, then drop a prelim bar once idx/CODE.json has an official bar for that date or later, and drop bars older than 5 sessions.
@@ -34,7 +34,13 @@ import collections, glob, json, os, re, sys, time, urllib.request
 from datetime import datetime, timezone, date, timedelta
 from live_common import *
 
-BUILD_AFTER = 15 * 60 + 20       # Cairo minutes
+BUILD_AFTER = 15 * 60 + 30       # Cairo minutes - THE SETTLEMENT, not the 15:20 margin it used to be.
+# 29 December 2026: a dispatch at 15:20:30 built its scan at 15:20:43, ten minutes before the 15:30 settlement, so
+# every row in it was the last price traded rather than the close. close-build refused it in its own words -
+# «the scan was built before the settlement, so its rows are the last price traded and not the close» - and the
+# whole session failed to publish. A 15:20 gate was margin over the exchange close (14:30) and the feed's 15-minute
+# lag, but the thing this file has to produce is a SETTLED scan, and only 15:30 can say that. The gate now refuses
+# exactly the scan the next step will refuse, instead of refusing a minute earlier than it needs to.
 KEEP_SESSIONS = 5
 MAX_CHG = 10.5
 STALE_SHARE = 0.9
