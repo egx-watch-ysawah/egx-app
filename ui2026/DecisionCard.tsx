@@ -132,25 +132,20 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   // nothing in the build reads this map. Removing the entry is the only thing that brings a range back, so read the
   // entry before regenerating anything for a listed code, otherwise the regeneration looks like it failed when the page
   // still shows no range.
+  // ELEVEN CAME OFF ON 29 DECEMBER 2026, AND SEIG KEPT ITS REASON WITH A DATE ON IT.
+  // The eleven all carried the same sentence - «بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث
+  // المكررات والربعيات في نفس التحديث» - which is a claim that work is in progress. Nobody is rebuilding those
+  // rows. Each of the eleven has a stored range in ranges_slim.json AND a card that is itself on range AND a live
+  // close, so there was never a disagreement between their records to key on, and the sentence had no date and no
+  // condition that could ever end it. A hidden block with a reason can stay hidden; a hidden block whose reason is
+  // an apology is a page lying politely. They render from the card now.
+  // SEIG stays, and it is the only entry here, because its reason is about the code and is still true in its own
+  // record: own_bvps_source is 'market data price_book_fq (implied)' with own_bvps_date «آخر ربع في بيانات السوق،
+  // تاريخه مش معروف», its open_caveats still say the market share count is 2.5m against 5m, and the peer set is
+  // three. Checked against studies_rest/studies_rest/pb/SEIG.json on 29 December 2026, which is the date the
+  // sentence now carries - so the reason can expire instead of becoming furniture.
   const HELD_RANGE_WHY: Record<string, string> = {
-    SEIG: 'النطاق مش معروض للسهم ده: القيمة الدفترية اللي في بيانات السوق من غير تاريخ، وعدد الأسهم فيها 2.5 مليون بدل 5 ملايين، فالنطاق مش موثوق، ومفيش مقارنة بالشركات اللي زيه.',
-    SWDY: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
-    FWRY: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
-    EFIH: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
-    ORWE: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
-    // GBCO: hold lifted 9 Dec 2026. Its statement rows were rebuilt and are final (FY2025 net after NCI 2,880.0m,
-    // 9M2025 2,423.1m, 9M2026 2,086.5m, TTM 2,543.4m on 1,085,500,000 shares, range 20.85 / 26.48 / 32.10 at 8.9 /
-    // 11.3 / 13.7). QA checked the three legs against the company's own consolidated income statement tables, the
-    // minority-interest sign against two independent statements, and the share count on the company's own
-    // share-information page. The entry is gone, not the card: the range now prints from the card and ranges.json,
-    // which agree to two decimals on an EPS base of 2.3431.
-    ENGC: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
-    ASCM: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
-    PRDC: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
-    MCQE: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
-    JUFO: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
-    ETEL: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
-    ELEC: 'النطاق مش معروض دلوقتي: بنعيد بناء صفوف القوائم على الصفحة دي، والنطاق هيرجع بعد ما تتحدث المكررات والربعيات في نفس التحديث.',
+    SEIG: 'النطاق مش معروض للسهم ده: القيمة الدفترية اللي في بيانات السوق من غير تاريخ، وعدد الأسهم فيها 2.5 مليون بدل 5 ملايين، فالنطاق مش موثوق، ومفيش مقارنة بالشركات اللي زيه. السبب ده لسه قايم في سجل السهم، وآخر فحص ليه 29 ديسمبر 2026.',
   };
   const holdWhy = HELD_RANGE_WHY[String(d.code || '').toUpperCase()] || '';
   const holdNo = d.hold_no_headline === true || holdFl || !!holdWhy; // more than 100% over the range and no market-vs-peers headline possible: no range text, no bar
