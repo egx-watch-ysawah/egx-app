@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T13:09:20+02:00",
+ "generated_at": "2026-12-29T13:19:23+02:00",
  "session_date": "2026-12-29",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -15,15 +15,28 @@
  "checked": 211,
  "entries": [
   {
+   "code": "AMIA",
+   "name_ar": "الملتقى العربي للاستثمارات",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 14.14,
+   "live_price": 14.1,
+   "print_time": "2026-12-29T12:29:18+02:00",
+   "seen_at": "2026-12-29T12:53:28+02:00",
+   "state": "مبدئية",
+   "rsi": 29.9
+  },
+  {
    "code": "ICFC",
    "name_ar": "الدولية للأسمدة",
    "rule": "breakout60",
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 29.98,
    "prev_close": 28.9,
-   "live_price": 30.2,
+   "live_price": 30.08,
    "print_time": "2026-12-29T12:30:08+02:00",
-   "seen_at": "2026-12-29T12:38:52+02:00",
+   "seen_at": "2026-12-29T12:50:09+02:00",
    "state": "مبدئية"
   },
   {
@@ -33,9 +46,9 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 9.11,
    "prev_close": 8.79,
-   "live_price": 9.16,
+   "live_price": 9.18,
    "print_time": "2026-12-29T11:39:01+02:00",
-   "seen_at": "2026-12-29T12:47:54+02:00",
+   "seen_at": "2026-12-29T12:59:12+02:00",
    "state": "مبدئية"
   },
   {
@@ -45,19 +58,15 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 58.5,
    "prev_close": 58.5,
-   "live_price": 58.85,
+   "live_price": 58.6,
    "print_time": "2026-12-29T11:43:28+02:00",
-   "seen_at": "2026-12-29T12:43:44+02:00",
+   "seen_at": "2026-12-29T13:03:45+02:00",
    "state": "مبدئية"
   }
  ],
  "pending": {
   "AIFI|breakout60": {
    "ut": 1798541325,
-   "n": 1
-  },
-  "AMIA|rsi30": {
-   "ut": 1798540158,
    "n": 1
   }
  }
