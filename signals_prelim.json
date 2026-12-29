@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T11:08:07+02:00",
+ "generated_at": "2026-12-29T11:18:16+02:00",
  "session_date": "2026-12-29",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -14,5 +14,10 @@
  "start_cairo": "10:30",
  "checked": 210,
  "entries": [],
- "pending": {}
+ "pending": {
+  "SUGR|breakout60": {
+   "ut": 1798533986,
+   "n": 1
+  }
+ }
 }
