@@ -11,7 +11,13 @@ t('N1 the BONY page carries the field the sentence needs', typeof page.news_age_
 // The sentence prints the count it is given and the date it is given; the count passed here is the page's own
 // field, so a sentence saying 28 beside a page that says 29 was the contradiction, not the number (main, 28 Dec 2026).
 // Whether the count should be 29 or 28 is a definition of "sessions since the disclosure" and is not settled here.
-t('N2 the sentence reads with its own reference date', N.ageSentence(page.news_age_sessions, '24 ديسمبر 2026') === 'آخر إفصاح عند الشركة من 29 جلسة تداول، محسوبة على إقفال 24 ديسمبر 2026.', N.ageSentence(page.news_age_sessions, '24 ديسمبر 2026'));
+// N2 WAS KEYED TO THE LITERAL 29 (29 December 2026). It passed the page's own field in and then asserted a number the
+// page no longer carried: the 29 December session settled, the field moved to 30, and the suite went red on a sentence
+// that was right. The comment above it already says the count is the page's own and that 29-versus-28 is not settled
+// here, so the expected string is now built from the number that was passed - the shape and the reference date are what
+// this asserts, not one day's arithmetic. N4 and N5 keep the 1, 2 and 3-to-10 forms.
+const n2 = page.news_age_sessions;
+t('N2 the sentence reads with its own reference date', N.ageSentence(n2, '24 ديسمبر 2026') === 'آخر إفصاح عند الشركة من ' + n2 + ' جلسة تداول، محسوبة على إقفال 24 ديسمبر 2026.', N.ageSentence(n2, '24 ديسمبر 2026'));
 t('N3 the number is the page\'s, not a literal', N.ageSentence(31, '24 ديسمبر 2026').indexOf('31 جلسة') > 0);
 t('N4 1 and 2 take their own forms', N.ageSentence(1, 'x') === 'آخر إفصاح عند الشركة من جلسة واحدة تداول، محسوبة على إقفال x.' && N.ageSentence(2, 'x') === 'آخر إفصاح عند الشركة من جلستين تداول، محسوبة على إقفال x.', [N.ageSentence(1, 'x'), N.ageSentence(2, 'x')]);
 t('N5 3 to 10 take the plural', N.ageSentence(4, 'x').indexOf('4 جلسات') > 0 && N.ageSentence(10, 'x').indexOf('10 جلسات') > 0);

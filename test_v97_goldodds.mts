@@ -16,7 +16,13 @@ t('G4 the current reading puts gold and the dollar on one window by construction
 t('G5 the scores are the same-window intersection\'s, untouched', scn.dollarUp.upOf10 === 3.3 && scn.dollarDown.upOf10 === 8.2, [scn.dollarUp.upOf10, scn.dollarDown.upOf10]);
 const v = (G as any).scnView(scn);
 t('G6 the live file reads ok, and its lag is the weekly lag, not a mismatch', v.state === 'ok' && v.lagDays >= 0 && v.lagDays <= 7, v);
-const behind = (G as any).scnView({ ...scn, goldLiveThrough: '2026-12-30' });
+// G7'S FIXTURE WAS A TYPED DATE (29 December 2026). It set goldLiveThrough to a literal 2026-12-30 and asserted a lag of
+// 12, which was true only while the scenario file's window ended on 2026-12-18. The window moved to 2026-12-24 and the
+// same literal became a 6-day lag - state ok - so the suite went red on the absence rule without the rule changing.
+// The override is now derived from the file's own window, so the lag is 12 by construction and what this asserts is
+// that a dollar leg more than a week behind prints an ABSENCE rather than a number.
+const d12 = new Date(Date.parse(scn.windowTo) + 12 * 86400000).toISOString().slice(0, 10);
+const behind = (G as any).scnView({ ...scn, goldLiveThrough: d12 });
 t('G7 a dollar leg more than a week older than the gold prints an ABSENCE, not the number', behind.state === 'behind' && /مش متاح/.test(behind.why) && behind.lagDays === 12, behind);
 const nofile = (G as any).scnView(null);
 t('G8 no file at all prints an absence and no number', nofile.state === 'none' && !/\d/.test(nofile.why.replace(/[^0-9]/g, '') || ''), nofile);
