@@ -58,6 +58,19 @@ def sentence(cont):
     span = ''
     if miss:
         span = ' من %s لـ %s' % (ar_date(miss[0]), ar_date(miss[-1])) if len(miss) > 1 else ' يوم %s' % ar_date(miss[0])
+    # BEHIND AND NOT-AT-SOURCE ARE DIFFERENT FACTS AND ONLY ONE OF THEM IS TRUE (main, 29 December 2026). The
+    # window fix asked the feed for 44 to 62 bars on AIH CFGH EGSA ELNA ELSH MPRC and the source had no row on
+    # the missing date, so a page that says «ناقصها 8 جلسات» tells a reader that the data exists somewhere and we
+    # have not collected it. The record that knows the difference is the continuity kind: no_source_row means the
+    # source carries no bar for that date, store_behind means our own series stops short and the feed is ahead of
+    # us. Only the first changes here - turning a genuinely delayed feed into «the source has no bar» would be the
+    # same fault pointing the other way, and a code whose record does not say which it is keeps the old sentence.
+    if str(cont.get('kind') or '') == 'no_source_row':
+        when = ''
+        if miss:
+            when = ' ليوم %s' % ar_date(miss[-1]) if len(miss) == 1 else ' للأيام من %s لـ %s' % (ar_date(miss[0]), ar_date(miss[-1]))
+        return (PREFIX + '%s، ومفيش عند المصدر شمعة%s، فالمؤشرات والمدى محسوبين على آخر شمعة عندنا مش على النهاردة.'
+                % (as_of, when))
     return (PREFIX + '%s، و%s%s، فالمؤشرات والمدى محسوبين على آخر شمعة عندنا مش على النهاردة.'
             % (as_of, sessions_ar(len(miss)), span))
 
