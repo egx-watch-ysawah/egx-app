@@ -528,6 +528,12 @@ jobs:
           # and no check may take today's close down. The loud failure lives in the caller-check workflow.
           python3 scripts/caller_check.py . || echo "::warning::caller check reported orphans; see the caller-check workflow"
           [ "$fail" = 0 ]
+      # THE CONDITION IS A COMPARISON, NOT A STATUS FUNCTION, AND THAT IS LOAD-BEARING (main, 29 December 2026).
+      # `steps.release_gate.outcome == 'success'` is a comparison, so the implicit success() still applies to this
+      # step: 6b runs only when every step before it passed AND the release gate passed. The writer steps above now
+      # run past a failed gate on purpose (!cancelled()), so this line is the only thing that keeps a genuine data
+      # failure from repricing the tree and committing it in one motion. Rewriting it to `if: steps.gate.outputs.run`
+      # or to a bare !cancelled() would break that safety without looking like a change to the publish path.
       - name: 6b. Commit and push the data (only when the data checks passed)
         id: commit_data
         if: ${{ steps.gate.outputs.run == 'true' && steps.release_gate.outcome == 'success' }}
