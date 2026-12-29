@@ -483,8 +483,11 @@ jobs:
       - name: 5f. A price series carrying a step no recorded action explains says so on the page
         if: steps.gate.outputs.run == 'true'
         run: |
-          # exit 1 is this script's "found a step and wrote the sentence", not a failure; only 2 is a failure to read the store
-          python3 scripts/series_step_detect.py "$PWD" --write; rc=$?
+          # exit 1 is this script's "found a step and wrote the sentence", not a failure; only 2 is a failure to read the store.
+          # The rc is captured with ||, not with `; rc=$?`, because this shell runs under -e: the earlier form let the exit 1
+          # kill the step before the test written to tolerate it could run (29 December 2026, the first day a step was found).
+          rc=0
+          python3 scripts/series_step_detect.py "$PWD" --write || rc=$?
           if [ "$rc" -gt 1 ]; then echo "::error::series_step_detect failed (exit $rc)"; exit "$rc"; fi
       - name: 6. Data checks before the data commit (the store, the session, the flags, the rule tests)
         if: steps.gate.outputs.run == 'true'
