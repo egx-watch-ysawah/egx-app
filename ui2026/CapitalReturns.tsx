@@ -295,6 +295,8 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
   const roceNum = (r: any): number | null => typeof r?.operating_profit === 'number' ? r.operating_profit
     : typeof r?.numerator === 'number' ? r.numerator : null;
   const priorOffFace = (rec as any).prior_off_face === true;
+  // A PRIOR CHIP IS ONLY A COMPARISON IF THERE IS A PRIOR FIGURE TO PUT IN IT
+  const priorShown = !priorOffFace && typeof (capital as any)?.prior === 'number' && Number.isFinite((capital as any)?.prior);
   const dp = (rec as any).ratio_precision === 2 ? 2 : 1;
   const pct = (v: number) => (v > 0 ? '+' : '') + v.toFixed(dp) + '%';
   // THE DENOMINATOR HAS THREE NAMES, and the record is the authority on which one it used: capital_employed on the old
@@ -345,13 +347,19 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
             {roceRefused ? <Refusal reason={roceReason} limb={capitalLimb} /> : (
               <>
                 <Chip bad={typeof capital.value === 'number' && capital.value < 0}><Num>{pct(capital.value as number)}</Num></Chip>
-                {!priorOffFace && typeof capital.prior === 'number' && Number.isFinite(capital.prior) ? <Chip muted>قبل <Num>{pct(capital.prior)}</Num></Chip> : null}
+                {priorShown ? <Chip muted>قبل <Num>{pct((capital as any).prior as number)}</Num></Chip> : null}
               </>
             )}
           </div>
           {/* The arrow is a child of the ROW so an open drawer takes a full line and pushes the page down. */}
           {roceRefused ? null : <Arrow rec={rec} limb={capitalLimb} />}
-          {!roceRefused && pend ? <small className="cr-cap">الفترة المقارنة: {pend}.</small> : null}
+          {/* A SENTENCE THAT ASSERTS A COMPARISON (main, 29 December 2026, from a pixel read of ADCI). This printed
+              «الفترة المقارنة: 30 سبتمبر 2026» whenever a period existed, so on a record whose prior is null it named the
+              current period as its own comparison and a reader saw a comparison that does not exist. It states the period
+              now, and then the absence itself - «مفيش رقم قبل معروض، فمفيش مقارنة» - because a reader does not know what a
+              record is and the phrase made a plain absence sound like an internal excuse (main, 29 December 2026). */}
+          {!roceRefused && pend ? <small className="cr-cap">الفترة: {pend}.{priorShown ? ''
+            : priorOffFace ? ' مفيش رقم قبل معروض، فمفيش مقارنة.' : ' مفيش رقم قبل مسجل، فمفيش مقارنة.'}</small> : null}
         </div>
       ) : null}
       {fcf ? (
