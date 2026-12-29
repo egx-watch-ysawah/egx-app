@@ -2,9 +2,9 @@
  "source": "https://scanner.tradingview.com/global/scan",
  "note": "delayed 15 minutes, single source, level only (no history)",
  "times_note": "fetched_at_utc = the last read of the scanner; ut = our read time of the last level change (kept while the level does not move); scanner_update_time = the tick the scanner reports for that index; the scanner runs about 15 minutes behind and its indices tick less often than that, so the tick sits at or before our read and never after the close (14:30 Cairo). A read taken mid-session carries that earlier tick",
- "fetched_at_utc": "2026-12-28T16:22:04Z",
+ "fetched_at_utc": "2026-12-29T08:00:59Z",
  "session_date": "2026-12-28",
- "phase": "after",
+ "phase": "session",
  "indices": {
   "EGX30": {
    "level": 50669.4,
