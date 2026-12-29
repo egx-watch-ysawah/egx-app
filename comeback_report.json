@@ -1,23 +1,29 @@
 {
  "status": "complete",
  "partial": false,
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "min_volume": 1000,
  "checked": 45,
  "of": 45,
  "stopped": null,
  "candidates": [
   {
+   "code": "GTEX",
+   "date": "2026-12-29",
+   "close": 0.039,
+   "volume": 5940
+  },
+  {
    "code": "MLIC",
-   "date": "2026-12-28",
-   "close": 11.38,
-   "volume": 4589635
+   "date": "2026-12-29",
+   "close": 11.3,
+   "volume": 1999401
   },
   {
    "code": "RTVC",
-   "date": "2026-12-28",
-   "close": 2.56,
-   "volume": 3540797
+   "date": "2026-12-29",
+   "close": 2.59,
+   "volume": 299642
   }
  ],
  "below_threshold": {},
@@ -26,7 +32,6 @@
   "DEIN",
   "EPPK",
   "GPPL",
-  "GTEX",
   "ICLE",
   "MISR",
   "NDRL",
