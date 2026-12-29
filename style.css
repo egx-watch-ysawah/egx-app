@@ -208,6 +208,10 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 .cr .cr-arrow-b { border: 0; background: transparent; padding: 0; }
 .cr .cr-track { height: 8px; border-radius: 4px; }
 .cr .cr-seg { border-radius: 0; }
+/* TWO SEGMENTS, ONE COLOUR FAMILY (main, 29 December 2026). capex #7c2f2b against ocf #c0392f read as a single red block
+   on the live site, so the two numbers under the bar had no visible boundary to attach to. The divider shows where one
+   segment ends without changing what either colour means. */
+.cr-seg + .cr-seg { box-shadow: inset 1px 0 0 rgba(230, 233, 238, 0.65); }
 .cr .cr-zero { top: -1px; height: 10px; }
 .cr-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 0; }
 .cr-lab { flex: 1 1 auto; text-align: right; }
