@@ -748,12 +748,21 @@ jobs:
           set -o pipefail
           CODES=$(python3 -c "import json;d=json.load(open('fairvalue/capital_returns.json',encoding='utf-8'));r=d.get('rows') if isinstance(d,dict) and isinstance(d.get('rows'),dict) else d;print(' '.join(sorted(r)))")
           echo "codes with a capital-returns record: $(echo $CODES | wc -w)"
-          python3 scripts/check_why_coverage.py $CODES --allow-unopted | tee /tmp/why_coverage.txt
+          # BOTH HALVES' EXIT CODES ARE CAPTURED WITH ||, NOT WITH `; rc=$?` (main, 29 December 2026). This shell runs under
+          # -e, so the earlier form let the first non-zero command kill the step before either summary line was written: on the
+          # first CI run (close-build #16, 29 December) the step went red with an empty record summary, and the failure read as
+          # if the page half had found something when nothing had been recorded at all. Same shape as 5f, fixed the same way
+          # (commit 4ca17d09a). A half that blocks must still say why before it fails, and a half that only reports must never
+          # be able to stop the build.
+          RECORD_RC=0
+          python3 scripts/check_why_coverage.py $CODES --allow-unopted > /tmp/why_coverage.txt 2>&1 || RECORD_RC=$?
+          cat /tmp/why_coverage.txt
           # THE FLOOR IS ZERO AND IT IS NOT A THRESHOLD (main, 29 December 2026). A coverage check that passes while
           # covering nothing keeps passing while the one becomes zero, so OK=0 fails whatever the baseline says.
           # Otherwise the baseline is a line that must not go backwards. No minimum like "OK < 20": that is a number
           # chosen to be passed, not a measure of anything.
-          python3 - <<'PYEOF'
+          SUMMARY_RC=0
+          python3 - > /tmp/why_summary_out.txt 2>&1 <<'PYEOF' || SUMMARY_RC=$?
           import json, re, sys
           txt = open('/tmp/why_coverage.txt', encoding='utf-8').read()
           m = re.search(r'^SUMMARY codes=(\d+) OK=(\d+) NOT_OPTED=(\d+) MISSING=(\d+)', txt, re.M)
@@ -776,12 +785,15 @@ jobs:
               print('::error::coverage went backwards: OK=%d is below the recorded baseline of %d' % (ok, floor))
               sys.exit(1)
           PYEOF
-          { echo '### Explanation coverage (record side)'; cat /tmp/why_summary.txt || true; } >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/why_summary_out.txt
+          if [ "$SUMMARY_RC" -ne 0 ]; then RECORD_RC=$SUMMARY_RC; fi
+          { echo '### Explanation coverage (record side)'; cat /tmp/why_summary.txt 2>/dev/null || true; echo "record half exit: $RECORD_RC (blocking)"; } >> "$GITHUB_STEP_SUMMARY"
           # THE PAGE HALF IS REPORT-ONLY FOR ITS FIRST RUN (main, 29 December 2026). It has never opened a browser in
           # CI and puppeteer-core is new here, so the first real run is the first evidence - and a failure would land
           # inside close-build on a trading day, which is the one build we cannot afford to lose. It prints its verdict
           # and its exit code into the summary and does not fail the step. AFTER ONE GREEN RUN IN CI IT BECOMES
-          # BLOCKING: change the `exit 0` below to `exit $RC`. The record half above is already blocking, needs no
+          # BLOCKING: the last line is `exit "$RECORD_RC"`, so make the page half's own code count there instead
+          # (`if [ "$PAGE_RC" -ne 0 ]; then RECORD_RC=$PAGE_RC; fi` before it). The record half above is already blocking, needs no
           # dependency, and is the half that would have caught ADCI this morning.
           if node -e "require.resolve('puppeteer-core')" 2>/dev/null; then
             PC="resolved ($(node -p "require('puppeteer-core/package.json').version" 2>/dev/null || echo version unknown))"
@@ -789,22 +801,23 @@ jobs:
             PC="NOT INSTALLED - the page half did not run"
           fi
           echo "puppeteer-core: $PC" | tee /tmp/why_page_pc.txt
-          RC=0
+          PAGE_RC=0
           if [ "${PC#resolved}" != "$PC" ]; then
             python3 -m http.server 8099 --directory dist &
             SRV=$!
             sleep 2
-            node scripts/check_why_page.mjs $CODES --base http://127.0.0.1:8099 | tee /tmp/why_page.txt
-            RC=${PIPESTATUS[0]}
+            node scripts/check_why_page.mjs $CODES --base http://127.0.0.1:8099 > /tmp/why_page.txt 2>&1 || PAGE_RC=$?
+            cat /tmp/why_page.txt
             kill $SRV 2>/dev/null || true
           else
             echo "PAGE SKIPPED puppeteer-core not installed" > /tmp/why_page.txt
           fi
           { echo '### Explanation coverage (page side, report-only until its first green CI run)';
-            cat /tmp/why_page_pc.txt || true;
+            cat /tmp/why_page_pc.txt 2>/dev/null || true;
             grep -E 'PAGE (MISSING|UNREADABLE)' /tmp/why_page.txt | head -5 || true;
-            echo "page half exit: $RC"; } >> "$GITHUB_STEP_SUMMARY"
-          exit 0
+            echo "page half exit: $PAGE_RC"; } >> "$GITHUB_STEP_SUMMARY"
+          echo "7a3b: record exit $RECORD_RC (blocking) | page exit $PAGE_RC (report-only: it does not fail this step)"
+          exit "$RECORD_RC"
       # REPORTS ONLY, on purpose, and the count is in the build output so a green build states it: no check in this
       # tree has ever compared the direction word a card prints with the marker its own price and range give, and
       # VLMRA printed «أقل من النطاق» over a price sitting inside the range with every numeric check green. It reports
