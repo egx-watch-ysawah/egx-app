@@ -1,33 +1,33 @@
 {
- "session_date": "2026-12-28",
- "as_of": "2026-12-28T16:44:11+02:00",
+ "session_date": "2026-12-29",
+ "as_of": "2026-12-29T17:18:28+02:00",
  "picks": [
   {
-   "code": "RAYA",
+   "code": "NCCW",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "stop": 5.752
+   "stop": 5.252
   },
   {
-   "code": "MHOT",
+   "code": "ICFC",
+   "grade": "medium",
+   "size_pct": [
+    5,
+    8
+   ],
+   "stop": 28.525
+  },
+  {
+   "code": "IFAP",
    "grade": "weak",
    "size_pct": [
     2,
     3
    ],
-   "stop": 15.251
-  },
-  {
-   "code": "GIHD",
-   "grade": "weak",
-   "size_pct": [
-    2,
-    3
-   ],
-   "stop": 48.077
+   "stop": 16.326
   }
  ],
  "notes": []
