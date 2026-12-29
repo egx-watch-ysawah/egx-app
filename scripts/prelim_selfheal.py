@@ -47,8 +47,14 @@ def main():
     print('prelim self-check: STALE - running the builder, which refuses a non-trading day and an early run itself')
     r = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'prelim_bar.py')],
                        capture_output=True, text=True)
-    out = (r.stdout or '')[-3000:]
+    out = ((r.stdout or '') + (r.stderr or ''))[-3000:]
     print(out)
+    # THE DISCRIMINATOR IS THE BUILDER'S REFUSAL REASON, NOT ITS EXIT CODE (main, 29 December 2026). A non-trading day
+    # is not a fault and must not fail a build: the builder says so itself and exits 0, and the bar is then correctly
+    # yesterday's. Any other reason the bar is still not today's is a failure and names the day it expected.
+    if 'too early or not a trading day' in out:
+        print('prelim self-check: the builder refused the session itself - not a trading day (or before the floor), so there is no bar to heal and nothing is wrong. Not a failure.')
+        return 0
     if r.returncode != 0:
         print('prelim self-check: the builder exited %d; its own output is above and it has refused, not failed' % r.returncode)
     b2 = bar()
