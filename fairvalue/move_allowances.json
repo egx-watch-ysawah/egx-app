@@ -9,6 +9,22 @@
     "evidence": "the chart fetch agrees with the store on every shared date (30 of 30, ratio 1.0000); 1.35 -> 1.55 with volume 10,077,334 -> 62,637,890 shares (x6.2). A 14.8 per cent move on six times the volume is a breakout, not a print.",
     "approved": "main, 25 December 2026"
    }
+  },
+  "LUTS": {
+   "2026-12-29": {
+    "move_pct": 14.2,
+    "volume_ratio": 13.7,
+    "evidence": "stockanalysis.com/quote/egx/LUTS/history/ read 2026-12-30 13:48 EET: 2026-12-29 close 0.57, +14.20%, volume 332,912,600; 2026-12-28 close 0.50, volume 24,286,189. The base the guard used (0.50) is confirmed by the same source, so the move is 13.7 times the prior session's volume rather than a bad print. The store's own last bar is 2026-12-28 at 0.500, which the outside read matches to the cent. A 14.2 per cent move on thirteen times the volume is a breakout.",
+    "approved": "main, 30 December 2026"
+   }
+  },
+  "ICID": {
+   "2026-12-27": {
+    "move_pct": 17.3,
+    "volume_ratio": 557.0,
+    "evidence": "stockanalysis.com/quote/egx/ICID/history/ read 2026-12-30 13:48 EET: 2026-12-27 close 22.07, +17.71%, volume 1,934,361; 2026-12-24 close 18.75, volume 3,475 - 557 times the prior session's volume. The store's own last bar is 2026-12-24 at 18.81, 0.32 per cent from the outside close and inside the 0.5 per cent agreement test. The guard's 17.3 per cent is computed over 18.81; the same session over the outside 18.75 is 17.71 per cent, so the allowance records the guard's own number and the evidence carries both.",
+    "approved": "main, 30 December 2026"
+   }
   }
  },
  "checked_no_allowance": [
