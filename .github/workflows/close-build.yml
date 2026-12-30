@@ -1003,7 +1003,11 @@ jobs:
       # says what. On a build where nothing moved it prints one line and no table, the same discipline as a trigger
       # that only writes when the file is not today's.
       - name: "7a6. The published-range line's population, and every code that changed class since the last build (reports only)"
-        if: ${{ !cancelled() }}
+        # THE COMMIT IN THIS STEP MAKES IT A COMMIT STEP, SO IT CARRIES THE SAME CONDITION AS THE OTHERS (30 December 2026).
+        # It writes the census baseline to main, and test_close_build_gate_outcome refuses any commit step that does not
+        # require the release gate to have succeeded - it caught this one on the first run of the gate after the census
+        # landed, which is the gate doing exactly what it was written for.
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' && steps.release_gate.outcome == 'success' }}
         run: |
           python3 scripts/range_line_census.py . | tee /tmp/range_line_census.txt || true
           { echo '### Range line census'; grep -E '^range line census|^  CLASS CHANGED|^  totals' /tmp/range_line_census.txt | head -12 || true; } >> "$GITHUB_STEP_SUMMARY"
@@ -1027,7 +1031,21 @@ jobs:
       # 539ccc969e, v55 has been 48 of 48 with no skips since, and test_notnear runs inside the gate with it.
       - name: 7a. Card tests, exit code and assertion count per suite, and a suite that asserts nothing fails the build, and with --verdict a red one does too
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
-        run: python3 scripts/card_test_gate.py --verdict
+        run: |
+          set -o pipefail
+          RC=0
+          python3 scripts/card_test_gate.py --verdict | tee /tmp/card_tests.txt || RC=$?
+          # WHAT FAILED, IN THE PLACE A CLOSE IS READ (main, 30 December 2026). This gate fails the build, so unlike
+          # caller_check it was never swallowed - but its per-suite lines went to the step log and nowhere else, so a
+          # person reading a red close saw "7a failed" and had to open a log to learn which of 65 suites. Same shape,
+          # one step milder, same fix: the failing suites and the counts land in the run's own summary, one line each.
+          { echo '### Card tests'
+            grep -E '^card tests, run with|^[0-9]+ suites, [0-9]+ assertions executed' /tmp/card_tests.txt | head -2 || true
+            grep -E '^(RED|HOLLOW|CRASHED|ASSERTED NOTHING)' /tmp/card_tests.txt | head -12 || true
+            grep -E '^RED: ' /tmp/card_tests.txt | wc -l | sed 's/^/red suites: /'
+            grep -E '^(RED|HOLLOW|CRASHED)' /tmp/card_tests.txt | wc -l | sed 's/^/not green: /'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$RC"
       # Its own step, and it gates: the whole defect was a guard with no reader and a gate that cannot fail, so a
       # narrow check that names codes must not live inside the gate above, which reports a red suite and moves on.
       - name: 7a2. A missing list cannot state a policy (gating)

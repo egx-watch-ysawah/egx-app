@@ -6,7 +6,9 @@
   "gold/news.json",
   "gold/scenario.json",
   "opportunities.json",
-  "peer_compare.json"
+  "peer_compare.json",
+  "prelim_bars.json",
+  "prelim_health.json"
  ],
- "note": "Every path a workflow commits that this check judged NOT reader-visible. A new path here fails the build so somebody decides: reader path, or baseline with a reason. Written 29 December 2026 from the tree at that date."
+ "note": "Every path a workflow commits that this check judged NOT reader-visible. A new path here fails the build so somebody decides: reader path, or baseline with a reason. Written 29 December 2026 from the tree at that date. prelim_bars.json and prelim_health.json added 30 December 2026: both are written by prelim-watch.yml, which runs the\n prelim self-check on its own cron and dispatches the close build. prelim_bars.json is the bar the close build reads as\n an input, and prelim_health.json is the self-check's own record of that run; neither is fetched by the app, so neither\n is a reader path."
 }
