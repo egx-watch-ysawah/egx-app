@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T12:21:44+02:00",
+ "generated_at": "2026-12-30T12:31:48+02:00",
  "session_date": "2026-12-30",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -33,11 +33,11 @@
    "rule_ar": "تشبع بيع (RSI تحت 30)",
    "level": null,
    "prev_close": 29.5,
-   "live_price": 29.25,
+   "live_price": 29.23,
    "print_time": "2026-12-30T10:08:31+02:00",
    "seen_at": "2026-12-30T11:56:28+02:00",
    "state": "مبدئية",
-   "rsi": 29.6
+   "rsi": 29.5
   },
   {
    "code": "TWSA",
@@ -48,14 +48,9 @@
    "prev_close": 8.68,
    "live_price": 8.83,
    "print_time": "2026-12-30T10:15:02+02:00",
-   "seen_at": "2026-12-30T11:52:29+02:00",
+   "seen_at": "2026-12-30T12:05:58+02:00",
    "state": "مبدئية"
   }
  ],
- "pending": {
-  "AXPH|rsi30": {
-   "ut": 1798624638,
-   "n": 1
-  }
- }
+ "pending": {}
 }
