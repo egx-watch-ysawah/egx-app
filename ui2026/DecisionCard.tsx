@@ -11,6 +11,8 @@ import { isLiveCode } from '../livepx';
 import { inSessionNow } from '../feed';
 import { loadPbCard, PB_FAILED } from '../pbcard';
 import { CapitalReturns, useCapitalReturns } from './CapitalReturns';
+import { CardFace } from './CardFace';
+import { faceOf } from '../face/faces';
 // A price dated today while the session is open can only be a live price (a stored close never carries today's date before the close), so it is not called a close.
 const priceWord = (pdt: any): string => (inSessionNow() && String(pdt || '').slice(0, 10) === new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }) ? 'آخر سعر ' : 'إقفال ');
 // A price handed to the card can be a snapshot taken before the session close (a delayed feed's last trade, or a price-only
@@ -444,4 +446,14 @@ export function DecisionCard({ code, close, date, prev, snap }: { code: string; 
   return guarded(code)?<ClosedValuation code={code}/>:<PBCard code={code} close={close} date={date} prev={prev} snap={snap} />;
 }
 
-export function Final6(props:any){return guarded(props.d?.code)?<ClosedValuation code={props.d.code}/>:<LegacyFinal6 {...props}/>;}
+// A CONVERTED FACE IS ONE STOCK'S SHAPE, NOT A NEW CARD TYPE (30 December 2026, pilot ADCI). The entry is looked up in
+// face/faces.ts by code, so a stock with no entry renders through LegacyFinal6 exactly as it did and nothing about this
+// branch can reach it. The old card still draws every state the face does not model - a stale or suspended close, a
+// withheld band, a price the card does not have - because those are answered by the card's own rules, not by a layout.
+export function Final6(props:any){
+  if(guarded(props.d?.code))return <ClosedValuation code={props.d.code}/>;
+  const fc=faceOf(props.d&&props.d.code);
+  if(fc&&typeof props.price==='number'&&props.price>0&&props.pdt&&!props.stl&&!props.nt&&!props.src)
+    return <CardFace f={fc} d={props.d} price={props.price} pdt={props.pdt} capRec={props.capRec} head={props.head} foot={props.foot} />;
+  return <LegacyFinal6 {...props}/>;
+}
