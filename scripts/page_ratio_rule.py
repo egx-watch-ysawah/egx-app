@@ -47,6 +47,7 @@ COMPUTED_AR = '\u0627\u0644\u0645\u0636\u0627\u0639\u0641 \u0645\u062d\u0633\u06
 ABSENT_AR = '\u0645\u0641\u064a\u0634 \u0645\u0636\u0627\u0639\u0641 \u0645\u062d\u0633\u0648\u0628: %s'
 NOBOOK_REASON = '\u0627\u0644\u0639\u0646\u0635\u0631 \u0645\u0634 \u0628\u064a\u0637\u0628\u0639 \u0642\u064a\u0645\u0629 \u062f\u0641\u062a\u0631\u064a\u0629'
 SHAPE_REASON = '\u0627\u0644\u062c\u0645\u0644\u0629 \u0628\u062a\u062d\u0637 \u0627\u0644\u0633\u0639\u0631 \u0645\u0643\u0627\u0646 \u0627\u0644\u0645\u0636\u0627\u0639\u0641'
+CURRENCY_REASON = '\u0627\u0644\u062d\u0642\u0648\u0642 \u0628\u0627\u0644\u062f\u0648\u0644\u0627\u0631 \u0648\u0627\u0644\u0633\u0639\u0631 \u0628\u0627\u0644\u062c\u0646\u064a\u0647\u060c \u0648\u0645\u0641\u064a\u0634 \u0633\u0639\u0631 \u0635\u0631\u0641 \u0645\u0637\u0628\u0648\u0639 \u0641\u064a \u0627\u0644\u0635\u0641\u062d\u0629\u060c \u0641\u0645\u0634 \u0647\u0646\u062d\u0633\u0628\u0647\u0627 \u0628\u0633\u0639\u0631 \u0645\u0641\u062a\u0631\u0636'
 MARKER = '\u0623\u0631\u0642\u0627\u0645 \u0645\u0646 \u063a\u064a\u0631 \u0623\u0633\u0627\u0633 \u0645\u0630\u0643\u0648\u0631'   # أرقام من غير أساس مذكور
 
 
@@ -243,7 +244,12 @@ def guard_page(page, price, pdate, code):
             elif state == 'shape':
                 basis, basis_ar = 'absent', ABSENT_AR % SHAPE_REASON
             elif state == 'no_book':
-                basis, basis_ar = 'absent', ABSENT_AR % NOBOOK_REASON
+                # A REASON A READER CAN USE (main, 30 December 2026). EGSA prints equity in dollars and its price in
+                # pounds with no rate on the page: 9.00 / 0.52 implies 17.3 pounds of book and nothing says where that
+                # came from, so the honest answer is that it cannot be computed rather than a number from a rate
+                # assumed to make it work. The record says which of the reasons applies instead of the generic one.
+                _dollar = any(isinstance(v, str) and '\u062f\u0648\u0644\u0627\u0631' in v for v in o.values())
+                basis, basis_ar = 'absent', ABSENT_AR % (CURRENCY_REASON if _dollar else NOBOOK_REASON)
             else:
                 basis = None
             if basis:

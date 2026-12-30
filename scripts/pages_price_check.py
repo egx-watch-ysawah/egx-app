@@ -132,6 +132,16 @@ def item_book_value(item):
                 continue
             if num(m.group(1)):
                 return num(m.group(1)), k
+    # THE EQUITY LINE THAT STATES A PER-SHARE AMOUNT IS A BOOK PER SHARE (30 December 2026). IFAP prints «حقوق الملكية
+    # للأم 4,207 مليون في 31 مارس 2026 = حوالي 10.04 للسهم» and then a multiple in a separate sentence: 17.10 / 10.04 =
+    # 1.703, so 1.7, against a printed 1.6. The «= حوالي X للسهم» after an equity line is the book, and it is read only
+    # when the same string names equity, so a per-share figure for anything else is not taken as the book.
+    for k, v in item.items():
+        if not isinstance(v, str) or '\u062d\u0642\u0648\u0642' not in v:
+            continue
+        em = re.search(r'=\s*\u062d\u0648\u0627\u0644\u064a\s+([\d][\d.,]*)\s+\u0644\u0644\u0633\u0647\u0645', v)
+        if em and num(em.group(1)):
+            return num(em.group(1)), k
     lab = str(item.get('label') or '')
     val = item.get('value')
     if BOOK_LABEL in lab and isinstance(val, str):
@@ -298,6 +308,15 @@ def check_text(text, price, pdate, code=None, item_book=None):
                     out.append(('book_x', bm.group(1), price / num(prior.group(1)), 'value', bm.start(1) + off, bm.end(1) + off))
                 else:
                     out.append(('book_x_unread', bm.group(1), None, 'unread', bm.start(1) + off, bm.end(1) + off))
+        # «مكرر قيمة دفترية حوالي 1.6» IS THE SAME CLAIM IN THE HOUSE'S OTHER WORDING (30 December 2026). IFAP prints
+        # its book multiple twice, once as «حوالي 1.6 مرة الدفاتر» and once as «مكرر قيمة دفترية حوالي 1.6»; the first
+        # was read and corrected to 1.7 and the second was not, which would have left the item contradicting itself.
+        # The base comes from the item, the way every other book multiple in an item does.
+        for bm in re.finditer('\u0645\u0643\u0631\u0631\\s+\u0642\u064a\u0645\u0629\\s+\u062f\u0641\u062a\u0631\u064a\u0629\\s+\u062d\u0648\u0627\u0644\u064a\\s+' + NUM, s):
+            if item_book:
+                out.append(('book_x', bm.group(1), price / item_book, 'value', bm.start(1) + off, bm.end(1) + off))
+            else:
+                out.append(('book_x_unread', bm.group(1), None, 'unread', bm.start(1) + off, bm.end(1) + off))
         # A MULTIPLE OF EARNINGS IS A CLAIM TOO (main, 25 December 2026). Every page prints «حوالي 24.7 مرة ربح السنة
         # المحسوب» and nothing checked one of them: the book multiple had a pattern and the earnings multiple had
         # none, so the figure a reader divides by the company's profit was the least guarded number on the page. The

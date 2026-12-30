@@ -3,21 +3,19 @@
  "unread_codes": [
   "EFIC",
   "EGSA",
-  "IFAP",
   "MTIE",
   "TAQA",
   "UNIP"
  ],
- "unread_sentences": 10,
+ "unread_sentences": 8,
  "note": "The codes whose price sentence pages_price_check.py could not read on 30 December 2026, and the sentences between them. This is a baseline and not a warning: close-build used to downgrade the check's exit 2 to a warning, so a sentence the check could not read shipped to a reader and the check's own \"disagreeing figures 0\" was a zero from a comparison that never ran on that shape. The list may only shrink; the check fails on a code that is not on it, on a sentence count that grows, and on a listed code that cleared without being removed. On 30 December 2026 the item became the unit for the book multiple and the sentence for the earnings multiple: 42 codes and 67 sentences became 10 and 15. A book multiple whose base is printed in the same fin_item, or in the item that prints the stock's book, is derived from that base and the card price; an earnings multiple is derived from the EPS its sentence prints, and is a disagreement only when it falls outside the band that EPS's own printed precision allows (FNAR and EHDR sit inside theirs and keep their numbers, with the page record saying the EPS is too coarse). The list may only shrink; the check fails on a code that is not on it, on a sentence count that grows, and on a listed code that cleared without being removed.",
  "unread_shapes": {
   "book_x_unread": {
    "codes": [
-    "EGSA",
-    "IFAP"
+    "EGSA"
    ],
    "sentences": 4,
-   "why": "EGSA prints equity in dollars and the price in pounds with no rate on the page, so a book per share cannot be derived without assuming one; IFAP prints its book as equity per share («= حوالي 10.04 للسهم») in a shape this reader does not take yet. Named, not guessed."
+   "why": "EGSA prints equity in dollars and the price in pounds with no rate on the page, so a book per share cannot be derived without assuming one. The page record says exactly that: «مفيش مضاعف محسوب: الحقوق بالدولار والسعر بالجنيه، ومفيش سعر صرف مطبوع في الصفحة، فمش هنحسبها بسعر مفترض»."
   },
   "pe_x_unread": {
    "codes": [
