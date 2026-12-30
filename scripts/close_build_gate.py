@@ -169,7 +169,16 @@ def decline_verdict(root, reason, session, timeok=None):
         return True, 'the gate produced no reason: nothing to judge here, and the gate step itself decides that run'
     for honest in ('not a trading day', 'before 16:40 Cairo', 'after 21:00 Cairo'):
         if r.startswith(honest):
-            return True, 'honest decline: %s' % r
+            return True, 'honest decline: %s (window: timeok=%s)' % (r, timeok)
+    # NO SCAN FOR TODAY IS TWO DIFFERENT FACTS (main, 30 December 2026). At 09:32 on 30 December a hand dispatch met
+    # "the post-close scan for 2026-12-30 is not in tv_close_hist.json yet (0 rows)" and this function called it a defect:
+    # the session had not opened, so a scan for it could not exist, and the run went red for doing exactly what it was
+    # asked to do. Inside the window the same reason IS a defect - the scan should be there and is not - so the answer
+    # depends on timeok, which is the gate's own separate answer to "was this run inside 16:40-21:00". A decline this
+    # function cannot place still goes red; what changed is that it no longer calls the pre-window case a fault.
+    if r.startswith('the post-close scan for') and timeok is False:
+        return True, ('honest decline: %s - and this run was outside the 16:40-21:00 window (timeok=false), so a scan '
+                      'for today could not exist yet and nothing was due to happen' % r)
     if r.startswith('store already has'):
         m = re.search(r'store already has (\d{4}-\d{2}-\d{2}) and the analysis is at (\d{4}-\d{2}-\d{2})', r)
         if m:

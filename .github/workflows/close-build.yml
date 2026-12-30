@@ -1047,7 +1047,16 @@ jobs:
               echo "Session the gate considered: ${GATE_SESSION:-none}. Inside the 16:40-21:00 window: ${GATE_TIMEOK:-unknown}. Nothing below this line was built, committed or published by this run."
             } >> "$GITHUB_STEP_SUMMARY"
           fi
-          python3 scripts/close_build_gate.py --decline
+          # THE VERDICT GOES ON THE SUMMARY BESIDE timeok (main, 30 December 2026). A reader opening a declined run should
+          # see what the check decided and on what, without opening a log: the reason, whether the run was inside the
+          # window, and the verdict the classifier reached about that pair.
+          RC=0
+          VERDICT=$(python3 scripts/close_build_gate.py --decline 2>&1) || RC=$?
+          echo "$VERDICT"
+          if [ -n "$VERDICT" ]; then
+            { echo "Verdict: ${VERDICT}"; echo "timeok: ${GATE_TIMEOK:-unknown}"; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$RC"
 
   alarm:
     # THE BUILD CAN BE SKIPPED ENTIRELY, AND THAT MUST NOT BE SILENT. Everything above is one job, and that job is
