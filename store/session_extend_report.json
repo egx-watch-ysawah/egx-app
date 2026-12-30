@@ -1,6 +1,6 @@
 {
- "date": "2026-12-29",
- "extended_count": 213,
+ "date": "2026-12-30",
+ "extended_count": 212,
  "extended": {
   "AALR": "TradingView chart fetch",
   "ABUK": "tv_close_hist.json",
@@ -77,7 +77,6 @@
   "EGCH": "tv_close_hist.json",
   "EGTS": "tv_close_hist.json",
   "EHDR": "tv_close_hist.json",
-  "ELEC": "tv_close_hist.json",
   "ELKA": "tv_close_hist.json",
   "ELWA": "TradingView chart fetch",
   "EMFD": "tv_close_hist.json",
@@ -218,82 +217,87 @@
  },
  "created_count": 0,
  "created": {},
- "excluded_count": 15,
+ "excluded_count": 16,
  "excluded": {
   "AIH": {
    "class": "gap",
    "store_ends": "2026-12-27",
-   "reason": "store ends 2026-12-27, not 2026-12-28, so appending 2026-12-29 would skip 2026-12-28"
+   "reason": "store ends 2026-12-27, not 2026-12-29, so appending 2026-12-30 would skip 2026-12-29"
   },
   "BQDC": {
    "class": "under_floor",
    "store_ends": null,
-   "reason": "source returns 42 bars, under the 60-bar store floor"
+   "reason": "source returns 43 bars, under the 60-bar store floor"
   },
   "CFGH": {
    "class": "gap",
    "store_ends": "2026-12-16",
-   "reason": "store ends 2026-12-16, not 2026-12-28, so appending 2026-12-29 would skip 2026-12-28"
+   "reason": "store ends 2026-12-16, not 2026-12-29, so appending 2026-12-30 would skip 2026-12-29"
   },
   "CPCI": {
    "class": "gap",
    "store_ends": "2026-12-15",
-   "reason": "store ends 2026-12-15, not 2026-12-28, so appending 2026-12-29 would skip 2026-12-28"
+   "reason": "store ends 2026-12-15, not 2026-12-29, so appending 2026-12-30 would skip 2026-12-29"
   },
   "EGREF": {
    "class": "gap",
    "store_ends": "2026-12-17",
-   "reason": "store ends 2026-12-17, not 2026-12-28, so appending 2026-12-29 would skip 2026-12-28"
+   "reason": "store ends 2026-12-17, not 2026-12-29, so appending 2026-12-30 would skip 2026-12-29"
   },
   "EGSA": {
    "class": "gap",
    "store_ends": "2026-12-21",
-   "reason": "store ends 2026-12-21, not 2026-12-28, so appending 2026-12-29 would skip 2026-12-28"
+   "reason": "store ends 2026-12-21, not 2026-12-29, so appending 2026-12-30 would skip 2026-12-29"
+  },
+  "ELEC": {
+   "class": "other",
+   "store_ends": null,
+   "reason": "no TradingView row for 2026-12-30"
   },
   "ELNA": {
    "class": "gap",
    "store_ends": "2026-12-10",
-   "reason": "store ends 2026-12-10, not 2026-12-28, so appending 2026-12-29 would skip 2026-12-28"
+   "reason": "store ends 2026-12-10, not 2026-12-29, so appending 2026-12-30 would skip 2026-12-29"
   },
   "ELSH": {
    "class": "gap",
    "store_ends": "2026-12-17",
-   "reason": "store ends 2026-12-17, not 2026-12-28, so appending 2026-12-29 would skip 2026-12-28"
+   "reason": "store ends 2026-12-17, not 2026-12-29, so appending 2026-12-30 would skip 2026-12-29"
   },
   "HALN": {
    "class": "under_floor",
    "store_ends": null,
-   "reason": "source returns 51 bars, under the 60-bar store floor"
+   "reason": "source returns 52 bars, under the 60-bar store floor"
   },
   "ICID": {
    "class": "gap",
    "store_ends": "2026-12-24",
-   "reason": "store ends 2026-12-24, not 2026-12-28, so appending 2026-12-29 would skip 2026-12-28"
+   "reason": "store ends 2026-12-24, not 2026-12-29, so appending 2026-12-30 would skip 2026-12-29"
   },
   "LUTS": {
-   "class": "other",
-   "store_ends": null,
-   "reason": "move +14.2% vs previous close 0.5 (not reconciled)"
+   "class": "gap",
+   "store_ends": "2026-12-28",
+   "reason": "store ends 2026-12-28, not 2026-12-29, so appending 2026-12-30 would skip 2026-12-29"
   },
   "MLIC": {
    "class": "under_floor",
    "store_ends": null,
-   "reason": "source returns 19 bars, under the 60-bar store floor"
+   "reason": "source returns 20 bars, under the 60-bar store floor"
   },
   "MPRC": {
    "class": "gap",
    "store_ends": "2026-12-10",
-   "reason": "store ends 2026-12-10, not 2026-12-28, so appending 2026-12-29 would skip 2026-12-28"
+   "reason": "store ends 2026-12-10, not 2026-12-29, so appending 2026-12-30 would skip 2026-12-29"
   },
   "RUBX": {
    "class": "gap",
    "store_ends": "2026-12-16",
-   "reason": "store ends 2026-12-16, not 2026-12-28, so appending 2026-12-29 would skip 2026-12-28"
+   "reason": "store ends 2026-12-16, not 2026-12-29, so appending 2026-12-30 would skip 2026-12-29"
   },
   "TYCN": {
    "class": "gap",
    "store_ends": "2026-12-17",
-   "reason": "store ends 2026-12-17, not 2026-12-28, so appending 2026-12-29 would skip 2026-12-28"
+   "reason": "store ends 2026-12-17, not 2026-12-29, so appending 2026-12-30 would skip 2026-12-29"
   }
  }
 }
