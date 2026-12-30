@@ -22,7 +22,7 @@ const useSignals = () => { const [f, setF] = useState<SigLedger | null | undefin
 // The result card (result_card.json) is the only file that knows how many signals have matured and how many of those were right.
 // The home card reads its numbers from here, so the number a reader sees and the number in the file cannot differ. If the file is
 // missing or carries no counts, the signal line is not shown at all rather than falling back to a second, hand-kept count.
-type ResultCard = { as_of?: string; session_date?: string; scored_through?: string; total_matured?: number; total_hits?: number; total_pending?: number; min_for_verdict?: number; state?: string; method_note_ar?: string };
+type ResultCard = { as_of?: string; session_date?: string; scored_through?: string; total_matured?: number; total_hits?: number; total_pending?: number; total_unverified?: number; min_for_verdict?: number; state?: string; method_note_ar?: string; unverified_note_ar?: string };
 let PC: Promise<ResultCard | null> | null = null;
 const loadCard = (): Promise<ResultCard | null> => PC || (PC = fetch('result_card.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
 const useCard = () => { const [f, setF] = useState<ResultCard | null | undefined>(undefined); useEffect(() => { let on = true; loadCard().then(x => on && setF(x)); return () => { on = false; }; }, []); return f; };
@@ -77,18 +77,24 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   const sigPending = RC && isN(RC.total_pending) ? (RC.total_pending as number) : 0;
   const sigMin = RC && isN(RC.min_for_verdict) && (RC.min_for_verdict as number) > 0 ? (RC.min_for_verdict as number) : 30;
   const sigMethod = RC && typeof RC.method_note_ar === 'string' && RC.method_note_ar.trim() ? RC.method_note_ar : null;
+  // A COUNTED ROW NOBODY COULD RE-CHECK IS SAID OUT LOUD (main, 30 December 2026): rule 15 keeps the row in the count and
+  // reports it as unverified, and a report the reader cannot see is not a report.
+  const sigUnverified = RC && isN(RC.total_unverified) && (RC.total_unverified as number) > 0 && typeof RC.unverified_note_ar === 'string' && RC.unverified_note_ar.trim() ? RC.unverified_note_ar : null;
   // THE LINE STATES A RESULT, NOT PROGRESS (24 December 2026). «7 من 33 إشارة اتقيّمت» reads as "7 of 33 have been
   // evaluated" - a fifth of the way through - when the truth is that all 33 are scored and 7 of them were right. The one
   // number that is bad news was the one the wording buried, so the sentence now leads with how many were scored and
   // states the hit rate, and the percentage is computed from the same two counts rather than read from a third field.
-  const sigRate = sigCounted > 0 ? Math.round((sigResolved / sigCounted) * 1000) / 10 : null;
+  // NO PERCENTAGE BEFORE THE GATE (main, 30 December 2026). The card printed a rate and then, in the same block, said a
+  // rate needs thirty resolved signals - on a card holding fewer. Below the gate the count is the only number the card
+  // has a right to print, so the rate is not computed and the sentence drops the parenthetical instead of leaving "()".
+  const sigRate = sigCounted > 0 && sigCounted >= sigMin ? Math.round((sigResolved / sigCounted) * 1000) / 10 : null;
   const sigRateTxt = sigRate == null ? '' : String(sigRate).replace(/\.0$/, '') + '%';
   const sigBlock = RC === undefined ? null : !rcHasCounts
     ? <p style={{ fontSize: 13, color: '#b4bac4', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>إشارات شرارة: لسه مفيش إشارات مسجلة.</p>
     : !rcOk
     ? <p style={{ fontSize: 13, color: '#b4bac4', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>إشارات شرارة: الأرقام موجودة بس من غير تاريخ، فمش بنعرضها. رقم من غير تاريخ بيتقري كأنه النهارده.</p>
     : <div style={{ margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>
-        <p style={{ fontSize: 13, color: '#e6e9ee', margin: '0 0 2px' }}>إشارات شرارة: اتقيّمنا <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة، <bdi dir="ltr">{T(sigResolved)}</bdi> منهم طلعت صح ({sigRateTxt})</p>
+        <p style={{ fontSize: 13, color: '#e6e9ee', margin: '0 0 2px' }}>إشارات شرارة: اتقيّمنا <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة، <bdi dir="ltr">{T(sigResolved)}</bdi> منهم طلعت صح{sigRateTxt ? <> (<bdi dir="ltr">{sigRateTxt}</bdi>)</> : null}</p>
         <div style={{ ...sm, marginBottom: 6 }}>آخر تحديث للنتيجة {rcAsOf}{rcSession ? <> · آخر جلسة تداول {rcSession}</> : null}{rcScored ? <> · آخر جلسة اتقيمت {rcScored}</> : null}</div>
         <div style={{ display: 'flex', gap: 8 }}>
           <div style={box}><b style={{ ...big, color: '#25b896' }}>{T(sigWorked)}</b><span style={sm}>طلعت صح</span></div>
@@ -96,6 +102,7 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
           <div style={box}><b style={big}>{T(sigPending)}</b><span style={sm}>لسه في المدة</span></div>
         </div>
         <div style={sm}>{sigCounted < sigMin ? <>لسه بدري نحكم: محتاجين حوالي <bdi dir="ltr">{T(sigMin)}</bdi> إشارة خلص وقتها قبل ما نعرض نسبة.</> : null}</div>
+        {sigUnverified ? <div style={{ ...sm, marginTop: 4 }}>{sigUnverified}</div> : null}
         {sigMethod ? <div style={{ ...sm, marginTop: 4 }}>{sigMethod}</div> : null}
       </div>;
   if (!f || !en.length) return <section style={card} aria-label="نتيجتنا">{head}<p style={{ ...note, fontSize: 13, margin: 0 }}>لسه مفيش نطاقات متسجلة للقياس.</p>{sigBlock}<p style={note}>مش توصية بشراء أو بيع.</p></section>;

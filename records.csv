@@ -1,10 +1,10 @@
 session,symbol,exit_session,fire_close,close_h5,ret_h5,bench_ret_h5,hit,source_h5,status
-2026-11-26,ACGC,2026-12-03,14.1,-,-,-,-,"matures 2026-12-03 close (the outside close was read, but the EGX30 level for 2026-11-26 is not on hand)",pending
-2026-11-26,HRHO,2026-12-03,26.98,-,-,-,-,"matures 2026-12-03 close (the outside close was read, but the EGX30 level for 2026-11-26 is not on hand)",pending
-2026-11-26,LCSW,2026-12-03,43.34,-,-,-,-,"matures 2026-12-03 close (the outside close was read, but the EGX30 level for 2026-11-26 is not on hand)",pending
-2026-11-26,VLMRA,2026-12-03,25.9,-,-,-,-,matures 2026-12-03 close (missing: the vendor answered HTTP 404 for VLMRA.CA),pending
-2026-11-29,ELKA,2026-12-06,1.5,-,-,-,-,"matures 2026-12-06 close (the outside close was read, but the EGX30 level for 2026-11-29 is not on hand)",pending
-2026-11-29,ORHD,2026-12-06,10.88,-,-,-,-,"matures 2026-12-06 close (the outside close was read, but the EGX30 level for 2026-11-29 is not on hand)",pending
+2026-11-26,ACGC,2026-12-03,14.1,13.54,-3.97,1.19,0,"stockanalysis.com - last scored through 2026-12-03, unverified since 2026-12-30: the EGX30 level for 2026-11-26 is not on hand: the reachable history page starts on 30 November",scored_unverified
+2026-11-26,HRHO,2026-12-03,26.98,26.7,-1.04,1.19,0,"stockanalysis.com - last scored through 2026-12-03, unverified since 2026-12-30: the EGX30 level for 2026-11-26 is not on hand: the reachable history page starts on 30 November",scored_unverified
+2026-11-26,LCSW,2026-12-03,43.34,40.0,-7.71,1.19,0,"stockanalysis.com, and egyptgazette citing EGX - last scored through 2026-12-03, unverified since 2026-12-30: the EGX30 level for 2026-11-26 is not on hand: the reachable history page starts on 30 November",scored_unverified
+2026-11-26,VLMRA,2026-12-03,25.9,24.85,-4.05,1.19,0,"stockanalysis.com - last scored through 2026-12-03, unverified since 2026-12-30: no vendor carries the code today (HTTP 404); its typed close was identical to the store bar, so this row was never outside the app",scored_unverified
+2026-11-29,ELKA,2026-12-06,1.5,1.42,-5.33,0.13,0,"stockanalysis.com - last scored through 2026-12-06, unverified since 2026-12-30: the EGX30 level for 2026-11-29 is not on hand: the reachable history page starts on 30 November",scored_unverified
+2026-11-29,ORHD,2026-12-06,10.88,11.0,1.1,0.13,1,"stockanalysis.com - last scored through 2026-12-06, unverified since 2026-12-30: the EGX30 level for 2026-11-29 is not on hand: the reachable history page starts on 30 November",scored_unverified
 2026-11-30,ADIB,2026-12-07,48.47,47.7,-1.59,0.34,0,"Yahoo Finance chart API ADIB.CA, fetched 2026-12-30T07:05:40+02:00 (+0.00% against the store bar 47.7)",scored
 2026-11-30,ASCM,2026-12-07,55.0,55.0,0.0,0.34,0,"Yahoo Finance chart API ASCM.CA, fetched 2026-12-30T07:05:42+02:00 (+0.00% against the store bar 55.0)",scored
 2026-11-30,DAPH,2026-12-07,92.46,86.51,-6.44,0.34,0,"Yahoo Finance chart API DAPH.CA, fetched 2026-12-30T07:05:44+02:00 (+0.00% against the store bar 86.51)",scored
@@ -21,13 +21,13 @@ session,symbol,exit_session,fire_close,close_h5,ret_h5,bench_ret_h5,hit,source_h
 2026-12-02,ICFC,2026-12-09,27.0,29.1,7.78,-0.32,1,"Yahoo Finance chart API ICFC.CA, fetched 2026-12-30T07:05:47+02:00 (+0.00% against the store bar 29.1)",scored
 2026-12-02,IEEC,2026-12-09,0.75,0.671,-10.53,-0.32,0,"Yahoo Finance chart API IEEC.CA, fetched 2026-12-30T07:05:48+02:00 (+0.00% against the store bar 0.671)",scored
 2026-12-02,OCDI,2026-12-09,25.98,24.98,-3.85,-0.32,0,"Yahoo Finance chart API OCDI.CA, fetched 2026-12-30T07:05:51+02:00 (-0.00% against the store bar 24.98)",scored
-2026-12-06,AIH,2026-12-13,0.828,-,-,-,-,matures 2026-12-13 close (missing: the vendor answered HTTP 404 for AIH.CA),pending
+2026-12-06,AIH,2026-12-13,0.828,0.79,-4.59,-1.37,0,"stockanalysis.com - last scored through 2026-12-13, unverified since 2026-12-30: no vendor carries the code today (HTTP 404); its typed close was identical to the store bar, so this row was never outside the app",scored_unverified
 2026-12-06,ASPI,2026-12-13,0.334,0.303,-9.28,-1.37,0,"Yahoo Finance chart API ASPI.CA, fetched 2026-12-30T07:05:42+02:00 (+0.00% against the store bar 0.303)",scored
 2026-12-06,MPCO,2026-12-13,2.08,2.21,6.25,-1.37,1,"Yahoo Finance chart API MPCO.CA, fetched 2026-12-30T07:05:50+02:00 (+0.00% against the store bar 2.21)",scored
 2026-12-06,SCEM,2026-12-13,98.9,88.45,-10.57,-1.37,0,"Yahoo Finance chart API SCEM.CA, fetched 2026-12-30T07:05:52+02:00 (-0.00% against the store bar 88.45)",scored
 2026-12-07,HRHO,2026-12-14,27.3,24.41,-10.59,-3.23,0,"Yahoo Finance chart API HRHO.CA, fetched 2026-12-30T07:05:47+02:00 (-0.00% against the store bar 24.41)",scored
 2026-12-07,MPRC,2026-12-14,32.97,29.96,-9.13,-3.23,0,"Yahoo Finance chart API MPRC.CA, fetched 2026-12-30T07:05:50+02:00",scored
-2026-12-08,CIEB,2026-12-15,23.91,-,-,-,-,matures 2026-12-15 close (contested: the outside close 22.8900 and the store bar 23.1300 disagree by -1.04% on 2026-12-15),pending
+2026-12-08,CIEB,2026-12-15,23.91,22.89,-4.27,-3.08,0,"stockanalysis.com - last scored through 2026-12-15, unverified since 2026-12-30: the outside close 22.89 and the store bar 23.13 disagree by -1.04 per cent on 2026-12-15; both readings are a miss",scored_unverified
 2026-12-10,CSAG,2026-12-17,37.5,33.47,-10.75,-1.37,0,"Yahoo Finance chart API CSAG.CA, fetched 2026-12-30T07:05:43+02:00 (+0.00% against the store bar 33.47)",scored
 2026-12-10,ETRS,2026-12-17,11.61,11.14,-4.05,-1.37,0,"Yahoo Finance chart API ETRS.CA, fetched 2026-12-30T07:05:45+02:00 (+0.00% against the store bar 11.14)",scored
 2026-12-10,ZEOT,2026-12-17,13.13,12.86,-2.06,-1.37,0,"Yahoo Finance chart API ZEOT.CA, fetched 2026-12-30T07:05:53+02:00 (-0.00% against the store bar 12.86)",scored

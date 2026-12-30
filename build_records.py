@@ -35,6 +35,25 @@ except Exception:
 # the whole measure rests on that close being independent of the app. scripts/outside_closes.py now fetches it from a
 # vendor, records the symbol, the URL and the fetch time, and refuses to score a number two sources disagree about.
 # A row with no readable outside close is PENDING with the reason written on it, never scored on a guess.
+# RULE 15 (main, 30 December 2026): A REBUILD MAY NOT LOWER A PUBLISHED ACCURACY FIGURE. A row this rebuild cannot
+# verify stays counted at the value it was last scored at and is reported as unverified; it does not go back to pending.
+# The reason a figure falls is the reason this rule exists: on 30 December the count went from 33 to 26 in one rebuild
+# because a vendor was down and an index page did not reach back far enough, and a card that reports its own uptime as
+# accuracy is worse than a card that reports nothing. Two sources, in order: fairvalue/scored_unverified.json carries the
+# rows whose outside read no longer exists at all, with the source and the session each value came from, and the
+# records.csv this script is about to overwrite carries every row it scored last time.
+UNVER_PATH = os.path.join(repo, 'fairvalue', 'scored_unverified.json')
+try:
+    UNVER = (json.load(open(UNVER_PATH, encoding='utf-8')) or {}).get('rows') or {}
+except Exception:
+    UNVER = {}
+PREV = {}
+try:
+    for _r in csv.DictReader(open(os.path.join(out, 'records.csv'), encoding='utf-8')):
+        if _r.get('status') in ('scored', 'scored_unverified') and (_r.get('close_h5') or '-') != '-':
+            PREV['%s|%s' % (_r.get('session'), _r.get('symbol'))] = _r
+except Exception:
+    PREV = {}
 OUTSIDE_PATH = os.path.join(repo, 'fairvalue', 'outside_closes.json')
 try:
     OUTSIDE = (json.load(open(OUTSIDE_PATH, encoding='utf-8')) or {}).get('rows') or {}
@@ -128,6 +147,18 @@ for day in sorted(fires):
         # dates and the ledger keeps the explanation.
         def _pend(why):
             tail = 'matures %s close' % mat if mat else 'matures no session the calendar holds'
+            key = '%s|%s' % (day, code)
+            keep = UNVER.get(key)
+            if keep:
+                return [day, code, mat or '', fc, keep['close_h5'], keep['ret_h5'], keep['bench_ret_h5'], keep['hit'],
+                        '%s - last scored through %s, unverified since %s: %s'
+                        % (keep.get('source') or 'outside source', keep.get('last_verified_through') or '?',
+                           keep.get('unverified_since') or '?', keep.get('why') or why), 'scored_unverified']
+            prev = PREV.get(key)
+            if prev:
+                return [day, code, mat or '', fc, prev['close_h5'], prev['ret_h5'], prev['bench_ret_h5'], prev['hit'],
+                        '%s - last scored, unverified at this rebuild: %s'
+                        % (prev.get('source_h5') or 'outside source', why), 'scored_unverified']
             return [day, code, mat or '', fc, '-', '-', '-', '-', tail + (' (%s)' % why if why else ''), 'pending']
         if not (e and e.get('status') == 'ok'):
             if e is None:
@@ -165,9 +196,11 @@ with open(path, 'w', encoding='utf-8', newline='') as f:
                 'source_h5', 'status'])
     w.writerows(rows)
 
-scored = [r for r in rows if r[9] == 'scored']
+scored = [r for r in rows if r[9] in ('scored', 'scored_unverified')]
+unverified = [r for r in rows if r[9] == 'scored_unverified']
 hits = sum(1 for r in scored if r[7] == 1)
-print('fires:', len(rows), '| scored:', len(scored), '| hits:', hits, '| pending:', len(rows) - len(scored))
+print('fires:', len(rows), '| scored:', len(scored), '| of them unverified:', len(unverified), '| hits:', hits,
+      '| pending:', len(rows) - len(scored))
 for day in sorted(fires):
     print(' ', day, len(fires[day]), ' '.join(sorted(fires[day])))
 print('wrote', path)

@@ -38,7 +38,12 @@ if not flow_stocks:
     sys.exit(1)
 events_today = sum(1 for s in flow_stocks.values() if isinstance(s, dict) and s.get('fired'))
 
-scored = [r for r in rows if r['status'] == 'scored']
+# RULE 15 (main, 30 December 2026): A REBUILD MAY NOT LOWER A PUBLISHED ACCURACY FIGURE. A row the rebuild cannot
+# verify stays counted at the value it was last scored at and is reported as unverified, so it is in `scored` and also
+# in `unverified`. The two lists are different questions: `scored` is what the rate is measured on, `unverified` is how
+# much of that measure rests on a read nobody could repeat today.
+scored = [r for r in rows if r['status'] in ('scored', 'scored_unverified')]
+unverified = [r for r in rows if r['status'] == 'scored_unverified']
 pending = [r for r in rows if r['status'] == 'pending']
 unscorable = [r for r in rows if r['status'].startswith('unscorable')]
 
@@ -64,7 +69,15 @@ median_excess = round(statistics.median(excess), 2)
 #   ENTERED, one miss: ETRS, whose 2026-12-28 maturity could not be scored before because no EGX30 level existed for it.
 # So the count fell by seven and the rate rose from 21.21 to 23.08 per cent because the row that left included the one
 # hit. That is the data moving, not the test being bent: no threshold, tolerance or definition was touched.
-EXPECTED = {'matured': 26, 'hits': 6, 'mean': -3.02, 'median': -3.1}
+# 26/6 -> 34/7 ON 30 DECEMBER 2026, LATER THE SAME DAY, BY RULE 15. The 26/6 above was the demoted figure and it was
+# the wrong one to publish: eight rows that had been scored went back to pending because a vendor answered 404 or an
+# index page did not reach back to 26 and 29 November, and a published accuracy figure fell because of uptime. Those
+# eight now carry status scored_unverified in records.csv, at the values they were last scored at, with the source and
+# the session on every row (fairvalue/scored_unverified.json holds them and build_records.py refuses to demote a scored
+# row again). Seven of the eight are misses and one, ORHD, is the hit, so the count rises by eight and the rate falls
+# from 23.08 to 20.59 per cent - the rate falls because the number it replaced was measured on a ledger with eight rows
+# missing, not because anything about the test moved.
+EXPECTED = {'matured': 34, 'hits': 7, 'mean': -3.2, 'median': -3.38}
 got = {'matured': len(scored), 'hits': hits, 'mean': mean_excess, 'median': median_excess}
 
 
@@ -186,18 +199,11 @@ else:
     _pending_clause_ar = 'باقي %d %s، ولسه ما كملش خمس جلسات بعد إشارته' % (len(pending), _pl)
 _pending_tail_ar = (' ' + _pending_clause_ar + '.') if pending else ' ومفيش إشارة مستنية دلوقتي.'
 
-# A READER WHO SAW THE OLD CARD MUST NOT HAVE TO ASK WHY THE NUMBER MOVED (main, 30 December 2026). 33 was the figure
-# this card published until 30 December, when the ledger stopped counting rows whose outside read did not exist. While
-# the count is still below it and rows are waiting on a read, the note says why it moved and that it climbs back; once
-# the reads land and the count passes 33 the sentence stops, because the change it describes is over.
-LAST_PUBLISHED_MATURED = 33
-_moved_note_ar = ''
-if len(scored) < LAST_PUBLISHED_MATURED and _stuck:
-    _rows_ar = lambda n: 'صفوف' if 3 <= n <= 10 else 'صف'
-    _moved_note_ar = (' العد نزل من %d لـ%d لأن %d %s ملهاش قراءة إقفال من برّه التطبيق خرجوا من العد بدل ما '
-                      'يتحسبوا كأن ليهم قراءة، وهيرجع يطلع لما %d صف مستحق تتوفر قراءتهم.'
-                      % (LAST_PUBLISHED_MATURED, len(scored), LAST_PUBLISHED_MATURED - len(scored),
-                         _rows_ar(LAST_PUBLISHED_MATURED - len(scored)), len(_stuck)))
+# THE CARD DOES NOT ANNOUNCE THAT ITS OWN NUMBER WENT DOWN (main, 30 December 2026). Until today this block wrote a
+# sentence saying the count had fallen from 33 to 26 and why. It was true and it was still the wrong thing to print: a
+# card whose job is to be trusted cannot open by telling the reader its own measure shrank, and the sentence existed to
+# explain a fall that rule 15 now forbids. The rows that fell are back, so there is nothing to explain, and the block is
+# gone rather than left dormant behind a condition that can no longer be true.
 
 # as_of is when this card was written, so it is this run's clock, stamped on the offset the flow file was written on.
 try:
@@ -229,7 +235,10 @@ MIN = 30
 # would print "too early to judge, we need 30" directly above a count of 33 - two numbers on one box that disagree, on the
 # card whose whole job is to be trusted. One comparison now feeds the state, the rate and the sentence.
 _verdict = len(scored) >= MIN
-_rate = round(100 * hits / len(scored), 2) if scored else None
+# A PERCENTAGE BEFORE THE GATE IS A NUMBER WITH NO VERDICT BEHIND IT (main, 30 December 2026). The card printed 23.1%
+# and then, three lines later, said thirty resolved signals are needed before showing a rate - on a card holding 26.
+# Below the gate there is no rate to print, so the field is omitted and the count carries the card alone.
+_rate = round(100 * hits / len(scored), 2) if (scored and _verdict) else None
 # scored_through is the last exit session actually scored, read from records.csv. The column does not exist in the file
 # today, so the key is omitted rather than filled with a date nothing supports: a card that names a session no row
 # carries is the fault this generator was written to stop.
@@ -243,11 +252,15 @@ card = {
     'events_today_note_ar': events_note_ar,
     'total_matured': len(scored),
     'total_hits': hits,
+    'total_unverified': len(unverified),
+    'unverified_note_ar': ('%d من الـ%d صف محسوبين على آخر قيمة اتقروا عليها قبل كده: المصدر اللي قرينا منه الإقفال مش '
+                           'رادّ النهاردة أو مستوى المؤشر للسنة اللي بدأت منها الإشارة مش متاح، فالصف متعلّم إنه غير '
+                           'متحقق بدل ما يخرج من العد.' % (len(unverified), len(scored))) if unverified else '',
     'hit_rate_total': _rate,
     'mean_excess_pct': mean_excess,
     'median_excess_pct': median_excess,
     'total_pending': len(pending),
-    'pending_note_ar': _pending_clause_ar + '.' + _moved_note_ar,
+    'pending_note_ar': _pending_clause_ar + '.',
     'total_unscorable': len(unscorable),
     'unscorable_note_ar': 'يوم 29 نوفمبر مفيش ملف Flow منشور، فمتسجل «مجهول» مش صفر، ومش داخل في العد.',
     'min_for_verdict': MIN,
