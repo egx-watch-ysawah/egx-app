@@ -15,6 +15,7 @@ import { SIX, SummaryWorry } from './fv6';
 import { FAIR6, FairInline } from './ui2026/FairSix';
 import { jumpWhen } from './idx';
 import { WIDE } from './wide';
+import { withTap } from './tapcut';
 
 const iso = (t: string) => '\u2066' + t + '\u2069';
 const PER: any = { CLHO: { lab: '6 شهور', until: '30 يونيو 2026', fac: 1, mult: 'ستة شهور' }, EGAL: { lab: 'سنة مالية 2025/26', until: '30 يونيو 2026', fac: 1, mult: 'سنة كاملة', ttl: 'سنة مالية 2025/26' } };
@@ -130,7 +131,11 @@ function techItems(s: any): Item[] {
     mean: 'كام في المية اتغير سعر الإقفال في آخر شهر وآخر 3 شهور.',
     effect: 'ده وصف للي حصل، مش للي جاي. مثلًا لو الـ3 شهور سلبية والشهر الأخير أحسن، ممكن تكون بداية تعافي، بس لسه محتاجة تتأكد.'
   });
-  return o;
+  // Rule 2 on the tab a reader meets first. These eight figures are computed here and stored in no file, so they carry
+  // no tap_ar from scripts/apply_fin_arrows.py and printed their mean and effect as two paragraphs under the value.
+  // Each one now carries the same three one-line answers, cut from its own text by tapcut.ts - nothing invented, and
+  // a figure whose text states no comparison says so in one line. An item that already carries tap_ar keeps it.
+  return o.map(withTap);
 }
 
 function techSummary(s: any): string {
