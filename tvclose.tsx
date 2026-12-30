@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { buildStock, strengthOf } from './clientidx';
 import { isTradingDay } from './feed';
+import { loadStoreIndex } from './storeindex';
 // tv_close_rows.json (data engineer): after 15:20 Cairo the TradingView scan counts as the close until the Starta bar for the same date arrives.
 // rows[code] = {session_date, open, high, low, close, prev_close, chg_pct, volume, stamp_utc, confirmed, status:'pending_starta', volume_basis:'tv_not_final'}.
 // When Starta's bar arrives the row disappears and reconcile = {date, closes_differ:[{code, tv_close, starta_close, diff_pct}]} says what differed.
@@ -13,6 +14,41 @@ export const TV_CLOSE_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/
 // name the cut date simply hid on GSSC. idx/source_status.json is written by the fetch that knows when the source last
 // answered, so it is the single source, read once per page load and cached for the session.
 export const SOURCE_STATUS_URL = 'idx/source_status.json';
+// THE COUNT IS A FACT ABOUT THE LAYER, NOT ABOUT THE STOCK (main, 30 December 2026). Counting the sessions since the cut
+// off each card's own series told three cards three different stories - 23, 22 and 13 on one page load - and no reader
+// reads that as "each stock has its own history"; he reads it as the app not agreeing with itself. A stock with a hole in
+// its series still lives in the same market, so the count comes from the market's own session list (store/index.json's
+// as_of_max) and every card computes it with this one function.
+let _mktCache: string | null | undefined;
+let _mktPromise: Promise<string | null> | null = null;
+export function useMarketSession(): string | null {
+  const [m, setM] = useState<string | null>(_mktCache === undefined ? null : _mktCache);
+  useEffect(() => {
+    if (_mktCache !== undefined) { setM(_mktCache); return; }
+    if (!_mktPromise) {
+      _mktPromise = loadStoreIndex()
+        .then((si: any) => { const v = si && typeof si.as_of_max === 'string' ? si.as_of_max.slice(0, 10) : null; _mktCache = v; return v; })
+        .catch(() => { _mktCache = null; return null; });
+    }
+    _mktPromise.then((v: string | null) => setM(v));
+  }, []);
+  return m;
+}
+// Trading sessions strictly after `cut` and up to and including `through`, off the one holiday list the whole app uses.
+export function sessionsSinceCut(cut: string, through: string): number | null {
+  const a = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(cut || ''));
+  const b = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(through || ''));
+  if (!a || !b) return null;
+  let d = new Date(Date.UTC(+a[1], +a[2] - 1, +a[3]));
+  const end = new Date(Date.UTC(+b[1], +b[2] - 1, +b[3]));
+  if (isNaN(+d) || isNaN(+end) || end <= d) return null;
+  let n = 0;
+  while (d < end) {
+    d = new Date(d.getTime() + 86400000);
+    if (isTradingDay(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate())) n++;
+  }
+  return n;
+}
 let _cutCache: string | null | undefined;
 let _cutPromise: Promise<string | null> | null = null;
 export function useOfficialCut(): string | null {
@@ -161,6 +197,7 @@ export function TvDiffNote({ d }: { d: { date: string; scan: number; store: numb
 // passed since. It never blames the source and it claims nothing about the band's base.
 export function TvReconNote({ rc, bars, officialDate }: { rc: any; bars?: any[][]; officialDate?: string | null }) {
   const cut = useOfficialCut();
+  const market = useMarketSession();
   if (!rc || rc.reconciled !== false) return null;
   const L = rc.last;
   // A comparison between the store and its own source is not a comparison, and its difference count is not a number a
@@ -173,7 +210,7 @@ export function TvReconNote({ rc, bars, officialDate }: { rc: any; bars?: any[][
   // the computed cut date first, the page's own field only as a fallback: one answer, the same on every card
   const offSrc = String(cut || officialDate || '');
   const off = isYmd(offSrc) ? offSrc : '';
-  const n = off && Array.isArray(bars) ? bars.filter((b: any) => Array.isArray(b) && String(b[0]) > off).length : null;
+  const n = off ? sessionsSinceCut(off, String(market || '')) : null;
   return <p className="eg-note" data-tv-recon="1" role="status" style={{ margin: '8px 0', color: '#b4bac4', lineHeight: 1.9 }}>مفيش مقارنة بين مصدرين في التشغيل ده: الطبقة الرسمية للإقفالات مقفولة عندنا{off ? <>, وآخر إقفال رسمي عندنا <bdi>{dmAr(off)}</bdi>{n != null ? <>, وعدّت من ساعته <bdi>{n}</bdi> جلسة</> : null}</> : null}. الأسعار والمضاعفات من TradingView، وأرقام القوائم من آخر إفصاح منشور بتاريخه.</p>;
 }
 
