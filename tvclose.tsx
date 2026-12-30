@@ -128,17 +128,27 @@ export function TvDiffNote({ d }: { d: { date: string; scan: number; store: numb
 // A run that reconciled nothing says so, and names the last session it did reconcile with its result. The file used to
 // reprint the newest ledger entry in the shape of a current one, so a reader saw a reconcile block that described no
 // session at all (17 Dec 2026).
-export function TvReconNote({ rc }: { rc: any }) {
+// THE COMPARISON BLOCK MAY NOT DATE ITSELF THIRTEEN DAYS BACK UNDER A CURRENT PRICE (main, 30 December 2026). This note
+// used to print the last recorded comparison's date whenever a run reconciled nothing - and after 16 December it always
+// reconciled nothing, because the second source (the official layer) is closed by our own decision, so there is nothing
+// left to compare TradingView against. The page then carried «آخر مقارنة اتسجلت: إقفال 16/12» under a 29/12 price: a
+// sentence admitting staleness in the middle of the page whose job is the comparison. There is nothing to refresh - a
+// comparison needs a second source and we retired it - so the block says what is true, computed from the store the page
+// already holds: the official layer is closed by our choice, the last official close is this session, and N sessions have
+// passed since. It never blames the source and it claims nothing about the band's base.
+export function TvReconNote({ rc, bars, officialDate }: { rc: any; bars?: any[][]; officialDate?: string | null }) {
   if (!rc || rc.reconciled !== false) return null;
   const L = rc.last;
   // A comparison between the store and its own source is not a comparison, and its difference count is not a number a
   // reader should carry. On 16 December 2026 the build compared the 15:26:55 scan with the bar it had itself written
   // from the same TradingView feed, and the page printed "51 فرق" as if it were a disagreement between two sources
   // (main, 21 December: a true number in the wrong slot). The record stays in the file with its uncorroborated flag;
-  // the page prints the counts only for a comparison that actually had two sources, and otherwise says there has not
-  // been one yet.
+  // the page prints the counts only for a comparison that actually had two sources.
   const two = !!L && L.corroborated === true;
-  return <p className="eg-note" data-tv-recon="1" role="status" style={{ margin: '8px 0', color: '#b4bac4', lineHeight: 1.9 }}>مفيش جلسة اتقارنت في التشغيل ده.{L && isYmd(L.date) ? (two ? <> آخر مقارنة بين مصدرين: إقفال {dmAr(L.date)}، {L.compared} سهم، {L.differ} فرق{L.store_source ? '، والمتجر على ' + L.store_source : ''}.</> : <> آخر مقارنة اتسجلت: إقفال {dmAr(L.date)}{L.store_source ? '، والمتجر على ' + L.store_source : ''}، فالمصدر واحد، ومفيش مقارنة بين مصدرين لسه.</>) : ' مفيش مقارنة سابقة مسجلة.'}</p>;
+  if (two) return <p className="eg-note" data-tv-recon="1" role="status" style={{ margin: '8px 0', color: '#b4bac4', lineHeight: 1.9 }}>آخر مقارنة بين مصدرين: إقفال {dmAr(L.date)}، {L.compared} سهم، {L.differ} فرق{L.store_source ? '، والمتجر على ' + L.store_source : ''}.</p>;
+  const off = isYmd(String(officialDate || '')) ? String(officialDate) : '';
+  const n = off && Array.isArray(bars) ? bars.filter((b: any) => Array.isArray(b) && String(b[0]) > off).length : null;
+  return <p className="eg-note" data-tv-recon="1" role="status" style={{ margin: '8px 0', color: '#b4bac4', lineHeight: 1.9 }}>مفيش مقارنة بين مصدرين في التشغيل ده: الطبقة الرسمية للإقفالات مقفولة عندنا{off ? <>, وآخر إقفال رسمي عندنا <bdi>{dmAr(off)}</bdi>{n != null ? <>, وعدّت من ساعته <bdi>{n}</bdi> جلسة</> : null}</> : null}. الأسعار والمضاعفات من TradingView، وأرقام القوائم من آخر إفصاح منشور بتاريخه.</p>;
 }
 
 // Youssef's source-finality rule, and it is about the SOURCE's claim and not about what to call the price: a TradingView close taken
