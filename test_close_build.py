@@ -5,6 +5,23 @@ sys.path.insert(0, 'scripts')
 from zoneinfo import ZoneInfo
 import final_close_rule as F, close_build_gate as G
 bad = 0
+# THE SUMMARY LINE CARRIES THE SKIPS (main, 30 December 2026). A suite that ends «ALL PASS» with seven SKIPs reads as
+# green, and seven fixtures pinned to 2026-12-02 will keep skipping until somebody re-pins them: 89 PASS and 7 SKIP is
+# not the same result as 96 and 0, and the difference has to be in the line a reader takes away. This wraps print so the
+# last line can say both numbers without every SKIP site carrying a counter.
+import builtins as _bi
+_COUNT = {'PASS': 0, 'FAIL': 0, 'SKIP': 0}
+_print = _bi.print
+
+
+def print(*a, **k):
+    if a and isinstance(a[0], str):
+        for _key in _COUNT:
+            if a[0].startswith(_key + ' '):
+                _COUNT[_key] += 1
+                break
+    _print(*a, **k)
+
 # Two gates, one file. --side data runs only the assertions that read data files, --side card only the ones that read
 # rendered card or page text, so a card assertion can never hold the data commit: close-build step 6 commits and pushes
 # the data first, and step 7 then runs the card gate against a tree whose data is already on main. No flag runs every
@@ -835,4 +852,6 @@ t('PS4 and the peer multiple it collided with is untouched, never rewritten to t
 t('PS5 the plan row moves with the card, so the card, the plan row and the gate cannot disagree',
   json.load(open(_d22 + '/fairvalue/ranges.json'))['rows']['TSTX']['price'] == 2.87
   and json.load(open(_d22 + '/fairvalue/ranges.json'))['rows']['TSTX']['price_date'] == '2026-12-27')
-print('FAILED %d' % bad if bad else 'ALL PASS'); sys.exit(1 if bad else 0)
+_asserts = _COUNT['PASS'] + _COUNT['FAIL']
+print(('FAILED %d of %d assertions, %d skipped' % (max(bad, _COUNT['FAIL']), _asserts, _COUNT['SKIP'])) if bad
+      else ('ALL PASS: %d assertions, %d skipped' % (_COUNT['PASS'], _COUNT['SKIP']))); sys.exit(1 if bad else 0)
