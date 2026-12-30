@@ -174,7 +174,9 @@ export function CardFace({ f, d, price, pdt, capRec, head, foot }: {
         more than twice the range high, and LegacyFinal6 withholds the range and the bar on that flag. The face drew
         them anyway. The flag is honoured HERE, inside the face, rather than by routing the card to the legacy render,
         so the card keeps its face and loses only the range. */}
-    {holdNo ? null : <div className="fc-band" data-face-band="1">
+    {/* A WITHHELD BAND SAYS WHY IT IS WITHHELD (31 December 2026). The legacy card prints the reason in the same
+        words; a band that disappears without one is the same fault as a section that vanishes. */}
+    {holdNo ? <p className="dc-ft" data-face-held="1">{T('السعر بعيد عن النطاق المحسوب بأكتر من 100%، فالنطاق مش بنعرضه لسهم ' + String((d && (d.name_ar || d.code)) || f.code) + '، ومفيش مقارنة بالشركات المشابهة نقدر نعرضها.')}</p> : <div className="fc-band" data-face-band="1">
       <div className="fc-bt">{b.title}<Arrow rec={{ why: { band: b.why } }} limb="band" /></div>
       <div className="fc-track" role="img" aria-label={'السعر ' + f2(price) + ' بين تقديرين'}>
         {b.bands.map((z, i) => <span key={i} className={'fc-z fc-z' + z.tone} style={{ left: X(z.low) + '%', width: Math.max(2, X(z.high) - X(z.low)) + '%' }} />)}
