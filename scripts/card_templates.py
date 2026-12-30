@@ -973,6 +973,41 @@ if __name__ == '__main__':
         print('refusing to write %s: %d row(s) lose slots with no cause and no missing branch, %d of them regressions (%s)'
               % (tgt, len(unexplained) + len(regressed), len(regressed),
                  ' '.join(r[0] for r in regressed + unexplained)))
+        # A REFUSED WRITE LEAVES NO TRACE ANYWHERE (main, 30 December 2026). The refusal is printed to a CI log, and a
+        # log is not a record: nothing in the tree said the generator had refused, for how long, or on what. This file is
+        # written by the refusal path and by nothing else, always with its counts and its reason, never empty, so the
+        # next reader gets the answer from the repository instead of from a run that has already been discarded.
+        try:
+            import datetime as _dt
+            _rec = {
+                'schema': 1,
+                'generated_at': _dt.datetime.now(_dt.timezone.utc).astimezone().isoformat(timespec='seconds'),
+                'writer': 'scripts/card_templates.py',
+                'refused': True,
+                'counts': {'explained': len(explained), 'regressed': len(regressed),
+                           'unresolved': len(unresolved), 'unexplained': len(unexplained)},
+                'rows_losing_slots': len(falls),
+                'regressed_codes': [r[0] for r in regressed],
+                'unexplained_codes': [r[0] for r in unexplained],
+                'unresolved_codes': [r[0] for r in unresolved],
+                'reason': ('%d row(s) lose slots with no cause and no missing branch, %d of them regressions'
+                           % (len(unexplained) + len(regressed), len(regressed))),
+                'refused_write_to': tgt,
+            }
+            try:
+                _prev = json.load(open(tgt, encoding='utf8'))
+                _rec['last_written_for'] = _prev.get('written_for')
+                _rec['last_writer'] = _prev.get('writer')
+            except Exception:
+                _rec['last_written_for'] = None
+                _rec['last_writer'] = None
+            _outp = os.path.join(root, 'fairvalue', 'card_templates_refusal.json')
+            with open(_outp, 'w', encoding='utf8') as _fh:
+                json.dump(_rec, _fh, ensure_ascii=False, indent=1)
+                _fh.write('\n')
+            print('refusal recorded in %s' % _outp)
+        except Exception as _e:
+            print('::warning:: could not record the refusal: %s' % _e)
         raise SystemExit(1)
     json.dump(out, open(tgt, 'w'), ensure_ascii=False, indent=1)
     r = out['rows']; sl = {}
