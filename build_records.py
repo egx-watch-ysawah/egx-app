@@ -27,86 +27,27 @@ IDX = {
     '2026-12-13': 50116.52, '2026-12-14': 49667.14, '2026-12-15': 49651.46, '2026-12-17': 50029.36,
     '2026-12-21': 50414.01,
 }
-# the fifth session after each fire session, and the outside close read for it: (close, source, note)
-H5 = {
-    '2026-11-26': ('2026-12-03', {
-        'ACGC': (13.54, 'stockanalysis.com'),
-        'HRHO': (26.70, 'stockanalysis.com'),
-        'LCSW': (40.00, 'stockanalysis.com + egyptgazette citing EGX'),
-        'VLMRA': (24.85, 'stockanalysis.com'),
-    }),
-    '2026-11-29': ('2026-12-06', {
-        'ELKA': (1.42, 'stockanalysis.com'),
-        'ORHD': (11.00, 'stockanalysis.com'),
-    }),
-    '2026-11-30': ('2026-12-07', {
-        'ADIB': (47.70, 'stockanalysis.com + firstbankeg.com'),
-        'ASCM': (55.00, 'stockanalysis.com'),
-        'DAPH': (86.51, 'stockanalysis.com'),
-        'EFID': (20.80, 'stockanalysis.com'),
-        'FWRY': (18.50, 'stockanalysis.com'),
-        'HDBK': (100.39, 'stockanalysis.com'),
-        'ISMA': (20.61, 'stockanalysis.com'),
-        'MOED': (0.516, 'stockanalysis.com statistics page'),
-        'OBRI': (22.63, 'stockanalysis.com'),
-        'RAYA': (6.41, 'stockanalysis.com'),
-        'TMGH': (89.89, 'stockanalysis.com (investing.com prints 88.30, still a hit)'),
-    }),
-    '2026-12-01': ('2026-12-08', {
-        'AIFI': (2.61, 'stockanalysis.com as ALRA'),
-        'CSAG': (35.00, 'stockanalysis.com quote page'),
-    }),
-    '2026-12-02': ('2026-12-09', {
-        'ICFC': (29.10, 'stockanalysis.com'),
-        'IEEC': (0.67, 'stockanalysis.com'),
-        'OCDI': (24.98, 'stockanalysis.com'),
-    }),
-}
-PENDING_H5 = {
-    '2026-12-06': '2026-12-13', '2026-12-07': '2026-12-14', '2026-12-08': '2026-12-15', '2026-12-10': '2026-12-17',
-    '2026-12-14': '2026-12-21',
-    # THE SIX FIRES AFTER 14 DECEMBER (28 December 2026). Without an entry here the writer marks the row pending and
-    # writes 'matures None close', and the card then prints a maturity date of None: a sentence that says nothing, on the
-    # one line whose job is to say when the count will move. Each date is the fifth trading session after its fire, from
-    # the same calendar the store uses (egx_holidays.json, Sunday to Thursday).
-    '2026-12-21': '2026-12-28',   # ETRS, matures at today's close
-    '2026-12-22': '2026-12-29',   # COSG, KABO, NCCW
-    '2026-12-27': '2027-01-03',   # BONY, ELEC
-}
+# THE OUTSIDE CLOSES ARE READ, NOT TYPED (main, 30 December 2026). This file used to carry H5: 33 rows of
+# (close, 'stockanalysis.com'), each one a number a person had read off a page. A typed close is the same fault as a
+# typed price - it exists because somebody put it there, and no run can reproduce it - and it is worse here, because
+# the whole measure rests on that close being independent of the app. scripts/outside_closes.py now fetches it from a
+# vendor, records the symbol, the URL and the fetch time, and refuses to score a number two sources disagree about.
+# A row with no readable outside close is PENDING with the reason written on it, never scored on a guess.
+OUTSIDE_PATH = os.path.join(repo, 'fairvalue', 'outside_closes.json')
+try:
+    OUTSIDE = (json.load(open(OUTSIDE_PATH, encoding='utf-8')) or {}).get('rows') or {}
+except Exception:
+    OUTSIDE = {}
+# THE MATURITY IS COMPUTED, NOT A TYPED CALENDAR (main, 30 December 2026). This was PENDING_H5: five entries, then a
+# block added on 28 December when the card printed «مatures None close» - a sentence with a hole where the date goes - for
+# the six fires nobody had typed. A fire the table did not name stayed dateless however many sessions passed. The
+# calendar is in the store: the fifth session after the fire is the date the signal matures. A fire too recent to have
+# five sessions behind it has no date yet, which is a real state, and score.py already prints it as "not yet five
+# sessions in" instead of inventing a session nobody has announced.
 # One fire the app's own files disagree about: VLMRA's flow_combo lists 2026-11-26 as an A+B+C day, and the publisher's
 # rebuild from the same files does not carry it. Kept, flagged, and reported as a dispute rather than silently dropped.
 DISPUTED = {('2026-11-26', 'VLMRA')}
 
-# FIVE SESSIONS THE LEDGER WAS NEVER GIVEN AN OUTSIDE CLOSE FOR (24 December 2026). The eleven rows below were produced
-# by this writer from the flow files the whole time and marked pending, not missing: H5 had no entry for their fire
-# session, so there was no fifth-session close it could name a source for. The closes are the reviewer's, scored from
-# stockanalysis.com like every entry above, and the two notes carried in the source string are the two disagreements
-# that were reported with them: ASPI's store bar is 0.303 against 0.30 printed (rounding, still a miss), and CIEB's
-# store bar says 23.13 for the session stockanalysis prints 22.89 for (about 1 per cent, still a miss either way).
-H5.update({
-    '2026-12-06': ('2026-12-13', {
-        'AIH': (0.79, 'stockanalysis.com'),
-        'ASPI': (0.30, 'stockanalysis.com (the store bar is 0.303 for the same session: rounding, still a miss)'),
-        'MPCO': (2.21, 'stockanalysis.com'),
-        'SCEM': (88.45, 'stockanalysis.com'),
-    }),
-    '2026-12-07': ('2026-12-14', {
-        'HRHO': (24.41, 'stockanalysis.com'),
-        'MPRC': (29.96, 'stockanalysis.com'),
-    }),
-    '2026-12-08': ('2026-12-15', {
-        'CIEB': (22.89, 'stockanalysis.com (the store bar says 23.13 for the same session: about 1 per cent, and still a '
-                        'miss at -3.26% against -3.08%)'),
-    }),
-    '2026-12-10': ('2026-12-17', {
-        'CSAG': (33.47, 'stockanalysis.com'),
-        'ETRS': (11.14, 'stockanalysis.com'),
-        'ZEOT': (12.86, 'stockanalysis.com'),
-    }),
-    '2026-12-14': ('2026-12-21', {
-        'AIFI': (2.80, 'stockanalysis.com'),
-    }),
-})
 
 # A FIRE CLOSE THE STORE CANNOT SUPPORT. MPRC's store series stops at 10 December and its 7 December bar is the
 # double-adjusted print (39.12), so a return computed off it would be about -23 per cent where the reviewer's -9.13 is
@@ -128,6 +69,14 @@ for p in glob.glob(os.path.join(repo, 'store', '*.json')):
         sess.add(b[0])
 sess = sorted(sess)
 pos = {d: i for i, d in enumerate(sess)}
+
+
+def maturity(day):
+    """The fifth session after the fire, read off the app's own session calendar; None when it has not happened."""
+    i = pos.get(day)
+    if i is None:
+        return None
+    return sess[i + 5] if i + 5 < len(sess) else None
 
 
 def fire_close(code, day):
@@ -168,18 +117,34 @@ for day in sorted(fires):
             note = 'fire disputed: flow_combo lists this date, the publisher\'s rebuild from the same files does not'
         else:
             note = ''
-        if day in H5:
-            h5date, closes = H5[day]
-            if code not in closes:
-                raise SystemExit('no outside close recorded for %s %s (h5 %s)' % (code, day, h5date))
-            close, src = closes[code]
-            ret = (close / fc - 1) * 100 if fc else None
-            bench = (IDX[h5date] / IDX[day] - 1) * 100
-            hit = 1 if (ret is not None and ret > 0 and ret > bench) else 0
-            rows.append([day, code, h5date, fc, close, round(ret, 2), round(bench, 2), hit, src, 'scored'])
-        else:
-            mat = PENDING_H5.get(day)
-            rows.append([day, code, mat or '', fc, '-', '-', '-', '-', 'matures %s close' % mat, 'pending'])
+        mat = maturity(day)
+        e = OUTSIDE.get('%s|%s' % (code, mat)) if mat else None
+        # A ROW IS SCORED ON AN OUTSIDE CLOSE THAT WAS READ AND NOT CONTESTED, AND NOTHING ELSE (main, 30 December 2026).
+        # Three ways to stay pending, each carrying its own reason: no outside close was read for it, two sources
+        # disagree about it, or the benchmark it is measured against is not there. The reason is appended to the same
+        # 'matures DATE close' text the card parses its pending dates out of, so the sentence a reader sees keeps its
+        # dates and the ledger keeps the explanation.
+        def _pend(why):
+            tail = 'matures %s close' % mat if mat else 'matures no session the calendar holds'
+            return [day, code, mat or '', fc, '-', '-', '-', '-', tail + (' (%s)' % why if why else ''), 'pending']
+        if not (e and e.get('status') == 'ok'):
+            if e is None:
+                rows.append(_pend('no outside close read yet'))
+            else:
+                rows.append(_pend('%s: %s' % (e.get('status'), e.get('why') or '')))
+            continue
+        if not (day in IDX and mat in IDX):
+            rows.append(_pend('the outside close was read, but the EGX30 level for %s is not on hand'
+                              % (day if day not in IDX else mat)))
+            continue
+        close = e['close']
+        src = '%s %s, fetched %s' % (e.get('source') or 'outside source', e.get('symbol') or '', e.get('fetched_at') or '')
+        if e.get('delta_vs_store_pct') is not None:
+            src += ' (%+.2f%% against the store bar %s)' % (e['delta_vs_store_pct'], e.get('store_close'))
+        ret = (close / fc - 1) * 100 if fc else None
+        bench = (IDX[mat] / IDX[day] - 1) * 100
+        hit = 1 if (ret is not None and ret > 0 and ret > bench) else 0
+        rows.append([day, code, mat, fc, close, round(ret, 2), round(bench, 2), hit, src, 'scored'])
 
 _seen = {(r[0], r[1]) for r in rows}
 _stale = sorted(k for k in FIRE_OVERRIDE if k not in _seen)
