@@ -45,40 +45,78 @@ def store_session(root):
 
 
 def blessed_session(root):
+    """(session, marker, why-not) - the marker's session whether or not it says checked."""
     p = os.path.join(root, 'fairvalue', 'data_publish.json')
     if not os.path.exists(p):
-        return None, 'fairvalue/data_publish.json is missing'
+        return None, None, 'fairvalue/data_publish.json is missing'
     d = _load(p)
-    if not d.get('checked'):
-        return None, 'fairvalue/data_publish.json is not checked (%r)' % (d.get('checked'),)
     s = str(d.get('session') or '')
     if not s:
-        return None, 'fairvalue/data_publish.json carries no session'
-    return s, ''
+        return None, d, 'fairvalue/data_publish.json carries no session'
+    return s, d, ''
+
+
+INFLIGHT_LIMIT_H = 6
+
+
+def marker_age_note(root):
+    """How long the marker has said unchecked HERE, and what that means in this checkout."""
+    p = os.path.join(root, 'fairvalue', 'data_publish.json')
+    try:
+        import time
+        mins = int(max(0.0, time.time() - os.path.getmtime(p)) // 60)
+    except Exception:
+        return 0, 'the marker\'s age could not be read here'
+    if mins < 2:
+        return mins, 'written just now here (in a fresh checkout that is the checkout, not the write)'
+    return mins, 'written %d minute(s) ago here (in a fresh checkout that is the checkout, not the write)' % mins
 
 
 def verdict(root):
-    """('ok'|'refuse', reason). One function so a caller, a test and a report all ask the same question."""
+    """('ok'|'inflight'|'refuse', reason). One function so a caller, a test and a report all ask the same question.
+
+    THREE STATES, NAMED (main, 30 December 2026). The guard used to answer one question - may this tree publish - and
+    refused a marker that said unchecked. That refused a legitimate state: close-build step 2b commits the session with
+    the marker unchecked and step 6b blesses it hours later, and main carried that state for 4h13m on 29 December while
+    three scheduled workflows fired inside it. So the guard now separates what it found:
+      STORE AHEAD OF THE MARKER - refuse. A session exists that no check passed.
+      SAME SESSION, UNCHECKED  - in flight, and it says so in words: 2b committed it, 6b blesses it, the deploy gate
+                                 refuses an unchecked session, so nothing publishes from this state. It stops being
+                                 in flight after INFLIGHT_LIMIT_H hours of the marker saying unchecked here, because a
+                                 state that never resolves must not sit as a permanent pass.
+      BLESSED                  - may publish, and says who blessed it.
+    """
     try:
         top = store_session(root)
     except Exception as e:
         return 'refuse', 'the store could not be read (%s), so what this tree would publish is unknown' % type(e).__name__
     if not top:
         return 'ok', 'the store carries no session, so there is nothing to publish'
-    blessed, why = blessed_session(root)
+    blessed, marker, why = blessed_session(root)
     if blessed is None:
         return 'refuse', '%s, and the store would publish %s - a session nothing blessed' % (why, top)
     if top > blessed:
         return 'refuse', ('the store would publish %s but the blessing marker names %s: %s is a session no check '
                           'passed' % (top, blessed, top))
-    return 'ok', 'store %s, blessed %s' % (top, blessed)
+    if not (marker or {}).get('checked'):
+        mins, note = marker_age_note(root)
+        if mins >= INFLIGHT_LIMIT_H * 60:
+            return 'refuse', ('the marker has named %s as unchecked for %d minute(s) here and close-build step 6b has '
+                              'not blessed it - a build that never finished is not a build in progress' % (top, mins))
+        return 'inflight', ('store %s and the marker names %s but says unchecked: close-build step 2b committed the '
+                            'session and step 6b has not blessed it yet. The deploy gate refuses an unchecked session, '
+                            'so this is a build in progress and not a publish. Marker %s.' % (top, blessed, note))
+    return 'ok', 'store %s, blessed %s by %s' % (top, blessed, marker.get('writer') or 'a writer it does not name')
 
 
 def main(argv):
     root = argv[1] if len(argv) > 1 and not argv[1].startswith('--') else '.'
-    ok, reason = verdict(root)
-    if ok == 'ok':
-        print('blessed session guard: may publish (%s)' % reason)
+    state, reason = verdict(root)
+    if state == 'ok':
+        print('blessed session guard: MAY PUBLISH - %s' % reason)
+        return 0
+    if state == 'inflight':
+        print('blessed session guard: IN FLIGHT, MAY PUBLISH - %s' % reason)
         return 0
     line = 'blessed session guard: MAY NOT PUBLISH - %s' % reason
     print(line)

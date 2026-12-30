@@ -92,6 +92,13 @@ jobs:
           # The codes are not written here: the same file mkdata.py reads is the one this checks against.
           if python mkdata.py && python3 scripts/guard_refresh.py data.json && python -c "import json;d=json.load(open('data.json'));n=len(json.load(open('full_pages.json'))['codes']);assert n==0 or len(d['stocks'])==n;assert all(s.get('date') and s.get('bars') and s['close']>0 for s in d['stocks'].values())"; then echo refreshed; else [ -s data.old.json ] && cp data.old.json data.json; echo kept-old; fi
           rm data.old.json
+      - name: Publish guard - the session this tree would publish is the one the marker blesses
+        # THE GUARD IS CALLED BY EVERY WORKFLOW THAT CAN LAND A READER-VISIBLE PATH (main, 30 December 2026). It answers
+        # three states in words: blessed (may publish), in flight (step 2b committed the session, 6b has not blessed it
+        # yet - a build in progress, and the deploy gate refuses an unchecked session anyway), and store ahead of the
+        # marker (a session no check passed, refused). This workflow does not write the store, so it is here to refuse
+        # the one state that matters to it: publishing on top of a session nothing checked.
+        run: python3 scripts/blessed_session_guard.py "$PWD"
       - name: Save refreshed data
         if: github.event_name != 'push'
         run: |

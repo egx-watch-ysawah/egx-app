@@ -11,10 +11,11 @@ import os
 import shutil
 import sys
 import tempfile
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, 'scripts'))
-from blessed_session_guard import verdict  # noqa: E402
+from blessed_session_guard import verdict, INFLIGHT_LIMIT_H  # noqa: E402
 
 FAILS = []
 
@@ -44,12 +45,25 @@ def main():
     cases.append(('store ahead of the marker', root_with('2026-12-29', {'checked': True, 'session': '2026-12-28'}), 'refuse'))
     # 3. a store with a session and no marker at all
     cases.append(('no marker', root_with('2026-12-28', None), 'refuse'))
-    # 4. a marker that says it was not checked
-    cases.append(('marker not checked', root_with('2026-12-28', {'checked': False, 'session': '2026-12-28'}), 'refuse'))
+    # 4. a marker that says it was not checked, for the SAME session: in flight, not a refusal (main, 30 December 2026).
+    # close-build step 2b commits the session with an unchecked marker and step 6b blesses it hours later; main carried
+    # that state for 4h13m on 29 December while three scheduled workflows fired inside it.
+    cases.append(('same session, marker unchecked -> in flight', root_with('2026-12-28', {'checked': False, 'session': '2026-12-28'}), 'inflight'))
+    # 4b. THE CASE THAT MATTERS MOST: a store one session AHEAD with the marker unchecked. That is not in flight - it is
+    # a session no check passed - and it must refuse, or the new branch becomes a hole in the old one.
+    cases.append(('store ahead, marker unchecked -> refuse', root_with('2026-12-29', {'checked': False, 'session': '2026-12-28'}), 'refuse'))
     # 5. an empty store: nothing to publish, so allowed
     cases.append(('empty store', root_with('', {'checked': True, 'session': '2026-12-28'}), 'ok'))
     # 6. the store behind the marker: the site keeps what it has
     cases.append(('store behind the marker', root_with('2026-12-27', {'checked': True, 'session': '2026-12-28'}), 'ok'))
+
+    # 4c. the in-flight state does not sit as a permanent pass: a marker that has said unchecked for longer than the
+    # limit refuses, because a build that never finished is not a build in progress.
+    stale = root_with('2026-12-28', {'checked': False, 'session': '2026-12-28'})
+    _p = os.path.join(stale, 'fairvalue', 'data_publish.json')
+    _old = time.time() - (INFLIGHT_LIMIT_H + 1) * 3600
+    os.utime(_p, (_old, _old))
+    cases.append(('same session, unchecked for longer than the limit -> refuse', stale, 'refuse'))
 
     try:
         for name, root, want in cases:
@@ -67,7 +81,7 @@ def main():
     if FAILS:
         print('FAILED: %d case(s): %s' % (len(FAILS), ', '.join(FAILS)))
         return 1
-    print('blessed session guard: 6 cases and the real tree held')
+    print('blessed session guard: %d cases and the real tree held' % len(cases))
     return 0
 
 

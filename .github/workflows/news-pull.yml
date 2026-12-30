@@ -75,6 +75,13 @@ jobs:
                       raise SystemExit('%s %s: fields outside the news box changed: %s' % (f, code, sorted(extra)))
           print('only news fields changed')
           EOF
+      - name: Publish guard - the session this tree would publish is the one the marker blesses
+        # THE GUARD IS CALLED BY EVERY WORKFLOW THAT CAN LAND A READER-VISIBLE PATH (main, 30 December 2026). It answers
+        # three states in words: blessed (may publish), in flight (step 2b committed the session, 6b has not blessed it
+        # yet - a build in progress, and the deploy gate refuses an unchecked session anyway), and store ahead of the
+        # marker (a session no check passed, refused). This workflow does not write the store, so it is here to refuse
+        # the one state that matters to it: publishing on top of a session nothing checked.
+        run: python3 scripts/blessed_session_guard.py "$PWD"
       - name: Commit
         # A red pull that wrote pages must still commit them, which is why this is not `success()`. But the
         # guard decides whether they may land: `always()` here published everything the guard had just refused
