@@ -334,8 +334,8 @@
    "stored_width_pct": 102.5,
    "method": "pb",
    "base": 6.3755,
-   "base_date": "2026-11-26",
-   "base_source": "text:basis",
+   "base_date": "2026-03-31",
+   "base_source": "field:book_value.value",
    "base_snippet": "P/B, BVPS 6.3755 (standalone parent equity 1,823.4m at 31 Mar",
    "mult": {
     "low": 3.054,
@@ -401,7 +401,8 @@
     }
    ],
    "panel_group": null,
-   "base_candidates": 0
+   "base_candidates": 0,
+   "base_field_note": "the field is printed to 2 dp (6.38); the base keeps the statement read's precision"
   },
   "ACTF": {
    "code": "ACTF",
@@ -1305,8 +1306,8 @@
    "stored_width_pct": 102.5,
    "method": "pb",
    "base": 2.9299,
-   "base_date": "2026-11-26",
-   "base_source": "text:basis",
+   "base_date": "2026-09-30",
+   "base_source": "field:book_value.value",
    "base_snippet": "P/B, BVPS 2.9299 (124.2m equity / 42,390,300 shares), referen",
    "mult": {
     "low": 3.054,
@@ -1372,7 +1373,8 @@
     }
    ],
    "panel_group": null,
-   "base_candidates": 0
+   "base_candidates": 0,
+   "base_field_note": "the field is printed to 2 dp (2.93); the base keeps the statement read's precision"
   },
   "AMER": {
    "code": "AMER",
@@ -3394,8 +3396,8 @@
    "stored_width_pct": 15.8,
    "method": "pb",
    "base": 0.1584,
-   "base_date": "2026-11-26",
-   "base_source": "text:basis",
+   "base_date": "2026-09-30",
+   "base_source": "field:book_value.value",
    "base_snippet": "P/B, BVPS 0.1584 (249.7m equity / 1,576,642,320 shares), 6 li",
    "mult": {
     "low": 1.6275,
@@ -3443,7 +3445,8 @@
     }
    ],
    "panel_group": null,
-   "base_candidates": 0
+   "base_candidates": 0,
+   "base_field_note": "the field is printed to 2 dp (0.16); the base keeps the statement read's precision"
   },
   "COSG": {
    "code": "COSG",
@@ -3460,8 +3463,8 @@
    "stored_width_pct": 142.1,
    "method": "pb",
    "base": 0.7026,
-   "base_date": "2026-11-26",
-   "base_source": "text:basis",
+   "base_date": "2026-09-30",
+   "base_source": "field:book_value.value",
    "base_snippet": "P/B, BVPS 0.7026 (438.4m parent equity / 624.0m shares), refe",
    "mult": {
     "low": 3.3135,
@@ -3521,7 +3524,8 @@
     }
    ],
    "panel_group": null,
-   "base_candidates": 0
+   "base_candidates": 0,
+   "base_field_note": "the field is printed to 1 dp (0.7); the base keeps the statement read's precision"
   },
   "CPCI": {
    "code": "CPCI",
@@ -4968,8 +4972,8 @@
    "stored_width_pct": 252.78,
    "method": "pb",
    "base": 1.08,
-   "base_date": "2026-11-26",
-   "base_source": "text:basis",
+   "base_date": "2026-09-30",
+   "base_source": "field:book_value.value",
    "base_snippet": "P/B: من 1 مرة القيمة الدفترية (1.08 جنيه، حقوق مساهمي الأم 3,577.7 مليون على 3,3",
    "mult": {
     "low": 1.0,
@@ -4987,7 +4991,8 @@
     }
    ],
    "panel_group": null,
-   "base_candidates": 0
+   "base_candidates": 0,
+   "base_field_note": "the field is printed to 2 dp (1.08); the base keeps the statement read's precision"
   },
   "ELKA": {
    "code": "ELKA",
@@ -5387,8 +5392,8 @@
    "stored_width_pct": 560.1,
    "method": "pb",
    "base": 22.95,
-   "base_date": "2026-11-26",
-   "base_source": "text:lines_ar[2]",
+   "base_date": "2026-09-30",
+   "base_source": "field:book_value.value",
    "base_snippet": "سعر 36.6 بيساوي حوالي 1.6 مرة قيمته الدفترية 22.95.",
    "mult": {
     "low": 0.8365577674601034,
@@ -5418,7 +5423,8 @@
     }
    ],
    "panel_group": null,
-   "base_candidates": 0
+   "base_candidates": 0,
+   "base_field_note": "the field is printed to 2 dp (22.95); the base keeps the statement read's precision"
   },
   "EOSB": {
    "code": "EOSB",
