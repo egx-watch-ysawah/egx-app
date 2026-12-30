@@ -35,7 +35,14 @@ on:
       # hand-pushed card at 23:00 would have been. The three workflows that commit cards (close-build, price-sync,
       # analysis-only) push with the default GITHUB_TOKEN, which does not trigger a push workflow, so these paths add no
       # second build for their commits. Named paths and one directory glob, never **.json.
-      - 'studies_rest/studies_rest/pb/*.json'      # the per-code card source files
+      # THE SERVED DATA DIRECTORIES ARE THREE, NOT ONE (30 December 2026, after the first version of this missed). A card
+      # lives in studies_rest/studies_rest/pb/ AND its page text in studies_rest/studies_rest/pages/, and build.mjs copies
+      # the whole of studies_rest, idx and store into dist. The first version of this list named pb/ only, and TAQA's card
+      # commit the same evening touched pages/TAQA.json - it deployed, but because the same commit changed a .tsx, not
+      # because of these paths. A trigger that works by accident is the thing this whole evening was about.
+      - 'studies_rest/**/*.json'                   # cards (pb/) and page text (pages/), both served
+      - 'idx/*.json'                               # the index data the pages read
+      - 'store/*.json'                             # the store every number comes from
       - 'fairvalue/card_templates.json'            # the slots every card renders
       - 'fairvalue/card_templates/rows/*.json'     # the per-code row files the face and the drawer read
       - 'fairvalue/ranges_slim.json'               # the served bands
