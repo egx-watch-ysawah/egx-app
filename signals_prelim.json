@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T10:41:11+02:00",
+ "generated_at": "2026-12-30T10:51:14+02:00",
  "session_date": "2026-12-30",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,15 +12,37 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 204,
- "entries": [],
- "pending": {
-  "LCSW|rsi30": {
-   "ut": 1798618111,
-   "n": 1
+ "checked": 206,
+ "entries": [
+  {
+   "code": "LCSW",
+   "name_ar": "ليسيكو",
+   "rule": "rsi30",
+   "rule_ar": "تشبع بيع (RSI تحت 30)",
+   "level": null,
+   "prev_close": 29.5,
+   "live_price": 29.15,
+   "print_time": "2026-12-30T10:08:31+02:00",
+   "seen_at": "2026-12-30T10:16:38+02:00",
+   "state": "مبدئية",
+   "rsi": 29.3
   },
-  "TWSA|breakout60": {
-   "ut": 1798618502,
+  {
+   "code": "TWSA",
+   "name_ar": "TWSA",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 8.69,
+   "prev_close": 8.68,
+   "live_price": 8.94,
+   "print_time": "2026-12-30T10:15:02+02:00",
+   "seen_at": "2026-12-30T10:35:03+02:00",
+   "state": "مبدئية"
+  }
+ ],
+ "pending": {
+  "AXPH|rsi30": {
+   "ut": 1798619030,
    "n": 1
   }
  }
