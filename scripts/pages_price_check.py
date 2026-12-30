@@ -81,6 +81,28 @@ BOOK_IN_ITEM = re.compile(r'(?:\u0627\u0644\u0642\u064a\u0645\u0629\s+\u0627\u06
 BOOK_LABEL = '\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629'
 
 
+STOCK_BOOK = re.compile(r'(?:=|\u0627\u0644\u0646\u0627\u062a\u062c)\s*([\d][\d.,]*)\s*\u062c\u0646\u064a\u0647\s+\u0644\u0644\u0633\u0647\u0645')   # «= 23.99 جنيه للسهم» / «الناتج 29.0019 جنيه للسهم»
+
+
+def stock_book_value(stock):
+    """the book per share the page prints in its own book_value block, or (None, None).
+
+    EFIC, GGCC and LCSW print a multiple in a page-level sentence whose book sits in .book_value.tap_ar - «إجمالي حقوق
+    الملكية 2,398.7 مليون جنيه على 100,000,000 سهم = 23.99 جنيه للسهم» - and nowhere in the sentence itself. The stock
+    is the unit for those, the way the item is for the ones inside a fin_item: the page prints the book once, in the
+    block that exists to print it.
+    """
+    bv = stock.get('book_value') if isinstance(stock, dict) else None
+    if isinstance(bv, dict):
+        for k, v in bv.items():
+            if not isinstance(v, str):
+                continue
+            m = STOCK_BOOK.search(v)
+            if m and num(m.group(1)):
+                return num(m.group(1)), 'book_value.' + k
+    return None, None
+
+
 def item_book_value(item):
     """(book, the field that prints it) for one fin_item, or (None, None).
 
@@ -431,6 +453,10 @@ def main(root, quiet=False):
                     structured(o, path)
                 if ('effect' in o or 'tap_ar' in o) and isinstance(o.get('label'), str):
                     item_book = item_book_value(o)[0] or item_book
+                elif isinstance(o.get('book_value'), dict) and isinstance(o.get('fin_items_ar'), list):
+                    _sb, _ssrc = stock_book_value(o)
+                    if _sb:
+                        item_book = _sb
                 elif isinstance(o.get('fin_items_ar'), list):
                     # THE PAGE-LEVEL LINES RESTATE THE ITEM'S MULTIPLE (30 December 2026). ODIN's item computed 2.89
                     # from its own book while .fin_summary_ar still said 3.01 - the item boundary would have left the

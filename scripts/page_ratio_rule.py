@@ -32,10 +32,11 @@ Idempotent; the page keeps the JSON style it already uses.
 import glob
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pages_price_check import check_text, num, fmt, same, card_price_date, item_book_value
+from pages_price_check import check_text, num, fmt, same, card_price_date, item_book_value, stock_book_value
 from price_only_sync import dump_like
 
 SAL = '\u0627\u0644\u0633\u0639\u0631'                                   # السعر
@@ -94,9 +95,29 @@ def _pass(text, price, pdate, code, item_book=None):
         edits.append((a, b, fmt(expected, printed), what, printed))
     new = text
     done = []
+    book_expected = None
     for a, b, lit, what, printed in sorted(edits, key=lambda e: -e[0]):
         new = new[:a] + lit + new[b:]
         done.append((what, printed, lit))
+    # THE DISTANCE PRINTED IN BRACKETS BESIDE THE MULTIPLE IS DERIVED FROM IT (30 December 2026). GGCC reads «السعر حوالي
+    # 1.46 مرة القيمة الدفترية (فوقها بحوالي 46%)» - the bracket is the multiple minus one, so moving the multiple and
+    # leaving the bracket would make the sentence contradict itself in the same line, which is the fault this rule exists
+    # to end. One page prints this shape today; the shape is rewritten wherever it appears.
+    # from the claims, not from the edits: the bracket is wrong whenever the multiple does not produce it, including
+    # the case where the multiple was corrected on an earlier pass and only the bracket is left behind (GGCC, first run)
+    for what, printed, expected, status, a, b in claims:
+        if what == 'book_x' and expected is not None:
+            book_expected = float(expected)
+            break
+    if book_expected is not None:
+        m = re.search(r'\(\s*(\u0641\u0648\u0642\u0647\u0627|\u062a\u062d\u062a\u0647\u0627)\s+\u0628\u062d\u0648\u0627\u0644\u064a\s+([\d]+(?:[.,]\d+)?)\s*%\)', new)
+        if m:
+            dec = len(m.group(2).split('.')[1]) if '.' in m.group(2) else 0
+            want = abs(book_expected - 1) * 100
+            lit = ('%.' + str(dec) + 'f') % want
+            if lit != m.group(2):
+                new = new[:m.start(2)] + lit + new[m.end(2):]
+                done.append(('book_dist_pct', m.group(2), lit))
     return new, done, could_not
 
 
@@ -193,11 +214,16 @@ def guard_page(page, price, pdate, code):
         is_item = isinstance(o.get('label'), str) and ('effect' in o or 'tap_ar' in o)
         ib, src = item_book_value(o) if is_item else (None, None)
         if not is_item and isinstance(o.get('fin_items_ar'), list):
-            for _it in o['fin_items_ar']:
-                _b, _src = item_book_value(_it)
-                if _b:
-                    ib, src = _b, _src
-                    break
+            # the page's own book_value block first: EFIC, GGCC and LCSW print the book there and the multiple in a
+            # page-level sentence, and a rule that only looked at the items called those multiples underivable
+            _b, _src = stock_book_value(o)
+            if not _b:
+                for _it in o['fin_items_ar']:
+                    _b, _src = item_book_value(_it)
+                    if _b:
+                        break
+            if _b:
+                ib, src = _b, _src
         here = ib or item_book
         mine_from = len(changed), len(could_not)
         new = {k: walk(v, path + '.' + k, here) for k, v in o.items()}
