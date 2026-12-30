@@ -35,17 +35,21 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pages_price_check import check_text, num, fmt, same, card_price_date
+from pages_price_check import check_text, num, fmt, same, card_price_date, item_book_value
 from price_only_sync import dump_like
 
 SAL = '\u0627\u0644\u0633\u0639\u0631'                                   # السعر
 PRICE_GATE = (SAL, '\u0633\u0639\u0631 \u0645\u0633\u062c\u0644', '\u0639\u0644\u0649 \u0633\u0639\u0631')
 RATIO = ('book_x', 'pe_x', 'book_pct', 'book_x_price')
 UNDERIVABLE = ('book_x_unread', 'pe_x_unread')
+COMPUTED_AR = '\u0627\u0644\u0645\u0636\u0627\u0639\u0641 \u0645\u062d\u0633\u0648\u0628 \u0645\u0646 \u0627\u0644\u0633\u0639\u0631 %s \u0648\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629 %s (\u0645\u0646 \u0633\u0637\u0631 %s)'
+ABSENT_AR = '\u0645\u0641\u064a\u0634 \u0645\u0636\u0627\u0639\u0641 \u0645\u062d\u0633\u0648\u0628: %s'
+NOBOOK_REASON = '\u0627\u0644\u0639\u0646\u0635\u0631 \u0645\u0634 \u0628\u064a\u0637\u0628\u0639 \u0642\u064a\u0645\u0629 \u062f\u0641\u062a\u0631\u064a\u0629'
+SHAPE_REASON = '\u0627\u0644\u062c\u0645\u0644\u0629 \u0628\u062a\u062d\u0637 \u0627\u0644\u0633\u0639\u0631 \u0645\u0643\u0627\u0646 \u0627\u0644\u0645\u0636\u0627\u0639\u0641'
 MARKER = '\u0623\u0631\u0642\u0627\u0645 \u0645\u0646 \u063a\u064a\u0631 \u0623\u0633\u0627\u0633 \u0645\u0630\u0643\u0648\u0631'   # أرقام من غير أساس مذكور
 
 
-def rewrite_field(text, price, pdate, code):
+def rewrite_field(text, price, pdate, code, item_book=None):
     """returns (new_text, [(what, printed, new)], [(what, printed, context)])"""
     new = text
     done = []
@@ -54,7 +58,7 @@ def rewrite_field(text, price, pdate, code):
     # changes the multiple that belongs beside it. Three passes is more than the shapes need; the loop stops as soon
     # as a pass changes nothing, which is also what makes the write idempotent by construction.
     for _ in range(3):
-        new2, done2, cannot2 = _pass(new, price, pdate, code)
+        new2, done2, cannot2 = _pass(new, price, pdate, code, item_book)
         could_not.extend(cannot2)
         done.extend(done2)
         if not done2:
@@ -63,9 +67,9 @@ def rewrite_field(text, price, pdate, code):
     return new, done, could_not
 
 
-def _pass(text, price, pdate, code):
+def _pass(text, price, pdate, code, item_book=None):
     """one rewrite of every ratio figure in the field"""
-    claims = check_text(text, price, pdate, code)
+    claims = check_text(text, price, pdate, code, item_book)
     edits, could_not = [], []
     # check_text returns (what, printed, expected, status, start, end): `what` is the claim's shape, `status` is
     # value / date / unread. The rule is about the shapes that are ratios; a ratio shape with no base printed in
@@ -73,6 +77,12 @@ def _pass(text, price, pdate, code):
     for what, printed, expected, status, a, b in claims:
         if what in UNDERIVABLE:
             could_not.append((what, printed, text[:140]))
+            continue
+        if what in RATIO and 0 <= a <= len(text) and text[:a].rstrip().endswith(SAL):
+            # «السعر 224.1 مرة الدفاتر» prints the price where the multiple goes (GSSC, and the same shape on GMCI and
+            # SPIN). The parser reads that number as a multiple because «مرة» follows it, and a computed multiple
+            # written over it would land in a sentence that has no slot for one. Named, never rewritten.
+            could_not.append(('price_in_multiple_slot', printed, text[:140]))
             continue
         if what not in RATIO or expected is None or status != 'value':
             continue
@@ -90,22 +100,92 @@ def _pass(text, price, pdate, code):
     return new, done, could_not
 
 
+def item_basis(item, price, pdate, code, item_book):
+    """what this item's record should say: computed, shape fault, no book printed, or nothing.
+
+    Read from the item's own strings, not from this run's edits: an item whose figure was already right is still an
+    item whose multiple is computed from a printed book, and a record that only appears on the run that changed a
+    number is a field that goes missing on every quiet night.
+    """
+    state = None
+
+    def walk(o):
+        nonlocal state
+        if isinstance(o, dict):
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+        elif isinstance(o, str) and any(g in o for g in PRICE_GATE):
+            for what, printed, exp, kind, a, b in check_text(o, price, pdate, code, item_book):
+                if what == 'book_x':
+                    state = 'computed' if state != 'computed' else state
+                elif what == 'book_x_unread':
+                    if o[:a].rstrip().endswith(SAL):
+                        state = state or 'shape'
+                    else:
+                        state = state or 'no_book'
+
+    walk(item)
+    return state
+
+
 def guard_page(page, price, pdate, code):
+    """Rewrite every derivable figure, and record on each item which book its multiple came from.
+
+    THE ITEM IS THE UNIT (main, 30 December 2026). A fin_item prints its book once, in the value line, and its
+    sentences repeat only the multiple. So the book is read from the item and handed to the parser, and the item's
+    own record says which book the multiple was computed from and which field printed it - because the boundary that
+    makes the figure derivable also moves the base out of the sentence, and a reader must still be able to check the
+    multiple without opening the file. An item that prints no book keeps its multiple and records that instead.
+    """
     changed, could_not = [], []
 
-    def walk(o, path=''):
-        if isinstance(o, dict):
-            return {k: walk(v, path + '.' + k) for k, v in o.items()}
+    def walk(o, path='', item_book=None):
         if isinstance(o, list):
-            return [walk(v, path + '[%d]' % i) for i, v in enumerate(o)]
-        if isinstance(o, str) and any(g in o for g in PRICE_GATE):
-            t, done, cn = rewrite_field(o, price, pdate, code)
-            for what, printed, lit in done:
-                changed.append((path, what, printed, lit))
-            for what, printed, ctx in cn:
-                could_not.append((path, what, printed, ctx))
-            return t
-        return o
+            return [walk(v, path + '[%d]' % i, item_book) for i, v in enumerate(o)]
+        if not isinstance(o, dict):
+            if isinstance(o, str) and any(g in o for g in PRICE_GATE):
+                t, done, cn = rewrite_field(o, price, pdate, code, item_book)
+                for what, printed, lit in done:
+                    changed.append((path, what, printed, lit))
+                for what, printed, ctx in cn:
+                    could_not.append((path, what, printed, ctx))
+                return t
+            return o
+        is_item = isinstance(o.get('label'), str) and ('effect' in o or 'tap_ar' in o)
+        ib, src = item_book_value(o) if is_item else (None, None)
+        if not is_item and isinstance(o.get('fin_items_ar'), list):
+            for _it in o['fin_items_ar']:
+                _b, _src = item_book_value(_it)
+                if _b:
+                    ib, src = _b, _src
+                    break
+        here = ib or item_book
+        mine_from = len(changed), len(could_not)
+        new = {k: walk(v, path + '.' + k, here) for k, v in o.items()}
+        if is_item:
+            state = item_basis(o, price, pdate, code, ib)
+            if state == 'computed':
+                basis, basis_ar = 'computed', COMPUTED_AR % (('%g' % price), ('%g' % ib), src)
+            elif state == 'shape':
+                basis, basis_ar = 'absent', ABSENT_AR % SHAPE_REASON
+            elif state == 'no_book':
+                basis, basis_ar = 'absent', ABSENT_AR % NOBOOK_REASON
+            else:
+                basis = None
+            if basis:
+                for k, want in (('ratio_basis', basis), ('ratio_basis_ar', basis_ar)):
+                    if new.get(k) != want:
+                        changed.append((path + '.' + k, 'record', new.get(k, ''), want))
+                        new[k] = want
+            else:
+                for k in ('ratio_basis', 'ratio_basis_ar'):
+                    if k in new:
+                        changed.append((path + '.' + k, 'record', new[k], ''))
+                        new.pop(k)
+        return new
 
     return walk(page), changed, could_not
 

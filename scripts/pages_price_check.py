@@ -77,6 +77,48 @@ def card_price_date(d):
     return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
 
 
+BOOK_IN_ITEM = re.compile(r'(?:\u0627\u0644\u0642\u064a\u0645\u0629\s+\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629|\u0642\u064a\u0645\u0629\s+\u062f\u0641\u062a\u0631\u064a\u0629)(?![\d])(?:\s+\u062d\u0648\u0627\u0644\u064a)?\s*(?:\(\s*)?([\d][\d.,]*)')
+BOOK_LABEL = '\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629'
+
+
+def item_book_value(item):
+    """(book, the field that prints it) for one fin_item, or (None, None).
+
+    THE ITEM IS THE UNIT (main, 30 December 2026). A multiple sentence inside a fin_item usually prints no base of
+    its own: the item prints the book once, in its `value` line, and the sentences repeat only the multiple. The
+    sentence-only reading called those multiples unread and left them stored, which is how ODIN printed 3.01
+    against its own 0.6967 and RKAZ printed 4.03 in one field beside 3.74 in another of the same item. The book is
+    read from the item, and the field it was read from is returned with it so the record can name its source.
+
+    Two shapes, both printed: «قيمة دفترية 0.6967 جنيه للسهم» inside a string, and a bare leading number in the
+    `value` of an item whose label is the book («0.956 جنيه · ...»). Nothing is inferred: an item that prints
+    neither has no book here, and its multiples are reported rather than derived.
+    """
+    for k, v in item.items():
+        if not isinstance(v, str):
+            continue
+        if k in ('ratio_basis', 'ratio_basis_ar'):
+            # the record this rule writes names the book too, and reading it back made the record its own source
+            # (FTNS, first run: 'value' became 'ratio_basis_ar'). The record is not a printing of the book.
+            continue
+        for m in BOOK_IN_ITEM.finditer(v):
+            # «مكرر قيمة دفترية حوالي 1.6» is the multiple, not the book (IFAP). A match whose own words say it is
+            # a multiple is skipped, or the pass computes a multiple from a multiple.
+            if '\u0645\u0643\u0631\u0631' in v[max(0, m.start() - 12):m.start()]:
+                continue
+            if re.match(r'\s*\u0645\u0631\u0629', v[m.end():m.end() + 12]):
+                continue
+            if num(m.group(1)):
+                return num(m.group(1)), k
+    lab = str(item.get('label') or '')
+    val = item.get('value')
+    if BOOK_LABEL in lab and isinstance(val, str):
+        m = re.match(r'\s*([\d][\d.,]*)', val)
+        if m and num(m.group(1)):
+            return num(m.group(1)), 'value'
+    return None, None
+
+
 def sentences(text):
     return [s for s in re.split(r'(?<=[.!؟])\s+|\n', text) if s.strip()]
 
@@ -99,7 +141,7 @@ def sentence_spans(text):
     return out
 
 
-def check_text(text, price, pdate, code=None):
+def check_text(text, price, pdate, code=None, item_book=None):
     """Every price-derived claim in one string. Returns [(what, printed, expected_or_None, kind, start, end)].
 
     start/end are the span of the printed literal inside this string, so a writer can replace exactly the figure
@@ -212,6 +254,9 @@ def check_text(text, price, pdate, code=None):
                 break
             if base_m and num(base_m.group(1)):
                 out.append(('book_x', bm.group(1), price / num(base_m.group(1)), 'value', bm.start(1) + off, bm.end(1) + off))
+            elif item_book:
+                # the item prints the book one line away: the claim is derivable and the check reads it
+                out.append(('book_x', bm.group(1), price / item_book, 'value', bm.start(1) + off, bm.end(1) + off))
             else:
                 out.append(('book_x_unread', bm.group(1), None, 'unread', bm.start(1) + off, bm.end(1) + off))
         # A MULTIPLE OF EARNINGS IS A CLAIM TOO (main, 25 December 2026). Every page prints «حوالي 24.7 مرة ربح السنة
@@ -332,18 +377,29 @@ def main(root, quiet=False):
                 seen += 1
                 problems.append((path + '.value', 'close_date_price', ('%.2f' % float(val)), '%.2f' % price))
 
-        def walk(o, path=''):
+        def walk(o, path='', item_book=None):
             nonlocal seen
             if isinstance(o, dict):
                 if 'label_ar' in o and 'value' in o:
                     structured(o, path)
+                if ('effect' in o or 'tap_ar' in o) and isinstance(o.get('label'), str):
+                    item_book = item_book_value(o)[0] or item_book
+                elif isinstance(o.get('fin_items_ar'), list):
+                    # THE PAGE-LEVEL LINES RESTATE THE ITEM'S MULTIPLE (30 December 2026). ODIN's item computed 2.89
+                    # from its own book while .fin_summary_ar still said 3.01 - the item boundary would have left the
+                    # page contradicting itself in the same file. The stock's book is the first one its items print.
+                    for _it in o['fin_items_ar']:
+                        _b, _src = item_book_value(_it)
+                        if _b:
+                            item_book = _b
+                            break
                 for k, v in o.items():
-                    walk(v, path + '.' + k)
+                    walk(v, path + '.' + k, item_book)
             elif isinstance(o, list):
                 for i, v in enumerate(o):
-                    walk(v, path + '[%d]' % i)
+                    walk(v, path + '[%d]' % i, item_book)
             elif isinstance(o, str) and (SAL in o or '\u0633\u0639\u0631 \u0645\u0633\u062c\u0644' in o or '\u0639\u0644\u0649 \u0633\u0639\u0631' in o):   # the two shapes below do not say السعر
-                for what, printed, expected, kind, a0, b0 in check_text(o, price, pdate, code):
+                for what, printed, expected, kind, a0, b0 in check_text(o, price, pdate, code, item_book):
                     seen += 1
                     if kind == 'unread':
                         unread.append((path, what, printed, o[:160]))
