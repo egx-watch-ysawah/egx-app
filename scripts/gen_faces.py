@@ -127,8 +127,8 @@ def build(code, d, cn):
                   'مقارنة: ' + nfmt(price, 2) + ' مقابل ' + nfmt(low, 2) + '–' + nfmt(high, 2)],
         'full': [
             'معناها: التقدير مش سعر عادل. مضاعف ربحية الشركات اللي زيها' + (
-                ' من ' + nfmt(ml['low'], 2) + ' لـ' + nfmt(ml['high'], 2) + ' مرة'
-                + ('، والوسيط ' + nfmt(ml['median'], 2) if num(ml.get('median')) else '')
+                ' من ' + nfmt(ml['low'], 2) + ' لـ' + nfmt(ml['high'], 2) + ' مرة' + (
+                    '، والوسيط ' + nfmt(ml['median'], 2) if num(ml.get('median')) else '')
                 if num(ml.get('low')) and num(ml.get('high')) else '') + (
                 ' × ربح السهم ' + nfmt(eps, 2) + ' جنيه.' if num(eps) else '.'),
             'بتأثر: ' + (str(ml.get('labels') or '').strip() or 'المضاعف والأرباح اللي التقدير محسوب بيهم.'),
@@ -148,7 +148,30 @@ def build(code, d, cn):
     }]
 
     rows = []
-    # THE PEER ROW: the stock's own multiple against the peers the band is built from, on one scale.
+    # THE PEER ROW: the stock's own multiple against the peers the band is built from, on one scale. A card with no
+    # eps.main cannot compute its own multiple, and it still gets the peer distribution - the band is built from those
+    # numbers, so showing them is the same fact without inventing a multiple for the stock itself.
+    if not (num(eps) and eps > 0):
+        vals0 = [p for p in peers if metric and num(p.get(metric))]
+        if len(vals0) >= 2:
+            bars0 = [{'name': short_name(cn, str(p.get('code') or ''), p.get('name_ar')), 'value': round(float(p[metric]), 2)} for p in sorted(vals0, key=lambda p: p[metric])]
+            med0 = ps.get('median')
+            rows.append({
+                'key': 'peers', 'label': 'مضاعف الشركات اللي زيها',
+                'value': nfmt(float(med0), 2) if num(med0) else nfmt(len(vals0)) , 'unit': 'مرة' if num(med0) else 'شركة',
+                'chg_kind': 'flat',
+                'peer_bars': bars0,
+                'benefit': 'التقدير محسوب من المضاعفات دي، مش من رقم للسهم.',
+                'why': {
+                    'short': ['معناها: مكررات شركات زيها في السوق', 'بتأثر: التقدير كله محسوب منها',
+                              ('مقارنة: الوسيط ' + nfmt(float(med0), 2)) if num(med0) else ('مقارنة: ' + str(len(vals0)) + ' شركة')],
+                    'full': [
+                        'معناها: مكرر ربحية ' + str(len(vals0)) + ' شركة مقارنة، من بيانات السوق، مش من قوائم الشركة نفسها.',
+                        'بتأثر: التقدير = المضاعف × ربح السهم، فلو المضاعفات غلطت التقدير يتحرك.',
+                        'مقارنة: ' + '، '.join((str(p.get('code') or '') + ' ' + nfmt(float(p[metric]), 2)) for p in sorted(vals0, key=lambda p: p[metric])) + '.',
+                    ],
+                },
+            })
     if num(eps) and eps > 0 and metric:
         vals = [p for p in peers if num(p.get(metric))]
         if len(vals) >= 2:
@@ -201,7 +224,7 @@ def build(code, d, cn):
 
 def ts(spec):
     """One spec as TS source. Keys quoted so an Arabic string can never be read as an identifier."""
-    return json.dumps(spec, ensure_ascii=False, indent=1)
+    return json.dumps(spec, ensure_ascii=False, separators=(',', ':'))
 
 
 def main():
