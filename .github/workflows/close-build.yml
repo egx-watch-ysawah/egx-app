@@ -544,6 +544,29 @@ jobs:
       - name: 6a. Record this session's EGX30 level in the index history the ledger measures against
         if: ${{ steps.gate.outputs.run == 'true' }}
         run: python3 scripts/index_history.py "$PWD"
+      # THE CARD IS BUILT WHERE THE DATA IT DESCRIBES IS BUILT (main, 30 December 2026). Every link of this chain
+      # existed and none of them was in a workflow: the outside closes were read by a script nobody ran, the ledger was
+      # rebuilt by a script nobody ran, and the card was written by a script nobody ran. On 29 December the site served
+      # 29 December prices while the card said 27 December, and nothing failed - because nothing ran. The three now run
+      # in order, between the index history and the data commit, so the card commits and deploys with the data it
+      # describes.
+      # REPORT-ONLY FOR ITS FIRST RUN: a red here would hold the data commit on a trading day, and this chain has never
+      # run in CI. It prints its outcome and warns. After its first green run the continue-on-error comes off and it
+      # blocks like every other writer.
+      - name: 6a2. The signal ledger and the result card (outside closes, then the ledger, then the card)
+        if: ${{ steps.gate.outputs.run == 'true' }}
+        continue-on-error: true
+        run: |
+          RC=0
+          python3 scripts/outside_closes.py "$PWD" || RC=$?
+          if [ "$RC" = "2" ]; then
+            echo "::warning::no outside close could be read this run: the ledger keeps the reason on every row it cannot score"
+          elif [ "$RC" != "0" ]; then
+            echo "::error::outside_closes.py exited $RC, which is neither a pass nor a 'nothing read' report"
+            exit "$RC"
+          fi
+          python3 build_records.py "$PWD" "$PWD"
+          python3 score.py "$PWD"
       # THE CONDITION IS A COMPARISON, NOT A STATUS FUNCTION, AND THAT IS LOAD-BEARING (main, 29 December 2026).
       # `steps.release_gate.outcome == 'success'` is a comparison, so the implicit success() still applies to this
       # step: 6b runs only when every step before it passed AND the release gate passed. The writer steps above now

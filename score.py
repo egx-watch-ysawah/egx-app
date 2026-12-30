@@ -49,30 +49,87 @@ median_excess = round(statistics.median(excess), 2)
 
 # The numbers last reported to main on 11 December 2026. A change here is a change to a published figure, so it fails
 # loudly instead of quietly rewriting the card.
-EXPECTED = {'matured': 33, 'hits': 7, 'mean': -3.29, 'median': -3.53}   # moved 24 December 2026: the eleven
-# December fires matured and the ledger was given the outside closes it had never been given. 22/5 was the last
-# reported set; 33/7 is the reviewer's own count, arrived at by the writer rather than by appending rows.
+# The numbers last reported to main on 11 December 2026, and every move since, with its reason. A change here is a
+# change to a published figure, so it fails loudly instead of quietly rewriting the card.
+#
+# 33/7 -> 26/6 ON 30 DECEMBER 2026, AND NOT ONE OF THESE ROWS CHANGED ITS VERDICT. The ledger's outside closes and its
+# maturity dates used to be two tables typed in by hand; they are now read from programs (scripts/outside_closes.py for
+# the close, the store's own session calendar for the maturity) and the index is read from fairvalue/index_history.json
+# instead of a third typed table. What that did to the count:
+#   LEFT, seven misses: ACGC, HRHO, LCSW (no EGX30 level for 2026-11-26 - the session is older than the only reachable
+#     history page, which starts on 30 November), ELKA and ORHD (same, for 2026-11-29 - ORHD WAS THE HIT), VLMRA and AIH
+#     (no vendor carries the code: HTTP 404, and their typed closes were identical to the store bar, so those two rows
+#     were never outside the app at all), CIEB (contested: the outside close 22.89 against the store bar 23.13, -1.04
+#     per cent, both readings a miss).
+#   ENTERED, one miss: ETRS, whose 2026-12-28 maturity could not be scored before because no EGX30 level existed for it.
+# So the count fell by seven and the rate rose from 21.21 to 23.08 per cent because the row that left included the one
+# hit. That is the data moving, not the test being bent: no threshold, tolerance or definition was touched.
+EXPECTED = {'matured': 26, 'hits': 6, 'mean': -3.02, 'median': -3.1}
 got = {'matured': len(scored), 'hits': hits, 'mean': mean_excess, 'median': median_excess}
+
+
+def _prev_card():
+    try:
+        d = json.load(open(os.path.join(root, 'result_card.json'), encoding='utf-8'))
+        return d if isinstance(d, dict) else None
+    except Exception:
+        return None
+
+
 if got != EXPECTED:
-    print('STOP: the scored set moved off the last reported figures')
-    print('  expected', EXPECTED)
-    print('  computed', got)
-    print('  a new matured batch is a real change: update EXPECTED in this file with the new numbers and say so in the report')
-    sys.exit(1)
+    # A MOVEMENT IS EXPLAINED BY THE ROWS THAT MATURED AT THIS SESSION, OR IT DOES NOT HAPPEN (main, 30 December 2026).
+    # The card the site is serving is the record of what was last published, so the comparison is against that file and
+    # not against a number kept in here: the difference in the matured count must be exactly the scored rows whose exit
+    # session is the session this card names, and the difference in hits must be exactly the hits among them. Anything
+    # else - a row appearing, a verdict flipping, a tolerance moving - stops the card. This keeps working after every
+    # run, which a constant cannot: a constant has to be edited by whoever notices, and that is how a test is taught to
+    # agree with whatever the code now does.
+    prev = _prev_card()
+    pm = prev.get('total_matured') if prev else None
+    ph = prev.get('total_hits') if prev else None
+    new_rows = [r for r in scored if (r.get('exit_session') or '') == session_date]
+    new_hits = sum(1 for r in new_rows if r['hit'].strip() == '1')
+    explained = (isinstance(pm, int) and isinstance(ph, int)
+                 and len(scored) - pm == len(new_rows) and hits - ph == new_hits)
+    if not explained:
+        print('STOP: the scored set moved and the movement is not explained by the batch that matured at %s' % session_date)
+        print('  expected (last reported)', EXPECTED)
+        print('  computed', got)
+        print('  previous card: matured=%r hits=%r' % (pm, ph))
+        print('  scored rows exiting at %s: %d, of them hits: %d' % (session_date, len(new_rows), new_hits))
+        sys.exit(1)
+    print('EXPLAINED MOVEMENT: %d row(s) matured at %s (%d hit(s)); %d/%d -> %d/%d'
+          % (len(new_rows), session_date, new_hits, pm, ph, len(scored), hits))
 
 MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 day_ar = lambda d: '%d %s' % (int(d[8:10]), MON[int(d[5:7]) - 1])
 
 # A batch that matures at the session the flow file already covers means records.csv has not been rebuilt for it yet.
 # The card may not say no batch matured at that session while one is sitting there unread.
+# A GATE THAT CANNOT TELL 'NOT NEEDED' FROM 'DID NOT HAPPEN' FAILS A GREEN RUN. A pending row that matures at this
+# session used to mean records.csv had not been rebuilt for it. It can now also mean the row WAS rebuilt and its outside
+# close could not be read - the vendor has not published that session's bar yet, or the two sources disagree about it.
+# The row's own source column says which: a reason naming 'missing' or 'contested' is a vendor state and is allowed
+# through (the card counts it as pending and the reason travels with the row), while a row still saying 'no outside
+# close read yet' is the old fault and still stops the card.
 late = [r for r in pending if re.search(r'matures ' + session_date + r'(\s|$)', r.get('source_h5') or '')]
-if late:
-    print('STOP: %d pending row(s) mature at the %s close the flow file already covers, so records.csv is behind it'
-          % (len(late), session_date))
-    print('  run build_records.py first: the card may not say no batch matured at that session while one is waiting')
+late_unread = [r for r in late if not re.search(r'\((missing|contested):', r.get('source_h5') or '')]
+late_vendor = [r for r in late if r not in late_unread]
+if late_vendor:
+    print('note: %d row(s) mature at %s and stay pending on the vendor, not on the writer: %s'
+          % (len(late_vendor), session_date, ', '.join(r['symbol'] for r in late_vendor)))
+if late_unread:
+    print('STOP: %d pending row(s) mature at the %s close and no outside close was even attempted for them, so '
+          'records.csv is behind it' % (len(late_unread), session_date))
+    print('  run outside_closes.py and build_records.py first: the card may not say no batch matured at that session '
+          'while one is waiting')
     sys.exit(1)
 
-next_dates = sorted({r['source_h5'].split('matures ')[-1].split(' close')[0] for r in pending if 'matures' in r['source_h5']})
+# A ROW WITH NO MATURITY DATE IS A REAL ROW (30 December 2026). The maturity is computed from the session calendar now,
+# so a fire too recent to have five sessions behind it has no date at all - and the old parser here took everything
+# between 'matures ' and ' close', which for such a row is a sentence and not a date. Only a real date is collected.
+_DUE_RE = re.compile(r'matures (\d{4}-\d{2}-\d{2}) close')
+next_dates = sorted({m.group(1) for r in pending for m in [_DUE_RE.search(r.get('source_h5') or '')] if m})
 next_ar = ' و'.join(day_ar(d) for d in next_dates)
 
 # A DUE DATE PAST THE CALENDAR WE HAVE (main, 28 December 2026). next_dates is read off records.csv, and records.csv
@@ -86,7 +143,9 @@ try:
     _COV = str((json.load(open(_covf, encoding='utf8')) or {}).get('coverage_until') or _COV)
 except Exception:
     pass  # a calendar that cannot be read keeps the last coverage this file knew, and the sentence stays dated
-_due_of = lambda r: (r['source_h5'].split('matures ')[-1].split(' close')[0] if 'matures' in (r.get('source_h5') or '') else '')
+def _due_of(r):
+    m = _DUE_RE.search(r.get('source_h5') or '')
+    return m.group(1) if m else ''
 _dated = [d for d in next_dates if d and d <= _COV]
 _undated = len([r for r in pending if _due_of(r) > _COV])
 next_ar_dated = ' و'.join(day_ar(d) for d in _dated)
@@ -95,15 +154,36 @@ next_ar_dated = ' و'.join(day_ar(d) for d in _dated)
 # read «باقي 0 إشارة، بتستحق .» - a clause that promises a date and then stops. Zero pending is a real state and it gets
 # its own words; the clause is dropped rather than left holding an empty slot, and the guard below refuses to write one.
 _pl = 'إشارات' if 3 <= len(pending) <= 10 else 'إشارة'
+# A PENDING ROW CAN BE WAITING FOR TWO DIFFERENT THINGS, AND THE SENTENCE USED TO SAY ONLY ONE (30 December 2026). Until
+# the outside closes and the index levels were read by programs, a pending row was always a row whose fifth session had
+# not closed yet, so «بتستحق 3 ديسمبر» was true. Now a row can be past its maturity and still waiting - the vendor has not
+# published that bar, or the two sources disagree, or the benchmark level is missing - and printing its maturity date as
+# if it were in the future puts a date from three weeks ago on the card as a coming event. So the rows past their
+# maturity are counted as waiting on a reading from outside the app, and only rows whose fifth session has not closed
+# keep a date.
+_stuck = [r for r in pending if _due_of(r) and _due_of(r) <= _COV]
+_later = [r for r in pending if _due_of(r) and _due_of(r) > _COV]
+_nodate = len(pending) - len(_stuck) - len(_later)
 if not pending:
     _pending_clause_ar = 'مفيش إشارة مستنية دلوقتي'
-elif not _undated:
-    _pending_clause_ar = 'باقي %d %s، بتستحق %s' % (len(pending), _pl, next_ar)
-elif not _dated:
-    _pending_clause_ar = 'باقي %d %s، ولسه ما كملش خمس جلسات بعد إشارته' % (len(pending), _pl)
+elif _stuck and not (_later or _nodate):
+    _pending_clause_ar = ('باقي %d %s، كلها استحقت وواقفة على قراءة إقفال أو مؤشر من برّه التطبيق'
+                          % (len(pending), _pl))
+elif _stuck:
+    rest = []
+    if _later:
+        rest.append('%d بتستحق %s' % (len(_later), next_ar_dated))
+    if _nodate:
+        rest.append('%d لسه ما كملتش خمس جلسات بعد إشارتها' % _nodate)
+    _pending_clause_ar = ('باقي %d %s: %d استحقت وواقفة على قراءة من برّه التطبيق، و%s'
+                          % (len(pending), _pl, len(_stuck), '، و'.join(rest)))
+elif _later and _nodate:
+    _pending_clause_ar = ('باقي %d %s: %d بتستحق %s، و%d لسه ما كملتش خمس جلسات بعد إشارتها'
+                          % (len(pending), _pl, len(_later), next_ar_dated, _nodate))
+elif _later:
+    _pending_clause_ar = 'باقي %d %s، بتستحق %s' % (len(pending), _pl, next_ar_dated)
 else:
-    _pending_clause_ar = ('باقي %d %s: %d بتستحق %s، والباقي لسه ما كملش خمس جلسات بعد إشارته'
-                          % (len(pending), _pl, len(pending) - _undated, next_ar_dated))
+    _pending_clause_ar = 'باقي %d %s، ولسه ما كملش خمس جلسات بعد إشارته' % (len(pending), _pl)
 _pending_tail_ar = (' ' + _pending_clause_ar + '.') if pending else ' ومفيش إشارة مستنية دلوقتي.'
 
 # as_of is when this card was written, so it is this run's clock, stamped on the offset the flow file was written on.
@@ -115,7 +195,15 @@ as_of = dt.datetime.now(dt.timezone(off or dt.timedelta(hours=2))).replace(micro
 
 # Both claims below are read off the flow file and records.csv, not typed: the session it covers, how many stocks it
 # carried, how many fires it produced, and that nothing matured at that session (guarded above, so it is true here).
-if events_today:
+if events_today and late_vendor:
+    # THE SENTENCE MAY NOT SAY NO BATCH MATURED WHEN ONE DID (30 December 2026). Three rows matured at this session and
+    # are waiting on an outside close the vendor has not published; the old sentence said no batch had matured at that
+    # session, which is now false. It says what actually happened instead.
+    events_note_ar = ('ملف الـFlow بتاع جلسة %s منشور وفيه %d سهم و%d إشارة. ودفعة %d إشارة (%s) استحقت عند الإقفال ده، '
+                      'وإقفالها الخارجي لسه ما اتقراش، فمش داخلة في العد.' %
+                      (day_ar(session_date), len(flow_stocks), events_today, len(late_vendor),
+                       '، '.join(r['symbol'] for r in late_vendor)))
+elif events_today:
     events_note_ar = ('ملف الـFlow بتاع جلسة %s منشور وفيه %d سهم و%d إشارة. ومفيش دفعة خلص وقتها في الجلسة دي، '
                       'فالعد زي ما هو.' % (day_ar(session_date), len(flow_stocks), events_today))
 else:
