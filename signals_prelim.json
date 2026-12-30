@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T10:31:02+02:00",
+ "generated_at": "2026-12-30T10:41:11+02:00",
  "session_date": "2026-12-30",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,19 +12,11 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 143,
+ "checked": 204,
  "entries": [],
  "pending": {
-  "AXPH|rsi30": {
-   "ut": 1798617730,
-   "n": 1
-  },
   "LCSW|rsi30": {
    "ut": 1798618111,
-   "n": 1
-  },
-  "SUGR|breakout60": {
-   "ut": 1798617818,
    "n": 1
   },
   "TWSA|breakout60": {
