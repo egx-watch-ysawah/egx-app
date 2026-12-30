@@ -9,6 +9,7 @@
 // الاستفاده ازاي», and every arrow opens what it means, what it affects and what it compares with, one line each.
 // So each row is {label, figure, shape, one-line benefit} and its explanation is three short lines plus a drawer.
 import ADCI from './adci';
+import { GENERATED } from './generated';
 
 export type Why = { short: string[]; full: string[] };
 export type PairBar = { now: number; ref: number; max?: number };
@@ -44,11 +45,11 @@ export type FaceSpec = {
   band: Band;
   rows: Row[];
   chips: Chip[];
-  detail: { label: string; lines: string[] };
-  method?: { label: string; text: string };
+  detail?: { label: string; lines: string[] };   // absent: CardFace reads lines_ar off the card itself
+  method?: { label: string; text: string };      // absent: CardFace reads method_ar off the card itself
 };
 
-export const FACES: Record<string, FaceSpec> = { ADCI };
+export const FACES: Record<string, FaceSpec> = { ADCI, ...GENERATED };
 
 export function faceOf(code: unknown): FaceSpec | null {
   const c = String(code || '').toUpperCase();

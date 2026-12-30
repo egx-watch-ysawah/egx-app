@@ -135,6 +135,13 @@ export function CardFace({ f, d, price, pdt, capRec, head, foot }: {
     : b.benefit;
   const top = f.chips.filter(c => c.place === 'top');
   const risk = f.chips.filter(c => c.place === 'risk');
+  // THE RECORD'S OWN TEXT IS READ OFF THE CARD, NOT COPIED INTO THE FACE. A generated face carries only its shapes; the
+  // study lines and the method sentence are already in the pb card this component was handed, so 121 faces do not carry
+  // 121 copies of their own paragraphs and a corrected line cannot drift from the card it came from.
+  const detailLines: string[] = f.detail && f.detail.lines && f.detail.lines.length ? f.detail.lines : (Array.isArray(d && d.lines_ar) ? d.lines_ar.map(String) : []);
+  const detailLabel = (f.detail && f.detail.label) || 'التفصيل';
+  const methodText = (f.method && f.method.text) || String((d && d.method_ar) || '').trim();
+  const methodLabel = (f.method && f.method.label) || 'طريقة الحساب';
   const cut = (x: any) => dateAr(String(x || '')).split(' ').slice(1).join(' ');
   const pD = cut((d && d.price_date) || pdt);
   const bD = cut((d && (d.base_date || d.mult_date)) || '');
@@ -172,13 +179,13 @@ export function CardFace({ f, d, price, pdt, capRec, head, foot }: {
       </span>)}
     </div> : null}
     <div className="fc-taps">
-      <details className="cr-arrow cr-arrow2" data-arrow="lines">
-        <summary aria-label={f.detail.label}><span className="cr-arrow2-l">{f.detail.label}</span><i className="cr-chev" aria-hidden="true" /></summary>
-        <div className="cr-arrow-b"><ol>{f.detail.lines.map((t, i) => <li key={'d' + i}>{t}</li>)}</ol></div>
-      </details>
-      {f.method ? <details className="cr-arrow cr-arrow2" data-arrow="method">
-        <summary aria-label={f.method.label}><span className="cr-arrow2-l">{f.method.label}</span><i className="cr-chev" aria-hidden="true" /></summary>
-        <div className="cr-arrow-b"><p className="cr-arrow-l">{f.method.text}</p></div>
+      {detailLines.length ? <details className="cr-arrow cr-arrow2" data-arrow="lines">
+        <summary aria-label={detailLabel}><span className="cr-arrow2-l">{detailLabel}</span><i className="cr-chev" aria-hidden="true" /></summary>
+        <div className="cr-arrow-b"><ol>{detailLines.map((t, i) => <li key={'d' + i}>{t}</li>)}</ol></div>
+      </details> : null}
+      {methodText ? <details className="cr-arrow cr-arrow2" data-arrow="method">
+        <summary aria-label={methodLabel}><span className="cr-arrow2-l">{methodLabel}</span><i className="cr-chev" aria-hidden="true" /></summary>
+        <div className="cr-arrow-b"><p className="cr-arrow-l">{methodText}</p></div>
       </details> : null}
     </div>
     <p className="dc-ft">{pD ? 'الأرقام على إقفال ' + pD : 'الأرقام على الإقفال المسجل'}{bD && bD !== pD ? '، والحساب (الأرباح والقيمة الدفترية) بتاريخ ' + bD : ''}.</p>
