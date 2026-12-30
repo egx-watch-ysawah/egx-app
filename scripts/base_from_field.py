@@ -56,11 +56,15 @@ def load(p):
 
 
 def dump(p, d):
+    # ranges.json IS MINIFIED BY EVERY OTHER WRITER (ranges_reprice, band_guard_below, slim_regen), and this one wrote
+    # it with indent=1: 145,662 bytes on one line became 190,037 on 8,392, and the publisher had to minify 0006 by
+    # hand before it could land. The style of the file belongs to the file, not to the writer that touched it.
+    if os.path.basename(p) == 'ranges.json':
+        with open(p, 'w', encoding='utf-8') as f:
+            f.write(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '\n')
+        return
     with open(p, 'w', encoding='utf-8') as f:
-        # THE FILE KEEPS ITS OWN FORMAT (30 December 2026). fairvalue/ranges.json is written minified by every other
-        # writer of it, and this script wrote it with indent=1: the six base changes arrived as 8,384 lines and a
-        # 145,662-byte served file became 190,037. The values were right and the file was no longer the file.
-        json.dump(d, f, ensure_ascii=False, separators=(',', ':'))
+        json.dump(d, f, ensure_ascii=False, indent=1)
         f.write('\n')
 
 
