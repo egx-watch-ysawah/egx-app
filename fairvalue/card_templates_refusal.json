@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-30T09:50:38+02:00",
+ "generated_at": "2026-12-30T09:52:18+02:00",
  "writer": "scripts/card_templates.py",
  "refused": true,
  "counts": {
@@ -10,39 +10,27 @@
   "unexplained": 30
  },
  "rows_losing_slots": 111,
- "uncovered_price_sentences": 37,
+ "uncovered_price_sentences": 24,
  "uncovered_codes": [
-  "ACGC",
   "ADCI",
-  "ALUM",
   "AMIA",
   "AXPH",
   "BIGP",
   "BONY",
   "CCRS",
-  "COPR",
-  "COSG",
   "CSAG",
   "DTPP",
-  "GIHD",
   "GTWL",
-  "HRHO",
-  "ICID",
-  "INEG",
-  "KRDI",
   "MAAL",
   "MASR",
   "MEPA",
   "MHOT",
-  "MLIC",
-  "MMAT",
   "NARE",
   "NHPS",
   "ORHD",
   "PHAR",
   "PRMH",
   "RUBX",
-  "SVCE",
   "TANM",
   "TMGH",
   "UNIP",
@@ -50,231 +38,301 @@
  ],
  "uncovered_by_shape": {
   "band_absent": 2,
-  "book_base": 18,
-  "unclassified": 17
+  "book_base": 5,
+  "past_transaction_price": 2,
+  "peer_comparison": 27,
+  "price_in_working": 1
+ },
+ "uncovered_by_state": {
+  "covered": 13,
+  "refused": 24
  },
  "uncovered_rows": [
   {
    "code": "ACGC",
    "field": "lines_ar",
-   "shape": "book_base",
-   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 29 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.664، القاهرة للزيوت والصابون (COSG) 2.605، الدلتا للسكر (SUGR) 3.054، التعمير والاستشارات الهندسية (DAPH) 3.2"
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 29 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.664، القاهرة للزيوت والصابون (COSG) 2.605، الدلتا للسكر (SUGR) 3.054، التعمير والاستشارات الهندسية (DAPH) 3.2",
+   "state": "covered"
   },
   {
    "code": "ADCI",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "الشركات اللي قارنّا بيها (مكرر الربحية، جدول شركات الأدوية المقارنة): ماكرو (MCRO) 17.79، رميدا (RMDA) 29.84، سي بي سي (CPCI) 12.86 (سعر 15 ديسمبر 2026)، ممفيس للأدوية (MPCI) 14.17، الإسكندرية للأدوية"
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (مكرر الربحية، جدول شركات الأدوية المقارنة): ماكرو (MCRO) 17.79، رميدا (RMDA) 29.84، سي بي سي (CPCI) 12.86 (سعر 15 ديسمبر 2026)، ممفيس للأدوية (MPCI) 14.17، الإسكندرية للأدوية",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-12-15 against a peer table dated 2026-12-29"
   },
   {
    "code": "ALUM",
    "field": "lines_ar",
-   "shape": "book_base",
-   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 29 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.664، القاهرة للزيوت والصابون (COSG) 2.605 (سعر 27 ديسمبر 2026)، الدلتا للسكر (SUGR) 3.054، التعمير والاستشارا"
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 29 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.664، القاهرة للزيوت والصابون (COSG) 2.605 (سعر 27 ديسمبر 2026)، الدلتا للسكر (SUGR) 3.054، التعمير والاستشارا",
+   "state": "covered"
   },
   {
    "code": "AMIA",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "مكرر الربحية على ربح مساهمي الأم آخر 12 شهر مكرر حوالي 10.51، على سعر 15.27 (ربح مساهمي الأم 722.0 مليون على 510.57 مليون سهم)."
+   "shape": "price_in_working",
+   "sentence": "مكرر الربحية على ربح مساهمي الأم آخر 12 شهر مكرر حوالي 10.51، على سعر 15.27 (ربح مساهمي الأم 722.0 مليون على 510.57 مليون سهم).",
+   "state": "covered",
+   "reason": "the price inside a computation the sentence shows its working for"
   },
   {
    "code": "AMIA",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "المقارنة بـ 6 شركات من غير السهم: نعيم القابضة 0.669، أسباير كابيتال 0.85، فالمور القابضة 0.91، بلتون 0.92، أودن للاستثمارات 2.91، العربية للاستثمارات 6.184 (سعر 27 ديسمبر 2026)."
+   "shape": "peer_comparison",
+   "sentence": "المقارنة بـ 6 شركات من غير السهم: نعيم القابضة 0.669، أسباير كابيتال 0.85، فالمور القابضة 0.91، بلتون 0.92، أودن للاستثمارات 2.91، العربية للاستثمارات 6.184 (سعر 27 ديسمبر 2026).",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-12-27 against a peer table dated 2026-12-29"
   },
   {
    "code": "AXPH",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "الشركات اللي قارنّا بيها (مكرر الربحية، جدول شركات الأدوية المقارنة): ماكرو (MCRO) 17.79، رميدا (RMDA) 29.84، سي بي سي (CPCI) 12.86 (سعر 15 ديسمبر 2026)، ADCI 13.17، ممفيس للأدوية (MPCI) 14.17."
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (مكرر الربحية، جدول شركات الأدوية المقارنة): ماكرو (MCRO) 17.79، رميدا (RMDA) 29.84، سي بي سي (CPCI) 12.86 (سعر 15 ديسمبر 2026)، ADCI 13.17، ممفيس للأدوية (MPCI) 14.17.",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-12-15 against a peer table dated 2026-12-29"
   },
   {
    "code": "BIGP",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "المقارنة بمجموعة تجار الجملة في بيانات السوق من غير السهم، 4 شركات: جي بي كورب 0.653، صمد مصر 0.930، الدولية للأعمال التجارية 3.436، إم بي للهندسة والمقاولات 5.836 (سعر 17 ديسمبر 2026) مرة."
+   "shape": "peer_comparison",
+   "sentence": "المقارنة بمجموعة تجار الجملة في بيانات السوق من غير السهم، 4 شركات: جي بي كورب 0.653، صمد مصر 0.930، الدولية للأعمال التجارية 3.436، إم بي للهندسة والمقاولات 5.836 (سعر 17 ديسمبر 2026) مرة.",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-12-17 against a peer table dated 2026-12-29"
   },
   {
    "code": "BONY",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.42، EMFD 0.89، PHDC 1.59، AMER 1.76، TMGH 1.81، ELSH 1.71، OCDI 1.88، ORHD 1.92، EHDR 1.98، OBRI 2.46 (سعر 10 ديسمبر 2026)، HELI 2.48."
+   "shape": "peer_comparison",
+   "sentence": "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.42، EMFD 0.89، PHDC 1.59، AMER 1.76، TMGH 1.81، ELSH 1.71، OCDI 1.88، ORHD 1.92، EHDR 1.98، OBRI 2.46 (سعر 10 ديسمبر 2026)، HELI 2.48.",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-12-10 against a peer table dated 2026-12-29"
   },
   {
    "code": "CCRS",
    "field": "lines_ar",
-   "shape": "book_base",
-   "sentence": "المقارنة بـ 11 شركة تطوير عقاري من غير السهم، ومكرر كل واحدة محسوب على القيمة الدفترية من قوائمها: القاهرة للإسكان والتعمير 0.41، إعمار مصر للتنمية 0.85، بالم هيلز للتعمير 1.56، مجموعة عامر القابضة 1."
+   "shape": "peer_comparison",
+   "sentence": "المقارنة بـ 11 شركة تطوير عقاري من غير السهم، ومكرر كل واحدة محسوب على القيمة الدفترية من قوائمها: القاهرة للإسكان والتعمير 0.41، إعمار مصر للتنمية 0.85، بالم هيلز للتعمير 1.56، مجموعة عامر القابضة 1.",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-12-17 against a peer table dated 2026-12-29"
   },
   {
    "code": "COPR",
    "field": "lines_ar",
-   "shape": "book_base",
-   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، قوائم 30 سبتمبر 2026، أسعار إقفال 29 ديسمبر 2026): PHDC 1.56، AMER 1.83، ELSH 1.56 (سعر 17 ديسمبر 2026)، أوراسكوم للتنمية مصر (ORHD) 1.84، EHDR 1.90، OBRI 2."
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، قوائم 30 سبتمبر 2026، أسعار إقفال 29 ديسمبر 2026): PHDC 1.56، AMER 1.83، ELSH 1.56 (سعر 17 ديسمبر 2026)، أوراسكوم للتنمية مصر (ORHD) 1.84، EHDR 1.90، OBRI 2.",
+   "state": "covered"
   },
   {
    "code": "COSG",
    "field": "lines_ar",
-   "shape": "book_base",
-   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 29 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.664، DAPH 3.225، الفنار للمقاولات العمومية والإنشاءات (FNAR) 3.402، ركاز القابضة المالية (RKAZ) 3.745، العربي"
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 29 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.664، DAPH 3.225، الفنار للمقاولات العمومية والإنشاءات (FNAR) 3.402، ركاز القابضة المالية (RKAZ) 3.745، العربي",
+   "state": "covered"
   },
   {
    "code": "CSAG",
    "field": "lines_ar",
    "shape": "band_absent",
-   "sentence": "سعر 1 ديسمبر لسه فيه التوزيع، والنطاق كمان قبل خصم التوزيع."
+   "sentence": "سعر 1 ديسمبر لسه فيه التوزيع، والنطاق كمان قبل خصم التوزيع.",
+   "state": "refused",
+   "reason": "a band the sentence does not print"
   },
   {
    "code": "DTPP",
    "field": "lines_ar",
    "shape": "book_base",
-   "sentence": "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 3 ديسمبر 2026 إلا لو متكتب غير كده): DTPP 4.285 والشركة مستبعدة من الحساب، MEPA 3.775، UNIP 1.507، MEGM 0.369 (سعر 26 نوفمبر، والسهم مش بتداول من أبريل"
+   "sentence": "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 3 ديسمبر 2026 إلا لو متكتب غير كده): DTPP 4.285 والشركة مستبعدة من الحساب، MEPA 3.775، UNIP 1.507، MEGM 0.369 (سعر 26 نوفمبر، والسهم مش بتداول من أبريل",
+   "state": "refused",
+   "reason": "the base it prints is the book value, with no slot"
   },
   {
    "code": "GIHD",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "الشركات اللي قارنّا بيها (مكرر الربحية، 29 ديسمبر 2026): مدينة مصر (MASR) 4.207، سوديك (OCDI) 7.433، زهراء المعادي (ZMID) 9.040، بايونيرز بروبرتيز (PRDC) 10.023، العبور للاستثمار العقاري (OBRI) 10.786"
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (مكرر الربحية، 29 ديسمبر 2026): مدينة مصر (MASR) 4.207، سوديك (OCDI) 7.433، زهراء المعادي (ZMID) 9.040، بايونيرز بروبرتيز (PRDC) 10.023، العبور للاستثمار العقاري (OBRI) 10.786",
+   "state": "covered"
   },
   {
    "code": "GTWL",
    "field": "lines_ar",
    "shape": "book_base",
-   "sentence": "للمقارنة: القيمة الدفترية للسهم 26.90 جنيه لو الزيادة اتنفذت، والسعر 1.88 مرة منها (8 ديسمبر 2026)."
+   "sentence": "للمقارنة: القيمة الدفترية للسهم 26.90 جنيه لو الزيادة اتنفذت، والسعر 1.88 مرة منها (8 ديسمبر 2026).",
+   "state": "refused",
+   "reason": "the base it prints is the book value, with no slot"
   },
   {
    "code": "HRHO",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "9 شركات من جدول السمسرة المقارن: ASPI 0.85، BTFH 0.91، PRMH 1.42، AFDI 2.51 (سعر 29 ديسمبر 2026)، EASB 2.95 (سعر 29 ديسمبر 2026)، KWIN 3.46 (سعر 20 ديسمبر 2026)، EBSC 4.04، GRCA 3.90 (سعر 20 ديسمبر 20"
+   "shape": "peer_comparison",
+   "sentence": "9 شركات من جدول السمسرة المقارن: ASPI 0.85، BTFH 0.91، PRMH 1.42، AFDI 2.51 (سعر 29 ديسمبر 2026)، EASB 2.95 (سعر 29 ديسمبر 2026)، KWIN 3.46 (سعر 20 ديسمبر 2026)، EBSC 4.04، GRCA 3.90 (سعر 20 ديسمبر 20",
+   "state": "covered"
   },
   {
    "code": "ICID",
    "field": "lines_ar",
-   "shape": "book_base",
-   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 29 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.664، القاهرة للزيوت والصابون (COSG) 2.605 (سعر 27 ديسمبر 2026)، الدلتا للسكر (SUGR) 3.054، التعمير والاستشارا"
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 29 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.664، القاهرة للزيوت والصابون (COSG) 2.605 (سعر 27 ديسمبر 2026)، الدلتا للسكر (SUGR) 3.054، التعمير والاستشارا",
+   "state": "covered"
   },
   {
    "code": "INEG",
    "field": "lines_ar",
-   "shape": "book_base",
-   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 29 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.664، القاهرة للزيوت والصابون (COSG) 2.605، الدلتا للسكر (SUGR) 3.054، DAPH 3.225، الفنار للمقاولات العمومية و"
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 29 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.664، القاهرة للزيوت والصابون (COSG) 2.605، الدلتا للسكر (SUGR) 3.054، DAPH 3.225، الفنار للمقاولات العمومية و",
+   "state": "covered"
   },
   {
    "code": "KRDI",
    "field": "lines_ar",
-   "shape": "book_base",
-   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 29 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.664، القاهرة للزيوت والصابون (COSG) 2.605، الدلتا للسكر (SUGR) 3.054، التعمير والاستشارات الهندسية (DAPH) 3.2"
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 29 ديسمبر 2026): جدوى للتنمية الصناعية (GDWA) 0.664، القاهرة للزيوت والصابون (COSG) 2.605، الدلتا للسكر (SUGR) 3.054، التعمير والاستشارات الهندسية (DAPH) 3.2",
+   "state": "covered"
   },
   {
    "code": "MAAL",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "الشركات اللي قارنّا بيها (مكرر الربحية، 1 ديسمبر 2026): مدينة مصر (MASR) 4.659، سوديك (OCDI) 8.187، زهراء المعادي (ZMID) 9.81، بايونيرز بروبرتيز (PRDC) 10.634، العبور للاستثمار العقاري (OBRI) 10.363 ("
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (مكرر الربحية، 1 ديسمبر 2026): مدينة مصر (MASR) 4.659، سوديك (OCDI) 8.187، زهراء المعادي (ZMID) 9.81، بايونيرز بروبرتيز (PRDC) 10.634، العبور للاستثمار العقاري (OBRI) 10.363 (",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-11-26, 2026-12-01 against a peer table dated 2026-12-29"
   },
   {
    "code": "MASR",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.41، EMFD 0.85، PHDC 1.57، TMGH 1.75، ELSH 1.56 (سعر 17 ديسمبر 2026)، AMER 1.82، OCDI 1.74، ORHD 1.84، EHDR 1.90، OBRI 2.47 (سعر 17 ديسمبر 2026)،"
+   "shape": "peer_comparison",
+   "sentence": "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.41، EMFD 0.85، PHDC 1.57، TMGH 1.75، ELSH 1.56 (سعر 17 ديسمبر 2026)، AMER 1.82، OCDI 1.74، ORHD 1.84، EHDR 1.90، OBRI 2.47 (سعر 17 ديسمبر 2026)،",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-12-17 against a peer table dated 2026-12-29"
   },
   {
    "code": "MEPA",
    "field": "lines_ar",
    "shape": "book_base",
-   "sentence": "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 29 ديسمبر 2026 إلا لو متكتب غير كده): DTPP 3.918، MEPA 3.775 والشركة مستبعدة من الحساب، UNIP 1.429، MEGM 0.369 (سعر 26 نوفمبر، والسهم مش بتداول من أبري"
+   "sentence": "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 29 ديسمبر 2026 إلا لو متكتب غير كده): DTPP 3.918، MEPA 3.775 والشركة مستبعدة من الحساب، UNIP 1.429، MEGM 0.369 (سعر 26 نوفمبر، والسهم مش بتداول من أبري",
+   "state": "refused",
+   "reason": "the base it prints is the book value, with no slot"
   },
   {
    "code": "MHOT",
    "field": "lines_ar",
-   "shape": "book_base",
-   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 1 ديسمبر 2026): الوادي للاستثمار (ELWA) 0.67، بيراميزا للفنادق (PHTV) 2.80 (330 على 120.40)، شرم دريمز (SDTI) 8.72 (سعر 30 نوفمبر 2026)، مرسى مرسى علم (MMAT)"
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 1 ديسمبر 2026): الوادي للاستثمار (ELWA) 0.67، بيراميزا للفنادق (PHTV) 2.80 (330 على 120.40)، شرم دريمز (SDTI) 8.72 (سعر 30 نوفمبر 2026)، مرسى مرسى علم (MMAT)",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-11-30, 2026-12-01 against a peer table dated 2026-12-29"
   },
   {
    "code": "MHOT",
    "field": "lines_ar",
    "shape": "band_absent",
-   "sentence": "عرض النطاق 297.6% من أوله لآخره، وهو عريض لأن مضاعف شرم دريمز 8.72 (سعر 30 نوفمبر 2026) مقابل 0.67 للوادي."
+   "sentence": "عرض النطاق 297.6% من أوله لآخره، وهو عريض لأن مضاعف شرم دريمز 8.72 (سعر 30 نوفمبر 2026) مقابل 0.67 للوادي.",
+   "state": "refused",
+   "reason": "a band the sentence does not print"
   },
   {
    "code": "MLIC",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "الطرح كان 750 مليون سهم (15% من رأس المال) بيع من شركة مصر القابضة للتأمين بسعر 12.80 جنيه."
+   "shape": "past_transaction_price",
+   "sentence": "الطرح كان 750 مليون سهم (15% من رأس المال) بيع من شركة مصر القابضة للتأمين بسعر 12.80 جنيه.",
+   "state": "covered",
+   "reason": "a past transaction price, not a claim about the current price"
   },
   {
    "code": "MMAT",
    "field": "lines_ar",
-   "shape": "book_base",
-   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 29 ديسمبر 2026): الوادي للاستثمار (ELWA) 0.61، بيراميزا (PHTV) 2.72، مصر للفنادق (MHOT) 3.65، شرم دريمز (SDTI) 8.94 (سعر 29 ديسمبر 2026)."
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، 29 ديسمبر 2026): الوادي للاستثمار (ELWA) 0.61، بيراميزا (PHTV) 2.72، مصر للفنادق (MHOT) 3.65، شرم دريمز (SDTI) 8.94 (سعر 29 ديسمبر 2026).",
+   "state": "covered"
   },
   {
    "code": "NARE",
    "field": "lines_ar",
-   "shape": "book_base",
-   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، قوائم 30 سبتمبر 2026، جدول الشركات المقارنة): PHDC 1.57، AMER 1.82، ELSH 1.56 (سعر 17 ديسمبر 2026)، أوراسكوم للتنمية مصر (ORHD) 1.84، EHDR 1.90، OBRI 2.47 (س"
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، قوائم 30 سبتمبر 2026، جدول الشركات المقارنة): PHDC 1.57، AMER 1.82، ELSH 1.56 (سعر 17 ديسمبر 2026)، أوراسكوم للتنمية مصر (ORHD) 1.84، EHDR 1.90، OBRI 2.47 (س",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-09-30, 2026-12-10, 2026-12-17 against a peer table dated 2026-12-29"
   },
   {
    "code": "NHPS",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "الشركات اللي قارنّا بيها (مكرر الربحية، 16 ديسمبر 2026): مدينة مصر (MASR) 4.117، السادس من أكتوبر للتنمية/سوديك (OCDI) 7.384، الزهراء المعادي للاستثمار والتعمير (ZMID) 8.779، بايونيرز بروبرتيز للتنمية"
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (مكرر الربحية، 16 ديسمبر 2026): مدينة مصر (MASR) 4.117، السادس من أكتوبر للتنمية/سوديك (OCDI) 7.384، الزهراء المعادي للاستثمار والتعمير (ZMID) 8.779، بايونيرز بروبرتيز للتنمية",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-12-16 against a peer table dated 2026-12-29"
   },
   {
    "code": "ORHD",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.40، EMFD 0.85، PHDC 1.55، AMER 1.77، TMGH 1.76، ELSH 1.56 (سعر 17 ديسمبر 2026)، OCDI 1.74، ORHD 1.808، EHDR 1.91، OBRI 2.47، HELI 2.47 (أسعار 28"
+   "shape": "peer_comparison",
+   "sentence": "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.40، EMFD 0.85، PHDC 1.55، AMER 1.77، TMGH 1.76، ELSH 1.56 (سعر 17 ديسمبر 2026)، OCDI 1.74، ORHD 1.808، EHDR 1.91، OBRI 2.47، HELI 2.47 (أسعار 28",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-12-17, 2026-12-28 against a peer table dated 2026-12-29"
   },
   {
    "code": "PHAR",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "10 شركات أدوية من جدول المقارنة: MIPH 1.39، RMDA 4.02، ADCI 3.64، MCRO 4.36، AXPH 4.61، OCPH 6.32، CPCI 5.58 (سعر 15 ديسمبر 2026)، MPCI 8.07، SIPC 10.07، NIPH 10.23."
+   "shape": "peer_comparison",
+   "sentence": "10 شركات أدوية من جدول المقارنة: MIPH 1.39، RMDA 4.02، ADCI 3.64، MCRO 4.36، AXPH 4.61، OCPH 6.32، CPCI 5.58 (سعر 15 ديسمبر 2026)، MPCI 8.07، SIPC 10.07، NIPH 10.23.",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-12-15 against a peer table dated 2026-12-29"
   },
   {
    "code": "PRMH",
    "field": "lines_ar",
-   "shape": "book_base",
-   "sentence": "على أساس جدول المقارنة (حقوق 30 يونيو 2026) القيمة الدفترية 1.456 جنيه والمضاعف عند السعر 1.40 مرة، وده اللي ظاهر على كارت أودن من نفس الجدول، والفرق بين الرقمين مصدره تحديث الحقوق لـ30 سبتمبر."
+   "shape": "peer_comparison",
+   "sentence": "على أساس جدول المقارنة (حقوق 30 يونيو 2026) القيمة الدفترية 1.456 جنيه والمضاعف عند السعر 1.40 مرة، وده اللي ظاهر على كارت أودن من نفس الجدول، والفرق بين الرقمين مصدره تحديث الحقوق لـ30 سبتمبر.",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-06-30 against a peer table dated 2026-12-29"
   },
   {
    "code": "RUBX",
    "field": "lines_ar",
    "shape": "book_base",
-   "sentence": "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 10 ديسمبر 2026): UNIP 1.507، MEPA 3.775، DTPP 4.285، RUBX 3.302 والشركة مستبعدة من الحساب."
+   "sentence": "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 10 ديسمبر 2026): UNIP 1.507، MEPA 3.775، DTPP 4.285، RUBX 3.302 والشركة مستبعدة من الحساب.",
+   "state": "refused",
+   "reason": "the base it prints is the book value, with no slot"
   },
   {
    "code": "SVCE",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "زيادة رأس المال 2,411 مليون اتقفلت بسعر 5.0 جنيه للسهم حوالي سبتمبر 2026 (482.26 مليون سهم جديدة)، وقيد الأسهم الجديدة للتداول مش مؤكد عندنا."
+   "shape": "past_transaction_price",
+   "sentence": "زيادة رأس المال 2,411 مليون اتقفلت بسعر 5.0 جنيه للسهم حوالي سبتمبر 2026 (482.26 مليون سهم جديدة)، وقيد الأسهم الجديدة للتداول مش مؤكد عندنا.",
+   "state": "covered",
+   "reason": "a past transaction price, not a claim about the current price"
   },
   {
    "code": "TANM",
    "field": "lines_ar",
-   "shape": "book_base",
-   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، قوائم 30 سبتمبر 2026، جدول الشركات المقارنة): PHDC 1.57، AMER 1.82، ELSH 1.56 (سعر 17 ديسمبر 2026)، أوراسكوم للتنمية مصر (ORHD) 1.84، EHDR 1.90، OBRI 2.47 (س"
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (القيمة الدفترية، قوائم 30 سبتمبر 2026، جدول الشركات المقارنة): PHDC 1.57، AMER 1.82، ELSH 1.56 (سعر 17 ديسمبر 2026)، أوراسكوم للتنمية مصر (ORHD) 1.84، EHDR 1.90، OBRI 2.47 (س",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-09-30, 2026-12-10, 2026-12-17 against a peer table dated 2026-12-29"
   },
   {
    "code": "TMGH",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.40، EMFD 0.85، PHDC 1.55، AMER 1.77، TMGH 1.861، ELSH 1.56 (سعر 17 ديسمبر 2026)، OCDI 1.74، ORHD 1.82، EHDR 1.91، OBRI 2.47، HELI 2.47 (أسعار 28"
+   "shape": "peer_comparison",
+   "sentence": "لوحة المطورين 11 شركة بدفاتر متطابقة مع القوائم: ELKA 0.40، EMFD 0.85، PHDC 1.55، AMER 1.77، TMGH 1.861، ELSH 1.56 (سعر 17 ديسمبر 2026)، OCDI 1.74، ORHD 1.82، EHDR 1.91، OBRI 2.47، HELI 2.47 (أسعار 28",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-12-17, 2026-12-28 against a peer table dated 2026-12-29"
   },
   {
    "code": "UNIP",
    "field": "lines_ar",
    "shape": "book_base",
-   "sentence": "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 8 ديسمبر 2026 إلا لو متكتب غير كده): DTPP 4.010، MEPA 3.717، UNIP 1.507 والشركة مستبعدة من الحساب، MEGM 0.369 (سعر 26 نوفمبر، والسهم مش بتداول من أبريل"
+   "sentence": "شركات التغليف (قيمة دفترية للسهم من الدراسة، سعر 8 ديسمبر 2026 إلا لو متكتب غير كده): DTPP 4.010، MEPA 3.717، UNIP 1.507 والشركة مستبعدة من الحساب، MEGM 0.369 (سعر 26 نوفمبر، والسهم مش بتداول من أبريل",
+   "state": "refused",
+   "reason": "the base it prints is the book value, with no slot"
   },
   {
    "code": "UTOP",
    "field": "lines_ar",
-   "shape": "unclassified",
-   "sentence": "الشركات اللي قارنّا بيها (مكرر الربحية، 28 ديسمبر 2026): MASR 4.256، OCDI 7.423، ZMID 9.142، PRDC 9.976، OBRI 10.781 (سعر 28 ديسمبر 2026)."
+   "shape": "peer_comparison",
+   "sentence": "الشركات اللي قارنّا بيها (مكرر الربحية، 28 ديسمبر 2026): MASR 4.256، OCDI 7.423، ZMID 9.142، PRDC 9.976، OBRI 10.781 (سعر 28 ديسمبر 2026).",
+   "state": "refused",
+   "reason": "prints peer figures dated 2026-12-28 against a peer table dated 2026-12-29"
   }
  ],
  "regressed_codes": [

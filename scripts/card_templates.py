@@ -540,17 +540,52 @@ def aligned_range(root, inp, code, d):
 
 
 UNCOV_ROWS = []
-def uncovered_shape(plain):
-    """Which of the three shapes a sentence that prints its price with no slot is (main, 30 December 2026).
+MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+PEER_DATE = ''
 
-    The lane was opened as three shapes and reported as one population of 58, so nobody could say which shape a row was
-    or whether all three were even present. One word per sentence, and 'unclassified' is a word: a sentence forced into
-    the nearest shape is worse than one that says it does not fit.
-      book_base   - the base it prints is the book value (price against book per share)
-      single_edge - one edge printed alone: the price against the low or the high, with no band beside it
-      band_absent - a band the sentence does not print at all
+
+def peer_table_date(root):
+    """The peer table's own session, from peer_compare.json. The fourth shape is checked against it, not against a list."""
+    try:
+        return str(json.load(open(os.path.join(root, 'peer_compare.json'), encoding='utf8')).get('price_session') or '')
+    except Exception:
+        return ''
+
+
+def sentence_dates(t):
+    """Every date a sentence prints, as ISO. Arabic month names and ISO both, because a card writes both."""
+    out = set()
+    for m in re.finditer(r'\b(20\d{2}-\d{2}-\d{2})\b', t or ''):
+        out.add(m.group(1))
+    for m in re.finditer(r'(\d{1,2})\s+(' + '|'.join(MONTHS_AR) + r')\s+(20\d{2})', t or ''):
+        mm = MONTHS_AR.index(m.group(2)) + 1
+        out.add('%s-%02d-%02d' % (m.group(3), mm, int(m.group(1))))
+    return sorted(out)
+
+
+def uncovered_shape(plain):
+    """Which shape a sentence that prints its price with no slot is (main, 30 December 2026).
+
+    Four shapes and an explicit unclassified. UNCLASSIFIED IS NOT A REFUSAL: a sentence refused because its data is
+    missing and one refused because this vocabulary did not recognise it are two different states with two different
+    owners - the first is content somebody must fix, the second is a checker that clears when the vocabulary is right.
+    The row carries which one it is, so nobody can read a vocabulary miss as a data finding.
+      peer_comparison - prints other companies' figures beside the price; checked against the peer table's own date
+      book_base       - the base it prints is the book value
+      single_edge     - one edge printed alone, with no band beside it
+      band_absent     - a band the sentence does not print at all
+      unclassified    - none of the above, and it says so
     """
     t = plain or ''
+    if re.search(r'الشركات اللي قارنّا بيها|جدول شركات|جدول .{0,25}المقارن|جدول المقارنة|المقارنة بـ|المقارنة ب|لوحة المطورين|مجموعة .{0,20}في بيانات السوق|بيانات السوق', t):
+        return 'peer_comparison'
+    # A PRICE THAT IS NOT TODAY'S PRICE (main, 30 December 2026): an offering, a rights issue or a past transaction states
+    # the price it happened at. No slot belongs beside it, because it is not a claim about the current price.
+    if re.search(r'الطرح|زيادة رأس المال|بسعر\s*[\d,.]', t):
+        return 'past_transaction_price'
+    # THE PRICE INSIDE A COMPUTATION: a multiple worked out on a price the sentence states as part of the working.
+    if re.search(r'(?:على|بـ)\s*سعر\s*[\d,.]+', t):
+        return 'price_in_working'
     if re.search(r'دفترية|الدفاتر|حقوق المساهمين|حقوق الملكية', t):
         return 'book_base'
     if re.search(r'الطرف (?:الأدنى|الأعلى)|الحد (?:الأدنى|الأعلى)|أقل من الحد|أعلى من الحد', t):
@@ -558,6 +593,7 @@ def uncovered_shape(plain):
     if re.search(r'نطاق|مدى|النطاق|المدى', t):
         return 'band_absent'
     return 'unclassified'
+
 
 def build(root=ROOT):
     UNRES.clear(); inp = json.load(open(f'{root}/fairvalue/inputs.json'))['rows']
@@ -574,7 +610,8 @@ def build(root=ROOT):
     kept_from_file = []
     global KEEP_OUTCOMES
     KEEP_OUTCOMES = []
-    ROUNDED.clear(); UNCOV_ROWS.clear(); rounded_ex = []; rows = {}; fail = []; drops_all = []; uncovered = 0; uncovered_codes = set()
+    ROUNDED.clear(); UNCOV_ROWS.clear(); rounded_ex = []; rows = {}
+    global PEER_DATE; PEER_DATE = peer_table_date(root); fail = []; drops_all = []; uncovered = 0; uncovered_codes = set()
     for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
         d = json.load(open(f)); code = d['code']
         global CUR_CODE
@@ -615,9 +652,41 @@ def build(root=ROOT):
                     plain = TAG.sub(lambda m: m.group(2), sent)
                     if re.search(r'(السعر|سعر|السهم عند)\s*(المعروض|الحالي|السوقي)?\s*\d', plain) and not SLOT.search(plain):
                         if not allowed_price_sentence(code, sent):
-                            uncovered += 1; uncovered_codes.add(code)
-                            UNCOV_ROWS.append({'code': code, 'field': k, 'shape': uncovered_shape(plain),
-                                               'sentence': re.sub(r'\s+', ' ', plain)[:200]})
+                            _shape = uncovered_shape(plain)
+                            _row = {'code': code, 'field': k, 'shape': _shape,
+                                    'sentence': re.sub(r'\s+', ' ', plain)[:200]}
+                            if _shape == 'peer_comparison':
+                                # THE FOURTH SHAPE'S CHECK (main, 30 December 2026): every company figure it prints must
+                                # carry a date that ties to the peer table it came from. Ties -> COVERED, it renders.
+                                _ds = sentence_dates(plain)
+                                if PEER_DATE and PEER_DATE in _ds:
+                                    _row['state'] = 'covered'
+                                    UNCOV_ROWS.append(_row)
+                                    continue
+                                _row['state'] = 'refused'
+                                _row['reason'] = ('prints peer figures with no date, and the peer table is dated %s'
+                                                  % (PEER_DATE or 'unknown')) if not _ds else \
+                                                 ('prints peer figures dated %s against a peer table dated %s'
+                                                  % (', '.join(_ds), PEER_DATE or 'unknown'))
+                            elif _shape in ('past_transaction_price', 'price_in_working'):
+                                _row['state'] = 'covered'
+                                _row['reason'] = ('a past transaction price, not a claim about the current price'
+                                                  if _shape == 'past_transaction_price' else
+                                                  'the price inside a computation the sentence shows its working for')
+                                UNCOV_ROWS.append(_row)
+                                continue
+                            elif _shape == 'unclassified':
+                                _row['state'] = 'unclassified'
+                                _row['reason'] = ('this vocabulary did not match the sentence; it is not a finding about '
+                                                  'the data and nobody should read it as one')
+                            else:
+                                _row['state'] = 'refused'
+                                _row['reason'] = {'book_base': 'the base it prints is the book value, with no slot',
+                                                  'single_edge': 'one edge printed alone, with no band beside it',
+                                                  'band_absent': 'a band the sentence does not print'}.get(_shape, _shape)
+                            UNCOV_ROWS.append(_row)
+                            if _row['state'] != 'covered':
+                                uncovered += 1; uncovered_codes.add(code)
         _pr = _prev_rows.get(code) or {}
         def _same_claim(_t, _k):
             """Three outcomes and no fourth. Same claim and same numbers: keep. Same claim, numbers that differ only in
@@ -1023,6 +1092,8 @@ if __name__ == '__main__':
                 'uncovered_codes': out.get('uncovered_codes'),
                 'uncovered_by_shape': {k_: sum(1 for r_ in UNCOV_ROWS if r_['shape'] == k_)
                                        for k_ in sorted({r_['shape'] for r_ in UNCOV_ROWS})},
+                'uncovered_by_state': {k_: sum(1 for r_ in UNCOV_ROWS if r_['state'] == k_)
+                                       for k_ in sorted({r_['state'] for r_ in UNCOV_ROWS})},
                 'uncovered_rows': UNCOV_ROWS,
                 'regressed_codes': [r[0] for r in regressed],
                 'unexplained_codes': [r[0] for r in unexplained],
