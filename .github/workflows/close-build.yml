@@ -976,6 +976,18 @@ jobs:
         run: |
           python3 scripts/card_band_identity_check.py . | tee /tmp/card_band_identity.txt || true
           { echo '### A card band against its own range'; grep -E '^card band identity' /tmp/card_band_identity.txt || true; grep -E '^  ARGUES' /tmp/card_band_identity.txt | head -5 || true; grep -E '^FLIP CONDITION' -A2 /tmp/card_band_identity.txt || true; } >> "$GITHUB_STEP_SUMMARY"
+      # THE THREE PAGE CHECKS WERE READING A FILE THE READER NEVER GETS (main, 30 December 2026). V7Card reads the
+      # studies bundle first and only falls back to the page JSON, and all 34 bundled codes have a page JSON that differs
+      # from what the bundle serves - not one has an identical book_value. So page_ratio_check, page_pct_check and
+      # page_base_check have been checking a file those readers never receive, which is why a patch that corrected three
+      # page files was half inert. Not a new check: the same three, run twice, against both objects, printed side by
+      # side. Reports only - if the bundle fails one, that is a finding and the publish decision belongs to main.
+      - name: "7a8. The three page checks against the page JSON and against the studies bundle a reader actually gets (reports only)"
+        if: ${{ !cancelled() }}
+        run: |
+          python3 scripts/bundle_page_check.py . | tee /tmp/bundle_page.txt || true
+          { echo '### Page checks against the page JSON and against the bundle';
+            grep -E '^bundle page check|^  [a-z_]+ +page JSON|^  +bundle   |^  +SAME|^  +DIFFERS' /tmp/bundle_page.txt | head -14 || true; } >> "$GITHUB_STEP_SUMMARY"
       # TWO READINGS WERE WRITTEN, TESTED AND NEVER RUN (main, 30 December 2026). scripts/two_price_check.py and
       # scripts/annualised_eps_check.py came in 98a426dce at 10:14, measuring exactly the two things this estate had
       # been measuring by hand all week: a page that shows two prices for one stock with no way to tell them apart, and
