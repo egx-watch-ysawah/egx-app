@@ -124,7 +124,14 @@ export function CardFace({ f, d, price, pdt, capRec, head, foot }: {
   const uu = useUnit(String((d && d.code) || f.code));
   const unit = uu && uu.ready ? uu.txt : '';
   const b = f.band;
-  const X = (v: number) => ((v - b.axis_min) / (b.axis_max - b.axis_min)) * 100;
+  // THE AXIS IS COMPUTED WHERE THE PRICE IS, NOT WHERE THE FACE WAS WRITTEN. A generated face carries the axis it was
+  // built with, and a close that moves afterwards would put the marker outside the track - the one mark on this card a
+  // reader takes without thinking. So the axis is derived from the bands and the price on screen every render, and the
+  // position is clamped so no band and no marker can ever be drawn off the track.
+  const axisLo = Math.min.apply(null, b.bands.map(z => z.low).concat([price])) * 0.92;
+  const axisHi = Math.max.apply(null, b.bands.map(z => z.high).concat([price])) * 1.05;
+  const span = axisHi - axisLo > 0 ? axisHi - axisLo : 1;
+  const X = (v: number) => Math.max(0.6, Math.min(99.4, ((v - axisLo) / span) * 100));
   // THE DISTANCE IS COMPUTED AT THE PRICE ON THE CARD, never read back out of a stored sentence: the record's own
   // sentence was written at 207.90 and would print 24.3% under a price of 209.96.
   const pct1 = (x: number) => (Math.round(x * 1000) / 10).toFixed(1) + '%';
