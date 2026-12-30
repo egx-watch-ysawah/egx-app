@@ -65,6 +65,7 @@ jobs:
           python3 scripts/pages_price_sync.py .
           python3 scripts/page_ratio_rule.py .   # a multiple printed in a sentence is computed from the base that sentence prints, at the card's price: without this the price moves and the multiple beside it stays where it was (main, 27 Dec 2026)
           python3 scripts/page_yield_rule.py .   # a dividend yield is computed from the per-share amount the page prints and the card's close, and the price the sentence names is the card's: ISMQ printed 5.2% at 6.72 against a card at 6.55, MBSC 6.2% at 330 against 316.98 (main, 30 Dec 2026)
+          python3 scripts/page_pct_rule.py .   # a percentage printed over a range is computed from the card's price and the range the sentence prints: HDBK said 55% where 97.02 over its printed top of 62.8 is 54% (main, 30 Dec 2026)
       - name: Gate, no page may print a figure that disagrees with its own card
         run: |
           python3 scripts/pages_price_check.py . || { rc=$?; if [ "$rc" = 2 ]; then echo "::warning::pages_price_check reported sentences it could not read; they are listed above and do not block this commit"; else exit $rc; fi; }
