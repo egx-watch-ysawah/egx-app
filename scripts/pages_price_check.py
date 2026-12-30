@@ -486,6 +486,14 @@ def main(root, quiet=False):
             return 1
         print('pages price check: %d unread code(s), %d sentence(s), every one on the baseline of %d (%s)'
               % (len(now), n_now, len(known), base.get('date')))
+        # WHAT THE UNREAD SENTENCES ARE, WHERE A READER OF THE BASELINE SEES IT (main, 30 December 2026): a list of
+        # codes is a permission slip unless it says what it is made of. Each shape prints its codes and its reason, so
+        # the next person knows whether the list is waiting on a parser or on a decision.
+        for what, info in sorted((base.get('unread_shapes') or {}).items()):
+            codes = info.get('codes') or []
+            print('  %-13s %d sentence(s) on %d code(s): %s' % (what, info.get('sentences', 0), len(codes), ' '.join(codes)))
+            if info.get('why'):
+                print('  %-13s why: %s' % ('', info['why']))
         return 1 if bad else 0
     return 1 if bad else (2 if unreadp else 0)
 
