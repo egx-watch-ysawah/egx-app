@@ -134,6 +134,12 @@ jobs:
       # cards are built from, the slim, card_status, and the frozen-line record. It runs BEFORE 7b on purpose: 7b
       # resets these paths out of the index because in close-build the data commit decides them, and here nothing else
       # will. Same hold as 6b on an unsound card_status, and the same push-retry shape.
+      - name: Publish guard - the session this tree would publish is the one the marker blesses
+        # Called by every workflow that can land a reader-visible path (main, 30 December 2026). Three states in words:
+        # blessed, in flight (2b committed the session, 6b has not blessed it yet), and store ahead of the marker
+        # (refused). This workflow does not write the store; the guard is here so it cannot publish on top of a session
+        # nothing checked.
+        run: python3 scripts/blessed_session_guard.py "$PWD"
       - name: 6b'. Commit the analysis outputs (the store is already published; this is the half that never landed)
         id: commit_analysis
         if: ${{ !cancelled() && steps.guard.outputs.analysis_only == 'true' }}

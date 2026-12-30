@@ -35,6 +35,12 @@ jobs:
       # session behind, and the next run failed the same way. That ran from 15 December 2026 and was broken by hand twice,
       # on 16 and 17 December (e5333ac, f0bd39d), by committing this one file. The run stays red so the alarm keeps its
       # teeth; only the files land. An alarm and its remedy on one switch can report or act, never both.
+      - name: Publish guard - the session this tree would publish is the one the marker blesses
+        # Called by every workflow that can land a reader-visible path (main, 30 December 2026). Three states in words:
+        # blessed, in flight (2b committed the session, 6b has not blessed it yet), and store ahead of the marker
+        # (refused). This workflow does not write the store; the guard is here so it cannot publish on top of a session
+        # nothing checked.
+        run: python3 scripts/blessed_session_guard.py "$PWD"
       - name: Commit the signals files when they changed
         if: always()
         run: |

@@ -35,6 +35,12 @@ jobs:
           print(json.dumps({"latest": [json.loads(l) for l in open("gold/history.jsonl")][-1]}))
           PY
           echo "wrote=true" >> "$GITHUB_OUTPUT"
+      - name: Publish guard - the session this tree would publish is the one the marker blesses
+        # Called by every workflow that can land a reader-visible path (main, 30 December 2026). Three states in words:
+        # blessed, in flight (2b committed the session, 6b has not blessed it yet), and store ahead of the marker
+        # (refused). This workflow does not write the store; the guard is here so it cannot publish on top of a session
+        # nothing checked.
+        run: python3 scripts/blessed_session_guard.py "$PWD"
       - name: Commit the new snapshot
         id: push
         if: steps.snap.outputs.wrote == 'true'

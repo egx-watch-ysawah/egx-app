@@ -115,11 +115,18 @@ def main():
         print('READER_PATH_WRITERS FAILED: %d workflow(s) can publish and do not call the guard:' % len(silent))
         for n, w in silent:
             print('  %-28s %s' % (n, w))
-        if check:
-            return 1
-        print('  (report only; pass --check to make this a gate)')
     else:
         print('reader_path_writers: every writer calls the guard')
+    # 8 OF 8 (main, 30 December 2026). While the count was climbing this was a NAMED RED in the output and the build
+    # stayed green, because a check that is red from the day it is wired teaches everyone to ignore red. It is now
+    # complete, so it is a control: a workflow that appears tomorrow and can put a reader-visible path on main without
+    # calling the guard fails the build, rather than being counted in a report nobody reads.
+    if silent:
+        print('FAIL reader_path_writers_guard_coverage: %d of %d writer(s) do not call the guard' % (len(silent), len(writers)))
+        for n, w in silent:
+            print('  UNGUARDED %s - %s' % (n, w))
+        return 1
+    print('PASS reader_path_writers_guard_coverage: %d of %d writer(s) call the guard' % (len(writers), len(writers)))
     # ---- THE ENUMERATION ASSERTS ITSELF (main, 29 December 2026) ----
     # Wired into card_test_gate.py, so a build fails on this. What it asserts is what it can honestly assert today: every
     # workflow file that can commit is PLACED - named as a writer, named as outside this check, or carrying no git add and
