@@ -2,9 +2,9 @@
  "source": "https://scanner.tradingview.com/global/scan",
  "note": "delayed 15 minutes, single source, level only (no history)",
  "times_note": "fetched_at_utc = the last read of the scanner; ut = our read time of the last level change (kept while the level does not move); scanner_update_time = the tick the scanner reports for that index; the scanner runs about 15 minutes behind and its indices tick less often than that, so the tick sits at or before our read and never after the close (14:30 Cairo). A read taken mid-session carries that earlier tick",
- "fetched_at_utc": "2026-12-30T12:42:32Z",
+ "fetched_at_utc": "2026-12-30T16:04:37Z",
  "session_date": "2026-12-30",
- "phase": "session",
+ "phase": "after",
  "indices": {
   "EGX30": {
    "level": 51034.9,
@@ -13,11 +13,11 @@
    "high": 51070.5,
    "low": 50818.3,
    "ut": 1798634552,
-   "scanner_update_time": 1798632778,
+   "scanner_update_time": 1798633799,
    "mode": "delayed_streaming_900",
    "src": "tv",
    "date": "2026-12-30",
-   "as_of": "2026-12-30T14:12:58+02:00",
+   "as_of": "2026-12-30T14:29:59+02:00",
    "kind": "live"
   },
   "EGX70EWI": {
@@ -27,11 +27,11 @@
    "high": 16973.3,
    "low": 16794.9,
    "ut": 1798634552,
-   "scanner_update_time": 1798632486,
+   "scanner_update_time": 1798633793,
    "mode": "delayed_streaming_900",
    "src": "tv",
    "date": "2026-12-30",
-   "as_of": "2026-12-30T14:08:06+02:00",
+   "as_of": "2026-12-30T14:29:53+02:00",
    "kind": "live"
   },
   "EGX100EWI": {
@@ -41,11 +41,11 @@
    "high": 22660.5,
    "low": 22459.2,
    "ut": 1798634552,
-   "scanner_update_time": 1798632901,
+   "scanner_update_time": 1798633795,
    "mode": "delayed_streaming_900",
    "src": "tv",
    "date": "2026-12-30",
-   "as_of": "2026-12-30T14:15:01+02:00",
+   "as_of": "2026-12-30T14:29:55+02:00",
    "kind": "live"
   }
  }

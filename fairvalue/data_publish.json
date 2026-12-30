@@ -1,6 +1,6 @@
 {
-  "checked": false,
+  "checked": true,
   "session": "2026-12-30",
-  "why": "the store's own contract passed for this session and the data checks have not run yet; this marker remembers which store session was committed, and a deploy may not publish it until 6b says checked",
-  "writer": "close-build step 2b"
+  "why": "the data checks in step 6 passed for this session, and the store was committed with this marker, so a deploy may publish a store at this session",
+  "writer": "close-build step 6b"
 }
