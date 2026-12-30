@@ -9,6 +9,13 @@
 #      (a bare SKIP and process.exit(0) before its first assertion) and the run must FAIL, naming that suite.
 name: card-tests
 on:
+  # A GATE THAT ONLY RUNS WHEN A PERSON DISPATCHES IT IS A NOTE (main, 30 December 2026). The close build runs the same
+  # gate in step 7a, but that run fetches data and deploys, so a red there arrives attached to a close; and nothing ran
+  # the gate on the commit that broke it. This fires on every push to main with NO path filter: the two reds fixed
+  # tonight came from a data commit (HRHO's band moved) and a component change, and any filter I could name would have
+  # missed one of them. The job is contents: read and publishes nothing.
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       break_pin:
