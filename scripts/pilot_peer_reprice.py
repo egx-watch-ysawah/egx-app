@@ -1056,6 +1056,34 @@ def run(root, dry=False, survey=False):
         tpl['written_for'] = max(_dates) if _dates else None
         tpl['written_rows'] = _rows
         tpl['writer'] = 'scripts/pilot_peer_reprice.py'
+        # THE PROVENANCE IS ASSERTED BEFORE THE WRITE, NOT AFTER IT (main, 30 December 2026). A field that appears only
+        # when someone remembers to add it is missing on the night it matters, so the file is not written unless all
+        # three are present and the date is a date. The store's own session is the fallback when no row carried one -
+        # a card layer a session behind still says which session it IS at, which is the fact a reader needs.
+        if not isinstance(tpl.get('written_for'), str) or len(tpl['written_for']) != 10 or tpl['written_for'][4] != '-':
+            try:
+                tpl['written_for'] = str(json.load(open(os.path.join(root, 'store', 'index.json'), encoding='utf8')).get('as_of_max') or '')
+            except Exception:
+                tpl['written_for'] = ''
+        _bad = []
+        if not (isinstance(tpl.get('written_for'), str) and len(tpl['written_for']) == 10 and tpl['written_for'][4] == '-' and tpl['written_for'][7] == '-'):
+            _bad.append('written_for %r is not a date' % (tpl.get('written_for'),))
+        if not isinstance(tpl.get('written_rows'), list):
+            _bad.append('written_rows is not a list')
+        if tpl.get('writer') != 'scripts/pilot_peer_reprice.py':
+            _bad.append('writer is %r' % (tpl.get('writer'),))
+        # AND IT MAY NOT CLAIM MORE FRESHNESS THAN THE STORE HAS. A card priced to a session the store does not carry is
+        # the one way this field could lie in the direction that matters: it would tell a reader the prose is newer than
+        # the price beside it. The comparison is against the store's own as_of_max, so it needs no list of sessions.
+        try:
+            _smax = str(json.load(open(os.path.join(root, 'store', 'index.json'), encoding='utf8')).get('as_of_max') or '')
+        except Exception:
+            _smax = ''
+        if len(_smax) == 10 and isinstance(tpl.get('written_for'), str) and tpl['written_for'] > _smax:
+            _bad.append('written_for %s is later than the store session %s' % (tpl['written_for'], _smax))
+        if _bad:
+            print('::error:: card_templates.json NOT written: %s' % '; '.join(_bad))
+            raise SystemExit(1)
         dump(P('fairvalue/inputs.json'), inp_top, fi); dump(P('fairvalue/ranges.json'), rng, fr); dump(P('fairvalue/card_templates.json'), tpl, ft)
         if json.dumps(bv, sort_keys=True) != bv_before: open(bvp_path, 'w', encoding='utf-8').write(json.dumps(bv, ensure_ascii=False, indent=1) + '\n')
     return out
