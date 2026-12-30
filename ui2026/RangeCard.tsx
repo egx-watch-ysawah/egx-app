@@ -175,6 +175,16 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
 function LegacyRangeLine({ code, nowDate }: { code: string; now?: number; nowDate?: string }) {
   const f = useLedger(); const stx = useStatus(code);
   const [slim, setSlim] = useState<any>(null); useEffect(() => { let on = true; loadSlim().then(x => on && setSlim(x)); return () => { on = false; }; }, []);
+  // THE CARD'S OWN RECORD, READ HERE BECAUSE THE DECISION BELONGS TO THIS BLOCK (main, 30 December 2026).
+  // undefined while it is being read, null when it could not be read, an object when it arrived. The two are not the
+  // same thing and the block below treats them differently.
+  const [pb, setPb] = useState<any>(undefined);
+  useEffect(() => { let on = true; setPb(undefined);
+    fetch('studies_rest/studies_rest/pb/' + code + '.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+      .then(j => { if (on) setPb(j && typeof j === 'object' ? j : null); })
+      .catch(() => { if (on) setPb(null); });
+    return () => { on = false; }; }, [code]);
   const conf = slimOf(slim, code); const confRaw = conf && typeof conf.confidence_ar === 'string' ? conf.confidence_ar.trim() : '';
   // A served slim can be a session behind the page (a derived file held back by the data commit). This patch touches
   // ONE thing: a stale or undated row no longer prints a confidence claim. The withholding decision below (noRangeNow)
@@ -200,6 +210,16 @@ function LegacyRangeLine({ code, nowDate }: { code: string; now?: number; nowDat
     if (!(typeof stx.last_close === 'number' && stx.last_close > 0 && sd)) return null;
     return <div className="rl-line" style={{ background: '#111822', border: '1px solid #1e252f', borderRadius: 12, padding: '10px 12px', margin: '8px 0', fontSize: 13, lineHeight: 1.8, color: '#b4bac4' }}><p style={{ margin: 0 }}>السعر اللي عندنا <bdi dir="ltr">{fx(stx.last_close)}</bdi> من {arD(sd)}، فمش بنقارنه بالنطاق.</p></div>;
   }
+  // THE TWO WAYS THIS BLOCK GOES AWAY WITHOUT PRINTING THE PUBLISHED RANGE, each saying which one it is. Withheld and
+  // silent was the state this line was in for AJWA and it is the state being left.
+  if (pb === undefined) return null;   // not read yet: decide nothing, and print nothing rather than the old range first
+  const recDate = dmy(e.price_date);
+  const cardDate = pb ? dmy(String(pb.price_date || pb.as_of || '')) : '';
+  const unreadLine = <div className="rl-line" style={{ background: '#111822', border: '1px solid #1e252f', borderRadius: 12, padding: '10px 12px', margin: '8px 0', fontSize: 13, lineHeight: 1.8, color: '#b4bac4' }}><p style={{ margin: 0 }}>السجل المنشور مش معروض هنا: مقدرناش نقرا كارت السهم نفسه دلوقتي، ومش بنعرض نطاق قديم قبل ما نتأكد إن الكارت لسه عليه.</p></div>;
+  const noRangeLine = <div className="rl-line" style={{ background: '#111822', border: '1px solid #1e252f', borderRadius: 12, padding: '10px 12px', margin: '8px 0', fontSize: 13, lineHeight: 1.8, color: '#b4bac4' }}><p style={{ margin: 0 }}>السجل المنشور مش معروض هنا: كارت السهم بقى على «مفيش نطاق»{cardDate ? <> على إقفال <bdi dir="ltr">{cardDate}</bdi></> : null}، والسجل اللي اتنشر نطاقه على إقفال <bdi dir="ltr">{recDate}</bdi>. السجل لسه محسوب في نتيجتنا.</p></div>;
+  if (pb === null) return unreadLine;
+  const pbNoRange = String(pb.status || '') === 'no_range' && !String((pb as any).range_state || '').trim();
+  if (pbNoRange) return noRangeLine;
   // A range that is not published now takes its verdict with it: the dated record stays (it is honest history), but
   // nothing on this page may tell a reader the price was above or below a range that is not published.
   const noRangeNow = !!conf && (conf.status === 'no_range' || !conf.range);
@@ -252,32 +272,34 @@ function LegacyRangeLine({ code, nowDate }: { code: string; now?: number; nowDat
 
 const RL_CSS = `.rl-k{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.rl-c{display:inline-flex;align-items:baseline;gap:4px;padding:4px 9px;border-radius:10px;background:#0b0f12;font-size:12px;line-height:1.4;color:#b4bac4}.rl-c b{color:#edeef0}.rl-c.g{color:#25b896;background:#25b8961f}.rl-c.n{color:#de575b;background:#de575b1f}.rl-c.gr{color:#a5aab2}.rl-b{position:relative;height:16px;border-radius:8px;background:#1e252f;margin:10px 0 30px}.rl-b .rl-rg{position:absolute;top:2px;height:12px;border-radius:6px;background:rgba(37,184,150,.45)}.rl-b .rl-px{position:absolute;top:-5px;width:2px;height:26px;background:#edeef0}.rl-b .rl-px s{position:absolute;top:20px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;color:#edeef0;text-decoration:none;white-space:nowrap;background:#25b89626;border:1px solid #25b89666;border-radius:8px;padding:2px 7px}.rl-ends{position:relative;height:18px;font-size:13px;color:#25b896;font-variant-numeric:tabular-nums}.rl-ends span{position:absolute;top:0;white-space:nowrap}.rl-ends{margin-top:4px}.rl-w{margin:8px 0 0;font-size:12.5px;color:#f0b429;line-height:1.7}.rl-line details{margin:6px 0 0;padding:0;border:0;background:none}.rl-line summary{cursor:pointer;color:#25b896;font-size:12.5px;font-weight:600;padding:4px 0;list-style:none}.rl-line summary::-webkit-details-marker{display:none}.rl-line summary::before{content:'›';display:inline-block;margin-inline-end:4px}.rl-tp{display:grid;gap:6px;font-size:12.5px;line-height:1.7;color:#b4bac4}.rl-tp b{color:#25b896;display:inline-block;min-width:66px}.rl-tp bdi{color:#edeef0}.rl-s{margin:8px 0 0;font-size:12px;color:#a5aab2}`;
 
-// ONE PAGE IS HELD, AND IT IS HELD BY A RULE RATHER THAN BY BEING ON A LIST (29 December 2026).
-// AJWA: fairvalue/inputs.json still carries a stored range (98.02 to 225.51, 26 November 2026) while
-// pb/AJWA.json says no_range on a 2025 loss of 89.63 million, parent equity that is mostly a currency
-// translation difference, and a going-concern qualification. Two records disagree and the page printed the
-// older one beside the newer one's no-range line. inputs.json is rewritten by the pipeline, so the durable
-// place for this decision is here, not there. The ledger entry keeps its date, its status and its
-// 20-session scoring: deleting it would erase what was published and leave an unscored obligation.
-//
-// THE OTHER FOURTEEN CAME OFF THIS LIST ON 29 DECEMBER 2026: ASCM EFIH ELEC ENGC ETEL FWRY GBCO JUFO MCQE
-// ORWE PRDC SEIG SWDY TANM. Every one carries a stored range AND a card that is itself on range, so there is
-// no disagreement between those records to key on; every one has a page and a live 28 December close. A
-// hidden block with a reason can stay hidden; a hidden block with no reason is the fault, and these had none
-// written down. They render now. The test for anything added back: a reader either sees a range block or
-// sees a reason with a date.
+// A PUBLISHED RANGE IS WITHHELD BY THE CONDITION, NOT BY A NAME (main, 30 December 2026).
+// AJWA was held by an array with one name in it. The array was a stand-in for the condition it was written from, and a
+// name in an array holds exactly one stock: the fifteen that came off the list on 29 December came off by deleting
+// fourteen names, and the next code whose records disagree would print a stale range beside a fresher line saying there
+// is no range with nothing to catch it. The condition reads the card's own record (studies_rest/studies_rest/pb/<CODE>.json,
+// the same file the card above this line already loads):
+//   WITHHOLD when the record's status is no_range and it carries no range_state - the card says there is no range, and a
+//            range published on an earlier close cannot both be true on one page.
+//   KEEP when the record carries a range_state - the band exists and is held back for a stated reason, and the card
+//            already says «النطاق مسحوب» with that reason behind its arrow. A record published on 26 November beside a
+//            card saying the band is withheld now is not a contradiction: both statements are true at once, and hiding
+//            the record would delete published history to fix nothing.
+//   WITHHOLD when the record cannot be read at all, and say that is why. A failed fetch and a record that says "no
+//            range" look the same to this code and opposite to a reader, so the failed one must not fall through to
+//            printing the old range.
+// Measured on the 30 December 2026 tree: of the codes that have a page and carry a published range, 27 carry the
+// contradiction and 25 carry a withheld band. The fourteen that render keep rendering: their records are on range.
 //
 // THE COUNTS, EACH WITH ITS FILTER NAMED, so the next person does not have to re-derive them. RangeLine
-// returns null on three filters: HELD_LINE, guarded(code) (valuationGuard.ts GUARDED_CODES), and
-// isRemoved(code). A page renders a block only when its fairvalue/ranges_slim.json row carries status
-// "range" AND it passes those three AND it has a studies_rest/studies_rest/pages/<CODE>.json page. Of the
-// 228 rows, 160 carry status "range". Before / after the fourteen came off:
+// returns null on three filters: guarded(code) (valuationGuard.ts GUARDED_CODES), isRemoved(code), and the two
+// conditions above. A page renders a block only when its fairvalue/ranges_slim.json row carries status
+// "range" AND it passes those AND it has a studies_rest/studies_rest/pages/<CODE>.json page. Of the
+// 228 rows, 160 carry status "range". Before / after the fourteen came off the name list:
 //   122 / 136   guard filter and page filter        <- what a reader can actually reach
 //   124 / 138   guard filter, no page filter        (2 higher: AFDI and BQDC carry a range and have no page)
 //   144 / 158   page filter, no guard filter        (22 higher: the guarded codes whose row still says "range")
 //   146 / 160   neither filter                      (the raw status-"range" population)
 // The 22 the guard filter removes, named once so they stop being an anonymous difference: AALR ADRI AMII
 // ARAB CPME CRST DOMT DTPP EOSB GRCA GSSC HBCO ICID INEG KWIN MMAT MOED MOIN NARE NIPH SCFM UTOP.
-const HELD_LINE = ['AJWA'];
 
-export function RangeLine(props:any){return HELD_LINE.indexOf(String((props&&props.code)||'').toUpperCase())>=0||guarded(props.code)||isRemoved(props.code)?null:<LegacyRangeLine {...props}/>;}
+export function RangeLine(props:any){return guarded(props.code)||isRemoved(props.code)?null:<LegacyRangeLine {...props}/>;}
