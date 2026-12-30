@@ -1,4 +1,8 @@
 #!/usr/bin/env python3
+# one-off: moved six range bases from the card's prose to a structured field with the statement's own date, run once by
+# hand on 30 December 2026 (ACGC ALUM COPR COSG ELEC ENGC), and not wired to any workflow. It is kept because the rule
+# it applies - the field must be the base within half a printed unit, or the code is refused and left on its prose base -
+# is the check that made the conversion safe, and the next conversion should use it rather than re-derive it.
 """base_from_field.py ROOT [CODE ...]: take a range's base date from the statement's own date, and name the field it
 came from, instead of the date the prose was read.
 
