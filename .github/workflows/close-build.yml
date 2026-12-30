@@ -624,6 +624,13 @@ jobs:
           # scripts/publish_marker.py --check. The bytes depend only on the session, so a night whose data does not move
           # writes an identical file and still commits nothing.
           python3 scripts/publish_marker.py --write "$S"
+          # THE SESSION THIS COMMIT PUBLISHES IS THE SESSION THE MARKER BLESSES, or nothing commits (main, 30 December
+          # 2026). This is the same script every workflow that can land a session path is required to call; here it runs
+          # on the tree about to be committed, after the marker is written and BEFORE git add, so a store that outran its
+          # blessing cannot land even from the one workflow allowed to write the blessing. Placed after the write on
+          # purpose: before it, the marker still carries step 2b's store-only state and the guard would refuse a
+          # legitimate build.
+          python3 scripts/blessed_session_guard.py "$PWD"
           # EXPECTED STORE MEMBERS come from store/manifest.json, the store's own contract: every row whose status is
           # not 'none' must have a file. The codes with no price series are 'none' in that manifest, so they are
           # excluded by the contract and not by a hardcoded list of three.
