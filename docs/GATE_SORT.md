@@ -66,7 +66,7 @@ reports-class gates, which are all `continue-on-error`, so none of them can hold
 **How many of these run through the wrapper: two, on 25 December 2026.** `daily.yml`'s publish guard and
 `close-build.yml`'s price freshness gate are invoked as `gate_run.py --class numbers --name ... -- <command>`, so their
 exit code is read as a class rather than as a bare 1. The other 22 numbers/reports gates are still plain steps. The
-wiring is a migration done one gate at a time, and `test_gate_run.py` prints how many remain ("unwired: N of 24") so the
+wiring is a migration done one gate at a time, and `run_card_gate.py` prints how many remain ("unwired: N of 24") so the
 count is visible in the run instead of being remembered. It also fails when a wired gate has no row here, or when the
 row's class disagrees with the class the wrapper ran it as: a table that describes an enforcement nothing runs is the
 defect this wrapper was written for, and the description drifting from the wiring is the same defect one step later.

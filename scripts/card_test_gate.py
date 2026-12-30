@@ -114,6 +114,22 @@ SUITES = [
     # (every committing workflow is placed), not the guard call sites, because a check that is red from the day it is
     # wired teaches everyone to ignore red; the 0-of-N stays a named red in its output.
     'scripts/reader_path_writers',
+    # WIRED ON 30 DECEMBER 2026, eleven at once, out of the twenty that no workflow ran. The qualification was the only
+    # one that matters for "green first, then wire": each of these asserts live behaviour and each returned 0 when run by
+    # hand on this HEAD. A file named test_ that nothing runs is not coverage - it reads as coverage, which is worse than
+    # no file at all - so they become guards in one change rather than eleven notes in a list. The other nine of the
+    # twenty stay out on purpose: eight are red and one is a runner, not a test.
+    'test_continuity_excuse',   # the excuse names the code's own continuity state, not a sentence composed beside it
+    'test_failure_alarm',       # a close must name a publish: the run number, the jobs that ran, the publish step's result
+    'test_page_base_check',     # a page's printed multiple and the base it prints beside it agree with the card's own
+    'test_page_ratio_band',     # the ratio a page prints sits inside the band its own card draws
+    'test_pages_price_mult',    # every page's multiple equals the price it prints over the base it names
+    'test_price_arabic_digits', # Arabic-Indic digits in a price are normalised before anything compares them
+    'test_publish_gate',        # nothing publishes a session the gate did not bless
+    'test_tv_reconcile_labels', # a TradingView row's label says which session it is and whether it is final
+    'test_verdict_gen',         # a verdict is generated from the record it names, and an absent record is not a verdict
+    'test_v103_catalogue',      # the catalogue of cards and routes answers for every code the app claims to cover
+    'test_v104_batch1',         # the first batch's assertions, one per defect it was written against
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the
