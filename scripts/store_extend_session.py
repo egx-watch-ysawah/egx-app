@@ -223,6 +223,21 @@ def main(root, date, fetch, backfill=False, codes=None):
             # storeToStock refuses a file under 60 bars, so a shorter series would be a file the app never reads: the code keeps
             # its status and the report says what the source actually returns.
             if len(nb) < 60: excl[c] = 'source returns %d bars, under the 60-bar store floor' % len(nb); continue
+            # THE MOVE GUARD APPLIES TO A SERIES THIS RUN CREATES, TOO (main, 30 December 2026). The append path and the
+            # repair path both refuse a bar that moves more than MAXMOVE against the previous close and name the move;
+            # this path wrote 'status': 'normal' with empty jumps, so a code whose first fetched series ended on an
+            # unexplained move entered the store as a normal file and every reader, the continuity record included, was
+            # told it was normal. Same guard, same words, and the allowance file stays the only way past it: a code the
+            # guard stops keeps its 'none' status and the report says which move stopped it.
+            _mv = nb[-1][4] / nb[-2][4] - 1
+            _allowed = None
+            if abs(_mv) > MAXMOVE:
+                _allow = (_allowances(root).get(c) or {}).get(nb[-1][0])
+                if not (_allow and abs(abs(_mv) * 100 - float(_allow.get('move_pct') or 0)) <= 0.5):
+                    excl[c] = 'move %+.1f%% vs previous close %s (not reconciled)' % (_mv * 100, nb[-2][4])
+                    continue
+                _allowed = {'session': nb[-1][0], 'move_pct': round(_mv * 100, 1),
+                            'approved': _allow.get('approved'), 'evidence': _allow.get('evidence')}
             from datetime import datetime as _dt
             from zoneinfo import ZoneInfo as _ZI
             now = _dt.now(_ZI('Africa/Cairo')).isoformat(timespec='seconds')
@@ -232,6 +247,8 @@ def main(root, date, fetch, backfill=False, codes=None):
                  'limits': [], 'notes': ['dividends_not_adjusted', 'adjustment_unverified_against_disclosure'], 'historyCount': len(nb), 'bars': nb, 'schema': 2,
                  'name': names.get(c, c), 'bars_count': len(nb), 'currency': cur.get(c), 'adjustment': 'splits',
                  'zero_volume_dropped': 0, 'zero_volume_dates': [], 'zero_volume_last60': 0, 'jumps': [], 'jumps_detail': []}
+            if _allowed:
+                f['allowed_moves'] = [_allowed]
             open(os.path.join(root, 'store/%s.json' % c), 'w', encoding='utf8').write(dump(f))
             r.update(status='normal', reason=None, source=TV, as_of=nb[-1][0], bars=len(nb), historyCount=len(nb),
                      segments=[{k: v for k, v in seg.items() if k in ('source', 'from', 'to', 'bars', 'as_of')}],
