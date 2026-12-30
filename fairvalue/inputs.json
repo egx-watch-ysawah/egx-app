@@ -5619,8 +5619,8 @@
    "stored_width_pct": 32.8,
    "method": "pb",
    "base": 15.43,
-   "base_date": "2026-11-26",
-   "base_source": "text:basis",
+   "base_date": "2026-09-30",
+   "base_source": "field:book_value.value",
    "base_snippet": "P/B (bank). BVPS 15.43 EGP = parent equity 27,779.3m EGP (consolida",
    "mult": {
     "low": 1.0278,
@@ -5674,7 +5674,8 @@
     }
    ],
    "panel_group": null,
-   "base_candidates": 0
+   "base_candidates": 0,
+   "base_field_note": "the field is printed to 2 dp (15.43); the base keeps the statement read's precision"
   },
   "FAIT": {
    "code": "FAIT",
@@ -5850,8 +5851,8 @@
    "stored_width_pct": 175.6,
    "method": "pb",
    "base": 2.7545,
-   "base_date": "2026-11-26",
-   "base_source": "text:basis",
+   "base_date": "2026-09-30",
+   "base_source": "field:book_value.value",
    "base_snippet": "P/B, BVPS 2.7545 (44.07m equity / 16,000,000 shares), referen",
    "mult": {
     "low": 2.4865,
@@ -5911,7 +5912,8 @@
     }
    ],
    "panel_group": null,
-   "base_candidates": 0
+   "base_candidates": 0,
+   "base_field_note": "the field is printed to 2 dp (2.75); the base keeps the statement read's precision"
   },
   "FTNS": {
    "code": "FTNS",
@@ -6826,8 +6828,8 @@
    "stored_width_pct": 174.6,
    "method": "pb",
    "base": 26.16,
-   "base_date": "2026-11-26",
-   "base_source": "text:lines_ar[0]",
+   "base_date": "2026-09-30",
+   "base_source": "field:book_value.value",
    "base_snippet": "القيمة الدفترية للسهم 26.16 = حقوق مساهمي الأم 37,558.6 مليون (من غير حق",
    "mult": {
     "low": 1.42,
@@ -6893,7 +6895,8 @@
     }
    ],
    "panel_group": null,
-   "base_candidates": 0
+   "base_candidates": 0,
+   "base_field_note": "the field is printed to 2 dp (26.16); the base keeps the statement read's precision"
   },
   "IBCT": {
    "code": "IBCT",
@@ -6995,8 +6998,8 @@
    "stored_width_pct": 102.4,
    "method": "pb",
    "base": 1.228,
-   "base_date": "2026-11-26",
-   "base_source": "text:basis",
+   "base_date": "2026-09-30",
+   "base_source": "field:book_value.value",
    "base_snippet": "P/B, BVPS 1.2280 (122.8m equity / 100.0m shares), reference s",
    "mult": {
     "low": 3.054,
@@ -7062,7 +7065,8 @@
     }
    ],
    "panel_group": null,
-   "base_candidates": 0
+   "base_candidates": 0,
+   "base_field_note": "the field is printed to 2 dp (1.23); the base keeps the statement read's precision"
   },
   "IDRE": {
    "code": "IDRE",
@@ -7262,8 +7266,8 @@
    "stored_width_pct": 102.5,
    "method": "pb",
    "base": 0.0798,
-   "base_date": "2026-11-26",
-   "base_source": "text:basis",
+   "base_date": "2026-09-30",
+   "base_source": "field:book_value.value",
    "base_snippet": "P/B, BVPS 0.0798 (39.9m standalone equity / 500m shares), ref",
    "mult": {
     "low": 3.054,
@@ -7329,7 +7333,8 @@
     }
    ],
    "panel_group": null,
-   "base_candidates": 0
+   "base_candidates": 0,
+   "base_field_note": "the field is printed to 2 dp (0.08); the base keeps the statement read's precision"
   },
   "INFI": {
    "code": "INFI",
@@ -8142,8 +8147,8 @@
    "stored_width_pct": 19.0,
    "method": "pb",
    "base": 6.29,
-   "base_date": "2026-11-26",
-   "base_source": "text:lines_ar[0]",
+   "base_date": "2026-09-30",
+   "base_source": "field:book_value.value",
    "base_snippet": "القيمة الدفترية للسهم 6.29 = (حقوق الملكية 13,368.5 مليون ناقص 176.9 مل",
    "mult": {
     "low": 1.57,
@@ -8269,7 +8274,8 @@
     }
    ],
    "panel_group": null,
-   "base_candidates": 0
+   "base_candidates": 0,
+   "base_field_note": "the field is printed to 2 dp (6.29); the base keeps the statement read's precision"
   },
   "MBEG": {
    "code": "MBEG",
@@ -9222,8 +9228,8 @@
    "stored_width_pct": 434.7,
    "method": "pb",
    "base": 0.2228,
-   "base_date": "2026-11-26",
-   "base_source": "text:basis",
+   "base_date": "2026-09-30",
+   "base_source": "field:book_value.value",
    "base_snippet": "P/B, BVPS 0.2228 (parent equity 222.8m at 30 Sep 2026 / 1,000",
    "mult": {
     "low": 1.47,
@@ -9253,7 +9259,8 @@
     }
    ],
    "panel_group": null,
-   "base_candidates": 0
+   "base_candidates": 0,
+   "base_field_note": "the field is printed to 2 dp (0.22); the base keeps the statement read's precision"
   },
   "MPRC": {
    "code": "MPRC",
@@ -12340,8 +12347,8 @@
    "stored_width_pct": 21.6,
    "method": "pb",
    "base": 48.744,
-   "base_date": "2026-11-26",
-   "base_source": "text:lines_ar[0]",
+   "base_date": "2026-09-30",
+   "base_source": "field:book_value.value",
    "base_snippet": "القيمة الدفترية للسهم 48.744 = حقوق مساهمي الأم 100,444.6 مليون (من غير ح",
    "mult": {
     "low": 1.5525,
@@ -12461,7 +12468,8 @@
     }
    ],
    "panel_group": null,
-   "base_candidates": 0
+   "base_candidates": 0,
+   "base_field_note": "the field is printed to 2 dp (48.74); the base keeps the statement read's precision"
   },
   "TWSA": {
    "code": "TWSA",
