@@ -969,6 +969,29 @@ jobs:
         run: |
           python3 scripts/card_band_identity_check.py . | tee /tmp/card_band_identity.txt || true
           { echo '### A card band against its own range'; grep -E '^card band identity' /tmp/card_band_identity.txt || true; grep -E '^  ARGUES' /tmp/card_band_identity.txt | head -5 || true; grep -E '^FLIP CONDITION' -A2 /tmp/card_band_identity.txt || true; } >> "$GITHUB_STEP_SUMMARY"
+      # THE GATE IS THE CONDITION AND THIS IS NOT A GATE (main, 30 December 2026). ui2026/RangeCard.tsx withholds a
+      # published range when the card's own record says there is no range, and it does that on every page without
+      # anyone watching - that is what a gate is for. What a gate cannot tell anyone is that the POPULATION moved: a
+      # code leaving the release gate enters it, and the first person to find out would be whoever happens to read that
+      # page. So the same condition is evaluated over the whole tree once per build and printed: the counts, and the
+      # name of every code that changed class since the last build. A count that moves says something happened; a name
+      # says what. On a build where nothing moved it prints one line and no table, the same discipline as a trigger
+      # that only writes when the file is not today's.
+      - name: "7a6. The published-range line's population, and every code that changed class since the last build (reports only)"
+        if: ${{ !cancelled() }}
+        run: |
+          python3 scripts/range_line_census.py . | tee /tmp/range_line_census.txt || true
+          { echo '### Range line census'; grep -E '^range line census|^  CLASS CHANGED|^  totals' /tmp/range_line_census.txt | head -12 || true; } >> "$GITHUB_STEP_SUMMARY"
+          # THE BASELINE THE NEXT BUILD COMPARES AGAINST, in its own commit and only when it moved. A baseline that is
+          # never committed makes every build the first build, and every build then reports the whole tree as changed -
+          # which is a line nobody reads, which is the thing this step exists not to be.
+          if [ -n "$(git status --porcelain fairvalue/range_line_census.json)" ]; then
+            git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
+            N=$(grep -c '^  CLASS CHANGED' /tmp/range_line_census.txt || true)
+            git add fairvalue/range_line_census.json
+            git commit -q -m "range line census: $N code(s) changed class" -- fairvalue/range_line_census.json
+            git push || echo "::warning title=range line census::the baseline was committed and not pushed"
+          fi
       # The card tests were named in a loop with an empty body, so they never ran; they then ran under
       # continue-on-error, so a red suite could not fail the build; and four of them were pinned to the 2 Dec 2026
       # session and printed SKIP on every later day, exiting 0 with no assertion. All three are gone.
