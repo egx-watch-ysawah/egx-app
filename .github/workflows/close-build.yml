@@ -304,7 +304,12 @@ jobs:
             # the failure direction is always "do not publish the derived file".
             python3 - "$T/fairvalue/ranges_slim.json" "$T/committed_slim.json" > /tmp/slim_class.txt 2>/tmp/slim_diff_rows.txt <<'PY'
           import json, sys
-          TEXT_ONLY = ('confidence_ar', 'confidence_level')
+          # A FIELD WHOSE VALUE IS A SENTENCE IS NOT A NUMBER (main, 30 December 2026). feed_status_ar is the apology
+          # feed_status_gen writes when a series has a gap and removes when it heals - a sentence, in the same family as
+          # confidence_ar. It was not in this list, so a change to that sentence classified the whole slim as NUMERIC and
+          # held it out of the data commit: a wording change cost the session its derived file, and the reader kept
+          # yesterday's. The list stays a text-only allowlist and not a numeric-key list, for the reason written above.
+          TEXT_ONLY = ('confidence_ar', 'confidence_level', 'feed_status_ar')
           regen = json.load(open(sys.argv[1]))['rows']
           committed = json.load(open(sys.argv[2]))['rows']
           def flat(row):
