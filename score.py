@@ -186,6 +186,19 @@ else:
     _pending_clause_ar = 'باقي %d %s، ولسه ما كملش خمس جلسات بعد إشارته' % (len(pending), _pl)
 _pending_tail_ar = (' ' + _pending_clause_ar + '.') if pending else ' ومفيش إشارة مستنية دلوقتي.'
 
+# A READER WHO SAW THE OLD CARD MUST NOT HAVE TO ASK WHY THE NUMBER MOVED (main, 30 December 2026). 33 was the figure
+# this card published until 30 December, when the ledger stopped counting rows whose outside read did not exist. While
+# the count is still below it and rows are waiting on a read, the note says why it moved and that it climbs back; once
+# the reads land and the count passes 33 the sentence stops, because the change it describes is over.
+LAST_PUBLISHED_MATURED = 33
+_moved_note_ar = ''
+if len(scored) < LAST_PUBLISHED_MATURED and _stuck:
+    _rows_ar = lambda n: 'صفوف' if 3 <= n <= 10 else 'صف'
+    _moved_note_ar = (' العد نزل من %d لـ%d لأن %d %s ملهاش قراءة إقفال من برّه التطبيق خرجوا من العد بدل ما '
+                      'يتحسبوا كأن ليهم قراءة، وهيرجع يطلع لما %d صف مستحق تتوفر قراءتهم.'
+                      % (LAST_PUBLISHED_MATURED, len(scored), LAST_PUBLISHED_MATURED - len(scored),
+                         _rows_ar(LAST_PUBLISHED_MATURED - len(scored)), len(_stuck)))
+
 # as_of is when this card was written, so it is this run's clock, stamped on the offset the flow file was written on.
 try:
     off = dt.datetime.fromisoformat(str(flow.get('generated_at') or '')).utcoffset()
@@ -234,7 +247,7 @@ card = {
     'mean_excess_pct': mean_excess,
     'median_excess_pct': median_excess,
     'total_pending': len(pending),
-    'pending_note_ar': _pending_clause_ar + '.',
+    'pending_note_ar': _pending_clause_ar + '.' + _moved_note_ar,
     'total_unscorable': len(unscorable),
     'unscorable_note_ar': 'يوم 29 نوفمبر مفيش ملف Flow منشور، فمتسجل «مجهول» مش صفر، ومش داخل في العد.',
     'min_for_verdict': MIN,
