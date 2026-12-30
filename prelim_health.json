@@ -554,6 +554,13 @@
    "auction_share_ex_batch": 0.2933,
    "low_share": false,
    "outcome": "built"
+  },
+  {
+   "built_at_cairo": "2026-12-30T21:49:16+02:00",
+   "date": "2026-12-30",
+   "outcome": "stale_scan",
+   "same": 217,
+   "with_history": 224
   }
  ],
  "days": {
