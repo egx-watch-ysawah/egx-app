@@ -561,7 +561,14 @@ jobs:
           python3 scripts/test_settlement_rule.py || fail=1
           # Reports only, never fails this job: a failed close build leaves the site on yesterday's data,
           # and no check may take today's close down. The loud failure lives in the caller-check workflow.
-          python3 scripts/caller_check.py . || echo "::warning::caller check reported orphans; see the caller-check workflow"
+          python3 scripts/caller_check.py . > /tmp/caller_check.txt 2>&1 || echo "::warning::caller check reported orphans; see the caller-check workflow"
+          # A CHECK THAT FAILS WHERE NOBODY READS IS A NUMBER, NOT A GUARD (main, 30 December 2026). caller_check has
+          # gone red on every push since 08:13 today and nothing on the publishing path said so: it fails in its own
+          # workflow, which is off the close path by design, and here its failure was swallowed by `|| echo`. The count
+          # now lands in the build's own summary, so the person reading a close sees "17 orphans" whether or not they
+          # open another workflow.
+          grep -E '^caller check|^CALLER CHECK FAILED' /tmp/caller_check.txt | head -2 | sed 's/^/caller check: /' || true
+          { echo '### Caller check (a script, data file or export with no consumer)'; grep -E '^caller check|^CALLER CHECK FAILED' /tmp/caller_check.txt | head -2 || true; grep -c '^FAIL ' /tmp/caller_check.txt | sed 's/^/orphans: /'; } >> "$GITHUB_STEP_SUMMARY"
           [ "$fail" = 0 ]
       # THE INDEX HISTORY IS RECORDED WHERE THE INDEX IS KNOWN (main, 30 December 2026). The ledger measures every
       # signal against the EGX30 over the same five sessions, and the app keeps no index history of its own:
@@ -969,6 +976,24 @@ jobs:
         run: |
           python3 scripts/card_band_identity_check.py . | tee /tmp/card_band_identity.txt || true
           { echo '### A card band against its own range'; grep -E '^card band identity' /tmp/card_band_identity.txt || true; grep -E '^  ARGUES' /tmp/card_band_identity.txt | head -5 || true; grep -E '^FLIP CONDITION' -A2 /tmp/card_band_identity.txt || true; } >> "$GITHUB_STEP_SUMMARY"
+      # TWO READINGS WERE WRITTEN, TESTED AND NEVER RUN (main, 30 December 2026). scripts/two_price_check.py and
+      # scripts/annualised_eps_check.py came in 98a426dce at 10:14, measuring exactly the two things this estate had
+      # been measuring by hand all week: a page that shows two prices for one stock with no way to tell them apart, and
+      # a card whose EPS base is an annualisation rather than a twelve-month figure. No workflow, script or md file
+      # named either of them again, and caller_check counted them as orphans the same afternoon - a check with no
+      # caller, which is the fault both were written about. They run here, after the build, reports only: neither can
+      # fail this build, and neither can be forgotten either. Their own lines print into the run log and the summary.
+      - name: "7a7. Two prices on one page, and annualised EPS bases (reports only: they print their counts)"
+        if: ${{ !cancelled() }}
+        run: |
+          python3 scripts/two_price_check.py . | tee /tmp/two_price.txt || true
+          python3 scripts/annualised_eps_check.py . | tee /tmp/annualised_eps.txt || true
+          { echo '### Two prices on one page';
+            grep -E '^two price check' /tmp/two_price.txt | head -2 || true;
+            grep -E '^  [A-Z0-9]{3,9} +market' /tmp/two_price.txt | head -8 || true;
+            echo '### Annualised EPS bases';
+            grep -E '^annualised eps' /tmp/annualised_eps.txt | head -2 || true;
+            grep -E '^  annualised' /tmp/annualised_eps.txt | head -6 || true; } >> "$GITHUB_STEP_SUMMARY"
       # THE GATE IS THE CONDITION AND THIS IS NOT A GATE (main, 30 December 2026). ui2026/RangeCard.tsx withholds a
       # published range when the card's own record says there is no range, and it does that on every page without
       # anyone watching - that is what a gate is for. What a gate cannot tell anyone is that the POPULATION moved: a
