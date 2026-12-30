@@ -65,14 +65,36 @@ def sentence(cont):
     # source carries no bar for that date, store_behind means our own series stops short and the feed is ahead of
     # us. Only the first changes here - turning a genuinely delayed feed into «the source has no bar» would be the
     # same fault pointing the other way, and a code whose record does not say which it is keeps the old sentence.
+    # A SESSION IN WHICH NOTHING TRADED IS ITS OWN FACT, NOT A MISSING ONE (30 December 2026). The reader must be able
+    # to tell in one glance that the price is nine sessions old, so the sentence carries the session count AND the day
+    # count, and it says the valuation is held because of the age rather than because anything is broken.
+    if str(cont.get('kind') or '') == 'no_trade_session':
+        nt = [x for x in (cont.get('no_trade') or []) if isinstance(x, str)]
+        n = len(nt) or len(miss)
+        last = (nt[-1] if nt else (miss[-1] if miss else str(cont.get('as_of') or '')))
+        days = ''
+        try:
+            import datetime as _dt
+            days = ' (آخر سعر عمره %d يوم)' % (_dt.date.fromisoformat(last[:10]) - _dt.date.fromisoformat(str(cont.get('as_of'))[:10])).days
+        except Exception:
+            days = ''
+        count = 'وجلسة واحدة' if n == 1 else ('وجلستين' if n == 2 else 'و%d جلسات' % n)
+        return (PREFIX + '%s، %s من غير تداول%s، فآخر سعر عندنا هو سعر %s نفسه، والتقييم موقوف لأنه قديم مش لأن فيه حاجة '
+                'غلط.' % (as_of, count, days, as_of))
     if str(cont.get('kind') or '') == 'no_source_row':
         when = ''
         if miss:
             when = ' ليوم %s' % ar_date(miss[-1]) if len(miss) == 1 else ' للأيام من %s لـ %s' % (ar_date(miss[0]), ar_date(miss[-1]))
         return (PREFIX + '%s، ومفيش عند المصدر شمعة%s، فالمؤشرات والمدى محسوبين على آخر شمعة عندنا مش على النهاردة.'
                 % (as_of, when))
-    return (PREFIX + '%s، و%s%s، فالمؤشرات والمدى محسوبين على آخر شمعة عندنا مش على النهاردة.'
-            % (as_of, sessions_ar(len(miss)), span))
+    # A SESSION WITH NO TRADE IS NAMED, NOT COUNTED AS MISSING (30 December 2026): the reader is told which day had no
+    # trade rather than being told we failed to collect it.
+    nt = [x for x in (cont.get('no_trade') or []) if isinstance(x, str)]
+    tail = ''
+    if nt:
+        tail = '، وفيه %s من غير تداول' % ('جلسة %s' % ar_date(nt[0]) if len(nt) == 1 else 'جلسات من %s لـ %s' % (ar_date(nt[0]), ar_date(nt[-1])))
+    return (PREFIX + '%s، و%s%s%s، فالمؤشرات والمدى محسوبين على آخر شمعة عندنا مش على النهاردة.'
+            % (as_of, sessions_ar(len(miss)), span, tail))
 
 
 def load(path):

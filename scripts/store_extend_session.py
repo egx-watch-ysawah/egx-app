@@ -80,6 +80,26 @@ def excl_entry(reason):
     return {'class': 'other', 'store_ends': None, 'reason': reason}
 
 
+def recorded_no_trade(root, code):
+    """The sessions a code's own record says existed and had no trade.
+
+    A SESSION IN WHICH NOTHING TRADED IS NOT A MISSING SESSION (30 December 2026). The source prints a price with no
+    volume on those days and the fetch returns no bar, so the series stops and the continuity gate calls the code
+    behind - but the feed was never ahead of us. The record is written by scripts/no_trade_record.py with the source
+    and the read stamp, and it is revisable: a late print for that session strikes the entry, because a no-trade claim
+    that cannot be withdrawn becomes the next silent wrong number.
+    """
+    try:
+        f = json.load(open(os.path.join(root, 'store', '%s.json' % code), encoding='utf8'))
+    except Exception:
+        return []
+    out = []
+    for e in (f.get('no_trade_sessions') or []):
+        if isinstance(e, dict) and isinstance(e.get('session'), str) and not e.get('struck'):
+            out.append(e['session'])
+    return out
+
+
 def build_continuity(root, date, excl, man, blocked=None):
     """A per-code record of every series that does not reach this session, and why.
 
@@ -96,6 +116,22 @@ def build_continuity(root, date, excl, man, blocked=None):
             continue
         missing = sessions_between(root, as_of, date)
         if not missing:
+            continue
+        # a session recorded as having no trade is not a session we failed to collect: it leaves the missing list only
+        # when every remaining session is accounted for, and the block then says which fact it is holding.
+        _nt = [d for d in missing if d in recorded_no_trade(root, c)]
+        # a recorded no-trade session is accounted for, so it leaves the missing count; the record keeps it by name so a
+        # reader is told which sessions had no trade instead of being told they are missing.
+        _rest = [d for d in missing if d not in _nt]
+        if _nt and not _rest:
+            rec = {'as_of': as_of, 'missing': [], 'kind': 'no_trade_session', 'no_trade': _nt,
+                   'reason': ('the series stops at %s because no trade happened on %s: the source prints a price with no '
+                              'volume and the fetch returns no bar, so there is nothing to write and nothing missing'
+                              % (as_of, ', '.join(_nt))),
+                   'computed_for': date}
+            if blocked and blocked.get(c):
+                rec['blocked'] = blocked[c]
+            codes[c] = rec
             continue
         _v = excl.get(c)
         # the report writes an object per code since 25 December 2026; an older report still holds the bare sentence
@@ -119,7 +155,9 @@ def build_continuity(root, date, excl, man, blocked=None):
         # blocked names the one thing standing in the way, when there is one, so a refusal carries its own repair:
         # 'no_scan_for_2026-12-16' says the session that would unfreeze the series has no scan day, which is a
         # different problem from a fetch that returned nothing. (main, 22 December 2026)
-        rec = {'as_of': as_of, 'missing': missing, 'kind': kind, 'reason': reason, 'computed_for': date}
+        rec = {'as_of': as_of, 'missing': _rest, 'kind': kind, 'reason': reason, 'computed_for': date}
+        if _nt:
+            rec['no_trade'] = _nt
         if blocked and blocked.get(c):
             rec['blocked'] = blocked[c]
         codes[c] = rec
@@ -421,9 +459,10 @@ def repair_codes(root, codes, fetch, dry=False):
                     break
             except Exception:
                 pass
-        print('repair %-6s filled %d%s%s' % (
+        print('repair %-6s filled %d%s%s%s' % (
             c, len(filled),
             (' (' + ' '.join(x['session'] for x in filled) + ')') if filled else '',
+            (' (stepped over no-trade ' + ' '.join(res.get('skipped_no_trade') or []) + ')') if res.get('skipped_no_trade') else '',
             (', blocked: ' + blocked) if blocked else ', now at %s' % res['as_of_after']))
     # THE BLOCK FOLLOWS THE STORE, AFTER THE THING THAT CHANGES IT. The extend pass built the continuity record before
     # this repair ran, so a code filled here kept its old label - EASB's page said its last close was the 27th and that
@@ -463,10 +502,17 @@ def _repair_one(root, c, fdoc, top, dry):
             return {'filled': [], 'blocked': 'no store file', 'as_of_after': None}
         f = json.load(open(fp, encoding='utf8'))
         rows = {x['date']: x for x in ((fdoc.get('rows') or {}).get(c) or [])}
-        filled, blocked = [], None
+        filled, blocked, skipped = [], None, []
+        _nt = set(recorded_no_trade(root, c))
         for sess in sessions_between(root, f['bars'][-1][0], top):
             x = rows.get(sess)
             if not x:
+                # A SESSION IN WHICH NOTHING TRADED IS STEPPED OVER, NOT WRITTEN (30 December 2026). The code's own
+                # record names the session and the source it was read from; a bar with no volume would be a trade that
+                # did not happen, and refusing to step over it froze the whole series behind one quiet day.
+                if sess in _nt:
+                    skipped.append(sess)
+                    continue
                 blocked = 'no_fetch_row_for_%s' % sess
                 break
             t, why_bar = bar_clock(fdoc, c, sess)
@@ -513,7 +559,7 @@ def _repair_one(root, c, fdoc, top, dry):
             filled.append({'session': sess, 'close': b[4], 'move_pct': round(mv * 100, 2)})
         if filled and not dry:
             open(fp, 'w', encoding='utf8').write(dump(f))
-        return {'filled': filled, 'blocked': blocked, 'as_of_after': f['bars'][-1][0]}
+        return {'filled': filled, 'blocked': blocked, 'skipped_no_trade': skipped, 'as_of_after': f['bars'][-1][0]}
 
 
 if __name__ == '__main__':

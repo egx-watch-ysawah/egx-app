@@ -30,7 +30,7 @@ Exit: 0 always. This is a report; the append is the repair's job and it keeps it
 import argparse, json, os, statistics, sys, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from store_extend_session import sessions_between  # noqa: E402
+from store_extend_session import sessions_between, recorded_no_trade  # noqa: E402
 
 MAX_GAP = 60
 BFF = 'https://beta.egx.com.eg/api/bff/egx/news-search'
@@ -117,6 +117,14 @@ def main():
         if only and c not in only:
             continue
         gap = sessions_between(root, as_of, a.session)
+        # A SESSION IN WHICH NOTHING TRADED IS NOT A GAP (30 December 2026): the code's own record names it, with the
+        # source and the read stamp, so the feed was never ahead of us. Removing it here is what makes the continuity
+        # gate's question ("does every store reach the session?") answerable for a stock that simply did not trade.
+        _nt = set(recorded_no_trade(root, c))
+        if _nt:
+            gap = [d for d in gap if d not in _nt]
+            if not gap:
+                continue
         if not gap:
             continue
         rec = {'code': c, 'store_ends': as_of, 'gap_sessions': len(gap), 'gap_from': gap[0], 'gap_to': gap[-1],
