@@ -25,6 +25,30 @@
     "evidence": "stockanalysis.com/quote/egx/ICID/history/ read 2026-12-30 13:48 EET: 2026-12-27 close 22.07, +17.71%, volume 1,934,361; 2026-12-24 close 18.75, volume 3,475 - 557 times the prior session's volume. The store's own last bar is 2026-12-24 at 18.81, 0.32 per cent from the outside close and inside the 0.5 per cent agreement test. The guard's 17.3 per cent is computed over 18.81; the same session over the outside 18.75 is 17.71 per cent, so the allowance records the guard's own number and the evidence carries both.",
     "approved": "main, 30 December 2026"
    }
+  },
+  "CPCI": {
+   "2026-12-16": {
+    "move_pct": 12.2,
+    "volume_ratio": 4.0,
+    "evidence": "stockanalysis.com/quote/egx/CPCI/history/ read 2026-12-30 13:54 EET: 2026-12-16 close 486.92, +12.16 per cent, volume 41,274 against 10,322 the session before (4.0 times). The store and this source agree on all 11 shared dates (median ratio 1.0000, worst 0.40 per cent), so the series is on one basis and this is not a re-basing. The bar row itself is not writable from that page - its open prints 434.13, the previous close, under a low of 435.00 - but the close and the volume are the evidence an allowance is about.",
+    "approved": "main, 30 December 2026"
+   }
+  },
+  "EGREF": {
+   "2026-12-20": {
+    "move_pct": 20.0,
+    "volume_ratio": 31.0,
+    "evidence": "stockanalysis.com/quote/egx/EGREF/history/ read 2026-12-30 13:54 EET: 2026-12-20 close 24.05, +19.77 per cent, volume 2,838,390 against 91,470 the session before (31.0 times). The store and this source agree on all 13 shared dates (median ratio 1.0000, worst 1.62 per cent). Unlike CPCI and TYCN this row is a valid bar on that page as well (open 20.08, high 24.09, low 20.05, close 24.05).",
+    "approved": "main, 30 December 2026"
+   }
+  },
+  "TYCN": {
+   "2026-12-20": {
+    "move_pct": 13.5,
+    "volume_ratio": 24.6,
+    "evidence": "stockanalysis.com/quote/egx/TYCN/history/ read 2026-12-30 13:54 EET: 2026-12-20 close 12.45, +13.49 per cent, volume 3,688,871 against 150,238 the session before (24.6 times). The store and this source agree on all 13 shared dates exactly (median ratio 1.0000, worst 0.00 per cent). The row is not writable from that page - open 10.97 under a low of 11.06 - but the close and the volume are the evidence.",
+    "approved": "main, 30 December 2026"
+   }
   }
  },
  "checked_no_allowance": [
@@ -34,7 +58,8 @@
    "move_pct": 12.2,
    "volume_ratio": 4.0,
    "disclosure_check": "EGX BFF news-search, 2026-12-13 to 2026-12-22: no item for CPCI",
-   "decision": "left on the guard - a 12.2 per cent move with no disclosure is unexplained, and an unexplained move is a finding rather than an inconvenience (main, 25 December 2026)"
+   "decision": "left on the guard - a 12.2 per cent move with no disclosure is unexplained, and an unexplained move is a finding rather than an inconvenience (main, 25 December 2026)",
+   "superseded": "SUPERSEDED 2026-12-30. The 25 December decision tested DISCLOSURES, and a news search finding no explanation is a fact about disclosures, not about whether the close is real. The price read now exists: stockanalysis.com/quote/egx/CPCI/history/ read 2026-12-30 13:54 EET: 2026-12-16 close 486.92, +12.16 per cent, volume 41,274 against 10,322 the session before (4.0 times). The store and this source agree on all 11 shared dates (median ratio 1.0000, worst 0.40 per cent), so the series is on one basis and this is not a re-basing. The bar row itself is not writable from that page - its open prints 434.13, the previous close, under a low of 435.00 - but the close and the volume are the evidence an allowance is about."
   },
   {
    "code": "EGREF",
@@ -42,7 +67,8 @@
    "move_pct": 20.0,
    "volume_ratio": 31.0,
    "disclosure_check": "EGX BFF news-search, 2026-12-13 to 2026-12-22: no item for EGREF",
-   "decision": "left on the guard - 20 per cent on 31 times volume is what a disclosure looks like, and there is none, so it is either a data error or an event we cannot explain"
+   "decision": "left on the guard - 20 per cent on 31 times volume is what a disclosure looks like, and there is none, so it is either a data error or an event we cannot explain",
+   "superseded": "SUPERSEDED 2026-12-30. The 25 December decision tested DISCLOSURES, and a news search finding no explanation is a fact about disclosures, not about whether the close is real. The price read now exists: stockanalysis.com/quote/egx/EGREF/history/ read 2026-12-30 13:54 EET: 2026-12-20 close 24.05, +19.77 per cent, volume 2,838,390 against 91,470 the session before (31.0 times). The store and this source agree on all 13 shared dates (median ratio 1.0000, worst 1.62 per cent). Unlike CPCI and TYCN this row is a valid bar on that page as well (open 20.08, high 24.09, low 20.05, close 24.05)."
   },
   {
    "code": "ELSH",
@@ -58,7 +84,8 @@
    "move_pct": 13.5,
    "volume_ratio": 24.6,
    "disclosure_check": "EGX BFF news-search, 2026-12-13 to 2026-12-22: no item for TYCN",
-   "decision": "left on the guard - see EGREF"
+   "decision": "left on the guard - see EGREF",
+   "superseded": "SUPERSEDED 2026-12-30. The 25 December decision tested DISCLOSURES, and a news search finding no explanation is a fact about disclosures, not about whether the close is real. The price read now exists: stockanalysis.com/quote/egx/TYCN/history/ read 2026-12-30 13:54 EET: 2026-12-20 close 12.45, +13.49 per cent, volume 3,688,871 against 150,238 the session before (24.6 times). The store and this source agree on all 13 shared dates exactly (median ratio 1.0000, worst 0.00 per cent). The row is not writable from that page - open 10.97 under a low of 11.06 - but the close and the volume are the evidence."
   }
  ]
 }
