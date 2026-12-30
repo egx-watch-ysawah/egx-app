@@ -52,6 +52,13 @@ def main():
     ok = not_opted = missing = 0
     for code in args:
         r = recs.get(code)
+        # A TOP-LEVEL KEY THAT IS NOT A RECORD IS NOT A CODE (30 December 2026). capital_returns.json carries the rule for
+        # its statement_source field in a header key, _source_rule, whose value is a sentence; this loop assumed every
+        # top-level value was a record and died with AttributeError on it. Skipped by name and NOT counted: counting it
+        # would print 90 codes where the file has 89, and a wrong count is worse than the crash it replaces.
+        if code in recs and not isinstance(r, dict):
+            print('  SKIP %s the top-level value is a note, not a record' % code)
+            continue
         if not r:
             print('  NOCARD %s no record' % code)
             not_opted += 1

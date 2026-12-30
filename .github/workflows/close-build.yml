@@ -836,7 +836,11 @@ jobs:
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
           set -o pipefail
-          CODES=$(python3 -c "import json;d=json.load(open('fairvalue/capital_returns.json',encoding='utf-8'));r=d.get('rows') if isinstance(d,dict) and isinstance(d.get('rows'),dict) else d;print(' '.join(sorted(r)))")
+          # A KEY WHOSE VALUE IS NOT A RECORD IS NOT A CODE (30 December 2026). The file carries its source rule in the
+          # header key _source_rule, a sentence, so the codes are the dict values and nothing else. Unfiltered, the header
+          # went into $CODES, check_why_coverage.py died on it with AttributeError, and a data-only patch would have turned
+          # this step red: the count would also have printed 90 codes for a file with 89.
+          CODES=$(python3 -c "import json;d=json.load(open('fairvalue/capital_returns.json',encoding='utf-8'));r=d.get('rows') if isinstance(d,dict) and isinstance(d.get('rows'),dict) else d;print(' '.join(sorted(c for c,v in r.items() if isinstance(v,dict))))")
           echo "codes with a capital-returns record: $(echo $CODES | wc -w)"
           # BOTH HALVES' EXIT CODES ARE CAPTURED WITH ||, NOT WITH `; rc=$?` (main, 29 December 2026). This shell runs under
           # -e, so the earlier form let the first non-zero command kill the step before either summary line was written: on the
