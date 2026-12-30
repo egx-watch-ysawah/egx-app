@@ -10,7 +10,14 @@
 // THREE STATES, and the third is a refusal, not a pass (main, 28 December 2026):
 //   PAGE OK         every mounted number has its arrow on the page.
 //   PAGE MISSING    the page loaded and a mounted number has no arrow and no missing marker.
-//   PAGE UNREADABLE the page could not be read at all - no navigation, no card, a timeout. That is a refusal.
+//   PAGE UNREADABLE the page could not be read at all - no navigation, no card, a timeout, or a server that had no
+//                   page to give. That is a refusal.
+//
+// A CHECK THAT READS NO PAGE IS NOT A PASS (main, 29 December 2026). If every code comes back without a page the
+// summary says so and the exit code is 3, whatever the reasons were: PAGE_NA over every code passes nothing.
+// The reason a page was unreadable is printed with it. On close-build #16 the server had no dist/ behind it at all
+// and this harness reported "did not render (156 chars)" 89 times - the 156 chars were python's own 404 page, and the
+// line as written sent the reader looking for a rendering fault instead of a missing build.
 //
 // Needs a server in front of dist/ (the site is a hash router and file:// breaks the relative fetches):
 //   python3 -m http.server 8099 --directory dist &
@@ -36,7 +43,8 @@ for (const code of codes) {
   const page = await browser.newPage();
   let state = 'PAGE UNREADABLE', why = '';
   try {
-    await page.goto(base + '/#/s/' + code, { waitUntil: 'networkidle2', timeout: 45000 });
+    const resp = await page.goto(base + '/#/s/' + code, { waitUntil: 'networkidle2', timeout: 45000 });
+    const httpStatus = resp ? resp.status() : 0;
     await new Promise(r => setTimeout(r, 3500));
     const got = await page.evaluate((limbs, labs) => {
       const arrows = Array.from(document.querySelectorAll('[data-arrow]')).map(e => e.getAttribute('data-arrow'));
@@ -47,9 +55,13 @@ for (const code of codes) {
       // printed, so it is neither missing nor expected, and no arrow belongs there.
       const refused = Array.from(document.querySelectorAll('[data-refused-limb]')).map(e => e.getAttribute('data-refused-limb'));
       const printed = limbs.filter(l => (!labs[l] || text.indexOf(labs[l]) >= 0) && !refused.includes(l));
-      return { arrows, miss, body, printed, refused };
+      return { arrows, miss, body, printed, refused, snip: text.replace(/\s+/g, ' ').trim().slice(0, 120) };
     }, mounts, labels);
-    if (got.body < 500) { why = 'page did not render (' + got.body + ' chars)'; }
+    if (httpStatus >= 400) {
+      // THE SERVER HAD NO PAGE TO GIVE: say that, and not "did not render", because the two send a reader to
+      // different places - one to the build, one to the component.
+      why = 'the server served no page: HTTP ' + httpStatus + ' for ' + base + '/';
+    } else if (got.body < 500) { why = 'page did not render (' + got.body + ' chars): ' + got.snip; }
     else {
       // A number the page does not print at all cannot be missing its arrow: only a printed number is checked.
       const absent = got.printed.filter(l => !got.arrows.includes(l) && !got.miss.includes(l));
@@ -64,5 +76,10 @@ for (const code of codes) {
 }
 await browser.close();
 console.log('SUMMARY codes=' + codes.length + ' PAGE_OK=' + ok + ' PAGE_MISSING=' + missing + ' PAGE_NA=' + na + ' PAGE_UNREADABLE=' + unreadable);
+if (!ok) {
+  console.log('REFUSED no page was read: PAGE_OK=0 over ' + codes.length + ' code(s) - ' + unreadable + ' unreadable, ' + na + ' printing none of these numbers, ' + missing + ' missing. A render check that passes with nothing rendered is worse than no check.');
+  await browser.close();
+  process.exit(3);
+}
 console.log('SCOPE reads the built page at ' + base + ' and looks only for the arrows this component mounts (' + mounts.join(', ') + '). The answers themselves are checked by check_why_coverage.py.');
 process.exit(missing || unreadable ? 1 : 0);

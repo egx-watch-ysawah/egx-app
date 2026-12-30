@@ -878,6 +878,8 @@ jobs:
           # BLOCKING: the last line is `exit "$RECORD_RC"`, so make the page half's own code count there instead
           # (`if [ "$PAGE_RC" -ne 0 ]; then RECORD_RC=$PAGE_RC; fi` before it). The record half above is already blocking, needs no
           # dependency, and is the half that would have caught ADCI this morning.
+          # ONE HALF OF THAT IS NOW DONE (30 December 2026): PAGE_OK=0 fails the step, because a render check that reads
+          # no page is a hole rather than a verdict. A page that WAS read and found wanting still only reports.
           if node -e "require.resolve('puppeteer-core')" 2>/dev/null; then
             PC="resolved ($(node -p "require('puppeteer-core/package.json').version" 2>/dev/null || echo version unknown))"
           else
@@ -886,20 +888,59 @@ jobs:
           echo "puppeteer-core: $PC" | tee /tmp/why_page_pc.txt
           PAGE_RC=0
           if [ "${PC#resolved}" != "$PC" ]; then
-            python3 -m http.server 8099 --directory dist &
-            SRV=$!
-            sleep 2
-            node scripts/check_why_page.mjs $CODES --base http://127.0.0.1:8099 > /tmp/why_page.txt 2>&1 || PAGE_RC=$?
-            cat /tmp/why_page.txt
-            kill $SRV 2>/dev/null || true
+            # THERE WAS NOTHING BEHIND THE SERVER (main, 30 December 2026). close-build never runs `npm run build`: dist/ is
+            # produced by daily.yml, the workflow that publishes. So `python3 -m http.server --directory dist` had no
+            # directory to serve, answered 404 to `/`, and this harness read python's own 404 page for all 89 codes -
+            # 156 characters, 89 times, every one reported as "did not render". The server was never the fault and the
+            # component was never the fault: there was no built page in this workflow at all.
+            # The built page is now produced here, from this tree, in a scratch copy. It cannot be built in place:
+            # build.mjs rewrites fairvalue/ranges_slim.json and can repair store/index.json, and neither may be touched
+            # after the data commit. The copy gets the same node_modules, so it is the same build the deploy would make.
+            SITE=$(mktemp -d)
+            # THE PAGE HALF RUNS ON THE CODES THE SCHEME HAS OPTED IN, which is the same set the record half counts as
+            # OK. It was given all 89 capital-returns codes and only ADCI carries a why object, so 88 of them were being
+            # asked for an arrow the scheme never promised: Arrow returns null when a number has not opted in, and the
+            # page half read that as PAGE MISSING. A gate whose population is 88 numbers it must not expect can only be
+            # red, which is a second way to have no gate.
+            WHYPOP=$(python3 -c "import json;d=json.load(open('fairvalue/capital_returns.json',encoding='utf-8'));r=d.get('rows') if isinstance(d,dict) and isinstance(d.get('rows'),dict) else d;print(' '.join(sorted(c for c,v in r.items() if isinstance(v,dict) and isinstance(v.get('why'),dict) and v['why'])))")
+            echo "codes opted in to the why scheme: $(echo $WHYPOP | wc -w) of $(echo $CODES | wc -w) with a capital-returns record"
+            if tar -cf - --exclude=node_modules --exclude=.git --exclude=dist . | tar -xf - -C "$SITE" \
+               && ln -s "$PWD/node_modules" "$SITE/node_modules" \
+               && (cd "$SITE" && node build.mjs > /tmp/why_build.txt 2>&1); then
+              echo "built page for this commit: $(grep -o 'built [a-z0-9]*' /tmp/why_build.txt | tail -1)"
+              python3 -m http.server 8099 --directory "$SITE/dist" &
+              SRV=$!
+              sleep 2
+              node scripts/check_why_page.mjs $WHYPOP --base http://127.0.0.1:8099 > /tmp/why_page.txt 2>&1 || PAGE_RC=$?
+              cat /tmp/why_page.txt
+              kill $SRV 2>/dev/null || true
+            else
+              echo "::error title=page half::the built page could not be produced from this tree, so no page was read; see the build output below"
+              tail -20 /tmp/why_build.txt 2>/dev/null || true
+              echo "PAGE SKIPPED the build failed: there was no page to read" > /tmp/why_page.txt
+              PAGE_RC=3
+            fi
+            rm -rf "$SITE"
           else
             echo "PAGE SKIPPED puppeteer-core not installed" > /tmp/why_page.txt
           fi
-          { echo '### Explanation coverage (page side, report-only until its first green CI run)';
+          # A RENDER CHECK THAT READS NO PAGE IS NOT A PASS (main, 29 December 2026). PAGE_OK=0 fails this step whatever
+          # the reasons were - a build that did not happen, a server with nothing behind it, or pages that printed none
+          # of the numbers. The harness exits 3 for that case itself; this reads the summary so a zero cannot pass even
+          # if a future edit drops the exit code.
+          PAGE_OK_N=$(sed -n 's/.*PAGE_OK=\([0-9][0-9]*\).*/\1/p' /tmp/why_page.txt | tail -1)
+          if [ "${PAGE_OK_N:-0}" = "0" ]; then
+            echo "::error title=page half::PAGE_OK=0 - no page was read, so nothing here is a pass"
+            if [ "$PAGE_RC" -eq 0 ]; then PAGE_RC=3; fi
+          fi
+          { echo '### Explanation coverage (page side)';
             cat /tmp/why_page_pc.txt 2>/dev/null || true;
-            grep -E 'PAGE (MISSING|UNREADABLE)' /tmp/why_page.txt | head -5 || true;
-            echo "page half exit: $PAGE_RC"; } >> "$GITHUB_STEP_SUMMARY"
-          echo "7a3b: record exit $RECORD_RC (blocking) | page exit $PAGE_RC (report-only: it does not fail this step)"
+            grep -E 'PAGE (MISSING|UNREADABLE)|REFUSED|SUMMARY codes=' /tmp/why_page.txt | head -6 || true;
+            echo "page half exit: $PAGE_RC (3 = no page was read, and that fails this step)"; } >> "$GITHUB_STEP_SUMMARY"
+          # A page that was READ and found wanting is still report-only until its first green run in CI; a page that was
+          # never read is not a report, it is a hole, and it fails here from today.
+          if [ "$PAGE_RC" -eq 3 ]; then RECORD_RC=3; fi
+          echo "7a3b: record exit $RECORD_RC (blocking) | page exit $PAGE_RC (PAGE_OK=0 fails this step; a MISSING verdict does not, until one green run)"
           exit "$RECORD_RC"
       # REPORTS ONLY, on purpose, and the count is in the build output so a green build states it: no check in this
       # tree has ever compared the direction word a card prints with the marker its own price and range give, and
