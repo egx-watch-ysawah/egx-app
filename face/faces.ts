@@ -24,6 +24,8 @@ export type Row = {
   chg_kind?: 'up' | 'down' | 'flat';
   bar?: PairBar;
   peer_bars?: PeerBar[];
+  peer_held?: number;   // rows the record holds
+  peer_drawn?: number;  // rows this face draws
   benefit: string;
   why: Why;
 };

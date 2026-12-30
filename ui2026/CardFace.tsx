@@ -28,6 +28,7 @@ const dateAr = (iso: string) => {
 };
 const f2 = (v: number) => (v < 0 ? 'ناقص ' : '') + Math.abs(v).toFixed(Math.abs(v) < 1 ? 3 : 2);
 const nb = (v: number) => v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+const pcAr = (n: number) => (n === 0 ? 'ولا واحد' : n === 1 ? 'صف واحد' : n === 2 ? 'صفين' : n <= 10 ? n + ' صفوف' : n + ' صف');
 // A percentage inside an Arabic sentence moves to the wrong side of its word without its own direction run («بـ15.2%»
 // prints as «%15.2بـ»), so every figure in a sentence is set as one: the same treatment the card's own T() gives.
 const T = (t: string) => String(t || '').split(/(\d[\d.,]*\s*[%٪]|\d[\d.,]*–\d[\d.,]*)/).map((x, i) => (i % 2 ? <bdi key={i} dir="ltr">{x}</bdi> : x));
@@ -114,6 +115,10 @@ function RowBlock({ r }: { r: Row }) {
     </div>
     {r.bar ? <PairBar bar={r.bar} /> : null}
     {r.peer_bars ? <PeerBars bars={r.peer_bars} /> : null}
+    {/* A ROW THE CARD HOLDS AND CANNOT DRAW IS SAID OUT LOUD, on the face as well as in the drawer (main, 30 December
+        2026): how many peer rows the record holds and how many of them this face draws. Equal numbers are the line that
+        makes the other case mean something. */}
+    {r.peer_bars && typeof r.peer_held === 'number' ? <div className="fc-note" data-peer-count="1">الكارت شايل {pcAr(r.peer_held)} مقارنة، وبيرسم {pcAr(typeof r.peer_drawn === 'number' ? r.peer_drawn : r.peer_bars.length)} منهم.</div> : null}
     <div className="fc-ben">{T(r.benefit)}</div>
   </div>;
 }

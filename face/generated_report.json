@@ -346,11 +346,10 @@
    "chips": true,
    "price": true,
    "band_bar": true,
-   "peer_row": false,
+   "peer_row": true,
    "bar_rows": 0,
    "study_lines": 8,
-   "study_chars": 998,
-   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+   "study_chars": 998
   },
   "BQDC": {
    "chips": true,
@@ -393,11 +392,10 @@
    "chips": true,
    "price": true,
    "band_bar": true,
-   "peer_row": false,
+   "peer_row": true,
    "bar_rows": 0,
    "study_lines": 11,
-   "study_chars": 1471,
-   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+   "study_chars": 1471
   },
   "CFGH": {
    "chips": true,
@@ -448,11 +446,10 @@
    "chips": true,
    "price": true,
    "band_bar": true,
-   "peer_row": false,
+   "peer_row": true,
    "bar_rows": 0,
    "study_lines": 6,
-   "study_chars": 852,
-   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+   "study_chars": 852
   },
   "DSCW": {
    "chips": true,
@@ -486,11 +483,10 @@
    "chips": true,
    "price": true,
    "band_bar": true,
-   "peer_row": false,
+   "peer_row": true,
    "bar_rows": 0,
    "study_lines": 7,
-   "study_chars": 792,
-   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+   "study_chars": 792
   },
   "EEII": {
    "chips": true,
@@ -680,11 +676,10 @@
    "chips": true,
    "price": true,
    "band_bar": true,
-   "peer_row": false,
+   "peer_row": true,
    "bar_rows": 0,
    "study_lines": 4,
-   "study_chars": 369,
-   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+   "study_chars": 369
   },
   "HRHO": {
    "chips": true,
@@ -821,11 +816,10 @@
    "chips": true,
    "price": true,
    "band_bar": true,
-   "peer_row": false,
+   "peer_row": true,
    "bar_rows": 0,
    "study_lines": 7,
-   "study_chars": 851,
-   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+   "study_chars": 851
   },
   "MCRO": {
    "chips": true,
@@ -877,11 +871,10 @@
    "chips": true,
    "price": true,
    "band_bar": true,
-   "peer_row": false,
+   "peer_row": true,
    "bar_rows": 0,
    "study_lines": 9,
-   "study_chars": 1039,
-   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+   "study_chars": 1039
   },
   "MIPH": {
    "chips": true,
@@ -914,11 +907,10 @@
    "chips": true,
    "price": true,
    "band_bar": true,
-   "peer_row": false,
+   "peer_row": true,
    "bar_rows": 0,
    "study_lines": 5,
-   "study_chars": 464,
-   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+   "study_chars": 464
   },
   "NINH": {
    "chips": true,
@@ -1034,11 +1026,10 @@
    "chips": true,
    "price": true,
    "band_bar": true,
-   "peer_row": false,
+   "peer_row": true,
    "bar_rows": 0,
    "study_lines": 6,
-   "study_chars": 760,
-   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+   "study_chars": 760
   },
   "PRMH": {
    "chips": true,
@@ -1072,11 +1063,10 @@
    "chips": true,
    "price": true,
    "band_bar": true,
-   "peer_row": false,
+   "peer_row": true,
    "bar_rows": 0,
    "study_lines": 5,
-   "study_chars": 410,
-   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+   "study_chars": 410
   },
   "RMDA": {
    "chips": true,
@@ -1227,11 +1217,10 @@
    "chips": true,
    "price": true,
    "band_bar": true,
-   "peer_row": false,
+   "peer_row": true,
    "bar_rows": 0,
    "study_lines": 10,
-   "study_chars": 1131,
-   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+   "study_chars": 1131
   },
   "UNIP": {
    "chips": true,

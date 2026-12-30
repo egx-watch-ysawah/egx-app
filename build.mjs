@@ -40,6 +40,20 @@ try {
   if (ahead.length) console.log('WARNING: store index row ahead of its store file, left as it is: ' + ahead.join(', '));
   if (!behind.length && !ahead.length) console.log('store index guard: every row matches its store file');
 } catch (e) { console.warn('WARNING: store index guard could not run: ' + e.message); }
+// THE PEER RECEIPT IS WRITTEN BY THE RUN IT CERTIFIES (main, 30 December 2026). It said ok:true about a 17 December
+// afternoon for thirteen days while the pull ran every day, which made the one artifact a reader could consult answer
+// yes about the wrong day. A receipt that cannot be computed stops the build rather than leaving yesterday's file in
+// place; a receipt whose peer rows are older than the published session is written with ok:false, named reasons, and
+// the line below, so it is red rather than silently green - but it does not fail the build, because a stale peer table
+// is a data condition and not a rendering fault. Say the word and it becomes fatal.
+{
+  const { execFileSync } = await import('child_process');
+  try { execFileSync('python3', ['scripts/peer_receipt.py'], { stdio: 'inherit' }); }
+  catch (e) {
+    if (e && e.status === 3) console.log('PEER RECEIPT RED: fairvalue/peer_pull_status.json carries ok:false and its fail_reasons name why');
+    else throw new Error('peer receipt could not be written, refusing to publish a receipt that may describe another day: ' + e.message);
+  }
+}
 // THE SLIM IS DERIVED AT BUILD, NOT REMEMBERED (25 December 2026). GRCA's band was corrected in fairvalue/ranges.json and
 // the file the card actually reads - ranges_slim.json - kept the old one, so the correction landed in a file no reader
 // opens and the page drew 7.66 / 19.83 / 27.65 beside a corrected 7.51 / 19.43 / 27.09. A consistency check that notices

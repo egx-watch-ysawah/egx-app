@@ -85,14 +85,22 @@ const peerMetricOf = (peers: any): 'pb' | 'pe' => { const a = Array.isArray(peer
 const loadNames = () => ld['company_names'] || (ld['company_names'] = fetch('company_names.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }));
 function useNameMap(): any { const [m, setM] = React.useState<any>(null); React.useEffect(function () { let on = true; loadNames().then(function (x: any) { if (on) setM(x || {}); }); return function () { on = false; }; }, []); return m; }
 // one peer list for every card: the summary counts exactly the rows it prints, names come from the one canonical map, and the label is the metric the card studies
+// A ROW THE CARD HOLDS AND CANNOT DRAW IS SAID OUT LOUD (main, 30 December 2026). Twelve cards carried peer rows with a
+// number in a field the table does not read, so the table silently dropped them and the card looked like a card with no
+// comparison. The count is printed under the list: how many rows the record holds, and how many of them the card can
+// draw. A card with rows it cannot draw now says so instead of looking empty, and a card whose rows are all drawable
+// says that too, which is the line that makes the other one mean something.
+const peerCountAr = (n: number): string => (n === 0 ? 'ولا واحد' : n === 1 ? 'صف واحد' : n === 2 ? 'صفين' : n <= 10 ? n + ' صفوف' : n + ' صف');
 function PeerList({ peers, metric }: { peers: any; metric: 'pb' | 'pe' }) {
   const map = useNameMap();
   if (!map) return null;
-  const rows = (Array.isArray(peers) ? peers : []).filter(function (p: any) { return p && p.applied !== false && peerVal(p, metric) != null && !!(map[peerCode(p)] || peerCode(p) || p.name_ar || p.name); });
-  if (!rows.length) return null;
+  const all = (Array.isArray(peers) ? peers : []).filter(function (p: any) { return p && typeof p === 'object'; });
+  if (!all.length) return null;
+  const held = all.filter(function (p: any) { return p.applied !== false; }).length;
+  const rows = all.filter(function (p: any) { return p.applied !== false && peerVal(p, metric) != null && !!(map[peerCode(p)] || peerCode(p) || p.name_ar || p.name); });
   const nm = function (p: any) { return map[peerCode(p)] || p.name_ar || p.name || peerCode(p); };
   const anyTicker = rows.some(function (p: any) { return !map[peerCode(p)] && !p.name_ar && !p.name; });
-  return <details className="dc-det" open><summary>الشركات المقارنة ({rows.length})</summary><ul>{rows.map(function (p: any, i: number) { return <li key={i}>{nm(p)}: {peerLabel(metric)} <N v={peerVal(p, metric) as number} /> مرة{(() => { const dd = p.date ? dateAr(String(p.date)).split(' ').slice(1).join(' ') : ''; return dd ? ' (' + dd + ')' : ''; })()}{p.used_in_range === false ? '، مستبعدة من النطاق' : ''}{p.weak_comparable === true ? '، مقارنة ضعيفة' : ''}</li>; })}</ul>{anyTicker ? <p className="pd" style={{ margin: '6px 0 0' }}>الشركات اللي ملهاش اسم عربي في الجدول بتظهر بكودها.</p> : null}</details>;
+  return <details className="dc-det" open><summary>الشركات المقارنة ({rows.length})</summary><ul>{rows.map(function (p: any, i: number) { return <li key={i}>{nm(p)}: {peerLabel(metric)} <N v={peerVal(p, metric) as number} /> مرة{(() => { const dd = p.date ? dateAr(String(p.date)).split(' ').slice(1).join(' ') : ''; return dd ? ' (' + dd + ')' : ''; })()}{p.used_in_range === false ? '، مستبعدة من النطاق' : ''}{p.weak_comparable === true ? '، مقارنة ضعيفة' : ''}</li>; })}</ul>{anyTicker ? <p className="pd" style={{ margin: '6px 0 0' }}>الشركات اللي ملهاش اسم عربي في الجدول بتظهر بكودها.</p> : null}<p className="pd" data-peer-count="1" style={{ margin: '6px 0 0' }}>الكارت شايل {peerCountAr(held)} مقارنة، وبيرسم {peerCountAr(rows.length)} منهم.</p></details>;
 }
 
 const LEVEL: Record<string, string> = { industry: 'من نفس النشاط', sector: 'من قطاع أوسع مش نفس النشاط', industry_small: 'من نفس النشاط، وعددهم قليل', sector_small: 'من قطاع أوسع مش نفس النشاط، وعددهم قليل' };
