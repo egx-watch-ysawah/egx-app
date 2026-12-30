@@ -464,7 +464,11 @@ export function DecisionCard({ code, close, date, prev, snap }: { code: string; 
 export function Final6(props:any){
   if(guarded(props.d?.code))return <ClosedValuation code={props.d.code}/>;
   const fc=faceOf(props.d&&props.d.code);
-  if(fc&&typeof props.price==='number'&&props.price>0&&props.pdt&&!props.stl&&!props.nt&&!props.src)
+  // A WITHHELD HEADLINE IS A CARD RULE, NOT A LAYOUT (31 December 2026). The comment above says the old card draws the
+  // states the face does not model; hold_no_headline is one of them and was missing from this guard, so a card the
+  // multiples pipeline decided should show no band drew one anyway on its face. 8 cards fire it today (AALR, AMII,
+  // CPME, ICID, MMAT, NIPH, UTOP, ZEOT - each over twice its range high), all with a face, none guarded.
+  if(fc&&props.d?.hold_no_headline!==true&&typeof props.price==='number'&&props.price>0&&props.pdt&&!props.stl&&!props.nt&&!props.src)
     return <CardFace f={fc} d={props.d} price={props.price} pdt={props.pdt} capRec={props.capRec} head={props.head} foot={props.foot} />;
   return <LegacyFinal6 {...props}/>;
 }
