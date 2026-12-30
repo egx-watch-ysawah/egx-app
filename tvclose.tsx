@@ -6,6 +6,29 @@ import { isTradingDay } from './feed';
 // When Starta's bar arrives the row disappears and reconcile = {date, closes_differ:[{code, tv_close, starta_close, diff_pct}]} says what differed.
 // The UI reads it only: it appends the bar for the indicators while the row exists and Starta lacks that date, and drops it when Starta has it.
 export const TV_CLOSE_URL = 'https://raw.githubusercontent.com/egx-watch-ysawah/egx-app/main/tv_close_rows.json';
+
+// ONE COMPUTED SOURCE FOR THE DATE THE OFFICIAL LAYER WAS CUT (main, 30 December 2026). The official closes stopped at
+// this instant, and more than one sentence on the page needs that date. Each component hunting for its own field is how a
+// page ends up with two answers: s.officialDate exists on some store files and not others, so the sentence that should
+// name the cut date simply hid on GSSC. idx/source_status.json is written by the fetch that knows when the source last
+// answered, so it is the single source, read once per page load and cached for the session.
+export const SOURCE_STATUS_URL = 'idx/source_status.json';
+let _cutCache: string | null | undefined;
+let _cutPromise: Promise<string | null> | null = null;
+export function useOfficialCut(): string | null {
+  const [cut, setCut] = useState<string | null>(_cutCache === undefined ? null : _cutCache);
+  useEffect(() => {
+    if (_cutCache !== undefined) { setCut(_cutCache); return; }
+    if (!_cutPromise) {
+      _cutPromise = fetch(SOURCE_STATUS_URL + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(r => (r.ok ? r.json() : null))
+        .then((j: any) => { const ok = j && typeof j.last_ok === 'string' ? j.last_ok.slice(0, 10) : null; _cutCache = ok; return ok; })
+        .catch(() => { _cutCache = null; return null; });
+    }
+    _cutPromise.then((v: string | null) => setCut(v));
+  }, []);
+  return cut;
+}
 export type TvRow = { bars?: any[][]; nchain?: number; chain_first?: string; code?: string; session_date: string; open: number; high: number; low: number; close: number; prev_close: number | null; chg_pct: number | null; volume: number | null; stamp_utc?: string; confirmed?: boolean; counted_as_close?: boolean; status?: string; volume_basis?: string };
 export type TvDiff = { code: string; scan_close?: number; store_close?: number; diff_pct?: number; tv_close?: number; starta_close?: number };
 export type TvFile = { date: string | null; built_at_cairo?: string; rows: Record<string, TvRow>; reconcile?: { date: string | null; reconciled?: boolean; label_ar?: string; checked_at?: string; closes_differ?: TvDiff[]; scan_source?: string; ref_source?: string; last?: { date: string; checked_at?: string; compared?: number; differ?: number; scan_source?: string; store_source?: string; corroborated?: boolean } | null } | null; chain?: string[]; chain_first?: string | null; gap?: { date: string; reason?: string } | null; series?: Record<string, any[][]> };
@@ -137,6 +160,7 @@ export function TvDiffNote({ d }: { d: { date: string; scan: number; store: numb
 // already holds: the official layer is closed by our choice, the last official close is this session, and N sessions have
 // passed since. It never blames the source and it claims nothing about the band's base.
 export function TvReconNote({ rc, bars, officialDate }: { rc: any; bars?: any[][]; officialDate?: string | null }) {
+  const cut = useOfficialCut();
   if (!rc || rc.reconciled !== false) return null;
   const L = rc.last;
   // A comparison between the store and its own source is not a comparison, and its difference count is not a number a
@@ -146,7 +170,9 @@ export function TvReconNote({ rc, bars, officialDate }: { rc: any; bars?: any[][
   // the page prints the counts only for a comparison that actually had two sources.
   const two = !!L && L.corroborated === true;
   if (two) return <p className="eg-note" data-tv-recon="1" role="status" style={{ margin: '8px 0', color: '#b4bac4', lineHeight: 1.9 }}>آخر مقارنة بين مصدرين: إقفال {dmAr(L.date)}، {L.compared} سهم، {L.differ} فرق{L.store_source ? '، والمتجر على ' + L.store_source : ''}.</p>;
-  const off = isYmd(String(officialDate || '')) ? String(officialDate) : '';
+  // the computed cut date first, the page's own field only as a fallback: one answer, the same on every card
+  const offSrc = String(cut || officialDate || '');
+  const off = isYmd(offSrc) ? offSrc : '';
   const n = off && Array.isArray(bars) ? bars.filter((b: any) => Array.isArray(b) && String(b[0]) > off).length : null;
   return <p className="eg-note" data-tv-recon="1" role="status" style={{ margin: '8px 0', color: '#b4bac4', lineHeight: 1.9 }}>مفيش مقارنة بين مصدرين في التشغيل ده: الطبقة الرسمية للإقفالات مقفولة عندنا{off ? <>, وآخر إقفال رسمي عندنا <bdi>{dmAr(off)}</bdi>{n != null ? <>, وعدّت من ساعته <bdi>{n}</bdi> جلسة</> : null}</> : null}. الأسعار والمضاعفات من TradingView، وأرقام القوائم من آخر إفصاح منشور بتاريخه.</p>;
 }
