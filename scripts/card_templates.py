@@ -970,6 +970,16 @@ if __name__ == '__main__':
     if unresolved:
         print('unresolved rows stay as committed and do not block: %s' % ' '.join(r[0] for r in unresolved))
     if regressed or unexplained:
+        # THE UNCOVERED COUNT IS A READING OF THE OUTPUT THIS RUN REFUSES TO WRITE (main, 30 December 2026). Lane 1's
+        # 58 sentences live only in this program's own record, and the record is written on success - so while the
+        # generator refuses, nobody can say whether the number is 58 today. It is printed here, on the refusal path,
+        # so the lane's number is readable from the refusal instead of being a figure from the last time it wrote.
+        try:
+            print('uncovered before the refusal: %d sentence(s) on %d code(s): %s'
+                  % (out.get('uncovered_price_sentences') or 0, len(out.get('uncovered_codes') or []),
+                     ' '.join(out.get('uncovered_codes') or [])[:400]))
+        except Exception:
+            pass
         print('refusing to write %s: %d row(s) lose slots with no cause and no missing branch, %d of them regressions (%s)'
               % (tgt, len(unexplained) + len(regressed), len(regressed),
                  ' '.join(r[0] for r in regressed + unexplained)))
@@ -987,6 +997,8 @@ if __name__ == '__main__':
                 'counts': {'explained': len(explained), 'regressed': len(regressed),
                            'unresolved': len(unresolved), 'unexplained': len(unexplained)},
                 'rows_losing_slots': len(falls),
+                'uncovered_price_sentences': out.get('uncovered_price_sentences'),
+                'uncovered_codes': out.get('uncovered_codes'),
                 'regressed_codes': [r[0] for r in regressed],
                 'unexplained_codes': [r[0] for r in unexplained],
                 'unresolved_codes': [r[0] for r in unresolved],
