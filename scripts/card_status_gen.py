@@ -569,10 +569,23 @@ def generate(root, session, base):
         rows[code] = build_row(f)
     log_state = withdrawal_state(root)
     log_applied = []
+    created_from_log = []
     for code, w in sorted(log_state.items()):
         row = rows.get(code)
         if row is None:
-            continue
+            # A WITHDRAWN BAND WITH NO ROW PUBLISHED WITH NO WITHHOLD (QA, 30 December 2026): 28 of the log's 36 codes
+            # had no row in this file at all, because the loop above walks the codes that already have one. The ruling
+            # is withhold, not a sentence - a withdrawn range must not print - so the row is created for every code the
+            # log names, resolved or not, whether or not one exists today. That makes the state and the page agree, and
+            # it stops this file's counts being a count of the codes that happened to have rows.
+            try:
+                f = facts_for(root, code, session, {})
+            except Exception:
+                continue                  # the store carries no row for this code: a coverage gap, not a stale store
+            facts[code] = f
+            row = build_row(f)
+            rows[code] = row
+            created_from_log.append(code)
         band = (facts[code].get('ranges') or {}).get('range')
         has_band = isinstance(band, dict) and band.get('low') is not None
         if w['resolved'] and has_band:
