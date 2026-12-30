@@ -1,0 +1,84 @@
+name: prelim-watch
+# A REPAIR THAT LIVES INSIDE THE FAILURE IT REPAIRS IS NOT A REPAIR (main, 30 December 2026). close-build already runs
+# scripts/prelim_selfheal.py --heal before its gate, and that is the right shape: it asks the builder whether a bar should
+# exist instead of deciding, and a Friday or a holiday exits 0 with a note. But close-build is the thing whose crons might
+# not fire, so a self-check that only runs inside it inherits exactly the failure it exists to survive. This is the same
+# check on a different clock: if the bar is missing and the builder says today is a trading day past 15:20, it dispatches
+# close-build itself. Different cron, different failure domain. If both schedules drop on the same day nothing here helps,
+# and that is a GitHub problem rather than ours.
+#
+# It never decides what a trading day is and never decides what "too early" means: prelim_bar.py owns both, and
+# prelim_selfheal.py reads the builder's own refusal rather than its exit code. This workflow only reads the self-check's
+# verdict and, when it says the bar is still stale after a heal, presses the button a person would have pressed.
+on:
+  schedule:
+    - cron: "20 15 * * 0-4"    # 17:20 Cairo: after the 15:20 floor and after the 16:40 close-build window opens
+    - cron: "30 17 * * 0-4"    # 19:30 Cairo: the second chance, after the evening publication
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Prove the alarm path: dispatch close-build even when the bar needs no heal'
+        required: false
+        default: 'false'
+permissions: { contents: write, actions: write }
+concurrency: { group: prelim-watch, cancel-in-progress: false }
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: The self-check's own verdict, with the builder's reason
+        id: heal
+        run: |
+          set -o pipefail
+          RC=0
+          python3 scripts/prelim_selfheal.py --heal > /tmp/heal.txt 2>&1 || RC=$?
+          cat /tmp/heal.txt
+          echo "exit=$RC" >> "$GITHUB_OUTPUT"
+          if grep -q 'the builder refused the session itself' /tmp/heal.txt; then
+            echo "refused=true" >> "$GITHUB_OUTPUT"
+            echo "not a trading day, or before the builder's own floor: no bar should exist yet, so there is nothing to heal and nothing to dispatch."
+          elif [ "$RC" = "0" ]; then
+            echo "refused=false" >> "$GITHUB_OUTPUT"
+            echo "the bar is the session's own: nothing to heal."
+          else
+            echo "refused=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::the bar is STILL not today's after a heal: close-build will be dispatched to rebuild the session"
+          fi
+          { echo '### Preliminary bar self-check'; cat /tmp/heal.txt; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the bar if the heal wrote one
+        run: |
+          if git diff --quiet -- prelim_bars.json prelim_health.json; then
+            echo "the heal changed nothing, so there is nothing to commit"
+            exit 0
+          fi
+          git config user.name "egx-prelim-watch"; git config user.email "prelim-watch@users.noreply.github.com"
+          git add prelim_bars.json prelim_health.json
+          git commit -m "prelim bar: rebuilt by prelim-watch, the scheduled run did not deliver it"
+          git pull --rebase --autostash origin main
+          git push origin HEAD:main
+      - name: Dispatch close-build when the bar is still missing, or when asked to prove the path
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          NEED="${{ steps.heal.outputs.exit }}"
+          FORCE="${{ inputs.force }}"
+          if [ "$NEED" = "0" ] && [ "$FORCE" != "true" ]; then
+            echo "nothing to do: the bar needed no heal and no dispatch was forced."
+            { echo '### Decision'; echo "nothing to do: the bar needed no heal (self-check exit 0) and no dispatch was forced."; } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$FORCE" = "true" ]; then
+            WHY="forced by hand to prove the alarm path (workflow_dispatch force=true)"
+          else
+            WHY="the bar is still not today's after a heal (self-check exit $NEED)"
+          fi
+          echo "dispatching close-build: $WHY"
+          gh workflow run close-build.yml --ref main
+          sleep 20
+          NEW=$(gh run list --workflow=close-build.yml --limit 1 --json databaseId,createdAt,event --jq '.[0] | "\(.databaseId) \(.createdAt) \(.event)"')
+          echo "close-build run: $NEW"
+          { echo '### Decision'; echo "dispatched close-build because $WHY"; echo "run: $NEW"; } >> "$GITHUB_STEP_SUMMARY"
