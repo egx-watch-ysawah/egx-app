@@ -129,6 +129,7 @@ export function CardFace({ f, d, price, pdt, capRec, head, foot }: {
   const uu = useUnit(String((d && d.code) || f.code));
   const unit = uu && uu.ready ? uu.txt : '';
   const b = f.band;
+  const holdNo = !!(d && d.hold_no_headline === true);
   // THE AXIS IS COMPUTED WHERE THE PRICE IS, NOT WHERE THE FACE WAS WRITTEN. A generated face carries the axis it was
   // built with, and a close that moves afterwards would put the marker outside the track - the one mark on this card a
   // reader takes without thinking. So the axis is derived from the bands and the price on screen every render, and the
@@ -169,7 +170,11 @@ export function CardFace({ f, d, price, pdt, capRec, head, foot }: {
     </div>
     <div className="dc-px"><bdi dir="ltr">{f2(price)}</bdi><small>{unit ? ' ' + unit : ''}، إقفال {dateAr(pdt)}</small></div>
     <CapitalReturns code={String((d && d.code) || f.code)} rec={capRec} />
-    <div className="fc-band" data-face-band="1">
+    {/* A WITHHELD BAND IS A CARD RULE, NOT A LAYOUT (31 December 2026). multiples sets hold_no_headline when the price is
+        more than twice the range high, and LegacyFinal6 withholds the range and the bar on that flag. The face drew
+        them anyway. The flag is honoured HERE, inside the face, rather than by routing the card to the legacy render,
+        so the card keeps its face and loses only the range. */}
+    {holdNo ? null : <div className="fc-band" data-face-band="1">
       <div className="fc-bt">{b.title}<Arrow rec={{ why: { band: b.why } }} limb="band" /></div>
       <div className="fc-track" role="img" aria-label={'السعر ' + f2(price) + ' بين تقديرين'}>
         {b.bands.map((z, i) => <span key={i} className={'fc-z fc-z' + z.tone} style={{ left: X(z.low) + '%', width: Math.max(2, X(z.high) - X(z.low)) + '%' }} />)}
@@ -182,7 +187,7 @@ export function CardFace({ f, d, price, pdt, capRec, head, foot }: {
       </div>
       <div className="fc-ben" data-face-gap="1">{T(benefit)}</div>
       {b.note ? <div className="fc-note">{b.note}</div> : null}
-    </div>
+    </div>}
     {f.rows.map(r => <RowBlock key={r.key} r={r} />)}
     {risk.length ? <div className="fc-chips" style={{ marginTop: 12 }}>
       {risk.map(c => <span className="fc-cell" key={c.key}>
