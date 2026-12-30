@@ -4,12 +4,12 @@
  "indices": {
   "egx30": {
    "name": "EGX 30",
-   "close": 50998.7,
-   "chg": 0.35,
-   "chg_abs": 180.4,
+   "close": 51056.4,
+   "chg": 0.47,
+   "chg_abs": 238.1,
    "date": "2026-12-30",
    "source": "TradingView EGX:EGX30 (delayed 15 min, single source)",
-   "fetched_at_utc": "2026-12-30T10:51:56Z"
+   "fetched_at_utc": "2026-12-30T11:01:59Z"
   },
   "egx70": {
    "name": "EGX 70 EWI",
@@ -21,5 +21,5 @@
    "fetched_at_utc": "2026-12-30T10:51:56Z"
   }
  },
- "written_at_utc": "2026-12-30T10:51:56Z"
+ "written_at_utc": "2026-12-30T11:01:59Z"
 }
