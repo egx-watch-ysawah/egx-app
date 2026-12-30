@@ -56,8 +56,16 @@ def main(argv):
         else:
             clean += 1
     total = len(cards(root))
-    print('annualised eps: %d card(s) read, %d carry an annualised base, %d record one with no eps.main, %d clean'
-          % (total, len(a), len(b), clean))
+    # COUNT EACH CARD ONCE, AND SAY WHICH SHAPE WINS (main, 30 December 2026). A card that is annualised AND has no
+    # eps.main is worse than either, but it must not be counted twice: it is counted under the shape that names what was
+    # DONE - annualised base - and the overlap is printed beside the two totals so nobody adds them and gets a number
+    # that is larger than the population. The clean count reconciles against the two shapes, not against their sum.
+    overlap = [c for c, _, _ in a if c in {x for x, _ in b}]
+    print('annualised eps: %d card(s) read, %d carry an annualised base, %d record one with no eps.main, overlap %d, '
+          '%d clean' % (total, len(a), len(b), len(overlap), clean))
+    print('  reconciliation: %d + %d + %d = %d of %d card(s)%s'
+          % (len(a), len(b), clean, len(a) + len(b) + clean, total,
+             '' if len(a) + len(b) + clean == total else ' - DOES NOT RECONCILE'))
     for code, v, basis in a:
         print('  annualised_base     %-6s eps.main %-10s %s' % (code, v, basis))
     for code, basis in b:

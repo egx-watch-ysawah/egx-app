@@ -69,3 +69,13 @@ watch.
 **A change to `.github/workflows/**` or to `scripts/gate_sort_gen.py` regenerates `docs/GATE_SORT.md` in the same commit.** The table carries each gate's line number, so inserting one line above a gate moves every row below it. A workflow cannot close this half: the check has to see main, and a push reaches main before anything can run on it. The edit is the only place the two can be one act, so whoever edits a workflow runs `python3 scripts/gate_sort_gen.py` before committing. On 25 December the census line added to close-build step 7 shifted four rows, and the drift was found by the next check rather than by the edit.
 
 **A new workflow lands with its entry on `failure-alarm.yml`'s `workflow_run` list, or it does not land.** A workflow that is not on that list is a workflow whose failure is private: it goes red, and no person hears about it. That is the same fault as a guard that does not run where the decision is made, one level up, and it is why `gate-sort-guard` was added to the list in the same commit that created it. The coverage job at 21:15 Cairo compares the repo's workflows against the list and opens an issue naming any that is missing, but it is a backstop on a daily clock, not the edit: a workflow that exists for a day without an entry has a day of private failure. The list is compared by the workflow's `name:` field, not its filename.
+
+## A page correction is not live when it lands
+
+daily.yml triggers on push for `**.tsx` and `**.css` only. A commit that touches only `studies_rest` pages is on
+no push path: it reaches a reader through a `workflow_run` from one of the fifteen listed workflows (close-build,
+price-sync, news-pull, apply-card-templates and the rest) or through the crons at 13:30Z and 17:45Z.
+
+So a page correction that lands at 10:00 reaches a reader at 15:30, and that gap is the review window, not an
+inconvenience - do not add a trigger to close it. If a fix cannot wait, the way to make it sooner is a
+deliberate commit to a listed workflow.
