@@ -1,7 +1,7 @@
 {
  "version": 1,
  "launched_at": "2026-11-26",
- "updated_at": "2026-12-30T01:52:41+02:00",
+ "updated_at": "2026-12-30T15:41:59+02:00",
  "rules": {
   "entry": "one entry per stock per signal event, first fire only (edge): breakout60 = first close above the highest close of the prior 60 sessions after a close still below it; volspike = first day volume >= 3x the 20-day average on an up day after a non-spike day; rsi30 = RSI14 crossing below 30 (direction down, falling-knife label)",
   "locked_combo": "breakout60 + volspike same day + avg daily traded value >= 1m EGP over 20 sessions",
@@ -13,8 +13,8 @@
   "discovered_stocks": 111,
   "worked": 32,
   "failed": 66,
-  "pending": 72,
-  "close_tv_pending": 0
+  "pending": 75,
+  "close_tv_pending": 3
  },
  "entries": [
   {
@@ -4314,12 +4314,91 @@
    "source": "TradingView",
    "confirmed_by_starta": false,
    "vol_basis": null
+  },
+  {
+   "id": "EFID-2026-12-30-breakout60",
+   "code": "EFID",
+   "name_ar": "ايديتا",
+   "signal": "breakout60",
+   "signal_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "direction": "up",
+   "fired_at": "2026-12-30",
+   "fire_type": "close_tv",
+   "price": 22.85,
+   "fire_close": 22.85,
+   "level": 22.75,
+   "vol_ratio": 0.64,
+   "locked_combo": false,
+   "locked_combo_note": "حجم التداول يوم الشرارة 64% من المتوسط، أقل من 300%، فدي اختراق لوحده مش القاعدة المجمعة.",
+   "status": "pending",
+   "sessions_elapsed": 0,
+   "target_up": 23.993,
+   "target_down": 21.707,
+   "resolved_at": null,
+   "resolved_price": null,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": null,
+   "label_ar": "إقفال TradingView"
+  },
+  {
+   "id": "LCSW-2026-12-30-rsi30",
+   "code": "LCSW",
+   "name_ar": "ليسيكو",
+   "signal": "rsi30",
+   "signal_ar": "تشبع بيع (RSI تحت 30)",
+   "direction": "down",
+   "fired_at": "2026-12-30",
+   "fire_type": "close_tv",
+   "price": 28.97,
+   "fire_close": 28.97,
+   "level": null,
+   "vol_ratio": 1.78,
+   "locked_combo": false,
+   "status": "pending",
+   "sessions_elapsed": 0,
+   "target_up": 30.419,
+   "target_down": 27.521,
+   "resolved_at": null,
+   "resolved_price": null,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": null,
+   "label_ar": "إقفال TradingView"
+  },
+  {
+   "id": "TWSA-2026-12-30-breakout60",
+   "code": "TWSA",
+   "name_ar": "TWSA",
+   "signal": "breakout60",
+   "signal_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "direction": "up",
+   "fired_at": "2026-12-30",
+   "fire_type": "close_tv",
+   "price": 8.84,
+   "fire_close": 8.84,
+   "level": 8.69,
+   "vol_ratio": 0.71,
+   "locked_combo": false,
+   "locked_combo_note": "حجم التداول يوم الشرارة 71% من المتوسط، أقل من 300%، فدي اختراق لوحده مش القاعدة المجمعة.",
+   "status": "pending",
+   "sessions_elapsed": 0,
+   "target_up": 9.282,
+   "target_down": 8.398,
+   "resolved_at": null,
+   "resolved_price": null,
+   "source": "TradingView scan (delayed 15 min)",
+   "confirmed_by_starta": false,
+   "vol_basis": null,
+   "label_ar": "إقفال TradingView"
   }
  ],
  "official_through": "2026-12-29",
  "processed_through": "2026-12-29",
  "tv_chain": {
-  "dates": [],
+  "dates": [
+   "2026-12-30"
+  ],
   "gap": null
  },
  "tv_reconcile": [
