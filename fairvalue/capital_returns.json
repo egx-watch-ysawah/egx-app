@@ -1,4 +1,5 @@
 {
+ "_source_rule": "A field that names a source must name a DOCUMENT: a disclosure URL with a date and an id, opened and read, or a sentence saying the document does not exist. Not a description of a document and not a path built from a template (reader2/pdfs/<CODE>.pdf). A path nobody opened reads as sourced in every consumer and is the same fault class as a share count derived from a typed nominal. Five rows were that shape on 30 Dec 2026 and were replaced with addresses opened and confirmed; CCRS's document opens but its text layer is broken OCR, so its period is the disclosure's title, not a line read off the document.",
  "ADCI": {
   "name": "Arbco / العربية للأدوية",
   "basis": "standalone",
@@ -303,7 +304,7 @@
    "current_liabilities": 521148,
    "capital_employed": 10177298,
    "statement_date": "2026-09-30",
-   "statement_source": "ALCN interim financial statements, nine months to 30 September 2026",
+   "statement_source": "https://foudalens.com/disclosures/ALCN.CA/financial_statement/2026-11-16_297935_2.pdf",
    "reason_ar": ""
   },
   "fcf": {
@@ -324,7 +325,7 @@
   "warning_ar": "",
   "period_months": 9,
   "statement_date": "2026-09-30",
-  "statement_source": "ALCN interim financial statements, nine months to 30 September 2026",
+  "statement_source": "https://foudalens.com/disclosures/ALCN.CA/financial_statement/2026-11-16_297935_2.pdf",
   "verdict": {
    "good": "نعم",
    "recommend": "نعم",
@@ -1126,8 +1127,8 @@
    "numerator_label": "Net Activity Profit before Financing Expenses and Credit Interest (مطبوع)",
    "base": 1187486936.73,
    "base_label": "إجمالي الأصول − الالتزامات المتداولة",
-   "statement_date": "2026-06-30",
-   "statement_source": "statement PDF on disk: reader2/pdfs/AXPH.pdf",
+   "statement_date": "2026-09-30",
+   "statement_source": "https://foudalens.com/disclosures/AXPH.CA/financial_statement/2026-11-15_297724_1.pdf",
    "definition_note_ar": "الربح التشغيلي هو «Net Activity Profit before Financing Expenses and Credit Interest» المطبوع — الليبل المعتمد للقوائم المصرية بالشكل ده"
   },
   "fcf": {
@@ -1148,8 +1149,8 @@
   ],
   "warning_ar": "أرقام ثلاثة شهور منتهية ٣٠ سبتمبر ٢٠٢٦ (قائمة منفردة) ومش معدّلة سنوي - العائد ١٢٫٧٪ على الربع زي ما هو",
   "period_months": 12,
-  "statement_date": "2026-06-30",
-  "statement_source": "statement PDF on disk: reader2/pdfs/AXPH.pdf",
+  "statement_date": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/AXPH.CA/financial_statement/2026-11-15_297724_1.pdf",
   "currency": "EGP",
   "status": "computed",
   "read_by": "page images"
@@ -1259,7 +1260,7 @@
    "base": 2196364704.0,
    "base_label": "إجمالي الأصول − الالتزامات المتداولة",
    "statement_date": "2026-06-30",
-   "statement_source": "statement PDF on disk: reader2/pdfs/BIOC.pdf",
+   "statement_source": "https://foudalens.com/disclosures/BIOC.CA/financial_statement/2026-08-13_293080_2.pdf",
    "definition_note_ar": "تعريف capex الواسع: أصول ثابتة + مشروعات تحت التنفيذ + غير ملموسة. القراءة الضيقة (أصول ثابتة بس) = −١٬٢١٩٬٨١٩٬٠٧٠"
   },
   "fcf": {
@@ -1281,7 +1282,7 @@
   "warning_ar": "ستة شهور مش تسعة ومفيش معدّل سنوي؛ التدفق الحر سالب كبير بسبب تحويلات لأطراف ذات علاقة وقرض مقابلها",
   "period_months": 6,
   "statement_date": "2026-06-30",
-  "statement_source": "statement PDF on disk: reader2/pdfs/BIOC.pdf",
+  "statement_source": "https://foudalens.com/disclosures/BIOC.CA/financial_statement/2026-08-13_293080_2.pdf",
   "currency": "EGP",
   "status": "computed",
   "read_by": "page images"
@@ -1378,7 +1379,7 @@
    "base": 85727347.0,
    "base_label": "إجمالي الأصول − الالتزامات المتداولة",
    "statement_date": "2026-08-31",
-   "statement_source": "statement PDF on disk: reader2/pdfs/CAED.pdf",
+   "statement_source": "https://foudalens.com/disclosures/CAED.CA/financial_statement/2026-11-12_297536_1.pdf",
    "definition_note_ar": "مفيش مشروعات تحت التنفيذ ولا أصول غير ملموسة، فالقراءة الواسعة = الضيقة"
   },
   "fcf": {
@@ -1400,7 +1401,7 @@
   "warning_ar": "٦٢٪ من ربح التشغيل إيرادات تشغيلية أخرى، والعائد نزل ٤٫٨ نقطة، والكاش الجاي من تحصيل مدينين مش من نمو النشاط",
   "period_months": 12,
   "statement_date": "2026-08-31",
-  "statement_source": "statement PDF on disk: reader2/pdfs/CAED.pdf",
+  "statement_source": "https://foudalens.com/disclosures/CAED.CA/financial_statement/2026-11-12_297536_1.pdf",
   "currency": "EGP",
   "status": "computed",
   "read_by": "page images"
@@ -1457,7 +1458,7 @@
   "warning_ar": "العائد اتضخم من قفزة في مجمل الربح، وأغلب الربح (٣٤٬١٩٥٫١) لحصص غير مسيطرة، وتقرير المراجع فيه تحفظ على أرصدة",
   "period_months": 9,
   "statement_date": "2026-09-30",
-  "statement_source": "CCAP interim condensed separate financial statements, nine months to 30 September 2026",
+  "statement_source": "https://foudalens.com/disclosures/CCAP.CA/financial_statement/2026-11-17_298133_2.pdf",
   "roe": {
    "value": -17.25,
    "prior": null,
@@ -1493,7 +1494,7 @@
    "base": 144497967.0,
    "base_label": "إجمالي الأصول − الالتزامات المتداولة",
    "statement_date": "2026-09-30",
-   "statement_source": "statement PDF on disk: reader2/pdfs/CCRS.pdf",
+   "statement_source": "https://foudalens.com/disclosures/CCRS.CA/financial_statement/2026-11-17_347538_n1cd2fb1c8c.pdf",
    "definition_note_ar": "التدفق الحر شامل ٨٬٠٨٧٬٠٦٩ فوائد دائنة مقبوضة (تحت ربح التشغيل، فبترفع التدفق الحر ومش داخلة في ROCE)؛ ومن غيرها ٢٢٬٩٨٤٬٥٣٣. التدفق مدفوع برأس مال عامل (تحصيل مدينين ١٩٬١٩٢٬٩٠٠ وانخفاض أعمال تحت التنفيذ ١١٬٧٧٩٬٣٧٤) مش بتشغيل متكرر"
   },
   "fcf": {
@@ -1514,7 +1515,7 @@
   "warning_ar": "",
   "period_months": 9,
   "statement_date": "2026-09-30",
-  "statement_source": "statement PDF on disk: reader2/pdfs/CCRS.pdf",
+  "statement_source": "https://foudalens.com/disclosures/CCRS.CA/financial_statement/2026-11-17_347538_n1cd2fb1c8c.pdf",
   "currency": "EGP",
   "status": "computed",
   "read_by": "page images"
@@ -1582,8 +1583,8 @@
    "numerator_label": "الربح التشغيلي المطبوع",
    "base": 95639148.0,
    "base_label": "إجمالي الأصول − الالتزامات المتداولة",
-   "statement_date": "2026-06-30",
-   "statement_source": "statement PDF on disk: reader2/pdfs/CFGH.pdf",
+   "statement_date": "2026-09-30",
+   "statement_source": "https://foudalens.com/disclosures/CFGH.CA/financial_statement/2026-12-06_299124_1.pdf",
    "definition_note_ar": "أي خصم مش مسمّى في الاتفاقية مش بيتخصم: توزيعات ١٬٥٣٥٬٧٦٥ مضافة ومسمّاة جنب الرقم، مش متخصومة"
   },
   "fcf": {
@@ -1603,8 +1604,8 @@
   ],
   "warning_ar": "",
   "period_months": 6,
-  "statement_date": "2026-06-30",
-  "statement_source": "statement PDF on disk: reader2/pdfs/CFGH.pdf",
+  "statement_date": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/CFGH.CA/financial_statement/2026-12-06_299124_1.pdf",
   "currency": "USD",
   "status": "computed",
   "read_by": "page images"
@@ -1659,7 +1660,7 @@
   "warning_ar": "",
   "period_months": 9,
   "statement_date": "2026-09-30",
-  "statement_source": "CIEB condensed interim consolidated financial statements, nine months to 30 September 2026",
+  "statement_source": "https://foudalens.com/disclosures/CIEB.CA/financial_statement/2026-10-28_296633_2.pdf",
   "roe": {
    "value": 22.48,
    "prior": null,
