@@ -11,7 +11,7 @@ import { OpportunityCard } from './OpportunityCard';
 import { useUni, UniSub } from './Universe';
 import { useLiveStore, overlayRows, useStoreReady } from '../livestore';
 import { useTvFile, tvCov, tvPhrase, tvAllFinalWord } from '../tvclose';
-import { useLivePrices, marketCountAr, useFeedHealth, FEED_FAIL_LIMIT } from '../livepx';
+import { useLivePrices, marketCountAr, useFeedHealth, FEED_FAIL_LIMIT, ageMin } from '../livepx';
 import { delayFor } from './LivePrice';
 import { PriceStale, valueDay } from './PriceStale';
 
@@ -138,7 +138,7 @@ export function HomePanel() {
       const iso = (d: string) => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(d); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; };
       const e70Date = e70x ? String(e70x.date).slice(0, 10) : '';
       const e70Live = !!e70x && inSessionNow() && iso(todayD) === e70Date;
-      const srcAr = (sr: any) => { if (typeof sr !== 'string' || !sr) return ''; const a = ['TradingView']; if (/delayed 15 min/i.test(sr)) a.push('متأخر 15 دقيقة'); if (/single source/i.test(sr)) a.push('مصدر واحد'); return a.join('، '); };
+      const srcAr = (sr: any) => { if (typeof sr !== 'string' || !sr) return ''; const a = ['TradingView']; if (/delayed 15 min/i.test(sr)) a.push('المصدر بيعلن تأخير 15 دقيقة'); if (/single source/i.test(sr)) a.push('مصدر واحد'); return a.join('، '); };
       const pts = (v: any) => fin(v) && v !== 0 ? <small style={{ color: '#b4bac4', fontSize: 12 }}>{v < 0 ? 'ناقص ' : 'زائد '}<bdi dir="ltr">{Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</bdi> نقطة</small> : null;
       const beforeCloseT = !!q30 && !!q30.fetched_at_utc && !isCloseStamp(q30.fetched_at_utc);
       const Half = ({ nm, x, line, pre: pre0, rd }: { nm: string; x: any; line: React.ReactNode; pre?: string; rd?: string }) => {
@@ -155,7 +155,7 @@ export function HomePanel() {
           {tiny ? <span style={{ color: '#b4bac4', fontSize: 13 }}><span style={{ display: 'block' }}>{c < 0 ? 'ناقص ' : 'زائد '}<bdi dir="ltr">{fin(x.chg_abs) ? Math.abs(x.chg_abs).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : ''}</bdi> نقطة</span><span style={{ display: 'block', whiteSpace: 'nowrap' }}>أقل من <bdi dir="ltr">0.01%</bdi></span></span>
             : Math.abs(c) < 0.005 ? <span className="f" dir="ltr" style={{ color: '#b4bac4' }}>0.00%</span>
             : <span className={c >= 0 ? 'u' : 'd'} dir="ltr">{c >= 0 ? '▲ +' : '▼ -'}{Math.abs(c).toFixed(2)}%</span>}
-          {tiny ? null : pts(x.chg_abs)}{pre !== '' ? <small style={{ color: '#b4bac4', fontSize: 11.5 }}>مش لحظي</small> : null}{srcAr(x.source) ? <small style={{ color: '#b4bac4', fontSize: 11.5 }}>{srcAr(x.source)}{tmS(x.fetched_at_utc) ? <> · {pre === 'آخر قيمة ' ? 'آخر قيمة' : rd ? 'آخر تغيير' : 'آخر تحديث'} <bdi dir="ltr">{tmS(x.fetched_at_utc)}</bdi>{rd && tmS(rd) ? <>، آخر قراءة <bdi dir="ltr">{tmS(rd)}</bdi></> : null}{beforeClose ? ' (قبل الإقفال)' : ''}</> : null}</small> : null}<p className="chp-x">{line}</p></div>;
+          {tiny ? null : pts(x.chg_abs)}{pre !== '' ? <small style={{ color: '#b4bac4', fontSize: 11.5 }}>مش لحظي</small> : null}{srcAr(x.source) ? <small style={{ color: '#b4bac4', fontSize: 11.5 }}>{srcAr(x.source)}{tmS(x.fetched_at_utc) ? <> · {pre === 'آخر قيمة ' ? 'آخر قيمة' : rd ? 'آخر تغيير' : 'آخر تحديث'} <bdi dir="ltr">{tmS(x.fetched_at_utc)}</bdi>{rd && tmS(rd) ? <>، آخر قراءة <bdi dir="ltr">{tmS(rd)}</bdi>{(() => { const ra = ageMin(String(rd)); return ra === null ? null : <>، بقالها حوالي {Math.round(ra)} دقيقة</>; })()}</> : null}{beforeClose ? ' (قبل الإقفال)' : ''}</> : null}</small> : null}<p className="chp-x">{line}</p></div>;
       };
       return <><PriceStale live={lpf} ready={ready} idxDates={[valueDay(e30b ? e30b.date : (q && q.date ? String(q.date).slice(0, 10) : undefined), e30b ? (e30b.ut || e30b.fetched_at_utc) : (q ? (q.ut || q.fetched_at_utc) : undefined)),valueDay(e70x ? e70x.date : (li && lc ? lc.session_date : undefined), e70x ? (e70x.ut || e70x.fetched_at_utc) : (lc ? lc.session_date : undefined))]} /><div className="hp-ix2">
         <Half nm="EGX 30" x={q30} pre={e30Close ? 'إغلاق ' : ''} rd={useB && e30b && stat && typeof stat.written_at_utc === 'string' ? stat.written_at_utc : ''} line={e30Close && dt && q30 && q30.fetched_at_utc && !isCloseStamp(q30.fetched_at_utc) ? 'ده آخر رقم وصل للمؤشر، قبل الإقفال، مش إقفال الجلسة. التفاصيل في تاب EGX 30.' : e30Close && dt ? <>آخر إغلاق لـ<bdi dir="ltr">EGX30</bdi> هو <bdi dir="ltr">{sh(dt)}</bdi>. الرقم اللحظي في تاب EGX 30.</> : 'بيلخص حركة أكبر 30 سهم.'} />

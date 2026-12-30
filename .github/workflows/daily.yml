@@ -21,6 +21,14 @@ on:
     paths:
       - '**.tsx'
       - '**.css'
+      # HAND-COMMITTED DATA DEPLOYS TOO (main, 30 December 2026). On 30 December the after-close opportunity scan was
+      # committed to main, correct and validated, and the site kept serving the 29 December card: nothing in this
+      # workflow fires on a data push, so the file waited for the 19:45 Cairo cron five minutes before the scan's own
+      # 19:50 LAG check. These two paths are the files an agent commits by hand; every other data file is written by a
+      # workflow that is already in the workflow_run list above, and adding one of those here would queue a second
+      # build for one change. Named individually, never **.json: a blanket data trigger would deploy a half-written tree.
+      - 'opportunities.json'
+      - 'opportunities_picks_*.json'
   schedule:
     - cron: "30 13 * * 0-4"
     - cron: "45 17 * * 0-4"   # safety net: deploy whatever the evening data jobs committed (19:45 Cairo winter)
