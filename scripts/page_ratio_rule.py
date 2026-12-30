@@ -155,6 +155,7 @@ def item_basis(item, price, pdate, code, item_book):
 
 PE_COMPUTED_AR = '\u0645\u0636\u0627\u0639\u0641 \u0627\u0644\u0631\u0628\u062d \u0645\u062d\u0633\u0648\u0628 \u0645\u0646 \u0627\u0644\u0633\u0639\u0631 %s \u0648\u0627\u0644\u0631\u0628\u062d %s \u0627\u0644\u0645\u0637\u0628\u0648\u0639 \u0641\u064a \u0627\u0644\u062c\u0645\u0644\u0629'
 PE_BAND_AR = '\u0645\u0636\u0627\u0639\u0641 \u0627\u0644\u0631\u0628\u062d \u0633\u064a\u0628\u0646\u0627\u0647 \u0632\u064a \u0645\u0627 \u0647\u0648: \u0627\u0644\u0631\u0628\u062d \u0627\u0644\u0645\u0637\u0628\u0648\u0639 %s \u062f\u0642\u062a\u0647 \u0623\u0648\u0633\u0639 \u0645\u0646 \u0627\u0644\u0641\u0631\u0642'
+PE_UNREAD_AR = '\u0645\u0636\u0627\u0639\u0641 \u0627\u0644\u0631\u0628\u062d \u0645\u0634 \u0645\u062d\u0633\u0648\u0628: \u0627\u0644\u062c\u0645\u0644\u0629 \u0645\u0634 \u0628\u062a\u0637\u0628\u0639 \u0631\u0628\u062d \u0627\u0644\u0633\u0647\u0645 \u0627\u0644\u0644\u064a \u0627\u062a\u062d\u0633\u0628 \u0639\u0644\u064a\u0647'
 
 
 def pe_record(item, price, pdate, code, item_book):
@@ -170,7 +171,9 @@ def pe_record(item, price, pdate, code, item_book):
                 walk(v)
         elif isinstance(o, str) and any(g in o for g in PRICE_GATE):
             for what, printed, exp, kind, a, b in check_text(o, price, pdate, code, item_book):
-                if what == 'pe_x' and exp:
+                if what == 'pe_x_unread':
+                    found.append(('absent', None))
+                elif what == 'pe_x' and exp:
                     found.append(('computed', price / exp))
                 elif what == 'pe_x_band' and exp:
                     # A FIGURE THE RULE ITSELF JUST WROTE IS COMPUTED, NOT BANDED. Rewriting to the midpoint puts the
@@ -182,7 +185,19 @@ def pe_record(item, price, pdate, code, item_book):
     walk(item)
     if not found:
         return None
-    kind, eps = found[0]
+    # computed beats band beats absent: a page that computes one multiple and cannot compute another is a page whose
+    # record should say what it DID compute (TAQA carries both shapes, and reading the first claim made it say absent)
+    for _k in ('computed', 'band', 'absent'):
+        _hit = [f for f in found if f[0] == _k]
+        if _hit:
+            kind, eps = _hit[0]
+            break
+    if kind == 'absent':
+        # THE SENTENCE DOES NOT PRINT THE EPS IT WAS COMPUTED ON, so the multiple is neither corrected nor guessed at:
+        # MTIE says «بتقديرنا», TAQA prints «(للمقارنة بس)» in the slot, UNIP prints one EPS and computes the multiple
+        # from another. The record says that, which is a fact a reader can use, instead of a number computed from a
+        # base the page does not name.
+        return 'absent', PE_UNREAD_AR
     if kind == 'computed':
         return 'computed', PE_COMPUTED_AR % (('%g' % price), ('%g' % round(eps, 6)))
     return 'band', PE_BAND_AR % ('%g' % round(eps, 6))
