@@ -126,7 +126,7 @@ export function closedQuote(f: ReturnType<typeof useStarta>, file: ReturnType<ty
   return { tvb: !!tb, snap: true, bd, ts: cs.at, snapAt: cs.at, preClose: cs.preClose, price: cs.price, ch: cs.ch, ab: +(cs.price - rp(base)).toFixed(3), src: cs.src, at: cs.at, hold: false, stale: false, oc: base };
 }
 // After the close the TradingView close row (tv_close_rows.json) is the price and change. base = the last official Starta close the change is measured from.
-export function LivePrice({ k, tv, base, prev, bsrc }: { bsrc?: string; k: string; tv?: TvRow | null; base?: { date: string; close: number }; prev?: { date: string; close: number } | null }) { return !isLiveCode(k) ? null : <><style>{`html[data-theme=light] body section.lp p.chp-x,html[data-theme=light] body section.lp p.chp-x *{color:gainsboro !important;opacity:1 !important}html[data-theme=light] body section.lp span[style*='a5aab2'],html[data-theme=light] body section.lp span[style*='165, 170, 178']{color:lightgray !important}`}</style>{ tv && !inSessionNow() ? <TvPriceBlock k={k}  tv={tv} base={base} /> : <LivePriceBlock k={k} official={tv ? undefined : base} prev={prev} bsrc={bsrc} />}</>; }
+export function LivePrice({ k, tv, base, prev, bsrc }: { bsrc?: string; k: string; tv?: TvRow | null; base?: { date: string; close: number }; prev?: { date: string; close: number } | null }) { const tvf = useTvFile(); return !isLiveCode(k) ? null : <><style>{`html[data-theme=light] body section.lp p.chp-x,html[data-theme=light] body section.lp p.chp-x *{color:gainsboro !important;opacity:1 !important}html[data-theme=light] body section.lp span[style*='a5aab2'],html[data-theme=light] body section.lp span[style*='165, 170, 178']{color:lightgray !important}`}</style>{ tv && !inSessionNow() ? <TvPriceBlock k={k}  tv={tv} base={base} at={tvf && tvf.fetched_at_utc} /> : <LivePriceBlock k={k} official={tv ? undefined : base} prev={prev} bsrc={bsrc} />}</>; }
 // The source line under the stock header names TradingView only when this page really shows a TradingView price.
 export function TvSrcNote({ k }: { k: string }) { const q0 = useLiveQ(k); const qc = useClosedQ(k); const q = inSessionNow() ? q0 : qc; const tvf = useTvFile(); const post = !inSessionNow() && hasTvRow(tvf, k); const ra = q ? ageMin(q.at) : null; const dm = ra === null ? null : 15 + Math.round(ra); return q ? <span>{post ? '· السعر والشمعة من TradingView' : '· السعر والشمعة من TradingView (' + delayLabel(dm) + ')'}</span> : null; }
 // No live row and no TradingView close for this stock: show the last official close with its date and say plainly why there is no newer price.
@@ -136,6 +136,12 @@ function OfficialBlock({ k, base, prev, bsrc }: { bsrc?: string; k: string; base
   const ok = !!prev && prev.close > 0; const ch = ok ? 100 * (rp(price) / rp(prev!.close) - 1) : null; const ab = ok ? +(rp(price) - rp(prev!.close)).toFixed(3) : null; const up = (ch || 0) >= 0;
   const newer = tvf && tvf.date && tvf.date > base.date ? tvf.date : null; const cont = contOf(k); const stop = !!cont && !!cont.as_of && cont.as_of === base.date;
   const pilot = PILOT_CODES.indexOf(k) >= 0 && !!cont && Array.isArray((cont as any).missing) && (cont as any).missing.length === 2 && /^\d{4}-\d{2}-\d{2}$/.test(String(base.date));
+  // AN OFFICIAL CLOSE IS FINAL, SO IT CARRIES NO DELAY NUMBER (main, 30 December 2026, asked for the judgement rather than a
+  // copy of COMI's sentence). «متأخر N دقيقة» describes a quote that is still moving; this number is the settled close of a
+  // named session and cannot arrive late - it is the session's own figure. What a reader needs instead is which session and
+  // that it is official, so the line names both. The read time is not printed here either: the only clock in this component
+  // belongs to the TradingView file, and stamping an official close with another file's read time would be the same fault
+  // this week has been about, a number correct about its own object printed beside a different one.
   return <section className="lp" data-official-close="1" aria-label="آخر إقفال رسمي" style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}>
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }} dir="ltr">
       <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
@@ -143,11 +149,17 @@ function OfficialBlock({ k, base, prev, bsrc }: { bsrc?: string; k: string; base
       {stop ? (pilot ? null : <span style={{ color: '#d5dce5', fontWeight: 600 }}>بياناتنا واقفة عند {d(cont.as_of)}</span>) : ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
     {stop ? (pilot ? <p data-continuity="1" style={{ margin: '6px 0 0', color: '#f0c46b', fontSize: 13, fontWeight: 600 }}>آخر إقفال محفوظ في التطبيق: {price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} جنيه يوم {arDM(String(base.date))}. إقفال {missAr((cont as any).missing)} لسه مش محفوظ عندنا.</p> : <p data-continuity="1" style={{ margin: '6px 0 0', color: '#f0c46b', fontSize: 13, fontWeight: 600 }}>السعر اللي فوق آخر إقفال محفوظ عندنا يوم {arDM(String(base.date))}. {cont.kind === 'no_source_row' ? 'جلسة ' + missList((cont as any).missing) + ' مجابتش سطر للسهم من المصدر' : cont.kind === 'fetch_disagrees' ? 'إقفال ' + missList((cont as any).missing) + ' مش محفوظ عندنا لأن لقطة المصدر اختلفت عن إقفالنا' : 'بياناتنا واقفة عند اليوم ده والسوق قفل بعده، وناقص عندنا ' + (((cont as any).missing || []).length) + ' جلسات'}، فالسعر اللي فوق مش سعر النهارده.</p>) : null}
-    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>إقفال {d(base.date)} {srcAr(bsrc) ? ' · من ' + srcAr(bsrc) : ''}{!stop && ch !== null && prev ? <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{d(prev.date)}</span></> : null}. {newer ? 'مفيش إقفال ' + d(newer) + ' من TradingView للسهم ده.' : inSessionNow() ? 'مفيش سعر لحظي للسهم ده دلوقتي.' : ''}</p>
+    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>إقفال رسمي {d(base.date)} {srcAr(bsrc) ? ' · من ' + srcAr(bsrc) : ''}{!stop && ch !== null && prev ? <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{d(prev.date)}</span></> : null}. {newer ? 'مفيش إقفال ' + d(newer) + ' من TradingView للسهم ده.' : inSessionNow() ? 'مفيش سعر لحظي للسهم ده دلوقتي.' : ''}</p>
   </section>;
 }
-function TvPriceBlock({ k, tv, base }: { k?: string; tv: TvRow; base?: { date: string; close: number } }) {
+function TvPriceBlock({ k, tv, base, at }: { k?: string; tv: TvRow; base?: { date: string; close: number }; at?: string }) {
   const whyRec = useCapitalReturns(k || '');
+  // THE DELAY WORD WITH NO NUMBER (main, 30 December 2026). This sentence was a literal «متأخر وحجمه مش نهائي»: it told a
+  // reader the price was late and never how late, on the branch every stock with a TradingView row takes after the close.
+  // The stamp was already here - fetched_at_utc, read by useTvFile() three lines above - so the number is the source's own
+  // fifteen plus how long ago we read it, the same rule the live branch has used since 23 December. When the stamp is
+  // genuinely absent delayLabel says the one true thing instead of a number built from nothing.
+  const readAge = ageMin(at || ''); const delayMin = readAge === null ? null : 15 + Math.round(readAge);
   const price = tv.close; const prev = tv.prev_close as number; const okBase = !!base && base.close > 0 && prev > 0 && Math.abs(prev / base.close - 1) < 0.005;
   const ch = okBase ? 100 * (rp(price) / rp(prev) - 1) : null; const ab = okBase ? +(rp(price) - rp(prev)).toFixed(3) : null; const up = (ch || 0) >= 0; const d = (x: string) => x.slice(8, 10) + '/' + x.slice(5, 7);
   return <section className="lp" data-tv-close="1" aria-label="إقفال من TradingView" style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}>
@@ -156,7 +168,7 @@ function TvPriceBlock({ k, tv, base }: { k?: string; tv: TvRow; base?: { date: s
       <Arrow rec={whyRec} limb="price" />
       {ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
-    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>آخر إقفال {d(tv.session_date)} من TradingView، متأخر وحجمه مش نهائي{ch !== null && base ? <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{d(base.date)}</span></> : ' · مفيش إقفال سابق نحسب منه التغيير'}</p>
+    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>آخر إقفال {d(tv.session_date)} من TradingView، {delayLabel(delayMin)}{at ? <> · قراءة <bdi dir="ltr">{hm(at)}</bdi></> : null} · وحجمه مش نهائي{ch !== null && base ? <> · التغيير من إقفال <span style={{ whiteSpace: 'nowrap' }}>{d(base.date)}</span></> : ' · مفيش إقفال سابق نحسب منه التغيير'}</p>
   </section>;
 }
 // THE DELAY A READER ACTUALLY FACES, and what to say when we cannot compute it (main, 26 December 2026). The source's own
