@@ -4,7 +4,7 @@ import {ClosedValuation} from './ClosedValuation';
 import React, { useEffect, useState } from 'react';
 import { applyTemplatePb } from '../multiples';
 import { useStatus, useCur, useUnit } from './StockStatus';
-import { useLiveQ, contOf, useCont } from './LivePrice';
+import { useLiveQ, contOf, useCont, lastCloseDate } from './LivePrice';
 import { loadSlim, slimOf } from '../rangesSlim';
 import { provisionalView, DIRECTION_WITHHELD_LINE } from '../rangewords';
 import { isLiveCode } from '../livepx';
@@ -297,7 +297,10 @@ function PBCard({ code, close, date: dt, prev, snap }: { code: string; close?: n
   const [slow, setSlow] = useState(false);
   useEffect(() => { setSlow(false); if (d !== undefined) return; const t = setTimeout(() => setSlow(true), 12000); return () => clearTimeout(t); }, [d, code, rt]);
   const style = <style>{CSS + PBCSS}</style>; const foot0 = <p className="dc-ft">دي قراءة تحليلية مش توصية بشراء أو بيع، والقرار النهائي قرارك ومسؤوليتك.</p>;
-  const sess = '2026-11-26';
+  // THE ANCHOR IS THE APP'S LAST CONFIRMED CLOSE, NOT A TYPED DATE (main, 30 December 2026). This was '2026-11-26',
+  // so after 10 December every halted, dormant or thin name failed the 14-day test for ever whatever its own last close
+  // said - a card that could not stop calling a suspended stock stale. lastCloseDate is the newest shipped bar date.
+  const sess = lastCloseDate || '';
   const ddiff = (a: string, b: string) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
   const stale = !!sp && ['halted', 'dormant', 'thin'].includes(stx.status) && ddiff(spd, sess) > 14;
   const date = dt ? String(dt).slice(0, 10) : '';

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { inSessionNow } from '../feed';
 import { useLiveStore, quote } from '../livestore';
 import { useUnit } from './StockStatus';
+import { delayFor } from './LivePrice';
 
 // Preliminary intraday sparks. Reads signals_prelim.json (separate from the confirmed ledger). Nothing is computed here except one display check: for breakout60 the badge follows the price on screen against the file's level, the same holding rule the writer applies each run.
 // v13b: print_time is when the file first saw the delayed price, seen_at the latest run's scanner snapshot. Neither is a trade time, so no time here is labeled a price time or trade time; the price text only says it is 15 minutes late.
@@ -49,7 +50,7 @@ function Entry({ e }: { e: P }) {
       <span style={{ border: '1px solid #b4bac4', borderRadius: 999, padding: '2px 10px', fontSize: 13, color: '#fff' }}>{shown}</span>
       <span style={{ fontSize: 14, color: '#b4bac4' }}>{e.rule_ar || e.rule}</span>
     </div>
-    {ok(px) ? <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}><b dir="ltr" style={{ fontSize: 24 }}>{px >= 1 ? px.toFixed(2) : px.toFixed(3)}</b><span style={{ color: '#b4bac4', fontSize: 13 }}>{uu.ready ? <>{uu.word}، </> : null}{useQ && qt ? <>لقطة <bdi dir="ltr">{qt}</bdi></> : seen ? <>من الملف، آخر قراءة <bdi dir="ltr">{seen}</bdi></> : <>من الملف</>}، والسعر متأخر 15 دقيقة</span></div> : null}
+    {ok(px) ? <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}><b dir="ltr" style={{ fontSize: 24 }}>{px >= 1 ? px.toFixed(2) : px.toFixed(3)}</b><span style={{ color: '#b4bac4', fontSize: 13 }}>{uu.ready ? <>{uu.word}، </> : null}{useQ && qt ? <>لقطة <bdi dir="ltr">{qt}</bdi></> : seen ? <>من الملف، آخر قراءة <bdi dir="ltr">{seen}</bdi></> : <>من الملف</>}، والسعر {delayFor(useQ && q && q.ts ? q.ts : e.seen_at)}</span></div> : null}
     <p style={sub}>
       {shown === 'رجعت تحت المستوى' ? 'السعر رجع تحت المستوى. ' : shown === 'رجع فوق 30' ? 'RSI رجع 30 أو أعلى. ' : null}
       {first ? <>أول لقطة شافت الشرط الساعة <bdi dir="ltr">{first}</bdi>. </> : null}

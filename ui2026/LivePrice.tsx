@@ -182,6 +182,11 @@ function TvPriceBlock({ k, tv, base, at }: { k?: string; tv: TvRow; base?: { dat
 // fifteen plus how long ago we read it; when the read time cannot be read, the total is unknown, and the sentence says the one
 // thing we do know - the source is at least fifteen minutes behind - instead of printing a number derived from nothing.
 export const delayLabel = (delayMin: number | null): string => delayMin === null ? 'متأخر 15 دقيقة على الأقل' : 'متأخر حوالي ' + delayMin + ' دقيقة';
+// ONE HELPER, EVERY SURFACE THAT PRINTS AN AGE (main, 30 December 2026). Six places printed «متأخر 15 دقيقة» as a literal:
+// that is the SOURCE's claim about its own feed, and printed beside a read stamp it reads as the age of the price. The
+// honest age is fifteen plus how old the read is, which is what this returns; when the read stamp cannot be read it says
+// the one true thing instead of inventing a number.
+export const delayFor = (at?: string | null): string => { const a = ageMin(String(at || '')); return delayLabel(a === null ? null : 15 + Math.round(a)); };
 export const delayTitle = (readAge: number | null, delayMin: number | null): string => delayMin === null || readAge === null
   ? 'المصدر نفسه متأخر 15 دقيقة، ووقت القراءة مش متاح'
   : 'المصدر نفسه متأخر 15 دقيقة، وقريناه من ' + Math.round(readAge) + ' دقيقة، فالمجموع حوالي ' + delayMin + ' دقيقة';

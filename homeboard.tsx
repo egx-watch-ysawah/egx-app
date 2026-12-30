@@ -1,4 +1,4 @@
-import { official } from './ui2026/LivePrice';
+import { official, delayFor } from './ui2026/LivePrice';
 import { HOLD_OLD_CLOSE } from './livepx';
 import { refClose, guard, refDateAr, lastBarAr, dataIsToday, closedQuote } from './ui2026/LivePrice';
 import { isLiveCode } from './livepx';
@@ -123,7 +123,7 @@ export function HomeBoard({ holdings }: { holdings: any[] }) {
   if (!Object.values(qs).some(hasChg)) for (const k of Object.keys(qs)) if (!qs[k].over) delete qs[k];
   const usable = Object.values(qs).filter(q => !q.over);
   const tsAll = usable.map(q => q.ts || '').filter(Boolean); const tsMixed = new Set(tsAll.map(x => x.slice(0, 16))).size > 1; // the board stamp is the OLDEST price time among the holdings; say so when they differ
-  const dly = usable.length && usable.every(q => q.src === 'TradingView') ? ' (متأخر 15 دقيقة)' : ''; // only when every price is the delayed TradingView file
+  const dly = usable.length && usable.every(q => q.src === 'TradingView') ? ' (' + delayFor(tsAll.slice().sort()[0]) + ')' : ''; // only when every price is the delayed TradingView file
   const live: Live = usable.length ? { at: usable.map(q => q.ts || '').filter(Boolean).sort()[0] || '', stocks: {} } : null;
   const allStarta = usable.length > 0 && usable.every(q => q.src === 'Starta Markets');
   const usedLp = usable.length > 0 && !allStarta;
