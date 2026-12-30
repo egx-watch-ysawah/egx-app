@@ -44,7 +44,11 @@ def rewrite_text(s, price):
             rg = cand                      # the last range before the percentage
         if not rg:
             continue
-        if ')' in s[rg.end():m.start()]:   # a parenthesised base sits between: not this range's percentage
+        # A PARENTHESISED BASE BETWEEN THE RANGE AND THE PERCENTAGE MEANS IT IS NOT THIS RANGE'S PERCENTAGE. But a
+        # range that is ITSELF in brackets closes with the only parenthesis between them - «فوق نطاق القيمة كله (39.8
+        # إلى 62.8) بحوالي 55%», HDBK's status line - and that bracket is the range's own, not a base's.
+        _between = s[rg.end():m.start()].strip()
+        if ')' in _between and _between != ')':
             continue
         high = _num(rg.group(2))
         if high <= 0:
@@ -65,7 +69,7 @@ def walk(o, price, path, changed):
         return {k: walk(v, price, path + '.' + k, changed) for k, v in o.items()}
     if isinstance(o, list):
         return [walk(v, price, path + '[%d]' % i, changed) for i, v in enumerate(o)]
-    if isinstance(o, str) and '%' in o and 'النطاق' in o:
+    if isinstance(o, str) and '%' in o and 'نطاق' in o:   # «نطاق» as well as «النطاق»: HDBK's status line reads «فوق نطاق القيمة كله (39.8 إلى 62.8) بحوالي 55%» and the definite article alone skipped it
         new, ch = rewrite_text(o, price)
         for printed, want in ch:
             changed.append((path, printed, want))
