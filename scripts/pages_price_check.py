@@ -258,7 +258,24 @@ def check_text(text, price, pdate, code=None, item_book=None):
                 # the item prints the book one line away: the claim is derivable and the check reads it
                 out.append(('book_x', bm.group(1), price / item_book, 'value', bm.start(1) + off, bm.end(1) + off))
             else:
-                out.append(('book_x_unread', bm.group(1), None, 'unread', bm.start(1) + off, bm.end(1) + off))
+                # THE BASE IN THE SENTENCE BEFORE IS STILL THIS FIELD'S BASE (main, 30 December 2026). ELEC prints
+                # «القيمة الدفترية 1.08 جنيه للسهم (حقوق مساهمي الأم 3,577.7 مليون على 3,313.5 مليون سهم). السعر 1.56
+                # حوالي 1.4 مرة الدفترية (26 نوفمبر 2026...)» - the book is in the first sentence and the multiple in
+                # the second, so a sentence-by-sentence reading called it unread while 1.56 / 1.08 = 1.44 was right.
+                # The field is the unit when the sentence prints no base, and the nearest book printed before the
+                # multiple is the one it was computed from.
+                prior = None
+                for _bm in re.finditer(r'(?:\u0642\u064a\u0645\u0629\s+\u062f\u0641\u062a\u0631\u064a\u0629|\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629)(?![\d])(?:\s*\(\s*|\s*\u0644\u0640\s*|\s+\u0644\u0644\u0633\u0647\u0645\s+|\s+)' + NNC, text[:off + bm.start()]):
+                    if re.match(r'\s*(?:\u0645\u0631\u0629|%)', text[_bm.end():_bm.end() + 12]):
+                        continue
+                    if DATED_IN_SENTENCE.search(text[_bm.end():_bm.end() + 14]):
+                        continue
+                    if num(_bm.group(1)):
+                        prior = _bm
+                if prior:
+                    out.append(('book_x', bm.group(1), price / num(prior.group(1)), 'value', bm.start(1) + off, bm.end(1) + off))
+                else:
+                    out.append(('book_x_unread', bm.group(1), None, 'unread', bm.start(1) + off, bm.end(1) + off))
         # A MULTIPLE OF EARNINGS IS A CLAIM TOO (main, 25 December 2026). Every page prints «حوالي 24.7 مرة ربح السنة
         # المحسوب» and nothing checked one of them: the book multiple had a pattern and the earnings multiple had
         # none, so the figure a reader divides by the company's profit was the least guarded number on the page. The
