@@ -29,6 +29,19 @@ on:
       # build for one change. Named individually, never **.json: a blanket data trigger would deploy a half-written tree.
       - 'opportunities.json'
       - 'opportunities_picks_*.json'
+      # THE CARDS DEPLOY TOO (main, 30 December 2026). A card changed by a script someone runs and pushes by hand is
+      # written by none of the workflows in the workflow_run list, so nothing fired and the served card stayed old until
+      # the 15:30 Cairo cron - up to nineteen hours of a served figure disagreeing with main, which is what a
+      # hand-pushed card at 23:00 would have been. The three workflows that commit cards (close-build, price-sync,
+      # analysis-only) push with the default GITHUB_TOKEN, which does not trigger a push workflow, so these paths add no
+      # second build for their commits. Named paths and one directory glob, never **.json.
+      - 'studies_rest/studies_rest/pb/*.json'      # the per-code card source files
+      - 'fairvalue/card_templates.json'            # the slots every card renders
+      - 'fairvalue/card_templates/rows/*.json'     # the per-code row files the face and the drawer read
+      - 'fairvalue/ranges_slim.json'               # the served bands
+      - 'fairvalue/card_templates_refusal.json'
+      - 'fairvalue/peer_pull_status.json'
+      - 'face/generated.ts'                        # the faces the card build writes; a face-only regen deploys nothing without this
   schedule:
     - cron: "30 13 * * 0-4"
     - cron: "45 17 * * 0-4"   # safety net: deploy whatever the evening data jobs committed (19:45 Cairo winter)
