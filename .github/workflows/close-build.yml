@@ -1063,6 +1063,24 @@ jobs:
       - name: 7a2. A missing list cannot state a policy (gating)
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: npx tsx test_missing_policy.mts
+      - name: 7a-stmt. A card's ROCE and FCF against the statement they were read from (reports; prints its count)
+        # main, 28 December 2026; renumbered 30 December 2026 so it cannot collide with 7a6 (range-line census) or
+        # 7a7 in the held close queue. Every other gate compares a card to something inside the app; this is the only
+        # one that compares it to the statement. Reports first, so the live 226 can be measured before it refuses
+        # anything. Deliberately NOT wrapped in `|| true`, and the exit code is carried past the redirect by hand:
+        # without that the step reports the shell's 0 and is green whatever the check said. With no manifest it exits 2
+        # in --report too, so this step is RED until fairvalue/statement_texts.json exists. That does not hold the
+        # publish: 7b's condition does not include this step's outcome.
+        # Its own seven cases, the seventh being this step's argv: python3 scripts/card_statement_figure_check.py . --selftest
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        run: |
+          rc=0
+          python3 scripts/card_statement_figure_check.py . --manifest fairvalue/statement_texts.json --report > /tmp/stmt_figures.txt || rc=$?
+          cat /tmp/stmt_figures.txt
+          { echo '### Card ROCE and FCF against the statement'
+            grep -E '^(MISMATCH|MISSING|REFUSED|COULD-NOT-RUN|statement figure check|card statement figure check)' /tmp/stmt_figures.txt | head -20
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
       - name: 7b. Commit and push the card text (whatever the card and page checks decided)
         id: commit_cards
         # !cancelled(), not success(): the card text is what the build just wrote, and a red text assertion must not
