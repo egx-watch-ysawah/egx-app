@@ -18,15 +18,17 @@ out = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else os.path.dirname(os.
 LAUNCH = '2026-11-26'
 
 # EGX30 closes, investing.com history checked against the app's scanner on every session it printed (see register.md)
-IDX = {
-    '2026-11-26': 50311.78, '2026-11-29': 50747.00, '2026-11-30': 51151.77, '2026-12-01': 51439.54,
-    '2026-12-02': 51108.51, '2026-12-03': 50909.88, '2026-12-06': 50810.82, '2026-12-07': 51325.31,
-    '2026-12-08': 51230.14, '2026-12-09': 50947.51, '2026-12-10': 50725.20,
-    # The five sessions the December fires mature at. Without them a row that has its outside close still cannot get a
-    # benchmark, so it would stay pending for want of the index rather than for want of the price.
-    '2026-12-13': 50116.52, '2026-12-14': 49667.14, '2026-12-15': 49651.46, '2026-12-17': 50029.36,
-    '2026-12-21': 50414.01,
-}
+# THE BENCHMARK IS READ FROM THE HISTORY THIS REPO RECORDS, NOT FROM A TYPED TABLE (main, 30 December 2026). IDX was
+# sixteen EGX30 closes typed in here from investing.com's history page; the app keeps no index history of its own
+# (indices.json is one snapshot, rewritten every session), so scripts/index_history.py records each session's level into
+# fairvalue/index_history.json at every close and this reads it. A session with no recorded level cannot be measured
+# against the index, so the row stays pending and says which session it is missing rather than being scored on a
+# benchmark nobody can look up.
+try:
+    IDX = {d: float(r['close']) for d, r in ((json.load(open(os.path.join(repo, 'fairvalue', 'index_history.json'),
+                                                              encoding='utf-8')) or {}).get('rows') or {}).items()}
+except Exception:
+    IDX = {}
 # THE OUTSIDE CLOSES ARE READ, NOT TYPED (main, 30 December 2026). This file used to carry H5: 33 rows of
 # (close, 'stockanalysis.com'), each one a number a person had read off a page. A typed close is the same fault as a
 # typed price - it exists because somebody put it there, and no run can reproduce it - and it is worse here, because

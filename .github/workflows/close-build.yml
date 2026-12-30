@@ -534,6 +534,16 @@ jobs:
           # and no check may take today's close down. The loud failure lives in the caller-check workflow.
           python3 scripts/caller_check.py . || echo "::warning::caller check reported orphans; see the caller-check workflow"
           [ "$fail" = 0 ]
+      # THE INDEX HISTORY IS RECORDED WHERE THE INDEX IS KNOWN (main, 30 December 2026). The ledger measures every
+      # signal against the EGX30 over the same five sessions, and the app keeps no index history of its own:
+      # indices.json is one snapshot, rewritten every session, so a level that has passed was only in the git history of
+      # that file. Every session that passes without recording its level is a session that has to be seeded from a page
+      # later. This runs after 4b has written the level and before 6b commits the data, so the record lands in the same
+      # commit as the session it describes. It refuses (exit 1) on a level that jumps more than 12 per cent against the
+      # last recorded session, because a record that silently accepts a wrong read is worse than a missing row.
+      - name: 6a. Record this session's EGX30 level in the index history the ledger measures against
+        if: ${{ steps.gate.outputs.run == 'true' }}
+        run: python3 scripts/index_history.py "$PWD"
       # THE CONDITION IS A COMPARISON, NOT A STATUS FUNCTION, AND THAT IS LOAD-BEARING (main, 29 December 2026).
       # `steps.release_gate.outcome == 'success'` is a comparison, so the implicit success() still applies to this
       # step: 6b runs only when every step before it passed AND the release gate passed. The writer steps above now
