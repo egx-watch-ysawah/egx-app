@@ -634,7 +634,21 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: |
           set -o pipefail
-          python3 scripts/close_second_source.py "$PWD" | tee -a "$GITHUB_STEP_SUMMARY"
+          # ITS OWN CONTRACT, HONOURED (main, 30 December 2026). The step is declared reports-only and the script now
+          # says "nothing checked" (exit 2) when it compared no row at all - a vendor outage, an unmappable symbol, no
+          # store row. Piped straight through, that turned the report into a red build, which is the opposite of what
+          # this step is for. The exit code is captured the way 5f and 7a3b capture theirs, and only a crash that is
+          # neither 0 nor 2 fails the step.
+          RC=0
+          python3 scripts/close_second_source.py "$PWD" > /tmp/second_source.txt 2>&1 || RC=$?
+          cat /tmp/second_source.txt
+          cat /tmp/second_source.txt >> "$GITHUB_STEP_SUMMARY"
+          if [ "$RC" = "2" ]; then
+            echo "::warning::the second-vendor check compared nothing this run (see the line above): it reports, it does not hold the publish"
+          elif [ "$RC" != "0" ]; then
+            echo "::error::close_second_source.py exited $RC, which is neither a pass nor a 'nothing checked' report"
+            exit "$RC"
+          fi
       # GATE: reports. Its counts are the numbers the prose sweep is measured against; it exits 0 whatever it finds,
       # so it reports and never holds the publish.
       # THE PROSE CHECK RUNS WHERE THE SWEEP RUNS (main, 28 December 2026). It landed with no caller, so caller-check

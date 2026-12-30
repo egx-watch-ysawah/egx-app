@@ -176,11 +176,26 @@ def main():
             report['rows'].append(row)
         time.sleep(a.pace)
     rows = report['rows']
+    # A CHECK THAT CHECKED NOTHING MUST NOT REPORT AS RUN (main, 30 December 2026). 'state': 'ran' was set when the
+    # report was built, before a single code was fetched, so a run in which every row ended UNCHECKED - no store file,
+    # an unmappable symbol, a refused request, no bar from either side - printed "close second source: ran" and exited
+    # 0. A green that checked nothing is the fault this repo keeps finding, and the fix is the count, not a new
+    # opinion: what was actually compared decides the state. A run that stopped on 429/403 keeps the number it did
+    # compare, so its reason and its count cannot disagree.
+    compared = sum(1 for r in rows if r.get('state') in ('MATCH', 'WITHIN_RANGE', 'DIFFER'))
+    report['compared'] = compared
+    if report['state'] == 'ran' and compared == 0:
+        report['state'] = 'nothing checked' if codes else 'no codes'
+        report['reason'] = ('%d code(s) asked over %d session(s), %d row(s) written and not one of them compared: '
+                            'every row is UNCHECKED, so nothing was checked against the vendor'
+                            % (len(codes), len(sessions), len(rows)))
+    elif report['state'] == 'could not run':
+        report['reason'] = '%s; %d row(s) had been compared before it stopped' % (report.get('reason') or 'stopped', compared)
     for r in rows:
         if r.get('code') in vendor_notes:
             r['note'] = vendor_notes[r['code']]
     n = {s: sum(1 for r in rows if r['state'] == s) for s in ('MATCH', 'WITHIN_RANGE', 'DIFFER', 'UNCHECKED')}
-    print('close second source: %s' % report['state'])
+    print('close second source: %s (compared %d)' % (report['state'], compared))
     if report['state'] != 'ran':
         print('  reason: %s' % report.get('reason'))
     print('  sessions: %s' % ', '.join(sessions))
