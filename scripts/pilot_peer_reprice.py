@@ -1039,6 +1039,23 @@ def run(root, dry=False, survey=False):
     if survey:
         return out
     if not dry and updated:
+        # THE FILE SAYS WHEN IT WAS WRITTEN AND BY WHOM (main, 30 December 2026). This script is the writer that ships
+        # fairvalue/card_templates.json - card_templates.py refuses to write it and is not called by any workflow - and
+        # until now the file carried nothing that said so. A reader could not tell a card repriced to last night's close
+        # from one repriced to a session a week old, and neither could a build. written_for is the session the cards were
+        # repriced to, taken from the rows themselves so it cannot go stale against them; writer names the program, so
+        # the next person knows which script to open. No wall-clock stamp: that would rewrite the file on every run and
+        # break the byte-identical assertions that compare two runs over the same tree.
+        _rows = sorted([_c for _c, _v in out.items() if isinstance(_v, dict) and _v.get('changed')])
+        _dates = []
+        for _v in out.values():
+            if isinstance(_v, dict):
+                _d = str((_v.get('after') or {}).get('mult_date') or '')
+                if len(_d) == 10 and _d[4] == '-' and _d[7] == '-':
+                    _dates.append(_d)
+        tpl['written_for'] = max(_dates) if _dates else None
+        tpl['written_rows'] = _rows
+        tpl['writer'] = 'scripts/pilot_peer_reprice.py'
         dump(P('fairvalue/inputs.json'), inp_top, fi); dump(P('fairvalue/ranges.json'), rng, fr); dump(P('fairvalue/card_templates.json'), tpl, ft)
         if json.dumps(bv, sort_keys=True) != bv_before: open(bvp_path, 'w', encoding='utf-8').write(json.dumps(bv, ensure_ascii=False, indent=1) + '\n')
     return out

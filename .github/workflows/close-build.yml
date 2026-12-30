@@ -484,6 +484,26 @@ jobs:
           print('release gate held %d: %s' % (len(held), ' '.join('%s(%s)' % (c, h['verdict']) for c, h in held.items())))
           print('released %d' % len(cs['release']))
           PYEOF
+      - name: 4z3e. The gate's verdict is in the file it decided, or this build stops
+        # A GATE WHOSE VERDICT LIVES IN THE RUNNER'S WORKING TREE CANNOT BE AUDITED AFTERWARDS (main, 30 December 2026).
+        # fairvalue/release_gate.json is written by check_release_gate.mts --hold and appears in no git add list in this
+        # repository - `git log --all -- fairvalue/release_gate.json` is empty, so it has never been committed on any
+        # night, whether the gate passed or failed. 4z3c carries the verdict into card_status.json, which IS committed,
+        # and the 29 December file carries no release_gate key at all: either 4z3c did not run or it did not complete,
+        # and nothing said so. This step makes that absence loud instead of silent. It asserts the KEY, not the verdict:
+        # a held code is a decision and stays a decision, but a missing verdict is a fault. It runs only when the gate
+        # says it succeeded, so a failed gate keeps its own error instead of being reported as a missing key.
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' && steps.release_gate.outcome == 'success' }}
+        run: |
+          python3 - <<'PYEOF'
+          import json
+          cs = json.load(open('fairvalue/card_status.json', encoding='utf-8'))
+          rg = cs.get('release_gate')
+          if not isinstance(rg, dict):
+              print('::error::card_status.json carries no release_gate key: the gate ran and its verdict did not reach the file the reader reads')
+              raise SystemExit(1)
+          print('release_gate in card_status: %d held code(s) %s' % (len(rg), ' '.join(sorted(rg))[:200]))
+          PYEOF
       - name: 4z3d. The index follows the decision file (valuation_clear), after card_status has decided
         # ORDERING, NOT AGREEMENT (main, 28 December 2026). store/index.json carried valuation_clear for EASB while
         # fairvalue/card_status.json withheld it, and 7a failed on the pair. The two files were not disagreeing about
