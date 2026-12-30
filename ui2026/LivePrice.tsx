@@ -142,6 +142,13 @@ function OfficialBlock({ k, base, prev, bsrc }: { bsrc?: string; k: string; base
   // that it is official, so the line names both. The read time is not printed here either: the only clock in this component
   // belongs to the TradingView file, and stamping an official close with another file's read time would be the same fault
   // this week has been about, a number correct about its own object printed beside a different one.
+  //
+  // THIS PATH IS WHERE A CARD LANDS WHEN ITS TRADINGVIEW ROW GOES AWAY, AND THAT HAPPENED ON 30 DECEMBER AT 18:07:24 CAIRO.
+  // tv_close_rows.json was rebuilt with zero rows and a null date, so COMI and MASR left TvPriceBlock in one step and their
+  // cards stopped naming a delay - not because anything suppressed the sentence, but because an official close has none to
+  // name. A reader sees two stocks side by side, one saying how late it is and one saying nothing, with no page explaining
+  // the difference; main has that on the list as one card-text addition («إقفال رسمي، مش متأخر») to raise with Youssef before
+  // it lands, since card-text additions are frozen unless he has heard about them. Do not add the sentence on the way past.
   return <section className="lp" data-official-close="1" aria-label="آخر إقفال رسمي" style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}>
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }} dir="ltr">
       <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
