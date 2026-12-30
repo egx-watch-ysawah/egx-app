@@ -423,6 +423,6 @@
  ],
  "reason": "75 row(s) lose slots with no cause and no missing branch, 45 of them regressions",
  "refused_write_to": "/workspace/egx-push/fairvalue/card_templates.json",
- "last_written_for": null,
- "last_writer": null
+ "last_written_for": "2026-12-30",
+ "last_writer": "scripts/pilot_peer_reprice.py"
 }
