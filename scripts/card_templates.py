@@ -539,6 +539,26 @@ def aligned_range(root, inp, code, d):
     return d.get('range') or {}
 
 
+UNCOV_ROWS = []
+def uncovered_shape(plain):
+    """Which of the three shapes a sentence that prints its price with no slot is (main, 30 December 2026).
+
+    The lane was opened as three shapes and reported as one population of 58, so nobody could say which shape a row was
+    or whether all three were even present. One word per sentence, and 'unclassified' is a word: a sentence forced into
+    the nearest shape is worse than one that says it does not fit.
+      book_base   - the base it prints is the book value (price against book per share)
+      single_edge - one edge printed alone: the price against the low or the high, with no band beside it
+      band_absent - a band the sentence does not print at all
+    """
+    t = plain or ''
+    if re.search(r'دفترية|الدفاتر|حقوق المساهمين|حقوق الملكية', t):
+        return 'book_base'
+    if re.search(r'الطرف (?:الأدنى|الأعلى)|الحد (?:الأدنى|الأعلى)|أقل من الحد|أعلى من الحد', t):
+        return 'single_edge'
+    if re.search(r'نطاق|مدى|النطاق|المدى', t):
+        return 'band_absent'
+    return 'unclassified'
+
 def build(root=ROOT):
     UNRES.clear(); inp = json.load(open(f'{root}/fairvalue/inputs.json'))['rows']
     # THE FILE IS THE AUTHORITY WHERE IT KNOWS MORE. A committed row's headline carries one conditional branch per marker -
@@ -554,7 +574,7 @@ def build(root=ROOT):
     kept_from_file = []
     global KEEP_OUTCOMES
     KEEP_OUTCOMES = []
-    ROUNDED.clear(); rounded_ex = []; rows = {}; fail = []; drops_all = []; uncovered = 0; uncovered_codes = set()
+    ROUNDED.clear(); UNCOV_ROWS.clear(); rounded_ex = []; rows = {}; fail = []; drops_all = []; uncovered = 0; uncovered_codes = set()
     for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
         d = json.load(open(f)); code = d['code']
         global CUR_CODE
@@ -596,6 +616,8 @@ def build(root=ROOT):
                     if re.search(r'(السعر|سعر|السهم عند)\s*(المعروض|الحالي|السوقي)?\s*\d', plain) and not SLOT.search(plain):
                         if not allowed_price_sentence(code, sent):
                             uncovered += 1; uncovered_codes.add(code)
+                            UNCOV_ROWS.append({'code': code, 'field': k, 'shape': uncovered_shape(plain),
+                                               'sentence': re.sub(r'\s+', ' ', plain)[:200]})
         _pr = _prev_rows.get(code) or {}
         def _same_claim(_t, _k):
             """Three outcomes and no fourth. Same claim and same numbers: keep. Same claim, numbers that differ only in
@@ -999,6 +1021,9 @@ if __name__ == '__main__':
                 'rows_losing_slots': len(falls),
                 'uncovered_price_sentences': out.get('uncovered_price_sentences'),
                 'uncovered_codes': out.get('uncovered_codes'),
+                'uncovered_by_shape': {k_: sum(1 for r_ in UNCOV_ROWS if r_['shape'] == k_)
+                                       for k_ in sorted({r_['shape'] for r_ in UNCOV_ROWS})},
+                'uncovered_rows': UNCOV_ROWS,
                 'regressed_codes': [r[0] for r in regressed],
                 'unexplained_codes': [r[0] for r in unexplained],
                 'unresolved_codes': [r[0] for r in unresolved],
