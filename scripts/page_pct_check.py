@@ -37,6 +37,9 @@ ANY = re.compile(PCT + r' (' + NUM + r')%')
 RANGE = re.compile(r'(' + NUM + r')\s*\u0625\u0644\u0649\s*(' + NUM + r')')
 
 
+SINGLE_PAIR_READ = [0]   # sentences with exactly one pair, a range inside its bracket, and a price outside that range
+
+
 def _num(s):
     return float(s.replace(',', ''))
 
@@ -104,6 +107,45 @@ def check_page(path):
             if _rhu(printed) != exp:
                 bad.append({'reason': 'stale_words', 'value': high, 'printed': printed, 'expected': exp,
                             'price': price, 'sentence': s[:200]})
+    # ONE PAIR, AND THE RANGE IS INSIDE ITS OWN BRACKET (main, 30 December 2026). The pass above needs two or more pairs
+    # in one sentence, so «السعر 97.02 جنيه فوق نطاق القيمة كله (39.8 إلى 62.8) بحوالي 55%» was never read. On the 227
+    # pages there are 35 parenthesised price-over-base percentages: 30 sit in sentences with two or more pairs, 5 sit in
+    # sentences with exactly one. The base is the end the sentence points at - high when the price is above the range,
+    # low when it is below - and it is only taken when the range sits INSIDE the bracket the percentage follows, so a
+    # sentence whose «بحوالي 60%» is a price-to-book figure beside an unrelated bracket is not read as a range distance.
+    # A sentence whose price is inside its range is left alone: its percentage is not about a range end.
+    seen = set(x['sentence'] for x in bad)
+    for s in strs:
+        pm = PRICE.search(s)
+        if not pm:
+            continue
+        pairs = list(PAIR.finditer(s))
+        if len(pairs) != 1:
+            continue
+        m = pairs[0]
+        inner = s[m.start():m.end()]
+        rg = RANGE.search(inner)
+        if not rg:
+            continue
+        price = _num(pm.group(1))
+        lo, hi = _num(rg.group(1)), _num(rg.group(2))
+        printed = _num(m.group(2))
+        if price > hi:
+            base, side = hi, 1
+        elif price < lo:
+            base, side = lo, -1
+        else:
+            continue
+        if base <= 0:
+            bad.append({'reason': 'unreadable', 'printed': m.group(2), 'expected': None, 'sentence': s[:200]})
+            continue
+        if s[:200] in seen:      # already reported by the range-in-words pass: one sentence is one finding
+            continue
+        SINGLE_PAIR_READ[0] += 1
+        exp = _rhu(100 * (price / base - 1)) if side == 1 else _rhu(100 * (1 - price / base))
+        if _rhu(printed) != exp:
+            bad.append({'reason': 'stale_single_pair', 'value': base, 'printed': printed, 'expected': exp,
+                        'price': price, 'sentence': s[:200]})
     return bad
 
 
