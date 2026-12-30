@@ -318,7 +318,11 @@ for f in sorted(glob.glob(f'{root}/studies_rest/studies_rest/pb/*.json')):
                 y = re.sub(r'((?:و)?السعر )([\d.,]+)( يعني مكرر دفترية حوالي )\d+(?:\.\d+)?', lambda m: _pf(m) + format(pb + 1e-12, '.2f'), y)
                 y = re.sub(r'(مكرر قيمة دفترية حوالي )\d+(?:\.\d+)?', lambda m: m.group(1) + format(pb + 1e-12, '.2f'), y)
             if pe:
-                y = re.sub(r'(وحوالي )\d+(?:\.\d+)?( مرة الربح المحوّل لسنة)', _nf(pe, 1), y)
+                # ONE FIGURE, ONE PRECISION (main, 30 December 2026). This pass rewrote the earnings multiple at one
+                # decimal while the face computes the same multiple at two, so TAQA's card printed 12.33 on the face and
+                # 12.3 in the sentence beside it. The face's precision is the one the underlying EPS supports: 1.115
+                # loses the difference between 12.33 and 12.30 at one decimal, and the peers beside it print 14.41.
+                y = re.sub(r'(وحوالي )\d+(?:\.\d+)?( مرة الربح المحوّل لسنة)', _nf(pe, 2), y)
             alt = re.search(r'النطاق يبقى ([\d.]+) /', y)
             if alt and 'below_pct' in v:
                 a = float(alt.group(1))
