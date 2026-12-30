@@ -268,13 +268,28 @@ def check_text(text, price, pdate, code=None, item_book=None):
         for pm in re.finditer(NUM + r'\s*\u0645\u0631(?:\u0629|\u0627\u062a)\s+(?:\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629|\u0631\u0628\u062d\s+\u0627\u0644\u0640?12|\u0627\u0644\u0631\u0628\u062d\u064a\u0629\s+\u0627\u0644\u0633\u0646\u0648\u064a\u0629|\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0647\u0645)', s):
             if re.search(r'(?:\u062d\u0633\u0627\u0628\u0646\u0627|\u0627\u0644\u062d\u0633\u0627\u0628\s+\u0627\u0644\u0623\u0633\u0627\u0633\u064a)\s*$', s[:pm.start()]):
                 continue
-            eps_vals = set()
+            eps_vals = {}
             for em in re.finditer(r'(?:\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629|\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0647\u0645)[^\d]{0,28}' + NNC + r'\s*\u062c\u0646\u064a\u0647\s+\u0644\u0644\u0633\u0647\u0645', s):
                 v = num(em.group(1))
-                if v: eps_vals.add(round(v, 8))
+                if v: eps_vals[round(v, 8)] = decs(em.group(1))
             for em in re.finditer(r'\(\s*' + NNC + r'\s*\u062c\u0646\u064a\u0647\s+\u0644\u0644\u0633\u0647\u0645\s*\)', s):
                 v = num(em.group(1))
-                if v: eps_vals.add(round(v, 8))
+                if v: eps_vals[round(v, 8)] = decs(em.group(1))
+            if not eps_vals:
+                # THE EPS A FEW WORDS AFTER THE NOUN IS STILL THE EPS (30 December 2026). The shapes the pages print
+                # are «ربح الـ12 شهر (16.9928)», «ربح السنة المحسوب 0.26», «الربحية السنوية 5.17 (للمقارنة بس)»,
+                # «ربح السنة الأساسي (0.094)» and «ربح السنة في حسابنا (19.0446)»: up to three words between the
+                # noun and the number, the number bare or in brackets. Twenty sentences across nineteen codes were
+                # reported unread with their EPS printed in one of these and nothing read it. The gap may not contain
+                # another multiple («مرة») or the book («القيمة الدفترية»), and the number may not be a multiple or a
+                # percentage itself - those are the numbers that made ELEC read 1.55/26.
+                wm = re.match(r'((?:\s+[\u0600-\u06FF0-9]+){0,3}?)\s*(?:\(\s*)?([\d][\d.,]*)\s*\)?',
+                              s[pm.end():pm.end() + 46])
+                if wm and '\u0645\u0631\u0629' not in wm.group(1) and '\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629' not in wm.group(1) \
+                        and not re.match(r'\s*(?:\u0645\u0631\u0629|%)', s[pm.end() + wm.end():pm.end() + wm.end() + 8]):
+                    v = num(wm.group(2))
+                    if v:
+                        eps_vals[round(v, 8)] = decs(wm.group(2))
             if not eps_vals:
                 # A BARE BRACKET RIGHT AFTER THE NOUN IS THE EPS (main, 28 December 2026). The house prints «السعر
                 # حوالي 7.6 مرة ربح السنة (9.35)» and the parser only accepted an EPS labelled «جنيه للسهم», so the
@@ -283,9 +298,23 @@ def check_text(text, price, pdate, code=None, item_book=None):
                 # to follow the noun directly, so a bracket about something else is not read as the base.
                 bm2 = re.match(r'\s*\(\s*' + NNC + r'\s*\)', s[pm.end():pm.end() + 18])
                 if bm2 and num(bm2.group(1)):
-                    eps_vals.add(round(num(bm2.group(1)), 8))
+                    eps_vals[round(num(bm2.group(1)), 8)] = decs(bm2.group(1))
             if len(eps_vals) == 1:
-                out.append(('pe_x', pm.group(1), price / sorted(eps_vals)[0], 'value', pm.start(1) + off, pm.end(1) + off))
+                eps, eps_dec = list(eps_vals.items())[0]
+                # THE BASE'S OWN BAND (main, 30 December 2026). A multiple is printed from an EPS that the page prints
+                # at its own precision, so the figure it can support is a range, not a point: FNAR prints 169.8 from an
+                # EPS of 0.06, and 0.06 at two decimals allows anything from 144 to 170 at a card price of 9.37. A
+                # printed multiple inside that range is not a disagreement and must not be rewritten - rewriting it to
+                # the midpoint would print a number the page cannot support. Outside it, the multiple belongs to a
+                # price the stock has left, which is the fault this file exists for.
+                band = printed_mult = num(pm.group(1))
+                half = 0.5 * 10 ** -eps_dec
+                implied = printed_mult * eps
+                if band is not None and abs(price - implied) <= printed_mult * half + 1e-9:
+                    # the expected midpoint travels with the claim so the record can name the EPS it was computed from
+                    out.append(('pe_x_band', pm.group(1), price / eps, 'band', pm.start(1) + off, pm.end(1) + off))
+                else:
+                    out.append(('pe_x', pm.group(1), price / eps, 'value', pm.start(1) + off, pm.end(1) + off))
             else:
                 out.append(('pe_x_unread', pm.group(1), None, 'unread', pm.start(1) + off, pm.end(1) + off))
         # distance above a scenario the sentence prints as the base
@@ -349,6 +378,7 @@ def main(root, quiet=False):
         pdate = card_price_date(card)
         problems = []
         unread = []
+        banded = []
         seen = 0
 
         def structured(o, path):
@@ -401,7 +431,9 @@ def main(root, quiet=False):
             elif isinstance(o, str) and (SAL in o or '\u0633\u0639\u0631 \u0645\u0633\u062c\u0644' in o or '\u0639\u0644\u0649 \u0633\u0639\u0631' in o):   # the two shapes below do not say السعر
                 for what, printed, expected, kind, a0, b0 in check_text(o, price, pdate, code, item_book):
                     seen += 1
-                    if kind == 'unread':
+                    if kind == 'band':
+                        banded.append((path, what, printed, o[:160]))
+                    elif kind == 'unread':
                         unread.append((path, what, printed, o[:160]))
                     elif kind == 'date':
                         problems.append((path, what, printed, expected))

@@ -1,34 +1,19 @@
 {
  "date": "2026-12-30",
  "unread_codes": [
-  "ADCI",
-  "ATQA",
-  "CCRS",
-  "CRST",
-  "DTPP",
-  "EEII",
   "EFIC",
   "EGSA",
-  "EHDR",
   "ELEC",
-  "ELKA",
-  "ETEL",
-  "FNAR",
   "GDWA",
   "GGCC",
-  "GIHD",
-  "IEEC",
   "IFAP",
   "LCSW",
-  "MAAL",
-  "MENA",
   "MTIE",
-  "NARE",
   "TAQA",
   "UNIP"
  ],
- "unread_sentences": 31,
- "note": "The codes whose price sentence pages_price_check.py could not read on 30 December 2026, and the sentences between them. This is a baseline and not a warning: close-build used to downgrade the check's exit 2 to a warning, so a sentence the check could not read shipped to a reader and the check's own \"disagreeing figures 0\" was a zero from a comparison that never ran on that shape. The list may only shrink; the check fails on a code that is not on it, on a sentence count that grows, and on a listed code that cleared without being removed. On 30 December 2026 the item became the unit: a multiple whose base is printed in the same fin_item, or in the item that prints the stock's book, is derived from that base and the card price. 42 codes and 67 sentences became 25 and 31, and seventeen codes came off the list with their multiples corrected: COMI GMCI GSSC KWIN NEDA RKAZ SPIN in the item pass, CFGH EBSC ECAP FTNS MHOT MOSC NAHO ODIN PRMH SEIG in the page-level pass that followed. What remains is mostly the earnings multiple, whose base is a different number on the page and is not read yet.",
+ "unread_sentences": 15,
+ "note": "The codes whose price sentence pages_price_check.py could not read on 30 December 2026, and the sentences between them. This is a baseline and not a warning: close-build used to downgrade the check's exit 2 to a warning, so a sentence the check could not read shipped to a reader and the check's own \"disagreeing figures 0\" was a zero from a comparison that never ran on that shape. The list may only shrink; the check fails on a code that is not on it, on a sentence count that grows, and on a listed code that cleared without being removed. On 30 December 2026 the item became the unit for the book multiple and the sentence for the earnings multiple: 42 codes and 67 sentences became 10 and 15. A book multiple whose base is printed in the same fin_item, or in the item that prints the stock's book, is derived from that base and the card price; an earnings multiple is derived from the EPS its sentence prints, and is a disagreement only when it falls outside the band that EPS's own printed precision allows (FNAR and EHDR sit inside theirs and keep their numbers, with the page record saying the EPS is too coarse). The list may only shrink; the check fails on a code that is not on it, on a sentence count that grows, and on a listed code that cleared without being removed.",
  "unread_shapes": {
   "book_x_unread": {
    "codes": [
@@ -41,32 +26,16 @@
     "LCSW"
    ],
    "sentences": 11,
-   "why": "a book multiple whose base the page prints in a shape this reader does not take: equity per share (IFAP), a dollar equity line with no per-share book (EGSA), a sensitivity line, a peer-panel note. Named rather than guessed at - the item pass derives every multiple whose book it can read, and these are the ones it cannot."
+   "why": "a book multiple whose base the page prints in a shape this reader does not take: equity per share (IFAP), a dollar equity line with no per-share book (EGSA), a sensitivity line, a peer-panel note."
   },
   "pe_x_unread": {
    "codes": [
-    "ADCI",
-    "ATQA",
-    "CCRS",
-    "CRST",
-    "DTPP",
-    "EEII",
-    "EFIC",
-    "EHDR",
-    "ELKA",
-    "ETEL",
-    "FNAR",
-    "GIHD",
-    "IEEC",
-    "MAAL",
-    "MENA",
     "MTIE",
-    "NARE",
     "TAQA",
     "UNIP"
    ],
-   "sentences": 20,
-   "why": "the earnings multiple: its base is a different number on the page (the EPS the sentence states elsewhere), and nothing reads that pair yet."
+   "sentences": 4,
+   "why": "an earnings multiple whose sentence prints no single EPS: MTIE says «بتقديرنا» with no number, TAQA prints «(للمقارنة بس)» in the slot, UNIP prints two EPS and attributes neither to the multiple."
   }
  }
 }

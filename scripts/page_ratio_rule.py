@@ -131,6 +131,41 @@ def item_basis(item, price, pdate, code, item_book):
     return state
 
 
+PE_COMPUTED_AR = '\u0645\u0636\u0627\u0639\u0641 \u0627\u0644\u0631\u0628\u062d \u0645\u062d\u0633\u0648\u0628 \u0645\u0646 \u0627\u0644\u0633\u0639\u0631 %s \u0648\u0627\u0644\u0631\u0628\u062d %s \u0627\u0644\u0645\u0637\u0628\u0648\u0639 \u0641\u064a \u0627\u0644\u062c\u0645\u0644\u0629'
+PE_BAND_AR = '\u0645\u0636\u0627\u0639\u0641 \u0627\u0644\u0631\u0628\u062d \u0633\u064a\u0628\u0646\u0627\u0647 \u0632\u064a \u0645\u0627 \u0647\u0648: \u0627\u0644\u0631\u0628\u062d \u0627\u0644\u0645\u0637\u0628\u0648\u0639 %s \u062f\u0642\u062a\u0647 \u0623\u0648\u0633\u0639 \u0645\u0646 \u0627\u0644\u0641\u0631\u0642'
+
+
+def pe_record(item, price, pdate, code, item_book):
+    """what the item's record should say about its earnings multiple: computed from which EPS, or too coarse to decide"""
+    found = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+        elif isinstance(o, str) and any(g in o for g in PRICE_GATE):
+            for what, printed, exp, kind, a, b in check_text(o, price, pdate, code, item_book):
+                if what == 'pe_x' and exp:
+                    found.append(('computed', price / exp))
+                elif what == 'pe_x_band' and exp:
+                    # A FIGURE THE RULE ITSELF JUST WROTE IS COMPUTED, NOT BANDED. Rewriting to the midpoint puts the
+                    # number inside the band by construction, so a record that read the band alone called every
+                    # corrected figure undecidable (CCRS, CRST, MENA, NARE on the first run). Banded means the printed
+                    # figure differs from the midpoint by less than the band allows - the page cannot decide it.
+                    found.append(('computed' if same(exp, printed) else 'band', price / exp))
+
+    walk(item)
+    if not found:
+        return None
+    kind, eps = found[0]
+    if kind == 'computed':
+        return 'computed', PE_COMPUTED_AR % (('%g' % price), ('%g' % round(eps, 6)))
+    return 'band', PE_BAND_AR % ('%g' % round(eps, 6))
+
+
 def guard_page(page, price, pdate, code):
     """Rewrite every derivable figure, and record on each item which book its multiple came from.
 
@@ -154,6 +189,7 @@ def guard_page(page, price, pdate, code):
                     could_not.append((path, what, printed, ctx))
                 return t
             return o
+        is_stock = isinstance(o.get('fin_items_ar'), list)
         is_item = isinstance(o.get('label'), str) and ('effect' in o or 'tap_ar' in o)
         ib, src = item_book_value(o) if is_item else (None, None)
         if not is_item and isinstance(o.get('fin_items_ar'), list):
@@ -165,6 +201,15 @@ def guard_page(page, price, pdate, code):
         here = ib or item_book
         mine_from = len(changed), len(could_not)
         new = {k: walk(v, path + '.' + k, here) for k, v in o.items()}
+        if is_stock:
+            pe = pe_record(o, price, pdate, code, here)
+            for k, want in (('pe_basis', pe[0] if pe else ''), ('pe_basis_ar', pe[1] if pe else '')):
+                if want and new.get(k) != want:
+                    changed.append((path + '.' + k, 'record', new.get(k, ''), want))
+                    new[k] = want
+                elif not want and k in new:
+                    changed.append((path + '.' + k, 'record', new[k], ''))
+                    new.pop(k)
         if is_item:
             state = item_basis(o, price, pdate, code, ib)
             if state == 'computed':
