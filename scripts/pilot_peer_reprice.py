@@ -1046,7 +1046,14 @@ def run(root, dry=False, survey=False):
         # repriced to, taken from the rows themselves so it cannot go stale against them; writer names the program, so
         # the next person knows which script to open. No wall-clock stamp: that would rewrite the file on every run and
         # break the byte-identical assertions that compare two runs over the same tree.
-        _rows = sorted([_c for _c, _v in out.items() if isinstance(_v, dict) and _v.get('changed')])
+        # WHAT THIS RUN DID IS NOT A FIELD OF THE FILE IT WRITES (main, 30 December 2026). written_rows was the list of
+        # rows this run changed, written into fairvalue/card_templates.json. The file is asserted byte-identical across
+        # two runs over the same tree (test_close_build.py PP6, close-build step 7), and a per-run list inside it makes
+        # that assertion false by construction: the first run has work to do and the second does not, so the list moves
+        # even when every card row in the file is identical - which is what it does today, for the five codes whose
+        # labels are regenerated from their source and re-swapped on every pass. The run already says which rows it
+        # changed on stderr ('reprice: N changed, ...') and in the per-code 'changed' flag it prints, so nothing is lost
+        # by keeping the file to the facts that do not move: written_for and writer.
         _dates = []
         for _v in out.values():
             if isinstance(_v, dict):
@@ -1054,7 +1061,6 @@ def run(root, dry=False, survey=False):
                 if len(_d) == 10 and _d[4] == '-' and _d[7] == '-':
                     _dates.append(_d)
         tpl['written_for'] = max(_dates) if _dates else None
-        tpl['written_rows'] = _rows
         tpl['writer'] = 'scripts/pilot_peer_reprice.py'
         # THE PROVENANCE IS ASSERTED BEFORE THE WRITE, NOT AFTER IT (main, 30 December 2026). A field that appears only
         # when someone remembers to add it is missing on the night it matters, so the file is not written unless all
@@ -1068,8 +1074,6 @@ def run(root, dry=False, survey=False):
         _bad = []
         if not (isinstance(tpl.get('written_for'), str) and len(tpl['written_for']) == 10 and tpl['written_for'][4] == '-' and tpl['written_for'][7] == '-'):
             _bad.append('written_for %r is not a date' % (tpl.get('written_for'),))
-        if not isinstance(tpl.get('written_rows'), list):
-            _bad.append('written_rows is not a list')
         if tpl.get('writer') != 'scripts/pilot_peer_reprice.py':
             _bad.append('writer is %r' % (tpl.get('writer'),))
         # AND IT MAY NOT CLAIM MORE FRESHNESS THAN THE STORE HAS. A card priced to a session the store does not carry is
