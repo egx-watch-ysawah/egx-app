@@ -10,7 +10,21 @@ It reads store/<CODE>.json, takes the last N sessions, asks Yahoo Finance for th
 session, one of:
   MATCH     both numbers present and equal to the cent
   DIFFER    both present and not equal; both numbers and the percentage gap are recorded
-  UNCHECKED no bar from Yahoo for that session, or no symbol for the code - never read as agreement
+  REFUSED   the request was not served: an HTTP status (429, 403, 404 ...) or no response at all. The row carries the
+            status it got. A refusal is not an absence of data and must never read as one.
+  UNCHECKED the request WAS served and carried no bar for that session, or there is no symbol for the code - never read
+            as agreement
+
+REFUSED AND UNCHECKED ARE TWO EVENTS, NOT ONE WORD (main, 30 December 2026). They used to collapse into UNCHECKED, so a
+blocked egress read as "the vendor has no bar for that date" and an absence read as a block, in the same word that looks
+like a verdict. On 29 and 30 December pod10's box took HTTP 429 on every request and the check printed UNCHECKED where
+MATCH should have been.
+
+WHERE THIS RUNS IS LOAD-BEARING, AND MOVING IT DOES NOT FIX THAT (main, 30 December 2026). Yahoo refuses pod10's
+egress with 429 and serves this box in 0.07s with the same URL and the same bare `User-Agent: Mozilla/5.0`; the
+difference is the address the request comes from, not the request. So the result of this check depends on where it is
+run, which is a weakness no move repairs - it only stops the block. Any second attempt from another egress is worth
+having (two that agree are stronger than either alone), and a run whose rows are all REFUSED is not a clean run.
 
 It never writes to the store, never feeds a page and never becomes a display source. Yahoo is a second vendor, not the
 Egyptian Exchange: both ultimately take the exchange's print, so a systematic exchange-level error fools both. The
@@ -63,10 +77,11 @@ def store_bars(root, code):
 def yahoo(sym, retries=0):
     req = urllib.request.Request(BASE % sym, headers={'User-Agent': UA})
     with urllib.request.urlopen(req, timeout=25) as r:
+        status = r.status
         d = json.loads(r.read())
     res = (d.get('chart') or {}).get('result') or []
     if not res:
-        return {}
+        return {}, status
     res = res[0]
     ts = res.get('timestamp') or []
     q = ((res.get('indicators') or {}).get('quote') or [{}])[0]
@@ -79,7 +94,7 @@ def yahoo(sym, retries=0):
             'close': float(c),
             'high': (q.get('high') or [None] * (i + 1))[i],
             'low': (q.get('low') or [None] * (i + 1))[i]}
-    return out
+    return out, status
 
 
 def main():
@@ -138,17 +153,26 @@ def main():
             continue
         sym = syms.get(c) or (c + '.CA')
         try:
-            y = yahoo(sym)
+            y, http = yahoo(sym)
         except urllib.error.HTTPError as e:
+            # THE STATUS GOES ON THE ROW AND IN THE LOG, ONE LINE PER REQUEST (main, 30 December 2026). A block has to
+            # read as a run of REFUSED rows with the code that caused it, not as a quiet absence of data.
+            print('  HTTP %d %s (%s)' % (e.code, c, sym))
+            report['rows'].append({'code': c, 'symbol': sym, 'state': 'REFUSED', 'status': e.code,
+                                   'why': 'HTTP %d' % e.code})
             if e.code in (429, 403):
                 report['state'] = 'could not run'
                 report['reason'] = 'HTTP %d from Yahoo at %s after %d codes' % (e.code, c, i)
                 break
-            report['rows'].append({'code': c, 'symbol': sym, 'state': 'UNCHECKED', 'why': 'HTTP %d' % e.code})
             continue
         except Exception as e:
-            report['rows'].append({'code': c, 'symbol': sym, 'state': 'UNCHECKED', 'why': type(e).__name__})
+            # NOT SERVED, for a reason that has no status: a timeout, a dropped connection, a body that is not JSON.
+            # Still a refusal to answer rather than an absence of a bar, so it is REFUSED with the reason named.
+            print('  HTTP none %s (%s) %s' % (c, sym, type(e).__name__))
+            report['rows'].append({'code': c, 'symbol': sym, 'state': 'REFUSED', 'status': None,
+                                   'why': type(e).__name__})
             continue
+        print('  HTTP %d %s (%s) %d bar(s)' % (http, c, sym, len(y)))
         for d in sessions:
             ours = bars[c].get(d)
             theirs = y.get(d)
@@ -194,16 +218,23 @@ def main():
     for r in rows:
         if r.get('code') in vendor_notes:
             r['note'] = vendor_notes[r['code']]
-    n = {s: sum(1 for r in rows if r['state'] == s) for s in ('MATCH', 'WITHIN_RANGE', 'DIFFER', 'UNCHECKED')}
+    n = {s: sum(1 for r in rows if r['state'] == s) for s in ('MATCH', 'WITHIN_RANGE', 'DIFFER', 'REFUSED', 'UNCHECKED')}
+    if n['REFUSED'] and compared == 0 and report['state'] == 'ran':
+        # A run whose every attempt was refused did not check anything and did not find an absence either.
+        report['state'] = 'could not run'
+        report['reason'] = ('every request was refused (%d REFUSED row(s), first status %s), so nothing was compared '
+                            'and nothing was found absent' % (n['REFUSED'], (rows[0].get('status') if rows else None)))
     print('close second source: %s (compared %d)' % (report['state'], compared))
     if report['state'] != 'ran':
         print('  reason: %s' % report.get('reason'))
     print('  sessions: %s' % ', '.join(sessions))
     print('  codes asked: %d, symbol map exceptions: %s' % (len(codes), ', '.join('%s->%s' % (k, v) for k, v in syms.items()) or 'none'))
     wr = [r for r in rows if r['state'] == 'WITHIN_RANGE']
-    print('  MATCH %d, WITHIN_RANGE %d (a definition of the close: %d at the session high, %d at its low, %d between), DIFFER %d, UNCHECKED %d'
-          % (n['MATCH'], n['WITHIN_RANGE'], sum(1 for r in wr if r.get('at') == 'high'), sum(1 for r in wr if r.get('at') == 'low'),
-             sum(1 for r in wr if r.get('at') == 'inside'), n['DIFFER'], n['UNCHECKED']))
+    print('  MATCH %d, WITHIN_RANGE %d (a definition of the close: %d at the session high, %d at its low, %d between), DIFFER %d, REFUSED %d, UNCHECKED %d'
+          % (n['MATCH'], n['WITHIN_RANGE'], sum(1 for wr_ in wr if wr_.get('at') == 'high'), sum(1 for wr_ in wr if wr_.get('at') == 'low'),
+             sum(1 for wr_ in wr if wr_.get('at') == 'inside'), n['DIFFER'], n['REFUSED'], n['UNCHECKED']))
+    if n['REFUSED']:
+        print('  refused statuses: %s' % ', '.join('%s %s' % (r.get('code'), r.get('status')) for r in rows if r['state'] == 'REFUSED')[:200])
     for r in [x for x in rows if x['state'] == 'DIFFER'][:15]:
         print('  DIFFER %-6s %s  ours %s  yahoo %s  %s%%' % (r['code'], r['date'], r['close'], r['yahoo'], r['diff_pct']))
     for d in sessions:
