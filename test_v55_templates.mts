@@ -100,9 +100,17 @@ t('T9 x_vs, pct_vs, mcap, gt and near: synthetic', (() => { const r: any = M.fil
   const at = (close: number) => M.fillTemplatePb(dH, tp.rows.HRHO, { close, date: '2026-11-30', status: 'normal', source: 'TradingView' }, inp.rows.HRHO, tp.near_pct, false, tp.edge_pct).card;
   const txt = (c: any) => [c.headline_ar, c.method_ar, c.confidence_ar, ...(c.lines_ar || [])].filter((x: any) => typeof x === 'string').join(' | ');
   // The band is 5% of the low, so the boundary is derived from the card's own range instead of from one session's numbers:
-  // a hair inside it the "at the low" sentence shows, a hair outside it the generic sentence does.
+  // inside it the "at the low" sentence shows, outside it the generic sentence does.
+  // THE TWO PROBES MUST NOT COLLAPSE INTO ONE (main, 30 December 2026). They used to be lo*0.9501 and lo*0.9499 rounded
+  // to two decimals; at lo = 36.62 both round to 34.79, which is 4.9973% below the low - inside the band - so "a hair
+  // inside" and "a hair outside" were the same price and T14b contradicted T14a. It passed for months on the arithmetic
+  // of one band (at 37.15 the same formula gave 35.29, 5.005% out). Each probe now sits a whole 1% of the low clear of
+  // the boundary, and the control below fails loudly if rounding ever puts them on the same side again.
   const lo = dH.range.low, hi = dH.range.high;
-  const inEdge = +(lo * 0.9501).toFixed(2), outEdge = +(lo * 0.9499).toFixed(2), far = +(lo * 0.73).toFixed(2);
+  const gapPct = (p: number) => 1 - p / lo;
+  const inEdge = +(lo * 0.96).toFixed(2), outEdge = +(lo * 0.94).toFixed(2), far = +(lo * 0.73).toFixed(2);
+  t('T14control: the two probes are distinct and on opposite sides of the 5% boundary (lo ' + lo + '; inside ' + inEdge + ' = ' + (gapPct(inEdge) * 100).toFixed(2) + '%, outside ' + outEdge + ' = ' + (gapPct(outEdge) * 100).toFixed(2) + '%)',
+    inEdge !== outEdge && gapPct(inEdge) <= 0.05 && gapPct(outEdge) > 0.05, [inEdge, outEdge, gapPct(inEdge), gapPct(outEdge)]);
   const a = at(inEdge);
   t('T14a F18: HRHO a hair inside the 5% band below the floor (' + inEdge + ') shows the conditioned "at the low" headline, naming the card\'s own range', /عند قاع النطاق التقريبي/.test(a.headline_ar) && a.headline_ar.includes(lo.toFixed(2)) && a.headline_ar.includes(hi.toFixed(2)) && a.headline_ar.includes(String(inEdge)), a.headline_ar);
   const b = at(outEdge), e = at(far);
@@ -114,7 +122,7 @@ t('T9 x_vs, pct_vs, mcap, gt and near: synthetic', (() => { const r: any = M.fil
     const pctAt = (c: any) => { const l = (c.lines_ar || []).find((x: string) => typeof x === 'string' && /% من الدفترية/.test(x)); return l ? +(/السعر [\d.]+ يعني ([\d.]+)% من الدفترية/.exec(l) || [])[1] : NaN; };
     const bv = inEdge / (pctAt(a) / 100);
     t('T14c F18: the book multiple follows the price (' + far + ' is ' + (far / bv * 100).toFixed(2) + '% of book)', Math.abs(pctAt(e) - far / bv * 100) <= 0.01, [pctAt(a), pctAt(e), bv]); }
-  t('T14d F18: confidence clause uses the 10% near band: present at 34.30, gone at 26.98 (25.3% away)', String(a.confidence_ar).includes('والسهم قريب من الطرف الأدنى للنطاق.') && !String(e.confidence_ar).includes('والسهم قريب من الطرف الأدنى للنطاق.'), [a.confidence_ar, e.confidence_ar]);
+  t('T14d F18: confidence clause uses the 10% near band: present at ' + inEdge + ', gone at ' + far + ' (' + (gapPct(far) * 100).toFixed(1) + '% away)', String(a.confidence_ar).includes('والسهم قريب من الطرف الأدنى للنطاق.') && !String(e.confidence_ar).includes('والسهم قريب من الطرف الأدنى للنطاق.'), [a.confidence_ar, e.confidence_ar]);
 }{ const nr = (close: number, c: string) => (M.fillTemplatePb({ range: { low: 10, base: 15, high: 20 }, price: 1 }, { templated: true, conditioned_sentences: 1, marker_at_template: 'inside', bases: {}, fields: { headline_ar: 'x{{if:' + c + '}}Y{{/if}}' } }, { status: 'normal', close, date: '2026-11-30' }, null, 10, false, 5).card as any).headline_ar;
   t('T9b near is price-relative (near_pct 10): range 10 to 20, 19.2 is near=high, 17.9 is not (10.5% away); tie guard: 15.4 near=base only', nr(19.2, 'near=high') === 'xY' && nr(18.5, 'near=high') === 'xY' && nr(17.9, 'near=high') === 'x' && nr(15.4, 'near=base') === 'xY' && nr(15.4, 'near=high') === 'x' && nr(10.8, 'near=low') === 'xY' && nr(10.8, 'near=base') === 'x', [nr(19.2, 'near=high'), nr(17.9, 'near=high'), nr(15.4, 'near=base'), nr(10.8, 'near=low')]);
   t('T9d near:NUM (v15): near:24.244 is true at close 25 (3.1%) and false at 28 (15.5%); no tie guard (24.244 near low 15 or high 34 either way)', nr(25, 'near:24.244') === 'xY' && nr(28, 'near:24.244') === 'x' && nr(19.2, 'near:20') === 'xY' && nr(17.9, 'near:20') === 'x', [nr(25, 'near:24.244'), nr(28, 'near:24.244')]);
