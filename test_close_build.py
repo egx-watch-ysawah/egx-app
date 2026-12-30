@@ -378,7 +378,20 @@ ms = [_peer_mult(c) for c in bvf]
 if A is not None:
     t('PP3 band = interpolated quartiles of close / frozen book value (independent recompute)', None not in ms and all(abs(_rhu2(_q(ms, p_)) - A['mult'][k]) < 1e-9 for p_, k in ((.25, 'low'), (.5, 'base'), (.75, 'high'))), (ms, A['mult']))
 if A is not None:
-    t('PP4 range = base x band multiple, base unchanged (6.29, 26 Nov filing)', rr['MASR']['base'] == 6.29 and rr['MASR']['base_date'] == '2026-11-26' and rr['MASR']['range']['low'] == round(6.29 * A['mult']['low'], 2) and rr['MASR']['range']['high'] == round(6.29 * A['mult']['high'], 2), rr['MASR'])
+    # THE DATE IS THE STATEMENT'S OWN, NOT THE DAY THE NUMBER WAS READ (30 December 2026). This assertion pinned
+    # 2026-11-26, which was the read date; the batch moved every such row to the date its own statement carries, and a
+    # constant naming the fault the data has just stopped having is a test that fails when the fault is fixed. It reads
+    # the date off the page's own book_value instead, so it checks the agreement rather than a remembered value.
+    from base_from_field import ar_date as _ar_date
+    try:
+        _bv_pg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                             'studies_rest/studies_rest/pages/MASR.json'), encoding='utf-8'))
+        _bv_s = (list((_bv_pg.get('stocks') or {}).values()) or [{}])[0].get('book_value') or {}
+        _stmt_date = _ar_date(_bv_s.get('as_of_ar') or '')
+    except Exception:
+        _stmt_date = '2026-11-26'
+    t('PP4 range = base x band multiple, base unchanged, and its date is the statement\'s own (%s)' % (_stmt_date or 'none'),
+      rr['MASR']['base'] == 6.29 and rr['MASR']['base_date'] == _stmt_date and rr['MASR']['range']['low'] == round(6.29 * A['mult']['low'], 2) and rr['MASR']['range']['high'] == round(6.29 * A['mult']['high'], 2), rr['MASR'])
 if A is not None:
     tp('PP5 multiple date is the real one: 2026-12-02 on 10 peers, OBRI is on 2026-11-30', rr['MASR']['mult_date'] == '2026-12-02' and rr['MASR']['mult_dates'] == {'2026-11-30': 1, '2026-12-02': 10} and A['peers']['OBRI'][1] == '2026-11-30', rr['MASR'].get('mult_dates'))
 # PP6's payload used to be None: on a failure it printed "FAIL PP6 ... None", which says something moved and not what -
