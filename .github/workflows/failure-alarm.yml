@@ -281,6 +281,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
           WF: ${{ github.event.workflow_run.name }}
+          RUN_NO: ${{ github.event.workflow_run.run_number }}
           RUN: ${{ github.event.workflow_run.html_url }}
           WHEN: ${{ github.event.workflow_run.updated_at }}
           RID: ${{ github.event.workflow_run.id }}
@@ -365,6 +366,8 @@ jobs:
                 else "multiple matches"
                 end
             ' <<< "$JOBS" 2>/dev/null) || outcome="unreadable"
+            if [ -n "$PUBLISH_LINE" ]; then PUBLISH_LINE="${PUBLISH_LINE} · "; fi
+            PUBLISH_LINE="${PUBLISH_LINE}${expected}: ${outcome}"
             if [ "$outcome" != "success" ]; then
               BAD="${BAD}${BAD:+; }${expected}: ${outcome}"
             fi
@@ -382,14 +385,31 @@ jobs:
                 else "multiple matches"
                 end
             ' <<< "$JOBS" 2>/dev/null) || outcome="unreadable"
+            if [ -n "$PUBLISH_LINE" ]; then PUBLISH_LINE="${PUBLISH_LINE} · "; fi
+            PUBLISH_LINE="${PUBLISH_LINE}${expected}: ${outcome}"
             case "$outcome" in
               success|skipped) : ;;
               *) BAD="${BAD}${BAD:+; }${expected}: ${outcome}" ;;
             esac
           }
           
-          if [ "$CHECK_PUBLISH" = true ]; then
-            if JOBS=$(gh api "repos/$GH_REPO/actions/runs/$RID/jobs"); then
+          # THE JOBS ARE FETCHED FOR EVERY WORKFLOW, NOT ONLY THE ONES WITH A PUBLISH STEP (main, 30 December 2026).
+          # A close has to name what actually ran, and the all-skipped guard below needs the same list.
+          JOBS=""
+          JOBS_LINE="unread"
+          RAN_JOBS=""
+          PUBLISH_LINE=""
+          if JOBS=$(gh api "repos/$GH_REPO/actions/runs/$RID/jobs"); then
+            JOBS_LINE=$(jq -r '[.jobs[]? | "\(.name): \(.conclusion)"] | join(" · ")' <<< "$JOBS" 2>/dev/null) || JOBS_LINE="unreadable"
+            RAN_JOBS=$(jq -r '[.jobs[]? | select(.conclusion != "skipped")] | length' <<< "$JOBS" 2>/dev/null) || RAN_JOBS=""
+            # A GREEN RUN WHERE EVERY JOB WAS SKIPPED PROVES NOTHING (main, 30 December 2026). The alarm itself can go
+            # green with all three jobs skipped and an unidentifiable source run (run #198), and a close that reads that
+            # green as the app's green is the same defect as a green that skipped 6b and 7b. It cannot close an issue,
+            # and it says so on the issue rather than passing quietly.
+            if [ "$RAN_JOBS" = "0" ]; then
+              BAD="${BAD}${BAD:+; }every job in this run was skipped (${JOBS_LINE})"
+            fi
+            if [ "$CHECK_PUBLISH" = true ]; then
               case "$WF" in
                 close-build)
                   require_step "6b. Commit and push the data (only when the data checks passed)"
@@ -427,25 +447,28 @@ jobs:
                   ;;
                 *) BAD="no publish-step map for workflow: $WF" ;;
               esac
-            else
-              BAD="the jobs API did not return publish status"
             fi
+          else
+            BAD="the jobs API did not return publish status"
           fi
           
           if [ -n "$BAD" ]; then
-            if [[ "$BAD" == *"skipped"* ]]; then
+            if [[ "$BAD" == *"every job in this run was skipped"* ]]; then
+              REASON="The run concluded green but every job in it was skipped, so the green is not evidence that anything ran and this red is not over. The issue remains open until a run that actually works publishes."
+            elif [[ "$BAD" == *"skipped"* ]]; then
               REASON="The run concluded green but the publish step was skipped ($BAD), so the site did not move and this red is not over. The issue remains open."
             elif [[ "$BAD" == *"absent"* ]]; then
               REASON="The expected publish step ($BAD) was not found in the run's jobs output; workflow step names may have changed since this map was written, so check the map at the top of this job first, and this red is not over because the publish was not proven, so the issue remains open."
             else
               REASON="The run concluded green but its publish step did not prove success ($BAD), so this red is not over. The issue remains open."
             fi
-            printf '%s\n' \
-              "Green run: $RUN" \
-              "Concluded green at: $WHEN (workflow_run $RID)" \
-              "" \
-              "$REASON" \
-              > /tmp/green.md
+            {
+              printf 'Green run: #%s (%s)\n' "$RUN_NO" "$RUN"
+              printf 'Concluded green at: %s (workflow_run %s)\n' "$WHEN" "$RID"
+              printf 'Jobs: %s\n' "$JOBS_LINE"
+              if [ -n "$PUBLISH_LINE" ]; then printf 'Publish steps: %s\n' "$PUBLISH_LINE"; fi
+              printf '\n%s\n' "$REASON"
+            } > /tmp/green.md
             if gh issue comment "$EXISTING" --body-file /tmp/green.md; then
               exit 0
             else
@@ -460,12 +483,13 @@ jobs:
           else
             RESULT="Every publish step for this workflow succeeded in this run."
           fi
-          printf '%s\n' \
-            "Green run: $RUN" \
-            "Concluded green at: $WHEN (workflow_run $RID)" \
-            "" \
-            "$RESULT The red it recorded is over. Closing." \
-            > /tmp/green.md
+          {
+            printf 'Green run: #%s (%s)\n' "$RUN_NO" "$RUN"
+            printf 'Concluded green at: %s (workflow_run %s)\n' "$WHEN" "$RID"
+            printf 'Jobs: %s\n' "$JOBS_LINE"
+            if [ -n "$PUBLISH_LINE" ]; then printf 'Publish steps: %s\n' "$PUBLISH_LINE"; fi
+            printf '\n%s The red it recorded is over. Closing.\n' "$RESULT"
+          } > /tmp/green.md
           if gh issue comment "$EXISTING" --body-file /tmp/green.md; then
             :
           else
