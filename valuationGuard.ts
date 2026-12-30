@@ -1,6 +1,11 @@
 import {useEffect,useState} from 'react';
 // Closed local pilot contract. Routing is independent of optional fairvalue fetches.
-export const GUARDED_CODES=new Set('AALR ACAMD ADRI AFMC AIFI AMER AMES AMII AMPI BIOC CAED CPME DGTZ DOMT EALR GPIM ICID IDRE INFI LUTS MENA MMAT MOED MOIN NHPS NIPH SDTI SNFC SUGR TYCN UTOP VERT ARAB CRST DTPP EASB EOSB GRCA GSSC HBCO INEG KWIN MAAL NARE OCPH PHGC SCFM'.split(' '));
+// TWENTY-TWO RELEASED 30 DECEMBER 2026, by his word (23:38). These codes carry a numeric band in their own card and
+// were held only by this list, which was named for a pilot that closed. Each one's card price equals the store's
+// 2026-12-30 close, so none of them prints a band computed at an older close. The other 25 entries stay: they carry no
+// band, and unguarding them would show an empty card. Removed: AALR ADRI AMII ARAB CPME CRST DOMT DTPP EOSB GRCA GSSC
+// HBCO ICID INEG KWIN MMAT MOED MOIN NARE NIPH SCFM UTOP.
+export const GUARDED_CODES=new Set('ACAMD AFMC AIFI AMER AMES AMPI BIOC CAED DGTZ EALR GPIM IDRE INFI LUTS MENA NHPS SDTI SNFC SUGR TYCN VERT EASB MAAL OCPH PHGC'.split(' '));
 export const CHART_BLOCKED=new Set('ARAB CRST GRCA HBCO INEG KWIN MOIN NIPH'.split(' '));
 export const guarded=(c:any)=>GUARDED_CODES.has(String(c||'').toUpperCase());
 import {NAMES,NAME_UNRESOLVED,STATUS_LABELS,STATUS_SHORT} from './canonicalNames';

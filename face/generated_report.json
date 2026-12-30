@@ -1,5 +1,6 @@
 {
  "generated": [
+  "AALR",
   "ABUK",
   "ACGC",
   "ACTF",
@@ -8,7 +9,9 @@
   "ADPC",
   "AFDI",
   "AMIA",
+  "AMII",
   "AMOC",
+  "ARAB",
   "ARCC",
   "AREH",
   "ASCM",
@@ -28,8 +31,12 @@
   "COPR",
   "COSG",
   "CPCI",
+  "CPME",
+  "CRST",
   "DAPH",
+  "DOMT",
   "DSCW",
+  "DTPP",
   "EBSC",
   "ECAP",
   "EDFM",
@@ -40,6 +47,7 @@
   "ELEC",
   "ELNA",
   "ENGC",
+  "EOSB",
   "EPCO",
   "ETEL",
   "ETRS",
@@ -51,12 +59,16 @@
   "GIHD",
   "GMCI",
   "GOUR",
+  "GRCA",
+  "GSSC",
   "HALN",
+  "HBCO",
   "HDBK",
   "HELI",
   "HRHO",
   "IBCT",
   "ICFC",
+  "ICID",
   "IEEC",
   "IRON",
   "ISMA",
@@ -65,6 +77,7 @@
   "JUFO",
   "KABO",
   "KRDI",
+  "KWIN",
   "KZPC",
   "MASR",
   "MBEG",
@@ -76,7 +89,10 @@
   "MHOT",
   "MILS",
   "MIPH",
+  "MMAT",
+  "MOIN",
   "MPCO",
+  "NARE",
   "NCCW",
   "NEDA",
   "NINH",
@@ -100,6 +116,7 @@
   "RREI",
   "SAUD",
   "SCEM",
+  "SCFM",
   "SCTS",
   "SEIG",
   "SIPC",
@@ -116,6 +133,7 @@
   "UNIP",
   "UNIT",
   "UPMS",
+  "UTOP",
   "VLMRA",
   "WCDF",
   "WKOL",
@@ -124,6 +142,7 @@
  ],
  "declined": {
   "ACAP": "no numeric band",
+  "ADRI": "pending corporate action",
   "AIDC": "no numeric band",
   "AIH": "no numeric band",
   "AJWA": "no numeric band",
@@ -160,17 +179,20 @@
   "GGCC": "no numeric band",
   "GTWL": "no numeric band",
   "IFAP": "no numeric band",
+  "INEG": "pending corporate action",
   "KORA": "no numeric band",
   "LCSW": "no numeric band",
   "MCQE": "pending corporate action",
   "MICH": "band_edge card",
   "MLIC": "no numeric band",
+  "MOED": "pending corporate action",
   "MOIL": "USD code",
   "MOSC": "no numeric band",
   "MPCI": "no numeric band",
   "MPRC": "no numeric band",
   "MTIE": "no numeric band",
   "NAHO": "no numeric band",
+  "NIPH": "pending corporate action",
   "OBRI": "pending corporate action",
   "ORAS": "pending corporate action",
   "PRCL": "no numeric band",
@@ -186,6 +208,16 @@
  },
  "held_thin": {},
  "carries": {
+  "AALR": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": false,
+   "bar_rows": 0,
+   "study_lines": 2,
+   "study_chars": 185,
+   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+  },
   "ABUK": {
    "chips": true,
    "price": true,
@@ -258,6 +290,15 @@
    "study_lines": 5,
    "study_chars": 706
   },
+  "AMII": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": true,
+   "bar_rows": 0,
+   "study_lines": 4,
+   "study_chars": 520
+  },
   "AMOC": {
    "chips": true,
    "price": true,
@@ -267,6 +308,15 @@
    "study_lines": 5,
    "study_chars": 599,
    "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+  },
+  "ARAB": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": true,
+   "bar_rows": 0,
+   "study_lines": 4,
+   "study_chars": 397
   },
   "ARCC": {
    "chips": true,
@@ -442,6 +492,24 @@
    "study_lines": 6,
    "study_chars": 713
   },
+  "CPME": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": true,
+   "bar_rows": 0,
+   "study_lines": 5,
+   "study_chars": 457
+  },
+  "CRST": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": true,
+   "bar_rows": 0,
+   "study_lines": 6,
+   "study_chars": 806
+  },
   "DAPH": {
    "chips": true,
    "price": true,
@@ -451,6 +519,15 @@
    "study_lines": 6,
    "study_chars": 852
   },
+  "DOMT": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": true,
+   "bar_rows": 0,
+   "study_lines": 7,
+   "study_chars": 869
+  },
   "DSCW": {
    "chips": true,
    "price": true,
@@ -459,6 +536,16 @@
    "bar_rows": 0,
    "study_lines": 4,
    "study_chars": 728,
+   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+  },
+  "DTPP": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": false,
+   "bar_rows": 0,
+   "study_lines": 8,
+   "study_chars": 1765,
    "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
   },
   "EBSC": {
@@ -552,6 +639,15 @@
    "bar_rows": 0,
    "study_lines": 3,
    "study_chars": 260
+  },
+  "EOSB": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": true,
+   "bar_rows": 0,
+   "study_lines": 5,
+   "study_chars": 795
   },
   "EPCO": {
    "chips": true,
@@ -654,6 +750,25 @@
    "study_lines": 4,
    "study_chars": 347
   },
+  "GRCA": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": true,
+   "bar_rows": 0,
+   "study_lines": 4,
+   "study_chars": 562
+  },
+  "GSSC": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": false,
+   "bar_rows": 0,
+   "study_lines": 3,
+   "study_chars": 296,
+   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+  },
   "HALN": {
    "chips": true,
    "price": true,
@@ -662,6 +777,16 @@
    "bar_rows": 0,
    "study_lines": 6,
    "study_chars": 927
+  },
+  "HBCO": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": false,
+   "bar_rows": 0,
+   "study_lines": 7,
+   "study_chars": 1009,
+   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
   },
   "HDBK": {
    "chips": true,
@@ -708,6 +833,15 @@
    "bar_rows": 0,
    "study_lines": 4,
    "study_chars": 444
+  },
+  "ICID": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": true,
+   "bar_rows": 0,
+   "study_lines": 6,
+   "study_chars": 1175
   },
   "IEEC": {
    "chips": true,
@@ -783,6 +917,15 @@
    "bar_rows": 0,
    "study_lines": 7,
    "study_chars": 1433
+  },
+  "KWIN": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": true,
+   "bar_rows": 0,
+   "study_lines": 5,
+   "study_chars": 855
   },
   "KZPC": {
    "chips": true,
@@ -885,6 +1028,25 @@
    "study_lines": 9,
    "study_chars": 1005
   },
+  "MMAT": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": true,
+   "bar_rows": 0,
+   "study_lines": 6,
+   "study_chars": 752
+  },
+  "MOIN": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": false,
+   "bar_rows": 0,
+   "study_lines": 6,
+   "study_chars": 806,
+   "thin_reason": "band only: no eps.main with two valued peers, and no figure pair in the card text"
+  },
   "MPCO": {
    "chips": true,
    "price": true,
@@ -893,6 +1055,15 @@
    "bar_rows": 0,
    "study_lines": 5,
    "study_chars": 763
+  },
+  "NARE": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": true,
+   "bar_rows": 0,
+   "study_lines": 8,
+   "study_chars": 1486
   },
   "NCCW": {
    "chips": true,
@@ -1104,6 +1275,15 @@
    "study_lines": 6,
    "study_chars": 730
   },
+  "SCFM": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": true,
+   "bar_rows": 0,
+   "study_lines": 7,
+   "study_chars": 718
+  },
   "SCTS": {
    "chips": true,
    "price": true,
@@ -1248,6 +1428,15 @@
    "bar_rows": 0,
    "study_lines": 4,
    "study_chars": 369
+  },
+  "UTOP": {
+   "chips": true,
+   "price": true,
+   "band_bar": true,
+   "peer_row": true,
+   "bar_rows": 0,
+   "study_lines": 7,
+   "study_chars": 1116
   },
   "VLMRA": {
    "chips": true,
