@@ -385,6 +385,7 @@ jobs:
           python3 scripts/range_withdraw.py "$PWD"   # the guard sentence names the card's own price, so it is re-aligned after a price that moved above it; idempotent, and it changes nothing on a card whose price did not move
           python3 scripts/pages_price_sync.py "$PWD"   # study pages follow the card prices the same build wrote, so a page can never sit on an older close than its card
           python3 scripts/page_ratio_rule.py "$PWD"   # ONE rule for every multiple on every page: it is computed from the base its own sentence prints, at the card's price, in the build that moved the price. 27 December's close moved GMCI's sentence from 1.56 to 1.50 and left 4.3 beside it, which was right at 1.56; 200 figures on 112 pages were in that state and the check could not see 103 of them (main, 27 Dec 2026)
+          python3 scripts/page_yield_rule.py "$PWD"   # a dividend yield is computed from the per-share amount the page prints and the card's close, and the price the sentence names is the card's: ISMQ printed 5.2% at 6.72 against a card at 6.55, MBSC 6.2% at 330 against 316.98 (main, 30 Dec 2026)
           python3 scripts/page_dec_sync.py "$PWD"   # a page's price sentence is its card's: a band range_withdraw took off the card above stops printing on the page in the SAME build. The 4z2 gate runs before step 5, so it cannot see a band this step withdraws; without this line APSW, SPIN and TWSA kept printing a withdrawn band for a session
           python3 scripts/series_adjust_note.py "$PWD"   # six codes carry a bonus or split the store does not adjust, and five of the six pages said nothing: the range, the RSI and every change across that date are computed over a mechanical jump. The line names the event and says no factor is applied; the factor work waits for a disclosure (main, 27 Dec 2026)
           python3 scripts/feed_status_gen.py "$PWD"   # a series that stops before today says so on its page and in the list: store/<CODE>.json has carried a continuity gap for eleven codes and no page printed a word about it (main, 27 Dec 2026). Runs before slim_regen, which carries the sentence into the slim row from the card
@@ -550,6 +551,7 @@ jobs:
           # THE RULE THAT KEEPS A MULTIPLE FROM SURVIVING ITS PRICE (main, 27 December 2026). It is asserted here, in the
           # path that publishes, because a rule proved once in a scratch tree is an afternoon, not a rule.
           python3 test_page_ratio_rule.py || fail=1
+          python3 test_page_yield_rule.py || fail=1
           # THE SETTLEMENT RULE AT THE BAR (25 December 2026). Every writer that can land a bar in store/CODE.json refuses
           # a bar whose own recorded time is before 15:30 Cairo on its session. It was proved once by hand in a scratch
           # tree and that is not a rule, it is an afternoon: this suite is the proof in the repo, it builds its own trees,
