@@ -81,19 +81,8 @@ t('T9 x_vs, pct_vs, mcap, gt and near: synthetic', (() => { const r: any = M.fil
       { const hn = r.card.hold_no_headline === true; const over = d.range.high > 0 && close / d.range.high - 1 > 1; if (hn !== (over && r.status === 'hold_no_headline')) probs.push(c + ':' + pn + ':hold flag mismatch'); if (hn && r.card.price_marker !== 'above') probs.push(c + ':' + pn + ':hold flag on a non-above marker'); }
       const k = r.card; if (!String(k.headline_ar || '').trim()) probs.push(c + ':' + pn + ':empty headline');
       if ((k.lines_ar || []).some((l: any) => typeof l === 'string' && !l.trim())) probs.push(c + ':' + pn + ':empty line');
-      // CCRS carries card_text_notes: the repair that replaced a typed 11.6 with a computed slot keeps a record of what
-      // it replaced, and that record's "kept" string is BY DESIGN the pre-fill text - it holds the slot itself. Nothing
-      // renders it (asserted by T10guard below), so the note is excluded here rather than the sweep being narrowed to
-      // the four printed fields: every other key of the card is still swept. If a surface ever starts reading the note,
-      // T10guard fails and this exclusion has to be revisited.
-      const swept: any = { ...k }; delete swept.card_text_notes;
-      if (/\{\{|\{\w+:\d|undefined|NaN/.test(JSON.stringify(swept))) probs.push(c + ':' + pn + ':leftover');
+      if (/\{\{|\{\w+:\d|undefined|NaN/.test(JSON.stringify(k))) probs.push(c + ':' + pn + ':leftover');
     }
-  }
-  { // the exclusion above is only honest while nothing reads the note
-    const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name === 'node_modules' || e.name === 'dist' ? [] : walk(d + '/' + e.name)) : /\.(tsx?|mts|jsx?|mjs)$/.test(e.name) ? [d + '/' + e.name] : []);
-    const readers = walk('.').filter(f => !f.endsWith('test_v55_templates.mts') && fs.readFileSync(f, 'utf8').includes('card_text_notes'));
-    t('T10guard: card_text_notes is excluded from the leftover sweep because no surface reads it', readers.length === 0, readers.slice(0, 5));
   }
   t('T10 all codes x 6 live positions (' + n + ' renders): no empty headline, no empty line, no leftover slot', probs.length === 0, probs.slice(0, 12).concat([String(probs.length)])); }
 { const syn = (close: number) => (M.fillTemplatePb({ range: { low: 10, base: 15, high: 20 }, price: 1, lines_ar: [] }, { templated: true, conditioned_sentences: 2, marker_at_template: 'above', bases: {}, fields: { headline_ar: '{{if:marker=above}}h{{/if}}', lines_ar: ['{{if:marker=above}}x{{/if}}', 'وعلى y', '{{if:marker=above}}وعلى z{{/if}} rest', 'keep و line'] } }, { status: 'normal', close, date: '2026-11-30' }, null, 10).card as any);
