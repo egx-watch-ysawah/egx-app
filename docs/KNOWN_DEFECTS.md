@@ -4,6 +4,38 @@ Written by the publisher, newest first. One entry per defect that is real, repro
 
 Every count in this file says whether it measured a page a reader sees or a renderer's output. They are not the same thing, and this file got that wrong once.
 
+## 2026-12-31 — SUGR's ex-FX base reproduces nothing and was never derived: UNRESOLVED, and the generator is upstream
+
+SUGR's assumption sentence printed «ربح السنة في حساب الربحية من غير فروق العملة (0.49 جنيه للسهم) ... حوالي 118 مرة»,
+and 0.49 x 142,198,075 = 69.7m. Nothing on the page or the card produces 69.7m: not the nine-month profit 185.2m, not
+the card's own basis (ex-FX 24.2m, annualised 32.3m, EPS 0.2269), not the statement's printed EPS 1.13, not the book
+value 19. The ratio to the card's basis is 2.16 and 2.16 is producible from nothing on either file, so the base is
+self-consistent - 69.7m reproduces the 118x, and the 118x reproduces the 1.0%-of-price clause - and sourceless.
+
+**The sentence is repaired and the input is not found. This entry stays open as UNRESOLVED, not fixed.** The multiple
+was dropped by `scripts/page_ratio_rule.py` (a base that reproduces nothing from the page's own figures does not
+print), so SUGR no longer shows a wrong multiple; it still shows the base, and the base is still unexplained.
+
+Two facts narrow it. First, 0.49 is in SUGR's page at its FIRST committed version, 3437abd, and is unchanged through
+every build since, so nothing recomputed it and nothing ever checked it - it is not drift and not a stale carry-forward
+from a figure that was later corrected. Second, 3437abd is a 1,732-file bulk import by the Instinct Agent on 28
+December, and no script in this repository writes `assumptions_ar`: `page_ratio_rule.py` rewrites numbers inside those
+sentences and never writes their words. **So the page generator that emitted 0.49 is upstream of this repository and we
+do not hold it.** That is the finding, and it is the same shape as the assumption sentences having no writer: a figure
+the app shows is produced by a process nothing here can inspect.
+
+**And the limit this establishes is worth more than the defect: some of the figures this app prints - on 228 pages -
+come from a process outside every tree we hold.** No check inside this repository can verify such a figure from first
+principles, because the statement, the field and the computation all live upstream. The only check that can work here
+is disagreement: a figure that does not reproduce from anything else the page or the card prints. That is exactly what
+caught SUGR - 0.49 produced 69.7m, which produced the 118x, which produced the 1.0%-of-price clause, and none of it
+reproduced from 185.2m, 24.2m, 32.3m, 0.2269, 1.13 or 19. So the next person should look upstream for the cause and
+should not spend another day looking in here for it; what belongs here is the disagreement check, which is now
+`period_findings()` and the rules beside it.
+
+What closes this entry: the field, read, or computation that produced 0.49, named with its source and its date - or a
+decision that the sentence's base is generated fresh from the statement each build rather than carried.
+
 ## 2026-12-25 — The check and the thing checked shared a blind spot: price_only_sync compared dates and never prices
 
 A card whose `price_date` already matched the store's bar date was treated as synchronised and skipped. A restatement
