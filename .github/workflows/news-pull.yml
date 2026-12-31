@@ -30,6 +30,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Record how this run was triggered, which slot it names, and when it fired
+        # AN EMPTY SLOT MUST BE NAMED, NOT LEFT BLANK (1 January 2027). GitHub records when a scheduled run happened and
+        # not when it was due: the REST run object carries created_at, run_started_at and updated_at and no scheduled_for,
+        # and one cron entry spans two hours (30 17,18 * * 0-4), so github.event.schedule names the entry and not the
+        # hour. On a workflow_dispatch it is empty because there was no slot at all - which is not the same thing as a
+        # slot that went missing, and a blank field would read as the second. So the line names the trigger, names an
+        # absent slot in words, and keeps the fire time, and every run carries all three from here on.
+        run: |
+          ev='${{ github.event_name }}'
+          sl='${{ github.event.schedule }}'
+          if [ "$ev" = 'workflow_dispatch' ]; then sl='none (manual run, no cron slot)'; fi
+          if [ "$ev" = 'schedule' ] && [ -z "$sl" ]; then sl='MISSING (a schedule event with no slot)'; fi
+          echo "fired trigger=$ev slot='$sl' run_id=${{ github.run_id }} run_number=${{ github.run_number }} attempt=${{ github.run_attempt }} fired_utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
