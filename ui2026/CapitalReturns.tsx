@@ -180,8 +180,15 @@ function FcfBar({ value, ocf, capex }: { value: number; ocf?: number | null; cap
         ))}
         <span className="cr-zero" aria-hidden="true" />
       </div>
+      {/* NO FIGURE WITHOUT THE WORD THAT SAYS WHAT IT IS (main, 31 December 2026). The bar printed 35,230,607 and
+          -56,583,215 under it with nothing naming them, so a reader who is not a specialist could not tell the
+          operating flow from the capital spending - which is the whole point of drawing the two limbs separately. The
+          words are the ones the bar's own caption already uses, so nothing new enters the card's vocabulary. */}
       {segs.length ? <div className="cr-seg-nums">{segs.map(p => (
-        <small key={p.k} dir="ltr" style={{ flex: '0 0 ' + (p.v / gross * 100).toFixed(2) + '%' }}>{num(p.raw)}</small>
+        <small key={p.k} dir="ltr" style={{ flex: '0 0 ' + (p.v / gross * 100).toFixed(2) + '%' }}>
+          <i className="cr-seg-lab" style={{ display: 'block', fontStyle: 'normal', direction: 'rtl', color: '#b4bac4', fontSize: 11 }}>{p.k === 'ocf' ? 'التشغيل' : 'الصرف الرأسمالي'}</i>
+          {num(p.raw)}
+        </small>
       ))}</div> : null}
       <span className={'cr-zero-lab ' + (neg ? 'cr-zr' : 'cr-zl')}>صفر</span>
     </div>
