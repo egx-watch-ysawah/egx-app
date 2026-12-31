@@ -27,7 +27,7 @@ const itemAr = (n: number) => n === 1 ? 'بند واحد' : n === 2 ? 'بندي�
 // A box that shows eight of fourteen disclosures stated two counts on one box: the title counted what it SHOWS
 // and the sentence inside counted what the pull READ. The title now says both - «8 إفصاحات من 14» - so a reader
 // stopping at the collapsed title meets the same fact the sentence carries. (main, 22 December 2026)
-const boxLine = (n: number, dateAr: string, words: (n: number) => string, none: string, total = 0, ageAr = '') => 'آخر الأخبار — ' + (n === 0 ? none : words(n) + (total > n ? ' من ' + total : '') + (dateAr ? '، آخرها ' + dateAr : '') + ageAr);
+const boxLine = (n: number, dateAr: string, words: (n: number) => string, none: string, total = 0, ageAr = '') => 'آخر الأخبار — ' + (n === 0 ? none : words(n) + (total > n ? ' من ' + total : '') + (dateAr ? (n === 1 ? '، آخره ' : '، آخرها ') + dateAr : '') + ageAr);
 
 // The sentence itself, exported so a test can pin it against a real page's numbers rather than describing it. Arabic
 // agreement matters here because the number is the whole point of the line: 1 and 2 take their own forms, 3-10 the
