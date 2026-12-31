@@ -104,7 +104,9 @@ function PeerBars({ bars }: { bars: { name: string; value: number; own?: boolean
   </div>;
 }
 
-function RowBlock({ r }: { r: Row }) {
+function RowBlock({ r, peerKeep }: { r: Row; peerKeep?: number[] | null }) {
+  const kept = peerKeep && peerKeep.length && r.peer_bars ? r.peer_bars.filter(function(b){ return peerKeep.some(function(v){ return Math.abs(Number(b.value) - v) < 0.005; }); }) : null;
+  const drawN = kept && kept.length ? kept.length : (typeof r.peer_drawn === 'number' ? r.peer_drawn : (r.peer_bars ? r.peer_bars.length : 0));
   return <div className="fc-row" data-face-row={r.key}>
     <div className="fc-line">
       <span className="fc-lab">{r.label}</span>
@@ -114,11 +116,11 @@ function RowBlock({ r }: { r: Row }) {
       <Arrow rec={{ why: { [r.key]: r.why } }} limb={r.key} />
     </div>
     {r.bar ? <PairBar bar={r.bar} /> : null}
-    {r.peer_bars ? <PeerBars bars={r.peer_bars} /> : null}
+    {r.peer_bars ? <PeerBars bars={peerKeep && peerKeep.length ? r.peer_bars.filter(function(b){ return peerKeep.some(function(v){ return Math.abs(Number(b.value) - v) < 0.005; }); }) : r.peer_bars} /> : null}
     {/* A ROW THE CARD HOLDS AND CANNOT DRAW IS SAID OUT LOUD, on the face as well as in the drawer (main, 30 December
         2026): how many peer rows the record holds and how many of them this face draws. Equal numbers are the line that
         makes the other case mean something. */}
-    {r.peer_bars && typeof r.peer_held === 'number' ? <div className="fc-note" data-peer-count="1">الكارت شايل {pcAr(r.peer_held)} مقارنة، وبيرسم {pcAr(typeof r.peer_drawn === 'number' ? r.peer_drawn : r.peer_bars.length)} منهم.</div> : null}
+    {r.peer_bars && typeof r.peer_held === 'number' ? <div className="fc-note" data-peer-count="1">الكارت شايل {pcAr(r.peer_held)} مقارنة، وبيرسم {pcAr(drawN)} منهم.</div> : null}
     <div className="fc-ben">{T(r.benefit)}</div>
   </div>;
 }
@@ -130,6 +132,19 @@ export function CardFace({ f, d, price, pdt, capRec, head, foot }: {
   const unit = uu && uu.ready ? uu.txt : '';
   const b = f.band;
   const holdNo = !!(d && d.hold_no_headline === true);
+  // THE LIST MUST BE THE PANEL THE NUMBER CAME FROM (31 December 2026). MASR prints «مضاعف الشركات اللي زيها 1.77»
+  // over a list of 19 peers, while the multiple is computed from the 11 whose books are dated; the other 8 are
+  // marked applied:false in the record. A reader counts the list and gets 19. So the bars are filtered to the peers
+  // that went into the number, and the count of the wider set stays in the record for the detail text. Cards whose
+  // peers carry no applied flag, or where every peer was applied, draw exactly what they drew before.
+  const peerKeep = (function(){
+    const ps = d && Array.isArray(d.peers) ? d.peers : null;
+    if (!ps || !ps.length) return null;
+    const off = ps.filter(function(x){ return x && x.applied === false; });
+    if (!off.length) return null;
+    const on = ps.filter(function(x){ return x && x.applied === true && typeof x.pb === 'number'; });
+    return on.length ? on.map(function(x){ return x.pb; }) : null;
+  })();
   // THE AXIS IS COMPUTED WHERE THE PRICE IS, NOT WHERE THE FACE WAS WRITTEN. A generated face carries the axis it was
   // built with, and a close that moves afterwards would put the marker outside the track - the one mark on this card a
   // reader takes without thinking. So the axis is derived from the bands and the price on screen every render, and the
@@ -190,7 +205,7 @@ export function CardFace({ f, d, price, pdt, capRec, head, foot }: {
       <div className="fc-ben" data-face-gap="1">{T(benefit)}</div>
       {b.note ? <div className="fc-note">{b.note}</div> : null}
     </div>}
-    {f.rows.map(r => <RowBlock key={r.key} r={r} />)}
+    {f.rows.map(r => <RowBlock key={r.key} r={r} peerKeep={r.key==='peers'?peerKeep:null} />)}
     {risk.length ? <div className="fc-chips" style={{ marginTop: 12 }}>
       {risk.map(c => <span className="fc-cell" key={c.key}>
         <span className={'fc-chip' + (c.tone === 'warn' ? ' w' : '')}>{c.text}</span>
