@@ -1,6 +1,7 @@
 import { fixBookRatio } from './cardtext';
 import { tdP } from './feed';
 import { DATA } from './data';
+import { arD } from './ui2026/StockStatus';
 import { studyPxText } from './ui2026/StudyPx';
 import React, { useEffect, useState } from 'react';
 
@@ -60,7 +61,12 @@ export function SourcedFair({ k }: { k: string }) {
   const vis = ts.filter(t => num(t.value)), vs: number[] = vis.map(t => t.value), hiddenN = ts.length - vis.length;
   const aOk = !!a && num(a.conservative) && num(a.optimistic);
   const bt = (vis.find(t => t.backtest_line && !/مكتوبة مرة واحدة/.test(t.backtest_line)) || {}).backtest_line;
-  const day = (d.as_of === '2026-11-25' ? '25 نوفمبر 2026' : d.as_of);
+  // THE DATE IS FORMATTED, NOT SPECIAL-CASED (main, 31 December 2026). This line carried the literal '2026-11-25' with
+  // its Arabic rendering beside it, so one record's as_of printed as a date and every other one printed as raw ISO.
+  // The record that carries 2026-11-25 is studies_rest/studies_rest/fair_value_sourced_six.json, which this component
+  // fetches, so the branch was not dead by data - it was one date's formatting baked into the code. Every as_of now
+  // goes through the app's own formatter.
+  const day = arD(d.as_of);
   return <div className="gd-fv fv6"><style>{FV6CSS}</style>
     <div className="q"><span>السعر التقريبي</span><span className="tg">تقديري · {day}</span></div>
     {s.price_label_ar ? <p className="ex" style={{ opacity: .85 }}>الأرقام دي محسوبة على سعر {s.price_label_ar}{num(s.price) ? <> (<bdi dir="ltr">{fx(s.price)}</bdi>)</> : null}، مش على سعر اليوم.</p> : null}
@@ -124,7 +130,12 @@ export function SixScen({ d, s }: { d: any; s: any }) {
   const ts: any[] = s.targets_experimental || [], an = s.analyst_reference || {}, a = s.aggregate;
   const vis = ts.filter(t => num(t.value)), vs: number[] = vis.map(t => t.value), hiddenN = ts.length - vis.length;
   const bt = (vis.find(t => t.backtest_line && !/مكتوبة مرة واحدة/.test(t.backtest_line)) || {}).backtest_line;
-  const day = (d.as_of === '2026-11-25' ? '25 نوفمبر 2026' : d.as_of);
+  // THE DATE IS FORMATTED, NOT SPECIAL-CASED (main, 31 December 2026). This line carried the literal '2026-11-25' with
+  // its Arabic rendering beside it, so one record's as_of printed as a date and every other one printed as raw ISO.
+  // The record that carries 2026-11-25 is studies_rest/studies_rest/fair_value_sourced_six.json, which this component
+  // fetches, so the branch was not dead by data - it was one date's formatting baked into the code. Every as_of now
+  // goes through the app's own formatter.
+  const day = arD(d.as_of);
   return <>
     <hr />
     <div className="q"><span>{d.scenarios_heading_ar || 'السيناريوهات (تجريبي)'}</span><span className="tg">تجريبي · {day}</span></div>

@@ -37,6 +37,13 @@ const fx3 = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 3,
 const MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const dlong = (iso?: string) => { const a = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return a ? +a[3] + ' ' + MON[+a[2] - 1] + ' ' + a[1] : ''; };
 // Facts the ledger does not carry as fields, taken from the ledger commit (1 Dec 2026 13:08 EET, before the 14:30 close). Only this entry.
+// A TYPED DATE, NAMED AS ONE (main, 31 December 2026). This map gives MEPA's open entry the session its 20-session count
+// starts from, keyed by ledger id and read only at the line below. It prints nowhere: the component that holds it,
+// LegacyRangeLine via RangeLine, is mounted by FairSix, and MEPA's served page renders no part of it - checked on the
+// live page on 31 December 2026, DOM and text, no «العد من جلسة» and no «1 ديسمبر 2026» anywhere in it. Left in place
+// rather than deleted because deleting it would also delete the clause's only record of what it was for; the honest
+// replacement is a count_from field on the ledger entry, written by whoever writes the ledger, and the clause reading
+// that instead of this map.
 const PLACED_BEFORE_CLOSE: Record<string, string> = { 'MEPA@2026-12-01-v2': '2026-12-01' };
 const POS: Record<string, string> = { inside: 'جوه النطاق', above: 'فوق النطاق', below: 'تحت النطاق' };
 const card: React.CSSProperties = { background: '#111822', color: '#e6e9ee', border: '1px solid #1e252f', borderRadius: 14, padding: 14, margin: '12px 0' };

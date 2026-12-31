@@ -39,13 +39,25 @@ export function Market() {
     </div>;
 }
 
+// THE COVERAGE DATE IS THE APP'S, NOT ONE STOCK'S (main, 31 December 2026). This line printed DATA.stocks.MASR.date as
+// "the last complete close the app holds": MASR is one of the six stocks in the bundle and one of the 228 the app shows,
+// and it stands here for all of them - right today only because that stock happens to sit on the session date, wrong the
+// day it lags or drops out, on the page whose whole job is to state the app's limits. Taken from the bundle's own as_of,
+// and from the population behind it when the bundle carries none.
+const covDate = (() => {
+    const asof = DATA && DATA.asof ? String(DATA.asof) : '';
+    if (asof) return asof;
+    const ds = Object.values(DATA && DATA.stocks ? DATA.stocks : {}).map((x: any) => String((x || {}).date || '')).filter(Boolean).sort();
+    return ds.length ? ds[ds.length - 1] : '';
+})();
+
 export function About() {
     return <div className="eg-pad eg-in">
         <h2 className="eg-h">عن التطبيق وحدوده</h2>
         <p className="eg-note eg-warn">أداة مراقبة مش ضمان ربح، ومش هتسبق السوق بشكل مضمون. التجربة على الماضي ما طلعتش بقاعدة بسيطة ليها ميزة ثابتة على الأسهم اللي اتجربت.</p>
         <h3 className="eg-h3">حدود البيانات</h3>
         <ul className="eg-ul">
-            <li>أسعار مجانية من مصدر واحد لحد آخر إقفال كامل (<L>{DATA.stocks.MASR.date}</L>). التطبيق بيتحدث تلقائيًا كل يوم بعد الإقفال، ولو المصدر المجاني معداش بيفضل على آخر بيانات سليمة.</li>
+            <li>أسعار مجانية من مصدر واحد لحد آخر إقفال كامل (<L>{covDate}</L>). التطبيق بيتحدث تلقائيًا كل يوم بعد الإقفال، ولو المصدر المجاني معداش بيفضل على آخر بيانات سليمة.</li>
             <li>الشاشة دي بتستخدم إقفال يومي، ومبتعرضش أسعار اللحظة.</li>
             <li>الفريمات يومي وأسبوعي وشهري بس، لأن المصدر المجاني إقفال يومي (مفيش داخل اليوم).</li>
             <li>المؤشرات (المتوسطات وRSI ومؤشر الزخم (ماكد) وبولينجر وADX وATR) بتتحسب جوه التطبيق، وكل واحد فيه زرار "اشرحلي".</li>
