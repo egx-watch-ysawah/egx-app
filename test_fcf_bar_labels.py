@@ -2,7 +2,8 @@
 """test_fcf_bar_labels.py: the two limbs of the free-cash-flow bar say which is which.
 
 The bar draws operating cash flow and capital spending end to end from zero and printed their figures under it with
-nothing naming them - 35,230,607 and -56,583,215 on ADCI - so a reader who is not a specialist could not tell the
+nothing naming them - the record's fcf.ocf and fcf.capex, which on ADCI read 35,230,607 and -56,583,215 when this was
+written and move with the record - so a reader who is not a specialist could not tell the
 operating flow from the capex, which is the reason for drawing two limbs rather than one number (main, 31 December
 2026).
 

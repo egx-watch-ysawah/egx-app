@@ -3,7 +3,7 @@
 
 THE FAULT THIS EXISTS FOR, 27 December 2026. The news pull writes two fields on every page: news_age_sessions (how
 many trading sessions the newest disclosure has survived) and news_age_until (the session it counted to). Run 82, at
-07:19 that morning, counted to the day's own session, which had not opened yet: 226 pages printed one session too
+07:19 that morning, counted to the day's own session, which had not opened yet: every page printed one session too
 many and named a close that did not exist. The first correction stopped at the 10:00 open and would have written the
 same number again from 10:00 until the 15:30 settlement. No check in the tree read the field, so six green checks
 passed through it twice before anyone looked.

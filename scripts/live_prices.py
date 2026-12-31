@@ -160,8 +160,8 @@ def main():
         if ut: stamp.update(ut=int(ut), date=datetime.fromtimestamp(ut, timezone.utc).astimezone(now_cairo().tzinfo).strftime('%Y-%m-%d'))
         if stamp.get('date') and stamp['date'] != today and abs(chg) < 1e-9:
             # THE EARLY GATE IS THE ONE THAT HOLDS (main, 23 December 2026). It held on the stamp's date alone while its
-            # comment said "before today and the change is zero", and that disagreement is what kept 166 of 228 codes
-            # off the page at 10:21: TradingView's update_time lags the data and moves backwards, so MASR was held with
+            # comment said "before today and the change is zero", and that disagreement is what kept 166 codes off the
+            # page at 10:21: TradingView's update_time lags the data and moves backwards, so MASR was held with
             # 52,512 shares traded. The cheap early hold now needs BOTH: a stale stamp and no move on the feed's own
             # change. A row that moved goes on to the real judgement below, where the change is recomputed against OUR
             # reference close and a row still sitting on yesterday's close is held there.
@@ -244,7 +244,7 @@ def main():
         if stamp.get('date') and stamp['date'] != today:
             # A STALE STAMP IS NOT EVIDENCE OF A STALE PRICE (main, 23 December 2026). This gate held on the stamp's date
             # alone while its own comment said date AND zero change, and the two disagreed for a whole session: on 23
-            # December 166 of 228 codes were held at 10:21, including MASR with 52,512 shares traded, because
+            # December 166 codes were held at 10:21, including MASR with 52,512 shares traded, because
             # TradingView's update_time column still carried 22 December - the stamp even moves backwards (AALR printed
             # at 10:01 was stamped 22 December 15:24 an hour later). The stamp is not a freshness signal for this feed;
             # the price is. So the row publishes when the change the card prints is not zero - recomputed against our

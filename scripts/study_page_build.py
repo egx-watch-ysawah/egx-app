@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # ONE-OFF IMPORT, NOT YET WIRED. This is the page builder as it stood in the publisher's workspace on
-# 11 December 2026, imported into the repo verbatim on 19 December so that 226 pages stop depending on a
+# 11 December 2026, imported into the repo verbatim on 19 December so that the pages stop depending on a
 # script with no version control. It has no caller because the specs it eats are not in the repo yet: the
 # change that lands the spec directory also wires this script and deletes this marker. Until then
 # --selftest is the only thing CI can run against it.

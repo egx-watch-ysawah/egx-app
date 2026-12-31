@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """test_legacy_signal_off_card.py: the old-engine signal line is off the card and its data is still in the store.
 
-six_signal is a legacy field carried on six of 225 codes - his six holdings - copied unchanged from data.json by
+six_signal is a legacy field carried on six of the codes the store index carries - his six holdings - copied unchanged
+from data.json by
 scripts/store_index.mjs on data.json's bars rather than the store's, and the card had to warn the reader of that in
 prose. A field on six codes that needs a disclaimer is not worth a line on a card that already carries شرارة and
 الإشارات on a stated basis (main, 31 December 2026).

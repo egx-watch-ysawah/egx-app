@@ -3,8 +3,9 @@
 
 WHY THIS EXISTS (main, 27 December 2026, spec from pod10). pages_price_sync writes the price it prints from the store's
 last confirmed bar, while the cards it also consults are only as fresh as the last reprice. On 27 December 2026 the store
-held a completed session for the 27th and every card still printed the 24th, so the writer would have rewritten 202 of
-226 pages to a close no card carried - and every gate would have gone green doing it: the page checker compares a page
+held a completed session for the 27th and every card still printed the 24th, so the writer would have rewritten almost
+all the pages the ready list carried - 202 of them - to a close no card carried, and every gate would have gone green
+doing it: the page checker compares a page
 to the store, the card gate compares a card to its own price, and nothing in the chain compared a page to its card. This
 gate is that missing comparison, and it runs before the writer rather than after it, because a step that cannot be
 trusted to write must not write.

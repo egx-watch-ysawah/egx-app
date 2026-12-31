@@ -224,7 +224,8 @@ def period_findings(page, code):
                 sentence must say nine months; `proposed` is the sentence with the word changed;
       drop    - the base does not reproduce from any figure the page prints, so neither the base nor its period is
                 derivable and the multiple must not print unlabelled.
-    The population was measured at two sentences in 227 pages, which is why this is a rule and not an edit.
+    The population was measured at two sentences across the pages the ready list carried when this was written,
+    which is why this is a rule and not an edit.
     """
     out = []
     shares, stated = page_basis(page)

@@ -2,9 +2,10 @@
 """market_assumption_note.py [ROOT] [--write] [--check] [--record FILE]: the writer for
 stocks.<CODE>.market_assumption.note_ar, and the record of what it changed.
 
-WHY (main, 28 December 2026). 119 of 227 pages carry a note_ar that nothing in this repo writes. It is a sentence with
+WHY (main, 28 December 2026). Pages carry a note_ar that nothing in this repo writes - 119 of the pages the ready
+list carried when this was written. It is a sentence with
 numbers baked into it - the price, the base case, the best case and the percentages between them - so it can only rot.
-It has already rotted: on 33 of the 119 the best-case number in the note is not a case the page computes, and on the
+It has already rotted: on 33 of those the best-case number in the note is not a case the page computes, and on the
 two main read by hand it contradicts the page's own words in the same block (ATQA: the note says 0.50, the page says
 0.96 belongs to the printed-profit stress family; EHDR: the note says 0.46, the page's case is 0.67).
 

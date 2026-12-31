@@ -576,7 +576,7 @@ def main():
                     % (len(skipped_notes), ', '.join('%s (%d found)' % (c, n) for c, n in skipped_notes)))
             print(line, file=sys.stderr)
             summary(line)
-        # Every page file is either written or named with a reason. "215 of 226" on its own was the
+        # Every page file is either written or named with a reason. A bare count on its own was the
         # fault: a page the run declines silently reads exactly like a page with nothing to say.
         by_reason = {}
         for reason, code in skipped:
@@ -655,7 +655,7 @@ def main():
                   % (feed_newest.date().isoformat(), cutoff.isoformat()), file=sys.stderr)
             return 4
     # A probe that fails costs its own page and nothing else. Until 20 December 2026 this returned here,
-    # before the writer, so two timed-out probes out of 226 pages threw away 224 pages that had already been
+    # before the writer, so two timed-out probes threw away every page that had already been
     # built and every page went stale for as long as the egress kept flaking. The guard's promise is that no
     # page is dropped without being said; it is not that a page must be dropped. The failed pages are named in
     # the accounting line below, are never written, and the run still ends red.

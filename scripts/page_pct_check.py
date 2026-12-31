@@ -108,8 +108,9 @@ def check_page(path):
                 bad.append({'reason': 'stale_words', 'value': high, 'printed': printed, 'expected': exp,
                             'price': price, 'sentence': s[:200]})
     # ONE PAIR, AND THE RANGE IS INSIDE ITS OWN BRACKET (main, 30 December 2026). The pass above needs two or more pairs
-    # in one sentence, so «السعر 97.02 جنيه فوق نطاق القيمة كله (39.8 إلى 62.8) بحوالي 55%» was never read. On the 227
-    # pages there are 35 parenthesised price-over-base percentages: 30 sit in sentences with two or more pairs, 5 sit in
+    # in one sentence, so «السعر 97.02 جنيه فوق نطاق القيمة كله (39.8 إلى 62.8) بحوالي 55%» was never read. Across the
+    # pages the ready list carried when this was written there are 35 parenthesised price-over-base percentages: 30 sit
+    # in sentences with two or more pairs, 5 sit in
     # sentences with exactly one. The base is the end the sentence points at - high when the price is above the range,
     # low when it is below - and it is only taken when the range sits INSIDE the bracket the percentage follows, so a
     # sentence whose «بحوالي 60%» is a price-to-book figure beside an unrelated bracket is not read as a range distance.

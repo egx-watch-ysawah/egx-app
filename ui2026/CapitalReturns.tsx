@@ -180,8 +180,9 @@ function FcfBar({ value, ocf, capex }: { value: number; ocf?: number | null; cap
         ))}
         <span className="cr-zero" aria-hidden="true" />
       </div>
-      {/* NO FIGURE WITHOUT THE WORD THAT SAYS WHAT IT IS (main, 31 December 2026). The bar printed 35,230,607 and
-          -56,583,215 under it with nothing naming them, so a reader who is not a specialist could not tell the
+      {/* NO FIGURE WITHOUT THE WORD THAT SAYS WHAT IT IS (main, 31 December 2026). The bar printed the record's own
+          fcf.ocf and fcf.capex figures under it - ADCI's read 35,230,607 and -56,583,215 when this was written, and
+          they move with the record - with nothing naming them, so a reader who is not a specialist could not tell the
           operating flow from the capital spending - which is the whole point of drawing the two limbs separately. The
           words are the ones the bar's own caption already uses, so nothing new enters the card's vocabulary. */}
       {segs.length ? <div className="cr-seg-nums">{segs.map(p => (

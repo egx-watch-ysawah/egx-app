@@ -6,7 +6,8 @@ the record has no entry, which is silent, and silence is the fault this site kee
 checked here, at publish time, instead of being left to the renderer to hide.
 
 TWO COUNTS, NEVER MERGED (main, 28 December 2026):
-  NOT_OPTED  the record carries no `why` object at all. The page has not started. Expected while the 226 are swept.
+  NOT_OPTED  the record carries no `why` object at all. The page has not started. Expected while the pages the
+             ready list carries are swept.
   MISSING    the record carries `why` and a printed number has no entry, or an entry that is not three short lines
              plus three full ones. This one means something broke, because the page opted in and still lost a number.
 A page with no `why` object does not publish, but it is counted apart so that a page slipping through cannot hide
