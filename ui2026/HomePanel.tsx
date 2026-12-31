@@ -1,7 +1,7 @@
 import { getIndex } from '../sharedidx';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { fetchEgx30Q } from '../egx30';
+import { fetchEgx30Q, EGX30_URL } from '../egx30';
 import { inSessionNow, marketOpenNow, CLOSE_SETTLED, baseCloseDate, lastPricedDate } from '../feed';
 import { xHome } from './Explain';
 import { PrelimTag } from '../prelim';
@@ -39,12 +39,17 @@ export function HomePanel() {
   const [stat, setStat] = useState<any>(null); // static indices.json, read on its own so the live egx30 quote never drops indices.egx70
   useEffect(() => { let on = true; const go = () => fetch(INDICES_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(x => { if (on) { if (x) setStat(x); setStatDone(true); } }); go(); window.addEventListener('egx-refresh', go); const tm = setInterval(() => { if (document.visibilityState === 'visible' && inSessionNow()) go(); }, 60000); return () => { on = false; clearInterval(tm); window.removeEventListener('egx-refresh', go); }; }, []);
   const [ind, setInd] = useState<any>(() => { try { return JSON.parse(localStorage.getItem('egx-indices-v1') || 'null'); } catch { return null; } });
+  // THE SCANNER'S OWN TICK PER INDEX, kept apart from every file stamp (main, 31 December 2026). egx30_level.json carries
+  // as_of per index - the scanner's tick for that index - and the cards printed the block file's read stamp under the words
+  // "last change" instead, which overstated freshness by about half an hour on the two cards a reader looks at first.
+  const [lvAs, setLvAs] = useState<{ e30: string; e70: string }>({ e30: '', e70: '' });
   useEffect(() => {
     let on = true;
     getIndex().then(x => on && setIx(x || { err: true }));
     const save = (x: any) => { if (!on || !x || !x.indices) return; setInd(x); try { localStorage.setItem('egx-indices-v1', JSON.stringify(x)); } catch { /* ignore */ } };
     // Same sources and order as the EGX 30 page: live quote first, then the published indices.json.
     fetchEgx30Q().then(q => {
+      if (q && typeof q.as_of === 'string' && q.as_of) setLvAs(v => ({ ...v, e30: q.as_of }));
       const k = q && q.quote;
       if (!k || !(k.value > 0) || !Number.isFinite(k.changePercent) || !k.timestamp) return Promise.reject();
       save({ indices: { egx30: { name: 'EGX 30', close: k.value, chg: k.changePercent, chg_abs: k.change, fetched_at_utc: k.timestamp, source: 'TradingView, delayed 15 min, single source' } }, fetched_at_utc: k.timestamp });
@@ -57,6 +62,17 @@ export function HomePanel() {
         setInd({ indices: { egx30: { name: 'EGX 30', close: e.close, chg: e.chg_pct, chg_abs: e.chg_abs } }, last_close: String(l.session_date), lc_status: e.status });
       });
     }));
+    // THE TICK IS READ STRAIGHT FROM THE FILE, WITHOUT THE QUOTE'S FRESHNESS GATE (main, 31 December 2026). fetchLevelQ
+    // rejects a level whose tick is more than twenty minutes old, and the scanner's own tick sits about thirty minutes
+    // behind our read - so the one call that carries the tick was exactly the one that refused to return it, and the card
+    // fell back to the block file's read stamp. A tick is a fact about when the scanner last updated this index; it does
+    // not stop being that fact when it is old, and printing it is how a reader sees the index is behind.
+    fetch(EGX30_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(j => {
+      const g = (k: string) => (j && j.indices && j.indices[k] && typeof j.indices[k].as_of === 'string' ? j.indices[k].as_of : '');
+      if (!on || !j) return;
+      const e30 = g('EGX30'), e70 = g('EGX70EWI');
+      if (e30 || e70) setLvAs(v => ({ e30: e30 || v.e30, e70: e70 || v.e70 }));
+    });
     return () => { on = false; };
   }, []);
   // One shared price layer: in session, every row the store has a verified price and change for is live (N of M); the rest are left out, never mixed in as close rows.
@@ -120,13 +136,13 @@ export function HomePanel() {
       const fkOk = !!fk && fin(fk.close) && !!date && String(fk.date).slice(0, 10) >= String(date).slice(0, 10);
       const e70c = fkOk ? { close: fk.close, chg: fk.chg, chg_abs: fk.chg_abs, date: fk.date, fetched_at_utc: fk.fetched_at_utc } : li && fin(li.close) ? { close: li.close, chg: li.chg_pct, chg_abs: li.chg_abs, date: lc.session_date } : null;
       // Shown when its own date is the latest session date or newer (a live intraday value carries today's date and is labelled with it). An older date or no block: "لسه مش واصل".
-      const e70x = e70c && date && String(e70c.date).slice(0, 10) >= String(date).slice(0, 10) ? { ...e70c, source: fkOk ? fk.source : undefined } : null;
+      const e70x = e70c && date && String(e70c.date).slice(0, 10) >= String(date).slice(0, 10) ? { ...e70c, source: fkOk ? fk.source : undefined, as_of: lvAs.e70 } : null;
       // EGX 30 has no session date of its own: label it with its own fetch stamp (indices.egx30.fetched_at_utc, Cairo), so it never looks fresher than it is. Last-close fallback uses the session date.
       // EGX 30: the feed block indices.egx30 {close, chg, chg_abs, date, source, fetched_at_utc} wins when its date is the latest session date or newer. Otherwise the old chain (live quote or the last close).
       const b30 = stat && stat.indices && stat.indices.egx30;
       const e30b = b30 && fin(b30.close) && fin(b30.chg) && b30.date && date && String(b30.date).slice(0, 10) >= String(date).slice(0, 10) ? b30 : null;
       const useB = !!e30b && !(q && q.fetched_at_utc && e30b.fetched_at_utc && +new Date(q.fetched_at_utc) > +new Date(e30b.fetched_at_utc)); // the newer of the published block and the live quote, so Home never shows an older EGX 30 time than the EGX 30 page
-      const q30 = useB ? e30b : q;
+      const q30 = useB ? { ...e30b, as_of: lvAs.e30 } : { ...(q || {}), as_of: lvAs.e30 };
       const dt = (useB ? String(e30b.date).slice(8, 10) + '/' + String(e30b.date).slice(5, 7) + '/' + String(e30b.date).slice(0, 4) : '') || (q && q.fetched_at_utc ? cairoDate(q.fetched_at_utc) : '') || (ind && ind.fetched_at_utc ? cairoDate(ind.fetched_at_utc) : '') || (ind && ind.last_close ? dmy(String(ind.last_close)) : '');
       const todayD = cairoDate(new Date().toISOString());
       const e30Close = !(dt && dt === todayD && inSessionNow());
@@ -155,7 +171,27 @@ export function HomePanel() {
           {tiny ? <span style={{ color: '#b4bac4', fontSize: 13 }}><span style={{ display: 'block' }}>{c < 0 ? 'ناقص ' : 'زائد '}<bdi dir="ltr">{fin(x.chg_abs) ? Math.abs(x.chg_abs).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : ''}</bdi> نقطة</span><span style={{ display: 'block', whiteSpace: 'nowrap' }}>أقل من <bdi dir="ltr">0.01%</bdi></span></span>
             : Math.abs(c) < 0.005 ? <span className="f" dir="ltr" style={{ color: '#b4bac4' }}>0.00%</span>
             : <span className={c >= 0 ? 'u' : 'd'} dir="ltr">{c >= 0 ? '▲ +' : '▼ -'}{Math.abs(c).toFixed(2)}%</span>}
-          {tiny ? null : pts(x.chg_abs)}{pre !== '' ? <small style={{ color: '#b4bac4', fontSize: 11.5 }}>مش لحظي</small> : null}{srcAr(x.source) ? <small style={{ color: '#b4bac4', fontSize: 11.5 }}>{srcAr(x.source)}{tmS(x.fetched_at_utc) ? <> · {pre === 'آخر قيمة ' ? 'آخر قيمة' : rd ? 'آخر تغيير' : 'آخر تحديث'} <bdi dir="ltr">{tmS(x.fetched_at_utc)}</bdi>{rd && tmS(rd) ? <>، آخر قراءة <bdi dir="ltr">{tmS(rd)}</bdi>{(() => { const ra = ageMin(String(rd)); return ra === null ? null : <>، بقالها حوالي {Math.round(ra)} دقيقة</>; })()}</> : null}{beforeClose ? ' (قبل الإقفال)' : ''}</> : null}</small> : null}<p className="chp-x">{line}</p></div>;
+          {tiny ? null : pts(x.chg_abs)}{pre !== '' ? <small style={{ color: '#b4bac4', fontSize: 11.5 }}>مش لحظي</small> : null}{srcAr(x.source) ? <small style={{ color: '#b4bac4', fontSize: 11.5 }}>{srcAr(x.source)}{(() => {
+            // «آخر تغيير» IS THE INDEX'S OWN SCANNER TICK, NOT OUR READ (main, 31 December 2026). The card printed the file's
+            // read stamp under the words "last change" and overstated the index's freshness by about half an hour on the two
+            // cards a reader looks at first: egx30_level.json was read at 13:22 while the scanner's own tick was 12:52:59 for
+            // EGX30 and 12:48:03 for EGX70EWI. The per-index tick is in the file (as_of, with scanner_update_time the same
+            // instant in epoch), so the change line reads it and the read line keeps the file's own stamp: two true
+            // statements instead of one true and one false. The file's own note explains why the tick is earlier: the scanner
+            // runs about fifteen minutes behind and its indices tick less often than that.
+            const own = (x && typeof (x as any).as_of === 'string' && (x as any).as_of)
+              || (x && typeof (x as any).scanner_update_time === 'number' && (x as any).scanner_update_time > 0 ? new Date((x as any).scanner_update_time * 1000).toISOString() : '');
+            const chgAt = own || (x && x.fetched_at_utc) || '';
+            const readAt = (x && x.fetched_at_utc) || rd || '';
+            if (!tmS(chgAt) && !tmS(readAt)) return null;
+            // THE AGE BELONGS TO THE CHANGE, NOT TO THE READ (main, 31 December 2026). With the change stamp now the index's
+            // own tick and the read stamp ours, an age printed after the read would answer the wrong question: the card read
+            // «آخر تغيير 12:52، آخر قراءة 13:22، بقالها حوالي 5 دقيقة», where the five minutes is how long ago WE looked and
+            // the index itself had stood still for thirty-five. The age now follows the change it describes, and the read
+            // stamp is printed last without one, because when we looked is not a fact about the market.
+            const ca = ageMin(String(chgAt));
+            return <> · {pre === 'آخر قيمة ' ? 'آخر قيمة' : 'آخر تغيير'} <bdi dir="ltr">{tmS(chgAt)}</bdi>{ca === null ? null : <>، بقالها حوالي {Math.round(ca)} دقيقة</>}{tmS(readAt) ? <> · آخر قراءة <bdi dir="ltr">{tmS(readAt)}</bdi></> : null}{beforeClose ? ' (قبل الإقفال)' : ''}</>;
+          })()}</small> : null}<p className="chp-x">{line}</p></div>;
       };
       return <><PriceStale live={lpf} ready={ready} idxDates={[valueDay(e30b ? e30b.date : (q && q.date ? String(q.date).slice(0, 10) : undefined), e30b ? (e30b.ut || e30b.fetched_at_utc) : (q ? (q.ut || q.fetched_at_utc) : undefined)),valueDay(e70x ? e70x.date : (li && lc ? lc.session_date : undefined), e70x ? (e70x.ut || e70x.fetched_at_utc) : (lc ? lc.session_date : undefined))]} /><div className="hp-ix2">
         <Half nm="EGX 30" x={q30} pre={e30Close ? 'إغلاق ' : ''} rd={useB && e30b && stat && typeof stat.written_at_utc === 'string' ? stat.written_at_utc : ''} line={e30Close && dt && q30 && q30.fetched_at_utc && !isCloseStamp(q30.fetched_at_utc) ? 'ده آخر رقم وصل للمؤشر، قبل الإقفال، مش إقفال الجلسة. التفاصيل في تاب EGX 30.' : e30Close && dt ? <>آخر إغلاق لـ<bdi dir="ltr">EGX30</bdi> هو <bdi dir="ltr">{sh(dt)}</bdi>. الرقم اللحظي في تاب EGX 30.</> : 'بيلخص حركة أكبر 30 سهم.'} />

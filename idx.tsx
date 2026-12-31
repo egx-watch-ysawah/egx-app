@@ -154,11 +154,22 @@ function IndexSummary({ which, lvl }: { which: 'egx30' | 'egx70'; lvl?: { ms: nu
   // In session, a card whose stamp is not today is showing a previous close: say so, so nobody reads a dated level as today's (QA 7 Dec 2026).
   const isTodayCairo = (iso: string) => { try { const f = (t: Date) => t.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo' }); return f(new Date(iso)) === f(new Date()); } catch { return true; } };
   const fa: string = (x && x.fetched_at_utc) || j.fetched_at_utc || '';
+  // «آخر تغيير» IS THE INDEX'S OWN SCANNER TICK, NOT OUR READ (main, 31 December 2026). The card printed the file's read
+  // stamp under the words "last change", overstating the index's freshness by about half an hour on the two cards a reader
+  // looks at first: egx30_level.json was read at 13:22 while the scanner's own tick for EGX30 was 12:52:59 and for
+  // EGX70EWI 12:48:03. The per-index tick is in the file - as_of, with scanner_update_time the same instant in epoch - so
+  // the change line reads it and the read line keeps the file's own stamp: two true statements instead of one true and one
+  // false. The note in the file says why the tick sits earlier: the scanner runs about fifteen minutes behind and its
+  // indices tick less often than that, so the tick is at or before our read and never after the close.
+  const ownIso: string = (x && typeof x.as_of === 'string' && x.as_of)
+    || (x && typeof x.scanner_update_time === 'number' && x.scanner_update_time > 0 ? new Date(x.scanner_update_time * 1000).toISOString() : '');
   // The level read's own read stamp (egx30_level.json fetched_at_utc), and the block file's read stamp: printed next to the stamp that is only a change or only the source's tick.
   const lvRd = hasLv && lvl && lvl.q && typeof lvl.q.file_at === 'string' && lvl.q.file_at ? ft(lvl.q.file_at, true) : '';
   const rAt0 = (() => { const w = j && typeof j.written_at_utc === 'string' ? new Date(j.written_at_utc) : null; if (!w || isNaN(+w)) return ''; try { return w.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }) + ' ' + w.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); } catch { return ''; } })();
+  // The read stamp, kept apart from the change stamp: this one is honestly ours, and the card says so.
+  const rAt = (() => { try { const dt = new Date(fa); if (isNaN(+dt)) return ''; return dt.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); } catch { return ''; } })();
   let at = '';
-  try { const dt = new Date(fa); if (isNaN(+dt)) throw new Error('bad stamp'); const o: any = { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }; const t = dt.toLocaleTimeString('en-GB', o); const d = dt.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); at = t + ' ' + d; } catch { /* ignore */ }
+  try { const dt = new Date(ownIso || fa); if (isNaN(+dt)) throw new Error('bad stamp'); const o: any = { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }; const t = dt.toLocaleTimeString('en-GB', o); const d = dt.toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' }); at = t + ' ' + d; } catch { /* ignore */ }
   return <section className="hb ixs" aria-label={'مؤشر ' + x.name}>
     <div className="hb-top">
       <small>{which === 'egx30' ? 'مؤشر EGX 30' : 'مؤشر EGX 70 (متساوي الأوزان)'}</small>
@@ -166,7 +177,7 @@ function IndexSummary({ which, lvl }: { which: 'egx30' | 'egx70'; lvl?: { ms: nu
       <div className={'hb-day ' + cls} dir="ltr">{Number.isFinite(x.chg_abs) ? <span>{sg(x.chg_abs, 1)}</span> : null}<span>{up ? '▲' : '▼'} {sg(x.chg, 2)}%</span></div>
       <p className="ixs-s">{closed && lastSess ? (up ? 'المؤشر طالع ' : 'المؤشر نازل ') + (beforeClose0 ? 'في آخر قيمة وصلتنا ' : 'في آخر جلسة ') + '(' + lastSess + ')' : up ? 'المؤشر طالع النهارده' : 'المؤشر نازل النهارده'}</p>
       {closed && lastSess ? <p className="ixs-t">{beforeClose0 ? 'آخر قيمة قبل الإقفال، مش إقفال الجلسة' : 'إقفال آخر جلسة'} (<bdi dir="ltr">{lastSess}</bdi>)</p> : j.live ? <><p className="ixs-t">{hasLv ? <>آخر تحديث من المصدر <bdi dir="ltr">{ft(j.loaded_at, true)}</bdi>{lvRd ? <>، آخر قراءة <bdi dir="ltr">{lvRd}</bdi></> : null}</> : <>آخر قراءة <bdi dir="ltr">{ft(j.loaded_at, true)}</bdi></>}. المصدر بيعلن إن الرقم متأخر حوالي {Math.round((j.delay_s || 900) / 60)} دقيقة، مش لحظي.</p><p className="ixs-t">TradingView، متأخر {Math.round((j.delay_s || 900) / 60)} دقيقة</p></>
-        : <><p className="ixs-t">{at && <>آخر تغيير <bdi dir="ltr">{at}</bdi>{rAt0 ? <>، آخر قراءة <bdi dir="ltr">{rAt0}</bdi></> : null} · </>}{stampNote(fa)}</p>{!closed && fa && !isTodayCairo(fa) ? <p className="ixs-t">المؤشر لسه ماجالهوش تيك من مصدره النهاردة، فالرقم اللي فوق إقفال سابق مش حركة النهاردة.</p> : null}</>}
+        : <><p className="ixs-t">{at && <>آخر تغيير <bdi dir="ltr">{at}</bdi>{rAt ? <>، آخر قراءة <bdi dir="ltr">{rAt}</bdi></> : null} · </>}{stampNote(fa)}</p>{!closed && fa && !isTodayCairo(fa) ? <p className="ixs-t">المؤشر لسه ماجالهوش تيك من مصدره النهاردة، فالرقم اللي فوق إقفال سابق مش حركة النهاردة.</p> : null}</>}
       {hasLv && lvl && lvl.q ? (() => { const ln = levelNotAClose(lvl.q); return ln ? <p className="ixs-t" data-level-not-close="1">{ln}</p> : null; })() : null}
       {srcBlocked ? <p className="ixs-t" data-source-blocked="1">بيانات البورصة واقفة{srcBlocked.since ? ' من ' + srcBlocked.since : ''}{srcBlocked.reason ? ': ' + srcBlocked.reason : ''}. المؤشر بيتقرأ من TradingView بس.</p> : null}
     </div>
