@@ -44,7 +44,7 @@ export function guard(k: string, price: number, feedPrev: number | undefined, re
   if (r !== 'ok' && !warned.has(k + r)) { warned.add(k + r); console.warn('live row rejected', k, r, { price, feedPrev, ref }); }
   return r;
 }
-export type LiveQ = { tvb?: boolean; snap?: boolean; snapAt?: string; preClose?: boolean; bd?: string; ts?: string; price: number; ch: number | null; ab: number | null; src: string; at: string; hold: boolean; stale: boolean; oc: number | null; over?: boolean; np?: boolean; lt?: boolean; mp?: boolean; nt?: boolean; ut?: number }; // ut: the row's own update stamp, when the file carries one // nt: today's price with no announced time (the writer dated it from evidence, not from a feed stamp)
+export type LiveQ = { tvb?: boolean; snap?: boolean; snapAt?: string; preClose?: boolean; bd?: string; ts?: string; price: number; ch: number | null; ab: number | null; src: string; at: string; hold: boolean; stale: boolean; oc: number | null; over?: boolean; np?: boolean; lt?: boolean; mp?: boolean; nt?: boolean; ut?: number; stu?: boolean }; // stu: the price moved between our files while the stamp stood still, so the stamp is not this row's price time // ut: the row's own update stamp, when the file carries one // nt: today's price with no announced time (the writer dated it from evidence, not from a feed stamp)
 // Shared by the stock page block and the portfolio cards. null outside the session or with no usable row.
 export function useLiveQ(k: string): LiveQ | null { useTvFile(); return quoteFor(useStarta(), useLivePrices(), k); }
 // The one price rule for every screen: a fresh Starta row that has a reference close, else the file row, else nothing. Pure: callers pass the two feeds.
@@ -78,17 +78,21 @@ export function quoteFor(f: ReturnType<typeof useStarta>, file: ReturnType<typeo
   // branches above read different objects and one of them carries no ut, so reading it from the branch left the chip
   // printing the read time on a row that was 137 minutes stale. The file's prices[k] is the one place the stamp lives.
   if (!utv && file && (file as any).prices && (file as any).prices[k]) utv = Number(((file as any).prices[k] as any).ut) || 0;
+  // THE STAMP THAT DID NOT MOVE WITH ITS PRICE (31 December 2026, the user's «موافق»). The writer compares each round with the
+  // one before it and marks a row whose price changed while its update stamp stood still. On that row the stamp is not the time
+  // of the last price change - it is a stamp the source left behind - so the chip drops that half and keeps our read.
+  const stu = !!(file && (file as any).prices && (file as any).prices[k] && ((file as any).prices[k] as any).stu === true);
   if (!(price > 0)) return null;
-  if (noRefRow) { const rc = refClose(k); if (rc && Math.abs(price / rc - 1) > 0.205) return null; return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: null, ab: null, src, at, hold: false, stale: nt ? false : olderThan(at, FILE_STALE_MIN), oc: null, lt: lastTr, nt, ut: utv || undefined }; } // no official close at the writer: price only
+  if (noRefRow) { const rc = refClose(k); if (rc && Math.abs(price / rc - 1) > 0.205) return null; return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: null, ab: null, src, at, hold: false, stale: nt ? false : olderThan(at, FILE_STALE_MIN), oc: null, lt: lastTr, nt, ut: utv || undefined, stu: stu || undefined }; } // no official close at the writer: price only
   const g = guard(k, price, fprev, oc);
   // No reference close in the app for this code (its last official bar is older than the feed's prev, e.g. Starta stale since 26/11 and no TradingView base yet): the live price is still a real, dated TradingView price, so show it alone with no change and no verdict, exactly like a row the writer has no close for. The feed's own prev is the only sanity check left (12%, the same bound the guard uses). Without a usable prev it stays hidden.
   if (g === 'noRef') { if (!(typeof fprev === 'number' && fprev > 0) || Math.abs(price / fprev - 1) > 0.205) return null;
     // The app has no reference close of its own for this code (not in the bundled bars, and idx/index.json has no usable row):
     // the feed row's own previous close is a real, dated base - the writer marks has_ref false when it has none - so the change
     // is measured from it rather than dropped. Where refClose resolves above it still wins, so one code cannot show two changes.
-    return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: 100 * (rp(price) / rp(fprev) - 1), ab: +(rp(price) - rp(fprev)).toFixed(3), src, at, hold: false, stale: nt ? false : olderThan(at, FILE_STALE_MIN), oc: rp(fprev), lt: lastTr, nt, ut: utv || undefined }; }
+    return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: 100 * (rp(price) / rp(fprev) - 1), ab: +(rp(price) - rp(fprev)).toFixed(3), src, at, hold: false, stale: nt ? false : olderThan(at, FILE_STALE_MIN), oc: rp(fprev), lt: lastTr, nt, ut: utv || undefined, stu: stu || undefined }; }
   const hold = HOLD_OLD_CLOSE.includes(k); const stale = nt ? false : src === 'TradingView' && !at ? (!got || Date.now() - got > STALE_MIN * 60000) : olderThan(at, src === 'TradingView' ? FILE_STALE_MIN : STALE_MIN);
-  return { tvb: !!tvr, bd: bdTv, ts: at || (got ? new Date(got).toISOString() : ''), nt, price, ch: !hold && !mpRow && oc && g === 'ok' ? 100 * (rp(price) / rp(oc) - 1) : null, ab: !hold && !mpRow && oc && g === 'ok' ? +(rp(price) - rp(oc)).toFixed(3) : null, src, at, hold, stale, oc, over: g === 'bad', np: g === 'noPrev', lt: lastTr, mp: mpRow || undefined, ut: utv || undefined };
+  return { tvb: !!tvr, bd: bdTv, ts: at || (got ? new Date(got).toISOString() : ''), nt, price, ch: !hold && !mpRow && oc && g === 'ok' ? 100 * (rp(price) / rp(oc) - 1) : null, ab: !hold && !mpRow && oc && g === 'ok' ? +(rp(price) - rp(oc)).toFixed(3) : null, src, at, hold, stale, oc, over: g === 'bad', np: g === 'noPrev', lt: lastTr, mp: mpRow || undefined, ut: utv || undefined, stu: stu || undefined };
 }
 export const liveDate = refDateAr();
 // Market closed: the stock page shows the same snapshot price the lists show (closedSnap: dated after the shipped close, on a trading day, stamped at or after 14:30, previous close matching ours), with the shipped close date as its base.
@@ -185,6 +189,21 @@ function TvPriceBlock({ k, tv, base, at }: { k?: string; tv: TvRow; base?: { dat
 // THE DELAY A READER ACTUALLY FACES, and what to say when we cannot compute it (main, 26 December 2026). The source's own
 // fifteen plus how long ago we read it; when the read time cannot be read, the total is unknown, and the sentence says the one
 // thing we do know - the source is at least fifteen minutes behind - instead of printing a number derived from nothing.
+// THE TIME IS NAMED BY WHAT IT MEASURES (main, 31 December 2026, the user's «موافق»). «متأخر حوالي N دقيقة» added the source's own
+// fifteen minutes to our read age and printed the total as if the price had a clock we could see. The replacement names two real
+// things and no total: the row's own update stamp - when the source last changed this price - and our file read, the one time we
+// are certain of. Where the stamp did not move while the price did, it comes off for that row alone and only the read remains.
+export const stampLine = (utIso: string, atIso: string, untrusted?: boolean): string => {
+  const read = hm(atIso); if (!read) return '';
+  const chg = untrusted ? '' : hm(utIso);
+  return chg ? 'آخر تغيير في السعر ' + chg + ' · آخر قراءة ' + read : 'آخر قراءة ' + read;
+};
+export const stampTitle = (utIso: string, atIso: string, untrusted?: boolean): string => {
+  const read = hm(atIso); if (!read) return 'مفيش وقت قراءة معروف';
+  const chg = untrusted ? '' : hm(utIso);
+  return chg ? 'آخر تغيير في السعر الساعة ' + chg + ' حسب ختم المصدر، وآخر قراءة عندنا الساعة ' + read + '. المصدر نفسه متأخر 15 دقيقة.'
+    : 'السعر اتغير والمصدر ما حركش ختمه، فختمه مش وقت آخر تغيير في السهم ده. آخر قراءة عندنا الساعة ' + read + '.';
+};
 export const delayLabel = (delayMin: number | null): string => delayMin === null ? 'متأخر 15 دقيقة على الأقل' : 'متأخر حوالي ' + delayMin + ' دقيقة';
 // ONE HELPER, EVERY SURFACE THAT PRINTS AN AGE (main, 30 December 2026). Six places printed «متأخر 15 دقيقة» as a literal:
 // that is the SOURCE's claim about its own feed, and printed beside a read stamp it reads as the age of the price. The
@@ -258,7 +277,7 @@ function LivePriceBlock({ k, official, prev, bsrc }: { bsrc?: string; k: string;
   // still printed the source's own «متأخر 15 دقيقة» as a literal, so a snapshot read at 16:28 Cairo under a 14:29 quote
   // claimed 15 minutes when the truth was about 67 - on the line he reads to decide whether a price is current. A rule
   // applied per branch rather than per surface leaves the surface as right as its least-updated branch.
-  return <section className="lp" aria-label={delayMin ? 'السعر متأخر حوالي ' + delayMin + ' دقيقة' : 'السعر'} style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}>
+  return <section className="lp" aria-label={'السعر' + (stampLine(utIso, at, q.stu) ? ' · ' + stampLine(utIso, at, q.stu) : '')} style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}>
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }} dir="ltr">
       {/* THE PRICE WAS MISSING FROM THIS BRANCH (31 December 2026). Every sibling branch draws the number first and the
           change after it; this tail drew the change only, so a detail page's live chip read «– 0.00% 0.00» with no price
@@ -268,6 +287,6 @@ function LivePriceBlock({ k, official, prev, bsrc }: { bsrc?: string; k: string;
       <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
       {ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
-    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>{lt ? 'آخر سعر تداول (مش بالضرورة النهارده)' : q.snap && q.preClose ? 'لقطة ' + snapDm(q.at) : src === 'TradingView' && tvFinalDm(q.at) ? 'إقفال ' + tvFinalDm(q.at) + ' · من TradingView' : q.snap ? 'إقفال ' + snapDm(q.at) : src === 'TradingView' ? <span data-delay="1" data-price-time={useUt ? '1' : '0'} title={useUt ? 'المصدر نفسه متأخر 15 دقيقة، وآخر تحديث للسعر كان الساعة ' + hm(utIso) + '، فالمجموع ' + delayLabel(delayMin) : 'المصدر نفسه متأخر 15 دقيقة، وقريناه من ' + Math.round(readAge || 0) + ' دقيقة، فالمجموع ' + delayLabel(delayMin)}>{delayLabel(delayMin)}</span> : 'لقطة'}{lt || (src === 'TradingView' && tvFinalDm(q.at)) ? null : <>{shownAt ? <> · {useUt ? 'سعر آخر تحديث' : 'قراءة'} <bdi dir="ltr">{hm(shownAt)}</bdi></> : null}{q.nt ? <> · سعر من جلسة النهاردة، من غير وقت معلن</> : null}</>}{src === 'TradingView' && tvFinalDm(q.at) ? null : <> · {src}{src === 'TradingView' ? '، ' + delayLabel(delayMin) : ''}</>}{ch === null ? (mp ? ' · السعر ده ممكن يكون إقفال الجلسة السابقة، فمفيش نسبة تغيير' : np ? ' · إقفال آخر جلسة في لقطة المصدر مختلف عن إقفالنا، فمش بنعرض نسبة التغير' : hold ? ' · التغيير هيظهر بعد مراجعة إقفال السهم' : ' · مفيش إقفال سابق نحسب منه التغيير') : <> · {q.tvb ? 'التغيير عن إقفال TradingView' : 'التغيير من إقفال'} <span style={{ whiteSpace: 'nowrap' }}>{q.bd ? q.bd.slice(8, 10) + '/' + q.bd.slice(5, 7) : liveDate}</span></>}</p>
+    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>{lt ? 'آخر سعر تداول (مش بالضرورة النهارده)' : q.snap && q.preClose ? 'لقطة ' + snapDm(q.at) : src === 'TradingView' && tvFinalDm(q.at) ? 'إقفال ' + tvFinalDm(q.at) + ' · من TradingView' : q.snap ? 'إقفال ' + snapDm(q.at) : src === 'TradingView' ? <span data-delay="1" data-price-time={useUt ? '1' : '0'} title={stampTitle(utIso, at, q.stu)}>{stampLine(utIso, at, q.stu)}</span> : 'لقطة'}{lt || (src === 'TradingView' && tvFinalDm(q.at)) ? null : <>{q.nt ? <> · سعر من جلسة النهاردة، من غير وقت معلن</> : null}</>}{src === 'TradingView' && tvFinalDm(q.at) ? null : <> · {src}{''}</>}{ch === null ? (mp ? ' · السعر ده ممكن يكون إقفال الجلسة السابقة، فمفيش نسبة تغيير' : np ? ' · إقفال آخر جلسة في لقطة المصدر مختلف عن إقفالنا، فمش بنعرض نسبة التغير' : hold ? ' · التغيير هيظهر بعد مراجعة إقفال السهم' : ' · مفيش إقفال سابق نحسب منه التغيير') : <> · {q.tvb ? 'التغيير عن إقفال TradingView' : 'التغيير من إقفال'} <span style={{ whiteSpace: 'nowrap' }}>{q.bd ? q.bd.slice(8, 10) + '/' + q.bd.slice(5, 7) : liveDate}</span></>}</p>
   </section>;
 }

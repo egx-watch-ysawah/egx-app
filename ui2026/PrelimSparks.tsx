@@ -50,7 +50,7 @@ function Entry({ e }: { e: P }) {
       <span style={{ border: '1px solid #b4bac4', borderRadius: 999, padding: '2px 10px', fontSize: 13, color: '#fff' }}>{shown}</span>
       <span style={{ fontSize: 14, color: '#b4bac4' }}>{e.rule_ar || e.rule}</span>
     </div>
-    {ok(px) ? <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}><b dir="ltr" style={{ fontSize: 24 }}>{px >= 1 ? px.toFixed(2) : px.toFixed(3)}</b><span style={{ color: '#b4bac4', fontSize: 13 }}>{uu.ready ? <>{uu.word}، </> : null}{useQ && qt ? <>لقطة <bdi dir="ltr">{qt}</bdi></> : seen ? <>من الملف، آخر قراءة <bdi dir="ltr">{seen}</bdi></> : <>من الملف</>}، والسعر {delayFor(useQ && q && q.ts ? q.ts : e.seen_at)}</span></div> : null}
+    {ok(px) ? <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}><b dir="ltr" style={{ fontSize: 24 }}>{px >= 1 ? px.toFixed(2) : px.toFixed(3)}</b><span style={{ color: '#b4bac4', fontSize: 13 }}>{uu.ready ? <>{uu.word}، </> : null}{useQ && qt ? <>لقطة <bdi dir="ltr">{qt}</bdi></> : seen ? <>من الملف، آخر قراءة <bdi dir="ltr">{seen}</bdi></> : <>من الملف</>}</span></div> : null}
     <p style={sub}>
       {shown === 'رجعت تحت المستوى' ? 'السعر رجع تحت المستوى. ' : shown === 'رجع فوق 30' ? 'RSI رجع 30 أو أعلى. ' : null}
       {first ? <>أول لقطة شافت الشرط الساعة <bdi dir="ltr">{first}</bdi>. </> : null}

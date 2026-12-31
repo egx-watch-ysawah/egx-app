@@ -285,9 +285,27 @@ def main():
         age = (datetime.now(timezone.utc) - datetime.fromisoformat(old['fetched_at_utc'].replace('Z', '+00:00'))).total_seconds() / 60
     except Exception:
         pass
-    strip = lambda pp: {c: {k: v for k, v in r.items() if k not in ('ut', 'date', 'src')} for c, r in (pp or {}).items()}   # stamps alone never cause a rewrite
+    strip = lambda pp: {c: {k: v for k, v in r.items() if k not in ('ut', 'date', 'src', 'stu')} for c, r in (pp or {}).items()}   # stamps alone never cause a rewrite
     if strip(old.get('prices')) == strip(prices) and age < 12:
         print('unchanged'); return
+
+    # A STAMP THAT DID NOT MOVE WITH ITS PRICE IS NOT A PRICE TIME (main, 31 December 2026, the user's «موافق»).
+    # The chip prints «آخر تغيير في السعر <ut> · آخر قراءة <file>». The read half is ours and certain; the stamp half is the
+    # source's update_time, and it only dates the last change if it moved when the price did. Between two rounds ten minutes
+    # apart it often does not (41 of 218 rows on 31 December, 11:22 -> 11:32), so the row says so itself and the app drops that
+    # half for that row alone. The comparison is against the file this round replaces; a stamp that does advance clears it.
+    _oldp = old.get('prices') or {}
+    _stu = []
+    for _c, _v in prices.items():
+        _o = _oldp.get(_c)
+        if not isinstance(_o, dict):
+            continue
+        try:
+            if float(_o.get('price')) != float(_v.get('price')) and str(_o.get('ut')) == str(_v.get('ut')):
+                _v['stu'] = True
+                _stu.append(_c)
+        except (TypeError, ValueError):
+            continue
     # THE FILE CARRIES ITS OWN EVIDENCE FOR ITS DATE (main, 24 December 2026). session_date was a claim whose proof lived
     # in the gate that wrote it, not in the file: a reader had to trust the round rather than read it. These four numbers
     # are that proof, computed from the rows actually published - how many the round read, how many carried the feed's own
@@ -312,6 +330,7 @@ def main():
         'session_evidence': {'rows_read': len(codes), 'rows_stamped_today': _stamped, 'rows_passed_on_move': _moved, 'session_date': today},
         'count': len(prices), 'pre_settlement_rows': sum(1 for v in prices.values() if v.get('pre_settlement')),
         'may_be_prev_session': sum(1 for v in prices.values() if v.get('may_be_prev_session')), 'with_change': sum(1 for v in prices.values() if v['has_ref']), 'last_trade': sum(1 for v in prices.values() if v.get('last_trade')), 'price_only': sum(1 for v in prices.values() if not v['has_ref']),
+        'stamp_untrusted': len(_stu), 'stamp_untrusted_codes': sorted(_stu),
         'held_by_reason': dict(__import__('collections').Counter(held.values())), 'missing': missing, 'rejected': rejected, 'rejected_reasons': rejected_reasons, 'corporate_actions_applied': ca_applied, 'held_back': held, 'prev_mismatch': mism, 'prev_mismatch_reasons': mism_reasons, 'prices': prices})
     print('updated: %d priced (%d with change, %d price only), %d held back, %d missing, %d rejected, %d prev mismatch' % (
         len(prices), sum(1 for v in prices.values() if v['has_ref']), sum(1 for v in prices.values() if not v['has_ref']), len(held), len(missing), len(rejected), len(mism)))
