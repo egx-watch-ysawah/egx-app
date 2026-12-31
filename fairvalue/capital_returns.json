@@ -24,7 +24,7 @@
   "warning_ar": ""
  },
  "ABUK": {
-  "basis": "consolidated",
+  "basis": "standalone",
   "currency": "EGP",
   "drawer_notes": [
    "معناها: العائد على رأس المال المستخدم ٣٧٫٦٪ من بيان صحفي مش من قائمة كاملة",
@@ -43,6 +43,8 @@
     "value": 7897272979.0
    }
   },
+  "fiscal_year_end": "2026-12-31",
+  "fiscal_year_end_changed_on": "2025-01-01",
   "language": "ar",
   "name": "Abu Qir Fertilizers",
   "period": "9M to 30 Sep 2026",
@@ -146,6 +148,7 @@
    "prior": null,
    "value": -91813822.0
   },
+  "fiscal_year_end": "2027-06-30",
   "language": "ar",
   "name": "Arbco / العربية للأدوية",
   "notes_rule_ar": "السطر الأوسط بيسمّي اللي بيحرّك الرقم، مش تاريخ التصحيح ومش القرار. لو سطر ينفع يتمسح من غير ما القارئ يخسر معرفة إيه اللي يطلّع الرقم وينزّله، يبقى السطر غلط.",
@@ -453,6 +456,8 @@
    "statement_date": "2026-09-30",
    "value": 4306381
   },
+  "fiscal_year_end": "2026-12-31",
+  "fiscal_year_end_changed_on": "2025-01-01",
   "language": "ar",
   "name": "الإسكندرية للحاويات والشحن",
   "period": "9M to 30 Sep 2026",
@@ -598,6 +603,7 @@
     "value": -1913507474.0
    }
   },
+  "fiscal_year_end": "2026-12-31",
   "language": "ar",
   "name": "العربية ملتقى الاستثمارات",
   "period": "9M to 30 Sep 2026",
@@ -1164,7 +1170,7 @@
   "warning_ar": "بنك: كاش التشغيل بيتحرك مع نمو الودائع والقروض مش مع الربح، والسالب في ٢٠٢٦ سببه إن القروض كبرت أسرع من الودائع"
  },
  "CCAP": {
-  "basis": "consolidated",
+  "basis": "standalone",
   "drawer_notes": [
    "معناها: العائد على رأس المال المستخدم ٣١٫٨٪ = أرباح التشغيل ٤٦٬٧٣٠٫١ مليون على رأس مال مستخدم ١٤٧٬٠١١٫٦ (إجمالي الأصول ٢١٤٬٣٣٠٫٤ ناقص الالتزامات المتداولة ٦٧٬٣١٨٫٨)؛ والتدفق الحر ٥١٬٤٤٨٫٧ = كاش التشغيل ٥٣٬٦٩٥٫٣ ناقص إنفاق رأسمالي ٢٬٢٤٦٫٦",
    "بتأثر على: مجمل الربح قفز من ٦٬٦٩١٫٨ لـ ٥٣٬٩٠٥٫٧ لأن تكلفة الإيرادات زادت ١٣٪ بس مقابل إيرادات +٦٠٪، والنسبة اتضخمت مع القفزة دي؛ ومن ربح الفترة ٣٧٬٠٦٦٫٩ حصة مساهمي القلعة ٢٬٨٧١٫٩ بس والباقي ٣٤٬١٩٥٫١ حصص غير مسيطرة",
@@ -1176,6 +1182,7 @@
    "reason_ar": "شركة مالية: مش بيتقاس على التدفق الحر",
    "value": null
   },
+  "fiscal_year_end": "2026-12-31",
   "language": "ar",
   "name": "القلعة للاستثمارات المالية",
   "period": "9M to 30 Sep 2026",
@@ -1230,6 +1237,7 @@
     "value": 31071602.0
    }
   },
+  "fiscal_year_end": "2026-12-31",
   "language": "ar",
   "name": "Al Khaleejia Al Canadian / الخليجية الكندية للاستثمار العقاري العربي",
   "period": "9M to 30 Sep 2026",
@@ -1380,6 +1388,7 @@
    "reason_ar": "البنك مش بيتقاس على التدفق الحر",
    "value": null
   },
+  "fiscal_year_end": "2026-12-31",
   "language": "ar",
   "name": "Credit Agricole Egypt / بنك كريدي أجريكول مصر",
   "period": "9M to 30 Sep 2026",
@@ -1958,6 +1967,7 @@
   "warning_ar": ""
  },
  "ELEC": {
+  "basis": "consolidated",
   "currency": "EGP",
   "fcf": {
    "prior": null,
@@ -1969,6 +1979,9 @@
     "value": 2077484732.0
    }
   },
+  "fiscal_year_end": "2026-12-31",
+  "period": "9M to 30 Sep 2026",
+  "period_ar": "٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦",
   "period_months": 9,
   "read_by": "page images",
   "roce": {
@@ -2093,6 +2106,7 @@
     "value": 12861179000.0
    }
   },
+  "fiscal_year_end": "2026-12-31",
   "language": "ar",
   "name": "Telecom Egypt / المصرية للاتصالات",
   "period": "9M to 30 Sep 2026",
@@ -2199,6 +2213,7 @@
    "reason_ar": "مرفوض",
    "value": null
   },
+  "fiscal_year_end": "2026-12-31",
   "language": "ar",
   "name": "مجموعة إي اف جي القابضة (EFG Holding)",
   "period": "9M to 30 Sep 2026",
@@ -2241,6 +2256,7 @@
    "reason_ar": "",
    "value": 946140061
   },
+  "fiscal_year_end": "2026-12-31",
   "language": "ar",
   "name": "مصر للأسمنت (السويس)",
   "period": "9M to 30 Sep 2026",
@@ -2376,6 +2392,7 @@
    "reason_ar": "",
    "value": 1456754167
   },
+  "fiscal_year_end": "2026-12-31",
   "language": "ar",
   "name": "أوراسكوم للتنمية مصر",
   "period": "9M to 30 Sep 2026",
@@ -2401,12 +2418,16 @@
   "warning_ar": ""
  },
  "PHAR": {
+  "basis": "consolidated",
   "currency": "EGP",
   "fcf": {
    "prior": null,
    "reason_ar": "مرفوض",
    "value": null
   },
+  "fiscal_year_end": "2026-12-31",
+  "period": "9M to 30 Sep 2026",
+  "period_ar": "٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦",
   "period_months": 9,
   "read_by": "page images",
   "roce": {
@@ -2576,7 +2597,7 @@
   "warning_ar": ""
  },
  "UNIP": {
-  "basis": "standalone",
+  "basis": "consolidated",
   "currency": "EGP",
   "drawer_notes": [
    "معناها: العائد ١٨٫٤٤٪ = أرباح التشغيل ١١٠٫٧ مليون على رأس مال مستخدم ٦٠٠٫٥ مليون",
@@ -2588,6 +2609,7 @@
    "reason_ar": "",
    "value": -44383757
   },
+  "fiscal_year_end": "2026-12-31",
   "language": "ar",
   "name": "يونيفرسال لصناعة مواد التعبئة والتغليف والورق (يونيباك)",
   "period": "9M to 30 Sep 2026",
