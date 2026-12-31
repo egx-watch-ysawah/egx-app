@@ -172,7 +172,18 @@ export function CardFace({ f, d, price, pdt, capRec, head, foot }: {
   const methodLabel = (f.method && f.method.label) || 'طريقة الحساب';
   const cut = (x: any) => dateAr(String(x || '')).split(' ').slice(1).join(' ');
   const pD = cut((d && d.price_date) || pdt);
-  const bD = cut((d && (d.base_date || d.mult_date)) || '');
+  // THE READER IS TOLD THE PRICE DATE AND THE PERIOD THE ACCOUNTS COVER, and both are read off the record (main, 31
+  // December 2026). What stood here was a typed sentence whose second half printed base_date - 26 November for ISPH,
+  // which is when the accounts were announced, not the date of the accounts, and a reader read it as the accounting
+  // date. It was wrong on every card that carried it, and no gate could see it because the words were in this file
+  // rather than in the record. The period now comes from statements_period_end and statements_period_months; a card
+  // whose record carries no period says the price date alone rather than inventing one, and the length is printed only
+  // when the record carries it as a number.
+  const perEnd = d && d.statements_period_end ? cut(String(d.statements_period_end)) : '';
+  const perMonths = d && Number(d.statements_period_months) > 0 ? Number(d.statements_period_months) : 0;
+  const perClause = perEnd
+    ? (perMonths ? '، وأحدث قوائم منشورة هي ' + perMonths + ' شهور حتى ' + perEnd : '، وأحدث قوائم منشورة حتى ' + perEnd)
+    : '';
   return <section className="dc fc" aria-label="ملخص القرار" data-face={f.code}>
     <style>{CSS}</style>
     {head}
@@ -222,7 +233,7 @@ export function CardFace({ f, d, price, pdt, capRec, head, foot }: {
         <div className="cr-arrow-b"><p className="cr-arrow-l">{methodText}</p></div>
       </details> : null}
     </div>
-    <p className="dc-ft">{pD ? 'الأرقام على إقفال ' + pD : 'الأرقام على الإقفال المسجل'}{bD && bD !== pD ? '، والحساب (الأرباح والقيمة الدفترية) بتاريخ ' + bD : ''}.</p>
+    <p className="dc-ft">{pD ? 'الأرقام على إقفال ' + pD : 'الأرقام على الإقفال المسجل'}{perClause}.</p>
     {foot}
   </section>;
 }
