@@ -68,6 +68,18 @@ files and only two of them skip a name they do not recognise.
 **Still open:** the page does not yet read it. Until it does, the record is on the store and not
 in front of a reader, which is where this entry started.
 
+## A source history that ENDS and a source history with a HOLE look identical in a continuity record
+
+**Seen:** 31 December 2026, reading the eight codes `store/manifest.json` lists as not reaching the 2026-12-30 session. Every one carried `blocked: no_fetch_row_for_<date>`, which reads as "the source published nothing that day" and is a statement about one fetch, not about the exchange. Checked against a second published history (startamarkets.com/symbol/<CODE>/history) the eight split three ways, and only one of the three is a fault:
+
+- **The source ENDS where the store ends.** ELNA: the store's last bar is 2026-12-10 and the second history's last row is also 2026-12-10 (close 39.22, volume 7), with the same open, high and low printed on every session for weeks and volumes of 1, 7, 45 and 514. A name that barely trades produces no bar and the series stops. The store row is honest; the wrong part is `status: "normal"` on a stock that has stopped moving.
+- **The source has a HOLE the store never took.** MPRC: the store's last bar is 2026-12-10 at 38.05 while the second history publishes 2026-12-13, 14, 15 and 16 (32.24, 30.49, 29.96, 28.56 - about 25% down). Four sessions existed and were never captured, and the record said there was nothing to fetch.
+- **The source is BEHIND the store.** AIH, CFGH and EGSA: their second histories end 2026-12-16, 2026-12-06 and 2026-12-06, all earlier than the store's own last bar (2026-12-27, 2026-12-24, 2026-12-21), so a second history cannot evidence a hole there at all. ELEC is the same case by one session (store 2026-12-29, second history 2026-12-28).
+
+**The rule:** a row that has stopped is not a fact until it is asked which of the three it is. `blocked: no_fetch_row_for_<date>` supports the first two and never the third, and it must not be read as the exchange having published nothing. TradingView stays the app's source; a second published history is where a hole is found, and a source that stopped feeding the app has not stopped being evidence of what happened.
+
+**Still open:** `blocked` has no field that separates "the fetch asked and got nothing" from "a second history has rows we never took", so this distinction lives in this file and not in the record. MPRC (2026-12-13 to 16) and ELSH (2026-12-20, 21, 22, 23, 24, 27) are the backfill list; the other six are not.
+
 ## A guard that blocks the repair it made necessary gets bypassed by hand
 
 **Seen:** 17 December 2026, an hour after the per-code guard above landed. The market-level guard

@@ -83,6 +83,13 @@ def excl_entry(reason):
 def recorded_no_trade(root, code):
     """The sessions a code's own record says existed and had no trade.
 
+    A STOPPED ROW IS THREE STATES, NOT ONE (31 December 2026). A fetch that returns nothing is consistent with the
+    source having ended, with the source having a hole the store never took, and with the store being ahead of the
+    source. Only a second published history separates them, and `blocked: no_fetch_row_for_<date>` states the first
+    fact only. Measured on the eight codes of the 2026-12-30 session: ELNA ends at 2026-12-10 in both histories and is
+    a dormant name; MPRC has 13-16 December published and absent from the store, a hole to backfill; AIH, CFGH, EGSA
+    and ELEC are behind the store, where a second history proves nothing. See KNOWN_DEFECTS.md.
+
     A SESSION IN WHICH NOTHING TRADED IS NOT A MISSING SESSION (30 December 2026). The source prints a price with no
     volume on those days and the fetch returns no bar, so the series stops and the continuity gate calls the code
     behind - but the feed was never ahead of us. The record is written by scripts/no_trade_record.py with the source
