@@ -158,6 +158,12 @@ SUITES = [
     # first assertion, so what looked like a broken suite was a missing step. It now builds cardtext.ts itself with
     # esbuild into os.tmpdir() and imports the built file: 10 assertions, exit 0 in a tree with no .tmp_cardtext.mjs.
     'test_card_ratio',             # a printed multiple equals the price over the book on the same line, and the fixer is called on every path
+    # WIRED ON 31 DECEMBER 2026, the third of the three the wiring pass named next, and only after the two assertions that
+    # pinned December's numbers were rewritten as the relationships they meant and the pb-read rule was asserted where it
+    # now lives (pbcard.ts loadPbCard, by behaviour: one read per code, no cache-busting query, an abort signal, three
+    # tries with a backoff, a 404 means no card, a failure is not cached). V8, the comparison tab's JSX wording, is
+    # DECISION-GATED and prints SKIP: greening it by editing the assertion would hide the sentence it protects.
+    'test_v76_slim',               # the slim range and confidence are the file's own, and the pb read times out, backs off and is shared
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the

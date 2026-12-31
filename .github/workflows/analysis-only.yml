@@ -119,6 +119,12 @@ jobs:
           python3 scripts/pb_skip_report.py /tmp/pb_reprice_log.json fairvalue/pb_reprice_skips.json | tee /tmp/pb_skip_report.md
           cat /tmp/pb_skip_report.md >> "$GITHUB_STEP_SUMMARY"
 
+      # THE TREE THE GATE'S SUITES READ (31 December 2026). test_v76_slim asserts against dist/fairvalue/ranges_slim.json,
+      # which build.mjs writes; this workflow ran the gate without a build, so wiring that suite without this step would
+      # turn a green analysis-only run red on a missing file. Offline: build.mjs fetches nothing, commits nothing.
+      - name: 7a0. Build the tree the gate's suites read (offline: no fetch, no commit, no deploy)
+        if: ${{ !cancelled() && steps.guard.outputs.analysis_only == 'true' }}
+        run: node build.mjs
       - name: 7a. Card tests, exit code and assertion count per suite, and a suite that asserts nothing fails the build, and with --verdict a red one does too
         if: ${{ !cancelled() && steps.guard.outputs.analysis_only == 'true' }}
         run: python3 scripts/card_test_gate.py --verdict
