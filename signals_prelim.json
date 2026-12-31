@@ -1,150 +1,18 @@
 {
- "generated_at": "2026-12-31T14:43:09+02:00",
+ "generated_at": "2026-12-31T16:45:03+02:00",
  "session_date": "2026-12-31",
  "feed": {
   "source": "TradingView scanner, delayed",
   "delay_minutes": 15
  },
- "state_label_ar": "شرارة مبدئية، مش مؤكدة لحد الإقفال",
- "settled": false,
+ "state_label_ar": null,
+ "settled": true,
  "rules": [
   "breakout60",
   "rsi30"
  ],
  "start_cairo": "10:30",
  "checked": 217,
- "entries": [
-  {
-   "code": "AIFI",
-   "name_ar": "أطلس للاستثمار والصناعات الغذائية",
-   "rule": "breakout60",
-   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "level": 2.87,
-   "prev_close": 2.85,
-   "live_price": 3.0,
-   "print_time": "2026-12-31T13:28:36+02:00",
-   "seen_at": "2026-12-31T14:08:47+02:00",
-   "state": "مبدئية"
-  },
-  {
-   "code": "ARCC",
-   "name_ar": "العربية للأسمنت",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 55.85,
-   "live_price": 55.45,
-   "print_time": "2026-12-31T11:16:24+02:00",
-   "seen_at": "2026-12-31T14:08:27+02:00",
-   "state": "مبدئية",
-   "rsi": 29.3
-  },
-  {
-   "code": "COSG",
-   "name_ar": "القاهرة للزيوت والصابون",
-   "rule": "breakout60",
-   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "level": 1.83,
-   "prev_close": 1.83,
-   "live_price": 1.8,
-   "print_time": "2026-12-31T10:06:47+02:00",
-   "seen_at": "2026-12-31T14:15:00+02:00",
-   "state": "رجعت تحت المستوى"
-  },
-  {
-   "code": "EFIH",
-   "name_ar": "اي فاينانس للاستثمارات المالية والرقمية",
-   "rule": "breakout60",
-   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "level": 25.53,
-   "prev_close": 25.11,
-   "live_price": 25.5,
-   "print_time": "2026-12-31T13:04:54+02:00",
-   "seen_at": "2026-12-31T14:13:48+02:00",
-   "state": "رجعت تحت المستوى"
-  },
-  {
-   "code": "ETEL",
-   "name_ar": "المصرية للاتصالات",
-   "rule": "breakout60",
-   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "level": 148.0,
-   "prev_close": 147.99,
-   "live_price": 149.11,
-   "print_time": "2026-12-31T10:07:34+02:00",
-   "seen_at": "2026-12-31T14:15:00+02:00",
-   "state": "مبدئية"
-  },
-  {
-   "code": "FAIT",
-   "name_ar": "FAIT",
-   "rule": "breakout60",
-   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "level": 49.44,
-   "prev_close": 49.0,
-   "live_price": 49.84,
-   "print_time": "2026-12-31T12:57:32+02:00",
-   "seen_at": "2026-12-31T14:05:48+02:00",
-   "state": "مبدئية"
-  },
-  {
-   "code": "FAITA",
-   "name_ar": "FAITA",
-   "rule": "breakout60",
-   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "level": 1.03,
-   "prev_close": 1.03,
-   "live_price": 1.04,
-   "print_time": "2026-12-31T12:05:22+02:00",
-   "seen_at": "2026-12-31T14:14:52+02:00",
-   "state": "مبدئية"
-  },
-  {
-   "code": "ICID",
-   "name_ar": "ICID",
-   "rule": "breakout60",
-   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "level": 22.27,
-   "prev_close": 22.23,
-   "live_price": 22.85,
-   "print_time": "2026-12-31T13:59:12+02:00",
-   "seen_at": "2026-12-31T14:08:04+02:00",
-   "state": "مبدئية"
-  },
-  {
-   "code": "MMAT",
-   "name_ar": "MMAT",
-   "rule": "breakout60",
-   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
-   "level": 6.35,
-   "prev_close": 6.3,
-   "live_price": 6.59,
-   "print_time": "2026-12-31T10:08:01+02:00",
-   "seen_at": "2026-12-31T14:15:00+02:00",
-   "state": "مبدئية"
-  },
-  {
-   "code": "SCEM",
-   "name_ar": "اسمنت سيناء",
-   "rule": "rsi30",
-   "rule_ar": "تشبع بيع (RSI تحت 30)",
-   "level": null,
-   "prev_close": 80.5,
-   "live_price": 79.3,
-   "print_time": "2026-12-31T10:26:59+02:00",
-   "seen_at": "2026-12-31T14:07:46+02:00",
-   "state": "مبدئية",
-   "rsi": 29.0
-  }
- ],
- "pending": {
-  "ICFC|breakout60": {
-   "ut": 1798719296,
-   "n": 1
-  },
-  "MIPH|breakout60": {
-   "ut": 1798719249,
-   "n": 1
-  }
- }
+ "entries": [],
+ "pending": {}
 }

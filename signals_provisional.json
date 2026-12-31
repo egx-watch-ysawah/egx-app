@@ -1,49 +1,23 @@
 {
  "preliminary": true,
  "build": {
-  "built_at_cairo": "2026-12-31T15:38:00+02:00",
-  "as_of_close": "2026-12-30",
+  "built_at_cairo": "2026-12-31T16:45:10+02:00",
+  "as_of_close": "2026-12-31",
   "signals_date": "2026-12-31",
-  "basis": "tv_close",
-  "official_missing": [
-   "2026-12-31"
-  ],
+  "basis": "official",
+  "official_missing": [],
   "flow": {
-   "status": "paused",
-   "last_data_date": "2026-12-30",
-   "paused_since": "2026-12-30",
-   "reason": "flow_signal.json session 2026-12-30 is older than the 2026-12-31 session the signals show: the flow signals are paused, not published behind the prices",
+   "status": "fresh",
+   "last_data_date": "2026-12-31",
+   "paused_since": null,
+   "reason": null,
    "source": "Starta history + stored TradingView closes (volume final), institutional flow rules",
-   "label_ar": "إشارات السيولة موقوفة: آخر بيانات 30 ديسمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
-  },
-  "tv_close": {
-   "date": "2026-12-31",
-   "chain": [
-    "2026-12-31"
-   ],
-   "gap": null,
-   "source": "TradingView scan (delayed 15 min)",
-   "cutoff_cairo": "15:20",
-   "rows": 216,
-   "volume_rules": true,
-   "held_for_starta": []
+   "label_ar": null
   },
   "prelim_built_at_cairo": null
  },
  "note_ar": "شرارات أولية من شمعة أولية مش إقفال رسمي، واختراق 60 جلسة وتشبع البيع بس لأن حجم التداول لسه أولي. مش بتتحسب في العداد. بتتأكد أو بتتلغي لما إقفال البورصة الرسمي يوصل.",
  "entries": [],
  "info": {},
- "skipped": {
-  "2026-12-31": {
-   "AIH": "not_in_chain_no_capture_bar",
-   "CFGH": "not_in_chain_no_capture_bar",
-   "EGSA": "not_in_chain_no_capture_bar",
-   "ELEC": "not_in_chain_captured",
-   "ELNA": "not_in_chain_no_capture_bar",
-   "ELSH": "not_in_chain_captured",
-   "MPRC": "not_in_chain_captured",
-   "RUBX": "not_in_chain_captured",
-   "MIPH": "tv_no_bar"
-  }
- }
+ "skipped": {}
 }

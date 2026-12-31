@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-31T15:38:00+02:00",
- "as_of_close": "2026-12-30",
+ "generated_at": "2026-12-31T16:45:10+02:00",
+ "as_of_close": "2026-12-31",
  "counters": {
   "discovered": 27976,
   "worked": 14624,
@@ -19,12 +19,12 @@
    "price": 3.0,
    "level": 2.87,
    "close_time": "2026-12-31T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 31 ديسمبر 2026",
    "vol_ratio": 4.56,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
-   "vol_basis": "tv_not_final",
+   "vol_basis": "tv_final",
    "backtest": {
     "n": 1523,
     "move5_pct": 53.8,
@@ -43,10 +43,10 @@
    "price": 55.45,
    "level": null,
    "close_time": "2026-12-31T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 31 ديسمبر 2026",
    "vol_ratio": 0.55,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
    "vol_basis": null,
    "backtest": {
@@ -66,12 +66,20 @@
    "price": 149.11,
    "level": 148.0,
    "close_time": "2026-12-31T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 31 ديسمبر 2026",
    "vol_ratio": 0.76,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
-   "vol_basis": null
+   "vol_basis": null,
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
   },
   {
    "code": "FAIT",
@@ -82,12 +90,20 @@
    "price": 49.84,
    "level": 49.44,
    "close_time": "2026-12-31T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 31 ديسمبر 2026",
    "vol_ratio": 2.54,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
-   "vol_basis": null
+   "vol_basis": null,
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
   },
   {
    "code": "FAITA",
@@ -98,12 +114,20 @@
    "price": 1.04,
    "level": 1.03,
    "close_time": "2026-12-31T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 31 ديسمبر 2026",
    "vol_ratio": 1.34,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
-   "vol_basis": null
+   "vol_basis": null,
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
   },
   {
    "code": "ICFC",
@@ -114,12 +138,20 @@
    "price": 30.5,
    "level": 30.49,
    "close_time": "2026-12-31T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 31 ديسمبر 2026",
    "vol_ratio": 0.45,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
-   "vol_basis": null
+   "vol_basis": null,
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
   },
   {
    "code": "ICID",
@@ -130,12 +162,37 @@
    "price": 22.85,
    "level": 22.27,
    "close_time": "2026-12-31T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 31 ديسمبر 2026",
    "vol_ratio": 3.35,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
-   "vol_basis": "tv_not_final",
+   "vol_basis": "tv_final",
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
+  },
+  {
+   "code": "MIPH",
+   "name_ar": "MIPH",
+   "signal": "breakout60",
+   "signal_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "direction": "up",
+   "price": 847.19,
+   "level": 827.0,
+   "close_time": "2026-12-31T14:30:00+02:00",
+   "status": "price_unconfirmed",
+   "status_ar": "إقفال 31 ديسمبر 2026 (قيد التأكيد)",
+   "vol_ratio": 4.94,
+   "source": "TradingView",
+   "confirmed_by_starta": false,
+   "vol_basis": null,
+   "price_unconfirmed": true,
    "backtest": {
     "n": 1523,
     "move5_pct": 53.8,
@@ -154,12 +211,20 @@
    "price": 6.59,
    "level": 6.35,
    "close_time": "2026-12-31T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 31 ديسمبر 2026",
    "vol_ratio": 1.51,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
-   "vol_basis": null
+   "vol_basis": null,
+   "backtest": {
+    "n": 1523,
+    "move5_pct": 53.8,
+    "base5_pct": 45.7,
+    "worked20_pct": 55.0,
+    "worked_base20_pct": 46.3,
+    "of": "locked_rule"
+   }
   },
   {
    "code": "SCEM",
@@ -170,10 +235,10 @@
    "price": 79.3,
    "level": null,
    "close_time": "2026-12-31T14:30:00+02:00",
-   "status": "tv_close",
-   "status_ar": "إقفال TradingView",
+   "status": "confirmed",
+   "status_ar": "مؤكدة بإقفال 31 ديسمبر 2026",
    "vol_ratio": 0.64,
-   "source": "TradingView scan (delayed 15 min)",
+   "source": "TradingView",
    "confirmed_by_starta": false,
    "vol_basis": null,
    "backtest": {
@@ -203,32 +268,18 @@
   "basis_ar": "نفس الاختبار والأساس: 96 سهم، إقفال بس، كل الأيام لنفس الأسهم، على نفس شروط المولّد: بنتخطى يوم الإشارة لو الشمعة مش صالحة أو الحجم صفر أو الحركة فوق 12% عن إقفال اليوم اللي قبله. تشبع بيع: RSI نزل تحت 30 بعد ما كان 30 أو فوق."
  },
  "build": {
-  "built_at_cairo": "2026-12-31T15:38:00+02:00",
-  "as_of_close": "2026-12-30",
+  "built_at_cairo": "2026-12-31T16:45:10+02:00",
+  "as_of_close": "2026-12-31",
   "signals_date": "2026-12-31",
-  "basis": "tv_close",
-  "official_missing": [
-   "2026-12-31"
-  ],
+  "basis": "official",
+  "official_missing": [],
   "flow": {
-   "status": "paused",
-   "last_data_date": "2026-12-30",
-   "paused_since": "2026-12-30",
-   "reason": "flow_signal.json session 2026-12-30 is older than the 2026-12-31 session the signals show: the flow signals are paused, not published behind the prices",
+   "status": "fresh",
+   "last_data_date": "2026-12-31",
+   "paused_since": null,
+   "reason": null,
    "source": "Starta history + stored TradingView closes (volume final), institutional flow rules",
-   "label_ar": "إشارات السيولة موقوفة: آخر بيانات 30 ديسمبر 2026. بتتحدث لما بيانات البورصة الرسمية توصل."
-  },
-  "tv_close": {
-   "date": "2026-12-31",
-   "chain": [
-    "2026-12-31"
-   ],
-   "gap": null,
-   "source": "TradingView scan (delayed 15 min)",
-   "cutoff_cairo": "15:20",
-   "rows": 216,
-   "volume_rules": true,
-   "held_for_starta": []
+   "label_ar": null
   }
  }
 }
