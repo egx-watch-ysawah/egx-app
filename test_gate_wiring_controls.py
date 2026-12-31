@@ -18,6 +18,11 @@ CONTROLS = [
      '!nop && !s.noind && !CHART_BLOCKED.has(k) && tab === \'t\' && <TrendVerdict',
      '!nop && !CHART_BLOCKED.has(k) && tab === \'t\' && <TrendVerdict',
      'the noind guard: the derived technical verdict renders for a code whose indicators are off'),
+    ('test_v74_noref_live.mts', 'ui2026/LivePrice.tsx',
+     'noRefRow = lv.r.has_ref === false',
+     'noRefRow = false',
+     'the no-reference rule: a row the writer marked has_ref false is treated as one that has a reference, so its change '
+     'is printed from nothing'),
 ]
 
 
