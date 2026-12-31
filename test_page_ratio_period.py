@@ -66,7 +66,9 @@ def rewrite_checks(m):
     rel = [c for c in tch if c[1] == 'period_relabel']
     drp = [c for c in tch if c[1] == 'period_drop']
     raw = json.dumps(taqa, ensure_ascii=False)
-    check('TAQA rewrite: two sentences relabelled, none dropped', len(rel) == 2 and not drp, '%d relabel, %d drop' % (len(rel), len(drp)))
+    check('TAQA rewrite: two sentences relabelled and the base-less multiple dropped', len(rel) == 2 and len(drp) == 1, '%d relabel, %d drop' % (len(rel), len(drp)))
+    check('TAQA rewrite: the 274x with no base in its sentence is gone', '274 \u0645\u0631\u0629' not in raw, '')
+    check('TAQA rewrite: the book multiple beside it survives', '9.2 \u0645\u0631\u0629' in raw, '')
     check('TAQA rewrite: the written page says nine months', raw.count('\u0631\u0628\u062d 9 \u0634\u0647\u0648\u0631') >= 2, str(raw.count('\u0631\u0628\u062d 9 \u0634\u0647\u0648\u0631')))
     check('TAQA rewrite: no figure moved with the label', not [c for c in tch if c[1] in ('pe_x', 'book_x', 'book_pct')], str([c[1] for c in tch]))
 

@@ -259,6 +259,10 @@ MULTIPLE_AR = re.compile(r'[\d.,]+\s*\u0645\u0631\u0629')
 DROP_MEANS = re.compile(r'\u060c?\s*\u064a\u0639\u0646\u064a\s+\u0627\u0644\u0633\u0639\u0631\s+\u062d\u0648\u0627\u0644\u064a\s+[\d.,]+\s*\u0645\u0631\u0629\s+\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629\s+\u0627\u0644\u0645\u062d\u0633\u0648\u0628')
 DROP_YEAR_CLAUSE = re.compile(r'\s*\u0648?\s*\u062d\u0648\u0627\u0644\u064a\s+[\d.,]+\s*\u0645\u0631\u0629\s+\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629\s+\u0627\u0644\u0645\u062d\u0633\u0648\u0628\s*(\([^)]*\))?')
 YEAR_MULTIPLE = re.compile(r'[\d.,]+\s*\u0645\u0631\u0629\s+\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629')
+BASE_AFTER_MHSB = re.compile('\u0627\u0644\u0645\u062d\u0633\u0648\u0628' + r'\s*:?\s*[\d.,]+')
+PAREN_NUM = re.compile(r'\(\s*[\d]')
+PRICE_AR = re.compile('\u0627\u0644\u0633\u0639\u0631' + r'\s*[\d.,]+\s*' + '\u062c\u0646\u064a\u0647')
+JINEH_NUM = re.compile(r'[\d][\d.,]*\s*\u062c\u0646\u064a\u0647')
 
 
 def page_basis(page):
@@ -279,28 +283,38 @@ def period_rewrite(text, shares, stated):
 
     returns (new_text, action) with action None when the sentence is not one of these shapes.
     """
-    if not (YEAR_PROFIT.search(text) and EX_FX.search(text)):
-        return text, None
     eps = EPS_IN_SENTENCE.search(text)
-    if not (eps and shares):
+    if eps and shares and YEAR_PROFIT.search(text) and EX_FX.search(text):
+        try:
+            implied = float(eps.group(1)) * shares / 1e6
+        except ValueError:
+            implied = None
+        if implied is not None and stated and abs(implied - stated) / stated <= 0.10:
+            # the base reproduces the page's own nine-month profit: the period is known, so the sentence says it
+            return YEAR_PROFIT.sub(NINE_MONTH_LABEL, text), ('relabel', implied)
+        if implied is not None and YEAR_MULTIPLE.search(text):
+            new = DROP_MEANS.sub('', text)
+            new = DROP_YEAR_CLAUSE.sub('', new)
+            if new != text and not YEAR_MULTIPLE.search(new):
+                return new, ('drop', implied)
         return text, None
-    try:
-        implied = float(eps.group(1)) * shares / 1e6
-    except ValueError:
-        return text, None
-    if stated and abs(implied - stated) / stated <= 0.10:
-        # the base reproduces the page's own nine-month profit: the period is known, so the sentence says it
-        return YEAR_PROFIT.sub(NINE_MONTH_LABEL, text), ('relabel', implied)
     if not YEAR_MULTIPLE.search(text):
-        # a base with no multiple beside it: dropping a multiple is not the repair, and the base's own provenance is a
-        # separate question (SUGR's 0.49 reproduces from nothing, and the generator behind it is being traced)
+        return text, None
+    # A MULTIPLE WHOSE BASE IS NOT IN ITS OWN SENTENCE CANNOT HAVE ITS PERIOD VERIFIED, SO IT DOES NOT PRINT
+    # (main, 31 December 2026). TAQA's summary line prints «حوالي 274 مرة ربح السنة المحسوب (للمقارنة بس)» beside a
+    # price, a book multiple and a book value, and no earnings base at all - the number that started this thread.
+    # Cut only where the clause lifts out cleanly, only when the sentence prints no base anywhere (after «المحسوب» or
+    # as a parenthesised number), and only when no year-profit multiple is left behind.
+    # a base the sentence already prints, in any of the three shapes it takes: after «المحسوب», as a parenthesised
+    # number, or as a per-share figure before «جنيه» (the price line is not a base, so it comes out first)
+    no_price = PRICE_AR.sub('', text)
+    if BASE_AFTER_MHSB.search(text) or PAREN_NUM.search(text) or JINEH_NUM.search(no_price):
         return text, None
     new = DROP_MEANS.sub('', text)
     new = DROP_YEAR_CLAUSE.sub('', new)
-    if YEAR_MULTIPLE.search(new):
-        # a multiple whose year-profit base this rule cannot isolate: leave the sentence whole rather than half-edited
+    if new == text or YEAR_MULTIPLE.search(new):
         return text, None
-    return new, ('drop', implied)
+    return new, ('drop', None)
 
 
 def guard_page(page, price, pdate, code):
