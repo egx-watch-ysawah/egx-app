@@ -84,6 +84,11 @@ t('T9 x_vs, pct_vs, mcap, gt and near: synthetic', (() => { const r: any = M.fil
       if (/\{\{|\{\w+:\d|undefined|NaN/.test(JSON.stringify(k))) probs.push(c + ':' + pn + ':leftover');
     }
   }
+  // T10 GUARDS THE TEMPLATE AND THE RENDERER, NOT THE SOURCE (measured 31 December 2026). Every render below goes
+  // through fillTemplatePb with card_templates.json, so a figure corrected only in studies_rest/studies_rest/pb/<CODE>.json
+  // never reaches these renders and never turns this test red: blanking HRHO's lines_ar[0] in its pb file left T10 green,
+  // while an unfillable slot in card_templates.json turned it red (HRHO:below-edge:bad_template). A green here is a
+  // statement about the template; a repair applied to the source is covered by nothing on this line.
   t('T10 all codes x 6 live positions (' + n + ' renders): no empty headline, no empty line, no leftover slot', probs.length === 0, probs.slice(0, 12).concat([String(probs.length)])); }
 { const syn = (close: number) => (M.fillTemplatePb({ range: { low: 10, base: 15, high: 20 }, price: 1, lines_ar: [] }, { templated: true, conditioned_sentences: 2, marker_at_template: 'above', bases: {}, fields: { headline_ar: '{{if:marker=above}}h{{/if}}', lines_ar: ['{{if:marker=above}}x{{/if}}', 'وعلى y', '{{if:marker=above}}وعلى z{{/if}} rest', 'keep و line'] } }, { status: 'normal', close, date: '2026-11-30' }, null, 10).card as any);
   const a = syn(25), b = syn(15);
