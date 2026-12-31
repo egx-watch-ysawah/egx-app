@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T10:31:11+02:00",
+ "generated_at": "2026-12-31T10:41:15+02:00",
  "session_date": "2026-12-31",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,15 +12,36 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 130,
- "entries": [],
- "pending": {
-  "COSG|breakout60": {
-   "ut": 1798704407,
-   "n": 1
+ "checked": 203,
+ "entries": [
+  {
+   "code": "COSG",
+   "name_ar": "القاهرة للزيوت والصابون",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 1.83,
+   "prev_close": 1.83,
+   "live_price": 1.84,
+   "print_time": "2026-12-31T10:06:47+02:00",
+   "seen_at": "2026-12-31T10:18:50+02:00",
+   "state": "مبدئية"
   },
-  "ETEL|breakout60": {
-   "ut": 1798704454,
+  {
+   "code": "ETEL",
+   "name_ar": "المصرية للاتصالات",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 148.0,
+   "prev_close": 147.99,
+   "live_price": 149.02,
+   "print_time": "2026-12-31T10:07:34+02:00",
+   "seen_at": "2026-12-31T10:19:29+02:00",
+   "state": "مبدئية"
+  }
+ ],
+ "pending": {
+  "MMAT|breakout60": {
+   "ut": 1798704481,
    "n": 1
   }
  }
