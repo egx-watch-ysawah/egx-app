@@ -42,7 +42,7 @@ export function HomePanel() {
   // THE SCANNER'S OWN TICK PER INDEX, kept apart from every file stamp (main, 31 December 2026). egx30_level.json carries
   // as_of per index - the scanner's tick for that index - and the cards printed the block file's read stamp under the words
   // "last change" instead, which overstated freshness by about half an hour on the two cards a reader looks at first.
-  const [lvAs, setLvAs] = useState<{ e30: string; e70: string }>({ e30: '', e70: '' });
+  const [lvAs, setLvAs] = useState<{ e30: string; e70: string; read: string }>({ e30: '', e70: '', read: '' });
   useEffect(() => {
     let on = true;
     getIndex().then(x => on && setIx(x || { err: true }));
@@ -71,7 +71,13 @@ export function HomePanel() {
       const g = (k: string) => (j && j.indices && j.indices[k] && typeof j.indices[k].as_of === 'string' ? j.indices[k].as_of : '');
       if (!on || !j) return;
       const e30 = g('EGX30'), e70 = g('EGX70EWI');
-      if (e30 || e70) setLvAs(v => ({ e30: e30 || v.e30, e70: e70 || v.e70 }));
+      // «آخر قراءة» IS THIS FILE'S OWN READ STAMP, NOT THE BLOCK'S (main, 31 December 2026). The card took the read from the
+      // block it drew (indices.egx30.fetched_at_utc), so the two cards dated one read two ways - 13:22 on EGX 30 and 13:32
+      // on EGX 70 - while egx30_level.json was read once, at 13:32:43. The same fault as the change stamp, the other way
+      // round: each half must name its own object. The read is the file's fetched_at_utc, the same on both cards; the change
+      // is the index's own as_of and differs, which is the whole point of printing both.
+      const rd = j && typeof j.fetched_at_utc === 'string' ? j.fetched_at_utc : '';
+      if (e30 || e70 || rd) setLvAs(v => ({ e30: e30 || v.e30, e70: e70 || v.e70, read: rd || v.read }));
     });
     return () => { on = false; };
   }, []);
@@ -157,6 +163,7 @@ export function HomePanel() {
       const srcAr = (sr: any) => { if (typeof sr !== 'string' || !sr) return ''; const a = ['TradingView']; if (/delayed 15 min/i.test(sr)) a.push('المصدر بيعلن تأخير 15 دقيقة'); if (/single source/i.test(sr)) a.push('مصدر واحد'); return a.join('، '); };
       const pts = (v: any) => fin(v) && v !== 0 ? <small style={{ color: '#b4bac4', fontSize: 12 }}>{v < 0 ? 'ناقص ' : 'زائد '}<bdi dir="ltr">{Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</bdi> نقطة</small> : null;
       const beforeCloseT = !!q30 && !!q30.fetched_at_utc && !isCloseStamp(q30.fetched_at_utc);
+      const lvRead = lvAs.read; // the level file's own read stamp: one value, both index cards
       const Half = ({ nm, x, line, pre: pre0, rd }: { nm: string; x: any; line: React.ReactNode; pre?: string; rd?: string }) => {
         const beforeClose = pre0 === 'إغلاق ' && !!x && !!x.fetched_at_utc && !isCloseStamp(x.fetched_at_utc);
         const oldV = pre0 === '' && !!x && isOld(x.fetched_at_utc);
@@ -182,7 +189,7 @@ export function HomePanel() {
             const own = (x && typeof (x as any).as_of === 'string' && (x as any).as_of)
               || (x && typeof (x as any).scanner_update_time === 'number' && (x as any).scanner_update_time > 0 ? new Date((x as any).scanner_update_time * 1000).toISOString() : '');
             const chgAt = own || (x && x.fetched_at_utc) || '';
-            const readAt = (x && x.fetched_at_utc) || rd || '';
+            const readAt = lvRead || (x && x.fetched_at_utc) || rd || '';
             if (!tmS(chgAt) && !tmS(readAt)) return null;
             // THE AGE BELONGS TO THE CHANGE, NOT TO THE READ (main, 31 December 2026). With the change stamp now the index's
             // own tick and the read stamp ours, an age printed after the read would answer the wrong question: the card read
