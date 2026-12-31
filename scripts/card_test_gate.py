@@ -149,6 +149,7 @@ SUITES = [
     'test_pages_price_sync_book',  # a page's price and its book multiple move together or the sentence is refused
     'test_publish_claim',          # a close names the publish it claims: the run, the jobs, the publish step's result
     'test_release_gate_scope',     # the gate's scope travels with its verdict, so an empty release_gate is not two facts
+    'test_v50m_storefinal',        # the session is read from the store, so the rule is asserted, not yesterday's date
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the
