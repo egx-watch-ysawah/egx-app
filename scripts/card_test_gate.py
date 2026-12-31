@@ -153,6 +153,11 @@ SUITES = [
     'test_publish_claim',          # a close names the publish it claims: the run, the jobs, the publish step's result
     'test_release_gate_scope',     # the gate's scope travels with its verdict, so an empty release_gate is not two facts
     'test_v50m_storefinal',        # the session is read from the store, so the rule is asserted, not yesterday's date
+    # WIRED ON 31 DECEMBER 2026, the second of the two the wiring pass named next. It ran nowhere because it imported
+    # .tmp_cardtext.mjs, a file the header told a person to build by hand; in a clean tree the import threw before the
+    # first assertion, so what looked like a broken suite was a missing step. It now builds cardtext.ts itself with
+    # esbuild into os.tmpdir() and imports the built file: 10 assertions, exit 0 in a tree with no .tmp_cardtext.mjs.
+    'test_card_ratio',             # a printed multiple equals the price over the book on the same line, and the fixer is called on every path
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the

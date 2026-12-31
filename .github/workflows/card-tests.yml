@@ -53,6 +53,12 @@ jobs:
           head -6 test_v84_closedmatch.mts
       - name: The decision-card check fails on an empty card (proves the guard fires, not just that it is green)
         run: python3 test_decision_cards.py .
+      # THE TREE THE SLIM SUITE READS (31 December 2026). test_v76_slim asserts against dist/fairvalue/ranges_slim.json
+      # and the dist tree build.mjs writes; without a build its V10 and V11 fail on a missing file, which reads as a
+      # broken suite rather than a missing step. The build is offline (no fetch, no commit, no deploy - the job is
+      # contents: read), so it costs seconds here and changes nothing this workflow can publish.
+      - name: Build the tree the gate's suites read (offline: no fetch, no commit, no deploy)
+        run: node build.mjs
       - name: Card test gate
         run: python3 scripts/card_test_gate.py --verdict
 # SCHEDULE RE-REGISTRATION, 28 December 2026. The recreated repo never fired a single event=schedule run in two hours:

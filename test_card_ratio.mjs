@@ -1,9 +1,24 @@
-// node --experimental-vm-modules is not needed: build the module first.
-//   ./node_modules/.bin/esbuild cardtext.ts --format=esm --outfile=.tmp_cardtext.mjs && node test_card_ratio.mjs
-import { fixBookRatio } from './.tmp_cardtext.mjs';  // built by the run line in the header
+// Run it with `node test_card_ratio.mjs`: the module it imports is built here, from cardtext.ts, into a temp dir.
+//
+// IT USED TO REQUIRE A FILE NOTHING GENERATES (31 December 2026). The header said to run esbuild into .tmp_cardtext.mjs
+// before this suite, so in a clean tree - which is what CI is - the import threw ERR_MODULE_NOT_FOUND and the suite
+// never reached an assertion. A suite that depends on a file nothing generates is a suite that cannot run, and the
+// failure looks like a broken suite rather than a missing step. The build is now inside the suite: esbuild is a
+// dependency of this repo, the output goes to os.tmpdir() so the tree is left clean, and the import is the built file.
+import { build } from 'esbuild';
 import fs from 'fs';
+import { mkdtempSync } from 'fs';
+import { tmpdir } from 'os';
+import { join } from 'path';
+import { pathToFileURL } from 'url';
+const OUT = join(mkdtempSync(join(tmpdir(), 'cardratio-')), 'cardtext.mjs');
+await build({ entryPoints: ['cardtext.ts'], bundle: true, format: 'esm', outfile: OUT, logLevel: 'silent' });
+const { fixBookRatio } = await import(pathToFileURL(OUT).href);
 let pass = 0, fail = 0;
-const eq = (name, got, want) => { if (got === want) { pass++; } else { fail++; console.log('FAIL', name, '\n  got :', got, '\n  want:', want); } };
+// One line per assertion, in the shape the card gate counts ('PASS name' / 'FAIL name'). It used to count silently and
+// print only the failures, so a suite that asserted ten times looked to the gate exactly like a suite that asserted
+// nothing - the guard read it as ASSERTED NOTHING, which is the correct reading of a log with no assertions in it.
+const eq = (name, got, want) => { if (got === want) { pass++; console.log('PASS ' + name); } else { fail++; console.log('FAIL', name, '\n  got :', got, '\n  want:', want); } };
 
 // 1. the case that started it: a multiple that disagrees with the price and book printed beside it
 eq('GRCA stale-ratio input is recomputed',
