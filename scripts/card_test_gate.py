@@ -132,6 +132,23 @@ SUITES = [
     'test_v103_catalogue',      # the catalogue of cards and routes answers for every code the app claims to cover
     'test_card_price_date',     # a price a card prints as its own carries the card's own close date (DTPP FIRE MEPA RAKT, 31 Dec 2026)
     'test_v104_batch1',         # the first batch's assertions, one per defect it was written against
+    # WIRED ON 31 DECEMBER 2026, six at once, out of the nineteen that neither a workflow step nor this list ran. The
+    # qualification is the same one as 30 December and it is the only one that matters for "green first, then wire":
+    # each of the six asserts a relationship and each returned 0 having executed assertions when run by hand on d710a88.
+    # The other thirteen of the nineteen stay out, and they are counted here so the number is a measurement and not a
+    # note: eleven ran and failed (test_capital_returns 2 of 65, test_score_movement_guard 1 of 4,
+    # test_store_extend_move_guard 2, test_v50m_storefinal 3 of 16, test_v57_hold_ui 33 of 38, test_v65_visual 2 of 197,
+    # test_v68_guard 18 of 493, test_v74_noref_live 1 of 8, test_v76_slim 5 of 11, test_v92_bootshell 2 of 10,
+    # test_v66_build 3 of 3) and two crashed before their first assertion (test_card_ratio imports a .tmp_cardtext.mjs
+    # that nothing generates in a clean tree; test_v66_runtime is a browser script and MutationObserver does not exist
+    # in node). A red suite wired into a gate that fails on red does not become coverage: it becomes the red everyone
+    # learns to skip, which is the shape this file was written to end.
+    'test_decline_verdict',        # a declined decline says it was a decline, from the record's own field
+    'test_declined_issue',         # the declined issue is a check that can fail, not a wording change
+    'test_page_ratio_period',      # the period rule names the period or removes the multiple, on a frozen pre-rewrite fixture
+    'test_pages_price_sync_book',  # a page's price and its book multiple move together or the sentence is refused
+    'test_publish_claim',          # a close names the publish it claims: the run, the jobs, the publish step's result
+    'test_release_gate_scope',     # the gate's scope travels with its verdict, so an empty release_gate is not two facts
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the
