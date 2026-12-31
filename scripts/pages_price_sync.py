@@ -125,15 +125,42 @@ def rewrite_text(text, price, pdate, code=None):
     # know that day. It used to rewrite the date anyway, so the block's date walked forward to the card's
     # close on every build while its value stayed: nine pages read "إغلاق 10 ديسمبر" over a number that was
     # the close of 26 November. walk/walk_apply hand this function every string but as_of_ar of those blocks.
-    for dm in list(re.finditer(r'(' + IGHLAAQ + '|' + IQFAAL + r')\s+(\d{1,2})\s+(\S+)\s+(\d{4})', text)):
-        mon = MONTHS.get(dm.group(3).strip('\u060c).'))
-        if mon and (int(dm.group(4)), mon, int(dm.group(2))) != pdate:
-            new_date = dm.group(1) + ' ' + date_ar(pdate)
-            changes.append(('close_date', dm.group(0), new_date))
-            text = text[:dm.start()] + new_date + text[dm.end():]
+    # A SENTENCE THAT NAMES A MULTIPLE BUT NOT ITS BASE IS REFUSED, NOT HALF-UPDATED (31 December 2026). TAQA printed
+    # «السعر 13.67 جنيه (إغلاق 29 ديسمبر 2026) حوالي 9.1 مرة القيمة الدفترية 1.5011 وحوالي 274 مرة ربح السنة المحسوب»,
+    # and this pass moved the price and the date to the 30 December close while leaving 9.1 and 274 where the author put
+    # them: a reader can divide 13.75 by 1.5011 and get 9.16, and the sentence contradicted itself in the one place it
+    # shows its arithmetic. The book multiple is recomputable - its base, 1.5011, is printed in the same sentence - and
+    # now moves with the price (the pattern below accepts «مرة القيمة الدفترية», which it did not before, which is why
+    # these sentences were half-updated rather than not touched). A multiple whose base is only named in words («ربح
+    # السنة المحسوب») cannot be recomputed here, so the sentence is left exactly as its author wrote it: a sentence
+    # consistent with the last author is a smaller lie than a new price beside an old ratio. The refusal covers the
+    # close date too, which is why the date pass below runs per sentence rather than over the whole string.
+    sents = re.split(r'(?<=[.!؟])\s+', text)
+    refused = {}
+    for i, sent in enumerate(sents):
+        unb = [u.group(0) for u in re.finditer(
+            r'\u062d\u0648\u0627\u0644\u064a\s+' + NUM + r'\s*\u0645\u0631\u0629\s+(?!' + BOOK + r'|' + BOOK_SHORT + r')', sent)]
+        pm0 = re.search(SAL + r'\s+' + NUM, sent)
+        if unb and pm0 and not same(price, pm0.group(1)):
+            refused[i] = unb[0]
+    for i, sent in enumerate(sents):
+        if i in refused:
+            continue
+        for dm in list(re.finditer(r'(' + IGHLAAQ + '|' + IQFAAL + r')\s+(\d{1,2})\s+(\S+)\s+(\d{4})', sent)):
+            mon = MONTHS.get(dm.group(3).strip('\u060c).'))
+            if mon and (int(dm.group(4)), mon, int(dm.group(2))) != pdate:
+                new_date = dm.group(1) + ' ' + date_ar(pdate)
+                changes.append(('close_date', dm.group(0), new_date))
+                sent = sent[:dm.start()] + new_date + sent[dm.end():]
+        sents[i] = sent
+    text = ' '.join(sents)
     # the price claims and the close date, sentence by sentence
     out = []
-    for sent in re.split(r'(?<=[.!؟])\s+', text):
+    for i, sent in enumerate(sents):
+        if i in refused:
+            unresolved.append(('multiple_without_base', refused[i], sent[:120]))
+            out.append(sent)
+            continue
         new = sent
         if code not in EXEMPT_PRICE_CLAIM and not DATED_IN_SENTENCE.search(sent):
             for pm in reversed(list(re.finditer(LAST_PRICE + NUM, new))):
@@ -196,7 +223,9 @@ def rewrite_text(text, price, pdate, code=None):
             # figures in the same sentence, each recomputed from the base the sentence prints
             for pat, kind, fn in (
                 (r'(\u062d\u0648\u0627\u0644\u064a\s+)' + NUM + r'(%\s*\u0645\u0646\s+' + BOOK + r'(?:\s+' + NUM + r')?)', 'book_pct', None),
-                (r'(\u062d\u0648\u0627\u0644\u064a\s+)' + NUM + r'(\s*\u0645\u0631\u0629\s+' + BOOK_SHORT + r'(?:\s+' + NUM + r')?)', 'book_x', None),
+                # «مرة القيمة الدفترية» as well as «مرة الدفترية»: the longer form is what every page in this shape
+                # prints, and without it the multiple beside a rewritten price was left frozen (31 December 2026).
+                (r'(\u062d\u0648\u0627\u0644\u064a\s+)' + NUM + r'(\s*\u0645\u0631\u0629\s+(?:' + BOOK + r'|' + BOOK_SHORT + r')(?:\s+' + NUM + r')?)', 'book_x', None),
             ):
                 mm = re.search(pat, new)
                 if mm:
