@@ -37,6 +37,19 @@ Page prose in `studies_rest/studies_rest/pages/<CODE>.json` that carries a price
 
 The 119: ADIB AIH AMII AMOC APSW ARAB ASPI ATLC BIGP BINV BIOC CANA CCRS CEFM CICH CIEB CIRA CNFN COMI CPCI CPME CRST CSAG DGTZ DOMT DTPP EASB EBSC ECAP EDFM EEII EGBE EGSA EGTS ELEC ELNA ELWA EMFD EOSB FAIT FAITA FNAR FTNS GDWA GIHD GMCI GRCA GSSC GTWL HALN HDBK HRHO ICID IFAP INFI IRON ISMQ KABO KWIN KZPC LCSW MAAL MASR MBEG MBSC MENA MHOT MILS MIPH MMAT MOED MOIL MOIN MOSC MPCI NAHO NARE NCCW NEDA NHPS NINH NIPH OCPH ODIN OFH OIH OLFI ORAS ORHD PHAR PHGC POUL PRMH QNBE RACC RAKT RKAZ ROTO RUBX SAUD SCEM SCFM SDTI SEIG SPIN SPMD SVCE TALM TAQA TWSA UBEE UEFM UPMS UTOP VALU VERT WCDF WKOL ZEOT
 
+## Two shapes, two methods (31 December 2026)
+
+A sweep for "a surface states a date from a literal" finds one of two things, and only the first is findable by grep:
+
+- **A typed literal.** Someone wrote a date in a component and the page prints it. `grep -n '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]'` over the `.tsx` files finds every candidate; what is left is deciding which are data, which are comments, and which are claims. Measured 31 December: 12 files carried a typed date, four named surfaces were already fixed (DecisionCard's anchor, homeboard's stamp, screen_info's coverage date, fv6's special case), and one claim remains (`ui2026/RangeCard.tsx` `PLACED_BEFORE_CLOSE`).
+- **A surface naming a time or a coverage and reading a field that belongs to a different object.** No literal, so grep reports the file clean. The only method is to read the label and ask which object the expression belongs to: does «آخر تحديث» print the file's read stamp, or one row's date? does «لقطة» print the snapshot the list came from, or the oldest row in it?
+
+Measured on the second shape the same day: `others.tsx` printed «القايمة دي من لقطة TradingView {cairo(atF)}», where `atF` is the OLDEST `as_of` among rows carrying a snapshot, while the freshness clause beside it computed from the file stamp - two moments in one sentence, and on the 129-stock page one old row dragged the date a reader saw backwards. A literal-only sweep reported the page clean while it was wrong. The index cards' «آخر تغيير» had the same shape on the same day: the file's read stamp under the name of the index's own update.
+
+So a sweep has two passes and both are required: **grep for the typed date, then read every label that names a time or a coverage and ask which object its field belongs to.** A pass that only greps should say so in its report, because it cannot see the second shape.
+
+Dead data, for the next person who finds it and wonders: `gold/gold.tsx` carries `"updated": "2026-11-26T21:50:00+02:00"`, `lastSourceDate` and `GOLD_CLOSE = 3589.44`, and nothing in `gold.tsx` or `ui2026/GoldVisual.tsx` reads any of the three. They are dead, not a surface; they are not in the count above.
+
 ## What follows
 
 A code in the third list is a page whose prose ages silently. The size is 118, not one, and the shape of the fix is the one UTOP already pilots: template the string slots so a price sentence renders from the price field, then widen `MULT_PILOT` code by code with P9 watching. Nothing in this record is a proposal to hand-edit 118 pages.
