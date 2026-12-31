@@ -5428,17 +5428,17 @@
   },
   "EOSB": {
    "code": "EOSB",
-   "as_of": "2026-12-28",
+   "as_of": "2026-12-30",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 3,
    "stored_range": {
     "low": 0.3905,
-    "base": 0.9987,
-    "high": 1.4344
+    "base": 1.007,
+    "high": 1.4385
    },
-   "stored_width_pct": 267.3,
+   "stored_width_pct": 268.4,
    "method": "pb",
    "base": 0.411,
    "base_date": "2026-11-26",
@@ -5446,64 +5446,64 @@
    "base_snippet": null,
    "mult": {
     "low": 0.95,
-    "base": 2.43,
-    "high": 3.49
+    "base": 2.45,
+    "high": 3.5
    },
-   "mult_source": "أقل شركة 0.95، الوسيط 2.43، أعلى شركة 3.49 لمكرر القيمة الدفترية لـ9 شركة وساطة وخدمات مالية (بدون العروبة)",
-   "mult_date": "2026-12-28",
+   "mult_source": "أقل شركة 0.95، الوسيط 2.45، أعلى شركة 3.50 لمكرر القيمة الدفترية لـ9 شركة وساطة وخدمات مالية (بدون العروبة)",
+   "mult_date": "2026-12-30",
    "peers": [
     {
      "code": "ASPI",
-     "multiple": 0.84,
-     "date": "2026-12-28",
+     "multiple": 0.86,
+     "date": "2026-12-30",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - مؤشر قديم من يونيو 2026، مش مؤكد"
     },
     {
      "code": "BTFH",
      "multiple": 0.91,
-     "date": "2026-12-28",
+     "date": "2026-12-30",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8)"
     },
     {
      "code": "HRHO",
      "multiple": 0.95,
-     "date": "2026-12-28",
+     "date": "2026-12-30",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8)"
     },
     {
      "code": "PRMH",
-     "multiple": 1.41,
-     "date": "2026-12-28",
+     "multiple": 1.4,
+     "date": "2026-12-30",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - مؤشر قديم من يونيو 2026، مش مؤكد"
     },
     {
      "code": "AFDI",
-     "multiple": 2.43,
-     "date": "2026-12-28",
+     "multiple": 2.45,
+     "date": "2026-12-30",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - من قوائم 9 شهور 2026"
     },
     {
      "code": "EASB",
-     "multiple": 2.43,
-     "date": "2026-12-28",
+     "multiple": 2.49,
+     "date": "2026-12-30",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - من قوائم 9 شهور 2026"
     },
     {
      "code": "KWIN",
-     "multiple": 3.49,
-     "date": "2026-12-28",
+     "multiple": 3.5,
+     "date": "2026-12-30",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - من قوائم 9 شهور 2026"
     },
     {
      "code": "EBSC",
-     "multiple": 3.88,
-     "date": "2026-12-28",
+     "multiple": 4.03,
+     "date": "2026-12-30",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - من قوائم 9 شهور 2026"
     },
     {
      "code": "GRCA",
-     "multiple": 3.84,
-     "date": "2026-12-28",
+     "multiple": 3.95,
+     "date": "2026-12-30",
      "source": "القايمة الموحدة للوساطة والخدمات المالية (مراجعة pod8) - مؤشر قديم من يونيو 2026، مش مؤكد"
     }
    ],
@@ -10750,100 +10750,100 @@
   },
   "PRDC": {
    "code": "PRDC",
-   "as_of": "2026-12-03",
+   "as_of": "2026-12-30",
    "price_date": "2026-11-26",
    "status": "range",
    "confidence_level": "weak",
    "tier": 3,
    "stored_range": {
-    "low": 11.61,
-    "base": 13.12,
-    "high": 14.58
+    "low": 10.58,
+    "base": 12.17,
+    "high": 14.34
    },
-   "stored_width_pct": 25.6,
+   "stored_width_pct": 35.5,
    "method": "pb",
    "base": 6.7805,
    "base_date": "2026-11-26",
    "base_source": "field:bvps",
    "base_snippet": null,
    "mult": {
-    "low": 1.7125,
-    "base": 1.935,
-    "high": 2.15
+    "low": 1.56,
+    "base": 1.795,
+    "high": 2.115
    },
-   "mult_source": "مكرر القيمة الدفترية من 1.6075 (الربع الأول) لـ 2.04 (الربع الأعلى) في 12 شركة، والوسيط 1.725 هو الرقم الأوسط في النطاق",
-   "mult_date": "2026-12-03",
+   "mult_source": "مكرر القيمة الدفترية من 1.5600 (الربع الأول) لـ 2.12 (الربع الأعلى) في 12 شركة، والوسيط 1.795 هو الرقم الأوسط في النطاق",
+   "mult_date": "2026-12-30",
    "peers": [
     {
      "code": "DAPH",
-     "multiple": 3.74,
-     "date": "2026-12-03",
+     "multiple": 3.28,
+     "date": "2026-12-30",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "HELI",
-     "multiple": 2.48,
-     "date": "2026-12-03",
+     "multiple": 2.43,
+     "date": "2026-12-30",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "OBRI",
-     "multiple": 2.56,
-     "date": "2026-12-03",
+     "multiple": 2.47,
+     "date": "2026-12-30",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "EHDR",
-     "multiple": 2.04,
-     "date": "2026-12-03",
+     "multiple": 2.01,
+     "date": "2026-12-30",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "ORHD",
-     "multiple": 1.98,
-     "date": "2026-12-03",
+     "multiple": 1.85,
+     "date": "2026-12-30",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "OCDI",
-     "multiple": 1.94,
-     "date": "2026-12-03",
+     "multiple": 1.75,
+     "date": "2026-12-30",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "ELSH",
-     "multiple": 1.76,
-     "date": "2026-12-03",
+     "multiple": 1.56,
+     "date": "2026-12-17",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "TMGH",
-     "multiple": 1.8,
-     "date": "2026-12-03",
+     "multiple": 1.77,
+     "date": "2026-12-30",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "AMER",
-     "multiple": 1.93,
-     "date": "2026-12-03",
+     "multiple": 1.82,
+     "date": "2026-12-30",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "PHDC",
-     "multiple": 1.57,
-     "date": "2026-12-03",
+     "multiple": 1.56,
+     "date": "2026-12-30",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "EMFD",
-     "multiple": 0.92,
-     "date": "2026-12-03",
+     "multiple": 0.86,
+     "date": "2026-12-30",
      "source": "feed (TradingView scan)"
     },
     {
      "code": "ELKA",
-     "multiple": 0.43,
-     "date": "2026-12-03",
+     "multiple": 0.42,
+     "date": "2026-12-30",
      "source": "feed (TradingView scan)"
     }
    ],

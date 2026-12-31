@@ -3469,6 +3469,33 @@
     "source": "store close 124.25 on 2026-11-26 / printed multiple 1.64 (error up to +-0.30%)",
     "base_date": "2026-11-26"
    }
+  },
+  "RMDA": {
+   "CPCI": {
+    "eps": 36.26,
+    "source": "inputs.json CPCI base (field:eps.ttm)",
+    "base_date": "2026-11-26"
+   },
+   "ADCI": {
+    "eps": 16.915966386554622,
+    "source": "store close 221.43 on 2026-12-30 / printed multiple 13.09 (error up to +-0.04%)",
+    "base_date": "2026-12-30"
+   },
+   "MPCI": {
+    "eps": 21.378766140602583,
+    "source": "store close 298.02 on 2026-12-30 / printed multiple 13.94 (error up to +-0.04%)",
+    "base_date": "2026-12-30"
+   },
+   "AXPH": {
+    "eps": 138.07289293849658,
+    "source": "store close 1212.28 on 2026-12-30 / printed multiple 8.78 (error up to +-0.06%)",
+    "base_date": "2026-12-30"
+   },
+   "OCPH": {
+    "eps": 11.611328125,
+    "source": "store close 178.35 on 2026-12-30 / printed multiple 15.36 (error up to +-0.03%)",
+    "base_date": "2026-12-30"
+   }
   }
  }
 }

@@ -2,7 +2,7 @@
  "schema": 2,
  "contract": "Receipt of the peer rows in the tree this build is publishing, written by the build itself. ok=false means the peer rows are not as new as the published session, or carry no values; the reasons are named. Written by scripts/peer_receipt.py from build.mjs.",
  "written_by": "scripts/peer_receipt.py (build.mjs)",
- "written_at": "2026-12-30T17:01:36Z",
+ "written_at": "2026-12-31T05:57:40Z",
  "source": "pb cards: studies_rest/studies_rest/pb/*.json peers[]",
  "session": "2026-12-30",
  "store_session": "2026-12-30",
