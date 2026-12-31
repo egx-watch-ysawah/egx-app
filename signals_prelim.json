@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T10:41:15+02:00",
+ "generated_at": "2026-12-31T10:51:18+02:00",
  "session_date": "2026-12-31",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 203,
+ "checked": 207,
  "entries": [
   {
    "code": "COSG",
@@ -33,16 +33,23 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 148.0,
    "prev_close": 147.99,
-   "live_price": 149.02,
+   "live_price": 148.9,
    "print_time": "2026-12-31T10:07:34+02:00",
    "seen_at": "2026-12-31T10:19:29+02:00",
    "state": "مبدئية"
+  },
+  {
+   "code": "MMAT",
+   "name_ar": "MMAT",
+   "rule": "breakout60",
+   "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
+   "level": 6.35,
+   "prev_close": 6.3,
+   "live_price": 6.45,
+   "print_time": "2026-12-31T10:08:01+02:00",
+   "seen_at": "2026-12-31T10:27:21+02:00",
+   "state": "مبدئية"
   }
  ],
- "pending": {
-  "MMAT|breakout60": {
-   "ut": 1798704481,
-   "n": 1
-  }
- }
+ "pending": {}
 }
