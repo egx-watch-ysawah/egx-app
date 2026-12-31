@@ -112,7 +112,8 @@ class CardNumberBasisCheck(unittest.TestCase):
         root = build_root(card, ["السعر حوالي 30.0 مرة الربح."])
         try:
             p = os.path.join(root, "fairvalue", "card_templates.json")
-            tpl = json.load(open(p, encoding="utf-8"))
+            with open(p, encoding="utf-8") as fh:
+                tpl = json.load(fh)
             tpl["rows"]["TEST"]["written_for"] = "2026-12-30"
             with open(p, "w", encoding="utf-8") as fh:
                 json.dump(tpl, fh, ensure_ascii=False)
@@ -128,7 +129,8 @@ class CardNumberBasisCheck(unittest.TestCase):
         root = build_root(card, ["النطاق 32.0 إلى 71.9."])
         try:
             p = os.path.join(root, "fairvalue", "card_templates.json")
-            tpl = json.load(open(p, encoding="utf-8"))
+            with open(p, encoding="utf-8") as fh:
+                tpl = json.load(fh)
             tpl["rows"]["TEST"]["written_for"] = "2026-12-30"
             with open(p, "w", encoding="utf-8") as fh:
                 json.dump(tpl, fh, ensure_ascii=False)
