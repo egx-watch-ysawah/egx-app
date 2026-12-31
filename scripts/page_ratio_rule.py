@@ -260,6 +260,9 @@ DROP_MEANS = re.compile(r'\u060c?\s*\u064a\u0639\u0646\u064a\s+\u0627\u0644\u063
 DROP_YEAR_CLAUSE = re.compile(r'\s*\u0648?\s*\u062d\u0648\u0627\u0644\u064a\s+[\d.,]+\s*\u0645\u0631\u0629\s+\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629\s+\u0627\u0644\u0645\u062d\u0633\u0648\u0628\s*(\([^)]*\))?')
 YEAR_MULTIPLE = re.compile(r'[\d.,]+\s*\u0645\u0631\u0629\s+\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629')
 BOOK_MULT_AR = re.compile(r'([\d.,]+)\s*\u0645\u0631\u0629+\s+\u0627\u0644\u0642\u064a\u0645\u0629+\s+\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629')
+STANDALONE = re.compile('\u0645\u0633\u062a\u0642\u0644\u0629')
+CONSOLIDATED = re.compile('\u0645\u062c\u0645\u0639\u0629')
+ON_STANDALONE = ' \u0639\u0644\u0649 \u0627\u0644\u0642\u0648\u0627\u0626\u0645 \u0627\u0644\u0645\u0633\u062a\u0642\u0644\u0629'
 BOOK_PRINTED = re.compile(r'\u0627\u0644\u0642\u064a\u0645\u0629+\s+\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629+\s*:?\s*[\d]')
 BOOK_CLAUSE = re.compile(r'\s*\u060c?\s*\u0648?\s*\u062d\u0648\u0627\u0644\u064a?\s*[\d.,]+\s*\u0645\u0631\u0629+\s+\u0627\u0644\u0642\u064a\u0645\u0629+\s+\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629+\s*[.]?')
 BASE_AFTER_MHSB = re.compile('\u0627\u0644\u0645\u062d\u0633\u0648\u0628' + r'\s*:?\s*[\d.,]+')
@@ -347,7 +350,33 @@ def book_base_absent(text):
         return text, None
     return new, ('drop_book', None)
 
-def guard_page(page, price, pdate, code):
+
+def basis_word(text, standalone_page):
+    """A book multiple on a page whose statements are STANDALONE says so, when the card beside it is consolidated.
+
+    LCSW and OFH are the two codes where the page and the card name different bases: the page computes from the
+    standalone accounts, the card's ratio from the consolidated ones, and the sentence printed the multiple as
+    though there were only one basis. The number is right against its own base - LCSW's 28.97 / 29.00 = 1.00 - and
+    a reader cannot tell which company it describes (main, 31 December 2026). Nothing else moves: the multiple, the
+    base and the price are the ones already there.
+    """
+    if not standalone_page or ON_STANDALONE.strip() in text or STANDALONE.search(text):
+        return text, None
+    m = BOOK_MULT_AR.search(text)
+    if not m:
+        return text, None
+    end = m.end()
+    # the insertion point sits after whatever the phrase carries: «للسهم», or a printed base and its unit
+    tail = re.match(r'\s*(?:' + '\u0644\u0644\u0633\u0647\u0645' + r'|[\d.,]+\s*' + '\u062c\u0646\u064a\u0647' + r')?', text[end:])
+    if tail:
+        end += tail.end()
+    # a bracketed base beside the multiple belongs to the same claim, so the words go after it, not between them
+    br = re.match(r'\s*\([^)]*\)', text[end:])
+    if br:
+        end += br.end()
+    return text[:end] + ON_STANDALONE + text[end:], ('basis', None)
+
+def guard_page(page, price, pdate, code, card_basis=''):
     """Rewrite every derivable figure, and record on each item which book its multiple came from.
 
     THE ITEM IS THE UNIT (main, 30 December 2026). A fin_item prints its book once, in the value line, and its
@@ -374,6 +403,11 @@ def guard_page(page, price, pdate, code):
                 if _pb:
                     break
     has_book = bool(_pb) or bool(BOOK_PRINTED.search(json.dumps(page, ensure_ascii=False)))
+    # the page's accounts are standalone and the card's ratio is consolidated: the sentence has to say which basis
+    _per = ''
+    if isinstance(_node, dict):
+        _per = str(_node.get('statements_period_ar') or '')
+    standalone_page = bool(STANDALONE.search(_per)) and bool(CONSOLIDATED.search(card_basis or ''))
 
     def walk(o, path='', item_book=None):
         if isinstance(o, list):
@@ -385,6 +419,11 @@ def guard_page(page, price, pdate, code):
                 t, act = period_rewrite(o, shares, stated)
                 if act:
                     changed.append((path, 'period_' + act[0], o[:90], t[:90]))
+                if standalone_page:
+                    t3, act3 = basis_word(t, standalone_page)
+                    if act3:
+                        changed.append((path, 'basis_standalone', t[:90], t3[:90]))
+                        t = t3
                 if not has_book:
                     t2, act2 = book_base_absent(t)
                     if act2:
@@ -474,7 +513,7 @@ def main():
         if not price:
             continue
         d = json.load(open(p))
-        new, changed, could_not = guard_page(d, price, card_price_date(card), code)
+        new, changed, could_not = guard_page(d, price, card_price_date(card), code, str((card.get('eps') or {}).get('basis', '')) if isinstance(card.get('eps'), dict) else '')
         if could_not:
             cannot_pages.append(code)
             cannot[code] = could_not

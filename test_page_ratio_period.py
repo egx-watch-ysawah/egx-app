@@ -57,7 +57,8 @@ def rewritten(m, code):
     """the page after one pass of the rule, and the edits it made"""
     pg = page(code)
     c = card(code)
-    new, changed, _cn = m.guard_page(pg, m.num(c.get('price')), m.card_price_date(c), code)
+    cb = str((c.get('eps') or {}).get('basis', '')) if isinstance(c.get('eps'), dict) else ''
+    new, changed, _cn = m.guard_page(pg, m.num(c.get('price')), m.card_price_date(c), code, cb)
     return new, changed, pg
 
 
@@ -107,6 +108,23 @@ def book_checks(m):
     _n, ch2, _ = m.guard_page(json.loads(json.dumps(egsa)), m.num(card('EGSA').get('price')), m.card_price_date(card('EGSA')), 'EGSA')
     check('the book rewrite is idempotent', not [x for x in ch2 if x[1].startswith('book_')], str([x[1] for x in ch2]))
 
+
+def basis_checks(m):
+    """a book multiple on a standalone-basis page says so when the card beside it is consolidated"""
+    lc, lch, _ = rewritten(m, 'LCSW')
+    lb = [c for c in lch if c[1] == 'basis_standalone']
+    lraw = json.dumps(lc, ensure_ascii=False)
+    check('LCSW: the book sentence names the standalone accounts', len(lb) == 1 and '\u0639\u0644\u0649\u0020\u0627\u0644\u0642\u0648\u0627\u0626\u0645\u0020\u0627\u0644\u0645\u0633\u062a\u0642\u0644\u0629' in lraw, '%d basis edits' % len(lb))
+    check('LCSW: the multiple and the price are untouched', '1.00 ' in lraw and '28.97' in lraw, '')
+
+    of, och, _ = rewritten(m, 'OFH')
+    ob = [c for c in och if c[1] == 'basis_standalone']
+    check('OFH: both copies of the sentence name the standalone accounts', len(ob) == 2, '%d basis edits' % len(ob))
+    check('OFH: the words land after the bracketed base, not inside it', not any('\u0627\u0644\u0642\u064a\u0645\u0629\u0020\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629  ' in c[3] for c in ob), '')
+
+    _n, ch2, _ = m.guard_page(json.loads(json.dumps(lc)), m.num(card('LCSW').get('price')), m.card_price_date(card('LCSW')), 'LCSW', str((card('LCSW').get('eps') or {}).get('basis', '')))
+    check('the basis rewrite is idempotent', not [x for x in ch2 if x[1].startswith('basis_')], str([x[1] for x in ch2]))
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--script', default=os.path.join(HERE, 'scripts', 'page_ratio_rule.py'))
@@ -142,6 +160,7 @@ def main():
 
     rewrite_checks(m)
     book_checks(m)
+    basis_checks(m)
 
     print('\n%d failure(s)' % len(FAILS))
     return 1 if FAILS else 0
