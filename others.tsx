@@ -124,6 +124,11 @@ export function OthersList() {
     return f.slice().sort((a, b) => wl(a) - wl(b) || (b.last_price * (b.volume || 0)) - (a.last_price * (a.volume || 0)) || String(a.name_ar || a.name_en || a.symbol).localeCompare(String(b.name_ar || b.name_en || b.symbol), 'ar'));
   }, [d, q, U, unr, sv, lpf, sIdx, store.feed, store.file]);
   // The list's own time is the oldest price time it shows, never the writer's file stamp: the stamp says when the file was read, which is a build fact, not a quote time.
+  // THE LIST'S STAMP IS THE FILE'S READ, NOT A ROW'S DATE (main, 31 December 2026). This sentence used to print
+  // `atF`, the OLDEST as_of among rows that carry a TradingView snapshot, as "the snapshot this list came from", while
+  // the freshness clause beside it computed from the file stamp - two moments in one sentence, and on the 129-stock
+  // page one old row dragged the date a reader saw backwards. A per-row snapshot date belongs against the row, where
+  // the row's own details print it; the list speaks for the file it was read from.
   const nFs = rows.filter(r => (r as any)._fs).length; const atF = nFs > 0 ? rows.map(r => ((r as any)._fs ? String(r.as_of || '') : '')).filter(Boolean).sort()[0] || '' : '';
   const lq = rows.map(r => (r as any)._q).filter((x: any) => x && !wildRow(lpf, '', x.ch)); const rbAt = lq.length ? (storeStamp(store) || lq.map((x: any) => x.ts || '').filter(Boolean).sort()[0]) : (atF || undefined); const rbSrc = lq.length ? (lq.some((x: any) => x.src !== 'Starta Markets') ? 'tv' : 'starta') as 'tv' | 'starta' : atF ? 'tv' as const : undefined;
   if (!d && store.file) return <div className="eg-pad"><h2 className="eg-h">باقي الأسهم</h2><p className="eg-note">لقطة الأسعار مش جاهزة دلوقتي. جرب تاني بعد شوية.</p></div>;
@@ -143,10 +148,10 @@ export function OthersList() {
     <UniSub u={U} />
     <Label />
     <RefreshBar tvOnly={(!!atF && !inSessionNow()) || (fb && rbSrc === 'tv' && !!rbAt)} none={inSessionNow() && !rbAt} at={rbAt} src={rbSrc} baseText={atF && !inSessionNow() ? "والتغيّر عن الإقفال السابق حسب TradingView" : "والتغيّر عن الإقفال السابق حسب TradingView"} />
-    {fb && store.file ? <p className="eg-note" style={{ margin: '4px 0' }}>القايمة دي من لقطة TradingView {cairo(atF || store.file.fetched_at_utc)}{(Date.now() - Date.parse(store.file.fetched_at_utc)) / 60000 > FILE_STALE_MIN ? '، وفيه لقطة أحدث لسه ماوصلتش.' : ' (متأخرة 15 دقيقة).'} التغيّر عن الإقفال السابق في نفس الملف، والسهم من غير سعر مرجعي بيظهر بالسعر بس.</p> : null}
+    {fb && store.file ? <p className="eg-note" style={{ margin: '4px 0' }}>القايمة دي من ملف الأسعار اللي قريناه {cairo(store.file.fetched_at_utc)}{(Date.now() - Date.parse(store.file.fetched_at_utc)) / 60000 > FILE_STALE_MIN ? '، وفيه لقطة أحدث لسه ماوصلتش.' : ' (متأخرة 15 دقيقة).'} تاريخ لقطة كل سهم مطبوع في تفاصيله. التغيّر عن الإقفال السابق في نفس الملف، والسهم من غير سعر مرجعي بيظهر بالسعر بس.</p> : null}
     <label className="ix-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="ادخل رمز أو اسم الشركة" aria-label="بحث في باقي الأسهم" /></label>
     <ListNote line="آلي من المصدر، مش مراجَع، مش توصية. مرتبة بقيمة التداول." date={at ? cairo(at).slice(0, 5) : undefined}>
-      <p>الأسهم دي مش في EGX 30 ولا EGX 70 ولا صفحات محفظتك. المصدر: {atF ? 'TradingView، لقطة ' + cairo(atF) : 'TradingView' + (at ? '، آخر لقطة ' + cairo(at) : '')}. مرتبة بقيمة التداول.{!inSessionNow() && !atF ? ' بعد الإقفال: السعر ' + (tvFinalWord(at) || 'لقطة ' + (at ? cairo(at) : '')) + '، والتغيّر عن الإقفال السابق حسب TradingView (المصدر مش بيدي تاريخه). السهم اللي لقطته بتاريخ تاني، أو مفيش تداول، بيظهر بالسعر بس.' : ''}</p>
+      <p>الأسهم دي مش في EGX 30 ولا EGX 70 ولا صفحات محفظتك. المصدر: {store.file && store.file.fetched_at_utc ? 'TradingView، القايمة اتقرت ' + cairo(store.file.fetched_at_utc) : 'TradingView' + (at ? '، آخر لقطة ' + cairo(at) : '')}. مرتبة بقيمة التداول.{!inSessionNow() && !atF ? ' بعد الإقفال: السعر ' + (tvFinalWord(at) || 'لقطة ' + (at ? cairo(at) : '')) + '، والتغيّر عن الإقفال السابق حسب TradingView (المصدر مش بيدي تاريخه). السهم اللي لقطته بتاريخ تاني، أو مفيش تداول، بيظهر بالسعر بس.' : ''}</p>
       <p>الشريط الصغير في الصف = مدى اليوم (أقل وأعلى سعر) ونقطة آخر سعر، وبيظهر بس لما المدى والسعر من نفس المصدر. مفيش تاريخ أسعار لباقي الأسهم هنا، فمفيش خط تاريخي. لسه مش موجود = المصدر مش بيدي الرقم.</p>
     </ListNote>
     <p className="ls-lg"><b>الحجم:</b> عدد الأسهم اللي اتداولت.</p>
