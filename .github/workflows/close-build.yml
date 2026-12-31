@@ -1262,21 +1262,46 @@ jobs:
           # The ledger is committed only on a run that published, and only this one file: a declined or failed run has
           # no business pushing anything, and the row for it is still written to the summary above so the fact survives
           # in the run. The commit is its own, the way 7c commits the withdrawal log.
+          # THE LEDGER COMMIT IS NON-FATAL AND LOUD (main, 31 December 2026). A publish that happened must never be
+          # reported as a failure because a record could not be pushed, and a record that went missing must never be
+          # absorbed. So: the run stays green, the summary carries the row itself (which always exists, whatever git
+          # did), and a failed commit prints LEDGER NOT COMMITTED with the tool's own words on the summary line.
           if added:
+              import time as _t
               git = ['git']
+              reason = ''
               subprocess.run(git + ['config', 'user.name', 'egx-bot'])
               subprocess.run(git + ['config', 'user.email', 'egx-bot@users.noreply.github.com'])
               subprocess.run(git + ['add', ROW_PATH])
               if subprocess.run(git + ['diff', '--cached', '--quiet']).returncode != 0:
                   subprocess.run(git + ['commit', '-q', '-m', 'ledger: close build %s (run %s)' % (session, row['run_id']), '--', ROW_PATH])
                   for _ in range(3):
-                      if subprocess.run(git + ['pull', '--rebase', '--autostash', '-q']).returncode == 0 and subprocess.run(git + ['push', '-q', 'origin', 'HEAD:main']).returncode == 0:
+                      pl = subprocess.run(git + ['pull', '--rebase', '--autostash', '-q'], capture_output=True, text=True)
+                      if pl.returncode != 0:
+                          reason = (pl.stderr or pl.stdout).strip().splitlines()[-1] if (pl.stderr or pl.stdout).strip() else 'git pull failed'
+                          _t.sleep(5)
+                          continue
+                      ps = subprocess.run(git + ['push', '-q', 'origin', 'HEAD:main'], capture_output=True, text=True)
+                      if ps.returncode == 0:
                           print('ledger: row for run %s committed' % row['run_id'])
+                          reason = ''
                           break
-                      import time as _t
+                      reason = (ps.stderr or ps.stdout).strip().splitlines()[-1] if (ps.stderr or ps.stdout).strip() else 'git push failed'
                       _t.sleep(5)
-                  else:
-                      print('::warning::the ledger row for run %s was written but the push failed 3 times' % row['run_id'])
+              if not reason and subprocess.run(git + ['diff', '--cached', '--quiet']).returncode != 0:
+                  reason = 'the row was committed locally but the push did not report success'
+              if reason:
+                  print('::warning::LEDGER NOT COMMITTED for run %s: %s' % (row['run_id'], reason))
+                  summary(['### LEDGER NOT COMMITTED',
+                           '',
+                           'The row below is the record; the commit that would have carried it into the repo did not happen.',
+                           'Reason: %s' % reason,
+                           '',
+                           '```',
+                           json.dumps(row, ensure_ascii=False, sort_keys=True),
+                           '```'])
+              else:
+                  summary(['Ledger row committed: run %s, session %s, verdict %s' % (row['run_id'], session, row['verdict'])])
           PYEOF
       - name: Open the blocked issue when the TradingView fetch stopped
         if: failure() && steps.fetch.outcome == 'failure'

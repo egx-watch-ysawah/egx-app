@@ -63,7 +63,7 @@ def heredoc_python(body):
     return '\n'.join(l[cut:] if l.strip() else '' for l in block.splitlines())
 
 
-def run_case(script, gate_run, gate_session, committed_for, run_id='run-1'):
+def run_case(script, gate_run, gate_session, committed_for, run_id='run-1', break_push=False):
     with tempfile.TemporaryDirectory() as d:
         subprocess.run(['git', 'init', '-q', '-b', 'main'], cwd=d, check=True)
         subprocess.run(['git', 'config', 'user.email', 't@t'], cwd=d, check=True)
@@ -77,6 +77,8 @@ def run_case(script, gate_run, gate_session, committed_for, run_id='run-1'):
         subprocess.run(['git', 'init', '-q', '--bare', bare], check=True)
         subprocess.run(['git', 'remote', 'add', 'origin', bare], cwd=d, check=True)
         subprocess.run(['git', 'push', '-q', '-u', 'origin', 'main'], cwd=d, check=True)
+        if break_push:
+            subprocess.run(['git', 'remote', 'set-url', 'origin', os.path.join(d, 'no-such-remote.git')], cwd=d, check=True)
         env = dict(os.environ, GATE_RUN=gate_run, GATE_SESSION=gate_session, GITHUB_RUN_ID=run_id,
                    GITHUB_EVENT_NAME='schedule', GATE_REASON='store already has %s' % committed_for,
                    GITHUB_STEP_SUMMARY=os.path.join(d, 'summary.md'))
@@ -136,6 +138,12 @@ def main():
     check('G2: a declined run pushes nothing', not pushed3, 'a declined run must not commit the ledger')
     rc4, summ4, log4, rows4, pushed4 = run_case(script, 'true', '2026-12-30', '2026-12-30', run_id='run-1')
     check('G2: a re-run of the same run id does not double the row', len(rows4) == 1, '%d row(s)' % len(rows4))
+
+    rc5, summ5, log5, rows5, pushed5 = run_case(script, 'true', '2026-12-30', '2026-12-30', run_id='run-9', break_push=True)
+    check('G2: a ledger commit that cannot push does NOT fail the run', rc5 == 0, 'exit %d' % rc5)
+    check('G2: and says LEDGER NOT COMMITTED on the summary', 'LEDGER NOT COMMITTED' in summ5, summ5.replace('\n', ' ')[:160])
+    check('G2: and the row itself survives in the summary', 'run-9' in summ5, summ5.replace('\n', ' ')[:160])
+    check('G2: and nothing reached the remote', not pushed5, 'a failed push must not report success')
 
     print('\n%d failure(s)' % len(FAILS))
     return 1 if FAILS else 0
