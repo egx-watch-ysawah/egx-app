@@ -34,6 +34,13 @@ export const fetchLevelQ = (key: 'EGX30' | 'EGX70EWI'): Promise<any> => fetchLev
   // tick if the scanner says so, and a level whose tick is yesterday is stale whatever the level-change time says (QA 7 Dec 2026).
   const tick = Number(k.scanner_update_time); const ut = Number(k.ut);
   const ms = Number.isFinite(tick) && tick > 1e9 ? tick * 1000 : (Number.isFinite(ut) && ut > 1e9 ? (ut > 1e12 ? ut : ut * 1000) : Date.parse(String(j.fetched_at_utc || '')));
+  // A FRESHNESS GATE THAT DISCARDS THE FIELD YOU NEED TO DESCRIBE STALENESS IS SELF-DEFEATING (main, 31 December 2026).
+  // This line rejects a level whose tick is more than EGX30_STALE_MIN old, and the scanner's own tick sits about thirty
+  // minutes behind our read - so the one call that carries the tick was exactly the one that refused to return it, and the
+  // home cards fell back to the block file's read stamp and overstated index freshness by half an hour. The tick does not
+  // stop being a fact about when the scanner updated the index because it is old; printing it is how a reader sees the
+  // index is behind. The rejection stays for the QUOTE - a level too old to show as a price is still too old to show as a
+  // price - and callers that need the tick read as_of straight from the file (ui2026/HomePanel.tsx does).
   if (!Number.isFinite(ms) || (Date.now() - ms) / 60000 > EGX30_STALE_MIN) return Promise.reject();
   // file_at: the level file's own read stamp, so a card showing the scanner's tick can also print when we last read the file.
   // as_of and kind are the writer's own per-entry facts (see egx30_level.py): as_of is the scanner's tick in Cairo time,
