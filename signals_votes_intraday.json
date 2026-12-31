@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T11:51:43+02:00",
+ "generated_at": "2026-12-31T12:01:46+02:00",
  "session_date": "2026-12-31",
  "as_of_close": "2026-12-30",
  "feed": {
@@ -20,17 +20,16 @@
     "rsi": 1,
     "vol": 1
    },
-   "price": 10.27,
-   "chg_pct": -0.48,
+   "price": 10.3,
+   "chg_pct": -0.19,
    "votes": {
     "trend": 0,
-    "mid": 0,
+    "mid": 1,
     "macd": 1,
     "rsi": 1,
     "vol": 0
    },
    "flipped": [
-    "mid",
     "vol"
    ],
    "vol_ratio": 0.09,
