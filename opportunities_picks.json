@@ -1,33 +1,33 @@
 {
- "session_date": "2026-12-29",
- "as_of": "2026-12-29T17:18:28+02:00",
+ "session_date": "2026-12-31",
+ "as_of": "2026-12-31T16:41:45+02:00",
  "picks": [
   {
-   "code": "NCCW",
+   "code": "AIFI",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "stop": 5.252
+   "stop": 2.819
   },
   {
-   "code": "ICFC",
+   "code": "MPCO",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "stop": 28.525
+   "stop": 2.18
   },
   {
-   "code": "IFAP",
+   "code": "ACGC",
    "grade": "weak",
    "size_pct": [
     2,
     3
    ],
-   "stop": 16.326
+   "stop": 13.063
   }
  ],
  "notes": []

@@ -1,61 +1,61 @@
 {
- "session_date": "2026-12-30",
- "as_of": "2026-12-30T18:01:50+02:00",
+ "session_date": "2026-12-31",
+ "as_of": "2026-12-31T16:41:45+02:00",
  "source": "TradingView (متأخر 15 دقيقة)",
  "items": [
   {
-   "code": "SVCE",
-   "name_ar": "جنوب الوادي للاسمنت",
+   "code": "AIFI",
+   "name_ar": "أطلس للاستثمار والصناعات الغذائية",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 8.79,
-   "chg_pct": 1.62,
-   "stop": 8.372,
-   "stop_dist_pct": 4.8,
+   "close": 3.0,
+   "chg_pct": 5.26,
+   "stop": 2.819,
+   "stop_dist_pct": 6.0,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 8.718,
-   "vol_ratio": 2.2,
-   "value_m": 77
+   "sma50": 2.474,
+   "vol_ratio": 4.6,
+   "value_m": 115
   },
   {
-   "code": "KABO",
-   "name_ar": "كابو",
+   "code": "MPCO",
+   "name_ar": "المنصورة للدواجن",
    "grade": "medium",
    "size_pct": [
     5,
     8
    ],
-   "close": 9.35,
-   "chg_pct": 0.65,
-   "stop": 8.733,
-   "stop_dist_pct": 6.6,
+   "close": 2.3,
+   "chg_pct": 6.48,
+   "stop": 2.18,
+   "stop_dist_pct": 5.2,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 7.407,
-   "vol_ratio": 2.0,
-   "value_m": 72
+   "sma50": 2.023,
+   "vol_ratio": 3.0,
+   "value_m": 309
   },
   {
-   "code": "CIRA",
-   "name_ar": "سيرا للتعليم (القاهرة للاستثمار والتنمية العقارية)",
+   "code": "ACGC",
+   "name_ar": "العربية لحليج الأقطان",
    "grade": "weak",
    "size_pct": [
     2,
     3
    ],
-   "close": 38.49,
-   "chg_pct": 2.1,
-   "stop": 36.589,
-   "stop_dist_pct": 4.9,
+   "close": 13.63,
+   "chg_pct": 1.26,
+   "stop": 13.063,
+   "stop_dist_pct": 4.2,
    "above_sma20": true,
    "above_sma50": true,
-   "sma50": 37.279,
-   "vol_ratio": 6.7,
-   "value_m": 40
+   "sma50": 13.43,
+   "vol_ratio": 1.9,
+   "value_m": 11
   }
  ],
  "notes": []
