@@ -203,6 +203,61 @@ def pe_record(item, price, pdate, code, item_book):
     return 'band', PE_BAND_AR % ('%g' % round(eps, 6))
 
 
+YEAR_PROFIT = re.compile(r'\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629')          # ربح السنة
+EX_FX = re.compile(r'\u0645\u0646\s+\u063a\u064a\u0631\s+\u0641\u0631\u0648\u0642\s+\u0627\u0644\u0639\u0645\u0644\u0629')   # من غير فروق العملة
+EPS_IN_SENTENCE = re.compile(r'[(]?([\d.]+)\s*\u062c\u0646\u064a\u0647\s+\u0644\u0644\u0633\u0647\u0645[)]?')
+NINE_MONTH_PROFIT = re.compile(r'9\s*\u0634\u0647\u0648\u0631[^\d]{0,60}?([\d,.]+)\s*\u0645\u0644\u064a\u0648\u0646')
+SHARE_COUNT = re.compile(r'\u0639\u062f\u062f\s+\u0627\u0644\u0623\u0633\u0647\u0645\s+([\d,]+)')
+
+
+def period_findings(page, code):
+    """A multiple whose base is a different PERIOD from the card's must name its period, or not print.
+
+    THE SENTENCE WAS THE ONLY OBJECT THAT KNEW ITS OWN PERIOD AND THE ONLY ONE THAT DID NOT SAY IT (main, 31 December
+    2026). TAQA printed «ربح السنة ... من غير فروق العملة (0.0492 جنيه للسهم) ... حوالي 279 مرة ربح السنة المحسوب» beside
+    a card printing 12.1x. Neither number is wrong: 0.0492 x 1,352,353,800 = 66.5m is the NINE-MONTH profit the page
+    itself reports as 65.4m, and the card's 1.115 is twelve months attributable. The sentence called nine months a year,
+    and a reader can divide 13.75 by 1.5011 and see the page arguing with itself.
+
+    This function does not rewrite anything. It reports, per sentence:
+      relabel - the base reproduces from the page's own nine-month profit (within 10%), so the period is known and the
+                sentence must say nine months; `proposed` is the sentence with the word changed;
+      drop    - the base does not reproduce from any figure the page prints, so neither the base nor its period is
+                derivable and the multiple must not print unlabelled.
+    The population was measured at two sentences in 227 pages, which is why this is a rule and not an edit.
+    """
+    out = []
+    raw = json.dumps(page, ensure_ascii=False)
+    sm = SHARE_COUNT.search(raw)
+    nm = NINE_MONTH_PROFIT.search(raw)
+    shares = float(sm.group(1).replace(',', '')) if sm else None
+    stated = float(nm.group(1).replace(',', '')) if nm else None
+
+    def walk(o, path=''):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                walk(v, path + '.' + k)
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                walk(v, path + '[%d]' % i)
+        elif isinstance(o, str):
+            for sent in re.split(r'(?<=[.!؟])\s+', o):
+                if not YEAR_PROFIT.search(sent) or not EX_FX.search(sent):
+                    continue
+                eps = EPS_IN_SENTENCE.search(sent)
+                implied = float(eps.group(1)) * shares / 1e6 if (eps and shares) else None
+                if implied is not None and stated:
+                    if abs(implied - stated) / stated <= 0.10:
+                        out.append({'code': code, 'path': path, 'kind': 'relabel', 'implied_m': round(implied, 1),
+                                    'page_nine_month_m': stated,
+                                    'sentence': sent, 'proposed': sent.replace('\u0631\u0628\u062d \u0627\u0644\u0633\u0646\u0629', '\u0631\u0628\u062d 9 \u0634\u0647\u0648\u0631')})
+                        continue
+                out.append({'code': code, 'path': path, 'kind': 'drop', 'implied_m': round(implied, 1) if implied else None,
+                            'page_nine_month_m': stated, 'sentence': sent, 'proposed': None})
+    walk(page)
+    return out
+
+
 def guard_page(page, price, pdate, code):
     """Rewrite every derivable figure, and record on each item which book its multiple came from.
 
@@ -323,6 +378,25 @@ def main():
                 open(p, 'wb').write(dump_like(new, raw, raw))
     print(json.dumps({'pages_changed': pages_changed, 'figures_changed': figures,
                       'pages_with_underivable_multiple': len(cannot_pages)}, ensure_ascii=False))
+
+    # THE PERIOD REPORT (31 December 2026): a multiple whose base is a different period from the card's either names
+    # its period or does not print. Reported, not rewritten - the rewrite waits until the two sentences it names have
+    # been read by a person, because the replacement text is Arabic prose and a wrong word on a served page is worse
+    # than a defect that is named.
+    period = []
+    for p in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pages/*.json'))):
+        code = os.path.basename(p)[:-5]
+        try:
+            period.extend(period_findings(json.load(open(p, encoding='utf-8')), code))
+        except Exception as exc:
+            period.append({'code': code, 'kind': 'error', 'sentence': str(exc)[:120], 'proposed': None})
+    relabel = [x for x in period if x['kind'] == 'relabel']
+    drop = [x for x in period if x['kind'] == 'drop']
+    print('PERIOD relabel=%d drop=%d codes_relabel=%s codes_drop=%s' % (
+        len(relabel), len(drop), ' '.join(sorted({x['code'] for x in relabel})) or '-',
+        ' '.join(sorted({x['code'] for x in drop})) or '-'))
+    for x in relabel + drop:
+        print('  PERIOD %s %s %s' % (x['kind'], x['code'], (x.get('proposed') or x.get('sentence') or '')[:160]))
     if '-v' in sys.argv:
         for c, v in details.items():
             print('FIX', c, v[:10])
