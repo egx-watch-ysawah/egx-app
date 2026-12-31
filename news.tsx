@@ -27,12 +27,19 @@ const itemAr = (n: number) => n === 1 ? 'بند واحد' : n === 2 ? 'بندي�
 // A box that shows eight of fourteen disclosures stated two counts on one box: the title counted what it SHOWS
 // and the sentence inside counted what the pull READ. The title now says both - «8 إفصاحات من 14» - so a reader
 // stopping at the collapsed title meets the same fact the sentence carries. (main, 22 December 2026)
-const boxLine = (n: number, dateAr: string, words: (n: number) => string, none: string, total = 0) => 'آخر الأخبار — ' + (n === 0 ? none : words(n) + (total > n ? ' من ' + total : '') + (dateAr ? '، آخرها ' + dateAr : ''));
+const boxLine = (n: number, dateAr: string, words: (n: number) => string, none: string, total = 0, ageAr = '') => 'آخر الأخبار — ' + (n === 0 ? none : words(n) + (total > n ? ' من ' + total : '') + (dateAr ? '، آخرها ' + dateAr : '') + ageAr);
 
 // The sentence itself, exported so a test can pin it against a real page's numbers rather than describing it. Arabic
 // agreement matters here because the number is the whole point of the line: 1 and 2 take their own forms, 3-10 the
 // plural, 11 and up the singular again.
 export const ageWords = (n: number): string => n === 1 ? 'جلسة واحدة' : n === 2 ? 'جلستين' : n <= 10 ? n + ' جلسات' : n + ' جلسة';
+// THE FACE OF THE BOX CARRIES THE AGE, NOT ONLY THE DATE (main, 31 December 2026). «آخره 16 نوفمبر 2026» asks a reader to
+// subtract two dates and to know the exchange's calendar to get an answer, so a box that has found nothing for six weeks
+// looks like a box that is simply closed. The count is the pull's own, to the last settled close - the same number the open
+// sentence prints - so the face and the open line cannot state two ages for one page.
+export const faceAge = (n: number | null, untilAr: string): string => n == null ? ''
+  : n === 0 ? '، أحدث إفصاح في جلسة إقفال ' + untilAr + ' نفسها'
+  : '، عمر أحدث إفصاح ' + ageWords(n) + (n >= 3 ? ' تداول' : '');
 // n === 0 is its own sentence: a disclosure filed in the session the page is priced on is not "0 sessions old",
 // it is this session's disclosure, and a reader who sees a zero reads it as missing data (main, 28 December 2026).
 export const ageSentence = (n: number | null, untilAr: string): string => n == null || !untilAr ? ''
@@ -46,8 +53,11 @@ export function NewsBlock({ code }: { code: string }) {
   const pmItems: any[] = pm && Array.isArray(pm.news_checks_ar) ? pm.news_checks_ar : [];
   const newestAr: string = pmItems.length && pmItems[0] && typeof pmItems[0].date_ar === 'string' ? pmItems[0].date_ar : '';
   const discTot = newsTotal(pm);
+  const ageN = pm && typeof (pm as any).news_age_sessions === 'number' ? (pm as any).news_age_sessions : null;
+  const ageUntilAr = ageN == null ? '' : arDay(String((pm as any).news_age_until || ''));
+  const ageLine = ageSentence(ageN, ageUntilAr);
   const discLine = pm && Array.isArray(pm.news_checks_ar)
-    ? (pmItems.length ? boxLine(pmItems.length, newestAr, discWords, 'مفيش إفصاحات حديثة', discTot)
+    ? (pmItems.length ? boxLine(pmItems.length, newestAr, discWords, 'مفيش إفصاحات حديثة', discTot, faceAge(ageN, ageUntilAr))
       : discTot > 0 ? 'آخر الأخبار' : boxLine(0, '', discWords, 'مفيش إفصاحات حديثة'))
     : 'آخر الأخبار';
   const NO_NEWS = 'مفيش عندنا ملف أخبار للسهم ده.';
@@ -57,8 +67,7 @@ export function NewsBlock({ code }: { code: string }) {
   // newest disclosure is. ROLLED OUT TO EVERY PAGE (main, 28 December 2026): the pilot condition was that Youssef had
   // seen the sentence, and he has - it has been live and read by pixel and by DOM since 26 December - so the gate is
   // gone and the sentence shows wherever the page file carries the number.
-  const ageN = pm && typeof (pm as any).news_age_sessions === 'number' ? (pm as any).news_age_sessions : null;
-  const ageLine = ageSentence(ageN, ageN == null ? '' : arDay(String((pm as any).news_age_until || '')));
+
   if (waiting) return <details className="eg-ex"><summary>آخر الأخبار</summary><div className="eg-exb"><p className="eg-note">بحمّل الأخبار...</p></div></details>;
   // No rows is one state, whatever else the file carries: the box says we have no news file, and a page that does carry a
   // disclosure line says it under that sentence instead of replacing it (QNBE is the only page in that shape).
