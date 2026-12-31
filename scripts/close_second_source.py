@@ -65,10 +65,19 @@ CENT = 0.005      # equal to the cent: both sides are printed to two decimals
 # ex-date and our store prints the unadjusted trade. Left as DIFFER it teaches a reader to ignore the DIFFER count, so a
 # row whose ratio matches a recorded factor inside a session on or after its ex-date is ADJUSTED - recorded, never
 # corrected, because both numbers are right in their own units. This is the RUBX treatment from 25 December.
+# BOTH FACTORS ARE PROVISIONAL AND BOTH SIDES ARE RECORDED (main, 31 December 2026). ELEC's gap is seen as 0.5685 by
+# Yahoo against our store and as 0.647 by our own live writer against the 1.5600 reference it holds, so neither number
+# settles until the store's series is restated: quoting one of them would be quoting a side. RUBX is the same shape from
+# the live side only, rejected today for -47.4 per cent against its 13.5500 reference (0.526), with no ex-date read yet.
 ADJUSTED = {
-    'ELEC': {'factor': 0.5685, 'ex_date': '2026-12-21', 'tolerance': 0.01,
-             'why': 'Yahoo restated its series 0.5685x at a corporate action on 2026-12-21; our store prints the '
-                    'unadjusted trade, so ours/theirs is 1.759 from that date and 1.000 before it'},
+    'ELEC': {'factor': 0.5685, 'ex_date': '2026-12-21', 'tolerance': 0.01, 'provisional': True,
+             'sides': {'yahoo_vs_store': 0.5685, 'live_vs_reference': 0.647},
+             'why': 'a corporate action restated the series; Yahoo adjusted 0.5685x on 2026-12-21 and our live writer '
+                    'sees 0.647 against its own reference. Provisional: neither side settles until the store restates'},
+    'RUBX': {'factor': 0.526, 'ex_date': None, 'tolerance': 0.01, 'provisional': True,
+             'sides': {'live_vs_reference': 0.526},
+             'why': 'the live writer rejects RUBX at -47.4 per cent against a 13.5500 reference, the constant-factor '
+                    'shape recorded on 25 December. Provisional, and no ex-date read yet'},
 }
 
 
@@ -78,6 +87,21 @@ def load_symbols(root):
         return (json.load(open(p, encoding='utf-8')) or {}).get('symbols') or {}
     except Exception:
         return {}
+
+
+def live_today(root):
+    """The live file's rows and its held_back reasons, for telling OUR extend gap from the vendor's dead feed.
+
+    A STORE THAT STOPS IS TWO DIFFERENT FAULTS (main, 31 December 2026). ELSH and MPRC carry a live row today while their
+    stores stop on 17 and 10 December: their store was not extended, which is a build that skipped them. CFGH, EGSA and
+    ELNA are held back by the writer as "stale_feed": their vendor series stopped printing. Calling both "stale_feed"
+    would send the next reader to the vendor for a fault that is ours.
+    """
+    try:
+        d = json.load(open(os.path.join(root, 'live_prices.json'), encoding='utf-8'))
+        return set((d.get('prices') or {}).keys()), dict(d.get('held_back') or {})
+    except Exception:
+        return set(), {}
 
 
 def store_bars(root, code):
@@ -165,6 +189,7 @@ def main():
               'source': 'Yahoo Finance chart API (second vendor, not the exchange)', 'codes': len(codes), 'rows': [],
               'state': 'ran'}
     no_store = {c for c in codes if not bars[c]}
+    live_codes, held_back = live_today(root)
     for i, c in enumerate(codes):
         if c in no_store:
             report['rows'].append({'code': c, 'state': 'UNCHECKED', 'cause': 'no_store_file',
@@ -200,12 +225,21 @@ def main():
             ours = bars[c].get(d)
             theirs = y.get(d)
             if ours is None or theirs is None:
-                # THE FOUR STATES, EACH NAMED (main, 31 December 2026). One UNCHECKED number hid a population: on
-                # 31 December it was 35 rows, of which 30 were sessions where OUR store has no bar, 3 codes with no
-                # store file at all, 2 codes we cannot map to a vendor symbol, and none where the vendor's row was
-                # unreadable. A reader cannot act on "35 unchecked"; they can act on "30 of these are our own gap".
+                # EACH CAUSE IS NAMED, NOT COUNTED (main, 31 December 2026). One UNCHECKED number hid a population: on
+                # 31 December it was 35 rows across twelve codes and none of them was the vendor failing to answer.
+                # A reader cannot act on "35 unchecked". The causes are kept apart here - our extend gap, a dead vendor
+                # feed, our store stopping for another reason, no store file at all, no vendor symbol, no vendor bar -
+                # and the summary counts them, so the next run reports which of them moved.
+                if ours is not None:
+                    cause = 'vendor_no_bar'
+                elif c in live_codes:
+                    cause = 'store_not_extended'
+                elif str(held_back.get(c) or '') == 'stale_feed':
+                    cause = 'feed_stale'
+                else:
+                    cause = 'store_stops_before_session'
                 report['rows'].append({'code': c, 'symbol': sym, 'date': d, 'state': 'UNCHECKED',
-                                       'cause': 'store_stops_before_session' if ours is None else 'vendor_no_bar',
+                                       'cause': cause,
                                        'why': 'no bar from ' + ('us' if ours is None else 'Yahoo')})
                 continue
             yc = theirs['close']
@@ -224,10 +258,12 @@ def main():
                 row['range'] = [lo, hi]
             else:
                 adj = ADJUSTED.get(c)
-                if adj and d >= adj['ex_date'] and abs((ours / yc) * adj['factor'] - 1) <= adj['tolerance']:
+                if adj and (adj['ex_date'] is None or d >= adj['ex_date']) and abs((ours / yc) * adj['factor'] - 1) <= adj['tolerance']:
                     row['state'] = 'ADJUSTED'
                     row['factor'] = adj['factor']
                     row['ex_date'] = adj['ex_date']
+                    row['provisional'] = adj['provisional']
+                    row['sides'] = adj['sides']
                     row['why'] = adj['why']
                 else:
                     row['state'] = 'DIFFER'
@@ -255,7 +291,7 @@ def main():
             r['note'] = vendor_notes[r['code']]
     n = {s: sum(1 for r in rows if r['state'] == s) for s in ('MATCH', 'WITHIN_RANGE', 'DIFFER', 'ADJUSTED', 'REFUSED', 'UNCHECKED')}
     causes = {k: sum(1 for r in rows if r.get('cause') == k) for k in
-              ('store_stops_before_session', 'no_store_file', 'cannot_map', 'vendor_no_bar')}
+              ('store_not_extended', 'feed_stale', 'store_stops_before_session', 'no_store_file', 'cannot_map', 'vendor_no_bar')}
     report['counts'] = dict(n, **{'cause_' + k: v for k, v in causes.items()})
     if n['REFUSED'] and compared == 0 and report['state'] == 'ran':
         # A run whose every attempt was refused did not check anything and did not find an absence either.
@@ -272,9 +308,11 @@ def main():
           % (n['MATCH'], n['WITHIN_RANGE'], sum(1 for wr_ in wr if wr_.get('at') == 'high'), sum(1 for wr_ in wr if wr_.get('at') == 'low'),
              sum(1 for wr_ in wr if wr_.get('at') == 'inside'), n['DIFFER'], n['ADJUSTED'], n['REFUSED'], n['UNCHECKED']))
     if n['UNCHECKED']:
-        print('  UNCHECKED by cause: %d our store stops before the session, %d no store file, %d cannot map to a vendor '
-              'symbol, %d the vendor has no bar'
-              % (causes['store_stops_before_session'], causes['no_store_file'], causes['cannot_map'], causes['vendor_no_bar']))
+        print('  UNCHECKED by cause: %d our store was not extended (a live row exists today), %d the vendor feed is '
+              'stale, %d our store stops for another reason, %d no store file at all, %d cannot map to a vendor symbol, '
+              '%d the vendor has no bar'
+              % (causes['store_not_extended'], causes['feed_stale'], causes['store_stops_before_session'],
+                 causes['no_store_file'], causes['cannot_map'], causes['vendor_no_bar']))
     for r in [x for x in rows if x['state'] == 'ADJUSTED'][:5]:
         print('  ADJUSTED %-6s %s  ours %s  yahoo %s  factor %s from %s' % (r['code'], r['date'], r['close'], r['yahoo'], r['factor'], r['ex_date']))
     if n['REFUSED']:
