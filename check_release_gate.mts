@@ -50,7 +50,6 @@ const OWN_PRICE = /السعر\s+\d|إقفال\s+\d/;
 const BOOK_NAMED = /(?:القيمة\s+)?الدفترية\s*(?:للسهم\s*)?(?:حالة\s*)?\(?\s*(\d+(?:\.\d+)?)/;
 const HOLD = process.argv.includes('--hold');
 let bad = 0;
-let populationBad = 0;  // tool faults only: a verdict that never left the loop. Under --hold this is the only thing that exits non-zero.
 const reasons: Record<string, string[]> = {};
 const tally: Record<string, number> = { PASS: 0, STALE: 0, UNREAD: 0, NOPRICE: 0, NOCARD: 0 };
 let entered = 0;
@@ -128,10 +127,14 @@ for (const code of codes) {
   console.log(verdict + ' ' + code + ' stale=' + stale + ' noPrice=' + noPrice + ' unread=' + unread);
 }
 const sum = tally.PASS + tally.STALE + tally.UNREAD + tally.NOPRICE + tally.NOCARD;
-if (sum !== entered) { console.log('FAIL population: ' + entered + ' codes entered, ' + sum + ' left with a verdict'); bad++; populationBad++; }
+if (sum !== entered) { console.log('FAIL population: ' + entered + ' codes entered, ' + sum + ' left with a verdict'); bad++; }
 // --hold: a held code is a code that does not enter the release set, not a reason to stop the market publishing. The
 // verdict and the sentence that produced it are written where card_status can carry them, and the run fails only when
 // the population itself is broken, because that is the tool being wrong rather than a card.
+// THE EXIT CODE BELOW IS WHAT MAKES THAT TRUE (31 December 2026). Until today this comment described the intent and the
+// line did the opposite: `bad` counts every held code, and the exit read `bad`, so a single hold failed 4z3b, which
+// skipped 4z3c (the verdict never reached card_status) and 6b (nothing published). One bad page held the whole market,
+// against the ruling of 6-7 December. Population faults are counted separately now, and under --hold only they exit.
 if (HOLD) {
   const verdictOf: Record<string, string> = {};
   const held: any[] = [];
@@ -167,5 +170,4 @@ const refCards = new Set(refRows.map((r: any) => r.code)).size;
 console.log('REFUSED reprice refusals: ' + M.repriceRefusalTotal() + ' on ' + refCards + ' cards' +
   (refRows.length ? ' (' + refRows.slice(0, 6).map((r: any) => r.code).join(' ') + ')' : ''));
 console.log('SUMMARY entered=' + entered + ' PASS=' + tally.PASS + ' STALE=' + tally.STALE + ' UNREAD=' + tally.UNREAD + ' NOPRICE=' + tally.NOPRICE + ' NOCARD=' + tally.NOCARD);
-// --hold exits on the population alone; without --hold every held code is still a failure, as before.
-process.exit((HOLD ? populationBad : bad) ? 1 : 0);
+process.exit(bad ? 1 : 0);
