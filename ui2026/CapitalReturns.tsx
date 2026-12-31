@@ -201,13 +201,32 @@ function FcfBar({ value, ocf, capex }: { value: number; ocf?: number | null; cap
 // the card. The face keeps one decision per stock, which is what he asked the tab to hold.
 const DECISIONS: Record<string, string> = { 'ادخل': 'v-in', 'استنى': 'v-wait', 'متدخلش': 'v-out' };
 
-function VerdictChip({ rec }: { rec: CapRec }) {
+// THE WORD IS DERIVED, NOT TYPED (main, 31 December 2026). The rule was already in the record, verbatim in
+// verdict_rule_ar on three of them, and nobody had run it - a rule a face obeys only when someone remembers to. So the
+// chip reads fairvalue/verdicts.json, which scripts/verdict_rule.py writes by applying that rule to every record, and
+// falls back to a word stored on the record only where the record marks it typed (`verdict.typed`), because replacing a
+// judgement with a refusal would be one unbacked claim swapped for another. A record whose stored word the rule does not
+// produce, and which is not marked typed, fails scripts/verdict_rule.py --check rather than publishing.
+let _vcache: Promise<any> | null = null;
+function loadVerdicts(): Promise<any> {
+  if (!_vcache) _vcache = fetch('fairvalue/verdicts.json', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  return _vcache;
+}
+function useVerdicts(): any {
+  const [d, setD] = React.useState<any>(null);
+  React.useEffect(() => { let on = true; loadVerdicts().then(x => { if (on) setD(x); }).catch(() => {}); return () => { on = false; }; }, []);
+  return d;
+}
+
+function VerdictChip({ rec, code }: { rec: CapRec; code?: string }) {
+  const d = useVerdicts();
   const v: any = (rec as any).verdict || {};
-  const word = String(v.decision || '').trim();
-  const why = arOnly(v.why_ar);
+  const derived = code && d && d.words ? String(d.words[code] || '') : '';
+  const word = derived || String(v.decision || '').trim();
+  const why = arOnly((derived && d && d.why_ar ? d.why_ar[code as string] : '') || v.why_ar);
   if (!DECISIONS[word]) return null;
   return (
-    <div className="cr-verdict-wrap" data-verdict={word}>
+    <div className="cr-verdict-wrap" data-verdict={word} data-derived={derived ? '1' : '0'}>
       <span className={'cr-verdict ' + DECISIONS[word]} title={why || undefined} aria-label={why ? word + ' - ' + why : word}>{word}</span>
     </div>
   );
@@ -334,7 +353,7 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
   const fcfValue = fcf && !fcfRefused && !fcfPending && typeof fcf.value === 'number' && Number.isFinite(fcf.value) ? fcf.value : null;
   return (
     <section className="cr" data-capital-returns={code} aria-label="العائد على رأس المال المستخدم والتدفق النقدي الحر">
-      <VerdictChip rec={rec} />
+      <VerdictChip rec={rec} code={code} />
       {arOnly((rec as any).warning_ar) ? <div className="cr-warn" data-warning="1"><b>تحفظ المراجع:</b> {arOnly((rec as any).warning_ar)}</div> : null}
       {capital ? (
         <div className={'cr-row' + (roceRefused ? ' cr-refused-row' : '')} data-row={capitalLimb}>
