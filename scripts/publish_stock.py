@@ -61,11 +61,34 @@ def numbers(rec, missing):
         missing.append('%s: %s has neither a value nor a refusal with a reason' % ('roce_fcf', k))
 
 
-def verdict(rec, missing):
-    v = rec.get('verdict') or {}
-    gaps = [f for f in ('good', 'recommend', 'why_ar', 'bar_ar') if not str(v.get(f) or '').strip()]
-    if gaps:
-        missing.append('verdict: missing %s' % ', '.join(gaps))
+WORDS = ('\u0627\u062f\u062e\u0644', '\u0627\u0633\u062a\u0646\u0649', '\u0645\u062a\u062f\u062e\u0644\u0634')
+
+
+def verdict(root, code, missing):
+    """THE WORD COMES FROM THE FILE THE READER'S CHIP IS DRAWN FROM (main, 31 December 2026).
+
+    The chip on the card is drawn from fairvalue/verdicts.json, so the finish line reads the same file: a check that
+    reads a different file from the one the page draws from can refuse a card whose chip renders, and pass one whose
+    chip does not - which is exactly what this check did while it read the record's verdict block.
+
+    A word is one of the three, with its reason sentence beside it in the same file. A record the rule refused is NOT
+    finished: a refusal is a recorded judgment, not a word. A record with neither is refused by name here rather than
+    passing quietly, and a record absent from verdicts.json fails - the gate never passes a card on the record alone.
+    """
+    vj = load(root, 'fairvalue/verdicts.json') or {}
+    words = vj.get('words') or {}
+    why_ar = vj.get('why_ar') or {}
+    refused = vj.get('refused') or {}
+    w = str(words.get(code) or '').strip()
+    if w in WORDS:
+        if not str(why_ar.get(code) or '').strip():
+            missing.append('verdict: %s carries \u00ab%s\u00bb with no reason sentence in verdicts.json' % (code, w))
+    elif w:
+        missing.append('verdict: %s carries \u00ab%s\u00bb, which is not one of the three words' % (code, w))
+    elif code in refused:
+        missing.append('verdict: refused by the rule in verdicts.json (%s)' % str(refused.get(code) or '')[:60])
+    else:
+        missing.append('verdict: no word and no refusal in verdicts.json')
 
 
 def arrow(rec, missing):
@@ -133,7 +156,7 @@ def check(root, code):
     if rec is None:
         return None, ['the record: %s is not in fairvalue/capital_returns.json, so none of the eleven can be read' % code]
     numbers(rec, missing)
-    verdict(rec, missing)
+    verdict(root, code, missing)
     arrow(rec, missing)
     prose(root, code, missing)
     peers_range(root, code, missing)

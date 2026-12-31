@@ -17,14 +17,19 @@ def t(name, ok, x=None):
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CODE = 'TSTZ'
 
-def tree(record):
-    """A repo-shaped tree with one card page and one capital-returns record, committed so page_unchanged can read it."""
+def tree(record, verdicts='default'):
+    """A repo-shaped tree with one card page, one capital-returns record and the verdict file the chip is drawn
+    from, committed so page_unchanged can read it. The word lives in verdicts.json, not in the record: the gate
+    reads the file the reader's chip reads (main, 31 December 2026)."""
     d = tempfile.mkdtemp()
     for sub in ('fairvalue', 'scripts', 'studies_rest/studies_rest/pb', 'studies_rest/studies_rest/pages'):
         os.makedirs(os.path.join(d, sub), exist_ok=True)
     for f in ('card_page_prose_check.py', 'publish_stock.py'):
         shutil.copy(os.path.join(ROOT, 'scripts', f), os.path.join(d, 'scripts'))
     json.dump({CODE: record}, open(os.path.join(d, 'fairvalue', 'capital_returns.json'), 'w'), ensure_ascii=False)
+    if verdicts == 'default':
+        verdicts = {'words': {CODE: '\u0645\u062a\u062f\u062e\u0644\u0634'}, 'why_ar': {CODE: '\u0627\u0644\u0639\u0627\u0626\u062f \u0623\u0642\u0644 \u0645\u0646 \u0627\u0644\u0639\u062a\u0628\u0629.'}, 'refused': {}}
+    json.dump(verdicts, open(os.path.join(d, 'fairvalue', 'verdicts.json'), 'w'), ensure_ascii=False)
     # exactly one of the two: a fixture with neither is refused by the one-or-the-other rule, which is what P9 pins.
     json.dump({'code': CODE, 'name_ar': 'شركة اختبار', 'price': 10.0, 'price_date': '2026-12-27', 'status': 'range',
                'range': {'low': 9.0, 'high': 12.0}, 'confidence_ar': 'ثقة ضعيفة.'},
@@ -61,8 +66,7 @@ p = run(d)
 t('P1 a stock with all five is READY', p.returncode == 0 and p.stdout.startswith('READY'), (p.returncode, p.stdout[-300:], p.stderr[-200:]))
 
 # P2: no verdict is refused, and the refusal names the verdict.
-rec = dict(COMPLETE); rec.pop('verdict')
-d2 = tree(rec); p2 = run(d2)
+d2 = tree(dict(COMPLETE), verdicts={'words': {}, 'why_ar': {}, 'refused': {}}); p2 = run(d2)
 t('P2 a stock with no verdict is refused and the refusal names the verdict',
   p2.returncode == 1 and 'REFUSED' in p2.stdout and 'verdict:' in p2.stdout, (p2.returncode, p2.stdout[:400]))
 
@@ -118,6 +122,29 @@ json.dump(pb, open(os.path.join(d9, 'studies_rest/studies_rest/pb/%s.json' % COD
 p9 = run(d9)
 t('P9 a range and a withholding reason at once is refused, naming peers_range',
   p9.returncode == 1 and 'peers_range' in p9.stdout, (p9.returncode, p9.stdout[:400]))
+
+# P10: THE GATE READS THE FILE THE CHIP READS. A record whose own verdict block carries all four fields is still not
+# finished when the word is not in verdicts.json - the file the page draws the chip from. This is the case the old check
+# passed and the chip could not draw: the check read a different file from the page, which was the defect.
+d10 = tree(dict(COMPLETE), verdicts={'words': {}, 'why_ar': {}, 'refused': {}})
+p10 = run(d10)
+t('P10 a record with its own verdict block but no word in verdicts.json is refused, naming the verdict',
+  p10.returncode == 1 and 'verdict:' in p10.stdout and '6_verdict          MISSING' in p10.stdout,
+  (p10.returncode, p10.stdout[:400]))
+
+# P11: a word with no reason sentence beside it is refused: the five ask for the word AND one reason sentence.
+d11 = tree(dict(COMPLETE), verdicts={'words': {CODE: '\u0645\u062a\u062f\u062e\u0644\u0634'}, 'why_ar': {}, 'refused': {}})
+p11 = run(d11)
+t('P11 a word with no reason sentence in verdicts.json is refused, naming the verdict',
+  p11.returncode == 1 and 'verdict:' in p11.stdout and 'reason sentence' in p11.stdout, (p11.returncode, p11.stdout[:400]))
+
+# P12: A REFUSAL IS NOT A WORD. The rule refusing a record by name is a recorded judgment, not a finished verdict, so
+# the card stays refused and the refusal says which one the rule gave. (Three typed words - BONY, CCAP, MCQE - are the
+# live case: they passed this component until the gate started reading verdicts.json.)
+d12 = tree(dict(COMPLETE), verdicts={'words': {}, 'why_ar': {}, 'refused': {CODE: 'no roce'}})
+p12 = run(d12)
+t('P12 a refusal by the rule is not a word: refused, naming the rule\'s refusal',
+  p12.returncode == 1 and 'refused by the rule' in p12.stdout and 'no roce' in p12.stdout, (p12.returncode, p12.stdout[:400]))
 
 print('bad=%d' % bad)
 sys.exit(1 if bad else 0)
