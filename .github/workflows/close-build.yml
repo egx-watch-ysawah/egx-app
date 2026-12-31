@@ -476,6 +476,17 @@ jobs:
               print('::error::release_gate.json missing: the gate step did not run'); raise SystemExit(1)
           rg = json.load(open('fairvalue/release_gate.json', encoding='utf-8'))
           cs = json.load(open('fairvalue/card_status.json', encoding='utf-8'))
+          # THE FILE THAT CARRIES THE EVIDENCE IS THE FILE THAT IS NEVER COMMITTED (31 December 2026). release_gate.json
+          # holds the session the gate judged, how many codes entered and the verdict tally, and it appears in no git
+          # add list in this repository: `git log --all -- fairvalue/release_gate.json` is empty, so the committed
+          # card_status could only ever say WHO was held and never WHAT was examined. An empty release_gate object was
+          # therefore two different facts at once - the gate examined nothing, or it examined everything and held
+          # nobody - and a reader could not tell them apart. The three fields travel with the verdict from here, and
+          # their absence is a fault rather than an old file: 4z3b runs immediately above and always writes them.
+          for _k in ('session', 'entered', 'counts'):
+              if _k not in rg:
+                  print('::error::release_gate.json carries no %r: the gate ran and its scope did not reach the file' % _k)
+                  raise SystemExit(1)
           held = {h['code']: h for h in rg.get('held', [])}
           cs['release'] = [c for c in cs.get('release', []) if c not in held]
           wh = list(cs.get('withhold', []))
@@ -483,6 +494,7 @@ jobs:
               if c not in wh: wh.append(c)
           cs['withhold'] = sorted(wh)
           cs['release_gate'] = {c: {'verdict': h['verdict'], 'reasons': h.get('reasons', [])[:3]} for c, h in held.items()}
+          cs['release_gate_scope'] = {'session': rg['session'], 'entered': rg['entered'], 'counts': rg['counts']}
           # indent 1 AND the trailing newline: card_status_gen asserts its own dump equals the file byte for byte,
           # and json.dump writes no final newline, so indent alone still failed the round-trip (run #3, 28 Dec 2026).
           with open('fairvalue/card_status.json', 'w', encoding='utf-8') as _fh:
@@ -490,6 +502,7 @@ jobs:
               _fh.write('\n')
           print('release gate held %d: %s' % (len(held), ' '.join('%s(%s)' % (c, h['verdict']) for c, h in held.items())))
           print('released %d' % len(cs['release']))
+          print('scope: session=%s entered=%s counts=%s' % (rg['session'], rg['entered'], rg['counts']))
           PYEOF
       - name: 4z3e. The gate's verdict is in the file it decided, or this build stops
         # A GATE WHOSE VERDICT LIVES IN THE RUNNER'S WORKING TREE CANNOT BE AUDITED AFTERWARDS (main, 30 December 2026).
