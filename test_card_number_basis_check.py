@@ -105,6 +105,38 @@ class CardNumberBasisCheck(unittest.TestCase):
             shutil.rmtree(root)
         self.assertEqual(result["findings"], [], result["findings"])
 
+    def test_row_date_does_not_support_a_printed_figure(self):
+        # Every row of card_templates.json carries written_for since 30 December 2026. "2026-12-30" is provenance, not
+        # a figure the card carries: read as three numbers it would let a card print 12, 30 or 2026 with no basis.
+        card = {"range": {"low": 32.0, "base": 49.2, "high": 71.9}}
+        root = build_root(card, ["السعر حوالي 30.0 مرة الربح."])
+        try:
+            p = os.path.join(root, "fairvalue", "card_templates.json")
+            tpl = json.load(open(p, encoding="utf-8"))
+            tpl["rows"]["TEST"]["written_for"] = "2026-12-30"
+            with open(p, "w", encoding="utf-8") as fh:
+                json.dump(tpl, fh, ensure_ascii=False)
+            result = self.run_check(root)
+        finally:
+            shutil.rmtree(root)
+        flagged = {f["literal"] for f in result["findings"]}
+        self.assertIn("30.0", flagged, result["findings"])
+
+    def test_row_date_does_not_stop_a_carried_figure_passing(self):
+        # The control for the test above: skipping the provenance must not weaken support for a figure the card has.
+        card = {"range": {"low": 32.0, "base": 49.2, "high": 71.9}}
+        root = build_root(card, ["النطاق 32.0 إلى 71.9."])
+        try:
+            p = os.path.join(root, "fairvalue", "card_templates.json")
+            tpl = json.load(open(p, encoding="utf-8"))
+            tpl["rows"]["TEST"]["written_for"] = "2026-12-30"
+            with open(p, "w", encoding="utf-8") as fh:
+                json.dump(tpl, fh, ensure_ascii=False)
+            result = self.run_check(root)
+        finally:
+            shutil.rmtree(root)
+        self.assertEqual(result["findings"], [], result["findings"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -28,6 +28,10 @@ import sys
 
 SENTENCE_FIELDS = ("headline_ar", "method_ar", "confidence_ar")
 LIST_FIELDS = ("lines_ar",)
+# A DATE IN THE FILE'S PROVENANCE IS NOT A FIGURE THE CARD CARRIES (main, 30 December 2026). Every row of
+# card_templates.json now carries written_for, and reading "2026-12-30" as three numbers would let a card print 12,
+# 30 or 2026 with no basis at all and pass this check - a ceiling quietly widened by a date.
+PROVENANCE_FIELDS = ("written_for", "writer")
 
 SLOT = re.compile(r"\{[^{}]*\}")
 URL = re.compile(r"https?://\S+")
@@ -99,7 +103,7 @@ def basis_numbers(obj, acc=None):
         acc = []
     if isinstance(obj, dict):
         for key, value in obj.items():
-            if key in SENTENCE_FIELDS or key in LIST_FIELDS:
+            if key in SENTENCE_FIELDS or key in LIST_FIELDS or key in PROVENANCE_FIELDS:
                 continue
             basis_numbers(value, acc)
     elif isinstance(obj, list):

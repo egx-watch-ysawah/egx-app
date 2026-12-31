@@ -1088,8 +1088,91 @@ def run(root, dry=False, survey=False):
         if _bad:
             print('::error:: card_templates.json NOT written: %s' % '; '.join(_bad))
             raise SystemExit(1)
+        # EVERY ROW SAYS WHICH SESSION IT WAS WRITTEN FOR (main, 30 December 2026). One date at the top of the file spoke
+        # for 225 rows, and the rows are not written to the same session: a card whose band was adopted on an older close
+        # sits beside one repriced last night, and the single date told a reader neither. Each row takes its own
+        # mult_date where it has one and the file-level date where it does not; the file-level field stays as the
+        # fallback for anything that reads the file as a whole. Nothing here moves between two runs over one tree - the
+        # dates come from the rows' own mult_date, never from a clock - so the byte-identical assertion still holds.
+        _rowdates = {}
+        for _code, _row in (tpl.get('rows') or {}).items():
+            if not isinstance(_row, dict):
+                continue
+            _d = ''
+            _o = out.get(_code)
+            if isinstance(_o, dict):
+                _d = str((_o.get('after') or {}).get('mult_date') or '')
+            if not (len(_d) == 10 and _d[4] == '-' and _d[7] == '-'):
+                _d = tpl['written_for']
+            _row['written_for'] = _d
+            _rowdates[_d] = _rowdates.get(_d, 0) + 1
+        if _rowdates:
+            print('row dates: %s' % ', '.join('%s x%d' % (k, v) for k, v in sorted(_rowdates.items())), file=sys.stderr)
         dump(P('fairvalue/inputs.json'), inp_top, fi); dump(P('fairvalue/ranges.json'), rng, fr); dump(P('fairvalue/card_templates.json'), tpl, ft)
         if json.dumps(bv, sort_keys=True) != bv_before: open(bvp_path, 'w', encoding='utf-8').write(json.dumps(bv, ensure_ascii=False, indent=1) + '\n')
+        # THE CEILING IS WRITTEN BY THE WRITER NOW, NOT BY HAND (main, 30 December 2026). fairvalue/card_number_baseline.json
+        # was last touched on 28 December, two days before the data it grandfathers, because updating it was a hand
+        # commit: the cards moved and the ceiling did not. It is produced in the same pass that rewrites
+        # card_templates.json, so the two cannot drift apart again, and it names the run that wrote it.
+        # IT ONLY GOES DOWN. An entry stays while the sentence behind it still prints a figure the card cannot account
+        # for; a finding the ceiling does not already hold is never added - it is reported, and the check fails on it,
+        # which is what a ceiling is for. The file is rewritten only when the set of entries moves, so a quiet night
+        # leaves no diff and the run it names is the run that last changed it.
+        try:
+            import importlib.util as _ilu
+            _spec = _ilu.spec_from_file_location(
+                'card_number_basis_check',
+                os.path.join(os.path.dirname(os.path.abspath(__file__)), 'card_number_basis_check.py'))
+            _cnb = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_cnb)
+            _find = (_cnb.run(root) or {}).get('findings') or []
+            _now = {'%s|%s|%s' % (f.get('code'), f.get('where'), f.get('literal')) for f in _find}
+            _bp = os.path.join(root, 'fairvalue/card_number_baseline.json')
+            _prev = {}
+            if os.path.exists(_bp):
+                try:
+                    _prev = json.load(open(_bp, encoding='utf8'))
+                except Exception:
+                    _prev = {}
+            if not isinstance(_prev, dict):
+                _prev = {}
+            _old = [e for e in (_prev.get('entries') or [])]
+            _kept = [e for e in _old if e in _now]
+            _dropped = [e for e in _old if e not in _now]
+            _seen = set(_old)
+            _new = sorted(e for e in _now if e not in _seen)
+            if _kept != _old:
+                import datetime as _dt
+                _rec = dict(_prev)
+                _rec.update({
+                    'schema': 1,
+                    'what': ('Card sentences that print a figure the card does not carry. Written by '
+                             'scripts/pilot_peer_reprice.py in the same pass that rewrites fairvalue/card_templates.json, '
+                             'so the ceiling and the cards cannot drift apart. A ceiling that only goes down: an entry '
+                             'leaves when the sentence behind it stops printing the figure, and a finding this file does '
+                             'not already hold is never added - the check fails on it instead.'),
+                    'empty_by': _prev.get('empty_by') or '2027-01-31',
+                    'count': len(_kept),
+                    'cards': len({e.split('|')[0] for e in _kept}),
+                    'entries': _kept,
+                    'written_by': 'scripts/pilot_peer_reprice.py',
+                    'written_for': tpl.get('written_for'),
+                    'written_run': os.environ.get('GITHUB_RUN_ID') or 'local',
+                    'written_at': _dt.datetime.now(_dt.timezone.utc).astimezone().isoformat(timespec='seconds'),
+                    'dropped_this_write': len(_dropped),
+                    'dropped_sample': _dropped[:25],
+                    'findings_not_added': len(_new),
+                    'findings_not_added_sample': _new[:25],
+                })
+                with open(_bp, 'w', encoding='utf8') as _bh:
+                    json.dump(_rec, _bh, ensure_ascii=False, indent=1)
+                    _bh.write('\n')
+                print('card number ceiling: %d -> %d entries, %d dropped, %d new finding(s) not added'
+                      % (len(_old), len(_kept), len(_dropped), len(_new)), file=sys.stderr)
+            else:
+                print('card number ceiling unchanged at %d entries, %d new finding(s) not added'
+                      % (len(_kept), len(_new)), file=sys.stderr)
+        except Exception as _e:
+            print('::warning:: could not update fairvalue/card_number_baseline.json: %s' % _e)
     return out
 
 
