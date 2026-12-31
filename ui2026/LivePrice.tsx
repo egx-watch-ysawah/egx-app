@@ -187,6 +187,12 @@ export const delayLabel = (delayMin: number | null): string => delayMin === null
 // honest age is fifteen plus how old the read is, which is what this returns; when the read stamp cannot be read it says
 // the one true thing instead of inventing a number.
 export const delayFor = (at?: string | null): string => { const a = ageMin(String(at || '')); return delayLabel(a === null ? null : 15 + Math.round(a)); };
+// THE NUMBER THAT SEPARATES A LAGGING STAMP FROM A STALE PRICE (main, 31 December 2026). TradingView's update_time trails the
+// price it accompanies by fifteen to thirty minutes and moves in bursts, which is why the chip dates a price by OUR read and not
+// by that stamp. When the stamp is older than the read by more than this, the gap is no longer lag: the row itself was last
+// updated then. NEDA's row was stamped 08:35Z against a 10:21Z read - 107 minutes - and the chip claimed 21. One number, one
+// reason, and the same number decides both sentences.
+export const UT_LAG_MIN = 45;
 export const delayTitle = (readAge: number | null, delayMin: number | null): string => delayMin === null || readAge === null
   ? 'المصدر نفسه متأخر 15 دقيقة، ووقت القراءة مش متاح'
   : 'المصدر نفسه متأخر 15 دقيقة، وقريناه من ' + Math.round(readAge) + ' دقيقة، فالمجموع حوالي ' + delayMin + ' دقيقة';
@@ -227,7 +233,17 @@ function LivePriceBlock({ k, official, prev, bsrc }: { bsrc?: string; k: string;
   // «متأخر 15 دقيقة» over a file written ten minutes earlier, so the number on the page was 25 minutes old under a label claiming 15. The total
   // is recomputed from the read every render, so it moves by about ten minutes with the writer's cycle; that oscillation is the truth of it and
   // the title spells it out rather than hiding it. The source's own claim stays in the small print, where a fact about the source belongs.
-  const readAge = src === 'TradingView' ? ageMin(at) : null; const delayMin = readAge === null ? null : 15 + Math.round(readAge);
+  const readAge = src === 'TradingView' ? ageMin(at) : null;
+  // THE PRICE'S OWN TIME WHEN THE STAMP IS NO LONGER A LAG (main, 31 December 2026). Past UT_LAG_MIN the row itself was last
+  // updated then, so the chip dates the price by its own time - and says WHICH time it is, because a time whose object a reader
+  // cannot name is no better than the wrong time. «سعر آخر تحديث» against «قراءة»: two different objects, never the same shape.
+  const _lf: any = useLivePrices(); const _lrow: any = _lf && _lf.prices ? _lf.prices[k] : null; // the file keys its rows under prices, not rows
+  const utIso = _lrow && Number(_lrow.ut) > 0 ? new Date(Number(_lrow.ut) * 1000).toISOString() : '';
+  const utAge = utIso ? ageMin(utIso) : null;
+  const useUt = src === 'TradingView' && utAge !== null && readAge !== null && (utAge - readAge) > UT_LAG_MIN;
+  const shownAt = useUt ? utIso : at;
+  const effAge = useUt ? utAge : readAge;
+  const delayMin = effAge === null ? null : 15 + Math.round(effAge);
   // BOTH PATHS COMPUTE THE DELAY (main, 28 December 2026). The 23 December rule landed on the live branch only: this tail
   // still printed the source's own «متأخر 15 دقيقة» as a literal, so a snapshot read at 16:28 Cairo under a 14:29 quote
   // claimed 15 minutes when the truth was about 67 - on the line he reads to decide whether a price is current. A rule
@@ -242,6 +258,6 @@ function LivePriceBlock({ k, official, prev, bsrc }: { bsrc?: string; k: string;
       <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
       {ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
-    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>{lt ? 'آخر سعر تداول (مش بالضرورة النهارده)' : q.snap && q.preClose ? 'لقطة ' + snapDm(q.at) : src === 'TradingView' && tvFinalDm(q.at) ? 'إقفال ' + tvFinalDm(q.at) + ' · من TradingView' : q.snap ? 'إقفال ' + snapDm(q.at) : src === 'TradingView' ? <DelayNote src={src} at={at} /> : 'لقطة'}{lt || (src === 'TradingView' && tvFinalDm(q.at)) ? null : <>{at ? <> · قراءة <bdi dir="ltr">{hm(at)}</bdi></> : null}{q.nt ? <> · سعر من جلسة النهاردة، من غير وقت معلن</> : null}</>}{src === 'TradingView' && tvFinalDm(q.at) ? null : <> · {src}{src === 'TradingView' ? '، ' + delayLabel(delayMin) : ''}</>}{ch === null ? (mp ? ' · السعر ده ممكن يكون إقفال الجلسة السابقة، فمفيش نسبة تغيير' : np ? ' · إقفال آخر جلسة في لقطة المصدر مختلف عن إقفالنا، فمش بنعرض نسبة التغير' : hold ? ' · التغيير هيظهر بعد مراجعة إقفال السهم' : ' · مفيش إقفال سابق نحسب منه التغيير') : <> · {q.tvb ? 'التغيير عن إقفال TradingView' : 'التغيير من إقفال'} <span style={{ whiteSpace: 'nowrap' }}>{q.bd ? q.bd.slice(8, 10) + '/' + q.bd.slice(5, 7) : liveDate}</span></>}</p>
+    <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>{lt ? 'آخر سعر تداول (مش بالضرورة النهارده)' : q.snap && q.preClose ? 'لقطة ' + snapDm(q.at) : src === 'TradingView' && tvFinalDm(q.at) ? 'إقفال ' + tvFinalDm(q.at) + ' · من TradingView' : q.snap ? 'إقفال ' + snapDm(q.at) : src === 'TradingView' ? <span data-delay="1" data-price-time={useUt ? '1' : '0'} title={useUt ? 'المصدر نفسه متأخر 15 دقيقة، وآخر تحديث للسعر كان الساعة ' + hm(utIso) + '، فالمجموع ' + delayLabel(delayMin) : 'المصدر نفسه متأخر 15 دقيقة، وقريناه من ' + Math.round(readAge || 0) + ' دقيقة، فالمجموع ' + delayLabel(delayMin)}>{delayLabel(delayMin)}</span> : 'لقطة'}{lt || (src === 'TradingView' && tvFinalDm(q.at)) ? null : <>{shownAt ? <> · {useUt ? 'سعر آخر تحديث' : 'قراءة'} <bdi dir="ltr">{hm(shownAt)}</bdi></> : null}{q.nt ? <> · سعر من جلسة النهاردة، من غير وقت معلن</> : null}</>}{src === 'TradingView' && tvFinalDm(q.at) ? null : <> · {src}{src === 'TradingView' ? '، ' + delayLabel(delayMin) : ''}</>}{ch === null ? (mp ? ' · السعر ده ممكن يكون إقفال الجلسة السابقة، فمفيش نسبة تغيير' : np ? ' · إقفال آخر جلسة في لقطة المصدر مختلف عن إقفالنا، فمش بنعرض نسبة التغير' : hold ? ' · التغيير هيظهر بعد مراجعة إقفال السهم' : ' · مفيش إقفال سابق نحسب منه التغيير') : <> · {q.tvb ? 'التغيير عن إقفال TradingView' : 'التغيير من إقفال'} <span style={{ whiteSpace: 'nowrap' }}>{q.bd ? q.bd.slice(8, 10) + '/' + q.bd.slice(5, 7) : liveDate}</span></>}</p>
   </section>;
 }
