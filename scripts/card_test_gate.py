@@ -184,6 +184,12 @@ SUITES = [
     'test_signals_basis_order',    # the sentence naming the two bases precedes the numbers it qualifies
     'test_v7_field_fallback',      # V7Card takes each field from the bundle or the page JSON, per field and not per card
     'test_batch18_six_controls',   # each of the six above goes red when the relationship it guards is broken
+    # WIRED ON 1 JANUARY 2027, after its two red assertions were triaged rather than adjusted: both were about files the
+    # code had left (chartPolicy moved to ChartFull.tsx; the noind withholding now prints a sentence instead of returning
+    # null), so the assertions were rewritten to the properties and 197 assert and pass. test_v74_noref_live is NOT here:
+    # its pinned date is rewritten, but N1 then disagreed with the code and that goes to main as a finding.
+    'test_v65_visual',             # the chart policy is applied before the live and legacy render, and neither derived section renders without the noind guard
+    'test_gate_wiring_controls',   # the same, proved: the guard removed from guide.tsx makes test_v65_visual go red
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the
