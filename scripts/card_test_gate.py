@@ -168,6 +168,22 @@ SUITES = [
     # fault one step later, so each of the six is run against a copy of the file it guards with one relationship broken and
     # must go red - a FAIL line, no traceback, non-zero exit. It proves the six can fail, in the gate, every run.
     'test_gate_six_controls',      # each of the six suites wired on 31 December 2026 goes red when its relationship is broken
+    # WIRED ON 1 JANUARY 2027, batch 18's own six. The batch that closed six holes wrote six suites and wired none of
+    # them: every one green, every one running nowhere. That is the same fault wearing the fix's clothes, and it is the
+    # third time this week the repair arrived with the defect attached. The rule that comes out of it, and it belongs
+    # here beside the list rather than in a note:
+    #
+    #   A SUITE IS NOT WRITTEN UNTIL IT IS WIRED, AND NOT WIRED UNTIL IT HAS A CONTROL. IN THE SAME COMMIT.
+    #
+    # A test file that exists and runs nowhere is a comment with syntax checking. Each of these six is proved by
+    # test_batch18_six_controls, which breaks the relationship it guards and requires the suite to go red.
+    'test_book_branch_control',    # a broken book branch makes the period rule's test fail, so the branch is guarded not mentioned
+    'test_fcf_bar_labels',         # the two limbs of the free-cash-flow bar say which is operating flow and which is capex
+    'test_legacy_signal_off_card', # the legacy six_signal line is off the card while its data stays in the store
+    'test_page_population_assert', # a population check fails when the population is absent, so 0 disagreeing cannot mean 0 pages
+    'test_signals_basis_order',    # the sentence naming the two bases precedes the numbers it qualifies
+    'test_v7_field_fallback',      # V7Card takes each field from the bundle or the page JSON, per field and not per card
+    'test_batch18_six_controls',   # each of the six above goes red when the relationship it guards is broken
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the
