@@ -63,9 +63,9 @@ def heredoc_python(body):
     return '\n'.join(l[cut:] if l.strip() else '' for l in block.splitlines())
 
 
-def run_case(script, gate_run, gate_session, committed_for):
+def run_case(script, gate_run, gate_session, committed_for, run_id='run-1'):
     with tempfile.TemporaryDirectory() as d:
-        subprocess.run(['git', 'init', '-q'], cwd=d, check=True)
+        subprocess.run(['git', 'init', '-q', '-b', 'main'], cwd=d, check=True)
         subprocess.run(['git', 'config', 'user.email', 't@t'], cwd=d, check=True)
         subprocess.run(['git', 'config', 'user.name', 't'], cwd=d, check=True)
         os.makedirs(os.path.join(d, 'fairvalue'))
@@ -73,14 +73,25 @@ def run_case(script, gate_run, gate_session, committed_for):
             json.dump({'computed_for': committed_for, 'release': []}, f)
         subprocess.run(['git', 'add', '-A'], cwd=d, check=True)
         subprocess.run(['git', 'commit', '-qm', 'close build %s' % committed_for], cwd=d, check=True)
-        env = dict(os.environ, GATE_RUN=gate_run, GATE_SESSION=gate_session,
+        bare = os.path.join(d, 'remote.git')
+        subprocess.run(['git', 'init', '-q', '--bare', bare], check=True)
+        subprocess.run(['git', 'remote', 'add', 'origin', bare], cwd=d, check=True)
+        subprocess.run(['git', 'push', '-q', '-u', 'origin', 'main'], cwd=d, check=True)
+        env = dict(os.environ, GATE_RUN=gate_run, GATE_SESSION=gate_session, GITHUB_RUN_ID=run_id,
+                   GITHUB_EVENT_NAME='schedule', GATE_REASON='store already has %s' % committed_for,
                    GITHUB_STEP_SUMMARY=os.path.join(d, 'summary.md'))
         p = subprocess.run([sys.executable, '-c', script], cwd=d, capture_output=True, text=True, env=env)
         summary = ''
         sp = os.path.join(d, 'summary.md')
         if os.path.exists(sp):
             summary = open(sp, encoding='utf-8').read()
-        return p.returncode, summary, (p.stdout + p.stderr)
+        rows = []
+        lp = os.path.join(d, 'fairvalue', 'close_runs.jsonl')
+        if os.path.exists(lp):
+            rows = [json.loads(l) for l in open(lp, encoding='utf-8') if l.strip()]
+        pushed = subprocess.run(['git', 'show', 'origin/main:fairvalue/close_runs.jsonl'], cwd=d,
+                                capture_output=True, text=True)
+        return p.returncode, summary, (p.stdout + p.stderr), rows, pushed.returncode == 0
 
 
 def main():
@@ -99,18 +110,32 @@ def main():
         print('\n%d failure(s)' % len(FAILS))
         return 1
 
-    rc, summ, log = run_case(script, 'true', '2026-12-30', '2026-12-30')
+    rc, summ, log, rows, pushed = run_case(script, 'true', '2026-12-30', '2026-12-30')
     check('case 1: a run whose session is at HEAD passes', rc == 0, 'exit %d: %s' % (rc, log.strip().splitlines()[-1] if log.strip() else ''))
     check('case 1: and the summary says PUBLISHED', 'PUBLISHED' in summ, summ.replace('\n', ' ')[:120])
 
-    rc2, summ2, log2 = run_case(script, 'true', '2026-12-30', '2026-12-28')
+    rc2, summ2, log2, rows2, pushed2 = run_case(script, 'true', '2026-12-30', '2026-12-28')
     check('case 2: a run that decided one session and holds another FAILS', rc2 != 0, 'exit %d' % rc2)
     check('case 2: and the summary says FAILED', 'FAILED' in summ2, summ2.replace('\n', ' ')[:120])
 
-    rc3, summ3, log3 = run_case(script, 'false', '', '2026-12-28')
+    rc3, summ3, log3, rows3, pushed3 = run_case(script, 'false', '', '2026-12-28')
     check('case 3: a declined run asserts nothing and passes', rc3 == 0, 'exit %d' % rc3)
     check('case 3: and says so on the summary', 'Nothing was published by this run' in summ3, summ3.replace('\n', ' ')[:120])
     check('case 3: and does not claim the other session failed', 'FAILED' not in summ3, summ3.replace('\n', ' ')[:120])
+
+    # G2: the ledger row
+    check('G2: a published run appends one row', len(rows) == 1, str(rows)[:160])
+    check('G2: the row says published and names the session',
+          bool(rows) and rows[0].get('verdict') == 'published' and rows[0].get('computed_for') == '2026-12-30', str(rows)[:160])
+    check('G2: the row carries the gate decision and the head it was taken at',
+          bool(rows) and rows[0].get('gate_run') == 'true' and rows[0].get('head'), str(rows)[:160])
+    check('G2: the row is committed and pushed on a published run', pushed, 'origin/main has no ledger file')
+    check('G2: a failed run records verdict failed', bool(rows2) and rows2[0].get('verdict') == 'failed', str(rows2)[:160])
+    check('G2: a failed run pushes nothing', not pushed2, 'a failed run must not commit the ledger')
+    check('G2: a declined run records verdict declined', bool(rows3) and rows3[0].get('verdict') == 'declined', str(rows3)[:160])
+    check('G2: a declined run pushes nothing', not pushed3, 'a declined run must not commit the ledger')
+    rc4, summ4, log4, rows4, pushed4 = run_case(script, 'true', '2026-12-30', '2026-12-30', run_id='run-1')
+    check('G2: a re-run of the same run id does not double the row', len(rows4) == 1, '%d row(s)' % len(rows4))
 
     print('\n%d failure(s)' % len(FAILS))
     return 1 if FAILS else 0

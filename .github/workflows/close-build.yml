@@ -1175,6 +1175,7 @@ jobs:
         env:
           GATE_RUN: ${{ steps.gate.outputs.run }}
           GATE_SESSION: ${{ steps.gate.outputs.session }}
+          GATE_REASON: ${{ steps.gate.outputs.reason }}
         run: |
           python3 - <<'PYEOF'
           import json, os, subprocess
@@ -1193,7 +1194,41 @@ jobs:
                   return out or 'could not read the live page'
               except Exception:
                   return 'could not read the live page'
+          # G2: THE RUN LIST IS GITHUB'S; THE LEDGER IS OURS (31 December 2026). A row is appended to
+          # fairvalue/close_runs.jsonl for every run that reaches this step, whatever the gate decided, so the question
+          # "what did the crons do in December" is answered by a file in the repo rather than by an API crawl of a run
+          # list that expires. One row per run id: a re-run of the same run never doubles it.
+          ROW_PATH = 'fairvalue/close_runs.jsonl'
+          def append_row(row):
+              seen = set()
+              if os.path.exists(ROW_PATH):
+                  for line in open(ROW_PATH, encoding='utf-8'):
+                      line = line.strip()
+                      if not line:
+                          continue
+                      try:
+                          seen.add(json.loads(line).get('run_id'))
+                      except Exception:
+                          continue
+              if row.get('run_id') in seen:
+                  print('ledger: run %s already has a row' % row.get('run_id'))
+                  return False
+              with open(ROW_PATH, 'a', encoding='utf-8') as fh:
+                  fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + '\n')
+              return True
+          def base_row():
+              return {'run_id': os.environ.get('GITHUB_RUN_ID', ''),
+                      'event': os.environ.get('GITHUB_EVENT_NAME', ''),
+                      'session': session or None,
+                      'gate_run': run or None,
+                      'gate_reason': (os.environ.get('GATE_REASON') or '').strip() or None,
+                      'head': subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()[:40],
+                      'served': served()}
           if run != 'true' or not session:
+              row = base_row()
+              row['verdict'] = 'declined'
+              row['computed_for'] = None
+              added = append_row(row)
               print('NOT ASSERTED: the gate did not run (run=%r session=%r), so there is no session to check against the repo' % (run, session))
               summary(['### Nothing was published by this run',
                        '',
@@ -1216,10 +1251,32 @@ jobs:
                    'card_status computed_for at HEAD: %s' % (computed or 'none'),
                    'HEAD: %s' % head[:12],
                    'Served: %s' % served()])
+          row = base_row()
+          row['verdict'] = 'published' if ok else 'failed'
+          row['computed_for'] = computed or None
+          added = append_row(row)
           if not ok:
               print('::error::the gate decided session %s and the committed card_status says %s: this run did not publish the session it decided' % (session, computed or 'nothing'))
               raise SystemExit(1)
           print('published: session %s is the session the repo holds at %s' % (session, head[:12]))
+          # The ledger is committed only on a run that published, and only this one file: a declined or failed run has
+          # no business pushing anything, and the row for it is still written to the summary above so the fact survives
+          # in the run. The commit is its own, the way 7c commits the withdrawal log.
+          if added:
+              git = ['git']
+              subprocess.run(git + ['config', 'user.name', 'egx-bot'])
+              subprocess.run(git + ['config', 'user.email', 'egx-bot@users.noreply.github.com'])
+              subprocess.run(git + ['add', ROW_PATH])
+              if subprocess.run(git + ['diff', '--cached', '--quiet']).returncode != 0:
+                  subprocess.run(git + ['commit', '-q', '-m', 'ledger: close build %s (run %s)' % (session, row['run_id']), '--', ROW_PATH])
+                  for _ in range(3):
+                      if subprocess.run(git + ['pull', '--rebase', '--autostash', '-q']).returncode == 0 and subprocess.run(git + ['push', '-q', 'origin', 'HEAD:main']).returncode == 0:
+                          print('ledger: row for run %s committed' % row['run_id'])
+                          break
+                      import time as _t
+                      _t.sleep(5)
+                  else:
+                      print('::warning::the ledger row for run %s was written but the push failed 3 times' % row['run_id'])
           PYEOF
       - name: Open the blocked issue when the TradingView fetch stopped
         if: failure() && steps.fetch.outcome == 'failure'
