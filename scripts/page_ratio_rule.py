@@ -498,6 +498,33 @@ def guard_page(page, price, pdate, code, card_basis=''):
     return walk(page), changed, could_not
 
 
+def expected_codes(root):
+    """the app's own statement of which pages exist: pages/index.json's ready list"""
+    try:
+        d = json.load(open(os.path.join(root, 'studies_rest/studies_rest/pages/index.json'), encoding='utf-8'))
+    except Exception:
+        return None
+    ready = d.get('ready') if isinstance(d, dict) else None
+    return {str(c).upper() for c in ready} if isinstance(ready, list) else None
+
+
+def population_failure(root, found):
+    """A CHECK OF A POPULATION HAS TO KNOW ITS POPULATION (main, 31 December 2026).
+
+    This rule printed pages_changed 0 with the whole pages directory deleted - a clean pass over nothing. The count
+    now comes from index.json's ready list, which is where the app says which codes exist, so an absent artifact is
+    a failure rather than a smaller denominator.
+    """
+    want = expected_codes(root)
+    if want is None:
+        return 'PAGES RATIO RULE FAILED: pages/index.json is unreadable or carries no ready list'
+    missing, extra = sorted(want - found), sorted(found - want)
+    if missing or extra:
+        return ('PAGES RATIO RULE FAILED: read %d page(s) against %d in the ready list - missing %s, not in the ready list %s'
+                % (len(found), len(want), ' '.join(missing[:12]) or '-', ' '.join(extra[:12]) or '-'))
+    return None
+
+
 def main():
     root = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else '.'
     CHECK = '--check' in sys.argv
@@ -537,6 +564,11 @@ def main():
             if not CHECK:
                 raw = open(p, 'rb').read()
                 open(p, 'wb').write(dump_like(new, raw, raw))
+    _found = {os.path.basename(p)[:-5].upper() for p in glob.glob(os.path.join(root, 'studies_rest/studies_rest/pages/*.json'))
+              if os.path.basename(p) != 'index.json'}
+    _pop = population_failure(root, _found)
+    if _pop:
+        print(_pop)
     print(json.dumps({'pages_changed': pages_changed, 'figures_changed': figures,
                       'pages_with_underivable_multiple': len(cannot_pages)}, ensure_ascii=False))
 
@@ -558,6 +590,8 @@ def main():
         ' '.join(sorted({x['code'] for x in drop})) or '-'))
     for x in relabel + drop:
         print('  PERIOD %s %s %s' % (x['kind'], x['code'], (x.get('proposed') or x.get('sentence') or '')[:160]))
+    if _pop:
+        sys.exit(1)
     if '-v' in sys.argv:
         for c, v in details.items():
             print('FIX', c, v[:10])

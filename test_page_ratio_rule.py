@@ -71,6 +71,10 @@ def build():
     json.dump({'stocks': {'ABUK': {'market_assumption': {'assumptions_ar': [None, None, BRACKET]},
                                    'risks_ar': [EPS_BARE]}}},
               open(os.path.join(pages, 'ABUK.json'), 'w'), ensure_ascii=False, indent=1)
+    # THE FIXTURE DECLARES ITS OWN POPULATION (31 December 2026): page_ratio_rule now fails when the pages on
+    # disk are not the pages index.json says exist, so a fixture without an index is a fixture that cannot run.
+    json.dump({'session': 'fixture', 'ready': ['GMCI', 'GOUR', 'CPME', 'EAST', 'ABUK']},
+              open(os.path.join(pages, 'index.json'), 'w'), ensure_ascii=False, indent=1)
     return tmp
 
 

@@ -413,8 +413,41 @@ def check_text(text, price, pdate, code=None, item_book=None):
 UNREAD_IS_FAILURE = False
 
 
+def expected_codes(root):
+    """the app's own statement of which pages exist: pages/index.json's ready list
+
+    A POPULATION CHECK HAS TO KNOW ITS DENOMINATOR (main, 31 December 2026). This check printed a clean pass with
+    the whole pages directory deleted, because it graded whatever it found and nothing told it what it should have
+    found. index.json is where the app itself says which codes are published, so the count comes from there and not
+    from a literal in this file.
+    """
+    try:
+        d = json.load(open(os.path.join(root, 'studies_rest/studies_rest/pages/index.json'), encoding='utf-8'))
+    except Exception:
+        return None
+    ready = d.get('ready') if isinstance(d, dict) else None
+    if not isinstance(ready, list):
+        return None
+    return {str(c).upper() for c in ready}
+
+
+def population_failure(root, found):
+    """None when the pages on disk are the pages the app says exist, else a sentence naming the difference"""
+    want = expected_codes(root)
+    if want is None:
+        return 'PAGES PRICE CHECK FAILED: pages/index.json is unreadable or carries no ready list, so this check cannot say what it should have graded'
+    missing, extra = sorted(want - found), sorted(found - want)
+    if missing or extra:
+        return ('PAGES PRICE CHECK FAILED: graded %d page(s) against %d in the ready list - missing %s, not in the ready list %s'
+                % (len(found), len(want), ' '.join(missing[:12]) or '-', ' '.join(extra[:12]) or '-'))
+    return None
+
+
 def main(root, quiet=False):
-    pages = sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pages/*.json')))
+    # index.json is the ready list, not a page: counting it as one made the denominator wrong by exactly one and put a
+    # non-page in the "no price sentence" bucket.
+    pages = [p for p in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pages/*.json')))
+             if os.path.basename(p) != 'index.json']
     cards = {}
     for p in glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json')):
         d = json.load(open(p))
@@ -525,6 +558,9 @@ def main(root, quiet=False):
         for code in noprice:
             print('INFO %s: no price sentence in the page' % code)
     n_bad_fig = sum(len(p[2]) for p in bad)
+    pop = population_failure(root, {os.path.basename(p)[:-5].upper() for p in pages})
+    if pop:
+        print(pop)
     print('pages %d, with a price sentence %d, consistent with the base the sentence prints %d, fail %d, unread %d, no price sentence %d, disagreeing figures %d of %d examined'
           % (len(pages), len(pages) - len(noprice), len(ok), len(bad), len(unreadp), len(noprice), n_bad_fig, tot_seen))
     if bad:
@@ -589,6 +625,8 @@ def main(root, quiet=False):
             if info.get('why'):
                 print('  %-13s why: %s' % ('', info['why']))
         return 1 if bad else 0
+    if pop:
+        return 1
     return 1 if bad else (2 if unreadp else 0)
 
 

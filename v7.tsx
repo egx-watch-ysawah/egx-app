@@ -16,7 +16,28 @@ export function V7Card({ k, fair }: { k: string; fair?: boolean }) {
   // cash sentence was served and unreadable for that reason. The bundle still answers first, so the 34 cost no extra
   // request, and the page JSON answers when the bundle has no entry. The old fair branch also handed the whole page
   // object to setD instead of stocks[k]; loadPage already resolves to the stock object, so it is taken as it comes.
-  useEffect(() => { if (!isV7(k)) return; const pick = (x: any) => x && x.stocks && x.stocks[k] ? { ...x.stocks[k], footer: x.footer_ar } : null; const src = fair ? loadPage(k) : load().then(pick).then(x => x || loadPage(k)); src.then(x => setD(x ? wd(x) : x)); }, [k, fair]);
+  useEffect(() => {
+    if (!isV7(k)) return;
+    const pick = (x: any) => x && x.stocks && x.stocks[k] ? { ...x.stocks[k], footer: x.footer_ar } : null;
+    // PER FIELD, NOT PER CODE (main, 31 December 2026). The bundle answered for the whole card, so a code in the
+    // bundle lost every field the bundle does not carry - price_to_book_ar, why_ar, fin_summary_ar, dec_ar,
+    // rate_explain_ar, scope_note_ar, scenarios_note_ar - and 85 sentences sat where no reader could see them. A
+    // bundle that lags is not wrong; being asked a question it cannot answer and answering with silence is. The
+    // bundle now wins every field it actually carries, and the page JSON fills the rest.
+    const merge = (b: any, pg: any) => {
+      if (!b) return pg;
+      if (!pg) return b;
+      const out: any = { ...pg };
+      Object.keys(b).forEach(key => {
+        const v = b[key];
+        const empty = v == null || (Array.isArray(v) && !v.length) || (typeof v === 'string' && !v.trim());
+        if (!empty) out[key] = v;
+      });
+      return out;
+    };
+    const src = fair ? loadPage(k) : Promise.all([load().then(pick), loadPage(k)]).then(([b, pg]) => merge(b, pg));
+    src.then(x => setD(x ? wd(x) : x));
+  }, [k, fair]);
   if (!isV7(k) || !d) return null;
   const scs: any[] = (d.scenarios || []).filter((n: any) => n.note_ar || n.note2_ar);
   const shared = scs.length > 1 && scs.every((n: any) => n.note_ar === scs[0].note_ar && n.note2_ar === scs[0].note2_ar);
