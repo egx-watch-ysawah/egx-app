@@ -77,6 +77,26 @@ def _has_job_fallback(text):
     return False
 
 
+def _step_conflicts(doc):
+    """A step is either `uses:` or `run:`. Both, or `run:` with a `with:` block, is schema-invalid: GitHub refuses
+    the whole workflow and starts no job. This is the second way a file can parse and still never run (1 Jan 2027)."""
+    jobs = (doc or {}).get('jobs') if isinstance(doc, dict) else None
+    if not isinstance(jobs, dict):
+        return
+    for job_name, job in jobs.items():
+        steps = (job or {}).get('steps') if isinstance(job, dict) else None
+        if not isinstance(steps, list):
+            continue
+        for i, step in enumerate(steps, 1):
+            if not isinstance(step, dict):
+                continue
+            if 'run' in step and 'with' in step:
+                yield job_name, i, ('step %d declares both run: and with:; a step is one or the other, and GitHub '
+                                    'refuses the whole file' % i)
+            if 'run' in step and 'uses' in step:
+                yield job_name, i, ('step %d declares both run: and uses:; GitHub refuses the whole file' % i)
+
+
 def check(directory):
     """Yield (path, line, message) for each failure. Empty when every file is clean."""
     if not os.path.isdir(directory):
@@ -112,6 +132,10 @@ def check(directory):
             jobs = (doc or {}).get('jobs') if isinstance(doc, dict) else None
             if not jobs:
                 yield path, 0, 'declares no job, so GitHub would start nothing even if the file parsed'
+                continue
+            conflict = next(_step_conflicts(doc), None)
+            if conflict:
+                yield path, 0, 'job %s: %s' % (conflict[0], conflict[2])
                 continue
         else:
             hit = _plain_colon_scan(text)

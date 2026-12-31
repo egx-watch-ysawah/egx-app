@@ -36,12 +36,13 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      # A WORKFLOW THAT DOES NOT PARSE IS NOT A FAILING TEST, IT IS A TEST THAT NEVER RAN (1 January 2027): this
-      # file was one of the two that an unquoted colon made invalid, and the run then started no job at all.
-      - name: "Every workflow file parses and declares a job"
-        run: python3 scripts/workflow_parse_check.py
         with:
           ref: main
+      # A WORKFLOW THAT DOES NOT PARSE IS NOT A FAILING TEST, IT IS A TEST THAT NEVER RAN (1 January 2027): this file
+      # was one of the two that an unquoted colon made invalid, and the run then started no job at all. It sits after
+      # the checkout because it reads the tree, and before everything else because nothing else can be trusted first.
+      - name: "Every workflow file parses and declares a job"
+        run: python3 scripts/workflow_parse_check.py
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"

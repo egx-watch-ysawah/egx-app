@@ -109,6 +109,30 @@ try:
 finally:
     subprocess.run(['rm', '-rf', d])
 
+# 4b. a step that declares both run: and with: parses as YAML and still never runs
+RUNWITH = """name: runwith
+on:
+  push:
+jobs:
+  one:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: a step that is two things at once
+        run: python3 scripts/x.py
+        with:
+          ref: main
+"""
+
+d = with_dir({'runwith.yml': RUNWITH})
+try:
+    rc, out = run(d)
+    report(rc == 1 and 'runwith.yml' in out and 'both run: and with:' in out,
+           'a step with run: and with: is red, because GitHub refuses the whole file',
+           'rc=%s out=%r' % (rc, out.strip()[-300:]))
+finally:
+    subprocess.run(['rm', '-rf', d])
+
 # 5. a good file still passes, so the reds above are not a check that fails on everything
 d = with_dir({'good.yml': GOOD})
 try:
