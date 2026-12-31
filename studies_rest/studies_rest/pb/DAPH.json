@@ -1,7 +1,7 @@
 {
   "code": "DAPH",
   "name_ar": "التعمير والاستشارات الهندسية (تعمير)",
-  "price": 78.7,
+  "price": 78.09,
   "status": "range",
   "basis": "مكرر القيمة الدفترية من 1.37 لـ 1.783 على القيمة الدفترية 24 جنيه للسهم",
   "range": {
@@ -13,10 +13,10 @@
   "width_definition": "high/low - 1",
   "price_marker": "above",
   "above_range_flag": true,
-  "above_range_pct": 84.0,
+  "above_range_pct": 82.5,
   "below_range_flag": false,
   "below_range_pct": null,
-  "headline_ar": "السعر 78.70 (30 ديسمبر 2026) فوق النطاق التقريبي (32.82 إلى 42.78) بحوالي 84.0%.",
+  "headline_ar": "السعر 78.09 (31 ديسمبر 2026) فوق النطاق التقريبي (32.82 إلى 42.78) بحوالي 82.5%.",
   "multiples": {
     "low": 1.3675,
     "base": 1.66,
@@ -27,84 +27,96 @@
     {
       "code": "HELI",
       "name": "Heliopolis Housing",
-      "pb": 2.27, "value": 2.27,
+      "pb": 2.27,
+      "value": 2.27,
       "date": "2026-12-16",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "OBRI",
       "name": "El Obour Real Estate Investment",
-      "pb": 2.33, "value": 2.33,
+      "pb": 2.33,
+      "value": 2.33,
       "date": "2026-12-16",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "EHDR",
       "name": "Egyptians Housing Development & Reconstruction",
-      "pb": 1.82, "value": 1.82,
+      "pb": 1.82,
+      "value": 1.82,
       "date": "2026-12-16",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "ORHD",
       "name": "Orascom Development Egypt (S.A.E)",
-      "pb": 1.77, "value": 1.77,
+      "pb": 1.77,
+      "value": 1.77,
       "date": "2026-12-16",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "OCDI",
       "name": "Six of October Development & Investment (SODIC)",
-      "pb": 1.73, "value": 1.73,
+      "pb": 1.73,
+      "value": 1.73,
       "date": "2026-12-16",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "ELSH",
       "name": "El-Shams Housing & Development SA",
-      "pb": 1.56, "value": 1.56,
+      "pb": 1.56,
+      "value": 1.56,
       "date": "2026-12-16",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "TMGH",
       "name": "مجموعة طلعت مصطفى القابضة",
-      "pb": 1.67, "value": 1.67,
+      "pb": 1.67,
+      "value": 1.67,
       "date": "2026-12-16",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "AMER",
       "name": "Amer Group Holding",
-      "pb": 1.65, "value": 1.65,
+      "pb": 1.65,
+      "value": 1.65,
       "date": "2026-12-16",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "PHDC",
       "name": "Palm Hills Development Co.",
-      "pb": 1.52, "value": 1.52,
+      "pb": 1.52,
+      "value": 1.52,
       "date": "2026-12-16",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "PRDC",
       "name": "Pioneers Properties for Urban Development",
-      "pb": 0.91, "value": 0.91,
+      "pb": 0.91,
+      "value": 0.91,
       "date": "2026-12-16",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "EMFD",
       "name": "Emaar Misr for Development SAE",
-      "pb": 0.86, "value": 0.86,
+      "pb": 0.86,
+      "value": 0.86,
       "date": "2026-12-16",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "ELKA",
       "name": "El Kahera Housing",
-      "pb": 0.39, "value": 0.39,
+      "pb": 0.39,
+      "value": 0.39,
       "date": "2026-12-16",
       "source": "feed (TradingView scan)"
     }
@@ -125,8 +137,8 @@
     "النشاط: استشارات هندسية ومشاريع. المقارنة بالقيمة الدفترية لأن أصولها عقارية.",
     "حقوق الملكية 563.7 مليون جنيه على 23.52 مليون سهم = 24.0 جنيه للسهم (قوائم 30 سبتمبر 2026).",
     "الربح 9 شهور 2026: 69.4 مليون جنيه، منها ربح بيع أرض؛ بعد حصة العاملين والمجلس يبقى 58.0 مليون.",
-    "السعر 78.70 يعني حوالي 3.28 مرة الدفترية على دفترية 24.0 جنيه، والمقارنة بـ 12 شركة تطوير عقاري (نفس مجموعة كروت المطورين): من 1.37 مرة (الربع الأول) لـ 1.783 مرة (الربع الأعلى)، والوسيط 1.66 مرة.",
-    "لو الدفترية 27.59 جنيه (المصدر المتأخر)، السعر 78.70 يبقى حوالي 2.82 مرة الدفترية، والنطاق 37.80 لـ 49.19 جنيه، والسعر فوقه برضه، فالنتيجة مش معلّقة على القيمة الدفترية.",
+    "السعر 78.09 يعني حوالي 3.25 مرة الدفترية على دفترية 24.0 جنيه، والمقارنة بـ 12 شركة تطوير عقاري (نفس مجموعة كروت المطورين): من 1.37 مرة (الربع الأول) لـ 1.783 مرة (الربع الأعلى)، والوسيط 1.66 مرة.",
+    "لو الدفترية 27.59 جنيه (المصدر المتأخر)، السعر 78.09 يبقى حوالي 2.82 مرة الدفترية، والنطاق 37.80 لـ 49.19 جنيه، والسعر فوقه برضه، فالنتيجة مش معلّقة على القيمة الدفترية.",
     "طريقة تانية للمقارنة: الربح المتكرر 9 شهور 58.0 مليون بعد حصة العاملين والمجلس وبدون ربح بيع الأرض، يعني ربح سنة 77.3 مليون وربح سهم 3.29 جنيه؛ على مجموعة التغطية 8.9 لـ 20.0 النطاق يبقى 29.28 لـ 65.80 جنيه والسعر فوقه برضه."
   ],
   "sources": [
@@ -149,7 +161,7 @@
   "tier": 3,
   "review_status": "PASS (market reviewer 03:17)",
   "as_of": "2026-12-16",
-  "price_date": "2026-12-30",
+  "price_date": "2026-12-31",
   "base_date": "2026-11-26",
   "mult_date": "2026-12-16"
 }

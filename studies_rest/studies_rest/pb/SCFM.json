@@ -1,7 +1,7 @@
 {
   "code": "SCFM",
   "name_ar": "مطاحن ومخابز جنوب القاهرة والجيزة",
-  "price": 184.9,
+  "price": 182.11,
   "status": "range",
   "basis": "مكرر الربحية من 12.36 لـ 17.065 على ربح السهم 18.3 جنيه",
   "range": {
@@ -15,8 +15,8 @@
   "above_range_flag": false,
   "above_range_pct": null,
   "below_range_flag": true,
-  "below_range_pct": -18.3,
-  "headline_ar": "السعر 184.90 (30 ديسمبر 2026) تحت النطاق التقريبي (226.25 إلى 312.37) بحوالي 18.3%.",
+  "below_range_pct": -19.5,
+  "headline_ar": "السعر 182.11 (31 ديسمبر 2026) تحت النطاق التقريبي (226.25 إلى 312.37) بحوالي 19.5%.",
   "multiples": {
     "low": 12.36,
     "base": 14.055,
@@ -27,28 +27,32 @@
     {
       "code": "MILS",
       "name": "North Cairo Mills Co.",
-      "pe": 23.68, "value": 23.68,
+      "pe": 23.68,
+      "value": 23.68,
       "date": "2026-11-26",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "UEFM",
       "name": "Upper Egypt Flour Mills Co.",
-      "pe": 14.86, "value": 14.86,
+      "pe": 14.86,
+      "value": 14.86,
       "date": "2026-11-26",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "CEFM",
       "name": "Middle Egypt Flour Mills",
-      "pe": 13.25, "value": 13.25,
+      "pe": 13.25,
+      "value": 13.25,
       "date": "2026-11-26",
       "source": "feed (TradingView scan)"
     },
     {
       "code": "EDFM",
       "name": "East Delta Flour Mills Co.",
-      "pe": 9.69, "value": 9.69,
+      "pe": 9.69,
+      "value": 9.69,
       "date": "2026-11-26",
       "source": "feed (TradingView scan)"
     }
@@ -105,7 +109,7 @@
   "tier": 3,
   "review_status": "PASS (market reviewer 03:17)",
   "as_of": "2026-11-26",
-  "price_date": "2026-12-30",
+  "price_date": "2026-12-31",
   "base_date": "2026-11-26",
   "mult_date": "2026-11-26"
 }
