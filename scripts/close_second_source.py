@@ -26,6 +26,14 @@ difference is the address the request comes from, not the request. So the result
 run, which is a weakness no move repairs - it only stops the block. Any second attempt from another egress is worth
 having (two that agree are stronger than either alone), and a run whose rows are all REFUSED is not a clean run.
 
+WHERE THIS RUNS, AND WHY THAT IS WRITTEN HERE (main, 31 December 2026). The run that produced the 31 December split -
+MATCH 745, WITHIN_RANGE 191, DIFFER 4, REFUSED 29, UNCHECKED 35 - was the close-build.yml step, on GitHub's ubuntu runner:
+an egress Yahoo serves. Not pod10's box, which still takes 429. The proof is not the step's name: a MATCH row cannot come
+out of a refusal, the run did not stop on 429 or 403 (which it does), and the same twelve-code subset re-run from the
+publisher's box on 31 December reproduced the identical classification - 4 DIFFER, 35 UNCHECKED - with HTTP 200 on every
+request. So the 745 is a statement about our closes and not about a source we cannot reach. The weakness the move does not
+repair stands, and this paragraph is where it lives: a run from a refused egress must be read as blind, never as clean.
+
 It never writes to the store, never feeds a page and never becomes a display source. Yahoo is a second vendor, not the
 Egyptian Exchange: both ultimately take the exchange's print, so a systematic exchange-level error fools both. The
 exchange's own end-of-day file is the better reference and is unreachable from here.
