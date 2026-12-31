@@ -937,7 +937,13 @@ jobs:
               sleep 2
               node scripts/check_why_page.mjs $WHYPOP --base http://127.0.0.1:8099 > /tmp/why_page.txt 2>&1 || PAGE_RC=$?
               cat /tmp/why_page.txt
+              # THE TWO RUNTIME FACTS THE RETIRED NODE SUITES COULD ONLY PRETEND TO ASSERT (1 January 2027): #boot is
+              # gone once React has mounted, and a chart page mounts a canvas. It reads the same served tree, on the same
+              # server, one page. Its own control (test_boot_canvas_control.py) leaves a shell in the DOM and requires red.
+              node scripts/check_boot_and_canvas.mjs "$(echo $CODES | awk '{print $1}')" --base http://127.0.0.1:8099 > /tmp/boot_canvas.txt 2>&1 || BOOT_RC=$?
+              cat /tmp/boot_canvas.txt
               kill $SRV 2>/dev/null || true
+              [ -z "$BOOT_RC" ] || PAGE_RC=${PAGE_RC:-$BOOT_RC}
             else
               echo "::error title=page half::the built page could not be produced from this tree, so no page was read; see the build output below"
               tail -20 /tmp/why_build.txt 2>/dev/null || true
