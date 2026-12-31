@@ -207,16 +207,24 @@ def run_suite(cmd, name, root, timeout):
         counts[kind] += 1
         if kind == 'FAIL':
             fails.append(line.strip()[:300])
-    assertions = counts['PASS'] + counts['FAIL']
-    if assertions == 0:
-        # unittest says how many it ran; the exit code says whether they held. Both are the suite's own statement.
-        for line in out.splitlines():
-            m = RAN.match(line)
-            if m:
-                n = int(m.group(1))
-                counts['PASS' if proc.returncode == 0 else 'FAIL'] += n
-                assertions = n
-                break
+    token_assertions = counts['PASS'] + counts['FAIL']
+    # A unittest suite states its own count: 'Ran 8 tests in 0.09s'. That statement outranks the token count, always,
+    # because the token count measures the shape of the log and not the suite: a warning that splits a 'test_x ... ok'
+    # line leaves a bare 'ok' behind, and two such lines made this gate read 2 assertions for a suite that ran 8 while
+    # its number fell from 6 to 2 as the suite gained two tests (test_card_number_basis_check, 31 December 2026).
+    # The token count stays for the suites that state no count of their own; it is the weaker source and is labelled so.
+    ran = None
+    for line in out.splitlines():
+        m = RAN.match(line)
+        if m:
+            ran = int(m.group(1))
+            break
+    if ran is not None:
+        counts = {'PASS': ran if proc.returncode == 0 else 0, 'FAIL': ran if proc.returncode != 0 else 0,
+                  'SKIP': counts['SKIP']}
+        assertions = ran
+    else:
+        assertions = token_assertions
     return {'suite': name, 'rc': proc.returncode, 'pass': counts['PASS'], 'fail': counts['FAIL'],
             'skip': counts['SKIP'], 'assertions': assertions, 'fails': fails, 'output': out}
 
