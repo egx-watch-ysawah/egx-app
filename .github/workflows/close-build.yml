@@ -1162,6 +1162,65 @@ jobs:
         id: freshness
         if: ${{ !cancelled() && steps.commit_data.outcome == 'success' }}
         run: python3 scripts/gate_run.py --class numbers --name "price freshness gate" -- python3 scripts/price_freshness_report.py .
+      # G1: THE RUN MUST PROVE THE SESSION IT DECIDED IS THE SESSION THE REPO HOLDS (31 December 2026). A run that
+      # published the close and a run that did nothing were the same colour: the tick meant "no step failed", not "this
+      # session landed", and 28 December published with a red gate because nothing checked the claim. This step reads
+      # the COMMITTED card_status - git show HEAD:fairvalue/card_status.json, not the working tree, which a skipped
+      # commit leaves looking correct - and asserts its computed_for is the session the gate decided. A gate that did
+      # not run is not a failed assertion: it asserts nothing about a session nobody decided, says so on the summary,
+      # and leaves the colour to the decline classifier below, which already goes red on a decline it cannot account
+      # for. The served bundle is printed beside the verdict so the summary names what the site is actually serving.
+      - name: 9. The session this run decided is the session the repo holds
+        if: always()
+        env:
+          GATE_RUN: ${{ steps.gate.outputs.run }}
+          GATE_SESSION: ${{ steps.gate.outputs.session }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, subprocess
+          run = (os.environ.get('GATE_RUN') or '').strip()
+          session = (os.environ.get('GATE_SESSION') or '').strip()
+          summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
+          def summary(lines):
+              if not summary_path:
+                  return
+              with open(summary_path, 'a', encoding='utf-8') as fh:
+                  fh.write('\n'.join(lines) + '\n')
+          def served():
+              try:
+                  out = subprocess.run(['bash', '-lc', "curl -s --max-time 20 https://egx-watch-ysawah.github.io/egx-app/ | grep -o 'app.js?v=[a-z0-9]*' | head -1"],
+                                       capture_output=True, text=True).stdout.strip()
+                  return out or 'could not read the live page'
+              except Exception:
+                  return 'could not read the live page'
+          if run != 'true' or not session:
+              print('NOT ASSERTED: the gate did not run (run=%r session=%r), so there is no session to check against the repo' % (run, session))
+              summary(['### Nothing was published by this run',
+                       '',
+                       'The gate decided no build (run=%r, session=%r). This step asserts nothing about a session nobody decided; the decline classifier below decides whether that decline was honest. Served: %s' % (run, session, served())])
+              raise SystemExit(0)
+          try:
+              blob = subprocess.run(['git', 'show', 'HEAD:fairvalue/card_status.json'], capture_output=True, text=True, check=True).stdout
+              committed = json.loads(blob)
+          except Exception as exc:
+              print('::error::cannot read fairvalue/card_status.json from HEAD: %s' % exc)
+              summary(['### FAILED: the committed card_status could not be read', '', 'Session the gate decided: %s' % session])
+              raise SystemExit(1)
+          computed = str(committed.get('computed_for') or '')
+          head = subprocess.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+          ok = computed == session
+          print('gate session=%s, committed card_status computed_for=%s, HEAD=%s, served=%s' % (session, computed or 'none', head[:12], served()))
+          summary(['### %s' % ('PUBLISHED: the session the gate decided is the session the repo holds' if ok else 'FAILED: this run did not publish the session it decided'),
+                   '',
+                   'Session the gate decided: %s' % session,
+                   'card_status computed_for at HEAD: %s' % (computed or 'none'),
+                   'HEAD: %s' % head[:12],
+                   'Served: %s' % served()])
+          if not ok:
+              print('::error::the gate decided session %s and the committed card_status says %s: this run did not publish the session it decided' % (session, computed or 'nothing'))
+              raise SystemExit(1)
+          print('published: session %s is the session the repo holds at %s' % (session, head[:12]))
+          PYEOF
       - name: Open the blocked issue when the TradingView fetch stopped
         if: failure() && steps.fetch.outcome == 'failure'
         run: |
