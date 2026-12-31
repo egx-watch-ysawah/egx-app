@@ -89,6 +89,24 @@ def rewrite_checks(m):
 
 
 
+
+def book_checks(m):
+    """a book multiple on a page that prints no book value anywhere comes out; one whose base is printed stays"""
+    egsa, ech, _ = rewritten(m, 'EGSA')
+    edrop = [c for c in ech if c[1] == 'book_drop_book']
+    eraw = json.dumps(egsa, ensure_ascii=False)
+    check('EGSA: the book multiple comes out of both sentences', len(edrop) == 2, '%d book drops' % len(edrop))
+    check('EGSA: neither rewritten sentence still carries the 0.52x', not any('0.52' in c[3] for c in edrop), str([c[3][:60] for c in edrop]))
+    check('EGSA: the price it sat beside survives', '9.00' in eraw, '')
+
+    mosc, mch, _ = rewritten(m, 'MOSC')
+    mdrop = [c for c in mch if c[1] == 'book_drop_book']
+    mraw = json.dumps(mosc, ensure_ascii=False)
+    check('MOSC: its 10.8x stays, because the page prints the book value it is computed from', not mdrop and '10.8 \u0645\u0631\u0629' in mraw, '%d book drops' % len(mdrop))
+
+    _n, ch2, _ = m.guard_page(json.loads(json.dumps(egsa)), m.num(card('EGSA').get('price')), m.card_price_date(card('EGSA')), 'EGSA')
+    check('the book rewrite is idempotent', not [x for x in ch2 if x[1].startswith('book_')], str([x[1] for x in ch2]))
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--script', default=os.path.join(HERE, 'scripts', 'page_ratio_rule.py'))
@@ -123,6 +141,7 @@ def main():
     check('COMI: a page whose sentences name their period produces no finding', not comi, str(comi)[:120])
 
     rewrite_checks(m)
+    book_checks(m)
 
     print('\n%d failure(s)' % len(FAILS))
     return 1 if FAILS else 0

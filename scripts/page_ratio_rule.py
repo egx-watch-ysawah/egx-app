@@ -259,6 +259,9 @@ MULTIPLE_AR = re.compile(r'[\d.,]+\s*\u0645\u0631\u0629')
 DROP_MEANS = re.compile(r'\u060c?\s*\u064a\u0639\u0646\u064a\s+\u0627\u0644\u0633\u0639\u0631\s+\u062d\u0648\u0627\u0644\u064a\s+[\d.,]+\s*\u0645\u0631\u0629\s+\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629\s+\u0627\u0644\u0645\u062d\u0633\u0648\u0628')
 DROP_YEAR_CLAUSE = re.compile(r'\s*\u0648?\s*\u062d\u0648\u0627\u0644\u064a\s+[\d.,]+\s*\u0645\u0631\u0629\s+\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629\s+\u0627\u0644\u0645\u062d\u0633\u0648\u0628\s*(\([^)]*\))?')
 YEAR_MULTIPLE = re.compile(r'[\d.,]+\s*\u0645\u0631\u0629\s+\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629')
+BOOK_MULT_AR = re.compile(r'([\d.,]+)\s*\u0645\u0631\u0629+\s+\u0627\u0644\u0642\u064a\u0645\u0629+\s+\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629')
+BOOK_PRINTED = re.compile(r'\u0627\u0644\u0642\u064a\u0645\u0629+\s+\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629+\s*:?\s*[\d]')
+BOOK_CLAUSE = re.compile(r'\s*\u060c?\s*\u0648?\s*\u062d\u0648\u0627\u0644\u064a?\s*[\d.,]+\s*\u0645\u0631\u0629+\s+\u0627\u0644\u0642\u064a\u0645\u0629+\s+\u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629+\s*[.]?')
 BASE_AFTER_MHSB = re.compile('\u0627\u0644\u0645\u062d\u0633\u0648\u0628' + r'\s*:?\s*[\d.,]+')
 PAREN_NUM = re.compile(r'\(\s*[\d]')
 PRICE_AR = re.compile('\u0627\u0644\u0633\u0639\u0631' + r'\s*[\d.,]+\s*' + '\u062c\u0646\u064a\u0647')
@@ -317,6 +320,33 @@ def period_rewrite(text, shares, stated):
     return new, ('drop', None)
 
 
+
+def book_base_absent(text):
+    """A book multiple on a page that prints no book value anywhere does not print either.
+
+    EGSA carries 0.52x twice and the page never states a book value: its equity is in dollars, the page prints no
+    rate, and the multiple's base exists nowhere a reader can look. Same fault as the base-less earnings multiple,
+    on the other side of the card (main, 31 December 2026). The clause comes out only when the string keeps a
+    number of its own; a string that was nothing but the multiple is emptied and the caller drops it from its list.
+    """
+    m = BOOK_MULT_AR.search(text)
+    if not m:
+        return text, None
+    # a sentence that prints its own base keeps it: a figure straight after the phrase, or one in brackets beside it
+    if re.match(r'\s*:?\s*[(\d]', text[m.end():m.end() + 20]):
+        return text, None
+    if PAREN_NUM.search(text[max(0, m.start() - 14):m.end() + 20]):
+        return text, None
+    new = BOOK_CLAUSE.sub('', text).strip()
+    new = new.replace(' .', '.').replace('  ', ' ')
+    if text.rstrip().endswith('.') and new and not new.endswith(('.', '؟', '!', ')')):
+        new = new + '.'
+    if not re.search(r'[' + chr(92) + 'd]', new):
+        return '', ('drop_book', None)
+    if new == text:
+        return text, None
+    return new, ('drop_book', None)
+
 def guard_page(page, price, pdate, code):
     """Rewrite every derivable figure, and record on each item which book its multiple came from.
 
@@ -328,15 +358,38 @@ def guard_page(page, price, pdate, code):
     """
     changed, could_not = [], []
     shares, stated = page_basis(page)
+    # does this page print a book value anywhere a reader can look? If it never does, a book multiple on it has no
+    # base to be checked against, and the clause comes out. The test is the page's own prose, not a structured
+    # block: MOSC has no book_value block and still prints the figure in an item, so a block test would cut it.
+    # either a book value printed in the page's prose, or one in a structured block: the two populations are
+    # different sets (most pages print it only in prose, a few only in an item), and a rule that reads one of them
+    # alone cuts the other's multiples.
+    _node = page.get('stocks', {}).get(code) if isinstance(page, dict) else None
+    _pb = None
+    if isinstance(_node, dict):
+        _pb, _ = stock_book_value(_node)
+        if not _pb:
+            for _it in (_node.get('fin_items_ar') or []):
+                _pb, _ = item_book_value(_it)
+                if _pb:
+                    break
+    has_book = bool(_pb) or bool(BOOK_PRINTED.search(json.dumps(page, ensure_ascii=False)))
 
     def walk(o, path='', item_book=None):
         if isinstance(o, list):
-            return [walk(v, path + '[%d]' % i, item_book) for i, v in enumerate(o)]
+            out = [walk(v, path + '[%d]' % i, item_book) for i, v in enumerate(o)]
+            # a string the book rule emptied is a clause with nothing left to say: drop it from its list
+            return [v for v, orig in zip(out, o) if not (isinstance(v, str) and v == '' and isinstance(orig, str) and orig != '')]
         if not isinstance(o, dict):
             if isinstance(o, str):
                 t, act = period_rewrite(o, shares, stated)
                 if act:
                     changed.append((path, 'period_' + act[0], o[:90], t[:90]))
+                if not has_book:
+                    t2, act2 = book_base_absent(t)
+                    if act2:
+                        changed.append((path, 'book_' + act2[0], t[:90], t2[:90]))
+                        t = t2
             else:
                 t = o
             if isinstance(t, str) and any(g in t for g in PRICE_GATE):
