@@ -58,6 +58,19 @@ UA = 'Mozilla/5.0'
 BASE = 'https://query1.finance.yahoo.com/v8/finance/chart/%s?range=1mo&interval=1d'
 CENT = 0.005      # equal to the cent: both sides are printed to two decimals
 
+# A CONSTANT FACTOR IS NOT A DISAGREEMENT, AND IT NEEDS ITS NUMBER AND ITS DATE ON THE ROW (main, 31 December 2026). ELEC
+# reported DIFFER on four sessions in a row, 75.9 per cent apart each time: ours 1.55 / 1.62 / 1.58 / 1.56 against Yahoo
+# 0.8812 / 0.9210 / 0.8982 / 0.8869. The ratio is exactly 1.000 through 20 December and exactly 1.759 from 21 December,
+# which is not a wrong close but a restatement: Yahoo adjusted its own series 0.5685x at a corporate action on that
+# ex-date and our store prints the unadjusted trade. Left as DIFFER it teaches a reader to ignore the DIFFER count, so a
+# row whose ratio matches a recorded factor inside a session on or after its ex-date is ADJUSTED - recorded, never
+# corrected, because both numbers are right in their own units. This is the RUBX treatment from 25 December.
+ADJUSTED = {
+    'ELEC': {'factor': 0.5685, 'ex_date': '2026-12-21', 'tolerance': 0.01,
+             'why': 'Yahoo restated its series 0.5685x at a corporate action on 2026-12-21; our store prints the '
+                    'unadjusted trade, so ours/theirs is 1.759 from that date and 1.000 before it'},
+}
+
 
 def load_symbols(root):
     p = os.path.join(root, 'scripts/yahoo_symbols.json')
@@ -154,10 +167,12 @@ def main():
     no_store = {c for c in codes if not bars[c]}
     for i, c in enumerate(codes):
         if c in no_store:
-            report['rows'].append({'code': c, 'state': 'UNCHECKED', 'why': 'no store file for this code'})
+            report['rows'].append({'code': c, 'state': 'UNCHECKED', 'cause': 'no_store_file',
+                                   'why': 'no store file for this code'})
             continue
         if c in unmappable:
-            report['rows'].append({'code': c, 'symbol': None, 'state': 'UNCHECKED', 'why': 'unmappable: ' + unmappable[c]})
+            report['rows'].append({'code': c, 'symbol': None, 'state': 'UNCHECKED', 'cause': 'cannot_map',
+                                   'why': 'unmappable: ' + unmappable[c]})
             continue
         sym = syms.get(c) or (c + '.CA')
         try:
@@ -185,7 +200,12 @@ def main():
             ours = bars[c].get(d)
             theirs = y.get(d)
             if ours is None or theirs is None:
+                # THE FOUR STATES, EACH NAMED (main, 31 December 2026). One UNCHECKED number hid a population: on
+                # 31 December it was 35 rows, of which 30 were sessions where OUR store has no bar, 3 codes with no
+                # store file at all, 2 codes we cannot map to a vendor symbol, and none where the vendor's row was
+                # unreadable. A reader cannot act on "35 unchecked"; they can act on "30 of these are our own gap".
                 report['rows'].append({'code': c, 'symbol': sym, 'date': d, 'state': 'UNCHECKED',
+                                       'cause': 'store_stops_before_session' if ours is None else 'vendor_no_bar',
                                        'why': 'no bar from ' + ('us' if ours is None else 'Yahoo')})
                 continue
             yc = theirs['close']
@@ -203,7 +223,14 @@ def main():
                 row['at'] = 'high' if abs(ours - hi) <= CENT else ('low' if abs(ours - lo) <= CENT else 'inside')
                 row['range'] = [lo, hi]
             else:
-                row['state'] = 'DIFFER'
+                adj = ADJUSTED.get(c)
+                if adj and d >= adj['ex_date'] and abs((ours / yc) * adj['factor'] - 1) <= adj['tolerance']:
+                    row['state'] = 'ADJUSTED'
+                    row['factor'] = adj['factor']
+                    row['ex_date'] = adj['ex_date']
+                    row['why'] = adj['why']
+                else:
+                    row['state'] = 'DIFFER'
                 row['range'] = [lo, hi]
             report['rows'].append(row)
         time.sleep(a.pace)
@@ -226,7 +253,10 @@ def main():
     for r in rows:
         if r.get('code') in vendor_notes:
             r['note'] = vendor_notes[r['code']]
-    n = {s: sum(1 for r in rows if r['state'] == s) for s in ('MATCH', 'WITHIN_RANGE', 'DIFFER', 'REFUSED', 'UNCHECKED')}
+    n = {s: sum(1 for r in rows if r['state'] == s) for s in ('MATCH', 'WITHIN_RANGE', 'DIFFER', 'ADJUSTED', 'REFUSED', 'UNCHECKED')}
+    causes = {k: sum(1 for r in rows if r.get('cause') == k) for k in
+              ('store_stops_before_session', 'no_store_file', 'cannot_map', 'vendor_no_bar')}
+    report['counts'] = dict(n, **{'cause_' + k: v for k, v in causes.items()})
     if n['REFUSED'] and compared == 0 and report['state'] == 'ran':
         # A run whose every attempt was refused did not check anything and did not find an absence either.
         report['state'] = 'could not run'
@@ -238,9 +268,15 @@ def main():
     print('  sessions: %s' % ', '.join(sessions))
     print('  codes asked: %d, symbol map exceptions: %s' % (len(codes), ', '.join('%s->%s' % (k, v) for k, v in syms.items()) or 'none'))
     wr = [r for r in rows if r['state'] == 'WITHIN_RANGE']
-    print('  MATCH %d, WITHIN_RANGE %d (a definition of the close: %d at the session high, %d at its low, %d between), DIFFER %d, REFUSED %d, UNCHECKED %d'
+    print('  MATCH %d, WITHIN_RANGE %d (a definition of the close: %d at the session high, %d at its low, %d between), DIFFER %d, ADJUSTED %d, REFUSED %d, UNCHECKED %d'
           % (n['MATCH'], n['WITHIN_RANGE'], sum(1 for wr_ in wr if wr_.get('at') == 'high'), sum(1 for wr_ in wr if wr_.get('at') == 'low'),
-             sum(1 for wr_ in wr if wr_.get('at') == 'inside'), n['DIFFER'], n['REFUSED'], n['UNCHECKED']))
+             sum(1 for wr_ in wr if wr_.get('at') == 'inside'), n['DIFFER'], n['ADJUSTED'], n['REFUSED'], n['UNCHECKED']))
+    if n['UNCHECKED']:
+        print('  UNCHECKED by cause: %d our store stops before the session, %d no store file, %d cannot map to a vendor '
+              'symbol, %d the vendor has no bar'
+              % (causes['store_stops_before_session'], causes['no_store_file'], causes['cannot_map'], causes['vendor_no_bar']))
+    for r in [x for x in rows if x['state'] == 'ADJUSTED'][:5]:
+        print('  ADJUSTED %-6s %s  ours %s  yahoo %s  factor %s from %s' % (r['code'], r['date'], r['close'], r['yahoo'], r['factor'], r['ex_date']))
     if n['REFUSED']:
         print('  refused statuses: %s' % ', '.join('%s %s' % (r.get('code'), r.get('status')) for r in rows if r['state'] == 'REFUSED')[:200])
     for r in [x for x in rows if x['state'] == 'DIFFER'][:15]:
@@ -248,7 +284,7 @@ def main():
     for d in sessions:
         sr = [x for x in rows if x.get('date') == d]
         m = sum(1 for x in sr if x['state'] == 'MATCH')
-        df = sum(1 for x in sr if x['state'] in ('DIFFER', 'WITHIN_RANGE'))
+        df = sum(1 for x in sr if x['state'] in ('DIFFER', 'WITHIN_RANGE', 'ADJUSTED'))
         un = sum(1 for x in sr if x['state'] == 'UNCHECKED')
         note = '  (the vendor has not published this session yet)' if un and m == 0 and df == 0 else ''
         print('  %s  MATCH %d  WITHIN_RANGE %d  UNCHECKED %d%s' % (d, m, df, un, note))
