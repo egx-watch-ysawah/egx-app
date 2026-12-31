@@ -191,6 +191,7 @@ SUITES = [
     'test_v65_visual',             # the chart policy is applied before the live and legacy render, and neither derived section renders without the noind guard
     'test_gate_wiring_controls',   # the same, proved: the guard removed from guide.tsx makes test_v65_visual go red
     'test_v74_noref_live',         # a row the writer marked has_ref false shows its price and no change; the hiding rules still hide
+    'test_workflow_parse_check',   # every workflow file parses and declares a job; the colon that made two files invalid on 31 December 2026 is one of its five red cases
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the

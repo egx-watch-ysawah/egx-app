@@ -32,6 +32,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      # A WORKFLOW THAT DOES NOT PARSE IS NOT A FAILING TEST, IT IS A TEST THAT NEVER RAN (1 January 2027). An unquoted
+      # colon in a step name made this file invalid on 31 December 2026; GitHub answered every push with a run that
+      # started no job, and the conclusion read as a failure for two hours while nothing ran. This runs before the
+      # install and names the file and the line.
+      - name: "Every workflow file parses and declares a job"
+        run: python3 scripts/workflow_parse_check.py
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
