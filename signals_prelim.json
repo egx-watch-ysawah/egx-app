@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T10:51:18+02:00",
+ "generated_at": "2026-12-31T11:01:21+02:00",
  "session_date": "2026-12-31",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,7 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 207,
+ "checked": 213,
  "entries": [
   {
    "code": "COSG",
@@ -21,9 +21,9 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 1.83,
    "prev_close": 1.83,
-   "live_price": 1.84,
+   "live_price": 1.87,
    "print_time": "2026-12-31T10:06:47+02:00",
-   "seen_at": "2026-12-31T10:18:50+02:00",
+   "seen_at": "2026-12-31T10:39:18+02:00",
    "state": "مبدئية"
   },
   {
@@ -35,7 +35,7 @@
    "prev_close": 147.99,
    "live_price": 148.9,
    "print_time": "2026-12-31T10:07:34+02:00",
-   "seen_at": "2026-12-31T10:19:29+02:00",
+   "seen_at": "2026-12-31T10:39:30+02:00",
    "state": "مبدئية"
   },
   {
@@ -45,11 +45,16 @@
    "rule_ar": "اختراق أعلى إقفال في 60 جلسة",
    "level": 6.35,
    "prev_close": 6.3,
-   "live_price": 6.45,
+   "live_price": 6.47,
    "print_time": "2026-12-31T10:08:01+02:00",
-   "seen_at": "2026-12-31T10:27:21+02:00",
+   "seen_at": "2026-12-31T10:38:49+02:00",
    "state": "مبدئية"
   }
  ],
- "pending": {}
+ "pending": {
+  "SCEM|rsi30": {
+   "ut": 1798705619,
+   "n": 1
+  }
+ }
 }
