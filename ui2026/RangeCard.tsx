@@ -243,6 +243,15 @@ function LegacyRangeLine({ code, nowDate }: { code: string; now?: number; nowDat
   const pts = [lo, hi, px0].filter((x: any) => typeof x === 'number') as number[];
   const mn = Math.min(...pts), mx = Math.max(...pts), sp = (mx - mn) || 1;
   const P = (x: number) => Math.min(100, Math.max(0, ((x - mn) / sp) * 100));
+  // THE COUNT START IS STATED, OR SAID TO BE UNRECORDED (main, 31 December 2026). outcome20 is computed nowhere in this
+  // tree - it appears only as a type here and as data in range_score_ledger.json - so nothing tells a reader where the
+  // twenty sessions start, and the ledger carries no publication time to derive it from: every one of its 230 rows has
+  // published_at later than price_date, and publication on a trading session holds for all of them, so the dates alone
+  // cannot separate a card planned before its session's close from one planned after. The map below holds the one row
+  // whose time someone happened to record. For every other open card the line now says the start is not recorded,
+  // rather than leaving the reader to assume the count began at the close it names. Do not extend the map to the other
+  // 219: a page would then be right on the rows published after the close and wrong on the rows published before it,
+  // with nothing in the file to tell them apart.
   const bpc = PLACED_BEFORE_CLOSE[e.id];
   // The card band and the published band are two records, and the page printed both under one word. When they
   // disagree the block says which is which in one line, rather than leaving two numbers for the reader to pick from.
@@ -255,7 +264,7 @@ function LegacyRangeLine({ code, nowDate }: { code: string; now?: number; nowDat
   const tip = <details className="sm-tip sm-tipd"><summary>إزاي تستفيد</summary><div className="rl-tp">
       <span><b>معناها</b>النطاق اللي قيّمنا عليه السهم يوم ما نزل، من <bdi dir="ltr">{fxr(lo)}</bdi> لـ <bdi dir="ltr">{fxr(hi)}</bdi></span>
       <span><b>بتأثر على</b>إن السعر طلع فوق النطاق ولا نزل تحته، والتقييم بعد 20 جلسة</span>
-      <span><b>مقارنة بـ</b>إقفال <bdi dir="ltr">{dmy(e.price_date)}</bdi>{bpc && e.status === 'open' ? '، والعد من جلسة ' + dlong(bpc) : ''}</span>
+      <span><b>مقارنة بـ</b>إقفال <bdi dir="ltr">{dmy(e.price_date)}</bdi>{bpc && e.status === 'open' ? '، والعد من جلسة ' + dlong(bpc) : e.status === 'open' ? '، وبداية العد مش مسجّلة عندنا' : ''}</span>
       {confTxt && !supAt && confTxt.indexOf(':') > 0 ? <span><b>السبب</b>{confTxt.slice(confTxt.indexOf(':') + 1).trim()}</span> : null}
     </div></details>;
   return <div className="rl-line" style={{ background: '#111822', border: '1px solid #1e252f', borderRadius: 12, padding: '10px 12px', margin: '8px 0', fontSize: 13, lineHeight: 1.8, color: '#b4bac4' }}>
