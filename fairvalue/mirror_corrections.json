@@ -5,12 +5,12 @@
   {
    "code": "BONY",
    "field": "shares",
-   "value": 1874843549,
+   "value": 1912340419,
    "vendor_value": 1912340500,
-   "source": "EGX board/shareholder structure form, 14 October 2026: current 1,874,843,549 against previous 1,704,403,226; 1-for-10 bonus registered 13 July 2026 (1,704,403,226 + 170,440,323)",
-   "source_date": "2026-10-14",
+   "source": "EGX Listing Committee decision of 2 December 2026: capital increase of 37,496,870 shares (15th issue, employee and executive incentive system) from 1,874,843,549 to 1,912,340,419, tradeable from the session of 8 December 2026. The 1,874,843,549 is the 30 September 2026 statement count, before the issue.",
+   "source_date": "2026-12-02",
    "applied_at": "2026-12-28",
-   "why": "The vendor figure 1,912,340,500 matches no date: Q2 (30 June) was 1,704,403,226 and the post-bonus count from 13 July is 1,874,843,549. See docs/KNOWN_DEFECTS.md."
+   "why": "The vendor figure 1,912,340,500 is the count AFTER the incentive shares, rounded 81 shares above the listed 1,912,340,419 - so the vendor was right, and this entry's first version was wrong to say it \"matches no date\". The exact listed figure is used. The 30 September statements' 1,874,843,549 is the pre-issue count, and the buyback of 24.0m shares up to 5 November 2026 is unconfirmed and not deducted."
   },
   {
    "code": "ASCM",
