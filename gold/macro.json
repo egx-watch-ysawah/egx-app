@@ -1,15 +1,15 @@
 {
  "kind": "gold-macro",
- "builtAt": "2026-12-30 21:56",
- "builtAtTs": 1798660589134,
+ "builtAt": "2026-12-31 05:07",
+ "builtAtTs": 1798686447969,
  "fedRate": {
   "lower": 4.0,
   "upper": 4.25,
   "through": "2026-12-29"
  },
  "realYield": {
-  "value": 2.89,
-  "through": "2026-12-29"
+  "value": 2.9,
+  "through": "2026-12-30"
  },
  "dollarIndex": {
   "value": 125.37,
@@ -23,16 +23,16 @@
   "effThrough": "2026-12-29",
   "contract": "ZQF27.CBT",
   "contractPrice": 95.835,
-  "contractThrough": "2026-12-30",
+  "contractThrough": "2026-12-31",
   "derived": true,
   "method": "month-blend: 26d before / 5d after the meeting, 25bp step"
  },
  "levels": {
   "hi20": 3881.2,
-  "lo20": 3550.2,
+  "lo20": 3524.7,
   "hi5": 3677.6,
-  "lo5": 3550.2,
-  "through": "2026-12-29"
+  "lo5": 3524.7,
+  "through": "2026-12-30"
  },
  "sources": {
   "fedRate": "https://markets.newyorkfed.org/api/rates/unsecured/all/latest.json",
