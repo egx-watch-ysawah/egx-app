@@ -48,6 +48,45 @@ def page(code):
     return json.load(open(p, encoding='utf-8'))
 
 
+def card(code):
+    p = os.path.join(HERE, 'studies_rest', 'studies_rest', 'pb', code + '.json')
+    return json.load(open(p, encoding='utf-8'))
+
+
+def rewritten(m, code):
+    """the page after one pass of the rule, and the edits it made"""
+    pg = page(code)
+    c = card(code)
+    new, changed, _cn = m.guard_page(pg, m.num(c.get('price')), m.card_price_date(c), code)
+    return new, changed, pg
+
+
+def rewrite_checks(m):
+    taqa, tch, _ = rewritten(m, 'TAQA')
+    rel = [c for c in tch if c[1] == 'period_relabel']
+    drp = [c for c in tch if c[1] == 'period_drop']
+    raw = json.dumps(taqa, ensure_ascii=False)
+    check('TAQA rewrite: two sentences relabelled, none dropped', len(rel) == 2 and not drp, '%d relabel, %d drop' % (len(rel), len(drp)))
+    check('TAQA rewrite: the written page says nine months', raw.count('\u0631\u0628\u062d 9 \u0634\u0647\u0648\u0631') >= 2, str(raw.count('\u0631\u0628\u062d 9 \u0634\u0647\u0648\u0631')))
+    check('TAQA rewrite: no figure moved with the label', not [c for c in tch if c[1] in ('pe_x', 'book_x', 'book_pct')], str([c[1] for c in tch]))
+
+    sugr, sch, _ = rewritten(m, 'SUGR')
+    srel = [c for c in sch if c[1] == 'period_relabel']
+    sdrp = [c for c in sch if c[1] == 'period_drop']
+    sraw = json.dumps(sugr, ensure_ascii=False)
+    check('SUGR rewrite: two multiples dropped, nothing relabelled', len(sdrp) == 2 and not srel, '%d drop, %d relabel' % (len(sdrp), len(srel)))
+    check('SUGR rewrite: no multiple is left beside a year-profit base', '\u0645\u0631\u0629 \u0631\u0628\u062d \u0627\u0644\u0633\u0646\u0629' not in sraw, str(sraw.count('\u0645\u0631\u0629 \u0631\u0628\u062d \u0627\u0644\u0633\u0646\u0629')))
+    check('SUGR rewrite: the book multiple beside it survives', '3.1 \u0645\u0631\u0629 \u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u062f\u0641\u062a\u0631\u064a\u0629' in sraw, '')
+    check('SUGR rewrite: the base itself is left alone, because its provenance is a separate question', '0.49 \u062c\u0646\u064a\u0647 \u0644\u0644\u0633\u0647\u0645' in sraw, '')
+
+    _n2, ch2, _ = rewritten(m, 'TAQA')
+    pg2 = page('TAQA')
+    c = card('TAQA')
+    new2, ch2, _ = m.guard_page(json.loads(json.dumps(taqa)), m.num(c.get('price')), m.card_price_date(c), 'TAQA')
+    check('the rewrite is idempotent: a second pass over its own output changes nothing', not [x for x in ch2 if x[1].startswith('period_')], str([x[1] for x in ch2]))
+
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--script', default=os.path.join(HERE, 'scripts', 'page_ratio_rule.py'))
@@ -80,6 +119,8 @@ def main():
 
     comi = m.period_findings(page('COMI'), 'COMI')
     check('COMI: a page whose sentences name their period produces no finding', not comi, str(comi)[:120])
+
+    rewrite_checks(m)
 
     print('\n%d failure(s)' % len(FAILS))
     return 1 if FAILS else 0

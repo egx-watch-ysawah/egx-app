@@ -227,11 +227,7 @@ def period_findings(page, code):
     The population was measured at two sentences in 227 pages, which is why this is a rule and not an edit.
     """
     out = []
-    raw = json.dumps(page, ensure_ascii=False)
-    sm = SHARE_COUNT.search(raw)
-    nm = NINE_MONTH_PROFIT.search(raw)
-    shares = float(sm.group(1).replace(',', '')) if sm else None
-    stated = float(nm.group(1).replace(',', '')) if nm else None
+    shares, stated = page_basis(page)
 
     def walk(o, path=''):
         if isinstance(o, dict):
@@ -258,6 +254,55 @@ def period_findings(page, code):
     return out
 
 
+NINE_MONTH_LABEL = '\u0631\u0628\u062d 9 \u0634\u0647\u0648\u0631'
+MULTIPLE_AR = re.compile(r'[\d.,]+\s*\u0645\u0631\u0629')
+DROP_MEANS = re.compile(r'\u060c?\s*\u064a\u0639\u0646\u064a\s+\u0627\u0644\u0633\u0639\u0631\s+\u062d\u0648\u0627\u0644\u064a\s+[\d.,]+\s*\u0645\u0631\u0629\s+\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629\s+\u0627\u0644\u0645\u062d\u0633\u0648\u0628')
+DROP_YEAR_CLAUSE = re.compile(r'\s*\u0648?\s*\u062d\u0648\u0627\u0644\u064a\s+[\d.,]+\s*\u0645\u0631\u0629\s+\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629\s+\u0627\u0644\u0645\u062d\u0633\u0648\u0628\s*(\([^)]*\))?')
+YEAR_MULTIPLE = re.compile(r'[\d.,]+\s*\u0645\u0631\u0629\s+\u0631\u0628\u062d\s+\u0627\u0644\u0633\u0646\u0629')
+
+
+def page_basis(page):
+    """the page's own share count and the nine-month profit it prints, or (None, None)"""
+    raw = json.dumps(page, ensure_ascii=False)
+    sm = SHARE_COUNT.search(raw)
+    nm = NINE_MONTH_PROFIT.search(raw)
+    return (float(sm.group(1).replace(',', '')) if sm else None,
+            float(nm.group(1).replace(',', '')) if nm else None)
+
+
+def period_rewrite(text, shares, stated):
+    """Rewrite the period label, or remove the multiple, where period_findings says the period is wrong or unknown.
+
+    THE REWRITE IS AUTHORISED AND BOUNDED (main, 31 December 2026): a period the page itself carries is NAMED, a
+    multiple whose base reproduces from nothing is DROPPED, and the reason for a drop lives in the build log and the
+    register, never on the card - a reader is owed the figure's meaning, not our housekeeping.
+
+    returns (new_text, action) with action None when the sentence is not one of these shapes.
+    """
+    if not (YEAR_PROFIT.search(text) and EX_FX.search(text)):
+        return text, None
+    eps = EPS_IN_SENTENCE.search(text)
+    if not (eps and shares):
+        return text, None
+    try:
+        implied = float(eps.group(1)) * shares / 1e6
+    except ValueError:
+        return text, None
+    if stated and abs(implied - stated) / stated <= 0.10:
+        # the base reproduces the page's own nine-month profit: the period is known, so the sentence says it
+        return YEAR_PROFIT.sub(NINE_MONTH_LABEL, text), ('relabel', implied)
+    if not YEAR_MULTIPLE.search(text):
+        # a base with no multiple beside it: dropping a multiple is not the repair, and the base's own provenance is a
+        # separate question (SUGR's 0.49 reproduces from nothing, and the generator behind it is being traced)
+        return text, None
+    new = DROP_MEANS.sub('', text)
+    new = DROP_YEAR_CLAUSE.sub('', new)
+    if YEAR_MULTIPLE.search(new):
+        # a multiple whose year-profit base this rule cannot isolate: leave the sentence whole rather than half-edited
+        return text, None
+    return new, ('drop', implied)
+
+
 def guard_page(page, price, pdate, code):
     """Rewrite every derivable figure, and record on each item which book its multiple came from.
 
@@ -268,19 +313,27 @@ def guard_page(page, price, pdate, code):
     multiple without opening the file. An item that prints no book keeps its multiple and records that instead.
     """
     changed, could_not = [], []
+    shares, stated = page_basis(page)
 
     def walk(o, path='', item_book=None):
         if isinstance(o, list):
             return [walk(v, path + '[%d]' % i, item_book) for i, v in enumerate(o)]
         if not isinstance(o, dict):
-            if isinstance(o, str) and any(g in o for g in PRICE_GATE):
-                t, done, cn = rewrite_field(o, price, pdate, code, item_book)
+            if isinstance(o, str):
+                t, act = period_rewrite(o, shares, stated)
+                if act:
+                    changed.append((path, 'period_' + act[0], o[:90], t[:90]))
+            else:
+                t = o
+            if isinstance(t, str) and any(g in t for g in PRICE_GATE):
+                t, done, cn = rewrite_field(t, price, pdate, code, item_book)
                 for what, printed, lit in done:
                     changed.append((path, what, printed, lit))
                 for what, printed, ctx in cn:
                     could_not.append((path, what, printed, ctx))
-                return t
-            return o
+            # t, not o: a string the period rule rewrote has to leave this branch rewritten, or the change is counted
+            # and dropped (the relabel was recorded on every run and never written on the first one)
+            return t
         is_stock = isinstance(o.get('fin_items_ar'), list)
         is_item = isinstance(o.get('label'), str) and ('effect' in o or 'tap_ar' in o)
         ib, src = item_book_value(o) if is_item else (None, None)
@@ -299,7 +352,9 @@ def guard_page(page, price, pdate, code):
         mine_from = len(changed), len(could_not)
         new = {k: walk(v, path + '.' + k, here) for k, v in o.items()}
         if is_stock:
-            pe = pe_record(o, price, pdate, code, here)
+            # new, not o: the record describes the multiple the page now prints, so a sentence the period rule
+            # rewrote or emptied must not leave a basis record behind for a figure that is no longer there
+            pe = pe_record(new, price, pdate, code, here)
             for k, want in (('pe_basis', pe[0] if pe else ''), ('pe_basis_ar', pe[1] if pe else '')):
                 if want and new.get(k) != want:
                     changed.append((path + '.' + k, 'record', new.get(k, ''), want))
