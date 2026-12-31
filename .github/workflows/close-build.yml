@@ -1310,6 +1310,10 @@ jobs:
           gh issue create --label close-build-blocked --title "close-build: the TradingView fetch stopped" --body "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Nothing was retried and nothing was committed. Close this issue to let the next scheduled run try again."
       - name: Open an issue when a later step failed (last retry only)
         if: ${{ failure() && steps.fetch.outcome != 'failure' }}
+        env:
+          GATE_RUN: ${{ steps.gate.outputs.run }}
+          GATE_SESSION: ${{ steps.gate.outputs.session }}
+          GATE_REASON: ${{ steps.gate.outputs.reason }}
         run: |
           set -u
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
@@ -1319,7 +1323,18 @@ jobs:
           STEP=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs" --jq '[.jobs[] | .steps[] | select(.conclusion == "failure") | .name] | first // "unknown"' 2>/dev/null || echo unknown)
           LIVE=$(curl -s "https://egx-watch-ysawah.github.io/egx-app/" | grep -o 'app.js?v=[a-z0-9]*' | head -1 || true)
           BODY="Run: $RUN"$'\n'"Failing step: ${STEP:-unknown}"$'\n'"Head commit: ${{ github.sha }}"$'\n'"Data commit: ${{ steps.commit_data.outcome }}. Card commit: ${{ steps.commit_cards.outcome }}. Price freshness gate: ${{ steps.freshness.outcome }}."$'\n'"First BEHIND line: ${BEHIND:-none}"$'\n'"The site is still serving: ${LIVE:-could not read the live page}"$'\n'"If the data commit says success, the night data is live whatever the card commit did: a held card commit leaves yesterday's cards on today's data, and the freshness gate names them. If the data commit says skipped, a step before it failed and nothing was committed."
-          gh issue create --title "close-build: ${STEP:-a step} failed" --body "$BODY"
+          # A DISHONEST DECLINE MUST SAY IT WAS A DECLINE (31 December 2026). The step that judges a declined gate goes
+          # red on a decline it cannot account for, and this issue fires on that failure - but the issue named the step
+          # and nothing else, so a reader had to know that "A declined gate must not read as a pass" is a decline
+          # rather than a build. The gate's own reason is quoted at the top and the label names the class, so the issue
+          # list separates "the gate declined and nobody can say why" from every other red night.
+          LABEL_ARGS=""
+          if [ "${GATE_RUN:-}" != "true" ]; then
+            BODY="Gate declined: run=${GATE_RUN:-unknown} session=${GATE_SESSION:-none} reason=${GATE_REASON:-none}"$'\n'"$BODY"
+            gh label create close-build-declined --color D93F0B --description "The gate declined and the decline could not be accounted for" 2>/dev/null || true
+            LABEL_ARGS="--label close-build-declined"
+          fi
+          gh issue create $LABEL_ARGS --title "close-build: ${STEP:-a step} failed" --body "$BODY"
       # A SKIP IS NOT A PASS (main, 24 December 2026). On 22 and 23 December every after-close run declined at the gate,
       # every build step after it was skipped, and each run reported success - four sessions of a green run that built
       # nothing, which is the one kind of failure nobody investigates. This judges the decline from the gate's own reason
