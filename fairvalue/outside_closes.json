@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T07:07:01+02:00",
+ "generated_at": "2026-12-31T06:50:31+02:00",
  "source": "Yahoo Finance chart API",
  "tolerance_pct": 0.5,
  "rows": {
@@ -57,7 +57,7 @@
    "symbol": "AIH.CA",
    "source": "Yahoo Finance chart API",
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/AIH.CA?period1=1796076000&period2=1797458400&interval=1d",
-   "fetched_at": "2026-12-30T07:06:59+02:00",
+   "fetched_at": "2026-12-31T06:50:31+02:00",
    "store_close": 0.79,
    "status": "missing",
    "why": "the vendor answered HTTP 404 for AIH.CA"
@@ -99,7 +99,7 @@
    "symbol": "CIEB.CA",
    "source": "Yahoo Finance chart API",
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/CIEB.CA?period1=1796248800&period2=1797631200&interval=1d",
-   "fetched_at": "2026-12-30T07:06:59+02:00",
+   "fetched_at": "2026-12-31T06:50:31+02:00",
    "store_close": 23.13,
    "close": 22.89,
    "delta_vs_store_pct": -1.04,
@@ -112,10 +112,11 @@
    "symbol": "COSG.CA",
    "source": "Yahoo Finance chart API",
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/COSG.CA?period1=1797458400&period2=1798840800&interval=1d",
-   "fetched_at": "2026-12-30T07:07:00+02:00",
+   "fetched_at": "2026-12-31T06:50:13+02:00",
    "store_close": 1.83,
-   "status": "missing",
-   "why": "the vendor carries no bar on 2026-12-29 for COSG.CA"
+   "close": 1.83,
+   "delta_vs_store_pct": 0.0,
+   "status": "ok"
   },
   "CSAG|2026-12-08": {
    "code": "CSAG",
@@ -302,10 +303,11 @@
    "symbol": "KABO.CA",
    "source": "Yahoo Finance chart API",
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/KABO.CA?period1=1797458400&period2=1798840800&interval=1d",
-   "fetched_at": "2026-12-30T07:07:00+02:00",
+   "fetched_at": "2026-12-31T06:50:13+02:00",
    "store_close": 9.29,
-   "status": "missing",
-   "why": "the vendor carries no bar on 2026-12-29 for KABO.CA"
+   "close": 9.29,
+   "delta_vs_store_pct": -0.0,
+   "status": "ok"
   },
   "LCSW|2026-12-03": {
    "code": "LCSW",
@@ -362,10 +364,11 @@
    "symbol": "NCCW.CA",
    "source": "Yahoo Finance chart API",
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/NCCW.CA?period1=1797458400&period2=1798840800&interval=1d",
-   "fetched_at": "2026-12-30T07:07:01+02:00",
+   "fetched_at": "2026-12-31T06:50:14+02:00",
    "store_close": 5.59,
-   "status": "missing",
-   "why": "the vendor carries no bar on 2026-12-29 for NCCW.CA"
+   "close": 5.59,
+   "delta_vs_store_pct": 0.0,
+   "status": "ok"
   },
   "OBRI|2026-12-07": {
    "code": "OBRI",
@@ -445,7 +448,7 @@
    "symbol": "VLMRA.CA",
    "source": "Yahoo Finance chart API",
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/VLMRA.CA?period1=1795212000&period2=1796594400&interval=1d",
-   "fetched_at": "2026-12-30T07:07:01+02:00",
+   "fetched_at": "2026-12-31T06:50:31+02:00",
    "store_close": 24.85,
    "status": "missing",
    "why": "the vendor answered HTTP 404 for VLMRA.CA"

@@ -48,12 +48,15 @@ try:
 except Exception:
     UNVER = {}
 PREV = {}
+PREV_ALL = {}
 try:
     for _r in csv.DictReader(open(os.path.join(out, 'records.csv'), encoding='utf-8')):
+        PREV_ALL['%s|%s' % (_r.get('session'), _r.get('symbol'))] = _r
         if _r.get('status') in ('scored', 'scored_unverified') and (_r.get('close_h5') or '-') != '-':
             PREV['%s|%s' % (_r.get('session'), _r.get('symbol'))] = _r
 except Exception:
     PREV = {}
+    PREV_ALL = {}
 OUTSIDE_PATH = os.path.join(repo, 'fairvalue', 'outside_closes.json')
 try:
     OUTSIDE = (json.load(open(OUTSIDE_PATH, encoding='utf-8')) or {}).get('rows') or {}
@@ -198,6 +201,43 @@ with open(path, 'w', encoding='utf-8', newline='') as f:
 
 scored = [r for r in rows if r[9] in ('scored', 'scored_unverified')]
 unverified = [r for r in rows if r[9] == 'scored_unverified']
+
+# WHAT THIS REBUILD MOVED, ROW BY ROW, so the card's movement can be explained by the rows that caused it rather than by
+# a date (main, 31 December 2026). A close that arrives late - the vendor publishes the bar two sessions after the close
+# it belongs to - scores a row whose exit session is older than the card's, and a guard that counts rows exiting on the
+# card's own date sees zero and stops a correct movement. This file is the diff: promoted rows carry what they were
+# before, the exit session they scored at, their verdict, and the outside read that scored them.
+promoted, demoted, added, removed = [], [], [], []
+for r in rows:
+    key = '%s|%s' % (r[0], r[1])
+    before = PREV_ALL.get(key)
+    if before is None:
+        added.append({'session': r[0], 'symbol': r[1], 'status': r[9]})
+        if r[9] in ('scored', 'scored_unverified'):
+            promoted.append({'session': r[0], 'symbol': r[1], 'exit_session': r[2], 'hit': r[7], 'prev_status': None,
+                             'prev_reason': None, 'source': r[8], 'status': r[9]})
+        continue
+    was = (before.get('status') or '').strip()
+    now = r[9]
+    if was == now:
+        continue
+    rec = {'session': r[0], 'symbol': r[1], 'exit_session': r[2], 'hit': r[7], 'prev_status': was,
+           'prev_reason': (before.get('source_h5') or '').strip() or None, 'source': r[8], 'status': now}
+    if now in ('scored', 'scored_unverified') and was in ('pending', ''):
+        promoted.append(rec)
+    elif was in ('scored', 'scored_unverified') and now == 'pending':
+        demoted.append(rec)
+_seen_now = {'%s|%s' % (r[0], r[1]) for r in rows}
+removed = [{'session': k.split('|')[0], 'symbol': k.split('|')[1], 'status': v.get('status')}
+           for k, v in PREV_ALL.items() if k not in _seen_now]
+try:
+    json.dump({'built_at': __import__('datetime').datetime.now().isoformat(timespec='seconds'),
+               'rows_before': len(PREV_ALL), 'rows_after': len(rows), 'promoted': promoted, 'demoted': demoted,
+               'added': added, 'removed': removed},
+              open(os.path.join(repo, 'fairvalue', 'records_diff.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, indent=1)
+except Exception as _e:
+    print('WARNING: records_diff.json not written: %s' % _e)
 hits = sum(1 for r in scored if r[7] == 1)
 print('fires:', len(rows), '| scored:', len(scored), '| of them unverified:', len(unverified), '| hits:', hits,
       '| pending:', len(rows) - len(scored))

@@ -33,12 +33,14 @@ session,symbol,exit_session,fire_close,close_h5,ret_h5,bench_ret_h5,hit,source_h
 2026-12-10,ZEOT,2026-12-17,13.13,12.86,-2.06,-1.37,0,"Yahoo Finance chart API ZEOT.CA, fetched 2026-12-30T07:05:53+02:00 (-0.00% against the store bar 12.86)",scored
 2026-12-14,AIFI,2026-12-21,2.7,2.8,3.7,1.5,1,"Yahoo Finance chart API AIFI.CA, fetched 2026-12-30T07:05:41+02:00 (-0.00% against the store bar 2.8)",scored
 2026-12-21,ETRS,2026-12-28,11.64,11.56,-0.69,0.51,0,"Yahoo Finance chart API ETRS.CA, fetched 2026-12-30T07:05:46+02:00 (+0.00% against the store bar 11.56)",scored
-2026-12-22,COSG,2026-12-29,1.55,-,-,-,-,matures 2026-12-29 close (missing: the vendor carries no bar on 2026-12-29 for COSG.CA),pending
-2026-12-22,KABO,2026-12-29,7.98,-,-,-,-,matures 2026-12-29 close (missing: the vendor carries no bar on 2026-12-29 for KABO.CA),pending
-2026-12-22,NCCW,2026-12-29,5.47,-,-,-,-,matures 2026-12-29 close (missing: the vendor carries no bar on 2026-12-29 for NCCW.CA),pending
+2026-12-22,COSG,2026-12-29,1.55,1.83,18.06,0.41,1,"Yahoo Finance chart API COSG.CA, fetched 2026-12-31T06:50:13+02:00 (+0.00% against the store bar 1.83)",scored
+2026-12-22,KABO,2026-12-29,7.98,9.29,16.42,0.41,1,"Yahoo Finance chart API KABO.CA, fetched 2026-12-31T06:50:13+02:00 (-0.00% against the store bar 9.29)",scored
+2026-12-22,NCCW,2026-12-29,5.47,5.59,2.19,0.41,1,"Yahoo Finance chart API NCCW.CA, fetched 2026-12-31T06:50:14+02:00 (+0.00% against the store bar 5.59)",scored
 2026-12-27,BONY,,4.15,-,-,-,-,matures no session the calendar holds (no outside close read yet),pending
 2026-12-27,ELEC,,1.62,-,-,-,-,matures no session the calendar holds (no outside close read yet),pending
 2026-12-28,CLHO,,13.38,-,-,-,-,matures no session the calendar holds (no outside close read yet),pending
 2026-12-28,OIH,,1.56,-,-,-,-,matures no session the calendar holds (no outside close read yet),pending
 2026-12-29,AIFI,,2.87,-,-,-,-,matures no session the calendar holds (no outside close read yet),pending
 2026-12-29,ICFC,,30.49,-,-,-,-,matures no session the calendar holds (no outside close read yet),pending
+2026-12-30,KABO,,9.35,-,-,-,-,matures no session the calendar holds (no outside close read yet),pending
+2026-12-30,MOED,,0.479,-,-,-,-,matures no session the calendar holds (no outside close read yet),pending

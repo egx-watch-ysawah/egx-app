@@ -1,0 +1,51 @@
+{
+ "built_at": "2026-12-31T06:50:31",
+ "rows_before": 43,
+ "rows_after": 45,
+ "promoted": [
+  {
+   "session": "2026-12-22",
+   "symbol": "COSG",
+   "exit_session": "2026-12-29",
+   "hit": 1,
+   "prev_status": "pending",
+   "prev_reason": "matures 2026-12-29 close (missing: the vendor carries no bar on 2026-12-29 for COSG.CA)",
+   "source": "Yahoo Finance chart API COSG.CA, fetched 2026-12-31T06:50:13+02:00 (+0.00% against the store bar 1.83)",
+   "status": "scored"
+  },
+  {
+   "session": "2026-12-22",
+   "symbol": "KABO",
+   "exit_session": "2026-12-29",
+   "hit": 1,
+   "prev_status": "pending",
+   "prev_reason": "matures 2026-12-29 close (missing: the vendor carries no bar on 2026-12-29 for KABO.CA)",
+   "source": "Yahoo Finance chart API KABO.CA, fetched 2026-12-31T06:50:13+02:00 (-0.00% against the store bar 9.29)",
+   "status": "scored"
+  },
+  {
+   "session": "2026-12-22",
+   "symbol": "NCCW",
+   "exit_session": "2026-12-29",
+   "hit": 1,
+   "prev_status": "pending",
+   "prev_reason": "matures 2026-12-29 close (missing: the vendor carries no bar on 2026-12-29 for NCCW.CA)",
+   "source": "Yahoo Finance chart API NCCW.CA, fetched 2026-12-31T06:50:14+02:00 (+0.00% against the store bar 5.59)",
+   "status": "scored"
+  }
+ ],
+ "demoted": [],
+ "added": [
+  {
+   "session": "2026-12-30",
+   "symbol": "KABO",
+   "status": "pending"
+  },
+  {
+   "session": "2026-12-30",
+   "symbol": "MOED",
+   "status": "pending"
+  }
+ ],
+ "removed": []
+}
