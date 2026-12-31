@@ -411,6 +411,26 @@ def unverified(claims):
     return [c for c in claims if c.get('status') == 'unverified']
 
 
+STALE_CLOSE_CLAUSE = re.compile(r'\s*إقفال\s+\d{1,2}\s+(?:' + MONTHS + r')(?:\s+\d{4})?\s+كان\s+[\d.,]+\.?\s*$')
+
+def drop_stale_close_clause(d, changed):
+    """A headline or line that ends with «إقفال <date> كان <n>.» states a close that is not the card's own and
+    has no role in a sentence about today's price. DTPP printed «إقفال 26 نوفمبر كان 57.32.» beside 31 December's
+    53.53 for three weeks: a literal inside the template, outside every {{if:}} block, which card_templates.py re-blessed
+    on every rebuild because _same_claim read it as the same claim. One card in 228 carries the shape (31 December 2026).
+    """
+    def strip(text):
+        m = STALE_CLOSE_CLAUSE.search(text)
+        if not m:
+            return text
+        changed.append([m.group(0), m.group(0), '', 'stale_close'])
+        return text[:m.start()].rstrip()
+    for k in ('headline_ar', 'confidence_ar', 'no_range_reason_ar'):
+        if isinstance(d.get(k), str):
+            d[k] = strip(d[k])
+    if isinstance(d.get('lines_ar'), list):
+        d['lines_ar'] = [strip(x) if isinstance(x, str) else x for x in d['lines_ar']]
+
 DATED_CLAIM = re.compile(r'((?:السعر|السهم\s+عند|الإقفال)\s+)'
                        + NUMRE +
                        r'(\s*\(\s*)(\d{1,2}\s+(?:' + MONTHS + r')\s+\d{4})(\s*\))')
@@ -499,6 +519,7 @@ def sync_card(d, inp, code='', prev_price=None):
                     changed.append(['confidence_ar', m.group(0), lit_ca, 'pct'])
                     d['confidence_ar'] = ca[:m.start()] + lit_ca + ca[m.end():]
     dated_claim_follows_the_price(d, changed)
+    drop_stale_close_clause(d, changed)
     return changed, [], T
 
 def apply_to_file(path, inp, apply=True, code='', prev_price=None):

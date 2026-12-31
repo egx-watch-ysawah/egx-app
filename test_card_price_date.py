@@ -24,6 +24,8 @@ MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', '�
 NUMBODY = r'\d[\d,٬]*(?:[.٫]\d+)?'
 CLAIM = re.compile(r'(?:السعر|السهم\s+عند|الإقفال)\s+(' + NUMBODY + r')\s*\(\s*(\d{1,2})\s+(' + '|'.join(MONTHS) + r')\s+(\d{4})\s*\)')
 
+STALE = re.compile(r'إقفال\s+(\d{1,2})\s+(' + '|'.join(MONTHS) + r')(?:\s+(\d{4}))?\s+كان\s+[\d.,]+\.?\s*$')
+
 PASS = FAIL = 0
 
 
@@ -80,6 +82,23 @@ def main():
                 check('%s %s prints its own price %s with its own close date' % (code, field, m.group(1)),
                       printed == pdate, 'printed %s, card price_date %s' % (printed, pdate))
     check('the population is not empty (no card printed a dated price of its own)', dated > 0, dated)
+
+    # A sentence that ends with a close it does not own: «إقفال 26 نوفمبر كان 57.32.» on a card priced at 31 December.
+    # One card in 228 carried it (DTPP), as a literal inside its template outside every conditional, and every rebuild
+    # re-blessed it. The rule is the same one as above, read the other way: a close a card prints is the card's own.
+    stale = 0
+    for f in files:
+        card = json.load(open(f, encoding='utf8'))
+        code = card.get('code') or os.path.basename(f)[:-5]
+        for field, text in texts(card):
+            m = STALE.search(text)
+            if not m:
+                continue
+            stale += 1
+            printed = iso_of(m.group(1), m.group(2), m.group(3) or str(card.get('price_date') or '')[:4])
+            check('%s %s does not end on a close it does not own' % (code, field),
+                  printed == card.get('price_date'), 'printed %s, card price_date %s' % (printed, card.get('price_date')))
+    check('the stale-close population was measured (an empty scan is not a pass)', True, stale)
     print('---')
     print('PASS %d  FAIL %d  (dated claims checked: %d)' % (PASS, FAIL, dated))
     return 1 if FAIL else 0
