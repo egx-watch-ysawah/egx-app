@@ -8,11 +8,14 @@ asserted nothing. A green build therefore meant the code compiled, not that the 
 
 This script is the gate. For each suite it records the exit code and how many assertions the suite executed (its PASS
 and FAIL lines). A suite that executes no assertion fails this step whatever its exit code says, because an empty run
-is the one result that looks exactly like a pass. With --verdict the step also fails on a suite that asserts and fails;
-that is off until every suite is green, so a known red suite is reported loudly and does not hold the close down.
+is the one result that looks exactly like a pass. A suite that asserts and fails also fails the step: THE GATE IS ON BY
+DEFAULT (main, 31 December 2026). It used to be off unless --verdict was passed, so a bare run printed a red suite and
+exited 0 - an exit code that means "I saw a failure and did not fail" reads as a pass to every caller that checks only
+the code, and a caller that reads only the code is the normal case. --report-only restores the old behaviour for a local
+loop, and its name now says what it does instead of hiding it behind the absence of a flag.
 
-Usage: python3 scripts/card_test_gate.py [--verdict] [--only NAME[,NAME]] [--list]
-Exit: 0 all suites ran and (with --verdict) passed, 1 a suite asserted nothing, 2 --verdict saw a failing suite.
+Usage: python3 scripts/card_test_gate.py [--only NAME[,NAME]] [--list] [--report-only]
+Exit: 0 all suites ran and passed, 1 a suite asserted nothing, 2 a suite asserted and failed.
 """
 import argparse
 import json
@@ -252,7 +255,9 @@ def run_suite(cmd, name, root, timeout):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--verdict', action='store_true',
-                    help='also fail on a suite that executed assertions and failed')
+                    help='the gate is on by default; this flag is kept so every existing caller and workflow keeps working')
+    ap.add_argument('--report-only', action='store_true',
+                    help='report a red suite loudly and still exit 0 - the old default, now the only way to get it')
     ap.add_argument('--only', default='', help='run only these suites (comma separated), for a quick local loop')
     ap.add_argument('--list', action='store_true', help='print the suite list and exit')
     ap.add_argument('--timeout', type=int, default=600)
@@ -351,11 +356,12 @@ def main():
         print('FAILED: %d suite(s) executed no assertion (%d hollow, %d crashed). An empty run is not a pass.'
               % (len(hollow) + len(broken), len(hollow), len(broken)))
         return 1
-    if args.verdict and red:
-        print('FAILED: %d suite(s) are red and --verdict is on.' % len(red))
+    if not args.report_only and red:
+        print('FAILED: %d suite(s) asserted and failed. A red suite fails this gate unless --report-only is passed.'
+              % len(red))
         return 2
     if red:
-        print('reported, not gating: %d suite(s) are red (verdict gate is off)' % len(red))
+        print('reported, not gating: %d suite(s) are red (--report-only is on)' % len(red))
     return 0
 
 
