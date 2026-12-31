@@ -410,6 +410,41 @@ def scan(d, inp, prev_price=None):
 def unverified(claims):
     return [c for c in claims if c.get('status') == 'unverified']
 
+
+DATED_CLAIM = re.compile(r'((?:السعر|السهم\s+عند|الإقفال)\s+)'
+                       + NUMRE +
+                       r'(\s*\(\s*)(\d{1,2}\s+(?:' + MONTHS + r')\s+\d{4})(\s*\))')
+
+def dated_claim_follows_the_price(d, changed):
+    """A price the card prints as its own, with a date in brackets, is the card's own claim: when the figure is the
+    card's price and the date is NOT the card's price_date, the date is stale and follows the price. A study figure -
+    a dated price that is not the card's own - is left exactly as it is, which is the rule the scan already keeps.
+
+    31 December 2026: DTPP, FIRE, MEPA and RAKT each printed TODAY's close beside a 10 December date. The template
+    renders {price_date:0} from the card at render time, the render runs before the price move, and the move rewrote
+    only the figure - so the sentence was half re-rendered and half frozen, and no pass owned the date.
+    """
+    pd, pr = d.get('price_date'), d.get('price')
+    if not pd or not isinstance(pr, (int, float)):
+        return
+    want = ct.date_ar(pd)
+    def sub(m):
+        try:
+            v = float(m.group(2).replace(',', '').replace('٬', '').replace('٫', '.'))
+        except Exception:
+            return m.group(0)
+        if abs(v - float(pr)) > 1e-9:
+            return m.group(0)
+        if m.group(4).strip() == want:
+            return m.group(0)
+        changed.append([m.group(0), m.group(4), want, 'price_date'])
+        return m.group(1) + m.group(2) + m.group(3) + want + m.group(5)
+    for k in ('headline_ar', 'method_ar', 'confidence_ar', 'no_range_reason_ar'):
+        if isinstance(d.get(k), str):
+            d[k] = DATED_CLAIM.sub(sub, d[k])
+    if isinstance(d.get('lines_ar'), list):
+        d['lines_ar'] = [DATED_CLAIM.sub(sub, x) if isinstance(x, str) else x for x in d['lines_ar']]
+
 def sync_card(d, inp, code='', prev_price=None):
     """Apply the pass to a card dict in place. Returns (changes, problems). Every price-derived number in the text
     and every price-derived flag is recomputed from this card's own price."""
@@ -463,6 +498,7 @@ def sync_card(d, inp, code='', prev_price=None):
                 if lit_ca != m.group(0):
                     changed.append(['confidence_ar', m.group(0), lit_ca, 'pct'])
                     d['confidence_ar'] = ca[:m.start()] + lit_ca + ca[m.end():]
+    dated_claim_follows_the_price(d, changed)
     return changed, [], T
 
 def apply_to_file(path, inp, apply=True, code='', prev_price=None):
