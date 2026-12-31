@@ -44,7 +44,7 @@ export function guard(k: string, price: number, feedPrev: number | undefined, re
   if (r !== 'ok' && !warned.has(k + r)) { warned.add(k + r); console.warn('live row rejected', k, r, { price, feedPrev, ref }); }
   return r;
 }
-export type LiveQ = { tvb?: boolean; snap?: boolean; snapAt?: string; preClose?: boolean; bd?: string; ts?: string; price: number; ch: number | null; ab: number | null; src: string; at: string; hold: boolean; stale: boolean; oc: number | null; over?: boolean; np?: boolean; lt?: boolean; mp?: boolean; nt?: boolean }; // nt: today's price with no announced time (the writer dated it from evidence, not from a feed stamp)
+export type LiveQ = { tvb?: boolean; snap?: boolean; snapAt?: string; preClose?: boolean; bd?: string; ts?: string; price: number; ch: number | null; ab: number | null; src: string; at: string; hold: boolean; stale: boolean; oc: number | null; over?: boolean; np?: boolean; lt?: boolean; mp?: boolean; nt?: boolean; ut?: number }; // ut: the row's own update stamp, when the file carries one // nt: today's price with no announced time (the writer dated it from evidence, not from a feed stamp)
 // Shared by the stock page block and the portfolio cards. null outside the session or with no usable row.
 export function useLiveQ(k: string): LiveQ | null { useTvFile(); return quoteFor(useStarta(), useLivePrices(), k); }
 // The one price rule for every screen: a fresh Starta row that has a reference close, else the file row, else nothing. Pure: callers pass the two feeds.
@@ -54,13 +54,13 @@ export function quoteFor(f: ReturnType<typeof useStarta>, file: ReturnType<typeo
   const bdTv = tvr ? tvr.date : undefined;
   if (!inSessionNow()) return null;
   if (file && file.held_back && file.held_back[k]) return null; // the writer holds this code back (over the limit, no trades, not trading): no block
-  let price = 0, at = '', src = '', got = 0; let noRefRow = false; let lastTr = false; let mpRow = false; let nt = false;
+  let price = 0, at = '', src = '', got = 0; let noRefRow = false; let lastTr = false; let mpRow = false; let nt = false; let utv = 0;
   const row = f && f.rows[k];
   if (row && !row.stale && row.price > 0 && oc) { price = row.price; src = row.src === 'tv' ? 'TradingView' : 'Starta Markets'; // THE DETAIL PATH READ THE SAME FILE DIFFERENTLY FROM THE TICKER (main, 24 December 2026, reverted the same morning when it
     // went out attached to an unrelated crash; landed alone 26 December). A tv row left `at` empty here, so the read-time branch
     // never fired and the delay was computed from nothing. The file's fetched_at is what we did - we read the source then - and
     // it is the field the ticker path already uses. Not the source's own stamp, which lags and moves backwards.
-    at = row.src === 'tv' ? String((file && file.fetched_at_utc) || '') : row.at; got = row.got || 0; fprev = row.prev; }
+    at = row.src === 'tv' ? String((file && file.fetched_at_utc) || '') : row.at; got = row.got || 0; fprev = row.prev; utv = Number((row as any).ut) || 0; }
   else { const lv = liveRow(file, k, undefined); if (lv && !lv.stale) { price = lv.r.price; src = 'TradingView'; const raw: any = lv.r as any;
     // A PRICE WITH NO ANNOUNCED TIME SAYS SO (main, 23 December 2026). The writer dates a row today when three facts put the print after
     // yesterday's close and drops the feed's stamp with it, because that stamp lags and moves backwards. Falling back to the file's
@@ -73,18 +73,22 @@ export function quoteFor(f: ReturnType<typeof useStarta>, file: ReturnType<typeo
     // ut held at 10:02:50; AALR 210.55->209.25 with ut held at 10:01:28). Printing it puts a number the source admits is lagging into the slot
     // where a reader expects the price's own time, and it looks more specific than the truth. The file's fetched_at is what we did: we read
     // the source then. The render calls it a read and the delay label adds the source's own fifteen to its age, so the reader gets the total.
-    at = nt ? '' : file!.fetched_at_utc; fprev = lv.r.prev; noRefRow = lv.r.has_ref === false; lastTr = lv.r.last_trade === true || lv.r.volume === 0; mpRow = lv.r.may_be_prev_session === true; } }
+    at = nt ? '' : file!.fetched_at_utc; fprev = lv.r.prev; utv = Number((lv.r as any).ut) || 0; noRefRow = lv.r.has_ref === false; lastTr = lv.r.last_trade === true || lv.r.volume === 0; mpRow = lv.r.may_be_prev_session === true; } }
+  // THE ROW'S OWN STAMP, READ FROM THE FILE, NOT FROM WHICHEVER BRANCH BUILT THE QUOTE (31 December 2026). The two
+  // branches above read different objects and one of them carries no ut, so reading it from the branch left the chip
+  // printing the read time on a row that was 137 minutes stale. The file's prices[k] is the one place the stamp lives.
+  if (!utv && file && (file as any).prices && (file as any).prices[k]) utv = Number(((file as any).prices[k] as any).ut) || 0;
   if (!(price > 0)) return null;
-  if (noRefRow) { const rc = refClose(k); if (rc && Math.abs(price / rc - 1) > 0.205) return null; return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: null, ab: null, src, at, hold: false, stale: nt ? false : olderThan(at, FILE_STALE_MIN), oc: null, lt: lastTr, nt }; } // no official close at the writer: price only
+  if (noRefRow) { const rc = refClose(k); if (rc && Math.abs(price / rc - 1) > 0.205) return null; return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: null, ab: null, src, at, hold: false, stale: nt ? false : olderThan(at, FILE_STALE_MIN), oc: null, lt: lastTr, nt, ut: utv || undefined }; } // no official close at the writer: price only
   const g = guard(k, price, fprev, oc);
   // No reference close in the app for this code (its last official bar is older than the feed's prev, e.g. Starta stale since 26/11 and no TradingView base yet): the live price is still a real, dated TradingView price, so show it alone with no change and no verdict, exactly like a row the writer has no close for. The feed's own prev is the only sanity check left (12%, the same bound the guard uses). Without a usable prev it stays hidden.
   if (g === 'noRef') { if (!(typeof fprev === 'number' && fprev > 0) || Math.abs(price / fprev - 1) > 0.205) return null;
     // The app has no reference close of its own for this code (not in the bundled bars, and idx/index.json has no usable row):
     // the feed row's own previous close is a real, dated base - the writer marks has_ref false when it has none - so the change
     // is measured from it rather than dropped. Where refClose resolves above it still wins, so one code cannot show two changes.
-    return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: 100 * (rp(price) / rp(fprev) - 1), ab: +(rp(price) - rp(fprev)).toFixed(3), src, at, hold: false, stale: nt ? false : olderThan(at, FILE_STALE_MIN), oc: rp(fprev), lt: lastTr, nt }; }
+    return { ts: at || (got ? new Date(got).toISOString() : ''), price, ch: 100 * (rp(price) / rp(fprev) - 1), ab: +(rp(price) - rp(fprev)).toFixed(3), src, at, hold: false, stale: nt ? false : olderThan(at, FILE_STALE_MIN), oc: rp(fprev), lt: lastTr, nt, ut: utv || undefined }; }
   const hold = HOLD_OLD_CLOSE.includes(k); const stale = nt ? false : src === 'TradingView' && !at ? (!got || Date.now() - got > STALE_MIN * 60000) : olderThan(at, src === 'TradingView' ? FILE_STALE_MIN : STALE_MIN);
-  return { tvb: !!tvr, bd: bdTv, ts: at || (got ? new Date(got).toISOString() : ''), nt, price, ch: !hold && !mpRow && oc && g === 'ok' ? 100 * (rp(price) / rp(oc) - 1) : null, ab: !hold && !mpRow && oc && g === 'ok' ? +(rp(price) - rp(oc)).toFixed(3) : null, src, at, hold, stale, oc, over: g === 'bad', np: g === 'noPrev', lt: lastTr, mp: mpRow || undefined };
+  return { tvb: !!tvr, bd: bdTv, ts: at || (got ? new Date(got).toISOString() : ''), nt, price, ch: !hold && !mpRow && oc && g === 'ok' ? 100 * (rp(price) / rp(oc) - 1) : null, ab: !hold && !mpRow && oc && g === 'ok' ? +(rp(price) - rp(oc)).toFixed(3) : null, src, at, hold, stale, oc, over: g === 'bad', np: g === 'noPrev', lt: lastTr, mp: mpRow || undefined, ut: utv || undefined };
 }
 export const liveDate = refDateAr();
 // Market closed: the stock page shows the same snapshot price the lists show (closedSnap: dated after the shipped close, on a trading day, stamped at or after 14:30, previous close matching ours), with the shipped close date as its base.
@@ -237,8 +241,12 @@ function LivePriceBlock({ k, official, prev, bsrc }: { bsrc?: string; k: string;
   // THE PRICE'S OWN TIME WHEN THE STAMP IS NO LONGER A LAG (main, 31 December 2026). Past UT_LAG_MIN the row itself was last
   // updated then, so the chip dates the price by its own time - and says WHICH time it is, because a time whose object a reader
   // cannot name is no better than the wrong time. «سعر آخر تحديث» against «قراءة»: two different objects, never the same shape.
-  const _lf: any = useLivePrices(); const _lrow: any = _lf && _lf.prices ? _lf.prices[k] : null; // the file keys its rows under prices, not rows
-  const utIso = _lrow && Number(_lrow.ut) > 0 ? new Date(Number(_lrow.ut) * 1000).toISOString() : '';
+  // A HOOK IS NEVER CALLED BELOW AN EARLY RETURN (31 December 2026). The first version of this block called useLivePrices()
+  // here to reach the row's ut, which is below the `if (!q) return` at the top of this component: the render that has a
+  // quote ran one hook more than the render that had none, and React throws "Rendered more hooks than during the previous
+  // render" when the count changes - a blank app, not a wrong sentence. The row's own stamp travels on the quote instead,
+  // set by quoteFor where the row is already in hand, so this component calls no hook it did not always call.
+  const utIso = Number((q as any).ut) > 0 ? new Date(Number((q as any).ut) * 1000).toISOString() : '';
   const utAge = utIso ? ageMin(utIso) : null;
   const useUt = src === 'TradingView' && utAge !== null && readAge !== null && (utAge - readAge) > UT_LAG_MIN;
   const shownAt = useUt ? utIso : at;
