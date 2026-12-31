@@ -90,9 +90,22 @@ const text = (s: string) => M.rewriteText(s, m, BV);
   const out = M.repricePb(pb, mm, null);
   const all = [out.card.headline_ar, ...(out.card.lines_ar || [])].join(' | ');
   t('C1 the pilot card reprices at the store close and nothing is left unreconciled', out.status === 'ok' && out.left.length === 0 && out.card.price === si.close && out.card.price_date === si.date, [out.status, out.left]);
-  t('C2 the card prints round(close/EPS, 1) and round(close/BV, 1) beside the close',
-    all.includes('حوالي ' + r1(inp.eps_base) + ' على الربح المحوّل لسنة') && all.includes('حوالي ' + r1(BV) + ' على القيمة الدفترية ' + BV) && all.includes('السعر ' + si.close.toFixed(2)), all);
-  t('C3 no sentence in the card still prints the old price or the old ratios', !/\b52\.10\b/.test(all) && !all.includes('7.4 على') && !all.includes('4.0 على'), all);
+  // 31 December 2026: C2 and C3 were pinned to the 10 December close - C2 demanded the ratio at 52.10 and C3
+  // FORBADE «7.4 على», which is the CORRECT ratio at today's 53.53. A test that forbids correctness is red on every
+  // day the price moves. Both now assert the relationship, so they are true at every price and fail only when a
+  // sentence disagrees with its own numbers.
+  const p1 = (x: number) => Math.round(x * 10) / 10;
+  const printedPrices = [...all.matchAll(/\u0627\u0644\u0633\u0639\u0631\s+([\d.,]+)/g)].map(m => Number(m[1].replace(/,/g, '')));
+  const mEarn = all.match(/\u062d\u0648\u0627\u0644\u064a\s+([\d.]+)\s+\u0639\u0644\u0649\s+\u0627\u0644\u0631\u0628\u062d\s+\u0627\u0644\u0645\u062d\u0648\u0651\u0644\s+\u0644\u0633\u0646\u0629/);
+  const mBook = all.match(/\u062d\u0648\u0627\u0644\u064a\s+([\d.]+)\s+\u0639\u0644\u0649\s+\u0627\u0644\u0642\u064a\u0645\u0629\s+\u0627\u0644\u062f\u0641\u062a\u0631\u064a(?:ة|ه)\s+([\d,]+(?:\.\d+)?)/);
+  t('C2 the multiple a card prints is its own printed price over its own printed base',
+    printedPrices.length > 0 && !!mEarn && !!mBook
+      && printedPrices[0] === Number(si.close.toFixed(2))
+      && Number(mEarn[1]) === p1(printedPrices[0] / inp.eps_base)
+      && Number(mBook[1]) === p1(printedPrices[0] / Number(mBook[2].replace(/,/g, ''))),
+    all);
+  t('C3 no sentence in the card prints a price other than the price its own sentence prints first',
+    printedPrices.length > 0 && printedPrices.every(x => x === printedPrices[0]), all);
 }
 // A whole-number close must not double the decimals of the price the card already prints: with the bare integer ahead of
 // the two-decimal form in the price alternation, AMOC's own card came out «السعر 11.00.00» (also ARCC and TANM). Pinned on

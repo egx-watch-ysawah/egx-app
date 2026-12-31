@@ -130,6 +130,7 @@ SUITES = [
     'test_tv_reconcile_labels', # a TradingView row's label says which session it is and whether it is final
     'test_verdict_gen',         # a verdict is generated from the record it names, and an absent record is not a verdict
     'test_v103_catalogue',      # the catalogue of cards and routes answers for every code the app claims to cover
+    'test_card_price_date',     # a price a card prints as its own carries the card's own close date (DTPP FIRE MEPA RAKT, 31 Dec 2026)
     'test_v104_batch1',         # the first batch's assertions, one per defect it was written against
 ]
 
