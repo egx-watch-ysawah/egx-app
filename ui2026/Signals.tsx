@@ -71,6 +71,11 @@ export function Signals() {
       <PrelimBlock />
       <IntradayBlock />
       <p className="sg-note">باقي الصفحة: وصف للي حصل لحد الإقفال، مش توصية. الأرقام من نفس بيانات صفحات الأسهم.</p>
+      {/* THE TWO BASES ARE NAMED BEFORE THE NUMBERS, NOT AFTER THEM (main, 31 December 2026). This sentence
+          was below the fired list: a reader met prices from today's snapshot and a score computed on the
+          shipped close, and the line saying which is which came after. Position only, not a word changed.
+          It says «القايمتين دول», which now points forward to the two lists below it. */}
+      {LDs && d && d.nLive ? <p className="sg-note">السعر والتغيّر في القايمتين دول على {d.snap && tvcS.n > 0 ? tvPhrase(tvcS, 'لقطة ' + hm(d.asof)) : <>{d.snap ? (d.tsMixed ? 'أقدم لقطة' : 'لقطة') : 'سعر'} <bdi dir="ltr">{hm(d.asof)}</bdi>{d.src === 'tv' ? ' (متأخر 15 دقيقة)' : ''}</>} ({nSnap} من {nShown} سهم){baseDs ? <>، والنسبة عن إقفال <bdi dir="ltr">{baseDs}</bdi>.</> : '.'} السهم اللي من غير {tvcS.n > 0 ? 'إقفال TradingView' : 'لقطة'} سعره وتغيّره إقفال <bdi dir="ltr">{LDs}</bdi>. القراءة (النقاط) محسوبة على إقفال <bdi dir="ltr">{LDs}</bdi>. السهم اللي من غير نسبة بياناته ناقصة أو من مصدر واحد.</p> : LDs ? <p className="sg-note">السعر والتغيّر في القايمتين دول إقفال <bdi dir="ltr">{LDs}</bdi>، والقراءة محسوبة عليه. السهم اللي من غير نسبة بياناته ناقصة أو من مصدر واحد.</p> : null}
       <PriceStale live={st.file} ready={ready} />
       {flowPause ? <p className="sg-note" data-flow-paused="1">{flowPause}</p> : null}
       <h3 className="sg-h">إشارات آخر إقفال</h3>
@@ -88,7 +93,6 @@ export function Signals() {
             <div className="sg-f">إقفال {x.s.date} · {srcAr(x.s.sourceName)}</div>
           </div>))}
       <p className="sg-note">باقي الأسهم (EGX 30 و70 غير الأسهم دي): الإشارات المفعّلة لسه مش موجودة هنا حاليًا، لأن بيانات الإشارة مش متضمنة في القايمة العامة.</p>
-      {LDs && d && d.nLive ? <p className="sg-note">السعر والتغيّر في القايمتين دول على {d.snap && tvcS.n > 0 ? tvPhrase(tvcS, 'لقطة ' + hm(d.asof)) : <>{d.snap ? (d.tsMixed ? 'أقدم لقطة' : 'لقطة') : 'سعر'} <bdi dir="ltr">{hm(d.asof)}</bdi>{d.src === 'tv' ? ' (متأخر 15 دقيقة)' : ''}</>} ({nSnap} من {nShown} سهم){baseDs ? <>، والنسبة عن إقفال <bdi dir="ltr">{baseDs}</bdi>.</> : '.'} السهم اللي من غير {tvcS.n > 0 ? 'إقفال TradingView' : 'لقطة'} سعره وتغيّره إقفال <bdi dir="ltr">{LDs}</bdi>. القراءة (النقاط) محسوبة على إقفال <bdi dir="ltr">{LDs}</bdi>. السهم اللي من غير نسبة بياناته ناقصة أو من مصدر واحد.</p> : LDs ? <p className="sg-note">السعر والتغيّر في القايمتين دول إقفال <bdi dir="ltr">{LDs}</bdi>، والقراءة محسوبة عليه. السهم اللي من غير نسبة بياناته ناقصة أو من مصدر واحد.</p> : null}
       <h3 className="sg-h">أقوى قراءة فنية (4 من 5 مؤشرات إيجابية أو أكتر)</h3>
       {err ? <div className="sg-na">مقدرتش أحمل القايمة</div> : !d ? <div className="sg-na">بحمّل...</div> : strong.length ? <><Head />{strong.map(r => <Row key={r.code} r={r} />)}</> : <div className="sg-na">مفيش</div>}
       <h3 className="sg-h">الأقل إيجابية في القراءة الفنية (مؤشر واحد إيجابي أو أقل)</h3>
