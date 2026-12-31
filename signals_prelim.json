@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T10:21:08+02:00",
+ "generated_at": "2026-12-31T10:31:11+02:00",
  "session_date": "2026-12-31",
  "feed": {
   "source": "TradingView scanner, delayed",
@@ -12,7 +12,16 @@
   "rsi30"
  ],
  "start_cairo": "10:30",
- "checked": 42,
+ "checked": 130,
  "entries": [],
- "pending": {}
+ "pending": {
+  "COSG|breakout60": {
+   "ut": 1798704407,
+   "n": 1
+  },
+  "ETEL|breakout60": {
+   "ut": 1798704454,
+   "n": 1
+  }
+ }
 }
