@@ -366,6 +366,11 @@ def sync_page(page, card):
         return o
 
     walk(page)
+    # ONE SENTENCE IS ONE FINDING (31 December 2026). HRHO printed the same "base_in_words 250" line twice and the
+    # report counted it as 2, because the sentence sits in two strings on that page and each visit appended its own
+    # entry. A reader seeing a count of 2 for one code cannot tell a duplicate from a second defect, so the list is
+    # de-duplicated on the finding itself before it is returned or counted.
+    unresolved = list(dict.fromkeys(unresolved))
     if not changes:
         return page, [], unresolved
     page = walk_apply(page)
