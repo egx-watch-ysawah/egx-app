@@ -16,6 +16,13 @@ Arabic prose and a wrong word on a served page is worse than a named defect.
 The census that sized this: 121 assumption sentences carry a multiple, 77 of them earnings multiples, 74 already name a
 period, and exactly 2 are in this shape.
 
+FROZEN FIXTURE, NOT THE LIVE PAGES (31 December 2026, after this test went red on main). The first version read
+studies_rest/studies_rest/pages and pb as its input, and the day the pages were themselves rewritten - price moved
+13.75 to 14.50 on TAQA, the 274x clause dropped out - every assertion of the form "the rule finds N findings here"
+found zero and the test failed while the rule was fine. A test whose input is the thing the transform consumes stops
+guarding the transform the moment the transform runs. So the input is a byte copy of the pages and cards as they stood
+at 7ef4482, the tree before the rewrite, kept under testdata/pre_rewrite/. Nothing here reads the live tree.
+
 Usage: python3 test_page_ratio_period.py [--script scripts/page_ratio_rule.py]
        --script runs the same cases against another copy, which is how the control is taken: pointed at the tree before
        this change, it fails because period_findings does not exist there.
@@ -43,13 +50,16 @@ def load(path):
     return mod
 
 
+FIXTURE = os.path.join(HERE, 'testdata', 'pre_rewrite')
+
+
 def page(code):
-    p = os.path.join(HERE, 'studies_rest', 'studies_rest', 'pages', code + '.json')
+    p = os.path.join(FIXTURE, 'pages', code + '.json')
     return json.load(open(p, encoding='utf-8'))
 
 
 def card(code):
-    p = os.path.join(HERE, 'studies_rest', 'studies_rest', 'pb', code + '.json')
+    p = os.path.join(FIXTURE, 'pb', code + '.json')
     return json.load(open(p, encoding='utf-8'))
 
 
