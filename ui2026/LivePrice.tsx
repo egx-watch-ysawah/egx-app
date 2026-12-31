@@ -234,7 +234,12 @@ function LivePriceBlock({ k, official, prev, bsrc }: { bsrc?: string; k: string;
   // applied per branch rather than per surface leaves the surface as right as its least-updated branch.
   return <section className="lp" aria-label={delayMin ? 'السعر متأخر حوالي ' + delayMin + ' دقيقة' : 'السعر'} style={{ margin: '8px 0', padding: '10px 12px', background: '#111822', border: '1px solid #1e252f', borderRadius: 12 }}>
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }} dir="ltr">
-
+      {/* THE PRICE WAS MISSING FROM THIS BRANCH (31 December 2026). Every sibling branch draws the number first and the
+          change after it; this tail drew the change only, so a detail page's live chip read «– 0.00% 0.00» with no price
+          anywhere in it - and on NEDA, whose row is 2.36 against a prev of 2.36, the change is 0.00, so the chip looked
+          like a zero price. A reader on any detail page was shown a percentage and a difference with nothing they were a
+          percentage OF. Same formatting as the TradingView-close branch above, so one price looks the same on both. */}
+      <b style={{ fontSize: 26 }}>{price.toLocaleString('en-US', { minimumFractionDigits: price < 1 ? 3 : 2, maximumFractionDigits: price < 1 ? 3 : 2 })}</b>
       {ch !== null && ab !== null ? <><span style={{ color: Math.abs(ch) < 0.005 ? '#a5aab2' : up ? '#25b896' : '#de575b', fontWeight: 600 }}>{Math.abs(ch) < 0.005 ? '–' : up ? '▲' : '▼'} {Math.abs(ch) < 0.005 ? '0.00' : sg(ch, 2)}%</span><span style={{ color: '#a5aab2' }}>{sg(ab, price < 1 ? 3 : 2)}</span></> : null}
     </div>
     <p className="chp-x" style={{ margin: '4px 0 0', color: '#d5dce5', fontSize: 12.5 }}>{lt ? 'آخر سعر تداول (مش بالضرورة النهارده)' : q.snap && q.preClose ? 'لقطة ' + snapDm(q.at) : src === 'TradingView' && tvFinalDm(q.at) ? 'إقفال ' + tvFinalDm(q.at) + ' · من TradingView' : q.snap ? 'إقفال ' + snapDm(q.at) : src === 'TradingView' ? <DelayNote src={src} at={at} /> : 'لقطة'}{lt || (src === 'TradingView' && tvFinalDm(q.at)) ? null : <>{at ? <> · قراءة <bdi dir="ltr">{hm(at)}</bdi></> : null}{q.nt ? <> · سعر من جلسة النهاردة، من غير وقت معلن</> : null}</>}{src === 'TradingView' && tvFinalDm(q.at) ? null : <> · {src}{src === 'TradingView' ? '، ' + delayLabel(delayMin) : ''}</>}{ch === null ? (mp ? ' · السعر ده ممكن يكون إقفال الجلسة السابقة، فمفيش نسبة تغيير' : np ? ' · إقفال آخر جلسة في لقطة المصدر مختلف عن إقفالنا، فمش بنعرض نسبة التغير' : hold ? ' · التغيير هيظهر بعد مراجعة إقفال السهم' : ' · مفيش إقفال سابق نحسب منه التغيير') : <> · {q.tvb ? 'التغيير عن إقفال TradingView' : 'التغيير من إقفال'} <span style={{ whiteSpace: 'nowrap' }}>{q.bd ? q.bd.slice(8, 10) + '/' + q.bd.slice(5, 7) : liveDate}</span></>}</p>
