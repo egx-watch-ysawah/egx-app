@@ -191,12 +191,13 @@ export const delayLabel = (delayMin: number | null): string => delayMin === null
 // honest age is fifteen plus how old the read is, which is what this returns; when the read stamp cannot be read it says
 // the one true thing instead of inventing a number.
 export const delayFor = (at?: string | null): string => { const a = ageMin(String(at || '')); return delayLabel(a === null ? null : 15 + Math.round(a)); };
-// THE NUMBER THAT SEPARATES A LAGGING STAMP FROM A STALE PRICE (main, 31 December 2026). TradingView's update_time trails the
-// price it accompanies by fifteen to thirty minutes and moves in bursts, which is why the chip dates a price by OUR read and not
-// by that stamp. When the stamp is older than the read by more than this, the gap is no longer lag: the row itself was last
-// updated then. NEDA's row was stamped 08:35Z against a 10:21Z read - 107 minutes - and the chip claimed 21. One number, one
-// reason, and the same number decides both sentences.
-export const UT_LAG_MIN = 45;
+// NO THRESHOLD IN THE LIVE PATH (main, 31 December 2026, after the card understated two rows by twenty minutes). The 45 that
+// stood here decided when the chip should stop dating a price by OUR read and start dating it by the row's own stamp. It made
+// the error it was meant to prevent: ORHD's row was 38.3 minutes old and the card said about 18, TMGH's 36.9 and it said 19,
+// because a gap under the threshold fell back to the read time. A delay shorter than the row's true age is the one direction
+// this whole envelope exists to prevent, so during a session the delay comes from the row's ut with no fallback - and a row
+// stamped at a previous close is not a delay at all but a close, which the closed branch says in its own words rather than
+// through an age comparison. Do not reintroduce a number here: a tuned constant is the same defect with a better alibi.
 export const delayTitle = (readAge: number | null, delayMin: number | null): string => delayMin === null || readAge === null
   ? 'المصدر نفسه متأخر 15 دقيقة، ووقت القراءة مش متاح'
   : 'المصدر نفسه متأخر 15 دقيقة، وقريناه من ' + Math.round(readAge) + ' دقيقة، فالمجموع حوالي ' + delayMin + ' دقيقة';
@@ -238,8 +239,9 @@ function LivePriceBlock({ k, official, prev, bsrc }: { bsrc?: string; k: string;
   // is recomputed from the read every render, so it moves by about ten minutes with the writer's cycle; that oscillation is the truth of it and
   // the title spells it out rather than hiding it. The source's own claim stays in the small print, where a fact about the source belongs.
   const readAge = src === 'TradingView' ? ageMin(at) : null;
-  // THE PRICE'S OWN TIME WHEN THE STAMP IS NO LONGER A LAG (main, 31 December 2026). Past UT_LAG_MIN the row itself was last
-  // updated then, so the chip dates the price by its own time - and says WHICH time it is, because a time whose object a reader
+  // THE PRICE'S OWN TIME, ALWAYS, IN A SESSION (main, 31 December 2026). The row's ut is when the source last updated this
+  // price; the file's fetched_at is when we read it. Dating a live quote by our read understates its age by however long the
+  // row has stood still, so the chip dates it by the row - and says WHICH time it is, because a time whose object a reader
   // cannot name is no better than the wrong time. «سعر آخر تحديث» against «قراءة»: two different objects, never the same shape.
   // A HOOK IS NEVER CALLED BELOW AN EARLY RETURN (31 December 2026). The first version of this block called useLivePrices()
   // here to reach the row's ut, which is below the `if (!q) return` at the top of this component: the render that has a
@@ -248,7 +250,7 @@ function LivePriceBlock({ k, official, prev, bsrc }: { bsrc?: string; k: string;
   // set by quoteFor where the row is already in hand, so this component calls no hook it did not always call.
   const utIso = Number((q as any).ut) > 0 ? new Date(Number((q as any).ut) * 1000).toISOString() : '';
   const utAge = utIso ? ageMin(utIso) : null;
-  const useUt = src === 'TradingView' && utAge !== null && readAge !== null && (utAge - readAge) > UT_LAG_MIN;
+  const useUt = src === 'TradingView' && utAge !== null; // in a live session the row's own stamp is the age, always
   const shownAt = useUt ? utIso : at;
   const effAge = useUt ? utAge : readAge;
   const delayMin = effAge === null ? null : 15 + Math.round(effAge);
