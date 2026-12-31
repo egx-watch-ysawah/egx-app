@@ -164,6 +164,10 @@ SUITES = [
     # tries with a backoff, a 404 means no card, a failure is not cached). V8, the comparison tab's JSX wording, is
     # DECISION-GATED and prints SKIP: greening it by editing the assertion would hide the sentence it protects.
     'test_v76_slim',               # the slim range and confidence are the file's own, and the pb read times out, backs off and is shared
+    # WIRED ON 1 JANUARY 2027. Six suites became guards on 31 December 2026; a guard that runs but cannot fail is the same
+    # fault one step later, so each of the six is run against a copy of the file it guards with one relationship broken and
+    # must go red - a FAIL line, no traceback, non-zero exit. It proves the six can fail, in the gate, every run.
+    'test_gate_six_controls',      # each of the six suites wired on 31 December 2026 goes red when its relationship is broken
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the
