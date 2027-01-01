@@ -3133,7 +3133,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3141,7 +3142,10 @@
   "statement_date": "2026-09-30",
   "roce": {
    "value": 24.6,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 1003416949,
+   "base": 4074951854,
+   "prior": 25.3
   },
   "fcf": {
    "value": -881521459,
@@ -3164,7 +3168,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3172,7 +3177,10 @@
   "statement_date": "2026-09-30",
   "roce": {
    "value": 9.2,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 73993948,
+   "base": 808349406,
+   "prior": 11.0
   },
   "fcf": {
    "value": 90446980,
@@ -3195,7 +3203,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3203,7 +3212,10 @@
   "statement_date": "2026-09-30",
   "roce": {
    "value": 3.5,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 2435918,
+   "base": 70597592,
+   "prior": -15.3
   },
   "fcf": {
    "value": -2083341,
@@ -3226,7 +3238,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3234,7 +3247,10 @@
   "statement_date": "2026-09-30",
   "roce": {
    "value": 19.8,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 8815264,
+   "base": 44472945,
+   "prior": 25.9
   },
   "fcf": {
    "value": -2172008,
@@ -3257,7 +3273,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3265,7 +3282,10 @@
   "statement_date": "2026-09-30",
   "roce": {
    "value": 10.2,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 5786045,
+   "base": 56473215,
+   "prior": 10.0
   },
   "fcf": {
    "value": 4707445,
@@ -3288,7 +3308,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3296,7 +3317,10 @@
   "statement_date": "2026-09-30",
   "roce": {
    "value": 20.6,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 13238421,
+   "base": 64375610,
+   "prior": 6.9
   },
   "fcf": {
    "value": -675886,
@@ -3319,7 +3343,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-04-01/2026-09-30",
   "period_ar": "6M to 30 Sep 2026 (fiscal year ends 31 March)",
@@ -3327,7 +3352,10 @@
   "statement_date": "2026-09-30",
   "roce": {
    "value": 0.7,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 434729,
+   "base": 63691247,
+   "prior": -0.4
   },
   "fcf": {
    "value": -158064,
@@ -3378,7 +3406,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3386,7 +3415,10 @@
   "statement_date": "2026-09-30",
   "roce": {
    "value": 14.5,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 202207140,
+   "base": 1398241713,
+   "prior": 8.5
   },
   "fcf": {
    "value": 488300069,
@@ -3409,7 +3441,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3417,7 +3450,10 @@
   "statement_date": "2026-09-30",
   "roce": {
    "value": 6.9,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 25402627,
+   "base": 367416723,
+   "prior": 5.8
   },
   "fcf": {
    "value": -7528717,
@@ -3440,7 +3476,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3448,12 +3485,17 @@
   "statement_date": "2026-09-30",
   "roce": {
    "value": 15.4,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 35225999,
+   "base": 228728019,
+   "prior": 16.3
   },
   "fcf": {
    "value": 34955275,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 34972275,
+   "capex": -17000
   },
   "unit": "EGP"
  },
@@ -3471,7 +3513,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3480,7 +3523,10 @@
   "basis": "consolidated",
   "roce": {
    "value": 29.2,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 3617408493,
+   "base": 12378837344,
+   "prior": 24.1
   },
   "fcf": {
    "value": 112083144,
@@ -3503,7 +3549,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3511,12 +3558,17 @@
   "statement_date": "2026-09-30",
   "roce": {
    "value": 4.3,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 12400028,
+   "base": 288454775,
+   "prior": 2.7
   },
   "fcf": {
    "value": 90692389,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 90696139,
+   "capex": 3750
   },
   "unit": "EGP"
  },
@@ -3534,7 +3586,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3542,12 +3595,17 @@
   "statement_date": "2026-09-30",
   "roce": {
    "value": 9.2,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 26039074,
+   "base": 281479914,
+   "prior": 10.5
   },
   "fcf": {
    "value": 36920951,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 80329966,
+   "capex": 43409015
   },
   "unit": "EGP"
  },
@@ -3565,7 +3623,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3573,7 +3632,10 @@
   "statement_date": "2026-09-30",
   "roce": {
    "value": 40.9,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 2173987560,
+   "base": 5315992934,
+   "prior": 38.2
   }
  },
  "MEPA": {
@@ -3590,7 +3652,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3598,12 +3661,17 @@
   "statement_date": "2026-09-30",
   "roce": {
    "value": 3.4,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 8276394,
+   "base": 243743431,
+   "prior": 11.6
   },
   "fcf": {
    "value": -9029991,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": -7523900,
+   "capex": 1506091
   },
   "unit": "EGP"
  },
@@ -3621,7 +3689,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-07-01/2026-09-30",
   "period_ar": "3M to 30 Sep 2026 (1 July to 30 September 2026); fiscal year ends 30 June, so this is a three-month interim, not a nine-month one",
@@ -3629,7 +3698,9 @@
   "statement_date": "2026-09-30",
   "roce": {
    "value": 10.6,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 475885310,
+   "base": 4469773690
   }
  },
  "SWDY": {
@@ -3646,7 +3717,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3655,7 +3727,10 @@
   "basis": "consolidated",
   "roce": {
    "value": 26.3,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 25925995048,
+   "base": 98459750844,
+   "prior": 21.4
   },
   "fcf": {
    "value": -2676521819,
@@ -3678,7 +3753,8 @@
    "basis_source": null,
    "roce_definition_note": null,
    "denom_proof": null,
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-01-01/2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3687,7 +3763,10 @@
   "basis": "consolidated",
   "roce": {
    "value": 7.6,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 19608975587,
+   "base": 256557227660,
+   "prior": 7.1
   },
   "fcf": {
    "value": -718928301,
@@ -4006,18 +4085,19 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:17:46"
+   "filled_at": "2027-01-01T11:17:46",
+   "corrected_at": "2027-01-01T11:22:00",
+   "corrected_reason": "columns swapped: current period on the right, the record had taken the left; the denominator for the current column has to be re-read before the ratio can print"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/ICID.CA/financial_statement/2026-11-16_297926_1.pdf",
   "statement_date": null,
   "roce": {
-   "value": 2.62,
+   "value": 2.55,
+   "prior": 2.62,
    "reason_ar": "",
-   "numerator": 3126717,
-   "base": 119387927,
-   "prior": 2.58
+   "note_ar": "الاتجاهين متعاكسين في هيدر الصفحة (٣١ ديسمبر ٢٠٢٥ شمال، ٣٠ سبتمبر ٢٠٢٦ يمين)، والسجل كان واخد العمود الشمال. الرقم الحالي ٢٫٥٥٪ والسابق ٢٫٦٢٪. رأس المال المستخدم للعمود الحالي لسه ما اتقريش، فالرقم مش مطبوع على الكارت لحد ما يتقري."
   },
   "fcf": {
    "value": 9467012,
@@ -4129,18 +4209,21 @@
     "date": "2027-01-01"
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:17:46"
+   "filled_at": "2027-01-01T11:17:46",
+   "corrected_at": "2027-01-01T11:22:00",
+   "corrected_reason": "base was changed by the reader to make the tie close rather than re-read at 600dpi; the components now on the record are the printed ones (total liabilities + total equity - current liabilities)"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/KZPC.CA/financial_statement/2026-11-09_297200_1.pdf",
   "statement_date": null,
   "roce": {
-   "value": 53.22,
-   "reason_ar": "",
+   "value": 53.16,
    "numerator": 485674319,
-   "base": 912610953,
-   "prior": 63.53
+   "base": 913580953,
+   "prior": 63.53,
+   "reason_ar": "",
+   "base_note_ar": "إجمالي الالتزامات ٢٬٦٦٧٬٩٦٨٬٦٦٩ + إجمالي حقوق الملكية ٧٦٨٬٨٨١٬٧٩٧ = ٣٬٤٣٦٬٨٥٠٬٤٦٦، ناقص الالتزامات المتداولة ٢٬٥٢٣٬٢٦٩٬٥١٣ = ٩١٣٬٥٨٠٬٩٥٣. الرقم القديم ٩١٢٬٦١٠٬٩٥٣ كان اتظبط عشان الحساب يمشي، مش لأنه مقروء من الصفحة."
   },
   "fcf": {
    "value": -194650027,
@@ -4252,7 +4335,7 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:20:10"
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-09-30",
   "period_ar": "9M 2026",
@@ -4290,7 +4373,7 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:20:10"
+   "filled_at": "2027-01-01T11:21:56"
   },
   "period": "2026-09-30",
   "period_ar": "9M 2026",

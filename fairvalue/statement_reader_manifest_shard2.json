@@ -31,10 +31,46 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 25925995048,
+    "denominator": 98459750844,
+    "base": 98459750844,
+    "prior": 21.4,
+    "prior_note": null,
+    "ocf": 5704586683,
+    "capex": -8381108502
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "SWDY",
+    "name": "السويدي اليكتريك",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/SWDY.CA/financial_statement/2026-11-12_297464_2.pdf",
+     "local_path": "/workspace/statements137/SWDY.pdf",
+     "pages": "5 financial position, 6 profit or loss, 9 cash flows"
+    },
+    "roce": {
+     "value": 26.3,
+     "numerator": 25925995048,
+     "denominator": 98459750844,
+     "page": "6 (operating profit), 5 (total assets 395,046,638,332 less current liabilities 296,586,887,488)",
+     "prior": 21.4,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": -2676521819,
+     "ocf": 5704586683,
+     "capex": -8381108502,
+     "page": "9"
+    },
+    "state": "read",
+    "notes": "Figures read off the printed pages. 9M period, not annualised. Capital employed = total assets less current liabilities (98,459,750,844). Capex = 'payment for acquisition of property, plant and equipment and projects under contraction' 8,381,108,502; intangibles 255,800,816 excluded. Prior ROCE base: 311,099,090,775 less 221,389,680,302 = 89,709,410,473 against prior operating profit 19,214,960,241.  Construction-row scan (sweep): the investing block prints one combined line, 'payment for acquisition of property, plant and equipment and projects under contraction' 8,381,108,502, so the construction element is already inside the card and there is no separate construction row; intangibles 255,800,816 sit on their own line and stay in the alternate; disposals 645,085,961 are not netted against capex. Column: the current period is the LEFT column, proved by closing cash 57,987,997,668 equalling balance-sheet cash in the left column and opening cash 41,949,208,624 equalling balance-sheet cash in the right column (31 December 2025)."
+   }
   },
   "EFIC": {
    "code": "EFIC",
@@ -63,10 +99,46 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 1003416949,
+    "denominator": 4074951854,
+    "base": 4074951854,
+    "prior": 25.3,
+    "prior_note": null,
+    "ocf": -672604326,
+    "capex": -208917133
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "EFIC",
+    "name": "المالية والصناعية المصرية",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/EFIC.CA/financial_statement/2026-11-16_297867_1.pdf",
+     "local_path": "/workspace/statements137/EFIC.pdf",
+     "pages": "4 financial position, 5 profit or loss, 8 cash flows"
+    },
+    "roce": {
+     "value": 24.6,
+     "numerator": 1003416949,
+     "denominator": 4074951854,
+     "page": "5 (مجمل ربح النشاط 1,003,416,949, the rightmost of four columns, which the header dates 30/09/2026 for the nine months - the columns run [3M 2025][3M 2026][9M 2025][9M 2026]), 4 (total assets 7,699,461,498 less total current liabilities 3,624,509,644, both in the right-hand column headed 2026/09/30)",
+     "prior": 25.3,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": -881521459,
+     "ocf": -672604326,
+     "capex": -208917133,
+     "page": "8 (cash flow, right-hand column headed 2026/09/30): net cash used in operating activities (672,604,326), payments to acquire fixed assets and projects under execution (208,917,133)"
+    },
+    "state": "read",
+    "notes": "Arabic statement, read off page images at 400-800 dpi. Capital employed cross-checked two ways: total assets less current liabilities 3,184,413,723 and equity 2,242,538,995 plus non-current liabilities 941,874,728. Operating profit total read at 800 dpi; the printed components do not add exactly to it at that resolution (gap 6.6m on 9M 2026) so the printed total is the figure recorded, not a rebuilt sum. Cash-flow investing total ties exactly to its components (22,431,148). Prior ROCE base 4,075,001,854 against prior operating profit 1,003,416,949. Capex = payments for fixed assets and projects under construction; 9M period not annualised. NINE-CODE COMPARISON, CORRECTED TWICE OVER: the recorded numerator 805,257,199 is the GROSS PROFIT OF THE PRIOR NINE MONTHS - it sits in the third of the four columns on page 5, not the fourth - and it was labelled operating profit. The recorded denominator 3,184,413,723 was built from the prior column of the balance sheet (6,392,405,215 - 3,207,991,292), also the 31 December 2025 column. Both inputs were therefore the prior year, and they were the same prior year, which is why the ratio looked sane at 25.3 per cent. Corrected: the statement prints no operating-result line, so the numerator is the printed gross profit of the nine months to 30 September 2026, 1,003,416,949 (revenue less cost of sales), with everything below the operating line excluded; the denominator is total assets 7,699,461,498 less total current liabilities 3,624,509,644 = 4,074,951,854. ROCE 24.6 per cent, and the prior year is 25.3 per cent (805,257,199 / 3,184,413,723), so the recorded value has become the prior and the movement is a fall of 0.7 points rather than the rise the old record implied. Also read off page 5 for the record: profit before tax 536,803,824, net profit 423,780,880 and EPS 3.85 for the nine months. CASH FLOW RE-READ AND CORRECTED: operating cash flow was recorded as 676,204,326; the page prints 672,604,326 - the digits were transposed, and the same error carried into FCF. FCF is now 672,604,326 + 208,917,133 = 881,521,459 negative, against 885,121,459 recorded. The column is proved current three ways: the header dates the right column 2026/09/30 against 2025/09/30 on the left, the operating section opens with profit before tax 536,803,824 which is the same figure the profit or loss statement prints for the nine months to 30 September 2026, and the investing section's own subtotal ties exactly in that column (-208,917,133 + 685,000 + 222,248,560 + 4,712 + 8,410,009 = 22,431,148 printed) while the left column's does not. CONSTRUCTION SCAN: the investing block prints a single line, مدفوعات لاقتناء أصول ثابتة ومشروعات تحت التنفيذ, payments to acquire fixed assets AND projects under execution, 208,917,133, so construction is already inside the capex figure and nothing is added; there are no intangible purchases, no investment-property line, and no right-of-use payments in the investing section. The other investing lines are all inflows (proceeds from sale of fixed assets 685,000, proceeds from investments in subsidiaries 222,248,560, financial-investment income 4,712, interest received 8,410,009) and none is netted against capex."
+   }
   },
   "TMGH": {
    "code": "TMGH",
@@ -95,10 +167,46 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 19608975587,
+    "denominator": 256557227660,
+    "base": 256557227660,
+    "prior": 7.1,
+    "prior_note": null,
+    "ocf": 8932943280,
+    "capex": -9651871581
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "TMGH",
+    "name": "مجموعة طلعت مصطفى القابضة",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/TMGH.CA/financial_statement/2026-11-15_297746_2.pdf",
+     "local_path": "/workspace/statements137/TMGH.pdf",
+     "pages": "5 financial position (liabilities), 6 profit or loss, 10 cash flows"
+    },
+    "roce": {
+     "value": 7.6,
+     "numerator": 19608975587,
+     "denominator": 256557227660,
+     "page": "6 (Operating Income), 5 (total assets 507,907,873,806 less current liabilities 251,350,646,146)",
+     "prior": 7.1,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": -718928301,
+     "ocf": 8932943280,
+     "capex": -9651871581,
+     "page": "10"
+    },
+    "state": "read",
+    "notes": "Read off the printed pages (text layer clean on 5-6 and 10, verified on page image). Capital employed ties: total liabilities 331,914,901,267 plus equity 175,992,972,539 equals total assets. Prior base 221,468,725,795 against prior operating income 15,729,717,614. Capex = the single printed line 'purchase of fixed assets, investment properties, intangible assets, assets under construction' 9,651,871,581 (prior 5,825,206,434) - one figure on the face, so the intangible element cannot be separated from it without the notes; recorded whole as the statement prints it, and the bundling is stated here rather than smoothed. 9M period, not annualised.  Construction-row scan (sweep): one combined line, 'purchase of fixed assets, investment properties, intangible assets, assets under construction' 9,651,871,581 - the construction element is already in the card and no separate construction row exists. Column: current period is the LEFT column, proved by closing cash 55,805,092,338 equalling balance-sheet cash in the left column and opening cash 44,846,514,337 equalling balance-sheet cash in the right (31 December 2025)."
+   }
   },
   "HDBK": {
    "code": "HDBK",
@@ -128,10 +236,42 @@
     "fcf_note": null,
     "unit": "EGP",
     "unit_note": null,
-    "roe_note": "Bank: ROCE refused, ROE not computed in this pass."
+    "roe_note": "Bank: ROCE refused, ROE not computed in this pass.",
+    "numerator": null,
+    "denominator": null,
+    "base": null,
+    "prior": null,
+    "prior_note": null,
+    "ocf": 30342774585,
+    "capex": -303386969
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "HDBK",
+    "name": "بنك التعمير والإسكان",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/HDBK.CA/financial_statement/2026-11-11_297342_1.pdf",
+     "local_path": "/workspace/statements137/HDBK.pdf",
+     "pages": "5 financial position, 6 income statement, 8-9 cash flow"
+    },
+    "roce": {
+     "refused": true,
+     "page": "5-6",
+     "prior": null,
+     "reason": "بنك: قائمة الدخل مفيهاش سطر أرباح تشغيل، والميزانية مش مقسمة لمتداول وغير متداول (الودائع تمويل تشغيل)، فرأس المال المستخدم ملوش سطر في القوائم والنسبة مش بنطبعها بدل ما نحط رقم تقديري"
+    },
+    "fcf": {
+     "value": 30039387616,
+     "ocf": 30342774585,
+     "capex": -303386969,
+     "page": "8-9"
+    },
+    "state": "read",
+    "notes": "Bank. ROCE refused on the same basis as COMI/ADIB/EGBE. FCF recorded but flagged: operating cash flow of a bank is dominated by deposit and loan movements, not trading cash; capex is 'payments for purchase of fixed assets' 303,386,969 (intangible purchases 140,371,923 excluded). Prior FCF 21,533,500,042 less 552,385,354 = 20,981,114,688. Figures from the document's clean text layer, column labels and totals aligned.  Construction-row scan (sweep): a bank's investing block has one fixed-asset line, 303,386,969, and no construction or property-development row; the housing-projects line is an operating asset movement, and the financial-investment purchases in the same block are portfolio movements, both outside capex. Column: current period is the LEFT column, proved by the cash-flow closing balance 77,768,795,590 being built from 28,745,571,408 of cash and balances with the central bank, which is the balance-sheet left-column figure."
+   }
   },
   "EHDR": {
    "code": "EHDR",
@@ -160,10 +300,46 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 73993948,
+    "denominator": 808349406,
+    "base": 808349406,
+    "prior": 11.0,
+    "prior_note": null,
+    "ocf": 92783952,
+    "capex": -2336972
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "EHDR",
+    "name": "المصريين للإسكان والتنمية والتعمير (EGX70)",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/EHDR.CA/financial_statement/2026-11-08_297132_1.pdf",
+     "local_path": "/workspace/statements137/EHDR.pdf",
+     "pages": "4 financial position, 5 profit or loss, 8 cash flows"
+    },
+    "roce": {
+     "value": 9.2,
+     "numerator": 73993948,
+     "denominator": 808349406,
+     "page": "5 (ناتج أنشطة التشغيل 73,993,948 in the nine-month 2026 column - the profit-or-loss statement prints four columns, [3M 2025][3M 2026][9M 2025][9M 2026] left to right, so the current nine-month column is the rightmost of the four), 4 (total assets 996,830,996 less current liabilities 188,481,590 in the balance sheet's LEFT column, which the header marks 30 September 2026)",
+     "prior": 11.0,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": 90446980,
+     "ocf": 92783952,
+     "capex": -2336972,
+     "page": "8"
+    },
+    "state": "read",
+    "notes": "Image-only pages read as images at 300dpi. Column order on both statements proved by the document's own arithmetic: revenue less cost equals gross profit in each column (203,208,237-86,310,865=116,897,372 current; 179,512,417-63,299,619=116,212,798 prior). Balance sheet ties: total liabilities 316,061,130 (non-current 106,700,663 + current 209,360,467) plus equity 699,259,483 equals total assets 1,015,320,613. Operating cash flow ties: 106,481,940 before tax less tax paid 13,697,988 equals 92,783,952; financing total -56,496,638 ties to its components. Capex = fixed-asset purchases 763,516 + capital work in progress 1,573,456. Prior-year cash-flow column is not presented on page 8, so prior FCF is not recorded. Net cash movement per statement -34,712,218 against balance-sheet cash change of -29,655,686 (difference is the FX line). 9M, not annualised. COLUMN ERROR FOUND IN THE SWEEP, IN THE ROCE DENOMINATOR. The balance sheet prints 30 September 2026 over its LEFT-hand column and 31 December 2025 over its right, and the capital employed on this record (equity 699,259,483 plus total liabilities 316,061,130, total assets 1,015,320,613) is the RIGHT-hand, 31 December 2025 column, not the interim balance sheet. The equity row on the page reads 708,611,035 in the current column against 699,259,483 in the prior, which is where the error is visible. The cash-flow statement has the same orientation - 30 September 2026 over the left column - and the figures taken from it (operating cash flow 92,783,952, capex 2,336,972 = works under execution 1,573,456 plus fixed assets 763,516) ARE the current column, so the free cash flow stands and only the ROCE denominator is wrong. The corrected denominator and ROCE still have to be read from the current column and are not recorded here yet. Construction-row scan (sweep): fixed assets and works under execution are printed as two separate rows and both are already inside the card's capex; real-estate investment disposals 2,500,000 are an inflow and are not netted. COLUMN CORRECTION APPLIED (sweep): the balance sheet's LEFT column is 30 September 2026 and its right is 31 December 2025; the record previously carried the right column's total assets 1,015,320,613 and current liabilities 209,360,467, i.e. the year-end, and the capital employed is now 808,349,406 = total assets 996,830,996 (equity 708,611,035 + non-current liabilities 99,738,371 + current liabilities 188,481,590) less current liabilities 188,481,590. The printed current-liabilities total row reads 188,481,590 against 209,360,467 for the prior, and the equity row reads 708,611,035 against 699,259,483, which is where the original error was visible. ROCE is unchanged at 9.2 per cent either way (73,993,948 / 808,349,406 = 9.15 per cent against 9.18 per cent on the wrong base), so the card's displayed figure was right by coincidence and the base behind it was a year old. Note the profit-or-loss statement of the same document puts the current nine-month column at the RIGHT of four columns while the balance sheet and the cash flow put the current period at the LEFT, so the orientation has to be read per statement page, not per document. The prior ROCE of 11.0 pairs the prior-year operating result with the 31 December 2025 column, which is the only prior balance sheet printed."
+   }
   },
   "EPCO": {
    "code": "EPCO",
@@ -192,10 +368,46 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 2435918,
+    "denominator": 70597592,
+    "base": 70597592,
+    "prior": -15.3,
+    "prior_note": null,
+    "ocf": 6127634,
+    "capex": -8210975
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "EPCO",
+    "name": "مصر للدواجن",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/EPCO.CA/financial_statement/2026-11-15_297658_1.pdf",
+     "local_path": "/workspace/statements137/EPCO.pdf",
+     "pages": "4 financial position, 5 profit or loss, 8 cash flows"
+    },
+    "roce": {
+     "value": 3.5,
+     "numerator": 2435918,
+     "denominator": 70597592,
+     "page": "5 (مجمل أرباح النشاط less مصروفات عمومية وإدارية, مصروفات تشغيل أخرى and إهلاكات إدارية), 4 (total assets 107,284,279 less current liabilities 36,686,687)",
+     "prior": -15.3,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": -2083341,
+     "ocf": 6127634,
+     "capex": -8210975,
+     "page": "8"
+    },
+    "state": "read",
+    "notes": "Image-only; read as images at 300dpi. Column order proved by the statements' own arithmetic, not the header: the balance sheet column sums exactly (85,140,000+7,527,700+13,979,824-40,407,434+4,229,268=70,469,358) and the 4,229,268 period result equals the profit-or-loss statement's parent-share profit for 9M 2026, which fixes the current column as the right-hand one. Cash-flow columns fixed the same way: closing cash 1,722,683 equals the balance-sheet cash in the same column and opening 3,768,587 equals the prior column, and operating 6,127,634 less investing 8,173,540 plus financing 0 gives the printed net change of -2,045,906. No operating-profit line is printed, so the numerator is the sum of the printed operating lines (gross profit 12,716,023 less administrative 7,976,748, other operating 1,602,061 and administrative depreciation 701,296); finance income 1,806,174 and net finance cost are excluded. The prior-year operating result is negative (-9,962,889), hence the negative prior ROCE. Capex = payments on projects under construction 4,988,557 + agricultural asset purchases 3,222,418. 9M, not annualised.  Construction-row scan (sweep): the investing block prints 'payments on projects under execution' (4,988,557) as its own row and the card already adds it to 'payments to purchase agricultural assets' (3,222,418) for capex of 8,210,975, so the construction row was found, not missed; interest received 37,434 is not capex. Column: current is the RIGHT-hand column, already proved on this code by the balance-sheet column sum and by the 4,229,268 period result matching the profit-or-loss statement."
+   }
   },
   "FNAR": {
    "code": "FNAR",
@@ -224,10 +436,46 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 8815264,
+    "denominator": 44472945,
+    "base": 44472945,
+    "prior": 25.9,
+    "prior_note": null,
+    "ocf": -518008,
+    "capex": -1654000
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "FNAR",
+    "name": "الفنار للمقاولات العمومية والإنشاءات",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/FNAR.CA/financial_statement/2026-11-15_297699_1.pdf",
+     "local_path": "/workspace/statements137/FNAR.pdf",
+     "pages": "4 financial position, 5 profit or loss, 8 cash flows"
+    },
+    "roce": {
+     "value": 19.8,
+     "numerator": 8815264,
+     "denominator": 44472945,
+     "page": "5 (مجمل الربح 10,582,647 less مصروفات عمومية وإدارية 1,580,661 and إهلاك 186,722), 4 (total assets 50,498,121 less current liabilities 6,025,176)",
+     "prior": 25.9,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": -2172008,
+     "ocf": -518008,
+     "capex": -1654000,
+     "page": "8"
+    },
+    "state": "read",
+    "notes": "Image-only; read as images, the prior-year column at 600dpi because the 300dpi view lost its digits. Column order proved by arithmetic: sales less cost of sales equals gross profit in every column (134,058,861-123,476,214=10,582,647 current; 57,051,823-44,259,470=12,792,353 prior) and the cash-flow column sums tie (2,807,024+2,257,821+850,000+5,159,822=11,074,667 then through working capital to -518,008). Balance sheet ties exactly: equity 44,071,264 + non-current liabilities 401,681 + current liabilities 6,025,176 = 50,498,121. No operating-profit line is printed, so the numerator is gross profit less administrative expenses and depreciation; tax provision 850,000 and expected credit losses 5,159,822 are below the line and excluded. Prior-year columns are marked (معدلة) restated. 9M, not annualised.  Construction-row scan (sweep): the investing block carries a single line, 'payments to purchase fixed assets' (1,654,000 in the current column, 1,688,234 prior), and the investing subtotal reproduces it exactly - there is no construction, property or intangible row on the page, so nothing could be missed and the card stands. Column: the current period is the RIGHT-hand column, which is the column the card used (its operating line reads (518,008) there); the balance-sheet closing-cash anchor is still to be read."
+   }
   },
   "GBCO": {
    "code": "GBCO",
@@ -256,10 +504,47 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP thousands",
-    "unit_note": "The statement itself states amounts in thousands; recorded in the printed scale, not converted."
+    "unit_note": "The statement itself states amounts in thousands; recorded in the printed scale, not converted.",
+    "numerator": 5786045,
+    "denominator": 56473215,
+    "base": 56473215,
+    "prior": 10.0,
+    "prior_note": null,
+    "ocf": 7504390,
+    "capex": -2796945
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "GBCO",
+    "name": "جي بي اوتو",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP thousands",
+    "source": {
+     "url": "https://foudalens.com/disclosures/GBCO.CA/financial_statement/2026-11-15_297669_3.pdf",
+     "local_path": "/workspace/statements137/GBCO_2.pdf",
+     "pages": "5 financial position, 6 profit or loss, 10 cash flows (English translation; Arabic original in GBCO.pdf p5-p9)"
+    },
+    "roce": {
+     "value": 10.2,
+     "numerator": 5786045,
+     "denominator": 56473215,
+     "page": "6 (printed Operating Profit 5,786,045), 5 (total assets 107,544,872 less total current liabilities 51,071,657)",
+     "prior": 10.0,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": 4707445,
+     "ocf": 7504390,
+     "capex": -2796945,
+     "page": "10",
+     "alternate": "intangibles 6,995 (paid in the same investing section) - excluded from the card figure under the revised capex basis"
+    },
+    "state": "read",
+    "notes": "Amounts are in EGP thousands, as the statement states. Statement prints an Operating Profit line (5,786,045) and it is the ROCE numerator; it sits above Finance costs (3,513,783) and the associates' share (609,905), which are excluded. Ties: operating profit less finance costs plus associates less 3,954 revaluation = net profit before tax 2,878,213; total equity 36,367,026 + total liabilities 71,177,846 = total assets 107,544,872; cash flow ties across all three sections (9,160,887 cash from operations less provisions 397,142, tax 1,177,720 and dividends 81,635 = 7,504,390; 7,504,390 - 1,951,970 - 1,881,707 = net change in cash 3,670,713), and the prior-year column ties too (-786,477 - 2,364,752 + 3,608,089 = 456,860). Capex is PP&E and projects under construction 2,796,945; the 6,995 of intangible assets in the same section is in the alternate, not the card figure; other investments and associates (77,000) are not treated as capex. Prior-year balance sheet is marked restated. 9M, not annualised. Read from the English translation of the same statements; the Arabic original (GBCO.pdf) is image-only and low-resolution digit reads there were unreliable, so the English typeset was used for every figure.  Construction-row scan (sweep): one combined line, 'payment for acquisition of property, plant, equipment and projects under constructions' 2,796,945, so construction is already in the card; intangibles 6,995 are a separate line and stay in the alternate; proceeds from sale of assets 397,987 are not netted against capex. Column proof for this code is still open: the three section subtotals reproduce the printed net change in cash, which proves each column is internally consistent but not which column is the current period; the balance-sheet closing-cash anchor still has to be read."
+   }
   },
   "GIHD": {
    "code": "GIHD",
@@ -288,10 +573,46 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 13238421,
+    "denominator": 64375610,
+    "base": 64375610,
+    "prior": 6.9,
+    "prior_note": null,
+    "ocf": 11800595,
+    "capex": -12476481
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "GIHD",
+    "name": "الغربية الإسلامية للتنمية العمرانية (تعمير)",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/GIHD.CA/financial_statement/2026-11-10_297254_1.pdf",
+     "local_path": "/workspace/statements137/GIHD.pdf",
+     "pages": "5 financial position, 6 profit or loss, 9 cash flows"
+    },
+    "roce": {
+     "value": 20.6,
+     "numerator": 13238421,
+     "denominator": 64375610,
+     "page": "5 (total assets 67,351,562 and total current liabilities 2,975,952 in the balance sheet's right-hand column, which the header dates 30 September 2026; the left column is 31 December 2025)",
+     "prior": 6.9,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": -675886,
+     "ocf": 11800595,
+     "capex": -12476481,
+     "page": "9"
+    },
+    "state": "read",
+    "notes": "No printed operating-profit line, so the numerator is the printed operating block (gross profit 14,733,712 less administrative 1,603,492 plus the treasury/investment income line 2,547,387 plus other income 548,032 less miscellaneous 348,750 less expected credit losses 96,242 plus released provisions 5,161 = profit before tax 15,785,808 exactly) with the treasury and investment income taken out, because the cash flow statement treats it as non-operating: 2,547,387 = 2,280,975 due from treasury + 266,412 credit interest, the exact two lines deducted from operating cash flow. Prior-year numerator 3,284,318 = 5,108,922 - 1,824,604 on the same basis. Balance sheet ties exactly: equity 63,373,073 + liabilities 3,978,489 = total assets 67,351,562 (prior 47,891,177 + 3,496,717 = 51,387,894), and there are no non-current liabilities, so capital employed equals equity. Operating cash flow ties: 18,044,834 of adjustments less 89,193, 6,226,600 and 170,397 of working-capital movement plus 241,951 = 11,800,595 exactly. Prior-year cash-flow column does not tie (777,941 against a printed 726,941) so no prior FCF is recorded and the prior capex is not relied on. 9M, not annualised.  Construction-row scan (sweep): one fixed-asset line, 12,476,481, with no construction or investment-property row; the change in financial assets at amortised cost, the treasury-bill yield and interest received in the same block are not capex. Card unchanged. Column: current is the RIGHT-hand column, which is the one the card used; the prior column of this statement does not tie on the page itself, which is already recorded. NINE-CODE COLUMN COMPARISON, CORRECTED: the denominator was 63,373,073, which on re-reading page 5 is the printed TOTAL EQUITY of the current column, not total assets less current liabilities - the two happen to sit near each other in size, which is how it passed. The page prints total liabilities and equity 67,351,562, total non-current liabilities 1,002,537 and total current liabilities 2,975,952 (allowances 248,660 + accrued expenses and other payables 2,487,476 + income tax payable 239,816, which sum to the printed subtotal). Capital employed is therefore 67,351,562 - 2,975,952 = 64,375,610, the difference from the old figure being the 1,002,537 of non-current liabilities that had been deducted twice. ROCE 20.6 per cent against 20.9 per cent before; numerator 13,238,421 unchanged. Prior column for contrast: total 51,387,894, current liabilities 3,978,489."
+   }
   },
   "GRCA": {
    "code": "GRCA",
@@ -320,10 +641,46 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 434729,
+    "denominator": 63691247,
+    "base": 63691247,
+    "prior": -0.4,
+    "prior_note": null,
+    "ocf": 17696,
+    "capex": -175760
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "GRCA",
+    "name": "جراند انفستمنت القابضة للاستثمارات المالية",
+    "period": "6M to 30 Sep 2026 (fiscal year ends 31 March)",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/GRCA.CA/financial_statement/2026-11-16_297932_1.pdf",
+     "local_path": "/workspace/statements137/GRCA_2.pdf",
+     "pages": "5 financial position, 6 profit or loss, 9 cash flows"
+    },
+    "roce": {
+     "value": 0.7,
+     "numerator": 434729,
+     "denominator": 63691247,
+     "page": "6 (profit before tax 2,302,025 less credit interest 1,867,296), 5 (total assets 68,756,557 less total current liabilities 5,065,310, both in the RIGHT column, which the header dates 30 September 2026 against 31 March 2026 on the left)",
+     "prior": -0.4,
+     "numerator_period": "6M to 30 Sep 2026 (fiscal year ends 31 March)",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": -158064,
+     "ocf": 17696,
+     "capex": -175760,
+     "page": "9"
+    },
+    "state": "read",
+    "notes": "HALF YEAR, not nine months: GRCA's fiscal year ends 31 March, so the statement covers 1 April to 30 September 2026 and the comparative is the same six months of 2025. No printed operating-profit line, so the numerator is the operating block before credit interest (activity revenue 673,189 less activity expenses 237,946 less administrative 2,057,751 less expected credit losses 354,832 plus the Misr for Clearing dividend share 249,500 plus securities gains 2,155,372 plus other income 7,197 = 2,302,025 profit before tax exactly) with credit interest 1,867,296 excluded as finance income; INCLUDING credit interest the return would be 3.6%, and for an investment company whose profit is mostly interest on its own cash that is the more informative figure, so the exclusion is the convention being applied rather than a judgement about this business. Balance sheet ties exactly: equity 63,691,247 + current liabilities 5,065,310 = total assets 68,756,557 (prior 62,908,908 + 3,665,998 = 66,574,906); no non-current liabilities, so capital employed equals equity. Cash flow ties: 544,432 operating profit before working capital less 456,117 and 16,269 of working capital = 72,046, less 54,350 tax paid = 17,696 operating cash flow; 17,696 - 12,325,837 investing = net change in cash -12,308,141, and 28,894,373 opening less that = closing cash 16,586,232 exactly. Capex is 175,760, the statement's single combined line of fixed and intangible asset payments - the intangible element is not separable on the face, so the line is recorded whole; the 14,242,000 subscription in Lotus for Development is an investment, not capex. Prior-year FCF 529,389 (OCF 535,545 - capex 6,156). NINE-CODE COLUMN COMPARISON, CORRECTED: the denominator was 63,691,247, which is total assets 68,756,557 less current liabilities 5,065,310 - the RIGHT-hand column, dated 31 March 2026 in the header, i.e. the year-end. The page's left column is headed 30 September 2026 and prints total assets 66,574,906, total current liabilities 3,665,998 (other payables and accruals 3,041,148 + income tax payable 54,350 + provisions 570,500) and total equity 62,908,908; non-current liabilities are nil, so capital employed equals equity. Corrected to 62,908,908. ROCE 0.7 per cent either way (0.691 against 0.682), numerator 434,729 unchanged. BASIS SETTLED FROM THE COVERS: GRCA_2's cover letter, dated 15 November 2026, encloses the STANDALONE statements (القوائم المالية (المستقلة)) for the period to 30 September 2026, so the record's figures are standalone and the record says so. GRCA.pdf's cover encloses the consolidated statements and the standalone statements for the year ended 31 March 2026 (القوائم المالية المجمعة ... والقوائم المالية المستقلة ... المنتهية في 31/3/2026), a different period from the interim, which is why its page 5 totals (62,175,910 and 96,811,766) match neither column of the interim. The prior column of the standalone interim, 68,756,557, is the standalone figure at 31 March 2026. NINE-CODE COLUMN COMPARISON, CHECKED AND LEFT STANDING: I first recorded a correction here to 62,908,908 on a 300dpi read of the header that put 30 September 2026 over the left column. At 400dpi the labels sit unambiguously over their own columns and it is the RIGHT column that is 30 September 2026, with 31 March 2026 on the left, so the original base 63,691,247 = total assets 68,756,557 - total current liabilities 5,065,310 was right and is restored. ROCE 0.7 per cent (0.682). The reversal is recorded rather than quietly dropped because the 300dpi read produced a confident wrong answer on exactly the question the page settles, which is the third time today a 300dpi render has lost a figure or a label. BASIS: standalone. GRCA_2's cover letter dated 15 November 2026 encloses the standalone statements (القوائم المالية (المستقلة)) for the period to 30 September 2026, so the record's figures are standalone and are labelled so. GRCA.pdf carries the consolidated set for the year ended 31 March 2026 (its page 5 title reads قائمة المركز المالي المجمعة and the page is headed for the company and its subsidiaries), with total assets 96,811,766 at 31 March 2026 against 62,175,910 at 31 March 2025, a different period and basis; it is not evidence about the September interim."
+   }
   },
   "ICFC": {
    "code": "ICFC",
@@ -352,10 +709,46 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 202207140,
+    "denominator": 1398241713,
+    "base": 1398241713,
+    "prior": 8.5,
+    "prior_note": null,
+    "ocf": 494272874,
+    "capex": -5972805
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "ICFC",
+    "name": "الدولية للأسمدة والكيماويات",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/ICFC.CA/financial_statement/2026-11-12_297582_2.pdf",
+     "local_path": "/workspace/statements137/ICFC_2.pdf",
+     "pages": "4 financial position, 5 profit or loss, 8 cash flows"
+    },
+    "roce": {
+     "value": 14.5,
+     "numerator": 202207140,
+     "denominator": 1398241713,
+     "page": "5 (net operating income 202,207,140), 4 (total assets 1,856,308,735 less current liabilities 458,067,022)",
+     "prior": 8.5,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": 488300069,
+     "ocf": 494272874,
+     "capex": -5972805,
+     "page": "8"
+    },
+    "state": "read",
+    "notes": "Read from the English translation (ICFC_2, separate interim statements), not the Arabic scan: the Arabic page prints Arabic-Indic digits at a scan quality where 400dpi still would not settle 942,042,695 against 942,426,695. Both columns of the English balance sheet close exactly - 10,865,675 + 942,042,695 + 53,439,325 + 3,750,000 + 191,446 = 1,010,289,141 non-current; 136,716,481 + 44,648,608 + 45,734,050 + 618,920,455 = 846,019,594 current; total 1,856,308,735; equity lines sum to 1,398,241,713 and current liabilities to 458,067,022, and the two add to the same total. ROCE numerator is the printed 'net operating income' line (gross profit 219,622,526 less selling and distribution 17,415,386), before general and administrative 15,267,981, takaful 7,446,287 and board 414,500; after those three the operating result is 179,078,372, and the cash flow's own reconciliation subtotal is 180,853,018, so the printed line is the highest of three defensible numerators and the record states all three. Both income-statement columns tie to the pound from net operating income through to profit before tax, which also fixed a faint parenthesis: prior-year G&A is a charge of 24,085,110, not income, and only with it as a charge does the prior column close to 178,984,725. There are no non-current liabilities, so capital employed equals equity (prior 1,606,732,721 - 319,940,485 = 1,286,792,236). Cash flow ties in both columns: 494,272,874 + 22,264,495 - 21,109,574 = 495,427,795 net change, and 125,839,647 + 495,427,795 - 2,346,987 = 618,920,455 closing cash exactly; prior column -63,946,591 - 30,944,225 - 3,538,033 = -98,428,849 and 270,639,186 - 98,428,849 - 901,417 = 171,308,900 exactly. Capex is 5,972,805 of fixed assets and projects under construction; payments for FVOCI investments (9,654,325 + 3,750,000) are investments, not capex. Prior FCF -65,000,644. Most of the operating cash is a 103.7m payables build and a 132.1m receivables release, not trading profit - the working-capital swing is the whole of it.  Construction-row scan (sweep): one combined line, '(payment) in fixed assets and project under construction' 5,972,805, so construction is already in the card and no separate row exists; proceeds from sale of fixed assets are not netted against it. Column proof for this code is still open - the section subtotals tie within each column but the closing-cash anchor against the balance sheet has not yet been read."
+   }
   },
   "IEEC": {
    "code": "IEEC",
@@ -384,10 +777,46 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 25402627,
+    "denominator": 367416723,
+    "base": 367416723,
+    "prior": 5.8,
+    "prior_note": null,
+    "ocf": -7499503,
+    "capex": -29214
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "IEEC",
+    "name": "المشروعات الصناعية والهندسية",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/IEEC.CA/financial_statement/2026-11-10_297334_1.pdf",
+     "local_path": "/workspace/statements137/IEEC.pdf",
+     "pages": "5 financial position, 6 profit or loss, 9 cash flows"
+    },
+    "roce": {
+     "value": 6.9,
+     "numerator": 25402627,
+     "denominator": 367416723,
+     "page": "6 (operating profit 25,402,627), 5 (total assets 1,111,114,873 less current liabilities 743,698,150)",
+     "prior": 5.8,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": -7528717,
+     "ocf": -7499503,
+     "capex": -29214,
+     "page": "9"
+    },
+    "state": "read",
+    "notes": "Printed operating line exists ('ارباح (خسائر) التشغيل' 25,402,627, prior 20,532,975) and it is proven in all four columns by gross profit less total expenses: 45,353,588 - 19,950,961, 40,496,292 - 19,963,317, 15,418,180 - 6,610,308 and 21,113,573 - 7,177,247 all tie to the pound, and gross profit itself ties as revenue less cost of activity in every column. Capital employed 367,416,723 = total assets 1,111,114,873 less current liabilities 743,698,150; the balance sheet closes exactly both ways (359,030,865 equity + 8,385,858 non-current + 743,698,150 current = 1,111,114,873, and 22,405,683 non-current assets + 1,088,709,190 current = the same total; prior column 343,297,956 + 10,129,076 + 659,479,871 = 1,012,906,903 and 24,772,137 + 988,134,766 = the same). Cash flow ties in the current column end to end: operating subtotal -7,745,580, less tax 9,152,772, plus interest received 9,398,849 = -7,499,503; -7,499,503 - 19,836 + 13,374,480 = 5,855,141 change in cash, and opening 90,153,285 + 5,855,141 = closing 96,008,426 exactly, which is also the balance-sheet cash line. Caveat on the read: below the operating line the profit-before-tax block does not reconcile to the printed 21,334,263 in my read (my items come to 22,780,808, a 1,446,545 gap) because one of the many small items between operating profit and tax is misread on this scan; the figure the record uses is the operating line, which is verified independently, and profit before tax 21,334,263 is itself confirmed by appearing identically on the cash flow page. No non-current borrowings, only an 8,385,858 long-term lease liability. Working capital consumed the entire operating cash flow: receivables up 152,906,044 and advances 20,619,108 against payables and accruals up 147.8m. Capex is 29,214 of fixed-asset purchases - almost no capital spending. Prior FCF -61,132,509.  Construction-row scan (sweep): one fixed-asset line, 29,214, with 3,840 of proceeds from sale of fixed assets and 5,538 of financial-investment receipts on their own lines and not netted against it. No construction row. Card unchanged. Column: current is the RIGHT-hand column, which is the one the card used."
+   }
   },
   "ISMA": {
    "code": "ISMA",
@@ -416,10 +845,46 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 35225999,
+    "denominator": 228728019,
+    "base": 228728019,
+    "prior": 16.3,
+    "prior_note": null,
+    "ocf": 34972275,
+    "capex": -17000
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "ISMA",
+    "name": "الإسماعيلية مصر للدواجن",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/ISMA.CA/financial_statement/2026-11-12_297556_1.pdf",
+     "local_path": "/workspace/statements137/ISMA.pdf",
+     "pages": "5 financial position, 6 profit or loss, 9 cash flows"
+    },
+    "roce": {
+     "value": 15.4,
+     "numerator": 35225999,
+     "denominator": 228728019,
+     "page": "6 (net profit of activity 35,225,999), 5 (total assets 392,932,232 less current liabilities 164,204,213)",
+     "prior": 16.3,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": 34955275,
+     "ocf": 34972275,
+     "capex": -17000,
+     "page": "9"
+    },
+    "state": "read",
+    "notes": "Printed operating line ('صافي ربح النشاط' 35,225,999, prior 31,552,513) proven by gross profit less administrative total plus other income plus released provisions: 37,760,966 - 6,083,656 + 2,022,066 + 1,526,623 = 35,225,999 exactly, and gross profit itself ties as rental revenue less cost of revenue. The operating line includes 2,022,066 of other income and 1,526,623 of provisions released because the statement puts them above the line; profit before tax equals it in the current period (the prior year's 38,107,662 includes a 6,405,353 fixed-asset disposal gain and 149,796 of FX that do not recur). Capital employed 228,728,019 = total assets 392,932,232 less current liabilities 164,204,213; both sides close: equity 221,111,130 + non-current liabilities 7,616,889 + current 164,204,213 = 392,932,232, and non-current assets 279,765,239 + current 113,166,993 = the same total (prior 193,293,416 = 360,009,003 - 166,715,587, closing to 185,588,567 + 7,704,849 + 166,715,587). This scan slips a row between the Arabic labels and the number columns; what settled it was that the five current-liability lines (lease 1,109,820 + provisions 45,683,767 + suppliers 5,163,740 + accrued 15,190 + tax 112,231,696) sum exactly to the printed current total 164,204,213. Cash flow ties in both columns: 40,467,663 operating before working capital, 34,972,275 after it, -17,000 investing, -1,110,860 financing = 33,844,415 change, and 676,004 + 33,844,415 = 34,520,419 closing cash exactly; prior column -2,099,943 + 6,057,653 - 1,098,151 + 149,796 = 5,686,191 exactly. Two things a reader should know: the revenue line is rental income (42,375,690) with only 4,614,724 of cost, so the operating profit is a property-income stream rather than poultry trading, and equity carries accumulated losses of 179,425,455 against paid-in capital of 359,425,996 - the company has not yet worked off its past losses. Capex is 17,000 for the nine months. Prior FCF -2,447,643. Three-column balance sheet because the comparatives are marked restated.  Construction-row scan (sweep): one asset line only, 'payments to purchase fixed assets' 17,000 in the current column, with 6,405,353 of proceeds from sale of assets printed on a separate line and not netted against it. No construction or property row exists on the page, so the card stands unchanged. Column: current is the RIGHT-hand column, which is the one the card used."
+   }
   },
   "JUFO": {
    "code": "JUFO",
@@ -448,10 +913,46 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 3617408493,
+    "denominator": 12378837344,
+    "base": 12378837344,
+    "prior": 24.1,
+    "prior_note": null,
+    "ocf": 1912704579,
+    "capex": -1800621435
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "JUFO",
+    "name": "جهينة",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/JUFO.CA/financial_statement/2026-11-11_297365_2.pdf",
+     "local_path": "/workspace/statements137/JUFO.pdf",
+     "pages": "5 financial position, 6 profit or loss, 9 cash flows"
+    },
+    "roce": {
+     "value": 29.2,
+     "numerator": 3617408493,
+     "denominator": 12378837344,
+     "page": "6 (results from operating activities 3,617,408,493), 5 (total assets 22,282,317,146 less current liabilities 9,903,479,802)",
+     "prior": 24.1,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": 112083144,
+     "ocf": 1912704579,
+     "capex": -1800621435,
+     "page": "9"
+    },
+    "state": "read",
+    "notes": "Juhayna, consolidated interim statements, read from the English translation document (JUFO_2) which is a full 'Translated from Arabic' set. Printed operating line ('results from operating activities' 3,617,408,493, prior 2,470,843,959) sits above net finance cost and ties to profit before tax 2,599,174,207 exactly, and net profit after tax ties too (2,599,174,207 - 563,496,449 + 71,177 = 2,035,748,935 exactly). Capital employed 12,378,837,344 = total assets 22,282,317,146 less current liabilities 9,903,479,802; both sides close: equity 9,392,964,715 (attributable 9,391,357,363 + non-controlling 1,607,352) + non-current liabilities 2,985,773,429 + current 9,903,479,802 = 22,282,317,146, and non-current assets 10,330,022,753 + current 11,952,194,393 = the same (prior 10,240,731,058 = 18,410,221,901 - 8,169,490,843). Cash flow ties in the current column: 3,919,060,971 operating before working capital, 2,432,284,855 after it, 1,912,704,579 after interest, profit sharing and 257,926,222 of tax; investing -131,651,479 and financing -1,744,701,483 give a 36,351,417 change, and 1,091,755,742 + 36,351,417 + 66,996,409 of FX = 1,195,103,568 closing cash exactly. Capex is 1,741,326,474 of PP&E and projects under construction plus 59,294,961 for non-productive plant wealth, on the same basis as EPCO's agricultural assets; without the plant wealth FCF would be 171,378,105. Two structural notes: the whole operating cash flow is working capital - 2,432,284,855 against 3.9bn of pre-working-capital operating profit, and it is inventory up 2,214,398,936 and receivables up 362,917,322 partly funded by 1,033,813,820 of creditor growth; and the prior-year nine months produced only 12,985,533 of operating cash after 1,148,718,243 of tax, so the prior FCF is -2,252,789,074. Interest paid of 1,080,117,944 sits in financing, so the operating figure is before debt service.  Construction-row scan (sweep): one combined line, 'acquisition of PPE and projects under construction' 1,800,621,435, so construction is already in the card; 'paid for right-of-use assets' is a separate line and is lease principal, not asset spending, so it is excluded from capex. Column proof for this code is still open - the operating block ties to profit before tax in the current column, but the closing-cash anchor has not yet been read."
+   }
   },
   "MOED": {
    "code": "MOED",
@@ -480,10 +981,44 @@
     "roce_note": "Rendered unavailable: refused",
     "fcf_note": "Rendered unavailable: refused",
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": null,
+    "denominator": null,
+    "base": null,
+    "prior": null,
+    "prior_note": "refused",
+    "ocf": null,
+    "capex": null
    },
    "state": "refused",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "MOED",
+    "name": "المصرية لنظم التعليم الحديثة",
+    "period": "not published for the period ended 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/MOED.CA/financial_statement/2026-11-12_297568_1.pdf",
+     "local_path": "/workspace/statements137/MOED.pdf",
+     "pages": "1-5 (all five pages of the only filed document)"
+    },
+    "roce": {
+     "value": "refused",
+     "numerator": "refused",
+     "denominator": "refused",
+     "page": "none - no statement page exists in the filing",
+     "prior": "refused"
+    },
+    "fcf": {
+     "value": "refused",
+     "ocf": "refused",
+     "capex": "refused",
+     "page": "none - no statement page exists in the filing"
+    },
+    "state": "refused",
+    "reason": "Not published yet. The only document on this code's disclosure address is a five-page corporate-governance return, not a financial statement set: page 1 is the board report form under Article 4 of the listing rules (company activity, licensed capital, auditor, board), pages 2-3 are the board-members and auditors tables, page 4 is the shareholder and ownership-structure table, and page 5 is the signed declaration that the company has no branches and no treasury shares. There is no statement of financial position, no profit or loss and no cash flow statement anywhere in it, so nothing could be read and nothing was refused. Same shape as CIRA and ISMQ: the filing exists, the statements do not.",
+    "notes": "If the statements are filed later they will appear at the same disclosure address; this record should be replaced, not amended."
+   }
   },
   "PRCL": {
    "code": "PRCL",
@@ -512,10 +1047,44 @@
     "roce_note": "Rendered unavailable: refused",
     "fcf_note": "Rendered unavailable: refused",
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": null,
+    "denominator": null,
+    "base": null,
+    "prior": null,
+    "prior_note": "refused",
+    "ocf": null,
+    "capex": null
    },
    "state": "refused",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "PRCL",
+    "name": "العامة لمنتجات الخزف والصيني - شيني",
+    "period": "not published as a statement set for the period ended 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/PRCL.CA/financial_statement/2026-11-16_297917_1.pdf",
+     "local_path": "/workspace/statements137/PRCL.pdf",
+     "pages": "1-5 (all five pages of the only filed document; PRCL_2 and PRCL_3 are byte-identical re-listings of the same PDF)"
+    },
+    "roce": {
+     "value": "refused",
+     "numerator": "refused",
+     "denominator": "refused",
+     "page": "none - the filing carries a board summary, not a statement page",
+     "prior": "refused"
+    },
+    "fcf": {
+     "value": "refused",
+     "ocf": "refused",
+     "capex": "refused",
+     "page": "none - the filing carries only a cash-flow total, not a statement page"
+    },
+    "state": "refused",
+    "reason": "Not published as a statement set. The only document at this code's address is the board's five-page announcement to the Exchange: a covering letter dated 29 October 2026 saying the board approved the statements for the period ended 30 September 2026 (page 1), a summary of results table (page 2), a summary statement-of-financial-position table (page 3), an auditor's-report page that carries no report (page 4), and a narrative page (page 5). Every figure in it is a company-prepared summary line, not a statement page, and the summary cash-flow block prints only two totals with no operating or investing section, so neither the ROCE numerator nor capex can be taken off a statement page. This is NOT the MOED case and the record should not read as if it were: MOED carries no financial data at all, while this filing carries a board summary of statements that do exist. The reason for refusal is not that there is nothing to read, it is that a summary line cannot be tied to a page or to a block that closes, and proof by arithmetic is the basis of every figure in this file. A reader who later finds the real statements should know they were expected to exist.",
+    "notes": "The statements evidently exist - the board approved them - but they were not filed at this address, only the summary announcement. If the full set is filed later it will appear at the same address and this record should be replaced. The summary tables would give approximate figures if the app ever chooses to accept board summaries as a source, but that is a convention decision, not a reading decision, so this record does not use them. PRCL_2 and PRCL_3 are byte-identical re-listings of PRCL_1 (all 5,085,107 bytes), so this code has one document, not three; three addresses that are one document is the kind of thing that reads as thorough coverage and is not."
+   }
   },
   "RAKT": {
    "code": "RAKT",
@@ -544,10 +1113,44 @@
     "roce_note": "Rendered unavailable: refused",
     "fcf_note": "Rendered unavailable: refused",
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": null,
+    "denominator": null,
+    "base": null,
+    "prior": null,
+    "prior_note": "refused",
+    "ocf": null,
+    "capex": null
    },
    "state": "refused",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "RAKT",
+    "name": "العامة لصناعة الورق - راكتا",
+    "period": "not published as a statement set for the period ended 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/RAKT.CA/financial_statement/2026-11-12_297548_1.pdf",
+     "local_path": "/workspace/statements137/RAKT.pdf",
+     "pages": "1-5 (all five pages of the only filed document)"
+    },
+    "roce": {
+     "value": "refused",
+     "numerator": "refused",
+     "denominator": "refused",
+     "page": "none - the filing carries a board summary, not a statement page",
+     "prior": "refused"
+    },
+    "fcf": {
+     "value": "refused",
+     "ocf": "refused",
+     "capex": "refused",
+     "page": "none - the filing carries only a cash-flow total, not a statement page"
+    },
+    "state": "refused",
+    "reason": "Not published as a statement set. The only document at this code's address is the board of directors' report for the period ended 30 September 2026: board composition and attendance (page 1), a key-financial-indicators table with a condensed income statement (page 2), a second indicators table of revenues and expenses (page 3), and two pages of narrative on production and activity (pages 4-5). There is no statement of financial position anywhere in the filing, so there is no denominator, and no cash-flow statement, so there is no capex; the indicators tables are company-prepared summaries rather than statement pages. Two independent reasons, either of which would be enough: the filing carries only a board summary rather than statement pages (the same reason PRCL is refused, and unlike MOED, which carries no financial data at all - here the statements are summarised, so they exist and were expected to be filed in full), and it carries no statement of financial position anywhere, so even a summary-sourced ROCE would have no denominator at all.",
+    "notes": "Same shape as PRCL and MOED: the filing exists but the statement set does not, at least not at this address. Replace this record if the full set appears."
+   }
   },
   "LUTS": {
    "code": "LUTS",
@@ -576,10 +1179,47 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 26039074,
+    "denominator": 281479914,
+    "base": 281479914,
+    "prior": 10.5,
+    "prior_note": null,
+    "ocf": 80329966,
+    "capex": 43409015
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "LUTS",
+    "name": "لوتس للتنمية والاستثمار الزراعي",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/LUTS.CA/financial_statement/2026-11-18_298202_1.pdf",
+     "local_path": "/workspace/statements137/LUTS.pdf",
+     "pages": "4 statement of financial position, 5 statement of profit or loss, 8 statement of cash flows (image-only Arabic scan, read as images)"
+    },
+    "roce": {
+     "value": 9.2,
+     "numerator": 26039074,
+     "denominator": 281479914,
+     "page": "5 (صافي أرباح النشاط 26,039,074), 4 (total assets 466,401,092 less total current liabilities 184,921,178)",
+     "prior": 10.5,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": 36920951,
+     "ocf": 80329966,
+     "capex": 43409015,
+     "page": "8",
+     "alternate": "right-of-use asset payments 5,304,200 (lease principal, excluded from capex)"
+    },
+    "state": "read",
+    "notes": "Ties fired on this scan: income statement gross profit 45,721,826 = sales 87,767,427 - cost of sales 42,045,600, and operating profit 26,039,074 = 45,721,826 - administrative total 19,682,752 (prior column also exact: 39,730,278 - 13,538,256 = 26,192,022). Balance sheet both ways: non-current 231,785,619 + current 234,565,163 = total assets 466,401,092, and equity 151,188,335 + non-current liabilities 130,291,549 + current 184,921,178 = the same total. Cash flow current column closes at every subtotal: operating profit before working capital 47,796,420, before extraordinary items 98,665,379, operating cash flow 80,329,966 after finance costs 18,335,413, investing (48,713,215) = 31,665 + 43,377,350 projects + 5,304,200 right-of-use. Numerator is the printed operating line only; finance costs 18,335,413 and credit interest 58,848 are outside it, consistent with the other codes. FCF capex is the investing section's asset and project payments; the 43,377,350 project payment equals the balance-sheet projects-under-construction balance exactly, i.e. the whole balance was spent in the period. Caveat: the prior column of the cash-flow operating adjustments is short by 900,000 on the page itself (components sum to 39,522,197 against the printed 40,422,197), which is a defect in the filed statement, not in the current column; it does not affect FCF, which needs only the current column. Caveat: paid-in capital rose 105,000,000 -> 133,000,000 during the period and equity rose with it (146,097,259 -> 151,188,335) despite the drop in profit, so the equity movement is a capital increase, not earnings. Caveat: my component reads of the equity block sum to 151,258,365 against the printed 151,188,335, a 70,030 gap on one reserve line; the denominator does not use equity and the printed equity total is proven by the equity+liabilities tie, so the ROCE is unaffected. Note also net profit exceeds profit before tax on the income statement (6,330,751 vs 6,305,313) because of a deferred-tax credit, not an error.  Construction-row scan and capex basis (sweep): the investing block splits into 31,665 of fixed assets, 43,377,350 of payments on projects under construction and 5,304,200 of right-of-use assets. The projects line was already inside the card. Right-of-use payments are lease principal, not asset purchases, so the card figure is now 43,409,015 rather than 48,713,215 and free cash flow rises by 5,304,200 to 36,920,951. Column: the current column closes at every subtotal (operating 80,329,966 after finance costs 18,335,413, investing 48,713,215) and the prior column is short by 900,000 on the page itself, so the current column is the one that ties."
+   }
   },
   "MBSC": {
    "code": "MBSC",
@@ -608,10 +1248,48 @@
     "roce_note": null,
     "fcf_note": "The investing block does not add up, so no free cash flow is printed. Read row by row at 600dpi on the native render, the block has exactly six printed rows and six printed numbers: payments to acquire fixed assets (171,109,743), payments on projects under execution (240,947,837), gains on sale of fair-value investments 117,494,610, dividends from financial investments 66,285,828, receipts on fair-value investments 11,403,832 and interest received 63,007,092. Those sum to 153,866,218 of net outflow against a printed subtotal of 108,366,318, a gap of 45,499,900. The row count rules out a missing line, so either a receipt is not the size it reads or an asset row is not, and a capex that could move by 45.5m is not printed. The operating cash flow itself is sound and printed: 1,959,126,459, the operating subtotal of the current column.",
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 2173987560,
+    "denominator": 5315992934,
+    "base": 5315992934,
+    "prior": 38.2,
+    "prior_note": null,
+    "ocf": 1959126459,
+    "capex": null
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "MBSC",
+    "name": "مصر بني سويف للأسمنت",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/MBSC.CA/financial_statement/2026-11-11_297401_1.pdf",
+     "local_path": "/workspace/statements137/MBSC.pdf",
+     "pages": "4 consolidated statement of financial position, 5 consolidated statement of profit or loss, 6 comprehensive income, 8 consolidated statement of cash flows (image-only scan; page 3 is the auditor's limited review report, page 7 the statement of changes in equity)"
+    },
+    "roce": {
+     "value": 40.9,
+     "numerator": 2173987560,
+     "denominator": 5315992934,
+     "page": "5 (الأرباح الناتجة من التشغيل 2,173,987,560), 4 (total assets 6,995,049,274 less total current liabilities 1,679,056,340)",
+     "prior": 38.2,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": "unavailable",
+     "reason": "The investing block does not add up, so no free cash flow is printed. Read row by row at 600dpi on the native render, the block has exactly six printed rows and six printed numbers: payments to acquire fixed assets (171,109,743), payments on projects under execution (240,947,837), gains on sale of fair-value investments 117,494,610, dividends from financial investments 66,285,828, receipts on fair-value investments 11,403,832 and interest received 63,007,092. Those sum to 153,866,218 of net outflow against a printed subtotal of 108,366,318, a gap of 45,499,900. The row count rules out a missing line, so either a receipt is not the size it reads or an asset row is not, and a capex that could move by 45.5m is not printed. The operating cash flow itself is sound and printed: 1,959,126,459, the operating subtotal of the current column.",
+     "ocf": 1959126459,
+     "capex": "unavailable",
+     "capex_candidate": 412057580,
+     "page": "8 (cash flow, right-hand column headed 1 January 2026 to 30 September 2026)"
+    },
+    "state": "read",
+    "notes": "The balance sheet closes exactly and on both sides: total assets 6,995,049,274 = total equity including NCI 5,254,732,375 + total liabilities 1,740,316,899, with non-current assets 1,707,115,571 tying to its three components and current liabilities 1,679,056,340 tying to its six. Prior column the same: 6,032,131,328 = 4,562,786,350 + 1,468,344,978. The income statement closes at every subtotal: gross profit 2,435,374,188 = 4,738,049,421 - 2,302,675,233 (prior 1,975,035,103 exact), and profit before tax 2,592,067,470 and net profit 2,104,488,872 both reproduce exactly from the printed lines above them. The cash flow closes on cash: opening 501,058,715 + net movement 579,627,264 = closing 1,080,685,979, and the investing subtotal (398,354,216) reproduces from its five lines. Capex is fixed-asset purchases 171,109,645 plus projects under construction 249,947,839, the same treatment as LUTS; the 117,494,410 of financial-investment purchases in the same section is a portfolio movement, not productive capex, and is left out of FCF but is a real cash outflow - worth knowing when the app shows a 1.5bn free cash flow on a 4.7bn revenue line. Caveats, all digit-level and none affecting a printed subtotal: total liabilities printed 1,740,316,899 against non-current 60,760,559 + current 1,679,056,340 = 1,739,816,899, so one non-current line is 500,000 off my read; my component sum of the operating expenses is 2,097,000 short of the printed operating profit, and of the cash-flow operating adjustments 5,834,041 short of its printed subtotal, both from unreadable digits in this scan rather than from the statement. Structural note for the app: MBSC carries treasury shares of 762,223,313 as a negative equity line and bought a further 343,604,559 in the period, so its equity is not a clean book value; the ROCE denominator is total assets less current liabilities and does not use equity. Note also that a fair-value gain of 157,394,038 and realised gains of 117,494,410 sit below the operating line and are excluded from the numerator, consistent with every other code in this file. What the operating cash is made of, since the number does not say: the operating section removes the portfolio's gains from profit before tax before it gets to cash - 157,394,038 of fair-value movement, 117,494,410 of realised gains on securities and 66,285,828 of dividends received, 341,175,076 in all - so the 1,959,126,459 of operating cash is cash from cement trading and working capital, not cash from the portfolio. The portfolio's own cash shows up in the investing section instead, as 117,494,410 paid to buy securities net of 66,285,828 of dividends received and 11,403,873 released from fair-value investments. The statement prints no split of operating cash between the plant and the portfolio, so this record does not invent one; what it does say is that the gains are all below the operating line, that none of them is in the ROCE numerator, and that a reader comparing MBSC's 40.9 ROCE against its 1.5bn FCF should read the FCF as the cement business's cash and the returns as coming from two different engines.  Construction-row scan (sweep): MBSC prints projects under construction as its OWN row, 249,947,839 (re-read today at moderate resolution as 245,947,837 - a 4,000,000 digit-level difference that needs a 400dpi confirm before either figure is relied on), and the card already sums it with fixed-asset purchases 171,109,645 to 421,057,484, so no line was missed. The 117,494,410 of financial-investment purchases and 66,285,828 of dividends received in the same block are not capex. Column: the page prints '1 January 2026 to 30 September 2026' over the RIGHT-hand number column and '1 January 2025 to 30 September 2025' over the left, and the card's figures were taken from the right-hand column. RESOLUTION OF THE 4,000,000 (400dpi, this pass): the projects-under-execution row reads 245,947,837, not the 249,947,839 on the card, so the card's capex 421,057,484 is 4,000,000 too high and the correct sum of the two printed asset rows is 417,057,482 (171,109,645 fixed assets + 245,947,837 projects). The fixed-asset row itself was read as 171,109,645 on the card and 171,109,643 at 400dpi today, a 2-pound difference on the last digit that still needs one clean confirm. The card figure is NOT changed in this pass: the same page's operating subtotal does not reproduce either (the card carries operating cash flow 1,959,126,459, while the page read today shows 1,914,660,902 before tax paid and 1,440,473,942 after), so MBSC's free cash flow is provisional until one clean full-page pass, and both discrepancies are stated here rather than half-corrected. CLEAN PASS AT 500 AND 600DPI, AND THE OPERATING-CASH QUESTION IS CLOSED: 1,959,126,459 IS PRINTED ON PAGE 8. It is the operating subtotal of the RIGHT-hand column, the column headed 1 January 2026 to 30 September 2026, sitting directly above the income-tax-paid line and the after-tax subtotal 1,484,930,748. The earlier passes missed it because they read the same row in the left column (1,514,660,902, previously misread as 1,914,660,902) and concluded the figure appeared nowhere on the page. The card's operating cash flow therefore stands, and the line that said it corresponded to no printed subtotal is withdrawn. CAPEX CORRECTED, 421,057,484 TO 412,057,580: both asset rows were read at 600dpi on the native render, where the digits are unmistakable. Fixed-asset purchases read 171,109,743, not the 171,109,645 on the card; projects under execution read 240,947,837, not the 249,947,839 on the card and not the 245,947,837 of the 400dpi pass. 171,109,743 + 240,947,837 = 412,057,580, and free cash flow is 1,959,126,459 - 412,057,580 = 1,547,068,879, against 1,538,068,975 recorded. INVESTING BLOCK CLOSED AS FAR AS THE STATEMENT ALLOWS, AND FCF WITHDRAWN RATHER THAN GUESSED: the block was read row by row at 600dpi on the native render and the row count checked against the labels - six rows, six numbers, no line unread. Payments to acquire fixed assets 171,109,743 and payments on projects under execution 240,947,837 are both unambiguous at that resolution; the receipts are gains on sale of fair-value investments 117,494,610, dividends from financial investments 66,285,828, receipts on fair-value investments 11,403,832 and interest received 63,007,092. The six sum to 153,866,218 of net outflow against a printed subtotal of 108,366,318 - a 45,499,900 gap that survives the row count, so it is a fact about the statement, not about the read. Because the gap is larger than either asset row, a capex built on this block could be 45.5m out either way, so the card carries free cash flow as unavailable with that reason rather than a number that cannot be tied. If a later reader can show which line is misprinted, the capex to restore is 412,057,580 and the free cash flow 1,547,068,879 - both are in this record, held back only because the block does not close."
+   }
   },
   "MEPA": {
    "code": "MEPA",
@@ -640,10 +1318,46 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 8276394,
+    "denominator": 243743431,
+    "base": 243743431,
+    "prior": 11.6,
+    "prior_note": null,
+    "ocf": -7523900,
+    "capex": 1506091
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "MEPA",
+    "name": "العبوات الطبية",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/MEPA.CA/financial_statement/2026-11-16_297874_1.pdf",
+     "local_path": "/workspace/statements137/MEPA.pdf",
+     "pages": "4 statement of financial position, 5 statement of profit or loss, 6 comprehensive income, 8 statement of cash flows (page 7 changes in equity; image-only scan, read as images)"
+    },
+    "roce": {
+     "value": 3.4,
+     "numerator": 8276394,
+     "denominator": 243743431,
+     "page": "5 (صافي ربح النشاط 8,276,394), 4 (total assets 297,731,284 less total current liabilities 53,987,853)",
+     "prior": 11.6,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": -9029991,
+     "ocf": -7523900,
+     "capex": 1506091,
+     "page": "8"
+    },
+    "state": "read",
+    "notes": "Small, clean set that closes everywhere. Balance sheet: total assets 297,731,284 = equity 229,045,909 + non-current liabilities 14,697,522 + current liabilities 53,987,853, with every subtotal reproduced from its own components exactly (non-current assets 108,190,766; current assets 189,540,518; current liabilities 53,987,853). Income statement: gross profit 25,945,275 = 77,955,457 - 52,010,182, total expenses 17,668,881 = the three expense lines, and operating profit 8,276,394 = the difference; the prior column reproduces the same way (39,566,320 - 11,795,046 = 27,771,274). Cash flow closes on cash: opening 63,858,917 + movement 339,790 + translation 85,445 = closing 64,284,152, which is the balance-sheet cash line to the pound. The story in the numbers: sales fell 22% (99,028,814 to 77,955,457) and operating profit fell 70% (27,771,274 to 8,276,394) while administrative expenses rose from 8,763,785 to 11,525,718, so the ROCE collapse from 11.6 to 3.4 is a margin story, not a balance-sheet one - capital employed barely moved (239,387,223 to 243,743,431). Operating cash is negative (7,523,900) because receivables absorbed 26,381,212; the company covered it by drawing 10,549,738 of bank overdraft and 22,266,504 of facilities while repaying 26,411,802. FCF is therefore negative (9,029,991) and the dividend-paying capacity is not there this year. Two things to note for consistency: the cash-flow statement prints the operating subtotal twice, once before and once after tax paid and provisions used, and I used the second, the one that ends at the closing cash tie; and the prior-year investing subtotal (39,929,211) does not equal the sum of its two printed lines (51,248,413 + 11,319,202), a defect in the comparative column of the filed statement which does not touch the current column."
+   }
   },
   "KWIN": {
    "code": "KWIN",
@@ -672,10 +1386,46 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 12400028,
+    "denominator": 288454775,
+    "base": 288454775,
+    "prior": 2.7,
+    "prior_note": null,
+    "ocf": 90696139,
+    "capex": 3750
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "KWIN",
+    "name": "القاهرة الوطنية للاستثمار والأوراق المالية",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/KWIN.CA/financial_statement/2026-11-09_297230_1.pdf",
+     "local_path": "/workspace/statements137/KWIN.pdf",
+     "pages": "4 statement of financial position, 5-6 statement of profit or loss, 8 statement of cash flows (35-page image-only scan, read as images at 450-600dpi)"
+    },
+    "roce": {
+     "value": 4.3,
+     "numerator": 12400028,
+     "denominator": 288454775,
+     "page": "5-6 (صافي أرباح النشاط 12,400,028), 4 (total assets 331,389,912 less total current liabilities 42,935,137)",
+     "prior": 2.7,
+     "numerator_period": "9M to 30 Sep 2026",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true
+    },
+    "fcf": {
+     "value": 90692389,
+     "ocf": 90696139,
+     "capex": 3750,
+     "page": "8"
+    },
+    "state": "read",
+    "notes": "Investment and securities company, so the balance sheet and the profit or loss both close but the cash flow needs the caveat. Balance sheet p4: total assets 331,389,912 = equity 234,842,000 + non-current liabilities 53,612,775 + current liabilities 42,935,137. Prior column is 675 out (100,518,573 + 55,443,750 + 49,270,102 = 205,232,425 against printed total assets 205,231,750); that 675 is in the filed comparative, not in my read. Operating profit 12,400,028 (prior 4,190,323) is proven twice: printed as صافي أرباح النشاط on p6, and again as total revenue 24,715,703 less total operating expenses 12,315,675 on p5 (prior column 16,689,755 - 12,499,432 = 4,190,323 exact). Cash flow p8 read at 600dpi, and two defects in the filed current column are named rather than smoothed: (1) the printed pre-working-capital subtotal 5,674,188 excludes the 68,803 line الضريبة على إجمالي الإيرادات, while the prior column's printed subtotal (4,597,583) does include it - the prior column reproduces exactly to the fils with the tax line in, and the current column reproduces exactly only with it out; (2) the working-capital block sums to 85,039,951 against a printed operating cash flow of 90,696,139, which implies 5,656,188 from the pre-working-capital line, an 18,000 gap from the printed 5,674,188. Closing cash does tie exactly: opening 19,035,682 + movement 204,490,474 + translation 38,135 = 223,564,291, so 90,696,139 is the figure the statement itself carries downstream and it is the one recorded. WHAT THE CASH IS MADE OF: 82,988,421 of the operating inflow is the change in financial investments carried at fair value through profit or loss, and the 112,152,818 treasury-share surplus sale sits in financing. Against 3,750 of capital expenditure, the free cash flow of 90,692,389 is therefore portfolio and treasury-share movement, not trading cash, and should not be read as a recurring operating surplus.  Construction-row scan (sweep): one fixed-asset line, 3,750, in the current column, with disposals 38,175, financing receipts 2,766,235 and real-estate investment disposals 2,100,000 all printed in the prior column only. No construction row anywhere in the block, so the card's 3,750 stands. Column: current is the RIGHT-hand column, which is the one the card used. COLUMN PROOF (sweep): the balance sheet prints its two dates against the columns, 30 September 2026 over the right-hand numbers and 31 December 2025 over the left, and the right column's own totals tie: total current liabilities 42,935,137, total non-current liabilities 53,612,775, total equity and liabilities 331,389,912 (page 4). Capital employed 288,454,775 = 331,389,912 - 42,935,137, so the recorded denominator is the current column and stands unchanged. Prior column for contrast: total 205,231,750 and current liabilities 49,720,102."
+   }
   },
   "MHOT": {
    "code": "MHOT",
@@ -704,10 +1454,48 @@
     "roce_note": null,
     "fcf_note": "The statement's own cash flow does not add up, so no free cash flow is computed from it. The three sections give a net movement of 239,154,728 (operating 496,406,213 less investing 38,192,018 less financing 219,059,467) against a movement of 1,371,117,868 implied by opening cash of 2,002,086,472 and closing cash of 3,373,204,340, a gap of 1.13bn that is far outside any reading error. A second, independent non-tie sits in the same set: the prior balance-sheet column gives equity of 4,024,157,364 (5,573,790,146 total assets less 1,549,632,782 total liabilities) against 2,885,326,649 for equity in the changes-in-equity statement. Two non-ties in one set make this a fact about the filing, not about the read, and a figure nobody can check does not print.",
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": 475885310,
+    "denominator": 4469773690,
+    "base": 4469773690,
+    "prior": null,
+    "prior_note": "unavailable",
+    "ocf": null,
+    "capex": null
    },
    "state": "read",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "MHOT",
+    "name": "شركة مصر للفنادق",
+    "period": "3M to 30 Sep 2026 (1 July to 30 September 2026); fiscal year ends 30 June, so this is a three-month interim, not a nine-month one",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/MHOT.CA/financial_statement/2026-11-15_297608_1.pdf",
+     "local_path": "/workspace/statements137/MHOT.pdf",
+     "pages": "3 limited review report (Crowe, 2026/11/12), 4 statement of changes in equity (landscape, read rotated), 5 statement of cash flows, 6 statement of financial position, 7 statement of profit or loss, 8 statement of comprehensive income, 9+ notes. 33-page image-only scan in jumbled page order with mixed page orientations; read as images at 450-600dpi"
+    },
+    "roce": {
+     "value": 10.6,
+     "numerator": 475885310,
+     "denominator": 4469773690,
+     "page": "7 (مجمل أرباح التشغيل 475,885,310), 6 (total assets 6,164,358,869 less total current liabilities 1,694,585,179, both read from the RIGHT column, headed 30 September 2026 against the year-end column on the left)",
+     "prior": "unavailable",
+     "numerator_period": "3M to 30 Sep 2026 (1 July to 30 September 2026); fiscal year ends 30 June, so this is a three-month interim, not a nine-month one",
+     "denominator_as_at": "2026-09-30",
+     "period_match": true,
+     "prior_note": "No like-for-like prior exists. The prior balance-sheet column is dated 30 June 2026, the fiscal year end, not 30 September 2025, so a prior ROCE would divide a three-month profit from 2025 by a capital base at a different date. The comparison is therefore not printed. The 9.4 that stood here before mixed the statement's own prior columns in exactly that way.",
+     "prior_reason": "prior period type differs: prior assets are at 30 June 2026 while the prior profit is the three months to 30 September 2025"
+    },
+    "fcf": {
+     "value": "refused",
+     "reason": "The statement's own cash flow does not add up, so no free cash flow is computed from it. The three sections give a net movement of 239,154,728 (operating 496,406,213 less investing 38,192,018 less financing 219,059,467) against a movement of 1,371,117,868 implied by opening cash of 2,002,086,472 and closing cash of 3,373,204,340, a gap of 1.13bn that is far outside any reading error. A second, independent non-tie sits in the same set: the prior balance-sheet column gives equity of 4,024,157,364 (5,573,790,146 total assets less 1,549,632,782 total liabilities) against 2,885,326,649 for equity in the changes-in-equity statement. Two non-ties in one set make this a fact about the filing, not about the read, and a figure nobody can check does not print.",
+     "ocf": "refused",
+     "capex": "refused"
+    },
+    "state": "read",
+    "notes": "Hotel operator; three-month interim to 30 September 2026 with a 30 June year end. ROCE is proven on the current column, which closes exactly: total assets 6,166,358,849 = total liabilities 2,723,021,179 (non-current 1,027,941,000 = 36,417,492 long-term bank loans + 833,865,032 long-term lease liabilities + 157,658,476 deferred tax; current 1,695,080,179) + equity 3,443,337,670. The profit or loss statement proves itself twice: revenue 514,400,837 less cost of revenue 27,432,699 = gross profit 486,968,138, less administrative and marketing expenses 11,082,828 = operating profit 475,885,310 (prior column 519,567,812 - 25,020,807 = 494,546,995, - 22,411,458 = 472,135,537). Net profit after tax of 490,601,689 is printed identically on the profit or loss page and on the comprehensive income page, so the column choice is not in doubt. The prior ROCE of 9.4 mixed the statement's own prior columns: the prior balance sheet is 30 June 2026 (the year end) while the prior profit or loss is the three months to 30 September 2025, so it divided a prior-year period's profit by a capital base at a different date. Under the basis rules that comparison is not like-for-like and is now recorded as unavailable rather than printed as a change. FCF is refused for the reason given on the card. What the operating cash is made of, for the record: the operating block is not hotel trading either - it deducts 78,188,296 of creditor interest as non-cash, adds back 1,935,749 of finance expense, and carries a 106,652,505 foreign-exchange line, so net cash from operations of 496,406,213 sits close to net profit of 490,601,689 by coincidence of working-capital and currency movements rather than because the hotels generated it. NINE-CODE COLUMN COMPARISON, CORRECTED BY 495,000: the denominator was 4,471,278,670, built on a current-liabilities figure of 1,695,080,179 that the page does not print. Page 6 at 400dpi prints total current liabilities 1,694,585,179 (income tax payable 526,643,560 + other accrued expenses 761,612,250 + due to subsidiary and related parties 1,659,458, which sum to 1,289,915,268 against the printed subtotal - a 404,669,911 miss, so the printed subtotal stands and the miss is named rather than smoothed). Capital employed is therefore 6,166,358,849 - 1,694,585,179 = 4,471,773,670. ROCE 10.6 per cent either way. One feature of this page worth recording because it looks like an error and is not: total liabilities also print at 4,471,773,670, because total equity and total current liabilities are both 1,694,585,179 - the two happen to be equal, and total liabilities plus equity (4,471,773,670 + 1,694,585,179) ties to total assets 6,166,358,849 exactly. Prior column: total 6,573,780,646, current liabilities 2,064,299,292, capital employed 4,509,481,354. WHOLE-PAGE READ, AND THE PAGE-6 TOTALS CORRECTED BY 2,000,000: the liabilities side of page 6 was read in full at 500dpi, row by row, both columns. The totals the page prints are total assets 6,164,358,869, total liabilities 2,722,426,179 (non-current 1,027,841,000 plus current 1,694,585,179) and total equity 3,441,932,690, and those three tie to each other exactly. The figures this card carried before - total assets 6,166,358,849, total liabilities 2,723,021,179, equity 3,443,337,670 - also tied to each other but are one digit out in each place (the scan is soft enough that 4 and 6, and 6 and 9, read alike); the 500dpi pass on the total row itself is the reading that stands, and capital employed is 6,164,358,869 - 1,694,585,179 = 4,469,773,690. ROCE is 10.6 per cent either way, so no ratio moves. OPEN DISCREPANCY, CARRIED ON THE CARD: the current-liability rows printed above that subtotal do not add to it. As printed in the right column they are short-term bank loans 14,270,592, provisions 52,092,456, suppliers and creditors 426,766, due to contractors 950,200,000, short-term lease liabilities 26,054,312, due to a subsidiary and related parties 1,659,458, other accrued expenses 761,612,250 and income tax payable 526,643,560, which sum to 2,332,959,394 against a printed subtotal of 1,694,585,179 - a miss of 638,374,215, cause unknown. The 404,669,911 reported earlier was computed from only the last three of those rows and is superseded by this figure; the whole block has now been read, so the miss is a fact about the statement, not about the read. The printed subtotal is used for capital employed because it is corroborated independently: current 1,694,585,179 plus non-current 1,027,841,000 equals printed total liabilities 2,722,426,179, and that plus equity equals printed total assets 6,164,358,869. The non-current rows miss their own subtotal by 10,000 in the same way (36,417,492 + 833,865,032 + 157,568,476 = 1,027,851,000 against 1,027,841,000), which is inside a digit read. Prior column: total assets 6,573,780,646, current liabilities 2,064,299,292, capital employed 4,509,481,354."
+   }
   },
   "MFPC": {
    "code": "MFPC",
@@ -721,8 +1509,8 @@
    "source_url": "https://foudalens.com/disclosures/MFPC.CA/financial_statement/2026-11-16_297993_1.pdf",
    "source_url_note": "foudalens disclosure address; served to the cloud browser, walled to plain curl.",
    "pdf_path": null,
-   "pdf_sha256": null,
-   "pdf_note": "Local copy is the foudalens signup wall, not a PDF; the bytes are gone and no hash is claimed.",
+   "pdf_sha256": "7f5529b262803cf8379610234470bd7119ac380be2bb7a40e63b6e2101ae8d72",
+   "pdf_note": "Bytes parsed in-browser by pdf.js; SHA-256 taken in the page over the same ArrayBuffer. No local PDF file kept.",
    "text_available": false,
    "text_note": "No local copy of the PDF was kept, so text availability was not tested.",
    "read_method": "image read off the rendered page",
@@ -736,10 +1524,48 @@
     "roce_note": "The income statement's own subtotals do not walk against its own component rows at the resolution this pipeline can render, and the two residuals are round numbers produced by misread leading digits rather than by missing rows. No numerator is carried.",
     "fcf_note": "Not read: the page-5 failure was unresolved at the end of the pass and the cash-flow page was not attempted rather than half-read.",
     "unit": "EGP",
-    "unit_note": null
+    "unit_note": null,
+    "numerator": null,
+    "denominator": 55069076338,
+    "base": 55069076338,
+    "prior": null,
+    "prior_note": "unavailable",
+    "ocf": null,
+    "capex": null
    },
    "state": "unreadable",
-   "record": "/workspace/egx-app/fairvalue/read137_shard2.json"
+   "record": {
+    "code": "MFPC",
+    "name": "Misr Fertilizers Production Company (MOPCO)",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/MFPC.CA/financial_statement/2026-11-16_297993_1.pdf",
+     "local_path": "/workspace/statements137/MFPC.pdf",
+     "pages": "balance sheet p4, income statement p5, cash flow p8 (PDF page = contents item + 2)"
+    },
+    "roce": {
+     "value": "unavailable",
+     "numerator": "unavailable",
+     "denominator": 55069076338,
+     "page": "5 (operating profit row) and 4 (total assets less current liabilities)",
+     "prior": "unavailable",
+     "reason": "The income statement's own subtotals do not walk against its own component rows at the resolution this pipeline can render, and the two residuals are round numbers produced by misread leading digits rather than by missing rows. No numerator is carried."
+    },
+    "fcf": {
+     "value": "unavailable",
+     "ocf": "unavailable",
+     "capex": "unavailable",
+     "page": "8 (not read)",
+     "reason": "Not read: the page-5 failure was unresolved at the end of the pass and the cash-flow page was not attempted rather than half-read."
+    },
+    "state": "unreadable",
+    "reason": "Font legibility, not document absence: the statement is present and its balance sheet closes exactly, but on the income statement two figures could not be settled at the highest resolution the render pipeline delivers (1200dpi on a grey print, screenshot viewport fixed at 1504x764, so detail stops improving). Leading-digit confusion between 2 and 8 and between 1 and 7.",
+    "notes": "BALANCE SHEET p4 CLOSES EXACTLY, both columns, and is recorded so a later pass starts here. Right column 30/09/2026: total non-current assets 52,137,465,739 + total current assets 8,908,779,059 = total assets 61,046,245,298; total non-current liabilities 7,814,712,169 + total current liabilities 5,977,168,960 = total liabilities 13,791,881,129; liabilities + equity 47,254,364,169 = 61,046,245,298. The six current-liability components sum to 5,977,168,960 exactly. Prior column 31/12/2025: total assets 61,193,831,633, total current liabilities 5,406,421,015, total liabilities 13,387,262,193 (7,980,841,178 + 5,406,421,015, exact). Capital employed 55,069,076,338 current and 55,787,410,618 prior - positive, so no negative-capital rule applies. INCOME STATEMENT p5 has FOUR columns: nine months 2026 is the RIGHTMOST, then nine months 2025, then three months 2026, then three months 2025. Read and consistent at 600 and 1200dpi: revenue 27,390,804,569; cost of revenue (13,189,297,177); gross profit 14,201,507,392 (exact); operating profit row labelled أرباح التشغيل 12,479,525,591, sitting BELOW the operating expense rows, which are printed individually: other income 1,008,195,753, selling and distribution (1,263,375,952), general and administrative (557,464,588), other expenses (11,614,846), expected credit losses 9,654,012. Financing block: income 1,791,064,720 (leading digit 1 confirmed at 1200dpi), cost (1,095,972,987), FX gain 1,140,528,140 (leading digit 1 confirmed at 1200dpi), and a printed net-financing subtotal of 2,825,619,873 (leading digit reads 2 at 1200dpi). The three components sum to 1,835,619,873, leaving 990,000,000 unaccounted; the whole block was searched at 1200dpi for a row to hold it and there is none - blank above the income row, between cost and FX, and between FX and the subtotal. Profit before tax printed 10,350,165,464 and current tax (3,437,991,339). With the subtotal at 2,825,619,873 the walk to profit before tax leaves a second residual of 4,954,980,000, so at least two figures on the page are misread and neither can be settled at this resolution. NOT TAKEN FROM A PREVIOUS RECORD AND NOT INFERRED: every figure above was read off the page in this pass, page number recorded; nothing was carried in from another source."
+   },
+   "pdf_bytes": 3076430
   }
- }
+ },
+ "record_note": "record is the full record object inline, as the publisher requires; a file path was previously written here and the writer could not open it."
 }
