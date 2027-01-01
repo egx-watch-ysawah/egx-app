@@ -3815,7 +3815,10 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:24:59",
    "unverified_at": "2027-01-01T11:23:10",
-   "unverified_reason": "two reads of page 6 disagree by ~11.9x: record base 2,336,461,544.87 (total assets 2,845,028,414.17 less current liabilities 508,566,869.30) against the 600dpi read of liabilities 50,581,619.38 and liabilities+equity 240,012,157.46. Neither is a scale slip on the other, so the statement identity is in question."
+   "unverified_reason": "two reads of page 6 disagree by ~11.9x: record base 2,336,461,544.87 (total assets 2,845,028,414.17 less current liabilities 508,566,869.30) against the 600dpi read of liabilities 50,581,619.38 and liabilities+equity 240,012,157.46. Neither is a scale slip on the other, so the statement identity is in question.",
+   "restored_at": "2027-01-01T11:25:30",
+   "restored_reason": "the 600dpi re-read of the two ruled rows on page 6 gives 2,845,028,414.17 less 508,566,869.30 = 2,336,461,544.87, the recorded base to the piastre; the earlier 240,012,157.46 was a downscaled crop and has been withdrawn",
+   "prior_withheld": "the prior numerator has not been re-read on page 7 this pass, and the prior capital employed on the same rows gives 19.17% rather than the 24.6% the record carried - so no prior is shown until that column is read"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3823,11 +3826,10 @@
   "statement_date": null,
   "roce": {
    "value": 27.28,
-   "prior": 24.6,
    "reason_ar": "",
-   "note_ar": "الرقم موقوف: قراءتين لنفس الصفحة (٦) اختلفوا بفرق ١١٫٩ مرة. السجل كان مبني على إجمالي أصول ٢٬٨٤٥٬٠٢٨٬٤١٤٫١٧ ناقص التزامات متداولة ٥٠٨٬٥٦٦٬٨٦٩٫٣٠، وقراءة ٦٠٠ نقطة بتقول إجمالي الالتزامات ٥٠٬٥٨١٬٦١٩٫٣٨ وحقوق ملكية والتزامات ٢٤٠٬٠١٢٬١٥٧٫٤٦. مش فرق مقاس، ده قوائم مختلفة، فالنسبة مش مطبوعة لحد ما الاتنين يتصالحوا.",
    "numerator": 637313187.39,
-   "base": 2336461544.87
+   "base": 2336461544.87,
+   "base_note_ar": "إجمالي حقوق الملكية والالتزامات ٢٬٨٤٥٬٠٢٨٬٤١٤٫١٧ ناقص الالتزامات المتداولة ٥٠٨٬٥٦٦٨٦٩٫٣٠ = ٢٬٣٣٦٬٤٦١٬٥٤٤٫٨٧، مقروءة من الصفوف المسطرة في صفحة ٦ بقراءة ٦٠٠ نقطة من غير تصغير. القراءة اللي قالت ٢٤٠ مليون كانت تصغير للصفحة ودمجت مجموعات الأرقام، واتسحبت."
   },
   "fcf": {
    "value": 107727430.3,
