@@ -20,7 +20,13 @@ on:
     branches: [main]
     paths:
       - '**.tsx'
+      - '**.ts'
       - '**.css'
+      # A .ts MODULE IS UI TOO (main, 1 January 2027). The pattern named .tsx and .css and stopped one character short
+      # of the modules they import: livepx.ts decides the sentence the homepage prints about how many stocks have no
+      # price, a reader-facing sentence in a file no push trigger matched, so the fix reached main and the page kept
+      # serving the old sentence. The rule above is unchanged - a UI-only commit must deploy - and this is that rule
+      # applied to the file that holds the words.
       # HAND-COMMITTED DATA DEPLOYS TOO (main, 30 December 2026). On 30 December the after-close opportunity scan was
       # committed to main, correct and validated, and the site kept serving the 29 December card: nothing in this
       # workflow fires on a data push, so the file waited for the 19:45 Cairo cron five minutes before the scan's own
