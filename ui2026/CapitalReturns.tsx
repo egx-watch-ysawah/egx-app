@@ -56,10 +56,17 @@ export type CapRec = {
 // its period and its basis. Nothing here ranks, percentiles or compares across periods: this population is not on one
 // period length, and a position computed across nine-month and three-month records would be a number with no meaning.
 export const ROCE_PILOT: Set<string> = new Set(['COMI', 'ACAP']);
+// FOUR STATES, EACH SAYING ONE THING (main, 1 January 2027). «مجمع» and «مستقل» are the two bases; «مختلف» is a record
+// whose own figures mix them - GRCA averages a consolidated audited opening with a standalone closing, so its return is
+// on neither basis; and «مش مسجل» is a record that carries no basis at all. The third state is a correction rather than an
+// addition: GRCA's record knew the basis was mixed while this line told the reader it was not recorded, which is the card
+// stating something untrue. The words are the ones already on that card - its refusal sentence opens «الأساس مختلف بين
+// طرفي المتوسط» - so the line catches up to the vocabulary rather than inventing one.
 export function basisAr(b?: string): string {
   const s = String(b || '').trim().toLowerCase();
   if (s === 'consolidated') return 'مجمع';
   if (s === 'standalone') return 'مستقل';
+  if (s === 'mixed') return 'مختلف';
   return '';                                    // an unstated basis prints nothing rather than a guess
 }
 // An empty note renders as NOTHING - no line, no dash, no sentence that only restates the figure. That is the case that

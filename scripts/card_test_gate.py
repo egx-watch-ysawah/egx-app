@@ -30,6 +30,9 @@ import sys
 SUITES = [
     'test_roce_names_agree',   # the card and the verdict writer accept the same ROCE input names, checked against each
                                # other because two lists in two languages drift (1 January 2027)
+    'test_basis_source_quotes',  # every stated basis quotes a line that can be found on its own page, and a basis read from
+                                 # a page is a basis the record carries (1 January 2027: RAYA's quote was two headings joined
+                                 # by a slash - a quote nobody could find, which reads as evidence)
     'test_verdict_rule',      # the verdict word is derived from verdict_rule_ar in the record, or refused by name; a bare fcf refuses
     'test_flow_session_lag',   # re-anchored to the three-code contract: a pause is 2 and does not fail the run, a missing stamp is 1 and does
     'test_caller_scope',

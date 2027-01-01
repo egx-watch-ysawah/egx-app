@@ -80,10 +80,10 @@ t('SCFM: a basis value the card does not know takes the absence sentence, not a 
   String(SCFM?.basis || '').toLowerCase() === 'separate' && basisAr(SCFM?.basis) === '',
   JSON.stringify([SCFM?.basis, basisAr(SCFM?.basis)]));
 const GRCA = CR['GRCA'];
-t('GRCA: the ROCE refuses and its reason names both bases rather than choosing one',
-  GRCA?.roce?.refused === true && basisAr(GRCA?.basis) === ''
+t('GRCA: the ROCE refuses, its reason names both bases, and the basis line says «مختلف» not «مش مسجل»',
+  GRCA?.roce?.refused === true && basisAr(GRCA?.basis) === 'مختلف'
   && /مجمعة/.test(String(GRCA?.roce?.reason_ar)) && /مستقلة/.test(String(GRCA?.roce?.reason_ar)),
-  JSON.stringify([GRCA?.roce?.refused, GRCA?.basis, String(GRCA?.roce?.reason_ar).slice(0, 40)]));
+  JSON.stringify([GRCA?.roce?.refused, GRCA?.basis, basisAr(GRCA?.basis), String(GRCA?.roce?.reason_ar).slice(0, 40)]));
 
 // NO RANKING OR CROSS-PERIOD POSITION
 t('the card renders no percentile, rank or peers position',
