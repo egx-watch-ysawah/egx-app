@@ -42,7 +42,78 @@ def num(s):
     return float(s.replace(',', ''))
 
 
+def classify_unpaired():
+    """The multiples the checker cannot pair, split by where their base lives.
+
+    main, 1 January 2027: 97 of 121 multiples had no base the checker could find, and that population is the same defect
+    class with the evidence missing. Three kinds, and they need three different fixes:
+      on the card   - a base is printed elsewhere on this card and reconciles the multiple, so the fix is to move it into
+                      the sentence that uses it
+      in the record - the card's own eps/basis carries a base but no line prints it, so the fix is to print it
+      nowhere       - no base on the card and none in the record: the multiple has no documented derivation, which is a
+                      different problem and not a text fix
+    """
+    rows = []
+    for path in sorted(glob.glob(os.path.join(PB, '*.json'))):
+        code = os.path.basename(path)[:-5]
+        try:
+            doc = json.load(open(path, encoding='utf-8'))
+        except Exception:
+            continue
+        lines = [l for l in (doc.get('lines_ar') or []) if isinstance(l, str) and l.strip()]
+        _eps = doc.get('eps')
+        eps = _eps.get('main') if isinstance(_eps, dict) else (_eps if isinstance(_eps, (int, float)) else None)
+        card_bvps = None
+        card_eps = None
+        for l in lines:
+            m = BVPS_IN_LINE.search(l)
+            if m and card_bvps is None:
+                card_bvps = num(m.group(1))
+            m = re.search(r'ربح\s*السهم\s*([\d,]+(?:\.\d+)?)', l)
+            if m and card_eps is None:
+                card_eps = num(m.group(1))
+        for i, line in enumerate(lines):
+            m_price = PRICE.search(line)
+            price = num(m_price.group(1)) if m_price else None
+            for m_any in ANY_MULT.finditer(line):
+                printed = num(m_any.group(1))
+                tail = line[m_any.end():m_any.end() + 15]
+                paired = None
+                if ('ربح' in tail or 'ربحية' in tail) and isinstance(eps, (int, float)) and eps:
+                    paired = eps
+                elif 'دفتري' in tail:
+                    m_b = BVPS_IN_LINE.search(line)
+                    if m_b:
+                        paired = num(m_b.group(1))
+                if paired or not price:
+                    continue
+                cands = [('card line (book value)', card_bvps), ('card line (EPS)', card_eps),
+                         ('record eps', eps if isinstance(eps, (int, float)) else None)]
+                hit = None
+                for name, base in cands:
+                    if base and abs(price / base - printed) / printed <= TOL:
+                        hit = name
+                        break
+                if hit:
+                    rows.append((code, i, printed, 'on the card: %s' % hit))
+                elif any(b for _, b in cands):
+                    rows.append((code, i, printed, 'in the record, printed nowhere'))
+                else:
+                    rows.append((code, i, printed, 'nowhere'))
+    counts = {}
+    for r in rows:
+        counts[r[3]] = counts.get(r[3], 0) + 1
+    print('multiples the checker cannot pair: %d' % len(rows))
+    for k in sorted(counts):
+        print('  %-34s %d' % (k, counts[k]))
+    for code, i, printed, kind in rows[:40]:
+        print('   %s[%d] %g -> %s' % (code, i, printed, kind))
+    return 0
+
+
 def main():
+    if '--unpaired' in sys.argv:
+        return classify_unpaired()
     quiet = '--quiet' in sys.argv
     findings = []
     lines_checked = 0
