@@ -28,8 +28,13 @@ nothing into it. Cases 1-6 are the ones this check was built against on 28 Decem
 suite tested the branch and not the invocation:
   1. the card's figure matches the statement            -> 0 findings, exit 0
   2. the card prints 5.88 where the statement says 5.61 -> MISMATCH, exit 1
-  3. the reader refuses the statement                   -> REFUSED (+ MISSING for the figure the card still carries), exit 1
-  4. a code with no record in capital_returns.json      -> MISSING, exit 1
+  3. the reader refuses the statement                   -> REFUSED, its own column, exit 0 (see below)
+  4. a code with no record in capital_returns.json      -> NO-RECORD, its own column, exit 0
+  9. a text layer that does not reproduce a printed total -> LAYER-DOES-NOT-TIE, exit 0 (added 1 January 2027)
+THE REFUSAL AND NO-RECORD CASES CHANGED ON 1 JANUARY 2027, and this docstring is corrected rather than the code: a reader
+refusing a document is a fact about the corpus, not a wrong figure, and a code with no card record prints no figure to be
+wrong. Both are counted in their own columns and neither makes the run red - a gate that goes red on a corpus fact is a gate
+somebody turns off. A MISMATCH, a MISSING figure the card DOES carry, and a LAYER-DIFFERS still exit 1.
   5. no manifest at all, default mode                    -> COULD NOT RUN, exit 2
   6. --report with a finding                            -> prints it, exit 0
   7. the workflow's own argv (--manifest fairvalue/statement_texts.json --report) with no manifest present
@@ -115,7 +120,7 @@ def selftest():
     import tempfile
     STUB = (
         'import json, sys\n'
-        'mode = open(sys.argv[2], encoding="utf-8").read().strip()\n'
+        'mode = open(sys.argv[2], encoding="utf-8").read().strip().splitlines()[-1]\n'
         'if mode == "refuse":\n'
         '    print(json.dumps({"roce_pct": None, "fcf": None,\n'
         '                      "absent": ["total_assets row only readable from the comparative"]}))\n'
@@ -131,9 +136,16 @@ def selftest():
             json.dump({'ADCI': {'roce': {'value': 5.88}, 'fcf': {'value': -91813822}}}, f)
         with open(os.path.join(root, READER), 'w', encoding='utf-8') as f:
             f.write(STUB)
+        # THE FIXTURE MUST NOW TIE, because the fourth verdict comes first: a layer that does not reproduce a printed
+        # subtotal is unusable before any language or comparison question is asked, and a fixture of one word would be
+        # refused for the right reason and prove nothing about the arms underneath. English, so a disagreement lands in
+        # FINDING rather than layer-differs, which is what cases 2 and 6 assert.
+        TIES = 'Total assets 1,000,000\nTotal liabilities and equity 1,000,000\n'
         for mode in ('match', 'diff', 'refuse'):
             with open(os.path.join(tmp, mode + '.txt'), 'w', encoding='utf-8') as f:
-                f.write(mode)
+                f.write(TIES + mode)
+        with open(os.path.join(tmp, 'notie.txt'), 'w', encoding='utf-8') as f:
+            f.write('Total assets 1,000,000\nTotal liabilities and equity 900,000\n' + 'diff')
 
         def run(argv):
             buf = io.StringIO()
@@ -151,9 +163,9 @@ def selftest():
         case('2 a different figure is a MISMATCH',
              [root, '--code', 'ADCI', '--statement', os.path.join(tmp, 'diff.txt')], 1, ['MISMATCH ADCI ROCE'])
         case('3 a refusing reader is REFUSED, not a pass',
-             [root, '--code', 'ADCI', '--statement', os.path.join(tmp, 'refuse.txt')], 1, ['REFUSED ADCI', 'MISSING ADCI'])
+             [root, '--code', 'ADCI', '--statement', os.path.join(tmp, 'refuse.txt')], 0, ['REFUSED 1 code(s)', 'ADCI'])
         case('4 a code with no record is MISSING',
-             [root, '--code', 'ZZZZ', '--statement', os.path.join(tmp, 'match.txt')], 1, ['MISSING ZZZZ'])
+             [root, '--code', 'ZZZZ', '--statement', os.path.join(tmp, 'match.txt')], 0, ['NO-RECORD 1 code(s)', 'ZZZZ'])
         # 8. A manifest that exists and names nothing must not read as a pass: it is the same empty run in a file.
         _empty = os.path.join(tmp, 'empty_manifest.json')
         with open(_empty, 'w', encoding='utf-8') as fh:
@@ -161,6 +173,12 @@ def selftest():
         case('8 an empty manifest is COULD NOT RUN, not zero checked',
              [root, '--manifest', _empty, '--report'], 2, ['COULD NOT RUN', 'names no code'])
 
+        # 9. THE FOURTH VERDICT (main, 1 January 2027, from QNBE). A layer whose printed totals do not add up is not a
+        # pass and not a finding: the recompute cannot be trusted, so the code is not independently verifiable and the
+        # reason names the subtotal. This is the case that would have caught QNBE's 207,475,931 hole.
+        case('9 a layer that does not tie is not independently verifiable, not a finding',
+             [root, '--code', 'ADCI', '--statement', os.path.join(tmp, 'notie.txt')], 0,
+             ['LAYER-DOES-NOT-TIE', 'does not reproduce'])
         case('5 no manifest cannot run (default mode)',
              [root, '--manifest', os.path.join(tmp, 'none.json')], 2, ['COULD NOT RUN'])
         case('6 --report prints the finding and stays green',
