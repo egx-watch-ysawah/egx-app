@@ -198,6 +198,7 @@ SUITES = [
     'test_fcf_object_shape',       # the free-cash-flow row prints a figure or a named absence, never a currency label with no amount
     'test_slim_class',            # the slim classifier says none / wording / numeric, and a changed number is never called wording
     'test_signals_reference',    # the base rate the card prints is the one the script computes, and the sample is a sample
+    'test_body_line_arithmetic', # a frozen line's multiple must be the price it prints divided by the base it names
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the
