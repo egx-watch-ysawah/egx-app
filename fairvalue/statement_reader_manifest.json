@@ -22,7 +22,20 @@
    "net_sales_read": 7389499013
   },
   "roce_definition_note": "EBIT = profit before tax + finance costs, because this statement prints no operating-profit subtotal",
-  "fcf_refusal_reason": "the only cash-flow page in the filing is the annual 2025 statement bound into the interim file - its opening profit 1,406,546,455 belongs to that year, not to the nine months; no nine-month cash-flow statement exists in this document"
+  "fcf_refusal_reason": "the only cash-flow page in the filing is the annual 2025 statement bound into the interim file - its opening profit 1,406,546,455 belongs to that year, not to the nine months; no nine-month cash-flow statement exists in this document",
+  "yield": {
+   "roce_pct": null,
+   "roe_pct": null,
+   "fcf": null,
+   "roce_note": "not this reader's record: the yield is the owning reader's and is carried in their manifest; this entry carries no number from me",
+   "fcf_note": "not this reader's record: no figure from me",
+   "unit": null,
+   "unit_note": "not this reader's record: no unit was stated by this reader"
+  },
+  "basis": null,
+  "basis_note": "NOT THIS READER'S RECORD: the basis is the owning reader's to state; this entry does not restate it",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "HRHO": {
   "period": "2026-09-30",
@@ -47,7 +60,20 @@
    "period": "nine months ended 30 September 2026",
    "verdict": "MATCH - my read gives revenue 19,517,585 thousand, attributable profit 2,529,783 thousand, EPS 1.76"
   },
-  "open_component_note": "the liability components sum 500,000 above the printed total 206,062,163. The ratio uses the printed total equity and printed owners' equity, not the liability components, so the number stands; the gap is recorded here rather than left as a loose note."
+  "open_component_note": "the liability components sum 500,000 above the printed total 206,062,163. The ratio uses the printed total equity and printed owners' equity, not the liability components, so the number stands; the gap is recorded here rather than left as a loose note.",
+  "yield": {
+   "roce_pct": null,
+   "roe_pct": null,
+   "fcf": null,
+   "roce_note": "not this reader's record: the yield is the owning reader's and is carried in their manifest; this entry carries no number from me",
+   "fcf_note": "not this reader's record: no figure from me",
+   "unit": null,
+   "unit_note": "not this reader's record: no unit was stated by this reader"
+  },
+  "basis": null,
+  "basis_note": "NOT THIS READER'S RECORD: the basis is the owning reader's to state; this entry does not restate it",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "UNIP": {
   "period": "2026-09-30",
@@ -70,12 +96,25 @@
    "period": "nine months ended 30 September 2026",
    "verdict": "MATCH - my read gives revenue 1,172,512,172 and profit 14,794,239; the summary gives 1.172bn and 14.794m"
   },
-  "open_component_note": "the equity components sum 50,000,000 short of the printed parent equity 494,133,340. The ratio uses the printed totals, not the components, so the number stands; the gap is recorded here rather than left as a loose note."
+  "open_component_note": "the equity components sum 50,000,000 short of the printed parent equity 494,133,340. The ratio uses the printed totals, not the components, so the number stands; the gap is recorded here rather than left as a loose note.",
+  "yield": {
+   "roce_pct": null,
+   "roe_pct": null,
+   "fcf": null,
+   "roce_note": "not this reader's record: the yield is the owning reader's and is carried in their manifest; this entry carries no number from me",
+   "fcf_note": "not this reader's record: no figure from me",
+   "unit": null,
+   "unit_note": "not this reader's record: no unit was stated by this reader"
+  },
+  "basis": null,
+  "basis_note": "NOT THIS READER'S RECORD: the basis is the owning reader's to state; this entry does not restate it",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "MASR": {
   "period": "9 months ended 30 September 2026",
   "statement_date": "2026-09-30",
-  "basis": "consolidated, limited review (BDO)",
+  "basis": "consolidated",
   "text": "statements/MASR/2026-09-30.txt",
   "sha256_text": "8214838e6a1f5564c10346641db3e4ce7fe7158815577ec63e2e996bc86f179e",
   "source_url": "https://foudalens.com/disclosures/MASR.CA/financial_statement/2026-11-16_297949_1.pdf",
@@ -94,12 +133,24 @@
    "date": "2026-11-10",
    "compared": "revenue 8.133bn vs 7.378bn; attributable 1.812bn vs 2.350bn (-22.9%)"
   },
-  "open_note": "figures come from the text layer, not a page image; every printed subtotal closes exactly and the published summary matches"
+  "open_note": "figures come from the text layer, not a page image; every printed subtotal closes exactly and the published summary matches",
+  "yield": {
+   "roce_pct": null,
+   "roe_pct": null,
+   "fcf": null,
+   "roce_note": "not this reader's record: the yield is the owning reader's and is carried in their manifest; this entry carries no number from me",
+   "fcf_note": "not this reader's record: no figure from me",
+   "unit": null,
+   "unit_note": "not this reader's record: no unit was stated by this reader"
+  },
+  "basis_note": "consolidated: the statement's own title says so, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "ORHD": {
   "period": "9 months ended 30 September 2026",
   "statement_date": "2026-09-30",
-  "basis": "condensed consolidated interim, limited review",
+  "basis": "consolidated",
   "text": "statements/ORHD/2026-09-30.txt",
   "sha256_text": "9dd1028ccffec6242b25b18f9a3a4cc9aeb8976f9e0402f5423bb23e0811ed84",
   "source_url": "https://foudalens.com/disclosures/ORHD.CA/financial_statement/2026-11-11_297369_2.pdf",
@@ -118,12 +169,24 @@
    "date": "2026-11-11",
    "compared": "revenue 23.3bn +35.4%; net profit 4.7bn +23.7%"
   },
-  "open_note": "closing cash in the cash-flow statement 10,501,108,551 vs balance-sheet cash 10,299,062,941 (202,045,610 difference); the cash-flow statement itself reconciles exactly"
+  "open_note": "closing cash in the cash-flow statement 10,501,108,551 vs balance-sheet cash 10,299,062,941 (202,045,610 difference); the cash-flow statement itself reconciles exactly",
+  "yield": {
+   "roce_pct": null,
+   "roe_pct": null,
+   "fcf": null,
+   "roce_note": "not this reader's record: the yield is the owning reader's and is carried in their manifest; this entry carries no number from me",
+   "fcf_note": "not this reader's record: no figure from me",
+   "unit": null,
+   "unit_note": "not this reader's record: no unit was stated by this reader"
+  },
+  "basis_note": "consolidated: the statement's own title says so, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "BONY": {
   "period": "9 months ended 30 September 2026",
   "statement_date": "2026-09-30",
-  "basis": "standalone (no subsidiaries), limited review",
+  "basis": "standalone",
   "text": null,
   "pdf": "statements/BONY/2026-09-30.pdf",
   "sha256": "b3bbac82bbd3c0198cdfbb68798c9a9c86a8a20dde51bc258378d8bd25a94a4c",
@@ -142,7 +205,19 @@
    "detail": "gross 562,666,311 + fair-value gain on investment property 1,386,814,814 - G&A 1,053,862,253 - selling 350,144,428 - expected credit losses 3,006,926 = 542,467,518 against a printed operating profit of 1,808,283,518. Re-read at 500dpi on both the component rows and the printed total; the figures did not change. The gap is exactly 1,265,816,000, which suggests a line in that block was not seen rather than a single digit, so it is recorded as unresolved, not as a statement error.",
    "search_for_the_gap": "an OCR locate pass over the income page for 1,265,816,000 found no occurrence; OCR on this scan is weak so that is not conclusive. Column positions were confirmed: the four columns align row by row and the fourth is the nine-month 2026 column, matching the printed operating profit."
   },
-  "open_work": "read the block between gross profit and operating profit across the full page width including all four columns, then read the cash-flow page, before any BONY number is recorded"
+  "open_work": "read the block between gross profit and operating profit across the full page width including all four columns, then read the cash-flow page, before any BONY number is recorded",
+  "yield": {
+   "roce_pct": null,
+   "roe_pct": null,
+   "fcf": null,
+   "roce_note": "not this reader's record: the yield is the owning reader's and is carried in their manifest; this entry carries no number from me",
+   "fcf_note": "not this reader's record: no figure from me",
+   "unit": null,
+   "unit_note": "not this reader's record: no unit was stated by this reader"
+  },
+  "basis_note": "standalone: the statement's own title says so, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "MBEG": {
   "period": "2026-06-30",
@@ -161,10 +236,19 @@
   "status": "read: ROCE 11.0% (constructed as profit before tax plus finance expenses, no operating line printed); FCF refused - the document has no cash-flow statement",
   "yield": {
    "roce_pct": 11.0,
-   "fcf": null
+   "roe_pct": null,
+   "fcf": null,
+   "roce_note": "constructed: the statement prints no operating profit line, so the numerator is profit before tax plus finance expenses",
+   "fcf_note": "no cash-flow statement in the document",
+   "unit": "EGP",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
-  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure"
+  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure",
+  "basis": "consolidated",
+  "basis_note": "consolidated: the statement's own title says so, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "UNIT": {
   "period": "2026-09-30",
@@ -183,10 +267,19 @@
   "status": "read: ROCE 18.6%, FCF 186,011,790",
   "yield": {
    "roce_pct": 18.6,
-   "fcf": 186011790
+   "roe_pct": null,
+   "fcf": 186011790,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
-  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure"
+  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure",
+  "basis": "consolidated",
+  "basis_note": "consolidated: the statement's own title says so, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "RACC": {
   "period": "2026-09-30",
@@ -205,11 +298,20 @@
   "status": "read: ROCE 23.3%, FCF 326,839,148",
   "yield": {
    "roce_pct": 23.3,
-   "fcf": 326839148
+   "roe_pct": null,
+   "fcf": 326839148,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
   "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
-  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure"
+  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure",
+  "basis": "consolidated",
+  "basis_note": "consolidated: the statement's own title says so, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "FWRY": {
   "period": "2026-09-30",
@@ -228,11 +330,20 @@
   "status": "read: ROCE 36.9%, FCF 2,700,135,997",
   "yield": {
    "roce_pct": 36.9,
-   "fcf": 2700135997
+   "roe_pct": null,
+   "fcf": 2700135997,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
   "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
-  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure"
+  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure",
+  "basis": "consolidated",
+  "basis_note": "consolidated: the statement's own title says so, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "RMDA": {
   "period": "2026-09-30",
@@ -251,11 +362,20 @@
   "status": "read: ROCE 34.0%, FCF 144,892,714",
   "yield": {
    "roce_pct": 34.0,
-   "fcf": 144892714
+   "roe_pct": null,
+   "fcf": 144892714,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
   "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
-  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure"
+  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure",
+  "basis": "consolidated",
+  "basis_note": "consolidated: the statement's own title says so, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "EOSB": {
   "period": "2026-09-30",
@@ -274,11 +394,20 @@
   "status": "read: ROCE 9.4%, FCF -7,940,107",
   "yield": {
    "roce_pct": 9.4,
-   "fcf": -7940107
+   "roe_pct": null,
+   "fcf": -7940107,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
   "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
-  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure"
+  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure",
+  "basis": "standalone",
+  "basis_note": "standalone: the statement's own title says so, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "INFI": {
   "period": "2026-09-30",
@@ -297,11 +426,20 @@
   "status": "read: ROCE 19.1%, FCF 903,387",
   "yield": {
    "roce_pct": 19.1,
-   "fcf": 903387
+   "roe_pct": null,
+   "fcf": 903387,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
   "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
-  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure"
+  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure",
+  "basis": null,
+  "basis_note": "NOT READ YET: this record did not capture the statement's own basis (consolidated or standalone); the PDF is on disk and the title page settles it",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "ISPH": {
   "period": "2026-09-30",
@@ -320,11 +458,20 @@
   "status": "read: ROCE 52.6%, FCF -1,556,589,756",
   "yield": {
    "roce_pct": 52.6,
-   "fcf": -1556589756
+   "roe_pct": null,
+   "fcf": -1556589756,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
   "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
-  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure"
+  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure",
+  "basis": "consolidated",
+  "basis_note": "consolidated: the statement's own title says so, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "LCSW": {
   "period": "2026-09-30",
@@ -343,11 +490,20 @@
   "status": "read: ROCE 26.6%, FCF -838,384,149",
   "yield": {
    "roce_pct": 26.6,
-   "fcf": -838384149
+   "roe_pct": null,
+   "fcf": -838384149,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
   "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
-  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure"
+  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure",
+  "basis": "standalone",
+  "basis_note": "standalone: the statement's own title says so, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "MMAT": {
   "period": "2026-09-30",
@@ -366,10 +522,19 @@
   "status": "read: ROCE -11.0%, FCF -1,870,200",
   "yield": {
    "roce_pct": -11.0,
-   "fcf": -1870200
+   "roe_pct": null,
+   "fcf": -1870200,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
-  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
+  "basis": null,
+  "basis_note": "NOT READ YET: this record did not capture the statement's own basis (consolidated or standalone); the PDF is on disk and the title page settles it",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "SDTI": {
   "period": "2026-06-30",
@@ -388,10 +553,19 @@
   "status": "partly read: net operating profit 96,009 recorded (EGP thousands), ROCE not computed on it yet; FCF not established - the cash-flow page has not been located in this document",
   "yield": {
    "roce_pct": null,
-   "fcf": null
+   "roe_pct": null,
+   "fcf": null,
+   "roce_note": "net operating profit 96,009 is recorded in EGP thousands, but the capital-employed lines have not been read, so no ROCE is computed yet",
+   "fcf_note": "the cash-flow page has not been located in the document",
+   "unit": "EGP thousands",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
-  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
+  "basis": null,
+  "basis_note": "NOT READ YET: this record did not capture the statement's own basis (consolidated or standalone); the PDF is on disk and the title page settles it",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "PHTV": {
   "period": "2026-09-30",
@@ -410,10 +584,19 @@
   "status": "read: ROCE 29.9%, FCF 497,605,752",
   "yield": {
    "roce_pct": 29.9,
-   "fcf": 497605752
+   "roe_pct": null,
+   "fcf": 497605752,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
-  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
+  "basis": "consolidated",
+  "basis_note": "consolidated: the statement's own title says so, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "VALU": {
   "period": "2026-09-30",
@@ -432,10 +615,19 @@
   "status": "partly read: ROCE 53.1%; FCF refused - the cash-flow statement (PDF p7, printed sideways) has not been read yet",
   "yield": {
    "roce_pct": 53.1,
-   "fcf": null
+   "roe_pct": null,
+   "fcf": null,
+   "roce_note": null,
+   "fcf_note": "the cash-flow statement (PDF p7, printed sideways) has not been read yet",
+   "unit": "EGP",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
-  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
+  "basis": "consolidated",
+  "basis_note": "consolidated: the statement's own title says so, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "PRDC": {
   "period": "2026-09-30",
@@ -454,11 +646,20 @@
   "status": "read: ROCE 6.3%, FCF 1,741,559,633",
   "yield": {
    "roce_pct": 6.3,
-   "fcf": 1741559633
+   "roe_pct": null,
+   "fcf": 1741559633,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
   "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
-  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure"
+  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure",
+  "basis": "consolidated",
+  "basis_note": "consolidated: the statement's own title says so, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "PHDC": {
   "period": null,
@@ -477,12 +678,20 @@
   "status": "refused: the document at this address is the 9M2026 earnings release, not the interim financial statements - it carries a one-page income statement summary but no balance sheet and no cash flow",
   "yield": {
    "roce_pct": null,
+   "roe_pct": null,
    "fcf": null,
-   "refused": true
+   "roce_note": "refused: the document is the 9M2026 earnings release, not the interim financial statements - it carries a one-page income statement summary, so there is no balance sheet and no capital employed",
+   "fcf_note": "refused: the document has no cash-flow statement",
+   "unit": "EGP thousands",
+   "unit_note": "the release prints its one-page income statement in EGP thousands; no number from it reaches this block"
   },
   "record": "fairvalue/read137_shard1.json",
   "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
-  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure"
+  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure",
+  "basis": null,
+  "basis_note": "NOT APPLICABLE: the document is an earnings release, not the statements, so there is no basis to read",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "SKPC": {
   "period": "2026-09-30",
@@ -501,11 +710,20 @@
   "status": "read: ROCE 23.0%, FCF 2,587,848,769",
   "yield": {
    "roce_pct": 23.0,
-   "fcf": 2587848769
+   "roe_pct": null,
+   "fcf": 2587848769,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
   "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
-  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure"
+  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure",
+  "basis": null,
+  "basis_note": "NOT READ YET: this record did not capture the statement's own basis (consolidated or standalone); the PDF is on disk and the title page settles it",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "SAUD": {
   "period": "2026-09-30",
@@ -526,10 +744,17 @@
    "roce_pct": null,
    "roe_pct": 17.9,
    "fcf": null,
-   "fcf_note": "named absent for a bank"
+   "roce_note": "bank: ROCE on capital employed is not the measure for a bank; ROE is recorded instead",
+   "fcf_note": "named absent for a bank",
+   "unit": "EGP thousands",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
-  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure"
+  "text_path_note": "written from the same pdftotext output whose hash is recorded here; the layer is still not evidence for a figure",
+  "basis": "consolidated (condensed interim)",
+  "basis_note": "the statement's own title says condensed consolidated interim, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "FIRE": {
   "period": null,
@@ -548,32 +773,48 @@
   "status": "refused: wrong document at the address",
   "yield": {
    "roce_pct": null,
+   "roe_pct": null,
    "fcf": null,
-   "refused": true
+   "roce_note": "refused: wrong document at the address, so no operating profit and no capital employed were read",
+   "fcf_note": "refused: wrong document at the address",
+   "unit": null,
+   "unit_note": "no figure in this block: the document was refused before any unit was read"
   },
-  "record": "fairvalue/read137_shard1.json"
+  "record": "fairvalue/read137_shard1.json",
+  "basis": null,
+  "basis_note": "NOT APPLICABLE: the document at this address is not financial statements, so it has no consolidated or standalone basis",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "SVCE": {
-  "period": null,
-  "period_label": "",
-  "issuer_as_printed": "Suez Canal for Electrical Industries? (code SVCE)",
+  "period": "2026-09-30",
+  "period_label": "period ended 30 September 2026, statements not filed (company letter of 17 November 2026)",
+  "issuer_as_printed": "شركة جنوب الوادي للأسمنت",
   "source_url": "https://foudalens.com/disclosures/SVCE.CA/financial_statement/2026-11-18_298179_1.pdf",
-  "pdf_path": null,
-  "pdf_sha256": null,
+  "pdf_path": "/workspace/statements137/SVCE.pdf",
+  "pdf_sha256": "3ce4239ae54a679470d668ca2d8fb95062df96e34ddaf976525e4400c2346319",
   "text_path": null,
   "text_available": false,
   "text_sha256": null,
-  "text_note": "no PDF kept on disk: the address returned a single dead page of 25,791 bytes with no text layer and no statement content, on the earlier fetch and on the 1 January re-fetch. Nothing to hash.",
-  "read_method": "pages rendered to images and every figure read from the pixels",
-  "read_at": "2027-01-01T10:14:42",
-  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
-  "status": "refused: address does not return a document",
+  "text_note": "no text layer: pdftotext returns 1 byte. The single page is a scan of a letter.",
+  "read_method": "page rendered to an image and read from the pixels at 300 dpi",
+  "read_at": "2027-01-01T11:12:22",
+  "read_at_note": "this is the time the record was written; the file was re-fetched and validated by content on this run, having been wrongly discarded by size on an earlier pass",
+  "status": "refused: the filing is the company's letter postponing the 30 September 2026 statements to 20 December 2026, not the statements themselves",
   "yield": {
    "roce_pct": null,
+   "roe_pct": null,
    "fcf": null,
-   "refused": true
+   "roce_note": "refused: the filing is the company's letter postponing the 30 September 2026 statements to 20 December 2026, not the statements - there is no balance sheet",
+   "fcf_note": "refused: the document carries no accounts and no cash-flow statement",
+   "unit": null,
+   "unit_note": "no figure in this block: the document carries no accounts"
   },
-  "record": "fairvalue/read137_shard1.json"
+  "record": "fairvalue/read137_shard1.json",
+  "basis": null,
+  "basis_note": "NOT APPLICABLE: the document at this address is not financial statements, so it has no consolidated or standalone basis",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "WKOL": {
   "period": "2026-09-30",
@@ -592,9 +833,18 @@
   "status": "read: ROCE -1.5%, FCF -36,207,108",
   "yield": {
    "roce_pct": -1.5,
-   "fcf": -36207108
+   "roe_pct": null,
+   "fcf": -36207108,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
-  "record": "fairvalue/read137_shard1.json"
+  "record": "fairvalue/read137_shard1.json",
+  "basis": "standalone",
+  "basis_note": "separate: the income statement is titled المنفردة and the balance sheet carries no consolidated qualifier; the address file marked the basis UNVERIFIED and the page settles it as separate",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "GGRN": {
   "period": "2026-09-30",
@@ -613,9 +863,18 @@
   "status": "read: ROCE 13.5%, FCF 53,625,253",
   "yield": {
    "roce_pct": 13.5,
-   "fcf": 53625253
+   "roe_pct": null,
+   "fcf": 53625253,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
-  "record": "fairvalue/read137_shard1.json"
+  "record": "fairvalue/read137_shard1.json",
+  "basis": null,
+  "basis_note": "NOT READ YET: this record did not capture the statement's own basis (consolidated or standalone); the PDF is on disk and the title page settles it",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "GPIM": {
   "period": "2026-09-30",
@@ -634,9 +893,18 @@
   "status": "read: ROCE 2.3%, FCF 119,684",
   "yield": {
    "roce_pct": 2.3,
-   "fcf": 119684
+   "roe_pct": null,
+   "fcf": 119684,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
-  "record": "fairvalue/read137_shard1.json"
+  "record": "fairvalue/read137_shard1.json",
+  "basis": null,
+  "basis_note": "NOT READ YET: this record did not capture the statement's own basis (consolidated or standalone); the PDF is on disk and the title page settles it",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "HBCO": {
   "period": "2026-06-30",
@@ -655,9 +923,18 @@
   "status": "read: ROCE 42.7%, FCF 6,060,922",
   "yield": {
    "roce_pct": 42.7,
-   "fcf": 6060922
+   "roe_pct": null,
+   "fcf": 6060922,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
-  "record": "fairvalue/read137_shard1.json"
+  "record": "fairvalue/read137_shard1.json",
+  "basis": null,
+  "basis_note": "NOT READ YET: this record did not capture the statement's own basis (consolidated or standalone); the PDF is on disk and the title page settles it",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "IDRE": {
   "period": "2026-09-30",
@@ -676,9 +953,18 @@
   "status": "read: ROCE -0.7%, FCF -612,611",
   "yield": {
    "roce_pct": -0.7,
-   "fcf": -612611
+   "roe_pct": null,
+   "fcf": -612611,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
-  "record": "fairvalue/read137_shard1.json"
+  "record": "fairvalue/read137_shard1.json",
+  "basis": null,
+  "basis_note": "NOT READ YET: this record did not capture the statement's own basis (consolidated or standalone); the PDF is on disk and the title page settles it",
+  "emphasis_matters": [],
+  "audit_basis_read": null
  },
  "POUL": {
   "period": "2026-09-30",
@@ -697,9 +983,425 @@
   "status": "read: ROCE 12.2%, FCF 24,366,260",
   "yield": {
    "roce_pct": 12.2,
-   "fcf": 24366260
+   "roe_pct": null,
+   "fcf": 24366260,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
   },
   "record": "fairvalue/read137_shard1.json",
-  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
+  "basis": null,
+  "basis_note": "NOT READ YET: this record did not capture the statement's own basis (consolidated or standalone); the PDF is on disk and the title page settles it",
+  "emphasis_matters": [],
+  "audit_basis_read": null
+ },
+ "PRCL": {
+  "period": "2026-09-30",
+  "period_label": "three months ended 30 September 2026 (financial year ends 30 June)",
+  "issuer_as_printed": "العامة لمنتجات الخزف والصيني - شيني",
+  "source_url": "https://foudalens.com/disclosures/PRCL.CA/financial_statement/2026-11-24_298453_1.pdf",
+  "pdf_path": "/workspace/statements137/PRCL.pdf",
+  "pdf_sha256": "78a4866bb700521c743ec404e754038944b12b7ec2d3b86481cd8c76ee1604bc",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "pdftotext returns 480 bytes of no usable statement text; the statement is a scan. Figures read from rendered pages.",
+  "read_method": "pages rendered to images and every figure read from the pixels; headers and totals re-read at 300-400 dpi",
+  "read_at": "2027-01-01T11:07:00",
+  "read_at_note": "time the record was written, not the fetch",
+  "status": "refused: ROCE refused because capital employed is negative (accumulated losses exceed capital, equity is (303,315,995)); FCF 16,173,000 computed",
+  "yield": {
+   "roce_pct": null,
+   "roe_pct": null,
+   "fcf": 16173,
+   "roce_note": "refused: capital employed is negative - accumulated losses exceed capital and equity is (303,315,995) - so a ratio would print a flattering positive percentage on a company that lost money",
+   "fcf_note": null,
+   "unit": "EGP thousands",
+   "unit_note": "printed in EGP thousands; the figure is stored exactly as the page prints it and the CARD renders EGP by multiplying by 1,000"
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "basis": null,
+  "basis_note": "NOT READ YET: this record did not capture the statement's own basis (consolidated or standalone); the PDF is on disk and the title page settles it",
+  "emphasis_matters": [],
+  "audit_basis_read": null
+ },
+ "PRMH": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "شركة برايم القابضة للاستثمارات المالية ش.م.م",
+  "source_url": "https://foudalens.com/disclosures/PRMH.CA/financial_statement/2026-11-16_298005_1.pdf",
+  "pdf_path": "/workspace/statements137/PRMH.pdf",
+  "pdf_sha256": "4520ed9f3dedc99972c1123585518d9aebf0b8de8f5075dc755073a386856f97",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer at all: pdftotext returns 37 bytes. The statement is a scan; figures read from rendered pages.",
+  "read_method": "pages rendered to images and every figure read from the pixels",
+  "read_at": "2027-01-01T11:10:08",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 14.1%, FCF -21,224,220",
+  "yield": {
+   "roce_pct": 14.1,
+   "roe_pct": null,
+   "fcf": -21224220,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
+  "basis": null,
+  "basis_note": "NOT READ YET: this record did not capture the statement's own basis (consolidated or standalone); the PDF is on disk and the title page settles it",
+  "emphasis_matters": [],
+  "audit_basis_read": null
+ },
+ "QNBE": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "Qatar National Bank S.A.E, consolidated (a BANK)",
+  "source_url": "https://foudalens.com/disclosures/QNBE.CA/financial_statement/2026-10-11_295732_2.pdf",
+  "pdf_path": "/workspace/statements137/QNBE.pdf",
+  "pdf_sha256": "42ba94008f736ada763a827f2635f3242abf90cc63c7946fb0db871e2cda0d99",
+  "text_path": "statements/QNBE/2026-09-30.txt",
+  "text_available": true,
+  "text_sha256": "1ce6ec2dc54544d99f9b4812a433d302499688384b51f8ab67c89ffdd89b1416",
+  "text_note": "a full English text layer exists (240,852 bytes of pdftotext output) and its hash is recorded. The layer's row order is jumbled and it puts two deferred-tax figures in the wrong columns, so it is evidence only where the figures tie to the printed subtotals; the balance sheet and income statement foot were also checked against the rendered page.",
+  "read_method": "figures read from the text layer and proved against the statement's own subtotals, with the page rendered to confirm the column order and the disputed rows",
+  "read_at": "2027-01-01T11:10:56",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: bank, so there is no ROCE on capital employed - ROE 22.1% recorded instead; FCF named-absent, a bank's cash-flow statement is not a free-cash-flow measure",
+  "yield": {
+   "roce_pct": null,
+   "roe_pct": 22.1,
+   "fcf": null,
+   "roce_note": "bank: ROCE on capital employed is not the measure for a bank; ROE is recorded instead",
+   "fcf_note": "named absent for a bank",
+   "unit": "EGP",
+   "unit_note": null
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read.",
+  "text_path_note": "written from the same pdftotext output whose hash is recorded here",
+  "basis": "consolidated",
+  "basis_note": "the statement's own title says consolidated, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
+ },
+ "RAKT": {
+  "period": "2026-06-30",
+  "period_label": "six months to 30 June 2026, liquidation accounts",
+  "issuer_as_printed": "الشركة العامة لصناعة الورق - راكتا (تحت التصفية)",
+  "source_url": "https://foudalens.com/disclosures/RAKT.CA/financial_statement/2026-09-17_294839_1.pdf",
+  "pdf_path": "/workspace/statements137/RAKT.pdf",
+  "pdf_sha256": "f2628395a585642052e0dd0a571071d32706bc9a2b3678c9e56172bb40409e19",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer at all: pdftotext returns 5 bytes. The document is a scan of five pages.",
+  "read_method": "pages rendered to images and read from the pixels",
+  "read_at": "2027-01-01T11:11:33",
+  "read_at_note": "this is the time the record was written, not the time of the fetch",
+  "status": "refused: the document is the liquidator's report, not financial statements - no balance sheet and no cash-flow statement, so no ROCE and no FCF",
+  "yield": {
+   "roce_pct": null,
+   "roe_pct": null,
+   "fcf": null,
+   "roce_note": "refused: the document is the liquidator's report to the general assembly, not financial statements - no balance sheet, so no capital employed",
+   "fcf_note": "refused: no cash-flow statement in the document",
+   "unit": null,
+   "unit_note": "no figure in this block: the document was refused before any unit was read; its tables are headed القيمة بالألف جنيه, but nothing in this block carries a number"
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json",
+  "basis": null,
+  "basis_note": "NOT APPLICABLE: the document at this address is not financial statements, so it has no consolidated or standalone basis",
+  "emphasis_matters": [],
+  "audit_basis_read": null
+ },
+ "RAYA": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "RAYA HOLDING COMPANY FOR FINANCIAL INVESTMENTS (S.A.E), consolidated",
+  "source_url": "https://foudalens.com/disclosures/RAYA.CA/financial_statement/2026-11-12_297597_2.pdf",
+  "pdf_path": "/workspace/statements137/RAYA.pdf",
+  "pdf_sha256": "96079bc15264d9dbb580241c807f66ae6e37458a07e23a65e67779890e94a3ae",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer at all: pdftotext returns 45 bytes. English translation of an Arabic original, scanned; figures read from rendered pages.",
+  "read_method": "pages rendered to images and every figure read from the pixels at 200 dpi",
+  "read_at": "2027-01-01T11:13:00",
+  "read_at_note": "this is the time the record was written, not the time of the fetch",
+  "status": "read: ROCE 19.8%, FCF 213,959,881",
+  "yield": {
+   "roce_pct": 19.8,
+   "roe_pct": null,
+   "fcf": 213959881,
+   "roce_note": null,
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json",
+  "basis": "consolidated",
+  "basis_note": "consolidated: the statement's own title says so, as recorded in this shard",
+  "emphasis_matters": [],
+  "audit_basis_read": null
+ },
+ "RKAZ": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "شركة ركاز القابضة للإستثمارات المالية ش.م.م (Rokaz Holding for Financial Investments), formerly بورسعيد للتنمية الزراعية والمقاولات",
+  "source_url": "https://foudalens.com/disclosures/RKAZ.CA/financial_statement/2026-11-01_346499_n3d1d5a6e66.pdf",
+  "pdf_path": "/workspace/statements137/RKAZ.pdf",
+  "pdf_sha256": "b3c3dfa5a08bc50faa65f0a015ce1757c9fa2097d87ff7d8c720672c29e4b64c",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer: pdftotext returns 26 bytes; the filing is a scan and every figure was read from the rendered page.",
+  "read_method": "pages rendered and cropped at 400 dpi; every figure read from the pixels",
+  "read_at": "2027-01-01T11:15:48",
+  "read_at_note": "this is the time the record was written, not the time of the fetch",
+  "status": "read: ROCE -5.7% (constructed, no operating profit line printed), FCF -1,932,097",
+  "yield": {
+   "roce_pct": -5.7,
+   "roe_pct": null,
+   "fcf": -1932097,
+   "roce_note": "constructed: the statement prints no operating profit line, so the numerator is profit before tax (1,331,723) plus the lease finance cost 171,563",
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
+  },
+  "basis": null,
+  "basis_note": "the statement's own title says neither المجمعة nor المستقلة: the pages are headed قائمة المركز المالي and قائمة الدخل with no consolidated or separate qualifier, and no non-controlling interest line appears. Basis not stated, so it is recorded as null rather than inferred.",
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json",
+  "emphasis_matters": [],
+  "audit_basis_read": null
+ },
+ "ROTO": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "شركة رواد السياحة \"الرواد\" (شركة مساهمة مصرية) - Rowad Tourism, consolidated",
+  "source_url": "https://foudalens.com/disclosures/ROTO.CA/financial_statement/2026-11-30_298773_1.pdf",
+  "pdf_path": "/workspace/statements137/ROTO.pdf",
+  "pdf_sha256": "ab8f3d687b45ee322e7f3056a9dc10916946f98bd174c8e0d0b4549b29051af5",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "pdftotext returns 445 bytes of a broken Arabic encoding layer with the digits out of order; it was not used for any figure, and every figure was read from the rendered page.",
+  "read_method": "pages rendered and cropped at 400 dpi; every figure read from the pixels",
+  "read_at": "2027-01-01T11:17:33",
+  "read_at_note": "this is the time the record was written, not the time of the fetch",
+  "status": "read: ROCE -2.9% (printed operating line adjusted for the finance cost charged inside it), FCF 2,169,193",
+  "yield": {
+   "roce_pct": -2.9,
+   "roe_pct": null,
+   "fcf": 2169193,
+   "roce_note": "the printed operating line (14,360,963) is struck after finance expenses of 5,069,428, so the numerator is (9,291,535); the printed line alone would give -4.4%",
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": "one scale throughout: every page is headed جنيه مصري"
+  },
+  "basis": "consolidated",
+  "basis_note": "the statement's own titles say المجمع / المجمعة on every page (قائمة المركز المالي المجمع, قائمة الأرباح او الخسائر المجمعة, قائمة التدفقات النقدية المجمعة) and a non-controlling interest of 100,730,638 appears in equity.",
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json",
+  "emphasis_matters": [],
+  "audit_basis_read": null
+ },
+ "RREI": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "شركة الاستثمار العقاري العربي - اليكو (شركة مساهمة مصرية) - Arab Real Estate Investment ALICO",
+  "source_url": "https://foudalens.com/disclosures/RREI.CA/financial_statement/2026-11-15_297789_1.pdf",
+  "pdf_path": "/workspace/statements137/RREI.pdf",
+  "pdf_sha256": "3ea4da389e989801726d47f50856f460f7caffcfe8778a781fa5c1978516daff",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer: pdftotext returns 36 bytes; the filing is a scan and every figure was read from the rendered page.",
+  "read_method": "pages rendered and cropped at 400 dpi; every figure read from the pixels",
+  "read_at": "2027-01-01T11:18:40",
+  "read_at_note": "this is the time the record was written, not the time of the fetch",
+  "status": "read: ROCE 13.0% (5.2% excluding the fair-value gain), FCF 2,768,130",
+  "yield": {
+   "roce_pct": 13.0,
+   "roe_pct": null,
+   "fcf": 2768130,
+   "roce_note": "no operating profit line is printed; the numerator is profit before tax 56,206,572, which includes 33,810,479 of fair-value revaluation gains - excluding them the same capital employed gives 5.2%",
+   "fcf_note": null,
+   "unit": "EGP",
+   "unit_note": null
+  },
+  "basis": null,
+  "basis_note": "the statement's own titles say neither المجمعة nor المستقلة: every page is headed المركز المالي / قائمة الدخل / قائمة التدفقات النقدية with no qualifier, and there is no non-controlling interest. What the pages do show is investments in sister companies carried at 89,578,115 unchanged and not consolidated, which reads as separate statements, but the document does not say so and it is recorded as null rather than inferred.",
+  "audit_opinion": "unqualified",
+  "going_concern": false,
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json",
+  "shares_printed": null,
+  "par_value": null,
+  "paid_up_capital": 246400000,
+  "eps_printed": 0.187,
+  "emphasis_matters": [],
+  "audit_basis_read": true
+ },
+ "RUBX": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "شركة روبكس العالمية لتصنيع البلاستيك والأكريليك (ش.م.م) - Rubex International for Plastic and Acrylic Manufacturing",
+  "source_url": "https://foudalens.com/disclosures/RUBX.CA/financial_statement/2026-11-16_297858_1.pdf",
+  "pdf_path": "/workspace/statements137/RUBX.pdf",
+  "pdf_sha256": "147e26234967ec0c66b34b92554623a91af3b695666892d663b83d2254878c27",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer: the filing is a scan and every figure was read from the rendered page.",
+  "read_method": "pages rendered and cropped at 400 dpi, conclusion band re-read at 400 dpi",
+  "read_at": "2027-01-01T11:20:41",
+  "read_at_note": "time the record was written, not the time of the fetch",
+  "status": "read: ROCE 3.3%, FCF -52,086,171",
+  "yield": {
+   "roce_pct": 3.3,
+   "roe_pct": null,
+   "fcf": -52086171,
+   "roce_note": "operating profit 6,862,130 as printed (صافي ربح النشاط); capital employed includes 89,433,498 received toward a capital increase, without which the ratio is 5.7%; nine months, not annualised",
+   "fcf_note": "after 13,163,929 of finance interest paid and 292,902 of lease interest, both inside operating activities",
+   "unit": "EGP",
+   "unit_note": null
+  },
+  "basis": null,
+  "basis_note": "not stated: the title page and every page heading read القوائم المالية الدورية عن الفترة المالية المنتهية في 30 سبتمبر 2026 with no المجمعة or المستقلة, and the statement of financial position carries no non-controlling interest line. Recorded as null, not inferred from the absence of NCI.",
+  "audit_opinion": "qualified",
+  "going_concern": false,
+  "shares_printed": 57579946,
+  "par_value": 2.5,
+  "paid_up_capital": 153799865,
+  "eps_printed": -0.175,
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json",
+  "emphasis_matters": [],
+  "audit_basis_read": true
+ },
+ "SCEM": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "Sinai Cement Company S.A.E (شركة أسمنت سيناء)",
+  "source_url": "https://foudalens.com/disclosures/SCEM.CA/financial_statement/2026-11-16_297899_1.pdf",
+  "pdf_path": "/workspace/statements137/SCEM.pdf",
+  "pdf_sha256": "eed89eae0a9fe2a0c8534d163c6ddd7bb743d60a0e555d357aacfe5848b77187",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer: the filing is a copier scan (VersaLink B7030), 34 pages; every figure was read from the rendered page.",
+  "read_method": "page map at 150 dpi; balance sheet, profit or loss, cash flows and the review conclusion rendered and cropped at 400 dpi; every figure read from the pixels",
+  "read_at": "2027-01-01T11:23:05",
+  "read_at_note": "time the record was written, not the time of the fetch",
+  "status": "read: ROCE 33.6% (33.5% on the printed operating profit), FCF 1,587,505,692",
+  "yield": {
+   "roce_pct": 33.6,
+   "roe_pct": 31.8,
+   "fcf": 1587505692,
+   "roce_note": "operating profit is printed but struck after finance expenses of 8,422,641; EBIT 3,106,020,258 on capital employed 9,237,015,229 = 33.6%, or 33.5% on the printed operating profit alone. Nine months, not annualised; same period of 2025 earned 38.2%.",
+   "fcf_note": "2,171,758,004 operating cash flow less 48,637 fixed assets less 584,203,675 construction works in progress; interest received (investing) and finance expense paid (financing) are both outside, so this is before interest on both sides",
+   "unit": "EGP",
+   "unit_note": "nine-month figures, not annualised"
+  },
+  "basis": "separate interim",
+  "basis_note": "the titles are explicit and consistent on every page: Separate Interim Statement of Financial Position / Separate Interim Statement of Profit or Loss / Separate Interim Statement of Cash Flows, and note 1 describes the company alone. Prepared in accordance with Egyptian Accounting Standards per the auditor's report.",
+  "audit_opinion": "unqualified",
+  "going_concern": false,
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json",
+  "shares_printed": 260812477,
+  "par_value": 10,
+  "paid_up_capital": 2608124770,
+  "eps_printed": 10.75,
+  "emphasis_matters": [],
+  "audit_basis_read": true
+ },
+ "SCFM": {
+  "period": "2026-09-30",
+  "period_label": "three months ended 30 September 2026 (Q1 of FY ending 30 June 2027)",
+  "issuer_as_printed": "شركة مطاحن ومخابز جنوب القاهرة والجيزة",
+  "source_url": "https://foudalens.com/disclosures/SCFM.CA/financial_statement/2026-11-15_297780_1.pdf",
+  "pdf_path": "/workspace/statements137/SCFM.pdf",
+  "pdf_sha256": "60e36a14c777eaa36c2dbe467c1808fc641b6b2d854e69ae1c72ce266ac33293",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer: scanned filing, 28 pages; every figure read from the rendered page. Statements printed in thousands of pounds.",
+  "read_method": "page map at 150 dpi; statements at 450 dpi; every figure read from the pixels",
+  "read_at": "2027-01-01T11:26:43",
+  "read_at_note": "time the record was written, not the time of the fetch",
+  "status": "read, qualified, four named open items: ROCE 25.2% (5.8% excluding other income), FCF -43,535,000",
+  "yield": {
+   "roce_pct": 25.2,
+   "roe_pct": 27.0,
+   "fcf": -43535,
+   "roce_note": "no operating profit line; numerator is profit before tax 29,499, of which 22,665 is other income not yet broken down - excluding it the same capital employed gives 5.8%. All figures in the statement's own unit, EGP thousands",
+   "fcf_note": "operating cash flow -43,535, no capex this quarter, so FCF equals the operating outflow (EGP thousands as printed); the direct-method flows are out of scale with the profit or loss, see the record's open items",
+   "unit": "EGP thousands",
+   "unit_note": "printed in EGP thousands; stored as printed, the CARD renders EGP by multiplying by 1,000. Quarterly figures, not annualised"
+  },
+  "basis": "separate",
+  "basis_note": "the profit or loss is titled قائمة الدخل المنفردة and the balance sheet carries no consolidation qualifier; there is no non-controlling interest.",
+  "audit_opinion": "qualified",
+  "going_concern": false,
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json",
+  "shares_printed": null,
+  "par_value": null,
+  "paid_up_capital": 30000,
+  "eps_printed": null,
+  "emphasis_matters": [
+   "paid-up capital 30,000,000 against the 100,000,000 minimum under article 7(6) as amended by FRA decision 23 of 2024; regularisation not completed"
+  ],
+  "audit_basis_read": false,
+  "share_unit_note": "paid-up capital as printed, in EGP thousands"
+ },
+ "SCTS": {
+  "period": "2026-05-31",
+  "period_label": "nine months ended 31 May 2026",
+  "issuer_as_printed": "Suez Canal For Technology Settling (S.A.E) - قناة السويس لتوطين التكنولوجيا",
+  "source_url": "https://foudalens.com/disclosures/SCTS.CA/financial_statement/2026-07-12_340888_na77f2da81e.pdf",
+  "pdf_path": "/workspace/statements137/SCTS.pdf",
+  "pdf_sha256": "96a019e2f31eecf48b33ff9e2d078d5a99fb5cb490cd54ef7f2ff6913921e650",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer: copier scan of the English translation, 33 pages; every figure read from the rendered page. Printed in thousands of pounds.",
+  "read_method": "page map at 150 dpi; statements and the review conclusion at 400 dpi; every figure read from the pixels",
+  "read_at": "2027-01-01T11:27:51",
+  "read_at_note": "time the record was written, not the time of the fetch",
+  "status": "read: ROCE 45.3% (44.5% excluding capital gains), FCF 1,025,768,000",
+  "yield": {
+   "roce_pct": 45.3,
+   "roe_pct": 45.0,
+   "fcf": 1025768,
+   "roce_note": "printed net operating profit 1,881,905 on capital employed 4,154,248 (EGP thousands as printed); excluding 31,500 of capital gains inside it, 44.5%. Nine months, not annualised; prior-year same period 41.5%",
+   "fcf_note": "operating cash flow 1,090,311 less 64,543 for fixed assets and projects under construction (EGP thousands as printed); sale proceeds not netted; finance income 338,549 is outside on both sides",
+   "unit": "EGP thousands",
+   "unit_note": "printed in EGP thousands; stored as printed, the CARD renders EGP by multiplying by 1,000. Nine-month figures, not annualised"
+  },
+  "basis": "consolidated",
+  "basis_note": "every statement is titled Consolidated Interim ... and the balance sheet carries non-controlling interest of 9,495 thousand, so the consolidation is explicit. This is an English translation: the foot of each page says it is a translation of the original Arabic and that the Arabic prevails in case of discrepancy.",
+  "audit_opinion": "unqualified",
+  "going_concern": false,
+  "emphasis_matters": [],
+  "audit_basis_read": true,
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json",
+  "shares_printed": null,
+  "par_value": null,
+  "paid_up_capital": 909000,
+  "eps_printed": null,
+  "period_end_note": "THE FIGURE IS NOT COMPARABLE WITH A 30 SEPTEMBER PEER WITHOUT ITS DATE: the financial year ends 31 August, so this is a nine-month period to 31 May 2026, not to 30 September. Any peer table that prints this ROCE or FCF beside September codes is comparing different windows; the period end must travel with the number.",
+  "share_unit_note": "paid-up capital as printed, in EGP thousands"
  }
 }

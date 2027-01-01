@@ -4395,7 +4395,7 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:24:59"
+   "filled_at": "2027-01-01T11:32:56"
   },
   "period": "2026-09-30",
   "period_ar": "9M 2026",
@@ -4433,7 +4433,7 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:24:59"
+   "filled_at": "2027-01-01T11:32:56"
   },
   "period": "2026-09-30",
   "period_ar": "9M 2026",
@@ -4733,5 +4733,176 @@
    "base": 50863279,
    "prior": -7.52
   }
+ },
+ "PRMH": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "PRMH",
+   "read_at": "2027-01-01T11:10:08",
+   "joined_at": "2027-01-01T11:32:52",
+   "read_method": "pages rendered to images and every figure read from the pixels",
+   "source_url": "https://foudalens.com/disclosures/PRMH.CA/financial_statement/2026-11-16_298005_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "4520ed9f3dedc99972c1123585518d9aebf0b8de8f5075dc755073a386856f97",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": null
+  },
+  "period": "2026-09-30",
+  "period_ar": "nine months ended 30 September 2026",
+  "statement_source": "https://foudalens.com/disclosures/PRMH.CA/financial_statement/2026-11-16_298005_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 14.1,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -21224220,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "RKAZ": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "RKAZ",
+   "read_at": "2027-01-01T11:15:48",
+   "joined_at": "2027-01-01T11:32:52",
+   "read_method": "pages rendered and cropped at 400 dpi; every figure read from the pixels",
+   "source_url": "https://foudalens.com/disclosures/RKAZ.CA/financial_statement/2026-11-01_346499_n3d1d5a6e66.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "b3c3dfa5a08bc50faa65f0a015ce1757c9fa2097d87ff7d8c720672c29e4b64c",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": null
+  },
+  "period": "2026-09-30",
+  "period_ar": "nine months ended 30 September 2026",
+  "statement_source": "https://foudalens.com/disclosures/RKAZ.CA/financial_statement/2026-11-01_346499_n3d1d5a6e66.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": -5.7,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -1932097,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "RREI": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "RREI",
+   "read_at": "2027-01-01T11:18:40",
+   "joined_at": "2027-01-01T11:32:52",
+   "read_method": "pages rendered and cropped at 400 dpi; every figure read from the pixels",
+   "source_url": "https://foudalens.com/disclosures/RREI.CA/financial_statement/2026-11-15_297789_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "3ea4da389e989801726d47f50856f460f7caffcfe8778a781fa5c1978516daff",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": null
+  },
+  "period": "2026-09-30",
+  "period_ar": "nine months ended 30 September 2026",
+  "statement_source": "https://foudalens.com/disclosures/RREI.CA/financial_statement/2026-11-15_297789_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 13.0,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 2768130,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "RUBX": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "RUBX",
+   "read_at": "2027-01-01T11:20:41",
+   "joined_at": "2027-01-01T11:32:52",
+   "read_method": "pages rendered and cropped at 400 dpi, conclusion band re-read at 400 dpi",
+   "source_url": "https://foudalens.com/disclosures/RUBX.CA/financial_statement/2026-11-16_297858_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "147e26234967ec0c66b34b92554623a91af3b695666892d663b83d2254878c27",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": null
+  },
+  "period": "2026-09-30",
+  "period_ar": "nine months ended 30 September 2026",
+  "statement_source": "https://foudalens.com/disclosures/RUBX.CA/financial_statement/2026-11-16_297858_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 3.3,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -52086171,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "SCFM": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "SCFM",
+   "read_at": "2027-01-01T11:26:43",
+   "joined_at": "2027-01-01T11:32:52",
+   "read_method": "page map at 150 dpi; statements at 450 dpi; every figure read from the pixels",
+   "source_url": "https://foudalens.com/disclosures/SCFM.CA/financial_statement/2026-11-15_297780_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "60e36a14c777eaa36c2dbe467c1808fc641b6b2d854e69ae1c72ce266ac33293",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "printed in EGP thousands; stored as printed, the CARD renders EGP by multiplying by 1,000. Quarterly figures, not annualised"
+  },
+  "period": "2026-09-30",
+  "period_ar": "three months ended 30 September 2026 (Q1 of FY ending 30 June 2027)",
+  "statement_source": "https://foudalens.com/disclosures/SCFM.CA/financial_statement/2026-11-15_297780_1.pdf",
+  "statement_date": null,
+  "basis": "separate",
+  "roce": {
+   "value": 25.2,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -43535,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP thousands"
  }
 }

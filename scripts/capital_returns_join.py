@@ -328,6 +328,9 @@ def main():
                 findings.append({'code': code, 'manifest': mpath, 'why': 'one side has no figure for this limb, so the '
                                  'two cannot be compared', 'record_limb': limb,
                                  'reader_limb': 'roce' if roce is not None else ('roe' if roe is not None else None)})
+            elif not isinstance(cur.get('value'), (int, float)) or not isinstance(want, (int, float)):
+                findings.append({'code': code, 'manifest': mpath, 'why': 'a figure on one side is not a number',
+                                 'limb': limb, 'record_value': cur.get('value'), 'reader_value': want})
             elif round(float(cur.get('value')), 2) != round(float(want), 2):
                 findings.append({'code': code, 'manifest': mpath, 'why': 'the record and the reader disagree',
                                  'limb': limb, 'record_value': cur.get('value'), 'reader_value': want,
