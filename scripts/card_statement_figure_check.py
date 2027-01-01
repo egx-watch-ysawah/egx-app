@@ -38,6 +38,7 @@ suite tested the branch and not the invocation:
                                                            never green, and the workflow must not be able to say it is.
 """
 import json
+import re
 import os
 import subprocess
 import sys
@@ -204,6 +205,75 @@ def layer_language(path):
     return 'ar' if arabic / letters > 0.05 else 'en'
 
 
+
+# DOES THE LAYER TIE? (main, 1 January 2027, from QNBE.) An Excel-generated English layer passed both language arms and was
+# still wrong: its rows were out of order and two deferred-tax figures sat in each other's columns, which left a
+# 207,475,931 hole in total liabilities. A recompute from that layer produces a confident wrong number, and the check would
+# have reported it as a FINDING against a card that was right. So a layer is usable only where it reproduces the
+# statement's own printed subtotals - a figure is accepted where it ties, and nowhere else. This is not a language
+# question; it is the same rule we already apply to scans, one level up.
+ASSETS = ('إجمالي الأصول', 'اجمالي الاصول', 'total assets')
+LIABS = ('إجمالي الالتزامات', 'اجمالي الالتزامات', 'total liabilities')
+EQUITY = ('إجمالي حقوق الملكية', 'حقوق الملكية', 'total equity')
+L_AND_E = ('إجمالي الالتزامات وحقوق الملكية', 'الالتزامات وحقوق الملكية', 'total liabilities and equity',
+           'total equity and liabilities')
+
+
+def _num(tok):
+    tok = tok.replace(',', '').replace('\u066c', '').replace('\u066b', '.').strip()
+    try:
+        return float(tok)
+    except Exception:
+        return None
+
+
+def _after(line, labels):
+    """The first number printed on a line that carries one of these labels, or None."""
+    low = line.lower()
+    if not any(l.lower() in low for l in labels):
+        return None
+    best = None
+    for m in re.finditer(r'\(?-?[0-9][0-9,\.]*\)?', line):
+        v = _num(m.group(0).strip('()'))
+        if v is None:
+            continue
+        if abs(v) >= 1000:            # a subtotal is a big number; a column index or a note number is not
+            best = v if best is None else best
+    return best
+
+
+def layer_ties(path):
+    """(True, '') when the layer reproduces a printed subtotal, else (False, reason)."""
+    try:
+        text = open(path, encoding='utf-8', errors='replace').read()
+    except Exception as e:
+        return False, 'the text file could not be read (%s)' % e
+    lines = text.splitlines()
+    assets = liabs = equity = le = None
+    for ln in lines:
+        if assets is None:
+            assets = _after(ln, ASSETS)
+        if le is None:
+            le = _after(ln, L_AND_E)
+        if liabs is None:
+            liabs = _after(ln, LIABS)
+        if equity is None:
+            equity = _after(ln, EQUITY)
+    checks = []
+    if assets is not None and le is not None:
+        checks.append(('assets = liabilities and equity', assets, le))
+    if assets is not None and liabs is not None and equity is not None:
+        checks.append(('assets = liabilities + equity', assets, liabs + equity))
+    if not checks:
+        return False, "the layer prints no subtotal the check can reproduce (assets, liabilities, equity)"
+    for name, lhs, rhs in checks:
+        if lhs and abs(lhs - rhs) <= max(1.0, abs(lhs) * 0.001):
+            return True, ''
+    name, lhs, rhs = checks[0]
+    return False, ('the layer does not reproduce the statement\'s own totals: %s prints %s against %s'
+                   % (name, '{:,.0f}'.format(lhs), '{:,.0f}'.format(rhs)))
+
+
 def main(argv):
     args = argv[1:]
     if '--selftest' in args:
@@ -260,9 +330,18 @@ def main(argv):
         return 2
 
     findings, checked, could_not, not_verifiable, promised = [], 0, [], [], []
-    layer_differs, refused, no_record = [], [], []
+    layer_differs, refused, no_record, layer_unusable = [], [], [], []
     for code, statement, layer in jobs:
         record = load_record(root, code)
+        # THE FOURTH VERDICT COMES FIRST (main, 1 January 2027). Order: does the layer tie? If it does not, the code is not
+        # independently verifiable and neither the recompute nor its disagreement means anything - a layer that transposed
+        # two columns would otherwise refuse or accuse with equal confidence. Only then does the language decide which arm
+        # an agreement or a disagreement lands in, and a code with no layer at all is unverifiable for its own reason.
+        if statement and os.path.isfile(statement):
+            ties, why = layer_ties(statement)
+            if not ties:
+                layer_unusable.append('%s: %s' % (code, why))
+                continue
         if opts['--reader-json']:
             reader = json.load(open(opts['--reader-json'], encoding='utf-8'))
             err = None
@@ -329,18 +408,23 @@ def main(argv):
     if no_record:
         print('NO-RECORD %d code(s) - a statement was read and the code has no capital-returns record, so no card figure '
               'exists to compare it against: %s' % (len(no_record), ' '.join(no_record)))
+    if layer_unusable:
+        print('LAYER-DOES-NOT-TIE %d code(s) - the text layer does not reproduce the statement\'s own printed subtotals, so a '
+              'recompute from it would produce a confident wrong number and the layer is not usable: %s'
+              % (len(layer_unusable), ' | '.join(layer_unusable)))
     if not_verifiable:
         print('NOT-INDEPENDENTLY-VERIFIABLE %d code(s) - the statement is a scan with no text layer, so the figure was read '
               'from pixels by a person and no program can recompute it: %s'
               % (len(not_verifiable), ' '.join(not_verifiable)))
-    print('statement figure check: %d compared clean, %d finding(s), %d layer-differs, %d no record to compare against, '
-          '%d not independently verifiable, %d refused, %d could not run'
-          % (checked, len(findings), len(layer_differs), len(no_record), len(not_verifiable), len(refused),
-             len(could_not) + len(promised)))
-    total = checked + len(layer_differs) + len(no_record) + len(not_verifiable) + len(refused)
+    print('statement figure check: %d compared clean, %d finding(s), %d layer-differs, %d layer-does-not-tie, %d no record '
+          'to compare against, %d not independently verifiable, %d refused, %d could not run'
+          % (checked, len(findings), len(layer_differs), len(layer_unusable), len(no_record), len(not_verifiable),
+             len(refused), len(could_not) + len(promised)))
+    total = checked + len(layer_differs) + len(layer_unusable) + len(no_record) + len(not_verifiable) + len(refused)
     if total != len(jobs):
-        print('POPULATION DOES NOT ADD UP: %d compared + %d layer-differs + %d not-verifiable + %d refused = %d, against '
-              '%d code(s) in the manifest' % (checked, len(layer_differs), len(not_verifiable), len(refused), total, len(jobs)))
+        print('POPULATION DOES NOT ADD UP: %d compared + %d layer-differs + %d layer-does-not-tie + %d not-verifiable + '
+              '%d refused = %d, against %d code(s) in the manifest'
+              % (checked, len(layer_differs), len(layer_unusable), len(not_verifiable), len(refused), total, len(jobs)))
     if as_json:
         print(json.dumps({'checked': checked, 'findings': [{'kind': k, 'message': m} for k, m in findings],
                           'could_not_run': could_not}, ensure_ascii=False, indent=1))
