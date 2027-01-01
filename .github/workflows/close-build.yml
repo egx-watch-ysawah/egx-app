@@ -265,6 +265,19 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
         run: INDEX_CLOSE_PASS=1 python3 scripts/egx30_level.py
+      # THE HISTORY APPEND, PRINTED EVERY BUILD BEFORE IT CAN BITE (main, 1 January 2027). egx30_history.json is the only
+      # record of past EGX30 closes a 5-session comparison can be computed against, and it was a single backfill: without
+      # an append it stops on the day it was built and every later comparison reaches past a missing session without
+      # saying so. This step shows what the append would do with the level 4b just wrote - appended, already stored, or one
+      # of its refusals with the numbers it compared - and it cannot fail, because a stale history must be visible in the
+      # log without holding the session's prices back. The gating append is 6b1, after the data is committed.
+      - name: 4b1. What the EGX30 history append would do (dry run; prints, never fails the build)
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: |
+          S="${{ steps.gate.outputs.session }}"
+          python3 scripts/egx30_history_append.py --dry-run --session "$S" \
+            || echo "::warning::the EGX30 history append would refuse this session (the line above names the rule); step 6b1 fails the run after the data is committed"
       - name: 4c. Peer multiples after the close (pull the TradingView scan, record the reprice plan)
         if: steps.gate.outputs.run == 'true'
         run: python3 scripts/peer_pull_status.py "$PWD" --session "${{ steps.gate.outputs.session }}"   # fails the run when the scan is not the expected session's, so yesterday's peer multiples are never carried forward silently; writes fairvalue/peer_pull_status.json
@@ -673,6 +686,31 @@ jobs:
           if [ "${{ steps.signals.outcome }}" = success ]; then git add signals_live_ledger.json signals_prelim.json signals_votes_intraday.json signals_provisional.json signals_tab.json 2>/dev/null || true; else echo "signals held out of the data commit (signals_gen outcome: ${{ steps.signals.outcome }})"; fi
           git diff --cached --quiet && { echo "nothing changed in the data"; exit 0; }
           git commit -q -m "data: close build $S"
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
+          echo "push failed 3 times"; exit 1
+      # THE INDEX HISTORY MUST NOT GO STALE QUIETLY (main, 1 January 2027). The append reads the level 4b wrote, adds one
+      # keyed date to egx30_history.json, and commits it alone. "Nothing to do" (the session is already stored) is a pass,
+      # because that is what a rerun and the analysis pass look like. Every other exit is a refusal - a mid-session tick, a
+      # level file on a different session than this run is building, a Friday or Saturday, a bad level, a jump over 12% -
+      # and fails the run.
+      # WHY HERE AND NOT BEFORE 6b: a refusal must be loud, but it must not withhold the session's prices. This repo already
+      # holds that a card assertion cannot hold the data back; an index read that step 4b itself only warns about would be a
+      # worse reason to hold it. So the run goes red here, after the data is pushed, and the failure issue at the end names
+      # this step. The level file cannot supply a past session, so a backfill run skips the append rather than refusing.
+      - name: 6b1. Append this session's close to the EGX30 history (a refusal fails the run; "nothing to do" passes)
+        id: egx30_hist
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' && steps.commit_data.outcome == 'success' }}
+        run: |
+          S="${{ steps.gate.outputs.session }}"
+          if [ -n "${{ inputs.session }}" ]; then
+            echo "backfill run for ${{ inputs.session }}: egx30_level.json describes the live session, so it cannot supply a past one; the append is skipped"
+            exit 0
+          fi
+          python3 scripts/egx30_history_append.py --session "$S"
+          git config user.name egx-bot && git config user.email egx-bot@users.noreply.github.com
+          git add egx30_history.json
+          git diff --cached --quiet && { echo "EGX30 history unchanged"; exit 0; }
+          git commit -q -m "index history: $S" -- egx30_history.json
           for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
           echo "push failed 3 times"; exit 1
       # Three gates for the three derived files 6b may have held back. They run after the data commit on purpose:
