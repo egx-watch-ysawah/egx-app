@@ -1,5 +1,6 @@
 {
- "note": "undefined-name errors present when this check was added, 1 January 2027; each one waits for a decision, and any name not listed here fails the check",
+ "note": "type errors present when this check was added, 1 January 2027; the ceiling may not rise, a new error fails the check, and the count comes down by class",
+ "ceiling": 70,
  "entries": [
   {
    "file": "extras.tsx",

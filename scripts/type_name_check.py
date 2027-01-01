@@ -52,19 +52,33 @@ def main():
         if m:
             found.append({'file': m.group(1), 'line': int(m.group(2)), 'code': m.group(4), 'message': m.group(5)})
     if '--update' in sys.argv:
-        json.dump({'note': 'undefined-name errors present when this check was added, 1 January 2027; each one waits for a '
-                           'decision, and any name not listed here fails the check',
-                   'entries': found}, open(BASELINE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        json.dump({'note': 'type errors present when this check was added, 1 January 2027; the ceiling may not rise, a new '
+                           'error fails the check, and the count comes down by class',
+                   'ceiling': len(found), 'entries': found},
+                  open(BASELINE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print('type_name_check: baseline written with %d entr(ies)' % len(found))
         return 0
     try:
         known = json.load(open(BASELINE, encoding='utf-8'))['entries']
     except Exception:
         known = []
+    # THE BASELINE MAY NOT RISE (main, 1 January 2027). A list of known errors that can grow is a debt being rolled over;
+    # one that can only stay the same or shrink is a debt being paid. The ceiling is the count on the day the check was
+    # written, and bringing it down by class is the work - a new error is refused even if the total would still fit under
+    # the ceiling, because the ceiling is a floor under the standard, not a budget to spend.
+    ceiling = None
+    try:
+        ceiling = json.load(open(BASELINE, encoding='utf-8')).get('ceiling')
+    except Exception:
+        pass
+    if ceiling is not None and len(found) > ceiling:
+        print('type_name_check: %d error(s) against a ceiling of %d - the baseline may not rise' % (len(found), ceiling))
+        return 1
     key = lambda e: (e['file'], e['message'])
     known_keys = {key(e) for e in known}
     new = [e for e in found if key(e) not in known_keys]
-    print('type_name_check: %d error(s) from tsc, %d in the baseline, %d new' % (len(found), len(found) - len(new), len(new)))
+    print('type_name_check: %d error(s) from tsc (ceiling %s), %d in the baseline, %d new'
+          % (len(found), ceiling, len(found) - len(new), len(new)))
     for e in new:
         print('  %s(%d): %s %s' % (e['file'], e['line'], e['code'], e['message']))
     if new:
