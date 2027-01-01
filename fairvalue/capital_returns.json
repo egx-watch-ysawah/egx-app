@@ -3864,7 +3864,9 @@
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "prior_cleared_at": "2027-01-01T11:31:00",
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3876,9 +3878,7 @@
    "reason_ar": "",
    "numerator": 1432065396,
    "base": 4516349067,
-   "prior_held": 29.58,
-   "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior": 29.58
   },
   "fcf": {
    "value": -512701435,
@@ -3909,7 +3909,9 @@
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "prior_cleared_at": "2027-01-01T11:31:00",
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3920,9 +3922,7 @@
    "reason_ar": "",
    "numerator": -7248325,
    "base": 96416593,
-   "prior_held": -4.87,
-   "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior": -4.87
   },
   "fcf": {
    "value": -15082798,
@@ -3998,7 +3998,9 @@
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "prior_cleared_at": "2027-01-01T11:31:00",
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4010,9 +4012,7 @@
    "reason_ar": "",
    "numerator": 57555325,
    "base": 568715662,
-   "prior_held": 19.93,
-   "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior": 19.93
   },
   "fcf": {
    "value": 37354753,
@@ -4087,7 +4087,9 @@
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "prior_cleared_at": "2027-01-01T11:31:00",
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4098,9 +4100,7 @@
    "reason_ar": "",
    "numerator": 2479149519,
    "base": 14872503418,
-   "prior_held": 5.58,
-   "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior": 5.58
   },
   "fcf": {
    "value": -240423637,
@@ -4176,7 +4176,9 @@
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "prior_cleared_at": "2027-01-01T11:31:00",
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4187,9 +4189,7 @@
    "reason_ar": "",
    "numerator": 2376408,
    "base": 40695623,
-   "prior_held": 2.47,
-   "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior": 2.47
   },
   "fcf": {
    "value": -2314181,
@@ -4263,7 +4263,9 @@
    "filled_at": "2027-01-01T11:17:46",
    "corrected_at": "2027-01-01T11:22:00",
    "corrected_reason": "base was changed by the reader to make the tie close rather than re-read at 600dpi; the components now on the record are the printed ones (total liabilities + total equity - current liabilities)",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "prior_cleared_at": "2027-01-01T11:31:00",
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4275,9 +4277,7 @@
    "base": 913580953,
    "reason_ar": "",
    "base_note_ar": "إجمالي الالتزامات ٢٬٦٦٧٬٩٦٨٬٦٦٩ + إجمالي حقوق الملكية ٧٦٨٬٨٨١٬٧٩٧ = ٣٬٤٣٦٬٨٥٠٬٤٦٦، ناقص الالتزامات المتداولة ٢٬٥٢٣٬٢٦٩٬٥١٣ = ٩١٣٬٥٨٠٬٩٥٣. الرقم القديم ٩١٢٬٦١٠٬٩٥٣ كان اتظبط عشان الحساب يمشي، مش لأنه مقروء من الصفحة.",
-   "prior_held": 63.53,
-   "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior": 63.53
   },
   "fcf": {
    "value": -194650027,
@@ -4352,7 +4352,9 @@
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "prior_cleared_at": "2027-01-01T11:31:00",
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4363,9 +4365,7 @@
    "reason_ar": "",
    "numerator": 212865587,
    "base": 954260775,
-   "prior_held": 36.56,
-   "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior": 36.56
   },
   "fcf": {
    "value": 20226078,
@@ -4465,7 +4465,9 @@
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "prior_cleared_at": "2027-01-01T11:31:00",
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4477,9 +4479,7 @@
    "reason_ar": "",
    "numerator": 1136131988,
    "base": 6095359595,
-   "prior_held": 24.0,
-   "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior": 24.0
   },
   "fcf": {
    "value": 722776560,
@@ -4546,7 +4546,9 @@
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "prior_cleared_at": "2027-01-01T11:31:00",
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4557,9 +4559,7 @@
    "reason_ar": "",
    "numerator": -639675000,
    "base": 6785140000,
-   "prior_held": 3.19,
-   "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior": 3.19
   },
   "fcf": {
    "value": -376655.0,
@@ -4588,7 +4588,9 @@
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "prior_cleared_at": "2027-01-01T11:31:00",
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4599,9 +4601,7 @@
    "reason_ar": "",
    "numerator": 3203790697,
    "base": 19406718712,
-   "prior_held": 32.27,
-   "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior": 32.27
   },
   "fcf": {
    "value": 213959881,
@@ -4632,7 +4632,9 @@
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "prior_cleared_at": "2027-01-01T11:31:00",
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4643,9 +4645,7 @@
    "reason_ar": "",
    "numerator": 3109249874,
    "base": 9228060722,
-   "prior_held": 36.88,
-   "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior": 36.88
   },
   "fcf": {
    "value": 1587485102,
@@ -4674,7 +4674,9 @@
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "prior_cleared_at": "2027-01-01T11:31:00",
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4685,9 +4687,7 @@
    "reason_ar": "",
    "numerator": 343384767,
    "base": 1453408886,
-   "prior_held": 26.78,
-   "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior": 26.78
   },
   "fcf": {
    "value": 354169951,
@@ -4718,7 +4718,9 @@
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "prior_cleared_at": "2027-01-01T11:31:00",
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4729,9 +4731,7 @@
    "reason_ar": "",
    "numerator": 4939374,
    "base": 50863279,
-   "prior_held": -7.52,
-   "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior": -7.52
   }
  }
 }
