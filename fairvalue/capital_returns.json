@@ -3099,5 +3099,1299 @@
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
   }
+ },
+ "EFIC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "EFIC",
+   "read_at": "2027-01-01",
+   "read_method": "image read off the rendered page",
+   "source_url": "https://foudalens.com/disclosures/EFIC.CA/financial_statement/2026-11-16_297867_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "de7d056706c06d4db17dbae286dc9a83494daeecb770c54fbc95a056cce41d11",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/EFIC.CA/financial_statement/2026-11-16_297867_1.pdf",
+  "statement_date": "2026-09-30",
+  "roce": {
+   "value": 24.6,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -881521459,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "EHDR": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "EHDR",
+   "read_at": "2027-01-01",
+   "read_method": "image read off the rendered page",
+   "source_url": "https://foudalens.com/disclosures/EHDR.CA/financial_statement/2026-11-08_297132_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "cd1a8109bd63eba21d3bfa9fece80fb35cbe014a5dd9088ca010de393718a7b9",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/EHDR.CA/financial_statement/2026-11-08_297132_1.pdf",
+  "statement_date": "2026-09-30",
+  "roce": {
+   "value": 9.2,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 90446980,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "EPCO": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "EPCO",
+   "read_at": "2027-01-01",
+   "read_method": "image read off the rendered page",
+   "source_url": "https://foudalens.com/disclosures/EPCO.CA/financial_statement/2026-11-15_297658_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "14fce3dd8e0eff2e03a7ea0db1132ad45703b5a587f2619a55ca449123da0b2b",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/EPCO.CA/financial_statement/2026-11-15_297658_1.pdf",
+  "statement_date": "2026-09-30",
+  "roce": {
+   "value": 3.5,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -2083341,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "FNAR": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "FNAR",
+   "read_at": "2027-01-01",
+   "read_method": "image read off the rendered page",
+   "source_url": "https://foudalens.com/disclosures/FNAR.CA/financial_statement/2026-11-15_297699_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "6e784ef754d42db5ec1a62d5faecb7f1b022cec507ee56471cbf78c9d8c1ea91",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/FNAR.CA/financial_statement/2026-11-15_297699_1.pdf",
+  "statement_date": "2026-09-30",
+  "roce": {
+   "value": 19.8,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -2172008,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "GBCO": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "GBCO",
+   "read_at": "2027-01-01",
+   "read_method": "image read off the rendered page",
+   "source_url": "https://foudalens.com/disclosures/GBCO.CA/financial_statement/2026-11-15_297669_3.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "0affb8045979edcdc705836d5aba04147209b5c337eb7fb1c58b4bf986dd6326",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/GBCO.CA/financial_statement/2026-11-15_297669_3.pdf",
+  "statement_date": "2026-09-30",
+  "roce": {
+   "value": 10.2,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 4707445,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP thousands"
+ },
+ "GIHD": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "GIHD",
+   "read_at": "2027-01-01",
+   "read_method": "image read off the rendered page",
+   "source_url": "https://foudalens.com/disclosures/GIHD.CA/financial_statement/2026-11-10_297254_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "e7de7b402856131c08ee7b1d585c0eb7bdbf9110d62bdbd6d08765aef66669a4",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/GIHD.CA/financial_statement/2026-11-10_297254_1.pdf",
+  "statement_date": "2026-09-30",
+  "roce": {
+   "value": 20.6,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -675886,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "GRCA": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "GRCA",
+   "read_at": "2027-01-01",
+   "read_method": "image read off the rendered page",
+   "source_url": "https://foudalens.com/disclosures/GRCA.CA/financial_statement/2026-11-16_297932_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "61f7cb9508318d7c2345d5819515d7bb763bfabd6715b8186481878c5cdd8855",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-04-01/2026-09-30",
+  "period_ar": "6M to 30 Sep 2026 (fiscal year ends 31 March)",
+  "statement_source": "https://foudalens.com/disclosures/GRCA.CA/financial_statement/2026-11-16_297932_1.pdf",
+  "statement_date": "2026-09-30",
+  "roce": {
+   "value": 0.7,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -158064,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "HDBK": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "HDBK",
+   "read_at": "2027-01-01",
+   "read_method": "text layer",
+   "source_url": "https://foudalens.com/disclosures/HDBK.CA/financial_statement/2026-11-11_297342_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "d04be46292328d2b6728bfebe5b48b6532a6c91139e527fbde932c5423ff1ad5",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/HDBK.CA/financial_statement/2026-11-11_297342_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "fcf": {
+   "value": 30039387616,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "ICFC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "ICFC",
+   "read_at": "2027-01-01",
+   "read_method": "image read off the rendered page",
+   "source_url": "https://foudalens.com/disclosures/ICFC.CA/financial_statement/2026-11-12_297582_2.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "31981b1cdd939c9f07692706df058fca2cffee42b971a39bf8a902f35b29f165",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/ICFC.CA/financial_statement/2026-11-12_297582_2.pdf",
+  "statement_date": "2026-09-30",
+  "roce": {
+   "value": 14.5,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 488300069,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "IEEC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "IEEC",
+   "read_at": "2027-01-01",
+   "read_method": "image read off the rendered page",
+   "source_url": "https://foudalens.com/disclosures/IEEC.CA/financial_statement/2026-11-10_297334_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "ec09daaacefabaec10eafb57546356dd3831575ed886afb45b25a77b6fd6d6b6",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/IEEC.CA/financial_statement/2026-11-10_297334_1.pdf",
+  "statement_date": "2026-09-30",
+  "roce": {
+   "value": 6.9,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -7528717,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "ISMA": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "ISMA",
+   "read_at": "2027-01-01",
+   "read_method": "image read off the rendered page",
+   "source_url": "https://foudalens.com/disclosures/ISMA.CA/financial_statement/2026-11-12_297556_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "4cceae1429a70fefb08e6917be4366c0c96f401024baecbfdbc3c324bee537fa",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/ISMA.CA/financial_statement/2026-11-12_297556_1.pdf",
+  "statement_date": "2026-09-30",
+  "roce": {
+   "value": 15.4,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 34955275,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "JUFO": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "JUFO",
+   "read_at": "2027-01-01",
+   "read_method": "text layer",
+   "source_url": "https://foudalens.com/disclosures/JUFO.CA/financial_statement/2026-11-11_297365_2.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "b15ad37f6707c0644d6c5e97a7fbf05bab8955aa9f70614accd4abe2c9e78134",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/JUFO.CA/financial_statement/2026-11-11_297365_2.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "roce": {
+   "value": 29.2,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 112083144,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "KWIN": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "KWIN",
+   "read_at": "2027-01-01",
+   "read_method": "image read off the rendered page",
+   "source_url": "https://foudalens.com/disclosures/KWIN.CA/financial_statement/2026-11-09_297230_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "64c6183b90ae9a19feab81f7057ee1ec0c452bd5f25c687baaacd91cd8b5efc2",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/KWIN.CA/financial_statement/2026-11-09_297230_1.pdf",
+  "statement_date": "2026-09-30",
+  "roce": {
+   "value": 4.3,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 90692389,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "LUTS": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "LUTS",
+   "read_at": "2027-01-01",
+   "read_method": "image read off the rendered page",
+   "source_url": "https://foudalens.com/disclosures/LUTS.CA/financial_statement/2026-11-18_298202_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "74eeb1e683a79c4fbc8413e4b6a67e22569b907827fc233c89b5073aa4f2eee2",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/LUTS.CA/financial_statement/2026-11-18_298202_1.pdf",
+  "statement_date": "2026-09-30",
+  "roce": {
+   "value": 9.2,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 36920951,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "MBSC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "MBSC",
+   "read_at": "2027-01-01",
+   "read_method": "image read off the rendered page",
+   "source_url": "https://foudalens.com/disclosures/MBSC.CA/financial_statement/2026-11-11_297401_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "4f786f41bc6f3636793a6699981048cd96fd72ece3c99c6d964c1e2ea961b95f",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/MBSC.CA/financial_statement/2026-11-11_297401_1.pdf",
+  "statement_date": "2026-09-30",
+  "roce": {
+   "value": 40.9,
+   "reason_ar": ""
+  }
+ },
+ "MEPA": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "MEPA",
+   "read_at": "2027-01-01",
+   "read_method": "image read off the rendered page",
+   "source_url": "https://foudalens.com/disclosures/MEPA.CA/financial_statement/2026-11-16_297874_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "1804c08d71473c8508c49758d8863970edf65df48a21167e892257b95330809e",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/MEPA.CA/financial_statement/2026-11-16_297874_1.pdf",
+  "statement_date": "2026-09-30",
+  "roce": {
+   "value": 3.4,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -9029991,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "MHOT": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "MHOT",
+   "read_at": "2027-01-01",
+   "read_method": "image read off the rendered page",
+   "source_url": "https://foudalens.com/disclosures/MHOT.CA/financial_statement/2026-11-15_297608_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "69da9c5f7483ae9af51e3698ebf5ffaa77bdb024d8b16b5f0054efc83ccaf1f3",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-07-01/2026-09-30",
+  "period_ar": "3M to 30 Sep 2026 (1 July to 30 September 2026); fiscal year ends 30 June, so this is a three-month interim, not a nine-month one",
+  "statement_source": "https://foudalens.com/disclosures/MHOT.CA/financial_statement/2026-11-15_297608_1.pdf",
+  "statement_date": "2026-09-30",
+  "roce": {
+   "value": 10.6,
+   "reason_ar": ""
+  }
+ },
+ "SWDY": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "SWDY",
+   "read_at": "2027-01-01",
+   "read_method": "text layer",
+   "source_url": "https://foudalens.com/disclosures/SWDY.CA/financial_statement/2026-11-12_297464_2.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "762564916e4a73ff2d3ca675a863f5a35952374068353745e85360bad95ba68c",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/SWDY.CA/financial_statement/2026-11-12_297464_2.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "roce": {
+   "value": 26.3,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -2676521819,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "TMGH": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "TMGH",
+   "read_at": "2027-01-01",
+   "read_method": "text layer",
+   "source_url": "https://foudalens.com/disclosures/TMGH.CA/financial_statement/2026-11-15_297746_2.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "1ba341aff04b59e1e4e8c13663410f4142d2fff3c441d8e99645d61a2a083baa",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null
+  },
+  "period": "2026-01-01/2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/TMGH.CA/financial_statement/2026-11-15_297746_2.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "roce": {
+   "value": 7.6,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -718928301,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "CSAG": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "CSAG",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/CSAG.CA/financial_statement/2026-11-15_297759_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "b0610aaa320d4262b3aa411fdbb7de6afdaee06d71f42f696d4f4aab27c89bd5",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/CSAG.CA/financial_statement/2026-11-15_297759_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 27.28,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 107727430.3,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "ENGC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "ENGC",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/ENGC.CA/financial_statement/2026-11-23_298387_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "885b3711ae08f361d28a16f6138e98c0f576f81250c6df0f76bf89e13d6b3c67",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic ties: 9,324,356,118 - 4,808,007,051 = 4,516,349,067 = recorded denominator, and the column adds up (4,136,649,411 equity + 379,699,656 non-current + 4,808,007,051 current = 9,324,356,118). What is still owed is the DATE of that column: both columns tie internally, so the tie is not a date proof (part 3). 400dpi crop of p.4 totals, 1 Jan 10:34.",
+    "date": null,
+    "basis": "CONSOLIDATED - from the foot of the same page: \"The accompanying notes from note 1 to note 17 form an integral part of the interim condensed consolidated financial statements.\""
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/ENGC.CA/financial_statement/2026-11-23_298387_1.pdf",
+  "statement_date": null,
+  "basis": "consolidated",
+  "roce": {
+   "value": 31.71,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -512701435,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "FTNS": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "FTNS",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/FTNS.CA/financial_statement/2026-11-12_297558_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "b7c6ec38f71a41b292f69b12e9b8a269f2c30f0fabce06a8afbf5e23f7d8d859",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/FTNS.CA/financial_statement/2026-11-12_297558_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": -7.52,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -15082798,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "GGCC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "GGCC",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/GGCC.CA/financial_statement/2026-11-25_298540_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "425d491ae5b4f08cd75cd843a75195823b1ac45218c7b24637e29b68e9952056",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "corrected",
+    "evidence": "total assets 2,891,850,163 less current liabilities 1,878,051,821 = 1,013,798,342",
+    "date": "2027-01-01"
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/GGCC.CA/financial_statement/2026-11-25_298540_1.pdf",
+  "statement_date": null,
+  "basis": "consolidated",
+  "roce": {
+   "value": 27.58,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -265357590,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "GOUR": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "GOUR",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/GOUR.CA/financial_statement/2026-11-08_297177_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "734389ca5afe44a1e71511e57d085b7e20bdd42b012698cbb55d4d35b55cd77d",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/GOUR.CA/financial_statement/2026-11-08_297177_1.pdf",
+  "statement_date": null,
+  "basis": "consolidated",
+  "roce": {
+   "value": 10.12,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 37354753,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "GTWL": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "GTWL",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/GTWL.CA/financial_statement/2026-08-13_293110_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "8cf4a0b44f883f5986d1d44f06af635eb3b1f365006d5213af1b9299c1f961bc",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "corrected",
+    "evidence": "total assets 2,524,935,363 less current liabilities 1,294,935,363 = 1,230,000,000",
+    "date": "2027-01-01"
+   }
+  },
+  "period": "2026-06-30",
+  "period_ar": "H1 to 30 Jun 2026 (6 months)",
+  "statement_source": "https://foudalens.com/disclosures/GTWL.CA/financial_statement/2026-08-13_293110_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 8.76,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 86704274,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "HELI": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "HELI",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/HELI.CA/financial_statement/2026-11-11_297394_3.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "48246519a3f4c1d3f726bb1df2f3edbe3e90f4c9cc6614e5788eab704bfb236a",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/HELI.CA/financial_statement/2026-11-11_297394_3.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 16.67,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -240423637,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "ICID": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "ICID",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/ICID.CA/financial_statement/2026-11-16_297926_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "b30db7020347c3a815d85020fdb7d2bef9ec13e8ded1c40633ec4cfa57ca180a",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/ICID.CA/financial_statement/2026-11-16_297926_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 2.62,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 9467012,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "INEG": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "INEG",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/INEG.CA/financial_statement/2026-11-16_297893_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "51b2755c6ea481b8afcc151f2b541095aec12e02fa908e7c4d758a0c31ccc371",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/INEG.CA/financial_statement/2026-11-16_297893_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 5.84,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -2314181,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "KORA": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "KORA",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/KORA.CA/financial_statement/2026-11-16_297881_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "836cbedfe815aad1336f262cce3f34d0cd7f3dce480e689b444275d79291dfa2",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/KORA.CA/financial_statement/2026-11-16_297881_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 11.99,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -61429540,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "KZPC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "KZPC",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/KZPC.CA/financial_statement/2026-11-09_297200_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "e18ebf5bb4c415d2bd06d980d3a9ebc8f2fd2bef81e6668ee94a0f8ba8b39504",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "corrected",
+    "evidence": "total assets 3,435,880,466 less current liabilities 2,523,269,513 = 912,610,953",
+    "date": "2027-01-01"
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/KZPC.CA/financial_statement/2026-11-09_297200_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 53.22,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -194650027,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "MAAL": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "MAAL",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/MAAL.CA/financial_statement/2026-11-22_298304_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "10757ba024758b421cdaab808ea3203369dedc343bccac130229b87080e0b635",
+   "text_sha256": "5adaf1b2a26f9fc4982013ab5a87a9bb88601cb23ce1c272d3e9c95165c5ec46",
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/MAAL.CA/financial_statement/2026-11-22_298304_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 98.95,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -28216891,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "MCRO": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "MCRO",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/MCRO.CA/financial_statement/2026-11-12_297544_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "c3b2b7ec38079b57bb5d28108e9d88abb35d799a4b5fa30b84e72f30f032c876",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/MCRO.CA/financial_statement/2026-11-12_297544_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 22.31,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 20226078,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "MICH": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "MICH",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/MICH.CA/financial_statement/2026-11-15_297682_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "d7332a07b9dc471846abdaf42cd4498d3a2db29bee41c7d7aa40d62908760ff4",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M 2026",
+  "statement_source": "https://foudalens.com/disclosures/MICH.CA/financial_statement/2026-11-15_297682_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 11.04,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 184205,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP thousands"
+ },
+ "MPCI": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "MPCI",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/MPCI.CA/financial_statement/2026-11-16_297918_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "afffc833460162f79e01a89f411b97647ed385fa122506abf92b8e9e165f7cf7",
+   "text_sha256": "5ec8c7d310b61a40987cf325385bfc2b4569c9c4fdbc2abd236fc3abeaa67a73",
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M 2026",
+  "statement_source": "https://foudalens.com/disclosures/MPCI.CA/financial_statement/2026-11-16_297918_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 16.67,
+   "reason_ar": ""
+  }
+ },
+ "MTIE": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "MTIE",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/MTIE.CA/financial_statement/2026-11-16_298015_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "64d499cda68d48d9727d08f0046ff0e32d2dbff96f76d09f9ee84ce815bc3bc8",
+   "text_sha256": "55d658ced6f6d633c794fa1ae44ff488bd35e063635d4a86aa839246ffb5c593",
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic ties: 9,763,862,588 - 3,668,502,993 = 6,095,359,595 = recorded denominator. The 400dpi render printed total equity as 8,958,373,576, which does not add up; the components settle it at 5,958,373,576 (5,958,373,576 + 136,986,019 + 3,668,502,993 = 9,763,862,588 exactly), and the right column settles the same way at 5,065,070,769 + 116,604,959 + 2,695,314,363 = 7,876,990,991. Column date still owed (both columns tie internally).",
+    "date": null,
+    "basis": "CONSOLIDATED - from the foot of the same page: \"The accompanying notes form an integral part of the consolidated Interim financial statements.\""
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/MTIE.CA/financial_statement/2026-11-16_298015_1.pdf",
+  "statement_date": null,
+  "basis": "consolidated",
+  "roce": {
+   "value": 18.64,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 722776560,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "OBRI": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "OBRI",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/OBRI.CA/financial_statement/2026-11-15_297624_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "45d982ddcc7c85a0f61577ce170aff68755ad49eb6b2932ed9f5df9d5f9bc9b6",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/OBRI.CA/financial_statement/2026-11-15_297624_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 11.04,
+   "reason_ar": ""
+  }
+ },
+ "OIH": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "OIH",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/OIH.CA/financial_statement/2026-11-16_298008_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "c56ed1fa9836f27451afd24cb3e2e243bfdcee9d9a0a01572f0e3a28682a9595",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "proved",
+    "evidence": "total assets 7,400,221 less current liabilities 615,081 = 6,785,140 thousand (400dpi re-read of p.4; the 200dpi pass misread the total as 7,410,221, and the printed subtotals 7,143,238 + 615,081 = 7,758,319 less equity (358,098) = 7,400,221 settle it)",
+    "date": "2027-01-01"
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/OIH.CA/financial_statement/2026-11-16_298008_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": -9.43,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": -376655.0,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP thousands"
+ },
+ "RAYA": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "RAYA",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/RAYA.CA/financial_statement/2026-11-12_297518_2.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "96079bc15264d9dbb580241c807f66ae6e37458a07e23a65e67779890e94a3ae",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "proved",
+    "evidence": "total assets 59,524,206,519 less current liabilities 40,117,487,807 = 19,406,718,712",
+    "date": "2027-01-01"
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/RAYA.CA/financial_statement/2026-11-12_297518_2.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 16.51,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 213959881,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "SCEM": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "SCEM",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/SCEM.CA/financial_statement/2026-11-16_297897_4.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "24af44de0d2fdbaa15ce7147e1beb1ce381bd0ebfaee1b990bcff1266ab55f31",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/SCEM.CA/financial_statement/2026-11-16_297897_4.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 33.7,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 1587485102,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "UEGC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "UEGC",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/UEGC.CA/financial_statement/2026-11-18_298146_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "b5f6b6e64185be9a26ee51d21d20970bfc166e04119b4b15e998717be6899fa8",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/UEGC.CA/financial_statement/2026-11-18_298146_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 23.63,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": 354169951,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
+ },
+ "UTOP": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "UTOP",
+   "read_at": "2027-01-01",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/UTOP.CA/financial_statement/2026-11-15_297714_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "27925adefc07975c14c38dcd9b51c27fa4778c207d3d6b784adbe4499c0472fb",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "proved",
+    "evidence": "total assets 56,272,775 less current liabilities 5,409,496 = 50,863,279",
+    "date": "2027-01-01"
+   }
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M to 30 Sep 2026",
+  "statement_source": "https://foudalens.com/disclosures/UTOP.CA/financial_statement/2026-11-15_297714_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 9.71,
+   "reason_ar": ""
+  }
  }
 }
