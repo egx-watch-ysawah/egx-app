@@ -2608,7 +2608,8 @@
   },
   "statement_date": "2026-11-15",
   "statement_source": "https://www.albaraka.com.eg/media/vrpm52tq/condensedconsolidatedinterimfinancialstatementsat30september2026.pdf",
-  "status": "computed"
+  "status": "computed",
+  "statement_source_note": "the host refuses a plain fetch from our machines - curl gets no HTTP status at all, not a 4xx or a timeout - and serves the file to a browser: opened 1 January 2027 in the app's browser, application/pdf, 46 pages, cover reads Al Baraka Bank Egypt S.A.E, condensed consolidated interim financial statements for the period ended 30 September 2026, together with the limited review report (PwC and UHY United). A fetch failure on this host is not evidence that the document is absent, and the next person should open it in a browser rather than conclude the link is dead. The cover is checked; the cash-flow page is not read yet."
  },
  "SCTS": {
   "basis": "consolidated",
