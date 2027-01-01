@@ -4686,7 +4686,19 @@
    "source_url_provenance": null,
    "pdf_sha256": "96079bc15264d9dbb580241c807f66ae6e37458a07e23a65e67779890e94a3ae",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "appendix_title",
+    "quote": "APPENDIX 1: CONSOLIDATED INCOME STATEMENT / APPENDIX 2: CONSOLIDATED BALANCE SHEET",
+    "quotes": [
+     "APPENDIX 1: CONSOLIDATED INCOME STATEMENT",
+     "APPENDIX 2: CONSOLIDATED BALANCE SHEET",
+     "Total Assets 59,524 / Total Current Liabilities 40,117 at 30-Sep-26; 50,688 / 37,712 at 31-Dec-25",
+     "Operating Profit 3,204 (9M-2026), 4,188 (9M-2025)"
+    ],
+    "document_note": "the income statement's column headers print 3Q2025 and 3Q2026 while its figures are the nine-month ones (revenue 45,502 and 49,827 match the 9M overview on page 4), and the balance sheet page carries a stale 1Q-2026 header; the body is 9M-2026 and the columns are 31-Dec-25 and 30-Sep-26",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": {
     "state": "proved",
@@ -4704,10 +4716,12 @@
   "statement_source": "https://foudalens.com/disclosures/RAYA.CA/financial_statement/2026-11-12_297597_2.pdf",
   "statement_date": null,
   "roce": {
-   "value": 16.51,
+   "value": 19.79,
    "reason_ar": "",
    "numerator": 3203790697,
-   "base": 19406718712,
+   "base": 16191500000,
+   "base_previous": 19406718712,
+   "base_basis": "average of opening and closing capital employed (total assets less total current liabilities), 31-Dec-25 and 30-Sep-26",
    "prior": 32.27
   },
   "fcf": {
@@ -4717,7 +4731,8 @@
    "ocf": 654452784,
    "capex": 440492903
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "basis": "consolidated"
  },
  "SCEM": {
   "status": "computed",
