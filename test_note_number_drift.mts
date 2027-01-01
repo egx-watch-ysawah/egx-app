@@ -1,0 +1,57 @@
+// A NOTE AGAINST THE FIGURE IT EXPLAINS (main, 1 January 2027).
+// Take every number in a record's notes and ask whether it sits within a few percent of one of that
+// record's own numeric fields without being equal to it. A one-digit misread lands inside a percent of
+// the right value; a note about a prior period, a peer or a different measure does not.
+//
+// WHAT THIS CANNOT DO, and it is written here so the check never looks complete: it cannot catch a note
+// that is wrong about a number the record does not carry. AMPI's going-concern warning said 5,773,117
+// where the auditor and the balance sheet both say 5,239,118, and there was no field to compare it to -
+// only the document settled it. For those the only guard is that the note cites the page it came from.
+import { readFileSync } from 'node:fs';
+const cr = JSON.parse(readFileSync(new URL('./fairvalue/capital_returns.json', import.meta.url), 'utf8'));
+const NUM = /\(?-?\d[\d,.]{2,}\)?/g;
+const asNum = (s: string) => { const neg = /^\(.*\)$/.test(s); const v = Number(s.replace(/[(),]/g, '')); return isFinite(v) ? (neg ? -v : v) : null; };
+
+type Hit = { code: string; note: number; field: string; noteValue: number; fieldValue: number; pct: number };
+const hits: Hit[] = [];
+let notesScanned = 0;
+
+function fields(rec: any, path = '', out: [string, number][] = []): [string, number][] {
+  if (rec && typeof rec === 'object') for (const [k, v] of Object.entries(rec)) {
+    if (typeof v === 'number' && isFinite(v)) out.push([path + k, v]);
+    else if (v && typeof v === 'object') fields(v, path + k + '.', out);
+  }
+  return out;
+}
+function strings(rec: any, path = '', out: [string, string][] = []): [string, string][] {
+  if (rec && typeof rec === 'object') for (const [k, v] of Object.entries(rec)) {
+    if (typeof v === 'string') out.push([path + k, v]);
+    else if (v && typeof v === 'object') strings(v, path + k + '.', out);
+  }
+  return out;
+}
+
+for (const [code, rec] of Object.entries(cr)) {
+  if (!rec || typeof rec !== 'object') continue;
+  const fs_ = fields(rec).filter(([p]) => !/\.(value|prior|value_previous)$/.test(p));
+  for (const [path, text] of strings(rec)) {
+    if (!/note|why|reason|basis_ar/i.test(path)) continue;
+    notesScanned++;
+    for (const m of text.match(NUM) || []) {
+      const v = asNum(m);
+      if (v === null || Math.abs(v) < 100) continue;
+      for (const [fp, fv] of fs_) {
+        if (fv === 0 || Math.abs(fv) < 100) continue;
+        if (Math.abs(v - fv) <= Math.abs(fv) * 1e-9) continue;           // equal is agreement, not drift
+        const pct = Math.abs(v - fv) / Math.abs(fv) * 100;
+        if (pct <= 1) hits.push({ code, note: 0, field: fp, noteValue: v, fieldValue: fv, pct: +pct.toFixed(4) });
+      }
+    }
+  }
+}
+
+console.log('notes scanned: ' + notesScanned + ', drift candidates: ' + hits.length);
+for (const h of hits.slice(0, 25)) console.log('  ' + h.code + ' ' + h.field + ' field ' + h.fieldValue + ' vs note ' + h.noteValue + ' (' + h.pct + '%)');
+// The check reports; it does not fail the build on its own until the candidates are read. A number inside a
+// percent of a field is a question, not a verdict - the verdict needs the document.
+process.exit(0);
