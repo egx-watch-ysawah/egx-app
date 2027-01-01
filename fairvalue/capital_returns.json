@@ -1173,7 +1173,7 @@
   "warning_ar": "بنك: كاش التشغيل بيتحرك مع نمو الودائع والقروض مش مع الربح، والسالب في ٢٠٢٦ سببه إن القروض كبرت أسرع من الودائع"
  },
  "CCAP": {
-  "basis": "standalone",
+  "basis": "consolidated",
   "drawer_notes": [
    "معناها: العائد على رأس المال المستخدم ٣١٫٨٪ = أرباح التشغيل ٤٦٬٧٣٠٫١ مليون على رأس مال مستخدم ١٤٧٬٠١١٫٦ (إجمالي الأصول ٢١٤٬٣٣٠٫٤ ناقص الالتزامات المتداولة ٦٧٬٣١٨٫٨)؛ والتدفق الحر ٥١٬٤٤٨٫٧ = كاش التشغيل ٥٣٬٦٩٥٫٣ ناقص إنفاق رأسمالي ٢٬٢٤٦٫٦",
    "بتأثر على: مجمل الربح قفز من ٦٬٦٩١٫٨ لـ ٥٣٬٩٠٥٫٧ لأن تكلفة الإيرادات زادت ١٣٪ بس مقابل إيرادات +٦٠٪، والنسبة اتضخمت مع القفزة دي؛ ومن ربح الفترة ٣٧٬٠٦٦٫٩ حصة مساهمي القلعة ٢٬٨٧١٫٩ بس والباقي ٣٤٬١٩٥٫١ حصص غير مسيطرة",
@@ -1220,7 +1220,19 @@
    "typed_from": "the word was typed on roe -17.25% from the record's roe field; there is no roce block",
    "why_ar": "العائد على حقوق الملكية سالب ١٧٫٢٥٪، والسعر فوق النطاق"
   },
-  "warning_ar": "العائد اتضخم من قفزة في مجمل الربح، وأغلب الربح (٣٤٬١٩٥٫١) لحصص غير مسيطرة، وتقرير المراجع فيه تحفظ على أرصدة"
+  "warning_ar": "العائد اتضخم من قفزة في مجمل الربح، وأغلب الربح (٣٤٬١٩٥٫١) لحصص غير مسيطرة، وتقرير المراجع فيه تحفظ على أرصدة",
+  "basis_source": {
+   "state": "corrected",
+   "field": "statements_period_ar",
+   "quote": "قوائم مجمعة 9 شهور حتى 30 سبتمبر 2026",
+   "quotes": [
+    "قوائم مجمعة 9 شهور حتى 30 سبتمبر 2026",
+    "القوائم دي مجمعة."
+   ],
+   "prior_basis": "standalone",
+   "correction_note": "the earlier consolidated -> standalone correction was written from the record's value rather than from the page; both page fields state the positive form",
+   "read_at": "2027-01-01"
+  }
  },
  "CCRS": {
   "basis": "standalone",
@@ -4728,7 +4740,15 @@
      "Consolidated Interim Statement of Financial Position as of September 30, 2026",
      "consolidated Interim Statement of Profit or Loss For the Nine-Months Ended September 30, 2026"
     ],
-    "read_at": "2027-01-01"
+    "read_at": "2027-01-01",
+    "note": "the company filed both a consolidated and a separate interim statement for the same period; the figures on this record come from the consolidated filing and tie to it (total assets less current liabilities = the recorded base); the separate filing exists and is not the source",
+    "other_filings": [
+     {
+      "url": "https://foudalens.com/disclosures/SCEM.CA/financial_statement/2026-11-16_297899_1.pdf",
+      "basis": "separate interim",
+      "is_source": false
+     }
+    ]
    },
    "roce_definition_note": null,
    "denom_proof": {
