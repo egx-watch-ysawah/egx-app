@@ -3,7 +3,7 @@
  "note": "Daily EGX30 closes keyed by session date, backfilled so any two sessions can be compared. This is the history file; egx30_level.json is the live snapshot and is untouched by this one.",
  "source": "TradingView EGX:EGX30, 1D bars, read from data.tradingview.com chart websocket (no login, free/delayed)",
  "source_note": "free delayed data, closes only, no volume; TradingView reuse terms not verified.",
- "maintenance": "One writer at a time. After the backfill below, the only writer is scripts/egx30_history_append.py, which the close build calls once per session after egx30_level.json is written: it adds one keyed date and nothing else. It refuses a mid-session tick, a date at or before the last stored session, a Friday or Saturday, and a move over 12% from the last close. Never hand-edit the closes; a hand edit cannot be told apart from a source reading afterwards.",
+ "maintenance": "One writer at a time. After the backfill below, the only writer is scripts/egx30_history_append.py: close-build runs it as step 6b1, after the data commit, and shows what it would do as a dry run in 4b1. It adds one keyed date and nothing else. It refuses a mid-session tick, a level file on a different session than the run is building, a date at or before the last stored session, a Friday or Saturday, and a move over 12% from the last close; \"nothing to do\" is a pass, every other refusal fails the run. Never hand-edit the closes; a hand edit cannot be told apart from a source reading afterwards.",
  "re_pull": {
   "why": "A full rebuild (not an append) is only needed if the file is lost, or if a source change makes the old closes wrong.",
   "how": "TradingView chart websocket, same recipe as tv_rows() in scripts/fetch_flow_hist.py: connect to data.tradingview.com /socket.io/websocket, set_auth_token unauthorized_user_token, chart_create_session, resolve_symbol with {\"symbol\":\"EGX:EGX30\",\"adjustment\":\"splits\"}, create_series 1D for 8000 bars, read the \"v\":[time,o,h,l,c,v] rows, keep the close and round it to 2 decimals. One request, no login, no retry loop.",
@@ -13,7 +13,8 @@
    "the stored 5-session returns for 2026-11-26, 2026-11-29, 2026-12-06 and 2026-12-08 must still come out at 1.19, 0.13, -1.37, -3.08",
    "re-run this build and diff the two files; a close that moves without a source change is a reason to stop, not to accept"
   ],
-  "not_a_feed": "this file is a pull, not a subscription: it has no history before 1998-01-01 because that is where the index starts, and no sessions on days the exchange was shut."
+  "not_a_feed": "this file is a pull, not a subscription: it has no history before 1998-01-01 because that is where the index starts, and no sessions on days the exchange was shut.",
+  "raw_url_is_cached": "the app reads this file through raw.githubusercontent, which served a pre-commit copy for minutes after the commit that changed it (1 January 2027). A change that looks unlanded has usually landed: check the git object (git show origin/main:egx30_history.json) before concluding otherwise."
  },
  "gap_meaning": "Every gap over 7 calendar days is a window in which the exchange was closed and the source has no session: it is a market closure, not a hole in the pull. 2011-01-27 to 2011-03-23 (55 days) is the closure during the 2011 uprising, when the index closed at 5,646.5 and reopened at 5,142.71; the other six are Eid and holiday clusters. A missing date inside a normal week would be a real hole and should be treated as one.",
  "retrieved_at_utc": "2027-01-01T08:13:03.160679Z",
