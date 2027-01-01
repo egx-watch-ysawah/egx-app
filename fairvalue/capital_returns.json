@@ -413,7 +413,7 @@
   "unit": "millions EGP",
   "unit_source": "read from the statement header (جنيه مصرى); served in millions of EGP",
   "warning_ar": "شركة خاسرة والقوائم منفردة؛ العائد على رأس المال مش مطبوع لأن القائمة مفيهاش سطر أرباح تشغيل، والتدفق الحر سالب",
-  "period_note": "open: the record's period label names 9M and the page's own statements line names 6M; neither has been settled against the statement's heading, so the figure's length is unverified and the card's label may describe a different period from the one the ratio was computed on",
+  "period_note": "settled 1 January 2027 from the document, not from the page: the title page of https://foudalens.com/disclosures/AIFI.CA/financial_statement/2026-12-09_299275_1.pdf reads «القوائم المالية المستقلة عن التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦ وتقرير الفحص المحدود», so the statements are standalone and cover NINE months to 30 September 2026. The record is right on both; the page is the wrong side and still names six months to 30 June 2026 with six-month figures (revenue 5.79m, net 0.243m against the record's 6.43m and 1.01m loss), which is the earlier H1 filing it was built from. The page owes a rebuild from the newer document; the label is not to be swapped on its own.",
   "source": {
    "period_open": {
     "record_label": "9M",
@@ -819,6 +819,7 @@
   "name": "اسباير كابيتال القابضة للاستثمارات المالية",
   "period": "9M to 30 Sep 2026",
   "period_ar": "٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦",
+  "period_months": 9,
   "refusal_ar": "مفيش عنوان لقوائم الشركة في السجل؛ فترة الصفحة ١٢ شهر حتى يونيو ٢٠٢٦، والأرشيف فيه إفصاحات نصف سنة ٢٠٢٦ (أغسطس) بس",
   "roce": {
    "reason_ar": "",
@@ -828,7 +829,7 @@
   "unit": "millions EGP",
   "unit_source": "read from the statement header (جميع المبالغ بالجنيه المصري); served in millions of EGP",
   "warning_ar": "شركة استثمارات مالية: الربح قبل التمويل إيجابي لكن التشغيل بيسحب كاش والتدفق الحر سالب في الفترتين",
-  "period_note": "open: the record's period label names 9M and the page's own statements line names 12M; neither has been settled against the statement's heading, so the figure's length is unverified and the card's label may describe a different period from the one the ratio was computed on",
+  "period_note": "settled 1 January 2027 from the document, not from the page: the title page of https://foudalens.com/disclosures/ASPI.CA/financial_statement/2026-12-08_299237_1.pdf reads «القوائم المالية الدورية المجمعة عن التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦ وتقرير الفحص المحدود عليها», so the statements are consolidated and cover NINE months to 30 September 2026. The page still names twelve months to June 2026 and owes a rebuild from the newer document.",
   "source": {
    "period_open": {
     "record_label": "9M",
@@ -1483,6 +1484,7 @@
   "name": "Cleopatra Hospitals Group / شركة مستشفى كليوباترا",
   "period": "9M to 30 Sep 2026",
   "period_ar": "٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦",
+  "period_months": 9,
   "roce": {
    "prior": 18.1,
    "reason_ar": "",
@@ -1491,7 +1493,7 @@
   "unit": "EGP",
   "unit_source": "read from the statement header (جميع المبالغ بالجنيه المصري)",
   "warning_ar": "",
-  "period_note": "open: the record's period label names 9M and the page's own statements line names 6M; neither has been settled against the statement's heading, so the figure's length is unverified and the card's label may describe a different period from the one the ratio was computed on",
+  "period_note": "settled 1 January 2027 from the document, not from the page: the title page of https://foudalens.com/disclosures/CLHO.CA/financial_statement/2026-12-07_299149_1.pdf reads «القوائم المالية الدورية المجمعة المختصرة عن الفترة التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦», so the statements are consolidated and cover NINE months to 30 September 2026. The page still names six months and owes a rebuild from the newer document. The record's own citation pointed at 2026-11-18_298183_1.pdf, a one-page letter saying the statements would come in December; the address now points at the December filing.",
   "source": {
    "period_open": {
     "record_label": "9M",
@@ -1727,7 +1729,7 @@
   "unit": "EGP",
   "unit_source": "read from the statement header (جنيه مصري)",
   "warning_ar": "",
-  "period_note": "open: the record's period label names 9M and the page's own statements line names 12M; neither has been settled against the statement's heading, so the figure's length is unverified and the card's label may describe a different period from the one the ratio was computed on",
+  "period_note": "open: THE DOCUMENT THIS RECORD CITES IS NOT A STATEMENT. 2026-11-19_298227_1.pdf is a one-page letter from the company to the EGX dated 18 November 2026 saying the standalone statements and the audit for the quarter ended 30 September 2026 were not yet complete and would be submitted during December 2026. The statements are among the 16 December filings (2026-12-16_299521_1/2, 299523_2/3, 299524_1, the last a four-page press release on the Q3 2026 results) and their pages came back blank twice from the viewer, so the period is unverified and neither 9M nor 12M is established.",
   "source": {
    "period_open": {
     "record_label": "9M",
@@ -4825,6 +4827,7 @@
   },
   "period": "3M to 30 Sep 2026",
   "period_ar": "٣ شهور منتهية ٣٠ سبتمبر ٢٠٢٦",
+  "period_months": 3,
   "statement_source": "https://foudalens.com/disclosures/MICH.CA/financial_statement/2026-11-15_297682_1.pdf",
   "statement_date": null,
   "roce": {
