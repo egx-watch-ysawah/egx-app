@@ -242,6 +242,34 @@ def record_unit(rec, entry):
     return (str(y.get('unit')).strip() if y.get('unit') else None)
 
 
+def document_of_record(rec):
+    """The document a record's figures came from: its source_url, or the statement_source it was filled from."""
+    if not isinstance(rec, dict):
+        return None, None
+    src = rec.get('source') if isinstance(rec.get('source'), dict) else {}
+    return (src.get('source_url') or rec.get('statement_source')), src.get('pdf_sha256')
+
+
+def documents_match(rec, entry):
+    """A BASIS BELONGS TO THE DOCUMENT THE FIGURES CAME FROM, NOT TO THE CODE (main, 1 January 2027, from SCEM).
+
+    SCEM filed a consolidated and a separate interim statement for the same period. A manifest entry that points at the
+    other filing is a different reading of a different document, not a correction to this record, so its basis is not this
+    record's basis. Where the two cannot be matched the join attributes no basis at all and says so: unattributed is true,
+    inheriting the other filing's basis is false. The object decides, not the nearest thing with the same name."""
+    if not isinstance(rec, dict):
+        return True, 'no record yet: the entry creates it'
+    r_url, r_sha = document_of_record(rec)
+    e_url, e_sha = entry.get('source_url'), entry.get('pdf_sha256')
+    if r_sha and e_sha and str(r_sha) == str(e_sha):
+        return True, 'same pdf_sha256'
+    if r_url and e_url and str(r_url).strip() == str(e_url).strip():
+        return True, 'same source_url'
+    if not r_url and not r_sha:
+        return False, 'the record names no document, so no basis can be attributed to it'
+    return False, 'the entry names %s and the record names %s' % (e_url or 'no document', r_url or 'no document')
+
+
 def num(entry, key):
     y = entry.get('yield') or {}
     v = y.get(key)
@@ -260,16 +288,37 @@ def main():
     cr_path = os.path.join(a.root, 'fairvalue/capital_returns.json')
     cr = load(cr_path)
     created, findings, refused, withheld, held, malformed_entries, filled_list, converted, settled, source_pairs, withdrawn, corrected, repaired = [], [], [], [], [], [], [], [], [], [], [], [], []
+    unattributed, basis_no_document, other_filings = [], [], []
     seen = {}
+    seen_docs = {}
 
     for mpath in manifests:
         for code, entry in sorted(entries_of(os.path.join(a.root, mpath)).items()):
             entry = entry_view(entry)
             if code in seen:
+                # TWO FILINGS ARE NOT A DUPLICATE (main, 1 January 2027, from SCEM): a company that files a consolidated and a
+                # separate interim statement for the same period has two documents and two readings, and each carries the
+                # basis of its own document. Only a second entry naming the SAME document is the duplicate this guard is for.
+                _first_doc = seen_docs.get(code) or (None, None, None)
+                _this_doc = (entry.get('source_url'), entry.get('pdf_sha256'))
+                # THE HASH DECIDES BEFORE THE ADDRESS DOES (main, 1 January 2027): RAYA, MFPC and RAKT each appear twice in
+                # the manifests with two different URLs and the same pdf_sha256 - one document filed at two addresses, which
+                # is a duplicate entry and not two filings. Only when the hashes differ, or neither side carries one, does a
+                # different URL mean a different document.
+                if _first_doc[2] and _this_doc[1] and str(_first_doc[2]) == str(_this_doc[1]):
+                    findings.append({'code': code, 'why': 'two manifests carry this code - the later one is not used',
+                                     'first': seen[code], 'second': mpath, 'same_document_sha256': _this_doc[1]})
+                    continue
+                if _first_doc[0] and _this_doc[0] and str(_first_doc[0]).strip() != str(_this_doc[0]).strip():
+                    other_filings.append({'code': code, 'first': seen[code], 'second': mpath,
+                                          'first_document': _first_doc[0], 'second_document': _this_doc[0],
+                                          'why': 'a second filing for the same period: each carries the basis of its own document'})
+                    continue
                 findings.append({'code': code, 'why': 'two manifests carry this code - the later one is not used',
                                  'first': seen[code], 'second': mpath})
                 continue
             seen[code] = mpath
+            seen_docs[code] = (entry.get('source_url'), entry.get('pdf_sha256'), entry.get('pdf_sha256'))
             y = entry.get('yield') or {}
             if not y:
                 refused.append({'code': code, 'manifest': mpath, 'why': 'no yield block'})
@@ -296,7 +345,14 @@ def main():
                 refused.append({'code': code, 'manifest': mpath, 'why': 'a read that carries no value'})
                 continue
             unit = unit_of(entry)
+            # A BASIS IS ATTRIBUTED ONLY FROM THE ENTRY THAT NAMES THE RECORD'S OWN DOCUMENT (main, 1 January 2027).
+            _dmatch, _dwhy = documents_match(cr.get(code), entry)
             basis = entry.get('basis')
+            if basis and not _dmatch:
+                _r_url, _r_sha = document_of_record(cr.get(code))
+                (unattributed if (_r_url or _r_sha) else basis_no_document).append(
+                    {'code': code, 'manifest': mpath, 'reader_basis': basis, 'why': _dwhy})
+                basis = None
             citation = {
                 'manifest': mpath, 'code': code, 'read_at': entry.get('read_at'),
                 # WHEN THE JOIN WROTE, not when the reader read: read_at is the reader's clock and the card needs to be able
@@ -432,7 +488,11 @@ def main():
                 _rr2 = (record_of(entry) or {}).get(_l2) or {}
                 _v2 = _x2.get('value')
                 _n2, _b2 = _rr2.get('numerator'), _rr2.get('denominator')
-                _repro_old = (isinstance(_x2.get('numerator'), (int, float)) and isinstance(_x2.get('base'), (int, float))
+                # A REFUSED RECORD CAN CARRY ITS WORK AND NO VALUE (GRCA, 1 January 2027: the return refuses because its
+                # average mixes two bases, and the numerator and base stay on the record). Subtracting None from the
+                # reproduction raised TypeError and took the run down, so the value has to be a number before it is compared.
+                _repro_old = (isinstance(_v2, (int, float)) and isinstance(_x2.get('numerator'), (int, float))
+                              and isinstance(_x2.get('base'), (int, float))
                               and _x2['base'] and abs(_x2['numerator'] / _x2['base'] * 100 - _v2) <= 0.06)
                 _repro_new = (isinstance(_n2, (int, float)) and isinstance(_b2, (int, float)) and _b2
                               and isinstance(_v2, (int, float)) and abs(_n2 / _b2 * 100 - _v2) <= 0.06)
@@ -506,7 +566,10 @@ def main():
                 # FILL, NOT OVERWRITE: the figure is the same figure, and what is missing is the arithmetic that proves it.
                 # The card refuses a ratio whose work is not in the record, so without this the 41 records mount and print a
                 # refusal - which is exactly the state the served page was in at 11:17.
-                rr = record_of(entry)[limb]
+                # AN ENTRY WHOSE RECORD BLOCK CARRIES NO WORK IS NOT A CRASH: it is a read that supplied a figure and no
+                # arithmetic, and the fill path has nothing to fill from it. Reading the limb by key raised KeyError and
+                # took the whole run down; an empty dict leaves the record exactly as it was.
+                rr = (record_of(entry) or {}).get(limb) or {}
                 filled = {'code': code, 'manifest': mpath, 'limb': limb}
                 if isinstance(rr.get('numerator'), (int, float)):
                     rec[limb]['numerator'] = rr['numerator']; filled['numerator'] = rr['numerator']
@@ -607,6 +670,8 @@ def main():
           % (len(manifests), len(created), len(findings), len(malformed_entries), n_block,
              len(malformed_entries) - n_block, len(refused), len(held), len(withheld), len(filled_list), len(withdrawn), len(corrected),
              ' (dry run, nothing written)' if a.dry_run else ''))
+    print('  BASIS: %d unattributed, %d with no document on the record, %d second filing(s)'
+          % (len(unattributed), len(basis_no_document), len(other_filings)))
     for c in created:
         print('  CREATE %s (%s)' % (c['code'], os.path.basename(c['manifest'])))
     for x in findings:
@@ -624,6 +689,12 @@ def main():
         print('  WITHDRAWN %s: %s' % (x['code'], x['why']))
     for x in source_pairs:
         print('  SOURCE-PAIR %s: %s' % (x['code'], x['why']))
+    for x in unattributed:
+        print('  UNATTRIBUTED %s: the reader says %s, but %s' % (x['code'], x['reader_basis'], x['why']))
+    for x in basis_no_document:
+        print('  BASIS-NO-DOCUMENT %s: the reader says %s and %s' % (x['code'], x['reader_basis'], x['why']))
+    for x in other_filings:
+        print('  OTHER-FILING %s (%s): %s' % (x['code'], os.path.basename(x['second']), x['why']))
     for x in settled:
         print('  SETTLED %s: %s' % (x['code'], x['how'][:120]))
     for x in converted:
@@ -646,7 +717,12 @@ def main():
     import hashlib
     run_record = {'manifests': [], 'counts': {'created': len(created), 'findings': len(findings),
                                               'malformed': len(malformed_entries), 'refused': len(refused),
-                                              'filled': len(filled_list), 'withdrawn': len(withdrawn)},
+                                              'filled': len(filled_list), 'withdrawn': len(withdrawn),
+                                              # A TOLERATED CATEGORY MUST BE MEASURED AND MUST BE FALLING (main, 1 January
+                                              # 2027): BASIS-NO-DOCUMENT is allowed not to fail the run, so its count goes
+                                              # on every run record and a count that stops falling is a work item.
+                                              'basis_no_document': len(basis_no_document),
+                                              'unattributed': len(unattributed), 'other_filings': len(other_filings)},
                   'dry_run': bool(a.dry_run)}
     for mpath in manifests:
         full = os.path.join(a.root, mpath)
@@ -664,9 +740,10 @@ def main():
     if a.findings:
         with open(a.findings, 'w', encoding='utf-8') as f:
             json.dump({'created': created, 'findings': findings, 'malformed': malformed_entries, 'held': held,
-                       'withheld': withheld, 'refused': refused, 'filled': filled_list, 'converted': converted, 'settled': settled, 'source_pairs': source_pairs, 'withdrawn': withdrawn, 'corrected': corrected, 'repaired': repaired},
+                       'withheld': withheld, 'refused': refused, 'filled': filled_list, 'converted': converted, 'settled': settled, 'source_pairs': source_pairs, 'withdrawn': withdrawn, 'corrected': corrected, 'repaired': repaired,
+                       'unattributed': unattributed, 'basis_no_document': basis_no_document, 'other_filings': other_filings},
                       f, ensure_ascii=False, indent=1)
-    return 1 if (findings or held or refused or malformed_entries) else 0
+    return 1 if (findings or held or refused or malformed_entries or unattributed) else 0
 
 
 if __name__ == '__main__':

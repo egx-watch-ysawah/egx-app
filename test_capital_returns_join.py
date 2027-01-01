@@ -38,9 +38,11 @@ def base_entry(code, **over):
     return e
 
 
-def run(root):
-    q = subprocess.run([sys.executable, SCRIPT, '--root', root, '--manifest', 'fairvalue/m.json',
-                        '--findings', os.path.join(root, 'f.json')], capture_output=True, text=True)
+def run(root, manifests=('fairvalue/m.json',)):
+    cmd = [sys.executable, SCRIPT, '--root', root, '--findings', os.path.join(root, 'f.json')]
+    for m in manifests:
+        cmd += ['--manifest', m]
+    q = subprocess.run(cmd, capture_output=True, text=True)
     out = q.stdout + q.stderr
     try:
         f = json.load(open(os.path.join(root, 'f.json'), encoding='utf-8'))
@@ -57,7 +59,15 @@ def main():
         recs = {'FILLME': {'status': 'computed', 'roce': {'value': 10.0, 'reason_ar': ''}},
                 'WITHME': {'status': 'computed', 'source': {'manifest': 'fairvalue/m.json'},
                            'roce': {'value': 5.0, 'reason_ar': '', 'numerator': 1, 'base': 20}},
-                'DIFFER': {'status': 'computed', 'roce': {'value': 99.0, 'reason_ar': ''}}}
+                'DIFFER': {'status': 'computed', 'roce': {'value': 99.0, 'reason_ar': ''}},
+                # A BASIS BELONGS TO THE DOCUMENT THE FIGURES CAME FROM (main, 1 January 2027, from SCEM): MISDOC's record
+                # names one document and the entry names another, so the entry's basis is not this record's basis.
+                'MISDOC': {'status': 'computed', 'basis': 'standalone',
+                           'source': {'manifest': 'fairvalue/m.json', 'source_url': 'https://example.invalid/MISDOC-other.pdf'},
+                           'roce': {'value': 3.0, 'reason_ar': ''}},
+                'SAMEDOC': {'status': 'computed', 'basis': 'consolidated',
+                            'source': {'manifest': 'fairvalue/m.json', 'source_url': 'https://example.invalid/SAMEDOC.pdf'},
+                            'roce': {'value': 4.0, 'reason_ar': ''}}}
         json.dump(recs, open(os.path.join(root, 'fairvalue/capital_returns.json'), 'w', encoding='utf-8'))
         m = {
             'NEWONE': base_entry('NEWONE'),
@@ -68,14 +78,27 @@ def main():
             'REFUSEDX': base_entry('REFUSEDX', status='refused: wrong document'),
             'PAIR': base_entry('PAIR', record={'code': 'PAIR', 'source': {'url': 'https://other.invalid/PAIR.pdf',
                                                                           'local_path': '/tmp/PAIR.pdf'}}),
+            'MISDOC': base_entry('MISDOC'),
+            'SAMEDOC': base_entry('SAMEDOC'),
         }
         m['NOUNIT']['yield'] = dict(m['NOUNIT']['yield']); m['NOUNIT']['yield']['unit'] = None
         m['CARRIED']['yield'] = dict(m['CARRIED']['yield']); m['CARRIED']['yield']['roce_note'] = "not this reader's record"
         m['REFUSEDX']['yield'] = dict(m['REFUSEDX']['yield']); m['REFUSEDX']['yield']['refused'] = True
         # a withdrawal: WITHME's figures came from this manifest, and the manifest no longer carries it
         json.dump(m, open(os.path.join(root, 'fairvalue/m.json'), 'w', encoding='utf-8'))
+        # TWO FILINGS, ONE CODE: the same period filed as a consolidated and as a separate statement is two documents and
+        # two readings, not a duplicate entry.
+        m2 = {'SAMEDOC': base_entry('SAMEDOC', source_url='https://example.invalid/SAMEDOC-separate.pdf',
+                                    basis='standalone', pdf_sha256='b' * 64,
+                                    record={'code': 'SAMEDOC', 'roce': {'value': 4.0, 'numerator': 4, 'denominator': 100}}),
+              # THE SAME DOCUMENT AT TWO ADDRESSES IS NOT TWO FILINGS (main, 1 January 2027, from RAYA, MFPC and RAKT):
+              # the hash decides before the URL does.
+              'MISDOC': base_entry('MISDOC', source_url='https://example.invalid/MISDOC-mirror.pdf',
+                                   basis='consolidated')}
+        json.dump(m2, open(os.path.join(root, 'fairvalue/m2.json'), 'w', encoding='utf-8'))
 
         rc, out, f = run(root)
+        rc2, out2, f2 = run(root, ('fairvalue/m.json', 'fairvalue/m2.json'))
         codes = lambda key: [x['code'] for x in f.get(key, [])]
         report('NEWONE' in codes('created'), 'a code with no record is created', out[-300:])
         report('FILLME' in codes('filled'), 'a matching value with no work is filled, not overwritten', out[-300:])
@@ -92,6 +115,21 @@ def main():
         report('base' not in after['WITHME']['roce'] and after['WITHME'].get('source', {}).get('withdrawn_at'),
                'the withdrawn record keeps its value and loses its proof', json.dumps(after['WITHME']))
         report('numerator' in after['FILLME']['roce'], 'the filled record now carries its work', json.dumps(after['FILLME']))
+        report('MISDOC' in codes('unattributed'),
+               'an entry naming a different document does not attribute its basis to the record', out[-400:])
+        report(after['MISDOC'].get('basis') == 'standalone',
+               'the record whose document differs keeps its own basis', json.dumps(after.get('MISDOC')))
+        report('SAMEDOC' not in codes('unattributed'),
+               'an entry naming the record\'s own document attributes its basis', out[-400:])
+        report('SAMEDOC' in [x['code'] for x in f2.get('other_filings', [])],
+               'a second filing for the same period is an OTHER-FILING, not a duplicate finding', out2[-400:])
+        report(not [x for x in f2.get('findings', []) if x['code'] == 'SAMEDOC' and 'two manifests carry this code' in x['why']],
+               'a second filing is never reported as a duplicate entry', out2[-400:])
+        _dups = [x for x in f2.get('findings', []) if x['code'] == 'MISDOC' and 'two manifests carry this code' in x['why']]
+        report(bool(_dups) and _dups[0].get('same_document_sha256') == 'a' * 64,
+               'the same document at two addresses is a duplicate entry, decided on the hash', json.dumps(f2.get('findings', []))[:400])
+        report('MISDOC' not in [x['code'] for x in f2.get('other_filings', [])],
+               'a mirror is never reported as a second filing', out2[-400:])
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print('\n%d failure(s)' % fails)
