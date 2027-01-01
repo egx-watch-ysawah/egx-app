@@ -44,11 +44,21 @@ def roce_reproduces(r):
         return False, 'the record carries no ROCE at all (the key is absent or null)'
     if r.get('refused') is True:
         return False, 'the ROCE is refused on the record: %s' % (r.get('reason_ar') or 'no reason given')
-    v, op, ce = r.get('value'), r.get('operating_profit'), r.get('capital_employed')
+    # THE INPUTS HAVE TWO NAMES AND THIS READ ONE (1 January 2027). The records carry the pair as operating_profit and
+    # capital_employed on the older ones and as numerator and base on the ones pod10 writes - the same two numbers, named
+    # for what they are. Reading only the first pair refused 62 of 156 records with «the inputs are not on the record»
+    # when they were on the record under the other name, which is the fault the card was fixed for an hour earlier.
+    # CapitalReturns.tsx lines 349-366 hold the same tolerance for the same reason: THE TWO LISTS MUST MOVE TOGETHER, and
+    # test_roce_names_agree.py fails when they do not.
+    NUM_NAMES = ('operating_profit', 'numerator')
+    DEN_NAMES = ('capital_employed', 'base')
+    v = r.get('value')
+    op = next((r.get(k) for k in NUM_NAMES if isinstance(r.get(k), (int, float))), None)
+    ce = next((r.get(k) for k in DEN_NAMES if isinstance(r.get(k), (int, float))), None)
     if not isinstance(v, (int, float)):
         return False, 'the ROCE has no value on the record'
-    if not isinstance(op, (int, float)) or not isinstance(ce, (int, float)) or ce == 0:
-        return False, 'the ROCE inputs (operating profit, capital employed) are not on the record'
+    if op is None or ce is None or ce == 0:
+        return False, 'the ROCE inputs (operating profit, capital employed - also recorded as numerator and base) are not on the record'
     if abs((op / ce) * 100 - v) > 0.06:
         return False, 'the ROCE does not reproduce: %.2f over %.2f is %.2f%%, the record says %.2f%%' % (op, ce, op / ce * 100, v)
     return True, ''
