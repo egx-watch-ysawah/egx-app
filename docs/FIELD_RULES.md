@@ -44,9 +44,11 @@ How to apply it, in the two places it bites:
 - **A check that counts unsourced records** asks for one of the four and never for prose. If it accepts a note, it
   reports a smaller number than the truth and the smaller number looks like progress.
 - **A source field that names a document is still only a claim.** Opening the link is the test: of thirty records with
-  `statement_source` inside the limb, nineteen opened, ten returned 429 because the host throttled the fetcher, and one
-  host did not answer at all. A rate limit is a fact about our fetching, not about the document - those ten are
-  unverified, not missing, and they get retried rather than counted as absent.
+  `statement_source` inside the limb, nineteen opened on the first pass and ten returned 429 because the host throttled
+  the fetcher; retried after a gap, nine of the ten opened, and the last one opened in a browser while a plain fetch got
+  nothing at all. A rate limit and a refused client are facts about our fetching, not about the document - every one of
+  the thirty names a file that exists. Until a link has been opened, the record is unverified, not missing, and it is
+  never counted as absent.
 
 ## What may be written when
 
