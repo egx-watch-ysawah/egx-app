@@ -412,7 +412,16 @@
   "status": "computed",
   "unit": "millions EGP",
   "unit_source": "read from the statement header (جنيه مصرى); served in millions of EGP",
-  "warning_ar": "شركة خاسرة والقوائم منفردة؛ العائد على رأس المال مش مطبوع لأن القائمة مفيهاش سطر أرباح تشغيل، والتدفق الحر سالب"
+  "warning_ar": "شركة خاسرة والقوائم منفردة؛ العائد على رأس المال مش مطبوع لأن القائمة مفيهاش سطر أرباح تشغيل، والتدفق الحر سالب",
+  "period_note": "open: the record's period label names 9M and the page's own statements line names 6M; neither has been settled against the statement's heading, so the figure's length is unverified and the card's label may describe a different period from the one the ratio was computed on",
+  "source": {
+   "period_open": {
+    "record_label": "9M",
+    "page_label": "6M",
+    "state": "open",
+    "opened_at": "2027-01-01"
+   }
+  }
  },
  "AIH": {
   "basis": "consolidated",
@@ -663,7 +672,16 @@
   "status": "computed",
   "unit": "EGP",
   "unit_source": "set from the scale of the figures on the page",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_note": "open: the record's period label names 6M and the page's own statements line names 9M; neither has been settled against the statement's heading, so the figure's length is unverified and the card's label may describe a different period from the one the ratio was computed on",
+  "source": {
+   "period_open": {
+    "record_label": "6M",
+    "page_label": "9M",
+    "state": "open",
+    "opened_at": "2027-01-01"
+   }
+  }
  },
  "AMOC": {
   "basis": "consolidated",
@@ -809,7 +827,16 @@
   "status": "refused",
   "unit": "millions EGP",
   "unit_source": "read from the statement header (جميع المبالغ بالجنيه المصري); served in millions of EGP",
-  "warning_ar": "شركة استثمارات مالية: الربح قبل التمويل إيجابي لكن التشغيل بيسحب كاش والتدفق الحر سالب في الفترتين"
+  "warning_ar": "شركة استثمارات مالية: الربح قبل التمويل إيجابي لكن التشغيل بيسحب كاش والتدفق الحر سالب في الفترتين",
+  "period_note": "open: the record's period label names 9M and the page's own statements line names 12M; neither has been settled against the statement's heading, so the figure's length is unverified and the card's label may describe a different period from the one the ratio was computed on",
+  "source": {
+   "period_open": {
+    "record_label": "9M",
+    "page_label": "12M",
+    "state": "open",
+    "opened_at": "2027-01-01"
+   }
+  }
  },
  "ATLC": {
   "basis": "consolidated",
@@ -1299,7 +1326,16 @@
   },
   "unit": "EGP",
   "unit_source": "read from the statement header",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_note": "open: the record's period label names 3M and the page's own statements line names 9M; neither has been settled against the statement's heading, so the figure's length is unverified and the card's label may describe a different period from the one the ratio was computed on",
+  "source": {
+   "period_open": {
+    "record_label": "3M",
+    "page_label": "9M",
+    "state": "open",
+    "opened_at": "2027-01-01"
+   }
+  }
  },
  "CERA": {
   "basis": "standalone",
@@ -1454,7 +1490,16 @@
   },
   "unit": "EGP",
   "unit_source": "read from the statement header (جميع المبالغ بالجنيه المصري)",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_note": "open: the record's period label names 9M and the page's own statements line names 6M; neither has been settled against the statement's heading, so the figure's length is unverified and the card's label may describe a different period from the one the ratio was computed on",
+  "source": {
+   "period_open": {
+    "record_label": "9M",
+    "page_label": "6M",
+    "state": "open",
+    "opened_at": "2027-01-01"
+   }
+  }
  },
  "CNFN": {
   "basis": "consolidated",
@@ -1681,7 +1726,16 @@
   },
   "unit": "EGP",
   "unit_source": "read from the statement header (جنيه مصري)",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_note": "open: the record's period label names 9M and the page's own statements line names 12M; neither has been settled against the statement's heading, so the figure's length is unverified and the card's label may describe a different period from the one the ratio was computed on",
+  "source": {
+   "period_open": {
+    "record_label": "9M",
+    "page_label": "12M",
+    "state": "open",
+    "opened_at": "2027-01-01"
+   }
+  }
  },
  "DSCW": {
   "basis": "consolidated",
@@ -4668,7 +4722,13 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:42:09",
    "corrected_at": "2027-01-01T11:41:30",
-   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json",
+   "period_open": {
+    "record_label": "9M",
+    "page_label": "3M",
+    "state": "open",
+    "opened_at": "2027-01-01"
+   }
   },
   "period": "2026-09-30",
   "period_ar": "9M 2026",
@@ -4687,7 +4747,8 @@
    "ocf": 189480,
    "capex": 5275
   },
-  "unit": "EGP thousands"
+  "unit": "EGP thousands",
+  "period_note": "open: the record's period label names 9M and the page's own statements line names 3M; neither has been settled against the statement's heading, so the figure's length is unverified and the card's label may describe a different period from the one the ratio was computed on"
  },
  "MPCI": {
   "status": "computed",

@@ -14,6 +14,12 @@ Two kinds of quote are legitimate and only one of them is a page quote:
 It also holds the two fields together: a record whose basis_source says the basis was read must carry a basis value. GRCA
 carries 'mixed' for exactly that reason - its record knew the basis was mixed while the card said it was not recorded.
 
+THE PERIOD IS THE SAME RULE ONE FIELD OVER (main, 1 January 2027, from EOSB): a record's period label must name the same
+length the page's own statements line names, because a nine-month label over six-month figures is a wrong number rather than
+a wrong label - and every check we had compared figure to record and record to page, and none compared the label to the
+statement. Where the two sides name different lengths the record carries an open period_note and the suite counts it; the
+exemption lives on the record with its reason, so it is visible and countable rather than muted in a list here.
+
 Run: python3 test_basis_source_quotes.py
 """
 import glob
@@ -82,6 +88,36 @@ def card_vocabulary():
     src = open(RENDERER, encoding='utf-8').read()
     body = src.split('export function basisAr')[1].split('\n}')[0]
     return set(re.findall(r"s === '([a-z]+)'", body))
+
+
+AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
+PERIOD_NUM = re.compile(r'(\d{1,2})\s*(?:M\b|شهور|شهر\b|month)')
+
+
+def period_lengths(text):
+    s = str(text or '')
+    for i, d in enumerate(AR_DIGITS):
+        s = s.replace(d, str(i))
+    return sorted({int(m.group(1)) for m in PERIOD_NUM.finditer(s)})
+
+
+def page_period(code):
+    p = os.path.join(PAGES, '%s.json' % code)
+    if not os.path.exists(p):
+        return []
+    out = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k in ('statements_period_ar', 'statements_line_date_ar') and isinstance(v, str):
+                    out.append(v)
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(json.load(open(p, encoding='utf-8')))
+    return period_lengths(' '.join(out))
 
 
 def page_texts(code):
@@ -153,8 +189,33 @@ def main():
                 note_quotes += 1
                 continue
             bad.append((code, bs.get('field'), q[:120]))
+    # the period, one field over
+    p_ok = p_bad = p_open = p_unv = 0
+    p_fail = []
+    for code, rec in sorted(cr.items()):
+        if not isinstance(rec, dict):
+            continue
+        rec_len = period_lengths(str(rec.get('period') or '') + ' ' + str(rec.get('period_ar') or ''))
+        pg_len = page_period(code)
+        if not rec_len or not pg_len:
+            p_unv += 1
+            continue
+        if len(rec_len) > 1 or len(pg_len) > 1:
+            p_unv += 1
+            continue
+        if rec_len == pg_len:
+            p_ok += 1
+        elif str(rec.get('period_note') or '').strip():
+            p_open += 1
+        else:
+            p_bad += 1
+            p_fail.append((code, rec_len[0], pg_len[0]))
+    report(not p_fail, 'every period label names the length its own page names',
+           json.dumps(p_fail, ensure_ascii=False)[:600])
     report(not bad, 'every stated basis quotes a line that can be found', json.dumps(bad, ensure_ascii=False)[:600])
     report(not no_basis, 'a basis read from a page is a basis the record carries', ','.join(no_basis))
+    print('  PERIOD: %d agree with the page, %d carry an open note, %d unverified (no length on one side or several on one side)'
+          % (p_ok, p_open, p_unv))
     print('\n%d page quote(s) matched verbatim, %d document quote(s) accepted with their source named, '
           '%d quote(s) found in the reader\'s own note, %d failure(s)' % (checked, document_quotes, note_quotes, fails))
     return 1 if fails else 0
