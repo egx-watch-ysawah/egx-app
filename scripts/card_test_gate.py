@@ -133,6 +133,10 @@ SUITES = [
     'test_tv_reconcile_labels', # a TradingView row's label says which session it is and whether it is final
     'test_verdict_gen',         # a verdict is generated from the record it names, and an absent record is not a verdict
     'test_v103_catalogue',      # the catalogue of cards and routes answers for every code the app claims to cover
+    # WIRED ON 1 JANUARY 2027, the day it was found: the collapsed range card printed the شرارة rate with no label,
+    # straight after the range counts, beside a paragraph saying the card prints no direction percentage. Both numbers
+    # were true and about different populations; the label is what says so, and this holds it in both places.
+    'test_range_card_signal_label',
     'test_card_price_date',     # a price a card prints as its own carries the card's own close date (DTPP FIRE MEPA RAKT, 31 Dec 2026)
     'test_v104_batch1',         # the first batch's assertions, one per defect it was written against
     # WIRED ON 31 DECEMBER 2026, six at once, out of the nineteen that neither a workflow step nor this list ran. The
