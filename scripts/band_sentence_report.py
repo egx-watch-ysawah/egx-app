@@ -101,21 +101,34 @@ def main():
 SCENARIO = ('حساسية', 'سيناريو', 'لوحده', 'لوحدها', 'على أساس')
 
 
+def bands_in(text):
+    """Every band the text prints, in both shapes the cards use.
+
+    price_sync._foreign_range matches one shape - «النطاق يبقى 27.23 إلى 62.36» - and not the parenthesised one that most cards
+    actually print: «جوه النطاق التقريبي (27.75 إلى 62.36)». That is a gap in the SKIP branch too, and it is reported rather than
+    silently patched here: a stuck label inside parentheses is invisible to both. This function adds the second shape for the
+    report only, so nothing about what price_sync publishes changes.
+    """
+    import price_sync
+    out = []
+    for m in re.finditer(r'النطاق\s*(?:يبقى\s*)?' + price_sync.NUMRE + r'\s*(?:/|لـ|إلى|-)\s*' + price_sync.NUMRE, text):
+        out.append((price_sync.num(m.group(1)), price_sync.num(m.group(2)), m.start()))
+    for m in re.finditer(r'\(\s*' + price_sync.NUMRE + r'\s*(?:/|لـ|إلى|-)\s*' + price_sync.NUMRE + r'\s*\)', text):
+        out.append((price_sync.num(m.group(1)), price_sync.num(m.group(2)), m.start()))
+    return [(a_, b_, pos) for a_, b_, pos in out if a_ is not None and b_ is not None]
+
+
 def _foreign_at(text, L, H, abs_tol, rel_floor):
     """The band a sentence prints, when it is not this card's band at the given tolerance. None when there is no band, or when
     the band is the card's own. This is price_sync's parse - the same regex, the same numbers - with a different tolerance."""
-    import price_sync
     tol = max(abs_tol, rel_floor * abs(H - L)) if H != L else abs_tol
-    for m in re.finditer(r'النطاق\s*(?:يبقى\s*)?' + price_sync.NUMRE + r'\s*(?:/|لـ|إلى|-)\s*' + price_sync.NUMRE, text):
-        a_, b_ = price_sync.num(m.group(1)), price_sync.num(m.group(2))
-        if a_ is None or b_ is None:
-            continue
+    for a_, b_, pos in bands_in(text):
         if abs(a_ - L) <= tol and abs(b_ - H) <= tol:
-            return None
+            continue
         # the clause the band sits in, so a sensitivity is named as one and a stuck label is not excused by a word elsewhere
-        clause = text[max(0, m.start() - 200):m.start()]
+        clause = text[max(0, pos - 200):pos]
         if any(w in clause for w in SCENARIO):
-            return None
+            continue
         return (a_, b_)
     return None
 
