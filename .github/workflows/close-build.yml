@@ -419,6 +419,18 @@ jobs:
       # A line the reprice could not author is stated here, in the run log and in the step summary, instead of being
       # left to a count of a log key that dies with the runner. Reports, never fails the build: a missing log is said
       # out loud as unknown, and no reporting step may take today's close down.
+      # THE QUEUE IS REGENERATED FROM THE CARDS IT DESCRIBES, AFTER THE STEP THAT REWRITES THEM (main, 1 January 2027).
+      # VALUATION_METHOD_UNMAPPED.json was written by hand on 19 December and read by one test, so nothing regenerated it:
+      # measured on 1 January, 66 of its 216 basis strings no longer matched the card they quote (ACGC's band had moved
+      # 2.70-5.82 -> 3.07-6.18, AIFI had become "none (band withheld)"), so a third of the queue carried a reason that had
+      # stopped being true. A queue nobody runs is a queue that never empties. It runs here, after step 5 has rewritten the
+      # pb cards it reads and before the data commit stages it; test_page_sections fails when the file on disk is not what
+      # the generator would write, so a build that skips this step is caught by the next one.
+      - name: 5z. the valuation-method queue is regenerated from the cards step 5 just rewrote
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        run: |
+          python3 scripts/valuation_method_queue.py .
+          python3 scripts/valuation_method_queue.py . --check
       - name: 5a. Frozen card lines (every line the reprice kept instead of re-rendering it, with the text that stayed)
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         continue-on-error: true
@@ -689,7 +701,8 @@ jobs:
           # "nothing changed in the data" (independent review, 18 Dec 2026).
           for p in store peer_compare.json flow_signal.json flow_moves.json data.json egx30_level.json idx/spark.json \
                    tv_close_rows.json tv_close_hist.json fairvalue/ranges.json fairvalue/inputs.json \
-                   fairvalue/ui_inputs.json fairvalue/pb_reprice_skips.json fairvalue/data_publish.json; do
+                   fairvalue/ui_inputs.json fairvalue/pb_reprice_skips.json fairvalue/data_publish.json \
+                   VALUATION_METHOD_UNMAPPED.json; do
             [ -e "$p" ] && git add "$p"
           done
           for p in flow_combo_*.json; do [ -e "$p" ] && git add "$p"; done
