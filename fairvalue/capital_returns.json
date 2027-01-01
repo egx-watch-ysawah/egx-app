@@ -113,6 +113,7 @@
   "warning_ar": ""
  },
  "ACGC": {
+  "basis": "standalone",
   "refusal_ar": "استخراج النص، مش القوائم: النص المسحوب بيخلط الأرقام («تكلفة التشغيل مجلل (ربح / خسارة)» بدل «مجمل الربح»، وإجمالي الأصول من غير أرقام على السطر)، ومحتاج قراءة الصفحة",
   "status": "refused"
  },
@@ -560,6 +561,7 @@
   "warning_ar": ""
  },
  "AMES": {
+  "basis": "standalone",
   "fcf": {
    "capex": -9245403.0,
    "ocf": 8575458.0,
@@ -778,6 +780,7 @@
   "warning_ar": ""
  },
  "ASCM": {
+  "basis": "consolidated",
   "refusal_ar": "رأس المال المستخدم سالب: إجمالي الأصول ٨٣٣٬٦٣٠٬٠١٤ − الالتزامات المتداولة ٩٨٧٬٠٦٣٬٦٩٠ = سالب ١٥٣٬٤٣٣٬٦٧٦، يعني الالتزامات المتداولة أكبر من إجمالي الأصول، فالنسبة على أساس سالب مش عائد.",
   "status": "refused"
  },
@@ -2182,6 +2185,7 @@
   "warning_ar": ""
  },
  "GDWA": {
+  "basis": "consolidated",
   "period_months": 9,
   "read_by": "text layer",
   "roce": {
@@ -2470,6 +2474,7 @@
   "warning_ar": ""
  },
  "QNBE": {
+  "basis": "consolidated",
   "hold_ar": "الرقم قايم على صافي الربح وحقوق الملكية، بس إجمالي الأصول في القراءة مش مدافَع عنه؛ البطاقة مستنية لحد ما الصفحة تتقري تاني",
   "period_months": 9,
   "read_by": "text layer",
@@ -2489,6 +2494,7 @@
   "status": "held_assets_unverified"
  },
  "ROTO": {
+  "basis": "consolidated",
   "fcf": {
    "capex": 11410484,
    "capex_ar": "إنفاق على أصول ثابتة ١١٬٤١٠٬٤٨٤ (خارج)",
@@ -2513,6 +2519,7 @@
   "status": "fcf_only"
  },
  "SAUD": {
+  "basis": "consolidated",
   "period_months": 9,
   "read_by": "text layer",
   "roe": {
