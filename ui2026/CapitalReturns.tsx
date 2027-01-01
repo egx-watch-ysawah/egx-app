@@ -234,10 +234,14 @@ function useVerdicts(): any {
 
 function VerdictChip({ rec, code }: { rec: CapRec; code?: string }) {
   const d = useVerdicts();
-  const v: any = (rec as any).verdict || {};
+  // ONE SOURCE OF TRUTH FOR THE WORD (main, 1 January 2027). The chip used to fall back to rec.verdict, the record's own
+  // block, which is written once by hand and never regenerated: TALM's block still says the quality passed at a
+  // nine-month bar of 11.25% while verdicts.json, which the gate reads, says 14.47 against 15.00. A chip whose title
+  // contradicts the file the gate reads is the same fault as a gate that reads a different file from the chip. The word
+  // and its reason now come from verdicts.json alone; the record's block is not read here at all.
   const derived = code && d && d.words ? String(d.words[code] || '') : '';
-  const word = derived || String(v.decision || '').trim();
-  const why = arOnly((derived && d && d.why_ar ? d.why_ar[code as string] : '') || v.why_ar);
+  const word = derived;
+  const why = derived && d && d.why_ar ? arOnly(d.why_ar[code as string]) : '';
   if (!DECISIONS[word]) return null;
   return (
     <div className="cr-verdict-wrap" data-verdict={word} data-derived={derived ? '1' : '0'}>
