@@ -46,6 +46,10 @@ on:
       - 'fairvalue/card_templates.json'            # the slots every card renders
       - 'fairvalue/card_templates/rows/*.json'     # the per-code row files the face and the drawer read
       - 'fairvalue/ranges_slim.json'               # the served bands
+      # THE CARD RECORDS DEPLOY TOO (1 January 2027). build.mjs copies fairvalue/capital_returns.json into dist, and it
+      # was not in this list, so the join that put a ROCE on 41 cards reached main and the site kept serving the old
+      # 90-record file. A served data file with no push trigger is a deploy that depends on the next cron noticing.
+      - 'fairvalue/capital_returns.json'
       - 'fairvalue/card_templates_refusal.json'
       - 'fairvalue/peer_pull_status.json'
       - 'face/generated.ts'                        # the faces the card build writes; a face-only regen deploys nothing without this
