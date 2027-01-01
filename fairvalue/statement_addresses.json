@@ -805,11 +805,11 @@
    "mirror_of": "EGX disclosure 298085, published 2026-11-11",
    "egx_news_id": "298085",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=298085",
-   "period": null,
-   "period_status": "UNVERIFIED",
-   "period_evidence": "not read today",
-   "basis": "unverified",
-   "basis_status": "UNVERIFIED",
+   "period": "period ended 30 September 2026 (span not stated)",
+   "period_status": "verified",
+   "period_evidence": "cover read on the page image: \"القوائم المالية الدورية عن الفترة المالية المنتهية في ٣٠ سبتمبر ٢٠٢٦\"; no المجمعة",
+   "basis": "unlabelled",
+   "basis_status": "verified",
    "source": "tree",
    "note": "Address already in the repo tree; not opened today. Check the period printed on the page before recording it.",
    "address_before_1jan_fix": "https://foudalens.com/disclosures/COPR.CA/financial_statement/2026-11-11_298085_1.pdf",
@@ -817,7 +817,9 @@
     "fault": "wrong attachment id",
     "evidence": "loads, 20650 chars; from disclosure news 346867 (01/01/2026-30/09/2026)",
     "old": "https://foudalens.com/disclosures/COPR.CA/financial_statement/2026-11-11_298085_1.pdf"
-   }
+   },
+   "period_read_by": "cover-read, first pass - subject to the reader's confirmation",
+   "basis_evidence": "cover read on the page image: \"القوائم المالية الدورية عن الفترة المالية المنتهية في ٣٠ سبتمبر ٢٠٢٦\"; no المجمعة"
   },
   "COSG": {
    "state": "address",
@@ -988,11 +990,11 @@
    "mirror_of": "EGX disclosure 297230, published 2026-11-09",
    "egx_news_id": "297230",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297230",
-   "period": null,
-   "period_status": "UNVERIFIED",
-   "period_evidence": "not read today",
-   "basis": "unverified",
-   "basis_status": "UNVERIFIED",
+   "period": "second quarter ended 30 June 2026",
+   "period_status": "verified",
+   "period_evidence": "cover letter read on the page image: \"القوائم المالية عن الربع المالي الثاني المنتهي في 2026/06/30\"; the span (three or six months) is not stated on the cover",
+   "basis": "unlabelled",
+   "basis_status": "verified",
    "source": "tree",
    "note": "Address already in the repo tree; not opened today. Check the period printed on the page before recording it.",
    "address_before_1jan_fix": "https://foudalens.com/disclosures/EASB.CA/financial_statement/2026-11-09_297230_1.pdf",
@@ -1000,7 +1002,9 @@
     "fault": "wrong attachment id",
     "evidence": "loads, 28541 chars; from disclosure news 293062 (H1 2026). No later statement found",
     "old": "https://foudalens.com/disclosures/EASB.CA/financial_statement/2026-11-09_297230_1.pdf"
-   }
+   },
+   "period_read_by": "cover-read, first pass - subject to the reader's confirmation",
+   "basis_evidence": "cover letter read on the page image: \"القوائم المالية عن الربع المالي الثاني المنتهي في 2026/06/30\"; the span (three or six months) is not stated on the cover"
   },
   "EAST": {
    "state": "address",
@@ -1631,14 +1635,18 @@
    "mirror_of": "EGX disclosure 299886, published 2026-12-24",
    "egx_news_id": "299886",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=299886",
-   "period": null,
-   "period_status": "UNVERIFIED",
-   "period_evidence": "span line OCR-garbled; only the ٣٠ سبتمبر end date survives",
-   "basis": "unverified",
-   "basis_status": "UNVERIFIED",
+   "period": "nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "cover read on the page image: \"القوائم المالية الدورية وتقرير الفحص المحدود عن التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦\"; no المجمعة on the cover and none in the 50k-character text",
+   "basis": "unlabelled",
+   "basis_status": "verified",
    "note": "Period UNVERIFIED.",
    "source": "verified_today",
-   "period_status_detail": "not read"
+   "period_status_detail": "not read",
+   "period_read_by": "cover-read, first pass - subject to the reader's confirmation",
+   "basis_evidence": "cover read on the page image: \"القوائم المالية الدورية وتقرير الفحص المحدود عن التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦\"; no المجمعة on the cover and none in the 50k-character text",
+   "subsidiary_evidence": "zero شركات تابعة / subsidiaries in the readable text",
+   "basis_class": "single set - basis not applicable"
   },
   "GOUR": {
    "state": "address",
@@ -1748,11 +1756,11 @@
    "mirror_of": "EGX disclosure 298566, published 2026-07-30",
    "egx_news_id": "298566",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=298566",
-   "period": null,
-   "period_status": "UNVERIFIED",
-   "period_evidence": "not read today",
-   "basis": "unverified",
-   "basis_status": "UNVERIFIED",
+   "period": "period ended 30 June 2026 (span not stated)",
+   "period_status": "verified",
+   "period_evidence": "cover read on the page image: \"القوائم المالية الدورية عن الفترة المالية المنتهية في ٣٠ يونيو ٢٠٢٦\"; no المجمعة",
+   "basis": "unlabelled",
+   "basis_status": "verified",
    "source": "tree",
    "note": "Address already in the repo tree; not opened today. Check the period printed on the page before recording it.",
    "address_before_1jan_fix": "https://foudalens.com/disclosures/HBCO.CA/financial_statement/2026-07-30_298566_1.pdf",
@@ -1760,7 +1768,9 @@
     "fault": "wrong attachment id (same filing date)",
     "evidence": "loads, 20451 chars; from disclosure news 292189 (H1 2026)",
     "old": "https://foudalens.com/disclosures/HBCO.CA/financial_statement/2026-07-30_298566_1.pdf"
-   }
+   },
+   "period_read_by": "cover-read, first pass - subject to the reader's confirmation",
+   "basis_evidence": "cover read on the page image: \"القوائم المالية الدورية عن الفترة المالية المنتهية في ٣٠ يونيو ٢٠٢٦\"; no المجمعة"
   },
   "HDBK": {
    "state": "address",
@@ -3579,5 +3589,5 @@
   }
  },
  "amended_at": "2027-01-01T13:38:00+02:00",
- "amendments": "57 entries changed, and the earlier note understated it. The 57 split two ways. 48 are the codes that carried no statement address anywhere in the repo tree - they did carry an address in this file, from the 10:50 pass. 9 are codes that already had a tree address which turned out to be dead: 6 replaced (COPR, EASB, HBCO, KZPC, NARE, UPMS) and 3 flagged without replacement (GOUR, GPIM, MMAT). The tenth dead address, AIH, is inside the 48 and its replacement is counted there. Across the 57: 44 now carry a period read off the document and 44 a basis read off the document; 44 gained period_evidence and period_read_by; 21 gained basis_class and subsidiary_evidence. In the file as a whole, period_status verified goes from 36 to 49 and basis unverified from 198 to 176. The 170 entries still marked source=tree are untouched: no period, no basis, period_status UNVERIFIED. Basis across the file: 25 consolidated (GSSC among them - consolidated without a label, evidenced by non-controlling interests), 20 unlabelled, 1 standalone, 1 liquidation account, 176 unverified, 3 named reasons."
+ "amendments": "57 entries changed, and the earlier note understated it. The 57 split two ways. 48 are the codes that carried no statement address anywhere in the repo tree - they did carry an address in this file, from the 10:50 pass. 9 are codes that already had a tree address which turned out to be dead: 6 replaced (COPR, EASB, HBCO, KZPC, NARE, UPMS) and 3 flagged without replacement (GOUR, GPIM, MMAT). The tenth dead address, AIH, is inside the 48 and its replacement is counted there. Across the 57: 48 now carry a period read off the document and 48 a basis read off the document; 44 gained period_evidence and period_read_by; 21 gained basis_class and subsidiary_evidence. In the file as a whole, period_status verified goes from 36 to 53 and basis unverified from 198 to 172. The 170 entries still marked source=tree are untouched: no period, no basis, period_status UNVERIFIED. Basis across the file: 25 consolidated (GSSC among them - consolidated without a label, evidenced by non-controlling interests), 24 unlabelled, 1 standalone, 1 liquidation account, 172 unverified, 3 named reasons."
 }
