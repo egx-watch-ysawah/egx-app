@@ -24,6 +24,30 @@ Known readers of `sector` in the tree at the time of writing, and what to do wit
 Anything else that derives a reader-facing word from `sector` alone is a defect of this class: a field nobody checked,
 driving a sentence a reader believes.
 
+## Text is not a source
+
+Stated 1 January 2027, after a count of records whose figures have no provenance came out at four and was really
+forty-eight.
+
+A record's trace is one of four things: a **source field**, a **statement reference**, a **page number**, or a **URL**.
+A sentence somebody wrote about a number is none of them. `drawer_notes` and `notes` describe a figure to a reader;
+they are not evidence for it, and a record whose only company is a sentence is exactly the record nobody can check.
+
+Why it needed writing down: the first count read "has notes" as "has provenance" and reported four unsourced records in
+`fairvalue/capital_returns.json`. Restricting the trace to the four things above, the same file had **forty-eight** -
+forty-eight cards printing a ROCE or a free-cash-flow figure with nothing behind it. The wrong count was not a
+rounding error; it was a different question answered by accident, and it is the same mistake as reading a populated
+field as a verified one.
+
+How to apply it, in the two places it bites:
+
+- **A check that counts unsourced records** asks for one of the four and never for prose. If it accepts a note, it
+  reports a smaller number than the truth and the smaller number looks like progress.
+- **A source field that names a document is still only a claim.** Opening the link is the test: of thirty records with
+  `statement_source` inside the limb, nineteen opened, ten returned 429 because the host throttled the fetcher, and one
+  host did not answer at all. A rate limit is a fact about our fetching, not about the document - those ten are
+  unverified, not missing, and they get retried rather than counted as absent.
+
 ## What may be written when
 
 Two rules from 28 December 2026, both about a write rather than a computation, and both from a mechanism that was
