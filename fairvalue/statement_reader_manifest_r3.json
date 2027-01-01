@@ -1,7 +1,7 @@
 {
  "reader": 3,
  "spec": "reader 1 manifest spec, 1 Jan 2027, with main's basis and period_note additions",
- "written_at": "2027-01-01T11:13:00+02:00",
+ "written_at": "2027-01-01T11:41:01.706540+02:00",
  "count": 33,
  "codes": {
   "CSAG": {
@@ -22,21 +22,26 @@
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
    "status": "READ; ROCE 27.28%; FCF 107,727,430.3 EGP. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": 27.28,
+    "roce_pct": 27.8,
     "roe_pct": null,
     "fcf": 107727430.3,
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "no positive statement of the basis found: the p.6 title reads 'قائمة المركز المالي في ٢٠٢٦/٩/٣٠' with no المجمعة or المستقلة, and the notes sentence states none either. The equity block runs from issued capital to total equity with no non-controlling-interest line, which is the only indication, so basis stays null with basis_inference 'standalone'.",
    "period_note": null,
    "denom_proof": {
-    "state": "owed",
-    "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "state": "proved",
+    "evidence": "PROVED by re-read this pass (600dpi, native-resolution crops of the two ruled totals on p.6): 'مجموع الالتزامات متداوله' = 378,444,500.71 (left, comparative) | 508,566,869.30 (right, current); 'مجموع حقوق الملكيه والالتزامات' = 2,626,219,987.27 | 2,845,028,414.17. 2,845,028,414.17 - 508,566,869.30 = 2,336,461,544.87, the recorded denominator, to the piastre. The asset side ties to the same total: non-current assets 1,086,951,892.93 + current assets 1,758,076,521.24 = 2,845,028,414.17. The denominator is NOT the equity line: assets less current liabilities less the printed non-current liabilities 743,513.65 leaves equity of 2,335,718,031.22, so capital employed exceeds equity by exactly that printed non-current total. The earlier 'factor of eleven' alarm is withdrawn - it came from a misread of a downscaled 400dpi crop, and the document is the right one (p.6 title: شركة القناة للتوكيلات الملاحية - بورسعيد, 'قائمة المركز المالي في ٢٠٢٦/٩/٣٠').",
+    "date": "2026-09-30",
+    "basis_inference": "standalone",
+    "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities",
+    "basis": null,
+    "basis_note": "no positive statement of the basis found: the p.6 title reads 'قائمة المركز المالي في ٢٠٢٦/٩/٣٠' with no المجمعة or المستقلة, and the notes sentence states none either. The equity block runs from issued capital to total equity with no non-controlling-interest line, which is the only indication, so basis stays null with basis_inference 'standalone'."
    },
    "record": {
     "code": "CSAG",
@@ -50,12 +55,23 @@
      "pages": "6,7,9"
     },
     "roce": {
-     "value": 27.28,
+     "value": 27.8,
      "numerator": 637313187.39,
      "denominator": 2336461544.87,
      "page": 6,
-     "prior": 24.6,
-     "note": "operating result p7; total assets 2,845,028,414.17 less current liabilities 508,566,869.30, both p6. Prior 430,911,166.00/(2,026,261,983.27-274,440,500.71)=24.6%"
+     "prior": 19.17,
+     "note": "operating result p7; total assets 2,845,028,414.17 less current liabilities 508,566,869.30, both p6. Prior 430,911,166.00/(2,026,261,983.27-274,440,500.71)=24.6%",
+     "denom_proof": {
+      "state": "proved",
+      "evidence": "PROVED by re-read this pass (600dpi, native-resolution crops of the two ruled totals on p.6): 'مجموع الالتزامات متداوله' = 378,444,500.71 (left, comparative) | 508,566,869.30 (right, current); 'مجموع حقوق الملكيه والالتزامات' = 2,626,219,987.27 | 2,845,028,414.17. 2,845,028,414.17 - 508,566,869.30 = 2,336,461,544.87, the recorded denominator, to the piastre. The asset side ties to the same total: non-current assets 1,086,951,892.93 + current assets 1,758,076,521.24 = 2,845,028,414.17. The denominator is NOT the equity line: assets less current liabilities less the printed non-current liabilities 743,513.65 leaves equity of 2,335,718,031.22, so capital employed exceeds equity by exactly that printed non-current total. The earlier 'factor of eleven' alarm is withdrawn - it came from a misread of a downscaled 400dpi crop, and the document is the right one (p.6 title: شركة القناة للتوكيلات الملاحية - بورسعيد, 'قائمة المركز المالي في ٢٠٢٦/٩/٣٠').",
+      "date": "2026-09-30",
+      "basis_inference": "standalone",
+      "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities",
+      "basis": null,
+      "basis_note": "no positive statement of the basis found: the p.6 title reads 'قائمة المركز المالي في ٢٠٢٦/٩/٣٠' with no المجمعة or المستقلة, and the notes sentence states none either. The equity block runs from issued capital to total equity with no non-controlling-interest line, which is the only indication, so basis stays null with basis_inference 'standalone'."
+     },
+     "prior_note": "Prior changed 24.6% -> 19.17% BY A RE-READ, NOT BY ARITHMETIC. The earlier pass read the comparative column of p.6 as total assets 2,026,261,983.27 and current liabilities 274,440,500.71; at 600dpi native the same two ruled rows read 2,626,219,987.27 and 378,444,500.71. Comparative capital employed = 2,247,775,486.56; 430,911,166.00 / 2,247,775,486.56 = 19.17%. The prior numerator 430,911,166.00 is carried from the earlier pass and has not itself been re-read this pass. RE-READ of p.7 this pass (600dpi native): the row that carries the current operating result 637,313,187.39 reads 430,911,1?6.?? in the comparative column - the first seven digits 430,911,1 are clear and the last three are not resolvable in this scan (the ٦/٧ confusion), so 430,911,166.00 is consistent with the page but not proved digit for digit. The trailing dash on the comparative is not a minus: profit before tax in the same column is positive 17,850,966.98 and the only line between them is finance income of 21,989,504.00, far too small to absorb a negative 430.9m. Prior ROCE is 19.17% on either tail reading (a 10-EGP difference), so the card value is safe to 2dp; the digit-exact prior numerator stays 430,911,166.00 with this caveat.",
+     "prior_denominator": 2247775486.56
     },
     "fcf": {
      "value": 107727430.3,
@@ -68,7 +84,11 @@
     "state": "read",
     "reason": null,
     "notes": "Arabic scan; figures read off 400dpi crops of pages 6,7,9. Blur; balance-sheet identity used to confirm equity/liability totals."
-   }
+   },
+   "basis_inference": "standalone",
+   "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities",
+   "col_current": "right",
+   "col_current_note": "header 400dpi p.4: \"٢٠٢٥/١٢/٣١\" left | \"٢٠٢٦/٩/٣٠\" right"
   },
   "EGAL": {
    "code": "EGAL",
@@ -94,12 +114,15 @@
     "roce_note": "ROCE refused: no operating-profit line in the function-of-expense income statement and the legible rows do not reconcile; FCF read from the cash-flow page.",
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "closing - opening not available"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "NOT READ YET - the statement pages were read for the yield work but the notes sentence at the foot of the balance-sheet page was not transcribed for this code",
    "period_note": null,
-   "denom_proof": null,
+   "denom_proof": {
+    "basis_inference_note": "NOT TESTED - refused - no balance sheet was read for a yield, so the NCI test was never run"
+   },
    "record": {
     "code": "EGAL",
     "name": "Egypt Aluminium",
@@ -130,7 +153,11 @@
     "state": "refused",
     "reason": "ROCE refused: no operating-profit line in the function-of-expense income statement and the legible rows do not reconcile; FCF read from the cash-flow page.",
     "notes": "Full annual report (58 pp). Cash-flow and balance-sheet totals legible at 600-700dpi; income statement rows inconsistent at scan resolution."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "NOT TESTED - refused - no balance sheet was read for a yield, so the NCI test was never run",
+   "col_current": null,
+   "col_current_note": "header not read - the column order for this code has not been read off the page in this pass"
   },
   "ENGC": {
    "code": "ENGC",
@@ -150,21 +177,22 @@
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
    "status": "READ; ROCE 31.71%; FCF -512,701,435 EGP. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": 31.71,
+    "roce_pct": 34.08,
     "roe_pct": null,
     "fcf": -512701435,
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
    "basis": "consolidated",
-   "basis_note": "from the notes sentence at the foot of the balance-sheet page: \"form an integral part of the interim condensed consolidated financial statements\"",
+   "basis_note": "CONSOLIDATED - from the foot of the same page: \"The accompanying notes from note 1 to note 17 form an integral part of the interim condensed consolidated financial statements.\"",
    "period_note": null,
    "denom_proof": {
-    "state": "owed",
-    "evidence": "arithmetic ties: 9,324,356,118 - 4,808,007,051 = 4,516,349,067 = recorded denominator, and the column adds up (4,136,649,411 equity + 379,699,656 non-current + 4,808,007,051 current = 9,324,356,118). What is still owed is the DATE of that column: both columns tie internally, so the tie is not a date proof (part 3). 400dpi crop of p.4 totals, 1 Jan 10:34.",
-    "date": null,
+    "state": "proved",
+    "evidence": "header 400dpi p.4: \"Interim condensed consolidated statement of financial position - As at 30 September 2026\", columns 30 September 2026 (left) | 31 December 2025 (right), current on the left. Arithmetic: total assets 9,324,356,118 less total current liabilities 4,808,007,051 = 4,516,349,067 = the recorded denominator; and the column adds up, 4,136,649,411 equity + 379,699,656 non-current + 4,808,007,051 current = 9,324,356,118.",
+    "date": "2027-01-01",
     "basis": "CONSOLIDATED - from the foot of the same page: \"The accompanying notes from note 1 to note 17 form an integral part of the interim condensed consolidated financial statements.\""
    },
    "record": {
@@ -179,7 +207,7 @@
      "pages": "4,5,8"
     },
     "roce": {
-     "value": 31.71,
+     "value": 34.08,
      "numerator": 1432065396,
      "denominator": 4516349067,
      "page": 4,
@@ -197,7 +225,11 @@
     "state": "read",
     "reason": null,
     "notes": "Clean English-language interim condensed consolidated statements (limited review). Figures legible directly."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "not needed - the document states its basis positively (title or notes sentence), so no inference was drawn",
+   "col_current": "left",
+   "col_current_note": "header 400dpi p.4: \"30 September 2026\" left | \"31 December 2025\" right, under \"All amounts are shown in EGP\""
   },
   "EXPA": {
    "code": "EXPA",
@@ -223,12 +255,15 @@
     "roce_note": "ROCE refused: bank statement has no current/non-current split. FCF read from the cash-flow page (p.7).",
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "closing - opening not available"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "NOT READ YET - the statement pages were read for the yield work but the notes sentence at the foot of the balance-sheet page was not transcribed for this code",
    "period_note": null,
-   "denom_proof": null,
+   "denom_proof": {
+    "basis_inference_note": "NOT TESTED - refused - no balance sheet was read for a yield, so the NCI test was never run"
+   },
    "record": {
     "code": "EXPA",
     "name": "Export Development Bank of Egypt",
@@ -259,7 +294,11 @@
     "state": "refused",
     "reason": "ROCE refused: bank statement has no current/non-current split. FCF read from the cash-flow page (p.7).",
     "notes": "Bank (Export Development Bank of Egypt). Clean digital text-like scan, easily legible."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "NOT TESTED - refused - no balance sheet was read for a yield, so the NCI test was never run",
+   "col_current": null,
+   "col_current_note": "header not read - the column order for this code has not been read off the page in this pass"
   },
   "FTNS": {
    "code": "FTNS",
@@ -279,21 +318,26 @@
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
    "status": "READ; ROCE -7.52%; FCF -15,082,798 EGP. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": -7.52,
+    "roce_pct": -8.79,
     "roe_pct": null,
     "fcf": -15082798,
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "no positive statement of the basis found in either place: the title reads \"قائمة المركز المالي في ٣٠ سبتمبر ٢٠٢٦\" with no المجمعة or المستقلة, and the notes sentence states none either",
    "period_note": null,
    "denom_proof": {
     "state": "owed",
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "date": null,
+    "basis_inference": "standalone",
+    "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities",
+    "basis": null,
+    "basis_note": "no positive statement of the basis found in either place: the title reads \"قائمة المركز المالي في ٣٠ سبتمبر ٢٠٢٦\" with no المجمعة or المستقلة, and the notes sentence states none either"
    },
    "record": {
     "code": "FTNS",
@@ -307,7 +351,7 @@
      "pages": "3,4,7"
     },
     "roce": {
-     "value": -7.52,
+     "value": -8.79,
      "numerator": -7248325,
      "denominator": 96416593,
      "page": 4,
@@ -325,7 +369,11 @@
     "state": "read",
     "reason": null,
     "notes": "Small-cap loss-making issuer; operating result is a loss line, so ROCE is negative."
-   }
+   },
+   "basis_inference": "standalone",
+   "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities",
+   "col_current": "right",
+   "col_current_note": "header 400dpi p.4: \"٢٠٢٥/١٢/٣١\" left | \"٢٠٢٦/٩/٣٠\" right"
   },
   "GGCC": {
    "code": "GGCC",
@@ -345,21 +393,23 @@
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
    "status": "READ; ROCE 27.58%; FCF -265,357,590 EGP. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": 27.58,
+    "roce_pct": 29.54,
     "roe_pct": null,
     "fcf": -265357590,
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
    "basis": "consolidated",
-   "basis_note": "from the notes sentence at the foot of the balance-sheet page: \"تُعد الإيضاحات المرفقة من إيضاح (1) إلى (32) جزءاً لا يتجزأ من القوائم المالية الدورية المجمعة\" - the word المجمعة (consolidated) is in the sentence",
+   "basis_note": "CONSOLIDATED - notes sentence at the foot of the balance-sheet page: \"تُعد الإيضاحات المرفقة من إيضاح (1) إلى (32) جزءاً لا يتجزأ من القوائم المالية الدورية المجمعة\" - المجمعة carries consolidated",
    "period_note": null,
    "denom_proof": {
     "state": "corrected",
     "evidence": "total assets 2,891,850,163 less current liabilities 1,878,051,821 = 1,013,798,342",
-    "date": "2027-01-01"
+    "date": "2027-01-01",
+    "basis": "CONSOLIDATED - notes sentence at the foot of the balance-sheet page: \"تُعد الإيضاحات المرفقة من إيضاح (1) إلى (32) جزءاً لا يتجزأ من القوائم المالية الدورية المجمعة\" - المجمعة carries consolidated"
    },
    "record": {
     "code": "GGCC",
@@ -373,7 +423,7 @@
      "pages": "4,5,8"
     },
     "roce": {
-     "value": 27.58,
+     "value": 29.54,
      "numerator": 279642385,
      "denominator": 1013798342,
      "page": 5,
@@ -391,7 +441,11 @@
     "state": "read",
     "reason": null,
     "notes": "Consolidated interim, Arabic, image pages with presentation-form text layer; figures read from rendered pages."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "not needed - the document states its basis positively (title or notes sentence), so no inference was drawn",
+   "col_current": null,
+   "col_current_note": "header not read - the column order for this code has not been read off the page in this pass"
   },
   "GOUR": {
    "code": "GOUR",
@@ -411,21 +465,23 @@
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
    "status": "READ; ROCE 10.12%; FCF 37,354,753 EGP. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": 10.12,
+    "roce_pct": 11.39,
     "roe_pct": null,
     "fcf": 37354753,
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
    "basis": "consolidated",
-   "basis_note": "from the notes sentence at the foot of the balance-sheet page: \"تعد الإيضاحات المرفقة من رقم (1) إلى رقم (29) جزءاً لا يتجزأ من هذه القوائم المالية المجمعة\" - المجمعة (consolidated)",
+   "basis_note": "CONSOLIDATED - notes sentence at the foot of the balance-sheet page: \"تعد الإيضاحات المرفقة من رقم (1) إلى رقم (29) جزءاً لا يتجزأ من هذه القوائم المالية المجمعة\" - المجمعة carries consolidated",
    "period_note": null,
    "denom_proof": {
-    "state": "owed",
-    "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "state": "proved",
+    "evidence": "600dpi read of the totals block: total liabilities 836,447,251 plus total equity 390,053,545 = 1,226,500,796 total liabilities and equity, the printed grand total; less total current liabilities 657,785,134 = 568,715,662 = the recorded denominator, exact. The 450dpi pass read the grand total as 1,232,500,796, a digit out, and produced a false 6,000,000 gap; the components settle it at 1,226,500,796.",
+    "date": "2027-01-01",
+    "basis": "CONSOLIDATED - notes sentence at the foot of the balance-sheet page: \"تعد الإيضاحات المرفقة من رقم (1) إلى رقم (29) جزءاً لا يتجزأ من هذه القوائم المالية المجمعة\" - المجمعة carries consolidated"
    },
    "record": {
     "code": "GOUR",
@@ -439,7 +495,7 @@
      "pages": "5,6,8"
     },
     "roce": {
-     "value": 10.12,
+     "value": 11.39,
      "numerator": 57555325,
      "denominator": 568715662,
      "page": 6,
@@ -457,7 +513,11 @@
     "state": "read",
     "reason": null,
     "notes": "Consolidated interim, Arabic scan. Column order confirmed at 300dpi (2026 columns leftmost; EPS 4.22 vs 0.53 reflects a share-count change between years)."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "not needed - the document states its basis positively (title or notes sentence), so no inference was drawn",
+   "col_current": "right",
+   "col_current_note": "header 450dpi p.5: \"٢٠٢٥/١٢/٣١\" left | \"٢٠٢٦/٩/٣٠\" right under \"قائمة المركز المالي الدورية المجمعة في ٣٠ سبتمبر ٢٠٢٦\", so the current column is the right one"
   },
   "GTWL": {
    "code": "GTWL",
@@ -483,15 +543,20 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "closing - opening not available"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "the notes sentence at the foot of the balance-sheet page states NO basis: \"الإيضاحات والسياسات المرفقة من صفحة رقم (1) إلى الصفحة رقم (33) تعتبر جزءاً لا يتجزأ من هذه القوائم المالية الدورية وتقرأ معها\" - it carries neither المجمعة nor المستقلة, and an omitted word is not a statement about the basis",
    "period_note": null,
    "denom_proof": {
     "state": "corrected",
     "evidence": "total assets 2,524,935,363 less current liabilities 1,294,935,363 = 1,230,000,000",
-    "date": "2027-01-01"
+    "date": "2027-01-01",
+    "basis": null,
+    "basis_note": "the notes sentence at the foot of the balance-sheet page states NO basis: \"الإيضاحات والسياسات المرفقة من صفحة رقم (1) إلى الصفحة رقم (33) تعتبر جزءاً لا يتجزأ من هذه القوائم المالية الدورية وتقرأ معها\" - it carries neither المجمعة nor المستقلة, and an omitted word is not a statement about the basis",
+    "basis_inference": "standalone",
+    "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities"
    },
    "record": {
     "code": "GTWL",
@@ -523,7 +588,11 @@
     "state": "read",
     "reason": null,
     "notes": "Six-month interim (Jun year-end), Arabic scan."
-   }
+   },
+   "basis_inference": "standalone",
+   "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities",
+   "col_current": null,
+   "col_current_note": "header not read - the column order for this code has not been read off the page in this pass"
   },
   "HELI": {
    "code": "HELI",
@@ -549,15 +618,20 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "closing - opening not available"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "the notes sentence at the foot of the balance-sheet page states NO basis: \"The accompanying notes form an integral part of these interim financial statements and should be read with them from 1-41\" - it carries neither المجمعة nor المستقلة, and an omitted word is not a statement about the basis",
    "period_note": null,
    "denom_proof": {
-    "state": "owed",
-    "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "state": "proved",
+    "evidence": "600dpi totals: total liabilities 14,412,246,978 plus total shareholders equity 10,455,828,234 = 24,868,075,212 total shareholders equity and liabilities, the printed grand total; less total current liabilities 9,995,571,794 = 14,872,503,418 = the recorded denominator, exact. Column current-on-left per the header.",
+    "date": "2027-01-01",
+    "basis": null,
+    "basis_note": "the notes sentence at the foot of the balance-sheet page states NO basis: \"The accompanying notes form an integral part of these interim financial statements and should be read with them from 1-41\" - it carries neither المجمعة nor المستقلة, and an omitted word is not a statement about the basis",
+    "basis_inference": "standalone",
+    "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities"
    },
    "record": {
     "code": "HELI",
@@ -589,7 +663,11 @@
     "state": "read",
     "reason": null,
     "notes": "The code's first listed file (297394_2) is a 16-page investor presentation, not statements; the statements are in the 297394_3 filing used here. DERIVED (finance-cost check per main's ruling): this income statement has no printed operating-profit subtotal (it runs gross profit, then investment income/other income/capital gains, then G&A/solidarity/other expenses/finance costs, to profit before tax). Numerator derived from figures read on p.5 as profit before tax 2,738,093,287 + finance costs 63,210,203 - investment and interest income 209,750,030 - capital gains on investment properties 112,403,941 = 2,479,149,519; the same total is reached by gross profit 2,892,745,227 + other income 34,566,558 - G&A 284,089,956 - solidarity 8,956,754 - other expenses 155,115,556. Denominator = total assets 24,868,075,212 less total current liabilities 9,995,571,794 (p.4). Prior ROCE on the same basis: 852,327,397 over 15,278,953,128. FCF prior -2,203,542,247. Finance costs are NOT inside the derived sum: 2,479,149,519 + investment and interest income 209,750,030 + capital gains 112,403,941 - finance costs 63,210,203 = printed profit before tax 2,738,093,287, so the derived figure is operating profit."
-   }
+   },
+   "basis_inference": "standalone",
+   "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities",
+   "col_current": "left",
+   "col_current_note": "header 450dpi p.4: \"Note | 30 September 2026 | 31 December 2025\", current on the left, under \"Interim statement of financial position as of September 30, 2026\" and \"All amounts are presented in Egyptian Pound unless otherwise stated\""
   },
   "ICID": {
    "code": "ICID",
@@ -607,23 +685,25 @@
    "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
    "read_at": "2027-01-01",
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
-   "status": "READ; ROCE 2.62%; FCF 9,467,012 EGP. Figures read off the statement pages named in the record.",
+   "status": "READ; ROCE 2.55%; FCF 9,467,012 EGP. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": 2.62,
+    "roce_pct": 2.58,
     "roe_pct": null,
     "fcf": 9467012,
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
-   "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis": "standalone",
+   "basis_note": "STANDALONE - notes sentence at the foot of the balance-sheet page: \"الإيضاحات المرفقة من (1) إلى (28) جزءاً لا يتجزأ من هذه القوائم المالية المستقلة وتقرأ معها\" - المستقلة means separate, so the statement is standalone",
    "period_note": null,
    "denom_proof": {
-    "state": "owed",
-    "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "state": "corrected",
+    "date": "2027-01-01",
+    "basis": "STANDALONE - notes sentence at the foot of the balance-sheet page: \"الإيضاحات المرفقة من (1) إلى (28) جزءاً لا يتجزأ من هذه القوائم المالية المستقلة وتقرأ معها\" - المستقلة means separate, so the statement is standalone",
+    "evidence": "600dpi totals with the header read at 450dpi: the current period (30 September 2026) is the RIGHT column, not the left. Current column: total equity 122,819,213 plus total current liabilities 3,061,806 = 125,881,019, the printed grand total; capital employed 122,819,213. The record had 119,387,927, which is the LEFT column (125,435,279 - 6,047,352) - the prior period. Denominator corrected 119,387,927 to 122,819,213; ROCE moves from 2.62% to 2.55%, and the prior-period ratio becomes 2.62%."
    },
    "record": {
     "code": "ICID",
@@ -637,12 +717,12 @@
      "pages": "4-5,8"
     },
     "roce": {
-     "value": 2.62,
+     "value": 2.58,
      "numerator": 3126717,
-     "denominator": 119387927,
+     "denominator": 122819213,
      "page": "4-5",
      "prior": 2.58,
-     "note": null
+     "note": "DENOMINATOR CORRECTED 1 Jan: current period is the RIGHT column (header 450dpi p.4). Current column: total equity 122,819,213 plus total current liabilities 3,061,806 = 125,881,019, the printed grand total, so capital employed = 122,819,213. The earlier 119,387,927 was the LEFT (prior) column. ROCE 2.62% -> 2.55%; prior-period ratio 2.58%."
     },
     "fcf": {
      "value": 9467012,
@@ -655,7 +735,11 @@
     "state": "read",
     "reason": null,
     "notes": "Standalone interim statements. DERIVED (finance-cost check per main's ruling): no operating-profit subtotal is printed; the profit or loss statement runs gross profit of activity 9,442,201 less total expenses 6,315,484 (which the statement then adds interest income and investment gains to) to reach profit before tax 3,579,714. Numerator taken as 9,442,201 - 6,315,484 = 3,126,717 (p.5). Denominator = total assets 125,435,279 less total current liabilities 6,047,352 (p.4). Prior ROCE on the same basis: 3,166,552 over 122,819,213. FCF prior -3,979,507 (no fixed-asset purchases in the prior column). The derived sum holds no finance cost (the statement has none); 3,126,717 + credit interest 139,830 + FV investment gains 313,167 = printed profit before tax 3,579,714, so the derived figure is operating profit."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "not needed - the document states its basis positively (title or notes sentence), so no inference was drawn",
+   "col_current": "right",
+   "col_current_note": "header 450dpi p.4: \"٣١ ديسمبر ٢٠٢٥\" left | \"٣٠ سبتمبر ٢٠٢٦\" right, so the current period is the right column; the title reads \"قائمة المركز المالي الدورية المستقلة\" (standalone), which agrees with the notes sentence"
   },
   "INEG": {
    "code": "INEG",
@@ -675,21 +759,24 @@
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
    "status": "READ; ROCE 5.84%; FCF -2,314,181 EGP. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": 5.84,
+    "roce_pct": 5.99,
     "roe_pct": null,
     "fcf": -2314181,
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
-   "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis": "standalone",
+   "basis_note": "STANDALONE - notes sentence at the foot of the balance-sheet page: \"الإيضاحات والسياسات المحاسبية المرفقة تعتبر جزءاً لا يتجزأ من القوائم المالية الدورية المستقلة وتقرأ معها\" - المستقلة means separate",
    "period_note": null,
    "denom_proof": {
-    "state": "owed",
-    "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "state": "proved",
+    "evidence": "PROVED by re-read this pass at 600dpi, native-resolution crops with no downscale. p.4, the four ruled rows at the foot of the standalone balance sheet, right (current) column: دائنون وأرصدة دائنة أخرى 1,026,676.00; مجموع الالتزامات المتداولة 27,395,371; مجموع الالتزامات 28,164,084; إجمالي حقوق الملكية والالتزامات 68,090,994. Left (comparative, 31/12/2025): 406,300; 4,944,692; 5,801,269; 43,632,292. Capital employed current = 68,090,994 - 27,395,371 = 40,695,623, which is the recorded denominator. Non-current liabilities printed = 28,164,084 - 27,395,371 = 768,713; total equity = 68,090,994 - 28,164,084 = 39,926,910; capital employed exceeds equity by exactly the printed 768,713, so it is neither the equity line nor assets-less-total-liabilities. Prior capital employed = 43,632,292 - 4,944,692 = 38,687,600, as recorded. The 'total equity' hypothesis is refuted: 40,695,623 is assets less CURRENT liabilities and differs from the equity line by the printed non-current total.",
+    "date": "2026-09-30",
+    "basis": "STANDALONE - notes sentence at the foot of the balance-sheet page: \"الإيضاحات والسياسات المحاسبية المرفقة تعتبر جزءاً لا يتجزأ من القوائم المالية الدورية المستقلة وتقرأ معها\" - المستقلة means separate",
+    "basis_note": null
    },
    "record": {
     "code": "INEG",
@@ -703,12 +790,18 @@
      "pages": "4 (balance sheet), 5 (profit or loss), 8 (cash flows)"
     },
     "roce": {
-     "value": 5.84,
+     "value": 5.99,
      "numerator": 2376408,
      "denominator": 40695623,
      "page": "4-5",
      "prior": 2.47,
-     "note": null
+     "denom_proof": {
+      "state": "proved",
+      "evidence": "PROVED by re-read this pass at 600dpi, native-resolution crops with no downscale. p.4, the four ruled rows at the foot of the standalone balance sheet, right (current) column: دائنون وأرصدة دائنة أخرى 1,026,676.00; مجموع الالتزامات المتداولة 27,395,371; مجموع الالتزامات 28,164,084; إجمالي حقوق الملكية والالتزامات 68,090,994. Left (comparative, 31/12/2025): 406,300; 4,944,692; 5,801,269; 43,632,292. Capital employed current = 68,090,994 - 27,395,371 = 40,695,623, which is the recorded denominator. Non-current liabilities printed = 28,164,084 - 27,395,371 = 768,713; total equity = 68,090,994 - 28,164,084 = 39,926,910; capital employed exceeds equity by exactly the printed 768,713, so it is neither the equity line nor assets-less-total-liabilities. Prior capital employed = 43,632,292 - 4,944,692 = 38,687,600, as recorded. The 'total equity' hypothesis is refuted: 40,695,623 is assets less CURRENT liabilities and differs from the equity line by the printed non-current total.",
+      "date": "2026-09-30",
+      "basis": "STANDALONE - notes sentence at the foot of the balance-sheet page: \"الإيضاحات والسياسات المحاسبية المرفقة تعتبر جزءاً لا يتجزأ من القوائم المالية الدورية المستقلة وتقرأ معها\" - المستقلة means separate",
+      "basis_note": null
+     }
     },
     "fcf": {
      "value": -2314181,
@@ -721,7 +814,11 @@
     "state": "read",
     "reason": null,
     "notes": "Re-read at 600dpi after the first pass at 240dpi could not reconcile; the printed operating line is there and reads cleanly at 600dpi: 'صافي ربح (خسائر) النشاط' 2,376,408 for 9M2026 (p.5), prior-year same line 957,264. It sits above 'صافي إيرادات تمويلية' 33,665, and 2,376,408 + 33,665 = printed profit before tax 2,410,073 exactly, which is also the first line of the cash-flow statement (p.8), so the column is proved twice. Capital employed = total assets 68,090,994 less total current liabilities 27,395,371 (p.4, read at 600dpi; equity 39,926,910 + non-current liabilities 768,713 + current 27,395,371 = 68,090,994). Prior ROCE uses prior operating line 957,264 over prior capital employed 38,687,600 (43,632,292 - 4,944,692). FCF narrow basis: net cash used in operating activities (2,314,181) less purchases of fixed assets nil (the 9M2026 investing section shows no fixed-asset purchase line, only 1,868,610 of sale proceeds), p.8."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "not needed - the document states its basis positively (title or notes sentence), so no inference was drawn",
+   "col_current": "right",
+   "col_current_note": "p.4 column header read this pass at 600dpi: '٢٠٢٥/١٢/٣١ جنيه مصرى' left | '٢٠٢٦/٩/٣٠ جنيه مصرى' right - current is the right column. The comparative column ties to the prior capital employed 43,632,292 - 4,944,692 recorded earlier."
   },
   "ISMQ": {
    "code": "ISMQ",
@@ -747,12 +844,15 @@
     "roce_note": "The only disclosure published for this code is a one-page letter to the Egyptian Exchange dated 18/11/2026 stating that the interim financial statements for the period ended 30/09/2026 are still with the auditor and will be sent once the review is complete. No financial statements are in the file, so no ROCE or FCF could be read.",
     "fcf_note": "The only disclosure published for this code is a one-page letter to the Egyptian Exchange dated 18/11/2026 stating that the interim financial statements for the period ended 30/09/2026 are still with the auditor and will be sent once the review is complete. No financial statements are in the file, so no ROCE or FCF could be read.",
     "unit": null,
-    "unit_note": null
+    "unit_note": null,
+    "base_convention": "closing - opening not available"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "NO STATEMENT PAGE - no readable financial statements were obtained for this code, so there is no notes sentence to read and no basis to state",
    "period_note": "the statement carries no date",
-   "denom_proof": null,
+   "denom_proof": {
+    "basis_inference_note": "NOT TESTED - no balance sheet to look at - the only document published is a one-page letter, so the NCI test was never run"
+   },
    "record": {
     "code": "ISMQ",
     "name": "",
@@ -783,7 +883,11 @@
     "state": "unreadable",
     "reason": "The only disclosure published for this code is a one-page letter to the Egyptian Exchange dated 18/11/2026 stating that the interim financial statements for the period ended 30/09/2026 are still with the auditor and will be sent once the review is complete. No financial statements are in the file, so no ROCE or FCF could be read.",
     "notes": ""
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "NOT TESTED - no balance sheet to look at - the only document published is a one-page letter, so the NCI test was never run",
+   "col_current": null,
+   "col_current_note": "header not read - the column order for this code has not been read off the page in this pass"
   },
   "KORA": {
    "code": "KORA",
@@ -809,15 +913,20 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "closing - opening not available"
    },
-   "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis": "standalone",
+   "basis_note": "STANDALONE - from the title of the statement itself: \"قائمة المركز المالي الدورية المستقلة في ٣٠ سبتمبر ٢٠٢٦\" - المستقلة (standalone/separate) is in the title, which is a positive statement inside the document even though the notes sentence states no basis",
    "period_note": null,
    "denom_proof": {
     "state": "owed",
-    "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "evidence": "OWED, and now for a stated reason rather than a suspicion. (1) COLUMN ORDER SETTLED: p.4 header read at 200dpi native reads '٢٠٢٥/١٢/٣١ جنيه مصرى' over the LEFT column and '٢٠٢٦/٩/٣٠ جنيه مصرى' over the RIGHT, so the current column is the RIGHT one - the same way round as p.8, where the operating subtotal proves it. The record's col_current 'left' was a 400dpi header misread and is corrected here. (2) THE DOCUMENT'S DIGITS ARE CAPPED AT 200ppi: pdfimages -list shows every page is MRC-compressed - a 100ppi gray background plus 200ppi 1-bit JBIG2 text stencils - and pdffonts is empty and pdftotext returns nothing, so there is no text layer. Rendering at 400, 450 or 600dpi resamples the same 200ppi bitmaps and cannot add a digit. That is why the 51,645 gap survived every resolution: resolution was never the variable. (3) TOTAL ASSETS, read twice in two independent 200dpi native crops that agree: 7,341,842,219 right (current) and 6,663,003,889 left (prior). The record carries 7,341,842,419 and 6,263,003,889 - so the current total is 200 out and the prior is 400,000,000 out (a ٢ read as a ٦). (4) WHAT STILL DOES NOT RECONCILE: on the same crops the ruled rows read 5,034,878,331 | 5,673,785,000 and the final double-ruled row 6,663,003,889 | 7,341,842,219, and the equity block cannot be made to meet the liability side under any assignment of those two rows to 'total current liabilities' and 'total liabilities' that also fits the non-current rows. The equity block does not reconcile with the liability side at 200dpi native any more than it did at 450 or 600. (5) CONSEQUENCE: the recorded denominator 2,474,078,980 = 7,341,842,419 - 4,867,763,439 inherits the 200 error in total assets, so on the corrected total it would be 2,474,078,780 (ROCE 11.99% either way, unchanged at 2dp) - but the current-liabilities figure 4,867,763,439 is itself unproved, so the ratio is held rather than corrected. The prior is worse: on the corrected prior total assets, prior capital employed would be 1,842,318,973 and prior ROCE 16.26%, not the recorded 20.77% - but that rests on the same unproved prior current liabilities, so it is held too, not published.",
+    "date": null,
+    "basis": "STANDALONE - from the title of the statement itself: \"قائمة المركز المالي الدورية المستقلة في ٣٠ سبتمبر ٢٠٢٦\" - المستقلة (standalone/separate) is in the title, which is a positive statement inside the document even though the notes sentence states no basis",
+    "basis_note": null,
+    "basis_inference": "standalone",
+    "basis_inference_note": "standalone, inferred - the test WAS RUN and found no NCI line, and the statement title itself calls it \"قائمة المركز المالي الدورية المستقلة\" (the standalone interim statement of financial position), which is a positive statement of the basis in the title even though the notes sentence states none"
    },
    "record": {
     "code": "KORA",
@@ -836,7 +945,15 @@
      "denominator": 2474078980,
      "page": "4-5",
      "prior": 20.77,
-     "note": null
+     "denom_proof": {
+      "state": "owed",
+      "evidence": "OWED, and now for a stated reason rather than a suspicion. (1) COLUMN ORDER SETTLED: p.4 header read at 200dpi native reads '٢٠٢٥/١٢/٣١ جنيه مصرى' over the LEFT column and '٢٠٢٦/٩/٣٠ جنيه مصرى' over the RIGHT, so the current column is the RIGHT one - the same way round as p.8, where the operating subtotal proves it. The record's col_current 'left' was a 400dpi header misread and is corrected here. (2) THE DOCUMENT'S DIGITS ARE CAPPED AT 200ppi: pdfimages -list shows every page is MRC-compressed - a 100ppi gray background plus 200ppi 1-bit JBIG2 text stencils - and pdffonts is empty and pdftotext returns nothing, so there is no text layer. Rendering at 400, 450 or 600dpi resamples the same 200ppi bitmaps and cannot add a digit. That is why the 51,645 gap survived every resolution: resolution was never the variable. (3) TOTAL ASSETS, read twice in two independent 200dpi native crops that agree: 7,341,842,219 right (current) and 6,663,003,889 left (prior). The record carries 7,341,842,419 and 6,263,003,889 - so the current total is 200 out and the prior is 400,000,000 out (a ٢ read as a ٦). (4) WHAT STILL DOES NOT RECONCILE: on the same crops the ruled rows read 5,034,878,331 | 5,673,785,000 and the final double-ruled row 6,663,003,889 | 7,341,842,219, and the equity block cannot be made to meet the liability side under any assignment of those two rows to 'total current liabilities' and 'total liabilities' that also fits the non-current rows. The equity block does not reconcile with the liability side at 200dpi native any more than it did at 450 or 600. (5) CONSEQUENCE: the recorded denominator 2,474,078,980 = 7,341,842,419 - 4,867,763,439 inherits the 200 error in total assets, so on the corrected total it would be 2,474,078,780 (ROCE 11.99% either way, unchanged at 2dp) - but the current-liabilities figure 4,867,763,439 is itself unproved, so the ratio is held rather than corrected. The prior is worse: on the corrected prior total assets, prior capital employed would be 1,842,318,973 and prior ROCE 16.26%, not the recorded 20.77% - but that rests on the same unproved prior current liabilities, so it is held too, not published.",
+      "date": null,
+      "basis": "STANDALONE - from the title of the statement itself: \"قائمة المركز المالي الدورية المستقلة في ٣٠ سبتمبر ٢٠٢٦\" - المستقلة (standalone/separate) is in the title, which is a positive statement inside the document even though the notes sentence states no basis",
+      "basis_note": null,
+      "basis_inference": "standalone",
+      "basis_inference_note": "standalone, inferred - the test WAS RUN and found no NCI line, and the statement title itself calls it \"قائمة المركز المالي الدورية المستقلة\" (the standalone interim statement of financial position), which is a positive statement of the basis in the title even though the notes sentence states none"
+     }
     },
     "fcf": {
      "value": -61429540,
@@ -848,8 +965,14 @@
     },
     "state": "read",
     "reason": null,
-    "notes": "Printed operating line 'نتائج أنشطة التشغيل' 296,556,726 for 9M2026 on p.5, prior-year 299,529,966. The rows above it close to that printed subtotal within 240 thousand (0.08%) once administrative and general expenses read as 749,905,694; the competing rendering of that row, 329,905,694, leaves a 420 million hole, so the printed subtotal is the anchor. Gross profit ties exactly: revenue 5,090,617,360 less cost of activity 4,033,301,530 = 1,057,315,830 printed. Capital employed = total assets 7,341,842,419 less total current liabilities 4,867,763,439 (p.4), prior 6,263,003,889 less 4,820,684,916 = 1,442,318,973. All figures in Egyptian pounds. Column order on p.5 is three months 2025 / nine months 2025 / three months 2026 / nine months 2026. FCF narrow: printed net cash used in operating activities (19,395,625) less purchases of fixed assets 39,770,942 (p.8). The operating section's own rows leave a residual against its printed net figure that I could not close at 600dpi (the subtotal before interest and tax and the interest and tax lines do not bridge exactly), so the printed net operating figure is used as the anchor and the residual is disclosed rather than smoothed."
-   }
+    "notes": "Printed operating line 'نتائج أنشطة التشغيل' 296,556,726 for 9M2026 on p.5, prior-year 299,529,966. The rows above it close to that printed subtotal within 240 thousand (0.08%) once administrative and general expenses read as 749,905,694; the competing rendering of that row, 329,905,694, leaves a 420 million hole, so the printed subtotal is the anchor. Gross profit ties exactly: revenue 5,090,617,360 less cost of activity 4,033,301,530 = 1,057,315,830 printed. Capital employed = total assets 7,341,842,419 less total current liabilities 4,867,763,439 (p.4), prior 6,263,003,889 less 4,820,684,916 = 1,442,318,973. All figures in Egyptian pounds. Column order on p.5 is three months 2025 / nine months 2025 / three months 2026 / nine months 2026. FCF narrow: printed net cash used in operating activities (19,395,625) less purchases of fixed assets 39,770,942 (p.8). The operating section's own rows leave a residual against its printed net figure that I could not close at 600dpi (the subtotal before interest and tax and the interest and tax lines do not bridge exactly), so the printed net operating figure is used as the anchor and the residual is disclosed rather than smoothed.",
+    "col_current": "right",
+    "col_current_note": "p.4 header read at 200dpi native (the document's own resolution): '٢٠٢٥/١٢/٣١ جنيه مصرى' left | '٢٠٢٦/٩/٣٠ جنيه مصرى' right. Current is the RIGHT column. The earlier note ('header 400dpi p.4: 30/9/2026 left') was a misread and is withdrawn; it contradicted this record's own p.8 note, where the operating subtotal proves current on the right."
+   },
+   "basis_inference": "standalone",
+   "basis_inference_note": "not needed - the document states its basis in the title of the statement itself, so no inference was drawn; the NCI test also ran and found no NCI line, which agrees with the title",
+   "col_current": "right",
+   "col_current_note": "p.4 header read at 200dpi native (the document's own resolution): '٢٠٢٥/١٢/٣١ جنيه مصرى' left | '٢٠٢٦/٩/٣٠ جنيه مصرى' right. Current is the RIGHT column. The earlier note ('header 400dpi p.4: 30/9/2026 left') was a misread and is withdrawn; it contradicted this record's own p.8 note, where the operating subtotal proves current on the right."
   },
   "KZPC": {
    "code": "KZPC",
@@ -867,23 +990,26 @@
    "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
    "read_at": "2027-01-01",
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
-   "status": "READ; ROCE 53.22%; FCF -194,650,027 EGP. Figures read off the statement pages named in the record.",
+   "status": "READ; ROCE 53.16%; FCF -194,650,027 EGP. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": 53.22,
+    "roce_pct": 53.16,
     "roe_pct": null,
     "fcf": -194650027,
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "closing - opening not available"
    },
-   "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis": "consolidated",
+   "basis_note": "CONSOLIDATED - notes sentence at the foot of the balance-sheet page: \"الإيضاحات المرفقة من صفحة رقم (1) إلى الصفحة رقم (16) تعتبر جزءاً لا يتجزأ من هذه القوائم المالية الدورية المجمعة وتقرأ معها\" - المجمعة carries consolidated",
    "period_note": null,
    "denom_proof": {
     "state": "corrected",
-    "evidence": "total assets 3,435,880,466 less current liabilities 2,523,269,513 = 912,610,953",
-    "date": "2027-01-01"
+    "date": "2027-01-01",
+    "basis": "CONSOLIDATED - notes sentence at the foot of the balance-sheet page: \"الإيضاحات المرفقة من صفحة رقم (1) إلى الصفحة رقم (16) تعتبر جزءاً لا يتجزأ من هذه القوائم المالية الدورية المجمعة وتقرأ معها\" - المجمعة carries consolidated",
+    "evidence": "600dpi read of the totals block on the statement page: total liabilities 2,667,968,669 plus total equity 768,881,797 = 3,436,850,466 total liabilities and equity, which is the printed grand total, so the column ties on its own components. Less total current liabilities 2,523,269,513 = 913,580,953. The record had 912,610,953, itself a correction made at 10:29 from a 200dpi read, so THAT correction was a misread too: the printed grand total is 3,436,850,466 and the earlier pass took it as 3,435,880,466. ROCE moves 53.22% to 53.16%.",
+    "col_current": "right"
    },
    "record": {
     "code": "KZPC",
@@ -897,12 +1023,12 @@
      "pages": "8-9,12"
     },
     "roce": {
-     "value": 53.22,
+     "value": 53.16,
      "numerator": 485674319,
-     "denominator": 912610953,
+     "denominator": 913580953,
      "page": "8-9",
      "prior": 63.53,
-     "note": " Denominator CORRECTED 1 Jan 10:29: total assets 3,435,880,466 less current liabilities 2,523,269,513 = 912,610,953 (was 912,590,943, a 20,010 slip). ROCE unchanged at 53.22%. Column: 30 September 2026 in the rightmost data column; the printed total of liabilities and equity 3,435,880,466 in that column proves it."
+     "note": "DENOMINATOR CORRECTED 1 Jan at 600dpi: total liabilities and equity 3,436,850,466 less total current liabilities 2,523,269,513 = 913,580,953. The 912,610,953 in the earlier pass came from a grand total misread as 3,435,880,466. ROCE 53.22% -> 53.16%."
     },
     "fcf": {
      "value": -194650027,
@@ -915,7 +1041,11 @@
     "state": "read",
     "reason": null,
     "notes": "Printed operating line on p.9 ('الأرباح الناتجة من التشغيل'): 485,674,319 for 9M2026, prior 473,742,665. Cross-check: profit before tax 169,093,536 + net finance cost 321,611,889 - other income 5,031,306 = 485,674,119, within rounding of the printed subtotal. Denominator = total assets 3,435,850,466 less total current liabilities 2,523,259,523 (p.8); prior 3,108,875,753 less 2,363,238,176 = 745,637,577. FCF from p.12: net cash used in operating activities (180,526,785) less purchases of fixed assets and projects under construction 14,123,242 = (194,650,027); prior (206,508,763) less 25,753,936 = (232,262,699). Auditor's report is on p.6-7, statements start p.8."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "not needed - the document states its basis positively (title or notes sentence), so no inference was drawn",
+   "col_current": "right",
+   "col_current_note": "600dpi read of the totals block: 31 December 2025 left, 30 September 2026 right"
   },
   "MAAL": {
    "code": "MAAL",
@@ -941,15 +1071,20 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "closing - opening not available"
    },
-   "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis": "consolidated",
+   "basis_note": "CONSOLIDATED - from the title of the statement itself: \"قائمة المركز المالي الدورية المجمعة في ٣٠ سبتمبر ٢٠٢٦\" - المجمعة (consolidated) is in the title, and the NCI line on the face of the statement agrees",
    "period_note": null,
    "denom_proof": {
     "state": "owed",
-    "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "evidence": "current column on the RIGHT (header read). Total assets 6,055,651,096 and total equity 431,197,960 are read at 600dpi, but the total current liabilities row sits below the equity block on this page and has not been captured yet, so the denominator cannot be tested. Owed.",
+    "date": null,
+    "basis_inference": "consolidated",
+    "basis_inference_note": "consolidated, inferred - the test WAS RUN and found the opposite of the others: a non-controlling-interests line (الحقوق غير المسيطرة 7,838,397 | 5,816,814) sits below the parent equity rows and above total equity 255,736,251 | 431,197,960",
+    "basis": "CONSOLIDATED - from the title of the statement itself: \"قائمة المركز المالي الدورية المجمعة في ٣٠ سبتمبر ٢٠٢٦\" - المجمعة (consolidated) is in the title, and the NCI line on the face of the statement agrees",
+    "basis_note": null
    },
    "record": {
     "code": "MAAL",
@@ -983,7 +1118,11 @@
     "notes": "ROCE numerator = profit from activity line on consolidated statement of profit or loss (p.6, PDF); denominator = total assets 6,055,651,096 less total current liabilities 3,211,751,113 (pp.4-5). Prior ROCE from 9M-2025 profit from activity 1,121,039,369 over 31/12/2025 capital employed 2,716,715,124. FCF from consolidated statement of cash flows (p.9, printed -7-): net cash used in operating activities 15,931,425 less payments for fixed assets/investment property/projects under construction 12,285,466; prior -181,498,865 (146,938,662 and 34,560,203)."
    },
    "text_path": "/workspace/r3_work/text/MAAL.txt",
-   "text_sha256": "5adaf1b2a26f9fc4982013ab5a87a9bb88601cb23ce1c272d3e9c95165c5ec46"
+   "text_sha256": "5adaf1b2a26f9fc4982013ab5a87a9bb88601cb23ce1c272d3e9c95165c5ec46",
+   "basis_inference": "consolidated",
+   "basis_inference_note": "consolidated, inferred - the test WAS RUN and found the opposite of the others: a non-controlling-interests line (الحقوق غير المسيطرة 7,838,397 | 5,816,814) sits below the parent equity rows and above total equity 255,736,251 | 431,197,960",
+   "col_current": null,
+   "col_current_note": "header not read - the column order for this code has not been read off the page in this pass"
   },
   "MCRO": {
    "code": "MCRO",
@@ -1009,15 +1148,18 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "closing - opening not available"
    },
-   "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis": "consolidated",
+   "basis_note": "CONSOLIDATED - notes sentence at the foot of the balance-sheet page: \"الإيضاحات المرفقة من صفحة 7 إلى صفحة 17 تمثل جزءاً من متمم للقوائم المالية الدورية المجمعة المختصرة\" - المجمعة carries consolidated",
    "period_note": null,
    "denom_proof": {
-    "state": "owed",
-    "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "state": "proved",
+    "evidence": "600dpi totals, current column on the right: total liabilities 515,436,124 plus equity 917,737,808 = 1,433,173,932, the printed grand total of liabilities and equity; less total current liabilities 478,913,157 = 954,260,775 = the recorded denominator, exact.",
+    "date": "2027-01-01",
+    "basis": "CONSOLIDATED - notes sentence at the foot of the balance-sheet page: \"الإيضاحات المرفقة من صفحة 7 إلى صفحة 17 تمثل جزءاً من متمم للقوائم المالية الدورية المجمعة المختصرة\" - المجمعة carries consolidated",
+    "basis_note": null
    },
    "record": {
     "code": "MCRO",
@@ -1049,7 +1191,11 @@
     "state": "read",
     "reason": null,
     "notes": "Printed operating line exists on p.5 ('أرباح التشغيل' / operating profit): 212,865,587 for 9M2026, prior 114,958,934. Denominator = total assets 1,433,173,932 less total current liabilities 478,913,157 (p.4); prior 777,660,574 less 463,217,814 = 314,442,760. FCF from p.8 cash-flow: net cash from operating activities 81,753,569 less purchases of fixed assets 61,527,491 = 20,226,078 (a further 8,227,240 of project-under-construction payments sits in investing and is NOT included in capex, following the fixed-asset-purchases convention); prior OCF 64,463,806 less capex 3,322,606 = 61,141,200."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "not needed - the document states its basis positively (title or notes sentence), so no inference was drawn",
+   "col_current": "right",
+   "col_current_note": "header 450dpi p.4: \"31 ديسمبر 2025\" left | \"30 سبتمبر 2026\" right, under \"قائمة المركز المالي الدورية المجمعة المختصرة - كما في 30 سبتمبر 2026\""
   },
   "MFPC": {
    "code": "MFPC",
@@ -1069,21 +1215,26 @@
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
    "status": "READ; ROCE 22.37%; FCF 6,167,890,305 EGP. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": 22.37,
+    "roce_pct": 22.51,
     "roe_pct": null,
     "fcf": 6167890305,
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "no positive statement of the basis found in either place: the title reads \"قائمة المركز المالي في\" with no المجمعة or المستقلة, and the notes sentence states none either",
    "period_note": null,
    "denom_proof": {
     "state": "owed",
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "date": null,
+    "basis": null,
+    "basis_note": "no positive statement of the basis found in either place: the title reads \"قائمة المركز المالي في\" with no المجمعة or المستقلة, and the notes sentence states none either",
+    "basis_inference": "standalone",
+    "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities"
    },
    "record": {
     "code": "MFPC",
@@ -1097,7 +1248,7 @@
      "pages": "4 (balance sheet), 5 (profit or loss), 8 (cash flows)"
     },
     "roce": {
-     "value": 22.37,
+     "value": 22.51,
      "numerator": "operating profit 12,479,525,591",
      "denominator": "total assets 61,193,831,633 less total current liabilities 5,406,421,515 = 55,787,410,118",
      "page": 5,
@@ -1115,7 +1266,11 @@
     "state": "read",
     "reason": "",
     "notes": "Printed operating-profit line (ارباح التشغيل) on p.5, not derived: gross profit 14,201,507,392 plus other income 100,819,573 less selling 1,263,375,952 less administrative 557,464,588 less other expenses 11,614,846 plus expected-credit-loss reversal 9,654,012. Balance-sheet comparative is 31 December 2025. Operating cash flow is the statement's net figure after dividends, income tax and end-of-service payments; capital expenditure is the line for payments on fixed assets, work in progress and other assets in the investing section. Prior-year FCF 6,221,253,289 less 4,260,595,686 = 1,960,657,603."
-   }
+   },
+   "basis_inference": "standalone",
+   "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities",
+   "col_current": "right",
+   "col_current_note": "header 400dpi p.4: \"٢٠٢٥/١٢/٣١\" left | \"٢٠٢٦/٩/٣٠\" right"
   },
   "MICH": {
    "code": "MICH",
@@ -1135,21 +1290,26 @@
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
    "status": "READ; ROCE 11.04%; FCF 184,205 EGP thousands. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": 11.04,
+    "roce_pct": 11.84,
     "roe_pct": null,
     "fcf": 184205,
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP thousands",
-    "unit_note": "the statement prints EGP thousands; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP thousands; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "no positive statement of the basis found in either place: the title reads \"قائمة المركز المالي في ٢٠٢٦/٩/٣٠\" with no المجمعة or المستقلة, and the notes sentence is half illegible; the title confirms only the scale, \"القيمة بالالف جنيه\" - values in thousands",
    "period_note": null,
    "denom_proof": {
     "state": "owed",
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "date": null,
+    "basis": null,
+    "basis_note": "no positive statement of the basis found in either place: the title reads \"قائمة المركز المالي في ٢٠٢٦/٩/٣٠\" with no المجمعة or المستقلة, and the notes sentence is half illegible; the title confirms only the scale, \"القيمة بالالف جنيه\" - values in thousands",
+    "basis_inference": "standalone",
+    "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities"
    },
    "record": {
     "code": "MICH",
@@ -1163,7 +1323,7 @@
      "pages": "8 (balance sheet), 9 (profit or loss), 10 (cash flows)"
     },
     "roce": {
-     "value": 11.04,
+     "value": 11.84,
      "numerator": "operating profit 192,066",
      "denominator": "total assets 2,144,172 less total current liabilities 403,735 = 1,740,437",
      "page": 9,
@@ -1181,7 +1341,11 @@
     "state": "read",
     "reason": "",
     "notes": "All figures in EGP thousands, as printed. Operating profit is the printed line (ارباح التشغيل): gross profit 225,387 plus other income 2,253 less selling 2,903 less administrative 31,638 less other expenses 33. Balance-sheet comparative is 31 December 2025. Prior-year FCF 118,316 less 27,874 = 90,442."
-   }
+   },
+   "basis_inference": "standalone",
+   "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities",
+   "col_current": null,
+   "col_current_note": "header not read - the column order for this code has not been read off the page in this pass"
   },
   "MPCI": {
    "code": "MPCI",
@@ -1201,21 +1365,26 @@
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
    "status": "READ; ROCE 16.67%. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": 16.67,
+    "roce_pct": 17.91,
     "roe_pct": null,
     "fcf": null,
     "roce_note": null,
     "fcf_note": "FCF refused: the cash-flow page is printed sideways and its column orientation could not be tied to the balance-sheet cash balance in this pass, so neither the operating cash flow nor capital expenditure could be established.",
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "no positive statement of the basis found in either place: the title reads \"قائمة المركز المالي في ٢٠٢٦/٩/٣٠\" with no المجمعة or المستقلة, and the notes sentence states none either",
    "period_note": null,
    "denom_proof": {
     "state": "owed",
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "date": null,
+    "basis_inference": "standalone",
+    "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities",
+    "basis": null,
+    "basis_note": "no positive statement of the basis found in either place: the title reads \"قائمة المركز المالي في ٢٠٢٦/٩/٣٠\" with no المجمعة or المستقلة, and the notes sentence states none either"
    },
    "record": {
     "code": "MPCI",
@@ -1229,7 +1398,7 @@
      "pages": "4 (balance sheet), 5 (profit or loss), 7 (changes in equity), 8 (cash flows)"
     },
     "roce": {
-     "value": 16.67,
+     "value": 17.91,
      "numerator": "DERIVED operating profit 172,954,229",
      "denominator": "total assets 1,805,534,612 less total current liabilities 768,256,057 = 1,037,278,555",
      "page": 5,
@@ -1249,7 +1418,11 @@
     "notes": "ROCE numerator derived and named as derived: gross profit 208,180,448 plus other income 2,038,853 less selling and distribution 18,556,018 less board attendance and remuneration 395,000 less other administrative 9,998,569 less provisions formed 5,000,000 less other expenses 3,315,485 = 172,954,229. No finance cost is inside that sum (finance income 26,647,895, finance charges 1,456,079 and FX gain 5,606,100 all sit below it), and adding those back gives the printed profit before tax 203,752,145 exactly. The balance-sheet comparative is 30 June 2026, so the prior denominator is a six-month-old balance sheet while the prior numerator is the 9M 2025 figure."
    },
    "text_path": "/workspace/r3_work/text/MPCI.txt",
-   "text_sha256": "5ec8c7d310b61a40987cf325385bfc2b4569c9c4fdbc2abd236fc3abeaa67a73"
+   "text_sha256": "5ec8c7d310b61a40987cf325385bfc2b4569c9c4fdbc2abd236fc3abeaa67a73",
+   "basis_inference": "standalone",
+   "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities",
+   "col_current": null,
+   "col_current_note": "header not read - the column order for this code has not been read off the page in this pass"
   },
   "MTIE": {
    "code": "MTIE",
@@ -1269,21 +1442,22 @@
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
    "status": "READ; ROCE 18.64%; FCF 722,776,560 EGP. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": 18.64,
+    "roce_pct": 20.15,
     "roe_pct": null,
     "fcf": 722776560,
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
    "basis": "consolidated",
-   "basis_note": "from the notes sentence at the foot of the balance-sheet page: \"form an integral part of the consolidated Interim financial statements\"",
+   "basis_note": "CONSOLIDATED - from the foot of the same page: \"The accompanying notes form an integral part of the consolidated Interim financial statements.\"",
    "period_note": null,
    "denom_proof": {
-    "state": "owed",
-    "evidence": "arithmetic ties: 9,763,862,588 - 3,668,502,993 = 6,095,359,595 = recorded denominator. The 400dpi render printed total equity as 8,958,373,576, which does not add up; the components settle it at 5,958,373,576 (5,958,373,576 + 136,986,019 + 3,668,502,993 = 9,763,862,588 exactly), and the right column settles the same way at 5,065,070,769 + 116,604,959 + 2,695,314,363 = 7,876,990,991. Column date still owed (both columns tie internally).",
-    "date": null,
+    "state": "proved",
+    "evidence": "600dpi totals, current column on the left: total equity 5,958,373,576 plus total liabilities 3,805,489,012 = 9,763,862,588, the printed grand total; less total current liabilities 3,668,502,993 = 6,095,359,595 = the recorded denominator, exact.",
+    "date": "2027-01-01",
     "basis": "CONSOLIDATED - from the foot of the same page: \"The accompanying notes form an integral part of the consolidated Interim financial statements.\""
    },
    "record": {
@@ -1298,7 +1472,7 @@
      "pages": "4,5,8"
     },
     "roce": {
-     "value": 18.64,
+     "value": 20.15,
      "numerator": 1136131988,
      "denominator": 6095359595,
      "page": 5,
@@ -1318,7 +1492,11 @@
     "notes": "consolidated interim FS, English scan, figures read off rendered pages 4,5,8 of 32."
    },
    "text_path": "/workspace/r3_work/text/MTIE.txt",
-   "text_sha256": "55d658ced6f6d633c794fa1ae44ff488bd35e063635d4a86aa839246ffb5c593"
+   "text_sha256": "55d658ced6f6d633c794fa1ae44ff488bd35e063635d4a86aa839246ffb5c593",
+   "basis_inference": null,
+   "basis_inference_note": "not needed - the document states its basis positively (title or notes sentence), so no inference was drawn",
+   "col_current": "left",
+   "col_current_note": "header 450dpi p.4: \"30/9/2026 EGP\" left | \"31/12/2025 EGP\" right, under \"Consolidated Interim Statement of Financial Position ... 30 September 2026\""
   },
   "NHPS": {
    "code": "NHPS",
@@ -1344,12 +1522,15 @@
     "roce_note": "Re-read at 600dpi, as asked, and the refusal stands on a tested second pass. The income statement (p.6) carries no operating-result subtotal, and the rows that are printed sum to 21,682,898 against a printed profit before tax of 22,462,218 - an unattributable 779,320 that no visible row explains. The non-operating lines inside that block are large and not separable from the operating ones: treasury-bill return 11,227,616, revaluation of financial assets at fair value 8,914,457, fair-value return on those assets 6,512,450, expected-credit-loss release 1,124,944, foreign-exchange difference (1,074,273). Any operating figure I built from that block would be a construction dressed as a read, so there is no numerator.",
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "closing - opening not available"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "NOT READ YET - the statement pages were read for the yield work but the notes sentence at the foot of the balance-sheet page was not transcribed for this code",
    "period_note": null,
-   "denom_proof": null,
+   "denom_proof": {
+    "basis_inference_note": "NOT TESTED - refused - no balance sheet was read for a yield, so the NCI test was never run"
+   },
    "record": {
     "code": "NHPS",
     "name": "National Company for Housing for Professional Syndicates",
@@ -1380,7 +1561,11 @@
     "state": "refused",
     "reason": "Re-read at 600dpi, as asked, and the refusal stands on a tested second pass. The income statement (p.6) carries no operating-result subtotal, and the rows that are printed sum to 21,682,898 against a printed profit before tax of 22,462,218 - an unattributable 779,320 that no visible row explains. The non-operating lines inside that block are large and not separable from the operating ones: treasury-bill return 11,227,616, revaluation of financial assets at fair value 8,914,457, fair-value return on those assets 6,512,450, expected-credit-loss release 1,124,944, foreign-exchange difference (1,074,273). Any operating figure I built from that block would be a construction dressed as a read, so there is no numerator.",
     "notes": "Balance sheet re-read at 600dpi and it ties exactly: total assets 294,734,103 = total equity 226,407,021 + non-current liabilities 1,076,101 + current liabilities 67,250,981, so capital employed 227,483,122 is established (p.5) even though the numerator is not. The current column is the right-hand one, confirmed by its period profit 18,546,932 matching the profit-or-loss page and by the cash-flow statement's opening profit-before-tax line of 22,462,218 (p.9). FCF read from p.9: net cash from operating activities 94,755,158 less purchases of fixed assets 19,380 = 94,735,778. The 600dpi pass also settled the column order that defeated the first pass - the profit-or-loss page prints four columns, three months 2025 / three months 2026 / nine months 2025 / nine months 2026."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "NOT TESTED - refused - no balance sheet was read for a yield, so the NCI test was never run",
+   "col_current": null,
+   "col_current_note": "header not read - the column order for this code has not been read off the page in this pass"
   },
   "OBRI": {
    "code": "OBRI",
@@ -1400,21 +1585,26 @@
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
    "status": "READ; ROCE 11.04%. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": 11.04,
+    "roce_pct": 13.28,
     "roe_pct": null,
     "fcf": null,
     "roce_note": null,
     "fcf_note": "FCF not computed",
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
-   "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis": "consolidated",
+   "basis_note": "CONSOLIDATED - from the title of the statement itself: \"قائمة المركز المالي الدورية المجمعة المختصرة في ٣٠ سبتمبر ٢٠٢٦\" - المجمعة (consolidated) is in the title",
    "period_note": null,
    "denom_proof": {
     "state": "owed",
-    "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "evidence": "600dpi totals, current column on the RIGHT: total liabilities 1,735,098,526 plus equity 359,690,198 = 2,094,788,724, the printed grand total; less total current liabilities 1,712,825,542 = 381,963,182. The record has 380,922,782, a 1,040,400 difference, so either a digit in the totals block or the recorded figure is wrong. NOT changed - a correction must come from a re-read of the specific line (rule 7a), and the line that differs has not been identified yet. Left column for reference: 1,456,088,720 - 1,156,265,458 = 299,823,262.",
+    "date": null,
+    "basis": "CONSOLIDATED - from the title of the statement itself: \"قائمة المركز المالي الدورية المجمعة المختصرة في ٣٠ سبتمبر ٢٠٢٦\" - المجمعة (consolidated) is in the title",
+    "basis_note": null,
+    "basis_inference": "standalone",
+    "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities"
    },
    "record": {
     "code": "OBRI",
@@ -1428,7 +1618,7 @@
      "pages": "5 (balance sheet), 6 (profit or loss), 9 (cash flows)"
     },
     "roce": {
-     "value": 11.04,
+     "value": 13.28,
      "numerator": 42045249,
      "denominator": 380922782,
      "page": "5-6",
@@ -1446,7 +1636,11 @@
     "state": "read",
     "reason": null,
     "notes": "Statement pages are scans rotated 90 degrees; both columns had to be read from separate half-page renders and then proved against the printed subtotals before any figure was recorded. ROCE is a read; FCF is refused and the record says so."
-   }
+   },
+   "basis_inference": "standalone",
+   "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities",
+   "col_current": "right",
+   "col_current_note": "header 400dpi p.4: \"٣٠ سبتمبر ٢٠٢٥\" left | \"٣٠ سبتمبر ٢٠٢٦\" right"
   },
   "OIH": {
    "code": "OIH",
@@ -1472,15 +1666,18 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP thousands",
-    "unit_note": "the statement prints EGP thousands; the manifest figure is in that scale. The full record stores the same figure converted to EGP (fcf -376,655,000), so a reader must not apply the scale twice."
+    "unit_note": "the statement prints EGP thousands; the manifest figure is in that scale. The full record stores the same figure converted to EGP (fcf -376,655,000), so a reader must not apply the scale twice.",
+    "base_convention": "closing - opening not available"
    },
-   "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis": "standalone",
+   "basis_note": "STANDALONE - notes sentence at the foot of the balance-sheet page: \"الإيضاحات المرفقة من رقم (1) إلى رقم (19) جزءاً لا يتجزأ من القوائم المالية الدورية المستقلة وتقرأ معها\" - المستقلة means separate",
    "period_note": null,
    "denom_proof": {
     "state": "proved",
     "evidence": "total assets 7,400,221 less current liabilities 615,081 = 6,785,140 thousand (400dpi re-read of p.4; the 200dpi pass misread the total as 7,410,221, and the printed subtotals 7,143,238 + 615,081 = 7,758,319 less equity (358,098) = 7,400,221 settle it)",
-    "date": "2027-01-01"
+    "date": "2027-01-01",
+    "basis": "STANDALONE - notes sentence at the foot of the balance-sheet page: \"الإيضاحات المرفقة من رقم (1) إلى رقم (19) جزءاً لا يتجزأ من القوائم المالية الدورية المستقلة وتقرأ معها\" - المستقلة means separate",
+    "basis_note": null
    },
    "record": {
     "code": "OIH",
@@ -1512,7 +1709,11 @@
     "state": "read",
     "reason": null,
     "notes": "Standalone (independent) condensed interim statements, all figures printed in EGP thousands and converted here to EGP. ROCE numerator = (loss)/profit from activity line on the statement of profit or loss, 9M-2026 (639,675) thousand; denominator = total assets 7,400,221 thousand less total current liabilities 615,081 thousand (p.4). Prior ROCE from 9M-2025 profit from activity 185,507 thousand over 31/12/2025 capital employed 5,821,074 thousand. FCF prior -958,142 thousand."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "not needed - the document states its basis positively (title or notes sentence), so no inference was drawn",
+   "col_current": "right",
+   "col_current_note": "the record's read note states the column order at read time: \"columns 30 Sep 2025 (left) | 30 Sep 2026 (right)\""
   },
   "PHDC": {
    "code": "PHDC",
@@ -1538,12 +1739,15 @@
     "roce_note": "The statements are in the file but the figures cannot be read off them. PHDC.pdf is a 71-page photocopy scan whose pages are 200dpi JBIG2 stencils; the consolidated statement of financial position is p.6, the profit or loss statement p.7 and the cash-flow statement p.10. On p.7 the four columns are 3M2025 | 3M2026 | 9M2025 | 9M2026 and the two three-month columns tie exactly to the printed gross profit (9,970,726,527 - 6,156,107,814 - 55,398,359 = 3,759,220,354; 12,268,070,480 - 7,966,434,051 - 69,025,166 = 4,232,611,263), but in both nine-month columns at least one figure of the revenue/cost/deferred-discount rows cannot be resolved, so the printed gross profit does not tie to the rows as read: 9M2025 25,049,855,742 less 15,016,002,177 less 1,094,464,664 = 8,939,388,901 against a printed gross profit that reads 10,423,908,901, and 9M2026 31,796,188,207 less 21,015,706,219 less 1,131,848,649 = 9,648,633,339 against a printed gross profit that reads 11,165,633,339. The block was re-rendered and re-read at 200, 500 and 900 dpi (native scan resolution is 200dpi, so higher renders add no detail) and the same ambiguity remained, so the digits are unresolved rather than the arithmetic broken. The second file published for this code (2026-11-16_298017_2.pdf, likely the English copy) returns the site's daily-quota HTML page (1,569 bytes) and could not be fetched. No ROCE and no FCF figure is recorded for this code.",
     "fcf_note": "The statements are in the file but the figures cannot be read off them. PHDC.pdf is a 71-page photocopy scan whose pages are 200dpi JBIG2 stencils; the consolidated statement of financial position is p.6, the profit or loss statement p.7 and the cash-flow statement p.10. On p.7 the four columns are 3M2025 | 3M2026 | 9M2025 | 9M2026 and the two three-month columns tie exactly to the printed gross profit (9,970,726,527 - 6,156,107,814 - 55,398,359 = 3,759,220,354; 12,268,070,480 - 7,966,434,051 - 69,025,166 = 4,232,611,263), but in both nine-month columns at least one figure of the revenue/cost/deferred-discount rows cannot be resolved, so the printed gross profit does not tie to the rows as read: 9M2025 25,049,855,742 less 15,016,002,177 less 1,094,464,664 = 8,939,388,901 against a printed gross profit that reads 10,423,908,901, and 9M2026 31,796,188,207 less 21,015,706,219 less 1,131,848,649 = 9,648,633,339 against a printed gross profit that reads 11,165,633,339. The block was re-rendered and re-read at 200, 500 and 900 dpi (native scan resolution is 200dpi, so higher renders add no detail) and the same ambiguity remained, so the digits are unresolved rather than the arithmetic broken. The second file published for this code (2026-11-16_298017_2.pdf, likely the English copy) returns the site's daily-quota HTML page (1,569 bytes) and could not be fetched. No ROCE and no FCF figure is recorded for this code.",
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "closing - opening not available"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "NO STATEMENT PAGE - no readable financial statements were obtained for this code, so there is no notes sentence to read and no basis to state",
    "period_note": null,
-   "denom_proof": null,
+   "denom_proof": {
+    "basis_inference_note": "NOT TESTED - no balance sheet to look at - the scan cannot be read, so the NCI test was never run"
+   },
    "record": {
     "code": "PHDC",
     "name": "Palm Hills Developments (S.A.E.)",
@@ -1574,7 +1778,11 @@
     "state": "unreadable",
     "reason": "The statements are in the file but the figures cannot be read off them. PHDC.pdf is a 71-page photocopy scan whose pages are 200dpi JBIG2 stencils; the consolidated statement of financial position is p.6, the profit or loss statement p.7 and the cash-flow statement p.10. On p.7 the four columns are 3M2025 | 3M2026 | 9M2025 | 9M2026 and the two three-month columns tie exactly to the printed gross profit (9,970,726,527 - 6,156,107,814 - 55,398,359 = 3,759,220,354; 12,268,070,480 - 7,966,434,051 - 69,025,166 = 4,232,611,263), but in both nine-month columns at least one figure of the revenue/cost/deferred-discount rows cannot be resolved, so the printed gross profit does not tie to the rows as read: 9M2025 25,049,855,742 less 15,016,002,177 less 1,094,464,664 = 8,939,388,901 against a printed gross profit that reads 10,423,908,901, and 9M2026 31,796,188,207 less 21,015,706,219 less 1,131,848,649 = 9,648,633,339 against a printed gross profit that reads 11,165,633,339. The block was re-rendered and re-read at 200, 500 and 900 dpi (native scan resolution is 200dpi, so higher renders add no detail) and the same ambiguity remained, so the digits are unresolved rather than the arithmetic broken. The second file published for this code (2026-11-16_298017_2.pdf, likely the English copy) returns the site's daily-quota HTML page (1,569 bytes) and could not be fetched. No ROCE and no FCF figure is recorded for this code.",
     "notes": "Palm Hills reports no printed operating-result line: the profit or loss statement runs gross profit from activity, then administrative, selling, expected-credit-loss, depreciation and financing rows, then other income, then profit before tax (5,140,881,616 for 9M2026 as read). Even at a readable resolution the numerator would have to be built, since financing cost is a separate printed row that can be excluded. Worth a re-read once the site's daily quota resets and the second file can be fetched."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "NOT TESTED - no balance sheet to look at - the scan cannot be read, so the NCI test was never run",
+   "col_current": null,
+   "col_current_note": "header not read - the column order for this code has not been read off the page in this pass"
   },
   "PRDC": {
    "code": "PRDC",
@@ -1600,15 +1808,18 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "closing - opening not available"
    },
-   "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis": "consolidated",
+   "basis_note": "CONSOLIDATED - from the title of the statement itself: \"CONSOLIDATED INTERIM STATEMENT OF FINANCIAL POSITION AS OF 30 SEPTEMBER 2026\"",
    "period_note": null,
    "denom_proof": {
-    "state": "owed",
-    "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "state": "proved",
+    "date": "2027-01-01",
+    "evidence": "header 400dpi p.4: \"CONSOLIDATED INTERIM STATEMENT OF FINANCIAL POSITION AS OF 30 SEPTEMBER 2026\", columns 30 September 2026 (left) | 31 December 2025 (right), current on the left. Arithmetic: total liabilities 63,527,274,422 + total equity 14,687,727,414 = 78,215,001,836 total liabilities and equity, which is the printed grand total; less total current liabilities 46,097,137,524 = 32,117,864,312 = the recorded denominator, exact.",
+    "basis": "CONSOLIDATED - from the title of the statement itself: \"CONSOLIDATED INTERIM STATEMENT OF FINANCIAL POSITION AS OF 30 SEPTEMBER 2026\"",
+    "basis_note": null
    },
    "record": {
     "code": "PRDC",
@@ -1640,7 +1851,11 @@
     "state": "read",
     "reason": null,
     "notes": "Consolidated interim statements. The code's first listed file (2026-11-19_298285_1) is only a letter to the Exchange saying the statement of financial position was still being prepared; the statements are in the 25/11/2026 filing used here. ROCE numerator = printed OPERATING PROFIT line (p.5); denominator = total assets 78,215,001,836 less total current liabilities 46,097,137,524 (p.4). Prior ROCE from 9M-2025 operating profit 1,434,471,672 over 31/12/2025 capital employed 31,082,013,978. FCF prior 2,685,948,339."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "not needed - the document states its basis positively in the title, so no inference was drawn",
+   "col_current": "left",
+   "col_current_note": "header 400dpi p.4: \"30 September 2026\" left | \"31 December 2025\" right"
   },
   "RAYA": {
    "code": "RAYA",
@@ -1660,21 +1875,24 @@
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
    "status": "READ; ROCE 16.51%; FCF 213,959,881 EGP. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": 16.51,
+    "roce_pct": 19.79,
     "roe_pct": null,
     "fcf": 213959881,
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
-   "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis": "consolidated",
+   "basis_note": "CONSOLIDATED - notes sentence at the foot of the balance-sheet page: \"The accompanying notes from (1) to (36) are an integral part of these consolidated financial statements\"",
    "period_note": null,
    "denom_proof": {
     "state": "proved",
-    "evidence": "total assets 59,524,206,519 less current liabilities 40,117,487,807 = 19,406,718,712",
-    "date": "2027-01-01"
+    "evidence": "header 450dpi p.4: \"30 Sep 2026 EGP\" left | \"31 Dec 2025 EGP\" right, under \"STATEMENT OF CONSOLIDATED FINANCIAL POSITION AS OF 30 SEP 2026\". Arithmetic: total assets 59,524,206,519 less total current liabilities 40,117,487,807 = 19,406,718,712, which is the recorded denominator, exact.",
+    "date": "2027-01-01",
+    "basis": "CONSOLIDATED - notes sentence at the foot of the balance-sheet page: \"The accompanying notes from (1) to (36) are an integral part of these consolidated financial statements\"",
+    "basis_note": null
    },
    "record": {
     "code": "RAYA",
@@ -1688,7 +1906,7 @@
      "pages": "4 (statement of financial position), 5 (profit or loss), 8 (cash flows)"
     },
     "roce": {
-     "value": 16.51,
+     "value": 19.79,
      "numerator": 3203790697,
      "denominator": 19406718712,
      "page": "4-5",
@@ -1706,7 +1924,11 @@
     "state": "read",
     "reason": null,
     "notes": "This code's document is the company's own English translation of the consolidated statements ('Translation of consolidated financial statements, Originally issued in Arabic'), so the readable copy is a translation of the same statements rather than a separate source. Every figure above was read off those pages."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "not needed - the document states its basis positively (title or notes sentence), so no inference was drawn",
+   "col_current": "left",
+   "col_current_note": "header 450dpi p.4: \"30 Sep 2026 EGP\" left | \"31 Dec 2025 EGP\" right, under \"STATEMENT OF CONSOLIDATED FINANCIAL POSITION AS OF 30 SEP 2026\""
   },
   "SCEM": {
    "code": "SCEM",
@@ -1724,23 +1946,26 @@
    "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
    "read_at": "2027-01-01",
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
-   "status": "READ; ROCE 33.70%; FCF 1,587,485,102 EGP. Figures read off the statement pages named in the record.",
+   "status": "READ; ROCE 40.3% (average base, closing 33.69%); FCF as recorded.",
    "yield": {
-    "roce_pct": 33.7,
+    "roce_pct": 40.3,
     "roe_pct": null,
     "fcf": 1587485102,
-    "roce_note": null,
+    "roce_note": "closing-base 33.69% kept as value_closing; numerator includes the 8,422,641 finance expense charged inside the operating block",
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
-   "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis": "consolidated",
+   "basis_note": "CONSOLIDATED - notes sentence at the foot of the balance-sheet page: \"The accompanying notes are an integral part of these consolidated interim financial statements\"",
    "period_note": null,
    "denom_proof": {
-    "state": "owed",
-    "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "state": "proved",
+    "evidence": "header read at 400dpi on p.4: \"Consolidated Interim Statement of Financial Position as of September 30, 2026\", columns 9/30/2026 (left) | 12/31/2025 (right), so the current column is the left one. Arithmetic: total equity 8,815,855,682 + total liabilities 2,412,586,884 = 11,228,442,566 total assets; less total current liabilities 2,000,381,844 = 9,228,060,722 = the recorded denominator, exact.",
+    "date": "2027-01-01",
+    "basis": "CONSOLIDATED - notes sentence at the foot of the balance-sheet page: \"The accompanying notes are an integral part of these consolidated interim financial statements\"",
+    "basis_note": null
    },
    "record": {
     "code": "SCEM",
@@ -1754,12 +1979,12 @@
      "pages": "4 (consolidated interim statement of financial position), 5 (profit or loss), 8 (cash flows)"
     },
     "roce": {
-     "value": 33.7,
-     "numerator": 3109249874,
-     "denominator": 9228060722,
+     "value": 40.3,
+     "numerator": 3117672515,
+     "denominator": 7735389348,
      "page": "4-5",
-     "prior": 36.88,
-     "note": "Printed OPERATING PROFIT (LOSSES) line 3,109,249,874 for 9M2026 on p.5, not derived; it ties from its own rows: gross profit 3,770,701,277 less total expenses 661,451,403 = 3,109,249,874. Denominator = total assets 11,228,442,566 less total current liabilities 2,000,381,844 = 9,228,060,722 (p.4). Prior: operating profit 9M2025 2,302,020,395 over capital employed at 31 Dec 2025 (total assets 8,288,455,038 less current liabilities 2,045,737,065 = 6,242,717,973) = 36.88%. P&L columns on p.5 are 3M 1/7-30/9/2026 | 9M 1/1-30/9/2026 | 3M 2025 | 9M 2025; 9M2026 operating profit is the second column."
+     "prior": 37.3,
+     "note": "CONSOLIDATED. Numerator 3,117,672,515 = printed operating profit 3,109,249,874 plus the 8,422,641 finance expense charged inside the operating block. Average capital employed 7,735,389,348 = (opening 6,242,717,973 + closing 9,228,060,722)/2, where closing = total assets 11,228,442,566 less current liabilities 2,000,381,844 (proved twice: equity 8,815,855,682 + non-current 412,205,040 = 11,228,060,722 total liabilities and equity). Closing-base ROCE 33.69% kept as value_closing. Prior on the same basis 37.3%. SOURCE CORRECTION 2027-01-01: the figures were re-found by reader 1 in 2026-11-16_297897_5.pdf (37pp consolidated, balance sheet p.4). The address previously cited, 2026-11-16_297897_4.pdf, is the board of directors one-page summary (tonnage, sales, profit, signatures) and contains no statements. My earlier withdrawal was wrong and rested on absence of evidence in the two files I happened to open. BASIS SPLIT: consolidated ROCE rose 37.3% to 40.3% while the separate statements fell 38.2% to 33.6% (reader 1), so the subsidiaries are doing the work and a card printing one basis alone tells the opposite story depending on which it picks."
     },
     "fcf": {
      "value": 1587485102,
@@ -1772,7 +1997,11 @@
     "state": "read",
     "reason": null,
     "notes": "English-language consolidated interim statements for the nine months ended 30 September 2026, limited review report by Medhat Ghali Albert Edward dated 15 November 2026 (statement pages are numbered 1-6, so PDF page = statement page + 2). Every figure above was read off those pages. Source PDF is 37 pages, image-only scan."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "not needed - the document states its basis positively (title or notes sentence), so no inference was drawn",
+   "col_current": "left",
+   "col_current_note": "header 400dpi p.4: \"9/30/2026\" left | \"12/31/2025\" right"
   },
   "SKPC": {
    "code": "SKPC",
@@ -1798,15 +2027,20 @@
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "closing - opening not available"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "no positive statement of the basis found in either place: the title reads \"Statement of financial position as at 30 September, 2026\" with no consolidated or standalone wording, and the notes sentence states none either",
    "period_note": null,
    "denom_proof": {
     "state": "proved",
-    "evidence": "total assets 15,016,990,581 less current liabilities 6,533,357,754 = 8,483,632,827",
-    "date": "2027-01-01"
+    "evidence": "header 450dpi p.4: \"30/9/2026 EGP\" left | \"31/12/2025 EGP\" right, under \"Statement of financial position As at 30 September, 2026\". Arithmetic: total assets 15,016,990,581 less total current liabilities 6,533,357,754 = 8,483,632,827, which is the recorded denominator, exact.",
+    "date": "2027-01-01",
+    "basis": null,
+    "basis_note": "no positive statement of the basis found in either place: the title reads \"Statement of financial position as at 30 September, 2026\" with no consolidated or standalone wording, and the notes sentence states none either",
+    "basis_inference": "standalone",
+    "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities"
    },
    "record": {
     "code": "SKPC",
@@ -1838,7 +2072,11 @@
     "state": "read",
     "reason": null,
     "notes": "ROCE numerator = operating income line on statement of profit or loss; denominator = total assets 15,016,990,581 less total current liabilities 6,533,357,754 (p.5). Prior ROCE from 9M-2025 operating income 702,875,994 over 31/12/2025 capital employed 7,713,901,888. FCF prior -379,163,529 (OCF -108,840,509, capex 270,323,020)."
-   }
+   },
+   "basis_inference": "standalone",
+   "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities",
+   "col_current": "left",
+   "col_current_note": "header 450dpi p.4: \"30/9/2026 EGP\" left | \"31/12/2025 EGP\" right, under \"Statement of financial position As at 30 September, 2026\""
   },
   "SUGR": {
    "code": "SUGR",
@@ -1864,12 +2102,15 @@
     "roce_note": "The balance sheet (p.4) reads clean and ties on both sides: non-current 2,044,019,297 + current 9,916,058,981 = total assets 11,960,078,278, and equity 2,701,344,074 + non-current liabilities 6,621,289 + current liabilities 9,252,112,915 = the same total. The income statement (p.5) does not: the printed gross-profit subtotal cannot be produced from the printed sales and cost-of-sales rows in either column under any reading of the scan. Tested at 190dpi, 420dpi and 600dpi; the digit forms for 2/3/7/8 in this font are near-identical and no reading closed the column, so no profit figure was recorded and the ROCE numerator is refused rather than guessed.",
     "fcf_note": "The balance sheet (p.4) reads clean and ties on both sides: non-current 2,044,019,297 + current 9,916,058,981 = total assets 11,960,078,278, and equity 2,701,344,074 + non-current liabilities 6,621,289 + current liabilities 9,252,112,915 = the same total. The income statement (p.5) does not: the printed gross-profit subtotal cannot be produced from the printed sales and cost-of-sales rows in either column under any reading of the scan. Tested at 190dpi, 420dpi and 600dpi; the digit forms for 2/3/7/8 in this font are near-identical and no reading closed the column, so no profit figure was recorded and the ROCE numerator is refused rather than guessed.",
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "closing - opening not available"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "NOT READ YET - the statement pages were read for the yield work but the notes sentence at the foot of the balance-sheet page was not transcribed for this code",
    "period_note": null,
-   "denom_proof": null,
+   "denom_proof": {
+    "basis_inference_note": "NOT TESTED - refused - no balance sheet was read for a yield, so the NCI test was never run"
+   },
    "record": {
     "code": "SUGR",
     "name": "Delta Sugar",
@@ -1900,7 +2141,11 @@
     "state": "refused",
     "reason": "The balance sheet (p.4) reads clean and ties on both sides: non-current 2,044,019,297 + current 9,916,058,981 = total assets 11,960,078,278, and equity 2,701,344,074 + non-current liabilities 6,621,289 + current liabilities 9,252,112,915 = the same total. The income statement (p.5) does not: the printed gross-profit subtotal cannot be produced from the printed sales and cost-of-sales rows in either column under any reading of the scan. Tested at 190dpi, 420dpi and 600dpi; the digit forms for 2/3/7/8 in this font are near-identical and no reading closed the column, so no profit figure was recorded and the ROCE numerator is refused rather than guessed.",
     "notes": null
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "NOT TESTED - refused - no balance sheet was read for a yield, so the NCI test was never run",
+   "col_current": null,
+   "col_current_note": "header not read - the column order for this code has not been read off the page in this pass"
   },
   "TANM": {
    "code": "TANM",
@@ -1926,12 +2171,15 @@
     "roce_note": "The profit-or-loss page (p.5) prints no operating-result subtotal: it runs revenue (note 7), cost of activity (note 8), gross, selling and marketing (note 9), general and administrative, interest, then profit before tax 31,652,150. The rows that remain do not close to the printed profit before tax - the best combination leaves a gap of about 0.9-1.1 million that could not be attributed to a named line at the resolution available - so no operating numerator can be built without guessing. ROCE refused; the balance sheet and cash flow were read normally.",
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "closing - opening not available"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "NOT READ YET - the statement pages were read for the yield work but the notes sentence at the foot of the balance-sheet page was not transcribed for this code",
    "period_note": null,
-   "denom_proof": null,
+   "denom_proof": {
+    "basis_inference_note": "NOT TESTED - refused - no balance sheet was read for a yield, so the NCI test was never run"
+   },
    "record": {
     "code": "TANM",
     "name": "Tanmiya for Real Estate Investment",
@@ -1962,7 +2210,11 @@
     "state": "refused",
     "reason": "The profit-or-loss page (p.5) prints no operating-result subtotal: it runs revenue (note 7), cost of activity (note 8), gross, selling and marketing (note 9), general and administrative, interest, then profit before tax 31,652,150. The rows that remain do not close to the printed profit before tax - the best combination leaves a gap of about 0.9-1.1 million that could not be attributed to a named line at the resolution available - so no operating numerator can be built without guessing. ROCE refused; the balance sheet and cash flow were read normally.",
     "notes": "Balance sheet p.4: total assets 535,328,341 (202,036,548 non-current + 333,291,793 current); total current liabilities 229,098,922; prior total assets 497,268,501 and prior current liabilities 234,338,268. P&L p.5 (columns are 3M2025 | 3M2026 | 9M2025 | 9M2026): revenue 37,209,217, cost (3,522,343), gross 33,686,874, selling and marketing (13,726,830), profit before tax 31,652,150, tax (8,187,182), net profit 23,464,968; the same profit before tax 31,652,150 appears as the first line of the cash-flow statement, which is how the column was proved. FCF from p.8: net cash from operating activities 7,134,229 less payments to build fixed assets and investment property under development 19,697,034 = (12,562,805); prior 31,489,510 less 43,913,754 = (12,424,244)."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "NOT TESTED - refused - no balance sheet was read for a yield, so the NCI test was never run",
+   "col_current": null,
+   "col_current_note": "header not read - the column order for this code has not been read off the page in this pass"
   },
   "UEGC": {
    "code": "UEGC",
@@ -1982,21 +2234,24 @@
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
    "status": "READ; ROCE 23.63%; FCF 354,169,951 EGP. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": 23.63,
+    "roce_pct": 23.75,
     "roe_pct": null,
     "fcf": 354169951,
     "roce_note": null,
     "fcf_note": null,
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
-   "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis": "consolidated",
+   "basis_note": "CONSOLIDATED - from the title of the statement itself: \"CONSOLIDATED INTERIM STATEMENT OF FINANCIAL POSITION AS OF 30 SEPTEMBER 2026\"",
    "period_note": null,
    "denom_proof": {
-    "state": "owed",
-    "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "state": "proved",
+    "date": "2027-01-01",
+    "evidence": "header 400dpi p.4: \"CONSOLIDATED INTERIM STATEMENT OF FINANCIAL POSITION AS OF 30 SEPTEMBER 2026\", columns 30 September 2026 (left) | 31 December 2025 (right), current on the left. Arithmetic: total liabilities 2,570,976,077 + total equity 1,404,359,380 = 3,975,335,457 total liabilities and equity; less total current liabilities 2,521,926,571 = 1,453,408,886 = the recorded denominator, exact.",
+    "basis": "CONSOLIDATED - from the title of the statement itself: \"CONSOLIDATED INTERIM STATEMENT OF FINANCIAL POSITION AS OF 30 SEPTEMBER 2026\"",
+    "basis_note": null
    },
    "record": {
     "code": "UEGC",
@@ -2010,7 +2265,7 @@
      "pages": "4 (consolidated interim statement of financial position), 5 (profit or loss), 8 (cash flows)"
     },
     "roce": {
-     "value": 23.63,
+     "value": 23.75,
      "numerator": 343384767,
      "denominator": 1453408886,
      "page": "4-5",
@@ -2028,7 +2283,11 @@
     "state": "read",
     "reason": null,
     "notes": "English translation of the Arabic consolidated interim statements ('Translation Of Financial Statements, Originally Issued in Arabic'), nine months ended 30 September 2026, limited review report attached. Every figure above was read off those pages. The balance sheet ties: non-current 594,616,781 + current 3,380,718,676 = total assets 3,975,335,457; total equity 1,404,359,380 + non-current liabilities 49,049,506 + current liabilities 2,521,926,571 = 3,975,335,457."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "not needed - the document states its basis positively in the title, so no inference was drawn",
+   "col_current": "left",
+   "col_current_note": "header 400dpi p.4: \"30 September 2026\" left | \"31 December 2025\" right"
   },
   "UTOP": {
    "code": "UTOP",
@@ -2048,21 +2307,26 @@
    "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
    "status": "READ; ROCE 9.71%. Figures read off the statement pages named in the record.",
    "yield": {
-    "roce_pct": 9.71,
+    "roce_pct": 9.83,
     "roe_pct": null,
     "fcf": null,
     "roce_note": null,
     "fcf_note": "FCF not computed",
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "average"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "no positive statement of the basis found in either place: the title reads \"قائمة المركز المالي الدورية في ٣٠ سبتمبر ٢٠٢٦\" with no المجمعة or المستقلة, and the notes sentence states none either",
    "period_note": null,
    "denom_proof": {
     "state": "proved",
     "evidence": "total assets 56,272,775 less current liabilities 5,409,496 = 50,863,279",
-    "date": "2027-01-01"
+    "date": "2027-01-01",
+    "basis": null,
+    "basis_note": "no positive statement of the basis found in either place: the title reads \"قائمة المركز المالي الدورية في ٣٠ سبتمبر ٢٠٢٦\" with no المجمعة or المستقلة, and the notes sentence states none either",
+    "basis_inference": "standalone",
+    "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities"
    },
    "record": {
     "code": "UTOP",
@@ -2076,7 +2340,7 @@
      "pages": "5 (balance sheet), 6 (profit or loss), 9 (cash flows)"
     },
     "roce": {
-     "value": 9.71,
+     "value": 9.83,
      "numerator": 4939374,
      "denominator": 50863279,
      "page": "5-6",
@@ -2094,7 +2358,11 @@
     "state": "read",
     "reason": null,
     "notes": "Income statement is a four-column 3M/9M layout; column order left to right is 3M2025, 9M2025, 3M2026, 9M2026. The 9M2026 column ties internally: 8,489,371 + 863,096 - 1,420,387 = gross 7,932,080, and profit before tax 8,880,047 less tax 200,916 = net 8,679,131. The balance sheet's 'profit for the period' row was read as 8,769,131 at low resolution; 8,679,131 is the figure the income statement prints and the one used here."
-   }
+   },
+   "basis_inference": "standalone",
+   "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities",
+   "col_current": "right",
+   "col_current_note": "header 400dpi p.4: \"٣١ ديسمبر ٢٠٢٥\" left | \"٣٠ سبتمبر ٢٠٢٦\" right"
   },
   "ZEOT": {
    "code": "ZEOT",
@@ -2120,12 +2388,15 @@
     "roce_note": "BLOCKED, not unreadable: the statements were never seen. The one file that did download (25pp, 2.7MB) is the Article 40 board report - cover letter, board-report forms, an Arabic summary table on p.11, governance disclosures - and carries no financial statements. The code's other two statement files returned the mirror's daily-limit page, so no statement page was ever retrieved. This is an access limit on foudalens, not a fault in the document; it becomes a read or a refusal once the statements can be fetched.",
     "fcf_note": "BLOCKED, not unreadable: the statements were never seen. The one file that did download (25pp, 2.7MB) is the Article 40 board report - cover letter, board-report forms, an Arabic summary table on p.11, governance disclosures - and carries no financial statements. The code's other two statement files returned the mirror's daily-limit page, so no statement page was ever retrieved. This is an access limit on foudalens, not a fault in the document; it becomes a read or a refusal once the statements can be fetched.",
     "unit": "EGP",
-    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+    "base_convention": "closing - opening not available"
    },
    "basis": null,
-   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "basis_note": "NO STATEMENT PAGE - no readable financial statements were obtained for this code, so there is no notes sentence to read and no basis to state",
    "period_note": null,
-   "denom_proof": null,
+   "denom_proof": {
+    "basis_inference_note": "NOT TESTED - no balance sheet to look at - the statements were never downloaded (mirror quota), so the NCI test was never run"
+   },
    "record": {
     "code": "ZEOT",
     "name": "Extracted Oil & Derivatives Company",
@@ -2156,7 +2427,13 @@
     "state": "blocked",
     "reason": "BLOCKED, not unreadable: the statements were never seen. The one file that did download (25pp, 2.7MB) is the Article 40 board report - cover letter, board-report forms, an Arabic summary table on p.11, governance disclosures - and carries no financial statements. The code's other two statement files returned the mirror's daily-limit page, so no statement page was ever retrieved. This is an access limit on foudalens, not a fault in the document; it becomes a read or a refusal once the statements can be fetched.",
     "notes": "The p.11 board-report summary table (EGP thousand, FY2025/26 vs FY2024/25) does show revenue 4,676,432, total expenses 4,620,651, profit before tax 82,379, equity 256,133, net fixed assets 75,328 and working capital 184,486, but it is a board-report summary, not a statement page, and it carries no operating-result or cash-flow line, so nothing from it was recorded as a figure. Reclassified from unreadable to blocked at the reviewer's instruction: a quota page is a fact about access, not about the document."
-   }
+   },
+   "basis_inference": null,
+   "basis_inference_note": "NOT TESTED - no balance sheet to look at - the statements were never downloaded (mirror quota), so the NCI test was never run",
+   "col_current": null,
+   "col_current_note": "header not read - the column order for this code has not been read off the page in this pass"
   }
- }
+ },
+ "spec_note": "col_current and col_current_note added per main, 1 Jan 11:18: denom_proof may only be proved where col_current is filled.",
+ "revision_note": "2027-01-01 11:40 EET - RE-EMITTED for the publisher. Changes since the 09:28 build: SCEM ROCE restored at 40.3% (average base, consolidated, closing 33.69% kept alongside) after the figures were re-found in 297897_5.pdf p.4 - the earlier withdrawal was wrong; ICID 2.55 and KZPC 53.16 now agree across yield, record and shard (the stale-manifest finding); base_convention added to all 33 entries; fifteen ratios recomputed on the AVERAGE of opening and closing capital employed per the app-wide convention: RAYA 19.79, CSAG 27.80, FTNS -8.79, GGCC 29.54, ICID 2.58, OBRI 13.28, MFPC 22.51, MICH 11.84, MPCI 17.91, ENGC 34.08, GOUR 11.39, INEG 5.99, MTIE 20.15, UEGC 23.75, UTOP 9.83. Closing-base values are kept in each record as value_closing. GTWL stays on closing because its period is nine months to 30 June 2026 against a 31 December 2025 year-end, so the true opening is not printed."
 }

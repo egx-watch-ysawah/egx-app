@@ -222,7 +222,7 @@ def main():
 
     cr_path = os.path.join(a.root, 'fairvalue/capital_returns.json')
     cr = load(cr_path)
-    created, findings, refused, withheld, held, malformed_entries, filled_list, converted, settled, source_pairs, withdrawn = [], [], [], [], [], [], [], [], [], [], []
+    created, findings, refused, withheld, held, malformed_entries, filled_list, converted, settled, source_pairs, withdrawn, corrected = [], [], [], [], [], [], [], [], [], [], [], []
     seen = {}
 
     for mpath in manifests:
@@ -384,6 +384,33 @@ def main():
                 rec['period_range'] = rec['period']
                 rec['period'] = _pl.strip()
                 filled_list.append({'code': code, 'manifest': mpath, 'limb': 'period_label'})
+            # A CORRECTION FROM THE READER THAT SUPPLIED THE RECORD IS NOT A DISAGREEMENT (main, 1 January 2027). Two readers
+            # disagreeing is a finding and stays one. But when the manifest is the same file the record's figures came from and
+            # it now reports a different number for the same code, that reader has recomputed its own figure - a correction,
+            # with the old value kept as value_previous and the change stamped, so the card can move and the movement is
+            # auditable. Any other manifest's differing number is still a finding.
+            _origin = str(((rec.get('source') or {}).get('manifest')) or '')
+            if _origin == mpath and isinstance(rec.get(limb) if (limb := ('roce' if isinstance(rec.get('roce'), dict) else ('roe' if isinstance(rec.get('roe'), dict) else None))) else None, dict):
+                _x = rec[limb]
+                _want = roce if limb == 'roce' else roe
+                if isinstance(_want, (int, float)) and isinstance(_x.get('value'), (int, float)) \
+                        and round(float(_x['value']), 2) != round(float(_want), 2):
+                    _rr = (record_of(entry) or {}).get(limb) or {}
+                    corrected.append({'code': code, 'manifest': mpath, 'old': _x['value'], 'new': _want,
+                                      'base_convention': base_convention(entry)})
+                    _x['value_previous'] = _x['value']
+                    _x['value'] = _want
+                    if isinstance(_rr.get('numerator'), (int, float)):
+                        _x['numerator'] = _rr['numerator']
+                    if isinstance(_rr.get('denominator'), (int, float)):
+                        _x['base'] = _rr['denominator']
+                    if isinstance(_rr.get('value_closing'), (int, float)):
+                        _x['value_closing'] = _rr['value_closing']
+                    if isinstance(_rr.get('prior'), (int, float)) and not _x.get('prior_unverified'):
+                        _x['prior'] = _rr['prior']
+                    rec.setdefault('source', {})['corrected_at'] = datetime.datetime.now().isoformat(timespec='seconds')
+                    rec['source']['corrected_by'] = mpath
+                    continue
             # rule 2: an existing record is compared, never overwritten
             limb = 'roce' if isinstance(rec.get('roce'), dict) else ('roe' if isinstance(rec.get('roe'), dict) else None)
             want = roce if limb == 'roce' else roe
@@ -474,9 +501,9 @@ def main():
 
     n_block = sum(1 for x in malformed_entries if x['blocking'])
     print('capital_returns_join: %d manifest(s), %d created, %d finding(s), %d malformed (%d blocking, %d shape only), '
-          '%d refused, %d held, %d limb(s) withheld, %d filled, %d withdrawn%s'
+          '%d refused, %d held, %d limb(s) withheld, %d filled, %d withdrawn, %d corrected%s'
           % (len(manifests), len(created), len(findings), len(malformed_entries), n_block,
-             len(malformed_entries) - n_block, len(refused), len(held), len(withheld), len(filled_list), len(withdrawn),
+             len(malformed_entries) - n_block, len(refused), len(held), len(withheld), len(filled_list), len(withdrawn), len(corrected),
              ' (dry run, nothing written)' if a.dry_run else ''))
     for c in created:
         print('  CREATE %s (%s)' % (c['code'], os.path.basename(c['manifest'])))
@@ -487,6 +514,8 @@ def main():
         conv[c['record']['source']['base_convention']] = conv.get(c['record']['source']['base_convention'], 0) + 1
     if conv:
         print('  BASE CONVENTION on the created records: %s' % ', '.join('%s=%d' % (k, v) for k, v in sorted(conv.items())))
+    for x in corrected:
+        print('  CORRECTED %s: %s -> %s (%s)' % (x['code'], x['old'], x['new'], x.get('base_convention')))
     for x in withdrawn:
         print('  WITHDRAWN %s: %s' % (x['code'], x['why']))
     for x in source_pairs:
@@ -531,7 +560,7 @@ def main():
     if a.findings:
         with open(a.findings, 'w', encoding='utf-8') as f:
             json.dump({'created': created, 'findings': findings, 'malformed': malformed_entries, 'held': held,
-                       'withheld': withheld, 'refused': refused, 'filled': filled_list, 'converted': converted, 'settled': settled, 'source_pairs': source_pairs, 'withdrawn': withdrawn},
+                       'withheld': withheld, 'refused': refused, 'filled': filled_list, 'converted': converted, 'settled': settled, 'source_pairs': source_pairs, 'withdrawn': withdrawn, 'corrected': corrected},
                       f, ensure_ascii=False, indent=1)
     return 1 if (findings or held or refused or malformed_entries) else 0
 

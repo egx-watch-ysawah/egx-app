@@ -12,16 +12,16 @@
   },
   {
    "path": "fairvalue/statement_reader_manifest_r3.json",
-   "sha256": "f18e57426ffccbbbb965b8f4bdb6fb862ff946b2f95899890d6206032fab6ab5",
+   "sha256": "4fdb7f5556acec29b1d3034021cc22468db147d2769a954bbcf5a72b236b359c",
    "entries": 33
   }
  ],
  "counts": {
   "created": 0,
-  "findings": 18,
+  "findings": 16,
   "malformed": 12,
   "refused": 20,
-  "filled": 2,
+  "filled": 0,
   "withdrawn": 0
  },
  "dry_run": false
