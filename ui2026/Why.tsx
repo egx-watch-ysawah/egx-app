@@ -1,4 +1,5 @@
 import React from 'react';
+import { whyFromRecord } from './whyFromRecord';
 
 // ONE ARROW, ONE PLACE (main, 28 December 2026, after Youssef asked for it twice). A number shows alone on the face, a
 // small chevron sits beside it, one tap opens that number's three one-line answers - what it means, what it affects,
@@ -51,13 +52,31 @@ function tagged(rec: WhyRec, limb: string): { short: string[]; full: string[] } 
   return { short: pick(rec && rec.drawer_notes_short), full: pick(rec && rec.drawer_notes) };
 }
 
-export function whyLines(rec: WhyRec, limb: string): { short: string[]; full: string[]; optedIn: boolean } {
+export function whyLines(rec: WhyRec, limb: string, code?: string): { short: string[]; full: string[]; optedIn: boolean } {
+  if (!isPilot(code)) return { short: [], full: [], optedIn: false };
   const s = structured(rec, limb);
   const optedIn = !!(rec && rec.why && typeof rec.why === 'object');
   if (s && s.short.length === 3) return { short: s.short, full: s.full.length === 3 ? s.full : [], optedIn };
   const t = tagged(rec, limb);
   if (t.short.length === 3) return { short: t.short, full: t.full.length === 3 ? t.full : [], optedIn };
   if (t.full.length === 3) return { short: t.full, full: [], optedIn };
+  // THE TEMPLATE, FOR A RECORD THAT CARRIES NO WRITTEN ANSWERS (main, 1 January 2027). On the served build at 02:18 EET
+  // 1 of 226 ready records carried a `why` object, so 225 cards mounted no arrow at all. The record already holds what
+  // two of the three answers need - the period and the figure, the threshold or the prior - and the third is the
+  // metric's definition, which is one sentence for every card that prints it. whyFromRecord builds the three from the
+  // record's own fields and names an answer it cannot build rather than leaving a line out or borrowing one.
+  // It only runs for a record that looks like a capital-returns record: CardFace passes a synthetic {why:{...}} with no
+  // figures behind it, and deriving from that would print three named absences on every card in the app.
+  // ONE STOCK FIRST (main, 1 January 2027): the template renders for the pilot code only until the three sentences have
+  // been read and approved. Removing a code from this list is the rollout; it is one line.
+  const looksLikeRecord = !!(rec && ((rec as any).roce || (rec as any).fcf || (rec as any).period_months || (rec as any).statement_date))
+    && PILOT_RECORDS.indexOf(String(code || '').toUpperCase()) >= 0;
+  if (looksLikeRecord) {
+    const built = whyFromRecord(rec as any);
+    const key = limb === 'roe' ? 'roce' : limb;
+    const b = built[key];
+    if (b && b.short.length === 3) return { short: b.short, full: b.full.length === 3 ? b.full : [], optedIn: true };
+  }
   return { short: [], full: [], optedIn };
 }
 
@@ -172,10 +191,16 @@ function unitLine(rec: WhyRec): string {
 // fallback - because two ways in and one gate is the only shape that holds. A record not on this list mounts no arrow.
 // The list is the one thing here that is not derived: it is a decision, and it lives where the component can read it.
 export const PILOT_RECORDS: string[] = ['ABUK'];
+// ONE LIST, ONE PREDICATE (main, 1 January 2027): the lines and the mount ask the same question, so a measurement that
+// calls whyLines() is a measurement of what renders rather than of one half of it. No code means no gate: CardFace and
+// LivePrice mount their own arrows from data they build, and they are not this surface.
+export function isPilot(code?: string): boolean {
+  return !code || PILOT_RECORDS.indexOf(String(code).toUpperCase()) >= 0;
+}
 
 export function Arrow({ rec, limb, barNote, code }: { rec: WhyRec; limb: string; barNote?: string; code?: string }) {
-  if (code && !PILOT_RECORDS.includes(String(code).toUpperCase())) return null;
-  const { short, full, optedIn } = whyLines(rec, limb);
+  if (!isPilot(code)) return null;
+  const { short, full, optedIn } = whyLines(rec, limb, code);
   const ul = unitLine(rec);
   if (short.length !== 3) {
     // A RECORD WITH NO ANSWERS STILL HAS A DRAWER IF IT KNOWS ITS SCALE (main, 1 January 2027). The unit line moved here

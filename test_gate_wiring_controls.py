@@ -28,6 +28,11 @@ CONTROLS = [
      "    if False:\n        return False, 'the record carries no ROCE at all (the key is absent or null)'",
      'the guard on a null roce: the check is skipped and the next line dereferences None, which is the crash that read as '
      'a clean no-op'),
+    ('test_fcf_object_shape.mts', 'ui2026/CapitalReturns.tsx',
+     "if (v && typeof v === 'object' && typeof v.value === 'number' && Number.isFinite(v.value)) return v.value;",
+     'if (false) return v.value;',
+     'the object-shape read: fcf.value as an object is treated as no figure, so the row prints a unit with nothing '
+     'beside it again'),
 ]
 
 

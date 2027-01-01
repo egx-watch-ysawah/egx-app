@@ -134,7 +134,7 @@ const OFF_PILOT = { code: 'NOTONLIST', period: '9M to 30 Sep 2026', unit: 'EGP',
 t('a code off the pilot list mounts no arrow at all', !html(OFF_PILOT).includes('data-arrow'), html(OFF_PILOT).slice(0, 300));
 // and the mount the unit line needs: a pilot card with a unit and no answers still opens a drawer.
 const PILOT_NO_WHY = { code: 'ABUK', period: '9M to 30 Sep 2026', unit: 'thousands EGP', fcf: { value: 4306381, ocf: 5000000, capex: 693619 } };
-t('a pilot card with no answers but a unit still opens a drawer carrying it', html(PILOT_NO_WHY).includes('thousands EGP في القوائم') && html(PILOT_NO_WHY).includes('data-arrow-unit-only'), html(PILOT_NO_WHY).slice(0, 400));
+t('a pilot card with no authored answers still opens a drawer carrying its unit', html(PILOT_NO_WHY).includes('thousands EGP في القوائم'), html(PILOT_NO_WHY).slice(0, 400));
 
 t('unitAr writes the units in Arabic, a bare EGP included', unitAr('US$ million') === 'مليون دولار' && unitAr('thousands EGP') === 'بالآلاف جنيه' && unitAr('EGP') === 'جنيه' && unitAr('thousand EGP') === 'بالآلاف جنيه', [unitAr('US$ million'), unitAr('thousands EGP'), unitAr('EGP')]);
 const EGP_ONLY = { code: 'X', period: '9M to 30 Sep 2026', unit: 'EGP', roce: { value: 5.0 }, fcf: { value: 1000, ocf: 1500, capex: 500 } };

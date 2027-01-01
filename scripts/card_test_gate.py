@@ -195,6 +195,7 @@ SUITES = [
     'test_statement_manifest',   # the four coverage states sum to the page population, and the manifest names every page rather than a subset
     'test_score_movement_guard',   # the card's movement is explained by the rows this rebuild promoted, and three ways of not explaining it stop the run
     'test_capital_returns',   # the unit is on the cash figure and its scale, the drawer keeps the statement's own wording, and a refusal never becomes a dash
+    'test_fcf_object_shape',       # the free-cash-flow row prints a figure or a named absence, never a currency label with no amount
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the

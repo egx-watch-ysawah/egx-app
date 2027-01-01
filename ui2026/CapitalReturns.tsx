@@ -315,10 +315,27 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
   // the value is ocf - capex; pod10's batches carry it negative, as the cash that left, and the value is ocf + capex.
   // Reading only the first convention refused ADCI's free cash flow on the live site - the figure was right and the
   // arithmetic that proves it was the other one. Both are accepted, and only the one that reproduces the value passes.
-  const fcfRepro = (f: any): boolean => !!f && typeof f.value === 'number'
-    && typeof f.ocf === 'number' && typeof f.capex === 'number'
-    && (Math.abs(f.ocf - f.capex - f.value) <= Math.max(0.11, Math.abs(f.value) * 1e-6)
-        || Math.abs(f.ocf + f.capex - f.value) <= Math.max(0.11, Math.abs(f.value) * 1e-6));
+  // THE FIGURE HAS TWO SHAPES AND THE ROW READ ONE (1 January 2027). Most records carry fcf.value as the number; ABUK's
+  // carries an object holding ocf, capex and the figure under .value. The row required a number, so ABUK printed «جنيه»
+  // with nothing beside it - a currency label on a card with no amount, which reads as a broken row rather than as a
+  // missing figure. A unit is only ever printed beside a figure; no figure means a named absence.
+  const fcfFig = (f: any): number | null => {
+    if (!f) return null;
+    if (typeof f.value === 'number' && Number.isFinite(f.value)) return f.value;
+    const v = f.value;
+    if (v && typeof v === 'object' && typeof v.value === 'number' && Number.isFinite(v.value)) return v.value;
+    return null;
+  };
+  const fcfPart = (f: any, k: 'ocf' | 'capex'): number | null => {
+    if (!f) return null;
+    if (typeof f[k] === 'number') return f[k];
+    const v = f.value;
+    return v && typeof v === 'object' && typeof v[k] === 'number' ? v[k] : null;
+  };
+  const fcfRepro = (f: any): boolean => { const fig = fcfFig(f), o = fcfPart(f, 'ocf'), c = fcfPart(f, 'capex');
+    return !!f && fig !== null && o !== null && c !== null
+      && (Math.abs(o - c - fig) <= Math.max(0.11, Math.abs(fig) * 1e-6)
+          || Math.abs(o + c - fig) <= Math.max(0.11, Math.abs(fig) * 1e-6)); };
   const NO_WORK_ROCE = 'الرقم ده مش مطبوع: مدخلات حسابه (أرباح التشغيل ورأس المال المستخدم) مش مسجلة في السجل، فمش نقدر نوريه بيتحسب من إيه.';
   const NO_WORK_FCF = 'الرقم ده مش مطبوع: مدخلات حسابه (كاش التشغيل والإنفاق الرأسمالي) مش مسجلة في السجل، فمش نقدر نوريه بيتحسب من إيه.';
   // HELD IS A STATE OF THE RECORD, NOT A VALUE (main, 28 December 2026): QNBE's ROE is sound but the assets read beside
@@ -329,9 +346,13 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
     : arOnly((capital as any)?.reason_ar) || arOnly(capital?.reason)
     || (!!capital && capital.refused !== true && capital.value != null && !roceRepro(capital) ? NO_WORK_ROCE : '');
   const fcfReason = arOnly((fcf as any)?.reason_ar) || arOnly((fcf as any)?.reason);
-  const fcfRefused = !!fcf && (fcf.refused === true || (typeof fcf.value === 'number' && !fcfRepro(fcf)));
-  const fcfPending = !!fcf && (fcf.pending === true || (!fcfRefused && fcf.value == null && !!fcfReason));
-  const fcfValue = fcf && !fcfRefused && !fcfPending && typeof fcf.value === 'number' && Number.isFinite(fcf.value) ? fcf.value : null;
+  const fcfRefused = !!fcf && (fcf.refused === true || (fcfFig(fcf) !== null && !fcfRepro(fcf)));
+  // NO FIGURE IN EITHER SHAPE IS A NAMED ABSENCE, NOT A BARE UNIT: the row prints which answer is missing, in the same
+  // voice as the arrows, rather than a currency label with nothing beside it.
+  const FCF_NO_FIGURE = 'السجل مابيحملش رقم التدفق الحر، فمفيش رقم يتحط جنب الوحدة';
+  const fcfAbsent = !!fcf && !fcfRefused && fcf.pending !== true && fcfFig(fcf) === null && !fcfReason;
+  const fcfPending = !!fcf && (fcf.pending === true || (!fcfRefused && fcfFig(fcf) === null && !!fcfReason));
+  const fcfValue = fcf && !fcfRefused && !fcfPending && !fcfAbsent ? fcfFig(fcf) : null;
   return (
     <section className="cr" data-capital-returns={code} aria-label="العائد على رأس المال المستخدم والتدفق النقدي الحر">
       <VerdictChip rec={rec} code={code} />
@@ -363,10 +384,10 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
         </div>
       ) : null}
       {fcf ? (
-        <div className={'cr-row' + (fcfRefused || fcfPending ? ' cr-refused-row' : '')} data-row="fcf">
+        <div className={'cr-row' + (fcfRefused || fcfPending || fcfAbsent ? ' cr-refused-row' : '')} data-row="fcf">
           <div className="cr-lab">التدفق النقدي الحر</div>
           <div className="cr-val">
-            {fcfRefused ? <Refusal reason={fcfReason} limb="fcf" unitRefused={(fcf as any).unit_refused === true} /> : fcfPending ? <Pending reason={fcfReason} /> : (
+            {fcfRefused ? <Refusal reason={fcfReason} limb="fcf" unitRefused={(fcf as any).unit_refused === true} /> : fcfAbsent ? <Pending reason={FCF_NO_FIGURE} /> : fcfPending ? <Pending reason={fcfReason} /> : (
               unitAr(unit) ? (
                 <Chip bad={fcfValue != null && fcfValue < 0}>
                   <Num>{fcfValue != null ? num(fcfValue) : ''} {unitAr(unit)}</Num>
@@ -376,9 +397,9 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
               )
             )}
           </div>
-          {fcfRefused || fcfPending ? null : <Arrow rec={rec} limb="fcf" barNote={barNote} code={code} />}
+          {fcfRefused || fcfPending || fcfAbsent ? null : <Arrow rec={rec} limb="fcf" barNote={barNote} code={code} />}
           {fcfRefused || fcfPending ? null : (pend ? <small className="cr-cap">منتهية {pend}.</small> : null)}
-          {fcfRefused || fcfPending || !unitAr(unit) ? null : <FcfBar value={fcfValue as number} ocf={fcf.ocf} capex={fcf.capex} unit={unit} />}
+          {fcfRefused || fcfPending || fcfAbsent || !unitAr(unit) ? null : <FcfBar value={fcfValue as number} ocf={fcfPart(fcf,'ocf') as number} capex={fcfPart(fcf,'capex') as number} unit={unit} />}
         </div>
       ) : null}
       {/* THE PROSE DRAWER IS GONE (28 December 2026). It was one arrow over a block of paragraphs: the number repeated
