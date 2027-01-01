@@ -24,6 +24,8 @@ import sys
 
 CR = 'fairvalue/capital_returns.json'
 PAGES = 'studies_rest/studies_rest/pages'
+MANIFESTS = sorted(glob.glob('fairvalue/statement_reader_manifest*.json'))
+RENDERER = 'ui2026/CapitalReturns.tsx'
 ARABIC = re.compile(r'[\u0600-\u06ff]')
 
 fails = 0
@@ -34,6 +36,43 @@ def report(ok, name, detail=''):
     if not ok:
         fails += 1
     print('%s %s%s' % ('PASS' if ok else 'FAIL', name, ('  ' + detail) if not ok and detail else ''))
+
+
+def reader_notes(code):
+    """Every string a reader wrote about this code in a manifest. A quote that is not on the page can still be a real line -
+    the reader's own note naming the document's title - and that is checkable here rather than waved through."""
+    out = []
+    for m in MANIFESTS:
+        try:
+            d = json.load(open(m, encoding='utf-8'))
+        except Exception:
+            continue
+        entries = d.get('entries') if isinstance(d.get('entries'), dict) else d
+        if not isinstance(entries, dict):
+            continue
+        e = entries.get(code)
+        if not isinstance(e, dict):
+            continue
+
+        def walk(o):
+            if isinstance(o, dict):
+                for v in o.values():
+                    walk(v)
+            elif isinstance(o, list):
+                for v in o:
+                    walk(v)
+            elif isinstance(o, str):
+                out.append(o)
+        walk(e)
+    return out
+
+
+def card_vocabulary():
+    """The basis words the card knows, read out of basisAr itself rather than restated here: a list kept in two places is
+    the drift this suite exists to catch, one level up."""
+    src = open(RENDERER, encoding='utf-8').read()
+    body = src.split('export function basisAr')[1].split('\n}')[0]
+    return set(re.findall(r"s === '([a-z]+)'", body))
 
 
 def page_texts(code):
@@ -60,7 +99,16 @@ def main():
         print('FAIL no %s in this tree' % CR)
         return 1
     cr = json.load(open(CR, encoding='utf-8'))
-    checked = document_quotes = 0
+    allowed = card_vocabulary()
+    report(bool(allowed), 'the card\'s basis vocabulary could be read from basisAr', ','.join(sorted(allowed)))
+    unknown = sorted((c, str(r.get('basis'))) for c, r in cr.items()
+                     if isinstance(r, dict) and str(r.get('basis') or '').strip()
+                     and str(r.get('basis')).strip().lower() not in allowed)
+    # A BASIS THE CARD CANNOT NAME IS A BUILD FAILURE, NOT A SILENT ABSENCE (main, 1 January 2027). SCFM carried
+    # «separate» and the card printed «الأساس مش مسجل.» - the card denying what the record held. Any value outside the
+    # vocabulary basisAr knows closes that class rather than the instance.
+    report(not unknown, 'every basis value is one the card can name', json.dumps(unknown, ensure_ascii=False))
+    checked = document_quotes = note_quotes = 0
     bad = []
     no_basis = []
     for code, rec in sorted(cr.items()):
@@ -91,11 +139,15 @@ def main():
             if not ARABIC.search(q) and (bs.get('statement_url') or str(bs.get('field') or '') == 'appendix_title'):
                 document_quotes += 1
                 continue
+            # the reader's own note, naming the document's own words: a real line, and one this suite can find in the tree
+            if any(q in t for t in reader_notes(code)):
+                note_quotes += 1
+                continue
             bad.append((code, bs.get('field'), q[:120]))
     report(not bad, 'every stated basis quotes a line that can be found', json.dumps(bad, ensure_ascii=False)[:600])
     report(not no_basis, 'a basis read from a page is a basis the record carries', ','.join(no_basis))
-    print('\n%d page quote(s) matched verbatim, %d document quote(s) accepted with their source named, %d failure(s)'
-          % (checked, document_quotes, fails))
+    print('\n%d page quote(s) matched verbatim, %d document quote(s) accepted with their source named, '
+          '%d quote(s) found in the reader\'s own note, %d failure(s)' % (checked, document_quotes, note_quotes, fails))
     return 1 if fails else 0
 
 

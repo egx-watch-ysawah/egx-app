@@ -5197,7 +5197,15 @@
    "source_url_provenance": null,
    "pdf_sha256": "60e36a14c777eaa36c2dbe467c1808fc641b6b2d854e69ae1c72ce266ac33293",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "corrected",
+    "field": "basis_note",
+    "quote": "قائمة الدخل المنفردة",
+    "prior_basis": "separate",
+    "note": "the reader's note reads: the profit or loss is titled قائمة الدخل المنفردة and the balance sheet carries no consolidation qualifier; there is no non-controlling interest - separate statements are the standalone basis under a different word, so the record carries the word the card knows",
+    "statement_url": "https://foudalens.com/disclosures/SCFM.CA/financial_statement/2026-11-15_297780_1.pdf",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "value_converted": null,
@@ -5208,7 +5216,7 @@
   "period_ar": "three months ended 30 September 2026 (Q1 of FY ending 30 June 2027)",
   "statement_source": "https://foudalens.com/disclosures/SCFM.CA/financial_statement/2026-11-15_297780_1.pdf",
   "statement_date": null,
-  "basis": "separate",
+  "basis": "standalone",
   "roce": {
    "value": 25.2,
    "reason_ar": ""

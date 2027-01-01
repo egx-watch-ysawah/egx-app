@@ -1,4 +1,5 @@
 import { useLiveQ, useClosedQ } from './ui2026/LivePrice';
+import { useLivePrices } from './livepx';
 import { srcAr, srcCloseAr } from './srcname';
 import { StockChips } from './ui2026/Chips';
 import React, { useEffect, useState } from 'react';
@@ -47,6 +48,9 @@ export function MyPosition({k}:{k:string}){
     return <section className="mp mp-b" aria-label="مركزك"><div className="mp-big"><span>{lv?(lv.snap?'لقطة السعر مقارنة بمتوسط تكلفتك':'السعر الحالي مقارنة بمتوسط تكلفتك'):'الإقفال مقارنة بمتوسط تكلفتك'}</span><b className={cls} dir="ltr">{arrow} {gtxt}</b></div><div className="mp-line"><span>متوسط التكلفة <bdi dir="ltr">{avg}</bdi></span><span>الكمية <bdi dir="ltr">{qty}</bdi> سهم</span><span>السعر <bdi dir="ltr">{fmt(px)}</bdi></span></div><small className="mp-foot">{lv&&lv.at?'سعر '+new Date(lv.at).toLocaleDateString('en-GB',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit'})+' '+new Date(lv.at).toLocaleTimeString('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false})+(lq&&lq.src==='TradingView'?' (متأخر 15 دقيقة)':''):'إقفال '+String((DATA as any).stocks[k]?.date||'')} · مش نصيحة</small></section>;
 }
 export function Stock({ k }: { k: string }) {
+  // The close line's age is our own read of the live file, so the component needs that read: the same clock the
+  // price blocks print, not a second one invented here.
+  const lpf = useLivePrices();
     const tvs = useTvStock(DATA.stocks[k], k); const s = tvs.s; // same TradingView bar as every stock page
     const [tf, setTf] = useState<TF>('D');
     const [n, setN] = useState(130);
@@ -66,7 +70,7 @@ export function Stock({ k }: { k: string }) {
     return <div className="eg-pad">
         <a className="eg-back" href="#/portfolio" onClick={e => { if (window.history.length > 1) { e.preventDefault(); window.history.back(); } }}>← محفظتي</a>
         <div className="eg-in">
-            <h2 className="eg-h">{s.name} <span dir="ltr">({k})</span></h2><LivePrice k={k}/>{tvr ? <TvLine tv={tvr} /> : null}<MyPosition k={k}/><TopWarn k={k}/><StatusBanner k={k} /><ShortListNote k={k} />
+            <h2 className="eg-h">{s.name} <span dir="ltr">({k})</span></h2><LivePrice k={k}/>{tvr ? <TvLine tv={tvr} at={lpf && (lpf as any).fetched_at_utc ? String((lpf as any).fetched_at_utc) : ''} /> : null}<MyPosition k={k}/><TopWarn k={k}/><StatusBanner k={k} /><ShortListNote k={k} />
             {s.qualityChecked&&<p className="eg-note">إقفال <bdi>{((d:string)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d||''));return m?(+m[3])+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+m[2]-1]+' '+m[1]:String(d||'')})(s.date)}</bdi> · <L>{s.historyCount}</L> جلسة{tvr ? <> ({tvSess(s.tvRow)}، وقبلها لحد <bdi>{dmAr(String(s.officialDate))}</bdi> من الإقفال اليومي)</> : null} {tvr ? <span data-tv-close="1">المصدر: TradingView و<a href={s.source} target="_blank" rel="noreferrer"><bdi>{srcAr(s.sourceName)}</bdi></a></span> : <>من <a href={s.source} target="_blank" rel="noreferrer"><bdi>{srcCloseAr(s.sourceName)}</bdi></a></>}</p>}
             {tvr ? <TvVolLine tv={tvr} /> : null}{tvr ? <TvNote tv={tvr} /> : null}{tvs.gap ? <TvGapNote g={tvs.gap} tv={tvr} /> : null}{tvs.diff ? <TvDiffNote d={tvs.diff} /> : null}{tvs.recon && tvs.recon.reconciled === false ? <TvReconNote rc={tvs.recon} bars={s && Array.isArray(s.bars) ? s.bars : undefined} officialDate={s && s.officialDate ? String(s.officialDate) : undefined} /> : null}
             <PartialHistory s={s}/>

@@ -5,13 +5,14 @@ import { srcAr } from '../srcname';
 import { DATA } from '../data';
 import { useStarta, inSessionNow } from '../feed';
 import { useLivePrices, liveRow, IDXREF, HOLD_OLD_CLOSE, STALE_MIN, FILE_STALE_MIN, ageMin, olderThan, isLiveCode, lastGoodStamp } from '../livepx';
+import { hm, delayLabel } from '../delaytext';
 import { closedSnap, cairoYMD } from '../livestore';
 import { CONT } from '../storestock';
 import { loadStoreIndex } from '../storeindex';
 import { isTradingDay, CLOSE_SETTLED, predatesClose } from '../feed';
 import { tvRef, useTvFile, hasTvRow, tvFinalDm } from '../tvclose';
 import type { TvRow } from '../tvclose';
-const hm = (iso: string) => { const d = new Date(iso); return isNaN(+d) ? '' : d.toLocaleTimeString('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false }); };
+
 const sg = (v: number, d: number) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(v).toFixed(d);
 // The day and month of a stamp in Cairo, the form the price lines use.
 const snapDm = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { timeZone: 'Africa/Cairo', day: '2-digit', month: '2-digit' });
@@ -208,7 +209,7 @@ export const stampTitle = (utIso: string, atIso: string, untrusted?: boolean): s
   return chg ? 'آخر تغيير في السعر الساعة ' + chg + ' حسب ختم المصدر، وآخر قراءة عندنا الساعة ' + read + '. المصدر نفسه متأخر 15 دقيقة.'
     : 'السعر اتغير والمصدر ما حركش ختمه، فختمه مش وقت آخر تغيير في السهم ده. آخر قراءة عندنا الساعة ' + read + '.';
 };
-export const delayLabel = (delayMin: number | null): string => delayMin === null ? 'متأخر 15 دقيقة على الأقل' : 'متأخر حوالي ' + delayMin + ' دقيقة';
+export { delayLabel, hm } from '../delaytext';
 // ONE HELPER, EVERY SURFACE THAT PRINTS AN AGE (main, 30 December 2026). Six places printed «متأخر 15 دقيقة» as a literal:
 // that is the SOURCE's claim about its own feed, and printed beside a read stamp it reads as the age of the price. The
 // honest age is fifteen plus how old the read is, which is what this returns; when the read stamp cannot be read it says

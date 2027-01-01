@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useLivePrices } from './livepx';
 import { arD, useSV } from './ui2026/StockStatus';
 import { loadStoreIndex } from './storeindex';
 import { useTvClose, TvLine } from './tvclose';
@@ -52,11 +53,12 @@ const dmAr = (x: string) => (+x.slice(8, 10)) + ' ' + (ARDM[+x.slice(5, 7) - 1] 
 // Compact line for list rows and the home panel: label, date, preliminary close. Same decimals as the row price. No volume, never the row price.
 // Needs the last official date (otherwise hidden), takes the status from the status file (blocked statuses hidden), hides USD-priced codes, and hides itself when it equals the official last close.
 export function PrelimTag({ code, lastOfficial, lastClose }: { code: string; lastOfficial?: string | null; lastClose?: number | null }) {
+  const lpf = useLivePrices();
   const sv = useSV(); const sr = sv && sv.rows ? sv.rows[code] : null; const usd = !!(sv && sv.cur && sv.cur[code] === 'USD');
   const ok = typeof lastOfficial === 'string' && /^\d{4}-\d{2}-\d{2}/.test(lastOfficial);
   const p = usePrelim(code, ok ? String(lastOfficial).slice(0, 10) : null, sr ? sr.status : undefined, !ok || usd);
   const tv = useTvClose(code, ok ? String(lastOfficial).slice(0, 10) : null, !ok || usd || !!(sr && BLOCKED.includes(sr.status)));
-  if (tv) return <TvLine tv={tv} />;
+  if (tv) return <TvLine tv={tv} at={lpf && (lpf as any).fetched_at_utc ? String((lpf as any).fetched_at_utc) : ''} />;
   if (!p || !/^\d{4}-\d{2}-\d{2}$/.test(p.date)) return null;
   if (typeof lastClose === 'number' && isFinite(lastClose) && pxf(lastClose) === pxf(p.c)) return null;
   return <small data-prelim-row="1" dir="rtl" style={{ display: 'block', color: '#b4bac4', fontSize: 12, lineHeight: 1.6 }}><span title={PRELIM_TIP} style={{ display: 'inline-block', border: '1px dashed #a5aab2', borderRadius: 8, padding: '0 6px', marginInlineEnd: 6, color: '#e6e9ee' }}>أولية</span>إقفال أولي بتاريخ {p.date.slice(8, 10) + '/' + p.date.slice(5, 7)}: <bdi dir="ltr">{pxf(p.c)}</bdi></small>;

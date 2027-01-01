@@ -76,8 +76,8 @@ const EOSB = CR['EOSB'];
 t('EOSB: a printed ROCE with no basis on the record still states the absence',
   typeof EOSB?.roce?.value === 'number' && basisAr(EOSB?.basis) === '', JSON.stringify([EOSB?.roce?.value, EOSB?.basis]));
 const SCFM = CR['SCFM'];
-t('SCFM: a basis value the card does not know takes the absence sentence, not a guess',
-  String(SCFM?.basis || '').toLowerCase() === 'separate' && basisAr(SCFM?.basis) === '',
+t('SCFM: filled to standalone by 45, so its card names the basis instead of an absence',
+  String(SCFM?.basis || '').toLowerCase() === 'standalone' && basisAr(SCFM?.basis) === 'مستقل',
   JSON.stringify([SCFM?.basis, basisAr(SCFM?.basis)]));
 const GRCA = CR['GRCA'];
 t('GRCA: the ROCE refuses, its reason names both bases, and the basis line says «مختلف» not «مش مسجل»',

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { buildStock, strengthOf } from './clientidx';
 import { isTradingDay } from './feed';
 import { loadStoreIndex } from './storeindex';
+import { hm, delayLabel, ageMin } from './delaytext';
 // tv_close_rows.json (data engineer): after 15:20 Cairo the TradingView scan counts as the close until the Starta bar for the same date arrives.
 // rows[code] = {session_date, open, high, low, close, prev_close, chg_pct, volume, stamp_utc, confirmed, status:'pending_starta', volume_basis:'tv_not_final'}.
 // When Starta's bar arrives the row disappears and reconcile = {date, closes_differ:[{code, tv_close, starta_close, diff_pct}]} says what differed.
@@ -156,9 +157,23 @@ export function useTvStock(s: any, code: string) {
   const s2 = React.useMemo(() => withTv(s, tv, code), [s, tv, code]);
   return { s: s2, tv: s2 && s2.tv ? (tv as TvRow) : null, row: tv, diff: pickDiff(f, code, last), recon: f ? f.reconcile : null, gap: f && f.gap && last && f.gap.date > last ? f.gap : null };
 }
-// The one close line, same wording everywhere: "آخر إقفال dd/mm: X من TradingView، متأخر وحجمه مش نهائي".
-export function TvLine({ tv }: { tv: TvRow; compact?: boolean }) {
-  return <small data-tv-close="1" dir="rtl" style={{ display: 'block', color: '#b4bac4', fontSize: 12, lineHeight: 1.6 }}>آخر إقفال {dmAr(tv.session_date)}: <bdi dir="ltr">{pxTv(tv.close)}</bdi> من TradingView، متأخر وحجمه مش نهائي</small>;
+// The one close line, same wording everywhere: "آخر إقفال dd/mm: X من TradingView، متأخر حوالي N دقيقة · قراءة HH:MM · وحجمه مش نهائي".
+//
+// THE DELAY WORD CARRIED NO NUMBER (main, 1 January 2027). This line said «متأخر وحجمه مش نهائي» - a delay claim with no
+// number - and it is the surface that appears exactly when the store is behind the sessions the scan has captured, which
+// is the moment a reader most needs to know how late the number is. The age is the source's own fifteen minutes plus how
+// long ago WE read the live file, which is the same rule TvPriceBlock has used since 30 December; the clock printed beside
+// it is that same read, so a reader can check the number against the stamp. When the read time cannot be read the sentence
+// says the one thing that is true instead of inventing a number.
+//
+// IT IS UNVERIFIED ON A LIVE PAGE, AND THE REASON IS THE FILE: tv_close_rows.json carries 0 rows and a null date whenever
+// the store is already current with the last session (it is a fallback for the sessions the store has not caught up with),
+// so no page renders this line tonight. The rendering test is the only evidence this change has, and the next person
+// should know that rather than assume somebody watched it work.
+export function TvLine({ tv, at }: { tv: TvRow; compact?: boolean; at: string }) {
+  const readAt = String(at || '');
+  const readAge = ageMin(readAt); const delayMin = readAge === null ? null : 15 + Math.round(readAge);
+  return <small data-tv-close="1" dir="rtl" style={{ display: 'block', color: '#b4bac4', fontSize: 12, lineHeight: 1.6 }}>آخر إقفال {dmAr(tv.session_date)}: <bdi dir="ltr">{pxTv(tv.close)}</bdi> من TradingView، {delayLabel(delayMin)}{readAt ? <> · قراءة <bdi dir="ltr">{hm(readAt)}</bdi></> : null} · وحجمه مش نهائي</small>;
 }
 // Coverage of a list: how many of its priced rows have a usable TradingView close row (same pickTv rule as the stock page). One name for one price.
 export function tvCov(f: TvFile | null, rows: any[]): { n: number; total: number; date: string } {

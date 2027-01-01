@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ageMin } from './delaytext';
 import { inSessionNow } from './feed';
 import { tvRef, useTvFile } from './tvclose';
 // live_prices.json {source, note, fetched_at_utc, count, missing[], prices:{CODE:{price, chg, chg_abs, prev, volume}}}. TradingView, delayed 15 min, single source.
@@ -231,7 +232,7 @@ export function noPriceWhyAr(f: LiveFile, code: string): string {
 // A READ TIME WE CANNOT PARSE IS NOT A READ TIME (main, 26 December 2026). This returned Infinity, and Infinity is a number
 // a page will print: the hover on a detail page read «وقريناه من Infinity دقيقة». null is the absence; every caller now says
 // what an unknown age means instead of inheriting a number from it.
-export const ageMin = (iso: string): number | null => { const t = Date.parse(String(iso || '')); return isNaN(t) ? null : (Date.now() - t) / 60000; };
+export { ageMin } from './delaytext';
 // An age nobody can read is not a young age: a staleness test on an unreadable stamp says stale, which hides a price rather
 // than printing a time we do not have.
 export const olderThan = (iso: string, minutes: number): boolean => { const a = ageMin(iso); return a === null ? true : a > minutes; };
