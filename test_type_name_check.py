@@ -26,8 +26,8 @@ def report(ok, name, detail=''):
 
 
 p = subprocess.run([sys.executable, CHECK], capture_output=True, text=True, timeout=900, cwd=ROOT)
-report(p.returncode == 0, 'no new undefined names on the tree', (p.stdout or '')[-400:])
-report('undefined-name error(s)' in p.stdout, 'the run says how many it found', p.stdout[:200])
+report(p.returncode == 0, 'no new type errors on the tree', (p.stdout or '')[-400:])
+report('error(s) from tsc' in p.stdout, 'the run says how many it found', p.stdout[:200])
 
 tmp = tempfile.mkdtemp(prefix='typename-')
 try:

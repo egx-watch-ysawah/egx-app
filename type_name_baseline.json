@@ -2,16 +2,424 @@
  "note": "undefined-name errors present when this check was added, 1 January 2027; each one waits for a decision, and any name not listed here fails the check",
  "entries": [
   {
-   "file": "ui2026/DecisionCard.tsx",
-   "line": 175,
-   "code": "TS2304",
-   "message": "Cannot find name 'code'."
+   "file": "extras.tsx",
+   "line": 37,
+   "code": "TS2322",
+   "message": "Type '{ children: Element[]; viewBox: string; className: string; dir: string; role: \"img\"; \"aria-label\": string; }' is not assignable to type 'SVGProps<SVGSVGElement>'."
+  },
+  {
+   "file": "guide.tsx",
+   "line": 238,
+   "code": "TS2345",
+   "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'."
+  },
+  {
+   "file": "guide.tsx",
+   "line": 238,
+   "code": "TS2345",
+   "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'."
+  },
+  {
+   "file": "guide.tsx",
+   "line": 238,
+   "code": "TS2345",
+   "message": "Argument of type 'string | undefined' is not assignable to parameter of type 'string'."
+  },
+  {
+   "file": "guide.tsx",
+   "line": 630,
+   "code": "TS2367",
+   "message": "This comparison appears to be unintentional because the types '\"t\"' and '\"f\"' have no overlap."
+  },
+  {
+   "file": "guide.tsx",
+   "line": 630,
+   "code": "TS2367",
+   "message": "This comparison appears to be unintentional because the types '\"t\"' and '\"f\"' have no overlap."
+  },
+  {
+   "file": "guide.tsx",
+   "line": 631,
+   "code": "TS7006",
+   "message": "Parameter 'it' implicitly has an 'any' type."
+  },
+  {
+   "file": "guide.tsx",
+   "line": 631,
+   "code": "TS7006",
+   "message": "Parameter 'i' implicitly has an 'any' type."
+  },
+  {
+   "file": "idx.tsx",
+   "line": 431,
+   "code": "TS2322",
+   "message": "Type 'ReactNode' is not assignable to type 'string | undefined'."
+  },
+  {
+   "file": "idx.tsx",
+   "line": 594,
+   "code": "TS2322",
+   "message": "Type 'any[][]' is not assignable to type 'Row[]'."
+  },
+  {
+   "file": "idx.tsx",
+   "line": 604,
+   "code": "TS2322",
+   "message": "Type 'TvRow | null' is not assignable to type 'boolean | undefined'."
+  },
+  {
+   "file": "multiples.ts",
+   "line": 347,
+   "code": "TS2367",
+   "message": "This comparison appears to be unintentional because the types '\"below\" | \"inside\" | null' and '\"above\"' have no overlap."
+  },
+  {
+   "file": "others.tsx",
+   "line": 165,
+   "code": "TS2322",
+   "message": "Type 'string | number | boolean | Iterable<ReactNode> | Element | null | undefined' is not assignable to type 'string | undefined'."
+  },
+  {
+   "file": "pbcard.ts",
+   "line": 13,
+   "code": "TS2801",
+   "message": "This condition will always return true since this 'Promise<any>' is always defined."
+  },
+  {
+   "file": "screen_stock.tsx",
+   "line": 64,
+   "code": "TS2322",
+   "message": "Type 'any[][]' is not assignable to type 'Row[]'."
+  },
+  {
+   "file": "screen_stock.tsx",
+   "line": 108,
+   "code": "TS2345",
+   "message": "Argument of type 'number | null' is not assignable to parameter of type 'number'."
+  },
+  {
+   "file": "screen_stock.tsx",
+   "line": 108,
+   "code": "TS2345",
+   "message": "Argument of type 'number | null' is not assignable to parameter of type 'number'."
+  },
+  {
+   "file": "screen_stock.tsx",
+   "line": 109,
+   "code": "TS2345",
+   "message": "Argument of type 'number | null' is not assignable to parameter of type 'number'."
+  },
+  {
+   "file": "screen_stock.tsx",
+   "line": 109,
+   "code": "TS2345",
+   "message": "Argument of type 'number | null' is not assignable to parameter of type 'number'."
+  },
+  {
+   "file": "topwarn.tsx",
+   "line": 11,
+   "code": "TS7006",
+   "message": "Parameter 'x' implicitly has an 'any' type."
+  },
+  {
+   "file": "tvclose.tsx",
+   "line": 116,
+   "code": "TS18047",
+   "message": "'prev' is possibly 'null'."
+  },
+  {
+   "file": "tvclose.tsx",
+   "line": 117,
+   "code": "TS2345",
+   "message": "Argument of type 'string | null' is not assignable to parameter of type 'string'."
+  },
+  {
+   "file": "ui2026/CapitalReturns.tsx",
+   "line": 389,
+   "code": "TS2322",
+   "message": "Type '\"roce\" | \"roe\"' is not assignable to type '\"roce\" | \"fcf\"'."
+  },
+  {
+   "file": "ui2026/CardFace.tsx",
+   "line": 143,
+   "code": "TS7006",
+   "message": "Parameter 'x' implicitly has an 'any' type."
+  },
+  {
+   "file": "ui2026/CardFace.tsx",
+   "line": 145,
+   "code": "TS7006",
+   "message": "Parameter 'x' implicitly has an 'any' type."
+  },
+  {
+   "file": "ui2026/CardFace.tsx",
+   "line": 146,
+   "code": "TS7006",
+   "message": "Parameter 'x' implicitly has an 'any' type."
   },
   {
    "file": "ui2026/DecisionCard.tsx",
-   "line": 432,
-   "code": "TS2304",
-   "message": "Cannot find name 'withholdBand'."
+   "line": 118,
+   "code": "TS2339",
+   "message": "Property 'capRec' does not exist on type '{ d: any; price: number | null; pdt: string; prev?: number | undefined; style: any; head: any; foot: any; stl?: string | undefined; stlTr?: boolean | undefined; nt?: boolean | undefined; src?: string | undefined; snap?: Snap | undefined; }'."
+  },
+  {
+   "file": "ui2026/FlowCombo.tsx",
+   "line": 15,
+   "code": "TS2801",
+   "message": "This condition will always return true since this 'Promise<any>' is always defined."
+  },
+  {
+   "file": "ui2026/GoldForecast.tsx",
+   "line": 99,
+   "code": "TS2322",
+   "message": "Type '{ children: (Element | Element[])[]; className: string; viewBox: string; role: \"img\"; \"aria-label\": string; dir: string; style: { direction: \"ltr\"; unicodeBidi: \"isolate\"; }; }' is not assignable to type 'SVGProps<SVGSVGElement>'."
+  },
+  {
+   "file": "ui2026/GoldForecast.tsx",
+   "line": 198,
+   "code": "TS18047",
+   "message": "'g.p' is possibly 'null'."
+  },
+  {
+   "file": "ui2026/GoldForecast.tsx",
+   "line": 202,
+   "code": "TS18047",
+   "message": "'g.p' is possibly 'null'."
+  },
+  {
+   "file": "ui2026/GoldForecast.tsx",
+   "line": 202,
+   "code": "TS18047",
+   "message": "'g.p' is possibly 'null'."
+  },
+  {
+   "file": "ui2026/GoldForecast.tsx",
+   "line": 332,
+   "code": "TS18047",
+   "message": "'g.p' is possibly 'null'."
+  },
+  {
+   "file": "ui2026/GoldForecast.tsx",
+   "line": 332,
+   "code": "TS18047",
+   "message": "'g.p' is possibly 'null'."
+  },
+  {
+   "file": "ui2026/GoldForecast.tsx",
+   "line": 336,
+   "code": "TS2322",
+   "message": "Type 'number | null' is not assignable to type 'number'."
+  },
+  {
+   "file": "ui2026/GoldForecast.tsx",
+   "line": 337,
+   "code": "TS2322",
+   "message": "Type 'number | null' is not assignable to type 'number'."
+  },
+  {
+   "file": "ui2026/HomePanel.tsx",
+   "line": 203,
+   "code": "TS2339",
+   "message": "Property 'ut' does not exist on type '{ source: any; as_of: string; close: any; chg: any; chg_abs: any; date: any; fetched_at_utc: any; } | { source: any; as_of: string; close: any; chg: any; chg_abs: any; date: any; fetched_at_utc?: undefined; }'."
+  },
+  {
+   "file": "ui2026/IntradayVotes.tsx",
+   "line": 78,
+   "code": "TS2345",
+   "message": "Argument of type 'string | null' is not assignable to parameter of type 'string | undefined'."
+  },
+  {
+   "file": "ui2026/Lists.tsx",
+   "line": 19,
+   "code": "TS2322",
+   "message": "Type '{ children: Element; width: number; height: number; viewBox: string; dir: string; role: \"img\"; \"aria-label\": string; }' is not assignable to type 'SVGProps<SVGSVGElement>'."
+  },
+  {
+   "file": "ui2026/Lists.tsx",
+   "line": 25,
+   "code": "TS2322",
+   "message": "Type '{ children: Element[]; width: number; height: number; viewBox: string; dir: string; role: \"img\"; \"aria-label\": string; }' is not assignable to type 'SVGProps<SVGSVGElement>'."
+  },
+  {
+   "file": "ui2026/LivePrice.tsx",
+   "line": 125,
+   "code": "TS18047",
+   "message": "'base' is possibly 'null'."
+  },
+  {
+   "file": "ui2026/LivePrice.tsx",
+   "line": 131,
+   "code": "TS2345",
+   "message": "Argument of type 'number | null' is not assignable to parameter of type 'number'."
+  },
+  {
+   "file": "ui2026/LivePrice.tsx",
+   "line": 134,
+   "code": "TS2345",
+   "message": "Argument of type 'number | null' is not assignable to parameter of type 'number'."
+  },
+  {
+   "file": "ui2026/LivePrice.tsx",
+   "line": 167,
+   "code": "TS2322",
+   "message": "Type 'CapRec | null' is not assignable to type 'WhyRec'."
+  },
+  {
+   "file": "ui2026/LivePrice.tsx",
+   "line": 187,
+   "code": "TS2322",
+   "message": "Type 'CapRec | null' is not assignable to type 'WhyRec'."
+  },
+  {
+   "file": "ui2026/Peers.tsx",
+   "line": 88,
+   "code": "TS2339",
+   "message": "Property 'nc' does not exist on type 'Unit'."
+  },
+  {
+   "file": "ui2026/Peers.tsx",
+   "line": 88,
+   "code": "TS2339",
+   "message": "Property 'nc' does not exist on type 'Unit'."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 68,
+   "code": "TS7006",
+   "message": "Parameter 'e' implicitly has an 'any' type."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 131,
+   "code": "TS7006",
+   "message": "Parameter 'e' implicitly has an 'any' type."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 135,
+   "code": "TS7006",
+   "message": "Parameter 'e' implicitly has an 'any' type."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 136,
+   "code": "TS7006",
+   "message": "Parameter 'e' implicitly has an 'any' type."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 138,
+   "code": "TS7006",
+   "message": "Parameter 'e' implicitly has an 'any' type."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 139,
+   "code": "TS7006",
+   "message": "Parameter 'e' implicitly has an 'any' type."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 157,
+   "code": "TS7006",
+   "message": "Parameter 'e' implicitly has an 'any' type."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 158,
+   "code": "TS7006",
+   "message": "Parameter 'e' implicitly has an 'any' type."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 159,
+   "code": "TS7006",
+   "message": "Parameter 'e' implicitly has an 'any' type."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 161,
+   "code": "TS7006",
+   "message": "Parameter 'e' implicitly has an 'any' type."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 162,
+   "code": "TS7006",
+   "message": "Parameter 'e' implicitly has an 'any' type."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 175,
+   "code": "TS7006",
+   "message": "Parameter 'e' implicitly has an 'any' type."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 176,
+   "code": "TS7006",
+   "message": "Parameter 'e' implicitly has an 'any' type."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 178,
+   "code": "TS2345",
+   "message": "Argument of type 'unknown' is not assignable to parameter of type 'string | undefined'."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 178,
+   "code": "TS2345",
+   "message": "Argument of type 'unknown' is not assignable to parameter of type 'string | undefined'."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 179,
+   "code": "TS2345",
+   "message": "Argument of type 'unknown' is not assignable to parameter of type 'string | undefined'."
+  },
+  {
+   "file": "ui2026/RangeCard.tsx",
+   "line": 179,
+   "code": "TS2345",
+   "message": "Argument of type 'unknown' is not assignable to parameter of type 'string | undefined'."
+  },
+  {
+   "file": "ui2026/Sparkline.tsx",
+   "line": 18,
+   "code": "TS2322",
+   "message": "Type '{ children: (false | Element)[]; width: number; height: number; viewBox: string; role: \"img\"; \"aria-hidden\": \"true\"; dir: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'."
+  },
+  {
+   "file": "ui2026/TechnicalSummary.tsx",
+   "line": 35,
+   "code": "TS2322",
+   "message": "Type '{ children: (Element | null)[]; viewBox: string; width: string; height: number; dir: string; role: \"img\"; \"aria-label\": string; }' is not assignable to type 'SVGProps<SVGSVGElement>'."
+  },
+  {
+   "file": "unavail.tsx",
+   "line": 88,
+   "code": "TS18047",
+   "message": "'st' is possibly 'null'."
+  },
+  {
+   "file": "unavail.tsx",
+   "line": 96,
+   "code": "TS18047",
+   "message": "'st' is possibly 'null'."
+  },
+  {
+   "file": "unavail.tsx",
+   "line": 97,
+   "code": "TS18047",
+   "message": "'st' is possibly 'null'."
+  },
+  {
+   "file": "unavail.tsx",
+   "line": 97,
+   "code": "TS18047",
+   "message": "'st' is possibly 'null'."
   }
  ]
 }

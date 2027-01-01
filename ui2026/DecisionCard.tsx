@@ -172,7 +172,11 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   // A COMPARISON NEEDS TWO LIVE INPUTS (main, 17 December): where the series behind the band has stopped, the card keeps
   // both figures visible and withholds the relationship between them. A percentage that compares a stale close to a
   // price nobody is trading is a conclusion about the market drawn from two dead numbers.
-  const cs = useCont(String(d.code || code || '').toUpperCase()); const cont = cs.cont;
+  // `code` WAS NEVER IN THIS COMPONENT'S SCOPE (1 January 2027, found by the first type check this repo has ever run).
+  // LegacyFinal6 destructures d, price, pdt, prev, style, head, foot, stl, stlTr, nt, src, snap, capRec - not code. So
+  // `String(d.code || code || '')` threw ReferenceError the moment this line ran, and the card would have gone blank
+  // exactly the way every stock page did this morning. The record's own code is what was meant.
+  const cs = useCont(String(d.code || '').toUpperCase()); const cont = cs.cont;
   const suspended = cs.suspended; const contUnknown = !cs.known; // unknown is not trading: it withholds too
   const withholdBand = suspended || contUnknown;
   const contDateAr = withholdBand ? (() => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(cs.as_of || '')); return m ? (+m[3]) + '/' + (+m[2]) : String(cs.as_of || ''); })() : '';
@@ -302,6 +306,12 @@ function PBCard({ code, close, date: dt, prev, snap }: { code: string; close?: n
   const [d0, setD] = useState<any>(undefined); const [rt, setRt] = useState(0);
   const d = d0 && typeof d0.price === 'string' && d0.price.trim() !== '' && isFinite(Number(d0.price)) ? { ...d0, price: Number(d0.price) } : d0;
   const stx = useStatus(code); const uu = useUnit(code);
+  // `withholdBand` WAS NOT IN THIS COMPONENT'S SCOPE EITHER (1 January 2027, same first type check). It is computed in
+  // LegacyFinal6 at line 181 from the continuity hook, and PBCard's range branch at line 436 read it as though it were
+  // local - which would have thrown ReferenceError the moment a P/B card reached that branch. The rule is the same one,
+  // so the value is computed the same way here rather than shared through a prop: a comparison needs two live inputs,
+  // and a card whose series has stopped withholds the relationship between the two figures, not the figures.
+  const csPB = useCont(String(code || '').toUpperCase()); const withholdBand = csPB.suspended || !csPB.known;
   // status stocks: price is the last real close with its own date (none for stocks that never traded)
   const sp = stx && stx.status !== 'not_trading_yet' && typeof stx.last_close === 'number' && stx.last_close > 0 && (stx.last_close_as_of || stx.last_traded) ? stx : null;
   const spd = sp ? String(sp.last_close_as_of || sp.last_traded) : '';
