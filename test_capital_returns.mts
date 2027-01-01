@@ -208,5 +208,24 @@ const _hook = _pb.indexOf('useCapitalReturns(');
 const _ret = _pb.search(/\n\s*(if \([^\n]*\) )?return /);
 t('the hook is called before the first return in PBCard', _hook > 0 && (_ret < 0 || _hook < _ret), { hook: _hook, firstReturn: _ret });
 
+// THE CAPTION'S PLACEMENT, NOT ONLY ITS TEXT (1 January 2027). The three-caption check above reads the words and
+// says green while the caption sits at the wrong edge of every card in the app: .cr-cap carried text-align: left
+// inside an rtl page, so the sentence started at the far left under a row label pinned to the far right. A check
+// that confirms a thing's content and not its placement leaves the placement unguarded. This reads the rule and
+// asserts it agrees with the direction rather than naming an edge - the same answer the paragraphs around it give.
+{
+  const css = fs.readFileSync('style.css', 'utf8');
+  const body = (sel: string) => { const i = css.indexOf(sel + ' {'); if (i < 0) return null; const j = css.indexOf('}', i); return j < 0 ? null : css.slice(i, j); };
+  const align = (sel: string) => { const b = body(sel); const m = b && b.match(/text-align\s*:\s*([a-z-]+)/); return m ? m[1] : null; };
+  const capAlign = align('.cr-cap');
+  t('the caption rule states an alignment at all', capAlign !== null, { capAlign });
+  t('the caption aligns to the direction, not to a physical edge', capAlign === 'start' || capAlign === 'end', { capAlign });
+  t('the caption does not name an edge inside an rtl page', capAlign !== 'left' && capAlign !== 'right', { capAlign });
+  const refusedAlign = align('.cr-refused');
+  t('the caption and the refusal paragraph agree about which edge', (refusedAlign === null || refusedAlign === 'start') && capAlign === 'start', { capAlign, refusedAlign });
+  const html = fs.readFileSync('index.html', 'utf8');
+  t('the page is rtl, so start means the right edge', /<html[^>]*dir="rtl"/.test(html), html.slice(0, 60));
+}
+
 console.log(fails ? 'FAILURES: ' + fails : 'ALL PASS');
 process.exit(fails ? 1 : 0);

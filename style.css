@@ -222,7 +222,7 @@ body { padding-bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
 .cr-chip.cr-bad { border-color: #b4453f; color: #ff8b84; }
 .cr-chip.cr-muted { border-color: #3a4654; color: #98a3b3; }
 .cr-refused { font-size: 12px; line-height: 1.8; color: #98a3b3; border: 1px dashed #3a4654; border-radius: 10px; padding: 6px 10px; }
-.cr-cap { flex-basis: 100%; text-align: left; font-size: 11px; color: #8b95a5; }
+.cr-cap { flex-basis: 100%; text-align: start; font-size: 11px; color: #8b95a5; }
 .cr-bar { flex-basis: 100%; margin-top: 6px; }
 .cr-track { position: relative; display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: #1b2432; }
 .cr-seg { display: block; height: 100%; }
