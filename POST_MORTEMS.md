@@ -1,4 +1,8 @@
-# Known defects
+# Post-mortems
+
+THIS IS NOT THE REGISTER OF OPEN DEFECTS. docs/KNOWN_DEFECTS.md is the register - an entry lives there while it is
+open and leaves it when it is fixed. This file is the record of shapes of fault this repo has hit and what now stops them,
+which is history rather than a list of things to do.
 
 Shapes of fault this repo has hit, written down so the next person sees the gap and not only
 its repair. One entry per defect: what it looked like, what was missing, what now stops it.

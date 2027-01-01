@@ -88,7 +88,7 @@ def recorded_no_trade(root, code):
     source. Only a second published history separates them, and `blocked: no_fetch_row_for_<date>` states the first
     fact only. Measured on the eight codes of the 2026-12-30 session: ELNA ends at 2026-12-10 in both histories and is
     a dormant name; MPRC has 13-16 December published and absent from the store, a hole to backfill; AIH, CFGH, EGSA
-    and ELEC are behind the store, where a second history proves nothing. See KNOWN_DEFECTS.md.
+    and ELEC are behind the store, where a second history proves nothing. See POST_MORTEMS.md.
 
     A SESSION IN WHICH NOTHING TRADED IS NOT A MISSING SESSION (30 December 2026). The source prints a price with no
     volume on those days and the fetch returns no bar, so the series stops and the continuity gate calls the code

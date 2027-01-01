@@ -525,7 +525,7 @@ def main():
                     empty_ok = True
             if not items and has_box(a.root, code):
                 # The wide feed is matched by the Reuters code printed inside the item, and a company whose
-                # items print two codes never matches (KNOWN_DEFECTS, 2026-12-11). Before a page is told its
+                # items print two codes never matches (POST_MORTEMS.md, 2026-12-11). Before a page is told its
                 # window is empty, ask the per-code search, which matches the code anywhere in the item.
                 # Disclosures it finds mean the page is left exactly as it is and the run says so: that is a
                 # mapping defect to fix, not an empty window to record.
@@ -537,7 +537,7 @@ def main():
                     continue
                 if probe:
                     w = ('WARN %s: %d disclosure(s) in the window that the wide feed did not map to this '
-                         'code; page left as it is (see KNOWN_DEFECTS)' % (code, len(probe)))
+                         'code; page left as it is (see POST_MORTEMS.md)' % (code, len(probe)))
                     print(w, file=sys.stderr)
                     summary(w)
                     skipped.append(('wide feed did not map its disclosures', code))
