@@ -7,7 +7,7 @@ import { loadSlim, slimOf } from '../rangesSlim';
 
 // Home "نتيجتنا" box for the range scorecard (pilot). Reads range_score_ledger.json only; nothing is invented.
 // Rule (spec section 3/6): under min_sample resolved outcomes it shows counts only, never a percentage or a verdict.
-type En = { code: string; name_ar?: string; published_at: string; range: { q1: number; median: number; q3: number }; price_at_publish: number; price_date?: string; marker_at_publish: string | null; status: string; outcome20?: { sessions: number | null; direction_correct: boolean | null } };
+type En = { code: string; name_ar?: string; published_at: string; range: { q1: number; median: number; q3: number }; price_at_publish: number; price_date?: string; marker_at_publish: string | null; status: string; count_from?: string; outcome20?: { sessions: number | null; direction_correct: boolean | null } };
 type Ledger = { started_at?: string; note?: string; counters?: { tracked: number; resolved20: number; min_sample: number }; entries?: En[]; baseline_direction_pct?: number; baseline_containment_pct?: number };
 let P: Promise<Ledger | null> | null = null;
 const load = (): Promise<Ledger | null> => P || (P = fetch('range_score_ledger.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
@@ -37,14 +37,14 @@ const fx3 = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 3,
 const MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const dlong = (iso?: string) => { const a = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return a ? +a[3] + ' ' + MON[+a[2] - 1] + ' ' + a[1] : ''; };
 // Facts the ledger does not carry as fields, taken from the ledger commit (1 Dec 2026 13:08 EET, before the 14:30 close). Only this entry.
-// A TYPED DATE, NAMED AS ONE (main, 31 December 2026). This map gives MEPA's open entry the session its 20-session count
-// starts from, keyed by ledger id and read only at the line below. It prints nowhere: the component that holds it,
-// LegacyRangeLine via RangeLine, is mounted by FairSix, and MEPA's served page renders no part of it - checked on the
-// live page on 31 December 2026, DOM and text, no «العد من جلسة» and no «1 ديسمبر 2026» anywhere in it. Left in place
-// rather than deleted because deleting it would also delete the clause's only record of what it was for; the honest
-// replacement is a count_from field on the ledger entry, written by whoever writes the ledger, and the clause reading
-// that instead of this map.
-const PLACED_BEFORE_CLOSE: Record<string, string> = { 'MEPA@2026-12-01-v2': '2026-12-01' };
+// THE COUNT START COMES FROM THE LEDGER, NOT FROM A MAP IN THIS FILE (main, 1 January 2027). This was
+// PLACED_BEFORE_CLOSE, one hand-typed date for MEPA@2026-12-01-v2, because the ledger carried no publication time to
+// derive the count's start from and somebody had recorded that one. A map with one row in it is a literal someone
+// typed, and it can only ever be right for the row it names: scripts/range_score_resolve.py now writes count_from on
+// every row it touches - the first session counted, the session after the close the range was measured against - and
+// for MEPA@2026-12-01-v2 it produces 2026-12-01, the same date this map held. The map is gone rather than kept as a
+// fallback, because a fallback that agrees today is the thing that silently disagrees later. A row without count_from
+// says the start is not recorded, which is still the truth for every row the writer has not reached.
 const POS: Record<string, string> = { inside: 'جوه النطاق', above: 'فوق النطاق', below: 'تحت النطاق' };
 const card: React.CSSProperties = { background: '#111822', color: '#e6e9ee', border: '1px solid #1e252f', borderRadius: 14, padding: 14, margin: '12px 0' };
 const box: React.CSSProperties = { flex: 1, color: '#e6e9ee', background: '#0b0f12', border: '1px solid #1e252f', borderRadius: 10, padding: 10, textAlign: 'center' };
@@ -243,16 +243,16 @@ function LegacyRangeLine({ code, nowDate }: { code: string; now?: number; nowDat
   const pts = [lo, hi, px0].filter((x: any) => typeof x === 'number') as number[];
   const mn = Math.min(...pts), mx = Math.max(...pts), sp = (mx - mn) || 1;
   const P = (x: number) => Math.min(100, Math.max(0, ((x - mn) / sp) * 100));
-  // THE COUNT START IS STATED, OR SAID TO BE UNRECORDED (main, 31 December 2026). outcome20 is computed nowhere in this
-  // tree - it appears only as a type here and as data in range_score_ledger.json - so nothing tells a reader where the
-  // twenty sessions start, and the ledger carries no publication time to derive it from: every one of its 230 rows has
-  // published_at later than price_date, and publication on a trading session holds for all of them, so the dates alone
-  // cannot separate a card planned before its session's close from one planned after. The map below holds the one row
-  // whose time someone happened to record. For every other open card the line now says the start is not recorded,
-  // rather than leaving the reader to assume the count began at the close it names. Do not extend the map to the other
-  // 219: a page would then be right on the rows published after the close and wrong on the rows published before it,
-  // with nothing in the file to tell them apart.
-  const bpc = PLACED_BEFORE_CLOSE[e.id];
+  // THE COUNT START IS STATED, OR SAID TO BE UNRECORDED (main, 31 December 2026; the map that stood here replaced,
+  // 1 January 2027). Nothing in this tree computed outcome20 - it appeared only as a type here and as data in
+  // range_score_ledger.json - so nothing told a reader where the twenty sessions start, and the ledger carries no
+  // publication time to derive it from: every one of its 230 rows has published_at later than price_date, and
+  // publication on a trading session holds for all of them, so the dates alone cannot separate a card planned before
+  // its session's close from one planned after. A one-row map held the single date somebody had recorded. The writer
+  // (scripts/range_score_resolve.py) now records count_from on every row it reaches - the session after the close the
+  // range was measured against - so this line reads the file and a row without it still says the start is not
+  // recorded, rather than leaving the reader to assume the count began at the close it names.
+  const bpc = typeof (e as any).count_from === 'string' ? String((e as any).count_from) : '';
   // The card band and the published band are two records, and the page printed both under one word. When they
   // disagree the block says which is which in one line, rather than leaving two numbers for the reader to pick from.
   const cardR = conf && (conf as any).range && typeof (conf as any).range.low === 'number' && typeof (conf as any).range.high === 'number' ? (conf as any).range : null;

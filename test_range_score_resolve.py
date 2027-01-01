@@ -18,8 +18,10 @@ Usage: python3 test_range_score_resolve.py
 Exit: 0 all pass, 1 a check failed.
 """
 import datetime as dt
+import glob
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -242,10 +244,32 @@ def main():
               L3['counters']['resolved20'] == 0 and L3['counters']['by_state'].get('waiting_sessions', 0) >= 1,
               L3['counters'])
         shutil.rmtree(root3, ignore_errors=True)
+
+        # the count start is the writer's field, not a map in the component (main, 1 January 2027)
+        src = open(os.path.join(HERE, 'ui2026', 'RangeCard.tsx'), encoding='utf-8').read()
+        # the identifier, not the prose that explains what it used to be: a comment mentioning the map is not a read of it
+        uses_map = re.search(r'PLACED_BEFORE_CLOSE\s*[\[=:]', src) is not None
+        check('T28 the page reads the count start from the ledger field the writer fills',
+              'count_from' in src and not uses_map, 'the map is still read' if uses_map else '')
+        # MEPA@2026-12-01-v2 is the row that map named. Its price_date is 2026-11-30, so the count starts on the next
+        # session - which the store's own calendar puts at 2026-12-01, the date the map held. Run against the real
+        # tree's calendar here, read only.
+        led_real = json.load(open(os.path.join(HERE, 'range_score_ledger.json'), encoding='utf-8'))
+        mepa = [e for e in led_real['entries'] if e.get('id') == 'MEPA@2026-12-01-v2'][0]
+        sess_real, _, _ = None, None, None
+        dates = set()
+        for p in glob.glob(os.path.join(HERE, 'store', '*.json')):
+            if os.path.basename(p) in ('index.json', 'manifest.json', 'session_extend_report.json'):
+                continue
+            j = json.load(open(p, encoding='utf-8'))
+            dates |= {b[0] for b in j.get('bars') or [] if isinstance(b, list) and b}
+        after = sorted(d for d in dates if d > mepa['price_date'])[0]
+        check('T29 it reproduces the one row the map named: MEPA v2 counts from 2026-12-01',
+              mepa['price_date'] == '2026-11-30' and after == '2026-12-01', (mepa['price_date'], after))
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
-    print(('%d checks, %d failed' % (27, len(FAILS))) if FAILS else 'ALL PASS')
+    print(('%d checks, %d failed' % (29, len(FAILS))) if FAILS else 'ALL PASS')
     return 0 if not FAILS else 1
 
 
