@@ -165,7 +165,7 @@ def main():
 
     cr_path = os.path.join(a.root, 'fairvalue/capital_returns.json')
     cr = load(cr_path)
-    created, findings, refused, withheld, held, malformed_entries, filled_list, converted = [], [], [], [], [], [], [], []
+    created, findings, refused, withheld, held, malformed_entries, filled_list, converted, settled = [], [], [], [], [], [], [], [], []
     seen = {}
 
     for mpath in manifests:
@@ -289,6 +289,15 @@ def main():
             # and the fill path put it straight back on the next run - the arithmetic in the reader's record was the thing in
             # question, so proving it from the same record proves nothing. An unverified record is never filled.
             _unverified = bool((rec.get('source') or {}).get('unverified_at'))
+            # AND ONLY A SETTLEMENT CLEARS IT. The manifest has to say the question was re-read and answered - a run that
+            # merely carries the same record again is not a settlement, and a fill is never one.
+            if _unverified and entry.get('settles_unverified'):
+                rec['source']['unverified_cleared_at'] = datetime.datetime.now().isoformat(timespec='seconds')
+                rec['source']['unverified_cleared_how'] = str(entry.get('settles_unverified'))[:400]
+                rec['source'].pop('unverified_at', None)
+                rec['source'].pop('unverified_reason', None)
+                _unverified = False
+                settled.append({'code': code, 'how': rec['source']['unverified_cleared_how']})
             _ro = record_of(entry) or {}
             _rf = _ro.get('fcf') if isinstance(_ro.get('fcf'), dict) else None
             if not _unverified and _rf and isinstance(rec.get('fcf'), dict) and isinstance(rec['fcf'].get('value'), (int, float)) \
@@ -306,7 +315,7 @@ def main():
             # "2026-04-01/2026-09-30" is a machine value on a reader's page. The label goes on the record and the range stays
             # beside it, so nothing is lost and the card reads like a period.
             _pl = entry.get('period_label')
-            if isinstance(_pl, str) and _pl.strip() and isinstance(rec.get('period'), str) \
+            if not _unverified and isinstance(_pl, str) and _pl.strip() and isinstance(rec.get('period'), str) \
                     and len(rec['period']) > 10 and '/' in rec['period']:
                 rec['period_range'] = rec['period']
                 rec['period'] = _pl.strip()
@@ -336,7 +345,10 @@ def main():
                     rec[limb]['numerator'] = rr['numerator']; filled['numerator'] = rr['numerator']
                 if isinstance(rr.get('denominator'), (int, float)):
                     rec[limb]['base'] = rr['denominator']; filled['base'] = rr['denominator']
-                if isinstance(rr.get('prior'), (int, float)) and 'prior' not in rec[limb]:
+                # A WITHHELD PRIOR IS A DELETION, NOT AN ABSENCE: prior_held means somebody took it off the face on purpose,
+                # and the record object still carries it, so the fill path would put it back on the next run.
+                if isinstance(rr.get('prior'), (int, float)) and 'prior' not in rec[limb] \
+                        and not rec[limb].get('prior_unverified') and 'prior_held' not in rec[limb]:
                     rec[limb]['prior'] = rr['prior']
                 rec.setdefault('source', {})
                 if isinstance(rec['source'], dict):
@@ -376,6 +388,8 @@ def main():
         print('  CREATE %s (%s)' % (c['code'], os.path.basename(c['manifest'])))
     for x in findings:
         print('  FINDING %s: %s' % (x['code'], x['why']))
+    for x in settled:
+        print('  SETTLED %s: %s' % (x['code'], x['how'][:120]))
     for x in converted:
         print('  CONVERTED %s (%s): from %s - a reader defect, reported not supported'
               % (x['code'], os.path.basename(x['manifest']), x['converted_from']))
@@ -393,7 +407,7 @@ def main():
     if a.findings:
         with open(a.findings, 'w', encoding='utf-8') as f:
             json.dump({'created': created, 'findings': findings, 'malformed': malformed_entries, 'held': held,
-                       'withheld': withheld, 'refused': refused, 'filled': filled_list, 'converted': converted},
+                       'withheld': withheld, 'refused': refused, 'filled': filled_list, 'converted': converted, 'settled': settled},
                       f, ensure_ascii=False, indent=1)
     return 1 if (findings or held or refused or malformed_entries) else 0
 
