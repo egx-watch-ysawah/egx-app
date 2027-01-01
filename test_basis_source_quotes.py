@@ -153,7 +153,7 @@ def main():
     # «separate» and the card printed «الأساس مش مسجل.» - the card denying what the record held. Any value outside the
     # vocabulary basisAr knows closes that class rather than the instance.
     report(not unknown, 'every basis value is one the card can name', json.dumps(unknown, ensure_ascii=False))
-    checked = document_quotes = note_quotes = 0
+    checked = document_quotes = note_quotes = unsupported = 0
     bad = []
     no_basis = []
     for code, rec in sorted(cr.items()):
@@ -166,6 +166,15 @@ def main():
         # the two fields agree: a basis that was read is a basis the card can print
         if str(bs.get('state') or '') in ('read', 'corrected') and not str(rec.get('basis') or '').strip():
             no_basis.append(code)
+        # AN UNSUPPORTED BASIS IS A RECORD OF WHY THERE IS NO BASIS, so it carries a reason instead of a quote (main, 1 January
+        # 2027: a basis that cannot be supported by a document we can open is not a basis, and the honest card is the absence
+        # sentence). The reason is required: an entry that says only "unsupported" is a deletion with no explanation.
+        if str(bs.get('state') or '') == 'unsupported':
+            if not str(bs.get('why') or '').strip():
+                bad.append((code, bs.get('field'), 'unsupported with no reason'))
+            else:
+                unsupported += 1
+            continue
         quotes = []
         if isinstance(bs.get('quote'), str) and bs['quote'].strip():
             quotes.append(bs['quote'].strip())
@@ -217,7 +226,8 @@ def main():
     print('  PERIOD: %d agree with the page, %d carry an open note, %d unverified (no length on one side or several on one side)'
           % (p_ok, p_open, p_unv))
     print('\n%d page quote(s) matched verbatim, %d document quote(s) accepted with their source named, '
-          '%d quote(s) found in the reader\'s own note, %d failure(s)' % (checked, document_quotes, note_quotes, fails))
+          '%d quote(s) found in the reader\'s own note, %d recorded as unsupported with a reason, %d failure(s)'
+          % (checked, document_quotes, note_quotes, unsupported, fails))
     return 1 if fails else 0
 
 

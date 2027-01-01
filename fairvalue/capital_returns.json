@@ -2728,10 +2728,12 @@
    "roce_definition_note": null,
    "joined_at": "2027-01-01T11:06:23",
    "basis_source": {
-    "state": "read",
-    "field": "basis_note",
-    "quote": "the statement's own title says so, as recorded in this shard",
-    "read_at": "2027-01-01"
+    "state": "unsupported",
+    "prior_basis": "standalone",
+    "why": "no basis word anywhere on the document I could open: the title page is the broker covering letter and the contents page names قائمة المركز المالي and قائمة الدخل with no المجمعة or المستقلة, so standalone rested on a note that does not reproduce the word",
+    "read_at": "2027-01-01",
+    "period_note": "the same contents page names the income statement as قائمة الدخل عن الستة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦ - six months - while the reader's period label says nine; the record's period is a bare date so the card prints no length, but the return's period is unresolved and must be read before the figure is trusted",
+    "source_url": "https://foudalens.com/disclosures/EOSB.CA/financial_statement/2026-11-16_297912_n2bbd1584a0.pdf"
    },
    "basis_source_manifest": "fairvalue/statement_reader_manifest.json"
   },
@@ -2746,8 +2748,7 @@
    "value": null,
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  },
-  "basis": "standalone"
+  }
  },
  "FWRY": {
   "status": "computed",
@@ -2998,10 +2999,12 @@
    "roce_definition_note": null,
    "joined_at": "2027-01-01T11:06:23",
    "basis_source": {
-    "state": "read",
-    "field": "basis_note",
-    "quote": "the statement's own title says so, as recorded in this shard",
-    "read_at": "2027-01-01"
+    "state": "unsupported",
+    "prior_basis": "consolidated",
+    "why": "the document does not exist at the address the manifest gives: foudalens returns Not found for the URL below, so nothing openable supports consolidated",
+    "read_at": "2027-01-01",
+    "dead_url": "https://foudalens.com/disclosures/MBEG.CA/financial_statement/2026-09-15_295155_1.pdf",
+    "next_step": "document hunt: find the filing, then read its title page; do not retry this address"
    },
    "basis_source_manifest": "fairvalue/statement_reader_manifest.json"
   },
@@ -3011,8 +3014,7 @@
   "roce": {
    "value": 11.0,
    "reason_ar": ""
-  },
-  "basis": "consolidated"
+  }
  },
  "MMAT": {
   "status": "computed",
@@ -3152,10 +3154,11 @@
    "roce_definition_note": null,
    "joined_at": "2027-01-01T11:06:23",
    "basis_source": {
-    "state": "read",
-    "field": "basis_note",
-    "quote": "the statement's own title says so, as recorded in this shard",
-    "read_at": "2027-01-01"
+    "state": "unsupported",
+    "prior_basis": "consolidated",
+    "why": "basis came from the reader note «the statement's own title says so» without the title line, and the document has not been opened by me; unsupported until its title page is read",
+    "read_at": "2027-01-01",
+    "source_url": "https://foudalens.com/disclosures/RMDA.CA/financial_statement/2026-11-11_297373_2.pdf"
    },
    "basis_source_manifest": "fairvalue/statement_reader_manifest.json"
   },
@@ -3170,8 +3173,7 @@
    "value": null,
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  },
-  "basis": "consolidated"
+  }
  },
  "SKPC": {
   "status": "computed",
@@ -3245,10 +3247,11 @@
    "roce_definition_note": null,
    "joined_at": "2027-01-01T11:06:23",
    "basis_source": {
-    "state": "read",
-    "field": "basis_note",
-    "quote": "the statement's own title says so, as recorded in this shard",
-    "read_at": "2027-01-01"
+    "state": "unsupported",
+    "prior_basis": "consolidated",
+    "why": "basis came from the reader note «the statement's own title says so» without the title line, and the document has not been opened by me; unsupported until its title page is read",
+    "read_at": "2027-01-01",
+    "source_url": "https://foudalens.com/disclosures/VALU.CA/financial_statement/2026-11-16_297958_2.pdf"
    },
    "basis_source_manifest": "fairvalue/statement_reader_manifest.json"
   },
@@ -3258,8 +3261,7 @@
   "roce": {
    "value": 53.1,
    "reason_ar": ""
-  },
-  "basis": "consolidated"
+  }
  },
  "WKOL": {
   "status": "computed",
