@@ -3714,7 +3714,8 @@
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
     "date": null
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3722,7 +3723,10 @@
   "statement_date": null,
   "roce": {
    "value": 27.28,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 637313187.39,
+   "base": 2336461544.87,
+   "prior": 24.6
   },
   "fcf": {
    "value": 107727430.3,
@@ -3750,7 +3754,8 @@
     "date": null,
     "basis": "CONSOLIDATED - from the foot of the same page: \"The accompanying notes from note 1 to note 17 form an integral part of the interim condensed consolidated financial statements.\""
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3759,7 +3764,10 @@
   "basis": "consolidated",
   "roce": {
    "value": 31.71,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 1432065396,
+   "base": 4516349067,
+   "prior": 29.58
   },
   "fcf": {
    "value": -512701435,
@@ -3786,7 +3794,8 @@
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
     "date": null
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3794,7 +3803,10 @@
   "statement_date": null,
   "roce": {
    "value": -7.52,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": -7248325,
+   "base": 96416593,
+   "prior": -4.87
   },
   "fcf": {
    "value": -15082798,
@@ -3821,7 +3833,8 @@
     "evidence": "total assets 2,891,850,163 less current liabilities 1,878,051,821 = 1,013,798,342",
     "date": "2027-01-01"
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3830,7 +3843,10 @@
   "basis": "consolidated",
   "roce": {
    "value": 27.58,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 279642385,
+   "base": 1013798342,
+   "prior": 27.14
   },
   "fcf": {
    "value": -265357590,
@@ -3857,7 +3873,8 @@
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
     "date": null
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3866,7 +3883,10 @@
   "basis": "consolidated",
   "roce": {
    "value": 10.12,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 57555325,
+   "base": 568715662,
+   "prior": 19.93
   },
   "fcf": {
    "value": 37354753,
@@ -3893,7 +3913,8 @@
     "evidence": "total assets 2,524,935,363 less current liabilities 1,294,935,363 = 1,230,000,000",
     "date": "2027-01-01"
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-06-30",
   "period_ar": "H1 to 30 Jun 2026 (6 months)",
@@ -3901,7 +3922,10 @@
   "statement_date": null,
   "roce": {
    "value": 8.76,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 107754434,
+   "base": 1230000000,
+   "prior": 9.6
   },
   "fcf": {
    "value": 86704274,
@@ -3928,7 +3952,8 @@
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
     "date": null
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3936,7 +3961,10 @@
   "statement_date": null,
   "roce": {
    "value": 16.67,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 2479149519,
+   "base": 14872503418,
+   "prior": 5.58
   },
   "fcf": {
    "value": -240423637,
@@ -3963,7 +3991,8 @@
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
     "date": null
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3971,7 +4000,10 @@
   "statement_date": null,
   "roce": {
    "value": 2.62,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 3126717,
+   "base": 119387927,
+   "prior": 2.58
   },
   "fcf": {
    "value": 9467012,
@@ -3998,7 +4030,8 @@
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
     "date": null
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4006,7 +4039,10 @@
   "statement_date": null,
   "roce": {
    "value": 5.84,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 2376408,
+   "base": 40695623,
+   "prior": 2.47
   },
   "fcf": {
    "value": -2314181,
@@ -4033,7 +4069,8 @@
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
     "date": null
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4041,7 +4078,10 @@
   "statement_date": null,
   "roce": {
    "value": 11.99,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 296556726,
+   "base": 2474078980,
+   "prior": 20.77
   },
   "fcf": {
    "value": -61429540,
@@ -4068,7 +4108,8 @@
     "evidence": "total assets 3,435,880,466 less current liabilities 2,523,269,513 = 912,610,953",
     "date": "2027-01-01"
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4076,7 +4117,10 @@
   "statement_date": null,
   "roce": {
    "value": 53.22,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 485674319,
+   "base": 912610953,
+   "prior": 63.53
   },
   "fcf": {
    "value": -194650027,
@@ -4103,7 +4147,8 @@
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
     "date": null
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4111,7 +4156,10 @@
   "statement_date": null,
   "roce": {
    "value": 98.95,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 2814059844,
+   "base": 2843899983,
+   "prior": 41.27
   },
   "fcf": {
    "value": -28216891,
@@ -4138,7 +4186,8 @@
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
     "date": null
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4146,7 +4195,10 @@
   "statement_date": null,
   "roce": {
    "value": 22.31,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 212865587,
+   "base": 954260775,
+   "prior": 36.56
   },
   "fcf": {
    "value": 20226078,
@@ -4173,7 +4225,8 @@
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
     "date": null
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M 2026",
@@ -4208,7 +4261,8 @@
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
     "date": null
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M 2026",
@@ -4238,7 +4292,8 @@
     "date": null,
     "basis": "CONSOLIDATED - from the foot of the same page: \"The accompanying notes form an integral part of the consolidated Interim financial statements.\""
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4247,7 +4302,10 @@
   "basis": "consolidated",
   "roce": {
    "value": 18.64,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 1136131988,
+   "base": 6095359595,
+   "prior": 24.0
   },
   "fcf": {
    "value": 722776560,
@@ -4274,7 +4332,8 @@
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
     "date": null
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4282,7 +4341,10 @@
   "statement_date": null,
   "roce": {
    "value": 11.04,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 42045249,
+   "base": 380922782,
+   "prior": 11.67
   }
  },
  "OIH": {
@@ -4303,7 +4365,8 @@
     "evidence": "total assets 7,400,221 less current liabilities 615,081 = 6,785,140 thousand (400dpi re-read of p.4; the 200dpi pass misread the total as 7,410,221, and the printed subtotals 7,143,238 + 615,081 = 7,758,319 less equity (358,098) = 7,400,221 settle it)",
     "date": "2027-01-01"
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4311,7 +4374,10 @@
   "statement_date": null,
   "roce": {
    "value": -9.43,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": -639675000,
+   "base": 6785140000,
+   "prior": 3.19
   },
   "fcf": {
    "value": -376655.0,
@@ -4338,7 +4404,8 @@
     "evidence": "total assets 59,524,206,519 less current liabilities 40,117,487,807 = 19,406,718,712",
     "date": "2027-01-01"
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4346,7 +4413,10 @@
   "statement_date": null,
   "roce": {
    "value": 16.51,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 3203790697,
+   "base": 19406718712,
+   "prior": 32.27
   },
   "fcf": {
    "value": 213959881,
@@ -4373,7 +4443,8 @@
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
     "date": null
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4381,7 +4452,10 @@
   "statement_date": null,
   "roce": {
    "value": 33.7,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 3109249874,
+   "base": 9228060722,
+   "prior": 36.88
   },
   "fcf": {
    "value": 1587485102,
@@ -4408,7 +4482,8 @@
     "evidence": "arithmetic comparison against the current-column total assets not yet done",
     "date": null
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4416,7 +4491,10 @@
   "statement_date": null,
   "roce": {
    "value": 23.63,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 343384767,
+   "base": 1453408886,
+   "prior": 26.78
   },
   "fcf": {
    "value": 354169951,
@@ -4443,7 +4521,8 @@
     "evidence": "total assets 56,272,775 less current liabilities 5,409,496 = 50,863,279",
     "date": "2027-01-01"
    },
-   "joined_at": "2027-01-01T11:13:24"
+   "joined_at": "2027-01-01T11:13:24",
+   "filled_at": "2027-01-01T11:17:46"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4451,7 +4530,10 @@
   "statement_date": null,
   "roce": {
    "value": 9.71,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 4939374,
+   "base": 50863279,
+   "prior": -7.52
   }
  }
 }

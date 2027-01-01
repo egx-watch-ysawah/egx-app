@@ -126,6 +126,28 @@ def unit_of(entry):
     return (str(u).strip() or None) if u else None
 
 
+def record_of(entry):
+    """The reader's own record object, when the manifest carries one. Reader 2's `record` is a file path, not an object."""
+    r = entry.get('record')
+    return r if isinstance(r, dict) else None
+
+
+def record_unit(rec, entry):
+    """The unit the RECORD's numbers are in, decided by arithmetic against the yield block rather than by a label.
+
+    The card prints a figure only where it can reproduce it, so the record has to carry its own numerator and base. OIH's
+    record holds EGP while its yield block holds EGP thousands - the same company, two scales, and the manifest says so only in
+    unit_as_recorded. Comparing the two numbers settles it: if the record's figure is a thousand times the yield's, the record
+    is in EGP.
+    """
+    y = entry.get('yield') or {}
+    rf, yf = (rec.get('fcf') or {}).get('value'), y.get('fcf')
+    if isinstance(rf, (int, float)) and isinstance(yf, (int, float)) and yf:
+        if abs(rf - yf * 1000) < max(1.0, abs(rf) * 0.001):
+            return 'EGP'
+    return (str(y.get('unit')).strip() if y.get('unit') else None)
+
+
 def num(entry, key):
     y = entry.get('yield') or {}
     v = y.get(key)
@@ -143,7 +165,7 @@ def main():
 
     cr_path = os.path.join(a.root, 'fairvalue/capital_returns.json')
     cr = load(cr_path)
-    created, findings, refused, withheld, held, malformed_entries = [], [], [], [], [], []
+    created, findings, refused, withheld, held, malformed_entries, filled_list = [], [], [], [], [], [], []
     seen = {}
 
     for mpath in manifests:
@@ -205,11 +227,35 @@ def main():
                     new['period_ar'] = entry['period_label']
                 if isinstance(entry.get('name'), str) and any('\u0600' <= ch <= '\u06ff' for ch in entry['name']):
                     new['name'] = entry['name']
-                if roce is not None:
+                recobj = record_of(entry)
+                if recobj and isinstance(recobj.get('roce'), dict) and isinstance(recobj['roce'].get('value'), (int, float)):
+                    # the record's own arithmetic travels with the figure: the card prints a ratio only where it can
+                    # reproduce it from the numerator and the base, and a value without its work refuses on the face.
+                    rr = recobj['roce']
+                    new['roce'] = {'value': rr['value'], 'reason_ar': ''}
+                    if isinstance(rr.get('numerator'), (int, float)):
+                        new['roce']['numerator'] = rr['numerator']
+                    if isinstance(rr.get('denominator'), (int, float)):
+                        new['roce']['base'] = rr['denominator']
+                    if isinstance(rr.get('prior'), (int, float)):
+                        new['roce']['prior'] = rr['prior']
+                    if rr.get('note'):
+                        new['roce']['note_ar' if any('\u0600' <= ch <= '\u06ff' for ch in str(rr['note'])) else 'note'] = rr['note']
+                elif roce is not None:
                     new['roce'] = {'value': roce, 'reason_ar': ''}
                 elif roe is not None:
                     new['roe'] = {'value': roe, 'reason_ar': ''}
-                if fcf is not None and unit is not None:
+                if recobj and isinstance(recobj.get('fcf'), dict) and isinstance(recobj['fcf'].get('value'), (int, float)):
+                    rf = recobj['fcf']
+                    new['fcf'] = {'value': rf['value'], 'prior': rf.get('prior') if isinstance(rf.get('prior'), (int, float)) else None,
+                                  'reason_ar': ''}
+                    for k in ('ocf', 'capex'):
+                        if isinstance(rf.get(k), (int, float)):
+                            new['fcf'][k] = rf[k]
+                    ru2 = record_unit(recobj, entry)
+                    if ru2:
+                        new['unit'] = ru2
+                elif fcf is not None and unit is not None:
                     new['fcf'] = {'value': fcf, 'prior': None, 'reason_ar': ''}
                     new['unit'] = unit
                     if entry.get('yield', {}).get('fcf_unit') and entry['yield']['fcf_unit'] != unit:
@@ -238,6 +284,36 @@ def main():
                                  'limb': limb, 'record_value': cur.get('value'), 'reader_value': want,
                                  'record_source': rec.get('statement_source') or rec.get('read_by'),
                                  'reader_source': entry.get('source_url')})
+            elif (record_of(entry) and isinstance(rec.get(limb), dict)
+                  and round(float(rec[limb].get('value', -1e18)), 2) == round(float(want or -1e18), 2)
+                  and 'numerator' not in rec[limb] and 'base' not in rec[limb]):
+                # FILL, NOT OVERWRITE: the figure is the same figure, and what is missing is the arithmetic that proves it.
+                # The card refuses a ratio whose work is not in the record, so without this the 41 records mount and print a
+                # refusal - which is exactly the state the served page was in at 11:17.
+                rr = record_of(entry)[limb]
+                filled = {'code': code, 'manifest': mpath, 'limb': limb}
+                if isinstance(rr.get('numerator'), (int, float)):
+                    rec[limb]['numerator'] = rr['numerator']; filled['numerator'] = rr['numerator']
+                if isinstance(rr.get('denominator'), (int, float)):
+                    rec[limb]['base'] = rr['denominator']; filled['base'] = rr['denominator']
+                if isinstance(rr.get('prior'), (int, float)) and 'prior' not in rec[limb]:
+                    rec[limb]['prior'] = rr['prior']
+                rec.setdefault('source', {})
+                if isinstance(rec['source'], dict):
+                    rec['source']['filled_at'] = datetime.datetime.now().isoformat(timespec='seconds')
+                if isinstance(record_of(entry).get('fcf'), dict) and isinstance(rec.get('fcf'), dict) \
+                        and rec['fcf'].get('value') is None:
+                    rf = record_of(entry)['fcf']
+                    if isinstance(rf.get('value'), (int, float)) and isinstance(rf.get('ocf'), (int, float)) \
+                            and isinstance(rf.get('capex'), (int, float)):
+                        rec['fcf'] = {'value': rf['value'], 'ocf': rf['ocf'], 'capex': rf['capex'],
+                                      'prior': rf.get('prior') if isinstance(rf.get('prior'), (int, float)) else None,
+                                      'reason_ar': ''}
+                        u2 = record_unit(record_of(entry), entry)
+                        if u2:
+                            rec['unit'] = u2
+                        filled['fcf'] = rf['value']
+                filled_list.append(filled)
             elif fcf is not None and isinstance(rec.get('fcf'), dict) and rec.get('fcf', {}).get('value') is not None:
                 ru, rr = unit, rec.get('unit')
                 if ru and rr and ru.strip().lower() != rr.strip().lower():
@@ -245,21 +321,23 @@ def main():
                                      'record_unit': rr, 'reader_unit': ru,
                                      'record_fcf': rec['fcf'].get('value'), 'reader_fcf': fcf})
 
-    if not a.dry_run and created:
+    if not a.dry_run and (created or filled_list):
         with open(cr_path, 'w', encoding='utf-8') as f:
             json.dump(cr, f, ensure_ascii=False, indent=1)
             f.write('\n')
 
     n_block = sum(1 for x in malformed_entries if x['blocking'])
     print('capital_returns_join: %d manifest(s), %d created, %d finding(s), %d malformed (%d blocking, %d shape only), '
-          '%d refused, %d held, %d limb(s) withheld%s'
+          '%d refused, %d held, %d limb(s) withheld, %d filled%s'
           % (len(manifests), len(created), len(findings), len(malformed_entries), n_block,
-             len(malformed_entries) - n_block, len(refused), len(held), len(withheld),
+             len(malformed_entries) - n_block, len(refused), len(held), len(withheld), len(filled_list),
              ' (dry run, nothing written)' if a.dry_run else ''))
     for c in created:
         print('  CREATE %s (%s)' % (c['code'], os.path.basename(c['manifest'])))
     for x in findings:
         print('  FINDING %s: %s' % (x['code'], x['why']))
+    for x in filled_list:
+        print('  FILLED %s %s: the figure was already there, its work was not' % (x['code'], x['limb']))
     for x in malformed_entries:
         print('  MALFORMED%s %s (%s): %s' % (' (BLOCKING)' if x['blocking'] else '', x['code'],
                                              os.path.basename(x['manifest']), '; '.join(x['fields'])))
@@ -272,7 +350,7 @@ def main():
     if a.findings:
         with open(a.findings, 'w', encoding='utf-8') as f:
             json.dump({'created': created, 'findings': findings, 'malformed': malformed_entries, 'held': held,
-                       'withheld': withheld, 'refused': refused},
+                       'withheld': withheld, 'refused': refused, 'filled': filled_list},
                       f, ensure_ascii=False, indent=1)
     return 1 if (findings or held or refused or malformed_entries) else 0
 
