@@ -167,7 +167,14 @@ function unitLine(rec: WhyRec): string {
   return u + ' في القوائم' + (b ? ' · من ' + b : '');
 }
 
-export function Arrow({ rec, limb, barNote }: { rec: WhyRec; limb: string; barNote?: string }) {
+// A NEW FORMAT GETS A ONE-STOCK PILOT (Youssef's standing instruction, carried by main 1 January 2027). The arrow is a
+// new format, so the list gates BOTH ways its three lines can arrive - a why object and the tagged drawer_notes
+// fallback - because two ways in and one gate is the only shape that holds. A record not on this list mounts no arrow.
+// The list is the one thing here that is not derived: it is a decision, and it lives where the component can read it.
+export const PILOT_RECORDS: string[] = ['ABUK'];
+
+export function Arrow({ rec, limb, barNote, code }: { rec: WhyRec; limb: string; barNote?: string; code?: string }) {
+  if (code && !PILOT_RECORDS.includes(String(code).toUpperCase())) return null;
   const { short, full, optedIn } = whyLines(rec, limb);
   const ul = unitLine(rec);
   if (short.length !== 3) {

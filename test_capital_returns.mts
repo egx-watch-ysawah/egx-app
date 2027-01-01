@@ -5,6 +5,10 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { CapitalReturns, periodEnd, periodAr, unitLabel, unitAr } from './ui2026/CapitalReturns';
+import { PILOT_RECORDS } from './ui2026/Why';
+// THE PILOT LIST IS A DECISION, NOT A FIXTURE (1 January 2027). This suite tests the drawer's mechanics, so its fixtures
+// stand on the list while they run; the gate itself is asserted on its own, with a code that is not on it.
+for (const c of ['ADCI', 'AMPI', 'ALCN', 'X', 'Z']) if (!PILOT_RECORDS.includes(c)) PILOT_RECORDS.push(c);
 
 let fails = 0;
 const t = (name: string, ok: any, detail?: any) => { if (ok) console.log('PASS ' + name); else { fails++; console.log('FAIL ' + name + (detail !== undefined ? ' :: ' + JSON.stringify(detail).slice(0, 300) : '')); } };
@@ -123,6 +127,15 @@ t('a unit that is not plain pounds is printed beside the figure, in Arabic', al.
 t('the unit is inside the same isolated numeric run as the figure', /<bdi dir="ltr"[^>]*>4,306,381 بالآلاف جنيه<\/bdi>/.test(al), al.match(/<bdi[^>]*>4,306,381[^<]*/)?.[0]);
 t('the drawer keeps the statement\'s own wording of the unit', al.includes('thousands EGP في القوائم'), al.slice(0, 600));
 t('the Latin unit is not printed on the face', !/<bdi dir="ltr"[^>]*>[^<]*thousands EGP/.test(al), al.match(/<bdi[^>]*>[^<]*thousands[^<]*/)?.[0]);
+// THE GATE ITSELF: a code that is not on the pilot list mounts nothing, even with three answers on its record.
+const OFF_PILOT = { code: 'NOTONLIST', period: '9M to 30 Sep 2026', unit: 'EGP',
+  why: { roce: { short: ['معناها (العائد): ١٢٪.', 'بتأثر (العائد): ربح.', 'مقارنة (العائد): ١١٪.'] } },
+  roce: { value: 12, operating_profit: 12, capital_employed: 100 } };
+t('a code off the pilot list mounts no arrow at all', !html(OFF_PILOT).includes('data-arrow'), html(OFF_PILOT).slice(0, 300));
+// and the mount the unit line needs: a pilot card with a unit and no answers still opens a drawer.
+const PILOT_NO_WHY = { code: 'ABUK', period: '9M to 30 Sep 2026', unit: 'thousands EGP', fcf: { value: 4306381, ocf: 5000000, capex: 693619 } };
+t('a pilot card with no answers but a unit still opens a drawer carrying it', html(PILOT_NO_WHY).includes('thousands EGP في القوائم') && html(PILOT_NO_WHY).includes('data-arrow-unit-only'), html(PILOT_NO_WHY).slice(0, 400));
+
 t('unitAr writes the units in Arabic, a bare EGP included', unitAr('US$ million') === 'مليون دولار' && unitAr('thousands EGP') === 'بالآلاف جنيه' && unitAr('EGP') === 'جنيه' && unitAr('thousand EGP') === 'بالآلاف جنيه', [unitAr('US$ million'), unitAr('thousands EGP'), unitAr('EGP')]);
 const EGP_ONLY = { code: 'X', period: '9M to 30 Sep 2026', unit: 'EGP', roce: { value: 5.0 }, fcf: { value: 1000, ocf: 1500, capex: 500 } };
 t('plain EGP prints as جنيه on the figure, never as EGP there', fcfFigure(html(EGP_ONLY)).includes('جنيه') && !fcfFigure(html(EGP_ONLY)).includes('EGP'), fcfFigure(html(EGP_ONLY)));

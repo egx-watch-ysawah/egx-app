@@ -352,7 +352,7 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
             )}
           </div>
           {/* The arrow is a child of the ROW so an open drawer takes a full line and pushes the page down. */}
-          {roceRefused ? null : <Arrow rec={rec} limb={capitalLimb} />}
+          {roceRefused ? null : <Arrow rec={rec} limb={capitalLimb} code={code} />}
           {/* A SENTENCE THAT ASSERTS A COMPARISON (main, 29 December 2026, from a pixel read of ADCI). This printed
               «الفترة المقارنة: 30 سبتمبر 2026» whenever a period existed, so on a record whose prior is null it named the
               current period as its own comparison and a reader saw a comparison that does not exist. It states the period
@@ -376,7 +376,7 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
               )
             )}
           </div>
-          {fcfRefused || fcfPending ? null : <Arrow rec={rec} limb="fcf" barNote={barNote} />}
+          {fcfRefused || fcfPending ? null : <Arrow rec={rec} limb="fcf" barNote={barNote} code={code} />}
           {fcfRefused || fcfPending ? null : (pend ? <small className="cr-cap">منتهية {pend}.</small> : null)}
           {fcfRefused || fcfPending || !unitAr(unit) ? null : <FcfBar value={fcfValue as number} ocf={fcf.ocf} capex={fcf.capex} unit={unit} />}
         </div>
