@@ -42,12 +42,36 @@ METHOD_RULES = (
     ("bank_book_table", "جدول البنوك المستخدم من المراجعة"),
 )
 
+# THE THREE FAMILIES THE CARD'S OWN WORDING NAMES (main, 1 January 2027). The refusal list carried 216 entries and one
+# reason for all of them, and the classification had to be rebuilt by hand from the basis field: 93 name a book-value
+# multiple, 73 an earnings multiple, 16 the coverage set, and 25 are not valuations at all. Two families cover 77
+# percent of the population, so the method was never a judgement about a company - it is what the basis already says.
+# The phrasing varies ("مكرر القيمة الدفترية من 1.2 لـ 2.4", "P/B (peers)", "مضاعف القيمة الدفترية"), so each family is
+# a pattern rather than a phrase. A basis that names TWO families derives nothing: this file does not choose between
+# them, and a page whose basis says both waits in the queue with that reason on it.
+FAMILIES = (
+    ("pb_range", re.compile(r"P/B|مكرر القيمة الدفترية|مضاعف القيمة الدفترية|القيمة الدفترية|دفترية")),
+    ("pe_range", re.compile(r"P/E|مكرر الربحية|مكرر الربح|ربحية|ربح السهم")),
+    ("coverage_multiple", re.compile(r"التغطية")),
+)
+
+def valuation_families(basis):
+    """Which of the three families the basis names, in FAMILIES order."""
+    b = (basis or "").strip()
+    return [name for name, rx in FAMILIES if rx.search(b)]
+
 def derive_valuation_method(basis):
     b = (basis or "").strip()
+    # "none (...)" IS A CARD SAYING IT CARRIES NO VALUATION, so it derives nothing even when the words after it name a
+    # multiple ("none: مفيش نطاق سعر على القيمة الدفترية"). Without this AJWA derived pb_range from the sentence that says
+    # there is no range, and the queue and the checker disagreed about the same page.
+    if b.lower().startswith("none"):
+        return None
     for name, phrase in METHOD_RULES:
         if phrase in b:
             return name
-    return None
+    hits = valuation_families(b)
+    return hits[0] if len(hits) == 1 else None
 
 AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 SCALE = {"مليار": 1000.0, "مليون": 1.0, "ألف": 0.001, "الف": 0.001}

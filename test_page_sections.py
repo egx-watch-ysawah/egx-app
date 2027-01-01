@@ -88,11 +88,37 @@ for k in sections:
 # basis quoted, and that list is the inventory waiting on a ruling.
 _spec = importlib.util.spec_from_file_location('study_page_build', os.path.join(ROOT, 'scripts/study_page_build.py'))
 _spb = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_spb)
+# THE QUEUE HAS THREE SECTIONS, AND A PAGE WAITING ON A WRITE IS NOT AN ERROR (main, 1 January 2027). The file used to
+# carry one list and one reason for all 216 entries. It now separates the pages whose basis names a family the method is
+# known from (pending_write: the page does not state it yet, and the specs that would rebuild these pages are not in this
+# repository), the pages whose basis is not a valuation at all (not_a_method), and the rest (refused). A page that states
+# a method other than the one its basis derives is still an error: that is a contradiction, not a wait.
 _unmapped_path = os.path.join(ROOT, 'VALUATION_METHOD_UNMAPPED.json')
 _unmapped = set()
+_pending = set()
 if os.path.exists(_unmapped_path):
-    _unmapped = {r['code'] for r in load(_unmapped_path).get('refusals', [])}
+    _q = load(_unmapped_path)
+    _unmapped = ({r['code'] for r in _q.get('refused', [])} | {r['code'] for r in _q.get('refusals', [])}
+                 | {r['code'] for r in _q.get('not_a_method', [])})
+    _pending = {r['code'] for r in _q.get('pending_write', [])}
 method_errs = []
+# THE QUEUE ON DISK IS CHECKED AGAINST THE CARDS, NOT TRUSTED (1 January 2027). The file was 13 days old and 66 of its
+# 216 basis strings no longer matched the card they quote, so a page could sit in the queue for a reason that had stopped
+# being true. scripts/valuation_method_queue.py is the generator, and this loads it the same way the builder is loaded:
+# a generator nothing runs is a file that drifts, and the drift is invisible until somebody reads all 216 by hand.
+try:
+    _vmq_spec = importlib.util.spec_from_file_location('valuation_method_queue',
+                                                       os.path.join(ROOT, 'scripts', 'valuation_method_queue.py'))
+    _vmq = importlib.util.module_from_spec(_vmq_spec); _vmq_spec.loader.exec_module(_vmq)
+    _fresh = _vmq.build(ROOT)
+    if os.path.exists(_unmapped_path):
+        for _k in ('pending_write', 'not_a_method', 'refused'):
+            if (load(_unmapped_path).get(_k) or []) != _fresh[_k]:
+                method_errs.append('VALUATION_METHOD_UNMAPPED.json section %r is not what scripts/valuation_method_queue.py '
+                                   'would write: run it without --check' % _k)
+                break
+except Exception as _e:
+    method_errs.append('the queue generator did not run: %s' % _e)
 for c in sorted(ready):
     card = os.path.join(ROOT, 'studies_rest/studies_rest/pb', c + '.json')
     basis = str(load(card).get('basis') or '') if os.path.exists(card) else ''
@@ -101,7 +127,9 @@ for c in sorted(ready):
     if want is None:
         if c not in _unmapped:
             method_errs.append('%s: its card names no known method and the page is not on the refusal list' % c)
-    elif got != want:
+    elif got != want and not (c in _pending and not got):
+        # THE PENDING EXEMPTION IS ONLY FOR A PAGE THAT STATES NOTHING. A page on the queue that states a DIFFERENT
+        # method than its basis derives is a contradiction, not a wait, and the first version of this line let it pass.
         method_errs.append('%s: the card says %s, the page says %r' % (c, want, got))
 if method_errs:
     errs += method_errs
@@ -113,6 +141,6 @@ if errs:
     print('FAIL page sections: %d missing section key(s) that peers carry with no note on the page' % len(errs))
     sys.exit(1)
 print('PASS page sections: %d ready pages, %d derived section keys (%s), no unexplained gap; '
-      'valuation_method: %d pages name a method, %d on the refusal list'
+      'valuation_method: %d pages name a method, %d pending a page write, %d refused or not a method'
       % (n, len(sections), ', '.join(sections),
-         sum(1 for c in ready if pages[c].get('valuation_method')), len(_unmapped)))
+         sum(1 for c in ready if pages[c].get('valuation_method')), len(_pending), len(_unmapped)))
