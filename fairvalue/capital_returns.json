@@ -3731,7 +3731,9 @@
   "fcf": {
    "value": 107727430.3,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 107727430.3,
+   "capex": 0
   },
   "unit": "EGP"
  },
@@ -3772,7 +3774,9 @@
   "fcf": {
    "value": -512701435,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": -175172654,
+   "capex": 337528781
   },
   "unit": "EGP"
  },
@@ -3811,7 +3815,9 @@
   "fcf": {
    "value": -15082798,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 767352,
+   "capex": 15850150
   },
   "unit": "EGP"
  },
@@ -3851,7 +3857,9 @@
   "fcf": {
    "value": -265357590,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": -249804039,
+   "capex": 15553551
   },
   "unit": "EGP"
  },
@@ -3891,7 +3899,9 @@
   "fcf": {
    "value": 37354753,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 52366183,
+   "capex": 15011430
   },
   "unit": "EGP"
  },
@@ -3930,7 +3940,9 @@
   "fcf": {
    "value": 86704274,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 137355653,
+   "capex": 50651379
   },
   "unit": "EGP"
  },
@@ -3969,7 +3981,9 @@
   "fcf": {
    "value": -240423637,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": -148867870,
+   "capex": 91555767
   },
   "unit": "EGP"
  },
@@ -4008,7 +4022,9 @@
   "fcf": {
    "value": 9467012,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 9483727,
+   "capex": 16715
   },
   "unit": "EGP"
  },
@@ -4047,7 +4063,9 @@
   "fcf": {
    "value": -2314181,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": -2314181,
+   "capex": 0
   },
   "unit": "EGP"
  },
@@ -4086,7 +4104,9 @@
   "fcf": {
    "value": -61429540,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": -19395625,
+   "capex": 42033915
   },
   "unit": "EGP"
  },
@@ -4125,7 +4145,9 @@
   "fcf": {
    "value": -194650027,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": -180526785,
+   "capex": 14123242
   },
   "unit": "EGP"
  },
@@ -4164,7 +4186,9 @@
   "fcf": {
    "value": -28216891,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": -15931425,
+   "capex": 12285466
   },
   "unit": "EGP"
  },
@@ -4203,7 +4227,9 @@
   "fcf": {
    "value": 20226078,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 81753569,
+   "capex": 61527491
   },
   "unit": "EGP"
  },
@@ -4226,7 +4252,7 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:17:46"
+   "filled_at": "2027-01-01T11:20:10"
   },
   "period": "2026-09-30",
   "period_ar": "9M 2026",
@@ -4239,7 +4265,9 @@
   "fcf": {
    "value": 184205,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 189480,
+   "capex": 5275
   },
   "unit": "EGP thousands"
  },
@@ -4262,7 +4290,7 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:17:46"
+   "filled_at": "2027-01-01T11:20:10"
   },
   "period": "2026-09-30",
   "period_ar": "9M 2026",
@@ -4310,7 +4338,9 @@
   "fcf": {
    "value": 722776560,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 790585832,
+   "capex": 67809272
   },
   "unit": "EGP"
  },
@@ -4421,7 +4451,9 @@
   "fcf": {
    "value": 213959881,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 654452784,
+   "capex": 440492903
   },
   "unit": "EGP"
  },
@@ -4499,7 +4531,9 @@
   "fcf": {
    "value": 354169951,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 380124476,
+   "capex": 25954525
   },
   "unit": "EGP"
  },

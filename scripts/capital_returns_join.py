@@ -271,6 +271,21 @@ def main():
                 if not a.dry_run:
                     cr[code] = new
                 continue
+            # THE CASH LIMB NEEDS ITS OWN WORK, AND THAT IS INDEPENDENT OF THE RATIO: the bar draws ocf and capex side by side
+            # and refuses without them. This runs for every existing record, not only for one being filled, because the ratio
+            # fill and the cash fill are different limbs and a record can need either, both, or neither.
+            _ro = record_of(entry) or {}
+            _rf = _ro.get('fcf') if isinstance(_ro.get('fcf'), dict) else None
+            if _rf and isinstance(rec.get('fcf'), dict) and isinstance(rec['fcf'].get('value'), (int, float)) \
+                    and ('ocf' not in rec['fcf'] or 'capex' not in rec['fcf']) \
+                    and isinstance(_rf.get('ocf'), (int, float)) and isinstance(_rf.get('capex'), (int, float)):
+                _u = record_unit(_ro, entry)
+                _scaled = bool(_u and rec.get('unit') and 'thousand' in str(rec.get('unit')).lower()
+                               and 'thousand' not in str(_u).lower())
+                if not _scaled and abs(_rf['ocf'] - _rf['capex'] - rec['fcf']['value']) <= max(1.0, abs(rec['fcf']['value']) * 0.001):
+                    rec['fcf']['ocf'] = _rf['ocf']
+                    rec['fcf']['capex'] = _rf['capex']
+                    filled_list.append({'code': code, 'manifest': mpath, 'limb': 'fcf_work'})
             # rule 2: an existing record is compared, never overwritten
             limb = 'roce' if isinstance(rec.get('roce'), dict) else ('roe' if isinstance(rec.get('roe'), dict) else None)
             want = roce if limb == 'roce' else roe
