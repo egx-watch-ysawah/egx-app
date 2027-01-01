@@ -1,0 +1,910 @@
+{
+ "codes": {
+  "AALR": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ABUK": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ACAMD": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ACAP": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ACGC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ACTF": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ADCI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ADIB": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ADPC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ADRI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "AFMC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "AIDC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "AIFI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "AIH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "AJWA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ALCN": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ALUM": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "AMER": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "AMES": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "AMIA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "AMII": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "AMOC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "AMPI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "APSW": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ARAB": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ARCC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "AREH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ASCM": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ASPI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ATLC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ATQA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "AXPH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "BIGP": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "BINV": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "BIOC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "BONY": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "BTFH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CAED": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CANA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CCAP": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CCRS": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CEFM": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CERA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CFGH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CICH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CIEB": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CIRA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CLHO": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CNFN": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "COMI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "COPR": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "COSG": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CPCI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CPME": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CRST": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "CSAG": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "DAPH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "DGTZ": {
+   "state": "UNRESOLVED",
+   "why": "no name in fairvalue/company_names.json, so the tree cannot place this code"
+  },
+  "DOMT": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "DSCW": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "DTPP": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EALR": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EASB": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EAST": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EBSC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ECAP": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EDFM": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EEII": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EFIC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EFID": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EFIH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EGAL": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EGAS": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EGBE": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EGCH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EGREF": {
+   "state": "UNRESOLVED",
+   "why": "no name in fairvalue/company_names.json, so the tree cannot place this code"
+  },
+  "EGSA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EGTS": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EHDR": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ELEC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ELKA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ELNA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ELSH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ELWA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EMFD": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ENGC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EOSB": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EPCO": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ETEL": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ETRS": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "EXPA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "FAIT": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "FAITA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "FIRE": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "FNAR": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "FTNS": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "FWRY": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "GBCO": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "GDWA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "GGCC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "GGRN": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "GIHD": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "GMCI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "GOUR": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "GPIM": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "GRCA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "GSSC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "GTWL": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "HALN": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "HBCO": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "HDBK": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "HELI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "HRHO": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "IBCT": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ICFC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ICID": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "IDRE": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "IEEC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "IFAP": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "INEG": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "INFI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "IRON": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ISMA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ISMQ": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ISPH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "JUFO": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "KABO": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "KORA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "KRDI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "KWIN": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "KZPC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "LCSW": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "LUTS": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MAAL": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MASR": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MBEG": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MBSC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MCQE": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MCRO": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MENA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MEPA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MFPC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MFSC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MHOT": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MICH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MILS": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MIPH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MLIC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MMAT": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MOED": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MOIL": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MOIN": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MOSC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MPCI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MPCO": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MPRC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "MTIE": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "NAHO": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "NARE": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "NCCW": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "NEDA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "NHPS": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "NINH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "NIPH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "OBRI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "OCDI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "OCPH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ODIN": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "OFH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "OIH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "OLFI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ORAS": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ORHD": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ORWE": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "PHAR": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "PHDC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "PHGC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "PHTV": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "POUL": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "PRCL": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "PRDC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "PRMH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "QNBE": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "RACC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "RAKT": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "RAYA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "RKAZ": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "RMDA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ROTO": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "RREI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "RUBX": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "SAUD": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "SCEM": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "SCFM": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "SCTS": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "SDTI": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "SEIG": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "SIPC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "SKPC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "SMFR": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "SNFC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "SPIN": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "SPMD": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "SUGR": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "SVCE": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "SWDY": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "TALM": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "TANM": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "TAQA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "TMGH": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "TWSA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "TYCN": {
+   "state": "UNRESOLVED",
+   "why": "no name in fairvalue/company_names.json, so the tree cannot place this code"
+  },
+  "UBEE": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "UEFM": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "UEGC": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "UNIP": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "UNIT": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "UPMS": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "UTOP": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "VALU": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "VERT": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "VLMRA": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "WCDF": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "WKOL": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ZEOT": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  },
+  "ZMID": {
+   "state": "never_read",
+   "why": "no statement text on file; nothing in the tree records an attempt"
+  }
+ },
+ "version": 1,
+ "written_by": "scripts/statement_manifest.py"
+}

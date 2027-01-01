@@ -1098,6 +1098,13 @@ jobs:
       - name: 7a2. A missing list cannot state a policy (gating)
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: npx tsx test_missing_policy.mts
+      # WHAT THE STATEMENT MANIFEST COVERS (main, 1 January 2027). Nothing in the tree recorded that a statement was
+      # ever read, so 137 pages with no capital-returns record could not be split into work outstanding and work
+      # invisible. The manifest now places every page in one of four states, and this step fails when the four do not
+      # sum to the page population: a coverage line that quietly accounts for 220 of 226 is the fault it exists to close.
+      - name: "7a-stmt-cov. What the statement manifest covers, per state (gating: the four must sum to the pages)"
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        run: python3 scripts/statement_manifest.py --root . --check
       - name: 7a-stmt. A card's ROCE and FCF against the statement they were read from (reports; prints its count)
         # main, 28 December 2026; renumbered 30 December 2026 so it cannot collide with 7a6 (range-line census) or
         # 7a7 in the held close queue. Every other gate compares a card to something inside the app; this is the only
