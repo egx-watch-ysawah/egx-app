@@ -149,6 +149,25 @@ def reached_from_gate(base):
             return p
     return None
 
+ISO_IN_NAME = re.compile(r'((?:19|20)\d{2})[-_](0[1-9]|1[0-2])[-_](0[1-9]|[12]\d|3[01])')
+ARCHIVES = []
+def is_dated_archive(p, base):
+    """A DATED SNAPSHOT IS AN ARCHIVE, NOT AN ORPHAN (main, 1 January 2027).
+
+    A dated snapshot of a file the build reads is byte-identical to the undated one by design: the undated file is the
+    one the build reads and the dated copies are its history, kept on purpose. A check that calls the history unread
+    adds a FAIL every day a snapshot is written, and a gate that adds a FAIL every day is a gate that gets ignored -
+    the same failure as judging any file before knowing what kind of file it is.
+    So the rule, not two exceptions: a name carrying an ISO date, in a directory that also holds the same name
+    without the date, is an archive - read by a person, not by a program. Anything else no code reads is still an
+    orphan and stays red.
+    """
+    stem, dot, ext = base.rpartition('.')
+    if not dot: return False
+    if not ISO_IN_NAME.search(stem): return False
+    current = ISO_IN_NAME.sub('', stem).strip('_-') + '.' + ext
+    return os.path.exists(os.path.join(ROOT, os.path.dirname(p), current))
+
 def dynamic_name_read(base):
     """flow_combo_MASR.json is read as 'flow_combo_' + code: a computed prefix counts as a reader."""
     toks = re.split(r'[_-]', base.rsplit('.', 1)[0])
@@ -195,6 +214,9 @@ def find_violations():
             bad.append(('data-untyped', p, 'read only by %s, by filename: an untyped dependency, not a dead file'
                         % ', '.join(readers)))
             continue
+        if is_dated_archive(p, base):
+            ARCHIVES.append(p)
+            continue
         bad.append(('data', p, 'no code reads ' + base))
     for p in FILES:
         if not (p.endswith('.tsx') or p.endswith('.ts')):
@@ -234,6 +256,8 @@ def main():
     bad = [b for b in find_violations() if b[1] not in allowed]
     for kind, path, why in bad:
         problems.append('%s: %s (%s)' % (kind, path, why))
+    for p in ARCHIVES:
+        print('ARCHIVE %s (a dated snapshot of the same name without the date: history, read by a person)' % p)
     for p, via in GATE_REACHED:
         print('GATE-REACHED %s <- %s (a suite card_test_gate.py runs, and three workflows run the gate)' % (p, via))
     if problems:
