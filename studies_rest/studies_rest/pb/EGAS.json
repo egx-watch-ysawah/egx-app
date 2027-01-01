@@ -1,104 +1,104 @@
 {
-  "code": "EGAS",
-  "name_ar": "غاز مصر",
-  "status": "no_range",
-  "price": 45.58,
-  "basis": "app EGX non-financial coverage reference (p25 8.9 / median 13.7 / q3 20.0, n=36) on TTM EPS 2.551 (audited FY25 version)",
-  "review_status": "PASS v2 (market reviewer 02:57)",
-  "range": null,
-  "width_pct": null,
-  "width_definition": "high/low - 1",
-  "price_marker": null,
-  "above_range_flag": false,
-  "above_range_pct": null,
-  "no_range_reason_ar": "مفيش تقييم معروض للسهم ده دلوقتي، والسبب مش غياب القوائم بس: أرباح سنة 2025 منشورة في نسختين مختلفتين، 321.85 مليون جنيه في نسخة و312.3 مليون في نسخة تانية، والفرق بينهم مش هامشي على مكرر ربحية. النطاق يرجع لما تتحسم النسخة الصح من قوائم سنة 2025 المراجعة نفسها، مش من ملخصات.",
-  "reference_only": null,
-  "eps": {
-    "main": 2.551,
-    "basis": "TTM = FY2025 321.85m (audited, Mubasher) - 9M 2025 225.15m + 9M 2026 271.26m = 367.96m over 144.222m shares; P/E 18.8. Second published FY25 version 312.3m gives TTM 358.4m, EPS 2.485",
-    "shares": 144222000,
-    "shares_status": "144.222m: feed mc 6,934.2m / 48.08 agrees; 2024 capital increase to 1.44222bn at par 10 (Al Borsa, May 2024) corroborates",
-    "attributable_status": "as reported; attributable split unconfirmed",
-    "withheld": true,
-    "withheld_reason": "مكرر الربحية كان قايم على أرباح سنة 2025 اللي ليها نسختين منشورتين، فاتشال مع النطاق."
+ "code": "EGAS",
+ "name_ar": "غاز مصر",
+ "status": "no_range",
+ "price": 45.58,
+ "basis": "app EGX non-financial coverage reference (p25 8.9 / median 13.7 / q3 20.0, n=36) on TTM EPS 2.551 (audited FY25 version)",
+ "review_status": "PASS v2 (market reviewer 02:57)",
+ "range": null,
+ "width_pct": null,
+ "width_definition": "high/low - 1",
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": "مفيش تقييم معروض للسهم ده دلوقتي، والسبب مش غياب القوائم بس: أرباح سنة 2025 منشورة في نسختين مختلفتين، 321.85 مليون جنيه في نسخة و312.3 مليون في نسخة تانية، والفرق بينهم مش هامشي على مكرر ربحية. النطاق يرجع لما تتحسم النسخة الصح من قوائم سنة 2025 المراجعة نفسها، مش من ملخصات.",
+ "reference_only": null,
+ "eps": {
+  "main": 2.551,
+  "basis": "TTM = FY2025 321.85m (audited, Mubasher) - 9M 2025 225.15m + 9M 2026 271.26m = 367.96m over 144.222m shares; P/E 18.8. Second published FY25 version 312.3m gives TTM 358.4m, EPS 2.485",
+  "shares": 144222000,
+  "shares_status": "144.222m: feed mc 6,934.2m / 48.08 agrees; 2024 capital increase to 1.44222bn at par 10 (Al Borsa, May 2024) corroborates",
+  "attributable_status": "as reported; attributable split unconfirmed",
+  "withheld": true,
+  "withheld_reason": "مكرر الربحية كان قايم على أرباح سنة 2025 اللي ليها نسختين منشورتين، فاتشال مع النطاق."
+ },
+ "multiples": {
+  "low": 8.9,
+  "base": 13.7,
+  "high": 20.0,
+  "labels": "p25 (8.9) to q3 (20.0) of the app's EGX non-financial coverage reference (n=36, 26 Nov 2026); base is the median 13.7, no midpoint; distribution band is a judgment; no discount on either end"
+ },
+ "peers": [],
+ "peer_stats": {
+  "n": 36,
+  "median": 13.7,
+  "q1": 8.9,
+  "note": "مفيش شركة غاز مقيدة شبيهة كمقارنة موثوقة؛ النطاق من مجموعة التغطية بتاعتنا للشركات غير المالية (36 شركة، من الربع الأدنى 8.9 مرة للربع الأعلى 20، الوسط 13.7، 26 نوفمبر 2026)."
+ },
+ "headline_ar": "النطاق اتشال: في نسختين منشورتين لأرباح سنة 2025 (321.85 و312.3 مليون جنيه) ومفيش قوائم مقروءة تحسم أنهي نسخة صح.",
+ "method_ar": "الطريقة: مكرر الربحية من 8.9 لـ 20.0 مرة (من الربع الأدنى للربع الأعلى لمجموعة التغطية بتاعتنا للشركات غير المالية، الوسط 13.7، 36 شركة، وده اجتهاد مش قاعدة) على ربح السهم 2.55 لآخر 12 شهر. تاريخ مضاعفات الأقران مش مسجل عندنا.",
+ "lines_ar": [
+  "أرباح الشركة جاية أساسًا من الاستثمارات مش من نشاط الغاز: النشاط خسر 78.2 مليون جنيه في النصف الأول 2026 وإيرادات الاستثمارات 865.7 مليون، والمراجع متحفظ على محاسبة استثمارات بحوالي 4.93 مليار (مراجعة التسعة شهور).",
+  "في نسختين منشورتين لأرباح 2025: 321.85 مليون جنيه و312.3 مليون؛ الفرق مش هامشي على مكرر ربحية، فالنطاق اتشال لحد ما تتحسم النسخة الصح من القوائم المراجعة.",
+  "رأس المال زاد لـ 1.44 مليار جنيه بأسهم مجانية 0.49999 سهم لكل سهم (البورصة)."
+ ],
+ "confidence_ar": "ثقة ضعيفة جدا: الأرباح معتمدة على إيرادات استثمارات مش النشاط، والمراجع متحفظ على محاسبتها، وفي نسختين منشورتين لأرباح 2025، فمفيش نطاق معروض.",
+ "confidence_level": "very_weak_to_weak",
+ "sources": [
+  {
+   "label": "9M 2026: 271.26m vs 225.15m (+20.47%), company disclosure (Al Mal)",
+   "url": "https://almalnews.com/2147343/",
+   "date": "2026-11-15"
   },
-  "multiples": {
-    "low": 8.9,
-    "base": 13.7,
-    "high": 20.0,
-    "labels": "p25 (8.9) to q3 (20.0) of the app's EGX non-financial coverage reference (n=36, 26 Nov 2026); base is the median 13.7, no midpoint; distribution band is a judgment; no discount on either end"
+  {
+   "label": "9M 2026 +20.5%, revenue +22% (Egyin)",
+   "url": "https://www.egyin.com/article/160676/",
+   "date": "2026-11-15"
   },
-  "peers": [],
-  "peer_stats": {
-    "n": 36,
-    "median": 13.7,
-    "q1": 8.9,
-    "note": "مفيش شركة غاز مقيدة شبيهة كمقارنة موثوقة؛ النطاق من مجموعة التغطية بتاعتنا للشركات غير المالية (36 شركة، من الربع الأدنى 8.9 مرة للربع الأعلى 20، الوسط 13.7، 26 نوفمبر 2026)."
+  {
+   "label": "FY2025 audited 321.85m (Mubasher)",
+   "url": "https://english.mubasher.info/news/4564408/Egypt-Gas-announces-audited-financials-for-2025/",
+   "date": "2026-03-09"
   },
-  "headline_ar": "النطاق اتشال: في نسختين منشورتين لأرباح سنة 2025 (321.85 و312.3 مليون جنيه) ومفيش قوائم مقروءة تحسم أنهي نسخة صح.",
-  "method_ar": "الطريقة: مكرر الربحية من 8.9 لـ 20.0 مرة (من الربع الأدنى للربع الأعلى لمجموعة التغطية بتاعتنا للشركات غير المالية، الوسط 13.7، 36 شركة، وده اجتهاد مش قاعدة) على ربح السهم 2.55 لآخر 12 شهر. تاريخ مضاعفات الأقران مش مسجل عندنا.",
-  "lines_ar": [
-    "أرباح الشركة جاية أساسًا من الاستثمارات مش من نشاط الغاز: النشاط خسر 78.2 مليون جنيه في النصف الأول 2026 وإيرادات الاستثمارات 865.7 مليون، والمراجع متحفظ على محاسبة استثمارات بحوالي 4.93 مليار (مراجعة التسعة شهور).",
-    "في نسختين منشورتين لأرباح 2025: 321.85 مليون جنيه و312.3 مليون؛ الفرق مش هامشي على مكرر ربحية، فالنطاق اتشال لحد ما تتحسم النسخة الصح من القوائم المراجعة.",
-    "رأس المال زاد لـ 1.44 مليار جنيه بأسهم مجانية 0.49999 سهم لكل سهم (البورصة)."
-  ],
-  "confidence_ar": "ثقة ضعيفة جدا: الأرباح معتمدة على إيرادات استثمارات مش النشاط، والمراجع متحفظ على محاسبتها، وفي نسختين منشورتين لأرباح 2025، فمفيش نطاق معروض.",
-  "confidence_level": "very_weak_to_weak",
-  "sources": [
-    {
-      "label": "9M 2026: 271.26m vs 225.15m (+20.47%), company disclosure (Al Mal)",
-      "url": "https://almalnews.com/2147343/",
-      "date": "2026-11-15"
-    },
-    {
-      "label": "9M 2026 +20.5%, revenue +22% (Egyin)",
-      "url": "https://www.egyin.com/article/160676/",
-      "date": "2026-11-15"
-    },
-    {
-      "label": "FY2025 audited 321.85m (Mubasher)",
-      "url": "https://english.mubasher.info/news/4564408/Egypt-Gas-announces-audited-financials-for-2025/",
-      "date": "2026-03-09"
-    },
-    {
-      "label": "FY2025 second version 312.6m (Banker)",
-      "url": "https://www.banker.news/129479",
-      "date": "2026-03-10"
-    },
-    {
-      "label": "Capital increase to 1.44bn, 0.49999 bonus shares (Al Borsa)",
-      "url": "https://www.alborsaanews.com/2024/05/15/1792362",
-      "date": "2024-05-15"
-    },
-    {
-      "label": "H1 auditor report (Youm7)",
-      "url": "https://www.youm7.com/story/2026/9/5/",
-      "date": "2026-09-05",
-      "url_status": "partial: full URL not kept; find by outlet and date"
-    },
-    {
-      "label": "9M qualified investments note (Youm7)",
-      "url": "https://www.youm7.com/story/2026/11/23/",
-      "date": "2026-11-23",
-      "url_status": "partial: full URL not kept; find by outlet and date"
-    },
-    {
-      "label": "Dividend 0.50 (Foudalens)",
-      "url": "https://foudalens.com/en/news/286765",
-      "date": "2026-04-21"
-    }
-  ],
-  "open_caveats": [
-    "FY2025 profit in two versions (321.85m audited vs 312.3m), unreconciled; range uses the audited figure",
-    "Profit driven by investments (H1 operating loss 78.2m vs investment income 865.7m); auditor qualified on ~4.929bn investments",
-    "Handoff gas-peer band 37.48/47.02/52.50 and P/B 1.39 / ROE 7.2% / T-bill 26.35% unverified, dossier-only",
-    "9M investment-income split not found",
-    "Attributable split unconfirmed"
-  ],
-  "tier": 3,
-  "as_of": "2026-11-26",
-  "price_date": "2026-12-31",
-  "below_range_pct": null,
-  "base_date": "2026-11-26",
-  "mult_date": null
+  {
+   "label": "FY2025 second version 312.6m (Banker)",
+   "url": "https://www.banker.news/129479",
+   "date": "2026-03-10"
+  },
+  {
+   "label": "Capital increase to 1.44bn, 0.49999 bonus shares (Al Borsa)",
+   "url": "https://www.alborsaanews.com/2024/05/15/1792362",
+   "date": "2024-05-15"
+  },
+  {
+   "label": "H1 auditor report (Youm7)",
+   "url": "https://www.youm7.com/story/2026/9/5/",
+   "date": "2026-09-05",
+   "url_status": "partial: full URL not kept; find by outlet and date"
+  },
+  {
+   "label": "9M qualified investments note (Youm7)",
+   "url": "https://www.youm7.com/story/2026/11/23/",
+   "date": "2026-11-23",
+   "url_status": "partial: full URL not kept; find by outlet and date"
+  },
+  {
+   "label": "Dividend 0.50 (Foudalens)",
+   "url": "https://foudalens.com/en/news/286765",
+   "date": "2026-04-21"
+  }
+ ],
+ "open_caveats": [
+  "FY2025 profit in two versions (321.85m audited vs 312.3m), unreconciled; range uses the audited figure",
+  "Profit driven by investments (H1 operating loss 78.2m vs investment income 865.7m); auditor qualified on ~4.929bn investments",
+  "Handoff gas-peer band 37.48/47.02/52.50 and P/B 1.39 / ROE 7.2% / T-bill 26.35% unverified, dossier-only",
+  "9M investment-income split not found",
+  "Attributable split unconfirmed"
+ ],
+ "tier": 3,
+ "as_of": "2026-11-26",
+ "price_date": "2026-12-31",
+ "below_range_pct": null,
+ "base_date": "2026-11-26",
+ "mult_date": null
 }

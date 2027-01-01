@@ -1,138 +1,138 @@
 {
-  "code": "VALU",
-  "name_ar": "ڤاليو للتمويل الاستهلاكي",
-  "status": "no_range",
-  "price": 9.6,
-  "basis": "مكرر ربحية 17.72 لـ 19.23 مرة (الربع الأول والربع الأعلى لـ 4 شركات مالية غير مصرفية) على ربح السهم 0.4527",
-  "review_status": "PASS (market reviewer 03:17)",
-  "range": null,
-  "width_pct": 8.6,
-  "width_definition": "high/low - 1",
-  "price_marker": null,
-  "above_range_flag": false,
-  "above_range_pct": null,
-  "eps": {
-    "main": 0.4527,
-    "basis": "ربح آخر 12 شهر = 764 مليون (سنة 2025) + 731 (9 شهور 2026) ناقص 541.4 (9 شهور 2025) = 953.6 مليون جنيه على 2,106.36 مليون سهم",
-    "shares": 2106356400,
-    "shares_status": "2,106,356,400 سهم، مشتقة من القيمة السوقية على السعر في بيانات السوق؛ مفيش أسهم مجانية أو تجزئة معلقة",
-    "attributable_status": "صافي ربح عائد لمساهمي الشركة الأم؛ حقوق الأقلية مش مؤثرة على الأساس",
-    "legs": [
-      {
-        "name": "FY2025",
-        "profit_m": 764.0,
-        "source_kind": "news",
-        "source_url": "https://www.zawya.com/en/capital-markets/equities/egypt-u-consumer-finances-2025-consolidated-profit-leaps-80-8-yoy-355338",
-        "period_from": "2025-01-01",
-        "period_to": "2025-12-31",
-        "verified": false,
-        "source_note": "FY2025 consolidated net profit attributable to the parent 764,390,000 as reported. FY2025 consolidated statements are not in the FoudaLens archive, which starts in 2026, so this leg rests on the reported result and not on a filing I could open."
-      },
-      {
-        "name": "9M2026",
-        "profit_m": 731.0,
-        "source_kind": "filing",
-        "source_url": "https://foudalens.com/disclosures/VALU.CA/financial_statement/2026-11-16_297958_2.pdf",
-        "period_from": "2026-01-01",
-        "period_to": "2026-09-30",
-        "verified": true,
-        "source_note": "consolidated income statement, page 5: profit attributable to owners of the company 730,762,824; non-controlling interest 13,761; EPS 0.35. Scan read as an image."
-      },
-      {
-        "name": "9M2025",
-        "profit_m": 541.4,
-        "source_kind": "filing",
-        "source_url": "https://foudalens.com/disclosures/VALU.CA/financial_statement/2026-11-16_297958_2.pdf",
-        "period_from": "2025-01-01",
-        "period_to": "2025-09-30",
-        "verified": true,
-        "source_note": "same statement, comparative column: attributable to owners 541,431,138; non-controlling interest 9,700; EPS 0.26. Corrected from 541.5 to 541.4 so the printed arithmetic ties: 764 + 731 - 541.4 = 953.6."
-      }
-    ]
+ "code": "VALU",
+ "name_ar": "ڤاليو للتمويل الاستهلاكي",
+ "status": "no_range",
+ "price": 9.6,
+ "basis": "مكرر ربحية 17.72 لـ 19.23 مرة (الربع الأول والربع الأعلى لـ 4 شركات مالية غير مصرفية) على ربح السهم 0.4527",
+ "review_status": "PASS (market reviewer 03:17)",
+ "range": null,
+ "width_pct": 8.6,
+ "width_definition": "high/low - 1",
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "eps": {
+  "main": 0.4527,
+  "basis": "ربح آخر 12 شهر = 764 مليون (سنة 2025) + 731 (9 شهور 2026) ناقص 541.4 (9 شهور 2025) = 953.6 مليون جنيه على 2,106.36 مليون سهم",
+  "shares": 2106356400,
+  "shares_status": "2,106,356,400 سهم، مشتقة من القيمة السوقية على السعر في بيانات السوق؛ مفيش أسهم مجانية أو تجزئة معلقة",
+  "attributable_status": "صافي ربح عائد لمساهمي الشركة الأم؛ حقوق الأقلية مش مؤثرة على الأساس",
+  "legs": [
+   {
+    "name": "FY2025",
+    "profit_m": 764.0,
+    "source_kind": "news",
+    "source_url": "https://www.zawya.com/en/capital-markets/equities/egypt-u-consumer-finances-2025-consolidated-profit-leaps-80-8-yoy-355338",
+    "period_from": "2025-01-01",
+    "period_to": "2025-12-31",
+    "verified": false,
+    "source_note": "FY2025 consolidated net profit attributable to the parent 764,390,000 as reported. FY2025 consolidated statements are not in the FoudaLens archive, which starts in 2026, so this leg rests on the reported result and not on a filing I could open."
+   },
+   {
+    "name": "9M2026",
+    "profit_m": 731.0,
+    "source_kind": "filing",
+    "source_url": "https://foudalens.com/disclosures/VALU.CA/financial_statement/2026-11-16_297958_2.pdf",
+    "period_from": "2026-01-01",
+    "period_to": "2026-09-30",
+    "verified": true,
+    "source_note": "consolidated income statement, page 5: profit attributable to owners of the company 730,762,824; non-controlling interest 13,761; EPS 0.35. Scan read as an image."
+   },
+   {
+    "name": "9M2025",
+    "profit_m": 541.4,
+    "source_kind": "filing",
+    "source_url": "https://foudalens.com/disclosures/VALU.CA/financial_statement/2026-11-16_297958_2.pdf",
+    "period_from": "2025-01-01",
+    "period_to": "2025-09-30",
+    "verified": true,
+    "source_note": "same statement, comparative column: attributable to owners 541,431,138; non-controlling interest 9,700; EPS 0.26. Corrected from 541.5 to 541.4 so the printed arithmetic ties: 764 + 731 - 541.4 = 953.6."
+   }
+  ]
+ },
+ "multiples": {
+  "low": 17.7175,
+  "base": 17.94,
+  "high": 19.2325,
+  "labels": "الربع الأول 17.72 مرة، الوسيط 17.94 مرة، الربع الأعلى 19.23 مرة (4 شركات مالية غير مصرفية، استيفاء خطي)؛ BTFH 17.56 على ربح 9 شهور معدّل سنوي"
+ },
+ "peers": [
+  {
+   "name": "FWRY",
+   "pe": 17.77,
+   "date": "2026-12-10",
+   "source": "جدول مكررات مجموعة الشركات المالية غير المصرفية (مراجعة السوق)"
   },
-  "multiples": {
-    "low": 17.7175,
-    "base": 17.94,
-    "high": 19.2325,
-    "labels": "الربع الأول 17.72 مرة، الوسيط 17.94 مرة، الربع الأعلى 19.23 مرة (4 شركات مالية غير مصرفية، استيفاء خطي)؛ BTFH 17.56 على ربح 9 شهور معدّل سنوي"
+  {
+   "name": "CNFN",
+   "pe": 18.11,
+   "date": "2026-12-10",
+   "source": "جدول مكررات مجموعة الشركات المالية غير المصرفية (مراجعة السوق)"
   },
-  "peers": [
-    {
-      "name": "FWRY",
-      "pe": 17.77,
-      "date": "2026-12-10",
-      "source": "جدول مكررات مجموعة الشركات المالية غير المصرفية (مراجعة السوق)"
-    },
-    {
-      "name": "CNFN",
-      "pe": 18.11,
-      "date": "2026-12-10",
-      "source": "جدول مكررات مجموعة الشركات المالية غير المصرفية (مراجعة السوق)"
-    },
-    {
-      "name": "BTFH",
-      "pe": 17.56,
-      "date": "2026-12-10",
-      "source": "جدول مكررات مجموعة الشركات المالية غير المصرفية (مراجعة السوق)"
-    },
-    {
-      "name": "HALN",
-      "pe": 22.6,
-      "date": "2026-11-26",
-      "source": "جدول مكررات مجموعة الشركات المالية غير المصرفية (مراجعة السوق)"
-    }
-  ],
-  "peer_stats": {
-    "n": 4,
-    "median": 17.94,
-    "q1": 17.7175,
-    "q3": 19.2325,
-    "note": "4 شركات مالية غير مصرفية، وڤاليو مستبعدة؛ BTFH على أساس 9 شهور 2026 معدّل سنوي (17.4)؛ ڤاليو وهالان بيستخدموا بعض كمرجع؛ الربع الأول والربع الأعلى باستيفاء خطي عند الموضع p في (n ناقص 1)"
+  {
+   "name": "BTFH",
+   "pe": 17.56,
+   "date": "2026-12-10",
+   "source": "جدول مكررات مجموعة الشركات المالية غير المصرفية (مراجعة السوق)"
   },
-  "headline_ar": "النطاق اتشال: ربح سنة 2025 جاي من خبر مش من قوائم، وقوائم 2025 المجمعة مش موجودة.",
-  "method_ar": "الطريقة: مكرر ربحية من 17.7175 لـ 19.2325 مرة (الربع الأول لحد الربع الأعلى لـ 4 شركات مالية غير مصرفية، والأساس الوسيط 17.94 مرة) على ربح السهم 0.4527 لآخر 12 شهر.",
-  "lines_ar": [
-    "الشركة بتكسب 0.4527 جنيه للسهم في آخر 12 شهر، والسعر بيساوي حوالي 21.2 مرة الأرباح.",
-    "الشركات المالية غير المصرفية اللي بنقارن بيها بتتداول بين 17.77 و22.60 مرة الأرباح، والوسيط 17.94 مرة.",
-    "الربح زاد 35% في 9 شهور 2026، والإيرادات زادت 36% لـ 5.33 مليار جنيه، والعائد على حقوق الملكية 42% (ربح 953.5 مليون على حقوق مساهمين 2,260 مليون في نهاية 2025).",
-    "حقوق المساهمين 2.26 مليار جنيه في نهاية 2025.",
-    "ڤاليو وهالان بيستخدموا بعض كمرجع في مجموعة المقارنة، وده مأخوذ في الحسبان في الاتنين."
-  ],
-  "confidence_ar": "ثقة ضعيفة: 4 شركات للمقارنة، والسهم جديد في البورصة (قيد 2025)، وعدد الأسهم مشتق من القيمة السوقية.",
-  "confidence_level": "weak",
-  "sources": [
-    {
-      "label": "نتائج 9 شهور 2026: صافي ربح 731 مليون (بيان الشركة على Zawya)",
-      "url": "https://www.zawya.com/en/press-release/companies-news/valu-reports-outstanding-9m-2026-results",
-      "date": "2026-11-15"
-    },
-    {
-      "label": "نتائج 9 شهور 2026 (جريدة المال)",
-      "url": "https://almalnews.com/",
-      "date": "2026-11-15"
-    },
-    {
-      "label": "نتائج السنة المالية 2025 (AskBorsa)",
-      "url": "https://askborsa.com/company/VALU/fy-2025",
-      "date": "2026-02"
-    },
-    {
-      "label": "السعر والمكررات (TradingView scan)",
-      "url": "https://scanner.tradingview.com/egypt/scan",
-      "date": "2026-11-26"
-    }
-  ],
-  "open_caveats": [
-    "4 شركات للمقارنة بس",
-    "ڤاليو وهالان بيستخدموا بعض كمرجع",
-    "عدد الأسهم مشتق من القيمة السوقية",
-    "السهم مقيد من 2025 وتاريخه قصير"
-  ],
-  "tier": 3,
-  "as_of": "2026-12-10",
-  "price_date": "2026-12-31",
-  "below_range_pct": null,
-  "base_date": "2026-11-26",
-  "mult_date": "2026-12-09",
-  "no_range_reason_ar": "مفيش نطاق للسهم ده دلوقتي. ربح سنة 2025 (764.39 مليون جنيه) جاي من خبر زاوية عن النتيجة المعلنة، وقوائم سنة 2025 المجمعة مش في أرشيف فودالنس اللي بيبدأ 2026، ومش لاقيينها في مصدر تاني. اللي اتقرا من القوائم: 9 شهور 2026 (730.76 مليون) و9 شهور 2025 (541.43 مليون) من إفصاح 16 نوفمبر 2026. النطاق يرجع لما تنشر الشركة قوائم سنة 2025 المجمعة الكاملة ونقدر نقرا منها الربح بنفسنا."
+  {
+   "name": "HALN",
+   "pe": 22.6,
+   "date": "2026-11-26",
+   "source": "جدول مكررات مجموعة الشركات المالية غير المصرفية (مراجعة السوق)"
+  }
+ ],
+ "peer_stats": {
+  "n": 4,
+  "median": 17.94,
+  "q1": 17.7175,
+  "q3": 19.2325,
+  "note": "4 شركات مالية غير مصرفية، وڤاليو مستبعدة؛ BTFH على أساس 9 شهور 2026 معدّل سنوي (17.4)؛ ڤاليو وهالان بيستخدموا بعض كمرجع؛ الربع الأول والربع الأعلى باستيفاء خطي عند الموضع p في (n ناقص 1)"
+ },
+ "headline_ar": "النطاق اتشال: ربح سنة 2025 جاي من خبر مش من قوائم، وقوائم 2025 المجمعة مش موجودة.",
+ "method_ar": "الطريقة: مكرر ربحية من 17.7175 لـ 19.2325 مرة (الربع الأول لحد الربع الأعلى لـ 4 شركات مالية غير مصرفية، والأساس الوسيط 17.94 مرة) على ربح السهم 0.4527 لآخر 12 شهر.",
+ "lines_ar": [
+  "الشركة بتكسب 0.4527 جنيه للسهم في آخر 12 شهر، والسعر بيساوي حوالي 21.2 مرة الأرباح.",
+  "الشركات المالية غير المصرفية اللي بنقارن بيها بتتداول بين 17.77 و22.60 مرة الأرباح، والوسيط 17.94 مرة.",
+  "الربح زاد 35% في 9 شهور 2026، والإيرادات زادت 36% لـ 5.33 مليار جنيه، والعائد على حقوق الملكية 42% (ربح 953.5 مليون على حقوق مساهمين 2,260 مليون في نهاية 2025).",
+  "حقوق المساهمين 2.26 مليار جنيه في نهاية 2025.",
+  "ڤاليو وهالان بيستخدموا بعض كمرجع في مجموعة المقارنة، وده مأخوذ في الحسبان في الاتنين."
+ ],
+ "confidence_ar": "ثقة ضعيفة: 4 شركات للمقارنة، والسهم جديد في البورصة (قيد 2025)، وعدد الأسهم مشتق من القيمة السوقية.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "نتائج 9 شهور 2026: صافي ربح 731 مليون (بيان الشركة على Zawya)",
+   "url": "https://www.zawya.com/en/press-release/companies-news/valu-reports-outstanding-9m-2026-results",
+   "date": "2026-11-15"
+  },
+  {
+   "label": "نتائج 9 شهور 2026 (جريدة المال)",
+   "url": "https://almalnews.com/",
+   "date": "2026-11-15"
+  },
+  {
+   "label": "نتائج السنة المالية 2025 (AskBorsa)",
+   "url": "https://askborsa.com/company/VALU/fy-2025",
+   "date": "2026-02"
+  },
+  {
+   "label": "السعر والمكررات (TradingView scan)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "4 شركات للمقارنة بس",
+  "ڤاليو وهالان بيستخدموا بعض كمرجع",
+  "عدد الأسهم مشتق من القيمة السوقية",
+  "السهم مقيد من 2025 وتاريخه قصير"
+ ],
+ "tier": 3,
+ "as_of": "2026-12-10",
+ "price_date": "2026-12-31",
+ "below_range_pct": null,
+ "base_date": "2026-11-26",
+ "mult_date": "2026-12-09",
+ "no_range_reason_ar": "مفيش نطاق للسهم ده دلوقتي. ربح سنة 2025 (764.39 مليون جنيه) جاي من خبر زاوية عن النتيجة المعلنة، وقوائم سنة 2025 المجمعة مش في أرشيف فودالنس اللي بيبدأ 2026، ومش لاقيينها في مصدر تاني. اللي اتقرا من القوائم: 9 شهور 2026 (730.76 مليون) و9 شهور 2025 (541.43 مليون) من إفصاح 16 نوفمبر 2026. النطاق يرجع لما تنشر الشركة قوائم سنة 2025 المجمعة الكاملة ونقدر نقرا منها الربح بنفسنا."
 }

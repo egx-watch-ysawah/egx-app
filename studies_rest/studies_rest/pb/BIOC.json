@@ -1,115 +1,115 @@
 {
-  "code": "BIOC",
-  "name_ar": "جلاكسو سميثكلاين مصر",
-  "tier": 3,
-  "status": "no_range",
-  "as_of": "2026-11-26",
-  "price": 316.02,
-  "price_date": "2026-12-31",
-  "basis": "peer P/E (3 EGX pharma names), own TTM EPS from filings and news",
-  "review_status": "pending market review",
-  "range": null,
-  "width_pct": null,
-  "width_definition": "high/low - 1",
-  "price_marker": null,
-  "above_range_flag": false,
-  "above_range_pct": null,
-  "eps": {
-    "base": 3.69,
-    "basis": "TTM: FY2025 net 213.23m (Al Mal 12 Mar 2026) + 9M26 125.0m (Al Borsa News 15 Nov 2026) - 9M25 30.2m = 308.0m on 83.5142m shares; H1 2026 included a 207.1m FX loss (non-recurring, not removed because the 9M split is not read); staff share treatment in the 9M figure unconfirmed",
-    "shares_bn": 0.0835142,
-    "shares_status": "83,514,200, H1 statements note 15; merger with Amoun Pharma (share issue pending) changes capital by only about 0.83m EGP nominal per the 15 Nov report",
-    "withheld": true,
-    "withheld_reason": "مكرر الربحية كان قايم على أرباح من أخبار مش من قوائم، فاتشال مع النطاق."
+ "code": "BIOC",
+ "name_ar": "جلاكسو سميثكلاين مصر",
+ "tier": 3,
+ "status": "no_range",
+ "as_of": "2026-11-26",
+ "price": 316.02,
+ "price_date": "2026-12-31",
+ "basis": "peer P/E (3 EGX pharma names), own TTM EPS from filings and news",
+ "review_status": "pending market review",
+ "range": null,
+ "width_pct": null,
+ "width_definition": "high/low - 1",
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "eps": {
+  "base": 3.69,
+  "basis": "TTM: FY2025 net 213.23m (Al Mal 12 Mar 2026) + 9M26 125.0m (Al Borsa News 15 Nov 2026) - 9M25 30.2m = 308.0m on 83.5142m shares; H1 2026 included a 207.1m FX loss (non-recurring, not removed because the 9M split is not read); staff share treatment in the 9M figure unconfirmed",
+  "shares_bn": 0.0835142,
+  "shares_status": "83,514,200, H1 statements note 15; merger with Amoun Pharma (share issue pending) changes capital by only about 0.83m EGP nominal per the 15 Nov report",
+  "withheld": true,
+  "withheld_reason": "مكرر الربحية كان قايم على أرباح من أخبار مش من قوائم، فاتشال مع النطاق."
+ },
+ "multiples": {
+  "low": 16.05,
+  "base": 16.2,
+  "high": 18.4,
+  "low_label": "Q1 of 3 peers",
+  "base_label": "median (الوسيط)",
+  "high_label": "Q3 of 3 peers"
+ },
+ "peers": [
+  {
+   "name": "أكتوبر فارما",
+   "pe": 16.2,
+   "date": "2026-11-26",
+   "source": "P/E 26 نوفمبر 2026: أساس 12 شهر لأكتوبر فارما وراميدا، و9 شهور محوّلة لإيبيكو"
   },
-  "multiples": {
-    "low": 16.05,
-    "base": 16.2,
-    "high": 18.4,
-    "low_label": "Q1 of 3 peers",
-    "base_label": "median (الوسيط)",
-    "high_label": "Q3 of 3 peers"
+  {
+   "name": "إيبيكو",
+   "pe": 15.9,
+   "date": "2026-11-26",
+   "source": "P/E 26 نوفمبر 2026: أساس 12 شهر لأكتوبر فارما وراميدا، و9 شهور محوّلة لإيبيكو"
   },
-  "peers": [
-    {
-      "name": "أكتوبر فارما",
-      "pe": 16.2,
-      "date": "2026-11-26",
-      "source": "P/E 26 نوفمبر 2026: أساس 12 شهر لأكتوبر فارما وراميدا، و9 شهور محوّلة لإيبيكو"
-    },
-    {
-      "name": "إيبيكو",
-      "pe": 15.9,
-      "date": "2026-11-26",
-      "source": "P/E 26 نوفمبر 2026: أساس 12 شهر لأكتوبر فارما وراميدا، و9 شهور محوّلة لإيبيكو"
-    },
-    {
-      "name": "راميدا",
-      "pe": 20.6,
-      "date": "2026-11-26",
-      "source": "P/E 26 نوفمبر 2026: أساس 12 شهر لأكتوبر فارما وراميدا، و9 شهور محوّلة لإيبيكو"
-    }
-  ],
-  "peer_stats": {
-    "n": 3,
-    "median": 16.2,
-    "q1": 16.05,
-    "q3": 18.4,
-    "note": "pharma names: OCPH 16.2 rebuilt TTM and RMDA 20.6 recurring TTM (26 Nov 2026; RMDA reported TTM about 27.6x), PHAR 15.9 own 9M-annualized page value (استثناء معلن لقلة المقارنين: 3 بس)"
+  {
+   "name": "راميدا",
+   "pe": 20.6,
+   "date": "2026-11-26",
+   "source": "P/E 26 نوفمبر 2026: أساس 12 شهر لأكتوبر فارما وراميدا، و9 شهور محوّلة لإيبيكو"
+  }
+ ],
+ "peer_stats": {
+  "n": 3,
+  "median": 16.2,
+  "q1": 16.05,
+  "q3": 18.4,
+  "note": "pharma names: OCPH 16.2 rebuilt TTM and RMDA 20.6 recurring TTM (26 Nov 2026; RMDA reported TTM about 27.6x), PHAR 15.9 own 9M-annualized page value (استثناء معلن لقلة المقارنين: 3 بس)"
+ },
+ "headline_ar": "النطاق اتشال: مفيش قوائم سنة 2025 مقروءة، وأرقام الربح كلها جاية من أخبار (جريدة المال والبورصة نيوز) مش من قوائم.",
+ "method_ar": "الطريقة: مكرر الربحية من حوالي 16.05 لـ حوالي 18.40 مرة (الوسيط حوالي 16.20) على ربح السهم 3.69، ومقارنة بـ 3 شركات.",
+ "lines_ar": [
+  "الشركة مملوكة 91.2% لجلاكسو جروب ليمتد، فالأسهم المطروحة للتداول قليلة جدًا (القوائم 6 شهور).",
+  "خسارة فروق عملة 207.1 مليون جنيه جوه النصف الأول 2026، وفيه كمان فوايد قرض جديد 1.75 مليار من طرف ذي علاقة؛ ربح 9 شهور ارتفع 314% عن السنة اللي فاتت والمبيعات تقريبًا ثابتة (2.87 مليار).",
+  "اندماج أمون للأدوية في الشركة جاري (إصدار أسهم بعد اجتماع جمعية غير عادية)؛ تأثيره على عدد الأسهم صغير حسب الخبر.",
+  "أرقام الربح اللي كانت على الكارت جاية من أخبار: 213.23 مليون لسنة 2025 (جريدة المال) و125 مليون لتسعة شهور 2026 (البورصة نيوز)؛ مفيش قوائم سنة 2025 مقروءة عندنا."
+ ],
+ "confidence_ar": "ثقة ضعيفة جدًا: مفيش قوائم سنة 2025 مقروءة، وربح 9 شهور من خبر، وخسارة فروق العملة جوه الفترة، والسعر بعيد جدًا عن أي تقييم معقول.",
+ "confidence_level": "very_weak_to_weak",
+ "sources": [
+  {
+   "label": "قوائم جلاكسو سميثكلاين المجمعة 6 شهور حتى 30 يونيو 2026",
+   "url": "https://foudalens.com/disclosures/BIOC.CA/financial_statement/2026-08-13_293080_1.pdf",
+   "date": "2026-08-13"
   },
-  "headline_ar": "النطاق اتشال: مفيش قوائم سنة 2025 مقروءة، وأرقام الربح كلها جاية من أخبار (جريدة المال والبورصة نيوز) مش من قوائم.",
-  "method_ar": "الطريقة: مكرر الربحية من حوالي 16.05 لـ حوالي 18.40 مرة (الوسيط حوالي 16.20) على ربح السهم 3.69، ومقارنة بـ 3 شركات.",
-  "lines_ar": [
-    "الشركة مملوكة 91.2% لجلاكسو جروب ليمتد، فالأسهم المطروحة للتداول قليلة جدًا (القوائم 6 شهور).",
-    "خسارة فروق عملة 207.1 مليون جنيه جوه النصف الأول 2026، وفيه كمان فوايد قرض جديد 1.75 مليار من طرف ذي علاقة؛ ربح 9 شهور ارتفع 314% عن السنة اللي فاتت والمبيعات تقريبًا ثابتة (2.87 مليار).",
-    "اندماج أمون للأدوية في الشركة جاري (إصدار أسهم بعد اجتماع جمعية غير عادية)؛ تأثيره على عدد الأسهم صغير حسب الخبر.",
-    "أرقام الربح اللي كانت على الكارت جاية من أخبار: 213.23 مليون لسنة 2025 (جريدة المال) و125 مليون لتسعة شهور 2026 (البورصة نيوز)؛ مفيش قوائم سنة 2025 مقروءة عندنا."
-  ],
-  "confidence_ar": "ثقة ضعيفة جدًا: مفيش قوائم سنة 2025 مقروءة، وربح 9 شهور من خبر، وخسارة فروق العملة جوه الفترة، والسعر بعيد جدًا عن أي تقييم معقول.",
-  "confidence_level": "very_weak_to_weak",
-  "sources": [
-    {
-      "label": "قوائم جلاكسو سميثكلاين المجمعة 6 شهور حتى 30 يونيو 2026",
-      "url": "https://foudalens.com/disclosures/BIOC.CA/financial_statement/2026-08-13_293080_1.pdf",
-      "date": "2026-08-13"
-    },
-    {
-      "label": "أرباح 9 شهور 2026: 125 مليون (+314%) (البورصة نيوز)",
-      "url": "https://alborsaanews.com/2026/11/15/2006478",
-      "date": "2026-11-15"
-    },
-    {
-      "label": "أرباح 2025: 213.23 مليون (جريدة المال)",
-      "url": "https://almalnews.com/2103062/",
-      "date": "2026-03-12"
-    },
-    {
-      "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
-      "url": "https://startamarkets.com/api/v1/egx/stock/BIOC",
-      "date": "2026-11-26"
-    }
-  ],
-  "open_caveats": [
-    "9M26 statements not read line by line; profit from news",
-    "FX loss 207.1m in H1 stays inside TTM, adding it back gives EPS about 6.17 and range about 99/100/114, shown as a sensitivity; base case keeps it inside TTM",
-    "pending merger with Amoun Pharma: range kept on current shares until the exchange confirms the issue",
-    "price far above range with no published cause; stated plainly, not adjusted",
-    "3 pharma peers only (AXPH has no EPS on its page)",
-    "peer bases differ: OCPH 16.2 rebuilt TTM and RMDA 20.6 recurring TTM (reported TTM about 27.6x), PHAR 15.9 is our 9M-annualized page value"
-  ],
-  "below_range_pct": null,
-  "reference_lines": {
-    "sensitivity_fx_addback": {
-      "eps": 6.17,
-      "range": {
-        "low": 99.0,
-        "base": 99.9,
-        "high": 113.5
-      },
-      "note": "TTM 308.03m + 207.1m FX loss added back = 515.1m on 83.5142m shares; multiples unchanged; price still about 234% above the high on this basis"
-    }
+  {
+   "label": "أرباح 9 شهور 2026: 125 مليون (+314%) (البورصة نيوز)",
+   "url": "https://alborsaanews.com/2026/11/15/2006478",
+   "date": "2026-11-15"
   },
-  "base_date": "2026-11-26",
-  "mult_date": "2026-11-26",
-  "no_range_reason_ar": "مفيش تقييم معروض للسهم ده دلوقتي. أرباح سنة 2025 (213.23 مليون جنيه) جاية من جريدة المال، و9 شهور 2026 (125 مليون) من البورصة نيوز، و9 شهور 2025 (30.2 مليون) من خبر تالت، ومفيش قوائم سنة 2025 أو تسعة شهور 2026 كاملة مقروءة عندنا نبني عليها آخر 12 شهر. اللي اتقرا من القوائم: قوائم 6 شهور حتى 30 يونيو 2026، وفيها خسارة فروق عملة 207.1 مليون جنيه. النطاق يرجع لما تنشر الشركة قوائم سنة 2025 الكاملة، أو قوائم 9 شهور 2026، ونقدر نقرا منها الأرباح بنفسنا."
+  {
+   "label": "أرباح 2025: 213.23 مليون (جريدة المال)",
+   "url": "https://almalnews.com/2103062/",
+   "date": "2026-03-12"
+  },
+  {
+   "label": "سعر الإغلاق 26 نوفمبر 2026 (مصدر واحد، متأخر)",
+   "url": "https://startamarkets.com/api/v1/egx/stock/BIOC",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "9M26 statements not read line by line; profit from news",
+  "FX loss 207.1m in H1 stays inside TTM, adding it back gives EPS about 6.17 and range about 99/100/114, shown as a sensitivity; base case keeps it inside TTM",
+  "pending merger with Amoun Pharma: range kept on current shares until the exchange confirms the issue",
+  "price far above range with no published cause; stated plainly, not adjusted",
+  "3 pharma peers only (AXPH has no EPS on its page)",
+  "peer bases differ: OCPH 16.2 rebuilt TTM and RMDA 20.6 recurring TTM (reported TTM about 27.6x), PHAR 15.9 is our 9M-annualized page value"
+ ],
+ "below_range_pct": null,
+ "reference_lines": {
+  "sensitivity_fx_addback": {
+   "eps": 6.17,
+   "range": {
+    "low": 99.0,
+    "base": 99.9,
+    "high": 113.5
+   },
+   "note": "TTM 308.03m + 207.1m FX loss added back = 515.1m on 83.5142m shares; multiples unchanged; price still about 234% above the high on this basis"
+  }
+ },
+ "base_date": "2026-11-26",
+ "mult_date": "2026-11-26",
+ "no_range_reason_ar": "مفيش تقييم معروض للسهم ده دلوقتي. أرباح سنة 2025 (213.23 مليون جنيه) جاية من جريدة المال، و9 شهور 2026 (125 مليون) من البورصة نيوز، و9 شهور 2025 (30.2 مليون) من خبر تالت، ومفيش قوائم سنة 2025 أو تسعة شهور 2026 كاملة مقروءة عندنا نبني عليها آخر 12 شهر. اللي اتقرا من القوائم: قوائم 6 شهور حتى 30 يونيو 2026، وفيها خسارة فروق عملة 207.1 مليون جنيه. النطاق يرجع لما تنشر الشركة قوائم سنة 2025 الكاملة، أو قوائم 9 شهور 2026، ونقدر نقرا منها الأرباح بنفسنا."
 }

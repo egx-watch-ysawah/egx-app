@@ -1,178 +1,178 @@
 {
-  "code": "QNBE",
-  "name_ar": "بنك قطر الوطني الأهلي",
-  "status": "range",
-  "price": 57,
-  "basis": "نموذج العائد المطلوب للبنوك: العائد على حقوق الملكية يقل تدريجيا لـ25% على 5 سنين، وتوزيع مستنتج 16.1% من ربح 2025 (4.31 مليار على 26.71 مليار) مش رقم مطبوع، و12% هامش في الرسملة بيتخصم من العائد المطلوب، مش نمو على القيمة النهائية، والعائد المطلوب من 25.25% (أذون 91 يوم) لـ31.35% (أذون سنة 26.35% + هامش افتراضي 5%)، على قيمة دفترية 62.39 للسهم (63.58 قبل خصم) بعد خصم حصة العاملين والمجلس المقدّرة.",
-  "review_status": "PASS (QA)",
-  "range": {
-    "low": 37.6,
-    "base": 57.0,
-    "high": 63.5
-  },
-  "width_pct": 68.9,
-  "width_definition": "high/low - 1",
-  "price_marker": "inside",
-  "above_range_flag": false,
-  "above_range_pct": null,
-  "eps": {
-    "main": 16.6649,
-    "basis": "ربح آخر 12 شهر = 30,070.0 مليون (سنة 2025) + 28,050.0 (9 شهور 2026) ناقص 22,210.0 (9 شهور 2025) = 35,910.0 مليون جنيه على 2,154.82 مليون سهم (مكرر ربحية 3.34)",
-    "shares": 2154820000,
-    "shares_status": "2,154,820,000 سهم، مشتقة من القيمة السوقية على السعر في بيانات السوق؛ التوزيع النقدي 2.00 جنيه للسهم اتدفع في مارس 2026، مفيش زيادة رأسمال أو أسهم مجانية معلقة",
-    "attributable_status": "حقوق المساهمين 137 مليار جنيه في 30 سبتمبر 2026؛ ممكن تكون قبل حقوق الأقلية",
-    "legs": [
-      {
-        "name": "FY2025",
-        "profit_m": 30070.0,
-        "source_kind": "filing",
-        "source_url": "https://chiefcapitalco.com/wp-content/uploads/companydata/egx-egyptian-stock-exchange/banks/financialstatements.pdfs/qatar-national-bank/qatar-national-bank_2025.pdf",
-        "period_from": "2025-01-01",
-        "period_to": "2025-12-31",
-        "verified": true,
-        "source_note": "audited consolidated statements FY2025 (KPMG), income statement: net profit for the year 30,065,417,445, attributable in full to equity holders of the Bank, non-controlling interest nil; weighted average shares 2,154,822,966. Card prints 30,070.0, the same figure rounded to the nearest 10m. Read from an EGX filing mirror (chiefcapitalco.com), not the issuer's own copy.",
-        "issuer_url": "https://www.qnb.com.eg/sites/qnb/qnbegypt/document/en/enQ42025PressRelease"
-      },
-      {
-        "name": "9M2026",
-        "profit_m": 28050.0,
-        "source_kind": "release",
-        "period_from": "2026-01-01",
-        "period_to": "2026-09-30",
-        "verified": true,
-        "source_note": "company 9M26 press release: net profit EGP 28,054 million, up 26% YoY; carried by Zawya the same day. Card prints 28,050.0, rounded to the nearest 10m. QNB has no non-controlling interest, so consolidated net profit is the attributable figure.",
-        "source_url": "https://qnb.com.eg/sites/qnb/qnbegypt/document/en/enQ32026PressRelease"
-      },
-      {
-        "name": "9M2025",
-        "profit_m": 22210.0,
-        "source_kind": "news",
-        "period_from": "2025-01-01",
-        "period_to": "2025-09-30",
-        "verified": true,
-        "source_note": "9M2025 net profit EGP 22.2 billion as the company's 3Q25 release states it; the exact 22.21bn, and so this leg's 22,210.0, comes from Mubasher's report of that release on 9 October 2025, so the kind is news and not the release itself. Allowed to stand only because this card's band rests on book value: no range is supported by this leg. If a band ever moves onto this arithmetic, replace the leg with the release's own figure first. The card printed 22,209.0, one million low, which made the TTM one million high.",
-        "source_url": "https://www.qnb.com.eg/sites/qnb/qnbegypt/document/en/enQ32025PressRelease"
-      }
-    ],
-    "eps_definition_note": "the bank's own FY2025 EPS is 12.14, computed in note 14 on the separate statements: net profit 29,120,218,205 less board remuneration 19,500,000 and staff profit share 2,941,336,190 = 26,159,382,015 over 2,154,822,966 shares. The card's 16.6654 is consolidated attributable TTM over the same share count, so the two are different measures and the gap is not an error in either.",
-    "ttm_profit_m": 35910.0
-  },
-  "multiples": {
-    "low": 0.92,
-    "median": 1.24,
-    "high": 1.425,
-    "base": 1.24,
-    "labels": "الربع الأول 0.92، الوسيط 1.24، الربع الأعلى 1.425 (7 بنوك، استيفاء خطي). للمقارنة فقط ومش داخلة في النطاق"
-  },
-  "peers": [
-    {
-      "code": "COMI",
-      "name": "البنك التجاري الدولي",
-      "pb": 1.66,
-      "date": "2026-12-03",
-      "source": "جدول البنوك الموحد (ضبط الجودة)"
-    },
-    {
-      "code": "ADIB",
-      "name": "مصرف أبو ظبي الإسلامي",
-      "pb": 1.51,
-      "date": "2026-12-03",
-      "source": "جدول البنوك الموحد (ضبط الجودة)"
-    },
-    {
-      "code": "CIEB",
-      "name": "كريدي أجريكول مصر",
-      "pb": 1.24,
-      "date": "2026-12-03",
-      "source": "جدول البنوك الموحد (ضبط الجودة)"
-    },
-    {
-      "code": "SAUD",
-      "name": "بنك البركة مصر",
-      "pb": 0.93,
-      "date": "2026-12-03",
-      "source": "جدول البنوك الموحد (ضبط الجودة)"
-    },
-    {
-      "code": "CANA",
-      "name": "بنك قناة السويس",
-      "pb": 1.34,
-      "date": "2026-12-03",
-      "source": "جدول البنوك الموحد (ضبط الجودة)"
-    },
-    {
-      "code": "EXPA",
-      "name": "البنك المصري لتنمية الصادرات",
-      "pb": 0.91,
-      "date": "2026-12-03",
-      "source": "جدول البنوك الموحد (ضبط الجودة)"
-    },
-    {
-      "code": "FAIT",
-      "name": "بنك فيصل الإسلامي",
-      "pb": 0.65,
-      "date": "2026-12-03",
-      "source": "جدول البنوك الموحد (ضبط الجودة)"
-    }
+ "code": "QNBE",
+ "name_ar": "بنك قطر الوطني الأهلي",
+ "status": "range",
+ "price": 57,
+ "basis": "نموذج العائد المطلوب للبنوك: العائد على حقوق الملكية يقل تدريجيا لـ25% على 5 سنين، وتوزيع مستنتج 16.1% من ربح 2025 (4.31 مليار على 26.71 مليار) مش رقم مطبوع، و12% هامش في الرسملة بيتخصم من العائد المطلوب، مش نمو على القيمة النهائية، والعائد المطلوب من 25.25% (أذون 91 يوم) لـ31.35% (أذون سنة 26.35% + هامش افتراضي 5%)، على قيمة دفترية 62.39 للسهم (63.58 قبل خصم) بعد خصم حصة العاملين والمجلس المقدّرة.",
+ "review_status": "PASS (QA)",
+ "range": {
+  "low": 37.6,
+  "base": 57.0,
+  "high": 63.5
+ },
+ "width_pct": 68.9,
+ "width_definition": "high/low - 1",
+ "price_marker": "inside",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "eps": {
+  "main": 16.6649,
+  "basis": "ربح آخر 12 شهر = 30,070.0 مليون (سنة 2025) + 28,050.0 (9 شهور 2026) ناقص 22,210.0 (9 شهور 2025) = 35,910.0 مليون جنيه على 2,154.82 مليون سهم (مكرر ربحية 3.34)",
+  "shares": 2154820000,
+  "shares_status": "2,154,820,000 سهم، مشتقة من القيمة السوقية على السعر في بيانات السوق؛ التوزيع النقدي 2.00 جنيه للسهم اتدفع في مارس 2026، مفيش زيادة رأسمال أو أسهم مجانية معلقة",
+  "attributable_status": "حقوق المساهمين 137 مليار جنيه في 30 سبتمبر 2026؛ ممكن تكون قبل حقوق الأقلية",
+  "legs": [
+   {
+    "name": "FY2025",
+    "profit_m": 30070.0,
+    "source_kind": "filing",
+    "source_url": "https://chiefcapitalco.com/wp-content/uploads/companydata/egx-egyptian-stock-exchange/banks/financialstatements.pdfs/qatar-national-bank/qatar-national-bank_2025.pdf",
+    "period_from": "2025-01-01",
+    "period_to": "2025-12-31",
+    "verified": true,
+    "source_note": "audited consolidated statements FY2025 (KPMG), income statement: net profit for the year 30,065,417,445, attributable in full to equity holders of the Bank, non-controlling interest nil; weighted average shares 2,154,822,966. Card prints 30,070.0, the same figure rounded to the nearest 10m. Read from an EGX filing mirror (chiefcapitalco.com), not the issuer's own copy.",
+    "issuer_url": "https://www.qnb.com.eg/sites/qnb/qnbegypt/document/en/enQ42025PressRelease"
+   },
+   {
+    "name": "9M2026",
+    "profit_m": 28050.0,
+    "source_kind": "release",
+    "period_from": "2026-01-01",
+    "period_to": "2026-09-30",
+    "verified": true,
+    "source_note": "company 9M26 press release: net profit EGP 28,054 million, up 26% YoY; carried by Zawya the same day. Card prints 28,050.0, rounded to the nearest 10m. QNB has no non-controlling interest, so consolidated net profit is the attributable figure.",
+    "source_url": "https://qnb.com.eg/sites/qnb/qnbegypt/document/en/enQ32026PressRelease"
+   },
+   {
+    "name": "9M2025",
+    "profit_m": 22210.0,
+    "source_kind": "news",
+    "period_from": "2025-01-01",
+    "period_to": "2025-09-30",
+    "verified": true,
+    "source_note": "9M2025 net profit EGP 22.2 billion as the company's 3Q25 release states it; the exact 22.21bn, and so this leg's 22,210.0, comes from Mubasher's report of that release on 9 October 2025, so the kind is news and not the release itself. Allowed to stand only because this card's band rests on book value: no range is supported by this leg. If a band ever moves onto this arithmetic, replace the leg with the release's own figure first. The card printed 22,209.0, one million low, which made the TTM one million high.",
+    "source_url": "https://www.qnb.com.eg/sites/qnb/qnbegypt/document/en/enQ32025PressRelease"
+   }
   ],
-  "peer_stats": {
-    "n": 7,
-    "q1": 0.92,
-    "median": 1.24,
-    "q3": 1.425,
-    "interpolation": "linear at position p*(n-1)",
-    "note": "7 بنوك من جدول البنوك الموحد (ضبط الجودة)، من غير البنك نفسه؛ CANA وEXPA وFAIT أرقامهم غير مؤكدة في الجدول",
-    "group": "bank P/B table"
+  "eps_definition_note": "the bank's own FY2025 EPS is 12.14, computed in note 14 on the separate statements: net profit 29,120,218,205 less board remuneration 19,500,000 and staff profit share 2,941,336,190 = 26,159,382,015 over 2,154,822,966 shares. The card's 16.6654 is consolidated attributable TTM over the same share count, so the two are different measures and the gap is not an error in either.",
+  "ttm_profit_m": 35910.0
+ },
+ "multiples": {
+  "low": 0.92,
+  "median": 1.24,
+  "high": 1.425,
+  "base": 1.24,
+  "labels": "الربع الأول 0.92، الوسيط 1.24، الربع الأعلى 1.425 (7 بنوك، استيفاء خطي). للمقارنة فقط ومش داخلة في النطاق"
+ },
+ "peers": [
+  {
+   "code": "COMI",
+   "name": "البنك التجاري الدولي",
+   "pb": 1.66,
+   "date": "2026-12-03",
+   "source": "جدول البنوك الموحد (ضبط الجودة)"
   },
-  "headline_ar": "السعر 57.00 (31 ديسمبر 2026) جوه النطاق (37.6 لـ 63.5)، وبيساوي تقريبا القيمة عند أذون سنة (57.0). نطاق واسع جدا والثقة منخفضة.",
-  "method_ar": "الطريقة: نموذج العائد المطلوب للبنوك. العائد على حقوق الملكية 27.8% بيقل تدريجيا لـ25%، ونقارنه بالعائد المطلوب من أذون الخزانة (25.25% و26.35%) وهامش افتراضي 5% (31.35%). النطاق ده نطاق آراء الفايدة مش نطاق ثقة في البنك. الأساس 57.0 عند أذون سنة 26.35%، وبيساوي السعر لأن السوق بيسعّر السهم عند عائد مطلوب 26.4%، يعني نفس أذون سنة. لو العائد فضل ثابت 27.8% القيمة 46.5 لـ 79.6، وده خارج النطاق للمقارنة بس. الـ25% سقف مش حد أدنى: البنك اللي بيكسب أكتر منه بيقل عائده، واللي بيكسب أقل منه بيفضل عائده زي ما هو. مضاعفات البنوك المقارنة للمقارنة فقط.",
-  "lines_ar": [
-    "النطاق 37.6 لـ 63.5 من نموذج العائد المطلوب (تبويب الخلاصة): العائد على حقوق الملكية بيقل لـ25%. الحد الأدنى عند عائد مطلوب 31.35% والأعلى عند 25.25%. لو العائد فضل ثابت 27.8% القيمة 46.5 لـ 79.6، خارج النطاق.",
-    "المقارنة بجدول البنوك الموحد (7 بنوك من غير البنك نفسه): من 0.65 لـ 1.66 من القيمة الدفترية، والوسيط 1.24 مرجعية بس ومش داخلة في النطاق.",
-    "حقوق المساهمين زادت 18% عن نفس الفترة من السنة اللي فاتت، وصافي الربح زاد 26.3% في 9 شهور.",
-    "حصة العاملين والمجلس المقدّرة 2.73 مليار (تقدير البنك في ملاحظة 14) متخصمة من القيمة الدفترية، وهي تقدير مش مبلغ مطبوع."
-  ],
-  "confidence_ar": "نطاق واسع جدا والثقة منخفضة. النطاق نطاق آراء الفايدة. وكمان حقوق المساهمين ممكن تكون قبل حقوق الأقلية، وعدد الأسهم مشتق من القيمة السوقية، وCANA وEXPA وFAIT أرقامهم في الجدول لسه غير مؤكدة.",
-  "confidence_level": "weak",
-  "sources": [
-    {
-      "label": "نتائج 9 شهور 2026 (AskBorsa)",
-      "url": "https://askborsa.com/company/QNBE/q3-2026",
-      "date": "2026-11"
-    },
-    {
-      "label": "نتائج السنة المالية 2025 (AskBorsa)",
-      "url": "https://askborsa.com/company/QNBE/fy-2025",
-      "date": "2026-02"
-    },
-    {
-      "label": "السعر والمكررات (TradingView scan)",
-      "url": "https://scanner.tradingview.com/egypt/scan",
-      "date": "2026-11-26"
-    },
-    {
-      "label": "التوزيع النقدي 2.00 جنيه (FoudaLens)",
-      "url": "https://foudalens.com/ar/stock/QNBE.CA",
-      "date": "2026-11-26"
-    },
-    {
-      "label": "إفصاح البنك، القوائم المجمعة 30 سبتمبر 2026 (نسخة FoudaLens)",
-      "url": "https://foudalens.com/disclosures/QNBE.CA/financial_statement/2026-10-11_295732_2.pdf",
-      "date": "2026-10-11"
-    }
-  ],
-  "open_caveats": [
-    "حقوق المساهمين ممكن تكون قبل حقوق الأقلية",
-    "عدد الأسهم مشتق من القيمة السوقية",
-    "CANA وEXPA وFAIT غير مؤكدة في الجدول",
-    "HDBK وNBKE مستبعدين لحد ما يتحددوا"
-  ],
-  "tier": 3,
-  "as_of": "2026-12-03",
-  "price_date": "2026-12-31",
-  "below_range_pct": null,
-  "n_peers": 7,
-  "base_date": null,
-  "mult_date": null,
-  "curve_date": "2026-12-06"
+  {
+   "code": "ADIB",
+   "name": "مصرف أبو ظبي الإسلامي",
+   "pb": 1.51,
+   "date": "2026-12-03",
+   "source": "جدول البنوك الموحد (ضبط الجودة)"
+  },
+  {
+   "code": "CIEB",
+   "name": "كريدي أجريكول مصر",
+   "pb": 1.24,
+   "date": "2026-12-03",
+   "source": "جدول البنوك الموحد (ضبط الجودة)"
+  },
+  {
+   "code": "SAUD",
+   "name": "بنك البركة مصر",
+   "pb": 0.93,
+   "date": "2026-12-03",
+   "source": "جدول البنوك الموحد (ضبط الجودة)"
+  },
+  {
+   "code": "CANA",
+   "name": "بنك قناة السويس",
+   "pb": 1.34,
+   "date": "2026-12-03",
+   "source": "جدول البنوك الموحد (ضبط الجودة)"
+  },
+  {
+   "code": "EXPA",
+   "name": "البنك المصري لتنمية الصادرات",
+   "pb": 0.91,
+   "date": "2026-12-03",
+   "source": "جدول البنوك الموحد (ضبط الجودة)"
+  },
+  {
+   "code": "FAIT",
+   "name": "بنك فيصل الإسلامي",
+   "pb": 0.65,
+   "date": "2026-12-03",
+   "source": "جدول البنوك الموحد (ضبط الجودة)"
+  }
+ ],
+ "peer_stats": {
+  "n": 7,
+  "q1": 0.92,
+  "median": 1.24,
+  "q3": 1.425,
+  "interpolation": "linear at position p*(n-1)",
+  "note": "7 بنوك من جدول البنوك الموحد (ضبط الجودة)، من غير البنك نفسه؛ CANA وEXPA وFAIT أرقامهم غير مؤكدة في الجدول",
+  "group": "bank P/B table"
+ },
+ "headline_ar": "السعر 57.00 (31 ديسمبر 2026) جوه النطاق (37.6 لـ 63.5)، وبيساوي تقريبا القيمة عند أذون سنة (57.0). نطاق واسع جدا والثقة منخفضة.",
+ "method_ar": "الطريقة: نموذج العائد المطلوب للبنوك. العائد على حقوق الملكية 27.8% بيقل تدريجيا لـ25%، ونقارنه بالعائد المطلوب من أذون الخزانة (25.25% و26.35%) وهامش افتراضي 5% (31.35%). النطاق ده نطاق آراء الفايدة مش نطاق ثقة في البنك. الأساس 57.0 عند أذون سنة 26.35%، وبيساوي السعر لأن السوق بيسعّر السهم عند عائد مطلوب 26.4%، يعني نفس أذون سنة. لو العائد فضل ثابت 27.8% القيمة 46.5 لـ 79.6، وده خارج النطاق للمقارنة بس. الـ25% سقف مش حد أدنى: البنك اللي بيكسب أكتر منه بيقل عائده، واللي بيكسب أقل منه بيفضل عائده زي ما هو. مضاعفات البنوك المقارنة للمقارنة فقط.",
+ "lines_ar": [
+  "النطاق 37.6 لـ 63.5 من نموذج العائد المطلوب (تبويب الخلاصة): العائد على حقوق الملكية بيقل لـ25%. الحد الأدنى عند عائد مطلوب 31.35% والأعلى عند 25.25%. لو العائد فضل ثابت 27.8% القيمة 46.5 لـ 79.6، خارج النطاق.",
+  "المقارنة بجدول البنوك الموحد (7 بنوك من غير البنك نفسه): من 0.65 لـ 1.66 من القيمة الدفترية، والوسيط 1.24 مرجعية بس ومش داخلة في النطاق.",
+  "حقوق المساهمين زادت 18% عن نفس الفترة من السنة اللي فاتت، وصافي الربح زاد 26.3% في 9 شهور.",
+  "حصة العاملين والمجلس المقدّرة 2.73 مليار (تقدير البنك في ملاحظة 14) متخصمة من القيمة الدفترية، وهي تقدير مش مبلغ مطبوع."
+ ],
+ "confidence_ar": "نطاق واسع جدا والثقة منخفضة. النطاق نطاق آراء الفايدة. وكمان حقوق المساهمين ممكن تكون قبل حقوق الأقلية، وعدد الأسهم مشتق من القيمة السوقية، وCANA وEXPA وFAIT أرقامهم في الجدول لسه غير مؤكدة.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "نتائج 9 شهور 2026 (AskBorsa)",
+   "url": "https://askborsa.com/company/QNBE/q3-2026",
+   "date": "2026-11"
+  },
+  {
+   "label": "نتائج السنة المالية 2025 (AskBorsa)",
+   "url": "https://askborsa.com/company/QNBE/fy-2025",
+   "date": "2026-02"
+  },
+  {
+   "label": "السعر والمكررات (TradingView scan)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
+  },
+  {
+   "label": "التوزيع النقدي 2.00 جنيه (FoudaLens)",
+   "url": "https://foudalens.com/ar/stock/QNBE.CA",
+   "date": "2026-11-26"
+  },
+  {
+   "label": "إفصاح البنك، القوائم المجمعة 30 سبتمبر 2026 (نسخة FoudaLens)",
+   "url": "https://foudalens.com/disclosures/QNBE.CA/financial_statement/2026-10-11_295732_2.pdf",
+   "date": "2026-10-11"
+  }
+ ],
+ "open_caveats": [
+  "حقوق المساهمين ممكن تكون قبل حقوق الأقلية",
+  "عدد الأسهم مشتق من القيمة السوقية",
+  "CANA وEXPA وFAIT غير مؤكدة في الجدول",
+  "HDBK وNBKE مستبعدين لحد ما يتحددوا"
+ ],
+ "tier": 3,
+ "as_of": "2026-12-03",
+ "price_date": "2026-12-31",
+ "below_range_pct": null,
+ "n_peers": 7,
+ "base_date": null,
+ "mult_date": null,
+ "curve_date": "2026-12-06"
 }

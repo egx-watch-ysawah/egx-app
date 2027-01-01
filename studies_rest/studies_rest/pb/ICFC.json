@@ -1,126 +1,126 @@
 {
-  "code": "ICFC",
-  "name_ar": "الدولية للأسمدة والكيماويات",
-  "tier": "3",
-  "status": "range",
-  "as_of": "2026-11-26",
-  "price": 30.5,
-  "price_date": "2026-12-31",
-  "basis": "peer P/E, own TTM EPS",
-  "review_status": "PENDING (v2)",
-  "range": {
-    "low": 17.32,
-    "base": 25.44,
-    "high": 38.04
+ "code": "ICFC",
+ "name_ar": "الدولية للأسمدة والكيماويات",
+ "tier": "3",
+ "status": "range",
+ "as_of": "2026-11-26",
+ "price": 30.5,
+ "price_date": "2026-12-31",
+ "basis": "peer P/E, own TTM EPS",
+ "review_status": "PENDING (v2)",
+ "range": {
+  "low": 17.32,
+  "base": 25.44,
+  "high": 38.04
+ },
+ "width_pct": 119.6,
+ "width_definition": "high/low - 1",
+ "price_marker": "inside",
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "headline_ar": "السعر 30.50 (31 ديسمبر 2026) جوه النطاق التقريبي (17.32 إلى 38.04).",
+ "method_ar": "الطريقة: مكرر الربحية (السعر على ربح السهم) من 6.74 لـ 14.8 مرة على ربح السهم 2.57، ومقارنة بشركات أسمدة وبتروكيماويات مصرية مدرجة.",
+ "lines_ar": [
+  "أرباح 9 شهور 2026: 239 مليون جنيه (نمو 55.8%) وإيرادات 2.88 مليار؛ أرباح 2025 كلها 214 مليون (انخفاض 6.4%).",
+  "ربح السهم 2.57 لآخر 12 شهرًا (214 ناقص 154 زائد 239 مليون) على 116.78 مليون سهم بعد الأسهم المجانية (0.73 سهم لكل سهم في 2025).",
+  "الشركات المقارنة (أسعار 26 نوفمبر): موبكو 6.7، أبو قير 9.9 (على آخر سنة مالية ليها - سنتها بتنتهي في يونيو)، سيدبك 14.8. كيما خسرانة فمش داخلة الحساب.",
+  "3 شركات مقارنة بس اللي مكررها مقروء، فالنطاق أوسع من العادي."
+ ],
+ "confidence_ar": "ثقة ضعيفة: 3 شركات مقارنة بس، ومكرر أبو قير على سنة مالية مختلفة (تنتهي في يونيو)، وكيما اتشالت لأسباب موثقة.",
+ "confidence_level": "weak",
+ "eps": {
+  "base": 2.57,
+  "ttm_m": 299.79,
+  "basis": "TTM to Sep 2026 = FY2025 214.1 - 9M25 153.54 + 9M26 239.23 = EGP 299.79m; on 116.775m shares (post 2025 free shares)",
+  "shares_bn": 0.11678,
+  "shares_status": "TradingView scanner + Asharq Business (116.78m listed), 26 Nov 2026; no pending action"
+ },
+ "multiples": {
+  "low": 6.74,
+  "base": 9.9,
+  "high": 14.8,
+  "labels": {
+   "low": "ربع المقارنين = موبكو",
+   "base": "وسط المقارنين = أبو قير",
+   "high": "أعلى المقارنين = سيدبك"
+  }
+ },
+ "peers": [
+  {
+   "name": "Misr Fertilizers MOPCO (MFPC)",
+   "pe": 6.74,
+   "date": "2026-11-26",
+   "source": "TradingView scanner"
   },
-  "width_pct": 119.6,
-  "width_definition": "high/low - 1",
-  "price_marker": "inside",
-  "above_range_flag": false,
-  "above_range_pct": null,
-  "headline_ar": "السعر 30.50 (31 ديسمبر 2026) جوه النطاق التقريبي (17.32 إلى 38.04).",
-  "method_ar": "الطريقة: مكرر الربحية (السعر على ربح السهم) من 6.74 لـ 14.8 مرة على ربح السهم 2.57، ومقارنة بشركات أسمدة وبتروكيماويات مصرية مدرجة.",
-  "lines_ar": [
-    "أرباح 9 شهور 2026: 239 مليون جنيه (نمو 55.8%) وإيرادات 2.88 مليار؛ أرباح 2025 كلها 214 مليون (انخفاض 6.4%).",
-    "ربح السهم 2.57 لآخر 12 شهرًا (214 ناقص 154 زائد 239 مليون) على 116.78 مليون سهم بعد الأسهم المجانية (0.73 سهم لكل سهم في 2025).",
-    "الشركات المقارنة (أسعار 26 نوفمبر): موبكو 6.7، أبو قير 9.9 (على آخر سنة مالية ليها - سنتها بتنتهي في يونيو)، سيدبك 14.8. كيما خسرانة فمش داخلة الحساب.",
-    "3 شركات مقارنة بس اللي مكررها مقروء، فالنطاق أوسع من العادي."
-  ],
-  "confidence_ar": "ثقة ضعيفة: 3 شركات مقارنة بس، ومكرر أبو قير على سنة مالية مختلفة (تنتهي في يونيو)، وكيما اتشالت لأسباب موثقة.",
-  "confidence_level": "weak",
-  "eps": {
-    "base": 2.57,
-    "ttm_m": 299.79,
-    "basis": "TTM to Sep 2026 = FY2025 214.1 - 9M25 153.54 + 9M26 239.23 = EGP 299.79m; on 116.775m shares (post 2025 free shares)",
-    "shares_bn": 0.11678,
-    "shares_status": "TradingView scanner + Asharq Business (116.78m listed), 26 Nov 2026; no pending action"
+  {
+   "name": "Abu Qir Fertilizers (ABUK)",
+   "pe": 9.9,
+   "date": "2026-11-26",
+   "source": "FY2024/25 EPS 7.41 (company release) on 1,261.88m shares; price 73.49 TradingView; fiscal year ends June"
   },
-  "multiples": {
-    "low": 6.74,
-    "base": 9.9,
-    "high": 14.8,
-    "labels": {
-      "low": "ربع المقارنين = موبكو",
-      "base": "وسط المقارنين = أبو قير",
-      "high": "أعلى المقارنين = سيدبك"
-    }
+  {
+   "name": "Sidi Kerir Petrochemicals (SKPC)",
+   "pe": 14.8,
+   "date": "2026-11-26",
+   "source": "TTM built: FY25 1,130m (Mubasher) - 9M25 1,503m + 9M26 1,496m (Al Mal) = 1,123m, EPS 0.99 on 1,134m shares; price 14.7 TradingView"
+  }
+ ],
+ "peer_stats": {
+  "q1": 6.74,
+  "median": 9.9,
+  "q3": 14.8,
+  "n": 3,
+  "note": "only 3 readable fertilizer peers; EGCH excluded with a documented reason"
+ },
+ "sources": [
+  {
+   "label": "Al Mal: ICFC 9M 2026 profit 239.23m +55.8%",
+   "url": "https://almalnews.com/2146954/",
+   "date": "2026-11-12"
   },
-  "peers": [
-    {
-      "name": "Misr Fertilizers MOPCO (MFPC)",
-      "pe": 6.74,
-      "date": "2026-11-26",
-      "source": "TradingView scanner"
-    },
-    {
-      "name": "Abu Qir Fertilizers (ABUK)",
-      "pe": 9.9,
-      "date": "2026-11-26",
-      "source": "FY2024/25 EPS 7.41 (company release) on 1,261.88m shares; price 73.49 TradingView; fiscal year ends June"
-    },
-    {
-      "name": "Sidi Kerir Petrochemicals (SKPC)",
-      "pe": 14.8,
-      "date": "2026-11-26",
-      "source": "TTM built: FY25 1,130m (Mubasher) - 9M25 1,503m + 9M26 1,496m (Al Mal) = 1,123m, EPS 0.99 on 1,134m shares; price 14.7 TradingView"
-    }
-  ],
-  "peer_stats": {
-    "q1": 6.74,
-    "median": 9.9,
-    "q3": 14.8,
-    "n": 3,
-    "note": "only 3 readable fertilizer peers; EGCH excluded with a documented reason"
+  {
+   "label": "Al Borsaa: ICFC 9M + Q1 2026 and FY2025 214.1m (-6.4%)",
+   "url": "https://alborsaanews.com/2026/11/12/2005951",
+   "date": "2026-11-12"
   },
-  "sources": [
-    {
-      "label": "Al Mal: ICFC 9M 2026 profit 239.23m +55.8%",
-      "url": "https://almalnews.com/2146954/",
-      "date": "2026-11-12"
-    },
-    {
-      "label": "Al Borsaa: ICFC 9M + Q1 2026 and FY2025 214.1m (-6.4%)",
-      "url": "https://alborsaanews.com/2026/11/12/2005951",
-      "date": "2026-11-12"
-    },
-    {
-      "label": "Egyin: 2025 free-share increase, capital to 233.5m on 116.7m shares",
-      "url": "https://www.egyin.com/article/32729",
-      "date": "2025-03-23"
-    },
-    {
-      "label": "Starta Markets statistics: ICFC book value 1.29bn, bvps 11.02",
-      "url": "https://startamarkets.com/ar/symbol/ICFC",
-      "date": "2026-11"
-    },
-    {
-      "label": "Egyin: ABUK FY2024/25 profit 9.35bn",
-      "url": "https://www.egyin.com/article/69482",
-      "date": "2025-08-27"
-    },
-    {
-      "label": "Mubasher: SKPC FY2025 profit 1.13bn",
-      "url": "https://www.mubasher.info/news/4554284/",
-      "date": "2026-02-01"
-    },
-    {
-      "label": "Al Mal: SKPC 9M 2026 profit 1.496bn",
-      "url": "https://almalnews.com/2142021/",
-      "date": "2026-10-19"
-    },
-    {
-      "label": "TradingView scanner (prices, shares)",
-      "url": "https://scanner.tradingview.com/egypt/scan",
-      "date": "2026-11-26"
-    }
-  ],
-  "open_caveats": [
-    "ABUK multiple is on its fiscal year ended June 2025 (9.35bn), not a TTM - its fiscal year differs",
-    "ICFC 9M26 basis (consolidated vs standalone) not split in the news copy; treated as one basis",
-    "only 3 readable peers; range is wider than the 4-6 peer standard",
-    "book value is end-2025; no 9M26 equity read"
-  ],
-  "below_range_pct": null,
-  "base_date": "2026-11-26",
-  "mult_date": "2026-11-26"
+  {
+   "label": "Egyin: 2025 free-share increase, capital to 233.5m on 116.7m shares",
+   "url": "https://www.egyin.com/article/32729",
+   "date": "2025-03-23"
+  },
+  {
+   "label": "Starta Markets statistics: ICFC book value 1.29bn, bvps 11.02",
+   "url": "https://startamarkets.com/ar/symbol/ICFC",
+   "date": "2026-11"
+  },
+  {
+   "label": "Egyin: ABUK FY2024/25 profit 9.35bn",
+   "url": "https://www.egyin.com/article/69482",
+   "date": "2025-08-27"
+  },
+  {
+   "label": "Mubasher: SKPC FY2025 profit 1.13bn",
+   "url": "https://www.mubasher.info/news/4554284/",
+   "date": "2026-02-01"
+  },
+  {
+   "label": "Al Mal: SKPC 9M 2026 profit 1.496bn",
+   "url": "https://almalnews.com/2142021/",
+   "date": "2026-10-19"
+  },
+  {
+   "label": "TradingView scanner (prices, shares)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
+  }
+ ],
+ "open_caveats": [
+  "ABUK multiple is on its fiscal year ended June 2025 (9.35bn), not a TTM - its fiscal year differs",
+  "ICFC 9M26 basis (consolidated vs standalone) not split in the news copy; treated as one basis",
+  "only 3 readable peers; range is wider than the 4-6 peer standard",
+  "book value is end-2025; no 9M26 equity read"
+ ],
+ "below_range_pct": null,
+ "base_date": "2026-11-26",
+ "mult_date": "2026-11-26"
 }

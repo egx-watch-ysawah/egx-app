@@ -1,41 +1,41 @@
 {
-  "code": "TYCN",
-  "name_ar": null,
-  "status": "no_range",
-  "price": 11.75,
-  "basis": "none (recorded point only)",
-  "review_status": "PASS (market reviewer 07:31)",
-  "range": null,
-  "width_pct": null,
-  "price_marker": null,
-  "above_range_flag": false,
-  "above_range_pct": null,
-  "no_range_reason_ar": "مفيش نطاق لسهم TYCN. نقطة مسجلة بس، مش تقييم: مفيش قيمة دفترية ولا ربحية موجبة من أي مصدر، فمفيش أساس لبناء نطاق. آخر سعر مسجل 11.82 بتاريخ 10 ديسمبر 2026. في آخر 52 أسبوع السعر اتحرك بين 5.37 و 41.4 جنيه، وده تاريخ السهم نفسه مش نطاق.",
-  "reference_only": null,
-  "headline_ar": "مفيش نطاق لسهم TYCN. آخر سعر مسجل 11.82.",
-  "method_ar": "الطريقة: مفيش. نقطة مسجلة بس، مش تقييم.",
-  "lines_ar": [
-    "في آخر 52 أسبوع السعر اتحرك بين 5.37 و 41.4 جنيه، وده تاريخ السهم نفسه مش نطاق."
-  ],
-  "confidence_ar": "ثقة صفر: مفيش نطاق.",
-  "confidence_level": "none",
-  "sources": [
-    {
-      "label": "TradingView scan (26 Nov 2026 bar)",
-      "url": "https://scanner.tradingview.com/egypt/scan",
-      "date": "2026-11-26"
-    },
-    {
-      "label": "stockanalysis.com 1 Dec 2026 close",
-      "url": "https://stockanalysis.com/quote/egx/TYCN/history/",
-      "date": "2026-12-01"
-    }
-  ],
-  "open_caveats": [
-    "migrated from price_history_52w card; facts kept"
-  ],
-  "tier": 3,
-  "as_of": "2026-12-10",
-  "price_date": "2026-12-31",
-  "below_range_pct": null
+ "code": "TYCN",
+ "name_ar": null,
+ "status": "no_range",
+ "price": 11.75,
+ "basis": "none (recorded point only)",
+ "review_status": "PASS (market reviewer 07:31)",
+ "range": null,
+ "width_pct": null,
+ "price_marker": null,
+ "above_range_flag": false,
+ "above_range_pct": null,
+ "no_range_reason_ar": "مفيش نطاق لسهم TYCN. نقطة مسجلة بس، مش تقييم: مفيش قيمة دفترية ولا ربحية موجبة من أي مصدر، فمفيش أساس لبناء نطاق. آخر سعر مسجل 11.82 بتاريخ 10 ديسمبر 2026. في آخر 52 أسبوع السعر اتحرك بين 5.37 و 41.4 جنيه، وده تاريخ السهم نفسه مش نطاق.",
+ "reference_only": null,
+ "headline_ar": "مفيش نطاق لسهم TYCN. آخر سعر مسجل 11.82.",
+ "method_ar": "الطريقة: مفيش. نقطة مسجلة بس، مش تقييم.",
+ "lines_ar": [
+  "في آخر 52 أسبوع السعر اتحرك بين 5.37 و 41.4 جنيه، وده تاريخ السهم نفسه مش نطاق."
+ ],
+ "confidence_ar": "ثقة صفر: مفيش نطاق.",
+ "confidence_level": "none",
+ "sources": [
+  {
+   "label": "TradingView scan (26 Nov 2026 bar)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-11-26"
+  },
+  {
+   "label": "stockanalysis.com 1 Dec 2026 close",
+   "url": "https://stockanalysis.com/quote/egx/TYCN/history/",
+   "date": "2026-12-01"
+  }
+ ],
+ "open_caveats": [
+  "migrated from price_history_52w card; facts kept"
+ ],
+ "tier": 3,
+ "as_of": "2026-12-10",
+ "price_date": "2026-12-31",
+ "below_range_pct": null
 }

@@ -1,173 +1,173 @@
 {
-  "code": "UNIT",
-  "name_ar": "المتحدة للإسكان والتعمير",
-  "tier": 1,
-  "status": "range",
-  "as_of": "2026-12-31",
-  "price": 16.39,
-  "price_date": "2026-12-31",
-  "basis": "مكرر القيمة الدفترية من 1.56 لـ 1.92 على القيمة الدفترية 5.1805 جنيه للسهم",
-  "range": {
-    "low": 8.08,
-    "base": 9.17,
-    "high": 9.95
+ "code": "UNIT",
+ "name_ar": "المتحدة للإسكان والتعمير",
+ "tier": 1,
+ "status": "range",
+ "as_of": "2026-12-31",
+ "price": 16.39,
+ "price_date": "2026-12-31",
+ "basis": "مكرر القيمة الدفترية من 1.56 لـ 1.92 على القيمة الدفترية 5.1805 جنيه للسهم",
+ "range": {
+  "low": 8.08,
+  "base": 9.17,
+  "high": 9.95
+ },
+ "width_pct": 23.1,
+ "width_definition": "high/low - 1",
+ "price_marker": "above",
+ "above_range_flag": true,
+ "above_range_pct": 64.7,
+ "below_range_flag": false,
+ "below_range_pct": null,
+ "headline_ar": "السعر 16.39 فوق النطاق التقريبي (8.08 إلى 9.95) بحوالي 64.7%.",
+ "multiples": {
+  "low": 1.56,
+  "base": 1.77,
+  "high": 1.92,
+  "labels": "مكرر القيمة الدفترية من 1.56 (الربع الأول) لـ 1.92 (الربع الأعلى) بالاستكمال في 11 شركة، والوسيط 1.77 هو الرقم الأوسط في النطاق"
+ },
+ "peers": [
+  {
+   "code": "HELI",
+   "name": "مصر الجديدة للإسكان",
+   "value": 2.41,
+   "pb": 2.41,
+   "date": "2026-12-31",
+   "source": "TradingView market data"
   },
-  "width_pct": 23.1,
-  "width_definition": "high/low - 1",
-  "price_marker": "above",
-  "above_range_flag": true,
-  "above_range_pct": 64.7,
-  "below_range_flag": false,
-  "below_range_pct": null,
-  "headline_ar": "السعر 16.39 فوق النطاق التقريبي (8.08 إلى 9.95) بحوالي 64.7%.",
-  "multiples": {
-    "low": 1.56,
-    "base": 1.77,
-    "high": 1.92,
-    "labels": "مكرر القيمة الدفترية من 1.56 (الربع الأول) لـ 1.92 (الربع الأعلى) بالاستكمال في 11 شركة، والوسيط 1.77 هو الرقم الأوسط في النطاق"
+  {
+   "code": "OBRI",
+   "name": "العبور للاستثمار العقارى",
+   "value": 2.44,
+   "pb": 2.44,
+   "date": "2026-12-31",
+   "source": "TradingView market data"
   },
-  "peers": [
-    {
-      "code": "HELI",
-      "name": "مصر الجديدة للإسكان",
-      "value": 2.41,
-      "pb": 2.41,
-      "date": "2026-12-31",
-      "source": "TradingView market data"
-    },
-    {
-      "code": "OBRI",
-      "name": "العبور للاستثمار العقارى",
-      "value": 2.44,
-      "pb": 2.44,
-      "date": "2026-12-31",
-      "source": "TradingView market data"
-    },
-    {
-      "code": "EHDR",
-      "name": "المصريين للإسكان",
-      "value": 1.99,
-      "pb": 1.99,
-      "date": "2026-12-31",
-      "source": "TradingView market data"
-    },
-    {
-      "code": "ORHD",
-      "name": "أوراسكوم للتنمية مصر",
-      "value": 1.85,
-      "pb": 1.85,
-      "date": "2026-12-31",
-      "source": "TradingView market data"
-    },
-    {
-      "code": "OCDI",
-      "name": "سوديك",
-      "value": 1.74,
-      "pb": 1.74,
-      "date": "2026-12-31",
-      "source": "TradingView market data"
-    },
-    {
-      "code": "ELSH",
-      "name": "الشمس للإسكان",
-      "value": 1.56,
-      "pb": 1.56,
-      "date": "2026-12-17",
-      "source": "TradingView market data"
-    },
-    {
-      "code": "TMGH",
-      "name": "طلعت مصطفى القابضة",
-      "value": 1.77,
-      "pb": 1.77,
-      "date": "2026-12-31",
-      "source": "TradingView market data"
-    },
-    {
-      "code": "AMER",
-      "name": "عامر جروب",
-      "value": 1.79,
-      "pb": 1.79,
-      "date": "2026-12-31",
-      "source": "TradingView market data"
-    },
-    {
-      "code": "PHDC",
-      "name": "بالم هيلز للتعمير",
-      "value": 1.55,
-      "pb": 1.55,
-      "date": "2026-12-31",
-      "source": "TradingView market data"
-    },
-    {
-      "code": "EMFD",
-      "name": "إعمار مصر للتنمية",
-      "value": 0.85,
-      "pb": 0.85,
-      "date": "2026-12-31",
-      "source": "TradingView market data"
-    },
-    {
-      "code": "ELKA",
-      "name": "القاهرة للإسكان",
-      "value": 0.41,
-      "pb": 0.41,
-      "date": "2026-12-31",
-      "source": "TradingView market data"
-    }
-  ],
-  "peer_stats": {
-    "n": 11,
-    "mode": "quartiles",
-    "quartiles": "interpolated (linear, position p x (n-1)); even-n median is the average of the two middle values",
-    "quartiles_ar": "الربع الأول والوسيط والربع الأعلى بالاستكمال (خطي، الموضع p في (n-1))، والوسيط لعدد زوجي هو متوسط الرقمين الأوسطين",
-    "q1": 1.56,
-    "median": 1.77,
-    "q3": 1.92
+  {
+   "code": "EHDR",
+   "name": "المصريين للإسكان",
+   "value": 1.99,
+   "pb": 1.99,
+   "date": "2026-12-31",
+   "source": "TradingView market data"
   },
-  "method_ar": "الطريقة: مكرر القيمة الدفترية من 1.56 (الربع الأول) لـ 1.92 (الربع الأعلى) في 11 شركة تنمية عقارية، والوسيط 1.77 هو الرقم الأوسط في النطاق، على القيمة الدفترية للسهم 5.1805 جنيه من قوائم 30 سبتمبر 2026.",
-  "confidence_ar": "ثقة ضعيفة: 11 شركة من نفس النشاط والقيمة الدفترية من قوائم 30 سبتمبر 2026، والسعر فوق النطاق بحوالي 64.7%.",
-  "confidence_level": "weak",
-  "bvps": 5.1805,
-  "own_bvps": 5.1805,
-  "own_bvps_source": "reviewed statements",
-  "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
-  "own_pb_at_price": 2.99,
-  "peer_level": "industry",
-  "peer_group_feed_label": "Real Estate Development",
-  "n_peers": 11,
-  "lines_ar": [
-    "النشاط: إسكان وتعمير (تنمية عقارية). المقارنة بمكرر القيمة الدفترية مع 11 شركة تنمية عقارية، من غير الشركات السياحية.",
-    "9 شهور 2026: ربح 308.94 مليون جنيه مقابل 174.58 مليون، وإيرادات 334.27 مليون مقابل 227.74 مليون، ومبيعات مشروعات 323.12 مليون.",
-    "عدد الأسهم 235,423,613 سهم، وحقوق الملكية 1,219.6 مليون جنيه بتاريخ 30 سبتمبر 2026، يعني القيمة الدفترية للسهم 5.1805 جنيه، والسعر 16.39 يعني حوالي 3.16 مرة الدفترية.",
-    "المقارنة بـ 11 شركة: من 1.56 مرة (الربع الأول) لـ 1.92 مرة (الربع الأعلى)، والوسيط 1.77 مرة، والسعر فوق النطاق بحوالي 64.7%.",
-    "Capital IQ عندها حقوق ملكية 1.00 مليار وقيمة دفترية 4.39 جنيه للسهم في ربع أقدم؛ لو استخدمناها النطاق يبقى 6.85 لـ 8.43 جنيه.",
-    "الرقم الأوسط في المقارنة (1.77 مرة، بالاستكمال) على القيمة الدفترية 5.1805 جنيه بيدي 9.17 جنيه للسهم."
-  ],
-  "sources": [
-    {
-      "label": "نتائج 9 شهور 2026 (المتحدة للإسكان والتعمير، المطور)",
-      "url": "https://almotawwer.com/developers-and-builders/334642/",
-      "date": "2026-11-19"
-    },
-    {
-      "label": "حقوق الملكية 1.00 مليار وقيمة دفترية 4.39 جنيه (stockanalysis)",
-      "url": "https://stockanalysis.com/quote/egx/UNIT/statistics/",
-      "date": "2026-11-26"
-    },
-    {
-      "label": "سعر الإقفال 1 ديسمبر 2026 (مصدر واحد)",
-      "url": "https://scanner.tradingview.com/egypt/scan",
-      "date": "2026-12-01"
-    }
-  ],
-  "open_caveats": [
-    "في تعارض في القيمة الدفترية: 5.1805 جنيه من قوائم 30 سبتمبر 2026 مقابل 4.39 جنيه عند Capital IQ في ربع أقدم",
-    "السعر فوق النطاق بحوالي 67.0%",
-    "مكررات الشركات المقارنة من ملف مراجعة سابق بنفس تاريخ 26 نوفمبر"
-  ],
-  "review_status": "PASS (market reviewer 07:21)",
-  "app_batch": "B5",
-  "base_date": null,
-  "mult_date": "2026-12-31"
+  {
+   "code": "ORHD",
+   "name": "أوراسكوم للتنمية مصر",
+   "value": 1.85,
+   "pb": 1.85,
+   "date": "2026-12-31",
+   "source": "TradingView market data"
+  },
+  {
+   "code": "OCDI",
+   "name": "سوديك",
+   "value": 1.74,
+   "pb": 1.74,
+   "date": "2026-12-31",
+   "source": "TradingView market data"
+  },
+  {
+   "code": "ELSH",
+   "name": "الشمس للإسكان",
+   "value": 1.56,
+   "pb": 1.56,
+   "date": "2026-12-17",
+   "source": "TradingView market data"
+  },
+  {
+   "code": "TMGH",
+   "name": "طلعت مصطفى القابضة",
+   "value": 1.77,
+   "pb": 1.77,
+   "date": "2026-12-31",
+   "source": "TradingView market data"
+  },
+  {
+   "code": "AMER",
+   "name": "عامر جروب",
+   "value": 1.79,
+   "pb": 1.79,
+   "date": "2026-12-31",
+   "source": "TradingView market data"
+  },
+  {
+   "code": "PHDC",
+   "name": "بالم هيلز للتعمير",
+   "value": 1.55,
+   "pb": 1.55,
+   "date": "2026-12-31",
+   "source": "TradingView market data"
+  },
+  {
+   "code": "EMFD",
+   "name": "إعمار مصر للتنمية",
+   "value": 0.85,
+   "pb": 0.85,
+   "date": "2026-12-31",
+   "source": "TradingView market data"
+  },
+  {
+   "code": "ELKA",
+   "name": "القاهرة للإسكان",
+   "value": 0.41,
+   "pb": 0.41,
+   "date": "2026-12-31",
+   "source": "TradingView market data"
+  }
+ ],
+ "peer_stats": {
+  "n": 11,
+  "mode": "quartiles",
+  "quartiles": "interpolated (linear, position p x (n-1)); even-n median is the average of the two middle values",
+  "quartiles_ar": "الربع الأول والوسيط والربع الأعلى بالاستكمال (خطي، الموضع p في (n-1))، والوسيط لعدد زوجي هو متوسط الرقمين الأوسطين",
+  "q1": 1.56,
+  "median": 1.77,
+  "q3": 1.92
+ },
+ "method_ar": "الطريقة: مكرر القيمة الدفترية من 1.56 (الربع الأول) لـ 1.92 (الربع الأعلى) في 11 شركة تنمية عقارية، والوسيط 1.77 هو الرقم الأوسط في النطاق، على القيمة الدفترية للسهم 5.1805 جنيه من قوائم 30 سبتمبر 2026.",
+ "confidence_ar": "ثقة ضعيفة: 11 شركة من نفس النشاط والقيمة الدفترية من قوائم 30 سبتمبر 2026، والسعر فوق النطاق بحوالي 64.7%.",
+ "confidence_level": "weak",
+ "bvps": 5.1805,
+ "own_bvps": 5.1805,
+ "own_bvps_source": "reviewed statements",
+ "own_bvps_date": "بتاريخ 30 سبتمبر 2026",
+ "own_pb_at_price": 2.99,
+ "peer_level": "industry",
+ "peer_group_feed_label": "Real Estate Development",
+ "n_peers": 11,
+ "lines_ar": [
+  "النشاط: إسكان وتعمير (تنمية عقارية). المقارنة بمكرر القيمة الدفترية مع 11 شركة تنمية عقارية، من غير الشركات السياحية.",
+  "9 شهور 2026: ربح 308.94 مليون جنيه مقابل 174.58 مليون، وإيرادات 334.27 مليون مقابل 227.74 مليون، ومبيعات مشروعات 323.12 مليون.",
+  "عدد الأسهم 235,423,613 سهم، وحقوق الملكية 1,219.6 مليون جنيه بتاريخ 30 سبتمبر 2026، يعني القيمة الدفترية للسهم 5.1805 جنيه، والسعر 16.39 يعني حوالي 3.16 مرة الدفترية.",
+  "المقارنة بـ 11 شركة: من 1.56 مرة (الربع الأول) لـ 1.92 مرة (الربع الأعلى)، والوسيط 1.77 مرة، والسعر فوق النطاق بحوالي 64.7%.",
+  "Capital IQ عندها حقوق ملكية 1.00 مليار وقيمة دفترية 4.39 جنيه للسهم في ربع أقدم؛ لو استخدمناها النطاق يبقى 6.85 لـ 8.43 جنيه.",
+  "الرقم الأوسط في المقارنة (1.77 مرة، بالاستكمال) على القيمة الدفترية 5.1805 جنيه بيدي 9.17 جنيه للسهم."
+ ],
+ "sources": [
+  {
+   "label": "نتائج 9 شهور 2026 (المتحدة للإسكان والتعمير، المطور)",
+   "url": "https://almotawwer.com/developers-and-builders/334642/",
+   "date": "2026-11-19"
+  },
+  {
+   "label": "حقوق الملكية 1.00 مليار وقيمة دفترية 4.39 جنيه (stockanalysis)",
+   "url": "https://stockanalysis.com/quote/egx/UNIT/statistics/",
+   "date": "2026-11-26"
+  },
+  {
+   "label": "سعر الإقفال 1 ديسمبر 2026 (مصدر واحد)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-12-01"
+  }
+ ],
+ "open_caveats": [
+  "في تعارض في القيمة الدفترية: 5.1805 جنيه من قوائم 30 سبتمبر 2026 مقابل 4.39 جنيه عند Capital IQ في ربع أقدم",
+  "السعر فوق النطاق بحوالي 67.0%",
+  "مكررات الشركات المقارنة من ملف مراجعة سابق بنفس تاريخ 26 نوفمبر"
+ ],
+ "review_status": "PASS (market reviewer 07:21)",
+ "app_batch": "B5",
+ "base_date": null,
+ "mult_date": "2026-12-31"
 }

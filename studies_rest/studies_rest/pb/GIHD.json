@@ -1,184 +1,184 @@
 {
-  "code": "GIHD",
-  "name_ar": "الغربية الإسلامية للتنمية العمرانية (تعمير)",
-  "status": "range",
-  "price": 52.99,
-  "basis": "peer P/E q1 7.8355 / median 9.508 / q3 10.4815 (6 listed developers, feed 1 Dec, OBRI 26 Nov), TTM EPS 2.9761 (FY25 5.549285m + 9M26 15.481901m - 9M25 4.290733m = 16.740453m on 5.625m shares)",
-  "review_status": "PASS (market reviewer 03:17; basis revised 11 Dec 2026: TTM legs re-sourced, 16.740453m)",
-  "range": {
-    "low": 23.32,
-    "base": 28.3,
-    "high": 31.19
+ "code": "GIHD",
+ "name_ar": "الغربية الإسلامية للتنمية العمرانية (تعمير)",
+ "status": "range",
+ "price": 52.99,
+ "basis": "peer P/E q1 7.8355 / median 9.508 / q3 10.4815 (6 listed developers, feed 1 Dec, OBRI 26 Nov), TTM EPS 2.9761 (FY25 5.549285m + 9M26 15.481901m - 9M25 4.290733m = 16.740453m on 5.625m shares)",
+ "review_status": "PASS (market reviewer 03:17; basis revised 11 Dec 2026: TTM legs re-sourced, 16.740453m)",
+ "range": {
+  "low": 23.32,
+  "base": 28.3,
+  "high": 31.19
+ },
+ "width_pct": 33.7,
+ "width_definition": "high/low - 1",
+ "price_marker": "above",
+ "above_range_flag": true,
+ "above_range_pct": 69.9,
+ "below_range_pct": null,
+ "no_range_reason_ar": null,
+ "reference_only": null,
+ "headline_ar": "السعر 52.99 (31 ديسمبر 2026) فوق النطاق التقريبي (23.32 إلى 31.19) بحوالي 69.9%.",
+ "method_ar": "الطريقة: مكرر الربحية من 7.8355 لـ 10.4815 مرة (الربع الأول 7.84 والوسيط 9.51 والربع الأعلى 10.48 من 6 شركات تطوير عقاري) على ربح السهم 2.9760 جنيه لآخر 12 شهر، وده حساب مش توقع.",
+ "lines_ar": [
+  "الغربية الإسلامية للتنمية العمرانية (تعمير) شركة تطوير عمراني صغيرة، رأس مالها 5.625 مليون سهم بس. إيراد المبيعات العقارية 19.4 مليون جنيه في 9 شهور 2026 مقابل 6.2 مليون (زيادة 213%)، ومجمل الربح 14.7 مليون بهامش 76%.",
+  "صافي الربح 15.481901 مليون جنيه مقابل 4.290733 مليون في نفس الفترة من 2025 (زيادة 261%)، من قائمة الدخل في قوائم 9 شهور 2026 (صفحة 2 المطبوعة = صفحة 6 من 29). الضريبة المخصومة 0.3 مليون بس على ربح قبل الضريبة 15.8 مليون (حوالي 2%) من غير توضيح في الملاحظات.",
+  "ربح آخر 12 شهر = 5.549285 (سنة 2025، من القوائم المدققة) زائد 15.481901 (9 شهور 2026) ناقص 4.290733 (9 شهور 2025) = 16.740453 مليون جنيه، على 5,625,000 سهم = 2.9761 جنيه للسهم. حقوق الملكية 63.4 مليون = 11.27 جنيه للسهم.",
+  "السعر 52.99 يعني حوالي 17.8 مرة الربح.",
+  "الشركات اللي قارنّا بيها (مكرر الربحية، 31 ديسمبر 2026): مدينة مصر (MASR) 4.256، سوديك (OCDI) 7.429، زهراء المعادي (ZMID) 9.055، بايونيرز بروبرتيز (PRDC) 9.961، العبور للاستثمار العقاري (OBRI) 10.655 (سعر 31 ديسمبر 2026)، يوتوبيا (UTOP) 20.519 (إقفال 9 ديسمبر 79.2 على ربح السهم 3.8574 محوّل لسنة).",
+  "النطاق 23.32 لـ 31.19، والسعر 52.99 فوق الطرف الأعلى بحوالي 69.9%.",
+  "عرض النطاق 33.7% من أوله لآخره. السهم قليل التداول (5.6 مليون سهم بس)، والشركة زودت أذون الخزانة من 14.8 لـ27.2 مليون، والتدفق التشغيلي 11.8 مليون."
+ ],
+ "confidence_ar": "ثقة ضعيفة: الشركة صغيرة جدا وقليلة التداول، والربح قفز 261% في سنة، والضريبة 2% بس من غير توضيح، والشركات المقارنة 6 بس. بيانات الأقران بتاريخ 31/12/2026.",
+ "confidence_level": "weak",
+ "sources": [
+  {
+   "label": "قوائم 9 شهور 30 سبتمبر 2026 (فحص محدود)",
+   "url": "https://foudalens.com/disclosures/GIHD.CA/financial_statement/2026-11-10_297254_1.pdf",
+   "date": "2026-11-10",
+   "kind": "statement set"
   },
-  "width_pct": 33.7,
-  "width_definition": "high/low - 1",
-  "price_marker": "above",
-  "above_range_flag": true,
-  "above_range_pct": 69.9,
-  "below_range_pct": null,
-  "no_range_reason_ar": null,
-  "reference_only": null,
-  "headline_ar": "السعر 52.99 (31 ديسمبر 2026) فوق النطاق التقريبي (23.32 إلى 31.19) بحوالي 69.9%.",
-  "method_ar": "الطريقة: مكرر الربحية من 7.8355 لـ 10.4815 مرة (الربع الأول 7.84 والوسيط 9.51 والربع الأعلى 10.48 من 6 شركات تطوير عقاري) على ربح السهم 2.9760 جنيه لآخر 12 شهر، وده حساب مش توقع.",
-  "lines_ar": [
-    "الغربية الإسلامية للتنمية العمرانية (تعمير) شركة تطوير عمراني صغيرة، رأس مالها 5.625 مليون سهم بس. إيراد المبيعات العقارية 19.4 مليون جنيه في 9 شهور 2026 مقابل 6.2 مليون (زيادة 213%)، ومجمل الربح 14.7 مليون بهامش 76%.",
-    "صافي الربح 15.481901 مليون جنيه مقابل 4.290733 مليون في نفس الفترة من 2025 (زيادة 261%)، من قائمة الدخل في قوائم 9 شهور 2026 (صفحة 2 المطبوعة = صفحة 6 من 29). الضريبة المخصومة 0.3 مليون بس على ربح قبل الضريبة 15.8 مليون (حوالي 2%) من غير توضيح في الملاحظات.",
-    "ربح آخر 12 شهر = 5.549285 (سنة 2025، من القوائم المدققة) زائد 15.481901 (9 شهور 2026) ناقص 4.290733 (9 شهور 2025) = 16.740453 مليون جنيه، على 5,625,000 سهم = 2.9761 جنيه للسهم. حقوق الملكية 63.4 مليون = 11.27 جنيه للسهم.",
-    "السعر 52.99 يعني حوالي 17.8 مرة الربح.",
-    "الشركات اللي قارنّا بيها (مكرر الربحية، 31 ديسمبر 2026): مدينة مصر (MASR) 4.256، سوديك (OCDI) 7.429، زهراء المعادي (ZMID) 9.055، بايونيرز بروبرتيز (PRDC) 9.961، العبور للاستثمار العقاري (OBRI) 10.655 (سعر 31 ديسمبر 2026)، يوتوبيا (UTOP) 20.519 (إقفال 9 ديسمبر 79.2 على ربح السهم 3.8574 محوّل لسنة).",
-    "النطاق 23.32 لـ 31.19، والسعر 52.99 فوق الطرف الأعلى بحوالي 69.9%.",
-    "عرض النطاق 33.7% من أوله لآخره. السهم قليل التداول (5.6 مليون سهم بس)، والشركة زودت أذون الخزانة من 14.8 لـ27.2 مليون، والتدفق التشغيلي 11.8 مليون."
-  ],
-  "confidence_ar": "ثقة ضعيفة: الشركة صغيرة جدا وقليلة التداول، والربح قفز 261% في سنة، والضريبة 2% بس من غير توضيح، والشركات المقارنة 6 بس. بيانات الأقران بتاريخ 31/12/2026.",
-  "confidence_level": "weak",
-  "sources": [
-    {
-      "label": "قوائم 9 شهور 30 سبتمبر 2026 (فحص محدود)",
-      "url": "https://foudalens.com/disclosures/GIHD.CA/financial_statement/2026-11-10_297254_1.pdf",
-      "date": "2026-11-10",
-      "kind": "statement set"
-    },
-    {
-      "label": "قوائم السنة المالية 2025 المدققة، موقع الشركة (تقرير مراقب غير متحفظ، 26 فبراير 2026)",
-      "url": "https://islamicgharbia.com/wp-content/uploads/2026/10/%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%A6%D9%85-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D9%81%D9%8A-2025.pdf",
-      "date": "2026-02-26",
-      "kind": "statement set"
-    },
-    {
-      "label": "أسعار ومضاعفات شركات المقارنة (TradingView scan، 1 ديسمبر 2026)",
-      "url": "https://scanner.tradingview.com/egypt/scan",
-      "date": "2026-12-01",
-      "kind": "vendor"
-    }
-  ],
-  "open_caveats": [
-    "5.625 مليون سهم بس والسهم قليل التداول",
-    "الربح قفز 261% والضريبة 2% بس من غير توضيح",
-    "الشركات المقارنة 6 شركات تطوير عقاري",
-    "أذون خزانة 27.2 مليون من أصول صغيرة"
-  ],
-  "tier": 2,
-  "as_of": "2026-12-31",
-  "price_date": "2026-12-31",
-  "eps": {
-    "main": 2.9761,
-    "basis": "آخر 12 شهر: 5.549285 مليون (سنة 2025، مدققة) زائد 15.481901 مليون (9 شهور 2026) ناقص 4.290733 مليون (9 شهور 2025) = 16.740453 مليون على 5,625,000 سهم = 2.9761 جنيه للسهم",
-    "shares": 5625000,
-    "shares_status": "5,625,000 سهم (حقوق الملكية 63.4 مليون = 11.27 جنيه للسهم)",
-    "attributable_status": "قوائم مستقلة، مفيش حقوق أقلية",
-    "legs": [
-      {
-        "name": "9M2026",
-        "profit_m": 15.481901,
-        "source_kind": "statement set",
-        "source_url": "https://foudalens.com/disclosures/GIHD.CA/financial_statement/2026-11-10_297254_1.pdf",
-        "period_from": "2026-01-01",
-        "period_to": "2026-09-30",
-        "verified": true,
-        "source_note": "interim standalone statements for the nine months ended 30 September 2026, lodged 10 November 2026 with limited review; income statement, printed page 2 = PDF page 6 of 29: net profit for the period EGP 15,481,901, no non-controlling interest line. Read as an image from an Arabic scan. The URL this card carried before today (…/2026-11-10_297899_1.pdf) returns 404; this is the file that resolves."
-      },
-      {
-        "name": "9M2025",
-        "profit_m": 4.290733,
-        "source_kind": "statement set",
-        "source_url": "https://foudalens.com/disclosures/GIHD.CA/financial_statement/2026-11-10_297254_1.pdf",
-        "period_from": "2025-01-01",
-        "period_to": "2025-09-30",
-        "verified": true,
-        "source_note": "comparative column of the same interim filing, same PDF page 6: EGP 4,290,733 for the nine months ended 30 September 2025."
-      },
-      {
-        "name": "FY2025",
-        "profit_m": 5.549285,
-        "source_kind": "statement set",
-        "source_url": "https://islamicgharbia.com/wp-content/uploads/2026/10/%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%A6%D9%85-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D9%81%D9%8A-2025.pdf",
-        "period_from": "2025-01-01",
-        "period_to": "2025-12-31",
-        "verified": true,
-        "source_note": "audited standalone statements for the year ended 31 December 2025 with the auditor's report, published on the issuer's own site and not on the exchange: income statement, printed page 2 = PDF page 6 of 31: net profit for the year EGP 5,549,285 against EGP 1,993,418 in 2024, weighted average shares 5,625,000, EPS 0.99. Auditor El-Maazawy, unqualified opinion signed Cairo 26 February 2026 (PDF pages 3-4). The EGX-hosted copy of the 1 March 2026 results filing was not reachable on 11 December 2026, so this leg rests on the issuer's copy of the audited set. Read as an image from an Arabic scan."
-      }
-    ]
+  {
+   "label": "قوائم السنة المالية 2025 المدققة، موقع الشركة (تقرير مراقب غير متحفظ، 26 فبراير 2026)",
+   "url": "https://islamicgharbia.com/wp-content/uploads/2026/10/%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%A6%D9%85-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D9%81%D9%8A-2025.pdf",
+   "date": "2026-02-26",
+   "kind": "statement set"
   },
-  "multiples": {
-    "low": 7.8355,
-    "base": 9.508,
-    "high": 10.4815,
-    "median": 9.508,
-    "q1": 7.8355,
-    "q3": 10.4815,
-    "labels": "الربع الأول 7.84 والوسيط 9.51 والربع الأعلى 10.48 مرة من 6 شركات تطوير عقاري"
+  {
+   "label": "أسعار ومضاعفات شركات المقارنة (TradingView scan، 1 ديسمبر 2026)",
+   "url": "https://scanner.tradingview.com/egypt/scan",
+   "date": "2026-12-01",
+   "kind": "vendor"
+  }
+ ],
+ "open_caveats": [
+  "5.625 مليون سهم بس والسهم قليل التداول",
+  "الربح قفز 261% والضريبة 2% بس من غير توضيح",
+  "الشركات المقارنة 6 شركات تطوير عقاري",
+  "أذون خزانة 27.2 مليون من أصول صغيرة"
+ ],
+ "tier": 2,
+ "as_of": "2026-12-31",
+ "price_date": "2026-12-31",
+ "eps": {
+  "main": 2.9761,
+  "basis": "آخر 12 شهر: 5.549285 مليون (سنة 2025، مدققة) زائد 15.481901 مليون (9 شهور 2026) ناقص 4.290733 مليون (9 شهور 2025) = 16.740453 مليون على 5,625,000 سهم = 2.9761 جنيه للسهم",
+  "shares": 5625000,
+  "shares_status": "5,625,000 سهم (حقوق الملكية 63.4 مليون = 11.27 جنيه للسهم)",
+  "attributable_status": "قوائم مستقلة، مفيش حقوق أقلية",
+  "legs": [
+   {
+    "name": "9M2026",
+    "profit_m": 15.481901,
+    "source_kind": "statement set",
+    "source_url": "https://foudalens.com/disclosures/GIHD.CA/financial_statement/2026-11-10_297254_1.pdf",
+    "period_from": "2026-01-01",
+    "period_to": "2026-09-30",
+    "verified": true,
+    "source_note": "interim standalone statements for the nine months ended 30 September 2026, lodged 10 November 2026 with limited review; income statement, printed page 2 = PDF page 6 of 29: net profit for the period EGP 15,481,901, no non-controlling interest line. Read as an image from an Arabic scan. The URL this card carried before today (…/2026-11-10_297899_1.pdf) returns 404; this is the file that resolves."
+   },
+   {
+    "name": "9M2025",
+    "profit_m": 4.290733,
+    "source_kind": "statement set",
+    "source_url": "https://foudalens.com/disclosures/GIHD.CA/financial_statement/2026-11-10_297254_1.pdf",
+    "period_from": "2025-01-01",
+    "period_to": "2025-09-30",
+    "verified": true,
+    "source_note": "comparative column of the same interim filing, same PDF page 6: EGP 4,290,733 for the nine months ended 30 September 2025."
+   },
+   {
+    "name": "FY2025",
+    "profit_m": 5.549285,
+    "source_kind": "statement set",
+    "source_url": "https://islamicgharbia.com/wp-content/uploads/2026/10/%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%A6%D9%85-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D9%81%D9%8A-2025.pdf",
+    "period_from": "2025-01-01",
+    "period_to": "2025-12-31",
+    "verified": true,
+    "source_note": "audited standalone statements for the year ended 31 December 2025 with the auditor's report, published on the issuer's own site and not on the exchange: income statement, printed page 2 = PDF page 6 of 31: net profit for the year EGP 5,549,285 against EGP 1,993,418 in 2024, weighted average shares 5,625,000, EPS 0.99. Auditor El-Maazawy, unqualified opinion signed Cairo 26 February 2026 (PDF pages 3-4). The EGX-hosted copy of the 1 March 2026 results filing was not reachable on 11 December 2026, so this leg rests on the issuer's copy of the audited set. Read as an image from an Arabic scan."
+   }
+  ]
+ },
+ "multiples": {
+  "low": 7.8355,
+  "base": 9.508,
+  "high": 10.4815,
+  "median": 9.508,
+  "q1": 7.8355,
+  "q3": 10.4815,
+  "labels": "الربع الأول 7.84 والوسيط 9.51 والربع الأعلى 10.48 مرة من 6 شركات تطوير عقاري"
+ },
+ "peers": [
+  {
+   "code": "MASR",
+   "name_ar": "مدينة مصر للإسكان والتعمير",
+   "pe": 4.256,
+   "pb": null,
+   "value": 4.256,
+   "price": 6.12,
+   "date": "2026-12-31",
+   "source": "feed (TradingView scan)"
   },
-  "peers": [
-    {
-      "code": "MASR",
-      "name_ar": "مدينة مصر للإسكان والتعمير",
-      "pe": 4.256,
-      "pb": null,
-      "value": 4.256,
-      "price": 6.12,
-      "date": "2026-12-31",
-      "source": "feed (TradingView scan)"
-    },
-    {
-      "code": "OCDI",
-      "name_ar": "سوديك",
-      "pe": 7.429,
-      "pb": null,
-      "value": 7.429,
-      "price": 23.14,
-      "date": "2026-12-31",
-      "source": "feed (TradingView scan)"
-    },
-    {
-      "code": "ZMID",
-      "name_ar": "زهراء المعادي للاستثمار والتعمير",
-      "pe": 9.055,
-      "pb": null,
-      "value": 9.055,
-      "price": 6.24,
-      "date": "2026-12-31",
-      "source": "feed (TradingView scan)"
-    },
-    {
-      "code": "PRDC",
-      "name_ar": "بايونيرز بروبرتيز للتنمية العمرانية (بي ار اي جروب)",
-      "pe": 9.961,
-      "pb": null,
-      "value": 9.961,
-      "price": 6.36,
-      "date": "2026-12-31",
-      "source": "feed (TradingView scan)"
-    },
-    {
-      "code": "OBRI",
-      "name_ar": "العبور للاستثمار العقاري",
-      "pe": 10.655,
-      "pb": null,
-      "value": 10.655,
-      "price": 21.9,
-      "date": "2026-12-31",
-      "source": "feed (TradingView scan)"
-    },
-    {
-      "code": "UTOP",
-      "name_ar": "يوتوبيا للاستثمار العقاري والسياحي",
-      "pe": 20.519,
-      "pb": null,
-      "value": 20.519,
-      "price": 79.15,
-      "date": "2026-12-31",
-      "source": "كارت يوتوبيا: إقفال 1 ديسمبر 80.6 على ربح السهم 3.8574 (9 شهور في 4 على 3) = 20.895 مرة"
-    }
-  ],
-  "peer_stats": {
-    "n": 6,
-    "median": 9.508,
-    "q3": 10.4815,
-    "q1": 7.8355,
-    "quartile_method": "interpolated (index = p*(n-1))",
-    "note": "6 شركات تطوير عقاري في مصر، كلها رابحة وبمكرر ربحية سليم (إقفال 1 ديسمبر 2026، وOBRI 26 نوفمبر 2026).",
-    "median_definition": "كلمة الوسيط في الكارت ده معناها وسيط مجموعة الشركات المقارنة اللي في الكارت نفسه، مش وسيط السوق ولا وسيط قطاع تاني، ولو عدد الشركات زوجي الوسيط هو متوسط الرقمين اللي في النص."
+  {
+   "code": "OCDI",
+   "name_ar": "سوديك",
+   "pe": 7.429,
+   "pb": null,
+   "value": 7.429,
+   "price": 23.14,
+   "date": "2026-12-31",
+   "source": "feed (TradingView scan)"
   },
-  "base_date": "2026-11-26",
-  "mult_date": "2026-12-31"
+  {
+   "code": "ZMID",
+   "name_ar": "زهراء المعادي للاستثمار والتعمير",
+   "pe": 9.055,
+   "pb": null,
+   "value": 9.055,
+   "price": 6.24,
+   "date": "2026-12-31",
+   "source": "feed (TradingView scan)"
+  },
+  {
+   "code": "PRDC",
+   "name_ar": "بايونيرز بروبرتيز للتنمية العمرانية (بي ار اي جروب)",
+   "pe": 9.961,
+   "pb": null,
+   "value": 9.961,
+   "price": 6.36,
+   "date": "2026-12-31",
+   "source": "feed (TradingView scan)"
+  },
+  {
+   "code": "OBRI",
+   "name_ar": "العبور للاستثمار العقاري",
+   "pe": 10.655,
+   "pb": null,
+   "value": 10.655,
+   "price": 21.9,
+   "date": "2026-12-31",
+   "source": "feed (TradingView scan)"
+  },
+  {
+   "code": "UTOP",
+   "name_ar": "يوتوبيا للاستثمار العقاري والسياحي",
+   "pe": 20.519,
+   "pb": null,
+   "value": 20.519,
+   "price": 79.15,
+   "date": "2026-12-31",
+   "source": "كارت يوتوبيا: إقفال 1 ديسمبر 80.6 على ربح السهم 3.8574 (9 شهور في 4 على 3) = 20.895 مرة"
+  }
+ ],
+ "peer_stats": {
+  "n": 6,
+  "median": 9.508,
+  "q3": 10.4815,
+  "q1": 7.8355,
+  "quartile_method": "interpolated (index = p*(n-1))",
+  "note": "6 شركات تطوير عقاري في مصر، كلها رابحة وبمكرر ربحية سليم (إقفال 1 ديسمبر 2026، وOBRI 26 نوفمبر 2026).",
+  "median_definition": "كلمة الوسيط في الكارت ده معناها وسيط مجموعة الشركات المقارنة اللي في الكارت نفسه، مش وسيط السوق ولا وسيط قطاع تاني، ولو عدد الشركات زوجي الوسيط هو متوسط الرقمين اللي في النص."
+ },
+ "base_date": "2026-11-26",
+ "mult_date": "2026-12-31"
 }
