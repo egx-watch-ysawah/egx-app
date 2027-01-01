@@ -1,10 +1,10 @@
 session,symbol,exit_session,fire_close,close_h5,ret_h5,bench_ret_h5,hit,source_h5,status
-2026-11-26,ACGC,2026-12-03,14.1,13.54,-3.97,1.19,0,"stockanalysis.com - last scored through 2026-12-03, unverified since 2026-12-30: the EGX30 level for 2026-11-26 is not on hand: the reachable history page starts on 30 November",scored_unverified
-2026-11-26,HRHO,2026-12-03,26.98,26.7,-1.04,1.19,0,"stockanalysis.com - last scored through 2026-12-03, unverified since 2026-12-30: the EGX30 level for 2026-11-26 is not on hand: the reachable history page starts on 30 November",scored_unverified
-2026-11-26,LCSW,2026-12-03,43.34,40.0,-7.71,1.19,0,"stockanalysis.com, and egyptgazette citing EGX - last scored through 2026-12-03, unverified since 2026-12-30: the EGX30 level for 2026-11-26 is not on hand: the reachable history page starts on 30 November",scored_unverified
+2026-11-26,ACGC,2026-12-03,14.1,13.54,-3.97,1.19,0,"stockanalysis.com closes; EGX30 2026-11-26 50311.8 -> 2026-12-03 50909.9 from egx30_history.json, scored",scored
+2026-11-26,HRHO,2026-12-03,26.98,26.7,-1.04,1.19,0,"stockanalysis.com closes; EGX30 2026-11-26 50311.8 -> 2026-12-03 50909.9 from egx30_history.json, scored",scored
+2026-11-26,LCSW,2026-12-03,43.34,40.0,-7.71,1.19,0,"stockanalysis.com closes; EGX30 2026-11-26 50311.8 -> 2026-12-03 50909.9 from egx30_history.json, scored",scored
 2026-11-26,VLMRA,2026-12-03,25.9,24.85,-4.05,1.19,0,"stockanalysis.com - last scored through 2026-12-03, unverified since 2026-12-30: no vendor carries the code today (HTTP 404); its typed close was identical to the store bar, so this row was never outside the app",scored_unverified
-2026-11-29,ELKA,2026-12-06,1.5,1.42,-5.33,0.13,0,"stockanalysis.com - last scored through 2026-12-06, unverified since 2026-12-30: the EGX30 level for 2026-11-29 is not on hand: the reachable history page starts on 30 November",scored_unverified
-2026-11-29,ORHD,2026-12-06,10.88,11.0,1.1,0.13,1,"stockanalysis.com - last scored through 2026-12-06, unverified since 2026-12-30: the EGX30 level for 2026-11-29 is not on hand: the reachable history page starts on 30 November",scored_unverified
+2026-11-29,ELKA,2026-12-06,1.5,1.42,-5.33,0.13,0,"stockanalysis.com closes; EGX30 2026-11-29 50747.0 -> 2026-12-06 50810.8 from egx30_history.json, scored",scored
+2026-11-29,ORHD,2026-12-06,10.88,11.0,1.1,0.13,1,"stockanalysis.com closes; EGX30 2026-11-29 50747.0 -> 2026-12-06 50810.8 from egx30_history.json, scored",scored
 2026-11-30,ADIB,2026-12-07,48.47,47.7,-1.59,0.34,0,"Yahoo Finance chart API ADIB.CA, fetched 2026-12-30T07:05:40+02:00 (+0.00% against the store bar 47.7)",scored
 2026-11-30,ASCM,2026-12-07,55.0,55.0,0.0,0.34,0,"Yahoo Finance chart API ASCM.CA, fetched 2026-12-30T07:05:42+02:00 (+0.00% against the store bar 55.0)",scored
 2026-11-30,DAPH,2026-12-07,92.46,86.51,-6.44,0.34,0,"Yahoo Finance chart API DAPH.CA, fetched 2026-12-30T07:05:44+02:00 (+0.00% against the store bar 86.51)",scored
