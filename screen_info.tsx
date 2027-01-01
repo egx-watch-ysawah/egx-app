@@ -44,11 +44,16 @@ export function Market() {
 // and it stands here for all of them - right today only because that stock happens to sit on the session date, wrong the
 // day it lags or drops out, on the page whose whole job is to state the app's limits. Taken from the bundle's own as_of,
 // and from the population behind it when the bundle carries none.
+// A COMPLETE CLOSE IS THE EARLIEST LAST CLOSE, NOT THE NEWEST (main, 1 January 2027). The fallback took the population's
+// newest stock date, so in the one situation it exists for - the bundle carrying no as_of - it overstated the coverage
+// the page claims: the population is complete only up to the stock that lags furthest behind, which is the minimum, and
+// the same statistic data.json's own asof_basis (last_bar_min) names. A fallback that is optimistic when the primary
+// source has failed is worse than no fallback, because that is exactly when a reader needs it to be conservative.
 const covDate = (() => {
     const asof = DATA && DATA.asof ? String(DATA.asof) : '';
     if (asof) return asof;
     const ds = Object.values(DATA && DATA.stocks ? DATA.stocks : {}).map((x: any) => String((x || {}).date || '')).filter(Boolean).sort();
-    return ds.length ? ds[ds.length - 1] : '';
+    return ds.length ? ds[0] : '';
 })();
 
 export function About() {

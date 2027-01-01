@@ -326,6 +326,12 @@ function PBCard({ code, close, date: dt, prev, snap }: { code: string; close?: n
   const sess = lastCloseDate || '';
   const ddiff = (a: string, b: string) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 864e5);
   const stale = !!sp && ['halted', 'dormant', 'thin'].includes(stx.status) && ddiff(spd, sess) > 14;
+  // THE YEAR IN THE STALE SENTENCE IS THE RANGE'S OWN, NOT A TYPED ONE (main, 1 January 2027). That sentence ended
+  // «النطاق ده من أرقام 2026» - a year someone typed - so the first card carrying a 2027 period would have named the
+  // wrong year on the one line whose job is to say the price and the range are not from the same period. The year is
+  // now taken from the date the range is computed on, the same basis date the footer below names, and when the record
+  // carries none the sentence says «قديمة» rather than inventing a year.
+  const rgYear = String(String((d && ((d as any).base_date || (d as any).mult_date || (d as any).as_of || (d as any).price_date)) || '').slice(0, 4)).replace(/[^0-9]/g, '');
   const date = dt ? String(dt).slice(0, 10) : '';
   // THE HOOK IS CALLED HERE, ABOVE THE EARLY RETURN, BECAUSE HOOKS CANNOT BE CONDITIONAL AND EVERY CARD WITH A
   // HEADLINE LEAVES THIS FUNCTION AT THE FINAL6 RETURN BELOW (main, 28 December 2026). It sat after that return, so it
@@ -440,7 +446,7 @@ function PBCard({ code, close, date: dt, prev, snap }: { code: string; close?: n
     </div>
     <div className="dc-ax"><span>{f2(lo)}</span><span>{f2(hi)}</span></div></>}
     {withholdBand ? null : hist ? <div className="dc-v">{same && !flat ? 'السعر ' + pos + (W52 === 'من أول تداول' ? ' مدى سعر من أول تداول.' : ' مدى آخر 52 أسبوع.') : (W52 === 'من أول تداول' ? 'ده مدى سعر من أول تداول.' : 'ده مدى سعر آخر 52 أسبوع.')}<span>ده مدى سعر حصل فعلا، مش تقدير للسعر العادل ولا حكم.</span></div>
-      : stale ? <div className="dc-v">آخر تداول كان يوم {dateAr(spd)}، فمش بنقارن السعر القديم بالنطاق.<span>النطاق ده من أرقام 2026، والسعر مش من نفس الفترة.</span></div>
+      : stale ? <div className="dc-v">آخر تداول كان يوم {dateAr(spd)}، فمش بنقارن السعر القديم بالنطاق.<span>النطاق ده من أرقام {rgYear || 'قديمة'}، والسعر مش من نفس الفترة.</span></div>
       : weak ? <div className="dc-v">{noConf ? 'مفيش ثقة كفاية' : 'ثقة ضعيفة جدا'}، فمش بنعرض نطاق سعر.<span>الأرقام تحت للاطلاع بس، ومنقارنش بيها السعر ولا بنقول حكم.</span></div>
       : far ? <div className="dc-v">السعر بعيد جدا عن نطاق المقارنة، فمش بنعرض النطاق.<span>الأرقام تحت للاطلاع بس، ومفيش حكم.</span></div>
       : hiPb ? <div className="dc-v">السعر بيساوي <N v={d.own_pb_at_price} /> مرة القيمة الدفترية للسهم، ودي نسبة عالية جدا، فمش بنعرض نطاق.<span>الشركة ما وضحتش سبب النسبة دي، ومفيش حكم.</span></div>

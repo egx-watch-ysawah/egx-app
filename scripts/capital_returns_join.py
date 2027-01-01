@@ -401,7 +401,9 @@ def main():
                 # THE SAME RULE AS THE FILL PATH: a record somebody took a figure off must not be repaired back to life. KORA's
                 # base was removed because the page does not support it, and the repair path put it straight back - the second
                 # time today that a repair mechanism undid a removal.
-                if isinstance(_v2, (int, float)) and not _repro_old and _repro_new \
+                # REPAIR IS FOR A PAIR THAT EXISTS AND IS WRONG. A record with no pair at all is a FILL, which is a different
+                # operation with its own guard, and routing it here changed what the fixture suite calls a fill.
+                if isinstance(_v2, (int, float)) and _x2.get('base') is not None and not _repro_old and _repro_new \
                         and not (rec.get('source') or {}).get('unverified_at'):
                     repaired.append({'code': code, 'manifest': mpath, 'value': _v2,
                                      'old_base': _x2.get('base'), 'new_base': _b2})
