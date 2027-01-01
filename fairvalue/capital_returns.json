@@ -4195,7 +4195,9 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:17:46"
+   "filled_at": "2027-01-01T11:17:46",
+   "unverified_at": "2027-01-01T11:29:00",
+   "unverified_reason": "denominator 2,474,078,980 is not supported by the page: the current period is the RIGHT column, total assets read twice are 7,341,842,214 right and 6,663,003,889 left against the record 7,341,842,419 and 6,263,003,889, and the liability rows do not match their labels so the current-liabilities row is unsettled. If that row is 798,529,904 rather than 4,867,763,439 the base is 6,543,312,310 and the recorded denominator is out by a factor of 2.6."
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4204,9 +4206,7 @@
   "roce": {
    "value": 11.99,
    "reason_ar": "",
-   "numerator": 296556726,
-   "base": 2474078980,
-   "prior": 20.77
+   "note_ar": "النسبة موقوفة: المقام ٢٬٤٧٤٬٠٧٨٬٩٨٠ مش مدعوم بالصفحة. الهيدر بيحط الفترة الحالية في العمود اليمين، وإجمالي الأصول اتقري مرتين: ٧٬٣٤١٬٨٤٢٬٢١٤ يمين و٦٬٦٦٣٬٠٠٣٬٨٨٩ شمال، والسجل كان فيه ٧٬٣٤١٬٨٤٢٬٤١٩ و٦٬٢٦٣٬٠٠٣٬٨٨٩. وكمان ترتيب صفوف الالتزامات مش متطابق مع العناوين، فمش محسوم أي صف هو الالتزامات المتداولة. لو الصف ٧٩٨٬٥٢٩٬٩٠٤ مش ٤٬٨٦٧٬٧٦٣٬٤٣٩، رأس المال المستخدم يبقى ٦٬٥٤٣٬٣١٢٬٣١٠ والمقام الحالي غلط ٢٫٦ مرة."
   },
   "fcf": {
    "value": -61429540,
