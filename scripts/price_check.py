@@ -19,7 +19,28 @@ root = sys.argv[1]
 only = set(a for a in sys.argv[2:] if not a.startswith('-'))
 VERBOSE = '-v' in sys.argv or '--verbose' in sys.argv
 INP = (json.load(open(os.path.join(root, 'fairvalue/inputs.json')))['rows'] or {})
-fails, checked, claims_n, notes = [], 0, 0, []
+fails, checked, claims_n, notes, in_sentence = [], 0, 0, [], []
+
+# A BASE STATED IN THE SENTENCE IS A BASE THE READER CAN CHECK (1 January 2027). CANA prints «الربح السنوي التقريبي (9 شهور في
+# 4 على 3) حوالي 7.6 مليار، يعني السعر حوالي 4.0 مرة الربح»: the base is the annual profit in the sentence over the share count
+# on the card, and 30.39 / (7.6bn / 1.0bn) = 4.00. The scanner looks for an eps field and called the figure unverified, which was
+# then printed as "unread" - a word that says the reader cannot see a base when the reader can, and that hid the two figures
+# which are actually wrong. So: try the sentence's own figure first, and call it unverifiable only when that fails too.
+def base_in_sentence(c, d, P):
+    if c.get('kind') != 'pe_x': return None
+    sent = str(c.get('sent') or '')
+    eps = d.get('eps') if isinstance(d.get('eps'), dict) else {}
+    shares = eps.get('shares')
+    if not isinstance(shares, (int, float)) or shares <= 0: return None
+    try: lit = float(str(c['lit']).replace(',', '').replace('٫', '.'))
+    except ValueError: return None
+    for m in re.finditer(r'(\d[\d,٬]*(?:[.٫]\d+)?)\s*(مليار|مليون)', sent):
+        try: v = float(m.group(1).replace(',', '').replace('٬', '').replace('٫', '.'))
+        except ValueError: continue
+        v = v * (1e9 if m.group(2) == 'مليار' else 1e6)
+        b = v / shares
+        if b > 0 and abs(P / b - lit) <= max(0.05, 0.005 * lit): return (v, b)
+    return None
 for p in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.json'))):
     code = os.path.basename(p)[:-5]
     if only and code not in only: continue
@@ -36,7 +57,14 @@ for p in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.jso
     for c in claims:
         if c.get('status') == 'ok': continue
         if c.get('status') == 'unverified':  # ps.scan's word for it; printed as unread, which is what it means
-            notes.append('%s %s %s (no base on the card)' % (c['field'], c['kind'], c['lit'])); continue
+            # THE CODE BELONGS ON THIS LINE (1 January 2027). It printed the field, the kind and the literal and not
+            # the card, so the one output this check exists to produce - which number is unread and where - could not be
+            # acted on without re-running the scan by hand. A check whose output does not name its object is a check
+            # nobody can fix from.
+            sb = base_in_sentence(c, d, P)
+            if sb:
+                in_sentence.append('%s %s %s %s (base printed in the sentence: %.4g)' % (code, c['field'], c['kind'], c['lit'], sb[0])); continue
+            notes.append('%s %s %s %s (checker cannot verify: no base on the card and none printed in the sentence)' % (code, c['field'], c['kind'], c['lit'])); continue
         bad.append('%s %s prints %s, this price gives %s' % (c['field'], c['kind'], c['lit'],
                    ('%.4g' % c['expected']) if c.get('expected') is not None else '?'))
     bad += problems
@@ -74,6 +102,7 @@ for p in sorted(glob.glob(os.path.join(root, 'studies_rest/studies_rest/pb/*.jso
         print('FAIL', code, '; '.join(bad[:6]))
     elif VERBOSE:
         print('ok  ', code, len(claims), 'price-derived numbers')
-for n in notes: print('INFO unread:', n)
-print('checked %d cards, %d price-derived numbers, FAIL %d, unread %d' % (checked, claims_n, len(fails), len(notes)))
+for n in in_sentence: print('INFO verified in sentence:', n)
+for n in notes: print('INFO checker cannot verify:', n)
+print('checked %d cards, %d price-derived numbers, FAIL %d, checker cannot verify %d, verified in sentence %d' % (checked, claims_n, len(fails), len(notes), len(in_sentence)))
 sys.exit(1 if fails else 0)
