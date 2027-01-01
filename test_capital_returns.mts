@@ -17,7 +17,7 @@ const ADCI = {
   fcf: { value: -91813773, ocf: -56583215, capex: 35230607, prior: -401000 },
 };
 const AMPI = {
-  code: 'AMPI', basis: 'standalone', period: '9M to 30 Sep 2026',
+  code: 'AMPI', basis: 'standalone', period: '9M to 30 Sep 2026', unit: 'EGP',
   roce: { value: -33.4, prior: -33.7, operating_profit: -3877675, capital_employed: 11617440, line: '(خسائر) النشاط' },
   fcf: { value: -2471693, ocf: -477965, capex: 1993728, note: 'capital spending is 360,900 of property, plant and equipment plus 1,632,828 of intangibles' },
   warning: 'auditor\'s report carries a going-concern qualification: accumulated losses of 27,022,165 exceed half of share capital',

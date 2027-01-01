@@ -118,6 +118,12 @@ const MISSING_AR: Record<'roce' | 'fcf', string> = {
 // A REFUSAL ABOUT THE UNIT IS A DIFFERENT REFUSAL from one about a missing line (main, 28 December 2026), and the
 // chip says which: a record marks it with unit_refused, or its reason names the unit.
 const UNIT_REFUSED_AR = 'الوحدة في القوائم مش مقروءة';
+// A CASH AMOUNT WITHOUT ITS SCALE IS A LIE TOLD WITH FULL CONFIDENCE (main, 1 January 2027). Nine records carry no unit
+// at all, three of them with a free-cash-flow figure, and unitAr returns '' for those, so the number printed bare: AMES
+// at -669,945 reads the same as a code whose statement is in thousands. The scale is not inferable from the size of the
+// figure - that inference is the thousand-fold error - so a record whose scale was never established prints this
+// instead of the number, until the read that establishes it lands.
+const SCALE_UNSET_AR = 'المقياس غير مثبت';
 function Refusal({ reason, limb, unitRefused }: { reason?: string; limb: 'roce' | 'fcf'; unitRefused?: boolean }) {
   const ar = arOnly(reason);
   const generic = unitRefused || /وحدة/.test(ar) ? UNIT_REFUSED_AR : MISSING_AR[limb];
@@ -155,7 +161,7 @@ function Pending({ reason }: { reason?: string }) {
   return <span className="cr-refused" data-pending="1">لسه مقروءش: {reason || 'السطور اللي بيحتاجها مش متقروءة من القوائم'}</span>;
 }
 
-function FcfBar({ value, ocf, capex }: { value: number; ocf?: number | null; capex?: number | null }) {
+function FcfBar({ value, ocf, capex, unit }: { value: number; ocf?: number | null; capex?: number | null; unit?: string }) {
   const hasOcf = typeof ocf === 'number' && Number.isFinite(ocf);
   const hasCapex = typeof capex === 'number' && Number.isFinite(capex);
   const gross = (hasOcf ? Math.abs(Number(ocf)) : 0) + (hasCapex ? Math.abs(Number(capex)) : 0);
@@ -188,7 +194,7 @@ function FcfBar({ value, ocf, capex }: { value: number; ocf?: number | null; cap
       {segs.length ? <div className="cr-seg-nums">{segs.map(p => (
         <small key={p.k} dir="ltr" style={{ flex: '0 0 ' + (p.v / gross * 100).toFixed(2) + '%' }}>
           <i className="cr-seg-lab" style={{ display: 'block', fontStyle: 'normal', direction: 'rtl', color: '#b4bac4', fontSize: 11 }}>{p.k === 'ocf' ? 'التشغيل' : 'الصرف الرأسمالي'}</i>
-          {num(p.raw)}
+          {num(p.raw)}{unitAr(unit) ? ' ' + unitAr(unit) : ''}
         </small>
       ))}</div> : null}
       <span className={'cr-zero-lab ' + (neg ? 'cr-zr' : 'cr-zl')}>صفر</span>
@@ -394,16 +400,18 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
           <div className="cr-lab">التدفق النقدي الحر</div>
           <div className="cr-val">
             {fcfRefused ? <Refusal reason={fcfReason} limb="fcf" unitRefused={(fcf as any).unit_refused === true} /> : fcfPending ? <Pending reason={fcfReason} /> : (
-              <>
+              unitAr(unit) ? (
                 <Chip bad={fcfValue != null && fcfValue < 0}>
-                  <Num>{fcfValue != null ? num(fcfValue) : ''}{unitAr(unit) ? ' ' + unitAr(unit) : ''}</Num>
+                  <Num>{fcfValue != null ? num(fcfValue) : ''} {unitAr(unit)}</Num>
                 </Chip>
-              </>
+              ) : (
+                <span className="cr-refused" data-unit-unset="1">{SCALE_UNSET_AR}</span>
+              )
             )}
           </div>
           {fcfRefused || fcfPending ? null : <Arrow rec={rec} limb="fcf" />}
           {fcfRefused || fcfPending ? null : (pend ? <small className="cr-cap">منتهية {pend}.</small> : null)}
-          {fcfRefused || fcfPending ? null : <FcfBar value={fcfValue as number} ocf={fcf.ocf} capex={fcf.capex} />}
+          {fcfRefused || fcfPending || !unitAr(unit) ? null : <FcfBar value={fcfValue as number} ocf={fcf.ocf} capex={fcf.capex} unit={unit} />}
         </div>
       ) : null}
       {/* THE PROSE DRAWER IS GONE (28 December 2026). It was one arrow over a block of paragraphs: the number repeated
