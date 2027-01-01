@@ -1,0 +1,17 @@
+{
+ "note": "undefined-name errors present when this check was added, 1 January 2027; each one waits for a decision, and any name not listed here fails the check",
+ "entries": [
+  {
+   "file": "ui2026/DecisionCard.tsx",
+   "line": 175,
+   "code": "TS2304",
+   "message": "Cannot find name 'code'."
+  },
+  {
+   "file": "ui2026/DecisionCard.tsx",
+   "line": 432,
+   "code": "TS2304",
+   "message": "Cannot find name 'withholdBand'."
+  }
+ ]
+}
