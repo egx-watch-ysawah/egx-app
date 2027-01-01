@@ -475,7 +475,10 @@ def main():
                 _u = record_unit(_ro, entry)
                 _scaled = bool(_u and rec.get('unit') and 'thousand' in str(rec.get('unit')).lower()
                                and 'thousand' not in str(_u).lower())
-                if not _scaled and abs(_rf['ocf'] - _rf['capex'] - rec['fcf']['value']) <= max(1.0, abs(rec['fcf']['value']) * 0.001):
+                # THE FILL MUST PRODUCE A RECORD THAT PASSES THE GUARD, so it uses the guard's own tolerance: a fill that
+                # lands ocf and capex which do not reproduce the value to 1 part in a billion turns test_fcf_capex_sign red
+                # on the very record it just filled (GRCA was 60 out, ICFC 2 out, at 0.1 percent).
+                if not _scaled and abs(_rf['ocf'] - _rf['capex'] - rec['fcf']['value']) <= max(1.0, abs(rec['fcf']['value']) * 1e-9):
                     rec['fcf']['ocf'] = _rf['ocf']
                     rec['fcf']['capex'] = _rf['capex']
                     filled_list.append({'code': code, 'manifest': mpath, 'limb': 'fcf_work'})
@@ -618,18 +621,6 @@ def main():
                 rec.setdefault('source', {})
                 if isinstance(rec['source'], dict):
                     rec['source']['filled_at'] = datetime.datetime.now().isoformat(timespec='seconds')
-                if isinstance(record_of(entry).get('fcf'), dict) and isinstance(rec.get('fcf'), dict) \
-                        and rec['fcf'].get('value') is None:
-                    rf = record_of(entry)['fcf']
-                    if isinstance(rf.get('value'), (int, float)) and isinstance(rf.get('ocf'), (int, float)) \
-                            and isinstance(rf.get('capex'), (int, float)):
-                        rec['fcf'] = {'value': rf['value'], 'ocf': rf['ocf'], 'capex': rf['capex'],
-                                      'prior': rf.get('prior') if isinstance(rf.get('prior'), (int, float)) else None,
-                                      'reason_ar': ''}
-                        u2 = record_unit(record_of(entry), entry)
-                        if u2:
-                            rec['unit'] = u2
-                        filled['fcf'] = rf['value']
                 filled_list.append(filled)
             elif fcf is not None and isinstance(rec.get('fcf'), dict) and rec.get('fcf', {}).get('value') is not None:
                 ru, rr = unit, rec.get('unit')
@@ -637,6 +628,31 @@ def main():
                     findings.append({'code': code, 'manifest': mpath, 'why': 'unit mismatch - not the same scale',
                                      'record_unit': rr, 'reader_unit': ru,
                                      'record_fcf': rec['fcf'].get('value'), 'reader_fcf': fcf})
+
+            # A RECORD THAT HAS NEVER CARRIED A FIGURE IS EXACTLY THE CASE A FILL PATH EXISTS FOR (main, 1 January 2027, on
+            # OBRI). The cash fill used to live INSIDE the ratio-fill branch, so it only ran on a record whose ratio needed
+            # work - and OBRI, whose ratio is complete and whose cash figure is absent altogether, was reported as a
+            # disagreement instead of being filled. A record with no fcf key at all is not a disagreement about a figure;
+            # it is a figure nobody has written yet. Same guard as every other fill: the reader carries value, ocf and
+            # capex, they reproduce, and the record is not unverified. It fills an absent figure only - it never touches a
+            # record that already carries one, so the disagreement path above keeps its monopoly on changing a number.
+            _rf0 = (record_of(entry) or {}).get('fcf') if isinstance(record_of(entry), dict) else None
+            _recfcf = rec.get('fcf')
+            _absent = _recfcf is None or (isinstance(_recfcf, dict) and _recfcf.get('value') is None)
+            if (not _unverified and isinstance(_rf0, dict) and _absent
+                    and isinstance(_rf0.get('value'), (int, float)) and isinstance(_rf0.get('ocf'), (int, float))
+                    and isinstance(_rf0.get('capex'), (int, float))
+                    and abs(_rf0['value'] - (_rf0['ocf'] - _rf0['capex'])) <= max(1.0, abs(_rf0['value']) * 1e-9)):
+                u3 = record_unit(record_of(entry), entry)
+                rec['fcf'] = {'value': _rf0['value'], 'ocf': _rf0['ocf'], 'capex': _rf0['capex'],
+                              'prior': _rf0.get('prior') if isinstance(_rf0.get('prior'), (int, float)) else None,
+                              'reason_ar': ''}
+                if u3:
+                    rec['unit'] = u3
+                rec.setdefault('source', {})
+                if isinstance(rec['source'], dict):
+                    rec['source']['filled_at'] = datetime.datetime.now().isoformat(timespec='seconds')
+                filled_list.append({'code': code, 'manifest': mpath, 'limb': 'fcf_absent'})
 
     # A WITHDRAWAL IS ITS OWN EVENT (main, 1 January 2027, from SCEM): not a correction and not a disagreement. The manifest a
     # record's figures came from no longer carries the code, so the reader has disowned the figure - and a recanted number left

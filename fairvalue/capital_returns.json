@@ -2906,7 +2906,13 @@
    "pdf_sha256": "0804f811a2603327c3a5cc03a8f5720b47a21291d96df67e268bb3619803e83e",
    "text_sha256": "15ca1ce06d267b24684cf83ec4ad43ca747f45be544592b762def89b9fa6fd20",
    "roce_definition_note": null,
-   "joined_at": "2027-01-01T11:06:23"
+   "joined_at": "2027-01-01T11:06:23",
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "The record rests on the standalone set; the document's own heading or the record's notes say so."
+   },
+   "filled_at": "2027-01-01T19:52:48"
   },
   "period": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/INFI.CA/financial_statement/2026-11-02_296943_1.pdf",
@@ -2916,10 +2922,14 @@
    "reason_ar": ""
   },
   "fcf": {
-   "value": null,
+   "value": 903387,
+   "ocf": 6914359,
+   "capex": 6010972,
    "prior": null,
-   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  }
+   "reason_ar": ""
+  },
+  "basis": "standalone",
+  "unit": "EGP"
  },
  "ISPH": {
   "status": "computed",
@@ -2938,7 +2948,8 @@
     "field": "statements_period_ar",
     "quote": "قوائم مجمعة بالجنيه",
     "read_at": "2027-01-01"
-   }
+   },
+   "filled_at": "2027-01-01T19:52:48"
   },
   "period": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/ISPH.CA/financial_statement/2026-11-15_297819_1.pdf",
@@ -2948,11 +2959,14 @@
    "reason_ar": ""
   },
   "fcf": {
-   "value": null,
+   "value": -1568135572,
+   "ocf": -708060403,
+   "capex": 860075169,
    "prior": null,
-   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+   "reason_ar": ""
   },
-  "basis": "consolidated"
+  "basis": "consolidated",
+  "unit": "EGP, as printed in every column heading"
  },
  "LCSW": {
   "status": "computed",
@@ -3028,7 +3042,13 @@
    "pdf_sha256": "2770c46a7f764770a0f0b6dc24cd68d3f32caff27f9b0b3043ba2b7c051f5d61",
    "text_sha256": null,
    "roce_definition_note": null,
-   "joined_at": "2027-01-01T11:06:23"
+   "joined_at": "2027-01-01T11:06:23",
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "The record rests on the consolidated set; the document's own heading or the record's notes say so."
+   },
+   "filled_at": "2027-01-01T19:52:48"
   },
   "period": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/MMAT.CA/financial_statement/2026-11-16_298021_1.pdf",
@@ -3038,10 +3058,14 @@
    "reason_ar": ""
   },
   "fcf": {
-   "value": null,
+   "value": -1870200,
+   "ocf": -727911,
+   "capex": 1142289,
    "prior": null,
-   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  }
+   "reason_ar": ""
+  },
+  "basis": "consolidated",
+  "unit": "EGP (جنيه مصرى), as printed in each column heading"
  },
  "PHTV": {
   "status": "computed",
@@ -3338,7 +3362,8 @@
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
-  "basis": "standalone"
+  "basis": "standalone",
+  "prior_off_face": true
  },
  "EHDR": {
   "status": "computed",
@@ -3351,7 +3376,11 @@
    "source_url_provenance": null,
    "pdf_sha256": "cd1a8109bd63eba21d3bfa9fece80fb35cbe014a5dd9088ca010de393718a7b9",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "One set of statements is filed for this period and the document names no perimeter. Checked four places and none prints the word المجمعة (consolidated) or المستقلة (standalone): the cover p1, the statement of financial position header p4, the statement of cash flows header p8, and the auditor's report p2-3. So this record claims no consolidated/standalone distinction - the document does not make one - and the figures are the only set filed for the period."
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
@@ -3374,7 +3403,9 @@
    "reason_ar": ""
   },
   "unit": "EGP",
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "basis": "single set",
+  "prior_off_face": true
  },
  "EPCO": {
   "status": "computed",
@@ -3412,11 +3443,14 @@
   "fcf": {
    "value": -2083341,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 6127634,
+   "capex": 8210975
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
-  "basis": "consolidated"
+  "basis": "consolidated",
+  "prior_off_face": true
  },
  "FNAR": {
   "status": "computed",
@@ -3454,11 +3488,14 @@
   "fcf": {
    "value": -2172008,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": -518008,
+   "capex": 1654000
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
-  "basis": "standalone"
+  "basis": "standalone",
+  "prior_off_face": true
  },
  "GBCO": {
   "status": "computed",
@@ -3538,7 +3575,9 @@
   "fcf": {
    "value": -675886,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 11800595,
+   "capex": 12476481
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
@@ -3584,7 +3623,8 @@
   },
   "unit": "EGP",
   "period_range": "2026-04-01/2026-09-30",
-  "basis": "mixed"
+  "basis": "mixed",
+  "prior_off_face": true
  },
  "HDBK": {
   "status": "computed",
@@ -3626,7 +3666,11 @@
    "source_url_provenance": null,
    "pdf_sha256": "31981b1cdd939c9f07692706df058fca2cffee42b971a39bf8a902f35b29f165",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "The record rests on the consolidated set; the document's own heading or the record's notes say so."
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
@@ -3649,7 +3693,9 @@
    "reason_ar": ""
   },
   "unit": "EGP",
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "basis": "consolidated",
+  "prior_off_face": true
  },
  "IEEC": {
   "status": "computed",
@@ -3662,7 +3708,11 @@
    "source_url_provenance": null,
    "pdf_sha256": "ec09daaacefabaec10eafb57546356dd3831575ed886afb45b25a77b6fd6d6b6",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "The record rests on the consolidated set; the document's own heading or the record's notes say so."
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
@@ -3682,10 +3732,14 @@
   "fcf": {
    "value": -7528717,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": -7499503,
+   "capex": 29214
   },
   "unit": "EGP",
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "basis": "consolidated",
+  "prior_off_face": true
  },
  "ISMA": {
   "status": "computed",
@@ -3763,10 +3817,13 @@
   "fcf": {
    "value": 112083144,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 1912704579,
+   "capex": 1800621435
   },
   "unit": "EGP",
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "prior_off_face": true
  },
  "KWIN": {
   "status": "computed",
@@ -3810,7 +3867,8 @@
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
-  "basis": "consolidated"
+  "basis": "consolidated",
+  "prior_off_face": true
  },
  "LUTS": {
   "status": "computed",
@@ -3854,7 +3912,8 @@
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
-  "basis": "standalone"
+  "basis": "standalone",
+  "prior_off_face": true
  },
  "MBSC": {
   "status": "computed",
@@ -3876,7 +3935,7 @@
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:21:56"
+   "filled_at": "2027-01-01T19:52:48"
   },
   "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
@@ -3890,7 +3949,16 @@
    "prior": 38.2
   },
   "period_range": "2026-01-01/2026-09-30",
-  "basis": "consolidated"
+  "basis": "consolidated",
+  "fcf": {
+   "value": 1542068979,
+   "ocf": 1959126459,
+   "capex": 417057480,
+   "prior": 38.2,
+   "reason_ar": ""
+  },
+  "unit": "EGP",
+  "prior_off_face": true
  },
  "MEPA": {
   "status": "computed",
@@ -3903,7 +3971,11 @@
    "source_url_provenance": null,
    "pdf_sha256": "1804c08d71473c8508c49758d8863970edf65df48a21167e892257b95330809e",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "The document or the record's own words say the standalone set; the record rests on it."
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
@@ -3928,7 +4000,9 @@
    "capex": 1506091
   },
   "unit": "EGP",
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "basis": "standalone",
+  "prior_off_face": true
  },
  "MHOT": {
   "status": "computed",
@@ -3941,7 +4015,11 @@
    "source_url_provenance": null,
    "pdf_sha256": "69da9c5f7483ae9af51e3698ebf5ffaa77bdb024d8b16b5f0054efc83ccaf1f3",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "One set of statements is filed for this period and the document names no perimeter. Checked four places and none prints the word المجمعة (consolidated) or المستقلة (standalone): the cover p1, the statement of financial position header p6, the statement of cash flows header p5, and the auditor's report p3. So this record claims no consolidated/standalone distinction - the document does not make one - and the figures are the only set filed for the period."
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
@@ -3957,7 +4035,8 @@
    "numerator": 475885310,
    "base": 4469773690
   },
-  "period_range": "2026-07-01/2026-09-30"
+  "period_range": "2026-07-01/2026-09-30",
+  "basis": "single set"
  },
  "SWDY": {
   "status": "computed",
@@ -3994,7 +4073,8 @@
    "reason_ar": ""
   },
   "unit": "EGP",
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "prior_off_face": true
  },
  "TMGH": {
   "status": "computed",
@@ -4028,10 +4108,13 @@
   "fcf": {
    "value": -718928301,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 8932943280,
+   "capex": 9651871581
   },
   "unit": "EGP",
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "prior_off_face": true
  },
  "CSAG": {
   "status": "computed",
@@ -4718,7 +4801,11 @@
    "source_url_provenance": null,
    "pdf_sha256": "d7332a07b9dc471846abdaf42cd4498d3a2db29bee41c7d7aa40d62908760ff4",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "The record rests on the standalone set; the document's own heading or the record's notes say so."
+   },
    "roce_definition_note": null,
    "denom_proof": {
     "state": "owed",
@@ -4754,7 +4841,8 @@
    "capex": 5275
   },
   "unit": "EGP thousands",
-  "period_note": "settled 1 January 2027 from the document, not the page: the auditor's limited-review report on page 3 of 27 of https://foudalens.com/disclosures/MICH.CA/financial_statement/2026-11-15_297682_1.pdf states «...وقائمة الدخل وقائمة الدخل الشامل وكذا قائمتي التغير في حقوق الملكية والتدفقات النقدية عن الثلاثة أشهر المنتهية في ذلك التاريخ», so the income statement and the cash flows cover THREE months to 30 September 2026. The record had carried the 9M its page names, and the page was the wrong side."
+  "period_note": "settled 1 January 2027 from the document, not the page: the auditor's limited-review report on page 3 of 27 of https://foudalens.com/disclosures/MICH.CA/financial_statement/2026-11-15_297682_1.pdf states «...وقائمة الدخل وقائمة الدخل الشامل وكذا قائمتي التغير في حقوق الملكية والتدفقات النقدية عن الثلاثة أشهر المنتهية في ذلك التاريخ», so the income statement and the cash flows cover THREE months to 30 September 2026. The record had carried the 9M its page names, and the page was the wrong side.",
+  "basis": "standalone"
  },
  "MPCI": {
   "status": "computed",
@@ -4767,7 +4855,11 @@
    "source_url_provenance": null,
    "pdf_sha256": "afffc833460162f79e01a89f411b97647ed385fa122506abf92b8e9e165f7cf7",
    "text_sha256": "5ec8c7d310b61a40987cf325385bfc2b4569c9c4fdbc2abd236fc3abeaa67a73",
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "The record rests on the standalone set; the document's own heading or the record's notes say so."
+   },
    "roce_definition_note": null,
    "denom_proof": {
     "state": "owed",
@@ -4775,7 +4867,7 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:42:09",
+   "filled_at": "2027-01-01T19:52:48",
    "corrected_at": "2027-01-01T11:41:30",
    "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
@@ -4788,7 +4880,16 @@
    "reason_ar": "",
    "value_previous": 16.67,
    "base": 965844425.0
-  }
+  },
+  "basis": "standalone",
+  "fcf": {
+   "value": 234571086,
+   "ocf": 246274337,
+   "capex": 11703251,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
  },
  "MTIE": {
   "status": "computed",
@@ -4867,7 +4968,7 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:17:46",
+   "filled_at": "2027-01-01T19:52:48",
    "prior_held_at": "2027-01-01T11:29:30",
    "corrected_at": "2027-01-01T11:41:30",
    "corrected_by": "fairvalue/statement_reader_manifest_r3.json",
@@ -4878,19 +4979,26 @@
   "statement_source": "https://foudalens.com/disclosures/OBRI.CA/financial_statement/2026-11-15_297624_1.pdf",
   "statement_date": null,
   "roce": {
-   "value": 13.28,
-   "reason_ar": "",
+   "value": 11.01,
    "numerator": 42045249,
-   "base": 316693008.5,
-   "prior_held": 11.67,
-   "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها.",
-   "value_previous": 11.04,
-   "base_previous": 380922782,
+   "base": 381962782,
+   "reason_ar": "",
+   "value_previous": 13.28,
    "numerator_previous": 42045249,
-   "base_basis": "average of opening and closing capital employed (app-wide convention)"
+   "base_previous": 316693008.5,
+   "base_basis": "closing capital employed, 30 September 2026 - the filing carries no 1 January 2026 balance sheet, so no average is available from it",
+   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها.",
+   "prior_unverified": true
   },
-  "basis": "consolidated"
+  "basis": "consolidated",
+  "fcf": {
+   "value": 139517496,
+   "ocf": 142642468,
+   "capex": 3124972,
+   "prior": null,
+   "reason_ar": ""
+  },
+  "unit": "EGP"
  },
  "OIH": {
   "status": "computed",
@@ -5246,7 +5354,11 @@
    "source_url_provenance": null,
    "pdf_sha256": "3ea4da389e989801726d47f50856f460f7caffcfe8778a781fa5c1978516daff",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "One set of statements is filed for this period and the document names no perimeter. Checked four places and none prints the word المجمعة (consolidated) or المستقلة (standalone): the cover p1, the statement of financial position header p4, the statement of cash flows header p7, and the auditor's report p2-3. So this record claims no consolidated/standalone distinction - the document does not make one - and the figures are the only set filed for the period."
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "value_converted": null,
@@ -5264,9 +5376,12 @@
   "fcf": {
    "value": 2768130,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "ocf": 2874034,
+   "capex": 105904
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "basis": "single set"
  },
  "RUBX": {
   "status": "computed",
@@ -5470,5 +5585,1067 @@
    "capex": 2803410484
   },
   "unit": "EGP"
+ },
+ "CIRA": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "CIRA",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/CIRA.CA/financial_statement/2026-07-21_291732_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "f65683a09ebf52efd0126df83593b525f7ec879ef0fc7caf2763f9afb02f0e85",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "9M to 31 May 2026 (1 Sep 2025 - 31 May 2026)",
+  "period_ar": "9M to 31 May 2026 (1 Sep 2025 - 31 May 2026)",
+  "statement_source": "https://foudalens.com/disclosures/CIRA.CA/financial_statement/2026-07-21_291732_1.pdf",
+  "statement_date": "2026-05-31",
+  "basis": "consolidated",
+  "name": "القاهرة للاستثمار والتنمية العقارية (سيرا للتعليم - CIRA Education)",
+  "roce": {
+   "value": 32.54,
+   "reason_ar": "",
+   "numerator": 2247254034,
+   "base": 6906462073,
+   "prior": 26.76
+  },
+  "fcf": {
+   "value": 1220145474,
+   "prior": 26.76,
+   "reason_ar": "",
+   "ocf": 1447653298,
+   "capex": 227507824
+  },
+  "unit": "EGP"
+ },
+ "IFAP": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "IFAP",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/IFAP.CA/financial_statement/2026-11-12_297599_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "128c276fcb8fa727b13629419cf85f6448e34095916b87fa251642b0750f66d1",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "THREE MONTHS to 30 September 2026 (the first quarter of a financial year ending 30 June), comparative the three months to 30 September 2025. Not annualised.",
+  "period_ar": "THREE MONTHS to 30 September 2026 (the first quarter of a financial year ending 30 June), comparative the three months to 30 September 2025. Not annualised.",
+  "statement_source": "https://foudalens.com/disclosures/IFAP.CA/financial_statement/2026-11-12_297599_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "roce": {
+   "value": 1.05,
+   "reason_ar": "",
+   "numerator": 54817244,
+   "base": 5230528357
+  },
+  "fcf": {
+   "value": 274098839,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 312534642,
+   "capex": 38435803
+  },
+  "unit": "EGP, as printed - All amounts in Egyptian Pound"
+ },
+ "KABO": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "KABO",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/KABO.CA/financial_statement/2026-12-09_299291_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "dde3b33551b1a4725fd31eb769c73e8477fc38d7290e47c874e33ae27af61971",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "six months to 31 December 2025",
+  "period_ar": "six months to 31 December 2025",
+  "statement_source": "https://foudalens.com/disclosures/KABO.CA/financial_statement/2026-12-09_299291_1.pdf",
+  "statement_date": "2025-12-31",
+  "basis": "consolidated",
+  "name": "Nasr Company for Clothing and Textiles - KABO - شركة النصر للملابس والمنسوجات - كابو (شركة مساهمة مصرية)",
+  "roce": {
+   "value": 2.06,
+   "reason_ar": "",
+   "numerator": 28955172,
+   "base": 1403701866,
+   "prior": -0.59
+  },
+  "fcf": {
+   "value": -44568822,
+   "prior": -0.59,
+   "reason_ar": "",
+   "ocf": -27170102,
+   "capex": 17398720
+  },
+  "unit": "EGP"
+ },
+ "KRDI": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "KRDI",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/KRDI.CA/financial_statement/2026-11-15_297740_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "d4d10afa61ccc4817ba3c0c4723d55ad6d71899b51dba10c09c5b24b576ae338",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "9M to 30 September 2026",
+  "period_ar": "9M to 30 September 2026",
+  "statement_source": "https://foudalens.com/disclosures/KRDI.CA/financial_statement/2026-11-15_297740_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "name": "Nahr El Khair for Development, Agricultural Investment and Environmental Services - شركة نهر الخير للتنمية والاستثمار الزراعي والخدمات البيئية",
+  "roce": {
+   "value": 5.47,
+   "reason_ar": "",
+   "numerator": 75258909,
+   "base": 1376155756
+  },
+  "fcf": {
+   "value": -28023669,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 127546296,
+   "capex": 155569965
+  },
+  "unit": "EGP"
+ },
+ "MFSC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "MFSC",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/MFSC.CA/financial_statement/2026-11-15_297826_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": null,
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "3M to 30 Sep 2026 (three months, 1 July to 30 September 2026; fiscal year ends 30 June)",
+  "period_ar": "3M to 30 Sep 2026 (three months, 1 July to 30 September 2026; fiscal year ends 30 June)",
+  "statement_source": "https://foudalens.com/disclosures/MFSC.CA/financial_statement/2026-11-15_297826_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "name": "Misr for Free Shops (مصر للأسواق الحرة)",
+  "roce": {
+   "value": 32.24,
+   "reason_ar": "",
+   "numerator": 134114199,
+   "base": 416016859
+  },
+  "fcf": {
+   "value": 236042055,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 237926482,
+   "capex": 1884427
+  },
+  "unit": "EGP"
+ },
+ "MILS": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "MILS",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/MILS.CA/financial_statement/2026-11-22_298348_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": null,
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "3M to 30 Sep 2026 (1 Jul 2026 - 30 Sep 2026)",
+  "period_ar": "3M to 30 Sep 2026 (1 Jul 2026 - 30 Sep 2026)",
+  "statement_source": "https://foudalens.com/disclosures/MILS.CA/financial_statement/2026-11-22_298348_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "standalone",
+  "name": "شركة مطاحن ومخابز شمال القاهرة (North Cairo Flour Mills)",
+  "roce": {
+   "value": 8.13,
+   "reason_ar": "",
+   "numerator": 21173177,
+   "base": 260430875,
+   "prior": 3.78
+  },
+  "fcf": {
+   "value": 29762139,
+   "prior": 3.78,
+   "reason_ar": "",
+   "ocf": 30100139,
+   "capex": 338000
+  },
+  "unit": "EGP",
+  "period_note": "الرقم من المستند: الفترة ثلاثة شهور منتهية ٣٠ سبتمبر ٢٠٢٦، وسطر القوائم في صفحتنا بيقول تسعة - الصفحة هي اللي تتصلّح، مش التسمية"
+ },
+ "MIPH": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "MIPH",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR; the document's own text layer was used for the lines it prints cleanly",
+   "source_url": "https://foudalens.com/disclosures/MIPH.CA/financial_statement/2026-12-09_299284_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "c751e77a9a271c594c1b98ec36356e63de2ffb6c823fa6374bcc369bfae0982f",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "9M to 30 September 2026 (1 January to 30 September 2026), comparative the same nine months of 2025 restated (note 28); not annualised",
+  "period_ar": "9M to 30 September 2026 (1 January to 30 September 2026), comparative the same nine months of 2025 restated (note 28); not annualised",
+  "statement_source": "https://foudalens.com/disclosures/MIPH.CA/financial_statement/2026-12-09_299284_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "standalone",
+  "name": "Mina Pharm for Pharmaceuticals and Chemical Industries (شركة مينا فارم للأدوية والصناعات الكيماوية)",
+  "roce": {
+   "value": 7.38,
+   "reason_ar": "",
+   "numerator": 674780527,
+   "base": 9137888491
+  },
+  "fcf": {
+   "value": 284870860,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 576713055,
+   "capex": 291842195
+  },
+  "unit": "EGP",
+  "period_note": "الرقم من المستند: تسعة شهور منتهية ٣٠ سبتمبر ٢٠٢٦، وسطر القوائم في صفحتنا بيقول ١٢ شهر - الصفحة هي اللي تتصلّح، مش التسمية"
+ },
+ "MLIC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "MLIC",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/MLIC.CA/financial_statement/2026-12-06_299116_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "19366d51b8c479c344ee61024daa8b6e4ed568634613905b559961bbd849c68a",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "nine months to 30 September 2026. Read off the document, not assumed: the cash-flow page p10 is headed عن الفترة المنتهية في ٣٠ سبتمبر ٢٠٢٦ and the income statement p5 prints a nine-month column beside a three-month column for each year, so the period is the nine months from 1 January 2026. Not annualised.",
+  "period_ar": "nine months to 30 September 2026. Read off the document, not assumed: the cash-flow page p10 is headed عن الفترة المنتهية في ٣٠ سبتمبر ٢٠٢٦ and the income statement p5 prints a nine-month column beside a three-month column for each year, so the period is the nine months from 1 January 2026. Not annualised.",
+  "statement_source": "https://foudalens.com/disclosures/MLIC.CA/financial_statement/2026-12-06_299116_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "name": "شركة مصر لتأمينات الحياة - شركة مساهمة مصرية (Misr Life Insurance)",
+  "roce": {
+   "value": 19.28,
+   "reason_ar": "",
+   "numerator": 10961573497,
+   "base": 56856274292
+  },
+  "fcf": {
+   "value": 7010193568,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 7162521684,
+   "capex": 152328116
+  },
+  "unit": "EGP"
+ },
+ "MOIL": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "MOIL",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR; the document's own text layer was used for the lines it prints cleanly",
+   "source_url": "https://foudalens.com/disclosures/MOIL.CA/financial_statement/2026-12-03_299027_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "0a339647612d2f962f4baad8b8c33758e3d3a9d06c3d6af39d2ae83dce4e9e48",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "9M to 30 September 2026 (1 January to 30 September 2026), comparative the same nine months of 2025; not annualised",
+  "period_ar": "9M to 30 September 2026 (1 January to 30 September 2026), comparative the same nine months of 2025; not annualised",
+  "statement_source": "https://foudalens.com/disclosures/MOIL.CA/financial_statement/2026-12-03_299027_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "name": "Maridive & Oil Services (شركة الخدمات الملاحية والبترولية - ماريدايف), Egyptian joint stock company under the free zones system",
+  "roce": {
+   "value": 17.04,
+   "reason_ar": "",
+   "numerator": 87507210,
+   "base": 513642037
+  },
+  "fcf": {
+   "value": 58132974,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 82278960,
+   "capex": 24145986
+  },
+  "unit": "USD",
+  "period_note": "الرقم من المستند: تسعة شهور منتهية ٣٠ سبتمبر ٢٠٢٦، وسطر القوائم في صفحتنا بيقول ١٢ شهر - الصفحة هي اللي تتصلّح، مش التسمية"
+ },
+ "MOIN": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "MOIN",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/MOIN.CA/financial_statement/2026-11-26_348159_nbfd586b261.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "3ce2c9740a5151446bfac13e99f05bed70d0e12b16a870f6d63b6e5056acfaf4",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "nine months to 30 September 2026 (قائمة الدخل الدورية المجمعة عن الفترة المالية المنتهية في ٣٠ سبتمبر ٢٠٢٦)",
+  "period_ar": "nine months to 30 September 2026 (قائمة الدخل الدورية المجمعة عن الفترة المالية المنتهية في ٣٠ سبتمبر ٢٠٢٦)",
+  "statement_source": "https://foudalens.com/disclosures/MOIN.CA/financial_statement/2026-11-26_348159_nbfd586b261.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "name": "شركة المهندس للتأمين ش.م.م (El Mohandes Insurance)",
+  "roce": {
+   "value": 17.7,
+   "reason_ar": "",
+   "numerator": 413742671,
+   "base": 2337884157
+  },
+  "fcf": {
+   "value": 439843793,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 455173581,
+   "capex": 15329788
+  },
+  "unit": "EGP"
+ },
+ "MOSC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "MOSC",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/MOSC.CA/financial_statement/2026-12-09_299327_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "acefddfd288703e269d9c5d69791ec9c99b89979cb26fd65a22cf3d05697ff3b",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "NINE MONTHS to 30 September 2026, stated on the face as 'For the period from 1/1/2026 to 9/30/2026'. Not annualised. The comparative column on the income statement and the cash flow is the THREE MONTHS to 31 March 2026, not the nine months to 30 September 2025, so the statements offer no like-for-like comparison at all.",
+  "period_ar": "NINE MONTHS to 30 September 2026, stated on the face as 'For the period from 1/1/2026 to 9/30/2026'. Not annualised. The comparative column on the income statement and the cash flow is the THREE MONTHS to 31 March 2026, not the nine months to 30 September 2025, so the statements offer no like-for-like comparison at all.",
+  "statement_source": "https://foudalens.com/disclosures/MOSC.CA/financial_statement/2026-12-09_299327_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "standalone",
+  "name": "Egypt Oils and Soap Company (شركة مصر للزيوت والصابون)",
+  "roce": {
+   "value": 18.57,
+   "reason_ar": "",
+   "numerator": 29188880,
+   "base": 157171098
+  },
+  "fcf": {
+   "value": -10359822,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": -8396273,
+   "capex": 1963549
+  },
+  "unit": "EGP (units, not thousands)"
+ },
+ "MPCO": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "MPCO",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/MPCO.CA/financial_statement/2026-11-15_297636_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "228b1dc5cb332d234e61b9623c347649e9ae5a989b1645383666dbf8bb5e3bfa",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "NINE MONTHS to 30 September 2026, comparative the nine months to 30 September 2025, with a three-month column pair alongside. Not annualised.",
+  "period_ar": "NINE MONTHS to 30 September 2026, comparative the nine months to 30 September 2025, with a three-month column pair alongside. Not annualised.",
+  "statement_source": "https://foudalens.com/disclosures/MPCO.CA/financial_statement/2026-11-15_297636_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "name": "Mansoura Poultry (شركة المنصورة للدواجن ش.م.م)",
+  "roce": {
+   "value": -47.27,
+   "reason_ar": "",
+   "numerator": -107700014,
+   "base": 227849077
+  },
+  "fcf": {
+   "value": -104620272,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": -90148849,
+   "capex": 14471423
+  },
+  "unit": "EGP (جنيه مصرى), as printed in each column heading"
+ },
+ "NAHO": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "NAHO",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/NAHO.CA/financial_statement/2026-11-12_297447_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "b484a9e530068a8223efbc8da9b65c1bfc851af23e1c031ec28a9baae6bf0887",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "NINE MONTHS to 30 September 2026, comparative the nine months to 30 September 2025 on the income statement. Not annualised.",
+  "period_ar": "NINE MONTHS to 30 September 2026, comparative the nine months to 30 September 2025 on the income statement. Not annualised.",
+  "statement_source": "https://foudalens.com/disclosures/NAHO.CA/financial_statement/2026-11-12_297447_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "name": "Al Naeem Holding for Investments (شركة النعيم القابضة للاستثمارات) - free zone company",
+  "roce": {
+   "value": -4.45,
+   "reason_ar": "",
+   "numerator": -6648754,
+   "base": 149314919
+  },
+  "fcf": {
+   "value": -6585547,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": -6057439,
+   "capex": 528108
+  },
+  "unit": "USD (every page: جميع المبالغ بالدولار الأمريكي)"
+ },
+ "NCCW": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "NCCW",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/NCCW.CA/financial_statement/",
+   "source_url_provenance": null,
+   "pdf_sha256": "1fe580739a3ed5dfa8a45cb1c0f8bcba176f6c59d22442bbbc740cbbe1e5bc98",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "9M to 30 September 2026 (1 January to 30 September 2026), comparative the same nine months of 2025; not annualised",
+  "period_ar": "9M to 30 September 2026 (1 January to 30 September 2026), comparative the same nine months of 2025; not annualised",
+  "statement_source": "https://foudalens.com/disclosures/NCCW.CA/financial_statement/",
+  "statement_date": "2026-09-30",
+  "basis": "standalone",
+  "name": "El Nasr Company for Civil Works (شركة النصر للأعمال المدنية)",
+  "roce": {
+   "value": -2.53,
+   "reason_ar": "",
+   "numerator": -8297727,
+   "base": 328357317
+  },
+  "fcf": {
+   "value": -25179551,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": -25139651,
+   "capex": 39900
+  },
+  "unit": "EGP"
+ },
+ "NEDA": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "NEDA",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/NEDA.CA/other/2026-11-16_297909_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "0206ee5162df40ad6562fff2a492ad62e9b4a239ec1e2b04ae1d8dfd7cf6935f",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "9M to 30 September 2026",
+  "period_ar": "9M to 30 September 2026",
+  "statement_source": "https://foudalens.com/disclosures/NEDA.CA/other/2026-11-16_297909_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "name": "North Upper Egypt for Development and Agricultural Production (New Dab) - شمال الصعيد للتنمية والإنتاج الزراعي \"نيوداب\"",
+  "roce": {
+   "value": -6.86,
+   "reason_ar": "",
+   "numerator": -3999508,
+   "base": 58285356
+  },
+  "fcf": {
+   "value": -3591316,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": -3430816,
+   "capex": 160500
+  },
+  "unit": "EGP"
+ },
+ "NHPS": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "NHPS",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/NHPS.CA/financial_statement/2026-11-01_296775_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "6f59cb950ed210d5ef090471011e0756f8db382851568c5048568ea9b939cdee",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "NINE MONTHS to 30 September 2026 (من 1/1/2026 حتى 30/9/2026), comparative the nine months to 30 September 2025, with a three-month column pair for each year. Not annualised.",
+  "period_ar": "NINE MONTHS to 30 September 2026 (من 1/1/2026 حتى 30/9/2026), comparative the nine months to 30 September 2025, with a three-month column pair for each year. Not annualised.",
+  "statement_source": "https://foudalens.com/disclosures/NHPS.CA/financial_statement/2026-11-01_296775_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "name": "National Company for Housing for Professional Syndicates (الشركة الوطنية للاسكان للنقابات المهنية ش.م.م)",
+  "roce": {
+   "value": -1.37,
+   "reason_ar": "",
+   "numerator": -3118032,
+   "base": 227483122
+  },
+  "fcf": {
+   "value": 94735778,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 94755158,
+   "capex": 19380
+  },
+  "unit": "EGP (جنيه مصرى), as printed in every column heading"
+ },
+ "NINH": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "NINH",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/NINH.CA/financial_statement/2026-11-12_NINH_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "ae1b38e07ba443a8609bfc285f183573e3d21ee98c353a8c82d579a571b6563c",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "NINE MONTHS to 30 September 2026 (عن الفترة المالية المنتهية في ٣٠ سبتمبر ٢٠٢٦), comparative the nine months to 30 September 2025, with a three-month column pair for each year. Not annualised.",
+  "period_ar": "NINE MONTHS to 30 September 2026 (عن الفترة المالية المنتهية في ٣٠ سبتمبر ٢٠٢٦), comparative the nine months to 30 September 2025, with a three-month column pair for each year. Not annualised.",
+  "statement_source": "https://foudalens.com/disclosures/NINH.CA/financial_statement/2026-11-12_NINH_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "name": "Al Zahraa International Hospital (شركة مستشفى الزهرة الدولى ش.م.م)",
+  "roce": {
+   "value": 13.26,
+   "reason_ar": "",
+   "numerator": 113153904,
+   "base": 853307064
+  },
+  "fcf": {
+   "value": 97899488,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 141586135,
+   "capex": 43686647
+  },
+  "unit": "EGP (جنيه مصرى), as printed in every column heading"
+ },
+ "NIPH": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "NIPH",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/NIPH.CA/financial_statement/2026-11-15_297828_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "241e75099ba96536ac3f95c5859298fa60f66ec2ca279697fcebdc54882cf9b6",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "three months from 1 July to 30 September 2026 (the financial year ends 30 June, so the balance-sheet comparative is 30 June 2026 and the income statement's comparative is the same three months of 2025); not annualised",
+  "period_ar": "three months from 1 July to 30 September 2026 (the financial year ends 30 June, so the balance-sheet comparative is 30 June 2026 and the income statement's comparative is the same three months of 2025); not annualised",
+  "statement_source": "https://foudalens.com/disclosures/NIPH.CA/financial_statement/2026-11-15_297828_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "standalone",
+  "name": "Nile Company for Pharmaceuticals and Chemical Industries (شركة النيل للأدوية والصناعات الكيماوية)",
+  "roce": {
+   "value": 10.6,
+   "reason_ar": "",
+   "numerator": 159495659,
+   "base": 1505387107
+  },
+  "fcf": {
+   "value": -59513466,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": -52153844,
+   "capex": 7359622
+  },
+  "unit": "EGP"
+ },
+ "OCPH": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "OCPH",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/OCPH.CA/financial_statement/2026-11-12_297550_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "1449dc6d382d025b397d5da6f52d4e53ae7b51735638006718a784fc77be7903",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "NINE MONTHS to 30 September 2026, comparative the nine months to 30 September 2025, with a three-month column pair alongside. Not annualised.",
+  "period_ar": "NINE MONTHS to 30 September 2026, comparative the nine months to 30 September 2025, with a three-month column pair alongside. Not annualised.",
+  "statement_source": "https://foudalens.com/disclosures/OCPH.CA/financial_statement/2026-11-12_297550_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "name": "October Pharma (شركة اكتوبر فارما ش.م.م)",
+  "roce": {
+   "value": 35.98,
+   "reason_ar": "",
+   "numerator": 369133012,
+   "base": 1025942850
+  },
+  "fcf": {
+   "value": 312314896,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 334074724,
+   "capex": 21759828
+  },
+  "unit": "EGP (جنيه مصرى), as printed in each column heading"
+ },
+ "ODIN": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "ODIN",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/ODIN.CA/financial_statement/2026-11-08_297150_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "ed61606a7ecb93e39cad0093be8dd4d9c17ec70772e23deb3c18b33b557f1705",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "NINE MONTHS to 30 September 2026, comparative the nine months to 30 September 2025, with a three-month pair alongside. Not annualised.",
+  "period_ar": "NINE MONTHS to 30 September 2026, comparative the nine months to 30 September 2025, with a three-month pair alongside. Not annualised.",
+  "statement_source": "https://foudalens.com/disclosures/ODIN.CA/financial_statement/2026-11-08_297150_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "name": "Odin Investments (أودن للاستثمارات المالية ش.م.م)",
+  "roce": {
+   "value": 25.76,
+   "reason_ar": "",
+   "numerator": 110020684,
+   "base": 427055613
+  },
+  "fcf": {
+   "value": 41694766,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 42723415,
+   "capex": 1028649
+  },
+  "unit": "EGP (جميع المبالغ بالجنيه المصرى)"
+ },
+ "OFH": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "OFH",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR; the document's own text layer was used for the lines it prints cleanly",
+   "source_url": "https://foudalens.com/disclosures/OFH.CA/financial_statement/2026-11-15_297806_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "dd58204fa4f9f4c00383e18fba56b83e172e7c123670ea8a7cafcef4d095acd3",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "9M to 30 Sep 2026 (1 Jan 2026 - 30 Sep 2026)",
+  "period_ar": "9M to 30 Sep 2026 (1 Jan 2026 - 30 Sep 2026)",
+  "statement_source": "https://foudalens.com/disclosures/OFH.CA/financial_statement/2026-11-15_297806_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "standalone",
+  "name": "شركة أو بي المالية القابضة (شركة مساهمة مصرية)",
+  "roce": {
+   "value": -0.78,
+   "reason_ar": "",
+   "numerator": -19930,
+   "base": 2562759,
+   "prior": -0.8
+  },
+  "fcf": {
+   "value": 2966,
+   "prior": -0.8,
+   "reason_ar": "",
+   "ocf": 3339,
+   "capex": 373
+  },
+  "unit": "EGP thousands"
+ },
+ "OLFI": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "OLFI",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/OLFI.CA/financial_statement/2026-11-08_297184_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "fc6d6aa294949701ab78534c88fab505451b605f944558d93a038df56e57ce52",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "9M to 30 September 2026",
+  "period_ar": "9M to 30 September 2026",
+  "statement_source": "https://foudalens.com/disclosures/OLFI.CA/financial_statement/2026-11-08_297184_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "name": "Obour Land For Food Industries (عبور لاند للصناعات الغذائية)",
+  "roce": {
+   "value": 64.84,
+   "reason_ar": "",
+   "numerator": 1574565269,
+   "base": 2428248874
+  }
+ },
+ "ORWE": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "ORWE",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/ORWE.CA/financial_statement/2026-11-16_298026_2.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "6b3956290d6d7e91329e2fabbea56b6f96c413de21f03c2383fcfc3e5a7584d0",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "9M to 30 September 2026",
+  "period_ar": "9M to 30 September 2026",
+  "statement_source": "https://foudalens.com/disclosures/ORWE.CA/financial_statement/2026-11-16_298026_2.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "roce": {
+   "value": 7.15,
+   "reason_ar": "",
+   "numerator": 1708296211,
+   "base": 23907562669
+  },
+  "fcf": {
+   "value": 1213448517,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 2182542715,
+   "capex": 969094198
+  },
+  "unit": "EGP"
+ },
+ "SIPC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "SIPC",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/SIPC.CA/financial_statement/2026-11-01_296820_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "77ecea1b76223d267622487adb00875c6780681767c516de172a858edfb15a22",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "9M to 30 September 2026",
+  "period_ar": "9M to 30 September 2026",
+  "statement_source": "https://foudalens.com/disclosures/SIPC.CA/financial_statement/2026-11-01_296820_1.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "name": "Saba International for Pharmaceuticals and Chemical Industries - سبأ الدولية للأدوية والصناعات الكيماوية",
+  "roce": {
+   "value": 5.6,
+   "reason_ar": "",
+   "numerator": 6163971,
+   "base": 110100662
+  },
+  "fcf": {
+   "value": 6420773,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 14812663,
+   "capex": 8391890
+  },
+  "unit": "EGP"
+ },
+ "SNFC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "SNFC",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/SNFC.CA/financial_statement/",
+   "source_url_provenance": null,
+   "pdf_sha256": "c085003127fbe381d9aceeac38e5befcf1327e4206e137c180cbad12da3bf060",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "9M to 30 September 2026",
+  "period_ar": "9M to 30 September 2026",
+  "statement_source": "https://foudalens.com/disclosures/SNFC.CA/financial_statement/",
+  "statement_date": "2026-09-30",
+  "basis": "single set",
+  "name": "الشرقية الوطنية للأمن الغذائي (Sharkia National Company for Food Security)",
+  "roce": {
+   "value": 0.06,
+   "reason_ar": "",
+   "numerator": 31365,
+   "base": 49575636
+  },
+  "fcf": {
+   "value": 2191457,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 5075735,
+   "capex": 2884278
+  },
+  "unit": "EGP"
+ },
+ "VLMRA": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_shard2.json",
+   "code": "VLMRA",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:52:48",
+   "read_method": "page renders read visually at 400 dpi, and at 800 dpi where a digit or a column did not settle at 400; no OCR",
+   "source_url": "https://foudalens.com/disclosures/VLMRA.CA/financial_statement/2026-11-15_297783_2.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "6c8e90970a3ebffa8a145e48c30318dc5546d891e959a9d00eb6d421680f31f5",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": null,
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "ROCE is a percentage. Free cash flow, operating cash flow and capex are in the record's own currency unit - EGP, or EGP thousands where the unit field says so - and are never converted.",
+   "base_convention": "closing"
+  },
+  "period": "9M to 30 September 2026",
+  "period_ar": "9M to 30 September 2026",
+  "statement_source": "https://foudalens.com/disclosures/VLMRA.CA/financial_statement/2026-11-15_297783_2.pdf",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated",
+  "roce": {
+   "value": 19.3,
+   "reason_ar": "",
+   "numerator": 182004358,
+   "base": 943046520
+  },
+  "fcf": {
+   "value": 36992883,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 140210492,
+   "capex": 103217609
+  },
+  "unit": "US Dollars"
  }
 }

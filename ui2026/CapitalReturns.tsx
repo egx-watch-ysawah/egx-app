@@ -67,6 +67,10 @@ export function basisAr(b?: string): string {
   if (s === 'consolidated') return 'مجمع';
   if (s === 'standalone') return 'مستقل';
   if (s === 'mixed') return 'مختلف';
+  // A SINGLE SET IS ITS OWN STATE (main, 1 January 2027): EHDR and five others file one set of statements and the document
+  // never prints المجمعة or المستقلة anywhere - cover, balance sheet, cash flow, auditor's report. The card cannot call that
+  // consolidated or standalone, and it is not an absence either: the document is complete and simply makes no distinction.
+  if (s === 'single set') return 'قوائم واحدة';
   return '';                                    // an unstated basis prints nothing rather than a guess
 }
 // An empty note renders as NOTHING - no line, no dash, no sentence that only restates the figure. That is the case that

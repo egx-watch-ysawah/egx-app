@@ -132,18 +132,55 @@ report(rc == 0, 'and the tree as it stands passes, so the control is the only th
        out.strip()[-200:])
 
 # 7. THE VOCABULARY CONTROL: a basis the card cannot name fails the build. This is the check that catches a reader's new
-# basis word - "single set" arrived tonight on six entries - before it reaches a card and prints the absence sentence
-# over a record that has a basis.
+# basis word before it reaches a card and prints the absence sentence over a record that has a basis - "single set" was
+# exactly that case tonight, and the word is in the card's vocabulary now, so the control uses one that is not.
 named = json.load(open('fairvalue/capital_returns.json', encoding='utf-8'))
 first = next(c for c, r in named.items() if isinstance(r, dict) and str(r.get('basis') or '').strip())
-named[first]['basis'] = 'single set'
+named[first]['basis'] = 'perimeterless'
 vocab = os.path.join(tmp, 'cr_unknown_basis.json')
 json.dump(named, open(vocab, 'w', encoding='utf-8'))
 rc, out = run(['test_basis_source_quotes.py'], env={'CR_PATH': vocab})
-report(rc != 0 and 'single set' in out,
+report(rc != 0 and 'perimeterless' in out,
        'a basis the card cannot name fails the vocabulary check', out.strip()[-260:])
 rc, out = run(['test_basis_source_quotes.py'])
 report(rc == 0, 'and the tree as it stands passes it, so the control is the only thing that made it red', out.strip()[-200:])
+
+# 8. THE FILL FOR A RECORD THAT HAS NEVER CARRIED A FIGURE (main, 1 January 2027, on OBRI). The cash fill used to live
+# inside the ratio-fill branch, so a record whose ratio was complete and whose cash figure was absent was reported as a
+# disagreement instead of being filled. Three cases, and the two that must NOT fill matter as much as the one that must.
+def fill_case(name, record, entry_record, expect):
+    root = tempfile.mkdtemp(prefix='fill-')
+    os.makedirs(os.path.join(root, 'fairvalue'))
+    json.dump({'TESTX': record}, open(os.path.join(root, 'fairvalue', 'capital_returns.json'), 'w', encoding='utf-8'))
+    man = os.path.join(root, 'm.json')
+    # A VALID ENTRY, because a malformed one is refused before any fill runs - and then the two negative cases would
+    # pass for the wrong reason, which is the failure mode this whole file exists to avoid.
+    json.dump({'entries': {'TESTX': {'code': 'TESTX', 'status': 'read', 'unit': 'EGP', 'state': 'read',
+                                     'period_label': '9M to 30 Sep 2026', 'issuer_as_printed': 'TESTX S.A.E',
+                                     'pdf_path': 'x.pdf', 'pdf_sha256': 'abc', 'pdf_note': 'opened',
+                                     'text_available': True, 'text_note': 'text layer present',
+                                     'read_method': 'image read', 'read_at': '2027-01-01',
+                                     'read_at_note': 'one pass', 'source_url': 'https://example.invalid/TESTX.pdf',
+                                     'source_url_note': 'index address', 'basis': 'consolidated',
+                                     'basis_note': 'the cover says المجمعة',
+                                     'yield': {'roce_pct': 10.0, 'fcf': 100, 'ocf': 150, 'capex': 50, 'unit': 'EGP',
+                                               'roce_note': 'operating result over capital employed',
+                                               'fcf_note': 'operating less capex', 'unit_note': 'EGP'},
+                                     'record': entry_record}}}, open(man, 'w', encoding='utf-8'))
+    rc, out = run(['scripts/capital_returns_join.py', '--root', root, '--manifest', man])
+    rec = json.load(open(os.path.join(root, 'fairvalue', 'capital_returns.json'), encoding='utf-8'))['TESTX']
+    got = rec.get('fcf')
+    ok = (got is None) if expect is None else (isinstance(got, dict) and got.get('value') == expect
+                                               and got.get('ocf') == 150 and got.get('capex') == 50)
+    report(ok, name, out.strip()[-160:])
+
+fill_case('a record with no fcf key at all is filled from a reader that carries value, ocf and capex',
+          {'roce': {'value': 10.0, 'reason_ar': ''}}, {'fcf': {'value': 100, 'ocf': 150, 'capex': 50}, 'unit': 'EGP'}, 100)
+fill_case('and it is NOT filled when the three do not reproduce',
+          {'roce': {'value': 10.0, 'reason_ar': ''}}, {'fcf': {'value': 100, 'ocf': 160, 'capex': 50}, 'unit': 'EGP'}, None)
+fill_case('and it is NOT filled on a record somebody marked unverified',
+          {'roce': {'value': 10.0, 'reason_ar': ''}, 'source': {'unverified_at': '2027-01-01'}},
+          {'fcf': {'value': 100, 'ocf': 150, 'capex': 50}, 'unit': 'EGP'}, None)
 
 print('\n%d failure(s)' % len(FAILS))
 sys.exit(1 if FAILS else 0)

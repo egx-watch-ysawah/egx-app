@@ -89,7 +89,9 @@ def card_vocabulary():
     the drift this suite exists to catch, one level up."""
     src = open(RENDERER, encoding='utf-8').read()
     body = src.split('export function basisAr')[1].split('\n}')[0]
-    return set(re.findall(r"s === '([a-z]+)'", body))
+    # THE VOCABULARY IS WHATEVER basisAr COMPARES AGAINST, INCLUDING MULTI-WORD WORDS: 'single set' arrived on six reader
+    # entries and this regex could not see it, so the suite would have reported the card's own vocabulary as unknown.
+    return set(re.findall(r"s === '([a-z ]+)'", body))
 
 
 AR_DIGITS = '٠١٢٣٤٥٦٧٨٩'
