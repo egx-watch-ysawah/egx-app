@@ -159,7 +159,13 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   };
   const holdWhy = HELD_RANGE_WHY[String(d.code || '').toUpperCase()] || '';
   const holdNo = d.hold_no_headline === true || holdFl || !!holdWhy; // more than 100% over the range and no market-vs-peers headline possible: no range text, no bar
-  const hid = dropPct != null || exHide || holdNo;
+  // A CARD THAT IS FAR FROM ITS BAND KEEPS ITS EXPLANATION (main, 1 January 2027). holdNo used to empty the lines AND
+  // remove the detail block, so the card furthest from its own band - the one a reader most needs explained - was the
+  // only one that explained nothing. ADRI (10.15 against a band high of 3.89, 2.61x) and MOED (0.473 against 0.1684,
+  // 2.81x) were the two cards in that state. The face has done it the other way since 31 December: CardFace prints the
+  // reason in data-face-held and keeps its detail block, so the two surfaces disagreed on the same card. holdNo now
+  // withholds the range and says why - the reason is already in the headline - and leaves the lines to be read.
+  const hid = dropPct != null || exHide;
   // guard: a card whose range was withdrawn never prints a range sentence, whatever the record still carries
   // PILOT, one code only (14 Dec 2026, HDBK): a stored headline carries the price it was written at. HDBK's was
   // written at the 10 December close, so the card printed "السعر 99.24 فوق أعلى النطاق (62.8) بحوالي 58.0%" under a
@@ -288,7 +294,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
         list is a second level now, one tap, labelled التفصيل like the other second level on this card. The withheld
         chip stays on the face, because a chip is a chip and it is the one thing in that block that is a state. */}
 {nrShown && <li className="dc-wd" data-withheld-reason="1"><span className="dc-pbt w">النطاق مسحوب</span><details className="cr-arrow" data-arrow="withheld"><summary aria-label="اشرحلي"><i className="cr-chev" aria-hidden="true"/></summary><div className="cr-arrow-b"><p className="cr-arrow-l">{nrShown}</p></div></details></li>}
-    {holdNo ? null : <details className="cr-arrow cr-arrow2" data-arrow="lines"><summary aria-label="التفصيل"><span className="cr-arrow2-l">التفصيل</span><i className="cr-chev" aria-hidden="true"/></summary><div className="cr-arrow-b"><ol>
+    {lines.length ? <details className="cr-arrow cr-arrow2" data-arrow="lines"><summary aria-label="التفصيل"><span className="cr-arrow2-l">التفصيل</span><i className="cr-chev" aria-hidden="true"/></summary><div className="cr-arrow-b"><ol>
       {/* A LINE THAT RENDERED TO NOTHING IS NOT A LINE (main, 1 January 2027). A template line wrapped in {{if:...}} renders to
           an empty string when its condition does not hold, and the <li> stayed: QA measured fourteen blank lines across
           thirteen cards - EALR[5], EDFM[2], ICID[4] and the rest - every one a sentence that was emptied rather than
@@ -301,7 +307,7 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
           in ClosedValuation that carry the same field name. The chip is the face; the reason the record already
           carried sits behind the chip's own arrow, one tap, because it is longer than a line. */}
       
-    </ol></div></details>}
+    </ol></div></details> : null}
     {!holdNo && <PeerList peers={d.peers} metric={peerMetricOf(d.peers)} />}
     {holdNo || (price != null && stl && !show) ? null : price != null && stl ? <p className="dc-ft">النطاق محسوب على أرقام {dateAr(String(d.as_of || d.price_date || '')).split(' ').slice(1).join(' ')}، والسعر اللي فوق من {dateAr(stl).split(' ').slice(1).join(' ')}.</p> : price != null ? (function () { const cut = (x: any) => dateAr(String(x || '')).split(' ').slice(1).join(' '); const pick = (...xs: any[]) => { for (const x of xs) { const v = cut(x); if (v) return v; } return ''; }; const pD = pick(d.price_date, d.as_of); const mD = pick(d.mult_date, d.as_of, d.price_date); const bD = pick(d.base_date, d.mult_date, d.as_of, d.price_date); // Comparison-only multiples (the yield-model bank cards): the peer table is not an input to the range, so the range's date is the model's own base date and the peer table's date is named as the comparison it is. Never print 'النطاق على مضاعفات' on these cards.
      const cmpOnly = !!(mlab && /مش داخلة في النطاق/.test(String((mlab as any).labels || ''))); const pds = Array.from(new Set((Array.isArray(d.peers) ? d.peers : []).map((p: any) => cut(p && p.date)).filter(Boolean))); const peerD = pds.length === 1 ? String(pds[0]) : ''; const cD = pick(d.curve_date); if (cmpOnly) return <p className="dc-ft">السعر على إقفال {pD}، والنطاق على أساس {bD}{cD && cD !== bD ? '، ومنحنى الأذون على أرقام ' + cD : ''}{peerD && peerD !== bD ? '، وجدول الأقران للمقارنة على أرقام ' + peerD : ''}.</p>; if (!mD || mD === pD) return bD && bD !== pD ? <p className="dc-ft">الأرقام على إقفال {pD}، والحساب (الأرباح والقيمة الدفترية) بتاريخ {bD}.</p> : <p className="dc-ft">الأرقام محسوبة على إقفال {pD || mD}.</p>; if (!rg) return <p className="dc-ft">السعر على إقفال {pD}، {withheld ? 'والنطاق محتجز' : 'ومفيش نطاق'}.</p>; if (bD && bD !== mD) return <p className="dc-ft">السعر على إقفال {pD}، والنطاق على مضاعفات {mD}، والحساب (الأرباح والقيمة الدفترية) بتاريخ {bD}.</p>; return <p className="dc-ft">السعر على إقفال {pD}، والنطاق على أرقام {mD}.</p>; })() : <p className="dc-ft">لسه مفيش سعر تداول للسهم ده، فمفيش علامة سعر على النطاق ولا نسبة.</p>}
