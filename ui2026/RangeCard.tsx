@@ -7,7 +7,7 @@ import { loadSlim, slimOf } from '../rangesSlim';
 
 // Home "نتيجتنا" box for the range scorecard (pilot). Reads range_score_ledger.json only; nothing is invented.
 // Rule (spec section 3/6): under min_sample resolved outcomes it shows counts only, never a percentage or a verdict.
-type En = { code: string; name_ar?: string; published_at: string; range: { q1: number; median: number; q3: number }; price_at_publish: number; price_date?: string; marker_at_publish: string | null; status: string; count_from?: string; outcome20?: { sessions: number | null; direction_correct: boolean | null } };
+type En = { code: string; name_ar?: string; published_at: string; range: { q1: number; median: number; q3: number }; price_at_publish: number; price_date?: string; marker_at_publish: string | null; status: string; count_from?: string; outcome20?: { sessions: number | null; direction_correct: boolean | null; in_band?: boolean | null; date?: string } };
 type Ledger = { started_at?: string; note?: string; counters?: { tracked: number; resolved20: number; min_sample: number }; entries?: En[]; baseline_direction_pct?: number; baseline_containment_pct?: number };
 let P: Promise<Ledger | null> | null = null;
 const load = (): Promise<Ledger | null> => P || (P = fetch('range_score_ledger.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
@@ -129,20 +129,41 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   const exclNote = nExcl > 0 ? <div style={{ ...sm, margin: '4px 0 0', lineHeight: 1.8 }}>وفيه <bdi dir="ltr">{nExcl}</bdi> أسهم مش داخلة العدّ خالص لأنها لسه ماتداولتش، وسعرها الاسمي المكتوب على السهم مش سعر سوق.</div> : null;
   const para: React.CSSProperties = { fontSize: 13, color: '#b4bac4', lineHeight: 1.7, margin: '8px 0 0' };
   const track = (n: number) => <div style={{ height: 10, background: 'transparent', border: '1px solid #2b323c', borderRadius: 5, margin: '6px 0 4px', overflow: 'hidden' }}>{n > 0 ? <i style={{ display: 'block', height: '100%', width: Math.min(100, (n / min) * 100) + '%', background: '#a5aab2' }} /> : null}</div>;
-  // direction group
-  const dirOk = outR.length >= min; const hit = outR.filter(e => e.outcome20 && e.outcome20.direction_correct === true).length;
+  // THE DIRECTION RATE DOES NOT PRINT, AND THE NUMBER THAT SETTLED IT IS IN THIS COMMENT (main, 1 January 2027). The
+  // group is measurable - 124 rows resolved at the 20th session - but there is no like-for-like reference for it, and a
+  // rate printed without one invites exactly the wrong conclusion. This card compared it with baseline_direction_pct
+  // (50.3): a 24-year average over the 96-stock Starta history for days more than 10% off the stock's own 60-session
+  // median. Our rows are ONE 20-session window (26 November to 24 December 2026) over a different population. Measured
+  // against a reference built the same way on the same window - every code in the store that was more than 10% off its
+  // own 60-session median on 26 November, and lower by 24 December - the naive rate is 40.6%, and our 43.5% is 2.9
+  // points ABOVE it. "We are below chance" was an artefact of comparing a window with a lifetime. So the rate waits
+  // for a reference computed on the same terms; the counts stay, because they are the part that is true.
+  const DIRECTION_REFERENCE_READY = false;
+  const dirOk = DIRECTION_REFERENCE_READY && outR.length >= min; const hit = outR.filter(e => e.outcome20 && e.outcome20.direction_correct === true).length;
   const dirKnown = outR.filter(e => e.outcome20 && typeof e.outcome20.direction_correct === 'boolean');
   const dh = dirKnown.filter(e => e.outcome20!.direction_correct).length; const y = dirKnown.length ? Math.round((dh / dirKnown.length) * 1000) / 10 : null; const z = f.baseline_direction_pct;
   // containment group
   const inOk = inR.length >= min; const inKnown = inR.filter(e => e.outcome20 && typeof e.outcome20.in_band === 'boolean');
   const ih = inKnown.filter(e => e.outcome20!.in_band).length; const iy = inKnown.length ? Math.round((ih / inKnown.length) * 1000) / 10 : null;
-  void hit;
+  void hit; void z;
   const dirBlock = dirOk && y !== null
-    ? <p style={para}>من الـ{T(nOut)} اللي كانوا بره النطاق ({T(pos('above'))} فوق و{T(pos('below'))} تحت)، {T(dirKnown.length)} عدّت 20 جلسة، و{T(dh)} منهم (<bdi dir="ltr">{y}%</bdi>) اتجاههم كان صح: اللي كان فوق نزل واللي كان تحت طلع.{isN(z) ? <> لو الحركة صدفة، المتوقع حوالي <bdi dir="ltr">{Math.round(z)}%</bdi>. إحنا {y > z ? 'فوق' : y < z ? 'تحت' : 'على'} الـ<bdi dir="ltr">{Math.round(z)}%</bdi>{dirKnown.length < 100 ? <>، بس {T(dirKnown.length)} سهم عينة صغيرة، فمش دليل قاطع.</> : '.'}</> : <> معدل المقارنة لسه ماتحسبش.</>}</p>
-    : <div style={para}>اللي كان بره النطاق ({T(nOut)} سهم): اتحسم {T(outR.length)} من {T(min)}، لسه بدري على الحكم.{track(outR.length)}</div>;
-  const zc = f.baseline_containment_pct;
+    ? <p style={para}>من الـ{T(nOut)} اللي كانوا بره النطاق ({T(pos('above'))} فوق و{T(pos('below'))} تحت)، {T(dirKnown.length)} عدّت 20 جلسة، و{T(dh)} منهم (<bdi dir="ltr">{y}%</bdi>) اتجاههم كان صح: اللي كان فوق نزل واللي كان تحت طلع.</p>
+    : outR.length === 0
+    ? <div style={para}>اللي كان بره النطاق ({T(nOut)} سهم): اتحسم {T(outR.length)} من {T(min)}، لسه بدري على الحكم.{track(0)}</div>
+    : <div style={para}>اللي كان بره النطاق ({T(nOut)} سهم): اتحسم {T(outR.length)} منهم بعد 20 جلسة، ومش بنعرض نسبة اتجاه. مفيش عندنا مرجع اتحسب بنفس الطريقة على نفس الفترة، والرقم من غير مرجع بيتقري غلط.{track(outR.length)}</div>;
+  // CONTAINMENT IS PRINTED AS A MEASUREMENT OF THE BANDS WE PUBLISH, WITH ITS OWN SCOPE (main, 1 January 2027). It used
+  // to be set against baseline_containment_pct (94.8%) and to say a band of this width contains the price about that
+  // often "by default". That figure comes from a band of median(60 closes)/1.5 to median*1.5 - a band CENTRED on the
+  // stock's own median - and we publish valuation bands that can sit near an edge or far from the price. So the clause
+  // described a band we do not publish. What is left is what we actually measured: how many published bands still held
+  // their price after 20 sessions, on how many rows, over which sessions. Nothing about what a band "should" do.
+  const inFrom = Array.from(new Set(inKnown.map(e => String(e.price_date || '')).filter(Boolean))).sort();
+  const inTo = Array.from(new Set(inKnown.map(e => String(e.outcome20?.date || '')).filter(Boolean))).sort();
+  const inScope = inFrom.length === 1 && inTo.length === 1
+    ? <> 20 جلسة من إقفال <bdi dir="ltr">{dmy(inFrom[0])}</bdi> لإقفال <bdi dir="ltr">{dmy(inTo[0])}</bdi>.</>
+    : <> من إقفال <bdi dir="ltr">{dmy(inFrom[0])}</bdi> لإقفال <bdi dir="ltr">{dmy(inTo[inTo.length - 1])}</bdi>.</>;
   const inBlock = inOk && iy !== null
-    ? <p style={para}>من الـ{T(nIn)} اللي كانوا جواه النطاق، {T(inKnown.length)} عدّت 20 جلسة، و{T(ih)} منهم (<bdi dir="ltr">{iy}%</bdi>) سعرهم لسه جوّه النطاق.{isN(zc) ? <> نطاق بالعرض ده بيحتوي السعر حوالي <bdi dir="ltr">{Math.round(zc)}%</bdi> من الوقت من غير أي ذكاء (من تاريخ الأسهم لحد {dmy(en[0].price_date)})، فلازم نبقى عند الـ<bdi dir="ltr">{Math.round(zc)}%</bdi> أو أكتر عشان الرقم يبقى له معنى. {Math.abs(iy - zc) <= 5 ? <>إحنا قريبين من مستوى الصدفة{inKnown.length < 100 ? <>، والفرق مش معتبر في {T(inKnown.length)} سهم.</> : '.'}</> : <>إحنا {iy > zc ? 'فوق' : 'تحت'} الـ<bdi dir="ltr">{Math.round(zc)}%</bdi>{inKnown.length < 100 ? <>، بس {T(inKnown.length)} سهم عينة صغيرة، فمش دليل قاطع.</> : '.'}</>}</> : <> معدل المقارنة لسه ماتحسبش.</>}</p>
+    ? <p style={para}>من الـ{T(nIn)} اللي كانوا جواه النطاق، {T(inKnown.length)} عدّت 20 جلسة، و{T(ih)} منهم (<bdi dir="ltr">{iy}%</bdi>) سعرهم لسه جوّه النطاق. الرقم ده على النطاقات اللي بننشرها زي ما هي، على {T(inKnown.length)} نطاق.{inScope}</p>
     : <div style={para}>اللي كان جواه ({T(nIn)} سهم): اتحسم {T(inR.length)} من {T(min)}، لسه بدري على الحكم.{track(inR.length)}</div>;
   // ---- signals group (same card, its own measurement) ----
   const none = !outR.length && !inR.length;
@@ -179,7 +200,10 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
       </div> : null}
       <p style={{ fontSize: 13, color: '#e6e9ee', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>النطاقات: <bdi dir="ltr">{T(nR)}</bdi> من <bdi dir="ltr">{T(nT)}</bdi> نطاق اتقيّم</p>
       {visual}
-      <div style={sm}>الاتنين لسه بدري: اللي كان بره النطاق اتحسم <bdi dir="ltr">{T(outR.length)}</bdi> من <bdi dir="ltr">{T(min)}</bdi>، واللي كان جواه اتحسم <bdi dir="ltr">{T(inR.length)}</bdi> من <bdi dir="ltr">{T(min)}</bdi>.</div>
+      {/* ONE SENTENCE FOR TWO GROUPS, AND IT WAS TRUE ONLY WHILE NOTHING HAD RESOLVED (main, 1 January 2027). It said
+          «both are still early» over two counts that can now be well past the gate. Each group already says where it
+          stands above; this line prints only while neither has resolved, which is the state it was written for. */}
+      {nR === 0 ? <div style={sm}>الاتنين لسه بدري: اللي كان بره النطاق اتحسم <bdi dir="ltr">{T(outR.length)}</bdi> من <bdi dir="ltr">{T(min)}</bdi>، واللي كان جواه اتحسم <bdi dir="ltr">{T(inR.length)}</bdi> من <bdi dir="ltr">{T(min)}</bdi>.</div> : null}
       {sigBlock}
       <p style={note}>مش توصية بشراء أو بيع.</p></>}
   </section>;

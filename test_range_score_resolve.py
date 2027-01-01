@@ -266,10 +266,18 @@ def main():
         after = sorted(d for d in dates if d > mepa['price_date'])[0]
         check('T29 it reproduces the one row the map named: MEPA v2 counts from 2026-12-01',
               mepa['price_date'] == '2026-11-30' and after == '2026-12-01', (mepa['price_date'], after))
+
+        # the two blocks that could print a verdict without a reference (main, 1 January 2027)
+        check('T30 the direction rate is gated off until a like-for-like reference exists',
+              'const DIRECTION_REFERENCE_READY = false' in src and 'const dirOk = DIRECTION_REFERENCE_READY &&' in src)
+        check('T31 containment prints as a measurement, not against the median-band baseline',
+              'f.baseline_containment_pct' not in src)
+        check('T32 the "both still early" sentence prints only while nothing has resolved',
+              '{nR === 0 ? <div style={sm}>' in src)
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
-    print(('%d checks, %d failed' % (29, len(FAILS))) if FAILS else 'ALL PASS')
+    print(('%d checks, %d failed' % (32, len(FAILS))) if FAILS else 'ALL PASS')
     return 0 if not FAILS else 1
 
 
