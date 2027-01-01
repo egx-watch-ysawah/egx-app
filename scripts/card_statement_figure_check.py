@@ -153,6 +153,13 @@ def selftest():
              [root, '--code', 'ADCI', '--statement', os.path.join(tmp, 'refuse.txt')], 1, ['REFUSED ADCI', 'MISSING ADCI'])
         case('4 a code with no record is MISSING',
              [root, '--code', 'ZZZZ', '--statement', os.path.join(tmp, 'match.txt')], 1, ['MISSING ZZZZ'])
+        # 8. A manifest that exists and names nothing must not read as a pass: it is the same empty run in a file.
+        _empty = os.path.join(tmp, 'empty_manifest.json')
+        with open(_empty, 'w', encoding='utf-8') as fh:
+            fh.write('{}')
+        case('8 an empty manifest is COULD NOT RUN, not zero checked',
+             [root, '--manifest', _empty, '--report'], 2, ['COULD NOT RUN', 'names no code'])
+
         case('5 no manifest cannot run (default mode)',
              [root, '--manifest', os.path.join(tmp, 'none.json')], 2, ['COULD NOT RUN'])
         case('6 --report prints the finding and stays green',
@@ -210,7 +217,17 @@ def main(argv):
         # The manifest is written by the readers, so it accepts both shapes: a bare code -> path map, and the richer
         # record that carries the statement's date and the sha256 of the bytes the reader actually read. A dict value
         # must name its text, or the entry is a record of a statement nobody can point at.
-        for code, val in sorted((man.get('codes') or man).items()):
+        # A MANIFEST THAT NAMES NOTHING IS A CHECK THAT CHECKED NOTHING (1 January 2027). A bare {} ran over zero
+        # codes and printed "0 code(s) checked, 0 finding(s), 0 could not run" with exit 0 under --report: the exact
+        # shape this repo keeps finding, an empty run reading as a pass. And {"codes": {}} fell back to the whole
+        # document, so "codes" itself became a code with no text. The codes block is now read as a block, and a
+        # manifest that names no code stops the run instead of passing it.
+        block = man.get('codes') if isinstance(man, dict) and isinstance(man.get('codes'), dict) else man
+        if not isinstance(block, dict) or not block:
+            print('card statement figure check: COULD NOT RUN - the manifest at %s names no code, so nothing was '
+                  'compared' % mpath)
+            return 2
+        for code, val in sorted(block.items()):
             if isinstance(val, dict):
                 path = val.get('text') or val.get('path')
             else:
