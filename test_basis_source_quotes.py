@@ -105,6 +105,29 @@ def period_lengths(text):
     return sorted({int(m.group(1)) for m in PERIOD_NUM.finditer(s)})
 
 
+def period_state(rec_len, pg_len, note):
+    """Which of the four states this record is in, in one place so the count and the control cannot disagree.
+
+    unverified  one side names no length, or a side names more than one (a page naming both 9 and 12 months is
+                describing two statements, and choosing the first match would invent a disagreement)
+    agree       both sides name the same single length
+    settled     they differ, and the note opens with 'settled': the document settled it and the page is the side that
+                is wrong, so this is the page builder's queue rather than a reader's
+    open        they differ, and the note says it has not been resolved: a reader's queue
+    fail        they differ, and the record carries no note at all - nothing says the disagreement was noticed
+    """
+    if not rec_len or not pg_len or len(rec_len) > 1 or len(pg_len) > 1:
+        return 'unverified'
+    if rec_len == pg_len:
+        return 'agree'
+    n = str(note or '').strip().lower()
+    if n.startswith('settled'):
+        return 'settled'
+    if n:
+        return 'open'
+    return 'fail'
+
+
 def page_period(code):
     p = os.path.join(PAGES, '%s.json' % code)
     if not os.path.exists(p):
@@ -203,32 +226,57 @@ def main():
                 continue
             bad.append((code, bs.get('field'), q[:120]))
     # the period, one field over
-    p_ok = p_bad = p_open = p_unv = 0
+    #
+    # FOUR STATES, NOT TWO (main, 1 January 2027). A record whose label disagrees with its page can be in one of two
+    # conditions that are not the same thing: the length is still unverified, or it was settled from the document and the
+    # page is the side that is wrong. The first is a reader's work and the second is the page builder's, and one count
+    # called them both "open", so a reader could not tell whether six periods were unread or three were read and waiting
+    # on a page. The middle state is named here rather than inferred from the prose: a note that opens with "settled" is a
+    # settlement and says which document settled it, and any other note is a period nobody has resolved yet.
+    p_ok = p_settled = p_open = p_unv = p_bad = 0
     p_fail = []
     for code, rec in sorted(cr.items()):
         if not isinstance(rec, dict):
             continue
         rec_len = period_lengths(str(rec.get('period') or '') + ' ' + str(rec.get('period_ar') or ''))
         pg_len = page_period(code)
-        if not rec_len or not pg_len:
+        state = period_state(rec_len, pg_len, str(rec.get('period_note') or ''))
+        if state == 'unverified':
             p_unv += 1
-            continue
-        if len(rec_len) > 1 or len(pg_len) > 1:
-            p_unv += 1
-            continue
-        if rec_len == pg_len:
+        elif state == 'agree':
             p_ok += 1
-        elif str(rec.get('period_note') or '').strip():
+        elif state == 'settled':
+            p_settled += 1
+        elif state == 'open':
             p_open += 1
         else:
             p_bad += 1
             p_fail.append((code, rec_len[0], pg_len[0]))
+    # THE TOTAL RECONCILES OR THE LABELS CHANGED THE POPULATION. The four states have to add up to the records this loop
+    # walked, or a bucket is losing records to a condition nobody named.
+    p_total = p_ok + p_settled + p_open + p_unv + p_bad
+    p_walked = sum(1 for r in cr.values() if isinstance(r, dict))
+    report(p_total == p_walked, 'the four period states account for every record, none lost between the buckets',
+           '%d in the states, %d records walked' % (p_total, p_walked))
+    # NEGATIVE CONTROL, built in rather than demonstrated once by hand: the same record in each state lands in exactly one
+    # bucket, and a settlement never counts as an unsettled period or as an agreement with the page.
+    controls = [
+        (['9M'], ['9M'], 'settled 1 January 2027 from the document', 'agree'),
+        (['9M'], ['6M'], 'settled 1 January 2027 from the document', 'settled'),
+        (['9M'], ['6M'], 'open: neither side has been settled', 'open'),
+        (['9M'], ['6M'], '', 'fail'),
+        ([], ['6M'], 'settled', 'unverified'),
+    ]
+    bad_controls = [(r, p, n, want, period_state(r, p, n)) for r, p, n, want in controls
+                    if period_state(r, p, n) != want]
+    report(not bad_controls, 'each period state is reachable and none of them swallows another',
+           json.dumps(bad_controls, ensure_ascii=False)[:600])
     report(not p_fail, 'every period label names the length its own page names',
            json.dumps(p_fail, ensure_ascii=False)[:600])
     report(not bad, 'every stated basis quotes a line that can be found', json.dumps(bad, ensure_ascii=False)[:600])
     report(not no_basis, 'a basis read from a page is a basis the record carries', ','.join(no_basis))
-    print('  PERIOD: %d agree with the page, %d carry an open note, %d unverified (no length on one side or several on one side)'
-          % (p_ok, p_open, p_unv))
+    print('  PERIOD: %d agree with the page, %d settled from the document and the page owed, %d open (a reader\'s work), '
+          '%d unverified (no length on one side or several on one side)' % (p_ok, p_settled, p_open, p_unv))
     print('\n%d page quote(s) matched verbatim, %d document quote(s) accepted with their source named, '
           '%d quote(s) found in the reader\'s own note, %d recorded as unsupported with a reason, %d failure(s)'
           % (checked, document_quotes, note_quotes, unsupported, fails))
