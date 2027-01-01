@@ -16,7 +16,38 @@ import re
 import sys
 
 path = sys.argv[1] if len(sys.argv) > 1 else '.github/workflows/close-build.yml'
-text = open(path, encoding='utf-8').read()
+def strip_comments(text, lang):
+    """Comment text is not code (1 January 2027).
+
+    THIS CHECK PASSED WITH THE THING IT MEASURES COMMENTED OUT. test_card_status_wiring.py asserted that the card_status
+    generator is wired into the close build by matching substrings line by line, and a '#' line carrying the script name
+    and --write satisfied every condition: the build could lose both writers and the suite still printed PASS. The same
+    shape sits in any check that decides a wiring by finding a name in a file's text, so comments are stripped before
+    the match, per language: # to end of line for yaml, py and sh; // and /* */ for js and ts. Quotes are tracked, so a
+    '#' inside a string and the // in https:// are left alone.
+    """
+    out, i, n, quote = [], 0, len(text), ''
+    js = lang in ('js', 'ts', 'tsx', 'mjs')
+    while i < n:
+        ch = text[i]
+        if quote:
+            out.append(ch)
+            if ch == '\\' and i + 1 < n:
+                out.append(text[i + 1]); i += 2; continue
+            if ch == quote: quote = ''
+            i += 1; continue
+        if ch in ('"', "'", '`'):
+            quote = ch; out.append(ch); i += 1; continue
+        if js and ch == '/' and i + 1 < n and text[i + 1] == '*':
+            j = text.find('*/', i + 2); i = n if j < 0 else j + 2; continue
+        if js and ch == '/' and i + 1 < n and text[i + 1] == '/':
+            j = text.find('\n', i); i = n if j < 0 else j; continue
+        if not js and ch == '#':
+            j = text.find('\n', i); i = n if j < 0 else j; continue
+        out.append(ch); i += 1
+    return ''.join(out)
+
+text = strip_comments(open(path, encoding='utf-8').read(), 'yaml')
 lines = text.splitlines()
 
 

@@ -4,6 +4,37 @@ import datetime, json, os, re, subprocess, sys, tempfile
 sys.path.insert(0, 'scripts')
 from zoneinfo import ZoneInfo
 import final_close_rule as F, close_build_gate as G
+def strip_comments(text, lang):
+    """Comment text is not code (1 January 2027).
+
+    THIS CHECK PASSED WITH THE THING IT MEASURES COMMENTED OUT. test_card_status_wiring.py asserted that the card_status
+    generator is wired into the close build by matching substrings line by line, and a '#' line carrying the script name
+    and --write satisfied every condition: the build could lose both writers and the suite still printed PASS. The same
+    shape sits in any check that decides a wiring by finding a name in a file's text, so comments are stripped before
+    the match, per language: # to end of line for yaml, py and sh; // and /* */ for js and ts. Quotes are tracked, so a
+    '#' inside a string and the // in https:// are left alone.
+    """
+    out, i, n, quote = [], 0, len(text), ''
+    js = lang in ('js', 'ts', 'tsx', 'mjs')
+    while i < n:
+        ch = text[i]
+        if quote:
+            out.append(ch)
+            if ch == '\\' and i + 1 < n:
+                out.append(text[i + 1]); i += 2; continue
+            if ch == quote: quote = ''
+            i += 1; continue
+        if ch in ('"', "'", '`'):
+            quote = ch; out.append(ch); i += 1; continue
+        if js and ch == '/' and i + 1 < n and text[i + 1] == '*':
+            j = text.find('*/', i + 2); i = n if j < 0 else j + 2; continue
+        if js and ch == '/' and i + 1 < n and text[i + 1] == '/':
+            j = text.find('\n', i); i = n if j < 0 else j; continue
+        if not js and ch == '#':
+            j = text.find('\n', i); i = n if j < 0 else j; continue
+        out.append(ch); i += 1
+    return ''.join(out)
+
 bad = 0
 # THE SUMMARY LINE CARRIES THE SKIPS (main, 30 December 2026). A suite that ends «ALL PASS» with seven SKIPs reads as
 # green, and seven fixtures pinned to 2026-12-02 will keep skipping until somebody re-pins them: 89 PASS and 7 SKIP is
@@ -139,7 +170,7 @@ r2 = subprocess.run([sys.executable, cwd0 + '/scripts/ledger_rewind.py', '2026-1
 t('L3 ledger_rewind keeps entries up to the date and clears the partial state', r2.returncode == 0 and LG['processed_through'] == '2026-11-26' and [x['id'] for x in LG['entries']] == ['a'] and 'held_back' not in LG and LG['partial_sessions'] == [] and LG['tv_reconcile'] == [], (r2.stdout, LG))
 os.chdir(cwd0)
 import close_build_check as CC
-src = open('scripts/close_build_check.py').read()
+src = strip_comments(open('scripts/close_build_check.py').read(), 'py')
 t('L4 close check fails when the spark tab is not on the session (source check)', "signals_tab as_of_close" in src and "processed_through" in src and "held-back or partial" in src)
 t('L5 close-build runs the index pass with INDEX_CLOSE_PASS and commits egx30_level.json', 'INDEX_CLOSE_PASS=1 python3 scripts/egx30_level.py' in open('.github/workflows/close-build.yml').read() and 'egx30_level.json' in open('.github/workflows/close-build.yml').read().split('Commit and push')[1])
 t('L6 signals-gen also runs after flow-signal and close-build', all(x in open('.github/workflows/signals-gen.yml').read().split('workflow_run:')[1].split('schedule:')[0] for x in ('prelim-bar', 'flow-signal', 'close-build')))
