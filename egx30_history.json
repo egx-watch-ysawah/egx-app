@@ -2,7 +2,20 @@
  "kind": "egx30-daily-close-history",
  "note": "Daily EGX30 closes keyed by session date, backfilled so any two sessions can be compared. This is the history file; egx30_level.json is the live snapshot and is untouched by this one.",
  "source": "TradingView EGX:EGX30, 1D bars, read from data.tradingview.com chart websocket (no login, free/delayed)",
- "source_note": "free delayed data, closes only, no volume; TradingView reuse terms not verified. One pull, not a running feed: refresh by re-running the pull, not by editing this file by hand.",
+ "source_note": "free delayed data, closes only, no volume; TradingView reuse terms not verified.",
+ "maintenance": "One writer at a time. After the backfill below, the only writer is scripts/egx30_history_append.py, which the close build calls once per session after egx30_level.json is written: it adds one keyed date and nothing else. It refuses a mid-session tick, a date at or before the last stored session, a Friday or Saturday, and a move over 12% from the last close. Never hand-edit the closes; a hand edit cannot be told apart from a source reading afterwards.",
+ "re_pull": {
+  "why": "A full rebuild (not an append) is only needed if the file is lost, or if a source change makes the old closes wrong.",
+  "how": "TradingView chart websocket, same recipe as tv_rows() in scripts/fetch_flow_hist.py: connect to data.tradingview.com /socket.io/websocket, set_auth_token unauthorized_user_token, chart_create_session, resolve_symbol with {\"symbol\":\"EGX:EGX30\",\"adjustment\":\"splits\"}, create_series 1D for 8000 bars, read the \"v\":[time,o,h,l,c,v] rows, keep the close and round it to 2 decimals. One request, no login, no retry loop.",
+  "after_pulling": [
+   "the last close must equal the EGX30 level in egx30_level.json for the same session_date, exactly",
+   "every session held in fairvalue/index_history.json must agree within 0.1",
+   "the stored 5-session returns for 2026-11-26, 2026-11-29, 2026-12-06 and 2026-12-08 must still come out at 1.19, 0.13, -1.37, -3.08",
+   "re-run this build and diff the two files; a close that moves without a source change is a reason to stop, not to accept"
+  ],
+  "not_a_feed": "this file is a pull, not a subscription: it has no history before 1998-01-01 because that is where the index starts, and no sessions on days the exchange was shut."
+ },
+ "gap_meaning": "Every gap over 7 calendar days is a window in which the exchange was closed and the source has no session: it is a market closure, not a hole in the pull. 2011-01-27 to 2011-03-23 (55 days) is the closure during the 2011 uprising, when the index closed at 5,646.5 and reopened at 5,142.71; the other six are Eid and holiday clusters. A missing date inside a normal week would be a real hole and should be treated as one.",
  "retrieved_at_utc": "2027-01-01T08:13:03.160679Z",
  "symbol": "EGX:EGX30",
  "timeframe": "1D",
@@ -47,43 +60,43 @@
     "from": "2008-09-29",
     "to": "2008-10-07",
     "calendar_days": 8,
-    "note": "no sessions in the source for this window (holiday cluster)"
+    "note": "exchange closed (holiday cluster)"
    },
    {
     "from": "2011-01-27",
     "to": "2011-03-23",
     "calendar_days": 55,
-    "note": "the exchange was closed through the 2011 uprising; no sessions in the source for this window"
+    "note": "exchange closed (2011 uprising)"
    },
    {
     "from": "2020-05-21",
     "to": "2020-05-31",
     "calendar_days": 10,
-    "note": "no sessions in the source for this window (holiday cluster)"
+    "note": "exchange closed (holiday cluster)"
    },
    {
     "from": "2022-04-28",
     "to": "2022-05-08",
     "calendar_days": 10,
-    "note": "no sessions in the source for this window (holiday cluster)"
+    "note": "exchange closed (holiday cluster)"
    },
    {
     "from": "2022-07-07",
     "to": "2022-07-17",
     "calendar_days": 10,
-    "note": "no sessions in the source for this window (holiday cluster)"
+    "note": "exchange closed (holiday cluster)"
    },
    {
     "from": "2023-06-26",
     "to": "2023-07-04",
     "calendar_days": 8,
-    "note": "no sessions in the source for this window (holiday cluster)"
+    "note": "exchange closed (holiday cluster)"
    },
    {
     "from": "2024-06-13",
     "to": "2024-06-23",
     "calendar_days": 10,
-    "note": "no sessions in the source for this window (holiday cluster)"
+    "note": "exchange closed (holiday cluster)"
    }
   ]
  },
@@ -136,6 +149,7 @@
    }
   }
  },
+ "appends": [],
  "closes": {
   "1998-01-01": 1000.25,
   "1998-01-04": 998.39,
