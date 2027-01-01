@@ -406,6 +406,39 @@ def drop_unbacked(text, field=''):
     new = '، '.join(k.strip() for k in keep if k.strip())
     new = re.sub(r'^و(?=\S)', '', new) if not new.startswith('والسعر') else new
     return (new + end) if new else '', text
+STALE_PRICE = re.compile(r'(?:السعر|والسعر|فالسعر)\s*(?:الحالي\s*|المعروض\s*)?([\d,]+(?:\.\d+)?)')
+NUMIN = re.compile(r'\d[\d,]*(?:\.\d+)?')
+def drop_reason(entry, card, c):
+    """Why a clause with no recorded reason was dropped, in words a reader can check.
+
+    Two cases are computable and neither is a judgement: the sentence prints a price the card no longer prints, so the
+    line would contradict the price above it; or the figures it printed are still printed by a line that was kept, so
+    it was a second copy. Anything else returns None and the caller records that the condition is unrecorded - an
+    invented reason is worse than a blank one, and this whole family of defects is a specific reason replaced by a
+    generic one.
+    """
+    orig = str(entry.get('original') or '')
+    px = (c or {}).get('price')
+    m = STALE_PRICE.search(orig)
+    if m and isinstance(px, (int, float)) and px > 0:
+        try: v = float(m.group(1).replace(',', ''))
+        except ValueError: v = None
+        if v is not None and abs(v - px) > 0.005:
+            return ('prints the price %g and the card prints %g, so the line was dropped instead of printing a figure '
+                    'the price above it contradicts' % (v, px))
+    kept = []
+    for _v in (card or {}).values():
+        if isinstance(_v, str): kept.append(_v)
+        elif isinstance(_v, list): kept += [x for x in _v if isinstance(x, str)]
+    on = set(NUMIN.findall(orig))
+    if on:
+        for k in kept:
+            kn = set(NUMIN.findall(k))
+            if len(on & kn) >= max(2, len(on) // 2):
+                return ('its figures (%s) are restated in a line that was kept, so it was a second copy of a figure the '
+                        'card already prints' % '، '.join(sorted(on & kn)[:4]))
+    return None
+
 EDGE = re.compile(r'عند قاع|عند سقف|عند الطرف|أصغر من عرض|أصغر بكتير من عرض')
 NEARLOW = re.compile(r'قريب من (?:أول مدى|أدنى مدى)[^(]*\(\s*(\d+(?:\.\d+)?)')
 def near_low_ref(text):
@@ -744,6 +777,17 @@ def build(root=ROOT):
         if code in HEADLINE_NINE and card.get('headline_ar'):
             card['headline_ar'], _ok9 = complete_headline(code, card['headline_ar'])
             if not _ok9: fail.append((code, 'headline_ar complete'))
+        # WHY A LINE WAS DROPPED, WRITTEN DOWN (main, 1 January 2027). drop_unbacked removes a clause that prints a
+        # literal multiple or percent next to a live price slot, and until today it left no reason behind: 29 of the 53
+        # dropped clauses carried reason: null, so a reader could not tell a decision from a silence. The reason is
+        # computable for most of them (see drop_reason), and where it is not, the entry says so instead of guessing.
+        for _x in drops_all:
+            if _x.get('code') != code or _x.get('reason'): continue
+            _why = drop_reason(_x, card, c)
+            if _why: _x['reason'] = _why
+            else:
+                _x['note'] = ('the condition that dropped this clause is not recorded: it printed a literal figure next '
+                              'to a live price and nothing left in the card says which figure it came from')
         b = bases(d, inp.get(code))
         rows[code] = {'code': code, 'marker_at_template': marker(c), 'bases': b, 'slots_used': used, 'conditioned_sentences': nc,
                       'templated': bool(used), 'index_map': idx_map, 'fields': card}
