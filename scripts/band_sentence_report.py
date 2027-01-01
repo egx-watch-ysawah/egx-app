@@ -93,6 +93,14 @@ def main():
     return 0
 
 
+# A SENTENCE THAT NAMES ITSELF AS A SCENARIO IS A BAND OF ITS OWN, WHATEVER THE DISTANCE (main, 1 January 2027: a legitimate
+# scenario band stays silent). MFSC's first hit proves the need: «حساسية: على أساس السنة المالية 2025/2026 لوحدها … النطاق يبقى
+# 27.23 إلى 61.19» is a sensitivity computed on a different basis, not a label stuck a digit off - and it lands inside a
+# half-piastre line only because that sensitivity happens to be close to the card's own band. Distance alone cannot tell the two
+# apart; the word the sentence uses can.
+SCENARIO = ('حساسية', 'سيناريو', 'لوحده', 'لوحدها', 'على أساس')
+
+
 def _foreign_at(text, L, H, abs_tol, rel_floor):
     """The band a sentence prints, when it is not this card's band at the given tolerance. None when there is no band, or when
     the band is the card's own. This is price_sync's parse - the same regex, the same numbers - with a different tolerance."""
@@ -103,6 +111,10 @@ def _foreign_at(text, L, H, abs_tol, rel_floor):
         if a_ is None or b_ is None:
             continue
         if abs(a_ - L) <= tol and abs(b_ - H) <= tol:
+            return None
+        # the clause the band sits in, so a sensitivity is named as one and a stuck label is not excused by a word elsewhere
+        clause = text[max(0, m.start() - 200):m.start()]
+        if any(w in clause for w in SCENARIO):
             return None
         return (a_, b_)
     return None
