@@ -50,6 +50,16 @@ on:
       # was not in this list, so the join that put a ROCE on 41 cards reached main and the site kept serving the old
       # 90-record file. A served data file with no push trigger is a deploy that depends on the next cron noticing.
       - 'fairvalue/capital_returns.json'
+      # THE REST OF WHAT build.mjs COPIES (1 January 2027). capital_returns.json was the one that bit, but the audit is
+      # the point: build.mjs copies eleven fairvalue files into dist and six of them were named nowhere in this list, so
+      # a hand-pushed change to any of them would have sat on main with the site serving the old file. This list is now
+      # every fairvalue file that reaches dist, checked against build.mjs rather than against what changed recently.
+      - 'fairvalue/ui_inputs.json'
+      - 'fairvalue/market_multiple_cards.json'
+      - 'fairvalue/card_status.json'
+      - 'fairvalue/short_sellable.json'
+      - 'fairvalue/verdicts.json'
+      - 'fairvalue/signals_reference.json'
       - 'fairvalue/card_templates_refusal.json'
       - 'fairvalue/peer_pull_status.json'
       - 'face/generated.ts'                        # the faces the card build writes; a face-only regen deploys nothing without this
