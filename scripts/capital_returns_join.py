@@ -494,10 +494,31 @@ def main():
             src['withdrawn_at'] = datetime.datetime.now().isoformat(timespec='seconds')
             src['withdrawn_by'] = origin
             src['withdrawn_reason'] = 'the manifest no longer carries this code'
-    if not a.dry_run and (created or filled_list or withdrawn or corrected):
+    # WRITE WHENEVER ANYTHING WAS COMPUTED, AND THEN READ IT BACK (main, 1 January 2027). The first version of this guard was a
+    # list of operations a person had to remember to extend, and it did not include corrections - so a run computed thirteen
+    # corrections, printed them, and wrote nothing, while reporting thirteen corrected. A report that states intent is a claim;
+    # only what the file contains afterwards is evidence. So: any computed change writes, and the file is then re-read and
+    # compared with what the run says it did, and a disagreement between the two fails the run.
+    intended = len(created) + len(filled_list) + len(withdrawn) + len(corrected)
+    written_ok = True
+    if not a.dry_run and intended:
         with open(cr_path, 'w', encoding='utf-8') as f:
             json.dump(cr, f, ensure_ascii=False, indent=1)
             f.write('\n')
+        back = load(cr_path)
+        for x in created:
+            if back.get(x['code']) != x['record']:
+                print('  WRITE-BACK MISMATCH: %s was created and the file does not carry it' % x['code'])
+                written_ok = False
+        for x in corrected:
+            rec = back.get(x['code']) or {}
+            limb = rec.get('roce') if isinstance(rec.get('roce'), dict) else rec.get('roe')
+            if not isinstance(limb, dict) or round(float(limb.get('value', -1e18)), 2) != round(float(x['new']), 2):
+                print('  WRITE-BACK MISMATCH: %s was corrected to %s and the file does not carry it' % (x['code'], x['new']))
+                written_ok = False
+        if not written_ok:
+            print('capital_returns_join: THE RUN REPORTED CHANGES THE FILE DOES NOT CARRY')
+            return 1
 
     n_block = sum(1 for x in malformed_entries if x['blocking'])
     print('capital_returns_join: %d manifest(s), %d created, %d finding(s), %d malformed (%d blocking, %d shape only), '
