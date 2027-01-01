@@ -1150,7 +1150,7 @@ jobs:
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
           rc=0
-          python3 scripts/card_statement_figure_check.py . --manifest fairvalue/statement_texts.json --report > /tmp/stmt_figures.txt || rc=$?
+          python3 scripts/card_statement_figure_check.py . --manifest fairvalue/statement_reader_manifest.json --report > /tmp/stmt_figures.txt || rc=$?
           cat /tmp/stmt_figures.txt
           { echo '### Card ROCE and FCF against the statement'
             grep -E '^(MISMATCH|MISSING|REFUSED|COULD-NOT-RUN|statement figure check|card statement figure check)' /tmp/stmt_figures.txt | head -20

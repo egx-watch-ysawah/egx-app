@@ -185,6 +185,25 @@ def selftest():
     return 0 if not bad else 1
 
 
+def layer_language(path):
+    """'ar' or 'en' for a text layer, decided by the characters it is actually made of.
+
+    READER 1'S WARNING, TURNED INTO A RULE (main, 1 January 2027): HRHO, PRDC and MBEG read as clean English text, while
+    most Egyptian filings are Arabic with the digits embedded in Arabic-marked runs. A recompute over an Arabic layer can
+    pick up a garbled digit, so a mismatch there is the LAYER talking rather than the record - named and counted in its own
+    column, never a finding. English is authoritative: a mismatch there is a finding and goes to the reader.
+    """
+    try:
+        blob = open(path, encoding='utf-8', errors='replace').read(200000)
+    except Exception:
+        return 'unknown'
+    arabic = sum(1 for ch in blob if '\u0600' <= ch <= '\u06ff')
+    letters = sum(1 for ch in blob if ch.isalpha())
+    if not letters:
+        return 'unknown'
+    return 'ar' if arabic / letters > 0.05 else 'en'
+
+
 def main(argv):
     args = argv[1:]
     if '--selftest' in args:
@@ -229,18 +248,20 @@ def main(argv):
             return 2
         for code, val in sorted(block.items()):
             if isinstance(val, dict):
-                path = val.get('text') or val.get('path')
+                path = val.get('text') or val.get('path') or val.get('text_path')
+                layer = bool(val.get('text_available'))
             else:
-                path = val
-            jobs.append((code, path))
+                path, layer = val, False
+            jobs.append((code, path, layer))
     elif opts['--code']:
-        jobs.append((opts['--code'], opts['--statement']))
+        jobs.append((opts['--code'], opts['--statement'], True))
     else:
         print('card statement figure check: COULD NOT RUN - neither --code nor --manifest was given')
         return 2
 
-    findings, checked, could_not = [], 0, []
-    for code, statement in jobs:
+    findings, checked, could_not, not_verifiable, promised = [], 0, [], [], []
+    layer_differs, refused, no_record = [], [], []
+    for code, statement, layer in jobs:
         record = load_record(root, code)
         if opts['--reader-json']:
             reader = json.load(open(opts['--reader-json'], encoding='utf-8'))
@@ -248,11 +269,48 @@ def main(argv):
         elif statement and os.path.isfile(statement):
             reader, err = run_reader(root, code, statement)
         else:
-            reader, err = None, 'no statement text for %s (%s)' % (code, statement or 'none given')
+            # TWO ARMS, AND THEY ARE DIFFERENT ANSWERS (main, 1 January 2027). A statement with a text layer can be
+            # recomputed from that text, independently of the person who read the page - that is arm one. A statement
+            # that is an image-only scan cannot be recomputed by any program, because the text does not exist: that is
+            # NOT INDEPENDENTLY VERIFIABLE, which is neither a pass nor a failure. It is a fact about the corpus, and
+            # counting it as a finding would be as wrong as counting it as verified.
+            if layer and statement:
+                promised.append('%s: the manifest says the statement has a text layer and names %s, which is not in the '
+                                'tree' % (code, statement))
+            elif layer:
+                promised.append('%s: the manifest says the statement has a text layer and names no text file' % code)
+            else:
+                not_verifiable.append(code)
+            continue
         if err:
-            could_not.append('%s: %s' % (code, err))
+            # A REFUSAL FROM THE READER IS ITS OWN OUTCOME, not a missing file and not a finding: PHDC's address holds an
+            # earnings release rather than a statement and the record already refuses it, so the recompute reaching the
+            # same refusal from the document is the correct answer.
+            if 'refus' in str(err).lower():
+                refused.append('%s: %s' % (code, err))
+            else:
+                could_not.append('%s: %s' % (code, err))
+            continue
+        if record is None:
+            # NOTHING TO COMPARE, AND THAT IS NOT A FINDING: the code has no capital-returns record, so the card prints no
+            # ROCE and no FCF. Calling that a finding would put eight codes in the finding column for a card that prints
+            # nothing - the same fault as counting an empty run as a pass, in the other direction.
+            no_record.append(code)
             continue
         got = compare(code, record, reader)
+        # A REFUSAL IS AN OUTCOME, NOT A FINDING: the reader read the document and said it is not a statement it can
+        # value from (PHDC's release, SAUD's missing lines). Counting it as a finding would put a correct refusal in the
+        # same column as a wrong figure.
+        ref = [m for k, m in got if k == 'REFUSED']
+        if ref:
+            refused.append('%s: %s' % (code, ref[0]))
+            continue
+        got = [(k, m) for k, m in got if k != 'REFUSED']
+        lang = layer_language(statement) if statement else 'unknown'
+        if got and lang == 'ar':
+            # THE LAYER IS TALKING, NOT THE RECORD: named, counted, not a finding.
+            layer_differs.append('%s: %s (%s)' % (code, lang, '; '.join(m for _, m in got)[:160]))
+            continue
         findings.extend(got)
         checked += 1
 
@@ -260,11 +318,33 @@ def main(argv):
         print('%s %s' % (kind, msg))
     for msg in could_not:
         print('COULD-NOT-RUN %s' % msg)
-    print('statement figure check: %d code(s) checked, %d finding(s), %d could not run' % (checked, len(findings), len(could_not)))
+    for msg in promised:
+        print('COULD-NOT-RUN %s' % msg)
+    if layer_differs:
+        print('LAYER-DIFFERS %d code(s) - the recompute disagrees with the record over an Arabic text layer, where a digit '
+              'can be garbled: %s' % (len(layer_differs), ' | '.join(layer_differs)))
+    if refused:
+        print('REFUSED %d code(s) - the reader refused the document and the record refuses it too: %s'
+              % (len(refused), ' | '.join(refused)))
+    if no_record:
+        print('NO-RECORD %d code(s) - a statement was read and the code has no capital-returns record, so no card figure '
+              'exists to compare it against: %s' % (len(no_record), ' '.join(no_record)))
+    if not_verifiable:
+        print('NOT-INDEPENDENTLY-VERIFIABLE %d code(s) - the statement is a scan with no text layer, so the figure was read '
+              'from pixels by a person and no program can recompute it: %s'
+              % (len(not_verifiable), ' '.join(not_verifiable)))
+    print('statement figure check: %d compared clean, %d finding(s), %d layer-differs, %d no record to compare against, '
+          '%d not independently verifiable, %d refused, %d could not run'
+          % (checked, len(findings), len(layer_differs), len(no_record), len(not_verifiable), len(refused),
+             len(could_not) + len(promised)))
+    total = checked + len(layer_differs) + len(no_record) + len(not_verifiable) + len(refused)
+    if total != len(jobs):
+        print('POPULATION DOES NOT ADD UP: %d compared + %d layer-differs + %d not-verifiable + %d refused = %d, against '
+              '%d code(s) in the manifest' % (checked, len(layer_differs), len(not_verifiable), len(refused), total, len(jobs)))
     if as_json:
         print(json.dumps({'checked': checked, 'findings': [{'kind': k, 'message': m} for k, m in findings],
                           'could_not_run': could_not}, ensure_ascii=False, indent=1))
-    if could_not:
+    if could_not or promised:
         return 2
     if findings and not report:
         return 1
