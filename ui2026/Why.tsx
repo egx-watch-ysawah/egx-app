@@ -71,7 +71,6 @@ export function whyLines(rec: WhyRec, limb: string): { short: string[]; full: st
 // coverage gate refuses a record whose face line runs past the budget, so an over-long line goes back to the writer
 // instead of stretching the card. Forty-two characters is what a 360px row holds after the mark, the gap and the
 // padding; التفصيل carries the rest.
-export const WHY_BUDGET = 42;
 type Kind = { key: string; mark: string; cls: string; prefix: string };
 const KINDS: Kind[] = [
   { key: 'means', mark: '◼', cls: 'why-m', prefix: 'معناها' },
