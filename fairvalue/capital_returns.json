@@ -3794,7 +3794,9 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:17:46"
+   "filled_at": "2027-01-01T11:17:46",
+   "unverified_at": "2027-01-01T11:23:10",
+   "unverified_reason": "two reads of page 6 disagree by ~11.9x: record base 2,336,461,544.87 (total assets 2,845,028,414.17 less current liabilities 508,566,869.30) against the 600dpi read of liabilities 50,581,619.38 and liabilities+equity 240,012,157.46. Neither is a scale slip on the other, so the statement identity is in question."
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3802,10 +3804,9 @@
   "statement_date": null,
   "roce": {
    "value": 27.28,
+   "prior": 24.6,
    "reason_ar": "",
-   "numerator": 637313187.39,
-   "base": 2336461544.87,
-   "prior": 24.6
+   "note_ar": "الرقم موقوف: قراءتين لنفس الصفحة (٦) اختلفوا بفرق ١١٫٩ مرة. السجل كان مبني على إجمالي أصول ٢٬٨٤٥٬٠٢٨٬٤١٤٫١٧ ناقص التزامات متداولة ٥٠٨٬٥٦٦٬٨٦٩٫٣٠، وقراءة ٦٠٠ نقطة بتقول إجمالي الالتزامات ٥٠٬٥٨١٬٦١٩٫٣٨ وحقوق ملكية والتزامات ٢٤٠٬٠١٢٬١٥٧٫٤٦. مش فرق مقاس، ده قوائم مختلفة، فالنسبة مش مطبوعة لحد ما الاتنين يتصالحوا."
   },
   "fcf": {
    "value": 107727430.3,
