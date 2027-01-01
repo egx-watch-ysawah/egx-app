@@ -126,6 +126,12 @@ const MISSING_AR: Record<'roce' | 'fcf', string> = {
   roce: 'القوائم مش بتطبع سطر ربح التشغيل',
   fcf: 'صفحة التدفق النقدي مش مقروءة',
 };
+// TWO DIFFERENT STATES PRINTED THE SAME SENTENCE (main, 1 January 2027). fcfRepro refuses a figure that does not
+// reproduce from its own components - the right test, it is what stops a figure being carried without the arithmetic
+// behind it - but a record with the figure and no ocf/capex printed «صفحة التدفق النقدي مش مقروءة», which says the page
+// was never read when the page was read and the two lines the figure is built from were not recorded. Seven records
+// carried that false sentence: AXPH, BIOC, CAED, CCRS, CFGH, ELEC, ETEL. A failed reproduction now says what happened.
+const FCF_UNVERIFIED_AR = 'التدفق النقدي الحر محسوب في السجل، بس السطرين اللي بيتبنى منهم — التشغيل والاستثمار — مش مسجلين، فمش بنعرضه.';
 // A REFUSAL ABOUT THE UNIT IS A DIFFERENT REFUSAL from one about a missing line (main, 28 December 2026), and the
 // chip says which: a record marks it with unit_refused, or its reason names the unit.
 const UNIT_REFUSED_AR = 'الوحدة في القوائم مش مقروءة';
@@ -422,7 +428,7 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
         <div className={'cr-row' + (fcfRefused || fcfPending || fcfAbsent ? ' cr-refused-row' : '')} data-row="fcf">
           <div className="cr-lab">التدفق النقدي الحر</div>
           <div className="cr-val">
-            {fcfRefused ? <Refusal reason={fcfReason} limb="fcf" unitRefused={(fcf as any).unit_refused === true} /> : fcfAbsent ? <Pending reason={FCF_NO_FIGURE} /> : fcfPending ? <Pending reason={fcfReason} /> : (
+            {fcfRefused ? <Refusal reason={fcfReason || (fcfFig(fcf) !== null && !fcfRepro(fcf) ? FCF_UNVERIFIED_AR : '')} limb="fcf" unitRefused={(fcf as any).unit_refused === true} /> : fcfAbsent ? <Pending reason={FCF_NO_FIGURE} /> : fcfPending ? <Pending reason={fcfReason} /> : (
               unitAr(unit) ? (
                 <Chip bad={fcfValue != null && fcfValue < 0}>
                   <Num>{fcfValue != null ? num(fcfValue) : ''} {unitAr(unit)}</Num>
