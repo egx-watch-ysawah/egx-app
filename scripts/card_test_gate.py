@@ -44,6 +44,8 @@ SUITES = [
     'test_heldcard',   # written, passed by hand, and outside this list until now: a suite outside the list cannot fail a build
     'test_provenance_source',   # every card page hands the close to the source the row names for it (29 December 2026)
     'test_note_stale',   # a refused market-assumption note says so on the page, and blames the note not the page (29 December 2026)
+    'test_roce_pilot',   # the ROCE/free-cash-flow pilot is two codes, an empty note renders nothing, and a three-month
+                         # period reads as three months (1 January 2027)
     'test_capital_returns_face',   # the face must not assert a comparison it has not got, and the bar shows where a segment ends (29 December 2026)
     'test_v83_dates',
     'test_v84_closedmatch',

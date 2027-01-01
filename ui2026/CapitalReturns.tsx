@@ -50,6 +50,23 @@ export type CapRec = {
   drawer_notes?: string[] | null;
 };
 
+// ROCE AND FREE CASH FLOW PILOT (main, 1 January 2027, from Youssef's own question). Two codes and no others: COMI
+// carries the free-cash-flow half and its ROCE refusal - a bank, where the ratio is 45%, 37% or 31% by definition, so the
+// record refuses a number and the card says why rather than showing a dash - and ACAP carries the ROCE half with a number,
+// its period and its basis. Nothing here ranks, percentiles or compares across periods: this population is not on one
+// period length, and a position computed across nine-month and three-month records would be a number with no meaning.
+export const ROCE_PILOT: Set<string> = new Set(['COMI', 'ACAP']);
+export function basisAr(b?: string): string {
+  const s = String(b || '').trim().toLowerCase();
+  if (s === 'consolidated') return 'مجمع';
+  if (s === 'standalone') return 'مستقل';
+  return '';                                    // an unstated basis prints nothing rather than a guess
+}
+// An empty note renders as NOTHING - no line, no dash, no sentence that only restates the figure. That is the case that
+// will be true for most of the population for weeks, so it is the one the pilot has to get right.
+export function pilotNote(s?: string): string { return String(s || '').trim(); }
+const txt = (v: unknown): string => (typeof v === 'string' ? v.trim() : '');
+
 let _cache: Promise<Record<string, CapRec>> | null = null;
 // A HALF IS ROUNDED AS A DECIMAL, NOT AS A BINARY FLOAT (main, 1 January 2027). 20.15 is stored as 20.149999999999999 and
 // (20.15).toFixed(1) prints 20.1, so a value ending in 5 printed one lower than any reader rounding by hand would: MTIE's
@@ -422,6 +439,8 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
               record is and the phrase made a plain absence sound like an internal excuse (main, 29 December 2026). */}
           {!roceRefused && pend ? <small className="cr-cap">الفترة: {pend}.{priorShown ? ''
             : priorOffFace ? ' مفيش رقم قبل معروض، فمفيش مقارنة.' : ' مفيش رقم قبل مسجل، فمفيش مقارنة.'}</small> : null}
+          {ROCE_PILOT.has(String(code || '')) && pilotNote((rec as any).roce_note) ? <small className="cr-cap" data-pilot-note="roce">{pilotNote((rec as any).roce_note)}</small> : null}
+          {ROCE_PILOT.has(String(code || '')) && basisAr((rec as any).basis) ? <small className="cr-cap" data-pilot-basis="1">الأساس: {basisAr((rec as any).basis)}.</small> : null}
         </div>
       ) : null}
       {fcf ? (
@@ -440,6 +459,8 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
           </div>
           {fcfRefused || fcfPending || fcfAbsent ? null : <Arrow rec={rec} limb="fcf" barNote={barNote} code={code} />}
           {fcfRefused || fcfPending ? null : (pend ? <small className="cr-cap">منتهية {pend}.</small> : null)}
+          {ROCE_PILOT.has(String(code || '')) && txt((rec as any).period_ar) ? <small className="cr-cap" data-pilot-period="fcf">الفترة: {txt((rec as any).period_ar)}.</small> : null}
+          {ROCE_PILOT.has(String(code || '')) && pilotNote((rec as any).fcf_note) ? <small className="cr-cap" data-pilot-note="fcf">{pilotNote((rec as any).fcf_note)}</small> : null}
           {fcfRefused || fcfPending || fcfAbsent || !unitAr(unit) ? null : <FcfBar value={fcfValue as number} ocf={fcfPart(fcf,'ocf') as number} capex={fcfPart(fcf,'capex') as number} unit={unit} />}
         </div>
       ) : null}
