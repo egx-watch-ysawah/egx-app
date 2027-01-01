@@ -11,10 +11,11 @@ CALLER: the close build, once per session, AFTER scripts/egx30_level.py has writ
 ONLY writer of egx30_history.json after the backfill. It appends and never rewrites a stored close, so a wrong level
 cannot quietly replace a good one: it either adds a new date or refuses.
 
-    python3 scripts/egx30_history_append.py [--level egx30_level.json] [--history egx30_history.json] [--dry-run]
+    python3 scripts/egx30_history_append.py [--level egx30_level.json] [--history egx30_history.json] [--session YYYY-MM-DD] [--dry-run]
 
 Exit codes: 0 appended, or nothing to do (the session is already stored); 1 refused (the file is left byte-identical).
-Refusals: the level is a mid-session tick rather than a close, the date is at or before the last stored session, the
+Refusals: the level is a mid-session tick rather than a close, the level file is on a different session than the one
+--session names, the date is at or before the last stored session, the
 date is a Friday or Saturday (the EGX week is Sunday-Thursday), the level is missing or not a positive number, or the
 level moved more than MAX_JUMP from the last stored close. A refusal prints one line saying which rule stopped it.
 """
@@ -81,7 +82,7 @@ def refresh_coverage(hist):
 
 
 def main(argv):
-    args = {'--level': 'egx30_level.json', '--history': 'egx30_history.json'}
+    args = {'--level': 'egx30_level.json', '--history': 'egx30_history.json', '--session': ''}
     dry = '--dry-run' in argv
     it = iter(argv)
     for a in it:
@@ -106,22 +107,32 @@ def main(argv):
     num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
     if not num(level) or level <= 0:
         print('refused: egx30_level.json has no usable EGX30 level'); return 1
-    if e.get('kind') != 'close':
-        # A mid-session level is a "snapshot" in the app's words, not the session's close; storing it would freeze a
-        # number the exchange never published as the day's close.
-        print('refused: EGX30 level is %r (as_of %s), not a close; the close build must run after the 14:30 tick'
-              % (e.get('kind') or 'unknown', e.get('as_of') or 'no tick')); return 1
     d = str(e.get('date') or '')
     try:
         day = date.fromisoformat(d)
     except ValueError:
         print('refused: EGX30 entry carries no usable date (%r)' % d); return 1
+    # THE RUN NAMES THE SESSION IT IS BUILDING, and this check comes before every other: without it a level file that
+    # step 4b failed to refresh looks exactly like a session already appended, the append says "nothing to do", and the
+    # history quietly misses the day. The workflow passes its gate's session, so a stale level file fails loudly.
+    if args['--session'] and d != args['--session']:
+        print('refused: egx30_level.json is on %s but this run is building %s; the close level step did not write this session'
+              % (d, args['--session'])); return 1
     if day.weekday() in WEEKEND:
         print('refused: %s is a %s; the exchange is shut' % (d, day.strftime('%A'))); return 1
+    # ALREADY STORED IS A PASS WHATEVER THE LEVEL FILE SAYS NOW. A rerun, or a session the backfill already covers, needs
+    # no write, and its level file may have been rewritten since with a mid-session tick (31 December 2026: the scanner's
+    # last tick for that session is 14:29:59, so kind is 'live' on a close the history already holds at 51,328.8).
+    # Refusing there would turn a rerun red over a number that is already correct and never needed appending.
+    if d in closes:
+        print('nothing to do: %s is already stored at %s' % (d, closes[d])); return 0
+    if e.get('kind') != 'close':
+        # A mid-session level is a "snapshot" in the app's words, not the session's close; storing it would freeze a
+        # number the exchange never published as the day's close.
+        print('refused: EGX30 level is %r (as_of %s), not a close; the close build must run after the 14:30 tick'
+              % (e.get('kind') or 'unknown', e.get('as_of') or 'no tick')); return 1
 
     last = max(closes)
-    if d == last:
-        print('nothing to do: %s is already stored at %s' % (d, closes[last])); return 0
     if d < last:
         print('refused: %s is older than the last stored session %s; this file only appends' % (d, last)); return 1
 
