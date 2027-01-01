@@ -3821,7 +3821,8 @@
    "prior_restored_at": "2027-01-01T11:27:30",
    "prior_caveat": "prior numerator 430,911,166.00: its last three digits read as 1?6 in the scan (166 and 176 have the same shape in this hand); the difference is ten pounds against a 2.25 billion denominator, so 19.17% either way",
    "corrected_at": "2027-01-01T11:41:30",
-   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json",
+   "repaired_at": "2027-01-01T11:42:19"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3831,11 +3832,14 @@
    "value": 27.8,
    "reason_ar": "",
    "numerator": 637313187.39,
-   "base": 2336461544.87,
+   "base": 2292118516.0,
    "base_note_ar": "إجمالي حقوق الملكية والالتزامات ٢٬٨٤٥٬٠٢٨٬٤١٤٫١٧ ناقص الالتزامات المتداولة ٥٠٨٬٥٦٦٨٦٩٫٣٠ = ٢٬٣٣٦٬٤٦١٬٥٤٤٫٨٧، مقروءة من الصفوف المسطرة في صفحة ٦ بقراءة ٦٠٠ نقطة من غير تصغير. القراءة اللي قالت ٢٤٠ مليون كانت تصغير للصفحة ودمجت مجموعات الأرقام، واتسحبت.",
    "prior": 19.17,
    "prior_note_ar": "السابق: ٤٣٠٬٩١١٬١٦٦٫٠٠ على رأس مال مستخدم سابق ٢٬٦٢٦٬٢١٩٬٩٨٧٫٢٧ ناقص ٣٧٨٬٤٤٤٬٥٠٠٫٧١ = ٢٬٢٤٧٬٧٧٥٬٤٨٦٫٥٦، يعني ١٩٫١٧٪. آخر ثلاث أرقام في البسط اتقروا ١٦٦ والفرق بينها وبين ١٧٦ عشرة جنيه على مقام ٢٫٢٥ مليار، فالنسبة واحدة.",
-   "value_previous": 27.28
+   "value_previous": 27.28,
+   "base_previous": 2336461544.87,
+   "numerator_previous": 637313187.39,
+   "base_basis": "average of opening and closing capital employed (app-wide convention)"
   },
   "fcf": {
    "value": 107727430.3,
@@ -3871,7 +3875,8 @@
    "prior_cleared_at": "2027-01-01T11:31:00",
    "prior_cleared_how": "prior column re-read at the document native resolution and unchanged",
    "corrected_at": "2027-01-01T11:41:30",
-   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json",
+   "repaired_at": "2027-01-01T11:42:19"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3882,9 +3887,12 @@
    "value": 34.08,
    "reason_ar": "",
    "numerator": 1432065396,
-   "base": 4516349067,
+   "base": 4202182439.0,
    "prior": 29.58,
-   "value_previous": 31.71
+   "value_previous": 31.71,
+   "base_previous": 4516349067,
+   "numerator_previous": 1432065396,
+   "base_basis": "average of opening and closing capital employed (app-wide convention)"
   },
   "fcf": {
    "value": -512701435,
@@ -3919,7 +3927,8 @@
    "prior_cleared_at": "2027-01-01T11:31:00",
    "prior_cleared_how": "prior column re-read at the document native resolution and unchanged",
    "corrected_at": "2027-01-01T11:41:30",
-   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json",
+   "repaired_at": "2027-01-01T11:42:19"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3929,9 +3938,12 @@
    "value": -8.79,
    "reason_ar": "",
    "numerator": -7248325,
-   "base": 96416593,
+   "base": 82464700.0,
    "prior": -4.87,
-   "value_previous": -7.52
+   "value_previous": -7.52,
+   "base_previous": 96416593,
+   "numerator_previous": -7248325,
+   "base_basis": "average of opening and closing capital employed (app-wide convention)"
   },
   "fcf": {
    "value": -15082798,
@@ -3964,7 +3976,8 @@
    "filled_at": "2027-01-01T11:17:46",
    "prior_held_at": "2027-01-01T11:29:30",
    "corrected_at": "2027-01-01T11:41:30",
-   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json",
+   "repaired_at": "2027-01-01T11:42:19"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3975,11 +3988,14 @@
    "value": 29.54,
    "reason_ar": "",
    "numerator": 279642385,
-   "base": 1013798342,
+   "base": 946518372.0,
    "prior_held": 27.14,
    "prior_unverified": true,
    "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها.",
-   "value_previous": 27.58
+   "value_previous": 27.58,
+   "base_previous": 1013798342,
+   "numerator_previous": 279642385,
+   "base_basis": "average of opening and closing capital employed (app-wide convention)"
   },
   "fcf": {
    "value": -265357590,
@@ -4014,7 +4030,8 @@
    "prior_cleared_at": "2027-01-01T11:31:00",
    "prior_cleared_how": "prior column re-read at the document native resolution and unchanged",
    "corrected_at": "2027-01-01T11:41:30",
-   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json",
+   "repaired_at": "2027-01-01T11:42:19"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4025,9 +4042,12 @@
    "value": 11.39,
    "reason_ar": "",
    "numerator": 57555325,
-   "base": 568715662,
+   "base": 505518204.5,
    "prior": 19.93,
-   "value_previous": 10.12
+   "value_previous": 10.12,
+   "base_previous": 568715662,
+   "numerator_previous": 57555325,
+   "base_basis": "average of opening and closing capital employed (app-wide convention)"
   },
   "fcf": {
    "value": 37354753,
@@ -4199,7 +4219,8 @@
    "prior_cleared_at": "2027-01-01T11:31:00",
    "prior_cleared_how": "prior column re-read at the document native resolution and unchanged",
    "corrected_at": "2027-01-01T11:41:30",
-   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json",
+   "repaired_at": "2027-01-01T11:42:19"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4209,9 +4230,12 @@
    "value": 5.99,
    "reason_ar": "",
    "numerator": 2376408,
-   "base": 40695623,
+   "base": 39691611.5,
    "prior": 2.47,
-   "value_previous": 5.84
+   "value_previous": 5.84,
+   "base_previous": 40695623,
+   "numerator_previous": 2376408,
+   "base_basis": "average of opening and closing capital employed (app-wide convention)"
   },
   "fcf": {
    "value": -2314181,
@@ -4243,7 +4267,8 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
    "unverified_at": "2027-01-01T11:29:00",
-   "unverified_reason": "denominator 2,474,078,980 is not supported by the page: the current period is the RIGHT column, total assets read twice are 7,341,842,214 right and 6,663,003,889 left against the record 7,341,842,419 and 6,263,003,889, and the liability rows do not match their labels so the current-liabilities row is unsettled. If that row is 798,529,904 rather than 4,867,763,439 the base is 6,543,312,310 and the recorded denominator is out by a factor of 2.6."
+   "unverified_reason": "denominator 2,474,078,980 is not supported by the page: the current period is the RIGHT column, total assets read twice are 7,341,842,214 right and 6,663,003,889 left against the record 7,341,842,419 and 6,263,003,889, and the liability rows do not match their labels so the current-liabilities row is unsettled. If that row is 798,529,904 rather than 4,867,763,439 the base is 6,543,312,310 and the recorded denominator is out by a factor of 2.6.",
+   "repaired_at": "2027-01-01T11:42:19"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4417,7 +4442,7 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:32:56",
+   "filled_at": "2027-01-01T11:42:09",
    "corrected_at": "2027-01-01T11:41:30",
    "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
@@ -4428,7 +4453,8 @@
   "roce": {
    "value": 11.84,
    "reason_ar": "",
-   "value_previous": 11.04
+   "value_previous": 11.04,
+   "base": 1621802.0
   },
   "fcf": {
    "value": 184205,
@@ -4458,7 +4484,7 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:32:56",
+   "filled_at": "2027-01-01T11:42:09",
    "corrected_at": "2027-01-01T11:41:30",
    "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
@@ -4469,7 +4495,8 @@
   "roce": {
    "value": 17.91,
    "reason_ar": "",
-   "value_previous": 16.67
+   "value_previous": 16.67,
+   "base": 965844425.0
   }
  },
  "MTIE": {
@@ -4497,7 +4524,8 @@
    "prior_cleared_at": "2027-01-01T11:31:00",
    "prior_cleared_how": "prior column re-read at the document native resolution and unchanged",
    "corrected_at": "2027-01-01T11:41:30",
-   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json",
+   "repaired_at": "2027-01-01T11:42:19"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4508,9 +4536,12 @@
    "value": 20.15,
    "reason_ar": "",
    "numerator": 1136131988,
-   "base": 6095359595,
+   "base": 5638517661.5,
    "prior": 24.0,
-   "value_previous": 18.64
+   "value_previous": 18.64,
+   "base_previous": 6095359595,
+   "numerator_previous": 1136131988,
+   "base_basis": "average of opening and closing capital employed (app-wide convention)"
   },
   "fcf": {
    "value": 722776560,
@@ -4543,7 +4574,8 @@
    "filled_at": "2027-01-01T11:17:46",
    "prior_held_at": "2027-01-01T11:29:30",
    "corrected_at": "2027-01-01T11:41:30",
-   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json",
+   "repaired_at": "2027-01-01T11:42:19"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4553,11 +4585,14 @@
    "value": 13.28,
    "reason_ar": "",
    "numerator": 42045249,
-   "base": 380922782,
+   "base": 316693008.5,
    "prior_held": 11.67,
    "prior_unverified": true,
    "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها.",
-   "value_previous": 11.04
+   "value_previous": 11.04,
+   "base_previous": 380922782,
+   "numerator_previous": 42045249,
+   "base_basis": "average of opening and closing capital employed (app-wide convention)"
   }
  },
  "OIH": {
@@ -4712,7 +4747,8 @@
    "prior_cleared_at": "2027-01-01T11:31:00",
    "prior_cleared_how": "prior column re-read at the document native resolution and unchanged",
    "corrected_at": "2027-01-01T11:41:30",
-   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json",
+   "repaired_at": "2027-01-01T11:42:19"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4722,9 +4758,12 @@
    "value": 23.75,
    "reason_ar": "",
    "numerator": 343384767,
-   "base": 1453408886,
+   "base": 1445751568.5,
    "prior": 26.78,
-   "value_previous": 23.63
+   "value_previous": 23.63,
+   "base_previous": 1453408886,
+   "numerator_previous": 343384767,
+   "base_basis": "average of opening and closing capital employed (app-wide convention)"
   },
   "fcf": {
    "value": 354169951,
@@ -4759,7 +4798,8 @@
    "prior_cleared_at": "2027-01-01T11:31:00",
    "prior_cleared_how": "prior column re-read at the document native resolution and unchanged",
    "corrected_at": "2027-01-01T11:41:30",
-   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json",
+   "repaired_at": "2027-01-01T11:42:19"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4769,9 +4809,12 @@
    "value": 9.83,
    "reason_ar": "",
    "numerator": 4939374,
-   "base": 50863279,
+   "base": 50264230.5,
    "prior": -7.52,
-   "value_previous": 9.71
+   "value_previous": 9.71,
+   "base_previous": 50863279,
+   "numerator_previous": 4939374,
+   "base_basis": "average of opening and closing capital employed (app-wide convention)"
   }
  },
  "PRMH": {

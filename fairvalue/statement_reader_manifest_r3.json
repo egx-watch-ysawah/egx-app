@@ -1,7 +1,7 @@
 {
  "reader": 3,
  "spec": "reader 1 manifest spec, 1 Jan 2027, with main's basis and period_note additions",
- "written_at": "2027-01-01T11:41:01.706540+02:00",
+ "written_at": "2027-01-01T11:41:55.492710+02:00",
  "count": 33,
  "codes": {
   "CSAG": {
@@ -57,7 +57,7 @@
     "roce": {
      "value": 27.8,
      "numerator": 637313187.39,
-     "denominator": 2336461544.87,
+     "denominator": 2292118516.0,
      "page": 6,
      "prior": 19.17,
      "note": "operating result p7; total assets 2,845,028,414.17 less current liabilities 508,566,869.30, both p6. Prior 430,911,166.00/(2,026,261,983.27-274,440,500.71)=24.6%",
@@ -71,7 +71,8 @@
       "basis_note": "no positive statement of the basis found: the p.6 title reads 'قائمة المركز المالي في ٢٠٢٦/٩/٣٠' with no المجمعة or المستقلة, and the notes sentence states none either. The equity block runs from issued capital to total equity with no non-controlling-interest line, which is the only indication, so basis stays null with basis_inference 'standalone'."
      },
      "prior_note": "Prior changed 24.6% -> 19.17% BY A RE-READ, NOT BY ARITHMETIC. The earlier pass read the comparative column of p.6 as total assets 2,026,261,983.27 and current liabilities 274,440,500.71; at 600dpi native the same two ruled rows read 2,626,219,987.27 and 378,444,500.71. Comparative capital employed = 2,247,775,486.56; 430,911,166.00 / 2,247,775,486.56 = 19.17%. The prior numerator 430,911,166.00 is carried from the earlier pass and has not itself been re-read this pass. RE-READ of p.7 this pass (600dpi native): the row that carries the current operating result 637,313,187.39 reads 430,911,1?6.?? in the comparative column - the first seven digits 430,911,1 are clear and the last three are not resolvable in this scan (the ٦/٧ confusion), so 430,911,166.00 is consistent with the page but not proved digit for digit. The trailing dash on the comparative is not a minus: profit before tax in the same column is positive 17,850,966.98 and the only line between them is finance income of 21,989,504.00, far too small to absorb a negative 430.9m. Prior ROCE is 19.17% on either tail reading (a 10-EGP difference), so the card value is safe to 2dp; the digit-exact prior numerator stays 430,911,166.00 with this caveat.",
-     "prior_denominator": 2247775486.56
+     "prior_denominator": 2247775486.56,
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": 107727430.3,
@@ -209,10 +210,11 @@
     "roce": {
      "value": 34.08,
      "numerator": 1432065396,
-     "denominator": 4516349067,
+     "denominator": 4202182439.0,
      "page": 4,
      "prior": 29.58,
-     "note": "Operating profit 1,432,065,396 read on the profit-or-loss page (PDF p.5, printed p.3); total assets 9,324,356,118 less total current liabilities 4,808,007,051 on the statement of financial position (PDF p.4, printed p.2). Prior: 1,150,114,103/(7,721,216,990-3,833,201,179)=29.58%."
+     "note": "Operating profit 1,432,065,396 read on the profit-or-loss page (PDF p.5, printed p.3); total assets 9,324,356,118 less total current liabilities 4,808,007,051 on the statement of financial position (PDF p.4, printed p.2). Prior: 1,150,114,103/(7,721,216,990-3,833,201,179)=29.58%.",
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": -512701435,
@@ -353,10 +355,11 @@
     "roce": {
      "value": -8.79,
      "numerator": -7248325,
-     "denominator": 96416593,
+     "denominator": 82464700.0,
      "page": 4,
      "prior": -4.87,
-     "note": "Loss from operating activities (7,248,325) on p.4; total assets 123,539,724 less current liabilities 27,123,131 (p.3) = 96,416,593. Prior: (3,337,646) / (88,901,255 - 20,388,448 = 68,512,807) = -4.87%."
+     "note": "Loss from operating activities (7,248,325) on p.4; total assets 123,539,724 less current liabilities 27,123,131 (p.3) = 96,416,593. Prior: (3,337,646) / (88,901,255 - 20,388,448 = 68,512,807) = -4.87%.",
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": -15082798,
@@ -425,10 +428,11 @@
     "roce": {
      "value": 29.54,
      "numerator": 279642385,
-     "denominator": 1013798342,
+     "denominator": 946518372.0,
      "page": 5,
      "prior": 27.14,
-     "note": "Operating profit (ارباح التشغيل) 279,642,385 on p.5. CORRECTED 1 Jan 10:28: the earlier denominator subtracted TOTAL liabilities (إجمالي الالتزامات 1,941,055,231) instead of CURRENT liabilities (إجمالي الالتزامات المتداولة 1,878,051,821), which gave equity rather than capital employed. Correct: total assets 2,891,850,163 less current liabilities 1,878,051,821 = 1,013,798,342, ROCE 27.58% (was 29.41%). Prior: 238,715,032 / (2,471,512,155 - 1,592,073,753 = 879,438,402) = 27.14% (was 29.50%). Column: balance sheet prints 30 September 2026 in the rightmost data column and 31 December 2025 at the far left, so the figures taken are the right-hand ones; proved by total assets 2,891,850,163 = the printed total of liabilities and equity in that column."
+     "note": "Operating profit (ارباح التشغيل) 279,642,385 on p.5. CORRECTED 1 Jan 10:28: the earlier denominator subtracted TOTAL liabilities (إجمالي الالتزامات 1,941,055,231) instead of CURRENT liabilities (إجمالي الالتزامات المتداولة 1,878,051,821), which gave equity rather than capital employed. Correct: total assets 2,891,850,163 less current liabilities 1,878,051,821 = 1,013,798,342, ROCE 27.58% (was 29.41%). Prior: 238,715,032 / (2,471,512,155 - 1,592,073,753 = 879,438,402) = 27.14% (was 29.50%). Column: balance sheet prints 30 September 2026 in the rightmost data column and 31 December 2025 at the far left, so the figures taken are the right-hand ones; proved by total assets 2,891,850,163 = the printed total of liabilities and equity in that column.",
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": -265357590,
@@ -497,10 +501,11 @@
     "roce": {
      "value": 11.39,
      "numerator": 57555325,
-     "denominator": 568715662,
+     "denominator": 505518204.5,
      "page": 6,
      "prior": 19.93,
-     "note": "Operating profit (ارباح التشغيل) 57,555,325 on p.6 (9M2026 column; confirmed by 57,555,325 - finance cost 9,918,204 + other income 10,492,540 = PBT 58,129,661). Total assets 1,226,500,796 less current liabilities 657,785,134 (p.5) = 568,715,662. Prior: 88,142,833 / (1,062,541,619 - 620,220,872 = 442,320,747) = 19.93%."
+     "note": "Operating profit (ارباح التشغيل) 57,555,325 on p.6 (9M2026 column; confirmed by 57,555,325 - finance cost 9,918,204 + other income 10,492,540 = PBT 58,129,661). Total assets 1,226,500,796 less current liabilities 657,785,134 (p.5) = 568,715,662. Prior: 88,142,833 / (1,062,541,619 - 620,220,872 = 442,320,747) = 19.93%.",
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": 37354753,
@@ -719,10 +724,11 @@
     "roce": {
      "value": 2.58,
      "numerator": 3126717,
-     "denominator": 122819213,
+     "denominator": 121103570.0,
      "page": "4-5",
      "prior": 2.58,
-     "note": "DENOMINATOR CORRECTED 1 Jan: current period is the RIGHT column (header 450dpi p.4). Current column: total equity 122,819,213 plus total current liabilities 3,061,806 = 125,881,019, the printed grand total, so capital employed = 122,819,213. The earlier 119,387,927 was the LEFT (prior) column. ROCE 2.62% -> 2.55%; prior-period ratio 2.58%."
+     "note": "DENOMINATOR CORRECTED 1 Jan: current period is the RIGHT column (header 450dpi p.4). Current column: total equity 122,819,213 plus total current liabilities 3,061,806 = 125,881,019, the printed grand total, so capital employed = 122,819,213. The earlier 119,387,927 was the LEFT (prior) column. ROCE 2.62% -> 2.55%; prior-period ratio 2.58%.",
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": 9467012,
@@ -792,7 +798,7 @@
     "roce": {
      "value": 5.99,
      "numerator": 2376408,
-     "denominator": 40695623,
+     "denominator": 39691611.5,
      "page": "4-5",
      "prior": 2.47,
      "denom_proof": {
@@ -801,7 +807,8 @@
       "date": "2026-09-30",
       "basis": "STANDALONE - notes sentence at the foot of the balance-sheet page: \"الإيضاحات والسياسات المحاسبية المرفقة تعتبر جزءاً لا يتجزأ من القوائم المالية الدورية المستقلة وتقرأ معها\" - المستقلة means separate",
       "basis_note": null
-     }
+     },
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": -2314181,
@@ -1250,10 +1257,11 @@
     "roce": {
      "value": 22.51,
      "numerator": "operating profit 12,479,525,591",
-     "denominator": "total assets 61,193,831,633 less total current liabilities 5,406,421,515 = 55,787,410,118",
+     "denominator": 55428243228.0,
      "page": 5,
      "prior": "operating profit 8,857,900,420 over prior capital employed 61,604,245,298 less 5,977,168,990 = 55,627,076,308, i.e. 15.92%",
-     "note": null
+     "note": null,
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": 6167890305,
@@ -1325,10 +1333,11 @@
     "roce": {
      "value": 11.84,
      "numerator": "operating profit 192,066",
-     "denominator": "total assets 2,144,172 less total current liabilities 403,735 = 1,740,437",
+     "denominator": 1621802.0,
      "page": 9,
      "prior": "operating profit 144,197 over prior capital employed 2,317,117 less 813,960 = 1,503,157, i.e. 9.59%",
-     "note": null
+     "note": null,
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": 184205,
@@ -1400,10 +1409,11 @@
     "roce": {
      "value": 17.91,
      "numerator": "DERIVED operating profit 172,954,229",
-     "denominator": "total assets 1,805,534,612 less total current liabilities 768,256,057 = 1,037,278,555",
+     "denominator": 965844425.0,
      "page": 5,
      "prior": "DERIVED operating profit 169,105,958 over prior capital employed 1,489,880,666 less 595,470,371 = 894,410,295, i.e. 18.91%",
-     "note": null
+     "note": null,
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": "refused",
@@ -1474,10 +1484,11 @@
     "roce": {
      "value": 20.15,
      "numerator": 1136131988,
-     "denominator": 6095359595,
+     "denominator": 5638517661.5,
      "page": 5,
      "prior": 24.0,
-     "note": "operating profit p5; total assets 9,763,862,588 less current liabilities 3,668,502,993 p4 = 6,095,359,595; prior 9M2025 1,243,625,105 / (7,876,990,091-2,695,314,363)"
+     "note": "operating profit p5; total assets 9,763,862,588 less current liabilities 3,668,502,993 p4 = 6,095,359,595; prior 9M2025 1,243,625,105 / (7,876,990,091-2,695,314,363)",
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": 722776560,
@@ -1620,10 +1631,11 @@
     "roce": {
      "value": 13.28,
      "numerator": 42045249,
-     "denominator": 380922782,
+     "denominator": 316693008.5,
      "page": "5-6",
      "prior": 11.67,
-     "note": "Printed operating result 42,045,249 on p.6 (prior 29,438,894), read off the page, not derived. Denominator is total assets 2,094,748,724 less total current liabilities 1,713,825,942, both p.5. Balance sheet ties exactly twice: current liabilities 1,713,825,942 + non-current 16,772,584 = total liabilities 1,730,598,526, and equity 364,150,198 + total liabilities 1,730,598,526 = total assets 2,094,748,724. Prior denominator 1,406,887,242 - 1,154,665,485 = 252,221,757; prior ROCE 29,438,894/252,221,757 = 11.67%."
+     "note": "Printed operating result 42,045,249 on p.6 (prior 29,438,894), read off the page, not derived. Denominator is total assets 2,094,748,724 less total current liabilities 1,713,825,942, both p.5. Balance sheet ties exactly twice: current liabilities 1,713,825,942 + non-current 16,772,584 = total liabilities 1,730,598,526, and equity 364,150,198 + total liabilities 1,730,598,526 = total assets 2,094,748,724. Prior denominator 1,406,887,242 - 1,154,665,485 = 252,221,757; prior ROCE 29,438,894/252,221,757 = 11.67%.",
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": "refused",
@@ -1908,10 +1920,11 @@
     "roce": {
      "value": 19.79,
      "numerator": 3203790697,
-     "denominator": 19406718712,
+     "denominator": 16191178351.5,
      "page": "4-5",
      "prior": 32.27,
-     "note": "Printed OPERATING PROFITS line 3,203,790,697 on p.5, not derived. It ties from its own rows: gross profit 10,154,505,744 less G&A 4,045,958,968 less board remuneration 2,946,483 less selling 2,056,727,374 less ECL 736,114,208 plus ECL reversal 7,133,411 less provisions 60,866,933 less ECL on other debit balances 55,234,492 = 3,203,790,697. Denominator 19,406,718,712 = total assets 59,524,206,519 less total current liabilities 40,117,487,807, p.4. The balance sheet ties three ways: non-current 6,581,973,131 + current 52,942,233,388 = 59,524,206,519; equity 10,246,559,966 + total liabilities 49,277,646,553 = 59,524,206,519; non-current liabilities 9,160,158,746 + current 40,117,487,807 = 49,277,646,553. Prior: operating profit 9M2025 4,187,821,882 over capital employed at 31 Dec 2025 (50,687,540,810 - 37,711,902,819 = 12,975,637,991) = 32.27%."
+     "note": "Printed OPERATING PROFITS line 3,203,790,697 on p.5, not derived. It ties from its own rows: gross profit 10,154,505,744 less G&A 4,045,958,968 less board remuneration 2,946,483 less selling 2,056,727,374 less ECL 736,114,208 plus ECL reversal 7,133,411 less provisions 60,866,933 less ECL on other debit balances 55,234,492 = 3,203,790,697. Denominator 19,406,718,712 = total assets 59,524,206,519 less total current liabilities 40,117,487,807, p.4. The balance sheet ties three ways: non-current 6,581,973,131 + current 52,942,233,388 = 59,524,206,519; equity 10,246,559,966 + total liabilities 49,277,646,553 = 59,524,206,519; non-current liabilities 9,160,158,746 + current 40,117,487,807 = 49,277,646,553. Prior: operating profit 9M2025 4,187,821,882 over capital employed at 31 Dec 2025 (50,687,540,810 - 37,711,902,819 = 12,975,637,991) = 32.27%.",
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": 213959881,
@@ -1984,7 +1997,8 @@
      "denominator": 7735389348,
      "page": "4-5",
      "prior": 37.3,
-     "note": "CONSOLIDATED. Numerator 3,117,672,515 = printed operating profit 3,109,249,874 plus the 8,422,641 finance expense charged inside the operating block. Average capital employed 7,735,389,348 = (opening 6,242,717,973 + closing 9,228,060,722)/2, where closing = total assets 11,228,442,566 less current liabilities 2,000,381,844 (proved twice: equity 8,815,855,682 + non-current 412,205,040 = 11,228,060,722 total liabilities and equity). Closing-base ROCE 33.69% kept as value_closing. Prior on the same basis 37.3%. SOURCE CORRECTION 2027-01-01: the figures were re-found by reader 1 in 2026-11-16_297897_5.pdf (37pp consolidated, balance sheet p.4). The address previously cited, 2026-11-16_297897_4.pdf, is the board of directors one-page summary (tonnage, sales, profit, signatures) and contains no statements. My earlier withdrawal was wrong and rested on absence of evidence in the two files I happened to open. BASIS SPLIT: consolidated ROCE rose 37.3% to 40.3% while the separate statements fell 38.2% to 33.6% (reader 1), so the subsidiaries are doing the work and a card printing one basis alone tells the opposite story depending on which it picks."
+     "note": "CONSOLIDATED. Numerator 3,117,672,515 = printed operating profit 3,109,249,874 plus the 8,422,641 finance expense charged inside the operating block. Average capital employed 7,735,389,348 = (opening 6,242,717,973 + closing 9,228,060,722)/2, where closing = total assets 11,228,442,566 less current liabilities 2,000,381,844 (proved twice: equity 8,815,855,682 + non-current 412,205,040 = 11,228,060,722 total liabilities and equity). Closing-base ROCE 33.69% kept as value_closing. Prior on the same basis 37.3%. SOURCE CORRECTION 2027-01-01: the figures were re-found by reader 1 in 2026-11-16_297897_5.pdf (37pp consolidated, balance sheet p.4). The address previously cited, 2026-11-16_297897_4.pdf, is the board of directors one-page summary (tonnage, sales, profit, signatures) and contains no statements. My earlier withdrawal was wrong and rested on absence of evidence in the two files I happened to open. BASIS SPLIT: consolidated ROCE rose 37.3% to 40.3% while the separate statements fell 38.2% to 33.6% (reader 1), so the subsidiaries are doing the work and a card printing one basis alone tells the opposite story depending on which it picks.",
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": 1587485102,
@@ -2267,10 +2281,11 @@
     "roce": {
      "value": 23.75,
      "numerator": 343384767,
-     "denominator": 1453408886,
+     "denominator": 1445751568.5,
      "page": "4-5",
      "prior": 26.78,
-     "note": "Printed OPERATING PROFIT line 343,384,767 for 9M2026 on p.5, not derived; it ties from its own rows: gross profit 413,996,665 less G&A 57,054,808 less expected credit losses 4,105,575 less ECL on due from related parties 352,945 less ECL on prepaid and other debit balances 230,140 plus other operating income 3,086,900 less board remuneration 11,955,330 = 343,384,767. The same page's profit before tax 73,921,512 is the first line of the cash-flow statement on p.8, which is how the column was proved. Denominator = total assets 3,975,335,457 less total current liabilities 2,521,926,571 = 1,453,408,886 (p.4). Prior: operating profit 9M2025 385,169,785 over capital employed at 31 Dec 2025 (total assets 4,278,883,688 less current liabilities 2,840,789,437 = 1,438,094,251) = 26.78%. P&L column order on p.5 is 9M2026 | 9M2025 | 3M2026 | 3M2025."
+     "note": "Printed OPERATING PROFIT line 343,384,767 for 9M2026 on p.5, not derived; it ties from its own rows: gross profit 413,996,665 less G&A 57,054,808 less expected credit losses 4,105,575 less ECL on due from related parties 352,945 less ECL on prepaid and other debit balances 230,140 plus other operating income 3,086,900 less board remuneration 11,955,330 = 343,384,767. The same page's profit before tax 73,921,512 is the first line of the cash-flow statement on p.8, which is how the column was proved. Denominator = total assets 3,975,335,457 less total current liabilities 2,521,926,571 = 1,453,408,886 (p.4). Prior: operating profit 9M2025 385,169,785 over capital employed at 31 Dec 2025 (total assets 4,278,883,688 less current liabilities 2,840,789,437 = 1,438,094,251) = 26.78%. P&L column order on p.5 is 9M2026 | 9M2025 | 3M2026 | 3M2025.",
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": 354169951,
@@ -2342,10 +2357,11 @@
     "roce": {
      "value": 9.83,
      "numerator": 4939374,
-     "denominator": 50863279,
+     "denominator": 50264230.5,
      "page": "5-6",
      "prior": -7.52,
-     "note": "No printed operating-result line, so EBIT is DERIVED: profit before tax 8,880,047 less finance income 3,940,673, the only financing item in the period (there is no finance cost line). Built the long way it lands on the same number: gross profit 7,932,080 + other income 99,515 + FX 1,234 + expected-credit-loss reversal 142,765 - G&A 1,626,417 - depreciation 10,724 - right-of-use depreciation 245,331 - intangible amortisation 1,162 - investment-property depreciation 60,679 - lease differences 175,464 - provisions 1,116,443 = 4,939,374. Denominator is total assets 56,272,775 less total current liabilities 5,409,496, both p.5; the balance sheet ties (non-current 14,782,810 + current 41,489,965 = 56,272,775; liabilities 867,999 + 5,409,496 = 6,277,495; equity and liabilities = 56,272,775). Prior: EBIT -3,735,007 over 49,665,182 = -7.52%."
+     "note": "No printed operating-result line, so EBIT is DERIVED: profit before tax 8,880,047 less finance income 3,940,673, the only financing item in the period (there is no finance cost line). Built the long way it lands on the same number: gross profit 7,932,080 + other income 99,515 + FX 1,234 + expected-credit-loss reversal 142,765 - G&A 1,626,417 - depreciation 10,724 - right-of-use depreciation 245,331 - intangible amortisation 1,162 - investment-property depreciation 60,679 - lease differences 175,464 - provisions 1,116,443 = 4,939,374. Denominator is total assets 56,272,775 less total current liabilities 5,409,496, both p.5; the balance sheet ties (non-current 14,782,810 + current 41,489,965 = 56,272,775; liabilities 867,999 + 5,409,496 = 6,277,495; equity and liabilities = 56,272,775). Prior: EBIT -3,735,007 over 49,665,182 = -7.52%.",
+     "denominator_basis": "average of opening and closing capital employed (app-wide convention)"
     },
     "fcf": {
      "value": "refused",
@@ -2435,5 +2451,5 @@
   }
  },
  "spec_note": "col_current and col_current_note added per main, 1 Jan 11:18: denom_proof may only be proved where col_current is filled.",
- "revision_note": "2027-01-01 11:40 EET - RE-EMITTED for the publisher. Changes since the 09:28 build: SCEM ROCE restored at 40.3% (average base, consolidated, closing 33.69% kept alongside) after the figures were re-found in 297897_5.pdf p.4 - the earlier withdrawal was wrong; ICID 2.55 and KZPC 53.16 now agree across yield, record and shard (the stale-manifest finding); base_convention added to all 33 entries; fifteen ratios recomputed on the AVERAGE of opening and closing capital employed per the app-wide convention: RAYA 19.79, CSAG 27.80, FTNS -8.79, GGCC 29.54, ICID 2.58, OBRI 13.28, MFPC 22.51, MICH 11.84, MPCI 17.91, ENGC 34.08, GOUR 11.39, INEG 5.99, MTIE 20.15, UEGC 23.75, UTOP 9.83. Closing-base values are kept in each record as value_closing. GTWL stays on closing because its period is nine months to 30 June 2026 against a 31 December 2025 year-end, so the true opening is not printed."
+ "revision_note": "2027-01-01 11:40 EET - RE-EMITTED for the publisher. Changes since the 09:28 build: SCEM ROCE restored at 40.3% (average base, consolidated, closing 33.69% kept alongside) after the figures were re-found in 297897_5.pdf p.4 - the earlier withdrawal was wrong; ICID 2.55 and KZPC 53.16 now agree across yield, record and shard (the stale-manifest finding); base_convention added to all 33 entries; fifteen ratios recomputed on the AVERAGE of opening and closing capital employed per the app-wide convention: RAYA 19.79, CSAG 27.80, FTNS -8.79, GGCC 29.54, ICID 2.58, OBRI 13.28, MFPC 22.51, MICH 11.84, MPCI 17.91, ENGC 34.08, GOUR 11.39, INEG 5.99, MTIE 20.15, UEGC 23.75, UTOP 9.83. Closing-base values are kept in each record as value_closing. GTWL stays on closing because its period is nine months to 30 June 2026 against a 31 December 2025 year-end, so the true opening is not printed. | 11:42 FIX: for the sixteen average-base codes the DENOMINATOR field now holds the average capital employed, so numerator over denominator reproduces the published value on the card; the closing figure stays in value_closing/closing_ce and denominator_basis names the base."
 }

@@ -222,7 +222,7 @@ def main():
 
     cr_path = os.path.join(a.root, 'fairvalue/capital_returns.json')
     cr = load(cr_path)
-    created, findings, refused, withheld, held, malformed_entries, filled_list, converted, settled, source_pairs, withdrawn, corrected = [], [], [], [], [], [], [], [], [], [], [], []
+    created, findings, refused, withheld, held, malformed_entries, filled_list, converted, settled, source_pairs, withdrawn, corrected, repaired = [], [], [], [], [], [], [], [], [], [], [], [], []
     seen = {}
 
     for mpath in manifests:
@@ -384,6 +384,39 @@ def main():
                 rec['period_range'] = rec['period']
                 rec['period'] = _pl.strip()
                 filled_list.append({'code': code, 'manifest': mpath, 'limb': 'period_label'})
+            # THE WORK MUST REPRODUCE THE VALUE THE RECORD HOLDS (main, 1 January 2027, reader 3's average denominators). When the
+            # value matches the reader's and the record's numerator and base no longer reproduce it - because the value moved to
+            # the average base and the pair stayed on the closing one - the pair is replaced by the one the reader now carries,
+            # with the old pair kept beside it. Same value, correct arithmetic: the card prints again and the change is auditable.
+            _l2 = 'roce' if isinstance(rec.get('roce'), dict) else ('roe' if isinstance(rec.get('roe'), dict) else None)
+            if _l2:
+                _x2 = rec[_l2]
+                _rr2 = (record_of(entry) or {}).get(_l2) or {}
+                _v2 = _x2.get('value')
+                _n2, _b2 = _rr2.get('numerator'), _rr2.get('denominator')
+                _repro_old = (isinstance(_x2.get('numerator'), (int, float)) and isinstance(_x2.get('base'), (int, float))
+                              and _x2['base'] and abs(_x2['numerator'] / _x2['base'] * 100 - _v2) <= 0.06)
+                _repro_new = (isinstance(_n2, (int, float)) and isinstance(_b2, (int, float)) and _b2
+                              and isinstance(_v2, (int, float)) and abs(_n2 / _b2 * 100 - _v2) <= 0.06)
+                # THE SAME RULE AS THE FILL PATH: a record somebody took a figure off must not be repaired back to life. KORA's
+                # base was removed because the page does not support it, and the repair path put it straight back - the second
+                # time today that a repair mechanism undid a removal.
+                if isinstance(_v2, (int, float)) and not _repro_old and _repro_new \
+                        and not (rec.get('source') or {}).get('unverified_at'):
+                    repaired.append({'code': code, 'manifest': mpath, 'value': _v2,
+                                     'old_base': _x2.get('base'), 'new_base': _b2})
+                    if isinstance(_x2.get('base'), (int, float)):
+                        _x2['base_previous'] = _x2['base']
+                    if isinstance(_x2.get('numerator'), (int, float)):
+                        _x2['numerator_previous'] = _x2['numerator']
+                    _x2['numerator'] = _n2
+                    _x2['base'] = _b2
+                    if _rr2.get('denominator_basis'):
+                        _x2['base_basis'] = _rr2['denominator_basis']
+                    elif isinstance(entry.get('denominator_basis'), str):
+                        _x2['base_basis'] = entry['denominator_basis']
+                    rec.setdefault('source', {})['repaired_at'] = datetime.datetime.now().isoformat(timespec='seconds')
+                    continue
             # A CORRECTION FROM THE READER THAT SUPPLIED THE RECORD IS NOT A DISAGREEMENT (main, 1 January 2027). Two readers
             # disagreeing is a finding and stays one. But when the manifest is the same file the record's figures came from and
             # it now reports a different number for the same code, that reader has recomputed its own figure - a correction,
@@ -499,7 +532,7 @@ def main():
     # corrections, printed them, and wrote nothing, while reporting thirteen corrected. A report that states intent is a claim;
     # only what the file contains afterwards is evidence. So: any computed change writes, and the file is then re-read and
     # compared with what the run says it did, and a disagreement between the two fails the run.
-    intended = len(created) + len(filled_list) + len(withdrawn) + len(corrected)
+    intended = len(created) + len(filled_list) + len(withdrawn) + len(corrected) + len(repaired)
     written_ok = True
     if not a.dry_run and intended:
         with open(cr_path, 'w', encoding='utf-8') as f:
@@ -510,6 +543,12 @@ def main():
             if back.get(x['code']) != x['record']:
                 print('  WRITE-BACK MISMATCH: %s was created and the file does not carry it' % x['code'])
                 written_ok = False
+        for x in repaired:
+            rec = back.get(x['code']) or {}
+            limb = rec.get('roce') if isinstance(rec.get('roce'), dict) else rec.get('roe')
+            if not isinstance(limb, dict) or limb.get('base') != x['new_base']:
+                print('  WRITE-BACK MISMATCH: %s was repaired and the file does not carry the new base' % x['code'])
+                written_ok = False
         for x in corrected:
             rec = back.get(x['code']) or {}
             limb = rec.get('roce') if isinstance(rec.get('roce'), dict) else rec.get('roe')
@@ -519,6 +558,8 @@ def main():
         if not written_ok:
             print('capital_returns_join: THE RUN REPORTED CHANGES THE FILE DOES NOT CARRY')
             return 1
+    for x in repaired:
+        print('  REPAIRED %s: value %s, base %s -> %s' % (x['code'], x['value'], x['old_base'], x['new_base']))
 
     n_block = sum(1 for x in malformed_entries if x['blocking'])
     print('capital_returns_join: %d manifest(s), %d created, %d finding(s), %d malformed (%d blocking, %d shape only), '
@@ -535,6 +576,8 @@ def main():
         conv[c['record']['source']['base_convention']] = conv.get(c['record']['source']['base_convention'], 0) + 1
     if conv:
         print('  BASE CONVENTION on the created records: %s' % ', '.join('%s=%d' % (k, v) for k, v in sorted(conv.items())))
+    for x in repaired:
+        print('  REPAIRED %s: value %s, base %s -> %s' % (x['code'], x['value'], x['old_base'], x['new_base']))
     for x in corrected:
         print('  CORRECTED %s: %s -> %s (%s)' % (x['code'], x['old'], x['new'], x.get('base_convention')))
     for x in withdrawn:
@@ -581,7 +624,7 @@ def main():
     if a.findings:
         with open(a.findings, 'w', encoding='utf-8') as f:
             json.dump({'created': created, 'findings': findings, 'malformed': malformed_entries, 'held': held,
-                       'withheld': withheld, 'refused': refused, 'filled': filled_list, 'converted': converted, 'settled': settled, 'source_pairs': source_pairs, 'withdrawn': withdrawn, 'corrected': corrected},
+                       'withheld': withheld, 'refused': refused, 'filled': filled_list, 'converted': converted, 'settled': settled, 'source_pairs': source_pairs, 'withdrawn': withdrawn, 'corrected': corrected, 'repaired': repaired},
                       f, ensure_ascii=False, indent=1)
     return 1 if (findings or held or refused or malformed_entries) else 0
 
