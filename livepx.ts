@@ -161,9 +161,31 @@ export function heldByReason(f: LiveFile): { held: number; reasons: { n: number;
 export const reasonsAr = (rs: { n: number; why: string }[]) => rs.map((r, i) => (i ? '، و' : '') + (r.n === 1 ? 'سهم واحد ' : r.n + ' ') + r.why).join('');
 // The same breakdown for a page counting its own list: only when the buckets add up to the number that page is showing.
 export function heldTailAr(f: LiveFile, n: number): string {
-  const hb = heldByReason(f);
-  return hb && hb.held === n ? ': ' + reasonsAr(hb.reasons) : '';
+  // the same union the market line reads: a page showing n rows without a price gets the same reasons, and the same
+  // admission when a reason is missing, instead of falling silent because the held_back buckets do not add up to n.
+  return noPriceWhyTailAr(f, n);
 }
+// EVERY CODE WITHOUT A PRICE HAS A REASON SOMEWHERE, SO THE SENTENCE MUST PRINT IT (main, 1 January 2027). The tail
+// used to appear only when the held_back buckets added up to the whole shortfall. On 1 January 2027 they did not: six
+// held back (three study_close_too_old, three no_volume_today), two rejected by the price sanity guard (ELEC -35.9% and
+// RUBX -47.3% from the reference close) and one the source had no row for (AIH). The reader was told "9 stocks have no
+// price" and given no reason at all, so the explanation disappeared exactly when it was incomplete. The writer records
+// all three kinds; this reads all three, and says how many carry no recorded reason instead of dropping the tail.
+export function noPriceWhyTailAr(f: LiveFile, held: number): string {
+  if (!f || held <= 0) return '';
+  const parts: string[] = [];
+  let covered = 0;
+  const hb = heldByReason(f);
+  if (hb) { parts.push(reasonsAr(hb.reasons)); covered += hb.held; }
+  const rejected = ((f as any).rejected || []).length;
+  if (rejected) { parts.push(rejected === 1 ? 'سهم واحد رفضه فحص السعر' : rejected + ' سهم رفضهم فحص السعر'); covered += rejected; }
+  const missing = ((f as any).missing || []).length;
+  if (missing) { parts.push(missing === 1 ? 'سهم واحد مفيش له صف عند المصدر' : missing + ' سهم مفيش لهم صف عند المصدر'); covered += missing; }
+  const rest = Math.max(0, held - covered);
+  if (rest) parts.push(rest === 1 ? 'سهم واحد مفيش سبب مسجل له' : rest + ' سهم مفيش سبب مسجل لهم');
+  return parts.length ? ': ' + parts.join('، و') : '';
+}
+
 // One sentence for the whole market: the total, how many carry a price today, and the rest by reason. The total comes from universe.json and the count from the live file, never a literal.
 // Youssef holds the total as one number he can trust, so the two are always printed together (9 Dec 2026).
 export function marketCountAr(f: LiveFile, total?: number): string {
@@ -171,8 +193,7 @@ export function marketCountAr(f: LiveFile, total?: number): string {
   const live = Object.keys(f.prices).filter(c => { const x: any = (f.prices as any)[c]; return x && x.price > 0; }).length;
   if (!(live > 0)) return '';
   const held = Math.max(0, total - live);
-  const hb = heldByReason(f);
-  const why = hb && hb.held === held ? ': ' + reasonsAr(hb.reasons) : '';
+  const why = noPriceWhyTailAr(f, held);
   return 'الأسعار على ' + live + ' سهم من ' + total + (held > 0 ? '، و' + held + ' سهم مفيش ليهم سعر دلوقتي' + why : '') + '.';
 }
 
@@ -183,8 +204,7 @@ export function priceFileCountAr(f: LiveFile, total?: number): string {
   const live = Object.keys(f.prices).filter(c => { const x: any = (f.prices as any)[c]; return x && x.price > 0; }).length;
   if (!(live > 0)) return '';
   const held = Math.max(0, total - live);
-  const hb = heldByReason(f);
-  const why = hb && hb.held === held ? ': ' + reasonsAr(hb.reasons) : '';
+  const why = noPriceWhyTailAr(f, held);
   return 'في ملف الأسعار: ' + live + ' من ' + total + ' سهم عليهم سعر' + (held > 0 ? '، و' + held + ' من غير سعر' + why : '') + '.';
 }
 
