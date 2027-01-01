@@ -31,6 +31,9 @@ SUITES = [
     'test_roce_names_agree',   # the card and the verdict writer accept the same ROCE input names, checked against each
                                # other because two lists in two languages drift (1 January 2027)
     'test_basis_source_quotes',  # every stated basis quotes a line that can be found on its own page, and a basis read from
+    'test_fcf_capex_sign',   # capex is the cash spent and free cash flow is ocf less capex, read off the record's own three
+                             # fields: fifteen records once held a bracketed outflow as a negative capex, which adds instead of
+                             # subtracting, and a build that cannot see it produces the next fifteen the same way (1 January 2027)
                                  # a page is a basis the record carries (1 January 2027: RAYA's quote was two headings joined
                                  # by a slash - a quote nobody could find, which reads as evidence)
     'test_verdict_rule',      # the verdict word is derived from verdict_rule_ar in the record, or refused by name; a bare fcf refuses
