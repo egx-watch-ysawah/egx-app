@@ -1,0 +1,14 @@
+{
+ "what": "note numbers that sit within one percent of a record's own field without equalling it, and have been READ against the document",
+ "rule": "an entry here is a question that was answered, not an exemption. It carries the reason in a sentence, and the check fails if an entry stops matching - a baseline nobody revisits is a permanent exemption",
+ "entries": [
+  {
+   "code": "CCRS",
+   "field": "roce.numerator",
+   "note_value": 31071602,
+   "field_value": 31168061,
+   "reason": "two different lines of the same filing, read on 1 January 2027 in https://foudalens.com/disclosures/CCRS.CA/financial_statement/2026-11-17_347538_n1cd2fb1c8c.pdf: page 5 (income statement, 9M to 30 September 2026) prints نتائج أنشطة التشغيل 31,168,061, which is the record's numerator, and page 8 (cash flow) prints صافي التدفقات النقدية من أنشطة التشغيل 31,071,602, which is what the note quotes. Both are right; they are 0.31 percent apart by coincidence, and this is the false positive the one-percent window was warned about.",
+   "settled": "2027-01-01"
+  }
+ ]
+}

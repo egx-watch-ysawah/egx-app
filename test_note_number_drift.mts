@@ -3,12 +3,25 @@
 // record's own numeric fields without being equal to it. A one-digit misread lands inside a percent of
 // the right value; a note about a prior period, a peer or a different measure does not.
 //
+// THE WINDOW IS ONE PERCENT BECAUSE A TRANSPOSITION LANDS THERE - not because a difference of one percent is
+// suspicious. A genuinely different measure can sit inside the window by coincidence: CCRS's note quotes net cash
+// from operating activities 31,071,602 while its ROCE numerator is operating result 31,168,061, two lines of the
+// same filing 0.31 percent apart. Do not widen the window to catch more; widen it and it fills with different
+// measures that happen to be close.
+//
+// A HIT IS A QUESTION, NOT A VERDICT. Answered questions live in fairvalue/note_drift_baseline.json with the
+// reason in a sentence, and an entry that stops matching fails this check - a baseline nobody revisits is a
+// permanent exemption.
+//
 // WHAT THIS CANNOT DO, and it is written here so the check never looks complete: it cannot catch a note
 // that is wrong about a number the record does not carry. AMPI's going-concern warning said 5,773,117
 // where the auditor and the balance sheet both say 5,239,118, and there was no field to compare it to -
 // only the document settled it. For those the only guard is that the note cites the page it came from.
 import { readFileSync } from 'node:fs';
 const cr = JSON.parse(readFileSync(new URL('./fairvalue/capital_returns.json', import.meta.url), 'utf8'));
+const base = JSON.parse(readFileSync(new URL('./fairvalue/note_drift_baseline.json', import.meta.url), 'utf8'));
+let fails = 0;
+const t = (n: string, ok: any, d?: any) => { if (ok) console.log('PASS ' + n); else { fails++; console.log('FAIL ' + n + (d !== undefined ? ' :: ' + JSON.stringify(d).slice(0, 400) : '')); } };
 const NUM = /\(?-?\d[\d,.]{2,}\)?/g;
 const asNum = (s: string) => { const neg = /^\(.*\)$/.test(s); const v = Number(s.replace(/[(),]/g, '')); return isFinite(v) ? (neg ? -v : v) : null; };
 
@@ -51,7 +64,21 @@ for (const [code, rec] of Object.entries(cr)) {
 }
 
 console.log('notes scanned: ' + notesScanned + ', drift candidates: ' + hits.length);
-for (const h of hits.slice(0, 25)) console.log('  ' + h.code + ' ' + h.field + ' field ' + h.fieldValue + ' vs note ' + h.noteValue + ' (' + h.pct + '%)');
-// The check reports; it does not fail the build on its own until the candidates are read. A number inside a
-// percent of a field is a question, not a verdict - the verdict needs the document.
-process.exit(0);
+
+const known = new Map<string, any>();
+for (const e of base.entries || []) known.set(e.code + '|' + e.field + '|' + e.note_value, e);
+const seen = new Set<string>();
+const fresh: Hit[] = [];
+for (const h of hits) {
+  const k = h.code + '|' + h.field + '|' + h.noteValue;
+  if (known.has(k)) { seen.add(k); continue; }
+  fresh.push(h);
+}
+for (const h of fresh.slice(0, 25)) console.log('  NEW ' + h.code + ' ' + h.field + ' field ' + h.fieldValue + ' vs note ' + h.noteValue + ' (' + h.pct + '%)');
+
+t('a note number is never a new question without the document being read', fresh.length === 0, fresh.slice(0, 10));
+const stale = [...known.keys()].filter(k => !seen.has(k));
+t('every answered question in the baseline still matches a live candidate', stale.length === 0, stale);
+t('every baseline entry carries a reason in a sentence', (base.entries || []).every((e: any) => typeof e.reason === 'string' && e.reason.length > 40));
+console.log(fails ? 'FAILURES: ' + fails : 'ALL PASS');
+process.exit(fails ? 1 : 0);
