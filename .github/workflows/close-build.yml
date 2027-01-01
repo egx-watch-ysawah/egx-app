@@ -641,6 +641,21 @@ jobs:
           fi
           python3 build_records.py "$PWD" "$PWD"
           python3 score.py "$PWD"
+      # THE RANGE SCORE LEDGER HAS NEVER RESOLVED BECAUSE NOTHING CALLED THE RESOLVER (main, 1 January 2027). The
+      # writer has been in the tree since this morning: it fills outcome20/outcome60 from the store's own bars, sets the
+      # row's status, and recomputes resolved20/resolved60 from the rows. No workflow ran it, so 201 rows sat past their
+      # 20-session horizon with every outcome null and the card printed a count that could not move.
+      # HERE AND NOT EARLIER: the row is measured against the close the store holds, so it resolves after the store's
+      # own gate (2b) and before the data commit (6b), which is where it can be committed in the same motion.
+      # A SECOND RUN IN THE SAME SESSION RESOLVES ZERO AND LEAVES THE FILE BYTE-IDENTICAL: the guard in the resolver
+      # skips a filled outcome, and that has been run twice and compared by md5 rather than argued.
+      # --require-resolved is the floor, not a per-session expectation: it refuses only while the file shows nothing
+      # resolved and rows are overdue, which is the state this step exists to end. A session with no row due passes.
+      - name: 6a3. The range score ledger resolves (rows past their horizon, from the store's own bars)
+        if: ${{ steps.gate.outputs.run == 'true' }}
+        run: |
+          python3 scripts/range_score_resolve.py "$PWD" --require-resolved
+          python3 test_range_score_resolve.py
       # THE CONDITION IS A COMPARISON, NOT A STATUS FUNCTION, AND THAT IS LOAD-BEARING (main, 29 December 2026).
       # `steps.release_gate.outcome == 'success'` is a comparison, so the implicit success() still applies to this
       # step: 6b runs only when every step before it passed AND the release gate passed. The writer steps above now
@@ -702,7 +717,7 @@ jobs:
           for p in store peer_compare.json flow_signal.json flow_moves.json data.json egx30_level.json idx/spark.json \
                    tv_close_rows.json tv_close_hist.json fairvalue/ranges.json fairvalue/inputs.json \
                    fairvalue/ui_inputs.json fairvalue/pb_reprice_skips.json fairvalue/data_publish.json \
-                   VALUATION_METHOD_UNMAPPED.json; do
+                   VALUATION_METHOD_UNMAPPED.json range_score_ledger.json; do
             [ -e "$p" ] && git add "$p"
           done
           for p in flow_combo_*.json; do [ -e "$p" ] && git add "$p"; done

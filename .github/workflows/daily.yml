@@ -140,6 +140,27 @@ jobs:
           # The codes are not written here: the same file mkdata.py reads is the one this checks against.
           if python mkdata.py && python3 scripts/guard_refresh.py data.json && python -c "import json;d=json.load(open('data.json'));n=len(json.load(open('full_pages.json'))['codes']);assert n==0 or len(d['stocks'])==n;assert all(s.get('date') and s.get('bars') and s['close']>0 for s in d['stocks'].values())"; then echo refreshed; else [ -s data.old.json ] && cp data.old.json data.json; echo kept-old; fi
           rm data.old.json
+      # THE BACKSTOP, FOR THE SESSIONS THE CLOSE BUILD DID NOT RUN (main, 1 January 2027). The resolver's home is
+      # close-build 6a3, after the store's own gate; this step exists for a Sunday-to-Thursday session whose close build
+      # did not run or whose resolve failed, so the ledger cannot go another month without resolving. It commits the
+      # ledger itself, because the deploy build otherwise carries only what another job wrote.
+      # IT IS IDEMPOTENT BY THE SAME GUARD: a filled outcome is never recomputed, so a second run in one session writes
+      # nothing and this step exits without a commit. --require-resolved refuses only while nothing has resolved and
+      # rows are overdue, so an ordinary quiet session passes.
+      - name: The range score ledger resolves (backstop for a session the close build did not cover)
+        run: |
+          python3 scripts/range_score_resolve.py "$PWD" --require-resolved
+          python3 test_range_score_resolve.py
+          if git diff --quiet -- range_score_ledger.json; then
+            echo "the ledger is already current for this session: nothing to commit"
+            exit 0
+          fi
+          git config user.name "egx-watch"
+          git config user.email "egx-watch@users.noreply.github.com"
+          git add range_score_ledger.json
+          git commit -q -m "range score: the ledger resolves for $(date -u +%Y-%m-%d) (backstop)"
+          for i in 1 2 3; do git pull --rebase --autostash -q && git push -q && exit 0; sleep 5; done
+          echo "::error::the ledger resolved but could not be pushed"; exit 1
       - name: Publish guard - the session this tree would publish is the one the marker blesses
         # THE GUARD IS CALLED BY EVERY WORKFLOW THAT CAN LAND A READER-VISIBLE PATH (main, 30 December 2026). It answers
         # three states in words: blessed (may publish), in flight (step 2b committed the session, 6b has not blessed it

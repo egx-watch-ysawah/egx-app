@@ -312,10 +312,29 @@ def main():
               'no band on the row 1' in out5 and 'not this session 1' in out5, out5[-400:])
         shutil.rmtree(root4, ignore_errors=True)
 
+        # A STEP THAT RESOLVES NOTHING ON A SESSION WHERE ROWS WERE DUE MUST FAIL, NOT PASS QUIETLY (main, 1 January
+        # 2027). The fixture's NOBAR row is overdue and blocked by a missing bar, so on a ledger holding only that row
+        # the run resolves zero while the calendar says the horizon has passed: --require-resolved must refuse. This is
+        # the one case the flag exists for, and it is reachable, which is the only reason to believe the flag works.
+        root6 = tempfile.mkdtemp(prefix='rstest-required-')
+        try:
+            build(root6, 25)
+            L6 = ledger(root6)
+            L6['entries'] = [e for e in L6['entries'] if e['code'] == 'NOBAR']
+            write(os.path.join(root6, 'range_score_ledger.json'), L6)
+            rc6, out6 = run(root6, '--require-resolved')
+            check('T37 zero resolved with rows overdue refuses under --require-resolved',
+                  rc6 == 4 and 'FAIL:' in out6, (rc6, out6[-300:]))
+            rc6b, out6b = run(root6)
+            check('T38 the same run without the flag still exits 0, so the refusal is the flag and not the data',
+                  rc6b == 0, (rc6b, out6b[-200:]))
+        finally:
+            shutil.rmtree(root6, ignore_errors=True)
+
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
-    print(('%d checks, %d failed' % (36, len(FAILS))) if FAILS else 'ALL PASS')
+    print(('%d checks, %d failed' % (38, len(FAILS))) if FAILS else 'ALL PASS')
     return 0 if not FAILS else 1
 
 

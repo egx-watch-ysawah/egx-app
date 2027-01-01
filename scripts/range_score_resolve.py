@@ -269,6 +269,13 @@ def main(argv):
     args = [a for a in argv[1:] if not a.startswith('--')]
     dry = '--dry-run' in argv[1:]
     append = '--append' in argv[1:]
+    # A STEP THAT QUIETLY DOES NOTHING LOOKS EXACTLY LIKE A STEP WITH NOTHING TO DO (main, 1 January 2027). The first
+    # run of this script resolved 201 rows that had been waiting since 29 November, and before it ran there was no way
+    # to tell a scheduled resolve from a scheduled no-op. With --require-resolved the script refuses when the file
+    # still shows nothing resolved while the calendar says rows are overdue: that is the state this step exists to end,
+    # and a run that leaves the file in it has not done its job. It stops firing once anything has resolved, which is
+    # why it is a floor and not a per-session expectation: a session with no row due must still pass.
+    require_resolved = '--require-resolved' in argv[1:]
     root = os.path.abspath(args[0]) if args else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     path = os.path.join(root, 'range_score_ledger.json')
     try:
@@ -478,6 +485,21 @@ def main(argv):
     print('  counters written: tracked %d, resolved20 %d, resolved60 %d, excluded_events %d, min_sample %s'
           % (counters['tracked'], counters['resolved20'], counters['resolved60'], counters['excluded_events'],
              counters.get('min_sample')))
+    if require_resolved and not counters['resolved20']:
+        overdue = 0
+        for r in entries:
+            rng = r.get('range') or {}
+            p0 = str(r.get('price_date') or '')
+            if not (num(rng.get('q1')) and num(rng.get('median')) and num(rng.get('q3'))) or p0 not in pos:
+                continue
+            o = r.get('outcome20') if isinstance(r.get('outcome20'), dict) else {}
+            if not num(o.get('sessions')) and pos[p0] + N20 <= len(sessions) - 1:
+                overdue += 1
+        if overdue:
+            print('FAIL: %d row(s) are past their 20-session horizon and the ledger still shows resolved20 = 0. '
+                  'Nothing was resolved this run, so the step did nothing on a session where rows were due. '
+                  'Nothing written.' % overdue)
+            return 4
     if not changed:
         print('nothing written: no row changed state this run and range_score_ledger.json is already current for '
               'session %s' % last)
