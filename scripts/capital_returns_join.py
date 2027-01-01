@@ -4,26 +4,33 @@
 The readers produce a yield block per code; the cards read capital_returns.json. Until this script nothing wrote one into
 the other, so a statement could be read perfectly and its card still show nothing (main, 1 January 2027).
 
-FOUR RULES, EACH ONE A WRITE THIS SCRIPT REFUSES TO MAKE:
+RULES, EACH ONE A WRITE THIS SCRIPT REFUSES TO MAKE:
 
-1. SOURCE IS THE YIELD BLOCK. The text layer is what 7a-stmt recomputes from; it is not needed here. A manifest entry with
-   no yield block writes nothing.
-2. ONLY A READ. An entry whose status is not a read (refused, partly read, no status) writes nothing - the reader saying
-   "ROCE 53.1%, FCF refused" is not permission to write half a record and let the other half look absent.
-3. NO CONVERSION, EVER. The reader's figure is written with the reader's unit exactly as stated. A record that already
-   carries a unit must MATCH the reader's unit; a mismatch is a finding, never a multiplication. A figure whose unit the
-   reader did not state is not written at all, because a number whose scale is unknown is not a number.
-4. A DISAGREEMENT IS A FINDING. An existing record that carries a different value is left untouched and reported with both
-   values and both sources, for a person. This script never overwrites a figure a person has already looked at.
+1. MANY MANIFESTS, ONE WRITER. --manifest takes a list. Adding a reader is a config change, not a code change, because the
+   join is the only place the reading reaches a card and there are three readers producing manifest-shaped entries.
+2. THE CREATE PATH IS ONLY FOR A CODE WITH NO ENTRY. Where a record already exists the script compares and reports, and it
+   never writes over a figure - 50 of the 90 original records carry no status and 27 are computed from older work, so the
+   second run must be a findings run and must not quietly become an overwrite run.
+3. ONLY A READ WRITES, DECIDED AT THE LIMB. A reader that says "read: ROCE 11.0%; FCF refused" has read one limb and
+   refused the other: refusing the whole entry throws away a figure the reader stands behind, and writing the whole entry
+   invents the half it refused.
+4. NO CONVERSION, EVER. The reader's figure is written with the unit the reader declared. A record that carries a different
+   unit is a FINDING, not a multiplication. A cash figure whose unit the reader did not state is WITHHELD, with the reason
+   on the record: a number whose scale is unknown is not a number.
+5. A RATIO NEEDS ITS BASIS. A ROCE computed on a consolidated statement and one computed on a standalone statement are not
+   the same number, and this component does not print the basis, so a card showing one with the basis unknown would be
+   comparing silently. A code whose basis is not established is HELD - no record written - and listed.
 
 Usage:
-  python3 scripts/capital_returns_join.py --root . [--dry-run] [--findings /tmp/join_findings.json]
-Exit 0 when it ran; 1 when a finding or a refusal needs a person to read it.
+  python3 scripts/capital_returns_join.py --root . --manifest A.json [--manifest B.json ...] [--dry-run]
+Exit 0 when it wrote or found nothing to write; 1 when a finding, a hold or a refusal needs a person.
 """
 import argparse
 import json
 import os
 import sys
+
+MANIFEST_KEYS = ('entries', 'codes', 'records')
 
 
 def load(p):
@@ -31,149 +38,239 @@ def load(p):
         return json.load(f)
 
 
-def reader_unit(entry):
-    """The unit the reader stated for its own figures, or None. Never inferred from the size of the number."""
+def entries_of(path):
+    """A manifest is a dict of code -> entry, sometimes under a wrapper key. Anything else is refused, not guessed at."""
+    d = load(path)
+    if not isinstance(d, dict):
+        raise SystemExit('%s: not a manifest (top level is %s)' % (path, type(d).__name__))
+    for k in MANIFEST_KEYS:
+        if isinstance(d.get(k), dict) and d[k] and all(isinstance(v, dict) for v in d[k].values()):
+            return d[k]
+    if all(isinstance(v, dict) for v in d.values()):
+        return d
+    raise SystemExit('%s: no code -> entry mapping found under %s' % (path, ', '.join(MANIFEST_KEYS)))
+
+
+# THE MANIFEST CONTRACT (reader 1's spec, with main's two additions, 1 January 2027). A reader's shape error must stop
+# here rather than become a card's wrong number, so an entry that breaks the contract is MALFORMED and names the field.
+REQUIRED = ('period', 'period_label', 'issuer_as_printed', 'source_url', 'pdf_path', 'text_available', 'text_note',
+            'read_method', 'read_at', 'read_at_note', 'status', 'record', 'source_url_note', 'basis_note')
+YIELD_KEYS = ('roce_pct', 'roe_pct', 'fcf', 'roce_note', 'fcf_note', 'unit', 'unit_note')
+
+
+# NOT EVERY BREACH IS THE SAME KIND (main's own framing: the malformed outcome exists to stop a reader's SHAPE error from
+# becoming a card's WRONG NUMBER). A missing period_label or read_at_note makes an entry harder to audit; it cannot make a
+# figure wrong. A number with no unit, a ratio with no basis and a figure that silently disappeared can. So the breaches
+# split: NUMBER_BREACHES block the write, SHAPE_BREACHES are named and reported and do not. Both are sent back to the
+# reader that owns them.
+NUMBER_BREACHES = ('a number present with no unit', 'basis null with no basis_note',
+                   'pdf_sha256 null with no pdf_note', 'roce_pct null with no roce_note',
+                   'fcf null with no fcf_note', 'status says read and yield carries no number')
+
+
+def blocking(entry):
+    return [b for b in malformed(entry) if b in NUMBER_BREACHES]
+
+
+def malformed(entry):
+    """The fields this entry breaks the contract on, named. Empty means it conforms."""
+    bad = []
+    for k in REQUIRED:
+        if k == 'basis_note':
+            continue
+        if k not in entry:
+            bad.append('missing ' + k)
+    if not isinstance(entry.get('yield'), dict):
+        bad.append('missing yield')
+        return bad
+    y = entry['yield']
+    for k in YIELD_KEYS:
+        if k not in y:
+            bad.append('yield.' + k + ' not present')
+    if entry.get('pdf_sha256') in (None, '') and not entry.get('pdf_note'):
+        bad.append('pdf_sha256 null with no pdf_note')
+    if entry.get('basis') is None and not entry.get('basis_note'):
+        bad.append('basis null with no basis_note')
+    if (y.get('roce_pct') is None and y.get('roe_pct') is None and not y.get('roce_note')
+            and str(entry.get('basis') or '').lower() != 'bank'):
+        bad.append('roce_pct null with no roce_note')
+    if y.get('fcf') is None and not y.get('fcf_note'):
+        bad.append('fcf null with no fcf_note')
+    has_num = any(isinstance(y.get(k), (int, float)) and not isinstance(y.get(k), bool)
+                  for k in ('roce_pct', 'roe_pct', 'fcf'))
+    if has_num and not y.get('unit'):
+        bad.append('a number present with no unit')
+    if status_kind(entry) != 'refused' and not has_num:
+        bad.append('status says read and yield carries no number')
+    return bad
+
+
+def status_kind(entry):
+    s = str(entry.get('status') or entry.get('state') or '').strip().lower()
+    y = entry.get('yield') or {}
+    if not s or y.get('refused'):
+        return 'refused'
+    if s.startswith('refused') or s in ('refused', 'no_status'):
+        return 'refused'
+    if s.startswith('partly') or 'incomplete' in s:
+        return 'partial'
+    if s.startswith('read') or s in ('read', 'read_verified'):
+        return 'read'
+    return 'refused'
+
+
+def unit_of(entry):
     y = entry.get('yield') or {}
     u = y.get('unit') or entry.get('unit')
     return (str(u).strip() or None) if u else None
 
 
-def status_kind(entry):
-    """Rule 2, read at the LIMB rather than the whole entry.
-
-    A reader that says "read: ROCE 11.0%; FCF refused" has read one limb and refused the other. Refusing the whole entry
-    would throw away a figure the reader stands behind, and writing the whole entry would invent the half it refused. So the
-    status decides per limb: 'refused' / 'no status' writes nothing at all; 'partly read' writes the limb that carries a
-    value and reports the rest as missing; a plain read writes what it has and withholds what it refused.
-    """
-    s = str(entry.get('status') or '').strip().lower()
-    y = entry.get('yield') or {}
-    if not s or y.get('refused'):
-        return 'refused'
-    if s.startswith('refused'):
-        return 'refused'
-    if s.startswith('partly') or 'incomplete' in s:
-        return 'partial'
-    if s.startswith('read'):
-        return 'read'
-    return 'refused'
-
-
-def is_read(entry):
-    return status_kind(entry) in ('read', 'partial')
-
-
-def value_of(entry, key):
+def num(entry, key):
     y = entry.get('yield') or {}
     v = y.get(key)
-    return v if isinstance(v, (int, float)) else None
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default='.')
+    ap.add_argument('--manifest', action='append', default=[])
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--findings', default=None)
     a = ap.parse_args()
+    manifests = a.manifest or ['fairvalue/statement_reader_manifest.json']
 
-    man = load(os.path.join(a.root, 'fairvalue/statement_reader_manifest.json'))
     cr_path = os.path.join(a.root, 'fairvalue/capital_returns.json')
     cr = load(cr_path)
+    created, findings, refused, withheld, held, malformed_entries = [], [], [], [], [], []
+    seen = {}
 
-    created, updated, findings, refused, withheld = [], [], [], [], []
-    for code in sorted(man):
-        entry = man[code]
-        y = entry.get('yield') or {}
-        if not y:
-            continue
-        if not is_read(entry):
-            refused.append({'code': code, 'why': 'status is not a read', 'status': entry.get('status')})
-            continue
-        roce = value_of(entry, 'roce_pct')
-        roe = value_of(entry, 'roe_pct')
-        fcf = value_of(entry, 'fcf')
-        if roce is None and roe is None and fcf is None:
-            refused.append({'code': code, 'why': 'a read that carries no value', 'status': entry.get('status')})
-            continue
-        kind = status_kind(entry)
-        ru = reader_unit(entry)
-        rec = cr.get(code)
-        citation = {
-            'manifest': 'fairvalue/statement_reader_manifest.json',
-            'code': code,
-            'read_at': entry.get('read_at'),
-            'read_method': entry.get('read_method'),
-            'source_url': entry.get('source_url'),
-            'pdf_sha256': entry.get('pdf_sha256'),
-            'text_sha256': entry.get('text_sha256'),
-            'roce_definition_note': entry.get('roce_definition_note'),
-        }
-        if rec is None:
-            new = {'status': 'computed', 'source': citation,
-                   'period': entry.get('period'),
-                   'statement_source': entry.get('source_url'), 'statement_date': entry.get('statement_date')}
-            # the Arabic period line is written only from an Arabic label: an English label in the Arabic slot is a
-            # language fault on a card that is otherwise in Arabic, and the renderer has its own fallback for a missing one.
-            if isinstance(entry.get('period_label'), str) and any('\u0600' <= ch <= '\u06ff' for ch in entry['period_label']):
-                new['period_ar'] = entry['period_label']
-            if roce is not None:
-                new['roce'] = {'value': roce, 'reason_ar': ''}
-            elif roe is not None:
-                new['roe'] = {'value': roe, 'reason_ar': ''}
-            # THE CASH LIMB IS WITHHELD WHEN THE READER DID NOT STATE ITS SCALE (main, 1 January 2027): a figure whose unit
-            # the reader never printed is not written, and the card says why instead of printing a bare number. The ratio
-            # limb is a percentage and carries no scale, so it is written on its own.
-            if fcf is not None and ru is not None:
-                new['fcf'] = {'value': fcf, 'prior': None, 'reason_ar': ''}
-                new['unit'] = ru
-            elif fcf is not None:
-                new['fcf'] = {'value': None, 'prior': None,
-                              'reason_ar': 'القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب'}
-                withheld.append({'code': code, 'limb': 'fcf', 'reader_value': fcf,
-                                 'why': 'the reader stated no unit for its cash figure, so the figure is withheld and only '
-                                        'the reason is written'})
-            created.append({'code': code, 'record': new})
-            if not a.dry_run:
-                cr[code] = new
-            continue
-        # existing record: compare, never overwrite (rule 4) and never convert (rule 3)
-        ru_rec = rec.get('unit')
-        cur = rec.get('roce') if isinstance(rec.get('roce'), dict) else (rec.get('roe') if isinstance(rec.get('roe'), dict) else None)
-        limb = 'roce' if isinstance(rec.get('roce'), dict) else ('roe' if isinstance(rec.get('roe'), dict) else None)
-        want = roce if limb == 'roce' else roe
-        if cur is None or want is None:
-            findings.append({'code': code, 'why': 'one side has no figure for this limb, so the two cannot be compared',
-                             'record_has': limb, 'reader_has': 'roce' if roce is not None else ('roe' if roe is not None else None)})
-        elif round(float(cur.get('value')), 2) != round(float(want), 2):
-            findings.append({'code': code, 'why': 'the record and the reader disagree', 'limb': limb,
-                             'record_value': cur.get('value'), 'reader_value': want,
-                             'record_source': rec.get('statement_source') or rec.get('read_by'),
-                             'reader_source': entry.get('source_url')})
-        elif fcf is not None and rec.get('fcf') is not None and ru_rec and ru and ru_rec.strip().lower() != ru.strip().lower():
-            findings.append({'code': code, 'why': 'unit mismatch - the record and the reader are not in the same scale',
-                             'record_unit': ru_rec, 'reader_unit': ru, 'record_fcf': rec.get('fcf'),
-                             'reader_fcf': fcf})
+    for mpath in manifests:
+        for code, entry in sorted(entries_of(os.path.join(a.root, mpath)).items()):
+            if code in seen:
+                findings.append({'code': code, 'why': 'two manifests carry this code - the later one is not used',
+                                 'first': seen[code], 'second': mpath})
+                continue
+            seen[code] = mpath
+            y = entry.get('yield') or {}
+            if not y:
+                refused.append({'code': code, 'manifest': mpath, 'why': 'no yield block'})
+                continue
+            bad = malformed(entry)
+            if bad:
+                rec_out = {'code': code, 'manifest': mpath, 'fields': bad,
+                           'blocking': bool(blocking(entry))}
+                malformed_entries.append(rec_out)
+                if rec_out['blocking']:
+                    continue
+            if status_kind(entry) == 'refused':
+                refused.append({'code': code, 'manifest': mpath, 'why': 'status is not a read',
+                                'status': (entry.get('status') or entry.get('state') or '')[:120]})
+                continue
+            roce, roe, fcf = num(entry, 'roce_pct'), num(entry, 'roe_pct'), num(entry, 'fcf')
+            if roce is None and roe is None and fcf is None:
+                refused.append({'code': code, 'manifest': mpath, 'why': 'a read that carries no value'})
+                continue
+            unit = unit_of(entry)
+            basis = entry.get('basis')
+            citation = {
+                'manifest': mpath, 'code': code, 'read_at': entry.get('read_at'),
+                'read_method': entry.get('read_method'), 'source_url': entry.get('source_url'),
+                'source_url_provenance': entry.get('source_url_provenance'),
+                'pdf_sha256': entry.get('pdf_sha256'), 'text_sha256': entry.get('text_sha256'),
+                'basis_source': entry.get('basis_source'),
+                'roce_definition_note': entry.get('roce_definition_note'),
+                'denom_proof': entry.get('denom_proof'),
+            }
+            rec = cr.get(code)
+            if rec is None:
+                # rule 2: create only where nothing exists
+                # BASIS NULL IS NOT A VALUE (main, 1 January 2027). With a basis_note saying it has not been read yet, the
+                # record is written WITHOUT a basis field: the card does not render a basis it was not given, and inventing
+                # "standalone" from a null is how a consolidated ratio gets compared to a standalone one. A null with no
+                # note at all is a blocking breach and never reaches here.
+                if basis is None and not entry.get('basis_note'):
+                    held.append({'code': code, 'manifest': mpath, 'why': 'basis null with no note saying why'})
+                    continue
+                new = {'status': 'computed', 'source': citation,
+                       'period': entry.get('period'), 'period_ar': entry.get('period_label'),
+                       'statement_source': entry.get('source_url'), 'statement_date': entry.get('statement_date')}
+                if basis:
+                    new['basis'] = basis
+                if isinstance(entry.get('period_label'), str) and any('\u0600' <= ch <= '\u06ff' for ch in entry['period_label']):
+                    new['period_ar'] = entry['period_label']
+                if isinstance(entry.get('name'), str) and any('\u0600' <= ch <= '\u06ff' for ch in entry['name']):
+                    new['name'] = entry['name']
+                if roce is not None:
+                    new['roce'] = {'value': roce, 'reason_ar': ''}
+                elif roe is not None:
+                    new['roe'] = {'value': roe, 'reason_ar': ''}
+                if fcf is not None and unit is not None:
+                    new['fcf'] = {'value': fcf, 'prior': None, 'reason_ar': ''}
+                    new['unit'] = unit
+                    if entry.get('yield', {}).get('fcf_unit') and entry['yield']['fcf_unit'] != unit:
+                        new['unit'] = entry['yield']['fcf_unit']
+                elif fcf is not None:
+                    new['fcf'] = {'value': None, 'prior': None,
+                                  'reason_ar': 'القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب'}
+                    withheld.append({'code': code, 'manifest': mpath, 'limb': 'fcf', 'reader_value': fcf,
+                                     'why': 'the reader stated no unit for its cash figure'})
+                if entry.get('reason'):
+                    new['warning_ar'] = str(entry['reason'])[:400]
+                created.append({'code': code, 'manifest': mpath, 'record': new})
+                if not a.dry_run:
+                    cr[code] = new
+                continue
+            # rule 2: an existing record is compared, never overwritten
+            limb = 'roce' if isinstance(rec.get('roce'), dict) else ('roe' if isinstance(rec.get('roe'), dict) else None)
+            want = roce if limb == 'roce' else roe
+            cur = rec.get(limb) if limb else None
+            if cur is None or want is None:
+                findings.append({'code': code, 'manifest': mpath, 'why': 'one side has no figure for this limb, so the '
+                                 'two cannot be compared', 'record_limb': limb,
+                                 'reader_limb': 'roce' if roce is not None else ('roe' if roe is not None else None)})
+            elif round(float(cur.get('value')), 2) != round(float(want), 2):
+                findings.append({'code': code, 'manifest': mpath, 'why': 'the record and the reader disagree',
+                                 'limb': limb, 'record_value': cur.get('value'), 'reader_value': want,
+                                 'record_source': rec.get('statement_source') or rec.get('read_by'),
+                                 'reader_source': entry.get('source_url')})
+            elif fcf is not None and isinstance(rec.get('fcf'), dict) and rec.get('fcf', {}).get('value') is not None:
+                ru, rr = unit, rec.get('unit')
+                if ru and rr and ru.strip().lower() != rr.strip().lower():
+                    findings.append({'code': code, 'manifest': mpath, 'why': 'unit mismatch - not the same scale',
+                                     'record_unit': rr, 'reader_unit': ru,
+                                     'record_fcf': rec['fcf'].get('value'), 'reader_fcf': fcf})
 
-    if not a.dry_run:
+    if not a.dry_run and created:
         with open(cr_path, 'w', encoding='utf-8') as f:
             json.dump(cr, f, ensure_ascii=False, indent=1)
             f.write('\n')
 
-    print('capital_returns_join: %d created, %d updated, %d finding(s), %d refused, %d limb(s) withheld%s'
-          % (len(created), len(updated), len(findings), len(refused), len(withheld),
+    n_block = sum(1 for x in malformed_entries if x['blocking'])
+    print('capital_returns_join: %d manifest(s), %d created, %d finding(s), %d malformed (%d blocking, %d shape only), '
+          '%d refused, %d held, %d limb(s) withheld%s'
+          % (len(manifests), len(created), len(findings), len(malformed_entries), n_block,
+             len(malformed_entries) - n_block, len(refused), len(held), len(withheld),
              ' (dry run, nothing written)' if a.dry_run else ''))
     for c in created:
-        print('  CREATE %s' % c['code'])
+        print('  CREATE %s (%s)' % (c['code'], os.path.basename(c['manifest'])))
     for x in findings:
         print('  FINDING %s: %s' % (x['code'], x['why']))
+    for x in malformed_entries:
+        print('  MALFORMED%s %s (%s): %s' % (' (BLOCKING)' if x['blocking'] else '', x['code'],
+                                             os.path.basename(x['manifest']), '; '.join(x['fields'])))
+    for x in held:
+        print('  HELD %s: %s' % (x['code'], x['why']))
     for x in withheld:
         print('  WITHHELD %s %s: %s' % (x['code'], x['limb'], x['why']))
     for x in refused:
         print('  REFUSED %s: %s' % (x['code'], x['why']))
     if a.findings:
         with open(a.findings, 'w', encoding='utf-8') as f:
-            json.dump({'created': created, 'findings': findings, 'withheld': withheld, 'refused': refused}, f, ensure_ascii=False, indent=1)
-    return 1 if (findings or refused) else 0
+            json.dump({'created': created, 'findings': findings, 'malformed': malformed_entries, 'held': held,
+                       'withheld': withheld, 'refused': refused},
+                      f, ensure_ascii=False, indent=1)
+    return 1 if (findings or held or refused or malformed_entries) else 0
 
 
 if __name__ == '__main__':

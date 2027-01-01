@@ -1,0 +1,2162 @@
+{
+ "reader": 3,
+ "spec": "reader 1 manifest spec, 1 Jan 2027, with main's basis and period_note additions",
+ "written_at": "2027-01-01T11:13:00+02:00",
+ "count": 33,
+ "codes": {
+  "CSAG": {
+   "code": "CSAG",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Canal Shipping Agencies",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/CSAG.CA/financial_statement/2026-11-15_297759_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/CSAG.pdf",
+   "pdf_sha256": "b0610aaa320d4262b3aa411fdbb7de6afdaee06d71f42f696d4f4aab27c89bd5",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 27.28%; FCF 107,727,430.3 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 27.28,
+    "roe_pct": null,
+    "fcf": 107727430.3,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "CSAG",
+    "name": "Canal Shipping Agencies",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/CSAG.CA/financial_statement/2026-11-15_297759_1.pdf",
+     "local_path": "/workspace/statements137/CSAG.pdf",
+     "pages": "6,7,9"
+    },
+    "roce": {
+     "value": 27.28,
+     "numerator": 637313187.39,
+     "denominator": 2336461544.87,
+     "page": 6,
+     "prior": 24.6,
+     "note": "operating result p7; total assets 2,845,028,414.17 less current liabilities 508,566,869.30, both p6. Prior 430,911,166.00/(2,026,261,983.27-274,440,500.71)=24.6%"
+    },
+    "fcf": {
+     "value": 107727430.3,
+     "ocf": 107727430.3,
+     "capex": 0,
+     "page": 9,
+     "prior": -269736165.36,
+     "note": "OCF p9 107,727,430.30; capex row 0.00 current (-635,277.00 comparative) Audited 10:04: the investing row is labelled 'مدفوعات لاقتناء أصول ثابتة (مشروعات تحت التنفيذ)' - it already names both categories in one line - and the current-period value is nil (prior 635,277), so the card of 0 is right and no alternate is needed. Column proof (re-read this pass): the page carries a single current column headed 'كلى' (total) with the comparative headed 30/9/2025 beside it; the nil capex is in the current column."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Arabic scan; figures read off 400dpi crops of pages 6,7,9. Blur; balance-sheet identity used to confirm equity/liability totals."
+   }
+  },
+  "EGAL": {
+   "code": "EGAL",
+   "period": "2026-06-30",
+   "period_label": "FY to 30 Jun 2026",
+   "issuer_as_printed": "Egypt Aluminium",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/EGAL.CA/board_agm/2026-10-11_295715_1.pdf",
+   "source_url_note": "first of 5 addresses on file for this code; the document actually read is identified by pdf_sha256, not by the URL",
+   "pdf_path": "/workspace/statements137/EGAL.pdf",
+   "pdf_sha256": "0d6dfb5ac60a37689c15cfc1889276ea1ad243ff37a9f338b8d95977d1834cbe",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "REFUSED - no yield produced.",
+   "yield": {
+    "roce_pct": null,
+    "roe_pct": null,
+    "fcf": 15839544068,
+    "roce_note": "ROCE refused: no operating-profit line in the function-of-expense income statement and the legible rows do not reconcile; FCF read from the cash-flow page.",
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": null,
+   "record": {
+    "code": "EGAL",
+    "name": "Egypt Aluminium",
+    "period": "FY to 30 Jun 2026",
+    "statement_date": "2026-06-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "",
+     "local_path": "/workspace/statements137/EGAL.pdf",
+     "pages": "22"
+    },
+    "roce": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "page": null,
+     "prior": null,
+     "note": null
+    },
+    "fcf": {
+     "value": 15839544068,
+     "ocf": 17110826718,
+     "capex": 1271282650,
+     "page": 22,
+     "prior": 3388710884,
+     "note": "OCF 'صافي التدفقات النقدية من النشاط التشغيلي' 17,110,826,718; capex 'مدفوعات لاقتناء اصول ثابتة ومشروعات تحت التنفيذ' 1,271,282,650; prior 4,661,412,352 - 1,272,701,468 = 3,388,710,884. Read at 700dpi from printed p.10 (PDF p.22). The capex line is the combined 'fixed assets and projects under construction' line, so this figure is on the reviewer's combined basis (13:56 rule) - the statement does not separate the two. Column proof: the page carries the current period in the right-hand column headed 'القيمة' (value) and the comparative 30/6/2025 in the left; the figures taken - operating 17,110,826,718 and the 1,271,282,650 asset line - are the right column, and the prior figures (4,661,412,352 and 1,272,701,468) are the left."
+    },
+    "state": "refused",
+    "reason": "ROCE refused: no operating-profit line in the function-of-expense income statement and the legible rows do not reconcile; FCF read from the cash-flow page.",
+    "notes": "Full annual report (58 pp). Cash-flow and balance-sheet totals legible at 600-700dpi; income statement rows inconsistent at scan resolution."
+   }
+  },
+  "ENGC": {
+   "code": "ENGC",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Industrial Engineering Company for Construction and Development (ICON)",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/ENGC.CA/financial_statement/2026-11-23_298387_1.pdf",
+   "source_url_note": "from the code's single address entry; the document read is identified by pdf_sha256",
+   "pdf_path": "/workspace/statements137/ENGC.pdf",
+   "pdf_sha256": "885b3711ae08f361d28a16f6138e98c0f576f81250c6df0f76bf89e13d6b3c67",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 31.71%; FCF -512,701,435 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 31.71,
+    "roe_pct": null,
+    "fcf": -512701435,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": "consolidated",
+   "basis_note": "from the notes sentence at the foot of the balance-sheet page: \"form an integral part of the interim condensed consolidated financial statements\"",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic ties: 9,324,356,118 - 4,808,007,051 = 4,516,349,067 = recorded denominator, and the column adds up (4,136,649,411 equity + 379,699,656 non-current + 4,808,007,051 current = 9,324,356,118). What is still owed is the DATE of that column: both columns tie internally, so the tie is not a date proof (part 3). 400dpi crop of p.4 totals, 1 Jan 10:34.",
+    "date": null,
+    "basis": "CONSOLIDATED - from the foot of the same page: \"The accompanying notes from note 1 to note 17 form an integral part of the interim condensed consolidated financial statements.\""
+   },
+   "record": {
+    "code": "ENGC",
+    "name": "Industrial Engineering Company for Construction and Development (ICON)",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "",
+     "local_path": "/workspace/statements137/ENGC.pdf",
+     "pages": "4,5,8"
+    },
+    "roce": {
+     "value": 31.71,
+     "numerator": 1432065396,
+     "denominator": 4516349067,
+     "page": 4,
+     "prior": 29.58,
+     "note": "Operating profit 1,432,065,396 read on the profit-or-loss page (PDF p.5, printed p.3); total assets 9,324,356,118 less total current liabilities 4,808,007,051 on the statement of financial position (PDF p.4, printed p.2). Prior: 1,150,114,103/(7,721,216,990-3,833,201,179)=29.58%."
+    },
+    "fcf": {
+     "value": -512701435,
+     "ocf": -175172654,
+     "capex": 337528781,
+     "page": 8,
+     "prior": -65775495,
+     "note": "Net cash used in operating activities (175,172,654) less 'Purchase of property, plant and equipment and project under constructions' (337,528,781) = (512,701,435); prior 218,844,861 - 284,620,356 = (65,775,495). PDF p.8, printed p.6. The capex line covers fixed assets AND projects under construction in one printed line, so the figure is on the reviewer's combined basis (13:56 rule) rather than fixed-assets-only; the statement does not separate them. Investing total ties: (337,528,781) + 48,568,280 proceeds = (288,960,501) printed. Column proof (re-read this pass): the cash-flow page heads its two columns '30 September 2026' then '30 September 2025', current first on the left, and the figures taken are the left column."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Clean English-language interim condensed consolidated statements (limited review). Figures legible directly."
+   }
+  },
+  "EXPA": {
+   "code": "EXPA",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Export Development Bank of Egypt",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/EXPA.CA/financial_statement/2026-11-12_297497_2.pdf",
+   "source_url_note": "first of 3 addresses on file for this code; the document actually read is identified by pdf_sha256, not by the URL",
+   "pdf_path": "/workspace/statements137/EXPA.pdf",
+   "pdf_sha256": "89d1b7734182ae05b6c181ceb8265042513a1bd50756c91e943b36a0dc9603eb",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "REFUSED - no yield produced.",
+   "yield": {
+    "roce_pct": null,
+    "roe_pct": null,
+    "fcf": 16016748000,
+    "roce_note": "ROCE refused: bank statement has no current/non-current split. FCF read from the cash-flow page (p.7).",
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": null,
+   "record": {
+    "code": "EXPA",
+    "name": "Export Development Bank of Egypt",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "",
+     "local_path": "/workspace/statements137/EXPA.pdf",
+     "pages": "3,7"
+    },
+    "roce": {
+     "value": null,
+     "numerator": null,
+     "denominator": null,
+     "page": null,
+     "prior": null,
+     "note": null
+    },
+    "fcf": {
+     "value": 16016748000,
+     "ocf": 16141741000,
+     "capex": 124993000,
+     "page": 7,
+     "prior": 7599963000,
+     "note": "Statement prints EGP thousands; columns 30 Sep 2026 (left) | 30 Sep 2025 (right). Net cash from operating activities 16,141,741k. Narrow capex = 'مدفوعات لشراء أصول ثابتة وإعداد وتجهيز الفروع' (purchase of fixed assets and branch fit-out) 124,993k only, so narrow FCF = 16,016,748k. Intangibles 'مدفوعات لشراء أصول غير ملموسة' 60,165k are excluded from the narrow figure and carried as the labelled wide alternate 15,956,583k. Prior: 7,707,462k - 62,447k = 7,645,015k narrow. Investing total ties: (7,629,080)k printed. Bank operating cash flow is dominated by deposit and loan movements, so this FCF is not comparable with a trading company's. No construction-in-progress line is printed, so the card figure is fixed assets and branch fit-out only; intangibles stay in the alternate. Column proof (re-read this pass): the page heads its columns 30 September 2026 on the left and 30 September 2025 on the right, and the operating subtotal taken, 16,141,741k, is the left column."
+    },
+    "state": "refused",
+    "reason": "ROCE refused: bank statement has no current/non-current split. FCF read from the cash-flow page (p.7).",
+    "notes": "Bank (Export Development Bank of Egypt). Clean digital text-like scan, easily legible."
+   }
+  },
+  "FTNS": {
+   "code": "FTNS",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Fitness Prime for Health Products",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/FTNS.CA/financial_statement/2026-11-12_297558_1.pdf",
+   "source_url_note": "from the code's single address entry; the document read is identified by pdf_sha256",
+   "pdf_path": "/workspace/statements137/FTNS.pdf",
+   "pdf_sha256": "b7c6ec38f71a41b292f69b12e9b8a269f2c30f0fabce06a8afbf5e23f7d8d859",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE -7.52%; FCF -15,082,798 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": -7.52,
+    "roe_pct": null,
+    "fcf": -15082798,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "FTNS",
+    "name": "Fitness Prime for Health Products",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "",
+     "local_path": "/workspace/statements137/FTNS.pdf",
+     "pages": "3,4,7"
+    },
+    "roce": {
+     "value": -7.52,
+     "numerator": -7248325,
+     "denominator": 96416593,
+     "page": 4,
+     "prior": -4.87,
+     "note": "Loss from operating activities (7,248,325) on p.4; total assets 123,539,724 less current liabilities 27,123,131 (p.3) = 96,416,593. Prior: (3,337,646) / (88,901,255 - 20,388,448 = 68,512,807) = -4.87%."
+    },
+    "fcf": {
+     "value": -15082798,
+     "ocf": 767352,
+     "capex": 15850150,
+     "page": 7,
+     "prior": -2389047,
+     "note": "Net cash from operating activities 767,352 less 'مدفوعات لشراء أصول ثابتة' (payments to purchase fixed assets) 16,100,000 plus 'التغير في مشروعات تحت التنفيذ' (change in projects under construction) 249,850, which is printed unbracketed as a net decrease, = (15,082,798); prior (434,093) - 1,954,954 = (2,389,047), the prior construction row being nil. The construction row is SEPARATE and was missed in the earlier pass, so the card moves UP by 249,850. Proof the row belongs to capex: the investing subtotal as printed is (15,850,150) and -16,100,000 + 249,850 = -15,850,150 exactly. Columns 1 Jan - 30 Sep 2025 (left) | 1 Jan - 30 Sep 2026 (right), proved by the operating subtotal 767,352."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Small-cap loss-making issuer; operating result is a loss line, so ROCE is negative."
+   }
+  },
+  "GGCC": {
+   "code": "GGCC",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Giza General Contracting & Real Estate Investment",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/GGCC.CA/financial_statement/2026-11-25_298540_1.pdf",
+   "source_url_note": "first of 2 addresses on file for this code; the document actually read is identified by pdf_sha256, not by the URL",
+   "pdf_path": "/workspace/statements137/GGCC.pdf",
+   "pdf_sha256": "425d491ae5b4f08cd75cd843a75195823b1ac45218c7b24637e29b68e9952056",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 27.58%; FCF -265,357,590 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 27.58,
+    "roe_pct": null,
+    "fcf": -265357590,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": "consolidated",
+   "basis_note": "from the notes sentence at the foot of the balance-sheet page: \"تُعد الإيضاحات المرفقة من إيضاح (1) إلى (32) جزءاً لا يتجزأ من القوائم المالية الدورية المجمعة\" - the word المجمعة (consolidated) is in the sentence",
+   "period_note": null,
+   "denom_proof": {
+    "state": "corrected",
+    "evidence": "total assets 2,891,850,163 less current liabilities 1,878,051,821 = 1,013,798,342",
+    "date": "2027-01-01"
+   },
+   "record": {
+    "code": "GGCC",
+    "name": "Giza General Contracting & Real Estate Investment",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "",
+     "local_path": "/workspace/statements137/GGCC.pdf",
+     "pages": "4,5,8"
+    },
+    "roce": {
+     "value": 27.58,
+     "numerator": 279642385,
+     "denominator": 1013798342,
+     "page": 5,
+     "prior": 27.14,
+     "note": "Operating profit (ارباح التشغيل) 279,642,385 on p.5. CORRECTED 1 Jan 10:28: the earlier denominator subtracted TOTAL liabilities (إجمالي الالتزامات 1,941,055,231) instead of CURRENT liabilities (إجمالي الالتزامات المتداولة 1,878,051,821), which gave equity rather than capital employed. Correct: total assets 2,891,850,163 less current liabilities 1,878,051,821 = 1,013,798,342, ROCE 27.58% (was 29.41%). Prior: 238,715,032 / (2,471,512,155 - 1,592,073,753 = 879,438,402) = 27.14% (was 29.50%). Column: balance sheet prints 30 September 2026 in the rightmost data column and 31 December 2025 at the far left, so the figures taken are the right-hand ones; proved by total assets 2,891,850,163 = the printed total of liabilities and equity in that column."
+    },
+    "fcf": {
+     "value": -265357590,
+     "ocf": -249804039,
+     "capex": 15553551,
+     "page": 8,
+     "prior": 150352535,
+     "note": "Net cash used in operating activities (249,804,039) less 'مدفوعات لشراء أصول ثابتة' (payments to purchase fixed assets) 15,553,551 = (265,357,590); prior 154,268,867 - 3,916,332 = 150,352,535. Audited 10:04: the investing section carries one fixed-asset purchase row, proceeds from selling fixed assets 84,810, interest received 4,557,678 and a payment to increase a sister company's capital 71,660,349 - no projects-under-construction row, so the card stands and no alternate is needed. Investing subtotal as printed (82,607,822) ties to those rows within rounding. Column proof (re-read this pass): the page heads its columns 30 Sep 2025 on the left and 30 Sep 2026 on the right, and the operating subtotal taken, (249,804,039), is the right column."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Consolidated interim, Arabic, image pages with presentation-form text layer; figures read from rendered pages."
+   }
+  },
+  "GOUR": {
+   "code": "GOUR",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Gourmet Egypt (Gourmet Dot Com for Food)",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/GOUR.CA/financial_statement/2026-11-08_297177_1.pdf",
+   "source_url_note": "from the code's single address entry; the document read is identified by pdf_sha256",
+   "pdf_path": "/workspace/statements137/GOUR.pdf",
+   "pdf_sha256": "734389ca5afe44a1e71511e57d085b7e20bdd42b012698cbb55d4d35b55cd77d",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 10.12%; FCF 37,354,753 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 10.12,
+    "roe_pct": null,
+    "fcf": 37354753,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": "consolidated",
+   "basis_note": "from the notes sentence at the foot of the balance-sheet page: \"تعد الإيضاحات المرفقة من رقم (1) إلى رقم (29) جزءاً لا يتجزأ من هذه القوائم المالية المجمعة\" - المجمعة (consolidated)",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "GOUR",
+    "name": "Gourmet Egypt (Gourmet Dot Com for Food)",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "",
+     "local_path": "/workspace/statements137/GOUR.pdf",
+     "pages": "5,6,8"
+    },
+    "roce": {
+     "value": 10.12,
+     "numerator": 57555325,
+     "denominator": 568715662,
+     "page": 6,
+     "prior": 19.93,
+     "note": "Operating profit (ارباح التشغيل) 57,555,325 on p.6 (9M2026 column; confirmed by 57,555,325 - finance cost 9,918,204 + other income 10,492,540 = PBT 58,129,661). Total assets 1,226,500,796 less current liabilities 657,785,134 (p.5) = 568,715,662. Prior: 88,142,833 / (1,062,541,619 - 620,220,872 = 442,320,747) = 19.93%."
+    },
+    "fcf": {
+     "value": 37354753,
+     "ocf": 52366183,
+     "capex": 15011430,
+     "page": 8,
+     "prior": 19172011,
+     "note": "Net cash generated from operating activities 52,366,183 less 'مدفوعات نقدية لشراء أصول ثابتة' (cash payments to buy fixed assets) 12,011,521 less 'مدفوعات نقدية لمشروعات تحت التنفيذ' (cash payments for projects under construction) 2,999,909 = 37,354,753 (p.8, current column 1 Jan - 30 Sep 2026 on the right). The construction row is SEPARATE and was missed in the earlier pass, so the card moves down by 2,999,909. Digit caveat: this render reads the fixed-asset row as 12,011,521 against the 12,011,621 recorded earlier, a 100 difference, flagged not silently changed. Prior: 43,075,722 - 16,050,000 - 7,853,711 = 19,172,011, where 7,853,711 is the prior-year construction row as read in the left column. Column orientation proved by closing cash 131,125,508 = balance-sheet cash at 30 Sep 2026."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Consolidated interim, Arabic scan. Column order confirmed at 300dpi (2026 columns leftmost; EPS 4.22 vs 0.53 reflects a share-count change between years)."
+   }
+  },
+  "GTWL": {
+   "code": "GTWL",
+   "period": "2026-06-30",
+   "period_label": "H1 to 30 Jun 2026 (6 months)",
+   "issuer_as_printed": "Golden Tex for Woolens",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/GTWL.CA/financial_statement/2026-08-13_293110_1.pdf",
+   "source_url_note": "from the code's single address entry; the document read is identified by pdf_sha256",
+   "pdf_path": "/workspace/statements137/GTWL.pdf",
+   "pdf_sha256": "8cf4a0b44f883f5986d1d44f06af635eb3b1f365006d5213af1b9299c1f961bc",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 8.76%; FCF 86,704,274 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 8.76,
+    "roe_pct": null,
+    "fcf": 86704274,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "corrected",
+    "evidence": "total assets 2,524,935,363 less current liabilities 1,294,935,363 = 1,230,000,000",
+    "date": "2027-01-01"
+   },
+   "record": {
+    "code": "GTWL",
+    "name": "Golden Tex for Woolens",
+    "period": "H1 to 30 Jun 2026 (6 months)",
+    "statement_date": "2026-06-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "",
+     "local_path": "/workspace/statements137/GTWL.pdf",
+     "pages": "5,6,9"
+    },
+    "roce": {
+     "value": 8.76,
+     "numerator": 107754434,
+     "denominator": 1230000000,
+     "page": 6,
+     "prior": 9.6,
+     "note": "Results of operating activities 107,754,434 on p.6 (six months to 30 Jun 2026; check: - finance costs 52,324,370 + interest income 517,285 - FX gain 19,257,619 = PBT 36,689,640). CORRECTED 1 Jan 10:28: the earlier denominator mixed columns - total assets 2,524,935,363 from the CURRENT (right) column less current liabilities 1,054,179,948 from the PRIOR (left) column, which is the exact defect Rule 30 exists to stop. Correct: total assets 2,524,935,363 less current liabilities 1,294,935,363 = 1,230,000,000, ROCE 8.76% (was 7.33%). Prior: 116,086,069 / (2,263,481,807 - 1,054,179,098 = 1,209,302,709) = 9.60% (was 8.16%). Column: 30 June 2026 in the rightmost data column, 31 December 2025 at the far left; total liabilities and equity 2,524,935,363 in the current column proves it."
+    },
+    "fcf": {
+     "value": 86704274,
+     "ocf": 137355653,
+     "capex": 50651379,
+     "page": 9,
+     "prior": 111016038,
+     "note": "Net cash from operating activities 137,355,653 less 'مدفوعات لشراء أصول ثابتة ومشروعات تحت التنفيذ' (payments to purchase fixed assets and projects under construction) 50,651,379 = 86,704,274 (p.9, printed p.5); prior 156,709,921 - 45,693,883 = 111,016,038. Combined basis per the 13:56 rule: the statement prints one line covering both categories. Digit caveat: a 600dpi re-crop of the operating subtotal read 137,352,653 against the 137,355,653 recorded here, a 3-thousand difference on a 137-million line, flagged not silently changed. Investing total ties: 50,651,374 - 6,086,670 proceeds = 44,564,704 printed."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Six-month interim (Jun year-end), Arabic scan."
+   }
+  },
+  "HELI": {
+   "code": "HELI",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Heliopolis for Housing and Development Company",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/HELI.CA/financial_statement/2026-11-11_297394_3.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/HELI_st.pdf",
+   "pdf_sha256": "48246519a3f4c1d3f726bb1df2f3edbe3e90f4c9cc6614e5788eab704bfb236a",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 16.67%; FCF -240,423,637 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 16.67,
+    "roe_pct": null,
+    "fcf": -240423637,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "HELI",
+    "name": "Heliopolis for Housing and Development Company",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/HELI.CA/financial_statement/2026-11-11_297394_3.pdf",
+     "local_path": "/workspace/statements137/HELI_st.pdf",
+     "pages": "4-5,8"
+    },
+    "roce": {
+     "value": 16.67,
+     "numerator": 2479149519,
+     "denominator": 14872503418,
+     "page": "4-5",
+     "prior": 5.58,
+     "note": null
+    },
+    "fcf": {
+     "value": -240423637,
+     "ocf": -148867870,
+     "capex": 91555767,
+     "page": "8",
+     "prior": null,
+     "note": "Net cash used in operating activities (148,867,870) less 'Payments for acquisition of Fixed assets, investment Property and intangible assets' (91,555,767) = (240,423,637); prior (2,186,953,123) - (16,589,124). Audited 10:00 on the English translation (printed p.7): one combined asset line covering fixed assets, investment property AND intangibles. It is the only asset-purchase line in the investing section, so the card carries all three and the intangibles cannot be moved to the alternate without a split the statement does not print."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "The code's first listed file (297394_2) is a 16-page investor presentation, not statements; the statements are in the 297394_3 filing used here. DERIVED (finance-cost check per main's ruling): this income statement has no printed operating-profit subtotal (it runs gross profit, then investment income/other income/capital gains, then G&A/solidarity/other expenses/finance costs, to profit before tax). Numerator derived from figures read on p.5 as profit before tax 2,738,093,287 + finance costs 63,210,203 - investment and interest income 209,750,030 - capital gains on investment properties 112,403,941 = 2,479,149,519; the same total is reached by gross profit 2,892,745,227 + other income 34,566,558 - G&A 284,089,956 - solidarity 8,956,754 - other expenses 155,115,556. Denominator = total assets 24,868,075,212 less total current liabilities 9,995,571,794 (p.4). Prior ROCE on the same basis: 852,327,397 over 15,278,953,128. FCF prior -2,203,542,247. Finance costs are NOT inside the derived sum: 2,479,149,519 + investment and interest income 209,750,030 + capital gains 112,403,941 - finance costs 63,210,203 = printed profit before tax 2,738,093,287, so the derived figure is operating profit."
+   }
+  },
+  "ICID": {
+   "code": "ICID",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Al Ealamia for Investment and Development",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/ICID.CA/financial_statement/2026-11-16_297926_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/ICID.pdf",
+   "pdf_sha256": "b30db7020347c3a815d85020fdb7d2bef9ec13e8ded1c40633ec4cfa57ca180a",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 2.62%; FCF 9,467,012 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 2.62,
+    "roe_pct": null,
+    "fcf": 9467012,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "ICID",
+    "name": "Al Ealamia for Investment and Development",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/ICID.CA/financial_statement/2026-11-16_297926_1.pdf",
+     "local_path": "/workspace/statements137/ICID.pdf",
+     "pages": "4-5,8"
+    },
+    "roce": {
+     "value": 2.62,
+     "numerator": 3126717,
+     "denominator": 119387927,
+     "page": "4-5",
+     "prior": 2.58,
+     "note": null
+    },
+    "fcf": {
+     "value": 9467012,
+     "ocf": 9483727,
+     "capex": 16715,
+     "page": "8",
+     "prior": null,
+     "note": "Audited 10:04: investing carries fair-value financial-investment payments (2,069,342), a 139,830 receipt and '(مدفوعات) شراء أصول ثابتة' 16,715, with no projects-under-construction row, so the card stands. Operating subtotal 9,483,727 on the right column proves the orientation."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Standalone interim statements. DERIVED (finance-cost check per main's ruling): no operating-profit subtotal is printed; the profit or loss statement runs gross profit of activity 9,442,201 less total expenses 6,315,484 (which the statement then adds interest income and investment gains to) to reach profit before tax 3,579,714. Numerator taken as 9,442,201 - 6,315,484 = 3,126,717 (p.5). Denominator = total assets 125,435,279 less total current liabilities 6,047,352 (p.4). Prior ROCE on the same basis: 3,166,552 over 122,819,213. FCF prior -3,979,507 (no fixed-asset purchases in the prior column). The derived sum holds no finance cost (the statement has none); 3,126,717 + credit interest 139,830 + FV investment gains 313,167 = printed profit before tax 3,579,714, so the derived figure is operating profit."
+   }
+  },
+  "INEG": {
+   "code": "INEG",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Integrated Engineering Group (El Dawy)",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/INEG.CA/financial_statement/2026-11-16_297893_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/INEG.pdf",
+   "pdf_sha256": "51b2755c6ea481b8afcc151f2b541095aec12e02fa908e7c4d758a0c31ccc371",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 5.84%; FCF -2,314,181 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 5.84,
+    "roe_pct": null,
+    "fcf": -2314181,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "INEG",
+    "name": "Integrated Engineering Group (El Dawy)",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/INEG.CA/financial_statement/2026-11-16_297893_1.pdf",
+     "local_path": "/workspace/statements137/INEG.pdf",
+     "pages": "4 (balance sheet), 5 (profit or loss), 8 (cash flows)"
+    },
+    "roce": {
+     "value": 5.84,
+     "numerator": 2376408,
+     "denominator": 40695623,
+     "page": "4-5",
+     "prior": 2.47,
+     "note": null
+    },
+    "fcf": {
+     "value": -2314181,
+     "ocf": -2314181,
+     "capex": 0,
+     "page": 8,
+     "prior": null,
+     "note": "Audited 10:04: 'مدفوعات لاقتناء أصول ثابتة' is printed as nil this period (prior 1,078,100 area is the sister-company investment, not capex) and there is no projects-under-construction row, so the card is 0. Operating subtotal (2,314,181) on the right column proves the orientation."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Re-read at 600dpi after the first pass at 240dpi could not reconcile; the printed operating line is there and reads cleanly at 600dpi: 'صافي ربح (خسائر) النشاط' 2,376,408 for 9M2026 (p.5), prior-year same line 957,264. It sits above 'صافي إيرادات تمويلية' 33,665, and 2,376,408 + 33,665 = printed profit before tax 2,410,073 exactly, which is also the first line of the cash-flow statement (p.8), so the column is proved twice. Capital employed = total assets 68,090,994 less total current liabilities 27,395,371 (p.4, read at 600dpi; equity 39,926,910 + non-current liabilities 768,713 + current 27,395,371 = 68,090,994). Prior ROCE uses prior operating line 957,264 over prior capital employed 38,687,600 (43,632,292 - 4,944,692). FCF narrow basis: net cash used in operating activities (2,314,181) less purchases of fixed assets nil (the 9M2026 investing section shows no fixed-asset purchase line, only 1,868,610 of sale proceeds), p.8."
+   }
+  },
+  "ISMQ": {
+   "code": "ISMQ",
+   "period": null,
+   "period_label": null,
+   "issuer_as_printed": "",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/ISMQ.CA/financial_statement/2026-11-19_298274_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/ISMQ.pdf",
+   "pdf_sha256": "5842307f917b7ee36332405b233423aca7bcbbd7e47da011afe1d97b5c9d4df8",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "UNREADABLE - no yield produced.",
+   "yield": {
+    "roce_pct": null,
+    "roe_pct": null,
+    "fcf": null,
+    "roce_note": "The only disclosure published for this code is a one-page letter to the Egyptian Exchange dated 18/11/2026 stating that the interim financial statements for the period ended 30/09/2026 are still with the auditor and will be sent once the review is complete. No financial statements are in the file, so no ROCE or FCF could be read.",
+    "fcf_note": "The only disclosure published for this code is a one-page letter to the Egyptian Exchange dated 18/11/2026 stating that the interim financial statements for the period ended 30/09/2026 are still with the auditor and will be sent once the review is complete. No financial statements are in the file, so no ROCE or FCF could be read.",
+    "unit": null,
+    "unit_note": null
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": "the statement carries no date",
+   "denom_proof": null,
+   "record": {
+    "code": "ISMQ",
+    "name": "",
+    "period": "",
+    "statement_date": "",
+    "unit_as_recorded": "",
+    "source": {
+     "url": "https://foudalens.com/disclosures/ISMQ.CA/financial_statement/2026-11-19_298274_1.pdf",
+     "local_path": "/workspace/statements137/ISMQ.pdf",
+     "pages": "1"
+    },
+    "roce": {
+     "value": "refused",
+     "numerator": null,
+     "denominator": null,
+     "page": "",
+     "prior": null,
+     "note": null
+    },
+    "fcf": {
+     "value": "refused",
+     "ocf": null,
+     "capex": null,
+     "page": "",
+     "prior": null,
+     "note": null
+    },
+    "state": "unreadable",
+    "reason": "The only disclosure published for this code is a one-page letter to the Egyptian Exchange dated 18/11/2026 stating that the interim financial statements for the period ended 30/09/2026 are still with the auditor and will be sent once the review is complete. No financial statements are in the file, so no ROCE or FCF could be read.",
+    "notes": ""
+   }
+  },
+  "KORA": {
+   "code": "KORA",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Korra for Energy and Investment Projects",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/KORA.CA/financial_statement/2026-11-16_297881_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/KORA.pdf",
+   "pdf_sha256": "836cbedfe815aad1336f262cce3f34d0cd7f3dce480e689b444275d79291dfa2",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 11.99%; FCF -61,429,540 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 11.99,
+    "roe_pct": null,
+    "fcf": -61429540,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "KORA",
+    "name": "Korra for Energy and Investment Projects",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/KORA.CA/financial_statement/2026-11-16_297881_1.pdf",
+     "local_path": "/workspace/statements137/KORA.pdf",
+     "pages": "4 (balance sheet), 5 (profit or loss), 8 (cash flows)"
+    },
+    "roce": {
+     "value": 11.99,
+     "numerator": 296556726,
+     "denominator": 2474078980,
+     "page": "4-5",
+     "prior": 20.77,
+     "note": null
+    },
+    "fcf": {
+     "value": -61429540,
+     "ocf": -19395625,
+     "capex": 42033915,
+     "page": 8,
+     "prior": -363170478,
+     "note": "Net cash used in operating activities (19,395,625) less 'المدفوع في اقتناء أصول ثابتة' (paid to acquire fixed assets) 39,770,942 less 'مدفوعات عن مشروعات تحت التنفيذ' (payments for projects under construction) 2,262,973 = (61,429,540). The construction row is SEPARATE and was missed in the earlier pass, so the card moves down by 2,262,973. Columns: 30 Sep 2025 (left) | 30 Sep 2026 (right), current on the right, proved by the operating subtotal (19,395,625). Other investing rows excluded from capex and named here so they are visibly considered: 'مدفوعات عن أصول حق الانتفاع' (payments for right-of-use assets) 3,182,954, intangibles 28,215. Prior: (315,332,037) - 27,270,599 - 20,567,842 = (363,170,478). Read at 400dpi after a 170dpi render misread the fixed-asset row as 29,670,943; the card's 39,770,942 is confirmed correct at 400dpi."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Printed operating line 'نتائج أنشطة التشغيل' 296,556,726 for 9M2026 on p.5, prior-year 299,529,966. The rows above it close to that printed subtotal within 240 thousand (0.08%) once administrative and general expenses read as 749,905,694; the competing rendering of that row, 329,905,694, leaves a 420 million hole, so the printed subtotal is the anchor. Gross profit ties exactly: revenue 5,090,617,360 less cost of activity 4,033,301,530 = 1,057,315,830 printed. Capital employed = total assets 7,341,842,419 less total current liabilities 4,867,763,439 (p.4), prior 6,263,003,889 less 4,820,684,916 = 1,442,318,973. All figures in Egyptian pounds. Column order on p.5 is three months 2025 / nine months 2025 / three months 2026 / nine months 2026. FCF narrow: printed net cash used in operating activities (19,395,625) less purchases of fixed assets 39,770,942 (p.8). The operating section's own rows leave a residual against its printed net figure that I could not close at 600dpi (the subtotal before interest and tax and the interest and tax lines do not bridge exactly), so the printed net operating figure is used as the anchor and the residual is disclosed rather than smoothed."
+   }
+  },
+  "KZPC": {
+   "code": "KZPC",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Kafr El Zayat Pesticides and Chemicals (K.Z.)",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/KZPC.CA/financial_statement/2026-11-09_297200_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/KZPC.pdf",
+   "pdf_sha256": "e18ebf5bb4c415d2bd06d980d3a9ebc8f2fd2bef81e6668ee94a0f8ba8b39504",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 53.22%; FCF -194,650,027 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 53.22,
+    "roe_pct": null,
+    "fcf": -194650027,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "corrected",
+    "evidence": "total assets 3,435,880,466 less current liabilities 2,523,269,513 = 912,610,953",
+    "date": "2027-01-01"
+   },
+   "record": {
+    "code": "KZPC",
+    "name": "Kafr El Zayat Pesticides and Chemicals (K.Z.)",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/KZPC.CA/financial_statement/2026-11-09_297200_1.pdf",
+     "local_path": "/workspace/statements137/KZPC.pdf",
+     "pages": "8-9,12"
+    },
+    "roce": {
+     "value": 53.22,
+     "numerator": 485674319,
+     "denominator": 912610953,
+     "page": "8-9",
+     "prior": 63.53,
+     "note": " Denominator CORRECTED 1 Jan 10:29: total assets 3,435,880,466 less current liabilities 2,523,269,513 = 912,610,953 (was 912,590,943, a 20,010 slip). ROCE unchanged at 53.22%. Column: 30 September 2026 in the rightmost data column; the printed total of liabilities and equity 3,435,880,466 in that column proves it."
+    },
+    "fcf": {
+     "value": -194650027,
+     "ocf": -180526785,
+     "capex": 14123242,
+     "page": null,
+     "prior": null,
+     "note": "Operating cash flow (180,526,785) less the combined 'fixed assets and projects under construction' capex line 14,123,242 = (194,650,027). Combined basis per the 13:56 rule. Page not re-verified this pass: the figures are the earlier read off this code's cash-flow statement; this pass only established that the label combines the two categories. The fixed-asset movement schedule (p.11 of 48) would split additions if that is ever wanted."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Printed operating line on p.9 ('الأرباح الناتجة من التشغيل'): 485,674,319 for 9M2026, prior 473,742,665. Cross-check: profit before tax 169,093,536 + net finance cost 321,611,889 - other income 5,031,306 = 485,674,119, within rounding of the printed subtotal. Denominator = total assets 3,435,850,466 less total current liabilities 2,523,259,523 (p.8); prior 3,108,875,753 less 2,363,238,176 = 745,637,577. FCF from p.12: net cash used in operating activities (180,526,785) less purchases of fixed assets and projects under construction 14,123,242 = (194,650,027); prior (206,508,763) less 25,753,936 = (232,262,699). Auditor's report is on p.6-7, statements start p.8."
+   }
+  },
+  "MAAL": {
+   "code": "MAAL",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Marselia Egyptian Gulf for Real Estate Investment",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/MAAL.CA/financial_statement/2026-11-22_298304_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/MAAL.pdf",
+   "pdf_sha256": "10757ba024758b421cdaab808ea3203369dedc343bccac130229b87080e0b635",
+   "pdf_note": null,
+   "text_available": true,
+   "text_note": "a text layer exists on the statement page and was used only to locate rows; every figure was taken from the rendered page",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 98.95%; FCF -28,216,891 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 98.95,
+    "roe_pct": null,
+    "fcf": -28216891,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "MAAL",
+    "name": "Marselia Egyptian Gulf for Real Estate Investment",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/MAAL.CA/financial_statement/2026-11-22_298304_1.pdf",
+     "local_path": "/workspace/statements137/MAAL.pdf",
+     "pages": "4-6,9"
+    },
+    "roce": {
+     "value": 98.95,
+     "numerator": 2814059844,
+     "denominator": 2843899983,
+     "page": "4-6",
+     "prior": 41.27,
+     "note": null
+    },
+    "fcf": {
+     "value": -28216891,
+     "ocf": -15931425,
+     "capex": 12285466,
+     "page": "9",
+     "prior": null,
+     "note": " The single investing line is 'مدفوعات نقدية لشراء أصول ثابتة وإستثمارات عقارية ومشروعات تحت التنفيذ' - cash payments to purchase fixed assets AND real-estate investments AND projects under construction - so the card covers all three; the statement prints no separate line for any of them (p.11 of the cash-flow statement, current column (12,285,466), prior (34,560,203)). Column orientation proved from total assets 6,055,651,096 = the right-hand column."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "ROCE numerator = profit from activity line on consolidated statement of profit or loss (p.6, PDF); denominator = total assets 6,055,651,096 less total current liabilities 3,211,751,113 (pp.4-5). Prior ROCE from 9M-2025 profit from activity 1,121,039,369 over 31/12/2025 capital employed 2,716,715,124. FCF from consolidated statement of cash flows (p.9, printed -7-): net cash used in operating activities 15,931,425 less payments for fixed assets/investment property/projects under construction 12,285,466; prior -181,498,865 (146,938,662 and 34,560,203)."
+   },
+   "text_path": "/workspace/r3_work/text/MAAL.txt",
+   "text_sha256": "5adaf1b2a26f9fc4982013ab5a87a9bb88601cb23ce1c272d3e9c95165c5ec46"
+  },
+  "MCRO": {
+   "code": "MCRO",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Macro Group Pharmaceuticals (MARCYRYL)",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/MCRO.CA/financial_statement/2026-11-12_297544_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/MCRO.pdf",
+   "pdf_sha256": "c3b2b7ec38079b57bb5d28108e9d88abb35d799a4b5fa30b84e72f30f032c876",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 22.31%; FCF 20,226,078 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 22.31,
+    "roe_pct": null,
+    "fcf": 20226078,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "MCRO",
+    "name": "Macro Group Pharmaceuticals (MARCYRYL)",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/MCRO.CA/financial_statement/2026-11-12_297544_1.pdf",
+     "local_path": "/workspace/statements137/MCRO.pdf",
+     "pages": "4-5,8"
+    },
+    "roce": {
+     "value": 22.31,
+     "numerator": 212865587,
+     "denominator": 954260775,
+     "page": "4-5",
+     "prior": 36.56,
+     "note": null
+    },
+    "fcf": {
+     "value": 20226078,
+     "ocf": 81753569,
+     "capex": 61527491,
+     "page": "8",
+     "prior": null,
+     "note": "Net cash generated from operating activities 81,753,359 less 'مدفوعات لشراء أصول ثابتة' (payments to purchase fixed assets) 61,527,491 = 20,225,868; prior 64,463,081 - 3,322,607 = 61,140,474. Statement in EGP; columns 30 Sep 2025 (left) | 30 Sep 2026 (right), current on the right. Audited 10:02: the investing section also prints a separate 'payments for projects under construction' line, 36,465 in the current column and printed WITHOUT brackets, i.e. a small net inflow rather than a payment - immaterial either way at 36k on an 81.8m operating cash flow, so the card stays fixed assets only and this line is stated rather than added. Intangibles 'payments to purchase intangible assets' 8,227,240 are in the alternate, not the card. Digit caveat: the 170dpi render reads the operating subtotal as 81,753,359 against the 81,753,569 recorded earlier, a 210 difference on 81.7m, flagged not silently changed."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Printed operating line exists on p.5 ('أرباح التشغيل' / operating profit): 212,865,587 for 9M2026, prior 114,958,934. Denominator = total assets 1,433,173,932 less total current liabilities 478,913,157 (p.4); prior 777,660,574 less 463,217,814 = 314,442,760. FCF from p.8 cash-flow: net cash from operating activities 81,753,569 less purchases of fixed assets 61,527,491 = 20,226,078 (a further 8,227,240 of project-under-construction payments sits in investing and is NOT included in capex, following the fixed-asset-purchases convention); prior OCF 64,463,806 less capex 3,322,606 = 61,141,200."
+   }
+  },
+  "MFPC": {
+   "code": "MFPC",
+   "period": "2026-09-30",
+   "period_label": "9M 2026",
+   "issuer_as_printed": "Misr Fertilizers Production Company (MOPCO)",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/MFPC.CA/financial_statement/2026-10-07_295705_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/MFPC.pdf",
+   "pdf_sha256": "7f5529b262803cf8379610234470bd7119ac380be2bb7a40e63b6e2101ae8d72",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 22.37%; FCF 6,167,890,305 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 22.37,
+    "roe_pct": null,
+    "fcf": 6167890305,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "MFPC",
+    "name": "Misr Fertilizers Production Company (MOPCO)",
+    "period": "9M 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/MFPC.CA/financial_statement/2026-10-07_295705_1.pdf",
+     "local_path": "/workspace/statements137/MFPC.pdf",
+     "pages": "4 (balance sheet), 5 (profit or loss), 8 (cash flows)"
+    },
+    "roce": {
+     "value": 22.37,
+     "numerator": "operating profit 12,479,525,591",
+     "denominator": "total assets 61,193,831,633 less total current liabilities 5,406,421,515 = 55,787,410,118",
+     "page": 5,
+     "prior": "operating profit 8,857,900,420 over prior capital employed 61,604,245,298 less 5,977,168,990 = 55,627,076,308, i.e. 15.92%",
+     "note": null
+    },
+    "fcf": {
+     "value": 6167890305,
+     "ocf": 8971300789,
+     "capex": 2803410484,
+     "page": 8,
+     "prior": null,
+     "note": "Net cash from operating activities 8,971,300,879 less 'مدفوعات في شراء أصول ثابتة وأعمال ومشروعات تحت التنفيذ والأصول الأخرى' (payments to purchase fixed assets and works and projects under construction and other assets) 2,803,410,484 = 6,167,890,305 (p.8, current column 30/9/2026 on the left, comparative 31/12/2025 on the right). Combined basis: the single line covers fixed assets, construction and other assets together; the statement prints no separate asset-purchase line, so the card carries all three and the split is not available. Audited 10:00. Column proof: the page heads its columns 30/9/2026 on the left and 31/12/2025 on the right, and the operating subtotal taken, 8,971,300,879, is the left column."
+    },
+    "state": "read",
+    "reason": "",
+    "notes": "Printed operating-profit line (ارباح التشغيل) on p.5, not derived: gross profit 14,201,507,392 plus other income 100,819,573 less selling 1,263,375,952 less administrative 557,464,588 less other expenses 11,614,846 plus expected-credit-loss reversal 9,654,012. Balance-sheet comparative is 31 December 2025. Operating cash flow is the statement's net figure after dividends, income tax and end-of-service payments; capital expenditure is the line for payments on fixed assets, work in progress and other assets in the investing section. Prior-year FCF 6,221,253,289 less 4,260,595,686 = 1,960,657,603."
+   }
+  },
+  "MICH": {
+   "code": "MICH",
+   "period": "2026-09-30",
+   "period_label": "9M 2026",
+   "issuer_as_printed": "Misr Chemical Industries",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/MICH.CA/financial_statement/2026-11-15_297682_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/MICH.pdf",
+   "pdf_sha256": "d7332a07b9dc471846abdaf42cd4498d3a2db29bee41c7d7aa40d62908760ff4",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 11.04%; FCF 184,205 EGP thousands. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 11.04,
+    "roe_pct": null,
+    "fcf": 184205,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP thousands",
+    "unit_note": "the statement prints EGP thousands; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "MICH",
+    "name": "Misr Chemical Industries",
+    "period": "9M 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP thousand",
+    "source": {
+     "url": "https://foudalens.com/disclosures/MICH.CA/financial_statement/2026-11-15_297682_1.pdf",
+     "local_path": "/workspace/statements137/MICH.pdf",
+     "pages": "8 (balance sheet), 9 (profit or loss), 10 (cash flows)"
+    },
+    "roce": {
+     "value": 11.04,
+     "numerator": "operating profit 192,066",
+     "denominator": "total assets 2,144,172 less total current liabilities 403,735 = 1,740,437",
+     "page": 9,
+     "prior": "operating profit 144,197 over prior capital employed 2,317,117 less 813,960 = 1,503,157, i.e. 9.59%",
+     "note": null
+    },
+    "fcf": {
+     "value": 184205,
+     "ocf": 189480,
+     "capex": 5275,
+     "page": 10,
+     "prior": null,
+     "note": "Audited 10:04: investing carries '(مدفوعات) لاقتناء أصول ثابتة' 5,275 and no projects-under-construction row; card stands. Values in EGP thousands, current column on the right, operating subtotal 189,480."
+    },
+    "state": "read",
+    "reason": "",
+    "notes": "All figures in EGP thousands, as printed. Operating profit is the printed line (ارباح التشغيل): gross profit 225,387 plus other income 2,253 less selling 2,903 less administrative 31,638 less other expenses 33. Balance-sheet comparative is 31 December 2025. Prior-year FCF 118,316 less 27,874 = 90,442."
+   }
+  },
+  "MPCI": {
+   "code": "MPCI",
+   "period": "2026-09-30",
+   "period_label": "9M 2026",
+   "issuer_as_printed": "Memphis Pharmaceuticals",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/MPCI.CA/financial_statement/2026-11-16_297918_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/MPCI.pdf",
+   "pdf_sha256": "afffc833460162f79e01a89f411b97647ed385fa122506abf92b8e9e165f7cf7",
+   "pdf_note": null,
+   "text_available": true,
+   "text_note": "a text layer exists on the statement page and was used only to locate rows; every figure was taken from the rendered page",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 16.67%. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 16.67,
+    "roe_pct": null,
+    "fcf": null,
+    "roce_note": null,
+    "fcf_note": "FCF refused: the cash-flow page is printed sideways and its column orientation could not be tied to the balance-sheet cash balance in this pass, so neither the operating cash flow nor capital expenditure could be established.",
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "MPCI",
+    "name": "Memphis Pharmaceuticals",
+    "period": "9M 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/MPCI.CA/financial_statement/2026-11-16_297918_1.pdf",
+     "local_path": "/workspace/statements137/MPCI.pdf",
+     "pages": "4 (balance sheet), 5 (profit or loss), 7 (changes in equity), 8 (cash flows)"
+    },
+    "roce": {
+     "value": 16.67,
+     "numerator": "DERIVED operating profit 172,954,229",
+     "denominator": "total assets 1,805,534,612 less total current liabilities 768,256,057 = 1,037,278,555",
+     "page": 5,
+     "prior": "DERIVED operating profit 169,105,958 over prior capital employed 1,489,880,666 less 595,470,371 = 894,410,295, i.e. 18.91%",
+     "note": null
+    },
+    "fcf": {
+     "value": "refused",
+     "ocf": "not established",
+     "capex": "not established",
+     "page": 8,
+     "prior": null,
+     "note": null
+    },
+    "state": "read",
+    "reason": "FCF refused: the cash-flow page is printed sideways and its column orientation could not be tied to the balance-sheet cash balance in this pass, so neither the operating cash flow nor capital expenditure could be established.",
+    "notes": "ROCE numerator derived and named as derived: gross profit 208,180,448 plus other income 2,038,853 less selling and distribution 18,556,018 less board attendance and remuneration 395,000 less other administrative 9,998,569 less provisions formed 5,000,000 less other expenses 3,315,485 = 172,954,229. No finance cost is inside that sum (finance income 26,647,895, finance charges 1,456,079 and FX gain 5,606,100 all sit below it), and adding those back gives the printed profit before tax 203,752,145 exactly. The balance-sheet comparative is 30 June 2026, so the prior denominator is a six-month-old balance sheet while the prior numerator is the 9M 2025 figure."
+   },
+   "text_path": "/workspace/r3_work/text/MPCI.txt",
+   "text_sha256": "5ec8c7d310b61a40987cf325385bfc2b4569c9c4fdbc2abd236fc3abeaa67a73"
+  },
+  "MTIE": {
+   "code": "MTIE",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "MM Group for Industry and International Trade (S.A.E)",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/MTIE.CA/financial_statement/2026-11-16_298015_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/MTIE.pdf",
+   "pdf_sha256": "64d499cda68d48d9727d08f0046ff0e32d2dbff96f76d09f9ee84ce815bc3bc8",
+   "pdf_note": null,
+   "text_available": true,
+   "text_note": "a text layer exists on the statement page and was used only to locate rows; every figure was taken from the rendered page",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 18.64%; FCF 722,776,560 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 18.64,
+    "roe_pct": null,
+    "fcf": 722776560,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": "consolidated",
+   "basis_note": "from the notes sentence at the foot of the balance-sheet page: \"form an integral part of the consolidated Interim financial statements\"",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic ties: 9,763,862,588 - 3,668,502,993 = 6,095,359,595 = recorded denominator. The 400dpi render printed total equity as 8,958,373,576, which does not add up; the components settle it at 5,958,373,576 (5,958,373,576 + 136,986,019 + 3,668,502,993 = 9,763,862,588 exactly), and the right column settles the same way at 5,065,070,769 + 116,604,959 + 2,695,314,363 = 7,876,990,991. Column date still owed (both columns tie internally).",
+    "date": null,
+    "basis": "CONSOLIDATED - from the foot of the same page: \"The accompanying notes form an integral part of the consolidated Interim financial statements.\""
+   },
+   "record": {
+    "code": "MTIE",
+    "name": "MM Group for Industry and International Trade (S.A.E)",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/MTIE.CA/financial_statement/2026-11-16_298015_1.pdf",
+     "local_path": "/workspace/statements137/MTIE.pdf",
+     "pages": "4,5,8"
+    },
+    "roce": {
+     "value": 18.64,
+     "numerator": 1136131988,
+     "denominator": 6095359595,
+     "page": 5,
+     "prior": 24.0,
+     "note": "operating profit p5; total assets 9,763,862,588 less current liabilities 3,668,502,993 p4 = 6,095,359,595; prior 9M2025 1,243,625,105 / (7,876,990,091-2,695,314,363)"
+    },
+    "fcf": {
+     "value": 722776560,
+     "ocf": 790585832,
+     "capex": 67809272,
+     "page": 8,
+     "prior": 198987058,
+     "note": "Net cash from operating activities 790,585,832 less '(Payments) for purchase of fixed assets and projects under construction' 67,809,272 = 722,776,560 (cash-flow statement p.8 of 32; prior (97,132,385)). Combined basis per the 13:56 rule: the statement prints one line covering fixed assets and projects under construction, so the card covers both and the split is not available. Audited 09:59 in the text layer: no second asset-purchase line in the investing section. Column proof: the page heads its columns 30/9/2026 then 30/9/2025, current first on the LEFT, and the figures taken - operating 790,585,832 and the 67,809,272 asset line - are the left column; net profit before tax 1,373,901,715 in that same left column is the current period."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "consolidated interim FS, English scan, figures read off rendered pages 4,5,8 of 32."
+   },
+   "text_path": "/workspace/r3_work/text/MTIE.txt",
+   "text_sha256": "55d658ced6f6d633c794fa1ae44ff488bd35e063635d4a86aa839246ffb5c593"
+  },
+  "NHPS": {
+   "code": "NHPS",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "National Company for Housing for Professional Syndicates",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/NHPS.CA/financial_statement/2026-11-01_296775_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/NHPS.pdf",
+   "pdf_sha256": "6f59cb950ed210d5ef090471011e0756f8db382851568c5048568ea9b939cdee",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "REFUSED - no yield produced.",
+   "yield": {
+    "roce_pct": null,
+    "roe_pct": null,
+    "fcf": 94735778,
+    "roce_note": "Re-read at 600dpi, as asked, and the refusal stands on a tested second pass. The income statement (p.6) carries no operating-result subtotal, and the rows that are printed sum to 21,682,898 against a printed profit before tax of 22,462,218 - an unattributable 779,320 that no visible row explains. The non-operating lines inside that block are large and not separable from the operating ones: treasury-bill return 11,227,616, revaluation of financial assets at fair value 8,914,457, fair-value return on those assets 6,512,450, expected-credit-loss release 1,124,944, foreign-exchange difference (1,074,273). Any operating figure I built from that block would be a construction dressed as a read, so there is no numerator.",
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": null,
+   "record": {
+    "code": "NHPS",
+    "name": "National Company for Housing for Professional Syndicates",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/NHPS.CA/financial_statement/2026-11-01_296775_1.pdf",
+     "local_path": "/workspace/statements137/NHPS.pdf",
+     "pages": "5 (balance sheet), 6 (profit or loss), 9 (cash flows)"
+    },
+    "roce": {
+     "value": "refused",
+     "numerator": "refused",
+     "denominator": 227483122,
+     "page": "5-6",
+     "prior": "refused",
+     "note": null
+    },
+    "fcf": {
+     "value": 94735778,
+     "ocf": 94755158,
+     "capex": 19380,
+     "page": 9,
+     "prior": null,
+     "note": "Audited 10:04: the investing section carries ONE row, 'مدفوعات لشراء أصول ثابتة' (payments to purchase fixed assets) 19,380, and no projects-under-construction row, so the card stands. Columns 30 Sep 2025 (left) | 30 Sep 2026 (right), proved by the operating subtotal 94,755,158."
+    },
+    "state": "refused",
+    "reason": "Re-read at 600dpi, as asked, and the refusal stands on a tested second pass. The income statement (p.6) carries no operating-result subtotal, and the rows that are printed sum to 21,682,898 against a printed profit before tax of 22,462,218 - an unattributable 779,320 that no visible row explains. The non-operating lines inside that block are large and not separable from the operating ones: treasury-bill return 11,227,616, revaluation of financial assets at fair value 8,914,457, fair-value return on those assets 6,512,450, expected-credit-loss release 1,124,944, foreign-exchange difference (1,074,273). Any operating figure I built from that block would be a construction dressed as a read, so there is no numerator.",
+    "notes": "Balance sheet re-read at 600dpi and it ties exactly: total assets 294,734,103 = total equity 226,407,021 + non-current liabilities 1,076,101 + current liabilities 67,250,981, so capital employed 227,483,122 is established (p.5) even though the numerator is not. The current column is the right-hand one, confirmed by its period profit 18,546,932 matching the profit-or-loss page and by the cash-flow statement's opening profit-before-tax line of 22,462,218 (p.9). FCF read from p.9: net cash from operating activities 94,755,158 less purchases of fixed assets 19,380 = 94,735,778. The 600dpi pass also settled the column order that defeated the first pass - the profit-or-loss page prints four columns, three months 2025 / three months 2026 / nine months 2025 / nine months 2026."
+   }
+  },
+  "OBRI": {
+   "code": "OBRI",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "El Obour Real Estate Investment",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/OBRI.CA/financial_statement/2026-11-15_297624_1.pdf",
+   "source_url_note": "from the code's single address entry; the document read is identified by pdf_sha256",
+   "pdf_path": "/workspace/statements137/OBRI.pdf",
+   "pdf_sha256": "45d982ddcc7c85a0f61577ce170aff68755ad49eb6b2932ed9f5df9d5f9bc9b6",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 11.04%. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 11.04,
+    "roe_pct": null,
+    "fcf": null,
+    "roce_note": null,
+    "fcf_note": "FCF not computed",
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "OBRI",
+    "name": "El Obour Real Estate Investment",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "",
+     "local_path": "/workspace/statements137/OBRI.pdf",
+     "pages": "5 (balance sheet), 6 (profit or loss), 9 (cash flows)"
+    },
+    "roce": {
+     "value": 11.04,
+     "numerator": 42045249,
+     "denominator": 380922782,
+     "page": "5-6",
+     "prior": 11.67,
+     "note": "Printed operating result 42,045,249 on p.6 (prior 29,438,894), read off the page, not derived. Denominator is total assets 2,094,748,724 less total current liabilities 1,713,825,942, both p.5. Balance sheet ties exactly twice: current liabilities 1,713,825,942 + non-current 16,772,584 = total liabilities 1,730,598,526, and equity 364,150,198 + total liabilities 1,730,598,526 = total assets 2,094,748,724. Prior denominator 1,406,887,242 - 1,154,665,485 = 252,221,757; prior ROCE 29,438,894/252,221,757 = 11.67%."
+    },
+    "fcf": {
+     "value": "refused",
+     "ocf": null,
+     "capex": null,
+     "page": null,
+     "prior": null,
+     "note": null
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Statement pages are scans rotated 90 degrees; both columns had to be read from separate half-page renders and then proved against the printed subtotals before any figure was recorded. ROCE is a read; FCF is refused and the record says so."
+   }
+  },
+  "OIH": {
+   "code": "OIH",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Orascom Investment Holding",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/OIH.CA/financial_statement/2026-11-16_298008_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/OIH.pdf",
+   "pdf_sha256": "c56ed1fa9836f27451afd24cb3e2e243bfdcee9d9a0a01572f0e3a28682a9595",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE -9.43%; FCF -376,655.0 EGP thousands. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": -9.43,
+    "roe_pct": null,
+    "fcf": -376655.0,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP thousands",
+    "unit_note": "the statement prints EGP thousands; the manifest figure is in that scale. The full record stores the same figure converted to EGP (fcf -376,655,000), so a reader must not apply the scale twice."
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "proved",
+    "evidence": "total assets 7,400,221 less current liabilities 615,081 = 6,785,140 thousand (400dpi re-read of p.4; the 200dpi pass misread the total as 7,410,221, and the printed subtotals 7,143,238 + 615,081 = 7,758,319 less equity (358,098) = 7,400,221 settle it)",
+    "date": "2027-01-01"
+   },
+   "record": {
+    "code": "OIH",
+    "name": "Orascom Investment Holding",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP (printed in EGP thousands)",
+    "source": {
+     "url": "https://foudalens.com/disclosures/OIH.CA/financial_statement/2026-11-16_298008_1.pdf",
+     "local_path": "/workspace/statements137/OIH.pdf",
+     "pages": "4-5,8"
+    },
+    "roce": {
+     "value": -9.43,
+     "numerator": -639675000,
+     "denominator": 6785140000,
+     "page": "4-5",
+     "prior": 3.19,
+     "note": null
+    },
+    "fcf": {
+     "value": -376655000,
+     "ocf": -375685000,
+     "capex": 970000,
+     "page": "8",
+     "prior": null,
+     "note": "Net cash used in operating activities (375,685,000) less 'مدفوعات لشراء أصول ثابتة' (payments to purchase fixed assets) 970,000 = (376,655,000); prior (955,431) - (2,711) = (958,142) thousand. Statement prints EGP thousands; columns 30 Sep 2025 (left) | 30 Sep 2026 (right), proved by the operating subtotal matching the record's (375,685). Audited 09:59 in the text layer: the investing section carries only the fixed-asset purchase line and a dividend receipt, no construction line, so no alternate is needed."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Standalone (independent) condensed interim statements, all figures printed in EGP thousands and converted here to EGP. ROCE numerator = (loss)/profit from activity line on the statement of profit or loss, 9M-2026 (639,675) thousand; denominator = total assets 7,400,221 thousand less total current liabilities 615,081 thousand (p.4). Prior ROCE from 9M-2025 profit from activity 185,507 thousand over 31/12/2025 capital employed 5,821,074 thousand. FCF prior -958,142 thousand."
+   }
+  },
+  "PHDC": {
+   "code": "PHDC",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Palm Hills Developments (S.A.E.)",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/PHDC.CA/financial_statement/2026-11-16_298017_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/PHDC.pdf",
+   "pdf_sha256": "98ddfae6474543f7e784e6327e7aa1262fd2f0568bd46c49640fe7ee6fc8fb1b",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "UNREADABLE - no yield produced.",
+   "yield": {
+    "roce_pct": null,
+    "roe_pct": null,
+    "fcf": null,
+    "roce_note": "The statements are in the file but the figures cannot be read off them. PHDC.pdf is a 71-page photocopy scan whose pages are 200dpi JBIG2 stencils; the consolidated statement of financial position is p.6, the profit or loss statement p.7 and the cash-flow statement p.10. On p.7 the four columns are 3M2025 | 3M2026 | 9M2025 | 9M2026 and the two three-month columns tie exactly to the printed gross profit (9,970,726,527 - 6,156,107,814 - 55,398,359 = 3,759,220,354; 12,268,070,480 - 7,966,434,051 - 69,025,166 = 4,232,611,263), but in both nine-month columns at least one figure of the revenue/cost/deferred-discount rows cannot be resolved, so the printed gross profit does not tie to the rows as read: 9M2025 25,049,855,742 less 15,016,002,177 less 1,094,464,664 = 8,939,388,901 against a printed gross profit that reads 10,423,908,901, and 9M2026 31,796,188,207 less 21,015,706,219 less 1,131,848,649 = 9,648,633,339 against a printed gross profit that reads 11,165,633,339. The block was re-rendered and re-read at 200, 500 and 900 dpi (native scan resolution is 200dpi, so higher renders add no detail) and the same ambiguity remained, so the digits are unresolved rather than the arithmetic broken. The second file published for this code (2026-11-16_298017_2.pdf, likely the English copy) returns the site's daily-quota HTML page (1,569 bytes) and could not be fetched. No ROCE and no FCF figure is recorded for this code.",
+    "fcf_note": "The statements are in the file but the figures cannot be read off them. PHDC.pdf is a 71-page photocopy scan whose pages are 200dpi JBIG2 stencils; the consolidated statement of financial position is p.6, the profit or loss statement p.7 and the cash-flow statement p.10. On p.7 the four columns are 3M2025 | 3M2026 | 9M2025 | 9M2026 and the two three-month columns tie exactly to the printed gross profit (9,970,726,527 - 6,156,107,814 - 55,398,359 = 3,759,220,354; 12,268,070,480 - 7,966,434,051 - 69,025,166 = 4,232,611,263), but in both nine-month columns at least one figure of the revenue/cost/deferred-discount rows cannot be resolved, so the printed gross profit does not tie to the rows as read: 9M2025 25,049,855,742 less 15,016,002,177 less 1,094,464,664 = 8,939,388,901 against a printed gross profit that reads 10,423,908,901, and 9M2026 31,796,188,207 less 21,015,706,219 less 1,131,848,649 = 9,648,633,339 against a printed gross profit that reads 11,165,633,339. The block was re-rendered and re-read at 200, 500 and 900 dpi (native scan resolution is 200dpi, so higher renders add no detail) and the same ambiguity remained, so the digits are unresolved rather than the arithmetic broken. The second file published for this code (2026-11-16_298017_2.pdf, likely the English copy) returns the site's daily-quota HTML page (1,569 bytes) and could not be fetched. No ROCE and no FCF figure is recorded for this code.",
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": null,
+   "record": {
+    "code": "PHDC",
+    "name": "Palm Hills Developments (S.A.E.)",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/PHDC.CA/financial_statement/2026-11-16_298017_1.pdf",
+     "local_path": "/workspace/statements137/PHDC.pdf",
+     "pages": "6 (consolidated statement of financial position), 7 (profit or loss), 10 (cash flows) - located but not legible"
+    },
+    "roce": {
+     "value": "refused",
+     "numerator": null,
+     "denominator": null,
+     "page": "7",
+     "prior": null,
+     "note": null
+    },
+    "fcf": {
+     "value": "refused",
+     "ocf": null,
+     "capex": null,
+     "page": "10",
+     "prior": null,
+     "note": null
+    },
+    "state": "unreadable",
+    "reason": "The statements are in the file but the figures cannot be read off them. PHDC.pdf is a 71-page photocopy scan whose pages are 200dpi JBIG2 stencils; the consolidated statement of financial position is p.6, the profit or loss statement p.7 and the cash-flow statement p.10. On p.7 the four columns are 3M2025 | 3M2026 | 9M2025 | 9M2026 and the two three-month columns tie exactly to the printed gross profit (9,970,726,527 - 6,156,107,814 - 55,398,359 = 3,759,220,354; 12,268,070,480 - 7,966,434,051 - 69,025,166 = 4,232,611,263), but in both nine-month columns at least one figure of the revenue/cost/deferred-discount rows cannot be resolved, so the printed gross profit does not tie to the rows as read: 9M2025 25,049,855,742 less 15,016,002,177 less 1,094,464,664 = 8,939,388,901 against a printed gross profit that reads 10,423,908,901, and 9M2026 31,796,188,207 less 21,015,706,219 less 1,131,848,649 = 9,648,633,339 against a printed gross profit that reads 11,165,633,339. The block was re-rendered and re-read at 200, 500 and 900 dpi (native scan resolution is 200dpi, so higher renders add no detail) and the same ambiguity remained, so the digits are unresolved rather than the arithmetic broken. The second file published for this code (2026-11-16_298017_2.pdf, likely the English copy) returns the site's daily-quota HTML page (1,569 bytes) and could not be fetched. No ROCE and no FCF figure is recorded for this code.",
+    "notes": "Palm Hills reports no printed operating-result line: the profit or loss statement runs gross profit from activity, then administrative, selling, expected-credit-loss, depreciation and financing rows, then other income, then profit before tax (5,140,881,616 for 9M2026 as read). Even at a readable resolution the numerator would have to be built, since financing cost is a separate printed row that can be excluded. Worth a re-read once the site's daily quota resets and the second file can be fetched."
+   }
+  },
+  "PRDC": {
+   "code": "PRDC",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Pioneers Properties for Urban Development Company - PRE Group",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/PRDC.CA/financial_statement/2026-11-25_298565_2.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/PRDC_st.pdf",
+   "pdf_sha256": "cf14ae32c2d1e241e70d35081a6e1b69ccb75a8198823ee69e167d12cd5c0143",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 6.19%; FCF 1,741,559,633 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 6.19,
+    "roe_pct": null,
+    "fcf": 1741559633,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "PRDC",
+    "name": "Pioneers Properties for Urban Development Company - PRE Group",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/PRDC.CA/financial_statement/2026-11-25_298565_2.pdf",
+     "local_path": "/workspace/statements137/PRDC_st.pdf",
+     "pages": "4-5,8"
+    },
+    "roce": {
+     "value": 6.19,
+     "numerator": 1987717711,
+     "denominator": 32117864312,
+     "page": "4-5",
+     "prior": 4.62,
+     "note": null
+    },
+    "fcf": {
+     "value": 1741559633,
+     "ocf": 1832916289,
+     "capex": 91356656,
+     "page": 8,
+     "prior": 2677242331,
+     "note": "Net cash flows provided from operating activities 1,832,916,289 less payments to acquire fixed assets (79,261,969) less payments in projects under construction (12,094,687) = 1,741,559,633 (English translation, printed p.7, current column 30 Sep 2026). The construction line is separate and was missed in the earlier pass, so the card moves down by 12,094,687. Intangibles are printed as a nil line this period (prior (570,000)), so there is no alternate. Prior: 2,802,336,442 - 116,388,103 - 570,000 - 8,136,008 = 2,677,242,331."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Consolidated interim statements. The code's first listed file (2026-11-19_298285_1) is only a letter to the Exchange saying the statement of financial position was still being prepared; the statements are in the 25/11/2026 filing used here. ROCE numerator = printed OPERATING PROFIT line (p.5); denominator = total assets 78,215,001,836 less total current liabilities 46,097,137,524 (p.4). Prior ROCE from 9M-2025 operating profit 1,434,471,672 over 31/12/2025 capital employed 31,082,013,978. FCF prior 2,685,948,339."
+   }
+  },
+  "RAYA": {
+   "code": "RAYA",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Raya Holding for Financial Investments",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/RAYA.CA/financial_statement/2026-11-12_297518_2.pdf",
+   "source_url_note": "first of 2 addresses on file for this code; the document actually read is identified by pdf_sha256, not by the URL",
+   "pdf_path": "/workspace/statements137/RAYA_st.pdf",
+   "pdf_sha256": "96079bc15264d9dbb580241c807f66ae6e37458a07e23a65e67779890e94a3ae",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 16.51%; FCF 213,959,881 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 16.51,
+    "roe_pct": null,
+    "fcf": 213959881,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "proved",
+    "evidence": "total assets 59,524,206,519 less current liabilities 40,117,487,807 = 19,406,718,712",
+    "date": "2027-01-01"
+   },
+   "record": {
+    "code": "RAYA",
+    "name": "Raya Holding for Financial Investments",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "",
+     "local_path": "/workspace/statements137/RAYA_st.pdf",
+     "pages": "4 (statement of financial position), 5 (profit or loss), 8 (cash flows)"
+    },
+    "roce": {
+     "value": 16.51,
+     "numerator": 3203790697,
+     "denominator": 19406718712,
+     "page": "4-5",
+     "prior": 32.27,
+     "note": "Printed OPERATING PROFITS line 3,203,790,697 on p.5, not derived. It ties from its own rows: gross profit 10,154,505,744 less G&A 4,045,958,968 less board remuneration 2,946,483 less selling 2,056,727,374 less ECL 736,114,208 plus ECL reversal 7,133,411 less provisions 60,866,933 less ECL on other debit balances 55,234,492 = 3,203,790,697. Denominator 19,406,718,712 = total assets 59,524,206,519 less total current liabilities 40,117,487,807, p.4. The balance sheet ties three ways: non-current 6,581,973,131 + current 52,942,233,388 = 59,524,206,519; equity 10,246,559,966 + total liabilities 49,277,646,553 = 59,524,206,519; non-current liabilities 9,160,158,746 + current 40,117,487,807 = 49,277,646,553. Prior: operating profit 9M2025 4,187,821,882 over capital employed at 31 Dec 2025 (50,687,540,810 - 37,711,902,819 = 12,975,637,991) = 32.27%."
+    },
+    "fcf": {
+     "value": 213959881,
+     "ocf": 654452784,
+     "capex": 440492903,
+     "page": 8,
+     "prior": -3817311437,
+     "note": "Net cash flows provided from operating activities 654,452,784 less payments to acquire fixed assets, intangible assets and investment property (199,981,215) less payments in projects under construction (240,511,688) = 213,959,881 (English translation, printed p.7, current column 30 Sep 2026). The construction line was missed in the earlier pass and this audit caught it: it is a SEPARATE line, 240,511,688, which is 37% of operating cash flow. The old card of 454,471,569 was operating cash flow with the construction spend left out. Caveats: the fixed-asset line bundles fixed assets, intangibles and investment property with no split, so intangibles cannot be moved to an alternate; and the statement notes that (16,764,747) was excluded from projects under construction, fixed assets and investment property as non-cash. Prior: (3,491,075,716) less (208,807,536) less (117,428,185) = (3,817,311,437). Column proof: the page heads its columns 30 Sep 2026 on the left and 30 Sep 2025 on the right, and the operating subtotal taken, 654,452,784, is the left column."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "This code's document is the company's own English translation of the consolidated statements ('Translation of consolidated financial statements, Originally issued in Arabic'), so the readable copy is a translation of the same statements rather than a separate source. Every figure above was read off those pages."
+   }
+  },
+  "SCEM": {
+   "code": "SCEM",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Sinai Cement Company (SAE)",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/SCEM.CA/financial_statement/2026-11-16_297897_4.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/SCEM.pdf",
+   "pdf_sha256": "24af44de0d2fdbaa15ce7147e1beb1ce381bd0ebfaee1b990bcff1266ab55f31",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 33.70%; FCF 1,587,485,102 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 33.7,
+    "roe_pct": null,
+    "fcf": 1587485102,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "SCEM",
+    "name": "Sinai Cement Company (SAE)",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/SCEM.CA/financial_statement/2026-11-16_297897_4.pdf",
+     "local_path": "/workspace/statements137/SCEM.pdf",
+     "pages": "4 (consolidated interim statement of financial position), 5 (profit or loss), 8 (cash flows)"
+    },
+    "roce": {
+     "value": 33.7,
+     "numerator": 3109249874,
+     "denominator": 9228060722,
+     "page": "4-5",
+     "prior": 36.88,
+     "note": "Printed OPERATING PROFIT (LOSSES) line 3,109,249,874 for 9M2026 on p.5, not derived; it ties from its own rows: gross profit 3,770,701,277 less total expenses 661,451,403 = 3,109,249,874. Denominator = total assets 11,228,442,566 less total current liabilities 2,000,381,844 = 9,228,060,722 (p.4). Prior: operating profit 9M2025 2,302,020,395 over capital employed at 31 Dec 2025 (total assets 8,288,455,038 less current liabilities 2,045,737,065 = 6,242,717,973) = 36.88%. P&L columns on p.5 are 3M 1/7-30/9/2026 | 9M 1/1-30/9/2026 | 3M 2025 | 9M 2025; 9M2026 operating profit is the second column."
+    },
+    "fcf": {
+     "value": 1587485102,
+     "ocf": 2171693163,
+     "capex": 588208061,
+     "page": 8,
+     "prior": 2500843375,
+     "note": "Net cash flows generated from operating activities 2,171,693,163 less 'Payment for purchase of fixed assets' 4,386 less 'Payment to construction works in progress' 584,203,675 = 1,587,485,102 (p.8). Combined basis per the reviewer's 13:56 rule: construction spend is in the card figure. Why this matters: the company books almost all of its asset spending under construction in progress, so the old fixed-assets-only card of 2,171,688,777 was operating cash flow with almost no capex deducted at all - it was not a conservative figure, it was a figure with the investment missing. 1,587,485,102 is the honest one. A 27% fall in this line year on year is this basis change, not a deterioration, and it should not be 'fixed' back. Prior on the same combined basis: OCF 2,382,387,032 less fixed assets 2,999,720 plus the 2025 construction line = 2,500,843,375. That 2025 line is printed under the statement's own wording 'Payment to construction works in progress' but with the figure 121,456,063 in the prior column WITHOUT brackets, i.e. a net inflow where the 2026 column shows a payment of (584,203,675). A construction inflow means the company was repaid on or disposed of projects in 2025, and a reader seeing a negative capex component should have the statement's own words rather than a number that looks like a typo. Caveat: the 2025 investing subtotal as printed is 9,478,793 while my row reads come to about 3,479,353, a 6.0m gap that is a digit-read difference on one of the six rows, so the prior is the best available read rather than a tied one. No intangibles line is printed, so there is no alternate. Column proof (re-read this pass): the investing block prints the current fixed-asset payment 4,386 and construction 584,203,675 in the left column against 2,999,720 and 121,456,063 in the right, and the operating subtotal taken, 2,171,693,163, is the left column, so current is the left."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "English-language consolidated interim statements for the nine months ended 30 September 2026, limited review report by Medhat Ghali Albert Edward dated 15 November 2026 (statement pages are numbered 1-6, so PDF page = statement page + 2). Every figure above was read off those pages. Source PDF is 37 pages, image-only scan."
+   }
+  },
+  "SKPC": {
+   "code": "SKPC",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Sidi Kerir Petrochemicals (Sidpec)",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/SKPC.CA/financial_statement/2026-11-12_297467_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/SKPC.pdf",
+   "pdf_sha256": "29974fa5a2626893942bc9f8f2d7ed6ddaa66c5f7bcb163a8b6700a29b1aacc9",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 5.37%; FCF 2,587,848,769 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 5.37,
+    "roe_pct": null,
+    "fcf": 2587848769,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "proved",
+    "evidence": "total assets 15,016,990,581 less current liabilities 6,533,357,754 = 8,483,632,827",
+    "date": "2027-01-01"
+   },
+   "record": {
+    "code": "SKPC",
+    "name": "Sidi Kerir Petrochemicals (Sidpec)",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/SKPC.CA/financial_statement/2026-11-12_297467_1.pdf",
+     "local_path": "/workspace/statements137/SKPC.pdf",
+     "pages": "5-6,8"
+    },
+    "roce": {
+     "value": 5.37,
+     "numerator": 455354650,
+     "denominator": 8483632827,
+     "page": "5-6",
+     "prior": 9.11,
+     "note": null
+    },
+    "fcf": {
+     "value": 2587848769,
+     "ocf": 2841482385,
+     "capex": 253633616,
+     "page": "8",
+     "prior": null,
+     "note": null
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "ROCE numerator = operating income line on statement of profit or loss; denominator = total assets 15,016,990,581 less total current liabilities 6,533,357,754 (p.5). Prior ROCE from 9M-2025 operating income 702,875,994 over 31/12/2025 capital employed 7,713,901,888. FCF prior -379,163,529 (OCF -108,840,509, capex 270,323,020)."
+   }
+  },
+  "SUGR": {
+   "code": "SUGR",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Delta Sugar",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/SUGR.CA/financial_statement/2026-11-11_297358_1.pdf",
+   "source_url_note": "from the code's single address entry; the document read is identified by pdf_sha256",
+   "pdf_path": "/workspace/statements137/SUGR.pdf",
+   "pdf_sha256": "1048a731d07c97d7ad27a329866d4b970f13f0c25a76f6d18677446a13a3af35",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "REFUSED - no yield produced.",
+   "yield": {
+    "roce_pct": null,
+    "roe_pct": null,
+    "fcf": null,
+    "roce_note": "The balance sheet (p.4) reads clean and ties on both sides: non-current 2,044,019,297 + current 9,916,058,981 = total assets 11,960,078,278, and equity 2,701,344,074 + non-current liabilities 6,621,289 + current liabilities 9,252,112,915 = the same total. The income statement (p.5) does not: the printed gross-profit subtotal cannot be produced from the printed sales and cost-of-sales rows in either column under any reading of the scan. Tested at 190dpi, 420dpi and 600dpi; the digit forms for 2/3/7/8 in this font are near-identical and no reading closed the column, so no profit figure was recorded and the ROCE numerator is refused rather than guessed.",
+    "fcf_note": "The balance sheet (p.4) reads clean and ties on both sides: non-current 2,044,019,297 + current 9,916,058,981 = total assets 11,960,078,278, and equity 2,701,344,074 + non-current liabilities 6,621,289 + current liabilities 9,252,112,915 = the same total. The income statement (p.5) does not: the printed gross-profit subtotal cannot be produced from the printed sales and cost-of-sales rows in either column under any reading of the scan. Tested at 190dpi, 420dpi and 600dpi; the digit forms for 2/3/7/8 in this font are near-identical and no reading closed the column, so no profit figure was recorded and the ROCE numerator is refused rather than guessed.",
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": null,
+   "record": {
+    "code": "SUGR",
+    "name": "Delta Sugar",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "",
+     "local_path": "/workspace/statements137/SUGR.pdf",
+     "pages": "4 (balance sheet), 5 (profit or loss)"
+    },
+    "roce": {
+     "value": "refused",
+     "numerator": "refused",
+     "denominator": 2707929363,
+     "page": "4-5",
+     "prior": "refused",
+     "note": null
+    },
+    "fcf": {
+     "value": "refused",
+     "ocf": null,
+     "capex": null,
+     "page": null,
+     "prior": null,
+     "note": null
+    },
+    "state": "refused",
+    "reason": "The balance sheet (p.4) reads clean and ties on both sides: non-current 2,044,019,297 + current 9,916,058,981 = total assets 11,960,078,278, and equity 2,701,344,074 + non-current liabilities 6,621,289 + current liabilities 9,252,112,915 = the same total. The income statement (p.5) does not: the printed gross-profit subtotal cannot be produced from the printed sales and cost-of-sales rows in either column under any reading of the scan. Tested at 190dpi, 420dpi and 600dpi; the digit forms for 2/3/7/8 in this font are near-identical and no reading closed the column, so no profit figure was recorded and the ROCE numerator is refused rather than guessed.",
+    "notes": null
+   }
+  },
+  "TANM": {
+   "code": "TANM",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Tanmiya for Real Estate Investment",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/TANM.CA/financial_statement/2026-11-12_297561_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/TANM.pdf",
+   "pdf_sha256": "1f15a0371728d5eff58c2bff139d26cf9b008db4e7667f7dd3198e1386e90a83",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "REFUSED - no yield produced.",
+   "yield": {
+    "roce_pct": null,
+    "roe_pct": null,
+    "fcf": -12562805,
+    "roce_note": "The profit-or-loss page (p.5) prints no operating-result subtotal: it runs revenue (note 7), cost of activity (note 8), gross, selling and marketing (note 9), general and administrative, interest, then profit before tax 31,652,150. The rows that remain do not close to the printed profit before tax - the best combination leaves a gap of about 0.9-1.1 million that could not be attributed to a named line at the resolution available - so no operating numerator can be built without guessing. ROCE refused; the balance sheet and cash flow were read normally.",
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": null,
+   "record": {
+    "code": "TANM",
+    "name": "Tanmiya for Real Estate Investment",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/TANM.CA/financial_statement/2026-11-12_297561_1.pdf",
+     "local_path": "/workspace/statements137/TANM.pdf",
+     "pages": "4-5,8"
+    },
+    "roce": {
+     "value": "refused",
+     "numerator": "refused",
+     "denominator": "refused",
+     "page": "4-5",
+     "prior": "refused",
+     "note": null
+    },
+    "fcf": {
+     "value": -12562805,
+     "ocf": 7134229,
+     "capex": 19697034,
+     "page": "8",
+     "prior": null,
+     "note": "Net cash from operating activities 7,134,229 less 'مدفوعات لاقتناء أصول ثابتة واستثمار عقاري تحت التطوير واستثمار عقاري' (payments to acquire fixed assets AND real-estate investment under development AND real-estate investment) 19,697,034 = (12,562,805); prior 31,489,050 - 43,913,754 = (12,424,704). Audited 10:04: the investing section carries ONE asset line covering all three categories and no separate construction row, so the card is already on the combined basis and the caveat names all three. Columns 1 Jan - 30 Sep 2025 (left) | 1 Jan - 30 Sep 2026 (right), proved by the operating subtotal 7,134,229."
+    },
+    "state": "refused",
+    "reason": "The profit-or-loss page (p.5) prints no operating-result subtotal: it runs revenue (note 7), cost of activity (note 8), gross, selling and marketing (note 9), general and administrative, interest, then profit before tax 31,652,150. The rows that remain do not close to the printed profit before tax - the best combination leaves a gap of about 0.9-1.1 million that could not be attributed to a named line at the resolution available - so no operating numerator can be built without guessing. ROCE refused; the balance sheet and cash flow were read normally.",
+    "notes": "Balance sheet p.4: total assets 535,328,341 (202,036,548 non-current + 333,291,793 current); total current liabilities 229,098,922; prior total assets 497,268,501 and prior current liabilities 234,338,268. P&L p.5 (columns are 3M2025 | 3M2026 | 9M2025 | 9M2026): revenue 37,209,217, cost (3,522,343), gross 33,686,874, selling and marketing (13,726,830), profit before tax 31,652,150, tax (8,187,182), net profit 23,464,968; the same profit before tax 31,652,150 appears as the first line of the cash-flow statement, which is how the column was proved. FCF from p.8: net cash from operating activities 7,134,229 less payments to build fixed assets and investment property under development 19,697,034 = (12,562,805); prior 31,489,510 less 43,913,754 = (12,424,244)."
+   }
+  },
+  "UEGC": {
+   "code": "UEGC",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "El-Saeed Company for Contracting and Real Estate Investment \"SCCD\" (S.A.E.)",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/UEGC.CA/financial_statement/2026-11-18_298146_1.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/UEGC.pdf",
+   "pdf_sha256": "b5f6b6e64185be9a26ee51d21d20970bfc166e04119b4b15e998717be6899fa8",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 23.63%; FCF 354,169,951 EGP. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 23.63,
+    "roe_pct": null,
+    "fcf": 354169951,
+    "roce_note": null,
+    "fcf_note": null,
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null
+   },
+   "record": {
+    "code": "UEGC",
+    "name": "El-Saeed Company for Contracting and Real Estate Investment \"SCCD\" (S.A.E.)",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/UEGC.CA/financial_statement/2026-11-18_298146_1.pdf",
+     "local_path": "/workspace/statements137/UEGC.pdf",
+     "pages": "4 (consolidated interim statement of financial position), 5 (profit or loss), 8 (cash flows)"
+    },
+    "roce": {
+     "value": 23.63,
+     "numerator": 343384767,
+     "denominator": 1453408886,
+     "page": "4-5",
+     "prior": 26.78,
+     "note": "Printed OPERATING PROFIT line 343,384,767 for 9M2026 on p.5, not derived; it ties from its own rows: gross profit 413,996,665 less G&A 57,054,808 less expected credit losses 4,105,575 less ECL on due from related parties 352,945 less ECL on prepaid and other debit balances 230,140 plus other operating income 3,086,900 less board remuneration 11,955,330 = 343,384,767. The same page's profit before tax 73,921,512 is the first line of the cash-flow statement on p.8, which is how the column was proved. Denominator = total assets 3,975,335,457 less total current liabilities 2,521,926,571 = 1,453,408,886 (p.4). Prior: operating profit 9M2025 385,169,785 over capital employed at 31 Dec 2025 (total assets 4,278,883,688 less current liabilities 2,840,789,437 = 1,438,094,251) = 26.78%. P&L column order on p.5 is 9M2026 | 9M2025 | 3M2026 | 3M2025."
+    },
+    "fcf": {
+     "value": 354169951,
+     "ocf": 380124476,
+     "capex": 25954525,
+     "page": 8,
+     "prior": 373581820,
+     "note": "Net cash flows provided from operating activities 380,124,476 (prior 439,964,848) less (Payments to) acquire fixed assets 25,954,525 (prior 66,383,028) = 354,169,951. The investing section carries no intangibles or construction-in-progress line, so there is no wide alternate: the narrow and wide figures are the same."
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "English translation of the Arabic consolidated interim statements ('Translation Of Financial Statements, Originally Issued in Arabic'), nine months ended 30 September 2026, limited review report attached. Every figure above was read off those pages. The balance sheet ties: non-current 594,616,781 + current 3,380,718,676 = total assets 3,975,335,457; total equity 1,404,359,380 + non-current liabilities 49,049,506 + current liabilities 2,521,926,571 = 3,975,335,457."
+   }
+  },
+  "UTOP": {
+   "code": "UTOP",
+   "period": "2026-09-30",
+   "period_label": "9M to 30 Sep 2026",
+   "issuer_as_printed": "Utopia for Real Estate and Tourism",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/UTOP.CA/financial_statement/2026-11-15_297714_1.pdf",
+   "source_url_note": "from the code's single address entry; the document read is identified by pdf_sha256",
+   "pdf_path": "/workspace/statements137/UTOP.pdf",
+   "pdf_sha256": "27925adefc07975c14c38dcd9b51c27fa4778c207d3d6b784adbe4499c0472fb",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "READ; ROCE 9.71%. Figures read off the statement pages named in the record.",
+   "yield": {
+    "roce_pct": 9.71,
+    "roe_pct": null,
+    "fcf": null,
+    "roce_note": null,
+    "fcf_note": "FCF not computed",
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": {
+    "state": "proved",
+    "evidence": "total assets 56,272,775 less current liabilities 5,409,496 = 50,863,279",
+    "date": "2027-01-01"
+   },
+   "record": {
+    "code": "UTOP",
+    "name": "Utopia for Real Estate and Tourism",
+    "period": "9M to 30 Sep 2026",
+    "statement_date": "2026-09-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "",
+     "local_path": "/workspace/statements137/UTOP.pdf",
+     "pages": "5 (balance sheet), 6 (profit or loss), 9 (cash flows)"
+    },
+    "roce": {
+     "value": 9.71,
+     "numerator": 4939374,
+     "denominator": 50863279,
+     "page": "5-6",
+     "prior": -7.52,
+     "note": "No printed operating-result line, so EBIT is DERIVED: profit before tax 8,880,047 less finance income 3,940,673, the only financing item in the period (there is no finance cost line). Built the long way it lands on the same number: gross profit 7,932,080 + other income 99,515 + FX 1,234 + expected-credit-loss reversal 142,765 - G&A 1,626,417 - depreciation 10,724 - right-of-use depreciation 245,331 - intangible amortisation 1,162 - investment-property depreciation 60,679 - lease differences 175,464 - provisions 1,116,443 = 4,939,374. Denominator is total assets 56,272,775 less total current liabilities 5,409,496, both p.5; the balance sheet ties (non-current 14,782,810 + current 41,489,965 = 56,272,775; liabilities 867,999 + 5,409,496 = 6,277,495; equity and liabilities = 56,272,775). Prior: EBIT -3,735,007 over 49,665,182 = -7.52%."
+    },
+    "fcf": {
+     "value": "refused",
+     "ocf": null,
+     "capex": null,
+     "page": null,
+     "prior": null,
+     "note": null
+    },
+    "state": "read",
+    "reason": null,
+    "notes": "Income statement is a four-column 3M/9M layout; column order left to right is 3M2025, 9M2025, 3M2026, 9M2026. The 9M2026 column ties internally: 8,489,371 + 863,096 - 1,420,387 = gross 7,932,080, and profit before tax 8,880,047 less tax 200,916 = net 8,679,131. The balance sheet's 'profit for the period' row was read as 8,769,131 at low resolution; 8,679,131 is the figure the income statement prints and the one used here."
+   }
+  },
+  "ZEOT": {
+   "code": "ZEOT",
+   "period": "2026-06-30",
+   "period_label": "FY to 30 Jun 2026",
+   "issuer_as_printed": "Extracted Oil & Derivatives Company",
+   "issuer_note": "name as recorded from the disclosure header when the document was read; not re-verified in this pass",
+   "source_url": "https://foudalens.com/disclosures/ZEOT.CA/financial_statement/2026-10-27_296617_3.pdf",
+   "source_url_note": "URL recorded at read time, from the address this document was fetched from",
+   "pdf_path": "/workspace/statements137/ZEOT.pdf",
+   "pdf_sha256": "010f1acb6bca98d1932d85e2c68cc061a2070502adf1bc632e888c8ef31965ee",
+   "pdf_note": null,
+   "text_available": false,
+   "text_note": "no usable text layer on the statement page - the page is an image and was read as a rendered image",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "read_at": "2027-01-01",
+   "read_at_note": "record time: the 1 January reading pass between 09:00 and 11:15 EET; the per-code clock time was not captured",
+   "status": "BLOCKED - no yield produced.",
+   "yield": {
+    "roce_pct": null,
+    "roe_pct": null,
+    "fcf": null,
+    "roce_note": "BLOCKED, not unreadable: the statements were never seen. The one file that did download (25pp, 2.7MB) is the Article 40 board report - cover letter, board-report forms, an Arabic summary table on p.11, governance disclosures - and carries no financial statements. The code's other two statement files returned the mirror's daily-limit page, so no statement page was ever retrieved. This is an access limit on foudalens, not a fault in the document; it becomes a read or a refusal once the statements can be fetched.",
+    "fcf_note": "BLOCKED, not unreadable: the statements were never seen. The one file that did download (25pp, 2.7MB) is the Article 40 board report - cover letter, board-report forms, an Arabic summary table on p.11, governance disclosures - and carries no financial statements. The code's other two statement files returned the mirror's daily-limit page, so no statement page was ever retrieved. This is an access limit on foudalens, not a fault in the document; it becomes a read or a refusal once the statements can be fetched.",
+    "unit": "EGP",
+    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted"
+   },
+   "basis": null,
+   "basis_note": "NOT READ YET - the notes sentence at the foot of the page has not been read for this code; null here does not mean the statement is standalone",
+   "period_note": null,
+   "denom_proof": null,
+   "record": {
+    "code": "ZEOT",
+    "name": "Extracted Oil & Derivatives Company",
+    "period": "FY to 30 Jun 2026",
+    "statement_date": "2026-06-30",
+    "unit_as_recorded": "EGP",
+    "source": {
+     "url": "https://foudalens.com/disclosures/ZEOT.CA/financial_statement/2026-10-27_296617_3.pdf",
+     "local_path": "/workspace/statements137/ZEOT.pdf",
+     "pages": "none - no statement page in the file"
+    },
+    "roce": {
+     "value": "refused",
+     "numerator": null,
+     "denominator": null,
+     "page": "",
+     "prior": null,
+     "note": null
+    },
+    "fcf": {
+     "value": "refused",
+     "ocf": null,
+     "capex": null,
+     "page": "",
+     "prior": null,
+     "note": null
+    },
+    "state": "blocked",
+    "reason": "BLOCKED, not unreadable: the statements were never seen. The one file that did download (25pp, 2.7MB) is the Article 40 board report - cover letter, board-report forms, an Arabic summary table on p.11, governance disclosures - and carries no financial statements. The code's other two statement files returned the mirror's daily-limit page, so no statement page was ever retrieved. This is an access limit on foudalens, not a fault in the document; it becomes a read or a refusal once the statements can be fetched.",
+    "notes": "The p.11 board-report summary table (EGP thousand, FY2025/26 vs FY2024/25) does show revenue 4,676,432, total expenses 4,620,651, profit before tax 82,379, equity 256,133, net fixed assets 75,328 and working capital 184,486, but it is a board-report summary, not a statement page, and it carries no operating-result or cash-flow line, so nothing from it was recorded as a figure. Reclassified from unreadable to blocked at the reviewer's instruction: a quota page is a fact about access, not about the document."
+   }
+  }
+ }
+}
