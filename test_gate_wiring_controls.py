@@ -31,21 +31,43 @@ CONTROLS = [
 ]
 
 
+def suite_path(suite):
+    """Where the suite actually is. The first version joined the suite name to the repo root only, so a suite under
+    scripts/ (scripts/test_settlement_rule.py) would have been looked for in the wrong place and reported as a crash."""
+    for d in (ROOT, os.path.join(ROOT, 'scripts')):
+        p = os.path.join(d, suite)
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def run_suite(suite):
+    """The runner follows the suite's own suffix. The first version ran everything through tsx, so a python suite
+    "exited 1 with no FAIL line" and the control reported a crash it had caused itself."""
+    p = suite_path(suite)
+    if p is None:
+        return subprocess.CompletedProcess([], 127, 'the suite is not at the root or under scripts/: ' + suite)
+    cmd = [sys.executable, p] if suite.endswith('.py') else ['node', os.path.join(ROOT, 'node_modules', '.bin', 'tsx'), p]
+    return subprocess.run(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=600)
+
+
 def run_control(suite, target, old, new, removes):
     path = os.path.join(ROOT, target)
     with open(path, encoding='utf-8') as fh:
         original = fh.read()
     if old not in original:
         return False, 'the anchor this control breaks is gone from %s, so the control proves nothing: %r' % (target, old[:70])
+    # A CONTROL THAT CAN FAIL FOR ITS OWN REASON IS WORSE THAN NO CONTROL (main, 1 January 2027). So the suite is run
+    # UNMUTATED first and must be green: without that baseline, a suite that was already red passes this control for a
+    # reason that has nothing to do with the mutation, and the red teaches you to distrust the control.
+    base = run_suite(suite)
+    if base.returncode != 0:
+        return False, ('the suite is red before the mutation (exit %s), so this control cannot tell the mutation from '
+                       'whatever else is wrong: %s' % (base.returncode, (base.stdout or '').strip().splitlines()[-1][:120]))
     try:
         with open(path, 'w', encoding='utf-8') as fh:
             fh.write(original.replace(old, new))
-        # the runner follows the suite's own suffix: a .py suite through python3, an .mts one through tsx. The first
-        # version of this file ran everything through tsx, so a python suite "exited 1 with no FAIL line" and the
-        # control reported a crash it had caused itself.
-        cmd = [sys.executable, suite] if suite.endswith('.py') else ['node', os.path.join(ROOT, 'node_modules', '.bin', 'tsx'), suite]
-        proc = subprocess.run(cmd, cwd=ROOT,
-                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=600)
+        proc = run_suite(suite)
     finally:
         with open(path, 'w', encoding='utf-8') as fh:
             fh.write(original)
@@ -53,7 +75,10 @@ def run_control(suite, target, old, new, removes):
     fails = [l for l in out.splitlines() if l.strip().startswith('FAIL')]
     if proc.returncode == 0:
         return False, 'the suite stayed GREEN with %s broken - it cannot fail, so it is not a guard' % removes
-    if 'Traceback' in out:
+    # a crash is named by the runtime that crashed: python prints Traceback, node prints an Error block and a version
+    # line. Reading only Traceback classified a crashing .mts suite as "printed no FAIL line", which is a different fault.
+    crashed = ('Traceback' in out) if suite.endswith('.py') else (('\nError' in out or out.startswith('Error')) and 'FAIL' not in out)
+    if crashed:
         return False, 'the suite crashed instead of asserting, so the copy broke rather than the assertion guarding the branch'
     if not fails:
         return False, 'the suite exited %s but printed no FAIL line' % proc.returncode
