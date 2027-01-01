@@ -190,7 +190,12 @@ function unitLine(rec: WhyRec): string {
 // new format, so the list gates BOTH ways its three lines can arrive - a why object and the tagged drawer_notes
 // fallback - because two ways in and one gate is the only shape that holds. A record not on this list mounts no arrow.
 // The list is the one thing here that is not derived: it is a decision, and it lives where the component can read it.
-export const PILOT_RECORDS: string[] = ['ABUK'];
+// EXTENDED, NOT ENDED (main, 1 January 2027). The pilot was ABUK alone, and ABUK's notes are untagged, so the pilot drew
+// nothing on any page - the format has been built, wired, tested and never seen. SMFR and UPMS are the two records whose
+// notes were read line by line and whose numbers are proved against their statements, so they are the next two stocks for
+// a format nobody has looked at. Whether the list goes and every record with tagged notes draws is a decision about 150
+// cards and it is open: it belongs with the reader once he has seen two.
+export const PILOT_RECORDS: string[] = ['ABUK', 'SMFR', 'UPMS'];
 // ONE LIST, ONE PREDICATE (main, 1 January 2027): the lines and the mount ask the same question, so a measurement that
 // calls whyLines() is a measurement of what renders rather than of one half of it. No code means no gate: CardFace and
 // LivePrice mount their own arrows from data they build, and they are not this surface.
