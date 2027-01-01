@@ -697,9 +697,13 @@ jobs:
       # holds that a card assertion cannot hold the data back; an index read that step 4b itself only warns about would be a
       # worse reason to hold it. So the run goes red here, after the data is pushed, and the failure issue at the end names
       # this step. The level file cannot supply a past session, so a backfill run skips the append rather than refusing.
+      # WHY THE CONDITION NAMES THE RELEASE GATE'S OUTCOME AND NOT ONLY THE GATE'S RUN FLAG: `steps.gate.outputs.run`
+      # says the gate RAN, not that it passed. This step commits and pushes, so it is a publish step, and a publish step
+      # on a red gate is the exact fault test_close_build_gate_outcome.py exists for (29 December 2026: a release gate
+      # that failed and a session that published anyway). Same expression as 7b and 7c.
       - name: 6b1. Append this session's close to the EGX30 history (a refusal fails the run; "nothing to do" passes)
         id: egx30_hist
-        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' && steps.commit_data.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' && steps.release_gate.outcome == 'success' && steps.commit_data.outcome == 'success' }}
         run: |
           S="${{ steps.gate.outputs.session }}"
           if [ -n "${{ inputs.session }}" ]; then
