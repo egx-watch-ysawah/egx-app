@@ -42,6 +42,15 @@ const ORAS = {
 };
 
 const html = (rec: any) => renderToStaticMarkup(React.createElement(CapitalReturns, { code: rec.code, rec }));
+// THE FIGURE'S OWN RUN, NOT THE WHOLE DOCUMENT (1 January 2027). The drawer now carries the statement's Latin wording of
+// the unit - that is its job, it is what a reader checking the PDF needs - so an assertion that says "never as EGP"
+// about the whole document is asserting the absence of a fact the card is right to print. The face's Arabic unit is
+// asserted on the figure's own bdi.
+const fcfFigure = (h: string) => {
+  const row = h.split('data-row="fcf"')[1] || '';
+  const m = row.match(/<bdi[^>]*>([^<]*)<\/bdi>/);
+  return m ? m[1] : '';
+};
 
 // 1. a code with both limbs: the numbers, the prior chip, the period end date, the unit rule
 const a = html(ADCI);
@@ -55,7 +64,7 @@ t('ADCI FCF chip prints the total', a.includes('-91,813,773'), a.slice(0, 400));
 t('ADCI bar carries both segments', a.includes('data-seg="capex"') && a.includes('data-seg="ocf"'), a.slice(0, 600));
 t('ADCI bar caption states the full length', a.includes('91,813,773'), a.slice(0, 600));
 // A bare EGP is pounds and prints as جنيه (main, 28 December 2026): the chip used to read «-91,813,773» with no unit.
-t('ADCI\'s chip carries its unit, in Arabic, never as EGP', a.includes('جنيه') && !a.includes(' EGP'), a.slice(0, 300));
+t('ADCI\'s chip carries its unit, in Arabic, never as EGP on the figure', fcfFigure(a).includes('جنيه') && !fcfFigure(a).includes('EGP'), fcfFigure(a));
 
 // 2. the negative case: the bar reads correctly when the total is negative, zero at the right edge, capex left of ocf
 const m = html(AMPI);
@@ -116,7 +125,7 @@ t('the drawer keeps the statement\'s own wording of the unit', al.includes('thou
 t('the Latin unit is not printed on the face', !/<bdi dir="ltr"[^>]*>[^<]*thousands EGP/.test(al), al.match(/<bdi[^>]*>[^<]*thousands[^<]*/)?.[0]);
 t('unitAr writes the units in Arabic, a bare EGP included', unitAr('US$ million') === 'مليون دولار' && unitAr('thousands EGP') === 'بالآلاف جنيه' && unitAr('EGP') === 'جنيه' && unitAr('thousand EGP') === 'بالآلاف جنيه', [unitAr('US$ million'), unitAr('thousands EGP'), unitAr('EGP')]);
 const EGP_ONLY = { code: 'X', period: '9M to 30 Sep 2026', unit: 'EGP', roce: { value: 5.0 }, fcf: { value: 1000, ocf: 1500, capex: 500 } };
-t('plain EGP prints as جنيه on the face, never as EGP', html(EGP_ONLY).includes('جنيه') && !html(EGP_ONLY).includes('EGP'), html(EGP_ONLY).slice(0, 300));
+t('plain EGP prints as جنيه on the figure, never as EGP there', fcfFigure(html(EGP_ONLY)).includes('جنيه') && !fcfFigure(html(EGP_ONLY)).includes('EGP'), fcfFigure(html(EGP_ONLY)));
 t('a refusal about the unit says so, which is not the same refusal as a missing line', html({ code: 'X', period: '9M to 30 Sep 2026', fcf: { refused: true, unit_refused: true } }).includes('الوحدة في القوائم مش مقروءة'), '');
 t('unitLabel reads plain EGP as جنيه and keeps everything else', unitLabel('EGP') === 'جنيه' && unitLabel('egp') === 'جنيه' && unitLabel('thousands EGP') === 'thousands EGP' && unitLabel(undefined) === '', [unitLabel('EGP'), unitLabel('thousands EGP')]);
 

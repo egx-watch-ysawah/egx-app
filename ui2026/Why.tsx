@@ -169,7 +169,23 @@ function unitLine(rec: WhyRec): string {
 
 export function Arrow({ rec, limb, barNote }: { rec: WhyRec; limb: string; barNote?: string }) {
   const { short, full, optedIn } = whyLines(rec, limb);
+  const ul = unitLine(rec);
   if (short.length !== 3) {
+    // A RECORD WITH NO ANSWERS STILL HAS A DRAWER IF IT KNOWS ITS SCALE (main, 1 January 2027). The unit line moved here
+    // from a dead component, and this early return is the same condition that made the old one unreachable: a card with
+    // no why object mounted no arrow, so a unit line that only lives inside the arrow would have been dead a second
+    // time. Where the scale came from is a fact a reader asks for whether or not the number's own answers are written.
+    if (ul) {
+      return (
+        <details className="cr-arrow" data-arrow={limb} data-arrow-unit-only="1">
+          <summary aria-label="اشرحلي"><i className="cr-chev" aria-hidden="true" /></summary>
+          <div className="cr-arrow-b">
+            <p data-drawer-unit="1"><b>الوحدة:</b> {ul}</p>
+            {limb === 'fcf' && barNote ? <p data-drawer-bar="1"><b>الشريط:</b> {barNote}</p> : null}
+          </div>
+        </details>
+      );
+    }
     // The page is on the scheme and this number has no answers yet: say so, do not vanish.
     if (!optedIn) return null;
     return (
@@ -183,7 +199,7 @@ export function Arrow({ rec, limb, barNote }: { rec: WhyRec; limb: string; barNo
       <summary aria-label="اشرحلي"><i className="cr-chev" aria-hidden="true" /></summary>
       <div className="cr-arrow-b">
         <Rows lines={short} face />
-        {unitLine(rec) ? <p data-drawer-unit="1"><b>الوحدة:</b> {unitLine(rec)}</p> : null}
+        {ul ? <p data-drawer-unit="1"><b>الوحدة:</b> {ul}</p> : null}
         {limb === 'fcf' && barNote ? <p data-drawer-bar="1"><b>الشريط:</b> {barNote}</p> : null}
         {full.length ? (
           <details className="cr-arrow cr-arrow2" data-arrow-detail={limb}>
