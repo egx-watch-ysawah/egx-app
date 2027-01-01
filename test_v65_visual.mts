@@ -1,4 +1,9 @@
 import fs from 'fs';
+// NAVIGATOR IS PART OF THE BROWSER THIS SUITE PRETENDS TO BE (1 January 2027). Node 21 and later define a global
+// `navigator`; Node 20, which card-tests pins, does not, and lightweight-charts reads it at module scope. The suite
+// passed here on Node 22 and crashed in CI on Node 20 with "ReferenceError: navigator is not defined", which the
+// gate reported as a suite that executed no assertion - a green suite on one node version is not a suite.
+if(!(globalThis as any).navigator)(globalThis as any).navigator={userAgent:'node'};  // Node 22 defines it already, and its getter refuses an assignment
 (globalThis as any).window={};(globalThis as any).localStorage={getItem:()=>null,setItem(){}};(globalThis as any).fetch=async()=>({ok:false,json:async()=>null});
 // chartPolicy moved from Chart.tsx to ChartFull.tsx; the property this suite asserts has not changed.
 const {chartPolicy}=await import('./ChartFull');let bad=0;const t=(n:string,c:boolean)=>{console.log((c?'PASS ':'FAIL ')+n);if(!c)bad++};
