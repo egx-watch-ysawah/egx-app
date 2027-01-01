@@ -3136,7 +3136,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/EFIC.CA/financial_statement/2026-11-16_297867_1.pdf",
   "statement_date": "2026-09-30",
@@ -3152,7 +3152,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "EHDR": {
   "status": "computed",
@@ -3171,7 +3172,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/EHDR.CA/financial_statement/2026-11-08_297132_1.pdf",
   "statement_date": "2026-09-30",
@@ -3187,7 +3188,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "EPCO": {
   "status": "computed",
@@ -3206,7 +3208,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/EPCO.CA/financial_statement/2026-11-15_297658_1.pdf",
   "statement_date": "2026-09-30",
@@ -3222,7 +3224,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "FNAR": {
   "status": "computed",
@@ -3241,7 +3244,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/FNAR.CA/financial_statement/2026-11-15_297699_1.pdf",
   "statement_date": "2026-09-30",
@@ -3257,7 +3260,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "GBCO": {
   "status": "computed",
@@ -3276,7 +3280,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/GBCO.CA/financial_statement/2026-11-15_297669_3.pdf",
   "statement_date": "2026-09-30",
@@ -3292,7 +3296,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP thousands"
+  "unit": "EGP thousands",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "GIHD": {
   "status": "computed",
@@ -3311,7 +3316,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/GIHD.CA/financial_statement/2026-11-10_297254_1.pdf",
   "statement_date": "2026-09-30",
@@ -3327,7 +3332,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "GRCA": {
   "status": "computed",
@@ -3346,7 +3352,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-04-01/2026-09-30",
+  "period": "6M to 30 Sep 2026 (fiscal year ends 31 March)",
   "period_ar": "6M to 30 Sep 2026 (fiscal year ends 31 March)",
   "statement_source": "https://foudalens.com/disclosures/GRCA.CA/financial_statement/2026-11-16_297932_1.pdf",
   "statement_date": "2026-09-30",
@@ -3362,7 +3368,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-04-01/2026-09-30"
  },
  "HDBK": {
   "status": "computed",
@@ -3380,7 +3387,7 @@
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/HDBK.CA/financial_statement/2026-11-11_297342_1.pdf",
   "statement_date": "2026-09-30",
@@ -3390,7 +3397,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "ICFC": {
   "status": "computed",
@@ -3409,7 +3417,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/ICFC.CA/financial_statement/2026-11-12_297582_2.pdf",
   "statement_date": "2026-09-30",
@@ -3425,7 +3433,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "IEEC": {
   "status": "computed",
@@ -3444,7 +3453,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/IEEC.CA/financial_statement/2026-11-10_297334_1.pdf",
   "statement_date": "2026-09-30",
@@ -3460,7 +3469,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "ISMA": {
   "status": "computed",
@@ -3479,7 +3489,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/ISMA.CA/financial_statement/2026-11-12_297556_1.pdf",
   "statement_date": "2026-09-30",
@@ -3497,7 +3507,8 @@
    "ocf": 34972275,
    "capex": -17000
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "JUFO": {
   "status": "computed",
@@ -3516,7 +3527,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/JUFO.CA/financial_statement/2026-11-11_297365_2.pdf",
   "statement_date": "2026-09-30",
@@ -3533,7 +3544,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "KWIN": {
   "status": "computed",
@@ -3552,7 +3564,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/KWIN.CA/financial_statement/2026-11-09_297230_1.pdf",
   "statement_date": "2026-09-30",
@@ -3570,7 +3582,8 @@
    "ocf": 90696139,
    "capex": 3750
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "LUTS": {
   "status": "computed",
@@ -3589,7 +3602,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/LUTS.CA/financial_statement/2026-11-18_298202_1.pdf",
   "statement_date": "2026-09-30",
@@ -3607,7 +3620,8 @@
    "ocf": 80329966,
    "capex": 43409015
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "MBSC": {
   "status": "computed",
@@ -3626,7 +3640,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/MBSC.CA/financial_statement/2026-11-11_297401_1.pdf",
   "statement_date": "2026-09-30",
@@ -3636,7 +3650,8 @@
    "numerator": 2173987560,
    "base": 5315992934,
    "prior": 38.2
-  }
+  },
+  "period_range": "2026-01-01/2026-09-30"
  },
  "MEPA": {
   "status": "computed",
@@ -3655,7 +3670,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/MEPA.CA/financial_statement/2026-11-16_297874_1.pdf",
   "statement_date": "2026-09-30",
@@ -3673,7 +3688,8 @@
    "ocf": -7523900,
    "capex": 1506091
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "MHOT": {
   "status": "computed",
@@ -3692,7 +3708,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-07-01/2026-09-30",
+  "period": "3M to 30 Sep 2026 (1 July to 30 September 2026); fiscal year ends 30 June, so this is a three-month interim, not a nine-month one",
   "period_ar": "3M to 30 Sep 2026 (1 July to 30 September 2026); fiscal year ends 30 June, so this is a three-month interim, not a nine-month one",
   "statement_source": "https://foudalens.com/disclosures/MHOT.CA/financial_statement/2026-11-15_297608_1.pdf",
   "statement_date": "2026-09-30",
@@ -3701,7 +3717,8 @@
    "reason_ar": "",
    "numerator": 475885310,
    "base": 4469773690
-  }
+  },
+  "period_range": "2026-07-01/2026-09-30"
  },
  "SWDY": {
   "status": "computed",
@@ -3720,7 +3737,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/SWDY.CA/financial_statement/2026-11-12_297464_2.pdf",
   "statement_date": "2026-09-30",
@@ -3737,7 +3754,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "TMGH": {
   "status": "computed",
@@ -3756,7 +3774,7 @@
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:21:56"
   },
-  "period": "2026-01-01/2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/TMGH.CA/financial_statement/2026-11-15_297746_2.pdf",
   "statement_date": "2026-09-30",
@@ -3773,7 +3791,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_range": "2026-01-01/2026-09-30"
  },
  "CSAG": {
   "status": "computed",
@@ -3794,7 +3813,7 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:17:46",
+   "filled_at": "2027-01-01T11:24:59",
    "unverified_at": "2027-01-01T11:23:10",
    "unverified_reason": "two reads of page 6 disagree by ~11.9x: record base 2,336,461,544.87 (total assets 2,845,028,414.17 less current liabilities 508,566,869.30) against the 600dpi read of liabilities 50,581,619.38 and liabilities+equity 240,012,157.46. Neither is a scale slip on the other, so the statement identity is in question."
   },
@@ -3806,7 +3825,9 @@
    "value": 27.28,
    "prior": 24.6,
    "reason_ar": "",
-   "note_ar": "الرقم موقوف: قراءتين لنفس الصفحة (٦) اختلفوا بفرق ١١٫٩ مرة. السجل كان مبني على إجمالي أصول ٢٬٨٤٥٬٠٢٨٬٤١٤٫١٧ ناقص التزامات متداولة ٥٠٨٬٥٦٦٬٨٦٩٫٣٠، وقراءة ٦٠٠ نقطة بتقول إجمالي الالتزامات ٥٠٬٥٨١٬٦١٩٫٣٨ وحقوق ملكية والتزامات ٢٤٠٬٠١٢٬١٥٧٫٤٦. مش فرق مقاس، ده قوائم مختلفة، فالنسبة مش مطبوعة لحد ما الاتنين يتصالحوا."
+   "note_ar": "الرقم موقوف: قراءتين لنفس الصفحة (٦) اختلفوا بفرق ١١٫٩ مرة. السجل كان مبني على إجمالي أصول ٢٬٨٤٥٬٠٢٨٬٤١٤٫١٧ ناقص التزامات متداولة ٥٠٨٬٥٦٦٬٨٦٩٫٣٠، وقراءة ٦٠٠ نقطة بتقول إجمالي الالتزامات ٥٠٬٥٨١٬٦١٩٫٣٨ وحقوق ملكية والتزامات ٢٤٠٬٠١٢٬١٥٧٫٤٦. مش فرق مقاس، ده قوائم مختلفة، فالنسبة مش مطبوعة لحد ما الاتنين يتصالحوا.",
+   "numerator": 637313187.39,
+   "base": 2336461544.87
   },
   "fcf": {
    "value": 107727430.3,
@@ -4336,7 +4357,7 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:21:56"
+   "filled_at": "2027-01-01T11:24:59"
   },
   "period": "2026-09-30",
   "period_ar": "9M 2026",
@@ -4374,7 +4395,7 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:21:56"
+   "filled_at": "2027-01-01T11:24:59"
   },
   "period": "2026-09-30",
   "period_ar": "9M 2026",

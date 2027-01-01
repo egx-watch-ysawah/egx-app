@@ -286,6 +286,16 @@ def main():
                     rec['fcf']['ocf'] = _rf['ocf']
                     rec['fcf']['capex'] = _rf['capex']
                     filled_list.append({'code': code, 'manifest': mpath, 'limb': 'fcf_work'})
+            # A PERIOD THAT IS A RANGE IS NOT WHAT A CARD PRINTS (main, 1 January 2027): GRCA's year ends 31 March and MHOT is
+            # a three-month interim, so their period is a range - but the card prints the period it is given, and
+            # "2026-04-01/2026-09-30" is a machine value on a reader's page. The label goes on the record and the range stays
+            # beside it, so nothing is lost and the card reads like a period.
+            _pl = entry.get('period_label')
+            if isinstance(_pl, str) and _pl.strip() and isinstance(rec.get('period'), str) \
+                    and len(rec['period']) > 10 and '/' in rec['period']:
+                rec['period_range'] = rec['period']
+                rec['period'] = _pl.strip()
+                filled_list.append({'code': code, 'manifest': mpath, 'limb': 'period_label'})
             # rule 2: an existing record is compared, never overwritten
             limb = 'roce' if isinstance(rec.get('roce'), dict) else ('roe' if isinstance(rec.get('roe'), dict) else None)
             want = roce if limb == 'roce' else roe
