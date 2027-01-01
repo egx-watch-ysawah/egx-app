@@ -7,6 +7,13 @@ Two ways to test the claim:
             a trailing underscore or hyphen, an unencoded space, a host with
             no dot. This is the shape a truncated string leaves behind.
 
+  --certs   Reads the TLS certificate of every host the served files point at
+            and prints its notAfter. A note that describes a temporary
+            condition has to have a way to clear itself: for every host whose
+            certificate reads valid again, this pass names the fields that
+            still carry a caveat about that host, so the caveat comes off
+            instead of sitting there warning about a door that opens.
+
   --fetch   Asks every distinct URL for its status and sorts it three ways:
             opens      (2xx / 3xx)
             dead       (404 / 410)
@@ -24,7 +31,9 @@ import json
 import os
 import re
 import ssl
+import subprocess
 import sys
+import datetime
 import time
 import urllib.error
 import urllib.request
@@ -137,15 +146,66 @@ def classify(status, note):
     return 'unverified', 'HTTP %d' % status
 
 
+
+CAVEAT_MARK = 'شهادة'
+
+
+def caveats(root):
+    """Strings that carry a caveat about a site's certificate, with their hosts."""
+    found = []
+    for p in sorted(json_files(root)):
+        try:
+            with open(p, encoding='utf-8') as fh:
+                doc = json.load(fh)
+        except Exception:
+            continue
+
+        def walk(o, path):
+            if isinstance(o, dict):
+                for k, v in o.items():
+                    walk(v, path + '.' + k if path else k)
+            elif isinstance(o, list):
+                for i, v in enumerate(o):
+                    walk(v, path + '[%d]' % i)
+            elif isinstance(o, str) and CAVEAT_MARK in o:
+                hosts = {host_of(u) for u in URL_RE.findall(o)}
+                if hosts:
+                    found.append({'file': os.path.relpath(p, root), 'field': path,
+                                  'code': code_of(path), 'hosts': sorted(hosts)})
+        walk(doc, '')
+    return found
+
+
+def cert_dates(host):
+    """notAfter of the host's certificate, read without trusting it."""
+    try:
+        out = subprocess.run(['openssl', 's_client', '-connect', host + ':443',
+                              '-servername', host],
+                             input=b'', capture_output=True, timeout=30).stdout
+        txt = subprocess.run(['openssl', 'x509', '-noout', '-dates'],
+                             input=out, capture_output=True, timeout=30).stdout.decode('utf-8', 'replace')
+    except Exception as e:
+        return None, None, 'openssl failed: %s' % e
+    after = re.search(r'notAfter=(.+)', txt)
+    before = re.search(r'notBefore=(.+)', txt)
+    if not after:
+        return None, None, 'no certificate read'
+    try:
+        dt = datetime.datetime.strptime(after.group(1).strip(), '%b %d %H:%M:%S %Y %Z')
+    except Exception:
+        return None, None, 'unparsed notAfter: %s' % after.group(1).strip()
+    return dt, (before.group(1).strip() if before else ''), ''
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     ap.add_argument('--shape', action='store_true')
     ap.add_argument('--fetch', action='store_true')
+    ap.add_argument('--certs', action='store_true')
     ap.add_argument('--only-prose', action='store_true')
     ap.add_argument('--fail-on', choices=('none', 'dead', 'any'), default='none')
     args = ap.parse_args()
-    if not args.shape and not args.fetch:
+    if not args.shape and not args.fetch and not args.certs:
         args.shape = args.fetch = True
 
     hits = collect(args.root, args.only_prose)
@@ -194,6 +254,29 @@ def main():
                 dead += 1
         print('fetch: %d distinct urls, %d dead, %d hosts rate-limited this run'
               % (len(by_url), dead, len(blocked_hosts)))
+
+
+    if args.certs:
+        hosts = sorted({host_of(h['url']) for h in hits})
+        notes = caveats(args.root)
+        now = datetime.datetime.utcnow()
+        valid = []
+        for host in hosts:
+            after, before, err = cert_dates(host)
+            if after is None:
+                print('CERT  %-28s %s' % (host, err))
+                continue
+            left = (after - now).days
+            verdict = 'expired' if left < 0 else ('expires_soon' if left <= 30 else 'ok')
+            print('CERT  %-28s notAfter %s  (%s, %d days)'
+                  % (host, after.strftime('%Y-%m-%dT%H:%M:%SZ'), verdict, left))
+            if verdict == 'ok':
+                valid.append(host)
+        for host in valid:
+            for c in notes:
+                if host in c['hosts']:
+                    print('CLEARABLE  %-26s %-38s %-34s %-6s the certificate reads valid again: remove the caveat'
+                          % (host, c['file'], c['field'], c['code']))
 
     if args.fail_on == 'dead' and dead:
         return 1

@@ -10,6 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The shape pass is the cheap guard: it catches a URL that cannot be the
+      # one that was fetched, with no network at all. It is not the judge - a
+      # URL can pass every shape rule and still be dead, and my own first repair
+      # of this very bug produced a URL that passed shape and 404'd. --fetch is
+      # the judge: it asks the server, sorts each link opens / dead / unverified,
+      # and only a 404 or a 410 counts as dead, because a 403 or a 429 says the
+      # site refused this client, not that the page is gone.
       - name: every URL in a served file is a page that opens
         shell: bash
         run: |
@@ -20,5 +27,7 @@ jobs:
             python3 scripts/link_check.py --shape
             echo
             python3 scripts/link_check.py --fetch --only-prose --fail-on dead
+            echo
+            python3 scripts/link_check.py --certs
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"

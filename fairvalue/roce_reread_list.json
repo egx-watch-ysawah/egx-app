@@ -5,7 +5,8 @@
   "listed": 9,
   "unconfirmed": 9,
   "disputed_not_a_fill": 1,
-  "without_document": 0
+  "without_document": 0,
+  "fcf_values_removed": 2
  },
  "without_document": [],
  "entries": [
@@ -133,6 +134,28 @@
    "document_carried": true,
    "record_had_fraction": true,
    "state": "disputed_both_sides_pending_read",
+   "confirmed_by_second_pass": false
+  }
+ ],
+ "fcf_values_removed": [
+  {
+   "code": "ALUM",
+   "value": 29476323,
+   "unit": "EGP",
+   "limb": "fcf",
+   "where_it_came_from": "the record's own drawer note only («التدفق النقدي الحر ٢٩٫٥ مليون من التشغيل»); no statement_source field, no page read, no document opened",
+   "refusal": "text extraction failed on the Arabic scan; the record's refusal_ar says the labels and figures read wrong",
+   "state": "removed_from_record_pending_page_read",
+   "confirmed_by_second_pass": false
+  },
+  {
+   "code": "ARCC",
+   "value": 1669642139,
+   "unit": "EGP",
+   "limb": "fcf",
+   "where_it_came_from": "the record's own drawer note arithmetic only (operating 2,454.3m less capex 784.7m); no statement_source field, no page read, no document opened",
+   "refusal": "text extraction failed and the balance-sheet totals do not close in the extracted text; the record's refusal_ar says the printed total and the two summands disagree",
+   "state": "removed_from_record_pending_page_read",
    "confirmed_by_second_pass": false
   }
  ]
