@@ -2470,7 +2470,7 @@
    "value": 11.6
   },
   "unit": "millions EGP",
-  "unit_source": "set from the batch-one working file (million EGP unless the entry says otherwise); header not re-checked when the served file was built",
+  "unit_source": "set from the batch-one working file (million EGP unless the entry says otherwise); header not re-checked when the served file was built. VERIFIED 1 January 2027 against the statement itself: page 6 of 29 of the nine-month review is headed EGP, not millions, and the subtraction reproduces the served figure to the pound - net cash from operating activities 363,641,822 less payments for property, plant, equipment and projects under construction 339,275,562 = 24,366,260, which is 24.4 million. The unit stays millions EGP and the value stays 24.4: the conversion is stated, not removed, because a rounded million printed with its unit is what the card already shows.",
   "warning_ar": ""
  },
  "QNBE": {
