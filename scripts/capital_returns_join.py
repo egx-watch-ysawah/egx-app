@@ -222,7 +222,7 @@ def main():
 
     cr_path = os.path.join(a.root, 'fairvalue/capital_returns.json')
     cr = load(cr_path)
-    created, findings, refused, withheld, held, malformed_entries, filled_list, converted, settled, source_pairs = [], [], [], [], [], [], [], [], [], []
+    created, findings, refused, withheld, held, malformed_entries, filled_list, converted, settled, source_pairs, withdrawn = [], [], [], [], [], [], [], [], [], [], []
     seen = {}
 
     for mpath in manifests:
@@ -440,16 +440,43 @@ def main():
                                      'record_unit': rr, 'reader_unit': ru,
                                      'record_fcf': rec['fcf'].get('value'), 'reader_fcf': fcf})
 
-    if not a.dry_run and (created or filled_list):
+    # A WITHDRAWAL IS ITS OWN EVENT (main, 1 January 2027, from SCEM): not a correction and not a disagreement. The manifest a
+    # record's figures came from no longer carries the code, so the reader has disowned the figure - and a recanted number left
+    # on a card is the same class as a wrong one, because the reader cannot tell that its only source has withdrawn it.
+    carried_by = {}
+    for mpath in manifests:
+        for code in entries_of(os.path.join(a.root, mpath)):
+            carried_by.setdefault(code, set()).add(mpath)
+    for code, rec in cr.items():
+        if not isinstance(rec, dict):
+            continue
+        src = rec.get('source') if isinstance(rec.get('source'), dict) else {}
+        origin = str(src.get('manifest') or '')
+        if not origin or os.path.join(a.root, origin) not in [os.path.join(a.root, m) for m in manifests]:
+            continue
+        if code in carried_by:
+            continue
+        withdrawn.append({'code': code, 'manifest': origin, 'why': 'the manifest that supplied this figure no longer carries it'})
+        if not a.dry_run:
+            for limb in ('roce', 'roe'):
+                x = rec.get(limb)
+                if isinstance(x, dict):
+                    x.pop('numerator', None); x.pop('base', None); x.pop('prior', None)
+                    x['reason_ar'] = ''
+                    x['note_ar'] = 'الرقم اتشال: القراءة اللي كانت مصدره سحبته. السجل بيقول مين سحب وإمتى، والكارت بيرفض بدل ما يطبع رقم مصدره تبرأ منه.'
+            src['withdrawn_at'] = datetime.datetime.now().isoformat(timespec='seconds')
+            src['withdrawn_by'] = origin
+            src['withdrawn_reason'] = 'the manifest no longer carries this code'
+    if not a.dry_run and (created or filled_list or withdrawn):
         with open(cr_path, 'w', encoding='utf-8') as f:
             json.dump(cr, f, ensure_ascii=False, indent=1)
             f.write('\n')
 
     n_block = sum(1 for x in malformed_entries if x['blocking'])
     print('capital_returns_join: %d manifest(s), %d created, %d finding(s), %d malformed (%d blocking, %d shape only), '
-          '%d refused, %d held, %d limb(s) withheld, %d filled%s'
+          '%d refused, %d held, %d limb(s) withheld, %d filled, %d withdrawn%s'
           % (len(manifests), len(created), len(findings), len(malformed_entries), n_block,
-             len(malformed_entries) - n_block, len(refused), len(held), len(withheld), len(filled_list),
+             len(malformed_entries) - n_block, len(refused), len(held), len(withheld), len(filled_list), len(withdrawn),
              ' (dry run, nothing written)' if a.dry_run else ''))
     for c in created:
         print('  CREATE %s (%s)' % (c['code'], os.path.basename(c['manifest'])))
@@ -460,6 +487,8 @@ def main():
         conv[c['record']['source']['base_convention']] = conv.get(c['record']['source']['base_convention'], 0) + 1
     if conv:
         print('  BASE CONVENTION on the created records: %s' % ', '.join('%s=%d' % (k, v) for k, v in sorted(conv.items())))
+    for x in withdrawn:
+        print('  WITHDRAWN %s: %s' % (x['code'], x['why']))
     for x in source_pairs:
         print('  SOURCE-PAIR %s: %s' % (x['code'], x['why']))
     for x in settled:
@@ -481,7 +510,7 @@ def main():
     if a.findings:
         with open(a.findings, 'w', encoding='utf-8') as f:
             json.dump({'created': created, 'findings': findings, 'malformed': malformed_entries, 'held': held,
-                       'withheld': withheld, 'refused': refused, 'filled': filled_list, 'converted': converted, 'settled': settled, 'source_pairs': source_pairs},
+                       'withheld': withheld, 'refused': refused, 'filled': filled_list, 'converted': converted, 'settled': settled, 'source_pairs': source_pairs, 'withdrawn': withdrawn},
                       f, ensure_ascii=False, indent=1)
     return 1 if (findings or held or refused or malformed_entries) else 0
 
