@@ -28,6 +28,7 @@ import sys
 # The card suites. test_unavail_reasons.mts is here because it was written, passed by hand, and was never in the list:
 # a suite that is not in the list is a suite that cannot fail the build.
 SUITES = [
+    'test_refused_holds_no_value',
     'test_roce_reread_list',
     'test_roce_names_agree',   # the card and the verdict writer accept the same ROCE input names, checked against each
                                # other because two lists in two languages drift (1 January 2027)
