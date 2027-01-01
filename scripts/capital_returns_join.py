@@ -106,6 +106,20 @@ def malformed(entry):
     return bad
 
 
+CARRIED = ('not this reader', "another reader", "other reader", "belongs to reader", "carried from reader")
+
+
+def carried(entry):
+    """True when the entry says the figures are another reader's. An entry that exists so the join can see the code must not
+    be able to feed the join: it satisfies the contract and its numbers are still not this reader's to stand behind."""
+    y = entry.get('yield') or {}
+    r = entry.get('record') if isinstance(entry.get('record'), dict) else {}
+    blobs = [str(y.get('roce_note') or ''), str(y.get('fcf_note') or ''), str(entry.get('status') or ''),
+             str(r.get('note') or ''), str(r.get('owner') or ''), str(r.get('reader') or '')]
+    low = ' | '.join(blobs).lower()
+    return any(c in low for c in CARRIED)
+
+
 def status_kind(entry):
     s = str(entry.get('status') or entry.get('state') or '').strip().lower()
     y = entry.get('yield') or {}
@@ -178,6 +192,9 @@ def main():
             y = entry.get('yield') or {}
             if not y:
                 refused.append({'code': code, 'manifest': mpath, 'why': 'no yield block'})
+                continue
+            if carried(entry):
+                refused.append({'code': code, 'manifest': mpath, 'why': 'carried entry: the figures belong to another reader'})
                 continue
             bad = malformed(entry)
             if bad:
