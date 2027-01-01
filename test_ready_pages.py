@@ -80,4 +80,8 @@ if errs:
     print('FAIL ready list vs pages (%d problems):' % len(errs))
     for e in errs: print(' -', e)
     sys.exit(1)
-print('ok: %d ready codes = %d page files, every page filed under its own code with a real body' % (len(ready), len(files)))
+# TWO MEASURES MUST NOT SHARE A NAME (main, 1 January 2027). This script and scripts/readiness_report.py both printed
+# "ready": this one means "has a page file with a body", that one means "passes the eleven checks of the finish
+# line". Read side by side they look like one number disagreeing with itself. The finish line keeps READY because
+# that is the word the user is given; this measure is FILED.
+print('ok: %d filed codes = %d page files, every page filed under its own code with a real body' % (len(ready), len(files)))
