@@ -2698,7 +2698,13 @@
    "pdf_sha256": "47eccfa143ca2b20f0dd0d9a848342a18f6b647332be737fa52cf9da6cdbcbaf",
    "text_sha256": "ca23f9464d4be828ee19d40552f79e2fd66a3c728a6f50f9d7aa7db18b9fd92d",
    "roce_definition_note": null,
-   "joined_at": "2027-01-01T11:06:23"
+   "joined_at": "2027-01-01T11:06:23",
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم مجمعة، مراجعة محدودة",
+    "read_at": "2027-01-01"
+   }
   },
   "period": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/FWRY.CA/financial_statement/2026-11-16_297974_2.pdf",
@@ -2711,7 +2717,8 @@
    "value": null,
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  }
+  },
+  "basis": "consolidated"
  },
  "GGRN": {
   "status": "computed",
@@ -2776,7 +2783,13 @@
    "pdf_sha256": "e162f76ddd94fa1dce0351822cd67f3bb93bcb9a876ae7398c98b9fd4d87146e",
    "text_sha256": null,
    "roce_definition_note": null,
-   "joined_at": "2027-01-01T11:06:23"
+   "joined_at": "2027-01-01T11:06:23",
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم دورية لشركة واحدة مش مجمعة",
+    "read_at": "2027-01-01"
+   }
   },
   "period": "2026-06-30",
   "statement_source": "https://foudalens.com/disclosures/HBCO.CA/financial_statement/2026-07-30_292189_1.pdf",
@@ -2789,7 +2802,8 @@
    "value": null,
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  }
+  },
+  "basis": "standalone"
  },
  "IDRE": {
   "status": "computed",
@@ -2854,7 +2868,13 @@
    "pdf_sha256": "ac3db336227043098c4f8f9df27e94a3d8b9a93216fc10e46007709f3a36883e",
    "text_sha256": "27aa4ceb35422a76a1e21965a1f43d6c5529323bbe7672775b05fde1f169f3f2",
    "roce_definition_note": null,
-   "joined_at": "2027-01-01T11:06:23"
+   "joined_at": "2027-01-01T11:06:23",
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم مجمعة بالجنيه",
+    "read_at": "2027-01-01"
+   }
   },
   "period": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/ISPH.CA/financial_statement/2026-11-15_297819_1.pdf",
@@ -2867,7 +2887,8 @@
    "value": null,
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  }
+  },
+  "basis": "consolidated"
  },
  "LCSW": {
   "status": "computed",
@@ -2880,7 +2901,13 @@
    "pdf_sha256": "a6501aa22adf250c0bd2d1c01f4537ba7286bc66db3853748263998ee2214c08",
    "text_sha256": "cbe292f93c4e9a1093e369834fbaf5f415d13f1b4fc5f04cd44119c65c9c4e61",
    "roce_definition_note": null,
-   "joined_at": "2027-01-01T11:06:23"
+   "joined_at": "2027-01-01T11:06:23",
+   "basis_source": {
+    "state": "read",
+    "field": "standalone_line_ar",
+    "quote": "استخدمت القوائم المستقلة لا المجمعة",
+    "read_at": "2027-01-01"
+   }
   },
   "period": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/LCSW.CA/financial_statement/2026-11-15_297814_2.pdf",
@@ -2893,7 +2920,8 @@
    "value": null,
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  }
+  },
+  "basis": "standalone"
  },
  "MBEG": {
   "status": "computed",
@@ -2953,7 +2981,13 @@
    "pdf_sha256": "68fdd59059f5edf97d680d75418129c2dc198b7af5b5c51e835eeabc0ea51c72",
    "text_sha256": null,
    "roce_definition_note": null,
-   "joined_at": "2027-01-01T11:06:23"
+   "joined_at": "2027-01-01T11:06:23",
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم مجمعة بالجنيه",
+    "read_at": "2027-01-01"
+   }
   },
   "period": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/PHTV.CA/financial_statement/2026-11-16_298034_1.pdf",
@@ -2966,7 +3000,8 @@
    "value": null,
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  }
+  },
+  "basis": "consolidated"
  },
  "PRDC": {
   "status": "computed",
@@ -2979,7 +3014,13 @@
    "pdf_sha256": "cf14ae32c2d1e241e70d35081a6e1b69ccb75a8198823ee69e167d12cd5c0143",
    "text_sha256": "625c07117ff18815a685dc189384a47985297e87d1b3b641ea8bf077fa1339ed",
    "roce_definition_note": null,
-   "joined_at": "2027-01-01T11:06:23"
+   "joined_at": "2027-01-01T11:06:23",
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم مجمعة بالجنيه",
+    "read_at": "2027-01-01"
+   }
   },
   "period": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/PRDC.CA/financial_statement/2026-11-25_298565_2.pdf",
@@ -2992,7 +3033,8 @@
    "value": null,
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  }
+  },
+  "basis": "consolidated"
  },
  "RACC": {
   "status": "computed",
@@ -3005,7 +3047,13 @@
    "pdf_sha256": "ba8de2e4f2967007a27955881f37aa24ae47b12e09163c75f0190868f248433d",
    "text_sha256": "8d5a9770eae932d34afd1a6966b76f56d4d3daf24adb1828358983964d9044e0",
    "roce_definition_note": null,
-   "joined_at": "2027-01-01T11:06:23"
+   "joined_at": "2027-01-01T11:06:23",
+   "basis_source": {
+    "state": "read",
+    "field": "statements_line_date_ar",
+    "quote": "قوائم 30 سبتمبر 2026 (مجمعة، مع تقرير فحص محدود من غير تحفظ)",
+    "read_at": "2027-01-01"
+   }
   },
   "period": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/RACC.CA/financial_statement/2026-11-11_297356_1.pdf",
@@ -3018,7 +3066,8 @@
    "value": null,
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  }
+  },
+  "basis": "consolidated"
  },
  "RMDA": {
   "status": "computed",
@@ -3083,7 +3132,13 @@
    "pdf_sha256": "21b45093477fbbb40d34ca00470623b1e68fbbee93ba50136d95547e17370163",
    "text_sha256": "ea6a49b56659db82573bc864542b54418b177f340c3ba7807f1ef7579635a9c7",
    "roce_definition_note": null,
-   "joined_at": "2027-01-01T11:06:23"
+   "joined_at": "2027-01-01T11:06:23",
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم مجمعة بالجنيه",
+    "read_at": "2027-01-01"
+   }
   },
   "period": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/UNIT.CA/financial_statement/2026-11-19_298278_1.pdf",
@@ -3096,7 +3151,8 @@
    "value": null,
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  }
+  },
+  "basis": "consolidated"
  },
  "VALU": {
   "status": "computed",
@@ -3156,7 +3212,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "de7d056706c06d4db17dbae286dc9a83494daeecb770c54fbc95a056cce41d11",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "القوائم المستقلة",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
@@ -3179,7 +3240,8 @@
    "reason_ar": ""
   },
   "unit": "EGP",
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "basis": "standalone"
  },
  "EHDR": {
   "status": "computed",
@@ -3228,7 +3290,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "14fce3dd8e0eff2e03a7ea0db1132ad45703b5a587f2619a55ca449123da0b2b",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم 9 شهور حتى 30 سبتمبر 2026 (مجمعة بالجنيه، فحص محدود باستنتاج غير متحفظ)",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
@@ -3251,7 +3318,8 @@
    "reason_ar": ""
   },
   "unit": "EGP",
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "basis": "consolidated"
  },
  "FNAR": {
   "status": "computed",
@@ -3264,7 +3332,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "6e784ef754d42db5ec1a62d5faecb7f1b022cec507ee56471cbf78c9d8c1ea91",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم 9 شهور مستقلة",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
@@ -3287,7 +3360,8 @@
    "reason_ar": ""
   },
   "unit": "EGP",
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "basis": "standalone"
  },
  "GBCO": {
   "status": "computed",
@@ -3300,7 +3374,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "0affb8045979edcdc705836d5aba04147209b5c337eb7fb1c58b4bf986dd6326",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم مجمعة بالجنيه",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
@@ -3323,7 +3402,8 @@
    "reason_ar": ""
   },
   "unit": "EGP thousands",
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "basis": "consolidated"
  },
  "GIHD": {
   "status": "computed",
@@ -3336,7 +3416,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "e7de7b402856131c08ee7b1d585c0eb7bdbf9110d62bdbd6d08765aef66669a4",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم 9 شهور مستقلة",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
@@ -3359,7 +3444,8 @@
    "reason_ar": ""
   },
   "unit": "EGP",
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "basis": "standalone"
  },
  "GRCA": {
   "status": "computed",
@@ -3514,7 +3600,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "4cceae1429a70fefb08e6917be4366c0c96f401024baecbfdbc3c324bee537fa",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم مستقلة بالجنيه",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
@@ -3539,7 +3630,8 @@
    "capex": -17000
   },
   "unit": "EGP",
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "basis": "standalone"
  },
  "JUFO": {
   "status": "computed",
@@ -3589,7 +3681,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "64c6183b90ae9a19feab81f7057ee1ec0c452bd5f25c687baaacd91cd8b5efc2",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "statements_line_date_ar",
+    "quote": "الأرقام من قوائم 9 شهور 2026 المجمعة (9 نوفمبر 2026)",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
@@ -3614,7 +3711,8 @@
    "capex": 3750
   },
   "unit": "EGP",
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "basis": "consolidated"
  },
  "LUTS": {
   "status": "computed",
@@ -3627,7 +3725,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "74eeb1e683a79c4fbc8413e4b6a67e22569b907827fc233c89b5073aa4f2eee2",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "standalone_line_ar",
+    "quote": "القوائم مستقلة ومفيش قوائم مجمعة مطبوعة",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
@@ -3652,7 +3755,8 @@
    "capex": 43409015
   },
   "unit": "EGP",
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "basis": "standalone"
  },
  "MBSC": {
   "status": "computed",
@@ -3665,7 +3769,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "4f786f41bc6f3636793a6699981048cd96fd72ece3c99c6d964c1e2ea961b95f",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم مجمعة بالجنيه",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
@@ -3682,7 +3791,8 @@
    "base": 5315992934,
    "prior": 38.2
   },
-  "period_range": "2026-01-01/2026-09-30"
+  "period_range": "2026-01-01/2026-09-30",
+  "basis": "consolidated"
  },
  "MEPA": {
   "status": "computed",
@@ -4244,7 +4354,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "51b2755c6ea481b8afcc151f2b541095aec12e02fa908e7c4d758a0c31ccc371",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "standalone_line_ar",
+    "quote": "القوائم مستقلة ومفيش قوائم مجمعة مطبوعة",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": {
     "state": "owed",
@@ -4282,7 +4397,8 @@
    "ocf": -2314181,
    "capex": 0
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "basis": "standalone"
  },
  "KORA": {
   "status": "computed",
@@ -4295,7 +4411,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "836cbedfe815aad1336f262cce3f34d0cd7f3dce480e689b444275d79291dfa2",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "standalone_line_ar",
+    "quote": "القوائم مستقلة ومفيش قوائم مجمعة مطبوعة",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": {
     "state": "owed",
@@ -4324,7 +4445,8 @@
    "ocf": -19395625,
    "capex": 42033915
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "basis": "standalone"
  },
  "KZPC": {
   "status": "computed",
@@ -4337,7 +4459,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "e18ebf5bb4c415d2bd06d980d3a9ebc8f2fd2bef81e6668ee94a0f8ba8b39504",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم 9 شهور مجمعة",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": {
     "state": "corrected",
@@ -4371,7 +4498,8 @@
    "ocf": -180526785,
    "capex": 14123242
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "basis": "consolidated"
  },
  "MAAL": {
   "status": "computed",
@@ -4384,7 +4512,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "10757ba024758b421cdaab808ea3203369dedc343bccac130229b87080e0b635",
    "text_sha256": "5adaf1b2a26f9fc4982013ab5a87a9bb88601cb23ce1c272d3e9c95165c5ec46",
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم 9 شهور مجمعة",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": {
     "state": "owed",
@@ -4415,7 +4548,8 @@
    "ocf": -15931425,
    "capex": 12285466
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "basis": "consolidated"
  },
  "MCRO": {
   "status": "computed",
@@ -4428,7 +4562,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "c3b2b7ec38079b57bb5d28108e9d88abb35d799a4b5fa30b84e72f30f032c876",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم مجمعة بالجنيه",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": {
     "state": "owed",
@@ -4459,7 +4598,8 @@
    "ocf": 81753569,
    "capex": 61527491
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "basis": "consolidated"
  },
  "MICH": {
   "status": "computed",
@@ -4601,7 +4741,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "45d982ddcc7c85a0f61577ce170aff68755ad49eb6b2932ed9f5df9d5f9bc9b6",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم مجمعة بالجنيه",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": {
     "state": "owed",
@@ -4631,7 +4776,8 @@
    "base_previous": 380922782,
    "numerator_previous": 42045249,
    "base_basis": "average of opening and closing capital employed (app-wide convention)"
-  }
+  },
+  "basis": "consolidated"
  },
  "OIH": {
   "status": "computed",
@@ -4689,7 +4835,7 @@
    "basis_source": {
     "state": "read",
     "field": "appendix_title",
-    "quote": "APPENDIX 1: CONSOLIDATED INCOME STATEMENT / APPENDIX 2: CONSOLIDATED BALANCE SHEET",
+    "quote": "APPENDIX 1: CONSOLIDATED INCOME STATEMENT",
     "quotes": [
      "APPENDIX 1: CONSOLIDATED INCOME STATEMENT",
      "APPENDIX 2: CONSOLIDATED BALANCE SHEET",
@@ -4807,7 +4953,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "b5f6b6e64185be9a26ee51d21d20970bfc166e04119b4b15e998717be6899fa8",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم مجمعة بالجنيه",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": {
     "state": "owed",
@@ -4845,7 +4996,8 @@
    "ocf": 380124476,
    "capex": 25954525
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "basis": "consolidated"
  },
  "UTOP": {
   "status": "computed",
@@ -4858,7 +5010,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "27925adefc07975c14c38dcd9b51c27fa4778c207d3d6b784adbe4499c0472fb",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "statements_period_ar",
+    "quote": "قوائم 9 شهور مستقلة",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": {
     "state": "proved",
@@ -4888,7 +5045,8 @@
    "base_previous": 50863279,
    "numerator_previous": 4939374,
    "base_basis": "average of opening and closing capital employed (app-wide convention)"
-  }
+  },
+  "basis": "standalone"
  },
  "PRMH": {
   "status": "computed",
