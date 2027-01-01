@@ -99,3 +99,27 @@ of that company and nowhere else, so it is read per code and never inferred from
 The failure this prevents in both directions: dividing by the ordinary count alone where the preferred shares the profit
 overstates per-share earnings by the ratio of the two counts, and dividing by the total where the preferred has a coupon
 understates them. CCAP would have printed 0.893 instead of the company's 0.679.
+
+## A count that measures a window has to say which window
+
+Two published numbers on the study pages are counts, and both move on their own.
+
+`news_total` counts the disclosures inside a **30-calendar-day window** ending at the pull (`scripts/news_pull.py:295`,
+`window_days=30`, written as `len(rows)`), so it falls by itself as days pass. MASR read 15 on 31 December and 14 on
+1 January with its newest disclosure unchanged at 31 December 10:11: the window moved, the data did not.
+
+`news_age_sessions` counts **sessions strictly after the newest disclosure in that window** (`scripts/news_age_check.py`,
+`sessions_between`), so it grows by one per session and goes back to 0 when a new disclosure lands. 21 of the 226 pages
+read 0 today; the rest spread to 11 and beyond. A page can carry age 0 with a total of 14, and both are true.
+
+The box shows a capped list: `--max-items` defaults to 20 and the largest total on any page today is 15, so no page is
+trimmed and the printed total equals the visible list everywhere. Above 20 the sentence «تحت آخر N منهم» states the gap,
+and the two numbers must not be read as one.
+
+Counts that are **states**, and can be compared between two days directly: the studies ready list (226), `with_bars` in
+`store/index.json` (225), `manifest.continuity.gap_count` (8), the `card_status` counts, and the `unavailable` rows (47 for
+session 2026-12-31). Windowed over sessions but not drifting with the clock: the 5, 20 and 60-session change ratios, which
+move only when a new close lands.
+
+The rule: when a published count differs between two reads, name the window before calling it lost data or new data.
+BONY's 0 is a true zero - no disclosure in 30 days - and not a window that moved.
