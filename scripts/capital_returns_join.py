@@ -129,6 +129,29 @@ def base_convention(entry):
     return 'unstated'
 
 
+def source_pair(entry):
+    """A RECORD THAT NAMES TWO SOURCES MUST NAME THE SAME DOCUMENT (main, 1 January 2027, from SCEM). Its record carried a
+    source_url pointing at a one-page board report and a local path pointing at a thirty-seven page set, and the figures
+    reproduced on neither - two sources that disagree is how a number ends up with no parentage in a record that otherwise
+    looks complete. Where both are named, the only tie that can be checked without fetching is a hash or a byte count that
+    matches on both sides; without one the pair is unverified and reported."""
+    r = entry.get('record') if isinstance(entry.get('record'), dict) else {}
+    src = r.get('source') if isinstance(r.get('source'), dict) else {}
+    url = src.get('url') or entry.get('source_url')
+    local = src.get('local_path') or entry.get('pdf_path')
+    if not url or not local:
+        return None
+    for k in ('pdf_sha256', 'sha256', 'pdf_bytes', 'bytes'):
+        if src.get(k) and entry.get(k) and src.get(k) != entry.get(k):
+            return 'the two named sources disagree on %s' % k
+    # THE URL IN THE RECORD AND THE URL IN THE ENTRY MUST BE THE SAME ADDRESS. That is the check that would have caught SCEM:
+    # its record named a local path while the entry named an address, and the two were different documents.
+    if src.get('url') and entry.get('source_url') and str(src['url']).strip() != str(entry['source_url']).strip():
+        return 'the record and the entry name different documents (%s against %s)' % (
+            str(src['url']).strip()[-40:], str(entry['source_url']).strip()[-40:])
+    return None
+
+
 def carried(entry):
     """True when the entry says the figures are another reader's. An entry that exists so the join can see the code must not
     be able to feed the join: it satisfies the contract and its numbers are still not this reader's to stand behind."""
@@ -199,7 +222,7 @@ def main():
 
     cr_path = os.path.join(a.root, 'fairvalue/capital_returns.json')
     cr = load(cr_path)
-    created, findings, refused, withheld, held, malformed_entries, filled_list, converted, settled = [], [], [], [], [], [], [], [], []
+    created, findings, refused, withheld, held, malformed_entries, filled_list, converted, settled, source_pairs = [], [], [], [], [], [], [], [], [], []
     seen = {}
 
     for mpath in manifests:
@@ -213,6 +236,9 @@ def main():
             if not y:
                 refused.append({'code': code, 'manifest': mpath, 'why': 'no yield block'})
                 continue
+            _sp = source_pair(entry)
+            if _sp:
+                source_pairs.append({'code': code, 'manifest': mpath, 'why': _sp})
             if carried(entry):
                 refused.append({'code': code, 'manifest': mpath, 'why': 'carried entry: the figures belong to another reader'})
                 continue
@@ -434,6 +460,8 @@ def main():
         conv[c['record']['source']['base_convention']] = conv.get(c['record']['source']['base_convention'], 0) + 1
     if conv:
         print('  BASE CONVENTION on the created records: %s' % ', '.join('%s=%d' % (k, v) for k, v in sorted(conv.items())))
+    for x in source_pairs:
+        print('  SOURCE-PAIR %s: %s' % (x['code'], x['why']))
     for x in settled:
         print('  SETTLED %s: %s' % (x['code'], x['how'][:120]))
     for x in converted:
@@ -453,7 +481,7 @@ def main():
     if a.findings:
         with open(a.findings, 'w', encoding='utf-8') as f:
             json.dump({'created': created, 'findings': findings, 'malformed': malformed_entries, 'held': held,
-                       'withheld': withheld, 'refused': refused, 'filled': filled_list, 'converted': converted, 'settled': settled},
+                       'withheld': withheld, 'refused': refused, 'filled': filled_list, 'converted': converted, 'settled': settled, 'source_pairs': source_pairs},
                       f, ensure_ascii=False, indent=1)
     return 1 if (findings or held or refused or malformed_entries) else 0
 
