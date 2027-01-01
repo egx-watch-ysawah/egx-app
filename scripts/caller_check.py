@@ -74,6 +74,14 @@ CODE = [p for p in FILES if p.endswith(CODE_EXT)]
 # or test_ is still read as a caller. card_missing_marker_check.py is one, and it is why check_why_coverage.py stayed
 # "covered" under this fix until it was wired into close-build. The root is reachability from the workflows, not a name
 # prefix; that version flags 73 and its false positives have to be sorted before it can land.
+# APPLIED PER OBJECT TYPE, NOT ACROSS THE WHOLE CHECK (main, 1 January 2027). The rule above is right about a SCRIPT
+# and wrong about an EXPORT. A script run only by its own test runs nowhere in production, and its test proves that it
+# works rather than that it is used. An export used only by a suite is consumed: the suite is how we know it still
+# works, and deleting the export and the suite together is how a guard quietly disappears. Five exports were named as
+# dead on 1 January 2027 and every one of them was imported by a suite (phaseAr, repriceRefusals, repriceRefusalTotal,
+# clearBadTemplates, DelayNote). So: a script must be reached by a workflow or a non-test script; an export may be
+# reached by anything in the tree; and a DATA file read only by a test is neither dead nor wired - it is an untyped
+# dependency, and it is named as one below rather than counted as either.
 NOT_A_CALLER = ('check_', 'test_')
 def run_lines(p):
     """A workflow's own comments are not a wiring either: card-marker-check.yml names check_why_coverage in a paragraph
@@ -81,16 +89,27 @@ def run_lines(p):
     if not p.startswith('.github/'):
         return text(p)
     return '\n'.join(l for l in text(p).splitlines() if not l.lstrip().startswith('#'))
-def referenced(name, self_path=None):
+def referenced(name, self_path=None, include_tests=False):
     for p in CODE:
         if p == self_path:
             continue
         base = os.path.basename(p)
-        if base.startswith(NOT_A_CALLER) and not p.startswith('.github/'):
+        if not include_tests and base.startswith(NOT_A_CALLER) and not p.startswith('.github/'):
             continue
         if name in run_lines(p):
             return True
     return False
+
+
+def test_readers(base):
+    """Who among the files this check refuses to count as callers names this file. Used to tell a data file that is
+    dead apart from one that only a suite reads by filename, which is an untyped dependency rather than an orphan."""
+    out = []
+    for p in CODE:
+        if os.path.basename(p).startswith(NOT_A_CALLER) and not p.startswith('.github/'):
+            if base in run_lines(p):
+                out.append(p)
+    return out
 
 def dynamic_name_read(base):
     """flow_combo_MASR.json is read as 'flow_combo_' + code: a computed prefix counts as a reader."""
@@ -105,7 +124,7 @@ def used_anywhere(sym, self_path):
     n = len(re.findall(r'\b' + re.escape(sym) + r'\b', text(self_path)))
     if n > 1:
         return True
-    return referenced(sym, self_path)
+    return referenced(sym, self_path, include_tests=True)
 
 def find_violations():
     bad = []
@@ -127,6 +146,11 @@ def find_violations():
             continue
         base = os.path.basename(p)
         if referenced(base) or dynamic_name_read(base):
+            continue
+        readers = test_readers(base)
+        if readers:
+            bad.append(('data-untyped', p, 'read only by %s, by filename: an untyped dependency, not a dead file'
+                        % ', '.join(readers)))
             continue
         bad.append(('data', p, 'no code reads ' + base))
     for p in FILES:

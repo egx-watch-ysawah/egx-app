@@ -94,6 +94,25 @@ def main():
     rc, out = run(root)
     check(rc == 1 and 'orphanSym' in out, 'an untracked mention does not mask a tracked orphan', out.strip()[-200:])
 
+    # THE RULE APPLIED PER OBJECT TYPE (main, 1 January 2027). An export a suite imports is consumed; a script only a
+    # suite runs is not. Both cases are here because the first was wrong for six hours tonight and the second is the
+    # reason the rule exists at all.
+    with open(os.path.join(root, 'c.tsx'), 'w', encoding='utf-8') as fh:
+        fh.write("export const suiteOnlyExport = 1;\n")
+    with open(os.path.join(root, 'test_c.tsx'), 'w', encoding='utf-8') as fh:
+        fh.write("import { suiteOnlyExport } from './c';\nconsole.log(suiteOnlyExport);\n")
+    subprocess.run(['git', 'add', '-A'], cwd=root, check=True)
+    rc, out = run(root)
+    check('suiteOnlyExport' not in out, 'an export imported only by a suite is consumed, not an orphan', out.strip()[-300:])
+
+    with open(os.path.join(root, 'scripts', 'helper_only_tested.py'), 'w', encoding='utf-8') as fh:
+        fh.write("print('helper')\n")
+    with open(os.path.join(root, 'test_helper.py'), 'w', encoding='utf-8') as fh:
+        fh.write("import subprocess\nsubprocess.run(['python3', 'scripts/helper_only_tested.py'])\n")
+    subprocess.run(['git', 'add', '-A'], cwd=root, check=True)
+    rc, out = run(root)
+    check('helper_only_tested.py' in out, 'a script run only by its own test is still an orphan', out.strip()[-300:])
+
     shutil.rmtree(root, ignore_errors=True)
     if fails:
         print('FAILED %d' % len(fails))
