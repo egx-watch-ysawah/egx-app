@@ -170,7 +170,7 @@ export function useTvStock(s: any, code: string) {
 // the store is already current with the last session (it is a fallback for the sessions the store has not caught up with),
 // so no page renders this line tonight. The rendering test is the only evidence this change has, and the next person
 // should know that rather than assume somebody watched it work.
-export function TvLine({ tv, at }: { tv: TvRow; compact?: boolean; at: string }) {
+export function TvLine({ tv, at }: { tv: TvRow; at: string }) {
   const readAt = String(at || '');
   const readAge = ageMin(readAt); const delayMin = readAge === null ? null : 15 + Math.round(readAge);
   return <small data-tv-close="1" dir="rtl" style={{ display: 'block', color: '#b4bac4', fontSize: 12, lineHeight: 1.6 }}>آخر إقفال {dmAr(tv.session_date)}: <bdi dir="ltr">{pxTv(tv.close)}</bdi> من TradingView، {delayLabel(delayMin)}{readAt ? <> · قراءة <bdi dir="ltr">{hm(readAt)}</bdi></> : null} · وحجمه مش نهائي</small>;

@@ -388,9 +388,10 @@
   },
   {
    "file": "ui2026/Sparkline.tsx",
-   "line": 18,
+   "line": 17,
    "code": "TS2322",
-   "message": "Type '{ children: (false | Element)[]; width: number; height: number; viewBox: string; role: \"img\"; \"aria-hidden\": \"true\"; dir: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'."
+   "message": "Type '{ children: Element; width: number; height: number; viewBox: string; role: \"img\"; \"aria-hidden\": \"true\"; dir: string; }' is not assignable to type 'SVGProps<SVGSVGElement>'.",
+   "note": "same TS2322 on the same <svg> as before the dead-arms patch: the message narrowed because the conditional dashed line it used to render was removed, so children went from (false | Element)[] to Element. Re-keyed, not cleared - the error is unchanged in kind and still waits."
   },
   {
    "file": "ui2026/TechnicalSummary.tsx",

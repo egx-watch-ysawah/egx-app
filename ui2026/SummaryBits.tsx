@@ -12,7 +12,7 @@ export function Delta({ p, suf = '%' }: { p: number | null; suf?: string }) {
 }
 // Two-period comparison: current bar coloured by direction, previous grey.
 export const Tip = ({ t }: { t?: string }) => t ? <details className="sm-tip sm-tipd"><summary>إزاي تستفيد</summary><p>{t}</p></details> : null;
-export function PairBars({ label, a, b, la, lb, unit, tip, pa, pb }: { label: string; a: number; b: number; la: string; lb: string; unit?: string; tip?: string; pa?: number; pb?: number }) {
+export function PairBars({ label, a, b, la, lb, tip, pa, pb }: { label: string; a: number; b: number; la: string; lb: string; tip?: string; pa?: number; pb?: number }) {
   const m = Math.max(Math.abs(a), Math.abs(b)) || 1;
   const p = pct(typeof pa === 'number' && typeof pb === 'number' ? pa : a, typeof pa === 'number' && typeof pb === 'number' ? pb : b);
   const up = a >= b;
@@ -20,7 +20,6 @@ export function PairBars({ label, a, b, la, lb, unit, tip, pa, pb }: { label: st
     <div className="sm-ph"><b>{label}</b><Delta p={p} /></div>
     <div className="sm-br"><span className="sm-pl">{la}</span><u><i className={up ? 'up' : 'dn'} style={{ width: Math.max(2, Math.abs(a) / m * 100) + '%' }} /></u><Num v={a} /></div>
     <div className="sm-br"><span className="sm-pl">{lb}</span><u><i className="gr" style={{ width: Math.max(2, Math.abs(b) / m * 100) + '%' }} /></u><Num v={b} /></div>
-    {unit ? <small className="sm-u">{unit}</small> : null}
     <Tip t={tip} />
   </div>;
 }

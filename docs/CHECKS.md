@@ -51,6 +51,26 @@ scheduling it would have made the same light daily. If DataCedar is ever wired i
 assertions that can be false - a symbol count, and a newest bar that is not more than one session stale - and then a
 daily cron.
 
+## Prop gates: a render gated on a prop no mount passes
+
+THE SHAPE: `{fair ? <…> : …}` where `fair` is a prop and every mount of the component leaves it out, so one arm of the
+render is built on every card and drawn on none. It is the dead-branch shape's other half, and `scripts/dead_branch_scan.mjs`
+deliberately does not report prop gates - a scanner that flags props drowns its own signal.
+
+`scripts/prop_gate_scan.mjs` covers that half. It lists every prop used as a render gate inside its own component, then
+every JSX call site of that component, and reports the gates no mount passes. Run: `node scripts/prop_gate_scan.mjs .`
+
+WHAT IT CANNOT TELL APART, printed with every run: a ternary whose two arms both render is not a gate (a styling
+switch); an initial-state read (`useState(!!prop)`) is not a gate; a spread prop (`{...x}`) makes that call site
+UNKNOWN rather than clean; and a prop passed through an intermediate variable is invisible. A hit is a CANDIDATE, and a
+render diff decides.
+
+LAST MEASURED: 1 January 2027 at head a965bca - 40 gated props over 97 components in 77 files; 4 gates no mount
+passes, of which 2 were the two false-positive classes above (FinVal6.bony, RangeCard.initialOpen) and 2 were real:
+PairBars.unit, deleted because its information is drawn by SummaryTab.tsx:213, and V7Card.fair, which is the only
+renderer for market_assumption, rate_explain_ar, price_to_book_ar, footer_ar and sensitivity_lines_ar and is awaiting a
+decision rather than a deletion.
+
 ## What a red run does to the site
 
 A red run does not take the site down and does not stop the next deploy. The site goes **stale, not dark**.
