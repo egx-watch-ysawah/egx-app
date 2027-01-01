@@ -1,0 +1,24 @@
+name: link check
+
+on:
+  schedule:
+    - cron: '15 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: every URL in a served file is a page that opens
+        shell: bash
+        run: |
+          set -o pipefail
+          {
+            echo '## link check'
+            echo '```'
+            python3 scripts/link_check.py --shape
+            echo
+            python3 scripts/link_check.py --fetch --only-prose --fail-on dead
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
