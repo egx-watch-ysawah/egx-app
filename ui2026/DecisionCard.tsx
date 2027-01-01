@@ -278,7 +278,12 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
         chip stays on the face, because a chip is a chip and it is the one thing in that block that is a state. */}
 {nrShown && <li className="dc-wd" data-withheld-reason="1"><span className="dc-pbt w">النطاق مسحوب</span><details className="cr-arrow" data-arrow="withheld"><summary aria-label="اشرحلي"><i className="cr-chev" aria-hidden="true"/></summary><div className="cr-arrow-b"><p className="cr-arrow-l">{nrShown}</p></div></details></li>}
     {holdNo ? null : <details className="cr-arrow cr-arrow2" data-arrow="lines"><summary aria-label="التفصيل"><span className="cr-arrow2-l">التفصيل</span><i className="cr-chev" aria-hidden="true"/></summary><div className="cr-arrow-b"><ol>
-      {lines.filter((t: string) => !(rs && t === rs.line_ar)).map((t: string, i: number) => <li key={'l' + i}>{T((liveOn ? t.replace(/^السعر /, 'الإقفال ') : t) + (stl && t.indexOf('مرة') >= 0 && d.price != null && new RegExp('(^|[^0-9.])' + String(d.price).replace(/\./g, '\\.') + '(?![0-9])').test(t) ? ' (سعر ' + dateAr(price != null && Math.abs(price - d.price) < 0.005 ? stl : String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ') + ')' : ''))}</li>)}
+      {/* A LINE THAT RENDERED TO NOTHING IS NOT A LINE (main, 1 January 2027). A template line wrapped in {{if:...}} renders to
+          an empty string when its condition does not hold, and the <li> stayed: QA measured fourteen blank lines across
+          thirteen cards - EALR[5], EDFM[2], ICID[4] and the rest - every one a sentence that was emptied rather than
+          dropped. The fix is here and not in the templates: the conditional is doing its job, and what was missing is that
+          an empty result should not take up a row. */}
+      {lines.filter((t: string) => !(rs && t === rs.line_ar) && String(t || '').trim().length > 0).map((t: string, i: number) => <li key={'l' + i}>{T((liveOn ? t.replace(/^السعر /, 'الإقفال ') : t) + (stl && t.indexOf('مرة') >= 0 && d.price != null && new RegExp('(^|[^0-9.])' + String(d.price).replace(/\./g, '\\.') + '(?![0-9])').test(t) ? ' (سعر ' + dateAr(price != null && Math.abs(price - d.price) < 0.005 ? stl : String(d.price_date || d.as_of || '')).split(' ').slice(1).join(' ') + ')' : ''))}</li>)}
       <li>{T(d.confidence_ar)}</li>
       {/* A WITHHELD RANGE IS A CHIP, NOT A PARAGRAPH (main, 28 December 2026, after Youssef read the card). This <li>
           was where BONY's four-line «فيه نطاق محسوب للسهم ده ... بس مش بنعرضه» actually rendered - not the two elements
