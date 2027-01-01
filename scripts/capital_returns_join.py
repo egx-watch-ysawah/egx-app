@@ -165,7 +165,7 @@ def main():
 
     cr_path = os.path.join(a.root, 'fairvalue/capital_returns.json')
     cr = load(cr_path)
-    created, findings, refused, withheld, held, malformed_entries, filled_list = [], [], [], [], [], [], []
+    created, findings, refused, withheld, held, malformed_entries, filled_list, converted = [], [], [], [], [], [], [], []
     seen = {}
 
     for mpath in manifests:
@@ -207,7 +207,18 @@ def main():
                 'basis_source': entry.get('basis_source'),
                 'roce_definition_note': entry.get('roce_definition_note'),
                 'denom_proof': entry.get('denom_proof'),
+                # A CONVERTED FIGURE IS A DEFECT IN A READER, NOT A MODE THE WRITER SUPPORTS (main, 1 January 2027). A number
+                # the reader converted looks exactly like a printed one, and nothing downstream can detect the arithmetic.
+                # So the conversion is carried into the citation where a person can see it, and reported as a warning; the
+                # writer still writes the figure as given, because the alternative is inventing a scale.
+                'value_converted': entry.get('value_converted') or (entry.get('yield') or {}).get('value_converted'),
+                'converted_from': entry.get('converted_from') or (entry.get('yield') or {}).get('converted_from'),
+                'unit_note': (entry.get('yield') or {}).get('unit_note') or entry.get('unit_note'),
             }
+            if citation['value_converted']:
+                converted.append({'code': code, 'manifest': mpath, 'converted_from': citation['converted_from'],
+                                  'why': 'the reader converted a printed figure; the ratio survives a scale but a cash figure '
+                                         'does not, and nothing downstream can detect the arithmetic'})
             rec = cr.get(code)
             if rec is None:
                 # rule 2: create only where nothing exists
@@ -274,9 +285,13 @@ def main():
             # THE CASH LIMB NEEDS ITS OWN WORK, AND THAT IS INDEPENDENT OF THE RATIO: the bar draws ocf and capex side by side
             # and refuses without them. This runs for every existing record, not only for one being filled, because the ratio
             # fill and the cash fill are different limbs and a record can need either, both, or neither.
+            # A RECORD SOMEONE PULLED MUST STAY PULLED. KORA's denominator was removed because the page does not support it,
+            # and the fill path put it straight back on the next run - the arithmetic in the reader's record was the thing in
+            # question, so proving it from the same record proves nothing. An unverified record is never filled.
+            _unverified = bool((rec.get('source') or {}).get('unverified_at'))
             _ro = record_of(entry) or {}
             _rf = _ro.get('fcf') if isinstance(_ro.get('fcf'), dict) else None
-            if _rf and isinstance(rec.get('fcf'), dict) and isinstance(rec['fcf'].get('value'), (int, float)) \
+            if not _unverified and _rf and isinstance(rec.get('fcf'), dict) and isinstance(rec['fcf'].get('value'), (int, float)) \
                     and ('ocf' not in rec['fcf'] or 'capex' not in rec['fcf']) \
                     and isinstance(_rf.get('ocf'), (int, float)) and isinstance(_rf.get('capex'), (int, float)):
                 _u = record_unit(_ro, entry)
@@ -309,7 +324,7 @@ def main():
                                  'limb': limb, 'record_value': cur.get('value'), 'reader_value': want,
                                  'record_source': rec.get('statement_source') or rec.get('read_by'),
                                  'reader_source': entry.get('source_url')})
-            elif (record_of(entry) and isinstance(rec.get(limb), dict)
+            elif (not _unverified and record_of(entry) and isinstance(rec.get(limb), dict)
                   and round(float(rec[limb].get('value', -1e18)), 2) == round(float(want or -1e18), 2)
                   and 'numerator' not in rec[limb] and 'base' not in rec[limb]):
                 # FILL, NOT OVERWRITE: the figure is the same figure, and what is missing is the arithmetic that proves it.
@@ -361,6 +376,9 @@ def main():
         print('  CREATE %s (%s)' % (c['code'], os.path.basename(c['manifest'])))
     for x in findings:
         print('  FINDING %s: %s' % (x['code'], x['why']))
+    for x in converted:
+        print('  CONVERTED %s (%s): from %s - a reader defect, reported not supported'
+              % (x['code'], os.path.basename(x['manifest']), x['converted_from']))
     for x in filled_list:
         print('  FILLED %s %s: the figure was already there, its work was not' % (x['code'], x['limb']))
     for x in malformed_entries:
@@ -375,7 +393,7 @@ def main():
     if a.findings:
         with open(a.findings, 'w', encoding='utf-8') as f:
             json.dump({'created': created, 'findings': findings, 'malformed': malformed_entries, 'held': held,
-                       'withheld': withheld, 'refused': refused, 'filled': filled_list},
+                       'withheld': withheld, 'refused': refused, 'filled': filled_list, 'converted': converted},
                       f, ensure_ascii=False, indent=1)
     return 1 if (findings or held or refused or malformed_entries) else 0
 
