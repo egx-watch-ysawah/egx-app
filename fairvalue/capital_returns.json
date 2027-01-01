@@ -1613,7 +1613,7 @@
   "warning_ar": ""
  },
  "DAPH": {
-  "basis": "consolidated",
+  "basis": "standalone",
   "drawer_notes": [
    "معناها: العائد ٨٫٦٪ = ربح تشغيل ١٦٨٫٣ مليون على رأس مال مستخدم ١٫٩٦ مليار (حقوق ٩٣٤٫٤ + التزامات غير متداولة ١٫٠٢٥)، والفترة ٩ شهور مش سنة",
    "بتأثر على: التشغيل سحب كاش ٣٨٤٫٨ مليون لأن المخزون والمدفوعات المقدمة للموردين اتوسعوا، وغطتها قروض ٧٣٣٫٧ مليون، والتدفق الحر سالب ٣٩٢٫٦ مليون بعد شراء أصول ٧٫٩ مليون، والنقد زاد من ٣٦٤٫٧ لـ ٧٤٨٫١ مليون",
@@ -1636,7 +1636,14 @@
   },
   "unit": "EGP",
   "unit_source": "read from the statement header (جنيه مصري)",
-  "warning_ar": ""
+  "warning_ar": "",
+  "basis_source": {
+   "state": "corrected",
+   "field": "standalone_line_ar",
+   "quote": "القوائم مستقلة ومفيش حقوق أقلية معروضة، واستخدمنا كامل الربح وكامل حقوق الملكية في الحساب",
+   "prior_basis": "consolidated",
+   "read_at": "2027-01-01"
+  }
  },
  "DOMT": {
   "basis": "consolidated",
@@ -3353,7 +3360,12 @@
    "source_url_provenance": null,
    "pdf_sha256": "61f7cb9508318d7c2345d5819515d7bb763bfabd6715b8186481878c5cdd8855",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "mixed",
+    "field": "statements_period_ar",
+    "quote": "حقوق ملكية 31 مارس 2026 (مجمع مدقق) + مستقلة 30 سبتمبر 2026",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
@@ -3364,8 +3376,8 @@
   "statement_source": "https://foudalens.com/disclosures/GRCA.CA/financial_statement/2026-12-09_299290_n1601b77d3c.pdf",
   "statement_date": "2026-09-30",
   "roce": {
-   "value": 0.7,
-   "reason_ar": "",
+   "reason_ar": "الأساس مختلف بين طرفي المتوسط: حقوق الملكية المدققة المجمعة في ٣١ مارس ٢٠٢٦ والمستقلة في ٣٠ سبتمبر ٢٠٢٦، فالمتوسط بيخلط أساسين وتاريخين، والعائد مش محسوب على أي أساس لوحده",
+   "refused": true,
    "numerator": 434729,
    "base": 63691247,
    "prior": -0.4
@@ -3973,7 +3985,13 @@
    "source_url_provenance": null,
    "pdf_sha256": "425d491ae5b4f08cd75cd843a75195823b1ac45218c7b24637e29b68e9952056",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "corrected",
+    "field": "standalone_line_ar",
+    "quote": "القوائم مستقلة (عندها استثمارات في شركات تابعة وشقيقة 345.1 مليون ومفيش حقوق أقلية معروضة)، واستخدمنا كامل الربح وكامل حقوق الملكية في الحساب",
+    "prior_basis": "consolidated",
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": {
     "state": "corrected",
@@ -3991,7 +4009,7 @@
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/GGCC.CA/financial_statement/2026-11-25_298540_1.pdf",
   "statement_date": null,
-  "basis": "consolidated",
+  "basis": "standalone",
   "roce": {
    "value": 29.54,
    "reason_ar": "",
@@ -4700,12 +4718,23 @@
    "source_url_provenance": null,
    "pdf_sha256": "24af44de0d2fdbaa15ce7147e1beb1ce381bd0ebfaee1b990bcff1266ab55f31",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "statements_line_date_ar",
+    "quote": "قوائم 30 سبتمبر 2026 (مجمعة، مع تقرير فحص محدود من غير تحفظ)، الحسابات بتاريخ 26 نوفمبر 2026",
+    "statement_url": "https://foudalens.com/disclosures/SCEM.CA/financial_statement/2026-11-16_297897_5.pdf",
+    "quotes": [
+     "the accompanying Consolidated interim statement of financial position of Sinai Cement Company ... as at 30 September 2026",
+     "Consolidated Interim Statement of Financial Position as of September 30, 2026",
+     "consolidated Interim Statement of Profit or Loss For the Nine-Months Ended September 30, 2026"
+    ],
+    "read_at": "2027-01-01"
+   },
    "roce_definition_note": null,
    "denom_proof": {
-    "state": "owed",
-    "evidence": "arithmetic comparison against the current-column total assets not yet done",
-    "date": null
+    "state": "corrected",
+    "evidence": "total assets 11,228,442,566 less total current liabilities 2,000,381,844 = 9,228,060,722 = the recorded base, both off the consolidated statement of financial position at 30 September 2026",
+    "date": "2027-01-01"
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
@@ -4729,7 +4758,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "basis": "consolidated"
  },
  "UEGC": {
   "status": "computed",
