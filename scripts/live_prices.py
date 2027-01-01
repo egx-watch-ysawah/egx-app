@@ -24,6 +24,12 @@ Rules:
    and every row carrying `pre_settlement: true` when it does not. One settle round is allowed after the close (15:45 Cairo,
    because the feed is 15 minutes delayed), and it is the only round whose prices may be called the session's close.
 """
+
+# BREAK TEST (1 January 2027, main's instruction): this branch makes the price step fail on purpose so the job's colour
+# can be watched. It exits before writing anything, so no price file is produced and commit() has nothing to commit.
+import sys as _bt
+print('BREAK TEST: live_prices.py failing on purpose with exit 3')
+_bt.exit(3)
 import json, sys, time, os, re, glob, urllib.request
 from datetime import datetime, timezone
 from live_common import *

@@ -19,7 +19,8 @@ on:
     # Cairo, after the 15:30 settlement, and live_prices.py takes exactly one round when the file is not yet settled.
     - cron: "50 13 * * 0-4"
 permissions:
-  contents: write
+  contents: read   # THE BREAK TEST CANNOT WRITE: this branch exists to prove a failed price step turns the job red, and
+                   # read-only permissions make it structurally incapable of committing or pushing whatever the loop does.
 concurrency:
   group: live-prices
   cancel-in-progress: false
