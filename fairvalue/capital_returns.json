@@ -279,9 +279,10 @@
   "statement_date": "2026-09-13",
   "statement_source": "https://foudalens.com/disclosures/ADPC.CA/financial_statement/2026-09-13_294605_2.pdf",
   "status": "computed",
-  "unit": "millions EGP",
-  "unit_source": "set from the batch-one working file (million EGP unless the entry says otherwise); header not re-checked when the served file was built",
-  "warning_ar": ""
+  "unit": "EGP",
+  "unit_source": "the statement header names جنيه مصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 689263714, which in millions would be 689263714000000 pounds - settled 2 January 2027 by main's ruling that the label is what is wrong, not the figure. Previous unit_source: set from the batch-one working file (million EGP unless the entry says otherwise); header not re-checked when the served file was built",
+  "warning_ar": "",
+  "unit_previous": "millions EGP"
  },
  "ADRI": {
   "basis": "standalone",
@@ -417,8 +418,8 @@
   "statement_date": "2026-12-09",
   "statement_source": "https://foudalens.com/disclosures/AIFI.CA/financial_statement/2026-12-09_299275_1.pdf",
   "status": "computed",
-  "unit": "millions EGP",
-  "unit_source": "read from the statement header (جنيه مصرى); served in millions of EGP",
+  "unit": "EGP",
+  "unit_source": "the statement header names جنيه مصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 149290746.0, which in millions would be 149290746000000 pounds - settled 2 January 2027 by main's ruling that the label is what is wrong, not the figure. Previous unit_source: read from the statement header (جنيه مصرى); served in millions of EGP",
   "warning_ar": "شركة خاسرة والقوائم منفردة؛ التشغيل مبني من بنود القائمة (مفيش سطر أرباح تشغيل مطبوع) والعائد على رأس المال سالب ٢٫٧٨٪، والتدفق الحر سالب",
   "period_note": "settled 1 January 2027 from the document, not from the page: the title page of https://foudalens.com/disclosures/AIFI.CA/financial_statement/2026-12-09_299275_1.pdf reads «القوائم المالية المستقلة عن التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦ وتقرير الفحص المحدود», so the statements are standalone and cover NINE months to 30 September 2026. The record is right on both; the page is the wrong side and still names six months to 30 June 2026 with six-month figures (revenue 5.79m, net 0.243m against the record's 6.43m and 1.01m loss), which is the earlier H1 filing it was built from. The page owes a rebuild from the newer document; the label is not to be swapped on its own.",
   "source": {
@@ -428,9 +429,10 @@
     "state": "open",
     "opened_at": "2027-01-01"
    }
-  }
+  },
+  "unit_previous": "millions EGP"
  },
-  "AIH": {
+ "AIH": {
   "basis": "consolidated",
   "basis_source": {
    "document": "https://foudalens.com/disclosures/AIHC.CA/financial_statement/2026-11-30_298765_nc0d9cbca9d.pdf",
@@ -963,9 +965,10 @@
   "statement_date": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/AXPH.CA/financial_statement/2026-11-15_297724_1.pdf",
   "status": "computed",
-  "unit": "millions EGP",
-  "unit_source": "read from the statement header (القيمة بالجنيه); served in millions of EGP",
-  "warning_ar": "أرقام ثلاثة شهور منتهية ٣٠ سبتمبر ٢٠٢٦ (قائمة منفردة) ومش معدّلة سنوي - العائد ١٢٫٧٪ على الربع زي ما هو"
+  "unit": "EGP",
+  "unit_source": "the statement header names جنيه مصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 1187486936.73, which in millions would be 1187486936730000 pounds - settled 2 January 2027 by main's ruling that the label is what is wrong, not the figure. Previous unit_source: read from the statement header (القيمة بالجنيه); served in millions of EGP",
+  "warning_ar": "أرقام ثلاثة شهور منتهية ٣٠ سبتمبر ٢٠٢٦ (قائمة منفردة) ومش معدّلة سنوي - العائد ١٢٫٧٪ على الربع زي ما هو",
+  "unit_previous": "millions EGP"
  },
  "BIGP": {
   "basis": "consolidated",
@@ -1055,9 +1058,10 @@
   "statement_date": "2026-06-30",
   "statement_source": "https://foudalens.com/disclosures/BIOC.CA/financial_statement/2026-08-13_293080_2.pdf",
   "status": "computed",
-  "unit": "millions EGP",
-  "unit_source": "read from the statement header (amounts in EGP, English translation from Arabic); served in millions of EGP",
-  "warning_ar": "ستة شهور مش تسعة ومفيش معدّل سنوي؛ التدفق الحر سالب كبير بسبب تحويلات لأطراف ذات علاقة وقرض مقابلها"
+  "unit": "EGP",
+  "unit_source": "the statement header names جنيه مصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 2196364704.0, which in millions would be 2196364704000000 pounds - settled 2 January 2027 by main's ruling that the label is what is wrong, not the figure. Previous unit_source: read from the statement header (amounts in EGP, English translation from Arabic); served in millions of EGP",
+  "warning_ar": "ستة شهور مش تسعة ومفيش معدّل سنوي؛ التدفق الحر سالب كبير بسبب تحويلات لأطراف ذات علاقة وقرض مقابلها",
+  "unit_previous": "millions EGP"
  },
  "BONY": {
   "basis": "consolidated",
@@ -2351,9 +2355,10 @@
   "statement_date": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/HRHO.CA/financial_statement/2026-11-18_298162_2.pdf",
   "status": "computed",
-  "unit": "millions EGP",
-  "unit_source": "read from the statement header (بالجنيه المصرى); served in millions of EGP",
-  "warning_ar": ""
+  "unit": "EGP",
+  "unit_source": "the statement header names بالجنيه المصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 37558564, which in millions would be 37558564000000 pounds. Found by test_unit_against_magnitude on 2 January 2027. Previous unit_source: read from the statement header (بالجنيه المصرى); served in millions of EGP",
+  "warning_ar": "",
+  "unit_previous": "millions EGP"
  },
  "MASR": {
   "basis": "consolidated",
@@ -2389,9 +2394,10 @@
   "statement_date": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/MASR.CA/financial_statement/2026-11-16_297949_1.pdf",
   "status": "computed",
-  "unit": "millions EGP",
-  "unit_source": "set from the batch-one working file (million EGP unless the entry says otherwise); header not re-checked when the served file was built",
-  "warning_ar": ""
+  "unit": "EGP",
+  "unit_source": "the statement header names جنيه مصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 17531211461, which in millions would be 17531211461000000 pounds - settled 2 January 2027 by main's ruling that the label is what is wrong, not the figure. Previous unit_source: set from the batch-one working file (million EGP unless the entry says otherwise); header not re-checked when the served file was built",
+  "warning_ar": "",
+  "unit_previous": "millions EGP"
  },
  "MCQE": {
   "basis": "consolidated",
@@ -2525,9 +2531,10 @@
   "statement_date": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/ORHD.CA/financial_statement/2026-11-11_297369_2.pdf",
   "status": "computed",
-  "unit": "millions EGP",
-  "unit_source": "read from the statement header (بالجنيه المصرى); served in millions of EGP",
-  "warning_ar": ""
+  "unit": "EGP",
+  "unit_source": "the statement header names جنيه مصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 40983468036, which in millions would be 40983468036000000 pounds - settled 2 January 2027 by main's ruling that the label is what is wrong, not the figure. Previous unit_source: read from the statement header (بالجنيه المصرى); served in millions of EGP",
+  "warning_ar": "",
+  "unit_previous": "millions EGP"
  },
  "PHAR": {
   "basis": "consolidated",
@@ -2746,9 +2753,10 @@
   "statement_date": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/UNIP.CA/financial_statement/2026-11-24_298468_1.pdf",
   "status": "computed",
-  "unit": "millions EGP",
-  "unit_source": "read from the statement header (بالجنيه المصرى); served in millions of EGP",
-  "warning_ar": ""
+  "unit": "EGP",
+  "unit_source": "the statement header names جنيه مصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 600451379, which in millions would be 600451379000000 pounds - settled 2 January 2027 by main's ruling that the label is what is wrong, not the figure. Previous unit_source: read from the statement header (بالجنيه المصرى); served in millions of EGP",
+  "warning_ar": "",
+  "unit_previous": "millions EGP"
  },
  "_source_rule": "A field that names a source must name a DOCUMENT: a disclosure URL with a date and an id, opened and read, or a sentence saying the document does not exist. Not a description of a document and not a path built from a template (reader2/pdfs/<CODE>.pdf). A path nobody opened reads as sourced in every consumer and is the same fault class as a share count derived from a typed nominal. Five rows were that shape on 30 Dec 2026 and were replaced with addresses opened and confirmed; CCRS's document opens but its text layer is broken OCR, so its period is the disclosure's title, not a line read off the document.",
  "EOSB": {
