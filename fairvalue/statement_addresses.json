@@ -1,8 +1,8 @@
 {
  "written_by": "statement-address task (1 Jan 2027), corrected 1 Jan 2027 after a second worker read seven of the files",
  "written_at": "2027-01-01T09:53:00+02:00",
- "population": 40,
- "population_note": "39 codes with no statement address, plus GRCA added at main's instruction.",
+ "population": 41,
+ "population_note": "39 codes with no statement address, plus GRCA and SDTI added at main's instruction.",
  "rule": [
   "Every address is a foudalens MIRROR of an exchange disclosure, bound to the exchange NewsID beside it so the address can be rebuilt if the mirror disappears.",
   "Every address was opened and its text read.",
@@ -535,6 +535,24 @@
   "SPIN": {
    "state": "named_reason",
    "reason": "No statements document in the archive window: the December 2026 set is the board report on valuation rules plus an FSA letter, and the only other attachment is a 656-character notice."
+  },
+  "SDTI": {
+   "state": "address",
+   "address": "https://foudalens.com/disclosures/SDTI.CA/financial_statement/2026-12-07_299196_1.pdf",
+   "mirror": true,
+   "mirror_of": "EGX disclosure 299196, published 2026-12-07",
+   "egx_news_id": "299196",
+   "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=299196",
+   "period": "nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "review scope: \"عن التسعة أشهر المنتهية فى ذلك التاريخ\" for a 30 September 2026 period end; balance sheet comparative ٣١ ديسمبر ٢٠٢٥; cover letter of ٧/١٢/٢٠٢٦ lists the statements as at ٢٠٢٦/٩/٣٠; AGM note refers to \"السنة المالية المنتهية في ٣١ ديسمبر ٢٠٢٥\"",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "The page's period string (\"six months to 30 June 2026\") is STALE: the latest filing on the surface is the nine-month set to 30 September 2026. The December year-end the page asserts is supported - the comparative is 31 December 2025, not 30 June 2026. The 30 June 2026 filing exists as the 11 Aug 2026 disclosure (292757), whose attachment on the surface is only the 650-character cover letter, so nothing there contradicts it either. No consolidated/standalone label appears in the readable text."
   }
+ },
+ "fetch_cost": {
+  "unique_document_urls_fetched": 118,
+  "note": "Fetches spent establishing this file, counted across the whole task: 118 unique URLs opened through the web fetch route, of which 38 are the addresses recorded and the rest are candidate files examined and rejected, plus 39 archive listing pages read in the browser. The mirror reports a ceiling of roughly 40 documents per network per day; this task crossed it because the fetch route used here is not the readers' network, but a reader on the readers' network will hit it."
  }
 }
