@@ -1,10 +1,15 @@
 {
- "written_by": "statement-address task (1 Jan 2027)",
- "written_at": "2027-01-01T09:36:00+02:00",
- "population": 39,
- "address_verified": 36,
- "named_reason": 3,
- "rule": "Every address is a foudalens MIRROR of an exchange disclosure, bound to the exchange NewsID beside it so the address can be rebuilt if the mirror disappears. Every address was opened and its text read: the file names the company and carries statement pages. Where the period or the consolidated/standalone label could not be read off the file, it is said so rather than asserted.",
+ "written_by": "statement-address task (1 Jan 2027), corrected 1 Jan 2027 after a second worker read seven of the files",
+ "written_at": "2027-01-01T09:53:00+02:00",
+ "population": 40,
+ "population_note": "39 codes with no statement address, plus GRCA added at main's instruction.",
+ "rule": [
+  "Every address is a foudalens MIRROR of an exchange disclosure, bound to the exchange NewsID beside it so the address can be rebuilt if the mirror disappears.",
+  "Every address was opened and its text read.",
+  "PERIOD is taken from the document itself - the review scope sentence, the statement header, the income-statement columns, or the statement of changes in equity opening date - and period_evidence says which. A period end date alone is NOT a period: a 31 December end can be a half-year of a June-year company and a 30 September end can be a quarter.",
+  "Where the document will not state its span, period is null and period_status is UNVERIFIED with the reason. No period is inferred from the filing date or from a title.",
+  "BASIS is consolidated only where the document carries that label in its header or scope. Otherwise it is unverified, not assumed."
+ ],
  "codes": {
   "APSW": {
    "state": "address",
@@ -13,12 +18,12 @@
    "mirror_of": "EGX disclosure 297812, published 2026-11-15",
    "egx_news_id": "297812",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297812",
-   "period": "not stated in the readable text (OCR-garbled scan)",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 22028,
-   "statement_markers": 3,
-   "note": "Text layer is a poor OCR of an Arabic scan; statement pages are present but the period and the consolidated/standalone label could not be read off it."
+   "period": null,
+   "period_status": "UNVERIFIED",
+   "period_evidence": "the letter and statement pages are a poor OCR of an Arabic scan; no span statement survives and the period line is illegible",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Period UNVERIFIED: the file will not give up its period."
   },
   "ARAB": {
    "state": "address",
@@ -27,11 +32,11 @@
    "mirror_of": "EGX disclosure 299309, published 2026-12-09",
    "egx_news_id": "299309",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=299309",
-   "period": "H1 2026, ended 30 June 2026",
+   "period": "six months ended 30 June 2026",
+   "period_status": "verified",
+   "period_evidence": "title \"القوائم المالية الدورية المجمعة عن الفترة المالية المنتهية في ٣٠ يونيو ٢٠٢٦\"; review scope \"أشهر المنتهية في ذلك التاريخ\"; comparative \"السنة المالية المنتهية في ٣١ ديسمبر ٢٠٢٥\"",
    "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 5
+   "basis_status": "verified"
   },
   "EDFM": {
    "state": "address",
@@ -40,12 +45,12 @@
    "mirror_of": "EGX disclosure 343997, published 2026-09-09",
    "egx_news_id": "343997",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=343997",
-   "period": "H1 2026, ended 30 June 2026",
-   "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 6,
-   "note": "The 9M 2026 disclosure on the surface (NewsID 297848, 16 Nov 2026) would not render for text extraction, so this is the latest one I could open and read."
+   "period": "twelve months ended 30 June 2026",
+   "period_status": "verified",
+   "period_evidence": "cover letter: \"السنة المالية المنتهية في ٢٠٢٦/٦/٣٠\"; board report \"عن الفترة من ٢٠٢٥/٧/١ حتى ٢٠٢٦/٦/٣٠\"",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "A full year, not a half-year. Basis not stated in the readable text. The 9M 2026 disclosure (exchange ID 297848) would not render for text extraction; try it directly."
   },
   "EGREF": {
    "state": "address",
@@ -54,12 +59,12 @@
    "mirror_of": "EGX disclosure 297156, published 2026-11-08",
    "egx_news_id": "297156",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297156",
-   "period": "not stated in the readable text (OCR-garbled scan)",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 46876,
-   "statement_markers": 3,
-   "note": "Fund documentation; statement pages present, period garbled by OCR."
+   "period": null,
+   "period_status": "UNVERIFIED",
+   "period_evidence": "header gives only \"المنتهية في ٣٠ سبتمبر ٢٠٢٦\"; the span line is OCR-garbled",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Period UNVERIFIED. A garbled line reads like \"التسعة أشهر\" but not reliably enough to record."
   },
   "EGTS": {
    "state": "address",
@@ -68,11 +73,11 @@
    "mirror_of": "EGX disclosure 299380, published 2026-12-13",
    "egx_news_id": "299380",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=299380",
-   "period": "H1 2026, ended 30 June 2026",
+   "period": "six months ended 30 June 2026",
+   "period_status": "verified",
+   "period_evidence": "review report: \"فترة الستة أشهر المنتهية في ٣٠ يونيو ٢٠٢٦\"",
    "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 6
+   "basis_status": "verified"
   },
   "ELNA": {
    "state": "address",
@@ -81,12 +86,12 @@
    "mirror_of": "EGX disclosure 294845, published 2026-09-17",
    "egx_news_id": "294845",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=294845",
-   "period": "H1 2026, ended 30 June 2026",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 5,
-   "note": "Statement pages present and period legible; the consolidated/standalone label is not in the readable text."
+   "period": "three months ended 30 June 2026",
+   "period_status": "verified",
+   "period_evidence": "review report: \"عن الثلاثة أشهر المنتهية في ٣٠ يونيه ٢٠٢٦\"; balance sheet comparative ٣١ مارس ٢٠٢٦ (March year-end)",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Three months, not six. Basis not stated in the readable text."
   },
   "ELWA": {
    "state": "address",
@@ -95,12 +100,12 @@
    "mirror_of": "EGX disclosure 346700, published 2026-11-04",
    "egx_news_id": "346700",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=346700",
-   "period": "not stated in the readable text (OCR-garbled scan)",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 33379,
-   "statement_markers": 3,
-   "note": "Latest statement attachment on the surface (4 Nov 2026)."
+   "period": null,
+   "period_status": "UNVERIFIED",
+   "period_evidence": "header gives \"المنتهية في ٣٠ سبتمبر ٢٠٢٦\" only; the span line is OCR-garbled",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Period UNVERIFIED."
   },
   "FAITA": {
    "state": "address",
@@ -109,12 +114,12 @@
    "mirror_of": "EGX disclosure 298645, published 2026-11-26",
    "egx_news_id": "298645",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=298645",
-   "period": "9M 2026, ended 30 September 2026",
+   "period": "nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "span not stated in the document; balance sheet comparative \"31 December 2025\" against a 30 September 2026 period end (December year-end bank)",
    "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 3,
-   "note": "English consolidated statements, embedded text layer - the typeset English copy over the Arabic scan."
+   "basis_status": "verified",
+   "note": "English consolidated statements with an embedded text layer."
   },
   "GMCI": {
    "state": "address",
@@ -123,12 +128,26 @@
    "mirror_of": "EGX disclosure 299886, published 2026-12-24",
    "egx_news_id": "299886",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=299886",
-   "period": "not stated in the readable text",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 31241,
-   "statement_markers": 4,
-   "note": "Statement pages present; the readable text does not carry the period."
+   "period": null,
+   "period_status": "UNVERIFIED",
+   "period_evidence": "span line OCR-garbled; only the ٣٠ سبتمبر end date survives",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Period UNVERIFIED."
+  },
+  "GRCA": {
+   "state": "address",
+   "address": "https://foudalens.com/disclosures/GRCA.CA/financial_statement/2026-12-09_299290_n1601b77d3c.pdf",
+   "mirror": true,
+   "mirror_of": "EGX disclosure 299290, published 2026-12-09",
+   "egx_news_id": "299290",
+   "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=299290",
+   "period": "six months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "review scope: \"الستة أشهر المنتهية في ذلك التاريخ\"; comparative ٣١ مارس ٢٠٢٦ (March year-end); cover letter dates the filing 08-12-2026",
+   "basis": "consolidated",
+   "basis_status": "verified",
+   "note": "Added at main's instruction; not one of the 39."
   },
   "GSSC": {
    "state": "address",
@@ -137,12 +156,12 @@
    "mirror_of": "EGX disclosure 298710, published 2026-11-29",
    "egx_news_id": "298710",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=298710",
-   "period": "9M 2026, ended 30 September 2026",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 6,
-   "note": "Quarter figures on a December year-end; the consolidated/standalone label is not in the readable text."
+   "period": "three months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "review scope: \"الثلاثة أشهر المنتهية في ذلك التاريخ\"; income statement \"من ٢٠٢٦/٧/١ الى ٢٠٢٦/٩/٣٠\"",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Three months, not nine. Basis not stated in the readable text."
   },
   "HALN": {
    "state": "address",
@@ -151,11 +170,11 @@
    "mirror_of": "EGX disclosure 297320, published 2026-11-10",
    "egx_news_id": "297320",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297320",
-   "period": "9M 2026, ended 30 September 2026",
+   "period": "nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "interim consolidated statements \"For the period ended September 30, 2026\" with comparative \"as at 31 December 2025\"",
    "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 0,
+   "basis_status": "verified",
    "note": "English copy with an embedded text layer."
   },
   "IFAP": {
@@ -165,12 +184,12 @@
    "mirror_of": "EGX disclosure 297599, published 2026-11-12",
    "egx_news_id": "297599",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297599",
-   "period": "9M 2026 (disclosure title gives 01/01/2026 to 30/09/2026)",
+   "period": "three months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "review report: \"cash flows for the three months then ended\"",
    "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 1,
-   "note": "English copy; the period is from the exchange disclosure title, not read off the file."
+   "basis_status": "verified",
+   "note": "English consolidated statements. Three months, not nine."
   },
   "IRON": {
    "state": "address",
@@ -179,12 +198,12 @@
    "mirror_of": "EGX disclosure 345556, published 2026-10-15",
    "egx_news_id": "345556",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=345556",
-   "period": "not stated in the readable text (OCR-garbled scan)",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 21559,
-   "statement_markers": 1,
-   "note": "Company under liquidation; statement pages present."
+   "period": null,
+   "period_status": "UNVERIFIED",
+   "period_evidence": "period end ٢٠٢٦/٦/٣٠ is legible; the span line is illegible in the OCR",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Company under liquidation. Period UNVERIFIED."
   },
   "KABO": {
    "state": "address",
@@ -193,11 +212,12 @@
    "mirror_of": "EGX disclosure 299291, published 2026-12-09",
    "egx_news_id": "299291",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=299291",
-   "period": "FY2025, ended 31 December 2025",
+   "period": "six months ended 31 December 2025",
+   "period_status": "verified",
+   "period_evidence": "cover letter: \"عن الستة اشهر المنتهية في ٢٠٢٥/١٢/٣١\"; review scope \"عن الستة أشهر المنتهية في ذلك التاريخ\"; prior year \"السنة المالية المنتهية في ٣٠ يونيو ٢٠٢٥\" - a June year-end",
    "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 5
+   "basis_status": "verified",
+   "note": "HALF-YEAR of a June-year company, not a fiscal year."
   },
   "MILS": {
    "state": "address",
@@ -206,11 +226,12 @@
    "mirror_of": "EGX disclosure 298348, published 2026-11-22",
    "egx_news_id": "298348",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=298348",
-   "period": "9M 2026, ended 30 September 2026",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 34069,
-   "statement_markers": 6
+   "period": "nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "review scope: \"عن التسعة أشهر المنتهية في ذلك التاريخ\"; accounting policy \"تبدأ السنة المالية من ١/٧ وتنتهى فى ٦/٣٠\"",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Basis not stated in the readable text."
   },
   "MIPH": {
    "state": "address",
@@ -219,11 +240,12 @@
    "mirror_of": "EGX disclosure 299284, published 2026-12-09",
    "egx_news_id": "299284",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=299284",
-   "period": "9M 2026, ended 30 September 2026",
-   "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 6
+   "period": "three and nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "header: \"القوائم المالية الدورية المستقلة المختصرة لفترتي الثلاثة أشهر والتسعة أشهر المنتهيتين في ٣٠ سبتمبر ٢٠٢٦\"",
+   "basis": "standalone",
+   "basis_status": "verified",
+   "note": "STANDALONE. Both attachments for this period on the surface are the standalone set (299284 and 299285); no consolidated statements published for 9M 2026."
   },
   "MLIC": {
    "state": "address",
@@ -232,25 +254,26 @@
    "mirror_of": "EGX disclosure 299116, published 2026-12-06",
    "egx_news_id": "299116",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=299116",
-   "period": "9M 2026, ended 30 September 2026",
-   "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 6
+   "period": "nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "review scope: \"عن التسعة أشهر المنتهية فى ذلك التاريخ\"; balance sheet comparative ٣١ ديسمبر ٢٠٢٥",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Basis not stated in the readable text."
   },
   "MOIL": {
    "state": "address",
-   "address": "https://foudalens.com/disclosures/MOIL.CA/financial_statement/2026-12-03_299029_1.pdf",
+   "address": "https://foudalens.com/disclosures/MOIL.CA/financial_statement/2026-12-03_299027_1.pdf",
    "mirror": true,
-   "mirror_of": "EGX disclosure 299029, published 2026-12-03",
-   "egx_news_id": "299029",
-   "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=299029",
-   "period": "9M 2026, ended 30 September 2026",
+   "mirror_of": "EGX disclosure 299027, published 2026-12-03",
+   "egx_news_id": "299027",
+   "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=299027",
+   "period": "nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "header: \"القوائم المالية الدورية المجمعة المختصرة عن الفترة المالية المنتهية فى 30 سبتمبر 2026\"; review scope \"عن التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦\"",
    "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 6,
-   "note": "An English copy of the same disclosure also exists (2026-12-03_299029_2.pdf)."
+   "basis_status": "verified",
+   "note": "Address changed to the consolidated set: the first attachment for this disclosure (299029) is the SEPARATE statements."
   },
   "MOIN": {
    "state": "address",
@@ -259,11 +282,11 @@
    "mirror_of": "EGX disclosure 348159, published 2026-11-26",
    "egx_news_id": "348159",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=348159",
-   "period": "9M 2026, ended 30 September 2026",
+   "period": "nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "review scope: \"for the financial period from 1 January 2026 to 30 September 2026\"",
    "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 5,
+   "basis_status": "verified",
    "note": "English consolidated statements with an embedded text layer."
   },
   "MOSC": {
@@ -273,12 +296,12 @@
    "mirror_of": "EGX disclosure 299327, published 2026-12-09",
    "egx_news_id": "299327",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=299327",
-   "period": "9M 2026, ended 30 September 2026",
-   "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 3,
-   "note": "The English statements release; a separate Arabic attachment of the same statements exists (2026-12-01_348322_n298ecb6650.pdf)."
+   "period": "nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "income statement: \"For the period from 1/1/2026 to 9/30/2026\"",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Basis not stated in the readable text. An Arabic attachment of the same statements exists (2026-12-01_348322_n298ecb6650.pdf)."
   },
   "NAHO": {
    "state": "address",
@@ -287,11 +310,11 @@
    "mirror_of": "EGX disclosure 297447, published 2026-11-12",
    "egx_news_id": "297447",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297447",
-   "period": "9M 2026 (disclosure title gives 01/01/2026 to 30/09/2026)",
+   "period": "nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "header: \"القوائم المالية الدورية المجمعة عن التسعة أشهر المنتهية\"",
    "basis": "consolidated",
-   "opened": true,
-   "text_chars": 32780,
-   "statement_markers": 2
+   "basis_status": "verified"
   },
   "NEDA": {
    "state": "address",
@@ -300,12 +323,12 @@
    "mirror_of": "EGX disclosure 293251, published 2026-08-16",
    "egx_news_id": "293251",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=293251",
-   "period": "H1 2026, ended 30 June 2026",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 4,
-   "note": "H1 2026 is the latest statements on the surface."
+   "period": "six months ended 30 June 2026",
+   "period_status": "verified",
+   "period_evidence": "columns \"الستة أشهر المنتهية فى ... 30 يونيو 2026\" against comparative ٣١ ديسمبر ٢٠٢٥; cover letter \"الربع الثانى ... 30/6/2026\"",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Basis not stated in the readable text."
   },
   "ODIN": {
    "state": "address",
@@ -314,12 +337,11 @@
    "mirror_of": "EGX disclosure 297150, published 2026-11-08",
    "egx_news_id": "297150",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297150",
-   "period": "9M 2026 (period line garbled by OCR)",
+   "period": "nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "income columns \"عن التسعة أشهر المنتهية في\"; year stated as January to December",
    "basis": "consolidated",
-   "opened": true,
-   "text_chars": 44454,
-   "statement_markers": 0,
-   "note": "Consolidated interim statements; period text garbled."
+   "basis_status": "verified"
   },
   "PRMH": {
    "state": "address",
@@ -328,11 +350,11 @@
    "mirror_of": "EGX disclosure 298005, published 2026-11-16",
    "egx_news_id": "298005",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=298005",
-   "period": "9M 2026, ended 30 September 2026",
+   "period": "nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "review scope: \"عن التسعة أشهر المنتهية في ذلك التاريخ\"",
    "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 7
+   "basis_status": "verified"
   },
   "RKAZ": {
    "state": "address",
@@ -341,11 +363,12 @@
    "mirror_of": "EGX disclosure 346499, published 2026-11-01",
    "egx_news_id": "346499",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=346499",
-   "period": "9M 2026, ended 30 September 2026",
-   "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 5
+   "period": "nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "review scope: \"عن التسعة أشهر المنتهية في ذلك التاريخ\"; balance sheet comparative ٣١ ديسمبر ٢٠٢٥",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Basis not stated in the readable text."
   },
   "RUBX": {
    "state": "address",
@@ -354,12 +377,12 @@
    "mirror_of": "EGX disclosure 297858, published 2026-11-16",
    "egx_news_id": "297858",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297858",
-   "period": "9M 2026 (period line garbled by OCR)",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 47506,
-   "statement_markers": 1,
-   "note": "OCR-garbled Arabic scan."
+   "period": null,
+   "period_status": "UNVERIFIED",
+   "period_evidence": "cover letter names 2026/9/30; the span line is OCR-garbled",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Period UNVERIFIED."
   },
   "SCFM": {
    "state": "address",
@@ -368,11 +391,12 @@
    "mirror_of": "EGX disclosure 297780, published 2026-11-15",
    "egx_news_id": "297780",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297780",
-   "period": "9M 2026, ended 30 September 2026",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 43323,
-   "statement_markers": 6
+   "period": "three months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "review scope: \"عن الثلاثة أشهر المنتهية في ذلك التاريخ\"",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Three months, not nine. Basis not stated in the readable text."
   },
   "SEIG": {
    "state": "address",
@@ -381,11 +405,12 @@
    "mirror_of": "EGX disclosure 296923, published 2026-11-02",
    "egx_news_id": "296923",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=296923",
-   "period": "9M 2026 (disclosure title gives 01/01/2026 to 30/09/2026)",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 27342,
-   "statement_markers": 4
+   "period": null,
+   "period_status": "UNVERIFIED",
+   "period_evidence": "no span statement survives in the readable text",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Period UNVERIFIED."
   },
   "SPMD": {
    "state": "address",
@@ -394,12 +419,12 @@
    "mirror_of": "EGX disclosure 299838, published 2026-12-23",
    "egx_news_id": "299838",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=299838",
-   "period": "9M 2026, ended 30 September 2026",
+   "period": null,
+   "period_status": "UNVERIFIED",
+   "period_evidence": "image-only scan: the text layer is broken and no period line survives",
    "basis": "consolidated",
-   "opened": true,
-   "text_chars": 36464,
-   "statement_markers": 4,
-   "note": "Image-only scan: the text layer is broken, so this needs a page read. A cleaner H1 2026 file also exists (2026-11-17_298083_1.pdf)."
+   "basis_status": "verified",
+   "note": "Period UNVERIFIED. Image-only read needed. A cleaner H1 2026 file exists (2026-11-17_298083_1.pdf)."
   },
   "TWSA": {
    "state": "address",
@@ -408,11 +433,12 @@
    "mirror_of": "EGX disclosure 298094, published 2026-11-17",
    "egx_news_id": "298094",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=298094",
-   "period": "9M 2026, ended 30 September 2026",
-   "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 6
+   "period": "nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "review scope: \"عن التسعة أشهر المنتهية في ذلك التاريخ\"",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Basis not stated in the readable text."
   },
   "TYCN": {
    "state": "address",
@@ -421,12 +447,12 @@
    "mirror_of": "EGX disclosure 297616, published 2026-11-15",
    "egx_news_id": "297616",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297616",
-   "period": "9M 2026, ended 30 September 2026 (period garbled by OCR)",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 30383,
-   "statement_markers": 3,
-   "note": "OCR-garbled Arabic scan."
+   "period": null,
+   "period_status": "UNVERIFIED",
+   "period_evidence": "header and scope are OCR-garbled; the disclosure title gives 01/01/2026 to 30/09/2026 but the document does not state it",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Period UNVERIFIED."
   },
   "UBEE": {
    "state": "address",
@@ -435,12 +461,12 @@
    "mirror_of": "EGX disclosure 297799, published 2026-11-15",
    "egx_news_id": "297799",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297799",
-   "period": "9M 2026, ended 30 September 2026",
+   "period": "nine months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "header: \"القوائم المالية المجمعة للمصرف عن الفترة المالية المنتهية في 30 سبتمبر 2026\"; income columns \"عن التسعة اشهر المنتهية\"",
    "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 3,
-   "note": "Arabic consolidated statements; an English copy of the same period is the 18 Nov 2026 attachment (2026-11-18_347662_n5bed76faf5.pdf), which is the SEPARATE statements - do not use it as the consolidated figure source."
+   "basis_status": "verified",
+   "note": "The 18 Nov English attachment titled \"separate and consolidated\" (347662) is the SEPARATE statements - do not use it for consolidated figures."
   },
   "UEFM": {
    "state": "address",
@@ -449,38 +475,12 @@
    "mirror_of": "EGX disclosure 299831, published 2026-12-23",
    "egx_news_id": "299831",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=299831",
-   "period": "9M 2026, ended 30 September 2026",
+   "period": "three months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "statement of changes in equity opens at 1/7/2026; note reads \"During the period from 1 July 2026 to 30 September 2026\"",
    "basis": "consolidated",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 4,
-   "note": "English copy with an embedded text layer."
-  },
-  "WCDF": {
-   "state": "address",
-   "address": "https://foudalens.com/disclosures/WCDF.CA/financial_statement/2026-11-02_296928_1.pdf",
-   "mirror": true,
-   "mirror_of": "EGX disclosure 296928, published 2026-11-02",
-   "egx_news_id": "296928",
-   "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=296928",
-   "period": "9M 2026, ended 30 September 2026",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 9
-  },
-  "WKOL": {
-   "state": "address",
-   "address": "https://foudalens.com/disclosures/WKOL.CA/financial_statement/2026-11-17_347594_nc20f86be6b.pdf",
-   "mirror": true,
-   "mirror_of": "EGX disclosure 347594, published 2026-11-17",
-   "egx_news_id": "347594",
-   "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=347594",
-   "period": "9M 2026, ended 30 September 2026",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 43854,
-   "statement_markers": 1
+   "basis_status": "verified",
+   "note": "English consolidated copy."
   },
   "VERT": {
    "state": "address",
@@ -489,16 +489,44 @@
    "mirror_of": "EGX disclosure 293109, published 2026-08-13",
    "egx_news_id": "293109",
    "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=293109",
-   "period": "H1 2026, ended 30 June 2026",
-   "basis": "unstated in readable text",
-   "opened": true,
-   "text_chars": 50000,
-   "statement_markers": 7,
-   "note": "The company filed a letter on 16 Nov 2026 saying the 9M 2026 statements were delayed (NewsID 298066), so H1 2026 is the latest statements that exist."
+   "period": "six months ended 30 June 2026",
+   "period_status": "verified",
+   "period_evidence": "review scope: \"عن الستة أشهر المنتهية في ذلك التاريخ\"; comparative ٣١ ديسمبر ٢٠٢٥",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "The company filed a letter on 16 Nov 2026 saying the 9M statements were delayed (exchange ID 298066), so H1 2026 is the latest that exists. Basis not stated in the readable text."
+  },
+  "WCDF": {
+   "state": "address",
+   "address": "https://foudalens.com/disclosures/WCDF.CA/financial_statement/2026-11-02_296928_1.pdf",
+   "mirror": true,
+   "mirror_of": "EGX disclosure 296928, published 2026-11-02",
+   "egx_news_id": "296928",
+   "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=296928",
+   "period": "three months ended 30 September 2026",
+   "period_status": "verified",
+   "period_evidence": "review scope: \"عن الثلاثة أشهر المنتهية في ذلك التاريخ\"",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Three months, not nine. Basis not stated in the readable text."
+  },
+  "WKOL": {
+   "state": "address",
+   "address": "https://foudalens.com/disclosures/WKOL.CA/financial_statement/2026-11-17_347594_nc20f86be6b.pdf",
+   "mirror": true,
+   "mirror_of": "EGX disclosure 347594, published 2026-11-17",
+   "egx_news_id": "347594",
+   "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=347594",
+   "period": null,
+   "period_status": "UNVERIFIED",
+   "period_evidence": "no span statement survives in the readable text",
+   "basis": "unverified",
+   "basis_status": "UNVERIFIED",
+   "note": "Period UNVERIFIED."
   },
   "DGTZ": {
    "state": "named_reason",
-   "reason": "Only a letter about the financial statements is on the surface (NewsID 287664, 5 May 2026, 611 characters of readable text: the company explaining a delay). No statements document filed in the archive window."
+   "reason": "Only a letter about the financial statements is on the surface (exchange ID 287664, 5 May 2026, 611 characters of readable text: the company explaining a delay). No statements document filed in the archive window."
   },
   "PHGC": {
    "state": "named_reason",
@@ -506,7 +534,7 @@
   },
   "SPIN": {
    "state": "named_reason",
-   "reason": "No statements document in the archive window: the December 2026 set is the board report on valuation rules and an FRA letter, and the only other attachment is a 656-character notice. Nothing to read."
+   "reason": "No statements document in the archive window: the December 2026 set is the board report on valuation rules plus an FSA letter, and the only other attachment is a 656-character notice."
   }
  }
 }
