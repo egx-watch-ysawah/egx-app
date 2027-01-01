@@ -31,6 +31,8 @@ SUITES = [
     'test_roce_names_agree',   # the card and the verdict writer accept the same ROCE input names, checked against each
                                # other because two lists in two languages drift (1 January 2027)
     'test_basis_source_quotes',  # every stated basis quotes a line that can be found on its own page, and a basis read from
+    'test_shard_adapter',    # a reader's shard is converted at the boundary, the join stays strict, and the capex guard
+                             # bites on a new figure carried without its ocf and capex (1 January 2027)
     'test_fcf_capex_sign',   # capex is the cash spent and free cash flow is ocf less capex, read off the record's own three
                              # fields: fifteen records once held a bracketed outflow as a negative capex, which adds instead of
                              # subtracting, and a build that cannot see it produces the next fifteen the same way (1 January 2027)

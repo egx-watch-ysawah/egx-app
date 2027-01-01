@@ -15,10 +15,22 @@ The failure message is the reader's own line, because it names the cause.
 Run: python3 test_fcf_capex_sign.py
 """
 import json
+import os
 import sys
 
-CR = 'fairvalue/capital_returns.json'
+# THE PATH IS OVERRIDABLE SO THE GUARD CAN BE MADE TO BITE ON PURPOSE (test_shard_adapter.py does exactly that): a check
+# that has never failed on a known-bad input is a claim, not a check.
+CR = os.environ.get('CR_PATH') or 'fairvalue/capital_returns.json'
 CAPEX_LINE = 'capex is the cash spent; the page\'s brackets are not the field\'s sign.'
+
+# THE FINDING THE OLD SKIP HID (main, 1 January 2027). A record with a numeric free cash flow and no ocf or capex is not
+# "nothing to check": it is the exact shape a reader produces when it holds the answer and not the working, and it is the
+# shape that would have arrived with 32 figures from a shard carrying no ocf and no capex. The card cannot print those
+# figures, so the data must not pretend it can. The population below is frozen at tonight's 63, which are already honest
+# on the card - each prints the sentence that says the two lines are not recorded. A code OUTSIDE this list that carries
+# a figure without its inputs FAILS the build, so the class cannot grow quietly; a code inside it that gains its inputs is
+# printed as ready to come out, because the list is meant to shrink to nothing and a baseline nobody prunes is a lie.
+NO_INPUTS_BASELINE = ('AALR', 'ADPC', 'ADRI', 'AFDI', 'AIDC', 'AIH', 'ALUM', 'AMII', 'AMPI', 'ARCC', 'AREH', 'ASPI', 'ATQA', 'BIGP', 'BINV', 'BQDC', 'BTFH', 'CANA', 'CEFM', 'CERA', 'CICH', 'CLHO', 'CNFN', 'COMI', 'COPR', 'COSG', 'CPCI', 'CPME', 'CRST', 'DSCW', 'EAST', 'EEII', 'EFIC', 'EFID', 'EFIH', 'EGAS', 'EGBE', 'EHDR', 'EPCO', 'FNAR', 'GBCO', 'GIHD', 'GRCA', 'HDBK', 'ICFC', 'IEEC', 'JUFO', 'MASR', 'OCDI', 'OIH', 'ORAS', 'ORHD', 'POUL', 'PRMH', 'RKAZ', 'RREI', 'RUBX', 'SCEM', 'SCFM', 'SCTS', 'SWDY', 'TMGH', 'UNIP')
 
 fails = 0
 
@@ -52,6 +64,7 @@ def main():
     negative = []
     broken = []
     carried = 0
+    no_inputs = []
     for code, rec in sorted(cr.items()):
         if not isinstance(rec, dict):
             continue
@@ -61,18 +74,28 @@ def main():
         carried += 1
         if capex is not None and capex < 0:
             negative.append((code, capex))
+        # A FIGURE WITHOUT ITS WORKING IS A FINDING, NOT A SKIP: it is counted here and named below.
+        if fcf is not None and (ocf is None or capex is None):
+            no_inputs.append(code)
         # the identity is checked where the record carries all three; where it carries two, the missing one is absent
         # rather than zero, so there is nothing to compare and it is counted as not carried instead of passing silently
         if ocf is not None and capex is not None and fcf is not None:
             tol = max(1.0, abs(ocf) * 1e-9)
             if abs(fcf - (ocf - capex)) > tol:
                 broken.append((code, ocf, capex, fcf, round(fcf - (ocf - capex), 2)))
+    new_no_inputs = [c for c in no_inputs if c not in NO_INPUTS_BASELINE]
+    ready = [c for c in NO_INPUTS_BASELINE if c not in no_inputs]
     report(not negative, 'no record holds a negative capex  ' + CAPEX_LINE,
            json.dumps(negative, ensure_ascii=False)[:900])
+    report(not new_no_inputs,
+           'no free cash flow outside the frozen baseline is carried without its ocf and capex  '
+           '(a figure the card cannot print is not a figure the data may claim)',
+           json.dumps(new_no_inputs, ensure_ascii=False)[:900])
     report(not broken, 'every free cash flow is its own ocf less its own capex  (code, ocf, capex, fcf, difference)',
            json.dumps(broken, ensure_ascii=False)[:900])
-    print('  %d record(s) carry a free-cash-flow figure; %d negative capex, %d that do not subtract'
-          % (carried, len(negative), len(broken)))
+    print('  %d record(s) carry a free-cash-flow figure; %d negative capex, %d that do not subtract, '
+          '%d with no ocf or capex (%d of them in the frozen baseline, %d ready to come out of it)'
+          % (carried, len(negative), len(broken), len(no_inputs), len(no_inputs) - len(new_no_inputs), len(ready)))
     print('\n%d failure(s)' % fails)
     return 1 if fails else 0
 
