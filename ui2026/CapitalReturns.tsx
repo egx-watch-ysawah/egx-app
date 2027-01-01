@@ -50,6 +50,7 @@ export type CapRec = {
   drawer_notes?: string[] | null;
 };
 
+let _cache: Promise<Record<string, CapRec>> | null = null;
 const one = (v: number) => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
 // ONE NUMBER, ONE STRING (main, 28 December 2026): the face and the card's own drawer printed 13.1 beside ١٣٫٠٧,
 // two strings for one figure, and the reader was left to do the rounding. A record that says how many decimals its
@@ -257,6 +258,19 @@ function VerdictChip({ rec, code }: { rec: CapRec; code?: string }) {
 // rendered - the drawer does not fill itself with prose this component made up.
 // The local Why() that held the unit line and the bar explanation is deleted (1 January 2027): nothing rendered it
 // after the arrow moved to ui2026/Why.tsx, so its two lines moved there rather than staying here unread.
+// THE LOADER THE DRAWER CALLS, RESTORED (1 January 2027, live outage). This was deleted as a "dead local Why()" in
+// dd32da648 and it was not dead: useCapitalReturns calls it on every card mount, and without it every stock page threw
+// ReferenceError: loadAll is not defined inside a React render, so the tree was torn down and the page came up blank on
+// the live site. Deleting a function and leaving its caller is a build that succeeds and a page that does not render.
+function loadAll(): Promise<Record<string, CapRec>> {
+  if (!_cache) {
+    _cache = fetch('fairvalue/capital_returns.json', { cache: 'no-store' })
+      .then(r => (r.ok ? r.json() : {}))
+      .then((j: any) => (j && typeof j === 'object' && j.rows && typeof j.rows === 'object' ? j.rows : (j || {})))
+      .catch(() => ({}));
+  }
+  return _cache;
+}
 export function useCapitalReturns(code: string): CapRec | null {
   const [rec, setRec] = React.useState<CapRec | null>(null);
   React.useEffect(() => {
