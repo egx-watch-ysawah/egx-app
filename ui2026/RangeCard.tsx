@@ -94,7 +94,14 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   // NO PERCENTAGE BEFORE THE GATE (main, 30 December 2026). The card printed a rate and then, in the same block, said a
   // rate needs thirty resolved signals - on a card holding fewer. Below the gate the count is the only number the card
   // has a right to print, so the rate is not computed and the sentence drops the parenthetical instead of leaving "()".
-  const sigRate = sigCounted > 0 && sigCounted >= sigMin ? Math.round((sigResolved / sigCounted) * 1000) / 10 : null;
+  // A HIT RATE WITH NO REFERENCE RATE IS NOT A MEASUREMENT, IT IS A VERDICT (main, 1 January 2027). This block printed
+  // 27% - 10 of 37 - with nothing beside it, and the test is strict: the stock must rise AND beat EGX30 over 5 sessions,
+  // so the base rate is the whole question. A reader takes 27% as "wrong three times in four"; the honest comparison is
+  // how often that test clears for anything. The reference needs an EGX30 session history, which the tree does not hold
+  // (egx30_level.json is a single snapshot), so the percentage comes off and the counts, the test sentence and the
+  // footnote stay. When the index history lands, this flag turns on and the card prints both numbers.
+  const SIG_REFERENCE_READY = false;
+  const sigRate = SIG_REFERENCE_READY && sigCounted > 0 && sigCounted >= sigMin ? Math.round((sigResolved / sigCounted) * 1000) / 10 : null;
   const sigRateTxt = sigRate == null ? '' : String(sigRate).replace(/\.0$/, '') + '%';
   const sigBlock = RC === undefined ? null : !rcHasCounts
     ? <p style={{ fontSize: 13, color: '#b4bac4', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>إشارات شرارة: لسه مفيش إشارات مسجلة.</p>
@@ -181,7 +188,7 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   const foot2 = <>{startLine}<p style={note}>سعر النطاق من <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" style={{ color: '#25b896' }}>TradingView</a>، إقفال {dmy(en[0].price_date)}.</p><p style={note}>مش توصية بشراء أو بيع.</p></>;
   const oneLine = <button type="button" aria-expanded={open} onClick={() => setOpen(v => !v)} style={{ width: '100%', minHeight: 48, display: 'flex', alignItems: 'center', gap: 10, background: 'transparent', border: 0, padding: 0, color: '#e6e9ee', font: 'inherit', cursor: 'pointer', textAlign: 'start' }}>
     <b style={{ fontSize: 17 }}>نتيجتنا</b>
-    <span style={{ flex: 1, fontSize: 13, color: '#b4bac4' }}><bdi dir="ltr">{nT}</bdi> سهم نطاقه اتسجل، {nR === 0 ? 'ولسه مفيش ولا سهم منهم عدّى عليه 20 جلسة' : <>واتحسم <bdi dir="ltr">{nR}</bdi> منهم بعد 20 جلسة</>}{rcOk ? <> · اتقيّمنا <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة، <bdi dir="ltr">{T(sigResolved)}</bdi> منهم طلعت صح ({sigRateTxt}) <span style={{ color: '#a5aab2', whiteSpace: 'nowrap' }}>({rcSession ? 'آخر جلسة ' + rcSession + ' · ' : ''}آخر تحديث {rcAsOf})</span></> : null}</span>
+    <span style={{ flex: 1, fontSize: 13, color: '#b4bac4' }}><bdi dir="ltr">{nT}</bdi> سهم نطاقه اتسجل، {nR === 0 ? 'ولسه مفيش ولا سهم منهم عدّى عليه 20 جلسة' : <>واتحسم <bdi dir="ltr">{nR}</bdi> منهم بعد 20 جلسة</>}{rcOk ? <> · اتقيّمنا <bdi dir="ltr">{T(sigCounted)}</bdi> إشارة، <bdi dir="ltr">{T(sigResolved)}</bdi> منهم طلعت صح{sigRateTxt ? <> (<bdi dir="ltr">{sigRateTxt}</bdi>)</> : null} <span style={{ color: '#a5aab2', whiteSpace: 'nowrap' }}>({rcSession ? 'آخر جلسة ' + rcSession + ' · ' : ''}آخر تحديث {rcAsOf})</span></> : null}</span>
     <span aria-hidden="true" style={{ color: '#25b896', fontSize: 16 }}>{open ? '⌃' : '⌄'}</span></button>;
   return <section style={{ ...card, padding: open ? card.padding : '4px 14px' }} aria-label="نتيجتنا">
     {!open ? oneLine : <>
