@@ -62,6 +62,8 @@ export const ROCE_PILOT: Set<string> = new Set(['COMI', 'ACAP']);
 // addition: GRCA's record knew the basis was mixed while this line told the reader it was not recorded, which is the card
 // stating something untrue. The words are the ones already on that card - its refusal sentence opens «الأساس مختلف بين
 // طرفي المتوسط» - so the line catches up to the vocabulary rather than inventing one.
+export const SINGLE_SET_AR = 'قوائم واحدة';
+export const SINGLE_SET_NOTE = 'الملف فيه مجموعة واحدة من القوائم، ومفيش عليها وصف في أي مكان: مش مكتوب «مجمعة» ولا «مستقلة» لا على الغلاف، ولا على قائمة المركز المالي، ولا على قائمة التدفقات النقدية، ولا في تقرير المراجع. يعني المستند نفسه ما حددش أساس، وده وصف للمستند مش نقص في سجلنا.';
 export function basisAr(b?: string): string {
   const s = String(b || '').trim().toLowerCase();
   if (s === 'consolidated') return 'مجمع';
@@ -461,6 +463,20 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
           <small className="cr-cap" data-basis={basisAr((rec as any).basis) ? 'stated' : 'not-recorded'}>
             {basisAr((rec as any).basis) ? 'الأساس: ' + basisAr((rec as any).basis) + '.' : 'الأساس مش مسجل.'}
           </small>
+          {/* THE CHIP IS SHORT BECAUSE A CHIP HAS TO BE, SO ITS EXPANSION CARRIES THE FACT (main, 1 January 2027).
+              «قوائم واحدة» cannot fit the reason, and every shorter word either collides with the unrecorded state or
+              reads as one statement rather than one set. A reader who opens this must come away knowing the filing does
+              not say - not that we could not find out - so the sentence names the four places it was looked for and ends
+              by saying this is a property of the document. It opens the way the card's other explanations open: the same
+              details/summary with the same chevron, in the drawer body, not a title attribute, because he reads on a phone. */}
+          {basisAr((rec as any).basis) === SINGLE_SET_AR ? (
+            <details className="cr-arrow" data-arrow="basis" data-drawer-basis-state="single set">
+              <summary aria-label="اشرحلي"><i className="cr-chev" aria-hidden="true" /></summary>
+              <div className="cr-arrow-b">
+                <p data-drawer-basis="1">{SINGLE_SET_NOTE}</p>
+              </div>
+            </details>
+          ) : null}
         </div>
       ) : null}
       {fcf ? (

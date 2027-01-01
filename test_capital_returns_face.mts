@@ -31,6 +31,21 @@ t('C4 a record with no prior at all says there is no prior recorded, and no comp
   noprior.includes('مفيش رقم قبل مسجل، فمفيش مقارنة') && !noprior.includes('الفترة المقارنة'), noprior.slice(0, 240));
 t('C7 neither sentence explains itself with a source the reader cannot see', !adci.includes('بحسب السجل') && !noprior.includes('في السجل'));
 
+// THE CHIP IS SHORT BECAUSE A CHIP HAS TO BE, AND THE DRAWER CARRIES THE FACT (main, 1 January 2027): «قوائم واحدة» says
+// the state and cannot say why, so a reader who opens it must learn that the filing names no perimeter anywhere - cover,
+// balance sheet, cash flow, auditor's report - and that this is a property of the document, not a gap in our record.
+const single = text({ ...base, basis: 'single set' });
+t('S1 a single-set record opens a drawer under the basis line',
+  single.includes('الملف فيه مجموعة واحدة من القوائم') && single.includes('مش نقص في سجلنا'), single.slice(0, 200));
+t('S2 and the chip itself stays the short word', single.includes('الأساس: قوائم واحدة.'), single.slice(0, 200));
+t('S3 a consolidated record does not open that drawer',
+  !text({ ...base, basis: 'consolidated' }).includes('الملف فيه مجموعة واحدة من القوائم'));
+t('S4 and neither does a record with no basis',
+  !text({ ...base }).includes('الملف فيه مجموعة واحدة من القوائم'));
+const htmlSingle = R.renderToStaticMarkup(React.createElement(C.CapitalReturns, { code: 'TEST', rec: { ...base, basis: 'single set' } }));
+t('S5 the drawer is the same details/summary the card already uses, with its own data marker',
+  /<details[^>]*data-arrow="basis"/.test(htmlSingle) && /data-drawer-basis="1"/.test(htmlSingle), htmlSingle.slice(-400));
+
 const withprior = text({ ...base, roce: { value: 5.88, prior: 4.2, numerator: 5880000, base: 100000000 } });
 t('C5 a record that carries a prior prints the prior chip', withprior.includes('قبل') && withprior.includes('4.20%'), withprior.slice(0, 200));
 t('C6 and does not print a comparison sentence beside it either', !withprior.includes('الفترة المقارنة'));
