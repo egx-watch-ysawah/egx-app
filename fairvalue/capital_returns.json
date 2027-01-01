@@ -4346,7 +4346,11 @@
    "source_url_provenance": null,
    "pdf_sha256": "b30db7020347c3a815d85020fdb7d2bef9ec13e8ded1c40633ec4cfa57ca180a",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "STANDALONE - notes sentence at the foot of the balance-sheet page: \"الإيضاحات المرفقة من (1) إلى (28) جزءاً لا يتجزأ من هذه القوائم المالية المستقلة وتقرأ معها\" - المستقلة means separate, so the statement is standalone"
+   },
    "roce_definition_note": null,
    "denom_proof": {
     "state": "owed",
@@ -4382,7 +4386,8 @@
    "ocf": 9483727,
    "capex": 16715
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "basis": "standalone"
  },
  "INEG": {
   "status": "computed",
@@ -4831,7 +4836,11 @@
    "source_url_provenance": null,
    "pdf_sha256": "c56ed1fa9836f27451afd24cb3e2e243bfdcee9d9a0a01572f0e3a28682a9595",
    "text_sha256": null,
-   "basis_source": null,
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "STANDALONE - notes sentence at the foot of the balance-sheet page: \"الإيضاحات المرفقة من رقم (1) إلى رقم (19) جزءاً لا يتجزأ من القوائم المالية الدورية المستقلة وتقرأ معها\" - المستقلة means separate"
+   },
    "roce_definition_note": null,
    "denom_proof": {
     "state": "proved",
@@ -4860,7 +4869,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP thousands"
+  "unit": "EGP thousands",
+  "basis": "standalone"
  },
  "RAYA": {
   "status": "computed",
@@ -5347,5 +5357,51 @@
   ],
   "warning_ar": "",
   "ratio_precision": 2
+ },
+ "MFPC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest_r3.json",
+   "code": "MFPC",
+   "read_at": "2027-01-01",
+   "joined_at": "2027-01-01T19:03:31",
+   "read_method": "rendered the statement pages to images at 200-400dpi and read the figures off the page; pdftotext -layout used only to locate the page, never to take a number",
+   "source_url": "https://foudalens.com/disclosures/MFPC.CA/financial_statement/2026-10-07_295705_1.pdf",
+   "source_url_provenance": null,
+   "pdf_sha256": "7f5529b262803cf8379610234470bd7119ac380be2bb7a40e63b6e2101ae8d72",
+   "text_sha256": null,
+   "basis_source": null,
+   "roce_definition_note": null,
+   "denom_proof": {
+    "state": "owed",
+    "evidence": "arithmetic comparison against the current-column total assets not yet done",
+    "date": null,
+    "basis": null,
+    "basis_note": "no positive statement of the basis found in either place: the title reads \"قائمة المركز المالي في\" with no المجمعة or المستقلة, and the notes sentence states none either",
+    "basis_inference": "standalone",
+    "basis_inference_note": "standalone, inferred - the test WAS RUN: the balance sheet has no non-controlling-interest line and no NCI column - the equity section runs from issued capital to total equity and straight into non-current liabilities"
+   },
+   "value_converted": null,
+   "converted_from": null,
+   "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
+   "base_convention": "average"
+  },
+  "period": "2026-09-30",
+  "period_ar": "9M 2026",
+  "statement_source": "https://foudalens.com/disclosures/MFPC.CA/financial_statement/2026-10-07_295705_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 22.51,
+   "reason_ar": "",
+   "base": 55428243228.0
+  },
+  "fcf": {
+   "value": 6167890305,
+   "prior": null,
+   "reason_ar": "",
+   "ocf": 8971300789,
+   "capex": 2803410484
+  },
+  "unit": "EGP"
  }
 }

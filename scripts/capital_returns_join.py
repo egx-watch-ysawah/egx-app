@@ -242,6 +242,17 @@ def record_unit(rec, entry):
     return (str(y.get('unit')).strip() if y.get('unit') else None)
 
 
+# ONE BASIS, ONE WORD (main, 1 January 2027). A reader that says «separate» and a card that says «standalone» are naming the
+# same statements, and a comparison that treats them as a disagreement reports a vocabulary difference as a finding. The
+# card's vocabulary is the one that counts, because the card is what a reader compares on.
+BASIS_WORDS = {'separate': 'standalone', 'separate interim': 'standalone', 'separate financial statements': 'standalone',
+               'consolidated': 'consolidated', 'consolidated interim': 'consolidated', 'standalone': 'standalone', 'mixed': 'mixed'}
+
+
+def basis_word(b):
+    return BASIS_WORDS.get(str(b or '').strip().lower(), str(b or '').strip().lower())
+
+
 def document_of_record(rec):
     """The document a record's figures came from: its source_url, or the statement_source it was filled from."""
     if not isinstance(rec, dict):
@@ -468,6 +479,30 @@ def main():
                     rec['fcf']['ocf'] = _rf['ocf']
                     rec['fcf']['capex'] = _rf['capex']
                     filled_list.append({'code': code, 'manifest': mpath, 'limb': 'fcf_work'})
+            # A BASIS THE READER RECORDED IS NOT LOST BECAUSE THE RECORD ALREADY EXISTED (main, 1 January 2027). This path
+            # never wrote a basis - only the create path did - so every reader note on a record that already existed was
+            # dropped in silence: five of them in one night, each one evidence sitting in the tree that the record was the
+            # only place it never reached. It now carries the basis across when the record has none, with the reader's quote
+            # beside it, and when the record carries a DIFFERENT basis that is a disagreement to report rather than an
+            # overwrite - a card and its reader naming two bases is exactly what the whole basis line exists to expose.
+            if not _unverified and basis and _dmatch:
+                _cur_basis = str(rec.get('basis') or '').strip()
+                _bs = entry.get('basis_source')
+                if _bs is None and entry.get('basis_note'):
+                    _bs = {'state': 'read', 'field': 'basis_note', 'quote': str(entry['basis_note'])}
+                if not _cur_basis:
+                    if _bs is None:
+                        held.append({'code': code, 'manifest': mpath,
+                                     'why': 'the reader names a basis but no line to quote, so the card would state a basis with no evidence'})
+                    else:
+                        rec['basis'] = basis_word(basis)
+                        rec.setdefault('source', {})['basis_source'] = _bs
+                        filled_list.append({'code': code, 'manifest': mpath, 'limb': 'basis'})
+                elif _cur_basis.lower() != basis_word(basis):
+                    findings.append({'code': code, 'manifest': mpath, 'why': 'the record and the reader disagree on the basis',
+                                     'limb': 'basis', 'record_basis': _cur_basis, 'reader_basis': basis,
+                                     'record_source': rec.get('statement_source') or (rec.get('source') or {}).get('source_url'),
+                                     'reader_source': entry.get('source_url')})
             # A PERIOD THAT IS A RANGE IS NOT WHAT A CARD PRINTS (main, 1 January 2027): GRCA's year ends 31 March and MHOT is
             # a three-month interim, so their period is a range - but the card prints the period it is given, and
             # "2026-04-01/2026-09-30" is a machine value on a reader's page. The label goes on the record and the range stays

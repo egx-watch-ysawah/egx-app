@@ -67,7 +67,14 @@ def main():
                            'roce': {'value': 3.0, 'reason_ar': ''}},
                 'SAMEDOC': {'status': 'computed', 'basis': 'consolidated',
                             'source': {'manifest': 'fairvalue/m.json', 'source_url': 'https://example.invalid/SAMEDOC.pdf'},
-                            'roce': {'value': 4.0, 'reason_ar': ''}}}
+                            'roce': {'value': 4.0, 'reason_ar': ''}},
+                # A BASIS THE READER RECORDED IS NOT LOST BECAUSE THE RECORD ALREADY EXISTED (main, 1 January 2027)
+                'FILLBASIS': {'status': 'computed',
+                              'source': {'manifest': 'fairvalue/m.json', 'source_url': 'https://example.invalid/FILLBASIS.pdf'},
+                              'roce': {'value': 6.0, 'reason_ar': ''}},
+                'KEEPBASIS': {'status': 'computed', 'basis': 'standalone',
+                              'source': {'manifest': 'fairvalue/m.json', 'source_url': 'https://example.invalid/KEEPBASIS.pdf'},
+                              'roce': {'value': 7.0, 'reason_ar': ''}}}
         json.dump(recs, open(os.path.join(root, 'fairvalue/capital_returns.json'), 'w', encoding='utf-8'))
         m = {
             'NEWONE': base_entry('NEWONE'),
@@ -80,6 +87,9 @@ def main():
                                                                           'local_path': '/tmp/PAIR.pdf'}}),
             'MISDOC': base_entry('MISDOC'),
             'SAMEDOC': base_entry('SAMEDOC'),
+            'FILLBASIS': base_entry('FILLBASIS', basis='consolidated',
+                                    basis_note='the statement titles read المجمعة on every page'),
+            'KEEPBASIS': base_entry('KEEPBASIS', basis='consolidated'),
         }
         m['NOUNIT']['yield'] = dict(m['NOUNIT']['yield']); m['NOUNIT']['yield']['unit'] = None
         m['CARRIED']['yield'] = dict(m['CARRIED']['yield']); m['CARRIED']['yield']['roce_note'] = "not this reader's record"
@@ -115,6 +125,16 @@ def main():
         report('base' not in after['WITHME']['roce'] and after['WITHME'].get('source', {}).get('withdrawn_at'),
                'the withdrawn record keeps its value and loses its proof', json.dumps(after['WITHME']))
         report('numerator' in after['FILLME']['roce'], 'the filled record now carries its work', json.dumps(after['FILLME']))
+        report(any(x['code'] == 'FILLBASIS' and x.get('limb') == 'basis' for x in f.get('filled', [])),
+               'a basis the reader recorded reaches a record that had none', out[-400:])
+        _fb = after.get('FILLBASIS') or {}
+        report(_fb.get('basis') == 'consolidated' and isinstance((_fb.get('source') or {}).get('basis_source'), dict)
+               and 'المجمعة' in str((_fb.get('source') or {}).get('basis_source', {}).get('quote', '')),
+               'the filled basis carries the reader\'s line beside it', json.dumps(_fb, ensure_ascii=False)[:300])
+        report(any(x['code'] == 'KEEPBASIS' and x.get('limb') == 'basis' for x in f.get('findings', [])),
+               'a record whose basis differs from the reader\'s is a finding, not an overwrite', out[-400:])
+        report((after.get('KEEPBASIS') or {}).get('basis') == 'standalone',
+               'the disagreeing record keeps its own basis', json.dumps(after.get('KEEPBASIS'), ensure_ascii=False)[:200])
         report('MISDOC' in codes('unattributed'),
                'an entry naming a different document does not attribute its basis to the record', out[-400:])
         report(after['MISDOC'].get('basis') == 'standalone',

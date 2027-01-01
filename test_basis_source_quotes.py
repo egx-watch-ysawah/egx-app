@@ -47,10 +47,19 @@ def reader_notes(code):
             d = json.load(open(m, encoding='utf-8'))
         except Exception:
             continue
-        entries = d.get('entries') if isinstance(d.get('entries'), dict) else d
-        if not isinstance(entries, dict):
-            continue
-        e = entries.get(code)
+        # a manifest is shaped more than one way - a flat code map, an `entries` map, an `entries` list, a `codes` list - and
+        # a reader note that lives in the shape this function does not know is a note this suite silently ignores, which is
+        # how ICID's and OIH's basis notes were invisible to the first version of this check.
+        cands = []
+        for key in ('entries', 'codes', 'records'):
+            v = d.get(key)
+            if isinstance(v, dict):
+                cands.append(v.get(code))
+            elif isinstance(v, list):
+                cands.extend(x for x in v if isinstance(x, dict) and x.get('code') == code)
+        if isinstance(d, dict) and isinstance(d.get(code), dict):
+            cands.append(d.get(code))
+        e = next((x for x in cands if isinstance(x, dict)), None)
         if not isinstance(e, dict):
             continue
 

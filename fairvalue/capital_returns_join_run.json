@@ -6,23 +6,31 @@
    "entries": 43
   },
   {
-   "path": "fairvalue/statement_reader_manifest_shard2.json",
-   "sha256": "eb34d44f903c822a1d7a32efdafe5b6e0fcc6cb6a5dfb333db66cff5eabd6c16",
-   "entries": 23
+   "path": "fairvalue/statement_reader_manifest_r1.json",
+   "sha256": "342f3a3ac7092d25c867adbacdc20065b3ac6179bdb93aa6cfd8ab60d6d21845",
+   "entries": 50
   },
   {
    "path": "fairvalue/statement_reader_manifest_r3.json",
    "sha256": "bdc8f09e13e6a57fc51e6ca083ca49d52e06bf50b07007fcef7b6e70acd1007f",
    "entries": 33
+  },
+  {
+   "path": "fairvalue/statement_reader_manifest_shard2.json",
+   "sha256": "eb34d44f903c822a1d7a32efdafe5b6e0fcc6cb6a5dfb333db66cff5eabd6c16",
+   "entries": 23
   }
  ],
  "counts": {
-  "created": 0,
-  "findings": 16,
-  "malformed": 12,
-  "refused": 20,
-  "filled": 0,
-  "withdrawn": 0
+  "created": 1,
+  "findings": 59,
+  "malformed": 19,
+  "refused": 19,
+  "filled": 2,
+  "withdrawn": 0,
+  "basis_no_document": 1,
+  "unattributed": 2,
+  "other_filings": 4
  },
  "dry_run": false
 }
