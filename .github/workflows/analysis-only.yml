@@ -73,7 +73,15 @@ jobs:
           python3 scripts/card_status_gen.py . --write
           # computed_for must EQUAL the session being published, not merely be present: a card_status dated to another
           # session is the stale-gate fault the equality existed to catch (independent review, 18 Dec 2026).
-          python3 -c "import json,sys;d=json.load(open('fairvalue/card_status.json',encoding='utf8'));assert d.get('computed_for')=='$S','computed_for %r is not the session %r'%(d.get('computed_for'),'$S');assert d.get('rows') and d.get('counts'),'no rows or counts';print('card_status: computed_for %s, %d rows, counts %s'%(d['computed_for'],len(d['rows']),json.dumps(d['counts'],sort_keys=True)))" && rm -f /tmp/card_status_unsound || echo "::error::card_status.json is not sound for session $S; it is kept out of the data commit and 4z3g fails the run"
+          python3 -c "import json,sys;d=json.load(open('fairvalue/card_status.json',encoding='utf8'));assert d.get('computed_for')=='$S','computed_for %r is not the session %r'%(d.get('computed_for'),'$S');assert d.get('rows') and d.get('counts'),'no rows or counts';print('card_status: computed_for %s, %d rows, counts %s'%(d['computed_for'],len(d['rows']),json.dumps(d['counts'],sort_keys=True)))"
+          # THE rm IS NOT PART OF THE TEST (main, 1 January 2027). `... && rm -f X || echo ::error::` fires the annotation when
+          # the rm fails too, so a sound card_status is reported unsound because a temp file could not be deleted - a red light
+          # for the wrong reason, which is what made caller-check unreadable for a week. The test decides; the rm cleans up.
+          if [ $? -eq 0 ]; then
+            rm -f /tmp/card_status_unsound
+          else
+            echo "::error::card_status.json is not sound for session $S; it is kept out of the data commit and 4z3g fails the run"
+          fi
 
       - name: 5. Ranges, pb cards, slim, multiples
         if: ${{ !cancelled() && steps.guard.outputs.analysis_only == 'true' }}
