@@ -35,7 +35,9 @@ PRODUCT = re.compile(r'\(\s*([\d,]+(?:\.\d+)?)\s*ضرب\s*([\d,]+(?:\.\d+)?)\s*�
 # THE WIDER SHAPE, WHICH IS MOST OF THEM: «... حوالي 7.9 مرة الربح» or «حوالي 2.7 مرة القيمة الدفترية». The multiple is
 # the price divided by a base, and the base is either the card's EPS or a book value per share the sentence itself prints.
 ANY_MULT = re.compile(r'حوالي\s*([\d,]+(?:\.\d+)?)\s*مرة')
-BVPS_IN_LINE = re.compile(r'القيمة\s*الدفتري(?:ة|ه)\s*للسهم\s*([\d,]+(?:\.\d+)?)')
+# THE BOOK VALUE IS PRINTED TWO WAYS: «القيمة الدفترية للسهم 0.5377» and «القيمة الدفترية 64.89». Requiring the
+# «للسهم» turned eighteen book multiples into "no base found" when the base was printed right after the multiple.
+BVPS_IN_LINE = re.compile(r'القيمة\s*الدفتري(?:ة|ه)(?:\s*للسهم)?\s*([\d,]+(?:\.\d+)?)')
 
 
 def num(s):
@@ -173,7 +175,12 @@ def main():
                 if base and price:
                     seen['mult_checked'] += 1
                     should = price / base
-                    if abs(printed - should) / should > TOL:
+                    # A MULTIPLE IS COMPARED AT THE PRECISION IT PRINTS. 4.7 against 4.748 is a truncation of the same
+                    # number, not a defect; 13.2 against 13.78 is 4% out and is. So the tolerance is the larger of 1% and
+                    # half a unit in the last place the sentence printed.
+                    dec = len(m_any.group(1).split('.')[1]) if '.' in m_any.group(1) else 0
+                    tol = max(TOL, (0.5 * 10 ** -dec) / printed)
+                    if abs(printed - should) / should > tol:
                         findings.append((code, i, 'multiple %g printed, %.2f is %g / %g' % (printed, should, price, base)))
                 else:
                     seen['mult_no_base'] += 1
