@@ -37,11 +37,37 @@ PRODUCT = re.compile(r'\(\s*([\d,]+(?:\.\d+)?)\s*ضرب\s*([\d,]+(?:\.\d+)?)\s*�
 ANY_MULT = re.compile(r'حوالي\s*([\d,]+(?:\.\d+)?)\s*مرة')
 # THE BOOK VALUE IS PRINTED TWO WAYS: «القيمة الدفترية للسهم 0.5377» and «القيمة الدفترية 64.89». Requiring the
 # «للسهم» turned eighteen book multiples into "no base found" when the base was printed right after the multiple.
+DIVISION = re.compile(r'\s*\(\s*[\d,]+(?:\.\d+)?\s*على\s*[\d,]+(?:\.\d+)?')
 BVPS_IN_LINE = re.compile(r'القيمة\s*الدفتري(?:ة|ه)(?:\s*للسهم)?\s*([\d,]+(?:\.\d+)?)')
 
 
 def num(s):
     return float(s.replace(',', ''))
+
+
+
+def pair_base(line, m, eps):
+    """The base a multiple names, decided by the words right after it - the ONE rule both the check and the classifier use.
+
+    main, 1 January 2027: the checker and the --unpaired classifier each had their own copy of this, and after ten lines
+    were edited the classifier still called them unpaired because its copy lacked the checker's single-line fallback. A
+    tool that reports a bucket the tool beside it has already emptied is the same fault as a check that reports on its own
+    narrowness, so there is one function now and both paths call it.
+    """
+    tail = line[m.end():m.end() + 15]
+    single = len(ANY_MULT.findall(line)) == 1
+    if ('ربح' in tail or 'ربحية' in tail) and isinstance(eps, (int, float)) and eps:
+        return eps
+    if 'دفتري' in tail or ('دفتري' in line and single):
+        m_b = BVPS_IN_LINE.search(line)
+        if m_b:
+            return num(m_b.group(1))
+    # A SENTENCE THAT SHOWS ITS OWN DIVISION IS PAIRED (1 January 2027). Ten lines were edited to print «(0.2 على 0.0788
+    # القيمة الدفترية للسهم)» beside the multiple, and a checker that only looked for a cue word called them unpaired -
+    # it was reporting on the shape it expected rather than on the evidence in front of it.
+    if DIVISION.match(line[m.end():]):
+        return 'printed in the sentence'
+    return None
 
 
 def classify_unpaired():
@@ -79,14 +105,7 @@ def classify_unpaired():
             price = num(m_price.group(1)) if m_price else None
             for m_any in ANY_MULT.finditer(line):
                 printed = num(m_any.group(1))
-                tail = line[m_any.end():m_any.end() + 15]
-                paired = None
-                if ('ربح' in tail or 'ربحية' in tail) and isinstance(eps, (int, float)) and eps:
-                    paired = eps
-                elif 'دفتري' in tail:
-                    m_b = BVPS_IN_LINE.search(line)
-                    if m_b:
-                        paired = num(m_b.group(1))
+                paired = pair_base(line, m_any, eps)
                 if paired or not price:
                     continue
                 cands = [('card line (book value)', card_bvps), ('card line (EPS)', card_eps),
@@ -160,18 +179,12 @@ def main():
             for m_any in ANY_MULT.finditer(line):
                 seen['mult'] += 1
                 printed = num(m_any.group(1))
-                tail = line[m_any.end():m_any.end() + 15]
-                head = line[max(0, m_any.start() - 40):m_any.start()]
-                base = None
-                single = len(ANY_MULT.findall(line)) == 1
-                # THE WORDS RIGHT AFTER THE MULTIPLE DECIDE, and profit is checked before book: a line that prints a P/E
-                # and then a book multiple mentions both, so the line-level cue only decides when there is one multiple.
-                if ('ربح' in tail or 'ربحية' in tail) and isinstance(eps, (int, float)) and eps:
-                    base = eps
-                elif 'دفتري' in tail or ('دفتري' in line and single):
-                    m_b = BVPS_IN_LINE.search(line)
-                    if m_b:
-                        base = num(m_b.group(1))
+                base = pair_base(line, m_any, eps)
+                if isinstance(base, str):
+                    # the sentence shows its own division; there is nothing further to compute, and dividing by the
+                    # sentinel was a crash on the first run of this rule
+                    seen['mult_checked'] += 1
+                    continue
                 if base and price:
                     seen['mult_checked'] += 1
                     should = price / base
