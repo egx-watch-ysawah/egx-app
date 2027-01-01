@@ -284,11 +284,15 @@ jobs:
           # weakened: it still fails when the committed slim is not what slim_regen makes of the committed inputs.
           T=$(mktemp -d)
           mkdir -p "$T/fairvalue" "$T/studies_rest/studies_rest" "$T/store"
-          git show HEAD:fairvalue/ranges.json > "$T/fairvalue/ranges.json"
-          git show HEAD:fairvalue/ranges_slim.json > "$T/fairvalue/ranges_slim.json"   # slim_regen reads the committed file as an input
+          # COMPARED AT THE RUN'S OWN COMMIT, NOT AT HEAD (main, 1 January 2027). On a scheduled or dispatched run the
+          # checkout is the branch tip at the moment the job started, which can be ahead of the commit the run is about;
+          # HEAD then measures a tree nobody asked about. $GITHUB_SHA is the commit this run is for, so the comparison is
+          # of that commit against itself.
+          git show "$GITHUB_SHA":fairvalue/ranges.json > "$T/fairvalue/ranges.json"
+          git show "$GITHUB_SHA":fairvalue/ranges_slim.json > "$T/fairvalue/ranges_slim.json"   # slim_regen reads the committed file as an input
           cp "$T/fairvalue/ranges_slim.json" "$T/committed_slim.json"                        # the copy we hold it to
-          git archive HEAD studies_rest/studies_rest/pb | tar -x -C "$T"
-          git archive HEAD store | tar -x -C "$T"
+          git archive "$GITHUB_SHA" studies_rest/studies_rest/pb | tar -x -C "$T"
+          git archive "$GITHUB_SHA" store | tar -x -C "$T"
           python3 scripts/slim_regen.py "$T" > /dev/null
           # 18 Dec 2026: this used to fail the build here, before the data commit, and on 17 December that cost the
           # night's closes. It now classifies the difference and leaves the decision to 6b (which file to carry) and
