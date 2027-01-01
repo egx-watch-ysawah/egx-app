@@ -111,6 +111,44 @@ def test_readers(base):
                 out.append(p)
     return out
 
+GATE = None
+def gate_suites():
+    """The suites scripts/card_test_gate.py actually runs, by name, read from the gate itself.
+
+    A SCRIPT REACHED FROM THE GATE IS REACHED FROM THREE WORKFLOWS (1 January 2027). NOT_A_CALLER refuses to count a
+    test_ file as a caller, and that rule is right: a script run only by its own test runs nowhere in production. But
+    card_test_gate.py is run by analysis-only.yml, card-tests.yml and close-build.yml, and a suite listed in its SUITES
+    is a production path, not a private test. Without this, the type-name checker - the one that would have caught the
+    1 January outage, run by its own suite inside the gate - read as an orphan, which is exactly the shape that lets a
+    live gate be deleted. The gate's own list is the authority, so removing a suite from it puts the script back on the
+    orphan list; both directions were run on 1 January 2027 and the commands are in the patch message rather than in a
+    new suite, because a suite that nothing runs is the shape this check exists to catch.
+
+    THIS FUNCTION NAMES NO SCRIPT IN PROSE. A comment counts as a reference in this file's own search, so writing the
+    checker's filename here made the check certify the very script it was reporting - the self-certification the header
+    warns about, found by running the patched check instead of reading it.
+    """
+    try:
+        t = text('scripts/card_test_gate.py')
+    except Exception:
+        return set()
+    return set(re.findall(r"'((?:test|check)_[A-Za-z0-9_]+)'", t))
+
+def reached_from_gate(base):
+    """The gate suite that names this script, or None."""
+    global GATE
+    if GATE is None:
+        GATE = gate_suites()
+    if not GATE:
+        return None
+    for p in CODE:
+        b = os.path.basename(p)
+        if not b.startswith('test_') or b[:-3] not in GATE:
+            continue
+        if base in run_lines(p):
+            return p
+    return None
+
 def dynamic_name_read(base):
     """flow_combo_MASR.json is read as 'flow_combo_' + code: a computed prefix counts as a reader."""
     toks = re.split(r'[_-]', base.rsplit('.', 1)[0])
@@ -126,6 +164,7 @@ def used_anywhere(sym, self_path):
         return True
     return referenced(sym, self_path, include_tests=True)
 
+GATE_REACHED = []
 def find_violations():
     bad = []
     for p in FILES:
@@ -135,6 +174,10 @@ def find_violations():
                 continue
             head = '\n'.join(text(p).splitlines()[:8]).lower()
             if any(m in head for m in ONE_OFF):
+                continue
+            via = reached_from_gate(base)
+            if via:
+                GATE_REACHED.append((p, via))
                 continue
             bad.append(('script', p, 'no workflow and no other script runs ' + base))
     for p in FILES:
@@ -191,6 +234,8 @@ def main():
     bad = [b for b in find_violations() if b[1] not in allowed]
     for kind, path, why in bad:
         problems.append('%s: %s (%s)' % (kind, path, why))
+    for p, via in GATE_REACHED:
+        print('GATE-REACHED %s <- %s (a suite card_test_gate.py runs, and three workflows run the gate)' % (p, via))
     if problems:
         print('CALLER CHECK FAILED (%d)' % len(problems))
         for p in problems:
@@ -211,7 +256,8 @@ def main():
     else:
         state = ('empty by %s%s' % (_eb, (' (%d day(s) remaining)' % _days) if _days is not None
                                     else ' (the date is unreadable, so it is not a deadline)'))
-    print('caller check: %d files, %d allowlisted entries, 0 orphans, allowlist %s' % (len(FILES), len(entries), state))
+    print('caller check: %d files, %d allowlisted entries, %d gate-reached, 0 orphans, allowlist %s'
+          % (len(FILES), len(entries), len(GATE_REACHED), state))
     return 0
 
 if __name__ == '__main__':
