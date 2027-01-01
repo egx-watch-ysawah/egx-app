@@ -205,3 +205,21 @@ it is to doubt the build rather than the test.
 So: a suite asserts what the code does, through the code's own surface, or it names the text it matches and why that text
 is the contract. And before reading a red as a defect, check that the test can still reach the thing it is testing: the
 right file, the right module, the right dependency.
+
+
+## The middle glyph is the one the identity catches, 1 January 2027
+
+Four codes in one day had a digit the eye filled in wrongly, and arithmetic settled every one of them without a re-read. The leading-digit rule (Arabic-Indic ٦ draws like a Latin 7, ٧ like a V) covers the first position; these are the middle positions, and they fail because the surrounding number makes the wrong digit predictable.
+
+- **SMFR**, balance sheet, current liabilities: the line prints as 1,095,015 at 600 dpi. Its own column requires 1,595,015 - 802 + 28,741,925 + 1,595,015 + 3,791,999 = 34,129,741, which is the printed subtotal, and that subtotal is proved again by total assets less total equity. A ٥ printing as a ٠.
+- **TYCN**, balance sheet, accumulated losses: the line prints as 10,204,125. Equity 18,705,858 + non-current 10,000,000 + current 1,329,059 = 30,034,917 = total assets, and that needs accumulated losses of 15,204,125 - later confirmed outright by the statement of changes in equity, which prints (١٥ ٢٠٤ ١٢٥) for the same date. The same ٥-as-٠.
+
+Both were logged as the arithmetic gives them and flagged as open digits, not silently corrected: the correction is only allowed where a second proof names the digit, and in TYCN a second document did.
+
+**A total that closes both ways is not proof the inputs are right.** SMFR's balance sheet closed both ways, to the pound, in both columns - and its columns were reversed relative to the printed header. What corrected it was the cash tie across two statements: the cash-flow column closing at 4,579,386 and opening at 8,643,107, which only one assignment of the balance sheet's columns can satisfy. The order that produced it: **the identity first when the doubt is a figure on the page, the cash tie when the doubt is which column the figure sits in.** A single page can be internally perfect and internally backwards.
+
+## A hold that lives in memory is not a hold, 1 January 2027
+
+The capital-return arrow was described as "a pilot on ABUK". `ui2026/CapitalReturns.tsx` has no allowlist, no feature flag and no mention of ABUK: the arrow renders for any record whose `drawer_notes` carry three lines tagged `(العائد)` or `(التدفق الحر)` and prefixed معناها / بتأثر / مقارنة, and a record without the tags gets no arrow at all. ABUK's own notes are untagged, so the pilot code was not in the pilot; the arrow has been live on BONY for as long as that record has carried tags. The only thing that has ever limited the arrow is whether a record carries the tags. A real limit has to be built, in the data or in the component.
+
+**A sentence in an auditor's mouth is the worst card error.** `warning_ar` renders under the label «تحفظ المراجع» - auditor's reservation. An interpretation written for the reader must never go in that field, however well it fits the space: it borrows the auditor's authority for words the auditor never wrote.
