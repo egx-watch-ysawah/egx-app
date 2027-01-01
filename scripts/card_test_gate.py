@@ -137,6 +137,10 @@ SUITES = [
     # straight after the range counts, beside a paragraph saying the card prints no direction percentage. Both numbers
     # were true and about different populations; the label is what says so, and this holds it in both places.
     'test_range_card_signal_label',
+    # WIRED ON 1 JANUARY 2027: the live loop printed each child's status and carried on, and the workflow runs it as its
+    # only step - so a failed price step left the job green and the site serving the old price file. The test drives the
+    # real loop with a step that fails on purpose and asserts the process exits non-zero, which is what colours the job.
+    'test_live_loop_failure_reaches_the_job',
     'test_card_price_date',     # a price a card prints as its own carries the card's own close date (DTPP FIRE MEPA RAKT, 31 Dec 2026)
     'test_v104_batch1',         # the first batch's assertions, one per defect it was written against
     # WIRED ON 31 DECEMBER 2026, six at once, out of the nineteen that neither a workflow step nor this list ran. The
