@@ -507,6 +507,27 @@ def main():
         print('  WITHHELD %s %s: %s' % (x['code'], x['limb'], x['why']))
     for x in refused:
         print('  REFUSED %s: %s' % (x['code'], x['why']))
+    # A RUN MUST LEAVE A RECORD OF ITS INPUTS (main, 1 January 2027, from QA): a manual run that writes records and leaves no
+    # trace of which manifest files produced them cannot be reproduced, and the next person cannot tell whether a record came
+    # from today's files or from three days ago. Path, sha256 and entry count per manifest, beside the output.
+    import hashlib
+    run_record = {'manifests': [], 'counts': {'created': len(created), 'findings': len(findings),
+                                              'malformed': len(malformed_entries), 'refused': len(refused),
+                                              'filled': len(filled_list), 'withdrawn': len(withdrawn)},
+                  'dry_run': bool(a.dry_run)}
+    for mpath in manifests:
+        full = os.path.join(a.root, mpath)
+        try:
+            h = hashlib.sha256(open(full, 'rb').read()).hexdigest()
+            n = len(entries_of(full))
+        except Exception as e:
+            h, n = 'unreadable: %s' % e, 0
+        run_record['manifests'].append({'path': mpath, 'sha256': h, 'entries': n})
+    out_rec = os.path.join(a.root, 'fairvalue', 'capital_returns_join_run.json')
+    if not a.dry_run:
+        with open(out_rec, 'w', encoding='utf-8') as f:
+            json.dump(run_record, f, ensure_ascii=False, indent=1)
+            f.write('\n')
     if a.findings:
         with open(a.findings, 'w', encoding='utf-8') as f:
             json.dump({'created': created, 'findings': findings, 'malformed': malformed_entries, 'held': held,

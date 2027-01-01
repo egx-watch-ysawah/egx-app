@@ -1,0 +1,28 @@
+{
+ "manifests": [
+  {
+   "path": "fairvalue/statement_reader_manifest.json",
+   "sha256": "8b9bd2d3750b661bbd964140506a87276a8b420ce752edbb00416c9d29f5dbe7",
+   "entries": 43
+  },
+  {
+   "path": "fairvalue/statement_reader_manifest_shard2.json",
+   "sha256": "eb34d44f903c822a1d7a32efdafe5b6e0fcc6cb6a5dfb333db66cff5eabd6c16",
+   "entries": 23
+  },
+  {
+   "path": "fairvalue/statement_reader_manifest_r3.json",
+   "sha256": "f18e57426ffccbbbb965b8f4bdb6fb862ff946b2f95899890d6206032fab6ab5",
+   "entries": 33
+  }
+ ],
+ "counts": {
+  "created": 0,
+  "findings": 18,
+  "malformed": 12,
+  "refused": 20,
+  "filled": 2,
+  "withdrawn": 0
+ },
+ "dry_run": false
+}
