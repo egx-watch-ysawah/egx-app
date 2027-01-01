@@ -16,59 +16,43 @@ on:
   # already carried here by the workflow_run that wrote it, and a second trigger on the same push would queue two builds
   # for one change. The gates are unchanged - this changes when the build is asked for, never what it has to pass - and
   # the two data steps below are skipped for a push, so a UI deploy builds the tree it was given and commits nothing.
+  # A COMMIT THAT CHANGES WHAT A PAGE SHOWS DEPLOYS ITSELF, AND A COMMIT THAT CANNOT CHANGE A PAGE DOES NOT COST A
+  # BUILD (main, 1 January 2027). This was an allowlist of served paths and it grew on every miss: .tsx/.css on 28
+  # December, two opportunity files and three served data directories on 30 December, six fairvalue files and then .ts
+  # itself on 1 January. Each entry was added after a reader-visible change had already sat on main, and the next data
+  # format would have missed the list again - that evening a .py/.json/.yml commit carrying the resolved ledger fired
+  # nothing at all and needed a hand dispatch.
+  #
+  # So the question is inverted: instead of naming what deploys, name what CANNOT change a page, and let everything
+  # else deploy. A file is on the ignore list only if build.mjs never reads it and no page fetches it - prose, docs,
+  # tests, generator scripts, and the source material (statements, testdata, wording, tv_stocks, flow seeds) that is
+  # read by the scripts that write served files, never by the build.
+  #
+  # .py IS IGNORED ON PURPOSE, AND THAT HAS A CONSEQUENCE WORTH KNOWING: close-build 6a3 and the backstop step below
+  # both run python3 scripts/range_score_resolve.py, so a commit that only wires a resolver deploys nothing by itself.
+  # The file the resolver writes is a .json and does deploy. "The resolver is wired" is not "the ledger deploys".
+  #
+  # test_deploy_trigger_covers_build_inputs.py holds the line: it fails if any ignored top-level name appears in
+  # build.mjs, if a served extension is ignored wholesale, or if this trigger goes back to an allowlist. A new data
+  # format needs no edit here - only a new kind of file that no page reads does.
+  #
+  # The gates are unchanged: this decides when a build is ASKED FOR, never what it has to pass. The two data steps
+  # below are still skipped for a push, so a push builds the tree it was given and commits nothing. A workflow's own
+  # commit arrives through the workflow_run list above and cannot double-fire this, because a GITHUB_TOKEN push does
+  # not trigger a push workflow.
   push:
     branches: [main]
-    paths:
-      - '**.tsx'
-      - '**.ts'
-      - '**.css'
-      # A .ts MODULE IS UI TOO (main, 1 January 2027). The pattern named .tsx and .css and stopped one character short
-      # of the modules they import: livepx.ts decides the sentence the homepage prints about how many stocks have no
-      # price, a reader-facing sentence in a file no push trigger matched, so the fix reached main and the page kept
-      # serving the old sentence. The rule above is unchanged - a UI-only commit must deploy - and this is that rule
-      # applied to the file that holds the words.
-      # HAND-COMMITTED DATA DEPLOYS TOO (main, 30 December 2026). On 30 December the after-close opportunity scan was
-      # committed to main, correct and validated, and the site kept serving the 29 December card: nothing in this
-      # workflow fires on a data push, so the file waited for the 19:45 Cairo cron five minutes before the scan's own
-      # 19:50 LAG check. These two paths are the files an agent commits by hand; every other data file is written by a
-      # workflow that is already in the workflow_run list above, and adding one of those here would queue a second
-      # build for one change. Named individually, never **.json: a blanket data trigger would deploy a half-written tree.
-      - 'opportunities.json'
-      - 'opportunities_picks_*.json'
-      # THE CARDS DEPLOY TOO (main, 30 December 2026). A card changed by a script someone runs and pushes by hand is
-      # written by none of the workflows in the workflow_run list, so nothing fired and the served card stayed old until
-      # the 15:30 Cairo cron - up to nineteen hours of a served figure disagreeing with main, which is what a
-      # hand-pushed card at 23:00 would have been. The three workflows that commit cards (close-build, price-sync,
-      # analysis-only) push with the default GITHUB_TOKEN, which does not trigger a push workflow, so these paths add no
-      # second build for their commits. Named paths and one directory glob, never **.json.
-      # THE SERVED DATA DIRECTORIES ARE THREE, NOT ONE (30 December 2026, after the first version of this missed). A card
-      # lives in studies_rest/studies_rest/pb/ AND its page text in studies_rest/studies_rest/pages/, and build.mjs copies
-      # the whole of studies_rest, idx and store into dist. The first version of this list named pb/ only, and TAQA's card
-      # commit the same evening touched pages/TAQA.json - it deployed, but because the same commit changed a .tsx, not
-      # because of these paths. A trigger that works by accident is the thing this whole evening was about.
-      - 'studies_rest/**/*.json'                   # cards (pb/) and page text (pages/), both served
-      - 'idx/*.json'                               # the index data the pages read
-      - 'store/*.json'                             # the store every number comes from
-      - 'fairvalue/card_templates.json'            # the slots every card renders
-      - 'fairvalue/card_templates/rows/*.json'     # the per-code row files the face and the drawer read
-      - 'fairvalue/ranges_slim.json'               # the served bands
-      # THE CARD RECORDS DEPLOY TOO (1 January 2027). build.mjs copies fairvalue/capital_returns.json into dist, and it
-      # was not in this list, so the join that put a ROCE on 41 cards reached main and the site kept serving the old
-      # 90-record file. A served data file with no push trigger is a deploy that depends on the next cron noticing.
-      - 'fairvalue/capital_returns.json'
-      # THE REST OF WHAT build.mjs COPIES (1 January 2027). capital_returns.json was the one that bit, but the audit is
-      # the point: build.mjs copies eleven fairvalue files into dist and six of them were named nowhere in this list, so
-      # a hand-pushed change to any of them would have sat on main with the site serving the old file. This list is now
-      # every fairvalue file that reaches dist, checked against build.mjs rather than against what changed recently.
-      - 'fairvalue/ui_inputs.json'
-      - 'fairvalue/market_multiple_cards.json'
-      - 'fairvalue/card_status.json'
-      - 'fairvalue/short_sellable.json'
-      - 'fairvalue/verdicts.json'
-      - 'fairvalue/signals_reference.json'
-      - 'fairvalue/card_templates_refusal.json'
-      - 'fairvalue/peer_pull_status.json'
-      - 'face/generated.ts'                        # the faces the card build writes; a face-only regen deploys nothing without this
+    paths-ignore:
+      - '**.md'                 # prose: docs, notes, READMEs
+      - 'docs/**'
+      - '.github/**'            # a workflow change is checked by its own workflow, not published as a page
+      - '**.py'                 # generators and suites run by workflows; build.mjs reads none of them
+      - 'test_*'                # the suites themselves
+      - 'testdata/**'
+      - 'statements/**'         # source PDFs and extracts: read by the scripts that write served files
+      - 'wording/**'
+      - 'tv_stocks/**'
+      - 'flow_hist_seed/**'
   schedule:
     - cron: "30 13 * * 0-4"
     - cron: "45 17 * * 0-4"   # safety net: deploy whatever the evening data jobs committed (19:45 Cairo winter)

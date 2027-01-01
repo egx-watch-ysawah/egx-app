@@ -151,6 +151,8 @@ SUITES = [
     'test_page_ratio_period',      # the period rule names the period or removes the multiple, on a frozen pre-rewrite fixture
     'test_pages_price_sync_book',  # a page's price and its book multiple move together or the sentence is refused
     'test_publish_claim',          # a close names the publish it claims: the run, the jobs, the publish step's result
+    'test_deploy_trigger_covers_build_inputs',   # the push trigger follows build.mjs: an ignore list, no served type,
+                                               # no build input, no catch-all, self-tested before it judges (1 January 2027)
     'test_mmc_served_matches_generator',   # the served DTO is reproducible from the one documented command, and its
                                            # non-UTOP sentences are recorded reasons, not generated prose (1 January 2027)
     'test_mmc_refresh_direction',   # a refresh moves rows forward and never backwards: no sentence lost, no figure withdrawn
