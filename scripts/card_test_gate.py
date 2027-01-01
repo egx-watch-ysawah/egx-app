@@ -199,6 +199,7 @@ SUITES = [
     'test_slim_class',            # the slim classifier says none / wording / numeric, and a changed number is never called wording
     'test_signals_reference',    # the base rate the card prints is the one the script computes, and the sample is a sample
     'test_body_line_arithmetic', # a frozen line's multiple must be the price it prints divided by the base it names
+    'test_chunk_link_check',       # every chunk import resolves on the built bundle, and an unresolved one fails it
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the

@@ -187,3 +187,12 @@ try {
     if (marked) console.log('corrections marked on the page: ' + marked);
   }
 } catch (e) {}
+
+// A POST-BUILD LINK CHECK ON A RUNTIME LINK (main, 1 January 2027, after the outage). A chunk imports names from another
+// file in the bundle, and a name that resolves to nothing is a page that renders blank at runtime while the build says
+// nothing. This walks every chunk's import list against the exports of the file it names, and fails the build on any
+// name that resolves to nothing. Proven by injecting an import of a name the target does not export.
+{
+  const { execFileSync } = await import('node:child_process');
+  execFileSync('python3', ['scripts/chunk_link_check.py', 'dist'], { stdio: 'inherit' });
+}
