@@ -4735,8 +4735,8 @@
     "opened_at": "2027-01-01"
    }
   },
-  "period": "2026-09-30",
-  "period_ar": "9M 2026",
+  "period": "3M to 30 Sep 2026",
+  "period_ar": "٣ شهور منتهية ٣٠ سبتمبر ٢٠٢٦",
   "statement_source": "https://foudalens.com/disclosures/MICH.CA/financial_statement/2026-11-15_297682_1.pdf",
   "statement_date": null,
   "roce": {
@@ -4753,7 +4753,7 @@
    "capex": 5275
   },
   "unit": "EGP thousands",
-  "period_note": "open: the record's period label names 9M and the page's own statements line names 3M; neither has been settled against the statement's heading, so the figure's length is unverified and the card's label may describe a different period from the one the ratio was computed on"
+  "period_note": "settled 1 January 2027 from the document, not the page: the auditor's limited-review report on page 3 of 27 of https://foudalens.com/disclosures/MICH.CA/financial_statement/2026-11-15_297682_1.pdf states «...وقائمة الدخل وقائمة الدخل الشامل وكذا قائمتي التغير في حقوق الملكية والتدفقات النقدية عن الثلاثة أشهر المنتهية في ذلك التاريخ», so the income statement and the cash flows cover THREE months to 30 September 2026. The record had carried the 9M its page names, and the page was the wrong side."
  },
  "MPCI": {
   "status": "computed",
