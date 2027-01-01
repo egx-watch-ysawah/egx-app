@@ -69,7 +69,7 @@ def main():
     import price_sync
 
     cards = card_bands(a.root)
-    in_space, equal, foreign = [], 0, 0
+    in_space, precision, equal, foreign = [], [], 0, 0
     for code, (L, H, text) in sorted(cards.items()):
         if not text.strip():
             continue
@@ -83,9 +83,19 @@ def main():
             equal += 1
             continue
         a_, b_ = narrow
-        in_space.append((code, a_, b_, L, H))
+        # PRINTED PRECISION IS NOT A STUCK LABEL (main, 1 January 2027): a sentence printed to one decimal against a card that
+        # carries two differs by up to half of the last printed digit - five piastres - by construction, and counting that as
+        # drift would make every such card look like a finding. Within five piastres on both ends is precision, and it is
+        # counted on its own line so the drift count keeps meaning something.
+        if abs(a_ - L) <= 0.05 and abs(b_ - H) <= 0.05:
+            precision.append((code, a_, b_, L, H))
+        else:
+            in_space.append((code, a_, b_, L, H))
     print('band sentence report: %d cards carry a band, %d equal at the half-piastre rule, %d foreign at 2%%, '
-          '%d IN THE SPACE BETWEEN' % (len(cards), equal, foreign, len(in_space)))
+          '%d printed-precision difference(s), %d IN THE SPACE BETWEEN'
+          % (len(cards), equal, foreign, len(precision), len(in_space)))
+    for code, a_, b_, L, H in precision:
+        print('  PRECISION %-6s sentence %s-%s  card %s-%s  (within five piastres: printing, not drift)' % (code, a_, b_, L, H))
     for code, a_, b_, L, H in (in_space[:a.limit] if a.limit else in_space):
         print('  BETWEEN %-6s sentence %s-%s  card %s-%s  diff %.3f / %.3f' % (code, a_, b_, L, H, a_ - L, b_ - H))
     if not in_space:
@@ -102,20 +112,15 @@ SCENARIO = ('حساسية', 'سيناريو', 'لوحده', 'لوحدها', 'ع�
 
 
 def bands_in(text):
-    """Every band the text prints, in both shapes the cards use.
+    """Every band the text prints - price_sync's own parse, not a second one.
 
-    price_sync._foreign_range matches one shape - «النطاق يبقى 27.23 إلى 62.36» - and not the parenthesised one that most cards
-    actually print: «جوه النطاق التقريبي (27.75 إلى 62.36)». That is a gap in the SKIP branch too, and it is reported rather than
-    silently patched here: a stuck label inside parentheses is invisible to both. This function adds the second shape for the
-    report only, so nothing about what price_sync publishes changes.
+    THE SECOND SHAPE LIVES IN price_sync NOW (main, 1 January 2027): the parenthesised «جوه النطاق التقريبي (27.75 إلى 62.36)»
+    that most cards print was invisible to _foreign_range, so the skip branch treated such a sentence as carrying no band at all.
+    A report that can see a shape the skip branch cannot is the second opinion the reuse exists to prevent, so the shape went
+    into the shared parse and both callers see it.
     """
     import price_sync
-    out = []
-    for m in re.finditer(r'النطاق\s*(?:يبقى\s*)?' + price_sync.NUMRE + r'\s*(?:/|لـ|إلى|-)\s*' + price_sync.NUMRE, text):
-        out.append((price_sync.num(m.group(1)), price_sync.num(m.group(2)), m.start()))
-    for m in re.finditer(r'\(\s*' + price_sync.NUMRE + r'\s*(?:/|لـ|إلى|-)\s*' + price_sync.NUMRE + r'\s*\)', text):
-        out.append((price_sync.num(m.group(1)), price_sync.num(m.group(2)), m.start()))
-    return [(a_, b_, pos) for a_, b_, pos in out if a_ is not None and b_ is not None]
+    return price_sync.bands_printed(text)
 
 
 def _foreign_at(text, L, H, abs_tol, rel_floor):

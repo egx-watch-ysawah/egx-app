@@ -167,11 +167,32 @@ def text_price(d, claims_price):
     P = d.get('price')
     return float(P) if isinstance(P, (int, float)) else None
 
+BAND_PATTERNS = (
+    # «النطاق يبقى 27.23 إلى 62.36» - the shape this function was written against
+    r'النطاق\s*(?:يبقى\s*)?' + NUMRE + r'\s*(?:/|لـ|إلى|-)\s*' + NUMRE,
+    # «جوه النطاق التقريبي (27.75 إلى 62.36)» - THE SHAPE MOST CARDS ACTUALLY PRINT, and the parse did not match it, so a band
+    # in parentheses was invisible here: the skip branch treated such a sentence as carrying no band of its own at all. Found by
+    # the band-sentence report, which was written to reuse this parse and could not see its own population because of it
+    # (main, 1 January 2027).
+    r'\(\s*' + NUMRE + r'\s*(?:/|لـ|إلى|-)\s*' + NUMRE + r'\s*\)',
+)
+
+
+def bands_printed(sent):
+    """Every band the sentence prints, in any of the shapes the cards use: [(low, high, position)]."""
+    out = []
+    for pat in BAND_PATTERNS:
+        for m in re.finditer(pat, sent):
+            a, b = num(m.group(1)), num(m.group(2))
+            if a is not None and b is not None:
+                out.append((a, b, m.start()))
+    return out
+
+
 def _foreign_range(sent, L, H):
     """True when the sentence prints a band of its own that is not this card's range (a sensitivity or scenario band),
     so a percent against it is not a percent against the card's range."""
-    for m in re.finditer(r'النطاق\s*(?:يبقى\s*)?' + NUMRE + r'\s*(?:/|لـ|إلى|-)\s*' + NUMRE, sent):
-        a, b = num(m.group(1)), num(m.group(2))
+    for a, b, _pos in bands_printed(sent):
         if L and H and not (abs(a - L) <= 0.02 * abs(L) and abs(b - H) <= 0.02 * abs(H)): return True
     return False
 
