@@ -36,7 +36,13 @@ def load(path):
 
 
 def roce_reproduces(r):
-    if not isinstance(r, dict) or r.get('refused') is True:
+    # THE GUARD DEREFERENCED WHAT IT HAD JUST TESTED (1 January 2027). One expression tested `not isinstance(r, dict)` and
+    # then read r.get('reason_ar') in its body, so a record whose roce is null raised AttributeError instead of being
+    # skipped - and a crash is read by whoever runs this next as "the rule ran and moved nothing", which is the false pass
+    # this whole week has been about. The two cases are now separate and each says which one it is.
+    if not isinstance(r, dict):
+        return False, 'the record carries no ROCE at all (the key is absent or null)'
+    if r.get('refused') is True:
         return False, 'the ROCE is refused on the record: %s' % (r.get('reason_ar') or 'no reason given')
     v, op, ce = r.get('value'), r.get('operating_profit'), r.get('capital_employed')
     if not isinstance(v, (int, float)):
@@ -49,7 +55,10 @@ def roce_reproduces(r):
 
 
 def fcf_reproduces(f):
-    if not isinstance(f, dict) or f.get('refused') is True:
+    # the same shape as roce_reproduces, and it had the same fault: a null fcf would have dereferenced too.
+    if not isinstance(f, dict):
+        return False, 'the record carries no free cash flow at all (the key is absent or null)'
+    if f.get('refused') is True:
         return False, 'the free cash flow is refused on the record: %s' % (f.get('reason_ar') or 'no reason given')
     v, ocf, capex = f.get('value'), f.get('ocf'), f.get('capex')
     if not isinstance(v, (int, float)):
@@ -113,21 +122,46 @@ def main():
     root = os.path.abspath(a.root)
     recs = load(os.path.join(root, 'fairvalue/capital_returns.json'))
     slim = (load(os.path.join(root, 'fairvalue/ranges_slim.json')) or {}).get('rows') or {}
-    words, refused = {}, {}
+    words, refused, skipped, crashed = {}, {}, {}, []
     for code, rec in sorted(recs.items()):
-        if not isinstance(rec, dict) or not rec:
+        # A NON-RECORD KEY IS NAMED, NOT COUNTED AS A RECORD (1 January 2027). _source_rule sits at the top level of
+        # capital_returns.json as a string: one tally counted it as a 90th record and this script would have called it
+        # "the record is empty". Both readings are wrong in the same direction - a note about the file presented as a
+        # stock - so it is printed by name as skipped, and the record count excludes it.
+        if not isinstance(rec, dict):
+            skipped[code] = type(rec).__name__
+            continue
+        if not rec:
             refused[code] = 'the record is empty'
             continue
-        w, why, bar = decide(rec, slim.get(code))
+        try:
+            w, why, bar = decide(rec, slim.get(code))
+        except Exception as e:  # noqa: BLE001 - named below, never swallowed
+            crashed.append((code, '%s: %s' % (type(e).__name__, e)))
+            continue
         if w:
             words[code] = {'decision': w, 'why_ar': why, 'bar_ar': bar}
         else:
             refused[code] = why
-    print('verdicts derivable: %d, refused: %d, records: %d' % (len(words), len(refused), len(recs)))
+    print('records: %d, non-record keys skipped: %d, verdicts derivable: %d, refused: %d'
+          % (len(recs) - len(skipped), len(skipped), len(words), len(refused)))
+    for key, kind in sorted(skipped.items()):
+        print('  SKIPPED KEY %-14s not a record (%s), so it is not a stock and carries no verdict' % (key, kind))
+    for code, why in sorted(crashed):
+        print('  CRASHED  %-6s %s' % (code, why))
     for code in sorted(words):
         print('  WORD     %-6s %s' % (code, words[code]['decision']))
     for code in sorted(refused):
         print('  REFUSED  %-6s %s' % (code, refused[code]))
+    no_roce = sorted(c for c, r in refused.items() if 'carries no ROCE at all' in r)
+    print('records with no ROCE at all: %d%s' % (len(no_roce), (' - ' + ', '.join(no_roce)) if no_roce else ''))
+    # A CRASH IS NOT A NO-OP (1 January 2027). If any record threw, the run ends non-zero and says so: a script that
+    # prints a summary and exits 0 after failing to judge a record reads as "the rule ran and moved nothing", which is
+    # how a false pass gets generated.
+    if crashed:
+        print('STOP: %d record(s) could not be judged at all (%s). Nothing was written and this run is not a pass.'
+              % (len(crashed), ', '.join(c for c, _ in crashed)))
+        return 1
     if not a.write:
         print('dry run: nothing written (pass --write --rule confirmed)')
         return 0

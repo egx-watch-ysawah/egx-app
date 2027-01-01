@@ -23,6 +23,11 @@ CONTROLS = [
      'noRefRow = false',
      'the no-reference rule: a row the writer marked has_ref false is treated as one that has a reference, so its change '
      'is printed from nothing'),
+    ('test_verdict_gen.py', 'scripts/verdict_gen.py',
+     "    if not isinstance(r, dict):\n        return False, 'the record carries no ROCE at all (the key is absent or null)'",
+     "    if False:\n        return False, 'the record carries no ROCE at all (the key is absent or null)'",
+     'the guard on a null roce: the check is skipped and the next line dereferences None, which is the crash that read as '
+     'a clean no-op'),
 ]
 
 
@@ -35,7 +40,11 @@ def run_control(suite, target, old, new, removes):
     try:
         with open(path, 'w', encoding='utf-8') as fh:
             fh.write(original.replace(old, new))
-        proc = subprocess.run(['node', os.path.join(ROOT, 'node_modules', '.bin', 'tsx'), suite], cwd=ROOT,
+        # the runner follows the suite's own suffix: a .py suite through python3, an .mts one through tsx. The first
+        # version of this file ran everything through tsx, so a python suite "exited 1 with no FAIL line" and the
+        # control reported a crash it had caused itself.
+        cmd = [sys.executable, suite] if suite.endswith('.py') else ['node', os.path.join(ROOT, 'node_modules', '.bin', 'tsx'), suite]
+        proc = subprocess.run(cmd, cwd=ROOT,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=600)
     finally:
         with open(path, 'w', encoding='utf-8') as fh:
