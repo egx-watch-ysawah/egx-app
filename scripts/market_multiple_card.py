@@ -492,6 +492,11 @@ def period_ar(fig):
     if fig.get('period_ar'):
         return fig['period_ar']
     if not per:
+        # A book multiple (price over equity per share) is a ratio to a balance-sheet date, not to a flow period, so the
+        # date the equity comes from is the thing a reader needs; the record carries it as the figure's date. Printing
+        # "the period is not recorded" there told a reader something was missing that does not apply (1 January 2027).
+        if fig.get('metric') == 'bvps' and fig.get('date'):
+            return 'بتاريخ %s' % date_ar(fig['date'])
         # a file or scan date is not a reporting period; say so rather than label the file date as one
         return 'الفترة مش مسجلة في المدخلات'
     per = str(per)
@@ -545,6 +550,12 @@ def sentence_ar(out):
                 if ps.get('bounds') == 'min_max' and ps.get('low') is not None:
                     s += (' وإحصائية الشركات المقارنة: الأقل %s والوسيط %s والأعلى %s مرة، لعدد %s.'
                           % (stat_disp(ps['low']), stat_disp(ps['median']), stat_disp(ps['high']), n_ar(ps['n'])))
+                elif ps.get('n') == 1:
+                    # A median of one observation is that observation, so calling it a median contradicts itself in its own
+                    # clause. Say it came from a single comparable and name it from the record (ELEC, 1 January 2027).
+                    _nm = (ps.get('members') or [''])[0]
+                    s += ' وإحصائية الشركات المقارنة: %s مرة لعدد شركة واحدة%s.' % (
+                        stat_disp(ps['median']), (' (%s)' % _nm) if _nm else '')
                 else:
                     s += ' وإحصائية الشركات المقارنة: الوسيط %s مرة لعدد %s.' % (stat_disp(ps['median']), n_ar(ps['n']))
                 peer_said = True

@@ -105,6 +105,10 @@
      ],
      "has_values": true
     }
+   },
+   "sentence_withheld": {
+    "reason": "no_range",
+    "record": "studies_rest/studies_rest/pb/AMER.json"
    }
   },
   "AMES": {
@@ -359,6 +363,10 @@
      "members": [],
      "has_values": false
     }
+   },
+   "sentence_withheld": {
+    "reason": "withheld_calculation_unusable",
+    "record": "studies_rest/studies_rest/pb/GPIM.json"
    }
   },
   "ICID": {
@@ -383,6 +391,10 @@
      ],
      "has_values": true
     }
+   },
+   "sentence_withheld": {
+    "reason": "withheld_calculation_unusable",
+    "record": "studies_rest/studies_rest/pb/ICID.json"
    }
   },
   "IDRE": {
@@ -411,6 +423,10 @@
      ],
      "has_values": true
     }
+   },
+   "sentence_withheld": {
+    "reason": "withheld_calculation_unusable",
+    "record": "studies_rest/studies_rest/pb/IDRE.json"
    }
   },
   "INFI": {
@@ -529,6 +545,10 @@
      ],
      "has_values": true
     }
+   },
+   "sentence_withheld": {
+    "reason": "withheld_calculation_unusable",
+    "record": "studies_rest/studies_rest/pb/NHPS.json"
    }
   },
   "NIPH": {
@@ -596,6 +616,10 @@
      ],
      "has_values": true
     }
+   },
+   "sentence_withheld": {
+    "reason": "withheld_calculation_unusable",
+    "record": "studies_rest/studies_rest/pb/SUGR.json"
    }
   },
   "TWSA": {

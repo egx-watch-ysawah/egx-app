@@ -151,6 +151,9 @@ SUITES = [
     'test_page_ratio_period',      # the period rule names the period or removes the multiple, on a frozen pre-rewrite fixture
     'test_pages_price_sync_book',  # a page's price and its book multiple move together or the sentence is refused
     'test_publish_claim',          # a close names the publish it claims: the run, the jobs, the publish step's result
+    'test_mmc_served_matches_generator',   # the served DTO is reproducible from the one documented command, and its
+                                           # non-UTOP sentences are recorded reasons, not generated prose (1 January 2027)
+    'test_mmc_refresh_direction',   # a refresh moves rows forward and never backwards: no sentence lost, no figure withdrawn
     'test_release_gate_scope',     # the gate's scope travels with its verdict, so an empty release_gate is not two facts
     'test_v50m_storefinal',        # the session is read from the store, so the rule is asserted, not yesterday's date
     # WIRED ON 31 DECEMBER 2026, the second of the two the wiring pass named next. It ran nowhere because it imported
