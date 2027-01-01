@@ -76,11 +76,24 @@ d3 = tree(rec); p3 = run(d3)
 t('P3 a blank number is refused and the refusal names roce_fcf',
   p3.returncode == 1 and 'roce_fcf' in p3.stdout and 'fcf' in p3.stdout, (p3.returncode, p3.stdout[:400]))
 
-# P4: the arrow's three lines are required per number, and a missing one is named.
-rec = json.loads(json.dumps(COMPLETE)); rec['drawer_notes'] = [n for n in rec['drawer_notes'] if not n.startswith('مقارنة')]
+# P4: a page that MOUNTS the arrow is refused when one of its three tagged lines is missing, and the line is named.
+# The record carries a why object, which is what makes the arrow mount; without one the page is NOT_OPTED below and
+# there is no arrow to be missing a line from (main, 1 January 2027).
+rec = json.loads(json.dumps(COMPLETE))
+rec['why'] = {'roce': {'short': [n for n in rec['drawer_notes'] if 'العائد' in n]},
+              'fcf': {'short': [n for n in rec['drawer_notes'] if 'التدفق' in n and not n.startswith('مقارنة')]}}
 d4 = tree(rec); p4 = run(d4)
-t('P4 a missing comparison line is refused and names the arrow',
-  p4.returncode == 1 and 'arrow:' in p4.stdout, (p4.returncode, p4.stdout[:400]))
+t('P4 a mounting arrow missing its comparison line is refused, in lines, with the number named',
+  p4.returncode == 1 and 'ARROW_ANSWERS' in p4.stdout and 'line' in p4.stdout and 'fcf' in p4.stdout,
+  (p4.returncode, p4.stdout[:500]))
+
+# P4b: the same record without a why object does not mount the arrow at all. It is READY, it is reported NOT_OPTED in
+# pages, and the observation does not touch the exit code - a page is not refused for not having the structured block.
+rec = json.loads(json.dumps(COMPLETE)); rec.pop('why', None)
+d4b = tree(rec); p4b = run(d4b)
+t('P4b a record with no why object is READY and is reported NOT_OPTED in pages, not refused',
+  p4b.returncode == 0 and p4b.stdout.startswith('READY') and 'NOT_OPTED' in p4b.stdout and 'page' in p4b.stdout,
+  (p4b.returncode, p4b.stdout[:500]))
 
 # P5: prose the rules say should be a shape refuses the stock, and the refusal names the prose. The rule that fires
 # here is 4: a comparison naming a number with no period in words. It is the same fault the fixture hit while this test

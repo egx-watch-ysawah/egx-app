@@ -51,14 +51,22 @@ def load(root, rel):
 
 
 def numbers(rec, missing):
-    """The two numbers: a value, or a refusal that says why. Neither is a blank."""
+    """The two numbers: a value, or a refusal that says why. Neither is a blank.
+
+    ONE LINE PER PAGE (main, 1 January 2027). A page that leaves both numbers blank used to report two lines, so a
+    count of this class was a count of lines and read as a count of pages beside a headline that was pages. The blank
+    numbers are named together on one line, and the line says which unit it is in.
+    """
+    blank = []
     for k in NUMBERS:
         b = rec.get(k) or {}
         if isinstance(b.get('value'), (int, float)):
             continue
         if b.get('refused') and str(b.get('reason_ar') or '').strip():
             continue
-        missing.append('%s: %s has neither a value nor a refusal with a reason' % ('roce_fcf', k))
+        blank.append(k)
+    if blank:
+        missing.append('roce_fcf: page - no value and no refusal with a reason for %s' % ', '.join(blank))
 
 
 WORDS = ('\u0627\u062f\u062e\u0644', '\u0627\u0633\u062a\u0646\u0649', '\u0645\u062a\u062f\u062e\u0644\u0634')
@@ -82,33 +90,49 @@ def verdict(root, code, missing):
     w = str(words.get(code) or '').strip()
     if w in WORDS:
         if not str(why_ar.get(code) or '').strip():
-            missing.append('verdict: %s carries \u00ab%s\u00bb with no reason sentence in verdicts.json' % (code, w))
+            missing.append('verdict: page - %s carries \u00ab%s\u00bb with no reason sentence in verdicts.json' % (code, w))
     elif w:
-        missing.append('verdict: %s carries \u00ab%s\u00bb, which is not one of the three words' % (code, w))
+        missing.append('verdict: page - %s carries \u00ab%s\u00bb, which is not one of the three words' % (code, w))
     elif code in refused:
-        missing.append('verdict: refused by the rule in verdicts.json (%s)' % str(refused.get(code) or '')[:60])
+        missing.append('verdict: page - refused by the rule in verdicts.json (%s)' % str(refused.get(code) or '')[:60])
     else:
-        missing.append('verdict: no word and no refusal in verdicts.json')
+        missing.append('verdict: page - no word and no refusal in verdicts.json')
 
 
-def arrow(rec, missing):
-    """Every number the record carries needs its three one-line answers, tagged with which number it belongs to."""
-    notes = [str(x) for x in (rec.get('drawer_notes') or [])]
-    why = rec.get('why') if isinstance(rec.get('why'), dict) else {}
+def arrow(rec, missing, observed):
+    """THE ARROW'S OWN POPULATION, IN TWO NAMED CLASSES, NEVER ADDED TOGETHER (main, 1 January 2027).
+
+    The arrow mounts only when the record carries a why object, so a page without one has no arrow on it at all and
+    cannot be missing one of its lines. This check used to fall back to drawer_notes on those pages and report the
+    gaps as arrow faults, which counted answers behind a component nobody renders: 35 missing answers read as a small
+    number while 225 pages had no arrow and no way to show one.
+
+    NOT_OPTED is a PAGE and it is an observation, not a refusal: not carrying the structured block is the normal state
+    of a record that predates it, and the arrow's absence is already visible in the eleven. ARROW_ANSWERS is a LINE,
+    it names the number, and only a page that mounts can produce one. The two are never summed.
+    """
+    carried = []
     for k in NUMBERS:
         b = rec.get(k) or {}
-        if not (isinstance(b.get('value'), (int, float)) or b.get('refused')):
-            continue
+        if isinstance(b.get('value'), (int, float)) or b.get('refused'):
+            carried.append(k)
+    if not carried:
+        return
+    why = rec.get('why') if isinstance(rec.get('why'), dict) else {}
+    if not why:
+        observed.append('NOT_OPTED: page - the record carries no why object, so the arrow cannot mount and its three '
+                        'lines are not judged')
+        return
+    for k in carried:
         # THE STRUCTURED BLOCK IS THE ONE WRITER (main, 28 December 2026: "do not leave two writers of one record's
         # numbers"). Where a record carries why[limb].short, that is what the card draws and therefore what this check
-        # must read; the tagged prose stays as the fallback for the records that predate it. Reading the frozen copy
-        # let a stale line pass a check while the page drew something else.
+        # must read. A page that mounts draws this block and nothing else, so there is no fallback here: the tagged
+        # prose behind a mounting arrow is a line no reader meets.
         entry = why.get(k) if isinstance(why.get(k), dict) else {}
         short = [str(x) for x in (entry.get('short') or [])]
-        src = short if short else notes
         for p in ARROW_PREFIX:
-            if not any(n.strip().startswith(p) for n in src):
-                missing.append('arrow: %s has no «%s» line' % (k, p))
+            if not any(n.strip().startswith(p) for n in short):
+                missing.append('ARROW_ANSWERS: line - %s has no «%s» line' % (k, p))
 
 
 def prose(root, code, missing):
@@ -117,12 +141,12 @@ def prose(root, code, missing):
     p = subprocess.run([sys.executable, os.path.join(root, 'scripts', 'card_page_prose_check.py')],
                        capture_output=True, text=True, cwd=root)
     if p.returncode != 0:
-        missing.append('prose: the check did not run (%s)' % (p.stderr.strip().splitlines()[-1:] or 'no output'))
+        missing.append('prose: page - the check did not run (%s)' % (p.stderr.strip().splitlines()[-1:] or 'no output'))
         return
     for line in p.stdout.splitlines():
         m = re.match(r'\s+([A-Z0-9]{2,6})\s+r1=(\d+)\s+r3=(\d+)\s+r4=(\d+)\s+r5=(\d+)', line)
         if m and m.group(1) == code and any(int(m.group(i)) for i in (2, 3, 4, 5)):
-            missing.append('prose: %d sentence(s) the rules say should be a shape (r1=%s r3=%s r4=%s r5=%s)'
+            missing.append('prose: page - %d sentence(s) the rules say should be a shape (r1=%s r3=%s r4=%s r5=%s)'
                            % (sum(int(m.group(i)) for i in (2, 3, 4, 5)), m.group(2), m.group(3), m.group(4), m.group(5)))
             return
 
@@ -153,22 +177,23 @@ def check(root, code):
     recs = load(root, 'fairvalue/capital_returns.json') or {}
     rec = recs.get(code)
     missing = []
+    observed = []
     if rec is None:
-        return None, ['the record: %s is not in fairvalue/capital_returns.json, so none of the eleven can be read' % code]
+        return None, ['the record: %s is not in fairvalue/capital_returns.json, so none of the eleven can be read' % code], observed
     numbers(rec, missing)
     verdict(root, code, missing)
-    arrow(rec, missing)
+    arrow(rec, missing, observed)
     prose(root, code, missing)
     peers_range(root, code, missing)
     page_unchanged(root, code, missing)
-    return rec, missing
+    return rec, missing, observed
 
 
 # What each of the eleven maps to in this file today. A check that is not wired says so by name.
 WIRED = {
     '1_price': ('NOT_YET',), '2_statements': ('NOT_YET',), '3_shares': ('NOT_YET',),
     '4_numbers': ('roce_fcf',), '5_peers_range': ('peers_range',), '6_verdict': ('verdict',),
-    '7_arrow': ('arrow',), '8_prose': ('prose',), '9_reference': ('NOT_YET',), '10_qa': ('NOT_YET',),
+    '7_arrow': ('ARROW_ANSWERS',), '8_prose': ('prose',), '9_reference': ('NOT_YET',), '10_qa': ('NOT_YET',),
     '11_page_unchanged': ('page_unchanged',),
 }
 
@@ -195,7 +220,7 @@ def main():
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     code = a.code.strip().upper()
-    rec, missing = check(root, code)
+    rec, missing, observed = check(root, code)
     if rec is None:
         print('REFUSED %s: %s' % (code, missing[0]))
         sys.exit(2)
@@ -208,6 +233,12 @@ def main():
             print('  - ' + m)
     else:
         print('READY %s: every wired check present' % code)
+    if observed:
+        # NOT A REFUSAL AND NOT COUNTED IN THE EXIT CODE: this is what the page carries, so the breakdown can be read
+        # in the unit it was measured in (main, 1 January 2027).
+        print('  observed, not a refusal:')
+        for o in observed:
+            print('  - ' + o)
     print('  the eleven, as this run sees them (%d checked, %d not checked yet):' % (len(checked), len(unchecked)))
     for k, what, v in st:
         print('    %-18s %s' % (k, v if v not in ('ok',) else 'ok'))
