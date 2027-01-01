@@ -109,6 +109,26 @@ def malformed(entry):
 CARRIED = ('not this reader', "another reader", "other reader", "belongs to reader", "carried from reader")
 
 
+def base_convention(entry):
+    """WHICH BASE THE RATIO IS MEASURED ON (main, 1 January 2027): the average of opening and closing capital employed is the
+    convention, closing is the stated exception where the opening is not available, and an unstated one is named as unstated
+    rather than defaulted - a nine-month flow over a closing stock understates the return, so two records on different
+    conventions are not comparable and the card has to be able to say which it is showing."""
+    y = entry.get('yield') or {}
+    r = entry.get('record') if isinstance(entry.get('record'), dict) else {}
+    for src in (entry.get('base_convention'), y.get('base_convention'), (r.get('roce') or {}).get('base_convention')
+                if isinstance(r.get('roce'), dict) else None):
+        if src:
+            return str(src).strip()
+    note = ' '.join(str(x) for x in (y.get('roce_note'), (r.get('roce') or {}).get('note') if isinstance(r.get('roce'), dict) else None,
+                                     entry.get('status')) if x).lower()
+    if 'average' in note or 'متوسط' in note:
+        return 'average of opening and closing'
+    if 'closing' in note or 'total assets' in note:
+        return 'closing (opening not available)' if 'not available' in note or 'not printed' in note else 'closing'
+    return 'unstated'
+
+
 def carried(entry):
     """True when the entry says the figures are another reader's. An entry that exists so the join can see the code must not
     be able to feed the join: it satisfies the contract and its numbers are still not this reader's to stand behind."""
@@ -231,6 +251,7 @@ def main():
                 'value_converted': entry.get('value_converted') or (entry.get('yield') or {}).get('value_converted'),
                 'converted_from': entry.get('converted_from') or (entry.get('yield') or {}).get('converted_from'),
                 'unit_note': (entry.get('yield') or {}).get('unit_note') or entry.get('unit_note'),
+                'base_convention': base_convention(entry),
             }
             if citation['value_converted']:
                 converted.append({'code': code, 'manifest': mpath, 'converted_from': citation['converted_from'],
@@ -408,6 +429,11 @@ def main():
         print('  CREATE %s (%s)' % (c['code'], os.path.basename(c['manifest'])))
     for x in findings:
         print('  FINDING %s: %s' % (x['code'], x['why']))
+    conv = {}
+    for c in created:
+        conv[c['record']['source']['base_convention']] = conv.get(c['record']['source']['base_convention'], 0) + 1
+    if conv:
+        print('  BASE CONVENTION on the created records: %s' % ', '.join('%s=%d' % (k, v) for k, v in sorted(conv.items())))
     for x in settled:
         print('  SETTLED %s: %s' % (x['code'], x['how'][:120]))
     for x in converted:
