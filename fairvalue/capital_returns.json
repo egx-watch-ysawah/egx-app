@@ -3818,7 +3818,8 @@
    "unverified_reason": "two reads of page 6 disagree by ~11.9x: record base 2,336,461,544.87 (total assets 2,845,028,414.17 less current liabilities 508,566,869.30) against the 600dpi read of liabilities 50,581,619.38 and liabilities+equity 240,012,157.46. Neither is a scale slip on the other, so the statement identity is in question.",
    "restored_at": "2027-01-01T11:25:30",
    "restored_reason": "the 600dpi re-read of the two ruled rows on page 6 gives 2,845,028,414.17 less 508,566,869.30 = 2,336,461,544.87, the recorded base to the piastre; the earlier 240,012,157.46 was a downscaled crop and has been withdrawn",
-   "prior_withheld": "the prior numerator has not been re-read on page 7 this pass, and the prior capital employed on the same rows gives 19.17% rather than the 24.6% the record carried - so no prior is shown until that column is read"
+   "prior_restored_at": "2027-01-01T11:27:30",
+   "prior_caveat": "prior numerator 430,911,166.00: its last three digits read as 1?6 in the scan (166 and 176 have the same shape in this hand); the difference is ten pounds against a 2.25 billion denominator, so 19.17% either way"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3829,7 +3830,9 @@
    "reason_ar": "",
    "numerator": 637313187.39,
    "base": 2336461544.87,
-   "base_note_ar": "إجمالي حقوق الملكية والالتزامات ٢٬٨٤٥٬٠٢٨٬٤١٤٫١٧ ناقص الالتزامات المتداولة ٥٠٨٬٥٦٦٨٦٩٫٣٠ = ٢٬٣٣٦٬٤٦١٬٥٤٤٫٨٧، مقروءة من الصفوف المسطرة في صفحة ٦ بقراءة ٦٠٠ نقطة من غير تصغير. القراءة اللي قالت ٢٤٠ مليون كانت تصغير للصفحة ودمجت مجموعات الأرقام، واتسحبت."
+   "base_note_ar": "إجمالي حقوق الملكية والالتزامات ٢٬٨٤٥٬٠٢٨٬٤١٤٫١٧ ناقص الالتزامات المتداولة ٥٠٨٬٥٦٦٨٦٩٫٣٠ = ٢٬٣٣٦٬٤٦١٬٥٤٤٫٨٧، مقروءة من الصفوف المسطرة في صفحة ٦ بقراءة ٦٠٠ نقطة من غير تصغير. القراءة اللي قالت ٢٤٠ مليون كانت تصغير للصفحة ودمجت مجموعات الأرقام، واتسحبت.",
+   "prior": 19.17,
+   "prior_note_ar": "السابق: ٤٣٠٬٩١١٬١٦٦٫٠٠ على رأس مال مستخدم سابق ٢٬٦٢٦٬٢١٩٬٩٨٧٫٢٧ ناقص ٣٧٨٬٤٤٤٬٥٠٠٫٧١ = ٢٬٢٤٧٬٧٧٥٬٤٨٦٫٥٦، يعني ١٩٫١٧٪. آخر ثلاث أرقام في البسط اتقروا ١٦٦ والفرق بينها وبين ١٧٦ عشرة جنيه على مقام ٢٫٢٥ مليار، فالنسبة واحدة."
   },
   "fcf": {
    "value": 107727430.3,
