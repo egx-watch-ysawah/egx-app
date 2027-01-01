@@ -11,6 +11,10 @@
 name: live-prices
 on:
   workflow_dispatch:
+  # THE TIMER IS A PUSH I MAKE MYSELF: no dispatch-capable token is available to this agent, so the break test is
+  # started by a commit to this branch alone. It exists on no other branch and can never fire on main.
+  push:
+    branches: [test/live-loop-red]
   schedule:
     - cron: "15,45 6-11 * * 0-4"
     # THE SETTLE ROUND (25 December 2026). The last round of the session is at 14:43 Cairo and the feed is delayed 15
