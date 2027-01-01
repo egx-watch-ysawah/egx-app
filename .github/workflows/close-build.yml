@@ -309,8 +309,17 @@ jobs:
             # THE CLASSIFIER IS A FILE, NOT A HEREDOC (main, 1 January 2027): a check that cannot be executed alone
             # cannot be proved, and this one decides whether a session keeps its derived file. scripts/slim_class.py
             # takes the two files and prints one word.
-            python3 scripts/slim_class.py "$T/fairvalue/ranges_slim.json" "$T/committed_slim.json" > /tmp/slim_class.txt 2>/tmp/slim_diff_rows.txt
-            echo "::error::fairvalue/ranges_slim.json is stale against slim_regen ($(cat /tmp/slim_class.txt) difference). 4zg fails this run after the data commit; a numeric difference keeps the slim out of the data commit."
+            # THE STORE'S OWN SESSION, READ FROM THE TREE THE REGENERATION READ (main, 1 January 2027): it is what
+            # makes a session advance a fact about the store instead of a claim by the file. Empty when the manifest
+            # carries none, and an empty session can never grant the fourth verdict.
+            STORE_SESSION=$(python3 -c "import json;print(json.load(open('$T/store/manifest.json')).get('continuity',{}).get('market_session',''))" 2>/dev/null || true)
+            python3 scripts/slim_class.py "$T/fairvalue/ranges_slim.json" "$T/committed_slim.json" "$STORE_SESSION" > /tmp/slim_class.txt 2>/tmp/slim_diff_rows.txt
+            echo "slim verdict: $(cat /tmp/slim_class.txt) (store session ${STORE_SESSION:-none})" | tee -a "$GITHUB_STEP_SUMMARY"
+            case "$(cat /tmp/slim_class.txt)" in
+              session-advance) echo "ranges_slim.json is one session behind the store and is carried: the regeneration from this session's store publishes" ;;
+              none) : ;;
+              *) echo "::error::fairvalue/ranges_slim.json is stale against slim_regen ($(cat /tmp/slim_class.txt) difference). 4zg fails this run after the data commit; a numeric difference keeps the slim out of the data commit." ;;
+            esac
           else
             echo none > /tmp/slim_class.txt
             echo "slim: the committed file is exactly what slim_regen produces" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -654,8 +663,10 @@ jobs:
             [ -e "$p" ] && git add "$p"
           done
           for p in flow_combo_*.json; do [ -e "$p" ] && git add "$p"; done
+          # session-advance stages the regeneration: the committed file was right for the session before, and what
+          # this commit publishes is the derivation from the store it publishes. wording is staged and still fails 4zg.
           case "$SLIM_CLASS" in
-            none|wording) git add fairvalue/ranges_slim.json 2>/dev/null || true ;;
+            none|wording|session-advance) git add fairvalue/ranges_slim.json 2>/dev/null || true ;;
             *) echo "ranges_slim.json held out of the data commit (verdict: '${SLIM_CLASS:-missing}')" ;;
           esac
           if [ -f /tmp/card_status_unsound ]; then echo "card_status held out of the data commit (unsound)"; else git add fairvalue/card_status.json 2>/dev/null || true; fi
@@ -670,7 +681,13 @@ jobs:
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
           C=$(cat /tmp/slim_class.txt 2>/dev/null || echo numeric)
-          if [ "$C" != none ]; then echo "::error::fairvalue/ranges_slim.json is stale against slim_regen ($C). Regenerate it and commit it in its own commit; the data commit went out without it."; exit 1; fi
+          # SESSION-ADVANCE IS THE ONE DIFFERENCE THAT IS NOT A DEFECT (main, 1 January 2027): the numbers moved because
+          # the session moved, the regeneration from this session's store is what the commit carries, and the run stays
+          # green. A file that claims the same session and still disagrees never reaches this word.
+          case "$C" in
+            none|session-advance) echo "slim verdict: $C - nothing for 4zg to fail" ;;
+            *) echo "::error::fairvalue/ranges_slim.json is stale against slim_regen ($C). Regenerate it and commit it in its own commit; the data commit went out without it."; exit 1 ;;
+          esac
       - name: 4z3g. An unsound card_status fails this run after the data is committed (it was kept out of the commit)
         if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
         run: |
