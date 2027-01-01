@@ -71,12 +71,16 @@ def main():
         ceiling = json.load(open(BASELINE, encoding='utf-8')).get('ceiling')
     except Exception:
         pass
-    if ceiling is not None and len(found) > ceiling:
-        print('type_name_check: %d error(s) against a ceiling of %d - the baseline may not rise' % (len(found), ceiling))
-        return 1
     key = lambda e: (e['file'], e['message'])
     known_keys = {key(e) for e in known}
     new = [e for e in found if key(e) not in known_keys]
+    # THE BASELINE MAY NOT RISE (main, 1 January 2027): a count above the ceiling is refused even when the entries are all
+    # known ones, because a baseline that can grow is a debt being rolled over rather than paid down.
+    if ceiling is not None and len(found) > ceiling:
+        print('type_name_check: %d error(s) against a ceiling of %d - the baseline may not rise' % (len(found), ceiling))
+        for e in new:
+            print('  NEW %s: %s' % (e['file'], e['message']))
+        return 1
     print('type_name_check: %d error(s) from tsc (ceiling %s), %d in the baseline, %d new'
           % (len(found), ceiling, len(found) - len(new), len(new)))
     for e in new:

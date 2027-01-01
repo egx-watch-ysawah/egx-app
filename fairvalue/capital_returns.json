@@ -2634,5 +2634,470 @@
   "unit_source": "read from the statement header (بالجنيه المصرى); served in millions of EGP",
   "warning_ar": ""
  },
- "_source_rule": "A field that names a source must name a DOCUMENT: a disclosure URL with a date and an id, opened and read, or a sentence saying the document does not exist. Not a description of a document and not a path built from a template (reader2/pdfs/<CODE>.pdf). A path nobody opened reads as sourced in every consumer and is the same fault class as a share count derived from a typed nominal. Five rows were that shape on 30 Dec 2026 and were replaced with addresses opened and confirmed; CCRS's document opens but its text layer is broken OCR, so its period is the disclosure's title, not a line read off the document."
+ "_source_rule": "A field that names a source must name a DOCUMENT: a disclosure URL with a date and an id, opened and read, or a sentence saying the document does not exist. Not a description of a document and not a path built from a template (reader2/pdfs/<CODE>.pdf). A path nobody opened reads as sourced in every consumer and is the same fault class as a share count derived from a typed nominal. Five rows were that shape on 30 Dec 2026 and were replaced with addresses opened and confirmed; CCRS's document opens but its text layer is broken OCR, so its period is the disclosure's title, not a line read off the document.",
+ "EOSB": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "EOSB",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "typeset Arabic document, legacy font encoding so the tables do not extract as text; every figure read off the page image at 200dpi (balance sheet p5, income statement p6, cash flow p9)",
+   "source_url": "https://foudalens.com/disclosures/EOSB.CA/financial_statement/2026-11-16_297912_n2bbd1584a0.pdf",
+   "pdf_sha256": "da688eb5ec7428c98f1b52f304e075ae4c6b919ee417d19c91d94a5d357c2b42",
+   "text_sha256": "a21950c91d995b92aa2299161b27323941bad306a1b8b827daecd8c9597c3ce6",
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/EOSB.CA/financial_statement/2026-11-16_297912_n2bbd1584a0.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 9.4,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "FWRY": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "FWRY",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "typeset English translation, originally issued in Arabic; figures read off page images at 200dpi (pages 4, 5, 8)",
+   "source_url": "https://foudalens.com/disclosures/FWRY.CA/financial_statement/2026-11-16_297974_2.pdf",
+   "pdf_sha256": "47eccfa143ca2b20f0dd0d9a848342a18f6b647332be737fa52cf9da6cdbcbaf",
+   "text_sha256": "ca23f9464d4be828ee19d40552f79e2fd66a3c728a6f50f9d7aa7db18b9fd92d",
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/FWRY.CA/financial_statement/2026-11-16_297974_2.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 36.9,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "GGRN": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "GGRN",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "image-only Arabic scan, every figure read off the page at 200 dpi",
+   "source_url": "https://foudalens.com/disclosures/GGRN.CA/financial_statement/2026-11-16_297966_1.pdf",
+   "pdf_sha256": "59e7207cb461665a44c60d9e2b68a94d3dc2f15e60fb2912c7376d2f79119fab",
+   "text_sha256": null,
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/GGRN.CA/financial_statement/2026-11-16_297966_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 13.5,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "GPIM": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "GPIM",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "image-only Arabic scan read off the page at 200 dpi, re-read at 400 dpi where a subtotal did not close",
+   "source_url": "https://foudalens.com/disclosures/GPIM.CA/financial_statement/2026-10-28_296657_1.pdf",
+   "pdf_sha256": "0b709fbdfb77868c2a971066a038b27820a80dc42f129ddddd7534e870ef23fa",
+   "text_sha256": null,
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/GPIM.CA/financial_statement/2026-10-28_296657_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 2.3,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "HBCO": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "HBCO",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "image-only Arabic scan read off the page at 200 dpi, re-read at 400 dpi where a total did not close",
+   "source_url": "https://foudalens.com/disclosures/HBCO.CA/financial_statement/2026-07-30_298566_1.pdf",
+   "pdf_sha256": "e162f76ddd94fa1dce0351822cd67f3bb93bcb9a876ae7398c98b9fd4d87146e",
+   "text_sha256": null,
+   "roce_definition_note": null
+  },
+  "period": "2026-06-30",
+  "statement_source": "https://foudalens.com/disclosures/HBCO.CA/financial_statement/2026-07-30_298566_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 42.7,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "IDRE": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "IDRE",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "image-only Arabic scan read off the page at 200 dpi",
+   "source_url": "https://foudalens.com/disclosures/IDRE.CA/financial_statement/2026-11-15_297763_1.pdf",
+   "pdf_sha256": "6cb26fa7ef643755ac7d1baceec78501df3b517abb34c985079f6ae19a8fc962",
+   "text_sha256": null,
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/IDRE.CA/financial_statement/2026-11-15_297763_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": -0.7,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "INFI": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "INFI",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "page images rendered at 400-500 dpi and read on the image. The PDF has a text layer but it extracts as fragmented Arabic with broken digit order, so no figure was taken from it",
+   "source_url": "https://foudalens.com/disclosures/INFI.CA/financial_statement/2026-11-02_296943_1.pdf",
+   "pdf_sha256": "0804f811a2603327c3a5cc03a8f5720b47a21291d96df67e268bb3619803e83e",
+   "text_sha256": "15ca1ce06d267b24684cf83ec4ad43ca747f45be544592b762def89b9fa6fd20",
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/INFI.CA/financial_statement/2026-11-02_296943_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 19.1,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "ISPH": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "ISPH",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "English typeset translation, but the primary-statement pages are images in this PDF (only the notes carry a text layer), so they were rendered at 200 dpi and read on the image",
+   "source_url": "https://foudalens.com/disclosures/ISPH.CA/financial_statement/2026-11-15_297819_1.pdf",
+   "pdf_sha256": "ac3db336227043098c4f8f9df27e94a3d8b9a93216fc10e46007709f3a36883e",
+   "text_sha256": "27aa4ceb35422a76a1e21965a1f43d6c5529323bbe7672775b05fde1f169f3f2",
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/ISPH.CA/financial_statement/2026-11-15_297819_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 52.6,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "LCSW": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "LCSW",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "Arabic typeset, clean Unicode text layer. The balance sheet and profit or loss were rendered at 200 dpi and read on the image to confirm the figures; the cash-flow page was read from the text layer and every printed subtotal on it was re-added",
+   "source_url": "https://foudalens.com/disclosures/LCSW.CA/financial_statement/2026-11-15_297814_2.pdf",
+   "pdf_sha256": "a6501aa22adf250c0bd2d1c01f4537ba7286bc66db3853748263998ee2214c08",
+   "text_sha256": "cbe292f93c4e9a1093e369834fbaf5f415d13f1b4fc5f04cd44119c65c9c4e61",
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/LCSW.CA/financial_statement/2026-11-15_297814_2.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 26.6,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "MBEG": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "MBEG",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "text layer, English, fully usable - pdftotext -layout on pages 3-4",
+   "source_url": "https://foudalens.com/disclosures/MBEG.CA/financial_statement/2026-09-15_295155_1.pdf",
+   "pdf_sha256": "b991bc7f080ea6a8f63a715b65f71d2b739efb348a3d49590c6f6838c48bd0b0",
+   "text_sha256": "3a4e280228642855edc52c189fbdc410aad8361d37ab635360f14caab5a9b14f",
+   "roce_definition_note": null
+  },
+  "period": "2026-06-30",
+  "statement_source": "https://foudalens.com/disclosures/MBEG.CA/financial_statement/2026-09-15_295155_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 11.0,
+   "reason_ar": ""
+  }
+ },
+ "MMAT": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "MMAT",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "image-only Arabic scan (CamScanner), no text layer; every page rendered at 220 dpi and read on the image",
+   "source_url": "https://foudalens.com/disclosures/MMAT.CA/financial_statement/2026-11-16_298021_1.pdf",
+   "pdf_sha256": "2770c46a7f764770a0f0b6dc24cd68d3f32caff27f9b0b3043ba2b7c051f5d61",
+   "text_sha256": null,
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/MMAT.CA/financial_statement/2026-11-16_298021_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": -11.0,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "PHTV": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "PHTV",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "image-only scan of the English translation of the Arabic filing ('Translated from the originally issued in Arabic'); no text layer at all (pdftotext returns 56 bytes), so every figure was read off the rendered page image at 175 dpi",
+   "source_url": "https://foudalens.com/disclosures/PHTV.CA/financial_statement/2026-11-16_298034_1.pdf",
+   "pdf_sha256": "68fdd59059f5edf97d680d75418129c2dc198b7af5b5c51e835eeabc0ea51c72",
+   "text_sha256": null,
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/PHTV.CA/financial_statement/2026-11-16_298034_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 29.9,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "PRDC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "PRDC",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "balance sheet and profit or loss read off page images at 175 dpi; cash-flow page read from the text layer and then checked against its printed subtotals",
+   "source_url": "https://foudalens.com/disclosures/PRDC.CA/financial_statement/2026-11-25_298565_2.pdf",
+   "pdf_sha256": "cf14ae32c2d1e241e70d35081a6e1b69ccb75a8198823ee69e167d12cd5c0143",
+   "text_sha256": "625c07117ff18815a685dc189384a47985297e87d1b3b641ea8bf077fa1339ed",
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/PRDC.CA/financial_statement/2026-11-25_298565_2.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 6.3,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "RACC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "RACC",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "text layer usable for the cash-flow page",
+   "source_url": "https://foudalens.com/disclosures/RACC.CA/financial_statement/2026-11-11_297356_1.pdf",
+   "pdf_sha256": "ba8de2e4f2967007a27955881f37aa24ae47b12e09163c75f0190868f248433d",
+   "text_sha256": "8d5a9770eae932d34afd1a6966b76f56d4d3daf24adb1828358983964d9044e0",
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/RACC.CA/financial_statement/2026-11-11_297356_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 23.3,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "RMDA": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "RMDA",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "typeset English translation, originally issued in Arabic; figures read off page images at 200dpi (pages 4, 5, 8)",
+   "source_url": "https://foudalens.com/disclosures/RMDA.CA/financial_statement/2026-11-11_297373_2.pdf",
+   "pdf_sha256": "97a494d8a1e1e73d578e61e8e6127993928fb3982f713bb5bb828dbaa1672a7d",
+   "text_sha256": "d7d05b8e414a55126628711f5cc7f87425889aa748aa1d68cfc101166f7b4b00",
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/RMDA.CA/financial_statement/2026-11-11_297373_2.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 34.0,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "SKPC": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "SKPC",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "balance sheet and profit or loss read off page images at 175 dpi; cash flow read from the text layer and checked against its printed subtotals",
+   "source_url": "https://foudalens.com/disclosures/SKPC.CA/financial_statement/2026-11-12_297467_1.pdf",
+   "pdf_sha256": "29974fa5a2626893942bc9f8f2d7ed6ddaa66c5f7bcb163a8b6700a29b1aacc9",
+   "text_sha256": "9107c7dcae3df5aeaabd0ea91dfb0ef3b32a06769acd9df0936b4d55d6a8e5a8",
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/SKPC.CA/financial_statement/2026-11-12_297467_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 23.0,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "UNIT": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "UNIT",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "text layer usable for the cash-flow page (PDF p8, printed p7); the balance-sheet and income-statement pages of the same file do not extract, so they need a page read",
+   "source_url": "https://foudalens.com/disclosures/UNIT.CA/financial_statement/2026-11-19_298310_1.pdf",
+   "pdf_sha256": "21b45093477fbbb40d34ca00470623b1e68fbbee93ba50136d95547e17370163",
+   "text_sha256": "ea6a49b56659db82573bc864542b54418b177f340c3ba7807f1ef7579635a9c7",
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/UNIT.CA/financial_statement/2026-11-19_298310_1.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 18.6,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ },
+ "VALU": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "VALU",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "image-only Canon copier scan, no text layer; read off rendered page images at 320-330 dpi in crops",
+   "source_url": "https://foudalens.com/disclosures/VALU.CA/financial_statement/2026-11-16_297958_2.pdf",
+   "pdf_sha256": "03e0e38f3a72743f5375d8d9d7255a466c7bd4c8bdde50d20567faceab612738",
+   "text_sha256": null,
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/VALU.CA/financial_statement/2026-11-16_297958_2.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": 53.1,
+   "reason_ar": ""
+  }
+ },
+ "WKOL": {
+  "status": "computed",
+  "source": {
+   "manifest": "fairvalue/statement_reader_manifest.json",
+   "code": "WKOL",
+   "read_at": "2027-01-01T10:14:42",
+   "read_method": "image-only Arabic scan; every figure read off the page image at 300 dpi",
+   "source_url": "https://foudalens.com/disclosures/WKOL.CA/financial_statement/2026-11-17_347594_nc20f86be6b.pdf",
+   "pdf_sha256": "1a122851aff398b25bdb5f9c79ea470c198c90fad5f7d2920900cce8309413cf",
+   "text_sha256": null,
+   "roce_definition_note": null
+  },
+  "period": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/WKOL.CA/financial_statement/2026-11-17_347594_nc20f86be6b.pdf",
+  "statement_date": null,
+  "roce": {
+   "value": -1.5,
+   "reason_ar": ""
+  },
+  "fcf": {
+   "value": null,
+   "prior": null,
+   "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
+  }
+ }
 }
