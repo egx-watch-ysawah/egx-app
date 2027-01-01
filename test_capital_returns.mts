@@ -90,7 +90,7 @@ t('zero sits on the left when the free cash flow is positive', html(ORAS).includ
 t('zero sits on the right when it is negative', m.includes('data-zero="right"'), '');
 const face = m.split('<details')[0];   // everything above the drawer is the face
 t('the face carries no caption sentence about the bar', !face.includes('والطول كله') && !face.includes('والصافي') && !face.includes('التشغيل + الرأسمالي'), face.match(/cr-cap[^<]*/)?.[0]);
-t('the only caption left on the face is the period date', (m.match(/cr-cap/g) || []).length === 2 && !m.includes('التشغيل + الرأسمالي'), (m.match(/cr-cap[^<]*/g) || []).slice(0, 3));
+t('the face carries three captions - the period, the basis and the period end - and none of them is about the bar', (m.match(/cr-cap/g) || []).length === 3 && !m.includes('التشغيل + الرأسمالي'), (m.match(/cr-cap[^<]*/g) || []).slice(0, 3));
 t('the explanation is in the drawer instead', m.includes('الشريط:') && m.includes('الشريط بيحط التشغيل'), m.slice(-500));
 t('the zero end carries a short marker on the face', m.includes('cr-zero-lab') && m.includes('صفر'), '');
 t('AMPI each segment carries its own number', m.includes('1,993,728') && m.includes('-477,965'), m.slice(0, 900));

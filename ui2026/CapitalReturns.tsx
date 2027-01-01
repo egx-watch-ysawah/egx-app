@@ -440,7 +440,16 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
           {!roceRefused && pend ? <small className="cr-cap">الفترة: {pend}.{priorShown ? ''
             : priorOffFace ? ' مفيش رقم قبل معروض، فمفيش مقارنة.' : ' مفيش رقم قبل مسجل، فمفيش مقارنة.'}</small> : null}
           {ROCE_PILOT.has(String(code || '')) && pilotNote((rec as any).roce_note) ? <small className="cr-cap" data-pilot-note="roce">{pilotNote((rec as any).roce_note)}</small> : null}
-          {ROCE_PILOT.has(String(code || '')) && basisAr((rec as any).basis) ? <small className="cr-cap" data-pilot-basis="1">الأساس: {basisAr((rec as any).basis)}.</small> : null}
+          {/* THE BASIS LINE IS ON EVERY CARD (main, 1 January 2027): 100 records carry a basis and 56 do not, and a card
+              whose record carries none says so in the same place and the same voice rather than going quiet. A reader
+              comparing two cards has to be able to tell «standalone» from «we do not know» without opening anything -
+              the same rule as the missing-inputs sentence on the free-cash-flow row, one field over.
+              A READER IS NEVER SENT TO A RECORD THEY CANNOT OPEN (main, 1 January 2027): the absence sentence says
+              the basis is not recorded, not where it is not recorded. «الأساس مش مسجل.» is the third member of the
+              family beside «الأساس: مجمع.» and «الأساس: مستقل.», and it is why the line does not name the register. */}
+          <small className="cr-cap" data-basis={basisAr((rec as any).basis) ? 'stated' : 'not-recorded'}>
+            {basisAr((rec as any).basis) ? 'الأساس: ' + basisAr((rec as any).basis) + '.' : 'الأساس مش مسجل.'}
+          </small>
         </div>
       ) : null}
       {fcf ? (

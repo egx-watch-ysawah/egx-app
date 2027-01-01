@@ -47,6 +47,44 @@ t('MHOT: its period string says it is a three-month interim, not a nine-month on
 t('MHOT: its period_ar is untranslated, which is a separate gap and not a pilot failure',
   /three-month/.test(String(mhot?.period_ar)), String(mhot?.period_ar).slice(0, 40));
 
+
+// THE BASIS LINE IS ON EVERY CARD, and a record without one says so (main, 1 January 2027).
+const basisIdx = src.split('\n').findIndex(l => l.includes('data-basis='));
+const basisBlock = basisIdx < 0 ? '' : src.split('\n').slice(basisIdx, basisIdx + 3).join('\n');
+const basisLine = src.split('\n').find(l => l.includes('data-basis=')) || '';
+t('the basis line is not gated on the pilot codes', basisLine !== '' && !/ROCE_PILOT/.test(basisLine), basisLine.trim().slice(0, 80));
+// the absence sentence says the basis is not recorded, not where it is not recorded: a reader may not be sent to a
+// register they cannot open, which is the rule test_capital_returns_face C7 already holds the ROCE sentences to.
+t('a record with no basis prints the sentence that says so rather than nothing',
+  /الأساس مش مسجل\./.test(basisBlock) && !/في السجل/.test(basisBlock), basisBlock.trim().slice(0, 120));
+// an unknown value is a third case, not a fifth: it falls to the same sentence as a missing one and never to a guess.
+// 'separate' is live in the tree today and GRCA is about to be the next - a test that only knows two shapes cannot see it.
+t('a basis that is not one of the two known values takes the absence sentence, not a guess',
+  basisAr('separate') === '' && basisAr('both') === '' && basisAr('unknown') === '',
+  JSON.stringify([basisAr('separate'), basisAr('both'), basisAr('unknown')]));
+// THREE SHAPES, AND EACH ONE HAS A LIVE RECORD BEHIND IT (main, 1 January 2027). A stated basis prints; a missing one
+// says so; and a value the card does not know is the third case - it takes the same absence sentence as a missing one
+// and never rounds to a guess. Patch 36 moved SCEM from the second shape to the first by reading its statements, so the
+// absence case is now carried by a record that still has none (EOSB) and the third by one that carries a value the card
+// cannot name (SCFM, «separate»). GRCA is the refusal: its ROCE is withheld and its reason names both bases.
+const SCEM = CR['SCEM'];
+t('SCEM: a printed ROCE whose record now carries a read basis, quoted off the statements',
+  typeof SCEM?.roce?.value === 'number' && basisAr(SCEM?.basis) === 'مجمع'
+  && (SCEM?.source?.basis_source?.quotes || []).length === 3,
+  JSON.stringify([SCEM?.roce?.value, SCEM?.basis, (SCEM?.source?.basis_source?.quotes || []).length]));
+const EOSB = CR['EOSB'];
+t('EOSB: a printed ROCE with no basis on the record still states the absence',
+  typeof EOSB?.roce?.value === 'number' && basisAr(EOSB?.basis) === '', JSON.stringify([EOSB?.roce?.value, EOSB?.basis]));
+const SCFM = CR['SCFM'];
+t('SCFM: a basis value the card does not know takes the absence sentence, not a guess',
+  String(SCFM?.basis || '').toLowerCase() === 'separate' && basisAr(SCFM?.basis) === '',
+  JSON.stringify([SCFM?.basis, basisAr(SCFM?.basis)]));
+const GRCA = CR['GRCA'];
+t('GRCA: the ROCE refuses and its reason names both bases rather than choosing one',
+  GRCA?.roce?.refused === true && basisAr(GRCA?.basis) === ''
+  && /مجمعة/.test(String(GRCA?.roce?.reason_ar)) && /مستقلة/.test(String(GRCA?.roce?.reason_ar)),
+  JSON.stringify([GRCA?.roce?.refused, GRCA?.basis, String(GRCA?.roce?.reason_ar).slice(0, 40)]));
+
 // NO RANKING OR CROSS-PERIOD POSITION
 t('the card renders no percentile, rank or peers position',
   !/percentile|مئوي|ترتيب|rank\s*\(|vs peers/i.test(src));
