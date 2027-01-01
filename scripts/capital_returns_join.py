@@ -26,6 +26,7 @@ Usage:
 Exit 0 when it wrote or found nothing to write; 1 when a finding, a hold or a refusal needs a person.
 """
 import argparse
+import datetime
 import json
 import os
 import sys
@@ -175,6 +176,9 @@ def main():
             basis = entry.get('basis')
             citation = {
                 'manifest': mpath, 'code': code, 'read_at': entry.get('read_at'),
+                # WHEN THE JOIN WROTE, not when the reader read: read_at is the reader's clock and the card needs to be able
+                # to say which of the two it is showing. A pass window in read_at_note must never become a fetch timestamp.
+                'joined_at': datetime.datetime.now().isoformat(timespec='seconds'),
                 'read_method': entry.get('read_method'), 'source_url': entry.get('source_url'),
                 'source_url_provenance': entry.get('source_url_provenance'),
                 'pdf_sha256': entry.get('pdf_sha256'), 'text_sha256': entry.get('text_sha256'),
