@@ -17,7 +17,8 @@ import React from 'react';
 // with no `why` object at all is not on the scheme yet and shows nothing, which is the old behaviour rather than 226
 // pages growing a marker overnight.
 export type WhyEntry = { short?: string[] | null; full?: string[] | null };
-export type WhyRec = { why?: Record<string, WhyEntry> | null; drawer_notes?: string[] | null; drawer_notes_short?: string[] | null };
+export type WhyRec = { why?: Record<string, WhyEntry> | null; drawer_notes?: string[] | null; drawer_notes_short?: string[] | null;
+  unit?: string | null; source?: string | null };
 
 const ARABIC = /[\u0600-\u06FF]/;
 const arOnly = (v: unknown): string => (typeof v === 'string' && ARABIC.test(v) ? v : '');
@@ -155,7 +156,18 @@ function Rows({ lines, face }: { lines: string[]; face?: boolean }) {
 }
 
 
-export function Arrow({ rec, limb }: { rec: WhyRec; limb: string }) {
+// THE DRAWER CARRIES WHERE THE SCALE CAME FROM (main, 1 January 2027). The face prints the unit beside the figure, which
+// tells a reader what scale to read; this line tells them where it came from, which is the question a reader checking us
+// against the filing actually asks. It lived in a local Why() in CapitalReturns.tsx that nothing rendered after the arrow
+// moved here, so the statement's own wording of the unit reached nobody.
+function unitLine(rec: WhyRec): string {
+  const u = String(rec?.unit || '').trim();
+  if (!u) return '';
+  const b = String(rec?.source || '').split('/').filter(Boolean).pop() || '';
+  return u + ' في القوائم' + (b ? ' · من ' + b : '');
+}
+
+export function Arrow({ rec, limb, barNote }: { rec: WhyRec; limb: string; barNote?: string }) {
   const { short, full, optedIn } = whyLines(rec, limb);
   if (short.length !== 3) {
     // The page is on the scheme and this number has no answers yet: say so, do not vanish.
@@ -171,6 +183,8 @@ export function Arrow({ rec, limb }: { rec: WhyRec; limb: string }) {
       <summary aria-label="اشرحلي"><i className="cr-chev" aria-hidden="true" /></summary>
       <div className="cr-arrow-b">
         <Rows lines={short} face />
+        {unitLine(rec) ? <p data-drawer-unit="1"><b>الوحدة:</b> {unitLine(rec)}</p> : null}
+        {limb === 'fcf' && barNote ? <p data-drawer-bar="1"><b>الشريط:</b> {barNote}</p> : null}
         {full.length ? (
           <details className="cr-arrow cr-arrow2" data-arrow-detail={limb}>
             <summary aria-label="التفصيل"><span className="cr-arrow2-l">التفصيل</span><i className="cr-chev" aria-hidden="true" /></summary>

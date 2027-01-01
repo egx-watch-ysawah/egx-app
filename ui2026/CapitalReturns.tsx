@@ -248,41 +248,8 @@ function VerdictChip({ rec, code }: { rec: CapRec; code?: string }) {
 
 // «إزاي تستفيد»: three parts, and each part prints the file's own words. A part the file does not carry is not
 // rendered - the drawer does not fill itself with prose this component made up.
-function Why({ rec, period, srcName, barNote }: { rec: CapRec; period: string; srcName: string; barNote: string }) {
-  const notes = (Array.isArray((rec as any).drawer_notes_ar) ? (rec as any).drawer_notes_ar : Array.isArray(rec.drawer_notes) ? rec.drawer_notes : [])
-    .map((x: unknown) => arOnly(x)).filter((x: string) => !!x);
-  const meaning = arOnly(rec.roce?.line) || arOnly((rec.roce as any)?.line_ar) || arOnly(rec.roce?.note);
-  const effect = arOnly(rec.fcf?.note) || arOnly((rec.fcf as any)?.note_ar);
-  if (!meaning && !effect && !notes.length && !period) return null;
-  return (
-    <details className="cr-why" data-why="1">
-      <summary>إزاي تستفيد</summary>
-      <div className="cr-why-b">
-        {meaning ? <p><b>معناها:</b> {meaning}</p> : null}
-        {barNote ? <p><b>الشريط:</b> {barNote}</p> : null}
-        {effect ? <p><b>التدفق:</b> {effect}</p> : null}
-        {arOnly((rec.roce as any)?.reason_ar) ? <p><b>سبب رفض العائد:</b> {arOnly((rec.roce as any)?.reason_ar)}</p> : null}
-        {arOnly((rec.fcf as any)?.reason_ar) ? <p><b>سبب رفض التدفق:</b> {arOnly((rec.fcf as any)?.reason_ar)}</p> : null}
-        {notes.map((n, i) => <p key={i}>{n}</p>)}
-        {period ? <p><b>الفترة:</b> منتهية {period}{rec.basis ? ' · ' + rec.basis : ''}</p> : null}
-        {unitLabel(rec.unit) ? <p><b>الوحدة:</b> {unitLabel(rec.unit)} في القوائم{srcName ? ' · من ' + srcName : ''}</p> : null}
-      </div>
-    </details>
-  );
-}
-
-// The reader's file, once per page load. A missing file, a missing code or a failed read renders nothing: the card
-// must not show a field it has no record for.
-let _cache: Promise<Record<string, CapRec>> | null = null;
-function loadAll(): Promise<Record<string, CapRec>> {
-  if (!_cache) {
-    _cache = fetch('fairvalue/capital_returns.json', { cache: 'no-store' })
-      .then(r => (r.ok ? r.json() : {}))
-      .then((j: any) => (j && typeof j === 'object' && j.rows && typeof j.rows === 'object' ? j.rows : (j || {})))
-      .catch(() => ({}));
-  }
-  return _cache;
-}
+// The local Why() that held the unit line and the bar explanation is deleted (1 January 2027): nothing rendered it
+// after the arrow moved to ui2026/Why.tsx, so its two lines moved there rather than staying here unread.
 export function useCapitalReturns(code: string): CapRec | null {
   const [rec, setRec] = React.useState<CapRec | null>(null);
   React.useEffect(() => {
@@ -409,7 +376,7 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
               )
             )}
           </div>
-          {fcfRefused || fcfPending ? null : <Arrow rec={rec} limb="fcf" />}
+          {fcfRefused || fcfPending ? null : <Arrow rec={rec} limb="fcf" barNote={barNote} />}
           {fcfRefused || fcfPending ? null : (pend ? <small className="cr-cap">منتهية {pend}.</small> : null)}
           {fcfRefused || fcfPending || !unitAr(unit) ? null : <FcfBar value={fcfValue as number} ocf={fcf.ocf} capex={fcf.capex} unit={unit} />}
         </div>

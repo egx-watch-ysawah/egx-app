@@ -17,7 +17,12 @@ const ADCI = {
   fcf: { value: -91813773, ocf: -56583215, capex: 35230607, prior: -401000 },
 };
 const AMPI = {
-  code: 'AMPI', basis: 'standalone', period: '9M to 30 Sep 2026', unit: 'EGP',
+  code: 'AMPI', basis: 'standalone', period: '9M to 30 Sep 2026', unit: 'EGP', source: 'batch2_data/AMPI.json',
+  // THE DRAWER MOUNTS ON THREE ANSWERS PER NUMBER (the arrow's own contract), and these two assertions are about the
+  // drawer, so the fixture carries them: they were red on HEAD because the component they described was rendered by
+  // nothing at all.
+  why: { roce: { short: ['معناها (العائد): خسارة تشغيل على رأس مال مستخدم.', 'بتأثر (العائد): مفيش إيرادات.', 'مقارنة (العائد): -33.7٪ قبل.'] },
+         fcf: { short: ['معناها (التدفق الحر): كاش التشغيل سالب.', 'بتأثر (التدفق الحر): إنفاق رأسمالي 1.99 مليون.', 'مقارنة (التدفق الحر): -2.47 مليون صافي.'] } },
   roce: { value: -33.4, prior: -33.7, operating_profit: -3877675, capital_employed: 11617440, line: '(خسائر) النشاط' },
   fcf: { value: -2471693, ocf: -477965, capex: 1993728, note: 'capital spending is 360,900 of property, plant and equipment plus 1,632,828 of intangibles' },
   warning: 'auditor\'s report carries a going-concern qualification: accumulated losses of 27,022,165 exceed half of share capital',
@@ -100,7 +105,10 @@ t('ORAS prints the value as the file carries it', o.includes('140'), o.slice(0, 
 t('ORAS is not converted to pounds', !o.includes('EGP') && !o.includes('جنيه'), o.slice(0, 300));
 
 // 4b. the unit is on the face whenever it is not plain pounds, and plain pounds stay unlabelled
-const ALCN = { code: 'ALCN', period: '9M to 30 Sep 2026', unit: 'thousands EGP', roce: { value: 12.8, prior: 12.9 }, fcf: { value: 4306381, ocf: 5000000, capex: 693619 } };
+const ALCN = { code: 'ALCN', period: '9M to 30 Sep 2026', unit: 'thousands EGP', roce: { value: 12.8, prior: 12.9 }, fcf: { value: 4306381, ocf: 5000000, capex: 693619 },
+  source: 'batch2_data/ALCN.json',
+  why: { roce: { short: ['معناها (العائد): ١٢٫٨٪.', 'بتأثر (العائد): ربح تشغيل.', 'مقارنة (العائد): ١٢٫٩٪ قبل.'] },
+         fcf: { short: ['معناها (التدفق الحر): ٤٫٣ مليون.', 'بتأثر (التدفق الحر): صرف ٠٫٧ مليون.', 'مقارنة (التدفق الحر): ٥٫٠ مليون تشغيل.'] } } };
 const al = html(ALCN);
 t('a unit that is not plain pounds is printed beside the figure, in Arabic', al.includes('بالآلاف جنيه'), al.slice(0, 400));
 t('the unit is inside the same isolated numeric run as the figure', /<bdi dir="ltr"[^>]*>4,306,381 بالآلاف جنيه<\/bdi>/.test(al), al.match(/<bdi[^>]*>4,306,381[^<]*/)?.[0]);
