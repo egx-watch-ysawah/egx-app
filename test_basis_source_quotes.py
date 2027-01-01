@@ -28,7 +28,9 @@ import os
 import re
 import sys
 
-CR = 'fairvalue/capital_returns.json'
+# OVERRIDABLE SO THE VOCABULARY CHECK CAN BE MADE TO BITE ON PURPOSE (test_shard_adapter.py does it with a basis the
+# card cannot name): a check with no case it has actually failed on is a claim.
+CR = os.environ.get('CR_PATH') or 'fairvalue/capital_returns.json'
 PAGES = 'studies_rest/studies_rest/pages'
 MANIFESTS = sorted(glob.glob('fairvalue/statement_reader_manifest*.json'))
 RENDERER = 'ui2026/CapitalReturns.tsx'

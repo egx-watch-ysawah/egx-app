@@ -131,5 +131,19 @@ rc, out = run(['test_fcf_capex_sign.py'])
 report(rc == 0, 'and the tree as it stands passes, so the control is the only thing that made it red',
        out.strip()[-200:])
 
+# 7. THE VOCABULARY CONTROL: a basis the card cannot name fails the build. This is the check that catches a reader's new
+# basis word - "single set" arrived tonight on six entries - before it reaches a card and prints the absence sentence
+# over a record that has a basis.
+named = json.load(open('fairvalue/capital_returns.json', encoding='utf-8'))
+first = next(c for c, r in named.items() if isinstance(r, dict) and str(r.get('basis') or '').strip())
+named[first]['basis'] = 'single set'
+vocab = os.path.join(tmp, 'cr_unknown_basis.json')
+json.dump(named, open(vocab, 'w', encoding='utf-8'))
+rc, out = run(['test_basis_source_quotes.py'], env={'CR_PATH': vocab})
+report(rc != 0 and 'single set' in out,
+       'a basis the card cannot name fails the vocabulary check', out.strip()[-260:])
+rc, out = run(['test_basis_source_quotes.py'])
+report(rc == 0, 'and the tree as it stands passes it, so the control is the only thing that made it red', out.strip()[-200:])
+
 print('\n%d failure(s)' % len(FAILS))
 sys.exit(1 if FAILS else 0)
