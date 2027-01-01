@@ -43,31 +43,34 @@ def entries_of(doc):
 
 
 def convert_entry(e):
-    """One reader entry in the shape the join reads. Keys the reader did not write are absent, not empty."""
+    """One reader entry in the shape the join reads: its own fields, keyed by code, with the working in `record`.
+
+    THE READER'S OWN FIELDS ARE CARRIED THROUGH UNTOUCHED. An earlier version copied a list of keys and dropped everything
+    else, which silently removed the `yield` block and the contract fields (issuer_as_printed, pdf_path, read_method,
+    read_at, text_available and the notes) - and the join refused every entry for a missing yield block. A converter that
+    discards what it does not recognise is not a converter, it is a filter with a friendly name. So the entry is copied,
+    `url` is renamed to `source_url` because that is the name the join reads, and the rest is the reader's own.
+    """
     if not isinstance(e, dict):
         raise SystemExit('not an entry: %s' % type(e).__name__)
     code = str(e.get('code') or '').strip()
     if not code:
         raise SystemExit('an entry carries no code')
-    out = {'code': code}
-    for src, dst in (('state', 'state'), ('status', 'status'), ('period', 'period'),
-                     ('statement_date', 'statement_date'), ('unit', 'unit'), ('pages', 'pages'),
-                     ('reason', 'reason'), ('read_at', 'read_at'), ('read_method', 'read_method')):
-        if e.get(src) is not None:
-            out[dst] = e[src]
+    out = dict(e)
+    out['code'] = code
+    # THE JOIN ASKS FOR `status`; this reader writes `state`. One is the other's name, not a different fact.
+    if out.get('status') is None and out.get('state') is not None:
+        out['status'] = out['state']
     url = e.get('url') if e.get('url') is not None else e.get('source_url')
     if url is not None:
         out['source_url'] = url
-    if e.get('basis') is not None:
-        out['basis'] = e['basis']
-    # the flat roce fields become the object the join maps; a field the reader did not write stays out of it
+    # the flat roce fields, for the older shard shape that carried them at the root
     roce = {}
     for src, dst in (('roce_value', 'value'), ('roce_numerator', 'numerator'), ('roce_base', 'capital_employed')):
         if NUM(e.get(src)) is not None:
             roce[dst] = e[src]
     if roce:
         out['roce'] = roce
-    # the free cash flow, and its two inputs ONLY if the reader carried them
     fcf = {}
     if NUM(e.get('fcf')) is not None:
         fcf['value'] = e['fcf']
@@ -78,22 +81,38 @@ def convert_entry(e):
         fcf['reason'] = e['fcf_reason']
     if fcf:
         out['fcf'] = fcf
-    # THE JOIN TAKES A FIGURE'S WORK FROM THE ENTRY'S `record` OBJECT, NOT FROM ITS ROOT (scripts/capital_returns_join.py:
-    # record_of(), the create path and the fill path that gives a record its ocf and capex). So the same figures are
-    # written there under the join's own field names - `capital_employed` becomes `denominator` because that is what the
-    # join reads - and only the fields the reader actually wrote go in. A shard that carries a free cash flow without
-    # ocf and capex therefore produces a record object that cannot fill anything, which is the honest outcome.
+    # THE JOIN TAKES A FIGURE'S WORK FROM THE ENTRY'S `record` OBJECT (scripts/capital_returns_join.py: record_of(), the
+    # create path, and the fill path that gives a record its ocf and capex). The working is read from the `yield` block
+    # when the reader writes one, and from the flat root fields otherwise; only the fields the reader actually wrote go in,
+    # so a shard without ocf and capex still cannot fill anything.
     rec = {}
-    if roce:
+    y = e.get('yield') if isinstance(e.get('yield'), dict) else {}
+    rv = NUM(y.get('roce_pct')) if y else None
+    if rv is not None:
+        rec['roce'] = {'value': rv}
+        if NUM(y.get('roce_numerator')) is not None:
+            rec['roce']['numerator'] = y['roce_numerator']
+        den = NUM(y.get('roce_denominator')) if NUM(y.get('roce_denominator')) is not None else NUM(y.get('roce_base'))
+        if den is not None:
+            rec['roce']['denominator'] = den
+        if NUM(y.get('prior')) is not None:
+            rec['roce']['prior'] = y['prior']
+    yf = NUM(y.get('fcf')) if y else None
+    if yf is not None:
+        rec['fcf'] = {'value': yf}
+        for k in ('ocf', 'capex', 'prior'):
+            if NUM(y.get(k)) is not None:
+                rec['fcf'][k] = y[k]
+    if y.get('unit') or out.get('unit'):
+        rec['unit'] = y.get('unit') or out.get('unit')
+    if roce and 'roce' not in rec:
         rec['roce'] = {'value': roce['value']} if 'value' in roce else {}
         if 'numerator' in roce:
             rec['roce']['numerator'] = roce['numerator']
         if 'capital_employed' in roce:
             rec['roce']['denominator'] = roce['capital_employed']
-    if fcf:
+    if fcf and 'fcf' not in rec:
         rec['fcf'] = dict(fcf)
-    if out.get('unit'):
-        rec['unit'] = out['unit']
     if rec:
         out['record'] = rec
     return out
@@ -119,10 +138,10 @@ def main():
     doc = json.load(open(a.src, encoding='utf-8'))
     keyed = convert(doc)
     entries = list(keyed.values())
-    with_roce = sum(1 for e in entries if 'roce' in e)
-    with_fcf = sum(1 for e in entries if 'fcf' in e and NUM(e['fcf'].get('value')) is not None)
-    with_inputs = sum(1 for e in entries if 'fcf' in e and NUM(e['fcf'].get('ocf')) is not None
-                      and NUM(e['fcf'].get('capex')) is not None)
+    with_roce = sum(1 for e in entries if isinstance((e.get('record') or {}).get('roce'), dict))
+    with_fcf = sum(1 for e in entries if NUM(((e.get('record') or {}).get('fcf') or {}).get('value')) is not None)
+    with_inputs = sum(1 for e in entries if NUM((((e.get('record') or {}).get('fcf') or {})).get('ocf')) is not None
+                      and NUM((((e.get('record') or {}).get('fcf') or {})).get('capex')) is not None)
     print('%d entries, %d with a roce, %d with a free cash flow, %d of those with both inputs'
           % (len(entries), with_roce, with_fcf, with_inputs))
     if with_fcf and with_inputs < with_fcf:

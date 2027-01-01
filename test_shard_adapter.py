@@ -86,6 +86,31 @@ report('ocf' not in doc['entries']['AAAA'].get('record', {}).get('fcf', {}),
 report(doc['entries']['CCCC'].get('state') == 'refused' and doc['entries']['CCCC'].get('reason'),
        'a refusal is carried as a refusal with its reason, not dropped', doc['entries']['CCCC'])
 
+# 4b. THE SHAPE THE READER ACTUALLY SENDS NOW: a `yield` block carrying the working, `state` and no `status`, and the
+# contract fields. A converter that copies a list of keys drops the yield block and the join then refuses every entry for
+# "no yield block" - which is exactly what happened on the first run against the real shard.
+Y = os.path.join(tmp, 'yield.json')
+json.dump({'entries': [{'code': 'DDDD', 'state': 'read', 'period': '9M to 30 Sep 2026', 'period_label': '9M to 30 Sep 2026',
+                        'statement_date': '2026-09-30', 'unit': 'EGP', 'url': 'https://example.invalid/DDDD.pdf',
+                        'issuer_as_printed': 'D PLC', 'pdf_path': 'x.pdf', 'pdf_sha256': 'abc', 'read_method': 'image read',
+                        'read_at': '2027-01-01', 'text_available': True,
+                        'yield': {'roce_pct': 11.01, 'fcf': 139517496, 'ocf': 142642468, 'capex': 3124972,
+                                  'roce_numerator': 42045249, 'roce_denominator': 381962782, 'roce_base': 381962782,
+                                  'unit': 'EGP'}}]}, open(Y, 'w', encoding='utf-8'))
+yc = os.path.join(tmp, 'yield_out.json')
+rc, out = run(['scripts/shard_adapter.py', '--in', Y, '--out', yc])
+yd = (json.load(open(yc, encoding='utf-8')).get('entries') or {}).get('DDDD', {})
+report(yd.get('yield', {}).get('fcf') == 139517496, 'the yield block survives the conversion', list(yd.keys())[:12])
+report(yd.get('record', {}).get('fcf') == {'value': 139517496, 'ocf': 142642468, 'capex': 3124972},
+       'the working reaches the record object from the yield block', yd.get('record', {}).get('fcf'))
+report(yd.get('record', {}).get('roce', {}).get('denominator') == 381962782,
+       'and the denominator travels under the name the join reads', yd.get('record', {}).get('roce'))
+report(yd.get('status') == 'read', 'state becomes status, which is a rename and not a new fact', yd.get('status'))
+report(yd.get('issuer_as_printed') == 'D PLC' and yd.get('pdf_sha256') == 'abc' and yd.get('read_at') == '2027-01-01',
+       'the contract fields the reader wrote are carried through, not filtered out', [k for k in yd if k in ('issuer_as_printed', 'pdf_sha256', 'read_at')])
+rc, out = run(['scripts/capital_returns_join.py', '--root', '.', '--manifest', yc, '--dry-run'])
+report('no yield block' not in out, 'and the join does not refuse it for a missing yield block', out.strip()[-200:])
+
 # 5. two entries for one code are refused
 dup = os.path.join(tmp, 'dup.json')
 json.dump({'entries': SHARD['entries'] + [dict(SHARD['entries'][0])]}, open(dup, 'w', encoding='utf-8'))
