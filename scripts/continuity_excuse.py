@@ -50,7 +50,8 @@ def split(root, codes, slim=None):
         reason = str(cont.get('reason') or '').strip()
         printed = _printed(root, code, slim)
         if kind and reason and printed:
-            excused[code] = {'kind': kind, 'reason': reason, 'printed': printed}
+            excused[code] = {'kind': kind, 'reason': reason, 'printed': printed,
+                             'as_of': str(cont.get('as_of') or ''), 'missing': len(cont.get('missing') or [])}
             continue
         why = []
         if not kind or not reason:
@@ -61,9 +62,16 @@ def split(root, codes, slim=None):
     return excused, refused
 
 def report(excused, refused, out=print):
+    # STALE, NOT EXCUSED (main, 1 January 2027). 'EXCUSED' read as 'nothing to see here', and a run of eight of them
+    # became the reason the delay stopped being counted: the line said the code was dealt with when all it said was
+    # that the reader had been told. The label is now the fact - the series is stale, this many sessions behind - and
+    # the two things that make it acceptable follow it: the reason recorded in the store and the sentence printed for
+    # the reader. The exit code is unchanged on purpose: eight known, explained codes stopping every session's build
+    # would be a build nobody reads.
     for code in sorted(excused):
         e = excused[code]
-        out('  EXCUSED %-6s %s - printed: %s' % (code, e['reason'], e['printed']))
+        behind = (' (%d sessions behind, store ends %s)' % (e['missing'], e['as_of'])) if e.get('missing') else ''
+        out('  STALE %-6s%s %s - printed: %s' % (code, behind, e['reason'], e['printed']))
     for code, why in refused:
         out('  UNEXPLAINED %-6s %s' % (code, why))
 
@@ -76,5 +84,5 @@ if __name__ == '__main__':
         sys.exit(2)
     exc, ref = split(root, codes)
     report(exc, ref)
-    print('%d excused with a printed reason, %d unexplained' % (len(exc), len(ref)))
+    print('%d stale with a printed reason (not a build failure), %d unexplained' % (len(exc), len(ref)))
     sys.exit(1 if ref else 0)
