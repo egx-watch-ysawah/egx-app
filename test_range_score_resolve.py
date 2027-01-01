@@ -274,10 +274,48 @@ def main():
               'f.baseline_containment_pct' not in src)
         check('T32 the "both still early" sentence prints only while nothing has resolved',
               '{nR === 0 ? <div style={sm}>' in src)
+        # the panel append phase (docs/RANGE_SCORE_PANEL.md): one row per band, never one per session
+        root4 = tempfile.mkdtemp(prefix='rstest-panel-')
+        sess4, anchor4, _ = build(root4, 25)
+        last4 = sess4[-1]
+        for c in ('NEW', 'CHG'):
+            src = json.load(open(os.path.join(root4, 'store', 'ABOVE.json'), encoding='utf-8'))
+            write(os.path.join(root4, 'store', c + '.json'), {'code': c, 'bars': src['bars']})
+        L4 = ledger(root4)
+        L4['entries'].append(entry('CHG', 100.0, {'q1': 40.0, 'median': 60.0, 'q3': 80.0}, 'above', 25.0, anchor4))
+        write(os.path.join(root4, 'range_score_ledger.json'), L4)
+        write(os.path.join(root4, 'fairvalue', 'ranges.json'), {'rows': {
+            'ABOVE': {'code': 'ABOVE', 'range': {'low': 40.0, 'base': 60.0, 'high': 80.0}, 'price': 90.0,
+                      'price_date': last4, 'marker': 'above', 'gap_pct': 12.5, 'width_pct': 100.0},
+            'NEW': {'code': 'NEW', 'range': {'low': 10.0, 'base': 20.0, 'high': 30.0}, 'price': 25.0,
+                    'price_date': last4, 'marker': 'inside', 'gap_pct': 25.0, 'width_pct': 200.0},
+            'CHG': {'code': 'CHG', 'range': {'low': 50.0, 'base': 70.0, 'high': 90.0}, 'price': 100.0,
+                    'price_date': last4, 'marker': 'above', 'gap_pct': 11.1, 'width_pct': 80.0},
+            'NOB': {'code': 'NOB', 'range': None, 'price': 5.0, 'price_date': last4},
+            'OLD': {'code': 'OLD', 'range': {'low': 1.0, 'base': 2.0, 'high': 3.0}, 'price': 2.0,
+                    'price_date': sess4[-2], 'marker': 'inside'},
+        }})
+        rc5, out5 = run(root4, '--append')
+        L5 = ledger(root4)
+        by_code = {}
+        for e in L5['entries']:
+            by_code.setdefault(e['code'], []).append(e)
+        check('T33 a band with no open row is seeded from ranges.json',
+              rc5 == 0 and any(e['id'] == 'NEW@%s-v1' % last4 for e in L5['entries']), out5[:300])
+        check('T34 a band that has not changed is not seeded again',
+              len(by_code['ABOVE']) == 1, [e['id'] for e in by_code['ABOVE']])
+        check('T35 a changed band supersedes the open row and opens its own',
+              any(e['id'] == 'CHG@%s-v2' % last4 for e in by_code['CHG'])
+              and [e['status'] for e in by_code['CHG'] if e['id'].endswith('-v1')] == ['superseded'],
+              [(e['id'], e['status']) for e in by_code['CHG']])
+        check('T36 a row with no band and a row priced on an older close are skipped and named',
+              'no band on the row 1' in out5 and 'not this session 1' in out5, out5[-400:])
+        shutil.rmtree(root4, ignore_errors=True)
+
     finally:
         shutil.rmtree(root, ignore_errors=True)
 
-    print(('%d checks, %d failed' % (32, len(FAILS))) if FAILS else 'ALL PASS')
+    print(('%d checks, %d failed' % (36, len(FAILS))) if FAILS else 'ALL PASS')
     return 0 if not FAILS else 1
 
 

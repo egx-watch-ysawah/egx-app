@@ -197,9 +197,78 @@ def outcome_for(row, n, session, bar_close, idx_level, idx_note):
     return o
 
 
+def append_panel(root, entries, session, notes):
+    """One row per BAND, not per session (docs/RANGE_SCORE_PANEL.md). Returns (added, superseded, skipped, why).
+
+    A band that has not changed is not re-seeded: the row opened when it was first published is still measuring it, and
+    twenty overlapping copies of one observation is not a sample. A band that changed supersedes the open row and opens
+    its own, because two different bands were published and both were claims.
+    """
+    added, superseded, skipped, why = [], [], 0, {}
+    try:
+        rj = load(os.path.join(root, 'fairvalue', 'ranges.json'))
+    except Exception as e:
+        notes.append('ranges.json could not be read (%s): no rows appended' % type(e).__name__)
+        return added, superseded, 0, {'ranges.json unreadable': 1}
+    rows = rj.get('rows') if isinstance(rj.get('rows'), dict) else {}
+    if not rows:
+        notes.append('ranges.json carries no rows: nothing appended')
+        return added, superseded, 0, {}
+    for code in sorted(rows):
+        r = rows[code] if isinstance(rows[code], dict) else {}
+        rng = r.get('range') if isinstance(r.get('range'), dict) else {}
+        low, base, high = rng.get('low'), rng.get('base'), rng.get('high')
+        if not (num(low) and num(base) and num(high)):
+            skipped += 1
+            why['no band on the row'] = why.get('no band on the row', 0) + 1
+            continue
+        if str(r.get('price_date') or '') != session:
+            skipped += 1
+            why['priced on a close that is not this session'] = why.get('priced on a close that is not this session', 0) + 1
+            continue
+        if r.get('price_provisional') is True:
+            skipped += 1
+            why['price marked provisional'] = why.get('price marked provisional', 0) + 1
+            continue
+        band = (round(float(low), 6), round(float(base), 6), round(float(high), 6))
+        open_rows = [e for e in entries if e.get('code') == code and str(e.get('status')) == 'open']
+        same = [e for e in open_rows if isinstance(e.get('range'), dict)
+                and (round(float(e['range'].get('q1') or 0), 6), round(float(e['range'].get('median') or 0), 6),
+                     round(float(e['range'].get('q3') or 0), 6)) == band]
+        if same:
+            skipped += 1
+            why['the open row already measures this band'] = why.get('the open row already measures this band', 0) + 1
+            continue
+        for old in open_rows:
+            old['status'] = 'superseded'
+            old['superseded_at'] = session
+            old['superseded_reason'] = 'band changed in the %s publication; this row keeps its own window' % session
+            superseded.append(old.get('id'))
+        n = 1 + max([int(str(e.get('id', '')).rsplit('-v', 1)[-1]) for e in entries
+                     if e.get('code') == code and str(e.get('id', '')).rsplit('-v', 1)[-1].isdigit()] or [0])
+        marker = str(r.get('marker') or '') or None
+        row = {'id': '%s@%s-v%d' % (code, session, n), 'code': code, 'name_ar': r.get('name_ar') or '',
+               'published_at': session,
+               'range': {'q1': low, 'median': base, 'q3': high},
+               'width_pct': r.get('width_pct'), 'method': r.get('method'), 'n_peers': None, 'tier': None,
+               'price_at_publish': r.get('price'), 'price_date': session,
+               'marker_at_publish': marker, 'gap_pct_at_publish': r.get('gap_pct'),
+               'egx30_at_publish': r.get('egx30_at_publish'), 'egx30_date': r.get('egx30_date'),
+               'status': 'open',
+               'outcome20': {k: None for k in ('sessions', 'price', 'in_band', 'gap_narrowed', 'direction_correct',
+                                               'vs_egx30_pct')},
+               'outcome60': {k: None for k in ('sessions', 'price', 'in_band', 'gap_narrowed', 'direction_correct',
+                                               'vs_egx30_pct')},
+               'event_flag': None, 'event_note_ar': None}
+        entries.append(row)
+        added.append(row['id'])
+    return added, superseded, skipped, why
+
+
 def main(argv):
     args = [a for a in argv[1:] if not a.startswith('--')]
     dry = '--dry-run' in argv[1:]
+    append = '--append' in argv[1:]
     root = os.path.abspath(args[0]) if args else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     path = os.path.join(root, 'range_score_ledger.json')
     try:
@@ -219,6 +288,13 @@ def main(argv):
         print('REFUSED: the store carries no bars, so there is no session calendar to resolve against. Nothing written.')
         return 1
     last = sessions[-1]
+
+    # The append phase runs before the resolve phase, so a band first published this session is measured from this
+    # session's close and not from tomorrow's. Off by default: docs/RANGE_SCORE_PANEL.md explains why the retirement
+    # half has to land with the card reading counters, and until it does a file that only grows is worse than no panel.
+    added, superseded, skip_n, skip_why = [], [], 0, {}
+    if append:
+        added, superseded, skip_n, skip_why = append_panel(root, entries, last, notes)
 
     try:
         man = load(os.path.join(root, 'store', 'manifest.json'))
@@ -364,6 +440,12 @@ def main(argv):
     for nline in notes:
         print('  calendar: %s' % nline)
     print('  rows examined: %d' % len(entries))
+    if append:
+        print('  panel append: %d row(s) added, %d superseded, %d skipped%s'
+              % (len(added), len(superseded), skip_n,
+                 (': ' + '; '.join('%s %d' % (k, v) for k, v in sorted(skip_why.items()))) if skip_why else ''))
+        for rid in added:
+            print('    ADDED %s' % rid)
     print('  rows resolved this run: %d (outcome20 %d, outcome60 %d)'
           % (len(resolved_now), sum(1 for r in resolved_now if r[1] == 'outcome20'),
              sum(1 for r in resolved_now if r[1] == 'outcome60')))
