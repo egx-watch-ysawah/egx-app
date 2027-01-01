@@ -223,3 +223,15 @@ Both were logged as the arithmetic gives them and flagged as open digits, not si
 The capital-return arrow was described as "a pilot on ABUK". `ui2026/CapitalReturns.tsx` has no allowlist, no feature flag and no mention of ABUK: the arrow renders for any record whose `drawer_notes` carry three lines tagged `(العائد)` or `(التدفق الحر)` and prefixed معناها / بتأثر / مقارنة, and a record without the tags gets no arrow at all. ABUK's own notes are untagged, so the pilot code was not in the pilot; the arrow has been live on BONY for as long as that record has carried tags. The only thing that has ever limited the arrow is whether a record carries the tags. A real limit has to be built, in the data or in the component.
 
 **A sentence in an auditor's mouth is the worst card error.** `warning_ar` renders under the label «تحفظ المراجع» - auditor's reservation. An interpretation written for the reader must never go in that field, however well it fits the space: it borrows the auditor's authority for words the auditor never wrote.
+
+## The range tests the inputs; the identity only proves they close
+
+Where a computed rate has a known plausible range, the range tests the inputs. A 94 per cent effective tax rate is impossible, so
+the leading digit had to be wrong. This catches errors the balance-sheet identity accepts, because an identity is satisfied by any
+set of figures that happens to close.
+
+Reader 2 found a revenue printed as 450,234,284 that it had read as 45,634,284, caught by a 94% tax rate and not by the identity,
+which would have accepted the wrong figure.
+
+Both tests are worth running and they are not the same test: THE IDENTITY CATCHES A GLYPH, THE RANGE CATCHES A FIGURE. Use whichever
+the page gives you, and where both are available, the range first.
