@@ -829,9 +829,15 @@
   "unit_source": "read from the statement header (جميع المبالغ بالجنيه المصري); served in millions of EGP",
   "warning_ar": "شركة استثمارات مالية: الربح قبل التمويل إيجابي لكن التشغيل بيسحب كاش والتدفق الحر سالب في الفترتين",
   "period_note": "settled 1 January 2027 from the document, not from the page: the title page of https://foudalens.com/disclosures/ASPI.CA/financial_statement/2026-12-08_299237_1.pdf reads «القوائم المالية الدورية المجمعة عن التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦ وتقرير الفحص المحدود عليها», so the statements are consolidated and cover NINE months to 30 September 2026. The page still names twelve months to June 2026 and owes a rebuild from the newer document.",
-
   "statement_source": "https://foudalens.com/disclosures/ASPI.CA/financial_statement/2026-12-08_299237_1.pdf",
-  "basis_source": {"state": "read", "field": "statement title page", "quote": "القوائم المالية الدورية المجمعة عن التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦", "document": "https://foudalens.com/disclosures/ASPI.CA/financial_statement/2026-12-08_299237_1.pdf", "read_at": "2027-01-01"},  "source": {
+  "basis_source": {
+   "state": "read",
+   "field": "statement title page",
+   "quote": "القوائم المالية الدورية المجمعة عن التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦",
+   "document": "https://foudalens.com/disclosures/ASPI.CA/financial_statement/2026-12-08_299237_1.pdf",
+   "read_at": "2027-01-01"
+  },
+  "source": {
    "period_open": {
     "record_label": "9M",
     "page_label": "12M",
@@ -3345,7 +3351,9 @@
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:21:56"
+   "filled_at": "2027-01-01T11:21:56",
+   "corrected_at": "2027-01-01",
+   "correction": "record figure replaced by the reader's, old value kept in fcf.value_previous"
   },
   "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
@@ -3359,9 +3367,14 @@
    "prior": 25.3
   },
   "fcf": {
-   "value": -881521459,
+   "value": -885121459,
+   "ocf": -676204326,
+   "capex": 208917133,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "value_previous": -881521459,
+   "correction_why": "the record disagreed with the reader and the reader read the page: 9M to 30 Sep 2026, source https://foudalens.com/disclosures/EFIC.CA/financial_statement/2026-11-16_297867_",
+   "corrected_at": "2027-01-01"
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
@@ -3387,7 +3400,9 @@
    "roce_definition_note": null,
    "denom_proof": null,
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:21:56"
+   "filled_at": "2027-01-01T11:21:56",
+   "corrected_at": "2027-01-01",
+   "correction": "record figure replaced by the reader's, old value kept in fcf.value_previous"
   },
   "period": "9M to 30 Sep 2026",
   "period_ar": "9M to 30 Sep 2026",
@@ -3401,9 +3416,14 @@
    "prior": 11.0
   },
   "fcf": {
-   "value": 90446980,
+   "value": 24483132,
+   "ocf": 111906073,
+   "capex": 87422941,
    "prior": null,
-   "reason_ar": ""
+   "reason_ar": "",
+   "value_previous": 90446980,
+   "correction_why": "the record disagreed with the reader and the reader read the page: 9M to 30 Sep 2026, source https://foudalens.com/disclosures/EHDR.CA/financial_statement/2026-11-08_297132_",
+   "corrected_at": "2027-01-01"
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
