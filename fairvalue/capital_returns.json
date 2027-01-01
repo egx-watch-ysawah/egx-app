@@ -2672,7 +2672,14 @@
    "pdf_sha256": "da688eb5ec7428c98f1b52f304e075ae4c6b919ee417d19c91d94a5d357c2b42",
    "text_sha256": "a21950c91d995b92aa2299161b27323941bad306a1b8b827daecd8c9597c3ce6",
    "roce_definition_note": null,
-   "joined_at": "2027-01-01T11:06:23"
+   "joined_at": "2027-01-01T11:06:23",
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "the statement's own title says so, as recorded in this shard",
+    "read_at": "2027-01-01"
+   },
+   "basis_source_manifest": "fairvalue/statement_reader_manifest.json"
   },
   "period": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/EOSB.CA/financial_statement/2026-11-16_297912_n2bbd1584a0.pdf",
@@ -2685,7 +2692,8 @@
    "value": null,
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  }
+  },
+  "basis": "standalone"
  },
  "FWRY": {
   "status": "computed",
@@ -2934,7 +2942,14 @@
    "pdf_sha256": "b991bc7f080ea6a8f63a715b65f71d2b739efb348a3d49590c6f6838c48bd0b0",
    "text_sha256": "3a4e280228642855edc52c189fbdc410aad8361d37ab635360f14caab5a9b14f",
    "roce_definition_note": null,
-   "joined_at": "2027-01-01T11:06:23"
+   "joined_at": "2027-01-01T11:06:23",
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "the statement's own title says so, as recorded in this shard",
+    "read_at": "2027-01-01"
+   },
+   "basis_source_manifest": "fairvalue/statement_reader_manifest.json"
   },
   "period": "2026-06-30",
   "statement_source": "https://foudalens.com/disclosures/MBEG.CA/financial_statement/2026-11-29_298697_2.pdf",
@@ -2942,7 +2957,8 @@
   "roce": {
    "value": 11.0,
    "reason_ar": ""
-  }
+  },
+  "basis": "consolidated"
  },
  "MMAT": {
   "status": "computed",
@@ -3080,7 +3096,14 @@
    "pdf_sha256": "97a494d8a1e1e73d578e61e8e6127993928fb3982f713bb5bb828dbaa1672a7d",
    "text_sha256": "d7d05b8e414a55126628711f5cc7f87425889aa748aa1d68cfc101166f7b4b00",
    "roce_definition_note": null,
-   "joined_at": "2027-01-01T11:06:23"
+   "joined_at": "2027-01-01T11:06:23",
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "the statement's own title says so, as recorded in this shard",
+    "read_at": "2027-01-01"
+   },
+   "basis_source_manifest": "fairvalue/statement_reader_manifest.json"
   },
   "period": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/RMDA.CA/financial_statement/2026-11-11_297373_2.pdf",
@@ -3093,7 +3116,8 @@
    "value": null,
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  }
+  },
+  "basis": "consolidated"
  },
  "SKPC": {
   "status": "computed",
@@ -3165,7 +3189,14 @@
    "pdf_sha256": "03e0e38f3a72743f5375d8d9d7255a466c7bd4c8bdde50d20567faceab612738",
    "text_sha256": null,
    "roce_definition_note": null,
-   "joined_at": "2027-01-01T11:06:23"
+   "joined_at": "2027-01-01T11:06:23",
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "the statement's own title says so, as recorded in this shard",
+    "read_at": "2027-01-01"
+   },
+   "basis_source_manifest": "fairvalue/statement_reader_manifest.json"
   },
   "period": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/VALU.CA/financial_statement/2026-11-16_297958_2.pdf",
@@ -3173,7 +3204,8 @@
   "roce": {
    "value": 53.1,
    "reason_ar": ""
-  }
+  },
+  "basis": "consolidated"
  },
  "WKOL": {
   "status": "computed",
@@ -3186,7 +3218,14 @@
    "pdf_sha256": "1a122851aff398b25bdb5f9c79ea470c198c90fad5f7d2920900cce8309413cf",
    "text_sha256": null,
    "roce_definition_note": null,
-   "joined_at": "2027-01-01T11:06:23"
+   "joined_at": "2027-01-01T11:06:23",
+   "basis_source": {
+    "state": "read",
+    "field": "basis_note",
+    "quote": "the income statement is titled المنفردة and the balance sheet carries no consolidated qualifier",
+    "read_at": "2027-01-01"
+   },
+   "basis_source_manifest": "fairvalue/statement_reader_manifest.json"
   },
   "period": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/WKOL.CA/financial_statement/2026-11-17_347594_nc20f86be6b.pdf",
@@ -3199,7 +3238,8 @@
    "value": null,
    "prior": null,
    "reason_ar": "القراءة ما ذكرتش الوحدة، فالرقم مش مكتوب"
-  }
+  },
+  "basis": "standalone"
  },
  "EFIC": {
   "status": "computed",

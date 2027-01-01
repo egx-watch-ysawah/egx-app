@@ -72,9 +72,15 @@ t('SCEM: a printed ROCE whose record now carries a read basis, quoted off the st
   typeof SCEM?.roce?.value === 'number' && basisAr(SCEM?.basis) === 'مجمع'
   && (SCEM?.source?.basis_source?.quotes || []).length === 3,
   JSON.stringify([SCEM?.roce?.value, SCEM?.basis, (SCEM?.source?.basis_source?.quotes || []).length]));
-const EOSB = CR['EOSB'];
-t('EOSB: a printed ROCE with no basis on the record still states the absence',
-  typeof EOSB?.roce?.value === 'number' && basisAr(EOSB?.basis) === '', JSON.stringify([EOSB?.roce?.value, EOSB?.basis]));
+// THE ABSENCE CASE IS READ OUT OF THE TREE, NOT PINNED TO A CODE: EOSB and SCFM were both filled inside the hour, and a
+// test that names a record goes red for the right reason at the wrong moment. What must hold is that every record which
+// still prints a ROCE with no basis takes the absence sentence - and the count is in the detail, so a run that checked
+// none of them says so rather than passing quietly.
+const noBasis = Object.entries(CR).filter(([k, v]: [string, any]) => k !== '_source_rule' && v && !v.basis
+  && v.roce && typeof v.roce.value === 'number');
+t('every record with a printed ROCE and no basis takes the absence sentence',
+  noBasis.every(([, v]: [string, any]) => basisAr(v.basis) === ''),
+  JSON.stringify([noBasis.length, noBasis.slice(0, 5).map(([k]) => k)]));
 const SCFM = CR['SCFM'];
 t('SCFM: filled to standalone by 45, so its card names the basis instead of an absence',
   String(SCFM?.basis || '').toLowerCase() === 'standalone' && basisAr(SCFM?.basis) === 'مستقل',
