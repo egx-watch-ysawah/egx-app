@@ -1,0 +1,26 @@
+{
+ "written_by": "scripts/signals_base_rate.py",
+ "rule": "stock rose AND beat EGX30 over 5 sessions, over every code in store/ with bars, entry dates following the egx30_history.json session calendar",
+ "horizon_sessions": 5,
+ "rows": 89845,
+ "successes": 33827,
+ "rate_pct": 37.7,
+ "from": "2024-01-03",
+ "to": "2026-12-24",
+ "codes": 225,
+ "by_year": {
+  "2024": {
+   "rows": 117,
+   "rate_pct": 24.8
+  },
+  "2025": {
+   "rows": 36940,
+   "rate_pct": 39.1
+  },
+  "2026": {
+   "rows": 52788,
+   "rate_pct": 36.6
+  }
+ },
+ "scope_note": "the window is the store's depth, not the index history's; a reference over two years is a different claim from one over twenty-eight"
+}

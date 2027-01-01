@@ -8,9 +8,16 @@ import { loadSlim, slimOf } from '../rangesSlim';
 // Home "نتيجتنا" box for the range scorecard (pilot). Reads range_score_ledger.json only; nothing is invented.
 // Rule (spec section 3/6): under min_sample resolved outcomes it shows counts only, never a percentage or a verdict.
 type En = { code: string; name_ar?: string; published_at: string; range: { q1: number; median: number; q3: number }; price_at_publish: number; price_date?: string; marker_at_publish: string | null; status: string; count_from?: string; outcome20?: { sessions: number | null; direction_correct: boolean | null; in_band?: boolean | null; date?: string } };
+type BaseRef = { rate_pct?: number; rows?: number; from?: string; to?: string; horizon_sessions?: number };
 type Ledger = { started_at?: string; note?: string; counters?: { tracked: number; resolved20: number; min_sample: number }; entries?: En[]; baseline_direction_pct?: number; baseline_containment_pct?: number };
 let P: Promise<Ledger | null> | null = null;
 const load = (): Promise<Ledger | null> => P || (P = fetch('range_score_ledger.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
+// THE BASE RATE IS ITS OWN FILE, WRITTEN BY scripts/signals_base_rate.py (main, 1 January 2027). It is the same test over
+// every stock-session the store holds, so the card can print our rate BESIDE something instead of alone. A missing file
+// means no reference, and no reference means no percentage: the counts stay and the rate does not print.
+let PR: Promise<BaseRef | null> | null = null;
+const loadRef = (): Promise<BaseRef | null> => PR || (PR = fetch('fairvalue/signals_reference.json?t=' + Date.now(), { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).catch(() => null));
+const useReference = () => { const [f, setF] = useState<BaseRef | null | undefined>(undefined); useEffect(() => { let on = true; loadRef().then(x => on && setF(x)); return () => { on = false; }; }, []); return f; };
 const useLedger = () => { const [f, setF] = useState<Ledger | null | undefined>(undefined); useEffect(() => { let on = true; load().then(x => on && setF(x)); return () => { on = false; }; }, []); return f; };
 // Signals group of the same card: the شرارة ledger, written every close. Same rule as the range group: counts until
 // enough outcomes resolve, never a percentage on a handful. Nothing here is derived from the range ledger.
@@ -55,7 +62,7 @@ const T = (n: number) => <bdi dir="ltr">{n.toLocaleString('en-US')}</bdi>;
 const sig = (n: number) => (n === 1 ? 'إشارة واحدة' : n === 2 ? 'إشارتين' : n >= 3 && n <= 10 ? 'إشارات' : 'إشارة');
 
 export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
-  const f = useLedger(); const RC = useCard(); const [info, setInfo] = useState(false); const [open, setOpen] = useState(!!initialOpen);
+  const f = useLedger(); const RC = useCard(); const REF = useReference(); const [info, setInfo] = useState(false); const [open, setOpen] = useState(!!initialOpen);
   if (f === undefined) return null;
   const allEn = countedEntries(f);
   const en = allEn.filter(e => e.status !== 'excluded_event');
@@ -100,8 +107,8 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
   // how often that test clears for anything. The reference needs an EGX30 session history, which the tree does not hold
   // (egx30_level.json is a single snapshot), so the percentage comes off and the counts, the test sentence and the
   // footnote stay. When the index history lands, this flag turns on and the card prints both numbers.
-  const SIG_REFERENCE_READY = false;
-  const sigRate = SIG_REFERENCE_READY && sigCounted > 0 && sigCounted >= sigMin ? Math.round((sigResolved / sigCounted) * 1000) / 10 : null;
+  const refOk = !!REF && typeof REF.rate_pct === 'number' && typeof REF.rows === 'number' && REF.rows > 0;
+  const sigRate = refOk && sigCounted > 0 && sigCounted >= sigMin ? Math.round((sigResolved / sigCounted) * 1000) / 10 : null;
   const sigRateTxt = sigRate == null ? '' : String(sigRate).replace(/\.0$/, '') + '%';
   const sigBlock = RC === undefined ? null : !rcHasCounts
     ? <p style={{ fontSize: 13, color: '#b4bac4', margin: '12px 0 0', borderTop: '1px solid #1e252f', paddingTop: 10 }}>إشارات شرارة: لسه مفيش إشارات مسجلة.</p>
@@ -117,6 +124,7 @@ export function RangeCard({ initialOpen }: { initialOpen?: boolean } = {}) {
         </div>
         <div style={sm}>{sigCounted < sigMin ? <>لسه بدري نحكم: محتاجين حوالي <bdi dir="ltr">{T(sigMin)}</bdi> إشارة خلص وقتها قبل ما نعرض نسبة.</> : null}</div>
         {sigUnverified ? <div style={{ ...sm, marginTop: 4 }}>{sigUnverified}</div> : null}
+        {refOk ? <div style={{ ...sm, marginTop: 6, lineHeight: 1.8 }}>مقابل <bdi dir="ltr">{String(REF!.rate_pct).replace(/\.0$/, '')}%</bdi> لأي سهم في أي جلسة بنفس الاختبار ونفس المدة (<bdi dir="ltr">{T(REF!.rows!)}</bdi> صف من <bdi dir="ltr">{dmy(REF!.from)}</bdi> لـ <bdi dir="ltr">{dmy(REF!.to)}</bdi>). المدة دي هي عمق المخزن عندنا، مش تاريخ المؤشر. وبـ<bdi dir="ltr">{T(sigCounted)}</bdi> إشارة بس، الفرق ده ممكن يكون صدفة.</div> : null}
         {sigMethod ? <div style={{ ...sm, marginTop: 4 }}>{sigMethod}</div> : null}
       </div>;
   if (!f || !en.length) return <section style={card} aria-label="نتيجتنا">{head}<p style={{ ...note, fontSize: 13, margin: 0 }}>لسه مفيش نطاقات متسجلة للقياس.</p>{sigBlock}<p style={note}>مش توصية بشراء أو بيع.</p></section>;
