@@ -1081,6 +1081,18 @@ jobs:
             grep -E '^(RED|HOLLOW|CRASHED)' /tmp/card_tests.txt | wc -l | sed 's/^/not green: /'
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$RC"
+      # WHAT THIS BUILD MEASURES AS FINISHED (main, 1 January 2027). scripts/publish_stock.py is the gate that decides
+      # whether a stock is finished, and until now nothing in the pipeline ran it: its only caller was its own test, so
+      # the "2 of 226" quoted all night came from a hand sweep of a script no automation invokes. A hand measurement is
+      # not a gate. This runs it over every page and prints the counts against THIS build's stamp, so the number and
+      # the build that produced it cannot drift apart.
+      # It does not fail on a refusal: 85 pages are refused on content and 139 have no record at all, and a step that
+      # failed on every refusal would fail every close. It fails only when the gate could not be run on a page.
+      - name: 7a1. What this build measures as finished, against its own stamp (reports; fails only if the gate cannot run)
+        if: ${{ !cancelled() && steps.gate.outputs.run == 'true' }}
+        run: |
+          STAMP=$(grep -o 'v=[a-z0-9]\{4,\}' dist/index.html | head -1 | cut -d= -f2)
+          python3 scripts/readiness_report.py --root . --stamp "${STAMP:-${GITHUB_SHA:0:12}}" --json /tmp/readiness.json
       # Its own step, and it gates: the whole defect was a guard with no reader and a gate that cannot fail, so a
       # narrow check that names codes must not live inside the gate above, which reports a red suite and moves on.
       - name: 7a2. A missing list cannot state a policy (gating)
