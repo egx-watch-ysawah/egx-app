@@ -335,16 +335,18 @@
   "basis": "standalone",
   "drawer_notes": [],
   "fcf": {
-   "reason_ar": "قائمة التدفقات النقدية لسه مش موجودة في السكان، صفحة ٨ و٩ هما قائمة الدخل والدخل الشامل",
+   "reason_ar": "قائمة التدفقات النقدية موجودة في السكان نفسه في صفحة ١٠ وصفحة ١١ (تابع قائمة التدفقات النقدية عن الفترة المنتهية في ٢٠٢٦/٩/٣٠)، بس الصفحتين مسح باهت مفيهوش طبقة نص، وصفوف قسم أنشطة الاستثمار ما بتتجمعش على المجموع المطبوع ليه، فالرقم لسه مش متنقل",
    "refused": true
   },
   "language": "ar",
   "name": "مطاحن ومخابز الإسكندرية",
-  "period": "9M to 30 Sep 2026",
-  "period_ar": "٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦",
+  "period": "3M to 30 Sep 2026",
+  "period_ar": "٣ شهور منتهية ٣٠ سبتمبر ٢٠٢٦",
+  "period_months": 3,
+  "period_note": "settled 1 January 2027 from the document, not from the page: in https://foudalens.com/disclosures/AFMC.CA/financial_statement/2026-11-15_297701_1.pdf the balance sheet is headed «قائمة المركز المالي في ٣٠/٩/٢٠٢٦» with columns ٣٠/٩/٢٠٢٦ and ٣٠/٦/٢٠٢٦, the fiscal close, and the income statement is «قائمة الدخل (الأرباح والخسائر) المنفرده عن الفترة المالية المنتهية في ٢٠٢٦/٩/٣٠ (تبويب المصروفات طبقا لوظيفتها)» comparing ٣٠/٩/٢٠٢٦ with ٣٠/٩/٢٠٢٥, so the period is the THREE months to 30 September 2026 and the statements are standalone. The record carried 9M and that label is wrong by six months. The refusal stands on its own reasons; its address half is unproven until the cash-flow pages of that file are read.",
   "refusal_ar": "مفيش عنوان لقوائم الشركة في السجل؛ أرشيف الإفصاحات فيه إفصاح قوائم مالية بتاريخ ١٥ نوفمبر ٢٠٢٦ (١/٧–٣٠/٩/٢٠٢٦، ٧٫٦ ميجا)، والمهندس قال إن بنود الدخل عنده مش تحت أي ليبل معروف → كومة القراءة البشرية",
   "roce": {
-   "reason_ar": "القائمة معروضة بالمصروف ومفيهاش سطر أرباح تشغيل؛ الأرباح قبل الضريبة جواها ٥٥٬٠٨٢ إيرادات استثمار أكبر من مجمل الربح، فالرقم هيبقى مضلل",
+   "reason_ar": "قائمة الدخل معروضة بالمصروف (تبويب المصروفات طبقا لوظيفتها) ومفيهاش مجموع فرعي لأرباح التشغيل؛ الرقم التشغيلي الوحيد موجود مشتق جوه قائمة التدفقات النقدية (أرباح (خسائر) التشغيل قبل التغيرات في رأس المال العامل)، وده مش التعريف اللي باقي الكروت بتحسب بيه فالمقارنة مش متساوية",
    "refused": true
   },
   "status": "refused",
