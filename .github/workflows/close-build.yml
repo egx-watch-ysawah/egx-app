@@ -326,11 +326,20 @@ jobs:
             # makes a session advance a fact about the store instead of a claim by the file. Empty when the manifest
             # carries none, and an empty session can never grant the fourth verdict.
             STORE_SESSION=$(python3 -c "import json;print(json.load(open('$T/store/manifest.json')).get('continuity',{}).get('market_session',''))" 2>/dev/null || true)
-            python3 scripts/slim_class.py "$T/fairvalue/ranges_slim.json" "$T/committed_slim.json" "$STORE_SESSION" > /tmp/slim_class.txt 2>/tmp/slim_diff_rows.txt
+            # A CLASSIFIER THAT DID NOT RUN IS NOT A CLASSIFIER THAT SAID NOTHING (main, 1 January 2027). The failure path
+            # here used to write "none", which is the same word as a clean comparison - so a crashed or missing classifier
+            # reported as "nothing to report" and the run carried the derived file saying so. Absence and agreement are
+            # different outcomes and now have different words: SKIPPED, with the reason the classifier did not run.
+            if python3 scripts/slim_class.py "$T/fairvalue/ranges_slim.json" "$T/committed_slim.json" "$STORE_SESSION" > /tmp/slim_class.txt 2>/tmp/slim_diff_rows.txt; then
+              :
+            else
+              printf 'SKIPPED the classifier did not run (exit %s); the first line of its error output: %s\n' "$?" "$(head -1 /tmp/slim_diff_rows.txt)" > /tmp/slim_class.txt
+            fi
             echo "slim verdict: $(cat /tmp/slim_class.txt) (store session ${STORE_SESSION:-none})" | tee -a "$GITHUB_STEP_SUMMARY"
             case "$(cat /tmp/slim_class.txt)" in
               session-advance) echo "ranges_slim.json is one session behind the store and is carried: the regeneration from this session's store publishes" ;;
               none) : ;;
+              SKIPPED*) echo "::error::the slim classifier did not run, so nothing here says whether ranges_slim.json matches slim_regen: $(cat /tmp/slim_class.txt). 4zg fails this run after the data commit - an unrunnable classifier is not a clean comparison." ;;
               *) echo "::error::fairvalue/ranges_slim.json is stale against slim_regen ($(cat /tmp/slim_class.txt) difference). 4zg fails this run after the data commit; a numeric difference keeps the slim out of the data commit." ;;
             esac
           else
