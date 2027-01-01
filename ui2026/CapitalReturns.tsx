@@ -239,6 +239,9 @@ function VerdictChip({ rec, code }: { rec: CapRec; code?: string }) {
   // nine-month bar of 11.25% while verdicts.json, which the gate reads, says 14.47 against 15.00. A chip whose title
   // contradicts the file the gate reads is the same fault as a gate that reads a different file from the chip. The word
   // and its reason now come from verdicts.json alone; the record's block is not read here at all.
+  // A CHIP THAT IS ABSENT FOR A MOMENT IS NOT A CHIP THAT IS WRONG (main, 1 January 2027): until verdicts.json has loaded
+  // this renders nothing, and that is the trade. If it ever stops being brief the fix is a loading state, never a
+  // fallback to the record's block - a fallback is what put the second source of truth here in the first place.
   const derived = code && d && d.words ? String(d.words[code] || '') : '';
   const word = derived;
   const why = derived && d && d.why_ar ? arOnly(d.why_ar[code as string]) : '';

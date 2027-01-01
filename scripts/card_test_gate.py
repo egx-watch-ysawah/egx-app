@@ -196,6 +196,7 @@ SUITES = [
     'test_score_movement_guard',   # the card's movement is explained by the rows this rebuild promoted, and three ways of not explaining it stop the run
     'test_capital_returns',   # the unit is on the cash figure and its scale, the drawer keeps the statement's own wording, and a refusal never becomes a dash
     'test_fcf_object_shape',       # the free-cash-flow row prints a figure or a named absence, never a currency label with no amount
+    'test_slim_class',            # the slim classifier says none / wording / numeric, and a changed number is never called wording
 ]
 
 # A suite reports an assertion one of two ways: the card suites print "PASS name" / "FAIL name" / "SKIP name" at the
