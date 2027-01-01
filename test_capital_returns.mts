@@ -58,11 +58,11 @@ const fcfFigure = (h: string) => {
 
 // 1. a code with both limbs: the numbers, the prior chip, the period end date, the unit rule
 const a = html(ADCI);
-t('ADCI ROCE chip prints one decimal', a.includes('+9.0%'), a.slice(0, 200));
-t('ADCI prior chip is the prior value', a.includes('قبل ') && a.includes('+9.3%'), a.slice(0, 200));
+t('ADCI ROCE chip prints two decimals', a.includes('+9.00%'), a.slice(0, 200));
+t('ADCI prior chip is the prior value', a.includes('قبل ') && a.includes('+9.30%'), a.slice(0, 200));
 // the bidi defect seen on 28 December: the sign and the percent must stay on the digits inside an Arabic line
 const mPrior = a.match(/قبل <bdi dir="ltr"[^>]*>([^<]+)<\/bdi>/);
-t('the prior number is an isolated LTR run beside the Arabic word', !!mPrior && mPrior[1] === '+9.3%', a.match(/قبل.{0,120}/)?.[0]);
+t('the prior number is an isolated LTR run beside the Arabic word', !!mPrior && mPrior[1] === '+9.30%', a.match(/قبل.{0,120}/)?.[0]);
 t('ADCI period end date on the face, in Arabic', a.includes('30 سبتمبر 2026'), a.slice(0, 400));
 t('ADCI FCF chip prints the total', a.includes('-91,813,773'), a.slice(0, 400));
 t('ADCI bar carries both segments', a.includes('data-seg="capex"') && a.includes('data-seg="ocf"'), a.slice(0, 600));
@@ -72,7 +72,7 @@ t('ADCI\'s chip carries its unit, in Arabic, never as EGP on the figure', fcfFig
 
 // 2. the negative case: the bar reads correctly when the total is negative, zero at the right edge, capex left of ocf
 const m = html(AMPI);
-t('AMPI ROCE prints -33.4%', m.includes('-33.4%'), m.slice(0, 200));
+t('AMPI ROCE prints -33.40%', m.includes('-33.40%'), m.slice(0, 200));
 t('AMPI ROCE is drawn as a chip and not as a bar', !m.includes('data-row="roce" data-bar'), '');
 const segs = [...m.matchAll(/<span[^>]*data-seg="(capex|ocf)"[^>]*>/g)].map(x => [x[1], +(x[0].match(/flex:\s*0\s+0\s+([\d.]+)%/) || [0, '0'])[1]]);
 t('AMPI segments are the operating outflow against zero, then capex, and they sum to 100', segs.length === 2 && segs[0][0] === 'ocf' && segs[1][0] === 'capex' && Math.abs(segs[0][1] + segs[1][1] - 100) < 0.02, segs);
@@ -155,17 +155,17 @@ t('a null FCF with a reason and no flag draws pending', rowOf(et, 'fcf').include
 t('the pending row prints no number chip and no zero', !rowOf(et, 'fcf').includes('cr-chip') && !rowOf(et, 'fcf').includes('>0<'), rowOf(et, 'fcf'));
 t('the pending face carries the record\'s own reason', rowOf(et, 'fcf').includes('محتاجة قراءة بدقة أعلى'), rowOf(et, 'fcf'));
 t('a null with a reason is not drawn as a refusal', !rowOf(et, 'fcf').includes('data-refused="1"'), rowOf(et, 'fcf'));
-t('the ROCE limb beside it still draws its chip', et.includes('+13.0%'), et.slice(0, 300));
+t('the ROCE limb beside it still draws its chip', et.includes('+13.00%'), et.slice(0, 300));
 // PUBLISH ONLY WHAT REPRODUCES (main, 28 December 2026): a value whose own inputs are not in the record is not a
 // figure this page may print. The chip becomes a refusal carrying the reason, and the number appears nowhere.
 const noWork = html({ code: 'X', period: '9M to 30 Sep 2026', unit: 'EGP', roce: { value: 12.8 }, fcf: { value: -91813773 } });
-t('a ROCE value with no recorded inputs draws a refusal, not a chip', rowOf(noWork, 'roce').includes('data-refused="1"') && !rowOf(noWork, 'roce').includes('+12.8%'), rowOf(noWork, 'roce'));
+t('a ROCE value with no recorded inputs draws a refusal, not a chip', rowOf(noWork, 'roce').includes('data-refused="1"') && !rowOf(noWork, 'roce').includes('+12.80%'), rowOf(noWork, 'roce'));
 t('the refusal names what is missing', rowOf(noWork, 'roce').includes('مدخلات حسابه'), rowOf(noWork, 'roce'));
 t('an FCF value with no recorded inputs draws a refusal, not a chip', rowOf(noWork, 'fcf').includes('data-refused="1"') && !rowOf(noWork, 'fcf').includes('-91'), rowOf(noWork, 'fcf'));
 const badWork = html({ code: 'Y', period: '9M to 30 Sep 2026', unit: 'EGP', roce: { value: 12.8, operating_profit: 100, capital_employed: 1000 }, fcf: { value: 500, ocf: 900, capex: 100 } });
 t('a value whose inputs do not reproduce is refused too', rowOf(badWork, 'roce').includes('data-refused="1"') && rowOf(badWork, 'fcf').includes('data-refused="1"'), rowOf(badWork, 'roce'));
 const goodWork = html({ code: 'Z', period: '9M to 30 Sep 2026', unit: 'EGP', roce: { value: 12.8, operating_profit: 128, capital_employed: 1000 }, fcf: { value: 800, ocf: 900, capex: 100 } });
-t('a value whose inputs reproduce still draws its chip', goodWork.includes('+12.8%') && rowOf(goodWork, 'roce').includes('cr-chip'), rowOf(goodWork, 'roce'));
+t('a value whose inputs reproduce still draws its chip', goodWork.includes('+12.80%') && rowOf(goodWork, 'roce').includes('cr-chip'), rowOf(goodWork, 'roce'));
 t('an explicit refusal still draws the refusal, with its reason', rowOf(apswFcf, 'fcf').includes('data-refused="1"') && !rowOf(apswFcf, 'fcf').includes('data-pending="1"'), rowOf(apswFcf, 'fcf'));
 t('an explicit pending flag still draws pending', rowOf(p, 'fcf').includes('data-pending="1"'), rowOf(p, 'fcf'));
 t('a numeric FCF still draws its chip', rowOf(a, 'fcf').includes('cr-chip') && !rowOf(a, 'fcf').includes('data-pending="1"'), rowOf(a, 'fcf'));

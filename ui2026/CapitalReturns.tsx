@@ -328,7 +328,11 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
   const priorOffFace = (rec as any).prior_off_face === true;
   // A PRIOR CHIP IS ONLY A COMPARISON IF THERE IS A PRIOR FIGURE TO PUT IN IT
   const priorShown = !priorOffFace && typeof (capital as any)?.prior === 'number' && Number.isFinite((capital as any)?.prior);
-  const dp = (rec as any).ratio_precision === 2 ? 2 : 1;
+  // A RATIO THAT PRINTS AS ZERO WHILE IT IS NOT ZERO IS A DISPLAY THAT LIES BY ROUNDING (main, 1 January 2027). The default was
+  // one decimal, so a ROCE of 0.04% printed «+0.0%» on a card whose whole job is to say whether a company earns anything on its
+  // capital - and nobody checks a zero. The default is now two decimals for the ratio: a record may raise it, and a record that
+  // states nothing gets the precision that cannot print a real value as nothing. The face and the drawer read the same field.
+  const dp = Math.max(2, Number((rec as any).ratio_precision) || 0);
   const pct = (v: number) => (v > 0 ? '+' : '') + decRound(v, dp) + '%';
   // THE DENOMINATOR HAS THREE NAMES, and the record is the authority on which one it used: capital_employed on the old
   // records, base on the reader's batches, average_equity where the return is measured on the average of the opening and

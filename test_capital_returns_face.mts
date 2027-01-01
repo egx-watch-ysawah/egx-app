@@ -32,7 +32,7 @@ t('C4 a record with no prior at all says there is no prior recorded, and no comp
 t('C7 neither sentence explains itself with a source the reader cannot see', !adci.includes('بحسب السجل') && !noprior.includes('في السجل'));
 
 const withprior = text({ ...base, roce: { value: 5.88, prior: 4.2, numerator: 5880000, base: 100000000 } });
-t('C5 a record that carries a prior prints the prior chip', withprior.includes('قبل') && withprior.includes('4.2%'), withprior.slice(0, 200));
+t('C5 a record that carries a prior prints the prior chip', withprior.includes('قبل') && withprior.includes('4.20%'), withprior.slice(0, 200));
 t('C6 and does not print a comparison sentence beside it either', !withprior.includes('الفترة المقارنة'));
 
 // the bar: two segments, each with its own number, and a visible boundary between them

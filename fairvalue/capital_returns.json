@@ -3848,7 +3848,8 @@
    "ocf": 107727430.3,
    "capex": 0
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "ratio_precision": 2
  },
  "ENGC": {
   "status": "computed",
@@ -5025,7 +5026,8 @@
    "بتأثر (التدفق الحر): مفيش شراء أصول فالنقد كله من التشغيل",
    "مقارنة (التدفق الحر): كاش التشغيل قبل سنة كان سالب ٥٢٫٢ مليون"
   ],
-  "warning_ar": ""
+  "warning_ar": "",
+  "ratio_precision": 2
  },
  "UPMS": {
   "name": "Union Pharmacist for Medical Services and Investment / الاتحاد الصيدلي للخدمات الطبية والاستثمار",
@@ -5064,6 +5066,7 @@
    "بتأثر (التدفق الحر): الكاش جه من الموردين مش من البيع",
    "مقارنة (التدفق الحر): مفيش تدفق مقارن"
   ],
-  "warning_ar": ""
+  "warning_ar": "",
+  "ratio_precision": 2
  }
 }
