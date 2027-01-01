@@ -190,7 +190,14 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   // computed - AMII, UTOP, ZEOT over-range and SCFM far-below on the served page. A reader who is told why a band is
   // not shown is owed the method of the band that was computed; a price doing something strange is a fact about the
   // price, not about the method.
-  const methodWithdrawn = (String((d as any).status || '') === 'no_range' || !rg) && !/^(الطريقة: )?(مفيش|من غير نطاق)/.test(String(d.method_ar || '').trim());
+  // THE WITHDRAWAL TEST IS ABOUT THE METHOD, NOT ABOUT THE RANGE (main, 1 January 2027). This line hid the method sentence
+  // whenever the card carried no range - (status === 'no_range' || !rg) - so a card whose template row has no range lost a
+  // method it had written. FAIT was measured on the served page: its template row carries «الطريقة: نموذج العائد المطلوب
+  // للبنوك...» and its pb card carries the same sentence, and the served card printed neither, because FAIT has no range.
+  // 176 of the 228 template rows carry a written method and no range, so 176 cards were silent where they could explain
+  // themselves. A card with no method still prints nothing, and a method that says there is none is still withheld.
+  const methodText = String(d.method_ar || '').trim();
+  const methodWithdrawn = !methodText || /^(الطريقة: )?(مفيش|من غير نطاق)/.test(methodText);
   // Two guards, two different measures, and they are not symmetric on purpose. A price ABOVE the range is
   // expensive, and the percentage guard below withholds it. A price BELOW the range is the whole reason a range
   // exists, so it is not withheld for being below; it is withheld only when the near bound sits so far above the

@@ -51,7 +51,17 @@ export type CapRec = {
 };
 
 let _cache: Promise<Record<string, CapRec>> | null = null;
-const one = (v: number) => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
+// A HALF IS ROUNDED AS A DECIMAL, NOT AS A BINARY FLOAT (main, 1 January 2027). 20.15 is stored as 20.149999999999999 and
+// (20.15).toFixed(1) prints 20.1, so a value ending in 5 printed one lower than any reader rounding by hand would: MTIE's
+// ROCE read 20.1 on the served card while its record says 20.15. The number is rounded from the decimal a reader would
+// write, half away from zero, so 20.15 -> 20.2, 0.125 -> 0.13 and -8.795 -> -8.80.
+const decRound = (v: number, dp: number) => {
+  const p = Math.pow(10, dp);
+  const x = Number(v.toFixed(10));
+  const r = (x < 0 ? -1 : 1) * Math.round(Math.abs(x) * p + 1e-9) / p;
+  return r.toFixed(dp);
+};
+const one = (v: number) => (v > 0 ? '+' : '') + decRound(v, 1) + '%';
 // ONE NUMBER, ONE STRING (main, 28 December 2026): the face and the card's own drawer printed 13.1 beside ١٣٫٠٧,
 // two strings for one figure, and the reader was left to do the rounding. A record that says how many decimals its
 // ratios carry gets them on the face; every other card keeps the single decimal until the shape is agreed and this
@@ -319,7 +329,7 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
   // A PRIOR CHIP IS ONLY A COMPARISON IF THERE IS A PRIOR FIGURE TO PUT IN IT
   const priorShown = !priorOffFace && typeof (capital as any)?.prior === 'number' && Number.isFinite((capital as any)?.prior);
   const dp = (rec as any).ratio_precision === 2 ? 2 : 1;
-  const pct = (v: number) => (v > 0 ? '+' : '') + v.toFixed(dp) + '%';
+  const pct = (v: number) => (v > 0 ? '+' : '') + decRound(v, dp) + '%';
   // THE DENOMINATOR HAS THREE NAMES, and the record is the authority on which one it used: capital_employed on the old
   // records, base on the reader's batches, average_equity where the return is measured on the average of the opening and
   // closing equity. Reading only the first name refused 31 records that carry the number and its work under a name this
