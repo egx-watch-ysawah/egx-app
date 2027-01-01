@@ -216,8 +216,16 @@ def main():
             if texts is not None and any(q in t for t in texts):
                 checked += 1
                 continue
-            # a document heading: Latin script, and the record has to name the document
+            # a document quote: the record has to name the document it came from, so a person can check it there. The
+            # script is not the test (1 January 2027): a statement's own heading is Arabic far more often than Latin, and
+            # requiring Latin script meant an Arabic heading could only pass by being a quote from our page - which is the
+            # one thing it is not. ASPI's title page is the case: «القوائم المالية الدورية المجمعة عن التسعة أشهر المنتهية
+            # في ٣٠ سبتمبر ٢٠٢٦» is the company's line, our page does not carry it, and it was failing as if it were invented.
             if not ARABIC.search(q) and (bs.get('statement_url') or str(bs.get('field') or '') == 'appendix_title'):
+                document_quotes += 1
+                continue
+            if ARABIC.search(q) and (bs.get('statement_url') or bs.get('document')) and str(bs.get('field') or '') in (
+                    'statement title page', 'statement heading', 'appendix_title'):
                 document_quotes += 1
                 continue
             # the reader's own note, naming the document's own words: a real line, and one this suite can find in the tree

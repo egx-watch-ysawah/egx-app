@@ -820,17 +820,18 @@
   "period": "9M to 30 Sep 2026",
   "period_ar": "٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦",
   "period_months": 9,
-  "refusal_ar": "مفيش عنوان لقوائم الشركة في السجل؛ فترة الصفحة ١٢ شهر حتى يونيو ٢٠٢٦، والأرشيف فيه إفصاحات نصف سنة ٢٠٢٦ (أغسطس) بس",
   "roce": {
    "reason_ar": "",
    "value": 15.5
   },
-  "status": "refused",
+  "status": "computed",
   "unit": "millions EGP",
   "unit_source": "read from the statement header (جميع المبالغ بالجنيه المصري); served in millions of EGP",
   "warning_ar": "شركة استثمارات مالية: الربح قبل التمويل إيجابي لكن التشغيل بيسحب كاش والتدفق الحر سالب في الفترتين",
   "period_note": "settled 1 January 2027 from the document, not from the page: the title page of https://foudalens.com/disclosures/ASPI.CA/financial_statement/2026-12-08_299237_1.pdf reads «القوائم المالية الدورية المجمعة عن التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦ وتقرير الفحص المحدود عليها», so the statements are consolidated and cover NINE months to 30 September 2026. The page still names twelve months to June 2026 and owes a rebuild from the newer document.",
-  "source": {
+
+  "statement_source": "https://foudalens.com/disclosures/ASPI.CA/financial_statement/2026-12-08_299237_1.pdf",
+  "basis_source": {"state": "read", "field": "statement title page", "quote": "القوائم المالية الدورية المجمعة عن التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦", "document": "https://foudalens.com/disclosures/ASPI.CA/financial_statement/2026-12-08_299237_1.pdf", "read_at": "2027-01-01"},  "source": {
    "period_open": {
     "record_label": "9M",
     "page_label": "12M",
