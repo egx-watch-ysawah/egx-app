@@ -10,6 +10,11 @@ flag (`steps.gate.outputs.run == 'true'`), not on the gate step having SUCCEEDED
 the thing it gates. That is the same object as an alarm that cannot file: it reports rather than controls, and its red
 is worth exactly as much as its green.
 
+WHAT IT CHECKS IS THE CHAIN, NOT THE SPELLING. A committing step passes if its condition names the gate's outcome, or if
+it names the outcome of a step that does - because a step gated on a gated step cannot run when the gate failed. The
+literal version of this test went red on 1 January 2027 on a tree where the property held, which is the same fault one
+level up: a check reporting on its own narrowness.
+
 THE TEST IS STATIC ON PURPOSE. There is no way to run close-build here, and the property is a property of the workflow:
 every step that commits must name the release gate step's outcome in its own condition, and the gate step must have an
 id so its outcome can be named. A step added tomorrow that commits without that clause fails this suite, which is the
@@ -74,10 +79,41 @@ def main():
                   if re.search(r'git\s+commit', b) and i > gate_at]
     check('the workflow has steps that commit after the gate (the population is not empty by accident)',
           len(committers) > 0, '%d step(s)' % len(committers))
+
+    # THE CHAIN, NOT THE STRING (main, 1 January 2027). 6b1's condition names commit_data's outcome, and commit_data's own
+    # condition requires the release gate - so 6b1 cannot commit when the gate failed, and the property holds. A literal
+    # string test called that a failure: it was testing the file's spelling rather than the pipeline's behaviour, which is
+    # how a suite ends up red on a tree that is correct. So a committing step passes if it names the gate, OR if it names
+    # the outcome of a step that itself passes this same test. The recursion is bounded by the step list, and a cycle can
+    # only make it stricter (a step that names only itself never reaches the gate).
+    by_id = {}
+    for name, cond, body in all_steps:
+        m = re.search(r'^\s+id:\s*(\S+)\s*$', body, re.M)
+        if m:
+            by_id[m.group(1)] = cond
+
+    def gated(cond, seen=()):
+        if 'steps.%s.outcome' % GATE_ID in cond:
+            return True, 'names the gate'
+        for ref in re.findall(r'steps\.([A-Za-z0-9_-]+)\.outcome', cond):
+            if ref in seen or ref not in by_id:
+                continue
+            ok, why = gated(by_id[ref], seen + (ref,))
+            if ok:
+                return True, 'through steps.%s (%s)' % (ref, why)
+        return False, ''
+
     for name, cond in committers:
-        check('commit step "%s" requires the release gate to have SUCCEEDED' % name[:60],
-              'steps.%s.outcome' % GATE_ID in cond,
-              cond or 'no if: at all')
+        ok, why = gated(cond)
+        check('commit step "%s" requires the release gate to have SUCCEEDED' % name[:60], ok,
+              (cond + (' - ' + why if why else '')) if not ok else why)
+    # THE RULE MUST STILL REFUSE, or "chain-aware" would mean "accepts anything". Two mutations of the condition text:
+    check('a committing step gated on nothing is still refused', not gated("if: ${{ !cancelled() }}")[0],
+          'the chain rule accepted a condition that names no gate')
+    check('a committing step gated on a step that is not gated is still refused',
+          not gated("if: ${{ steps.some_other_step.outcome == 'success' }}")[0],
+          'the chain rule followed a reference that never reaches the gate')
+
     print('')
     if FAILS:
         print('FAILED: %d check(s): a red release gate can still let a commit through' % len(FAILS))
