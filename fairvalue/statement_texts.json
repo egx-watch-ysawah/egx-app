@@ -1,910 +1,692 @@
 {
- "codes": {
-  "AALR": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ABUK": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ACAMD": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ACAP": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ACGC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ACTF": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ADCI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ADIB": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ADPC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ADRI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "AFMC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "AIDC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "AIFI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "AIH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "AJWA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ALCN": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ALUM": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "AMER": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "AMES": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "AMIA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "AMII": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "AMOC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "AMPI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "APSW": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ARAB": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ARCC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "AREH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ASCM": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ASPI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ATLC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ATQA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "AXPH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "BIGP": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "BINV": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "BIOC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "BONY": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "BTFH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CAED": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CANA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CCAP": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CCRS": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CEFM": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CERA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CFGH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CICH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CIEB": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CIRA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CLHO": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CNFN": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "COMI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "COPR": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "COSG": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CPCI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CPME": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CRST": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "CSAG": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "DAPH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "DGTZ": {
-   "state": "UNRESOLVED",
-   "why": "no name in fairvalue/company_names.json, so the tree cannot place this code"
-  },
-  "DOMT": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "DSCW": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "DTPP": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EALR": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EASB": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EAST": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EBSC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ECAP": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EDFM": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EEII": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EFIC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EFID": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EFIH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EGAL": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EGAS": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EGBE": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EGCH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EGREF": {
-   "state": "UNRESOLVED",
-   "why": "no name in fairvalue/company_names.json, so the tree cannot place this code"
-  },
-  "EGSA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EGTS": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EHDR": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ELEC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ELKA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ELNA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ELSH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ELWA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EMFD": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ENGC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EOSB": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EPCO": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ETEL": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ETRS": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "EXPA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "FAIT": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "FAITA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "FIRE": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "FNAR": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "FTNS": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "FWRY": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "GBCO": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "GDWA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "GGCC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "GGRN": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "GIHD": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "GMCI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "GOUR": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "GPIM": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "GRCA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "GSSC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "GTWL": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "HALN": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "HBCO": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "HDBK": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "HELI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "HRHO": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "IBCT": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ICFC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ICID": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "IDRE": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "IEEC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "IFAP": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "INEG": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "INFI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "IRON": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ISMA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ISMQ": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ISPH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "JUFO": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "KABO": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "KORA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "KRDI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "KWIN": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "KZPC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "LCSW": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "LUTS": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MAAL": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MASR": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MBEG": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MBSC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MCQE": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MCRO": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MENA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MEPA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MFPC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MFSC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MHOT": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MICH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MILS": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MIPH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MLIC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MMAT": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MOED": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MOIL": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MOIN": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MOSC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MPCI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MPCO": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MPRC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "MTIE": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "NAHO": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "NARE": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "NCCW": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "NEDA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "NHPS": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "NINH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "NIPH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "OBRI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "OCDI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "OCPH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ODIN": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "OFH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "OIH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "OLFI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ORAS": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ORHD": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ORWE": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "PHAR": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "PHDC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "PHGC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "PHTV": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "POUL": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "PRCL": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "PRDC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "PRMH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "QNBE": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "RACC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "RAKT": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "RAYA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "RKAZ": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "RMDA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ROTO": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "RREI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "RUBX": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "SAUD": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "SCEM": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "SCFM": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "SCTS": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "SDTI": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "SEIG": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "SIPC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "SKPC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "SMFR": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "SNFC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "SPIN": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "SPMD": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "SUGR": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "SVCE": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "SWDY": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "TALM": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "TANM": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "TAQA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "TMGH": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "TWSA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "TYCN": {
-   "state": "UNRESOLVED",
-   "why": "no name in fairvalue/company_names.json, so the tree cannot place this code"
-  },
-  "UBEE": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "UEFM": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "UEGC": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "UNIP": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "UNIT": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "UPMS": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "UTOP": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "VALU": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "VERT": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "VLMRA": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "WCDF": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "WKOL": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ZEOT": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  },
-  "ZMID": {
-   "state": "never_read",
-   "why": "no statement text on file; nothing in the tree records an attempt"
-  }
+ "PHAR": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026 (consolidated interim, reviewed)",
+  "issuer_as_printed": "المجموعة المصرية الدولية للصناعات الدوائية - إيبيكو (شركة مساهمة مصرية) / Egyptian International Group for Pharmaceutical Industries - EIPICO",
+  "source_url": "https://foudalens.com/disclosures/PHAR.CA/financial_statement/2026-11-15_297626_2.pdf",
+  "pdf_path": "statements/PHAR/2026-09-30.pdf",
+  "pdf_sha256": "ec04fe7a96d459a687d0e8b903a00d2aed0056de3f24dbc1f2e9a3bc53f58cd2",
+  "text_path": null,
+  "text_available": false,
+  "text_note": "pdftotext returns 591 bytes of unusable output for this file; there is no statement text layer. The PDF is a scan.",
+  "read_method": "pages rendered to images at 170-400dpi and read from the pixels",
+  "read_at": "2026-12-28T22:33+02:00",
+  "status": "income statement RECOVERED after column correction; ROCE 22.15% computed on a stated EBIT definition; FCF refused - no nine-month cash-flow statement in this filing",
+  "external_check": {
+   "source": "https://www.arabfinance.com/en/news/newdetails/eipico-consolidated-net-profits-fall-in-9-months-2026",
+   "published": "2026-11-15",
+   "net_profit_attributable_to_parent": 792973397,
+   "consolidated_net_revenue": 7389000000,
+   "standalone_net_profit_after_tax": 535659000,
+   "verdict": "MATCH - revenue 7,389,499,013 vs published 7.389bn; attributable profit 792,973,397 vs published 792.973m; gross profit reconciles exactly",
+   "net_sales_read": 7389499013
+  },
+  "roce_definition_note": "EBIT = profit before tax + finance costs, because this statement prints no operating-profit subtotal",
+  "fcf_refusal_reason": "the only cash-flow page in the filing is the annual 2025 statement bound into the interim file - its opening profit 1,406,546,455 belongs to that year, not to the nine months; no nine-month cash-flow statement exists in this document"
  },
- "version": 1,
- "written_by": "scripts/statement_manifest.py"
+ "HRHO": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026 (consolidated interim, reviewed)",
+  "issuer_as_printed": "EFG Holding Company (Egyptian Joint Stock Company)",
+  "source_url": "https://foudalens.com/disclosures/HRHO.CA/financial_statement/2026-11-18_298162_2.pdf",
+  "pdf_path": "statements/HRHO/2026-09-30.pdf",
+  "pdf_sha256": "fca5cebf55b8a468402d4c0985e1e0f2285455ba437a7db9339ce4ad8b3dedce",
+  "text_path": "statements/HRHO/2026-09-30.txt",
+  "text_sha256": "461b02a8f3cbc5c6d7909d014f8f61b9586fb9110200dc5f6c61340495cc1429",
+  "text_available": true,
+  "text_note": "the PDF carries a clean English text layer (244,442 bytes). Figures were read from rendered page images, not from this layer; the layer is provided for re-checking.",
+  "read_method": "pages rendered at 170dpi and read from the pixels",
+  "read_at": "2026-12-28T22:30+02:00",
+  "status": "read and verified - balance sheet, income statement and attribution all reconcile exactly",
+  "external_check": {
+   "source": "https://edgeconsultancykw.com/egypt-efg-holding-nine-month-2026/",
+   "published": "2026-11-19",
+   "revenue": 19517600000,
+   "net_profit_attributable_to_shareholders": 2529800000,
+   "eps": 1.76,
+   "period": "nine months ended 30 September 2026",
+   "verdict": "MATCH - my read gives revenue 19,517,585 thousand, attributable profit 2,529,783 thousand, EPS 1.76"
+  },
+  "open_component_note": "the liability components sum 500,000 above the printed total 206,062,163. The ratio uses the printed total equity and printed owners' equity, not the liability components, so the number stands; the gap is recorded here rather than left as a loose note."
+ },
+ "UNIP": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026 (consolidated, limited review)",
+  "issuer_as_printed": "شركة يونيباك للصناعة والتجارة والتوريدات (يونيباك) ش.م.م",
+  "source_url": "https://foudalens.com/disclosures/UNIP.CA/financial_statement/2026-11-24_298468_1.pdf",
+  "pdf_path": null,
+  "pdf_sha256": null,
+  "text_path": null,
+  "text_available": false,
+  "text_note": "the PDF was not kept on disk; only the rendered page images used for the read are in statements/UNIP/",
+  "read_method": "page images read from the pixels (pages 4, 5 and 8)",
+  "read_at": "2026-12-28T22:26+02:00",
+  "status": "read and verified - balance sheet, income statement and cash flow each reconcile; equity components carry one open 50,000,000 gap",
+  "external_check": {
+   "source": "https://www.arabfinance.com/en/news/newdetails/unipack-consolidated-profits-surge-in-9-months-2026",
+   "published": "2026-11-24",
+   "net_sales": 1172000000,
+   "net_profit_attributable_to_parent": 14794000,
+   "period": "nine months ended 30 September 2026",
+   "verdict": "MATCH - my read gives revenue 1,172,512,172 and profit 14,794,239; the summary gives 1.172bn and 14.794m"
+  },
+  "open_component_note": "the equity components sum 50,000,000 short of the printed parent equity 494,133,340. The ratio uses the printed totals, not the components, so the number stands; the gap is recorded here rather than left as a loose note."
+ },
+ "MASR": {
+  "period": "9 months ended 30 September 2026",
+  "statement_date": "2026-09-30",
+  "basis": "consolidated, limited review (BDO)",
+  "text": "statements/MASR/2026-09-30.txt",
+  "sha256_text": "8214838e6a1f5564c10346641db3e4ce7fe7158815577ec63e2e996bc86f179e",
+  "source_url": "https://foudalens.com/disclosures/MASR.CA/financial_statement/2026-11-16_297949_1.pdf",
+  "read_route": "tools web_fetch of the PDF text layer (host refuses shell downloads: 403/429)",
+  "read_at": "2026-12-28T23:12:00+02:00",
+  "script": "web_fetch (PDF text layer) + arithmetic closure check",
+  "roce_pct": 14.03,
+  "roce_numerator": 2460455237,
+  "roce_denominator": 17531211461,
+  "roce_definition_note": "printed operating profit over total assets less current liabilities; the printed operating line already deducts finance expenses and includes finance income, so it is not a clean EBIT and not comparable with a pre-finance operating subtotal",
+  "fcf": 363225371,
+  "fcf_definition": "net cash from operating activities less payments for fixed assets and assets under construction (nine-month statement in the same filing)",
+  "external_check": {
+   "verdict": "MATCH",
+   "source": "https://www.arabfinance.com/en/news/newdetails/madinet-masr-financial-results-in-9-months-2026",
+   "date": "2026-11-10",
+   "compared": "revenue 8.133bn vs 7.378bn; attributable 1.812bn vs 2.350bn (-22.9%)"
+  },
+  "open_note": "figures come from the text layer, not a page image; every printed subtotal closes exactly and the published summary matches"
+ },
+ "ORHD": {
+  "period": "9 months ended 30 September 2026",
+  "statement_date": "2026-09-30",
+  "basis": "condensed consolidated interim, limited review",
+  "text": "statements/ORHD/2026-09-30.txt",
+  "sha256_text": "9dd1028ccffec6242b25b18f9a3a4cc9aeb8976f9e0402f5423bb23e0811ed84",
+  "source_url": "https://foudalens.com/disclosures/ORHD.CA/financial_statement/2026-11-11_297369_2.pdf",
+  "read_route": "tools web_fetch of the PDF (English digital filing, text layer; capped at 50,171 chars, statements on pages 1-5)",
+  "read_at": "2026-12-28T23:09:00+02:00",
+  "script": "web_fetch (PDF text layer) + arithmetic closure check",
+  "roce_pct": 19.09,
+  "roce_numerator": 7825150673,
+  "roce_denominator": 40983468036,
+  "roce_definition_note": "no operating-profit subtotal printed; ROCE built from profit before tax plus interest and finance expenses (EBIT proxy) over total assets less current liabilities",
+  "fcf": -592865220,
+  "fcf_definition": "net cash generated from operating activities less payments for fixed assets and projects under construction",
+  "external_check": {
+   "verdict": "MATCH",
+   "source": "https://www.masrawy.com/news/news_economy/details/2026/11/11/3077061/",
+   "date": "2026-11-11",
+   "compared": "revenue 23.3bn +35.4%; net profit 4.7bn +23.7%"
+  },
+  "open_note": "closing cash in the cash-flow statement 10,501,108,551 vs balance-sheet cash 10,299,062,941 (202,045,610 difference); the cash-flow statement itself reconciles exactly"
+ },
+ "BONY": {
+  "period": "9 months ended 30 September 2026",
+  "statement_date": "2026-09-30",
+  "basis": "standalone (no subsidiaries), limited review",
+  "text": null,
+  "pdf": "statements/BONY/2026-09-30.pdf",
+  "sha256": "b3bbac82bbd3c0198cdfbb68798c9a9c86a8a20dde51bc258378d8bd25a94a4c",
+  "pages": 27,
+  "source_url": "https://ir.bonyanegypt.com/files/Bonyan%20-%20Arabic%20Financial%20Statements%20%26%20Auditors%20Report%2030%20Sep%202026.pdf",
+  "read_route": "image-only PDF, read from page images (300dpi layout, 500dpi digits)",
+  "read_at": "2026-12-28T23:18:00+02:00",
+  "script": "pdftoppm + crop reads",
+  "status": "INCOMPLETE - balance sheet verified exactly; income statement revenue, cost and gross verified exactly; printed operating profit does not reconcile with the visible component lines",
+  "roce_pct": null,
+  "fcf": null,
+  "inconsistency": {
+   "printed_operating_profit": 1808283518,
+   "components_sum": 542467518,
+   "gap": 1265816000,
+   "detail": "gross 562,666,311 + fair-value gain on investment property 1,386,814,814 - G&A 1,053,862,253 - selling 350,144,428 - expected credit losses 3,006,926 = 542,467,518 against a printed operating profit of 1,808,283,518. Re-read at 500dpi on both the component rows and the printed total; the figures did not change. The gap is exactly 1,265,816,000, which suggests a line in that block was not seen rather than a single digit, so it is recorded as unresolved, not as a statement error.",
+   "search_for_the_gap": "an OCR locate pass over the income page for 1,265,816,000 found no occurrence; OCR on this scan is weak so that is not conclusive. Column positions were confirmed: the four columns align row by row and the fourth is the nine-month 2026 column, matching the printed operating profit."
+  },
+  "open_work": "read the block between gross profit and operating profit across the full page width including all four columns, then read the cash-flow page, before any BONY number is recorded"
+ },
+ "MBEG": {
+  "period": "2026-06-30",
+  "period_label": "financial period ended 30 June 2026",
+  "issuer_as_printed": "MB Engineering (consolidated)",
+  "source_url": "https://foudalens.com/disclosures/MBEG.CA/financial_statement/2026-09-15_295155_1.pdf",
+  "pdf_path": "/workspace/statements137/MBEG.pdf",
+  "pdf_sha256": "b991bc7f080ea6a8f63a715b65f71d2b739efb348a3d49590c6f6838c48bd0b0",
+  "text_path": null,
+  "text_available": true,
+  "text_sha256": "3a4e280228642855edc52c189fbdc410aad8361d37ab635360f14caab5a9b14f",
+  "text_note": "a text layer exists (10,153 bytes of pdftotext output) and its hash is recorded, but every figure in this record was read from the rendered page, not from the layer: the layer is not evidence for a number here and must not be compared against one.",
+  "read_method": "text layer, English, fully usable - pdftotext -layout on pages 3-4",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 11.0% (constructed as profit before tax plus finance expenses, no operating line printed); FCF refused - the document has no cash-flow statement",
+  "yield": {
+   "roce_pct": 11.0,
+   "fcf": null
+  },
+  "record": "fairvalue/read137_shard1.json"
+ },
+ "UNIT": {
+  "period": "2026-09-30",
+  "period_label": "9M to 30 September 2026",
+  "issuer_as_printed": "الشركة المتحدة للإسكان والتعمير (consolidated)",
+  "source_url": "https://foudalens.com/disclosures/UNIT.CA/financial_statement/2026-11-19_298310_1.pdf",
+  "pdf_path": "/workspace/statements137/UNIT.pdf",
+  "pdf_sha256": "21b45093477fbbb40d34ca00470623b1e68fbbee93ba50136d95547e17370163",
+  "text_path": null,
+  "text_available": true,
+  "text_sha256": "ea6a49b56659db82573bc864542b54418b177f340c3ba7807f1ef7579635a9c7",
+  "text_note": "a text layer exists (127,231 bytes of pdftotext output) and its hash is recorded, but every figure in this record was read from the rendered page, not from the layer: the layer is not evidence for a number here and must not be compared against one.",
+  "read_method": "text layer usable for the cash-flow page (PDF p8, printed p7); the balance-sheet and income-statement pages of the same file do not extract, so they need a page read",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 18.6%, FCF 186,011,790",
+  "yield": {
+   "roce_pct": 18.6,
+   "fcf": 186011790
+  },
+  "record": "fairvalue/read137_shard1.json"
+ },
+ "RACC": {
+  "period": "2026-09-30",
+  "period_label": "period ended 30 September 2026",
+  "issuer_as_printed": "راية لخدمات مراكز الاتصالات (consolidated)",
+  "source_url": "https://foudalens.com/disclosures/RACC.CA/financial_statement/2026-11-11_297356_1.pdf",
+  "pdf_path": "/workspace/statements137/RACC.pdf",
+  "pdf_sha256": "ba8de2e4f2967007a27955881f37aa24ae47b12e09163c75f0190868f248433d",
+  "text_path": null,
+  "text_available": true,
+  "text_sha256": "8d5a9770eae932d34afd1a6966b76f56d4d3daf24adb1828358983964d9044e0",
+  "text_note": "a text layer exists (253,465 bytes of pdftotext output) and its hash is recorded, but every figure in this record was read from the rendered page, not from the layer: the layer is not evidence for a number here and must not be compared against one.",
+  "read_method": "text layer usable for the cash-flow page",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 23.3%, FCF 326,839,148",
+  "yield": {
+   "roce_pct": 23.3,
+   "fcf": 326839148
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+ },
+ "FWRY": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "Fawry for Banking Technology and Electronic Payments (consolidated)",
+  "source_url": "https://foudalens.com/disclosures/FWRY.CA/financial_statement/2026-11-16_297974_2.pdf",
+  "pdf_path": "/workspace/statements137/FWRY.pdf",
+  "pdf_sha256": "47eccfa143ca2b20f0dd0d9a848342a18f6b647332be737fa52cf9da6cdbcbaf",
+  "text_path": null,
+  "text_available": true,
+  "text_sha256": "ca23f9464d4be828ee19d40552f79e2fd66a3c728a6f50f9d7aa7db18b9fd92d",
+  "text_note": "a text layer exists (31,776 bytes of pdftotext output) and its hash is recorded, but every figure in this record was read from the rendered page, not from the layer: the layer is not evidence for a number here and must not be compared against one.",
+  "read_method": "typeset English translation, originally issued in Arabic; figures read off page images at 200dpi (pages 4, 5, 8)",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 36.9%, FCF 2,700,135,997",
+  "yield": {
+   "roce_pct": 36.9,
+   "fcf": 2700135997
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+ },
+ "RMDA": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "Tenth of Ramadan for Pharmaceutical Industries and Diagnostic Reagents (Rameda), consolidated",
+  "source_url": "https://foudalens.com/disclosures/RMDA.CA/financial_statement/2026-11-11_297373_2.pdf",
+  "pdf_path": "/workspace/statements137/RMDA.pdf",
+  "pdf_sha256": "97a494d8a1e1e73d578e61e8e6127993928fb3982f713bb5bb828dbaa1672a7d",
+  "text_path": null,
+  "text_available": true,
+  "text_sha256": "d7d05b8e414a55126628711f5cc7f87425889aa748aa1d68cfc101166f7b4b00",
+  "text_note": "a text layer exists (80,095 bytes of pdftotext output) and its hash is recorded, but every figure in this record was read from the rendered page, not from the layer: the layer is not evidence for a number here and must not be compared against one.",
+  "read_method": "typeset English translation, originally issued in Arabic; figures read off page images at 200dpi (pages 4, 5, 8)",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 34.0%, FCF 144,892,714",
+  "yield": {
+   "roce_pct": 34.0,
+   "fcf": 144892714
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+ },
+ "EOSB": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "Al Orouba Securities Brokerage (standalone)",
+  "source_url": "https://foudalens.com/disclosures/EOSB.CA/financial_statement/2026-11-16_297912_n2bbd1584a0.pdf",
+  "pdf_path": "/workspace/statements137/EOSB.pdf",
+  "pdf_sha256": "da688eb5ec7428c98f1b52f304e075ae4c6b919ee417d19c91d94a5d357c2b42",
+  "text_path": null,
+  "text_available": true,
+  "text_sha256": "a21950c91d995b92aa2299161b27323941bad306a1b8b827daecd8c9597c3ce6",
+  "text_note": "a text layer exists (77,438 bytes of pdftotext output) and its hash is recorded, but every figure in this record was read from the rendered page, not from the layer: the layer is not evidence for a number here and must not be compared against one.",
+  "read_method": "typeset Arabic document, legacy font encoding so the tables do not extract as text; every figure read off the page image at 200dpi (balance sheet p5, income statement p6, cash flow p9)",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 9.4%, FCF -7,940,107",
+  "yield": {
+   "roce_pct": 9.4,
+   "fcf": -7940107
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+ },
+ "INFI": {
+  "period": "2026-09-30",
+  "period_label": "9M 2026 (nine months ended 30 September 2026)",
+  "issuer_as_printed": "الإسماعيلية الوطنية للصناعات الغذائية - فوديكو (Ismailia National Food Industries - Foodico)",
+  "source_url": "https://foudalens.com/disclosures/INFI.CA/financial_statement/2026-11-02_296943_1.pdf",
+  "pdf_path": "/workspace/statements137/INFI.pdf",
+  "pdf_sha256": "0804f811a2603327c3a5cc03a8f5720b47a21291d96df67e268bb3619803e83e",
+  "text_path": null,
+  "text_available": true,
+  "text_sha256": "15ca1ce06d267b24684cf83ec4ad43ca747f45be544592b762def89b9fa6fd20",
+  "text_note": "a text layer exists (146,263 bytes of pdftotext output) and its hash is recorded, but every figure in this record was read from the rendered page, not from the layer: the layer is not evidence for a number here and must not be compared against one.",
+  "read_method": "page images rendered at 400-500 dpi and read on the image. The PDF has a text layer but it extracts as fragmented Arabic with broken digit order, so no figure was taken from it",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 19.1%, FCF 903,387",
+  "yield": {
+   "roce_pct": 19.1,
+   "fcf": 903387
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+ },
+ "ISPH": {
+  "period": "2026-09-30",
+  "period_label": "9M 2026 (period ended 30 September 2026)",
+  "issuer_as_printed": "Ibn Sina Pharma Company (S.A.E) - consolidated",
+  "source_url": "https://foudalens.com/disclosures/ISPH.CA/financial_statement/2026-11-15_297819_1.pdf",
+  "pdf_path": "/workspace/statements137/ISPH.pdf",
+  "pdf_sha256": "ac3db336227043098c4f8f9df27e94a3d8b9a93216fc10e46007709f3a36883e",
+  "text_path": null,
+  "text_available": true,
+  "text_sha256": "27aa4ceb35422a76a1e21965a1f43d6c5529323bbe7672775b05fde1f169f3f2",
+  "text_note": "a text layer exists (83,733 bytes of pdftotext output) and its hash is recorded, but every figure in this record was read from the rendered page, not from the layer: the layer is not evidence for a number here and must not be compared against one.",
+  "read_method": "English typeset translation, but the primary-statement pages are images in this PDF (only the notes carry a text layer), so they were rendered at 200 dpi and read on the image",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 52.6%, FCF -1,556,589,756",
+  "yield": {
+   "roce_pct": 52.6,
+   "fcf": -1556589756
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+ },
+ "LCSW": {
+  "period": "2026-09-30",
+  "period_label": "9M 2026 (period ended 30 September 2026)",
+  "issuer_as_printed": "Lecico Egypt (ليسيكو مصر) - standalone financial statements",
+  "source_url": "https://foudalens.com/disclosures/LCSW.CA/financial_statement/2026-11-15_297814_2.pdf",
+  "pdf_path": "/workspace/statements137/LCSW.pdf",
+  "pdf_sha256": "a6501aa22adf250c0bd2d1c01f4537ba7286bc66db3853748263998ee2214c08",
+  "text_path": null,
+  "text_available": true,
+  "text_sha256": "cbe292f93c4e9a1093e369834fbaf5f415d13f1b4fc5f04cd44119c65c9c4e61",
+  "text_note": "a text layer exists (249,374 bytes of pdftotext output) and its hash is recorded, but every figure in this record was read from the rendered page, not from the layer: the layer is not evidence for a number here and must not be compared against one.",
+  "read_method": "Arabic typeset, clean Unicode text layer. The balance sheet and profit or loss were rendered at 200 dpi and read on the image to confirm the figures; the cash-flow page was read from the text layer and every printed subtotal on it was re-added",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 26.6%, FCF -838,384,149",
+  "yield": {
+   "roce_pct": 26.6,
+   "fcf": -838384149
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+ },
+ "MMAT": {
+  "period": "2026-09-30",
+  "period_label": "9M 2026 (period ended 30 September 2026)",
+  "issuer_as_printed": "شركة مرسى مرسى علم للتنمية السياحية ش.م.م (Marsa Marsa Alam for Tourism Development)",
+  "source_url": "https://foudalens.com/disclosures/MMAT.CA/financial_statement/2026-11-16_298021_1.pdf",
+  "pdf_path": "/workspace/statements137/MMAT.pdf",
+  "pdf_sha256": "2770c46a7f764770a0f0b6dc24cd68d3f32caff27f9b0b3043ba2b7c051f5d61",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "pdftotext returns 390 bytes of no usable statement text; the statement is a scan. Figures read from rendered pages.",
+  "read_method": "image-only Arabic scan (CamScanner), no text layer; every page rendered at 220 dpi and read on the image",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE -11.0%, FCF -1,870,200",
+  "yield": {
+   "roce_pct": -11.0,
+   "fcf": -1870200
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+ },
+ "SDTI": {
+  "period": "2026-06-30",
+  "period_label": "six months ended 30 June 2026 (the company's financial year ends 30 June)",
+  "issuer_as_printed": "شركة شرم دريمز للإستثمار السياحي ش.م.م (Sharm Dreams Co. for Tourism Investment S.A.E.)",
+  "source_url": "https://foudalens.com/disclosures/SDTI.CA/financial_statement/2026-12-07_299196_1.pdf",
+  "pdf_path": "/workspace/statements137/SDTI.pdf",
+  "pdf_sha256": "4dfc35f73e3170fcade8619bd4165d059d9bb2e8f5edfd347027bed50a8bcaf0",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "pdftotext returns 1340 bytes of no usable statement text; the statement is a scan. Figures read from rendered pages.",
+  "read_method": "image-only Arabic scan; rendered at 220 dpi and read on the image",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "partly read: net operating profit 96,009 recorded (EGP thousands), ROCE not computed on it yet; FCF not established - the cash-flow page has not been located in this document",
+  "yield": {
+   "roce_pct": null,
+   "fcf": null
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+ },
+ "PHTV": {
+  "period": "2026-09-30",
+  "period_label": "9M 2026 (nine months ended 30 September 2026), consolidated interim",
+  "issuer_as_printed": "Pyramisa Hotels & Resorts S.A.E (بيراميزا للفنادق والقرى السياحية)",
+  "source_url": "https://foudalens.com/disclosures/PHTV.CA/financial_statement/2026-11-16_298034_1.pdf",
+  "pdf_path": "/workspace/statements137/PHTV.pdf",
+  "pdf_sha256": "68fdd59059f5edf97d680d75418129c2dc198b7af5b5c51e835eeabc0ea51c72",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer at all: pdftotext returns 56 bytes. The statement is a scan; figures read from rendered pages.",
+  "read_method": "image-only scan of the English translation of the Arabic filing ('Translated from the originally issued in Arabic'); no text layer at all (pdftotext returns 56 bytes), so every figure was read off the rendered page image at 175 dpi",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 29.9%, FCF 497,605,752",
+  "yield": {
+   "roce_pct": 29.9,
+   "fcf": 497605752
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+ },
+ "VALU": {
+  "period": "2026-09-30",
+  "period_label": "9M 2026 (nine months ended 30 September 2026), consolidated interim",
+  "issuer_as_printed": "شركة يو للتمويل الاستهلاكي ش.م.م - U Consumer Finance (S.A.E.)",
+  "source_url": "https://foudalens.com/disclosures/VALU.CA/financial_statement/2026-11-16_297958_2.pdf",
+  "pdf_path": "/workspace/statements137/VALU.pdf",
+  "pdf_sha256": "03e0e38f3a72743f5375d8d9d7255a466c7bd4c8bdde50d20567faceab612738",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer at all: pdftotext returns 45 bytes. The statement is a scan; figures read from rendered pages.",
+  "read_method": "image-only Canon copier scan, no text layer; read off rendered page images at 320-330 dpi in crops",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "partly read: ROCE 53.1%; FCF refused - the cash-flow statement (PDF p7, printed sideways) has not been read yet",
+  "yield": {
+   "roce_pct": 53.1,
+   "fcf": null
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+ },
+ "PRDC": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "Pioneers Properties for Urban Development Company - PRE Group (S.A.E.), consolidated",
+  "source_url": "https://foudalens.com/disclosures/PRDC.CA/financial_statement/2026-11-25_298565_2.pdf",
+  "pdf_path": "/workspace/statements137/PRDC.pdf",
+  "pdf_sha256": "cf14ae32c2d1e241e70d35081a6e1b69ccb75a8198823ee69e167d12cd5c0143",
+  "text_path": null,
+  "text_available": true,
+  "text_sha256": "625c07117ff18815a685dc189384a47985297e87d1b3b641ea8bf077fa1339ed",
+  "text_note": "a text layer exists (91,082 bytes of pdftotext output) and its hash is recorded, but every figure in this record was read from the rendered page, not from the layer: the layer is not evidence for a number here and must not be compared against one.",
+  "read_method": "balance sheet and profit or loss read off page images at 175 dpi; cash-flow page read from the text layer and then checked against its printed subtotals",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 6.3%, FCF 1,741,559,633",
+  "yield": {
+   "roce_pct": 6.3,
+   "fcf": 1741559633
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+ },
+ "PHDC": {
+  "period": null,
+  "period_label": "nine months ended 30 September 2026 (as stated in the document)",
+  "issuer_as_printed": "Palm Hills Developments (S.A.E.)",
+  "source_url": "https://foudalens.com/disclosures/PHDC.CA/financial_statement/2026-11-16_298017_2.pdf",
+  "pdf_path": "/workspace/statements137/PHDC.pdf",
+  "pdf_sha256": "d98d21f23100c661d84a5c5a41242c2e8181645c64b3065365b669e5267ca92e",
+  "text_path": null,
+  "text_available": true,
+  "text_sha256": "457a0e61c46647d08972a83b760520b2588bc571043f8399c8b9ad4cf14f8f8e",
+  "text_note": "a text layer exists (42,871 bytes of pdftotext output) and its hash is recorded, but every figure in this record was read from the rendered page, not from the layer: the layer is not evidence for a number here and must not be compared against one.",
+  "read_method": "text layer, read directly",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "refused: the document at this address is the 9M2026 earnings release, not the interim financial statements - it carries a one-page income statement summary but no balance sheet and no cash flow",
+  "yield": {
+   "roce_pct": null,
+   "fcf": null,
+   "refused": true
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+ },
+ "SKPC": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "Sidi Kerir Petrochemicals (Sidpec) S.A.E.",
+  "source_url": "https://foudalens.com/disclosures/SKPC.CA/financial_statement/2026-11-12_297467_1.pdf",
+  "pdf_path": "/workspace/statements137/SKPC.pdf",
+  "pdf_sha256": "29974fa5a2626893942bc9f8f2d7ed6ddaa66c5f7bcb163a8b6700a29b1aacc9",
+  "text_path": null,
+  "text_available": true,
+  "text_sha256": "9107c7dcae3df5aeaabd0ea91dfb0ef3b32a06769acd9df0936b4d55d6a8e5a8",
+  "text_note": "a text layer exists (73,078 bytes of pdftotext output) and its hash is recorded, but every figure in this record was read from the rendered page, not from the layer: the layer is not evidence for a number here and must not be compared against one.",
+  "read_method": "balance sheet and profit or loss read off page images at 175 dpi; cash flow read from the text layer and checked against its printed subtotals",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 23.0%, FCF 2,587,848,769",
+  "yield": {
+   "roce_pct": 23.0,
+   "fcf": 2587848769
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+ },
+ "SAUD": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "Al Baraka Bank Egypt S.A.E., condensed consolidated interim (a BANK)",
+  "source_url": "https://foudalens.com/disclosures/SAUD.CA/financial_statement/2026-11-09_297219_2.pdf",
+  "pdf_path": "/workspace/statements137/SAUD.pdf",
+  "pdf_sha256": "22a075a01d925714ee173a5853b428c3d1629ad6ac264019f1a67938bec8c7e4",
+  "text_path": null,
+  "text_available": true,
+  "text_sha256": "ebdb04851b337cec539315589f901649185d92edf62efe00794a2155c59720cb",
+  "text_note": "a text layer exists (103,217 bytes of pdftotext output) and its hash is recorded, but every figure in this record was read from the rendered page, not from the layer: the layer is not evidence for a number here and must not be compared against one.",
+  "read_method": "English translation with a full text layer; figures read from the text layer and then proved against the statement's own subtotals",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: bank, so there is no ROCE on capital employed - ROE 17.9% recorded instead; FCF named-absent, the statement has no cash-flow presentation of that shape",
+  "yield": {
+   "roce_pct": null,
+   "roe_pct": 17.9,
+   "fcf": null,
+   "fcf_note": "named absent for a bank"
+  },
+  "record": "fairvalue/read137_shard1.json"
+ },
+ "FIRE": {
+  "period": null,
+  "period_label": "",
+  "issuer_as_printed": "First Investment and Real Estate Development (الأولى للإستثمار والتنمية العقارية)",
+  "source_url": "https://foudalens.com/disclosures/FIRE.CA/financial_statement/2026-11-18_298214_1.pdf",
+  "pdf_path": "/workspace/statements137/FIRE.pdf",
+  "pdf_sha256": "01cc561fec25efe9662b44235dcab450fe8f96f37da751452ac6d3099ee6e647",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer at all: pdftotext returns 1 bytes. The statement is a scan; figures read from rendered pages.",
+  "read_method": "pages rendered to images and every figure read from the pixels",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "refused: wrong document at the address",
+  "yield": {
+   "roce_pct": null,
+   "fcf": null,
+   "refused": true
+  },
+  "record": "fairvalue/read137_shard1.json"
+ },
+ "SVCE": {
+  "period": null,
+  "period_label": "",
+  "issuer_as_printed": "Suez Canal for Electrical Industries? (code SVCE)",
+  "source_url": "https://foudalens.com/disclosures/SVCE.CA/financial_statement/2026-11-18_298179_1.pdf",
+  "pdf_path": null,
+  "pdf_sha256": null,
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no PDF kept on disk: the address returned a single dead page of 25,791 bytes with no text layer and no statement content, on the earlier fetch and on the 1 January re-fetch. Nothing to hash.",
+  "read_method": "pages rendered to images and every figure read from the pixels",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "refused: address does not return a document",
+  "yield": {
+   "roce_pct": null,
+   "fcf": null,
+   "refused": true
+  },
+  "record": "fairvalue/read137_shard1.json"
+ },
+ "WKOL": {
+  "period": "2026-09-30",
+  "period_label": "period ended 30 September 2026",
+  "issuer_as_printed": "Wadi Kom Ombo for Land Reclamation Co. (شركة وادي كوم أمبو لاستصلاح الأراضي), a subsidiary of the Holding Co. for Land Reclamation",
+  "source_url": "https://foudalens.com/disclosures/WKOL.CA/financial_statement/2026-11-17_347594_nc20f86be6b.pdf",
+  "pdf_path": "/workspace/statements137/WKOL.pdf",
+  "pdf_sha256": "1a122851aff398b25bdb5f9c79ea470c198c90fad5f7d2920900cce8309413cf",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer at all: pdftotext returns 44 bytes. The statement is a scan; figures read from rendered pages.",
+  "read_method": "image-only Arabic scan; every figure read off the page image at 300 dpi",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE -1.5%, FCF -36,207,108",
+  "yield": {
+   "roce_pct": -1.5,
+   "fcf": -36207108
+  },
+  "record": "fairvalue/read137_shard1.json"
+ },
+ "GGRN": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "Go Green for Agricultural Investment and Development (شركة جوجرين للإستثمار الزراعي والتنمية)",
+  "source_url": "https://foudalens.com/disclosures/GGRN.CA/financial_statement/2026-11-16_297966_1.pdf",
+  "pdf_path": "/workspace/statements137/GGRN.pdf",
+  "pdf_sha256": "59e7207cb461665a44c60d9e2b68a94d3dc2f15e60fb2912c7376d2f79119fab",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer at all: pdftotext returns 30 bytes. The statement is a scan; figures read from rendered pages.",
+  "read_method": "image-only Arabic scan, every figure read off the page at 200 dpi",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 13.5%, FCF 53,625,253",
+  "yield": {
+   "roce_pct": 13.5,
+   "fcf": 53625253
+  },
+  "record": "fairvalue/read137_shard1.json"
+ },
+ "GPIM": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "GPI for Urban Growth (شركة جي بي آي للنمو العمراني ش.م.م)",
+  "source_url": "https://foudalens.com/disclosures/GPIM.CA/financial_statement/2026-10-28_296657_1.pdf",
+  "pdf_path": "/workspace/statements137/GPIM.pdf",
+  "pdf_sha256": "0b709fbdfb77868c2a971066a038b27820a80dc42f129ddddd7534e870ef23fa",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer at all: pdftotext returns 26 bytes. The statement is a scan; figures read from rendered pages.",
+  "read_method": "image-only Arabic scan read off the page at 200 dpi, re-read at 400 dpi where a subtotal did not close",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 2.3%, FCF 119,684",
+  "yield": {
+   "roce_pct": 2.3,
+   "fcf": 119684
+  },
+  "record": "fairvalue/read137_shard1.json"
+ },
+ "HBCO": {
+  "period": "2026-06-30",
+  "period_label": "six months ended 30 June 2026",
+  "issuer_as_printed": "Hebco for Commercial Investments and Real Estate Development (شركة هيبكو للاستثمارات التجارية والتنمية العقارية ش.م.م)",
+  "source_url": "https://foudalens.com/disclosures/HBCO.CA/financial_statement/2026-07-30_298566_1.pdf",
+  "pdf_path": "/workspace/statements137/HBCO.pdf",
+  "pdf_sha256": "e162f76ddd94fa1dce0351822cd67f3bb93bcb9a876ae7398c98b9fd4d87146e",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer at all: pdftotext returns 22 bytes. The statement is a scan; figures read from rendered pages.",
+  "read_method": "image-only Arabic scan read off the page at 200 dpi, re-read at 400 dpi where a total did not close",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 42.7%, FCF 6,060,922",
+  "yield": {
+   "roce_pct": 42.7,
+   "fcf": 6060922
+  },
+  "record": "fairvalue/read137_shard1.json"
+ },
+ "IDRE": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "Ismailia Development and Urban Development Company (الشركة الاسماعيلية الجديدة للتطوير والتنمية العمرانية ش.م.م)",
+  "source_url": "https://foudalens.com/disclosures/IDRE.CA/financial_statement/2026-11-15_297763_1.pdf",
+  "pdf_path": "/workspace/statements137/IDRE.pdf",
+  "pdf_sha256": "6cb26fa7ef643755ac7d1baceec78501df3b517abb34c985079f6ae19a8fc962",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer at all: pdftotext returns 32 bytes. The statement is a scan; figures read from rendered pages.",
+  "read_method": "image-only Arabic scan read off the page at 200 dpi",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE -0.7%, FCF -612,611",
+  "yield": {
+   "roce_pct": -0.7,
+   "fcf": -612611
+  },
+  "record": "fairvalue/read137_shard1.json"
+ },
+ "POUL": {
+  "period": "2026-09-30",
+  "period_label": "nine months ended 30 September 2026",
+  "issuer_as_printed": "القاهرة للدواجن",
+  "source_url": "https://foudalens.com/disclosures/POUL.CA/financial_statement/2026-11-12_297562_2.pdf",
+  "pdf_path": "/workspace/statements137/POUL.pdf",
+  "pdf_sha256": "07443cbea8d7141ca9ce662c47f0c40fa9b5ec29d7c94a7bf324aa00e3036335",
+  "text_path": null,
+  "text_available": false,
+  "text_sha256": null,
+  "text_note": "no text layer at all: pdftotext returns 29 bytes. The statement is a scan; figures read from rendered pages.",
+  "read_method": "pages rendered to images and every figure read from the pixels",
+  "read_at": "2027-01-01T10:14:42",
+  "read_at_note": "this is the time the record was written, not the time of the fetch; the fetch itself happened between 28 December and 1 January and the source_url carries the filing date in its path",
+  "status": "read: ROCE 12.2%, FCF 24,366,260",
+  "yield": {
+   "roce_pct": 12.2,
+   "fcf": 24366260
+  },
+  "record": "fairvalue/read137_shard1.json",
+  "source_url_note": "taken from this code's entry in fairvalue/statement_addresses.json - the address the reading pass fetched from, not a value the record itself stored. The pdf_sha256 is the authority on which file was read."
+ }
 }
