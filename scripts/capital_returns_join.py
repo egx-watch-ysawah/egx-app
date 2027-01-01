@@ -494,7 +494,7 @@ def main():
             src['withdrawn_at'] = datetime.datetime.now().isoformat(timespec='seconds')
             src['withdrawn_by'] = origin
             src['withdrawn_reason'] = 'the manifest no longer carries this code'
-    if not a.dry_run and (created or filled_list or withdrawn):
+    if not a.dry_run and (created or filled_list or withdrawn or corrected):
         with open(cr_path, 'w', encoding='utf-8') as f:
             json.dump(cr, f, ensure_ascii=False, indent=1)
             f.write('\n')

@@ -3819,20 +3819,23 @@
    "restored_at": "2027-01-01T11:25:30",
    "restored_reason": "the 600dpi re-read of the two ruled rows on page 6 gives 2,845,028,414.17 less 508,566,869.30 = 2,336,461,544.87, the recorded base to the piastre; the earlier 240,012,157.46 was a downscaled crop and has been withdrawn",
    "prior_restored_at": "2027-01-01T11:27:30",
-   "prior_caveat": "prior numerator 430,911,166.00: its last three digits read as 1?6 in the scan (166 and 176 have the same shape in this hand); the difference is ten pounds against a 2.25 billion denominator, so 19.17% either way"
+   "prior_caveat": "prior numerator 430,911,166.00: its last three digits read as 1?6 in the scan (166 and 176 have the same shape in this hand); the difference is ten pounds against a 2.25 billion denominator, so 19.17% either way",
+   "corrected_at": "2027-01-01T11:41:30",
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/CSAG.CA/financial_statement/2026-11-15_297759_1.pdf",
   "statement_date": null,
   "roce": {
-   "value": 27.28,
+   "value": 27.8,
    "reason_ar": "",
    "numerator": 637313187.39,
    "base": 2336461544.87,
    "base_note_ar": "إجمالي حقوق الملكية والالتزامات ٢٬٨٤٥٬٠٢٨٬٤١٤٫١٧ ناقص الالتزامات المتداولة ٥٠٨٬٥٦٦٨٦٩٫٣٠ = ٢٬٣٣٦٬٤٦١٬٥٤٤٫٨٧، مقروءة من الصفوف المسطرة في صفحة ٦ بقراءة ٦٠٠ نقطة من غير تصغير. القراءة اللي قالت ٢٤٠ مليون كانت تصغير للصفحة ودمجت مجموعات الأرقام، واتسحبت.",
    "prior": 19.17,
-   "prior_note_ar": "السابق: ٤٣٠٬٩١١٬١٦٦٫٠٠ على رأس مال مستخدم سابق ٢٬٦٢٦٬٢١٩٬٩٨٧٫٢٧ ناقص ٣٧٨٬٤٤٤٬٥٠٠٫٧١ = ٢٬٢٤٧٬٧٧٥٬٤٨٦٫٥٦، يعني ١٩٫١٧٪. آخر ثلاث أرقام في البسط اتقروا ١٦٦ والفرق بينها وبين ١٧٦ عشرة جنيه على مقام ٢٫٢٥ مليار، فالنسبة واحدة."
+   "prior_note_ar": "السابق: ٤٣٠٬٩١١٬١٦٦٫٠٠ على رأس مال مستخدم سابق ٢٬٦٢٦٬٢١٩٬٩٨٧٫٢٧ ناقص ٣٧٨٬٤٤٤٬٥٠٠٫٧١ = ٢٬٢٤٧٬٧٧٥٬٤٨٦٫٥٦، يعني ١٩٫١٧٪. آخر ثلاث أرقام في البسط اتقروا ١٦٦ والفرق بينها وبين ١٧٦ عشرة جنيه على مقام ٢٫٢٥ مليار، فالنسبة واحدة.",
+   "value_previous": 27.28
   },
   "fcf": {
    "value": 107727430.3,
@@ -3866,7 +3869,9 @@
    "filled_at": "2027-01-01T11:17:46",
    "prior_held_at": "2027-01-01T11:29:30",
    "prior_cleared_at": "2027-01-01T11:31:00",
-   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged",
+   "corrected_at": "2027-01-01T11:41:30",
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3874,11 +3879,12 @@
   "statement_date": null,
   "basis": "consolidated",
   "roce": {
-   "value": 31.71,
+   "value": 34.08,
    "reason_ar": "",
    "numerator": 1432065396,
    "base": 4516349067,
-   "prior": 29.58
+   "prior": 29.58,
+   "value_previous": 31.71
   },
   "fcf": {
    "value": -512701435,
@@ -3911,18 +3917,21 @@
    "filled_at": "2027-01-01T11:17:46",
    "prior_held_at": "2027-01-01T11:29:30",
    "prior_cleared_at": "2027-01-01T11:31:00",
-   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged",
+   "corrected_at": "2027-01-01T11:41:30",
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/FTNS.CA/financial_statement/2026-11-12_297558_1.pdf",
   "statement_date": null,
   "roce": {
-   "value": -7.52,
+   "value": -8.79,
    "reason_ar": "",
    "numerator": -7248325,
    "base": 96416593,
-   "prior": -4.87
+   "prior": -4.87,
+   "value_previous": -7.52
   },
   "fcf": {
    "value": -15082798,
@@ -3953,7 +3962,9 @@
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "corrected_at": "2027-01-01T11:41:30",
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -3961,13 +3972,14 @@
   "statement_date": null,
   "basis": "consolidated",
   "roce": {
-   "value": 27.58,
+   "value": 29.54,
    "reason_ar": "",
    "numerator": 279642385,
    "base": 1013798342,
    "prior_held": 27.14,
    "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها.",
+   "value_previous": 27.58
   },
   "fcf": {
    "value": -265357590,
@@ -4000,7 +4012,9 @@
    "filled_at": "2027-01-01T11:17:46",
    "prior_held_at": "2027-01-01T11:29:30",
    "prior_cleared_at": "2027-01-01T11:31:00",
-   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged",
+   "corrected_at": "2027-01-01T11:41:30",
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4008,11 +4022,12 @@
   "statement_date": null,
   "basis": "consolidated",
   "roce": {
-   "value": 10.12,
+   "value": 11.39,
    "reason_ar": "",
    "numerator": 57555325,
    "base": 568715662,
-   "prior": 19.93
+   "prior": 19.93,
+   "value_previous": 10.12
   },
   "fcf": {
    "value": 37354753,
@@ -4131,21 +4146,25 @@
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
-   "corrected_at": "2027-01-01T11:22:00",
+   "corrected_at": "2027-01-01T11:41:30",
    "corrected_reason": "columns swapped: current period on the right, the record had taken the left; the denominator for the current column has to be re-read before the ratio can print",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/ICID.CA/financial_statement/2026-11-16_297926_1.pdf",
   "statement_date": null,
   "roce": {
-   "value": 2.55,
+   "value": 2.58,
    "reason_ar": "",
    "note_ar": "الاتجاهين متعاكسين في هيدر الصفحة (٣١ ديسمبر ٢٠٢٥ شمال، ٣٠ سبتمبر ٢٠٢٦ يمين)، والسجل كان واخد العمود الشمال. الرقم الحالي ٢٫٥٥٪ والسابق ٢٫٦٢٪. رأس المال المستخدم للعمود الحالي لسه ما اتقريش، فالرقم مش مطبوع على الكارت لحد ما يتقري.",
    "prior_held": 2.62,
    "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها.",
+   "value_previous": 2.55,
+   "numerator": 3126717,
+   "base": 122819213
   },
   "fcf": {
    "value": 9467012,
@@ -4178,18 +4197,21 @@
    "filled_at": "2027-01-01T11:17:46",
    "prior_held_at": "2027-01-01T11:29:30",
    "prior_cleared_at": "2027-01-01T11:31:00",
-   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged",
+   "corrected_at": "2027-01-01T11:41:30",
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/INEG.CA/financial_statement/2026-11-16_297893_1.pdf",
   "statement_date": null,
   "roce": {
-   "value": 5.84,
+   "value": 5.99,
    "reason_ar": "",
    "numerator": 2376408,
    "base": 40695623,
-   "prior": 2.47
+   "prior": 2.47,
+   "value_previous": 5.84
   },
   "fcf": {
    "value": -2314181,
@@ -4395,15 +4417,18 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:32:56"
+   "filled_at": "2027-01-01T11:32:56",
+   "corrected_at": "2027-01-01T11:41:30",
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
   "period": "2026-09-30",
   "period_ar": "9M 2026",
   "statement_source": "https://foudalens.com/disclosures/MICH.CA/financial_statement/2026-11-15_297682_1.pdf",
   "statement_date": null,
   "roce": {
-   "value": 11.04,
-   "reason_ar": ""
+   "value": 11.84,
+   "reason_ar": "",
+   "value_previous": 11.04
   },
   "fcf": {
    "value": 184205,
@@ -4433,15 +4458,18 @@
     "date": null
    },
    "joined_at": "2027-01-01T11:13:24",
-   "filled_at": "2027-01-01T11:32:56"
+   "filled_at": "2027-01-01T11:32:56",
+   "corrected_at": "2027-01-01T11:41:30",
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
   "period": "2026-09-30",
   "period_ar": "9M 2026",
   "statement_source": "https://foudalens.com/disclosures/MPCI.CA/financial_statement/2026-11-16_297918_1.pdf",
   "statement_date": null,
   "roce": {
-   "value": 16.67,
-   "reason_ar": ""
+   "value": 17.91,
+   "reason_ar": "",
+   "value_previous": 16.67
   }
  },
  "MTIE": {
@@ -4467,7 +4495,9 @@
    "filled_at": "2027-01-01T11:17:46",
    "prior_held_at": "2027-01-01T11:29:30",
    "prior_cleared_at": "2027-01-01T11:31:00",
-   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged",
+   "corrected_at": "2027-01-01T11:41:30",
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
@@ -4475,11 +4505,12 @@
   "statement_date": null,
   "basis": "consolidated",
   "roce": {
-   "value": 18.64,
+   "value": 20.15,
    "reason_ar": "",
    "numerator": 1136131988,
    "base": 6095359595,
-   "prior": 24.0
+   "prior": 24.0,
+   "value_previous": 18.64
   },
   "fcf": {
    "value": 722776560,
@@ -4510,20 +4541,23 @@
    },
    "joined_at": "2027-01-01T11:13:24",
    "filled_at": "2027-01-01T11:17:46",
-   "prior_held_at": "2027-01-01T11:29:30"
+   "prior_held_at": "2027-01-01T11:29:30",
+   "corrected_at": "2027-01-01T11:41:30",
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/OBRI.CA/financial_statement/2026-11-15_297624_1.pdf",
   "statement_date": null,
   "roce": {
-   "value": 11.04,
+   "value": 13.28,
    "reason_ar": "",
    "numerator": 42045249,
    "base": 380922782,
    "prior_held": 11.67,
    "prior_unverified": true,
-   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها."
+   "prior_note_ar": "الرقم ده اتشال من الكارت لحد ما يتقرا تاني من نفس الصفوف بدقة المستند الأصلية: قراءة ٢٠٠-٤٠٠ نقطة طلعت غلط في CSAG بـ٥٫٤ نقطة، ومفيش حاجة على الكارت كانت هتكشفها.",
+   "value_previous": 11.04
   }
  },
  "OIH": {
@@ -4676,18 +4710,21 @@
    "filled_at": "2027-01-01T11:17:46",
    "prior_held_at": "2027-01-01T11:29:30",
    "prior_cleared_at": "2027-01-01T11:31:00",
-   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged",
+   "corrected_at": "2027-01-01T11:41:30",
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/UEGC.CA/financial_statement/2026-11-18_298146_1.pdf",
   "statement_date": null,
   "roce": {
-   "value": 23.63,
+   "value": 23.75,
    "reason_ar": "",
    "numerator": 343384767,
    "base": 1453408886,
-   "prior": 26.78
+   "prior": 26.78,
+   "value_previous": 23.63
   },
   "fcf": {
    "value": 354169951,
@@ -4720,18 +4757,21 @@
    "filled_at": "2027-01-01T11:17:46",
    "prior_held_at": "2027-01-01T11:29:30",
    "prior_cleared_at": "2027-01-01T11:31:00",
-   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged"
+   "prior_cleared_how": "prior column re-read at the document native resolution and unchanged",
+   "corrected_at": "2027-01-01T11:41:30",
+   "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
   "period": "2026-09-30",
   "period_ar": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/UTOP.CA/financial_statement/2026-11-15_297714_1.pdf",
   "statement_date": null,
   "roce": {
-   "value": 9.71,
+   "value": 9.83,
    "reason_ar": "",
    "numerator": 4939374,
    "base": 50863279,
-   "prior": -7.52
+   "prior": -7.52,
+   "value_previous": 9.71
   }
  },
  "PRMH": {
