@@ -260,7 +260,12 @@ function LegacyFinal6({ d, price, pdt, prev, style, head, foot, stl, stlTr, nt, 
   const isOfrLine = (t: string) => !!ofr0 && typeof ofr0.low === 'number' && typeof ofr0.high === 'number' && t.indexOf(String(ofr0.low)) >= 0 && t.indexOf(String(ofr0.high)) >= 0;
   // suspended: the line that says the price is above/below the band is the relationship between the two figures, and
   // with a series that has stopped there is no relationship to state. The figures stay; the verdict goes.
-  const lines: string[] = hid ? [] : (Array.isArray(d.lines_ar) ? d.lines_ar : []).filter((t: any) => !withholdBand || !/النطاق التقريبي|فوق النطاق|تحت النطاق|جوه النطاق/.test(String(t))).map(String).map(fixBookRatio).filter((t: string, i: number) => !(pb && t === pb.pre_bonus_line_ar) && !(rights && pb === rights && (t.indexOf('النطاق قبل زيادة رأس المال') === 0 || t.indexOf('زيادة رأس مال مؤكدة المواعيد') === 0)) && !(pd && i === pdIdx) && !isOfrLine(t));
+  // A WITHDRAWN RANGE IS NOT A REASON TO WITHDRAW THE EXPLANATION (main, 1 January 2027, from ADRI). hid emptied the lines for a
+  // corporate action whose ex-date has passed, and 0039 then made the detail block draw on lines.length - so the block stopped
+  // drawing at all and the card lost its explanation rather than showing an empty one. The band sentences are already filtered by
+  // withholdBand below, so a card whose range moved keeps the lines that are about the company and loses only the ones about the
+  // band it no longer shows.
+  const lines: string[] = (Array.isArray(d.lines_ar) ? d.lines_ar : []).filter((t: any) => !(withholdBand || hid) || !/النطاق التقريبي|فوق النطاق|تحت النطاق|جوه النطاق/.test(String(t))).map(String).map(fixBookRatio).filter((t: string, i: number) => !(pb && t === pb.pre_bonus_line_ar) && !(rights && pb === rights && (t.indexOf('النطاق قبل زيادة رأس المال') === 0 || t.indexOf('زيادة رأس مال مؤكدة المواعيد') === 0)) && !(pd && i === pdIdx) && !isOfrLine(t));
   const nrTxt = typeof d.no_range_reason_ar === 'string' ? String(d.no_range_reason_ar).trim() : '';
   // the reason is printed once: when the headline already carries it (a card withheld for sitting three times away
   // from its own low bound says so at the top), the list does not say it again under the caveats
