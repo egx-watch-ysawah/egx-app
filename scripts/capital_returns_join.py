@@ -73,6 +73,43 @@ def blocking(entry):
     return [b for b in malformed(entry) if b in NUMBER_BREACHES]
 
 
+def entry_view(entry):
+    """THE SHAPE THE READERS ACTUALLY WRITE (main, 1 January 2027).
+
+    The join was written for a manifest entry carrying a `yield` block and a `status` field. Reader 1 writes neither:
+    its state is `status` on some records and `state` on the rest - both literally "read", never both on one record -
+    and its figures sit at the record root as `roce` {value, numerator, capital_employed} and `fcf` {value, ocf, capex,
+    refused, reason}. So the join saw an empty object, called every record "status is not a read", and reported zero:
+    a number that reads as a fact about the records when it is a fact about the reader's shape. This maps one onto the
+    other in one place. It maps, it does not convert and it does not invent: a limb the reader refused stays refused,
+    a unit the reader did not state stays absent, and a field the reader did not write stays missing so the contract
+    still names it.
+    """
+    y = entry.get('yield')
+    if isinstance(y, dict) and y:
+        return entry
+    roce = entry.get('roce') if isinstance(entry.get('roce'), dict) else {}
+    fcf = entry.get('fcf') if isinstance(entry.get('fcf'), dict) else {}
+    if not roce and not fcf:
+        return entry
+    num = lambda v: v if isinstance(v, (int, float)) and not isinstance(v, bool) else None
+    out = dict(entry)
+    if not out.get('status') and out.get('state'):
+        out['status'] = out['state']
+    out['yield'] = {
+        'roce_pct': num(roce.get('value')),
+        'roe_pct': num(entry.get('roe_pct') if isinstance(entry.get('roe_pct'), (int, float)) else None),
+        'fcf': num(fcf.get('value')),
+        'roce_note': roce.get('numerator_definition') or roce.get('note') or roce.get('definition'),
+        'fcf_note': fcf.get('reason') or fcf.get('note'),
+        'unit': entry.get('unit') or fcf.get('unit'),
+        'fcf_unit': fcf.get('unit') or entry.get('unit'),
+        'refused': bool(fcf.get('refused')) or str(out.get('status') or '').strip().lower() == 'refused',
+        'base_convention': entry.get('base_convention') or roce.get('base_convention'),
+    }
+    return out
+
+
 def malformed(entry):
     """The fields this entry breaks the contract on, named. Empty means it conforms."""
     bad = []
@@ -227,6 +264,7 @@ def main():
 
     for mpath in manifests:
         for code, entry in sorted(entries_of(os.path.join(a.root, mpath)).items()):
+            entry = entry_view(entry)
             if code in seen:
                 findings.append({'code': code, 'why': 'two manifests carry this code - the later one is not used',
                                  'first': seen[code], 'second': mpath})
