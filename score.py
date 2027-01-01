@@ -77,7 +77,10 @@ median_excess = round(statistics.median(excess), 2)
 # row again). Seven of the eight are misses and one, ORHD, is the hit, so the count rises by eight and the rate falls
 # from 23.08 to 20.59 per cent - the rate falls because the number it replaced was measured on a ledger with eight rows
 # missing, not because anything about the test moved.
-EXPECTED = {'matured': 34, 'hits': 7, 'mean': -3.2, 'median': -3.38}
+# NO EXPECTED CONSTANT (main, 1 January 2027). The rule is the diff below, and a literal that restates a
+# rule is a second source of truth that always drifts: 34/7 was already stale against 37/10, and its only
+# remaining power was to produce a false failure the day the diff was right - or to be 'updated' by
+# whoever thought that was the fix. The diff check now runs on every rebuild.
 got = {'matured': len(scored), 'hits': hits, 'mean': mean_excess, 'median': median_excess}
 
 
@@ -89,61 +92,59 @@ def _prev_card():
         return None
 
 
-if got != EXPECTED:
-    # A MOVEMENT IS EXPLAINED BY THE ROWS THAT MATURED AT THIS SESSION, OR IT DOES NOT HAPPEN (main, 30 December 2026).
-    # The card the site is serving is the record of what was last published, so the comparison is against that file and
-    # not against a number kept in here: the difference in the matured count must be exactly the scored rows whose exit
-    # session is the session this card names, and the difference in hits must be exactly the hits among them. Anything
-    # else - a row appearing, a verdict flipping, a tolerance moving - stops the card. This keeps working after every
-    # run, which a constant cannot: a constant has to be edited by whoever notices, and that is how a test is taught to
-    # agree with whatever the code now does.
-    # THE MOVEMENT IS EXPLAINED BY THE DIFF, NOT BY A DATE (main, 31 December 2026). The rule used to count the scored
-    # rows whose exit session is the session the card names, so a close that arrives LATE - the vendor publishes a bar
-    # two sessions after the close it belongs to - scored a row with an older exit session and the guard saw zero and
-    # stopped a correct movement. On 31 December COSG, KABO and NCCW were exactly that: fired 2026-12-22, maturing at
-    # the 2026-12-29 close, pending because «the vendor carries no bar on 2026-12-29», and scored when that bar arrived.
-    # build_records.py now writes the diff of the rebuild beside the ledger, and the movement must be exactly it.
-    # NARROWER THAN THE OLD RULE IN THE WAY THAT MATTERS: the old one accepted any number of rows as long as they
-    # exited on the right day, and refused a correct row that exited a day early; this one accepts only rows the rebuild
-    # itself promoted from pending, each of which must carry the outside read that scored it, and it refuses a row that
-    # appears without a pending history even if it exits on the right day.
-    prev = _prev_card()
-    pm = prev.get('total_matured') if prev else None
-    ph = prev.get('total_hits') if prev else None
-    try:
-        diff = json.load(open(os.path.join(root, 'fairvalue/records_diff.json'), encoding='utf-8'))
-    except Exception:
-        diff = None
-    promoted = (diff or {}).get('promoted') or []
-    demoted = (diff or {}).get('demoted') or []
-    bad_source = [r for r in promoted
-                  if not (r.get('source') or '').strip()
-                  or any(w in (r.get('source') or '').lower() for w in ('missing', 'contested', 'no outside close'))]
-    promoted_hits = sum(1 for r in promoted if str(r.get('hit')).strip() == '1')
-    explained = (isinstance(pm, int) and isinstance(ph, int) and diff is not None
-                 and not demoted and not bad_source
-                 and len(scored) - pm == len(promoted) and hits - ph == promoted_hits)
-    if not explained:
-        print('STOP: the scored set moved and the movement is not explained by the rows this rebuild promoted')
-        print('  expected (last reported)', EXPECTED)
-        print('  computed', got)
-        print('  previous card: matured=%r hits=%r' % (pm, ph))
-        print('  rebuild diff: %s' % ('absent - fairvalue/records_diff.json was not written' if diff is None
-                                      else 'promoted %d (%d hit(s)), demoted %d, added %d, removed %d'
-                                      % (len(promoted), promoted_hits, len(demoted), len((diff or {}).get('added') or []),
-                                         len((diff or {}).get('removed') or []))))
-        if bad_source:
-            print('  promoted row(s) with no outside read on them: %s'
-                  % ', '.join('%s %s' % (r.get('session'), r.get('symbol')) for r in bad_source))
-        if demoted:
-            print('  demoted row(s), which rule 15 does not allow: %s'
-                  % ', '.join('%s %s' % (r.get('session'), r.get('symbol')) for r in demoted))
-        sys.exit(1)
-    print('EXPLAINED MOVEMENT: %d row(s) promoted (%d hit(s)); %d/%d -> %d/%d'
-          % (len(promoted), promoted_hits, pm, ph, len(scored), hits))
-    for r in promoted:
-        print('  promoted %s %s exited %s, hit %s: %s' % (r.get('session'), r.get('symbol'), r.get('exit_session'),
-                                                          r.get('hit'), (r.get('source') or '')[:90]))
+# A MOVEMENT IS EXPLAINED BY THE ROWS THAT MATURED AT THIS SESSION, OR IT DOES NOT HAPPEN (main, 30 December 2026).
+# The card the site is serving is the record of what was last published, so the comparison is against that file and
+# not against a number kept in here: the difference in the matured count must be exactly the scored rows whose exit
+# session is the session this card names, and the difference in hits must be exactly the hits among them. Anything
+# else - a row appearing, a verdict flipping, a tolerance moving - stops the card. This keeps working after every
+# run, which a constant cannot: a constant has to be edited by whoever notices, and that is how a test is taught to
+# agree with whatever the code now does.
+# THE MOVEMENT IS EXPLAINED BY THE DIFF, NOT BY A DATE (main, 31 December 2026). The rule used to count the scored
+# rows whose exit session is the session the card names, so a close that arrives LATE - the vendor publishes a bar
+# two sessions after the close it belongs to - scored a row with an older exit session and the guard saw zero and
+# stopped a correct movement. On 31 December COSG, KABO and NCCW were exactly that: fired 2026-12-22, maturing at
+# the 2026-12-29 close, pending because «the vendor carries no bar on 2026-12-29», and scored when that bar arrived.
+# build_records.py now writes the diff of the rebuild beside the ledger, and the movement must be exactly it.
+# NARROWER THAN THE OLD RULE IN THE WAY THAT MATTERS: the old one accepted any number of rows as long as they
+# exited on the right day, and refused a correct row that exited a day early; this one accepts only rows the rebuild
+# itself promoted from pending, each of which must carry the outside read that scored it, and it refuses a row that
+# appears without a pending history even if it exits on the right day.
+prev = _prev_card()
+pm = prev.get('total_matured') if prev else None
+ph = prev.get('total_hits') if prev else None
+try:
+    diff = json.load(open(os.path.join(root, 'fairvalue/records_diff.json'), encoding='utf-8'))
+except Exception:
+    diff = None
+promoted = (diff or {}).get('promoted') or []
+demoted = (diff or {}).get('demoted') or []
+bad_source = [r for r in promoted
+              if not (r.get('source') or '').strip()
+              or any(w in (r.get('source') or '').lower() for w in ('missing', 'contested', 'no outside close'))]
+promoted_hits = sum(1 for r in promoted if str(r.get('hit')).strip() == '1')
+explained = (isinstance(pm, int) and isinstance(ph, int) and diff is not None
+             and not demoted and not bad_source
+             and len(scored) - pm == len(promoted) and hits - ph == promoted_hits)
+if not explained:
+    print('STOP: the scored set moved and the movement is not explained by the rows this rebuild promoted')
+    print('  computed', got)
+    print('  previous card: matured=%r hits=%r' % (pm, ph))
+    print('  rebuild diff: %s' % ('absent - fairvalue/records_diff.json was not written' if diff is None
+                                  else 'promoted %d (%d hit(s)), demoted %d, added %d, removed %d'
+                                  % (len(promoted), promoted_hits, len(demoted), len((diff or {}).get('added') or []),
+                                     len((diff or {}).get('removed') or []))))
+    if bad_source:
+        print('  promoted row(s) with no outside read on them: %s'
+              % ', '.join('%s %s' % (r.get('session'), r.get('symbol')) for r in bad_source))
+    if demoted:
+        print('  demoted row(s), which rule 15 does not allow: %s'
+              % ', '.join('%s %s' % (r.get('session'), r.get('symbol')) for r in demoted))
+    sys.exit(1)
+print('EXPLAINED MOVEMENT: %d row(s) promoted (%d hit(s)); %d/%d -> %d/%d'
+      % (len(promoted), promoted_hits, pm, ph, len(scored), hits))
+for r in promoted:
+    print('  promoted %s %s exited %s, hit %s: %s' % (r.get('session'), r.get('symbol'), r.get('exit_session'),
+                                                      r.get('hit'), (r.get('source') or '')[:90]))
 
 MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 day_ar = lambda d: '%d %s' % (int(d[8:10]), MON[int(d[5:7]) - 1])

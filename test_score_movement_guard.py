@@ -21,7 +21,6 @@ def fixture(tmp, diff_mode):
     os.makedirs(os.path.join(tmp, 'fairvalue'), exist_ok=True)
     prev = json.loads(subprocess.run(['git', '-C', ROOT, 'show', 'HEAD:result_card.json'],
                                      capture_output=True, text=True, check=True).stdout)
-    json.dump(prev, open(os.path.join(tmp, 'result_card.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     rows = list(csv.DictReader(open(os.path.join(ROOT, 'records.csv'), encoding='utf-8')))
     promoted = []
     for r in rows:
@@ -34,6 +33,14 @@ def fixture(tmp, diff_mode):
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()), lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
+    # THE PREVIOUS CARD IS COMPUTED FROM THE LEDGER (1 January 2027). It used to be HEAD's card, which is the card AFTER
+    # these three were scored, so the fixture described a movement that had already happened and the GREEN case stopped.
+    # The card before the movement is this ledger minus the rows the rebuild promoted: derived, never typed.
+    prev = json.loads(json.dumps(prev))
+    prev['total_matured'] = sum(1 for r in rows if r['status'].startswith('scored')) - len(promoted)
+    prev['total_hits'] = sum(1 for r in rows if r['status'].startswith('scored') and r['hit'] == '1') \
+        - sum(1 for r in promoted if r['hit'] == '1')
+    json.dump(prev, open(os.path.join(tmp, 'result_card.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     diff = {'rows_before': len(rows) - 3, 'rows_after': len(rows), 'promoted': promoted, 'demoted': [],
             'added': [], 'removed': []}
     if diff_mode == 'drop_one':
