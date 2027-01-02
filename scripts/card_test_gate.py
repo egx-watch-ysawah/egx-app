@@ -109,6 +109,9 @@ SUITES = [
     'test_band_guard_below',
     'test_band_page_guard_control',
     'test_close_build_gate_outcome',
+    'test_close_tick',   # the close tick's four words, its refusal of a heal it cannot read, and the duplicate tick
+                          # that must not duplicate a close (2 January 2027): a workflow whose only other proof is the
+                          # real dispatch is a claim, and its quiet failures are all of the "picks the nearest word" shape
     'test_blessed_session_guard',   # the guard that refuses to publish a session nothing blessed: six cases, three of them refusals (29 December 2026)   # a red release gate must stop the commits it gates: every committing step in close-build names steps.release_gate.outcome (29 December 2026)   # the negative controls for the band guard: a present-tense band on a withholding card, and the retrospective carrying the band's own bounds, must both still be refused (29 December 2026)
     'test_card_number_basis_check',
     'test_corporate_actions',

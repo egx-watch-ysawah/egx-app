@@ -7,7 +7,14 @@ on:
     # reader-facing data means adding it here in the same change.
     workflows: [gold-scenario, peer-compare, signals-gen, close-build, opportunities, price-sync,
                 news-pull, prelim-bar, fundamentals, gold-macro, gold-news, gold-snapshot,
-                apply-card-templates, remove-template-rows, analysis-only]
+                apply-card-templates, remove-template-rows, analysis-only,
+                # 2 January 2027: two workflows that commit prelim_bars.json and were not on this list. build.mjs copies
+                # that file into dist, so a bar rebuilt by either of them reached main and no deploy followed: the
+                # safety-net cron at 19:45 Cairo covers prelim-watch's 17:20 run but not its 19:30 one, and nothing at
+                # all covered a bar built by the close tick. The rule at the top of this block says the workflow goes in
+                # here in the same change that lets it commit a served file, and prelim-watch has been missing since it
+                # was written.
+                close-tick, prelim-watch]
     types: [completed]
     branches: [main]
   # A UI-ONLY COMMIT MUST DEPLOY (main, 28 December 2026). Nothing in this workflow fired on a push, so a commit that

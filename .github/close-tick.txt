@@ -1,0 +1,5 @@
+A BUTTON, NOT DATA.
+
+A push that touches this file is what runs .github/workflows/close-tick.yml. The commit carries the time it was pressed and nothing else; the workflow listens for the path, not for the content.
+
+Pressed from outside GitHub on purpose: see the workflow's own comments and docs/CLOSE_FALLBACK.md.

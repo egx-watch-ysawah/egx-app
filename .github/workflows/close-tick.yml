@@ -1,0 +1,74 @@
+name: close-tick
+# THE ONE TRIGGER THAT DOES NOT COME FROM GITHUB'S TIMER (main, 2 January 2027).
+#
+# Every close fallback on this repository ends in a wake on GitHub's own scheduler, and the scheduler is the thing that
+# fails: on 31 December 2026 the 21:00 price-sync never ran and every news-pull cron was four to six hours late. A wake
+# that does not fire cannot be noticed from inside the repository, because the run it would have made is the evidence
+# that it fired. A push is made and sent from outside, so the workflow runs because something outside pressed it.
+#
+# THIS IS A STOPGAP. What replaces it is a cron outside GitHub (a scheduled machine of the user's, or a hosted scheduler)
+# that presses the same button without a push, because a push still has to be made by something and today that something
+# is a wake on the same scheduler this workflow exists to survive. THE FLOOR IS THIS: if our own timer fails, nothing in
+# this repository helps, and the session is lost in the way docs/CLOSE_FALLBACK.md states rather than designs around.
+#
+# IT DECIDES NOTHING ITSELF. scripts/prelim_bar.py owns the trading day and the 15:30 Cairo settlement, and
+# scripts/prelim_selfheal.py reads the builder's refusal rather than its exit code. scripts/close_tick.py turns that
+# verdict into one of four words and prints it: dispatched / nothing to do / not a trading day / close-build already
+# running. A verdict it cannot read is refused with exit 1 instead of being mapped to the nearest word.
+#
+# A DUPLICATE TICK CANNOT DUPLICATE A CLOSE. When a close-build run is queued or in flight the tick dispatches nothing
+# and says so; when the bar is already the session's the builder is not even run. The close-build gate is the second
+# lock, and it declines a session the store already holds.
+#
+# THE TICK FILE IS A BUTTON, NOT DATA, AND IT LIVES UNDER .github ON PURPOSE: daily.yml ignores .github/** on push, so
+# pressing this button costs no site build. It is the only file this workflow listens for.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/close-tick.txt'
+  workflow_dispatch:
+permissions: { contents: write, actions: write }
+concurrency: { group: close-tick, cancel-in-progress: false }
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { fetch-depth: 1 }
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: '3.11' }
+      - name: The tick's verdict in one of four words, and the dispatch when it says so
+        id: tick
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          RC=0
+          python3 scripts/close_tick.py > /tmp/tick.txt 2>&1 || RC=$?
+          cat /tmp/tick.txt
+          { echo '### Close tick'; cat /tmp/tick.txt; } >> "$GITHUB_STEP_SUMMARY"
+          echo "rc=$RC" >> "$GITHUB_OUTPUT"
+      - name: Commit the preliminary bar when the heal wrote one
+        # The dispatch happens only when the heal produced no bar, so this commit cannot race it. A tick that heals the
+        # bar and dispatches nothing is the ordinary trading-day outcome: the close-build cron at 16:40 then has the
+        # session's own bar to pass its gate on.
+        if: always()
+        run: |
+          if git diff --quiet -- prelim_bars.json prelim_health.json; then
+            echo "the heal changed nothing, so there is nothing to commit"
+            exit 0
+          fi
+          git config user.name "egx-close-tick"; git config user.email "close-tick@users.noreply.github.com"
+          git add prelim_bars.json prelim_health.json
+          git commit -m "prelim bar: rebuilt by the close tick, the scheduled run did not deliver it"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -q && git push -q; then exit 0; fi
+            sleep 5
+          done
+          echo "push failed 3 times"; exit 1
+      - name: The tick's verdict is the run's verdict
+        if: always()
+        run: |
+          test "${{ steps.tick.outputs.rc }}" = "0" || { echo "the tick exited ${{ steps.tick.outputs.rc }} - see its output above"; exit 1; }
