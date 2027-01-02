@@ -37,6 +37,15 @@ export const pageOf = (code: string) => pages[code] || null;
 // predicate keeps its behaviour under the name that describes it, and NEW becomes the small question its name asks.
 export const PAGED = (code: string): boolean => !!pages[code] && (preview() || ready.includes(code));
 export const NEW = (code: string): boolean => preview() && PAGED(code);
+// A PAGE THAT WILL ARRIVE IS NOT A PAGE THAT DOES NOT EXIST (main, 2 January 2027). While a ready code's page JSON was
+// still loading, PAGED was false and the stock page rendered the fallback surface - «← باقي الأسهم», a name and a price,
+// no tabs - which looks exactly like a finished page with nothing in it. A reader who opens the app in the seconds after a
+// build sees that and concludes the stock is broken. This says the page is on its way, so the surface cannot be mistaken
+// for the answer.
+export const PAGE_PENDING = (code: string): boolean => {
+  const c = String(code || '').toUpperCase();
+  return !!c && (preview() || ready.includes(c)) && !pages[c] && !done[c];
+};
 export const loadPilotM = (code: string): Promise<any> => loadPage(code);
 const want = (code: string) => idxDone && !!code && (preview() || ready.includes(code)) && !asked[code];
 export function usePage(code: string) {

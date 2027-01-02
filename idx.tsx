@@ -37,7 +37,7 @@ import { WIDE, WideFin } from './wide';
 import { V7Card, isV7, useFairNew } from './v7';
 import { FAIR6 } from './ui2026/FairSix';
 import { FlowCombo } from './ui2026/FlowCombo';
-import { PAGED, PVN, READY, pageOf, routeCode, usePage, usePageGate } from './page';
+import { PAGED, PAGE_PENDING, PVN, READY, pageOf, routeCode, usePage, usePageGate } from './page';
 import { UnavailRows } from './unavailrows';
 import { TMO_MS, fetchT, miss, retryOnce } from './net';
 import { TopWarn } from './topwarn';
@@ -602,6 +602,9 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   registerStorePage(code, s);
   return <div className="eg-pad">
     <Link className="eg-back" to={back}>← {back === '/others' ? 'باقي الأسهم' : back === '/egx70' ? 'EGX 70' : 'EGX 30'}</Link>
+    {/* THE PAGE SAYS IT IS LOADING (main, 2 January 2027): a ready code whose page JSON has not landed yet used to render this
+        surface with a name, a price and no tabs, which reads as a stock with no analysis rather than a page still arriving. */}
+    {PAGE_PENDING(code) ? <p className="eg-note" data-page-pending="1">بحمّل صفحة التحليل...</p> : null}
     {isOther || dOk || s.storeTvOnly || storeFinalToday(s) ? null : <IdxBlockedNote tv={tvr ? tvr.session_date : (s && s.storeLastSrc === 'TradingView' && /^\d{4}-\d{2}-\d{2}$/.test(String(s.storeAsOf || '')) ? String(s.storeAsOf) : undefined)} own={s && s.date ? String(s.date).slice(0, 10) : undefined} storeAsOf={s && s.storeAsOf ? String(s.storeAsOf).slice(0, 10) : undefined} />}
     <style>{`.lp .chp-x{color:#b4bac4!important;opacity:1!important}[data-theme=light] .lp{color:#eef2f7!important}[data-theme=light] .lp .chp-x{color:#d5dce5!important;opacity:1!important}`}</style><div className="eg-in">
       <h2 className="eg-h ix-top">{hdrNameOf(code,(unr && unr.name_ar ? unr.name_ar : PAGED(code) && pgT && pgT.title_ar_short ? pgT.title_ar_short : s.name))} {/^EGS/.test(code) ? null : <span dir="ltr">({code})</span>}</h2><LivePrice k={code} tv={tvRow} bsrc={s.storeLastSrc} base={s && !s.nohist && Array.isArray(s.bars) ? (s.officialDate ? { date: String(s.officialDate), close: s.officialClose } : { date: String(s.bars[s.bars.length - 1][0]), close: s.close }) : undefined} prev={s && !s.nohist && !tvr && Array.isArray(s.bars) && s.bars.length > 1 ? { date: String(s.bars[s.bars.length - 2][0]), close: s.bars[s.bars.length - 2][4] } : null}/>{tvRow && !tvr ? <TvLine tv={tvRow} at={lpf && (lpf as any).fetched_at_utc ? String((lpf as any).fetched_at_utc) : ''} /> : null}{tvs.diff ? <TvDiffNote d={tvs.diff} /> : null}{tvs.recon && tvs.recon.reconciled === false ? <TvReconNote rc={tvs.recon} bars={s && Array.isArray(s.bars) ? s.bars : undefined} officialDate={s && s.officialDate ? String(s.officialDate) : undefined} /> : null}<TopWarn k={code}/><StatusBanner k={code} /><ShortListNote k={code} />{unr ? <UnNote r={unr} hideWhy={isWh} /> : null}
