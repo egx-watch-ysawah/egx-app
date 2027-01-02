@@ -36,6 +36,18 @@ MANIFESTS = sorted(glob.glob('fairvalue/statement_reader_manifest*.json'))
 RENDERER = 'ui2026/CapitalReturns.tsx'
 ARABIC = re.compile(r'[\u0600-\u06ff]')
 
+MONTHS = {m: i + 1 for i, m in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])}
+
+
+def period_end(per):
+    """The last day a period label names, as ISO, or None when the label names no date."""
+    m = re.search(r'(\d{1,2})\s+([A-Z][a-z]{2})[a-z]*\s+(\d{4})', str(per or ''))
+    if m:
+        return '%s-%02d-%02d' % (m.group(3), MONTHS[m.group(2)], int(m.group(1)))
+    m = re.search(r'(\d{4}-\d{2}-\d{2})', str(per or ''))
+    return m.group(1) if m else None
+
+
 fails = 0
 
 
@@ -281,8 +293,32 @@ def main():
            json.dumps(bad_controls, ensure_ascii=False)[:600])
     report(not p_fail, 'every period label names the length its own page names',
            json.dumps(p_fail, ensure_ascii=False)[:600])
+    # THE DATE ON THE RECORD IS THE PERIOD IT COVERS (main, 2 January 2027). statement_date carried the day the PDF was
+    # published on twelve records - weeks after the period closed - so the field said "30 Sep" only where the filing
+    # happened to land on the period end. Checked before changing them: no surface renders statement_date. The card's
+    # only read of it is a shape test (ui2026/Why.tsx: looksLikeRecord), and the news box dates itself from the disclosure
+    # feed's own date_ar, which is where CLHO's «إفصاح 7 ديسمبر 2026» comes from. One job, so this is the job. A record
+    # whose period names no date cannot be checked here and is counted rather than passed.
+    s_bad, s_unchecked, s_checked = [], 0, 0
+    for code, rec in sorted(cr.items()):
+        if not isinstance(rec, dict):
+            continue
+        sd = str(rec.get('statement_date') or '').strip()
+        if not sd:
+            continue
+        end = period_end(rec.get('period'))
+        if not end:
+            s_unchecked += 1
+            continue
+        s_checked += 1
+        if sd != end:
+            s_bad.append((code, sd, end))
+    report(not s_bad, 'every statement date is the end of the period its record states',
+           json.dumps(s_bad, ensure_ascii=False)[:600])
+
     report(not bad, 'every stated basis quotes a line that can be found', json.dumps(bad, ensure_ascii=False)[:600])
     report(not no_basis, 'a basis read from a page is a basis the record carries', ','.join(no_basis))
+    print('  STATEMENT DATE: %d equal their period end, %d carry no period to compare against' % (s_checked, s_unchecked))
     print('  PERIOD: %d agree with the page, %d settled from the document and the page owed, %d open (a reader\'s work), '
           '%d unverified (no length on one side or several on one side)' % (p_ok, p_settled, p_open, p_unv))
     print('\n%d page quote(s) matched verbatim, %d document quote(s) accepted with their source named, '
