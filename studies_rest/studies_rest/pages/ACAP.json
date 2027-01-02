@@ -8,7 +8,12 @@
       "tag_ar": "مراجعة أولية",
       "title_ar_short": "ايه كابيتال",
       "statements_period_ar": "قوائم 9 شهور حتى 30 سبتمبر 2026",
-      "unavailable": [],
+      "unavailable": [
+        {
+          "item_ar": "ملف الأرقام",
+          "reason_ar": "النسبة بتتحسب من أرقام القيد، والملف اللي الأرقام دي اتقرت منه مش مسمّى."
+        }
+      ],
       "financial_tab": {
         "revenue": {
           "9M26": 2404.6,

@@ -21,7 +21,14 @@
   },
   "unit": "EGP",
   "unit_source": "read from the statement header",
-  "warning_ar": ""
+  "warning_ar": "",
+  "source": {
+   "state": "untraced",
+   "read_recorded": false,
+   "checked_at": "2027-01-02",
+   "address_of_record": "https://foudalens.com/disclosures/AALR.CA/financial_statement/2026-05-21_338807_1.pdf",
+   "why_ar": "الأرقام في القيد ده مش متتبعة لإيداع بعينه: مفيش مصدر قراءة مسمّى في السجل ولا في ملفات القراءة. عنوان المستند المسجل للسهم هو https://foudalens.com/disclosures/AALR.CA/financial_statement/2026-05-21_338807_1.pdf، ومش مثبت إنه الملف اللي اتقرأ."
+  }
  },
  "ABUK": {
   "basis": "standalone",
@@ -123,7 +130,14 @@
   },
   "unit": "EGP",
   "unit_source": "set from the scale of the figures on the page",
-  "warning_ar": ""
+  "warning_ar": "",
+  "source": {
+   "state": "untraced",
+   "read_recorded": false,
+   "checked_at": "2027-01-02",
+   "address_of_record": "https://foudalens.com/disclosures/ACAP.CA/financial_statement/2026-11-15_297787_1.pdf",
+   "why_ar": "الأرقام في القيد ده مش متتبعة لإيداع بعينه: مفيش مصدر قراءة مسمّى في السجل ولا في ملفات القراءة. عنوان المستند المسجل للسهم هو https://foudalens.com/disclosures/ACAP.CA/financial_statement/2026-11-15_297787_1.pdf، ومش مثبت إنه الملف اللي اتقرأ."
+  }
  },
  "ACGC": {
   "basis": "standalone",
@@ -152,7 +166,14 @@
   },
   "unit": "EGP",
   "unit_source": "set from the scale of the figures on the page",
-  "warning_ar": ""
+  "warning_ar": "",
+  "source": {
+   "state": "untraced",
+   "read_recorded": false,
+   "checked_at": "2027-01-02",
+   "address_of_record": "https://foudalens.com/disclosures/ACTF.CA/financial_statement/2026-11-10_297316_1.pdf",
+   "why_ar": "الأرقام في القيد ده مش متتبعة لإيداع بعينه: مفيش مصدر قراءة مسمّى في السجل ولا في ملفات القراءة. عنوان المستند المسجل للسهم هو https://foudalens.com/disclosures/ACTF.CA/financial_statement/2026-11-10_297316_1.pdf، ومش مثبت إنه الملف اللي اتقرأ."
+  }
  },
  "ADCI": {
   "basis": "standalone",
@@ -351,7 +372,7 @@
   "basis": "standalone",
   "drawer_notes": [],
   "fcf": {
-   "reason_ar": "قائمة التدفقات النقدية موجودة في السكان نفسه في صفحة ١٠ وصفحة ١١ (تابع قائمة التدفقات النقدية عن الفترة المنتهية في ٢٠٢٦/٩/٣٠)، والصفحتين اتقروا. صفين في قسم أنشطة الاستثمار مفيهمش أي رقم مطبوع أصلاً - شراء استثمارات مالية وبيع استثمارات مالية - والقسم بيتجمع على مجموعه المطبوع ٥٬٧٧٦ / ٥٬٠٩٤ بس لو الصفين دول اتقروا صفر، فالرقم لسه مش متنقل.",
+   "reason_ar": "قائمة التدفقات النقدية اتقريت في صفحة ١٠ وصفحة ١١. صفين في قسم أنشطة الاستثمار مفيهمش رقم مطبوع خالص: شراء استثمارات مالية، وبيع استثمارات مالية. القسم بيوصل لمجموعه المطبوع بس لما الصفين دول يتقروا صفر. فالرقم لسه مش متنقل.",
    "refused": true
   },
   "language": "ar",
@@ -839,7 +860,14 @@
   "status": "refused",
   "unit": "EGP",
   "unit_source": "read from the statement header",
-  "warning_ar": ""
+  "warning_ar": "",
+  "source": {
+   "state": "untraced",
+   "read_recorded": false,
+   "checked_at": "2027-01-02",
+   "address_of_record": "https://foudalens.com/disclosures/ARCC.CA/financial_statement/2026-11-12_297525_2.pdf",
+   "why_ar": "الأرقام في القيد ده مش متتبعة لإيداع بعينه: مفيش مصدر قراءة مسمّى في السجل ولا في ملفات القراءة. عنوان المستند المسجل للسهم هو https://foudalens.com/disclosures/ARCC.CA/financial_statement/2026-11-12_297525_2.pdf، ومش مثبت إنه الملف اللي اتقرأ."
+  }
  },
  "AREH": {
   "basis": "standalone",
@@ -1147,7 +1175,7 @@
   "period_months_source": "unrecorded"
  },
  "BONY": {
-  "basis": "standalone",
+  "basis": "single set",
   "currency": "EGP",
   "definition_note_ar": "",
   "drawer_notes": [
@@ -1189,8 +1217,8 @@
    "value": null
   },
   "status": "refused",
-  "unit": "millions EGP",
-  "unit_source": "read from the statement header (بالجنيه المصرى); served in millions of EGP",
+  "unit": "EGP",
+  "unit_source": "«جنيه مصرى» - the column header on the income statement, page 5 of 27, beside both period columns; the statement is in Egyptian pounds, not thousands and not millions",
   "verdict": {
    "bar_ar": "العتبة بتاعتنا مش رقم من المقال: عائد على رأس المال المستخدم ١٥٪ أو أكتر وتدفق حر موجب من غير تحذير",
    "decision": "متدخلش",
@@ -1208,7 +1236,17 @@
    "pages": 27,
    "read_at": "2026-12-28T23:18:00+02:00",
    "read_method": "image-only PDF, read from page images (300dpi layout, 500dpi digits)",
-   "note": "the address of record in statement_addresses.json is the earnings release from the same disclosure, not this file"
+   "note": "the address of record in statement_addresses.json is the earnings release from the same disclosure, not this file",
+   "basis_source": {
+    "state": "read",
+    "field": "cover_title",
+    "quote": "شركة بنيان للتنمية والتجارة (شركة مساهمة مصرية) — القوائم المالية الدورية عن التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦ وكذا تقرير الفحص المحدود عليها؛ وقائمة الأرباح او الخسائر الدورية. الكلمتين «المجمعة» و«المستقلة» مش موجودتين في الغلاف ولا في عنوان القائمة.",
+    "read_at": "2027-01-02",
+    "pages": 27,
+    "pdf_sha256": "b3bbac82bbd3c0198cdfbb68798c9a9c86a8a20dde51bc258378d8bd25a94a4c",
+    "note": "the reader manifest records basis standalone; the document itself states neither basis on its cover or its statement heading, so no basis is claimed",
+    "statement_url": "https://ir.bonyanegypt.com/files/Bonyan%20-%20Arabic%20Financial%20Statements%20%26%20Auditors%20Report%2030%20Sep%202026.pdf"
+   }
   }
  },
  "BQDC": {
@@ -1259,7 +1297,14 @@
   },
   "unit": "thousands EGP",
   "unit_source": "read from the statement header (جميع المبالغ بالألف جنيه مصري ما لم يرد بخلاف ذلك)",
-  "warning_ar": "الميزانية اتضاعفت مع نمو أرصدة العملاء والإقراض الممول بتسهيلات، فالتدفق الحر سالب بسبب النمو مش خسارة تشغيل"
+  "warning_ar": "الميزانية اتضاعفت مع نمو أرصدة العملاء والإقراض الممول بتسهيلات، فالتدفق الحر سالب بسبب النمو مش خسارة تشغيل",
+  "source": {
+   "state": "untraced",
+   "read_recorded": false,
+   "checked_at": "2027-01-02",
+   "address_of_record": "https://foudalens.com/disclosures/BTFH.CA/financial_statement/2026-11-16_297998_2.pdf",
+   "why_ar": "الأرقام في القيد ده مش متتبعة لإيداع بعينه: مفيش مصدر قراءة مسمّى في السجل ولا في ملفات القراءة. عنوان المستند المسجل للسهم هو https://foudalens.com/disclosures/BTFH.CA/financial_statement/2026-11-16_297998_2.pdf، ومش مثبت إنه الملف اللي اتقرأ."
+  }
  },
  "CAED": {
   "basis": "standalone",
@@ -1328,7 +1373,14 @@
   },
   "unit": "thousands EGP",
   "unit_source": "read from the statement header (ألف جنيه مصري)",
-  "warning_ar": "بنك: كاش التشغيل بيتحرك مع نمو الودائع والقروض مش مع الربح، والسالب في ٢٠٢٦ سببه إن القروض كبرت أسرع من الودائع"
+  "warning_ar": "بنك: كاش التشغيل بيتحرك مع نمو الودائع والقروض مش مع الربح، والسالب في ٢٠٢٦ سببه إن القروض كبرت أسرع من الودائع",
+  "source": {
+   "state": "untraced",
+   "read_recorded": false,
+   "checked_at": "2027-01-02",
+   "address_of_record": "https://foudalens.com/disclosures/CANA.CA/financial_statement/2026-11-12_297506_2.pdf",
+   "why_ar": "الأرقام في القيد ده مش متتبعة لإيداع بعينه: مفيش مصدر قراءة مسمّى في السجل ولا في ملفات القراءة. عنوان المستند المسجل للسهم هو https://foudalens.com/disclosures/CANA.CA/financial_statement/2026-11-12_297506_2.pdf، ومش مثبت إنه الملف اللي اتقرأ."
+  }
  },
  "CCAP": {
   "basis": "standalone",
@@ -1711,7 +1763,14 @@
   },
   "unit": "millions EGP",
   "unit_source": "set from the batch-one working file (million EGP unless the entry says otherwise); header not re-checked when the served file was built",
-  "warning_ar": ""
+  "warning_ar": "",
+  "source": {
+   "state": "untraced",
+   "read_recorded": false,
+   "checked_at": "2027-01-02",
+   "address_of_record": "https://foudalens.com/disclosures/COMI.CA/financial_statement/2026-11-10_297290_2.pdf",
+   "why_ar": "الأرقام في القيد ده مش متتبعة لإيداع بعينه: مفيش مصدر قراءة مسمّى في السجل ولا في ملفات القراءة. عنوان المستند المسجل للسهم هو https://foudalens.com/disclosures/COMI.CA/financial_statement/2026-11-10_297290_2.pdf، ومش مثبت إنه الملف اللي اتقرأ."
+  }
  },
  "COPR": {
   "basis": "standalone",
@@ -1959,7 +2018,14 @@
   },
   "unit": "EGP",
   "unit_source": "read from the statement header (amounts in Egyptian pounds)",
-  "warning_ar": ""
+  "warning_ar": "",
+  "source": {
+   "state": "untraced",
+   "read_recorded": false,
+   "checked_at": "2027-01-02",
+   "address_of_record": "https://foudalens.com/disclosures/DTPP.CA/financial_statement/2026-11-12_297442_1.pdf",
+   "why_ar": "الأرقام في القيد ده مش متتبعة لإيداع بعينه: مفيش مصدر قراءة مسمّى في السجل ولا في ملفات القراءة. عنوان المستند المسجل للسهم هو https://foudalens.com/disclosures/DTPP.CA/financial_statement/2026-11-12_297442_1.pdf، ومش مثبت إنه الملف اللي اتقرأ."
+  }
  },
  "EALR": {
   "basis": "standalone",
@@ -2181,7 +2247,14 @@
   },
   "unit": "EGP",
   "unit_source": "read from the statement column headers (جنيه مصري)",
-  "warning_ar": ""
+  "warning_ar": "",
+  "source": {
+   "state": "untraced",
+   "read_recorded": false,
+   "checked_at": "2027-01-02",
+   "address_of_record": "https://foudalens.com/disclosures/EGBE.CA/financial_statement/2026-11-15_297777_2.pdf",
+   "why_ar": "الأرقام في القيد ده مش متتبعة لإيداع بعينه: مفيش مصدر قراءة مسمّى في السجل ولا في ملفات القراءة. عنوان المستند المسجل للسهم هو https://foudalens.com/disclosures/EGBE.CA/financial_statement/2026-11-15_297777_2.pdf، ومش مثبت إنه الملف اللي اتقرأ."
+  }
  },
  "EGSA": {
   "basis": "standalone",
@@ -2423,7 +2496,14 @@
   },
   "unit": "thousands EGP",
   "unit_source": "read from the statement header (بالألف جنيه مصري on the face of the balance sheet, income statement and cash flow)",
-  "warning_ar": ""
+  "warning_ar": "",
+  "source": {
+   "state": "untraced",
+   "read_recorded": false,
+   "checked_at": "2027-01-02",
+   "address_of_record": "https://foudalens.com/disclosures/FAIT.CA/financial_statement/2026-08-26_293891_2.pdf",
+   "why_ar": "الأرقام في القيد ده مش متتبعة لإيداع بعينه: مفيش مصدر قراءة مسمّى في السجل ولا في ملفات القراءة. عنوان المستند المسجل للسهم هو https://foudalens.com/disclosures/FAIT.CA/financial_statement/2026-08-26_293891_2.pdf، ومش مثبت إنه الملف اللي اتقرأ."
+  }
  },
  "GDWA": {
   "basis": "consolidated",
@@ -3098,9 +3178,15 @@
    "roce_definition_note": null,
    "joined_at": "2027-01-01T11:06:23",
    "basis_source": {
-    "state": "read",
+    "state": "unsupported",
     "field": "basis_note",
-    "quote": "The record rests on the standalone set; the document's own heading or the record's notes say so."
+    "quote": "",
+    "correction_note": "the field held a template sentence about a source rather than a source, and it pointed at a basis_note the record does not carry; withdrawn | figures read from https://foudalens.com/disclosures/INFI.CA/financial_statement/2026-11-02_296943_1.pdf; the document's own heading was not read, so no basis is claimed",
+    "read_at": null,
+    "manifest_note": "NOT READ YET: this record did not capture the statement's own basis (consolidated or standalone); the PDF is on disk and the title page settles it",
+    "manifest_note_source": "fairvalue/statement_reader_manifest.json",
+    "statement_url": "https://foudalens.com/disclosures/INFI.CA/financial_statement/2026-11-02_296943_1.pdf",
+    "why": "the statement’s own heading was not read, so no basis is claimed; the figures are read from https://foudalens.com/disclosures/INFI.CA/financial_statement/2026-11-02_296943_1.pdf"
    },
    "filled_at": "2027-01-01T19:52:48"
   },
@@ -3125,7 +3211,7 @@
    "prior": null,
    "reason_ar": ""
   },
-  "basis": "standalone",
+  "basis": "",
   "unit": "EGP",
   "period_months": 9,
   "period_months_source": "unrecorded"
@@ -3252,9 +3338,15 @@
    "roce_definition_note": null,
    "joined_at": "2027-01-01T11:06:23",
    "basis_source": {
-    "state": "read",
+    "state": "unsupported",
     "field": "basis_note",
-    "quote": "The record rests on the consolidated set; the document's own heading or the record's notes say so."
+    "quote": "",
+    "correction_note": "the field held a template sentence about a source rather than a source, and it pointed at a basis_note the record does not carry; withdrawn | figures read from https://foudalens.com/disclosures/MMAT.CA/financial_statement/2026-11-16_298021_1.pdf; the document's own heading was not read, so no basis is claimed",
+    "read_at": null,
+    "manifest_note": "NOT READ YET: this record did not capture the statement's own basis (consolidated or standalone); the PDF is on disk and the title page settles it",
+    "manifest_note_source": "fairvalue/statement_reader_manifest.json",
+    "statement_url": "https://foudalens.com/disclosures/MMAT.CA/financial_statement/2026-11-16_298021_1.pdf",
+    "why": "the statement’s own heading was not read, so no basis is claimed; the figures are read from https://foudalens.com/disclosures/MMAT.CA/financial_statement/2026-11-16_298021_1.pdf"
    },
    "filled_at": "2027-01-01T19:52:48"
   },
@@ -3279,7 +3371,7 @@
    "prior": null,
    "reason_ar": ""
   },
-  "basis": "consolidated",
+  "basis": "",
   "unit": "EGP (جنيه مصرى), as printed in each column heading",
   "period_months": 9,
   "period_months_source": "unrecorded"
@@ -3922,9 +4014,13 @@
    "pdf_sha256": "31981b1cdd939c9f07692706df058fca2cffee42b971a39bf8a902f35b29f165",
    "text_sha256": null,
    "basis_source": {
-    "state": "read",
+    "state": "unsupported",
     "field": "basis_note",
-    "quote": "The record rests on the consolidated set; the document's own heading or the record's notes say so."
+    "quote": "",
+    "correction_note": "the field held a template sentence about a source rather than a source, and it pointed at a basis_note the record does not carry; withdrawn | figures read from https://foudalens.com/disclosures/ICFC.CA/financial_statement/2026-11-12_297582_2.pdf; the document's own heading was not read, so no basis is claimed",
+    "read_at": null,
+    "statement_url": "https://foudalens.com/disclosures/ICFC.CA/financial_statement/2026-11-12_297582_2.pdf",
+    "why": "the statement’s own heading was not read, so no basis is claimed; the figures are read from https://foudalens.com/disclosures/ICFC.CA/financial_statement/2026-11-12_297582_2.pdf"
    },
    "roce_definition_note": null,
    "denom_proof": null,
@@ -3936,11 +4032,15 @@
   "statement_source": "https://foudalens.com/disclosures/ICFC.CA/financial_statement/2026-11-12_297582_2.pdf",
   "statement_date": "2026-09-30",
   "roce": {
-   "value": 14.5,
+   "value": 15.06,
    "reason_ar": "",
    "numerator": 202207140,
-   "base": 1398241713,
-   "prior": 8.5
+   "base": 1342516975,
+   "prior": 8.5,
+   "base_opening": 1286792236,
+   "base_closing": 1398241713,
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 1,286,792,236 and closing 1,398,241,713, read from the statement of financial position whose header prints the two period ends side by side (2025/12/31 and 2026/09/30); the stored ratio reproduces as the closing-only ratio, which is why it moved"
   },
   "fcf": {
    "value": 488300069,
@@ -3949,7 +4049,7 @@
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
-  "basis": "consolidated",
+  "basis": "",
   "prior_off_face": true,
   "period_months": 9,
   "period_months_source": "derived from the period string"
@@ -3966,9 +4066,13 @@
    "pdf_sha256": "ec09daaacefabaec10eafb57546356dd3831575ed886afb45b25a77b6fd6d6b6",
    "text_sha256": null,
    "basis_source": {
-    "state": "read",
+    "state": "unsupported",
     "field": "basis_note",
-    "quote": "The record rests on the consolidated set; the document's own heading or the record's notes say so."
+    "quote": "",
+    "correction_note": "the field held a template sentence about a source rather than a source, and it pointed at a basis_note the record does not carry; withdrawn | figures read from https://foudalens.com/disclosures/IEEC.CA/financial_statement/2026-11-10_297334_1.pdf; the document's own heading was not read, so no basis is claimed",
+    "read_at": null,
+    "statement_url": "https://foudalens.com/disclosures/IEEC.CA/financial_statement/2026-11-10_297334_1.pdf",
+    "why": "the statement’s own heading was not read, so no basis is claimed; the figures are read from https://foudalens.com/disclosures/IEEC.CA/financial_statement/2026-11-10_297334_1.pdf"
    },
    "roce_definition_note": null,
    "denom_proof": null,
@@ -3995,7 +4099,7 @@
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
-  "basis": "consolidated",
+  "basis": "",
   "prior_off_face": true,
   "period_months": 9,
   "period_months_source": "derived from the period string"
@@ -4241,9 +4345,13 @@
    "pdf_sha256": "1804c08d71473c8508c49758d8863970edf65df48a21167e892257b95330809e",
    "text_sha256": null,
    "basis_source": {
-    "state": "read",
+    "state": "unsupported",
     "field": "basis_note",
-    "quote": "The document or the record's own words say the standalone set; the record rests on it."
+    "quote": "",
+    "correction_note": "the field held a template sentence about a source rather than a source, and it pointed at a basis_note the record does not carry; withdrawn | figures read from https://foudalens.com/disclosures/MEPA.CA/financial_statement/2026-11-16_297874_1.pdf; the document's own heading was not read, so no basis is claimed",
+    "read_at": null,
+    "statement_url": "https://foudalens.com/disclosures/MEPA.CA/financial_statement/2026-11-16_297874_1.pdf",
+    "why": "the statement’s own heading was not read, so no basis is claimed; the figures are read from https://foudalens.com/disclosures/MEPA.CA/financial_statement/2026-11-16_297874_1.pdf"
    },
    "roce_definition_note": null,
    "denom_proof": null,
@@ -4270,7 +4378,7 @@
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
-  "basis": "standalone",
+  "basis": "",
   "prior_off_face": true,
   "period_months": 9,
   "period_months_source": "derived from the period string"
@@ -5119,9 +5227,13 @@
    "pdf_sha256": "d7332a07b9dc471846abdaf42cd4498d3a2db29bee41c7d7aa40d62908760ff4",
    "text_sha256": null,
    "basis_source": {
-    "state": "read",
+    "state": "unsupported",
     "field": "basis_note",
-    "quote": "The record rests on the standalone set; the document's own heading or the record's notes say so."
+    "quote": "",
+    "correction_note": "the field held a template sentence about a source rather than a source, and it pointed at a basis_note the record does not carry; withdrawn | figures read from https://foudalens.com/disclosures/MICH.CA/financial_statement/2026-11-15_297682_1.pdf; the document's own heading was not read, so no basis is claimed",
+    "read_at": null,
+    "statement_url": "https://foudalens.com/disclosures/MICH.CA/financial_statement/2026-11-15_297682_1.pdf",
+    "why": "the statement’s own heading was not read, so no basis is claimed; the figures are read from https://foudalens.com/disclosures/MICH.CA/financial_statement/2026-11-15_297682_1.pdf"
    },
    "roce_definition_note": null,
    "denom_proof": {
@@ -5166,7 +5278,7 @@
   },
   "unit": "EGP thousands",
   "period_note": "settled 1 January 2027 from the document, not the page: the auditor's limited-review report on page 3 of 27 of https://foudalens.com/disclosures/MICH.CA/financial_statement/2026-11-15_297682_1.pdf states «...وقائمة الدخل وقائمة الدخل الشامل وكذا قائمتي التغير في حقوق الملكية والتدفقات النقدية عن الثلاثة أشهر المنتهية في ذلك التاريخ», so the income statement and the cash flows cover THREE months to 30 September 2026. The record had carried the 9M its page names, and the page was the wrong side.",
-  "basis": "standalone",
+  "basis": "",
   "period_months_source": "unrecorded"
  },
  "MPCI": {
@@ -5181,9 +5293,13 @@
    "pdf_sha256": "afffc833460162f79e01a89f411b97647ed385fa122506abf92b8e9e165f7cf7",
    "text_sha256": "5ec8c7d310b61a40987cf325385bfc2b4569c9c4fdbc2abd236fc3abeaa67a73",
    "basis_source": {
-    "state": "read",
+    "state": "unsupported",
     "field": "basis_note",
-    "quote": "The record rests on the standalone set; the document's own heading or the record's notes say so."
+    "quote": "",
+    "correction_note": "the field held a template sentence about a source rather than a source, and it pointed at a basis_note the record does not carry; withdrawn | figures read from https://foudalens.com/disclosures/MPCI.CA/financial_statement/2026-11-16_297918_1.pdf; the document's own heading was not read, so no basis is claimed",
+    "read_at": null,
+    "statement_url": "https://foudalens.com/disclosures/MPCI.CA/financial_statement/2026-11-16_297918_1.pdf",
+    "why": "the statement’s own heading was not read, so no basis is claimed; the figures are read from https://foudalens.com/disclosures/MPCI.CA/financial_statement/2026-11-16_297918_1.pdf"
    },
    "roce_definition_note": null,
    "denom_proof": {
@@ -5212,7 +5328,7 @@
    "comparative_date": "2025-12-31",
    "base_basis_note": "average capital employed: opening 894,410,295 and closing 1,037,278,555, and 965,844,425 is their mean - the second denominator the record already carried is the same claim as this one, not a third. The printed 17.91 stands."
   },
-  "basis": "standalone",
+  "basis": "",
   "fcf": {
    "value": 234571086,
    "ocf": 246274337,
@@ -6438,10 +6554,14 @@
   "basis": "standalone",
   "name": "Egypt Oils and Soap Company (شركة مصر للزيوت والصابون)",
   "roce": {
-   "value": 18.57,
+   "value": 20.82,
    "reason_ar": "",
    "numerator": 29188880,
-   "base": 157171098
+   "base": 140211174,
+   "base_opening": 123251250,
+   "base_closing": 157171098,
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 123,251,250 and closing 157,171,098, read from the statement of financial position whose header prints the two period ends side by side (2025/12/31 and 2026/09/30); the stored ratio reproduces as the closing-only ratio, which is why it moved"
   },
   "fcf": {
    "value": -10359822,
