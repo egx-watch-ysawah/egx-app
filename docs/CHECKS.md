@@ -38,6 +38,7 @@ was taken.
 | indices | data job | cron every 15 min 08:00-12:00 UTC Sun-Thu | 2026-12-17 12:41 | the script's own exit; a blocked source is a warning, not a red |
 | live-prices | data job | cron 06:15-11:45 UTC Sun-Thu | 2026-12-17 12:17 | the script's own exit |
 | gold-news | data job | cron hourly | 2026-12-17 12:57 | the script's own exit; a push that fails three times |
+| close-tick | gate on a change (the push is the change) | push touching .github/close-tick.txt; dispatch | 2027-01-02 05:24 | the tick's own verdict: a bar still missing after a heal with nothing dispatched, a close dispatched twice, or a heal in words it cannot read |
 | gold-macro | data job | cron 12:50 and 22:50 UTC | 2026-12-16 23:16 | the script's own exit; a push that fails three times |
 | gold-scenario | data job | cron 22:40 UTC Mon-Fri | 2026-12-16 23:04 | the script's own exit; a push that fails three times |
 | gold-snapshot | data job | cron 21:05 and 22:05 UTC Mon-Fri | 2026-12-16 22:27 | the script's own exit; a push that fails three times |
@@ -95,6 +96,24 @@ The same shape explains why a red close-build cannot go green the same evening: 
 build for a session the store already carries ("store already has <date>"). A red card-text check - steps 7 and 7a,
 which run after the data is committed - therefore stays red until the next session's build. That is not a fault. It is
 the same two-commit design that keeps a card assertion from ever holding the data back.
+
+## What runs it, and what happens when that does not
+
+Every check in this file needs two more facts than the table has room for: **what runs it**, and **what happens when
+that thing does not run**. A check whose runner is a schedule is only as good as the schedule, and a check whose runner
+is a step in a build does not run at all when the build declines.
+
+Two cases from 2 January 2027, and they are the same fault in two places:
+
+- **PP1 and PP11 in test_close_build.py were red from 30 December and nothing ran them.** On 31 December the run failed
+  at 4zg, which sits before the card side, and every run after it declined at the gate. Neither assertion had executed
+  for three days, and a red assertion nothing runs is worth less than no assertion: it looks like coverage.
+- **A suite that is not in `scripts/card_test_gate.py`'s SUITES list is not run by any workflow.** `test_heldcard` was
+  written, passed by hand, and outside the list, so the build could never fail on it.
+
+The rule, and it is a rule about the file rather than about any one check: when a check is added, its runner is named
+beside it, and when a runner can decline, skip or be absent, say what the check does then. A check that only runs when
+everything before it succeeded is a check on the good days.
 
 ## Keeping this true
 
