@@ -22,3 +22,39 @@ Notes that cost time to learn:
 
 - DSCW, 10 Dec 2026: FY2025 366,553,396 (287164, audited), 9M 2025 301,659,723 and 9M 2026 215,285,069 (298268, reviewed), all consolidated after minority rights; TTM 280,179k.
 - NAHO, 10 Dec 2026: not this route. NAHO is dual-listed and its consolidated statements are on the Dubai Financial Market, filed 24 February 2026 (FY2025) and 12 November 2026 (9M 2026).
+
+## Fetching the FoudaLens mirror: the throttle, and how to tell a document from a challenge page
+
+Measured 2 January 2027 against all 223 statement addresses in `fairvalue/statement_addresses.json`.
+
+The mirror admits roughly **20 to 25 requests per window**, then answers every request with
+**429 and 1,569 bytes of HTML** — the Cloudflare "Just a moment..." interstitial, error 1015.
+The window clears in **two to four minutes**. One request every five seconds still trips it: the
+limit is not about the interval, it is about the count.
+
+A reader that bursts through a shard therefore sees about **a fifth of its addresses** come back as
+an interstitial, and a downloader that trusts the HTTP client saves 1,569 bytes of HTML under a
+`.pdf` name. That is the failure this note exists to stop: the file looks downloaded, and the
+address looks verified, and neither is true.
+
+**The same URL serves the document to a different client in the same minute.** A 1015 is a fact
+about the client, never about the address. Before a 429 is recorded as a dead or wrong address,
+re-fetch it after the window clears.
+
+The safe shape:
+
+- **Batches of about 20**, then a pause of three to five minutes. Roughly 45 requests can be made
+  before the first block.
+- **Check what landed**: a saved file must be **larger than 2 KB** and its first bytes must be
+  `%PDF` before it is called downloaded. `pdfinfo` then gives the page count; a PDF with zero pages
+  is not a document.
+- **Do not count an address as verified because it answered 200.** `verified` means bytes > 0 and
+  pages > 0 seen from a direct download. Where only the platform fetch action could read it, record
+  it as `verified_by_fetcher` — the document exists, but no byte size or page count was observed.
+- **Four addresses are not readable by any text route**: GOUR, GPIM, MMAT and UPMS. The fetch action
+  refuses their content type or fails conversion, and a direct client is throttled. All four render
+  in a cloud browser. Route them there; do not send them back to a text fetcher.
+
+The platform fetch action (`web_fetch`) is not subject to this throttle and returns the document's
+text, capped at 50,000 characters per document. It is the route for reading; it is not a route for
+bytes, page counts, or a rendered page.
