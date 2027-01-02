@@ -225,6 +225,10 @@ def main():
 
     dead = 0
     if args.fetch:
+        # THE MORNING LINE (main, 2 January 2027): three numbers and no prose - cited, dead, unverified. Unverified is
+        # a real answer and must never be allowed to become zero by being assumed: a 403, a 429, a TLS refusal and a
+        # timeout are all "we did not find out", which is different from "it opened".
+        counts = {'opens': 0, 'dead': 0, 'unverified': 0}
         by_url = defaultdict(list)
         for h in hits:
             by_url[h['url']].append(h)
@@ -250,10 +254,13 @@ def main():
                   % (verdict.upper(), status if status else '---',
                      where['file'], where['field'], where['code'], url,
                      ('  (' + note + ')') if note else ''))
+            counts[verdict if verdict in counts else 'unverified'] += 1
             if verdict == 'dead':
                 dead += 1
         print('fetch: %d distinct urls, %d dead, %d hosts rate-limited this run'
               % (len(by_url), dead, len(blocked_hosts)))
+        print('SUMMARY cited=%d dead=%d unverified=%d opens=%d hosts_rate_limited=%d'
+              % (len(by_url), counts['dead'], counts['unverified'], counts['opens'], len(blocked_hosts)))
 
 
     if args.certs:

@@ -144,3 +144,21 @@ finish elsewhere is green: the same tree measured 782 assertions across 72 suite
 `--only` and `--timeout` turn that silence into a table: `--timeout 8` over 59 suites returned 687 assertions in 43.7
 seconds and named the two suites that produced nothing. Bisect a gate the way you bisect a balance sheet that does not
 foot - halve it, give the halves a short budget - and the answer is a name instead of a suspicion.
+
+## A cited URL is not a URL mentioned in a record
+
+A sweep that checks every URL string in a record will report a repaired fault as a live one. The AIH case, 2 January
+2027: a hash-and-status pass over the data flagged `/AIH.CA/...` as a dead citation, and it was dead - but it sits in
+`address_before_1jan_fix` and `address_fix.old`, fields that exist precisely to record the broken address before it was
+fixed. The current address is `/AIHC.CA/...` and answers 200, and the record already used it.
+
+So a link check reads the CURRENT ADDRESS FIELD BY NAME - `statement_source`, `source.url`, `codes.<CODE>.address` - and
+never every URL string in the file. A historical field is evidence of a repair, not a citation.
+
+The same pass found the mirror-image case on OBRI: its manifest entry cites `2026-11-01_296820_1.pdf` under `OBRI.CA`
+and that path returns 404, while the same filename under `SIPC.CA` answers 200. A filename carried across codes is a
+citation that was copied rather than read.
+
+And the first hit of a byte-identical check was two 404s: both dead URLs return the same 9-byte "Not found" body, so
+their hashes match. A pair check must establish that both files are files before it compares them, or its first finding
+is an error page wearing another error page's hash.
