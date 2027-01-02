@@ -672,7 +672,7 @@
   "name": "العربية للصناعات المعدنية والاستثمارات الصناعية",
   "period": "six months to 30 Jun 2026",
   "period_ar": "٦ شهور منتهية ٣٠ يونيو ٢٠٢٦",
-  "period_months": 9,
+  "period_months": 6,
   "read_by": "text layer",
   "roce": {
    "base": 107566600,
@@ -691,7 +691,7 @@
   "unit": "EGP",
   "unit_source": "set from the scale of the figures on the page",
   "warning_ar": "",
-  "period_note": "open: the record's period label names 6M and the page's own statements line names 9M; neither has been settled against the statement's heading, so the figure's length is unverified and the card's label may describe a different period from the one the ratio was computed on",
+  "period_note": "open: the record's period label names 6M and the page's own statements line names 9M; neither has been settled against the statement's heading, so the figure's length is unverified and the card's label may describe a different period from the one the ratio was computed on | period_months corrected 9 -> 6 on 2 January 2027: the record's own period string says \"six months to 30 Jun 2026\", the document behind it is the six months to 30 June 2026, and 9 contradicted both. The label and the figures are the page rebuild's work, not this one - this is only the field that disagreed with its own string.",
   "source": {
    "period_open": {
     "record_label": "6M",
@@ -699,7 +699,8 @@
     "state": "open",
     "opened_at": "2027-01-01"
    }
-  }
+  },
+  "period_months_previous": 9
  },
  "AMOC": {
   "basis": "consolidated",

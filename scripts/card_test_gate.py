@@ -28,6 +28,7 @@ import sys
 # The card suites. test_unavail_reasons.mts is here because it was written, passed by hand, and was never in the list:
 # a suite that is not in the list is a suite that cannot fail the build.
 SUITES = [
+    'test_period_months_agreement',
     'test_unit_against_magnitude',
     'test_note_number_drift',
     'test_refused_holds_no_value',
