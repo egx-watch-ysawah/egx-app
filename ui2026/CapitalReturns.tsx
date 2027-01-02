@@ -150,8 +150,9 @@ export function periodEnd(period?: string): string {
 // quarter or a half to a reader, and «9 شهور منتهية 30 سبتمبر 2026» does not. The length comes from period_months, else
 // from the length token the period string starts with, else the same token on period_ar - never from the sentence a
 // reader wrote around it, because a paragraph carries the judgement and its counter-example alike (the lesson of
-// basis_of_base, same day). The digits follow the record: an Arabic-Indic period_ar gets Arabic-Indic figures, so the
-// sentence is the record's own claim rather than a new one.
+// basis_of_base, same day). THE DIGITS ARE THE APP'S, NOT THE RECORD'S (main, 2 January 2027): an English period_ar still
+// supplies the length and the end date, but every card prints Arabic-Indic figures, because GTWL's «6 شهور» beside
+// MFPC's «٩ شهور» reads as a bug and a reader comparing two cards should be comparing periods, not typography.
 const MONTH_WORDS: Record<string, number> = { three: 3, six: 6, nine: 9, twelve: 12 };
 export function periodMonths(period?: string, months?: unknown, periodArText?: string): number | null {
   if (typeof months === 'number' && months > 0 && months <= 12) return months;
@@ -179,8 +180,7 @@ export function periodSentence(rec: any): string {
   const months = periodMonths(period, rec?.period_months, pa);
   const end = endDate(period) || endDate(pa);
   if (!months || !end) return '';
-  const arDigits = /[\u0660-\u0669]/.test(pa);
-  return (arDigits ? toArDigits(String(months)) : String(months)) + ' شهور منتهية ' + (arDigits ? toArDigits(end) : end);
+  return toArDigits(String(months)) + ' شهور منتهية ' + toArDigits(end);
 }
 
 // The digits are an isolated left-to-right run inside an Arabic line: without the isolate, «+9.3%» printed as
