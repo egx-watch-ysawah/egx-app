@@ -2974,12 +2974,19 @@
    },
    "filled_at": "2027-01-01T19:52:48"
   },
-  "period": "2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/INFI.CA/financial_statement/2026-11-02_296943_1.pdf",
   "statement_date": null,
   "roce": {
    "value": 19.1,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 50543776,
+   "base": 263947501.5,
+   "base_opening": 246157028,
+   "base_closing": 281737975,
+   "basis_of_base": "average",
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 246,157,028 and closing 281,737,975. The printed 19.1 stands; reader 2 had divided by the closing alone, which is the convention difference and not an error in the record."
   },
   "fcf": {
    "value": 903387,
@@ -2989,7 +2996,8 @@
    "reason_ar": ""
   },
   "basis": "standalone",
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9
  },
  "ISPH": {
   "status": "computed",
@@ -3011,12 +3019,19 @@
    },
    "filled_at": "2027-01-01T19:52:48"
   },
-  "period": "2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/ISPH.CA/financial_statement/2026-11-15_297819_1.pdf",
   "statement_date": null,
   "roce": {
    "value": 52.6,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 2533920660,
+   "base": 4813569153,
+   "base_opening": 4481333543,
+   "base_closing": 5145804763,
+   "basis_of_base": "average",
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 4,481,333,543 (total assets 36,213,703,819 less current liabilities 31,732,370,276 at 31 December 2025) and closing 5,145,804,763 (44,692,424,546 less 39,546,619,783 at 30 September 2026). The base is assets less current liabilities, not equity: total equity is 3,376,776,125 and would give a different ratio. Settled from the document by reader 2 on 2 January 2027; the printed 52.6 stands."
   },
   "fcf": {
    "value": -1568135572,
@@ -3026,7 +3041,8 @@
    "reason_ar": ""
   },
   "basis": "consolidated",
-  "unit": "EGP, as printed in every column heading"
+  "unit": "EGP, as printed in every column heading",
+  "period_months": 9
  },
  "LCSW": {
   "status": "computed",
@@ -3110,12 +3126,19 @@
    },
    "filled_at": "2027-01-01T19:52:48"
   },
-  "period": "2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "statement_source": "https://foudalens.com/disclosures/MMAT.CA/financial_statement/2026-11-16_298021_1.pdf",
   "statement_date": null,
   "roce": {
    "value": -11.0,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": -3466922,
+   "base": 31576049,
+   "base_opening": 33093564,
+   "base_closing": 30058534,
+   "basis_of_base": "average",
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 33,093,564 and closing 30,058,534. The printed -11.0 stands; the negative is the period loss, not a sign error."
   },
   "fcf": {
    "value": -1870200,
@@ -3125,7 +3148,8 @@
    "reason_ar": ""
   },
   "basis": "consolidated",
-  "unit": "EGP (جنيه مصرى), as printed in each column heading"
+  "unit": "EGP (جنيه مصرى), as printed in each column heading",
+  "period_months": 9
  },
  "PHTV": {
   "status": "computed",
@@ -4918,7 +4942,13 @@
    "value": 11.84,
    "reason_ar": "",
    "value_previous": 11.04,
-   "base": 1621802.0
+   "base": 1621802,
+   "numerator": 192066,
+   "base_opening": 1740437,
+   "base_closing": 1503167,
+   "basis_of_base": "average",
+   "comparative_date": "2026-06-30",
+   "base_basis_note": "average capital employed: opening 1,740,437 (30 June 2026, the day this quarter opened on a 30 June year end) and closing 1,503,167. The balance sheet is headed المفردة, so the basis is standalone. The printed 11.84 stands."
   },
   "fcf": {
    "value": 184205,
@@ -4958,7 +4988,7 @@
    "corrected_at": "2027-01-01T11:41:30",
    "corrected_by": "fairvalue/statement_reader_manifest_r3.json"
   },
-  "period": "2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "9M 2026",
   "statement_source": "https://foudalens.com/disclosures/MPCI.CA/financial_statement/2026-11-16_297918_1.pdf",
   "statement_date": null,
@@ -4966,7 +4996,13 @@
    "value": 17.91,
    "reason_ar": "",
    "value_previous": 16.67,
-   "base": 965844425.0
+   "base": 965844425,
+   "numerator": 172954229,
+   "base_opening": 894410295,
+   "base_closing": 1037278555,
+   "basis_of_base": "average",
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 894,410,295 and closing 1,037,278,555, and 965,844,425 is their mean - the second denominator the record already carried is the same claim as this one, not a third. The printed 17.91 stands."
   },
   "basis": "standalone",
   "fcf": {
@@ -4976,7 +5012,8 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9
  },
  "MTIE": {
   "status": "computed",
@@ -5460,13 +5497,20 @@
    "converted_from": null,
    "unit_note": null
   },
-  "period": "2026-09-30",
+  "period": "9M to 30 Sep 2026",
   "period_ar": "nine months ended 30 September 2026",
   "statement_source": "https://foudalens.com/disclosures/RREI.CA/financial_statement/2026-11-15_297789_1.pdf",
   "statement_date": null,
   "roce": {
    "value": 13.0,
-   "reason_ar": ""
+   "reason_ar": "",
+   "numerator": 56206572,
+   "base": 431987029.5,
+   "base_opening": 406254730,
+   "base_closing": 457719329,
+   "basis_of_base": "average",
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 406,254,730 and closing 457,719,329 (654,240,964 total assets less 196,521,635 current liabilities). The numerator is the printed pre-tax result, because the document prints no operating subtotal and under the MOIN rule the pre-tax line is the operating result when none is printed; it includes a 33,810,479 fair-value gain on investments carried through profit or loss, which is why the ratio is high and is not netted out. The printed 13.0 stands."
   },
   "fcf": {
    "value": 2768130,
@@ -5476,7 +5520,8 @@
    "capex": 105904
   },
   "unit": "EGP",
-  "basis": "single set"
+  "basis": "single set",
+  "period_months": 9
  },
  "RUBX": {
   "status": "computed",
