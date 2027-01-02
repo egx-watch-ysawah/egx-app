@@ -115,6 +115,29 @@ The rule, and it is a rule about the file rather than about any one check: when 
 beside it, and when a runner can decline, skip or be absent, say what the check does then. A check that only runs when
 everything before it succeeded is a check on the good days.
 
+### A suite that says nothing is hung, and it is named
+
+On 2 January 2027 two suites in the gate's list never returned in one box: `test_portfolio_privacy` and
+`test_engine_date_guard` each sat out a full 600-second budget having executed a single assertion and printed nothing, so
+a run cost 1,200 seconds before the gate could report anything and neither check protected anything while it waited. A
+suite that produces nothing had been indistinguishable from a slow pass.
+
+The gate now watches each suite's output. A suite that prints nothing at all for 90 seconds is killed, reported as
+**STALLED** by name with the seconds it was silent, and the run fails. The 600-second budget is unchanged: shortening it
+would turn a real hang into a pass. **The 90 seconds is a judgement, not a measurement** - it means "hung" because every
+suite in this gate prints as it works. A suite that legitimately needs to be silent for longer must print a progress
+line; the next person changes the suite, not the window. `GATE_STALL_SECONDS` overrides it for testing. It was proved by
+a probe suite that printed one line and slept 600 seconds: with a three-second window the gate named it and finished in
+3.0 seconds, and the probe was removed before the change landed.
+
+**The cause of the original hang is unknown, and this is written down as unknown.** It did not reproduce in either box:
+publisher 5 ran both suites by hand in a full checkout - privacy 6.2 s green, date guard 1.5 s with FAILURES 0 - and
+through the gate with `--only` in 3.8 s, on node v22.24.0 with `.mts` through `/usr/bin/tsx` and python 3.10.12, in a box
+with network. In a sparse checkout both suites fail fast with ENOENT rather than hanging, so a missing file cannot
+produce 600 seconds of silence. The box that produced it was rebuilt several times after 02:52 and its state is gone.
+What the record holds is the repair, not a diagnosis: a recurrence now costs a named failure in 90 seconds instead of a
+lost box and a silent 20 minutes.
+
 ## A render check is a cache-busted cold load
 
 The build stamp is not enough to tell you which build you are looking at. The stamp is written into the HTML, and the
