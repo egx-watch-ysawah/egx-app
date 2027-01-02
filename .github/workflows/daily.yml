@@ -204,6 +204,13 @@ jobs:
         id: sections1
         continue-on-error: true
         run: python3 test_page_sections.py .
+      # GATING, unlike the two above (main, 2 January 2027). The three faults of the last six days - the cash sentence on
+      # 28 December, the market-assumption block on 31 December, the absence rows on 2 January - were all a block served
+      # and drawn by nobody, and each was found by a person reading a page rather than by a check. A page that carries an
+      # absence row no card draws is a page that says nothing about what it does not show, and that is worth failing a
+      # deploy for: it costs a rebuild, not a session.
+      - name: Every absence row a page carries has a door on the card that mounts for it (gating)
+        run: python3 test_page_unavailable_door.py
       # The two shape checks that used to sit above the refresh now sit below the data commit: a ready-list mismatch
       # or a missing section is a shape fault, and on 18 Dec 2026 they could still stop the refresh commit. They run
       # again below on the tree about to be built, which is the check that matters for the build itself.
