@@ -866,34 +866,34 @@
   "warning_ar": ""
  },
  "ASCM": {
-   "status": "computed",
-   "basis": "consolidated",
-   "source": {
-    "statement_source": "https://foudalens.com/disclosures/ASCM.CA/financial_statement/2026-11-17_298121_2.pdf",
-    "read_at": "2027-01-02",
-    "read_method": "page-cited read of the consolidated statement of financial position and the income statement; every figure used foots on the printed page",
-    "pdf_sha256": "5646277f812f01b0bba051cf172b7791a0801d8eae851ac003e2488bafd7a827",
-    "pages": 38,
-    "bytes": 2950700
-   },
-   "period": "2026-09-30",
-   "period_months": 9,
-   "period_months_source": "«Nine-month period ended 30 September» - the printed column heading on the income statement, PDF page 6 (printed -4-), which carries a nine-month pair (2026 | 2025) and a three-month pair (2026 | 2025); the operating line prints 344,258,158 in the nine-month column beside 567,662,847 for the prior nine months",
-   "period_ar": "٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦. والمقارن في قائمة الدخل ٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٥، ومقارن المركز المالي ٣١ ديسمبر ٢٠٢٥ وهو بداية الفترة، والتاريخين مش واحد وكل واحد صح في مكانه.",
-   "roce": {
-    "value": 10.41,
-    "value_closing": 9.6,
-    "numerator": 344258158,
-    "numerator_label_ar": "أرباح التشغيل",
-    "base": 3306890348,
-    "base_closing": 3585259589,
-    "base_opening": 3028521107,
-    "basis_of_base": "average",
-    "comparative_date": "2025-12-31",
-    "reason_ar": "",
-    "note_ar": "الرفض القديم كان مبني على رقمين - ٨٣٣٬٦٣٠٬٠١٤ إجمالي أصول و٩٨٧٬٠٦٣٬٦٩٠ التزامات متداولة - ودول مش موجودين في أي صفحة من المستند المودع للشركة (٣٨ صفحة، بصمة 5646277f)، والمستند بيقفل بالظبط عند ١٠٬٥٢٨٬٧٢٨٬٠٠٦ (٢٬٥٨٣٬٥٩٩٬٣٨٩ حقوق ملكية + ١٬٠٠١٬٦٦٠٬٢٠٠ التزامات غير متداولة + ٦٬٩٤٣٬٤٦٨٬٤١٧ التزامات متداولة). ومفيش في شجرة المستودع أي عنوان تاني لـ ASCM غير ده، ولا قائمة مستقلة بنفس الفترة، فالرقمين مش متتبعين لأي إيداع للشركة، والقيد القديم مسحوب مش مستبدل. الأساس متوسط: العمود المقارن ٣١ ديسمبر ٢٠٢٥ هو تاريخ بداية الفترة. الرقم التشغيلي ٣٤٤٬٢٥٨٬١٥٨ مطبوع، وبيوصل للربح قبل الضريبة المطبوع ٢٥٥٬١٥٤٬١٢٠ بعد صافي أعباء تمويلية ٨٩٬١٠٤٬٠٣٨."
-   }
+  "status": "computed",
+  "basis": "consolidated",
+  "source": {
+   "statement_source": "https://foudalens.com/disclosures/ASCM.CA/financial_statement/2026-11-17_298121_2.pdf",
+   "read_at": "2027-01-02",
+   "read_method": "page-cited read of the consolidated statement of financial position and the income statement; every figure used foots on the printed page",
+   "pdf_sha256": "5646277f812f01b0bba051cf172b7791a0801d8eae851ac003e2488bafd7a827",
+   "pages": 38,
+   "bytes": 2950700
   },
+  "period": "2026-09-30",
+  "period_months": 9,
+  "period_months_source": "«Nine-month period ended 30 September» - the printed column heading on the income statement, PDF page 6 (printed -4-), which carries a nine-month pair (2026 | 2025) and a three-month pair (2026 | 2025); the operating line prints 344,258,158 in the nine-month column beside 567,662,847 for the prior nine months",
+  "period_ar": "٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦. والمقارن في قائمة الدخل ٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٥، ومقارن المركز المالي ٣١ ديسمبر ٢٠٢٥ وهو بداية الفترة، والتاريخين مش واحد وكل واحد صح في مكانه.",
+  "roce": {
+   "value": 10.41,
+   "value_closing": 9.6,
+   "numerator": 344258158,
+   "numerator_label_ar": "أرباح التشغيل",
+   "base": 3306890348,
+   "base_closing": 3585259589,
+   "base_opening": 3028521107,
+   "basis_of_base": "average",
+   "comparative_date": "2025-12-31",
+   "reason_ar": "",
+   "note_ar": "الرفض القديم كان مبني على رقمين - ٨٣٣٬٦٣٠٬٠١٤ إجمالي أصول و٩٨٧٬٠٦٣٬٦٩٠ التزامات متداولة - ودول مش موجودين في أي صفحة من المستند المودع للشركة (٣٨ صفحة، بصمة 5646277f)، والمستند بيقفل بالظبط عند ١٠٬٥٢٨٬٧٢٨٬٠٠٦ (٢٬٥٨٣٬٥٩٩٬٣٨٩ حقوق ملكية + ١٬٠٠١٬٦٦٠٬٢٠٠ التزامات غير متداولة + ٦٬٩٤٣٬٤٦٨٬٤١٧ التزامات متداولة). ومفيش في شجرة المستودع أي عنوان تاني لـ ASCM غير ده، ولا قائمة مستقلة بنفس الفترة، فالرقمين مش متتبعين لأي إيداع للشركة، والقيد القديم مسحوب مش مستبدل. الأساس متوسط: العمود المقارن ٣١ ديسمبر ٢٠٢٥ هو تاريخ بداية الفترة. الرقم التشغيلي ٣٤٤٬٢٥٨٬١٥٨ مطبوع، وبيوصل للربح قبل الضريبة المطبوع ٢٥٥٬١٥٤٬١٢٠ بعد صافي أعباء تمويلية ٨٩٬١٠٤٬٠٣٨."
+  }
+ },
  "ASPI": {
   "basis": "consolidated",
   "drawer_notes": [
@@ -1147,70 +1147,70 @@
   "period_months_source": "unrecorded"
  },
  "BONY": {
-   "basis": "standalone",
-   "currency": "EGP",
-   "definition_note_ar": "",
-   "drawer_notes": [
-    "معناها (العائد): ١٠٫٨٪ = أرباح التشغيل المطبوعة ١٬٨٠٨٫٣ مليون على متوسط رأس مال مستخدم ١٦٬٧٩٣ مليون (١٧٬٤٧٦٫١ في ٣٠ سبتمبر ٢٠٢٦ و١٦٬١٠٩٫٩ في ٣١ ديسمبر ٢٠٢٥، إجمالي الأصول ناقص الالتزامات المتداولة)، والفترة ٩ شهور مش سنة",
-    "بتأثر على (العائد): من الـ١٬٨٠٨٫٣ مليون، ١٬٣٨٦٫٨ أرباح إعادة تقييم استثمار عقاري مش كاش، فالتشغيل لوحده ٤٢١٫٥ مليون = ٢٫٥٪ على نفس رأس المال؛ والشريحة على الرقم المطبوع زي كل سجل تاني",
-    "مقارنة بـ (العائد): أرباح التشغيل ٢٠٢٥ المطبوعة ٢٬٥٥٠٫٣ مليون وفيها ٢٬٢٠٠٫٥ إعادة تقييم، بس مفيش نسبة مقارنة لأن رأس المال المستخدم في ٣١ ديسمبر ٢٠٢٤ مش في القوائم",
-    "معناها (التدفق الحر): ٢٤١٫٣ مليون = كاش التشغيل ٥١٥٫٩ ناقص ٢٧٤٫٦ إنفاق (أصول ثابتة ١٫٦ واستثمار عقاري ١٣٤٫٨ ومشروعات تحت التنفيذ ١٣٨٫٢)",
-    "بتأثر على (التدفق الحر): كاش التشغيل اتشال منه أرباح التقييم ١٬٣٨٦٫٨ وفوائد مدينة ١٤٤٫٩، واتزود بفوائد محصلة ٧٧٫٨؛ والإنفاق فيه الاستثمار العقاري لأنه أصل التشغيل عند مطور مش استثمار مالي",
-    "مقارنة بـ (التدفق الحر): الفترة المنتهية ٣٠ سبتمبر ٢٠٢٥ تدفق حر ٢٠٢٫٧ (كاش تشغيل ٤٢٢٫٢ ناقص ٢١٩٫٥)؛ والقائمة بتقفل: ٥١٥٫٩ − ١٨٢٫١ − ٣٠٣٫٢ = ٣٠٫٦ تغير، والنقدية آخر الفترة ٨٥٫٢ زي المركز المالي"
-   ],
-   "drawer_notes_short": [
-    "معناها (العائد): ١٠٫٨٪ على ١٦٬٧٩٣ مليون رأس مال",
-    "بتأثر (العائد): ١٬٣٨٦٫٨ تقييم مش كاش، فالتشغيل ٢٫٥٪",
-    "مقارنة (العائد): ديسمبر ٢٠٢٥ أرباح ٢٬٥٥٠٫٣، مش محسوبة",
-    "معناها (التدفق الحر): ٢٤١٫٣ = تشغيل ٥١٥٫٩ ناقص ٢٧٤٫٦",
-    "بتأثر (التدفق الحر): اتشال ١٬٣٨٦٫٨ تقييم و١٤٤٫٩ فوائد",
-    "مقارنة (التدفق الحر): ٣٠ سبتمبر ٢٠٢٥ تدفق ٢٠٢٫٧"
-   ],
-   "fcf": {
-    "prior": null,
-    "reason_ar": "مرفوض",
-    "value": null
-   },
-   "figures_not_to_be_used_as_numerator": {
-    "components_sum": 542467518,
-    "gap": 1265816000,
-    "operating_profit_printed": 1808283518,
-    "revaluation_gain_inside": 1386814814
-   },
-   "language": "ar",
-   "name": "بنيان للتنمية والتجارة",
-   "period": "9M to 30 Sep 2026",
-   "period_ar": "٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦",
-   "period_months": 9,
-   "refusal_ar": "مرفوض: أرباح التشغيل المطبوعة ١٬٨٠٨٬٢٨٣٬٥١٨ ومجموع بنود القائمة ٥٤٢٬٤٦٧٬٥١٨، فرق ١٬٢٦٥٬٨١٦٬٠٠٠؛ وإعادة تقييم الاستثمار العقاري ١٬٣٨٦٬٨١٤٬٨١٤ مش بتقفل الفرق (باقي ١٢٠٬٩٩٨٬٨١٤ مش مفسّر)، فالصفحة محتاجة قراءة تانية",
-   "roce": {
-    "prior": null,
-    "reason_ar": "الأرقام محجوزة لحد ما الفرق يتفسّر على الصفحة",
-    "value": null
-   },
-   "status": "refused",
-   "unit": "millions EGP",
-   "unit_source": "read from the statement header (بالجنيه المصرى); served in millions of EGP",
-   "verdict": {
-    "bar_ar": "العتبة بتاعتنا مش رقم من المقال: عائد على رأس المال المستخدم ١٥٪ أو أكتر وتدفق حر موجب من غير تحذير",
-    "decision": "متدخلش",
-    "good": "لأ",
-    "recommend": "لأ",
-    "typed": true,
-    "typed_from": "the word was typed on roce 10.8% quoted in its own why_ar; the roce block carries no value",
-    "why_ar": "العائد ١٠٫٨٪ أقل من العتبة، ومن الـ١٬٨٠٨٫٣ مليون أرباح تشغيل ١٬٣٨٦٫٨ إعادة تقييم عقار فالتشغيل لوحده ٢٫٥٪، رغم إن التدفق الحر موجب ٢٤١٫٣ مليون"
-   },
-   "warning_ar": "",
-   "period_months_source": "unrecorded",
-   "source": {
-    "statement_source": "https://ir.bonyanegypt.com/files/Bonyan%20-%20Arabic%20Financial%20Statements%20%26%20Auditors%20Report%2030%20Sep%202026.pdf",
-    "pdf_sha256": "b3bbac82bbd3c0198cdfbb68798c9a9c86a8a20dde51bc258378d8bd25a94a4c",
-    "pages": 27,
-    "read_at": "2026-12-28T23:18:00+02:00",
-    "read_method": "image-only PDF, read from page images (300dpi layout, 500dpi digits)",
-    "note": "the address of record in statement_addresses.json is the earnings release from the same disclosure, not this file"
-   }
+  "basis": "standalone",
+  "currency": "EGP",
+  "definition_note_ar": "",
+  "drawer_notes": [
+   "معناها (العائد): ١٠٫٨٪ = أرباح التشغيل المطبوعة ١٬٨٠٨٫٣ مليون على متوسط رأس مال مستخدم ١٦٬٧٩٣ مليون (١٧٬٤٧٦٫١ في ٣٠ سبتمبر ٢٠٢٦ و١٦٬١٠٩٫٩ في ٣١ ديسمبر ٢٠٢٥، إجمالي الأصول ناقص الالتزامات المتداولة)، والفترة ٩ شهور مش سنة",
+   "بتأثر على (العائد): من الـ١٬٨٠٨٫٣ مليون، ١٬٣٨٦٫٨ أرباح إعادة تقييم استثمار عقاري مش كاش، فالتشغيل لوحده ٤٢١٫٥ مليون = ٢٫٥٪ على نفس رأس المال؛ والشريحة على الرقم المطبوع زي كل سجل تاني",
+   "مقارنة بـ (العائد): أرباح التشغيل ٢٠٢٥ المطبوعة ٢٬٥٥٠٫٣ مليون وفيها ٢٬٢٠٠٫٥ إعادة تقييم، بس مفيش نسبة مقارنة لأن رأس المال المستخدم في ٣١ ديسمبر ٢٠٢٤ مش في القوائم",
+   "معناها (التدفق الحر): ٢٤١٫٣ مليون = كاش التشغيل ٥١٥٫٩ ناقص ٢٧٤٫٦ إنفاق (أصول ثابتة ١٫٦ واستثمار عقاري ١٣٤٫٨ ومشروعات تحت التنفيذ ١٣٨٫٢)",
+   "بتأثر على (التدفق الحر): كاش التشغيل اتشال منه أرباح التقييم ١٬٣٨٦٫٨ وفوائد مدينة ١٤٤٫٩، واتزود بفوائد محصلة ٧٧٫٨؛ والإنفاق فيه الاستثمار العقاري لأنه أصل التشغيل عند مطور مش استثمار مالي",
+   "مقارنة بـ (التدفق الحر): الفترة المنتهية ٣٠ سبتمبر ٢٠٢٥ تدفق حر ٢٠٢٫٧ (كاش تشغيل ٤٢٢٫٢ ناقص ٢١٩٫٥)؛ والقائمة بتقفل: ٥١٥٫٩ − ١٨٢٫١ − ٣٠٣٫٢ = ٣٠٫٦ تغير، والنقدية آخر الفترة ٨٥٫٢ زي المركز المالي"
+  ],
+  "drawer_notes_short": [
+   "معناها (العائد): ١٠٫٨٪ على ١٦٬٧٩٣ مليون رأس مال",
+   "بتأثر (العائد): ١٬٣٨٦٫٨ تقييم مش كاش، فالتشغيل ٢٫٥٪",
+   "مقارنة (العائد): ديسمبر ٢٠٢٥ أرباح ٢٬٥٥٠٫٣، مش محسوبة",
+   "معناها (التدفق الحر): ٢٤١٫٣ = تشغيل ٥١٥٫٩ ناقص ٢٧٤٫٦",
+   "بتأثر (التدفق الحر): اتشال ١٬٣٨٦٫٨ تقييم و١٤٤٫٩ فوائد",
+   "مقارنة (التدفق الحر): ٣٠ سبتمبر ٢٠٢٥ تدفق ٢٠٢٫٧"
+  ],
+  "fcf": {
+   "prior": null,
+   "reason_ar": "مرفوض",
+   "value": null
   },
+  "figures_not_to_be_used_as_numerator": {
+   "components_sum": 542467518,
+   "gap": 1265816000,
+   "operating_profit_printed": 1808283518,
+   "revaluation_gain_inside": 1386814814
+  },
+  "language": "ar",
+  "name": "بنيان للتنمية والتجارة",
+  "period": "9M to 30 Sep 2026",
+  "period_ar": "٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦",
+  "period_months": 9,
+  "refusal_ar": "مرفوض: أرباح التشغيل المطبوعة ١٬٨٠٨٬٢٨٣٬٥١٨ ومجموع بنود القائمة ٥٤٢٬٤٦٧٬٥١٨، فرق ١٬٢٦٥٬٨١٦٬٠٠٠؛ وإعادة تقييم الاستثمار العقاري ١٬٣٨٦٬٨١٤٬٨١٤ مش بتقفل الفرق (باقي ١٢٠٬٩٩٨٬٨١٤ مش مفسّر)، فالصفحة محتاجة قراءة تانية",
+  "roce": {
+   "prior": null,
+   "reason_ar": "الأرقام محجوزة لحد ما الفرق يتفسّر على الصفحة",
+   "value": null
+  },
+  "status": "refused",
+  "unit": "millions EGP",
+  "unit_source": "read from the statement header (بالجنيه المصرى); served in millions of EGP",
+  "verdict": {
+   "bar_ar": "العتبة بتاعتنا مش رقم من المقال: عائد على رأس المال المستخدم ١٥٪ أو أكتر وتدفق حر موجب من غير تحذير",
+   "decision": "متدخلش",
+   "good": "لأ",
+   "recommend": "لأ",
+   "typed": true,
+   "typed_from": "the word was typed on roce 10.8% quoted in its own why_ar; the roce block carries no value",
+   "why_ar": "العائد ١٠٫٨٪ أقل من العتبة، ومن الـ١٬٨٠٨٫٣ مليون أرباح تشغيل ١٬٣٨٦٫٨ إعادة تقييم عقار فالتشغيل لوحده ٢٫٥٪، رغم إن التدفق الحر موجب ٢٤١٫٣ مليون"
+  },
+  "warning_ar": "",
+  "period_months_source": "unrecorded",
+  "source": {
+   "statement_source": "https://ir.bonyanegypt.com/files/Bonyan%20-%20Arabic%20Financial%20Statements%20%26%20Auditors%20Report%2030%20Sep%202026.pdf",
+   "pdf_sha256": "b3bbac82bbd3c0198cdfbb68798c9a9c86a8a20dde51bc258378d8bd25a94a4c",
+   "pages": 27,
+   "read_at": "2026-12-28T23:18:00+02:00",
+   "read_method": "image-only PDF, read from page images (300dpi layout, 500dpi digits)",
+   "note": "the address of record in statement_addresses.json is the earnings release from the same disclosure, not this file"
+  }
+ },
  "BQDC": {
   "basis": "consolidated",
   "drawer_notes": [
@@ -1331,12 +1331,12 @@
   "warning_ar": "بنك: كاش التشغيل بيتحرك مع نمو الودائع والقروض مش مع الربح، والسالب في ٢٠٢٦ سببه إن القروض كبرت أسرع من الودائع"
  },
  "CCAP": {
-  "basis": "consolidated",
+  "basis": "standalone",
   "drawer_notes": [
-   "معناها: العائد على رأس المال المستخدم ٣١٫٨٪ = أرباح التشغيل ٤٦٬٧٣٠٫١ مليون على رأس مال مستخدم ١٤٧٬٠١١٫٦ (إجمالي الأصول ٢١٤٬٣٣٠٫٤ ناقص الالتزامات المتداولة ٦٧٬٣١٨٫٨)؛ والتدفق الحر ٥١٬٤٤٨٫٧ = كاش التشغيل ٥٣٬٦٩٥٫٣ ناقص إنفاق رأسمالي ٢٬٢٤٦٫٦",
-   "بتأثر على: مجمل الربح قفز من ٦٬٦٩١٫٨ لـ ٥٣٬٩٠٥٫٧ لأن تكلفة الإيرادات زادت ١٣٪ بس مقابل إيرادات +٦٠٪، والنسبة اتضخمت مع القفزة دي؛ ومن ربح الفترة ٣٧٬٠٦٦٫٩ حصة مساهمي القلعة ٢٬٨٧١٫٩ بس والباقي ٣٤٬١٩٥٫١ حصص غير مسيطرة",
-   "مقارنة بـ: ١٫٨٪ في نفس الفترة من ٢٠٢٥ (أرباح تشغيل ٢٬٤٨٩٫٤ على رأس مال ١٣٥٬١٦١٫٦) والتدفق الحر ٨٬٦٠٠٫٨، فالقفزة في العائد جاية من مجمل الربح مش من تحسن تدريجي",
-   "ملاحظة: تقرير الفحص المحدود فيه تحفظ على أرصدة معينة؛ وفي التمويل سداد قروض ٢٨٬٠٣٨٫٦ وتوزيعات مدفوعة ٣٬٥٩٢٫٧، والنقدية قفلت ٢٢٬٩٨٦٫١، والإنفاق الرأسمالي ٢٬٢٤٦٫٦ بند واحد لأصول ثابتة ومشروعات تحت التنفيذ وغير ملموسة"
+   "معناها: العائد على حقوق الملكية سالب ١٧٫٢٥٪ = صافي خسارة ٩٠٤٬٣٤٦ على متوسط حقوق ملكية ٥٬٢٤٣٬٥٢٧ (٤٬٨٢١٬٣٧٦ في ٣٠ سبتمبر ٢٠٢٦ و٥٬٦٦٥٬٦٧٨ في بداية الفترة). والقوائم مستقلة مش مجمعة، فمفيش حصص غير مسيطرة في الرقم ده.",
+   "بتأثر على: التشغيل نفسه خسران ٢١٤٬١٥٠، والخسارة قبل الضريبة ٩٠٤٬٢٨١، وصافي الخسارة بعد الضريبة ٩٠٤٬٣٤٦.",
+   "التدفقات: كاش التشغيل سالب ٢٠٥٬٤٧١، والاستثمار موجب ٤٢٢٬٦٢١، والتمويل سالب ٢١٨٬٨٦٧، فصافي حركة النقدية سالب ١٬٧١٧.",
+   "ملاحظة: الأرقام كلها من القوائم المستقلة للقلعة للاستثمارات المالية عن ٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦. القيد قبل كده كان بيخلط أرقام مجمعة بأرقام مستقلة والأساس مكتوب مجمع، والأرقام المجمعة اتشالت خلاص."
   ],
   "fcf": {
    "prior": null,
@@ -1378,18 +1378,19 @@
    "typed_from": "the word was typed on roe -17.25% from the record's roe field; there is no roce block",
    "why_ar": "العائد على حقوق الملكية سالب ١٧٫٢٥٪، والسعر فوق النطاق"
   },
-  "warning_ar": "العائد اتضخم من قفزة في مجمل الربح، وأغلب الربح (٣٤٬١٩٥٫١) لحصص غير مسيطرة، وتقرير المراجع فيه تحفظ على أرصدة",
+  "warning_ar": "خسارة تشغيل وخسارة صافية، والعائد على حقوق الملكية سالب.",
   "basis_source": {
    "state": "corrected",
-   "field": "statements_period_ar",
-   "quote": "قوائم مجمعة 9 شهور حتى 30 سبتمبر 2026",
+   "field": "cover_title",
+   "quote": "QALAA FOR FINANCIAL INVESTMENTS (S.A.E.) / LIMITED REVIEW REPORT AND INTERIM CONDENSED SEPARATE FINANCIAL STATEMENTS FOR THE NINE MONTHS PERIOD ENDED 30 SEPTEMBER 2026",
    "quotes": [
-    "قوائم مجمعة 9 شهور حتى 30 سبتمبر 2026",
-    "القوائم دي مجمعة."
+    "cover title line, p.1: LIMITED REVIEW REPORT AND INTERIM CONDENSED SEPARATE FINANCIAL STATEMENTS FOR THE NINE MONTHS PERIOD ENDED 30 SEPTEMBER 2026",
+    "contents page: seven lines, every one of them says separate; the word separate appears 78 times in the 29-page file and consolidated once, in a note pointing to the group's consolidated statements"
    ],
-   "prior_basis": "standalone",
-   "correction_note": "the earlier consolidated -> standalone correction was written from the record's value rather than from the page; both page fields state the positive form",
-   "read_at": "2027-01-01"
+   "prior_basis": "consolidated",
+   "correction_note": "the previous quote in this field was «قوائم مجمعة 9 شهور حتى 30 سبتمبر 2026», attributed to this file. The file is English-only and contains no Arabic, so that quote cannot be sourced to this document; it is withdrawn rather than replaced. The record now carries the cover's own words.",
+   "read_at": "2027-01-02",
+   "statement_url": "https://foudalens.com/disclosures/CCAP.CA/financial_statement/2026-11-17_298133_2.pdf"
   },
   "period_months_source": "unrecorded"
  },
@@ -2747,31 +2748,31 @@
   "period_months_source": "unrecorded"
  },
  "ROTO": {
-   "basis": "consolidated",
-   "fcf": {
-    "capex": 13485945,
-    "capex_ar": "إنفاق على أصول ثابتة ١١٬٤١٠٬٤٨٤ + مدفوعات مشروعات تحت التنفيذ ٢٬٠٧٥٬٤٦١ = ١٣٬٤٨٥٬٩٤٥ (خارج)",
-    "definition_note_ar": "التدفق الحر = التدفقات من التشغيل ١٥٬٦٥٥٬١٣٨ − الإنفاق الرأسمالي الواسع ١٣٬٤٨٥٬٩٤٥ = +٢٬١٦٩٬١٩٣. الإنفاق الواسع = أصول ثابتة ١١٬٤١٠٬٤٨٤ + مشروعات تحت التنفيذ ٢٬٠٧٥٬٤٦١، وده التعريف المعلن (أصول ثابتة + مشروعات تحت التنفيذ + غير ملموسة). الرقم اللي كان في السجل ٤٬٢٤٤٬٦٥٤ كان على الأصول الثابتة لوحدها، فكان بيقلل الإنفاق بـ ٢٬٠٧٥٬٤٦١ ويبالغ في التدفق الحر بنفس المبلغ.",
-    "ocf": 15655138,
-    "ocf_ar": "كاش التشغيل ١٥٬٦٥٥٬١٣٨",
-    "prior": null,
-    "reason_ar": "",
-    "statement_date": "2026-09-30",
-    "statement_source": "https://foudalens.com/disclosures/ROTO.CA/financial_statement/2026-11-30_298773_1.pdf",
-    "value": 2169193
-   },
-   "period_months": 9,
-   "read_by": "text layer",
-   "roce": {
-    "prior": null,
-    "reason_ar": "مفيش سطر ربح تشغيلي في القوائم، فالنسبة مش محسوبة",
-    "value": null
-   },
+  "basis": "consolidated",
+  "fcf": {
+   "capex": 13485945,
+   "capex_ar": "إنفاق على أصول ثابتة ١١٬٤١٠٬٤٨٤ + مدفوعات مشروعات تحت التنفيذ ٢٬٠٧٥٬٤٦١ = ١٣٬٤٨٥٬٩٤٥ (خارج)",
+   "definition_note_ar": "التدفق الحر = التدفقات من التشغيل ١٥٬٦٥٥٬١٣٨ − الإنفاق الرأسمالي الواسع ١٣٬٤٨٥٬٩٤٥ = +٢٬١٦٩٬١٩٣. الإنفاق الواسع = أصول ثابتة ١١٬٤١٠٬٤٨٤ + مشروعات تحت التنفيذ ٢٬٠٧٥٬٤٦١، وده التعريف المعلن (أصول ثابتة + مشروعات تحت التنفيذ + غير ملموسة). الرقم اللي كان في السجل ٤٬٢٤٤٬٦٥٤ كان على الأصول الثابتة لوحدها، فكان بيقلل الإنفاق بـ ٢٬٠٧٥٬٤٦١ ويبالغ في التدفق الحر بنفس المبلغ.",
+   "ocf": 15655138,
+   "ocf_ar": "كاش التشغيل ١٥٬٦٥٥٬١٣٨",
+   "prior": null,
+   "reason_ar": "",
    "statement_date": "2026-09-30",
    "statement_source": "https://foudalens.com/disclosures/ROTO.CA/financial_statement/2026-11-30_298773_1.pdf",
-   "status": "fcf_only",
-   "period_months_source": "unrecorded"
+   "value": 2169193
   },
+  "period_months": 9,
+  "read_by": "text layer",
+  "roce": {
+   "prior": null,
+   "reason_ar": "مفيش سطر ربح تشغيلي في القوائم، فالنسبة مش محسوبة",
+   "value": null
+  },
+  "statement_date": "2026-09-30",
+  "statement_source": "https://foudalens.com/disclosures/ROTO.CA/financial_statement/2026-11-30_298773_1.pdf",
+  "status": "fcf_only",
+  "period_months_source": "unrecorded"
+ },
  "SAUD": {
   "basis": "consolidated",
   "period_months": 9,
