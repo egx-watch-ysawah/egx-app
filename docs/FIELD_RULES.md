@@ -123,3 +123,24 @@ move only when a new close lands.
 
 The rule: when a published count differs between two reads, name the window before calling it lost data or new data.
 BONY's 0 is a true zero - no disclosure in 30 days - and not a window that moved.
+
+## Two numbers that cost a night, measured 2 January 2027
+
+### node build.mjs writes tracked files, so a patch is cut by path
+
+`node build.mjs` rewrites `canonicalNames.ts` and `fairvalue/peer_pull_status.json` in the working tree. A `git diff`
+taken after a build therefore carries both into the patch: the first cut of patch 62 was 43,100 bytes and failed
+`git apply --check` on those two files, against 6,689 bytes and a clean check once the diff was scoped to
+`fairvalue/capital_returns.json`. Cut with `git diff -- <the file you edited>` and check it against the live origin
+head in a fresh worktree, not the one it was written in.
+
+### A suite that never returns spends its whole budget and reads as nothing at all
+
+`scripts/card_test_gate.py` gives each of its 130 suites a 600-second budget. Two of them never return in one box -
+`test_portfolio_privacy` and `test_engine_date_guard` - so a full run costs 1,200 seconds before it can report
+anything, and a 115-second window sees only silence. The gate is not hanging, it is waiting, and the run that does
+finish elsewhere is green: the same tree measured 782 assertions across 72 suites here.
+
+`--only` and `--timeout` turn that silence into a table: `--timeout 8` over 59 suites returned 687 assertions in 43.7
+seconds and named the two suites that produced nothing. Bisect a gate the way you bisect a balance sheet that does not
+foot - halve it, give the halves a short budget - and the answer is a name instead of a suspicion.
