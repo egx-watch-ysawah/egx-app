@@ -33,6 +33,14 @@
    "field_value": 12378738144,
    "reason": "the note records what the record used to say, so the two numbers differ on purpose: the printed statement of financial position (PDF page 5 of 63, header «Note No. | 30/9/2026 | 31/12/2025») foots to closing capital employed 12,378,738,144, while the stored base was 12,378,837,344 and the record's previous note said 12,378,837,344. The note names both former figures and the printed one so a reader can check the correction; the old numbers are the point of it, not drift.",
    "settled": "2027-01-02"
+  },
+  {
+   "code": "MILS",
+   "field": "roce.base",
+   "note_value": 252772338,
+   "field_value": 252750812.5,
+   "reason": "the note prints the balance sheet subtotals that prove the page foots at the level the base is built from - 248,735,190 plus 649,031,699 is 897,766,889 and 252,772,338 plus 563,570,234 is 816,342,572 - and one of those subtotals, 252,772,338, happens to sit within 0.01 percent of the base itself. The two numbers are unrelated: the base is the mean of capital employed at 30 June 2026 and 30 September 2026, and 252,772,338 is a printed current-liabilities subtotal. This is the coincidence the one-percent window cannot tell from drift.",
+   "settled": "2027-01-02"
   }
  ]
 }

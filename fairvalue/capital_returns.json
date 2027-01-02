@@ -3779,12 +3779,16 @@
   "statement_source": "https://foudalens.com/disclosures/EPCO.CA/financial_statement/2026-11-15_297658_1.pdf",
   "statement_date": "2026-09-30",
   "roce": {
-   "value": 3.5,
+   "value": 3.59,
    "reason_ar": "",
    "numerator": 2435918,
    "numerator_label_state": "missing",
-   "base": 70597592,
-   "prior": -15.3
+   "base": 67897145,
+   "prior": -15.3,
+   "base_opening": 65196698,
+   "base_closing": 70597592,
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 65,196,698 and closing 70,597,592, the comparative column being this period's own opening date; THE STORED BASE WAS THE CLOSING CAPITAL EMPLOYED ALONE, so the ratio moves to the mean of the two ends, both of which are now recorded here so the next reader can check the arithmetic without opening the document."
   },
   "fcf": {
    "value": -2083341,
@@ -3827,12 +3831,16 @@
   "statement_source": "https://foudalens.com/disclosures/FNAR.CA/financial_statement/2026-11-15_297699_1.pdf",
   "statement_date": "2026-09-30",
   "roce": {
-   "value": 19.8,
+   "value": 19.95,
    "reason_ar": "",
    "numerator": 8815264,
    "numerator_label_state": "missing",
-   "base": 44472945,
-   "prior": 25.9
+   "base": 44190793.5,
+   "prior": 25.9,
+   "base_opening": 43908642,
+   "base_closing": 44472945,
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 43,908,642 and closing 44,472,945, the comparative column being this period's own opening date; THE STORED BASE WAS THE CLOSING CAPITAL EMPLOYED ALONE, so the ratio moves to the mean of the two ends, both of which are now recorded here so the next reader can check the arithmetic without opening the document."
   },
   "fcf": {
    "value": -2172008,
@@ -4098,12 +4106,16 @@
   "statement_source": "https://foudalens.com/disclosures/IEEC.CA/financial_statement/2026-11-10_297334_1.pdf",
   "statement_date": "2026-09-30",
   "roce": {
-   "value": 6.9,
+   "value": 7.05,
    "reason_ar": "",
    "numerator": 25402627,
    "numerator_label_state": "missing",
-   "base": 367416723,
-   "prior": 5.8
+   "base": 360421877.5,
+   "prior": 5.8,
+   "base_opening": 353427032,
+   "base_closing": 367416723,
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 353,427,032 and closing 367,416,723, the comparative column being this period's own opening date; THE STORED BASE WAS THE CLOSING CAPITAL EMPLOYED ALONE, so the ratio moves to the mean of the two ends, both of which are now recorded here so the next reader can check the arithmetic without opening the document."
   },
   "fcf": {
    "value": -7528717,
@@ -4146,12 +4158,16 @@
   "statement_source": "https://foudalens.com/disclosures/ISMA.CA/financial_statement/2026-11-12_297556_1.pdf",
   "statement_date": "2026-09-30",
   "roce": {
-   "value": 15.4,
+   "value": 16.69,
    "reason_ar": "",
    "numerator": 35225999,
    "numerator_label_state": "missing",
-   "base": 228728019,
-   "prior": 16.3
+   "base": 211010717.5,
+   "prior": 16.3,
+   "base_opening": 193293416,
+   "base_closing": 228728019,
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 193,293,416 and closing 228,728,019, the comparative column being this period's own opening date; THE STORED BASE WAS THE CLOSING CAPITAL EMPLOYED ALONE, so the ratio moves to the mean of the two ends, both of which are now recorded here so the next reader can check the arithmetic without opening the document."
   },
   "fcf": {
    "value": 34955275,
@@ -4288,12 +4304,16 @@
   "statement_source": "https://foudalens.com/disclosures/LUTS.CA/financial_statement/2026-11-18_298202_1.pdf",
   "statement_date": "2026-09-30",
   "roce": {
-   "value": 9.2,
+   "value": 9.22,
    "reason_ar": "",
    "numerator": 26039074,
    "numerator_label_state": "missing",
-   "base": 281479914,
-   "prior": 10.5
+   "base": 282285202,
+   "prior": 10.5,
+   "base_opening": 283090490,
+   "base_closing": 281479914,
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 283,090,490 and closing 281,479,914, the comparative column being this period's own opening date; THE STORED BASE WAS THE CLOSING CAPITAL EMPLOYED ALONE, so the ratio moves to the mean of the two ends, both of which are now recorded here so the next reader can check the arithmetic without opening the document."
   },
   "fcf": {
    "value": 36920951,
@@ -4387,12 +4407,16 @@
   "statement_source": "https://foudalens.com/disclosures/MEPA.CA/financial_statement/2026-11-16_297874_1.pdf",
   "statement_date": "2026-09-30",
   "roce": {
-   "value": 3.4,
+   "value": 3.43,
    "reason_ar": "",
    "numerator": 8276394,
    "numerator_label_state": "missing",
-   "base": 243743431,
-   "prior": 11.6
+   "base": 241565327,
+   "prior": 11.6,
+   "base_opening": 239387223,
+   "base_closing": 243743431,
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 239,387,223 and closing 243,743,431, the comparative column being this period's own opening date; THE STORED BASE WAS THE CLOSING CAPITAL EMPLOYED ALONE, so the ratio moves to the mean of the two ends, both of which are now recorded here so the next reader can check the arithmetic without opening the document."
   },
   "fcf": {
    "value": -9029991,
@@ -4468,12 +4492,16 @@
   "statement_date": "2026-09-30",
   "basis": "consolidated",
   "roce": {
-   "value": 26.3,
+   "value": 27.56,
    "reason_ar": "",
    "numerator": 25925995048,
    "numerator_label_state": "missing",
-   "base": 98459750844,
-   "prior": 21.4
+   "base": 94084580658.5,
+   "prior": 21.4,
+   "base_opening": 89709410473,
+   "base_closing": 98459750844,
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 89,709,410,473 and closing 98,459,750,844, the comparative column being this period's own opening date; THE STORED BASE WAS THE CLOSING CAPITAL EMPLOYED ALONE, so the ratio moves to the mean of the two ends, both of which are now recorded here so the next reader can check the arithmetic without opening the document."
   },
   "fcf": {
    "value": -2676521819,
@@ -4509,12 +4537,16 @@
   "statement_date": "2026-09-30",
   "basis": "consolidated",
   "roce": {
-   "value": 7.6,
+   "value": 8.2,
    "reason_ar": "",
    "numerator": 19608975587,
    "numerator_label_state": "missing",
-   "base": 256557227660,
-   "prior": 7.1
+   "base": 239012976727.5,
+   "prior": 7.1,
+   "base_opening": 221468725795,
+   "base_closing": 256557227660,
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 221,468,725,795 and closing 256,557,227,660, the comparative column being this period's own opening date; THE STORED BASE WAS THE CLOSING CAPITAL EMPLOYED ALONE, so the ratio moves to the mean of the two ends, both of which are now recorded here so the next reader can check the arithmetic without opening the document."
   },
   "fcf": {
    "value": -718928301,
@@ -6395,12 +6427,16 @@
   "basis": "standalone",
   "name": "شركة مطاحن ومخابز شمال القاهرة (North Cairo Flour Mills)",
   "roce": {
-   "value": 8.13,
+   "value": 8.38,
    "reason_ar": "",
    "numerator": 21173177,
    "numerator_label_state": "missing",
-   "base": 260430875,
-   "prior": 3.78
+   "base": 252750812.5,
+   "prior": 3.78,
+   "base_opening": 245070750,
+   "base_closing": 260430875,
+   "comparative_date": "2025-06-30",
+   "base_basis_note": "average capital employed: opening 245,070,750 (30 June 2026 column) and closing 260,430,875 (30 September 2026), the comparative being this period's own opening date. THE STORED BASE WAS THE CLOSING CAPITAL EMPLOYED ALONE, so the ratio moves to the mean of the two ends; both are recorded here so the next reader can check the arithmetic. The balance sheet subtotals chain - 248,735,190 plus 649,031,699 is 897,766,889, and 252,772,338 plus 563,570,234 is 816,342,572 - so the page foots at the level this base is built from. The item lines themselves are a separate question and it is open: the reader has declined to call it either way, and this note takes no position on them."
   },
   "fcf": {
    "value": 29762139,
@@ -7063,12 +7099,16 @@
   "basis": "standalone",
   "name": "شركة أو بي المالية القابضة (شركة مساهمة مصرية)",
   "roce": {
-   "value": -0.78,
+   "value": -0.79,
    "reason_ar": "",
    "numerator": -19930,
    "numerator_label_state": "missing",
-   "base": 2562759,
-   "prior": -0.8
+   "base": 2520656.5,
+   "prior": -0.8,
+   "base_opening": 2478554,
+   "base_closing": 2562759,
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 2,478,554 and closing 2,562,759, the comparative column being this period's own opening date; THE STORED BASE WAS THE CLOSING CAPITAL EMPLOYED ALONE, so the ratio moves to the mean of the two ends, both of which are now recorded here so the next reader can check the arithmetic without opening the document. The sign survives and the magnitude barely moves, so the change is not a turn: the ratio was negative on the closing column and stays negative on the mean."
   },
   "fcf": {
    "value": 2966,

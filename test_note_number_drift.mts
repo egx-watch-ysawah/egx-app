@@ -53,6 +53,11 @@ for (const [code, rec] of Object.entries(cr)) {
     for (const m of text.match(NUM) || []) {
       const v = asNum(m);
       if (v === null || Math.abs(v) < 100) continue;
+      // A NUMBER THAT IS ONE OF THE RECORD'S OWN FIELDS IS NOT A NEW QUESTION (2 January 2027). Fifteen records now carry the two
+      // ends their base is the mean of, and a note that prints those ends was being reported as drift against the mean itself -
+      // the ends sit within one percent of the mean by construction. Equality with ANY field is the record quoting itself, which is
+      // the opposite of drift; only a number that matches no field of the record is a new question.
+      if (fs_.some(([, any_]) => any_ !== 0 && Math.abs(any_) >= 100 && Math.abs(v - any_) <= Math.abs(any_) * 1e-9)) continue;
       for (const [fp, fv] of fs_) {
         if (fv === 0 || Math.abs(fv) < 100) continue;
         if (Math.abs(v - fv) <= Math.abs(fv) * 1e-9) continue;           // equal is agreement, not drift
