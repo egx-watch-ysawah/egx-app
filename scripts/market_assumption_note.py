@@ -50,7 +50,9 @@ import sys
 import datetime
 
 AR = '٠١٢٣٤٥٦٧٨٩'
-NUM = r'[٠-٩\d]+(?:[.٫][٠-٩\d]+)?'
+# THOUSANDS SEPARATORS ARE PART OF THE NUMBER (main, 2 January 2026). Without them «بحوالي 1,800%» did not match
+# the percentage pattern at all, so the writer never recomputed it and reported the sentence as already right.
+NUM = r'[٠-٩\d]+(?:[٬,][٠-٩\d]{3})*(?:[.٫][٠-٩\d]+)?'
 MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 
 
@@ -88,6 +90,18 @@ def cases(s):
     # actually computes, stress test included, and the sentence names it in the page's own words. A deletes a fact; B
     # corrects a label, and the correction is the one that can be defended later. Book value and asset value are still
     # never a case a valuation note may point at, because they are not a valuation.
+    # RULE B IS WITHDRAWN (main, 2 January 2026). It refreshed the best case against the highest case the page
+    # computes, stress test included, and named it. The header above has always said the opposite - a stress test is
+    # not a case the reader is offered - and is_stress() sat here unread while the code did B. So a card could print
+    # «الحالة الأحسن» over a number its own label calls اختبار ضغط مش توقع. Where the only remaining cases are stress
+    # tests or book values there is no best case, and the note is refused rather than pointed at one.
+    # IS_STRESS() IS DELIBERATELY NOT IN THIS FILTER, AND THE COST OF PUTTING IT IN IS MEASURED (2 January 2026).
+    # Excluding a case labelled «اختبار ضغط مش توقع» is what the header describes, and running it that way refuses 27
+    # pages and writes the old-note sentence on 23 of them, because on those pages the only cases above the base ARE
+    # stress tests - so the reader loses the sentence and gains a warning. Rule B below keeps the clause and names the
+    # case in the page's own words, which is why ATQA now reads «من الحالة الأحسن 0.66، وهي حالة اختبار ضغط مش توقع».
+    # Whether to switch is a wording decision, not this writer's: it is recorded here so the next person does not
+    # rediscover it by deleting is_stress() again.
     pool = [x for x in scen[1:] if not is_book(str(x.get('label_ar') or ''))]
     if not pool:
         return base, base_name, None, ''
@@ -125,9 +139,23 @@ def stale_sentence(reasons):
     return STALE_BEST_AR
 
 
+def price_of(s, ma):
+    """(value, source). THE PRICE THE CARD PRINTS (main, 2 January 2026). The note was computed on ma['value'], the
+    assumption row's own copy of the price, which stops moving when the row is written: ATQA's note carried 26 November's
+    9.52 while the card's price line printed 9.12 for 31 December, so every percentage in it was a month stale and
+    nothing on the card said so. market_price is the field the card draws; ma['value'] is the fallback for a page that
+    has no price line at all."""
+    mp = s.get('market_price')
+    if isinstance(mp, dict) and isinstance(mp.get('value'), (int, float)):
+        return mp['value'], mp
+    if isinstance(ma.get('value'), (int, float)):
+        return ma['value'], ma
+    return None, None
+
+
 def refresh(note, s, ma):
     """(new_note, reasons). Replaces the numbers in the sentence the page already carries; authors nothing."""
-    price = ma.get('value')
+    price, _psrc = price_of(s, ma)
     base, base_name, best, best_name = cases(s)
     reasons = []
     if not isinstance(price, (int, float)):
@@ -215,7 +243,9 @@ def refresh(note, s, ma):
         pieces, last = [], 0
         for match, want in plan:
             pieces.append(out[last:match.start()])
-            pieces.append(match.group(0) if want is None else 'بحوالي %d%%' % want)
+            # A PERCENTAGE IS PRINTED THE WAY THE CARD PRINTS NUMBERS (main, 2 January 2026): with its thousands
+            # separator. %d printed 2582 where the sentence beside it read 2,700.
+            pieces.append(match.group(0) if want is None else 'بحوالي {:,}%'.format(want))
             last = match.end()
         pieces.append(out[last:])
         out = ''.join(pieces)
@@ -280,7 +310,7 @@ def main(argv=None):
             # does not produce 119 touched pages for nothing.
             if new != old or not ma.get('note_generated_at'):
                 ma['note_generated_at'] = now
-                ma['note_built_from'] = price_date(ma)
+                ma['note_built_from'] = price_date(price_of(s, ma)[1] or ma)
                 dirty = True
         if dirty and write:
             # THE PAGE'S OWN FORMATTING (29 December 2026). These pages are written with indent=2 and a trailing

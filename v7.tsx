@@ -90,6 +90,7 @@ export function V7Card({ k, fair }: { k: string; fair?: boolean }) {
       {d.footer_ar ? <p className="eg-note v7-s">{d.footer_ar}</p> : null}
       {d.footer_note_ar ? <p className="eg-note v7-s">{d.footer_note_ar}</p> : null}
     </div> : null;
+  const PILOT = k === 'ATQA';
   const bodyNode = <div className="eg-exb v7-in">
       {d.period_ar && d.period_ar !== 'لسه مش موجود' ? <p className="eg-note">الفترة: {d.period_ar}</p> : null}
       {d.analyst ? big(d.analyst && d.analyst.value == null ? { ...d.analyst, label_ar: 'مستهدف جهات تانية', tap_ar: 'لسه مش موجود: مفيش مستهدف منشور من جهات تانية للسهم ده.', status_ar: 'لسه مش موجود' } : d.analyst, 'a') : null}
@@ -113,6 +114,14 @@ export function V7Card({ k, fair }: { k: string; fair?: boolean }) {
           and on no page. Same repair as the cash sentence above, and for the same reason: it belongs beside the reviewed
           numbers whatever the card variant. */}
       {d.price_to_book_ar ? <p className="eg-note">{d.price_to_book_ar}</p> : null}
+      {/* ONE-STOCK PILOT (main, 2 January 2027). Four more sentences live only inside v15Node, which renders only on
+          the `fair` branch no mount passes. Opening a door for a sentence that is already written is repair, not an
+          addition - but five paragraphs arriving on every card at once is a format change, so it starts on ATQA and
+          nothing else until it has been looked at. Each line is the expression v15Node uses, unchanged. */}
+      {PILOT && d.market_assumption ? <details className="eg-ex"><summary>تسعير السوق</summary><div className="eg-exb">{big({ ...d.market_assumption, case_type_ar: '' }, 'm')}{d.market_assumption.no_solution_ar ? <p className="eg-note">{d.market_assumption.no_solution_ar}</p> : null}</div></details> : null}
+      {PILOT && d.rate_explain_ar ? <p className="eg-note">{d.rate_explain_ar}</p> : null}
+      {PILOT && !d.sensitivity_D_ar && d.sensitivity_lines_ar && d.sensitivity_lines_ar.length ? <details className="eg-ex"><summary>تفاصيل الحساسية</summary><div className="eg-exb">{d.sensitivity_lines_ar.map((t: string, i: number) => <p key={i} className="eg-note v7-s">{t}</p>)}</div></details> : null}
+      {PILOT && d.footer_ar ? <p className="eg-note v7-s">{d.footer_ar}</p> : null}
     </div>;
   if (fair) return <div className="v7-fair"><div className="v7-fh"><b>السعر التقريبي</b></div><PageFairHero d={d} /><details className="v7-fold"><summary>التفاصيل المكتوبة</summary>{v15Node || bodyNode}</details></div>;
   return <details className="eg-ex v7"><summary>الأرقام المراجَعة ({d.tag_ar})</summary>
