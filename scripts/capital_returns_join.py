@@ -29,6 +29,7 @@ import argparse
 import datetime
 import json
 import os
+import re
 import sys
 
 MANIFEST_KEYS = ('entries', 'codes', 'records')
@@ -560,6 +561,30 @@ def main():
             # it now reports a different number for the same code, that reader has recomputed its own figure - a correction,
             # with the old value kept as value_previous and the change stamped, so the card can move and the movement is
             # auditable. Any other manifest's differing number is still a finding.
+            # THE MANIFEST IS NOT ALWAYS NEWER THAN THE RECORD (main, 2 January 2027). OIH's manifest entry is the old
+            # standalone read; the record was corrected to the consolidated set after it, and the join moved -9.06 back to
+            # -6.88 and then failed its own write-back check. So a record that carries a correction stamped later than the
+            # entry was read is NOT overwritten: the disagreement becomes a finding with both values and the record is
+            # left exactly as it is. Fail safe rather than clever - a record left alone with a named finding is
+            # recoverable, a record overwritten is not.
+            def _record_is_newer(_rec, _entry):
+                _src = _rec.get('source') or {}
+                _corr = str(_src.get('corrected_at') or _src.get('repaired_at') or '')
+                _read = str(_entry.get('read_at') or '')
+                if _corr and _read:
+                    return _corr[:10] > _read[:10]
+                if _corr and not _read:
+                    return True
+                _note = str((_rec.get('roce') or {}).get('basis_note_ar') or '')
+                _m = re.search(r'\((\d{1,2} \w+ \d{4})', _note)
+                if _m and _read:
+                    try:
+                        _nd = datetime.datetime.strptime(_m.group(1), '%d %B %Y')
+                        _rd = datetime.datetime.fromisoformat(_read.replace('Z', '+00:00')).replace(tzinfo=None)
+                        return _nd > _rd
+                    except Exception:
+                        return True
+                return False
             _origin = str(((rec.get('source') or {}).get('manifest')) or '')
             if _origin == mpath and isinstance(rec.get(limb) if (limb := ('roce' if isinstance(rec.get('roce'), dict) else ('roe' if isinstance(rec.get('roe'), dict) else None))) else None, dict):
                 _x = rec[limb]
@@ -567,6 +592,10 @@ def main():
                 if isinstance(_want, (int, float)) and isinstance(_x.get('value'), (int, float)) \
                         and round(float(_x['value']), 2) != round(float(_want), 2):
                     _rr = (record_of(entry) or {}).get(limb) or {}
+                    if _record_is_newer(rec, entry):
+                        findings.append({'code': code, 'manifest': mpath, 'why': 'the record was corrected after this manifest was read',
+                                         'record_value': _x['value'], 'manifest_value': _want})
+                        continue
                     corrected.append({'code': code, 'manifest': mpath, 'old': _x['value'], 'new': _want,
                                       'base_convention': base_convention(entry)})
                     _x['value_previous'] = _x['value']
@@ -715,6 +744,12 @@ def main():
             _ro['value_previous'] = _ro.get('value')
             _ro['value'] = round(_num / _m * 100, 2)
         mean_fixed.append({'code': _code, 'old_base': _b, 'new_base': _m})
+        # the write-back check below compares against what this run reported, so a record the mean rule has just
+        # recomputed must report the recomputed value, not the reader's - otherwise the join fails its own verification
+        # on a record it deliberately changed.
+        for _c in corrected:
+            if _c.get('code') == _code and isinstance(_num, (int, float)):
+                _c['new'] = round(_num / _m * 100, 2)
     if mean_fixed:
         print('capital_returns_join: %d record(s) declared the mean and did not carry it - the base is the mean of the two recorded ends: %s'
               % (len(mean_fixed), ', '.join('%s %.2f->%.2f' % (x['code'], x['old_base'], x['new_base']) for x in mean_fixed[:8])))
