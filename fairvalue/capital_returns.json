@@ -92,9 +92,9 @@
  "ACAP": {
   "basis": "consolidated",
   "drawer_notes": [
-   "معناها: العائد على رأس المال المستخدم ٦٫٧٪، والتدفق النقدي الحر مش مقروء من الصفحة",
+   "معناها: العائد على رأس المال المستخدم ١٣٫٥٢٪ = أرباح التشغيل ٥٨٠٫٩ مليون على متوسط رأس مال مستخدم ٤٬٢٩٦٫٨ مليون، والتدفق النقدي الحر مش مقروء من الصفحة",
    "بتأثر على: صفحة التدفقات النقدية أعمدة مش واضحة، فالحقل فاضي بقرار مش بصفر",
-   "مقارنة بـ: ٦٫٧٪ في الفترة المقارنة، يعني مستقر"
+   "مقارنة بـ: الرقم القديم ٦٫٧٪ مكانش متحسب من القوائم، ومفيش رقم مقابل متحسب لحد دلوقتي"
   ],
   "fcf": {
    "reason_ar": "صفحة التدفقات النقدية أعمدة أرقامها مش واضحة لا على ١٥٠ ولا على ٦٠٠ dpi، فمقدرناش نقرا التشغيل ولا الاستثمار من غير تخمين",
@@ -105,9 +105,21 @@
   "period": "9M to 30 Sep 2026",
   "period_ar": "٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦",
   "roce": {
-   "prior": 6.7,
    "reason_ar": "",
-   "value": 6.7
+   "value": 13.52,
+   "numerator": 580929479,
+   "base": 4296774881.5,
+   "base_closing": 4877423326,
+   "value_closing": 11.91,
+   "basis_of_base": "average",
+   "comparative_date": "2025-12-31",
+   "corrected_at": "2027-01-02",
+   "numerator_label": "أرباح التشغيل (سطر مطبوع) ٥٨٠٬٩٢٩٬٤٧٩",
+   "base_label": "متوسط رأس المال المستخدم = (ختامي ٣٠ سبتمبر ٢٠٢٦: ٤٬٨٧٧٬٤٢٣٬٣٢٦ + افتتاحي ٣١ ديسمبر ٢٠٢٥: ٣٬٧١٦٬١٢٦٬٤٣٧) ÷ ٢ = ٤٬٢٩٦٬٧٧٤٬٨٨١٫٥",
+   "statement_source": "read by the ROCE successor: consolidated 9M to 30 Sep 2026",
+   "comparative_note": "the comparative balance-sheet column is 31 December 2025, the opening of a period beginning 1 January 2026, so an average capital employed exists: closing 4,877,423,326 (total assets 14,712,631,065 less total current liabilities 9,835,207,739 at 30 September 2026) and opening 3,716,126,437 at 31 December 2025, mean 4,296,774,881.5.",
+   "basis_of_base_note": "average capital employed, 4,296,774,881.5: opening 3,716,126,437 at 31 December 2025 and closing 4,877,423,326 at 30 September 2026. The numerator is the printed أرباح التشغيل 580,929,479 on page 4, not a build. On the closing base alone the ratio is 11.91 percent, kept in value_closing beside it. The average is legitimate because the period is calendar-aligned. The record's former value and prior were both 6.7 with no inputs: 6.7 is not reproducible from this statement on any base it prints, and the prior was deleted rather than kept beside the corrected figure, because a prior equal to the current value to one decimal is a comparison nobody measured (main, 2 January 2027).",
+   "note_ar": "الأساس متوسط: الفترة ٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦ بتبدأ ١ يناير ٢٠٢٦، فعمود المقارنة ٣١ ديسمبر ٢٠٢٥ هو افتتاح الفترة. الختامي ٤٬٨٧٧٬٤٢٣٬٣٢٦ (إجمالي الأصول ١٤٬٧١٢٬٦٣١٬٠٦٥ ناقص الالتزامات المتداولة ٩٬٨٣٥٬٢٠٧٬٧٣٩) والافتتاحي ٣٬٧١٦٬١٢٦٬٤٣٧ ومتوسطهم ٤٬٢٩٦٬٧٧٤٬٨٨١٫٥. البسط سطر أرباح التشغيل المطبوع ٥٨٠٬٩٢٩٬٤٧٩. الأساس الختامي وحده بيدي ١١٫٩١٪ ومحفوظ في value_closing."
   },
   "unit": "EGP",
   "unit_source": "set from the scale of the figures on the page",
