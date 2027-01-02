@@ -229,3 +229,36 @@ Two filings ending on the same date with different spans is normal for a company
 carry both claims at once for weeks without anything noticing. When a document offers a positional witness that is not a
 date - the note column, the page's own ordering, a line that only appears once per column - read the order off that and
 let the dates follow it.
+
+## A check that recognises one spelling of a correct answer reports every other spelling as a failure
+
+Stated 2 January 2027, after four checks in one night each returned a number that looked like a measurement of the data
+and was a measurement of the check.
+
+**THE NUMBER A CHECK RETURNS IS A MEASUREMENT OF THE CHECK UNTIL IT HAS BEEN BROKEN ON PURPOSE AGAINST A KNOWN CASE.**
+A test that recognises one spelling of a correct answer reports every other spelling as a failure, and the count it
+produces is indistinguishable, in a report, from a count of the data.
+
+The four, as evidence rather than as the rule:
+
+- A quote check that looked only for Latin quotation marks reported Arabic quotes as unquoted, so a record that quoted
+  its document was counted as one that did not.
+- A two-state counter could not tell "all fine" from "all absent": both produced the same number, and the number read as
+  a pass.
+- An open/dead link check called sixteen live links dead, because a throttled response and a missing document were the
+  same result to it.
+- An ISO-date matcher counted records with no period by looking for `2026-09-30`, and returned 79 where the answer was 2.
+  The period strings are written "9M to 30 Sep 2026", so it reported every record whose period it could not spell as a
+  record with no period at all. The question that settled it was not a better regex but a different one: does the record
+  carry a period string at all.
+
+What each of these has in common is not carelessness about the data. It is a check whose only tested input was the shape
+its author had in mind, run against data written by someone else.
+
+**THE PRACTICE: BREAK THE CHECK ON PURPOSE AGAINST A KNOWN CASE AND WATCH IT BITE.** Take one record the answer is known
+for - the one you just read by hand - and run the check on it before running it on the file. ALCN's base assertion was
+trusted because it was first pointed at a record whose base was known wrong and it failed; the ISO matcher was not, and
+its 79 was nearly reported as a finding about eighty records.
+
+A fixture written in the same shape as the check proves only that the check agrees with itself. The case that proves it
+is a real one, in the spelling the real data uses.
