@@ -218,3 +218,14 @@ What saved patch 64 was its context line: `index 8452d8a..d5e8fd5`. 8452d8a is t
 patch was provably cut against the right content even though the commit it named had moved on, and the applied result
 hashes to d5e8fd5 - the post-image the patch declares. Cut with the blob id in the context and check it with
 `git hash-object` before applying. The commit tells you when; the blob tells you what.
+
+## Read column order off the note column, not the date headers
+
+Reader 2 briefly flagged EFIC's base as the prior-year column and withdrew it inside three minutes: it had transposed two
+date headers in a wide crop. What settled it was the note-number column, which sits at the right edge of every filing and
+whose position cannot be misread the way a date can.
+
+Two filings ending on the same date with different spans is normal for a company with a 30 June year end, and a page can
+carry both claims at once for weeks without anything noticing. When a document offers a positional witness that is not a
+date - the note column, the page's own ordering, a line that only appears once per column - read the order off that and
+let the dates follow it.
