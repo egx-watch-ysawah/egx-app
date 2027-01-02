@@ -37,7 +37,8 @@ import { WIDE, WideFin } from './wide';
 import { V7Card, isV7, useFairNew } from './v7';
 import { FAIR6 } from './ui2026/FairSix';
 import { FlowCombo } from './ui2026/FlowCombo';
-import { PAGED, PVN, READY, routeCode, usePage, usePageGate } from './page';
+import { PAGED, PVN, READY, pageOf, routeCode, usePage, usePageGate } from './page';
+import { UnavailRows } from './unavailrows';
 import { TMO_MS, fetchT, miss, retryOnce } from './net';
 import { TopWarn } from './topwarn';
 import { ShortListNote } from './ui2026/ShortList';
@@ -537,6 +538,7 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   const cl = useClientStock(code, !!err1 && !dOk && stS.done); // the others facts block (cl.row) stays for every code without an idx file, store or not
   const tvs = useTvStock(stS.s || (stS.done ? (s1 || (dOk ? sD : null) || cl.s) : null), code); const s = tvs.s; const tvr = tvs.tv; const tvRow = tvs.row; // TradingView close bar appended while Starta lacks that date
   const err = !!err1 && !dOk && stS.done && !stS.s && cl.done && !cl.s;
+  usePage(code); const pm0 = pageOf(code); // the page JSON, for the absence rows on the fallback surface below
   const [fund] = useJson('fundamentals.json');
   const [fundR] = useJson('fundamentals_rest.json');
   const study = useStudy(code);
@@ -582,7 +584,7 @@ function IdxStockInner({ code: codeP }: { code?: string }) {
   if (code === 'VLMR') return <OtherLight code={code} row={null} reason="" />;
   if (stx && (stx.status === 'not_trading_yet' || stx.status === 'new_listing' || stx.status === 'temporary_listing_sme')) return <OtherLight code={code} row={cl.row || null} reason="" />;
   const hardFail = !!(net1 || stS.fail); // a timeout or a network error: say so, do not present the stock as unlisted
-  if (err && !hardFail) return <><OtherLight code={code} row={clRow} reason={clReason} unNode={unr && !cl.row && !hasCard ? <div className="gd-sum">{unWhy(unr) ? <><b>{unCat(unr)}:</b> {unWhy(unr)}</> : <b>{unCat(unr)}</b>}</div> : undefined} />{unr && cl.row ? <div className="eg-pad"><div className="gd-sum">{unWhy(unr) ? <><b>{unCat(unr)}:</b> {unWhy(unr)}</> : <b>{unCat(unr)}</b>}</div></div> : null}</>;
+  if (err && !hardFail) return <><OtherLight code={code} row={clRow} reason={clReason} unNode={unr && !cl.row && !hasCard ? <div className="gd-sum">{unWhy(unr) ? <><b>{unCat(unr)}:</b> {unWhy(unr)}</> : <b>{unCat(unr)}</b>}</div> : undefined} />{/* THE LAST TWO PAGES WITH NO DOOR (main, 2 January 2027). HALN and MLIC have a page JSON carrying five and four absence rows and no idx/<CODE>.json, so the guide never mounts for them and this fallback is the whole page. The rows belong on the surface a reader actually gets, not only on the guide: 196 of the 199 pages reach the guide, these two reach this branch. */}{pm0 && (pm0.unavailable || []).length ? <div className="eg-pad"><UnavailRows p={pm0} /></div> : null}{unr && cl.row ? <div className="eg-pad"><div className="gd-sum">{unWhy(unr) ? <><b>{unCat(unr)}:</b> {unWhy(unr)}</> : <b>{unCat(unr)}</b>}</div></div> : null}</>;
   if (!s) return <div className="eg-pad"><Link className="eg-back" to={back}>← رجوع</Link><p className="eg-note">{slow1 || stS.slow ? SLOW_AR : hardFail ? NETFAIL_AR : 'بحمّل...'}</p></div>;
   const f = (fund && fund.stocks && fund.stocks[code]) || (fundR && fundR.stocks && fundR.stocks[code]);
   const hasFairRange = !!((pbCard && pbCard.range && typeof pbCard.range.low === 'number' && typeof pbCard.range.high === 'number') || (study && study.fair_value && Array.isArray(study.fair_value.range) && study.fair_value.range.length === 3) || (f && f.fair_value && Array.isArray(f.fair_value.low_base_high) && f.fair_value.low_base_high.length === 3)); // every source the page can render a range from: the pb card, StudyFair, then AutoFair
