@@ -866,10 +866,34 @@
   "warning_ar": ""
  },
  "ASCM": {
-  "basis": "consolidated",
-  "refusal_ar": "رأس المال المستخدم سالب: إجمالي الأصول ٨٣٣٬٦٣٠٬٠١٤ − الالتزامات المتداولة ٩٨٧٬٠٦٣٬٦٩٠ = سالب ١٥٣٬٤٣٣٬٦٧٦، يعني الالتزامات المتداولة أكبر من إجمالي الأصول، فالنسبة على أساس سالب مش عائد.",
-  "status": "refused"
- },
+   "status": "computed",
+   "basis": "consolidated",
+   "source": {
+    "statement_source": "https://foudalens.com/disclosures/ASCM.CA/financial_statement/2026-11-17_298121_2.pdf",
+    "read_at": "2027-01-02",
+    "read_method": "page-cited read of the consolidated statement of financial position and the income statement; every figure used foots on the printed page",
+    "pdf_sha256": "5646277f812f01b0bba051cf172b7791a0801d8eae851ac003e2488bafd7a827",
+    "pages": 38,
+    "bytes": 2950700
+   },
+   "period": "2026-09-30",
+   "period_months": 9,
+   "period_months_source": "«Nine-month period ended 30 September» - the printed column heading on the income statement, PDF page 6 (printed -4-), which carries a nine-month pair (2026 | 2025) and a three-month pair (2026 | 2025); the operating line prints 344,258,158 in the nine-month column beside 567,662,847 for the prior nine months",
+   "period_ar": "٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦. والمقارن في قائمة الدخل ٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٥، ومقارن المركز المالي ٣١ ديسمبر ٢٠٢٥ وهو بداية الفترة، والتاريخين مش واحد وكل واحد صح في مكانه.",
+   "roce": {
+    "value": 10.41,
+    "value_closing": 9.6,
+    "numerator": 344258158,
+    "numerator_label_ar": "أرباح التشغيل",
+    "base": 3306890348,
+    "base_closing": 3585259589,
+    "base_opening": 3028521107,
+    "basis_of_base": "average",
+    "comparative_date": "2025-12-31",
+    "reason_ar": "",
+    "note_ar": "الرفض القديم كان مبني على رقمين - ٨٣٣٬٦٣٠٬٠١٤ إجمالي أصول و٩٨٧٬٠٦٣٬٦٩٠ التزامات متداولة - ودول مش موجودين في أي صفحة من المستند المودع للشركة (٣٨ صفحة، بصمة 5646277f)، والمستند بيقفل بالظبط عند ١٠٬٥٢٨٬٧٢٨٬٠٠٦ (٢٬٥٨٣٬٥٩٩٬٣٨٩ حقوق ملكية + ١٬٠٠١٬٦٦٠٬٢٠٠ التزامات غير متداولة + ٦٬٩٤٣٬٤٦٨٬٤١٧ التزامات متداولة). ومفيش في شجرة المستودع أي عنوان تاني لـ ASCM غير ده، ولا قائمة مستقلة بنفس الفترة، فالرقمين مش متتبعين لأي إيداع للشركة، والقيد القديم مسحوب مش مستبدل. الأساس متوسط: العمود المقارن ٣١ ديسمبر ٢٠٢٥ هو تاريخ بداية الفترة. الرقم التشغيلي ٣٤٤٬٢٥٨٬١٥٨ مطبوع، وبيوصل للربح قبل الضريبة المطبوع ٢٥٥٬١٥٤٬١٢٠ بعد صافي أعباء تمويلية ٨٩٬١٠٤٬٠٣٨."
+   }
+  },
  "ASPI": {
   "basis": "consolidated",
   "drawer_notes": [
