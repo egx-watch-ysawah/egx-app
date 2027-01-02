@@ -178,6 +178,17 @@ def refresh(note, s, ma):
         else:
             out = out[:m.start(1)] + fmt(base, m.group(1)) + out[m.end(1):]
 
+    # 1b. THE NOTE NAMES ITS OWN PRICE (main, 2 January 2026). «السعر» alone let two prices coexist on one card: the
+    #     sentence was computed on 9.12 dated 31 December while the row above it printed 9.52 dated 26 November, and a
+    #     reader who divided 0.34 into 9.52 got a number the note did not contain. The price and its date now stand in
+    #     the sentence, taken from the same market_price the card draws. Idempotent: a price already there is rewritten,
+    #     not doubled.
+    _psrc = price_of(s, ma)[1] or {}
+    _pd = price_date(_psrc)
+    if _pd:
+        out = re.sub(r'السعر(?:\s*[٠-٩\d.,٬]+ جنيه)?(?:\s*\([^)]{4,40}\))?(?=\s*(?:أعلى|أقل|حوالي))',
+                     'السعر %s جنيه (%s)' % (('%g' % price), _pd), out, count=1)
+
     # 2. the best-case number, where the note states one, named in the page's own words for that family. The name is
     #    added only where the number ends its clause: inserted mid-clause it reads as a stray comma, which is worse than
     #    the page explaining the case itself.

@@ -118,7 +118,7 @@ export function V7Card({ k, fair }: { k: string; fair?: boolean }) {
           the `fair` branch no mount passes. Opening a door for a sentence that is already written is repair, not an
           addition - but five paragraphs arriving on every card at once is a format change, so it starts on ATQA and
           nothing else until it has been looked at. Each line is the expression v15Node uses, unchanged. */}
-      {PILOT && d.market_assumption ? <details className="eg-ex"><summary>تسعير السوق</summary><div className="eg-exb">{big({ ...d.market_assumption, case_type_ar: '' }, 'm')}{d.market_assumption.no_solution_ar ? <p className="eg-note">{d.market_assumption.no_solution_ar}</p> : null}</div></details> : null}
+      {PILOT && d.market_assumption ? <details className="eg-ex"><summary>تسعير السوق</summary><div className="eg-exb">{d.market_price ? <p className="eg-note v7-s"><b>{d.market_price.label_ar}:</b> <bdi>{d.market_price.value}</bdi> {d.market_price.unit_ar}{d.market_price.as_of_ar ? ' · ' + d.market_price.as_of_ar : ''}</p> : null}{big({ ...d.market_assumption, case_type_ar: '', label_ar: 'مدخل النموذج' }, 'm')}{d.market_assumption.no_solution_ar ? <p className="eg-note">{d.market_assumption.no_solution_ar}</p> : null}</div></details> : null}
       {PILOT && d.rate_explain_ar ? <p className="eg-note">{d.rate_explain_ar}</p> : null}
       {PILOT && !d.sensitivity_D_ar && d.sensitivity_lines_ar && d.sensitivity_lines_ar.length ? <details className="eg-ex"><summary>تفاصيل الحساسية</summary><div className="eg-exb">{d.sensitivity_lines_ar.map((t: string, i: number) => <p key={i} className="eg-note v7-s">{t}</p>)}</div></details> : null}
       {PILOT && d.footer_ar ? <p className="eg-note v7-s">{d.footer_ar}</p> : null}
