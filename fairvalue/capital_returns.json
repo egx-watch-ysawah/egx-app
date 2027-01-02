@@ -1589,7 +1589,21 @@
   "roce": {
    "prior": 18.1,
    "reason_ar": "",
-   "value": 15.3
+   "value": 16.0,
+   "numerator": 1158346924,
+   "base": 7258369942,
+   "base_closing": 7585797758,
+   "value_closing": 15.2699,
+   "basis_of_base": "average",
+   "comparative_date": "2025-12-31",
+   "corrected_at": "2027-01-02",
+   "numerator_label": "ربح التشغيل (سطر مطبوع) ١٬١٥٨٬٣٤٦٬٩٢٤",
+   "base_label": "متوسط رأس المال المستخدم = (ختامي ٣٠ سبتمبر ٢٠٢٦: ٧٬٥٨٥٬٧٩٧٬٧٥٨ + افتتاحي ٣١ ديسمبر ٢٠٢٥: ٦٬٩٣٠٬٩٤٢٬١٢٦) ÷ ٢ = ٧٬٢٥٨٬٣٦٩٬٩٤٢",
+   "statement_source": "https://foudalens.com/disclosures/CLHO.CA/financial_statement/2026-12-07_299149_1.pdf",
+   "statement_date": "2026-12-07",
+   "comparative_note": "the comparative balance-sheet column is 31 December 2025, the opening of a period beginning 1 January 2026, so an average capital employed exists: closing 7,585,797,758 (total assets 11,739,584,405 less current liabilities 4,153,786,647 at 30 September 2026) and opening 6,930,942,126 (total assets 10,241,259,285 less current liabilities at 31 December 2025), mean 7,258,369,942. The opening checks by a second route: total equity 4,040,365,543 plus non-current liabilities 2,890,576,583 = 6,930,942,126 exactly.",
+   "basis_of_base_note": "average capital employed, 7,258,369,942: opening 6,930,942,126 at 31 December 2025 and closing 7,585,797,758 at 30 September 2026, both from the same filing and both verified two ways. The average is legitimate because the period is calendar-aligned - nine months ending 30 September 2026 opens on 1 January 2026, so the comparative column is the period's own opening. On the closing base alone the ratio is 15.2699 percent, kept in value_closing beside it. The numerator is the printed operating profit line 1,158,346,924, not a build (main, 2 January 2027).",
+   "note_ar": "الأساس متوسط: الفترة ٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦ بتبدأ ١ يناير ٢٠٢٦، فعمود المقارنة ٣١ ديسمبر ٢٠٢٥ هو افتتاح الفترة. الختامي ٧٬٥٨٥٬٧٩٧٬٧٥٨ والافتتاحي ٦٬٩٣٠٬٩٤٢٬١٢٦ ومتوسطهم ٧٬٢٥٨٬٣٦٩٬٩٤٢، والاتنين بيتأكدوا بطريقتين. الأساس الختامي وحده بيدي ١٥٫٢٦٩٩٪ ومحفوظ في value_closing. البسط سطر ربح التشغيل المطبوع ١٬١٥٨٬٣٤٦٬٩٢٤ مش بناء."
   },
   "unit": "EGP",
   "unit_source": "read from the statement header (جميع المبالغ بالجنيه المصري)",
