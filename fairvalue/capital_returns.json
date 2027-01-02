@@ -1054,10 +1054,12 @@
    "prior": null,
    "reason_ar": "",
    "value": {
-    "build_note": "no interest paid line in operating; credit interest 20,831,525 collected sits in investing and is not netted",
+    "build_note": "VALUE CORRECTION (2 Jan 2027, read from the statement, cash flow file p.16): the page reconciles end to end - operating flow less investing less financing equals the printed net change in cash - and the stored figure reproduced from nothing on it. The two components are recorded beside this note.",
     "definition_note": "الربح التشغيلي هو «Net Activity Profit before Financing Expenses and Credit Interest» المطبوع — الليبل المعتمد للقوائم المصرية بالشكل ده",
     "numerator_label": "صافي التدفقات التشغيلية − مدفوعات الأصول الثابتة",
-    "value": 432451966.0
+    "value": 189050532,
+    "ocf": 222301175,
+    "capex": 33250643
    }
   },
   "language": "ar",
@@ -1148,10 +1150,12 @@
    "prior": null,
    "reason_ar": "",
    "value": {
-    "build_note": "-1,179,907,139 (printed operating total, after tax paid 67,313) - 39,820,731 interest added back in operating - 91,200 (شراء أصول ثابتة) - 130,905,832 (مشروعات تحت التنفيذ) = -1,350,724,902. Narrow-capex alternative (fixed-asset line only) = -1,219,819,070",
-    "definition_note": "تعريف capex الواسع: أصول ثابتة + مشروعات تحت التنفيذ + غير ملموسة. القراءة الضيقة (أصول ثابتة بس) = −١٬٢١٩٬٨١٩٬٠٧٠",
-    "numerator_label": "صافي التدفقات التشغيلية بعد الضريبة − الفوائد المضافة في التشغيل − مدفوعات الأصول الثابتة − مشروعات تحت التنفيذ",
-    "value": -1350724902.0
+    "build_note": "DEFINITION CHANGE, applied uniformly (2 Jan 2027, cash flow file p.9): operating flow less capex, as for every other record. The old figure also deducted the accrual finance cost added back inside operating, which this definition does not contain; the page pays its interest in financing and that is not deducted either. Components recorded beside this note.",
+    "definition_note": "التعريف المطبّق على الكل: صافي التدفقات التشغيلية ناقص capex. الفوايد المضافة في التشغيل مش متخصومة تاني؛ المدفوع فعلًا ١٬٨٨٧٬٣٣٨ في التمويل وبرضه مش متخصوم.",
+    "numerator_label": "صافي التدفقات التشغيلية بعد الضريبة − مدفوعات الأصول الثابتة − مشروعات تحت التنفيذ",
+    "value": -1310904171,
+    "ocf": -1179907139,
+    "capex": 130997032
    }
   },
   "language": "ar",
@@ -1577,10 +1581,12 @@
    "prior": null,
    "reason_ar": "",
    "value": {
-    "build_note": "printed operating section deducts dividends paid 1,535,765; the convention names tax, interest and employee distributions only, so the dividend is added back and named here. -599,177 + 1,535,765 - 1,322,674 = -386,086",
-    "definition_note": "أي خصم مش مسمّى في الاتفاقية مش بيتخصم: توزيعات ١٬٥٣٥٬٧٦٥ مضافة ومسمّاة جنب الرقم، مش متخصومة",
-    "numerator_label": "صافي التدفقات التشغيلية − مدفوعات الأصول الثابتة؛ التوزيعات النقدية مش متخصومة ومسمّاة جنب الرقم",
-    "value": -386086.0
+    "build_note": "VALUE CORRECTION (2 Jan 2027, read from the statement, cash flow file p.8): the stored figure was built from three components that appear nowhere in the cited document. The page prints the operating flow and the capex recorded beside this note, and the figure here is their difference. Unit moves to USD because the page prints whole dollars, not millions.",
+    "definition_note": "الرقم من الصفحة نفسها: التدفق التشغيلي المطبوع ناقص مدفوعات الأصول الثابتة. الأرقام بالدولار زي ما الصفحة بتطبعها.",
+    "numerator_label": "صافي التدفقات التشغيلية − مدفوعات الأصول الثابتة",
+    "value": -483395,
+    "ocf": 1679176,
+    "capex": 2162571
    }
   },
   "language": "ar",
@@ -1603,7 +1609,7 @@
   "statement_date": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/CFGH.CA/financial_statement/2026-12-06_299124_1.pdf",
   "status": "computed",
-  "unit": "US$ million",
+  "unit": "USD",
   "unit_source": "read from the statement header (دولار أمريكي)",
   "warning_ar": "",
   "period_months_source": "unrecorded"
@@ -2294,10 +2300,12 @@
    "prior": null,
    "reason_ar": "",
    "value": {
-    "build_note": "this statement adds finance cost back inside operating activities and pays it in financing; per main's ruling the interest is deducted before capex, and all three figures are named",
-    "definition_note": "تكلفة التمويل مسددة في أنشطة التمويل، وبتتخصم قبل capex حسب قرار التدفق الحر",
-    "numerator_label": "صافي التدفقات التشغيلية − تكلفة التمويل المدفوعة (مسددة في التمويل) − مدفوعات الأصول الثابتة",
-    "value": 2077484732.0
+    "build_note": "DEFINITION CHANGE, applied uniformly (2 Jan 2027, cash flow file p.8): operating flow less capex, as for every other record. The old figure also deducted the cash finance cost paid in financing, which this definition does not contain. Same document, same page, no misread corrected. Unit was null; the statement is in EGP.",
+    "definition_note": "التعريف المطبّق على الكل: صافي التدفقات التشغيلية ناقص capex. تكلفة التمويل بتتدفع في أنشطة التمويل فمش داخلة في التعريف، والتعريف القديم كان بيخصمها.",
+    "numerator_label": "صافي التدفقات التشغيلية − مدفوعات الأصول الثابتة",
+    "value": 3579405528,
+    "ocf": 3609497985,
+    "capex": 30092457
    }
   },
   "fiscal_year_end": "2026-12-31",
@@ -2319,7 +2327,8 @@
   "statement_date": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/ELEC.CA/financial_statement/2026-11-19_298280_2.pdf",
   "status": "computed",
-  "period_months_source": "unrecorded"
+  "period_months_source": "unrecorded",
+  "unit": "EGP"
  },
  "ELKA": {
   "basis": "consolidated",
