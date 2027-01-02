@@ -390,7 +390,7 @@
    "معناها: الشركة خسرت ١٫٠١ مليون في ٩ شهور (إيرادات ٦٫٤٣ مليون ومصروفات إدارية ٧٫١٦ مليون)، ومفيش سطر أرباح تشغيل مطبوع فالتشغيل اتحسب من بنود القائمة: مجمل ٢٫٧٩ + إيرادات أخرى ٠٫٢٣ − إدارية ٧٫١٦ = سالب ٤٫١٤ مليون",
    "بتأثر على: التدفق الحر سالب ٤٥٫٣ مليون = كاش التشغيل سالب ٣٩٫٦ ناقص ٥٫٧ استثمارات؛ وأعمال تحت التنفيذ ١١٦٫٧ مليون جوه كاش التشغيل المطبوع، فلو اتحسبت إنفاق رأسمالي بتتضاف لكاش التشغيل الأول وبتتخصم تاني، والناتج نفسه سالب ٤٥٫٣ مليون مش ١٦١٫٨",
    "مقارنة بـ: نفس الفترة من ٢٠٢٥ كانت خسارة قبل الضريبة ٤٫٧٤ مليون وتدفق حر سالب ٢٫٩ مليون، والنقدية قفلت ٨٫١ مليون بعد ما دخل ٥٠ مليون زيادة رأس مال",
-   "ملاحظة: القوائم منفردة مش مجمعة؛ لو دخلنا الإيرادات الأخرى بس يبقى التشغيل سالب ٤٫١٤ مليون، ولو دخلنا الإيرادات التمويلية كمان يبقى سالب ١٫٠١ مليون - والنسبة محسوبة على الأول: سالب ٢٫٧٨٪ على رأس مال مستخدم ١٤٩٫٣ مليون"
+   "ملاحظة: القوائم منفردة مش مجمعة؛ لو دخلنا الإيرادات الأخرى بس يبقى التشغيل سالب ٤٫١٤ مليون، ولو دخلنا الإيرادات التمويلية كمان يبقى سالب ١٫٠١ مليون - والنسبة محسوبة على الأول: سالب ٣٫٣٢٪ على متوسط رأس مال مستخدم ١٢٤٫٨ مليون (ختامي ١٤٩٫٣ وافتتاحي ١٠٠٫٣)"
   ],
   "fcf": {
    "capex": 5709375,
@@ -409,22 +409,30 @@
   "period_months": 9,
   "read_by": "page images (pages 4-8: balance sheet, income, comprehensive income, equity, cash flow; page 8 upright, the rest rotated 90deg)",
   "roce": {
-   "base": 149290746.0,
-   "base_label": "إجمالي الأصول ٣٤٥٬٣٧١٬٩٢٠ − الالتزامات المتداولة ١٩٦٬٠٨١٬١٧٤",
+   "base": 124795802.0,
+   "base_label": "متوسط رأس المال المستخدم = (ختامي ٣٠ سبتمبر ٢٠٢٦: ١٤٩٬٢٩٠٬٧٤٦ + افتتاحي ٣١ ديسمبر ٢٠٢٥: ١٠٠٬٣٠٠٬٨٥٨) ÷ ٢ = ١٢٤٬٧٩٥٬٨٠٢",
    "definition_note_ar": "التشغيل خسران: المصروفات الإدارية ٧٫١٦ مليون أكتر من ضعف مجمل الربح ٢٫٧٩ مليون، وإيرادات التمويل ٣٫١٣ مليون هي اللي بترفع النتيجة من خسارة تشغيل ٤٫١٤ مليون لخسارة قبل الضريبة ١٫٠١ مليون. السجل القديم كان رافض الكود لأن تعريف التشغيل طلع ٣ أرقام؛ بعد قراءة كل سطر مطبوع التعريف واحد.",
    "numerator": -4143218.0,
    "numerator_label": "ربح تشغيلي مبني: مجمل ٢٬٧٨٧٬٧٣٥ + إيرادات أخرى ٢٣٣٬٢٠٠ − إدارية ٧٬١٦٤٬١٥٣ (مفيش سطر تشغيل مطبوع، وإيرادات التمويل تحت التشغيل فمستبعدة)",
    "prior": null,
    "statement_date": "2026-12-09",
    "statement_source": "https://foudalens.com/disclosures/AIFI.CA/financial_statement/2026-12-09_299275_1.pdf",
-   "value": -2.78
+   "value": -3.32,
+   "base_closing": 149290746.0,
+   "value_closing": -2.7752,
+   "basis_of_base": "average",
+   "comparative_date": "2025-12-31",
+   "corrected_at": "2027-01-02",
+   "comparative_note": "the comparative balance-sheet column is 31 December 2025, the opening of a period beginning 1 January 2026, so an average capital employed exists: closing 149,290,746 (total assets 345,371,920 less current liabilities 196,081,174 at 30 September 2026) and opening 100,300,858 (total assets 224,408,239 less total current liabilities at 31 December 2025, which the second route below confirms), mean 124,795,802. The opening checks by a second route: total equity 41,514,364 plus non-current liabilities 58,786,494 = 100,300,858 exactly.",
+   "basis_of_base_note": "average capital employed, 124,795,802: opening 100,300,858 at 31 December 2025 and closing 149,290,746 at 30 September 2026, both from the same filing, and both verified two ways (assets less current liabilities, and equity plus non-current liabilities). The average is legitimate because the period is calendar-aligned - nine months ending 30 September 2026 opens on 1 January 2026, so the comparative column is the period's own opening. On the closing base alone the ratio is -2.7752 percent, kept in value_closing beside it (main, 2 January 2027).",
+   "note_ar": "الأساس متوسط: الفترة ٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦ بتبدأ ١ يناير ٢٠٢٦، فعمود المقارنة ٣١ ديسمبر ٢٠٢٥ هو افتتاح الفترة. الختامي ١٤٩٬٢٩٠٬٧٤٦ والافتتاحي ١٠٠٬٣٠٠٬٨٥٨ ومتوسطهم ١٢٤٬٧٩٥٬٨٠٢، والاتنين بيتأكدوا بطريقتين: أصول ناقص التزامات متداولة، وحقوق ملكية زائد التزامات غير متداولة. الأساس الختامي وحده بيدي سالب ٢٫٧٧٥٢٪ ومحفوظ في value_closing جنب الرقم."
   },
   "statement_date": "2026-12-09",
   "statement_source": "https://foudalens.com/disclosures/AIFI.CA/financial_statement/2026-12-09_299275_1.pdf",
   "status": "computed",
   "unit": "EGP",
   "unit_source": "the statement header names جنيه مصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 149290746.0, which in millions would be 149290746000000 pounds - settled 2 January 2027 by main's ruling that the label is what is wrong, not the figure. Previous unit_source: read from the statement header (جنيه مصرى); served in millions of EGP",
-  "warning_ar": "شركة خاسرة والقوائم منفردة؛ التشغيل مبني من بنود القائمة (مفيش سطر أرباح تشغيل مطبوع) والعائد على رأس المال سالب ٢٫٧٨٪، والتدفق الحر سالب",
+  "warning_ar": "شركة خاسرة والقوائم منفردة؛ التشغيل مبني من بنود القائمة (مفيش سطر أرباح تشغيل مطبوع) والعائد على رأس المال سالب ٣٫٣٢٪، والتدفق الحر سالب",
   "period_note": "settled 1 January 2027 from the document, not from the page: the title page of https://foudalens.com/disclosures/AIFI.CA/financial_statement/2026-12-09_299275_1.pdf reads «القوائم المالية المستقلة عن التسعة أشهر المنتهية في ٣٠ سبتمبر ٢٠٢٦ وتقرير الفحص المحدود», so the statements are standalone and cover NINE months to 30 September 2026. The record is right on both; the page is the wrong side and still names six months to 30 June 2026 with six-month figures (revenue 5.79m, net 0.243m against the record's 6.43m and 1.01m loss), which is the earlier H1 filing it was built from. The page owes a rebuild from the newer document; the label is not to be swapped on its own.",
   "source": {
    "period_open": {
