@@ -227,5 +227,18 @@ t('the hook is called before the first return in PBCard', _hook > 0 && (_ret < 0
   t('the page is rtl, so start means the right edge', /<html[^>]*dir="rtl"/.test(html), html.slice(0, 60));
 }
 
+// ONE WORD BESIDE THE RATIO (main, 2 January 2027). A ratio on average capital employed and a ratio on closing capital
+// employed print identically, so a reader comparing two cards compares bases without knowing. The card names the basis
+// in one word when the record states it, and stays silent when it does not - an invented label is worse than silence.
+{
+  const withAvg = { ...ADCI, roce: { ...ADCI.roce, basis_of_base: 'average capital employed: comparative is the opening' } };
+  const withClose = { ...ADCI, roce: { ...ADCI.roce, basis_of_base: 'closing capital employed as printed' } };
+  const none = { ...ADCI, roce: { ...ADCI.roce } };
+  const m = (r: any) => renderToStaticMarkup(React.createElement(CapitalReturns, { rec: r, code: 'ADCI' } as any));
+  t('a record on an average base says متوسط beside the ratio', m(withAvg).includes('data-basis-of-base="متوسط"'), m(withAvg).match(/data-basis-of-base="[^"]*"/g));
+  t('a record on a closing base says ختامي', m(withClose).includes('data-basis-of-base="ختامي"'), m(withClose).match(/data-basis-of-base="[^"]*"/g));
+  t('a record that names no basis prints no word at all', !m(none).includes('data-basis-of-base'), m(none).match(/data-basis-of-base="[^"]*"/g));
+}
+
 console.log(fails ? 'FAILURES: ' + fails : 'ALL PASS');
 process.exit(fails ? 1 : 0);

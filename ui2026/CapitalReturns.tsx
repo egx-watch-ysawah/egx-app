@@ -440,6 +440,17 @@ export function CapitalReturns({ code, rec }: { code: string; rec: CapRec | null
               <>
                 <Chip bad={typeof capital.value === 'number' && capital.value < 0}><Num>{pct(capital.value as number)}</Num></Chip>
                 {priorShown ? <Chip muted>قبل <Num>{pct((capital as any).prior as number)}</Num></Chip> : null}
+                {/* ONE WORD BESIDE THE RATIO, BECAUSE TWO RATIOS ON DIFFERENT BASES ARE NOT COMPARABLE (main, 2 January
+                    2027): a record whose capital employed is the average of the opening and the closing and one whose
+                    base is the closing alone print the same way, and a reader comparing 53.1 with 22.51 has no way to
+                    know. The rule for which is mechanical - average where the comparative column is the period's
+                    opening, closing where it is not - and the word is the whole of what a reader needs. No word when the
+                    record names no basis: an invented label is worse than the silence it replaces. */}
+                {(() => {
+                  const b = String(((rec as any).roce || {}).basis_of_base || '').toLowerCase();
+                  const w = /average|متوسط/.test(b) ? 'متوسط' : /closing|ختام/.test(b) ? 'ختامي' : '';
+                  return w ? <span className="cr-chip cr-muted" data-basis-of-base={w}>{w}</span> : null;
+                })()}
               </>
             )}
           </div>

@@ -5672,7 +5672,11 @@
   "roce": {
    "value": 22.51,
    "reason_ar": "",
-   "base": 55428243228.0
+   "base": 55428243228,
+   "numerator": 12479525591,
+   "basis_of_base": "average capital employed: the comparative column is 31 December 2025, which is the opening of a period beginning 1 January 2026, so an average of the opening and the closing exists. The closing-only figure is 55,069,076,338 and would give 22.66; the record keeps the average because the comparative is the opening (main, 2 January 2027).",
+   "note_ar": "الأساس متوسط: عمود المقارنة ٣١ ديسمبر ٢٠٢٥ وهو بداية الفترة اللي بتبدأ ١ يناير ٢٠٢٦، فالمتوسط موجود. الأساس الختامي وحده بيدي ٢٢.٦٦، والسجل بيمسك المتوسط لأنه الأساس اللي عمود المقارنة بيسمح بيه.",
+   "corrected_at": "2027-01-02"
   },
   "fcf": {
    "value": 6167890305,
@@ -5691,7 +5695,10 @@
    "new_url": "https://foudalens.com/disclosures/MFPC.CA/financial_statement/2026-11-16_297993_1.pdf",
    "new_http": "200",
    "why": "the previous citation returned 404 when checked on 2 January 2027; the live address was already recorded in fairvalue/statement_addresses.json as the mirror of EGX disclosure 297993 published 2026-11-16, so the record now points at it. The reader manifest r3 still carries the old URL and should be re-cut by whoever owns it."
-  }
+  },
+  "basis": "single set",
+  "basis_source": "reader 2, five places checked 2 January 2027",
+  "basis_note": "the filing names no perimeter anywhere: cover p1, statement of financial position header p4, profit or loss header p5, cash flow header p8 and the notes header carry neither المجمعة nor المستقلة. Read at 400dpi; the absence of a non-controlling-interest line was NOT used as evidence. One set, no perimeter named."
  },
  "CIRA": {
   "status": "computed",
