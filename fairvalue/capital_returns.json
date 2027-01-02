@@ -4173,11 +4173,15 @@
   "statement_date": "2026-09-30",
   "basis": "consolidated",
   "roce": {
-   "value": 29.2,
+   "value": 31.98,
    "reason_ar": "",
    "numerator": 3617408493,
-   "base": 12378837344,
-   "prior": 24.1
+   "base": 11309734751,
+   "prior": 24.1,
+   "base_opening": 10240731358,
+   "base_closing": 12378738144,
+   "comparative_date": "2025-12-31",
+   "base_basis_note": "average capital employed: opening 10,240,731,358 and closing 12,378,738,144, read from the Interim Consolidated Statement of Financial Position, PDF page 5 of 63, header as printed «Note No. | 30/9/2026 | 31/12/2025»; total assets 22,282,217,146 less current liabilities 9,903,479,002, cross-footed against equity plus liabilities. THE STORED BASE AND THE PREVIOUS NOTE BOTH DISAGREED WITH THE PRINTED STATEMENT: the stored base was 12,378,737,344, which is 800 below the printed closing figure, and the note said 12,378,837,344, which is 100,000 above it - there is no 100,000 in either column of that page. Both are replaced by the printed 12,378,738,144."
   },
   "fcf": {
    "value": 112083144,
