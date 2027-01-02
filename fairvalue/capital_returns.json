@@ -67,7 +67,8 @@
   "status": "computed",
   "unit": "EGP",
   "unit_source": "read from the statement header",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months_source": "unrecorded"
  },
  "ACAMD": {
   "basis": "standalone",
@@ -220,7 +221,8 @@
      "مقارنة (العائد): ٩٫٣٪ لنفس الفترة من السنة اللي فاتت"
     ]
    }
-  }
+  },
+  "period_months_source": "unrecorded"
  },
  "ADIB": {
   "basis": "consolidated",
@@ -282,7 +284,8 @@
   "unit": "EGP",
   "unit_source": "the statement header names جنيه مصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 689263714, which in millions would be 689263714000000 pounds - settled 2 January 2027 by main's ruling that the label is what is wrong, not the figure. Previous unit_source: set from the batch-one working file (million EGP unless the entry says otherwise); header not re-checked when the served file was built",
   "warning_ar": "",
-  "unit_previous": "millions EGP"
+  "unit_previous": "millions EGP",
+  "period_months_source": "unrecorded"
  },
  "ADRI": {
   "basis": "standalone",
@@ -353,7 +356,8 @@
   "status": "refused",
   "unit": "thousands EGP",
   "unit_source": "set from the scale of the figures on the page",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months_source": "unrecorded"
  },
  "AIDC": {
   "basis": "standalone",
@@ -430,7 +434,8 @@
     "opened_at": "2027-01-01"
    }
   },
-  "unit_previous": "millions EGP"
+  "unit_previous": "millions EGP",
+  "period_months_source": "unrecorded"
  },
  "AIH": {
   "basis": "consolidated",
@@ -465,7 +470,8 @@
   "status": "computed",
   "unit": "millions EGP",
   "unit_source": "read from the statement header (جنيه مصرى); served in millions of EGP",
-  "warning_ar": "شركة خسرانة تشغيليا؛ مجمل الربح سالب والتدفق الحر الموجب جاي من تحصيل محفظة التأجير والتخصيم مش من ربح، والعائد سالب ٣٦٪"
+  "warning_ar": "شركة خسرانة تشغيليا؛ مجمل الربح سالب والتدفق الحر الموجب جاي من تحصيل محفظة التأجير والتخصيم مش من ربح، والعائد سالب ٣٦٪",
+  "period_months_source": "unrecorded"
  },
  "ALCN": {
   "basis": "standalone",
@@ -519,7 +525,8 @@
    "why_ar": "الجودة عدّت (٤٧٫٩٦٪ مقابل ١١٫٢٥٪ وتدفق حر موجب)، بس مفيش نطاق سعر نحكم بيه، فالقرار استنى"
   },
   "verdict_rule_ar": "الحكم مبيبقاش أقوى من الدليل: الجودة تفشل = متدخلش مهما كان النطاق. الجودة تعدّي والسعر برّه النطاق بثقة متوسطة أو أعلى = متدخلش. الجودة تعدّي والسعر برّه النطاق بثقة ضعيفة = استنى و«النطاق ضعيف» مطبوع. الجودة تعدّي والسعر جوه النطاق = ادخل. الجودة تعدّي ومفيش نطاق = استنى.",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months_source": "unrecorded"
  },
  "ALUM": {
   "basis": "standalone",
@@ -587,7 +594,8 @@
    "recommend": "لأ",
    "why_ar": "العائد ٦٫١١٪ أقل من العتبة (١١٫٢٥٪ لتسعة شهور)، ومفيش تدفق حر محسوب"
   },
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months_source": "unrecorded"
  },
  "AMES": {
   "basis": "standalone",
@@ -612,7 +620,8 @@
   },
   "statement_date": "2026-08-13",
   "statement_source": "https://foudalens.com/disclosures/AMES.CA/financial_statement/2026-08-13_292979_1.pdf",
-  "status": "computed"
+  "status": "computed",
+  "period_months_source": "unrecorded"
  },
  "AMIA": {
   "basis": "consolidated",
@@ -657,7 +666,8 @@
   "status": "computed",
   "unit": "EGP",
   "unit_source": "set from the scale of the figures on the page",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months_source": "unrecorded"
  },
  "AMII": {
   "basis": "standalone",
@@ -702,7 +712,8 @@
     "opened_at": "2027-01-01"
    }
   },
-  "period_months_previous": 9
+  "period_months_previous": 9,
+  "period_months_source": "unrecorded"
  },
  "AMOC": {
   "basis": "consolidated",
@@ -741,7 +752,8 @@
   "status": "computed",
   "unit": "EGP",
   "unit_source": "read from the statement header",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months_source": "unrecorded"
  },
  "AMPI": {
   "basis": "standalone",
@@ -777,7 +789,8 @@
   "status": "computed",
   "unit": "EGP",
   "unit_source": "read from the statement header",
-  "warning_ar": "تقرير المحاسب القانوني فيه تحفظ على استمرارية الشركة: الخسائر المتراكمة ٢٧٬٠٢٢٬١٦٥ جنيه، والالتزامات المتداولة تزيد على الأصول المتداولة بـ ٥٬٢٣٩٬١١٨ جنيه، والمراجعة ماوصلتهاش خطة التعافي ولا إقرارات الإدارة المكتوبة؛ الجمعية العامة غير العادية وافقت على الاستمرار في ١٣ أغسطس ٢٠٢٦"
+  "warning_ar": "تقرير المحاسب القانوني فيه تحفظ على استمرارية الشركة: الخسائر المتراكمة ٢٧٬٠٢٢٬١٦٥ جنيه، والالتزامات المتداولة تزيد على الأصول المتداولة بـ ٥٬٢٣٩٬١١٨ جنيه، والمراجعة ماوصلتهاش خطة التعافي ولا إقرارات الإدارة المكتوبة؛ الجمعية العامة غير العادية وافقت على الاستمرار في ١٣ أغسطس ٢٠٢٦",
+  "period_months_source": "unrecorded"
  },
  "ARCC": {
   "basis": "consolidated",
@@ -891,7 +904,8 @@
     "state": "open",
     "opened_at": "2027-01-01"
    }
-  }
+  },
+  "period_months_source": "unrecorded"
  },
  "ATLC": {
   "basis": "consolidated",
@@ -987,7 +1001,8 @@
   "unit": "EGP",
   "unit_source": "the statement header names جنيه مصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 1187486936.73, which in millions would be 1187486936730000 pounds - settled 2 January 2027 by main's ruling that the label is what is wrong, not the figure. Previous unit_source: read from the statement header (القيمة بالجنيه); served in millions of EGP",
   "warning_ar": "أرقام ثلاثة شهور منتهية ٣٠ سبتمبر ٢٠٢٦ (قائمة منفردة) ومش معدّلة سنوي - العائد ١٢٫٧٪ على الربع زي ما هو",
-  "unit_previous": "millions EGP"
+  "unit_previous": "millions EGP",
+  "period_months_source": "unrecorded"
  },
  "BIGP": {
   "basis": "consolidated",
@@ -1080,7 +1095,8 @@
   "unit": "EGP",
   "unit_source": "the statement header names جنيه مصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 2196364704.0, which in millions would be 2196364704000000 pounds - settled 2 January 2027 by main's ruling that the label is what is wrong, not the figure. Previous unit_source: read from the statement header (amounts in EGP, English translation from Arabic); served in millions of EGP",
   "warning_ar": "ستة شهور مش تسعة ومفيش معدّل سنوي؛ التدفق الحر سالب كبير بسبب تحويلات لأطراف ذات علاقة وقرض مقابلها",
-  "unit_previous": "millions EGP"
+  "unit_previous": "millions EGP",
+  "period_months_source": "unrecorded"
  },
  "BONY": {
   "basis": "consolidated",
@@ -1136,7 +1152,8 @@
    "typed_from": "the word was typed on roce 10.8% quoted in its own why_ar; the roce block carries no value",
    "why_ar": "العائد ١٠٫٨٪ أقل من العتبة، ومن الـ١٬٨٠٨٫٣ مليون أرباح تشغيل ١٬٣٨٦٫٨ إعادة تقييم عقار فالتشغيل لوحده ٢٫٥٪، رغم إن التدفق الحر موجب ٢٤١٫٣ مليون"
   },
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months_source": "unrecorded"
  },
  "BQDC": {
   "basis": "consolidated",
@@ -1229,7 +1246,8 @@
   "status": "computed",
   "unit": "EGP",
   "unit_source": "read from the statement header (جميع المبالغ بالجنيه المصري)",
-  "warning_ar": "٦٢٪ من ربح التشغيل إيرادات تشغيلية أخرى، والعائد نزل ٤٫٨ نقطة، والكاش الجاي من تحصيل مدينين مش من نمو النشاط"
+  "warning_ar": "٦٢٪ من ربح التشغيل إيرادات تشغيلية أخرى، والعائد نزل ٤٫٨ نقطة، والكاش الجاي من تحصيل مدينين مش من نمو النشاط",
+  "period_months_source": "unrecorded"
  },
  "CANA": {
   "basis": "standalone",
@@ -1316,7 +1334,8 @@
    "prior_basis": "standalone",
    "correction_note": "the earlier consolidated -> standalone correction was written from the record's value rather than from the page; both page fields state the positive form",
    "read_at": "2027-01-01"
-  }
+  },
+  "period_months_source": "unrecorded"
  },
  "CCRS": {
   "basis": "standalone",
@@ -1359,7 +1378,8 @@
   "status": "computed",
   "unit": "EGP",
   "unit_source": "read from the statement header",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months_source": "unrecorded"
  },
  "CEFM": {
   "basis": "standalone",
@@ -1402,7 +1422,9 @@
     "opened_at": "2027-01-01"
    }
   },
-  "status": "computed"
+  "status": "computed",
+  "period_months": 3,
+  "period_months_source": "derived from the period string"
  },
  "CERA": {
   "basis": "standalone",
@@ -1468,7 +1490,8 @@
   "status": "computed",
   "unit": "US$ million",
   "unit_source": "read from the statement header (دولار أمريكي)",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months_source": "unrecorded"
  },
  "CICH": {
   "basis": "consolidated",
@@ -1533,7 +1556,8 @@
   "unit": "thousands EGP",
   "unit_source": "read from the statement header (All amounts are in thousand Egyptian pounds)",
   "verdict_withheld_ar": "النسبة مطبوعة من غير حكم: العتبة ١٥٪ مكتوبة للعائد على رأس المال المستخدم، ومفيش عتبة متعرّفة للعائد على حقوق الملكية",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months_source": "unrecorded"
  },
  "CLHO": {
   "basis": "consolidated",
@@ -1567,7 +1591,8 @@
     "state": "open",
     "opened_at": "2027-01-01"
    }
-  }
+  },
+  "period_months_source": "unrecorded"
  },
  "CNFN": {
   "basis": "consolidated",
@@ -1838,7 +1863,8 @@
   "status": "computed",
   "unit": "EGP",
   "unit_source": "read from the statement header (جنيه مصري)",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months_source": "unrecorded"
  },
  "DTPP": {
   "basis": "standalone",
@@ -2141,7 +2167,8 @@
   },
   "statement_date": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/ELEC.CA/financial_statement/2026-11-19_298280_2.pdf",
-  "status": "computed"
+  "status": "computed",
+  "period_months_source": "unrecorded"
  },
  "ELKA": {
   "basis": "consolidated",
@@ -2178,7 +2205,8 @@
   "status": "computed",
   "unit": "EGP",
   "unit_source": "read from the statement header (amounts in EGP, English translation section of the filing)",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months_source": "unrecorded"
  },
  "ELSH": {
   "basis": "standalone",
@@ -2273,7 +2301,8 @@
   "status": "computed",
   "unit": "thousands EGP",
   "unit_source": "read from the statement header (amounts in L.E. (000) on the face of the balance sheet and income statement)",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months_source": "unrecorded"
  },
  "ETRS": {
   "basis": "consolidated",
@@ -2342,7 +2371,8 @@
   },
   "statement_date": "2026-11-25",
   "statement_source": "https://foudalens.com/disclosures/GDWA.CA/financial_statement/2026-11-25_298568_3.pdf",
-  "status": "computed"
+  "status": "computed",
+  "period_months_source": "unrecorded"
  },
  "HRHO": {
   "basis": "consolidated",
@@ -2387,7 +2417,8 @@
   "unit": "EGP",
   "unit_source": "the statement header names بالجنيه المصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 37558564, which in millions would be 37558564000000 pounds. Found by test_unit_against_magnitude on 2 January 2027. Previous unit_source: read from the statement header (بالجنيه المصرى); served in millions of EGP",
   "warning_ar": "",
-  "unit_previous": "millions EGP"
+  "unit_previous": "millions EGP",
+  "period_months_source": "unrecorded"
  },
  "MASR": {
   "basis": "consolidated",
@@ -2426,7 +2457,8 @@
   "unit": "EGP",
   "unit_source": "the statement header names جنيه مصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 17531211461, which in millions would be 17531211461000000 pounds - settled 2 January 2027 by main's ruling that the label is what is wrong, not the figure. Previous unit_source: set from the batch-one working file (million EGP unless the entry says otherwise); header not re-checked when the served file was built",
   "warning_ar": "",
-  "unit_previous": "millions EGP"
+  "unit_previous": "millions EGP",
+  "period_months_source": "unrecorded"
  },
  "MCQE": {
   "basis": "consolidated",
@@ -2474,7 +2506,8 @@
    "why_ar": "الجودة عدّت (٤٨٫٩٨٪ مقابل ١١٫٢٥٪)، والسعر ١٦٨٫٧٩ جوه النطاق ١٤٩٫٥٣–٢٠٤٫٠٨"
   },
   "verdict_rule_ar": "الحكم مبيبقاش أقوى من الدليل: الجودة تفشل = متدخلش مهما كان النطاق. الجودة تعدّي والسعر برّه النطاق بثقة متوسطة أو أعلى = متدخلش. الجودة تعدّي والسعر برّه النطاق بثقة ضعيفة = استنى و«النطاق ضعيف» مطبوع. الجودة تعدّي والسعر جوه النطاق = ادخل. الجودة تعدّي ومفيش نطاق = استنى.",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months_source": "unrecorded"
  },
  "OCDI": {
   "basis": "consolidated",
@@ -2563,7 +2596,8 @@
   "unit": "EGP",
   "unit_source": "the statement header names جنيه مصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 40983468036, which in millions would be 40983468036000000 pounds - settled 2 January 2027 by main's ruling that the label is what is wrong, not the figure. Previous unit_source: read from the statement header (بالجنيه المصرى); served in millions of EGP",
   "warning_ar": "",
-  "unit_previous": "millions EGP"
+  "unit_previous": "millions EGP",
+  "period_months_source": "unrecorded"
  },
  "PHAR": {
   "basis": "consolidated",
@@ -2591,7 +2625,8 @@
   },
   "statement_date": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/PHAR.CA/financial_statement/2026-11-15_297626_2.pdf",
-  "status": "computed"
+  "status": "computed",
+  "period_months_source": "unrecorded"
  },
  "POUL": {
   "basis": "consolidated",
@@ -2635,7 +2670,8 @@
   },
   "statement_date": "2026-10-11",
   "statement_source": "https://foudalens.com/disclosures/QNBE.CA/financial_statement/2026-10-11_295732_2.pdf",
-  "status": "held_assets_unverified"
+  "status": "held_assets_unverified",
+  "period_months_source": "unrecorded"
  },
  "ROTO": {
   "basis": "consolidated",
@@ -2660,7 +2696,8 @@
   },
   "statement_date": "2026-11-30",
   "statement_source": "https://foudalens.com/disclosures/ROTO.CA/financial_statement/2026-11-30_298773_1.pdf",
-  "status": "fcf_only"
+  "status": "fcf_only",
+  "period_months_source": "unrecorded"
  },
  "SAUD": {
   "basis": "consolidated",
@@ -2680,7 +2717,8 @@
   "statement_date": "2026-11-15",
   "statement_source": "https://www.albaraka.com.eg/media/vrpm52tq/condensedconsolidatedinterimfinancialstatementsat30september2026.pdf",
   "status": "computed",
-  "statement_source_note": "the host refuses a plain fetch from our machines - curl gets no HTTP status at all, not a 4xx or a timeout - and serves the file to a browser: opened 1 January 2027 in the app's browser, application/pdf, 46 pages, cover reads Al Baraka Bank Egypt S.A.E, condensed consolidated interim financial statements for the period ended 30 September 2026, together with the limited review report (PwC and UHY United). A fetch failure on this host is not evidence that the document is absent, and the next person should open it in a browser rather than conclude the link is dead. The cover is checked; the cash-flow page is not read yet."
+  "statement_source_note": "the host refuses a plain fetch from our machines - curl gets no HTTP status at all, not a 4xx or a timeout - and serves the file to a browser: opened 1 January 2027 in the app's browser, application/pdf, 46 pages, cover reads Al Baraka Bank Egypt S.A.E, condensed consolidated interim financial statements for the period ended 30 September 2026, together with the limited review report (PwC and UHY United). A fetch failure on this host is not evidence that the document is absent, and the next person should open it in a browser rather than conclude the link is dead. The cover is checked; the cash-flow page is not read yet.",
+  "period_months_source": "unrecorded"
  },
  "SCTS": {
   "basis": "consolidated",
@@ -2746,7 +2784,8 @@
    "why_ar": "الجودة عدّت (١٤٫٤٧٪ مقابل ١١٫٢٥٪)، والسعر ١٩٫٦ فوق النطاق ٦٫٠١–١٣٫٥ بـ٤٥٪، والنطاق ثقته ضعيفة جدًا — الفرق الكبير هو اللي بيحمل الكلمة"
   },
   "verdict_rule_ar": "الحكم مبيبقاش أقوى من الدليل: الجودة تفشل = متدخلش مهما كان النطاق. الجودة تعدّي والسعر برّه النطاق بثقة متوسطة أو أعلى = متدخلش. الجودة تعدّي والسعر برّه النطاق بثقة ضعيفة = استنى و«النطاق ضعيف» مطبوع. الجودة تعدّي والسعر جوه النطاق = ادخل. الجودة تعدّي ومفيش نطاق = استنى.",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months_source": "unrecorded"
  },
  "UNIP": {
   "basis": "consolidated",
@@ -2785,7 +2824,8 @@
   "unit": "EGP",
   "unit_source": "the statement header names جنيه مصرى and the figures are in pounds; the previous label (millions EGP) was contradicted by the record's own largest figure 600451379, which in millions would be 600451379000000 pounds - settled 2 January 2027 by main's ruling that the label is what is wrong, not the figure. Previous unit_source: read from the statement header (بالجنيه المصرى); served in millions of EGP",
   "warning_ar": "",
-  "unit_previous": "millions EGP"
+  "unit_previous": "millions EGP",
+  "period_months_source": "unrecorded"
  },
  "_source_rule": "A field that names a source must name a DOCUMENT: a disclosure URL with a date and an id, opened and read, or a sentence saying the document does not exist. Not a description of a document and not a path built from a template (reader2/pdfs/<CODE>.pdf). A path nobody opened reads as sourced in every consumer and is the same fault class as a share count derived from a typed nominal. Five rows were that shape on 30 Dec 2026 and were replaced with addresses opened and confirmed; CCRS's document opens but its text layer is broken OCR, so its period is the disclosure's title, not a line read off the document.",
  "EOSB": {
@@ -3013,7 +3053,8 @@
   },
   "basis": "standalone",
   "unit": "EGP",
-  "period_months": 9
+  "period_months": 9,
+  "period_months_source": "unrecorded"
  },
  "ISPH": {
   "status": "computed",
@@ -3058,7 +3099,8 @@
   },
   "basis": "consolidated",
   "unit": "EGP, as printed in every column heading",
-  "period_months": 9
+  "period_months": 9,
+  "period_months_source": "unrecorded"
  },
  "LCSW": {
   "status": "computed",
@@ -3165,7 +3207,8 @@
   },
   "basis": "consolidated",
   "unit": "EGP (جنيه مصرى), as printed in each column heading",
-  "period_months": 9
+  "period_months": 9,
+  "period_months_source": "unrecorded"
  },
  "PHTV": {
   "status": "computed",
@@ -3474,7 +3517,9 @@
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
   "basis": "standalone",
-  "prior_off_face": true
+  "prior_off_face": true,
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "EHDR": {
   "status": "computed",
@@ -3523,7 +3568,9 @@
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
   "basis": "single set",
-  "prior_off_face": true
+  "prior_off_face": true,
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "EPCO": {
   "status": "computed",
@@ -3568,7 +3615,9 @@
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
   "basis": "consolidated",
-  "prior_off_face": true
+  "prior_off_face": true,
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "FNAR": {
   "status": "computed",
@@ -3613,7 +3662,9 @@
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
   "basis": "standalone",
-  "prior_off_face": true
+  "prior_off_face": true,
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "GBCO": {
   "status": "computed",
@@ -3655,7 +3706,9 @@
   },
   "unit": "EGP thousands",
   "period_range": "2026-01-01/2026-09-30",
-  "basis": "consolidated"
+  "basis": "consolidated",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "GIHD": {
   "status": "computed",
@@ -3699,7 +3752,9 @@
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
-  "basis": "standalone"
+  "basis": "standalone",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "GRCA": {
   "status": "computed",
@@ -3742,7 +3797,9 @@
   "unit": "EGP",
   "period_range": "2026-04-01/2026-09-30",
   "basis": "mixed",
-  "prior_off_face": true
+  "prior_off_face": true,
+  "period_months": 6,
+  "period_months_source": "derived from the period string"
  },
  "HDBK": {
   "status": "computed",
@@ -3813,7 +3870,9 @@
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
   "basis": "consolidated",
-  "prior_off_face": true
+  "prior_off_face": true,
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "IEEC": {
   "status": "computed",
@@ -3857,7 +3916,9 @@
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
   "basis": "consolidated",
-  "prior_off_face": true
+  "prior_off_face": true,
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "ISMA": {
   "status": "computed",
@@ -3901,7 +3962,9 @@
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
-  "basis": "standalone"
+  "basis": "standalone",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "JUFO": {
   "status": "computed",
@@ -3941,7 +4004,9 @@
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
-  "prior_off_face": true
+  "prior_off_face": true,
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "KWIN": {
   "status": "computed",
@@ -3986,7 +4051,9 @@
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
   "basis": "consolidated",
-  "prior_off_face": true
+  "prior_off_face": true,
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "LUTS": {
   "status": "computed",
@@ -4031,7 +4098,9 @@
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
   "basis": "standalone",
-  "prior_off_face": true
+  "prior_off_face": true,
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "MBSC": {
   "status": "computed",
@@ -4076,7 +4145,9 @@
    "reason_ar": ""
   },
   "unit": "EGP",
-  "prior_off_face": true
+  "prior_off_face": true,
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "MEPA": {
   "status": "computed",
@@ -4120,7 +4191,9 @@
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
   "basis": "standalone",
-  "prior_off_face": true
+  "prior_off_face": true,
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "MHOT": {
   "status": "computed",
@@ -4154,7 +4227,9 @@
    "base": 4469773690
   },
   "period_range": "2026-07-01/2026-09-30",
-  "basis": "single set"
+  "basis": "single set",
+  "period_months": 3,
+  "period_months_source": "derived from the period string"
  },
  "SWDY": {
   "status": "computed",
@@ -4192,7 +4267,9 @@
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
-  "prior_off_face": true
+  "prior_off_face": true,
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "TMGH": {
   "status": "computed",
@@ -4232,7 +4309,9 @@
   },
   "unit": "EGP",
   "period_range": "2026-01-01/2026-09-30",
-  "prior_off_face": true
+  "prior_off_face": true,
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "CSAG": {
   "status": "computed",
@@ -4293,7 +4372,9 @@
   "basis": "single set",
   "basis_source": "statement title as recorded by the reader, quoted in basis_note",
   "basis_note": "the filing names no perimeter: the p.6 title reads «قائمة المركز المالي في ٢٠٢٦/٩/٣٠» with no المجمعة or المستقلة, and the notes sentence states none either (statement_reader_manifest_r3). Recorded as one set with no perimeter named, not as a perimeter that was chosen.",
-  "basis_set_at": "2027-01-02"
+  "basis_set_at": "2027-01-02",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "ENGC": {
   "status": "computed",
@@ -4346,7 +4427,9 @@
    "ocf": -175172654,
    "capex": 337528781
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "FTNS": {
   "status": "computed",
@@ -4401,7 +4484,9 @@
   "basis": "single set",
   "basis_source": "statement title as recorded by the reader, quoted in basis_note",
   "basis_note": "the filing names no perimeter: the title reads «قائمة المركز المالي في ٣٠ سبتمبر ٢٠٢٦» with no المجمعة or المستقلة, and the notes sentence states none either (statement_reader_manifest_r3).",
-  "basis_set_at": "2027-01-02"
+  "basis_set_at": "2027-01-02",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "GGCC": {
   "status": "computed",
@@ -4462,7 +4547,9 @@
    "ocf": -249804039,
    "capex": 15553551
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "GOUR": {
   "status": "computed",
@@ -4514,7 +4601,9 @@
    "ocf": 52366183,
    "capex": 15011430
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "GTWL": {
   "status": "computed",
@@ -4558,7 +4647,9 @@
    "ocf": 137355653,
    "capex": 50651379
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 6,
+  "period_months_source": "derived from period_ar"
  },
  "HELI": {
   "status": "computed",
@@ -4602,7 +4693,9 @@
    "ocf": -148867870,
    "capex": 91555767
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "ICID": {
   "status": "computed",
@@ -4656,7 +4749,9 @@
    "capex": 16715
   },
   "unit": "EGP",
-  "basis": "standalone"
+  "basis": "standalone",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "INEG": {
   "status": "computed",
@@ -4713,7 +4808,9 @@
    "capex": 0
   },
   "unit": "EGP",
-  "basis": "standalone"
+  "basis": "standalone",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "KORA": {
   "status": "computed",
@@ -4814,7 +4911,9 @@
    "capex": 14123242
   },
   "unit": "EGP",
-  "basis": "consolidated"
+  "basis": "consolidated",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "MAAL": {
   "status": "computed",
@@ -4864,7 +4963,9 @@
    "capex": 12285466
   },
   "unit": "EGP",
-  "basis": "consolidated"
+  "basis": "consolidated",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "MCRO": {
   "status": "computed",
@@ -4914,7 +5015,9 @@
    "capex": 61527491
   },
   "unit": "EGP",
-  "basis": "consolidated"
+  "basis": "consolidated",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "MICH": {
   "status": "computed",
@@ -4975,7 +5078,8 @@
   },
   "unit": "EGP thousands",
   "period_note": "settled 1 January 2027 from the document, not the page: the auditor's limited-review report on page 3 of 27 of https://foudalens.com/disclosures/MICH.CA/financial_statement/2026-11-15_297682_1.pdf states «...وقائمة الدخل وقائمة الدخل الشامل وكذا قائمتي التغير في حقوق الملكية والتدفقات النقدية عن الثلاثة أشهر المنتهية في ذلك التاريخ», so the income statement and the cash flows cover THREE months to 30 September 2026. The record had carried the 9M its page names, and the page was the wrong side.",
-  "basis": "standalone"
+  "basis": "standalone",
+  "period_months_source": "unrecorded"
  },
  "MPCI": {
   "status": "computed",
@@ -5029,7 +5133,8 @@
    "reason_ar": ""
   },
   "unit": "EGP",
-  "period_months": 9
+  "period_months": 9,
+  "period_months_source": "unrecorded"
  },
  "MTIE": {
   "status": "computed",
@@ -5082,7 +5187,9 @@
    "ocf": 790585832,
    "capex": 67809272
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "OBRI": {
   "status": "computed",
@@ -5138,7 +5245,9 @@
    "prior": null,
    "reason_ar": ""
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "OIH": {
   "status": "computed",
@@ -5185,7 +5294,9 @@
    "reason_ar": ""
   },
   "unit": "EGP thousands",
-  "basis": "standalone"
+  "basis": "standalone",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "RAYA": {
   "status": "computed",
@@ -5244,7 +5355,9 @@
    "capex": 440492903
   },
   "unit": "EGP",
-  "basis": "consolidated"
+  "basis": "consolidated",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "SCEM": {
   "status": "computed",
@@ -5306,7 +5419,9 @@
    "reason_ar": ""
   },
   "unit": "EGP",
-  "basis": "consolidated"
+  "basis": "consolidated",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "UEGC": {
   "status": "computed",
@@ -5363,7 +5478,9 @@
    "capex": 25954525
   },
   "unit": "EGP",
-  "basis": "consolidated"
+  "basis": "consolidated",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "UTOP": {
   "status": "computed",
@@ -5412,7 +5529,9 @@
    "numerator_previous": 4939374,
    "base_basis": "average of opening and closing capital employed (app-wide convention)"
   },
-  "basis": "standalone"
+  "basis": "standalone",
+  "period_months": 9,
+  "period_months_source": "derived from period_ar"
  },
  "PRMH": {
   "status": "computed",
@@ -5537,7 +5656,8 @@
   },
   "unit": "EGP",
   "basis": "single set",
-  "period_months": 9
+  "period_months": 9,
+  "period_months_source": "unrecorded"
  },
  "RUBX": {
   "status": "computed",
@@ -5765,7 +5885,8 @@
   "basis": "single set",
   "basis_source": "reader 2, five places checked 2 January 2027",
   "basis_note": "the filing names no perimeter anywhere: cover p1, statement of financial position header p4, profit or loss header p5, cash flow header p8 and the notes header carry neither المجمعة nor المستقلة. Read at 400dpi; the absence of a non-controlling-interest line was NOT used as evidence. One set, no perimeter named.",
-  "period_months": 9
+  "period_months": 9,
+  "period_months_source": "unrecorded"
  },
  "CIRA": {
   "status": "computed",
@@ -5807,7 +5928,9 @@
    "ocf": 1447653298,
    "capex": 227507824
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "IFAP": {
   "status": "computed",
@@ -5847,7 +5970,9 @@
    "ocf": 312534642,
    "capex": 38435803
   },
-  "unit": "EGP, as printed - All amounts in Egyptian Pound"
+  "unit": "EGP, as printed - All amounts in Egyptian Pound",
+  "period_months": 3,
+  "period_months_source": "derived from the period string"
  },
  "KABO": {
   "status": "computed",
@@ -5889,7 +6014,9 @@
    "ocf": -27170102,
    "capex": 17398720
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 6,
+  "period_months_source": "derived from the period string"
  },
  "KRDI": {
   "status": "computed",
@@ -5930,7 +6057,9 @@
    "ocf": 127546296,
    "capex": 155569965
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "MFSC": {
   "status": "computed",
@@ -5971,7 +6100,9 @@
    "ocf": 237926482,
    "capex": 1884427
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 3,
+  "period_months_source": "derived from the period string"
  },
  "MILS": {
   "status": "computed",
@@ -6014,7 +6145,9 @@
    "capex": 338000
   },
   "unit": "EGP",
-  "period_note": "الرقم من المستند: الفترة ثلاثة شهور منتهية ٣٠ سبتمبر ٢٠٢٦، وسطر القوائم في صفحتنا بيقول تسعة - الصفحة هي اللي تتصلّح، مش التسمية"
+  "period_note": "الرقم من المستند: الفترة ثلاثة شهور منتهية ٣٠ سبتمبر ٢٠٢٦، وسطر القوائم في صفحتنا بيقول تسعة - الصفحة هي اللي تتصلّح، مش التسمية",
+  "period_months": 3,
+  "period_months_source": "derived from the period string"
  },
  "MIPH": {
   "status": "computed",
@@ -6056,7 +6189,9 @@
    "capex": 291842195
   },
   "unit": "EGP",
-  "period_note": "الرقم من المستند: تسعة شهور منتهية ٣٠ سبتمبر ٢٠٢٦، وسطر القوائم في صفحتنا بيقول ١٢ شهر - الصفحة هي اللي تتصلّح، مش التسمية"
+  "period_note": "الرقم من المستند: تسعة شهور منتهية ٣٠ سبتمبر ٢٠٢٦، وسطر القوائم في صفحتنا بيقول ١٢ شهر - الصفحة هي اللي تتصلّح، مش التسمية",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "MLIC": {
   "status": "computed",
@@ -6097,7 +6232,9 @@
    "ocf": 7162521684,
    "capex": 152328116
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "MOIL": {
   "status": "computed",
@@ -6139,7 +6276,9 @@
    "capex": 24145986
   },
   "unit": "USD",
-  "period_note": "الرقم من المستند: تسعة شهور منتهية ٣٠ سبتمبر ٢٠٢٦، وسطر القوائم في صفحتنا بيقول ١٢ شهر - الصفحة هي اللي تتصلّح، مش التسمية"
+  "period_note": "الرقم من المستند: تسعة شهور منتهية ٣٠ سبتمبر ٢٠٢٦، وسطر القوائم في صفحتنا بيقول ١٢ شهر - الصفحة هي اللي تتصلّح، مش التسمية",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "MOIN": {
   "status": "computed",
@@ -6180,7 +6319,9 @@
    "ocf": 455173581,
    "capex": 15329788
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "MOSC": {
   "status": "computed",
@@ -6221,7 +6362,9 @@
    "ocf": -8396273,
    "capex": 1963549
   },
-  "unit": "EGP (units, not thousands)"
+  "unit": "EGP (units, not thousands)",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "MPCO": {
   "status": "computed",
@@ -6262,7 +6405,9 @@
    "ocf": -90148849,
    "capex": 14471423
   },
-  "unit": "EGP (جنيه مصرى), as printed in each column heading"
+  "unit": "EGP (جنيه مصرى), as printed in each column heading",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "NAHO": {
   "status": "computed",
@@ -6303,7 +6448,9 @@
    "ocf": -6057439,
    "capex": 528108
   },
-  "unit": "USD (every page: جميع المبالغ بالدولار الأمريكي)"
+  "unit": "USD (every page: جميع المبالغ بالدولار الأمريكي)",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "NCCW": {
   "status": "computed",
@@ -6344,7 +6491,9 @@
    "ocf": -25139651,
    "capex": 39900
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "NEDA": {
   "status": "computed",
@@ -6385,7 +6534,9 @@
    "ocf": -3430816,
    "capex": 160500
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "NHPS": {
   "status": "computed",
@@ -6426,7 +6577,9 @@
    "ocf": 94755158,
    "capex": 19380
   },
-  "unit": "EGP (جنيه مصرى), as printed in every column heading"
+  "unit": "EGP (جنيه مصرى), as printed in every column heading",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "NINH": {
   "status": "computed",
@@ -6467,7 +6620,9 @@
    "ocf": 141586135,
    "capex": 43686647
   },
-  "unit": "EGP (جنيه مصرى), as printed in every column heading"
+  "unit": "EGP (جنيه مصرى), as printed in every column heading",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "NIPH": {
   "status": "computed",
@@ -6508,7 +6663,9 @@
    "ocf": -52153844,
    "capex": 7359622
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 3,
+  "period_months_source": "derived from the period string"
  },
  "OCPH": {
   "status": "computed",
@@ -6549,7 +6706,9 @@
    "ocf": 334074724,
    "capex": 21759828
   },
-  "unit": "EGP (جنيه مصرى), as printed in each column heading"
+  "unit": "EGP (جنيه مصرى), as printed in each column heading",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "ODIN": {
   "status": "computed",
@@ -6590,7 +6749,9 @@
    "ocf": 42723415,
    "capex": 1028649
   },
-  "unit": "EGP (جميع المبالغ بالجنيه المصرى)"
+  "unit": "EGP (جميع المبالغ بالجنيه المصرى)",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "OFH": {
   "status": "computed",
@@ -6632,7 +6793,9 @@
    "ocf": 3339,
    "capex": 373
   },
-  "unit": "EGP thousands"
+  "unit": "EGP thousands",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "OLFI": {
   "status": "computed",
@@ -6665,7 +6828,9 @@
    "reason_ar": "",
    "numerator": 1574565269,
    "base": 2428248874
-  }
+  },
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "ORWE": {
   "status": "computed",
@@ -6705,7 +6870,9 @@
    "ocf": 2182542715,
    "capex": 969094198
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "SIPC": {
   "status": "computed",
@@ -6746,7 +6913,9 @@
    "ocf": 14812663,
    "capex": 8391890
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "SNFC": {
   "status": "computed",
@@ -6787,7 +6956,9 @@
    "ocf": 5075735,
    "capex": 2884278
   },
-  "unit": "EGP"
+  "unit": "EGP",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  },
  "VLMRA": {
   "status": "computed",
@@ -6827,6 +6998,8 @@
    "ocf": 140210492,
    "capex": 103217609
   },
-  "unit": "US Dollars"
+  "unit": "US Dollars",
+  "period_months": 9,
+  "period_months_source": "derived from the period string"
  }
 }

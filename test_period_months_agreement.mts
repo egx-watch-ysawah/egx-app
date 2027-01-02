@@ -54,5 +54,32 @@ console.log('  with a period the parser cannot read: ' + unreadable.length + (un
 console.log('THE COUNTER IS NOT A PASS: ' + spanNoMonths.length + ' of ' + total +
             ' records name a span the gate cannot check because they carry no period_months, and ' +
             unreadable.length + ' more cannot be parsed at all.');
+// A DERIVED MONTHS IS MARKED AS DERIVED (main, 2 January 2027). 64 records gained a period_months parsed out of their
+// own period or period_ar string, and a derivation is not the same evidence as a document read: if a later read
+// disagrees, the record has to say which value came from where. So every period_months carries a source, and a derived
+// one must still be reproducible from the field it was derived from - a marker that no longer describes the value is
+// worse than no marker.
+{
+  const sourced: any[] = [], unsourced: string[] = [], stale: any[] = [];
+  for (const [code, rec] of Object.entries<any>(cr)) {
+    if (!rec || typeof rec !== 'object') continue;
+    if (rec.period_months == null) continue;
+    const src = String(rec.period_months_source || '');
+    if (!src) { unsourced.push(code); continue; }
+    sourced.push([code, src]);
+    if (/derived from the period string/i.test(src)) {
+      const m = spanOf(rec.period);
+      if (m !== rec.period_months) stale.push([code, rec.period, rec.period_months, m]);
+    } else if (/derived from period_ar/i.test(src)) {
+      const m = spanOf(rec.period_ar);
+      if (m !== rec.period_months) stale.push([code, rec.period_ar, rec.period_months, m]);
+    }
+  }
+  const unrecorded = sourced.filter(([, s]) => /^unrecorded$/i.test(String(s))).map(([c]) => c);
+  t('every period_months says where it came from (' + unsourced.length + ' with no source field at all)', unsourced.length === 0, unsourced);
+  console.log('period_months with an unrecorded source: ' + unrecorded.length + ' (a value that predates the provenance field; a document read replaces it)');
+  t('a derived period_months still reproduces from the field it was derived from (' + sourced.length + ' marked)', stale.length === 0, stale);
+  console.log('period_months sources: ' + JSON.stringify(sourced.reduce((a: any, [, s]) => (a[s] = (a[s] || 0) + 1, a), {})));
+}
 console.log(fails ? 'FAILURES: ' + fails : 'ALL PASS');
 process.exit(fails ? 1 : 0);
