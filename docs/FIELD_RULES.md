@@ -262,3 +262,23 @@ its 79 was nearly reported as a finding about eighty records.
 
 A fixture written in the same shape as the check proves only that the check agrees with itself. The case that proves it
 is a real one, in the spelling the real data uses.
+
+## A note that names one component of a field will eventually collide with the field
+
+Found on 2 January 2027 cutting patch 73 (AIFI onto an averaged base), and it is a property of the drift window rather
+than a mistake in one note.
+
+The drift check reads every number in a record's note and refuses one that sits close to - but not equal to - a field
+the record carries, because that is what a half-updated restatement looks like. To let a reader re-derive an opening
+balance, the first cut of the note spelled one component of the prior year's balance sheet: current liabilities
+124,107,381. The new averaged base is 124,795,802. The two are 0.55% apart, so the check read the component as a drifted
+restatement of the base and refused the record. It was right to: nothing in the text distinguishes "a number that
+happens to be near the field" from "the field, wrong by a little".
+
+The note now gives the opening, the closing and both routes to each, and names no component of them.
+
+**THE RULE.** A note that explains a field by naming one of its components will eventually collide with the field's own
+value, because a component and a whole are drawn from the same document and the same order of magnitude. Explain the
+field by its ends - the opening, the closing, the arithmetic between them - and let a reader who wants the components go
+to the statement. A note that names a component buys a shorter sentence and pays for it with a refusal that will look
+like a data fault on a record that is correct.
