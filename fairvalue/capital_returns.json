@@ -962,9 +962,7 @@
    "comparative_note": "the comparative balance-sheet column is 31 December 2025, which is the opening of a period beginning 1 January 2026, so an average capital employed exists and is legitimate: the closing capital employed is 1,271,553,951 (total assets 4,120,595,310 less current liabilities 2,849,041,359 at 30 September 2026) and the opening is 686,343,179 (3,175,629,345 less 2,489,286,166 at 31 December 2025), and their mean is 978,948,565. The opening figure checks by a second route: total equity 645,421,039 plus non-current liabilities 40,922,140 = 686,343,179 exactly.",
    "basis_of_base_note": "average capital employed, 978,948,565: opening 686,343,179 at 31 December 2025 and closing 1,271,553,951 at 30 September 2026, both from the same filing. The opening is checked two ways - total assets less current liabilities, and total equity plus non-current liabilities - and the two agree exactly. The average is legitimate because the period is calendar-aligned: a nine-month period ending 30 September 2026 opens on 1 January 2026, so the 31 December 2025 column is the period's own opening. A period starting in, say, April would make a 31 December column nine months stale and the same arithmetic wrong. On the closing base alone the ratio is 24.7344 percent, kept in value_closing beside it.",
    "note_ar": "الأساس متوسط: الفترة ٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦ بتبدأ ١ يناير ٢٠٢٦، فعمود المقارنة ٣١ ديسمبر ٢٠٢٥ هو افتتاح الفترة نفسه. رأس المال المستخدم الختامي ١٬٢٧١٬٥٥٣٬٩٥١ والافتتاحي ٦٨٦٬٣٤٣٬١٧٩ ومتوسطهم ٩٧٨٬٩٤٨٬٥٦٥، والافتتاحي بيتأكد بطريقتين: حقوق الملكية ٦٤٥٬٤٢١٬٠٣٩ + الالتزامات غير المتداولة ٤٠٬٩٢٢٬١٤٠ = ٦٨٦٬٣٤٣٬١٧٩. الأساس الختامي وحده بيدي ٢٤٫٧٣٤٤٪، ومحفوظ في value_closing جنب الرقم.",
-   "base_opening": 686343179,
-   "base_opening_unit": "EGP",
-   "base_closing_unit": "EGP"
+   "base_opening": 686.343179
   },
   "status": "computed",
   "unit": "millions EGP",
