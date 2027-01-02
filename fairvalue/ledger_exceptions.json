@@ -1,0 +1,29 @@
+{
+ "what": "the ledger's hand-kept exceptions, moved out of build_records.py on 2 January 2027 so a hand-kept list is a record with a reason rather than a literal in a program",
+ "rule": [
+  "a sanctioned exception carries its reason, the source of any typed figure, and the check that catches it going stale",
+  "the count of sanctioned exceptions is stated here, so the next one has to displace an existing one rather than join it",
+  "an exception naming a fire the ledger does not carry fails the rebuild: a stale row pretending to be a decision is worse than no row"
+ ],
+ "sanctioned_exceptions": 1,
+ "fire_override": [
+  {
+   "session": "2026-12-07",
+   "symbol": "MPRC",
+   "close": 32.97,
+   "added": "2026-12-24",
+   "typed": true,
+   "source": "the outside source's close, read on 2026-12-24; the store cannot supply it",
+   "reason": "store series stops at 10 December, and its 7 December bar 39.12 is the double-adjusted print, so a return computed off it would be about -23 per cent where the reviewer's -9.13 is right",
+   "liveness": "build_records.py fails if this override names a fire the ledger does not carry",
+   "remove_when": "the store series is corrected for the adjustment event; then the program reads the right close and this entry is deleted rather than sanctioned forever"
+  }
+ ],
+ "disputed": [
+  {
+   "session": "2026-11-26",
+   "symbol": "VLMRA",
+   "reason": "flow_combo lists 2026-11-26 as an A+B+C day and the publisher's rebuild from the same files does not carry it; kept, flagged, and reported as a dispute rather than silently dropped"
+  }
+ ]
+}

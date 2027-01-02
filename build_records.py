@@ -70,18 +70,30 @@ except Exception:
 # sessions in" instead of inventing a session nobody has announced.
 # One fire the app's own files disagree about: VLMRA's flow_combo lists 2026-11-26 as an A+B+C day, and the publisher's
 # rebuild from the same files does not carry it. Kept, flagged, and reported as a dispute rather than silently dropped.
-DISPUTED = {('2026-11-26', 'VLMRA')}
+# THE LEDGER'S HAND-KEPT EXCEPTIONS LIVE IN A FILE, NOT IN THIS PROGRAM (main, 2 January 2027). A typed close and a
+# hand-kept dispute list in code rot silently: nobody sees them, nothing counts them, and the next one joins the first
+# without displacing it. fairvalue/ledger_exceptions.json carries each one with its reason, the source of any typed
+# figure, the check that catches it going stale, and the count of sanctioned exceptions. A missing file is fatal rather
+# than an empty list: dropping MPRC's override on a typo would change a score and say nothing.
+_EXC_PATH = os.path.join(repo, 'fairvalue', 'ledger_exceptions.json')
+try:
+    _EXC = json.load(open(_EXC_PATH, encoding='utf-8')) or {}
+except Exception as _e:
+    raise SystemExit('ledger exceptions unreadable (%s): %s' % (_EXC_PATH, _e))
+_OV = _EXC.get('fire_override') or []
+if int(_EXC.get('sanctioned_exceptions') or 0) != len(_OV):
+    raise SystemExit('ledger exceptions: sanctioned_exceptions=%r but %d override(s) are listed - the count is the rule'
+                     % (_EXC.get('sanctioned_exceptions'), len(_OV)))
+DISPUTED = {(str(x.get('session')), str(x.get('symbol'))) for x in (_EXC.get('disputed') or [])
+            if x.get('session') and x.get('symbol')}
 
 
 # A FIRE CLOSE THE STORE CANNOT SUPPORT. MPRC's store series stops at 10 December and its 7 December bar is the
 # double-adjusted print (39.12), so a return computed off it would be about -23 per cent where the reviewer's -9.13 is
 # right. The override carries its close, the date it was added, and its reason, and it is checked for liveness below:
 # an override naming a fire the ledger does not carry is a stale row pretending to be a decision.
-FIRE_OVERRIDE = {
-    ('2026-12-07', 'MPRC'): (32.97, '2026-12-24',
-                             "store series stops at 10 December; fire close from the outside source at 32.97; the "
-                             "store's 7 December bar 39.12 is the double-adjusted print"),
-}
+FIRE_OVERRIDE = {(str(x.get('session')), str(x.get('symbol'))): (float(x.get('close')), str(x.get('added')))
+                 for x in _OV if x.get('session') and x.get('symbol') and x.get('close') is not None}
 
 # ---- the session calendar, from the app's store ----
 sess = set()
