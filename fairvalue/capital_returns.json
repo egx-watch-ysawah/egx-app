@@ -81,20 +81,23 @@
   "basis": "standalone",
   "drawer_notes": [],
   "fcf": {
-   "reason_ar": "صفحة التدفقات النقدية مطبوعة مقلوبة وجزء من أعمدتها خارج السكان",
+   "reason_ar": "الثلاث بلوكات في قائمة التدفقات النقدية - التشغيل 164,876,084 والاستثمار 81,195,382 والتمويل 252,253,934 - بتطلع -6,182,468 مقابل تغير نقدي مطبوع -16,184,478، أي فرق 10,002,010، بينما المطابقة اللي تحتها بتتجمّع بالظبط (144,343,512 ناقص 16,184,478 = 118,159,044، وهو سطر النقدية في الميزانية). صفحة التدفقات النقدية سليمة وطالعة صح، مش مقلوبة، وأعمدتها كلها جوه السكان. السبب اللي كان مكتوب هنا قبل كده - إن الصفحة مقلوبة وجزء من أعمدتها خارج السكان - كان غلط عن المستند، والسبب الحقيقي هو اللي فوق.",
    "refused": true
   },
   "language": "ar",
   "name": "العربية لإدارة وتطوير الأصول",
-  "period": "financial year ended 30 June 2026",
-  "period_ar": "السنة المالية المنتهية ٣٠ يونيو ٢٠٢٦",
+  "period": "six months ended 30 June 2026",
+  "period_ar": "ستة شهور منتهية ٣٠ يونيو ٢٠٢٦",
   "roce": {
-   "reason_ar": "قائمة الدخل بأربع فترات جنب بعض بخط أرقام مش واضح، وقراءتين مستقلتين لسطر الأرباح قبل الضريبة مش متفقين، فسطر التشغيل مش موثوق",
+   "reason_ar": "قائمة الدخل مش بتتجمّع بعد تدوير الصفحة: قراءتين مستقلتين للإيراد والتكلفة ومجمل الربح مش واصلين لمجمل الربح المطبوع",
    "refused": true
   },
   "unit": "EGP",
   "unit_source": "set from the scale of the figures on the page",
-  "warning_ar": ""
+  "warning_ar": "",
+  "period_months": 6,
+  "period_note": "settled from the document: the income statement carries four columns headed 1/1/2026-30/6/2026, 1/1/2025-30/6/2025, 1/4/2026-30/6/2026 and 1/4/2025-30/6/2025, and the balance sheet carries 30/6/2026 and 31/12/2025. A financial year ending 30 June would carry a 30 June 2025 balance-sheet comparative and does not have one.",
+  "period_months_source": "read from the document: the income statement carries four columns headed 1/1/2026-30/6/2026, 1/1/2025-30/6/2025, 1/4/2026-30/6/2026 and 1/4/2025-30/6/2025, and the balance sheet carries 30/6/2026 and 31/12/2025"
  },
  "ACAP": {
   "basis": "consolidated",

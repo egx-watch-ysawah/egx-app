@@ -17,6 +17,22 @@
    "field_value": 55428243228,
    "reason": "the record's base is the average of the opening and closing capital employed and the note prints the closing alone, so the two numbers differ by construction, not by error: the average of opening 2025-12-31 and closing 2026-09-30 is 55,428,243,228, which is the record's base, and 55,069,076,338 is the closing figure that the record's own basis_of_base_note names as the closing-only alternative (22.66 percent instead of 22.51). Both were read from the same filing and both are right; the 0.648 percent gap is exactly the average-against-closing difference, which is the false positive the one-percent window cannot tell from drift.",
    "settled": "2027-01-02"
+  },
+  {
+   "code": "JUFO",
+   "field": "roce.base_closing",
+   "note_value": 12378737344,
+   "field_value": 12378738144,
+   "reason": "the note records what the record used to say, so the two numbers differ on purpose: the printed statement of financial position (PDF page 5 of 63, header «Note No. | 30/9/2026 | 31/12/2025») foots to closing capital employed 12,378,738,144, while the stored base was 12,378,737,344 and the record's previous note said 12,378,837,344. The note names both former figures and the printed one so a reader can check the correction; the old numbers are the point of it, not drift.",
+   "settled": "2027-01-02"
+  },
+  {
+   "code": "JUFO",
+   "field": "roce.base_closing",
+   "note_value": 12378837344,
+   "field_value": 12378738144,
+   "reason": "the note records what the record used to say, so the two numbers differ on purpose: the printed statement of financial position (PDF page 5 of 63, header «Note No. | 30/9/2026 | 31/12/2025») foots to closing capital employed 12,378,738,144, while the stored base was 12,378,837,344 and the record's previous note said 12,378,837,344. The note names both former figures and the printed one so a reader can check the correction; the old numbers are the point of it, not drift.",
+   "settled": "2027-01-02"
   }
  ]
 }
