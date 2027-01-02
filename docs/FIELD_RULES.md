@@ -207,3 +207,14 @@ The fix is structural, not a tighter regex: the basis is one word in its own fie
 A field that a check judges carries the judgement alone; the reason is for the reader. This is the same lesson as an
 annotation not being a quote: judgement in prose is not evidence, and a machine reading prose takes the judgement and
 its counter-example alike.
+
+## Cut a patch with the blob id in its context, not only the commit
+
+A head read is true for the minute it was read. The data pipeline pushes index refreshes that move the head without
+touching a line of code: 3d3d20bc3 was origin when it was pushed and three refreshes landed on top of it before the next
+reader looked, so two agents held two different true heads an hour apart.
+
+What saved patch 64 was its context line: `index 8452d8a..d5e8fd5`. 8452d8a is the blob of the file it edits, so the
+patch was provably cut against the right content even though the commit it named had moved on, and the applied result
+hashes to d5e8fd5 - the post-image the patch declares. Cut with the blob id in the context and check it with
+`git hash-object` before applying. The commit tells you when; the blob tells you what.
