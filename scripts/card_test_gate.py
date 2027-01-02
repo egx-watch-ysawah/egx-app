@@ -33,6 +33,9 @@ SUITES = [
     'test_period_months_agreement',
     'test_unit_against_magnitude',
     'test_note_number_drift',
+    'test_prior_duplicate',   # one number cannot be both a ROCE prior and a free-cash-flow prior: five records carried
+                              # the same figure in both fields, CIRA's 26.76 written into a percentage field and an
+                              # amount-in-pounds field in one hunk (main, 2 January 2027)
     'test_refused_holds_no_value',
     'test_roce_reread_list',
     'test_roce_names_agree',   # the card and the verdict writer accept the same ROCE input names, checked against each

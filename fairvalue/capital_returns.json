@@ -4365,7 +4365,7 @@
    "numerator": 2173987560,
    "numerator_label_state": "missing",
    "base": 5315992934,
-   "prior": 38.2
+   "prior": null
   },
   "period_range": "2026-01-01/2026-09-30",
   "basis": "consolidated",
@@ -4373,7 +4373,7 @@
    "value": 1542068979,
    "ocf": 1959126459,
    "capex": 417057480,
-   "prior": 38.2,
+   "prior": null,
    "reason_ar": ""
   },
   "unit": "EGP",
@@ -6211,7 +6211,7 @@
    "numerator": 2247254034,
    "numerator_label_state": "missing",
    "base": 6422838427.5,
-   "prior": 26.76,
+   "prior": null,
    "base_opening": 6906462073,
    "base_closing": 5939214782,
    "comparative_date": "2025-08-31",
@@ -6219,7 +6219,7 @@
   },
   "fcf": {
    "value": 1220145474,
-   "prior": 26.76,
+   "prior": null,
    "reason_ar": "",
    "ocf": 1447653298,
    "capex": 227507824
@@ -6303,11 +6303,11 @@
    "numerator": 28955172,
    "numerator_label_state": "missing",
    "base": 1403701866,
-   "prior": -0.59
+   "prior": null
   },
   "fcf": {
    "value": -44568822,
-   "prior": -0.59,
+   "prior": null,
    "reason_ar": "",
    "ocf": -27170102,
    "capex": 17398720
@@ -6436,7 +6436,7 @@
    "numerator": 21173177,
    "numerator_label_state": "missing",
    "base": 252750812.5,
-   "prior": 3.78,
+   "prior": null,
    "base_opening": 245070750,
    "base_closing": 260430875,
    "comparative_date": "2025-06-30",
@@ -6444,7 +6444,7 @@
   },
   "fcf": {
    "value": 29762139,
-   "prior": 3.78,
+   "prior": null,
    "reason_ar": "",
    "ocf": 30100139,
    "capex": 338000
@@ -7108,7 +7108,7 @@
    "numerator": -19930,
    "numerator_label_state": "missing",
    "base": 2520656.5,
-   "prior": -0.8,
+   "prior": null,
    "base_opening": 2478554,
    "base_closing": 2562759,
    "comparative_date": "2025-12-31",
@@ -7116,7 +7116,7 @@
   },
   "fcf": {
    "value": 2966,
-   "prior": -0.8,
+   "prior": null,
    "reason_ar": "",
    "ocf": 3339,
    "capex": 373
