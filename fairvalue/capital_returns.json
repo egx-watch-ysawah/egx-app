@@ -5665,8 +5665,8 @@
    "unit_note": "the statement prints EGP; the figure is exactly as printed, not converted",
    "base_convention": "average"
   },
-  "period": "2026-09-30",
-  "period_ar": "9M 2026",
+  "period": "9M to 30 Sep 2026",
+  "period_ar": "٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦",
   "statement_source": "https://foudalens.com/disclosures/MFPC.CA/financial_statement/2026-11-16_297993_1.pdf",
   "statement_date": null,
   "roce": {
@@ -5674,9 +5674,12 @@
    "reason_ar": "",
    "base": 55428243228,
    "numerator": 12479525591,
-   "basis_of_base": "average capital employed: the comparative column is 31 December 2025, which is the opening of a period beginning 1 January 2026, so an average of the opening and the closing exists. The closing-only figure is 55,069,076,338 and would give 22.66; the record keeps the average because the comparative is the opening (main, 2 January 2027).",
+   "basis_of_base": "average",
    "note_ar": "الأساس متوسط: عمود المقارنة ٣١ ديسمبر ٢٠٢٥ وهو بداية الفترة اللي بتبدأ ١ يناير ٢٠٢٦، فالمتوسط موجود. الأساس الختامي وحده بيدي ٢٢.٦٦، والسجل بيمسك المتوسط لأنه الأساس اللي عمود المقارنة بيسمح بيه.",
-   "corrected_at": "2027-01-02"
+   "corrected_at": "2027-01-02",
+   "comparative_date": "2025-12-31",
+   "comparative_note": "the comparative balance-sheet column is 31 December 2025, the opening of a period beginning 1 January 2026, which is why an average capital employed exists and is legitimate",
+   "basis_of_base_note": "average capital employed: the comparative column is 31 December 2025, which is the opening of a period beginning 1 January 2026, so an average of the opening and the closing exists. The closing-only figure is 55,069,076,338 and would give 22.66; the record keeps the average because the comparative is the opening (main, 2 January 2027)."
   },
   "fcf": {
    "value": 6167890305,
@@ -5698,7 +5701,8 @@
   },
   "basis": "single set",
   "basis_source": "reader 2, five places checked 2 January 2027",
-  "basis_note": "the filing names no perimeter anywhere: cover p1, statement of financial position header p4, profit or loss header p5, cash flow header p8 and the notes header carry neither المجمعة nor المستقلة. Read at 400dpi; the absence of a non-controlling-interest line was NOT used as evidence. One set, no perimeter named."
+  "basis_note": "the filing names no perimeter anywhere: cover p1, statement of financial position header p4, profit or loss header p5, cash flow header p8 and the notes header carry neither المجمعة nor المستقلة. Read at 400dpi; the absence of a non-controlling-interest line was NOT used as evidence. One set, no perimeter named.",
+  "period_months": 9
  },
  "CIRA": {
   "status": "computed",
