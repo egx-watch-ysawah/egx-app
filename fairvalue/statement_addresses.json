@@ -1,6 +1,6 @@
 {
- "written_by": "statement-address task, 1 Jan 2027 - address fixes and document-read periods/bases applied",
- "written_at": "2027-01-01T10:08:00+02:00",
+ "written_by": "statement-address task, 1 Jan 2027 - address fixes and document-read periods/bases applied; 2 Jan 2027: OIH and INEG addresses replaced (standalone -> consolidated), previous kept",
+ "written_at": "2027-01-02T11:56:00+02:00",
  "population": 226,
  "sourcing": {
   "verified_today": "address opened and its text read today",
@@ -3041,16 +3041,16 @@
   },
   "INEG": {
    "state": "address",
-   "address": "https://foudalens.com/disclosures/INEG.CA/financial_statement/2026-11-16_297893_1.pdf",
+   "address": "https://foudalens.com/disclosures/INEG.CA/financial_statement/2026-12-01_298923_1.pdf",
    "mirror": true,
-   "mirror_of": "EGX disclosure 297893, published 2026-11-16",
-   "egx_news_id": "297893",
-   "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=297893",
-   "period": null,
-   "period_status": "UNVERIFIED",
-   "period_evidence": "not read today",
-   "basis": "unverified",
-   "basis_status": "UNVERIFIED",
+   "mirror_of": "EGX disclosure 298923, published 2026-12-01",
+   "egx_news_id": "298923",
+   "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=298923",
+   "period": "2026-09-30",
+   "period_status": "READ",
+   "period_evidence": "the consolidated set is the same period, 9M to 30 Sep 2026 (patch of 2 Jan 2027, covers read)",
+   "basis": "consolidated",
+   "basis_status": "READ",
    "source": "tree",
    "note": "Address already in the repo tree; not opened today. Check the period printed on the page before recording it.",
    "address_check": {
@@ -3062,7 +3062,13 @@
     "client": "platform fetch action",
     "fetcher_text_chars": 50000,
     "note": "serves the document to the platform fetcher; a direct client was throttled (429 with a 1,569-byte HTML body) at the time of the check, so no byte size or page count was seen"
-   }
+   },
+   "previous_address": "https://foudalens.com/disclosures/INEG.CA/financial_statement/2026-11-16_297893_1.pdf",
+   "previous_document_ar": "القوائم المالية الدورية المستقلة عن الفترة من 1 يناير 2026 والمنتهية في 30 سبتمبر 2026",
+   "basis_evidence_ar": "القوائم المالية الدورية المجمعة عن الفترة المالية المنتهية في ٣٠ سبتمبر ٢٠٢٦ وتقرير الفحص المحدود عليها; المجمعة x50, المستقلة once (boilerplate)",
+   "address_replaced_reason_ar": "العنوان كان بيشاور على القوائم المستقلة، والمجمعة موجودة لنفس الفترة؛ القوائم المستقلة بتطلع أرقام تبان صح ومش على نفس الأساس بتاع باقي الشركات",
+   "address_replaced_at": "2027-01-02",
+   "address_replaced_evidence": "read both covers on 2 Jan 2026; six_consolidated.tsv line INEG"
   },
   "INFI": {
    "state": "address",
@@ -4337,16 +4343,16 @@
   },
   "OIH": {
    "state": "address",
-   "address": "https://foudalens.com/disclosures/OIH.CA/financial_statement/2026-11-16_298008_1.pdf",
+   "address": "https://foudalens.com/disclosures/OIH.CA/financial_statement/2026-11-16_298010_1.pdf",
    "mirror": true,
-   "mirror_of": "EGX disclosure 298008, published 2026-11-16",
-   "egx_news_id": "298008",
-   "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=298008",
-   "period": null,
-   "period_status": "UNVERIFIED",
-   "period_evidence": "not read today",
-   "basis": "unverified",
-   "basis_status": "UNVERIFIED",
+   "mirror_of": "EGX disclosure 298010, published 2026-11-16",
+   "egx_news_id": "298010",
+   "egx_disclosure_url": "https://www.egx.com.eg/en/NewsDetails.aspx?NewsID=298010",
+   "period": "2026-09-30",
+   "period_status": "READ",
+   "period_evidence": "the consolidated set is the same period, 9M to 30 Sep 2026 (patch of 2 Jan 2027, covers read)",
+   "basis": "consolidated",
+   "basis_status": "READ",
    "source": "tree",
    "note": "Address already in the repo tree; not opened today. Check the period printed on the page before recording it.",
    "address_check": {
@@ -4358,7 +4364,13 @@
     "client": "platform fetch action",
     "fetcher_text_chars": 39718,
     "note": "serves the document to the platform fetcher; a direct client was throttled (429 with a 1,569-byte HTML body) at the time of the check, so no byte size or page count was seen"
-   }
+   },
+   "previous_address": "https://foudalens.com/disclosures/OIH.CA/financial_statement/2026-11-16_298008_1.pdf",
+   "previous_document_ar": "القوائم المالية الدورية المستقلة المختصرة عن التسعة أشهر المنتهية في 30 سبتمبر 2026 (KPMG) - المستقلة on the cover",
+   "basis_evidence_ar": "القوائم المالية الدورية المجمعة المختصرة وتقرير الفحص المحدود عليها عن فترة التسعة أشهر المنتهية في 30 سبتمبر 2026 (KPMG); المجمعة appears 30 times in the readable text",
+   "address_replaced_reason_ar": "العنوان كان بيشاور على القوائم المستقلة، والمجمعة موجودة لنفس الفترة؛ القوائم المستقلة بتطلع أرقام تبان صح ومش على نفس الأساس بتاع باقي الشركات",
+   "address_replaced_at": "2027-01-02",
+   "address_replaced_evidence": "read both covers on 2 Jan 2026; six_consolidated.tsv line OIH"
   },
   "OLFI": {
    "state": "address",
