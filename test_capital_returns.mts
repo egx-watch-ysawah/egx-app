@@ -240,5 +240,18 @@ t('the hook is called before the first return in PBCard', _hook > 0 && (_ret < 0
   t('a record that names no basis prints no word at all', !m(none).includes('data-basis-of-base'), m(none).match(/data-basis-of-base="[^"]*"/g));
 }
 
+// A NUMBER IN THE LABEL'S FIELD IS NOT A NUMBER (2 January 2027). ALCN carried base: "total assets less current
+// liabilities" - words where the denominator belongs - while the figure sat in capital_employed, and nothing noticed
+// because a limb with a numerator and a string base satisfies every check that asks whether the working is there. The
+// check asks for the shape: a limb that carries its working carries it as numbers.
+{
+  const cr2 = JSON.parse(fs.readFileSync('fairvalue/capital_returns.json', 'utf8'));
+  const wrong = Object.entries<any>(cr2).filter(([, r]) => {
+    if (!r || typeof r !== 'object') return false;
+    return ['roce', 'roe'].some(k => { const L = r[k]; return L && typeof L === 'object' && typeof L.numerator === 'number' && L.base !== undefined && typeof L.base !== 'number'; });
+  }).map(([c]) => c);
+  t('a limb that carries a numerator carries its base as a number, not as a label', wrong.length === 0, wrong);
+}
+
 console.log(fails ? 'FAILURES: ' + fails : 'ALL PASS');
 process.exit(fails ? 1 : 0);

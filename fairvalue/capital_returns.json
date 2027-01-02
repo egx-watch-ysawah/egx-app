@@ -492,7 +492,7 @@
   "period_ar": "٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦",
   "period_months": 9,
   "roce": {
-   "base": "total assets less current liabilities",
+   "base": 10177298,
    "base_ar": "إجمالي الأصول ناقص الالتزامات المتداولة",
    "capital_employed": 10177298,
    "current_liabilities": 521148,
@@ -503,7 +503,9 @@
    "statement_date": "2026-09-30",
    "statement_source": "https://foudalens.com/disclosures/ALCN.CA/financial_statement/2026-11-16_297935_2.pdf",
    "total_assets": 10698446,
-   "value": 47.96
+   "value": 47.96,
+   "base_label": "إجمالي الأصول ناقص الالتزامات المتداولة",
+   "base_note": "the numeric field held a label: base carried the words and capital_employed carried the number (total assets 10,698,446 less current liabilities 521,148 = 10,177,298), and the ratio reproduces from it at 47.96. The label is base_label now; nothing about the figure changed."
   },
   "statement_date": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/ALCN.CA/financial_statement/2026-11-16_297935_2.pdf",
