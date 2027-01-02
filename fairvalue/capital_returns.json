@@ -129,7 +129,8 @@
    "statement_source": "read by the ROCE successor: consolidated 9M to 30 Sep 2026",
    "comparative_note": "the comparative balance-sheet column is 31 December 2025, the opening of a period beginning 1 January 2026, so an average capital employed exists: closing 4,877,423,326 (total assets 14,712,631,065 less total current liabilities 9,835,207,739 at 30 September 2026) and opening 3,716,126,437 at 31 December 2025, mean 4,296,774,881.5.",
    "basis_of_base_note": "average capital employed, 4,296,774,881.5: opening 3,716,126,437 at 31 December 2025 and closing 4,877,423,326 at 30 September 2026. The numerator is the printed أرباح التشغيل 580,929,479 on page 4, not a build. On the closing base alone the ratio is 11.91 percent, kept in value_closing beside it. The average is legitimate because the period is calendar-aligned. The record's former value and prior were both 6.7 with no inputs: 6.7 is not reproducible from this statement on any base it prints, and the prior was deleted rather than kept beside the corrected figure, because a prior equal to the current value to one decimal is a comparison nobody measured (main, 2 January 2027).",
-   "note_ar": "الأساس متوسط: الفترة ٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦ بتبدأ ١ يناير ٢٠٢٦، فعمود المقارنة ٣١ ديسمبر ٢٠٢٥ هو افتتاح الفترة. الختامي ٤٬٨٧٧٬٤٢٣٬٣٢٦ (إجمالي الأصول ١٤٬٧١٢٬٦٣١٬٠٦٥ ناقص الالتزامات المتداولة ٩٬٨٣٥٬٢٠٧٬٧٣٩) والافتتاحي ٣٬٧١٦٬١٢٦٬٤٣٧ ومتوسطهم ٤٬٢٩٦٬٧٧٤٬٨٨١٫٥. البسط سطر أرباح التشغيل المطبوع ٥٨٠٬٩٢٩٬٤٧٩. الأساس الختامي وحده بيدي ١١٫٩١٪ ومحفوظ في value_closing."
+   "note_ar": "الأساس متوسط: الفترة ٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦ بتبدأ ١ يناير ٢٠٢٦، فعمود المقارنة ٣١ ديسمبر ٢٠٢٥ هو افتتاح الفترة. الختامي ٤٬٨٧٧٬٤٢٣٬٣٢٦ (إجمالي الأصول ١٤٬٧١٢٬٦٣١٬٠٦٥ ناقص الالتزامات المتداولة ٩٬٨٣٥٬٢٠٧٬٧٣٩) والافتتاحي ٣٬٧١٦٬١٢٦٬٤٣٧ ومتوسطهم ٤٬٢٩٦٬٧٧٤٬٨٨١٫٥. البسط سطر أرباح التشغيل المطبوع ٥٨٠٬٩٢٩٬٤٧٩. الأساس الختامي وحده بيدي ١١٫٩١٪ ومحفوظ في value_closing.",
+   "base_opening": 3716126437
   },
   "unit": "EGP",
   "unit_source": "set from the scale of the figures on the page",
@@ -455,14 +456,15 @@
    "statement_date": "2026-12-09",
    "statement_source": "https://foudalens.com/disclosures/AIFI.CA/financial_statement/2026-12-09_299275_1.pdf",
    "value": -3.32,
-   "base_closing": 149290746.0,
+   "base_closing": 149290746,
    "value_closing": -2.7752,
    "basis_of_base": "average",
    "comparative_date": "2025-12-31",
    "corrected_at": "2027-01-02",
    "comparative_note": "the comparative balance-sheet column is 31 December 2025, the opening of a period beginning 1 January 2026, so an average capital employed exists: closing 149,290,746 (total assets 345,371,920 less current liabilities 196,081,174 at 30 September 2026) and opening 100,300,858 (total assets 224,408,239 less total current liabilities at 31 December 2025, which the second route below confirms), mean 124,795,802. The opening checks by a second route: total equity 41,514,364 plus non-current liabilities 58,786,494 = 100,300,858 exactly.",
    "basis_of_base_note": "average capital employed, 124,795,802: opening 100,300,858 at 31 December 2025 and closing 149,290,746 at 30 September 2026, both from the same filing, and both verified two ways (assets less current liabilities, and equity plus non-current liabilities). The average is legitimate because the period is calendar-aligned - nine months ending 30 September 2026 opens on 1 January 2026, so the comparative column is the period's own opening. On the closing base alone the ratio is -2.7752 percent, kept in value_closing beside it (main, 2 January 2027).",
-   "note_ar": "الأساس متوسط: الفترة ٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦ بتبدأ ١ يناير ٢٠٢٦، فعمود المقارنة ٣١ ديسمبر ٢٠٢٥ هو افتتاح الفترة. الختامي ١٤٩٬٢٩٠٬٧٤٦ والافتتاحي ١٠٠٬٣٠٠٬٨٥٨ ومتوسطهم ١٢٤٬٧٩٥٬٨٠٢، والاتنين بيتأكدوا بطريقتين: أصول ناقص التزامات متداولة، وحقوق ملكية زائد التزامات غير متداولة. الأساس الختامي وحده بيدي سالب ٢٫٧٧٥٢٪ ومحفوظ في value_closing جنب الرقم."
+   "note_ar": "الأساس متوسط: الفترة ٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦ بتبدأ ١ يناير ٢٠٢٦، فعمود المقارنة ٣١ ديسمبر ٢٠٢٥ هو افتتاح الفترة. الختامي ١٤٩٬٢٩٠٬٧٤٦ والافتتاحي ١٠٠٬٣٠٠٬٨٥٨ ومتوسطهم ١٢٤٬٧٩٥٬٨٠٢، والاتنين بيتأكدوا بطريقتين: أصول ناقص التزامات متداولة، وحقوق ملكية زائد التزامات غير متداولة. الأساس الختامي وحده بيدي سالب ٢٫٧٧٥٢٪ ومحفوظ في value_closing جنب الرقم.",
+   "base_opening": 100300858
   },
   "statement_date": "2026-09-30",
   "statement_source": "https://foudalens.com/disclosures/AIFI.CA/financial_statement/2026-12-09_299275_1.pdf",
@@ -1705,7 +1707,8 @@
    "statement_date": "2026-12-07",
    "comparative_note": "the comparative balance-sheet column is 31 December 2025, the opening of a period beginning 1 January 2026, so an average capital employed exists: closing 7,585,797,758 (total assets 11,739,584,405 less current liabilities 4,153,786,647 at 30 September 2026) and opening 6,930,942,126 (total assets 10,241,259,285 less current liabilities at 31 December 2025), mean 7,258,369,942. The opening checks by a second route: total equity 4,040,365,543 plus non-current liabilities 2,890,576,583 = 6,930,942,126 exactly.",
    "basis_of_base_note": "average capital employed, 7,258,369,942: opening 6,930,942,126 at 31 December 2025 and closing 7,585,797,758 at 30 September 2026, both from the same filing and both verified two ways. The average is legitimate because the period is calendar-aligned - nine months ending 30 September 2026 opens on 1 January 2026, so the comparative column is the period's own opening. On the closing base alone the ratio is 15.2699 percent, kept in value_closing beside it. The numerator is the printed operating profit line 1,158,346,924, not a build (main, 2 January 2027).",
-   "note_ar": "الأساس متوسط: الفترة ٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦ بتبدأ ١ يناير ٢٠٢٦، فعمود المقارنة ٣١ ديسمبر ٢٠٢٥ هو افتتاح الفترة. الختامي ٧٬٥٨٥٬٧٩٧٬٧٥٨ والافتتاحي ٦٬٩٣٠٬٩٤٢٬١٢٦ ومتوسطهم ٧٬٢٥٨٬٣٦٩٬٩٤٢، والاتنين بيتأكدوا بطريقتين. الأساس الختامي وحده بيدي ١٥٫٢٦٩٩٪ ومحفوظ في value_closing. البسط سطر ربح التشغيل المطبوع ١٬١٥٨٬٣٤٦٬٩٢٤ مش بناء."
+   "note_ar": "الأساس متوسط: الفترة ٩ شهور منتهية ٣٠ سبتمبر ٢٠٢٦ بتبدأ ١ يناير ٢٠٢٦، فعمود المقارنة ٣١ ديسمبر ٢٠٢٥ هو افتتاح الفترة. الختامي ٧٬٥٨٥٬٧٩٧٬٧٥٨ والافتتاحي ٦٬٩٣٠٬٩٤٢٬١٢٦ ومتوسطهم ٧٬٢٥٨٬٣٦٩٬٩٤٢، والاتنين بيتأكدوا بطريقتين. الأساس الختامي وحده بيدي ١٥٫٢٦٩٩٪ ومحفوظ في value_closing. البسط سطر ربح التشغيل المطبوع ١٬١٥٨٬٣٤٦٬٩٢٤ مش بناء.",
+   "base_opening": 6930942126
   },
   "unit": "EGP",
   "unit_source": "read from the statement header (جميع المبالغ بالجنيه المصري)",
@@ -6154,7 +6157,10 @@
    "corrected_at": "2027-01-02",
    "comparative_date": "2025-12-31",
    "comparative_note": "the comparative balance-sheet column is 31 December 2025, the opening of a period beginning 1 January 2026, which is why an average capital employed exists and is legitimate",
-   "basis_of_base_note": "average capital employed: the comparative column is 31 December 2025, which is the opening of a period beginning 1 January 2026, so an average of the opening and the closing exists. The closing-only figure is 55,069,076,338 and would give 22.66; the record keeps the average because the comparative is the opening (main, 2 January 2027)."
+   "basis_of_base_note": "average capital employed: the comparative column is 31 December 2025, which is the opening of a period beginning 1 January 2026, so an average of the opening and the closing exists. The closing-only figure is 55,069,076,338 and would give 22.66; the record keeps the average because the comparative is the opening (main, 2 January 2027).",
+   "base_closing": 55069076338,
+   "base_opening": 55787410118,
+   "base_opening_note": "the closing 55,069,076,338 is the figure the record names; the opening 55,787,410,118 is DERIVED from the stored mean and that closing, not read from a statement - 2 x 55,428,243,228 - 55,069,076,338. It is recorded so the mean reproduces from fields, and it is marked derived so nobody treats it as a read."
   },
   "fcf": {
    "value": 6167890305,
