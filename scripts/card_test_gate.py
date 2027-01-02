@@ -418,6 +418,21 @@ def main():
     for line in served:
         print(line)
 
+    # A GREEN SUITE THAT LOOKED AT NOTHING IS NOT THE SAME AS A GREEN SUITE THAT FOUND NOTHING (main, 2 January 2027).
+    # The suites print their populations on two-space-indented count lines - PRIORS, PERIOD, STATEMENT DATE, QUOTE
+    # FIELDS - and those lines were invisible here, so a guard whose population is empty read as a guard at work. They
+    # print now, so the number a reader needs is beside the green rather than inside a log nobody opens.
+    counts = []
+    for r in results:
+        for line in r['output'].splitlines():
+            t = line.rstrip()
+            if re.match(r'^  [A-Z][A-Z /-]{2,}:', t):
+                counts.append('%s | %s' % (r['suite'], t.strip()))
+    if counts:
+        print('POPULATIONS the green suites looked at:')
+        for line in counts:
+            print('  ' + line)
+
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
     if summary:
         with open(summary, 'a', encoding='utf-8') as fh:
