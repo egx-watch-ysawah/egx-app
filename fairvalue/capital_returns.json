@@ -3589,15 +3589,11 @@
   "statement_source": "https://foudalens.com/disclosures/EHDR.CA/financial_statement/2026-11-08_297132_1.pdf",
   "statement_date": "2026-09-30",
   "roce": {
-   "value": 9.17,
+   "value": 9.2,
    "reason_ar": "",
-   "numerator": 73993148,
-   "base": 806965287.5,
-   "prior": 11.0,
-   "base_closing": 805750146,
-   "base_opening": 808180429,
-   "basis_of_base": "average",
-   "value_closing": 9.18
+   "numerator": 73993948,
+   "base": 808349406,
+   "prior": 11.0
   },
   "fcf": {
    "value": 24483132,
