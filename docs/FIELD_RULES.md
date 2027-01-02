@@ -176,3 +176,21 @@ that population by design.
 Two of the three shared filenames in the tree on 2 January 2027 were peers and would have been reported as faults by a
 sweep that could not tell the difference. The third - SIPC's filing cited under OBRI.CA in a reader manifest - was real,
 and it never reached a record because the manifest is not served.
+
+## An annotation is not a quote
+
+Evidence for a perimeter has an order, and only the top two rungs close a basis:
+
+1. **A quoted title**, in the company's own words, with the page it was read from.
+2. **A quoted page heading** - «p5 separate statement of income» is the document naming its own set.
+3. **A reader's adjective** - "consolidated interim" written in the reader's voice. This is that reader's judgement,
+   and a judgement cannot be checked afterwards by anyone else.
+4. **Nothing.**
+
+The notes sentence is a special case of rung 3 that looks stronger than it is: «الإيضاحات والسياسات المرفقة من صفحة رقم
+(1) إلى الصفحة رقم (33) تعتبر جزءاً لا يتجزأ من هذه القوائم المالية الدورية وتقرأ معها» proves the notes belong to the
+statements and says nothing about which set they are.
+
+On 2 January 2027 this hierarchy closed seven of sixteen records from evidence already in the tree - one consolidated and
+one standalone from quoted headings, five single sets from quoted titles that name no perimeter - and left eight that had
+only a reader's adjective or nothing at all. Those eight need a title page; nothing else will do.
